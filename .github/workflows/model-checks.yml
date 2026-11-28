@@ -37,6 +37,10 @@ on:
         description: 'Run the split run at quick size and the unsplit quick run, then compare the two files byte for byte (183c; about 1 h)'
         type: boolean
         default: false
+      read_run_id:
+        description: 'Read the merged file of an earlier split run (its run id): hash, size, validation, and the file gzipped and base64 in the log between markers (181c)'
+        type: string
+        default: ''
       run_split_proof:
         description: 'Run the split-equals-unsplit proof at smoke size on one runner (tests/model/model_v3/test_split_proof.py; about 1 h)'
         type: boolean
@@ -712,3 +716,43 @@ jobs:
       - name: Wall time
         if: always()
         run: echo "wall time $(( $(date +%s) - START )) s"
+
+  read-merged:
+    name: 'read the merged file of an earlier split run'
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.read_run_id != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Checkout (full history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install pinned requirements
+        run: pip install $PIP_PINS
+
+      - name: Get the merged file of that run
+        uses: actions/download-artifact@v4
+        with:
+          name: split-merged-outputs
+          path: merged
+          run-id: ${{ inputs.read_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Hash, validate, print
+        run: |
+          git rev-parse HEAD
+          sha256sum merged/outputs.json; wc -c merged/outputs.json
+          echo '+ python -I model/tools/validate_outputs.py merged/outputs.json'
+          python -I model/tools/validate_outputs.py merged/outputs.json
+          echo '----- BEGIN outputs.json.gz.b64'
+          gzip -9 -n -c merged/outputs.json | base64 -w 0; echo
+          echo '----- END outputs.json.gz.b64'
