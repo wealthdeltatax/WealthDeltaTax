@@ -13,7 +13,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent 2 | 191c (Compute each distinct scenario spec once) |  |
 | Agent 3 | free |  |
 | Agent 4 | 181c (First full run, as the baseline and the te…) |  |
-| Agent 5 | 152c (One year loop shared by burden and ledger) |  |
+| Agent 5 | free |  |
 | Agent 6 | 190c (A rough size for fast refinement runs) |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->

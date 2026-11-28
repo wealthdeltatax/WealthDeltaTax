@@ -264,7 +264,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "2", name: "Agent 2", note: "191c (Compute each distinct scenario spec once)" },
     { id: "3", name: "Agent 3", note: "" },
     { id: "4", name: "Agent 4", note: "181c (First full run, as the baseline and the te…)" },
-    { id: "5", name: "Agent 5", note: "152c (One year loop shared by burden and ledger)" },
+    { id: "5", name: "Agent 5", note: "" },
     { id: "6", name: "Agent 6", note: "190c (A rough size for fast refinement runs)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "decisions for 181c, 188g, 191c" },
@@ -274,7 +274,6 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-    { id: "152c", lane: "5", at: 0, len: 1, st: "under", t: "One year loop shared by burden and ledger (household arm)", needs: [], why: "Under the household arm the burden run and the revenue and ledger run each walk the same years over the same lines.", files: "Named after 179c; at least runner/arm.py or switches.py, cor…" },
     { id: "181c", lane: "4", at: 0, len: 1, st: "author", t: "First full run, as the baseline and the template", needs: [], why: "Run the final-size run once, split over Actions jobs, and keep it as (1) the reference every later change is compared with, and (2) the template for how a full run is started, recorded and read.", files: "results/final-run/ (new), results/speedup/ledger.md. The wor…" },
     { id: "188g", lane: "G", at: 0, len: 2, st: "hold", t: "SWF redesign specification", needs: [], why: "Write the specification for the redesigned sovereign wealth fund (short reserve as the ring-fenced refund reserve, long reserve as stabiliser, the cap at short plus long, excess release as accelerated tax replacement, replacement time as the headline outcome), as ranges and labelled options to test, with the precedent evidence beside each choice.", files: "model-specs/ (a new specification file), project/decisions.m…" },
     { id: "190c", lane: "6", at: 0, len: 1, st: "hold", t: "A rough size for fast refinement runs", needs: [], why: "The author refines the model by running it, reading rough numbers and checking by intuition that a change moves in the right direction.", files: "model/model_v3/run.py (stay within 120 lines; the size row a…" },
