@@ -1,6 +1,6 @@
 # 193: Level 1 runs the return-path outputs at full paths and every other output at one path
 
-- **Status:** ready
+- **Status:** review; branch `brief/193-support-full-paths`, change report below
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 1

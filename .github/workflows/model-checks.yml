@@ -242,7 +242,7 @@ jobs:
     timeout-minutes: 90
     env:
       # Seconds, hosted 4-core runner (brief 177c): the slowest of three runs (EPYC 7763, 1335 s) plus 25%; the median rule alone (975 s plus 25%, 1219 s) would fail that CPU family. Ledger: results/speedup/ledger.md.
-      QUICK_BUDGET_S: '1670'
+      QUICK_BUDGET_S: '1589'
     steps:
       - name: Checkout (full history)
         uses: actions/checkout@v4
