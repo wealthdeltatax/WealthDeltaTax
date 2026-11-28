@@ -262,12 +262,12 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "191c (Compute each distinct scenario spec once)" },
-    { id: "3", name: "Agent 3", note: "" },
+    { id: "3", name: "Agent 3", note: "192c (The household arm with market paths off ne…)" },
     { id: "4", name: "Agent 4", note: "181c (First full run, as the baseline and the te…)" },
     { id: "5", name: "Agent 5", note: "" },
-    { id: "6", name: "Agent 6", note: "190c (A rough size for fast refinement runs)" },
+    { id: "6", name: "Agent 6", note: "" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
-    { id: "E", name: "You · decisions", note: "decisions for 181c, 188g, 191c" },
+    { id: "E", name: "You · decisions", note: "decisions for 181c, 188g, 191c, 192c" },
     { id: "G", name: "Held", note: "188g (SWF redesign specification)" }
   ];
   // lanes:end
@@ -276,8 +276,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var B = [
     { id: "181c", lane: "4", at: 0, len: 1, st: "author", t: "First full run, as the baseline and the template", needs: [], why: "Run the final-size run once, split over Actions jobs, and keep it as (1) the reference every later change is compared with, and (2) the template for how a full run is started, recorded and read.", files: "results/final-run/ (new), results/speedup/ledger.md. The wor…" },
     { id: "188g", lane: "G", at: 0, len: 2, st: "hold", t: "SWF redesign specification", needs: [], why: "Write the specification for the redesigned sovereign wealth fund (short reserve as the ring-fenced refund reserve, long reserve as stabiliser, the cap at short plus long, excess release as accelerated tax replacement, replacement time as the headline outcome), as ranges and labelled options to test, with the precedent evidence beside each choice.", files: "model-specs/ (a new specification file), project/decisions.m…" },
-    { id: "190c", lane: "6", at: 0, len: 1, st: "hold", t: "A rough size for fast refinement runs", needs: [], why: "The author refines the model by running it, reading rough numbers and checking by intuition that a change moves in the right direction.", files: "model/model_v3/run.py (stay within 120 lines; the size row a…" },
-    { id: "191c", lane: "2", at: 0, len: 1, st: "ready", t: "Compute each distinct scenario spec once", needs: [], why: "In the `quick` run the S_low and S_central scenario specs are identical (466 of 466 level 1 cells byte-equal), yet level 1, the tornado and the roots compute both: 153c estimates about 600 s of 1,942 s.", files: "model/model_v3/runner/ (the loops over scenario points), mod…" }
+    { id: "191c", lane: "2", at: 0, len: 1, st: "ready", t: "Compute each distinct scenario spec once", needs: [], why: "In the `quick` run the S_low and S_central scenario specs are identical (466 of 466 level 1 cells byte-equal), yet level 1, the tornado and the roots compute both: 153c estimates about 600 s of 1,942 s.", files: "model/model_v3/runner/ (the loops over scenario points), mod…" },
+    { id: "192c", lane: "3", at: 0, len: 1, st: "ready", t: "The household arm with market paths off needs one path, not 1,000", needs: [], why: "By design (`arm.py` 327-328) the household arm draws market-return risk only when the `paths` switch is on; otherwise every path is the same scenario constant, so P10, P90 and the mean coincide and a path count of 1,000 repeats one calculation 1,000 times.", files: "model/model_v3/run.py (stay within its budget; if over, say…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -407,7 +407,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "tag", "t": "Tag the legacy models", "tag": "later", "when": "Any time", "why": "Mark the last commit with the legacy models before the clean-up as `legacy-models-2026-11`.", "steps": ["`git tag legacy-models-2026-11 <commit>` then `git push origin legacy-models-2026-11`"], "qs": []},
     {"id": "181c", "t": "181c: First full run, as the baseline and the te…", "tag": "decision", "when": "Needed for 181c", "why": "Run the final-size run once, split over Actions jobs, and keep it as (1) the reference every later change is compared with, and (2) the template for how a full run is started, recorded and read.", "steps": [], "qs": ["start the first full run, an author act because run.py refuses --final"], "bar": "181c"},
     {"id": "188g", "t": "188g: SWF redesign specification", "tag": "decision", "when": "Needed for 188g", "why": "Write the specification for the redesigned sovereign wealth fund (short reserve as the ring-fenced refund reserve, long reserve as stabiliser, the cap at short plus long, excess release as accelerated tax replacement, replacement time as the headline outcome), as ranges and labelled options to test, with the precedent evidence beside each choice.", "steps": [], "qs": ["retired-tax switch (follow household wealth) to be specified here", "confirm the feasibility rule (F1 at least 75%, M2 short at most 2.0, M4a short at least 0)"], "bar": "188g"},
-    {"id": "191c", "t": "191c: Compute each distinct scenario spec once", "tag": "decision", "when": "Needed for 191c", "why": "In the `quick` run the S_low and S_central scenario specs are identical (466 of 466 level 1 cells byte-equal), yet level 1, the tornado and the roots compute both: 153c estimates about 600 s of 1,942 s.", "steps": [], "qs": ["is S_low equal to S_central by design? If the scenario register meant them to differ, which parameter is missing"], "bar": "191c"}
+    {"id": "191c", "t": "191c: Compute each distinct scenario spec once", "tag": "decision", "when": "Needed for 191c", "why": "In the `quick` run the S_low and S_central scenario specs are identical (466 of 466 level 1 cells byte-equal), yet level 1, the tornado and the roots compute both: 153c estimates about 600 s of 1,942 s.", "steps": [], "qs": ["is S_low equal to S_central by design? If the scenario register meant them to differ, which parameter is missing"], "bar": "191c"},
+    {"id": "192c", "t": "192c: The household arm with market paths off ne…", "tag": "decision", "when": "Needed for 192c", "why": "By design (`arm.py` 327-328) the household arm draws market-return risk only when the `paths` switch is on; otherwise every path is the same scenario constant, so P10, P90 and the mean coincide and a path count of 1,000 repeats one calculation 1,000 times.", "steps": [], "qs": ["confirm the intent: with the market-path switch off the household arm is deterministic given the scenario, so level 1 may run at a small path count with identical values", "and what the `final` size should do (default: the same rule)"], "bar": "192c"}
   // todo:end
   ];
   var TODO_BY_ID = {}, TODO_BY_BAR = {};

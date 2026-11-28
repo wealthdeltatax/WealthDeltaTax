@@ -1,5 +1,5 @@
 """run.py -- the run script (V3-12; architecture.md 6.5, acceptance.md 2).  python -I -c "import sys; sys.path.insert(0, 'model'); from model_v3 import run; run.main(['--out', DIR])"
---size smoke|quick|final (explicit --paths, --o1e-draws, --workers, --point override), --seed S, --arm legacy, --parts level1,map,tornado,o1e (default all; map required; a subset writes `run.parts` and is never final); --final is refused; --unit plan|point:P|o1e-point|o1e:S:A:B [--plan-file F] writes one partial file of a split run, --merge DIR merges them (183c; design in results/split-run/design.md), and no flag runs all of them in one process: the unsplit run is plan, units, merge.  Named schedules by the manifest's rule; `scenario_range`: lowest p10 to highest p90, centre `no_central`.
+--size smoke|quick|rough|final (rough, 190c: 20 paths (the household arm's numbers do not depend on the path count), the central point, level1 and map only; for refinement, never acceptance; explicit --paths, --o1e-draws, --workers, --point override), --seed S, --arm legacy, --parts level1,map,tornado,o1e (default all; map required; a subset writes `run.parts` and is never final); --final is refused; --unit plan|point:P|o1e-point|o1e:S:A:B [--plan-file F] writes one partial file of a split run, --merge DIR merges them (183c; design in results/split-run/design.md), and no flag runs all of them in one process: the unsplit run is plan, units, merge.  Named schedules by the manifest's rule; `scenario_range`: lowest p10 to highest p90, centre `no_central`.
 Author rulings 2026-11-23: household arm first; O1e at the first point only, fund_return=market (the safe fund ignores the mean), range over draws `not_run_this_run` at 0 draws; markers `no_payer_at_launch`; OF1, CK1 pending. Sets NPY_DISABLE_CPU_FEATURES (numerics.py, imported first: one numerics path on every machine, 169c)."""
 from __future__ import annotations
 import argparse, copy, datetime, hashlib, json, os, subprocess, sys, time, types
@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MANIFEST, INPUTS, LEVERS = ROOT / 'model-specs/outputs.yml', ROOT / 'data/input-register/inputs.json', ROOT / 'model/model_v3/levers.json'
 HH_INPUTS, PACKS = ROOT / 'results/cell-baseline/inputs_used.json', ROOT / 'data/country-packs'   # the pack folder is found, never named (R11)
 SEED, TNM = 20261118, 'reform_not_defined'   # TNM: O8 cell marker only (author, 2026-11-26): the reform-in-place comparator has no value here (no base share, or its target is not met); run.arm.targets keeps status target_not_met
-SIZES = dict(smoke=(50, 20, 3, 1.0, 1), quick=(1000, 50, 0, 1e-2, 5), final=(R.N1, R.N2P, R.N2, 1e-2, 5))   # paths, tornado paths, O1e draws, break-even tolerance, grid points
+SIZES = dict(smoke=(50, 20, 3, 1.0, 1), quick=(1000, 50, 0, 1e-2, 5), rough=(20, 20, 0, 1e-2, 1), final=(R.N1, R.N2P, R.N2, 1e-2, 5))   # paths, tornado paths, O1e draws, break-even tolerance, grid points
 POINTS = {'median_mid': ('median', 'mid'), 'max_mid': ('max', 'mid'), 'median_low': ('median', 'low'), 'min_mid': ('min', 'mid'), 'median_high': ('median', 'high')}   # saving, regime; the arm's grid points
 NO_SIGN, NO_PAYER, NO_CENTRAL, NOT_RUN_RUN, NO_PAYER_IDS = 'no_sign_change_0_15',  'no_payer_at_launch', 'no_central', 'not_run_this_run', ('O2', 'O2b', 'O2c', 'O2d', 'OH1b', 'OH1c', 'OW3', 'O8')
 PARTS, PART_OF = ('level1', 'map', 'tornado', 'o1e'), {'OT1': 'tornado', 'O1e': 'o1e'}   # 178c: map = OF1, CK1 (pending) and the named schedules every part reads; level1 = every other id
@@ -174,19 +174,19 @@ def merge(files, g, a):
              o1e=dict(point=pts[0], fund_return='market', draws=n2, ends_0_15=ends, note='O1e at the first point only, fund_return=market (the safe fund ignores the generator mean)'), size=a.size)   # `workers` is no longer written: it is not a result (183c)
     run = wr.run_block(g.man, MANIFEST, INPUTS, LEVERS, dict(status='provisional', run_date=a.run_date or datetime.date.today().isoformat(), model_version='model_v3', paths=g.n1, base_year=int(str(g.ctx.pack.base_year)[:4]),
                        pack_country=g.ctx.pack.country, pack_sha256=g.ctx.pack.sha256, seed=a.seed, level2_draws=n2, level2_paths=g.n2p, unfilled_paths=info['unfilled_paths']['S_central'], arm=label))
-    run |= {} if parts == PARTS else dict(parts=list(parts))   # a default run writes no `parts`: its file is unchanged
+    run |= ({} if parts == PARTS else dict(parts=list(parts))) | ({'size': 'rough'} if a.size == 'rough' else {})   # a default run writes neither: its file is unchanged; rough (190c) is for refinement, never acceptance
     path = wr.write_outputs(a.out, wr.document(outs, {}, run), MANIFEST, INPUTS)
-    print(f'wrote {path}: {json.dumps({k: run[k] for k in ("status", "paths", "seed", "level2_draws", "unfilled_paths")})}; arm {label["arm"]}, points {label.get("points", "legacy")}, failed {len(failed)}')
+    print(('ROUGH RUN: for refining the model by eye, not for acceptance; the file is refused as a final file. ' if a.size == 'rough' else '') + f'wrote {path}: {json.dumps({k: run[k] for k in ("status", "paths", "seed", "level2_draws", "unfilled_paths")})}; arm {label["arm"]}, points {label.get("points", "legacy")}, failed {len(failed)}')
 
 def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument('--size', choices=SIZES, default='final'); p.add_argument('--paths', type=int); p.add_argument('--o1e-draws', type=int); p.add_argument('--workers', type=int, default=1)
     p.add_argument('--point', action='append', choices=list(POINTS)); p.add_argument('--seed', type=int, default=SEED); p.add_argument('--out', required=True); p.add_argument('--final', action='store_true')
-    p.add_argument('--arm', choices=('household', 'legacy'), default='household'); p.add_argument('--parts', default=','.join(PARTS))
+    p.add_argument('--arm', choices=('household', 'legacy'), default='household'); p.add_argument('--parts')
     p.add_argument('--unit'); p.add_argument('--plan-file'); p.add_argument('--merge', metavar='DIR'); p.add_argument('--batch', type=int, default=25); p.add_argument('--run-date')
-    a = p.parse_args(argv); ps = a.parts.split(',')
+    a = p.parse_args(argv); a.parts = ('level1,map' if a.size == 'rough' else ','.join(PARTS)) if a.parts is None else a.parts; ps = a.parts.split(',')
     if set(ps) - set(PARTS) or 'map' not in ps: p.error(f'--parts: a comma list from {",".join(PARTS)} that includes map (every part reads its schedules), found {a.parts!r}')
-    if a.final: sys.exit('--final is refused: it waits for the every-test rule (brief 057 block 3)')
+    if a.final or (a.size == 'rough' and a.arm == 'legacy'): sys.exit('--final is refused: it waits for the every-test rule (brief 057 block 3)' if a.final else 'rough is for the household arm: the legacy arm reads the path draws and 20 paths is noise (190c)')
     if a.unit and a.merge: p.error('--unit and --merge are different runs')
     g = setup(a)
     if a.unit:

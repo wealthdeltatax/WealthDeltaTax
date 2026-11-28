@@ -75,7 +75,7 @@ RUN_REQUIRED = (
     "manifest_version", "manifest_sha256", "country_pack", "run_date",
     "status", "model_version", "inputs_sha256", "paths", "base_year",
 )
-RUN_FIELDS = set(RUN_REQUIRED) | {"fixture", "arm", "seed", "level2_draws", "level2_paths", "unfilled_paths", "parts"}
+RUN_FIELDS = set(RUN_REQUIRED) | {"fixture", "arm", "seed", "level2_draws", "level2_paths", "unfilled_paths", "parts", "size"}
 PARTS = ("level1", "map", "tornado", "o1e")   # run.parts (178c): a partial run lists the parts it ran; a part not run leaves its ids as `not_run` entries. map = OF1, CK1; tornado = OT1; o1e = O1e; level1 = every other id
 PART_OF = {**{i: "map" for i in PENDING_IDS}, "OT1": "tornado", "O1e": "o1e"}
 ARMS = ("legacy", "household")   # run.arm: the name, or an object whose `arm` is the name (model_v3 runner/arm.py label); absent means legacy
@@ -295,6 +295,10 @@ class Validator:
                 self.add("V8", "error", "run.parts", f"must be a list of {', '.join(PARTS)} that includes map, found {p!r}")
             elif self.mode == "final" or run.get("status") == "final":
                 self.add("V8", "error", "run.parts", "a partial run (run.parts) is never final: the release file is a full run")
+        if run.get("size") == "rough" and (self.mode == "final" or run.get("status") == "final"):   # 190c
+            self.add("V8", "error", "run.size", "a rough run (run.size) is for refinement, never final: the release file is a full run")
+        elif "size" in run and run["size"] != "rough":
+            self.add("V8", "error", "run.size", f"only 'rough' is written there, found {run['size']!r}")
         if "arm" in run and self.run_arm() not in ARMS:
             self.add("V8", "error", "run.arm", f"must be one of {ARMS} (or an object naming one in `arm`), found {run['arm']!r}")
         for t in (run["arm"].get("targets", []) if isinstance(run.get("arm"), dict) else []):   # a grid point that missed its closure target is labelled, with the figure reached beside the target (author, 2026-11-24)

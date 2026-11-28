@@ -121,3 +121,13 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Suggest: the check lists name a fast subset (and the expected total time) for a change that touches no file the numpy path imports, and say never to time while a suite runs.
 - Instruction: 180c Touches (`kernel.py`, `kernel_jit.py`) with the goal "hot year-loop body only".
 - Happened: the year loop's cost is mostly the household hook in `arm.py` in the runner folder (37% of `eval_hh_20`), which is not in Touches, so the switch could not be put in the loop as designed; I installed the compiled functions into `core.household` instead.
+
+## 190c (rough size)
+- Instruction: run the gate tests (`tests/model/gate`) for a change to the refusals.
+- Happened: `test_real_repository_is_closed_today` runs `accept.sh` whole (every suite, hours); I ran the directory, waited 25 minutes, then killed it and deselected that test.
+- Cost: about 30 minutes and a spoiled timing slot.
+- Suggest: the code guide's check list says to deselect that test locally (it is an Actions-level check), or the test is marked.
+- Instruction: `run.py` stays within 120 lines.
+- Happened: the size row, the refusal and the legacy-arm guard all had to ride on existing lines (no net line), and `a.parts or default` silently turned `--parts ''` into a full run (caught by `test_parts_list_must_include_map_and_use_the_four_names`, which would have started a final-size run).
+- Cost: one wrong turn of about 15 minutes.
+- Suggest: a note in the code guide that a test of an argument error must not be the only guard against a default that runs the whole model.
