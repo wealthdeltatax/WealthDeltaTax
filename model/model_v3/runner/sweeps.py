@@ -98,13 +98,14 @@ def map_summary(pts, rule):
 
 
 def choose(points, rule):
-    """The named schedules by the rule above: {'S_low', 'S_central', 'S_high'} -> spec, or None when no point is feasible."""
+    """The named schedules by the rule above (S_central: 194c): {'S_low', 'S_central', 'S_high'} -> spec, or None when no point is feasible."""
     ok = [p for p in points if p['F1']['short'] >= rule['closure_share_pct'] and p['M2']['short'] <= rule['m2_cap_pct_per_year'] and p['M4a']['short'] >= rule['m4a_floor_pct']]
     if not ok:
         return None
     pick = lambda f: f['spec']
-    return {'S_low': pick(min(ok, key=lambda p: p['M2']['short'])), 'S_central': pick(max(ok, key=lambda p: (p['F1']['short'], -p['M2']['short']))),
-            'S_high': pick(max(ok, key=lambda p: p['M2']['short']))}
+    top = max(p['F1']['short'] for p in ok)   # 194c: S_central is the median by M2 of the points tied on the highest closure share (the lower middle point for an even count, a real grid point); M2 ties keep grid order
+    tied = sorted((p for p in ok if p['F1']['short'] == top), key=lambda p: p['M2']['short'])
+    return {'S_low': pick(min(ok, key=lambda p: p['M2']['short'])), 'S_central': pick(tied[(len(tied) - 1) // 2]), 'S_high': pick(max(ok, key=lambda p: p['M2']['short']))}
 
 
 def headline(e, name, hz):

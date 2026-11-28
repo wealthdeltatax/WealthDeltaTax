@@ -110,6 +110,14 @@ def test_n5_named_schedules_follow_the_choice_rule_on_a_toy_map():
     pts = [pt('a', 80, 0.5, 5), pt('b', 95, 1.5, 5), pt('c', 90, 1.9, 5), pt('d', 99, 2.5, 5), pt('e', 99, 0.2, -1), pt('f', 70, 1.0, 5)]
     assert S.choose(pts, rule) == {'S_low': 'a', 'S_central': 'b', 'S_high': 'c'}                  # d breaks the cap, e the floor, f the closure share
     assert S.choose([pt('f', 70, 1.0, 5)], rule) is None
+    tie = lambda *m2: [pt(f'p{i}', 100, m, 5) for i, m in enumerate(m2)]   # 194c: S_central is the median by M2 of the points tied on the highest closure share
+    got = lambda *m2: S.choose(tie(*m2), rule)
+    assert got(0.9, 0.3, 0.6, 0.1, 1.5) == {'S_low': 'p3', 'S_central': 'p2', 'S_high': 'p4'}   # five points: the third lowest, 0.6
+    assert got(0.9, 0.3, 0.6, 0.1)['S_central'] == 'p1' and got(0.9, 0.3, 0.6, 0.1)['S_low'] == 'p3'   # four: the lower middle (0.3 is index 1 of 0.1, 0.3, 0.6, 0.9): p1
+    assert [got(*[0.5] * n)['S_central'] for n in (3, 4, 5)] == ['p1', 'p1', 'p2']                   # M2 ties keep grid order: the middle index of the tied points in grid order
+    assert got(1.0)['S_central'] == 'p0' == got(1.0)['S_low'] == got(1.0)['S_high']
+    mix = [pt('lo', 90, 0.1, 5), pt('hi', 99, 1.0, 5), pt('m1', 99, 0.7, 5), pt('m2', 99, 1.2, 5)]
+    assert S.choose(mix, rule)['S_central'] == 'hi'                                            # the highest closure share comes first: the median applies within the tied set only
 
 
 def test_n6_the_stress_path_closes_up_to_a_stated_amplitude(ctx):
