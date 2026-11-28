@@ -101,3 +101,30 @@ def test_a_shortfall_met_in_a_unit_reaches_the_callers_store_first_chunk_first(m
             R.level1(ctx, {'S': SPEC}, np.random.default_rng(1), n=30, chunk=10, workers=w, cap=store)
         assert store == {'gains': (1, 10)}, (w, store)           # chunk 1 is the first that met a shortfall, whatever the worker count
     R.level1(ctx, {'S': SPEC}, np.random.default_rng(1), n=30, chunk=10, workers=2)   # no store: nothing is recorded, nothing breaks
+
+
+def test_a_spec_two_named_schedules_share_is_computed_once_and_read_under_both_names(monkeypatch):
+    """191c: level 1, the tornado and the roots evaluate each distinct spec once; the shared spec's result is the same bytes under both names, and the other schedule is unchanged."""
+    from types import SimpleNamespace
+    assert pool.reps({'a': SPEC, 'b': dict(SPEC), 'c': dict(SPEC, tau_m=0.5), 'd': dict(SPEC, tau_m=0.5), 'e': SPEC}) == {'a': 'a', 'b': 'a', 'c': 'c', 'd': 'c', 'e': 'a'}
+    sp, calls = {'S_low': SPEC, 'S_central': dict(SPEC), 'S_high': dict(SPEC, tau_m=0.5)}, []
+    ev = lambda spec, over=None, g=None: (calls.append(spec['tau_m']), noisy(spec, over, g))[1]
+    rows = {'a': ROW(0, 5, 10), 'b': ROW(0, 5, 10)}
+    for run, per in ((lambda w: S.tornado(ev, sp, rows, {'a', 'b'}, workers=w), 5), (lambda w: S.breakeven_return(ev, sp, 'm', draws={'z': np.array([1.0, 2.0])}, tol=1e-2, workers=w), None)):
+        calls.clear(); got = run(1)
+        alone = S.tornado(noisy, {'S_low': SPEC}, rows, {'a', 'b'}) if per else S.breakeven_return(noisy, {'S_low': SPEC}, 'm', draws={'z': np.array([1.0, 2.0])}, tol=1e-2)
+        if per:
+            assert calls.count(0.9) == per and calls.count(0.5) == per   # one run per distinct spec: central plus a low and a high for each of two inputs
+            r = lambda n: [{k: v for k, v in x.items() if k != 'schedule'} for x in got if x['schedule'] == n]
+            assert r('S_low') == r('S_central') and same(r('S_low'), [{k: v for k, v in x.items() if k != 'schedule'} for x in alone])
+        else:
+            assert same(got['S_low'], got['S_central']) and same(got['S_low'], alone['S_low']) and len(set(calls)) == 2
+        assert same(got, run(2))
+    ctx = SimpleNamespace(centre={R.RET['mean']: 0.05, R.RET['sd']: 0.1, R.RET['phi']: 0.0}, gdp_g=0.01, ids=(), once=())
+    seen = []
+    def fake(ctx, th, spec, g, gdp_g, seq=None, key=()):
+        seen.append((key, spec['tau_m'])); return dict(unfilled=np.zeros(g.shape[1]), m=np.full(g.shape[1], spec['tau_m']))
+    monkeypatch.setattr(R, 'evaluate', fake); monkeypatch.setattr(R, 'cat', lambda parts: {k: np.concatenate([p[k] for p in parts]) for k in parts[0]})
+    monkeypatch.setattr(R, 'samples', lambda ev, *a: ev); monkeypatch.setattr(R, 'statics', lambda *a: 0)
+    ev1, info = R.level1(ctx, sp, np.random.default_rng(1), n=30, chunk=10)
+    assert len(seen) == 6 and list(ev1) == list(sp) and same(ev1['S_low'], ev1['S_central']) and (ev1['S_high']['m'] == 0.5).all() and set(info['unfilled_paths']) == set(sp)   # 3 chunks x 2 distinct specs

@@ -45,7 +45,7 @@ from model_v3.core import schedule as sc
 from model_v3.core import support as U
 from model_v3.runner import arm as ab, flow_switches as fsw, switches as sw
 from model_v3.runner.groups import GROUPS
-from model_v3.runner.pool import pmap
+from model_v3.runner.pool import pmap, reps
 
 T = 100
 N1, N2, N2P, CHUNK = 10_000, 200, 1_000, 1_000
@@ -325,7 +325,7 @@ def level1(ctx, specs, rng, n=N1, chunk=CHUNK, theta=None, workers=1, cap=None):
     it and is merged in chunk order, the first record standing as in the serial run."""
     th, seq = theta or ctx.centre, rng.bit_generator.seed_seq
     gs = [rt.ar1_paths(rng, th[RET['mean']], th[RET['sd']], th[RET['phi']], T, min(chunk, n - a)) for a in range(0, n, chunk)]
-    jobs = [(i, s) for i in range(len(gs)) for s in specs]   # one unit per (chunk, schedule), in the serial order: 3 per chunk, 30 per grid point at final size
+    rp = reps(specs); jobs = [(i, s) for i in range(len(gs)) for s in specs if rp[s] == s]   # one unit per (chunk, distinct spec: a spec two named schedules share is read under both names, 191c), in the serial order: 3 per chunk, 30 per grid point at final size
     def unit(j):
         rec = {} if cap is not None else None
         with U.capping(rec):
@@ -333,7 +333,7 @@ def level1(ctx, specs, rng, n=N1, chunk=CHUNK, theta=None, workers=1, cap=None):
     outs = pmap(unit, jobs, workers)
     for _, rec in outs:
         for k, v in (rec or {}).items(): cap.setdefault(k, v)
-    ev = {s: cat([o for j, (o, _) in zip(jobs, outs) if j[1] == s]) for s in specs}
+    cs = {s: cat([o for j, (o, _) in zip(jobs, outs) if j[1] == s]) for s in specs if rp[s] == s}; ev = {s: cs[rp[s]] for s in specs}
     return samples(ev, ctx.ids, ctx.once, statics(ctx, th, seq)), {'paths': n, 'unfilled_paths': {s: int(e['unfilled'].sum()) for s, e in ev.items()}}
 
 

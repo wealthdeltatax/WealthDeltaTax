@@ -30,6 +30,13 @@ def n_workers(workers):
     return 1 if workers is None else (os.cpu_count() or 1) if workers == 0 else max(1, int(workers))
 
 
+def reps(specs):
+    """{name: the first name whose spec is equal} (191c): a spec that two named schedules share is one unit of work, computed once and read under both names."""
+    out = {}
+    for s, v in specs.items(): out[s] = next((r for r in out if out[r] == r and specs[r] == v), s)
+    return out
+
+
 def pmap(f, items, workers=1):
     global _F
     items, w = list(items), n_workers(workers)
