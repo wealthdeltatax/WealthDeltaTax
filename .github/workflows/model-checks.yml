@@ -484,9 +484,10 @@ jobs:
           path: partials
 
       - name: Unit
+        # 2 workers: level 1 at final size (10,000 paths) holds about 2.4 GB per worker plus the samples gathered so far; 4 workers ran the 16 GB runner out of memory (run 46150884109, five points lost to the runner's shutdown signal, 181c)
         run: |
           echo "+ run.py --unit ${{ matrix.unit }}"
-          python -I -c "import sys; sys.path.insert(0, 'model'); from model_v3 import run; run.main(sys.argv[1:])" --size "${{ needs.split-plan.outputs.size }}" --batch 25 --unit "${{ matrix.unit }}" --plan-file partials/plan.json --workers 4 --out partials
+          python -I -c "import sys; sys.path.insert(0, 'model'); from model_v3 import run; run.main(sys.argv[1:])" --size "${{ needs.split-plan.outputs.size }}" --batch 25 --unit "${{ matrix.unit }}" --plan-file partials/plan.json --workers 2 --out partials
 
       - name: Upload the partial
         if: always()
