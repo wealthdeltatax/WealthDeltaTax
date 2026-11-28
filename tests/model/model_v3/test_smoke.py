@@ -120,6 +120,19 @@ def test_accept_refuses_a_partial_file(good, tmp_path):
     f = tmp_path / 'p.json'; f.write_text(json.dumps(partial(json.loads(good[1].read_text()), ('level1', 'map'))))
     assert accept('--check', str(f)) != 0
 
+def test_a_rough_file_validates_for_refinement_and_is_refused_as_final_and_by_accept(good, tmp_path):   # 190c
+    from model_v3 import run
+    base, f = json.loads(good[1].read_text()), tmp_path / 'r.json'
+    d = partial(base, ('level1', 'map')); d['run']['size'] = 'rough'
+    def check(d, *flags): f.write_text(json.dumps(d)); return validate(f, *flags).returncode
+    assert check(d) == 0 and check(d, '--final') != 0 and accept('--check', str(f)) != 0   # validates; refused as final; refused by accept.sh
+    full = copy.deepcopy(base); full['run']['size'] = 'rough'
+    assert check(full, '--final') != 0 and accept('--check', str(f)) != 0                    # the size alone refuses it, with no run.parts
+    full['run']['size'] = 'big'; assert check(full) != 0                                      # only 'rough' is written there
+    assert run.SIZES['rough'][0] < run.SIZES['quick'][0] and run.SIZES['rough'][4] == 1
+    with pytest.raises(SystemExit) as e: run.main(['--size', 'rough', '--arm', 'legacy', '--out', str(tmp_path)])
+    assert 'household arm' in str(e.value)                                                   # the legacy arm reads the path draws: 20 paths would be noise
+
 def test_parts_list_must_include_map_and_use_the_four_names(tmp_path):
     from model_v3 import run
     for bad in ('level1', 'level1,bogus,map', ''):
