@@ -31,8 +31,48 @@ Changing which scenarios exist; changing a scenario's values (author's call); th
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Resume:**
-- **State:** draft
+- **Done:** decision recorded (author: dedupe anyway); dedupe by resolved spec in level 1, the tornado and the roots; byte-identical at smoke and `quick`; 33% of `quick` saved on this machine at workers 1; `bench.py` `quick_headlines` fixed; model_v3 suite 463 passed.
+- **Next:** author: the tie-break finding below (rule decision); the hosted-runner time (see the report); merge on request.
+- **Resume:** nothing pending in the code.
+- **State:** done, not merged
 <!-- progress:end -->
+
+
+## Is S_low = S_central by design? (decision)
+**Author, 2026-11-28 (asked in the session): dedupe anyway; report the tie-break as a finding; `choose` unchanged.**
+
+Evidence (`results/191c-evidence/named-{smoke,quick,final}.json`, from `model/studies/run-cost/named_specs.py`, which runs the plan's map as `run.py` does; the named schedules are chosen once, so they are the same at all five grid points; there is no per-point spec):
+- smoke (20 paths), quick (50) and final (1,000 paths): 27 grid points, 16 feasible under the manifest rule (closure at least 75%, M2 at most 2.0, M4a at least 0), and **all 16 have F1 = 100.0%**.
+- `choose` takes S_central as the maximum of (F1, -M2): a 16-way tie on F1 broken by the lowest M2. S_low is the lowest M2. So S_central = S_low in all three sizes: `tau_0 0.04, tau_m 0.5, k_ln 0.5, ratio 1.0` (the lowest-intensity corner). S_high is `tau_0 0.04, tau_m 0.9, k_ln 2, ratio 0.25`, different.
+- `architecture.md` 2.8 says "S_central is the feasible-map point with the highest closure share"; it gives no tie-break. The code's tie-break (lowest M2) is an implementation choice that makes S_central equal the low edge whenever F1 saturates. Finding for the author: with a saturated F1 plateau the central schedule is not central. Not changed here.
+- Output: all five points keep all three schedules, labelled as today. The dedupe is keyed on the resolved spec, so it stops duplicating by itself if the rule changes.
+
+## Change
+`pool.reps(specs)` maps each name to the first name with an equal spec. `runner.level1` makes one unit per (chunk, distinct spec); `sweeps.tornado` and `sweeps.breakeven_return` run one set of evaluations per distinct spec; every name reads its representative's result (same array objects, never written to). The unit list of the split run, the point list and the output are unchanged.
+
+## Measurements (this machine: 2 cores, 8 GB, `NPY_DISABLE_CPU_FEATURES=X86_V4`; run date fixed with `--run-date 2026-11-28`; before = origin/main `e276491` in a worktree, same session)
+| case | before | after | ratio | bytes |
+|---|---|---|---|---|
+| `quick`, workers 1 | 2,056 s | 1,380 s | 0.67 (33% saved) | `outputs.json` byte-identical (`cmp`) |
+| smoke, workers 1 (the two runs side by side, not a clean timing) | 444 s | 403 s | | byte-identical |
+- Workers 2: not measurable here. Two workers at 1,000 paths peak at 3.0 GB each and the before run was OOM-killed (`BrokenProcessPool`, as in 154c); not retried.
+- Final size: the map picks the same S_low = S_central at 1,000 paths (above), so the same share is expected; a `final` run was not made.
+- Hosted runner: see below.
+
+## Not covered (follow-up)
+The `o1e:SCHEDULE:A:B` draw units of the split run are per schedule and stay (the unit list must not change), so at 200 draws S_central's draws still repeat S_low's, in separate units. A merge-time reuse or a plan that lists the alias would remove it, with the unit list changed: the author's call (guru).
+
+```
+Change report
+- Task: 191c compute each distinct scenario spec once
+- Files changed: model/model_v3/runner/pool.py (`reps`); runner/runner.py (level 1 by distinct spec, still 368 lines); runner/sweeps.py (tornado and roots by distinct spec); model/studies/run-cost/bench.py (`quick_headlines` passes `--parts level1,map`); model/studies/run-cost/named_specs.py (the evidence script); tests/model/model_v3/test_pool.py (one test); model-specs/architecture.md (budget: test_pool.py 103 to 135 and the sums); results/speedup/ledger.md (row); results/191c-evidence/ (the three map results); this brief
+- What is different now: a spec two named schedules share is computed once; `quick` is 33% faster here with byte-identical output.
+- New or changed interfaces: `pool.reps(specs)`; none for the run script.
+- Acceptance criteria: quick and smoke byte-identical to a same-setting before-file: met (`cmp`, run date fixed). Split-run comparison still IDENTICAL: the split-run tests in the suite pass (463); `accept.sh` end to end not run. `fast` green on Actions: not run by me. Decision on S_low and S_central written with the two resolved specs: met (above). Time saved at quick size on the hosted runner: not measured by me (see below).
+- Deviations from the brief: the brief says `model/tools/bench.py`; the file is `model/studies/run-cost/bench.py`. The brief's "five scenario points" are the grid points; the named specs are chosen once, not per point (noted above). `architecture.md` budget raised (outside Touches, needed by `test_budget`). Not merge-clean with 153c (both raise the `test_pool.py` budget row and the totals); the second to merge takes upstream and re-applies its numbers.
+- Risks / follow-ups: (1) the tie-break finding: all feasible points have F1 = 100%, so S_central collapses onto S_low: the author's rule decision. (2) draw units of the split run still repeat (above). (3) workers 2 timing needs a bigger machine.
+- Instruction friction: none
+- Verification: tests/model/model_v3 not converge 463 passed; smoke and `quick` byte comparisons; the new test counts evaluations (one run per distinct spec) and checks bytes against a lone schedule. Not run: tools and gate suites (see below), Actions, `accept.sh`, `--final`.
+- Overview sections likely needing an update: the named-schedule rule (tie-break) if the author changes it
+- Commit / branch: see below, brief/191c-distinct-specs-once (not merged)
+```

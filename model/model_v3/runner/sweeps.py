@@ -28,7 +28,7 @@ import numpy as np
 
 from model_v3.core import returns as rt
 from model_v3.runner.out_sweeps import CLOSED, MARGINS, TOLS, of1
-from model_v3.runner.pool import pmap
+from model_v3.runner.pool import pmap, reps
 
 HEADS = ('M1', 'M2', 'M4a', 'M3')
 
@@ -117,12 +117,12 @@ def headline(e, name, hz):
 def tornado(ev, specs, rows, read, workers=1):
     """OT1 rows: dicts schedule, input, headline, horizon, low, high (swings against central), sorted within each (schedule, headline, horizon) by the larger
     absolute swing, descending. `rows` maps each input id to its register Row, `read` is the set of ids the evaluator reads; the others get 0.0 without a run."""
-    out, ins = [], [i for i in rows if i in read]
-    units = [(s, i, side) for s in specs for i, side in [(None, None)] + [(i, k) for i in ins for k in ('low', 'high')]]   # each is one evaluation, independent of the rest
+    out, ins, rp = [], [i for i in rows if i in read], reps(specs)   # a spec two schedules share is evaluated once (191c)
+    units = [(s, i, side) for s in specs if rp[s] == s for i, side in [(None, None)] + [(i, k) for i in ins for k in ('low', 'high')]]   # each is one evaluation, independent of the rest
     done = dict(zip(units, pmap(lambda u: ev(specs[u[0]]) if u[1] is None else ev(specs[u[0]], {u[1]: getattr(rows[u[1]], u[2])}), units, workers)))
     for s, spec in specs.items():
-        cen = done[s, None, None]
-        run = {i: {side: done[s, i, side] for side in ('low', 'high')} for i in ins}
+        cen = done[rp[s], None, None]
+        run = {i: {side: done[rp[s], i, side] for side in ('low', 'high')} for i in ins}
         for name in (h for h in HEADS if h in cen or h != 'M3'):          # the household arm holds no M3 (withheld, arm.WITHHELD_BY): the head is left out
             for hz in (('single',) if name == 'M3' else ('transition', 'short', 'long')):
                 grp = []
@@ -151,10 +151,11 @@ def breakeven_return(ev, specs, mean_id, lo=0.0, hi=15.0, draws=None, tol=1e-2, 
     """O1e: for each schedule the generator mean (percent a year) at which the short-window M1 is zero, other inputs central; with `draws` ({id: array}) one more
     root per draw, in the same order, for the range. Returns {schedule: (point, [roots over draws])}. `point` False leaves the point root out (a batch of draws of a split run, 183c; the point is None)."""
     n = len(next(iter(draws.values()))) if draws else 0
-    units = [(s, j) for s in specs for j in [None] * point + list(range(n))]   # one root each (a serial bisection); the roots are independent
+    rp = reps(specs)   # a spec two schedules share has one set of roots (191c)
+    units = [(s, j) for s in specs if rp[s] == s for j in [None] * point + list(range(n))]   # one root each (a serial bisection); the roots are independent
     over = lambda j: {} if j is None else {i: float(v[j]) for i, v in draws.items() if i != mean_id}
     roots = dict(zip(units, pmap(lambda u: breakeven(lambda m: _mean(ev(specs[u[0]], {**over(u[1]), mean_id: m})['M1']['short']), lo, hi, tol), units, workers)))
-    return {s: (roots[s, None] if point else None, [roots[s, j] for j in range(n)]) for s in specs}
+    return {s: (roots[rp[s], None] if point else None, [roots[rp[s], j] for j in range(n)]) for s in specs}
 
 
 def stress(ev, spec, mu, amps, T, period=10):

@@ -10,7 +10,7 @@ arrays by dtype, shape and buffer; the same rule as tests/model/model_v3/test_po
 NPY_DISABLE_CPU_FEATURES, git SHA (and whether the tree was dirty), worker count. `compare` prints per case the time ratio AFTER/BEFORE and `identical: yes/no` and exits 1
 if any common case is not identical; it refuses to compare files whose CPU model, numpy version or NPY_DISABLE_CPU_FEATURES differ unless `--force`, and says so.
 Default (small) cases: eval_hh_20 and eval_leg_20 (one evaluation, household and legacy arm, 20 paths); root_1_20 (one O1e root): about 40 s per pass on two cores.
-On request (--cases): tornado_1sched_20 (one schedule: 11 evaluations, about 2.5 min); level1_1sched_1000 (about 2 min); quick_headlines (needs run.py's --parts switch, brief 178c: unavailable before it); quick_full (run.py --size quick; the hash is of outputs.json with
+On request (--cases): tornado_1sched_20 (one schedule: 11 evaluations, about 2.5 min); level1_1sched_1000 (about 2 min); quick_headlines (quick with --parts level1,map, brief 178c; unavailable before it); quick_full (run.py --size quick; the hash is of outputs.json with
 the run date masked). A change that touches the tornado or level 1 runs those two as well.
 Set NPY_DISABLE_CPU_FEATURES=X86_V4 in the shell if you want to be sure: this script sets it with setdefault before numpy is imported, as model_v3.numerics does.
 """
@@ -106,7 +106,7 @@ def build_case(name, workers):
             from importlib import import_module
             run = import_module('model_v3.run')
             with tempfile.TemporaryDirectory() as d:
-                run.main(['--size', 'quick', '--parts', 'headlines', '--workers', str(workers), '--out', d])
+                run.main(['--size', 'quick', '--parts', 'level1,map', '--workers', str(workers), '--out', d])
                 b = (Path(d) / 'outputs.json').read_bytes()
             return mask_date(b).hex()
         return f, False
