@@ -57,7 +57,16 @@ Evidence (`results/191c-evidence/named-{smoke,quick,final}.json`, from `model/st
 | smoke, workers 1 (the two runs side by side, not a clean timing) | 444 s | 403 s | | byte-identical |
 - Workers 2: not measurable here. Two workers at 1,000 paths peak at 3.0 GB each and the before run was OOM-killed (`BrokenProcessPool`, as in 154c); not retried.
 - Final size: the map picks the same S_low = S_central at 1,000 paths (above), so the same share is expected; a `final` run was not made.
-- Hosted runner: see below.
+- Hosted runner (Actions `speed` job, `model-checks.yml` dispatched with `run_speed`, `quick`, workers 4, 4 cores, 15 GB; `quick` wall time; the CPU is assigned by the runner pool, so each pair is by CPU model):
+
+| CPU | before (base `e276491`) | after (this branch) | ratio |
+|---|---|---|---|
+| AMD EPYC 7763 | 1,058 s, 1,065 s | 751 s | 0.71 |
+| AMD EPYC 9V74 | 1,017 s | 577 s | 0.57 |
+| Xeon Platinum 8573C | not drawn | 815 s | |
+| AMD EPYC 9V45 | 595 s | not drawn | |
+
+Before-runs came from a throwaway branch at `e276491` (deleted). Runs of `main` itself are not a before: main had meanwhile merged 152c (one year loop for the household arm), which alone brings `quick` to about 500 s on the EPYC 9V74 (501 s, 507 s) and 726 s on the Xeon 8573C; this branch does not contain it, so the saving above and 152c's are separate and should stack (not measured together: rebase onto main first). One run per cell, so the ratios carry the pool's run-to-run noise.
 
 ## Not covered (follow-up)
 The `o1e:SCHEDULE:A:B` draw units of the split run are per schedule and stay (the unit list must not change), so at 200 draws S_central's draws still repeat S_low's, in separate units. A merge-time reuse or a plan that lists the alias would remove it, with the unit list changed: the author's call (guru).
@@ -68,11 +77,11 @@ Change report
 - Files changed: model/model_v3/runner/pool.py (`reps`); runner/runner.py (level 1 by distinct spec, still 368 lines); runner/sweeps.py (tornado and roots by distinct spec); model/studies/run-cost/bench.py (`quick_headlines` passes `--parts level1,map`); model/studies/run-cost/named_specs.py (the evidence script); tests/model/model_v3/test_pool.py (one test); model-specs/architecture.md (budget: test_pool.py 103 to 135 and the sums); results/speedup/ledger.md (row); results/191c-evidence/ (the three map results); this brief
 - What is different now: a spec two named schedules share is computed once; `quick` is 33% faster here with byte-identical output.
 - New or changed interfaces: `pool.reps(specs)`; none for the run script.
-- Acceptance criteria: quick and smoke byte-identical to a same-setting before-file: met (`cmp`, run date fixed). Split-run comparison still IDENTICAL: the split-run tests in the suite pass (463); `accept.sh` end to end not run. `fast` green on Actions: not run by me. Decision on S_low and S_central written with the two resolved specs: met (above). Time saved at quick size on the hosted runner: not measured by me (see below).
+- Acceptance criteria: quick and smoke byte-identical to a same-setting before-file: met (`cmp`, run date fixed). Split-run comparison still IDENTICAL: the split-run tests in the suite pass (463); `accept.sh` end to end not run. `fast` green on Actions: met (run 46163389475). Decision on S_low and S_central written with the two resolved specs: met (above). Time saved at quick size on the hosted runner: met: 0.71 on EPYC 7763 and 0.57 on EPYC 9V74 (table above); `fast` job green; the `accept` job (accept.sh whole) was still running when this was written.
 - Deviations from the brief: the brief says `model/tools/bench.py`; the file is `model/studies/run-cost/bench.py`. The brief's "five scenario points" are the grid points; the named specs are chosen once, not per point (noted above). `architecture.md` budget raised (outside Touches, needed by `test_budget`). Not merge-clean with 153c (both raise the `test_pool.py` budget row and the totals); the second to merge takes upstream and re-applies its numbers.
 - Risks / follow-ups: (1) the tie-break finding: all feasible points have F1 = 100%, so S_central collapses onto S_low: the author's rule decision. (2) draw units of the split run still repeat (above). (3) workers 2 timing needs a bigger machine.
 - Instruction friction: none
-- Verification: tests/model/model_v3 not converge 463 passed; smoke and `quick` byte comparisons; the new test counts evaluations (one run per distinct spec) and checks bytes against a lone schedule. Not run: tools and gate suites (see below), Actions, `accept.sh`, `--final`.
+- Verification: tests/model/model_v3 not converge 463 passed; smoke and `quick` byte comparisons; the new test counts evaluations (one run per distinct spec) and checks bytes against a lone schedule. Not run: the `accept` job's result, `--final`. Tools and gate suites: 33 passed.
 - Overview sections likely needing an update: the named-schedule rule (tie-break) if the author changes it
 - Commit / branch: see below, brief/191c-distinct-specs-once (not merged)
 ```
