@@ -268,8 +268,10 @@ def agent_table(briefs, fixed):
     rows = ['| Agent | Now | Next |', '|---|---|---|']
     for a in sorted(AGENTS):
         order = lane_order(briefs, a)
-        now = f'{order[0].id} ({short(order[0].title)})' if order else ('housekeeping, reviewing pushes' if a == '1' else 'free')
+        now = f'{order[0].id} ({short(order[0].title)})' if order else (fixed['agent1']['now'] if a == '1' else 'free')
         nxt = ', then '.join([', '.join(b.id for b in order[1:2])] + [', '.join(b.id for b in order[2:])]) if len(order) > 2 else (order[1].id if len(order) == 2 else '')
+        if a == '1' and not order:
+            nxt = fixed['agent1']['next']
         rows.append(f'| Agent {a}{" (guru prime)" if a == "1" else ""} | {now} | {nxt} |')
     order = lane_order(briefs, 'O')
     rows.append('| OpenAI agent (notes only) | %s | %s |' % (f'{order[0].id} ({short(order[0].title)})' if order else 'free', ', '.join(b.id for b in order[1:])))
