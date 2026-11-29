@@ -1,8 +1,8 @@
 # 208: Percentage-cut replacement rule and replacement time as the headline outcome
 
-- **Status:** hold; waits for 200c and for the 188g specification (and 207c for the release input)
+- **Status:** hold; waits for the 188g specification and 207c
 - **Agent:** none
-- **Needs:** 200c, 188g, 207c
+- **Needs:** 188g, 207c
 - **Length:** 2
 - **Author/date:** K. Ogata with the guru, 2026-11-29. A placeholder: the rule is fixed by 188g
 - **Depends on:** 188g, 207c, 204r (precedents for step size and order), 206r (the historical bands)

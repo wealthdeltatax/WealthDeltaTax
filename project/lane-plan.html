@@ -262,9 +262,9 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "" },
-    { id: "3", name: "Agent 3", note: "210r (Verify the sources the papers will cite)" },
-    { id: "4", name: "Agent 4", note: "" },
-    { id: "5", name: "Agent 5", note: "" },
+    { id: "3", name: "Agent 3", note: "" },
+    { id: "4", name: "Agent 4", note: "210r (Verify the sources the papers will cite)" },
+    { id: "5", name: "Agent 5", note: "211c (Repo health)" },
     { id: "6", name: "Agent 6", note: "" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "decisions for 188g" },
@@ -278,7 +278,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "207c", lane: "G", at: 0, len: 2, st: "hold", t: "Fund cap and excess release (switch, default off)", needs: [{ id: "188g" }], why: "Implement the fund as 188g specifies it: the short and long reserves sized by A, the fund capped at short plus long, every pound above the cap released to tax replacement.", files: "" },
     { id: "208c", lane: "G", at: 0, len: 2, st: "hold", t: "Percentage-cut replacement rule and replacement time as the headline outcome", needs: [{ id: "188g" }, { id: "207c" }], why: "Replace the one-tax-at-a-time trigger with one rule for all taxes: each year the released relief reduces each tax by a percentage set by the governing council (weights as 188g defines), the six double-counting taxes first and income tax, NI and VAT after, the long reserve smoothing the pace.", files: "" },
     { id: "209c", lane: "G", at: 0, len: 1, st: "hold", t: "Retired-tax switch: taxes that follow household wealth (per tax)", needs: [{ id: "188g" }], why: "A switch that lets each retired tax follow household wealth (or stay at a fixed share of GDP), per tax, with the elasticity from 206r.", files: "" },
-    { id: "210r", lane: "3", at: 0, len: 2, st: "ready", t: "Verify the sources the papers will cite (research lane)", needs: [], why: "The author will cite this research in papers.", files: "" }
+    { id: "210r", lane: "4", at: 0, len: 2, st: "under", t: "Verify the sources the papers will cite (research lane)", needs: [], why: "The author will cite this research in papers.", files: "" },
+    { id: "211c", lane: "5", at: 0, len: 2, st: "ready", t: "Repo health: the code guides for model v3, the test runner and the stale legacy files", needs: [], why: "The code agent's reference guides still teach the removed models, and the test runner and the tripwire cost agents time in five sessions (the friction triage).", files: "" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });

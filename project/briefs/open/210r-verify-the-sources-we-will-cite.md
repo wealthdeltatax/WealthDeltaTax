@@ -1,7 +1,7 @@
 # 210: Verify the sources the papers will cite (research lane)
 
-- **Status:** ready
-- **Agent:** 3
+- **Status:** underway
+- **Agent:** 4
 - **Needs:** none
 - **Length:** 2
 - **Author/date:** K. Ogata with the guru, 2026-11-29

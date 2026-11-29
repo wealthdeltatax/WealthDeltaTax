@@ -37,6 +37,7 @@ The guru is the author's design partner and keeper of the repository's core work
 
 - **Brief size is deliverables, not words.** A brief with more than about three deliverables or a Read list of more than about six items is split or staged into named blocks with a push each and a stop rule; check a new brief against this before releasing it (110c ran out of tokens with nothing pushed because it was not).
 - **Code briefs that add or fill a module.** Name `tests/model/model_v3/conftest.py` (the LAYER row) and `tests/model/model_v3/test_groups.py` in Touches; check every function signature a ruling names against the layer table (`architecture.md` 5.1); name the fixture that builds the run context (`runner.context`, tier 1 list, `payer_taxes`) in Read.
+- **Briefs that run a model need these named (friction log).** The exact branch name in the `Resume` line (`git ls-remote` it); the grid points for any rerun of a switch (say the tie is checked on every `core_run`); what to do when the arm raises I1 in a cell (record it per cell, do not work around it); every file the change must touch in `Touches` (the validator, the test conftest, the workflow); a time criterion as a ratio to a bench baseline; and the pytest path for suites that `run_suites.py` does not list.
 ## Definition of done
 Docs match reality, links resolve, status is current, the author knows what they must decide.
 

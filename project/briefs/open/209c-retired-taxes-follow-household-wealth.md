@@ -1,8 +1,8 @@
 # 209: Retired-tax switch: taxes that follow household wealth (per tax)
 
-- **Status:** hold; waits for 200c and for the 188g specification
+- **Status:** hold; waits for the 188g specification
 - **Agent:** none
-- **Needs:** 200c, 188g
+- **Needs:** 188g
 - **Length:** 1
 - **Author/date:** K. Ogata with the guru, 2026-11-29. A placeholder: which taxes follow wealth is decided by 188g from 206r
 - **Depends on:** 188g, 206r (per-tax link to wealth), 175r (history)

@@ -29,7 +29,8 @@ By path; where a task crosses a line, name one change owner and the other role a
 - Branch only from a fresh main: `git fetch`, then `git checkout main && git reset --hard origin/main` (nothing of yours on local main), then branch. Do not rely on a local main you have not just reset.
 - Never pipe `git rebase`, `git push` or `git merge` through `tail` or `head`: the pipe hides the exit code and the next command runs mid-conflict. Run it bare, then `git status -sb`. After a merge to `main`, do not rebase older commits onto it; if a rebase replays commits already merged, `git rebase --abort` and fast-forward instead.
 - `project/STATUS.md` and `project/lane-plan.html` are edited by several agents and conflict often. Fetch immediately before editing them, keep the edit to your own lines, and on a conflict take upstream and reapply your lines. Do not resolve by keeping both sides.
-- A stop-hook warning of unpushed commits is checked, not trusted: `git ls-remote origin <branch>` against `git rev-parse HEAD`. If they match, say it is stale and do not re-push.
+- **Session start in a shallow clone (every code, research or web session):** the clone tracks `main` only, so a pushed branch has no `origin/<branch>` ref and the stop hook reports it as unpushed. Run once: `git config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'`, then `git fetch --depth=50 origin`. Push the branch with `git push -u origin HEAD`. A session that rebases, runs the tripwire or builds the pack needs full history: `git fetch --unshallow origin`.
+- A stop-hook warning of unpushed commits that appears anyway is checked silently (`git ls-remote origin <branch>` against `git rev-parse HEAD`). If they match, do nothing and do not mention it in the reply or the change report; report it only when they differ.
 - Commit message: `type(scope): imperative summary`; types `feat fix refactor docs chore perf`. Stage specific files; one logical change per commit.
 
 ## Auto-merge
