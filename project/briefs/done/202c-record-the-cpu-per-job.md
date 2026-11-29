@@ -1,6 +1,6 @@
 # 202: Record the CPU of every Actions job in its summary
 
-- **Status:** ready
+- **Status:** done, merged 2026-11-29
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 1

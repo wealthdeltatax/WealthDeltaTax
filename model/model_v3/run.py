@@ -9,7 +9,7 @@ import numpy as np
 import yaml
 from model_v3.core import pack as pk, returns as rt, support as U
 from model_v3.out import assemble as asm, split as sp, writer as wr
-from model_v3.runner import out_sweeps as osw, runner as R, sweeps as S
+from model_v3.runner import out_sweeps as osw, runner as R, sweeps as S, flow_switches as fsw
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST, INPUTS, LEVERS = ROOT / 'model-specs/outputs.yml', ROOT / 'data/input-register/inputs.json', ROOT / 'model/model_v3/levers.json'
 HH_INPUTS, PACKS = ROOT / 'results/cell-baseline/inputs_used.json', ROOT / 'data/country-packs'   # the pack folder is found, never named (R11)
@@ -63,7 +63,7 @@ def run_point(ctx, inp, pt, named, man, n1, n2p, seed, w=1, parts=PARTS):
     with U.capping(cap):   # a comparator that cannot raise its target stays at the cap and is recorded (the first record, level 1's, stands): the point is labelled, never repaired
         smp, info = R.level1(cp, named, st['level1_paths'], n=n1, workers=w, cap=cap) if 'level1' in parts else ({}, dict(unfilled_paths=dict(S_central=0)))
         eps = st['tornado_crn'].standard_normal((R.T, n2p)); ev = R.make_ev(cp, eps, heads=True)   # the tornado reads headlines only (151c)
-        smp.update(osw.ot1(S.tornado(ev, named, {i: cp.reg[i] for i in cp.tier1}, R.reads(cp), workers=w)) if 'tornado' in parts else {})
+        smp.update(osw.ot1(S.tornado(ev, named, {i: cp.reg[i] for i in cp.tier1}, R.reads(cp), workers=w, same=set() if fsw.reads_paths(cp.arm) else set(R.RET.values()))) if 'tornado' in parts else {})
     ents = asm.entries(man)
     smp.update({o: {k: reduce(o, ents[o]['summary'], k[3], v) for k, v in smp[o].items()} for o in smp if ents[o]['summary'] == 'point' or o in ('OR1', 'OT1')})
     hold = HELD if pt else {}; [smp.pop(o, None) for o in hold]   # household arm: nothing is computed for a held id

@@ -56,6 +56,12 @@ def gdp_paths(a):
     return v
 
 
+def reads_paths(arm):
+    """198c: whether a run of this arm reads the market paths `g`: the legacy arm does; the household arm only under `paths`, `fund_return` market or `gdp_paths` on (otherwise a change of the return rows leaves its result as it was)."""
+    a = {'arm': arm} if isinstance(arm, str) else arm
+    return a['arm'] != 'household' or bool(a.get('paths')) or a.get('fund_return', 'safe') != 'safe' or gdp_paths(a) != 'off'
+
+
 def gdp(arm, theta, g, gdp_g, rng):
     """The (T, P) GDP-per-head growth of a run on the market paths `g` (T, P): `gdp_g` itself when `gdp_paths` is off (the same array, nothing moves), else `gdp_g + SD x`, with x a standard AR(1)
     (lag-1 PHI, stationary start) whose innovation is RHO times the market's (recovered from `g` at the draw's market mean, sd and lag-1, the recursion of `runner.paths`) plus an independent one from `rng('gdp_paths')`."""

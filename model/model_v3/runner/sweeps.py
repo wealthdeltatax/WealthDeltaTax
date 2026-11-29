@@ -128,15 +128,15 @@ def headline(e, name, hz):
     return _mean(e[name][hz] if name == 'M1' else e[name][hz]['overall'])
 
 
-def tornado(ev, specs, rows, read, workers=1):
+def tornado(ev, specs, rows, read, workers=1, same=()):
     """OT1 rows: dicts schedule, input, headline, horizon, low, high (swings against central), sorted within each (schedule, headline, horizon) by the larger
-    absolute swing, descending. `rows` maps each input id to its register Row, `read` is the set of ids the evaluator reads; the others get 0.0 without a run."""
+    absolute swing, descending. `rows` maps each input id to its register Row, `read` is the set of ids the evaluator reads; the others get 0.0 without a run. `same` (198c): ids of `read` whose evaluation is the central one (the household arm's return rows when it does not read the paths, `flow_switches.reads_paths`): not run, their runs are the central one."""
     out, ins, rp = [], [i for i in rows if i in read], reps(specs)   # a spec two schedules share is evaluated once (191c)
-    units = [(s, i, side) for s in specs if rp[s] == s for i, side in [(None, None)] + [(i, k) for i in ins for k in ('low', 'high')]]   # each is one evaluation, independent of the rest
+    units = [(s, i, side) for s in specs if rp[s] == s for i, side in [(None, None)] + [(i, k) for i in ins if i not in same for k in ('low', 'high')]]   # each is one evaluation, independent of the rest
     done = dict(zip(units, pmap(lambda u: ev(specs[u[0]]) if u[1] is None else ev(specs[u[0]], {u[1]: getattr(rows[u[1]], u[2])}), units, workers)))
     for s, spec in specs.items():
         cen = done[rp[s], None, None]
-        run = {i: {side: done[rp[s], i, side] for side in ('low', 'high')} for i in ins}
+        run = {i: {side: cen if i in same else done[rp[s], i, side] for side in ('low', 'high')} for i in ins}
         for name in (h for h in HEADS if h in cen or h != 'M3'):          # the household arm holds no M3 (withheld, arm.WITHHELD_BY): the head is left out
             for hz in (('single',) if name == 'M3' else ('transition', 'short', 'long')):
                 grp = []

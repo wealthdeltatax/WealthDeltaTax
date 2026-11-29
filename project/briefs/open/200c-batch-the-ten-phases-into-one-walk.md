@@ -2,7 +2,7 @@
 
 - **Status:** ready
 - **Agent:** 2
-- **Needs:** ~198c
+- **Needs:** none
 - **Length:** 1
 - **Author/date:** K. Ogata with the guru, 2026-11-29
 - **Depends on:** 197c (merged: idea (e), the estimate and the profile), 192c, 193c, 195c (merged). 198c (tornado call count, Agent 5) is in the same loop: read its findings note before starting and say if it already batches anything
