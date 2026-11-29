@@ -1,0 +1,379 @@
+tax,driver,window,form,lag,n,first_year,last_year,corr,slope,slope_unit,ols_lo95,ols_hi95,hac_lo95,hac_hi95,slope_per_sd,r2,hac_excludes_zero
+corporation_tax,wealth,common,change,0,21,2000,2020,-0.12,-0.569,points of GDP per unit log change,-2.795,+1.656,-2.258,+1.119,-0.029,0.01,no
+corporation_tax,wealth,common,change,1,21,2000,2020,+0.41,+2.281,points of GDP per unit log change,-0.164,+4.725,-0.041,+4.603,+0.098,0.17,no
+corporation_tax,wealth,common,change,2,21,2000,2020,-0.14,-0.723,points of GDP per unit log change,-3.172,+1.725,-2.954,+1.508,-0.034,0.02,no
+corporation_tax,wealth,common,level,0,21,2000,2020,-0.31,-0.195,points of GDP per 1.0 of wealth/GDP,-0.484,+0.093,-0.422,+0.031,-0.086,0.10,no
+corporation_tax,wealth,common,level,1,21,2000,2020,-0.19,-0.137,points of GDP per 1.0 of wealth/GDP,-0.484,+0.210,-0.416,+0.142,-0.052,0.03,no
+corporation_tax,wealth,common,level,2,21,2000,2020,-0.23,-0.166,points of GDP per 1.0 of wealth/GDP,-0.496,+0.164,-0.454,+0.122,-0.065,0.06,no
+corporation_tax,wealth,own,change,0,23,1998,2020,-0.12,-0.570,points of GDP per unit log change,-2.658,+1.518,-2.154,+1.014,-0.030,0.02,no
+corporation_tax,wealth,own,change,1,22,1999,2020,+0.47,+2.507,points of GDP per unit log change,+0.300,+4.714,+0.668,+4.346,+0.114,0.22,yes
+corporation_tax,wealth,own,change,2,21,2000,2020,-0.14,-0.723,points of GDP per unit log change,-3.172,+1.725,-2.954,+1.508,-0.034,0.02,no
+corporation_tax,wealth,own,level,0,24,1997,2020,-0.53,-0.342,points of GDP per 1.0 of wealth/GDP,-0.580,-0.103,-0.595,-0.088,-0.174,0.29,yes
+corporation_tax,wealth,own,level,1,23,1998,2020,-0.41,-0.286,points of GDP per 1.0 of wealth/GDP,-0.576,+0.005,-0.589,+0.017,-0.127,0.17,no
+corporation_tax,wealth,own,level,2,22,1999,2020,-0.41,-0.289,points of GDP per 1.0 of wealth/GDP,-0.589,+0.010,-0.642,+0.064,-0.127,0.17,no
+corporation_tax,house,common,change,0,21,2000,2020,-0.04,-0.182,points of GDP per unit log change,-2.237,+1.873,-2.869,+2.505,-0.010,0.00,no
+corporation_tax,house,common,change,1,21,2000,2020,+0.21,+0.928,points of GDP per unit log change,-1.134,+2.990,-1.257,+3.113,+0.051,0.04,no
+corporation_tax,house,common,change,2,21,2000,2020,+0.19,+0.870,points of GDP per unit log change,-1.235,+2.976,-1.799,+3.540,+0.047,0.04,no
+corporation_tax,house,common,level,0,21,2000,2020,+0.20,+0.583,points of GDP per 1.0 of index (2010 = 1),-0.767,+1.933,-1.887,+3.052,+0.056,0.04,no
+corporation_tax,house,common,level,1,21,2000,2020,+0.23,+0.553,points of GDP per 1.0 of index (2010 = 1),-0.585,+1.690,-1.471,+2.577,+0.063,0.05,no
+corporation_tax,house,common,level,2,21,2000,2020,+0.14,+0.299,points of GDP per 1.0 of index (2010 = 1),-0.712,+1.311,-1.173,+1.772,+0.039,0.02,no
+corporation_tax,house,own,change,0,42,1979,2020,+0.13,+0.602,points of GDP per unit log change,-0.833,+2.037,-1.571,+2.775,+0.036,0.02,no
+corporation_tax,house,own,change,1,42,1979,2020,+0.11,+0.499,points of GDP per unit log change,-0.963,+1.960,-1.104,+2.101,+0.030,0.01,no
+corporation_tax,house,own,change,2,42,1979,2020,-0.07,-0.315,points of GDP per unit log change,-1.745,+1.114,-1.764,+1.134,-0.019,0.00,no
+corporation_tax,house,own,level,0,43,1978,2020,+0.15,+0.507,points of GDP per 1.0 of index (2010 = 1),-0.565,+1.578,-1.321,+2.334,+0.068,0.02,no
+corporation_tax,house,own,level,1,43,1978,2020,+0.08,+0.286,points of GDP per 1.0 of index (2010 = 1),-0.802,+1.374,-1.437,+2.009,+0.038,0.01,no
+corporation_tax,house,own,level,2,43,1978,2020,-0.04,-0.131,points of GDP per 1.0 of index (2010 = 1),-1.226,+0.965,-1.697,+1.435,-0.017,0.00,no
+corporation_tax,equity,common,change,0,21,2000,2020,+0.33,+0.500,points of GDP per unit log change,-0.178,+1.177,-0.206,+1.205,+0.080,0.11,no
+corporation_tax,equity,common,change,1,21,2000,2020,+0.44,+0.639,points of GDP per unit log change,+0.009,+1.268,+0.042,+1.235,+0.105,0.19,yes
+corporation_tax,equity,common,change,2,21,2000,2020,-0.16,-0.229,points of GDP per unit log change,-0.924,+0.466,-0.803,+0.345,-0.037,0.02,no
+corporation_tax,equity,common,level,0,21,2000,2020,+0.45,+0.872,points of GDP per 1.0 of index (2010 = 1),+0.049,+1.694,+0.233,+1.510,+0.126,0.21,yes
+corporation_tax,equity,common,level,1,21,2000,2020,+0.48,+0.677,points of GDP per 1.0 of index (2010 = 1),+0.091,+1.264,+0.394,+0.961,+0.135,0.24,yes
+corporation_tax,equity,common,level,2,21,2000,2020,+0.19,+0.244,points of GDP per 1.0 of index (2010 = 1),-0.367,+0.855,-0.242,+0.730,+0.052,0.04,no
+corporation_tax,equity,own,change,0,42,1979,2020,+0.24,+0.467,points of GDP per unit log change,-0.124,+1.058,-0.138,+1.071,+0.067,0.06,no
+corporation_tax,equity,own,change,1,42,1979,2020,+0.37,+0.709,points of GDP per unit log change,+0.147,+1.271,+0.249,+1.169,+0.102,0.14,yes
+corporation_tax,equity,own,change,2,42,1979,2020,+0.12,+0.232,points of GDP per unit log change,-0.360,+0.824,-0.406,+0.869,+0.034,0.02,no
+corporation_tax,equity,own,level,0,43,1978,2020,+0.62,+1.272,points of GDP per 1.0 of index (2010 = 1),+0.766,+1.778,+0.718,+1.826,+0.288,0.39,yes
+corporation_tax,equity,own,level,1,43,1978,2020,+0.63,+1.264,points of GDP per 1.0 of index (2010 = 1),+0.767,+1.762,+0.628,+1.901,+0.290,0.39,yes
+corporation_tax,equity,own,level,2,43,1978,2020,+0.52,+1.017,points of GDP per 1.0 of index (2010 = 1),+0.489,+1.546,+0.222,+1.812,+0.241,0.27,yes
+corporation_tax,gdp,common,change,0,21,2000,2020,+0.44,+3.616,points of GDP per unit log change,+0.102,+7.130,+0.330,+6.902,+0.106,0.20,yes
+corporation_tax,gdp,common,change,1,21,2000,2020,+0.05,+0.704,points of GDP per unit log change,-6.420,+7.828,-6.802,+8.209,+0.011,0.00,no
+corporation_tax,gdp,common,change,2,21,2000,2020,-0.08,-1.250,points of GDP per unit log change,-8.342,+5.841,-7.969,+5.468,-0.020,0.01,no
+corporation_tax,gdp,own,change,0,42,1979,2020,+0.23,+1.502,points of GDP per unit log change,-0.533,+3.537,-0.819,+3.823,+0.063,0.05,no
+corporation_tax,gdp,own,change,1,41,1980,2020,+0.05,+0.406,points of GDP per unit log change,-2.036,+2.848,-2.008,+2.819,+0.015,0.00,no
+corporation_tax,gdp,own,change,2,40,1981,2020,-0.03,-0.200,points of GDP per unit log change,-2.666,+2.266,-2.314,+1.915,-0.007,0.00,no
+capital_gains_tax,wealth,common,change,0,21,2000,2020,-0.34,-0.664,points of GDP per unit log change,-1.560,+0.232,-2.202,+0.874,-0.034,0.11,no
+capital_gains_tax,wealth,common,change,1,21,2000,2020,+0.65,+1.550,points of GDP per unit log change,+0.691,+2.408,+0.474,+2.625,+0.067,0.43,yes
+capital_gains_tax,wealth,common,change,2,21,2000,2020,-0.02,-0.034,points of GDP per unit log change,-1.083,+1.015,-0.469,+0.401,-0.002,0.00,no
+capital_gains_tax,wealth,common,level,0,21,2000,2020,+0.62,+0.163,points of GDP per 1.0 of wealth/GDP,+0.064,+0.261,+0.055,+0.270,+0.071,0.39,yes
+capital_gains_tax,wealth,common,level,1,21,2000,2020,+0.76,+0.230,points of GDP per 1.0 of wealth/GDP,+0.134,+0.325,+0.130,+0.330,+0.087,0.57,yes
+capital_gains_tax,wealth,common,level,2,21,2000,2020,+0.69,+0.202,points of GDP per 1.0 of wealth/GDP,+0.101,+0.304,+0.111,+0.294,+0.080,0.48,yes
+capital_gains_tax,wealth,own,change,0,23,1998,2020,-0.30,-0.566,points of GDP per unit log change,-1.379,+0.246,-1.914,+0.781,-0.029,0.09,no
+capital_gains_tax,wealth,own,change,1,22,1999,2020,+0.59,+1.297,points of GDP per unit log change,+0.477,+2.117,+0.109,+2.485,+0.059,0.35,yes
+capital_gains_tax,wealth,own,change,2,21,2000,2020,-0.02,-0.034,points of GDP per unit log change,-1.083,+1.015,-0.469,+0.401,-0.002,0.00,no
+capital_gains_tax,wealth,own,level,0,24,1997,2020,+0.67,+0.151,points of GDP per 1.0 of wealth/GDP,+0.078,+0.224,+0.084,+0.219,+0.077,0.45,yes
+capital_gains_tax,wealth,own,level,1,23,1998,2020,+0.74,+0.188,points of GDP per 1.0 of wealth/GDP,+0.110,+0.266,+0.098,+0.278,+0.084,0.55,yes
+capital_gains_tax,wealth,own,level,2,22,1999,2020,+0.68,+0.178,points of GDP per 1.0 of wealth/GDP,+0.090,+0.267,+0.086,+0.271,+0.078,0.47,yes
+capital_gains_tax,house,common,change,0,21,2000,2020,+0.15,+0.269,points of GDP per unit log change,-0.594,+1.131,-0.827,+1.365,+0.015,0.02,no
+capital_gains_tax,house,common,change,1,21,2000,2020,+0.18,+0.328,points of GDP per unit log change,-0.553,+1.208,-0.655,+1.311,+0.018,0.03,no
+capital_gains_tax,house,common,change,2,21,2000,2020,-0.21,-0.401,points of GDP per unit log change,-1.290,+0.489,-0.956,+0.154,-0.022,0.04,no
+capital_gains_tax,house,common,level,0,21,2000,2020,+0.17,+0.201,points of GDP per 1.0 of index (2010 = 1),-0.360,+0.763,-0.268,+0.671,+0.019,0.03,no
+capital_gains_tax,house,common,level,1,21,2000,2020,+0.24,+0.244,points of GDP per 1.0 of index (2010 = 1),-0.224,+0.712,-0.098,+0.585,+0.028,0.06,no
+capital_gains_tax,house,common,level,2,21,2000,2020,+0.27,+0.236,points of GDP per 1.0 of index (2010 = 1),-0.171,+0.643,-0.104,+0.575,+0.031,0.07,no
+capital_gains_tax,house,own,change,0,42,1979,2020,+0.21,+0.281,points of GDP per unit log change,-0.137,+0.699,-0.165,+0.726,+0.017,0.04,no
+capital_gains_tax,house,own,change,1,42,1979,2020,+0.15,+0.204,points of GDP per unit log change,-0.225,+0.633,-0.207,+0.614,+0.012,0.02,no
+capital_gains_tax,house,own,change,2,42,1979,2020,-0.14,-0.183,points of GDP per unit log change,-0.602,+0.237,-0.475,+0.110,-0.011,0.02,no
+capital_gains_tax,house,own,level,0,43,1978,2020,+0.57,+0.457,points of GDP per 1.0 of index (2010 = 1),+0.248,+0.665,+0.133,+0.781,+0.062,0.32,yes
+capital_gains_tax,house,own,level,1,43,1978,2020,+0.50,+0.403,points of GDP per 1.0 of index (2010 = 1),+0.181,+0.624,+0.137,+0.669,+0.054,0.25,yes
+capital_gains_tax,house,own,level,2,43,1978,2020,+0.40,+0.323,points of GDP per 1.0 of index (2010 = 1),+0.088,+0.559,+0.047,+0.599,+0.043,0.16,yes
+capital_gains_tax,equity,common,change,0,21,2000,2020,-0.38,-0.239,points of GDP per unit log change,-0.522,+0.043,-0.753,+0.274,-0.038,0.14,no
+capital_gains_tax,equity,common,change,1,21,2000,2020,+0.64,+0.395,points of GDP per unit log change,+0.166,+0.624,+0.060,+0.730,+0.065,0.41,yes
+capital_gains_tax,equity,common,change,2,21,2000,2020,+0.10,+0.063,points of GDP per unit log change,-0.234,+0.360,-0.087,+0.213,+0.010,0.01,no
+capital_gains_tax,equity,common,level,0,21,2000,2020,-0.20,-0.159,points of GDP per 1.0 of index (2010 = 1),-0.533,+0.215,-0.532,+0.214,-0.023,0.04,no
+capital_gains_tax,equity,common,level,1,21,2000,2020,+0.08,+0.047,points of GDP per 1.0 of index (2010 = 1),-0.230,+0.323,-0.204,+0.297,+0.009,0.01,no
+capital_gains_tax,equity,common,level,2,21,2000,2020,-0.13,-0.069,points of GDP per 1.0 of index (2010 = 1),-0.325,+0.186,-0.280,+0.141,-0.015,0.02,no
+capital_gains_tax,equity,own,change,0,42,1979,2020,-0.34,-0.190,points of GDP per unit log change,-0.359,-0.021,-0.506,+0.126,-0.027,0.11,no
+capital_gains_tax,equity,own,change,1,42,1979,2020,+0.53,+0.294,points of GDP per unit log change,+0.142,+0.447,+0.050,+0.538,+0.042,0.28,yes
+capital_gains_tax,equity,own,change,2,42,1979,2020,+0.07,+0.038,points of GDP per unit log change,-0.138,+0.213,-0.063,+0.138,+0.006,0.00,no
+capital_gains_tax,equity,own,level,0,43,1978,2020,-0.06,-0.030,points of GDP per 1.0 of index (2010 = 1),-0.181,+0.121,-0.186,+0.126,-0.007,0.00,no
+capital_gains_tax,equity,own,level,1,43,1978,2020,+0.16,+0.078,points of GDP per 1.0 of index (2010 = 1),-0.070,+0.225,-0.052,+0.207,+0.018,0.03,no
+capital_gains_tax,equity,own,level,2,43,1978,2020,+0.13,+0.059,points of GDP per 1.0 of index (2010 = 1),-0.084,+0.203,-0.063,+0.182,+0.014,0.02,no
+capital_gains_tax,gdp,common,change,0,21,2000,2020,+0.11,+0.377,points of GDP per unit log change,-1.275,+2.030,-2.077,+2.832,+0.011,0.01,no
+capital_gains_tax,gdp,common,change,1,21,2000,2020,+0.35,+2.225,points of GDP per unit log change,-0.604,+5.054,-0.989,+5.439,+0.036,0.12,no
+capital_gains_tax,gdp,common,change,2,21,2000,2020,-0.18,-1.101,points of GDP per unit log change,-4.072,+1.871,-3.020,+0.818,-0.018,0.03,no
+capital_gains_tax,gdp,own,change,0,42,1979,2020,+0.00,+0.002,points of GDP per unit log change,-0.615,+0.619,-0.695,+0.699,+0.000,0.00,no
+capital_gains_tax,gdp,own,change,1,41,1980,2020,+0.07,+0.145,points of GDP per unit log change,-0.573,+0.864,-0.454,+0.745,+0.005,0.00,no
+capital_gains_tax,gdp,own,change,2,40,1981,2020,-0.19,-0.434,points of GDP per unit log change,-1.155,+0.287,-0.880,+0.012,-0.016,0.04,no
+inheritance_tax,wealth,common,change,0,21,2000,2020,+0.50,+0.205,points of GDP per unit log change,+0.035,+0.374,+0.028,+0.381,+0.011,0.25,yes
+inheritance_tax,wealth,common,change,1,21,2000,2020,+0.51,+0.249,points of GDP per unit log change,+0.048,+0.450,+0.148,+0.350,+0.011,0.26,yes
+inheritance_tax,wealth,common,change,2,21,2000,2020,-0.14,-0.063,points of GDP per unit log change,-0.277,+0.150,-0.160,+0.033,-0.003,0.02,no
+inheritance_tax,wealth,common,level,0,21,2000,2020,+0.60,+0.042,points of GDP per 1.0 of wealth/GDP,+0.015,+0.069,+0.023,+0.060,+0.018,0.36,yes
+inheritance_tax,wealth,common,level,1,21,2000,2020,+0.59,+0.048,points of GDP per 1.0 of wealth/GDP,+0.017,+0.079,+0.021,+0.075,+0.018,0.35,yes
+inheritance_tax,wealth,common,level,2,21,2000,2020,+0.45,+0.035,points of GDP per 1.0 of wealth/GDP,+0.001,+0.068,+0.011,+0.058,+0.014,0.20,yes
+inheritance_tax,wealth,own,change,0,23,1998,2020,+0.48,+0.187,points of GDP per unit log change,+0.032,+0.342,+0.014,+0.360,+0.010,0.23,yes
+inheritance_tax,wealth,own,change,1,22,1999,2020,+0.52,+0.237,points of GDP per unit log change,+0.057,+0.418,+0.160,+0.315,+0.011,0.27,yes
+inheritance_tax,wealth,own,change,2,21,2000,2020,-0.14,-0.063,points of GDP per unit log change,-0.277,+0.150,-0.160,+0.033,-0.003,0.02,no
+inheritance_tax,wealth,own,level,0,24,1997,2020,+0.65,+0.039,points of GDP per 1.0 of wealth/GDP,+0.019,+0.059,+0.028,+0.050,+0.020,0.43,yes
+inheritance_tax,wealth,own,level,1,23,1998,2020,+0.62,+0.042,points of GDP per 1.0 of wealth/GDP,+0.017,+0.066,+0.024,+0.060,+0.019,0.38,yes
+inheritance_tax,wealth,own,level,2,22,1999,2020,+0.45,+0.031,points of GDP per 1.0 of wealth/GDP,+0.002,+0.059,+0.010,+0.051,+0.013,0.20,yes
+inheritance_tax,house,common,change,0,21,2000,2020,+0.46,+0.170,points of GDP per unit log change,+0.011,+0.330,-0.088,+0.429,+0.010,0.21,no
+inheritance_tax,house,common,change,1,21,2000,2020,+0.07,+0.025,points of GDP per unit log change,-0.159,+0.209,-0.068,+0.118,+0.001,0.00,no
+inheritance_tax,house,common,change,2,21,2000,2020,+0.02,+0.007,points of GDP per unit log change,-0.180,+0.195,-0.131,+0.146,+0.000,0.00,no
+inheritance_tax,house,common,level,0,21,2000,2020,+0.37,+0.118,points of GDP per 1.0 of index (2010 = 1),-0.022,+0.259,+0.022,+0.215,+0.011,0.14,yes
+inheritance_tax,house,common,level,1,21,2000,2020,+0.17,+0.045,points of GDP per 1.0 of index (2010 = 1),-0.082,+0.171,-0.056,+0.145,+0.005,0.03,no
+inheritance_tax,house,common,level,2,21,2000,2020,+0.03,+0.007,points of GDP per 1.0 of index (2010 = 1),-0.105,+0.120,-0.120,+0.134,+0.001,0.00,no
+inheritance_tax,house,own,change,0,42,1979,2020,+0.30,+0.086,points of GDP per unit log change,-0.003,+0.174,-0.025,+0.196,+0.005,0.09,no
+inheritance_tax,house,own,change,1,42,1979,2020,+0.01,+0.002,points of GDP per unit log change,-0.092,+0.096,-0.053,+0.057,+0.000,0.00,no
+inheritance_tax,house,own,change,2,42,1979,2020,-0.01,-0.001,points of GDP per unit log change,-0.093,+0.090,-0.066,+0.063,-0.000,0.00,no
+inheritance_tax,house,own,level,0,43,1978,2020,+0.57,+0.118,points of GDP per 1.0 of index (2010 = 1),+0.064,+0.173,+0.049,+0.188,+0.016,0.32,yes
+inheritance_tax,house,own,level,1,43,1978,2020,+0.41,+0.086,points of GDP per 1.0 of index (2010 = 1),+0.025,+0.146,+0.001,+0.171,+0.012,0.17,yes
+inheritance_tax,house,own,level,2,43,1978,2020,+0.27,+0.057,points of GDP per 1.0 of index (2010 = 1),-0.008,+0.121,-0.041,+0.154,+0.008,0.07,no
+inheritance_tax,equity,common,change,0,21,2000,2020,+0.33,+0.043,points of GDP per unit log change,-0.017,+0.102,-0.027,+0.112,+0.007,0.11,no
+inheritance_tax,equity,common,change,1,21,2000,2020,+0.42,+0.054,points of GDP per unit log change,-0.001,+0.109,+0.028,+0.080,+0.009,0.18,yes
+inheritance_tax,equity,common,change,2,21,2000,2020,-0.17,-0.022,points of GDP per unit log change,-0.082,+0.039,-0.063,+0.020,-0.004,0.03,no
+inheritance_tax,equity,common,level,0,21,2000,2020,+0.14,+0.031,points of GDP per 1.0 of index (2010 = 1),-0.070,+0.131,-0.076,+0.137,+0.004,0.02,no
+inheritance_tax,equity,common,level,1,21,2000,2020,+0.08,+0.013,points of GDP per 1.0 of index (2010 = 1),-0.061,+0.086,-0.062,+0.088,+0.003,0.01,no
+inheritance_tax,equity,common,level,2,21,2000,2020,-0.14,-0.021,points of GDP per 1.0 of index (2010 = 1),-0.088,+0.047,-0.076,+0.035,-0.004,0.02,no
+inheritance_tax,equity,own,change,0,42,1979,2020,+0.30,+0.036,points of GDP per unit log change,-0.001,+0.073,-0.010,+0.082,+0.005,0.09,no
+inheritance_tax,equity,own,change,1,42,1979,2020,+0.37,+0.044,points of GDP per unit log change,+0.008,+0.081,+0.015,+0.074,+0.006,0.13,yes
+inheritance_tax,equity,own,change,2,42,1979,2020,-0.02,-0.002,points of GDP per unit log change,-0.040,+0.036,-0.032,+0.029,-0.000,0.00,no
+inheritance_tax,equity,own,level,0,43,1978,2020,+0.16,+0.020,points of GDP per 1.0 of index (2010 = 1),-0.019,+0.058,-0.029,+0.068,+0.004,0.02,no
+inheritance_tax,equity,own,level,1,43,1978,2020,+0.25,+0.030,points of GDP per 1.0 of index (2010 = 1),-0.007,+0.068,-0.012,+0.073,+0.007,0.06,no
+inheritance_tax,equity,own,level,2,43,1978,2020,+0.19,+0.023,points of GDP per 1.0 of index (2010 = 1),-0.014,+0.059,-0.011,+0.056,+0.005,0.04,no
+inheritance_tax,gdp,common,change,0,21,2000,2020,+0.07,+0.047,points of GDP per unit log change,-0.294,+0.388,-0.492,+0.586,+0.001,0.00,no
+inheritance_tax,gdp,common,change,1,21,2000,2020,-0.01,-0.011,points of GDP per unit log change,-0.633,+0.612,-0.362,+0.341,-0.000,0.00,no
+inheritance_tax,gdp,common,change,2,21,2000,2020,-0.18,-0.228,points of GDP per unit log change,-0.839,+0.384,-0.601,+0.146,-0.004,0.03,no
+inheritance_tax,gdp,own,change,0,42,1979,2020,-0.09,-0.039,points of GDP per unit log change,-0.172,+0.095,-0.215,+0.138,-0.002,0.01,no
+inheritance_tax,gdp,own,change,1,41,1980,2020,-0.19,-0.091,points of GDP per unit log change,-0.245,+0.063,-0.191,+0.009,-0.003,0.04,no
+inheritance_tax,gdp,own,change,2,40,1981,2020,-0.12,-0.059,points of GDP per unit log change,-0.215,+0.097,-0.140,+0.023,-0.002,0.02,no
+stamp_duties_total,wealth,common,change,0,21,2000,2020,+0.43,+0.959,points of GDP per unit log change,+0.001,+1.917,-0.797,+2.715,+0.049,0.19,no
+stamp_duties_total,wealth,common,change,1,21,2000,2020,+0.12,+0.324,points of GDP per unit log change,-0.937,+1.584,-0.113,+0.760,+0.014,0.01,no
+stamp_duties_total,wealth,common,change,2,21,2000,2020,+0.11,+0.257,points of GDP per unit log change,-0.909,+1.423,-0.480,+0.995,+0.012,0.01,no
+stamp_duties_total,wealth,common,level,0,21,2000,2020,+0.32,+0.089,points of GDP per 1.0 of wealth/GDP,-0.037,+0.215,-0.035,+0.213,+0.039,0.10,no
+stamp_duties_total,wealth,common,level,1,21,2000,2020,+0.36,+0.115,points of GDP per 1.0 of wealth/GDP,-0.030,+0.259,+0.020,+0.209,+0.043,0.13,yes
+stamp_duties_total,wealth,common,level,2,21,2000,2020,+0.24,+0.076,points of GDP per 1.0 of wealth/GDP,-0.069,+0.220,-0.015,+0.166,+0.030,0.06,no
+stamp_duties_total,wealth,own,change,0,23,1998,2020,+0.46,+1.054,points of GDP per unit log change,+0.143,+1.965,-0.542,+2.650,+0.055,0.22,no
+stamp_duties_total,wealth,own,change,1,22,1999,2020,+0.24,+0.628,points of GDP per unit log change,-0.553,+1.808,-0.215,+1.470,+0.029,0.06,no
+stamp_duties_total,wealth,own,change,2,21,2000,2020,+0.11,+0.257,points of GDP per unit log change,-0.909,+1.423,-0.480,+0.995,+0.012,0.01,no
+stamp_duties_total,wealth,own,level,0,24,1997,2020,+0.53,+0.143,points of GDP per 1.0 of wealth/GDP,+0.040,+0.245,+0.018,+0.268,+0.073,0.28,yes
+stamp_duties_total,wealth,own,level,1,23,1998,2020,+0.46,+0.130,points of GDP per 1.0 of wealth/GDP,+0.016,+0.243,+0.062,+0.198,+0.058,0.21,yes
+stamp_duties_total,wealth,own,level,2,22,1999,2020,+0.24,+0.065,points of GDP per 1.0 of wealth/GDP,-0.058,+0.188,-0.011,+0.142,+0.028,0.06,no
+stamp_duties_total,house,common,change,0,21,2000,2020,+0.22,+0.453,points of GDP per unit log change,-0.498,+1.404,-0.600,+1.505,+0.025,0.05,no
+stamp_duties_total,house,common,change,1,21,2000,2020,-0.06,-0.119,points of GDP per unit log change,-1.118,+0.879,-0.800,+0.561,-0.007,0.00,no
+stamp_duties_total,house,common,change,2,21,2000,2020,+0.19,+0.401,points of GDP per unit log change,-0.599,+1.400,-0.596,+1.397,+0.022,0.04,no
+stamp_duties_total,house,common,level,0,21,2000,2020,+0.30,+0.372,points of GDP per 1.0 of index (2010 = 1),-0.206,+0.950,-0.214,+0.957,+0.036,0.09,no
+stamp_duties_total,house,common,level,1,21,2000,2020,+0.16,+0.171,points of GDP per 1.0 of index (2010 = 1),-0.335,+0.677,-0.353,+0.694,+0.019,0.03,no
+stamp_duties_total,house,common,level,2,21,2000,2020,+0.07,+0.066,points of GDP per 1.0 of index (2010 = 1),-0.381,+0.513,-0.467,+0.599,+0.009,0.00,no
+stamp_duties_total,house,own,change,0,42,1979,2020,+0.16,+0.245,points of GDP per unit log change,-0.254,+0.744,-0.213,+0.704,+0.015,0.02,no
+stamp_duties_total,house,own,change,1,42,1979,2020,-0.14,-0.228,points of GDP per unit log change,-0.736,+0.280,-0.550,+0.094,-0.014,0.02,no
+stamp_duties_total,house,own,change,2,42,1979,2020,-0.01,-0.013,points of GDP per unit log change,-0.513,+0.487,-0.484,+0.457,-0.001,0.00,no
+stamp_duties_total,house,own,level,0,43,1978,2020,+0.63,+1.027,points of GDP per 1.0 of index (2010 = 1),+0.625,+1.429,+0.427,+1.627,+0.139,0.39,yes
+stamp_duties_total,house,own,level,1,43,1978,2020,+0.50,+0.822,points of GDP per 1.0 of index (2010 = 1),+0.371,+1.273,+0.119,+1.525,+0.110,0.25,yes
+stamp_duties_total,house,own,level,2,43,1978,2020,+0.38,+0.630,points of GDP per 1.0 of index (2010 = 1),+0.147,+1.113,-0.118,+1.378,+0.084,0.14,no
+stamp_duties_total,equity,common,change,0,21,2000,2020,+0.64,+0.454,points of GDP per unit log change,+0.192,+0.716,+0.065,+0.843,+0.073,0.41,yes
+stamp_duties_total,equity,common,change,1,21,2000,2020,+0.24,+0.166,points of GDP per unit log change,-0.156,+0.489,-0.002,+0.335,+0.027,0.06,no
+stamp_duties_total,equity,common,change,2,21,2000,2020,-0.21,-0.143,points of GDP per unit log change,-0.469,+0.184,-0.308,+0.022,-0.023,0.04,no
+stamp_duties_total,equity,common,level,0,21,2000,2020,+0.48,+0.407,points of GDP per 1.0 of index (2010 = 1),+0.052,+0.762,-0.098,+0.912,+0.059,0.23,no
+stamp_duties_total,equity,common,level,1,21,2000,2020,+0.20,+0.124,points of GDP per 1.0 of index (2010 = 1),-0.164,+0.413,-0.122,+0.371,+0.025,0.04,no
+stamp_duties_total,equity,common,level,2,21,2000,2020,-0.13,-0.072,points of GDP per 1.0 of index (2010 = 1),-0.343,+0.199,-0.260,+0.116,-0.015,0.02,no
+stamp_duties_total,equity,own,change,0,42,1979,2020,+0.53,+0.351,points of GDP per unit log change,+0.170,+0.531,+0.064,+0.638,+0.050,0.28,yes
+stamp_duties_total,equity,own,change,1,42,1979,2020,+0.24,+0.158,points of GDP per unit log change,-0.047,+0.363,+0.039,+0.278,+0.023,0.06,yes
+stamp_duties_total,equity,own,change,2,42,1979,2020,-0.00,-0.000,points of GDP per unit log change,-0.208,+0.208,-0.146,+0.146,-0.000,0.00,no
+stamp_duties_total,equity,own,level,0,43,1978,2020,+0.38,+0.366,points of GDP per 1.0 of index (2010 = 1),+0.081,+0.652,+0.033,+0.700,+0.083,0.14,yes
+stamp_duties_total,equity,own,level,1,43,1978,2020,+0.45,+0.430,points of GDP per 1.0 of index (2010 = 1),+0.159,+0.702,+0.187,+0.674,+0.099,0.20,yes
+stamp_duties_total,equity,own,level,2,43,1978,2020,+0.45,+0.418,points of GDP per 1.0 of index (2010 = 1),+0.154,+0.681,+0.212,+0.624,+0.099,0.20,yes
+stamp_duties_total,gdp,common,change,0,21,2000,2020,+0.42,+1.613,points of GDP per unit log change,-0.076,+3.303,+0.084,+3.143,+0.047,0.17,yes
+stamp_duties_total,gdp,common,change,1,21,2000,2020,-0.12,-0.812,points of GDP per unit log change,-4.171,+2.547,-3.420,+1.796,-0.013,0.01,no
+stamp_duties_total,gdp,common,change,2,21,2000,2020,-0.05,-0.376,points of GDP per unit log change,-3.746,+2.993,-2.417,+1.664,-0.006,0.00,no
+stamp_duties_total,gdp,own,change,0,42,1979,2020,+0.19,+0.427,points of GDP per unit log change,-0.289,+1.144,-0.212,+1.067,+0.018,0.04,no
+stamp_duties_total,gdp,own,change,1,41,1980,2020,-0.12,-0.312,points of GDP per unit log change,-1.159,+0.534,-0.799,+0.174,-0.011,0.01,no
+stamp_duties_total,gdp,own,change,2,40,1981,2020,-0.05,-0.134,points of GDP per unit log change,-1.002,+0.734,-0.680,+0.412,-0.005,0.00,no
+business_rates,wealth,common,change,0,21,2000,2020,-0.61,-1.242,points of GDP per unit log change,-2.012,-0.473,-2.824,+0.339,-0.064,0.38,no
+business_rates,wealth,common,change,1,21,2000,2020,-0.11,-0.273,points of GDP per unit log change,-1.429,+0.882,-0.681,+0.135,-0.012,0.01,no
+business_rates,wealth,common,change,2,21,2000,2020,+0.43,+0.959,points of GDP per unit log change,-0.011,+1.929,-0.504,+2.423,+0.045,0.18,no
+business_rates,wealth,common,level,0,21,2000,2020,-0.59,-0.167,points of GDP per 1.0 of wealth/GDP,-0.276,-0.058,-0.376,+0.042,-0.073,0.35,no
+business_rates,wealth,common,level,1,21,2000,2020,-0.35,-0.116,points of GDP per 1.0 of wealth/GDP,-0.263,+0.031,-0.297,+0.066,-0.044,0.13,no
+business_rates,wealth,common,level,2,21,2000,2020,-0.31,-0.098,points of GDP per 1.0 of wealth/GDP,-0.242,+0.045,-0.249,+0.052,-0.039,0.10,no
+business_rates,wealth,own,change,0,23,1998,2020,-0.58,-1.112,points of GDP per unit log change,-1.826,-0.398,-2.515,+0.291,-0.058,0.33,no
+business_rates,wealth,own,change,1,22,1999,2020,-0.07,-0.154,points of GDP per unit log change,-1.199,+0.891,-0.671,+0.363,-0.007,0.00,no
+business_rates,wealth,own,change,2,21,2000,2020,+0.43,+0.959,points of GDP per unit log change,-0.011,+1.929,-0.504,+2.423,+0.045,0.18,no
+business_rates,wealth,own,level,0,24,1997,2020,-0.53,-0.121,points of GDP per 1.0 of wealth/GDP,-0.206,-0.035,-0.291,+0.050,-0.061,0.28,no
+business_rates,wealth,own,level,1,23,1998,2020,-0.31,-0.083,points of GDP per 1.0 of wealth/GDP,-0.198,+0.032,-0.226,+0.060,-0.037,0.10,no
+business_rates,wealth,own,level,2,22,1999,2020,-0.30,-0.083,points of GDP per 1.0 of wealth/GDP,-0.206,+0.040,-0.211,+0.046,-0.036,0.09,no
+business_rates,house,common,change,0,21,2000,2020,-0.44,-0.822,points of GDP per unit log change,-1.623,-0.021,-1.721,+0.077,-0.046,0.20,no
+business_rates,house,common,change,1,21,2000,2020,+0.09,+0.179,points of GDP per unit log change,-0.733,+1.090,-0.668,+1.025,+0.010,0.01,no
+business_rates,house,common,change,2,21,2000,2020,+0.01,+0.014,points of GDP per unit log change,-0.918,+0.946,-0.519,+0.548,+0.001,0.00,no
+business_rates,house,common,level,0,21,2000,2020,-0.46,-0.591,points of GDP per 1.0 of index (2010 = 1),-1.136,-0.046,-1.054,-0.128,-0.057,0.21,yes
+business_rates,house,common,level,1,21,2000,2020,-0.26,-0.285,points of GDP per 1.0 of index (2010 = 1),-0.787,+0.218,-0.455,-0.115,-0.033,0.07,yes
+business_rates,house,common,level,2,21,2000,2020,-0.24,-0.227,points of GDP per 1.0 of index (2010 = 1),-0.669,+0.216,-0.475,+0.022,-0.030,0.06,no
+business_rates,house,own,change,0,42,1979,2020,-0.19,-0.366,points of GDP per unit log change,-0.976,+0.243,-1.072,+0.339,-0.022,0.04,no
+business_rates,house,own,change,1,42,1979,2020,-0.05,-0.090,points of GDP per unit log change,-0.720,+0.540,-0.813,+0.634,-0.005,0.00,no
+business_rates,house,own,change,2,42,1979,2020,+0.11,+0.205,points of GDP per unit log change,-0.406,+0.816,-0.330,+0.740,+0.012,0.01,no
+business_rates,house,own,level,0,43,1978,2020,-0.34,-0.603,points of GDP per 1.0 of index (2010 = 1),-1.128,-0.078,-1.517,+0.312,-0.081,0.12,no
+business_rates,house,own,level,1,43,1978,2020,-0.34,-0.597,points of GDP per 1.0 of index (2010 = 1),-1.127,-0.067,-1.402,+0.208,-0.080,0.11,no
+business_rates,house,own,level,2,43,1978,2020,-0.34,-0.609,points of GDP per 1.0 of index (2010 = 1),-1.140,-0.078,-1.374,+0.156,-0.081,0.12,no
+business_rates,equity,common,change,0,21,2000,2020,-0.07,-0.044,points of GDP per unit log change,-0.355,+0.267,-0.208,+0.120,-0.007,0.00,no
+business_rates,equity,common,change,1,21,2000,2020,-0.17,-0.108,points of GDP per unit log change,-0.407,+0.192,-0.326,+0.110,-0.018,0.03,no
+business_rates,equity,common,change,2,21,2000,2020,+0.43,+0.274,points of GDP per unit log change,-0.002,+0.550,-0.018,+0.565,+0.045,0.18,no
+business_rates,equity,common,level,0,21,2000,2020,+0.13,+0.115,points of GDP per 1.0 of index (2010 = 1),-0.293,+0.523,-0.222,+0.453,+0.017,0.02,no
+business_rates,equity,common,level,1,21,2000,2020,+0.14,+0.089,points of GDP per 1.0 of index (2010 = 1),-0.207,+0.386,-0.092,+0.271,+0.018,0.02,no
+business_rates,equity,common,level,2,21,2000,2020,+0.32,+0.185,points of GDP per 1.0 of index (2010 = 1),-0.078,+0.448,-0.041,+0.410,+0.040,0.10,no
+business_rates,equity,own,change,0,42,1979,2020,+0.10,+0.081,points of GDP per unit log change,-0.179,+0.341,-0.168,+0.331,+0.012,0.01,no
+business_rates,equity,own,change,1,42,1979,2020,-0.28,-0.228,points of GDP per unit log change,-0.477,+0.022,-0.504,+0.049,-0.033,0.08,no
+business_rates,equity,own,change,2,42,1979,2020,+0.17,+0.135,points of GDP per unit log change,-0.117,+0.387,-0.148,+0.418,+0.020,0.03,no
+business_rates,equity,own,level,0,43,1978,2020,-0.47,-0.498,points of GDP per 1.0 of index (2010 = 1),-0.791,-0.205,-0.918,-0.078,-0.113,0.22,yes
+business_rates,equity,own,level,1,43,1978,2020,-0.55,-0.571,points of GDP per 1.0 of index (2010 = 1),-0.845,-0.296,-1.049,-0.092,-0.131,0.30,yes
+business_rates,equity,own,level,2,43,1978,2020,-0.52,-0.530,points of GDP per 1.0 of index (2010 = 1),-0.801,-0.259,-1.016,-0.044,-0.125,0.28,yes
+business_rates,gdp,common,change,0,21,2000,2020,+0.61,+2.177,points of GDP per unit log change,+0.835,+3.520,-0.731,+5.086,+0.064,0.38,no
+business_rates,gdp,common,change,1,21,2000,2020,+0.10,+0.659,points of GDP per unit log change,-2.421,+3.739,-1.045,+2.363,+0.011,0.01,no
+business_rates,gdp,common,change,2,21,2000,2020,+0.03,+0.180,points of GDP per unit log change,-2.908,+3.269,-2.104,+2.465,+0.003,0.00,no
+business_rates,gdp,own,change,0,42,1979,2020,+0.28,+0.787,points of GDP per unit log change,-0.074,+1.648,-0.656,+2.230,+0.033,0.08,no
+business_rates,gdp,own,change,1,41,1980,2020,+0.26,+0.858,points of GDP per unit log change,-0.154,+1.870,-0.409,+2.125,+0.031,0.07,no
+business_rates,gdp,own,change,2,40,1981,2020,+0.13,+0.406,points of GDP per unit log change,-0.613,+1.425,-0.825,+1.637,+0.015,0.02,no
+council_tax,wealth,common,change,0,21,2000,2020,+0.27,+0.282,points of GDP per unit log change,-0.194,+0.758,-0.511,+1.075,+0.014,0.07,no
+council_tax,wealth,common,change,1,21,2000,2020,-0.32,-0.391,points of GDP per unit log change,-0.951,+0.169,-0.586,-0.197,-0.017,0.10,yes
+council_tax,wealth,common,change,2,21,2000,2020,-0.01,-0.011,points of GDP per unit log change,-0.557,+0.535,-0.728,+0.706,-0.001,0.00,no
+council_tax,wealth,common,level,0,21,2000,2020,+0.65,+0.150,points of GDP per 1.0 of wealth/GDP,+0.065,+0.235,+0.024,+0.276,+0.066,0.42,yes
+council_tax,wealth,common,level,1,21,2000,2020,+0.54,+0.145,points of GDP per 1.0 of wealth/GDP,+0.036,+0.254,-0.020,+0.309,+0.055,0.29,no
+council_tax,wealth,common,level,2,21,2000,2020,+0.63,+0.163,points of GDP per 1.0 of wealth/GDP,+0.067,+0.260,+0.030,+0.296,+0.064,0.40,yes
+council_tax,wealth,own,change,0,23,1998,2020,+0.30,+0.291,points of GDP per unit log change,-0.135,+0.718,-0.408,+0.991,+0.015,0.09,no
+council_tax,wealth,own,change,1,22,1999,2020,-0.30,-0.340,points of GDP per unit log change,-0.846,+0.166,-0.539,-0.140,-0.015,0.09,yes
+council_tax,wealth,own,change,2,21,2000,2020,-0.01,-0.011,points of GDP per unit log change,-0.557,+0.535,-0.728,+0.706,-0.001,0.00,no
+council_tax,wealth,own,level,0,24,1997,2020,+0.79,+0.217,points of GDP per 1.0 of wealth/GDP,+0.141,+0.293,+0.114,+0.320,+0.110,0.62,yes
+council_tax,wealth,own,level,1,23,1998,2020,+0.71,+0.201,points of GDP per 1.0 of wealth/GDP,+0.109,+0.292,+0.066,+0.336,+0.089,0.50,yes
+council_tax,wealth,own,level,2,22,1999,2020,+0.72,+0.189,points of GDP per 1.0 of wealth/GDP,+0.104,+0.274,+0.070,+0.308,+0.083,0.52,yes
+council_tax,house,common,change,0,21,2000,2020,+0.32,+0.298,points of GDP per unit log change,-0.133,+0.728,-0.239,+0.834,+0.017,0.10,no
+council_tax,house,common,change,1,21,2000,2020,+0.24,+0.229,points of GDP per unit log change,-0.223,+0.681,-0.243,+0.702,+0.013,0.06,no
+council_tax,house,common,change,2,21,2000,2020,+0.16,+0.153,points of GDP per unit log change,-0.315,+0.621,-0.265,+0.571,+0.008,0.02,no
+council_tax,house,common,level,0,21,2000,2020,+0.56,+0.593,points of GDP per 1.0 of index (2010 = 1),+0.176,+1.010,-0.027,+1.213,+0.057,0.32,no
+council_tax,house,common,level,1,21,2000,2020,+0.65,+0.581,points of GDP per 1.0 of index (2010 = 1),+0.257,+0.905,+0.168,+0.994,+0.066,0.43,yes
+council_tax,house,common,level,2,21,2000,2020,+0.74,+0.577,points of GDP per 1.0 of index (2010 = 1),+0.326,+0.829,+0.281,+0.873,+0.075,0.55,yes
+council_tax,house,own,change,0,42,1979,2020,+0.23,+0.383,points of GDP per unit log change,-0.141,+0.908,-0.107,+0.874,+0.023,0.05,no
+council_tax,house,own,change,1,42,1979,2020,+0.35,+0.604,points of GDP per unit log change,+0.093,+1.116,+0.045,+1.164,+0.036,0.12,yes
+council_tax,house,own,change,2,42,1979,2020,-0.02,-0.042,points of GDP per unit log change,-0.575,+0.491,-0.750,+0.667,-0.003,0.00,no
+council_tax,house,own,level,0,43,1978,2020,+0.70,+0.891,points of GDP per 1.0 of index (2010 = 1),+0.607,+1.176,+0.472,+1.311,+0.120,0.49,yes
+council_tax,house,own,level,1,43,1978,2020,+0.64,+0.816,points of GDP per 1.0 of index (2010 = 1),+0.506,+1.126,+0.461,+1.172,+0.109,0.41,yes
+council_tax,house,own,level,2,43,1978,2020,+0.51,+0.650,points of GDP per 1.0 of index (2010 = 1),+0.300,+0.999,+0.236,+1.063,+0.087,0.26,yes
+council_tax,equity,common,change,0,21,2000,2020,-0.37,-0.122,points of GDP per unit log change,-0.270,+0.025,-0.200,-0.045,-0.020,0.14,yes
+council_tax,equity,common,change,1,21,2000,2020,-0.29,-0.093,points of GDP per unit log change,-0.241,+0.055,-0.192,+0.006,-0.015,0.08,no
+council_tax,equity,common,change,2,21,2000,2020,-0.15,-0.050,points of GDP per unit log change,-0.203,+0.103,-0.230,+0.130,-0.008,0.02,no
+council_tax,equity,common,level,0,21,2000,2020,-0.63,-0.447,points of GDP per 1.0 of index (2010 = 1),-0.708,-0.186,-0.684,-0.210,-0.065,0.40,yes
+council_tax,equity,common,level,1,21,2000,2020,-0.73,-0.372,points of GDP per 1.0 of index (2010 = 1),-0.541,-0.203,-0.478,-0.266,-0.074,0.53,yes
+council_tax,equity,common,level,2,21,2000,2020,-0.68,-0.322,points of GDP per 1.0 of index (2010 = 1),-0.490,-0.154,-0.479,-0.165,-0.069,0.46,yes
+council_tax,equity,own,change,0,42,1979,2020,-0.16,-0.115,points of GDP per unit log change,-0.338,+0.109,-0.228,-0.001,-0.016,0.03,yes
+council_tax,equity,own,change,1,42,1979,2020,+0.05,+0.033,points of GDP per unit log change,-0.192,+0.258,-0.302,+0.369,+0.005,0.00,no
+council_tax,equity,own,change,2,42,1979,2020,-0.22,-0.153,points of GDP per unit log change,-0.369,+0.063,-0.413,+0.107,-0.022,0.05,no
+council_tax,equity,own,level,0,43,1978,2020,-0.36,-0.272,points of GDP per 1.0 of index (2010 = 1),-0.495,-0.050,-0.522,-0.023,-0.062,0.13,yes
+council_tax,equity,own,level,1,43,1978,2020,-0.26,-0.195,points of GDP per 1.0 of index (2010 = 1),-0.423,+0.032,-0.400,+0.009,-0.045,0.07,no
+council_tax,equity,own,level,2,43,1978,2020,-0.19,-0.139,points of GDP per 1.0 of index (2010 = 1),-0.363,+0.085,-0.312,+0.033,-0.033,0.04,no
+council_tax,gdp,common,change,0,21,2000,2020,-0.64,-1.154,points of GDP per unit log change,-1.818,-0.489,-1.658,-0.649,-0.034,0.41,yes
+council_tax,gdp,common,change,1,21,2000,2020,+0.21,+0.699,points of GDP per unit log change,-0.839,+2.236,-0.440,+1.837,+0.011,0.05,no
+council_tax,gdp,common,change,2,21,2000,2020,+0.20,+0.663,points of GDP per unit log change,-0.875,+2.200,-0.320,+1.645,+0.011,0.04,no
+council_tax,gdp,own,change,0,42,1979,2020,-0.13,-0.325,points of GDP per unit log change,-1.095,+0.446,-1.062,+0.412,-0.014,0.02,no
+council_tax,gdp,own,change,1,41,1980,2020,+0.13,+0.351,points of GDP per unit log change,-0.548,+1.250,-0.497,+1.199,+0.013,0.02,no
+council_tax,gdp,own,change,2,40,1981,2020,-0.12,-0.315,points of GDP per unit log change,-1.204,+0.574,-1.330,+0.701,-0.012,0.01,no
+income_tax,wealth,common,change,0,21,2000,2020,+0.17,+0.993,points of GDP per unit log change,-1.728,+3.713,-2.577,+4.563,+0.051,0.03,no
+income_tax,wealth,common,change,1,21,2000,2020,+0.44,+3.055,points of GDP per unit log change,+0.099,+6.011,+1.504,+4.606,+0.131,0.20,yes
+income_tax,wealth,common,change,2,21,2000,2020,-0.10,-0.636,points of GDP per unit log change,-3.667,+2.395,-4.016,+2.745,-0.030,0.01,no
+income_tax,wealth,common,level,0,21,2000,2020,-0.50,-0.465,points of GDP per 1.0 of wealth/GDP,-0.855,-0.075,-0.932,+0.002,-0.204,0.25,no
+income_tax,wealth,common,level,1,21,2000,2020,-0.53,-0.577,points of GDP per 1.0 of wealth/GDP,-1.020,-0.134,-0.911,-0.243,-0.218,0.28,yes
+income_tax,wealth,common,level,2,21,2000,2020,-0.56,-0.590,points of GDP per 1.0 of wealth/GDP,-1.005,-0.176,-0.879,-0.302,-0.232,0.32,yes
+income_tax,wealth,own,change,0,23,1998,2020,+0.28,+1.716,points of GDP per unit log change,-0.905,+4.337,-1.586,+5.018,+0.089,0.08,no
+income_tax,wealth,own,change,1,22,1999,2020,+0.48,+3.132,points of GDP per unit log change,+0.480,+5.784,+1.818,+4.447,+0.142,0.23,yes
+income_tax,wealth,own,change,2,21,2000,2020,-0.10,-0.636,points of GDP per unit log change,-3.667,+2.395,-4.016,+2.745,-0.030,0.01,no
+income_tax,wealth,own,level,0,24,1997,2020,-0.00,-0.004,points of GDP per 1.0 of wealth/GDP,-0.411,+0.403,-0.609,+0.601,-0.002,0.00,no
+income_tax,wealth,own,level,1,23,1998,2020,-0.22,-0.209,points of GDP per 1.0 of wealth/GDP,-0.620,+0.203,-0.743,+0.326,-0.093,0.05,no
+income_tax,wealth,own,level,2,22,1999,2020,-0.42,-0.390,points of GDP per 1.0 of wealth/GDP,-0.782,+0.002,-0.780,+0.001,-0.171,0.18,no
+income_tax,house,common,change,0,21,2000,2020,+0.43,+2.292,points of GDP per unit log change,+0.010,+4.574,-0.471,+5.054,+0.128,0.19,no
+income_tax,house,common,change,1,21,2000,2020,+0.13,+0.700,points of GDP per unit log change,-1.877,+3.277,-0.955,+2.355,+0.038,0.02,no
+income_tax,house,common,change,2,21,2000,2020,+0.22,+1.234,points of GDP per unit log change,-1.343,+3.811,-0.233,+2.700,+0.066,0.05,no
+income_tax,house,common,level,0,21,2000,2020,+0.34,+1.430,points of GDP per 1.0 of index (2010 = 1),-0.492,+3.352,-1.819,+4.679,+0.138,0.11,no
+income_tax,house,common,level,1,21,2000,2020,+0.25,+0.890,points of GDP per 1.0 of index (2010 = 1),-0.785,+2.565,-1.719,+3.500,+0.102,0.06,no
+income_tax,house,common,level,2,21,2000,2020,+0.15,+0.484,points of GDP per 1.0 of index (2010 = 1),-1.011,+1.978,-1.485,+2.453,+0.063,0.02,no
+income_tax,house,own,change,0,42,1979,2020,+0.09,+0.520,points of GDP per unit log change,-1.322,+2.362,-1.480,+2.519,+0.031,0.01,no
+income_tax,house,own,change,1,42,1979,2020,+0.19,+1.140,points of GDP per unit log change,-0.703,+2.983,-0.293,+2.573,+0.068,0.04,no
+income_tax,house,own,change,2,42,1979,2020,+0.26,+1.461,points of GDP per unit log change,-0.309,+3.231,-0.460,+3.382,+0.089,0.07,no
+income_tax,house,own,level,0,43,1978,2020,+0.43,+2.178,points of GDP per 1.0 of index (2010 = 1),+0.734,+3.622,+0.019,+4.337,+0.294,0.18,yes
+income_tax,house,own,level,1,43,1978,2020,+0.37,+1.890,points of GDP per 1.0 of index (2010 = 1),+0.393,+3.387,-0.285,+4.065,+0.253,0.14,no
+income_tax,house,own,level,2,43,1978,2020,+0.30,+1.525,points of GDP per 1.0 of index (2010 = 1),-0.020,+3.070,-0.734,+3.784,+0.204,0.09,no
+income_tax,equity,common,change,0,21,2000,2020,-0.08,-0.155,points of GDP per unit log change,-1.037,+0.727,-0.951,+0.641,-0.025,0.01,no
+income_tax,equity,common,change,1,21,2000,2020,+0.46,+0.824,points of GDP per unit log change,+0.057,+1.591,+0.170,+1.478,+0.136,0.21,yes
+income_tax,equity,common,change,2,21,2000,2020,-0.32,-0.578,points of GDP per unit log change,-1.399,+0.244,-1.124,-0.032,-0.095,0.10,yes
+income_tax,equity,common,level,0,21,2000,2020,+0.22,+0.619,points of GDP per 1.0 of index (2010 = 1),-0.715,+1.953,-0.422,+1.660,+0.089,0.05,no
+income_tax,equity,common,level,1,21,2000,2020,+0.28,+0.584,points of GDP per 1.0 of index (2010 = 1),-0.369,+1.537,+0.051,+1.116,+0.116,0.08,yes
+income_tax,equity,common,level,2,21,2000,2020,+0.14,+0.259,points of GDP per 1.0 of index (2010 = 1),-0.654,+1.172,-0.379,+0.898,+0.056,0.02,no
+income_tax,equity,own,change,0,42,1979,2020,-0.05,-0.117,points of GDP per unit log change,-0.894,+0.661,-0.823,+0.590,-0.017,0.00,no
+income_tax,equity,own,change,1,42,1979,2020,+0.28,+0.672,points of GDP per unit log change,-0.071,+1.416,+0.095,+1.250,+0.097,0.08,yes
+income_tax,equity,own,change,2,42,1979,2020,-0.20,-0.482,points of GDP per unit log change,-1.228,+0.265,-1.308,+0.345,-0.070,0.04,no
+income_tax,equity,own,level,0,43,1978,2020,-0.18,-0.535,points of GDP per 1.0 of index (2010 = 1),-1.473,+0.404,-1.606,+0.536,-0.121,0.03,no
+income_tax,equity,own,level,1,43,1978,2020,-0.01,-0.036,points of GDP per 1.0 of index (2010 = 1),-0.977,+0.904,-1.159,+1.087,-0.008,0.00,no
+income_tax,equity,own,level,2,43,1978,2020,+0.03,+0.087,points of GDP per 1.0 of index (2010 = 1),-0.825,+0.999,-0.995,+1.168,+0.021,0.00,no
+income_tax,gdp,common,change,0,21,2000,2020,-0.21,-2.156,points of GDP per unit log change,-6.872,+2.560,-9.299,+4.987,-0.063,0.05,no
+income_tax,gdp,common,change,1,21,2000,2020,+0.19,+3.520,points of GDP per unit log change,-5.100,+12.141,-2.437,+9.477,+0.057,0.04,no
+income_tax,gdp,common,change,2,21,2000,2020,+0.13,+2.422,points of GDP per unit log change,-6.267,+11.112,-4.006,+8.851,+0.039,0.02,no
+income_tax,gdp,own,change,0,42,1979,2020,-0.34,-2.804,points of GDP per unit log change,-5.320,-0.289,-5.390,-0.219,-0.117,0.11,yes
+income_tax,gdp,own,change,1,41,1980,2020,+0.05,+0.485,points of GDP per unit log change,-2.392,+3.362,-2.002,+2.972,+0.018,0.00,no
+income_tax,gdp,own,change,2,40,1981,2020,+0.00,+0.018,points of GDP per unit log change,-2.908,+2.944,-2.779,+2.815,+0.001,0.00,no
+national_insurance,wealth,common,change,0,21,2000,2020,+0.50,+2.123,points of GDP per unit log change,+0.338,+3.909,+0.946,+3.301,+0.109,0.25,yes
+national_insurance,wealth,common,change,1,21,2000,2020,-0.01,-0.040,points of GDP per unit log change,-2.496,+2.416,-1.385,+1.305,-0.002,0.00,no
+national_insurance,wealth,common,change,2,21,2000,2020,+0.14,+0.674,points of GDP per unit log change,-1.570,+2.919,-1.672,+3.021,+0.031,0.02,no
+national_insurance,wealth,common,level,0,21,2000,2020,+0.79,+0.635,points of GDP per 1.0 of wealth/GDP,+0.402,+0.868,+0.334,+0.935,+0.279,0.63,yes
+national_insurance,wealth,common,level,1,21,2000,2020,+0.75,+0.693,points of GDP per 1.0 of wealth/GDP,+0.396,+0.990,+0.304,+1.082,+0.262,0.56,yes
+national_insurance,wealth,common,level,2,21,2000,2020,+0.79,+0.708,points of GDP per 1.0 of wealth/GDP,+0.447,+0.969,+0.438,+0.978,+0.278,0.63,yes
+national_insurance,wealth,own,change,0,23,1998,2020,+0.47,+1.944,points of GDP per unit log change,+0.279,+3.610,+0.821,+3.068,+0.101,0.22,yes
+national_insurance,wealth,own,change,1,22,1999,2020,-0.08,-0.397,points of GDP per unit log change,-2.636,+1.842,-1.551,+0.757,-0.018,0.01,no
+national_insurance,wealth,own,change,2,21,2000,2020,+0.14,+0.674,points of GDP per unit log change,-1.570,+2.919,-1.672,+3.021,+0.031,0.02,no
+national_insurance,wealth,own,level,0,24,1997,2020,+0.85,+0.659,points of GDP per 1.0 of wealth/GDP,+0.481,+0.837,+0.467,+0.851,+0.335,0.73,yes
+national_insurance,wealth,own,level,1,23,1998,2020,+0.80,+0.676,points of GDP per 1.0 of wealth/GDP,+0.442,+0.909,+0.400,+0.951,+0.300,0.63,yes
+national_insurance,wealth,own,level,2,22,1999,2020,+0.83,+0.700,points of GDP per 1.0 of wealth/GDP,+0.477,+0.922,+0.489,+0.910,+0.306,0.68,yes
+national_insurance,house,common,change,0,21,2000,2020,+0.34,+1.353,points of GDP per unit log change,-0.417,+3.124,-0.279,+2.985,+0.076,0.12,no
+national_insurance,house,common,change,1,21,2000,2020,+0.24,+0.979,points of GDP per unit log change,-0.897,+2.855,-0.400,+2.358,+0.053,0.06,no
+national_insurance,house,common,change,2,21,2000,2020,+0.07,+0.296,points of GDP per unit log change,-1.667,+2.259,-0.945,+1.537,+0.016,0.01,no
+national_insurance,house,common,level,0,21,2000,2020,+0.57,+2.063,points of GDP per 1.0 of index (2010 = 1),+0.630,+3.495,+0.628,+3.497,+0.199,0.32,yes
+national_insurance,house,common,level,1,21,2000,2020,+0.64,+1.963,points of GDP per 1.0 of index (2010 = 1),+0.828,+3.098,+0.989,+2.936,+0.224,0.41,yes
+national_insurance,house,common,level,2,21,2000,2020,+0.70,+1.874,points of GDP per 1.0 of index (2010 = 1),+0.948,+2.800,+1.070,+2.678,+0.245,0.49,yes
+national_insurance,house,own,change,0,42,1979,2020,+0.07,+0.243,points of GDP per unit log change,-0.833,+1.318,-0.915,+1.400,+0.015,0.01,no
+national_insurance,house,own,change,1,42,1979,2020,-0.01,-0.031,points of GDP per unit log change,-1.126,+1.064,-1.284,+1.222,-0.002,0.00,no
+national_insurance,house,own,change,2,42,1979,2020,+0.02,+0.070,points of GDP per unit log change,-0.997,+1.137,-0.702,+0.842,+0.004,0.00,no
+national_insurance,house,own,level,0,43,1978,2020,+0.64,+2.120,points of GDP per 1.0 of index (2010 = 1),+1.317,+2.923,+1.087,+3.153,+0.286,0.41,yes
+national_insurance,house,own,level,1,43,1978,2020,+0.59,+1.978,points of GDP per 1.0 of index (2010 = 1),+1.130,+2.827,+0.981,+2.976,+0.265,0.35,yes
+national_insurance,house,own,level,2,43,1978,2020,+0.56,+1.883,points of GDP per 1.0 of index (2010 = 1),+1.008,+2.758,+0.845,+2.920,+0.251,0.32,yes
+national_insurance,equity,common,change,0,21,2000,2020,+0.25,+0.338,points of GDP per unit log change,-0.301,+0.976,-0.113,+0.788,+0.054,0.06,no
+national_insurance,equity,common,change,1,21,2000,2020,+0.01,+0.010,points of GDP per unit log change,-0.633,+0.652,-0.396,+0.415,+0.002,0.00,no
+national_insurance,equity,common,change,2,21,2000,2020,-0.01,-0.019,points of GDP per unit log change,-0.664,+0.626,-0.638,+0.601,-0.003,0.00,no
+national_insurance,equity,common,level,0,21,2000,2020,-0.33,-0.806,points of GDP per 1.0 of index (2010 = 1),-1.906,+0.294,-1.858,+0.246,-0.116,0.11,no
+national_insurance,equity,common,level,1,21,2000,2020,-0.47,-0.824,points of GDP per 1.0 of index (2010 = 1),-1.574,-0.074,-1.378,-0.270,-0.164,0.22,yes
+national_insurance,equity,common,level,2,21,2000,2020,-0.59,-0.959,points of GDP per 1.0 of index (2010 = 1),-1.597,-0.321,-1.563,-0.355,-0.205,0.34,yes
+national_insurance,equity,own,change,0,42,1979,2020,+0.08,+0.113,points of GDP per unit log change,-0.340,+0.565,-0.302,+0.528,+0.016,0.01,no
+national_insurance,equity,own,change,1,42,1979,2020,+0.02,+0.026,points of GDP per unit log change,-0.425,+0.477,-0.258,+0.311,+0.004,0.00,no
+national_insurance,equity,own,change,2,42,1979,2020,-0.04,-0.061,points of GDP per unit log change,-0.505,+0.383,-0.511,+0.390,-0.009,0.00,no
+national_insurance,equity,own,level,0,43,1978,2020,-0.07,-0.136,points of GDP per 1.0 of index (2010 = 1),-0.758,+0.486,-0.941,+0.670,-0.031,0.00,no
+national_insurance,equity,own,level,1,43,1978,2020,-0.03,-0.057,points of GDP per 1.0 of index (2010 = 1),-0.672,+0.558,-0.759,+0.645,-0.013,0.00,no
+national_insurance,equity,own,level,2,43,1978,2020,-0.01,-0.028,points of GDP per 1.0 of index (2010 = 1),-0.624,+0.569,-0.658,+0.603,-0.007,0.00,no
+national_insurance,gdp,common,change,0,21,2000,2020,-0.20,-1.511,points of GDP per unit log change,-5.031,+2.009,-6.308,+3.286,-0.044,0.04,no
+national_insurance,gdp,common,change,1,21,2000,2020,+0.22,+2.992,points of GDP per unit log change,-3.388,+9.371,-0.982,+6.965,+0.048,0.05,no
+national_insurance,gdp,common,change,2,21,2000,2020,+0.02,+0.224,points of GDP per unit log change,-6.302,+6.749,-3.119,+3.567,+0.004,0.00,no
+national_insurance,gdp,own,change,0,42,1979,2020,-0.24,-1.152,points of GDP per unit log change,-2.664,+0.360,-3.045,+0.741,-0.048,0.06,no
+national_insurance,gdp,own,change,1,41,1980,2020,+0.04,+0.221,points of GDP per unit log change,-1.574,+2.015,-1.783,+2.225,+0.008,0.00,no
+national_insurance,gdp,own,change,2,40,1981,2020,-0.09,-0.491,points of GDP per unit log change,-2.305,+1.322,-2.861,+1.879,-0.018,0.01,no
+vat,wealth,common,change,0,21,2000,2020,-0.38,-2.479,points of GDP per unit log change,-5.413,+0.456,-6.359,+1.401,-0.127,0.14,no
+vat,wealth,common,change,1,21,2000,2020,+0.37,+2.901,points of GDP per unit log change,-0.616,+6.418,+0.793,+5.010,+0.125,0.14,yes
+vat,wealth,common,change,2,21,2000,2020,+0.08,+0.573,points of GDP per unit log change,-2.908,+4.055,-4.272,+5.419,+0.027,0.01,no
+vat,wealth,common,level,0,21,2000,2020,+0.33,+0.335,points of GDP per 1.0 of wealth/GDP,-0.119,+0.789,-0.328,+0.997,+0.147,0.11,no
+vat,wealth,common,level,1,21,2000,2020,+0.52,+0.611,points of GDP per 1.0 of wealth/GDP,+0.135,+1.088,+0.141,+1.081,+0.231,0.27,yes
+vat,wealth,common,level,2,21,2000,2020,+0.40,+0.446,points of GDP per 1.0 of wealth/GDP,-0.048,+0.940,+0.063,+0.829,+0.175,0.16,yes
+vat,wealth,own,change,0,23,1998,2020,-0.35,-2.192,points of GDP per unit log change,-4.873,+0.490,-5.718,+1.335,-0.113,0.12,no
+vat,wealth,own,change,1,22,1999,2020,+0.39,+2.856,points of GDP per unit log change,-0.298,+6.011,+1.100,+4.612,+0.130,0.15,yes
+vat,wealth,own,change,2,21,2000,2020,+0.08,+0.573,points of GDP per unit log change,-2.908,+4.055,-4.272,+5.419,+0.027,0.01,no
+vat,wealth,own,level,0,24,1997,2020,+0.36,+0.299,points of GDP per 1.0 of wealth/GDP,-0.040,+0.637,-0.158,+0.755,+0.152,0.13,no
+vat,wealth,own,level,1,23,1998,2020,+0.50,+0.480,points of GDP per 1.0 of wealth/GDP,+0.106,+0.855,+0.116,+0.845,+0.213,0.25,yes
+vat,wealth,own,level,2,22,1999,2020,+0.37,+0.365,points of GDP per 1.0 of wealth/GDP,-0.060,+0.791,+0.001,+0.729,+0.160,0.14,yes
+vat,house,common,change,0,21,2000,2020,-0.04,-0.240,points of GDP per unit log change,-3.142,+2.663,-3.162,+2.682,-0.013,0.00,no
+vat,house,common,change,1,21,2000,2020,+0.06,+0.379,points of GDP per unit log change,-2.594,+3.353,-2.130,+2.888,+0.021,0.00,no
+vat,house,common,change,2,21,2000,2020,-0.34,-2.149,points of GDP per unit log change,-4.999,+0.702,-5.990,+1.692,-0.115,0.12,no
+vat,house,common,level,0,21,2000,2020,-0.19,-0.874,points of GDP per 1.0 of index (2010 = 1),-3.020,+1.272,-3.121,+1.374,-0.084,0.04,no
+vat,house,common,level,1,21,2000,2020,-0.17,-0.638,points of GDP per 1.0 of index (2010 = 1),-2.465,+1.189,-2.872,+1.597,-0.073,0.03,no
+vat,house,common,level,2,21,2000,2020,-0.19,-0.652,points of GDP per 1.0 of index (2010 = 1),-2.242,+0.938,-2.819,+1.514,-0.085,0.04,no
+vat,house,own,change,0,42,1979,2020,+0.06,+0.300,points of GDP per unit log change,-1.397,+1.997,-1.273,+1.873,+0.018,0.00,no
+vat,house,own,change,1,42,1979,2020,-0.05,-0.243,points of GDP per unit log change,-1.968,+1.481,-1.429,+0.943,-0.014,0.00,no
+vat,house,own,change,2,42,1979,2020,-0.33,-1.762,points of GDP per unit log change,-3.348,-0.177,-3.603,+0.079,-0.107,0.11,no
+vat,house,own,level,0,43,1978,2020,+0.33,+1.691,points of GDP per 1.0 of index (2010 = 1),+0.140,+3.242,-0.414,+3.795,+0.228,0.11,no
+vat,house,own,level,1,43,1978,2020,+0.30,+1.589,points of GDP per 1.0 of index (2010 = 1),+0.014,+3.163,-0.679,+3.856,+0.213,0.09,no
+vat,house,own,level,2,43,1978,2020,+0.24,+1.264,points of GDP per 1.0 of index (2010 = 1),-0.347,+2.875,-0.770,+3.298,+0.169,0.06,no
+vat,equity,common,change,0,21,2000,2020,-0.05,-0.114,points of GDP per unit log change,-1.127,+0.899,-0.579,+0.351,-0.018,0.00,no
+vat,equity,common,change,1,21,2000,2020,+0.30,+0.620,points of GDP per unit log change,-0.324,+1.563,-0.555,+1.795,+0.102,0.09,no
+vat,equity,common,change,2,21,2000,2020,+0.00,+0.001,points of GDP per unit log change,-0.993,+0.995,-1.030,+1.032,+0.000,0.00,no
+vat,equity,common,level,0,21,2000,2020,-0.03,-0.096,points of GDP per 1.0 of index (2010 = 1),-1.559,+1.368,-1.173,+0.982,-0.014,0.00,no
+vat,equity,common,level,1,21,2000,2020,-0.05,-0.117,points of GDP per 1.0 of index (2010 = 1),-1.180,+0.945,-1.051,+0.816,-0.023,0.00,no
+vat,equity,common,level,2,21,2000,2020,-0.20,-0.407,points of GDP per 1.0 of index (2010 = 1),-1.375,+0.561,-0.927,+0.114,-0.087,0.04,no
+vat,equity,own,change,0,42,1979,2020,+0.05,+0.105,points of GDP per unit log change,-0.609,+0.820,-0.378,+0.589,+0.015,0.00,no
+vat,equity,own,change,1,42,1979,2020,+0.05,+0.103,points of GDP per unit log change,-0.608,+0.813,-0.951,+1.156,+0.015,0.00,no
+vat,equity,own,change,2,42,1979,2020,+0.12,+0.253,points of GDP per unit log change,-0.442,+0.949,-0.462,+0.969,+0.037,0.01,no
+vat,equity,own,level,0,43,1978,2020,+0.52,+1.619,points of GDP per 1.0 of index (2010 = 1),+0.785,+2.453,+0.124,+3.114,+0.367,0.27,yes
+vat,equity,own,level,1,43,1978,2020,+0.51,+1.563,points of GDP per 1.0 of index (2010 = 1),+0.733,+2.392,+0.232,+2.893,+0.359,0.26,yes
+vat,equity,own,level,2,43,1978,2020,+0.52,+1.534,points of GDP per 1.0 of index (2010 = 1),+0.733,+2.335,+0.192,+2.876,+0.363,0.27,yes
+vat,gdp,common,change,0,21,2000,2020,+0.59,+6.812,points of GDP per unit log change,+2.345,+11.278,+3.880,+9.743,+0.200,0.35,yes
+vat,gdp,common,change,1,21,2000,2020,-0.11,-2.264,points of GDP per unit log change,-12.277,+7.750,-10.547,+6.020,-0.037,0.01,no
+vat,gdp,common,change,2,21,2000,2020,-0.62,-13.038,points of GDP per unit log change,-20.902,-5.175,-19.706,-6.371,-0.211,0.39,yes
+vat,gdp,own,change,0,42,1979,2020,+0.55,+4.237,points of GDP per unit log change,+2.190,+6.284,+1.621,+6.854,+0.177,0.30,yes
+vat,gdp,own,change,1,41,1980,2020,+0.25,+2.008,points of GDP per unit log change,-0.533,+4.549,-0.848,+4.864,+0.073,0.06,no
+vat,gdp,own,change,2,40,1981,2020,-0.12,-0.879,points of GDP per unit log change,-3.351,+1.593,-4.104,+2.346,-0.032,0.01,no
