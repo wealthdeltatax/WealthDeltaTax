@@ -9,7 +9,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 <!-- agents:start -->
 | Agent | Now | Next |
 |---|---|---|
-| Agent 1 (guru prime) | reviewing pushes, writing briefs, housekeeping | review each push as it lands; write the SWF redesign specification after 151c and 154c |
+| Agent 1 (guru prime) | writing the 188g SWF specification (in parts) | review each push as it lands; finish 188g, then review 211c and the code group 207c to 209c |
 | Agent 2 | free |  |
 | Agent 3 | free |  |
 | Agent 4 | free |  |

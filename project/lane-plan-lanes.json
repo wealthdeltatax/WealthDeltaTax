@@ -42,8 +42,8 @@
     "E": ""
   },
   "agent1": {
-    "now": "reviewing pushes, writing briefs, housekeeping",
-    "next": "review each push as it lands; write the SWF redesign specification after 151c and 154c"
+    "now": "writing the 188g SWF specification (in parts)",
+    "next": "review each push as it lands; finish 188g, then review 211c and the code group 207c to 209c"
   },
   "todo": [
     {
