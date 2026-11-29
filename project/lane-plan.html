@@ -261,8 +261,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "194c (S_central is the median feasible point by…)" },
-    { id: "3", name: "Agent 3", note: "193c (Level 1 runs the return-path outputs at fu…)" },
+    { id: "2", name: "Agent 2", note: "" },
+    { id: "3", name: "Agent 3", note: "" },
     { id: "4", name: "Agent 4", note: "" },
     { id: "5", name: "Agent 5", note: "" },
     { id: "6", name: "Agent 6", note: "" },
@@ -274,9 +274,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-    { id: "188g", lane: "G", at: 0, len: 2, st: "hold", t: "SWF redesign specification", needs: [], why: "Write the specification for the redesigned sovereign wealth fund (short reserve as the ring-fenced refund reserve, long reserve as stabiliser, the cap at short plus long, excess release as accelerated tax replacement, replacement time as the headline outcome), as ranges and labelled options to test, with the precedent evidence beside each choice.", files: "model-specs/ (a new specification file), project/decisions.m…" },
-    { id: "193c", lane: "3", at: 0, len: 1, st: "review", t: "Level 1 runs the return-path outputs at full paths and every other output at one path", needs: [], why: "Level 1 of one `quick` point costs about 190 s at 1,000 paths against 15 s at 1.", files: "" },
-    { id: "194c", lane: "2", at: 0, len: 1, st: "ready", t: "S_central is the median feasible point by M2", needs: [], why: "All 16 feasible grid points have F1 = 100%, so `choose` breaks a 16-way tie by the lowest M2 and S_central = S_low.", files: "" }
+    { id: "188g", lane: "G", at: 0, len: 2, st: "hold", t: "SWF redesign specification", needs: [], why: "Write the specification for the redesigned sovereign wealth fund (short reserve as the ring-fenced refund reserve, long reserve as stabiliser, the cap at short plus long, excess release as accelerated tax replacement, replacement time as the headline outcome), as ranges and labelled options to test, with the precedent evidence beside each choice.", files: "model-specs/ (a new specification file), project/decisions.m…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
