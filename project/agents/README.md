@@ -5,7 +5,7 @@ Start with `project/START_HERE.md` at the repo root.
 | Job | Read |
 |---|---|
 | Design, positions, consistency, briefs, status | `agent-guru.md`, then `reference/framework.md` when judging a new idea |
-| Implement a brief, fix model or pipeline code | `agent-code.md`, then `reference/code/conventions.md` and, for large-file edits, `reference/code/patch-and-test.md` |
+| Implement a brief, fix model or pipeline code | `agent-code.md`, then `reference/code/conventions.md` |
 | Draft, edit or format a paper | `agent-writing.md`, then `reference/writing/style-guide.md`; `reference/writing/prose-rules.md` for the prose pass |
 | Compress prose or remove AI tells | `reference/writing/prose-rules.md` |
 | References, bibliography, literature coverage | `agent-research.md`, then `reference/research/reference-workflow.md` |

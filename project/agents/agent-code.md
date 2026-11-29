@@ -13,8 +13,7 @@ Source, tests and tools under `model/`, `project/tools/` and `tests/`, and git f
 
 ## Rules
 - Follow the brief; its decisions are settled. Make small implementation choices yourself and report them.
-- Large files (anything over a few hundred lines, the TOML, the cores) are edited by numbered patch plus test, not rewritten: see `reference/code/patch-and-test.md` and `reference/code/patch-kit/`.
-- Never read `data/jst/jst_r6.json` in full; tests use a sample cut with `reference/code/patch-kit/extract_jst_sample.py`.
+- Never read `data/jst/jst_r6.json` in full.
 - A speed-up brief (a faster path, caching, workers): `reference/code/speedup.md` first; measure with `model/studies/run-cost/bench.py`.
 - Hardcode test: if changing a value changes a number, grid or label, it belongs in the register (`data/input-register/inputs.json`) or `model/model_v3/levers.json`, not in code (`WDT_Params.toml` went with the legacy models). Never change numerics silently; name the affected tables and figures.
 - Stop and ask when the brief conflicts with the code or is ambiguous on something that matters. Do not quietly redesign.
