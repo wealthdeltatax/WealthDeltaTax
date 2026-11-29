@@ -50,6 +50,19 @@ def _mean(x):
     return float(np.nanmean(x)) if np.isfinite(x).any() else float('nan')
 
 
+def map_ev(ev2, ev_full, n):
+    """The map's evaluator when every path of a point is the same (197c). The household arm's per-path results do not depend on the path draws (192c), and evaluated on 2 or more paths they
+    are bit-identical for every path count (197c measured it at 2, 20, 50, 200 and 1,000; one path differs in the last digit, so it is never used). `ev2` is the evaluator on 2 paths, `ev_full` the one on `n`:
+    a point is evaluated on 2 and its path 0 repeated n times, which is the array `ev_full` returns. Where the 2 paths differ (any other arm) or n < 3 the point is evaluated on all n paths.
+    Returns only what `feasibility` reads: {'sweeps': {'of1': {(margin, horizon): {'p3', 'M2', 'M4a'}}}}."""
+    def ev(spec):
+        raw = ev2(spec)['sweeps']['of1'] if n > 2 else None
+        if raw is None or any(not np.array_equal(k[q][0], k[q][1], equal_nan=True) for k in raw.values() for q in ('p3', 'M2', 'M4a')):
+            return ev_full(spec)
+        return {'sweeps': {'of1': {m: {q: np.repeat(np.asarray(k[q])[:1], n) for q in ('p3', 'M2', 'M4a')} for m, k in raw.items()}}}
+    return ev
+
+
 def feasibility(ev, specs, workers=1):
     """The feasibility map: for each spec and each rule (tolerance, margin) of out_sweeps (TOLS x MARGINS), per horizon (transition, short) F1 (percent of paths), M2 and M4a (means
     over paths). Returns the points (dicts with the spec, its labels, `F1`, `M2` and `M4a` by horizon under the strict rule (tolerance 0, margin 0, `CLOSED`), `map` = {(tol, margin): {horizon:
