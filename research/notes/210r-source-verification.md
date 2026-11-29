@@ -84,7 +84,33 @@ Population versus sample SD: the note does not say which it uses; the values abo
 _pending_
 
 ## 5. OA-20261127-01 to 03 (185r fund rules) verdicts
-_pending_
+Read: search-result pages for the FDIC 2025 DRR memo, APFC (apfc.org/the-fund, fund-structure, FAQ), Norway Meld. St. 7 (2025-26) executive summary and Meld. St. 1 (2025-26, 2026-27) chapter 3.1, Bank of Botswana Reserve Management Guidelines (mirror) and IFSWF Santiago assessments. Not read in this pass: Alberta, Chile Ministry FAQ, NZ Act 2001, IMF SDN/18/04, IMF CR 24/287, OSFI CPP32, SSA 2026 Trustees Report, GAO/HRD-88-55, Alberta 2000 fiscal plan.
+
+| # | Claim in the note | Source read | What the page says | Verdict |
+|---|---|---|---|---|
+| 5.1 | FDIC DRR 2.0% for 2025; statutory minimum 1.35%; dividends possible above 1.5% (01, 02) | FDIC 2025 DRR memo (search page text) | DRR maintained at 2 percent for 2025; required minimum 1.35 percent; dividends when ratio exceeds 1.5 percent, Board has sole discretion to suspend | holds |
+| 5.2 | Ratio fell to 1.30% in June 2020; restoration plan; above minimum by June 2025 (02) | FDIC restoration-plan pages | Fell below 1.35% as of 30 June 2020; 1.28% at end-2024; FDIC says reserve ratio exceeded the minimum as of 30 June 2025. The 1.30% figure not seen on the pages read | restoration and June 2025 hold; 1.30% not found |
+| 5.3 | Restoration within eight years; assessments raised in 2022 (02) | FDIC assessment page | 2022 rule raised initial base rates by 2 basis points; deadline 30 Sept 2028 (eight years from the 2020 fall) | holds |
+| 5.4 | Alaska draw capped at 5% of average market value; five-of-six-year window (01, 03) | APFC fund-structure and the-fund pages | POMV is a percentage of average market value for the first five of the preceding six fiscal years; APFC calls it the 5% POMV draw | holds (5% is the statutory rate; "ceiling" is the note's wording) |
+| 5.5 | At least 25% of mineral royalties to principal (01, 03) | APFC the-fund page; Art. IX s.15 | At least 25 percent of mineral lease rentals, royalties and related receipts into the principal | holds |
+| 5.6 | Alaska popular vote 75,588 to 38,518 in 1976 (03) | APFC History page not read | not seen in results | not read |
+| 5.7 | Norway expected real return 3%; revised from 4% in National Budget 2018 (03) | Meld. St. 7 (2025-26) summary; Meld. St. 1 (2025-26) 3.1 | Expected real return estimated at 3 percent; projection was 4 per cent in 2001 and revised to 3 percent from National Budget 2018 | holds |
+| 5.8 | Estimated 2.7% normal-times spending yields 3% over time (03) | Meld. St. 1 (2025-26) 3.1 | Ministry estimates that spending 2.7% in normal times results in fund spending equal to 3% expected real return over time. The note attributes this to Meld. St. 1 (2026-27); the wording was found in Meld. St. 1 (2025-26) | holds; citation edition wrong (see 10) |
+| 5.9 | Norway 3% guideline in Meld. St. 7 (2025-26), as the cap/draw benchmark (01) | Meld. St. 7 executive summary | Guideline links spending over time to expected real return, estimated at 3 percent | holds |
+| 5.10 | Botswana six months of import cover for the Liquidity Portfolio (01, 02, 03) | Bank of Botswana guidelines mirror (2016 copy); IFSWF; dailynews.gov.bw | Benchmark "currently set at six months of import cover" in a 2016 copy; IFSWF and Botswana press confirm six months. Press reports the portfolio was 5.5 months at Dec 2025 | holds (benchmark); current page text not read, 2016 copy only |
+| 5.11 | "lines 23-26" locator (02, 03) | bankofbotswana.bw | line numbers cannot be checked | not read |
+| 5.12 | IMF: Pula Fund not legally separated, no statutory deposit or drawdown rules (03) | IMF CR 24/287 | not read (an IMF FSAP note was in results but not CR 24/287) | not read |
+| 5.13 | Chile PRF cap 0.5% of GDP; "900 UF"; Law 21.683 (01, 02, 03) | Chile Ministry FAQ | not read | not read |
+| 5.14 | Chile rule: target 1% (2001), 0.5% (2008), 0% (2009), suspended 2010 (03) | IMF SDN/18/04, CR 10/299 | not read | not read |
+| 5.15 | CPP 9.7x, 10.4x (2030), 14.1x (2050), 20.7x (2100); statutory rate 9.9% (02) | OSFI CPP32 | not read | not read |
+| 5.16 | OASDI reserves 151% of 2026 cost at end-2025 (02) | SSA 2026 TR II.B | not read | not read |
+| 5.17 | UI High Cost Multiple standard 1.5 (GAO/HRD-88-55 App. IV p.90) (02) | GAO | not read | not read |
+| 5.18 | Alberta 30% to 1983, 15% from 1983, 0 from 1987; C$30bn transferred (03) | Alberta fiscal plan 2000 | not read | not read |
+| 5.19 | NZSF 40-year formula, ss.43-44 (01, 02, 03) | Act 2001 | not read | not read |
+
+Re-derivation: CPP "9.7-10.4 years" and OASDI "1.51 years" are the note's own restatements of ratios (ratio of 9.7 times expenditure equals 9.7 years of one-year expenditure; 151% equals 1.51). They hold arithmetically but rest on unread sources. FDIC dates: eight years from September 2020 gives September 2028, which matches the FDIC annual report.
+
+Citable now from this block: 5.1, 5.3, 5.4, 5.5, 5.7, 5.8 (with the edition corrected), 5.9, 5.10 (benchmark only). Everything marked not read stays uncitable until read.
 
 ## 6. Re-derivations of `derived` figures
 ### 6.1 Note OA-20261129-01 (rate-step percentages: step as a share of the preceding rate)
