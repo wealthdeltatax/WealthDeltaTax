@@ -262,12 +262,12 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "200c (Batch the 10 phases of the year walk into…)" },
-    { id: "3", name: "Agent 3", note: "201c (Even out the O1e batches so no one batch s…)" },
+    { id: "3", name: "Agent 3", note: "" },
     { id: "4", name: "Agent 4", note: "" },
     { id: "5", name: "Agent 5", note: "" },
     { id: "6", name: "Agent 6", note: "" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
-    { id: "E", name: "You · decisions", note: "decisions for 188g, 203c" },
+    { id: "E", name: "You · decisions", note: "decisions for 188g" },
     { id: "G", name: "Held", note: "188g (SWF redesign specification)" }
   ];
   // lanes:end
@@ -275,9 +275,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // plan:start
   var B = [
     { id: "188g", lane: "G", at: 0, len: 2, st: "hold", t: "SWF redesign specification", needs: [], why: "Write the specification for the redesigned sovereign wealth fund (short reserve as the ring-fenced refund reserve, long reserve as stabiliser, the cap at short plus long, excess release as accelerated tax replacement, replacement time as the headline outcome), as ranges and labelled options to test, with the precedent evidence beside each choice.", files: "model-specs/ (a new specification file), project/decisions.m…" },
-    { id: "200c", lane: "2", at: 0, len: 1, st: "ready", t: "Batch the 10 phases of the year walk into one book", needs: [], why: "The year walk is 10 phases x 100 years = 1,000 `step_year` calls per `core_run`, call-bound: 10x the line count costs only about +16% per step at 20 paths.", files: "" },
-    { id: "201c", lane: "3", at: 0, len: 1, st: "ready", t: "Even out the O1e batches so no one batch sets the wall time", needs: [], why: "In the first full run the 24 O1e batches took 263 to 3,038 s (equal-sized S_low batches 1,119 to 3,038 s) and the wall time followed the slowest.", files: "" },
-    { id: "203c", lane: "E", at: 0, len: 1, st: "author", t: "Full split run on Actions after 193c, 194c, 195c and 197c: the new baseline", needs: [], why: "Measure the real saving of the four merged speed-ups at final size on Actions, and give the new baseline file: wall time, job seconds, CPUs per job, and the cell differences against the old-rule base (only S_central cells and the 152c cells should differ; O1e must be byte-identical wherever 195c applies).", files: "" }
+    { id: "200c", lane: "2", at: 0, len: 1, st: "ready", t: "Batch the 10 phases of the year walk into one book", needs: [], why: "The year walk is 10 phases x 100 years = 1,000 `step_year` calls per `core_run`, call-bound: 10x the line count costs only about +16% per step at 20 paths.", files: "" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -405,8 +403,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     // todo:start
     {"id": "branches", "t": "Delete the old remote branches", "tag": "now", "when": "Housekeeping; the guru never deletes remote branches", "why": "Merged and abandoned `brief/*` branches clutter the repository. Only you delete remote branches.", "steps": ["`git fetch --prune origin`", "`git branch -r --merged origin/main` lists the merged ones", "Delete those on GitHub (Branches page) or `git push origin --delete <name>`; keep `inbox/openai` and any branch of a brief that is not yet merged"], "qs": []},
     {"id": "tag", "t": "Tag the legacy models", "tag": "later", "when": "Any time", "why": "Mark the last commit with the legacy models before the clean-up as `legacy-models-2026-11`.", "steps": ["`git tag legacy-models-2026-11 <commit>` then `git push origin legacy-models-2026-11`"], "qs": []},
-    {"id": "188g", "t": "188g: SWF redesign specification", "tag": "decision", "when": "Needed for 188g", "why": "Write the specification for the redesigned sovereign wealth fund (short reserve as the ring-fenced refund reserve, long reserve as stabiliser, the cap at short plus long, excess release as accelerated tax replacement, replacement time as the headline outcome), as ranges and labelled options to test, with the precedent evidence beside each choice.", "steps": [], "qs": ["retired-tax switch (follow household wealth) to be specified here", "confirm the feasibility rule (F1 at least 75%, M2 short at most 2.0, M4a short at least 0)"], "bar": "188g"},
-    {"id": "203c", "t": "203c: Full split run on Actions after 193c, 194c…", "tag": "decision", "when": "Needed for 203c", "why": "Measure the real saving of the four merged speed-ups at final size on Actions, and give the new baseline file: wall time, job seconds, CPUs per job, and the cell differences against the old-rule base (only S_central cells and the 152c cells should differ; O1e must be byte-identical wherever 195c applies).", "steps": [], "qs": ["start the final-size split run on Actions (the 181c baseline is stale: 193c, 194c, 195c and 197c have merged since)", "say whether it replaces results/final-run"], "bar": "203c"}
+    {"id": "188g", "t": "188g: SWF redesign specification", "tag": "decision", "when": "Needed for 188g", "why": "Write the specification for the redesigned sovereign wealth fund (short reserve as the ring-fenced refund reserve, long reserve as stabiliser, the cap at short plus long, excess release as accelerated tax replacement, replacement time as the headline outcome), as ranges and labelled options to test, with the precedent evidence beside each choice.", "steps": [], "qs": ["retired-tax switch (follow household wealth) to be specified here", "confirm the feasibility rule (F1 at least 75%, M2 short at most 2.0, M4a short at least 0)"], "bar": "188g"}
   // todo:end
   ];
   var TODO_BY_ID = {}, TODO_BY_BAR = {};

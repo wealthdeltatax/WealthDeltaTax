@@ -1,10 +1,9 @@
 # 203: Full split run on Actions after 193c, 194c, 195c and 197c: the new baseline
 
-- **Status:** author; ready to start
+- **Status:** done, merged 2026-11-29
 - **Agent:** author
 - **Needs:** none
 - **Length:** 1
-- **Asks:** start the final-size split run on Actions (the 181c baseline is stale: 193c, 194c, 195c and 197c have merged since); say whether it replaces results/final-run
 - **Author/date:** K. Ogata with the guru, 2026-11-29
 - **Depends on:** 193c, 194c, 195c, 197c (merged); 201c (soft: even batches would improve its wall time, but it need not wait)
 - **Read:** `results/final-run/how-to-run.md`; `results/194c-final-run/base-main-6fbce5a/` (the same-code old-rule comparison file); `results/speedup/ledger.md`

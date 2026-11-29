@@ -1,6 +1,6 @@
 # 201: Even out the O1e batches so no one batch sets the wall time
 
-- **Status:** ready
+- **Status:** done, merged 2026-11-29
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 1
