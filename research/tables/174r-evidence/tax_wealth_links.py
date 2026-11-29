@@ -7,6 +7,7 @@ Reads retired-tax-gdp-annual-full.csv (this folder), the held IFS workbook (only
 (series CGRC, S.14+S.15 total net worth B.90, end-year stock, GBP m, 1997-2025) and data/jst/jst_r6.json (UK hpnom, eq_capgain, gdp; ends 2020). Writes next to this script:
   tax-wealth-links.csv   one row per tax x driver x window x form x lag
   tax-steps.csv          per tax: distribution of year-on-year changes in the share (outturn, cash basis) and the largest step
+  tax-step-causes.csv    for each tax its largest step and its largest step with a documented policy cause (step computed here; cause text and source from CAUSES below)
   gdp-implied.csv        nominal GDP by financial year implied by the workbook (the check that every tax row implies the same GDP)
 
 Definitions (fixed so the numbers regenerate):
@@ -39,6 +40,31 @@ NBS = ROOT / 'data/uk-wealth-tables/097r/ons_nbs_household_stocks_annual.csv'
 JST = ROOT / 'data/jst/jst_r6.json'
 NINE = ['corporation_tax', 'capital_gains_tax', 'inheritance_tax', 'stamp_duties_total', 'business_rates', 'council_tax', 'income_tax', 'national_insurance', 'vat']
 COMMON = (2000, 2020)
+
+
+# (tax, kind, financial-year start of the step's end year, cause, status, source). kind 'largest' must equal the computed largest absolute step (asserted).
+# status: 'sheet' = stated in the workbook's notes; 'obr-read' = stated on an OBR page read for 206r on 2026-11-29; 'hansard-read' = Hansard read for 206r; 'via-174r' = the OBR statement as recorded in
+# 174r-retired-tax-trends.md section 4 (not re-read for 206r); 'basis' = visible in the data (cash against national accounts); 'none' = not stated in any source read (no cause is inferred).
+CAUSES = [
+    ('corporation_tax', 'largest', 1991, 'not stated in the workbook notes or in the OBR pages read', 'none', ''),
+    ('corporation_tax', 'policy', 2008, 'OBR: onshore corporation tax fell 0.6 points of GDP in 2008-09 "partly following" the main rate cut from 30% to 28%', 'via-174r', 'OBR WP15 (Mee 2020), as recorded in 174r note section 4'),
+    ('capital_gains_tax', 'largest', 2009, 'OBR: the sharp 2009-10 base fall reflects the financial crisis and the unwinding of forestalling around the abolition of taper relief', 'via-174r', 'OBR Tax by tax, CGT, as recorded in 174r note section 4'),
+    ('capital_gains_tax', 'policy', 2009, 'as above (forestalling reversal after the 2008 rate and taper-relief change)', 'via-174r', 'as above'),
+    ('inheritance_tax', 'largest', 2008, 'not stated in the sources read; OBR (via 174r) attributes the later rise to asset prices and the frozen nil-rate band, which is a drift, not a step', 'none', ''),
+    ('inheritance_tax', 'policy', None, 'no step with a documented policy cause found', 'none', ''),
+    ('stamp_duties_total', 'largest', 2008, 'OBR: property prices and transactions fell in the financial crisis (market, not policy)', 'via-174r', 'OBR Tax by tax, property transaction taxes, as recorded in 174r note section 4'),
+    ('stamp_duties_total', 'policy', None, 'no step with a documented policy cause found in the sources read', 'none', ''),
+    ('business_rates', 'largest', 2020, 'pandemic reliefs (174r note: 0.96 in 2020-21)', 'via-174r', '174r note section 3.1; the relief schemes themselves were not re-read'),
+    ('business_rates', 'policy', 2020, 'as above', 'via-174r', 'as above'),
+    ('council_tax', 'largest', 1991, 'not stated in the workbook notes; the sheet label spans domestic rates, community charge and council tax, so a regime change is possible but is not documented in the notes read', 'none', ''),
+    ('council_tax', 'policy', None, 'no step with a documented policy cause found in the sources read', 'none', ''),
+    ('income_tax', 'largest', 1979, 'June 1979 Budget: basic rate cut from 33% to 30%, top rate on earned income from 83% to 60%, higher-rate threshold from 8,000 to 10,000 pounds (the same Budget raised VAT, see VAT). The sheet states that pre-1999-00 income tax comes from private correspondence and is not consistent with ONS series RURC', 'hansard-read', 'HC Deb 12 June 1979 vol 968 (income tax); workbook note row 82'),
+    ('income_tax', 'policy', 1979, 'as above', 'hansard-read', 'as above'),
+    ('national_insurance', 'largest', 2007, 'cash-basis step with no counterpart on the national accounts basis (see basis_note): a timing difference between the two sheets, not a rate change', 'basis', 'workbook sheets % GDP (cash) and % GDP (national accounts)'),
+    ('national_insurance', 'policy', 2016, 'OBR: abolition of the contracting-out rebate raised receipts by around 0.3 points of GDP in 2016-17', 'obr-read', 'OBR Tax by tax, National insurance contributions'),
+    ('vat', 'largest', 2020, 'OBR: consumer spending fell more steeply than GDP in the pandemic (receipts fell in cash and as a share of GDP); a deferral scheme and a 5% rate for hospitality from July 2020 also applied', 'obr-read', 'OBR Tax by tax, VAT'),
+    ('vat', 'policy', 1979, 'June 1979 Budget: one unified VAT rate of 15% in place of two rates, effective the following Monday (18 June 1979 by inference from the statement date)', 'hansard-read', 'HC Deb 12 June 1979 vol 968 (indirect taxation)'),
+]
 
 
 def gdp_implied():
@@ -153,12 +179,29 @@ def main():
         i = int(np.argmax(a))
         st.append(dict(tax=tax, n_changes=len(d), median_abs_change=f'{np.median(a):.3f}', p90_abs_change=f'{np.percentile(a, 90):.3f}', sd_change=f'{d.std(ddof=1):.3f}',
                        largest_abs_change=f'{d[i]:+.3f}', largest_year=f'{yy[i] - 1}-{str(yy[i] - 1 + 1)[2:]} to {yy[i]}-{str(yy[i] + 1)[2:]}',
-                       second_largest=f'{d[np.argsort(-a)[1]]:+.3f}', second_year=f'{yy[int(np.argsort(-a)[1])]}-{str(yy[int(np.argsort(-a)[1])] + 1)[2:]}',
+                       second_largest=f'{d[np.argsort(-a)[1]]:+.3f}', second_year=f'{yy[int(np.argsort(-a)[1])] - 1}-{str(yy[int(np.argsort(-a)[1])])[2:]} to {yy[int(np.argsort(-a)[1])]}-{str(yy[int(np.argsort(-a)[1])] + 1)[2:]}',
                        share_range=f'{max(s.values()) - min(s.values()):.3f}'))
     with (HERE / 'tax-steps.csv').open('w', newline='', encoding='utf-8') as fh:
         wr = csv.DictWriter(fh, list(st[0]), lineterminator='\n')
         wr.writeheader()
         wr.writerows(st)
+    cs = []
+    for tax, kind, y, cause, status, src in CAUSES:
+        s = shares[tax]
+        d = {yy: s[yy] - s[yy - 1] for yy in s if yy - 1 in s}
+        big = max(d, key=lambda k: abs(d[k]))
+        if kind == 'largest':
+            assert y == big, (tax, y, big)
+        row = dict(tax=tax, kind=kind, step_into=(f'{y}-{str(y + 1)[2:]}' if y else ''), step_points=(f'{d[y]:+.3f}' if y else ''), cash_value_before=(f'{s[y - 1]:.3f}' if y else ''), cash_value_after=(f'{s[y]:.3f}' if y else ''),
+                   cause=cause, status=status, source=src, basis_note='')
+        if tax == 'national_insurance' and kind == 'largest':
+            na = {int(r['financial_year'][:4]): float(r['receipts_percent_GDP']) for r in rows if r['tax'] == tax and r['basis'] == 'national_accounts' and r['flag'] == 'outturn'}
+            row['basis_note'] = f'national accounts basis step into {y}-{str(y + 1)[2:]}: {na[y] - na[y - 1]:+.3f}'
+        cs.append(row)
+    with (HERE / 'tax-step-causes.csv').open('w', newline='', encoding='utf-8') as fh:
+        wr = csv.DictWriter(fh, list(cs[0]), lineterminator='\n')
+        wr.writeheader()
+        wr.writerows(cs)
     n_ok = sum(r['hac_excludes_zero'] == 'yes' and r['form'] == 'change' and r['window'] == 'common' and r['driver'] != 'gdp' for r in out)
     print(f'{len(out)} link rows; GDP rows disagree by at most {worst:.4f} bn; wealth years {min(D["wealth"])}-{max(D["wealth"])}; common-window change rows (wealth, house, equity) with a HAC interval excluding zero: {n_ok}')
     return 0
