@@ -15,3 +15,9 @@ One row per note from the OpenAI agent. Written by the guru. Outcomes: `promoted
 | OA-20261129-03 | discussion | Branch state under 204r | archived | stays in `project/inbox/from-openai/` (the inbox branch had diverged from main; no action) |
 | OA-20261129-04 | discussion | Erratum: eleven episodes, eight jurisdictions | archived | applied as a line in the promoted note |
 | OA-20261129-01-full-run-time-projection | performance-review | Full-run time projection | recorded | superseded by the measured run (203c): 12 min 25 s split wall, 6,986 job seconds; the 17,600 to 18,600 projection was a work figure and held in order of magnitude (actual lower) |
+| OA-20261129-05 | web-research | Annual volatility, first draft (205r) | archived | superseded by OA-20261129-07; stays in `project/inbox/from-openai/` |
+| OA-20261129-06 | web-research | Wealth-receipts link, first draft (205r) | archived | superseded by OA-20261129-09; stays in `project/inbox/from-openai/` |
+| OA-20261129-07 | web-research | Volatility of wealth-based receipts (205r) | promoted | `research/notes/OA-20261129-07-annual-volatility-revised.md`; sources not spot-checked; France ISF 2008-09 fall and the Spain 2008-11 zero-tax period agree with the guru's own knowledge |
+| OA-20261129-08 | discussion | Branch state, 205r | archived | superseded by OA-20261129-10 |
+| OA-20261129-09 | web-research | Wealth stock and receipts, valuation, refunds (205r) | promoted | `research/notes/OA-20261129-09-wealth-receipts-link-revised.md`; sources not spot-checked |
+| OA-20261129-10 | discussion | Final 205r handoff | archived | stays in `project/inbox/from-openai/` (the inbox branch has diverged from main; the guru copies notes, never merges it) |

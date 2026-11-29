@@ -1,6 +1,6 @@
 # 205: How volatile are receipts from taxes on wealth, against income and consumption taxes? (evidence for A)
 
-- **Status:** ready
+- **Status:** done, merged 2026-11-29
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 1
