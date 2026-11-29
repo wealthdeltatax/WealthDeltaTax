@@ -1,6 +1,6 @@
 # 199: Hosted runner CPU spread: can the workflow pick a faster machine?
 
-- **Status:** done, merged 2026-11-29 (recommendation: no workflow change)
+- **Status:** done, merged 2026-11-29
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 1

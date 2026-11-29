@@ -1,6 +1,6 @@
 # 197: Feasibility map: the 56 s floor
 
-- **Status:** ready
+- **Status:** done, merged 2026-11-29
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 1
