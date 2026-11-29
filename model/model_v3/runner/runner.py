@@ -319,6 +319,17 @@ def samples(by_schedule, ids, once=frozenset(), static=None):
     return out
 
 
+def one_path_ok(a):
+    """193c: true when no group but `support` reads the return paths: the household arm with market paths, fund_return market and gdp_paths all off (192c). Level 1 then runs the other groups on one path."""
+    return isinstance(a, dict) and a['arm'] == 'household' and not a.get('paths') and sw.fund_return(a) == 'safe' and fsw.gdp_paths(a) == 'off'
+
+
+def tile(x, P):
+    """A one-path evaluation repeated over P paths: every array leaf of length 1 on the path axis is repeated, anything else stays."""
+    if isinstance(x, dict): return {k: tile(v, P) for k, v in x.items()}
+    return np.repeat(x, P, axis=-1) if isinstance(x, np.ndarray) and x.shape[-1:] == (1,) else x
+
+
 def level1(ctx, specs, rng, n=N1, chunk=CHUNK, theta=None, workers=1, cap=None):
     """Level 1: n paths per schedule in chunks, the same paths for every schedule. Returns (Samples, {'paths', 'unfilled_paths': {schedule: count}}). The chunks' paths are drawn here in order (the
     serial stream) and the evaluations of (chunk, schedule) go through `pmap` (154c): the result does not depend on `workers`. `cap` is the caller's `support.capping` store: a shortfall met in a unit comes back with
@@ -329,7 +340,10 @@ def level1(ctx, specs, rng, n=N1, chunk=CHUNK, theta=None, workers=1, cap=None):
     def unit(j):
         rec = {} if cap is not None else None
         with U.capping(rec):
-            return evaluate(ctx, th, specs[j[1]], gs[j[0]], np.full(gs[j[0]].shape, ctx.gdp_g), seq=seq, key=(j[0],)), rec
+            g, sp, key = gs[j[0]], specs[j[1]], (j[0],); gd = np.full(g.shape, ctx.gdp_g)
+            if not one_path_ok(getattr(ctx, 'arm', None)): return evaluate(ctx, th, sp, g, gd, seq=seq, key=key), rec
+            rest = evaluate(ctx, th, sp, g[:, :1], gd[:, :1], seq=seq, key=key, only=tuple(m.NAME for m in GROUPS if m.NAME != 'support'))   # 193c: a scenario constant on every path, so one path
+            return {**tile(rest, g.shape[1]), 'support': evaluate(ctx, th, sp, g, gd, seq=seq, key=key, only=('support',))['support']}, rec   # the return-path outputs (O7, OD1, OW2) keep the n paths
     outs = pmap(unit, jobs, workers)
     for _, rec in outs:
         for k, v in (rec or {}).items(): cap.setdefault(k, v)

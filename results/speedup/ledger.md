@@ -43,3 +43,6 @@ Level 1 is array-bound (9% fixed time, 1.4x the floor at 1,000 paths); tornado, 
 | 181c | none: the final-size baseline (split run, 4 vCPU hosted runners, 2 workers per point unit) | one point, level 1 and tornado, 10,000 paths | 4,730 s (150c projection, 1 process) | 1,431 to 1,935 s (mean 1,662) | 0.35 | n/a (baseline; merged sha256 564392c1...) | ubuntu-latest 4 vCPU, EPYC 7763/9V45/9V74, Xeon 6975P-C/8573C, `X86_V4` off; run 46155421750 |
 | 181c | none: the final-size baseline | O1e, 603 roots, 200 draws of 1,000 paths, 24 batches of 25 draws plus the point roots | 230,000 s (150c central projection) | 34,228 s of job time | 0.15 | n/a | as above |
 | 181c | none: the final-size baseline | whole run, 32 jobs | 64 h central (150c) | 43,054 s of job time; 64 min wall | 0.19 in work; 0.017 in wall | n/a | as above |
+
+| 193c | level 1 runs `support` at n paths and every other group at one path (household arm, no path switch on) | `quick` level 1 + map, serial, 2 cores | 662 s | 385 s | 0.58 | yes (all 9,179 output leaves byte-equal; smoke 12,534 leaves byte-equal; only the new `level1_paths` record field differs) | 2 cores, X86_V4, one run each |
+| 193c | same | `quick` full, 4 workers, hosted EPYC 9V74 (runs 46193597810, 46193611571) | 349 s | 268 s | 0.77 | yes | `speed` job; QUICK_BUDGET_S 1,670 to 1,589 s |
