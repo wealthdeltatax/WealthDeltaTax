@@ -256,11 +256,25 @@ def statics(ctx, theta, seq=None, key=()):
     return {m.NAME: m.static(env_of(ctx, theta, seq, key)) for m in GROUPS if hasattr(m, 'static')}
 
 
-def make_ev(ctx, eps, seq=None, heads=False, only=None):
-    """ev(spec, over=None, g=None, key=()): `evaluate` on the common innovations eps (T, P) with the central inputs updated by `over`, or on the paths g given; `heads`: the headline keys only (151c); `only`: the named groups only (186c)."""
+def short_m1(ctx, theta, spec, g, gdp_g, seq=None, key=(), steps=(30, 60)):
+    """195c: the per-path short-window M1 of `evaluate(..., heads=True)`, bit for bit, from a walk of fewer years. The window of a path is the years fill + 1 to fill + h (17 to 21 of the 100 at the final inputs) and the walk runs
+    forward, so `core_run` on the first Y rows of the paths gives the same M1 in those years. Y is the first of `steps` (then T) at which every path has filled and its window ends by Y; else the next. The paths' own random
+    streams (`gdp_paths`) are drawn over all T rows, so that switch, and the legacy arm (whose lines run over all T years), take the full evaluation."""
+    if not (isinstance(ctx.arm, dict) and ctx.arm['arm'] == 'household' and fsw.gdp_paths(ctx.arm) == 'off'): return evaluate(ctx, theta, spec, g, gdp_g, seq=seq, key=key, heads=True)['M1']['short']
+    gdp_g = fsw.gdp(ctx.arm, theta, g, gdp_g, env_of(ctx, theta, seq, key).rng)
+    for Y in (*steps, T):
+        raw = core_run(ctx, theta, spec, g[:Y], gdp_g[:Y])
+        if Y == T or (raw.ok.all() and (raw.hi['short'] <= Y).all()): break
+    return np.where(raw.ok, rv.window_mean(raw.r['M1'], raw.r['gdp'], raw.lo['short'], raw.hi['short']), np.nan)
+
+
+def make_ev(ctx, eps, seq=None, heads=False, only=None, m1=False):
+    """ev(spec, over=None, g=None, key=()): `evaluate` on the common innovations eps (T, P) with the central inputs updated by `over`, or on the paths g given; `heads`: the headline keys only (151c); `only`: the named groups only (186c);
+    `m1` (195c, the O1e roots): {'M1': {'short': per path}} only, by `short_m1`."""
     def ev(spec, over=None, g=None, key=()):
         th = {**ctx.centre, **(over or {})}
         gg = paths(eps, th[RET['mean']], th[RET['sd']], th[RET['phi']]) if g is None else np.asarray(g, float)
+        if m1: return {'M1': {'short': short_m1(ctx, th, spec, gg, np.full(gg.shape, ctx.gdp_g), seq, key)}}
         return evaluate(ctx, th, spec, gg, np.full(gg.shape, ctx.gdp_g), seq=seq, key=key, heads=heads, only=only)
     return ev
 

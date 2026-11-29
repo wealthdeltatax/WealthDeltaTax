@@ -10,11 +10,11 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reviewing pushes, writing briefs, housekeeping | review each push as it lands; write the SWF redesign specification after 151c and 154c |
-| Agent 2 | 195c (O1e draw units) |  |
-| Agent 3 | 196c (Option C) |  |
-| Agent 4 | 197c (Feasibility map) |  |
+| Agent 2 | 200c (Batch the 10 phases of the year walk into…) |  |
+| Agent 3 | 201c (Even out the O1e batches so no one batch s…) |  |
+| Agent 4 | 202c (Record the CPU of every Actions job in its…) |  |
 | Agent 5 | 198c (Tornado) |  |
-| Agent 6 | 199c (Hosted runner CPU spread) |  |
+| Agent 6 | free |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 

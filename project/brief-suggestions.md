@@ -144,3 +144,10 @@ Entry format, newest at the bottom:
 - Problem: `builtins.sum`'s own time is the numpy adds inside it (a left-to-right replacement gains at most about 3%); fusing `_div` is 22% faster at 20 paths and 11% slower at 1,000; `m2` with fewer masks is 6% faster but not byte-identical. None is worth a commit on its own.
 - Suggested lane: c (152c, the shared year loop, first; then a brief that skips work for lines that cannot pay, which needs the author's view on byte-identity)
 - Status: open
+
+### Year walk: batch the 10 phases into one book
+- Found by: code / 197c, 2026-11-29
+- Where: `core/revenue.py` `run_lines`, `core/kernel.py` `step_year` and `step_death`, `runner/arm.py` hook
+- Problem: every core run walks 10 phases x 100 years = 1,000 `step_year` calls, serially (about 1.3 ms each, call-bound: 10x the lines costs +16% per step at 2 to 20 paths), 94% of the feasibility map (26 s of the map at quick) and the floor of any small run. Batching the phases (one book of 10 x P x L lines, a death step on one phase's slice at a time; no two phases die in the same year) is estimated at 4 to 5x, with a byte-identity proof of its own (197c section 3, idea e).
+- Suggested lane: c
+- Status: open

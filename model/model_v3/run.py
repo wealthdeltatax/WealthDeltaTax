@@ -109,7 +109,8 @@ def parse_unit(t):
 def plan_unit(g, a):
     """The feasibility map and the named schedules, once: every other unit reads `named` from this partial."""
     c0, st = arm_ctx(g, g.pts[0]), rt.streams(a.seed)
-    fmap, _ = S.feasibility(R.make_ev(c0, st['tornado_crn'].standard_normal((R.T, g.n2p)), only=('sweeps',)), S.grid(g.lv), workers=a.workers)
+    eps = st['tornado_crn'].standard_normal((R.T, g.n2p))
+    fmap, _ = S.feasibility(S.map_ev(R.make_ev(c0, eps[:, :2], only=('sweeps',)), R.make_ev(c0, eps, only=('sweeps',)), g.n2p), S.grid(g.lv), workers=a.workers)   # 197c: 2 paths, repeated
     named = S.choose(fmap, g.man['feasibility'])
     if named is None: sys.exit('no feasible schedule point under the manifest rule: nothing is chosen in its place')
     return sp.dumps(dict(header=sp.header('plan', sp.unit('plan'), common(g, a, named), a.workers), body=dict(named=sp.enc([[s, list(spec.items())] for s, spec in named.items()]))))
@@ -134,7 +135,7 @@ def o1e_unit(g, a, plan_raw, u):
     draws = R.draw_theta(rt.streams(a.seed)['level2_draws'], g.ctx, g.ctx.tier1, g.n2) if g.n2 else {}   # all draws, then the slice: the Latin hypercube depends on n
     named, h = unit_head(g, a, plan_raw, u, draws)
     eps, cap, body = rt.streams(a.seed)['tornado_crn'].standard_normal((R.T, g.n2p)), {}, {}
-    evm = R.make_ev(arm_ctx(g, g.pts[0], market=True), eps, heads=True)
+    evm = R.make_ev(arm_ctx(g, g.pts[0], market=True), eps, m1=True)   # the roots read the short window of M1 only (195c)
     try:
         with U.capping(cap):
             if u['kind'] == 'o1e-point':

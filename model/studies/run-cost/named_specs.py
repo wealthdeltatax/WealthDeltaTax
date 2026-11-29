@@ -16,7 +16,8 @@ from model_v3.runner import runner as R, sweeps as S
 p = argparse.ArgumentParser(); p.add_argument('--size', default='quick'); p.add_argument('--out', required=True); p.add_argument('--workers', type=int, default=1); a = p.parse_args()
 ns = types.SimpleNamespace(size=a.size, arm='household', point=None, paths=None, o1e_draws=None, seed=run.SEED)
 g = run.setup(ns); st = rt.streams(ns.seed); c0 = run.arm_ctx(g, g.pts[0])
-fmap, _ = S.feasibility(R.make_ev(c0, st['tornado_crn'].standard_normal((R.T, g.n2p)), only=('sweeps',)), S.grid(g.lv), workers=a.workers)
+eps = st['tornado_crn'].standard_normal((R.T, g.n2p))
+fmap, _ = S.feasibility(S.map_ev(R.make_ev(c0, eps[:, :2], only=('sweeps',)), R.make_ev(c0, eps, only=('sweeps',)), g.n2p), S.grid(g.lv), workers=a.workers)   # as run.py's plan (197c)
 rule = g.man['feasibility']; named = S.choose(fmap, rule)
 ok = [pt for pt in fmap if pt['F1']['short'] >= rule['closure_share_pct'] and pt['M2']['short'] <= rule['m2_cap_pct_per_year'] and pt['M4a']['short'] >= rule['m4a_floor_pct']]
 row = lambda pt: dict(spec=pt['spec'], F1=pt['F1']['short'], M2=pt['M2']['short'], M4a=pt['M4a']['short'])

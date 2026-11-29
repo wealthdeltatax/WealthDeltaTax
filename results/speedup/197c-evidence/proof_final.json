@@ -1,0 +1,35 @@
+{
+ "size": "final",
+ "n2p": 1000,
+ "grid_points": 27,
+ "workers": 2,
+ "cpu_count": 2,
+ "numerics": "X86_V4",
+ "seconds_full": 248.4,
+ "seconds_two_paths": 13.7,
+ "ratio": 18.07,
+ "points_identical": true,
+ "leaves": 4212,
+ "differing": [],
+ "named_identical": true,
+ "named": {
+  "S_low": {
+   "tau_0": 0.04,
+   "tau_m": 0.5,
+   "k_ln": 0.5,
+   "ratio": 1.0
+  },
+  "S_central": {
+   "tau_0": 0.04,
+   "tau_m": 0.7,
+   "k_ln": 1,
+   "ratio": 1.0
+  },
+  "S_high": {
+   "tau_0": 0.04,
+   "tau_m": 0.9,
+   "k_ln": 2,
+   "ratio": 0.25
+  }
+ }
+}
