@@ -1,9 +1,21 @@
 # 210r: source verification for the notes the papers will cite
 
-Brief `project/briefs/open/210r-verify-the-sources-we-will-cite.md`. Started 2026-11-29. Status: **skeleton; blocks pending.** Nothing here edits the `.bib`, `internal.json` or any existing note. A note is citable only when its row says `holds`.
+Brief `project/briefs/open/210r-verify-the-sources-we-will-cite.md`. Started 2026-11-29. Status: **done; for the author.** Nothing here edits the `.bib`, `internal.json` or any existing note. A note is citable only when its row says `holds`.
 
 ## Summary line per note
-_pending_
+Read = fetched, or the page text returned by a search, on 2026-11-29. `holds` rows are citable; every row marked `not read`, `not found` or `differs` is not. "Citable with corrections" means the listed rows hold and the listed ones must be fixed or left out.
+
+| Note | Verdict | Rows that hold | Fix or leave out |
+|---|---|---|---|
+| OA-20261129-01 tax-cut schedules (204r) | **citable with corrections** | 1.1, 1.2, 1.4, 1.5, 1.7 to 1.13, 1.15, 1.16; all rate-step percentages (6.1) | 1.14 (Kansas USD 771m not found; URL truncated), 1.19 (episode count undefined); not read: 1.3 and 1.6 (costings), 1.17 (Sweden 2005), 1.18 (Australia) |
+| OA-20261129-02 funding triggers and stakeholders (204r) | **citable with corrections** | 2.1 (NC trigger amounts), 2.7 (Japan), Sweden linkage (2.4, 2.5 in part) | 2.2 as row 1.14; not read: 2.6 (OECD Estonia, VAT figures), 2.8, 2.9, 2.10 |
+| OA-20261129-07 annual volatility (205r) | **not yet** (Norway lines only) | 3.1, 3.2 and the recomputed SDs for the inputs it displays | France, Spain, Switzerland, OECD buoyancy, Norges Bank GDP: not read (data requests A, B, C, D); state sample SD; Norway wealth-tax SD is 0.025 on the printed shares |
+| OA-20261129-09 wealth-receipts link (205r) | **not yet** for the receipts and base tables; citable for the rules | 4.6 to 4.13, 4.15, 4.17 | 4.16 (7.2% not found), 4.18 (not read); Spain, France, Norway levels not read (4.1 to 4.4) |
+| 206r nine taxes and wealth | **citable with corrections** | 4.19 to 4.24 (repo statistics reproduced; June 1979 Budget; NI; VAT rates) | 4.25 (OBR VAT-gap pair 10.3% and 7.9% not found); income tax change is -0.335 unrounded; 4.26, 4.27 not read |
+| 174r-retired-tax-trends | **citable with corrections** | section 3.1 table agrees with `retired-tax-stats.csv` (88 comparisons, 0 differences, section 4d) | the CSV's agreement with the primary HMRC and OBR workbooks was not rechecked; OBR forecast values not read |
+| 174r-wealth-saving-evidence | **citable with corrections** | 4.28, 4.30, 4.31, 4.33, 4.34, 4.37 | 4.29 (Europe 18th and 19th centuries, not UK 1870-1910); 4.32, 4.35, 4.36 not read; 4.38 multiplier 1.65 is 1.64 (section 6.2) |
+| OA-20261127-01 to 03 fund rules (185r) | **citable with corrections** | 5.1, 5.3, 5.4, 5.5, 5.7, 5.8, 5.9, 5.10 (benchmark) | 5.8 edition; 5.2 (1.30% not found); Chile, CPP, OASDI, UI, Alberta, NZ, IMF rows not read. **The novelty wording must change** (section 7) |
+
 
 ## 1. OA-20261129-01 (204r tax-cut schedules) verdicts
 Verdicts compare the note's figure with the page. Read = fetched or returned in a search result on 2026-11-29. A search snippet is marked (snippet).
@@ -80,7 +92,7 @@ Note file: `research/notes/OA-20261129-07-annual-volatility-revised.md`. 174r an
 Population versus sample SD: the note does not say which it uses; the values above match the **sample** SD (n-1) (population SD would be 0.0219 for Norway wealth tax, 0.0212 for France). The paper must state it.
 
 
-## 4. OA-20261129-09 (205r wealth-receipts link), 206r and 174r-wealth-saving-evidence verdicts
+## 4. OA-20261129-09 (205r wealth-receipts link), 206r, 174r-wealth-saving-evidence and 174r-retired-tax-trends verdicts
 
 ### 4a. OA-20261129-09
 
@@ -138,8 +150,11 @@ Re-run: `python -I research/tables/174r-evidence/tax_wealth_links.py` reproduced
 | 4.34 | OSR suspended WAS accreditation in June 2025; applies from Round 8 | OSR news; ONS quality guide | suspended 13 June 2025; ONS says from Round 8 (2020-22) onwards | holds |
 | 4.35 | Household wealth/GDP 319% (1995), 453% (2007), 392% (2008), 541% (2021) | Measuring the Economy ch.10 fig 10.6 | not read; the repo's own ONS series gives 4.28 in 2007 and 3.79 in 2008 on a different measure (206r section 2 flags 453% as a different measure) | not read |
 | 4.36 | ONS DG5H saving ratio values (4.8% 1963 ... 9.6% 2025) | ONS Blue Book | not read | not read |
-| 4.37 | Resolution Foundation: liquid savings +80 pounds (lowest income quintile), +4,200 (highest) | RF Before the Fall pp.7, 32 | not read | not read |
-| 4.38 | Scenario multipliers 0.78, 1.28 (+-0.5% a year over 50 years); 0.61, 1.65 (+-1%) | derived | see section 6.2 | holds (derived) |
+| 4.37 | Resolution Foundation: liquid savings +80 pounds (lowest income quintile), +4,200 (highest) | RF *Before the Fall*, `literature/Before-the-fall.pdf`, pp. 7 and 32 (read in this block) | p. 7: lowest quintile "just £80", highest "£4,200"; p. 32: second quintile "more than £300", top quintile £4,200 | holds (income quintiles, liquid savings, 2019-20 to 2021-22) |
+| 4.38 | Scenario multipliers 0.78, 1.28 (+-0.5% a year over 50 years); 0.61, 1.65 (+-1%) | derived | see section 6.2: 0.995^50 = 0.778, 1.005^50 = 1.283, 0.99^50 = 0.605, 1.01^50 = 1.645 (1.6446) | 0.78, 1.28 and 0.61 hold; **1.65 differs in the last digit: 1.64 to two decimals** |
+
+### 4d. 174r-retired-tax-trends
+Re-run: `python -I research/tables/210r-evidence/check_174r_table.py` compares every cell of the section 3.1 table (first and last three years, lowest and highest with years, trend per decade, SD of annual changes; 11 rows) with `research/tables/174r-evidence/retired-tax-stats.csv` (cash basis), rounding the CSV value to the note's printed precision (half up): 88 comparisons, 0 differences. One tie: "The six together" trend +0.19 is the CSV's +0.185 rounded half up. Verdict: the table equals the repo CSV. Not rechecked: the CSV against the primary HMRC outturn and OBR workbooks (the note says the series script regenerates it from them byte for byte; not re-run against the sources), the OBR forecast values for 2027-28 and the house-price and equity correlations. Row 4.27 (OBR corporation-tax statement via 174r) stays not read.
 
 ## 5. OA-20261127-01 to 03 (185r fund rules) verdicts
 Read: search-result pages for the FDIC 2025 DRR memo, APFC (apfc.org/the-fund, fund-structure, FAQ), Norway Meld. St. 7 (2025-26) executive summary and Meld. St. 1 (2025-26, 2026-27) chapter 3.1, Bank of Botswana Reserve Management Guidelines (mirror) and IFSWF Santiago assessments. Not read in this pass: Alberta, Chile Ministry FAQ, NZ Act 2001, IMF SDN/18/04, IMF CR 24/287, OSFI CPP32, SSA 2026 Trustees Report, GAO/HRD-88-55, Alberta 2000 fiscal plan.
@@ -171,6 +186,7 @@ Re-derivation: CPP "9.7-10.4 years" and OASDI "1.51 years" are the note's own re
 Citable now from this block: 5.1, 5.3, 5.4, 5.5, 5.7, 5.8 (with the edition corrected), 5.9, 5.10 (benchmark only). Everything marked not read stays uncitable until read.
 
 ## 6. Re-derivations of `derived` figures
+One script reproduces sections 6.1 to 6.3: `python -I research/tables/210r-evidence/rederive.py` (prints each recomputed value against the note's value; exits 1 on an unexpected difference). The sample SDs of section 3 are shown there with their arithmetic.
 ### 6.1 Note OA-20261129-01 (rate-step percentages: step as a share of the preceding rate)
 Formula: (previous rate - new rate) / previous rate. Recomputed from the verified rates.
 
@@ -188,17 +204,173 @@ Formula: (previous rate - new rate) / previous rate. Recomputed from the verifie
 | Range "0.8% to 22%", "4% to 9%" | smallest 0.77 (Japan), largest 21.9 (Ireland); UK steps 4.2 to 8.7 | same | holds |
 
 
+### 6.2 Note 174r-wealth-saving-evidence (scenario multipliers over 50 years)
+Formula (1 +- x)^50. 0.995^50 = 0.7783 (note 0.78); 1.005^50 = 1.2832 (1.28); 0.99^50 = 0.6050 (0.61: 0.605 rounds to 0.61 at two decimals only by rounding half up; the exact value is 0.60500); 1.01^50 = 1.6446 (note **1.65**; two-decimal value 1.64). The script flags the last as a known difference.
+
+### 6.3 Note OA-20261129-09 (wealth-receipts link), arithmetic only
+The levels are the note's, not read from the primary tables (rows 4.1 to 4.4); only the percentages are re-derived.
+
+| Quantity | Arithmetic | Result | Note |
+|---|---|---|---|
+| Spain non-exempt assets 2011 to 2020 | 439.0 / 263.1 - 1 | +66.9% | 66.9 |
+| Spain base | 419.1 / 250.3 - 1 | +67.4% | 67.4 |
+| Spain quota | 1,203.7 / 739.5 - 1 | +62.8% | 62.8 |
+| France base 2008-09 | 947 / 987 - 1 | -4.05% (-4.1) | -4.1 |
+| France receipts 2008-09 | 3.266 / 3.810 - 1 | -14.28% (-14.3) | -14.3 |
+| France: ratio of the receipts fall to the base fall, 2008-09 | 14.28 / 4.05 | **3.52** (3.49 from the rounded -14.3 and -4.1) | the note's ratio, if stated, is within rounding of 3.5 |
+| France base and receipts 2009-10 | 1,041 / 947 - 1; 3.617 / 3.266 - 1 | +9.93%; +10.75% | 9.9; 10.7 |
+| Norway average taxable wealth 2015 to 2020, to 2021 | 1,264,503 / 887,497 - 1; 1,394,753 / 887,497 - 1 | +42.5%; +57.2% | 42.5; 57.2 |
+| Norway wealth-tax receipts 2016 to 2020 | 16.150 / 14.364 - 1 | +12.4% | 12.4 |
+| Norway 2015-20 wealth against 2016-20 receipts | the two windows differ by one year | 42.5% against 12.4% is not like for like: the 2016-20 wealth growth is not computable from the figures read | state the windows in a paper |
+
+The France ratio holds only if the primary France Stratégie levels (data request A) match the note's 987, 947, 3.810 and 3.266.
+
 ## 7. Novelty claim: wording and survey list
-_pending_
+
+**The claim.** "No fund in the set holds a stock cap with an automatic sweep of the excess" (`project/decisions.md`, 2026-11-27; `project/STATUS.md`; notes OA-20261127-01 lines 37 and 41, with "the repo's excess-above-both-reserves-to-tax-replacement rule is therefore a relatively unusual explicit allocation rule").
+
+**The survey list (to reproduce the claim).** OA-20261127-01 table: Alberta Heritage Savings Trust Fund; Alaska Permanent Fund; US FDIC Deposit Insurance Fund; Chile ESSF and PRF; Norway GPFG; Botswana Pula Fund; New Zealand Superannuation Fund. OA-20261127-02 adds reserve-sizing comparators that are not cap-and-sweep comparators: Canada Pension Plan, US OASDI, US unemployment insurance trust funds. The notes give no search protocol, so the list is a convenience set, not a systematic survey.
+
+**What I verified for the seven** (rows 5.1 to 5.19): FDIC dividends above 1.5% at the Board's discretion (5.1); Alaska 5% draw on a five-of-six-year average and 25% of mineral receipts to principal (5.4, 5.5); Norway's 3% expected-return guideline (5.7 to 5.9); Botswana's six-month benchmark (5.10); Chile PRF contribution ceiling 0.5% of the previous year's GDP, **deposits stop once the fund reaches "900 UF" (as printed; the unit and the law number were not seen)**, and the ESSF receives the remainder of the effective surplus (Ministry FAQ, read 2026-11-29). Not read: Alberta, New Zealand, the Botswana residual-transfer rule, the Chilean statute. The absence of an upper limit was not itself confirmed on any page; it is the notes' finding.
+
+**Counter-evidence found in this pass** (search results then fetched, 2026-11-29; none was in the survey):
+
+| Arrangement | What the page says | Kind of rule |
+|---|---|---|
+| Ghana Stabilisation Fund, Petroleum Revenue Management Act 2011 (Act 815) s. 23(3), (4) (petrocom.gov.gh copy; extracted text) | accumulated resources "shall not exceed an amount recommended by the Minister" (Parliament approves); once at the cap, subsequent transfers go to the Contingency Fund or to approved debt repayment. Regulations 2019 (L.I. 2381) reg. 8: the cap is not less than the three-year average of the annual budget funding amount. PIAC says the cap was held at USD 100m in 2021 to 2025 against USD 584.22m required (press report, not verified) | stock cap; **new inflows redirected** once reached |
+| Texas Economic Stabilization Fund (LBB issue brief 3181, text without page numbers) | cap is 10 percent of certain General Revenue deposits (Tex. Const. art. III s. 49-g quoted); at the cap transfers are suspended and interest on the balance goes to General Revenue; the brief does not say an existing excess is moved. The brief analyses a proposed change: whether 10 percent and these mechanics describe current law was not established | stock cap; inflows suspended, **interest redirected** |
+| Mexico FEIP, Ley Federal de Presupuesto y Responsabilidad Hacendaria art. 19 (mley.mx copy) | the limit is a factor (0.08 in one case) times amounts in art. 1 of the Ley de Ingresos; the excess "se podrán destinar" (may be used) to cover the deficit, amortise federal liabilities or the National Infrastructure Fund, in the proportion the Executive determines | stock limit; excess allocated **at the Executive's discretion** |
+| US state rainy-day funds (Pew, Toze, "What Happens to Reserves When States Hit Rainy Day Fund Caps?"; URL dated 2025-05-06, the page text is undated) | about 40 states and D.C. have caps; 20 keep the excess required deposits in the general fund; 15 states and D.C. direct the excess to specific purposes: six to tax relief (Ohio sales-tax holidays; Iowa taxpayer relief fund for permanent tax cuts; Massachusetts tax reduction fund; Florida refunds; Michigan rebates; New York Tax Stabilization Reserve), nine and D.C. to nonrecurring spending (for example North Carolina: "any excess is transferred to the Unfunded Liability Solvency Reserve") | stock cap; **excess required deposits redirected**, by statute, to a named use, including tax relief |
+
+None of these pages shows a rule that moves an **existing balance above the cap** out of the fund automatically; each redirects new deposits or interest, or leaves the allocation to discretion. The distinction matters: a paper cannot say that a cap with an automatic excess allocation is unusual, but it can say that the sources read show redirected inflows and discretionary release and no automatic sweep of an existing stock.
+
+**Wording the evidence supports (proposed, for the author).** "Among the seven funds and reserves we surveyed (Alberta, Alaska, FDIC, Chile, Norway, Botswana, New Zealand) we found no rule that automatically moves the stock above a stated maximum out of the fund; the nearest are residual allocation above a liquidity floor (Botswana) and a reserve target with discretionary dividends (FDIC). Rules that redirect new deposits once a cap is reached exist in US state rainy-day funds, some of which direct the excess to tax relief, and in Ghana and Chile's Pension Reserve Fund; we did not systematically survey them." Not supported: "no fund holds", "unusual" or "novel", or a claim about the whole population. The note's sentence "relatively unusual explicit allocation rule" should be corrected; the destination (tax replacement) and the sweep of an existing stock are the features left unmatched in what was read, and a paper claiming either needs a systematic survey.
+
+Searches run in this pass: Ghana Stabilisation Fund cap excess; Texas Economic Stabilization Fund cap; Mexico FEIP limit and destination of the excess; US state rainy-day fund caps and the excess (Pew, Tax Policy Center and the California Senate table of rainy-day funds were returned; only Pew was read).
 
 ## 8. Data requests (files for the author to attach)
-_pending_
+WebFetch accepts only URLs a search returned, and some PDFs and workbooks cannot be fetched. These are requests, not findings.
+
+| Id | File | Needed for (rows) |
+|---|---|---|
+| A | France Stratégie 2019 report, pp. 265-266 (vie-publique PDF "requires JS") | France ISF receipts and the 2008-09 ratio (3.5, 4.2, 6.3) |
+| B | Spanish Ministry of Finance Tables V.81 and V.82; Eurostat GDP | Spain quota, base, assets (3.6, 4.1, 6.3) |
+| C | OECD Revenue Statistics 2023, Annex Tables 2.A.8 and 2.A.9 (or Tables 2.1 and 2.2): buoyancy by tax | the buoyancy numbers (3.9) |
+| D | Norges Bank Paper 1/2024 Table 1 (mainland GDP); SSB table 10722 other series | 3.3, 3.4, and the SD vintage (3.1) |
+| E | WID WP 2023/30, App. B Table 13 (p. 41) | Norway average taxable wealth (4.3) |
+| F | Swiss FFA 2010, pp. 63-69; Dutch kst-36915-3 (answer Q45) | 3.7, 3.8, 4.14 |
+| G | PBO "Corporate loss utilization", full PDF pp. 6-7; CBPP page on Kansas (USD 771m) | 4.16, 4.18, 1.14 |
+| H | NIC tax information notes; Budget 2006 Table A3.1 and Budget 2009 Table A1.4 (Canada); HMRC costing page for the 2022 NIC reversal | 1.3, 1.6, 2.8 |
+| I | Skatteutskottet SkU18 (2004/05); legislation.gov.au (2014 repeal); APFC History (1976 vote); Alaska AS 43.23.025 | 1.17, 1.18, 5.6, 2.9 |
+| J | IMF CR 24/287; IMF SDN/18/04; OSFI CPP32; SSA 2026 Trustees Report II.B; GAO/HRD-88-55 App. IV; Alberta fiscal plan 2000; NZ Act 2001 ss. 43-44; Chilean Law 21.683 and the unit of "900 UF" | 5.11 to 5.19 |
+| K | OECD Estonia 2010 and 2011 pages (p. 65 and the VAT passage); OBR VAT-gap table with the vintage that gives 10.3% and 7.9% | 1.8, 2.6, 4.25 |
+| L | ONS NBS 2026 table (financial net worth GBP 4.3tn); *Measuring the Economy* ch. 10 fig. 10.6; Blue Book DG5H | 4.32, 4.35, 4.36 |
+| M | Texas LBB brief 3181 date and whether the 10 percent cap is current law; Act 815 consolidated text for s. 23(3), (4) | section 7 |
+
 
 ## 9. Proposed `.bib` entries (not added)
-_pending_
+Nothing is written to `literature/references.bib` or `internal.json`. Per `bib-conventions.md`, statutes and bills (NC G.S. 105-153.7, the NIC Act 2023, Finance Act 1999, Act 815, LFPRH art. 19, Prop. 2007/08:26) are cited in paper text and not added, and websites without stable authorship (APFC, OBR, SSB table, HMRC pages) are not added. The entries below are for sources that hold and that a paper would plausibly cite. A field I did not read is marked `CONFIRM`; none is guessed.
+
+```bibtex
+@article{AdvaniEtAl2025,
+  author  = {Advani, Arun and Summers, Andy and Tarrant, Hannah},
+  title   = {Measuring Top Wealth Shares in the {UK}},
+  journal = {European Economic Review},
+  year    = {2025},
+  volume  = {178},
+  pages   = {105076},
+  doi     = {10.1016/j.euroecorev.2025.105076},
+  note    = {Read 2026-11-29 from the held PDF (journal header, abstract, pp. 1, 2, 12). Top 1\% share 14.4 to 16.5\% in 2016--18 (income capitalisation; survey against National Accounts aggregates). The preferred Pareto-adjusted series is in Appendix F.3, not held.}
+}
+
+@article{PikettyZucman2014,
+  author  = {Piketty, Thomas and Zucman, Gabriel},
+  title   = {Capital is Back: Wealth--Income Ratios in Rich Countries, 1700--2010},
+  journal = {Quarterly Journal of Economics},
+  year    = {2014},
+  volume  = {129},
+  number  = {3},
+  pages   = {1255--1310},
+  doi     = {10.1093/qje/qju018},
+  note    = {CONFIRM volume, number, pages and DOI: only the abstract was read (2026-11-29). Ratios of about 200--300\% (1970) to 400--600\% (2010) hold; the 600--700\% is for Europe in the eighteenth and nineteenth centuries, not the UK in 1870--1910. The $\beta = s/g$ illustration (300\% at $g = 3\%$, 600\% at $1.5\%$) is in the CEPR DP9588 abstract.}
+}
+
+@misc{Toze2025,
+  author       = {Toze, Sariah},
+  title        = {What Happens to Reserves When States Hit Rainy Day Fund Caps?},
+  year         = {2025},
+  howpublished = {The Pew Charitable Trusts},
+  url          = {https://www.pew.org/en/research-and-analysis/articles/2025/05/06/what-happens-to-reserves-when-states-hit-rainy-day-fund-caps},
+  note         = {Read 2026-11-29. The page text carries no date; the URL path gives 6 May 2025 (CONFIRM). About 40 states and D.C. cap their rainy-day funds; six direct the excess to tax relief.}
+}
+
+@misc{FDIC2024,
+  author       = {{Federal Deposit Insurance Corporation}},
+  title        = {Designated Reserve Ratio for 2025},
+  year         = {2024},
+  howpublished = {Board of Directors memorandum and resolution, 17 October 2024},
+  url          = {https://www.fdic.gov/board/memorandum-notice-designated-reserve-ratio-2025-october-17-2024},
+  note         = {CONFIRM the exact title (taken from the URL). DRR 2.0\% for 2025; statutory minimum 1.35\%; dividends possible above 1.5\%, at the Board's discretion.}
+}
+
+@misc{TexasLBB3181,
+  author       = {{Legislative Budget Board}},
+  title        = {Economic Stabilization Fund Cap},
+  howpublished = {Texas Legislative Budget Board, Issue Brief 3181},
+  year         = {CONFIRM},
+  url          = {https://www.lbb.texas.gov/Documents/Publications/Issue_Briefs/3181_Economic_Stabilization_Fund_Cap.pdf},
+  note         = {Read 2026-11-29 (no page numbers). Analyses a proposed change; CONFIRM whether the 10 percent cap and the interest rule are current law.}
+}
+
+@misc{KLRD2017,
+  author       = {{Kansas Legislative Research Department}},
+  title        = {Kansas Income Tax Reform 2012--2017},
+  howpublished = {Memorandum},
+  year         = {CONFIRM},
+  note         = {Read 2026-11-29. Rate paths for 2012, 2013, 2015 and 2017 hold (rows 1.12, 1.13). The USD 771m recoup figure is not in it (row 1.14).}
+}
+
+@misc{PBO2023,
+  author       = {{Parliamentary Budget Officer (Canada)}},
+  title        = {Corporate Loss Utilization},
+  howpublished = {Report},
+  year         = {CONFIRM},
+  note         = {Summary page read 2026-11-29: carryback refunds averaged USD 2.7bn a year over 2000--20 and USD 6.8bn in 2008 (rows 4.15, 4.17). The 7.2\% and 14.2\% figures were not found; the full PDF was not reachable (data request G). Key year is a placeholder.}
+}
+```
+
+Existing entries that already cover cited sources: `OECD2018` (*The Role and Design of Net Wealth Taxes in the OECD*; rows 4.6 to 4.10 come from its chapter 4). Not proposed: the Norwegian white papers Meld. St. 7 and Meld. St. 1 (2025-26) (titles not read; their wording belongs in the text with the correct edition, row 5.8) and the ONS bulletins (titles and dates not recorded in the verdict rows).
+
 
 ## 10. Corrections list
-_pending_
+Current value is the note's; the verified value is from the page. Nothing in the existing notes was changed.
+
+| # | Note | Current | Verified | Row |
+|---|---|---|---|---|
+| 1 | OA-20261129-01, -02 | Kansas: the 2013 law recouped only USD 771m of USD 4.5bn (CBPP) | USD 4.5bn through FY2018 holds; no 771 found in what was read. The CBPP URL in the note is truncated (the title is "...Supply-Side Tax Cuts") | 1.14, 2.2 |
+| 2 | OA-20261129-01 | "eleven episodes across eight jurisdictions" | the table has 12 rows; the count depends on how the UK and Sweden rows are counted, which is not defined | 1.19 |
+| 3 | OA-20261129-01 | Japan MOF URL under /english/policy/tax_policy/ | the page returned is /english/tax_policy/tax_system/corporate/04_4.pdf | 1.9 |
+| 4 | OA-20261129-01 | Estonia: the 2009 step "was suspended" (OECD p. 65) | delayed in 2008; the further cut to 18% abolished on 26 Nov 2009; 20% reached in 2015. OECD page not read | 1.8 |
+| 5 | OA-20261129-01 | Kansas "pass-through exemption repealed" | KLRD does not use the phrase; the nearest provision is the 2012 nonwage business income subtraction | 1.13 |
+| 6 | OA-20261129-01 | NC trigger | add: the 2025 bill H459 would change it (status not checked); OSBM (May 2026, snippet) projects the triggers to be met | 1.11 |
+| 7 | OA-20261129-07 | Norway wealth-tax/GDP SD 0.026 | 0.025 from the printed shares (0.0252); sample SD stated nowhere; population SD would be 0.0219 | section 3 |
+| 8 | OA-20261129-07 | Norway 2018 wealth-tax receipts | 15,997 in the current SSB table; older releases show 16,191, 16,169, 16,320: the SD depends on the vintage | 3.1 |
+| 9 | OA-20261129-07 | -0.027 for the 2019-20 wealth-tax share change | -0.0278 at full precision (0.03 pp) | section 3 |
+| 10 | OA-20261129-09 | PBO: 7.2% of CIT revenue; 2008 refund USD 4.4bn above 2007 and 14.2% of 2008 CIT | not found in the summary; the PDF was not read. USD 2.7bn and USD 6.8bn hold | 4.16, 4.18 |
+| 11 | OA-20261129-09 | Norway discounts: other real estate 20-30% | primary 75% and shares 20% hold; farms 30% and commercial 80% of value seen; the 20-30% range not found | 4.12 |
+| 12 | OA-20261129-09 | Spain average trading price in the last quarter | the OECD page gives "last quarter" as an averaging period in general practice, no Spain-specific sentence | 4.7 |
+| 13 | 206r | OBR VAT gap 10.3% (2010-11) to 7.9% (2019-20) | OBR pages read give 14.0% (2005-06) to 5.4% (2021-22); the pair was not found (vintage) | 4.25 |
+| 14 | 206r | income tax change -0.34 | -0.335 unrounded (difference of rounded means) | 4b |
+| 15 | 174r-wealth-saving-evidence | private wealth about 600-700% of national income around 1870-1910 (UK) | the abstract says 600-700% for Europe in the eighteenth and nineteenth centuries | 4.29 |
+| 16 | 174r-wealth-saving-evidence | multiplier 1.65 (1% a year over 50 years) | 1.6446: 1.64 to two decimals | 4.38, 6.2 |
+| 17 | OA-20261127-01 to 03 | Norway "2.7% yields 3%" attributed to Meld. St. 1 (2026-27) | the wording is in Meld. St. 1 (2025-26) 3.1 | 5.8 |
+| 18 | OA-20261127-02 | FDIC ratio fell to 1.30% in June 2020 | fell below 1.35% as of 30 June 2020; 1.28% at end-2024; 1.30% not found | 5.2 |
+| 19 | OA-20261127-01 | Chile: a PRF "size condition" shown as 900 UF, unit unchecked | the Ministry FAQ prints "900 UF (inflation adjusted currency units)": deposits stop once the fund reaches it; the PRF is a stock-triggered redirect of the surplus to the ESSF | 5.13, section 7 |
+| 20 | OA-20261127-01, decisions.md, STATUS.md | "no fund in the set holds a stock cap with an automatic sweep"; "relatively unusual" | holds only for the seven surveyed funds and only for an existing stock; rules that redirect inflows or interest once a cap is reached exist (US states, Ghana, Texas, Chile PRF) and Mexico's FEIP allows discretionary release. See the wording in section 7 | 7 |
+
+Figures not to quote until read: every row marked `not read` (sections 1 to 5 and the data requests in section 8).
 
 ## Sources read and not read
-_pending_
+**Read** (fetched, or page text returned by a search, on 2026-11-29 unless stated): HMRC CT statistics 2025 background and CTM01750; gov.uk and the NIC (Reduction in Rates) Act 2023; Irish Finance Act 1999 s. 71, the Dail debate of 23 March 1999 and Revenue TDM 02-02-02 (2015 version); Revenu Quebec, CRA and Finance Canada GST pages; Estonian Ministry slides (secondary copies), Baltic Times, Eurofound and Orbitax; Japan MOF 04_4.pdf; NC G.S. 105-153.7; KLRD memo; CBPP snippets; Prop. 2007/08:26 and SkU15; SSB table 10722 (copy); OECD *Net Wealth Taxes* chapters 1 (landing) and 4; Skatteetaten housing and discount pages; Belastingdienst, Meijburg and PwC (Box 3); PBO summary; Hansard 12 and 18 June 1979; OBR pages; Piketty-Zucman and CEPR abstracts; ONS NBS 2026 main points and the WAS bulletin of 24 January 2025; OSR news; FDIC memorandum and restoration pages; APFC pages; Meld. St. 7 and Meld. St. 1 (2025-26) extracts; Bank of Botswana guidelines mirror (2016 copy); IFSWF; Chile Ministry FAQ (contribution rules), Texas LBB brief 3181, Mexico LFPRH art. 19 (mley.mx copy), Ghana Act 815 and L.I. 2381 (petrocom.gov.gh copies), Pew (Toze 2025) in this block; Advani, Summers and Tarrant (2025) and Resolution Foundation *Before the Fall* from the repo; repo CSVs and scripts for the 206r and 174r tables.
+
+**Not read** (data requests A to M in section 8): the primary France, Spain, Swiss, Dutch and Norges Bank tables; OECD Revenue Statistics buoyancy tables; WID WP 2023/30 tables; PBO and CBPP full texts; costing tables (UK NIC, Canada budgets); Sweden SkU18; Australia; Alaska 1976 and AS 43.23.025; IMF, OSFI, SSA, GAO, Alberta and NZ sources; Ghana PIAC report (press only); ONS tables behind rows 4.32, 4.35 and 4.36. A fetch failure (Ghana newsghana page, the CBPP page) is a tool limit, not a finding.

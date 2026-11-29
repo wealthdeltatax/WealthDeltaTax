@@ -31,11 +31,26 @@ New research questions; changing any decision; the `.bib` edit itself (after the
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** skeleton; block 1 (OA-20261129-01 verdicts section 1 and re-derivations 6.1) done.
-- **Next:** block 2 OA-20261129-02; block 3 205r volatility and link notes; block 4 185r fund notes; then re-derivations, bib proposals, survey list.
-- **Decisions:**
-- **Gotchas:** repo moved to project/ layout; 101r branch parked, main already has 101r to 104r.
-- **Resume:** branch brief/210-verify-sources, rebase on main, read this block.
-- **Not run:** check_agent_docs.py
-- **State:** in progress
+- **Done:** all sections of `research/notes/210r-source-verification.md` (verdicts 1 to 5, re-derivations 6.1 to 6.3, novelty wording and survey list 7, data requests 8, proposed `.bib` 9, corrections 10, sources read and not read); scripts in `research/tables/210r-evidence/`.
+- **Next:** author: attach the files in section 8 (A to M) so the `not read` rows can be settled; confirm the section 9 entries before a follow-up adds them to the `.bib`; decide the novelty wording (section 7, correction 20).
+- **Decisions:** none taken; no decision or existing note changed. Not merged: open author questions remain.
+- **Gotchas:** WebFetch accepts only URLs a search returned; several primary PDFs and workbooks could not be fetched (data requests, not findings). Row 4.37 now holds (Before the Fall, repo PDF).
+- **Resume:** branch brief/210-verify-sources; read the note's header and section 8.
+- **Not run:** re-check of the 174r CSV against the primary HMRC and OBR workbooks.
+- **State:** done, NEEDS THE AUTHOR
 <!-- progress:end -->
+
+```
+Change report
+- Task: brief 210r, verify the sources the papers will cite
+- Files changed: research/notes/210r-source-verification.md (new: verdict tables, re-derivations, novelty wording, data requests, proposed .bib, corrections); research/tables/210r-evidence/rederive.py and check_174r_table.py (new: reproduce the re-derivations); this brief (progress block and report)
+- What is different now: each note has a verdict line (citable / citable with corrections / not yet) and a 20-item corrections list; the novelty claim is narrowed to the seven surveyed funds
+- New or changed interfaces: none (two scripts, run with python -I)
+- Acceptance criteria: (1) every figure a paper would quote has a verdict: partly met; rows not readable are `not read` with data requests A to M. (2) every derived figure re-derived: met (rederive.py ok; one known difference, 1.01^50 = 1.6446 against the note's 1.65). (3) no change to the .bib, internal.json or existing notes: met (git diff against origin/main is empty for them). check_agent_docs.py: clean.
+- Deviations from the brief: none
+- Risks / follow-ups: the .bib entries (section 9) need the author's confirmation, several fields marked CONFIRM; data requests A to M; the 174r CSV was not rechecked against the primary workbooks
+- Instruction friction: none new
+- Verification: check_agent_docs.py rc 0; rederive.py ok; check_174r_table.py 88 comparisons, 0 differences; not run: primary-source recheck of the 174r CSV
+- Overview sections likely needing an update: none until the author decides the novelty wording (decisions.md, STATUS.md)
+- Commit / branch: see git log, brief/210-verify-sources
+```
