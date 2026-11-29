@@ -9,7 +9,7 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 - Unrun: `quick_full` (about an hour) and `quick_headlines` (waits for the `--parts` switch, 178c).
 
 ## 2026-11-27: 185r SWF precedents (OpenAI agent pilot), closed
-- Three notes and a change report in `project/inbox/from-openai/` (OA-20261127-01 to 04): no fund in the set holds a stock cap with an automatic sweep of the excess; nearest are a reserve target with residual allocation (Botswana) and a target ratio with relief by assessment or dividend (FDIC). Alaska's 5% and Norway's 3% bound annual flows, not the stock.
+- Three notes and a change report in `project/inbox/from-openai/` (OA-20261127-01 to 04): the funds in the set give precedents for reserve targets and annual draws (Botswana residual allocation, FDIC target ratio with relief by assessment or dividend, Alaska's 5% and Norway's 3% bounding annual flows). No novelty claim about the cap and excess-release rule is made (dropped 2026-11-29, 210r: caps with redirected inflows exist elsewhere).
 - Guru spot-check, 2026-11-27: FDIC memo (2% designated ratio for 2025, 1.35% statutory minimum, dividends above 1.5%, no upper cap; a staff recommendation to the Board) and Bank of Botswana (six months of imports, the excess goes to the Pula Fund) both match. Other figures stay unverified; Chile's PRF size unit and current US state reserve multiples were not checked.
 - Options to test for the SWF redesign (held): short reserve as a multiple of expected refunds, of a stress-year refund, or months of outflow; a long-reserve trigger smoothed over several years with an explicit route back from emergency flexibility.
 
