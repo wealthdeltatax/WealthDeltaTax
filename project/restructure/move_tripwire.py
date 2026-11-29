@@ -14,6 +14,8 @@ Checks, on one process, about two minutes:
   evaluation   a household evaluation at 20 paths for saving median and min, fund safe and market, schedule tau_0 .04, tau_m .5, k_ln .5, ratio 1:
                sha256 of M1a, M2, revenue P6 and the list of output ids (the manifest), per case
 It does not replace the suites; it is the quick alarm that a move changed a path-dependent number.
+A run that includes `pack` needs a full-history clone (build_gbr.py reads dates from git history): in a shallow clone it stops at once with
+"needs a full-history clone: `git fetch --unshallow origin`" (brief 211c). `--only` without pack still runs.
 """
 import argparse, hashlib, json, os, subprocess, sys, time
 from pathlib import Path
@@ -122,6 +124,8 @@ def main():
     ap.add_argument('--only')
     a = ap.parse_args()
     names = a.only.split(',') if a.only else list(CHECKS)
+    if 'pack' in names and subprocess.run(['git', '-C', str(ROOT), 'rev-parse', '--is-shallow-repository'], capture_output=True, text=True).stdout.strip() == 'true':
+        raise SystemExit('move_tripwire: needs a full-history clone: `git fetch --unshallow origin`')
     got, t0 = {}, time.perf_counter()
     for n in names:
         t = time.perf_counter()
