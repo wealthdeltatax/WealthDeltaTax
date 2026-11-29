@@ -18,6 +18,11 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 
 ### 2026-11-29 · 211c · code
 - Instruction: the claude.ai plugin copy of the `wdt-code` skill (the repo stub and `project/skills/wdt-code.skill` are correct).
-- Happened: the loaded skill says read `docs/agents/code.md`: `cat: docs/agents/code.md: No such file or directory`.
+- Happened: the loaded skill says read docs/agents/code.md: "cat: docs/agents/code.md: No such file or directory".
 - Cost: a few minutes finding the guide through `AGENTS.md`.
 - Suggest: the author re-uploads the five `project/skills/*.skill` files to the claude.ai account.
+
+### 2026-11-29 · 211c · code
+- Instruction: `project/agents/friction-log.md`, entry format.
+- Happened: `check_agent_docs.py` scans the log, so quoting a missing path in backticks fails it and `tests/project` ("named path does not exist").
+- Cost: a few minutes; one entry reworded.
