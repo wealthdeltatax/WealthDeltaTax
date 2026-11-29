@@ -1,7 +1,7 @@
 # 188: SWF redesign specification
 
 - **Status:** underway; released by the author 2026-11-29; the guru writes the specification in parts (the code group 207c to 209c waits on it)
-- **Agent:** none
+- **Agent:** 1
 - **Needs:** none
 - **Length:** 2
 - **Asks:** confirm the feasibility rule (F1 at least 75%, M2 short at most 2.0, M4a short at least 0); is the council's step a percentage of the tax still remaining or a fixed share of the original (precedent steps are 0.8 to 22% of the remaining rate, your 50-year halving is about 1.4% a year)

@@ -1,7 +1,7 @@
 # 207: Fund cap and excess release (switch, default off)
 
 - **Status:** hold; waits for the 188g specification (200c has merged; the author starts the code group after the repo tidy, 211c)
-- **Agent:** none
+- **Agent:** 2
 - **Needs:** 188g
 - **Length:** 2
 - **Author/date:** K. Ogata with the guru, 2026-11-29. A placeholder: the goal and method are fixed by 188g, which defines A, the cap and the release rule

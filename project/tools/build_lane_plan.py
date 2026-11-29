@@ -6,7 +6,7 @@ Exit 2 on a malformed header, naming the file and line.
 
 Header lines of a brief in project/briefs/open/ (before its first `## `):
   - **Status:** underway | review | ready | author | hold   (draft and parked read as hold; the rest of the line is free text)
-  - **Agent:** 2 to 6, author, openai (the OpenAI agent), or none
+  - **Agent:** 1 (the guru) to 6, author, openai (the OpenAI agent), or none
   - **Needs:** 151c, 154c, ~176c   (ids of open briefs or rows; ~ = soft, same files so keep in order; ids of briefs in done/ count as met; none when empty)
   - **Length:** sessions (default 1)
   - **Row:** 183a | agent 4 | ready | needs none | length 1 | Split run, stage A   (optional, repeatable: an extra plan row for a stage that runs apart)
@@ -24,7 +24,7 @@ from pathlib import Path
 
 STATUS_WORDS = {'underway': 'under', 'review': 'review', 'ready': 'ready', 'author': 'author', 'hold': 'hold', 'draft': 'hold', 'parked': 'hold'}
 RANK = {'under': 0, 'review': 1, 'ready': 2, 'author': 3, 'hold': 4}    # the page's pack() order inside a lane
-AGENTS = {'2', '3', '4', '5', '6'}
+AGENTS = {'1', '2', '3', '4', '5', '6'}
 OTHERS = {'author', 'none', 'openai'}   # openai: the OpenAI agent (notes only, no repo access beyond a branch); lane O
 ID = r'\d+[a-z]'
 HEAD = re.compile(r'^- \*\*(Status|Agent|Needs|Length|Row|Asks):\*\*\s*(.*?)\s*$')
@@ -110,7 +110,7 @@ def parse_brief(path: Path, root: Path):
         errors.append(f'{rel}:{line_of["Status"]} unknown status word in "{seen["Status"][:40]}" (use underway, review, ready, author, hold)')
     agent = seen['Agent'].strip().lower()
     if agent not in AGENTS | OTHERS:
-        errors.append(f'{rel}:{line_of["Agent"]} agent "{seen["Agent"]}" is not 2 to 6, author, openai or none')
+        errors.append(f'{rel}:{line_of["Agent"]} agent "{seen["Agent"]}" is not 1 to 6, author, openai or none')
     needs = parse_needs(seen['Needs'])
     if needs is None:
         errors.append(f'{rel}:{line_of["Needs"]} Needs "{seen["Needs"]}" is not a list of ids like 151c, ~176c or none')
@@ -265,12 +265,12 @@ def todo_array(briefs, fixed):
 
 
 def agent_table(briefs, fixed):
-    rows = ['| Agent | Now | Next |', '|---|---|---|', '| Agent 1 (guru prime) | %s | %s |' % (fixed['agent1']['now'], fixed['agent1']['next'])]
+    rows = ['| Agent | Now | Next |', '|---|---|---|']
     for a in sorted(AGENTS):
         order = lane_order(briefs, a)
-        now = f'{order[0].id} ({short(order[0].title)})' if order else 'free'
+        now = f'{order[0].id} ({short(order[0].title)})' if order else ('housekeeping, reviewing pushes' if a == '1' else 'free')
         nxt = ', then '.join([', '.join(b.id for b in order[1:2])] + [', '.join(b.id for b in order[2:])]) if len(order) > 2 else (order[1].id if len(order) == 2 else '')
-        rows.append(f'| Agent {a} | {now} | {nxt} |')
+        rows.append(f'| Agent {a}{" (guru prime)" if a == "1" else ""} | {now} | {nxt} |')
     order = lane_order(briefs, 'O')
     rows.append('| OpenAI agent (notes only) | %s | %s |' % (f'{order[0].id} ({short(order[0].title)})' if order else 'free', ', '.join(b.id for b in order[1:])))
     return '\n'.join(rows)

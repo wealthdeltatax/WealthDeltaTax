@@ -1,7 +1,7 @@
 # 208: Percentage-cut replacement rule and replacement time as the headline outcome
 
 - **Status:** hold; waits for the 188g specification and 207c
-- **Agent:** none
+- **Agent:** 2
 - **Needs:** 188g, 207c
 - **Length:** 2
 - **Author/date:** K. Ogata with the guru, 2026-11-29. A placeholder: the rule is fixed by 188g
