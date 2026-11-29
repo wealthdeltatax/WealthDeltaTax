@@ -11,9 +11,10 @@
 <!-- progress:start -->
 - **Claimed:** branch `brief/198-tornado-call-count` (from main e1145a4), 2026-11-29. Setup only, as the author asked: nothing is read or built yet.
 - **Dependencies:** 151c, 179c, 189c are in `project/briefs/done/` (met). 195c (soft: the same loop) is `ready` and not started, so its profile does not exist yet; take it if it merges first, otherwise proceed on the 179c profile.
-- **Done:** claim, this block, the empty findings note `results/speedup/198c-tornado.md`.
-- **Next:** block 1: read `results/speedup/profile-after-154c.md` and `array-passes-189c.md`, list per tornado input which parts of the loop it changes (method step 1).
-- **Resume:** start from this block; blocks: (1) per-input table, (2) call-count estimates for (a), (b), (c), (3) prototype the best, (4) 2x bar, equality and note.
+- **Done:** claim, this block, blocks 1 and 2 in `results/speedup/198c-tornado.md` (per-input table, estimates). Main merged (195c is in).
+- **Finding:** all five inputs read change the whole loop (three change `g`, two change the lines' starting wealth/V0), so (b) caching and (c) a lighter evaluation have no candidate. (a) stacking the 11 evaluations along the path axis saves 2.2x at quick size (50 tornado paths, call-bound: 14.5 s to about 6.6 s per schedule, about 190 s of a 1,942 s quick run) but **nothing at the final size** (1,000 paths per evaluation: 133.8 s now against about 139 s stacked; array-bound).
+- **Next:** author decides whether to prototype (a) for the quick-size gain only; it needs per-block wealth and V0 in `run_lines`, `arm.build` and `Tap`.
+- **Resume:** block 3 prototype (`R.evaluate_stack`, tornado calls it), block 4 bar and equality.
 <!-- progress:end -->
 
 ## Goal
