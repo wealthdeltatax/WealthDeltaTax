@@ -1,6 +1,6 @@
 # 206: Income tax, NI and VAT against GDP and wealth, and the per-tax link to wealth (extends 174r and 175r)
 
-- **Status:** ready
+- **Status:** done, merged 2026-11-29
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1
