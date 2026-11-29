@@ -131,12 +131,19 @@ class Tap:
         self.net, self.w0, self.dl, self.dth = (np.zeros((len(yy), L * n_phase, P)) for _ in range(4))
         self.dd, self.dx = np.zeros(self.n), np.zeros(self.n)
 
-    def add(self, kind, fl):
-        if kind == 'tax': self.dd = self.dd + fl.delta
+    def batched(self):
+        """200c: the walk carries every phase at once; the per-line records are n_phase * P * L long and `year(None, ...)` files them all."""
+        self.n, self.bt = self.n * self.k, True
+        self.dd, self.dx = np.zeros(self.n), np.zeros(self.n)
+
+    def add(self, kind, fl, s=None):
+        if s is not None:
+            if kind in DEATH or kind.startswith('terminal'): self.dx[s] = self.dx[s] + _val(fl, s.stop - s.start)
+        elif kind == 'tax': self.dd = self.dd + fl.delta
         elif kind in DEATH or kind.startswith('terminal'): self.dx = self.dx + _val(fl, self.n)
 
     def year(self, i, t, w0, tax):
-        sl, tl = slice(i * self.L, (i + 1) * self.L), (lambda x: x.reshape(self.P, self.L).T)
+        sl, tl = (slice(None), (lambda x: x.reshape(self.k, self.P, self.L).transpose(0, 2, 1).reshape(self.k * self.L, self.P))) if i is None else (slice(i * self.L, (i + 1) * self.L), (lambda x: x.reshape(self.P, self.L).T))
         self.w0[t - 1, sl], self.net[t - 1, sl], self.dl[t - 1, sl], self.dth[t - 1, sl] = tl(w0), tl(tax + self.dx), tl(self.dd), tl(self.dx)
         self.dd, self.dx = np.zeros(self.n), np.zeros(self.n)
 

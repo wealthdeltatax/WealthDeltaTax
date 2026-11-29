@@ -101,7 +101,7 @@ def test_deaths_and_the_horizon_are_paid_in_the_year_in_the_production_path(monk
     books, orig = [], K.Book
     monkeypatch.setattr(K, 'Book', lambda *a, **k: books.append(orig(*a, **k)) or books[-1])
     h = Spy(ST, GAIN, 0.0157)
-    out = rv.run_lines(BASE, RATE, np.zeros((years, 2)), np.full((years, 2), 0.0157), 0.0, G=G, n_phase=n_phase, hook=h)
+    out = rv.run_lines(BASE, RATE, np.zeros((years, 2)), np.full((years, 2), 0.0157), 0.0, G=G, n_phase=n_phase, hook=h, batch=False)       # the phase loop: one book per phase (the batched walk is test_phase_batch.py)
     assert len(books) == n_phase and max(h.pre_gaps) < 1e-9                                  # nothing is left for the next year's opening to catch up
     assert any(t < years and gap > 1e-6 for t, gap in h.rec) and h.rec[-1][0] == years and h.rec[-1][1] > 1e-6    # a death's value is moved and paid in its year; the horizon's in the last year
     assert all(K.shortfall_lines(b) == 0 and (b.unpaid_B == 0).all() and (b.LB == 0).all() and (b.A_D == 0).all() for b in books)

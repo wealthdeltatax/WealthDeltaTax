@@ -36,7 +36,7 @@ class Tally(arm.HouseholdHook):
 def build(years, G, n_phase, gain=GAIN, P=2, safe_share=0.3):
     h = Tally(ST, gain, 0.0157, n_phase=n_phase)
     g = np.zeros((years, P))
-    run = rv.run_lines(BASE, RATE, g, np.full((years, P), 0.0157), 0.0, G=G, n_phase=n_phase, hook=h)
+    run = rv.run_lines(BASE, RATE, g, np.full((years, P), 0.0157), 0.0, G=G, n_phase=n_phase, hook=h, batch=False)
     return h, run, rv.revenue(run, 2000.0, 0.3, {'x': 1.0}, g, 40.0, 0.0, safe=np.full((years, P), 0.005), safe_share=safe_share)
 
 

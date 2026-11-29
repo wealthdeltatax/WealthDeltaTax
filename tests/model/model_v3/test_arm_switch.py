@@ -39,6 +39,7 @@ def test_the_household_arm_runs_through_core_run_and_keeps_the_identities(ctx, m
 
     monkeypatch.setattr(ab, 'HouseholdHook', Spy)
     monkeypatch.setattr(K, 'Book', lambda *a, **k: books.append(orig(*a, **k)) or books[-1])
+    monkeypatch.setenv('WDT_PHASE_BATCH', '0')                                                    # the phase loop: a Book and a year of the spy per phase (the batched walk is test_phase_batch.py)
     c2 = replace(ctx, arm=dict(arm='household', inputs=INP, saving='median'))
     raw = R.core_run(c2, c2.centre, SPEC, *PATHS)                                                 # I1 is checked inside the hook every year: a failure raises
     lab = raw.arm
@@ -119,7 +120,7 @@ def test_per_path_market_returns_keep_i1_the_account_and_the_ledger_ties_and_giv
     g = rt.ar1_paths(np.random.default_rng(1), th['I-D1a'], th['I-D1b'], th['I-D1b2'], 100, 3)
     c2 = replace(ctx, arm=dict(arm='household', inputs=INP, saving='median', paths=True))
     raw = R.core_run(c2, th, SPEC, g, np.full((100, 3), 0.0157))                                 # I1 is checked inside the hook every year: a failure raises
-    assert max(r for r, _ in seen) < 1e-9 and len(seen) > 500 and raw.arm['scenario']['market_paths'].startswith('market-return risk only') and raw.arm['central'] is False
+    assert max(r for r, _ in seen) < 1e-9 and len(seen) >= 100 and raw.arm['scenario']['market_paths'].startswith('market-return risk only') and raw.arm['central'] is False   # a year of the one batched walk (200c: the phases walk together)
     wdt = sum(raw.run[k] for k in ('tax', 'refund', 'death_tax', 'heir', 'death_B', 'death_D'))
     assert np.abs(sum(raw.run['ledger']['rc'].values()) - wdt).max() < 1e-9
     f = raw.r['fund']

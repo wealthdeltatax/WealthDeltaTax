@@ -151,6 +151,8 @@ def hook(a, cls, gdp_g=None, returns=None):
             if Y is None:
                 return super().pre(book, t, g)
             f_ = np.repeat(self._ix(t - 1), len(self.st['income']))                                    # the kernel folds a path's lines side by side
+            if book.n % f_.size == 0:
+                f_ = np.tile(f_, book.n // f_.size)                                                    # 200c: the phases folded into the line axis repeat the paths
             if f_.size != book.n:
                 raise ValueError(f'gdp_paths: the growth array has {Y.shape[1]} paths, the book {book.n} lines')
             g0, self.gr = self.gr, f_ ** (1.0 / max(t - 1, 1)) - 1.0                                   # (1 + gr) ** (t - 1) is the path's index at t - 1
