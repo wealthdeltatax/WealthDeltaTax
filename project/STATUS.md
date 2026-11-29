@@ -14,8 +14,8 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent 3 | free |  |
 | Agent 4 | free |  |
 | Agent 5 | free |  |
-| Agent 6 | free |  |
-| OpenAI agent (notes only) | free |  |
+| Agent 6 | 206r (Income tax, NI and VAT against GDP and wea…) |  |
+| OpenAI agent (notes only) | 204r (How governments stage the reduction of a l…) | 205r |
 <!-- agents:end -->
 
 Six agents only. Agents change skill with the brief. Next housekeeping (author, 2026-11-24): the reorganisation, seven briefs (009c, 044c, 160c to 164c), 009c starts now (057c is paused), the 044c inventory after 009c. **Budget rule:** `model/model_v3/runner/arm.py` is at 329 of 330 lines, so new scenario-switch code goes in the new `model/model_v3/runner/switches.py` (budget 200); briefs 135c, 138c, 139c, 147c and 148c say so.
