@@ -10,11 +10,11 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reviewing pushes, writing briefs, housekeeping | review each push as it lands; write the SWF redesign specification after 151c and 154c |
-| Agent 2 | 200c (Batch the 10 phases of the year walk into…) |  |
+| Agent 2 | 206r (Income tax, NI and VAT against GDP and wea…) |  |
 | Agent 3 | free |  |
 | Agent 4 | free |  |
 | Agent 5 | free |  |
-| Agent 6 | 206r (Income tax, NI and VAT against GDP and wea…) |  |
+| Agent 6 | 200c (Batch the 10 phases of the year walk into…) |  |
 | OpenAI agent (notes only) | 204r (How governments stage the reduction of a l…) | 205r |
 <!-- agents:end -->
 

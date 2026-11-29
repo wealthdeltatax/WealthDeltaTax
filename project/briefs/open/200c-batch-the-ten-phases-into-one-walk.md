@@ -1,7 +1,7 @@
 # 200: Batch the 10 phases of the year walk into one book
 
 - **Status:** ready
-- **Agent:** 2
+- **Agent:** 6
 - **Needs:** none
 - **Length:** 1
 - **Author/date:** K. Ogata with the guru, 2026-11-29
