@@ -37,7 +37,7 @@ Change report
 - Deviations from the brief: default is on only up to 150 paths (slower beyond); three existing tests changed to count the loop
 - Risks / follow-ups: `burden.line_flows` (legacy second walk) not batched; the array-bound 1,000-path parts (quick's level 1, final points) are the remaining cost; any new hook that keeps per-year lists of per-line arrays must be cut to the last phase (done generically for lists); Actions `quick` not run
 - Instruction friction: none
-- Verification: model_v3 suite minus test_converge: after fixes, the failing subsets (arm_switch, flow_switches, switches, short_m1, smoke, phase_batch, rules, budget) pass; the full suite was not rerun after the last two fixes
+- Verification: model_v3 suite minus test_converge: after fixes, the failing subsets (arm_switch, flow_switches, switches, short_m1, smoke, phase_batch, rules, budget) pass; full suite not rerun after the last two fixes; rebased on main and re-run: 79 tests pass
 - Overview sections likely needing an update: speed-up plan (map and rough costs)
 - Commit / branch: brief/200c
 ```
