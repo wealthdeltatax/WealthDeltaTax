@@ -28,3 +28,14 @@ The author will cite this research in papers. Check every figure and claim in th
 
 ## Out of scope
 New research questions; changing any decision; the `.bib` edit itself (after the author's confirmation, a short follow-up).
+
+## Implementation notes
+<!-- progress:start -->
+- **Done:** skeleton `research/notes/210r-source-verification.md`.
+- **Next:** block 1 note OA-20261129-01 (tax-cut schedules); block 2 OA-20261129-02; block 3 205r volatility and link notes; block 4 185r fund notes; then re-derivations, bib proposals, survey list.
+- **Decisions:**
+- **Gotchas:** repo moved to project/ layout; 101r branch parked, main already has 101r to 104r.
+- **Resume:** branch brief/210-verify-sources, rebase on main, read this block.
+- **Not run:** check_agent_docs.py
+- **State:** in progress
+<!-- progress:end -->
