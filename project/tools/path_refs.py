@@ -12,7 +12,6 @@
 
 The map is a rule table (RULES, first match wins) plus the R3 rename pass. Flag S: settled (the author's rules, or the R1 checkpoint rulings of 2026-11-24 that closed the 13 review cases); D is kept for a rule
 added later that still needs a ruling (none now). Archived briefs and decisions.md are never searched for references (they keep the old paths).
-Every command needs a full-history clone: in a shallow clone it stops at once with "needs a full-history clone: `git fetch --unshallow origin`" (brief 211c).
 """
 from __future__ import annotations
 
@@ -585,8 +584,6 @@ def main():
     ap.add_argument('--apply', metavar='ROOT')
     ap.add_argument('--only', action='append', default=[], metavar='PREFIX', help='with --apply: move only the files whose old path starts with PREFIX (one stage of the move; repeatable)')
     a = ap.parse_args()
-    if git('rev-parse', '--is-shallow-repository').strip() == 'true':
-        raise SystemExit('path_refs: needs a full-history clone: `git fetch --unshallow origin`')
     rows, seen = build_map()
     if a.new:
         print(new_of(a.new)[0])

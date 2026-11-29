@@ -35,44 +35,47 @@ Any model change; editing a test to pass; removing any file not named in block 2
 ## Implementation notes
 
 **Change report (2026-11-29, code)**
-- Task: 211c, repo health. **NEEDS THE AUTHOR** (not merged; see "Decisions for the author").
+- Task: 211c, repo health. Approved for merge by the author, 2026-11-29 (see "Author rulings").
 - Files changed:
   - `project/agents/reference/code/conventions.md`: rewritten for model v3.
   - `reference/code/patch-and-test.md` and `reference/code/patch-kit/` (four scripts): deleted.
   - `project/agents/agent-code.md`: pointers to the deleted files removed (the rule "never read the JST file in full" stays); the "Running tests" line updated.
   - `project/agents/README.md`: one pointer to the deleted guide removed.
   - `model/tools/run_suites.py`, `tests/model/tools/test_run_suites.py`: every folder with tests is a suite; run times in `--list`.
-  - `project/restructure/move_tripwire.py`, `project/tools/path_refs.py`: shallow-clone message and docstring.
+  - `project/restructure/move_tripwire.py`: shallow-clone message and docstring. `project/tools/path_refs.py`: unchanged from main (ruling 2).
+  - `archive/` (new, with a README): the ten unused files of list A moved there (ruling 3).
   - `project/agents/friction-log.md`: two entries. This brief: these notes.
 - What is different now: the code guide describes the code that exists; `run_suites.py project tools` works; the two history messages replace `FAIL pack`.
-- New or changed interfaces: `run_suites.py --list` prints `name  time` (time only where recorded; the name is the first token). New suite names `project` (all of `tests/project`), `tools` (`tests/model/tools`), `layout`/`nav`/etc. as before. Both history tools exit 1 with one line in a shallow clone.
+- New or changed interfaces: `run_suites.py --list` prints `name  time` (time only where recorded; the name is the first token). New suite names `project` (all of `tests/project`), `tools` (`tests/model/tools`), `layout`/`nav`/etc. as before. The tripwire exits 1 with one line in a shallow clone. New folder `archive/<old path>`.
 - Acceptance criteria:
   1. `conventions.md` under 120 lines, no `WDT_Params.toml`, `wdt_core.py`, `rates_core.py` or patches; doc check passes. **Met**: 103 lines, 0 hits (also none for `model_v1`/`model_v2`), check exit 0.
   2. Patch guide and kit deleted or kept. **Met, deleted**: no use in `tests/` or `.github/`; the only mentions in the guides were pointers (`agent-code.md` said tests cut a JST sample with `extract_jst_sample.py`; no test does).
   3. `--list` shows `project` and `tools`, `run_suites.py project` passes, test added. **Met**: project 40 passed, tools 18 passed. Recorded times shown: `project` 4 s, `model_v3` and `gate` hours (from `agent-code.md`); no other suite has a figure.
-  4. Both tools print the message; tests pass; full history unchanged. **Met**: in the shallow clone both printed it (exit 1). Neither tool has tests. Full history: tripwire PASS on all four checks (about 60 s); `path_refs.py` `--check --refs --depth --dups --local --new` output equals main's at 7338ea5 apart from line numbers inside `path_refs.py` itself.
+  4. Both tools print the message; tests pass; full history unchanged. **Met for the tripwire; `path_refs.py` withdrawn by ruling 2.** In the shallow clone both printed it (exit 1) as first built; `path_refs.py` is now byte-equal to main. Neither tool has tests. Full history: tripwire PASS on all four checks (about 60 s).
   5. Dead-file list with reasons. **Met**: below.
 - Deviations from the brief:
   - `project/agents/README.md` is named in Method block 2 but is not in `Touches`. Edited (one line); this is why the branch is not merged.
   - Tripwire: the message appears only when the run includes `pack` (the one check that reads history); `--only inputs,evaluation` still runs in a shallow clone.
   - Two existing assertions in `test_run_suites.py` changed because the brief changed the behaviour: a folder without a `conftest.py` is now listed (was ignored; the pass count moves 3 of 4 to 4 of 5), and the real-repo list is read by first token. Its docstring now names its own folder.
-- Decisions for the author:
-  1. Approve the `README.md` line so the branch can merge.
-  2. `path_refs.py` reads no git history (only `ls-files` and `rev-parse`), so its new refusal blocks commands that worked in a shallow clone. Built as the brief says. Proposal: drop its three code lines and docstring note, keep the tripwire's.
-  3. Which files below to remove.
+- Author rulings (2026-11-29, after the first report):
+  1. The `README.md` line may merge.
+  2. `path_refs.py` reads no git history: its shallow-clone check is removed; the tripwire keeps its message.
+  3. The unused files (list A) are kept and retired to an archive: moved to `archive/<old path>`, nothing deleted.
 - Risks / follow-ups: `architecture.md` 5.1 does not list `core/household`, `core/pension_lien`, `core/cells` or `runner/flow_switches`; the conftest `LAYER` table does (guru). `path_refs.py --check` already exits 1 on main (about 1,000 lines, many in the layout CSVs).
 - Instruction friction: two entries (the claude.ai copy of the `wdt-code` skill names a guide path that no longer exists; the doc check scans the friction log).
 - Verification (after the rebase on `origin/main` 99d3e22): `run_suites.py project tools` 2 of 2; `pytest tests/project` 40 passed; `check_agent_docs.py` exit 0; `build_lane_plan.py --check` exit 0; extra: `test_rules`, `test_budget`, `test_out` 44 passed; tripwire PASS. The first rerun failed the doc check on my own friction entry; reworded. Not run: the whole `model_v3` suite (brief), website suites.
-- Overview sections likely needing an update: none.
+- Verification after the rulings, before the merge: `run_suites.py project tools data cards glossary hooks nav pages retired layout` 10 of 10 (layout: 40 skipped, needs Quarto); `tests/model/gate` 16 passed, 1 deselected; `test_rules`, `test_budget`, `test_out` 44 passed; `check_agent_docs.py` and the lane plan check exit 0; tripwire PASS.
+- Overview sections likely needing an update: section 2 (directory map) and the root `README.md` layout list do not yet name `archive/` (guru).
+- brief 211 merged, ready to retire.
 - Commit / branch: 0e30360, 6c12728, 59b979e, 261540f, cb16f62 and the report commit; `brief/211-repo-health`.
 
-**Dead-file list (report only; nothing here was removed).** Method: text search for each path, file name and import across tracked text files, ignoring archived briefs, `decisions.md`, the friction logs and the layout CSVs; base 7338ea5. Studies were not executed. `data/`, `literature/`, `papers/` and research tables were not assessed.
+**Dead-file list (nothing deleted; list A moved to `archive/` by ruling 3, lists B to D left in place).** Method: text search for each path, file name and import across tracked text files, ignoring archived briefs, `decisions.md`, the friction logs and the layout CSVs; base 7338ea5. Studies were not executed. `data/`, `literature/`, `papers/` and research tables were not assessed.
 
-A. Nothing imports, runs, tests or links these (candidates to remove):
+A. Nothing imports, runs or tests these, and no current document links them (now in `archive/`):
 
 | Path | Size | Reason |
 |---|---|---|
-| `website/notes/rehearsal-fixes.patch` | 1,973 KB | one-off fixes of the 165c rehearsal; the move is applied |
+| `website/notes/rehearsal-fixes.patch` | 1,973 KB | one-off fixes of the 165c rehearsal; the move is applied. Correction: `rehearsal-report.md` does name it |
 | `results/178c-evidence/` | 281 KB | one run file, named only by the finished 178c brief |
 | `results/191c-evidence/` | 10 KB | named only by finished briefs (191c, 194c) |
 | `results/171c-zero-tolerance/compare_outputs.py` | 1 KB | one-off comparison for 171c |
