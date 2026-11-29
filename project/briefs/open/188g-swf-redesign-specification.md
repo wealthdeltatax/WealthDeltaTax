@@ -4,7 +4,7 @@
 - **Agent:** none
 - **Needs:** ~204r, ~205r, ~206r
 - **Length:** 2
-- **Asks:** release the 188g specification to be written (the guru drafts from the 2026-11-29 rulings now; the research notes refine the options); confirm the feasibility rule (F1 at least 75%, M2 short at most 2.0, M4a short at least 0)
+- **Asks:** release the 188g specification to be written (the guru drafts from the 2026-11-29 rulings now; the research notes refine the options); confirm the feasibility rule (F1 at least 75%, M2 short at most 2.0, M4a short at least 0); is the council's step a percentage of the tax still remaining or a fixed share of the original (precedent steps are 0.8 to 22% of the remaining rate, your 50-year halving is about 1.4% a year)
 - **Author/date:** K. Ogata with the guru, 2026-11-27
 - **Depends on:** 179c (it names what is left to speed up; the specification does not wait for the kernel spike). Evidence to read: the OpenAI precedent notes in `research/notes/` (OA-20261127-01 to 03) and the 2026-11-25 SWF terms in `project/decisions.md`.
 

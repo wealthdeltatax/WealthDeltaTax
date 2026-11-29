@@ -1,6 +1,6 @@
 # 204: How governments stage the reduction of a large tax (precedents for the percentage-cut rule)
 
-- **Status:** ready
+- **Status:** done, merged 2026-11-29
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 1
