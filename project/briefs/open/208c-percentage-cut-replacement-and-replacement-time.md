@@ -11,6 +11,14 @@
 ## Goal
 Replace the one-tax-at-a-time trigger with one rule for all taxes: each year the released relief reduces each tax by a percentage set by the governing council (weights as 188g defines), the six double-counting taxes first and income tax, NI and VAT after, the long reserve smoothing the pace. Add replacement time (the retirement year of each tax, P5, and the time to a given share replaced) as the headline outcome by schedule and scenario; F1 becomes a secondary check.
 
+## Evidence from the research (2026-11-29)
+- The author's mechanical rule: x% a year per tax, bounded by cash from revenue plus the fund release, paused when the long reserve is below a threshold, resumed when it recovers; all taxes (the six, then income tax, NI, VAT) follow one rule, the long reserve smooths. Council weights divide the relief; the council's order is a labelled option set (no precedent exists for taxpayers choosing the order, 204r).
+- Step size: precedent steps are 0.8% to 22% of the remaining rate (UK corporation tax 4 to 9%); the author's example is about 1.4% a year. Test both definitions (share of the remaining tax, share of the original) over that range.
+- Pause: one threshold against a lower pause and higher resume level; an optional maximum pause. Precedent: schedules are suspended under stress (Estonia, Kansas, Australia, Sweden); North Carolina's automatic revenue trigger is the nearest.
+- Outcome ids: replacement time per tax (P5) and the time to a given share replaced; add the number of paused years and the longest pause. F1 is secondary (the feasibility rule is open in 188g).
+- Realism check against history: typical movement 0.3 to 0.4 points of GDP a year for the six together and for income tax (206r); a stylised run must stay inside it.
+- Notes: see the list in 188g.
+
 ## Method (to be fixed by 188g)
 1. The rule as a switch (off by default: the current trigger stays); the weights as a labelled option set; income tax, NI and VAT as retirable lines with their base receipts from the held series.
 2. New outcome ids in `model-specs/outputs.yml`, hooks and the validator; the feasibility rule as 188g settles it (the author's open question).

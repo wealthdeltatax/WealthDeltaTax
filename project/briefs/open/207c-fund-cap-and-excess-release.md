@@ -11,6 +11,13 @@
 ## Goal
 Implement the fund as 188g specifies it: the short and long reserves sized by A, the fund capped at short plus long, every pound above the cap released to tax replacement. Behind a switch that is off by default, so every existing output stays byte-identical with the switch off.
 
+## Evidence from the research (2026-11-29)
+- No precedent for a stock cap with an automatic sweep (185r: nearest Botswana, FDIC); the cap is a novelty to state as such.
+- A: options to build and compare are current receipts and a trailing mean with a window (205r: stock-tax receipts are smooth in calm years, fall in downturns, and the WDT taxes the annual change, so its receipts should be more volatile).
+- The short reserve must survive a refund spike (Canada's 2008 loss carry-back refunds were 14.2% of that year's corporate income tax): a stress case in the tests.
+- The release is bounded by the short reserve and feeds the pause rule of 208c; the long-reserve threshold for pausing is defined here or in 188g, and is the same object.
+- Notes: see the list in 188g (`research/notes/OA-20261127-01` to `03`, `OA-20261129-07` and `09`).
+
 ## Method (to be fixed by 188g)
 1. Switch and the A options named in the specification; the cap and the release as new fields of the fund state; the release as an input to the replacement rule of 208c.
 2. With the switch off: all outputs byte-identical (proof as 193c and 195c did: before-file, `cmp`).
