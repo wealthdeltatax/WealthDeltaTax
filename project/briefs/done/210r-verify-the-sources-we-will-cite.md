@@ -1,6 +1,6 @@
 # 210: Verify the sources the papers will cite (research lane)
 
-- **Status:** underway
+- **Status:** done, merged 2026-11-29
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 2

@@ -12,7 +12,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent 1 (guru prime) | reviewing pushes, writing briefs, housekeeping | review each push as it lands; write the SWF redesign specification after 151c and 154c |
 | Agent 2 | free |  |
 | Agent 3 | free |  |
-| Agent 4 | 210r (Verify the sources the papers will cite) |  |
+| Agent 4 | free |  |
 | Agent 5 | 211c (Repo health) |  |
 | Agent 6 | free |  |
 | OpenAI agent (notes only) | free |  |
