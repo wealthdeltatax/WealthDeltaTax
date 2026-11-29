@@ -80,8 +80,66 @@ Note file: `research/notes/OA-20261129-07-annual-volatility-revised.md`. 174r an
 Population versus sample SD: the note does not say which it uses; the values above match the **sample** SD (n-1) (population SD would be 0.0219 for Norway wealth tax, 0.0212 for France). The paper must state it.
 
 
-## 4. OA-20261129-09 (205r wealth-receipts link) and 206r verdicts
-_pending_
+## 4. OA-20261129-09 (205r wealth-receipts link), 206r and 174r-wealth-saving-evidence verdicts
+
+### 4a. OA-20261129-09
+
+Re-derived (all hold to the stated precision): Spain total non-exempt assets +66.9% (263.1 to 439.0), base +67.4% (250.3 to 419.1), quota +62.8% (739.5 to 1,203.7); France 2008-09 base -4.1% and receipts -14.3% (987 to 947; 3.810 to 3.266), 2009-10 base +9.9% and receipts +10.7%; Norway 2015-20 average taxable wealth +42.5%, 2015-21 +57.2%, receipts 2016-20 +12.4%. Reported levels were not read from the primary tables (see rows 4.1 to 4.3), so the re-derivations check the arithmetic only.
+
+| # | Claim in the note | Source read | What the page says | Verdict |
+|---|---|---|---|---|
+| 4.1 | Spain: assets, base, quota 2011 and 2020; 2018 base -0.3% and quota +1.0%; 2020 base +2.8% and quota -1.3% | Spanish Ministry of Finance Tables V.81-82 | PDF not reachable | not read (DR-B) |
+| 4.2 | France: net taxable wealth 987/947/1,041bn and post-cap receipts 3.810/3.266/3.617bn for 2008-10; caps 85% and 75% | National Assembly report; France Stratégie pp.265-266 | PDF not readable | not read (DR-A) |
+| 4.3 | Norway: average taxable net wealth NOK 887,497 (2015), 1,168,126 (2019), 1,264,503 (2020), 1,394,753 (2021); positive-wealth sample (WID WP 2023/30 App. B Table 13 p.41) | WID WP 2023/30 (abstract pages only) | Paper exists with that title and authors, December 2023; abstract does not give Table 13 values. Full PDF URL was refused by the fetch tool | not read |
+| 4.4 | SSB table 10722 receipts NOK 14.364bn (2016), 16.150bn (2020) | SSB | not reached | not read |
+| 4.5 | OECD 2016 receipts range 0.2% GDP (Spain) to 1.0% (Switzerland); stability in AT, NL, NO, ES, SE; decline in DK, FI, DE; rise in FR, LU, CH | OECD ch.1 (component-4) | page found by search; Figure 1.3 text not extracted | not read |
+| 4.6 | OECD Ch.4: France may use last quoted price or 30-day average | OECD ch.4 (component-7) | taxpayers can choose between the last quoted price and the average trading price over the last 30 trading days | holds |
+| 4.7 | OECD Ch.4: Spain average trading price in last quarter | same | page gives "last quarter" as the averaging period within general practice; no separate Spanish rule stated | holds (weaker than the note: no Spain-specific sentence found) |
+| 4.8 | Valuation date: France 1 January; Spain, Sweden, Switzerland year-end | same | "France generally 1 January"; "others ... year end (e.g. Spain, Sweden, Switzerland)" | holds |
+| 4.9 | France furniture value valid three years; option to treat net wealth as fixed for a few years | same | "estimated value is valid for three years"; total net wealth "could be treated as fixed for a few years before being re-assessed" | holds |
+| 4.10 | OECD recommends instalments for liquidity-constrained taxpayers | same | Box 4.2 recommends instalment payments for taxpayers facing liquidity constraints; instalments called a better option than deferral; specific provisions rare in practice | holds |
+| 4.11 | Norway 2026 housing: primary 25% of value up to NOK 14m, 70% of excess; secondary 100%; downward adjustment to documented market value | Skatteetaten tax-value-of-housing (2026) | exactly as stated; tax value must not exceed 25%/70% of documented market value | holds |
+| 4.12 | Norway 2025 discounts: primary 75%, shares 20%, other real estate 20-30% | Skatteetaten valuation-discount pages | primary 75%, shares 20% confirmed (also for 2026); farms 30%, commercial property taxable at 80% of proven value; "other real estate 20-30%" not seen as stated | primary and shares hold; 20-30% range not found |
+| 4.13 | Netherlands Box 3: actual return if lower than notional; gains and losses netted; negative return set to zero; no carry-forward | Belastingdienst "What is my actual return?"; Meijburg and PwC summaries | confirmed, including "no carry-back or carry-forward" | holds |
+| 4.14 | Dutch parliamentary answer (Q45) excludes redress payments from Box 3 revenue 2015-23 | officielebekendmakingen kst-36915-3 | not reached | not read |
+| 4.15 | PBO: carrybacks reduced CIT by average $2.7bn a year over 2000-20 | PBO "Corporate loss utilization" summary | $2.7bn average carryback refunds; $8bn with carryforwards (21.6% of CIT) | $2.7bn holds |
+| 4.16 | PBO: that is 7.2% of CIT revenue | same | the page gives 21.6% for refunds plus carryforwards combined; no 7.2% for carrybacks alone found in the summary | not found in what was read |
+| 4.17 | PBO: 2008 carryback refund $6.8bn | same | "in 2008 the loss carryback refund increased to $6.8 billion"; also in the key findings | holds |
+| 4.18 | PBO: 2008 was $4.4bn more than 2007 and 14.2% of 2008 CIT revenue; carry back three years; pp.6-7 | same | not stated in the summary; the PDF body was not reachable. 6.8 - 4.4 = 2.4 would be the 2007 refund (derived, unchecked) | not read |
+
+Summary lines: the OECD valuation-rule rows, Norway housing rules, Box 3 rules and the PBO $2.7bn and $6.8bn figures hold. The country receipts and base tables behind section 1 of the note (Spain, France, Norway) were not read and are not citable.
+
+### 4b. 206r-nine-taxes-and-wealth
+
+Re-run: `python -I research/tables/174r-evidence/tax_wealth_links.py` reproduced the outputs with no change to tracked files (378 link rows, 14 of 81 common-window change regressions with a HAC interval excluding zero, GDP rows disagree by at most 0.0000 bn). Section 3 statistics re-derived from `retired-tax-gdp-annual-full.csv` (cash, outturn, 43 years; sample SD of annual changes): all nine rows match the note (first-3 and last-3 means, lowest and highest with year, trend per decade, SD). Income tax change is -0.335 unrounded (the note's -0.34 is the difference of rounded means); everything else matches at two decimals. Largest steps match: income tax -0.865 (1979-80), VAT +0.881 (1979-80) and -0.902 (2020-21), NI +0.542 (2007-08), CGT -0.336 (2009-10), business rates -0.437 (2020-21).
+
+| # | Claim in the note | Source read | What the page says | Verdict |
+|---|---|---|---|---|
+| 4.19 | Sections 3, 4 (steps), 6 and 8 statistics from the repo CSVs | repo files, re-run | reproduced as above | holds (derived, reproduced) |
+| 4.20 | Section 5 regression table values, intervals and counts | `tax-wealth-links.csv`, re-run | script reproduces 378 rows and the 14 of 81 count; individual cells not compared one by one | holds (count and rerun); cells not individually compared |
+| 4.21 | June 1979 Budget: basic rate 33% to 30%; top rate on earned income 83% to 60%; higher-rate threshold 8,000 to 10,000 | Hansard HC Deb 12 June 1979 vol 968 cc258-63; 18 June 1979 resolution | top rate cut from 83% to 60% over 25,000; threshold from 8,000 to 10,000; basic rate 30% in the resolution. "33%" prior basic rate not in the text seen (secondary sources state it) | holds; 33% from secondary source only |
+| 4.22 | June 1979 VAT: unified 15% from "next Monday" (18 June by inference) | Hansard HC Deb 12 June 1979 cc249-52 | "as from next Monday VAT should be charged at a new unified rate of 15 per cent" | holds (18 June is the note's inference; 12 June 1979 was a Tuesday, next Monday is 18 June) |
+| 4.23 | NI: abolition of contracting-out raised receipts about 0.3 points of GDP in 2016-17 (OBR) | OBR box "The receipts-to-GDP ratio since 1986-87" | "boosted receipts by a further 0.3 per cent of GDP in 2016-17" | holds |
+| 4.24 | VAT 17.5% in January 2010 and 20% in January 2011 | HMRC tax gap statements via Tax Journal; OBR VAT page | 17.5% from January 2010, 20% from January 2011 | holds |
+| 4.25 | OBR: VAT gap 10.3% in 2010-11 to 7.9% in 2019-20 | OBR pages found | OBR gives a gap of 14.0% (2005-06) to 5.4% (2021-22); the 10.3% and 7.9% pair was not found | not found (differs in vintage) |
+| 4.26 | OBR: income tax PAYE rose "more sharply as a share of GDP" in 2020-21 (furlough) | OBR income tax page | not read | not read |
+| 4.27 | OBR: corporation tax fell 0.6 points in 2008-09 "partly following" the cut from 30% to 28% (via 174r) | not re-read | via-174r | not read |
+
+### 4c. 174r-wealth-saving-evidence
+
+| # | Claim in the note | Source read | What the page says | Verdict |
+|---|---|---|---|---|
+| 4.28 | Piketty and Zucman: about 200-300% (1970) to 400-600% (2010) | QJE abstract (LSE Research Online, TCD pdf) | exactly that | holds |
+| 4.29 | UK private wealth/national income about 600-700% around 1870-1910 | same abstract | the abstract says today's ratios are returning to the high values observed in Europe in the eighteenth and nineteenth centuries (600-700%); it is not UK-specific nor dated 1870-1910 | differs (Europe, 18th-19th centuries; the UK 1870-1910 value needs the data appendix) |
+| 4.30 | beta = s/g illustration: 10% saving gives about 300% at 3% growth and 600% at 1.5% | CEPR DP9588 abstract | "about 300% if g=3% and 600% if g=1.5%" | holds |
+| 4.31 | ONS NBS 2025: household net worth GBP 10.8tn; produced assets 3.3% to 2.1tn; non-produced fell 0.9% to 4.5tn | ONS preliminary NBS 2026 main points | 10.8tn; produced +3.3% to 2.1tn (households); non-produced -0.9% to 4.5tn mainly land | holds |
+| 4.32 | Household financial net worth GBP 4.3tn (+2.9%); net worth rose GBP 146.1bn | ONS NBS 2026 | not seen in the extract (the rise from 10.7tn to 10.8tn is consistent) | not read |
+| 4.33 | WAS 2020-22 shares: property 40%, pensions 35%, financial 14%, physical 10% | ONS bulletin 24 Jan 2025 | exactly those percentages | holds |
+| 4.34 | OSR suspended WAS accreditation in June 2025; applies from Round 8 | OSR news; ONS quality guide | suspended 13 June 2025; ONS says from Round 8 (2020-22) onwards | holds |
+| 4.35 | Household wealth/GDP 319% (1995), 453% (2007), 392% (2008), 541% (2021) | Measuring the Economy ch.10 fig 10.6 | not read; the repo's own ONS series gives 4.28 in 2007 and 3.79 in 2008 on a different measure (206r section 2 flags 453% as a different measure) | not read |
+| 4.36 | ONS DG5H saving ratio values (4.8% 1963 ... 9.6% 2025) | ONS Blue Book | not read | not read |
+| 4.37 | Resolution Foundation: liquid savings +80 pounds (lowest income quintile), +4,200 (highest) | RF Before the Fall pp.7, 32 | not read | not read |
+| 4.38 | Scenario multipliers 0.78, 1.28 (+-0.5% a year over 50 years); 0.61, 1.65 (+-1%) | derived | see section 6.2 | holds (derived) |
 
 ## 5. OA-20261127-01 to 03 (185r fund rules) verdicts
 Read: search-result pages for the FDIC 2025 DRR memo, APFC (apfc.org/the-fund, fund-structure, FAQ), Norway Meld. St. 7 (2025-26) executive summary and Meld. St. 1 (2025-26, 2026-27) chapter 3.1, Bank of Botswana Reserve Management Guidelines (mirror) and IFSWF Santiago assessments. Not read in this pass: Alberta, Chile Ministry FAQ, NZ Act 2001, IMF SDN/18/04, IMF CR 24/287, OSFI CPP32, SSA 2026 Trustees Report, GAO/HRD-88-55, Alberta 2000 fiscal plan.
