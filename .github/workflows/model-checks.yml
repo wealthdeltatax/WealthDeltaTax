@@ -139,9 +139,11 @@ jobs:
           echo '+ python -I project/restructure/move_tripwire.py'
           python -I project/restructure/move_tripwire.py
 
-      - name: Wall time
+      - name: Wall time and the machine (202c)
         if: always()
-        run: echo "wall time $(( $(date +%s) - START )) s"
+        env:
+          UNIT: ${{ matrix.unit }}
+        run: sh .github/job-line.sh
 
   smoke:
     name: 'smoke (tests/model/model_v3/test_smoke.py)'
@@ -184,9 +186,11 @@ jobs:
           name: smoke-results
           path: smoke-junit.xml
 
-      - name: Wall time
+      - name: Wall time and the machine (202c)
         if: always()
-        run: echo "wall time $(( $(date +%s) - START )) s"
+        env:
+          UNIT: ${{ matrix.unit }}
+        run: sh .github/job-line.sh
 
   converge:
     name: 'converge (tests/model/model_v3/test_converge.py -m converge)'
@@ -229,9 +233,11 @@ jobs:
           name: converge-results
           path: converge-junit.xml
 
-      - name: Wall time
+      - name: Wall time and the machine (202c)
         if: always()
-        run: echo "wall time $(( $(date +%s) - START )) s"
+        env:
+          UNIT: ${{ matrix.unit }}
+        run: sh .github/job-line.sh
 
   speed:
     # 177c. A slowdown is a failed check. Only the wall time of `quick` gates; the bench numbers are informational. On pushes to main it runs
@@ -265,6 +271,7 @@ jobs:
       - name: Install pinned requirements, log the machine
         if: steps.touch.outputs.run == 'true'
         run: |
+          echo "START=$(date +%s)" >> "$GITHUB_ENV"
           sudo apt-get install -y --no-install-recommends poppler-utils
           pip install $PIP_PINS
           git rev-parse HEAD
@@ -292,6 +299,10 @@ jobs:
             echo "::error::quick took $T s, over the budget of $QUICK_BUDGET_S s (workers $W, CPU: $CPU_LINE)"
             exit 1
           fi
+
+      - name: Wall time and the machine (202c)
+        if: always() && steps.touch.outputs.run == 'true'
+        run: sh .github/job-line.sh
 
       - name: Upload timings
         if: always() && steps.touch.outputs.run == 'true'
@@ -334,9 +345,11 @@ jobs:
           python -I -c "import sys; sys.path.insert(0, 'model'); from model_v3 import run; run.main(['--size', 'rough', '--workers', '4', '--out', 'rough-out'])"
           python -I -c "import json, sys; sys.path.insert(0, 'results/speedup/190c-rough'); import rough_study as r; v = r.values(json.load(open('rough-out/outputs.json'))); print('\n'.join(f'| {k} | {x} |' for k, x in v.items()))" | { echo '### Rough run: for refining the model by eye, not for acceptance'; echo '| value (S_central, central point) | number |'; echo '|---|---|'; cat; } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Wall time
+      - name: Wall time and the machine (202c)
         if: always()
-        run: echo "wall time $(( $(date +%s) - START )) s"
+        env:
+          UNIT: ${{ matrix.unit }}
+        run: sh .github/job-line.sh
 
   noise:
     name: 'noise (model/tools/c1_noise.py, brief 187c)'
@@ -383,9 +396,11 @@ jobs:
             noise-out/c1_limits.json
             noise-out/paths
 
-      - name: Wall time
+      - name: Wall time and the machine (202c)
         if: always()
-        run: echo "wall time $(( $(date +%s) - START )) s"
+        env:
+          UNIT: ${{ matrix.unit }}
+        run: sh .github/job-line.sh
 
   accept:
     name: 'accept (accept.sh, whole)'
@@ -432,9 +447,11 @@ jobs:
           name: accept-outputs
           path: acceptance/**/outputs.json
 
-      - name: Wall time
+      - name: Wall time and the machine (202c)
         if: always()
-        run: echo "wall time $(( $(date +%s) - START )) s"
+        env:
+          UNIT: ${{ matrix.unit }}
+        run: sh .github/job-line.sh
 
   # 183c. The split run: plan, one job per grid point, O1e in batches, merge. Design: results/split-run/design.md. Each unit job writes one partial file; `merge` reads them all and
   # writes the one outputs.json. The unsplit quick run and a `cmp` follow when run_split_quick is set. `--size final` is a size; the flag --final that the script refuses is not used.
@@ -490,9 +507,11 @@ jobs:
           retention-days: 14
           overwrite: true
 
-      - name: Wall time
+      - name: Wall time and the machine (202c)
         if: always()
-        run: echo "wall time $(( $(date +%s) - START )) s"
+        env:
+          UNIT: ${{ matrix.unit }}
+        run: sh .github/job-line.sh
 
   split-points:
     name: 'split: ${{ matrix.unit }}'
@@ -548,9 +567,11 @@ jobs:
           retention-days: 14
           overwrite: true
 
-      - name: Wall time
+      - name: Wall time and the machine (202c)
         if: always()
-        run: echo "wall time $(( $(date +%s) - START )) s"
+        env:
+          UNIT: ${{ matrix.unit }}
+        run: sh .github/job-line.sh
 
   split-o1e:
     name: 'split: ${{ matrix.unit }}'
@@ -605,9 +626,11 @@ jobs:
           retention-days: 14
           overwrite: true
 
-      - name: Wall time
+      - name: Wall time and the machine (202c)
         if: always()
-        run: echo "wall time $(( $(date +%s) - START )) s"
+        env:
+          UNIT: ${{ matrix.unit }}
+        run: sh .github/job-line.sh
 
   split-merge:
     name: 'split: merge'
@@ -652,9 +675,11 @@ jobs:
           retention-days: 14
           overwrite: true
 
-      - name: Wall time
+      - name: Wall time and the machine (202c)
         if: always()
-        run: echo "wall time $(( $(date +%s) - START )) s"
+        env:
+          UNIT: ${{ matrix.unit }}
+        run: sh .github/job-line.sh
 
   split-unsplit:
     name: 'split: the unsplit quick run, for the comparison'
@@ -691,9 +716,11 @@ jobs:
           path: unsplit/outputs.json
           retention-days: 14
 
-      - name: Wall time
+      - name: Wall time and the machine (202c)
         if: always()
-        run: echo "wall time $(( $(date +%s) - START )) s"
+        env:
+          UNIT: ${{ matrix.unit }}
+        run: sh .github/job-line.sh
 
   split-compare:
     name: 'split: merged equals unsplit (cmp)'
@@ -753,9 +780,11 @@ jobs:
           name: split-proof-results
           path: split-proof-junit.xml
 
-      - name: Wall time
+      - name: Wall time and the machine (202c)
         if: always()
-        run: echo "wall time $(( $(date +%s) - START )) s"
+        env:
+          UNIT: ${{ matrix.unit }}
+        run: sh .github/job-line.sh
 
   read-merged:
     name: 'read the merged file of an earlier split run'
