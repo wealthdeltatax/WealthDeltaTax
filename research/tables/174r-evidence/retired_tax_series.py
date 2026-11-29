@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Brief 175r: the retired-tax series as a share of GDP, 1978-79 to 2027-28, from the held IFS workbook.
+"""Briefs 175r and 206r: the retired-tax series (and, from 206r, income tax, National Insurance and VAT appended after them) as a share of GDP, 1978-79 to 2027-28, from the held IFS workbook.
 
     python -I research/tables/174r-evidence/retired_tax_series.py
 
@@ -33,6 +33,10 @@ TAXES = [
     ('business_rates', 52, 36, (96,), (78,)),
     ('council_tax', 53, 37, (72, 96), (79,)),
     ('total_hmrc', 50, None, (), ()),
+    # brief 206r: appended after the existing rows so the earlier rows keep their bytes
+    ('income_tax', 4, 4, (82,), ()),
+    ('national_insurance', 8, 21, (64, 88), ()),
+    ('vat', 9, 22, (65, 89), (74,)),
 ]
 OVERLAP = {                                                          # 174r tax -> tax id here; each 174r value is compared with both bases (percent of GDP, financial years)
     'onshore_corporation_tax': 'corporation_tax_onshore',

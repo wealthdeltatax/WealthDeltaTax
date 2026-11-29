@@ -27,11 +27,11 @@ A recommendation on indexation (the author's call); forecasts; any model code.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** block 0 (skeleton of `research/notes/206r-nine-taxes-and-wealth.md`)
-- **Next:** block 1 (add income tax, NI, VAT to `retired_tax_series.py` and `retired_tax_stats.py`; six regenerate byte for byte), block 2 (`tax_wealth_links.py`), block 3 (steps and causes, note, change report)
+- **Done:** blocks 0 and 1 (income tax, NI, VAT appended in `retired_tax_series.py` and `retired_tax_stats.py`; earlier rows and `retired-tax-overlap-174r.csv` byte-identical; new rows: 237 in the full CSV, 6 in the stats CSV)
+- **Next:** block 2 (`tax_wealth_links.py`: wealth, house, equity against GDP, lags 0 to 2, levels and changes, HAC interval), block 3 (steps and causes, note, change report, merge)
 - **Decisions:** GDP for the wealth ratio is the workbook's own implied nominal GDP (composition £bn over share, identical across rows); household wealth is ONS NBS CGRC (1997 to 2025), house and equity price from JST as in 174r; new taxes are appended after the existing rows so the six keep their bytes
 - **Gotchas:** the brief branch is `brief/206-income-nic-vat-history`; `statsmodels` is not installed (HAC interval written by hand in numpy)
-- **Resume:** branch `brief/206-income-nic-vat-history`; `git fetch origin brief/206-income-nic-vat-history:refs/remotes/origin/brief/206-income-nic-vat-history`; last block pushed: 0; first action: block 1
+- **Resume:** branch `brief/206-income-nic-vat-history`; `git fetch origin brief/206-income-nic-vat-history:refs/remotes/origin/brief/206-income-nic-vat-history`; last block pushed: 1; first action: block 2
 - **Not run:**
-- **State:** in progress, block 0
+- **State:** in progress, block 1
 <!-- progress:end -->

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Brief 175r: level, trend, volatility and asset-price correlation of the retired-tax series.
+"""Briefs 175r and 206r: level, trend, volatility and asset-price correlation of the retired-tax series.
 
     python -I research/tables/174r-evidence/retired_tax_stats.py     (run retired_tax_series.py first; both are deterministic)
 
@@ -83,6 +83,7 @@ def stats(rows, hpr, eqr):
     return out
 
 
+NEW = ('income_tax', 'national_insurance', 'vat')                  # added by brief 206r
 SIX = ('corporation_tax', 'capital_gains_tax', 'inheritance_tax', 'stamp_duties_total', 'business_rates', 'council_tax')
 
 
@@ -98,7 +99,8 @@ def six(rows):
 
 def main():
     rows = list(csv.DictReader((HERE / 'retired-tax-gdp-annual-full.csv').open(encoding='utf-8')))
-    rows += six(rows)
+    base = [r for r in rows if r['tax'] not in NEW]
+    rows = base + six(base) + [r for r in rows if r['tax'] in NEW]      # 206r: the new taxes come after the six-sum row, so earlier rows keep their place
     hpr, eqr = jst_ratios()
     res = stats(rows, hpr, eqr)
     cols = list(res[0])
