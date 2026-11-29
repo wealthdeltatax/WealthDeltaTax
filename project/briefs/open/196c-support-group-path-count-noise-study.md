@@ -1,6 +1,6 @@
 # 196: Option C: how few paths can the support group (O7, OD1, OW2) use?
 
-- **Status:** ready
+- **Status:** author; recommendation in the report
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 1
