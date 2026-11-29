@@ -261,11 +261,11 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "" },
-    { id: "3", name: "Agent 3", note: "" },
-    { id: "4", name: "Agent 4", note: "" },
-    { id: "5", name: "Agent 5", note: "" },
-    { id: "6", name: "Agent 6", note: "" },
+    { id: "2", name: "Agent 2", note: "195c (O1e draw units)" },
+    { id: "3", name: "Agent 3", note: "196c (Option C)" },
+    { id: "4", name: "Agent 4", note: "197c (Feasibility map)" },
+    { id: "5", name: "Agent 5", note: "198c (Tornado)" },
+    { id: "6", name: "Agent 6", note: "199c (Hosted runner CPU spread)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "decisions for 188g" },
     { id: "G", name: "Held", note: "188g (SWF redesign specification)" }
@@ -274,7 +274,12 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-    { id: "188g", lane: "G", at: 0, len: 2, st: "hold", t: "SWF redesign specification", needs: [], why: "Write the specification for the redesigned sovereign wealth fund (short reserve as the ring-fenced refund reserve, long reserve as stabiliser, the cap at short plus long, excess release as accelerated tax replacement, replacement time as the headline outcome), as ranges and labelled options to test, with the precedent evidence beside each choice.", files: "model-specs/ (a new specification file), project/decisions.m…" }
+    { id: "188g", lane: "G", at: 0, len: 2, st: "hold", t: "SWF redesign specification", needs: [], why: "Write the specification for the redesigned sovereign wealth fund (short reserve as the ring-fenced refund reserve, long reserve as stabiliser, the cap at short plus long, excess release as accelerated tax replacement, replacement time as the headline outcome), as ranges and labelled options to test, with the precedent evidence beside each choice.", files: "model-specs/ (a new specification file), project/decisions.m…" },
+    { id: "195c", lane: "2", at: 0, len: 1, st: "ready", t: "O1e draw units: where the 34,228 job seconds go, and the cheapest cut", needs: [], why: "O1e draw units are 80% of the first full run (34,228 of 43,054 job seconds; 603 roots, 200 draws of 1,000 paths, 13 evaluations per root).", files: "" },
+    { id: "196c", lane: "3", at: 0, len: 1, st: "ready", t: "Option C: how few paths can the support group (O7, OD1, OW2) use?", needs: [], why: "After 193c the support group is most of level 1 (about 31.6 s of about 62 s per 1,000-path unit at final size; about 45 s per `quick` point at 200 paths against about 110 s).", files: "" },
+    { id: "197c", lane: "4", at: 0, len: 1, st: "ready", t: "Feasibility map: the 56 s floor", needs: [], why: "The map is now a large share of a rough run (about 52 s of 52 s) and a fixed cost of every size.", files: "" },
+    { id: "198c", lane: "5", at: 0, len: 1, st: "ready", t: "Tornado: fewer calls in the call-bound loop", needs: [{ id: "195c", soft: true }], why: "The tornado is 352 of 1,942 s at the 179c profile (18%) and it makes 11 headline evaluations per schedule, each rebuilding the whole household loop.", files: "" },
+    { id: "199c", lane: "6", at: 0, len: 1, st: "ready", t: "Hosted runner CPU spread: can the workflow pick a faster machine?", needs: [], why: "The same `quick` job took 975 s on one chip and 1,335 s on another (EPYC 7763 is 1.8 to 2.5x slower than the newer chips on some jobs); a final-size point unit ran 1,431 to 1,935 s.", files: "" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
