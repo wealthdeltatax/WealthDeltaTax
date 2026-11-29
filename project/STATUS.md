@@ -14,7 +14,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent 3 | 210r (Verify the sources the papers will cite) |  |
 | Agent 4 | free |  |
 | Agent 5 | free |  |
-| Agent 6 | 200c (Batch the 10 phases of the year walk into…) |  |
+| Agent 6 | free |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 

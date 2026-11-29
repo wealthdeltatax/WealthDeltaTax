@@ -1,6 +1,6 @@
 # 200: Batch the 10 phases of the year walk into one book
 
-- **Status:** underway
+- **Status:** done, merged 2026-11-29
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 1
