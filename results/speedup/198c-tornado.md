@@ -39,8 +39,17 @@ So the call-count saving exists and is large only where the loop is call-bound (
 
 Calls: the loop's 860,000 Python calls per evaluation become 860,000 per stack: from 9.5 million to 0.86 million per schedule at the cost of arrays 11 times as wide.
 
-## 3. Prototype of the best
-(not started: waiting for the author, see the progress block)
+## 3. What was found instead: the return rows are not read by this arm
+Checking what `ev(spec, {I-D1a: low})` returns in the household arm the run uses (`paths`, `fund_return` and `gdp_paths` off) gave the central result to the last byte, for all three return rows, low and high (`same198.py`: one hash for the central and the six). The household hook grows its classes by the scenario rates and takes the market paths `g` only under `paths` (mu), `fund_return` market and `gdp_paths`; the kernel's own use of `g` is bypassed by the hook. So **6 of the 11 evaluations per schedule return the central result.** (a) stacking is not needed, and it would have saved nothing at the final size.
 
-## 4. Result against the 2x bar, equality, ledger row
-(to do)
+The change: `S.tornado(..., same=ids)`: ids of `read` whose evaluation is the central one are not run and take the central result (swings against central are then exactly the old ones, 0.0 or nan alike). `run.py` passes `same = the return rows` when `flow_switches.reads_paths(arm)` is false (legacy arm: true; household: true under `paths`, `fund_return` market or `gdp_paths` on). 11 evaluations a schedule become 5.
+
+## 4. Result against the 2x bar
+`S.tornado` of one schedule on the household arm, 2 cores, forced numerics path, serial, `torn198.py`:
+
+| tornado paths | old (11 evaluations) | new (5) | saving | rows |
+|---:|---:|---:|---:|---|
+| 50 (quick) | 16.6 s | 8.0 s | **2.07x** | byte-identical |
+| 1,000 (final) | 138.1 s | 59.8 s | **2.31x** | byte-identical |
+
+The 2x bar is met at both sizes, with no change of any number. Tests: `test_tornado_same.py` (the rule per arm, the full tornado equal to the reuse byte for byte with 5 calls, and the return rows do move an arm that reads the paths).
