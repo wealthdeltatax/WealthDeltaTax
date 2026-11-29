@@ -32,10 +32,53 @@ Verdicts compare the note's figure with the page. Read = fetched or returned in 
 
 
 ## 2. OA-20261129-02 (204r funding triggers and stakeholders) verdicts
-_pending_
+Figures that repeat note 1 are not re-listed; see rows 1.1 to 1.19. New claims:
 
-## 3. OA-20261129-07 and 174r/206r volatility figures (205r) verdicts
-_pending_
+| # | Claim in the note | Source read | What the page says | Verdict |
+|---|---|---|---|---|
+| 2.1 | NC trigger amounts USD 33.042bn (FY2025-26, tax year 2027), 34.100bn (FY2026-27, 2028), 39.000bn (FY2032-33, 2034) | NC G.S. 105-153.7 (house.ncleg.gov) | FY2025-26 33,042,000,000 (2027); FY2026-27 34,100,000,000 (2028); FY2032-33 39,000,000,000 (2034) | holds |
+| 2.2 | Kansas 2013 law recouped USD 771m of USD 4.5bn (CBPP) | CBPP (snippet), KLRD (snippet) | USD 4.5bn through FY2018 holds; no 771 found (see 1.14) | USD 4.5bn holds; USD 771m not found |
+| 2.3 | Kansas: revenue shortfalls, mid-year cuts, bond-rating downgrade, then 2015 freeze of the top rate at 4.6% | KLRD memo | the 2015 law changed the scheduled rates to 2.6% and 4.6%; shortfalls and the downgrade are not in the pages read | rate holds; shortfalls and downgrade not read |
+| 2.4 | Sweden: the pension-saving deduction restriction was part of the financing | Skatteutskottet report 2007/08:SkU15 (title and summary) | the committee handled "Slopad formogenhetsskatt och begransad avdragsratt for privat pensionssparande"; the Riksdag approved prop. 2007/08:26 on 17 Dec 2007 | linkage holds; "as partial financing" not read in the proposition text |
+| 2.5 | Sweden: most consultation bodies positive, LO opposed and argued to keep the tax | Prop. 2007/08:26 section 4 | LO opposes; LO argues the tax matters for redistribution | LO holds; "most consultation bodies positive" not read |
+| 2.6 | Estonia: 2011 OECD survey says PIT and CIT decreases suspended from 1 Jan 2010; VAT 18 to 20% | OECD 2010 and 2011 PDFs not opened; Orbitax 26 Nov 2009 | parliament abolished the planned cut from 21% to 18% by 2012 (26 Nov 2009) | direction holds; OECD pages and the VAT figures not read |
+| 2.7 | Japan: reform "securing revenue by expanding the tax base" | MOF 04_4.pdf | the page states that tax rates are reduced "while securing revenue by expanding the tax base through system reforms" | holds |
+| 2.8 | UK NIC reversal 2022 costs GBP 6,070m, 14,335m, 15,250m; HSC Levy cancellation | HMRC policy costing page not opened | | not read |
+| 2.9 | Alaska Permanent Fund (1976 amendment; PFD formula; AS 43.23.025) | not read | | not read |
+| 2.10 | Australia repeal (2014 Act, A$23 in 2012) | not read | | not read |
+
+
+## 3. OA-20261129-07 (annual volatility) verdicts
+Note file: `research/notes/OA-20261129-07-annual-volatility-revised.md`. 174r and 206r figures are in section 4.
+
+| # | Figure or claim | Source read | What the page says | Verdict |
+|---|---|---|---|---|
+| 3.1 | Norway net wealth tax NOK 17.004bn (2019) and 16.150bn (2020) | SSB table 10722 (ssb.no table copy, 2016-2020 columns) | net wealth tax 14,364 (2016), 15,747 (2017), 15,997 (2018), 17,004 (2019), 16,150 (2020) NOK m | holds. The 2018 value is vintage-dependent: older SSB releases show 16,191, 16,169 and 16,320 for 2018, so the SD below depends on the vintage used |
+| 3.2 | Norway social security contributions NOK 382.782bn (2019), 386.489bn (2020) | same table | 382,782 and 386,489 | holds |
+| 3.3 | Norway corporate and national personal income tax 388.278bn to 383.283bn; VAT 307 to 306; real-estate tax 14.748 to 14.769 | SSB table (other lines not returned) | not seen | not read |
+| 3.4 | Mainland GDP NOK 3,067bn in 2019 and 2020 (Norges Bank Paper 1/2024 Table 1) | not opened | | not read. Cross-check: 17,004/3,067,000 = 0.554% and 16,150/3,067,000 = 0.527%, the shares the note shows, so the denominator is internally consistent |
+| 3.5 | France ISF receipts 2006 to 2017 and the -14.3% in 2009 (France Stratégie 2019, pp.265-266) | report located (vie-publique PDF, strategie.gouv.fr) but the PDF could not be read through the fetch tool ("requires JS"); FRED GDP not opened | | not read (data request DR-A: the PDF pp.265-266) |
+| 3.6 | Spain quota payable 2014-20 and GDP (Ministry of Finance Tables V.81-82; Eurostat) | not opened | | not read (data request DR-B) |
+| 3.7 | Swiss cantonal wealth tax CHF 2.844bn to 3.263bn; commune -2.6%; other Swiss lines (FFA 2010 pp.63-69) | not opened | | not read |
+| 3.8 | Netherlands Box 3 EUR 4.4bn to 5.0bn; Sweden, Argentina, Colombia lines | not opened | | not read |
+| 3.9 | OECD Revenue Statistics 2023 buoyancy: PIT 1.024, CIT 2.096, SSC 0.892, property 0.986, VAT 1.119, excises 0.963 (MG means) | OECD chapter 2 landing page and abstract; table pages not returned by the fetch tool (361k characters, tables not in the text returned) | qualitative conclusion confirmed: CIT and VAT more buoyant than other taxes; SSC and excises more stable in short-term fluctuations; buoyancy is a volatility indicator, not a standard deviation | qualitative claim holds; **numbers not read** (data request DR-C: Annex Tables 2.A.8 and 2.A.9 or Tables 2.1 and 2.2) |
+
+### Re-derivation of the note's SDs from its own inputs (sample standard deviation of annual changes)
+| Series | Recomputed | Note | Verdict |
+|---|---|---|---|
+| Norway wealth tax / mainland GDP (shares 0.534, 0.563, 0.546, 0.554, 0.527) | changes +0.029, -0.017, +0.008, -0.027; SD 0.0252 | 0.026 | differs in the last digit: from the displayed 3-decimal shares the SD is 0.025. The note's 0.026 may use unrounded shares (not checkable without the GDP table); report as 0.025 to 0.026 |
+| Norway corporate and national income tax | 0.360 | 0.360 | holds |
+| Norway VAT | 0.1045 | 0.105 | holds |
+| Norway social contributions | 0.1074 | 0.107 | holds |
+| Norway real-estate tax | 0.0158 | 0.016 | holds |
+| France ISF/GDP 2006-17 (11 changes) | shares recompute to the note's table; SD 0.0222; lowest change -0.0467 (2012-13) | 0.022; -0.047 | holds |
+| France 2009 | receipts 3.810 to 3.266 = -14.3%; share 0.191 to 0.169 = -0.0227 | -14.3%; -0.022 | holds; -0.023 at the unrounded value |
+| Spain quota/GDP 2014-20 (6 changes) | SD 0.0040; 2019-20 quota -1.3%, GDP -9.9%, ratio +0.0094 | 0.0040; -1.3; -9.9; +0.0094 | holds |
+| Norway 2019-20 | wealth tax -5.0%, corp and PIT -1.3%, VAT -0.3%, social +1.0%, real estate +0.1%; wealth-tax share change -0.0278 | -5.0, -1.3, -0.3, +1.0, +0.1; about -0.027 | holds; share change is -0.028 at full precision (state as 0.03pp, not 0.027) |
+| Norway and the SD of 4 changes (n) | 4 annual changes, 5 years | "four annual changes" | holds; with n = 4 the SD is a descriptive figure only, as the note says |
+
+Population versus sample SD: the note does not say which it uses; the values above match the **sample** SD (n-1) (population SD would be 0.0219 for Norway wealth tax, 0.0212 for France). The paper must state it.
+
 
 ## 4. OA-20261129-09 (205r wealth-receipts link) and 206r verdicts
 _pending_
