@@ -135,7 +135,7 @@ def o1e_unit(g, a, plan_raw, u):
     draws = R.draw_theta(rt.streams(a.seed)['level2_draws'], g.ctx, g.ctx.tier1, g.n2) if g.n2 else {}   # all draws, then the slice: the Latin hypercube depends on n
     named, h = unit_head(g, a, plan_raw, u, draws)
     eps, cap, body = rt.streams(a.seed)['tornado_crn'].standard_normal((R.T, g.n2p)), {}, {}
-    evm = R.make_ev(arm_ctx(g, g.pts[0], market=True), eps, heads=True)
+    evm = R.make_ev(arm_ctx(g, g.pts[0], market=True), eps, m1=True)   # the roots read the short window of M1 only (195c)
     try:
         with U.capping(cap):
             if u['kind'] == 'o1e-point':
