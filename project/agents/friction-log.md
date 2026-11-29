@@ -15,3 +15,9 @@ Entry format:
 The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging. One entry is noted; two on the same instruction mean the guide is edited. Fixed and dropped entries move to `project/agents/friction-log-archive.md`; keep this file under about 100 lines.
 
 ## Entries
+
+### 2026-11-29 · 211c · code
+- Instruction: the claude.ai plugin copy of the `wdt-code` skill (the repo stub and `project/skills/wdt-code.skill` are correct).
+- Happened: the loaded skill says read `docs/agents/code.md`: `cat: docs/agents/code.md: No such file or directory`.
+- Cost: a few minutes finding the guide through `AGENTS.md`.
+- Suggest: the author re-uploads the five `project/skills/*.skill` files to the claude.ai account.
