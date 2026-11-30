@@ -52,7 +52,7 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Happened: the run 2 record's `validation.md` is committed empty (0 bytes); no check notices. Not edited: older records are out of 212c's scope.
 - Cost: a few minutes. Suggest: restore it from the run 2 validator output, or note the gap in that folder. Status: open
 ### 2026-11-30 · 207c · code
-- Instruction: the `wdt-code` skill text says to read `docs/agents/code.md` and `docs/agents/change-report.md`; neither path exists (`project/agents/agent-code.md`, `project/agents/change-report.md`).
-- Happened: `cat docs/agents/code.md` failed; found the guide through `AGENTS.md` and `project/START_HERE.md`. The session also had no checkout and had to attach and clone the repo first.
+- Instruction: the `wdt-code` skill text names the guide `code.md` and the change report under an old `docs` folder; the real files are `project/agents/agent-code.md` and `project/agents/change-report.md`.
+- Happened: reading the guide at the skill's path failed; found it through `AGENTS.md` and `project/START_HERE.md`. The session also had no checkout and had to attach and clone the repo first.
 - Cost: a few minutes.
 - Suggest: fix the account copy of the skill (see the 2026-11-29 entry); no repo guide can.

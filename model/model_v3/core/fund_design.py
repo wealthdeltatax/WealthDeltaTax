@@ -47,8 +47,8 @@ def reserve_unit(net, d, refund=None):
     """A_t (T, P) by the option of the design `d`."""
     d = check(d)
     if d['a'] == 'A3':
-        if refund is None:
-            raise ValueError('A3 needs the refunds')
+        if refund is None or not np.any(np.asarray(refund) > 0.0):
+            raise ValueError('A3 needs a refund series with refunds in it (the household arm books them inside the tax line: A = 0 would release the whole fund)')
         return rolling(np.maximum(np.asarray(refund, float), 0.0), int(d['w']))
     return rolling(np.maximum(net, 0.0), 1 if d['a'] == 'A1' else int(d['w']))
 

@@ -36,6 +36,8 @@ def test_a3_is_the_mean_refund_and_needs_refunds():
     assert np.allclose(fd.reserve_unit(net, dict(a='A3', w=3), ref)[7], ref[5:8].mean(axis=0))
     with pytest.raises(ValueError):
         fd.reserve_unit(net, dict(a='A3'))
+    with pytest.raises(ValueError):
+        fd.reserve_unit(net, dict(a='A3'), np.zeros_like(net))                        # no refund anywhere: refused, not an A of 0 that releases the fund
 
 
 def test_design_values_are_checked():
