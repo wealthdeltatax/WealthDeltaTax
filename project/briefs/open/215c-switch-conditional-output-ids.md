@@ -36,11 +36,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** author ruled 2026-11-30 (ids OP8 to OP13 as proposed, absent `run.switches` is all off; the extra files approved, merge if all pass); built; data, gate, cards, hooks, website, project, tools suites pass
-- **Next:** full model suite, tripwire, byte-identity run against main, three acceptance cases, report, merge
-- **Decisions:** `point_and_range`; OP2 and OP7 left unused; no ids for the release or replacement draws
-- **Gotchas:** approved outside Touches: `out/assemble.py`, `architecture.md` 2.10, `test_out.py`, `test_out_revenue.py`, `metrics.json`, FUND and POL cards, tripwire `output_ids` value. Legacy digest does not move
+- **Done:** built and pushed; fast suites, smoke tests (11), tripwire, three acceptance cases, byte-identity to main pass; switched-off ids are empty entries (`accept.sh` step 5 needs every id)
+- **Next:** author ruling on one line in `tests/model/model_v3/test_arm_switch.py` (outside the approved files), then model suite, report, merge
+- **Decisions:** author 2026-11-30: ids OP8 to OP13, absent `run.switches` all off, 8 extra files, merge if all pass
+- **Gotchas:** model suite 513 pass, 1 fails: line 66 expects an assembly of no samples to hold only the withheld ids; the six empty entries are there too
 - **Resume:** branch `brief/215-switch-conditional-ids`; `export NPY_DISABLE_CPU_FEATURES=X86_V4`
-- **Not run:** see Next
-- **State:** underway; block 1 pushed
+- **Not run:** change report
+- **State:** NEEDS THE AUTHOR; block 3 pushed
 <!-- progress:end -->

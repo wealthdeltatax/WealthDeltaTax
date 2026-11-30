@@ -68,3 +68,8 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Happened: it did not name the tripwire's register hash; 207c added rows, did not run the tripwire, and `main`'s `fast` would have failed on it (hidden behind the stale lane plan).
 - Cost: one more red run and push.
 - Status: fixed (checklist, 2026-11-30)
+
+### 2026-11-30 · 215c · code
+- Instruction: none: missing (a checklist for adding manifest ids, like the register row checklist in `project/agents/agent-guru.md`).
+- Happened: ids also have to reach `metrics.json`, the page cards, the tripwire `output_ids` value, the 2.10 table, id pins in the model tests and step 5 of `accept.sh`; the last is in no fast check ("no entry for OP8").
+- Cost: a second author approval, a rework and a second model-suite run.
