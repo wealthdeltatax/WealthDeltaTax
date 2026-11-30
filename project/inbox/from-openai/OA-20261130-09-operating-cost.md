@@ -5,9 +5,9 @@ question: What evidence supports a defensible low, central and high operating-co
 in-reply-to: 218r
 supersedes: none
 repo-commit: d461bbba
-sources: `project/briefs/open/218r-fund-operating-cost-evidence.md`; `model-specs/swf-redesign.md` section 3; `papers/legacy/` GOV, GOV.A, GOV.B and RATES (pending); comparator-fund sources (pending)
+sources: repo `project/briefs/open/218r-fund-operating-cost-evidence.md`; `papers/legacy/7_Constitutional_Governance.md` §§6.2–6.4; `papers/legacy/7b_Constitutional_Governance_Operational_Appendix.md` §§E.1, G.7; `papers/legacy/8_Rates_and_Revenue.md`; NBIM Annual Report 2025 (read 2026-11-30); NZ Super Fund Annual Report 2025 (read 2026-11-30); APFC Annual Report 2026 (read 2026-11-30); Somerset Pension Fund Committee pack 2026 (read 2026-11-30); FDIC Annual Report 2025 (read 2026-11-30)
 verified: read-only
-confidence: low
+confidence: medium
 status: new
 
 ## Answer
