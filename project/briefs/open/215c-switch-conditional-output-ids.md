@@ -1,6 +1,6 @@
 # 215: Output ids that exist only with a switch on (manifest and validator)
 
-- **Status:** ready
+- **Status:** underway; Agent 5, branch `brief/215-switch-conditional-ids`
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 1
@@ -36,11 +36,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
+- **Done:** read list; branch
+- **Next:** trial run for the files the change forces; id proposals
 - **Decisions:**
 - **Gotchas:**
 - **Resume:** (branch `brief/215-switch-conditional-ids`; `git fetch origin brief/215-switch-conditional-ids:refs/remotes/origin/brief/215-switch-conditional-ids`)
 - **Not run:**
-- **State:** draft
+- **State:** block 0 pushed
 <!-- progress:end -->
