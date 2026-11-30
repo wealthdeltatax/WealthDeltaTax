@@ -1,7 +1,7 @@
 # 188: SWF redesign specification
 
-- **Status:** underway; released by the author 2026-11-29; the guru writes the specification in parts (the code group 207c to 209c waits on it)
-- **Agent:** 1
+- **Status:** underway; released by the author 2026-11-29; given to Agent 2 by the author 2026-11-30, who writes the specification in parts (the code group 207c to 209c waits on it); no branch pushed yet
+- **Agent:** 2
 - **Needs:** none
 - **Length:** 2
 - **Asks:** confirm the feasibility rule (F1 at least 75%, M2 short at most 2.0, M4a short at least 0); is the council's step a percentage of the tax still remaining or a fixed share of the original (precedent steps are 0.8 to 22% of the remaining rate, your 50-year halving is about 1.4% a year)
@@ -9,7 +9,7 @@
 - **Depends on:** 179c (it names what is left to speed up; the specification does not wait for the kernel spike). Evidence to read: the OpenAI precedent notes in `research/notes/` (OA-20261127-01 to 03) and the 2026-11-25 SWF terms in `project/decisions.md`.
 
 ## Goal
-Write the specification for the redesigned sovereign wealth fund (short reserve as the ring-fenced refund reserve, long reserve as stabiliser, the cap at short plus long, excess release as accelerated tax replacement, replacement time as the headline outcome), as ranges and labelled options to test, with the precedent evidence beside each choice. Held by the guru; written when the author releases it.
+Write the specification for the redesigned sovereign wealth fund (short reserve as the ring-fenced refund reserve, long reserve as stabiliser, the cap at short plus long, excess release as accelerated tax replacement, replacement time as the headline outcome), as ranges and labelled options to test, with the precedent evidence beside each choice. Released by the author; written by Agent 2.
 
 ## Evidence from the research (2026-11-29; the specification must use it, each choice with its precedent or the statement that none exists)
 - Notes (all in `research/notes/`): `OA-20261127-01` to `03` (185r: fund caps, reserve sizing, drawdown and protection), `OA-20261129-01` and `02` (204r: staged tax cuts, funding, pauses, control), `OA-20261129-07` and `09` (205r: volatility of wealth-based receipts, receipts against the wealth stock, valuation smoothing, refunds), `174r-retired-tax-trends.md` and `206r-nine-taxes-and-wealth.md` (the nine taxes against GDP and wealth). Web figures in the OpenAI notes are unverified until 210r reports; cite them as such.

@@ -1,6 +1,6 @@
 # 211: Repo health: the code guides for model v3, the test runner and the stale legacy files
 
-- **Status:** ready
+- **Status:** done; retired 2026-11-30 (guru review: criteria met)
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2

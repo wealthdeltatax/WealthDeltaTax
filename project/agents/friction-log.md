@@ -21,8 +21,16 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Happened: the loaded skill says read docs/agents/code.md: "cat: docs/agents/code.md: No such file or directory".
 - Cost: a few minutes finding the guide through `AGENTS.md`.
 - Suggest: the author re-uploads the five `project/skills/*.skill` files to the claude.ai account.
+- Status: open (author to-do `skills` in the lane plan, 2026-11-30)
 
 ### 2026-11-29 · 211c · code
 - Instruction: `project/agents/friction-log.md`, entry format.
 - Happened: `check_agent_docs.py` scans the log, so quoting a missing path in backticks fails it and `tests/project` ("named path does not exist").
 - Cost: a few minutes; one entry reworded.
+- Status: open (noted, one entry)
+
+### 2026-11-30 · 188g sweep · guru
+- Instruction: the claude.ai plugin copy of the `wdt-guru` skill (same fault as the 211c entry on `wdt-code`).
+- Happened: it names the guru guide and change report under an old docs folder that does not exist; found through `AGENTS.md`.
+- Cost: a few minutes.
+- Status: open (second entry on the account copies; no repo guide can fix them: author to-do `skills`)

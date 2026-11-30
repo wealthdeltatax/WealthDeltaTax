@@ -538,3 +538,8 @@ W4 (116c) found the design note wrong on one point: the sale routes did not cap 
 2026-11-29 Guru: full run 46291247976 (dispatched on 7338ea5e, after 200c) finished green in 11 min 1 s wall against 12 min 25 s for run 2 (46250340949); the last point unit (median_mid) ended at 17:54:44, so the point units remain the critical path. Outputs were not yet diffed against `results/final-run/2026-11-29-run2/`; run 2 stays the recorded baseline until that is done.
 
 2026-11-29 Guru: the author released 188g (specification to be written by the guru, in parts, from the 2026-11-29 rulings and the research). Status ready to underway. Still open on 188g: step as a share of the remaining tax or of the original; the feasibility rule (F1 at least 75%, M2 short at most 2.0, M4a short at least 0). 207c to 209c stay on hold until the specification is written; the author starts the code group after that.
+
+## 2026-11-30: sweep, 211c retired, 188g to Agent 2
+- Guru: 211c reviewed and retired (merged by its agent; Actions run 46293482533 on 90d84ab: fast and speed passed). Rerun here: `project` 40 and `tools` 18 passed, `check_agent_docs.py` exit 0, `conventions.md` 103 lines with no legacy names, tripwire PASS on a full clone, its one-line message in a shallow one. `archive/` added to the overview map and README.
+- Author: 188g goes to Agent 2 (it was Agent 1's). No `brief/188` branch yet. 207c to 209c stay on hold until the specification is written.
+- Open: `architecture.md` 5.1 omits four modules the layer test lists (211c follow-up); run 46291247976 outputs not compared with run 2 (artifact download blocked from the guru's sandbox); `brief/101-parameter-map-flows` got a commit on 2026-11-29 although 101r was retired on 2026-11-21: not merged, for the author.

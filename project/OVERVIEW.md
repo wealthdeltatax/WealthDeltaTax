@@ -28,6 +28,7 @@ project/           agents/ (role guides + reference/), briefs/ (open/, done/; NN
                    brief-suggestions.md, lane-plan.html
 .github/workflows/ deploy.yml: Quarto build and GitHub Pages deploy on push to main
 .claude/skills/    the five role skill stubs (source of the .skill files)
+archive/           retired unused files, kept under their old paths (211c); see archive/README.md
 ```
 The v1 and v2 models are removed (tag `legacy-models-2026-11`; restore with `git checkout legacy-models-2026-11 -- model_v2`). Old path to new path for every moved file: `project/restructure/file-layout-map.csv`.
 

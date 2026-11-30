@@ -1,6 +1,6 @@
 # 207: Fund cap and excess release (switch, default off)
 
-- **Status:** hold; waits for the 188g specification (200c has merged; the author starts the code group after the repo tidy, 211c)
+- **Status:** hold; waits for the 188g specification (200c and the repo tidy, 211c, have merged; the author starts the code group)
 - **Agent:** 2
 - **Needs:** 188g
 - **Length:** 2
