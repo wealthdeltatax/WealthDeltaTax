@@ -23,6 +23,9 @@ income less the growth the reserves keep. A path with no fill by year `unfilled_
 M1d, P3, P5: the retired taxes. Taxes are retired in ascending order of receipts; one is retired in the first year after the fill in which relief
 net of the receipts already retired covers its receipts (several may be, in one year). P3 sums, over years, the excess of retired receipts over
 relief: staged retirement keeps it zero at each retirement, and a later fall in relief shows as a positive P3, reported, not hidden.
+Retired taxes that follow household wealth (209c, swf-redesign.md 8; off by default): a tax with an `eta` has receipts b(t) = b(0) (w_t / w_0)^eta percent of GDP, w_t the wealth of all
+the base's lines (death phases weighted) at the start of year t over the GDP of the year before (year 1: opening wealth over base-year GDP, so b(1) = b(0)). A tax without one stays at b(0).
+The order of retirement stays that of b(0); the cover test, M1d, M1e and P3 read b(t).
 """
 
 from __future__ import annotations
@@ -380,20 +383,30 @@ def taxes(pack, lines, parts):
     return dict(sorted(rec.items(), key=lambda kv: kv[1]))
 
 
+def follow(rec, eta, fl, gdp0, gdp):
+    """`rec` with the receipts of each tax `eta` names as a (T, P) path, b(0) (w_t / w_0)^eta; the others as they are. `fl` is the burden's line flows (`w0` (T, N, P), `wt` (N,), `adults_k`), gdp (T, P) billions."""
+    W = np.einsum('tnp,n->tp', fl['w0'], fl['wt']) * fl['adults_k']
+    if not (W > 0).all():
+        raise ValueError('retired taxes follow wealth: household wealth is not positive in every year of every path')
+    w = W / np.vstack([np.full((1, gdp.shape[1]), gdp0), gdp[:-1]])
+    return {k: v * (w / w[0]) ** eta[k] if k in eta else v for k, v in rec.items()}
+
+
 def retire(relief, fill, rec):
-    """Staged retirement. relief (T, P) percent of GDP, fill the fund's fill years (1-based, 0 = never), rec the receipts in ascending order.
+    """Staged retirement. relief (T, P) percent of GDP, fill the fund's fill years (1-based, 0 = never), rec the receipts in the order of retirement (ascending b(0)), each one value or (T, P).
     Returns M1d (T, P) and the retirement year of each tax (P, K), 0 = never."""
     T, P = relief.shape
-    r = np.array(list(rec.values()), float)
-    done, yr, m1d = np.zeros((P, len(r)), bool), np.zeros((P, len(r)), int), np.zeros((T, P))
+    n = len(rec)
+    b = np.stack([np.broadcast_to(np.asarray(v, float), (T, P)) for v in rec.values()], axis=-1)
+    done, yr, m1d = np.zeros((P, n), bool), np.zeros((P, n), int), np.zeros((T, P))
     for t in range(T):
         live = (fill > 0) & (t + 1 > fill)
-        for k in range(len(r)):
-            cover = relief[t] - (done * r).sum(axis=1) >= r[k]
+        for k in range(n):
+            cover = relief[t] - (done * b[t]).sum(axis=1) >= b[t, :, k]
             go = live & ~done[:, k] & cover & (done[:, :k].all(axis=1) if k else True)
             done[:, k] |= go
             yr[go, k] = t + 1
-        m1d[t] = (done * r).sum(axis=1)
+        m1d[t] = (done * b[t]).sum(axis=1)
     return m1d, yr
 
 
@@ -406,7 +419,7 @@ def window_mean(x, gdp, lo, hi):
     return np.where(den > 0, (x * gdp * m).sum(axis=0) / np.where(den > 0, den, 1.0), np.nan)
 
 
-def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horizon=10, safe=None, safe_share=0.0, unfilled_after=90, design=None, waterfall=None, repl=None):
+def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horizon=10, safe=None, safe_share=0.0, unfilled_after=90, design=None, waterfall=None, repl=None, eta=None, fl=None):
     """All the lines of one run. `run` is run_lines' result, gdp0 the base-year GDP (billions), levy the corporate levy (percent of GDP, constant),
     rec the retired taxes' receipts (taxes()), g the (T, P) real returns, `design` the capped fund of fund_design.py (207c; None, the default, keeps `fund()`), `waterfall` the 213c waterfall fund (None keeps the above; a dict of settings, key `hook` 208c's interface), `repl` the replacement rule of replacement.py (208c; None keeps the M1e trigger; it needs `waterfall`; the keys of `replacement.check` and `bases`, the phase-two taxes' base receipts as {tax: percent of GDP}), E_pct reference expenditure over GDP (percent), c consumption. Percent of GDP unless
     named otherwise: M1a, M1b, M1c, M1d, M1 (= M1a + M1b + M1c - M1d), B1a to B1d, the fund (S, R, fill), P1, P3 to P7b, and the short and long windows."""
@@ -436,6 +449,8 @@ def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horiz
     S, Sp = f['S'], np.vstack([np.zeros((1, P)), f['S'][:-1]])
     m1a, m1b, m1c = 100 * wdt / gdp, np.full((T, P), float(levy)), 100 * (Sp * f['rr'] - (S - Sp)) / gdp
     relief = m1a + m1b + m1c
+    if eta:                                                                              # 209c: some retired taxes follow household wealth, read from the walk's line flows `fl`
+        rec = follow(rec, eta, fl, gdp0, gdp)
     m1d, years = retire(relief, f['fill'], rec) if rpl is None else (rpl.m1d(), rpl.years())
     m1 = m1a + m1b + m1c - m1d
     t = np.arange(1, T + 1)[:, None]
@@ -455,7 +470,7 @@ def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horiz
            'P6': {y: 100 * S[y - 1] / gdp[y - 1] for y in (10, 25, 50, 100) if y <= T},
            'P7a': (after & (lres <= 1e-12)).any(axis=0), 'P7b': np.where(after, lres, np.inf).min(axis=0),
            'short': short, 'long': long_, 'long_year_T': m1[-1], 'wdt_short': np.where(ok, window_mean(m1a, gdp, fl + 1, fl + horizon), np.nan),
-           'fund': f, 'negative_share': {'short': np.nanmean(K.neg(short)) if np.isfinite(short).any() else np.nan, 'long': float(np.mean(K.neg(long_)))}}
+           'fund': f, 'rec': rec, 'negative_share': {'short': np.nanmean(K.neg(short)) if np.isfinite(short).any() else np.nan, 'long': float(np.mean(K.neg(long_)))}}
     out['M1e'] = {k: np.where(years[:, i][None, :] > 0, (t >= years[:, i][None, :]) * v, 0.0) for i, (k, v) in enumerate(rec.items())}
     if rpl is not None:                                                                  # 208c: the shares give M1d and M1e; P3 is the political failure, the revenue of a cut tax L could not replace (percent of GDP, summed over the years)
         out['M1e'], out['P3'], out['repl'] = rpl.m1e(), (100 * f['unmet'] / gdp).sum(axis=0), rpl.result(f)

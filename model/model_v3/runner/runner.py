@@ -211,12 +211,12 @@ def core_run(ctx, theta, spec, g, gdp_g, full=False, tweak=None):
         net, z = np.einsum('tnp,n->tp', fl['net'], fl['wt']) * fl['adults_k'], np.zeros((T, P))
         run = dict(tax=net, refund=z, death_tax=z, heir=z, death_B=z, death_D=z, payers=z, entries=z, exits=z, fall_through=z, gdp_index=np.cumprod(1.0 + gdp_g, axis=0), adults_k=fl['adults_k'])
     h, ms = int(theta['I-D14e']), theta['I-D8a']
-    r = rv.revenue(run, ctx.gdp0, theta['I-D7a'], ctx.rec, g, ctx.exp, c, int(theta['I-D14d']), ms, ms, h, ar.safe(T, P), theta['I-D14f'] / 100)
+    r = rv.revenue(run, ctx.gdp0, theta['I-D7a'], ctx.rec, g, ctx.exp, c, int(theta['I-D14d']), ms, ms, h, ar.safe(T, P), theta['I-D14f'] / 100, eta=(eta := fsw.tax_eta(ctx)), fl=fl)
     fill, ok, one = r['fill'], ~r['unfilled'], np.ones(P, int)
     lo = {'transition': one, 'short': fill + 1, 'long': 51 * one}
     hi = {'transition': np.where(ok, fill, T), 'short': fill + h, 'long': T * one}
     inc = bd.incidence(patched(ctx, theta), list(ctx.rec), ctx.mp['parts'], ctx.mp['payer_taxes'])
-    return Raw(spec, b, rate, fl, run, r, lo, hi, ok, inc, g, gdp_g, c, h, ar.label)
+    return Raw(spec, b, rate, fl, run, r, lo, hi, ok, inc, g, gdp_g, c, h, fsw.stated(ar.label, eta))
 
 
 def headlines(raw, ctx, theta):

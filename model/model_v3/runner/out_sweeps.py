@@ -24,7 +24,7 @@ def per_path(raw, env, again):
     r, t = raw.r, np.arange(1, raw.r['relief'].shape[0] + 1)[:, None]
     out = {}
     for m in MARGINS:
-        m1d, yr = rv.retire(r['relief'] / (1.0 + m), r['fill'], env.ctx.rec)
+        m1d, yr = rv.retire(r['relief'] / (1.0 + m), r['fill'], r['rec'])
         ex = np.maximum(0.0, m1d - r['relief'])
         for hz in ('transition', 'short'):
             hi, gate = raw.hi[hz], (lambda v: np.where(raw.ok, v, np.nan)) if hz == 'short' else (lambda v: v)

@@ -1,5 +1,5 @@
 """
-flow_switches.py -- three labelled scenario switches on the household arm's flows (model v3, brief 148c)
+flow_switches.py -- three labelled scenario switches on the household arm's flows (model v3, brief 148c), and the retired-tax switch (209c, both arms)
 =========================================================================================================
 Layer 3.55: numpy only (no project import); `arm.build` calls `scenario` and `hook`. Each is a scenario axis, off by default, never a central case, and off leaves every output byte for byte as it was
 (`hook` returns the class itself, `scenario` returns the state and label it was given). The arm dict names the setting. No register row (a later brief): the numbers below are named and labelled here.
@@ -82,6 +82,25 @@ def gdp(arm, theta, g, gdp_g, rng):
     if np.any(out <= -1.0):
         raise ValueError('gdp_paths: a path\'s growth is at or below -100%')
     return out
+
+
+def tax_eta(ctx):
+    """{retired tax: eta} of the arm dict's `retired_tax_wealth` ({tax: 'low' | 'central' | 'high'}, a point of the tax's register row; the lever file's `wealth_eta` names the row), None when off. Only the wealth-linked
+    taxes have a row (swf-redesign.md 8); a tax with a row that the model does not retire yet is refused, never silently ignored."""
+    s = {} if isinstance(ctx.arm, str) else ctx.arm.get('retired_tax_wealth') or {}
+    if not s:
+        return None
+    rows = ctx.mp['wealth_eta']
+    ok = [t for t in rows if t in ctx.rec]
+    for tax, p in s.items():
+        if tax not in ok or p not in ('low', 'central', 'high'):
+            raise ValueError(f"retired_tax_wealth: {tax!r}: {p!r} is not allowed; a wealth-linked retired tax ({', '.join(ok)}) takes 'low', 'central' or 'high'")
+    return {tax: getattr(ctx.reg[rows[tax]], p) for tax, p in s.items()}
+
+
+def stated(label, eta):
+    """The run label with the retired-tax switch stated, only when on."""
+    return label if not eta else {**label, 'scenario': {**label.get('scenario', {}), 'retired_tax_wealth': dict(eta=eta, rule='the named taxes follow household wealth over GDP; the others stay a fixed share of GDP; a scenario, not a forecast')}}
 
 
 def retired_share(pack):
