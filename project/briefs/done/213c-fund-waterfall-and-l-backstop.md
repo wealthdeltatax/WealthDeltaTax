@@ -1,6 +1,6 @@
 # 213: Fund waterfall, the L backstop and the failure events (switch, default off)
 
-- **Status:** ready
+- **Status:** done; reviewed and retired by the guru 2026-12-01 (early check reproduced byte for byte; waterfall, fund, budget and project tests pass; CI green on main)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2
@@ -53,7 +53,7 @@ None. Whether step 5 precedes step 6 is the guru's placement (Proposed): impleme
 - **Gotchas:** the checklist's tripwire step needs `git fetch --unshallow origin`; core_run needs `full=True` for a refund line in the legacy arm; the household arm has no gross refunds (refused until 214c).
 - **Resume:** (branch `brief/213-fund-waterfall`; `git fetch origin brief/213-fund-waterfall:refs/remotes/origin/brief/213-fund-waterfall`)
 - **Not run:** `quick`-size byte comparison (rough done); run-level timing of the switch on (not wired).
-- **State:** brief 213c merged, ready to retire
+- **State:** done
 <!-- progress:end -->
 
 ```

@@ -11,7 +11,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 |---|---|---|
 | Agent 1 (guru prime) | second sweep of 2026-11-30: 212c and 207c retired, red check on main fixed, OpenAI notes filed | your reserve answers, then the 208c amendment text and the fund wiring brief |
 | Agent 2 | 208c (Planned-cut replacement rule, extra cuts a…) |  |
-| Agent 3 | 213c (Fund waterfall, the L backstop and the fai…) | 216c |
+| Agent 3 | 216c (Wire the waterfall fund and the replacemen…) |  |
 | Agent 4 | 209c (Retired-tax switch) | 214c |
 | Agent 5 | 215c (Output ids that exist only with a switch o…) |  |
 | Agent 6 | 217c (Screening sweep of the new fund and replac…) |  |
@@ -23,6 +23,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 **Findings under review (2026-11-23):** 057c: one household evaluation 4.9 s at 20 paths, a full run hours to days (ruled: O1e at `median_mid` only; parallel evaluation is 150c). 140c: no schedule feasible under the household arm, even on a constant path; the cause is the six-phase death timing (M1a lumpy every fifth year), to be tested in 149c before you rule on the feasibility rule.
 
 ## Recently done
+- 2026-12-01: 213c reviewed and retired (waterfall fund, off by default; early check reproduced; register 313 rows; not wired to a run). 208c released on the legacy arm with one change to the hook (it must receive the targets); household arm waits for 214c.
 - 2026-11-30 (evening): the author's discussion with the second guru recorded and the specification revised (L backstops S; fund failure and political failure kept apart; planned cut drawn from L; L sized by what it protects; fill period before the first cut; pause on L). 208c rewritten (its cash-bound code is withdrawn); new briefs 213c (waterfall, events), 214c (household refunds), 215c (switch-conditional output ids), 216c (runner wiring), 217c (screening sweep), 218r (operating-cost evidence). Not run: nothing; docs only.
 - 2026-11-30: 207c retired (capped fund with excess release behind `design=`, off by default; register 309 rows; no run uses it yet). 212c retired: full run 46291247976 reproduces the baseline byte for byte; `results/final-run/README.md` names the current record. 208c is built on its branch and not merged. New OpenAI notes record reserve statements that conflict with the specification (asked of the author).
 - 2026-11-30: 188g written, ruled by the author and retired (`model-specs/swf-redesign.md`: feasibility rule confirmed as a secondary check; step a fixed share of the original; the author's example figures are guesses, not inputs). 207c, 208c, 209c rewritten with Touches, register rows and acceptance; on hold until the author starts the code group (207c then 208c on Agent 2, 209c on Agent 3).

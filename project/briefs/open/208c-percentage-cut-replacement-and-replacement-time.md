@@ -1,12 +1,12 @@
 # 208: Planned-cut replacement rule, extra cuts and replacement time (rewritten 2026-11-30)
 
-- **Status:** hold; waits for 213c (the fund hook it implements); the code exists on `brief/208-percentage-cut-replacement`, written against the cash bound that is now withdrawn
+- **Status:** ready; 213c is merged and reviewed (2026-12-01); start on the legacy arm, the household arm joins when 214c merges; the code on `brief/208-percentage-cut-replacement` was written against the cash bound that is now withdrawn
 - **Agent:** 2
-- **Needs:** 213c
+- **Needs:** none
 - **Length:** 2
 - **Author/date:** K. Ogata with the guru, 2026-11-30
 - **Depends on:** 213c, 204r (precedents), 206r (bands)
-- **Read:** `model-specs/swf-redesign.md` sections 4, 6, 7, 9 and 11; `results/replacement-time/report.md` and `core/replacement.py` on the branch (reuse the state, T_G(q) and the nine bases); the 213c hook protocol in `core/fund_design.py` (or `core/waterfall.py`); `model-specs/metrics.md` M1e, P3, P5, F1
+- **Read:** `model-specs/swf-redesign.md` sections 4, 6, 7, 9 and 11; `results/replacement-time/report.md` and `core/replacement.py` on the branch (reuse the state, T_G(q) and the nine bases); `results/fund-waterfall/report.md` and the hook protocol in `core/waterfall.py` (`NoHook`: `demand(t)` -> (D, Delta); `after(t, residual, S, L, surplus)` -> (planned, extra)); `model-specs/metrics.md` M1e, P3, P5, F1
 
 ## Goal
 Build the replacement rule the author restated on 2026-11-30: a planned cut of a fixed share of the original each year, drawn from L when revenue is short, with an optional extra cut from surplus, a fill period before the first cut, and a pause on L. Report replacement time. Behind a switch, off by default (the M1e trigger stays).
@@ -15,6 +15,7 @@ Build the replacement rule the author restated on 2026-11-30: a planned cut of a
 x% a year, 1 to 10 (1% is 100 years), every whole percent if run time allows; the planned cut is not bounded by the cash of the year; for modelling all revenue above L cuts further taxes; no cut until S and L are both at 100% of target, once; pause on L at year end below p of target (0.5 to 1.0); failing to replace cut taxes is a political failure, not a fund failure; the example figures are guesses.
 
 ## Design
+One change to 213c's interface, which is yours: `after()` is not given the targets, and the fill rule (S and L at 100% of target) and the pause (L below p of L*) need them. Pass the year's `St` (S*) and `Lt` (L*) to `after` (`after(t, residual, S, L, surplus, St, Lt)`), update `NoHook` and the stub hook in `test_waterfall.py`, and add a test that a hook sees the targets. The pause test reads L as passed (after step 6, before the planned draw): state that reading in the report. Nothing else in `waterfall.py` changes.
 Section 6 steps 5 to 7 and sections 4 and 9; step 1 to 6 are 213c's. This brief implements the hook 213c defines.
 - State: phi_k per tax, the council vector m_k and phase rule, `started` (the fill period over), `paused`. `demand(t)` gives D_t = sum phi_k b_k(t) and Delta_t, the cost of the next planned step if it would be made. `after(t, ...)` makes the planned step if started and not paused (phi_k += m_k x, capped at 1), draws any shortfall from L, then the extra cut.
 - Extra cut cases E0 none, E1 all surplus (the author's modelling rule, central), E2 five-year mean surplus, E3 only if L meets its new target. Delta_phi = X / sum_k b_k(t) pro rata; unspent surplus stays in L (213c `cap` false for E0, E2, E3).
@@ -24,10 +25,10 @@ Section 6 steps 5 to 7 and sections 4 and 9; step 1 to 6 are 213c's. This brief 
 - Remove from the branch: the cash bound `Delta_max = max(0, X - D)`, the resume level `r` and the maximum pause (rows retired in the register, pins re-set). Keep: the nine bases, `Replacement` state, T_G(q), the shape check of the author's example (figures are guesses, not targets).
 
 ## Touches
-`model/model_v3/core/replacement.py` (layer L1, budget 250), `model/model_v3/core/revenue.py` (hook only), `tests/model/model_v3/conftest.py`, `test_groups.py`, `test_replacement.py`, `model-specs/inputs.md` and the register files by the checklist in `project/agents/agent-guru.md` (rows: `x`, `m_k`, `p`, `theta`, extra-cut case, phase rule; retire `r` and max pause; re-pin the tripwire hash and the register count), `results/replacement-time/` (update the report), `results/speedup/ledger.md`, `project/lane-plan.html` and the agent table in `project/STATUS.md` (generated; only if this header changes). Not the outputs manifest, validator or runner (215c, 216c).
+`model/model_v3/core/replacement.py` (layer L1, budget 250), `model/model_v3/core/waterfall.py` (the signature above only; 165 lines), `model/model_v3/core/revenue.py` (hook only), `tests/model/model_v3/test_waterfall.py` (the stub), `tests/model/model_v3/conftest.py`, `test_groups.py`, `test_replacement.py`, `model-specs/inputs.md` and the register files by the checklist in `project/agents/agent-guru.md` (rows: `x`, `m_k`, `p`, `theta`, extra-cut case, phase rule; retire `r` and max pause; re-pin the tripwire hash and the register count), `results/replacement-time/` (update the report), `results/speedup/ledger.md`, `project/lane-plan.html` and the agent table in `project/STATUS.md` (generated; only if this header changes). Watch for: in 213c's check L was below its target in 195 of 200 legacy paths (about 5.7 years each, the target moves with A), so with p = 0.75 and the n rule expect pauses to start early; report how often, do not retune p. Not the outputs manifest, validator or runner (215c, 216c).
 
 ## Inputs and early check
-Start the branch work by rebasing `brief/208-percentage-cut-replacement` onto main once 213c has merged (its 207c commits are duplicates and drop out; if the rebase needs a judgement call stop and say `NEEDS THE AUTHOR`). Early check, stop and report the numbers if it misses: with the Proposed defaults (p 0.75, n 3, E1) at `median_mid`, legacy arm and household arm (after 214c), 200 paths, report the year both reserves fill, the year Phi_six reaches 0.5 and the share of paths that do not; if no step is made in 100 years, stop. The earlier early check (cash-bound rule) does not carry over; say so in the report.
+Start the branch work by rebasing `brief/208-percentage-cut-replacement` onto main (213c is merged) (its 207c commits are duplicates and drop out; if the rebase needs a judgement call stop and say `NEEDS THE AUTHOR`). Early check, stop and report the numbers if it misses: with the Proposed defaults (p 0.75, n 3, E1) at `median_mid`, legacy arm first and the household arm when 214c has merged (the waterfall refuses it until then), 200 paths, report the year both reserves fill, the year Phi_six reaches 0.5 and the share of paths that do not; if no step is made in 100 years, stop. The earlier early check (cash-bound rule) does not carry over; say so in the report.
 
 ## Acceptance criteria
 - Switch off: byte-identical to main.
@@ -48,10 +49,10 @@ Values of `m_k` for NI and VAT (the author gave income tax only): keep the 0.1 p
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** (the branch has block 1 under the old cash bound: not reusable as it stands)
-- **Next:** wait for 213c; then rebase the branch and rebuild steps 5 to 7
+- **Next:** rebase the branch on main; change `after()`; rebuild steps 5 to 7
 - **Decisions:**
 - **Gotchas:**
 - **Resume:** (branch `brief/208-percentage-cut-replacement`; `git fetch origin brief/208-percentage-cut-replacement:refs/remotes/origin/brief/208-percentage-cut-replacement`)
 - **Not run:**
-- **State:** hold
+- **State:** draft
 <!-- progress:end -->
