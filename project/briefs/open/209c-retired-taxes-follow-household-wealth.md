@@ -1,7 +1,7 @@
 # 209: Retired-tax switch: taxes that follow household wealth (per tax)
 
-- **Status:** hold; specification ruled 2026-11-30; the author starts the code group
-- **Agent:** 3
+- **Status:** underway; specification ruled 2026-11-30; given to Agent 4 by the author 2026-11-30; no branch pushed yet
+- **Agent:** 4
 - **Needs:** none
 - **Length:** 1
 - **Author/date:** K. Ogata with the guru, 2026-11-30

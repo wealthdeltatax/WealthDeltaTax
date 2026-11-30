@@ -1,7 +1,7 @@
 # 212: Check the full runs against the current baseline
 
-- **Status:** ready
-- **Agent:** 4
+- **Status:** underway; given to Agent 5 by the author 2026-11-30; no branch pushed yet
+- **Agent:** 5
 - **Needs:** none
 - **Length:** 1
 - **Author/date:** K. Ogata with the guru, 2026-11-30

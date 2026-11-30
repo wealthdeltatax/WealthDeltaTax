@@ -9,11 +9,11 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 <!-- agents:start -->
 | Agent | Now | Next |
 |---|---|---|
-| Agent 1 (guru prime) | sweep of 2026-11-30: 211c reviewed, decision log restored after the 188g merge | the code group 207c to 209c once the author starts it |
-| Agent 2 | 207c (Fund cap and excess release) | 208c |
-| Agent 3 | 209c (Retired-tax switch) |  |
-| Agent 4 | 212c (Check the full runs against the current ba…) |  |
-| Agent 5 | free |  |
+| Agent 1 (guru prime) | sweep of 2026-11-30: 211c reviewed, decision log restored after the 188g merge | review 207c, 209c and 212c as they land; then release 208c |
+| Agent 2 | 208c (Percentage-cut replacement rule and replac…) |  |
+| Agent 3 | 207c (Fund cap and excess release) |  |
+| Agent 4 | 209c (Retired-tax switch) |  |
+| Agent 5 | 212c (Check the full runs against the current ba…) |  |
 | Agent 6 | free |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->

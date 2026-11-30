@@ -554,3 +554,7 @@ W4 (116c) found the design note wrong on one point: the sale routes did not cap 
 - Guru: commit 845f398 (188g retirement) overwrote this file, 551 lines to 14, with no move elsewhere and nothing in its message about it. Restored from 08be06a; its ruled 188g entry replaces the draft entry. No earlier line is lost.
 - Checked after the 188g merge: it changed no file under `model/`; lane plan check, `check_agent_docs.py` and `tests/project` (40) pass. Not reviewed: the specification's content line by line.
 - To correct before anyone cites the specification (210r section 10): section 3 gives the FDIC ratio as 1.30% in June 2020 (210r: not found; it fell below 1.35%); section 2 gives Norway's sd as 0.026 (210r: 0.025 to 0.026).
+
+## 2026-11-30: lanes for the code group and 212c
+- Author: 207c is on Agent 3, 209c on Agent 4, 212c on Agent 5. 208c waits for 207c; its lane (Agent 2) is unchanged.
+- Guru: 207c and 209c run in parallel and both touch `core/revenue.py`, `inputs.md` (with the row count pin) and the model test layer files: the second to merge rebases, regenerates the register and pins, and reruns its checks.
