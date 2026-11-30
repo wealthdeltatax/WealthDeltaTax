@@ -1,0 +1,70 @@
+# 209c: retired taxes that follow household wealth
+
+2026-11-30. Specification: `model-specs/swf-redesign.md` sections 8 and 10. Realism check is report only, not a gate.
+
+## The switch
+`arm={..., 'retired_tax_wealth': {tax: 'low' | 'central' | 'high'}}`, both arms; absent or empty is off. The points are eta 0, 0.5, 1 of the tax's register row (I-D15a to I-D15e; lever `wealth_eta` maps tax to row). A tax with an eta has receipts `b(t) = b(0) (w_t / w_0)^eta` percent of GDP.
+
+- `w_t` is the wealth of all the base's lines (death phases weighted, pension included in the household arm) at the start of year t over the GDP of the year before; year 1 is the opening wealth over base-year GDP, so `b(1) = b(0)`. The brief asked which wealth series each arm exposes: both expose it (`w0` of the burden's line flows), so the switch is not household only. This timing is this brief's choice; the specification does not fix it.
+- Retirement keeps the order of `b(0)`. The cover test, M1d, M1e, P3 and the OF1 margin sweep read `b(t)`.
+- It acts on the retired taxes only: M1a, M1b, M1c, the fund and relief do not move.
+- Income tax and National Insurance have rows but the model does not retire them before 208c: setting them raises. Corporation tax, business rates, council tax and VAT have no row and raise.
+- M4a keeps its pounds per household from the base year; it moves only through retirement years.
+
+**Retirement years of other taxes move.** `b(t)` of a tax that is not named never changes, and while retired its M1e is `b(0)`. Because retirement is cumulative, the year it retires can move. Share of path-schedules (27 schedules, 50 paths, median saving, mid regime; eta 1) in which a tax not named retires in a different year:
+
+| arm | capital gains tax only | all three linked retired taxes |
+|---|---:|---:|
+| household | 0.0% | 3.7% |
+| household, market paths | 14.4% | 23.6% |
+| legacy | 12.7% | 26.5% |
+
+## Switch off
+Before (the branch's start, `44c6593`) and after, same machine, `NPY_DISABLE_CPU_FEATURES=X86_V4`, run date fixed, `cmp` and `diff`:
+
+| run | result |
+|---|---|
+| household `quick`, `rough`, `smoke` `outputs.json` | differ in exactly two lines, the recorded `inputs_sha256` and `levers_sha256` (five new register rows, one new lever entry) |
+| `bench.py` `eval_hh_20`, `eval_leg_20`, `root_1_20` | identical |
+| legacy `smoke` | no output on either tree: "no feasible schedule point under the manifest rule" |
+
+## Early check (eta = 1, the six together within 2.7 points on the median path)
+Passes. Range of the median path over 100 years, largest of the 27 schedules (200 paths): household 0.48, household with market paths 0.54, legacy 1.43 points. Only three of the six (capital gains tax, inheritance tax, stamp duties; 1.70 of 8.11 points at the base) can follow wealth, so "eta = 1 for all five" moves the six through those three.
+
+## Realism (section 10)
+`python -I results/retired-tax-switch/realism.py` writes `realism.csv`. Each cell is the lowest to highest value over the 27 schedules. History (174r, 206r; 43 outturn years): sd of the annual change 0.38 (six together) and 0.35 (income tax); the six's range 2.7 points. "Typical movement" is read here as that sd against the band 0.3 to 0.4. Shares are percent of paths. Income tax is computed for this report only. One walk of 81 (household with market paths, tau_m 0.9, k_ln 2, ratio 0.25) is refused by the model's I1 check with the switch off, also on the starting commit; it is left out.
+
+| arm | eta | series | median sd | sd below 0.3 | sd 0.3 to 0.4 | sd above 0.4 | median range, 100 y | range over 2.7, 100 y | median largest 43 y range | over 2.7, 43 y | median path range |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| household | 0.5 | six | 0.00 to 0.01 | 100 | 0 | 0 | 0.04 to 0.26 | 0 | 0.04 to 0.24 | 0 | 0.04 to 0.26 |
+| household | 0.5 | income tax | 0.01 to 0.05 | 100 | 0 | 0 | 0.24 to 1.60 | 0 | 0.24 to 1.52 | 0 | 0.24 to 1.60 |
+| household | 1 | six | 0.00 to 0.02 | 100 | 0 | 0 | 0.07 to 0.48 | 0 | 0.07 to 0.45 | 0 | 0.07 to 0.48 |
+| household | 1 | income tax | 0.02 to 0.09 | 100 | 0 | 0 | 0.47 to 2.96 | 0 to 100 | 0.47 to 2.82 | 0 to 100 | 0.47 to 2.96 |
+| household, market paths | 0.5 | six | 0.04 | 100 | 0 | 0 | 0.62 to 0.68 | 0 to 0.5 | 0.57 to 0.60 | 0 | 0.08 to 0.30 |
+| household, market paths | 0.5 | income tax | 0.25 to 0.26 | 69 to 77.5 | 18.5 to 25 | 4 to 6 | 3.84 to 4.22 | 84.5 to 97.5 | 3.54 to 3.74 | 80 to 91 | 0.48 to 1.86 |
+| household, market paths | 1 | six | 0.07 to 0.09 | 98.5 to 99 | 0 to 0.5 | 0.5 to 1 | 1.16 to 1.40 | 6.5 to 13 | 1.03 to 1.28 | 4 to 10.5 | 0.16 to 0.54 |
+| household, market paths | 1 | income tax | 0.45 to 0.56 | 6 to 10.5 | 10.5 to 25 | 64.5 to 83 | 7.21 to 8.74 | 100 | 6.44 to 7.96 | 99.5 to 100 | 0.98 to 3.39 |
+| legacy | 0.5 | six | 0.04 to 0.05 | 100 | 0 | 0 | 1.04 to 1.12 | 0 to 0.5 | 0.83 to 0.90 | 0 | 0.67 to 1.02 |
+| legacy | 0.5 | income tax | 0.24 to 0.33 | 38 to 97.5 | 2.5 to 45 | 0 to 19 | 6.46 to 7.01 | 99.5 to 100 | 5.17 to 5.59 | 99 to 100 | 4.16 to 6.34 |
+| legacy | 1 | six | 0.05 to 0.09 | 98.5 to 100 | 0 to 1 | 0 to 0.5 | 1.53 to 1.69 | 0 to 10.5 | 1.25 to 1.49 | 0 to 9 | 1.07 to 1.43 |
+| legacy | 1 | income tax | 0.34 to 0.57 | 3 to 23 | 16.5 to 57.5 | 19.5 to 80.5 | 9.56 to 10.51 | 100 | 7.77 to 9.31 | 100 | 6.69 to 8.89 |
+
+Reading, descriptive:
+- The six move less year to year than history in every case (median sd at most 0.09 against 0.38), because only 1.70 of their 8.11 points follow wealth and the model has no policy changes. Their range exceeds 2.7 points on at most 13% of paths.
+- Income tax at eta 1 on return paths leaves the history band: in every schedule all legacy and household-market-path paths range over more than 2.7 points in 100 years (median 7.2 to 10.5), and nearly all do within 43 years. At eta 0.5 most still do. This is the case 208c should read before it uses a non-zero eta for income tax. The 2.7-point figure is the six's, applied to income tax as a yardstick only; no income tax range band is set in the specification.
+
+## Time
+No speed claim; the cost of the change. 2 cores, X86_V4, one session.
+
+| case | before | after | ratio |
+|---|---:|---:|---:|
+| `quick`, five points, workers 1, switch off (wall, one run each) | 752 s | 770 s | 1.02 |
+| `rough`, switch off (wall, second pair, one run each) | 15.6 s | 15.0 s | 0.97 |
+| `eval_hh_20`, switch off (best of 5) | 3.32 s | 3.14 s | 0.95 |
+| `eval_leg_20`, switch off (best of 5) | 2.05 s | 1.95 s | 0.95 |
+| `root_1_20`, switch off (best of 5) | 6.71 s | 6.66 s | 0.99 |
+| one evaluation, three taxes on / off, household 20 paths | 3.43 s | 3.55 s | 1.04 |
+| one evaluation, on / off, legacy 20 paths | 2.06 s | 1.99 s | 0.97 |
+| one evaluation, on / off, legacy 1,000 paths | 38.4 s | 38.8 s | 1.01 |
+
+The `quick` budget (`QUICK_BUDGET_S` 1,589 s) is an Actions figure and was not measured there. Household 1,000 paths with the switch on was not timed.
