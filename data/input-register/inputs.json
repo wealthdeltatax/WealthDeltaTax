@@ -1,5 +1,5 @@
 {
- "count": 302,
+ "count": 309,
  "inputs": [
   {
    "central": 5.94,
@@ -1571,6 +1571,90 @@
    "nulls": {},
    "sources": [],
    "unit": "years"
+  },
+  {
+   "central": 2,
+   "coverage": "Not a UK measurement: a design setting of the redesigned fund, kept so the model reads it from the register. No UK data fix it.",
+   "high": 3,
+   "id": "I-D8d",
+   "input": "Reserve unit option: which `A` the fund targets (D8; fund design 207c: 1 = A1 positive net receipts this year, 2 = A2 their trailing mean, 3 = A3 trailing mean refund)",
+   "judgement": true,
+   "low": 1,
+   "nulls": {},
+   "sources": [],
+   "unit": "option (1, 2, 3)"
+  },
+  {
+   "central": 5,
+   "coverage": "Not a UK measurement: a design setting of the redesigned fund, kept so the model reads it from the register. No UK data fix it.",
+   "high": 10,
+   "id": "I-D8e",
+   "input": "Window `w` of the reserve unit `A`, A2 and A3 (D8; fund design 207c)",
+   "judgement": true,
+   "low": 3,
+   "nulls": {},
+   "sources": [],
+   "unit": "years"
+  },
+  {
+   "central": 3,
+   "coverage": "Not a UK measurement: a design setting of the redesigned fund, kept so the model reads it from the register. No UK data fix it.",
+   "high": 6,
+   "id": "I-D8f",
+   "input": "Short reserve multiple `s`: S* = s A (D8; fund design 207c)",
+   "judgement": true,
+   "low": 0.5,
+   "nulls": {},
+   "sources": [],
+   "unit": "multiple"
+  },
+  {
+   "central": 1.5,
+   "coverage": "Not a UK measurement: a design setting of the redesigned fund, kept so the model reads it from the register. No UK data fix it.",
+   "high": 2,
+   "id": "I-D8g",
+   "input": "Short reserve as a multiple `s_b` of the largest refund of the last 10 years (D8; fund design 207c, used only when option (b) is on)",
+   "judgement": true,
+   "low": 1,
+   "nulls": {},
+   "sources": [],
+   "unit": "multiple"
+  },
+  {
+   "central": 3,
+   "coverage": "Not a UK measurement: a design setting of the redesigned fund, kept so the model reads it from the register. No UK data fix it.",
+   "high": 3,
+   "id": "I-D8h",
+   "input": "Long reserve multiple `l`: L* = l A (D8; fund design 207c)",
+   "judgement": true,
+   "low": 3,
+   "nulls": {},
+   "sources": [],
+   "unit": "multiple"
+  },
+  {
+   "central": 3,
+   "coverage": "Not a UK measurement: a design setting of the redesigned fund, kept so the model reads it from the register. No UK data fix it.",
+   "high": 5,
+   "id": "I-D8i",
+   "input": "Smoothing window `q` of the long-reserve level `Lbar` (D8; fund design 207c, read by 208c)",
+   "judgement": true,
+   "low": 1,
+   "nulls": {},
+   "sources": [],
+   "unit": "years"
+  },
+  {
+   "central": 1,
+   "coverage": "Not a UK measurement: a design setting of the redesigned fund, kept so the model reads it from the register. No UK data fix it.",
+   "high": 1,
+   "id": "I-D8j",
+   "input": "Cap ratchet `delta`: the cap falls by at most this share a year (D8; fund design 207c)",
+   "judgement": true,
+   "low": 0.05,
+   "nulls": {},
+   "sources": [],
+   "unit": "share a year"
   },
   {
    "central": 3.0,

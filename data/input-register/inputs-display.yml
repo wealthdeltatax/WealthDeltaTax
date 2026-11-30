@@ -125,6 +125,13 @@ inputs:
   I-D8a: {unit: ratio, decimals: 0, display_unit: "multiple", scale: 1}
   I-D8b: {unit: years, decimals: 0, display_unit: "years", scale: 1}
   I-D8c: {unit: years, decimals: 0, display_unit: "years", scale: 1}
+  I-D8d: {unit: count, decimals: 0, display_unit: "option (1 = A1, 2 = A2, 3 = A3)", scale: 1}
+  I-D8e: {unit: years, decimals: 0, display_unit: "years", scale: 1}
+  I-D8f: {unit: ratio, decimals: 1, display_unit: "multiple", scale: 1}
+  I-D8g: {unit: ratio, decimals: 1, display_unit: "multiple", scale: 1}
+  I-D8h: {unit: ratio, decimals: 0, display_unit: "multiple", scale: 1}
+  I-D8i: {unit: years, decimals: 0, display_unit: "years", scale: 1}
+  I-D8j: {unit: ratio, decimals: 2, display_unit: "share a year", scale: 1}
   I-D11a: {unit: pct_per_year, decimals: 1, display_unit: "% real a year", scale: 1}
   I-D11b: {unit: pct_per_year, decimals: 1, display_unit: "% real a year", scale: 1}
   I-D11c: {unit: pct_per_year, decimals: 2, display_unit: "% real a year", scale: 1}
