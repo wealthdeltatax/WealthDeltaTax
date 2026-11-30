@@ -63,7 +63,7 @@ def test_the_household_arm_produces_every_id_and_withholds_none_since_126c(ctx, 
     assert ab.WITHHELD == {} and not ab.WITHHELD_BY and held == {} and np.isfinite(ev['S']['M3']).any()         # every id is produced (M3, M12, M13, M15 and M9 came back in 126c)
     assert all(s[i] for i in s) and ab.withheld(dict(arm='legacy')) == {} and set(s) >= {'O1', 'O2', 'O4a', 'O7', 'OW2', 'OS1', 'OW1', 'OW3', 'OM1'}
     o, _ = assemble.assemble(out, {}, None, 'provisional', dict.fromkeys(('OW3', 'OM1'), 'legacy_only'))                  # the assembler keeps the mechanism for an id an arm cannot produce
-    assert all(o[i] == dict(summary=o[i]['summary'], cells=[], withheld='legacy_only') for i in ('OW3', 'OM1')) and set(o) == {'OW3', 'OM1'}
+    assert all(o[i] == dict(summary=o[i]['summary'], cells=[], withheld='legacy_only') for i in ('OW3', 'OM1')) and set(o) == {'OW3', 'OM1'} | {f'OP{n}' for n in range(8, 14)}   # 215c: the switch-conditional ids are empty entries
     with pytest.raises(assemble.AssembleError, match='withheld'):
         assemble.assemble(out, {'O3': {('S', 'single', (), None): np.ones(3)}}, None, 'provisional', {'O3': 'legacy_only'})
 
