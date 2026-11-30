@@ -43,11 +43,11 @@ Which of A1 or A3 `fund()` uses today (report, do not decide). Where the new cor
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
+- **Done:** Block 0: branch `brief/207c-fund-cap`, findings-note skeleton `results/fund-cap/report.md`. Open question answered from the code: `fund()` uses A2 of A1 (trailing mean over `a_window` = 5 years of the positive part of net receipts, `max(net, 0)`), not A3 (refunds). The off path keeps it.
+- **Next:** Block 1: read `architecture.md` 2.5, 5.1 and the LAYER table, find where `fund()` is called and where a switch can be read; then `fund_design.py` (A options, targets, cap, release, `Lbar`) with its tests.
 - **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** draft
+- **Gotchas:** the `wdt-code` skill names `docs/agents/code.md`; the real path is `project/agents/agent-code.md` (friction log). The brief's `fund()` rows `ms`, `ml`, `a_window` exist today; the new rows do not.
+- **Resume:** `git fetch`; `git checkout brief/207c-fund-cap`; set `NPY_DISABLE_CPU_FEATURES=X86_V4` before any script outside run.py and the model conftest.
+- **Not run:** everything (no code yet).
+- **State:** in progress, block 0 pushed
 <!-- progress:end -->
