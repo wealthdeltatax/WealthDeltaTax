@@ -62,3 +62,9 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Happened: briefs changed their status and merged without the generated lane plan, which is outside a code brief's Touches; the local doc check and project tests passed and only `fast` on `main` failed (runs 46373721306, 46383648278, 46388384287), skipping the steps after it.
 - Cost: `main` red for about 12 hours. Fix: the template now puts the two generated files inside every brief's Touches. A local check for it is still missing (brief-suggestions).
 - Status: fixed (brief-template.md, 2026-11-30)
+
+### 2026-11-30 · 207c · guru
+- Instruction: register row checklist (`project/agents/agent-guru.md`).
+- Happened: it did not name the tripwire's register hash; 207c added rows, did not run the tripwire, and `main`'s `fast` would have failed on it (hidden behind the stale lane plan).
+- Cost: one more red run and push.
+- Status: fixed (checklist, 2026-11-30)
