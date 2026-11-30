@@ -136,6 +136,12 @@ inputs:
   I-D8l: {unit: years, decimals: 0, display_unit: "years of replaced revenue", scale: 1}
   I-D8m: {unit: pct_gdp, decimals: 1, display_unit: "% of GDP", scale: 1}
   I-D8n: {unit: count, decimals: 0, display_unit: "switch (0, 1)", scale: 1}
+  I-D8o: {unit: ratio, decimals: 2, display_unit: "share a year", scale: 1}
+  I-D8p: {unit: ratio, decimals: 2, display_unit: "multiple", scale: 1}
+  I-D8q: {unit: ratio, decimals: 2, display_unit: "share of L*", scale: 1}
+  I-D8r: {unit: ratio, decimals: 2, display_unit: "share", scale: 1}
+  I-D8s: {unit: count, decimals: 0, display_unit: "case (0 E0, 1 E1, 2 E2, 3 E3)", scale: 1}
+  I-D8t: {unit: count, decimals: 0, display_unit: "option (1 sequential, 2 simultaneous)", scale: 1}
   I-D11a: {unit: pct_per_year, decimals: 1, display_unit: "% real a year", scale: 1}
   I-D11b: {unit: pct_per_year, decimals: 1, display_unit: "% real a year", scale: 1}
   I-D11c: {unit: pct_per_year, decimals: 2, display_unit: "% real a year", scale: 1}

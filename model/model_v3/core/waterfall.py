@@ -29,14 +29,15 @@ EVENTS = ('s_empty', 'l_backstop', 'l_tops_s', 's_below', 'l_below', 'refund_unp
 
 
 class NoHook:
-    """208c's interface, a no-op: `demand(t)` -> (D_t, Delta_t) (revenue already replaced a year, cost of the next planned step); `after(t, residual, S, L, surplus)` -> (planned, extra) cut draws."""
+    """208c's interface, a no-op: `demand(t)` -> (D_t, Delta_t) (revenue already replaced a year, cost of the next planned step); `after(t, residual, S, L, surplus, St, Lt)` -> (planned, extra) cut draws,
+    given the year's targets S* and L* (the fill rule and the pause read them)."""
     def __init__(self, P):
         self.z = np.zeros(P)
 
     def demand(self, t):
         return self.z, self.z
 
-    def after(self, t, residual, S, L, surplus):
+    def after(self, t, residual, S, L, surplus, St, Lt):
         return self.z, self.z
 
 
@@ -120,7 +121,7 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         else:
             pay, rL, unmet = replace(); refill()
         C = Snt + Lt
-        planned, extra = hook.after(t, c, S, L, np.maximum(0.0, S + L + c - C) if cap_on else c)      # 7 is 208c's; the planned draw is cash, then L, recorded apart
+        planned, extra = hook.after(t, c, S, L, np.maximum(0.0, S + L + c - C) if cap_on else c, Snt, Lt)      # 7 is 208c's; the planned draw is cash, then L, recorded apart
         pp = np.minimum(c, planned)
         c, pl = c - pp, np.minimum(L, planned - pp)
         L = L - pl

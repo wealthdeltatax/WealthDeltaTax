@@ -1,0 +1,502 @@
+{
+ "arm": "legacy",
+ "paths": 200,
+ "schedule": {
+  "k_ln": 1.0,
+  "tau_0": 0.04,
+  "tau_m": 0.9,
+  "ratio": 0.5
+ },
+ "waterfall": {
+  "n": 3.0
+ },
+ "p": 0.75,
+ "bases": {
+  "income_tax": 10.6,
+  "nics": 6.53,
+  "vat": 6.22
+ },
+ "results": {
+  "x=10% E1": {
+   "both_fill": {
+    "median": 7.0,
+    "never": 0
+   },
+   "start_year_median": 6.0,
+   "start_never": 0,
+   "T_six_0p5": {
+    "p10_p50_p90": [
+     6.0,
+     7.0,
+     9.0
+    ],
+    "never_share": 0.0
+   },
+   "T_six_1p0_never_share": 0.125,
+   "T_all_1p0_never_share": 0.94,
+   "phi_in_0_1": true,
+   "phi_nondecreasing": true,
+   "pause_paths_share": 1.0,
+   "paused_years_after_start_median": 91.0,
+   "longest_pause_median": 90.0,
+   "first_pause_year_median": 9.0,
+   "political_paths_share": 1.0,
+   "political_years_mean": 79.14,
+   "political_first_year_median": 13.0,
+   "refund_unpaid_paths": 4,
+   "cost_unpaid_paths": 0,
+   "cap_violations": 0,
+   "L_below_share_of_paths_ever": 1.0,
+   "M1d_y10_y50_y100": [
+    12.661883507514151,
+    14.227361033471727,
+    14.243967556696788
+   ],
+   "P3_mean": 860.4119196969045
+  },
+  "x=5% E1": {
+   "both_fill": {
+    "median": 6.0,
+    "never": 0
+   },
+   "start_year_median": 6.0,
+   "start_never": 0,
+   "T_six_0p5": {
+    "p10_p50_p90": [
+     6.0,
+     7.0,
+     9.0
+    ],
+    "never_share": 0.0
+   },
+   "T_six_1p0_never_share": 0.115,
+   "T_all_1p0_never_share": 0.925,
+   "phi_in_0_1": true,
+   "phi_nondecreasing": true,
+   "pause_paths_share": 1.0,
+   "paused_years_after_start_median": 91.0,
+   "longest_pause_median": 90.0,
+   "first_pause_year_median": 9.0,
+   "political_paths_share": 1.0,
+   "political_years_mean": 79.885,
+   "political_first_year_median": 13.0,
+   "refund_unpaid_paths": 4,
+   "cost_unpaid_paths": 0,
+   "cap_violations": 0,
+   "L_below_share_of_paths_ever": 1.0,
+   "M1d_y10_y50_y100": [
+    13.159087695246459,
+    14.434466185102309,
+    14.516119235229596
+   ],
+   "P3_mean": 904.3653329075885
+  },
+  "x=3% E1": {
+   "both_fill": {
+    "median": 6.0,
+    "never": 0
+   },
+   "start_year_median": 6.0,
+   "start_never": 0,
+   "T_six_0p5": {
+    "p10_p50_p90": [
+     6.0,
+     7.0,
+     9.0
+    ],
+    "never_share": 0.0
+   },
+   "T_six_1p0_never_share": 0.11,
+   "T_all_1p0_never_share": 0.92,
+   "phi_in_0_1": true,
+   "phi_nondecreasing": true,
+   "pause_paths_share": 1.0,
+   "paused_years_after_start_median": 91.0,
+   "longest_pause_median": 90.0,
+   "first_pause_year_median": 9.0,
+   "political_paths_share": 1.0,
+   "political_years_mean": 79.815,
+   "political_first_year_median": 13.0,
+   "refund_unpaid_paths": 4,
+   "cost_unpaid_paths": 0,
+   "cap_violations": 0,
+   "L_below_share_of_paths_ever": 1.0,
+   "M1d_y10_y50_y100": [
+    13.352279078995217,
+    15.108239379275673,
+    15.13326345422907
+   ],
+   "P3_mean": 912.7173256982746
+  },
+  "x=2% E1": {
+   "both_fill": {
+    "median": 6.0,
+    "never": 0
+   },
+   "start_year_median": 6.0,
+   "start_never": 0,
+   "T_six_0p5": {
+    "p10_p50_p90": [
+     6.0,
+     7.0,
+     9.0
+    ],
+    "never_share": 0.0
+   },
+   "T_six_1p0_never_share": 0.11,
+   "T_all_1p0_never_share": 0.93,
+   "phi_in_0_1": true,
+   "phi_nondecreasing": true,
+   "pause_paths_share": 1.0,
+   "paused_years_after_start_median": 91.0,
+   "longest_pause_median": 90.0,
+   "first_pause_year_median": 9.0,
+   "political_paths_share": 1.0,
+   "political_years_mean": 80.015,
+   "political_first_year_median": 13.0,
+   "refund_unpaid_paths": 4,
+   "cost_unpaid_paths": 0,
+   "cap_violations": 0,
+   "L_below_share_of_paths_ever": 1.0,
+   "M1d_y10_y50_y100": [
+    13.507296079751047,
+    15.13326345422907,
+    15.357551184587734
+   ],
+   "P3_mean": 919.2237002398656
+  },
+  "x=1% E1": {
+   "both_fill": {
+    "median": 6.0,
+    "never": 0
+   },
+   "start_year_median": 6.0,
+   "start_never": 0,
+   "T_six_0p5": {
+    "p10_p50_p90": [
+     6.0,
+     7.0,
+     9.0
+    ],
+    "never_share": 0.0
+   },
+   "T_six_1p0_never_share": 0.11,
+   "T_all_1p0_never_share": 0.925,
+   "phi_in_0_1": true,
+   "phi_nondecreasing": true,
+   "pause_paths_share": 1.0,
+   "paused_years_after_start_median": 91.0,
+   "longest_pause_median": 90.0,
+   "first_pause_year_median": 9.0,
+   "political_paths_share": 1.0,
+   "political_years_mean": 79.975,
+   "political_first_year_median": 13.0,
+   "refund_unpaid_paths": 4,
+   "cost_unpaid_paths": 0,
+   "cap_violations": 0,
+   "L_below_share_of_paths_ever": 1.0,
+   "M1d_y10_y50_y100": [
+    13.576182835767579,
+    15.108239379275698,
+    15.291353925053217
+   ],
+   "P3_mean": 926.7064943443431
+  },
+  "x=10% E0": {
+   "both_fill": {
+    "median": 7.0,
+    "never": 0
+   },
+   "start_year_median": 6.0,
+   "start_never": 0,
+   "T_six_0p5": {
+    "p10_p50_p90": [
+     10.0,
+     10.0,
+     12.0
+    ],
+    "never_share": 0.0
+   },
+   "T_six_1p0_never_share": 0.14,
+   "T_all_1p0_never_share": 0.835,
+   "phi_in_0_1": true,
+   "phi_nondecreasing": true,
+   "pause_paths_share": 0.99,
+   "paused_years_after_start_median": 81.0,
+   "longest_pause_median": 80.0,
+   "first_pause_year_median": 19.0,
+   "political_paths_share": 0.99,
+   "political_years_mean": 70.335,
+   "political_first_year_median": 24.0,
+   "refund_unpaid_paths": 1,
+   "cost_unpaid_paths": 0,
+   "cap_violations": 0,
+   "L_below_share_of_paths_ever": 1.0,
+   "M1d_y10_y50_y100": [
+    4.055,
+    15.114999999999998,
+    15.114999999999998
+   ],
+   "P3_mean": 849.4120924683931
+  },
+  "x=5% E0": {
+   "both_fill": {
+    "median": 6.0,
+    "never": 0
+   },
+   "start_year_median": 6.0,
+   "start_never": 0,
+   "T_six_0p5": {
+    "p10_p50_p90": [
+     15.0,
+     15.0,
+     17.0
+    ],
+    "never_share": 0.0
+   },
+   "T_six_1p0_never_share": 0.14,
+   "T_all_1p0_never_share": 0.73,
+   "phi_in_0_1": true,
+   "phi_nondecreasing": true,
+   "pause_paths_share": 0.95,
+   "paused_years_after_start_median": 66.0,
+   "longest_pause_median": 65.5,
+   "first_pause_year_median": 35.0,
+   "political_paths_share": 0.95,
+   "political_years_mean": 55.49,
+   "political_first_year_median": 38.5,
+   "refund_unpaid_paths": 2,
+   "cost_unpaid_paths": 0,
+   "cap_violations": 0,
+   "L_below_share_of_paths_ever": 1.0,
+   "M1d_y10_y50_y100": [
+    2.0275,
+    18.6175,
+    18.6175
+   ],
+   "P3_mean": 739.0707056816649
+  },
+  "x=3% E0": {
+   "both_fill": {
+    "median": 6.0,
+    "never": 0
+   },
+   "start_year_median": 6.0,
+   "start_never": 0,
+   "T_six_0p5": {
+    "p10_p50_p90": [
+     22.0,
+     22.0,
+     23.099999999999994
+    ],
+    "never_share": 0.0
+   },
+   "T_six_1p0_never_share": 0.11,
+   "T_all_1p0_never_share": 0.655,
+   "phi_in_0_1": true,
+   "phi_nondecreasing": true,
+   "pause_paths_share": 0.775,
+   "paused_years_after_start_median": 40.0,
+   "longest_pause_median": 40.0,
+   "first_pause_year_median": 54.0,
+   "political_paths_share": 0.77,
+   "political_years_mean": 31.805,
+   "political_first_year_median": 58.0,
+   "refund_unpaid_paths": 0,
+   "cost_unpaid_paths": 0,
+   "cap_violations": 0,
+   "L_below_share_of_paths_ever": 1.0,
+   "M1d_y10_y50_y100": [
+    1.2165,
+    15.114999999999998,
+    22.470250000000007
+   ],
+   "P3_mean": 368.82019008088594
+  },
+  "x=2% E0": {
+   "both_fill": {
+    "median": 6.0,
+    "never": 0
+   },
+   "start_year_median": 6.0,
+   "start_never": 0,
+   "T_six_0p5": {
+    "p10_p50_p90": [
+     30.0,
+     30.0,
+     31.099999999999994
+    ],
+    "never_share": 0.0
+   },
+   "T_six_1p0_never_share": 0.1,
+   "T_all_1p0_never_share": 1.0,
+   "phi_in_0_1": true,
+   "phi_nondecreasing": true,
+   "pause_paths_share": 0.515,
+   "paused_years_after_start_median": 2.5,
+   "longest_pause_median": 2.5,
+   "first_pause_year_median": 71.0,
+   "political_paths_share": 0.495,
+   "political_years_mean": 13.795,
+   "political_first_year_median": 74.0,
+   "refund_unpaid_paths": 0,
+   "cost_unpaid_paths": 0,
+   "cap_violations": 0,
+   "L_below_share_of_paths_ever": 1.0,
+   "M1d_y10_y50_y100": [
+    0.8110000000000002,
+    7.299000000000005,
+    27.724000000000007
+   ],
+   "P3_mean": 113.46014956316976
+  },
+  "x=1% E0": {
+   "both_fill": {
+    "median": 6.0,
+    "never": 0
+   },
+   "start_year_median": 6.0,
+   "start_never": 0,
+   "T_six_0p5": {
+    "p10_p50_p90": [
+     55.0,
+     55.0,
+     56.099999999999994
+    ],
+    "never_share": 0.0
+   },
+   "T_six_1p0_never_share": 1.0,
+   "T_all_1p0_never_share": 1.0,
+   "phi_in_0_1": true,
+   "phi_nondecreasing": true,
+   "pause_paths_share": 0.055,
+   "paused_years_after_start_median": 0.0,
+   "longest_pause_median": 0.0,
+   "first_pause_year_median": 76.0,
+   "political_paths_share": 0.03,
+   "political_years_mean": 0.33,
+   "political_first_year_median": 93.5,
+   "refund_unpaid_paths": 0,
+   "cost_unpaid_paths": 0,
+   "cap_violations": 0,
+   "L_below_share_of_paths_ever": 1.0,
+   "M1d_y10_y50_y100": [
+    0.4055000000000001,
+    3.6495000000000024,
+    7.704500000000006
+   ],
+   "P3_mean": 0.9370399264045335
+  },
+  "x=5% E2": {
+   "both_fill": {
+    "median": 6.0,
+    "never": 0
+   },
+   "start_year_median": 6.0,
+   "start_never": 0,
+   "T_six_0p5": {
+    "p10_p50_p90": [
+     7.0,
+     9.0,
+     10.0
+    ],
+    "never_share": 0.0
+   },
+   "T_six_1p0_never_share": 0.18,
+   "T_all_1p0_never_share": 0.935,
+   "phi_in_0_1": true,
+   "phi_nondecreasing": true,
+   "pause_paths_share": 1.0,
+   "paused_years_after_start_median": 89.0,
+   "longest_pause_median": 88.0,
+   "first_pause_year_median": 12.0,
+   "political_paths_share": 1.0,
+   "political_years_mean": 76.17,
+   "political_first_year_median": 17.0,
+   "refund_unpaid_paths": 2,
+   "cost_unpaid_paths": 0,
+   "cap_violations": 0,
+   "L_below_share_of_paths_ever": 1.0,
+   "M1d_y10_y50_y100": [
+    10.535073534794082,
+    13.875600132680976,
+    13.924581400394825
+   ],
+   "P3_mean": 791.456863263336
+  },
+  "x=5% E3": {
+   "both_fill": {
+    "median": 6.0,
+    "never": 0
+   },
+   "start_year_median": 6.0,
+   "start_never": 0,
+   "T_six_0p5": {
+    "p10_p50_p90": [
+     6.0,
+     7.0,
+     10.0
+    ],
+    "never_share": 0.0
+   },
+   "T_six_1p0_never_share": 0.13,
+   "T_all_1p0_never_share": 0.925,
+   "phi_in_0_1": true,
+   "phi_nondecreasing": true,
+   "pause_paths_share": 1.0,
+   "paused_years_after_start_median": 90.0,
+   "longest_pause_median": 90.0,
+   "first_pause_year_median": 9.0,
+   "political_paths_share": 1.0,
+   "political_years_mean": 79.45,
+   "political_first_year_median": 13.0,
+   "refund_unpaid_paths": 4,
+   "cost_unpaid_paths": 0,
+   "cap_violations": 0,
+   "L_below_share_of_paths_ever": 1.0,
+   "M1d_y10_y50_y100": [
+    12.782831749289358,
+    14.057342102777802,
+    14.210064783010946
+   ],
+   "P3_mean": 898.9348254909637
+  },
+  "x=5% E1, income tax m=0.1, NI and VAT m=0.1 (author example, guesses)": {
+   "both_fill": {
+    "median": 6.0,
+    "never": 0
+   },
+   "start_year_median": 6.0,
+   "start_never": 0,
+   "T_six_0p5": {
+    "p10_p50_p90": [
+     6.0,
+     7.0,
+     9.0
+    ],
+    "never_share": 0.0
+   },
+   "T_six_1p0_never_share": 0.115,
+   "T_all_1p0_never_share": 0.92,
+   "phi_in_0_1": true,
+   "phi_nondecreasing": true,
+   "pause_paths_share": 1.0,
+   "paused_years_after_start_median": 91.0,
+   "longest_pause_median": 90.0,
+   "first_pause_year_median": 9.0,
+   "political_paths_share": 1.0,
+   "political_years_mean": 80.24,
+   "political_first_year_median": 13.0,
+   "refund_unpaid_paths": 4,
+   "cost_unpaid_paths": 0,
+   "cap_violations": 0,
+   "L_below_share_of_paths_ever": 1.0,
+   "M1d_y10_y50_y100": [
+    13.527721642767224,
+    15.161773233650694,
+    15.207989060519171
+   ],
+   "P3_mean": 935.0518570392551
+  }
+ }
+}

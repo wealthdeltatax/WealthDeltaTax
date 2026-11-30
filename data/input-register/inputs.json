@@ -1,5 +1,5 @@
 {
- "count": 313,
+ "count": 319,
  "inputs": [
   {
    "central": 5.94,
@@ -1703,6 +1703,78 @@
    "nulls": {},
    "sources": [],
    "unit": "switch (0, 1)"
+  },
+  {
+   "central": 0.05,
+   "coverage": "Not a UK measurement: a design setting of the replacement rule, kept so the model reads it from the register. No UK data fix it.",
+   "high": 0.1,
+   "id": "I-D8o",
+   "input": "Replacement step `x`: share of the original receipts of each eligible tax cut a year (D8; replacement rule 208c)",
+   "judgement": true,
+   "low": 0.01,
+   "nulls": {},
+   "sources": [],
+   "unit": "share a year"
+  },
+  {
+   "central": 0.1,
+   "coverage": "Not a UK measurement: a design setting of the replacement rule, kept so the model reads it from the register. No UK data fix it.",
+   "high": 1,
+   "id": "I-D8p",
+   "input": "Council multiplier `m` of the phase-two taxes (income tax, NI, VAT): the step is `m x` (D8; replacement rule 208c)",
+   "judgement": true,
+   "low": 0,
+   "nulls": {},
+   "sources": [],
+   "unit": "multiple"
+  },
+  {
+   "central": 0.75,
+   "coverage": "Not a UK measurement: a design setting of the replacement rule, kept so the model reads it from the register. No UK data fix it.",
+   "high": 1,
+   "id": "I-D8q",
+   "input": "Pause level `p`: the cut is paused in a year when L at year end is below `p L*` (D8; replacement rule 208c)",
+   "judgement": true,
+   "low": 0.5,
+   "nulls": {},
+   "sources": [],
+   "unit": "share of L*"
+  },
+  {
+   "central": 1,
+   "coverage": "Not a UK measurement: a design setting of the replacement rule, kept so the model reads it from the register. No UK data fix it.",
+   "high": 1,
+   "id": "I-D8r",
+   "input": "Phase threshold `theta`: phase two (income tax, NI, VAT) opens when the share of the six replaced reaches `theta` (D8; replacement rule 208c)",
+   "judgement": true,
+   "low": 0.9,
+   "nulls": {},
+   "sources": [],
+   "unit": "share"
+  },
+  {
+   "central": 1,
+   "coverage": "Not a UK measurement: a design setting of the replacement rule, kept so the model reads it from the register. No UK data fix it.",
+   "high": 3,
+   "id": "I-D8s",
+   "input": "Extra-cut case: 0 = E0 none, 1 = E1 all surplus, 2 = E2 five-year mean surplus, 3 = E3 only if L meets its new target (D8; replacement rule 208c)",
+   "judgement": true,
+   "low": 0,
+   "nulls": {},
+   "sources": [],
+   "unit": "option (0 to 3)"
+  },
+  {
+   "central": 1,
+   "coverage": "Not a UK measurement: a design setting of the replacement rule, kept so the model reads it from the register. No UK data fix it.",
+   "high": 2,
+   "id": "I-D8t",
+   "input": "Phase rule: 1 = sequential (the six, then phase two), 2 = simultaneous (all nine from the start) (D8; replacement rule 208c)",
+   "judgement": true,
+   "low": 1,
+   "nulls": {},
+   "sources": [],
+   "unit": "option (1, 2)"
   },
   {
    "central": 3.0,

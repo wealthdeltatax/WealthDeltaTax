@@ -1,6 +1,6 @@
 # Judgement-row decisions (gate check G3)
 
-Status: **all pending.** One line per register row flagged `(J)` in `model-specs/inputs.md` (108 today, 115 with the seven fund-design rows of brief 207c, 119 with the four waterfall rows of brief 213c; the guru reconciled the register's prose count of 84 with the 70 flags on 2026-11-17: 17 rows listed in the prose were not flagged and are now flagged, and the three bracketed rows I-H2a8 to I-H2a10 of brief 028r were added; I-D1a, I-D1b and I-D1b2 were added with the level 2 return bands of 036r on 2026-11-18; I-D13a to I-D13e were added with the route mix of 068g on 2026-11-19; I-D4h was added with 069r on 2026-11-19). The gate (`order.md` section 4.1, G3) is true when the set of ids below equals the set of `(J)` rows and every decision cell reads `accepted`, `fixed at <value>` or `replaced by <row id>` with a date. The author decides; the guru records.
+Status: **all pending.** One line per register row flagged `(J)` in `model-specs/inputs.md` (108 today, 115 with the seven fund-design rows of brief 207c, 119 with the four waterfall rows of brief 213c, 125 with the six replacement-rule rows of brief 208c; the guru reconciled the register's prose count of 84 with the 70 flags on 2026-11-17: 17 rows listed in the prose were not flagged and are now flagged, and the three bracketed rows I-H2a8 to I-H2a10 of brief 028r were added; I-D1a, I-D1b and I-D1b2 were added with the level 2 return bands of 036r on 2026-11-18; I-D13a to I-D13e were added with the route mix of 068g on 2026-11-19; I-D4h was added with 069r on 2026-11-19). The gate (`order.md` section 4.1, G3) is true when the set of ids below equals the set of `(J)` rows and every decision cell reads `accepted`, `fixed at <value>` or `replaced by <row id>` with a date. The author decides; the guru records.
 
 | ID | Input | Low | Central | High | Decision | Date |
 |---|---|---|---|---|---|---|
@@ -62,6 +62,12 @@ Status: **all pending.** One line per register row flagged `(J)` in `model-specs
 | I-D8l | L multiple `n` of the revenue already replaced in the long-reserve target L* = max(l A, n (D + Delta)) (D8; 213c) | 0 | 0 | 5 | pending |  |
 | I-D8m | Fund operating cost `o`, % of GDP a year (D8; 213c) | 0 | 0 | 0 | pending |  |
 | I-D8n | Cap flag: the cap S* + L* binds and the surplus is released (D8; 213c) | 0 | 1 | 1 | pending |  |
+| I-D8o | Replacement step `x`, share of the original a year (D8; 208c) | 0.01 | 0.05 | 0.1 | pending |  |
+| I-D8p | Council multiplier `m` of the phase-two taxes (D8; 208c) | 0 | 0.1 | 1 | pending |  |
+| I-D8q | Pause level `p`: cut paused when L at year end is below `p L*` (D8; 208c) | 0.5 | 0.75 | 1 | pending |  |
+| I-D8r | Phase threshold `theta` (D8; 208c) | 0.9 | 1 | 1 | pending |  |
+| I-D8s | Extra-cut case, 0 E0, 1 E1, 2 E2, 3 E3 (D8; 208c) | 0 | 1 | 3 | pending |  |
+| I-D8t | Phase rule, 1 sequential, 2 simultaneous (D8; 208c) | 1 | 1 | 2 | pending |  |
 | I-H2a10 | Share of households in income decile 10 (highest) with total wealth below W_min = £150,000 | 0.0 | 11.7 | 25.0 | pending |  |
 | I-H2a8 | Share of households in income decile 8 with total wealth below W_min = £150,000, the non-p | 0.0 | 29.8 | 32.8 | pending |  |
 | I-H2a9 | Share of households in income decile 9 with total wealth below W_min = £150,000, the non-p | 0.0 | 22.6 | 25.7 | pending |  |

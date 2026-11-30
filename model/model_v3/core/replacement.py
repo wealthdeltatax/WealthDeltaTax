@@ -1,0 +1,152 @@
+"""
+replacement.py -- the replacement rule of the cut taxes (model v3, brief 208c, `model-specs/swf-redesign.md` sections 4, 6 steps 5 to 7, 7 and 9)
+================================================================================================================================================
+Layer L1 (numpy only, no project import). `revenue.revenue(waterfall=..., repl=...)` builds a `Replacement` and gives it to `waterfall.waterfall_fund` as its hook:
+`demand(t)` -> (D_t, Delta_t) and `after(t, residual, S, L, surplus, St, Lt)` -> (planned, extra), the cut draws of 213c's step 7. Off by default: without `repl` the M1e trigger stays.
+
+THE RULE (author, 2026-11-30). Each eligible tax k carries phi_k in [0, 1], the share of its original receipts already replaced; D_t = sum_k phi_k b_k(t) is the revenue of taxes already cut,
+b_k(t) = b_k(0) GDP_t / GDP_0 (a fixed share of GDP; 209c adds the wealth-following switch). Taxes are cut in steps of a fixed share of the original, x a year, scaled by the council vector m_k.
+- FILL: no cut is made until S and L are both at 100% of their targets, once (`started`); a later fall does not restart the fill.
+- PAUSE: a year in which L, as passed (after 213c's step 6, before the planned draw), is below p L* is a paused year: no planned and no extra cut. The state is that year's test, not remembered.
+- PLANNED CUT: phi_k += min(1 - phi_k, m_k x) for each eligible tax; its first-year cost is drawn from the cash, then L (213c's record `dL_plan`), not bounded by the year's cash; the revenue of the cut tax is
+  replaced from the next year (D_t), and what L cannot meet there is a political failure, not fund debt.
+- EXTRA CUT from surplus, pro rata: Delta_phi = X / sum_k b_k(t) over the eligible taxes, a tax at 1 dropping out (water-filling). E0 none (`cap` false), E1 all surplus after the planned draw (`cap` true), E2 the
+  mean of the last five years' surplus (`cap` false), E3 all of it only if L is at its target after the planned draw (`cap` false); unspent surplus stays in L. The extra cut needs the fill and no pause too.
+COUNCIL. m_k (default 1) and the phase rule: 'sequential' (the six first; phase two opens when Phi_six >= theta, tested again inside the extra cut) or 'simultaneous' (all nine).
+The smallest-first order is the existing M1e trigger, the comparator, not built here. Years are 1-based as elsewhere, 0 means never. Flows are billions of pounds, real, arrays (T, P).
+"""
+
+from __future__ import annotations
+
+import numpy as np
+
+DEFAULT = dict(m=None, x=0.05, p=0.75, theta=1.0, extra='E1', phase='sequential', n_one=6)
+CASES = ('E0', 'E1', 'E2', 'E3')
+TOL = 1e-9
+
+
+def check(spec, names):
+    """The spec with the defaults filled in; ValueError on a value outside the specification's options. `m` becomes a vector over `names`."""
+    s = {**DEFAULT, **{k: v for k, v in (spec or {}).items() if k in DEFAULT}}
+    if not 0.0 < s['x'] <= 1.0 or not 0.0 < s['p'] <= 1.0 or not 0.0 < s['theta'] <= 1.0:
+        raise ValueError(f'replacement spec out of range: x {s["x"]}, p {s["p"]}, theta {s["theta"]} (each in (0, 1])')
+    if s['phase'] not in ('sequential', 'simultaneous') or s['extra'] not in CASES:
+        raise ValueError(f"phase rule {s['phase']!r} (sequential or simultaneous), extra-cut case {s['extra']!r} (one of {CASES})")
+    m = s['m'] or {}
+    if set(m) - set(names):
+        raise ValueError(f'council vector names a tax not in the base: {sorted(set(m) - set(names))}')
+    s['m'] = np.array([float(m.get(k, 1.0)) for k in names])
+    if (s['m'] < 0).any():
+        raise ValueError('council multipliers are not negative')
+    s['n_one'] = int(s['n_one'])
+    return s
+
+
+class Replacement:
+    """The rule as a waterfall hook. `b`: {tax: base receipts, percent of GDP}, the phase-one taxes first (`n_one` of them); `gdp`: (T, P) billions."""
+
+    def __init__(self, b, gdp, spec=None):
+        self.names = list(b)
+        self.spec = check(spec, self.names)
+        self.pct = np.array([float(v) for v in b.values()])
+        self.gdp = np.asarray(gdp, float)
+        T, P = self.gdp.shape
+        K = len(self.names)
+        self.phi, self.started, self.start_year = np.zeros((K, P)), np.zeros(P, bool), np.zeros(P, int)
+        self.PHI, self.PAUSED, self.STARTED = np.zeros((T, K, P)), np.zeros((T, P), bool), np.zeros((T, P), bool)
+        self.PLANNED, self.EXTRA, self.SURPLUS = np.zeros((T, P)), np.zeros((T, P)), np.zeros((T, P))
+        self.seen = None
+
+    @property
+    def cap(self):
+        """The `cap` flag the case needs in the waterfall settings (213c): true for E1, false for E0, E2, E3."""
+        return self.spec['extra'] == 'E1'
+
+    def _open(self, phi):
+        """(K, P): the taxes a cut may reach now: below 1, and phase two only once Phi_six has reached theta (always under 'simultaneous')."""
+        n1, P = self.spec['n_one'], phi.shape[1]
+        phi6 = (phi[:n1] * self.pct[:n1, None]).sum(axis=0) / self.pct[:n1].sum()
+        op = np.ones(P, bool) if self.spec['phase'] == 'simultaneous' else phi6 >= self.spec['theta'] - TOL
+        return (phi < 1.0 - TOL) & np.vstack([np.ones((n1, P), bool), np.tile(op, (len(self.names) - n1, 1))])
+
+    def _base(self, t):
+        return self.pct[:, None] / 100.0 * self.gdp[t][None, :]
+
+    def demand(self, t):
+        """(D_t, Delta_t): the revenue already replaced, and the cost of the next planned step if it were made (213c's L* target reads it)."""
+        base = self._base(t)
+        step = np.minimum(1.0 - self.phi, self.spec['m'][:, None] * self.spec['x']) * self._open(self.phi)
+        self.seen = (base, step)
+        return (self.phi * base).sum(axis=0), (step * base).sum(axis=0)
+
+    def after(self, t, residual, S, L, surplus, St, Lt):
+        """Step 7 of the year: the planned and the extra cut draws (P,), pounds. `residual` cash after step 6, `S` and `L` after step 6 and before the planned draw, `surplus` what 213c
+        would release (cap) or hold (no cap), `St` and `Lt` the year's targets."""
+        s, base, step = self.spec, *self.seen
+        live = (St > 0) & (Lt > 0)
+        new = ~self.started & live & (S >= St - TOL) & (L >= Lt - TOL)
+        self.started, self.start_year = self.started | new, np.where(new, t + 1, self.start_year)
+        paused = L < s['p'] * Lt - TOL
+        go = self.started & ~paused
+        self.phi = np.minimum(self.phi + step * go[None, :], 1.0)
+        planned = (step * base).sum(axis=0) * go
+        L_after = L - np.maximum(planned - residual, 0.0)
+        room = np.maximum(surplus - planned, 0.0)
+        extra = {'E0': np.zeros_like(room), 'E1': room, 'E3': np.where(L_after >= Lt - TOL, room, 0.0)}.get(s['extra'])
+        self.SURPLUS[t] = surplus
+        if extra is None:                                                                     # E2: the five-year mean of the surplus, never more than there is
+            extra = np.minimum(self.SURPLUS[max(0, t - 4):t + 1].mean(axis=0), room)
+        rem, spent = extra * go, np.zeros_like(extra)
+        for _ in range(len(self.names)):                                                      # water-filling: the same share of the original to every eligible tax, a tax at 1 drops out
+            el = self._open(self.phi)
+            w = (base * el).sum(axis=0)
+            dphi = np.where(w > TOL, rem / np.where(w > TOL, w, 1.0), 0.0)
+            inc = np.minimum(1.0 - self.phi, dphi[None, :]) * el
+            used = (inc * base).sum(axis=0)
+            self.phi, rem, spent = self.phi + inc, rem - used, spent + used
+        self.PHI[t], self.PAUSED[t], self.STARTED[t], self.PLANNED[t], self.EXTRA[t] = self.phi, paused, self.started, planned, spent
+        return planned, spent
+
+    def m1d(self):
+        """The forgone receipts D_t / GDP_t (T, P), percent of GDP."""
+        return (self.PHI * self.pct[None, :, None]).sum(axis=1)
+
+    def m1e(self):
+        """{tax: phi_k b_k(t) as percent of GDP (T, P)} for every tax of the base."""
+        return {k: self.PHI[:, i, :] * self.pct[i] for i, k in enumerate(self.names)}
+
+    def years(self):
+        """(P, K): first year phi_k = 1, 0 never (P5, the retirement year)."""
+        full = self.PHI >= 1.0 - TOL
+        return np.where(full.any(axis=0), full.argmax(axis=0) + 1, 0).T
+
+    def phi_group(self, group=None):
+        """Phi_G(t) (T, P): the base-receipts-weighted share replaced; `group` names taxes, None for all."""
+        idx = [i for i, k in enumerate(self.names) if group is None or k in group]
+        w = self.pct[idx]
+        return (self.PHI[:, idx, :] * w[None, :, None]).sum(axis=1) / w.sum()
+
+    def time(self, q, group=None):
+        """T_G(q) (P,): first year Phi_G >= q, 0 never within the horizon (the stated marker)."""
+        hit = self.phi_group(group) >= q - TOL
+        return np.where(hit.any(axis=0), hit.argmax(axis=0) + 1, 0)
+
+    def pauses(self):
+        """(paused years (P,), longest pause (P,), paused years after the fill (P,)): the horizon's pause counts."""
+        run, longest = np.zeros(self.PAUSED.shape[1], int), np.zeros(self.PAUSED.shape[1], int)
+        for t in range(self.PAUSED.shape[0]):
+            run = np.where(self.PAUSED[t] & self.STARTED[t], run + 1, 0)
+            longest = np.maximum(longest, run)
+        return (self.PAUSED & self.STARTED).sum(axis=0), longest
+
+    def result(self, f=None):
+        """What `revenue()` keeps under r['repl']: the shares, pause state, planned and extra cuts, the headline outcomes of section 9 (T_G(q), the fill year, pauses after the fill, the political
+        failure from the waterfall result `f`: size, years, first year)."""
+        six = self.names[:self.spec['n_one']]
+        paused_years, longest = self.pauses()
+        out = {'names': self.names, 'phi': self.PHI, 'paused': self.PAUSED, 'started': self.STARTED, 'start_year': self.start_year, 'planned': self.PLANNED, 'extra': self.EXTRA,
+               'paused_years': paused_years, 'longest_pause': longest, 'phi_six': self.phi_group(six), 'phi_all': self.phi_group(),
+               'T': {(g, q): self.time(q, grp) for g, grp in (('six', six), ('all', None)) for q in (0.5, 0.9, 1.0)} | {(k, q): self.time(q, [k]) for k in self.names for q in (0.5, 0.9, 1.0)}}
+        if f is not None:
+            out.update(political_size=f['unmet'], political_years=f['political_n'], political_year=f['political_year'], fill_both=f['fill'])
+        return out

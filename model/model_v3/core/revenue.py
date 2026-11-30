@@ -34,6 +34,7 @@ import numpy as np
 
 from model_v3.core import fund_design as fd
 from model_v3.core import kernel as K
+from model_v3.core import replacement as rp
 from model_v3.core import waterfall as wf
 from model_v3.core import pack as pk
 
@@ -405,9 +406,9 @@ def window_mean(x, gdp, lo, hi):
     return np.where(den > 0, (x * gdp * m).sum(axis=0) / np.where(den > 0, den, 1.0), np.nan)
 
 
-def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horizon=10, safe=None, safe_share=0.0, unfilled_after=90, design=None, waterfall=None):
+def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horizon=10, safe=None, safe_share=0.0, unfilled_after=90, design=None, waterfall=None, repl=None):
     """All the lines of one run. `run` is run_lines' result, gdp0 the base-year GDP (billions), levy the corporate levy (percent of GDP, constant),
-    rec the retired taxes' receipts (taxes()), g the (T, P) real returns, `design` the capped fund of fund_design.py (207c; None, the default, keeps `fund()`), `waterfall` the 213c waterfall fund (None keeps the above; a dict of settings, key `hook` 208c's interface), E_pct reference expenditure over GDP (percent), c consumption. Percent of GDP unless
+    rec the retired taxes' receipts (taxes()), g the (T, P) real returns, `design` the capped fund of fund_design.py (207c; None, the default, keeps `fund()`), `waterfall` the 213c waterfall fund (None keeps the above; a dict of settings, key `hook` 208c's interface), `repl` the replacement rule of replacement.py (208c; None keeps the M1e trigger; it needs `waterfall`; the keys of `replacement.check` and `bases`, the phase-two taxes' base receipts as {tax: percent of GDP}), E_pct reference expenditure over GDP (percent), c consumption. Percent of GDP unless
     named otherwise: M1a, M1b, M1c, M1d, M1 (= M1a + M1b + M1c - M1d), B1a to B1d, the fund (S, R, fill), P1, P3 to P7b, and the short and long windows."""
     T, P = g.shape
     gdp = run['gdp_index'] * gdp0
@@ -422,14 +423,20 @@ def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horiz
         led = dict(rec=led['rec'], rc={**led['rc'], 'net_financial': led['rc']['net_financial'] + (1.0 - safe_share) * lev, 'safe': safe_share * lev}, rk={**led['rk'], 'safe': np.zeros((T, P)) if safe is None else np.asarray(safe, float)})
     if design is not None and waterfall is not None:
         raise ValueError('design (207c) and waterfall (213c) are two fund switches: set one')
+    if repl is not None and waterfall is None:
+        raise ValueError('the replacement rule needs the waterfall fund (waterfall=...): it is that fund\'s step 7')
+    rpl = None if repl is None else rp.Replacement({**rec, **repl['bases']}, gdp, repl)
     wcfg = dict(waterfall or {})                                                         # 213c: the waterfall fund on gross receipts and gross refunds, off by default; `hook` is 208c's interface
+    if rpl is not None:
+        wcfg['hook'] = rpl
+        wcfg.setdefault('cap', rpl.cap)                                                  # E0, E2, E3 hold the surplus in L: cap false
     f = wf.waterfall_view(wf.waterfall_fund(wdt + lev - run['refund'], -run['refund'], g, gdp, wcfg, wcfg.pop('hook', None), safe, safe_share, unfilled_after, led)) if waterfall is not None else \
         fund(wdt + lev, E_pct / 100.0 * gdp, g, ms, ml, a_window, safe, safe_share, unfilled_after, led) if design is None else \
         fd.fund_view(fd.capped_fund(wdt + lev, g, design, -run['refund'], safe, safe_share, unfilled_after, led))      # 207c: the capped fund, off by default; the household ledger is refused there
     S, Sp = f['S'], np.vstack([np.zeros((1, P)), f['S'][:-1]])
     m1a, m1b, m1c = 100 * wdt / gdp, np.full((T, P), float(levy)), 100 * (Sp * f['rr'] - (S - Sp)) / gdp
     relief = m1a + m1b + m1c
-    m1d, years = retire(relief, f['fill'], rec)
+    m1d, years = retire(relief, f['fill'], rec) if rpl is None else (rpl.m1d(), rpl.years())
     m1 = m1a + m1b + m1c - m1d
     t = np.arange(1, T + 1)[:, None]
     fl, ok = f['fill'], ~f['unfilled']
@@ -450,6 +457,8 @@ def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horiz
            'short': short, 'long': long_, 'long_year_T': m1[-1], 'wdt_short': np.where(ok, window_mean(m1a, gdp, fl + 1, fl + horizon), np.nan),
            'fund': f, 'negative_share': {'short': np.nanmean(K.neg(short)) if np.isfinite(short).any() else np.nan, 'long': float(np.mean(K.neg(long_)))}}
     out['M1e'] = {k: np.where(years[:, i][None, :] > 0, (t >= years[:, i][None, :]) * v, 0.0) for i, (k, v) in enumerate(rec.items())}
+    if rpl is not None:                                                                  # 208c: the shares give M1d and M1e; P3 is the political failure, the revenue of a cut tax L could not replace (percent of GDP, summed over the years)
+        out['M1e'], out['P3'], out['repl'] = rpl.m1e(), (100 * f['unmet'] / gdp).sum(axis=0), rpl.result(f)
     return out
 
 

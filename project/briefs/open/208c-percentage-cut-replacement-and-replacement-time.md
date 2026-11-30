@@ -50,11 +50,27 @@ Values of `m_k` for NI and VAT (the author gave income tax only): keep the 0.1 p
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** (the branch has block 1 under the old cash bound: not reusable as it stands)
-- **Next:** rebase the branch on main; change `after()`; rebuild steps 5 to 7
-- **Decisions:**
-- **Gotchas:**
-- **Resume:** (branch `brief/208-percentage-cut-replacement`; `git fetch origin brief/208-percentage-cut-replacement:refs/remotes/origin/brief/208-percentage-cut-replacement`)
-- **Not run:**
-- **State:** draft
+- **Done:** all of the brief, on the legacy arm: `core/replacement.py` (the hook), `after()` given S* and L* (`waterfall.py`, stub, test), `revenue(repl=)`, rows I-D8o to I-D8t (319 rows, tripwire re-pinned), tests, early check (200 paths), report, ledger row.
+- **Next:** the household arm and its early check when 214c merges; the guru's review.
+- **Decisions:** x has no Proposed value: 1, 2, 3, 5, 10% run; register central 0.05 is a label; `Delta` is read before the fill and pause are known; E3 reads L at this year's target; P3 under `repl` is the political failure; the branch was rebuilt from main (old block 1 tagged locally, not reused except the file names).
+- **Gotchas:** repl spec key `bases` (the phase-two receipts) is not `extra` (the extra-cut case); R11 flags a number followed by `, m` in code.
+- **Resume:** `git fetch origin brief/208-percentage-cut-replacement`; `export NPY_DISABLE_CPU_FEATURES=X86_V4`.
+- **Not run:** household arm (refused until 214c); `quick`-size comparison; the whole `tests/model/model_v3` suite (a 176-test subset passed).
+- **State:** ready for review (legacy arm)
 <!-- progress:end -->
+
+### Change report
+```
+Change report
+- Task: 208c planned-cut replacement rule, extra cuts and replacement time
+- Files changed: model/model_v3/core/replacement.py (new: the hook); core/waterfall.py (after() gets St, Lt; NoHook); core/revenue.py (repl= switch, hook only); tests/model/model_v3/test_replacement.py (new), test_waterfall.py (stub, targets test), conftest.py (layer row); model-specs/architecture.md (rows), inputs.md, judgement-decisions.md, data/input-register/* (rows I-D8o to I-D8t), tests/model/data/test_build_inputs.py (pins), project/restructure/move-tripwire-baseline.json (inputs.json hash), tests/model/data/fixtures and website/notes/pages (generated); results/replacement-time/ (report, early check); results/speedup/ledger.md; project/agents/friction-log.md
+- What is different now: with revenue(waterfall=..., repl=...) the model cuts taxes by a planned step of m_k x of the original a year after both reserves fill, pauses on L, adds an extra cut from surplus (E0 to E3), and reports replacement time T_G(q), pauses and political failure. Off by default.
+- New or changed interfaces: revenue(repl=dict(bases, x, p, theta, extra, phase, m)); hook.after(t, residual, S, L, surplus, St, Lt); six register rows.
+- Acceptance criteria: all met on the legacy arm (report 4); switch-off hash equal to main; household arm and quick size not run.
+- Deviations from the brief: none; readings the brief left open are listed in the report (section 5).
+- Risks / follow-ups: with n = 3, p = 0.75 and E1, pauses start in year 9 and political failure in year 13 in every path; x has no effect under E1; the runner does not pass repl (216c); household early check waits for 214c.
+- Instruction friction: none new this session after the rewrite (the 2026-11-30 entry on the withdrawn cash bound stays).
+- Verification: tests/model/data 118, gate 23 of 24 (the real-repository check runs the whole model_v3 suite, hours: not run), cards 8, project tools 40, model_v3 subset 176 passed; tripwire PASS on a full-history clone; early check 200 paths; switch-off hash.
+- Overview sections likely needing an update: the fund and replacement section once 216c wires it.
+- Commit / branch: brief/208-percentage-cut-replacement
+```

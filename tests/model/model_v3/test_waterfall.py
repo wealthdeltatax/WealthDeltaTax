@@ -26,11 +26,13 @@ def yr(f, key):
 class Hook:
     def __init__(self, D, Delta=0.0, planned=0.0, extra=0.0):
         self.D, self.Delta, self.pl, self.ex = np.array([D]), np.array([Delta]), np.array([planned]), np.array([extra])
+        self.targets = []
 
     def demand(self, t):
         return self.D, self.Delta
 
-    def after(self, t, residual, S, L, surplus):
+    def after(self, t, residual, S, L, surplus, St, Lt):
+        self.targets.append((float(St[0]), float(Lt[0])))
         return self.pl, self.ex
 
 
@@ -86,6 +88,12 @@ def test_case_6_l_draw_for_replacement_is_apart_from_l_draw_for_refunds_and_a_sh
     assert at(g, 'unmet', 0) == 1 and yr(g, 'political') == 1 and yr(g, 'refund_unpaid') == 0 and yr(g, 'cost_unpaid') == 0   # political, not a fund failure
     p = run([0], [0], S0=12.0, L0=12.0, hook=Hook(D=0.0, planned=3.0))
     assert at(p, 'dL_plan', 0) == 3 and at(p, 'dL_repl', 0) == 0                      # the planned draw is its own record (208c fills the hook)
+
+
+def test_the_hook_is_given_the_years_targets_s_star_and_l_star():
+    h = Hook(D=5.0, Delta=2.0)
+    run([4, 4], [0, 0], S0=12.0, L0=12.0, cfg=dict(n=3.0), hook=h)
+    assert h.targets == [(12.0, 21.0), (12.0, 21.0)]                                      # S* = s A = 12, L* = max(l A, n (D + Delta)) = 21
 
 
 def test_l_target_is_the_larger_of_l_a_and_n_times_the_revenue_replaced():
