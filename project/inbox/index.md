@@ -21,3 +21,11 @@ One row per note from the OpenAI agent. Written by the guru. Outcomes: `promoted
 | OA-20261129-08 | discussion | Branch state, 205r | archived | superseded by OA-20261129-10 |
 | OA-20261129-09 | web-research | Wealth stock and receipts, valuation, refunds (205r) | promoted | `research/notes/OA-20261129-09-wealth-receipts-link-revised.md`; sources not spot-checked |
 | OA-20261129-10 | discussion | Final 205r handoff | archived | stays in `project/inbox/from-openai/` (the inbox branch has diverged from main; the guru copies notes, never merges it) |
+| OA-20261130-01 | performance-review | Speed-up data review | recorded | stays in `project/inbox/from-openai/`; its open point (compare run 46291247976) is closed by 212c; the figures were not rechecked |
+| OA-20261130-02 | discussion | Assessment of the SWF design | recorded | stays in `project/inbox/from-openai/`; written before notes 03 and 04, which withdraw its view that L never pays refunds |
+| OA-20261130-03 | discussion | 188g clarifications: reserve hierarchy, sizing, release, A | held for the author | records chat statements the guru did not see; conflicts with spec sections 3 to 5; no change made |
+| OA-20261130-04 | discussion | Reserve waterfall: L backs up refunds | held for the author | conflicts with spec sections 3 and 4 and the 207c ruling 7.1; asked in 208c |
+| OA-20261130-05 | discussion | Cash or fund-unit refunds | archived | superseded by 06 |
+| OA-20261130-06 | discussion | Cash or unit refunds with the reserve rules | held for the author | new design element, in no spec; the two spec quotes checked and correct |
+| OA-20261130-07 | decision-clarification | When the cash or unit split is chosen | held for the author | as 06; pushed to `main` (1349b3a), against `agent-openai.md`; its label "Author ruling" is not a ruling in the decision log |
+| OA-20261130-08 | discussion | Annual assessment and settlement cycle | held for the author | new design element, in no spec |

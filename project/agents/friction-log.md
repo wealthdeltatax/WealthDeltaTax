@@ -56,3 +56,9 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Happened: reading the guide at the skill's path failed; found it through `AGENTS.md` and `project/START_HERE.md`. The session also had no checkout and had to attach and clone the repo first.
 - Cost: a few minutes.
 - Suggest: fix the account copy of the skill (see the 2026-11-29 entry); no repo guide can.
+
+### 2026-11-30 · 212c and 207c · code (entered by the guru; the 212c agent's own entry is on its branch)
+- Instruction: `project/agents/brief-template.md` (run `build_lane_plan.py` after editing a header).
+- Happened: briefs changed their status and merged without the generated lane plan, which is outside a code brief's Touches; the local doc check and project tests passed and only `fast` on `main` failed (runs 46373721306, 46383648278, 46388384287), skipping the steps after it.
+- Cost: `main` red for about 12 hours. Fix: the template now puts the two generated files inside every brief's Touches. A local check for it is still missing (brief-suggestions).
+- Status: fixed (brief-template.md, 2026-11-30)

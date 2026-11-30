@@ -1,6 +1,6 @@
 # 212: Check the full runs against the current baseline
 
-- **Status:** review; done 2026-11-30 (Agent 5), merged by its agent: run 46291247976 reproduces run 2, which stays the baseline; ready for the guru
+- **Status:** done; retired 2026-11-30 (guru review: criteria met)
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 1

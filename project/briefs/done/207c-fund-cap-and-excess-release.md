@@ -1,6 +1,6 @@
 # 207: Fund cap and excess release (switch, default off)
 
-- **Status:** underway; specification ruled 2026-11-30; Agent 3 on `brief/207c-fund-cap`
+- **Status:** done; retired 2026-11-30 (guru review: criteria met as the author ruled them, report section 7; follow-ups in brief-suggestions)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2

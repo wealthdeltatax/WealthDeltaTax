@@ -151,3 +151,17 @@ Entry format, newest at the bottom:
 - Problem: every core run walks 10 phases x 100 years = 1,000 `step_year` calls, serially (about 1.3 ms each, call-bound: 10x the lines costs +16% per step at 2 to 20 paths), 94% of the feasibility map (26 s of the map at quick) and the floor of any small run. Batching the phases (one book of 10 x P x L lines, a death step on one phase's slice at a time; no two phases die in the same year) is estimated at 4 to 5x, with a byte-identity proof of its own (197c section 3, idea e).
 - Suggested lane: c
 - Status: open
+
+### Fund wiring brief, with two defects to fix first
+- Found by: guru review of 207c, 2026-11-30
+- Where: `core/fund_design.py` `capped_fund`, `tests/model/model_v3/test_fund_design.py`, the runner
+- Problem: (1) with `s_b` set and no refund series (None, or all zero as on the household arm) the short target is silently 0 and the cap is `l A` (A = 2: S target 0, cap 6); refuse it as A3 is refused. The committed household `A2 s_b=1.5` row (cap 20.3 against 40.6% of GDP at year 10, 0 breaches) is that case and says nothing about `s_b`. (2) `test_short_reserve_is_refilled_before_the_long_reserve` has an `or` that lets a wrong order pass in year 4. Then the wiring itself (207c report 7.3, 208c report 6.4): runner, household ledger, refund series. Wait for the reserve rulings (208c Asks).
+- Suggested lane: c
+- Status: open
+
+### Full-run guards left by 212c
+- Found by: 212c, 2026-11-30 (filed by the guru)
+- Where: `.github/workflows/model-checks.yml`, `results/final-run/`, `project/tools/check_agent_docs.py`
+- Problem: `run_accept` defaults to true (about 5 h on any dispatch that omits it); the merged file carries no run id or SHA; `2026-11-29-run2/validation.md` is committed empty (0 bytes); no local check runs `build_lane_plan.py --check`.
+- Suggested lane: c
+- Status: open

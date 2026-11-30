@@ -13,7 +13,7 @@
 ## Latest comparison (212c, 2026-11-30)
 Run 46291247976 reproduces run 46250340949: the merged files are byte for byte the same (sha256 `3ccd3955303d83210f7cc83c5f3858810e127a27a1e6c040cc79cce8c411e7c5`, 377,676 bytes). No leaf differs in `outputs` (12,640), `run` (56) or `schema`; `inputs_sha256`, `levers_sha256` and `pack_sha256` are equal; no `run` key differs. Details, and what the comparison covers: `2026-11-29-run3/run-record.md`.
 
-Checked against `main` at `99af4e39`. For a later `main`, first run
+Checked against `main` at `99af4e39`. 207c (merged later) added seven register rows, so `inputs_sha256` on `main` now differs from the baseline's. A `rough` household run at `median_mid` before and after the merge differs in that hash only (9,304 leaves; guru, 2026-11-30); this was not tested at final size. For a later `main`, first run
 
     git diff --stat 7338ea5e HEAD -- model data model-specs/outputs.yml .github results/cell-baseline/inputs_used.json
 

@@ -1,8 +1,9 @@
 # 208: Percentage-cut replacement rule and replacement time as the headline outcome
 
-- **Status:** hold; specification ruled 2026-11-30; waits for 207c
+- **Status:** author; 2026-11-30: rule built on `brief/208-percentage-cut-replacement`, not merged; waits for your answers and the guru amendment text for the new output ids
 - **Agent:** 2
-- **Needs:** 207c
+- **Needs:** none
+- **Asks:** When the short reserve S is empty may the long reserve L pay refunds (the OpenAI notes say you said yes. The specification and your 207c ruling say no)?; Is all of the excess above the cap released or a fixed percentage of it (OpenAI note 03 says a percentage)?; What is the central cut a year x (208c report 6.3: the grid is 1 2 5 10 per cent)?
 - **Length:** 2
 - **Author/date:** K. Ogata with the guru, 2026-11-30
 - **Depends on:** 207c, 204r (precedents), 206r (bands)

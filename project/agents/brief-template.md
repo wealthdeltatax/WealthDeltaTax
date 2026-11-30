@@ -12,7 +12,7 @@ Save to `project/briefs/open/NNNx-short-slug.md`. Keep a brief as short as the c
 | `r` | research (`wdt-research`): references, literature |
 | `s` | site (`wdt-web`): Quarto site, build, deploy |
 
-The four lines above are read by `project/tools/build_lane_plan.py`, which generates the lane plan and the agent table in `project/STATUS.md`; `check_agent_docs.py` fails on a bad one. A brief whose stages run apart may add `- **Row:** 183a | agent 4 | ready | needs none | length 1 | text` lines (one extra plan row each). After editing a header run `python -I project/tools/build_lane_plan.py`.
+The four lines above are read by `project/tools/build_lane_plan.py`, which generates the lane plan and the agent table in `project/STATUS.md`; `check_agent_docs.py` fails on a bad one. A brief whose stages run apart may add `- **Row:** 183a | agent 4 | ready | needs none | length 1 | text` lines (one extra plan row each). After editing a header run `python -I project/tools/build_lane_plan.py` and commit what it rewrites (`project/lane-plan.html`, the agent table in `project/STATUS.md`) with the header, also on merge: both files are within every brief's Touches, and the `fast` check fails when they are stale.
 
 Example: `001c-model-audit.md`. The heading inside the file stays `# 001: Title` (no letter).
 

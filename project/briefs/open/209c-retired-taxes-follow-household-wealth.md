@@ -1,6 +1,6 @@
 # 209: Retired-tax switch: taxes that follow household wealth (per tax)
 
-- **Status:** underway; specification ruled 2026-11-30; given to Agent 4 by the author 2026-11-30; no branch pushed yet
+- **Status:** underway; specification ruled 2026-11-30; Agent 4; no branch pushed as of the evening of 2026-11-30; 207c is merged, so rebase on current main
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 1
