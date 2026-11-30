@@ -1,5 +1,5 @@
 {
- "count": 309,
+ "count": 313,
  "inputs": [
   {
    "central": 5.94,
@@ -1655,6 +1655,54 @@
    "nulls": {},
    "sources": [],
    "unit": "share a year"
+  },
+  {
+   "central": 0,
+   "coverage": "Not a UK measurement: a design setting of the redesigned fund, kept so the model reads it from the register. No UK data fix it.",
+   "high": 1,
+   "id": "I-D8k",
+   "input": "Fund waterfall switch (D8; fund waterfall 213c: 0 = off, the 207c capped fund or `fund()`; 1 = on, refunds gross and first from S then L)",
+   "judgement": true,
+   "low": 0,
+   "nulls": {},
+   "sources": [],
+   "unit": "switch (0, 1)"
+  },
+  {
+   "central": 0,
+   "coverage": "Not a UK measurement: a design setting of the redesigned fund, kept so the model reads it from the register. No UK data fix it.",
+   "high": 5,
+   "id": "I-D8l",
+   "input": "L multiple `n` of the revenue already replaced in the long-reserve target L* = max(l A, n (D + Delta)) (D8; fund waterfall 213c)",
+   "judgement": true,
+   "low": 0,
+   "nulls": {},
+   "sources": [],
+   "unit": "years of replaced revenue"
+  },
+  {
+   "central": 0,
+   "coverage": "Not a UK measurement: a design setting of the redesigned fund, kept so the model reads it from the register. No UK data fix it.",
+   "high": 0,
+   "id": "I-D8m",
+   "input": "Fund operating cost `o`, % of GDP a year (D8; fund waterfall 213c)",
+   "judgement": true,
+   "low": 0,
+   "nulls": {},
+   "sources": [],
+   "unit": "% of GDP"
+  },
+  {
+   "central": 1,
+   "coverage": "Not a UK measurement: a design setting of the redesigned fund, kept so the model reads it from the register. No UK data fix it.",
+   "high": 1,
+   "id": "I-D8n",
+   "input": "Cap flag: the cap S* + L* binds and the surplus is released (D8; fund waterfall 213c: 1 = binds, 0 = the surplus stays in L above target)",
+   "judgement": true,
+   "low": 0,
+   "nulls": {},
+   "sources": [],
+   "unit": "switch (0, 1)"
   },
   {
    "central": 3.0,

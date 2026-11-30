@@ -40,7 +40,7 @@ depends: [FISC, GOV, FUND]
 `order.md` section 3: D1, D8
 
 - **D1** (19 rows): I-D1a, I-D1b, I-D1c, I-D1d, I-D1a2, I-D1b2, I-D1a0, I-D1f, I-D1g, I-D1e, I-D1h, I-D1i, I-D1j, I-D1k, I-D1l, I-D1m, I-D1n, I-D1o, I-D1p
-- **D8** (10 rows): I-D8a, I-D8b, I-D8c, I-D8d, I-D8e, I-D8f, I-D8g, I-D8h, I-D8i, I-D8j
+- **D8** (14 rows): I-D8a, I-D8b, I-D8c, I-D8d, I-D8e, I-D8f, I-D8g, I-D8h, I-D8i, I-D8j, I-D8k, I-D8l, I-D8m, I-D8n
 
 ## Words against the cap
 

@@ -1,6 +1,6 @@
 {
  "schema": "wdt-outputs/1",
- "run": {"manifest_version": "stage-A16-comparators-2026-11-22", "manifest_sha256": "6b003e930eea98e5555807a8a3bff9ada8d546cb861029f2acd89c3f2034bfee", "country_pack": "UK", "run_date": "2026-01-01", "status": "provisional", "model_version": "fixture", "inputs_sha256": "a4639c09a69f2ff042b838b5c3b5b02777cabab5fab23bac31e71692b97acce7", "paths": 0, "base_year": 2025, "fixture": true, "pack_sha256": "56eea9d6c3a1c74993f772679c132a732038ad54d9390dfad1ec4d5437e0bf25", "pack_country": "UK", "levers_sha256": "97cc0e18248aed74f3d146d8ff77877280d3ee8fd3ab3d2e35b8825cd1a7d426", "seed": 20261118, "level2_draws": 200, "level2_paths": 1000, "unfilled_paths": 0},
+ "run": {"manifest_version": "stage-A16-comparators-2026-11-22", "manifest_sha256": "6b003e930eea98e5555807a8a3bff9ada8d546cb861029f2acd89c3f2034bfee", "country_pack": "UK", "run_date": "2026-01-01", "status": "provisional", "model_version": "fixture", "inputs_sha256": "730681d6a2e40055c4a5616ffb855a4bce6afdd840b980513e30b8b2bab8e3fc", "paths": 0, "base_year": 2025, "fixture": true, "pack_sha256": "56eea9d6c3a1c74993f772679c132a732038ad54d9390dfad1ec4d5437e0bf25", "pack_country": "UK", "levers_sha256": "97cc0e18248aed74f3d146d8ff77877280d3ee8fd3ab3d2e35b8825cd1a7d426", "seed": 20261118, "level2_draws": 200, "level2_paths": 1000, "unfilled_paths": 0},
  "outputs": {
   "O1": {"summary": "p10_mean_p90", "cells": [
    {"schedule": "S_low", "horizon": "transition", "line": "M1", "by": {}, "p10": 1.7, "mean": 3.4, "p90": 5.1},

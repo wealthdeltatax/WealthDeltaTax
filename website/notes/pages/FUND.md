@@ -46,7 +46,7 @@ depends: [MECH, FISC, GOV]
 
 - **D1** (19 rows): I-D1a, I-D1b, I-D1c, I-D1d, I-D1a2, I-D1b2, I-D1a0, I-D1f, I-D1g, I-D1e, I-D1h, I-D1i, I-D1j, I-D1k, I-D1l, I-D1m, I-D1n, I-D1o, I-D1p
 - **D6** (17 rows): I-D6a, I-D6b, I-D6c, I-D6d, I-D6e, I-D6f, I-D6g, I-D6h, I-D6i, I-D6j, I-D6k, I-D6l, I-D6m, I-D6n, I-D6o, I-D6p, I-D6q
-- **D8** (10 rows): I-D8a, I-D8b, I-D8c, I-D8d, I-D8e, I-D8f, I-D8g, I-D8h, I-D8i, I-D8j
+- **D8** (14 rows): I-D8a, I-D8b, I-D8c, I-D8d, I-D8e, I-D8f, I-D8g, I-D8h, I-D8i, I-D8j, I-D8k, I-D8l, I-D8m, I-D8n
 - **T3** (17 rows): I-T3a, I-T3b, I-T3c, I-T3d, I-T3e, I-T3f, I-T3g, I-T3h, I-T3i, I-T3j, I-T3k, I-T3l, I-T3m, I-T3n, I-T3o, I-T3p, I-T3q
 
 ## Words against the cap

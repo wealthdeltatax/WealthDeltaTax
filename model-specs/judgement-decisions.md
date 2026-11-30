@@ -1,6 +1,6 @@
 # Judgement-row decisions (gate check G3)
 
-Status: **all pending.** One line per register row flagged `(J)` in `model-specs/inputs.md` (108 today, 115 with the seven fund-design rows of brief 207c; the guru reconciled the register's prose count of 84 with the 70 flags on 2026-11-17: 17 rows listed in the prose were not flagged and are now flagged, and the three bracketed rows I-H2a8 to I-H2a10 of brief 028r were added; I-D1a, I-D1b and I-D1b2 were added with the level 2 return bands of 036r on 2026-11-18; I-D13a to I-D13e were added with the route mix of 068g on 2026-11-19; I-D4h was added with 069r on 2026-11-19). The gate (`order.md` section 4.1, G3) is true when the set of ids below equals the set of `(J)` rows and every decision cell reads `accepted`, `fixed at <value>` or `replaced by <row id>` with a date. The author decides; the guru records.
+Status: **all pending.** One line per register row flagged `(J)` in `model-specs/inputs.md` (108 today, 115 with the seven fund-design rows of brief 207c, 119 with the four waterfall rows of brief 213c; the guru reconciled the register's prose count of 84 with the 70 flags on 2026-11-17: 17 rows listed in the prose were not flagged and are now flagged, and the three bracketed rows I-H2a8 to I-H2a10 of brief 028r were added; I-D1a, I-D1b and I-D1b2 were added with the level 2 return bands of 036r on 2026-11-18; I-D13a to I-D13e were added with the route mix of 068g on 2026-11-19; I-D4h was added with 069r on 2026-11-19). The gate (`order.md` section 4.1, G3) is true when the set of ids below equals the set of `(J)` rows and every decision cell reads `accepted`, `fixed at <value>` or `replaced by <row id>` with a date. The author decides; the guru records.
 
 | ID | Input | Low | Central | High | Decision | Date |
 |---|---|---|---|---|---|---|
@@ -58,6 +58,10 @@ Status: **all pending.** One line per register row flagged `(J)` in `model-specs
 | I-D8h | Long reserve multiple `l` (D8; fund design 207c) | 3 | 3 | 3 | pending |  |
 | I-D8i | Smoothing window `q` of the long-reserve level (D8; 207c) | 1 | 3 | 5 | pending |  |
 | I-D8j | Cap ratchet `delta` (D8; fund design 207c) | 0.05 | 1 | 1 | pending |  |
+| I-D8k | Fund waterfall switch (D8; 213c) | 0 | 0 | 1 | pending |  |
+| I-D8l | L multiple `n` of the revenue already replaced in the long-reserve target L* = max(l A, n (D + Delta)) (D8; 213c) | 0 | 0 | 5 | pending |  |
+| I-D8m | Fund operating cost `o`, % of GDP a year (D8; 213c) | 0 | 0 | 0 | pending |  |
+| I-D8n | Cap flag: the cap S* + L* binds and the surplus is released (D8; 213c) | 0 | 1 | 1 | pending |  |
 | I-H2a10 | Share of households in income decile 10 (highest) with total wealth below W_min = £150,000 | 0.0 | 11.7 | 25.0 | pending |  |
 | I-H2a8 | Share of households in income decile 8 with total wealth below W_min = £150,000, the non-p | 0.0 | 29.8 | 32.8 | pending |  |
 | I-H2a9 | Share of households in income decile 9 with total wealth below W_min = £150,000, the non-p | 0.0 | 22.6 | 25.7 | pending |  |
