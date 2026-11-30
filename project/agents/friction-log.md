@@ -34,3 +34,9 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Happened: it names the guru guide and change report under an old docs folder that does not exist; found through `AGENTS.md`.
 - Cost: a few minutes.
 - Status: open (second entry on the account copies; no repo guide can fix them: author to-do `skills`)
+
+### 2026-11-30 · 188g retirement · guru
+- Instruction: none: missing (nothing guards `project/decisions.md` against being overwritten).
+- Happened: commit 845f398 cut it from 551 lines to 14; the lane plan check, doc check and project tests all passed on that tree.
+- Cost: history gone from main until restored from git.
+- Suggest: a project test that fails when the decision log loses an existing heading. Status: open

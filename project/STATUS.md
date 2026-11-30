@@ -9,7 +9,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 <!-- agents:start -->
 | Agent | Now | Next |
 |---|---|---|
-| Agent 1 (guru prime) | sweep of 2026-11-30: 211c reviewed and retired, 188g moved to Agent 2 | review 188g as Agent 2 pushes it; then the code group 207c to 209c |
+| Agent 1 (guru prime) | sweep of 2026-11-30: 211c reviewed, decision log restored after the 188g merge | the code group 207c to 209c once the author starts it |
 | Agent 2 | 207c (Fund cap and excess release) | 208c |
 | Agent 3 | 209c (Retired-tax switch) |  |
 | Agent 4 | free |  |
