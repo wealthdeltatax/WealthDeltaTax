@@ -1,0 +1,188 @@
+{
+ "arm": "household",
+ "paths": 200,
+ "schedule": {
+  "k_ln": 1.0,
+  "tau_0": 0.04,
+  "tau_m": 0.9,
+  "ratio": 0.5
+ },
+ "results": {
+  "today": {
+   "fill_median": 7.0,
+   "fill_p10_p90": [
+    7.0,
+    7.0
+   ],
+   "short_fill_median": 3.0,
+   "unfilled": 0,
+   "stock_gdp_y10_y25_y50_y100": [
+    44.30289409018957,
+    42.548344039227324,
+    37.89069470548286,
+    37.394981309500615
+   ],
+   "A_gdp_pct_y10_y50": [
+    6.768107483283241,
+    4.216983584146141
+   ]
+  },
+  "A2 s=l=3 w=5": {
+   "fill_median": 6.0,
+   "fill_p10_p90": [
+    5.0,
+    8.0
+   ],
+   "short_fill_median": 3.0,
+   "unfilled": 0,
+   "cap_gdp_y10_y25_y50_y100": [
+    40.60864489969944,
+    37.496735022506876,
+    25.301901504876845,
+    31.787453539778404
+   ],
+   "stock_gdp_y10_y25_y50_y100": [
+    40.60864489969944,
+    37.496735022506876,
+    25.301901504876845,
+    31.787453539778404
+   ],
+   "A_gdp_pct_y10_y50": [
+    6.768107483283241,
+    4.216983584146141
+   ],
+   "release_gdp_pct_mean_y1_100": 5.5203089999261685,
+   "cap_violations": 0,
+   "breach_paths": 0,
+   "min_release": 0.0
+  },
+  "A1": {
+   "fill_median": 4.0,
+   "fill_p10_p90": [
+    4.0,
+    5.0
+   ],
+   "short_fill_median": 4.0,
+   "unfilled": 0,
+   "cap_gdp_y10_y25_y50_y100": [
+    23.84037775868416,
+    22.255281653263282,
+    21.27614380271021,
+    53.783166967220616
+   ],
+   "stock_gdp_y10_y25_y50_y100": [
+    23.84037775868416,
+    22.255281653263282,
+    21.27614380271021,
+    37.46783638667975
+   ],
+   "A_gdp_pct_y10_y50": [
+    3.9733962931140265,
+    3.5460239671183684
+   ],
+   "release_gdp_pct_mean_y1_100": 5.27296538935197,
+   "cap_violations": 0,
+   "breach_paths": 0,
+   "min_release": 0.0
+  },
+  "A3 w=5": {
+   "refused": "A3 needs a refund series with refunds in it (the household arm books them inside the tax l"
+  },
+  "A2 s_b=1.5": {
+   "fill_median": 3.0,
+   "fill_p10_p90": [
+    3.0,
+    4.0
+   ],
+   "short_fill_median": 1.0,
+   "unfilled": 0,
+   "cap_gdp_y10_y25_y50_y100": [
+    20.30432244984972,
+    18.748367511253438,
+    12.650950752438423,
+    15.893726769889202
+   ],
+   "stock_gdp_y10_y25_y50_y100": [
+    20.30432244984972,
+    18.748367511253438,
+    12.650950752438423,
+    15.893726769889202
+   ],
+   "A_gdp_pct_y10_y50": [
+    6.768107483283241,
+    4.216983584146141
+   ],
+   "release_gdp_pct_mean_y1_100": 5.207737552833175,
+   "cap_violations": 0,
+   "breach_paths": 0,
+   "min_release": 0.0
+  },
+  "A2 ratchet 0.05": {
+   "fill_median": 6.0,
+   "fill_p10_p90": [
+    6.0,
+    8.0
+   ],
+   "short_fill_median": 3.0,
+   "unfilled": 0,
+   "cap_gdp_y10_y25_y50_y100": [
+    40.60864489969944,
+    37.496735022506876,
+    28.028440924915262,
+    31.787453539778404
+   ],
+   "stock_gdp_y10_y25_y50_y100": [
+    40.60864489969944,
+    37.496735022506876,
+    28.028440924915262,
+    31.787453539778404
+   ],
+   "A_gdp_pct_y10_y50": [
+    6.768107483283241,
+    4.216983584146141
+   ],
+   "release_gdp_pct_mean_y1_100": 5.553187031227516,
+   "cap_violations": 0,
+   "breach_paths": 0,
+   "min_release": 0.0
+  }
+ },
+ "s_sweep": {
+  "s=0.5": {
+   "breach_paths": 0,
+   "breach_path_share": 0.0,
+   "first_breach_year_median": null,
+   "cap_gdp_y10_y50": [
+    23.688376191491344,
+    14.759442544511494
+   ]
+  },
+  "s=1": {
+   "breach_paths": 0,
+   "breach_path_share": 0.0,
+   "first_breach_year_median": null,
+   "cap_gdp_y10_y50": [
+    27.072429933132963,
+    16.867934336584565
+   ]
+  },
+  "s=3": {
+   "breach_paths": 0,
+   "breach_path_share": 0.0,
+   "first_breach_year_median": null,
+   "cap_gdp_y10_y50": [
+    40.60864489969944,
+    25.301901504876845
+   ]
+  },
+  "s=6": {
+   "breach_paths": 0,
+   "breach_path_share": 0.0,
+   "first_breach_year_median": null,
+   "cap_gdp_y10_y50": [
+    60.91296734954916,
+    37.952852257315264
+   ]
+  }
+ }
+}

@@ -43,11 +43,27 @@ Which of A1 or A3 `fund()` uses today (report, do not decide). Where the new cor
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** Block 0 (branch, report skeleton). Block 1: `core/fund_design.py` (108 lines; A1/A2/A3, s A or s_b stress target, cap with ratchet, release, `Lbar`, breach events, `fund_view`), `revenue(design=None)` hook (461 of 520), LAYER row (layer 1) and `architecture.md` 5.1/6.1/2.5 rows (totals 7,051 / 4,848), `test_fund_design.py` (36 tests pass with `test_budget`, `test_rules`). Open question answered: `fund()` is A2 of A1 (trailing mean of `max(net, 0)`, w = 5), not A3.
-- **Next:** Block 2: register rows (`inputs.md`, checklist in `agent-guru.md`, regenerate `inputs.json`, row-count pin); Block 3: switch-off `cmp` (before-file from main), early check at `median_mid` (driver in `results/fund-cap/`), ledger time row, required suites.
-- **Decisions:** `fund_design` sits at layer 1 (numpy only; guru confirms). A = 0 gives cap 0 and releases the whole stock (A1 procyclicality, as section 2 says). With `s_b` the cap is `s_b x stress refund + l A` (the spec gives `(s + l) A` only for the `s A` target). The design refuses the household ledger (`led`) with ValueError: wiring to the ledger and to the runner (`runner.py`, not in Touches) is not done.
-- **Gotchas:** the runner calls `rv.revenue` with no `design`; the early check patches `rv.revenue` in a driver. `rolling` float noise: A1 equals `max(net, 0)` only to 1e-12.
+- **Done:** blocks 0 to 3: `core/fund_design.py`, `revenue(design=None)` hook, LAYER and `architecture.md` rows, `test_fund_design.py`, register rows I-D8d to I-D8j (checklist run), `results/fund-cap/` (report, `early_check.py`, two JSON files), ledger row, switch-off comparison, suites.
+- **Next:** the author rules on the report's section 6 (breach at s = 3, the 23 to 31% reference, wiring brief); the guru confirms the layer and reviews.
+- **Decisions:** `fund_design` at layer 1; A = 0 releases the whole stock; with `s_b` the cap is `s_b` x stress refund + `l` A; A3 refused when the series has no refund; the household ledger refused (ValueError).
+- **Gotchas:** the runner does not pass `design`; the register file is `model-specs/inputs.md` (the brief says `data/input-register/inputs.md`); the household arm books refunds inside the tax line, so A3 cannot run there.
 - **Resume:** `git fetch`; `git checkout brief/207c-fund-cap`; `export NPY_DISABLE_CPU_FEATURES=X86_V4`.
-- **Not run:** the suites named in the brief, the switch-off `cmp`, the early check, run time.
-- **State:** in progress, block 0 pushed
+- **Not run:** `tests/model/model_v3` whole (hours; subset of 74 plus the legacy digest passed); `quick`-size byte comparison (rough size done); run-level timing of the switch on (not wired).
+- **State:** pushed, NEEDS THE AUTHOR (not merged)
 <!-- progress:end -->
+
+```
+Change report
+- Task: brief 207c, fund cap and excess release (switch, default off)
+- Files changed: model/model_v3/core/fund_design.py (new: A options, targets, cap, release, Lbar, events); model/model_v3/core/revenue.py (`design=None` hook, 461 of 520 lines); model-specs/architecture.md (layer, 2.5 imports, 6.1 row and totals 7,051 / 4,848); tests/model/model_v3/conftest.py (LAYER row); tests/model/model_v3/test_fund_design.py (new); model-specs/inputs.md, judgement-decisions.md, data/input-register/inputs-display.yml and inputs.json, tests/model/data (pins 302 to 309, fixture), website/notes/pages (FISC, FUND, POL cards): seven register rows I-D8d to I-D8j; results/fund-cap/ (report, early_check.py, JSON); results/speedup/ledger.md (row); project/agents/friction-log.md (entry).
+- What is different now: `revenue(design={})` runs the capped fund (cap (s + l) A, excess released). Default off: unchanged. No run passes the switch yet.
+- New or changed interfaces: `revenue(..., design=None)`; `fund_design.capped_fund`, `reserve_unit`, `fund_view`, `check`; register rows I-D8d to I-D8j (not read by any run).
+- Acceptance criteria: switch-off byte-equal at rough size but for inputs_sha256 (met, not quick size); cap invariant 0 violations in 200 paths, every option (met); release never negative (met); zero breaches at central: NOT met on the legacy arm (1 of 200), met on the household arm with the ledger dropped (0 of 200); stress test met on the constructed spike, but `s_b` = 1.5 breaches in 164 of 200 simulated legacy paths; A options, ratchet, register checklist met; run time: off path unchanged, fund walk 38.7 ms against 8.6 ms, switch on not measurable at run level.
+- Deviations from the brief: the register is `model-specs/inputs.md`; `test_groups.py` not touched (no group filled); the runner is not wired (not in Touches); the household ledger is refused; A3 is refused on the household arm; `architecture.md` and the generated register files were edited as the checklist requires.
+- Risks / follow-ups: early check missed at year 10 (cap 41% of GDP against 23 to 31%); breach at s = 3 in rare multi-year loss paths; a wiring brief is needed; A3 needs a refund series on the household arm.
+- Instruction friction: one entry added (the wdt-code skill names a guide path that does not exist; the session also had no checkout).
+- Verification: data 97, gate 16 (one deselected), cards 8, project 40, model_v3 subset 74 plus legacy digest 2 passed; the whole model_v3 suite and the quick-size comparison were not run; early check at 200 paths on both arms.
+- Overview sections likely needing an update: the fund (2.5 / swf redesign status), register count 302 to 309, architecture budget totals.
+- Commit / branch: brief/207c-fund-cap (HEAD at push). Not merged: NEEDS THE AUTHOR.
+```
+
