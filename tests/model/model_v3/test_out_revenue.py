@@ -27,7 +27,7 @@ def man(out, oid):
 
 def test_each_id_has_one_cell_per_schedule_horizon_and_by_value_and_none_is_nan(run, out):
     want = {'O1d': 18, 'OP1': 1, 'OP3': 1, 'OP4': 1, 'OP5': 6, 'OP6': 4, 'OR1': 2, 'OB1': 36}
-    assert set(M.IDS) == set(want)
+    assert set(M.IDS) == set(want) | {f'OP{n}' for n in range(8, 14)} and not set(run.s) & {f'OP{n}' for n in range(8, 14)}   # 215c: empty with the switches off
     for oid, n in want.items():
         assert len(run.s[oid]) == n and all(k[0] == 'S' for k in run.s[oid]), oid
         assert not any(np.isnan(v).any() for v in run.s[oid].values()), oid      # central, every path fills: no nan

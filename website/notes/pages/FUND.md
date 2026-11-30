@@ -10,7 +10,7 @@ spoke: FUND
 question: ""            # blank: the writer and author set it
 status: draft
 budget: {cap: 6000}
-outputs: [O1c, O1d, O4a, O4b, OP1, OP4, OP5, OP3, OP6, OL1]   # the set of outputs.yml entries that list FUND
+outputs: [O1c, O1d, O4a, O4b, OP1, OP4, OP5, OP3, OP6, OL1, OP8, OP9, OP10, OP11, OP12, OP13]   # the set of outputs.yml entries that list FUND
 inputs: []             # fixed at drafting from the families below (hooks.md Q7: ids)
 depends: [MECH, FISC, GOV]
 ---
@@ -39,6 +39,12 @@ depends: [MECH, FISC, GOV]
 | OP3 | P3 | Cumulative shortfall (proof of staged retirement) | path | FUND, POL |
 | OP6 | P6 | Public wealth path (fund assets, % of GDP at years 10, 25, 50, 100) | path | FUND, HYPO |
 | OL1 | M4c | Non-payer saving in pounds per month for a reference worker (view of O4b) | headline_support | PAY, FUND |
+| OP8 | P8 | Replacement time: year a share of a tax group is replaced | path | FUND, POL |
+| OP9 | P9 | Fill period of the short reserve, the long reserve and both | path | FUND, POL |
+| OP10 | P10 | Fund failure: refunds and operating costs left unpaid | path | FUND, POL |
+| OP11 | P11 | Political failure: committed replacement left unmet | path | FUND, POL |
+| OP12 | P12 | Paused years and the longest pause | path | FUND, POL |
+| OP13 | P13 | Long reserve backstop draws and years below target | path | FUND, POL |
 
 ## Register input families
 

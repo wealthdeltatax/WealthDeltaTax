@@ -453,3 +453,64 @@ def test_a_stated_marker_is_accepted_only_for_its_own_output(run, doc, vo):
     other = next(o for o in doc["outputs"] if o != "OF1" and doc["outputs"][o]["cells"] and stat in doc["outputs"][o]["cells"][0])
     doc["outputs"][other]["cells"][0][stat] = "none_passes_75"
     assert [f for f in hits(run(doc), "V5", "error") if other in f.where]
+
+
+# ── run.switches and needs_switch (215c) ─────────────────────────────────────
+
+SWITCH_IDS = {"OP8": "replacement", "OP9": "waterfall", "OP10": "waterfall", "OP11": "replacement", "OP12": "replacement", "OP13": "waterfall"}
+SWITCH_SETS = [None, {}, {"waterfall": False, "replacement": False}, {"waterfall": True}, {"replacement": True},
+               {"waterfall": True, "replacement": True, "wealth_link": True}]
+
+
+def switched(doc, switches, present):
+    """The fixture as a final file with run.switches as given (None: no field), holding the switch ids or not."""
+    finalise(doc)["run"].pop("switches")
+    if switches is not None:
+        doc["run"]["switches"] = switches
+    if not present:
+        for oid in SWITCH_IDS:
+            del doc["outputs"][oid]
+    return doc
+
+
+def test_the_manifest_marks_exactly_the_switch_ids(vo, manifest):
+    assert {i: e.needs_switch for i, e in vo.load_entries(manifest).items() if e.needs_switch} == SWITCH_IDS
+    assert set(SWITCH_IDS.values()) <= set(vo.SWITCHES) and "switches" in manifest["run_fields_added"]
+
+
+@pytest.mark.parametrize("switches", SWITCH_SETS)
+def test_a_final_file_needs_a_switch_id_only_when_its_switch_is_on(run, doc, switches):
+    f = run(switched(doc, switches, present=False), "final")
+    on = {i for i, s in SWITCH_IDS.items() if (switches or {}).get(s)}
+    assert {x.where for x in errors(f)} == on and {x.rule for x in errors(f)} <= {"V7"}
+    assert hits(f, "V12") == []
+
+
+@pytest.mark.parametrize("switches", SWITCH_SETS)
+def test_a_switch_id_present_with_its_switch_off_is_a_v12_warning(run, doc, switches):
+    f = run(switched(doc, switches, present=True), "final")
+    off = {i for i, s in SWITCH_IDS.items() if not (switches or {}).get(s)}
+    assert errors(f) == [] and {x.where for x in hits(f, "V12", "warning")} == off
+
+
+def test_a_switch_id_with_a_missing_cell_fails_only_when_on_and_bad_values_fail_either_way(run, doc):
+    doc["outputs"]["OP12"]["cells"].pop()
+    assert [x.where for x in hits(run(switched(copy.deepcopy(doc), {"replacement": True}, True), "final"), "V7", "error")] == ["OP12"]
+    off = switched(doc, None, True)
+    assert not hits(run(off, "final"), "V7")
+    off["outputs"]["OP12"]["cells"][0]["point"] = "x"
+    assert [x for x in hits(run(off, "final"), "V5", "error") if "OP12" in x.where]
+
+
+@pytest.mark.parametrize("bad", [True, ["waterfall"], {"waterfal": True}, {"waterfall": 1}, {"waterfall": "false"}])
+def test_v8_run_switches_must_map_known_names_to_booleans(run, doc, bad):
+    assert [x.where for x in hits(run(switched(doc, bad, True), "final"), "V8", "error")] == ["run.switches"]
+
+
+@pytest.mark.parametrize("oid", ["OP8", "OP9"])
+def test_the_never_reached_marker_is_accepted_for_the_year_ids(run, doc, oid):
+    c = doc["outputs"][oid]["cells"][0]
+    c.update(point="not_reached", lo="not_reached", hi="not_reached")
+    assert not [x for x in errors(run(doc, "fixture")) if oid in x.where]
+    doc["outputs"]["OP12"]["cells"][0]["point"] = "not_reached"
+    assert [x for x in hits(run(doc, "fixture"), "V5", "error") if "OP12" in x.where]

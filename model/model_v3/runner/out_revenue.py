@@ -15,7 +15,7 @@ import numpy as np
 from model_v3.core import revenue as rv
 
 NAME = 'revenue'
-IDS = ('O1d', 'OP1', 'OP3', 'OP4', 'OP5', 'OP6', 'OR1', 'OB1')
+IDS = ('O1d', 'OP1', 'OP3', 'OP4', 'OP5', 'OP6', 'OR1', 'OB1', 'OP8', 'OP9', 'OP10', 'OP11', 'OP12', 'OP13')   # OP8 to OP13 need a switch: empty until 216c fills them
 RATIOS = {'r025': 0.25, 'r050': 0.5, 'r100': 1.0}       # OB1's `by.w_min` labels and the threshold ratios of the base they name
 
 

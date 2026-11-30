@@ -36,11 +36,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** read list; trial in a scratch copy (not committed): with the files below all named checks, the tripwire and the touched model tests pass
-- **Next:** ruling on ids (OP8 to OP13 for P8 to P13) and on files outside Touches, then build
-- **Decisions:** proposed: absent `run.switches` means all off (the runner writes it in 216c); `point_and_range`; OP2 and OP7 left unused
-- **Gotchas:** outside Touches and needed: `out/assemble.py` (a final run raises on an id with no samples), `architecture.md` 2.10 (W7), `test_out.py`, `test_out_revenue.py` (pins the revenue ids), `metrics.json` and the FUND and POL cards (generated), tripwire `output_ids` value. Legacy digest does not move
+- **Done:** author ruled 2026-11-30 (ids OP8 to OP13 as proposed, absent `run.switches` is all off; the extra files approved, merge if all pass); built; data, gate, cards, hooks, website, project, tools suites pass
+- **Next:** full model suite, tripwire, byte-identity run against main, three acceptance cases, report, merge
+- **Decisions:** `point_and_range`; OP2 and OP7 left unused; no ids for the release or replacement draws
+- **Gotchas:** approved outside Touches: `out/assemble.py`, `architecture.md` 2.10, `test_out.py`, `test_out_revenue.py`, `metrics.json`, FUND and POL cards, tripwire `output_ids` value. Legacy digest does not move
 - **Resume:** branch `brief/215-switch-conditional-ids`; `export NPY_DISABLE_CPU_FEATURES=X86_V4`
-- **Not run:** nothing committed yet beyond this block
-- **State:** NEEDS THE AUTHOR; block 0 pushed
+- **Not run:** see Next
+- **State:** underway; block 1 pushed
 <!-- progress:end -->

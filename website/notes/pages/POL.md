@@ -10,7 +10,7 @@ spoke: POL
 question: ""            # blank: the writer and author set it
 status: draft
 budget: {cap: 6000}
-outputs: [O1, OP1, OP5, OP3, OR1]   # the set of outputs.yml entries that list POL
+outputs: [O1, OP1, OP5, OP3, OR1, OP8, OP9, OP10, OP11, OP12, OP13]   # the set of outputs.yml entries that list POL
 inputs: []             # fixed at drafting from the families below (hooks.md Q7: ids)
 depends: [FISC, GOV, FUND]
 ---
@@ -34,6 +34,12 @@ depends: [FISC, GOV, FUND]
 | OP5 | P5 | Year each retired tax is retired | path | FUND, POL |
 | OP3 | P3 | Cumulative shortfall (proof of staged retirement) | path | FUND, POL |
 | OR1 | P7 | Reserve solvency: share of paths where the long reserve reaches zero, and minimum cover | path | FISC, POL |
+| OP8 | P8 | Replacement time: year a share of a tax group is replaced | path | FUND, POL |
+| OP9 | P9 | Fill period of the short reserve, the long reserve and both | path | FUND, POL |
+| OP10 | P10 | Fund failure: refunds and operating costs left unpaid | path | FUND, POL |
+| OP11 | P11 | Political failure: committed replacement left unmet | path | FUND, POL |
+| OP12 | P12 | Paused years and the longest pause | path | FUND, POL |
+| OP13 | P13 | Long reserve backstop draws and years below target | path | FUND, POL |
 
 ## Register input families
 

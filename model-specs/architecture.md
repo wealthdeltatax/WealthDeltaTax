@@ -112,12 +112,12 @@ Each entry: purpose, inputs, outputs (and the manifest ids it produces), the C1 
 | Module | Ids |
 |---|---|
 | `core/pack.py` | DH1a, DH1b |
-| `core/revenue.py` | O1, O1a, O1b, O1c, O1d, OP1, OP3, OP4, OP5, OP6, OR1, OB1 |
+| `core/revenue.py` | O1, O1a, O1b, O1c, O1d, OP1, OP3, OP4, OP5, OP6, OR1, OB1, OP8, OP9, OP10, OP11, OP12, OP13 |
 | `core/burden.py` | O2, O2d, O3, O2b, O2c, O4a, O4b, O5, O6, O8, OL1, OH1b, OH1b2, OH1c, DH1c |
 | `core/support.py` | O7, OD1, OW1, OW2, OW3, OM1, OS1 |
 | `runner/sweeps.py` | O1e, O1f, OF1, OT1, CK1 |
 
-39 outputs and one check; a test in stage V3-11 asserts that this table covers `outputs.yml` exactly.
+46 outputs and one check; a test in stage V3-11 asserts that this table covers `outputs.yml` exactly.
 
 ### 2.11 `core/household.py`: the household step (120 lines; brief 108c)
 A pure function `household_step(cell, pos, flows, rets, defl, convention, ...)` that advances one cell's positions (property, net financial, physical, pension, debt) by one year under convention A (credit the holding gain; saving carries the retained yield once), B (total return, an equivalence check) or `legacy` (the kernel's `W(1+g)(1-c)`, bit-equal). It returns the new positions and the account `dNW = S + CG + TR + O - T_WDT` (identity checked to 1e-9, the deflator wedge as its own entry of `CG`, `O` an input residual, `TR` fixed at 0). Pension is illiquid: the WDT payment falls pro rata on the non-pension classes (or by `source_weights`), never on pension, and the liquidity diagnostic is returned. Layer 1 (it imports nothing from `model_v3`, so the kernel may import it later). Not called by the kernel, runner or revenue code in 108c. Design: `research/notes/104r-parameter-map-design.md` sections 3 and 5.1.

@@ -118,8 +118,16 @@ def test_w6_an_id_not_in_the_manifest_raises():
     with pytest.raises(assemble.AssembleError, match='ZZ9'):
         assemble.assemble(manifest, {}, {'ZZ9': level2()['O1']})
 
+def test_a_final_run_needs_no_samples_for_a_switch_id_but_does_for_any_other():   # 215c
+    on = {i for i, e in IDS.items() if e.get('needs_switch')}
+    s = synthetic()
+    outputs = assemble.assemble(manifest, {i: v for i, v in s.items() if i not in on}, None, 'final')[0]
+    assert on and set(outputs) == set(IDS) - on
+    with pytest.raises(assemble.AssembleError, match='OP1:'):
+        assemble.assemble(manifest, {i: v for i, v in s.items() if i not in on | {'OP1'}}, None, 'final')
+
 def test_w7_module_to_id_table_covers_the_manifest_exactly():
-    table = (REPO / 'model-specs/architecture.md').read_text(encoding='utf-8').split('### 2.10')[1].split('39 outputs')[0]
+    table = (REPO / 'model-specs/architecture.md').read_text(encoding='utf-8').split('### 2.10')[1].split('46 outputs')[0]
     ids = [i for row in re.findall(r'^\| `[^`]+` \| (.+) \|$', table, re.M) for i in row.split(', ')]
     assert len(ids) == len(set(ids)) and set(ids) == set(IDS)
 

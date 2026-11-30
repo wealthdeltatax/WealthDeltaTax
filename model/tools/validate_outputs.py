@@ -58,7 +58,8 @@ STAT_FIELDS = {
 }
 CELL_FIELDS = {"schedule", "horizon", "by", "line", "series"}
 # Stated markers a numeric field may carry instead of a number, per output id (089c): OF1 where no schedule passes the 75% threshold, CK1 and OF1 where a point was not run.
-MARKERS = {"OF1": {"none_passes_75", "not_run_this_point"}, "CK1": {"not_run_this_point"}}
+MARKERS = {"OF1": {"none_passes_75", "not_run_this_point"}, "CK1": {"not_run_this_point"}, "OP8": {"not_reached"}, "OP9": {"not_reached"}}
+SWITCHES = ("waterfall", "replacement", "wealth_link")   # run.switches (215c): a name absent or false is off
 ENTRY_FIELDS = {"summary", "cells", "withheld", "withheld_by", "pending", "not_run"}
 NO_PAYER, NO_PAYER_IDS = "no_payer_at_launch", ("O2", "O2b", "O2c", "O2d", "OH1b", "OH1c", "OW3")   # a wealth band with no payer at launch under the schedule, and what derives from it (author, 2026-11-23)
 NOT_RUN = "not_run_this_point"                                                              # O1e ran at one scenario point only (author, 2026-11-23); accepted for O1e, in the centre slot
@@ -75,7 +76,7 @@ RUN_REQUIRED = (
     "manifest_version", "manifest_sha256", "country_pack", "run_date",
     "status", "model_version", "inputs_sha256", "paths", "base_year",
 )
-RUN_FIELDS = set(RUN_REQUIRED) | {"fixture", "arm", "seed", "level2_draws", "level2_paths", "unfilled_paths", "parts", "size"}
+RUN_FIELDS = set(RUN_REQUIRED) | {"fixture", "arm", "seed", "level2_draws", "level2_paths", "unfilled_paths", "parts", "size", "switches"}
 PARTS = ("level1", "map", "tornado", "o1e")   # run.parts (178c): a partial run lists the parts it ran; a part not run leaves its ids as `not_run` entries. map = OF1, CK1; tornado = OT1; o1e = O1e; level1 = every other id
 PART_OF = {**{i: "map" for i in PENDING_IDS}, "OT1": "tornado", "O1e": "o1e"}
 ARMS = ("legacy", "household")   # run.arm: the name, or an object whose `arm` is the name (model_v3 runner/arm.py label); absent means legacy
@@ -123,6 +124,7 @@ class Entry:
     line_horizons: dict[str, list[str]] = field(default_factory=dict)   # line -> its own horizons; absent line: `horizons`
     arms: list[str] | None = None    # the arms that produce the output; None: all (122c)
     arms_by: dict[str, dict[str, list[str]]] = field(default_factory=dict)   # dimension -> value -> the arms that produce that part
+    needs_switch: str | None = None   # the run switch without which the id does not exist (215c)
 
 
 def sha256_file(path: Path) -> str | None:
@@ -159,6 +161,7 @@ def load_entries(manifest: dict) -> dict[str, Entry]:
                 line_horizons={str(k): [str(h) for h in v] for k, v in (e.get("line_horizons") or {}).items()},
                 arms=[str(a) for a in e["arms"]] if e.get("arms") else None,
                 arms_by={str(d): {str(v): [str(a) for a in x] for v, x in m.items()} for d, m in (e.get("arms_by") or {}).items()},
+                needs_switch=e.get("needs_switch"),
             )
     return entries
 
@@ -252,7 +255,7 @@ class Validator:
         for oid, entry in outputs.items():
             self.check_output(oid, entry)
         for oid, ent in self.entries.items():
-            if oid not in outputs:
+            if oid not in outputs and not self.switched_off(ent):
                 self.add_strict("V7", oid, "manifest id has no entry in the data file")
         self.check_level2(d.get("level2"))
         return self.findings
@@ -280,7 +283,7 @@ class Validator:
                 self.add("V8", "error", "run", f"missing field {k!r}")
         added = self.added_run_fields()
         for k in added:
-            if k not in run:
+            if k not in run and k != "switches":   # 215c: absent means every switch off (the runner writes it from 216c)
                 self.add("V8", "error" if self.strict() else "warning", "run",
                          f"missing field {k!r} (manifest run_fields_added)")
         if "pack_country" in added and "pack_country" in run and "country_pack" in run \
@@ -299,6 +302,10 @@ class Validator:
             self.add("V8", "error", "run.size", "a rough run (run.size) is for refinement, never final: the release file is a full run")
         elif "size" in run and run["size"] != "rough":
             self.add("V8", "error", "run.size", f"only 'rough' is written there, found {run['size']!r}")
+        if "switches" in run:   # 215c
+            w = run["switches"]
+            if not (isinstance(w, dict) and all(k in SWITCHES and isinstance(v, bool) for k, v in w.items())):
+                self.add("V8", "error", "run.switches", f"must map {', '.join(SWITCHES)} to true or false, found {w!r}")
         if "arm" in run and self.run_arm() not in ARMS:
             self.add("V8", "error", "run.arm", f"must be one of {ARMS} (or an object naming one in `arm`), found {run['arm']!r}")
         for t in (run["arm"].get("targets", []) if isinstance(run.get("arm"), dict) else []):   # a grid point that missed its closure target is labelled, with the figure reached beside the target (author, 2026-11-24)
@@ -360,6 +367,11 @@ class Validator:
         else:
             self.add_strict("V9", "run.inputs_sha256", msg)
 
+    def switched_off(self, ent: Entry) -> bool:
+        """True for an id that needs a run switch which is false or absent (215c)."""
+        w = self.run.get("switches")
+        return ent.needs_switch is not None and not (isinstance(w, dict) and w.get(ent.needs_switch) is True)
+
     def run_parts(self):
         """run.parts as a tuple, or None when the file names none (a full run)."""
         p = self.data.get("run", {}).get("parts") if isinstance(self.data.get("run"), dict) else None
@@ -388,6 +400,10 @@ class Validator:
         if not isinstance(cells, list):
             self.add("V3", "error", oid, "cells missing or not an array")
             return
+        if self.switched_off(ent):   # 215c: not required; cells that are there anyway are checked and warned about
+            if not cells:
+                return
+            self.add("V12", "warning", oid, f"cells present but run.switches.{ent.needs_switch} is not true")
         parts = self.run_parts()
         if "not_run" in entry or (parts is not None and PART_OF.get(oid, "level1") not in parts):   # 178c: an id of a part this run did not run carries the marker word, never a value
             if parts is None or PART_OF.get(oid, "level1") in parts:
@@ -427,7 +443,8 @@ class Validator:
         for key in seen:
             if any((d, v) in part for d, v in key[2]):
                 self.add("V7", "error", oid, f"cells[{seen[key]}] holds a withheld by-value")
-        self.check_coverage(ent, set(seen), part)
+        if not self.switched_off(ent):
+            self.check_coverage(ent, set(seen), part)
 
     def cell_key(self, ent: Entry, cell: dict) -> tuple:
         by = cell.get("by") if isinstance(cell.get("by"), dict) else {}

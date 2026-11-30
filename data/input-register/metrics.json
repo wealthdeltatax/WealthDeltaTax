@@ -1,5 +1,5 @@
 {
- "count": 46,
+ "count": 52,
  "metrics": [
   {
    "horizon_same_as": null,
@@ -366,6 +366,78 @@
    "horizons": null,
    "id": "P5",
    "name": "Retirement schedule",
+   "section": "Path metrics (needed to produce M1 and M4)",
+   "status": "active",
+   "unit_tags": [],
+   "unit_text": null,
+   "unit_unmapped": []
+  },
+  {
+   "horizon_same_as": null,
+   "horizon_text": null,
+   "horizons": null,
+   "id": "P8",
+   "name": "Replacement time",
+   "section": "Path metrics (needed to produce M1 and M4)",
+   "status": "active",
+   "unit_tags": [],
+   "unit_text": null,
+   "unit_unmapped": []
+  },
+  {
+   "horizon_same_as": null,
+   "horizon_text": null,
+   "horizons": null,
+   "id": "P9",
+   "name": "Fill period",
+   "section": "Path metrics (needed to produce M1 and M4)",
+   "status": "active",
+   "unit_tags": [],
+   "unit_text": null,
+   "unit_unmapped": []
+  },
+  {
+   "horizon_same_as": null,
+   "horizon_text": null,
+   "horizons": null,
+   "id": "P10",
+   "name": "Fund failure share",
+   "section": "Path metrics (needed to produce M1 and M4)",
+   "status": "active",
+   "unit_tags": [],
+   "unit_text": null,
+   "unit_unmapped": []
+  },
+  {
+   "horizon_same_as": null,
+   "horizon_text": null,
+   "horizons": null,
+   "id": "P11",
+   "name": "Political failure share",
+   "section": "Path metrics (needed to produce M1 and M4)",
+   "status": "active",
+   "unit_tags": [],
+   "unit_text": null,
+   "unit_unmapped": []
+  },
+  {
+   "horizon_same_as": null,
+   "horizon_text": null,
+   "horizons": null,
+   "id": "P12",
+   "name": "Pause",
+   "section": "Path metrics (needed to produce M1 and M4)",
+   "status": "active",
+   "unit_tags": [],
+   "unit_text": null,
+   "unit_unmapped": []
+  },
+  {
+   "horizon_same_as": null,
+   "horizon_text": null,
+   "horizons": null,
+   "id": "P13",
+   "name": "Long reserve backstop draws and years below target",
    "section": "Path metrics (needed to produce M1 and M4)",
    "status": "active",
    "unit_tags": [],
