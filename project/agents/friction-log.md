@@ -51,3 +51,9 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Instruction: `results/final-run/how-to-run.md`, step 7 (`validation.md` copied from the previous record).
 - Happened: the run 2 record's `validation.md` is committed empty (0 bytes); no check notices. Not edited: older records are out of 212c's scope.
 - Cost: a few minutes. Suggest: restore it from the run 2 validator output, or note the gap in that folder. Status: open
+
+### 2026-11-30 · 212c · code
+- Instruction: `project/agents/brief-template.md` (run `build_lane_plan.py` after editing a header); the brief's Checks.
+- Happened: I changed the brief's status, did not run the generator, and merged; `check_agent_docs.py` and the project tests passed on the stale tree, and only the `fast` job on `main` failed. `project/lane-plan.html` is not in a code brief's Touches, so the merge rule and the header rule pull apart.
+- Cost: a red check on `main` and a second push.
+- Suggest: allow the generated lane plan and agent table in every brief's merge rule, and have the doc check run the generator's `--check`. Status: open

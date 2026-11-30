@@ -85,7 +85,8 @@ Change report
   results/final-run/2026-11-29-run2/validation.md is committed empty.
   `run_accept` defaults to true in model-checks.yml; a default of false would remove the 5 h trap.
   The run 2 record counts "31 jobs" where its CPU counts add to 32.
-- Instruction friction: two entries (guide step 6 without run_accept=false; empty validation.md in run 2)
+- Instruction friction: three entries (guide step 6 without run_accept=false; empty validation.md in run 2; stale lane plan passes the local doc check)
+- After the merge: the `fast` check on main 79f06184 failed (run 46373721306) at the lane plan step: the status change in this brief left project/lane-plan.html stale, and I had not run build_lane_plan.py. Site deploy passed. Fix: one regenerated line in project/lane-plan.html, outside Touches.
 - Verification: validate_outputs.py on both decoded files PASS (0 errors, 12 warnings); check_agent_docs.py exit 0; tests/project 40 passed; the decode command now in the guide run on both logs gives the printed sha256; diff inside Touches. Not run: model suites, accept.sh, converge, any new full run (out of scope).
 - Overview sections likely needing an update: wherever the overview names the baseline run: point at results/final-run/README.md
 - Commit / branch: f6ff25f8 and the report commit after it; brief/212-check-runs-and-baseline. Brief 212 merged, ready to retire.
