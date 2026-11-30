@@ -75,7 +75,7 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Cost: a second author approval, a rework and a second model-suite run.
 ### 2026-11-30 · 209c · code
 - Instruction: the claude.ai plugin copy of the `wdt-code` skill, and the register row checklist (`project/agents/agent-guru.md`).
-- Happened: the plugin copy still points to `docs/agents/code.md` (as in 211c). The checklist covers a register row, not a lever: a `levers.json` entry must be in `build_gbr.py`'s layout and needs `levers_sha256` re-pinned too (tripwire `DIFFERS pack`).
+- Happened: the plugin copy still names the old docs/agents folder for the code guide (as in 211c). The checklist covers a register row, not a lever: a `levers.json` entry must be in `build_gbr.py`'s layout and needs `levers_sha256` re-pinned too (tripwire `DIFFERS pack`).
 - Cost: one failed tripwire run. Suggest: name both in the checklist.
 
 ### 2026-11-30 · 209c · code
