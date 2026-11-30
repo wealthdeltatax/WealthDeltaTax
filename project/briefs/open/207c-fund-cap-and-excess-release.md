@@ -1,6 +1,6 @@
 # 207: Fund cap and excess release (switch, default off)
 
-- **Status:** hold; specification ruled 2026-11-30; the author starts the code group
+- **Status:** underway; specification ruled 2026-11-30; Agent 2 on `brief/207c-fund-cap`
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2
