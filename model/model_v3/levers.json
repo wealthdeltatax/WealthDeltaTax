@@ -578,6 +578,7 @@
         "stamp_shares"
       ]
     },
+    "wealth_eta": {"cgt": "I-D15a", "iht": "I-D15b", "stamp_duties": "I-D15c", "income_tax": "I-D15d", "nics": "I-D15e"},
     "payer_taxes": [
       "cgt",
       "iht"

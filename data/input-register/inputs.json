@@ -1,5 +1,5 @@
 {
- "count": 319,
+ "count": 324,
  "inputs": [
   {
    "central": 5.94,
@@ -2017,6 +2017,66 @@
    "nulls": {},
    "sources": [],
    "unit": "£ m"
+  },
+  {
+   "central": 0.5,
+   "coverage": "UK, tax years 2000-01 to 2020-21; applied to the GBR pack",
+   "high": 1,
+   "id": "I-D15a",
+   "input": "Elasticity `eta` of capital gains tax receipts (share of GDP) to household wealth over GDP (D15; retired-tax switch, M1d, M1e)",
+   "judgement": true,
+   "low": 0,
+   "nulls": {},
+   "sources": [],
+   "unit": "elasticity"
+  },
+  {
+   "central": 0.5,
+   "coverage": "UK, tax years 2000-01 to 2020-21; applied to the GBR pack",
+   "high": 1,
+   "id": "I-D15b",
+   "input": "Elasticity `eta` of inheritance tax receipts (share of GDP) to household wealth over GDP (D15; retired-tax switch, M1d, M1e)",
+   "judgement": true,
+   "low": 0,
+   "nulls": {},
+   "sources": [],
+   "unit": "elasticity"
+  },
+  {
+   "central": 0.5,
+   "coverage": "UK, tax years 2000-01 to 2020-21; applied to the GBR pack",
+   "high": 1,
+   "id": "I-D15c",
+   "input": "Elasticity `eta` of stamp duties (property and share lines summed) receipts (share of GDP) to household wealth over GDP (D15; retired-tax switch, M1d, M1e)",
+   "judgement": true,
+   "low": 0,
+   "nulls": {},
+   "sources": [],
+   "unit": "elasticity"
+  },
+  {
+   "central": 0.5,
+   "coverage": "UK, tax years 2000-01 to 2020-21; applied to the GBR pack",
+   "high": 1,
+   "id": "I-D15d",
+   "input": "Elasticity `eta` of income tax receipts (share of GDP) to household wealth over GDP (D15; retired-tax switch, M1d, M1e)",
+   "judgement": true,
+   "low": 0,
+   "nulls": {},
+   "sources": [],
+   "unit": "elasticity"
+  },
+  {
+   "central": 0.5,
+   "coverage": "UK, tax years 2000-01 to 2020-21; applied to the GBR pack",
+   "high": 1,
+   "id": "I-D15e",
+   "input": "Elasticity `eta` of National Insurance receipts (share of GDP) to household wealth over GDP (D15; retired-tax switch, M1d, M1e)",
+   "judgement": true,
+   "low": 0,
+   "nulls": {},
+   "sources": [],
+   "unit": "elasticity"
   },
   {
    "central": 11,

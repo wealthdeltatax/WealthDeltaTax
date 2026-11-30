@@ -159,6 +159,11 @@ inputs:
   I-D14f: {unit: pct, decimals: 0, display_unit: "% of fund", scale: 1}
   I-D14g: {unit: count, decimals: 0, display_unit: "year", scale: 1, note: "a calendar year held fixed; shown as a plain integer, not a duration"}
   I-D14h: {unit: gbp_m, decimals: 0, display_unit: "£m", scale: 1}
+  I-D15a: {unit: coefficient, decimals: 1, display_unit: "elasticity", scale: 1}
+  I-D15b: {unit: coefficient, decimals: 1, display_unit: "elasticity", scale: 1}
+  I-D15c: {unit: coefficient, decimals: 1, display_unit: "elasticity", scale: 1}
+  I-D15d: {unit: coefficient, decimals: 1, display_unit: "elasticity", scale: 1}
+  I-D15e: {unit: coefficient, decimals: 1, display_unit: "elasticity", scale: 1}
   I-W1a: {unit: pp_per_year, decimals: 0, display_unit: "percentage points a year", scale: 1}
   I-W1b: {unit: pp_per_year, decimals: 1, display_unit: "percentage points a year", scale: 1}
   I-W1c: {unit: pp_per_year, decimals: 1, display_unit: "percentage points a year", scale: 1}
