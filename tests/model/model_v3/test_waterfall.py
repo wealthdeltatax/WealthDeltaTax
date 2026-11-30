@@ -1,0 +1,159 @@
+"""Tests for core/waterfall.py (brief 213c, swf-redesign.md sections 3, 4 and the year of 6; the six cases of OA-20261130-04): the order refunds, S, L, surplus; the L backstop apart by purpose;
+the failure events; the cap flag; the 208c hook stub; the refusals. Numpy only. Hand numbers: r = 0, a given A = 4 so S* = L* = 12 (s = l = 3), one path."""
+import inspect
+
+import numpy as np
+import pytest
+
+from model_v3.core import fund_design as fd
+from model_v3.core import revenue as rv
+from model_v3.core import waterfall as wf
+
+
+def run(rec, ref, A=4.0, S0=0.0, L0=0.0, cfg=None, hook=None, **k):
+    rec, ref = np.array(rec, float)[:, None], np.array(ref, float)[:, None]
+    return wf.waterfall_fund(rec, ref, np.zeros_like(rec), cfg=cfg, hook=hook, A=np.full_like(rec, A), S0=S0, L0=L0, **k)
+
+
+def at(f, key, t):
+    return float(f[key][t, 0])
+
+
+def yr(f, key):
+    return int(f[key + '_year'][0])
+
+
+class Hook:
+    def __init__(self, D, Delta=0.0, planned=0.0, extra=0.0):
+        self.D, self.Delta, self.pl, self.ex = np.array([D]), np.array([Delta]), np.array([planned]), np.array([extra])
+
+    def demand(self, t):
+        return self.D, self.Delta
+
+    def after(self, t, residual, S, L, surplus):
+        return self.pl, self.ex
+
+
+def test_switch_is_off_by_default_and_a_design_and_waterfall_are_exclusive():
+    assert inspect.signature(rv.revenue).parameters['waterfall'].default is None
+    assert inspect.signature(rv.revenue).parameters['design'].default is None
+
+
+def test_case_1_ordinary_year_refunds_paid_both_restored_surplus_released():
+    f = run([10], [2], S0=24.0, L0=24.0, cfg=dict(s=3, l=3), A=8.0)                 # A = 8: S* = L* = 24
+    assert at(f, 'S', 0) == 24 and at(f, 'L', 0) == 24 and at(f, 'release', 0) == pytest.approx(8.0)
+    assert at(f, 'paidS', 0) == 2 and at(f, 'paidL', 0) == 0 and at(f, 'unpaid', 0) == 0
+    assert all(yr(f, e) == 0 for e in wf.EVENTS)
+
+
+def test_case_2_s_below_target_is_refilled_before_l_and_l_tops_it_up_only_for_the_shortfall():
+    f = run([6], [2], S0=10.0, L0=12.0)                                              # S 8 after the refund, cash 6: S takes 4 (first), the rest 2 is surplus
+    assert at(f, 'S', 0) == 12 and at(f, 'dL_S', 0) == 0 and at(f, 'L', 0) == 12 and at(f, 'release', 0) == pytest.approx(2.0)
+    g = run([6], [2], S0=10.0, L0=6.0)                                               # same, L short: S is restored first, only the cash left goes to L
+    assert at(g, 'S', 0) == 12 and at(g, 'L', 0) == 8 and at(g, 'release', 0) == 0 and yr(g, 'l_below') == 1 and yr(g, 's_below') == 0
+    h = run([4], [2], S0=4.0, L0=14.0)                                               # S 2, cash 4 -> S 6, short 6 -> L tops S up by 6: S at target, a flag, L below its target
+    assert at(h, 'S', 0) == 12 and at(h, 'dL_S', 0) == 6 and at(h, 'L', 0) == 8 and yr(h, 'l_tops_s') == 1 and yr(h, 's_below') == 0 and yr(h, 'l_below') == 1
+
+
+def test_case_3_s_empty_l_pays_refunds_a_flag_then_residual_restores_s_before_l():
+    f = run([10, 6], [6, 0], S0=0.0, L0=12.0)
+    assert at(f, 'paidL', 0) == 6 and at(f, 'dL_refund', 0) == 6 and at(f, 'unpaid', 0) == 0      # L pays the refunds: a dated flag, not a failure
+    assert yr(f, 's_empty') == 1 and yr(f, 'l_backstop') == 1 and yr(f, 'refund_unpaid') == 0
+    assert at(f, 'S', 0) == 12 and at(f, 'L', 0) == 4 and at(f, 'dL_S', 0) == 2                   # cash 10 to S first, L tops the last 2 up
+    assert at(f, 'dL_refund', 1) == 0 and at(f, 'S', 1) == 12 and at(f, 'L', 1) == 10             # year 2: no refunds from L; the cash 6 refills L (S is already at target)
+
+
+def test_case_4_persistent_weak_receipts_warnings_but_no_false_failure_while_refunds_are_paid():
+    f = run([2] * 12, [4] * 12, S0=12.0, L0=12.0)                                    # the stock falls 2 a year, S held at target while L lasts
+    assert yr(f, 'l_below') == 1 and yr(f, 's_below') == 7                            # L runs out in year 6 (12 - 2 a year), S falls short in year 7
+    assert yr(f, 'refund_unpaid') == 12 and (f['unpaid'][:11] == 0).all()             # unpaid only when S and L cannot meet the year's refunds: S holds 2 at the start of year 12
+    assert at(f, 'S', 0) == 12 and at(f, 'L', 0) == 10
+    assert yr(f, 'political') == 0
+
+
+def test_case_5_severe_shock_unpaid_refund_is_a_fund_failure_carried_and_paid_first():
+    f = run([4, 4, 4, 20], [4, 40, 4, 4], S0=12.0, L0=12.0)
+    assert yr(f, 'refund_unpaid') == 2 and at(f, 'unpaid', 1) == 16                   # 40 due, 24 in S and L
+    assert at(f, 'carried_paid', 1) == 4 and at(f, 'S', 1) == 0 and at(f, 'L', 1) == 0
+    assert at(f, 'unpaid', 2) == 16                                                   # year 3: 4 + 12 carried, S and L are empty
+    assert at(f, 'carried_paid', 3) == 16 and at(f, 'S', 3) == 4                      # year 4: the carried refund is paid first from the year's cash, S restored from what is left
+
+
+def test_case_6_l_draw_for_replacement_is_apart_from_l_draw_for_refunds_and_a_shortfall_is_political():
+    f = run([4], [0], S0=12.0, L0=12.0, hook=Hook(D=5.0))
+    assert at(f, 'repl_paid', 0) == 5 and at(f, 'dL_repl', 0) == 1 and at(f, 'dL_refund', 0) == 0 and at(f, 'L', 0) == 11
+    g = run([4], [0], S0=12.0, L0=0.0, hook=Hook(D=5.0))
+    assert at(g, 'unmet', 0) == 1 and yr(g, 'political') == 1 and yr(g, 'refund_unpaid') == 0 and yr(g, 'cost_unpaid') == 0   # political, not a fund failure
+    p = run([0], [0], S0=12.0, L0=12.0, hook=Hook(D=0.0, planned=3.0))
+    assert at(p, 'dL_plan', 0) == 3 and at(p, 'dL_repl', 0) == 0                      # the planned draw is its own record (208c fills the hook)
+
+
+def test_l_target_is_the_larger_of_l_a_and_n_times_the_revenue_replaced():
+    f = run([4], [0], S0=12.0, L0=12.0, cfg=dict(n=3.0), hook=Hook(D=5.0, Delta=2.0))
+    assert at(f, 'Lt', 0) == 21.0                                                     # max(3 x 4, 3 x 7)
+    assert run([4], [0], S0=12.0, L0=12.0, cfg=dict(n=3.0))['Lt'][0, 0] == 12.0      # no hook: D = Delta = 0, plain 3 A
+
+
+def test_cap_flag_true_releases_the_surplus_false_holds_it_in_l_and_reports_it():
+    on = run([30], [0], S0=12.0, L0=12.0)
+    assert at(on, 'release', 0) == 30 and at(on, 'stock', 0) == 24 and at(on, 'L_above', 0) == 0
+    off = run([30], [0], S0=12.0, L0=12.0, cfg=dict(cap=False))
+    assert at(off, 'release', 0) == 0 and at(off, 'L', 0) == 42 and at(off, 'L_above', 0) == 30 and at(off, 'surplus', 0) == 30
+
+
+def test_operating_costs_paid_from_cash_then_l_unpaid_is_a_fund_failure_and_zero_by_default():
+    gdp = np.full((2, 1), 100.0)
+    f = wf.waterfall_fund(np.full((2, 1), 4.0), np.zeros((2, 1)), np.zeros((2, 1)), gdp, dict(o=6.0), A=np.full((2, 1), 4.0), S0=12.0, L0=0.0)
+    assert at(f, 'cost_paid', 0) == 4 and at(f, 'cost_unpaid', 0) == 2 and yr(f, 'cost_unpaid') == 1 and yr(f, 'refund_unpaid') == 0
+    assert (run([4], [0], S0=12.0, L0=12.0)['cost_paid'] == 0).all()
+
+
+@pytest.mark.parametrize('cap', [True, False])
+def test_budget_identity_cap_invariant_and_release_sign_on_random_paths(cap):
+    rng = np.random.default_rng(4)
+    T, P = 40, 8
+    ref = np.abs(1.0 + 1.0 * rng.standard_normal((T, P)))
+    rec = ref + 2.0 + 2.0 * rng.standard_normal((T, P))
+    r = 0.02 + 0.08 * rng.standard_normal((T, P))
+    f = wf.waterfall_fund(rec, ref, r, cfg=dict(cap=cap, a='A2'))
+    assert (f['release'] >= 0).all() and (f['unpaid'] >= -1e-12).all() and (f['L'] >= -1e-9).all() and (f['S'] >= -1e-9).all()
+    if cap:
+        assert f['cap_violations'].sum() == 0 and (f['stock'] <= f['cap'] + 1e-9).all()
+    prev = np.vstack([np.zeros((1, P)), f['stock'][:-1]])
+    out = f['paidS'] + f['paidL'] + f['carried_paid'] + f['cost_paid'] + f['repl_paid'] + f['release']
+    assert np.allclose(f['stock'], prev * (1.0 + r) + rec - out)                      # nothing leaves the fund but refunds, costs, replacement and the release
+
+
+def test_5_then_6_and_6_then_5_leave_the_same_stock_on_the_constant_path():
+    D = Hook(D=5.0)
+    a = run([10] * 6, [2] * 6, S0=12.0, L0=12.0, hook=D)
+    b = run([10] * 6, [2] * 6, S0=12.0, L0=12.0, hook=D, swap56=True)
+    assert np.allclose(a['S'], b['S']) and np.allclose(a['L'], b['L']) and np.allclose(a['release'], b['release'])
+
+
+def test_s_b_without_refunds_is_refused_not_a_zero_target():
+    net = np.full((10, 2), 2.0)
+    for fn in (lambda: fd.capped_fund(net, np.zeros((10, 2)), dict(s_b=1.5)), lambda: fd.capped_fund(net, np.zeros((10, 2)), dict(s_b=1.5), np.zeros((10, 2))),
+               lambda: wf.waterfall_fund(net, np.zeros((10, 2)), np.zeros((10, 2)), cfg=dict(s_b=1.5))):
+        with pytest.raises(ValueError):
+            fn()
+
+
+def test_refusals_household_ledger_shapes_and_values():
+    z = np.zeros((5, 1))
+    with pytest.raises(ValueError, match='214c'):
+        wf.waterfall_fund(z + 1, z, z, led={'rc': {}})
+    with pytest.raises(ValueError):
+        wf.waterfall_fund(z + 1, np.zeros((4, 1)), z)
+    for bad in (dict(n=-1.0), dict(o=-1.0), dict(a='A4')):
+        with pytest.raises(ValueError):
+            wf.check(bad)
+    with pytest.raises(ValueError):
+        wf.waterfall_fund(z + 1, z, z, cfg=dict(o=1.0))                               # o > 0 needs gdp
+
+
+def test_fund_view_carries_fund_keys_and_the_failure_years():
+    f = wf.waterfall_view(run([4, 4, 4, 20], [4, 40, 4, 4], S0=12.0, L0=12.0))
+    for k in ('S', 'R', 'A', 'rr', 'srr', 'fill', 'srr_fill', 'unfilled', 'ring_year', 'insolvent_year', 'unmet_year'):
+        assert k in f
+    assert int(f['insolvent_year'][0]) == 2 and np.array_equal(f['S'], f['stock'])

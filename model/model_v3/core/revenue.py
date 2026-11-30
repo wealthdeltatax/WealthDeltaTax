@@ -34,6 +34,7 @@ import numpy as np
 
 from model_v3.core import fund_design as fd
 from model_v3.core import kernel as K
+from model_v3.core import waterfall as wf
 from model_v3.core import pack as pk
 
 
@@ -404,9 +405,9 @@ def window_mean(x, gdp, lo, hi):
     return np.where(den > 0, (x * gdp * m).sum(axis=0) / np.where(den > 0, den, 1.0), np.nan)
 
 
-def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horizon=10, safe=None, safe_share=0.0, unfilled_after=90, design=None):
+def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horizon=10, safe=None, safe_share=0.0, unfilled_after=90, design=None, waterfall=None):
     """All the lines of one run. `run` is run_lines' result, gdp0 the base-year GDP (billions), levy the corporate levy (percent of GDP, constant),
-    rec the retired taxes' receipts (taxes()), g the (T, P) real returns, `design` the capped fund of fund_design.py (207c; None, the default, keeps `fund()`), E_pct reference expenditure over GDP (percent), c consumption. Percent of GDP unless
+    rec the retired taxes' receipts (taxes()), g the (T, P) real returns, `design` the capped fund of fund_design.py (207c; None, the default, keeps `fund()`), `waterfall` the 213c waterfall fund (None keeps the above; a dict of settings, key `hook` 208c's interface), E_pct reference expenditure over GDP (percent), c consumption. Percent of GDP unless
     named otherwise: M1a, M1b, M1c, M1d, M1 (= M1a + M1b + M1c - M1d), B1a to B1d, the fund (S, R, fill), P1, P3 to P7b, and the short and long windows."""
     T, P = g.shape
     gdp = run['gdp_index'] * gdp0
@@ -419,7 +420,11 @@ def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horiz
         if safe_share > 0.0 and safe is None:
             raise ValueError('safe returns are needed when safe_share > 0')
         led = dict(rec=led['rec'], rc={**led['rc'], 'net_financial': led['rc']['net_financial'] + (1.0 - safe_share) * lev, 'safe': safe_share * lev}, rk={**led['rk'], 'safe': np.zeros((T, P)) if safe is None else np.asarray(safe, float)})
-    f = fund(wdt + lev, E_pct / 100.0 * gdp, g, ms, ml, a_window, safe, safe_share, unfilled_after, led) if design is None else \
+    if design is not None and waterfall is not None:
+        raise ValueError('design (207c) and waterfall (213c) are two fund switches: set one')
+    wcfg = dict(waterfall or {})                                                         # 213c: the waterfall fund on gross receipts and gross refunds, off by default; `hook` is 208c's interface
+    f = wf.waterfall_view(wf.waterfall_fund(wdt + lev - run['refund'], -run['refund'], g, gdp, wcfg, wcfg.pop('hook', None), safe, safe_share, unfilled_after, led)) if waterfall is not None else \
+        fund(wdt + lev, E_pct / 100.0 * gdp, g, ms, ml, a_window, safe, safe_share, unfilled_after, led) if design is None else \
         fd.fund_view(fd.capped_fund(wdt + lev, g, design, -run['refund'], safe, safe_share, unfilled_after, led))      # 207c: the capped fund, off by default; the household ledger is refused there
     S, Sp = f['S'], np.vstack([np.zeros((1, P)), f['S'][:-1]])
     m1a, m1b, m1c = 100 * wdt / gdp, np.full((T, P), float(levy)), 100 * (Sp * f['rr'] - (S - Sp)) / gdp

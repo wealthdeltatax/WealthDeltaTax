@@ -53,6 +53,23 @@ def reserve_unit(net, d, refund=None):
     return rolling(np.maximum(net, 0.0), 1 if d['a'] == 'A1' else int(d['w']))
 
 
+def stress_target(refund, s_b):
+    """S* as `s_b` times the largest refund of the last STRESS years (T, P). No refund series, or one with no refund in it, is a ValueError: 207c set the target to zero silently."""
+    if refund is None or not np.any(np.asarray(refund, float) > 0.0):
+        raise ValueError('s_b needs a refund series with refunds in it (the household arm books them inside the tax line)')
+    return s_b * rolling(np.maximum(np.asarray(refund, float), 0.0), STRESS, 'max')
+
+
+def mix_return(r, safe=None, safe_share=0.0):
+    """The fund's return: `r` mixed with `safe` by `safe_share`, as `fund()` does."""
+    r = np.asarray(r, float)
+    if safe_share <= 0.0:
+        return r
+    if safe is None:
+        raise ValueError('safe returns are needed when safe_share > 0')
+    return (1.0 - safe_share) * r + safe_share * np.asarray(safe, float)
+
+
 def capped_fund(net, r, design=None, refund=None, safe=None, safe_share=0.0, unfilled_after=90, led=None):
     """The capped fund, paths across (T, P). `net` the net receipts into the fund, `r` the asset return (a fraction; mixed with `safe` by `safe_share` as `fund()` does).
     Returns S (the short reserve), L, stock (S + L after release), A, S_target, L_target, cap, release, Lbar, fill (1-based, 0 never), srr_fill, unfilled, and per path
@@ -62,13 +79,9 @@ def capped_fund(net, r, design=None, refund=None, safe=None, safe_share=0.0, unf
     d = check(design)
     net = np.asarray(net, float)
     T, P = net.shape
-    r = np.asarray(r, float)
-    if safe_share > 0.0:
-        if safe is None:
-            raise ValueError('safe returns are needed when safe_share > 0')
-        r = (1.0 - safe_share) * r + safe_share * np.asarray(safe, float)
+    r = mix_return(r, safe, safe_share)
     A = reserve_unit(net, d, refund)
-    big = None if d['s_b'] is None else d['s_b'] * rolling(np.maximum(np.asarray(refund if refund is not None else np.zeros((T, P)), float), 0.0), STRESS, 'max')
+    big = None if d['s_b'] is None else stress_target(refund, d['s_b'])
     z = lambda: np.zeros((T, P))
     S, L, stock, st, lt, cap, rel = z(), z(), z(), z(), z(), z(), z()
     Sp, Lp, cp = np.zeros(P), np.zeros(P), np.zeros(P)
