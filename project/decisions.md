@@ -2,6 +2,12 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-11-30: 188g SWF redesign specification, draft 1 (not yet ruled)
+- `model-specs/swf-redesign.md`: A (current receipts, trailing mean with window w, or mean refund), short reserve sized by a multiple of A or a stress-year refund (months of outflow is the same option rescaled), long reserve with a smoothed pause test, cap at (s + l) A with release of the excess, one percentage rule for all taxes with a cash bound and a pause below p and resume above r, the retired-tax switch per tax, outcomes (replacement time headline), report-only realism check.
+- Guru proposals, author may overrule: A as a 5-year trailing mean; step as a share of the original (D2); pause 0.75 of the long target, resume 1.0, no maximum pause; cuts only while the short reserve is at target; the state starts paused so the fill is the first pause; fixed GDP share for the four taxes with no wealth link.
+- Cap and release: no novelty claim (210r); precedents are for the destination of the excess, none moves an existing stock out. Council choosing the order: novel, no precedent.
+- F1 changes meaning under the cash bound (long-reserve exhaustion, not cut speed); kept as a secondary check. Open for the author: the feasibility rule and the step definition. Not asked: the author's example (six in 10 years) is 0.7 to 0.8 points of GDP a year and may not be reachable. Briefs 207c to 209c stay on hold until the author rules and the guru revises them.
+
 ## 2026-11-27: 176c speed-up bench and the rules every speed-up follows
 - `model/studies/run-cost/bench.py` (`run`, `compare`, `list`): best-of-2 times and result hashes per case; `compare` says `identical: yes/no`, exits 1 on a difference and refuses a different CPU model, numpy version or numerics setting unless `--force`. Rules in `project/agents/reference/code/speedup.md` (21 lines); `results/speedup/ledger.md` seeded with 6 rows from 150c.
 - Author ruling (option 2): the default set is `eval_hh_20`, `eval_leg_20`, `root_1_20` (best times 12.6 + 3.0 + 25.9 = 41.5 s; a whole `run` 131 s); `tornado_1sched_20` and `level1_1sched_1000` are on request (`--cases`). Five cases took 5.2 min against the criterion of under 3.
