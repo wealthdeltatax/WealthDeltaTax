@@ -1,0 +1,50 @@
+# 217: Screening sweep of the new fund and replacement rule
+
+- **Status:** hold; waits for 216c
+- **Agent:** 6
+- **Needs:** 216c
+- **Length:** 2
+- **Author/date:** K. Ogata with the guru, 2026-11-30
+- **Depends on:** 216c
+- **Read:** `model-specs/swf-redesign.md` sections 4, 6, 9, 11 and 12; `results/wiring/` and `results/replacement-time/` reports; `results/fund-cap/early_check.py` (the driver pattern); `results/feasibility-map/` (the old rule's failure)
+
+## Goal
+Draw the boundary the author wants to see: for each yearly cut x, what replacement time and what failures result, with failing runs shown. A 200-path directional screen, not tail probabilities and not the first official run.
+
+## Decisions (author, 2026-11-30)
+Sweep x from 1% to 10%, every whole percent if run time allows; include failing runs; the measures may change as results arrive, with the events recorded per path, the 75% figure reported beside any new measure with the reason, and the rules and the measures not changed in one comparison; no central x is needed.
+
+## Design
+One driver script, `results/screening/sweep.py`, that runs a grid and writes one JSON of per-point results and the per-path event records (so a new measure is computed offline without rerunning).
+- Stage 1 (first session): x in {1, 2, 5, 10}; n in {0 (plain 3 A), 1, 3}; extra-cut case E0 to E3; p = 0.75; both arms; `median_mid`; 200 paths, seed 20261118. That is 48 points a arm. Report replacement time T(0.5), T(0.9), T(1.0) for the six and for all nine, the fill period, the fund failure share, the political failure share, paused years, the L backstop draws.
+- Stage 2 (second session): fill around the stage 1 boundary: every whole x in 1 to 10, p in {0.5, 0.75, 0.9, 1.0}, n in {0, 1, 2, 3, 5}, as the run time allows (the ceiling is 640 points a arm; say which were run and why). Change one family of settings at a time.
+- Tables: replacement time by x and case; both failure shares by x (with the 75% line); the effect of n and p; the fill period; the schedules in which the fund stops being able to pay refunds, if any. State plainly where the old rule's boundary moves.
+- Label the whole as exploratory. Do not recommend a central x; say where each reading breaks.
+
+## Touches
+`results/screening/` (driver, JSON, report), `results/speedup/ledger.md`, `project/agents/friction-log.md` (append only), `project/lane-plan.html` and the agent table in `project/STATUS.md` (generated; only if this header changes). No model code.
+
+## Acceptance criteria
+- Stage 1 table complete for both arms, with the per-path event records saved.
+- The report states the run time and the size; stage 2 lists the points run.
+- No rule or measure changed between two compared points; any new measure comes with its reason and the 75% figure beside it.
+
+## Checks to run
+`python -I project/tools/check_agent_docs.py`; the driver's own smoke at 20 paths before the full run. No model suite: no model code changes.
+
+## Out of scope
+Changing any rule or the model; the first official run; tail probabilities.
+
+## Open questions
+None.
+
+## Implementation notes
+<!-- progress:start -->
+- **Done:**
+- **Next:**
+- **Decisions:**
+- **Gotchas:**
+- **Resume:** (branch `brief/217-screening-sweep`; `git fetch origin brief/217-screening-sweep:refs/remotes/origin/brief/217-screening-sweep`)
+- **Not run:**
+- **State:** hold
+<!-- progress:end -->

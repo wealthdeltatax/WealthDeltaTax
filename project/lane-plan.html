@@ -261,21 +261,27 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "208c (Percentage-cut replacement rule and replac…)" },
-    { id: "3", name: "Agent 3", note: "" },
-    { id: "4", name: "Agent 4", note: "209c (Retired-tax switch)" },
-    { id: "5", name: "Agent 5", note: "" },
-    { id: "6", name: "Agent 6", note: "" },
-    { id: "O", name: "OpenAI agent (notes only)", note: "" },
-    { id: "E", name: "You · decisions", note: "decisions for 208c" },
+    { id: "2", name: "Agent 2", note: "208c (Planned-cut replacement rule, extra cuts a…)" },
+    { id: "3", name: "Agent 3", note: "213c (Fund waterfall, the L backstop and the fai…), then 216c" },
+    { id: "4", name: "Agent 4", note: "209c (Retired-tax switch), then 214c" },
+    { id: "5", name: "Agent 5", note: "215c (Output ids that exist only with a switch o…)" },
+    { id: "6", name: "Agent 6", note: "217c (Screening sweep of the new fund and replac…)" },
+    { id: "O", name: "OpenAI agent (notes only)", note: "218r (What the fund costs to run)" },
+    { id: "E", name: "You · decisions", note: "" },
     { id: "G", name: "Held", note: "" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-    { id: "208c", lane: "2", at: 0, len: 2, st: "author", t: "Percentage-cut replacement rule and replacement time as the headline outcome", needs: [], why: "Replace the one-tax-at-a-time trigger with the one rule of the specification: each eligible tax is cut by a fixed share `m_k x` of its original base per year, scaled to the cash bound, gated by the pause and by `S >= S*`.", files: "A new model/model_v3/core/replacement.py (budget 250; row in…" },
-    { id: "209c", lane: "4", at: 0, len: 1, st: "under", t: "Retired-tax switch: taxes that follow household wealth (per tax)", needs: [], why: "A per-tax switch: each retired tax stays at a fixed share of GDP (default) or follows household wealth with an elasticity `eta_k`.", files: "model/model_v3/core/revenue.py (M1e base only, switch hook),…" }
+    { id: "208c", lane: "2", at: 0, len: 2, st: "hold", t: "Planned-cut replacement rule, extra cuts and replacement time (rewritten 2026-11-30)", needs: [{ id: "213c" }], why: "Build the replacement rule the author restated on 2026-11-30: a planned cut of a fixed share of the original each year, drawn from L when revenue is short, with an optional extra cut from surplus, a fill period before the first cut, and a pause on L.", files: "model/model_v3/core/replacement.py (layer L1, budget 250), m…" },
+    { id: "209c", lane: "4", at: 0, len: 1, st: "under", t: "Retired-tax switch: taxes that follow household wealth (per tax)", needs: [], why: "A per-tax switch: each retired tax stays at a fixed share of GDP (default) or follows household wealth with an elasticity `eta_k`.", files: "model/model_v3/core/revenue.py (M1e base only, switch hook),…" },
+    { id: "213c", lane: "3", at: 0, len: 2, st: "ready", t: "Fund waterfall, the L backstop and the failure events (switch, default off)", needs: [], why: "Replace the 207c fund year with the ruled waterfall: refunds paid gross and first from S then L, receipts, operating costs, S restored (L tops up), committed replacement from L if needed, L refilled; with the failure events recorded as the specification's table.", files: "model/model_v3/core/fund_design.py (108 of 250 lines; a new…" },
+    { id: "214c", lane: "4", at: 0, len: 1, st: "ready", t: "Household arm: report refunds as their own series", needs: [{ id: "209c", soft: true }], why: "The household arm books refunds inside its tax line, so `run['refund']` is zero there and the waterfall (213c), A3 and `s_b` cannot read gross refunds on the arm the headline uses.", files: "Where the netting is found (expected model/model_v3/core/hou…" },
+    { id: "215c", lane: "5", at: 0, len: 1, st: "ready", t: "Output ids that exist only with a switch on (manifest and validator)", needs: [], why: "The new fund and replacement outputs cannot be added to the manifest as things stand: V7 requires every manifest id in a `--final` file, so ids that exist only when a switch is on would fail a final run with the switches off.", files: "model-specs/outputs.yml, model-specs/metrics.md, model/tools…" },
+    { id: "216c", lane: "3", at: 0, len: 1, st: "hold", t: "Wire the waterfall fund and the replacement rule to the runner", needs: [{ id: "213c" }, { id: "208c" }, { id: "214c" }, { id: "215c" }], why: "No run reaches the new switches today.", files: "model/model_v3/runner/runner.py (396 lines: check its budget…" },
+    { id: "217c", lane: "6", at: 0, len: 2, st: "hold", t: "Screening sweep of the new fund and replacement rule", needs: [{ id: "216c" }], why: "Draw the boundary the author wants to see: for each yearly cut x, what replacement time and what failures result, with failing runs shown.", files: "results/screening/ (driver, JSON, report), results/speedup/l…" },
+    { id: "218r", lane: "O", at: 0, len: 1, st: "ready", t: "What the fund costs to run: evidence for the operating-cost setting", needs: [], why: "The waterfall pays operating costs first, because the fund cannot function without them (author, 2026-11-30).", files: "project/inbox/from-openai/ (one note) and project/inbox/inde…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -403,8 +409,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     // todo:start
     {"id": "skills", "t": "Re-upload the five role skills to your claude.ai account", "tag": "now", "when": "Before the next agent session that loads a role skill", "why": "The account copies of the role skills name guide paths that no longer exist (seen with `wdt-code` and `wdt-guru`). The repo copies are correct.", "steps": ["Upload the five `project/skills/*.skill` files to your claude.ai account, replacing the old copies"], "qs": []},
     {"id": "branches", "t": "Delete the old remote branches", "tag": "now", "when": "Housekeeping; the guru never deletes remote branches", "why": "Merged and abandoned `brief/*` branches clutter the repository. Only you delete remote branches.", "steps": ["`git fetch --prune origin`", "`git branch -r --merged origin/main` lists the merged ones", "Delete those on GitHub (Branches page) or `git push origin --delete <name>`; keep `inbox/openai` and any branch of a brief that is not yet merged"], "qs": []},
-    {"id": "tag", "t": "Tag the legacy models", "tag": "later", "when": "Any time", "why": "Mark the last commit with the legacy models before the clean-up as `legacy-models-2026-11`.", "steps": ["`git tag legacy-models-2026-11 <commit>` then `git push origin legacy-models-2026-11`"], "qs": []},
-    {"id": "208c", "t": "208c: Percentage-cut replacement rule and replac…", "tag": "decision", "when": "Needed for 208c", "why": "Replace the one-tax-at-a-time trigger with the one rule of the specification: each eligible tax is cut by a fixed share `m_k x` of its original base per year, scaled to the cash bound, gated by the pause and by `S >= S*`.", "steps": [], "qs": ["When the short reserve S is empty may the long reserve L pay refunds (the OpenAI notes say you said yes. The specification and your 207c ruling say no)?", "Is all of the excess above the cap released or a fixed percentage of it (OpenAI note 03 says a percentage)?", "What is the central cut a year x (208c report 6.3: the grid is 1 2 5 10 per cent)?"], "bar": "208c"}
+    {"id": "tag", "t": "Tag the legacy models", "tag": "later", "when": "Any time", "why": "Mark the last commit with the legacy models before the clean-up as `legacy-models-2026-11`.", "steps": ["`git tag legacy-models-2026-11 <commit>` then `git push origin legacy-models-2026-11`"], "qs": []}
   // todo:end
   ];
   var TODO_BY_ID = {}, TODO_BY_BAR = {};

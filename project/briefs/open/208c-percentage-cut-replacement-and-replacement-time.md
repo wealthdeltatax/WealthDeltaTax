@@ -1,53 +1,57 @@
-# 208: Percentage-cut replacement rule and replacement time as the headline outcome
+# 208: Planned-cut replacement rule, extra cuts and replacement time (rewritten 2026-11-30)
 
-- **Status:** author; 2026-11-30: rule built on `brief/208-percentage-cut-replacement`, not merged; waits for your answers and the guru amendment text for the new output ids
+- **Status:** hold; waits for 213c (the fund hook it implements); the code exists on `brief/208-percentage-cut-replacement`, written against the cash bound that is now withdrawn
 - **Agent:** 2
-- **Needs:** none
-- **Asks:** When the short reserve S is empty may the long reserve L pay refunds (the OpenAI notes say you said yes. The specification and your 207c ruling say no)?; Is all of the excess above the cap released or a fixed percentage of it (OpenAI note 03 says a percentage)?; What is the central cut a year x (208c report 6.3: the grid is 1 2 5 10 per cent)?
+- **Needs:** 213c
 - **Length:** 2
 - **Author/date:** K. Ogata with the guru, 2026-11-30
-- **Depends on:** 207c, 204r (precedents), 206r (bands)
-- **Read:** `model-specs/swf-redesign.md` sections 6, 7, 9 and 11; `model-specs/metrics.md` M1e, P2, P3, P5, F1; `model-specs/outputs.yml` (header and the P5 and OF1 entries); `model/model_v3/core/revenue.py` M1e trigger; the 207c fund state (`release`, `Lbar`)
+- **Depends on:** 213c, 204r (precedents), 206r (bands)
+- **Read:** `model-specs/swf-redesign.md` sections 4, 6, 7, 9 and 11; `results/replacement-time/report.md` and `core/replacement.py` on the branch (reuse the state, T_G(q) and the nine bases); the 213c hook protocol in `core/fund_design.py` (or `core/waterfall.py`); `model-specs/metrics.md` M1e, P3, P5, F1
 
 ## Goal
-Replace the one-tax-at-a-time trigger with the one rule of the specification: each eligible tax is cut by a fixed share `m_k x` of its original base per year, scaled to the cash bound, gated by the pause and by `S >= S*`. Add replacement time as the headline outcome. Behind a switch, off by default (the current trigger stays).
+Build the replacement rule the author restated on 2026-11-30: a planned cut of a fixed share of the original each year, drawn from L when revenue is short, with an optional extra cut from surplus, a fill period before the first cut, and a pause on L. Report replacement time. Behind a switch, off by default (the M1e trigger stays).
+
+## Decisions (author, 2026-11-30)
+x% a year, 1 to 10 (1% is 100 years), every whole percent if run time allows; the planned cut is not bounded by the cash of the year; for modelling all revenue above L cuts further taxes; no cut until S and L are both at 100% of target, once; pause on L at year end below p of target (0.5 to 1.0); failing to replace cut taxes is a political failure, not a fund failure; the example figures are guesses.
 
 ## Design
-Section 6, all of it, with D2 as the only step form (author, 2026-11-30: a fixed percentage of the original).
-- State `phi_k`, `paused`, council vector `m_k`, phase rule (`theta = 1.0`), `x` grid 1, 2, 5, 10%, `p`, `r`, optional maximum pause.
-- Cash bound `H_t` and `X_t`, pro rata scaling; a gap `H_t < 0` is drawn from L and counted in P3 when L cannot cover it.
-- Income tax, NI and VAT are retirable lines with base receipts from the held series (174r, 206r, the IFS sheet); the six keep the M1e levels.
-- Outcomes per section 9: `T_G(q)` for q in 0.5, 0.9, 1.0 and G in the six, all nine, each tax; paused years; longest pause; share of paths not reaching q by year 100 (a stated marker). P5 is `T(1.0)`. F1 stays a secondary check with the confirmed thresholds.
-- The author's example (six at 10%, then income tax at `m = 0.1`) is a test of shape only: its figures are guesses and are not targets.
+Section 6 steps 5 to 7 and sections 4 and 9; step 1 to 6 are 213c's. This brief implements the hook 213c defines.
+- State: phi_k per tax, the council vector m_k and phase rule, `started` (the fill period over), `paused`. `demand(t)` gives D_t = sum phi_k b_k(t) and Delta_t, the cost of the next planned step if it would be made. `after(t, ...)` makes the planned step if started and not paused (phi_k += m_k x, capped at 1), draws any shortfall from L, then the extra cut.
+- Extra cut cases E0 none, E1 all surplus (the author's modelling rule, central), E2 five-year mean surplus, E3 only if L meets its new target. Delta_phi = X / sum_k b_k(t) pro rata; unspent surplus stays in L (213c `cap` false for E0, E2, E3).
+- Political failure: a committed amount D_t that L cannot cover is recorded (size, years) and counted in P3; never carried as fund debt.
+- Taxes, bases and phase rule as the branch (six, then income tax, NI and VAT, theta 1.0; the bases from `data/country-packs/GBR/receipts.csv`). The wealth switch (209c) is separate.
+- Outcomes: section 9 (replacement time T_G(q), fill period, pauses, political failure). The ids are 215c's; this brief returns them under working names in `r['repl']`.
+- Remove from the branch: the cash bound `Delta_max = max(0, X - D)`, the resume level `r` and the maximum pause (rows retired in the register, pins re-set). Keep: the nine bases, `Replacement` state, T_G(q), the shape check of the author's example (figures are guesses, not targets).
 
 ## Touches
-A new `model/model_v3/core/replacement.py` (budget 250; row in `architecture.md` 6.1 and 5.1), `model/model_v3/core/revenue.py` (switch hook only), `model/model_v3/runner/out_revenue.py` (56 lines; new ids), `model-specs/outputs.yml` and the output validator and manifest amendment it needs (the agent names the files and asks the guru for the amendment text, as 086c did), `tests/model/model_v3/conftest.py` and `test_groups.py`, a new `tests/model/model_v3/test_replacement.py`, `data/input-register/inputs.md` with the register row checklist (rows: `x`, `m_k`, `p`, `r`, maximum pause, `theta`, phase rule), `results/replacement-time/` (report), `results/speedup/ledger.md`.
+`model/model_v3/core/replacement.py` (layer L1, budget 250), `model/model_v3/core/revenue.py` (hook only), `tests/model/model_v3/conftest.py`, `test_groups.py`, `test_replacement.py`, `model-specs/inputs.md` and the register files by the checklist in `project/agents/agent-guru.md` (rows: `x`, `m_k`, `p`, `theta`, extra-cut case, phase rule; retire `r` and max pause; re-pin the tripwire hash and the register count), `results/replacement-time/` (update the report), `results/speedup/ledger.md`, `project/lane-plan.html` and the agent table in `project/STATUS.md` (generated; only if this header changes). Not the outputs manifest, validator or runner (215c, 216c).
 
 ## Inputs and early check
-Rows added here; base receipts for income tax, NI, VAT must exist in the pack or the register (check first; a missing one needs its own research or data brief, stop and report). Early check, stop and report the numbers if it misses: with the Proposed defaults at `median_mid`, the year `Phi_six` reaches 0.5; if no step is made in 100 years, stop.
+Start the branch work by rebasing `brief/208-percentage-cut-replacement` onto main once 213c has merged (its 207c commits are duplicates and drop out; if the rebase needs a judgement call stop and say `NEEDS THE AUTHOR`). Early check, stop and report the numbers if it misses: with the Proposed defaults (p 0.75, n 3, E1) at `median_mid`, legacy arm and household arm (after 214c), 200 paths, report the year both reserves fill, the year Phi_six reaches 0.5 and the share of paths that do not; if no step is made in 100 years, stop. The earlier early check (cash-bound rule) does not carry over; say so in the report.
 
 ## Acceptance criteria
-- Switch off: all outputs byte-identical (`cmp`).
-- Switch on: P3 is zero on the constant path at the central setting; the fund never breaches S; `phi_k` in [0, 1] and non-decreasing; a constant economy gives a smooth schedule (a synthetic check as CK1).
-- The example reproduced in shape with the council inputs, and its replacement time reported as measured.
-- New ids validated and in the manifest; register rows pass the checklist; time against the budgets.
+- Switch off: byte-identical to main.
+- Constant economy (CK1): fill period, then a planned step of exactly m_k x of the original a year; phi in [0, 1] and non-decreasing; no fund failure.
+- A test per case E0 to E3; a test that a shock to L pauses cuts and recovery resumes them without restarting the fill period; a test that an L-exhausting year records a political failure and no unpaid refund; a test that no cut is made before both reserves are at 100%.
+- T_G(q) for the six, all nine and each tax; the share of paths that never reach q is a stated marker.
+- Register rows pass the checklist; time against the budgets.
 
 ## Checks to run
-As 207c, plus `--final` validation of a smoke output with the new ids.
+As 213c, plus the shape check of the author's example.
 
 ## Out of scope
-The fund cap and release (207c); the wealth-following switch (209c); the household arm; the first official run.
+Fund steps 1 to 6 (213c); ids and validator (215c); runner (216c); the sweep (217c); the wealth switch.
 
 ## Open questions
-The base receipts and series for income tax, NI and VAT, if not already in the pack. Values of `m_k` for NI and VAT (the author's example gives income tax only): use `m = 0.1` as the placeholder and label it.
+Values of `m_k` for NI and VAT (the author gave income tax only): keep the 0.1 placeholder and label it. Whether the planned and extra cut share one pro rata base is the guru's placement (Proposed).
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
+- **Done:** (the branch has block 1 under the old cash bound: not reusable as it stands)
+- **Next:** wait for 213c; then rebase the branch and rebuild steps 5 to 7
 - **Decisions:**
 - **Gotchas:**
-- **Resume:**
+- **Resume:** (branch `brief/208-percentage-cut-replacement`; `git fetch origin brief/208-percentage-cut-replacement:refs/remotes/origin/brief/208-percentage-cut-replacement`)
 - **Not run:**
-- **State:** draft
+- **State:** hold
 <!-- progress:end -->
