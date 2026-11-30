@@ -1,6 +1,6 @@
 # The redesigned sovereign wealth fund: specification
 
-Brief 188g, draft 1 for the author's rulings (2026-11-30). No model change. Briefs 207c (fund, cap, release), 208c (replacement rule, replacement time) and 209c (retired-tax switch) implement it, each behind a switch that is off by default. Evidence: `research/notes/` (OA-20261127-01 to 03, OA-20261129-01, 02, 07, 09, 174r, 206r). Web figures in the OpenAI notes are unverified unless marked; the FDIC and Botswana figures were spot-checked on 2026-11-27 (`project/decisions.md`).
+Brief 188g, ruled by the author on 2026-11-30 (feasibility rule confirmed; step is a fixed share of the original). No model change. Briefs 207c (fund, cap, release), 208c (replacement rule, replacement time) and 209c (retired-tax switch) implement it, each behind a switch that is off by default. Evidence: `research/notes/` (OA-20261127-01 to 03, OA-20261129-01, 02, 07, 09, 174r, 206r). Web figures in the OpenAI notes are unverified unless marked; the FDIC and Botswana figures were spot-checked on 2026-11-27 (`project/decisions.md`).
 
 Labels. **Rule**: the author has ruled. **Proposed**: the guru's default, the author may overrule. **Grid**: tested, not chosen. Each choice names its precedent or says none exists.
 
@@ -55,14 +55,9 @@ Taxes. Phase one, the six double-counting taxes: corporation tax, council tax, b
 
 The author's rule (2026-11-29): cut x% a year; pause if the long reserve falls below a threshold; resume when it recovers; the cut is bounded by the cash from revenue and the fund release.
 
-Step (Grid; the author's ask is open, section 12). Wanted step for tax k, with council multiplier m_k (default 1):
+Step (Rule, author 2026-11-30: a fixed percentage of the original). Wanted step for tax k, with council multiplier m_k (default 1): phi_k += m_k x, capped at 1. Tax k is fully replaced in 1/(m_k x) years if never held back; 50% takes 0.5/(m_k x) years. A step as a share of the remaining tax is not modelled (it never reaches zero); it would be a later labelled alternative only if the author asks.
 
-| Form | Update | Reaches 100% | Time to 50% / to 90% |
-|---|---|---|---|
-| D2, share of the original | phi_k += m_k x, capped at 1 | in 1/x years | 0.5/x, 0.9/x years |
-| D1, share of the remaining | phi_k += m_k x (1 - phi_k) | never | ln 2 / -ln(1 - x), ln 10 / -ln(1 - x) years |
-
-x grid. D1: 1.4, 4, 9, 22% (half-lives 49, 17, 7.3, 2.8 years; 90% in 163, 56, 24, 9.3 years). D2: 1, 2, 5, 10% (100, 50, 20, 10 years). Precedent (204r): staged cuts are fixed percentage-point steps on a legislated schedule (Ireland corporation tax 32 to 12.5% in five annual steps; UK 30 to 19% over nine years; Canada GST 7 to 5% in two; UK employee NIC 12 to 8% in 2024). As a share of the remaining rate a step ran from 0.8% to 22%, UK corporation tax mostly 4 to 9%. The author's example, income tax halved over 50 years, is 1% of the original a year (D2) or about 1.4% of the remaining (D1), below every precedent step.
+x grid (Grid): 1, 2, 5, 10% of the original a year (100, 50, 20, 10 years). The author's figures for x are guesses and carry no weight: the grid, not the example, sets the range. Precedent (204r): staged cuts are fixed percentage-point steps on a legislated schedule (Ireland corporation tax 32 to 12.5% in five annual steps; UK 30 to 19% over nine years; Canada GST 7 to 5% in two; UK employee NIC 12 to 8% in 2024). As a share of the remaining rate a step ran from 0.8% to 22%, UK corporation tax mostly 4 to 9%. The author's example, income tax halved over 50 years, is 1% of the original a year, or about 1.4% of the remaining tax, below every precedent step as a share of the remaining rate; the author calls it a guess.
 
 Cash bound (Rule, 2026-11-29; mechanics Proposed). Recurring headroom H_t = R_t - sum_k phi_k(t-1) b_k(t), with R_t = M1a + M1b + M1c (P2). Affordable new cut: Delta_max = max(0, H_t) + X_t. Wanted new cut: N_t = sum_k (new phi_k) b_k(t). Made: every wanted step is scaled by min(1, Delta_max / N_t), pro rata across eligible taxes. If H_t < 0, the shortfall is drawn from L (section 4); P3 counts any year in which L cannot cover it. A cut is permanent while X_t is a stock excess or flow: a permanent cut funded by a one-off release is paid for later by L, and the cost shows in P7a, P7b and the pauses. It is measured, not forbidden.
 
@@ -77,12 +72,12 @@ Order and control (204r). No general order rule exists (not smallest or least po
 | Smallest first | one tax at a time, ascending by receipts: the current M1e trigger as a comparator | Grid |
 | Simultaneous | all nine eligible from the start | Grid |
 
-Phase two opens when Phi_six >= theta, theta in {0.9, 1.0}; 1.0 is possible only under D2. Phi_G(t) = sum_{k in G} phi_k b_k(0) / sum_{k in G} b_k(0), weighted by base-year receipts.
+Phase two opens when Phi_six >= theta, theta = 1.0 (Proposed; 0.9 as a Grid alternative). Phi_G(t) = sum_{k in G} phi_k b_k(0) / sum_{k in G} b_k(0), weighted by base-year receipts.
 
 The four separable design variables, as the model sets them: the source of each cut (revenue headroom H_t and release X_t); the formula that authorises a step (the cash bound and the gates: not paused, S >= S*); the authority that picks the next tax (the council vector and phase rule); the route for pausing or reversing (p, r, m). Reversal (re-imposing a tax) is not modelled; it appears as the share of paths where L reaches zero (P7a). Governance of the escape clause (who declares a pause, publication, duration, return procedure; whether the release is automatic or suspendable by a budget vote) is for the RATES paper, not the model. Evidence: Alberta's fund had inflows stopped and income diverted; Chile's rule was revised and suspended in 2010; Alaska's principal is constitutionally protected, its earnings reserve is not.
 
 ## 7. The author's example as a test case
-Six taxes replaced over 10 years (D2, x = 10%), then income tax halved over 50 years (m = 0.1, so 1% a year, 50 steps). Arithmetic check: the seven receipt lines of the six total 8.11% of GDP at 2025-26 (`metrics.md` M1e), so 10% of the original is a cut of 0.81 points of GDP a year for ten years, against net receipts M1a that start near 10 points and fall toward 7 (`median_mid`, decisions 2026-11-25). The cash bound will bind, and the example may not be reachable at x = 10%. 208c reproduces it with the council inputs and reports the replacement time it actually gets.
+The author's numbers are illustrative guesses (2026-11-30): the example tests that the council inputs can express a staged path, not what the path should be, and no figure in it is a target. Six taxes replaced over 10 years (x = 10%), then income tax halved over 50 years (m = 0.1, so 1% a year, 50 steps). Arithmetic check: the seven receipt lines of the six total 8.11% of GDP at 2025-26 (`metrics.md` M1e), so 10% of the original is a cut of 0.81 points of GDP a year for ten years, against net receipts M1a that start near 10 points and fall toward 7 (`median_mid`, decisions 2026-11-25). The cash bound may bind. 208c reproduces the shape with the council inputs and reports the replacement time it actually gets.
 
 ## 8. Retired-tax switch (209c)
 Default (Rule, 2026-11-26): every retired tax stays at a fixed share of GDP, b_k(t) = b_k(0) GDP_t / GDP_0. Switch, per tax: b_k(t) = b_k(0) (GDP_t / GDP_0) (w_t / w_0)^eta_k, where w = household wealth over GDP on the same path. eta_k = 0 is the default.
@@ -98,7 +93,7 @@ The evidence is about sign, not size: 14 of 81 tests were significant, about 4 e
 
 ## 9. Outcomes
 New ids and names are for 208c to assign in `outputs.yml`; these are the definitions.
-- Replacement time T_G(q): first year with Phi_G >= q, for q in {0.5, 0.9, 1.0} and G in {the six, all nine, each tax}. Per path; reported as median, P10, P90 over paths and the share of paths that do not reach q by year 100 (a stated marker, not a number). Under D1, T(1.0) does not exist: P5 (retirement year) is reported under D2 only and T(0.9) under both. This is the headline.
+- Replacement time T_G(q): first year with Phi_G >= q, for q in {0.5, 0.9, 1.0} and G in {the six, all nine, each tax}. Per path; reported as median, P10, P90 over paths and the share of paths that do not reach q by year 100 (a stated marker, not a number). P5 (retirement year) is T(1.0) for each tax. This is the headline.
 - Pause: paused years per path and the longest pause.
 - Fund: the cap invariant (zero violations), short-reserve breaches (zero is required), P7a and P7b, the release as % of GDP, P6 now bounded by the cap.
 - F1 and P3: secondary (section 11).
@@ -107,12 +102,13 @@ New ids and names are for 208c to assign in `outputs.yml`; these are the definit
 A stylised path must stay inside the historical bands (174r, 206r): typical year-to-year movement of 0.3 to 0.4 points of GDP for the six together and for income tax; trough-to-peak up to about 2.7 points for the six. It applies to the base paths b_k(t) under the section 8 switch, which can move with wealth; the policy cuts of section 6 are not history and are not held to it. Report the share of paths that leave the bands.
 
 ## 11. Feasibility rule
-Open (section 12). View: F1, the share of paths with P3 = 0, changes meaning. Under the cash bound a cut never exceeds the cash of the year it is made, so P3 above zero arises only when revenue later falls below the committed cuts and L cannot cover the gap. F1 therefore measures long-reserve exhaustion, not the speed of cuts. Keep it as a secondary reversal check with the thresholds already proposed (F1 at least 75%, M2 short at most 2.0, M4a short at least 0), not as a gate; the map `results/feasibility-map/` stays the evidence that the old rule failed.
+Confirmed by the author, 2026-11-30 (all three thresholds). F1, the share of paths with P3 = 0, changes meaning. Under the cash bound a cut never exceeds the cash of the year it is made, so P3 above zero arises only when revenue later falls below the committed cuts and L cannot cover the gap. F1 therefore measures long-reserve exhaustion, not the speed of cuts. Rule: a secondary reversal check with F1 at least 75%, M2 short at most 2.0, M4a short at least 0, not a gate; the map `results/feasibility-map/` stays the evidence that the old rule failed.
 
-## 12. Open questions for the author
-1. Confirm the feasibility rule: F1 at least 75%, M2 short at most 2.0, M4a short at least 0, as a secondary check under replacement time. View: yes, with F1 read as in section 11.
-2. Is the council's step a percentage of the tax still remaining (D1) or a fixed share of the original (D2)? View: D2 as the central case. Every legislated precedent is a fixed percentage-point step; D2 gives a retirement year (P5) and a finite replacement time; D1 never reaches zero and needs a 90% convention. Test D1 as the labelled alternative.
-3. Not asked, for the author's eye: the example in section 7 implies cuts of about 0.7 to 0.8 points of GDP a year for ten years; the cash bound may make it unreachable.
+## 12. Questions answered by the author (2026-11-30)
+1. Feasibility rule: F1 at least 75%, M2 short at most 2.0, M4a short at least 0, as a secondary check under replacement time (section 11). Agreed.
+2. Council step: a fixed percentage of the original (section 6). Agreed.
+3. The author's example figures are guesses: nothing in the model or the tests relies on them (section 7).
+No question for the author remains in this specification.
 
 ## 13. First checks (stop and report if missed)
 1. 207c: with the switch on at `median_mid`, A, C and the fill year against the v2 fill years (3 and 7) and the 23 to 31% of GDP capped stock; the cap invariant holds in every year of every path.

@@ -1,32 +1,52 @@
 # 208: Percentage-cut replacement rule and replacement time as the headline outcome
 
-- **Status:** hold; waits for the 188g specification and 207c
+- **Status:** hold; specification ruled 2026-11-30; waits for 207c
 - **Agent:** 2
-- **Needs:** 188g, 207c
+- **Needs:** 207c
 - **Length:** 2
-- **Author/date:** K. Ogata with the guru, 2026-11-29. A placeholder: the rule is fixed by 188g
-- **Depends on:** 188g, 207c, 204r (precedents for step size and order), 206r (the historical bands)
-- **Read:** the 188g specification once written; `model-specs/metrics.md` M1e, P2, P3, P5; `project/decisions.md` entries of 2026-11-25 and 2026-11-29
+- **Author/date:** K. Ogata with the guru, 2026-11-30
+- **Depends on:** 207c, 204r (precedents), 206r (bands)
+- **Read:** `model-specs/swf-redesign.md` sections 6, 7, 9 and 11; `model-specs/metrics.md` M1e, P2, P3, P5, F1; `model-specs/outputs.yml` (header and the P5 and OF1 entries); `model/model_v3/core/revenue.py` M1e trigger; the 207c fund state (`release`, `Lbar`)
 
 ## Goal
-Replace the one-tax-at-a-time trigger with one rule for all taxes: each year the released relief reduces each tax by a percentage set by the governing council (weights as 188g defines), the six double-counting taxes first and income tax, NI and VAT after, the long reserve smoothing the pace. Add replacement time (the retirement year of each tax, P5, and the time to a given share replaced) as the headline outcome by schedule and scenario; F1 becomes a secondary check.
+Replace the one-tax-at-a-time trigger with the one rule of the specification: each eligible tax is cut by a fixed share `m_k x` of its original base per year, scaled to the cash bound, gated by the pause and by `S >= S*`. Add replacement time as the headline outcome. Behind a switch, off by default (the current trigger stays).
 
-## Evidence from the research (2026-11-29)
-- The author's mechanical rule: x% a year per tax, bounded by cash from revenue plus the fund release, paused when the long reserve is below a threshold, resumed when it recovers; all taxes (the six, then income tax, NI, VAT) follow one rule, the long reserve smooths. Council weights divide the relief; the council's order is a labelled option set (no precedent exists for taxpayers choosing the order, 204r).
-- Step size: precedent steps are 0.8% to 22% of the remaining rate (UK corporation tax 4 to 9%); the author's example is about 1.4% a year. Test both definitions (share of the remaining tax, share of the original) over that range.
-- Pause: one threshold against a lower pause and higher resume level; an optional maximum pause. Precedent: schedules are suspended under stress (Estonia, Kansas, Australia, Sweden); North Carolina's automatic revenue trigger is the nearest.
-- Outcome ids: replacement time per tax (P5) and the time to a given share replaced; add the number of paused years and the longest pause. F1 is secondary (the feasibility rule is open in 188g).
-- Realism check against history: typical movement 0.3 to 0.4 points of GDP a year for the six together and for income tax (206r); a stylised run must stay inside it.
-- Notes: see the list in 188g.
+## Design
+Section 6, all of it, with D2 as the only step form (author, 2026-11-30: a fixed percentage of the original).
+- State `phi_k`, `paused`, council vector `m_k`, phase rule (`theta = 1.0`), `x` grid 1, 2, 5, 10%, `p`, `r`, optional maximum pause.
+- Cash bound `H_t` and `X_t`, pro rata scaling; a gap `H_t < 0` is drawn from L and counted in P3 when L cannot cover it.
+- Income tax, NI and VAT are retirable lines with base receipts from the held series (174r, 206r, the IFS sheet); the six keep the M1e levels.
+- Outcomes per section 9: `T_G(q)` for q in 0.5, 0.9, 1.0 and G in the six, all nine, each tax; paused years; longest pause; share of paths not reaching q by year 100 (a stated marker). P5 is `T(1.0)`. F1 stays a secondary check with the confirmed thresholds.
+- The author's example (six at 10%, then income tax at `m = 0.1`) is a test of shape only: its figures are guesses and are not targets.
 
-## Method (to be fixed by 188g)
-1. The rule as a switch (off by default: the current trigger stays); the weights as a labelled option set; income tax, NI and VAT as retirable lines with their base receipts from the held series.
-2. New outcome ids in `model-specs/outputs.yml`, hooks and the validator; the feasibility rule as 188g settles it (the author's open question).
-3. Tests: with the switch off all outputs byte-identical; with it on, P3 (no shortfall) holds and the fund never breaches the short reserve.
-4. A synthetic check (as CK1) for the staged path: a constant economy gives a smooth schedule, and the author's example (six in 10 years, then income tax halved over 50) is reproducible with the council inputs.
+## Touches
+A new `model/model_v3/core/replacement.py` (budget 250; row in `architecture.md` 6.1 and 5.1), `model/model_v3/core/revenue.py` (switch hook only), `model/model_v3/runner/out_revenue.py` (56 lines; new ids), `model-specs/outputs.yml` and the output validator and manifest amendment it needs (the agent names the files and asks the guru for the amendment text, as 086c did), `tests/model/model_v3/conftest.py` and `test_groups.py`, a new `tests/model/model_v3/test_replacement.py`, `data/input-register/inputs.md` with the register row checklist (rows: `x`, `m_k`, `p`, `r`, maximum pause, `theta`, phase rule), `results/replacement-time/` (report), `results/speedup/ledger.md`.
+
+## Inputs and early check
+Rows added here; base receipts for income tax, NI, VAT must exist in the pack or the register (check first; a missing one needs its own research or data brief, stop and report). Early check, stop and report the numbers if it misses: with the Proposed defaults at `median_mid`, the year `Phi_six` reaches 0.5; if no step is made in 100 years, stop.
 
 ## Acceptance criteria
-- To be set by 188g; at minimum switch-off byte identity, P3 zero, the new ids validated, the example reproduced, tests, time against the budgets.
+- Switch off: all outputs byte-identical (`cmp`).
+- Switch on: P3 is zero on the constant path at the central setting; the fund never breaches S; `phi_k` in [0, 1] and non-decreasing; a constant economy gives a smooth schedule (a synthetic check as CK1).
+- The example reproduced in shape with the council inputs, and its replacement time reported as measured.
+- New ids validated and in the manifest; register rows pass the checklist; time against the budgets.
+
+## Checks to run
+As 207c, plus `--final` validation of a smoke output with the new ids.
 
 ## Out of scope
-The wealth-following switch (209c); changing the household arm; the first official run.
+The fund cap and release (207c); the wealth-following switch (209c); the household arm; the first official run.
+
+## Open questions
+The base receipts and series for income tax, NI and VAT, if not already in the pack. Values of `m_k` for NI and VAT (the author's example gives income tax only): use `m = 0.1` as the placeholder and label it.
+
+## Implementation notes
+<!-- progress:start -->
+- **Done:**
+- **Next:**
+- **Decisions:**
+- **Gotchas:**
+- **Resume:**
+- **Not run:**
+- **State:** draft
+<!-- progress:end -->

@@ -1,10 +1,9 @@
 # 188: SWF redesign specification
 
-- **Status:** underway; released by the author 2026-11-29; given to Agent 2 by the author 2026-11-30, who writes the specification in parts (the code group 207c to 209c waits on it); no branch pushed yet
+- **Status:** done; retired 2026-11-30 (specification written and ruled by the author the same day)
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2
-- **Asks:** confirm the feasibility rule (F1 at least 75%, M2 short at most 2.0, M4a short at least 0); is the council's step a percentage of the tax still remaining or a fixed share of the original (precedent steps are 0.8 to 22% of the remaining rate, your 50-year halving is about 1.4% a year)
 - **Author/date:** K. Ogata with the guru, 2026-11-27
 - **Depends on:** 179c (it names what is left to speed up; the specification does not wait for the kernel spike). Evidence to read: the OpenAI precedent notes in `research/notes/` (OA-20261127-01 to 03) and the 2026-11-25 SWF terms in `project/decisions.md`.
 
@@ -33,8 +32,8 @@ Any change to `model/`; running anything.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Resume:**
-- **State:** draft
+- **Done:** `model-specs/swf-redesign.md` (14 sections); decisions entry 2026-11-30. Author rulings 2026-11-30: feasibility rule confirmed (F1 at least 75%, M2 short at most 2.0, M4a short at least 0, as a secondary check); step is a fixed share of the original (D2). The author's example figures are guesses and carry no weight. Retired-tax switch settled as per tax with an eta grid. Briefs 207c, 208c, 209c rewritten with Touches, register rows, inputs and acceptance.
+- **Next:** none; the author starts the code group.
+- **Resume:** merged to `main`.
+- **State:** done
 <!-- progress:end -->

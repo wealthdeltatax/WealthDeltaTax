@@ -1,31 +1,53 @@
 # 207: Fund cap and excess release (switch, default off)
 
-- **Status:** hold; waits for the 188g specification (200c and the repo tidy, 211c, have merged; the author starts the code group)
+- **Status:** hold; specification ruled 2026-11-30; the author starts the code group
 - **Agent:** 2
-- **Needs:** 188g
+- **Needs:** none
 - **Length:** 2
-- **Author/date:** K. Ogata with the guru, 2026-11-29. A placeholder: the goal and method are fixed by 188g, which defines A, the cap and the release rule
-- **Depends on:** 188g (the specification), 200c (batched walk: this changes the same loop), 205r and 206r (evidence for A)
-- **Read:** the 188g specification once written; `project/decisions.md` entries of 2026-11-25 (fund capped, release reading 1 to 4) and 2026-11-29; `model-specs/architecture.md` sections 2 and 3
+- **Author/date:** K. Ogata with the guru, 2026-11-30
+- **Depends on:** 200c (merged: the batched walk this changes), 205r and 206r (evidence for A)
+- **Read:** `model-specs/swf-redesign.md` sections 1 to 5, 9 and 13; `project/decisions.md` entries of 2026-11-25 (fund capped, release readings) and 2026-11-30; `model-specs/architecture.md` 2.5 and 5.1; `model/model_v3/core/revenue.py` `fund()`; `tests/model/model_v3/conftest.py`
 
 ## Goal
-Implement the fund as 188g specifies it: the short and long reserves sized by A, the fund capped at short plus long, every pound above the cap released to tax replacement. Behind a switch that is off by default, so every existing output stays byte-identical with the switch off.
+Implement the fund as the specification sets it: A with three options, the short and long reserves as `s A` and `l A`, the cap `(s + l) A`, the excess above the cap released each year. Behind a switch that is off by default, so every existing output is byte-identical with it off.
 
-## Evidence from the research (2026-11-29)
-- No precedent for a stock cap with an automatic sweep (185r: nearest Botswana, FDIC); the cap is a novelty to state as such.
-- A: options to build and compare are current receipts and a trailing mean with a window (205r: stock-tax receipts are smooth in calm years, fall in downturns, and the WDT taxes the annual change, so its receipts should be more volatile).
-- The short reserve must survive a refund spike (Canada's 2008 loss carry-back refunds were 14.2% of that year's corporate income tax): a stress case in the tests.
-- The release is bounded by the short reserve and feeds the pause rule of 208c; the long-reserve threshold for pausing is defined here or in 188g, and is the same object.
-- Notes: see the list in 188g (`research/notes/OA-20261127-01` to `03`, `OA-20261129-07` and `09`).
+## Design
+Follow `swf-redesign.md` sections 2 to 5; this brief adds no rule.
+- A options A1, A2 (window w), A3 (mean refund, window w). First read `fund()` and say which of A1 or A3 the code does today (the text of `metrics.md` P1 says refunds); the off path keeps today's behaviour.
+- Short target by `s A` or by `s_b` times the largest refund in the last 10 years; long target `l A`; smoothed level `Lbar` over `q` years is computed here and handed to 208c.
+- Cap invariant `S + L <= (s + l) A` at each year end after release; optional ratchet `delta`. Release `X_t` and the order of the year as section 5.
+- A refund S cannot pay is a recorded per-path event, never worked around.
+- Fund state gains `A`, `S_target`, `L_target`, `cap`, `release`, `Lbar`; 208c reads `release` and `Lbar`.
 
-## Method (to be fixed by 188g)
-1. Switch and the A options named in the specification; the cap and the release as new fields of the fund state; the release as an input to the replacement rule of 208c.
-2. With the switch off: all outputs byte-identical (proof as 193c and 195c did: before-file, `cmp`).
-3. With it on: the fund never exceeds the cap; the short reserve is never breached by the release (P3 and P7 style checks); new tests.
-4. Time cost reported against the quick and rough budgets (the redesign must not undo the speed-ups).
+## Touches
+`model/model_v3/core/revenue.py` (61 lines of room under its 520 budget: only the switch hook), a new `model/model_v3/core/fund_design.py` (budget 250, add its row to `architecture.md` 6.1 and the layer table 5.1), `tests/model/model_v3/conftest.py` (the LAYER row), `tests/model/model_v3/test_groups.py`, a new `tests/model/model_v3/test_fund_design.py`, `data/input-register/inputs.md` with the register row checklist of `project/agents/agent-guru.md` (new rows in the fund family: A option, `w`, `s`, `s_b`, `l`, `q`, `delta`; central `s = l = 3`, `w = 5`, `q = 3`, no ratchet; ranges as in the specification), `results/fund-cap/` (report), `results/speedup/ledger.md` (the time row). Do not touch `arm.py` (329 of 330 lines) or `switches.py` (195 of 200).
+
+## Inputs and early check
+Rows read: the rows above (none exist yet: this brief adds them); `fund()` inputs `ms`, `ml`, `a_window` today. Early check, stop and report the numbers if it misses: at `median_mid`, A, the cap and the fill year against the v2 fill years (3 and 7) and a capped stock of about 23 to 31% of GDP (decisions, 2026-11-25).
 
 ## Acceptance criteria
-- To be set by 188g; at minimum the switch-off byte identity, the cap invariant, tests, the ledger row for the run time, and decisions recorded.
+- Switch off: all outputs byte-identical (before-file, `cmp`, as 193c and 195c).
+- Switch on: the cap invariant holds in every year of every path; zero short-reserve breaches at the central setting; release is never negative.
+- A stress test: a refund spike equal to the stress year of section 3 does not breach S at `s_b = 1.5`.
+- The three A options and the ratchet each have a test; register rows pass the checklist.
+- Run time reported against the quick and rough budgets in the ledger; the redesign must not undo the speed-ups.
+
+## Checks to run
+`tests/model/data`, `tests/model/gate`, `tests/website/cards`, `tests/model/model_v3`, `tests/project`, each as a separate command; the early check; the switch-off `cmp`.
 
 ## Out of scope
-The replacement rule (208c) and the outcome ids (208c); the retired-tax switch (209c).
+The replacement rule and the outcome ids (208c); the retired-tax switch (209c); any change to the household arm.
+
+## Open questions
+Which of A1 or A3 `fund()` uses today (report, do not decide). Where the new core file sits in the layer table (the guru confirms).
+
+## Implementation notes
+<!-- progress:start -->
+- **Done:**
+- **Next:**
+- **Decisions:**
+- **Gotchas:**
+- **Resume:**
+- **Not run:**
+- **State:** draft
+<!-- progress:end -->
