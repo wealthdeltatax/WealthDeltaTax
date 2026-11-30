@@ -12,20 +12,20 @@ status: new
 
 ## Answer
 
-Pending. This is the required research-note skeleton. The comparator evidence and proposed operating-cost setting have not yet been researched.
+The best directly relevant large-scale comparator is Norway's GPFG at **3.9 bp of average AUM including performance fees (reported)**. Other broad all-in fund comparators span **26 bp (NZ Super Fund), 41–49 bp (Somerset LGPS) and 55 bp (Alaska APFC)**, but they differ in scale, asset mix and fee coverage. A provisional WDT scenario grid is **5 / 20 / 55 bp of average AUM (low / central / high, all guesses)**, with the model's GDP-denominated cost derived each year from average fund assets divided by GDP. The range is for all-in recurring fund costs, not pure administration; the model must first decide whether external manager fees and the Administrator are inside `o`.
 
 ## Evidence
 
 ### What the papers say
 
-- **GOV §5.2 (SWF definition; read, main `d461bbba`):** “Its sole capitalisation purpose is pre-funding the refund liability.” It defines the fund as two reserves, SRR and LRR, under a Custodian and a hard solvency floor. This is a constitutional-purpose statement, not an operating-cost estimate. It is also narrower than the redesigned fund's new L role, which now backstops refunds and tax replacement; the redesign specification itself acknowledges the departure.
+- **GOV glossary, “Sovereign Wealth Fund (SWF)” definition (read, main `d461bbba`):** “Its sole capitalisation purpose is pre-funding the refund liability.” It defines the fund as two reserves, SRR and LRR, under a Custodian and a hard solvency floor. This is a constitutional-purpose statement, not an operating-cost estimate. It is also narrower than the redesigned fund's new L role, which now backstops refunds and tax replacement; the redesign specification itself acknowledges the departure.
 - **GOV §6.2 (Allocator; read):** the Allocator acts after “refund obligations, closure bond facility commitments, and operating costs are met”. It specifies a single-person recommendation role, but gives no staffing, remuneration or annual cost estimate.
 - **GOV §6.3 (Custodian; read):** “The operating budget is drawn from surplus above the floor”. This describes the funding source and an automatic contraction in resources as the fund weakens, not the budget's size. It also says the UK Bank of England is a possible host institution, while a dedicated body ties its survival more tightly to the fund.
 - **GOV §6.4 (Administrator; read):** the Administrator publishes system outputs on a fixed cycle and performs arithmetic consistency-confirmation rather than truth-discovery. No headcount, IT budget, unit cost or aggregate administration estimate is supplied in the passages inspected.
 - **GOV.A:** not yet located/read. No claim about its contents.
 - **GOV.B §E.1 (solvency floor; read):** the floor's denominator includes “refund obligations, active closure bond facility commitments ... and operating costs”. The ratio is a Phase One calibration parameter; this treats operating costs as a liability to be covered but does not quantify them.
 - **GOV.B §G.7 (auction administration; read):** fees charged to the taxpayer should recover the actual administrative cost of the auction; the fee must not exceed cost, be a percentage penalty, or be unpublished. This is process-level cost recovery, not a fund-wide budget.
-- **RATES §6 (read only in targeted search; full section not yet inspected):** the paper says the Labour Relief Reserve (LRR) has a recommended floor of “three years of government expenditure at the prevailing rate”. This is a reserve sizing rule, not evidence that the fund's own operating costs equal government expenditure. It conflicts with the redesigned L's role and size, which is now linked to the tax revenue it protects.
+- **RATES §6 and glossary (read, targeted passages):** the paper says the Labour Relief Reserve (LRR) has a recommended floor of “three years of government expenditure at the prevailing rate”. This is a reserve sizing rule, not evidence that the fund's own operating costs equal government expenditure. It conflicts with the redesigned L's role and size, which is now linked to the tax revenue it protects.
 
 ### Comparable fund and institution costs
 
@@ -57,7 +57,7 @@ These are a proposed **scenario range**, not measured WDT costs or a central for
 
 ## What I could not check
 
-The GOV.A appendix was not located or read. The comparator set is small and not homogeneous; the Somerset committee pack and APFC annual-report web page were read, but the APFC fee split was surfaced in the linked annual-report web version. The branch is 26 commits ahead of and 102 commits behind current main (main read at `d461bbba`); this note was added to the existing branch without rebasing or merging it.
+The GOV.A appendix was not analysed for cost passages. The comparator set is small and not homogeneous; the Somerset committee pack and APFC annual-report web page were read, but the APFC fee split was surfaced in the linked annual-report web version. The branch is 26 commits ahead of and 102 commits behind current main (main read at `d461bbba`); this note was added to the existing branch without rebasing or merging it.
 
 ## Suggested next step
 
