@@ -53,7 +53,7 @@ None. Whether step 5 precedes step 6 is the guru's placement (Proposed): impleme
 - **Gotchas:** the checklist's tripwire step needs `git fetch --unshallow origin`; core_run needs `full=True` for a refund line in the legacy arm; the household arm has no gross refunds (refused until 214c).
 - **Resume:** (branch `brief/213-fund-waterfall`; `git fetch origin brief/213-fund-waterfall:refs/remotes/origin/brief/213-fund-waterfall`)
 - **Not run:** `quick`-size byte comparison (rough done); run-level timing of the switch on (not wired).
-- **State:** done; merge per AGENTS.md when the CI-equivalent run passes
+- **State:** brief 213c merged, ready to retire
 <!-- progress:end -->
 
 ```
@@ -66,8 +66,8 @@ Change report
 - Deviations from the brief: none in scope; the generated register files and cards were edited by the checklist; the walk with the hook was timed with a stub.
 - Risks / follow-ups: A1 fails the refund guarantee in 177 of 200 paths; the household arm needs 214c; no run reaches the switch until 216c.
 - Instruction friction: none new (the missing tripwire step in the checklist was already logged and is now in it).
-- Verification: early check at 200 paths (no stop: fill year 6, S empty in 1 of 200); data, gate, cards, project suites and the CI-equivalent `model_v3` run; whole `model_v3` including converge and split marks not run.
+- Verification: early check at 200 paths (no stop: fill year 6, S empty in 1 of 200); data, cards, project suites, gate (16, one deselected), tripwire PASS, the CI-equivalent `model_v3` run (513 passed, converge and split marks and the smoke file separately: 11 passed); whole `model_v3` including converge and split marks not run.
 - Overview sections likely needing an update: the fund (swf redesign status), register count 309 to 313, architecture budget totals.
-- Commit / branch: brief/213-fund-waterfall.
+- Commit / branch: brief/213-fund-waterfall, merged to main: brief 213c merged, ready to retire.
 ```
 
