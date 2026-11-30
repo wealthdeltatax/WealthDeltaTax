@@ -165,3 +165,18 @@ Entry format, newest at the bottom:
 - Problem: `run_accept` defaults to true (about 5 h on any dispatch that omits it); the merged file carries no run id or SHA; `2026-11-29-run2/validation.md` is committed empty (0 bytes); no local check runs `build_lane_plan.py --check`.
 - Suggested lane: c
 - Status: open
+
+### One grid walk fails identity I1 on household market paths
+- Found by: code / 209c, 2026-11-30
+- Where: `model/model_v3` household arm with `paths: True`, median saving, mid regime
+- Problem: at tau_0 0.04, tau_m 0.9, k_ln 2, ratio 0.25 with 200 paths (tornado stream) the walk raises "I1 fails: the book's family value is not the class total, or its pension is not the pension balance". Switch off; also on 44c6593. 50 paths pass.
+- Suggested lane: c
+- Status: open
+
+### Judgement rows I-D1h to I-D1p have no line in judgement-decisions.md
+- Found by: code / 209c, 2026-11-30
+- Where: `model-specs/inputs.md`, `model-specs/judgement-decisions.md`
+- Problem: 9 rows (I-D1h to I-D1p) have no decision line, although the register row checklist asks for one (pending) per judgement row.
+- Suggested lane: g
+- Status: open
+

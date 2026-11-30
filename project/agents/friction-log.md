@@ -73,3 +73,12 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Instruction: none: missing (a checklist for adding manifest ids, like the register row checklist in `project/agents/agent-guru.md`).
 - Happened: ids also have to reach `metrics.json`, the page cards, the tripwire `output_ids` value, the 2.10 table, id pins in the model tests and step 5 of `accept.sh`; the last is in no fast check ("no entry for OP8").
 - Cost: a second author approval, a rework and a second model-suite run.
+### 2026-11-30 · 209c · code
+- Instruction: the claude.ai plugin copy of the `wdt-code` skill, and the register row checklist (`project/agents/agent-guru.md`).
+- Happened: the plugin copy still points to `docs/agents/code.md` (as in 211c). The checklist covers a register row, not a lever: a `levers.json` entry must be in `build_gbr.py`'s layout and needs `levers_sha256` re-pinned too (tripwire `DIFFERS pack`).
+- Cost: one failed tripwire run. Suggest: name both in the checklist.
+
+### 2026-11-30 · 209c · code
+- Instruction: "Checks to run: As 207c" (`tests/model/gate`).
+- Happened: `test_real_repository_is_closed_today` runs `check_gate.py --all`, which did not finish here (killed at 300 s; its timeout is 3600 s). The other 16 pass in 4 s. The `converge or split` model_v3 tests also run for more than an hour on 2 cores.
+- Cost: two terminated runs. Suggest: name the deselection, or where these run.
