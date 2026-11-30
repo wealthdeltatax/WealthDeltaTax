@@ -1,6 +1,6 @@
 # 212: Check the full runs against the current baseline
 
-- **Status:** underway; given to Agent 5 by the author 2026-11-30; no branch pushed yet
+- **Status:** review; done 2026-11-30 (Agent 5), merged by its agent: run 46291247976 reproduces run 2, which stays the baseline; ready for the guru
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 1
@@ -49,11 +49,44 @@ Any change under `model/` or `.github/`; a new full run; `accept.sh`, `check_gat
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** step 1 (main `99af4e39`; since `7338ea5e` only `model/tools/run_suites.py` and a study script moved to `archive/`, neither can move an output); step 2 (29 runs, 3 dispatches, no other final-size run, no failure)
-- **Next:** step 3 once main's run 46370714025 `fast` job ends
-- **Decisions:** the decision rule above
-- **Gotchas:** artifacts expire 2026-12-13; a push to `main` cancels a running `fast` job, including the one a dispatch starts
-- **Resume:** branch `brief/212-check-runs-and-baseline`
-- **Not run:** steps 3 to 6
-- **State:** stage 1 pushed
+- **Done:** steps 1 to 6; checks; change report below
+- **Next:** guru review and retirement
+- **Decisions:** no difference, so run 2 (46250340949) stays the baseline
+- **Gotchas:** artifacts expire 2026-12-13
+- **Resume:** none
+- **Not run:** no model suite, no new full run (both per the brief)
+- **State:** record in `f6ff25f8`; branch `brief/212-check-runs-and-baseline`
 <!-- progress:end -->
+
+```
+Change report
+- Task: 212c, check the full runs against the current baseline
+- Outcome: no difference in `outputs` and the three input hashes equal, so run 2 stays the baseline; run 46291247976 reproduces it (merged files byte-equal).
+- Files changed:
+  results/final-run/2026-11-29-run3/ (new): outputs.json, validation.md, run-record.md (timings, CPUs, comparison, runs list)
+  results/final-run/README.md (new): names the baseline, table of records
+  results/final-run/how-to-run.md: steps 1, 3, 6, 7 and the run 2 footnote corrected
+  results/speedup/ledger.md: one row
+  project/agents/friction-log.md: two entries
+  this brief
+- What is different now: one file says which record is current; the read-back command in the guide no longer starts the accept job by omission.
+- New or changed interfaces: none
+- Acceptance criteria:
+  1 runs list: met. 32 runs from 46250340949 (30 found at the start, 2 reads by this brief): 9 success, 23 cancelled, 0 failed. Each cancellation is the `fast` concurrency group (annotation). Run 46313891183 also logs exit code 2, from the always-run job-line step after its checkout was cancelled. Final-size runs: 46250340949 and 46291247976 only.
+  2 both files read back: met. Read runs 46371963250 and 46372063767; each decoded file has the printed sha256 3ccd3955303d...e7c5 and 377,676 bytes; the run 2 read equals the committed file (cmp).
+  3 leaf comparison: met. outputs 12,640 leaves, run 56; none only in one file, none differ; no differing run key; inputs, levers and pack hashes equal; targets and validator lines equal.
+  4 run 3 folder and README committed, older records unchanged: met (no older record file in the diff; how-to-run.md is the guide).
+  5 decision rule: met. Outcome: run 2 stays the baseline.
+- Ground (step 1): main 99af4e39. Since 7338ea5e only model/tools/run_suites.py changed and one study script moved to archive/; neither can move an output, so the run speaks for this main. Pack, register, levers and manifest hashes recomputed there equal the run's.
+- Deviations from the brief: in the README table run 3 reads "reproduces the current record", neither of the two statuses the brief names, since it is not current and not superseded. The two follow-ups are not in project/brief-suggestions.md, which is outside Touches.
+- Risks / follow-ups:
+  200c's batched walk is on only up to 150 paths, so this run tests its identity at final size on the small evaluations (2-path map, non-support level 1 groups), not on the 10,000-path support group or the 1,000-path roots, which take the old loop.
+  The merged file carries no run id or SHA, so equal files from two runs cannot be told apart by content; the artifact ids in the read logs do it.
+  results/final-run/2026-11-29-run2/validation.md is committed empty.
+  `run_accept` defaults to true in model-checks.yml; a default of false would remove the 5 h trap.
+  The run 2 record counts "31 jobs" where its CPU counts add to 32.
+- Instruction friction: two entries (guide step 6 without run_accept=false; empty validation.md in run 2)
+- Verification: validate_outputs.py on both decoded files PASS (0 errors, 12 warnings); check_agent_docs.py exit 0; tests/project 40 passed; the decode command now in the guide run on both logs gives the printed sha256; diff inside Touches. Not run: model suites, accept.sh, converge, any new full run (out of scope).
+- Overview sections likely needing an update: wherever the overview names the baseline run: point at results/final-run/README.md
+- Commit / branch: f6ff25f8 and the report commit after it; brief/212-check-runs-and-baseline. Brief 212 merged, ready to retire.
+```
