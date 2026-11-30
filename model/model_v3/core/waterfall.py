@@ -8,13 +8,13 @@ S-ONLY ACCOUNTING. S is the first-line refund reserve and is paid out only as re
 tops S up when revenue is short, and meets the replacement of cut taxes. A draw from L is recorded apart by purpose: for refunds, for S, for replacement, for the planned cut.
 
 The year, steps 1 to 6 as the specification orders them (step 7, the cut, is 208c's: a hook, a no-op by default):
-1 pay refunds due (this year's and any carried): S, then L; the rest is unpaid, a FUND FAILURE, carried.   2 receive receipts and fund income (the return on the opening stock); the carried refund is paid from them first.
+1 pay refunds due (this year's and any carried): S, then L; the rest is unpaid, a FUND FAILURE, carried.   2 receive receipts; the carried refund is paid from them first. The year's return revalues the opening S and L before step 1.
 3 pay operating costs `o` (cash, then L; S is for refunds only); unpaid is a fund failure, carried.   4 restore S to S* (S above S* goes to the residual), from cash, then L.
 5 replace D_t, the revenue of taxes already cut: cash, then L; what L cannot meet is a POLITICAL FAILURE (not fund debt).   6 refill L to L* = max(l A, n (D_t + Delta_t)).
 After 6: the surplus is S + L + cash above the cap C = S* + L* (flag `cap`, default true): released, the cash that leaves the fund. With `cap` false it stays in L above target and is reported.
 `swap56` runs 6 before 5 (the guru's placement is 5 before 6, Proposed); it is for the report only.
-One cash simplification, labelled: the year is annual, receipts arrive after refunds, and there is no intra-year timing; fund income is the return on the opening stock; non-cash value changes
-are not cash for refunds beyond that return. Operating costs `o` are zero until 218r reports. Fund units and the council adjusting A are not modelled.
+One cash simplification, labelled: the year is annual, receipts arrive after refunds, and there is no intra-year timing; the return on the opening S and L accrues before the year's refunds are paid
+(a refund is paid from the balance as revalued) and is never cash, so non-cash value changes are not available to pay anything beyond the balances themselves. Operating costs `o` are zero until 218r reports. Fund units and the council adjusting A are not modelled.
 """
 
 from __future__ import annotations
@@ -52,7 +52,7 @@ def check(cfg):
 def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_share=0.0, unfilled_after=90, led=None, swap56=False, A=None, S0=0.0, L0=0.0):
     """The waterfall fund, paths across (T, P). `rec` gross receipts into the fund (taxes and levy), `ref` gross refunds (positive), `r` the asset return (mixed with `safe` by `safe_share`),
     `gdp` (T, P) for `o`; `A` a given reserve unit (T, P) in place of the option and `S0`, `L0` opening balances (both for tests and studies). Returns, per path and year: S, L, stock (closing), S_target, L_target, cap, A, refunds due / paid / unpaid, L draws (refunds, S, replacement, planned), costs paid / unpaid,
-    replacement due / paid / unmet, surplus, release, extra_used, L_above (L over target, `cap` false), and the first year of each event (`*_year`, 0 none) with its count (`*_n`),
+    replacement due / paid / unmet, surplus, release, extra_used, L_above (L over target, `cap` false), and the first year of each event (`*_year`, 0 none), its count of years (`*_n`) and its yearly flags (`*_flag`, (T, P)),
     and the fill years of S (`s_fill`), L (`l_fill`) and both (`fill`; 1-based, 0 never)."""
     if led is not None:
         raise ValueError('household arm: refunds are booked inside the tax line, so the waterfall has no gross refunds to pay; it waits for 214c')
@@ -74,16 +74,17 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     S, L, U, Uo = np.zeros(P) + S0, np.zeros(P) + L0, np.zeros(P), np.zeros(P)
     ev = {k: np.zeros(P, int) for k in EVENTS}
     evn = {k: np.zeros(P, int) for k in EVENTS}
+    evf = {k: np.zeros((T, P), bool) for k in EVENTS}
     s_fill, l_fill, both = (np.zeros(P, int) for _ in range(3))
     viol = np.zeros(P, int)
     for t in range(T):
-        income = r[t] * (S + L)                                                           # the return on the opening stock, cash in step 2
+        S, L = S * (1.0 + r[t]), L * (1.0 + r[t])                                         # the year's return revalues the opening balances: not cash, so a loss cannot make the year's cash negative
         due = ref[t] + U                                                                  # 1: refunds, gross and first; S, then L
         pS = np.minimum(np.maximum(S, 0.0), due)
         pL = np.minimum(L, due - pS)
         S, L, U1 = S - pS, L - pL, due - pS - pL                                          # U1: unpaid after S and L, the fund failure
         s1 = S                                                                            # S after step 1: empty here is the L backstop at work, a flag and not a failure
-        c = rec[t] + income                                                               # 2: receipts and fund income; a carried refund is paid from them first
+        c = rec[t].copy()                                                                 # 2: gross receipts (taxes and levy); a carried refund is paid from them first
         pU = np.minimum(c, U1)
         c, U = c - pU, U1 - pU
         dueo = opx[t] + Uo                                                                # 3: operating costs: cash, then L (S is for refunds only)
@@ -145,13 +146,14 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         for k, m in flags.items():
             ev[k] = np.where((ev[k] == 0) & m, t + 1, ev[k])
             evn[k] += m
+            evf[k][t] = m
         viol += cap_on & (S + L > C + TOL)
         for k, v in dict(S=S, L=L, Lt=Lt, cap=C, due=due, paidS=pS, paidL=pL, unpaid=U1, carried_paid=pU, dL_refund=pL, dL_S=tS, dL_repl=rL, dL_plan=pl, cost_paid=po + qL, cost_unpaid=Uo, D=D, repl_paid=pay + rL, unmet=unmet,
                          surplus=X + held, release=X, extra_used=used, L_above=np.maximum(L - Lt, 0.0)).items():
             rc[k][t] = v
     out = {**rc, 'stock': rc['S'] + rc['L'], 'A': A, 'S_target': st, 'L_target': rc['Lt'], 'rr': r, 's_fill': s_fill, 'l_fill': l_fill, 'fill': both, 'unfilled': (both == 0) | (both > unfilled_after),
            'cap_violations': viol, 'design': d, 'n': n, 'o': o, 'cap_on': cap_on}
-    out.update({f'{k}_year': v for k, v in ev.items()}, **{f'{k}_n': v for k, v in evn.items()})
+    out.update({f'{k}_year': v for k, v in ev.items()}, **{f'{k}_n': v for k, v in evn.items()}, **{f'{k}_flag': v for k, v in evf.items()})
     return out
 
 

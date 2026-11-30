@@ -47,11 +47,27 @@ None. Whether step 5 precedes step 6 is the guru's placement (Proposed): impleme
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
+- **Done:** `core/waterfall.py` (layer 1.5), `revenue(waterfall=)` hook (off by default), `s_b` fix in `fund_design.py`, `test_waterfall.py` (16 tests, the six OA cases), register rows I-D8k to I-D8n with the checklist and the tripwire re-pin, `results/fund-waterfall/` (report, `early_check.py`, JSON), ledger row, switch-off `cmp`, suites.
+- **Next:** 208c fills the hook; 214c the household arm; 216c the runner.
+- **Decisions:** the return revalues S and L and is never cash (report section 2); costs from cash then L; carried refund paid from receipts first; waterfall at layer 1.5 (an import must go to a strictly lower layer).
+- **Gotchas:** the checklist's tripwire step needs `git fetch --unshallow origin`; core_run needs `full=True` for a refund line in the legacy arm; the household arm has no gross refunds (refused until 214c).
 - **Resume:** (branch `brief/213-fund-waterfall`; `git fetch origin brief/213-fund-waterfall:refs/remotes/origin/brief/213-fund-waterfall`)
-- **Not run:**
-- **State:** draft
+- **Not run:** `quick`-size byte comparison (rough done); run-level timing of the switch on (not wired).
+- **State:** done; merge per AGENTS.md when the CI-equivalent run passes
 <!-- progress:end -->
+
+```
+Change report
+- Task: brief 213c, fund waterfall, L backstop and failure events (switch, default off)
+- Files changed: model/model_v3/core/waterfall.py (new, 163 lines); core/fund_design.py (`stress_target`, `mix_return`; s_b now refuses an empty refund series); core/revenue.py (`waterfall=` hook); model-specs/architecture.md (6.1 row, totals 7,301 / 5,048, layer 1.5, imports); tests/model/model_v3/conftest.py (LAYER row); test_waterfall.py (new); model-specs/inputs.md, judgement-decisions.md, data/input-register/inputs-display.yml and inputs.json, tests/model/data (pins 309 to 313, fixture), website/notes/pages (cards): rows I-D8k to I-D8n; project/restructure/move-tripwire-baseline.json (hash); results/fund-waterfall/; results/speedup/ledger.md.
+- What is different now: `revenue(waterfall={})` runs the waterfall fund on gross receipts and refunds; default off, nothing existing moves.
+- New or changed interfaces: `revenue(..., waterfall=None)`; `waterfall.waterfall_fund`, `waterfall_view`, `NoHook`; `fund_design.stress_target`, `mix_return`; register rows I-D8k to I-D8n (not read by any run).
+- Acceptance criteria: all met (report section 4): switch-off `cmp` identical but for inputs_sha256 (rough size); six OA cases as tests; cap invariant and release sign; register checklist and tripwire; run time reported.
+- Deviations from the brief: none in scope; the generated register files and cards were edited by the checklist; the walk with the hook was timed with a stub.
+- Risks / follow-ups: A1 fails the refund guarantee in 177 of 200 paths; the household arm needs 214c; no run reaches the switch until 216c.
+- Instruction friction: none new (the missing tripwire step in the checklist was already logged and is now in it).
+- Verification: early check at 200 paths (no stop: fill year 6, S empty in 1 of 200); data, gate, cards, project suites and the CI-equivalent `model_v3` run; whole `model_v3` including converge and split marks not run.
+- Overview sections likely needing an update: the fund (swf redesign status), register count 309 to 313, architecture budget totals.
+- Commit / branch: brief/213-fund-waterfall.
+```
+
