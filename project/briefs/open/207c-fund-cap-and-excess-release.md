@@ -43,11 +43,11 @@ Which of A1 or A3 `fund()` uses today (report, do not decide). Where the new cor
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** Block 0: branch `brief/207c-fund-cap`, findings-note skeleton `results/fund-cap/report.md`. Open question answered from the code: `fund()` uses A2 of A1 (trailing mean over `a_window` = 5 years of the positive part of net receipts, `max(net, 0)`), not A3 (refunds). The off path keeps it.
-- **Next:** Block 1: read `architecture.md` 2.5, 5.1 and the LAYER table, find where `fund()` is called and where a switch can be read; then `fund_design.py` (A options, targets, cap, release, `Lbar`) with its tests.
-- **Decisions:**
-- **Gotchas:** the `wdt-code` skill names `docs/agents/code.md`; the real path is `project/agents/agent-code.md` (friction log). The brief's `fund()` rows `ms`, `ml`, `a_window` exist today; the new rows do not.
-- **Resume:** `git fetch`; `git checkout brief/207c-fund-cap`; set `NPY_DISABLE_CPU_FEATURES=X86_V4` before any script outside run.py and the model conftest.
-- **Not run:** everything (no code yet).
+- **Done:** Block 0 (branch, report skeleton). Block 1: `core/fund_design.py` (108 lines; A1/A2/A3, s A or s_b stress target, cap with ratchet, release, `Lbar`, breach events, `fund_view`), `revenue(design=None)` hook (461 of 520), LAYER row (layer 1) and `architecture.md` 5.1/6.1/2.5 rows (totals 7,051 / 4,848), `test_fund_design.py` (36 tests pass with `test_budget`, `test_rules`). Open question answered: `fund()` is A2 of A1 (trailing mean of `max(net, 0)`, w = 5), not A3.
+- **Next:** Block 2: register rows (`inputs.md`, checklist in `agent-guru.md`, regenerate `inputs.json`, row-count pin); Block 3: switch-off `cmp` (before-file from main), early check at `median_mid` (driver in `results/fund-cap/`), ledger time row, required suites.
+- **Decisions:** `fund_design` sits at layer 1 (numpy only; guru confirms). A = 0 gives cap 0 and releases the whole stock (A1 procyclicality, as section 2 says). With `s_b` the cap is `s_b x stress refund + l A` (the spec gives `(s + l) A` only for the `s A` target). The design refuses the household ledger (`led`) with ValueError: wiring to the ledger and to the runner (`runner.py`, not in Touches) is not done.
+- **Gotchas:** the runner calls `rv.revenue` with no `design`; the early check patches `rv.revenue` in a driver. `rolling` float noise: A1 equals `max(net, 0)` only to 1e-12.
+- **Resume:** `git fetch`; `git checkout brief/207c-fund-cap`; `export NPY_DISABLE_CPU_FEATURES=X86_V4`.
+- **Not run:** the suites named in the brief, the switch-off `cmp`, the early check, run time.
 - **State:** in progress, block 0 pushed
 <!-- progress:end -->
