@@ -1,6 +1,6 @@
 # 207c: fund cap and excess release (report)
 
-Brief 207c, specification `model-specs/swf-redesign.md` sections 2 to 5. Branch `brief/207c-fund-cap`. **Not merged: NEEDS THE AUTHOR** (two early-check and acceptance misses below, and the switch is not wired to the runner).
+Brief 207c, specification `model-specs/swf-redesign.md` sections 2 to 5. Branch `brief/207c-fund-cap`. Merged after the author's rulings of 2026-11-30 (section 7).
 
 ## 1. What was built
 - `model/model_v3/core/fund_design.py` (108 lines): A1, A2, A3; short target `s A` or `s_b` times the largest refund of the last 10 years; long target `l A`; cap `(s + l) A` with the optional ratchet; the release `X = max(0, S + L - cap)`; `Lbar` over `q` years; the events `breach` (S below zero after a refund: recorded, never repaired) and `below` (S under its target after the fill); `fund_view` gives the result under `fund()`'s keys.
@@ -66,3 +66,9 @@ At the central s = 3 one path of 200 breaches (year 79 in the sweep; the 40-path
 2. The central design breaches S in rare multi-year loss paths (rule: no draw from L for refunds). Options for the author: larger `s` (s = 6 gives 0 breaches of 200 at the cost of a 61% of GDP cap at year 10), or a ruled exception that lets L cover a refund S cannot pay.
 3. The 23 to 31% of GDP reference holds only mid-run; at year 10 the cap is about 41%. Which year the 2026-11-25 figure meant is for the author.
 4. Layer: `fund_design.py` is at L1 (numpy only) so `revenue.py` (L2) may import it; the guru confirms.
+
+## 7. Author's rulings, 2026-11-30
+1. The central-setting breach (1 of 200 legacy paths at s = 3) is accepted as a recorded rare failure: the criterion reads "breaches reported", not zero. The rule stands (no refund from L); s stays 3.
+2. The 23 to 31% of GDP reference means mid-run (years 25 to 50): the early check counts as met on that reading (cap 31% at year 25, 23% at year 50).
+3. The switch is merged reachable only through `revenue(design=)`; the guru writes a wiring brief (runner, household ledger, A3 refund series).
+4. Merged on the subset (74 tests plus the legacy digest) and the rough-size byte comparison; no quick-size comparison, no whole `model_v3` run.

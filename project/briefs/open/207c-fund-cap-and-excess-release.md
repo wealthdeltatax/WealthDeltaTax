@@ -49,7 +49,7 @@ Which of A1 or A3 `fund()` uses today (report, do not decide). Where the new cor
 - **Gotchas:** the runner does not pass `design`; the register file is `model-specs/inputs.md` (the brief says `data/input-register/inputs.md`); the household arm books refunds inside the tax line, so A3 cannot run there.
 - **Resume:** `git fetch`; `git checkout brief/207c-fund-cap`; `export NPY_DISABLE_CPU_FEATURES=X86_V4`.
 - **Not run:** `tests/model/model_v3` whole (hours; subset of 74 plus the legacy digest passed); `quick`-size byte comparison (rough size done); run-level timing of the switch on (not wired).
-- **State:** pushed, NEEDS THE AUTHOR (not merged)
+- **State:** author ruled 2026-11-30 (report section 7); merged; brief 207c merged, ready to retire
 <!-- progress:end -->
 
 ```
@@ -64,6 +64,6 @@ Change report
 - Instruction friction: one entry added (the wdt-code skill names a guide path that does not exist; the session also had no checkout).
 - Verification: data 97, gate 16 (one deselected), cards 8, project 40, model_v3 subset 74 plus legacy digest 2 passed; the whole model_v3 suite and the quick-size comparison were not run; early check at 200 paths on both arms.
 - Overview sections likely needing an update: the fund (2.5 / swf redesign status), register count 302 to 309, architecture budget totals.
-- Commit / branch: brief/207c-fund-cap (HEAD at push). Not merged: NEEDS THE AUTHOR.
+- Commit / branch: brief/207c-fund-cap (HEAD at push). Merged after the author's rulings (report section 7): brief 207c merged, ready to retire.
 ```
 
