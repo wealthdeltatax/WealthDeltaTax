@@ -49,11 +49,11 @@ Any change under `model/` or `.github/`; a new full run; `accept.sh`, `check_gat
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:** step 1
+- **Done:** step 1 (main `99af4e39`; since `7338ea5e` only `model/tools/run_suites.py` and a study script moved to `archive/`, neither can move an output); step 2 (29 runs, 3 dispatches, no other final-size run, no failure)
+- **Next:** step 3 once main's run 46370714025 `fast` job ends
 - **Decisions:** the decision rule above
 - **Gotchas:** artifacts expire 2026-12-13; a push to `main` cancels a running `fast` job, including the one a dispatch starts
 - **Resume:** branch `brief/212-check-runs-and-baseline`
-- **Not run:**
-- **State:** not started
+- **Not run:** steps 3 to 6
+- **State:** stage 1 pushed
 <!-- progress:end -->
