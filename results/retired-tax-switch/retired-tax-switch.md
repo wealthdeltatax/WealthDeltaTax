@@ -1,6 +1,6 @@
 # 209c: retired taxes that follow household wealth
 
-2026-11-30, rebased on `d461bbb` (after 207c). Specification: `model-specs/swf-redesign.md` sections 8 and 10. Realism check is report only, not a gate.
+2026-11-30, rebased on `03b2917` (after 207c, 213c and 215c). Specification: `model-specs/swf-redesign.md` sections 8 and 10. Realism check is report only, not a gate.
 
 ## The switch
 `arm={..., 'retired_tax_wealth': {tax: 'low' | 'central' | 'high'}}`, both arms; absent or empty is off. The points are eta 0, 0.5, 1 of the tax's register row (I-D15a to I-D15e; lever `wealth_eta` maps tax to row). A tax with an eta has receipts `b(t) = b(0) (w_t / w_0)^eta` percent of GDP.
@@ -10,7 +10,7 @@
 - It acts on the retired taxes only: M1a, M1b, M1c, the fund and relief do not move.
 - Income tax and National Insurance have rows but the model does not retire them before 208c: setting them raises. Corporation tax, business rates, council tax and VAT have no row and raise.
 - M4a keeps its pounds per household from the base year; it moves only through retirement years.
-- With the 207c capped fund on, the code applies the switch after relief in the same way; that combination is not tested.
+- With the 207c capped fund or the 213c waterfall on, the code applies the switch after the fund and relief, so the fund never sees `b(t)`; neither combination is tested.
 
 **Retirement years of other taxes move.** `b(t)` of a tax that is not named never changes, and while retired its M1e is `b(0)`. Because retirement is cumulative, the year it retires can move. Share of path-schedules (27 schedules, 50 paths, median saving, mid regime; eta 1) in which a tax not named retires in a different year:
 
@@ -21,7 +21,7 @@
 | legacy | 12.7% | 26.5% |
 
 ## Switch off
-Before (`main` at `d461bbb`) and after (the rebased branch), same machine, `NPY_DISABLE_CPU_FEATURES=X86_V4`, run date fixed, `cmp` and `diff`:
+Before (`main` at `03b2917`) and after (the rebased branch), same machine, `NPY_DISABLE_CPU_FEATURES=X86_V4`, run date fixed, `cmp` and `diff`:
 
 | run | result |
 |---|---|
@@ -33,7 +33,7 @@ Before (`main` at `d461bbb`) and after (the rebased branch), same machine, `NPY_
 Passes. Range of the median path over 100 years, largest of the 27 schedules (200 paths): household 0.48, household with market paths 0.54, legacy 1.43 points. Only three of the six (capital gains tax, inheritance tax, stamp duties; 1.70 of 8.11 points at the base) can follow wealth, so "eta = 1 for all five" moves the six through those three.
 
 ## Realism (section 10)
-`python -I results/retired-tax-switch/realism.py` writes `realism.csv`. Each cell is the lowest to highest value over the 27 schedules. History (174r, 206r; 43 outturn years): sd of the annual change 0.38 (six together) and 0.35 (income tax); the six's range 2.7 points. "Typical movement" is read here as that sd against the band 0.3 to 0.4. Shares are percent of paths. Income tax is computed for this report only. One walk of 81 (household with market paths, tau_m 0.9, k_ln 2, ratio 0.25) is refused by the model's I1 check with the switch off, also on `main` before this change (`44c6593`); it is left out. The rerun after the rebase gives the same `realism.csv` byte for byte.
+`python -I results/retired-tax-switch/realism.py` writes `realism.csv`. Each cell is the lowest to highest value over the 27 schedules. History (174r, 206r; 43 outturn years): sd of the annual change 0.38 (six together) and 0.35 (income tax); the six's range 2.7 points. "Typical movement" is read here as that sd against the band 0.3 to 0.4. Shares are percent of paths. Income tax is computed for this report only. One walk of 81 (household with market paths, tau_m 0.9, k_ln 2, ratio 0.25) is refused by the model's I1 check with the switch off, also on `main` before this change (`44c6593`); it is left out. The rerun on `03b2917` gives the same `realism.csv` byte for byte.
 
 | arm | eta | series | median sd | sd below 0.3 | sd 0.3 to 0.4 | sd above 0.4 | median range, 100 y | range over 2.7, 100 y | median largest 43 y range | over 2.7, 43 y | median path range |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -55,15 +55,15 @@ Reading, descriptive:
 - Income tax at eta 1 on return paths leaves the history band: in every schedule all legacy and household-market-path paths range over more than 2.7 points in 100 years (median 7.2 to 10.5), and nearly all do within 43 years. At eta 0.5 most still do. This is the case 208c should read before it uses a non-zero eta for income tax. The 2.7-point figure is the six's, applied to income tax as a yardstick only; no income tax range band is set in the specification.
 
 ## Time
-No speed claim; the cost of the change. 2 cores, X86_V4 disabled. Switch-off rows: `d461bbb` against the branch, one session. Single readings of the same case spread by about 10% (a first bench pair gave 1.09 and 1.12 on the two evaluations). The switch-on rows were measured before the rebase.
+No speed claim; the cost of the change. 2 cores, X86_V4 disabled. Switch-off rows: `03b2917` against the branch, one session. Single readings of the same evaluation spread by up to 20% (`eval_leg_20` 1.79 to 2.17 s; two single pairs gave ratios of 1.08 and 1.11, three alternating rounds 1.03 and 1.04). The switch-on rows were measured on an earlier base, `44c6593`.
 
 | case | before | after | ratio |
 |---|---:|---:|---:|
-| `quick`, five points, workers 1, switch off (wall, one run each) | 724 s | 731 s | 1.01 |
-| `rough`, switch off (wall, second pair, one run each) | 15.5 s | 16.3 s | 1.05 |
-| `eval_hh_20`, switch off (best of 7, two alternating rounds) | 3.26 s | 3.31 s | 1.02 |
-| `eval_leg_20`, switch off (best of 7, two alternating rounds) | 2.05 s | 1.92 s | 0.94 |
-| `root_1_20`, switch off (best of 5) | 6.83 s | 6.86 s | 1.00 |
+| `quick`, five points, workers 1, switch off (wall, one run each) | 749 s | 756 s | 1.01 |
+| `rough`, switch off (wall, second pair, one run each) | 15.4 s | 14.9 s | 0.97 |
+| `eval_hh_20`, switch off (best of 7, three alternating rounds) | 3.07 s | 3.17 s | 1.03 |
+| `eval_leg_20`, switch off (best of 7, three alternating rounds) | 1.79 s | 1.86 s | 1.04 |
+| `root_1_20`, switch off (best of 5) | 6.60 s | 6.49 s | 0.98 |
 | one evaluation, three taxes on / off, household 20 paths | 3.43 s | 3.55 s | 1.04 |
 | one evaluation, on / off, legacy 20 paths | 2.06 s | 1.99 s | 0.97 |
 | one evaluation, on / off, legacy 1,000 paths | 38.4 s | 38.8 s | 1.01 |
