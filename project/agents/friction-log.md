@@ -40,3 +40,14 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Happened: commit 845f398 cut it from 551 lines to 14; the lane plan check, doc check and project tests all passed on that tree.
 - Cost: history gone from main until restored from git.
 - Suggest: a project test that fails when the decision log loses an existing heading. Status: open
+
+### 2026-11-30 · 212c · code
+- Instruction: `results/final-run/how-to-run.md`, steps 1, 3 and 6.
+- Happened: step 6 gave the read dispatch without `run_accept=false`, so following it as written would also have started the 5 h accept job; the brief carried the flag. Step 6 also left out how to get the log and strip it, and steps 1 and 3 described the 181c state.
+- Cost: none (caught from the brief).
+- Status: fixed in this brief. Suggest: make `run_accept` default to false in the workflow, so no dispatch starts it by omission.
+
+### 2026-11-30 · 212c · code
+- Instruction: `results/final-run/how-to-run.md`, step 7 (`validation.md` copied from the previous record).
+- Happened: the run 2 record's `validation.md` is committed empty (0 bytes); no check notices. Not edited: older records are out of 212c's scope.
+- Cost: a few minutes. Suggest: restore it from the run 2 validator output, or note the gap in that folder. Status: open

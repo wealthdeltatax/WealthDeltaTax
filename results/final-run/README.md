@@ -1,0 +1,20 @@
+# Full-run records: which one is the baseline
+
+**Baseline for current `main`: `2026-11-29-run2/outputs.json`** (run 46250340949). Provisional; no record here is the first official run.
+
+| record | brief | run id | SHA | status |
+|---|---|---|---|---|
+| `results/final-run/2026-11-29-run2/` | 203c | 46250340949 | `66b851b2` | **current** |
+| `results/final-run/2026-11-29-run3/` | 212c | 46291247976 | `7338ea5e` | reproduces the current record (same bytes); does not replace it |
+| `results/final-run/` (the three files `outputs.json`, `run-record.md`, `validation.md`) | 181c | 46155421750 | `2646dab` | superseded |
+| `results/194c-final-run/` | 194c | 46193582590 | `40203d6` | superseded |
+| `results/194c-final-run/base-main-6fbce5a/` (same-code base under the old S_central rule) | 194c | 46197454313 | `6fbce5a` | superseded |
+
+## Latest comparison (212c, 2026-11-30)
+Run 46291247976 reproduces run 46250340949: the merged files are byte for byte the same (sha256 `3ccd3955303d83210f7cc83c5f3858810e127a27a1e6c040cc79cce8c411e7c5`, 377,676 bytes). No leaf differs in `outputs` (12,640), `run` (56) or `schema`; `inputs_sha256`, `levers_sha256` and `pack_sha256` are equal; no `run` key differs. Details, and what the comparison covers: `2026-11-29-run3/run-record.md`.
+
+Checked against `main` at `99af4e39`. For a later `main`, first run
+
+    git diff --stat 7338ea5e HEAD -- model data model-specs/outputs.yml .github results/cell-baseline/inputs_used.json
+
+and, if a listed change can move an output, treat this baseline as not speaking for that `main`. Replacing the baseline is the author's call. How to start, read and record a run: `how-to-run.md`.
