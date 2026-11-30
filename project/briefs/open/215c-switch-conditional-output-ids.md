@@ -36,11 +36,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** read list; branch
-- **Next:** trial run for the files the change forces; id proposals
-- **Decisions:**
-- **Gotchas:**
-- **Resume:** (branch `brief/215-switch-conditional-ids`; `git fetch origin brief/215-switch-conditional-ids:refs/remotes/origin/brief/215-switch-conditional-ids`)
-- **Not run:**
-- **State:** block 0 pushed
+- **Done:** read list; trial in a scratch copy (not committed): with the files below all named checks, the tripwire and the touched model tests pass
+- **Next:** ruling on ids (OP8 to OP13 for P8 to P13) and on files outside Touches, then build
+- **Decisions:** proposed: absent `run.switches` means all off (the runner writes it in 216c); `point_and_range`; OP2 and OP7 left unused
+- **Gotchas:** outside Touches and needed: `out/assemble.py` (a final run raises on an id with no samples), `architecture.md` 2.10 (W7), `test_out.py`, `test_out_revenue.py` (pins the revenue ids), `metrics.json` and the FUND and POL cards (generated), tripwire `output_ids` value. Legacy digest does not move
+- **Resume:** branch `brief/215-switch-conditional-ids`; `export NPY_DISABLE_CPU_FEATURES=X86_V4`
+- **Not run:** nothing committed yet beyond this block
+- **State:** NEEDS THE AUTHOR; block 0 pushed
 <!-- progress:end -->
