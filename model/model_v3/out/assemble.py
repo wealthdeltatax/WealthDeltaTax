@@ -171,6 +171,8 @@ def assemble(manifest: dict, samples: dict, level2: dict | None = None, status: 
             outputs[oid] = {"summary": entry["summary"], "cells": [], "withheld": withheld[oid]}
         elif oid in samples:
             outputs[oid] = assemble_output(manifest, entry, samples[oid], final)
-        elif final and not entry.get("needs_switch"):   # 215c: the validator requires it when its switch is on
+        elif entry.get("needs_switch"):   # 215c: no samples, switch off: there with no cell; with the switch on the validator wants the cells
+            outputs[oid] = {"summary": entry["summary"], "cells": []}
+        elif final:
             raise AssembleError(f"{oid}: no samples for a manifest id in a final run")
     return outputs, assemble_level2(level2 or {}, ids, final)

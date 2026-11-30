@@ -118,13 +118,15 @@ def test_w6_an_id_not_in_the_manifest_raises():
     with pytest.raises(assemble.AssembleError, match='ZZ9'):
         assemble.assemble(manifest, {}, {'ZZ9': level2()['O1']})
 
-def test_a_final_run_needs_no_samples_for_a_switch_id_but_does_for_any_other():   # 215c
+def test_a_switch_id_with_no_samples_is_an_empty_entry_and_any_other_stops_a_final_run():   # 215c
     on = {i for i, e in IDS.items() if e.get('needs_switch')}
-    s = synthetic()
-    outputs = assemble.assemble(manifest, {i: v for i, v in s.items() if i not in on}, None, 'final')[0]
-    assert on and set(outputs) == set(IDS) - on
+    s = {i: v for i, v in synthetic().items() if i not in on}
+    outputs = assemble.assemble(manifest, s, None, 'final')[0]
+    assert on and set(outputs) == set(IDS) and all(outputs[i] == {'summary': IDS[i]['summary'], 'cells': []} for i in on)
+    doc = writer.document(outputs, {}, writer.run_block(manifest, MANIFEST, INPUTS, LEVERS, {**INFO, 'status': 'final'}))
+    assert not [f for f in findings(doc, 'final') if f[0] == 'V7']
     with pytest.raises(assemble.AssembleError, match='OP1:'):
-        assemble.assemble(manifest, {i: v for i, v in s.items() if i not in on | {'OP1'}}, None, 'final')
+        assemble.assemble(manifest, {i: v for i, v in s.items() if i != 'OP1'}, None, 'final')
 
 def test_w7_module_to_id_table_covers_the_manifest_exactly():
     table = (REPO / 'model-specs/architecture.md').read_text(encoding='utf-8').split('### 2.10')[1].split('46 outputs')[0]
