@@ -67,8 +67,8 @@ Change report
 - What is different now: with revenue(waterfall=..., repl=...) the model cuts taxes by a planned step of m_k x of the original a year after both reserves fill, pauses on L, adds an extra cut from surplus (E0 to E3), and reports replacement time T_G(q), pauses and political failure. Off by default.
 - New or changed interfaces: revenue(repl=dict(bases, x, p, theta, extra, phase, m)); hook.after(t, residual, S, L, surplus, St, Lt); six register rows.
 - Acceptance criteria: all met on the legacy arm (report 4); switch-off hash equal to main; household arm and quick size not run.
-- Deviations from the brief: none; readings the brief left open are listed in the report (section 5).
-- Risks / follow-ups: with n = 3, p = 0.75 and E1, pauses start in year 9 and political failure in year 13 in every path; x has no effect under E1; the runner does not pass repl (216c); household early check waits for 214c.
+- Deviations from the brief: E3 was first built against this year's target; corrected after the guru review of 2026-12-01 (new target `max(L*, n (D + Delta + X))`, `n` passed from the waterfall settings). Other readings the brief left open are in the report (section 5).
+- Risks / follow-ups: E1 is a limit case, not central (author, 2026-12-01); with n = 3, p = 0.75 and E1, pauses start in year 9 and political failure in year 13 in every path; x has no effect under E1; the runner does not pass repl (216c); household early check waits for 214c.
 - Instruction friction: none new this session after the rewrite (the 2026-11-30 entry on the withdrawn cash bound stays).
 - Verification: tests/model/data 118, gate 23 of 24 (the real-repository check runs the whole model_v3 suite, hours: not run), cards 8, project tools 40, model_v3 subset 176 passed; tripwire PASS on a full-history clone; early check 200 paths; switch-off hash.
 - Overview sections likely needing an update: the fund and replacement section once 216c wires it.

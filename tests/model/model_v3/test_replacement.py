@@ -90,6 +90,21 @@ def test_extra_cut_cases_e0_to_e3():
     assert year(e3b, 0, residual=0.0, surplus=10.0, **kw)[1][0] == 0.0               # the planned draw came from L: L under its target, no extra cut
 
 
+def test_e3_tests_l_against_the_new_target_with_n_all_or_nothing():
+    kw = dict(S=12.0, St=12.0, Lt=12.0)
+    low = make(x=0.1, extra='E3', n=3.0)
+    kw['surplus'] = 10.0                                                            # planned 6 leaves X = 4: new target max(12, 3 (0 + 6 + 4)) = 30
+    planned, extra = year(low, 0, L=12.0, **kw)                                       # L = 12 meets this year's target (12) but not the new one (30)
+    assert planned[0] == pytest.approx(6.0) and extra[0] == 0.0 and low.EXTRA[0, 0] == 0.0     # the planned step is made, no extra cut follows
+    high = make(x=0.1, extra='E3', n=3.0)
+    assert year(high, 0, L=30.0, **kw)[1][0] == pytest.approx(4.0)                    # L meets the new target: all of X
+    zero = make(x=0.1, extra='E3', n=0.0)
+    assert year(zero, 0, L=12.0, **kw)[1][0] == pytest.approx(4.0)                    # n = 0: the new target is this year's, as before
+    assert rp.check(dict(n=3.0), list(BASE))['n'] == 3.0
+    with pytest.raises(ValueError):
+        rp.check(dict(n=-1.0), list(BASE))
+
+
 def test_extra_cut_is_pro_rata_water_filled_and_opens_phase_two_when_the_six_complete():
     h = make(x=0.1, extra='E1')
     planned, extra = year(h, 0, surplus=200.0)

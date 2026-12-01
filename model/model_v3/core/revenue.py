@@ -425,7 +425,7 @@ def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horiz
         raise ValueError('design (207c) and waterfall (213c) are two fund switches: set one')
     if repl is not None and waterfall is None:
         raise ValueError('the replacement rule needs the waterfall fund (waterfall=...): it is that fund\'s step 7')
-    rpl = None if repl is None else rp.Replacement({**rec, **repl['bases']}, gdp, repl)
+    rpl = None if repl is None else rp.Replacement({**rec, **repl['bases']}, gdp, {'n': wf.check(waterfall)[1], **repl})     # E3 reads the waterfall's n
     wcfg = dict(waterfall or {})                                                         # 213c: the waterfall fund on gross receipts and gross refunds, off by default; `hook` is 208c's interface
     if rpl is not None:
         wcfg['hook'] = rpl

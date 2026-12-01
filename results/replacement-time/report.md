@@ -5,7 +5,7 @@ Brief 208c (rewritten 2026-11-30), branch `brief/208-percentage-cut-replacement`
 ## 1. What was built
 - `core/replacement.py` (layer 1, numpy only, 152 of 250 lines): `Replacement`, the hook of 213c. `demand(t)` gives D_t (revenue of taxes already cut) and Delta_t (cost of the next planned step); `after(t, residual, S, L, surplus, St, Lt)` makes the step and returns the planned and extra draws.
 - Rule: no cut until S and L are both at 100% of target, once (`started`, never restarted); a year with L (as passed, after step 6 and before the planned draw) below `p L*` is paused and has no planned or extra cut; the planned step is `phi_k += min(1 - phi_k, m_k x)` and its first-year cost is drawn from cash, then L, not bounded by the year's cash; the revenue of a cut tax is replaced from the next year as D_t and what L cannot meet is a **political failure**, never fund debt.
-- Extra cut from surplus, pro rata and water-filled (the same share of the original to every eligible tax, a tax at 1 dropping out, phase two opening inside the loop when the six complete): E0 none, E1 all surplus after the planned draw, E2 the five-year mean of the surplus, E3 all of it only if L is at its target after the planned draw. E0, E2 and E3 need `cap` false in 213c's settings; `revenue()` sets it from the case unless the caller gives it.
+- Extra cut from surplus, pro rata and water-filled (the same share of the original to every eligible tax, a tax at 1 dropping out, phase two opening inside the loop when the six complete): E0 none, E1 all surplus after the planned draw, E2 the five-year mean of the surplus, E3 all of it, or none, by whether L after the planned draw still meets its *new* target `max(L*, n (D + Delta + X))` (`n` is the waterfall's, passed into the replacement spec; `L*` already holds the 3 A floor). E0, E2 and E3 need `cap` false in 213c's settings; `revenue()` sets it from the case unless the caller gives it.
 - Council: vector `m_k` (default 1; NI and VAT carry the 0.1 placeholder in the example only) and the phase rule (sequential: the six, then income tax, NI and VAT at theta 1.0; or simultaneous). The nine bases come from `receipts.csv` (`income_tax` 10.6, `nics` 6.53, `vat` 6.22 % of GDP; the six keep the M1e levels). The smallest-first order is the existing M1e trigger, the comparator, not rebuilt.
 - 213c's interface change (this brief's): `NoHook.after` and the call in `waterfall.py` now pass the year's `St` and `Lt`; stub in `test_waterfall.py` updated and a test added that a hook sees S* = 12 and L* = 21 on hand numbers. Nothing else in `waterfall.py` changed.
 - `revenue(..., waterfall=..., repl=dict(bases=..., x=..., p=..., theta=..., extra=..., phase=..., m=...))`: refused without `waterfall`; takes M1d, M1e and P5 from the shares, P3 from the political failure (unmet, % of GDP summed), and keeps `r['repl']` (shares, started and paused state, planned and extra cuts, T_G(q) for the six, all nine and each tax at q = 0.5, 0.9, 1.0, paused years, longest pause, start year, political size, years and first year, fill year). The output ids are 215c's; this brief returns working names, as the brief says.
@@ -25,15 +25,17 @@ Steps are made: both reserves fill in year 6 (median; year 7 at x = 10% E1), the
 | x 2% E0 | 30 / 30 / 31 | 10% | 52%; 2.5; 71 | 50%; 14; 74 | 0 |
 | x 1% E0 | 55 / 55 / 56 | 100% | 6%; 0; 76 | 3%; 0.3; 94 | 0 |
 | x 5% E2 | 7 / 9 / 10 | 18% | 100%; 89; 12 | 100%; 76; 17 | 2 |
-| x 5% E3 | 6 / 7 / 10 | 13% | 100%; 90; 9 | 100%; 80; 13 | 4 |
+| x 5% E3 | 6 / 8 / 12 | 24% | 100%; 86; 13 | 100%; 73; 21 | 0 |
 
-The six reach 100% in only about 90% of paths and all nine in 7 to 27% (73% to 100% never, by E0 and x). The author's example (six at x, then income tax at m = 0.1, NI and VAT at the 0.1 placeholder) equals the plain E1 case until the six complete: a shape check, its figures are guesses and not targets.
+The six reach 100% in 76% of paths under E3, 82% to 90% under E1, E2 and E0 (none at x = 1% E0, which has not finished in 100 years), and all nine in 0 to 27% (73% to 100% never, by case and x). The author's example (six at x, then income tax at m = 0.1, NI and VAT at the 0.1 placeholder) equals the plain E1 case until the six complete: a shape check, its figures are guesses and not targets.
 
 ## 3. What the early check shows (measured, not retuned)
 - **E1 spends everything at once.** With all surplus cutting taxes, `x` makes no difference to the six reaching 50% (year 7 at 1% and at 10%); the planned step is small beside the extra cut. The replacement time then depends on the surplus, not on `x`. `x` matters only in E0, where the time to 50% is 5 / x steps after the fill (x = 10%: year 10; 5%: year 15; 1%: year 55).
 - **Pauses start early and last.** In 213c's check L was below target in 195 of 200 legacy paths, and `L*` here is `max(3 A, n (D + Delta))`, so each new cut raises the target: L falls below 0.75 L* in the first paused year 9 (E1; the fill ends in year 6) and stays there, 91 of 100 years (E1). This is the case the brief said to expect; `p` is not retuned.
 - **Political failure is the usual outcome with E1**: in all paths, from year 13, for about 80 years. With E0 and x of 2% or less it is rarer (50% of paths at 2%, 3% at 1%), and it starts late (year 74 and 94).
 - **Fund failure is rare**: refunds go unpaid in 4 of 200 paths (E1) because L is spent on replacement; none at x of 3% or less (E0).
+- **E1 is a limit case, not a central case** (author, 2026-12-01: no extra-cut case is central until 217c; `E1` is only the code default). Under E1 at x = 5%, 7 of 200 paths replace all nine taxes by year 10, 3 of them among the first 20 (paths 6, 14 and 15, in years 6, 10 and 7); the other 193 never do within the first ten years. Under E3 (corrected, 0 of 200 by year 10) and E2 (4 of 200) it is rarer.
+- **E3 now differs from E1**, as section 6 intends: with `n` = 3 the new target `max(L*, 3 (D + Delta + X))` is rarely met, so the extra cut is mostly withheld. The six reach 50% in year 8 (P10 6, P90 12) against 7 under E1, the first political failure is in year 21 against 13, and no path has an unpaid refund. The first build tested this year's target, which made E3 behave like E1.
 - No cap violation in any case; phi is in [0, 1] and non-decreasing in every path.
 
 ## 4. Acceptance criteria
@@ -53,12 +55,12 @@ The six reach 100% in only about 90% of paths and all nine in 7 to 27% (73% to 1
 1. The pause test reads L as passed to `after` (after step 6, before the planned draw), as the brief says; it is that year's test, with no resume level.
 2. `Delta_t` (cost of the next planned step "if it would be made") is read before the fill and the pause are known, so L* rises with it from year 1, including during the fill and in a paused year.
 3. `extra` is an upper bound the hook returns after the planned draw (`surplus - planned`); the extra cut then spends exactly that amount. If a planned draw exceeds the cash and L cannot meet it, X in 213c is larger and `used` is capped by the hook's amount, never above it.
-4. E3's "L meets its new target" is read as L at this year's target after the planned draw (the hook does not know `n`, so it cannot form next year's target).
+4. E3's new target is `max(L*, n (D + Delta + X))`, all or nothing (guru review, 2026-12-01); the first build read it as this year's target, which does not include the new cut, and is corrected.
 5. The planned and the extra cut share one set of shares phi_k and one eligibility rule; the guru's placement of a shared pro rata base is Proposed.
 6. P3 under `repl` is the political failure (unmet, % of GDP, summed over the years), not `max(0, M1d - relief)`; M1 keeps its identity `M1a + M1b + M1c - M1d`.
 
 ## 6. For the guru and the author
-1. Central `x`: I-D8o carries 0.05 as a mid-point label. Under E1 `x` has no effect on the six reaching 50%; the author's whole-percent grid matters only for E0.
+1. Central `x`: I-D8o carries 0.05 as a mid-point label; no extra-cut case is central until 217c (I-D8s says so). Under E1 `x` has no effect on the six reaching 50%; the author's whole-percent grid matters only for E0.
 2. The result that the six reach 100% in only about 90% of paths and the early, long pauses is the design's behaviour with `n` = 3 and `p` = 0.75; no tuning was done. 217c's screening sweep is where `p`, `n` and the cases belong.
 3. NI and VAT `m`: the 0.1 placeholder stays labelled in I-D8p.
 4. Wiring: the runner passes neither `waterfall` nor `repl` (216c); the household arm waits for 214c and its early check is not run.

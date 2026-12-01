@@ -46,6 +46,8 @@
    "refund_unpaid_paths": 4,
    "cost_unpaid_paths": 0,
    "cap_violations": 0,
+   "all_nine_by_year10_paths": 6,
+   "first20_all_nine_by_year10": 3,
    "L_below_share_of_paths_ever": 1.0,
    "M1d_y10_y50_y100": [
     12.661883507514151,
@@ -83,6 +85,8 @@
    "refund_unpaid_paths": 4,
    "cost_unpaid_paths": 0,
    "cap_violations": 0,
+   "all_nine_by_year10_paths": 7,
+   "first20_all_nine_by_year10": 3,
    "L_below_share_of_paths_ever": 1.0,
    "M1d_y10_y50_y100": [
     13.159087695246459,
@@ -120,6 +124,8 @@
    "refund_unpaid_paths": 4,
    "cost_unpaid_paths": 0,
    "cap_violations": 0,
+   "all_nine_by_year10_paths": 8,
+   "first20_all_nine_by_year10": 3,
    "L_below_share_of_paths_ever": 1.0,
    "M1d_y10_y50_y100": [
     13.352279078995217,
@@ -157,6 +163,8 @@
    "refund_unpaid_paths": 4,
    "cost_unpaid_paths": 0,
    "cap_violations": 0,
+   "all_nine_by_year10_paths": 8,
+   "first20_all_nine_by_year10": 3,
    "L_below_share_of_paths_ever": 1.0,
    "M1d_y10_y50_y100": [
     13.507296079751047,
@@ -194,6 +202,8 @@
    "refund_unpaid_paths": 4,
    "cost_unpaid_paths": 0,
    "cap_violations": 0,
+   "all_nine_by_year10_paths": 8,
+   "first20_all_nine_by_year10": 3,
    "L_below_share_of_paths_ever": 1.0,
    "M1d_y10_y50_y100": [
     13.576182835767579,
@@ -231,6 +241,8 @@
    "refund_unpaid_paths": 1,
    "cost_unpaid_paths": 0,
    "cap_violations": 0,
+   "all_nine_by_year10_paths": 0,
+   "first20_all_nine_by_year10": 0,
    "L_below_share_of_paths_ever": 1.0,
    "M1d_y10_y50_y100": [
     4.055,
@@ -268,6 +280,8 @@
    "refund_unpaid_paths": 2,
    "cost_unpaid_paths": 0,
    "cap_violations": 0,
+   "all_nine_by_year10_paths": 0,
+   "first20_all_nine_by_year10": 0,
    "L_below_share_of_paths_ever": 1.0,
    "M1d_y10_y50_y100": [
     2.0275,
@@ -305,6 +319,8 @@
    "refund_unpaid_paths": 0,
    "cost_unpaid_paths": 0,
    "cap_violations": 0,
+   "all_nine_by_year10_paths": 0,
+   "first20_all_nine_by_year10": 0,
    "L_below_share_of_paths_ever": 1.0,
    "M1d_y10_y50_y100": [
     1.2165,
@@ -342,6 +358,8 @@
    "refund_unpaid_paths": 0,
    "cost_unpaid_paths": 0,
    "cap_violations": 0,
+   "all_nine_by_year10_paths": 0,
+   "first20_all_nine_by_year10": 0,
    "L_below_share_of_paths_ever": 1.0,
    "M1d_y10_y50_y100": [
     0.8110000000000002,
@@ -379,6 +397,8 @@
    "refund_unpaid_paths": 0,
    "cost_unpaid_paths": 0,
    "cap_violations": 0,
+   "all_nine_by_year10_paths": 0,
+   "first20_all_nine_by_year10": 0,
    "L_below_share_of_paths_ever": 1.0,
    "M1d_y10_y50_y100": [
     0.4055000000000001,
@@ -416,6 +436,8 @@
    "refund_unpaid_paths": 2,
    "cost_unpaid_paths": 0,
    "cap_violations": 0,
+   "all_nine_by_year10_paths": 4,
+   "first20_all_nine_by_year10": 0,
    "L_below_share_of_paths_ever": 1.0,
    "M1d_y10_y50_y100": [
     10.535073534794082,
@@ -434,32 +456,34 @@
    "T_six_0p5": {
     "p10_p50_p90": [
      6.0,
-     7.0,
-     10.0
+     8.0,
+     12.0
     ],
     "never_share": 0.0
    },
-   "T_six_1p0_never_share": 0.13,
-   "T_all_1p0_never_share": 0.925,
+   "T_six_1p0_never_share": 0.24,
+   "T_all_1p0_never_share": 0.955,
    "phi_in_0_1": true,
    "phi_nondecreasing": true,
    "pause_paths_share": 1.0,
-   "paused_years_after_start_median": 90.0,
-   "longest_pause_median": 90.0,
-   "first_pause_year_median": 9.0,
+   "paused_years_after_start_median": 86.0,
+   "longest_pause_median": 85.0,
+   "first_pause_year_median": 13.0,
    "political_paths_share": 1.0,
-   "political_years_mean": 79.45,
-   "political_first_year_median": 13.0,
-   "refund_unpaid_paths": 4,
+   "political_years_mean": 72.695,
+   "political_first_year_median": 21.0,
+   "refund_unpaid_paths": 0,
    "cost_unpaid_paths": 0,
    "cap_violations": 0,
+   "all_nine_by_year10_paths": 0,
+   "first20_all_nine_by_year10": 0,
    "L_below_share_of_paths_ever": 1.0,
    "M1d_y10_y50_y100": [
-    12.782831749289358,
-    14.057342102777802,
-    14.210064783010946
+    6.993534775219004,
+    12.923923574313774,
+    13.192711347149263
    ],
-   "P3_mean": 898.9348254909637
+   "P3_mean": 714.8901643360047
   },
   "x=5% E1, income tax m=0.1, NI and VAT m=0.1 (author example, guesses)": {
    "both_fill": {
@@ -490,6 +514,8 @@
    "refund_unpaid_paths": 4,
    "cost_unpaid_paths": 0,
    "cap_violations": 0,
+   "all_nine_by_year10_paths": 8,
+   "first20_all_nine_by_year10": 3,
    "L_below_share_of_paths_ever": 1.0,
    "M1d_y10_y50_y100": [
     13.527721642767224,

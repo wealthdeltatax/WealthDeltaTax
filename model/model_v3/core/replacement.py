@@ -11,7 +11,7 @@ b_k(t) = b_k(0) GDP_t / GDP_0 (a fixed share of GDP; 209c adds the wealth-follow
 - PLANNED CUT: phi_k += min(1 - phi_k, m_k x) for each eligible tax; its first-year cost is drawn from the cash, then L (213c's record `dL_plan`), not bounded by the year's cash; the revenue of the cut tax is
   replaced from the next year (D_t), and what L cannot meet there is a political failure, not fund debt.
 - EXTRA CUT from surplus, pro rata: Delta_phi = X / sum_k b_k(t) over the eligible taxes, a tax at 1 dropping out (water-filling). E0 none (`cap` false), E1 all surplus after the planned draw (`cap` true), E2 the
-  mean of the last five years' surplus (`cap` false), E3 all of it only if L is at its target after the planned draw (`cap` false); unspent surplus stays in L. The extra cut needs the fill and no pause too.
+  mean of the last five years' surplus (`cap` false), E3 all of it, or none, by whether L after the planned draw still meets its *new* target max(L*, n (D + Delta + X)) (`cap` false; `n` is the waterfall's, spec section 6); unspent surplus stays in L. The extra cut needs the fill and no pause too.
 COUNCIL. m_k (default 1) and the phase rule: 'sequential' (the six first; phase two opens when Phi_six >= theta, tested again inside the extra cut) or 'simultaneous' (all nine).
 The smallest-first order is the existing M1e trigger, the comparator, not built here. Years are 1-based as elsewhere, 0 means never. Flows are billions of pounds, real, arrays (T, P).
 """
@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import numpy as np
 
-DEFAULT = dict(m=None, x=0.05, p=0.75, theta=1.0, extra='E1', phase='sequential', n_one=6)
+DEFAULT = dict(m=None, x=0.05, p=0.75, theta=1.0, extra='E1', phase='sequential', n_one=6, n=0.0)
 CASES = ('E0', 'E1', 'E2', 'E3')
 TOL = 1e-9
 
@@ -39,6 +39,8 @@ def check(spec, names):
     if (s['m'] < 0).any():
         raise ValueError('council multipliers are not negative')
     s['n_one'] = int(s['n_one'])
+    if s['n'] < 0:
+        raise ValueError('n (years of replacement demand L must hold) is not negative')
     return s
 
 
@@ -77,7 +79,8 @@ class Replacement:
         base = self._base(t)
         step = np.minimum(1.0 - self.phi, self.spec['m'][:, None] * self.spec['x']) * self._open(self.phi)
         self.seen = (base, step)
-        return (self.phi * base).sum(axis=0), (step * base).sum(axis=0)
+        self.d, self.delta = (self.phi * base).sum(axis=0), (step * base).sum(axis=0)
+        return self.d, self.delta
 
     def after(self, t, residual, S, L, surplus, St, Lt):
         """Step 7 of the year: the planned and the extra cut draws (P,), pounds. `residual` cash after step 6, `S` and `L` after step 6 and before the planned draw, `surplus` what 213c
@@ -92,7 +95,7 @@ class Replacement:
         planned = (step * base).sum(axis=0) * go
         L_after = L - np.maximum(planned - residual, 0.0)
         room = np.maximum(surplus - planned, 0.0)
-        extra = {'E0': np.zeros_like(room), 'E1': room, 'E3': np.where(L_after >= Lt - TOL, room, 0.0)}.get(s['extra'])
+        extra = {'E0': np.zeros_like(room), 'E1': room, 'E3': np.where(L_after >= np.maximum(Lt, s['n'] * (self.d + self.delta + room)) - TOL, room, 0.0)}.get(s['extra'])
         self.SURPLUS[t] = surplus
         if extra is None:                                                                     # E2: the five-year mean of the surplus, never more than there is
             extra = np.minimum(self.SURPLUS[max(0, t - 4):t + 1].mean(axis=0), room)

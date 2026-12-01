@@ -49,6 +49,8 @@ for label, spec in CASES.items():
                       first_pause_year_median=float(np.median(first_pause[first_pause > 0])) if (first_pause > 0).any() else None,
                       political_paths_share=float((rp_['political_years'] > 0).mean()), political_years_mean=float(rp_['political_years'].mean()), political_first_year_median=float(np.median(rp_['political_year'][rp_['political_year'] > 0])) if (rp_['political_year'] > 0).any() else None,
                       refund_unpaid_paths=int((f['refund_unpaid_year'] > 0).sum()), cost_unpaid_paths=int((f['cost_unpaid_year'] > 0).sum()), cap_violations=int(f['cap_violations'].sum()),
+                      all_nine_by_year10_paths=int(((rp_['T'][('all', 1.0)] > 0) & (rp_['T'][('all', 1.0)] <= 10)).sum()),
+                      first20_all_nine_by_year10=int((rp_['T'][('all', 1.0)][:20] > 0).sum() - (rp_['T'][('all', 1.0)][:20] > 10).sum()),
                       L_below_share_of_paths_ever=float((f['l_below_year'] > 0).mean()),
                       M1d_y10_y50_y100=[float(np.median(r['M1d'][y - 1])) for y in (10, 50, 100)], P3_mean=float(r['P3'].mean()))
 print(json.dumps(dict(arm='legacy', paths=n, schedule=SPEC, waterfall=dict(n=3.0), p=0.75, bases=bases, results=out), indent=1))
