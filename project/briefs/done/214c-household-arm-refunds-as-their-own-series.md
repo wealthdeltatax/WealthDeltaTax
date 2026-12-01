@@ -1,6 +1,6 @@
 # 214: Household arm: report refunds as their own series
 
-- **Status:** review; ruled by the guru 2026-12-01: the household ledger and setting rules (`results/household-refunds/report.md` section 4); branch `brief/214-household-refunds`
+- **Status:** done; retired 2026-12-01 (guru review: criteria met; CI result and diff read, no rerun)
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 1

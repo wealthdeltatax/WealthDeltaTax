@@ -604,3 +604,9 @@ W4 (116c) found the design note wrong on one point: the sale routes did not cap 
 
 ## 2026-12-01: author: the household headline carries market risk
 - The author ruled (13:07): the steady growth assumption is useful for modelling but not realistic; the fund's refund reserve S must be stress tested, so the household headline run carries market risk (per-path returns). Written as 221c, status `author` until the author says whether GDP growth paths come too. 214c merges as it is (it changes no default). 216c reports with `paths` on in the meantime.
+
+## 2026-12-01: 209c and 214c retired; 222c written
+- 209c retired on the diff and CI, no rerun: full run on the merge request (46622658541) and convergence (46624389808, with `fast`) passed on e8f7f3f. Only capital gains tax, inheritance tax and stamp duties can follow wealth. Income tax and NI have rows but cannot be used: they retire only under the replacement rule, which refuses the switch. Feeding it b(t) is a later brief, not yet written. Income tax at eta 1 on return paths moves far more than the realism yardstick (7.2 to 10.5 points against 2.7, which is a figure for six taxes).
+- 214c retired: full runs passed on 020a568 (pull request and `main`). 216c now waits only for 219c.
+- 221c gains a blocker: one `paths` grid walk fails identity I1 (209c's finding).
+- 222c (Agent 2): the documents-only skip compares with the previous push, so it can skip code no run has passed; not yet happened. It also stops the second full run after a fast-forward.

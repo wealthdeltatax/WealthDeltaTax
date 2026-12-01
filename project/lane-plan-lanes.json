@@ -42,8 +42,8 @@
     "E": ""
   },
   "agent1": {
-    "now": "your three answers recorded; 219c written",
-    "next": "review 208c after its fix and merge, then 209c"
+    "now": "209c and 214c retired; 222c written",
+    "next": "review 219c, then release 216c"
   },
   "todo": [
     {

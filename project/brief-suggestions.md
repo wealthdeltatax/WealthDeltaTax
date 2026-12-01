@@ -171,7 +171,7 @@ Entry format, newest at the bottom:
 - Where: `model/model_v3` household arm with `paths: True`, median saving, mid regime
 - Problem: at tau_0 0.04, tau_m 0.9, k_ln 2, ratio 0.25 with 200 paths (tornado stream) the walk raises "I1 fails: the book's family value is not the class total, or its pension is not the pension balance". Switch off; also on 44c6593. 50 paths pass.
 - Suggested lane: c
-- Status: open
+- Status: briefed 221
 
 ### Judgement rows I-D1h to I-D1p have no line in judgement-decisions.md
 - Found by: code / 209c, 2026-11-30
@@ -186,4 +186,4 @@ Entry format, newest at the bottom:
 - Where: `model/model_v3/core/waterfall.py` (the `led is not None` refusal), `model/model_v3/core/fund_design.py` (the A3 and `s_b` messages), brief 216c Touches
 - Problem: the waterfall refuses every household run because of the public ledger; all three messages say refunds are booked inside the tax line, which they are not (`results/household-refunds/report.md`). Under fixed class gains the arm has no refunds at all.
 - Suggested lane: c
-- Status: open
+- Status: briefed 216

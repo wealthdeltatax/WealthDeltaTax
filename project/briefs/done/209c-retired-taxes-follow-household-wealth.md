@@ -1,6 +1,6 @@
 # 209: Retired-tax switch: taxes that follow household wealth (per tax)
 
-- **Status:** underway; merged to main (3ab46bf+); waiting on the convergence run (Actions run 46624389808), then retire; Agent 4
+- **Status:** done; retired 2026-12-01 (guru review: criteria met; CI result and diff read, no rerun)
 - **Agent:** 4
 - **Needs:** none
 - **Ruled (author, 2026-12-01):** the edits outside Touches are accepted; the moved retirement years of other taxes are accepted; merge on the fast suite, with the slow convergence tests run on Actions after the merge (a waiver of the auto-merge rule for this brief)

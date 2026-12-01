@@ -1,6 +1,6 @@
 # Status board
 
-Maintained by the guru. Last updated 2026-12-01 (author answered 209c, E1 and the running cost; 219c written). Plan view: `project/lane-plan.html`.
+Maintained by the guru. Last updated 2026-12-01 (209c and 214c retired; 222c ready; 221c waits for the author). Plan view: `project/lane-plan.html`.
 
 ## Where the project is
 The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range model: government revenue, taxpayer burden and non-payer savings, reported as ranges across labelled scenario axes, never a central forecast. The v3 build is merged (scaffold, pack, schedule and kernel, base, revenue, burden, support, sweeps, output layer, runner groups). The **household arm** (Scenario B: income, saving and class-return account; 14 payer lines; pension inside the assessed base, never sold in life; pension-secured lien; per-path market returns) is built and merged through 137c; the legacy 3.5% arm is a comparator only. The diagnosis (136c) found the household arm is not low for a reason of its own: the M2 gap is the legacy arm's volatility plus one denominator defect, and the P6 gap is the fund's return. Remaining before the first official run: 135c (per-path loose ends), 138c (M2 on total wealth, fund return as a safe or market axis), 139c (register rows: lien rate 2% real central, pension basis multiplier, housing gain, fund return), then 057c `--final`. OF1 and CK1 stay pending until the feasibility diagnostic (140c) and your ruling (089c). Scenario switches queued: top-tail stock and saving gradient (147c), pension withdrawal, heir floor and per-path GDP (148c); evidence for the last (146r) is in progress. Brief files are named `NNNx-slug.md`; the letter is the skill to open (g guru, w writing, c code, r research, s website/site/web).
@@ -9,11 +9,11 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 <!-- agents:start -->
 | Agent | Now | Next |
 |---|---|---|
-| Agent 1 (guru prime) | your three answers recorded; 219c written | review 208c after its fix and merge, then 209c |
-| Agent 2 | free |  |
+| Agent 1 (guru prime) | 209c and 214c retired; 222c written | review 219c, then release 216c |
+| Agent 2 | 222c (Skip tests only for code that has already…) |  |
 | Agent 3 | 216c (Wire the waterfall fund and the replacemen…) |  |
-| Agent 4 | 209c (Retired-tax switch) |  |
-| Agent 5 | 214c (Household arm) |  |
+| Agent 4 | free |  |
+| Agent 5 | free |  |
 | Agent 6 | 219c (Fund running cost as a share of fund asset…) | 217c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
@@ -23,6 +23,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 **Findings under review (2026-11-23):** 057c: one household evaluation 4.9 s at 20 paths, a full run hours to days (ruled: O1e at `median_mid` only; parallel evaluation is 150c). 140c: no schedule feasible under the household arm, even on a constant path; the cause is the six-phase death timing (M1a lumpy every fifth year), to be tested in 149c before you rule on the feasibility rule.
 
 ## Recently done
+- 2026-12-01 (afternoon): 209c (retired taxes can follow household wealth, off by default) and 214c (household refunds were already a separate series) retired. 222c written to close a gap in the documents-only test skip. 221c waits for one answer.
 - 2026-12-01: author ruled the household headline run carries market risk (221c, waits for the author's scope answer). 214c merges unchanged.
 - 2026-12-01: 214c reviewed: the household arm already has refunds as their own series; the waterfall's block is the ledger. Ruling in 216c and decisions; the author is asked about the headline setting (no refunds under fixed gains). 214c waits for its pull request, then retire.
 - 2026-12-01: 208c and 220c reviewed and retired. 209c released to Agent 4 (finish steps in the brief); 219c released; 216c waits for 214c and 219c.
