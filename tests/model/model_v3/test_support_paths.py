@@ -24,6 +24,7 @@ def test_one_path_applies_only_while_no_switch_reads_the_paths():
     assert not R.one_path_ok(dict(arm="legacy")) and not R.one_path_ok("legacy")
 
 
+@pytest.mark.slow
 def test_the_split_equals_the_unsplit_level_1_support_ids_byte_for_byte_and_the_rest_within_1e_9(ctx, monkeypatch):
     split = level1(ctx, HH)
     monkeypatch.setattr(R, 'one_path_ok', lambda a: False)

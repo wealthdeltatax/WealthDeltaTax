@@ -100,6 +100,7 @@ def test_floored_and_unfloored_agree_where_no_line_hits_zero(grid):
     assert abs((w * s['sav']).sum() - (w * s0['sav']).sum()) < 1e-12 * w.sum()
 
 
+@pytest.mark.slow
 def test_the_floor_keeps_wealth_at_or_above_zero_and_the_floored_cell_completes(grid):
     mod, ctx, inp = grid
     rep = floor_report(grid, 'min', saving_shape='steep')

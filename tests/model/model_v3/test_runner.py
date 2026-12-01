@@ -46,12 +46,14 @@ def fake(m1=lambda o: 0.0):
     return ev
 
 
+@pytest.mark.slow
 def test_n1_same_seed_gives_byte_identical_samples(ctx):
     a, b, c = level1(ctx, 7)[0], level1(ctx, 7)[0], level1(ctx, 8)[0]
     assert R.digest(a) == R.digest(b) and R.digest(a) != R.digest(c)
     assert a['O1']['S', 'short', (), 'M1'].shape == (40,) and level1(ctx, 7)[1]['paths'] == 40
 
 
+@pytest.mark.slow
 def test_n2_levels_are_separate_objects_and_r3_draws_the_tier1_list(ctx, tier1, out):
     s1, _ = level1(ctx, 7)
     l2 = R.level2(ctx, {'S': SPEC}, rt.streams()['level2_draws'], n=3, n_paths=20)
@@ -128,12 +130,14 @@ def test_n6_the_stress_path_closes_up_to_a_stated_amplitude(ctx):
     print('CK1 P3 by amplitude', {a: round(v['P3'], 2) for a, v in res.items()}, 'zero up to', top)
 
 
+@pytest.mark.slow
 def test_n7_one_chunk_is_timed_and_a_schedule_of_10000_paths_fits_the_hour(ctx):
     (_, meta), sec = R.timed(R.level1, ctx, {'S': SPEC}, rt.streams()['level1_paths'], n=R.CHUNK)
     print(f'N7: {R.CHUNK} paths, one schedule, {sec:.1f} s; 10,000 paths about {10 * sec:.0f} s')
     assert meta['paths'] == R.CHUNK and 0 < 10 * sec < 3600
 
 
+@pytest.mark.slow
 def test_the_tornado_runs_on_the_model_and_the_sweep_reports_the_map(ctx, lv):
     ev = R.make_ev(ctx, np.random.default_rng(5).standard_normal((100, 30)))
     rows = {i: ctx.reg[i] for i in ('I-D1a', 'I-D5a', 'I-D9a')}

@@ -79,6 +79,23 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
 
+      - name: 'Change detection (220c): is the change documents only?'
+        env:
+          # The base to diff against: the pull request's base, or the commit before a push to main. Empty (a manual run) or unusable means everything runs.
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || (github.event_name == 'push' && github.event.before || '') }}
+        run: |
+          out=$(python -I project/tools/docs_only.py "$BASE")
+          echo "$out"
+          verdict=${out%% *}
+          echo "DOCS_ONLY=$([ "$verdict" = docs ] && echo true || echo false)" >> "$GITHUB_ENV"
+          {
+            echo "### Change detection (220c)"
+            echo "- base: \`${BASE:-none}\`"
+            echo "- verdict: $out"
+            if [ "$verdict" = docs ]; then echo "- **Documents only:** the suites loop, the model suite and the tripwire are skipped; the document checks and tests/project run."
+            else echo "- Everything runs."; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Install pinned requirements, log the environment
         run: |
           echo "START=$(date +%s)" >> "$GITHUB_ENV"
@@ -103,7 +120,14 @@ jobs:
           print('AVX512 path (the fixtures):', got == ('0915e809eb9f7187', '655f3ea1be57d472', '88a3c4863ed8d314'))
           PY
 
+      - name: 'Project tests only (documents-only change, 220c)'
+        if: ${{ env.DOCS_ONLY == 'true' }}
+        run: |
+          echo '+ python -m pytest tests/project -q'
+          python -m pytest tests/project -q -p no:cacheprovider
+
       - name: Suites, one pytest per suite
+        if: ${{ env.DOCS_ONLY != 'true' }}
         run: |
           set -u
           fail=0
@@ -120,6 +144,7 @@ jobs:
           exit $fail
 
       - name: Model suite, without convergence and smoke
+        if: ${{ env.DOCS_ONLY != 'true' }}
         run: |
           echo '+ python -m pytest tests/model/model_v3 -q -m "not converge and not split" --ignore=tests/model/model_v3/test_smoke.py'
           python -m pytest tests/model/model_v3 -q -m "not converge and not split" --ignore=tests/model/model_v3/test_smoke.py -p no:cacheprovider
@@ -135,6 +160,7 @@ jobs:
           python -I project/tools/build_lane_plan.py --check
 
       - name: Tripwire
+        if: ${{ env.DOCS_ONLY != 'true' }}
         run: |
           echo '+ python -I project/restructure/move_tripwire.py'
           python -I project/restructure/move_tripwire.py

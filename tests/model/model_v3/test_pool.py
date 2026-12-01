@@ -74,6 +74,7 @@ def test_the_model_tornado_is_byte_identical_serial_and_parallel():
     assert same(one, two) and any(r['low'] != 0.0 for r in one)
 
 
+@pytest.mark.slow
 def test_level_1_is_byte_identical_for_workers_1_2_and_3():
     """Brief 154c: the chunks' paths are drawn in order and the evaluations go through pmap: the Samples and the info do not depend on the worker count."""
     lv, out = json.loads((ROOT / 'model' / 'model_v3' / 'levers.json').read_text()), yaml.safe_load((ROOT / 'model-specs' / 'outputs.yml').read_text())

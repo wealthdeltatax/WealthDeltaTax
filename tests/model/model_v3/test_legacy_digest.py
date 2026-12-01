@@ -1,5 +1,6 @@
 """Brief 113c (W1): the legacy arm's reference digest. Any change to the kernel, revenue, burden or support code that moves it is a legacy change.
 Recapture only on the author's word: `python tests/model/model_v3/test_legacy_digest.py --capture` from the repo root, on a clean checkout of origin/main."""
+import pytest
 import json
 import subprocess
 import sys
@@ -34,6 +35,7 @@ def compute(seeds=SEEDS):
     return res
 
 
+@pytest.mark.slow
 def test_the_legacy_digest_equals_the_fixture():
     t0 = time.perf_counter()
     got = compute()
@@ -41,6 +43,7 @@ def test_the_legacy_digest_equals_the_fixture():
     assert got == json.loads(FIX.read_text())['digest'], 'the legacy digest moved: a change to kernel, revenue, burden or support altered the legacy arm; that is a legacy change and needs the author (113c)'
 
 
+@pytest.mark.slow
 def test_the_digest_is_byte_equal_in_the_same_process_and_in_a_fresh_one():
     a = compute((7,))
     assert a == compute((7,))                                                   # one seed: the cost is three runs

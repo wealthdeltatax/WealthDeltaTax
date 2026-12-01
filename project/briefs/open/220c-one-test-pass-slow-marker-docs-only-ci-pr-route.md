@@ -40,11 +40,11 @@ None. If the 13 are not the slow ones (the measured top tests differ), report th
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** draft
+- **Done:** slow marker (13 tests, `pytest_configure`), `project/tools/docs_only.py` with its test, change-detection step and conditional steps in the fast job.
+- **Next:** the two throwaway PRs (base = this branch), the full-command run, the docs edits, the report.
+- **Decisions:** the throwaway PRs use this branch as their base so that the workflow under test is the one that runs.
+- **Gotchas:** `test_legacy_digest.py` and `test_of1.py` had no `import pytest`; the import is the only non-decorator line added.
+- **Resume:** `git fetch`; `git checkout fix/220-ci-test-levels`; `export NPY_DISABLE_CPU_FEATURES=X86_V4`.
+- **Not run:** PR route, docs edits (pending).
+- **State:** in progress
 <!-- progress:end -->

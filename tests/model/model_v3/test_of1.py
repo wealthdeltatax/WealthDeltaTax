@@ -1,5 +1,6 @@
 """OF1 under tolerance and retirement-margin rules, its summary markers and CK1's window (brief 089c)."""
 
+import pytest
 import numpy as np
 
 from model_v3.runner import out_sweeps as O, runner as R, sweeps as S
@@ -12,6 +13,7 @@ def _pts(ctx, n=3):
     return ev, S.feasibility(ev, [SPEC, dict(SPEC, tau_m=0.5), dict(SPEC, k_ln=2.0)][:n])
 
 
+@pytest.mark.slow
 def test_the_strict_rule_is_the_existing_headline_and_a_looser_tolerance_never_closes_fewer_paths(ctx):
     ev, (pts, of1) = _pts(ctx)
     e = ev(SPEC)

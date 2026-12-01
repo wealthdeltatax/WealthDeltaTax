@@ -16,6 +16,7 @@ EPS = np.random.default_rng(151).standard_normal((R.T, 12))
 
 
 @pytest.mark.parametrize('arm', ['legacy', 'household'])
+@pytest.mark.slow
 def test_headline_only_equals_the_headline_keys_of_the_full_evaluator_byte_for_byte(ctx, arm):
     cp = ctx if arm == 'legacy' else replace(ctx, arm=dict(arm='household', inputs=INP, saving='median', regime='mid'))
     full, heads = R.make_ev(cp, EPS), R.make_ev(cp, EPS, heads=True)
