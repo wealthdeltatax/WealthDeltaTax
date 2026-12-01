@@ -12,14 +12,14 @@
 No run reaches the new switches today. Read the register rows into `design` and `repl`, pass them through the runner, write `run.switches`, and fill the new ids, so a run reports replacement time.
 
 ## Design
-Wiring only: no rule, no new row. Rows off by default; a run with every switch off is byte-identical. The household arm uses the gross refund series of 214c. Run time with the switches on is reported against the quick and rough budgets (the hook made the fund walk 2.3 times slower in 208c's measure).
+Wiring only: no rule, no new row. Rows off by default; a run with every switch off is byte-identical. The household arm: 214c found that the household run already has its refunds as their own series (`run['refund']`, `run['tax']` gross); it does not net them. The block is the ledger, not the tax line. **Guru ruling, 2026-12-01 (from the 214c report, section 4).** (1) At the waterfall call in `core/revenue.py` the household run passes `led=None`, so the waterfall reads the cash lines `run['tax']` and `run['refund']` (specification section 3 already pays refunds in cash and holds no fund units). The state's class returns are replaced by the fund's asset return; that is approximate (207c's check did the same), and the report says so. The refusal in `core/waterfall.py` stays for a caller that passes a ledger, with its message corrected. (2) Under the run default (fixed class gains) the household arm has no refund at any grid point, so the fund never pays one, S is never drawn, no refund can go unpaid, and A3 and `s_b` are refused. Report the waterfall on this arm with `paths` on (per-path market returns: refunds 25 to 37% of gross tax, central only as a market-risk variant), and label every fixed-gains result "no refunds". Correct the three messages that say refunds are booked inside the tax line (the waterfall refusal, the A3 and `s_b` guards in `core/fund_design.py`). Do not run the fixed-gains household arm and call S's refund role tested. Run time with the switches on is reported against the quick and rough budgets (the hook made the fund walk 2.3 times slower in 208c's measure).
 
 From the 215c review (guru, 2026-12-01): `switches` joins `OPTIONAL` in `out/writer.py` (`writer.run_block` refuses unknown run keys), after which V8 may require it. "Validates under `--final`" means no V7 error: a rough run is refused as final for its size. OP10 `unpaid`, OP11 `shortfall` and OP13 `draw` are one number a path: the sum over the years of the yearly amount as a percent of that year's GDP (as P3). For a share line, report what the sibling share outputs put in `lo` and `hi`, and say which in the report. The 209c wealth switch and the replacement rule must not run together unless the rule reads the same b_k(t) (see 209c).
 
 Author, 2026-12-01: pass the running cost of 219c (register central, 20 basis points of fund assets). Any run with E1 is labelled a limit case, not a central one.
 
 ## Touches
-`model/model_v3/out/writer.py` (the `OPTIONAL` run keys, and `model/tools/validate_outputs.py` if V8 is tightened), `model/model_v3/runner/runner.py` (396 lines: check its budget first), `runner/out_revenue.py`, `model/model_v3/core/revenue.py` (call sites only), `tests/model/model_v3/`, `results/wiring/` (report), `results/speedup/ledger.md`, `project/lane-plan.html` and the agent table in `project/STATUS.md` (generated; only if this header changes). Not `arm.py` or `switches.py` unless their budgets are amended by the guru first.
+`model/model_v3/out/writer.py` (the `OPTIONAL` run keys, and `model/tools/validate_outputs.py` if V8 is tightened), `model/model_v3/runner/runner.py` (396 lines: check its budget first), `runner/out_revenue.py`, `model/model_v3/core/revenue.py` (call sites only: the `led=None` at the waterfall call), `model/model_v3/core/waterfall.py` (the household refusal message only; 219c is merged first), `model/model_v3/core/fund_design.py` (the A3 and `s_b` guard messages only), `tests/model/model_v3/`, `results/wiring/` (report), `results/speedup/ledger.md`, `project/lane-plan.html` and the agent table in `project/STATUS.md` (generated; only if this header changes). Not `arm.py` or `switches.py` unless their budgets are amended by the guru first.
 
 ## Acceptance criteria
 - Every switch off: byte-identical to main at rough and quick size (`cmp`, `--run-date 2026-01-01`).
@@ -27,7 +27,7 @@ Author, 2026-12-01: pass the running cost of 219c (register central, 20 basis po
 - One `median_mid` run per arm with the Proposed defaults reports replacement time, the fill period and the failure shares; run time against the ledger.
 
 ## Checks to run
-`tests/model/data`, `tests/model/gate`, `tests/website/cards`, `tests/model/model_v3`, `tests/project`; the two `cmp` runs; the `--final` validation.
+The tests of the files you changed (`test_waterfall.py`, `test_replacement.py`, `test_fund_design.py`, the runner and output tests) and `tests/project`; the two `cmp` runs; the `--final` validation. The pre-merge pass is one CI run on the pull request (`AGENTS.md` Tests); not a local run of the suites.
 
 ## Out of scope
 The sweep (217c); any change to a rule.
