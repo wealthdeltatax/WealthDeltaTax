@@ -84,6 +84,19 @@ def agg(rec):
 
 
 CTX, FAMILY = None, ''
+FULL = {(5, 0), (5, 1), (5, 3), (1, 0), (10, 0)}          # (x, case) of the five points whose full per-path series are saved (n 3, p 0.75, o 20): the base (x 5, E0), one E1, one E3, x 1 and x 10 at E0
+
+
+def series(raw, gr):
+    """The yearly series of one run, (T, P) each (author, 2026-12-02, for the dashboard): S and L as percent of GDP; the replaced revenue D as percent of GDP (M1d) and the relief (percent of GDP);
+    refunds due, paid (S and L) and newly unpaid (pounds billions, real); the net fiscal effect M1 and its parts M1a to M1c (percent of GDP: total tax over GDP is the baseline plus M1, the baseline is not
+    in the run record); GDP (pounds billions) and its index; the market return."""
+    r, f = raw.r, raw.r['fund']
+    gdp = np.asarray(r['gdp'])
+    pc = lambda a: 100.0 * np.asarray(a) / gdp
+    out = dict(S_pct_gdp=pc(f['S']), L_pct_gdp=pc(f['L']), D_pct_gdp=np.asarray(r['M1d']), relief_pct_gdp=np.asarray(r['relief']), refunds_due=np.asarray(f['due']), refunds_paid=np.asarray(f['paidS']) + np.asarray(f['paidL']),
+               unpaid_new=np.asarray(f['unpaid']), M1=np.asarray(r['M1']), M1a=np.asarray(r['M1a']), M1b=np.asarray(r['M1b']), M1c=np.asarray(r['M1c']), gdp_bn=gdp, gdp_index=np.asarray(raw.run['gdp_index']), market_return=np.asarray(gr))
+    return {k: np.asarray(v, np.float32) for k, v in out.items()}
 
 
 def one(pt):
@@ -91,9 +104,12 @@ def one(pt):
     rows = {'I-D8o': pt['x'] / 100.0, 'I-D8l': float(pt['n']), 'I-D8s': pt['case'], 'I-D8q': pt['p'], 'I-D8m': pt['o']}
     c = replace(ctx, fund=fs.setting('waterfall', TAXES, rows))
     t0 = time.time()
-    r = R.core_run(c, th, SPEC, gr, gd, full=True).r
-    rec = per_path(r)
-    return key(pt), pt, rec, agg(rec), time.time() - t0
+    raw = R.core_run(c, th, SPEC, gr, gd, full=True)
+    rec = per_path(raw.r)
+    ser = series(raw, gr)
+    q = {k: np.percentile(v, (10, 50, 90), axis=1).astype(np.float32) for k, v in ser.items()}      # (3, T): p10, median, p90 by year
+    full = ser if (pt['x'], pt['case']) in FULL and (pt['n'], pt['p'], pt['o']) == (3, 0.75, 20.0) else None
+    return key(pt), pt, rec, agg(rec), time.time() - t0, q, full
 
 
 if __name__ == '__main__':
@@ -108,7 +124,8 @@ if __name__ == '__main__':
     else:
         res = [one(p) for p in pts]
     tag = a.arm + ('' if a.stage == '1' else '_' + a.stage + (('_' + a.family) if a.family else ''))
-    np.savez_compressed(f'{a.out}/{tag}_paths.npz', **{f'{k}/{f}': v for k, _, rec, _, _ in res for f, v in rec.items()})
+    np.savez_compressed(f'{a.out}/{tag}_paths.npz', **{f'{k}/{f}': v for k, _, rec, _, _, _, _ in res for f, v in rec.items()})
+    np.savez_compressed(f'{a.out}/{tag}_series.npz', **{f'q/{k}/{n}': v for k, _, _, _, _, q, _ in res for n, v in q.items()}, **{f'full/{k}/{n}': v for k, _, _, _, _, _, fu in res if fu for n, v in fu.items()})
     json.dump(dict(arm=a.arm, commit=subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True).stdout.strip(), family=a.family, paths=a.paths, seed=SEED, point=POINT if a.arm == 'household' else None, schedule=SPEC, stage=a.stage, taxes=TAXES, seconds=round(time.time() - t0, 1),
-                   seconds_per_point={k: round(s, 1) for k, _, _, _, s in res}, points={k: dict(settings=pt, measures=m) for k, pt, _, m, _ in res}), open(f'{a.out}/{tag}_points.json', 'w'), indent=1)
+                   seconds_per_point={k: round(sec, 1) for k, _, _, _, sec, _, _ in res}, points={k: dict(settings=pt, measures=m) for k, pt, _, m, _, _, _ in res}), open(f'{a.out}/{tag}_points.json', 'w'), indent=1)
     print(f'{a.arm}: {len(res)} points, {time.time() - t0:.0f} s')
