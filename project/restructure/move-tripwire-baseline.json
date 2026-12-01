@@ -12,7 +12,7 @@
  "checks": {
   "inputs": {
    "inputs.json": "a30a3f41482f99e6ee8de92d14731a83f010dea0a92ff552bd6322c1c489790c",
-   "legacy_digest.json": "3e5b1a1017c60214e0c56db3030f931c16996156e144ef604476be7c8f7674b0"
+   "legacy_digest.json": "9bdce7d620fa5428198ed097d2063fd29a5654600d7de64dab8babfb8863de03"
   },
   "legacy": {
    "digest_equals_fixture": true

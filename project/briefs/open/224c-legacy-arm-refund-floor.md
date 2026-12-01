@@ -34,11 +34,20 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** floor, test, digest re-pinned, tripwire pin, household cmp, report, ledger row.
+- **Next:** read the CI run on the pull request; merge if green.
+- **Decisions:** the floor is in the else branch (no ledger) so the household branch is unchanged.
+- **Gotchas:** the tripwire pin was edited by hand (one hash), not by `--baseline`.
+- **Resume:** branch `brief/224-legacy-refund-floor`.
+- **Not run:** the full model suite locally (CI runs it once).
+- **State:** in review
+
+Change report
+- Task: brief 224c, floor the refund in the legacy arm.
+- Files changed: core/kernel.py (one line); test_household_faults.py (one test); legacy_digest.json; move-tripwire-baseline.json (one hash); results/legacy-refund-floor/ (report, dump.py, compare.py, moved.csv); results/speedup/ledger.md; this brief.
+- What is different now: a negative legacy stake no longer charges the family; 24 of 4,926 digest arrays move at rounding size, no headline by 1%.
+- Acceptance criteria: household byte-identical (met); digest re-pinned once, old and new named (met); moved outputs named (met, `moved.csv`); test fails old, passes new (met); tripwire passes (met).
+- Deviations: none.
+- Risks / follow-ups: none.
+- Instruction friction: none.
 <!-- progress:end -->
