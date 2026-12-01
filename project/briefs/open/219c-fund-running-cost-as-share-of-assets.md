@@ -1,6 +1,6 @@
 # 219: Fund running cost as a share of fund assets
 
-- **Status:** underway; Agent 6 (2026-12-01), runs in parallel with 214c; start from main
+- **Status:** done; Agent 6 (2026-12-01), merged
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 1
@@ -43,11 +43,27 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** block 0 (branch `brief/219-running-cost` from main e8f7f3f, report skeleton).
-- **Next:** read waterfall step 3, change `o`, tests, hash identity at `o` = 0, then the early check.
-- **Decisions:**
-- **Gotchas:**
-- **Resume:** (branch `brief/219-running-cost`; `git fetch origin brief/219-running-cost:refs/remotes/origin/brief/219-running-cost`)
-- **Not run:**
-- **State:** underway (block 0)
+- **Done:** all blocks: `o` as basis points of S + L, tests, hash identity at `o` = 0, row I-D8m (5 / 20 / 55, (J)), early check, report.
+- **Next:** none (guru review).
+- **Decisions:** placement at the start of the year after revaluation (guru, Proposed); a carried unpaid cost is not charged again as a percentage.
+- **Gotchas:** the tripwire needs the `inputs.json` hash re-pinned after a register change.
+- **Resume:** (branch `brief/219-running-cost`)
+- **Not run:** `converge` and `split` model tests, the real-repository gate test (hours).
+- **State:** done, merged
+
+```
+Change report
+- Task: 219c, fund running cost as a share of fund assets
+- Files changed: core/waterfall.py (o = bp of S + L, start of year after revaluation; gdp no longer needed); test_waterfall.py (hand-number, unpayable-cost and empty-fund tests); model-specs/inputs.md, judgement-decisions.md, inputs-display.yml, inputs.json, outputs fixture, tripwire baseline (inputs hash) for row I-D8m; results/fund-running-cost/ (report, early_check.py, early_check.json); results/speedup/ledger.md; project/agents/friction-log.md
+- What is different now: `waterfall=dict(o=...)` is a running cost in basis points of fund assets; default 0; I-D8m is 5 / 20 / 55 bp, (J)
+- New or changed interfaces: `o` unit changed from share of GDP to bp of assets; `gdp` argument unused
+- Acceptance criteria: o = 0 identical to main with and without the hook, tripwire passes: met. Hand-number test: met. Unpayable cost is a fund failure and carried: met. Early-check table in the report: met; 20 bp moves the median fill year by 0 (limit 2). Register checklist: met (no new row, 324 inputs).
+- Deviations from the brief: none
+- Risks / follow-ups: possible fee double count on the household arm's `safe` return (cannot be told); the placement convention is untested against average assets; household early check waits for 214c
+- Instruction friction: one entry added (register checklist steps)
+- Verification: model_v3 -m "not converge and not split" 577 passed; tests/model/data 118; tests/website/cards 8; tests/project 51; tripwire passes. Not run: converge, split, real-repository gate test
+- Overview sections likely needing an update: fund waterfall, register
+- Commit / branch: see git log, brief/219-running-cost
+```
+brief 219 merged, ready to retire
 <!-- progress:end -->

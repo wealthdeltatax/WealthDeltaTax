@@ -109,10 +109,23 @@ def test_cap_flag_true_releases_the_surplus_false_holds_it_in_l_and_reports_it()
     assert at(off, 'release', 0) == 0 and at(off, 'L', 0) == 42 and at(off, 'L_above', 0) == 30 and at(off, 'surplus', 0) == 30
 
 
-def test_operating_costs_paid_from_cash_then_l_unpaid_is_a_fund_failure_and_zero_by_default():
-    gdp = np.full((2, 1), 100.0)
-    f = wf.waterfall_fund(np.full((2, 1), 4.0), np.zeros((2, 1)), np.zeros((2, 1)), gdp, dict(o=6.0), A=np.full((2, 1), 4.0), S0=12.0, L0=0.0)
-    assert at(f, 'cost_paid', 0) == 4 and at(f, 'cost_unpaid', 0) == 2 and yr(f, 'cost_unpaid') == 1 and yr(f, 'refund_unpaid') == 0
+def test_running_cost_is_basis_points_of_assets_at_the_start_of_the_year_after_the_return():
+    one = lambda rec, r, o, S0, L0: wf.waterfall_fund(np.full((1, 1), rec), np.zeros((1, 1)), np.full((1, 1), r), cfg=dict(o=o), A=np.full((1, 1), 4.0), S0=S0, L0=L0)
+    f = one(4.0, 0.0, 100.0, 12.0, 12.0)
+    assert at(f, 'cost_paid', 0) == pytest.approx(0.24) and at(f, 'cost_unpaid', 0) == 0         # 100 bp of S + L = 24
+    g = one(4.0, 0.10, 100.0, 12.0, 12.0)
+    assert at(g, 'cost_paid', 0) == pytest.approx(0.264)                                           # the return first: (12 + 12) x 1.1 = 26.4
+    assert at(one(4.0, 0.0, 0.0, 12.0, 12.0), 'cost_paid', 0) == 0                                  # zero by default and at o = 0
+    assert at(one(0.0, 0.0, 5.0, 0.0, 0.0), 'cost_paid', 0) == 0                                    # an empty fund has no new cost
+
+
+def test_a_cost_cash_and_l_cannot_pay_is_a_fund_failure_and_is_carried():
+    f = wf.waterfall_fund(np.zeros((3, 1)), np.zeros((3, 1)), np.zeros((3, 1)), cfg=dict(o=1000.0), A=np.full((3, 1), 4.0), S0=1000.0, L0=0.0)
+    assert at(f, 'cost_paid', 0) == 0 and at(f, 'cost_unpaid', 0) == pytest.approx(100.0)          # 10% of 1,000; no cash, L empty, S is for refunds only
+    assert yr(f, 'cost_unpaid') == 1 and yr(f, 'refund_unpaid') == 0
+    assert at(f, 'cost_paid', 1) == pytest.approx(12.0) and at(f, 'cost_unpaid', 1) == pytest.approx(90.4)   # next year: L (refilled to 12) pays what it holds of the carried 100 + 2.4 (10% of 24); the rest is carried again
+    paid = wf.waterfall_fund(np.full((3, 1), 150.0), np.zeros((3, 1)), np.zeros((3, 1)), cfg=dict(o=1000.0), A=np.full((3, 1), 4.0), S0=1000.0, L0=0.0)
+    assert at(paid, 'cost_unpaid', 0) == 0 and at(paid, 'cost_paid', 0) == pytest.approx(100.0)     # cash pays it
     assert (run([4], [0], S0=12.0, L0=12.0)['cost_paid'] == 0).all()
 
 
@@ -156,8 +169,7 @@ def test_refusals_household_ledger_shapes_and_values():
     for bad in (dict(n=-1.0), dict(o=-1.0), dict(a='A4')):
         with pytest.raises(ValueError):
             wf.check(bad)
-    with pytest.raises(ValueError):
-        wf.waterfall_fund(z + 1, z, z, cfg=dict(o=1.0))                               # o > 0 needs gdp
+    assert wf.waterfall_fund(z + 1, z, z, cfg=dict(o=1.0))['S'].shape == z.shape                  # o no longer needs gdp (219c)
 
 
 def test_fund_view_carries_fund_keys_and_the_failure_years():

@@ -1681,16 +1681,16 @@
    "unit": "years of replaced revenue"
   },
   {
-   "central": 0,
+   "central": 20,
    "coverage": "Not a UK measurement: a design setting of the redesigned fund, kept so the model reads it from the register. No UK data fix it.",
-   "high": 0,
+   "high": 55,
    "id": "I-D8m",
-   "input": "Fund operating cost `o`, % of GDP a year (D8; fund waterfall 213c)",
+   "input": "Fund running cost `o`, basis points of fund assets a year (D8; fund waterfall 213c, 219c)",
    "judgement": true,
-   "low": 0,
+   "low": 5,
    "nulls": {},
    "sources": [],
-   "unit": "% of GDP"
+   "unit": "basis points of fund assets a year"
   },
   {
    "central": 1,

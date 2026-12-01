@@ -1,0 +1,94 @@
+{
+ "arm": "legacy",
+ "paths": 200,
+ "seed": 20261118,
+ "schedule": {
+  "k_ln": 1.0,
+  "tau_0": 0.04,
+  "tau_m": 0.9,
+  "ratio": 0.5
+ },
+ "waterfall_n": 3.0,
+ "results": {
+  "hook o=0": {
+   "fill_median": 6.0,
+   "fill_never": 0,
+   "refund_unpaid_paths": 4,
+   "cost_unpaid_paths": 0,
+   "L_y25_y100_median": [
+    12.62245562573628,
+    0.0
+   ]
+  },
+  "hook o=5": {
+   "fill_median": 6.0,
+   "fill_never": 0,
+   "refund_unpaid_paths": 4,
+   "cost_unpaid_paths": 0,
+   "L_y25_y100_median": [
+    13.523907144115313,
+    0.0
+   ]
+  },
+  "hook o=20": {
+   "fill_median": 6.0,
+   "fill_never": 0,
+   "refund_unpaid_paths": 4,
+   "cost_unpaid_paths": 0,
+   "L_y25_y100_median": [
+    14.050848874900865,
+    0.0
+   ]
+  },
+  "hook o=55": {
+   "fill_median": 7.0,
+   "fill_never": 0,
+   "refund_unpaid_paths": 5,
+   "cost_unpaid_paths": 0,
+   "L_y25_y100_median": [
+    7.007726679402623,
+    0.0
+   ]
+  },
+  "no hook o=0": {
+   "fill_median": 6.0,
+   "fill_never": 0,
+   "refund_unpaid_paths": 0,
+   "cost_unpaid_paths": 0,
+   "L_y25_y100_median": [
+    512.0016430485024,
+    866.3426859538504
+   ]
+  },
+  "no hook o=5": {
+   "fill_median": 6.0,
+   "fill_never": 0,
+   "refund_unpaid_paths": 0,
+   "cost_unpaid_paths": 0,
+   "L_y25_y100_median": [
+    512.0016430485023,
+    866.3426859538504
+   ]
+  },
+  "no hook o=20": {
+   "fill_median": 6.0,
+   "fill_never": 0,
+   "refund_unpaid_paths": 0,
+   "cost_unpaid_paths": 0,
+   "L_y25_y100_median": [
+    512.0016430485025,
+    866.3426859538503
+   ]
+  },
+  "no hook o=55": {
+   "fill_median": 6.0,
+   "fill_never": 0,
+   "refund_unpaid_paths": 0,
+   "cost_unpaid_paths": 0,
+   "L_y25_y100_median": [
+    512.0016430485024,
+    866.3426859538506
+   ]
+  }
+ }
+}

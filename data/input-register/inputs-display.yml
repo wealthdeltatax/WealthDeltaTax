@@ -134,7 +134,7 @@ inputs:
   I-D8j: {unit: ratio, decimals: 2, display_unit: "share a year", scale: 1}
   I-D8k: {unit: count, decimals: 0, display_unit: "switch (0 off, 1 on)", scale: 1}
   I-D8l: {unit: years, decimals: 0, display_unit: "years of replaced revenue", scale: 1}
-  I-D8m: {unit: pct_gdp, decimals: 1, display_unit: "% of GDP", scale: 1}
+  I-D8m: {unit: bp, decimals: 0, display_unit: "basis points of fund assets a year", scale: 1}
   I-D8n: {unit: count, decimals: 0, display_unit: "switch (0, 1)", scale: 1}
   I-D8o: {unit: ratio, decimals: 2, display_unit: "share a year", scale: 1}
   I-D8p: {unit: ratio, decimals: 2, display_unit: "multiple", scale: 1}

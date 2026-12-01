@@ -92,3 +92,7 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Instruction: finish step 5, `gh workflow run model-checks.yml --ref main -f run_converge=true`.
 - Happened: `run_accept` defaults to true, so the command also starts the 5 h `accept` job, against `AGENTS.md` Tests rule 4.
 - Cost: one run cancelled and dispatched again. Suggest: add `-f run_accept=false` to the command, or default the input to false.
+### 2026-12-01 · 219c · code
+- Instruction: "Run the register checklist" (219c, Inputs).
+- Happened: for a unit-and-value change to an existing row the checklist is not written down in one place; I found the steps from earlier entries (inputs.md, judgement-decisions.md, inputs-display.yml, build_inputs, page_cards, make_fixture, then the `inputs.json` hash in the tripwire baseline). The tripwire fails with DIFFERS inputs until the hash is re-pinned by hand.
+- Cost: one failed tripwire run. Suggest: list these steps in `agent-code.md` under Generated files.

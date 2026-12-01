@@ -9,12 +9,12 @@ tops S up when revenue is short, and meets the replacement of cut taxes. A draw 
 
 The year, steps 1 to 6 as the specification orders them (step 7, the cut, is 208c's: a hook, a no-op by default):
 1 pay refunds due (this year's and any carried): S, then L; the rest is unpaid, a FUND FAILURE, carried.   2 receive receipts; the carried refund is paid from them first. The year's return revalues the opening S and L before step 1.
-3 pay operating costs `o` (cash, then L; S is for refunds only); unpaid is a fund failure, carried.   4 restore S to S* (S above S* goes to the residual), from cash, then L.
+3 pay the running cost (cash, then L; S is for refunds only; `o` basis points of the fund's assets, below); unpaid is a fund failure, carried.   4 restore S to S* (S above S* goes to the residual), from cash, then L.
 5 replace D_t, the revenue of taxes already cut: cash, then L; what L cannot meet is a POLITICAL FAILURE (not fund debt).   6 refill L to L* = max(l A, n (D_t + Delta_t)).
 After 6: the surplus is S + L + cash above the cap C = S* + L* (flag `cap`, default true): released, the cash that leaves the fund. With `cap` false it stays in L above target and is reported.
 `swap56` runs 6 before 5 (the guru's placement is 5 before 6, Proposed); it is for the report only.
 One cash simplification, labelled: the year is annual, receipts arrive after refunds, and there is no intra-year timing; the return on the opening S and L accrues before the year's refunds are paid
-(a refund is paid from the balance as revalued) and is never cash, so non-cash value changes are not available to pay anything beyond the balances themselves. Operating costs `o` are zero until 218r reports. Fund units and the council adjusting A are not modelled.
+(a refund is paid from the balance as revalued) and is never cash, so non-cash value changes are not available to pay anything beyond the balances themselves. The running cost is `o / 10000` times S + L at the start of the year, after the year's return has revalued them and before refunds are paid (219c; the guru's placement, Proposed: the 218r note says average assets, but the closing balance depends on the cost). An empty fund has no new cost; a cost carried unpaid is not charged again. `o` is zero by default, so nothing changes until a caller passes it. Fund units and the council adjusting A are not modelled.
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ import numpy as np
 
 from model_v3.core import fund_design as fd
 
-EXTRA = dict(n=0.0, o=0.0, cap=True)      # n: years of (D + Delta) in L*; n = 0 is the plain 3 A comparator. o: operating cost, % of GDP a year. cap: the cap binds.
+EXTRA = dict(n=0.0, o=0.0, cap=True)      # n: years of (D + Delta) in L*; n = 0 is the plain 3 A comparator. o: running cost, basis points of fund assets a year (219c). cap: the cap binds.
 TOL = 1e-9
 EVENTS = ('s_empty', 'l_backstop', 'l_tops_s', 's_below', 'l_below', 'refund_unpaid', 'cost_unpaid', 'political')
 
@@ -52,7 +52,7 @@ def check(cfg):
 
 def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_share=0.0, unfilled_after=90, led=None, swap56=False, A=None, S0=0.0, L0=0.0):
     """The waterfall fund, paths across (T, P). `rec` gross receipts into the fund (taxes and levy), `ref` gross refunds (positive), `r` the asset return (mixed with `safe` by `safe_share`),
-    `gdp` (T, P) for `o`; `A` a given reserve unit (T, P) in place of the option and `S0`, `L0` opening balances (both for tests and studies). Returns, per path and year: S, L, stock (closing), S_target, L_target, cap, A, refunds due / paid / unpaid, L draws (refunds, S, replacement, planned), costs paid / unpaid,
+    `gdp` (T, P) is kept for callers and no longer used (`o` is a share of assets, 219c); `A` a given reserve unit (T, P) in place of the option and `S0`, `L0` opening balances (both for tests and studies). Returns, per path and year: S, L, stock (closing), S_target, L_target, cap, A, refunds due / paid / unpaid, L draws (refunds, S, replacement, planned), costs paid / unpaid,
     replacement due / paid / unmet, surplus, release, extra_used, L_above (L over target, `cap` false), and the first year of each event (`*_year`, 0 none), its count of years (`*_n`) and its yearly flags (`*_flag`, (T, P)),
     and the fill years of S (`s_fill`), L (`l_fill`) and both (`fill`; 1-based, 0 never)."""
     if led is not None:
@@ -62,9 +62,6 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     if rec.shape != ref.shape:
         raise ValueError('gross receipts and gross refunds must have one shape (T, P)')
     T, P = rec.shape
-    if o > 0.0 and gdp is None:
-        raise ValueError('operating costs o need gdp')
-    opx = np.zeros((T, P)) if gdp is None else o / 100.0 * np.asarray(gdp, float)
     ref = np.maximum(ref, 0.0)
     r = fd.mix_return(r, safe, safe_share)
     A = fd.reserve_unit(rec - ref, d, ref) if A is None else np.asarray(A, float)
@@ -80,6 +77,7 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     viol = np.zeros(P, int)
     for t in range(T):
         S, L = S * (1.0 + r[t]), L * (1.0 + r[t])                                         # the year's return revalues the opening balances: not cash, so a loss cannot make the year's cash negative
+        S0t, L0t = S, L                                                                   # the running-cost base: assets at the start of the year, after the revaluation, before refunds
         due = ref[t] + U                                                                  # 1: refunds, gross and first; S, then L
         pS = np.minimum(np.maximum(S, 0.0), due)
         pL = np.minimum(L, due - pS)
@@ -88,7 +86,7 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         c = rec[t].copy()                                                                 # 2: gross receipts (taxes and levy); a carried refund is paid from them first
         pU = np.minimum(c, U1)
         c, U = c - pU, U1 - pU
-        dueo = opx[t] + Uo                                                                # 3: operating costs: cash, then L (S is for refunds only)
+        dueo = o / 10000.0 * (S0t + L0t) + Uo                                                                # 3: operating costs: cash, then L (S is for refunds only)
         po = np.minimum(c, dueo)
         c, qL = c - po, np.minimum(L, dueo - po)
         L, Uo = L - qL, dueo - po - qL

@@ -65,7 +65,7 @@ Status: **all pending.** One line per register row flagged `(J)` in `model-specs
 | I-D8j | Cap ratchet `delta` (D8; fund design 207c) | 0.05 | 1 | 1 | pending |  |
 | I-D8k | Fund waterfall switch (D8; 213c) | 0 | 0 | 1 | pending |  |
 | I-D8l | L multiple `n` of the revenue already replaced in the long-reserve target L* = max(l A, n (D + Delta)) (D8; 213c) | 0 | 0 | 5 | pending |  |
-| I-D8m | Fund operating cost `o`, % of GDP a year (D8; 213c) | 0 | 0 | 0 | pending |  |
+| I-D8m | Fund running cost `o`, basis points of fund assets a year (D8; 213c, 219c) | 5 | 20 | 55 | pending |  |
 | I-D8n | Cap flag: the cap S* + L* binds and the surplus is released (D8; 213c) | 0 | 1 | 1 | pending |  |
 | I-D8o | Replacement step `x`, share of the original a year (D8; 208c) | 0.01 | 0.05 | 0.1 | pending |  |
 | I-D8p | Council multiplier `m` of the phase-two taxes (D8; 208c) | 0 | 0.1 | 1 | pending |  |
