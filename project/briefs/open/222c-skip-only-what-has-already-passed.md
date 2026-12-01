@@ -1,6 +1,6 @@
 # 222: Skip tests only for code that has already passed
 
-- **Status:** ready
+- **Status:** ready; sent back by the guru on 2026-12-01 with two fixes (Review 1 below)
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1
@@ -43,6 +43,12 @@ The `speed` job; splitting or parallel tests; what any test checks.
 ## Open questions
 None.
 
+## Review 1 (guru, 2026-12-01): two fixes, then review again
+The proven-pass rule, its tests and the runs on 3418b1c and dbb18ea are as designed. Not retired:
+1. **A moved code file reads as documents only (probe, because the goal says never).** `changed` runs `git diff --name-only`, which reports a rename by its new path alone. In a temporary repo, `git mv model/a.py project/inbox/a.py` gave `['project/inbox/a.py']`, verdict `docs`. Fix with `--no-renames` and add that case as a test. (The fault is older than this brief.)
+2. **The fast-forward case is not shown.** The run on `main` that skipped (46651091422) took 3418b1c, rebased from the tested 3c18320, so GitHub left PR #9 open. The rule reads the base from the run's `pull_requests` list. That list is now empty on the runs of merged PRs #10 (46651431990) and #8, and filled on #9's run. A true fast-forward merges the PR at once, so the rule would likely find no base and run everything again (safe, but fault 3 stays). Closing #9 would likely drop its run as proof too. Suggested, your choice: a pull-request run checks out the head commit (`ref: ${{ github.event.pull_request.head.sha }}`), so every pass proves `head_sha` and no base is needed; the push to `main` still compares the whole trees. Do not let an older run that tested a merge commit count under the new rule without the base check. Show a true fast-forward on GitHub with run links, in the report.
+Added to Touches: nothing. Close PR #9 when done.
+
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** `docs_only.py` reads the run history (REST, `actions: read`) and skips only after a proven full pass; unit tests (38); the two record files on the list (`docs_only.py`, AGENTS.md rule 1); `run_accept` default false; report appended. PR #9 ran everything (run 46648706747, green); the push of it to `main` skipped and named that run (run 46651091422).
@@ -51,5 +57,5 @@ None.
 - **Gotchas:** none.
 - **Resume:** (branch `brief/222-proven-pass-skip`; `git fetch origin brief/222-proven-pass-skip:refs/remotes/origin/brief/222-proven-pass-skip`)
 - **Not run:** none.
-- **State:** merged at 3418b1c
+- **State:** merged at 3418b1c; sent back (Review 1)
 <!-- progress:end -->

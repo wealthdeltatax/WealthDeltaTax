@@ -619,3 +619,7 @@ W4 (116c) found the design note wrong on one point: the sale routes did not cap 
 ## 2026-12-01: author: household headline varies market returns only, for now
 - The author agreed (14:41): `paths` on, GDP growth paths off. A GDP growth comparator may follow in a later brief.
 - 221c is ready for Agent 4. Part A (find the identity I1 fault; no model change) may start now; part B (change the default) waits for 216c and for the guru's reading of part A.
+
+## 2026-12-01: 222c reviewed and sent back
+- Not retired. A code file moved into a document folder reads as documents only (reproduced). The skip after a true fast-forward is not shown, and would likely not happen. Fixes in the brief, Review 1.
+- Until then: do not move code files into a document folder in a push without a full run by hand.
