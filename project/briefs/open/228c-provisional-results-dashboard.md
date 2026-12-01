@@ -1,0 +1,50 @@
+# 228: A provisional results dashboard, from the 217c stage 1 data
+
+- **Status:** ready
+- **Agent:** 3
+- **Needs:** none
+- **Length:** 1
+- **Author/date:** K. Ogata with the guru, 2026-12-02
+- **Depends on:** 217c stage 1 (on branch `brief/217-screening-sweep` until Agent 6 merges it: `git fetch origin brief/217-screening-sweep`, and read `results/screening/` from it)
+- **Read:** `results/screening/report.md`, `tables.md`, `sweep.py` (what a point is and what is saved), `legacy_points.json` (settings plus measures: `p10_p50_p90`, `never_share`, shares); `project/brief-suggestions.md` entry "Screening dashboard"; `model-specs/swf-redesign.md` section 9 (the measures)
+
+## Goal
+The author needs the 217c results as pictures, for himself now; some views may become published figures after refinement. A first, provisional page that works on the stage 1 data and takes stage 2 data (and later yearly series) without a rewrite. Provisional means: simple, honest labels, no polish beyond readability.
+
+## Design (agreed with the author, 2026-12-02)
+- **A file in the repo, separate from the lane plan, linked from it.** `results/dashboard/index.html` (one self-contained page: plain HTML, CSS and JavaScript with inline SVG; no network, no external library, so it opens from disk and can be published later). A builder `results/dashboard/build.py FOLDER` reads `FOLDER/{legacy,household}_points.json` (and the `.npz` where a view needs per-path values) and writes the page's data as a block between markers in `index.html`; rerunning it on stage 2 data updates the page. A link to the page goes in the header of `project/lane-plan.html` (outside the generated blocks) and in the `project/STATUS.md` header line.
+- **Opens on the boundary chart.** x (the yearly cut) along the bottom, political success (100 minus political failure) up the side, one line per arm, a dashed 75% line, p10 and p90 bands where the data has them. Selectors: extra-cut case (E0 to E3; E1 labelled "limit case"), n, p, o (only the settings that vary in the data; a selector with one value is hidden or fixed).
+- **Views in v1, from stage 1 data:** (1) the boundary chart; (2) replacement time by x (T for the six or all nine, at q 0.5, 0.9, 1.0; median with the p10 to p90 band and the never-reached share as a hatched bar); (3) fund health by x (fund failure share, refund unpaid, cost unpaid, L backstop share, the 75% line); (4) fill year (S, L and both, from per-path values if the `.npz` holds them; else p10, median, p90 as a bar); (5) effect of n (small multiples); (6) a point table with the settings and the measures, filterable, with a "selected point" panel that shows its p10, median and p90 for every key output the data holds.
+- **Placeholders, labelled:** fans over 100 years for S and L, receipts and relief, refunds, total tax over GDP, GDP growth. Each shows "needs yearly series: 217c stage 2 or a follow-up" and appears automatically when the data holds a `series` block. Define that block's shape in the builder's header (per point and series: p10, median, p90 by year) and in the report, so stage 2 can write it.
+- **Labels on every view:** "exploratory, 200 paths", the arm, the schedule, the seed, and the commit of the data (the builder reads it from the file or takes `--commit`). Population: "per adult, stationary population (227c pending)". Percent as percent, years as years, units in the axis labels.
+- **Interactivity** is filtering and selecting saved points only; nothing reruns the model.
+- **Readable:** works in light and dark, in a laptop window, colours that survive colour-blindness, never colour alone (line styles and labels too), values on hover and in the point table. Use the `dataviz` skill if the session lists it.
+
+## Touches
+`results/dashboard/` (index.html, build.py, report.md, screenshots), `project/lane-plan.html` (one link, outside the generated blocks), `project/STATUS.md` (one link in the header line; `build_lane_plan.py --check` must still pass), `tests/project/` (one test: the builder runs on the stage 1 data and the page holds all 96 points), `results/speedup/ledger.md` only if something timed. No file under `model/`; do not edit `results/screening/` (Agent 6's).
+
+## Acceptance criteria
+- `python results/dashboard/build.py <folder>` is repeatable (same input, same bytes) and `index.html` opens from disk with no network and no console error (checked headless with Playwright; screenshots of each view saved in `results/dashboard/`).
+- Each v1 view shows numbers equal to `tables.md` for at least three spot-checked points (listed in the report).
+- The placeholders show, and one view switches from placeholder to chart when a test `series` block is added (the test data in the report folder).
+- The link works from the lane plan; `check_agent_docs`, `build_lane_plan.py --check` and `tests/project` pass.
+
+## Checks to run
+`tests/project`; the headless check above. No model tests.
+
+## Out of scope
+Any model or sweep change; running more points; the yearly series themselves (217c stage 2 or a follow-up brief); the population question (227c); publishing.
+
+## Open questions
+None.
+
+## Implementation notes
+<!-- progress:start -->
+- **Done:**
+- **Next:**
+- **Decisions:**
+- **Gotchas:**
+- **Resume:**
+- **Not run:**
+- **State:** ready
+<!-- progress:end -->
