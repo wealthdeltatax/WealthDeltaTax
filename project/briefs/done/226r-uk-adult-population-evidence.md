@@ -1,7 +1,7 @@
 # 226: UK adult population: what the projections say, for the model's population question
 
-- **Status:** ready
-- **Agent:** 4
+- **Status:** done; retired 2026-12-02 (guru review: evidence note met; the adult counts and age shares from the held ONS workbook were not extracted and move to 227c)
+- **Agent:** openai (the note was written on the `inbox/openai` branch and ingested by the guru)
 - **Needs:** none
 - **Length:** 1
 - **Author/date:** K. Ogata with the guru, 2026-12-02
