@@ -16,7 +16,7 @@ Driver `diagnostic.py` (200 paths, seed 20261118, one fixed schedule: k_ln 1.0, 
 | `gdp_paths` indep | all 5 | 0 | refused |
 | `paths`: per-path market returns | all 5 | 25.3 to 37.3; every path has a refund in some year | accepted |
 
-- Under the run default, which `run.py --arm household` uses, refunds are absent by construction: the class gains are constant, so wealth is never assessed on a loss.
+- Under the run default, which `run.py --arm household` uses, there are no refunds at any grid point: the class gains are constant, so no year brings a market loss.
 - That is why 207c saw A3 refused. The guard fires on a series with no refund in it; its message ("booked inside the tax line") is wrong. `s_b` has the same guard (read in the code, not run here).
 - `gdp_paths` `hist`, `pension_withdrawal` and `heir_floor` were not run.
 
@@ -49,4 +49,4 @@ Two rules are needed before 216c can wire the household arm:
 1. **The ledger.** Proposed: the waterfall reads the cash lines (`run['tax']`, `run['refund']`) and the household run does not hand it the ledger, labelled. Specification section 3 already has refunds paid in cash and no fund units. Cost: the state's class returns are replaced by the fund's asset return (207c's check did this and called it approximate). The other route, a waterfall that holds classes and gross class receipts, is a design change.
 2. **Which setting.** Under the run default the fund never pays a refund, so S is never drawn for one, no refund can go unpaid, and A3 and `s_b` are refused. Proposed: report the waterfall on this arm with `paths` on, and label any fixed-gains result as having no refunds.
 
-216c also needs `core/waterfall.py` in its Touches (the refusal), which it does not have now.
+Proposal 1 is a change at the waterfall call in `core/revenue.py`, which 216c may make. Correcting the three messages needs `core/waterfall.py` and `core/fund_design.py`, which are not in its Touches.

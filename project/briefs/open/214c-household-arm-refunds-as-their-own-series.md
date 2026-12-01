@@ -1,6 +1,6 @@
 # 214: Household arm: report refunds as their own series
 
-- **Status:** underway; Agent 5 (2026-12-01), runs in parallel with 219c; branch `brief/214-household-refunds`
+- **Status:** review; needs the author: the household ledger and setting rules (`results/household-refunds/report.md` section 4); branch `brief/214-household-refunds`
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 1
@@ -43,3 +43,23 @@ Whether the arm has refunds at all (the diagnostic decides).
 - **Not run:** see the change report
 - **State:** NEEDS THE AUTHOR
 <!-- progress:end -->
+
+Change report
+- Task: brief 214c, household arm refunds. NEEDS THE AUTHOR; not merged.
+- Files changed: `results/household-refunds/` (driver, JSON, CSV, report); `tests/model/model_v3/test_household_refunds.py`; `project/brief-suggestions.md`; this brief; `project/lane-plan.html` (generated). No file under `model/`.
+- What is different now: nothing in the model. The brief's premise does not hold: `run['refund']` already holds the household arm's refunds, apart from `tax`. The run default has none at any grid point; with per-path market returns they are 25.3 to 37.3% of gross tax.
+- New or changed interfaces: none.
+- Acceptance criteria:
+  1. Met. Rough size, household, 20 paths, `--run-date 2026-01-01`: `outputs.json` identical to main abc87cc1 (`cmp`).
+  2. Met, by existing code: the new test (2 tests) holds `refund` and `tax` to the walk's line assessments; non-zero with `paths` on, zero with fixed gains.
+  3. Met. `median_mid`, 200 paths: by year in `refunds_by_year.csv`; all years 35.4% with `paths` on, 0 under the run default.
+- Deviations from the brief: no split made (none to make). The brief's stop rule applies to the run default, not to `paths`. Diagnostic covers 5 points and 4 settings. `project/brief-suggestions.md` is outside Touches.
+- Risks / follow-ups:
+  1. Author and guru: the two rules in report section 4 before 216c wires the household arm.
+  2. Three error messages say refunds are booked inside the tax line (suggestion entry).
+  3. `death_D` is negative in 2 path-years at `min_mid` with `paths` on: refunds outside the `refund` series.
+  4. `gdp_paths` `hist`, `pension_withdrawal` and `heir_floor` not run.
+- Instruction friction: none.
+- Verification: model subset (`test_household*`, `test_revenue`, `test_ledger`, `test_m2_total`, legacy digest, plus rules and budget) 100 passed; data 118; project 51; the `cmp`; document and lane plan checks. Not run: the whole model suite, CI (no pull request until the ruling).
+- Overview sections likely needing an update: the SWF redesign status (214c finding).
+- Commit / branch: `brief/214-household-refunds`, not merged.
