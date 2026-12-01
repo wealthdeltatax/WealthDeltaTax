@@ -1,7 +1,7 @@
 # 221: The household headline run carries market risk
 
-- **Status:** ready; part B (216c and 223c retired)
-- **Agent:** 4
+- **Status:** underway; part B (216c and 223c retired)
+- **Agent:** 5
 - **Needs:** none
 - **Length:** 2
 - **Author/date:** K. Ogata with the guru, 2026-12-01

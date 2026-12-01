@@ -272,10 +272,10 @@ jobs:
         run: sh .github/job-line.sh
 
   speed:
-    # 177c. A slowdown is a failed check. Only the wall time of `quick` gates; the bench numbers are informational. On pushes to main it runs
-    # only when the push touched model/. Never passes --final.
+    # 177c. A slowdown is a failed check. Only the wall time of `quick` gates; the bench numbers are informational. Manual only (225c, author 2026-12-01):
+    # run it by hand with run_speed on request or when a brief changes run time; no push or pull request starts it. Never passes --final.
     name: 'speed (quick against its budget, bench small cases)'
-    if: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.run_speed) }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_speed }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -287,21 +287,12 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Did model/ change?
-        id: touch
-        run: |
-          if [ "${{ github.event_name }}" = "push" ]; then
-            if git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" 2>/dev/null | grep -q '^model/'; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; echo "no change under model/: nothing to time"; fi
-          else echo "run=true" >> "$GITHUB_OUTPUT"; fi
-
       - name: Set up Python
-        if: steps.touch.outputs.run == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
 
       - name: Install pinned requirements, log the machine
-        if: steps.touch.outputs.run == 'true'
         run: |
           echo "START=$(date +%s)" >> "$GITHUB_ENV"
           sudo apt-get install -y --no-install-recommends poppler-utils
@@ -313,13 +304,11 @@ jobs:
           echo "W=$W" >> "$GITHUB_ENV"
 
       - name: Bench small cases (informational)
-        if: steps.touch.outputs.run == 'true'
         run: |
           echo "+ python -I model/studies/run-cost/bench.py run --out bench-small.json --workers $W"
           python -I model/studies/run-cost/bench.py run --out bench-small.json --workers "$W"
 
       - name: 'quick, timed against QUICK_BUDGET_S'
-        if: steps.touch.outputs.run == 'true'
         run: |
           mkdir -p quick-out
           T0=$(date +%s)
@@ -333,11 +322,11 @@ jobs:
           fi
 
       - name: Wall time and the machine (202c)
-        if: always() && steps.touch.outputs.run == 'true'
+        if: always()
         run: sh .github/job-line.sh
 
       - name: Upload timings
-        if: always() && steps.touch.outputs.run == 'true'
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: speed-results

@@ -208,3 +208,11 @@ Entry format, newest at the bottom:
 - Problem: a line with opening total -2.02e-12 and family value -1.95e-12 is treated as alive, and its family value ends 6.2e-5 from the class total (I1, tolerance 1e-7). Reproduced at `99170cf4` with AVX-512 on (the I1 half of the 148c entry); that command no longer stops today, but the code is unchanged. Same family as the 209c stop. `results/household-headline/part-a.md` section 6
 - Suggested lane: c
 - Status: 223c: not changed, a different floor (remainders just outside 1e-12; 17 walks at 200 paths have a line alive in that band); open (report section 4)
+
+### Screening dashboard (author, 2026-12-02)
+- Found by: guru with the author
+- Where: new `results/dashboard/` (a file in the repo, linked from the lane plan), built from the 217c sweep records
+- Problem: 217c results need a visual form. Agreed: just the author for now, some views may become published outputs; a repo file; the boundary chart (x against political success with the 75% line, both arms, E1 to E3 as a selector) opens the page; filters over saved points only, no model rerun; each view labelled exploratory, arm and commit shown. Views: replacement time by x with the never-reached band; fund health by x; fill-year histogram; settings effect (n, p, o); single-point drill-down with fans; old rule against new. Key outputs with p10 and p90: revenue, S and L balances, refunds, GDP growth, tax to GDP. Needs yearly p10, median, p90 per series for every point saved by the sweep (stage 2, or a follow-up brief), and the full per-path series for a few chosen points. Population: the page says "per adult, stationary population" until 227c reports.
+- Possible later additions (author: keep simple for now): paused-cut share by year and other extra series.
+- Suggested lane: c (after 217c stage 2; wait for it to finish)
+- Status: open

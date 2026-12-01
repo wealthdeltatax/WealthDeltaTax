@@ -1,6 +1,6 @@
 # 225: Make the speed job manual only
 
-- **Status:** ready
+- **Status:** underway
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1
@@ -32,11 +32,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** `speed` is manual only (`run_speed`); the "Did model/ change?" step removed; AGENTS.md rule 4 clause; report with run links (PR #15 run 46753163001; `main` run 46755234171 fast only; manual run 46755484714 started speed).
+- **Next:** guru review.
+- **Decisions:** removed the touch step and its conditions, nothing else read them.
+- **Gotchas:** my merge commit's own run was cancelled by the next push; the manual speed run was cancelled by me after it started.
+- **Resume:** none.
+- **Not run:** speed to completion; a push that changes `model/`.
+- **State:** merged at fbc6669; in review
 <!-- progress:end -->
