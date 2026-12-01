@@ -1,6 +1,6 @@
 # 223: Fix the two household-arm faults found by 221c part A
 
-- **Status:** review; branch `brief/223-household-faults`
+- **Status:** done; retired 2026-12-01 (guru review: criteria met; diff and CI result read, no rerun)
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 1

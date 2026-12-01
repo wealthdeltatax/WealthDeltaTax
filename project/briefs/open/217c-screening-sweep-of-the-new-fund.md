@@ -1,6 +1,6 @@
 # 217: Screening sweep of the new fund and replacement rule
 
-- **Status:** ready for the legacy arm (216c retired); the household arm waits for 223c
+- **Status:** ready (216c and 223c retired; both arms)
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 2
@@ -23,7 +23,7 @@ One driver script, `results/screening/sweep.py`, that runs a grid and writes one
 - Tables: replacement time by x and case; both failure shares by x (with the 75% line); the effect of n and p; the fill period; the schedules in which the fund stops being able to pay refunds, if any. State plainly where the old rule's boundary moves.
 - Label the whole as exploratory. Do not recommend a central x; say where each reading breaks.
 
-Guru, 2026-12-01: the household arm runs with market paths, and 221c part A found two faults there (an I1 stop at 200 paths and a refund that can charge the family); 223c fixes them. Household points before 223c would carry both. 221c part B (the headline default) is not needed. The schedule under the waterfall is named with `--grid-point` (216c); the sweep chooses the points.
+Guru, 2026-12-01 (223c retired, so both arms may run; the household figures are those of the fixed code): the household arm runs with market paths, and 221c part A found two faults there (an I1 stop at 200 paths and a refund that can charge the family); 223c fixes them. Household points before 223c would carry both. 221c part B (the headline default) is not needed. The schedule under the waterfall is named with `--grid-point` (216c); the sweep chooses the points.
 
 ## Touches
 `results/screening/` (driver, JSON, report), `results/speedup/ledger.md`, `project/agents/friction-log.md` (append only), `project/lane-plan.html` and the agent table in `project/STATUS.md` (generated; only if this header changes). No model code.

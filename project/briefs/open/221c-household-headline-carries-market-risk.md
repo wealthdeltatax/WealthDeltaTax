@@ -1,8 +1,8 @@
 # 221: The household headline run carries market risk
 
-- **Status:** hold; part A reviewed (below); part B waits for 216c and 223c
+- **Status:** ready; part B (216c and 223c retired)
 - **Agent:** 4
-- **Needs:** 216c, 223c
+- **Needs:** none
 - **Length:** 2
 - **Author/date:** K. Ogata with the guru, 2026-12-01
 - **Depends on:** 214c (finding), 121c (the `paths` option)
@@ -50,5 +50,5 @@ Part A is accepted (branch `brief/221-household-headline`; merge it into `main` 
 - **Gotchas:**
 - **Resume:**
 - **Not run:**
-- **State:** ready (part A)
+- **State:** ready (part B)
 <!-- progress:end -->
