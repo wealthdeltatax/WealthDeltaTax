@@ -1,6 +1,6 @@
 # 217: Screening sweep of the new fund and replacement rule
 
-- **Status:** ready (216c and 223c retired; both arms)
+- **Status:** underway; stage 1 done (branch), stage 2 next
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 2
@@ -46,11 +46,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
+- **Done:** stage 1 (session 1): `results/screening/sweep.py`, 48 points per arm at 200 paths (legacy 36 s, household 64 s on 2 workers), per-path records saved, `tables.py`, `report.md`, ledger row.
+- **Next:** stage 2 (session 2): whole x 1 to 10, p, n, o families, one at a time, as `report.md` lists; the run time does not limit it (under 20 min an arm at the 640-point ceiling). Read the stage 1 report first.
+- **Decisions:** one schedule (the 207c point tau_0 0.04, tau_m 0.9, k_ln 1, ratio 0.5), since the brief names none; household arm with per-path market returns and the safe-fund default; the political failure share is taken over the whole 100 years, not the short window the old F1 used.
+- **Gotchas:** n = 1 is nearly identical to n = 0 (3 A dominates); political failure is 100% under E1 to E3 at every x; the household arm is approximate as 216c labels it.
 - **Resume:** (branch `brief/217-screening-sweep`; `git fetch origin brief/217-screening-sweep:refs/remotes/origin/brief/217-screening-sweep`)
-- **Not run:**
-- **State:** hold
+- **Not run:** stage 2.
+- **State:** underway (stage 1 done, stage 2 next)
 <!-- progress:end -->
