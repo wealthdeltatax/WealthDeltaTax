@@ -1,6 +1,6 @@
 # 221: The household headline run carries market risk
 
-- **Status:** ready; part A may start now; part B waits for 216c to be retired and the guru's reading of part A
+- **Status:** review; part A done 2026-12-01 on `brief/221-household-headline` (not merged); part B waits for 216c to be retired and the guru's reading of part A
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 2
@@ -41,11 +41,37 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready (part A)
+- **Done:** part A: `results/household-headline/part-a.md`, scripts and data; three new entries in `brief-suggestions.md`.
+- **Next:** guru reads part A and adds any fix to this brief; part B after 216c is retired. The branch is not merged.
+- **Decisions:** no model file changed; the probes in `part_a.py` are measurements, not fixes.
+- **Gotchas:** walks that pass can still depend on both faults (report sections 4 and 5); 20 paths hides the I1 stop.
+- **Resume:** `python -I results/household-headline/part_a.py repro` (commands in the script header).
+- **Not run:** 1,000 paths; surveys with GDP paths or switches; `compare` and `charges` at 200 paths; model tests.
+- **State:** review (part A); work commit 1b9f5ecd
 <!-- progress:end -->
+
+```
+Change report
+- Task: 221c part A, "The household headline run carries market risk"
+- Files changed:
+  - results/household-headline/part-a.md: the report
+  - results/household-headline/part_a.py: reproduction, trace, probe, surveys, refund-step and headline comparisons
+  - results/household-headline/part_a_148c.py: the two 148c failures at commit 99170cf4
+  - results/household-headline/*.csv: trace, survey_20, survey_200, failures_200, compare_20, charges_20, headline
+  - project/brief-suggestions.md: three entries appended
+  - this brief (status, progress, report), project/agents/friction-log.md (one entry), generated lane plan and STATUS agent table if changed
+- What is different now: nothing in the model. The I1 stop has a traced cause, and a second fault (the refund step charges the family, also under today's fixed gains) is measured.
+- New or changed interfaces: none in the model; the two diagnostic scripts take the commands in their headers
+- Acceptance criteria:
+  - A, failure reproduced by a command in the report: met (`part_a.py repro`: 50 paths pass, 200 fail)
+  - A, cause shown with numbers: met (report section 2; gap 3.5e13 against 1e-7; probe passes)
+  - Part A questions: not the same single fault as 148c (its I1 half is the same family on another code path; its account half is `wo` omitted from the residual)
+  - B: not started
+- Deviations from the brief: went beyond the question to measure the refund-step fault found while tracing (no model change). No stage commits were pushed while investigating (`handover.md` asks for one per stage). One script (`part_a_148c.py`) runs only from a worktree at 99170cf4, and its I1 mode needs AVX-512.
+- Risks / follow-ups: headline numbers today include refund-step charges (42 of 1,431 cells in a two-point rough run differ with the refund held at zero); they also sit inside what 216c reads. The fix and the refund rule are the guru's. Branch not merged: the brief is not finished.
+- Instruction friction: one entry (merging a finished part of a brief)
+- Verification: `check_agent_docs.py` and `build_lane_plan.py --check` exit 0; `pytest tests/project -q` 78 passed. Reproduction commands rerun with the final script (`headline.csv`, `charges_20.csv`, `failures_200.csv` byte-identical to the earlier run; `survey_200.csv` not rerun after the last script edits, which leave its code unchanged). Model tests not run (no model file changed).
+  Figures from commands not saved in the folder: the traced fixed-gains line, the route-by-route values of the largest paths case, the split of `wo` by restart (section 6) and the 148c command on today's code
+- Overview sections likely needing an update: the household arm (open faults)
+- Commit / branch: 1b9f5ecd (work) and the commit carrying this report, brief/221-household-headline
+```
