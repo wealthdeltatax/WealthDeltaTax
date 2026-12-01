@@ -9,10 +9,7 @@ LAYER = {'core/pack': 0, 'core/returns': 1, 'core/base': 1, 'core/schedule': 1, 
          'core/burden': 3, 'core/support': 3, 'runner/out_revenue': 3.5, 'runner/out_burden': 3.5, 'runner/out_support': 3.5, 'runner/out_sweeps': 3.5, 'runner/switches': 3.55, 'runner/flow_switches': 3.55, 'runner/arm': 3.6, 'runner/groups': 3.7, 'runner/runner': 4, 'runner/sweeps': 4, 'runner/pool': 3.8,
          'out/assemble': 5, 'out/writer': 5, 'out/split': 5}   # architecture.md 5.1
 
-def pytest_configure(config):
-    config.addinivalue_line('markers', 'slow: one of the 13 slowest tests (reproducibility and unchanged-result checks); `-m "not slow"` is the wider check of agent-code.md Running tests; the fast CI job still runs them (220c)')
-
-
+pytest_configure = lambda config: config.addinivalue_line('markers', 'slow: one of the 13 slowest tests (reproducibility and unchanged-result checks); `-m "not slow"` is the wider check of agent-code.md Running tests; the fast CI job still runs them (220c)')
 files = lambda root: sorted(Path(root).rglob('*.py'))
 key = lambda root, p: p.relative_to(root).with_suffix('').as_posix()
 
