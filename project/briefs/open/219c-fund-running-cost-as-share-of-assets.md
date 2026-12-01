@@ -43,11 +43,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
+- **Done:** block 0 (branch `brief/219-running-cost` from main e8f7f3f, report skeleton).
+- **Next:** read waterfall step 3, change `o`, tests, hash identity at `o` = 0, then the early check.
 - **Decisions:**
 - **Gotchas:**
 - **Resume:** (branch `brief/219-running-cost`; `git fetch origin brief/219-running-cost:refs/remotes/origin/brief/219-running-cost`)
 - **Not run:**
-- **State:** hold
+- **State:** underway (block 0)
 <!-- progress:end -->
