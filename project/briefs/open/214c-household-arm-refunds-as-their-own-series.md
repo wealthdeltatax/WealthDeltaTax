@@ -1,6 +1,6 @@
 # 214: Household arm: report refunds as their own series
 
-- **Status:** underway; Agent 5 (2026-12-01), runs in parallel with 219c
+- **Status:** underway; Agent 5 (2026-12-01), runs in parallel with 219c; branch `brief/214-household-refunds`
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 1
@@ -35,11 +35,11 @@ Whether the arm has refunds at all (the diagnostic decides).
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:** (branch `brief/214-household-refunds`; `git fetch origin brief/214-household-refunds:refs/remotes/origin/brief/214-household-refunds`)
-- **Not run:**
-- **State:** draft
+- **Done:** branch from main e8f7f3f8
+- **Next:** diagnostic in `results/household-refunds/`, report
+- **Decisions:** none
+- **Gotchas:** none yet
+- **Resume:** branch `brief/214-household-refunds`; `export NPY_DISABLE_CPU_FEATURES=X86_V4`
+- **Not run:** everything
+- **State:** underway
 <!-- progress:end -->
