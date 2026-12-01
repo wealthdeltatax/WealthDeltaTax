@@ -16,19 +16,22 @@ On a push to `main` the change detection compares with the commit before the pus
 1. A documents-only push made while a code run is going cancels it. The new run sees only documents and skips: the code is never tested on `main`.
 2. After a failed code run, a documents-only push skips the suites and shows green.
 3. A pull request tests a commit in full, and after the fast-forward the run on `main` tests it in full again (214c: runs 46634052814 and 46636734090, 16 and 11 minutes).
+4. `project/lane-plan-lanes.json` and `project/brief-suggestions.md` are not on the documents list, though no suite or the tripwire reads them (the guru searched `tests/model`, `tests/website`, `website/build`, `model` and the tripwire). The guru edits both in routine sweeps, so a records-only push runs everything (17b18a5, 2026-12-01).
 Each merged code change of 2026-12-01 up to 214c has a passing full run, so nothing needs retesting.
 
 ## Design
 On a push to `main` and on a pull request, skip the heavy steps only if there is an earlier commit that (a) passed a run of `fast` in which the suites, the model suite and the tripwire all ran, and (b) differs from the commit under test only in documents of the `docs_only.py` list, or not at all. The job summary names that run. A cancelled, failed or skipping run never counts. A run from a fork never counts (the repository is public and a fork can edit the workflow). Any error, or no such run found: everything runs. How the passing commit is found is yours (the REST API, with the read permission it needs); the list of documents stays in one place. An empty difference from a proven pass means skip; with no proven pass it means run.
+Add the two files of fault 4 to the list, in `docs_only.py` and in `AGENTS.md` Tests rule 1 (the test compares them).
 Also set `run_accept` to false by default: a manual run with `run_converge` otherwise starts the five-hour job too (209c friction entry).
 
 ## Touches
-`.github/workflows/model-checks.yml`, `project/tools/docs_only.py`, `tests/project/tools/test_docs_only.py`, `results/ci-test-levels/report.md` (append), `project/agents/friction-log.md` (append only), `project/lane-plan.html` and the agent table in `project/STATUS.md` (generated; only if this header changes).
+`.github/workflows/model-checks.yml`, `project/tools/docs_only.py`, `tests/project/tools/test_docs_only.py`, `results/ci-test-levels/report.md` (append), `AGENTS.md` (the file list in Tests rule 1 only), `project/agents/friction-log.md` (append only), `project/lane-plan.html` and the agent table in `project/STATUS.md` (generated; only if this header changes).
 
 ## Acceptance criteria
 - Unit tests, with the run history given as data: no proven pass, run; a proven pass and only documents since, skip; a proven pass and one other file since, run; a failed or cancelled or skipping run after the pass does not count as a pass, and tested files changed by it still run; a fork's run does not count.
 - Shown on GitHub with run links: a pull request with a tested-file change runs everything; the run on `main` after its fast-forward skips and names that run; a later documents-only push skips.
 - Faults 1 and 2 shown closed by a unit test each (a throwaway branch is not required).
+- A change to either file of fault 4 alone counts as documents only.
 - A plain manual run starts `fast` only.
 
 ## Checks to run
