@@ -165,3 +165,4 @@ def test_fund_view_carries_fund_keys_and_the_failure_years():
     for k in ('S', 'R', 'A', 'rr', 'srr', 'fill', 'srr_fill', 'unfilled', 'ring_year', 'insolvent_year', 'unmet_year'):
         assert k in f
     assert int(f['insolvent_year'][0]) == 2 and np.array_equal(f['S'], f['stock'])
+# throwaway line for the 220c PR route test (closed unmerged)
