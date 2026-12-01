@@ -45,11 +45,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
+- **Done:** `docs_only.py` reads the run history (REST, `actions: read`) and skips only after a proven full pass; unit tests (38); the two record files on the list (`docs_only.py`, AGENTS.md rule 1); `run_accept` default false; report appended. PR #9 ran everything (run 46648706747, green); the push of it to `main` skipped and named that run (run 46651091422).
+- **Next:** guru review; the later documents-only push (this note) is the third check.
+- **Decisions:** manual runs always run everything; a PR run counts only if its base is an ancestor of its head; at most 40 job lists read, then everything runs.
+- **Gotchas:** none.
 - **Resume:** (branch `brief/222-proven-pass-skip`; `git fetch origin brief/222-proven-pass-skip:refs/remotes/origin/brief/222-proven-pass-skip`)
-- **Not run:**
-- **State:** ready
+- **Not run:** none.
+- **State:** merged at 3418b1c
 <!-- progress:end -->
