@@ -47,13 +47,13 @@ None beyond the wealth series per arm (above). The `eta` grid is a judgement ran
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** rebased on `3ab46bf`; `retired_tax_wealth` with `repl` raises, one test; realism rerun unchanged.
-- **Next:** final checks, pull request, CI, merge, convergence run on Actions.
+- **Done:** all finish steps; merged to `main` at `e8f7f3f` (pull request 7); convergence run passed.
+- **Next:** the guru reviews and retires.
 - **Decisions:** the refusal sits in `revenue()`, the one place both settings meet. `w_t` = start-of-year wealth over the previous year's GDP.
 - **Gotchas:** the finish steps say six new register rows; they are five (I-D15a to I-D15e) and one lever entry.
-- **Resume:** step 3 of the finish steps.
+- **Resume:** nothing to resume.
 - **Not run:** see the change report.
-- **State:** finishing; branch `brief/209-retired-tax-switch`
+- **State:** done; brief 209c merged, ready to retire
 <!-- progress:end -->
 
 ### Change report
@@ -69,6 +69,13 @@ None beyond the wealth series per arm (above). The `eta` grid is a judgement ran
   - Realism report, register checklist, time: met. Realism rerun on `3ab46bf` gives the same `realism.csv`; time rows are from old bases. The Actions `quick` budget was not measured.
   - Early check (eta 1, six within 2.7 points, median path): passes, largest 1.43 (legacy).
 - Risks / follow-ups: the fund never sees `b(t)`; feeding it to the replacement rule is a later brief. Realism: income tax at eta 1 on return paths ranges 7.2 to 10.5 points (median, 100 years) against the six's 2.7 used as a yardstick. One grid walk fails I1 with the switch off (brief suggestions).
-- Instruction friction: three entries in `project/agents/friction-log.md`.
-- Verification: in the final section below.
+- Instruction friction: four entries in `project/agents/friction-log.md`.
+- Verification, once on `e8f7f3f`:
+  - Household `rough`, `--run-date 2026-01-01`, `main` (`3ab46bf`) against the branch: only the `inputs_sha256` and `levers_sha256` lines differ.
+  - model_v3 `-m "not slow and not converge and not split"` 563 passed; switch, replacement and waterfall tests 67; model data 118; project 51; tripwire, `check_agent_docs`, lane plan check pass.
+  - CI on pull request 7 (run 46622658541): `fast` passed; its model suite 565 passed, 8 deselected (slow tests included, `test_smoke.py` ignored; the local run above includes it).
+  - After the merge: site deploy passed (run 46624192438). Convergence run 46624389808 passed: 4 passed in 1:23:18; its `fast` job passed too.
+  - The command in step 5 also starts `accept` (about 5 h; `run_accept` defaults to true). I cancelled that run (46624196243) within a minute and dispatched again with `-f run_accept=false`. The second dispatch's `fast` job superseded the push run's (46624192539, cancelled by the concurrency group) on the same commit.
+- Not run: `test_real_repository_is_closed_today`; the `slow` tests locally (CI ran them); the 4 `split` tests; the `accept`, smoke and speed jobs on Actions.
+- Commit / branch: `e8f7f3f` on `main`; **brief 209c merged, ready to retire**.
 - Overview sections likely needing an update: the model switches (retired taxes).

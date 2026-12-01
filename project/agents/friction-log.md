@@ -87,3 +87,8 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Instruction: the finish steps of 209c, step 3.
 - Happened: they expect "six new register rows"; 209c adds five (I-D15a to I-D15e) and one lever entry.
 - Cost: none beyond a check of the counts. Suggest: none.
+
+### 2026-12-01 · 209c · code
+- Instruction: finish step 5, `gh workflow run model-checks.yml --ref main -f run_converge=true`.
+- Happened: `run_accept` defaults to true, so the command also starts the 5 h `accept` job, against `AGENTS.md` Tests rule 4.
+- Cost: one run cancelled and dispatched again. Suggest: add `-f run_accept=false` to the command, or default the input to false.
