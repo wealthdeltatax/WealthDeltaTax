@@ -652,3 +652,8 @@ W4 (116c) found the design note wrong on one point: the sale routes did not cap 
 ## 2026-12-02: dashboard and population
 - Author: a screening dashboard, a file in the repo linked from the lane plan, just for the author for now; the boundary chart opens it; filters on saved points only; extra series later. Recorded in `project/brief-suggestions.md`. The dashboard brief waits for 217c stage 2. 217c is asked to save the yearly series.
 - The model holds adults fixed at the base year (GDP grows by real GDP per head; money in pounds per adult). Uniform growth probably washes out (shares of GDP and wealth), ageing and migration do not; unproven. 226r gathers the ONS evidence; 227c (after it) tests uniform growth, ageing and migrant dilution on one 217c point with no model change.
+
+## 2026-12-02: 224c and 225c retired
+- 224c: the legacy arm's refund is floored at zero too. 24 of 4,926 digest arrays move, by 1e-15 to 2e-13 relative; no legacy headline moves by 1%. The legacy digest is re-pinned once (the tripwire hash was edited by hand, not by `--baseline`; the tripwire passes). Household byte-identical. The legacy arm's fault was a rounding residue, so the legacy results of 217c stage 1 stand to rounding.
+- 225c: the `speed` job starts only by hand (`run_speed`); a push that changes `model/` starts `fast` only. A speed run to completion was not shown (cancelled once started).
+- Both merged to `main` by their agents; the full run on 95c3aef (which includes both) passed. Their pull requests (#15, #16) were left open and closed by the guru.

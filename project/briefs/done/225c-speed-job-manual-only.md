@@ -1,6 +1,6 @@
 # 225: Make the speed job manual only
 
-- **Status:** underway
+- **Status:** done; retired 2026-12-02 (guru review: criteria met; diff and CI result read, no rerun)
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1
