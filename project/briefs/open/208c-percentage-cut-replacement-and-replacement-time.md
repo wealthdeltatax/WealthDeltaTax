@@ -72,5 +72,6 @@ Change report
 - Instruction friction: none new this session after the rewrite (the 2026-11-30 entry on the withdrawn cash bound stays).
 - Verification: tests/model/data 118, gate 23 of 24 (the real-repository check runs the whole model_v3 suite, hours: not run), cards 8, project tools 40, model_v3 subset 176 passed; tripwire PASS on a full-history clone; early check 200 paths; switch-off hash.
 - Overview sections likely needing an update: the fund and replacement section once 216c wires it.
-- Commit / branch: brief/208-percentage-cut-replacement
+- Commit / branch: brief/208-percentage-cut-replacement, merged to main by the auto-merge rule after the E3 fix (fast suite 539 passed, data 118, project 40, cards 8, tripwire PASS)
 ```
+Brief 208c merged, ready to retire once the household early check has run (waits for 214c; the guru's review says retire waits for it).
