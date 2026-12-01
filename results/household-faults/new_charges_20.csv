@@ -1,0 +1,271 @@
+setting,point,paths,tau_0,tau_m,k_ln,ratio,walk_fails,error,neg_stake,ledger_below_zero,route_share_below_zero,neg_ecash,tax_bn
+fixed gains (run default),median_mid,20,0.04,0.5,0.5,0.25,False,,0,0,0,0,83368.55405916802
+fixed gains (run default),median_mid,20,0.04,0.5,0.5,0.5,False,,0,0,0,0,62078.27866608134
+fixed gains (run default),median_mid,20,0.04,0.5,0.5,1.0,False,,0,0,0,0,42665.72450569272
+fixed gains (run default),median_mid,20,0.04,0.5,1,0.25,False,,0,0,0,0,119817.66137656875
+fixed gains (run default),median_mid,20,0.04,0.5,1,0.5,False,,0,0,0,0,81733.59148304732
+fixed gains (run default),median_mid,20,0.04,0.5,1,1.0,False,,0,0,0,0,50499.83657277574
+fixed gains (run default),median_mid,20,0.04,0.5,2,0.25,False,,0,0,0,0,171022.62726154953
+fixed gains (run default),median_mid,20,0.04,0.5,2,0.5,False,,0,0,0,0,112688.74308985812
+fixed gains (run default),median_mid,20,0.04,0.5,2,1.0,False,,0,0,0,0,60992.880104505835
+fixed gains (run default),median_mid,20,0.04,0.7,0.5,0.25,False,,0,0,0,0,84483.04888859091
+fixed gains (run default),median_mid,20,0.04,0.7,0.5,0.5,False,,0,0,0,0,62420.52456608883
+fixed gains (run default),median_mid,20,0.04,0.7,0.5,1.0,False,,0,0,0,0,42591.042725876585
+fixed gains (run default),median_mid,20,0.04,0.7,1,0.25,False,,0,0,0,0,122392.96120907739
+fixed gains (run default),median_mid,20,0.04,0.7,1,0.5,False,,0,0,0,0,82381.0127453913
+fixed gains (run default),median_mid,20,0.04,0.7,1,1.0,False,,0,0,0,0,50269.20411108851
+fixed gains (run default),median_mid,20,0.04,0.7,2,0.25,False,,0,0,0,0,163269.55251904408
+fixed gains (run default),median_mid,20,0.04,0.7,2,0.5,False,,0,0,0,0,113406.60560882716
+fixed gains (run default),median_mid,20,0.04,0.7,2,1.0,False,,0,0,0,0,59799.6591597783
+fixed gains (run default),median_mid,20,0.04,0.9,0.5,0.25,False,,0,0,0,0,84893.2484642698
+fixed gains (run default),median_mid,20,0.04,0.9,0.5,0.5,False,,0,0,0,0,62411.87762818701
+fixed gains (run default),median_mid,20,0.04,0.9,0.5,1.0,False,,0,0,0,0,42368.05131062878
+fixed gains (run default),median_mid,20,0.04,0.9,1,0.25,False,,0,0,0,0,123254.31974294846
+fixed gains (run default),median_mid,20,0.04,0.9,1,0.5,False,,0,0,0,0,82327.87941989042
+fixed gains (run default),median_mid,20,0.04,0.9,1,1.0,False,,0,0,0,0,49830.88111611876
+fixed gains (run default),median_mid,20,0.04,0.9,2,0.25,False,,0,0,0,0,152969.60014634888
+fixed gains (run default),median_mid,20,0.04,0.9,2,0.5,False,,0,0,0,0,112604.76717372473
+fixed gains (run default),median_mid,20,0.04,0.9,2,1.0,False,,0,0,0,0,58202.4562153211
+fixed gains (run default),max_mid,20,0.04,0.5,0.5,0.25,False,,0,0,0,0,221789.73791625735
+fixed gains (run default),max_mid,20,0.04,0.5,0.5,0.5,False,,0,0,0,0,175467.94703434105
+fixed gains (run default),max_mid,20,0.04,0.5,0.5,1.0,False,,0,0,0,0,129898.62274588982
+fixed gains (run default),max_mid,20,0.04,0.5,1,0.25,False,,0,0,0,0,354500.026883882
+fixed gains (run default),max_mid,20,0.04,0.5,1,0.5,False,,0,0,0,0,258981.1196991981
+fixed gains (run default),max_mid,20,0.04,0.5,1,1.0,False,,0,0,0,0,168248.0320114299
+fixed gains (run default),max_mid,20,0.04,0.5,2,0.25,False,,0,0,0,0,497628.294864441
+fixed gains (run default),max_mid,20,0.04,0.5,2,0.5,False,,0,0,0,0,396408.0420705804
+fixed gains (run default),max_mid,20,0.04,0.5,2,1.0,False,,0,0,0,0,241076.45465647726
+fixed gains (run default),max_mid,20,0.04,0.7,0.5,0.25,False,,0,0,0,0,227408.4584277598
+fixed gains (run default),max_mid,20,0.04,0.7,0.5,0.5,False,,0,0,0,0,178121.9144072075
+fixed gains (run default),max_mid,20,0.04,0.7,0.5,1.0,False,,0,0,0,0,130760.46584404196
+fixed gains (run default),max_mid,20,0.04,0.7,1,0.25,False,,0,0,0,0,370959.4438322693
+fixed gains (run default),max_mid,20,0.04,0.7,1,0.5,False,,0,0,0,0,266936.21085278376
+fixed gains (run default),max_mid,20,0.04,0.7,1,1.0,False,,0,0,0,0,170644.34796592838
+fixed gains (run default),max_mid,20,0.04,0.7,2,0.25,False,,0,0,0,0,504618.9095898688
+fixed gains (run default),max_mid,20,0.04,0.7,2,0.5,False,,0,0,0,0,412568.57119638304
+fixed gains (run default),max_mid,20,0.04,0.7,2,1.0,False,,0,0,0,0,246696.68453720337
+fixed gains (run default),max_mid,20,0.04,0.9,0.5,0.25,False,,0,0,0,0,230426.91241444147
+fixed gains (run default),max_mid,20,0.04,0.9,0.5,0.5,False,,0,0,0,0,179434.4054233881
+fixed gains (run default),max_mid,20,0.04,0.9,0.5,1.0,False,,0,0,0,0,131066.52968731924
+fixed gains (run default),max_mid,20,0.04,0.9,1,0.25,False,,0,0,0,0,379681.974027045
+fixed gains (run default),max_mid,20,0.04,0.9,1,0.5,False,,0,0,0,0,271076.1531157326
+fixed gains (run default),max_mid,20,0.04,0.9,1,1.0,False,,0,0,0,0,171692.32053332194
+fixed gains (run default),max_mid,20,0.04,0.9,2,0.25,False,,0,0,0,0,508507.3272495079
+fixed gains (run default),max_mid,20,0.04,0.9,2,0.5,False,,0,0,0,0,419450.72356224136
+fixed gains (run default),max_mid,20,0.04,0.9,2,1.0,False,,0,0,0,0,248660.54046652908
+fixed gains (run default),median_low,20,0.04,0.5,0.5,0.25,False,,0,0,0,0,36009.19474515803
+fixed gains (run default),median_low,20,0.04,0.5,0.5,0.5,False,,0,0,0,0,26827.24905938256
+fixed gains (run default),median_low,20,0.04,0.5,0.5,1.0,False,,0,0,0,0,13710.05778048989
+fixed gains (run default),median_low,20,0.04,0.5,1,0.25,False,,0,0,0,0,46801.175470325616
+fixed gains (run default),median_low,20,0.04,0.5,1,0.5,False,,0,0,0,0,31947.29377722506
+fixed gains (run default),median_low,20,0.04,0.5,1,1.0,False,,0,0,0,0,15626.244625627152
+fixed gains (run default),median_low,20,0.04,0.5,2,0.25,False,,0,0,0,0,60261.79702530865
+fixed gains (run default),median_low,20,0.04,0.5,2,0.5,False,,0,0,0,0,37757.16781387296
+fixed gains (run default),median_low,20,0.04,0.5,2,1.0,False,,0,0,0,0,16221.555248832341
+fixed gains (run default),median_low,20,0.04,0.7,0.5,0.25,False,,0,0,0,0,36017.103753574396
+fixed gains (run default),median_low,20,0.04,0.7,0.5,0.5,False,,0,0,0,0,26629.72938157987
+fixed gains (run default),median_low,20,0.04,0.7,0.5,1.0,False,,0,0,0,0,13429.3082196511
+fixed gains (run default),median_low,20,0.04,0.7,1,0.25,False,,0,0,0,0,46305.9995505691
+fixed gains (run default),median_low,20,0.04,0.7,1,0.5,False,,0,0,0,0,31273.77712447752
+fixed gains (run default),median_low,20,0.04,0.7,1,1.0,False,,0,0,0,0,14983.645302632529
+fixed gains (run default),median_low,20,0.04,0.7,2,0.25,False,,0,0,0,0,57854.34026979194
+fixed gains (run default),median_low,20,0.04,0.7,2,0.5,False,,0,0,0,0,35832.23528607912
+fixed gains (run default),median_low,20,0.04,0.7,2,1.0,False,,0,0,0,0,14463.733526696491
+fixed gains (run default),median_low,20,0.04,0.9,0.5,0.25,False,,0,0,0,0,35813.08945766679
+fixed gains (run default),median_low,20,0.04,0.9,0.5,0.5,False,,0,0,0,0,26331.746219042496
+fixed gains (run default),median_low,20,0.04,0.9,0.5,1.0,False,,0,0,0,0,13105.296744161322
+fixed gains (run default),median_low,20,0.04,0.9,1,0.25,False,,0,0,0,0,45512.74529640028
+fixed gains (run default),median_low,20,0.04,0.9,1,0.5,False,,0,0,0,0,30533.475892411723
+fixed gains (run default),median_low,20,0.04,0.9,1,1.0,False,,0,0,0,0,14352.24859358393
+fixed gains (run default),median_low,20,0.04,0.9,2,0.25,False,,0,0,0,0,55181.4580627994
+fixed gains (run default),median_low,20,0.04,0.9,2,0.5,False,,0,0,0,0,33898.074770851934
+fixed gains (run default),median_low,20,0.04,0.9,2,1.0,False,,0,0,0,0,12817.343528029309
+fixed gains (run default),min_mid,20,0.04,0.5,0.5,0.25,False,,320,0,320,0,52002.10645421555
+fixed gains (run default),min_mid,20,0.04,0.5,0.5,0.5,False,,0,0,0,0,42031.32613844579
+fixed gains (run default),min_mid,20,0.04,0.5,0.5,1.0,False,,0,0,0,0,27017.647844627118
+fixed gains (run default),min_mid,20,0.04,0.5,1,0.25,False,,60,20,40,0,71475.08214487441
+fixed gains (run default),min_mid,20,0.04,0.5,1,0.5,False,,0,0,0,0,53218.60354295021
+fixed gains (run default),min_mid,20,0.04,0.5,1,1.0,False,,0,0,0,0,31717.821674277555
+fixed gains (run default),min_mid,20,0.04,0.5,2,0.25,False,,620,0,620,0,72955.10652768878
+fixed gains (run default),min_mid,20,0.04,0.5,2,0.5,False,,0,0,0,0,69142.13082911832
+fixed gains (run default),min_mid,20,0.04,0.5,2,1.0,False,,0,0,0,0,36289.41870680949
+fixed gains (run default),min_mid,20,0.04,0.7,0.5,0.25,False,,200,0,200,0,52469.19347824437
+fixed gains (run default),min_mid,20,0.04,0.7,0.5,0.5,False,,0,0,0,0,42083.460075861265
+fixed gains (run default),min_mid,20,0.04,0.7,0.5,1.0,False,,0,0,0,0,26845.771456543218
+fixed gains (run default),min_mid,20,0.04,0.7,1,0.25,False,,140,0,140,0,72083.6921951041
+fixed gains (run default),min_mid,20,0.04,0.7,1,0.5,False,,0,0,0,0,53077.87437095466
+fixed gains (run default),min_mid,20,0.04,0.7,1,1.0,False,,0,0,0,0,31262.966489161234
+fixed gains (run default),min_mid,20,0.04,0.7,2,0.25,False,,720,0,720,0,66562.33521160381
+fixed gains (run default),min_mid,20,0.04,0.7,2,0.5,False,,0,0,0,0,68308.4539990558
+fixed gains (run default),min_mid,20,0.04,0.7,2,1.0,False,,0,0,0,0,34702.465112150865
+fixed gains (run default),min_mid,20,0.04,0.9,0.5,0.25,False,,200,0,200,0,52508.805888260795
+fixed gains (run default),min_mid,20,0.04,0.9,0.5,0.5,False,,0,0,0,0,41910.35050904899
+fixed gains (run default),min_mid,20,0.04,0.9,0.5,1.0,False,,0,0,0,0,26568.118236590846
+fixed gains (run default),min_mid,20,0.04,0.9,1,0.25,False,,40,0,40,0,71869.33835547982
+fixed gains (run default),min_mid,20,0.04,0.9,1,0.5,False,,0,0,0,0,52587.6863671419
+fixed gains (run default),min_mid,20,0.04,0.9,1,1.0,False,,0,0,0,0,30702.477099944237
+fixed gains (run default),min_mid,20,0.04,0.9,2,0.25,False,,320,0,320,0,61179.443774816784
+fixed gains (run default),min_mid,20,0.04,0.9,2,0.5,False,,0,0,0,0,66377.43252295071
+fixed gains (run default),min_mid,20,0.04,0.9,2,1.0,False,,0,0,0,0,32977.658225966064
+fixed gains (run default),median_high,20,0.04,0.5,0.5,0.25,False,,0,0,0,0,372531.0648860525
+fixed gains (run default),median_high,20,0.04,0.5,0.5,0.5,False,,0,0,0,0,312289.0570237652
+fixed gains (run default),median_high,20,0.04,0.5,0.5,1.0,False,,0,0,0,0,248314.02034226747
+fixed gains (run default),median_high,20,0.04,0.5,1,0.25,False,,0,0,0,0,356632.57169761026
+fixed gains (run default),median_high,20,0.04,0.5,1,0.5,False,,0,0,0,0,434398.7644892968
+fixed gains (run default),median_high,20,0.04,0.5,1,1.0,False,,0,0,0,0,345752.4367199564
+fixed gains (run default),median_high,20,0.04,0.5,2,0.25,False,,0,0,0,0,214972.09233529607
+fixed gains (run default),median_high,20,0.04,0.5,2,0.5,False,,0,0,0,0,315939.8903435931
+fixed gains (run default),median_high,20,0.04,0.5,2,1.0,False,,0,0,0,0,412202.013885936
+fixed gains (run default),median_high,20,0.04,0.7,0.5,0.25,False,,0,0,0,0,381870.8916299379
+fixed gains (run default),median_high,20,0.04,0.7,0.5,0.5,False,,0,0,0,0,317913.71645119804
+fixed gains (run default),median_high,20,0.04,0.7,0.5,1.0,False,,0,0,0,0,250804.71734734
+fixed gains (run default),median_high,20,0.04,0.7,1,0.25,False,,0,0,0,0,324501.8790704984
+fixed gains (run default),median_high,20,0.04,0.7,1,0.5,False,,0,0,0,0,426524.0133183063
+fixed gains (run default),median_high,20,0.04,0.7,1,1.0,False,,0,0,0,0,353402.45928520936
+fixed gains (run default),median_high,20,0.04,0.7,2,0.25,False,,0,0,0,0,186121.53178326308
+fixed gains (run default),median_high,20,0.04,0.7,2,0.5,False,,0,0,0,0,288419.4038329999
+fixed gains (run default),median_high,20,0.04,0.7,2,1.0,False,,0,0,0,0,394793.3156830388
+fixed gains (run default),median_high,20,0.04,0.9,0.5,0.25,False,,0,0,0,0,386872.9568820946
+fixed gains (run default),median_high,20,0.04,0.9,0.5,0.5,False,,0,0,0,0,320849.2980296084
+fixed gains (run default),median_high,20,0.04,0.9,0.5,1.0,False,,0,0,0,0,251951.47571740445
+fixed gains (run default),median_high,20,0.04,0.9,1,0.25,False,,0,0,0,0,306774.92071622453
+fixed gains (run default),median_high,20,0.04,0.9,1,0.5,False,,0,0,0,0,418527.2563786146
+fixed gains (run default),median_high,20,0.04,0.9,1,1.0,False,,0,0,0,0,357332.9300635542
+fixed gains (run default),median_high,20,0.04,0.9,2,0.25,False,,0,0,0,0,171061.47678017087
+fixed gains (run default),median_high,20,0.04,0.9,2,0.5,False,,0,0,0,0,273896.09912757453
+fixed gains (run default),median_high,20,0.04,0.9,2,1.0,False,,0,0,0,0,384871.74297320575
+paths,median_mid,20,0.04,0.5,0.5,0.25,False,,676,676,0,0,192371.7548397335
+paths,median_mid,20,0.04,0.5,0.5,0.5,False,,640,640,0,0,151040.88557211938
+paths,median_mid,20,0.04,0.5,0.5,1.0,False,,525,525,0,0,108310.45114610955
+paths,median_mid,20,0.04,0.5,1,0.25,False,,705,676,29,0,251948.07019532446
+paths,median_mid,20,0.04,0.5,1,0.5,False,,640,640,0,0,213007.2176569903
+paths,median_mid,20,0.04,0.5,1,1.0,False,,525,525,0,0,143818.07058668463
+paths,median_mid,20,0.04,0.5,2,0.25,False,,748,676,72,0,251852.30004961812
+paths,median_mid,20,0.04,0.5,2,0.5,False,,681,638,43,0,241314.61254052306
+paths,median_mid,20,0.04,0.5,2,1.0,False,,507,507,0,0,185512.82461259092
+paths,median_mid,20,0.04,0.7,0.5,0.25,False,,676,676,0,0,196741.54185670265
+paths,median_mid,20,0.04,0.7,0.5,0.5,False,,640,640,0,0,153233.22357473575
+paths,median_mid,20,0.04,0.7,0.5,1.0,False,,525,525,0,0,109081.5485305705
+paths,median_mid,20,0.04,0.7,1,0.25,False,,729,676,53,0,252275.48534932628
+paths,median_mid,20,0.04,0.7,1,0.5,False,,679,640,39,0,213476.12312827172
+paths,median_mid,20,0.04,0.7,1,1.0,False,,525,525,0,0,146209.5996574982
+paths,median_mid,20,0.04,0.7,2,0.25,False,,799,676,123,0,231054.29432570213
+paths,median_mid,20,0.04,0.7,2,0.5,False,,655,620,35,0,234073.4409028395
+paths,median_mid,20,0.04,0.7,2,1.0,False,,521,507,14,0,182102.04196062012
+paths,median_mid,20,0.04,0.9,0.5,0.25,False,,676,676,0,0,198962.72943863244
+paths,median_mid,20,0.04,0.9,0.5,0.5,False,,640,640,0,0,154225.9635141127
+paths,median_mid,20,0.04,0.9,0.5,1.0,False,,525,525,0,0,109282.1331069289
+paths,median_mid,20,0.04,0.9,1,0.25,False,,721,676,45,0,250423.02206272766
+paths,median_mid,20,0.04,0.9,1,0.5,False,,640,640,0,0,213219.36484664486
+paths,median_mid,20,0.04,0.9,1,1.0,False,,525,525,0,0,147183.9593133856
+paths,median_mid,20,0.04,0.9,2,0.25,False,,842,676,166,0,215131.404360666
+paths,median_mid,20,0.04,0.9,2,0.5,False,,649,620,29,0,227271.71296632214
+paths,median_mid,20,0.04,0.9,2,1.0,False,,518,507,11,0,179081.24881460506
+paths,max_mid,20,0.04,0.5,0.5,0.25,False,,467,467,0,0,474689.8690084908
+paths,max_mid,20,0.04,0.5,0.5,0.5,False,,467,467,0,0,389685.90596127335
+paths,max_mid,20,0.04,0.5,0.5,1.0,False,,413,413,0,0,302692.9339895705
+paths,max_mid,20,0.04,0.5,1,0.25,False,,425,425,0,0,715330.6683062146
+paths,max_mid,20,0.04,0.5,1,0.5,False,,417,417,0,0,587388.0653436435
+paths,max_mid,20,0.04,0.5,1,1.0,False,,382,382,0,0,431134.4433759554
+paths,max_mid,20,0.04,0.5,2,0.25,False,,449,449,0,0,796634.873066898
+paths,max_mid,20,0.04,0.5,2,0.5,False,,428,428,0,0,775442.6308506056
+paths,max_mid,20,0.04,0.5,2,1.0,False,,374,374,0,0,625526.995171126
+paths,max_mid,20,0.04,0.7,0.5,0.25,False,,467,467,0,0,489716.9374109117
+paths,max_mid,20,0.04,0.7,0.5,0.5,False,,467,467,0,0,398496.90012029983
+paths,max_mid,20,0.04,0.7,0.5,1.0,False,,413,413,0,0,307018.39097833313
+paths,max_mid,20,0.04,0.7,1,0.25,False,,417,417,0,0,741712.4759286168
+paths,max_mid,20,0.04,0.7,1,0.5,False,,436,436,0,0,611637.1044385182
+paths,max_mid,20,0.04,0.7,1,1.0,False,,382,382,0,0,444778.97256705066
+paths,max_mid,20,0.04,0.7,2,0.25,False,,417,417,0,0,762031.5684548301
+paths,max_mid,20,0.04,0.7,2,0.5,False,,428,428,0,0,783969.6303375459
+paths,max_mid,20,0.04,0.7,2,1.0,False,,355,355,0,0,648795.4201231269
+paths,max_mid,20,0.04,0.9,0.5,0.25,False,,467,467,0,0,498159.0491684936
+paths,max_mid,20,0.04,0.9,0.5,0.5,False,,467,467,0,0,403320.64909985964
+paths,max_mid,20,0.04,0.9,0.5,1.0,False,,413,413,0,0,309254.69648663444
+paths,max_mid,20,0.04,0.9,1,0.25,False,,436,436,0,0,753073.7442184105
+paths,max_mid,20,0.04,0.9,1,0.5,False,,436,436,0,0,624943.8664553362
+paths,max_mid,20,0.04,0.9,1,1.0,False,,382,382,0,0,452329.9008334506
+paths,max_mid,20,0.04,0.9,2,0.25,False,,436,436,0,0,735604.9480169693
+paths,max_mid,20,0.04,0.9,2,0.5,False,,428,428,0,0,784957.5262897105
+paths,max_mid,20,0.04,0.9,2,1.0,False,,355,355,0,0,657516.448837772
+paths,median_low,20,0.04,0.5,0.5,0.25,False,,1256,1235,21,0,70938.4305410605
+paths,median_low,20,0.04,0.5,0.5,0.5,False,,1187,1175,12,0,51100.766376805856
+paths,median_low,20,0.04,0.5,0.5,1.0,False,,990,978,12,0,29265.37797428915
+paths,median_low,20,0.04,0.5,1,0.25,False,,1259,1245,14,0,102296.82956807682
+paths,median_low,20,0.04,0.5,1,0.5,False,,1171,1171,0,0,66765.69340185159
+paths,median_low,20,0.04,0.5,1,1.0,False,,974,974,0,0,35304.58247709656
+paths,median_low,20,0.04,0.5,2,0.25,False,,1299,1250,49,0,144159.08071463584
+paths,median_low,20,0.04,0.5,2,0.5,False,,1186,1186,0,0,91709.44732266033
+paths,median_low,20,0.04,0.5,2,1.0,False,,958,958,0,0,43250.84530362487
+paths,median_low,20,0.04,0.7,0.5,0.25,False,,1256,1235,21,0,71935.52279906745
+paths,median_low,20,0.04,0.7,0.5,0.5,False,,1180,1175,5,0,51414.2790486264
+paths,median_low,20,0.04,0.7,0.5,1.0,False,,983,978,5,0,29239.61952461449
+paths,median_low,20,0.04,0.7,1,0.25,False,,1240,1231,9,0,104958.86393080634
+paths,median_low,20,0.04,0.7,1,0.5,False,,1171,1171,0,0,67535.16189892698
+paths,median_low,20,0.04,0.7,1,1.0,False,,974,974,0,0,35256.06825227235
+paths,median_low,20,0.04,0.7,2,0.25,False,,1322,1246,76,0,143879.67727299125
+paths,median_low,20,0.04,0.7,2,0.5,False,,1191,1186,5,0,92579.68062974056
+paths,median_low,20,0.04,0.7,2,1.0,False,,958,958,0,0,42681.43883549498
+paths,median_low,20,0.04,0.9,0.5,0.25,False,,1138,1124,14,0,72307.72825217845
+paths,median_low,20,0.04,0.9,0.5,0.5,False,,1081,1076,5,0,51410.71159570553
+paths,median_low,20,0.04,0.9,0.5,1.0,False,,886,881,5,0,29063.90802452014
+paths,median_low,20,0.04,0.9,1,0.25,False,,1240,1231,9,0,105988.17844683785
+paths,median_low,20,0.04,0.9,1,0.5,False,,1171,1171,0,0,67627.45153050308
+paths,median_low,20,0.04,0.9,1,1.0,False,,974,974,0,0,34968.194029451755
+paths,median_low,20,0.04,0.9,2,0.25,False,,1232,1232,0,0,141239.59092894374
+paths,median_low,20,0.04,0.9,2,0.5,False,,1189,1186,3,0,91250.79893916774
+paths,median_low,20,0.04,0.9,2,1.0,False,,958,958,0,0,41515.355139739666
+paths,min_mid,20,0.04,0.5,0.5,0.25,False,,1975,858,1117,0,113218.27357632741
+paths,min_mid,20,0.04,0.5,0.5,0.5,False,,1029,895,134,0,96899.33056823951
+paths,min_mid,20,0.04,0.5,0.5,1.0,False,,584,576,8,0,74071.31436295982
+paths,min_mid,20,0.04,0.5,1,0.25,False,,2668,858,1810,0,133266.62373265097
+paths,min_mid,20,0.04,0.5,1,0.5,False,,1217,895,322,0,117000.71414535146
+paths,min_mid,20,0.04,0.5,1,1.0,False,,594,576,18,0,91392.47917371993
+paths,min_mid,20,0.04,0.5,2,0.25,False,,3373,940,2433,0,129542.87919539967
+paths,min_mid,20,0.04,0.5,2,0.5,False,,1268,895,373,0,125896.07495096044
+paths,min_mid,20,0.04,0.5,2,1.0,False,,657,557,100,0,101130.09039035003
+paths,min_mid,20,0.04,0.7,0.5,0.25,False,,1919,858,1061,0,114329.7317385864
+paths,min_mid,20,0.04,0.7,0.5,0.5,False,,1089,895,194,0,97633.71411219389
+paths,min_mid,20,0.04,0.7,0.5,1.0,False,,585,576,9,0,74369.02515793155
+paths,min_mid,20,0.04,0.7,1,0.25,False,,2592,858,1734,0,130677.93651114998
+paths,min_mid,20,0.04,0.7,1,0.5,False,,1164,895,269,0,117145.30367799522
+paths,min_mid,20,0.04,0.7,1,1.0,False,,627,576,51,0,91541.41482370906
+paths,min_mid,20,0.04,0.7,2,0.25,False,,3555,982,2573,0,117920.53960527663
+paths,min_mid,20,0.04,0.7,2,0.5,False,,1321,895,426,0,118962.42003584826
+paths,min_mid,20,0.04,0.7,2,1.0,False,,735,557,178,0,97626.79185375205
+paths,min_mid,20,0.04,0.9,0.5,0.25,False,,2185,858,1327,0,114560.11068610061
+paths,min_mid,20,0.04,0.9,0.5,0.5,False,,1092,895,197,0,97773.96347954785
+paths,min_mid,20,0.04,0.9,0.5,1.0,False,,592,576,16,0,74261.3747076772
+paths,min_mid,20,0.04,0.9,1,0.25,False,,2534,858,1676,0,128351.76299481634
+paths,min_mid,20,0.04,0.9,1,0.5,False,,1210,895,315,0,116382.34326921814
+paths,min_mid,20,0.04,0.9,1,1.0,False,,639,576,63,0,91123.6950719731
+paths,min_mid,20,0.04,0.9,2,0.25,False,,3634,987,2647,0,108515.73390969951
+paths,min_mid,20,0.04,0.9,2,0.5,False,,1396,895,501,0,112722.02962640926
+paths,min_mid,20,0.04,0.9,2,1.0,False,,808,557,251,0,94478.31535824365
+paths,median_high,20,0.04,0.5,0.5,0.25,False,,466,452,14,0,564809.6704516602
+paths,median_high,20,0.04,0.5,0.5,0.5,False,,416,416,0,0,581660.3011994663
+paths,median_high,20,0.04,0.5,0.5,1.0,False,,380,380,0,0,573961.2907429351
+paths,median_high,20,0.04,0.5,1,0.25,False,,460,452,8,0,413433.42250943056
+paths,median_high,20,0.04,0.5,1,0.5,False,,450,416,34,0,508359.3155874228
+paths,median_high,20,0.04,0.5,1,1.0,False,,411,380,31,0,579087.053265307
+paths,median_high,20,0.04,0.5,2,0.25,False,,681,452,229,0,283635.3286077046
+paths,median_high,20,0.04,0.5,2,0.5,False,,442,400,42,0,371428.8490545542
+paths,median_high,20,0.04,0.5,2,1.0,False,,417,364,53,0,476447.73413664766
+paths,median_high,20,0.04,0.7,0.5,0.25,False,,452,452,0,0,557028.7292010391
+paths,median_high,20,0.04,0.7,0.5,0.5,False,,416,416,0,0,580314.6301328706
+paths,median_high,20,0.04,0.7,0.5,1.0,False,,380,380,0,0,576806.4046949613
+paths,median_high,20,0.04,0.7,1,0.25,False,,496,452,44,0,380225.0721971558
+paths,median_high,20,0.04,0.7,1,0.5,False,,450,416,34,0,481084.07390716346
+paths,median_high,20,0.04,0.7,1,1.0,False,,398,380,18,0,565162.1926252211
+paths,median_high,20,0.04,0.7,2,0.25,False,,585,452,133,0,240885.74313763034
+paths,median_high,20,0.04,0.7,2,0.5,False,,463,400,63,0,335936.84503493377
+paths,median_high,20,0.04,0.7,2,1.0,False,,415,364,51,0,447306.4010652253
+paths,median_high,20,0.04,0.9,0.5,0.25,False,,452,452,0,0,550871.3048661525
+paths,median_high,20,0.04,0.9,0.5,0.5,False,,416,416,0,0,579140.1725907805
+paths,median_high,20,0.04,0.9,0.5,1.0,False,,380,380,0,0,577021.0315745466
+paths,median_high,20,0.04,0.9,1,0.25,False,,483,452,31,0,362709.44028277823
+paths,median_high,20,0.04,0.9,1,0.5,False,,436,416,20,0,464969.4393864099
+paths,median_high,20,0.04,0.9,1,1.0,False,,431,380,51,0,556000.2353803909
+paths,median_high,20,0.04,0.9,2,0.25,False,,536,452,84,0,218531.6299739314
+paths,median_high,20,0.04,0.9,2,0.5,False,,518,400,118,0,316605.94292526646
+paths,median_high,20,0.04,0.9,2,1.0,False,,364,364,0,0,430994.1851882889

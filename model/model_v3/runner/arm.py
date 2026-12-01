@@ -229,15 +229,15 @@ class HouseholdHook:
         value, net of the lien, rises by the draw, so the route units are rescaled to it (as `_start` does). What the pension cannot cover is written off (limited recourse, 138c)."""
         if not np.any(self.PL):
             return                                                                                  # no lien, nothing moves (the account and the ledger of a line that never needed it are unchanged, bit for bit)
-        q3 = {k: self.q[k] for k in CLASSES[:3]}
+        q3, due = {k: self.q[k] for k in CLASSES[:3]}, np.broadcast_to(self.PL, book.n) > 0
         q1, pen1, paid, d, rest = pl.settle(q3, self.PL, self.q['pension'], getattr(self, 'keep', 0.0))
         self.set_c, self.set_p = self.set_c + (self.PL - rest - d), self.set_p + d
         self.wo, self.PK = self.wo + rest, 0.0 * rest                                              # limited recourse (138c): the state collects up to the pension; what it cannot cover is written off in the ledger (a labelled cost), not left as unpaid_B
         self.q, self.PL = {**self.q, **q1, 'pension': pen1}, 0.0 * rest
         for k in CLASSES[:3]:
             self.rcv[k] = self.rcv[k] + paid[k]                                                    # the state's receipt by class, the draw in the classes' mix
-        fam = book.family_true()
-        f = np.where(fam != 0, (self._n(self.q) - (self.PL - self.PK)) / np.where(fam != 0, fam, 1.0), 1.0)
+        fam, tot = book.family_true(), self._n(self.q) - (self.PL - self.PK)
+        f = np.where(fam != 0, tot / np.where(fam != 0, fam, 1.0), 1.0) * ~(due & (np.abs(tot) <= 1e-12))      # a lien settlement that leaves a remainder inside the dead-line floor leaves an exact zero: prices 0 (223c)
         for x in book.R.values():
             x.update({k: x[k] * f for k in ('V', 'dd', 'Wp', 'ppu')})
         book.pen = book.penp = pen1 - self.PK

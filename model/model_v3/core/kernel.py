@@ -227,7 +227,7 @@ def _refund_cash(book, fl, r, rest):
     stake = x['s'] * x['V']
     if book.ledger is not None:                                                    # the ledger's value of the route's stake: the route's share of the state's units value (120c)
         tot = sum(y['s'] * y['V'] for y in book.R.values())
-        stake = np.where(tot > 0, sum(book.ledger.values()) * stake / np.where(tot > 0, tot, 1.0), 0.0)
+        stake = np.maximum(np.where(tot > 0, sum(book.ledger.values()) * stake / np.where(tot > 0, tot, 1.0), 0.0), 0.0)      # a refund is at least zero: a negative stake is not a charge (223c; the legacy arm keeps its stake, its digest is pinned)
     val = np.minimum(np.minimum(rest, book.E_cash), stake)
     book.lost_refund = book.lost_refund + (rest - val)
     u = _div(val, x['V'])

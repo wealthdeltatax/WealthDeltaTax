@@ -171,7 +171,7 @@ Entry format, newest at the bottom:
 - Where: `model/model_v3` household arm with `paths: True`, median saving, mid regime
 - Problem: at tau_0 0.04, tau_m 0.9, k_ln 2, ratio 0.25 with 200 paths (tornado stream) the walk raises "I1 fails: the book's family value is not the class total, or its pension is not the pension balance". Switch off; also on 44c6593. 50 paths pass.
 - Suggested lane: c
-- Status: briefed 221
+- Status: fixed by 223c (settlement remainders are zero); 0 of 135 walks stop at 200 paths
 
 ### Judgement rows I-D1h to I-D1p have no line in judgement-decisions.md
 - Found by: code / 209c, 2026-11-30
@@ -193,18 +193,18 @@ Entry format, newest at the bottom:
 - Where: `model/model_v3/core/kernel.py` `_refund_cash` (the `stake` term under the public ledger)
 - Problem: `min(rest, E_cash, stake)` has no floor at 0, so a negative stake moves value from the family to the state, booked as tax; every identity passes. Fixed gains (today's run): 9 of 135 walks at 20 paths, total tax up to 13.1% higher than with the refund held at 0; 42 of 1,431 cells of a two-point rough run differ. `paths` on: all 135 walks, largest charge £79.4m per adult. `results/household-headline/part-a.md` section 5
 - Suggested lane: c
-- Status: open
+- Status: fixed for the household arm by 223c (ledger stake held at 0 or above); the legacy arm keeps its stake, its digest is pinned: open for the guru (see results/household-faults/report.md section 3)
 
 ### Account residual omits the written-off lien
 - Found by: code / 221c part A, 2026-12-01
 - Where: `model/model_v3/runner/arm.py` `account()`
 - Problem: the residual has no `wo` term, so a dead line that restarts shows residual = `wo` (3.5e-4 in the 148c run at `99170cf4`; up to 1.5e-9 in today's grid at 200 paths). This is the account half of the 148c entry "Account residual and I1 under `gdp_paths`". `results/household-headline/part-a.md` section 6
 - Suggested lane: c
-- Status: open
+- Status: 223c: not changed. 6 of 7 line-years with a write-off already have residual 0, so `wo` is not a pure omission; open (report section 5)
 
 ### `pre` applies a year's flow as a ratio of two rounding remainders
 - Found by: code / 221c part A, 2026-12-01
 - Where: `model/model_v3/runner/arm.py` `pre` (dead-line floor), `reconcile` (threshold)
 - Problem: a line with opening total -2.02e-12 and family value -1.95e-12 is treated as alive, and its family value ends 6.2e-5 from the class total (I1, tolerance 1e-7). Reproduced at `99170cf4` with AVX-512 on (the I1 half of the 148c entry); that command no longer stops today, but the code is unchanged. Same family as the 209c stop. `results/household-headline/part-a.md` section 6
 - Suggested lane: c
-- Status: open
+- Status: 223c: not changed, a different floor (remainders just outside 1e-12; 17 walks at 200 paths have a line alive in that band); open (report section 4)

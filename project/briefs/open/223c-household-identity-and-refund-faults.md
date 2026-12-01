@@ -1,6 +1,6 @@
 # 223: Fix the two household-arm faults found by 221c part A
 
-- **Status:** ready
+- **Status:** review; branch `brief/223-household-faults`
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 1
@@ -37,11 +37,28 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** both fixes; tests; surveys; report; ledger row; suggestion statuses.
+- **Next:** pull request, CI, merge; the convergence run on Actions if the guru asks for it.
+- **Decisions:** the refund floor sits in the ledger branch only (legacy digest is pinned); `wo` and `pre` not changed (report sections 4, 5).
+- **Gotchas:** the legacy arm has the same negative-stake fault; repairing it moves the pinned legacy digest.
+- **Resume:** `python -m pytest -q tests/model/model_v3/test_household_faults.py`
+- **Not run:** see the change report.
+- **State:** review; branch `brief/223-household-faults`
 <!-- progress:end -->
+
+### Change report
+- Task: 223c, two household-arm faults of 221c part A. Merge by pull request.
+- Files changed: `runner/arm.py` (`settle`), `core/kernel.py` (`_refund_cash`), `tests/model/model_v3/test_household_faults.py`, `results/household-faults/`, `results/speedup/ledger.md`, `project/brief-suggestions.md` (status lines), this brief.
+- What is different now: a lien settlement that leaves a remainder inside 1e-12 leaves prices of 0; under the public ledger a refund is never a charge. Fixed-gains household headline: 42 cells (rough, two points) and 28 cells (quick) move.
+- Acceptance criteria:
+  - The stopped walk and the other four pass; 0 of 135 walks stop at 200 paths and at 20: met.
+  - A test for each fix: met (3 tests; two fail on the old code).
+  - Walks whose tax changes: met; old and new side by side in the report; every moved output named (14 at `rough`, 9 at `quick`). **Author's note: today's headline changes.** No tripwire pin or fixture moves.
+  - Everything else byte-identical: household `rough` default equal to main; legacy `rough` is refused on both trees; legacy digest equal (tripwire). The legacy digest (tripwire) stands in for a legacy `quick` `cmp`, which was not run.
+  - Run time against the ledger: `quick` 788 s to 805 s (1.02); ledger row added.
+- Deviations: the refund floor applies to the household arm only; the brief wrote `max(stake, 0)` for `_refund_cash`, which also moved the pinned legacy digest. `wo` not added (not a pure omission: 6 of 7 line-years already have residual 0). The `pre` case is a different floor: reported, not fixed (the brief's stop on that part).
+- Risks / follow-ups: the legacy arm has the same fault (author decision: it moves the pinned digest); the `pre` ratio of two remainders just outside the floor can recur (17 of 135 walks have a line in that band at 200 paths); account residual and `wo` stay open.
+- Instruction friction: none.
+- Verification: model_v3 `-m "not converge and not split"` (smoke ignored) 571 passed; data and project 196; tripwire passes; the new tests 3.
+- Not run: the slow tests and `test_real_repository_is_closed_today` locally; the convergence tests; a legacy `quick` comparison; 1,000 paths; `paths` with GDP paths or switches on.
+- Overview sections likely needing an update: the household headline (221c part B).
