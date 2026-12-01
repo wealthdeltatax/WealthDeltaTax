@@ -1,4 +1,4 @@
-# 217c: screening sweep of the new fund and replacement rule (stage 1)
+# 217c: screening sweep of the new fund and replacement rule (stages 1 and 2)
 
 **EXPLORATORY. A 200-path directional screen, not tail probabilities and not the first official run. No central x is named, and no rule or measure was changed between any two compared points.**
 
@@ -88,7 +88,7 @@ T(q) for the six and for all nine (median over the paths that reach q, and the s
 2. **Where the old rule's boundary moves.** The old rule (`results/feasibility-map/`) passed no schedule at strict closure at `median_mid`: best F1 31.5% (market fund) and 21.5% (safe fund) against 75%. Under the waterfall, E0 at x = 1% passes 75% on both arms and x = 2% on the household arm. This is indicative only: different schedules, a different fund and a different window, and the new measure is the whole-horizon one.
 3. **Extra cut from surplus (E1, E2, E3) replaces the six within 7 to 11 years but every path ends in political failure.** In all 12 combinations at every x and both arms the political failure share is 100%, and the fund failure share is 0 to 2.5% on the legacy arm (0% at every E0 point) and 5 to 6.5% on the household arm (E0: 0 to 2.5%). The extra cut buys speed for the six (median T six 0.5 is 7 to 9 years against 10 to 55 under E0) and spends the surplus that the L target needs. E1 is a limit case, not a recommendation; no case is named central.
 4. **Fund failure stays under the 75% line everywhere** (worst 6.5% of paths, household, E1), which is not a statement that the refund guarantee is met: 2 to 6.5% of paths in E1 to E3 leave a refund unpaid, and in the household arm 1 to 2.5% do so at E0 with x >= 5%. Cost unpaid appears only under E1 to E3 on the household arm (1.5%) and on 0 to 0.5% of legacy paths. L is drawn for refunds (the backstop) on 0 to 5% of paths (household E0: 3 to 5%; legacy: none).
-5. **n:** n = 1 changes little against n = 0 (identical at x = 5% for E0 and E1 on both arms and for E3 on the household arm; a few points apart elsewhere, e.g. legacy x = 1%, E1, T six 1.0 never share 6% to 7%); n = 3 changes more: it lengthens the time to replace and raises the paused years (x = 5%, E3, legacy: T six 0.9 from 8 to 10 years, share never 5% to 18%). That n = 1 does not bind where n = 3 does is read from the tables and not traced to a level of D against 3 A.
+5. **n:** n = 1 changes little against n = 0 (identical at x = 5% for E0 and E1 on both arms and for E3 on the household arm; a few points apart elsewhere, e.g. legacy x = 1%, E1, T six 1.0 never share 6% to 7%); n = 3 changes more: it lengthens the time to replace and raises the paused years (x = 5%, E3, legacy: T six 0.9 from 8 to 10 years, share never 5% to 18%). Traced in stage 2 (section below): the n term does set L* at n = 1 in part of the years, yet it moves no outcome measure.
 6. **Fill period:** the year both reserves fill is a median 6 (P10 5 or 6, P90 8) at every point of both arms except the legacy x = 10% points (7); no path fails to fill.
 7. **Schedules in which the fund stops being able to pay refunds:** none of the 96 points reaches a closed share below 75%; the largest fund failure share is 6.5% (household, E1, every x and every n). The cap invariant (E1) shows zero violations at every point.
 
@@ -96,6 +96,89 @@ T(q) for the six and for all nine (median over the paths that reach q, and the s
 
 200 paths are directional (a 1-path difference is 0.5 percentage points); one schedule and one `median_mid` point; o fixed at 20 bp (5 and 55 are the stage 2 family); x only at 1, 2, 5, 10%, so the boundary in reading 1 is bracketed, not located; p fixed at 0.75. The household arm is approximate as labelled.
 
-## Stage 2 (second session, not run)
+## Stage 2
 
-Every whole x in 1 to 10; p in 0.5, 0.75, 0.9, 1.0; n in 0, 1, 2, 3, 5; o in 5, 20, 55 on its own; one family changed at a time; the ceiling is 640 points per arm. At about 0.75 s a point (legacy) and 1.3 s (household) the whole ceiling would take under 20 minutes per arm, so the run time does not limit it; the points run and why will be listed in the stage 2 report.
+**Commit of each run.** Every number in this report (both arms, stage 1 and stage 2) ran on commit `fb565c9` (`main` with the 219c, 223c and 216c changes, merged into this branch on 2026-12-02). **224c (the legacy refund floor) is not merged**, so all legacy points are labelled **before 224c**: the legacy arm still charges the family a negative refund. When 224c merges, the legacy stage 1 and stage 2 files can be regenerated with the commands below (about 36 s for stage 1, 5 min for stage 2). Stage 1 was rerun on `fb565c9` with the extended driver and reproduced the first run's measures exactly; its files now also carry the commit and the new measures.
+
+**Identity result.** No walk stopped on I1 or on the account identity: all 48 + 400 points per arm ran to completion (the household checks raise on a break, none did). One line each: legacy, none stopped; household, none stopped.
+
+### Points run and why
+
+One family changed at a time, the others at the stage 1 settings (n = 3, p = 0.75, o = 20 bp), each for x = 1 to 10 (every whole percent) and each extra-cut case E0 to E3, 200 paths, seed 20261118, the stage 1 schedule, both arms. Run time on 2 cores, 2 workers: legacy 30 s, 88 s, 120 s, 59 s; household 51 s, 157 s, 210 s, 106 s for the four families.
+
+| Family | Changed setting | Values | Points per arm |
+|---|---|---|--:|
+| X | x only (stage 1 settings otherwise) | 1 to 10 | 40 |
+| P | p | 0.5, 0.9, 1.0 (0.75 is X) | 120 |
+| N | n | 0, 1, 2, 5 (3 is X) | 160 |
+| O | o (bp of fund assets) | 5, 55 (20 is X) | 80 |
+
+That is 400 points per arm against the ceiling of 640. Not run: crossings of the families (p with n, o with x and so on), p and n at the grid's other combinations; these were left out to keep every comparison to one changed setting, not because of run time. Files: `<arm>_2_<X|P|N|O>_points.json` and `_paths.npz`; every matrix is in `tables_stage2.md` (generated by `tables2.py`).
+
+### Replacement time and political success by x (E0, no extra cut; n = 3, p = 0.75, o = 20 bp)
+
+| x % | legacy: political success % | legacy: T six 0.5 / 0.9 | household: political success % | household: fund failure % | household: T six 0.5 / 0.9 |
+|--:|--:|--:|--:|--:|--:|
+| 1 | 96 | 55 / 95 | 99 | 0 | 55 / 95 |
+| 2 | 66 | 30 / 50 | 81.5 | 0 | 30 / 50 |
+| 3 | 48 | 22 / 35 | 54 | 0 | 22 / 35 |
+| 4 | 37 | 18 / 28 | 40 | 1 | 18 / 28 |
+| 5 | 30 | 15 / 23 | 25 | 1 | 15 / 23 |
+| 6 | 23 | 14 / 20 | 19.5 | 0.5 | 14 / 20 |
+| 7 | 18 | 13 / 18 | 12.5 | 1 | 13 / 18 |
+| 8 | 14 | 12 / 17 | 8 | 1.5 | 12 / 17 |
+| 9 | 10 | 11 / 15 | 6 | 2 | 11 / 15 |
+| 10 | 7.5 | 10 / 14 | 4.5 | 2.5 | 10 / 14 |
+
+### Running cost o on its own (E0)
+
+Political success % (100 minus political failure) and fund failure %:
+
+| x % | legacy o = 5 / 20 / 55 | household o = 5 / 20 / 55 | household fund failure % o = 5 / 20 / 55 |
+|--:|--:|--:|--:|
+| 1 | 97 / 96 / 94 | 99 / 99 / 98 | 0 / 0 / 0 |
+| 2 | 69 / 66 / 61 | 83 / 81.5 / 74 | 0 / 0 / 0 |
+| 3 | 50.5 / 48 / 44 | 56.5 / 54 / 49.5 | 0 / 0 / 0 |
+| 4 | 40 / 37 / 33.5 | 41.5 / 40 / 31 | 0.5 / 1 / 0.5 |
+| 5 | 32.5 / 30 / 24.5 | 27 / 25 / 22 | 0.5 / 1 / 0.5 |
+| 6 | 24.5 / 23 / 18.5 | 21 / 19.5 / 13.5 | 0.5 / 0.5 / 1 |
+| 7 | 20 / 18 / 14.5 | 13.5 / 12.5 / 9 | 1 / 1 / 1 |
+| 8 | 15.5 / 14 / 9.5 | 10 / 8 / 6 | 1 / 1.5 / 1.5 |
+| 9 | 11 / 10 / 7.5 | 6 / 6 / 4.5 | 2 / 2 / 2 |
+| 10 | 8.5 / 7.5 / 6 | 5.5 / 4.5 / 3.5 | 2 / 2.5 / 3 |
+
+### Share of years paused, beside the political failure share (mean over paths, %; n = 3, p = 0.75, o = 20)
+
+Reason for adding it: the political failure share is saturated at 100% for every E1 to E3 point, so it cannot tell them apart; the paused-year share can. The 75% line does not apply to it (it is not a failure share); it is reported only to separate cases.
+
+| arm | x % | E0 | E1 | E2 | E3 |
+|---|--:|--:|--:|--:|--:|
+| legacy | 1 | 0.6 | 90.7 | 84.4 | 79.7 |
+| legacy | 2 | 12.1 | 90.7 | 84.9 | 80.5 |
+| legacy | 5 | 40.2 | 90.8 | 86.0 | 81.7 |
+| legacy | 10 | 62.3 | 90.8 | 87.2 | 83.3 |
+| household | 1 | 0.1 | 90.8 | 81.6 | 80.7 |
+| household | 2 | 5.4 | 90.8 | 82.3 | 81.7 |
+| household | 5 | 37.6 | 90.9 | 84.0 | 83.0 |
+| household | 10 | 65.8 | 91.0 | 85.8 | 84.5 |
+
+## Stage 2 readings (numbers from the tables; exploratory)
+
+1. **The 75% political boundary, E0:** legacy (before 224c) passes at x = 1% (96%) and fails at 2% (66%); household passes at 2% (81.5%) and fails at 3% (54%). So the boundary lies between 1 and 2% (legacy) and between 2 and 3% (household), where stage 1 could only bracket it between 1 and 5%. Political success falls steadily with x (legacy 96, 66, 48, 37, 30, 23, 18, 14, 10, 7.5). Fund failure under E0 is 0% at every x on the legacy arm and 0 to 2.5% on the household arm (rising from x = 4%).
+2. **p changes nothing visible.** Across p = 0.5, 0.75, 0.9, 1.0 (E0) political success differs by at most 0.5 points at any x on either arm, and the household fund failure differs by at most 0.5 points. The cause was not traced; the paused-year shares show pauses are common at high x (E0: 0.1% of years at x = 1% to 62 to 66% at x = 10%), so p does not matter for the outcomes read here, not because pauses do not happen.
+3. **n changes no outcome measure either.** Political success at E0 is the same for n = 0, 1, 2, 3 at every x on both arms, and within 0.5 points at n = 5. The **n term does bind**, though: it sets L* in a growing share of years (legacy x = 5%, E0: 0% at n = 0, 31% at n = 1, 69% at n = 2, 77% at n = 3, 84% at n = 5; household 0, 19, 65, 78, 86%). **Guru note 4 answered:** in the model's own numbers for this schedule, D (the revenue already replaced) exceeds 3 A in some year on the median path at x = 5% (D / 3A peaks at a median of 1.5 on the legacy arm and 1.6 on the household arm under E0, and 2.3 and 2.2 under E1), so n = 1 is not dominated by 3 A everywhere; it binds in 31% (legacy) and 19% (household) of the years. The stage 1 remark that "3 A dominates" is withdrawn. A raised L* has not translated into any change in who fails.
+4. **o on its own:** 5 bp raises political success by 1 to 3 points and 55 bp lowers it by 2 to 9 points against 20 bp (E0). On the household arm 55 bp takes x = 2% below the 75% line (74% against 81.5%); at 5 bp x = 2% stays above it (83%), and the legacy arm stays below 75% at x = 2% at all three (61, 66, 69). Household fund failure at E0 moves by at most 1 point across o. Under E1, o = 5 and 55 leave the fund failure share where it was (legacy 2 to 2.5%, household 6 to 6.5%) and the cost-unpaid share at 0% (legacy) and 1.5% (household).
+5. **E1 to E3 are told apart by the paused-year share, not by political failure.** E1 pauses about 91% of the years on both arms at every x, E2 84 to 87% (legacy) and 82 to 86% (household), E3 80 to 83% and 81 to 85%; E0 runs from under 1% at x = 1% to 62 to 66% at x = 10%.
+6. **Across all 400 points per arm:** no path fails to fill either reserve, no E1 point has a cap violation, and the largest fund failure share is 2.5% (legacy) and 6.5% (household).
+
+## Where the old rule's boundary moves
+
+The old rule passed no schedule at strict closure at `median_mid` (best F1 21.5% safe fund, 31.5% market fund, against 75%; `results/feasibility-map/`). Under the waterfall with no extra cut, x = 1% (legacy, before 224c) and x = 2% (household) pass a 75% political line. Not like-for-like: a different schedule, fund and window (here the whole 100 years, there the short window), and the household arm is approximate as 216c labels it.
+
+## What stage 2 does not say
+
+One schedule and one `median_mid` point; 200 paths (half a point per path); one family changed at a time, so no interaction between p, n, o and x is measured; o only at 5, 20, 55; the legacy numbers are before 224c; stage 2 is not a recommendation of any x and names no central case.
+
+## Reproduce
+
+`NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/screening/sweep.py --arm legacy|household --paths 200 --stage 1 --workers 2`, and with `--stage 2 --family X|P|N|O`; then `python -I results/screening/tables.py > tables.md` and `python -I results/screening/tables2.py > tables_stage2.md`.

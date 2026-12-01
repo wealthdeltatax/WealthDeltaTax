@@ -1,5 +1,5 @@
 
-### legacy: 48 points, 200 paths, seed 20261118, 35.9 s
+### legacy: 48 points, 200 paths, seed 20261118, 35.8 s
 
 | x % | n | case | T six 0.5 (never) | T six 0.9 | T six 1.0 | T all 0.5 | T all 0.9 | T all 1.0 | fill yr | fund fail % (closed >= 75%?) | refund unpaid % | cost unpaid % | political fail % | paused paths % | L backstop % |
 |--:|--:|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -52,7 +52,7 @@
 | 10 | 3 | E2 | 8 (0%) | 10 (13%) | 10 (16%) | 10 (65%) | 14 (94%) | 15 (96%) | 7 (0%) | 0.5 (yes) | 0.5 | 0.0 | 100.0 | 100 | 0 |
 | 10 | 3 | E3 | 8 (0%) | 9 (14%) | 10 (22%) | 13 (72%) | 20 (94%) | 24 (96%) | 7 (0%) | 0.0 (yes) | 0.0 | 0.0 | 100.0 | 100 | 0 |
 
-### household: 48 points, 200 paths, seed 20261118, 63.9 s
+### household: 48 points, 200 paths, seed 20261118, 64.9 s
 
 | x % | n | case | T six 0.5 (never) | T six 0.9 | T six 1.0 | T all 0.5 | T all 0.9 | T all 1.0 | fill yr | fund fail % (closed >= 75%?) | refund unpaid % | cost unpaid % | political fail % | paused paths % | L backstop % |
 |--:|--:|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|

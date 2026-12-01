@@ -4,7 +4,7 @@ A grid of settings: x (I-D8o), n (I-D8l), extra-cut case E0 to E3 (I-D8s), p (I-
 exactly the runner's wiring (216c); no model code changes. Writes under --out: `<arm>_points.json` (the settings and the aggregate measures of every point) and `<arm>_paths.npz` (the per-path event
 records of every point, so a new measure is computed offline without a rerun).
 Run from the repo root:  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/screening/sweep.py --arm legacy|household [--paths 200] [--stage 1|smoke] [--workers N] [--out results/screening]"""
-import sys, types, json, time, argparse, itertools, multiprocessing as mp
+import sys, types, json, time, argparse, itertools, subprocess, multiprocessing as mp
 sys.path.insert(0, 'model')
 from model_v3 import numerics  # noqa: F401
 from dataclasses import replace
@@ -19,12 +19,16 @@ SEED, POINT = 20261118, 'median_mid'
 QS, GROUPS = (0.5, 0.9, 1.0), ('six', 'all')
 ap = argparse.ArgumentParser()
 ap.add_argument('--arm', choices=('legacy', 'household'), required=True); ap.add_argument('--paths', type=int, default=200)
-ap.add_argument('--stage', default='1'); ap.add_argument('--workers', type=int, default=1); ap.add_argument('--out', default='results/screening')
+ap.add_argument('--stage', default='1'); ap.add_argument('--family', default='', help='stage 2: X (x 1 to 10), P (p), N (n), O (o); one family changed at a time against the stage 1 settings'); ap.add_argument('--workers', type=int, default=1); ap.add_argument('--out', default='results/screening')
 
 
 def points(stage):
     """Stage 1 (brief 217c): x in {1, 2, 5, 10}, n in {0, 1, 3}, case E0 to E3, p 0.75, o 20 bp: 48 points. `smoke`: 4 of them."""
     g = [dict(x=x, n=n, case=c, p=0.75, o=20.0) for x, n, c in itertools.product((1, 2, 5, 10), (0, 1, 3), (0, 1, 2, 3))]
+    if stage == '2':
+        base, fam = dict(n=3, p=0.75, o=20.0), FAMILY
+        var = dict(X=[{}], P=[dict(p=v) for v in (0.5, 0.9, 1.0)], N=[dict(n=v) for v in (0, 1, 2, 5)], O=[dict(o=v) for v in (5.0, 55.0)])[fam]   # the stage 1 settings are n 3, p 0.75, o 20; X is the base
+        return [dict(x=x, case=c, **{**base, **v}) for v in var for x in range(1, 11) for c in (0, 1, 2, 3)]
     return g if stage == '1' else [g[0], g[-1], dict(x=5, n=3, case=3, p=0.75, o=20.0), dict(x=5, n=3, case=1, p=0.75, o=0.0)]
 
 
@@ -50,6 +54,8 @@ def per_path(r):
     rec |= {f'T_{g}_{q:g}': np.asarray(rp['T'][(g, q)]) for g in GROUPS for q in QS}
     rec |= {k: np.asarray(rp[k]) for k in ('start_year', 'paused_years', 'longest_pause')}
     rec['phi_six_end'], rec['phi_all_end'] = np.asarray(rp['phi_six'])[-1], np.asarray(rp['phi_all'])[-1]
+    rec['n_binds_share'] = (np.asarray(f['L_target']) > 3.0 * np.asarray(f['A']) * (1 + 1e-9) + 1e-12).mean(axis=0)            # share of years the n term sets L* (l = 3, I-D8h central)
+    rec['D_over_3A_max'] = np.where(np.asarray(f['A']) > 0, np.asarray(f['D']) / np.where(np.asarray(f['A']) > 0, 3.0 * np.asarray(f['A']), 1.0), 0.0).max(axis=0)
     rec['fund_fail'] = (rec['refund_unpaid_year'] > 0) | (rec['cost_unpaid_year'] > 0)
     return {k: np.asarray(v, float) if np.asarray(v).dtype == bool else np.asarray(v) for k, v in rec.items()}
 
@@ -72,11 +78,12 @@ def agg(rec):
                 political_failure_share=float(pol.mean()), political_75_line_met=bool(1 - pol.mean() >= 0.75), political_years_mean=float(rec['political_n'].mean()), political_gbp_bn_sum_mean=float(rec['unmet'].mean()),
                 paused_paths_share=float((rec['paused_years'] > 0).mean()), paused_years_mean=float(rec['paused_years'].mean()), longest_pause_median=float(np.median(rec['longest_pause'])),
                 l_below_share=float((rec['l_below_year'] > 0).mean()), s_below_years_mean=float(rec['s_below_n'].mean()), start_never_share=float((rec['start_year'] == 0).mean()),
+                paused_year_share_mean=float(rec['paused_years'].mean() / R.T), n_binds_share_mean=float(rec['n_binds_share'].mean()), D_over_3A_max_median=float(np.median(rec['D_over_3A_max'])),
                 cap_violations=int(rec['cap_violations'].sum()), phi_six_end_mean=float(rec['phi_six_end'].mean()))
     return out
 
 
-CTX = None
+CTX, FAMILY = None, ''
 
 
 def one(pt):
@@ -91,6 +98,7 @@ def one(pt):
 
 if __name__ == '__main__':
     a = ap.parse_args()
+    FAMILY = a.family
     t0 = time.time()
     CTX = setup(a.arm, a.paths)
     pts = points(a.stage)
@@ -99,8 +107,8 @@ if __name__ == '__main__':
             res = pool.map(one, pts, chunksize=1)
     else:
         res = [one(p) for p in pts]
-    tag = a.arm + ('' if a.stage == '1' else '_' + a.stage)
+    tag = a.arm + ('' if a.stage == '1' else '_' + a.stage + (('_' + a.family) if a.family else ''))
     np.savez_compressed(f'{a.out}/{tag}_paths.npz', **{f'{k}/{f}': v for k, _, rec, _, _ in res for f, v in rec.items()})
-    json.dump(dict(arm=a.arm, paths=a.paths, seed=SEED, point=POINT if a.arm == 'household' else None, schedule=SPEC, stage=a.stage, taxes=TAXES, seconds=round(time.time() - t0, 1),
+    json.dump(dict(arm=a.arm, commit=subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True).stdout.strip(), family=a.family, paths=a.paths, seed=SEED, point=POINT if a.arm == 'household' else None, schedule=SPEC, stage=a.stage, taxes=TAXES, seconds=round(time.time() - t0, 1),
                    seconds_per_point={k: round(s, 1) for k, _, _, _, s in res}, points={k: dict(settings=pt, measures=m) for k, pt, _, m, _ in res}), open(f'{a.out}/{tag}_points.json', 'w'), indent=1)
     print(f'{a.arm}: {len(res)} points, {time.time() - t0:.0f} s')

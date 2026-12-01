@@ -1,6 +1,6 @@
 # 217: Screening sweep of the new fund and replacement rule
 
-- **Status:** underway; stage 1 done (branch), stage 2 next
+- **Status:** review; stages 1 and 2 done, merged
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 2
@@ -54,11 +54,11 @@ Stage 2 may proceed with the one-family-at-a-time rule; o (5, 20, 55) changes on
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** stage 1 (session 1): `results/screening/sweep.py`, 48 points per arm at 200 paths (legacy 36 s, household 64 s on 2 workers), per-path records saved, `tables.py`, `report.md`, ledger row.
-- **Next:** stage 2 (session 2): whole x 1 to 10, p, n, o families, one at a time, as `report.md` lists; the run time does not limit it (under 20 min an arm at the 640-point ceiling). Read the stage 1 report first.
-- **Decisions:** one schedule (the 207c point tau_0 0.04, tau_m 0.9, k_ln 1, ratio 0.5), since the brief names none; household arm with per-path market returns and the safe-fund default; the political failure share is taken over the whole 100 years, not the short window the old F1 used.
-- **Gotchas:** n = 1 is nearly identical to n = 0 (3 A dominates); political failure is 100% under E1 to E3 at every x; the household arm is approximate as 216c labels it.
-- **Resume:** (branch `brief/217-screening-sweep`; `git fetch origin brief/217-screening-sweep:refs/remotes/origin/brief/217-screening-sweep`)
-- **Not run:** stage 2.
-- **State:** underway (stage 1 done, stage 2 next)
+- **Done:** stage 1 (48 points per arm) and stage 2 (400 points per arm: families X, P, N, O, one changed at a time), per-path records saved, report with the four review notes answered (legacy labelled before 224c, identity result, paused-year share, n against 3 A).
+- **Next:** guru review; regenerate the legacy files when 224c merges (commands in `report.md`).
+- **Decisions:** one schedule (the 207c point), family crossings left out to keep one change at a time; political failure over the whole 100 years.
+- **Gotchas:** the stage 1 remark "3 A dominates" is withdrawn (the n term binds in 19 to 31% of years at n = 1, with no outcome change); p and n move no outcome measure; legacy points are before 224c.
+- **Resume:** (branch `brief/217-screening-sweep`)
+- **Not run:** family crossings; the legacy arm after 224c.
+- **State:** done, merged
 <!-- progress:end -->
