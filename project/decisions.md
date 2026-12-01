@@ -648,3 +648,7 @@ W4 (116c) found the design note wrong on one point: the sale routes did not cap 
 - Convergence run: once, after 221c part B, to cover 223c and the new default together (guru dispatches).
 - `speed` job: manual only (225c, Agent 2).
 - Household `pre` rounding case: briefed only if a sweep walk stops (217c reports it).
+
+## 2026-12-02: dashboard and population
+- Author: a screening dashboard, a file in the repo linked from the lane plan, just for the author for now; the boundary chart opens it; filters on saved points only; extra series later. Recorded in `project/brief-suggestions.md`. The dashboard brief waits for 217c stage 2. 217c is asked to save the yearly series.
+- The model holds adults fixed at the base year (GDP grows by real GDP per head; money in pounds per adult). Uniform growth probably washes out (shares of GDP and wealth), ageing and migration do not; unproven. 226r gathers the ONS evidence; 227c (after it) tests uniform growth, ageing and migrant dilution on one 217c point with no model change.

@@ -50,6 +50,7 @@ Stage 1 is accepted as an exploratory screen: both arms, 48 points, per-path rec
 2. **State the identity result.** The brief asks whether any walk stopped on I1 or the account identity. The report does not say; add one line per arm (none stopped, or which).
 3. **The political failure share is saturated** at 100% for every E1 to E3 point, so it cannot tell them apart. Keep it (it is the spec's measure, 75% beside it) and add, with this reason, the mean share of years paused beside it in the stage 2 tables (the data is already in the records; the paused-years column exists).
 4. **n = 1 against n = 0:** the report says it is not traced. In stage 2 add one line saying whether D exceeds 3 A at n = 1 in the model's own numbers for the schedule used, or that it was not checked.
+5. **Yearly series for the dashboard (author, 2026-12-02).** For every point, also save p10, median and p90 by year of: S and L balances (percent of GDP), the retired taxes' receipts and the relief, refunds paid and unpaid, total tax over GDP, the GDP index and the market return; and the full per-path series of these for five chosen points (the base, one E1, one E3 point, x 1% and x 10% at E0). The data is already in `core_run`; only saving is new. Do this in stage 2 if it is cheap; otherwise say so and the guru writes a follow-up. No dashboard is built in this brief.
 Stage 2 may proceed with the one-family-at-a-time rule; o (5, 20, 55) changes on its own.
 
 ## Implementation notes
