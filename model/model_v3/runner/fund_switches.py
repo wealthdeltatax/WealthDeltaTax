@@ -1,0 +1,73 @@
+"""
+fund_switches.py -- the fund and replacement switches of a run (model v3, brief 216c)
+=====================================================================================
+Layer 3.55: reads the register rows through `ctx.reg` and the pack's receipts through `core.pack`; `runner.core_run` passes what `kw` returns to `revenue.revenue`. Wiring only: no rule here.
+`ctx.fund` is None (every switch off: `kw` is empty and a run is byte for byte what it was) or {'mode': 'off' | 'capped' | 'waterfall', 'replacement': bool, 'rows': {id: 'low' | 'central' | 'high' | number}}.
+Modes: `capped` is 207c's fund (rows I-D8d to I-D8j), `waterfall` is 213c's (those rows, I-D8l, I-D8m running cost `o` (219c, central 20 basis points) and I-D8n `cap`); `replacement` (208c, rows
+I-D8o to I-D8t, needs `waterfall`) is a setting, not a row: no register row says it is on. Every row is read at its central value unless `rows` names a point or a number. The stress target `s_b` (I-D8g) is read only
+when `rows` names it. The household run passes `led=None` to the waterfall (214c ruling, revenue.py): the state's class returns are replaced by the fund's asset return, an approximation, stated in `label`.
+"""
+from model_v3.core import pack as pk
+
+MODES = ('off', 'capped', 'waterfall')
+PHASE2 = ('income_tax', 'nics', 'vat')                 # the phase-two taxes, whose base receipts come from the pack's receipts table (they are not retired taxes of the base)
+SWITCHES = ('waterfall', 'replacement', 'wealth_link')
+
+
+def setting(mode='off', replacement=False, rows=None):
+    """The `ctx.fund` value for a mode (None when everything is off); ValueError for a mode or a combination the rules do not allow."""
+    if mode not in MODES:
+        raise ValueError(f'fund mode must be one of {MODES}, not {mode!r}')
+    if replacement and mode != 'waterfall':
+        raise ValueError('the replacement rule needs the waterfall fund (--fund waterfall): it is that fund\'s step 7')
+    return None if mode == 'off' and not replacement else dict(mode=mode, replacement=bool(replacement), rows=dict(rows or {}))
+
+
+def val(ctx, i):
+    p = ctx.fund['rows'].get(i, 'central')
+    return float(p) if isinstance(p, (int, float)) else float(getattr(ctx.reg[i], p))
+
+
+def design(ctx):
+    """207c's design from the rows; `s_b` only when named in `rows`."""
+    d = dict(a=f'A{int(val(ctx, "I-D8d"))}', w=int(val(ctx, 'I-D8e')), s=val(ctx, 'I-D8f'), l=val(ctx, 'I-D8h'), q=int(val(ctx, 'I-D8i')), delta=val(ctx, 'I-D8j'))
+    return {**d, 's_b': val(ctx, 'I-D8g')} if 'I-D8g' in ctx.fund['rows'] else d
+
+
+def repl(ctx):
+    """208c's settings from the rows: the phase-two taxes' council multiplier `m` (I-D8p) and their base receipts (percent of GDP, the pack's receipts table); `n` is the waterfall's."""
+    bases = {k: pk.lookup(ctx.pack, 'receipts', line=k)[0]['pct_gdp'] for k in PHASE2}
+    return dict(x=val(ctx, 'I-D8o'), p=val(ctx, 'I-D8q'), theta=val(ctx, 'I-D8r'), extra=f'E{int(val(ctx, "I-D8s"))}', phase=('sequential', 'simultaneous')[int(val(ctx, 'I-D8t')) - 1],
+                m={k: val(ctx, 'I-D8p') for k in PHASE2}, bases=bases)
+
+
+def kw(ctx):
+    """The keyword arguments `revenue.revenue` takes for this run: empty when off."""
+    f = ctx.fund
+    if f is None or f['mode'] == 'off':
+        return {}
+    if f['mode'] == 'capped':
+        return dict(design=design(ctx))
+    w = {**design(ctx), 'n': val(ctx, 'I-D8l'), 'o': val(ctx, 'I-D8m')}
+    return dict(waterfall=w if f['replacement'] else {**w, 'cap': bool(val(ctx, 'I-D8n'))}, **(dict(repl=repl(ctx)) if f['replacement'] else {}))   # with the rule the extra-cut case sets `cap` (revenue.py)
+
+
+def switches(ctx):
+    """The run's `run.switches` (name -> bool), or None when no switch is on (a run with every switch off writes no field)."""
+    f, arm = ctx.fund, ctx.arm
+    s = dict(waterfall=bool(f and f['mode'] == 'waterfall'), replacement=bool(f and f['replacement']), wealth_link=not isinstance(arm, str) and bool(arm.get('retired_tax_wealth')))
+    return s if any(s.values()) else None
+
+
+def label(ctx, household):
+    """What the run record says about these switches (None when off): never a central case; the household run's approximation and the no-refund case are stated."""
+    f = ctx.fund
+    if f is None:
+        return None
+    out = dict(mode=f['mode'], replacement=f['replacement'], rows={k: v for k, v in f['rows'].items()}, central=False, running_cost_bp=val(ctx, 'I-D8m') if f['mode'] == 'waterfall' else None)
+    if f['replacement'] and val(ctx, 'I-D8s') == 1:
+        out['limit_case'] = 'extra-cut case E1 (all surplus) is a limit case, not a central one (author, 2026-12-01)'
+    if household and f['mode'] == 'waterfall':
+        out['household'] = ('the waterfall reads the cash lines tax and refund; the state\'s class returns are replaced by the fund\'s asset return (approximate); under fixed class gains the household run has no refund at any '
+                            'point, so the fund never pays one and S is never drawn: every such result is labelled "no refunds"; refunds appear only with per-path market returns (paths on)')
+    return out

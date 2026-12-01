@@ -9,7 +9,7 @@ import numpy as np
 import yaml
 from model_v3.core import pack as pk, returns as rt, support as U
 from model_v3.out import assemble as asm, split as sp, writer as wr
-from model_v3.runner import out_sweeps as osw, runner as R, sweeps as S, flow_switches as fsw
+from model_v3.runner import out_sweeps as osw, runner as R, sweeps as S, flow_switches as fsw, fund_switches as fs
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST, INPUTS, LEVERS = ROOT / 'model-specs/outputs.yml', ROOT / 'data/input-register/inputs.json', ROOT / 'model/model_v3/levers.json'
 HH_INPUTS, PACKS = ROOT / 'results/cell-baseline/inputs_used.json', ROOT / 'data/country-packs'   # the pack folder is found, never named (R11)
@@ -20,6 +20,7 @@ NO_SIGN, NO_PAYER, NO_CENTRAL, NOT_RUN_RUN, NO_PAYER_IDS = 'no_sign_change_0_15'
 PARTS, PART_OF = ('level1', 'map', 'tornado', 'o1e'), {'OT1': 'tornado', 'O1e': 'o1e'}   # 178c: map = OF1, CK1 (pending) and the named schedules every part reads; level1 = every other id
 HELD = {'OW1': 'legacy_only'}   # household arm: a labelled marker, never a number (author, 2026-11-23; 121c, 135c)
 PENDING = {'OF1': 'feasibility_rule_pending_140c_089c', 'CK1': 'feasibility_rule_pending_140c_089c'}
+SW, SHARE, NOT_REACHED = ('OP8', 'OP9', 'OP10', 'OP11', 'OP12', 'OP13'), ('P7a', 'never', 'closed', 's_empty', 'met'), 'not_reached'   # 216c: the switched ids (median, P10, P90 over paths; a share line as OR1's P7a), the share lines, the marker of a year never reached
 FORMS = {'p10_mean_p90': ('p10', 'mean', 'p90'), 'point_and_range': ('lo', 'point', 'hi')}
 def ckey(c):
     return (c.get('schedule'), c['horizon'], c.get('line'), tuple(sorted(c['by'].items())))
@@ -46,15 +47,24 @@ def mark_no_payer(outs):
             if (oid == 'O8' or c['by'].get('wealth_band') not in (None, 'overall')) and any(c[f] is None for f in FORMS['p10_mean_p90']):   # a band with no payer under the schedule and what derives from it; O8: the target was not met
                 m = TNM if oid == 'O8' else NO_PAYER; c.update(p10=m, mean=m, p90=m)
 def reduce(oid, form, line, v):   # per-path arrays -> what assemble expects (author, 2026-11-23): one value for `point`; for OR1 the share over paths, P10 and P90 across paths (P7a in pct)
-    v = np.asarray(v, float) * (100 if line == 'P7a' else 1)
+    v = np.asarray(v, float) * (100 if line in SHARE else 1)
     if form == 'point':
         u = np.unique(v)
         if u.size != 1: raise ValueError(f'{oid}: a value-only output must be one value on every path, found {u.size}')
         return u
     if oid == 'OT1': return np.array([v[0], v[1:].min(), v[1:].max()])   # a tornado swing is written lo to hi (V6); the signed effects are in the tornado itself
     v = v[np.isfinite(v)]
-    if not v.size: raise ValueError(f'{oid} {line}: no path has a value')
-    return np.array([v.mean(), *np.percentile(v, (10, 90))])
+    if not v.size:
+        if oid in SW: return np.full(3, np.nan)   # a year no path reaches (OP8, OP9): `reached` below writes the marker; any other line is 0 on every path
+        raise ValueError(f'{oid} {line}: no path has a value')
+    return np.array([np.median(v) if oid in SW and line not in SHARE else v.mean(), *np.percentile(v, (10, 90))])
+
+def reached(doc):
+    """OP8 and OP9: a year line no path reaches is the stated marker, never a number (metrics.md P8)."""
+    for oid in ('OP8', 'OP9'):
+        for c in doc.get(oid, {}).get('cells', []):
+            if c.get('line') == 'T' and all(c[f] is None for f in ('point', 'lo', 'hi')): c.update(point=NOT_REACHED, lo=NOT_REACHED, hi=NOT_REACHED)
+    return doc
 
 def run_point(ctx, inp, pt, named, man, n1, n2p, seed, w=1, parts=PARTS):
     """(output docs, level 1 info, cap) of one grid point: level 1 and the tornado (OT1), assembled provisionally. O1e is its own unit (o1e_unit), merged by `merge`."""
@@ -65,9 +75,9 @@ def run_point(ctx, inp, pt, named, man, n1, n2p, seed, w=1, parts=PARTS):
         eps = st['tornado_crn'].standard_normal((R.T, n2p)); ev = R.make_ev(cp, eps, heads=True)   # the tornado reads headlines only (151c)
         smp.update(osw.ot1(S.tornado(ev, named, {i: cp.reg[i] for i in cp.tier1}, R.reads(cp), workers=w, same=set() if fsw.reads_paths(cp.arm) else set(R.RET.values()))) if 'tornado' in parts else {})
     ents = asm.entries(man)
-    smp.update({o: {k: reduce(o, ents[o]['summary'], k[3], v) for k, v in smp[o].items()} for o in smp if ents[o]['summary'] == 'point' or o in ('OR1', 'OT1')})
+    smp.update({o: {k: reduce(o, ents[o]['summary'], k[3], v) for k, v in smp[o].items()} for o in smp if ents[o]['summary'] == 'point' or o in ('OR1', 'OT1') or o in SW})
     hold = HELD if pt else {}; [smp.pop(o, None) for o in hold]   # household arm: nothing is computed for a held id
-    return asm.assemble(man, smp, None, 'provisional', hold)[0], info, cap
+    return reached(asm.assemble(man, smp, None, 'provisional', hold)[0]), info, cap
 
 def parts_of(a):
     return tuple(x for x in PARTS if x in a.parts.split(','))
@@ -79,6 +89,7 @@ def setup(a):
     tier1 = next(o for o in man['outputs'] if o['id'] == 'OT1')['by']['input']
     once = [e['id'] for e in asm.entries(man).values() if e.get('once_not_per_schedule')]
     ctx = R.context(pk.load_pack(next(d for d in sorted(PACKS.iterdir()) if (d / 'manifest.json').is_file())), pk.load_register(INPUTS), lv, tier1, list(asm.entries(man)), once)
+    ctx = replace(ctx, fund=fs.setting(getattr(a, 'fund', 'off'), getattr(a, 'replacement', False)))   # 216c: off unless --fund or --replacement says otherwise
     pts = [None] if a.arm == 'legacy' else (a.point or list(POINTS)[:npts])   # the range merge has its own test
     return types.SimpleNamespace(man=man, lv=lv, ctx=ctx, inp=json.loads(HH_INPUTS.read_text(encoding='utf-8')), pts=pts, n1=a.paths or n1, n2p=n2p, n2=n2 if a.o1e_draws is None else a.o1e_draws, tol=tol)
 
@@ -96,7 +107,7 @@ def git_sha():
 
 def common(g, a, named):
     """The header fields every partial of one run must carry equal (split.COMMON)."""
-    return dict(size=a.size, seed=a.seed, arm=a.arm, n1=g.n1, n2p=g.n2p, n2=g.n2, tol=g.tol, points=[p or 'legacy' for p in g.pts], schedules=list(named), batch=a.batch, git_sha=git_sha(),
+    return dict(size=a.size, seed=a.seed, arm=a.arm + ('' if g.ctx.fund is None else ':fund=' + json.dumps(g.ctx.fund, sort_keys=True)), n1=g.n1, n2p=g.n2p, n2=g.n2, tol=g.tol, points=[p or 'legacy' for p in g.pts], schedules=list(named), batch=a.batch, git_sha=git_sha(),
                 inputs={**{k: wr.sha256_file(f) for k, f in dict(manifest=MANIFEST, inputs=INPUTS, levers=LEVERS, hh_inputs=HH_INPUTS).items()}, 'pack': g.ctx.pack.sha256},
                 numerics=dict(variable=os.environ.get('NPY_DISABLE_CPU_FEATURES'), numpy=np.__version__, python=sys.version.split()[0], probe=probe()), parts=list(parts_of(a)))
 
@@ -172,9 +183,11 @@ def merge(files, g, a):
     outs.update({oid: {'summary': asm.entries(g.man)[oid]['summary'], 'cells': [], 'pending': lab} for oid, lab in PENDING.items()})
     label = dict(arm='legacy', legacy_consumption=g.ctx.centre['I-D14c'], central=False, note='legacy result, not a calibrated forecast') if a.arm == 'legacy' else \
         dict(arm='household', central=False, points=[x for x in pts if not any(f.startswith(f'{x}:') for f in failed)], failed=failed, targets=tg, met=f"{sum(t['status'] == 'met' for t in tg)} of {len(tg)} points met their target", note='range across all labelled scenario-grid points; no central value',
-             level1_paths=dict(support=g.n1, others=1 if R.one_path_ok(arm_ctx(g, pts[0]).arm) else g.n1), o1e=dict(point=pts[0], fund_return='market', draws=n2, ends_0_15=ends, note='O1e at the first point only, fund_return=market (the safe fund ignores the generator mean)'), size=a.size)   # `workers` is no longer written: it is not a result (183c)
+             level1_paths=dict(support=g.n1, others=1 if R.one_path_ok(arm_ctx(g, pts[0]).arm, g.ctx.fund) else g.n1), o1e=dict(point=pts[0], fund_return='market', draws=n2, ends_0_15=ends, note='O1e at the first point only, fund_return=market (the safe fund ignores the generator mean)'), size=a.size)   # `workers` is no longer written: it is not a result (183c)
+    label |= ({} if g.ctx.fund is None else dict(fund=fs.label(g.ctx, a.arm == 'household')))
     run = wr.run_block(g.man, MANIFEST, INPUTS, LEVERS, dict(status='provisional', run_date=a.run_date or datetime.date.today().isoformat(), model_version='model_v3', paths=g.n1, base_year=int(str(g.ctx.pack.base_year)[:4]),
                        pack_country=g.ctx.pack.country, pack_sha256=g.ctx.pack.sha256, seed=a.seed, level2_draws=n2, level2_paths=g.n2p, unfilled_paths=info['unfilled_paths']['S_central'], arm=label))
+    run |= ({} if (sw := fs.switches(g.ctx)) is None else dict(switches=sw))   # 216c: written only when a switch is on, so a run with every switch off is byte for byte as before
     run |= ({} if parts == PARTS else dict(parts=list(parts))) | ({'size': 'rough'} if a.size == 'rough' else {})   # a default run writes neither: its file is unchanged; rough (190c) is for refinement, never acceptance
     path = wr.write_outputs(a.out, wr.document(outs, {}, run), MANIFEST, INPUTS)
     print(('ROUGH RUN: for refining the model by eye, not for acceptance; the file is refused as a final file. ' if a.size == 'rough' else '') + f'wrote {path}: {json.dumps({k: run[k] for k in ("status", "paths", "seed", "level2_draws", "unfilled_paths")})}; arm {label["arm"]}, points {label.get("points", "legacy")}, failed {len(failed)}')
@@ -183,7 +196,7 @@ def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument('--size', choices=SIZES, default='final'); p.add_argument('--paths', type=int); p.add_argument('--o1e-draws', type=int); p.add_argument('--workers', type=int, default=1)
     p.add_argument('--point', action='append', choices=list(POINTS)); p.add_argument('--seed', type=int, default=SEED); p.add_argument('--out', required=True); p.add_argument('--final', action='store_true')
-    p.add_argument('--arm', choices=('household', 'legacy'), default='household'); p.add_argument('--parts')
+    p.add_argument('--arm', choices=('household', 'legacy'), default='household'); p.add_argument('--parts'); p.add_argument('--fund', choices=fs.MODES, default='off'); p.add_argument('--replacement', action='store_true')
     p.add_argument('--unit'); p.add_argument('--plan-file'); p.add_argument('--merge', metavar='DIR'); p.add_argument('--batch', type=int, default=25); p.add_argument('--run-date')
     a = p.parse_args(argv); a.parts = ('level1,map' if a.size == 'rough' else ','.join(PARTS)) if a.parts is None else a.parts; ps = a.parts.split(',')
     if set(ps) - set(PARTS) or 'map' not in ps: p.error(f'--parts: a comma list from {",".join(PARTS)} that includes map (every part reads its schedules), found {a.parts!r}')

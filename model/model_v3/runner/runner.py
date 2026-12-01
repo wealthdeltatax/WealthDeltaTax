@@ -43,7 +43,7 @@ from model_v3.core import returns as rt
 from model_v3.core import revenue as rv
 from model_v3.core import schedule as sc
 from model_v3.core import support as U
-from model_v3.runner import arm as ab, flow_switches as fsw, switches as sw
+from model_v3.runner import arm as ab, flow_switches as fsw, fund_switches as fs, switches as sw
 from model_v3.runner.groups import GROUPS
 from model_v3.runner.pool import pmap, reps
 
@@ -74,6 +74,7 @@ class Ctx:
     gdp_g: float
     cache: dict
     arm: object = 'legacy'  # 'legacy' or 'household' (arm.build: a dict names the scenario): read by core_run
+    fund: object = None     # fund_switches.setting (216c): None, every fund switch off
 
 
 @dataclass(frozen=True)
@@ -211,7 +212,8 @@ def core_run(ctx, theta, spec, g, gdp_g, full=False, tweak=None):
         net, z = np.einsum('tnp,n->tp', fl['net'], fl['wt']) * fl['adults_k'], np.zeros((T, P))
         run = dict(tax=net, refund=z, death_tax=z, heir=z, death_B=z, death_D=z, payers=z, entries=z, exits=z, fall_through=z, gdp_index=np.cumprod(1.0 + gdp_g, axis=0), adults_k=fl['adults_k'])
     h, ms = int(theta['I-D14e']), theta['I-D8a']
-    r = rv.revenue(run, ctx.gdp0, theta['I-D7a'], ctx.rec, g, ctx.exp, c, int(theta['I-D14d']), ms, ms, h, ar.safe(T, P), theta['I-D14f'] / 100, eta=(eta := fsw.tax_eta(ctx)), fl=fl)
+    r = rv.revenue(run, ctx.gdp0, theta['I-D7a'], ctx.rec, g, ctx.exp, c, int(theta['I-D14d']), ms, ms, h, ar.safe(T, P), theta['I-D14f'] / 100, eta=(eta := fsw.tax_eta(ctx)), fl=fl, **fs.kw(ctx))
+    r['P5'] = r['P5'][:, :len(ctx.rec)]                                       # the replacement rule also times the three phase-two taxes (r['repl']); the incidence is of the retired taxes only (216c)
     fill, ok, one = r['fill'], ~r['unfilled'], np.ones(P, int)
     lo = {'transition': one, 'short': fill + 1, 'long': 51 * one}
     hi = {'transition': np.where(ok, fill, T), 'short': fill + h, 'long': T * one}
@@ -333,9 +335,9 @@ def samples(by_schedule, ids, once=frozenset(), static=None):
     return out
 
 
-def one_path_ok(a):
+def one_path_ok(a, fund=None):
     """193c: true when no group but `support` reads the return paths: the household arm with market paths, fund_return market and gdp_paths all off (192c). Level 1 then runs the other groups on one path."""
-    return isinstance(a, dict) and a['arm'] == 'household' and not a.get('paths') and sw.fund_return(a) == 'safe' and fsw.gdp_paths(a) == 'off'
+    return isinstance(a, dict) and a['arm'] == 'household' and not a.get('paths') and sw.fund_return(a) == 'safe' and fsw.gdp_paths(a) == 'off' and not fund    # a fund switch reads the market paths (216c)
 
 
 def tile(x, P):
@@ -355,7 +357,7 @@ def level1(ctx, specs, rng, n=N1, chunk=CHUNK, theta=None, workers=1, cap=None):
         rec = {} if cap is not None else None
         with U.capping(rec):
             g, sp, key = gs[j[0]], specs[j[1]], (j[0],); gd = np.full(g.shape, ctx.gdp_g)
-            if not one_path_ok(getattr(ctx, 'arm', None)): return evaluate(ctx, th, sp, g, gd, seq=seq, key=key), rec
+            if not one_path_ok(getattr(ctx, 'arm', None), getattr(ctx, 'fund', None)): return evaluate(ctx, th, sp, g, gd, seq=seq, key=key), rec
             rest = evaluate(ctx, th, sp, g[:, :1], gd[:, :1], seq=seq, key=key, only=tuple(m.NAME for m in GROUPS if m.NAME != 'support'))   # 193c: a scenario constant on every path, so one path
             return {**tile(rest, g.shape[1]), 'support': evaluate(ctx, th, sp, g, gd, seq=seq, key=key, only=('support',))['support']}, rec   # the return-path outputs (O7, OD1, OW2) keep the n paths
     outs = pmap(unit, jobs, workers)
