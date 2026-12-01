@@ -585,3 +585,8 @@ W4 (116c) found the design note wrong on one point: the sale routes did not cap 
 - 208c: not merged. Early check and fast model suite (538) reproduced. E3 departs from section 6 (tests this year's target, not the new one); fix before merge.
 - 208c finding (legacy arm, `median_mid`, 200 paths, n 3, p 0.75, exploratory): under E1 x has no effect on when the six are half replaced (median year 7 at 1% and 10%) and every path has a political failure, median first year 13; 4 paths leave a refund unpaid. On one traced path each year's surplus became a permanent cut costing that much every later year, and all nine taxes were gone by year 10. Under E0 the share of paths with no political failure is about 97% at x 1% (six half replaced year 55, none completes in 100 years), 50% at 2%, 23% at 3%. For the author: whether E1 stays the central case.
 - Order: 208c merges first; 209c rebases and refuses `eta` together with the replacement rule.
+
+## 2026-12-01: author's answers: 209c, E1, running cost
+- 209c: all three accepted (edits outside Touches; other taxes' retirement years move; merge on the fast suite, convergence on Actions afterwards, a waiver for this brief). It merges after 208c and refuses the wealth switch with the replacement rule.
+- E1 (all surplus cuts taxes) is shown as a limit case; no extra-cut case is central until the sweep (217c). This replaces "E1 central" in `swf-redesign.md`.
+- Running cost: 20 basis points of fund assets a year, 5 to 55, all costs including investment managers (the author: "i like the range", read with the guru's question). Guesses. New brief 219c puts it in the model; 216c waits for it. Measuring it on opening assets after revaluation is the guru's placement.

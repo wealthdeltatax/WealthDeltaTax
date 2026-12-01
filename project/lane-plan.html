@@ -264,10 +264,10 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "2", name: "Agent 2", note: "208c (Planned-cut replacement rule, extra cuts a…)" },
     { id: "3", name: "Agent 3", note: "216c (Wire the waterfall fund and the replacemen…)" },
     { id: "4", name: "Agent 4", note: "209c (Retired-tax switch), then 214c" },
-    { id: "5", name: "Agent 5", note: "" },
+    { id: "5", name: "Agent 5", note: "219c (Fund running cost as a share of fund asset…)" },
     { id: "6", name: "Agent 6", note: "217c (Screening sweep of the new fund and replac…)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
-    { id: "E", name: "You · decisions", note: "decisions for 209c" },
+    { id: "E", name: "You · decisions", note: "" },
     { id: "G", name: "Held", note: "" }
   ];
   // lanes:end
@@ -275,10 +275,11 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // plan:start
   var B = [
     { id: "208c", lane: "2", at: 0, len: 2, st: "ready", t: "Planned-cut replacement rule, extra cuts and replacement time (rewritten 2026-11-30)", needs: [], why: "Build the replacement rule the author restated on 2026-11-30: a planned cut of a fixed share of the original each year, drawn from L when revenue is short, with an optional extra cut from surplus, a fill period before the first cut, and a pause on L.", files: "model/model_v3/core/replacement.py (layer L1, budget 250), m…" },
-    { id: "209c", lane: "4", at: 0, len: 1, st: "author", t: "Retired-tax switch: taxes that follow household wealth (per tax)", needs: [], why: "A per-tax switch: each retired tax stays at a fixed share of GDP (default) or follows household wealth with an elasticity `eta_k`.", files: "model/model_v3/core/revenue.py (M1e base only, switch hook),…" },
+    { id: "209c", lane: "4", at: 0, len: 1, st: "hold", t: "Retired-tax switch: taxes that follow household wealth (per tax)", needs: [{ id: "208c" }], why: "A per-tax switch: each retired tax stays at a fixed share of GDP (default) or follows household wealth with an elasticity `eta_k`.", files: "model/model_v3/core/revenue.py (M1e base only, switch hook),…" },
     { id: "214c", lane: "4", at: 0, len: 1, st: "ready", t: "Household arm: report refunds as their own series", needs: [{ id: "209c", soft: true }], why: "The household arm books refunds inside its tax line, so `run['refund']` is zero there and the waterfall (213c), A3 and `s_b` cannot read gross refunds on the arm the headline uses.", files: "Where the netting is found (expected model/model_v3/core/hou…" },
-    { id: "216c", lane: "3", at: 0, len: 1, st: "hold", t: "Wire the waterfall fund and the replacement rule to the runner", needs: [{ id: "208c" }, { id: "214c" }], why: "No run reaches the new switches today.", files: "model/model_v3/out/writer.py (the OPTIONAL run keys, and mod…" },
-    { id: "217c", lane: "6", at: 0, len: 2, st: "hold", t: "Screening sweep of the new fund and replacement rule", needs: [{ id: "216c" }], why: "Draw the boundary the author wants to see: for each yearly cut x, what replacement time and what failures result, with failing runs shown.", files: "results/screening/ (driver, JSON, report), results/speedup/l…" }
+    { id: "216c", lane: "3", at: 0, len: 1, st: "hold", t: "Wire the waterfall fund and the replacement rule to the runner", needs: [{ id: "208c" }, { id: "214c" }, { id: "219c" }], why: "No run reaches the new switches today.", files: "model/model_v3/out/writer.py (the OPTIONAL run keys, and mod…" },
+    { id: "217c", lane: "6", at: 0, len: 2, st: "hold", t: "Screening sweep of the new fund and replacement rule", needs: [{ id: "216c" }], why: "Draw the boundary the author wants to see: for each yearly cut x, what replacement time and what failures result, with failing runs shown.", files: "results/screening/ (driver, JSON, report), results/speedup/l…" },
+    { id: "219c", lane: "5", at: 0, len: 1, st: "hold", t: "Fund running cost as a share of fund assets", needs: [{ id: "208c" }, { id: "209c", soft: true }], why: "Give the waterfall the running cost the author has chosen, in the form the evidence reports it: a share of fund assets, not of GDP.", files: "model/model_v3/core/waterfall.py, tests/model/model_v3/test_…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -404,11 +405,9 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // ---- your to-do items: what each one is, step by step, and the open questions it carries
   var TODO = [
     // todo:start
-    {"id": "fund-choices", "t": "Two fund choices: the extra-cut case and the running cost", "tag": "now", "when": "Before the screening sweep (217c)", "why": "208c's early check shows a political failure in every path under E1 (all surplus cuts taxes). 218r gives running-cost evidence.", "steps": ["Say whether E1 stays the central case (guru: keep it as a shown boundary and name no central case until the sweep)", "Say whether the running cost `o` includes investment managers, and its central value (note's guess: 20 basis points of fund assets, all costs; range 5 to 55)"], "qs": []},
     {"id": "skills", "t": "Re-upload the five role skills to your claude.ai account", "tag": "now", "when": "Before the next agent session that loads a role skill", "why": "The account copies of the role skills name guide paths that no longer exist (seen with `wdt-code` and `wdt-guru`). The repo copies are correct.", "steps": ["Upload the five `project/skills/*.skill` files to your claude.ai account, replacing the old copies"], "qs": []},
     {"id": "branches", "t": "Delete the old remote branches", "tag": "now", "when": "Housekeeping; the guru never deletes remote branches", "why": "Merged and abandoned `brief/*` branches clutter the repository. Only you delete remote branches.", "steps": ["`git fetch --prune origin`", "`git branch -r --merged origin/main` lists the merged ones", "Delete those on GitHub (Branches page) or `git push origin --delete <name>`; keep `inbox/openai` and any branch of a brief that is not yet merged"], "qs": []},
-    {"id": "tag", "t": "Tag the legacy models", "tag": "later", "when": "Any time", "why": "Mark the last commit with the legacy models before the clean-up as `legacy-models-2026-11`.", "steps": ["`git tag legacy-models-2026-11 <commit>` then `git push origin legacy-models-2026-11`"], "qs": []},
-    {"id": "209c", "t": "209c: Retired-tax switch", "tag": "decision", "when": "Needed for 209c", "why": "A per-tax switch: each retired tax stays at a fixed share of GDP (default) or follows household wealth with an elasticity `eta_k`.", "steps": [], "qs": ["accept 209c's edits outside its approved files (guru: yes, they are the wiring)", "accept that other taxes' retirement years move under the old trigger (guru: yes)", "merge on the fast suite and run the slow convergence tests on Actions afterwards (guru: yes)"], "bar": "209c"}
+    {"id": "tag", "t": "Tag the legacy models", "tag": "later", "when": "Any time", "why": "Mark the last commit with the legacy models before the clean-up as `legacy-models-2026-11`.", "steps": ["`git tag legacy-models-2026-11 <commit>` then `git push origin legacy-models-2026-11`"], "qs": []}
   // todo:end
   ];
   var TODO_BY_ID = {}, TODO_BY_BAR = {};

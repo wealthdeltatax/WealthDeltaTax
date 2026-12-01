@@ -14,6 +14,8 @@ Draw the boundary the author wants to see: for each yearly cut x, what replaceme
 ## Decisions (author, 2026-11-30)
 Sweep x from 1% to 10%, every whole percent if run time allows; include failing runs; the measures may change as results arrive, with the events recorded per path, the 75% figure reported beside any new measure with the reason, and the rules and the measures not changed in one comparison; no central x is needed.
 
+Author, 2026-12-01: E1 is shown as a limit case and no extra-cut case is named central before this sweep. The running cost is held at 20 basis points of fund assets through stage 1; 5 and 55 are a stage 2 family, changed on their own.
+
 ## Design
 One driver script, `results/screening/sweep.py`, that runs a grid and writes one JSON of per-point results and the per-path event records (so a new measure is computed offline without rerunning).
 - Stage 1 (first session): x in {1, 2, 5, 10}; n in {0 (plain 3 A), 1, 3}; extra-cut case E0 to E3; p = 0.75; both arms; `median_mid`; 200 paths, seed 20261118. That is 48 points a arm. Report replacement time T(0.5), T(0.9), T(1.0) for the six and for all nine, the fill period, the fund failure share, the political failure share, paused years, the L backstop draws.

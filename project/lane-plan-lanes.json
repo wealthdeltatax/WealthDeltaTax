@@ -42,22 +42,10 @@
     "E": ""
   },
   "agent1": {
-    "now": "sweep of 2026-12-01: 215c and 218r retired, 208c reviewed (one fix), 209c waits for you",
-    "next": "review 208c after its fix and merge, then 214c"
+    "now": "your three answers recorded; 219c written",
+    "next": "review 208c after its fix and merge, then 209c"
   },
   "todo": [
-    {
-      "id": "fund-choices",
-      "t": "Two fund choices: the extra-cut case and the running cost",
-      "tag": "now",
-      "when": "Before the screening sweep (217c)",
-      "why": "208c's early check shows a political failure in every path under E1 (all surplus cuts taxes). 218r gives running-cost evidence.",
-      "steps": [
-        "Say whether E1 stays the central case (guru: keep it as a shown boundary and name no central case until the sweep)",
-        "Say whether the running cost `o` includes investment managers, and its central value (note's guess: 20 basis points of fund assets, all costs; range 5 to 55)"
-      ],
-      "qs": []
-    },
     {
       "id": "skills",
       "t": "Re-upload the five role skills to your claude.ai account",
