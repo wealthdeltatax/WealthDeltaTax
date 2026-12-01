@@ -1,6 +1,6 @@
 # 218: What the fund costs to run: evidence for the operating-cost setting
 
-- **Status:** ready
+- **Status:** done; retired 2026-12-01 (guru review: criteria met; GOV.A gap closed by the guru, comparator figures mostly unchecked)
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 1

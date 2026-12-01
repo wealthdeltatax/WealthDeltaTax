@@ -1,8 +1,9 @@
 # 209: Retired-tax switch: taxes that follow household wealth (per tax)
 
-- **Status:** underway; specification ruled 2026-11-30; Agent 4; no branch pushed as of the evening of 2026-11-30; 207c is merged, so rebase on current main
+- **Status:** author; built and checked on `brief/209-retired-tax-switch` (1016aef), not merged; three questions for the author; merges after 208c
 - **Agent:** 4
 - **Needs:** none
+- **Asks:** accept 209c's edits outside its approved files (guru: yes, they are the wiring); accept that other taxes' retirement years move under the old trigger (guru: yes); merge on the fast suite and run the slow convergence tests on Actions afterwards (guru: yes)
 - **Length:** 1
 - **Author/date:** K. Ogata with the guru, 2026-11-30
 - **Depends on:** 206r (per-tax link to wealth), 175r (history)
@@ -14,6 +15,8 @@ A per-tax switch: each retired tax stays at a fixed share of GDP (default) or fo
 ## Design
 Section 8: `b_k(t) = b_k(0) (GDP_t / GDP_0) (w_t / w_0)^eta_k`, `w` = household wealth over GDP on the same path; `eta_k = 0` is the default. Wealth-linked group (grid `eta` in 0, 0.5, 1): capital gains tax, inheritance tax, stamp duties, income tax, NI. Fixed GDP share only: corporation tax, business rates, council tax, VAT. M1e follows `b_k(t)`; the base year uses the M1e level (not the 174r level; 174r and 206r bands are changes).
 - Realism check (section 10), report only: share of paths whose six-together or income-tax year-to-year movement leaves 0.3 to 0.4 points of GDP typical, and whose trough-to-peak exceeds about 2.7 points for the six.
+
+**Guru, 2026-12-01 (keep this paragraph and this header when rebasing).** Rebase after 208c merges: seven files conflict today (register files, `core/revenue.py`, tripwire pins, fixture, count pins). The replacement rule holds b_k(t) at a fixed share of GDP, so after the rebase `eta` together with `repl` must raise an error with a stated message (one test); feeding the wealth-following b_k(t) to the rule is a later brief.
 
 ## Touches
 `model/model_v3/core/revenue.py` (M1e base only, switch hook), `data/input-register/inputs.md` with the register row checklist (five `eta` rows, one per wealth-linked tax, 0 / 0.5 / 1; the four others have no row), `tests/model/model_v3/` (tests, conftest and `test_groups.py` if a function moves layers), `results/retired-tax-switch/` (report).

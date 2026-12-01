@@ -1,6 +1,6 @@
 # Status board
 
-Maintained by the guru. Last updated 2026-11-30 evening (207c and 212c retired; 208c waits for the author). Plan view: `project/lane-plan.html`.
+Maintained by the guru. Last updated 2026-12-01 (215c and 218r retired; 208c needs one fix; 209c waits for the author). Plan view: `project/lane-plan.html`.
 
 ## Where the project is
 The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range model: government revenue, taxpayer burden and non-payer savings, reported as ranges across labelled scenario axes, never a central forecast. The v3 build is merged (scaffold, pack, schedule and kernel, base, revenue, burden, support, sweeps, output layer, runner groups). The **household arm** (Scenario B: income, saving and class-return account; 14 payer lines; pension inside the assessed base, never sold in life; pension-secured lien; per-path market returns) is built and merged through 137c; the legacy 3.5% arm is a comparator only. The diagnosis (136c) found the household arm is not low for a reason of its own: the M2 gap is the legacy arm's volatility plus one denominator defect, and the P6 gap is the fund's return. Remaining before the first official run: 135c (per-path loose ends), 138c (M2 on total wealth, fund return as a safe or market axis), 139c (register rows: lien rate 2% real central, pension basis multiplier, housing gain, fund return), then 057c `--final`. OF1 and CK1 stay pending until the feasibility diagnostic (140c) and your ruling (089c). Scenario switches queued: top-tail stock and saving gradient (147c), pension withdrawal, heir floor and per-path GDP (148c); evidence for the last (146r) is in progress. Brief files are named `NNNx-slug.md`; the letter is the skill to open (g guru, w writing, c code, r research, s website/site/web).
@@ -9,13 +9,13 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 <!-- agents:start -->
 | Agent | Now | Next |
 |---|---|---|
-| Agent 1 (guru prime) | second sweep of 2026-11-30: 212c and 207c retired, red check on main fixed, OpenAI notes filed | your reserve answers, then the 208c amendment text and the fund wiring brief |
+| Agent 1 (guru prime) | sweep of 2026-12-01: 215c and 218r retired, 208c reviewed (one fix), 209c waits for you | review 208c after its fix and merge, then 214c |
 | Agent 2 | 208c (Planned-cut replacement rule, extra cuts a…) |  |
 | Agent 3 | 216c (Wire the waterfall fund and the replacemen…) |  |
 | Agent 4 | 209c (Retired-tax switch) | 214c |
-| Agent 5 | 215c (Output ids that exist only with a switch o…) |  |
+| Agent 5 | free |  |
 | Agent 6 | 217c (Screening sweep of the new fund and replac…) |  |
-| OpenAI agent (notes only) | 218r (What the fund costs to run) |  |
+| OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
 Six agents only. Agents change skill with the brief. Next housekeeping (author, 2026-11-24): the reorganisation, seven briefs (009c, 044c, 160c to 164c), 009c starts now (057c is paused), the 044c inventory after 009c. **Budget rule:** `model/model_v3/runner/arm.py` is at 329 of 330 lines, so new scenario-switch code goes in the new `model/model_v3/runner/switches.py` (budget 200); briefs 135c, 138c, 139c, 147c and 148c say so.
@@ -23,6 +23,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 **Findings under review (2026-11-23):** 057c: one household evaluation 4.9 s at 20 paths, a full run hours to days (ruled: O1e at `median_mid` only; parallel evaluation is 150c). 140c: no schedule feasible under the household arm, even on a constant path; the cause is the six-phase death timing (M1a lumpy every fifth year), to be tested in 149c before you rule on the feasibility rule.
 
 ## Recently done
+- 2026-12-01 (morning): 215c retired (output ids OP8 to OP13, empty with the switches off) and 218r retired (running-cost evidence; the value is the author's). 208c reviewed on its branch: E3 to be fixed before merge; under E1 every path has a political failure (legacy arm, exploratory). 209c is built and waits for three answers.
 - 2026-12-01: 213c reviewed and retired (waterfall fund, off by default; early check reproduced; register 313 rows; not wired to a run). 208c released on the legacy arm with one change to the hook (it must receive the targets); household arm waits for 214c.
 - 2026-11-30 (evening): the author's discussion with the second guru recorded and the specification revised (L backstops S; fund failure and political failure kept apart; planned cut drawn from L; L sized by what it protects; fill period before the first cut; pause on L). 208c rewritten (its cash-bound code is withdrawn); new briefs 213c (waterfall, events), 214c (household refunds), 215c (switch-conditional output ids), 216c (runner wiring), 217c (screening sweep), 218r (operating-cost evidence). Not run: nothing; docs only.
 - 2026-11-30: 207c retired (capped fund with excess release behind `design=`, off by default; register 309 rows; no run uses it yet). 212c retired: full run 46291247976 reproduces the baseline byte for byte; `results/final-run/README.md` names the current record. 208c is built on its branch and not merged. New OpenAI notes record reserve statements that conflict with the specification (asked of the author).

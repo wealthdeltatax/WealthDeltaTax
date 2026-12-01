@@ -1,6 +1,6 @@
 # 215: Output ids that exist only with a switch on (manifest and validator)
 
-- **Status:** review; Agent 5, branch `brief/215-switch-conditional-ids`, merged
+- **Status:** done; retired 2026-12-01 (guru review: criteria met)
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 1
