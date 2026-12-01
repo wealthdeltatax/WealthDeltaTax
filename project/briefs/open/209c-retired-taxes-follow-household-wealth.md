@@ -47,29 +47,28 @@ None beyond the wealth series per arm (above). The `eta` grid is a judgement ran
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** register rows I-D15a to I-D15e, switch `arm['retired_tax_wealth']`, tests, report and realism check; rebased on `03b2917`; checks rerun.
-- **Next:** the author answers the three asks below; then merge (the guru).
-- **Decisions:** `w_t` = start-of-year wealth over the previous year's GDP, year 1 over base-year GDP; both arms expose it. Income tax and NI rows exist and raise until 208c.
-- **Gotchas:** retirement is cumulative, so other taxes' retirement years move. A lever entry needs `build_gbr.py`'s layout and both tripwire hashes.
-- **Resume:** `python -m pytest -q tests/model/model_v3/test_retired_tax_switch.py`; `python -I results/retired-tax-switch/realism.py`
-- **Not run:** the 8 `converge or split` model_v3 tests (not finished in over 1 h, earlier base); `test_real_repository_is_closed_today` (killed at 300 s, earlier base).
-- **State:** NEEDS THE AUTHOR; branch `brief/209-retired-tax-switch`
+- **Done:** rebased on `3ab46bf`; `retired_tax_wealth` with `repl` raises, one test; realism rerun unchanged.
+- **Next:** final checks, pull request, CI, merge, convergence run on Actions.
+- **Decisions:** the refusal sits in `revenue()`, the one place both settings meet. `w_t` = start-of-year wealth over the previous year's GDP.
+- **Gotchas:** the finish steps say six new register rows; they are five (I-D15a to I-D15e) and one lever entry.
+- **Resume:** step 3 of the finish steps.
+- **Not run:** see the change report.
+- **State:** finishing; branch `brief/209-retired-tax-switch`
 <!-- progress:end -->
 
 ### Change report
-- Task: 209c, retired-tax switch per tax. **NEEDS THE AUTHOR; not merged.**
-- Files changed: `core/revenue.py` (`follow`, `retire` on (T, P) receipts); `runner/flow_switches.py` (`tax_eta`, `stated`), `runner.py`, `out_sweeps.py` (pass `b(t)`); `levers.json` (`wealth_eta`); register: `inputs.md`, `inputs.json`, `inputs-display.yml`, `judgement-decisions.md`, fixture, count pins; tripwire pins; `tests/model/model_v3/test_retired_tax_switch.py`; `results/retired-tax-switch/`; friction log, brief suggestions, this brief.
+- Task: 209c, retired-tax switch per tax. Merge by pull request (finish steps of 2026-12-01).
+- Files changed: `core/revenue.py` (`follow`, `retire` on (T, P) receipts, the `repl` refusal); `runner/flow_switches.py`, `runner.py`, `out_sweeps.py` (pass `b(t)`); `levers.json` (`wealth_eta`); register: `inputs.md`, `inputs.json`, `inputs-display.yml`, `judgement-decisions.md`, fixture, count pins; tripwire pins; `tests/model/model_v3/test_retired_tax_switch.py`; `results/retired-tax-switch/`; friction log, brief suggestions, this brief.
 - What is different now: capital gains tax, inheritance tax and stamp duties receipts can follow household wealth (eta 0, 0.5, 1), on both arms. Off by default.
-- New or changed interfaces: `arm['retired_tax_wealth'] = {tax: 'low'|'central'|'high'}`; `revenue(..., eta=None, fl=None)`; revenue output key `rec`.
+- New or changed interfaces: `arm['retired_tax_wealth'] = {tax: 'low'|'central'|'high'}`; `revenue(..., eta=None, fl=None)`; revenue output key `rec`. `eta` with `repl` raises.
+- Accepted by the author (2026-12-01): the edits outside Touches; the moved retirement years of other taxes (0 to 14.4% of path-schedules with capital gains tax alone, 3.7 to 26.5% with all three); the convergence tests run on Actions after the merge.
+- New rule: `retired_tax_wealth` (any tax, any point) with `repl` raises `ValueError`. Income tax and NI cannot be retired without `repl` and the two cannot be combined, so both stay unusable.
 - Acceptance criteria:
-  - Switch off byte-identical: **met except recorded hashes.** `quick`, `rough`, `smoke` household `outputs.json` against `03b2917` differ only in `inputs_sha256` and `levers_sha256`; bench result digests identical. Legacy `smoke` writes nothing on either tree ("no feasible schedule point").
-  - On, M1e changes only for the taxes set, a test per eta value and group: **partly met.** `b(t)` changes only for those taxes and tests cover the values and groups, but retirement is cumulative, so M1e of others moves through its retirement year: 0 to 14.4% of path-schedules (capital gains tax alone), 3.7 to 26.5% (all three).
-  - Realism report, register checklist, time: **met** (report; `quick` 749 s to 756 s; the Actions `quick` budget was not measured).
-  - Early check (eta 1, six within 2.7 points, median path): **passes**, largest 1.43 (legacy).
-- Deviations from the brief: edits outside Touches (`runner.py`, `flow_switches.py`, `out_sweeps.py`, `levers.json`, register checklist files, tripwire baseline including `levers_sha256`, brief suggestions); the register is `model-specs/inputs.md`, not `data/input-register/inputs.md`; income tax and NI are not retired by the model yet.
-- Risks / follow-ups: the fund never sees `b(t)`. If 208c's hook takes retired receipts as targets, `follow` has to move above the fund (it needs only walk wealth and GDP). Realism: income tax at eta 1 on return paths ranges 7.2 to 10.5 points (median, 100 years) against the six's 2.7 used as a yardstick. One grid walk fails I1 with the switch off (brief suggestions).
-- Instruction friction: two entries in `project/agents/friction-log.md`.
-- Verification: model_v3 `-m "not converge and not split"` 560 passed; data 118; cards 8; project 40; gate 16 (1 deselected); tripwire PASS; `check_agent_docs` and lane plan check clean; early check and realism rerun on `03b2917` (same `realism.csv`); retirement-year shares rerun on `d461bbb`. Not run: see the progress block.
+  - Switch off byte-identical: met except the recorded `inputs_sha256` and `levers_sha256` (five register rows, one lever entry).
+  - On, M1e changes only for the taxes set: `b(t)` changes only for those; other taxes' retirement years move (accepted above).
+  - Realism report, register checklist, time: met. Realism rerun on `3ab46bf` gives the same `realism.csv`; time rows are from old bases. The Actions `quick` budget was not measured.
+  - Early check (eta 1, six within 2.7 points, median path): passes, largest 1.43 (legacy).
+- Risks / follow-ups: the fund never sees `b(t)`; feeding it to the replacement rule is a later brief. Realism: income tax at eta 1 on return paths ranges 7.2 to 10.5 points (median, 100 years) against the six's 2.7 used as a yardstick. One grid walk fails I1 with the switch off (brief suggestions).
+- Instruction friction: three entries in `project/agents/friction-log.md`.
+- Verification: in the final section below.
 - Overview sections likely needing an update: the model switches (retired taxes).
-- Commit / branch: head of `brief/209-retired-tax-switch`.
-- **Asks (author):** (1) accept the edits outside Touches; (2) accept that other taxes' retirement years move, or name another rule; (3) merge without the slow and `closed_today` tests, or say where to run them.

@@ -82,3 +82,8 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Instruction: "Checks to run: As 207c" (`tests/model/gate`).
 - Happened: `test_real_repository_is_closed_today` runs `check_gate.py --all`, which did not finish here (killed at 300 s; its timeout is 3600 s). The other 16 pass in 4 s. The `converge or split` model_v3 tests also run for more than an hour on 2 cores.
 - Cost: two terminated runs. Suggest: name the deselection, or where these run.
+
+### 2026-12-01 · 209c · code
+- Instruction: the finish steps of 209c, step 3.
+- Happened: they expect "six new register rows"; 209c adds five (I-D15a to I-D15e) and one lever entry.
+- Cost: none beyond a check of the counts. Suggest: none.
