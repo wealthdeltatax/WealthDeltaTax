@@ -7,6 +7,7 @@ import pytest
 from model_v3.runner import fund_switches as fs, out_revenue as orv, runner as R
 from test_runner import ctx, fake, lv, out, tier1  # noqa: F401  (the fixtures)
 
+P2 = ('income_tax', 'nics', 'vat')   # a test may name taxes (R11 covers the model's code)
 SPEC = dict(tau_0=0.04, tau_m=0.7, k_ln=1, ratio=0.5)
 G = np.random.default_rng(3).normal(0.02, 0.12, (100, 6))
 
@@ -20,19 +21,19 @@ def test_off_is_none_and_the_refusals(ctx):
     with pytest.raises(ValueError, match='fund mode'):
         fs.setting('hybrid')
     with pytest.raises(ValueError, match='needs the waterfall'):
-        fs.setting('capped', True)
+        fs.setting('capped', P2)
 
 
 def test_the_rows_are_read_at_central_and_at_a_named_point(ctx):
-    k = fs.kw(on(ctx, mode='waterfall', replacement=True, rows={'I-D8d': 'high', 'I-D8s': 3}))
+    k = fs.kw(on(ctx, mode='waterfall', replacement=P2, rows={'I-D8d': 'high', 'I-D8s': 3}))
     assert k['waterfall']['a'] == 'A3' and k['waterfall']['o'] == 20 and 'cap' not in k['waterfall'] and k['repl']['extra'] == 'E3'
-    assert k['repl']['m']['vat'] == 0.1 and k['repl']['x'] == 0.05 and set(k['repl']['bases']) == set(fs.PHASE2)
+    assert k['repl']['m']['vat'] == 0.1 and k['repl']['x'] == 0.05 and set(k['repl']['bases']) == set(P2)
     assert fs.kw(on(ctx, mode='waterfall'))['waterfall']['cap'] is True and set(fs.kw(on(ctx, mode='capped'))) == {'design'}
-    assert fs.switches(on(ctx, mode='waterfall', replacement=True)) == dict(waterfall=True, replacement=True, wealth_link=False)
+    assert fs.switches(on(ctx, mode='waterfall', replacement=P2)) == dict(waterfall=True, replacement=True, wealth_link=False)
 
 
 def test_the_switched_ids_come_out_and_the_samples_accept_them(ctx):
-    c = on(ctx, mode='waterfall', replacement=True)
+    c = on(ctx, mode='waterfall', replacement=P2)
     ev = R.evaluate(c, c.centre, SPEC, G, np.full(G.shape, c.gdp_g))
     assert {k for k in ev['revenue'] if k in ('P8', 'P9', 'P10', 'P11', 'P12', 'P13')} == {'P8', 'P9', 'P10', 'P11', 'P12', 'P13'}
     smp = R.samples({'s': ev}, c.ids, c.once)

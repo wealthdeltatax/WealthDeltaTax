@@ -10,17 +10,17 @@ when `rows` names it. The household run passes `led=None` to the waterfall (214c
 from model_v3.core import pack as pk
 
 MODES = ('off', 'capped', 'waterfall')
-PHASE2 = ('income_tax', 'nics', 'vat')                 # the phase-two taxes, whose base receipts come from the pack's receipts table (they are not retired taxes of the base)
 SWITCHES = ('waterfall', 'replacement', 'wealth_link')
 
 
-def setting(mode='off', replacement=False, rows=None):
-    """The `ctx.fund` value for a mode (None when everything is off); ValueError for a mode or a combination the rules do not allow."""
+def setting(mode='off', replacement=(), rows=None):
+    """The `ctx.fund` value for a mode (None when everything is off); ValueError for a mode or a combination the rules do not allow. `replacement` is the tuple of the phase-two taxes' receipts lines (named by the
+    caller: the lever file has no key for them, and a tax name is never written in model code, R11); empty means the rule is off."""
     if mode not in MODES:
         raise ValueError(f'fund mode must be one of {MODES}, not {mode!r}')
     if replacement and mode != 'waterfall':
         raise ValueError('the replacement rule needs the waterfall fund (--fund waterfall): it is that fund\'s step 7')
-    return None if mode == 'off' and not replacement else dict(mode=mode, replacement=bool(replacement), rows=dict(rows or {}))
+    return None if mode == 'off' and not replacement else dict(mode=mode, replacement=tuple(replacement), rows=dict(rows or {}))
 
 
 def val(ctx, i):
@@ -36,9 +36,9 @@ def design(ctx):
 
 def repl(ctx):
     """208c's settings from the rows: the phase-two taxes' council multiplier `m` (I-D8p) and their base receipts (percent of GDP, the pack's receipts table); `n` is the waterfall's."""
-    bases = {k: pk.lookup(ctx.pack, 'receipts', line=k)[0]['pct_gdp'] for k in PHASE2}
+    bases = {k: pk.lookup(ctx.pack, 'receipts', line=k)[0]['pct_gdp'] for k in ctx.fund['replacement']}
     return dict(x=val(ctx, 'I-D8o'), p=val(ctx, 'I-D8q'), theta=val(ctx, 'I-D8r'), extra=f'E{int(val(ctx, "I-D8s"))}', phase=('sequential', 'simultaneous')[int(val(ctx, 'I-D8t')) - 1],
-                m={k: val(ctx, 'I-D8p') for k in PHASE2}, bases=bases)
+                m={k: val(ctx, 'I-D8p') for k in ctx.fund['replacement']}, bases=bases)
 
 
 def kw(ctx):

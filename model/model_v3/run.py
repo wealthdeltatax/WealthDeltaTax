@@ -89,7 +89,7 @@ def setup(a):
     tier1 = next(o for o in man['outputs'] if o['id'] == 'OT1')['by']['input']
     once = [e['id'] for e in asm.entries(man).values() if e.get('once_not_per_schedule')]
     ctx = R.context(pk.load_pack(next(d for d in sorted(PACKS.iterdir()) if (d / 'manifest.json').is_file())), pk.load_register(INPUTS), lv, tier1, list(asm.entries(man)), once)
-    ctx = replace(ctx, fund=fs.setting(getattr(a, 'fund', 'off'), getattr(a, 'replacement', False)))   # 216c: off unless --fund or --replacement says otherwise
+    ctx = replace(ctx, fund=fs.setting(getattr(a, 'fund', 'off'), tuple(x for x in getattr(a, 'replacement', '').split(',') if x)))   # 216c: off unless --fund or --replacement says otherwise
     pts = [None] if a.arm == 'legacy' else (a.point or list(POINTS)[:npts])   # the range merge has its own test
     return types.SimpleNamespace(man=man, lv=lv, ctx=ctx, inp=json.loads(HH_INPUTS.read_text(encoding='utf-8')), pts=pts, n1=a.paths or n1, n2p=n2p, n2=n2 if a.o1e_draws is None else a.o1e_draws, tol=tol)
 
@@ -196,7 +196,7 @@ def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument('--size', choices=SIZES, default='final'); p.add_argument('--paths', type=int); p.add_argument('--o1e-draws', type=int); p.add_argument('--workers', type=int, default=1)
     p.add_argument('--point', action='append', choices=list(POINTS)); p.add_argument('--seed', type=int, default=SEED); p.add_argument('--out', required=True); p.add_argument('--final', action='store_true')
-    p.add_argument('--arm', choices=('household', 'legacy'), default='household'); p.add_argument('--parts'); p.add_argument('--fund', choices=fs.MODES, default='off'); p.add_argument('--replacement', action='store_true')
+    p.add_argument('--arm', choices=('household', 'legacy'), default='household'); p.add_argument('--parts'); p.add_argument('--fund', choices=fs.MODES, default='off'); p.add_argument('--replacement', default='', help='the replacement rule, on: the phase-two taxes\' receipts lines, comma separated (needs --fund waterfall)')
     p.add_argument('--unit'); p.add_argument('--plan-file'); p.add_argument('--merge', metavar='DIR'); p.add_argument('--batch', type=int, default=25); p.add_argument('--run-date')
     a = p.parse_args(argv); a.parts = ('level1,map' if a.size == 'rough' else ','.join(PARTS)) if a.parts is None else a.parts; ps = a.parts.split(',')
     if set(ps) - set(PARTS) or 'map' not in ps: p.error(f'--parts: a comma list from {",".join(PARTS)} that includes map (every part reads its schedules), found {a.parts!r}')
