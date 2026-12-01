@@ -615,3 +615,7 @@ W4 (116c) found the design note wrong on one point: the sale routes did not cap 
 - Retired on the diff, the report and CI, no rerun: the full run passed on b8b7565. It was pushed straight to `main`, not through a pull request; that run covered the merged code.
 - Early check (200 paths, legacy market paths, E1 limit case): at 20 basis points the median fill year stays at 6; at 55 it moves to 7 and paths with an unpaid refund go from 4 to 5. The stop rule was not triggered.
 - Notes: the byte-identity hashes at zero cost are stated in the report without a committed script. The household `safe` return may already be net of fees (possible double count, not settled). The report's line that 208c's check waits for 214c is out of date.
+
+## 2026-12-01: author: household headline varies market returns only, for now
+- The author agreed (14:41): `paths` on, GDP growth paths off. A GDP growth comparator may follow in a later brief.
+- 221c is ready for Agent 4. Part A (find the identity I1 fault; no model change) may start now; part B (change the default) waits for 216c and for the guru's reading of part A.

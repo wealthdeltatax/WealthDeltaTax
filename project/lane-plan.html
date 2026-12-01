@@ -263,12 +263,12 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "222c (Skip tests only for code that has already…)" },
     { id: "3", name: "Agent 3", note: "216c (Wire the waterfall fund and the replacemen…)" },
-    { id: "4", name: "Agent 4", note: "" },
+    { id: "4", name: "Agent 4", note: "221c (The household headline run carries market…)" },
     { id: "5", name: "Agent 5", note: "" },
     { id: "6", name: "Agent 6", note: "217c (Screening sweep of the new fund and replac…)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
-    { id: "E", name: "You · decisions", note: "decisions for 221c" },
-    { id: "G", name: "Held", note: "221c (The household headline run carries market…)" }
+    { id: "E", name: "You · decisions", note: "" },
+    { id: "G", name: "Held", note: "" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
@@ -276,7 +276,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var B = [
     { id: "216c", lane: "3", at: 0, len: 1, st: "ready", t: "Wire the waterfall fund and the replacement rule to the runner", needs: [], why: "No run reaches the new switches today.", files: "model/model_v3/out/writer.py (the OPTIONAL run keys, and mod…" },
     { id: "217c", lane: "6", at: 0, len: 2, st: "hold", t: "Screening sweep of the new fund and replacement rule", needs: [{ id: "216c" }], why: "Draw the boundary the author wants to see: for each yearly cut x, what replacement time and what failures result, with failing runs shown.", files: "results/screening/ (driver, JSON, report), results/speedup/l…" },
-    { id: "221c", lane: "G", at: 0, len: 2, st: "author", t: "The household headline run carries market risk", needs: [], why: "Author, 2026-12-01: the steady growth assumption is useful for modelling but not realistic, and S must be stress tested.", files: "To be fixed by the guru once the scope is answered (expected…" },
+    { id: "221c", lane: "4", at: 0, len: 2, st: "ready", t: "The household headline run carries market risk", needs: [], why: "Author, 2026-12-01: the steady growth assumption is useful for modelling but not realistic, and S must be stress tested.", files: "Part A: results/household-headline/, project/brief-suggestio…" },
     { id: "222c", lane: "2", at: 0, len: 1, st: "ready", t: "Skip tests only for code that has already passed", needs: [], why: "One full run for each version of the tested files, and never a green result for tested files that no full run has passed (the author's rule of one test pass, 2026-12-01).", files: ".github/workflows/model-checks.yml, project/tools/docs_only.…" }
   ];
   // plan:end
@@ -405,8 +405,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     // todo:start
     {"id": "skills", "t": "Re-upload the five role skills to your claude.ai account", "tag": "now", "when": "Before the next agent session that loads a role skill", "why": "The account copies of the role skills name guide paths that no longer exist (seen with `wdt-code` and `wdt-guru`). The repo copies are correct.", "steps": ["Upload the five `project/skills/*.skill` files to your claude.ai account, replacing the old copies"], "qs": []},
     {"id": "branches", "t": "Delete the old remote branches", "tag": "now", "when": "Housekeeping; the guru never deletes remote branches", "why": "Merged and abandoned `brief/*` branches clutter the repository. Only you delete remote branches.", "steps": ["`git fetch --prune origin`", "`git branch -r --merged origin/main` lists the merged ones", "Delete those on GitHub (Branches page) or `git push origin --delete <name>`; keep `inbox/openai` and any branch of a brief that is not yet merged"], "qs": []},
-    {"id": "tag", "t": "Tag the legacy models", "tag": "later", "when": "Any time", "why": "Mark the last commit with the legacy models before the clean-up as `legacy-models-2026-11`.", "steps": ["`git tag legacy-models-2026-11 <commit>` then `git push origin legacy-models-2026-11`"], "qs": []},
-    {"id": "221c", "t": "221c: The household headline run carries market…", "tag": "decision", "when": "Needed for 221c", "why": "Author, 2026-12-01: the steady growth assumption is useful for modelling but not realistic, and S must be stress tested.", "steps": [], "qs": ["should the household headline run add market returns only, or GDP growth paths too (guru: market returns only, GDP growth later as a labelled comparator)"], "bar": "221c"}
+    {"id": "tag", "t": "Tag the legacy models", "tag": "later", "when": "Any time", "why": "Mark the last commit with the legacy models before the clean-up as `legacy-models-2026-11`.", "steps": ["`git tag legacy-models-2026-11 <commit>` then `git push origin legacy-models-2026-11`"], "qs": []}
   // todo:end
   ];
   var TODO_BY_ID = {}, TODO_BY_BAR = {};

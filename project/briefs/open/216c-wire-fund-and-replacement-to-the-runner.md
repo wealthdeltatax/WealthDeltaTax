@@ -16,7 +16,7 @@ Wiring only: no rule, no new row. Rows off by default; a run with every switch o
 
 From the 215c review (guru, 2026-12-01): `switches` joins `OPTIONAL` in `out/writer.py` (`writer.run_block` refuses unknown run keys), after which V8 may require it. "Validates under `--final`" means no V7 error: a rough run is refused as final for its size. OP10 `unpaid`, OP11 `shortfall` and OP13 `draw` are one number a path: the sum over the years of the yearly amount as a percent of that year's GDP (as P3). For a share line, report what the sibling share outputs put in `lo` and `hi`, and say which in the report. The 209c wealth switch and the replacement rule must not run together unless the rule reads the same b_k(t) (see 209c).
 
-Author, 2026-12-01, later than the ruling above: the household headline carries market risk. 221c changes that default and waits for its scope; this brief changes no default.
+Author, 2026-12-01, later than the ruling above: the household headline carries market risk. 221c changes that default (market returns only, after this brief); this brief changes no default.
 
 Author, 2026-12-01: pass the running cost of 219c (register central, 20 basis points of fund assets). Any run with E1 is labelled a limit case, not a central one.
 
