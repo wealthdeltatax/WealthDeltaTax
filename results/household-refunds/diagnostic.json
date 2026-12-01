@@ -1,0 +1,442 @@
+{
+ "paths": 200,
+ "seed": 20261118,
+ "schedule": {
+  "k_ln": 1.0,
+  "tau_0": 0.04,
+  "tau_m": 0.9,
+  "ratio": 0.5
+ },
+ "results": {
+  "median_mid": {
+   "run default (fixed class gains)": {
+    "tax_bn": 823278.7941989042,
+    "refund_bn": 0.0,
+    "refund_cells": 0,
+    "cells": 20000,
+    "paths_with_a_refund": 0,
+    "refund_share_of_gross_tax_pct": 0.0,
+    "tax_min": 28.57220822536931,
+    "refund_max": 0.0,
+    "gap_net_bn": 0.0,
+    "gap_tax_bn": 0.0,
+    "gap_refund_bn": 0.0,
+    "negative_death_flows": {
+     "death_tax": 0,
+     "heir": 0,
+     "death_B": 0,
+     "death_D": 0
+    },
+    "a3_reserve": "refused: A3 needs a refund series with refunds in it (the household arm books them inside the tax line: A = 0 would release the whole fund)",
+    "waterfall_with_ledger": "refused: household arm: refunds are booked inside the tax line, so the waterfall has no gross refunds to pay; it waits for 214c"
+   },
+   "fund_return market": {
+    "tax_bn": 823278.7941989042,
+    "refund_bn": 0.0,
+    "refund_cells": 0,
+    "cells": 20000,
+    "paths_with_a_refund": 0,
+    "refund_share_of_gross_tax_pct": 0.0,
+    "tax_min": 28.57220822536931,
+    "refund_max": 0.0,
+    "gap_net_bn": 0.0,
+    "gap_tax_bn": 0.0,
+    "gap_refund_bn": 0.0,
+    "negative_death_flows": {
+     "death_tax": 0,
+     "heir": 0,
+     "death_B": 0,
+     "death_D": 0
+    },
+    "a3_reserve": "refused: A3 needs a refund series with refunds in it (the household arm books them inside the tax line: A = 0 would release the whole fund)",
+    "waterfall_with_ledger": "refused: household arm: refunds are booked inside the tax line, so the waterfall has no gross refunds to pay; it waits for 214c"
+   },
+   "gdp_paths indep": {
+    "tax_bn": 823278.7941989042,
+    "refund_bn": 0.0,
+    "refund_cells": 0,
+    "cells": 20000,
+    "paths_with_a_refund": 0,
+    "refund_share_of_gross_tax_pct": 0.0,
+    "tax_min": 28.57220822536931,
+    "refund_max": 0.0,
+    "gap_net_bn": 0.0,
+    "gap_tax_bn": 0.0,
+    "gap_refund_bn": 0.0,
+    "negative_death_flows": {
+     "death_tax": 0,
+     "heir": 0,
+     "death_B": 0,
+     "death_D": 0
+    },
+    "a3_reserve": "refused: A3 needs a refund series with refunds in it (the household arm books them inside the tax line: A = 0 would release the whole fund)",
+    "waterfall_with_ledger": "refused: household arm: refunds are booked inside the tax line, so the waterfall has no gross refunds to pay; it waits for 214c"
+   },
+   "paths (market-return risk)": {
+    "tax_bn": 1740032.1596812387,
+    "refund_bn": -615940.036839607,
+    "refund_cells": 7067,
+    "cells": 20000,
+    "paths_with_a_refund": 200,
+    "refund_share_of_gross_tax_pct": 35.39819844205884,
+    "tax_min": 0.0,
+    "refund_max": 0.0,
+    "gap_net_bn": 5.684341886080802e-14,
+    "gap_tax_bn": 0.0,
+    "gap_refund_bn": 0.0,
+    "negative_death_flows": {
+     "death_tax": 0,
+     "heir": 0,
+     "death_B": 0,
+     "death_D": 0
+    },
+    "a3_reserve": "accepted",
+    "waterfall_with_ledger": "refused: household arm: refunds are booked inside the tax line, so the waterfall has no gross refunds to pay; it waits for 214c"
+   }
+  },
+  "max_mid": {
+   "run default (fixed class gains)": {
+    "tax_bn": 2710761.531157326,
+    "refund_bn": 0.0,
+    "refund_cells": 0,
+    "cells": 20000,
+    "paths_with_a_refund": 0,
+    "refund_share_of_gross_tax_pct": 0.0,
+    "tax_min": 43.76852731377156,
+    "refund_max": 0.0,
+    "gap_net_bn": 0.0,
+    "gap_tax_bn": 0.0,
+    "gap_refund_bn": 0.0,
+    "negative_death_flows": {
+     "death_tax": 0,
+     "heir": 0,
+     "death_B": 0,
+     "death_D": 0
+    },
+    "a3_reserve": "refused: A3 needs a refund series with refunds in it (the household arm books them inside the tax line: A = 0 would release the whole fund)",
+    "waterfall_with_ledger": "refused: household arm: refunds are booked inside the tax line, so the waterfall has no gross refunds to pay; it waits for 214c"
+   },
+   "fund_return market": {
+    "tax_bn": 2710761.531157326,
+    "refund_bn": 0.0,
+    "refund_cells": 0,
+    "cells": 20000,
+    "paths_with_a_refund": 0,
+    "refund_share_of_gross_tax_pct": 0.0,
+    "tax_min": 43.76852731377156,
+    "refund_max": 0.0,
+    "gap_net_bn": 0.0,
+    "gap_tax_bn": 0.0,
+    "gap_refund_bn": 0.0,
+    "negative_death_flows": {
+     "death_tax": 0,
+     "heir": 0,
+     "death_B": 0,
+     "death_D": 0
+    },
+    "a3_reserve": "refused: A3 needs a refund series with refunds in it (the household arm books them inside the tax line: A = 0 would release the whole fund)",
+    "waterfall_with_ledger": "refused: household arm: refunds are booked inside the tax line, so the waterfall has no gross refunds to pay; it waits for 214c"
+   },
+   "gdp_paths indep": {
+    "tax_bn": 2710761.531157326,
+    "refund_bn": 0.0,
+    "refund_cells": 0,
+    "cells": 20000,
+    "paths_with_a_refund": 0,
+    "refund_share_of_gross_tax_pct": 0.0,
+    "tax_min": 43.76852731377156,
+    "refund_max": 0.0,
+    "gap_net_bn": 0.0,
+    "gap_tax_bn": 0.0,
+    "gap_refund_bn": 0.0,
+    "negative_death_flows": {
+     "death_tax": 0,
+     "heir": 0,
+     "death_B": 0,
+     "death_D": 0
+    },
+    "a3_reserve": "refused: A3 needs a refund series with refunds in it (the household arm books them inside the tax line: A = 0 would release the whole fund)",
+    "waterfall_with_ledger": "refused: household arm: refunds are booked inside the tax line, so the waterfall has no gross refunds to pay; it waits for 214c"
+   },
+   "paths (market-return risk)": {
+    "tax_bn": 5267107.085367834,
+    "refund_bn": -1771797.550550365,
+    "refund_cells": 6719,
+    "cells": 20000,
+    "paths_with_a_refund": 200,
+    "refund_share_of_gross_tax_pct": 33.63891262952421,
+    "tax_min": 0.0,
+    "refund_max": 0.0,
+    "gap_net_bn": 2.2737367544323206e-13,
+    "gap_tax_bn": 0.0,
+    "gap_refund_bn": 0.0,
+    "negative_death_flows": {
+     "death_tax": 0,
+     "heir": 0,
+     "death_B": 0,
+     "death_D": 0
+    },
+    "a3_reserve": "accepted",
+    "waterfall_with_ledger": "refused: household arm: refunds are booked inside the tax line, so the waterfall has no gross refunds to pay; it waits for 214c"
+   }
+  },
+  "median_low": {
+   "run default (fixed class gains)": {
+    "tax_bn": 305334.7589241172,
+    "refund_bn": 0.0,
+    "refund_cells": 0,
+    "cells": 20000,
+    "paths_with_a_refund": 0,
+    "refund_share_of_gross_tax_pct": 0.0,
+    "tax_min": 12.177501051067319,
+    "refund_max": 0.0,
+    "gap_net_bn": 0.0,
+    "gap_tax_bn": 0.0,
+    "gap_refund_bn": 0.0,
+    "negative_death_flows": {
+     "death_tax": 0,
+     "heir": 0,
+     "death_B": 0,
+     "death_D": 0
+    },
+    "a3_reserve": "refused: A3 needs a refund series with refunds in it (the household arm books them inside the tax line: A = 0 would release the whole fund)",
+    "waterfall_with_ledger": "refused: household arm: refunds are booked inside the tax line, so the waterfall has no gross refunds to pay; it waits for 214c"
+   },
+   "fund_return market": {
+    "tax_bn": 305334.7589241172,
+    "refund_bn": 0.0,
+    "refund_cells": 0,
+    "cells": 20000,
+    "paths_with_a_refund": 0,
+    "refund_share_of_gross_tax_pct": 0.0,
+    "tax_min": 12.177501051067319,
+    "refund_max": 0.0,
+    "gap_net_bn": 0.0,
+    "gap_tax_bn": 0.0,
+    "gap_refund_bn": 0.0,
+    "negative_death_flows": {
+     "death_tax": 0,
+     "heir": 0,
+     "death_B": 0,
+     "death_D": 0
+    },
+    "a3_reserve": "refused: A3 needs a refund series with refunds in it (the household arm books them inside the tax line: A = 0 would release the whole fund)",
+    "waterfall_with_ledger": "refused: household arm: refunds are booked inside the tax line, so the waterfall has no gross refunds to pay; it waits for 214c"
+   },
+   "gdp_paths indep": {
+    "tax_bn": 305334.7589241172,
+    "refund_bn": 0.0,
+    "refund_cells": 0,
+    "cells": 20000,
+    "paths_with_a_refund": 0,
+    "refund_share_of_gross_tax_pct": 0.0,
+    "tax_min": 12.177501051067319,
+    "refund_max": 0.0,
+    "gap_net_bn": 0.0,
+    "gap_tax_bn": 0.0,
+    "gap_refund_bn": 0.0,
+    "negative_death_flows": {
+     "death_tax": 0,
+     "heir": 0,
+     "death_B": 0,
+     "death_D": 0
+    },
+    "a3_reserve": "refused: A3 needs a refund series with refunds in it (the household arm books them inside the tax line: A = 0 would release the whole fund)",
+    "waterfall_with_ledger": "refused: household arm: refunds are booked inside the tax line, so the waterfall has no gross refunds to pay; it waits for 214c"
+   },
+   "paths (market-return risk)": {
+    "tax_bn": 589219.7897897484,
+    "refund_bn": -218271.52625238517,
+    "refund_cells": 7220,
+    "cells": 20000,
+    "paths_with_a_refund": 200,
+    "refund_share_of_gross_tax_pct": 37.04416077577284,
+    "tax_min": 0.0,
+    "refund_max": 0.0,
+    "gap_net_bn": 5.684341886080802e-14,
+    "gap_tax_bn": 0.0,
+    "gap_refund_bn": 0.0,
+    "negative_death_flows": {
+     "death_tax": 0,
+     "heir": 0,
+     "death_B": 0,
+     "death_D": 0
+    },
+    "a3_reserve": "accepted",
+    "waterfall_with_ledger": "refused: household arm: refunds are booked inside the tax line, so the waterfall has no gross refunds to pay; it waits for 214c"
+   }
+  },
+  "min_mid": {
+   "run default (fixed class gains)": {
+    "tax_bn": 525876.863671419,
+    "refund_bn": 0.0,
+    "refund_cells": 0,
+    "cells": 20000,
+    "paths_with_a_refund": 0,
+    "refund_share_of_gross_tax_pct": 0.0,
+    "tax_min": 19.684877556475293,
+    "refund_max": 0.0,
+    "gap_net_bn": 0.0,
+    "gap_tax_bn": 0.0,
+    "gap_refund_bn": 0.0,
+    "negative_death_flows": {
+     "death_tax": 0,
+     "heir": 0,
+     "death_B": 0,
+     "death_D": 0
+    },
+    "a3_reserve": "refused: A3 needs a refund series with refunds in it (the household arm books them inside the tax line: A = 0 would release the whole fund)",
+    "waterfall_with_ledger": "refused: household arm: refunds are booked inside the tax line, so the waterfall has no gross refunds to pay; it waits for 214c"
+   },
+   "fund_return market": {
+    "tax_bn": 525876.863671419,
+    "refund_bn": 0.0,
+    "refund_cells": 0,
+    "cells": 20000,
+    "paths_with_a_refund": 0,
+    "refund_share_of_gross_tax_pct": 0.0,
+    "tax_min": 19.684877556475293,
+    "refund_max": 0.0,
+    "gap_net_bn": 0.0,
+    "gap_tax_bn": 0.0,
+    "gap_refund_bn": 0.0,
+    "negative_death_flows": {
+     "death_tax": 0,
+     "heir": 0,
+     "death_B": 0,
+     "death_D": 0
+    },
+    "a3_reserve": "refused: A3 needs a refund series with refunds in it (the household arm books them inside the tax line: A = 0 would release the whole fund)",
+    "waterfall_with_ledger": "refused: household arm: refunds are booked inside the tax line, so the waterfall has no gross refunds to pay; it waits for 214c"
+   },
+   "gdp_paths indep": {
+    "tax_bn": 525876.863671419,
+    "refund_bn": 0.0,
+    "refund_cells": 0,
+    "cells": 20000,
+    "paths_with_a_refund": 0,
+    "refund_share_of_gross_tax_pct": 0.0,
+    "tax_min": 19.684877556475293,
+    "refund_max": 0.0,
+    "gap_net_bn": 0.0,
+    "gap_tax_bn": 0.0,
+    "gap_refund_bn": 0.0,
+    "negative_death_flows": {
+     "death_tax": 0,
+     "heir": 0,
+     "death_B": 0,
+     "death_D": 0
+    },
+    "a3_reserve": "refused: A3 needs a refund series with refunds in it (the household arm books them inside the tax line: A = 0 would release the whole fund)",
+    "waterfall_with_ledger": "refused: household arm: refunds are booked inside the tax line, so the waterfall has no gross refunds to pay; it waits for 214c"
+   },
+   "paths (market-return risk)": {
+    "tax_bn": 1042132.7184482412,
+    "refund_bn": -388933.006471768,
+    "refund_cells": 7452,
+    "cells": 20000,
+    "paths_with_a_refund": 200,
+    "refund_share_of_gross_tax_pct": 37.320870901251226,
+    "tax_min": 0.0,
+    "refund_max": 0.0,
+    "gap_net_bn": 1.1368683772161603e-13,
+    "gap_tax_bn": 0.0,
+    "gap_refund_bn": 0.0,
+    "negative_death_flows": {
+     "death_tax": 0,
+     "heir": 0,
+     "death_B": 0,
+     "death_D": 2
+    },
+    "a3_reserve": "accepted",
+    "waterfall_with_ledger": "refused: household arm: refunds are booked inside the tax line, so the waterfall has no gross refunds to pay; it waits for 214c"
+   }
+  },
+  "median_high": {
+   "run default (fixed class gains)": {
+    "tax_bn": 4185272.5637861453,
+    "refund_bn": 0.0,
+    "refund_cells": 0,
+    "cells": 20000,
+    "paths_with_a_refund": 0,
+    "refund_share_of_gross_tax_pct": 0.0,
+    "tax_min": 49.213546723798295,
+    "refund_max": 0.0,
+    "gap_net_bn": 0.0,
+    "gap_tax_bn": 0.0,
+    "gap_refund_bn": 0.0,
+    "negative_death_flows": {
+     "death_tax": 0,
+     "heir": 0,
+     "death_B": 0,
+     "death_D": 0
+    },
+    "a3_reserve": "refused: A3 needs a refund series with refunds in it (the household arm books them inside the tax line: A = 0 would release the whole fund)",
+    "waterfall_with_ledger": "refused: household arm: refunds are booked inside the tax line, so the waterfall has no gross refunds to pay; it waits for 214c"
+   },
+   "fund_return market": {
+    "tax_bn": 4185272.5637861453,
+    "refund_bn": 0.0,
+    "refund_cells": 0,
+    "cells": 20000,
+    "paths_with_a_refund": 0,
+    "refund_share_of_gross_tax_pct": 0.0,
+    "tax_min": 49.213546723798295,
+    "refund_max": 0.0,
+    "gap_net_bn": 0.0,
+    "gap_tax_bn": 0.0,
+    "gap_refund_bn": 0.0,
+    "negative_death_flows": {
+     "death_tax": 0,
+     "heir": 0,
+     "death_B": 0,
+     "death_D": 0
+    },
+    "a3_reserve": "refused: A3 needs a refund series with refunds in it (the household arm books them inside the tax line: A = 0 would release the whole fund)",
+    "waterfall_with_ledger": "refused: household arm: refunds are booked inside the tax line, so the waterfall has no gross refunds to pay; it waits for 214c"
+   },
+   "gdp_paths indep": {
+    "tax_bn": 4185272.5637861453,
+    "refund_bn": 0.0,
+    "refund_cells": 0,
+    "cells": 20000,
+    "paths_with_a_refund": 0,
+    "refund_share_of_gross_tax_pct": 0.0,
+    "tax_min": 49.213546723798295,
+    "refund_max": 0.0,
+    "gap_net_bn": 0.0,
+    "gap_tax_bn": 0.0,
+    "gap_refund_bn": 0.0,
+    "negative_death_flows": {
+     "death_tax": 0,
+     "heir": 0,
+     "death_B": 0,
+     "death_D": 0
+    },
+    "a3_reserve": "refused: A3 needs a refund series with refunds in it (the household arm books them inside the tax line: A = 0 would release the whole fund)",
+    "waterfall_with_ledger": "refused: household arm: refunds are booked inside the tax line, so the waterfall has no gross refunds to pay; it waits for 214c"
+   },
+   "paths (market-return risk)": {
+    "tax_bn": 4537864.750329801,
+    "refund_bn": -1146980.0046025172,
+    "refund_cells": 6172,
+    "cells": 20000,
+    "paths_with_a_refund": 200,
+    "refund_share_of_gross_tax_pct": 25.275764433463063,
+    "tax_min": 0.0,
+    "refund_max": 0.0,
+    "gap_net_bn": 5.684341886080802e-14,
+    "gap_tax_bn": 0.0,
+    "gap_refund_bn": 0.0,
+    "negative_death_flows": {
+     "death_tax": 0,
+     "heir": 0,
+     "death_B": 0,
+     "death_D": 0
+    },
+    "a3_reserve": "accepted",
+    "waterfall_with_ledger": "refused: household arm: refunds are booked inside the tax line, so the waterfall has no gross refunds to pay; it waits for 214c"
+   }
+  }
+ }
+}

@@ -180,3 +180,10 @@ Entry format, newest at the bottom:
 - Suggested lane: g
 - Status: open
 
+
+### The waterfall cannot run on the household arm, and three messages blame the wrong thing
+- Found by: code / 214c, 2026-12-01
+- Where: `model/model_v3/core/waterfall.py` (the `led is not None` refusal), `model/model_v3/core/fund_design.py` (the A3 and `s_b` messages), brief 216c Touches
+- Problem: the waterfall refuses every household run because of the public ledger; all three messages say refunds are booked inside the tax line, which they are not (`results/household-refunds/report.md`). Under fixed class gains the arm has no refunds at all.
+- Suggested lane: c
+- Status: open

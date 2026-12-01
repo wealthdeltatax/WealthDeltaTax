@@ -35,11 +35,11 @@ Whether the arm has refunds at all (the diagnostic decides).
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** branch from main e8f7f3f8
-- **Next:** diagnostic in `results/household-refunds/`, report
-- **Decisions:** none
-- **Gotchas:** none yet
-- **Resume:** branch `brief/214-household-refunds`; `export NPY_DISABLE_CPU_FEATURES=X86_V4`
-- **Not run:** everything
-- **State:** underway
+- **Done:** diagnostic, report, one test; no model code changed
+- **Next:** author and guru rule on the household ledger and setting (report section 4); then merge by pull request
+- **Decisions:** nothing to split: `run['refund']` already holds the negative part on this arm
+- **Gotchas:** refunds exist only with `paths` on; the waterfall refuses the arm for its ledger
+- **Resume:** branch `brief/214-household-refunds`; `export NPY_DISABLE_CPU_FEATURES=X86_V4`; `python -I results/household-refunds/diagnostic.py 200` (2 min)
+- **Not run:** see the change report
+- **State:** NEEDS THE AUTHOR
 <!-- progress:end -->
