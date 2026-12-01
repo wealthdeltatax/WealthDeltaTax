@@ -36,8 +36,8 @@ Source, tests and tools under `model/`, `project/tools/` and `tests/`, and git f
   | When | What runs | Time |
   |---|---|---|
   | While working | the tests of the files you changed, plus any quick check the brief names | aim for 1 to 2 min |
-  | A wider check | the model suite without the slow tests (`-m "not slow"` once 220c has marked them; until then name the files) | about 3 min |
-  | Before merge, once | the checks the brief names, on the final commit. When 220c has merged: the standard checks on GitHub, not locally | CI about 11 to 12 min |
+  | A wider check | the model suite without the slow tests (`-m "not slow"`) | about 3 min |
+  | Before merge, once | the standard checks on GitHub, from a pull request on the final commit (create it with `gh api .../pulls`, not `gh pr create`), not locally | CI about 11 to 12 min |
   | Only when the author asks | convergence, smoke, accept, final-size and split runs | hours |
 
   `test_converge.py`, `test_heads_only.py` and the smoke test run full evaluations (minutes each) and belong to the last row. For a change that touches no file the numpy path imports, run the named subset and say so in the report. Do not rerun a pass because the rebase brought in only documents (`AGENTS.md` Tests rule 1).

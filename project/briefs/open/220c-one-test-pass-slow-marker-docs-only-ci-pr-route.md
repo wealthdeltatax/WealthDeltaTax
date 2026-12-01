@@ -40,11 +40,21 @@ None. If the 13 are not the slow ones (the measured top tests differ), report th
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** slow marker (13 tests, `pytest_configure`), `project/tools/docs_only.py` with its test, change-detection step and conditional steps in the fast job.
-- **Next:** the two throwaway PRs (base = this branch), the full-command run, the docs edits, the report.
-- **Decisions:** the throwaway PRs use this branch as their base so that the workflow under test is the one that runs.
-- **Gotchas:** `test_legacy_digest.py` and `test_of1.py` had no `import pytest`; the import is the only non-decorator line added.
+- **Done:** slow marker (13 tests), `docs_only.py` with its test, fast-job change detection, both throwaway PRs (closed unmerged), AGENTS.md rule 5 and agent-code.md edits, report `results/ci-test-levels/report.md`.
+- **Next:** merge per the auto-merge rule, watch the Action, revert on failure.
+- **Decisions:** throwaway PRs based on this branch so the workflow under test is the one that runs.
+- **Gotchas:** `gh pr create` fails (403); use the REST pulls call. Remote throwaway branches cannot be deleted from the session.
 - **Resume:** `git fetch`; `git checkout fix/220-ci-test-levels`; `export NPY_DISABLE_CPU_FEATURES=X86_V4`.
-- **Not run:** PR route, docs edits (pending).
-- **State:** in progress
+- **Not run:** none.
+- **State:** done, merging
+
+Change report
+- Task: brief 220c, one test pass per brief
+- Files changed: conftest.py (slow marker); 13 model tests (decorators); project/tools/docs_only.py and its test; model-checks.yml (change detection, conditional steps); architecture.md (two budget rows); AGENTS.md rule 5; agent-code.md; results/ci-test-levels/report.md; this brief.
+- What is different now: `-m "not slow"` runs the model suite in about 3 min; a documents-only PR runs only `tests/project` (37 s); any other PR runs everything (about 16 min).
+- New or changed interfaces: marker `slow`; `python -I project/tools/docs_only.py BASE`.
+- Acceptance criteria: all met; documents-only PR 37 s with heavy steps skipped; model-test PR ran everything and passed; deploy.yml unchanged.
+- Deviations from the brief: architecture.md edited (budget rows 150 to 154 and 150 to 151, total 5,303); not in Touches. Two remote throwaway branches remain (proxy refuses deletion).
+- Risks / follow-ups: CI fast job itself is not faster (slow tests still run there); the author may delete the two remote throwaway branches.
+- Instruction friction: the wdt-code skill's stale path was already logged.
 <!-- progress:end -->
