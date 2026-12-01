@@ -630,3 +630,6 @@ W4 (116c) found the design note wrong on one point: the sale routes did not cap 
 
 ## 2026-12-01: 222c retired
 - Review 1 fixes read on the diff and runs, no rerun: a moved file lists both paths (test added); a pull-request run checks out its head commit, so an unchanged pull request into `main` is not tested twice (PR #11 run 46655679569 full, then `main` run 46658627303 skipped and named it). Heavy steps are skipped only after a proven full pass. Not exercised: a fork pull request, a manual dispatch.
+
+## 2026-12-01: 217c waits for 223c, not for 221c
+- The household arm of the sweep needs the 223c fixes; the legacy arm needs only 216c. 221c part B (headline default) does not gate the sweep.

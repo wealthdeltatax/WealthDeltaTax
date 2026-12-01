@@ -1,8 +1,8 @@
 # 217: Screening sweep of the new fund and replacement rule
 
-- **Status:** hold; waits for 216c
+- **Status:** hold; waits for 216c and 223c (the legacy arm may start once 216c is merged; the household arm waits for 223c)
 - **Agent:** 6
-- **Needs:** 216c
+- **Needs:** 216c, 223c
 - **Length:** 2
 - **Author/date:** K. Ogata with the guru, 2026-11-30
 - **Depends on:** 216c
@@ -22,6 +22,8 @@ One driver script, `results/screening/sweep.py`, that runs a grid and writes one
 - Stage 2 (second session): fill around the stage 1 boundary: every whole x in 1 to 10, p in {0.5, 0.75, 0.9, 1.0}, n in {0, 1, 2, 3, 5}, as the run time allows (the ceiling is 640 points a arm; say which were run and why). Change one family of settings at a time.
 - Tables: replacement time by x and case; both failure shares by x (with the 75% line); the effect of n and p; the fill period; the schedules in which the fund stops being able to pay refunds, if any. State plainly where the old rule's boundary moves.
 - Label the whole as exploratory. Do not recommend a central x; say where each reading breaks.
+
+Guru, 2026-12-01: the household arm runs with market paths, and 221c part A found two faults there (an I1 stop at 200 paths and a refund that can charge the family); 223c fixes them. Household points before 223c would carry both. 221c part B (the headline default) is not needed. The schedule under the waterfall is named with `--grid-point` (216c); the sweep chooses the points.
 
 ## Touches
 `results/screening/` (driver, JSON, report), `results/speedup/ledger.md`, `project/agents/friction-log.md` (append only), `project/lane-plan.html` and the agent table in `project/STATUS.md` (generated; only if this header changes). No model code.
