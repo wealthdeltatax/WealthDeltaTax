@@ -45,21 +45,11 @@ Also: your branch is behind `main` (222c landed); merge `main` in before the pul
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** all four blocks: wiring, OP8 to OP13, switch-off byte comparison (rough and quick identical), report `results/wiring/report.md`.
-- **Next:** the author rules on the closure rule for the waterfall; then merge.
-- **Decisions:** `run.py` edited with the author's approval (this session); phase-two taxes named by `--replacement`; a fund switch sets `paths: true` on the household arm.
-- **Gotchas:** with the waterfall on, `plan_unit` finds no feasible schedule (closure at most 25 percent against 75); `results/wiring/drive.py` relaxes it for demonstrations only.
-- **Resume:** `git fetch`; `git checkout brief/216-wire-runner`; `export NPY_DISABLE_CPU_FEATURES=X86_V4`.
-- **Not run:** a legacy capped-fund CLI run (the legacy plan is infeasible at smoke size); final-size runs.
-- **State:** NEEDS THE AUTHOR
-
-Change report
-- Task: brief 216c, wire the fund and replacement switches into the runner and fill OP8 to OP13.
-- Files changed: runner/fund_switches.py (new); runner.py; run.py; out_revenue.py; core/revenue.py (led=None), waterfall.py and fund_design.py (messages); out/writer.py; tests (test_fund_switches.py, conftest LAYER); architecture.md budgets; results/wiring/ (report, drive.py); this brief.
-- What is different now: `--fund` and `--replacement` turn the switches on; `run.switches` and OP8 to OP13 appear only then; every switch off is byte-identical to main.
-- New or changed interfaces: `Ctx.fund`; `fund_switches.setting/kw/switches/label`; `run.py --fund --replacement`; optional run key `switches`.
-- Acceptance criteria: switch-off byte comparison met (rough and quick); suite met (571 passed); smoke run with each switch on validates only with the closure rule relaxed (drive.py): NOT MET as written.
-- Deviations from the brief: run.py (approved), architecture.md, conftest.py; names of phase-two taxes as an argument.
-- Risks / follow-ups: the closure rule for the waterfall (author); a `phase_two` lever key (guru brief); the capped fund on the household arm stays refused.
-- Instruction friction: none new.
+- **Done:** Review 1: `one_path_ok(a)` restored (the combination is at the call); `--fund waterfall` requires `--grid-point` and takes the schedule from it; drive.py removed; `main` merged; rough cmp identical; report updated.
+- **Next:** read the CI run on PR #12; merge if green.
+- **Decisions:** the flag is `--grid-point` because `--point` is the household scenario point.
+- **Gotchas:** OF1 is pending, so F1 is read from the feasibility map in the report, not from an output.
+- **Resume:** (branch `brief/216-wire-runner`)
+- **Not run:** quick-size cmp after the review fixes; final-size runs.
+- **State:** review
 <!-- progress:end -->

@@ -117,8 +117,20 @@ def parse_unit(t):
     if k == 'o1e' and len(r) == 3 and r[1].isdigit() and r[2].isdigit(): return sp.unit(k, schedule=r[0], a=int(r[1]), b=int(r[2]))
     raise ValueError(f'--unit: plan, point:P, o1e-point or o1e:SCHEDULE:A:B, found {t!r}')
 
+def waterfall_named(g, a):
+    """216c review: with the waterfall the 75 percent closure test is no gate (specification section 11), so the schedule is the named grid point and nothing is chosen by a feasibility test."""
+    gp = getattr(a, 'grid_point', None)
+    if not gp: sys.exit('--fund waterfall needs --grid-point TAU_0,TAU_M,K_LN,RATIO: the feasibility rule does not choose the schedule under the waterfall (specification section 11); the sweep (217c) chooses the points')
+    want = tuple(float(x) for x in gp.split(','))
+    spec = next((s for s in S.grid(g.lv) if tuple(float(s[k]) for k in ('tau_0', 'tau_m', 'k_ln', 'ratio')) == want), None)
+    if spec is None: sys.exit(f'--grid-point {gp} is not a point of the lever grid')
+    return {s: dict(spec) for s in ('S_low', 'S_central', 'S_high')}
+
 def plan_unit(g, a):
     """The feasibility map and the named schedules, once: every other unit reads `named` from this partial."""
+    if g.ctx.fund and g.ctx.fund['mode'] == 'waterfall':
+        named = waterfall_named(g, a)
+        return sp.dumps(dict(header=sp.header('plan', sp.unit('plan'), common(g, a, named), a.workers), body=dict(named=sp.enc([[s, list(spec.items())] for s, spec in named.items()]))))
     c0, st = arm_ctx(g, g.pts[0]), rt.streams(a.seed)
     eps = st['tornado_crn'].standard_normal((R.T, g.n2p))
     fmap, _ = S.feasibility(S.map_ev(R.make_ev(c0, eps[:, :2], only=('sweeps',)), R.make_ev(c0, eps, only=('sweeps',)), g.n2p), S.grid(g.lv), workers=a.workers)   # 197c: 2 paths, repeated
@@ -183,7 +195,7 @@ def merge(files, g, a):
     outs.update({oid: {'summary': asm.entries(g.man)[oid]['summary'], 'cells': [], 'pending': lab} for oid, lab in PENDING.items()})
     label = dict(arm='legacy', legacy_consumption=g.ctx.centre['I-D14c'], central=False, note='legacy result, not a calibrated forecast') if a.arm == 'legacy' else \
         dict(arm='household', central=False, points=[x for x in pts if not any(f.startswith(f'{x}:') for f in failed)], failed=failed, targets=tg, met=f"{sum(t['status'] == 'met' for t in tg)} of {len(tg)} points met their target", note='range across all labelled scenario-grid points; no central value',
-             level1_paths=dict(support=g.n1, others=1 if R.one_path_ok(arm_ctx(g, pts[0]).arm, g.ctx.fund) else g.n1), o1e=dict(point=pts[0], fund_return='market', draws=n2, ends_0_15=ends, note='O1e at the first point only, fund_return=market (the safe fund ignores the generator mean)'), size=a.size)   # `workers` is no longer written: it is not a result (183c)
+             level1_paths=dict(support=g.n1, others=1 if (R.one_path_ok(arm_ctx(g, pts[0]).arm) and not g.ctx.fund) else g.n1), o1e=dict(point=pts[0], fund_return='market', draws=n2, ends_0_15=ends, note='O1e at the first point only, fund_return=market (the safe fund ignores the generator mean)'), size=a.size)   # `workers` is no longer written: it is not a result (183c)
     label |= ({} if g.ctx.fund is None else dict(fund=fs.label(g.ctx, a.arm == 'household')))
     run = wr.run_block(g.man, MANIFEST, INPUTS, LEVERS, dict(status='provisional', run_date=a.run_date or datetime.date.today().isoformat(), model_version='model_v3', paths=g.n1, base_year=int(str(g.ctx.pack.base_year)[:4]),
                        pack_country=g.ctx.pack.country, pack_sha256=g.ctx.pack.sha256, seed=a.seed, level2_draws=n2, level2_paths=g.n2p, unfilled_paths=info['unfilled_paths']['S_central'], arm=label))
@@ -196,7 +208,7 @@ def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument('--size', choices=SIZES, default='final'); p.add_argument('--paths', type=int); p.add_argument('--o1e-draws', type=int); p.add_argument('--workers', type=int, default=1)
     p.add_argument('--point', action='append', choices=list(POINTS)); p.add_argument('--seed', type=int, default=SEED); p.add_argument('--out', required=True); p.add_argument('--final', action='store_true')
-    p.add_argument('--arm', choices=('household', 'legacy'), default='household'); p.add_argument('--parts'); p.add_argument('--fund', choices=fs.MODES, default='off'); p.add_argument('--replacement', default='', help='the replacement rule, on: the phase-two taxes\' receipts lines, comma separated (needs --fund waterfall)')
+    p.add_argument('--arm', choices=('household', 'legacy'), default='household'); p.add_argument('--parts'); p.add_argument('--fund', choices=fs.MODES, default='off'); p.add_argument('--grid-point', help='the schedule under --fund waterfall: TAU_0,TAU_M,K_LN,RATIO, a point of the lever grid (--point already names the household scenario point)'); p.add_argument('--replacement', default='', help='the replacement rule, on: the phase-two taxes\' receipts lines, comma separated (needs --fund waterfall)')
     p.add_argument('--unit'); p.add_argument('--plan-file'); p.add_argument('--merge', metavar='DIR'); p.add_argument('--batch', type=int, default=25); p.add_argument('--run-date')
     a = p.parse_args(argv); a.parts = ('level1,map' if a.size == 'rough' else ','.join(PARTS)) if a.parts is None else a.parts; ps = a.parts.split(',')
     if set(ps) - set(PARTS) or 'map' not in ps: p.error(f'--parts: a comma list from {",".join(PARTS)} that includes map (every part reads its schedules), found {a.parts!r}')

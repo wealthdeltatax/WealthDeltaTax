@@ -51,3 +51,12 @@ def test_waterfall_alone_has_no_replacement_ids_and_off_has_none(ctx):
 def test_the_capped_fund_runs_on_the_legacy_arm_and_differs_from_off(ctx):
     a, b = (R.evaluate(c, c.centre, SPEC, G, np.full(G.shape, c.gdp_g)) for c in (ctx, on(ctx, mode='capped', rows={'I-D8f': 'high', 'I-D8h': 'high'})))
     assert not np.array_equal(a['fill'], b['fill'])
+
+
+def test_the_waterfall_takes_its_schedule_from_a_named_grid_point_and_refuses_without_one(ctx, lv):
+    import types
+    from model_v3 import run
+    g = types.SimpleNamespace(ctx=on(ctx, mode='waterfall'), lv=lv)
+    with pytest.raises(SystemExit, match='needs --grid-point'):
+        run.waterfall_named(g, types.SimpleNamespace(grid_point=None))
+    assert run.waterfall_named(g, types.SimpleNamespace(grid_point='0.04,0.7,1,0.5'))['S_low'] == dict(tau_0=0.04, tau_m=0.7, k_ln=1, ratio=0.5)

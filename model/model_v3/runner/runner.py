@@ -335,9 +335,9 @@ def samples(by_schedule, ids, once=frozenset(), static=None):
     return out
 
 
-def one_path_ok(a, fund=None):
+def one_path_ok(a):
     """193c: true when no group but `support` reads the return paths: the household arm with market paths, fund_return market and gdp_paths all off (192c). Level 1 then runs the other groups on one path."""
-    return isinstance(a, dict) and a['arm'] == 'household' and not a.get('paths') and sw.fund_return(a) == 'safe' and fsw.gdp_paths(a) == 'off' and not fund    # a fund switch reads the market paths (216c)
+    return isinstance(a, dict) and a['arm'] == 'household' and not a.get('paths') and sw.fund_return(a) == 'safe' and fsw.gdp_paths(a) == 'off'
 
 
 def tile(x, P):
@@ -357,7 +357,7 @@ def level1(ctx, specs, rng, n=N1, chunk=CHUNK, theta=None, workers=1, cap=None):
         rec = {} if cap is not None else None
         with U.capping(rec):
             g, sp, key = gs[j[0]], specs[j[1]], (j[0],); gd = np.full(g.shape, ctx.gdp_g)
-            if not one_path_ok(getattr(ctx, 'arm', None), getattr(ctx, 'fund', None)): return evaluate(ctx, th, sp, g, gd, seq=seq, key=key), rec
+            if not (one_path_ok(getattr(ctx, 'arm', None)) and not getattr(ctx, 'fund', None)): return evaluate(ctx, th, sp, g, gd, seq=seq, key=key), rec    # a fund switch reads the market paths (216c)ec
             rest = evaluate(ctx, th, sp, g[:, :1], gd[:, :1], seq=seq, key=key, only=tuple(m.NAME for m in GROUPS if m.NAME != 'support'))   # 193c: a scenario constant on every path, so one path
             return {**tile(rest, g.shape[1]), 'support': evaluate(ctx, th, sp, g, gd, seq=seq, key=key, only=('support',))['support']}, rec   # the return-path outputs (O7, OD1, OW2) keep the n paths
     outs = pmap(unit, jobs, workers)
