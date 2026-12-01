@@ -96,3 +96,8 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Instruction: "Run the register checklist" (219c, Inputs).
 - Happened: for a unit-and-value change to an existing row the checklist is not written down in one place; I found the steps from earlier entries (inputs.md, judgement-decisions.md, inputs-display.yml, build_inputs, page_cards, make_fixture, then the `inputs.json` hash in the tripwire baseline). The tripwire fails with DIFFERS inputs until the hash is re-pinned by hand.
 - Cost: one failed tripwire run. Suggest: list these steps in `agent-code.md` under Generated files.
+
+### 2026-12-01 · 221c · code
+- Instruction: 221c part A ends "set Status to `review` and stop"; `AGENTS.md` Auto-merge speaks only of a finished brief.
+- Happened: not clear whether part A's report should reach `main` before the guru reads it; left on the branch.
+- Cost: none yet; the guru reads the branch. Suggest: a brief with parts says whether each part merges.

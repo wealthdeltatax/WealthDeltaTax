@@ -1,0 +1,43 @@
+output,cell,field,as_is,held
+O1,by={} horizon=long line=M1 schedule=S_high,p10,-4.97703499438,-4.98092027042
+O1,by={} horizon=long line=M1a schedule=S_high,p10,0.346582827273,0.342691268325
+O1,by={} horizon=long line=M1c schedule=S_high,p90,-0.0336178216508,-0.0336115387467
+O1a,by={} horizon=long schedule=S_high,p10,0.346582827273,0.342691268325
+O1c,by={} horizon=long schedule=S_high,p90,-0.0336178216508,-0.0336115387467
+O2,by={'wealth_band': 'overall'} horizon=long schedule=S_high,p10,0.318294306489,0.31830929766
+O2,by={'wealth_band': 'D4_5'} horizon=long schedule=S_high,p10,0.150596429829,0.150687590291
+O2b,"by={'cutoff_pct_of_income': '5', 'wealth_band': 'overall'} horizon=long schedule=S_high",p10,4.36986197159,4.27173916633
+O2b,"by={'cutoff_pct_of_income': '5', 'wealth_band': 'D4_5'} horizon=long schedule=S_high",p10,2.13903743316,2.16216216216
+O2b,"by={'cutoff_pct_of_income': '5', 'wealth_band': 'D6_7'} horizon=long schedule=S_high",p10,3.1746031746,2.95454545455
+O2b,"by={'cutoff_pct_of_income': '10', 'wealth_band': 'overall'} horizon=long schedule=S_high",p10,2.47960232329,2.48800275061
+O2b,"by={'cutoff_pct_of_income': '10', 'wealth_band': 'D6_7'} horizon=long schedule=S_high",p10,2.26757369615,2.27272727273
+O2b,"by={'cutoff_pct_of_income': '20', 'wealth_band': 'overall'} horizon=long schedule=S_high",p10,1.80296645149,1.80907456346
+O2b,"by={'cutoff_pct_of_income': '20', 'wealth_band': 'D6_7'} horizon=long schedule=S_high",p10,0.907029478458,0.909090909091
+O2c,"by={'cutoff_pct_of_liquid_assets': '25', 'wealth_band': 'overall'} horizon=long schedule=S_high",p10,2.70127296307,2.71042436891
+O2c,"by={'cutoff_pct_of_liquid_assets': '25', 'wealth_band': 'D4_5'} horizon=long schedule=S_high",p10,1.60427807487,1.62162162162
+O2c,"by={'cutoff_pct_of_liquid_assets': '25', 'wealth_band': 'D6_7'} horizon=long schedule=S_high",p10,2.04081632653,2.04545454545
+O2c,"by={'cutoff_pct_of_liquid_assets': '50', 'wealth_band': 'overall'} horizon=long schedule=S_high",p10,1.17062975518,1.1745956291
+O2c,"by={'cutoff_pct_of_liquid_assets': '50', 'wealth_band': 'D6_7'} horizon=long schedule=S_high",p10,0.907029478458,0.909090909091
+O2c,"by={'cutoff_pct_of_liquid_assets': '100', 'wealth_band': 'overall'} horizon=long schedule=S_high",p10,0.0451718204589,0.045324854109
+O2d,by={'wealth_band': 'overall'} horizon=long schedule=S_high,p90,19.0410037861,19.0936613653
+O2d,by={'wealth_band': 'D4_5'} horizon=long schedule=S_high,p10,0.565416923361,0.565691231002
+O2d,by={'wealth_band': 'D6_7'} horizon=long schedule=S_high,p10,1.63412913516,1.64131253898
+O5,by={'comparator': 'zucman'} horizon=long line=diff schedule=S_high,p90,1.48170569351,1.48169070234
+O5,by={'comparator': 'uk_minimum'} horizon=long line=diff schedule=S_high,p90,1.48170569351,1.48169070234
+O5,by={'comparator': 'union'} horizon=long line=diff schedule=S_high,p90,1.67158778775,1.67157279658
+O5,by={'comparator': 'green'} horizon=long line=diff schedule=S_high,p90,1.2655178583,1.26550286713
+O5,by={'comparator': 'once'} horizon=long line=diff schedule=S_high,p90,0.681705693511,0.68169070234
+OB1,by={'w_min': 'r025'} horizon=long line=B1a schedule=S_low,p10,71.06,72.0
+OB1,by={'w_min': 'r025'} horizon=long line=B1b schedule=S_low,p90,0.282087447109,0.278551532033
+OB1,by={'w_min': 'r025'} horizon=long line=B1c schedule=S_low,p90,0.0564174894217,0.0
+OB1,by={'w_min': 'r025'} horizon=long line=B1a schedule=S_central,p10,70.74,72.0
+OB1,by={'w_min': 'r025'} horizon=long line=B1b schedule=S_central,p90,0.283366392746,0.278551532033
+OB1,by={'w_min': 'r025'} horizon=long line=B1c schedule=S_central,p90,0.0566732785492,0.0
+OM1,by={} horizon=long line=M1 schedule=S_high,p10,-4.97703499438,-4.98092027042
+OM1,by={} horizon=long line=M9 schedule=S_high,p10,-9.03335909064,-9.03724436669
+OP3,by={} horizon=single schedule=S_high,p90,296.985306215,297.142261038
+OP4,by={} horizon=single schedule=S_high,p10,-2.39047844683,-2.39234455157
+OP6,by={'year': '50'} horizon=single schedule=S_high,p10,64.958635447,64.9586317381
+OP6,by={'year': '100'} horizon=single schedule=S_high,p10,53.1724375212,53.164375513
+OW3,"by={'entry_year': 'value_per_cohort', 'wealth_band': 'overall'} horizon=long line=M15a schedule=S_high",p90,83.3333333333,66.6666666667
+OW3,"by={'entry_year': 'value_per_cohort', 'wealth_band': 'D6_7'} horizon=long line=M15a schedule=S_high",p90,100.0,50.0

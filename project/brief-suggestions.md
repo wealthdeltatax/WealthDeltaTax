@@ -187,3 +187,24 @@ Entry format, newest at the bottom:
 - Problem: the waterfall refuses every household run because of the public ledger; all three messages say refunds are booked inside the tax line, which they are not (`results/household-refunds/report.md`). Under fixed class gains the arm has no refunds at all.
 - Suggested lane: c
 - Status: briefed 216
+
+### The refund step can charge the family
+- Found by: code / 221c part A, 2026-12-01
+- Where: `model/model_v3/core/kernel.py` `_refund_cash` (the `stake` term under the public ledger)
+- Problem: `min(rest, E_cash, stake)` has no floor at 0, so a negative stake moves value from the family to the state, booked as tax; every identity passes. Fixed gains (today's run): 9 of 135 walks at 20 paths, total tax up to 13.1% higher than with the refund held at 0; 42 of 1,431 cells of a two-point rough run differ. `paths` on: all 135 walks, largest charge £79.4m per adult. `results/household-headline/part-a.md` section 5
+- Suggested lane: c
+- Status: open
+
+### Account residual omits the written-off lien
+- Found by: code / 221c part A, 2026-12-01
+- Where: `model/model_v3/runner/arm.py` `account()`
+- Problem: the residual has no `wo` term, so a dead line that restarts shows residual = `wo` (3.5e-4 in the 148c run at `99170cf4`; up to 1.5e-9 in today's grid at 200 paths). This is the account half of the 148c entry "Account residual and I1 under `gdp_paths`". `results/household-headline/part-a.md` section 6
+- Suggested lane: c
+- Status: open
+
+### `pre` applies a year's flow as a ratio of two rounding remainders
+- Found by: code / 221c part A, 2026-12-01
+- Where: `model/model_v3/runner/arm.py` `pre` (dead-line floor), `reconcile` (threshold)
+- Problem: a line with opening total -2.02e-12 and family value -1.95e-12 is treated as alive, and its family value ends 6.2e-5 from the class total (I1, tolerance 1e-7). Reproduced at `99170cf4` with AVX-512 on (the I1 half of the 148c entry); that command no longer stops today, but the code is unchanged. Same family as the 209c stop. `results/household-headline/part-a.md` section 6
+- Suggested lane: c
+- Status: open
