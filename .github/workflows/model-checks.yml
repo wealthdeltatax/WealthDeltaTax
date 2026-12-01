@@ -72,10 +72,13 @@ jobs:
       group: model-checks-fast-${{ github.ref }}
       cancel-in-progress: true
     steps:
-      - name: 'Checkout (full history, which the tripwire and the pack builder read)'
+      - name: 'Checkout (full history; a pull request checks out its head commit, 222c)'
+        # The tripwire and the pack builder read the history. A pull request tests its head commit, not a merge with the base, so a pass proves head_sha and the fast-forward onto main needs no second run.
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
 
       - name: Set up Python
         uses: actions/setup-python@v5

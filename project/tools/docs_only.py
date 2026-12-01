@@ -7,9 +7,10 @@ and passed) and differs from HEAD only in documents of the list below, or not at
 run was found, the run is manual, or anything failed (the API, a diff, a missing token). Always exits 0; the caller reads the first word.
 
 A run counts as a pass only if it concluded `success`, came from this repository (never a fork), and its `fast` job has the three heavy steps in
-`PASS_STEPS` all `success` (a skipped step is not one). A pull-request run counts only if the pull request's base commit is an ancestor of the commit it
-tested, so that the commit it tested equals its head. A cancelled, failed or skipping run never counts. The decision is data in, verdict out
-(`find_proof`); the API and git calls are passed in, so the tests give run histories as data.
+`PASS_STEPS` all `success` (a skipped step is not one). A pull-request run counts only if its job has the step `PR_HEAD_STEP`: since 222c a pull-request
+run checks out the pull request's head commit, so the commit it tested is its `head_sha` (an older pull-request run tested a merge commit and never counts).
+A cancelled, failed or skipping run never counts. The decision is data in, verdict out (`find_proof`); the API and git calls are passed in, so the tests
+give run histories as data.
 """
 import json
 import os
@@ -23,6 +24,7 @@ DOC_FILES = ('project/STATUS.md', 'project/decisions.md', 'project/lane-plan.htm
 WORKFLOW_FILE = 'model-checks.yml'
 JOB_NAME = 'fast (suites, checks, tripwire)'                                                 # the job and its heavy steps: a test checks them against the workflow
 PASS_STEPS = ('Suites, one pytest per suite', 'Model suite, without convergence and smoke', 'Tripwire')
+PR_HEAD_STEP = 'Checkout (full history; a pull request checks out its head commit, 222c)'     # the checkout step of a run that tested its head_sha
 PASS_EVENTS = ('push', 'pull_request', 'workflow_dispatch')
 JOB_QUERIES = 40                                                                             # at most this many runs have their jobs read; more means everything runs
 
@@ -42,12 +44,14 @@ def decide(paths):
     return 'docs', f'all {len(paths)} changed paths are documents'
 
 
-def full_pass(jobs):
-    """True if the `fast` job of this run succeeded and each heavy step ran and succeeded (jobs: the `jobs` list of the REST API)."""
+def full_pass(jobs, event='push'):
+    """True if the `fast` job of this run succeeded and each heavy step ran and succeeded (jobs: the `jobs` list of the REST API).
+    A pull-request run also needs the step that checks out its head commit."""
+    need = PASS_STEPS + ((PR_HEAD_STEP,) if event == 'pull_request' else ())
     for job in jobs or []:
         if job.get('name') == JOB_NAME and job.get('conclusion') == 'success':
             steps = {s.get('name'): s.get('conclusion') for s in job.get('steps') or []}
-            return all(steps.get(n) == 'success' for n in PASS_STEPS)
+            return all(steps.get(n) == 'success' for n in need)
     return False
 
 
@@ -58,18 +62,9 @@ def counts(run, repo):
             and bool(repo) and head_repo == repo and bool(run.get('head_sha')))
 
 
-def tested_is_head(run, is_ancestor):
-    """A pull-request run tested the merge of its head into the base. That equals the head only if the base is an ancestor of the head."""
-    if run.get('event') != 'pull_request':
-        return True
-    prs = run.get('pull_requests') or []
-    base = ((prs[0].get('base') or {}).get('sha')) if prs else None
-    return bool(base) and is_ancestor(base, run['head_sha'])
-
-
-def find_proof(runs, repo, diff, jobs, is_ancestor, limit=JOB_QUERIES):
+def find_proof(runs, repo, diff, jobs, limit=JOB_QUERIES):
     """The newest run (of `runs`, newest first) that proves its commit and differs from HEAD only in documents, as (run, paths); else None.
-    diff(sha) -> changed paths between sha and HEAD, or None if the diff fails; jobs(run_id) -> the job list of the run; is_ancestor(a, b) -> bool."""
+    diff(sha) -> changed paths between sha and HEAD, or None if the diff fails; jobs(run_id) -> the job list of the run."""
     asked = 0
     for run in runs:
         if not counts(run, repo):
@@ -77,22 +72,20 @@ def find_proof(runs, repo, diff, jobs, is_ancestor, limit=JOB_QUERIES):
         paths = diff(run['head_sha'])
         if paths is None or (paths and decide(paths)[0] != 'docs'):
             continue                                                                         # an empty difference stays: nothing changed since a pass
-        if not tested_is_head(run, is_ancestor):
-            continue
         asked += 1
         if asked > limit:
             return None
-        if full_pass(jobs(run['id'])):
+        if full_pass(jobs(run['id']), run['event']):
             return run, paths
     return None
 
 
-def verdict(event, runs, repo, diff, jobs, is_ancestor):
+def verdict(event, runs, repo, diff, jobs):
     """The one-line verdict. Any exception means everything runs."""
     if event == 'workflow_dispatch':
         return 'all manual run: everything runs'
     try:
-        found = find_proof(runs, repo, diff, jobs, is_ancestor)
+        found = find_proof(runs, repo, diff, jobs)
     except Exception as e:                                                                   # fail closed: an error never skips a test
         return f'all error while looking for a passing run ({type(e).__name__}): everything runs'
     if found is None:
@@ -106,12 +99,9 @@ def changed(base, repo='.'):
     """Changed paths between base and HEAD, or None when there is no usable base or the diff fails."""
     if not base or set(base) <= {'0'}:
         return None
-    r = subprocess.run(['git', '-C', repo, 'diff', '--name-only', base, 'HEAD'], capture_output=True, text=True)
+    # --no-renames: a moved file lists its old and its new path (a rename alone would show only the new one, and a code file moved into a document folder would look like a document)
+    r = subprocess.run(['git', '-C', repo, 'diff', '--name-only', '--no-renames', base, 'HEAD'], capture_output=True, text=True)
     return r.stdout.splitlines() if r.returncode == 0 else None
-
-
-def is_ancestor(a, b, repo='.'):
-    return subprocess.run(['git', '-C', repo, 'merge-base', '--is-ancestor', a, b], capture_output=True).returncode == 0
 
 
 def api(path, token, root):
@@ -125,7 +115,7 @@ def main(argv, env=None):
     repo, token, event = env.get('GITHUB_REPOSITORY', ''), env.get('GITHUB_TOKEN', ''), env.get('GITHUB_EVENT_NAME', '')
     root = env.get('GITHUB_API_URL', 'https://api.github.com')
     if event == 'workflow_dispatch':
-        print(verdict(event, [], repo, None, None, None))
+        print(verdict(event, [], repo, None, None))
         return 0
     if not (repo and token):
         print('all no repository or token: everything runs')
@@ -135,7 +125,7 @@ def main(argv, env=None):
     except Exception as e:
         print(f'all could not read the run history ({type(e).__name__}): everything runs')
         return 0
-    print(verdict(event, runs, repo, changed, lambda run_id: api(f'/repos/{repo}/actions/runs/{run_id}/jobs?per_page=100', token, root)['jobs'], is_ancestor))
+    print(verdict(event, runs, repo, changed, lambda run_id: api(f'/repos/{repo}/actions/runs/{run_id}/jobs?per_page=100', token, root)['jobs']))
     return 0
 
 

@@ -1,5 +1,5 @@
 """docs_only.py (briefs 220c, 222c): the list equals AGENTS.md Tests rule 1; documents-only, mixed, empty, no base and a bad base on a temp git repo;
-the proven-pass rule on run histories given as data; the workflow names the job and steps the tool reads."""
+a moved file; the proven-pass rule on run histories given as data; the workflow names the job and steps the tool reads."""
 import importlib.util
 import re
 import subprocess
@@ -79,18 +79,18 @@ REPO = 'o/r'
 DOC, CODE = 'project/briefs/open/x.md', 'model/model_v3/run.py'
 
 
-def passed_jobs(ran=do.PASS_STEPS):
-    return [{'name': do.JOB_NAME, 'conclusion': 'success', 'steps': [{'name': n, 'conclusion': 'success' if n in ran else 'skipped'} for n in do.PASS_STEPS]}]
+def passed_jobs(ran=do.PASS_STEPS, head_step=True):
+    names = do.PASS_STEPS + ((do.PR_HEAD_STEP,) if head_step else ())
+    return [{'name': do.JOB_NAME, 'conclusion': 'success', 'steps': [{'name': n, 'conclusion': 'success' if n in ran or n == do.PR_HEAD_STEP else 'skipped'} for n in names]}]
 
 
-def run(sha, i, event='push', conclusion='success', repo=REPO, prs=None, status='completed'):
-    return {'id': i, 'head_sha': sha, 'event': event, 'conclusion': conclusion, 'status': status, 'html_url': f'https://x/runs/{i}',
-            'head_repository': {'full_name': repo}, 'pull_requests': prs or []}
+def run(sha, i, event='push', conclusion='success', repo=REPO, status='completed'):
+    return {'id': i, 'head_sha': sha, 'event': event, 'conclusion': conclusion, 'status': status, 'html_url': f'https://x/runs/{i}', 'head_repository': {'full_name': repo}}
 
 
-def verdict(runs, world, jobs=None, event='push', ancestor=lambda a, b: True):
+def verdict(runs, world, jobs=None, event='push'):
     jobs = jobs or {}
-    return do.verdict(event, runs, REPO, lambda sha: world.get(sha), lambda i: jobs.get(i, passed_jobs()), ancestor)
+    return do.verdict(event, runs, REPO, lambda sha: world.get(sha), lambda i: jobs.get(i, passed_jobs()))
 
 
 def test_no_proven_pass_runs_everything():
@@ -146,16 +146,18 @@ def test_a_later_docs_push_after_a_passing_code_run_skips():
     assert v.startswith('docs ') and 'runs/9' in v
 
 
-def test_a_pull_request_run_counts_only_when_its_base_is_an_ancestor_of_its_head():
-    pr = [{'base': {'sha': 'b' * 40}}]
-    runs = [run('a' * 40, 7, event='pull_request', prs=pr)]
-    assert verdict(runs, {'a' * 40: []}, ancestor=lambda a, b: True).startswith('docs ')     # the fast-forward case: main equals the tested head
-    assert verdict(runs, {'a' * 40: []}, ancestor=lambda a, b: False).startswith('all ')     # the base moved: the merge commit it tested is not that head
-    assert verdict([run('a' * 40, 7, event='pull_request')], {'a' * 40: []}).startswith('all ')   # no pull request on the record (a fork run has none)
+def test_a_pull_request_run_counts_only_if_it_checked_out_its_head_commit():
+    runs = [run('a' * 40, 7, event='pull_request')]
+    assert verdict(runs, {'a' * 40: []}).startswith('docs ')                                 # the fast-forward case: main equals the tested head
+    old = {7: passed_jobs(head_step=False)}                                                  # an older run tested a merge commit: it proves nothing about its head
+    assert verdict(runs, {'a' * 40: []}, jobs=old).startswith('all ')
+    assert verdict([run('a' * 40, 7)], {'a' * 40: []}, jobs=old).startswith('docs ')         # a push run always tested its head_sha
+    failed = {7: passed_jobs()}; failed[7][0]['steps'][-1]['conclusion'] = 'failure'
+    assert verdict(runs, {'a' * 40: []}, jobs=failed).startswith('all ')
 
 
 def test_a_fork_pull_request_run_never_counts():
-    runs = [run('a' * 40, 7, event='pull_request', repo='fork/r', prs=[{'base': {'sha': 'b' * 40}}])]
+    runs = [run('a' * 40, 7, event='pull_request', repo='fork/r')]
     assert verdict(runs, {'a' * 40: []}).startswith('all ')
 
 
@@ -166,7 +168,7 @@ def test_a_manual_run_always_runs_everything():
 def test_an_error_while_reading_the_history_runs_everything():
     def bad_jobs(i):
         raise RuntimeError('api down')
-    assert do.verdict('push', [run('a' * 40, 7)], REPO, lambda s: [], bad_jobs, lambda a, b: True).startswith('all ')
+    assert do.verdict('push', [run('a' * 40, 7)], REPO, lambda s: [], bad_jobs).startswith('all ')
 
 
 def test_the_number_of_job_reads_is_capped():
@@ -176,14 +178,17 @@ def test_the_number_of_job_reads_is_capped():
     assert verdict(runs, world, jobs).startswith('all ')
 
 
-def test_is_ancestor_on_a_temp_repo(tmp_path):
-    git(tmp_path, 'init', '-q')
+def test_a_moved_file_is_not_documents_only(tmp_path):
     c = ['-c', 'user.name=t', '-c', 'user.email=t@t']
-    git(tmp_path, *c, 'commit', '-q', '--allow-empty', '-m', 'a')
-    a = git(tmp_path, 'rev-parse', 'HEAD')
-    git(tmp_path, *c, 'commit', '-q', '--allow-empty', '-m', 'b')
-    b = git(tmp_path, 'rev-parse', 'HEAD')
-    assert do.is_ancestor(a, b, str(tmp_path)) and not do.is_ancestor(b, a, str(tmp_path))
+    git(tmp_path, 'init', '-q')
+    (tmp_path / 'model').mkdir()
+    (tmp_path / 'model' / 'a.py').write_text('print(1)\n' * 20)
+    git(tmp_path, 'add', '-A'); git(tmp_path, *c, 'commit', '-q', '-m', 'a')
+    base = git(tmp_path, 'rev-parse', 'HEAD')
+    (tmp_path / 'project' / 'inbox').mkdir(parents=True)
+    git(tmp_path, 'mv', 'model/a.py', 'project/inbox/a.py'); git(tmp_path, *c, 'commit', '-q', '-m', 'move')
+    paths = do.changed(base, str(tmp_path))
+    assert set(paths) == {'model/a.py', 'project/inbox/a.py'} and do.decide(paths)[0] == 'all'
 
 
 def test_the_workflow_names_the_job_and_heavy_steps_the_tool_reads():
@@ -192,6 +197,7 @@ def test_the_workflow_names_the_job_and_heavy_steps_the_tool_reads():
     for step in do.PASS_STEPS:
         assert re.search(rf'^      - name: {re.escape(step)}$', text, re.M), step
     assert 'actions: read' in text
+    assert re.search(rf"^      - name: '{re.escape(do.PR_HEAD_STEP)}'$", text, re.M) and 'ref: ${{ github.event.pull_request.head.sha' in text
 
 
 def test_run_accept_is_off_by_default():
