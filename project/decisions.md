@@ -623,3 +623,7 @@ W4 (116c) found the design note wrong on one point: the sale routes did not cap 
 ## 2026-12-01: 222c reviewed and sent back
 - Not retired. A code file moved into a document folder reads as documents only (reproduced). The skip after a true fast-forward is not shown, and would likely not happen. Fixes in the brief, Review 1.
 - Until then: do not move code files into a document folder in a push without a full run by hand.
+
+## 2026-12-01: 221c part A accepted; 223c written; 216c sent back
+- 221c part A found two faults on the household arm: a settlement remainder treated as a value (I1 stop at 200 paths, 5 of 135 walks) and a refund step that can charge the family (also in today's fixed-gains run; 42 of 1,431 headline cells move). 223c fixes both (remainder as zero at the model's own 1e-12 floor; refund floored at zero); the headline changes, and the author is told when it lands.
+- 216c: CI red (a one-argument test stub); ruled that under `--fund waterfall` the schedule comes from a named `--point`, not the old feasibility rule (spec section 11: neither measure is a gate). Proposed; the author may change it.

@@ -42,8 +42,8 @@
     "E": ""
   },
   "agent1": {
-    "now": "222c reviewed, sent back",
-    "next": "review 216c, 221c part A and the 222c fixes"
+    "now": "221c part A accepted, 223c written, 216c sent back",
+    "next": "review 216c again, then 223c"
   },
   "todo": [
     {
