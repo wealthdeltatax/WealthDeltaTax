@@ -42,8 +42,8 @@
     "E": ""
   },
   "agent1": {
-    "now": "209c and 214c retired; 222c written",
-    "next": "review 219c, then release 216c"
+    "now": "219c retired; 216c released",
+    "next": "review 216c; 221c once the author sets its scope"
   },
   "todo": [
     {

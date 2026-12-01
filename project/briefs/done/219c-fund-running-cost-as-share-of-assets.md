@@ -1,6 +1,6 @@
 # 219: Fund running cost as a share of fund assets
 
-- **Status:** review; Agent 6 (2026-12-01), merged, for the guru's review
+- **Status:** done; retired 2026-12-01 (guru review: criteria met; CI result and diff read, no rerun)
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 1

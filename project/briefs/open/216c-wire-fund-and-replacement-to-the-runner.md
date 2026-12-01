@@ -1,8 +1,8 @@
 # 216: Wire the waterfall fund and the replacement rule to the runner
 
-- **Status:** hold; waits for 219c (208c, 213c, 214c and 215c retired)
+- **Status:** ready (208c, 213c, 214c, 215c and 219c retired)
 - **Agent:** 3
-- **Needs:** 219c
+- **Needs:** none
 - **Length:** 1
 - **Author/date:** K. Ogata with the guru, 2026-11-30
 - **Depends on:** 213c, 208c, 214c, 215c, 219c
@@ -15,6 +15,8 @@ No run reaches the new switches today. Read the register rows into `design` and 
 Wiring only: no rule, no new row. Rows off by default; a run with every switch off is byte-identical. The household arm: 214c found that the household run already has its refunds as their own series (`run['refund']`, `run['tax']` gross); it does not net them. The block is the ledger, not the tax line. **Guru ruling, 2026-12-01 (from the 214c report, section 4).** (1) At the waterfall call in `core/revenue.py` the household run passes `led=None`, so the waterfall reads the cash lines `run['tax']` and `run['refund']` (specification section 3 already pays refunds in cash and holds no fund units). The state's class returns are replaced by the fund's asset return; that is approximate (207c's check did the same), and the report says so. The refusal in `core/waterfall.py` stays for a caller that passes a ledger, with its message corrected. (2) Under the run default (fixed class gains) the household arm has no refund at any grid point, so the fund never pays one, S is never drawn, no refund can go unpaid, and A3 and `s_b` are refused. Report the waterfall on this arm with `paths` on (per-path market returns: refunds 25 to 37% of gross tax, central only as a market-risk variant), and label every fixed-gains result "no refunds". Correct the three messages that say refunds are booked inside the tax line (the waterfall refusal, the A3 and `s_b` guards in `core/fund_design.py`). Do not run the fixed-gains household arm and call S's refund role tested. Run time with the switches on is reported against the quick and rough budgets (the hook made the fund walk 2.3 times slower in 208c's measure).
 
 From the 215c review (guru, 2026-12-01): `switches` joins `OPTIONAL` in `out/writer.py` (`writer.run_block` refuses unknown run keys), after which V8 may require it. "Validates under `--final`" means no V7 error: a rough run is refused as final for its size. OP10 `unpaid`, OP11 `shortfall` and OP13 `draw` are one number a path: the sum over the years of the yearly amount as a percent of that year's GDP (as P3). For a share line, report what the sibling share outputs put in `lo` and `hi`, and say which in the report. The 209c wealth switch and the replacement rule must not run together unless the rule reads the same b_k(t) (see 209c).
+
+Author, 2026-12-01, later than the ruling above: the household headline carries market risk. 221c changes that default and waits for its scope; this brief changes no default.
 
 Author, 2026-12-01: pass the running cost of 219c (register central, 20 basis points of fund assets). Any run with E1 is labelled a limit case, not a central one.
 
@@ -43,5 +45,5 @@ None.
 - **Gotchas:**
 - **Resume:** (branch `brief/216-wire-runner`; `git fetch origin brief/216-wire-runner:refs/remotes/origin/brief/216-wire-runner`)
 - **Not run:**
-- **State:** hold
+- **State:** ready
 <!-- progress:end -->

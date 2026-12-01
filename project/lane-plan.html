@@ -265,7 +265,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "3", name: "Agent 3", note: "216c (Wire the waterfall fund and the replacemen…)" },
     { id: "4", name: "Agent 4", note: "" },
     { id: "5", name: "Agent 5", note: "" },
-    { id: "6", name: "Agent 6", note: "219c (Fund running cost as a share of fund asset…), then 217c" },
+    { id: "6", name: "Agent 6", note: "217c (Screening sweep of the new fund and replac…)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "decisions for 221c" },
     { id: "G", name: "Held", note: "221c (The household headline run carries market…)" }
@@ -274,9 +274,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-    { id: "216c", lane: "3", at: 0, len: 1, st: "hold", t: "Wire the waterfall fund and the replacement rule to the runner", needs: [{ id: "219c" }], why: "No run reaches the new switches today.", files: "model/model_v3/out/writer.py (the OPTIONAL run keys, and mod…" },
+    { id: "216c", lane: "3", at: 0, len: 1, st: "ready", t: "Wire the waterfall fund and the replacement rule to the runner", needs: [], why: "No run reaches the new switches today.", files: "model/model_v3/out/writer.py (the OPTIONAL run keys, and mod…" },
     { id: "217c", lane: "6", at: 0, len: 2, st: "hold", t: "Screening sweep of the new fund and replacement rule", needs: [{ id: "216c" }], why: "Draw the boundary the author wants to see: for each yearly cut x, what replacement time and what failures result, with failing runs shown.", files: "results/screening/ (driver, JSON, report), results/speedup/l…" },
-    { id: "219c", lane: "6", at: 0, len: 1, st: "review", t: "Fund running cost as a share of fund assets", needs: [], why: "Give the waterfall the running cost the author has chosen, in the form the evidence reports it: a share of fund assets, not of GDP.", files: "model/model_v3/core/waterfall.py, tests/model/model_v3/test_…" },
     { id: "221c", lane: "G", at: 0, len: 2, st: "author", t: "The household headline run carries market risk", needs: [], why: "Author, 2026-12-01: the steady growth assumption is useful for modelling but not realistic, and S must be stress tested.", files: "To be fixed by the guru once the scope is answered (expected…" },
     { id: "222c", lane: "2", at: 0, len: 1, st: "ready", t: "Skip tests only for code that has already passed", needs: [], why: "One full run for each version of the tested files, and never a green result for tested files that no full run has passed (the author's rule of one test pass, 2026-12-01).", files: ".github/workflows/model-checks.yml, project/tools/docs_only.…" }
   ];
