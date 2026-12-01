@@ -445,7 +445,7 @@ def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horiz
     if rpl is not None:
         wcfg['hook'] = rpl
         wcfg.setdefault('cap', rpl.cap)                                                  # E0, E2, E3 hold the surplus in L: cap false
-    f = wf.waterfall_view(wf.waterfall_fund(wdt + lev - run['refund'], -run['refund'], g, gdp, wcfg, wcfg.pop('hook', None), safe, safe_share, unfilled_after, led)) if waterfall is not None else \
+    f = wf.waterfall_view(wf.waterfall_fund(wdt + lev - run['refund'], -run['refund'], g, gdp, wcfg, wcfg.pop('hook', None), safe, safe_share, unfilled_after, None)) if waterfall is not None else \
         fund(wdt + lev, E_pct / 100.0 * gdp, g, ms, ml, a_window, safe, safe_share, unfilled_after, led) if design is None else \
         fd.fund_view(fd.capped_fund(wdt + lev, g, design, -run['refund'], safe, safe_share, unfilled_after, led))      # 207c: the capped fund, off by default; the household ledger is refused there
     S, Sp = f['S'], np.vstack([np.zeros((1, P)), f['S'][:-1]])

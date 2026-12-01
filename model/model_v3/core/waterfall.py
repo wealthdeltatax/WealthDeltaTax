@@ -56,7 +56,7 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     replacement due / paid / unmet, surplus, release, extra_used, L_above (L over target, `cap` false), and the first year of each event (`*_year`, 0 none), its count of years (`*_n`) and its yearly flags (`*_flag`, (T, P)),
     and the fill years of S (`s_fill`), L (`l_fill`) and both (`fill`; 1-based, 0 never)."""
     if led is not None:
-        raise ValueError('household arm: refunds are booked inside the tax line, so the waterfall has no gross refunds to pay; it waits for 214c')
+        raise ValueError('a ledger was passed: the waterfall holds no fund units and pays refunds in cash; the household run keeps its refunds as their own series (run["refund"]), so revenue.py passes led=None (214c)')
     d, n, o, cap_on = check(cfg)
     rec, ref = np.asarray(rec, float), np.asarray(ref, float)
     if rec.shape != ref.shape:

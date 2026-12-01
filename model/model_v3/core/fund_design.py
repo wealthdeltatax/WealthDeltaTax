@@ -48,7 +48,7 @@ def reserve_unit(net, d, refund=None):
     d = check(d)
     if d['a'] == 'A3':
         if refund is None or not np.any(np.asarray(refund) > 0.0):
-            raise ValueError('A3 needs a refund series with refunds in it (the household arm books them inside the tax line: A = 0 would release the whole fund)')
+            raise ValueError('A3 needs a refund series with refunds in it (the household run under fixed class gains has no refund at any point: A = 0 would release the whole fund; use per-path market returns, paths on)')
         return rolling(np.maximum(np.asarray(refund, float), 0.0), int(d['w']))
     return rolling(np.maximum(net, 0.0), 1 if d['a'] == 'A1' else int(d['w']))
 
@@ -56,7 +56,7 @@ def reserve_unit(net, d, refund=None):
 def stress_target(refund, s_b):
     """S* as `s_b` times the largest refund of the last STRESS years (T, P). No refund series, or one with no refund in it, is a ValueError: 207c set the target to zero silently."""
     if refund is None or not np.any(np.asarray(refund, float) > 0.0):
-        raise ValueError('s_b needs a refund series with refunds in it (the household arm books them inside the tax line)')
+        raise ValueError('s_b needs a refund series with refunds in it (the household run under fixed class gains has no refund at any point; use per-path market returns, paths on)')
     return s_b * rolling(np.maximum(np.asarray(refund, float), 0.0), STRESS, 'max')
 
 

@@ -45,11 +45,11 @@ Also: your branch is behind `main` (222c landed); merge `main` in before the pul
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:** (branch `brief/216-wire-runner`; `git fetch origin brief/216-wire-runner:refs/remotes/origin/brief/216-wire-runner`)
-- **Not run:**
-- **State:** ready
+- **Done:** Review 1: `one_path_ok(a)` restored (the combination is at the call); `--fund waterfall` requires `--grid-point` and takes the schedule from it; drive.py removed; `main` merged; rough cmp identical; report updated.
+- **Next:** read the CI run on PR #12; merge if green.
+- **Decisions:** the flag is `--grid-point` because `--point` is the household scenario point.
+- **Gotchas:** OF1 is pending, so F1 is read from the feasibility map in the report, not from an output.
+- **Resume:** (branch `brief/216-wire-runner`)
+- **Not run:** quick-size cmp after the review fixes; final-size runs.
+- **State:** review
 <!-- progress:end -->
