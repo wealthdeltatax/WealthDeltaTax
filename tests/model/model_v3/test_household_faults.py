@@ -44,3 +44,10 @@ def test_a_negative_stake_gives_a_refund_of_zero_not_a_charge():
     book.ledger = {'A': np.array([2.0])}                                                            # a positive stake still caps the refund
     K._refund_cash(book, fl, 'A', np.array([3.0]))
     assert np.isclose(fl.credited['A'][0], -2.0) and np.isclose(book.E_cash[0], 8.0)
+
+
+def test_a_negative_stake_gives_a_refund_of_zero_on_the_legacy_arm_too():
+    book = K.Book(1, {'A': np.array([100.0])})                                                      # no ledger: the legacy arm
+    book.R['A']['s'], book.E_cash = np.array([-0.5]), np.array([10.0])                              # the stake s * V is -50
+    K._refund_cash(book, K.Flows(1), 'A', np.array([3.0]))
+    assert book.ledger is None and book.E_cash[0] == 10.0 and book.lost_refund[0] == 3.0 and book.paid[0] == 0.0
