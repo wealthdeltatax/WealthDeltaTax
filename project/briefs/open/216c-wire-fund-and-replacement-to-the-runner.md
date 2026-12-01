@@ -39,11 +39,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
+- **Done:** read the brief, guide, runner, revenue and writer (block 0)
+- **Next:** block 1 writer OPTIONAL and the `led=None` call; block 2 runner wiring (read `design`, `repl`, waterfall, `run.switches`); block 3 fill OP8 to OP13; block 4 switch-off cmp, smoke validation, median_mid report
 - **Decisions:**
 - **Gotchas:**
 - **Resume:** (branch `brief/216-wire-runner`; `git fetch origin brief/216-wire-runner:refs/remotes/origin/brief/216-wire-runner`)
 - **Not run:**
-- **State:** ready
+- **State:** in progress
 <!-- progress:end -->
