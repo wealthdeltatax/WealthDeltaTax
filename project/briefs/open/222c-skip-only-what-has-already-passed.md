@@ -1,6 +1,6 @@
 # 222: Skip tests only for code that has already passed
 
-- **Status:** ready; sent back by the guru on 2026-12-01 with two fixes (Review 1 below)
+- **Status:** review; the two fixes of Review 1 are done and merged (14fbe82)
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1
@@ -51,11 +51,11 @@ Added to Touches: nothing. Close PR #9 when done.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** `docs_only.py` reads the run history (REST, `actions: read`) and skips only after a proven full pass; unit tests (38); the two record files on the list (`docs_only.py`, AGENTS.md rule 1); `run_accept` default false; report appended. PR #9 ran everything (run 46648706747, green); the push of it to `main` skipped and named that run (run 46651091422).
-- **Next:** guru review; the later documents-only push (this note) is the third check.
-- **Decisions:** manual runs always run everything; a PR run counts only if its base is an ancestor of its head; at most 40 job lists read, then everything runs.
-- **Gotchas:** none.
-- **Resume:** (branch `brief/222-proven-pass-skip`; `git fetch origin brief/222-proven-pass-skip:refs/remotes/origin/brief/222-proven-pass-skip`)
-- **Not run:** none.
-- **State:** merged at 3418b1c; sent back (Review 1)
+- **Done:** Review 1, both fixes, merged at 14fbe82 (PR #11). (1) `changed` uses `--no-renames`; test `test_a_moved_file_is_not_documents_only` fails without it (mutation checked). (2) A pull-request run checks out its head commit; a pull-request run counts only if its job has that checkout step, so older runs that tested a merge commit never count; the base check is gone. Fast-forward shown: PR #11 run 46655679569 (full, green) then the same commit pushed to `main`, run 46658627303 skipped and named it. PR #9 closed. Links in `results/ci-test-levels/report.md`.
+- **Next:** guru review.
+- **Decisions:** push and manual runs count as before (they test their head_sha); manual runs always run everything; at most 40 job lists read.
+- **Gotchas:** a fork's pull request checks out the fork's head through `repository:`; not exercised.
+- **Resume:** none.
+- **Not run:** no fork pull request; no manual dispatch.
+- **State:** merged at 14fbe82; in review
 <!-- progress:end -->
