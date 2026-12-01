@@ -25,7 +25,7 @@ net of the receipts already retired covers its receipts (several may be, in one 
 relief: staged retirement keeps it zero at each retirement, and a later fall in relief shows as a positive P3, reported, not hidden.
 Retired taxes that follow household wealth (209c, swf-redesign.md 8; off by default): a tax with an `eta` has receipts b(t) = b(0) (w_t / w_0)^eta percent of GDP, w_t the wealth of all
 the base's lines (death phases weighted) at the start of year t over the GDP of the year before (year 1: opening wealth over base-year GDP, so b(1) = b(0)). A tax without one stays at b(0).
-The order of retirement stays that of b(0); the cover test, M1d, M1e and P3 read b(t).
+The order of retirement stays that of b(0); the cover test, M1d, M1e and P3 read b(t). With `repl` (208c, which holds b(t) at a fixed share of GDP) an eta raises.
 """
 
 from __future__ import annotations
@@ -438,6 +438,8 @@ def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horiz
         raise ValueError('design (207c) and waterfall (213c) are two fund switches: set one')
     if repl is not None and waterfall is None:
         raise ValueError('the replacement rule needs the waterfall fund (waterfall=...): it is that fund\'s step 7')
+    if eta and repl is not None:
+        raise ValueError('retired_tax_wealth with repl: the replacement rule is not yet fed the wealth-following receipts (a later brief); set one')
     rpl = None if repl is None else rp.Replacement({**rec, **repl['bases']}, gdp, {'n': wf.check(waterfall)[1], **repl})     # E3 reads the waterfall's n
     wcfg = dict(waterfall or {})                                                         # 213c: the waterfall fund on gross receipts and gross refunds, off by default; `hook` is 208c's interface
     if rpl is not None:

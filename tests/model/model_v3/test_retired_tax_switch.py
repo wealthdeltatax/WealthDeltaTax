@@ -111,3 +111,11 @@ def test_follow_refuses_wealth_at_or_below_zero():
 def test_fixed_not_yet_retired_and_unknown_settings_raise(ctx, sw):
     with pytest.raises(ValueError, match='retired_tax_wealth'):
         fsw.tax_eta(arm_of(ctx, 'legacy', sw))
+
+
+@pytest.mark.parametrize('eta', [{'cgt': 0.0}, {'cgt': 1.0, 'iht': 0.5}])
+def test_the_replacement_rule_and_the_switch_cannot_be_combined(eta):
+    z = np.zeros((R.T, 1))
+    run = dict(tax=z + 100.0, refund=z, death_tax=z, heir=z, death_B=z, death_D=z, gdp_index=z + 1.0)
+    with pytest.raises(ValueError, match='not yet fed the wealth-following receipts'):
+        rv.revenue(run, 1000.0, 0.0, {'cgt': 1.0, 'iht': 1.0}, z, 0.0, 0.0, waterfall={}, repl={'bases': {}}, eta=eta)
