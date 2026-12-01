@@ -35,3 +35,9 @@ heads_only headline-equals-full (both params) 71.0 and 52.1; legacy_digest same-
   - The same commit pushed to `main` without change (fast-forward, PR #11 shows merged): https://github.com/wealthdeltatax/WealthDeltaTax/actions/runs/46658627303. It skipped the three heavy steps and named run 46655679569 ("no changed path").
 - PR #9 (the first pull request, its run tested a merge commit) is closed.
 - Runs of the first version, for the record: PR #9 https://github.com/wealthdeltatax/WealthDeltaTax/actions/runs/46648706747; `main` runs 46651091422 and 46651669589.
+
+## 225c: the speed job is manual only
+- The `speed` job's `if` is `github.event_name == 'workflow_dispatch' && inputs.run_speed`; no push or pull request starts it. The "Did model/ change?" step and the conditions reading its output are removed (nothing else read them). Budget and job body unchanged; the `fast` job untouched. `AGENTS.md` Tests rule 4 states that `speed` runs on request or when a brief changes run time. No test read the speed job.
+- Pull request #15 (445e1d6), full run green, `speed` skipped: https://github.com/wealthdeltatax/WealthDeltaTax/actions/runs/46753163001
+- Push to `main`, `fast` only, `speed` job skipped (not even started; before this change it started on every push): https://github.com/wealthdeltatax/WealthDeltaTax/actions/runs/46755234171 (4cc4c5e; heavy steps skipped, proven by the PR run above). The run of my own commit fbc6669 (https://github.com/wealthdeltatax/WealthDeltaTax/actions/runs/46755194873) was cancelled by the next push. No push that changes `model/` was available; the skip is on the job, not on paths.
+- Manual run with `run_speed`: https://github.com/wealthdeltatax/WealthDeltaTax/actions/runs/46755484714 started `speed` and `fast`; I cancelled it after both had started, so there is no budget result from it.
