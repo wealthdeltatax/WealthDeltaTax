@@ -262,9 +262,9 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "225c (Make the speed job manual only)" },
-    { id: "3", name: "Agent 3", note: "" },
-    { id: "4", name: "Agent 4", note: "221c (The household headline run carries market…)" },
-    { id: "5", name: "Agent 5", note: "224c (Floor the refund in the legacy arm too)" },
+    { id: "3", name: "Agent 3", note: "224c (Floor the refund in the legacy arm too)" },
+    { id: "4", name: "Agent 4", note: "" },
+    { id: "5", name: "Agent 5", note: "221c (The household headline run carries market…)" },
     { id: "6", name: "Agent 6", note: "217c (Screening sweep of the new fund and replac…)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "" },
@@ -274,10 +274,10 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-    { id: "217c", lane: "6", at: 0, len: 2, st: "ready", t: "Screening sweep of the new fund and replacement rule", needs: [], why: "Draw the boundary the author wants to see: for each yearly cut x, what replacement time and what failures result, with failing runs shown.", files: "results/screening/ (driver, JSON, report), results/speedup/l…" },
-    { id: "221c", lane: "4", at: 0, len: 2, st: "ready", t: "The household headline run carries market risk", needs: [], why: "Author, 2026-12-01: the steady growth assumption is useful for modelling but not realistic, and S must be stress tested.", files: "Part A: results/household-headline/, project/brief-suggestio…" },
-    { id: "224c", lane: "5", at: 0, len: 1, st: "ready", t: "Floor the refund in the legacy arm too", needs: [], why: "223c floored the refund at zero in the household arm only, because the legacy arm's pinned digest moved.", files: "model/model_v3/core/kernel.py (the one line), the legacy dig…" },
-    { id: "225c", lane: "2", at: 0, len: 1, st: "ready", t: "Make the speed job manual only", needs: [], why: "Author, 2026-12-01: the `speed` job (the `quick` run, 15 to 25 minutes) runs on every push to `main` that touches `model/`.", files: ".github/workflows/model-checks.yml (the speed job only), AGE…" }
+    { id: "217c", lane: "6", at: 0, len: 2, st: "under", t: "Screening sweep of the new fund and replacement rule", needs: [], why: "Draw the boundary the author wants to see: for each yearly cut x, what replacement time and what failures result, with failing runs shown.", files: "results/screening/ (driver, JSON, report), results/speedup/l…" },
+    { id: "221c", lane: "5", at: 0, len: 2, st: "under", t: "The household headline run carries market risk", needs: [], why: "Author, 2026-12-01: the steady growth assumption is useful for modelling but not realistic, and S must be stress tested.", files: "Part A: results/household-headline/, project/brief-suggestio…" },
+    { id: "224c", lane: "3", at: 0, len: 1, st: "under", t: "Floor the refund in the legacy arm too", needs: [], why: "223c floored the refund at zero in the household arm only, because the legacy arm's pinned digest moved.", files: "model/model_v3/core/kernel.py (the one line), the legacy dig…" },
+    { id: "225c", lane: "2", at: 0, len: 1, st: "under", t: "Make the speed job manual only", needs: [], why: "Author, 2026-12-01: the `speed` job (the `quick` run, 15 to 25 minutes) runs on every push to `main` that touches `model/`.", files: ".github/workflows/model-checks.yml (the speed job only), AGE…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });

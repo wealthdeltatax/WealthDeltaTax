@@ -1,6 +1,6 @@
 # 217: Screening sweep of the new fund and replacement rule
 
-- **Status:** ready (216c and 223c retired; both arms)
+- **Status:** underway; stage 1 reviewed, stage 2 next (Review of stage 1 in the brief)
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 2

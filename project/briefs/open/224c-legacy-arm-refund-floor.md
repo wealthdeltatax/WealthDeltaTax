@@ -1,7 +1,7 @@
 # 224: Floor the refund in the legacy arm too
 
-- **Status:** ready
-- **Agent:** 5
+- **Status:** underway
+- **Agent:** 3
 - **Needs:** none
 - **Length:** 1
 - **Author/date:** K. Ogata with the guru, 2026-12-01
