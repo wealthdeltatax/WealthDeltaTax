@@ -14,7 +14,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent 3 | 216c (Wire the waterfall fund and the replacemen…) |  |
 | Agent 4 | 209c (Retired-tax switch) | 214c |
 | Agent 5 | 219c (Fund running cost as a share of fund asset…) |  |
-| Agent 6 | 217c (Screening sweep of the new fund and replac…) |  |
+| Agent 6 | 220c (One test pass per brief) | 217c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
@@ -23,6 +23,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 **Findings under review (2026-11-23):** 057c: one household evaluation 4.9 s at 20 paths, a full run hours to days (ruled: O1e at `median_mid` only; parallel evaluation is 150c). 140c: no schedule feasible under the household arm, even on a constant path; the cause is the six-phase death timing (M1a lumpy every fifth year), to be tested in 149c before you rule on the feasibility rule.
 
 ## Recently done
+- 2026-12-01: test policy changed (author): one full pass per brief. `AGENTS.md` Tests (retest only on a relevant change, once on the final commit, no reruns after merge, author asks for big runs), code levels table, guru review reads CI and does not rerun, brief template names tests not suites. 220c (Agent 6) makes CI match: `slow` marker on the 13 slow tests, documents-only pushes skip the model tests, pull-request route tested. The author holds the 208c retirement until 220c is in.
 - 2026-12-01 (later): author accepted the three 209c points, E1 as a limit case and a running cost of 20 basis points of fund assets (5 to 55). 219c written (puts the cost in the model; waits for 208c).
 - 2026-12-01 (morning): 215c retired (output ids OP8 to OP13, empty with the switches off) and 218r retired (running-cost evidence; the value is the author's). 208c reviewed on its branch: E3 to be fixed before merge; under E1 every path has a political failure (legacy arm, exploratory). 209c is built and waits for three answers.
 - 2026-12-01: 213c reviewed and retired (waterfall fund, off by default; early check reproduced; register 313 rows; not wired to a run). 208c released on the legacy arm with one change to the hook (it must receive the targets); household arm waits for 214c.
