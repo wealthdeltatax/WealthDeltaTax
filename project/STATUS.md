@@ -23,6 +23,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 **Findings under review (2026-11-23):** 057c: one household evaluation 4.9 s at 20 paths, a full run hours to days (ruled: O1e at `median_mid` only; parallel evaluation is 150c). 140c: no schedule feasible under the household arm, even on a constant path; the cause is the six-phase death timing (M1a lumpy every fifth year), to be tested in 149c before you rule on the feasibility rule.
 
 ## Recently done
+- 2026-12-01: author ruled the household headline run carries market risk (221c, waits for the author's scope answer). 214c merges unchanged.
 - 2026-12-01: 214c reviewed: the household arm already has refunds as their own series; the waterfall's block is the ledger. Ruling in 216c and decisions; the author is asked about the headline setting (no refunds under fixed gains). 214c waits for its pull request, then retire.
 - 2026-12-01: 208c and 220c reviewed and retired. 209c released to Agent 4 (finish steps in the brief); 219c released; 216c waits for 214c and 219c.
 - 2026-12-01: test policy changed (author): one full pass per brief. `AGENTS.md` Tests (retest only on a relevant change, once on the final commit, no reruns after merge, author asks for big runs), code levels table, guru review reads CI and does not rerun, brief template names tests not suites. 220c (Agent 6) makes CI match: `slow` marker on the 13 slow tests, documents-only pushes skip the model tests, pull-request route tested. The author holds the 208c retirement until 220c is in.
