@@ -1,6 +1,6 @@
 # 216: Wire the waterfall fund and the replacement rule to the runner
 
-- **Status:** review; sent back by the guru on 2026-12-01 (Review 1 below); branch brief/216-wire-runner, PR #12
+- **Status:** done; retired 2026-12-01 (guru review: criteria met after Review 1; diff and CI result read, no rerun)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 1

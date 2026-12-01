@@ -633,3 +633,8 @@ W4 (116c) found the design note wrong on one point: the sale routes did not cap 
 
 ## 2026-12-01: 217c waits for 223c, not for 221c
 - The household arm of the sweep needs the 223c fixes; the legacy arm needs only 216c. 221c part B (headline default) does not gate the sweep.
+
+## 2026-12-01: 216c retired; 217c released for the legacy arm
+- Merged by the guru on the author's word (PR #12, 4252aaa); full run passed on the pull request head and on the merge commit. Switches off: byte-identical to main. `--fund waterfall` needs `--grid-point` (no feasibility test; F1 reported beside the fund failure share). Run times with switches on are about 4 s after the plan at rough size.
+- Smoke figures only (20 paths): S fills in year 3, L in 6, no refund unpaid; with replacement the six taxes reach half at year 7 and political failure is on every path. Not results.
+- 217c: legacy arm may start now; household arm after 223c (the household `run['tax']` includes refund-step charges until then).

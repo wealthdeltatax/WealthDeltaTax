@@ -1,8 +1,8 @@
 # 217: Screening sweep of the new fund and replacement rule
 
-- **Status:** hold; waits for 216c and 223c (the legacy arm may start once 216c is merged; the household arm waits for 223c)
+- **Status:** ready for the legacy arm (216c retired); the household arm waits for 223c
 - **Agent:** 6
-- **Needs:** 216c, 223c
+- **Needs:** none
 - **Length:** 2
 - **Author/date:** K. Ogata with the guru, 2026-11-30
 - **Depends on:** 216c
