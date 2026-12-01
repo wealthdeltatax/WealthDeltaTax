@@ -1,6 +1,6 @@
 # 222: Skip tests only for code that has already passed
 
-- **Status:** ready
+- **Status:** done; retired 2026-12-01 (guru review: criteria met after Review 1; diff and CI runs read, no rerun)
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1
@@ -43,13 +43,19 @@ The `speed` job; splitting or parallel tests; what any test checks.
 ## Open questions
 None.
 
+## Review 1 (guru, 2026-12-01): two fixes, then review again
+The proven-pass rule, its tests and the runs on 3418b1c and dbb18ea are as designed. Not retired:
+1. **A moved code file reads as documents only (probe, because the goal says never).** `changed` runs `git diff --name-only`, which reports a rename by its new path alone. In a temporary repo, `git mv model/a.py project/inbox/a.py` gave `['project/inbox/a.py']`, verdict `docs`. Fix with `--no-renames` and add that case as a test. (The fault is older than this brief.)
+2. **The fast-forward case is not shown.** The run on `main` that skipped (46651091422) took 3418b1c, rebased from the tested 3c18320, so GitHub left PR #9 open. The rule reads the base from the run's `pull_requests` list. That list is now empty on the runs of merged PRs #10 (46651431990) and #8, and filled on #9's run. A true fast-forward merges the PR at once, so the rule would likely find no base and run everything again (safe, but fault 3 stays). Closing #9 would likely drop its run as proof too. Suggested, your choice: a pull-request run checks out the head commit (`ref: ${{ github.event.pull_request.head.sha }}`), so every pass proves `head_sha` and no base is needed; the push to `main` still compares the whole trees. Do not let an older run that tested a merge commit count under the new rule without the base check. Show a true fast-forward on GitHub with run links, in the report.
+Added to Touches: nothing. Close PR #9 when done.
+
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:** (branch `brief/222-proven-pass-skip`; `git fetch origin brief/222-proven-pass-skip:refs/remotes/origin/brief/222-proven-pass-skip`)
-- **Not run:**
-- **State:** ready
+- **Done:** Review 1, both fixes, merged at 14fbe82 (PR #11). (1) `changed` uses `--no-renames`; test `test_a_moved_file_is_not_documents_only` fails without it (mutation checked). (2) A pull-request run checks out its head commit; a pull-request run counts only if its job has that checkout step, so older runs that tested a merge commit never count; the base check is gone. Fast-forward shown: PR #11 run 46655679569 (full, green) then the same commit pushed to `main`, run 46658627303 skipped and named it. PR #9 closed. Links in `results/ci-test-levels/report.md`.
+- **Next:** guru review.
+- **Decisions:** push and manual runs count as before (they test their head_sha); manual runs always run everything; at most 40 job lists read.
+- **Gotchas:** a fork's pull request checks out the fork's head through `repository:`; not exercised.
+- **Resume:** none.
+- **Not run:** no fork pull request; no manual dispatch.
+- **State:** merged at 14fbe82; in review
 <!-- progress:end -->

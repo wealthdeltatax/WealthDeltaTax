@@ -619,3 +619,14 @@ W4 (116c) found the design note wrong on one point: the sale routes did not cap 
 ## 2026-12-01: author: household headline varies market returns only, for now
 - The author agreed (14:41): `paths` on, GDP growth paths off. A GDP growth comparator may follow in a later brief.
 - 221c is ready for Agent 4. Part A (find the identity I1 fault; no model change) may start now; part B (change the default) waits for 216c and for the guru's reading of part A.
+
+## 2026-12-01: 222c reviewed and sent back
+- Not retired. A code file moved into a document folder reads as documents only (reproduced). The skip after a true fast-forward is not shown, and would likely not happen. Fixes in the brief, Review 1.
+- Until then: do not move code files into a document folder in a push without a full run by hand.
+
+## 2026-12-01: 221c part A accepted; 223c written; 216c sent back
+- 221c part A found two faults on the household arm: a settlement remainder treated as a value (I1 stop at 200 paths, 5 of 135 walks) and a refund step that can charge the family (also in today's fixed-gains run; 42 of 1,431 headline cells move). 223c fixes both (remainder as zero at the model's own 1e-12 floor; refund floored at zero); the headline changes, and the author is told when it lands.
+- 216c: CI red (a one-argument test stub); ruled that under `--fund waterfall` the schedule comes from a named `--point`, not the old feasibility rule (spec section 11: neither measure is a gate). Proposed; the author may change it.
+
+## 2026-12-01: 222c retired
+- Review 1 fixes read on the diff and runs, no rerun: a moved file lists both paths (test added); a pull-request run checks out its head commit, so an unchanged pull request into `main` is not tested twice (PR #11 run 46655679569 full, then `main` run 46658627303 skipped and named it). Heavy steps are skipped only after a proven full pass. Not exercised: a fork pull request, a manual dispatch.

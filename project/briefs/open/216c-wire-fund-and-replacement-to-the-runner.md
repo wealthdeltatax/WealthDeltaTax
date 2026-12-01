@@ -1,6 +1,6 @@
 # 216: Wire the waterfall fund and the replacement rule to the runner
 
-- **Status:** ready (208c, 213c, 214c, 215c and 219c retired)
+- **Status:** review; sent back by the guru on 2026-12-01 (Review 1 below); branch brief/216-wire-runner, PR #12
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 1
@@ -36,6 +36,12 @@ The sweep (217c); any change to a rule.
 
 ## Open questions
 None.
+
+## Review 1 (guru, 2026-12-01)
+Wiring, the byte comparison and the output ids look as designed; not yet retired. Two things:
+1. **CI red on PR #12 (run 46723944138):** `test_support_paths.py::test_the_split_equals_the_unsplit_level_1_support_ids...` fails, `TypeError: <lambda>() takes 1 positional argument but 2 were given` at `runner.py:360`: the test replaces `one_path_ok` with a one-argument lambda and the branch added a second argument. Keep `one_path_ok(a)` as it was and combine at the call: `if not (one_path_ok(arm) and not fund)`. Do not edit the test. The local run was `not slow ...` and missed it.
+2. **The schedule choice (your block, ruled).** Spec section 11: with the waterfall the 75% closure test applies to the fund failure share and F1 becomes a political measure, "neither is a gate". So the old feasibility rule must not choose the schedule under the waterfall. Ruling: with `--fund waterfall` the run requires `--point P` (a named grid point) and `plan_unit` takes the schedule from it with no feasibility test; without `--point` it refuses with a message that says so. The capped fund on the legacy arm keeps the old rule. Remove the closure-0 trick from `drive.py` and use `--point`. Report F1 beside the fund failure share, both labelled. The sweep (217c) chooses the points.
+Also: your branch is behind `main` (222c landed); merge `main` in before the pull request run, and keep `docs_only.py` and its test as on `main`. 216c reads `run['tax']`, which today can include refund-step charges (221c part A, section 5): say so in the report; 223c fixes it.
 
 ## Implementation notes
 <!-- progress:start -->

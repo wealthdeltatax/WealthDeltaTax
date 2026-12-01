@@ -1,8 +1,8 @@
 # 221: The household headline run carries market risk
 
-- **Status:** ready; part A may start now; part B waits for 216c to be retired and the guru's reading of part A
+- **Status:** hold; part A reviewed (below); part B waits for 216c and 223c
 - **Agent:** 4
-- **Needs:** none
+- **Needs:** 216c, 223c
 - **Length:** 2
 - **Author/date:** K. Ogata with the guru, 2026-12-01
 - **Depends on:** 214c (finding), 121c (the `paths` option)
@@ -16,7 +16,7 @@ Author, 2026-12-01: the steady growth assumption is useful for modelling but not
 
 **Part A: the blocker (may start now; no model change).** Found by 209c: with `paths` on, one grid walk stops on identity I1 (tau_0 0.04, tau_m 0.9, k_ln 2, ratio 0.25, 200 paths, tornado stream, median saving, mid regime; switches off; 50 paths pass). Reproduce it, find the cause, say whether it is the same fault as the `gdp_paths` entry from 148c in `project/brief-suggestions.md`, and how large the gap is against the tolerance. Write `results/household-headline/part-a.md`, set Status to `review` and stop. A fix is not part of A. Never loosen the identity.
 
-**Part B: the default (after 216c is retired and the guru has read part A; the guru then adds any fix to this brief).** Turn the arm's `paths` option on in the headline run (per-path market returns, loading 1, property and physical fixed; `household-arm-paths.md`). The fixed-gains run stays available as a labelled comparator ("no refunds"). The headline outputs change, so this is not byte-identical: name every output, table and figure that moves, re-pin the tripwire and fixtures, and report the old and new headline numbers side by side.
+**Part B: the default (after 216c and 223c are retired).** Turn the arm's `paths` option on in the headline run (per-path market returns, loading 1, property and physical fixed; `household-arm-paths.md`). The fixed-gains run stays available as a labelled comparator ("no refunds"). The headline outputs change, so this is not byte-identical: name every output, table and figure that moves, re-pin the tripwire and fixtures, and report the old and new headline numbers side by side.
 - Cost: per-path evaluation runs more work than fixed gains. Report run time against the quick and rough budgets and the ledger; do not raise a budget without the guru.
 - Run size: the rough size's 20 paths is enough for the headline numbers only if the report shows the spread; say so.
 
@@ -38,6 +38,9 @@ The waterfall wiring (216c); any change to the fund rule.
 
 ## Open questions
 None.
+
+## Review of part A (guru, 2026-12-01)
+Part A is accepted (branch `brief/221-household-headline`; merge it into `main` with its report). Findings: the I1 stop is a settlement remainder treated as a value (5 of 135 walks at 200 paths, none at 20); a second fault, the refund step charging the family, also moves today's fixed-gains headline (42 of 1,431 cells). Both are fixed in 223c (Agent 4), which reads the report. Part B starts after 216c and 223c retire, and then adds: the survey of all 135 walks at the run size passes with `paths` on; the headline numbers are compared with the 223c-fixed fixed-gains run, not with today's file.
 
 ## Implementation notes
 <!-- progress:start -->
