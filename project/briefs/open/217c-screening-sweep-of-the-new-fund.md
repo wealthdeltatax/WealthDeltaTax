@@ -1,6 +1,6 @@
 # 217: Screening sweep of the new fund and replacement rule
 
-- **Status:** underway; stage 1 reviewed, stage 2 next (Review of stage 1 in the brief)
+- **Status:** review; stages 1 and 2 done, merged
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 2
@@ -55,11 +55,11 @@ Stage 2 may proceed with the one-family-at-a-time rule; o (5, 20, 55) changes on
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** stage 1 (48 points per arm) and stage 2 (400 points per arm: families X, P, N, O, one changed at a time), per-path records saved, report with the four review notes answered (legacy labelled before 224c, identity result, paused-year share, n against 3 A).
-- **Next:** guru review; regenerate the legacy files when 224c merges (commands in `report.md`).
-- **Decisions:** one schedule (the 207c point), family crossings left out to keep one change at a time; political failure over the whole 100 years.
-- **Gotchas:** the stage 1 remark "3 A dominates" is withdrawn (the n term binds in 19 to 31% of years at n = 1, with no outcome change); p and n move no outcome measure; legacy points are before 224c.
+- **Done:** stage 1 (48 points per arm) and stage 2 (400 points per arm: families X, P, N, O, one changed at a time); per-path records and the yearly series (p10, median, p90 for every point; full per-path series for five points) saved; report answers review notes 1 to 5. All runs are on `a9fc1a7`, after 224c; the legacy measures were identical before and after 224c.
+- **Next:** guru review.
+- **Decisions:** one schedule (the 207c point), family crossings left out to keep one change at a time; political failure over the whole 100 years; total tax over GDP not saved as a series (baseline plus M1).
+- **Gotchas:** the stage 1 remark "3 A dominates" is withdrawn (the n term binds in 19 to 31% of years at n = 1, with no outcome change); p and n move no outcome measure; `results/screening/` is 45 MB (the npz files).
 - **Resume:** (branch `brief/217-screening-sweep`)
-- **Not run:** family crossings; the legacy arm after 224c.
+- **Not run:** family crossings.
 - **State:** done, merged
 <!-- progress:end -->

@@ -1,5 +1,5 @@
 
-## legacy, family X: the stage 1 settings (n 3, p 0.75, o 20 bp) (commit fb565c9, 40 points, 30.1 s)
+## legacy, family X: the stage 1 settings (n 3, p 0.75, o 20 bp) (commit a9fc1a7, 40 points, 30.0 s)
 
 
 **E0: political success % (100 - failure)**
@@ -302,7 +302,7 @@
 | 9 | 83.0 |
 | 10 | 83.3 |
 
-## legacy, family P: p (pause level), others at stage 1 (commit fb565c9, 120 points, 88.0 s)
+## legacy, family P: p (pause level), others at stage 1 (commit a9fc1a7, 120 points, 88.6 s)
 
 
 **E0: political success % (100 - failure)**
@@ -605,7 +605,7 @@
 | 9 | 81.5 | 83.0 | 84.1 | 84.9 |
 | 10 | 81.8 | 83.3 | 84.4 | 85.1 |
 
-## legacy, family N: n (L multiple), others at stage 1 (commit fb565c9, 160 points, 119.5 s)
+## legacy, family N: n (L multiple), others at stage 1 (commit a9fc1a7, 160 points, 123.6 s)
 
 
 **E0: political success % (100 - failure)**
@@ -908,7 +908,7 @@
 | 9 | 89.4 | 89.2 | 85.5 | 83.0 | 79.1 |
 | 10 | 89.4 | 89.2 | 85.6 | 83.3 | 79.8 |
 
-## legacy, family O: o (running cost, bp of assets), others at stage 1 (commit fb565c9, 80 points, 58.7 s)
+## legacy, family O: o (running cost, bp of assets), others at stage 1 (commit a9fc1a7, 80 points, 59.7 s)
 
 
 **E0: political success % (100 - failure)**
@@ -1211,7 +1211,7 @@
 | 9 | 83.0 | 83.0 | 83.3 |
 | 10 | 83.2 | 83.3 | 83.6 |
 
-## household, family X: the stage 1 settings (n 3, p 0.75, o 20 bp) (commit fb565c9, 40 points, 51.2 s)
+## household, family X: the stage 1 settings (n 3, p 0.75, o 20 bp) (commit a9fc1a7, 40 points, 53.9 s)
 
 
 **E0: political success % (100 - failure)**
@@ -1514,7 +1514,7 @@
 | 9 | 84.3 |
 | 10 | 84.5 |
 
-## household, family P: p (pause level), others at stage 1 (commit fb565c9, 120 points, 156.8 s)
+## household, family P: p (pause level), others at stage 1 (commit a9fc1a7, 120 points, 156.5 s)
 
 
 **E0: political success % (100 - failure)**
@@ -1817,7 +1817,7 @@
 | 9 | 82.6 | 84.3 | 85.3 | 86.0 |
 | 10 | 82.9 | 84.5 | 85.5 | 86.3 |
 
-## household, family N: n (L multiple), others at stage 1 (commit fb565c9, 160 points, 209.6 s)
+## household, family N: n (L multiple), others at stage 1 (commit a9fc1a7, 160 points, 211.3 s)
 
 
 **E0: political success % (100 - failure)**
@@ -2120,7 +2120,7 @@
 | 9 | 88.7 | 88.7 | 87.2 | 84.3 | 80.4 |
 | 10 | 88.7 | 88.7 | 87.3 | 84.5 | 80.8 |
 
-## household, family O: o (running cost, bp of assets), others at stage 1 (commit fb565c9, 80 points, 106.3 s)
+## household, family O: o (running cost, bp of assets), others at stage 1 (commit a9fc1a7, 80 points, 103.3 s)
 
 
 **E0: political success % (100 - failure)**
