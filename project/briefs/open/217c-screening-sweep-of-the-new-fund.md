@@ -25,6 +25,8 @@ One driver script, `results/screening/sweep.py`, that runs a grid and writes one
 
 Guru, 2026-12-01 (223c retired, so both arms may run; the household figures are those of the fixed code): the household arm runs with market paths, and 221c part A found two faults there (an I1 stop at 200 paths and a refund that can charge the family); 223c fixes them. Household points before 223c would carry both. 221c part B (the headline default) is not needed. The schedule under the waterfall is named with `--grid-point` (216c); the sweep chooses the points.
 
+Author, 2026-12-01 (night): the household `pre` rounding case (223c report, section 4: a line alive just above the 1e-12 floor; 17 of 135 walks at 200 paths hold one, no stop today) is briefed only if a sweep walk stops. Report in the sweep whether any walk stopped on I1 or on the account identity; if one did, stop that point, record it, and tell the guru.
+
 ## Touches
 `results/screening/` (driver, JSON, report), `results/speedup/ledger.md`, `project/agents/friction-log.md` (append only), `project/lane-plan.html` and the agent table in `project/STATUS.md` (generated; only if this header changes). No model code.
 

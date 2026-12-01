@@ -42,6 +42,8 @@ None.
 ## Review of part A (guru, 2026-12-01)
 Part A is accepted (branch `brief/221-household-headline`; merge it into `main` with its report). Findings: the I1 stop is a settlement remainder treated as a value (5 of 135 walks at 200 paths, none at 20); a second fault, the refund step charging the family, also moves today's fixed-gains headline (42 of 1,431 cells). Both are fixed in 223c (Agent 4), which reads the report. Part B starts after 216c and 223c retire, and then adds: the survey of all 135 walks at the run size passes with `paths` on; the headline numbers are compared with the 223c-fixed fixed-gains run, not with today's file.
 
+Author, 2026-12-01 (night): one convergence run on GitHub (`run_converge` only, `run_accept` off) after part B merges, to cover the 223c fixes and the new default together. The guru dispatches it; the agent does not.
+
 ## Implementation notes
 <!-- progress:start -->
 - **Done:**

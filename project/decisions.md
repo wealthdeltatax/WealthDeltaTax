@@ -642,3 +642,9 @@ W4 (116c) found the design note wrong on one point: the sale routes did not cap 
 ## 2026-12-01: 223c retired; 221c part B and 217c (both arms) released
 - Retired on the diff, the report and CI, no rerun: full run on the pull request head 2113c7d. 0 of 135 walks stop at 200 paths (part A: 5). Settlement remainders inside 1e-12 leave prices 0; a household refund is at least zero. The fixed-gains household headline changes: 42 cells (rough, two points) and 28 (quick) move, all through the refund floor; the author is told. No pin or fixture moved.
 - Left open, reported: the legacy arm has the same negative-stake fault, and repairing it moves the pinned legacy digest (author's decision); `pre`'s ratio of two remainders just outside the floor (17 of 135 walks have a line in that band; no stop today); the account residual omits `wo` only in 1 of 7 line-years (a pure omission it is not). Convergence tests not run (the author asks for them).
+
+## 2026-12-01: author's answers on the open questions (night)
+- Legacy arm negative-refund fault: fix and re-pin (224c, Agent 5).
+- Convergence run: once, after 221c part B, to cover 223c and the new default together (guru dispatches).
+- `speed` job: manual only (225c, Agent 2).
+- Household `pre` rounding case: briefed only if a sweep walk stops (217c reports it).
