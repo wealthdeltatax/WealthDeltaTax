@@ -44,6 +44,14 @@ Changing any rule or the model; the first official run; tail probabilities.
 ## Open questions
 None.
 
+## Review of stage 1 (guru, 2026-12-01 night; read on the branch `brief/217-screening-sweep`, no rerun)
+Stage 1 is accepted as an exploratory screen: both arms, 48 points, per-path records saved, no rule or measure changed between compared points, E1 labelled a limit case, readings match the tables (spot-checked readings 1 to 4 against them). Before stage 2:
+1. **Legacy numbers predate 224c.** The legacy arm still charges the family a negative refund until 224c merges. If 224c is merged before stage 2 runs, rerun the legacy stage 1 (36 s) and replace its tables; say in the report which commit each arm ran on. If not merged, say so in the report and keep stage 2 legacy points labelled "before 224c".
+2. **State the identity result.** The brief asks whether any walk stopped on I1 or the account identity. The report does not say; add one line per arm (none stopped, or which).
+3. **The political failure share is saturated** at 100% for every E1 to E3 point, so it cannot tell them apart. Keep it (it is the spec's measure, 75% beside it) and add, with this reason, the mean share of years paused beside it in the stage 2 tables (the data is already in the records; the paused-years column exists).
+4. **n = 1 against n = 0:** the report says it is not traced. In stage 2 add one line saying whether D exceeds 3 A at n = 1 in the model's own numbers for the schedule used, or that it was not checked.
+Stage 2 may proceed with the one-family-at-a-time rule; o (5, 20, 55) changes on its own.
+
 ## Implementation notes
 <!-- progress:start -->
 - **Done:**
