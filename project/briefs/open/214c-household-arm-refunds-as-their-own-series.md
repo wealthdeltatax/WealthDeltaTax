@@ -1,8 +1,8 @@
 # 214: Household arm: report refunds as their own series
 
-- **Status:** ready
-- **Agent:** 4
-- **Needs:** ~209c
+- **Status:** underway; Agent 5 (2026-12-01), runs in parallel with 219c
+- **Agent:** 5
+- **Needs:** none
 - **Length:** 1
 - **Author/date:** K. Ogata with the guru, 2026-11-30
 - **Depends on:** 207c (the finding), 213c (the consumer)

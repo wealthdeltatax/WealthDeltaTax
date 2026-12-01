@@ -1,6 +1,6 @@
 # 209: Retired-tax switch: taxes that follow household wealth (per tax)
 
-- **Status:** ready; Agent 4 finishes it: rebase on main (208c, 220c merged), the three asks are accepted (2026-12-01), merge by the pull-request route (`AGENTS.md` Tests rule 5); work on `brief/209-retired-tax-switch` (1016aef)
+- **Status:** underway; merged to main (3ab46bf+); waiting on the convergence run (Actions run 46624389808), then retire; Agent 4
 - **Agent:** 4
 - **Needs:** none
 - **Ruled (author, 2026-12-01):** the edits outside Touches are accepted; the moved retirement years of other taxes are accepted; merge on the fast suite, with the slow convergence tests run on Actions after the merge (a waiver of the auto-merge rule for this brief)

@@ -12,9 +12,9 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent 1 (guru prime) | your three answers recorded; 219c written | review 208c after its fix and merge, then 209c |
 | Agent 2 | free |  |
 | Agent 3 | 216c (Wire the waterfall fund and the replacemen…) |  |
-| Agent 4 | 209c (Retired-tax switch) | 214c |
-| Agent 5 | 219c (Fund running cost as a share of fund asset…) |  |
-| Agent 6 | 217c (Screening sweep of the new fund and replac…) |  |
+| Agent 4 | 209c (Retired-tax switch) |  |
+| Agent 5 | 214c (Household arm) |  |
+| Agent 6 | 219c (Fund running cost as a share of fund asset…) | 217c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
