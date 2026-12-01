@@ -1,6 +1,6 @@
 # 222: Skip tests only for code that has already passed
 
-- **Status:** review; the two fixes of Review 1 are done and merged (14fbe82)
+- **Status:** done; retired 2026-12-01 (guru review: criteria met after Review 1; diff and CI runs read, no rerun)
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1
