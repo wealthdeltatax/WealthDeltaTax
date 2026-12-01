@@ -20,3 +20,9 @@ heads_only headline-equals-full (both params) 71.0 and 52.1; legacy_digest same-
 - `model-specs/architecture.md` (not in Touches): budget rows raised, `runner/runner.py` tests 150 to 154, rules and budget tests 150 to 151, tests total 5,303. Cause: the decorators and `import pytest` lines.
 - `gh pr create` fails here (GraphQL 403); the REST call `gh api repos/wealthdeltatax/wealthdeltatax/pulls -f title= -f head= -f base= -f body=` works. Recorded in AGENTS.md rule 5.
 - The CI model suite is not faster per run: the full fast job is still about 15 min because the slow tests run there. The gain is local (about 3 min) and for documents-only changes (under 1 min).
+
+## 222c: skip only what has already passed
+- The change detection no longer diffs against the commit before the push or the pull request's base. `docs_only.py` reads the run history of `model-checks.yml` (REST API, `actions: read` on the `fast` job) and skips the suites loop, the model suite and the tripwire only if an earlier commit passed a full run and differs from HEAD only in documents, or not at all. The job summary names that run.
+- A run counts only if it concluded `success`, came from this repository, and its `fast` job has all three heavy steps `success` (a skipped step is not a pass). A pull-request run counts only if its base is an ancestor of the commit it tested (then the fast-forward commit on `main` equals it). A fork's run, a manual run as the current run, any API or git error, and no proof found: everything runs. At most 40 job lists are read per decision.
+- Faults 1 and 2 (a docs push cancelling a code run; a docs push after a failed code run) are closed by one unit test each; fault 3 by the pull-request rule above; fault 4 by adding `project/lane-plan-lanes.json` and `project/brief-suggestions.md` to the list (`docs_only.py`, `AGENTS.md` Tests rule 1).
+- `run_accept` defaults to false.
