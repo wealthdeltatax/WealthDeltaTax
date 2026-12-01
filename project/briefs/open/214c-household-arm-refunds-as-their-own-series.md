@@ -45,7 +45,7 @@ Whether the arm has refunds at all (the diagnostic decides).
 <!-- progress:end -->
 
 Change report
-- Task: brief 214c, household arm refunds; ruled by the guru 2026-12-01.
+- Task: brief 214c, household arm refunds; ruled by the guru 2026-12-01. brief 214c merged, ready to retire.
 - Files changed: `results/household-refunds/` (driver, JSON, CSV, report); `tests/model/model_v3/test_household_refunds.py`; `project/brief-suggestions.md`; this brief; `project/lane-plan.html` (generated). No file under `model/`.
 - What is different now: nothing in the model. The brief's premise does not hold: `run['refund']` already holds the household arm's refunds, apart from `tax`. The run default has none at any grid point; with per-path market returns they are 25.3 to 37.3% of gross tax.
 - New or changed interfaces: none.
@@ -60,6 +60,6 @@ Change report
   3. `death_D` is negative in 2 path-years at `min_mid` with `paths` on: refunds outside the `refund` series.
   4. `gdp_paths` `hist`, `pension_withdrawal` and `heir_floor` not run.
 - Instruction friction: none.
-- Verification: model subset (`test_household*`, `test_revenue`, `test_ledger`, `test_m2_total`, legacy digest, plus rules and budget) 100 passed; data 118; project 51; the `cmp`; document and lane plan checks. Not run: the whole model suite, CI (runs on the pull request).
+- Verification: model subset (`test_household*`, `test_revenue`, `test_ledger`, `test_m2_total`, legacy digest, plus rules and budget) 100 passed; data 118; project 51; the `cmp`; document and lane plan checks. On the final commit 020a5684: `test_household_refunds` 2 passed, `tests/project` 51 passed, document and lane plan checks; CI on pull request #8 passed (fast job), and the checks and site deploy on main passed. The rebase brought in documents only, so the model checks above were not rerun. Not run: the big runs (CI skips them: rough, converge, smoke, accept, split, speed, noise).
 - Overview sections likely needing an update: the SWF redesign status (214c finding).
-- Commit / branch: `brief/214-household-refunds`, merging by pull request.
+- Commit / branch: 020a5684 on main, from `brief/214-household-refunds` (pull request #8).
