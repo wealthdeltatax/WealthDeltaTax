@@ -652,3 +652,16 @@ W4 (116c) found the design note wrong on one point: the sale routes did not cap 
 ## 2026-12-02: dashboard and population
 - Author: a screening dashboard, a file in the repo linked from the lane plan, just for the author for now; the boundary chart opens it; filters on saved points only; extra series later. Recorded in `project/brief-suggestions.md`. The dashboard brief waits for 217c stage 2. 217c is asked to save the yearly series.
 - The model holds adults fixed at the base year (GDP grows by real GDP per head; money in pounds per adult). Uniform growth probably washes out (shares of GDP and wealth), ageing and migration do not; unproven. 226r gathers the ONS evidence; 227c (after it) tests uniform growth, ageing and migrant dilution on one 217c point with no model change.
+
+## 2026-12-02: 224c and 225c retired
+- 224c: the legacy arm's refund is floored at zero too. 24 of 4,926 digest arrays move, by 1e-15 to 2e-13 relative; no legacy headline moves by 1%. The legacy digest is re-pinned once (the tripwire hash was edited by hand, not by `--baseline`; the tripwire passes). Household byte-identical. The legacy arm's fault was a rounding residue, so the legacy results of 217c stage 1 stand to rounding.
+- 225c: the `speed` job starts only by hand (`run_speed`); a push that changes `model/` starts `fast` only. A speed run to completion was not shown (cancelled once started).
+- Both merged to `main` by their agents; the full run on 95c3aef (which includes both) passed. Their pull requests (#15, #16) were left open and closed by the guru.
+
+## 2026-12-02: 226r retired; 227c released
+- The evidence note (written by the OpenAI agent on `inbox/openai`, ingested to `research/notes/226r-uk-adult-population-evidence.md`): ONS 2024-based principal projection, UK total 69.3m (mid-2024) to 72.4m (2049), peak 72.5m in 2054, then falling; mid-2049 variants 68.8m (low migration), 78.9m (high), 65.5m (zero net); migration assumptions 105k, 230k, 455k a year; pensionable-age population 12.4m to 15.3m by 2049. Migrants' total wealth: the ONS individual-wealth result found no significant gap after controls (2018-20); recent arrivals own homes far less (17% against 68%). So zero wealth is a stress bound, not a central case.
+- Model facts it found: payer lines carry no age (generation clock, stylised death phases) and the model has no migrant-entry flow. Uniform growth should wash out (to test in 227c); ageing probably needs a model change; migrant dilution can be bounded.
+- Not extracted: adults 16+ and 18+, 80+ shares, the 2074 and 2124 series. 227c block 1 takes them from the held repository workbook.
+
+## 2026-12-02: provisional dashboard briefed
+- 228c (Agent 3): `results/dashboard/index.html`, one self-contained page built from the sweep JSON by `build.py`, linked from the lane plan; v1 on stage 1 data (boundary chart first), placeholders for the yearly-series fans that appear when the data holds them. Author's rule: filters over saved points only, no model rerun.

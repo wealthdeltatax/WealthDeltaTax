@@ -261,9 +261,9 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "225c (Make the speed job manual only)" },
-    { id: "3", name: "Agent 3", note: "224c (Floor the refund in the legacy arm too)" },
-    { id: "4", name: "Agent 4", note: "226r (UK adult population), then 227c" },
+    { id: "2", name: "Agent 2", note: "" },
+    { id: "3", name: "Agent 3", note: "228c (A provisional results dashboard, from the…)" },
+    { id: "4", name: "Agent 4", note: "227c (Does population change the boundary? A sen…)" },
     { id: "5", name: "Agent 5", note: "221c (The household headline run carries market…)" },
     { id: "6", name: "Agent 6", note: "217c (Screening sweep of the new fund and replac…)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
@@ -276,10 +276,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var B = [
     { id: "217c", lane: "6", at: 0, len: 2, st: "review", t: "Screening sweep of the new fund and replacement rule", needs: [], why: "Draw the boundary the author wants to see: for each yearly cut x, what replacement time and what failures result, with failing runs shown.", files: "results/screening/ (driver, JSON, report), results/speedup/l…" },
     { id: "221c", lane: "5", at: 0, len: 2, st: "under", t: "The household headline run carries market risk", needs: [], why: "Author, 2026-12-01: the steady growth assumption is useful for modelling but not realistic, and S must be stress tested.", files: "Part A: results/household-headline/, project/brief-suggestio…" },
-    { id: "224c", lane: "3", at: 0, len: 1, st: "under", t: "Floor the refund in the legacy arm too", needs: [], why: "223c floored the refund at zero in the household arm only, because the legacy arm's pinned digest moved.", files: "model/model_v3/core/kernel.py (the one line), the legacy dig…" },
-    { id: "225c", lane: "2", at: 0, len: 1, st: "under", t: "Make the speed job manual only", needs: [], why: "Author, 2026-12-01: the `speed` job (the `quick` run, 15 to 25 minutes) runs on every push to `main` that touches `model/`.", files: ".github/workflows/model-checks.yml (the speed job only), AGE…" },
-    { id: "226r", lane: "4", at: 0, len: 1, st: "ready", t: "UK adult population: what the projections say, for the model's population question", needs: [], why: "The model holds the number of adults fixed at the base year: GDP grows only by real GDP per head, and every flow is in pounds per adult.", files: "research/notes/226r-uk-adult-population-evidence.md (one not…" },
-    { id: "227c", lane: "4", at: 0, len: 1, st: "hold", t: "Does population change the boundary? A sensitivity test, no model change", needs: [{ id: "226r" }], why: "Find out, with numbers, whether the model's fixed adult population changes the 217c boundary, so the author can decide whether a population setting is worth building.", files: "results/population/ (driver, results, report), results/speed…" }
+    { id: "227c", lane: "4", at: 0, len: 1, st: "ready", t: "Does population change the boundary? A sensitivity test, no model change", needs: [], why: "Find out, with numbers, whether the model's fixed adult population changes the 217c boundary, so the author can decide whether a population setting is worth building.", files: "results/population/ (driver, results, report), results/speed…" },
+    { id: "228c", lane: "3", at: 0, len: 1, st: "ready", t: "A provisional results dashboard, from the 217c stage 1 data", needs: [], why: "The author needs the 217c results as pictures, for himself now; some views may become published figures after refinement.", files: "results/dashboard/ (index.html, build.py, report.md, screens…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
