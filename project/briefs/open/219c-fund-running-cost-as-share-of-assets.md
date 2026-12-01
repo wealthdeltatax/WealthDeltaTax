@@ -1,8 +1,8 @@
 # 219: Fund running cost as a share of fund assets
 
-- **Status:** hold; waits for 208c (both edit `core/waterfall.py`)
+- **Status:** ready; 208c is merged (both edited `core/waterfall.py`, so start from main)
 - **Agent:** 5
-- **Needs:** 208c, ~209c
+- **Needs:** ~209c
 - **Length:** 1
 - **Author/date:** K. Ogata with the guru, 2026-12-01
 - **Depends on:** 213c, 208c

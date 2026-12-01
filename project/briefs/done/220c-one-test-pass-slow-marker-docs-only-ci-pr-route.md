@@ -1,6 +1,6 @@
 # 220: One test pass per brief: slow marker, documents-only CI, pull-request route
 
-- **Status:** ready; the rules (`AGENTS.md` Tests, `agent-code.md` Running tests) are written; this brief makes CI match them. Touches `.github/`, so the author's go-ahead is the 2026-12-01 message ("go ahead with both steps")
+- **Status:** done; reviewed and retired by the guru 2026-12-01 (CI green on main at aa61c64; the slow tests still run in CI)
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 1

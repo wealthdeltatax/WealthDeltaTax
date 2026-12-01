@@ -1,8 +1,8 @@
 # 216: Wire the waterfall fund and the replacement rule to the runner
 
-- **Status:** hold; waits for 208c, 214c and 219c (213c and 215c retired)
+- **Status:** hold; waits for 214c and 219c (208c, 213c and 215c retired)
 - **Agent:** 3
-- **Needs:** 208c, 214c, 219c
+- **Needs:** 214c, 219c
 - **Length:** 1
 - **Author/date:** K. Ogata with the guru, 2026-11-30
 - **Depends on:** 213c, 208c, 214c, 215c, 219c

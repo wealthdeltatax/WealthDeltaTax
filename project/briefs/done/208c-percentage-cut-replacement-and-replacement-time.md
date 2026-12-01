@@ -1,6 +1,6 @@
 # 208: Planned-cut replacement rule, extra cuts and replacement time (rewritten 2026-11-30)
 
-- **Status:** ready; reviewed 2026-12-01, one fix before merge (E3); the work is on `brief/208-percentage-cut-replacement` (cc9e927), legacy arm
+- **Status:** done; reviewed and retired by the guru 2026-12-01 (E3 fixed before merge; CI green on main; legacy arm only; the household early check moves to 216c)
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2

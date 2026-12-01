@@ -590,3 +590,8 @@ W4 (116c) found the design note wrong on one point: the sale routes did not cap 
 - 209c: all three accepted (edits outside Touches; other taxes' retirement years move; merge on the fast suite, convergence on Actions afterwards, a waiver for this brief). It merges after 208c and refuses the wealth switch with the replacement rule.
 - E1 (all surplus cuts taxes) is shown as a limit case; no extra-cut case is central until the sweep (217c). This replaces "E1 central" in `swf-redesign.md`.
 - Running cost: 20 basis points of fund assets a year, 5 to 55, all costs including investment managers (the author: "i like the range", read with the guru's question). Guesses. New brief 219c puts it in the model; 216c waits for it. Measuring it on opening assets after revaluation is the guru's placement.
+
+## 2026-12-01: 208c and 220c retired; 209c released
+- 208c: replacement rule as the waterfall hook, legacy arm; E3 corrected in review (target `max(L*, n (D + Delta + X))`); CI green on main (fast job, 16 min). Household early check, E1 pauses (year 9, political failure year 13 at n = 3, p = 0.75) and `x` having no effect under E1 carry to 216c and 217c. Reviewed on the diff, report and CI; no suite rerun (new rule).
+- 220c: `slow` marker (13 tests, about 7 of 10 minutes), `docs_only.py` change detection (a documents-only PR ran 37 s), PR route works by the REST call (`gh pr create` is 403). CI fast job is still about 16 min for a model change because the 13 run there. Two throwaway remote branches (`throwaway/220c-docs-only`, `throwaway/220c-model-test`) are for the author to delete.
+- 209c: released to Agent 4 with finish steps (rebase, one new refusal for `retired_tax_wealth` with `repl`, one check, PR merge, converge on Actions after). 219c is released.
