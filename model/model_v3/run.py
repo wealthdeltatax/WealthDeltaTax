@@ -94,7 +94,7 @@ def setup(a):
     return types.SimpleNamespace(man=man, lv=lv, ctx=ctx, inp=json.loads(HH_INPUTS.read_text(encoding='utf-8')), pts=pts, n1=a.paths or n1, n2p=n2p, n2=n2 if a.o1e_draws is None else a.o1e_draws, tol=tol)
 
 def arm_ctx(g, pt, market=False):
-    return g.ctx if pt is None else replace(g.ctx, arm=dict(arm='household', inputs=g.inp, saving=POINTS[pt][0], regime=POINTS[pt][1], **({'fund_return': 'market'} if market else {})))
+    return g.ctx if pt is None else replace(g.ctx, arm=dict(arm='household', inputs=g.inp, saving=POINTS[pt][0], regime=POINTS[pt][1], **({'fund_return': 'market'} if market else {}), **({'paths': True} if g.ctx.fund else {})))   # 216c: a fund switch needs per-path market returns: under fixed class gains the household run has no refund to pay
 
 def probe():
     """A fingerprint of the numpy exp, log and pow paths: equal in every shard of a run, or the partials were made on different numerics (169c)."""

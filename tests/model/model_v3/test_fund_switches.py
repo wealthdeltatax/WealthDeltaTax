@@ -46,3 +46,8 @@ def test_waterfall_alone_has_no_replacement_ids_and_off_has_none(ctx):
     for c, ids in ((on(ctx, mode='waterfall'), {'OP9', 'OP10', 'OP13'}), (ctx, set())):
         ev = R.evaluate(c, c.centre, SPEC, G, np.full(G.shape, c.gdp_g))
         assert {o for o, v in R.samples({'s': ev}, c.ids, c.once).items() if o in orv.IDS[-6:] and v} == ids
+
+
+def test_the_capped_fund_runs_on_the_legacy_arm_and_differs_from_off(ctx):
+    a, b = (R.evaluate(c, c.centre, SPEC, G, np.full(G.shape, c.gdp_g)) for c in (ctx, on(ctx, mode='capped', rows={'I-D8f': 'high', 'I-D8h': 'high'})))
+    assert not np.array_equal(a['fill'], b['fill'])
