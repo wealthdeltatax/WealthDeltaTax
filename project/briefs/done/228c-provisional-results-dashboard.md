@@ -1,6 +1,6 @@
 # 228: A provisional results dashboard, from the 217c stage 1 data
 
-- **Status:** ready
+- **Status:** done; retired 2026-12-02 (guru review: criteria met as the brief allows; report, screenshots and the merged CI result read, no rerun)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 1

@@ -263,10 +263,10 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "" },
-    { id: "3", name: "Agent 3", note: "228c (A provisional results dashboard, from the…)" },
+    { id: "3", name: "Agent 3", note: "" },
     { id: "4", name: "Agent 4", note: "" },
     { id: "5", name: "Agent 5", note: "221c (The household headline run carries market…)" },
-    { id: "6", name: "Agent 6", note: "229c (Why do p and n move no outcome in the 217c…)" },
+    { id: "6", name: "Agent 6", note: "" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "" },
     { id: "G", name: "Held", note: "" }
@@ -275,9 +275,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-    { id: "221c", lane: "5", at: 0, len: 2, st: "under", t: "The household headline run carries market risk", needs: [], why: "Author, 2026-12-01: the steady growth assumption is useful for modelling but not realistic, and S must be stress tested.", files: "Part A: results/household-headline/, project/brief-suggestio…" },
-    { id: "228c", lane: "3", at: 0, len: 1, st: "ready", t: "A provisional results dashboard, from the 217c stage 1 data", needs: [], why: "The author needs the 217c results as pictures, for himself now; some views may become published figures after refinement.", files: "results/dashboard/ (index.html, build.py, report.md, screens…" },
-    { id: "229c", lane: "6", at: 0, len: 1, st: "review", t: "Why do p and n move no outcome in the 217c screen? A trace, no model change", needs: [], why: "The screen found that the pause threshold p (0.5 to 1.0) and the L-target term n (0 to 5) change no outcome measure at E0: political success is the same to within half a point, though the paused-year share and the share of years the n term sets L* both move a lot.", files: "results/p-trace/ (driver, results, report), results/speedup/…" }
+    { id: "221c", lane: "5", at: 0, len: 2, st: "under", t: "The household headline run carries market risk", needs: [], why: "Author, 2026-12-01: the steady growth assumption is useful for modelling but not realistic, and S must be stress tested.", files: "Part A: results/household-headline/, project/brief-suggestio…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });

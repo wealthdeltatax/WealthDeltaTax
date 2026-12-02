@@ -1,6 +1,6 @@
 # 229: Why do p and n move no outcome in the 217c screen? A trace, no model change
 
-- **Status:** review; merged
+- **Status:** done; retired 2026-12-02 (guru review: criteria met; report read, no rerun)
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 1
