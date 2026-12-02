@@ -665,3 +665,10 @@ W4 (116c) found the design note wrong on one point: the sale routes did not cap 
 
 ## 2026-12-02: provisional dashboard briefed
 - 228c (Agent 3): `results/dashboard/index.html`, one self-contained page built from the sweep JSON by `build.py`, linked from the lane plan; v1 on stage 1 data (boundary chart first), placeholders for the yearly-series fans that appear when the data holds them. Author's rule: filters over saved points only, no model rerun.
+
+## 2026-12-02: 217c retired; 229c written; 228c on the full data
+- 217c (screening sweep, both arms, 48 plus 400 points each, 200 paths, one schedule): retired on the report and the merged full run (fe60938). All runs on a9fc1a7, after 224c; rerun gave identical measures (224c does not reach them); no walk stopped on I1 or the account identity.
+- Readings (exploratory, not recommendations): with no extra cut the 75% political line is crossed between x = 1% and 2% (legacy) and between 2% and 3% (household); o 5 and 55 bp move political success by 1 to 3 points up and 2 to 9 down; E1 to E3 replace the six in 7 to 11 years but every path ends in political failure and E1 pauses about 91% of years; fund failure stays under 6.5% of paths, but 2 to 6.5% leave a refund unpaid under E1 to E3. Fill year median 6.
+- Surprise: p (0.5 to 1.0) and n (0 to 5) move no outcome measure although the n term sets L* in up to 86% of years and pauses are common. Untraced; 229c (Agent 6) finds whether the outcome measures cannot see them by construction or they are inert.
+- `results/screening/` is 45 MB of `.npz` in the repository (.git is 299 MB); kept because the dashboard reads them; a size rule is a question for the author.
+- 228c now reads the full data on `main`, with the yearly series live.
