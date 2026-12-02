@@ -250,3 +250,10 @@ Entry format, newest at the bottom:
 - Problem: the same key `S` means the short reserve inside `waterfall_fund` and the whole stock S + L in the run record, which caused three mislabelled screening series (217c `S_pct_gdp` = S + L; 231c `cover_S` = (S + L)/due; `cover_SL` = (S + 2L)/due). Corrected series are in `*_series3.npz` (`S_short_pct_gdp`, `cover_S_fix`, `cover_SL_fix`). The page brief 230c must read the corrected names. A rename of the view key, or a docstring and test naming the difference, would stop a repeat.
 - Suggested lane: g
 - Status: open
+
+### Range runs save no median, and M2b has no plain share of income
+- Found by: code / 232c, 2026-12-02
+- Where: `model/model_v3/out/` (the cell summary behind `outputs.json`); `model-specs/outputs.yml` O2b, O2, O1, OW3
+- Problem: in the headline run (`results/household-headline/quick/outputs.json`) 683 of the 1245 p10/mean/p90 cells have `mean: no_central` (and 174 are `no_payer_at_launch`), and no cell holds a median, so the 232c tab shows p10 and p90 only, though the author asked for p10, median and p90. M2b (O2b) holds only the share of payers above a cutoff of 5, 10 or 20 per cent of income, not the burden as a share of income; M15b (OW3) is one value per wealth band for the transition horizon, not a series by year. The tab states each gap and computes nothing.
+- Suggested lane: g
+- Status: open
