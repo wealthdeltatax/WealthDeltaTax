@@ -37,11 +37,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
+- **Done:** branch brief/232c-headline-run-tab from main 6b52241; step 0 run started (quick, household, workers 1, run-date 2026-01-01) in the session.
+- **Next:** when the run ends, commit outputs.json + report line under results/household-headline/quick; then build the tab (build.py, index.html, glossary.json, tests, headless, screenshots, report).
 - **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Gotchas:** NPY_DISABLE_CPU_FEATURES=X86_V4 must be set before numpy imports; 2 cores, 7 GB.
+- **Resume:** if results/household-headline/quick/outputs.json is missing, rerun the step-0 command from model/ (about 20 minutes).
+- **Not run:** everything after step 0.
+- **State:** in progress
 <!-- progress:end -->
