@@ -1,0 +1,43 @@
+# 232: Dashboard tab for the headline run: burden, tolerant zone, liquidity timing
+
+- **Status:** hold; waits for 221c part B
+- **Agent:** none
+- **Needs:** 221c
+- **Length:** 1
+- **Author/date:** K. Ogata with the guru, 2026-12-02
+- **Depends on:** 221c part B (the headline household run with market paths), 228c and 230c (the page)
+- **Read:** `results/dashboard/report.md`; `results/household-headline/` (221c's report and outputs); `model-specs/metrics.md` (M1, M2, M2b, M2c, M7, M7c, M7d, M15a, M15b); `model-specs/household-arm-outputs.md`; the run manifest of the headline run
+
+## Goal
+Author, 2026-12-02: wants, besides the sweep's fund measures, the headline outputs of one run: taxpayer burden (share of wealth M2, share of income M2b, by wealth band), the tolerant zone (M7c, the declaration curve, and M7d, the lost refund protection) and the liquidity timing of the cap (M15b), with revenue. These come from the household run's full outputs for one schedule point, not from the sweep.
+
+## Design
+A new dashboard tab "Headline run" fed by the headline run's `outputs.json` (221c part B). The builder reads the outputs file named on its command line, keeps the measures above with their p10, median and p90 where the run holds paths (burden by wealth band; M7c as a curve over the declaration ratio with its band; M7d beside it; M15b by year or horizon), and writes them into the page. Every view labelled with the run size, seed, schedule point and commit of the outputs. Glossary entries for every new term (M2, M2b, M7c, M7d, M15b, wealth band, declaration ratio, tolerant zone). If an output the author asked for is missing from the run, the tab says so; do not compute it here.
+
+## Touches
+`results/dashboard/` (build.py, index.html, glossary.json, report.md, screenshots), `tests/project/tools/test_dashboard_build.py`, generated lane-plan files only if a header changes. Nothing under `model/`.
+
+## Acceptance criteria
+- The tab shows each measure above for the headline point; three values per measure equal the outputs file (listed in the report).
+- Every term has a glossary entry; no console error headless; screenshots saved.
+- A missing output is stated on the tab, not hidden.
+
+## Checks to run
+`tests/project`; the headless check.
+
+## Out of scope
+Running the model; sweeping these measures per point (a later brief if wanted); any model change.
+
+## Open questions
+None.
+
+## Implementation notes
+<!-- progress:start -->
+- **Done:**
+- **Next:**
+- **Decisions:**
+- **Gotchas:**
+- **Resume:**
+- **Not run:**
+- **State:** hold
+<!-- progress:end -->
