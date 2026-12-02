@@ -700,3 +700,7 @@ W4 (116c) found the design note wrong on one point: the sale routes did not cap 
 - Hypotheses checked: demand is not growing unrealistically (constant share of GDP by default); payer wealth over GDP is flat (5.06 to 4.7 median, 5.7 mean; wealth grows 0.97% a year against GDP 1.57% in years 1 to 20, then equal), so wealth does not outgrow GDP; the weighted rate on gains falls 22% to 8% (cause untraced). The M1a year-100 jump is a settlement spike (every third year), not a trend.
 - Order (author approved): 235c trace the falling rate, with 236r the evidence on wealth over GDP; then 237c (wealth outgrowing GDP), 238c (commitment brake), 239c (boundary at 1,000 paths, three seeds); 240c (shortfall-size measure beside the binary) now. 232c also shows a three-year mean of M1a.
 
+## 2026-12-02: full run 4 read
+- First final-size run with market paths: 23 min 3 s wall (run 3: 10 min 57 s); longest point job 1,328 s (611 s), O1e batches shorter. Validator PASS on the merged file, but the file covers only three of five grid points: max_mid and median_high stopped on the I1 identity (tolerance edge or fault, 241c). 0 of 3 survivors met their targets (2 of 5 under fixed gains), because the schedules are chosen on fixed gains (243c asks the author). Not a baseline; run 2 stays.
+- Market paths at final size: lifetime rate on gains 18 to 35% (S_central), cumulative shortfall 32 to 339% of GDP; the headline run is wider than the fixed-gains one on every measure checked.
+

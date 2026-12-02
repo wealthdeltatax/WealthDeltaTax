@@ -264,11 +264,11 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "2", name: "Agent 2", note: "235c (Why do wealth tax receipts fall as a share…)" },
     { id: "3", name: "Agent 3", note: "" },
     { id: "4", name: "Agent 4", note: "232c (Dashboard tab for the headline run)" },
-    { id: "5", name: "Agent 5", note: "" },
+    { id: "5", name: "Agent 5", note: "241c (The I1 identity fails at max_mid and media…)" },
     { id: "6", name: "Agent 6", note: "240c (Political failure by the size of the short…)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "236r (UK household wealth over GDP)" },
     { id: "E", name: "You · decisions", note: "" },
-    { id: "G", name: "Held", note: "237c (Sensitivity), then 238c, 239c" }
+    { id: "G", name: "Held", note: "243c (Should the named schedules be chosen on ma…), then 237c, 238c, 239c, 242c" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
@@ -280,7 +280,10 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "237c", lane: "G", at: 0, len: 1, st: "hold", t: "Sensitivity: wealth that outgrows GDP (screening rerun, no model change)", needs: [{ id: "235c" }, { id: "236r" }], why: "Test whether L still empties if private wealth over GDP rises at the rate recent UK history suggests.", files: "results/wealth-growth/; nothing under model/." },
     { id: "238c", lane: "G", at: 0, len: 2, st: "hold", t: "Test a commitment brake: can any rule that limits committed replacement move political failure?", needs: [{ id: "235c" }], why: "229c found the pause p cannot undo a cut already committed, so no setting of p or n moves political failure.", files: "results/commitment-brake/ (driver, report, csv); nothing und…" },
     { id: "239c", lane: "G", at: 0, len: 1, st: "hold", t: "Locate the political-success boundary properly: x between 2% and 5%, 1,000 paths", needs: [{ id: "235c" }], why: "The screen brackets the 75% line between x of 2% and 5% (household) and between 1% and 2% (legacy), on 200 paths where one path is half a point.", files: "results/boundary/ (driver, report, npz kept under 10 MB; thi…" },
-    { id: "240c", lane: "6", at: 0, len: 1, st: "ready", t: "Political failure by the size of the shortfall, beside the binary measure", needs: [], why: "The 75% test counts a path as a political failure if any committed replacement goes unmet in 100 years, a binary.", files: "results/screening/ (new driver sweep_series4.py, household_s…" }
+    { id: "240c", lane: "6", at: 0, len: 1, st: "ready", t: "Political failure by the size of the shortfall, beside the binary measure", needs: [], why: "The 75% test counts a path as a political failure if any committed replacement goes unmet in 100 years, a binary.", files: "results/screening/ (new driver sweep_series4.py, household_s…" },
+    { id: "241c", lane: "5", at: 0, len: 2, st: "ready", t: "The I1 identity fails at max_mid and median_high in a final-size market-path run: find why and fix", needs: [], why: "In the first final-size run with market paths (run 46885921300), the points `max_mid` and `median_high` stopped with \"I1 fails: the book's family value is not the class total, or its pension is not the pension balance\", so the merged file covers only three of the five grid points and no final run could be accepted.", files: "model/model_v3/runner/arm.py (and the file of a fault, if (b…" },
+    { id: "242c", lane: "G", at: 0, len: 2, st: "hold", t: "Dashboard: an all-outputs tab for a full run (every output id, drill-down)", needs: [{ id: "232c" }], why: "The headline tab (232c) shows five outputs.", files: "results/dashboard/ (builder, page, report, test in tests/pro…" },
+    { id: "243c", lane: "G", at: 0, len: 1, st: "author", t: "Should the named schedules be chosen on market paths? (decision first, then a rerun)", needs: [], why: "The named schedules (S_low, S_central, S_high) are found by a feasibility map.", files: "Nothing until the author decides; then model/model_v3/runner…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });

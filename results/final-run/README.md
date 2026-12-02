@@ -6,6 +6,7 @@
 |---|---|---|---|---|
 | `results/final-run/2026-11-29-run2/` | 203c | 46250340949 | `66b851b2` | **current** |
 | `results/final-run/2026-11-29-run3/` | 212c | 46291247976 | `7338ea5e` | reproduces the current record (same bytes); does not replace it |
+| `results/final-run/2026-12-02-run4/` | none (guru, author asked) | 46885921300 | `465687b` | market paths; 2 of 5 points fail I1 (briefed as 241c); **not a baseline** |
 | `results/final-run/` (the three files `outputs.json`, `run-record.md`, `validation.md`) | 181c | 46155421750 | `2646dab` | superseded |
 | `results/194c-final-run/` | 194c | 46193582590 | `40203d6` | superseded |
 | `results/194c-final-run/base-main-6fbce5a/` (same-code base under the old S_central rule) | 194c | 46197454313 | `6fbce5a` | superseded |
