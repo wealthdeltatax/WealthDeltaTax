@@ -101,3 +101,9 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Instruction: 221c part A ends "set Status to `review` and stop"; `AGENTS.md` Auto-merge speaks only of a finished brief.
 - Happened: not clear whether part A's report should reach `main` before the guru reads it; left on the branch.
 - Cost: none yet; the guru reads the branch. Suggest: a brief with parts says whether each part merges.
+
+### 2026-12-02 · 235c · code
+- Instruction: the `wdt-code` role skill stub (points to `AGENTS.md` and `docs/agents/code.md`).
+- Happened: `docs/agents/code.md` does not exist; the code guide is `project/agents/agent-code.md` (AGENTS.md and START_HERE.md name it). The stub's change-report path was stale the same way.
+- Cost: one failed lookup; the router in AGENTS.md recovered it.
+- Suggest: point the stub at `project/agents/agent-code.md` and `project/agents/change-report.md` (the stub changes only when the file it points to moves; this one moved).

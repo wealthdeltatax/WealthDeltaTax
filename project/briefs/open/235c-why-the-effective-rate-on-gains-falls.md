@@ -43,11 +43,26 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** block 0; block 1: `results/rate-trace/trace.py` re-runs x 1/5/10 (n 3, E0) via `core_run(full=True)`, writes `factors_by_decade.csv`; identity F1 x F2 x F3 x F4 = M1a/100 holds to 1e-16 (per path-year and path-decade)
-- **Next:** block 2: rate function and W/il distribution (years 1, 10, 30, 60, 100), growth law (c = 0.035 from `ctx`, return I-D1a 4.74, sd I-D1b 8.22, phi I-D1b2 0.3; find register ids/lines for c), then block 3 (lumpiness, M1b, M1c, answer)
-- **Decisions:** F1 = wbase/gdp, F2 = wgain/gain, F3 = gain/wbase, F4 = wdt_bn/wgain (pooled = ratio of sums; median/mean over paths of decade sums); median of products is not product of medians, so the 1e-6 check is on pooled and per path
-- **Gotchas:** 20% of path-years have no gain (F2, F4 undefined), identity read on decade sums there; W0+delta = W1 reproduces wgain to 6e-16; Raw field is `.base`, not `.b`
-- **Resume:** `git log origin/main..HEAD`; `NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/rate-trace/trace.py`
-- **Not run:** tests/project, items 2 to 6
-- **State:** block 1
+- **Done:** all six design items; report `results/rate-trace/report.md`, driver `trace.py`, 10 CSVs, `summary.json`; `tests/project` 88 passed
+- **Next:** the author reads the answer (b) and the "For the author" list; guru reviews
+- **Decisions:** answer (b) with (a) as mechanism, no fault; x 1/5/10 give identical M1a (x acts on M1d, L, S only); pooled = ratio of sums
+- **Gotchas:** household arm does not read c (I-D14c) and I-D1a only centres deviations; 14 lines x 10 phases is a thin distribution
+- **Resume:** `NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/rate-trace/trace.py` (about 1 min)
+- **Not run:** model tests (no model change, per the brief)
+- **State:** finished; branch pushed, not merged (NEEDS THE AUTHOR: outcome b)
 <!-- progress:end -->
+
+```
+Change report
+- Task: brief 235c, why the effective rate on gains falls (rate trace, no model change)
+- Files changed: results/rate-trace/report.md (findings), trace.py (driver), 10 CSVs and summary.json (tables); project/briefs/open/235c (notes); project/agents/friction-log.md (one entry)
+- What is different now: a traced answer to the falling rate: (b) with (a) as the mechanism; no fault found. Top lines slide down the schedule because their wealth grows slower than GDP per head (rate effect -7.4 pp of the -11.4 pp fall in the weighted rate); entrants at low rates add -4.0 pp.
+- New or changed interfaces: none (one analysis script, run from the repo root)
+- Acceptance criteria: factor table by decade for x 1, 5, 10, product equals M1a/100 to 1.1e-16 per path-year and 3.6e-17 per path-decade (limit 1e-6): met. Rate function, argument, c and return values with register ids and file lines: met. Answer b and a not-traced list: met. Sensitivity of wealth over GDP to return and c as arithmetic, flagged for the author: met (report section 3). tests/project: 88 passed.
+- Deviations from the brief: none. Findings that differ from the brief's premises: c (I-D14c) is not read by the household arm; x does not change M1a, so the three points are identical for items 1 to 4; the Goal's 3.6% to 1.3% is a cross-path median (mean 3.9% to 2.4%).
+- Risks / follow-ups: for the author, whether the 0.94% real gain on financial wealth and pension (5.2% return less 4.26% yield consumed), the 1.0% saving ratio and the base not including yield are intended. I-D14c's register text (read by M1a and M2) is out of step with the household arm: a guru or writing item. Mean-over-paths M1c and L are dominated by a minority of paths (decade 10: L median 0, mean 474% of GDP). Not traced: a 0.16 pp growth gap, the Goal's 0.33% and 8% figures, the UK wealth over GDP path, Route D in non-death years.
+- Instruction friction: one entry (the wdt-code skill stub points to docs/agents/code.md, which does not exist)
+- Verification: tests/project 88 passed; identity and reconstruction asserted in trace.py; the fresh base point matches the saved household_series.npz M1a decade means. No model tests (no model change).
+- Overview sections likely needing an update: none until the author decides on (b)
+- Commit / branch: see git log, brief/235c-rate-trace; not merged: NEEDS THE AUTHOR (the brief's outcome b is a flag for the author)
+```
