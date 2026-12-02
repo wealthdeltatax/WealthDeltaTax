@@ -1,247 +1,257 @@
 {
- "x": {
-  "name": "yearly cut x",
-  "definition": "The planned cut of each tax, as a percentage of its original receipts, made every year once the fill period is over.",
-  "ref": "model-specs/swf-redesign.md section 1 and 6"
- },
- "n": {
-  "name": "long-reserve multiple n",
-  "definition": "Years of already-replaced revenue (plus the next step) that the long reserve is sized to hold: L* = max(3 A, n (D + next step)). n = 0 is the plain 3 A target.",
-  "ref": "model-specs/swf-redesign.md section 4"
- },
- "p": {
-  "name": "pause level p",
-  "definition": "New cuts pause while the long reserve L is below the fraction p of its target L* at year end. Central 0.75.",
-  "ref": "model-specs/swf-redesign.md section 4"
- },
- "o": {
-  "name": "running cost o",
-  "definition": "All recurring running costs of the fund as basis points of its assets a year (20 bp central, tested from 5 to 55).",
-  "ref": "model-specs/swf-redesign.md section 3"
- },
- "S": {
-  "name": "short reserve S",
-  "definition": "The fund's first line: pays refunds only, is never diverted. Its target S* is a multiple of the reserve unit A.",
-  "ref": "model-specs/swf-redesign.md section 3"
- },
- "L": {
-  "name": "long reserve L",
-  "definition": "The fund's second line: backs S when S is empty, absorbs the cost of tax cuts already made and lets the planned cut go ahead when revenue is short.",
-  "ref": "model-specs/swf-redesign.md section 4"
- },
- "L*": {
-  "name": "long-reserve target L*",
-  "definition": "The target of L: the larger of 3 A and n times (revenue already replaced plus the next planned step).",
-  "ref": "model-specs/swf-redesign.md section 4"
+ "75% line": {
+  "definition": "The closure test: the fund-closed share must be at least 75%. Drawn on the fund-closed chart only, never on political failure.",
+  "name": "the 75% line",
+  "ref": "model-specs/swf-redesign.md section 11"
  },
  "A": {
-  "name": "reserve unit A",
   "definition": "A pound amount a year (real) that sizes the reserves: S* = s A, the cap is (s + l) A. Tied to net receipts.",
+  "name": "reserve unit A",
   "ref": "model-specs/swf-redesign.md section 2"
  },
  "D": {
-  "name": "replaced revenue D",
   "definition": "Receipts forgone each year from taxes already replaced (M1d). It is a negative part of the net fiscal effect M1.",
+  "name": "replaced revenue D",
   "ref": "model-specs/metrics.md M1"
  },
- "T(q)": {
-  "name": "replacement time T(q)",
-  "definition": "The first year in which the share q of a group of taxes (the six, or all nine), weighted by receipts, has been replaced. Median with p10 to p90 over the paths that reach it.",
-  "ref": "model-specs/swf-redesign.md section 9; model-specs/metrics.md P8"
- },
- "six": {
-  "name": "the six taxes",
-  "definition": "Corporation tax, council tax, business rates, capital gains tax, inheritance tax and stamp duties: the taxes replaced first.",
-  "ref": "model-specs/metrics.md M1e"
- },
- "all nine": {
-  "name": "all nine taxes",
-  "definition": "The six taxes plus income tax, NICs and VAT, which are replaced in a second phase once the six are done.",
-  "ref": "model-specs/swf-redesign.md section 6"
- },
- "fill year": {
-  "name": "fill year",
-  "definition": "The year the reserve (S, L, or both) first reaches its target. No cut is made before both have filled, once.",
-  "ref": "model-specs/swf-redesign.md section 4; model-specs/metrics.md P9"
- },
  "E0": {
-  "name": "no extra cut (E0)",
   "definition": "Surplus above target stays in L; only the planned cut is made.",
+  "name": "no extra cut (E0)",
   "ref": "model-specs/swf-redesign.md section 6"
  },
  "E1": {
-  "name": "extra cut: all surplus (E1, limit case)",
   "definition": "All surplus above the cap is turned into a further permanent cut. Shown as a limit case, not central.",
+  "name": "extra cut: all surplus (E1, limit case)",
   "ref": "model-specs/swf-redesign.md section 5 and 6"
  },
  "E2": {
-  "name": "extra cut: five-year mean (E2)",
   "definition": "The extra cut is the trailing five-year mean of the surplus.",
+  "name": "extra cut: five-year mean (E2)",
   "ref": "model-specs/swf-redesign.md section 6"
  },
  "E3": {
-  "name": "extra cut: only if L stays at target (E3)",
   "definition": "The surplus is used for an extra cut only if L would still meet its new target afterwards.",
+  "name": "extra cut: only if L stays at target (E3)",
   "ref": "model-specs/swf-redesign.md section 6"
  },
- "extra cut": {
-  "name": "extra cut",
-  "definition": "A further permanent cut funded by the surplus above the cap, on top of the planned yearly cut x. Cases E0 to E3.",
-  "ref": "model-specs/swf-redesign.md section 6"
+ "GDP index": {
+  "definition": "Real GDP relative to year 1; the same on every point of an arm (one seed).",
+  "name": "GDP index",
+  "ref": "model-specs/metrics.md M1"
  },
- "fund failure": {
-  "name": "fund failure",
-  "definition": "A refund or operating cost is left unpaid after S and L are used. The 75% closure line applies to it. Separate from political failure.",
-  "ref": "model-specs/swf-redesign.md section 3 and 11"
- },
- "political failure": {
-  "name": "political failure",
-  "definition": "Tax already cut is not replaced because L is empty. It is not fund failure: the refund guarantee is still met. No 75% line is drawn on it.",
-  "ref": "model-specs/swf-redesign.md section 3 and 11"
- },
- "fund closed": {
-  "name": "fund closed share",
-  "definition": "The share of paths with no fund failure. The 75% closure test is met when it is at least 75%.",
-  "ref": "model-specs/swf-redesign.md section 11"
- },
- "75% line": {
-  "name": "the 75% line",
-  "definition": "The closure test: the fund-closed share must be at least 75%. Drawn on the fund-closed chart only, never on political failure.",
-  "ref": "model-specs/swf-redesign.md section 11"
- },
- "paused years": {
-  "name": "paused years",
-  "definition": "Years in which new cuts pause because L is below the fraction p of its target.",
-  "ref": "model-specs/swf-redesign.md section 4; model-specs/metrics.md P12"
- },
- "backstop draw": {
-  "name": "L backstop draw",
-  "definition": "The amount L pays for refunds that exceed S, as a percentage of GDP.",
-  "ref": "model-specs/swf-redesign.md section 3; model-specs/metrics.md P13"
+ "L": {
+  "definition": "The fund's second line: backs S when S is empty, absorbs the cost of tax cuts already made and lets the planned cut go ahead when revenue is short.",
+  "name": "long reserve L",
+  "ref": "model-specs/swf-redesign.md section 4"
  },
  "L below target": {
-  "name": "L below target",
   "definition": "L is below its target L* at year end. L backs S and protects committed replacement, so it is a warning, not a failure.",
+  "name": "L below target",
   "ref": "model-specs/swf-redesign.md section 3"
  },
+ "L draws": {
+  "definition": "What the long reserve pays out in the year, split by use: refunds, topping up the short reserve, committed replacement, and the plan. Median over the paths, real £bn.",
+  "name": "long-reserve draws, by use",
+  "ref": "results/screening/report_series3.md"
+ },
+ "L*": {
+  "definition": "The target of L: the larger of 3 A and n times (revenue already replaced plus the next planned step).",
+  "name": "long-reserve target L*",
+  "ref": "model-specs/swf-redesign.md section 4"
+ },
  "M1": {
-  "name": "net fiscal effect M1",
   "definition": "Government revenue, net: M1 = M1a + M1b + M1c - M1d, as a percentage of GDP.",
+  "name": "net fiscal effect M1",
   "ref": "model-specs/metrics.md M1"
  },
  "M1a": {
-  "name": "wealth tax, net of refunds (M1a)",
   "definition": "Individual wealth tax paid minus refunds paid.",
+  "name": "wealth tax, net of refunds (M1a)",
   "ref": "model-specs/metrics.md M1"
  },
  "M1b": {
-  "name": "corporate levy (M1b)",
   "definition": "The corporate levy.",
+  "name": "corporate levy (M1b)",
   "ref": "model-specs/metrics.md M1"
  },
  "M1c": {
-  "name": "fund income (M1c)",
   "definition": "Fund income minus fund retention.",
+  "name": "fund income (M1c)",
   "ref": "model-specs/metrics.md M1"
  },
  "M1d": {
-  "name": "replaced receipts (M1d)",
   "definition": "The receipts forgone from the taxes already replaced, summed over those taxes. Shown as a negative part; the same series as D.",
+  "name": "replaced receipts (M1d)",
   "ref": "model-specs/metrics.md M1"
  },
- "relief": {
-  "name": "relief",
-  "definition": "What is available to retire taxes: R = M1a + M1b + M1c.",
-  "ref": "model-specs/metrics.md P2"
+ "P6": {
+  "definition": "The fund's assets as a share of GDP at years 10, 25, 50 and 100.",
+  "name": "public wealth P6",
+  "ref": "model-specs/metrics.md P6"
  },
- "refunds due": {
-  "name": "refunds due",
-  "definition": "Gross refunds owed in the year, in real pounds (billions), paid first from S, then L.",
+ "S": {
+  "definition": "The fund's first line: pays refunds only, is never diverted. Its target S* is a multiple of the reserve unit A.",
+  "name": "short reserve S",
   "ref": "model-specs/swf-redesign.md section 3"
  },
- "paid": {
-  "name": "refunds paid",
-  "definition": "The part of refunds due that S and L actually paid, in real pounds (billions).",
-  "ref": "model-specs/swf-redesign.md section 3"
+ "T(q)": {
+  "definition": "The first year in which the share q of a group of taxes (the six, or all nine), weighted by receipts, has been replaced. Median with p10 to p90 over the paths that reach it.",
+  "name": "replacement time T(q)",
+  "ref": "model-specs/swf-redesign.md section 9; model-specs/metrics.md P8"
  },
- "unpaid": {
-  "name": "refunds unpaid",
-  "definition": "The part of refunds due left unpaid after S and L, in real pounds (billions). Any unpaid refund is a fund failure.",
-  "ref": "model-specs/swf-redesign.md section 3"
- },
- "GDP index": {
-  "name": "GDP index",
-  "definition": "Real GDP relative to year 1; the same on every point of an arm (one seed).",
-  "ref": "model-specs/metrics.md M1"
- },
- "market return": {
-  "name": "market return",
-  "definition": "The yearly return on the market, per path; the same on every point of an arm (one seed).",
-  "ref": "results/screening/report.md"
- },
- "p10": {
-  "name": "p10",
-  "definition": "The 10th percentile over the 200 paths: one path in ten is below it.",
-  "ref": "results/screening/report.md"
- },
- "median": {
-  "name": "median",
-  "definition": "The middle value over the 200 paths.",
-  "ref": "results/screening/report.md"
- },
- "p90": {
-  "name": "p90",
-  "definition": "The 90th percentile over the 200 paths: one path in ten is above it.",
-  "ref": "results/screening/report.md"
- },
- "limit case": {
-  "name": "limit case",
-  "definition": "A case shown to mark an extreme, not a recommended or central setting (E1).",
+ "all nine": {
+  "definition": "The six taxes plus income tax, NICs and VAT, which are replaced in a second phase once the six are done.",
+  "name": "all nine taxes",
   "ref": "model-specs/swf-redesign.md section 6"
  },
+ "backstop draw": {
+  "definition": "The amount L pays for refunds that exceed S, as a percentage of GDP.",
+  "name": "L backstop draw",
+  "ref": "model-specs/swf-redesign.md section 3; model-specs/metrics.md P13"
+ },
+ "below target": {
+  "definition": "Share of paths in which a reserve is below its target in the year (or, for the empty line, at zero). The targets are S* for the short reserve and L* for the long reserve.",
+  "name": "share of paths below target",
+  "ref": "results/screening/report_series3.md"
+ },
  "cover": {
-  "name": "refund cover",
   "definition": "The balance at the start of the year divided by that year's gross refunds due: years of this year's refunds the balance would pay. A one-year stress ratio, not a solvency guarantee.",
+  "name": "refund cover",
   "ref": "results/screening/report.md"
  },
  "cover n": {
-  "name": "share of paths with no refund due",
   "definition": "Share of paths with no refund due in the year. Cover is then undefined, so the cover ratio is shown for the remaining paths.",
+  "name": "share of paths with no refund due",
   "ref": "results/screening/report.md"
  },
- "tax mix": {
-  "name": "tax mix",
-  "definition": "Total tax over GDP and its split by head: wealth tax net of refunds, corporate levy, fund income, the nine existing taxes and the rest.",
-  "ref": "results/screening/report.md"
+ "extra cut": {
+  "definition": "A further permanent cut funded by the surplus above the cap, on top of the planned yearly cut x. Cases E0 to E3.",
+  "name": "extra cut",
+  "ref": "model-specs/swf-redesign.md section 6"
+ },
+ "fill year": {
+  "definition": "The year the reserve (S, L, or both) first reaches its target. No cut is made before both have filled, once.",
+  "name": "fill year",
+  "ref": "model-specs/swf-redesign.md section 4; model-specs/metrics.md P9"
+ },
+ "fund closed": {
+  "definition": "The share of paths with no fund failure. The 75% closure test is met when it is at least 75%.",
+  "name": "fund closed share",
+  "ref": "model-specs/swf-redesign.md section 11"
+ },
+ "fund failure": {
+  "definition": "A refund or operating cost is left unpaid after S and L are used. The 75% closure line applies to it. Separate from political failure.",
+  "name": "fund failure",
+  "ref": "model-specs/swf-redesign.md section 3 and 11"
  },
  "household arm": {
-  "name": "household arm",
   "definition": "The model arm where households hold the wealth. Approximate: the state's class returns are replaced by the fund's asset return (216c).",
+  "name": "household arm",
   "ref": "results/screening/report.md"
- },
- "paths": {
-  "name": "paths",
-  "definition": "Simulated futures (200 per point). Shares are shares of these 200; the sweep is exploratory.",
-  "ref": "results/screening/report.md"
- },
- "P6": {
-  "name": "public wealth P6",
-  "definition": "The fund's assets as a share of GDP at years 10, 25, 50 and 100.",
-  "ref": "model-specs/metrics.md P6"
- },
- "trough": {
-  "name": "trough",
-  "definition": "The lowest value over the 100 years and the year it falls.",
-  "ref": "results/dashboard/report.md"
- },
- "needs 233c": {
-  "name": "needs 233c",
-  "definition": "This series is not in the saved data yet; brief 233c adds it and the placeholder switches on when a point holds it.",
-  "ref": "project/briefs/open/233c-sweep-series-targets-and-first-events.md"
  },
  "illustrative paths": {
-  "name": "illustrative paths",
   "definition": "Thin lines for 25 of the 200 paths on the five full-path points: illustrations, not a tail sample.",
+  "name": "illustrative paths",
   "ref": "results/screening/report.md"
+ },
+ "limit case": {
+  "definition": "A case shown to mark an extreme, not a recommended or central setting (E1).",
+  "name": "limit case",
+  "ref": "model-specs/swf-redesign.md section 6"
+ },
+ "market return": {
+  "definition": "The yearly return on the market, per path; the same on every point of an arm (one seed).",
+  "name": "market return",
+  "ref": "results/screening/report.md"
+ },
+ "median": {
+  "definition": "The middle value over the 200 paths.",
+  "name": "median",
+  "ref": "results/screening/report.md"
+ },
+ "n": {
+  "definition": "Years of already-replaced revenue (plus the next step) that the long reserve is sized to hold: L* = max(3 A, n (D + next step)). n = 0 is the plain 3 A target.",
+  "name": "long-reserve multiple n",
+  "ref": "model-specs/swf-redesign.md section 4"
+ },
+ "needs 233c": {
+  "definition": "The series for this item (the short reserve on its own, targets, flags, first events, corrected cover) is not in the saved data for this point, so it is not drawn. It switches on when the point holds the 233c series.",
+  "name": "needs the 233c series",
+  "ref": "project/briefs/open/233c (series3)"
+ },
+ "o": {
+  "definition": "All recurring running costs of the fund as basis points of its assets a year (20 bp central, tested from 5 to 55).",
+  "name": "running cost o",
+  "ref": "model-specs/swf-redesign.md section 3"
+ },
+ "p": {
+  "definition": "New cuts pause while the long reserve L is below the fraction p of its target L* at year end. Central 0.75.",
+  "name": "pause level p",
+  "ref": "model-specs/swf-redesign.md section 4"
+ },
+ "p10": {
+  "definition": "The 10th percentile over the 200 paths: one path in ten is below it.",
+  "name": "p10",
+  "ref": "results/screening/report.md"
+ },
+ "p90": {
+  "definition": "The 90th percentile over the 200 paths: one path in ten is above it.",
+  "name": "p90",
+  "ref": "results/screening/report.md"
+ },
+ "paid": {
+  "definition": "The part of refunds due that S and L actually paid, in real pounds (billions).",
+  "name": "refunds paid",
+  "ref": "model-specs/swf-redesign.md section 3"
+ },
+ "paths": {
+  "definition": "Simulated futures (200 per point). Shares are shares of these 200; the sweep is exploratory.",
+  "name": "paths",
+  "ref": "results/screening/report.md"
+ },
+ "paused years": {
+  "definition": "Years in which new cuts pause because L is below the fraction p of its target.",
+  "name": "paused years",
+  "ref": "model-specs/swf-redesign.md section 4; model-specs/metrics.md P12"
+ },
+ "political failure": {
+  "definition": "Tax already cut is not replaced because L is empty. It is not fund failure: the refund guarantee is still met. No 75% line is drawn on it.",
+  "name": "political failure",
+  "ref": "model-specs/swf-redesign.md section 3 and 11"
+ },
+ "refunds due": {
+  "definition": "Gross refunds owed in the year, in real pounds (billions), paid first from S, then L.",
+  "name": "refunds due",
+  "ref": "model-specs/swf-redesign.md section 3"
+ },
+ "relief": {
+  "definition": "What is available to retire taxes: R = M1a + M1b + M1c.",
+  "name": "relief",
+  "ref": "model-specs/metrics.md P2"
+ },
+ "six": {
+  "definition": "Corporation tax, council tax, business rates, capital gains tax, inheritance tax and stamp duties: the taxes replaced first.",
+  "name": "the six taxes",
+  "ref": "model-specs/metrics.md M1e"
+ },
+ "tax mix": {
+  "definition": "Total tax over GDP and its split by head: wealth tax net of refunds, corporate levy, fund income, the nine existing taxes and the rest.",
+  "name": "tax mix",
+  "ref": "results/screening/report.md"
+ },
+ "trough": {
+  "definition": "The lowest value over the 100 years and the year it falls.",
+  "name": "trough",
+  "ref": "results/dashboard/report.md"
+ },
+ "unpaid": {
+  "definition": "The part of refunds due left unpaid after S and L, in real pounds (billions). Any unpaid refund is a fund failure.",
+  "name": "refunds unpaid",
+  "ref": "model-specs/swf-redesign.md section 3"
+ },
+ "x": {
+  "definition": "The planned cut of each tax, as a percentage of its original receipts, made every year once the fill period is over.",
+  "name": "yearly cut x",
+  "ref": "model-specs/swf-redesign.md section 1 and 6"
  }
 }

@@ -80,17 +80,28 @@ def test_every_term_the_page_uses_is_in_the_glossary():
 def test_readouts_equal_the_saved_series(built):
     d = built
     r = point(d)
-    z, z2 = np.load(SCR / "household_series.npz"), np.load(SCR / "household_series2.npz")
-    for n in ("S_pct_gdp", "L_pct_gdp", "M1", "M1a", "M1b", "M1c", "D_pct_gdp"):
+    z, z2, z3 = (np.load(SCR / f"household_series{x}.npz") for x in ("", "2", "3"))
+    for n in ("L_pct_gdp", "M1", "M1a", "M1b", "M1c", "D_pct_gdp"):
         q = z[f"q/{KEY}/{n}"]
         for j, idx in enumerate(db.RDY):
             assert r["rd"][n][j] == pytest.approx([float(q[i][idx]) for i in range(3)], rel=1e-5, abs=1e-6), (n, idx)
-    for n in ("cover_S", "cover_SL", "tax_total_pct_gdp", "tax_wealth_pct_gdp"):               # series2, three values each (years 10, 50, 100 of the median)
+    for n, src in (("SL_pct_gdp", z[f"q/{KEY}/S_pct_gdp"]), ("S_pct_gdp", z3[f"q/{KEY}/S_short_pct_gdp"]),
+                   ("cover_S", z3[f"q/{KEY}/cover_S_fix"]), ("cover_SL", z3[f"q/{KEY}/cover_SL_fix"])):     # 233c: S alone, S + L, and the corrected cover
+        for j, idx in enumerate(db.RDY):
+            assert r["rd"][n][j] == pytest.approx([float(src[i][idx]) for i in range(3)], rel=1e-5, abs=1e-6), (n, idx)
+    for n in ("tax_total_pct_gdp", "tax_wealth_pct_gdp"):
         q = z2[f"q/{KEY}/{n}"]
         for j, idx in enumerate(db.RDY):
             assert r["rd"][n][j][1] == pytest.approx(float(q[1][idx]), rel=1e-5), (n, idx)
     assert np.array_equal(z2[f"q/{KEY}/tax_wealth_pct_gdp"], z[f"q/{KEY}/M1a"])                # the tax-mix wealth line is M1a
-    assert r["s2"] == 1 and len(r["covern"]) == len(d["years"])
+    assert r["s2"] == 1 and r["s3"] == 1 and len(r["covern"]) == len(d["years"])
+    assert r["rd"]["cover_S"][0][1] == pytest.approx(18.3, abs=0.05)                            # the corrected short-reserve cover at year 10 (report_series3)
+
+
+def test_old_s_series_is_s_plus_l_per_path():
+    z, z3 = np.load(SCR / "household_series.npz"), np.load(SCR / "household_series3.npz")
+    S, L, SL = (z3[f"full/{KEY}/S_short_pct_gdp"].astype(float), z[f"full/{KEY}/L_pct_gdp"].astype(float), z[f"full/{KEY}/S_pct_gdp"].astype(float))
+    assert np.abs(S + L - SL).max() < 0.01
 
 
 def test_m1_identity_on_each_path_of_the_full_path_points():
@@ -105,46 +116,51 @@ def test_m1_identity_on_each_path_of_the_full_path_points():
 def test_full_path_point_holds_exact_statistics(built):
     d = built
     r = point(d)
-    z = np.load(SCR / "household_series.npz")
-    S, L = z[f"full/{KEY}/S_pct_gdp"].astype(float), z[f"full/{KEY}/L_pct_gdp"].astype(float)
+    z, z3 = np.load(SCR / "household_series.npz"), np.load(SCR / "household_series3.npz")
+    S, L = z3[f"full/{KEY}/S_short_pct_gdp"].astype(float), z[f"full/{KEY}/L_pct_gdp"].astype(float)
     assert r["up"]["S"] == pytest.approx(float(np.mean(S[99] > S[49])), abs=1e-3) and r["npaths"] == 200
-    assert r["rd"]["SL_pct_gdp"][2][1] == pytest.approx(float(np.median((S + L)[49])), rel=1e-5)
+    assert r["rd"]["SL_pct_gdp"][2][1] == pytest.approx(float(np.median((S + L)[49])), rel=2e-3)
     t0 = r["t0"]
     assert r["trp"]["S"][0][1] == pytest.approx(float(np.median((S[t0 - 1:]).min(axis=0))), rel=1e-5)
     other = next(x for x in d["points"] if "full" not in x and "ser" in x)
     assert "up" not in other and "trp" not in other and other["tr"]["S"][0][1] >= other["t0"]
 
 
-def test_233c_series_switch_on_in_a_test_copy(tmp_path):
-    for f in ("household_points.json", "household_paths.npz", "household_series2.npz"):
-        shutil.copy(SCR / f, tmp_path / f)
-    z = dict(np.load(SCR / "household_series.npz"))
-    for n in db.OPT:
-        z[f"q/{KEY}/{n}"] = z[f"q/{KEY}/S_pct_gdp"] * 0.5
-    np.savez(tmp_path / "household_series.npz", **z)
-    p = np.load(SCR / "household_paths.npz")
-    pp = dict(p)
-    for ev in db.EVENTS:
-        pp[f"{KEY}/{ev}"] = np.arange(200, dtype=float) % 40 + 1
-    np.savez(tmp_path / "household_paths.npz", **pp)
-    page = tmp_path / "p.html"
+def test_series3_events_flags_and_draws_are_stored(built):
+    r = point(built)
+    z3 = np.load(SCR / "household_series3.npz")
+    assert r["sc"]["first_political"] == pytest.approx([float(v) for v in z3[f"scalar/{KEY}/first_political"]], rel=1e-5)
+    assert set(r["flags"]) == set(db.FLAG3) and set(r["draw"]) == set(db.DRAW3) and set(r["tgt"]) == {"S", "L"}
+
+
+def _page_text(folder, tmp_path, name):
+    page = tmp_path / name
     shutil.copy(DASH / "index.html", page)
-    db.write(page, db.build(tmp_path))
-    r = point(data_of(page))
-    assert all(n in r["ser"] for n in db.OPT) and set(r["ev"]) == set(db.EVENTS)
+    db.write(page, db.build(folder))
+    return page
+
+
+def test_233c_series_switch_on_and_off(tmp_path):
     sync = pytest.importorskip("playwright.sync_api")
+    off = tmp_path / "off"
+    off.mkdir()
+    for f in ("household_points.json", "household_paths.npz", "household_series.npz", "household_series2.npz"):     # a copy without series3
+        shutil.copy(SCR / f, off / f)
+    p_off, p_on = _page_text(off, tmp_path, "off.html"), _page_text(SCR, tmp_path, "on.html")
+    r_off = point(data_of(p_off))
+    assert "S_pct_gdp" not in r_off["ser"] and "s3" not in r_off and "SL_pct_gdp" in r_off["ser"]      # S + L is never offered as S
     with sync.sync_playwright() as pw:
         b = pw.chromium.launch()
         pg = b.new_page()
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
-        pg.goto("file://" + str(page))
+        pg.goto("file://" + str(p_off))
         pg.evaluate("st.view=5;render()")
         txt = pg.inner_text("#view")
-        assert "target line for the short reserve" not in txt and "first political failure" not in txt     # nothing left as a placeholder
-        assert "first political" in txt and "Needs 233c" not in txt
-        pg.goto("file://" + str(DASH / "index.html"))
+        assert "Needs 233c" in txt and "First events" not in txt
+        pg.goto("file://" + str(p_on))
         pg.evaluate("st.view=5;render()")
-        assert "Needs 233c" in pg.inner_text("#view") and "target line for the short reserve" in pg.inner_text("#view")
+        txt = pg.inner_text("#view")
+        assert "Needs 233c" not in txt and "First events" in txt and "first political failure" in txt
         assert not errs
         b.close()
