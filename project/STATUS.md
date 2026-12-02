@@ -1,6 +1,6 @@
 # Status board
 
-Maintained by the guru. Last updated 2026-12-02 (217c retired; 229c ready for Agent 6; 228c ready for Agent 3; 227c underway; 221c part B underway). Plan view: `project/lane-plan.html`.
+Maintained by the guru. Last updated 2026-12-02 (227c retired; 228c, 229c and 221c part B underway; Agent 4 free). Plan view: `project/lane-plan.html`.
 
 ## Where the project is
 The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range model: government revenue, taxpayer burden and non-payer savings, reported as ranges across labelled scenario axes, never a central forecast. The v3 build is merged (scaffold, pack, schedule and kernel, base, revenue, burden, support, sweeps, output layer, runner groups). The **household arm** (Scenario B: income, saving and class-return account; 14 payer lines; pension inside the assessed base, never sold in life; pension-secured lien; per-path market returns) is built and merged through 137c; the legacy 3.5% arm is a comparator only. The diagnosis (136c) found the household arm is not low for a reason of its own: the M2 gap is the legacy arm's volatility plus one denominator defect, and the P6 gap is the fund's return. Remaining before the first official run: 135c (per-path loose ends), 138c (M2 on total wealth, fund return as a safe or market axis), 139c (register rows: lien rate 2% real central, pension basis multiplier, housing gain, fund return), then 057c `--final`. OF1 and CK1 stay pending until the feasibility diagnostic (140c) and your ruling (089c). Scenario switches queued: top-tail stock and saving gradient (147c), pension withdrawal, heir floor and per-path GDP (148c); evidence for the last (146r) is in progress. Brief files are named `NNNx-slug.md`; the letter is the skill to open (g guru, w writing, c code, r research, s website/site/web).
@@ -12,7 +12,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent 1 (guru prime) | dashboard and population briefs written | review 224c, 225c, 221c part B, 217c stage 2; dispatch the convergence run after 221c part B |
 | Agent 2 | free |  |
 | Agent 3 | 228c (A provisional results dashboard, from the…) |  |
-| Agent 4 | 227c (Does population change the boundary? A sen…) |  |
+| Agent 4 | free |  |
 | Agent 5 | 221c (The household headline run carries market…) |  |
 | Agent 6 | 229c (Why do p and n move no outcome in the 217c…) |  |
 | OpenAI agent (notes only) | free |  |
@@ -23,6 +23,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 **Findings under review (2026-11-23):** 057c: one household evaluation 4.9 s at 20 paths, a full run hours to days (ruled: O1e at `median_mid` only; parallel evaluation is 150c). 140c: no schedule feasible under the household arm, even on a constant path; the cause is the six-phase death timing (M1a lumpy every fifth year), to be tested in 149c before you rule on the feasibility rule.
 
 ## Recently done
+- 2026-12-02: 227c retired (population: growth washes out, dilution moves no outcome; ageing and migrant flow need a model change and are untested).
 - 2026-12-02: 217c retired (screening sweep: with no extra cut the 75% line is crossed at x of 1 to 2% (legacy) and 2 to 3% (household); p and n move no outcome, to be traced in 229c). 228c reads the full data.
 - 2026-12-02: 226r retired (UK population evidence: principal projection peaks at 72.5m in 2054; no age on payer lines, so ageing likely needs a model change). 227c ready.
 - 2026-12-02: 224c (legacy refund floored; no legacy headline moves) and 225c (speed job manual only) retired. Population evidence (226r) and test (227c) written; dashboard recorded for after 217c stage 2.

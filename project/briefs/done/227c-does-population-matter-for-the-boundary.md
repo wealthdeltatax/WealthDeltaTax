@@ -1,6 +1,6 @@
 # 227: Does population change the boundary? A sensitivity test, no model change
 
-- **Status:** ready (226r retired)
+- **Status:** done; retired 2026-12-02 (guru review: criteria met as the brief allows; report read, merged by the guru on the author's word, PR #17 full run passed)
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 1

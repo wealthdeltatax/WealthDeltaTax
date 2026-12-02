@@ -672,3 +672,7 @@ W4 (116c) found the design note wrong on one point: the sale routes did not cap 
 - Surprise: p (0.5 to 1.0) and n (0 to 5) move no outcome measure although the n term sets L* in up to 86% of years and pauses are common. Untraced; 229c (Agent 6) finds whether the outcome measures cannot see them by construction or they are inert.
 - `results/screening/` is 45 MB of `.npz` in the repository (.git is 299 MB); kept because the dashboard reads them; a size rule is a question for the author.
 - 228c now reads the full data on `main`, with the yearly series live.
+
+## 2026-12-02: 227c retired (population sensitivity)
+- At one 217c point (x 2%), no model change: uniform growth is invariant to 7e-7 once the Rich List (a fixed £784bn and 350 members) is scaled with it; unscaled it moves political failure 0.5 to 1.0 points. A static zero-wealth dilution bound (+5% to +41% adults) moves no timing or failure share; per-adult fund falls up to 29% (arithmetic); the household arm's L backstop draw moves up to 14% (untraced). Ageing and a yearly migrant flow need a model change (lines carry no age, no entry flow); untested. GB adult population: 55.1m (2024), 60.3m (2049), 60.6m (2074), 55.4m (2124); 65+ share of 16+ 23%, 29%, 34%, 39%; 80+ 6%, 11%, 14%, 18%. Migration variants not held.
+- Author's choice pending: no population setting or model brief now (guru recommendation: revisit before the first official run, or if a paper needs it). Dashboard labels "per adult, stationary population".
