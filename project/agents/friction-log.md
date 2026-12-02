@@ -101,3 +101,8 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Instruction: 221c part A ends "set Status to `review` and stop"; `AGENTS.md` Auto-merge speaks only of a finished brief.
 - Happened: not clear whether part A's report should reach `main` before the guru reads it; left on the branch.
 - Cost: none yet; the guru reads the branch. Suggest: a brief with parts says whether each part merges.
+
+### 2026-12-02 · 232c · code
+- Instruction: step 0 of 232c, run the household `quick` headline run (about 20 minutes) on main, `--workers 1`.
+- Happened: I committed the brief's progress block while the unsplit run was going. The run stamps `git_sha` (HEAD) in each unit; the plan unit had the old sha and the later units the new one, so the merge refused (`header field git_sha`) after 19 minutes. An unsplit run holds its units in memory, so nothing was left to merge.
+- Cost: one 19-minute run lost and rerun. Suggest: `agent-code.md` (Running tests or Limits of a session) says "no commit, checkout or rebase while a model run is going; editing files is fine, `git_sha` is HEAD only".
