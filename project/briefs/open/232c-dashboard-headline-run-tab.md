@@ -37,11 +37,24 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** branch brief/232c-headline-run-tab from main 6b52241; step 0 run started (quick, household, workers 1, run-date 2026-01-01) in the session.
-- **Next:** when the run ends, commit outputs.json + report line under results/household-headline/quick; then build the tab (build.py, index.html, glossary.json, tests, headless, screenshots, report).
-- **Decisions:**
-- **Gotchas:** NPY_DISABLE_CPU_FEATURES=X86_V4 must be set before numpy imports; 2 cores, 7 GB.
-- **Resume:** if results/household-headline/quick/outputs.json is missing, rerun the step-0 command from model/ (about 20 minutes).
-- **Not run:** everything after step 0.
-- **State:** in progress
+- **Done:** step 0 run (quick, household, 1000 paths, seed 20261118) at fd5e289 = main 6b52241 plus a documents-only commit; outputs.json and report in results/household-headline/quick; Headline run tab, glossary (15 entries), 5 tests, headless check, screenshots, report; revenue view three-year mean of M1a.
+- **Next:** none for this brief.
+- **Decisions:** the tab is shown only when the builder is given --headline; no median, plain M2b share or M15b by year in the file, so the tab states each and computes none; table cells carry the file's values (4 significant digits shown).
+- **Gotchas:** no commit, checkout or rebase while a model run is going (git_sha is HEAD; a commit mid-run made the first run fail to merge after 19 minutes; friction log).
+- **Resume:** none.
+- **Not run:** no model run beyond step 0; tests/model not touched.
+- **State:** finished, merged
 <!-- progress:end -->
+
+Change report
+- Task: 232c, dashboard tab for the headline run (burden, tolerant zone, liquidity timing), with the three-year mean of M1a in the revenue view
+- Files changed: `results/household-headline/quick/outputs.json`, `report.md` (step 0 run); `results/dashboard/build.py` (--headline, --headline-commit, `headline()`); `index.html` (Headline run tab, M1a three-year mean); `glossary.json` (15 entries); `check_headless.py` (numbers on the tab equal the file); `report.md`, `screenshots/` (light and dark Headline run, revenue); `tests/project/tools/test_dashboard_build.py` (5 tests); `project/agents/friction-log.md`; `project/brief-suggestions.md`
+- What is different now: the page has a Headline run tab (when built with the outputs file) showing, for the low, central and high schedule: M2 and M2b by wealth band, M1 and its parts, M15b by wealth band, M7c and M7d over the declaration ratio with their bands, the M7 cell, the `n_left_out` counts, and a list of what the run does not hold. The revenue view has a second M1a line, the centred three-year mean.
+- New or changed interfaces: `python -I results/dashboard/build.py results/screening --commit a9fc1a7 --headline results/household-headline/quick/outputs.json --headline-commit fd5e289`
+- Acceptance criteria: (1) each measure shown, three values per measure equal the file: met, listed in `results/dashboard/report.md`, tested row by row and on screen (288 numbers per schedule); (2) every term has a glossary entry, no console error headless, screenshots saved: met; (3) a missing output is stated on the tab: met (median, plain M2b share of income, M15b by year). Not as asked: the author asked for p10, median and p90; the file holds p10, mean and p90 and the mean is `no_central` in 683 of 1245 cells, so there is no median to show (follow-up in `project/brief-suggestions.md`).
+- Deviations from the brief: none. The run was made twice (a commit during the first run made the units disagree on `git_sha`; friction log).
+- Risks / follow-ups: the run is quick size and 0 of 5 points met their calibration target, so the numbers are for the page, not for acceptance; the median and M2b gaps need a guru decision (brief-suggestions entry); the M7 range semantics (lo to hi) are shown as the file labels them and not interpreted.
+- Instruction friction: one entry added (no commit during a model run).
+- Verification: `python -m pytest tests/project -q` 93 passed; `check_headless.py` all checks passed, 0 failures, both colour schemes, all 11 views; `check_agent_docs.py` and `build_lane_plan.py --check` pass; no model code or data changed since main 6b52241 (model diff 0 lines), `tests/model` not run.
+- Overview sections likely needing an update: dashboard (new tab, `--headline`)
+- Commit / branch: see the merge commit on main; branch brief/232c-headline-run-tab
