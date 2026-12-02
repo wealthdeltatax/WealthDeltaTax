@@ -39,11 +39,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
+- **Done:** block 0 (branch brief/244-l-diagnostics, skeleton)
+- **Next:** read sweep_series3.py and report_series4.md (240c measure); block 1 = item 1 (L bridge) with equality check vs household_series*.npz
 - **Decisions:**
 - **Gotchas:**
-- **Resume:**
+- **Resume:** branch brief/244-l-diagnostics; no driver yet
 - **Not run:**
-- **State:** ready
+- **State:** in progress
 <!-- progress:end -->
