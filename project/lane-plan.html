@@ -264,7 +264,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "2", name: "Agent 2", note: "" },
     { id: "3", name: "Agent 3", note: "230c (Dashboard v2)" },
     { id: "4", name: "Agent 4", note: "" },
-    { id: "5", name: "Agent 5", note: "221c (The household headline run carries market…), then 234c" },
+    { id: "5", name: "Agent 5", note: "234c (A path with no payer is left out of a burd…)" },
     { id: "6", name: "Agent 6", note: "233c (Save the reserve targets, L draws and firs…)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "" },
@@ -274,11 +274,10 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-    { id: "221c", lane: "5", at: 0, len: 2, st: "review", t: "The household headline run carries market risk", needs: [], why: "Author, 2026-12-01: the steady growth assumption is useful for modelling but not realistic, and S must be stress tested.", files: "Part A: results/household-headline/, project/brief-suggestio…" },
     { id: "230c", lane: "3", at: 0, len: 1, st: "ready", t: "Dashboard v2: household only, a glossary, a fund-balance view and a revenue view", needs: [], why: "Author, 2026-12-02: the legacy arm is redundant and inaccurate, the page is full of unexplained abbreviations, and the fund balances and revenue are not shown.", files: "results/dashboard/ (index.html, build.py, glossary.json, rep…" },
-    { id: "232c", lane: "G", at: 0, len: 1, st: "hold", t: "Dashboard tab for the headline run: burden, tolerant zone, liquidity timing", needs: [{ id: "221c" }], why: "Author, 2026-12-02: wants, besides the sweep's fund measures, the headline outputs of one run: taxpayer burden (share of wealth M2, share of income M2b, by wealth band), the tolerant zone (M7c, the declaration curve, and M7d, the lost refund protection) and the liquidity timing of the cap (M15b), with revenue.", files: "results/dashboard/ (build.py, index.html, glossary.json, rep…" },
+    { id: "232c", lane: "G", at: 0, len: 1, st: "hold", t: "Dashboard tab for the headline run: burden, tolerant zone, liquidity timing", needs: [{ id: "230c" }], why: "Author, 2026-12-02: wants, besides the sweep's fund measures, the headline outputs of one run: taxpayer burden (share of wealth M2, share of income M2b, by wealth band), the tolerant zone (M7c, the declaration curve, and M7d, the lost refund protection) and the liquidity timing of the cap (M15b), with revenue.", files: "results/dashboard/ (build.py, index.html, glossary.json, rep…" },
     { id: "233c", lane: "6", at: 0, len: 1, st: "ready", t: "Save the reserve targets, L draws and first-event years in the screening sweep (household arm)", needs: [], why: "The fund view must show S and L against their own targets and the first year each event happens, not only balances.", files: "results/screening/ (new driver sweep_series3.py, new .npz, r…" },
-    { id: "234c", lane: "5", at: 0, len: 1, st: "hold", t: "A path with no payer is left out of a burden cell and counted", needs: [{ id: "221c" }], why: "With market paths on, one path in 1,000 can have no paying line in the transition window, so its burden is nan, the cell comes out empty at `quick`, and a `final` run would refuse.", files: "model/model_v3/out/assemble.py, tests/model/model_v3/ (one t…" }
+    { id: "234c", lane: "5", at: 0, len: 1, st: "ready", t: "A path with no payer is left out of a burden cell and counted", needs: [], why: "With market paths on, one path in 1,000 can have no paying line in the transition window, so its burden is nan, the cell comes out empty at `quick`, and a `final` run would refuse.", files: "model/model_v3/out/assemble.py, tests/model/model_v3/ (one t…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });

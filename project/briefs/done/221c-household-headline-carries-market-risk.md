@@ -1,6 +1,6 @@
 # 221: The household headline run carries market risk
 
-- **Status:** review; part B done 2026-12-02 on `brief/221-household-headline`, not merged: one item for the guru (empty cells at 1,000 paths); pull request 20, CI green
+- **Status:** done; retired 2026-12-02 (guru review: criteria met; pre-merge CI green; rulings: no-payer path left out and counted, 234c; comparator label line accepted)
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2

@@ -42,8 +42,8 @@
     "E": ""
   },
   "agent1": {
-    "now": "231c retired; reviewing 221c part B (rulings given); dashboard v2 briefs 230c, 233c ready",
-    "next": "merge 221c part B (PR #20) once main is in; dispatch the convergence run; release 232c; review 230c and 233c"
+    "now": "221c retired; dashboard v2 briefs 230c, 232c, 233c written",
+    "next": "dispatch the convergence run after the merge; review 230c, 232c, 233c, 234c"
   },
   "todo": [
     {

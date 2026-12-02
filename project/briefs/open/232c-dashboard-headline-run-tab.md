@@ -1,8 +1,8 @@
 # 232: Dashboard tab for the headline run: burden, tolerant zone, liquidity timing
 
-- **Status:** hold; waits for 221c part B
+- **Status:** hold; waits for 230c (same dashboard files)
 - **Agent:** none
-- **Needs:** 221c
+- **Needs:** 230c
 - **Length:** 1
 - **Author/date:** K. Ogata with the guru, 2026-12-02
 - **Depends on:** 221c part B (the headline household run with market paths), 228c and 230c (the page)
