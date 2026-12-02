@@ -39,7 +39,7 @@ Source, tests and tools under `model/`, `project/tools/` and `tests/`, and git f
   | Before the push, if the change touches model code | `rough` (about 1.5 min on 2 cores): exits 0, writes `outputs.json`, no I1 error | 1.5 min |
   | A wider check | the model suite without the slow tests (`-m "not slow"`) | about 3 min |
   | Before merge, once | the standard checks on GitHub, from a pull request on the final commit (create it with `gh api .../pulls`, not `gh pr create`), not locally | CI about 11 to 12 min |
-  | After the push, not waited for | `quick` (`run_split_quick`) and `speed` (`run_speed`) dispatched on the branch; run ids into the change report as "started, not read" | about 1 h and 15 min, in the background |
+  | After the push, not waited for | `fast` starts by itself on the pull request; `speed` (`run_speed`) dispatched on the branch; run ids into the change report as "started, not read" | `fast` about 17 min, `speed` about 15 min, in the background |
   | Only when the author asks | convergence, smoke, accept, final-size and split runs | hours |
 
   `test_converge.py`, `test_heads_only.py` and the smoke test run full evaluations (minutes each) and belong to the last row. For a change that touches no file the numpy path imports, run the named subset and say so in the report. Do not rerun a pass because the rebase brought in only documents (`AGENTS.md` Tests rule 1).

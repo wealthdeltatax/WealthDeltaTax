@@ -268,7 +268,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "6", name: "Agent 6", note: "239c (Locate the political-success boundary prop…), then 240c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "" },
-    { id: "G", name: "Held", note: "" }
+    { id: "G", name: "Held", note: "245c (Rename the runs, jobs and sizes so each na…)" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
@@ -280,7 +280,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "240c", lane: "6", at: 0, len: 1, st: "ready", t: "Political failure by the size of the shortfall, beside the binary measure", needs: [], why: "The 75% test counts a path as a political failure if any committed replacement goes unmet in 100 years, a binary.", files: "results/screening/ (new driver sweep_series4.py, household_s…" },
     { id: "241c", lane: "5", at: 0, len: 2, st: "ready", t: "The I1 identity fails at max_mid and median_high in a final-size market-path run: find why and fix", needs: [], why: "In the first final-size run with market paths (run 46885921300), the points `max_mid` and `median_high` stopped with \"I1 fails: the book's family value is not the class total, or its pension is not the pension balance\", so the merged file covers only three of the five grid points and no final run could be accepted.", files: "model/model_v3/runner/arm.py (and the file of a fault, if (b…" },
     { id: "242c", lane: "4", at: 0, len: 2, st: "ready", t: "Dashboard: an all-outputs tab for a full run (every output id, drill-down)", needs: [], why: "The headline tab (232c) shows five outputs.", files: "results/dashboard/ (builder, page, report, test in tests/pro…" },
-    { id: "244c", lane: "5", at: 0, len: 2, st: "ready", t: "Why L drains, further diagnostics: return against GDP, correlated fund returns, the L target bridge, timing, costs", needs: [], why: "235c explained the receipts side (the rate on gains falls as the top lines slide down the schedule; no fault).", files: "results/l-diagnostics/ (driver, report, small csv). Nothing…" }
+    { id: "244c", lane: "5", at: 0, len: 2, st: "ready", t: "Why L drains, further diagnostics: return against GDP, correlated fund returns, the L target bridge, timing, costs", needs: [], why: "235c explained the receipts side (the rate on gains falls as the top lines slide down the schedule; no fault).", files: "results/l-diagnostics/ (driver, report, small csv). Nothing…" },
+    { id: "245c", lane: "G", at: 0, len: 2, st: "ready", t: "Rename the runs, jobs and sizes so each name says what it does", needs: [], why: "The names grew one brief at a time and several mislead: the `fast` job takes about 17 minutes, `quick` is a 1,000-path run that takes 20 to 30 minutes, the size called `final` is not the final (official) run (`--final` is), `speed` is a timing check, `split-proof` and `split-unsplit` do not say what they prove.", files: ".github/workflows/model-checks.yml, model/model_v3/run.py (s…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
