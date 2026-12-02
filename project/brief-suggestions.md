@@ -223,3 +223,17 @@ Entry format, newest at the bottom:
 - Problem: the political failure share is a binary over 100 years; p 0.5 against 1.0 changes it in 0 to 0.5% of paths while changing the paused years in 22 to 77%. Candidates that do see p: paused years, unmet size (6 to 9% lower at p 1.0, E0), planned cut drawn (E1). A later screen of p or n should name one of them in advance. The pause also began after the six taxes were complete at x = 2% and 5%, so p needs a schedule where phase one is still running when L falls (a smaller or later phase-one step) to be a live lever.
 - Suggested lane: g
 - Status: open
+### Rich List total and count do not scale with the economy
+- Found by: code / 227c, 2026-12-02
+- Where: `model/model_v3/core/base.py` `build_base` (register I-D4f, I-D4j read as fixed GBP bn and count)
+- Problem: scaling households, wealth and GDP by f (uniform population growth) changes the 217c measures by up to 3.6% (political failure +0.5 to +1.0 pp at x 2%, f = 2) because the named list stays at GBP 784 bn and 350 members; scaling the two register rows too restores invariance to 1e-6. Any future population or GDP-level setting must scale them or say they are held. `results/population/report.md`
+- Suggested lane: c (with any population setting, if the author builds one)
+- Status: open
+
+### Household arm is not exactly neutral to added zero-wealth adults in decile 1
+- Found by: code / 227c, 2026-12-02
+- Where: `model/model_v3/runner/arm.py` (household hook: per-adult saving and pension accrual by line), `results/population/driver.py`
+- Problem: adding adults to decile 1 with no wealth and no GDP leaves the legacy arm unchanged to 1e-13 but moves the household arm's mean L backstop draw by up to 14% (9.13 to 10.45 GBP bn at +41% adults) and some path-level event years; T, fill year and failure shares do not move. The route (saving and accrual on the added adults) is likely but not traced.
+- Suggested lane: c
+- Status: open
+
