@@ -43,11 +43,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** block 0 (branch `brief/235c-rate-trace`, report skeleton pushed)
-- **Next:** block 1: read sweep.py (`one`, `setup`), re-run base point with `core_run(..., full=True)`, write driver to `results/rate-trace/`
-- **Decisions:** analysis only; nothing under `model/`; checks = `tests/project`
-- **Gotchas:** set `NPY_DISABLE_CPU_FEATURES=X86_V4` before any non-run.py script; skill stub path differs (`docs/agents/code.md`), repo guide is `project/agents/agent-code.md`
-- **Resume:** `git log origin/main..HEAD`; continue from Next
-- **Not run:** everything
-- **State:** block 0
+- **Done:** block 0; block 1: `results/rate-trace/trace.py` re-runs x 1/5/10 (n 3, E0) via `core_run(full=True)`, writes `factors_by_decade.csv`; identity F1 x F2 x F3 x F4 = M1a/100 holds to 1e-16 (per path-year and path-decade)
+- **Next:** block 2: rate function and W/il distribution (years 1, 10, 30, 60, 100), growth law (c = 0.035 from `ctx`, return I-D1a 4.74, sd I-D1b 8.22, phi I-D1b2 0.3; find register ids/lines for c), then block 3 (lumpiness, M1b, M1c, answer)
+- **Decisions:** F1 = wbase/gdp, F2 = wgain/gain, F3 = gain/wbase, F4 = wdt_bn/wgain (pooled = ratio of sums; median/mean over paths of decade sums); median of products is not product of medians, so the 1e-6 check is on pooled and per path
+- **Gotchas:** 20% of path-years have no gain (F2, F4 undefined), identity read on decade sums there; W0+delta = W1 reproduces wgain to 6e-16; Raw field is `.base`, not `.b`
+- **Resume:** `git log origin/main..HEAD`; `NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/rate-trace/trace.py`
+- **Not run:** tests/project, items 2 to 6
+- **State:** block 1
 <!-- progress:end -->
