@@ -1,6 +1,6 @@
 # 234: A path with no payer is left out of a burden cell and counted
 
-- **Status:** review; done 2026-12-02 on `brief/234-no-payer-left-out`; pull request open
+- **Status:** done; retired 2026-12-02 (guru review: criteria met; pull request 24 merged, CI green; band cells and O8 keep the marker rule, accepted)
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 1

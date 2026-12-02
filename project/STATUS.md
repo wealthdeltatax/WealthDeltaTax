@@ -1,6 +1,6 @@
 # Status board
 
-Maintained by the guru. Last updated 2026-12-02 (dashboard v2: 230c, 233c ready; 234c released; 232c waits for 230c). Plan view: `project/lane-plan.html`. Results dashboard: `results/dashboard/index.html`.
+Maintained by the guru. Last updated 2026-12-02 (dashboard v2: 230c, 233c ready; 232c ready). Plan view: `project/lane-plan.html`. Results dashboard: `results/dashboard/index.html`.
 
 ## Where the project is
 The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range model: government revenue, taxpayer burden and non-payer savings, reported as ranges across labelled scenario axes, never a central forecast. The v3 build is merged (scaffold, pack, schedule and kernel, base, revenue, burden, support, sweeps, output layer, runner groups). The **household arm** (Scenario B: income, saving and class-return account; 14 payer lines; pension inside the assessed base, never sold in life; pension-secured lien; per-path market returns) is built and merged through 137c; the legacy 3.5% arm is a comparator only. The diagnosis (136c) found the household arm is not low for a reason of its own: the M2 gap is the legacy arm's volatility plus one denominator defect, and the P6 gap is the fund's return. Remaining before the first official run: 135c (per-path loose ends), 138c (M2 on total wealth, fund return as a safe or market axis), 139c (register rows: lien rate 2% real central, pension basis multiplier, housing gain, fund return), then 057c `--final`. OF1 and CK1 stay pending until the feasibility diagnostic (140c) and your ruling (089c). Scenario switches queued: top-tail stock and saving gradient (147c), pension withdrawal, heir floor and per-path GDP (148c); evidence for the last (146r) is in progress. Brief files are named `NNNx-slug.md`; the letter is the skill to open (g guru, w writing, c code, r research, s website/site/web).
@@ -9,12 +9,12 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 <!-- agents:start -->
 | Agent | Now | Next |
 |---|---|---|
-| Agent 1 (guru prime) | 221c retired; dashboard v2 briefs 230c, 232c, 233c written | dispatch the convergence run after the merge; review 230c, 232c, 233c, 234c |
+| Agent 1 (guru prime) | 230c, 233c, 234c retired; 232c released to Agent 4 | review 232c; convergence run result; author questions (screening size, 229c insight, old branches) |
 | Agent 2 | free |  |
-| Agent 3 | 230c (Dashboard v2) |  |
-| Agent 4 | free |  |
-| Agent 5 | 234c (A path with no payer is left out of a burd…) |  |
-| Agent 6 | 233c (Save the reserve targets, L draws and firs…) |  |
+| Agent 3 | free |  |
+| Agent 4 | 232c (Dashboard tab for the headline run) |  |
+| Agent 5 | free |  |
+| Agent 6 | free |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
@@ -23,7 +23,8 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 **Findings under review (2026-11-23):** 057c: one household evaluation 4.9 s at 20 paths, a full run hours to days (ruled: O1e at `median_mid` only; parallel evaluation is 150c). 140c: no schedule feasible under the household arm, even on a constant path; the cause is the six-phase death timing (M1a lumpy every fifth year), to be tested in 149c before you rule on the feasibility rule.
 
 ## Recently done
-- 2026-12-02: 221c retired (the household headline run carries market risk; quick run 2.0x slower, 29 of 47 outputs move). 234c released; 232c waits for 230c.
+- 2026-12-02: 230c (dashboard v2, rebuilt on the 233c series), 233c (targets, L draws, first events; corrects the S and cover series of 217c and 231c) and 234c (a no-payer path is left out and counted) retired. 232c released to Agent 4 (first step: one `quick` headline run).
+- 2026-12-02: 221c retired (the household headline run carries market risk; quick run 2.0x slower, 29 of 47 outputs move). 232c ready.
 - 2026-12-02: 231c retired (refund cover and tax mix saved; 0 differences). OpenAI's dashboard review folded into 230c; 233c (targets and first events) written; 221c part B ruled (234c: a no-payer path is left out and counted).
 - 2026-12-02: 229c retired (the pause cannot undo a cut already made, so p moves no failure; see decisions). 228c retired (results dashboard, linked from the lane plan).
 - 2026-12-02: 227c retired (population: growth washes out, dilution moves no outcome; ageing and migrant flow need a model change and are untested).

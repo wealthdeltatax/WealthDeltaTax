@@ -1,6 +1,6 @@
 # 230: Dashboard v2: household only, a glossary, a fund-balance view and a revenue view
 
-- **Status:** ready
+- **Status:** done; retired 2026-12-02 (guru review: criteria met; the 233c-based build kept, an older parallel build on `brief/230-dashboard-v2-b` and `brief/230c-dashboard-v2-run` discarded; CI green)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 1

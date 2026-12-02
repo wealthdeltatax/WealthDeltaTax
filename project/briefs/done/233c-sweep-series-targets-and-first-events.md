@@ -1,6 +1,6 @@
 # 233: Save the reserve targets, L draws and first-event years in the screening sweep (household arm)
 
-- **Status:** review; merged
+- **Status:** done; retired 2026-12-02 (guru review: criteria met; 0 differences; found the 217c `S_pct_gdp` and 231c cover mislabelled, corrected in the page)
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 1
