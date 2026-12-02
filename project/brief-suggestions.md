@@ -257,3 +257,7 @@ Entry format, newest at the bottom:
 - Problem: in the headline run (`results/household-headline/quick/outputs.json`) 683 of the 1245 p10/mean/p90 cells have `mean: no_central` (and 174 are `no_payer_at_launch`), and no cell holds a median, so the 232c tab shows p10 and p90 only, though the author asked for p10, median and p90. M2b (O2b) holds only the share of payers above a cutoff of 5, 10 or 20 per cent of income, not the burden as a share of income; M15b (OW3) is one value per wealth band for the transition horizon, not a series by year. The tab states each gap and computes nothing.
 - Suggested lane: g
 - Status: open
+
+- 2026-12-02 (235c): the I-D14c register row says `c` is read by `grow_and_consume`, M1a and M2; the household arm never reads it (only the legacy arm does). Correct the row text. Lane: writing or guru; not a code change.
+- 2026-12-02 (235c): "Not traced": the 0.16 pp gap between the decomposed all-line wealth growth (1.41%) and realised (1.573%) in decade 1; why Route D flows appear in the years after the death years. Lane: c, small; wait for 237c.
+

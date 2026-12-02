@@ -1,11 +1,11 @@
 # 238: Test a commitment brake: can any rule that limits committed replacement move political failure?
 
-- **Status:** hold; waits for 235c
-- **Agent:** none
-- **Needs:** 235c
+- **Status:** ready
+- **Agent:** 3
+- **Needs:** none
 - **Length:** 2
 - **Author/date:** K. Ogata with the guru, 2026-12-02
-- **Depends on:** 229c (a pause cannot undo a cut already made), 235c (whether the receipts side is right)
+- **Depends on:** 229c (a pause cannot undo a cut already made), 235c (retired: no fault on the receipts side)
 - **Read:** `results/p-trace/report.md` (229c); `model/model_v3/core/waterfall.py` (`unmet`, the pause, L*, replacement); `model-specs/swf-redesign.md` sections 4 and 6; `results/screening/report.md`; `results/rate-trace/report.md` (235c)
 
 ## Goal
@@ -43,5 +43,5 @@ None.
 - **Gotchas:**
 - **Resume:**
 - **Not run:**
-- **State:** hold
+- **State:** ready
 <!-- progress:end -->

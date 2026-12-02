@@ -42,8 +42,8 @@
     "E": ""
   },
   "agent1": {
-    "now": "full run 4 read; 241c, 242c, 243c written",
-    "next": "review 232c, 235c, 240c, 241c as they land; release 237c to 239c after 235c; ingest the 236r note; the author decides 243c"
+    "now": "235c and 236r retired; 237c, 238c, 242c, 244c released; 232c on main (CI running)",
+    "next": "review 232c when CI is green; 240c, 241c, 237c, 238c, 239c, 242c, 244c as they land; the author decides 243c and the run sequence rule"
   },
   "todo": [
     {

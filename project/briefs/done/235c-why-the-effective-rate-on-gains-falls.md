@@ -1,6 +1,6 @@
 # 235: Why do wealth tax receipts fall as a share of GDP? Trace the falling effective rate on gains (no model change)
 
-- **Status:** ready
+- **Status:** done; retired 2026-12-02 (guru review: criteria met; answer (b) with (a) as mechanism, no fault; analysis only, nothing under `model/`)
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1
