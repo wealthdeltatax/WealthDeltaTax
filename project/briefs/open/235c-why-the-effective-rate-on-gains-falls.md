@@ -43,11 +43,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** block 0 (branch `brief/235c-rate-trace`, report skeleton pushed)
+- **Next:** block 1: read sweep.py (`one`, `setup`), re-run base point with `core_run(..., full=True)`, write driver to `results/rate-trace/`
+- **Decisions:** analysis only; nothing under `model/`; checks = `tests/project`
+- **Gotchas:** set `NPY_DISABLE_CPU_FEATURES=X86_V4` before any non-run.py script; skill stub path differs (`docs/agents/code.md`), repo guide is `project/agents/agent-code.md`
+- **Resume:** `git log origin/main..HEAD`; continue from Next
+- **Not run:** everything
+- **State:** block 0
 <!-- progress:end -->
