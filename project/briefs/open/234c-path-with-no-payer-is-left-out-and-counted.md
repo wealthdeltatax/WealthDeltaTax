@@ -1,8 +1,8 @@
 # 234: A path with no payer is left out of a burden cell and counted
 
-- **Status:** hold; waits for 221c part B to merge
+- **Status:** ready
 - **Agent:** 5
-- **Needs:** 221c
+- **Needs:** none
 - **Length:** 1
 - **Author/date:** K. Ogata with the guru, 2026-12-02 (ruling on 221c part B finding)
 - **Depends on:** 221c part B (market paths in the headline run)
@@ -39,5 +39,5 @@ None.
 - **Gotchas:**
 - **Resume:**
 - **Not run:**
-- **State:** hold
+- **State:** ready
 <!-- progress:end -->

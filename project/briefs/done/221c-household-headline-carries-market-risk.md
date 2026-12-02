@@ -1,6 +1,6 @@
 # 221: The household headline run carries market risk
 
-- **Status:** underway; part B (216c and 223c retired)
+- **Status:** done; retired 2026-12-02 (guru review: criteria met; pre-merge CI green; rulings: no-payer path left out and counted, 234c; comparator label line accepted)
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2
@@ -46,11 +46,31 @@ Author, 2026-12-01 (night): one convergence run on GitHub (`run_converge` only, 
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready (part B)
+- **Done:** part B: `paths` on by default, `--fixed-gains` comparator, test, `part-b.md`, ledger row, one suggestion.
+- **Next:** guru rules on the no-payer path (12 empty `quick` cells; a final run would refuse) and on the comparator's one label line; then merge pull request 20.
+- **Decisions:** the schedule-choosing map stays on fixed gains; the comparator file carries one extra label line (`gains`).
+- **Gotchas:** `quick` is 2.02 times main here (1,146 s against 567 s, one core) and 291 s on the runner against 1,589 s; `rough` P10 to P90 is about half the 1,000-path width.
+- **Resume:** `python -m pytest -q tests/model/model_v3/test_headline_paths.py`; `part_a.py survey 1000`
+- **Not run:** `final`, split, convergence, legacy `quick` comparison, GDP paths or switches with `paths` on.
+- **State:** review (part B)
 <!-- progress:end -->
+
+### Change report (part B)
+```
+Change report
+- Task: 221c part B, the household headline run carries market risk. Merge by pull request.
+- Files changed: model/model_v3/run.py; tests/model/model_v3/test_headline_paths.py; results/household-headline/ (part-b.md, b_moved_rough.csv, b_moved_quick.csv, b_survey_200.csv, survey_1000.csv); results/speedup/ledger.md (one row); project/brief-suggestions.md (one entry); this brief.
+- What is different now: `run.py --arm household` runs with market paths (the arm's `paths` option) by default, so refunds and fund draws are in the headline. `--fixed-gains` is the labelled comparator ("no refunds"). The schedule-choosing map stays on fixed gains.
+- New or changed interfaces: `--fixed-gains`; `run_point(..., paths=False)`; `arm_ctx(g, pt, market=False, paths=None)`; `run.arm.gains` label line.
+- Acceptance criteria:
+  - headline reports refunds and S draws, no grid point raises: met (0 of 135 walks stop at 200 and at 1,000 paths)
+  - comparator reproduces the pre-change numbers: met except one added label line (`cmp` rough and quick; everything else identical)
+  - every moved output named, old and new, spread at the run size: met (29 of 47 outputs, 755 of 1,914 cells at quick; CSVs; spread in the report)
+  - run time against budgets: reported (rough 0.99; quick 2.02 times main, 1,146 s against 567 s); 291 s on the runner (`speed` job) against the 1,589 s budget
+- Deviations: the comparator is not byte-identical (one label line); tripwire baseline and fixtures not re-pinned because none moves (the tripwire does not call run.py; no fixture reads a run file).
+- Risks / follow-ups: 12 empty quick cells and a final run would refuse (path with no payer; suggestions entry); rough spread understates the headline's.
+- Instruction friction: none new.
+- Verification: pre-merge CI on pull request 20 passed; `speed` job 291 s; model suite without slow and converge 564 passed (before the new test; the new test 4 passed), 13 slow tests passed, tripwire passes, tests/project, document checks.
+- Not run: see the progress block.
+- Overview sections likely needing an update: the household headline (now with market risk; the fixed-gains comparator).
+```

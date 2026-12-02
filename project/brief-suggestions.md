@@ -237,3 +237,9 @@ Entry format, newest at the bottom:
 - Suggested lane: c
 - Status: open
 
+### A path with no payer in the window makes a transition cell empty; a final run would refuse
+- Found by: code / 221c part B, 2026-12-02
+- Where: `model/model_v3/core/burden.py` `m2` (nan where no one paid); `model/model_v3/out/assemble.py` `_stats` (a non-finite draw: null cell, or `AssembleError` in a final run)
+- Problem: with market paths on, one path in 1,000 can have no paying line in the transition window (a crash in year 1: path 712, median_mid, tau_m 0.7, k_ln 1, ratio 1). `quick` has 12 empty cells (O2 overall and O5 diff, transition, S_low and S_central). Fixed gains never had a nan path. Rule needed: leave such a path out and count it (as out_sweeps does), or report it as zero. `results/household-headline/part-b.md`
+- Suggested lane: c
+- Status: open
