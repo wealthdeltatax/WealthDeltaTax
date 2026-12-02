@@ -1,3 +1,5 @@
+> **CORRECTION (233c, 2026-12-02):** `cover_S` and `cover_SL` in this report and in the `*_series2.npz` files are wrong. `fund['S']` is the whole stock S + L, so `cover_S` is really (S + L) over refunds due and `cover_SL` is (S + 2L). The corrected series are `cover_S_fix` and `cover_SL_fix` in `*_series3.npz`; the coverage reading below (S alone covering 53 to 224 years) is wrong: S alone covers 18 to 34 years at the base point. The tax-mix series are not affected. See `report_series3.md`.
+
 # 231c: refund coverage and the tax mix in the screening sweep (household arm)
 
 **EXPLORATORY.** Same screen as 217c: household arm, `median_mid`, the 217c schedule, seed 20261118, 200 paths, o and the other settings as in the 217c points; no model change. Driver `results/screening/sweep_series2.py` (imports `sweep.py` unchanged); new files `household_series2.npz` (stage 1, 48 points) and `household_2_<X|P|N|O>_series2.npz` (stage 2, 400 points), with `*_series2_check.json` (the equality counts). No existing file was edited. Commit: see the branch log.

@@ -243,3 +243,10 @@ Entry format, newest at the bottom:
 - Problem: with market paths on, one path in 1,000 can have no paying line in the transition window (a crash in year 1: path 712, median_mid, tau_m 0.7, k_ln 1, ratio 1). `quick` has 12 empty cells (O2 overall and O5 diff, transition, S_low and S_central). Fixed gains never had a nan path. Rule needed: leave such a path out and count it (as out_sweeps does), or report it as zero. `results/household-headline/part-b.md`
 - Suggested lane: c
 - Status: open
+
+### The run record's `fund['S']` is the whole stock, not the short reserve
+- Found by: code / 233c, 2026-12-02
+- Where: `model/model_v3/core/waterfall.py` line 163 (`waterfall_view` renames `stock` to `S` and the short reserve to `S_short`); `results/screening/sweep.py` `series` (217c `S_pct_gdp`) and `sweep_series2.py` (231c `cover_S`, `cover_SL`)
+- Problem: the same key `S` means the short reserve inside `waterfall_fund` and the whole stock S + L in the run record, which caused three mislabelled screening series (217c `S_pct_gdp` = S + L; 231c `cover_S` = (S + L)/due; `cover_SL` = (S + 2L)/due). Corrected series are in `*_series3.npz` (`S_short_pct_gdp`, `cover_S_fix`, `cover_SL_fix`). The page brief 230c must read the corrected names. A rename of the view key, or a docstring and test naming the difference, would stop a repeat.
+- Suggested lane: g
+- Status: open

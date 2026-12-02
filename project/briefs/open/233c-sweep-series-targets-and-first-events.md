@@ -1,6 +1,6 @@
 # 233: Save the reserve targets, L draws and first-event years in the screening sweep (household arm)
 
-- **Status:** ready
+- **Status:** review; merged
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 1
@@ -41,11 +41,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** `sweep_series3.py`; all 448 household points rerun, 0 differences from 217c and 231c; every series above saved (targets, flag shares, L draws by use, scalars with never-shares), spot-checks pass, `report_series3.md`; new files 7.6 MB.
+- **Next:** guru review; 230c must read `cover_S_fix`, `cover_SL_fix`, `S_short_pct_gdp` (231c's `cover_S`/`cover_SL` and 217c's `S_pct_gdp` are mislabelled; found and reported here).
+- **Decisions:** `L_draw_plan` added; first-event years also given after each reserve's fill (the model's flags include the fill period); a correction notice was added at the top of `report_series2.md` (the only existing file touched).
+- **Gotchas:** `fund['S']` in the run record is the whole stock, `S_short` is S; NaNs in the coverage series compare equal.
+- **Resume:** (branch `brief/233-series3`)
+- **Not run:** legacy arm (out of scope); no model tests (no model change).
+- **State:** done, merged
 <!-- progress:end -->

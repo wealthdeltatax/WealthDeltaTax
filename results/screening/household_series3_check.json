@@ -1,0 +1,15 @@
+{
+ "arm": "household",
+ "file": "household",
+ "points": 48,
+ "seconds": 66.3,
+ "differences_from_217c_231c": {
+  "measures": 0,
+  "paths": 0,
+  "series_217": 0,
+  "series_231": 0
+ },
+ "points_with_a_difference": [],
+ "max_abs_refund_draw_minus_paidL": 0.0,
+ "max_abs_l_draw_total_minus_217_measure": 0.0
+}
