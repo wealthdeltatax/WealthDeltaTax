@@ -37,11 +37,29 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** block 0; block 1: driver `results/commitment-brake/brake.py` (Replacement subclass + waterfall_fund wrapper patched in the driver only; E0, household, n 3, p 0.75, o 20); smoke at x 5: no-rule equals 217c (0 of 41 fields differ), rebuilt M1 equals the run's M1 (max diff 2e-12).
-- **Next:** full run (11 rules x x 1..10), then report.md and the table; tests/project; change report; PR; dispatch speed is not needed (no model/ change).
-- **Decisions:** n 3, p 0.75, o 20 (the 217c stage-2 base); cap multiples are of l A (l 3), with 0.5 added as an extra because D/3A peaks near 1 to 1.7; reversal restarts its count after it fires; rule 3 counts M1 < 0 only after the fill (as P4 does); boundary read on x 1 to 10 (linear interpolation), tables at x 1, 2, 5, 10.
-- **Gotchas:** the hook is not given A, receipts or the return: a wrapper on `waterfall_fund` passes them. `after` is a copy of the 208c step for E0, proved equal by the equality check.
-- **Resume:** run `NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/commitment-brake/brake.py` from the repo root (about 5 min), then write the report from `brake_results.json`.
-- **Not run:** nothing under `model/` changed, so no `rough` and no model suites.
-- **State:** in progress
+- **Done:** all blocks: driver, 110 runs (11 rules x x 1..10), equality check, report, tables, csv.
+- **Next:** the guru reviews (criteria with numbers, status, decisions entry).
+- **Decisions:** n 3, p 0.75, o 20 (217c stage-2 base); cap multiples are of l A, 0.5 added as an extra; the reversal restarts its count and cuts every tax; rule 3 counts M1 < 0 after the fill; boundary read on x 1..10 by interpolation.
+- **Gotchas:** the hook is not given A, receipts or the return: a wrapper on `waterfall_fund` passes them (patched in the driver, restored).
+- **Resume:** none; finished.
+- **Not run:** `rough` and the model suites (nothing under `model/` or `tests/` changed).
+- **State:** finished
+
+```
+Change report
+- Task: brief 238c, test a commitment brake
+- Files changed: results/commitment-brake/ (brake.py driver, tables.py, report.md, tables.md, brake_table.csv, brake_results.json, brake_paths.npz); this brief's progress block
+- What is different now: a study of three rules (cap, reversal, gap trigger) on the 217c household schedule at E0, x 1 to 10, 200 paths. No model change.
+- New or changed interfaces: none (driver: NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/commitment-brake/brake.py)
+- Acceptance criteria:
+  1. Each rule at four x with the table, no-rule equals 217c: MET. 11 rules x x 1, 2, 5, 10 in tables.md; no-rule point 0 differences in 164 per-path fields.
+  2. Plain answer: MET. Only the cap at 0.5 l A (+10 / +17 / +6.5 points at x 2 / 5 / 10) and the reversal k 3, q 25% (+5 / +15 / +14.5) lift political success; neither reaches 75% at x of 5 or more (42% and 40% at x 5); the boundary x at 75% moves from 2.24 to 2.85 and 2.49. Cost: the cap lowers all-nine replaced share at year 100 by 4 to 9 points (six by 15 points at x 1, under 1 at x 5 and 10); the reversal lowers six by 36 to 40 points at x 5 and 10. The gap trigger changes nothing (0 of 70 fields). Caps at 2 and 3 l A are idle.
+  3. Approximations listed: MET (report section 5).
+- Deviations from the brief: one extra cap multiple (0.5 l A), because 2 and 3 are idle; the boundary is read on x 1 to 10 (the brief names four x) by interpolation; shortfall size is P3 because 240c's measure does not exist yet.
+- Risks / follow-ups: T(six, q) cannot see a reversal (it is first-passage); a time-weighted replaced share would, not computed. Rerun the shortfall column with the 240c measure when it lands (per-path unmet is in brake_paths.npz). One schedule, one seed, E0 only.
+- Instruction friction: none new (the stale wdt-code stub path is already in the friction log from 235c).
+- Verification: tests/project 93 passed; check_agent_docs and build_lane_plan --check exit 0; equality check 0 of 164; rebuilt M1 equals the run's M1 to 3e-12. Not run: rough and the model suites (nothing under model/ or tests/ changed).
+- Overview sections likely needing an update: none
+- Commit / branch: brief/238-commitment-brake (see git log)
+```
 <!-- progress:end -->
