@@ -261,3 +261,6 @@ Entry format, newest at the bottom:
 - 2026-12-02 (235c): the I-D14c register row says `c` is read by `grow_and_consume`, M1a and M2; the household arm never reads it (only the legacy arm does). Correct the row text. Lane: writing or guru; not a code change.
 - 2026-12-02 (235c): "Not traced": the 0.16 pp gap between the decomposed all-line wealth growth (1.41%) and realised (1.573%) in decade 1; why Route D flows appear in the years after the death years. Lane: c, small; wait for 237c.
 
+- 2026-12-02 (OA-20261201-02): check whether the household `safe` fund return is gross or net of management costs before the o basis points are charged (double count risk; OpenAI issue 7). Lane: guru or c, small; include in 244c item 5 (costs).
+- 2026-12-02 (OA-20261201-02): the held notes OA-20261130-06 to 08 (cash or unit refunds, the annual cycle) are still unreconciled with spec section 3. Author decision; the guru will propose spec wording on request.
+

@@ -710,3 +710,9 @@ W4 (116c) found the design note wrong on one point: the sale routes did not cap 
 - 236r (OpenAI OA-20261202-03): UK wealth over GDP rose from about 300% (1980) to 700% (OBR, survey basis); the OBR's illustrative path halves the differential (about +1.06% a year); three quarters of the past rise was revaluation. Cases for 237c: 0%, 1.1%, 2.1% a year. National balance sheet (355% of GDP) is a different concept; do not calibrate to it.
 - Released: 237c (agent 2), 238c (agent 3), 242c (agent 4); 239c ready; 244c written from OpenAI's hypotheses (OA-20261202-04).
 
+## 2026-12-02: run sequence rule; 243c default; briefs assigned
+- Run sequence (author): an agent that touches model code first runs `rough` locally (about 1.5 min, exit 0 with `outputs.json` and no I1 error), pushes and opens the pull request, then starts `quick` (`run_split_quick`) and `speed` (`run_speed`) on the branch and goes on without waiting; the guru and the author read the runs later. The guru does not wait on runs either (start, note the id in STATUS under Runs started, continue). Written into `AGENTS.md` Tests rules 2 and 4, `project/agents/agent-code.md` and `agent-guru.md`. OpenAI's note OA-20261202-02 was a proposal; the rule is the author's.
+- 243c decided by default (author asked for defaults): option 1, schedules stay chosen on fixed gains and the shortfall under market paths is reported; revisit after 238c and 239c.
+- Assigned: 237c agent 2; 238c agent 3; 242c agent 4; 241c then 244c agent 5; 239c then 240c agent 6 (the plan orders by number).
+- Notes OA-20261201-01 and -02 had not been recorded in the inbox index; now recorded.
+

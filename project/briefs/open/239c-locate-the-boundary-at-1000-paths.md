@@ -1,7 +1,7 @@
 # 239: Locate the political-success boundary properly: x between 2% and 5%, 1,000 paths
 
 - **Status:** ready
-- **Agent:** none
+- **Agent:** 6
 - **Needs:** none
 - **Length:** 1
 - **Author/date:** K. Ogata with the guru, 2026-12-02

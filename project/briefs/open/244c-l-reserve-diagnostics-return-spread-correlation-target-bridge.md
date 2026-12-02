@@ -1,7 +1,7 @@
 # 244: Why L drains, further diagnostics: return against GDP, correlated fund returns, the L target bridge, timing, costs
 
 - **Status:** ready
-- **Agent:** none
+- **Agent:** 5
 - **Needs:** none
 - **Length:** 2
 - **Author/date:** K. Ogata with the guru, 2026-12-02 (from OpenAI's hypotheses, OA-20261202-04)

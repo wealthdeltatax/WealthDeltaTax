@@ -1,6 +1,6 @@
 # 243: Should the named schedules be chosen on market paths? (decision first, then a rerun)
 
-- **Status:** author; the author decides the question below
+- **Status:** done; decided by default 2026-12-02 (option 1: schedules chosen on fixed gains, shortfall reported under market paths; revisit after 238c and 239c)
 - **Agent:** none
 - **Needs:** none
 - **Length:** 1
@@ -27,7 +27,7 @@ None.
 Any code until decided.
 
 ## Open questions
-Which of (1), (2), (3).
+None (decided by default, 2026-12-02: option 1; see below).
 
 ## Implementation notes
 <!-- progress:start -->
@@ -39,3 +39,7 @@ Which of (1), (2), (3).
 - **Not run:**
 - **State:** author
 <!-- progress:end -->
+
+
+## Decision (default, 2026-12-02)
+The author had too little context to choose and asked for defaults. **Default: option 1.** Keep the named schedules chosen on fixed gains and report "target not met" with the shortfall under market paths (what run 4 does). Reasons: nothing is lost (the shortfall is in the file), the schedule stays a design intent that other results are compared to, and the choice between (2) and (3) is better made after 238c (commitment brake) and 239c (boundary at 1,000 paths) show how the political-failure boundary moves with the schedule. Revisit then; a code brief only follows if the author picks (2) or (3).

@@ -42,8 +42,8 @@
     "E": ""
   },
   "agent1": {
-    "now": "235c and 236r retired; 237c, 238c, 242c, 244c released; 232c on main (CI running)",
-    "next": "review 232c when CI is green; 240c, 241c, 237c, 238c, 239c, 242c, 244c as they land; the author decides 243c and the run sequence rule"
+    "now": "run-sequence rule written; all open briefs assigned; 243c decided by default",
+    "next": "read 237c, 238c, 240c, 241c, 242c as they land; read runs when the author asks"
   },
   "todo": [
     {
