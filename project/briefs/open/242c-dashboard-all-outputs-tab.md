@@ -1,8 +1,8 @@
 # 242: Dashboard: an all-outputs tab for a full run (every output id, drill-down)
 
-- **Status:** hold; waits for 232c
-- **Agent:** none
-- **Needs:** 232c
+- **Status:** ready
+- **Agent:** 4
+- **Needs:** none
 - **Length:** 2
 - **Author/date:** K. Ogata with the guru, 2026-12-02
 - **Depends on:** 232c (the headline-run tab and its loader), 230c
@@ -41,5 +41,5 @@ None.
 - **Gotchas:**
 - **Resume:**
 - **Not run:**
-- **State:** hold
+- **State:** ready
 <!-- progress:end -->

@@ -1,6 +1,6 @@
 # 236: UK household wealth over GDP: history, and what drove it (evidence note)
 
-- **Status:** ready
+- **Status:** done; retired 2026-12-02 (OpenAI note OA-20261202-03 ingested to `research/notes/`: central +1.1% a year, range 0 to 2.1% for wealth over GDP)
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 1

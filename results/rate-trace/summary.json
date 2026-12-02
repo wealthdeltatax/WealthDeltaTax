@@ -1,0 +1,256 @@
+{
+ "schedule": {
+  "form": "logistic_ln",
+  "k_ln": 1.0,
+  "tau_0": 0.04,
+  "tau_m": 0.9,
+  "ratio": 0.5,
+  "w_min_base_year_pounds_m": 0.15,
+  "threshold_index": "GDP per head (yy = cumprod(1 + gdp_g))",
+  "gdp_growth_mean": 0.015703854040205963,
+  "death_phases": 10,
+  "G": 30,
+  "death_years_first_cycle": [
+   3,
+   6,
+   9,
+   12,
+   15,
+   18,
+   21,
+   24,
+   27,
+   30
+  ]
+ },
+ "growth_law": {
+  "class_wealth_bn": {
+   "property": 5564.251813948641,
+   "net_financial": 2050.862293167111,
+   "physical": 1373.0274572880346,
+   "pension": 3708.5767318441926
+  },
+  "class_share": {
+   "property": 0.43824330698058717,
+   "net_financial": 0.16152695880266663,
+   "physical": 0.10814034187824575,
+   "pension": 0.2920893923385004
+  },
+  "class_gain_rate": {
+   "property": 0.016455,
+   "net_financial": 0.009388500000000008,
+   "physical": 0.0,
+   "pension": 0.009388500000000008
+  },
+  "income_bn": 2081.6206892217215,
+  "income_over_wealth": 0.16394950574250855,
+  "saving_flow_pct_wealth": 0.001649758296484567,
+  "accrual_flow_pct_wealth": 0.007918761127363162,
+  "gains_pct_wealth": {
+   "property": 0.0072112936163655625,
+   "net_financial": 0.0015164958527188368,
+   "physical": 0.0,
+   "pension": 0.002742281259970013
+  },
+  "aggregate_rate_before_tax": 0.021038590152902138,
+  "gdp_growth": 0.015703854040205963,
+  "market_return_mean_paths": 0.04664974301401768,
+  "c_read_by_household_arm": false,
+  "c_I_D14c": 0.035,
+  "income_growth_hook": 0.01570385404020596,
+  "uplift_arithmetic": [
+   {
+    "wealth_over_gdp_growth_a_year": 0.0,
+    "extra_gain_all_classes": 0.0016,
+    "extra_gain_net_financial_and_pension_only": 0.00352,
+    "legacy_arm_c_needed": 0.02957
+   },
+   {
+    "wealth_over_gdp_growth_a_year": 0.005,
+    "extra_gain_all_classes": 0.0066,
+    "extra_gain_net_financial_and_pension_only": 0.01454,
+    "legacy_arm_c_needed": 0.02479
+   },
+   {
+    "wealth_over_gdp_growth_a_year": 0.01,
+    "extra_gain_all_classes": 0.0116,
+    "extra_gain_net_financial_and_pension_only": 0.02556,
+    "legacy_arm_c_needed": 0.02001
+   },
+   {
+    "wealth_over_gdp_growth_a_year": 0.02,
+    "extra_gain_all_classes": 0.0216,
+    "extra_gain_net_financial_and_pension_only": 0.04761,
+    "legacy_arm_c_needed": 0.01046
+   }
+  ],
+  "uplift_note": "extra_gain: the rise in the real holding gain (percentage points a year, on top of the rates above) that, with the saving and accrual flows and the decade-1 tax drag unchanged, lifts all-line wealth over GDP by the stated rate a year. legacy_arm_c_needed: the consumption share c that gives (1 + r)(1 - c) = 1 + g_Y + d at the mean path return; the household arm does not read c."
+ },
+ "receipts_when_L_zero": [
+  {
+   "x": 1,
+   "path_years_L_zero": 459,
+   "M1c_share_of_total": -89.346,
+   "fund_income_pct_gdp": 0.107,
+   "fund_income_share_of_total": 1.784,
+   "M1a_pct_gdp": 2.593,
+   "retention_pct_gdp": 5.46,
+   "S_pct_gdp": 8.52
+  },
+  {
+   "x": 5,
+   "path_years_L_zero": 6918,
+   "M1c_share_of_total": 0.001,
+   "fund_income_pct_gdp": 0.446,
+   "fund_income_share_of_total": 0.106,
+   "M1a_pct_gdp": 1.385,
+   "retention_pct_gdp": 0.442,
+   "S_pct_gdp": 11.86
+  },
+  {
+   "x": 10,
+   "path_years_L_zero": 11446,
+   "M1c_share_of_total": 0.044,
+   "fund_income_pct_gdp": 0.48,
+   "fund_income_share_of_total": 0.105,
+   "M1a_pct_gdp": 1.567,
+   "retention_pct_gdp": 0.279,
+   "S_pct_gdp": 12.83
+  }
+ ],
+ "decomposition": [
+  {
+   "x": 1,
+   "year": 10,
+   "E1": 0.2194,
+   "EY": 0.1885,
+   "rate_effect": -0.0084,
+   "weight_effect": -0.0225,
+   "entrant_wealth_share": 0.0224,
+   "entrant_mean_rate": 0.0441,
+   "incumbent_mean_rate": 0.1918
+  },
+  {
+   "x": 1,
+   "year": 30,
+   "E1": 0.2194,
+   "EY": 0.1397,
+   "rate_effect": -0.0239,
+   "weight_effect": -0.0558,
+   "entrant_wealth_share": 0.0718,
+   "entrant_mean_rate": 0.051,
+   "incumbent_mean_rate": 0.1465
+  },
+  {
+   "x": 1,
+   "year": 60,
+   "E1": 0.2194,
+   "EY": 0.1138,
+   "rate_effect": -0.0441,
+   "weight_effect": -0.0615,
+   "entrant_wealth_share": 0.1503,
+   "entrant_mean_rate": 0.0617,
+   "incumbent_mean_rate": 0.123
+  },
+  {
+   "x": 1,
+   "year": 100,
+   "E1": 0.2194,
+   "EY": 0.1051,
+   "rate_effect": -0.0743,
+   "weight_effect": -0.04,
+   "entrant_wealth_share": 0.2309,
+   "entrant_mean_rate": 0.0683,
+   "incumbent_mean_rate": 0.1161
+  },
+  {
+   "x": 5,
+   "year": 10,
+   "E1": 0.2194,
+   "EY": 0.1885,
+   "rate_effect": -0.0084,
+   "weight_effect": -0.0225,
+   "entrant_wealth_share": 0.0224,
+   "entrant_mean_rate": 0.0441,
+   "incumbent_mean_rate": 0.1918
+  },
+  {
+   "x": 5,
+   "year": 30,
+   "E1": 0.2194,
+   "EY": 0.1397,
+   "rate_effect": -0.0239,
+   "weight_effect": -0.0558,
+   "entrant_wealth_share": 0.0718,
+   "entrant_mean_rate": 0.051,
+   "incumbent_mean_rate": 0.1465
+  },
+  {
+   "x": 5,
+   "year": 60,
+   "E1": 0.2194,
+   "EY": 0.1138,
+   "rate_effect": -0.0441,
+   "weight_effect": -0.0615,
+   "entrant_wealth_share": 0.1503,
+   "entrant_mean_rate": 0.0617,
+   "incumbent_mean_rate": 0.123
+  },
+  {
+   "x": 5,
+   "year": 100,
+   "E1": 0.2194,
+   "EY": 0.1051,
+   "rate_effect": -0.0743,
+   "weight_effect": -0.04,
+   "entrant_wealth_share": 0.2309,
+   "entrant_mean_rate": 0.0683,
+   "incumbent_mean_rate": 0.1161
+  },
+  {
+   "x": 10,
+   "year": 10,
+   "E1": 0.2194,
+   "EY": 0.1885,
+   "rate_effect": -0.0084,
+   "weight_effect": -0.0225,
+   "entrant_wealth_share": 0.0224,
+   "entrant_mean_rate": 0.0441,
+   "incumbent_mean_rate": 0.1918
+  },
+  {
+   "x": 10,
+   "year": 30,
+   "E1": 0.2194,
+   "EY": 0.1397,
+   "rate_effect": -0.0239,
+   "weight_effect": -0.0558,
+   "entrant_wealth_share": 0.0718,
+   "entrant_mean_rate": 0.051,
+   "incumbent_mean_rate": 0.1465
+  },
+  {
+   "x": 10,
+   "year": 60,
+   "E1": 0.2194,
+   "EY": 0.1138,
+   "rate_effect": -0.0441,
+   "weight_effect": -0.0615,
+   "entrant_wealth_share": 0.1503,
+   "entrant_mean_rate": 0.0617,
+   "incumbent_mean_rate": 0.123
+  },
+  {
+   "x": 10,
+   "year": 100,
+   "E1": 0.2194,
+   "EY": 0.1051,
+   "rate_effect": -0.0743,
+   "weight_effect": -0.04,
+   "entrant_wealth_share": 0.2309,
+   "entrant_mean_rate": 0.0683,
+   "incumbent_mean_rate": 0.1161
+  }
+ ],
+ "commit_note": "analysis only; no model change"
+}

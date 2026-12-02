@@ -106,3 +106,8 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Instruction: step 0 of 232c, run the household `quick` headline run (about 20 minutes) on main, `--workers 1`.
 - Happened: I committed the brief's progress block while the unsplit run was going. The run stamps `git_sha` (HEAD) in each unit; the plan unit had the old sha and the later units the new one, so the merge refused (`header field git_sha`) after 19 minutes. An unsplit run holds its units in memory, so nothing was left to merge.
 - Cost: one 19-minute run lost and rerun. Suggest: `agent-code.md` (Running tests or Limits of a session) says "no commit, checkout or rebase while a model run is going; editing files is fine, `git_sha` is HEAD only".
+### 2026-12-02 · 235c · code
+- Instruction: the `wdt-code` role skill stub (points to `AGENTS.md` and the old path docs-slash-agents-slash-code.md).
+- Happened: the old path docs-slash-agents-slash-code.md does not exist; the code guide is `project/agents/agent-code.md` (AGENTS.md and START_HERE.md name it). The stub's change-report path was stale the same way.
+- Cost: one failed lookup; the router in AGENTS.md recovered it.
+- Suggest: point the stub at `project/agents/agent-code.md` and `project/agents/change-report.md` (the stub changes only when the file it points to moves; this one moved).

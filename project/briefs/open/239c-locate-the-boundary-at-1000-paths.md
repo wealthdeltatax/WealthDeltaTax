@@ -1,11 +1,11 @@
 # 239: Locate the political-success boundary properly: x between 2% and 5%, 1,000 paths
 
-- **Status:** hold; waits for 235c
+- **Status:** ready
 - **Agent:** none
-- **Needs:** 235c
+- **Needs:** none
 - **Length:** 1
 - **Author/date:** K. Ogata with the guru, 2026-12-02
-- **Depends on:** 235c (whether the receipts side changes; if a model fix follows, wait for it), 217c (stage 2)
+- **Depends on:** 235c (retired: no fault, so no model fix to wait for; 237c may change the calibration later and a rerun then is cheap), 217c (stage 2)
 - **Read:** `results/screening/report.md` (the x boundary, readings 1 to 3, what it does not say); `results/screening/sweep.py`; `results/screening/sweep_series3.py`; `model-specs/swf-redesign.md` section 11
 
 ## Goal
@@ -39,5 +39,5 @@ None.
 - **Gotchas:**
 - **Resume:**
 - **Not run:**
-- **State:** hold
+- **State:** ready
 <!-- progress:end -->

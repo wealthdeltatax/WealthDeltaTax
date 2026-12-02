@@ -261,29 +261,28 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "235c (Why do wealth tax receipts fall as a share…)" },
-    { id: "3", name: "Agent 3", note: "" },
-    { id: "4", name: "Agent 4", note: "232c (Dashboard tab for the headline run)" },
+    { id: "2", name: "Agent 2", note: "237c (Sensitivity)" },
+    { id: "3", name: "Agent 3", note: "238c (Test a commitment brake)" },
+    { id: "4", name: "Agent 4", note: "232c (Dashboard tab for the headline run), then 242c" },
     { id: "5", name: "Agent 5", note: "241c (The I1 identity fails at max_mid and media…)" },
     { id: "6", name: "Agent 6", note: "240c (Political failure by the size of the short…)" },
-    { id: "O", name: "OpenAI agent (notes only)", note: "236r (UK household wealth over GDP)" },
+    { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "" },
-    { id: "G", name: "Held", note: "243c (Should the named schedules be chosen on ma…), then 237c, 238c, 239c, 242c" }
+    { id: "G", name: "Held", note: "239c (Locate the political-success boundary prop…), then 244c, 243c" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
     { id: "232c", lane: "4", at: 0, len: 1, st: "ready", t: "Dashboard tab for the headline run: burden, tolerant zone, liquidity timing", needs: [], why: "Author, 2026-12-02: wants, besides the sweep's fund measures, the headline outputs of one run: taxpayer burden (share of wealth M2, share of income M2b, by wealth band), the tolerant zone (M7c, the declaration curve, and M7d, the lost refund protection) and the liquidity timing of the cap (M15b), with revenue.", files: "results/dashboard/ (build.py, index.html, glossary.json, rep…" },
-    { id: "235c", lane: "2", at: 0, len: 1, st: "ready", t: "Why do wealth tax receipts fall as a share of GDP? Trace the falling effective rate on gains (no model change)", needs: [], why: "Guru read of the base point (x 5%, n 3, E0, o 20, 200 paths, 2026-12-02): net wealth tax receipts M1a average 3.6% of GDP in decade 1 and 1.3% in decades 9 and 10, while the demand for replaced taxes rises to about 12%, which is why L drains (peak about 115% of GDP at year 30, median zero from about year 70).", files: "results/rate-trace/ (report report.md, driver script, small…" },
-    { id: "236r", lane: "O", at: 0, len: 1, st: "ready", t: "UK household wealth over GDP: history, and what drove it (evidence note)", needs: [], why: "In the screened model payer wealth over GDP stays near 5 (median path) for 100 years, because wealth grows with GDP.", files: "A note on inbox/openai (the guru ingests it into research/no…" },
-    { id: "237c", lane: "G", at: 0, len: 1, st: "hold", t: "Sensitivity: wealth that outgrows GDP (screening rerun, no model change)", needs: [{ id: "235c" }, { id: "236r" }], why: "Test whether L still empties if private wealth over GDP rises at the rate recent UK history suggests.", files: "results/wealth-growth/; nothing under model/." },
-    { id: "238c", lane: "G", at: 0, len: 2, st: "hold", t: "Test a commitment brake: can any rule that limits committed replacement move political failure?", needs: [{ id: "235c" }], why: "229c found the pause p cannot undo a cut already committed, so no setting of p or n moves political failure.", files: "results/commitment-brake/ (driver, report, csv); nothing und…" },
-    { id: "239c", lane: "G", at: 0, len: 1, st: "hold", t: "Locate the political-success boundary properly: x between 2% and 5%, 1,000 paths", needs: [{ id: "235c" }], why: "The screen brackets the 75% line between x of 2% and 5% (household) and between 1% and 2% (legacy), on 200 paths where one path is half a point.", files: "results/boundary/ (driver, report, npz kept under 10 MB; thi…" },
+    { id: "237c", lane: "2", at: 0, len: 1, st: "ready", t: "Sensitivity: wealth that outgrows GDP (screening rerun, no model change)", needs: [], why: "Test whether L still empties if private wealth over GDP rises at the rate recent UK history suggests.", files: "results/wealth-growth/; nothing under model/." },
+    { id: "238c", lane: "3", at: 0, len: 2, st: "ready", t: "Test a commitment brake: can any rule that limits committed replacement move political failure?", needs: [], why: "229c found the pause p cannot undo a cut already committed, so no setting of p or n moves political failure.", files: "results/commitment-brake/ (driver, report, csv); nothing und…" },
+    { id: "239c", lane: "G", at: 0, len: 1, st: "ready", t: "Locate the political-success boundary properly: x between 2% and 5%, 1,000 paths", needs: [], why: "The screen brackets the 75% line between x of 2% and 5% (household) and between 1% and 2% (legacy), on 200 paths where one path is half a point.", files: "results/boundary/ (driver, report, npz kept under 10 MB; thi…" },
     { id: "240c", lane: "6", at: 0, len: 1, st: "ready", t: "Political failure by the size of the shortfall, beside the binary measure", needs: [], why: "The 75% test counts a path as a political failure if any committed replacement goes unmet in 100 years, a binary.", files: "results/screening/ (new driver sweep_series4.py, household_s…" },
     { id: "241c", lane: "5", at: 0, len: 2, st: "ready", t: "The I1 identity fails at max_mid and median_high in a final-size market-path run: find why and fix", needs: [], why: "In the first final-size run with market paths (run 46885921300), the points `max_mid` and `median_high` stopped with \"I1 fails: the book's family value is not the class total, or its pension is not the pension balance\", so the merged file covers only three of the five grid points and no final run could be accepted.", files: "model/model_v3/runner/arm.py (and the file of a fault, if (b…" },
-    { id: "242c", lane: "G", at: 0, len: 2, st: "hold", t: "Dashboard: an all-outputs tab for a full run (every output id, drill-down)", needs: [{ id: "232c" }], why: "The headline tab (232c) shows five outputs.", files: "results/dashboard/ (builder, page, report, test in tests/pro…" },
-    { id: "243c", lane: "G", at: 0, len: 1, st: "author", t: "Should the named schedules be chosen on market paths? (decision first, then a rerun)", needs: [], why: "The named schedules (S_low, S_central, S_high) are found by a feasibility map.", files: "Nothing until the author decides; then model/model_v3/runner…" }
+    { id: "242c", lane: "4", at: 0, len: 2, st: "ready", t: "Dashboard: an all-outputs tab for a full run (every output id, drill-down)", needs: [], why: "The headline tab (232c) shows five outputs.", files: "results/dashboard/ (builder, page, report, test in tests/pro…" },
+    { id: "243c", lane: "G", at: 0, len: 1, st: "author", t: "Should the named schedules be chosen on market paths? (decision first, then a rerun)", needs: [], why: "The named schedules (S_low, S_central, S_high) are found by a feasibility map.", files: "Nothing until the author decides; then model/model_v3/runner…" },
+    { id: "244c", lane: "G", at: 0, len: 2, st: "ready", t: "Why L drains, further diagnostics: return against GDP, correlated fund returns, the L target bridge, timing, costs", needs: [], why: "235c explained the receipts side (the rate on gains falls as the top lines slide down the schedule; no fault).", files: "results/l-diagnostics/ (driver, report, small csv). Nothing…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
