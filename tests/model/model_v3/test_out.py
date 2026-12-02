@@ -98,7 +98,7 @@ def test_w3_percentiles_are_numpy_percentile_on_a_known_array():
 
 def test_w4_non_finite_is_an_error_when_final_and_null_when_provisional(tmp_path):
     bad = synthetic()
-    k = next(iter(bad['O1a'])); bad['O1a'][k] = np.append(bad['O1a'][k], np.nan)
+    k = next(iter(bad['O1a'])); bad['O1a'][k] = np.full(len(bad['O1a'][k]), np.nan)      # 234c: one nan draw is left out and counted; a cell with no finite draw is the old rule
     with pytest.raises(assemble.AssembleError, match='non-finite'):
         assemble.assemble(manifest, bad, None, 'final')
     doc = good(samples=bad)

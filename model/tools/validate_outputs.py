@@ -56,7 +56,7 @@ STAT_FIELDS = {
     "point_and_range": ("point", "lo", "hi"),
     "point": ("point",),
 }
-CELL_FIELDS = {"schedule", "horizon", "by", "line", "series"}
+CELL_FIELDS = {"schedule", "horizon", "by", "line", "series", "n_left_out", "n_kept"}   # 234c: the last two only where a path with no value was left out of a p10_mean_p90 cell
 # Stated markers a numeric field may carry instead of a number, per output id (089c): OF1 where no schedule passes the 75% threshold, CK1 and OF1 where a point was not run.
 MARKERS = {"OF1": {"none_passes_75", "not_run_this_point"}, "CK1": {"not_run_this_point"}, "OP8": {"not_reached"}, "OP9": {"not_reached"}}
 SWITCHES = ("waterfall", "replacement", "wealth_link")   # run.switches (215c): a name absent or false is off
