@@ -1,8 +1,8 @@
 # 245: Rename the runs, jobs and sizes so each name says what it does
 
-- **Status:** ready
+- **Status:** hold; waits for 241c (touches run.py and the workflow that 241c may change)
 - **Agent:** none
-- **Needs:** none
+- **Needs:** 241c
 - **Length:** 2
 - **Author/date:** K. Ogata with the guru, 2026-12-02
 - **Depends on:** none (best done while no other agent is changing `.github/workflows/model-checks.yml`)
@@ -49,5 +49,5 @@ Whether to keep the word "fast" for the standard checks if a later brief cuts th
 - **Gotchas:**
 - **Resume:**
 - **Not run:**
-- **State:** ready
+- **State:** hold
 <!-- progress:end -->

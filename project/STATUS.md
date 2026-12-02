@@ -11,9 +11,9 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 |---|---|---|
 | Agent 1 (guru prime) | 238c retired; PR 27 merged; 237c and 239c underway | read 237c, 239c, 241c, 242c, 244c as they land |
 | Agent 2 | 237c (Sensitivity) |  |
-| Agent 3 | free |  |
+| Agent 3 | 244c (Why L drains, further diagnostics) |  |
 | Agent 4 | 242c (Dashboard) |  |
-| Agent 5 | 241c (The I1 identity fails at max_mid and media…) | 244c |
+| Agent 5 | 241c (The I1 identity fails at max_mid and media…) |  |
 | Agent 6 | 239c (Locate the political-success boundary prop…) |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
