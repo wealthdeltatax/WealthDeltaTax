@@ -155,6 +155,7 @@ def item1(ctx, th, gr, gd, log):
                        political_failure=float((sz['unmet_years'] > 0).mean()), unmet_share_mean=float(sz['unmet_share'].mean()), unmet_pct_gdp_years_mean=float(sz['unmet_pct_gdp_years'].mean()),
                        peak_to_zero=p2z, bridge_bn_mean={k: {w: float(v.mean()) for w, v in window_sums(a, wins).items()} for k, a in parts.items()},
                        bridge_pct_gdp_mean={k: {w: float(v.mean()) for w, v in window_sums(a, wins).items()} for k, a in parts_pct.items()})
+            rec['series'] = dict(L_bn_median=[float(v) for v in np.median(L, axis=1)], L_bn_mean=[float(v) for v in L.mean(axis=1)], L_pct_gdp_median=[float(v) for v in np.median(100 * L / gdp, axis=1)], L_pct_gdp_mean=[float(v) for v in (100 * L / gdp).mean(axis=1)], gdp_bn_mean=[float(v) for v in gdp.mean(axis=1)])
             out[f'x{x}/{name}'] = rec
             log(f"item1 x{x} {name}: bridge err {err:.1e} (pct {err_pct:.1e}), planned rebuild err {chk:.1e}, political {rec['political_failure']:.2f}, L median y40 {rec['L_bn'][40]['median']:.0f}")
     return out
@@ -209,11 +210,91 @@ def item3(ctx, th, gr, gd, log):
     return out
 
 
+def common(raw, cap, x, name, mask=None):
+    """The measures every variant reports (all paths, or the paths in `mask`): shortfall (the 240c measures), fund and refund events, L in pounds and share of GDP, L draws by use."""
+    f, r = raw.r['fund'], raw.r
+    L, gdp = np.asarray(f['L']), np.asarray(r['gdp'])
+    sz = s4.size4(raw)[0]
+    parts, err, chk, L0 = bridge(raw, cap)
+    m = np.ones(L.shape[1], bool) if mask is None else mask
+    mean = lambda a: float(np.asarray(a, float)[m].mean())
+    draws = {k: float(-v.sum(axis=0)[m].mean()) for k, v in parts.items() if k in ('refunds', 'running_cost', 'S_restoration', 'replacement', 'planned_cut')}
+    out = dict(x=x, case=name, paths=int(m.sum()), political_failure=mean(sz['unmet_years'] > 0), unmet_share_mean=mean(sz['unmet_share']), unmet_pct_gdp_years_mean=mean(sz['unmet_pct_gdp_years']), unmet_years_mean=mean(sz['unmet_years']),
+               first_unmet_median=float(np.median(sz['first_unmet_year'][m & (sz['first_unmet_year'] > 0)])) if (m & (sz['first_unmet_year'] > 0)).any() else None,
+               unpaid_refund_share=mean(np.asarray(f['refund_unpaid_n']) > 0), unpaid_refund_first_year_median=float(np.median(np.asarray(f['refund_unpaid_year'])[m & (np.asarray(f['refund_unpaid_year']) > 0)])) if (m & (np.asarray(f['refund_unpaid_year']) > 0)).any() else None,
+               unpaid_refund_year1_share=mean(np.asarray(f['refund_unpaid_year']) == 1), unpaid_refund_bn_mean=mean(np.asarray(f['unpaid']).sum(axis=0)), cost_unpaid_share=mean(np.asarray(f['cost_unpaid_n']) > 0),
+               L_backstop_share=mean(np.asarray(f['l_backstop_n']) > 0), L_backstop_draw_bn_mean=mean(np.asarray(f['dL_refund']).sum(axis=0)), s_empty_share=mean(np.asarray(f['s_empty_n']) > 0),
+               M1a_pct_gdp_years_mean=mean(np.asarray(r['M1a']).sum(axis=0)), refunds_due_bn_mean=mean(np.asarray(f['due']).sum(axis=0)),
+               L_bn_median={y: float(np.median(L[y - 1][m])) for y in (10, 20, 30, 40, 60, 80, 100)}, L_pct_gdp_median={y: float(np.median((100 * L[y - 1] / gdp[y - 1])[m])) for y in (10, 20, 30, 40, 60, 80, 100)},
+               L_pct_gdp_mean={y: float((100 * L[y - 1] / gdp[y - 1])[m].mean()) for y in (30, 60, 100)}, L_draws_bn_mean=draws, L_draws_total_bn_mean=float(sum(draws.values())), bridge_err=err,
+               fund_return_geo_30=float((np.prod(1 + cap['r_used'][:30], axis=0) ** (1 / 30) - 1)[m].mean()), fund_return_geo_100=float((np.prod(1 + cap['r_used'], axis=0) ** (1 / 100) - 1)[m].mean()))
+    return out
+
+
+def item2(ctx, th, gr, gd, log):
+    """The fund's return against the taxpayers': the base already shares it (rr == gr, I-D14f = 0); the new cases are safe, independent market, and lagged one year."""
+    T, P = gr.shape
+    indep = rt.ar1_paths(rt.streams(sw.SEED)['level2_draws'], th[R.RET['mean']], th[R.RET['sd']], th[R.RET['phi']], T, P)
+    lagged = shift(gr, th[R.RET['mean']])
+    cases = {'shared (the base)': None, 'safe': lambda g, safe, ss: (g, 1.0), 'independent': lambda g, safe, ss: (indep, 0.0), 'lagged 1 year': lambda g, safe, ss: (lagged, 0.0)}
+    out = {}
+    tp = np.prod(1 + gr[:30], axis=0) - 1                                                  # the taxpayers' compounded market return, years 1 to 30
+    worst = tp <= np.percentile(tp, 10)
+    for x in (5, 1):
+        for name, fn in cases.items():
+            raw, cap, hook = run(ctx, th, gr, gd, x, **({} if fn is None else dict(r=fn)))
+            ru = cap['r_used']
+            m1a30 = np.asarray(raw.r['M1a'])[:30].sum(axis=0)
+            rec = common(raw, cap, x, name)
+            rec |= dict(corr_fund_taxpayer_return_yearly_mean=float(np.mean([np.corrcoef(ru[t], gr[t])[0, 1] for t in range(T) if ru[t].std() > 0])) if ru.std() > 0 else None,
+                        corr_paths_fund30_vs_M1a30=float(np.corrcoef(np.prod(1 + ru[:30], axis=0), m1a30)[0, 1]) if ru.std() > 0 else None, fund_return_sd=float(ru.std()),
+                        worst_decile_taxpayer_return=common(raw, cap, x, name, worst), worst_decile_cut=float(np.percentile(tp, 10)), L_pct_gdp_p10_y30=float(np.percentile(100 * np.asarray(raw.r['fund']['L'])[29] / np.asarray(raw.r['gdp'])[29], 10)))
+            out[f'x{x}/{name}'] = rec
+            log(f"item2 x{x} {name}: failure {rec['political_failure']:.2f}, unmet pct-gdp-years {rec['unmet_pct_gdp_years_mean']:.0f}, worst decile failure {rec['worst_decile_taxpayer_return']['political_failure']:.2f}, corr {rec['corr_fund_taxpayer_return_yearly_mean']}")
+    return out
+
+
+def item4(ctx, th, gr, gd, log):
+    """Timing: the base order (refunds from S and L, then receipts), receipts first (refunds from the year's receipts first), and receipts a year late. The receipts are the year's own assessments (no lag is built in)."""
+    out = {}
+    for x in (5, 1):
+        for name, opt in (('base order', {}), ('receipts before refunds', dict(net=True)), ('receipts one year late', dict(lag=True))):
+            raw, cap, hook = run(ctx, th, gr, gd, x, **opt)
+            f = raw.r['fund']
+            parts, err, chk, L0 = bridge(raw, cap)
+            rec = common(raw, cap, x, name)
+            rec['receipts_total_bn_mean'] = float(cap['rec_e'].sum(axis=0).mean()); rec['refunds_total_bn_mean'] = float(cap['ref_e'].sum(axis=0).mean())
+            rec['L_draws_by_year_bn_mean'] = {k: [float(v) for v in (-a).mean(axis=1)] for k, a in parts.items() if k in ('refunds', 'S_restoration', 'replacement', 'planned_cut', 'running_cost')}
+            out[f'x{x}/{name}'] = rec
+            log(f"item4 x{x} {name}: failure {rec['political_failure']:.2f}, unmet {rec['unmet_pct_gdp_years_mean']:.0f}, L backstop draw {rec['L_backstop_draw_bn_mean']:.1f}, S empty {rec['s_empty_share']:.2f}, unpaid share {rec['unpaid_refund_share']:.3f}")
+    return out
+
+
+def item5(ctx, th, gr, gd, log):
+    """Running costs: o of 0, 5, 20 (base) and 55 basis points of the fund's assets a year."""
+    out = {}
+    for x in (5, 1):
+        for o in (0.0, 5.0, 20.0, 55.0):
+            raw, cap, hook = run(ctx, th, gr, gd, x, o=o)
+            f = raw.r['fund']
+            L, S = np.asarray(f['L']), np.asarray(f['S_short'])
+            open_assets = (shift(L) + shift(S)) * (1 + cap['r_used'])                       # the opening balances, revalued: the base of the cost
+            cost = np.asarray(f['cost_paid'])
+            rec = common(raw, cap, x, f'o {o:g} bp')
+            tot = rec['L_draws_total_bn_mean']
+            rec |= dict(o_bp=o, cost_paid_bn_mean=float(cost.sum(axis=0).mean()), cost_over_opening_assets_bp=float(1e4 * np.nanmean(cost.sum(axis=0) / np.where(open_assets.sum(axis=0) > 0, open_assets.sum(axis=0), np.nan))),
+                        cost_over_receipts_pct=float(100 * np.mean(cost.sum(axis=0) / cap['rec_e'].sum(axis=0))), cost_share_of_L_drawdown_pct=float(100 * rec['L_draws_bn_mean']['running_cost'] / tot) if tot > 0 else None,
+                        cost_unpaid_bn_mean=float(np.asarray(f['cost_unpaid']).max(axis=0).mean()))
+            out[f'x{x}/o{o:g}'] = rec
+            log(f"item5 x{x} o{o:g}: failure {rec['political_failure']:.2f}, unmet {rec['unmet_pct_gdp_years_mean']:.1f}, cost {rec['cost_paid_bn_mean']:.1f} bn, {rec['cost_over_opening_assets_bp']:.1f} bp of assets")
+    return out
+
+
 def ctx_p(raw):
     return 0.75                                                                      # the pause level of every run here (I-D8q)
 
 
-ITEMS = {1: item1, 3: item3}
+ITEMS = {1: item1, 2: item2, 3: item3, 4: item4, 5: item5}
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('--items', default='0,1,3'); ap.add_argument('--paths', type=int, default=200)

@@ -40,7 +40,8 @@ None.
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** block 0; block 1: `results/l-diagnostics/diag.py` (wrapper on `waterfall_fund` + `Rec` hook, driver only), equality check (0 of 96 fields differ at x 5 and x 1 against household_series*.npz), item 1 (bridge sums to the change of L within 5.5e-10; spreads -1/0/+1; peak-to-zero bridge), item 3 (onset attribution, n 0/1/3). Results in `results/l-diagnostics/results.json`.
-- **Next:** block 2: items 2 (fund return), 4 (timing), 5 (costs) in diag.py; block 3: tables csv, report, charts, change report, PR.
+- **Done (block 2):** items 2, 4, 5 in diag.py, all in results.json (full rerun 105 s, equality still 0 of 96).
+- **Next:** block 3: tables.py (csv), charts, report.md, change report, PR.
 - **Decisions:** the fund return in the base IS the taxpayer market path (`rr == gr`, safe share I-D14f = 0), so the brief's "(a) safe (now)" is wrong: the base is case (c); (a) safe, (b) independent, (d) lagged are the new cases. Spread override = deterministic fund return GDP growth + s (taxpayer paths unchanged). Timing `net` = refunds paid from the year's receipts first (A kept from the unchanged receipts and refunds); `lag` = receipts one year late.
 - **Gotchas:** the receipts are the same-year assessments (no lag built in, `run_lines`). `bridge()` is E0 only.
 - **Resume:** `NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/l-diagnostics/diag.py --items 0,1,3` (45 s); add items 2, 4, 5 to ITEMS.
