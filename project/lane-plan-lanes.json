@@ -42,8 +42,8 @@
     "E": ""
   },
   "agent1": {
-    "now": "238c retired; PR 27 merged; 237c and 239c underway",
-    "next": "read 237c, 239c, 241c, 242c, 244c as they land"
+    "now": "246c to 249c written; waiting for agents to free up",
+    "next": "read 237c, 239c, 241c, 242c, 244c as they land; assign 246c, 248c, 249c first (independent), 247c after 237c"
   },
   "todo": [
     {
