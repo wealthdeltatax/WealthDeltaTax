@@ -9,9 +9,9 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 <!-- agents:start -->
 | Agent | Now | Next |
 |---|---|---|
-| Agent 1 (guru prime) | 240c retired; 245c written; agents started on 237c, 238c, 239c, 241c, 242c | read each as it lands; PR checks for 240c |
+| Agent 1 (guru prime) | 238c retired; PR 27 merged; 237c and 239c underway | read 237c, 239c, 241c, 242c, 244c as they land |
 | Agent 2 | 237c (Sensitivity) |  |
-| Agent 3 | 238c (Test a commitment brake) |  |
+| Agent 3 | free |  |
 | Agent 4 | 242c (Dashboard) |  |
 | Agent 5 | 241c (The I1 identity fails at max_mid and media…) | 244c |
 | Agent 6 | 239c (Locate the political-success boundary prop…) |  |
@@ -27,6 +27,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Full run 4 (46885921300) was read on 2026-12-02. No run open.
 
 ## Recently done
+- 2026-12-02: 238c retired (commitment brakes at E0, x 1 to 10, 200 paths: only a cap at 0.5 times the reserve target and a three-year, quarter reversal raise political success, +17 and +15 points at x 5, neither reaching 75%; they move the 75% boundary from x 2.24% to 2.85% (cap) and 2.49% (reversal); the gap trigger is identical to the pause; the reversal gives back 36 to 40 points of the six taxes' replacement). 240c and its P14a to P14d proposal merged (PR 27).
 - 2026-12-02: 240c retired (shortfall size beside the binary: the two agree on who fails, 331 of 400 settings have 90% or more failing and there the unmet share of committed replacement runs 35 to 60%, so the binary saturates and the size measure does not; proposal P14a to P14d for the register, not applied). 245c written (rename runs and checks).
 - 2026-12-02: run-sequence rule written (rough before the push; quick and speed started, not waited for); 243c decided by default (option 1); 239c and 240c to agent 6, 244c after 241c to agent 5; notes OA-20261201-01 and -02 recorded.
 - 2026-12-02: 232c retired (headline-run tab; `results/household-headline/quick/outputs.json` from a quick run at 1,000 paths, all five points present; 0 of 5 met target).

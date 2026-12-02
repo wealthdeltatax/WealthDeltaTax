@@ -42,8 +42,8 @@
     "E": ""
   },
   "agent1": {
-    "now": "240c retired; 245c written; agents started on 237c, 238c, 239c, 241c, 242c",
-    "next": "read each as it lands; PR checks for 240c"
+    "now": "238c retired; PR 27 merged; 237c and 239c underway",
+    "next": "read 237c, 239c, 241c, 242c, 244c as they land"
   },
   "todo": [
     {

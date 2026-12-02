@@ -1,6 +1,6 @@
 # 238: Test a commitment brake: can any rule that limits committed replacement move political failure?
 
-- **Status:** ready
+- **Status:** done; retired 2026-12-02 (guru review: criteria met; no-rule point 0 differences in 164 fields; PR 28 merged, checks green; one extra cap multiple 0.5 added by the agent, accepted)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2

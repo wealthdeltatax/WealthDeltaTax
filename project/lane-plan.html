@@ -262,7 +262,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "237c (Sensitivity)" },
-    { id: "3", name: "Agent 3", note: "238c (Test a commitment brake)" },
+    { id: "3", name: "Agent 3", note: "" },
     { id: "4", name: "Agent 4", note: "242c (Dashboard)" },
     { id: "5", name: "Agent 5", note: "241c (The I1 identity fails at max_mid and media…), then 244c" },
     { id: "6", name: "Agent 6", note: "239c (Locate the political-success boundary prop…)" },
@@ -275,7 +275,6 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // plan:start
   var B = [
     { id: "237c", lane: "2", at: 0, len: 1, st: "ready", t: "Sensitivity: wealth that outgrows GDP (screening rerun, no model change)", needs: [], why: "Test whether L still empties if private wealth over GDP rises at the rate recent UK history suggests.", files: "results/wealth-growth/; nothing under model/." },
-    { id: "238c", lane: "3", at: 0, len: 2, st: "ready", t: "Test a commitment brake: can any rule that limits committed replacement move political failure?", needs: [], why: "229c found the pause p cannot undo a cut already committed, so no setting of p or n moves political failure.", files: "results/commitment-brake/ (driver, report, csv); nothing und…" },
     { id: "239c", lane: "6", at: 0, len: 1, st: "ready", t: "Locate the political-success boundary properly: x between 2% and 5%, 1,000 paths", needs: [], why: "The screen brackets the 75% line between x of 2% and 5% (household) and between 1% and 2% (legacy), on 200 paths where one path is half a point.", files: "results/boundary/ (driver, report, npz kept under 10 MB; thi…" },
     { id: "241c", lane: "5", at: 0, len: 2, st: "ready", t: "The I1 identity fails at max_mid and median_high in a final-size market-path run: find why and fix", needs: [], why: "In the first final-size run with market paths (run 46885921300), the points `max_mid` and `median_high` stopped with \"I1 fails: the book's family value is not the class total, or its pension is not the pension balance\", so the merged file covers only three of the five grid points and no final run could be accepted.", files: "model/model_v3/runner/arm.py (and the file of a fault, if (b…" },
     { id: "242c", lane: "4", at: 0, len: 2, st: "ready", t: "Dashboard: an all-outputs tab for a full run (every output id, drill-down)", needs: [], why: "The headline tab (232c) shows five outputs.", files: "results/dashboard/ (builder, page, report, test in tests/pro…" },
