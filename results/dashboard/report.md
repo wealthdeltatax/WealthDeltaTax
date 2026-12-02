@@ -1,24 +1,30 @@
-# Provisional results dashboard (228c)
+# Provisional results dashboard (228c, v2 230c)
 
-`index.html` is one self-contained page (HTML, CSS, JS, inline SVG; no network, no library). `python -I results/dashboard/build.py FOLDER [--commit C]` writes its data between the `DATA` markers; same input gives the same bytes. Built here from `results/screening/`: 896 points (448 per arm), commit `a9fc1a7`, seed 20261118, 200 paths. Page size 9.5 MB (the thinned series and per-path fill years are most of it).
+`index.html` is one self-contained page (HTML, CSS, JS, inline SVG; no network, no library). `python -I results/dashboard/build.py FOLDER [--commit C]` writes its data between the `DATA` markers; same input, same bytes. Built from `results/screening/`: 448 household points, commit `a9fc1a7`, seed 20261118, 200 paths. Glossary source: `glossary.json` (the builder fails when a required term, or a term the page names with `G('term')`, has no entry).
 
-## Views
-Boundary, replacement time, fund health, fill year, effect of a setting, point table. Every view carries "exploratory, 200 paths", arms, schedule, seed, data commit and "per adult, stationary population (227c pending)" in the header. A selected-point panel under every view shows p10, median and p90 for the T and fill measures, per-path percentiles of the other outputs, per-path fill-year dots, and the yearly fans (S, L, M1, refunds unpaid, D against relief, refunds due, paid and unpaid, GDP index, market return); the five full-path points (x5 E0, E1, E3, x1 E0, x10 E0, n3 p0.75 o20) add 25 thin spaghetti paths under the band. Selecting: click a boundary point or a table row. Nothing reruns the model. Light and dark follow the system, with a theme button; arms differ by colour and by line style (solid, dashed), and the bars are hatched.
+## v2 changes (230c)
+- **Household arm only.** No legacy point, label or legend in any view or in the embedded data (a test checks the page text); the builder skips legacy files. Page size 9.5 MB before, 6.0 MB after, although it now also carries M1a to M1c and the fund readout; the legacy arm made up more than half. The header says the household arm is approximate (216c).
+- **Glossary.** 38 entries (name, definition, reference). Every listed term on the page gets a dotted underline and a hover or keyboard-focus note; extra-cut cases read "E0 · no extra cut", "E1 · all surplus (limit case)", and so on. The Glossary button opens a searchable side panel that pushes the page left (it does not cover the chart) and closes with Escape. Screenshots: `hover_*.png`, `glossary_*.png`.
+- **Fund balance tab.** S, L and S plus L over 100 years, percent of GDP or real pounds (median GDP of each year), the median fill year and the median start of cuts marked, and a readout at years 10, 25, 50, 100 with the change from year 50 to 100 and the share of paths higher at year 100 than at 50 (five full-path points only; other points say so). S plus L is the sum of the two medians except on the five full-path points, where the readout percentiles come from the paths.
+- **Revenue tab.** M1 with its band and its parts M1a, M1b, M1c; D against relief; refunds due, paid and unpaid.
+- **Refund coverage and Tax mix tabs.** Labelled placeholders ("needs the series from 231c") that switch on when a point's series holds `cover_S`, `cover_SL`, `tax_total_pct_gdp`, `tax_wealth_pct_gdp` (and the other `tax_*_pct_gdp` heads). The builder reads `household_series2.npz` when present; a test copy holding invented series switches both on (screenshots of that copy were checked, not committed).
 
-## Spot-checks against `tables.md` (stage 1, n=3)
-| Point | Page | tables.md |
-|---|---|---|
-| legacy x1 E1 | T six 0.5/0.9/1.0 = 7, 8, 8; never 0, 9, 10.5%; fund fail 2%; political fail 100% | 7 (0%), 8 (9%), 8 (10%); 2.0; 100.0 |
-| legacy x5 E0 | 15, 23, 25; never 0, 8.5, 14%; fund fail 0%; political fail 70% | 15 (0%), 23 (8%), 25 (14%); 0.0; 70.0 |
-| household x10 E3 | 7, 9, 10; never 0, 9.5, 15.5%; fund fail 5%; political fail 100% | 7 (0%), 9 (10%), 10 (16%); 5.0; 100.0 |
+## Fund view check, x5 n3 E0 p0.75 o20 (page readout equals the saved series)
+| Balance | Year 10 | 25 | 50 | 100 |
+|---|---|---|---|---|
+| S median (p10 to p90), % of GDP | 68.8 (44.0 to 109) | 122 (39.6 to 256) | 80.8 (10.6 to 532) | 16.1 (10.9 to 1710) |
+| L | 48.1 (27.9 to 81.1) | 101 (25.1 to 231) | 64.5 (0 to 511) | 0 (0 to 1650) |
+| S plus L (paths) | 117 (71.2 to 190) | 223 (64.6 to 487) | 147 (10.6 to 1040) | 16.1 (10.9 to 3360) |
 
-The page values are the json values; the table rounds to whole percents.
+Median change year 50 to 100: S -64.7, L -64.5, S plus L -131. Share of the 200 paths higher at year 100 than at year 50: S 49%, L 26%, S plus L 48%. The median falls while the p90 rises: the paths split. **P6 cross-check:** P6 (fund assets over GDP at years 10, 25, 50, 100) is not saved as a sweep measure in `results/screening/`, so there is no sweep value to compare with; the check is the page against the series file (above), and S plus L at the years is the P6 reading.
+
+## Revenue view check, same point (page equals the saved series, medians then p10 to p90 at year 10, 25, 50, 100)
+M1: 0.132, 0.252, 0.173, -4.16 (year 100 p10 -7.93, p90 3.40). M1a: 1.14, 0.821, 0.696, 4.64. M1b: 2.82 at all four. M1c: -2.08, 4.40, 5.65, -1.68. Percent of GDP.
 
 ## Decisions and limits
-- Page id is arm, stage plus family, and key, because a key repeats between stage 1 and a stage 2 family.
-- Political success has no p10 to p90 band: the data holds only the share over the 200 paths. The view says so.
-- Total tax over GDP is a labelled placeholder: it needs the pack baseline plus M1 and the builder does not read the pack baseline.
-- Series are thinned to years 2, 4, ..., 100 and to 3 significant digits; GDP index and market return are kept once per arm (same on every point).
-- Effect of a setting: the brief expects n and p to move nothing. The data does not say that for every outcome: at x=5, E0, household fund failure falls from 1% to 0.5% at n=5 (political success, T and fill year do not move). p and o are read from the printed numbers on the view, not asserted here. The view prints the largest change per outcome instead of asserting no effect.
-- Stage 1 only (a copy with the two json files, no npz) builds and opens with no console error; views without series show "not saved for this point".
+- Page ids are stage plus family plus key (a key repeats between stage 1 and a stage 2 family).
+- Political success has no p10 to p90 band: the data holds only a share.
+- Series thinned to years 2, 4, ..., 100 and to 3 significant digits; the readout years are taken unthinned.
+- Pounds on the fund view use the median GDP of each year (percentiles of the product need the paths).
+- The effect view prints the largest change across n, p and o; n moves household fund failure at x=5, E0 (1% to 0.5% at n=5).
 - Nothing timed, so no ledger entry.

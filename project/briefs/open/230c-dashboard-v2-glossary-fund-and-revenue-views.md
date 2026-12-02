@@ -48,11 +48,24 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** block 0 (branch brief/230-dashboard-v2)
-- **Next:** builder (household only, marks, glossary check), page (glossary, fund, revenue, 231c placeholders), tests, screenshots, report
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** in progress
+- **Done:** builder (household only, marks, glossary check, 231c series), page (glossary, fund balance, revenue, coverage and tax-mix placeholders), tests, screenshots, report
+- **Next:** CI, merge
+- **Decisions:** S plus L is the sum of medians off the five full-path points; pounds use median GDP; P6 is not a saved measure
+- **Gotchas:** an apostrophe inside a single-quoted JS string broke the page once
+- **Resume:** branch brief/230-dashboard-v2
+- **Not run:** model tests (none needed)
+- **State:** done, in review
 <!-- progress:end -->
+
+Change report
+- Task: 230c dashboard v2
+- Files changed: `results/dashboard/{index.html,build.py,glossary.json,report.md}` and screenshots; `tests/project/tools/test_dashboard_build.py`; this brief
+- What is different now: household arm only; glossary with hover notes and a side panel; Fund balance and Revenue tabs; Refund coverage and Tax mix placeholders that switch on with the 231c series; page 9.5 MB to 6.0 MB
+- New or changed interfaces: builder reads `*_series2.npz` when present and fails on a term without a glossary entry
+- Acceptance criteria: no legacy in page or data (test); hover notes, glossary panel and search checked headless, screenshots in light and dark; fund readout and M1 parts equal the saved series (report.md); placeholders show and a test copy with the series switches them on; tests/project (83), check_agent_docs and build_lane_plan --check pass; no console error. Not met as written: P6 is not saved as a sweep measure, so the P6 cross-check is against the series files
+- Deviations from the brief: S plus L has no percentiles off the five full-path points (sum of medians); pounds use median GDP; no links changed
+- Risks / follow-ups: the p90 of S and L reaches 1000% of GDP at x=5 E0 (paths split); the author may want to read this before using the view
+- Instruction friction: none
+- Verification: tests/project, Playwright headless (full page, a stage-1-only copy earlier, a copy with invented 231c series); no model tests
+- Overview sections likely needing an update: none
+- Commit / branch: brief/230-dashboard-v2

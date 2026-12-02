@@ -1,0 +1,312 @@
+{
+ "x": {
+  "name": "x (yearly cut)",
+  "def": "The planned tax cut a year, as a share of the original tax; the horizontal axis of the boundary chart.",
+  "ref": "model-specs/swf-redesign.md section 6",
+  "match": [
+   "x"
+  ]
+ },
+ "n": {
+  "name": "n (long-reserve multiple)",
+  "def": "Years of already-replaced revenue the long reserve L is sized to hold (L* = max(3 A, n (D + next step))). n = 0 is the plain 3 A comparator.",
+  "ref": "model-specs/swf-redesign.md section 4",
+  "match": [
+   "n"
+  ]
+ },
+ "p": {
+  "name": "p (pause threshold)",
+  "def": "New cuts pause while L is below the fraction p of its target L*; existing cuts continue.",
+  "ref": "model-specs/swf-redesign.md section 4",
+  "match": [
+   "p"
+  ]
+ },
+ "o": {
+  "name": "o (running cost)",
+  "def": "Fund running cost, in basis points of fund assets a year (5 to 55; 20 is the base).",
+  "ref": "model-specs/swf-redesign.md section 12",
+  "match": [
+   "o"
+  ]
+ },
+ "S": {
+  "name": "S (short reserve)",
+  "def": "The fund reserve for refunds only; never diverted to replace tax. Target S* = s A.",
+  "ref": "model-specs/swf-redesign.md sections 2 and 3",
+  "match": [
+   "S"
+  ]
+ },
+ "L": {
+  "name": "L (long reserve)",
+  "def": "The second-line reserve: backs S when S is empty and absorbs the cost of cuts already made. Target L*.",
+  "ref": "model-specs/swf-redesign.md section 4",
+  "match": [
+   "L"
+  ]
+ },
+ "Lstar": {
+  "name": "L* (long-reserve target)",
+  "def": "L* = max(3 A, n (D + next planned step)): what L is sized to hold.",
+  "ref": "model-specs/swf-redesign.md section 4",
+  "match": [
+   "L*"
+  ]
+ },
+ "D": {
+  "name": "D (replaced revenue)",
+  "def": "Revenue of the taxes already cut and replaced, a year; the sum over taxes of replaced share times base.",
+  "ref": "model-specs/swf-redesign.md section 6",
+  "match": [
+   "D"
+  ]
+ },
+ "T": {
+  "name": "T(q) (replacement time)",
+  "def": "Years until the share q of the taxes in the group is replaced; the headline outcome.",
+  "ref": "model-specs/swf-redesign.md section 9",
+  "match": [
+   "T",
+   "q"
+  ]
+ },
+ "six": {
+  "name": "six taxes",
+  "def": "The first group of six taxes replaced (phase one).",
+  "ref": "model-specs/swf-redesign.md section 6",
+  "match": [
+   "six"
+  ]
+ },
+ "all9": {
+  "name": "all nine taxes",
+  "def": "All nine taxes of the baseline (the six plus income tax, NICs and VAT, phase two).",
+  "ref": "model-specs/swf-redesign.md section 4",
+  "match": [
+   "all nine"
+  ]
+ },
+ "fill": {
+  "name": "fill year",
+  "def": "The year the fund first holds S and L at their targets; cuts wait for it.",
+  "ref": "model-specs/swf-redesign.md section 6",
+  "match": [
+   "fill year",
+   "Fill year"
+  ]
+ },
+ "E0": {
+  "name": "no extra cut",
+  "def": "Extra-cut case E0: no extra cut; unspent surplus stays in L.",
+  "ref": "model-specs/swf-redesign.md section 6",
+  "match": [
+   "E0"
+  ]
+ },
+ "E1": {
+  "name": "all surplus (limit case)",
+  "def": "Extra-cut case E1: all revenue above L cuts further taxes. Shown as a limit case, not central.",
+  "ref": "model-specs/swf-redesign.md section 6",
+  "match": [
+   "E1"
+  ]
+ },
+ "E2": {
+  "name": "five-year mean of surplus",
+  "def": "Extra-cut case E2: the five-year trailing mean of the surplus is cut.",
+  "ref": "model-specs/swf-redesign.md section 6",
+  "match": [
+   "E2"
+  ]
+ },
+ "E3": {
+  "name": "surplus if L still meets target",
+  "def": "Extra-cut case E3: the surplus is cut only if L would still meet its new target.",
+  "ref": "model-specs/swf-redesign.md section 6",
+  "match": [
+   "E3"
+  ]
+ },
+ "limit_case": {
+  "name": "limit case",
+  "def": "A bound shown to mark an edge, not a recommended setting (E1; author, 2026-12-01).",
+  "ref": "model-specs/swf-redesign.md section 12",
+  "match": [
+   "limit case"
+  ]
+ },
+ "fund_failure": {
+  "name": "fund failure",
+  "def": "A refund or operating cost left unpaid after S and L.",
+  "ref": "model-specs/swf-redesign.md section 3",
+  "match": [
+   "fund failure",
+   "Fund failure",
+   "fund closed",
+   "Fund closed"
+  ]
+ },
+ "political_failure": {
+  "name": "political failure",
+  "def": "Tax already cut is not replaced because L is empty; not fund debt. Political success is 100 minus its share.",
+  "ref": "model-specs/swf-redesign.md section 3",
+  "match": [
+   "political failure",
+   "political success",
+   "Political success",
+   "political fail"
+  ]
+ },
+ "paused": {
+  "name": "paused years",
+  "def": "Years in which new cuts wait because L is below p times L*.",
+  "ref": "model-specs/swf-redesign.md section 4",
+  "match": [
+   "paused"
+  ]
+ },
+ "backstop": {
+  "name": "backstop draw",
+  "def": "L pays a refund because S is empty.",
+  "ref": "model-specs/swf-redesign.md section 3",
+  "match": [
+   "backstop",
+   "L backstop"
+  ]
+ },
+ "M1": {
+  "name": "M1 (net fiscal effect)",
+  "def": "Government revenue, net: M1 = M1a + M1b + M1c - M1d (retired-tax receipts).",
+  "ref": "model-specs/metrics.md (M1)",
+  "match": [
+   "M1"
+  ]
+ },
+ "M1a": {
+  "name": "M1a (wealth tax, net)",
+  "def": "Wealth tax paid minus refunds paid, percent of GDP.",
+  "ref": "model-specs/metrics.md (M1a)",
+  "match": [
+   "M1a"
+  ]
+ },
+ "M1b": {
+  "name": "M1b (corporate levy)",
+  "def": "The corporate delta levy collected, percent of GDP.",
+  "ref": "model-specs/metrics.md (M1b)",
+  "match": [
+   "M1b"
+  ]
+ },
+ "M1c": {
+  "name": "M1c (fund income)",
+  "def": "Fund investment income minus growth retained in reserves, percent of GDP.",
+  "ref": "model-specs/metrics.md (M1c)",
+  "match": [
+   "M1c"
+  ]
+ },
+ "relief": {
+  "name": "relief",
+  "def": "Revenue available to retire taxes: R = M1a + M1b + M1c (P2).",
+  "ref": "model-specs/metrics.md (P2)",
+  "match": [
+   "relief"
+  ]
+ },
+ "refunds_due": {
+  "name": "refunds due",
+  "def": "Refunds owed to loss-year taxpayers in the year, pounds billions, real.",
+  "ref": "model-specs/swf-redesign.md section 3",
+  "match": [
+   "refunds due"
+  ]
+ },
+ "refunds_paid": {
+  "name": "refunds paid",
+  "def": "Refunds actually paid from S then L, pounds billions, real.",
+  "ref": "model-specs/swf-redesign.md section 3",
+  "match": [
+   "refunds paid"
+  ]
+ },
+ "refunds_unpaid": {
+  "name": "refunds unpaid",
+  "def": "Refunds due but not paid after S and L (a fund failure), pounds billions, real.",
+  "ref": "model-specs/swf-redesign.md section 3",
+  "match": [
+   "refunds unpaid",
+   "unpaid (new)",
+   "refund unpaid",
+   "Refund unpaid"
+  ]
+ },
+ "gdp_index": {
+  "name": "GDP index",
+  "def": "Real GDP relative to year 0; the same on every point (one seed).",
+  "ref": "model-specs/metrics.md (A)",
+  "match": [
+   "GDP index"
+  ]
+ },
+ "market_return": {
+  "name": "market return",
+  "def": "Yearly return on the market portfolio; the same on every point (one seed).",
+  "ref": "model-specs/swf-redesign.md section 10",
+  "match": [
+   "market return",
+   "Market return"
+  ]
+ },
+ "line75": {
+  "name": "75% line",
+  "def": "The feasibility threshold: at least 75% of paths must avoid fund failure (the closure test); the same level is drawn on the political-success chart.",
+  "ref": "model-specs/swf-redesign.md sections 9 and 11",
+  "match": [
+   "75% line",
+   "75%"
+  ]
+ },
+ "p10": {
+  "name": "p10",
+  "def": "The 10th percentile over the 200 paths.",
+  "ref": "results/screening/report.md",
+  "match": [
+   "p10"
+  ]
+ },
+ "median": {
+  "name": "median",
+  "def": "The 50th percentile over the 200 paths.",
+  "ref": "results/screening/report.md",
+  "match": [
+   "median"
+  ]
+ },
+ "p90": {
+  "name": "p90",
+  "def": "The 90th percentile over the 200 paths.",
+  "ref": "results/screening/report.md",
+  "match": [
+   "p90"
+  ]
+ },
+ "cover": {
+  "name": "refund coverage",
+  "def": "Years of refunds due that S (or S plus L) covers. Needs the series from 231c.",
+  "ref": "model-specs/swf-redesign.md section 3",
+  "match": [
+   "refund coverage"
+  ]
+ },
+ "taxmix": {
+  "name": "tax mix",
+  "def": "Total tax over GDP and its split by head. Needs the series from 231c.",
+  "ref": "model-specs/country-pack.md",
+  "match": [
+   "tax mix"
+  ]
+ }
+}
