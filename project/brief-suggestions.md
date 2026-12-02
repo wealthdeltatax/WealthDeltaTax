@@ -216,3 +216,10 @@ Entry format, newest at the bottom:
 - Possible later additions (author: keep simple for now): paused-cut share by year and other extra series.
 - Suggested lane: c (after 217c stage 2; wait for it to finish)
 - Status: first provisional page briefed 228 (author, 2026-12-02: on the stage 1 data now; yearly series come with stage 2 or a follow-up)
+
+### A screen of the pause level p needs a measure that can see it
+- Found by: code / 229c, 2026-12-02
+- Where: `results/p-trace/report.md` section 6; `model-specs/swf-redesign.md` section 9 (political failure share)
+- Problem: the political failure share is a binary over 100 years; p 0.5 against 1.0 changes it in 0 to 0.5% of paths while changing the paused years in 22 to 77%. Candidates that do see p: paused years, unmet size (6 to 9% lower at p 1.0, E0), planned cut drawn (E1). A later screen of p or n should name one of them in advance. The pause also began after the six taxes were complete at x = 2% and 5%, so p needs a schedule where phase one is still running when L falls (a smaller or later phase-one step) to be a live lever.
+- Suggested lane: g
+- Status: open

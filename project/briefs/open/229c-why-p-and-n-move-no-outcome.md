@@ -1,6 +1,6 @@
 # 229: Why do p and n move no outcome in the 217c screen? A trace, no model change
 
-- **Status:** ready
+- **Status:** review; merged
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 1
@@ -38,11 +38,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** trace (`results/p-trace/trace.py`, `trace.json`), report with the political failure definition (waterfall.py lines 102 to 110 and 144), the paired per-path tables for p and n, answer (c) and candidate measures at p 0.5 and 1.0.
+- **Next:** guru review.
+- **Decisions:** answer (c): the binary failure measure cannot see p or n, and the pause is a weak brake here (it starts 3 to 4 years before the first unmet year and after the six taxes are complete).
+- **Gotchas:** untraced: other schedules, x = 1% and 10%, single-path year-by-year behaviour.
+- **Resume:** (branch `brief/229-p-trace`)
+- **Not run:** none required (no model change; no model tests).
+- **State:** done, merged
 <!-- progress:end -->
