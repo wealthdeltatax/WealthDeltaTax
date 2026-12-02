@@ -1,5 +1,6 @@
 """results/dashboard/build.py (briefs 228c, 230c): household arm only, no legacy point in the page, the glossary check, readouts equal to the saved series, the M1 identity,
-the 233c placeholders switching on in a copy that holds the extra series, and the stage 1 only copy."""
+the 233c placeholders switching on in a copy that holds the extra series, and the stage 1 only copy.
+232c: the Headline run tab reads its numbers from the run's outputs file as the file holds them, states what the file lacks instead of computing it, and is off when no file is given; the revenue view carries the three-year mean of M1a."""
 import importlib.util
 import json
 import shutil
@@ -162,5 +163,78 @@ def test_233c_series_switch_on_and_off(tmp_path):
         pg.evaluate("st.view=5;render()")
         txt = pg.inner_text("#view")
         assert "Needs 233c" not in txt and "First events" in txt and "first political failure" in txt
+        assert not errs
+        b.close()
+
+
+HEAD = ROOT / "results" / "household-headline" / "quick" / "outputs.json"
+HEAD_COMMIT = "fd5e289"
+
+
+def test_headline_rows_are_the_cells_of_the_file():
+    h = db.headline(HEAD, HEAD_COMMIT)
+    outs = json.loads(HEAD.read_text(encoding="utf-8"))["outputs"]
+    assert h["commit"] == HEAD_COMMIT and h["size"] == "quick" and h["seed"] == 20261118 and h["file"] == "results/household-headline/quick/outputs.json"
+    for key, oid, lines, dim in db.WANT:
+        tri = db.TRIPLE[outs[oid]["summary"]]
+        cells = [c for c in outs[oid]["cells"] if not lines or c.get("line") in lines]
+        rows = h["cells"][key]["rows"]
+        assert len(rows) == len(cells)
+        for r, c in zip(rows, cells):                                                           # the same order, the same values, nothing rounded or computed
+            assert [r[0], r[1], r[5], r[6], r[7]] == [c["schedule"], c["horizon"], c[tri[0]], c[tri[1]], c[tri[2]]]
+            assert r[8] == c.get("n_left_out") and r[9] == c.get("n_kept")
+    assert not any("median" in json.dumps(h["cells"][k]["fields"]) for k in h["cells"])         # no median is made up
+    assert any(m["what"].endswith(": median") for m in h["missing"]) and any("plain share of income" in m["what"] for m in h["missing"])
+
+
+def test_headline_states_a_missing_output_and_does_not_compute_it(tmp_path):
+    doc = json.loads(HEAD.read_text(encoding="utf-8"))
+    del doc["outputs"]["OD1"]
+    f = tmp_path / "outputs.json"
+    f.write_text(json.dumps(doc), encoding="utf-8")
+    h = db.headline(f, None)
+    assert "m7cd" not in h["cells"] and any(m["key"] == "m7cd" and "not in the file" in m["why"] for m in h["missing"])
+    assert h["commit"] is None                                                                  # the page then says "not stated"
+
+
+def test_headline_tab_is_off_without_a_file_and_on_with_one(tmp_path):
+    sync = pytest.importorskip("playwright.sync_api")
+    off = _page_text(SCR, tmp_path, "off.html")
+    on = tmp_path / "on.html"
+    shutil.copy(DASH / "index.html", on)
+    db.write(on, db.build(SCR, head=db.headline(HEAD, HEAD_COMMIT)))
+    assert data_of(off)["headline"] is None and data_of(on)["headline"]["commit"] == HEAD_COMMIT
+    with sync.sync_playwright() as pw:
+        b = pw.chromium.launch()
+        pg = b.new_page()
+        errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.goto("file://" + str(off))
+        assert "Headline run" not in pg.evaluate("VIEWS")
+        pg.goto("file://" + str(on))
+        assert pg.evaluate("VIEWS")[-1] == "Headline run"
+        pg.evaluate("st.view=10;render()")
+        txt = pg.inner_text("#view")
+        assert "range only" in txt and "What this run does not hold" in txt and "plain share of income" in txt
+        assert "fd5e289" in pg.inner_text("#hdr") and "20261118" in pg.inner_text("#hdr")
+        assert not errs
+        b.close()
+
+
+def test_committed_page_carries_the_headline_run():
+    d = data_of(DASH / "index.html")
+    assert d["headline"] == db.headline(HEAD, HEAD_COMMIT)
+
+
+def test_revenue_view_has_the_three_year_mean_of_m1a():
+    sync = pytest.importorskip("playwright.sync_api")
+    with sync.sync_playwright() as pw:
+        b = pw.chromium.launch()
+        pg = b.new_page()
+        errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.goto("file://" + str(DASH / "index.html"))
+        pg.evaluate("st.view=6;render()")
+        assert "three-year mean" in pg.inner_text("#view") and pg.locator("#view svg path[stroke-dasharray='12 5']").count() == 1
         assert not errs
         b.close()

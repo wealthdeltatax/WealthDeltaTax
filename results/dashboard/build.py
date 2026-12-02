@@ -1,7 +1,8 @@
 """Build the results dashboard (briefs 228c, 230c): python -I results/dashboard/build.py FOLDER [--commit C] [--page results/dashboard/index.html]
 Household arm only (230c: the legacy files stay in the repo, untouched, and are not read). Reads FOLDER/household*_points.json (settings and measures of each saved point),
 the matching *_series.npz (yearly p10/median/p90, the full per-path series of a few), *_series2.npz (231c: tax mix) and *_series3.npz (233c: the short reserve alone, targets, L draws, flags, first events, corrected cover) and *_paths.npz (per-path values), and writes the data of the page between the DATA markers of index.html. results/dashboard/glossary.json goes in with it.
-The builder fails if a term the page uses has no glossary entry. Same input, same bytes. Nothing runs the model."""
+The builder fails if a term the page uses has no glossary entry. Same input, same bytes. Nothing runs the model.
+232c: `--headline OUTPUTS.json [--headline-commit C]` adds the tab "Headline run": the cells of one household run (revenue M1, burden M2 and M2b, the declaration curve M7c and M7d with M7, liquidity timing M15b), copied as the file holds them (no rounding, no new statistic); what the file lacks goes in `missing` and is stated on the tab."""
 import argparse, glob, json, os, re, sys
 import numpy as np
 
@@ -25,7 +26,8 @@ FILL = ('fill', 's_fill', 'l_fill')
 START, END = '/*DATA:START*/', '/*DATA:END*/'
 # terms the page must define whatever the code says (brief 230c): the check below also scans the page for every G('term') it uses
 REQUIRED = ('x', 'n', 'p', 'o', 'S', 'L', 'L*', 'D', 'T(q)', 'six', 'all nine', 'fill year', 'E0', 'E1', 'E2', 'E3', 'fund failure', 'political failure', 'paused years', 'backstop draw',
-            'M1', 'M1a', 'M1b', 'M1c', 'relief', 'refunds due', 'paid', 'unpaid', 'GDP index', 'market return', '75% line', 'p10', 'median', 'p90', 'limit case')
+            'M1', 'M1a', 'M1b', 'M1c', 'relief', 'refunds due', 'paid', 'unpaid', 'GDP index', 'market return', '75% line', 'p10', 'median', 'p90', 'limit case',
+            'M2', 'M2b', 'M7', 'M7c', 'M7d', 'M15b', 'wealth band', 'declaration ratio', 'tolerant zone', 'no central value', 'no payer at launch', 'paths left out', 'named schedule', 'grid point', 'horizon')   # 232c: the headline tab
 
 
 def g3(v):
@@ -69,7 +71,55 @@ def curve_min(q, start=1):
     return [[g6(float(np.min(c[start - 1:]))), int(np.argmin(c[start - 1:])) + start] for c in np.asarray(q, float)]
 
 
-def build(folder, commit=None, glossary=None):
+# 232c: the headline run tab. WANT: tab key, output id, the lines kept (None: the id has no lines), the dimension of `by` that names a row.
+WANT = (('rev', 'O1', ('M1', 'M1a', 'M1b', 'M1c', 'M1d'), None), ('m2', 'O2', None, 'wealth_band'), ('m2b', 'O2b', None, 'wealth_band'), ('m7', 'O7', None, None),
+        ('m7cd', 'OD1', ('M7c', 'M7d'), 'alpha_grid'), ('m15b', 'OW3', ('M15b',), 'wealth_band'))
+HLABEL = {'rev': 'revenue M1 and its parts (O1)', 'm2': 'burden, share of wealth M2 (O2)', 'm2b': 'burden, share of income M2b (O2b)', 'm7': 'tolerant-zone measure M7 (O7)',
+          'm7cd': 'declaration curve M7c and lost refund protection M7d (OD1)', 'm15b': 'liquidity timing of the cap M15b (OW3)'}
+TRIPLE = {'p10_mean_p90': ('p10', 'mean', 'p90'), 'point_and_range': ('lo', 'point', 'hi')}
+
+
+def headline(path, commit=None):
+    """The cells of a run's outputs file for the headline tab, exactly as the file holds them. Nothing is computed from them: what the file does not hold is listed in `missing`."""
+    doc = json.load(open(path, encoding='utf-8')); run, outs = doc['run'], doc['outputs']; arm = run.get('arm') or {}
+    root = os.path.abspath(os.path.join(HERE, '..', '..'))
+    rel = os.path.relpath(os.path.abspath(path), root)
+    h = dict(file=(rel if not rel.startswith('..') else os.path.basename(path)).replace(os.sep, '/'), commit=commit, size=arm.get('size'), seed=run.get('seed'), paths=run.get('paths'),
+             draws=run.get('level2_draws'), run_date=run.get('run_date'), points=arm.get('points') or [], met=arm.get('met'), gains=arm.get('gains'), note=arm.get('note'),
+             manifest=run.get('manifest_version'), cells={}, missing=[], schedules=[], horizons=[], bands=[])
+    sched, hor, band = [], [], []
+    for key, oid, lines, dim in WANT:
+        e = outs.get(oid)
+        cells = (e or {}).get('cells') or []
+        if lines:
+            cells = [c for c in cells if c.get('line') in lines]
+        if not cells:
+            why = 'no cells' if e is not None else 'the id is not in the file'
+            why = (e or {}).get('not_run') or (e or {}).get('pending') or (e or {}).get('withheld') or why
+            h['missing'].append(dict(key=key, what=HLABEL[key], why=str(why)))
+            continue
+        tri = TRIPLE[e['summary']]
+        rows = []
+        for c in cells:
+            by = c.get('by') or {}
+            rows.append([c['schedule'], c['horizon'], c.get('line'), by.get(dim) if dim else None, by.get('cutoff_pct_of_income'), c[tri[0]], c[tri[1]], c[tri[2]], c.get('n_left_out'), c.get('n_kept')])
+            sched.append(c['schedule']); hor.append(c['horizon'])
+            if dim == 'wealth_band':
+                band.append(by.get(dim))
+        h['cells'][key] = dict(summary=e['summary'], fields=list(tri), rows=rows)
+        if e['summary'] == 'p10_mean_p90' and not any('median' in c for c in cells):
+            h['missing'].append(dict(key=key, what=HLABEL[key] + ': median', why='the file holds p10, mean and p90 only, and the mean is a status (no central value) wherever the grid points differ'))
+        if key == 'm2b' and not any('cutoff_pct_of_income' not in (c.get('by') or {}) for c in cells):
+            h['missing'].append(dict(key=key, what=HLABEL[key] + ': the plain share of income', why='every cell is the share of payers above a cutoff share of income (5, 10 or 20 per cent); no cell holds the burden itself'))
+        if key == 'm15b' and {(c.get('by') or {}).get('entry_year') for c in cells} <= {'value_per_cohort'} and {c['horizon'] for c in cells} == {'transition'}:
+            h['missing'].append(dict(key=key, what=HLABEL[key] + ': by year', why='one value per wealth band for the transition horizon (by entry year: value per cohort); no series by year'))
+    h['schedules'] = [x for x in ('S_low', 'S_central', 'S_high') if x in set(sched)] + sorted(set(sched) - {'S_low', 'S_central', 'S_high'})
+    h['horizons'] = [x for x in ('transition', 'short', 'long', 'single') if x in set(hor)]
+    h['bands'] = [x for x in ('overall', 'D4_5', 'D6_7', 'D8_9', 'D10') if x in set(band)]
+    return h
+
+
+def build(folder, commit=None, glossary=None, head=None):
     pts, common, metas = [], {}, []
     for f in sorted(glob.glob(os.path.join(folder, 'household*_points.json'))):
         stem, d = f[:-len('_points.json')], json.load(open(f))
@@ -135,7 +185,7 @@ def build(folder, commit=None, glossary=None):
     commits = sorted({m['commit'] for m in metas})
     data = dict(commit=commit or ', '.join(commits), commits=commits, seed=sorted({m['seed'] for m in metas}), paths=sorted({m['paths'] for m in metas}), schedule=metas[0]['schedule'] if metas else None,
                 folder=os.path.basename(os.path.abspath(folder)), years=[i + 1 for i in YEARS], rdyears=[i + 1 for i in RDY], common=common, points=pts,
-                glossary=glossary if glossary is not None else json.load(open(os.path.join(HERE, 'glossary.json'), encoding='utf-8')))
+                glossary=glossary if glossary is not None else json.load(open(os.path.join(HERE, 'glossary.json'), encoding='utf-8')), headline=head)
     return data
 
 
@@ -148,6 +198,7 @@ def write(page, data):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('folder'); ap.add_argument('--commit'); ap.add_argument('--page', default=os.path.join(HERE, 'index.html'))
+    ap.add_argument('--headline', help='outputs.json of the headline run (232c)'); ap.add_argument('--headline-commit', help='the commit the headline run was made at (the file holds none)')
     a = ap.parse_args()
-    d = build(a.folder, a.commit); write(a.page, d)
+    d = build(a.folder, a.commit, head=headline(a.headline, a.headline_commit) if a.headline else None); write(a.page, d)
     print(len(d['points']), 'points,', os.path.getsize(a.page) // 1024, 'KB', a.page)

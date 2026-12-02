@@ -64,6 +64,11 @@
   "name": "net fiscal effect M1",
   "ref": "model-specs/metrics.md M1"
  },
+ "M15b": {
+  "definition": "Refunds the short reserve would owe in the first years without the cap, minus refunds with it, in per cent of GDP (transition horizon).",
+  "name": "liquidity timing of the cap (M15b)",
+  "ref": "model-specs/metrics.md M15b"
+ },
  "M1a": {
   "definition": "Individual wealth tax paid minus refunds paid.",
   "name": "wealth tax, net of refunds (M1a)",
@@ -83,6 +88,31 @@
   "definition": "The receipts forgone from the taxes already replaced, summed over those taxes. Shown as a negative part; the same series as D.",
   "name": "replaced receipts (M1d)",
   "ref": "model-specs/metrics.md M1"
+ },
+ "M2": {
+  "definition": "Revenue-weighted mean over payers of the net wealth tax of the year divided by the payer's net wealth at the start of the year, in life (death flows left out), in per cent a year.",
+  "name": "taxpayer burden, share of wealth (M2)",
+  "ref": "model-specs/metrics.md M2"
+ },
+ "M2b": {
+  "definition": "The net wealth tax of the year divided by the payer's income, by wealth band. The run reports the share of payers whose tax exceeds 5, 10 or 20 per cent of income, in per cent of payers.",
+  "name": "taxpayer cash-flow burden, share of income (M2b)",
+  "ref": "model-specs/metrics.md M2b"
+ },
+ "M7": {
+  "definition": "(Net(alpha) minus Net(1)) over TW(1): the net tax over the horizon at declaration ratio alpha against honest declaration, over the tax wealth change at honest declaration, in percentage points. The file gives a point and a lo to hi range.",
+  "name": "tolerant-zone measure (M7)",
+  "ref": "model-specs/metrics.md M7"
+ },
+ "M7c": {
+  "definition": "M7 at each declaration ratio on a grid from 0.5 to 5, in percentage points; the point and the lo to hi range as the file gives them.",
+  "name": "declaration curve (M7c)",
+  "ref": "model-specs/metrics.md M7c"
+ },
+ "M7d": {
+  "definition": "(Refunds at honest declaration minus refunds at declaration ratio alpha) over TW(1): the part of M7c that is refunds forgone because declared wealth is understated, in percentage points.",
+  "name": "lost refund protection (M7d)",
+  "ref": "model-specs/metrics.md M7d"
  },
  "P6": {
   "definition": "The fund's assets as a share of GDP at years 10, 25, 50 and 100.",
@@ -124,6 +154,11 @@
   "name": "share of paths with no refund due",
   "ref": "results/screening/report.md"
  },
+ "declaration ratio": {
+  "definition": "Declared wealth over true wealth: 1 is honest declaration, below 1 understates.",
+  "name": "declaration ratio (alpha)",
+  "ref": "model-specs/metrics.md M7"
+ },
  "extra cut": {
   "definition": "A further permanent cut funded by the surplus above the cap, on top of the planned yearly cut x. Cases E0 to E3.",
   "name": "extra cut",
@@ -143,6 +178,16 @@
   "definition": "A refund or operating cost is left unpaid after S and L are used. The 75% closure line applies to it. Separate from political failure.",
   "name": "fund failure",
   "ref": "model-specs/swf-redesign.md section 3 and 11"
+ },
+ "grid point": {
+  "definition": "A labelled scenario of the run (median_mid, max_mid, median_low, min_mid, median_high); the file gives ranges across them and no central value.",
+  "name": "grid point",
+  "ref": "results/household-headline/quick/report.md"
+ },
+ "horizon": {
+  "definition": "The window of years a cell covers: transition, short or long.",
+  "name": "horizon",
+  "ref": "model-specs/metrics.md"
  },
  "household arm": {
   "definition": "The model arm where households hold the wealth. Approximate: the state's class returns are replaced by the fund's asset return (216c).",
@@ -174,10 +219,25 @@
   "name": "long-reserve multiple n",
   "ref": "model-specs/swf-redesign.md section 4"
  },
+ "named schedule": {
+  "definition": "One of three rate schedules chosen by rule (S_low, S_central, S_high), each reported over the grid points of the run.",
+  "name": "named schedule",
+  "ref": "model-specs/metrics.md range design"
+ },
  "needs 233c": {
   "definition": "The series for this item (the short reserve on its own, targets, flags, first events, corrected cover) is not in the saved data for this point, so it is not drawn. It switches on when the point holds the 233c series.",
   "name": "needs the 233c series",
   "ref": "project/briefs/open/233c (series3)"
+ },
+ "no central value": {
+  "definition": "The file reports a range over grid points, not one central run, so its mean cell holds the status no_central instead of a number wherever the grid points differ.",
+  "name": "no central value",
+  "ref": "results/household-headline/quick/report.md"
+ },
+ "no payer at launch": {
+  "definition": "No household of that wealth band pays the tax when it starts, so the burden has no value there.",
+  "name": "no payer at launch",
+  "ref": "model-specs/metrics.md M2"
  },
  "o": {
   "definition": "All recurring running costs of the fund as basis points of its assets a year (20 bp central, tested from 5 to 55).",
@@ -209,6 +269,11 @@
   "name": "paths",
   "ref": "results/screening/report.md"
  },
+ "paths left out": {
+  "definition": "Paths a cell could not use (n_left_out in the file); the cell is computed over the paths kept (n_kept).",
+  "name": "paths left out",
+  "ref": "results/household-headline/quick/report.md"
+ },
  "paused years": {
   "definition": "Years in which new cuts pause because L is below the fraction p of its target.",
   "name": "paused years",
@@ -239,6 +304,11 @@
   "name": "tax mix",
   "ref": "results/screening/report.md"
  },
+ "tolerant zone": {
+  "definition": "The range of declaration ratios where M7 is under 2 percentage points in absolute value: declaring a little more or less than the truth changes the net tax by less than that.",
+  "name": "tolerant zone",
+  "ref": "model-specs/metrics.md M7"
+ },
  "trough": {
   "definition": "The lowest value over the 100 years and the year it falls.",
   "name": "trough",
@@ -248,6 +318,11 @@
   "definition": "The part of refunds due left unpaid after S and L, in real pounds (billions). Any unpaid refund is a fund failure.",
   "name": "refunds unpaid",
   "ref": "model-specs/swf-redesign.md section 3"
+ },
+ "wealth band": {
+  "definition": "A group of payers by net wealth: overall, or the wealth deciles 4 to 5, 6 to 7, 8 to 9 and D10 (the top tenth).",
+  "name": "wealth band",
+  "ref": "model-specs/outputs.yml O2"
  },
  "x": {
   "definition": "The planned cut of each tax, as a percentage of its original receipts, made every year once the fill period is over.",

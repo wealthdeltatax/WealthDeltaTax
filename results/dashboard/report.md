@@ -52,3 +52,30 @@ The parts reconcile to M1 **on each path**: on the five full-path points the lar
 - The median change from year 50 to 100 in real pounds: L -3108 £bn, S + L -2200 £bn, S +941 £bn (the page's readout).
 - The size of the page: see above. The test file now takes about 25 s (two builds of the whole data set), so `tests/project` takes about 30 s, not 4 s.
 - Not run: no model, no network; `tests/model` is not touched.
+
+
+## 232c: the Headline run tab and the three-year mean of M1a
+Source: `results/household-headline/quick/outputs.json`, the household arm at quick size (seed 20261118, 1000 level 1 paths, 5 grid points, 0 of 5 points met their calibration target), run at commit `fd5e289` (step 0; report in `results/household-headline/quick/report.md`). Page rebuilt with `python -I results/dashboard/build.py results/screening --commit a9fc1a7 --headline results/household-headline/quick/outputs.json --headline-commit fd5e289`. The sweep data of the page are unchanged (the data set equals the one of main apart from the new `headline` key and 15 glossary entries).
+
+**What the tab shows, for each named schedule (low, central, high):** burden by wealth band (M2, M2b), revenue M1 and its parts, liquidity timing M15b by wealth band, the declaration curve M7c over the declaration ratio with its band, M7d beside it, the tolerant-zone cell M7, and a list of what the run does not hold. Every number is the file's cell as the file holds it (4 significant digits shown); nothing is computed, rounded in the page data, or filled in. Every card names the run size, seed, schedule and commit; the header names the grid points and the file. The old point readout is not shown on this tab.
+
+**Three values per measure, central schedule, as in the file** (p10, mean, p90; for M7, M7c and M7d lo, point, hi; "no_central" is the file's status where the grid points differ):
+
+| Measure | first | second | third |
+|---|---|---|---|
+| M1 (O1), % of GDP, short horizon | -1.704 | no_central | 1.535 |
+| M2 (O2), overall, short horizon, % a year | 0.4096 | no_central | 1.48 |
+| M2 (O2), top decile D10, short horizon, % a year | 0.4541 | no_central | 1.886 |
+| M2b (O2b), overall, cutoff 10% of income, short horizon, % of payers | 5.971 | no_central | 24.74 |
+| M15b (OW3), overall, transition, % of GDP | -1.56e-19 | no_central | 0.5603 |
+| M7 (O7), tolerant zone, declaration ratio | 0.78 | 1 | 1.254 |
+| M7c (OD1) at declaration ratio 1.25, pp | -3.962 | 2.074 | 7.773 |
+| M7d (OD1) at declaration ratio 1.25, pp | -21.77 | -16.1 | -9.596 |
+
+The test `test_headline_rows_are_the_cells_of_the_file` compares every row of the page data with the cells of the file, and the headless check compares the numbers on the screen with the file for each schedule (288 numbers each).
+
+**Not in the run, stated on the tab and not computed:** a median for any measure (the file holds p10, mean and p90; the mean is a status wherever the grid points differ); M2b as a plain share of income (every cell is the share of payers above a cutoff of 5, 10 or 20 per cent of income); M15b by year (one value per wealth band for the transition horizon). The 12 cells with `n_left_out` are 2 in O2 (overall, low and central schedule, 1 of 1000 paths) and 10 in O5; the 2 O2 cells show "1 of 1000" in the burden table, the O5 cells (comparators) are not among the measures this tab shows.
+
+**Revenue view:** M1a gets a second line, the centred three-year mean of the median M1a (empty in the first and last year), with the legend and the chart note saying the raw line is lumpy by settlement timing and the mean is the fair read of the trend. Screenshot: `screenshots/light_6_revenue.png`, `dark_6_revenue.png`.
+
+**Checks:** `python -m pytest tests/project -q` and `python -I results/dashboard/check_headless.py` (both colour schemes, all eleven views, no console or page error, every term has an entry, no abbreviation outside a term, the numbers on the Headline run tab equal the file for each schedule). Screenshots: `screenshots/light_10_headline_run.png`, `dark_10_headline_run.png` (full page).

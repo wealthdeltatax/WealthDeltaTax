@@ -43,6 +43,18 @@ with sync_playwright() as pw:
             if SHOTS:
                 os.makedirs(SHOTS, exist_ok=True)
                 pg.screenshot(path=os.path.join(SHOTS, f'{scheme}_{i}_{re.sub("[^a-z]+", "_", v.lower())}.png'), full_page=False)
+        # 232c: on the Headline run tab every number shown (td[data-v]) is a cell of the run's outputs file, for each named schedule, and the old point readout is not on that tab
+        if 'Headline run' in views:
+            hi = views.index('Headline run')
+            for sc in pg.evaluate('DATA.headline.schedules'):
+                pg.evaluate(f'st.view={hi};st.hs="{sc}";render()')
+                shown = sorted(pg.eval_on_selector_all('#view td[data-v]', 'es=>es.map(e=>e.dataset.v)'))
+                want = sorted(pg.evaluate("""sc=>{const o=[];for(const k of ['m2','m2b','rev','m15b','m7cd'])for(const r of (DATA.headline.cells[k]||{rows:[]}).rows)if(r[0]===sc)for(const j of [5,6,7])o.push(String(r[j]));return o}""", sc))
+                check(shown == want and len(shown) > 0, f'{scheme} Headline run {sc}: {len(shown)} numbers shown equal the {len(want)} cells of the file')
+            check(pg.locator('#panel *').count() == 0, f'{scheme} Headline run: no point readout under the tab')
+            check('commit' in pg.inner_text('#hdr') and 'seed' in pg.inner_text('#hdr') and 'size' in pg.inner_text('#hdr'), f'{scheme} Headline run: header names size, seed and commit')
+            check(pg.locator('#view .lab', has_text='commit').count() >= 5, f'{scheme} Headline run: every card is labelled with size, seed, schedule and commit')
+            pg.evaluate(f'st.hs="S_central";st.view=5;render()')
         # hover and focus notes
         pg.evaluate('st.view=5;render()')
         t = pg.locator('[data-g]').first
