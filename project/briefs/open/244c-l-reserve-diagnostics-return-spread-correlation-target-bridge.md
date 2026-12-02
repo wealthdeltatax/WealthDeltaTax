@@ -39,11 +39,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** block 0 (branch brief/244-l-diagnostics, skeleton)
-- **Next:** read sweep_series3.py and report_series4.md (240c measure); block 1 = item 1 (L bridge) with equality check vs household_series*.npz
-- **Decisions:**
-- **Gotchas:**
-- **Resume:** branch brief/244-l-diagnostics; no driver yet
-- **Not run:**
+- **Done:** block 0; block 1: `results/l-diagnostics/diag.py` (wrapper on `waterfall_fund` + `Rec` hook, driver only), equality check (0 of 96 fields differ at x 5 and x 1 against household_series*.npz), item 1 (bridge sums to the change of L within 5.5e-10; spreads -1/0/+1; peak-to-zero bridge), item 3 (onset attribution, n 0/1/3). Results in `results/l-diagnostics/results.json`.
+- **Next:** block 2: items 2 (fund return), 4 (timing), 5 (costs) in diag.py; block 3: tables csv, report, charts, change report, PR.
+- **Decisions:** the fund return in the base IS the taxpayer market path (`rr == gr`, safe share I-D14f = 0), so the brief's "(a) safe (now)" is wrong: the base is case (c); (a) safe, (b) independent, (d) lagged are the new cases. Spread override = deterministic fund return GDP growth + s (taxpayer paths unchanged). Timing `net` = refunds paid from the year's receipts first (A kept from the unchanged receipts and refunds); `lag` = receipts one year late.
+- **Gotchas:** the receipts are the same-year assessments (no lag built in, `run_lines`). `bridge()` is E0 only.
+- **Resume:** `NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/l-diagnostics/diag.py --items 0,1,3` (45 s); add items 2, 4, 5 to ITEMS.
+- **Not run:** nothing under model/ changed: no rough, no model suites.
 - **State:** in progress
 <!-- progress:end -->
