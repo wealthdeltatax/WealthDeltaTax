@@ -37,11 +37,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
+- **Done:** block 0 (branch brief/238-commitment-brake, skeleton)
+- **Next:** read results/p-trace/report.md and model/model_v3/core/waterfall.py; build driver in results/commitment-brake/
 - **Decisions:**
 - **Gotchas:**
-- **Resume:**
+- **Resume:** branch brief/238-commitment-brake; no driver yet
 - **Not run:**
 - **State:** ready
 <!-- progress:end -->
