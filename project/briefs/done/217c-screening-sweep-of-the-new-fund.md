@@ -1,6 +1,6 @@
 # 217: Screening sweep of the new fund and replacement rule
 
-- **Status:** review; stages 1 and 2 done, merged
+- **Status:** done; retired 2026-12-02 (guru review: criteria met; report and merged full run read, no rerun)
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 2
