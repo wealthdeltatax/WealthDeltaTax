@@ -1,6 +1,6 @@
 # 231: Save refund coverage and the tax mix in the screening sweep (household arm)
 
-- **Status:** review; merged
+- **Status:** done; retired 2026-12-02 (guru review: criteria met; 0 differences against 217c across 448 points; full run passed on e5596ff)
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 1
