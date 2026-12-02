@@ -33,11 +33,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
+- **Done:** block 0 (branch brief/239c-boundary-1000-paths, report skeleton)
+- **Next:** read report.md, sweep.py, sweep_series3.py, swf-redesign s11; write driver
 - **Decisions:**
 - **Gotchas:**
 - **Resume:**
 - **Not run:**
-- **State:** ready
+- **State:** in progress (block 0)
 <!-- progress:end -->
