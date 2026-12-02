@@ -37,11 +37,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** block 0 (branch brief/238-commitment-brake, skeleton)
-- **Next:** read results/p-trace/report.md and model/model_v3/core/waterfall.py; build driver in results/commitment-brake/
-- **Decisions:**
-- **Gotchas:**
-- **Resume:** branch brief/238-commitment-brake; no driver yet
-- **Not run:**
-- **State:** ready
+- **Done:** block 0; block 1: driver `results/commitment-brake/brake.py` (Replacement subclass + waterfall_fund wrapper patched in the driver only; E0, household, n 3, p 0.75, o 20); smoke at x 5: no-rule equals 217c (0 of 41 fields differ), rebuilt M1 equals the run's M1 (max diff 2e-12).
+- **Next:** full run (11 rules x x 1..10), then report.md and the table; tests/project; change report; PR; dispatch speed is not needed (no model/ change).
+- **Decisions:** n 3, p 0.75, o 20 (the 217c stage-2 base); cap multiples are of l A (l 3), with 0.5 added as an extra because D/3A peaks near 1 to 1.7; reversal restarts its count after it fires; rule 3 counts M1 < 0 only after the fill (as P4 does); boundary read on x 1 to 10 (linear interpolation), tables at x 1, 2, 5, 10.
+- **Gotchas:** the hook is not given A, receipts or the return: a wrapper on `waterfall_fund` passes them. `after` is a copy of the 208c step for E0, proved equal by the equality check.
+- **Resume:** run `NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/commitment-brake/brake.py` from the repo root (about 5 min), then write the report from `brake_results.json`.
+- **Not run:** nothing under `model/` changed, so no `rough` and no model suites.
+- **State:** in progress
 <!-- progress:end -->
