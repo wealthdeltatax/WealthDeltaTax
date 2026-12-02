@@ -9,13 +9,13 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 <!-- agents:start -->
 | Agent | Now | Next |
 |---|---|---|
-| Agent 1 (guru prime) | 230c, 233c, 234c retired; 232c released to Agent 4 | review 232c; convergence run result; author questions (screening size, 229c insight, old branches) |
-| Agent 2 | free |  |
+| Agent 1 (guru prime) | analysis briefs 235c to 240c written | review 235c, 240c, 232c as they land; release 237c, 238c, 239c after 235c; ingest the 236r note |
+| Agent 2 | 235c (Why do wealth tax receipts fall as a share…) |  |
 | Agent 3 | free |  |
 | Agent 4 | 232c (Dashboard tab for the headline run) |  |
 | Agent 5 | free |  |
-| Agent 6 | free |  |
-| OpenAI agent (notes only) | free |  |
+| Agent 6 | 240c (Political failure by the size of the short…) |  |
+| OpenAI agent (notes only) | 236r (UK household wealth over GDP) |  |
 <!-- agents:end -->
 
 Six agents only. Agents change skill with the brief. Next housekeeping (author, 2026-11-24): the reorganisation, seven briefs (009c, 044c, 160c to 164c), 009c starts now (057c is paused), the 044c inventory after 009c. **Budget rule:** `model/model_v3/runner/arm.py` is at 329 of 330 lines, so new scenario-switch code goes in the new `model/model_v3/runner/switches.py` (budget 200); briefs 135c, 138c, 139c, 147c and 148c say so.
@@ -23,6 +23,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 **Findings under review (2026-11-23):** 057c: one household evaluation 4.9 s at 20 paths, a full run hours to days (ruled: O1e at `median_mid` only; parallel evaluation is 150c). 140c: no schedule feasible under the household arm, even on a constant path; the cause is the six-phase death timing (M1a lumpy every fifth year), to be tested in 149c before you rule on the feasibility rule.
 
 ## Recently done
+- 2026-12-02: analysis of the screen (L drains because wealth tax receipts stay near 9% of GDP while the demand for replaced taxes rises to about 12%; payer wealth over GDP is flat; the weighted rate on gains falls from 22% to 8%). Briefs written: 235c (trace the rate), 236r (UK wealth over GDP evidence), 240c (shortfall-size measure) ready; 237c (wealth outgrowing GDP), 238c (commitment brake), 239c (boundary at 1,000 paths) wait for 235c.
 - 2026-12-02: 230c (dashboard v2, rebuilt on the 233c series), 233c (targets, L draws, first events; corrects the S and cover series of 217c and 231c) and 234c (a no-payer path is left out and counted) retired. 232c released to Agent 4 (first step: one `quick` headline run).
 - 2026-12-02: 221c retired (the household headline run carries market risk; quick run 2.0x slower, 29 of 47 outputs move). 232c ready.
 - 2026-12-02: 231c retired (refund cover and tax mix saved; 0 differences). OpenAI's dashboard review folded into 230c; 233c (targets and first events) written; 221c part B ruled (234c: a no-payer path is left out and counted).

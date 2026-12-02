@@ -16,6 +16,8 @@ Author, 2026-12-02: wants, besides the sweep's fund measures, the headline outpu
 
 A new dashboard tab "Headline run" fed by the headline run's `outputs.json` (221c part B). The builder reads the outputs file named on its command line, keeps the measures above with their p10, median and p90 where the run holds paths (burden by wealth band; M7c as a curve over the declaration ratio with its band; M7d beside it; M15b by year or horizon), and writes them into the page. Every view labelled with the run size, seed, schedule point and commit of the outputs. Glossary entries for every new term (M2, M2b, M7c, M7d, M15b, wealth band, declaration ratio, tolerant zone). If an output the author asked for is missing from the run, the tab says so; do not compute it here.
 
+Also (2026-12-02): the revenue view of 230c shows M1a with a spike every third year (7 to 9% of GDP early; settlement timing, found in the 235c read). Add a three-year rolling mean of the median M1a as a second line, labelled, with a tooltip saying the raw line is lumpy by settlement timing and the mean is the fair read of trend.
+
 ## Touches
 `results/dashboard/` (build.py, index.html, glossary.json, report.md, screenshots), `tests/project/tools/test_dashboard_build.py`, generated lane-plan files only if a header changes. Nothing under `model/`.
 

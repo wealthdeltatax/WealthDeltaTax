@@ -42,8 +42,8 @@
     "E": ""
   },
   "agent1": {
-    "now": "230c, 233c, 234c retired; 232c released to Agent 4",
-    "next": "review 232c; convergence run result; author questions (screening size, 229c insight, old branches)"
+    "now": "analysis briefs 235c to 240c written",
+    "next": "review 235c, 240c, 232c as they land; release 237c, 238c, 239c after 235c; ingest the 236r note"
   },
   "todo": [
     {
