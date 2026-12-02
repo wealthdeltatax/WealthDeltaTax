@@ -35,7 +35,7 @@ def scenario_range(docs):
         lo_f, c_f, hi_f = FORMS[o['summary']]
         at = [{ckey(c): c for c in d[oid]['cells']} for d in docs if oid in d]
         for c in o['cells']:
-            cs = [a[ckey(c)] for a in at if ckey(c) in a]   # an output not computed at a point (O1e) is not in its doc
+            cs = [a[ckey(c)] for a in at if ckey(c) in a]; asm.carry_counts(c, cs)   # (234c counts) an output not computed at a point (O1e) is not in its doc
             if any(x[f] is None for x in cs for f in (lo_f, c_f, hi_f)):
                 c.update({lo_f: None, c_f: None, hi_f: None})
             elif len({(x[lo_f], x[c_f], x[hi_f]) for x in cs}) > 1:
@@ -45,8 +45,8 @@ def scenario_range(docs):
 def mark_no_payer(outs):
     for oid in NO_PAYER_IDS:
         for c in outs.get(oid, {}).get('cells', []):
-            if (oid == 'O8' or c['by'].get('wealth_band') not in (None, 'overall')) and any(c[f] is None for f in FORMS['p10_mean_p90']):   # a band with no payer under the schedule and what derives from it; O8: the target was not met
-                m = TNM if oid == 'O8' else NO_PAYER; c.update(p10=m, mean=m, p90=m)
+            if (oid == 'O8' or c['by'].get('wealth_band') not in (None, 'overall')) and (any(c[f] is None for f in FORMS['p10_mean_p90']) or 'n_left_out' in c):   # a band with no payer under the schedule and what derives from it; O8: the target was not met
+                m = TNM if oid == 'O8' else NO_PAYER; c.update(p10=m, mean=m, p90=m); [c.pop(k, None) for k in ('n_left_out', 'n_kept')]   # 234c: these cells keep their own rule (a band with no payer; O8 target not met): not the left-out count
 def reduce(oid, form, line, v):   # per-path arrays -> what assemble expects (author, 2026-11-23): one value for `point`; for OR1 the share over paths, P10 and P90 across paths (P7a in pct)
     v = np.asarray(v, float) * (100 if line in SHARE else 1)
     if form == 'point':
@@ -205,7 +205,7 @@ def merge(files, g, a):
     run |= ({} if (sw := fs.switches(g.ctx)) is None else dict(switches=sw))   # 216c: written only when a switch is on, so a run with every switch off is byte for byte as before
     run |= ({} if parts == PARTS else dict(parts=list(parts))) | ({'size': 'rough'} if a.size == 'rough' else {})   # a default run writes neither: its file is unchanged; rough (190c) is for refinement, never acceptance
     path = wr.write_outputs(a.out, wr.document(outs, {}, run), MANIFEST, INPUTS)
-    print(('ROUGH RUN: for refining the model by eye, not for acceptance; the file is refused as a final file. ' if a.size == 'rough' else '') + f'wrote {path}: {json.dumps({k: run[k] for k in ("status", "paths", "seed", "level2_draws", "unfilled_paths")})}; arm {label["arm"]}, points {label.get("points", "legacy")}, failed {len(failed)}')
+    print(('ROUGH RUN: for refining the model by eye, not for acceptance; the file is refused as a final file. ' if a.size == 'rough' else '') + f'wrote {path}: {json.dumps({k: run[k] for k in ("status", "paths", "seed", "level2_draws", "unfilled_paths")})}; arm {label["arm"]}, points {label.get("points", "legacy")}, failed {len(failed)}' + asm.left_out(outs))
 
 def main(argv=None):
     p = argparse.ArgumentParser()

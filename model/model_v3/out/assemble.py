@@ -12,6 +12,8 @@ Conventions fixed here, because interface.py says only "arrays of one entry per 
   line_horizons    a line listed in the manifest entry's `line_horizons` gets cells only for those horizons.
 A missing cell, a missing output or a non-finite value is an error in a final run; in a provisional run the cell or output is
 left out, or the value is null, and the validator reports it (V5, V7).
+Exception (234c): for p10_mean_p90 a non-finite draw is a path with no value (nobody paid, so no burden exists): P10, mean and P90 are over the finite
+draws, and the cell carries `n_left_out` and `n_kept` (written only when a draw was left out). A cell with no finite draw is null, and a final run refuses.
 """
 from __future__ import annotations
 
@@ -73,8 +75,13 @@ def _finite(values, where: str, final: bool):
     return None
 
 
-def _stats(summary: str, values, where: str, final: bool) -> dict:
+def _stats(summary: str, values, where: str, final: bool, count: bool = True) -> dict:
     fields = {"p10_mean_p90": ("p10", "mean", "p90"), "point_and_range": ("point", "lo", "hi"), "point": ("point",)}[summary]
+    left = 0
+    if summary == "p10_mean_p90":
+        every = np.asarray(values, dtype=float).ravel()
+        keep = every[np.isfinite(every)]
+        left, values = every.size - keep.size, keep if keep.size else every    # 234c: a path with no value is left out and counted; no finite draw keeps the old rule
     arr = _finite(values, where, final)
     if arr is None:
         return {f: None for f in fields}
@@ -82,10 +89,22 @@ def _stats(summary: str, values, where: str, final: bool) -> dict:
         if arr.size == 0:
             raise AssembleError(f"{where}: no draws")
         p10, p90 = np.percentile(arr, [10, 90])
-        return dict(zip(fields, (_round(p10), _round(arr.mean()), _round(p90))))
+        return {**dict(zip(fields, (_round(p10), _round(arr.mean()), _round(p90)))), **({"n_left_out": int(left), "n_kept": int(arr.size)} if left and count else {})}
     if arr.size != len(fields):
         raise AssembleError(f"{where}: {summary} needs {len(fields)} entries ({', '.join(fields)}), found {arr.size}")
     return dict(zip(fields, (_round(v) for v in arr)))
+
+
+def carry_counts(cell: dict, cells: list) -> None:
+    """The range across points (run.py): the most paths left out at any point and the fewest kept, only where one point left a path out."""
+    if any("n_left_out" in x for x in cells):
+        cell.update(n_left_out=max(x.get("n_left_out", 0) for x in cells), n_kept=min(x["n_kept"] for x in cells if "n_kept" in x))
+
+
+def left_out(outs: dict) -> str:
+    """For the report line: per output, the cells that left a path with no value out (empty when none did)."""
+    n = {oid: sum("n_left_out" in c for c in o.get("cells", [])) for oid, o in outs.items()}
+    return "".join(f"; paths left out of cells: {oid} {k}" for oid, k in n.items() if k)
 
 
 def _series(entry: dict, samples: dict, cell_key: tuple, final: bool):
@@ -97,7 +116,7 @@ def _series(entry: dict, samples: dict, cell_key: tuple, final: bool):
         ks, kh, kby, kln = key
         t = [v for k, v in kby if k == "t"]
         if t and (ks, kh, kln) == (s, h, ln) and tuple(p for p in kby if p[0] != "t") == rest:
-            pts[int(t[0])] = _stats(entry["summary"], values, f"{entry['id']} series t={t[0]}", final)
+            pts[int(t[0])] = _stats(entry["summary"], values, f"{entry['id']} series t={t[0]}", final, count=False)
     return [{"t": t, **pts[t]} for t in sorted(pts)] or None
 
 
