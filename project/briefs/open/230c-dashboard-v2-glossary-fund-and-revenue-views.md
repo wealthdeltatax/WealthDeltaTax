@@ -60,7 +60,7 @@ None.
 Change report
 - Task: 230c dashboard v2
 - Files changed: `results/dashboard/{index.html,build.py,glossary.json,report.md}` and screenshots; `tests/project/tools/test_dashboard_build.py`; this brief
-- What is different now: household arm only; glossary with hover notes and a side panel; Fund balance and Revenue tabs; Refund coverage and Tax mix placeholders that switch on with the 231c series; page 9.5 MB to 6.0 MB
+- What is different now: household arm only; glossary with hover notes and a side panel; Fund balance and Revenue tabs; Refund coverage and Tax mix placeholders that switch on with the 231c series; page 9.5 MB to 8.3 MB; coverage and tax mix are live (231c and 233c landed) and read the corrected `cover_*_fix` series
 - New or changed interfaces: builder reads `*_series2.npz` when present and fails on a term without a glossary entry
 - Acceptance criteria: no legacy in page or data (test); hover notes, glossary panel and search checked headless, screenshots in light and dark; fund readout and M1 parts equal the saved series (report.md); placeholders show and a test copy with the series switches them on; tests/project (83), check_agent_docs and build_lane_plan --check pass; no console error. Not met as written: P6 is not saved as a sweep measure, so the P6 cross-check is against the series files
 - Deviations from the brief: S plus L has no percentiles off the five full-path points (sum of medians); pounds use median GDP; no links changed

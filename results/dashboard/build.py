@@ -10,7 +10,8 @@ YEARS = list(range(1, 100, 2))                                         # array i
 SPAG = 25                                                              # paths drawn as spaghetti on a full-series point (every 8th of 200)
 FILL = ('fill', 's_fill', 'l_fill')
 ARMS = ('household',)                                                  # the legacy arm is not read (230c); its files stay in the repo
-LATER = ('cover_', 'tax_')                                             # series of 231c: embedded when a series file holds them
+LATER = ('tax_',)                                                      # series of 231c (series2 file): the tax mix; its cover_S and cover_SL are wrong (233c), so they are not read
+FIXED = ('cover_S_fix', 'cover_SL_fix')                                # corrected refund coverage, from the 233c file (series3)
 MARK_YEARS = (10, 25, 50, 100)
 GLOSSARY = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'glossary.json')
 REQUIRED = ('x', 'n', 'p', 'o', 'S', 'L', 'Lstar', 'D', 'T', 'six', 'all9', 'fill', 'E0', 'E1', 'E2', 'E3', 'fund_failure', 'political_failure', 'paused', 'backstop', 'M1', 'M1a', 'M1b', 'M1c', 'relief',
@@ -59,7 +60,7 @@ def build(folder, commit=None, page=None):
         if d['arm'] not in ARMS:
             continue
         ser = np.load(stem + '_series.npz') if os.path.exists(stem + '_series.npz') else None
-        ser2 = np.load(stem + '_series2.npz') if os.path.exists(stem + '_series2.npz') else None   # 231c: coverage and tax mix
+        extra = [np.load(stem + n) for n in ('_series2.npz', '_series3.npz') if os.path.exists(stem + n)]   # 231c tax mix, 233c corrected coverage
         pp = np.load(stem + '_paths.npz') if os.path.exists(stem + '_paths.npz') else None
         metas.append({k: d[k] for k in ('arm', 'family', 'stage', 'commit', 'seed', 'paths', 'schedule')})
         for key, p in d['points'].items():
@@ -75,10 +76,11 @@ def build(folder, commit=None, page=None):
                 r['ser'] = {n: [rnd(ser[f'q/{key}/{n}'][i][YEARS]) for i in range(3)] for n in SER}
                 if d['arm'] not in common:
                     common[d['arm']] = {n: [rnd(ser[f'q/{key}/{n}'][i]) for i in range(3)] for n in COMMON}
-                if ser2 is not None:
-                    for n in ser2.files:
-                        if n.startswith(f'q/{key}/') and n.split('/')[2].startswith(LATER):
-                            r['ser'][n.split('/')[2]] = [rnd(ser2[n][i][YEARS]) for i in range(3)]
+                for z in extra:
+                    for n in z.files:
+                        nm = n.split('/')[-1]
+                        if n.startswith(f'q/{key}/') and (nm.startswith(LATER) or nm in FIXED) and z[n].shape == (3, 100):
+                            r['ser'][nm] = [[], rnd(z[n][1][YEARS]), []] if nm.startswith(LATER) else [rnd(z[n][i][YEARS]) for i in range(3)]   # tax heads: the median only (the page stacks medians)
                 fl = {n: ser[f'full/{key}/{n}'] for n in ('S_pct_gdp', 'L_pct_gdp')} if f'full/{key}/S_pct_gdp' in ser.files else None
                 r['mk'] = marks({n: ser[f'q/{key}/{n}'] for n in ('S_pct_gdp', 'L_pct_gdp')}, fl)
                 if f'full/{key}/{SER[0]}' in ser.files:

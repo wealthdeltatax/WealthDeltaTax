@@ -55,13 +55,16 @@ def _copy(tmp_path, series2=False):
     if series2:
         keys = list(json.load(open(src / "household_points.json"))["points"])
         t = np.arange(1, 101, dtype="f4")
-        o = {}
+        o2, o3 = {}, {}
         for k in keys:
-            o[f"q/{k}/cover_S"] = np.stack([t, t, t])
-            o[f"q/{k}/cover_SL"] = np.stack([t, t, t])
-            o[f"q/{k}/tax_total_pct_gdp"] = np.stack([t, t, t])
-            o[f"q/{k}/tax_wealth_pct_gdp"] = np.stack([t, t, t])
-        np.savez(tmp_path / "household_series2.npz", **o)
+            o2[f"q/{k}/cover_S"] = np.stack([t, t, t])          # the wrong 231c names: must be ignored
+            o2[f"q/{k}/tax_total_pct_gdp"] = np.stack([t, t, t])
+            o2[f"q/{k}/tax_wealth_pct_gdp"] = np.stack([t, t, t])
+            o2[f"q/{k}/cover_n"] = t                            # 1-D: skipped
+            o3[f"q/{k}/cover_S_fix"] = np.stack([t, t, t])
+            o3[f"q/{k}/cover_SL_fix"] = np.stack([t, t, t])
+        np.savez(tmp_path / "household_series2.npz", **o2)
+        np.savez(tmp_path / "household_series3.npz", **o3)
     page = tmp_path / "p.html"
     shutil.copy(PAGE, page)
     db.write(page, db.build(tmp_path, page=page))
@@ -73,10 +76,11 @@ def test_stage1_only_copy_and_marks(tmp_path):
     assert len(d["points"]) == 48 and {r["stage"] for r in d["points"]} == {"1"}
     r = [p for p in d["points"] if p["key"] == "x5_n3_E0_p0.75_o20"][0]
     assert set(r["mk"]["S_pct_gdp"]) == {"10", "25", "50", "100"} and "above" in r["mk"]
-    assert "cover_S" not in r["ser"]
+    assert "cover_S_fix" not in r["ser"]
 
 
 def test_series_of_231c_are_embedded_when_present(tmp_path):
     d = _copy(tmp_path, series2=True)
     r = d["points"][0]
-    assert {"cover_S", "cover_SL", "tax_total_pct_gdp", "tax_wealth_pct_gdp"} <= set(r["ser"])
+    assert {"cover_S_fix", "cover_SL_fix", "tax_total_pct_gdp", "tax_wealth_pct_gdp"} <= set(r["ser"])
+    assert "cover_S" not in r["ser"] and "cover_n" not in r["ser"] and r["ser"]["tax_total_pct_gdp"][0] == []

@@ -295,7 +295,7 @@
  },
  "cover": {
   "name": "refund coverage",
-  "def": "Years of refunds due that S (or S plus L) covers. Needs the series from 231c.",
+  "def": "Years of refunds due that S (or S plus L) covers. Series from 231c, corrected in 233c.",
   "ref": "model-specs/swf-redesign.md section 3",
   "match": [
    "refund coverage"
@@ -303,7 +303,7 @@
  },
  "taxmix": {
   "name": "tax mix",
-  "def": "Total tax over GDP and its split by head. Needs the series from 231c.",
+  "def": "Total tax over GDP and its split by head. Series from 231c, corrected in 233c.",
   "ref": "model-specs/country-pack.md",
   "match": [
    "tax mix"
