@@ -48,11 +48,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
+- **Done:** block 0 (branch brief/230-dashboard-v2)
+- **Next:** builder (household only, marks, glossary check), page (glossary, fund, revenue, 231c placeholders), tests, screenshots, report
 - **Decisions:**
 - **Gotchas:**
 - **Resume:**
 - **Not run:**
-- **State:** ready
+- **State:** in progress
 <!-- progress:end -->
