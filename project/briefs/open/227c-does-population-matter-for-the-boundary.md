@@ -40,11 +40,25 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** hold
+- **Done:** Block 1 (GB principal adults 16+/18+, 65+/80+ shares at 2024, 2049, 2074, 2124, pushed first); driver; base and cases 1 to 3 on both arms; `results/population/report.md`, `tables.md`, `results.json`; ledger row; two suggestions.
+- **Next:** guru reads `results/population/report.md`; the author decides whether ageing or an entry flow is worth a model brief.
+- **Decisions:** uniform growth scales households, wealth totals, gain-bearing wealth, GDP in the pack and ctx.gdp0; the Rich List (I-D4f, I-D4j) is tested fixed and scaled; case 2 and the yearly flow of case 3 stopped (need a model change); a static zero-wealth bound is reported as a bound, never central.
+- **Gotchas:** `ctx.cache` is shared by `replace`, so each case gets `cache={}`; the migration variants of the population table are not held (branch `brief/098r-was-tables-population` is not on origin); the inflow is a UK flow over a GB base.
+- **Resume:** branch `brief/227-population` (`git fetch origin brief/227-population:refs/remotes/origin/brief/227-population`); all blocks pushed; nothing left.
+- **Not run:** model tests (no model change); the 5 h accept job; migration-variant population table; cases 2 and 3 as briefed.
+- **State:** done
 <!-- progress:end -->
+
+### Change report
+Change report
+- Task: brief 227c, does population change the boundary? (sensitivity test, no model change)
+- Files changed: `results/population/block1.py`, `driver.py`, `tables.py`, `report.md`, `tables.md`, `results.json` (new); `results/speedup/ledger.md` (one row); `project/brief-suggestions.md` (two entries appended); this brief (progress, report)
+- What is different now: the report puts numbers on population for one 217c point. Uniform growth is invariant to 1e-6 once the Rich List is scaled with it; held fixed, failure shares move 0.5 to 1.0 pp. A static zero-wealth dilution bound moves no timing or failure share in either arm.
+- New or changed interfaces: none
+- Acceptance criteria: case 1 with tolerance (1e-5 aggregate; met, 7.2e-7): met. Case 2 (ageing): "needs a model change", pointer in the report: met as the brief allows. Case 3: the yearly flow "needs a model change" with pointer; a static bound was run instead: partly met. Table of measures at base and each case, both arms, exploratory: met. Verdict without a setting: met. Block 1 table: partly met (principal only; migration variants not held).
+- Deviations from the brief: Block 1 variants not held; case 3 reported as a static bound, not a flow.
+- Risks / follow-ups: the Rich List is absolute in the register; the household arm is not exactly neutral to added decile-1 adults (both in `project/brief-suggestions.md`); ageing is untested and is the larger movement in Block 1.
+- Instruction friction: none
+- Verification: `tests/project` 78 passed; `check_agent_docs.py` clean; no model tests (no file under `model/` touched); driver smoke at 20 paths then 200 paths.
+- Overview sections likely needing an update: none
+- Commit / branch: branch `brief/227-population`
