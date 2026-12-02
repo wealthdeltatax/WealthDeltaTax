@@ -1,5 +1,6 @@
 """run.py -- the run script (V3-12; architecture.md 6.5, acceptance.md 2).  python -I -c "import sys; sys.path.insert(0, 'model'); from model_v3 import run; run.main(['--out', DIR])"
---size smoke|quick|rough|final (rough, 190c: 20 paths (the household arm's numbers do not depend on the path count), the central point, level1 and map only; for refinement, never acceptance; explicit --paths, --o1e-draws, --workers, --point override), --seed S, --arm legacy, --parts level1,map,tornado,o1e (default all; map required; a subset writes `run.parts` and is never final); --final is refused; --unit plan|point:P|o1e-point|o1e:S:A:B [--plan-file F] writes one partial file of a split run, --merge DIR merges them (183c; design in results/split-run/design.md), and no flag runs all of them in one process: the unsplit run is plan, units, merge.  Named schedules by the manifest's rule; `scenario_range`: lowest p10 to highest p90, centre `no_central`.
+--size smoke|quick|rough|final (rough, 190c: 20 paths (a household number is a mean and P10 to P90 over the paths: read the spread, 221c), the central point, level1 and map only; for refinement, never acceptance; explicit --paths, --o1e-draws, --workers, --point override), --seed S, --arm legacy, --parts level1,map,tornado,o1e (default all; map required; a subset writes `run.parts` and is never final); --final is refused; --unit plan|point:P|o1e-point|o1e:S:A:B [--plan-file F] writes one partial file of a split run, --merge DIR merges them (183c; design in results/split-run/design.md), and no flag runs all of them in one process: the unsplit run is plan, units, merge.  Named schedules by the manifest's rule; `scenario_range`: lowest p10 to highest p90, centre `no_central`.
+221c part B (author, 2026-12-01): the household run carries market risk by default (arm option `paths`: per-path market returns for net financial and pension, loading 1; property, physical, saving, income and GDP growth fixed), so the fund pays refunds and S is drawn; `--fixed-gains` runs the comparator "no refunds" (fixed class gains, the run before 221c). The feasibility map that chooses the named schedules stays on fixed gains, so both settings run the same schedules.
 Author rulings 2026-11-23: household arm first; O1e at the first point only, fund_return=market (the safe fund ignores the mean), range over draws `not_run_this_run` at 0 draws; markers `no_payer_at_launch`; OF1, CK1 pending. Sets NPY_DISABLE_CPU_FEATURES (numerics.py, imported first: one numerics path on every machine, 169c)."""
 from __future__ import annotations
 import argparse, copy, datetime, hashlib, json, os, subprocess, sys, time, types
@@ -66,9 +67,9 @@ def reached(doc):
             if c.get('line') == 'T' and all(c[f] is None for f in ('point', 'lo', 'hi')): c.update(point=NOT_REACHED, lo=NOT_REACHED, hi=NOT_REACHED)
     return doc
 
-def run_point(ctx, inp, pt, named, man, n1, n2p, seed, w=1, parts=PARTS):
+def run_point(ctx, inp, pt, named, man, n1, n2p, seed, w=1, parts=PARTS, paths=False):
     """(output docs, level 1 info, cap) of one grid point: level 1 and the tornado (OT1), assembled provisionally. O1e is its own unit (o1e_unit), merged by `merge`."""
-    cp = ctx if pt is None else replace(ctx, arm=dict(arm='household', inputs=inp, saving=POINTS[pt][0], regime=POINTS[pt][1]))
+    cp = ctx if pt is None else replace(ctx, arm=dict(arm='household', inputs=inp, saving=POINTS[pt][0], regime=POINTS[pt][1], **({'paths': True} if paths else {})))   # 221c: `paths` is the run's setting (market risk by default)
     st, cap = rt.streams(seed), {}
     with U.capping(cap):   # a comparator that cannot raise its target stays at the cap and is recorded (the first record, level 1's, stands): the point is labelled, never repaired
         smp, info = R.level1(cp, named, st['level1_paths'], n=n1, workers=w, cap=cap) if 'level1' in parts else ({}, dict(unfilled_paths=dict(S_central=0)))
@@ -91,10 +92,11 @@ def setup(a):
     ctx = R.context(pk.load_pack(next(d for d in sorted(PACKS.iterdir()) if (d / 'manifest.json').is_file())), pk.load_register(INPUTS), lv, tier1, list(asm.entries(man)), once)
     ctx = replace(ctx, fund=fs.setting(getattr(a, 'fund', 'off'), tuple(x for x in getattr(a, 'replacement', '').split(',') if x)))   # 216c: off unless --fund or --replacement says otherwise
     pts = [None] if a.arm == 'legacy' else (a.point or list(POINTS)[:npts])   # the range merge has its own test
-    return types.SimpleNamespace(man=man, lv=lv, ctx=ctx, inp=json.loads(HH_INPUTS.read_text(encoding='utf-8')), pts=pts, n1=a.paths or n1, n2p=n2p, n2=n2 if a.o1e_draws is None else a.o1e_draws, tol=tol)
+    return types.SimpleNamespace(man=man, lv=lv, ctx=ctx, inp=json.loads(HH_INPUTS.read_text(encoding='utf-8')), pts=pts, n1=a.paths or n1, n2p=n2p, n2=n2 if a.o1e_draws is None else a.o1e_draws, tol=tol, paths=not getattr(a, 'fixed_gains', False))
 
-def arm_ctx(g, pt, market=False):
-    return g.ctx if pt is None else replace(g.ctx, arm=dict(arm='household', inputs=g.inp, saving=POINTS[pt][0], regime=POINTS[pt][1], **({'fund_return': 'market'} if market else {}), **({'paths': True} if g.ctx.fund else {})))   # 216c: a fund switch needs per-path market returns: under fixed class gains the household run has no refund to pay
+def arm_ctx(g, pt, market=False, paths=None):
+    paths = g.paths if paths is None else paths
+    return g.ctx if pt is None else replace(g.ctx, arm=dict(arm='household', inputs=g.inp, saving=POINTS[pt][0], regime=POINTS[pt][1], **({'fund_return': 'market'} if market else {}), **({'paths': True} if paths or g.ctx.fund else {})))   # 216c: a fund switch needs per-path market returns: under fixed class gains the household run has no refund to pay
 
 def probe():
     """A fingerprint of the numpy exp, log and pow paths: equal in every shard of a run, or the partials were made on different numerics (169c)."""
@@ -107,7 +109,7 @@ def git_sha():
 
 def common(g, a, named):
     """The header fields every partial of one run must carry equal (split.COMMON)."""
-    return dict(size=a.size, seed=a.seed, arm=a.arm + ('' if g.ctx.fund is None else ':fund=' + json.dumps(g.ctx.fund, sort_keys=True)), n1=g.n1, n2p=g.n2p, n2=g.n2, tol=g.tol, points=[p or 'legacy' for p in g.pts], schedules=list(named), batch=a.batch, git_sha=git_sha(),
+    return dict(size=a.size, seed=a.seed, arm=a.arm + ('' if g.paths or a.arm == 'legacy' else ':fixed_gains') + ('' if g.ctx.fund is None else ':fund=' + json.dumps(g.ctx.fund, sort_keys=True)), n1=g.n1, n2p=g.n2p, n2=g.n2, tol=g.tol, points=[p or 'legacy' for p in g.pts], schedules=list(named), batch=a.batch, git_sha=git_sha(),
                 inputs={**{k: wr.sha256_file(f) for k, f in dict(manifest=MANIFEST, inputs=INPUTS, levers=LEVERS, hh_inputs=HH_INPUTS).items()}, 'pack': g.ctx.pack.sha256},
                 numerics=dict(variable=os.environ.get('NPY_DISABLE_CPU_FEATURES'), numpy=np.__version__, python=sys.version.split()[0], probe=probe()), parts=list(parts_of(a)))
 
@@ -131,7 +133,7 @@ def plan_unit(g, a):
     if g.ctx.fund and g.ctx.fund['mode'] == 'waterfall':
         named = waterfall_named(g, a)
         return sp.dumps(dict(header=sp.header('plan', sp.unit('plan'), common(g, a, named), a.workers), body=dict(named=sp.enc([[s, list(spec.items())] for s, spec in named.items()]))))
-    c0, st = arm_ctx(g, g.pts[0]), rt.streams(a.seed)
+    c0, st = arm_ctx(g, g.pts[0], paths=False), rt.streams(a.seed)   # 221c: the map chooses the schedules on fixed gains in both settings
     eps = st['tornado_crn'].standard_normal((R.T, g.n2p))
     fmap, _ = S.feasibility(S.map_ev(R.make_ev(c0, eps[:, :2], only=('sweeps',)), R.make_ev(c0, eps, only=('sweeps',)), g.n2p), S.grid(g.lv), workers=a.workers)   # 197c: 2 paths, repeated
     named = S.choose(fmap, g.man['feasibility'])
@@ -149,7 +151,7 @@ def unit_head(g, a, plan_raw, u, draws=None):
 def point_unit(g, a, plan_raw, u):
     """Level 1 and the tornado of one grid point; a `ValueError` is recorded as the point's failure, as the unsplit run reports it."""
     named, h = unit_head(g, a, plan_raw, u)
-    try: d, info, cap = run_point(g.ctx, g.inp, None if u['point'] == 'legacy' else u['point'], named, g.man, g.n1, g.n2p, a.seed, a.workers, parts_of(a))
+    try: d, info, cap = run_point(g.ctx, g.inp, None if u['point'] == 'legacy' else u['point'], named, g.man, g.n1, g.n2p, a.seed, a.workers, parts_of(a), g.paths)
     except ValueError as exc: return sp.dumps(dict(header=h, body=dict(failed=str(exc)[:80], doc=None, info=None, cap={})))
     return sp.dumps(dict(header=h, body=dict(failed=None, doc=d, info=sp.enc(info), cap=sp.enc(cap))))
 
@@ -196,6 +198,7 @@ def merge(files, g, a):
     label = dict(arm='legacy', legacy_consumption=g.ctx.centre['I-D14c'], central=False, note='legacy result, not a calibrated forecast') if a.arm == 'legacy' else \
         dict(arm='household', central=False, points=[x for x in pts if not any(f.startswith(f'{x}:') for f in failed)], failed=failed, targets=tg, met=f"{sum(t['status'] == 'met' for t in tg)} of {len(tg)} points met their target", note='range across all labelled scenario-grid points; no central value',
              level1_paths=dict(support=g.n1, others=1 if (R.one_path_ok(arm_ctx(g, pts[0]).arm) and not g.ctx.fund) else g.n1), o1e=dict(point=pts[0], fund_return='market', draws=n2, ends_0_15=ends, note='O1e at the first point only, fund_return=market (the safe fund ignores the generator mean)'), size=a.size)   # `workers` is no longer written: it is not a result (183c)
+    label |= ({} if a.arm == 'legacy' else dict(gains='market paths: market-return risk only, refunds and fund draws on' if g.paths else 'fixed class gains: no refunds (comparator)'))   # 221c: a file says which setting made it
     label |= ({} if g.ctx.fund is None else dict(fund=fs.label(g.ctx, a.arm == 'household')))
     run = wr.run_block(g.man, MANIFEST, INPUTS, LEVERS, dict(status='provisional', run_date=a.run_date or datetime.date.today().isoformat(), model_version='model_v3', paths=g.n1, base_year=int(str(g.ctx.pack.base_year)[:4]),
                        pack_country=g.ctx.pack.country, pack_sha256=g.ctx.pack.sha256, seed=a.seed, level2_draws=n2, level2_paths=g.n2p, unfilled_paths=info['unfilled_paths']['S_central'], arm=label))
@@ -209,7 +212,7 @@ def main(argv=None):
     p.add_argument('--size', choices=SIZES, default='final'); p.add_argument('--paths', type=int); p.add_argument('--o1e-draws', type=int); p.add_argument('--workers', type=int, default=1)
     p.add_argument('--point', action='append', choices=list(POINTS)); p.add_argument('--seed', type=int, default=SEED); p.add_argument('--out', required=True); p.add_argument('--final', action='store_true')
     p.add_argument('--arm', choices=('household', 'legacy'), default='household'); p.add_argument('--parts'); p.add_argument('--fund', choices=fs.MODES, default='off'); p.add_argument('--grid-point', help='the schedule under --fund waterfall: TAU_0,TAU_M,K_LN,RATIO, a point of the lever grid (--point already names the household scenario point)'); p.add_argument('--replacement', default='', help='the replacement rule, on: the phase-two taxes\' receipts lines, comma separated (needs --fund waterfall)')
-    p.add_argument('--unit'); p.add_argument('--plan-file'); p.add_argument('--merge', metavar='DIR'); p.add_argument('--batch', type=int, default=25); p.add_argument('--run-date')
+    p.add_argument('--fixed-gains', action='store_true', help='the comparator "no refunds": fixed class gains, no market paths (the household headline carries market risk by default, 221c)'); p.add_argument('--unit'); p.add_argument('--plan-file'); p.add_argument('--merge', metavar='DIR'); p.add_argument('--batch', type=int, default=25); p.add_argument('--run-date')
     a = p.parse_args(argv); a.parts = ('level1,map' if a.size == 'rough' else ','.join(PARTS)) if a.parts is None else a.parts; ps = a.parts.split(',')
     if set(ps) - set(PARTS) or 'map' not in ps: p.error(f'--parts: a comma list from {",".join(PARTS)} that includes map (every part reads its schedules), found {a.parts!r}')
     if a.final or (a.size == 'rough' and a.arm == 'legacy'): sys.exit('--final is refused: it waits for the every-test rule (brief 057 block 3)' if a.final else 'rough is for the household arm: the legacy arm reads the path draws and 20 paths is noise (190c)')

@@ -186,7 +186,6 @@ dialog input:checked + span { color: var(--muted); text-decoration: line-through
 <main>
   <header>
     <h1>WDT plan</h1>
-    <p class="sub"><a href="../results/dashboard/index.html">Provisional results dashboard</a> (228c, opens from disk).</p>
     <p class="sub">Who does what, in which order, and what waits for what. There are six agents. Agent 1 is the guru prime and writes and hands out the briefs; agents 2 to 6 take whichever skill the next brief needs. Code briefs go first. The letter after a brief number says which skill runs it: g guru, w writing, c code, r research, s site (web). Click a brief to trace its dependencies.</p>
   </header>
 
@@ -275,7 +274,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-    { id: "221c", lane: "5", at: 0, len: 2, st: "under", t: "The household headline run carries market risk", needs: [], why: "Author, 2026-12-01: the steady growth assumption is useful for modelling but not realistic, and S must be stress tested.", files: "Part A: results/household-headline/, project/brief-suggestio…" },
+    { id: "221c", lane: "5", at: 0, len: 2, st: "review", t: "The household headline run carries market risk", needs: [], why: "Author, 2026-12-01: the steady growth assumption is useful for modelling but not realistic, and S must be stress tested.", files: "Part A: results/household-headline/, project/brief-suggestio…" },
     { id: "230c", lane: "3", at: 0, len: 1, st: "ready", t: "Dashboard v2: household only, a glossary, a fund-balance view and a revenue view", needs: [], why: "Author, 2026-12-02: the legacy arm is redundant and inaccurate, the page is full of unexplained abbreviations, and the fund balances and revenue are not shown.", files: "results/dashboard/ (index.html, build.py, glossary.json, rep…" },
     { id: "231c", lane: "6", at: 0, len: 1, st: "ready", t: "Save refund coverage and the tax mix in the screening sweep (household arm)", needs: [], why: "Author, 2026-12-02: wants S and L coverage of refunds due, the total tax over GDP, and the share of revenue that comes from wealth tax against income tax, over time, for every sweep point.", files: "results/screening/ (a new driver sweep_series2.py, new .npz…" },
     { id: "232c", lane: "G", at: 0, len: 1, st: "hold", t: "Dashboard tab for the headline run: burden, tolerant zone, liquidity timing", needs: [{ id: "221c" }], why: "Author, 2026-12-02: wants, besides the sweep's fund measures, the headline outputs of one run: taxpayer burden (share of wealth M2, share of income M2b, by wealth band), the tolerant zone (M7c, the declaration curve, and M7d, the lost refund protection) and the liquidity timing of the cap (M15b), with revenue.", files: "results/dashboard/ (build.py, index.html, glossary.json, rep…" }
