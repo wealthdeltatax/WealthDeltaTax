@@ -1,15 +1,25 @@
-"""results/dashboard/build.py: builds on results/screening (896 points, 448 per arm), is repeatable, and works with only the stage 1 files (brief 228c)."""
+"""results/dashboard/build.py (briefs 228c, 230c): household arm only, no legacy point in the page, the glossary check, readouts equal to the saved series, the M1 identity,
+the 233c placeholders switching on in a copy that holds the extra series, and the stage 1 only copy."""
 import importlib.util
 import json
 import shutil
-from collections import Counter
 from pathlib import Path
+
+import numpy as np
+import pytest
 
 ROOT = Path(__file__).resolve().parents[3]
 DASH = ROOT / "results" / "dashboard"
+SCR = ROOT / "results" / "screening"
 spec = importlib.util.spec_from_file_location("dash_build", DASH / "build.py")
 db = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(db)
+KEY = "x5_n3_E0_p0.75_o20"
+
+
+@pytest.fixture(scope="module")
+def built():
+    return db.build(SCR)
 
 
 def data_of(page):
@@ -18,26 +28,123 @@ def data_of(page):
     return json.loads(s[a:b].strip()[len("window.DATA="):-1])
 
 
-def test_all_points_and_repeatable(tmp_path):
+def point(d, key=KEY, stage="1"):
+    return next(r for r in d["points"] if r["key"] == key and r["stage"] == stage)
+
+
+def test_household_only_and_repeatable(tmp_path, built):
     p1, p2 = tmp_path / "a.html", tmp_path / "b.html"
-    for p in (p1, p2):
+    for p, data in ((p1, built), (p2, db.build(SCR))):                                          # two independent builds give the same bytes
         shutil.copy(DASH / "index.html", p)
-        db.write(p, db.build(ROOT / "results" / "screening"))
+        db.write(p, data)
     d = data_of(p1)
-    assert len(d["points"]) == 896
-    assert Counter(r["arm"] for r in d["points"]) == {"legacy": 448, "household": 448}
-    assert len({r["id"] for r in d["points"]}) == 896
+    assert len(d["points"]) == 448 and len({r["id"] for r in d["points"]}) == 448
     assert p1.read_bytes() == p2.read_bytes()
+    assert "legacy" not in p1.read_text(encoding="utf-8").lower()                              # no legacy point, label, legend or datum anywhere in the page
+    assert set(d["common"]) == {"household"}
 
 
 def test_stage1_only_copy(tmp_path):
-    src = ROOT / "results" / "screening"
-    for f in src.glob("*_points.json"):
-        if f.name in ("legacy_points.json", "household_points.json"):
-            shutil.copy(f, tmp_path / f.name)
+    shutil.copy(SCR / "household_points.json", tmp_path / "household_points.json")
+    shutil.copy(SCR / "legacy_points.json", tmp_path / "legacy_points.json")                   # present, and not read
     page = tmp_path / "p.html"
     shutil.copy(DASH / "index.html", page)
     db.write(page, db.build(tmp_path))
     d = data_of(page)
-    assert len(d["points"]) == 96 and {r["stage"] for r in d["points"]} == {"1"}
+    assert len(d["points"]) == 48 and {r["stage"] for r in d["points"]} == {"1"}
     assert all("ser" not in r for r in d["points"])
+
+
+def test_builder_fails_on_a_term_without_an_entry(tmp_path):
+    gl = json.loads((DASH / "glossary.json").read_text(encoding="utf-8"))
+    del gl["E1"]                                                                                # a required term
+    page = tmp_path / "p.html"
+    shutil.copy(DASH / "index.html", page)
+    with pytest.raises(ValueError, match="E1"):
+        db.write(page, {"glossary": gl, "points": []})
+    page.write_text(page.read_text(encoding="utf-8").replace("</body>", "<script>G('a made-up term')</script></body>"), encoding="utf-8")   # a term the page uses
+    with pytest.raises(ValueError, match="a made-up term"):
+        db.write(page, {"glossary": json.loads((DASH / "glossary.json").read_text(encoding="utf-8")), "points": []})
+    gl2 = json.loads((DASH / "glossary.json").read_text(encoding="utf-8")); gl2["x"]["ref"] = ""   # an incomplete entry
+    shutil.copy(DASH / "index.html", page)
+    with pytest.raises(ValueError, match="x"):
+        db.write(page, {"glossary": gl2, "points": []})
+
+
+def test_every_term_the_page_uses_is_in_the_glossary():
+    gl = json.loads((DASH / "glossary.json").read_text(encoding="utf-8"))
+    db.check_glossary(gl, (DASH / "index.html").read_text(encoding="utf-8"))
+    assert all(set(e) == {"name", "definition", "ref"} and all(e.values()) for e in gl.values())
+
+
+def test_readouts_equal_the_saved_series(built):
+    d = built
+    r = point(d)
+    z, z2 = np.load(SCR / "household_series.npz"), np.load(SCR / "household_series2.npz")
+    for n in ("S_pct_gdp", "L_pct_gdp", "M1", "M1a", "M1b", "M1c", "D_pct_gdp"):
+        q = z[f"q/{KEY}/{n}"]
+        for j, idx in enumerate(db.RDY):
+            assert r["rd"][n][j] == pytest.approx([float(q[i][idx]) for i in range(3)], rel=1e-5, abs=1e-6), (n, idx)
+    for n in ("cover_S", "cover_SL", "tax_total_pct_gdp", "tax_wealth_pct_gdp"):               # series2, three values each (years 10, 50, 100 of the median)
+        q = z2[f"q/{KEY}/{n}"]
+        for j, idx in enumerate(db.RDY):
+            assert r["rd"][n][j][1] == pytest.approx(float(q[1][idx]), rel=1e-5), (n, idx)
+    assert np.array_equal(z2[f"q/{KEY}/tax_wealth_pct_gdp"], z[f"q/{KEY}/M1a"])                # the tax-mix wealth line is M1a
+    assert r["s2"] == 1 and len(r["covern"]) == len(d["years"])
+
+
+def test_m1_identity_on_each_path_of_the_full_path_points():
+    z = np.load(SCR / "household_series.npz")
+    keys = sorted({f.split("/")[1] for f in z.files if f.startswith("full/")})
+    assert len(keys) == 5
+    for k in keys:
+        g = lambda n: z[f"full/{k}/{n}"].astype(float)
+        assert np.abs(g("M1a") + g("M1b") + g("M1c") - g("D_pct_gdp") - g("M1")).max() < 1e-4, k
+
+
+def test_full_path_point_holds_exact_statistics(built):
+    d = built
+    r = point(d)
+    z = np.load(SCR / "household_series.npz")
+    S, L = z[f"full/{KEY}/S_pct_gdp"].astype(float), z[f"full/{KEY}/L_pct_gdp"].astype(float)
+    assert r["up"]["S"] == pytest.approx(float(np.mean(S[99] > S[49])), abs=1e-3) and r["npaths"] == 200
+    assert r["rd"]["SL_pct_gdp"][2][1] == pytest.approx(float(np.median((S + L)[49])), rel=1e-5)
+    t0 = r["t0"]
+    assert r["trp"]["S"][0][1] == pytest.approx(float(np.median((S[t0 - 1:]).min(axis=0))), rel=1e-5)
+    other = next(x for x in d["points"] if "full" not in x and "ser" in x)
+    assert "up" not in other and "trp" not in other and other["tr"]["S"][0][1] >= other["t0"]
+
+
+def test_233c_series_switch_on_in_a_test_copy(tmp_path):
+    for f in ("household_points.json", "household_paths.npz", "household_series2.npz"):
+        shutil.copy(SCR / f, tmp_path / f)
+    z = dict(np.load(SCR / "household_series.npz"))
+    for n in db.OPT:
+        z[f"q/{KEY}/{n}"] = z[f"q/{KEY}/S_pct_gdp"] * 0.5
+    np.savez(tmp_path / "household_series.npz", **z)
+    p = np.load(SCR / "household_paths.npz")
+    pp = dict(p)
+    for ev in db.EVENTS:
+        pp[f"{KEY}/{ev}"] = np.arange(200, dtype=float) % 40 + 1
+    np.savez(tmp_path / "household_paths.npz", **pp)
+    page = tmp_path / "p.html"
+    shutil.copy(DASH / "index.html", page)
+    db.write(page, db.build(tmp_path))
+    r = point(data_of(page))
+    assert all(n in r["ser"] for n in db.OPT) and set(r["ev"]) == set(db.EVENTS)
+    sync = pytest.importorskip("playwright.sync_api")
+    with sync.sync_playwright() as pw:
+        b = pw.chromium.launch()
+        pg = b.new_page()
+        errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.goto("file://" + str(page))
+        pg.evaluate("st.view=5;render()")
+        txt = pg.inner_text("#view")
+        assert "target line for the short reserve" not in txt and "first political failure" not in txt     # nothing left as a placeholder
+        assert "first political" in txt and "Needs 233c" not in txt
+        pg.goto("file://" + str(DASH / "index.html"))
+        pg.evaluate("st.view=5;render()")
+        assert "Needs 233c" in pg.inner_text("#view") and "target line for the short reserve" in pg.inner_text("#view")
+        assert not errs
+        b.close()
