@@ -9,12 +9,12 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 <!-- agents:start -->
 | Agent | Now | Next |
 |---|---|---|
-| Agent 1 (guru prime) | run-sequence rule written; all open briefs assigned; 243c decided by default | read 237c, 238c, 240c, 241c, 242c as they land; read runs when the author asks |
+| Agent 1 (guru prime) | 240c retired; 245c written; agents started on 237c, 238c, 239c, 241c, 242c | read each as it lands; PR checks for 240c |
 | Agent 2 | 237c (Sensitivity) |  |
 | Agent 3 | 238c (Test a commitment brake) |  |
 | Agent 4 | 242c (Dashboard) |  |
 | Agent 5 | 241c (The I1 identity fails at max_mid and media…) | 244c |
-| Agent 6 | 240c (Political failure by the size of the short…) | 239c |
+| Agent 6 | 239c (Locate the political-success boundary prop…) |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
@@ -23,9 +23,11 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 **Findings under review (2026-11-23):** 057c: one household evaluation 4.9 s at 20 paths, a full run hours to days (ruled: O1e at `median_mid` only; parallel evaluation is 150c). 140c: no schedule feasible under the household arm, even on a constant path; the cause is the six-phase death timing (M1a lumpy every fifth year), to be tested in 149c before you rule on the feasibility rule.
 
 ## Runs started (not waited for; author reads them)
+- PR for 240c (merge/240-into-main): `fast` on the pull request; merge when green.
 - Full run 4 (46885921300) was read on 2026-12-02. No run open.
 
 ## Recently done
+- 2026-12-02: 240c retired (shortfall size beside the binary: the two agree on who fails, 331 of 400 settings have 90% or more failing and there the unmet share of committed replacement runs 35 to 60%, so the binary saturates and the size measure does not; proposal P14a to P14d for the register, not applied). 245c written (rename runs and checks).
 - 2026-12-02: run-sequence rule written (rough before the push; quick and speed started, not waited for); 243c decided by default (option 1); 239c and 240c to agent 6, 244c after 241c to agent 5; notes OA-20261201-01 and -02 recorded.
 - 2026-12-02: 232c retired (headline-run tab; `results/household-headline/quick/outputs.json` from a quick run at 1,000 paths, all five points present; 0 of 5 met target).
 - 2026-12-02: 235c retired (the rate on gains falls because the top lines slide down the schedule against a GDP-per-head index; no fault; the financial yield is consumed, so financial wealth grows 0.94% a year; `c` and the return mean do not drive the household arm). 236r retired (OpenAI: wealth over GDP central +1.1% a year, range 0 to 2.1%). 237c, 238c released; 242c released (232c is on main); 239c ready (no agent); 244c written (OpenAI's L hypotheses).

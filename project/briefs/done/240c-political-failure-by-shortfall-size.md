@@ -1,6 +1,6 @@
 # 240: Political failure by the size of the shortfall, beside the binary measure
 
-- **Status:** review
+- **Status:** done; retired 2026-12-02 (guru review: criteria met; 0 differences against 217c, 231c and 233c at 448 points; 3.0 MB; P14a to P14d proposed, not applied)
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 1
