@@ -12,7 +12,7 @@
 - **Headline run reports refunds and S draws, no grid point raises: met.** At 200 paths 0 of 135 walks stop (`b_survey_200.csv`; largest account residual 1.5e-9). At 1,000 paths (`survey_1000.csv`, the `quick` size; about 36 minutes): 0 of 135 walks stop; largest account residual 7e-10. Refunds: at S_central, median_mid, 200 paths, the refund series is 0 under fixed gains and -406,545 bn over the 20,000 path-years with paths on (refunds are negative); total tax 502,692 bn against 1,130,714 bn. The outputs that carry them (O1a "net of refunds", O3, OP3, OP4, OP6) move below.
 - **Comparator reproduces the pre-change numbers: met, with one label line.** `--fixed-gains` against main, `rough` and `quick`: `cmp` differs at one place, the added `gains` line; `diff` of the pretty-printed files shows nothing else. Byte for byte needs that line absent; I put it in so a comparator file can never be taken for a headline. If you want true bytes, the label moves to the printed line only.
 - **Every moved output named, old and new side by side, spread: met below.**
-- **Run time against budgets: below. `quick` is 2.0 times main.**
+- **Run time against budgets: below.**
 
 ## Run time (one core, same session, alone on the machine)
 | Run | main | market paths | comparator | New / main |
@@ -21,7 +21,7 @@
 | `quick` (1,000 paths, five points) | 567 s | 1,146 s | 584 s | 2.02 |
 
 - The extra work is the tornado: with `paths` on the household arm reads the return rows, so the shared evaluation of 198c is lost (`flow_switches.reads_paths`), and level 1 runs every group at 1,000 paths, not 1 (`one_path_ok`, 193c).
-- **The `quick` budget is 1,589 s on the 4-worker hosted runner (`QUICK_BUDGET_S`). I cannot say whether 2.02 times main fits: the last ledger row (223c) has `quick` at 788 s to 805 s on this machine, and 2.02 times that is 1,600 s, just over.** The `speed` job (manual since 225c) measures it on the runner: result below. I have not raised the budget. If it fails, the lever is the guru's: a level 1 path count below 1,000 for the other groups, or the budget. A ledger row is added (no lever; a default change).
+- **On the runner (`speed` job, Actions run 46834637464, 4 workers, AMD EPYC 9V45, this branch at `478e2b88`): `quick` took 291 s against the budget of 1,589 s; `failed 0`.** The budget holds by a wide margin there; the ratio to main on that runner was not measured (no run of main in the same session), so the 2.02 above is the only ratio. Pre-merge CI on pull request 20: passed. No budget touched. A ledger row is added (no lever; a default change).
 
 ## What moves
 `quick` (1,000 paths, all five points): **29 of 47 outputs move**, 755 of 1,914 cells. Unchanged: CK1, DH1a, DH1b, DH1c, O1b, O6, O7, OD1, OF1, OH1b2, OP8 to OP13, OW1, OW2. `rough`: 27 outputs, 709 of 1,431 cells.

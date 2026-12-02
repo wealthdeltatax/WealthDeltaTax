@@ -1,6 +1,6 @@
 # 221: The household headline run carries market risk
 
-- **Status:** review; part B done 2026-12-02 on `brief/221-household-headline`, not merged: two items for the guru (empty cells at 1,000 paths; the `quick` budget)
+- **Status:** review; part B done 2026-12-02 on `brief/221-household-headline`, not merged: one item for the guru (empty cells at 1,000 paths); pull request 20, CI green
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2
@@ -47,9 +47,9 @@ Author, 2026-12-01 (night): one convergence run on GitHub (`run_converge` only, 
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** part B: `paths` on by default, `--fixed-gains` comparator, test, `part-b.md`, ledger row, one suggestion.
-- **Next:** guru rules on the no-payer path (12 empty `quick` cells; a final run would refuse) and on `quick` time if CI's `speed` job fails the budget; then merge.
+- **Next:** guru rules on the no-payer path (12 empty `quick` cells; a final run would refuse) and on the comparator's one label line; then merge pull request 20.
 - **Decisions:** the schedule-choosing map stays on fixed gains; the comparator file carries one extra label line (`gains`).
-- **Gotchas:** `quick` is 2.02 times main (1,146 s against 567 s, one core); `rough` P10 to P90 is about half the 1,000-path width.
+- **Gotchas:** `quick` is 2.02 times main here (1,146 s against 567 s, one core) and 291 s on the runner against 1,589 s; `rough` P10 to P90 is about half the 1,000-path width.
 - **Resume:** `python -m pytest -q tests/model/model_v3/test_headline_paths.py`; `part_a.py survey 1000`
 - **Not run:** `final`, split, convergence, legacy `quick` comparison, GDP paths or switches with `paths` on.
 - **State:** review (part B)
@@ -66,11 +66,11 @@ Change report
   - headline reports refunds and S draws, no grid point raises: met (0 of 135 walks stop at 200 and at 1,000 paths)
   - comparator reproduces the pre-change numbers: met except one added label line (`cmp` rough and quick; everything else identical)
   - every moved output named, old and new, spread at the run size: met (29 of 47 outputs, 755 of 1,914 cells at quick; CSVs; spread in the report)
-  - run time against budgets: reported (rough 0.99; quick 2.02 times main, 1,146 s against 567 s); the 1,589 s CI budget is not known to hold
+  - run time against budgets: reported (rough 0.99; quick 2.02 times main, 1,146 s against 567 s); 291 s on the runner (`speed` job) against the 1,589 s budget
 - Deviations: the comparator is not byte-identical (one label line); tripwire baseline and fixtures not re-pinned because none moves (the tripwire does not call run.py; no fixture reads a run file).
-- Risks / follow-ups: 12 empty quick cells and a final run would refuse (path with no payer; suggestions entry); quick time against QUICK_BUDGET_S; rough spread understates the headline's.
+- Risks / follow-ups: 12 empty quick cells and a final run would refuse (path with no payer; suggestions entry); rough spread understates the headline's.
 - Instruction friction: none new.
-- Verification: model suite without slow and converge 564 passed (before the new test; the new test 4 passed), 13 slow tests passed, tripwire passes, tests/project, document checks.
+- Verification: pre-merge CI on pull request 20 passed; `speed` job 291 s; model suite without slow and converge 564 passed (before the new test; the new test 4 passed), 13 slow tests passed, tripwire passes, tests/project, document checks.
 - Not run: see the progress block.
 - Overview sections likely needing an update: the household headline (now with market risk; the fixed-gains comparator).
 ```
