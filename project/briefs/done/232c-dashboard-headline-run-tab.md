@@ -1,6 +1,6 @@
 # 232: Dashboard tab for the headline run: burden, tolerant zone, liquidity timing
 
-- **Status:** ready
+- **Status:** done; retired 2026-12-02 (guru review: criteria met; headline tab from a quick run with all five points and the M1a three-year mean; main CI green on 2316543)
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 1

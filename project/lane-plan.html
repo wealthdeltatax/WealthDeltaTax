@@ -263,7 +263,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "237c (Sensitivity)" },
     { id: "3", name: "Agent 3", note: "238c (Test a commitment brake)" },
-    { id: "4", name: "Agent 4", note: "232c (Dashboard tab for the headline run), then 242c" },
+    { id: "4", name: "Agent 4", note: "242c (Dashboard)" },
     { id: "5", name: "Agent 5", note: "241c (The I1 identity fails at max_mid and media…)" },
     { id: "6", name: "Agent 6", note: "240c (Political failure by the size of the short…)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
@@ -274,7 +274,6 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-    { id: "232c", lane: "4", at: 0, len: 1, st: "ready", t: "Dashboard tab for the headline run: burden, tolerant zone, liquidity timing", needs: [], why: "Author, 2026-12-02: wants, besides the sweep's fund measures, the headline outputs of one run: taxpayer burden (share of wealth M2, share of income M2b, by wealth band), the tolerant zone (M7c, the declaration curve, and M7d, the lost refund protection) and the liquidity timing of the cap (M15b), with revenue.", files: "results/dashboard/ (build.py, index.html, glossary.json, rep…" },
     { id: "237c", lane: "2", at: 0, len: 1, st: "ready", t: "Sensitivity: wealth that outgrows GDP (screening rerun, no model change)", needs: [], why: "Test whether L still empties if private wealth over GDP rises at the rate recent UK history suggests.", files: "results/wealth-growth/; nothing under model/." },
     { id: "238c", lane: "3", at: 0, len: 2, st: "ready", t: "Test a commitment brake: can any rule that limits committed replacement move political failure?", needs: [], why: "229c found the pause p cannot undo a cut already committed, so no setting of p or n moves political failure.", files: "results/commitment-brake/ (driver, report, csv); nothing und…" },
     { id: "239c", lane: "G", at: 0, len: 1, st: "ready", t: "Locate the political-success boundary properly: x between 2% and 5%, 1,000 paths", needs: [], why: "The screen brackets the 75% line between x of 2% and 5% (household) and between 1% and 2% (legacy), on 200 paths where one path is half a point.", files: "results/boundary/ (driver, report, npz kept under 10 MB; thi…" },
