@@ -40,11 +40,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
+- **Done:** block 0: branch, brief read
+- **Next:** read the data (results/screening), then build.py, index.html, test, screenshots, report
 - **Decisions:**
 - **Gotchas:**
 - **Resume:**
 - **Not run:**
-- **State:** ready
+- **State:** in progress
 <!-- progress:end -->
