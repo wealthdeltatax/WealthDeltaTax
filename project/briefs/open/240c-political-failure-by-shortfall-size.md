@@ -50,7 +50,7 @@ Change report
 - What is different now: six size measures per path (unmet years, unmet share of committed, cumulative shortfall in % GDP-years, first unmet year, last-30 share, committed % GDP-years) are saved for all 448 points beside the binary
 - New or changed interfaces: `python -I results/screening/sweep_series4.py [--all | --stage --family] [--tables]`
 - Acceptance criteria: all met. 448 points with binary beside; base-point table at x 1, 2, 5, 10 in the report; equality with 217c, 231c, 233c = 0 differences in 448 points (5 counts each 0), size P3 equals model P3 exactly; register wording proposed, not applied; files 3.0 MB (< 10 MB)
-- Deviations from the brief: none
+- Deviations from the brief: regenerated `project/STATUS.md` (agent table) and `project/lane-plan.html` with `build_lane_plan.py` because setting Status to review made its check fail; both are outside Touches, so NOT auto-merged: NEEDS THE AUTHOR (merge PR 26 if the two generated lines are fine)
 - Risks / follow-ups: finding is that no setting with >25% failing has a small shortfall (lowest median unmet share 2.3%, at 1.0% failing); the binary saturates (331 of 400 settings at 90%+ failing, mean unmet share 35% to 60%). 200 paths, one seed: directional. P3 wording in metrics.md is stale (guru/author)
 - Instruction friction: 1 entry (plugin copy of wdt-code stub names a nonexistent docs path)
 - Verification: tests/project 88 passed; check_agent_docs clean; build_lane_plan --check clean; equality check 0 differences. Not run: model suites (no model change)
