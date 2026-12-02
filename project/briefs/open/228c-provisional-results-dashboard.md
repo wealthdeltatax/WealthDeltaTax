@@ -46,5 +46,18 @@ None.
 - **Gotchas:**
 - **Resume:**
 - **Not run:**
-- **State:** in progress
+- **State:** done, in review
 <!-- progress:end -->
+
+Change report
+- Task: 228c provisional results dashboard
+- Files changed: `results/dashboard/{index.html,build.py,report.md}` and 7 screenshots; `tests/project/tools/test_dashboard_build.py`; one link each in `project/lane-plan.html` and `project/STATUS.md`; this brief
+- What is different now: `results/dashboard/index.html` opens from disk with six views on the 217c data (896 points, 9.5 MB); `build.py FOLDER` refreshes it
+- New or changed interfaces: `python -I results/dashboard/build.py FOLDER [--commit C] [--page P]`
+- Acceptance criteria: builder repeatable (test, byte-equal); no network and no console error in headless Chromium, screenshots saved; 3 spot-checks equal `tables.md` (report.md); placeholder shows; stage-1-only copy opens; link in lane plan; check_agent_docs, build_lane_plan --check and tests/project pass (80 passed). Partly met: the expected "n and p move no outcome" is not true for household fund failure at n=5; the view prints the real changes
+- Deviations from the brief: no p10/p90 band on political success (data holds a share only); total tax over GDP is a placeholder; yearly series thinned to every 2nd year
+- Risks / follow-ups: 9.5 MB page; a later sweep with more points may need a leaner embed. Population question stays with 227c
+- Instruction friction: none
+- Verification: tests/project, Playwright headless on the full page and on a stage-1-only copy; no model tests (none needed)
+- Overview sections likely needing an update: none
+- Commit / branch: brief/228-results-dashboard
