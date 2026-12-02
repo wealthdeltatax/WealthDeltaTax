@@ -1,0 +1,15 @@
+{
+ "arm": "household",
+ "file": "household_2_O",
+ "points": 80,
+ "seconds": 112.2,
+ "differences_from_217c": {
+  "measures": 0,
+  "paths": 0,
+  "series_q": 0,
+  "series_full": 0
+ },
+ "points_with_a_difference": [],
+ "identity_max_abs_pct_gdp": 2.842170943040401e-14,
+ "share_due_under_0_1bn_mean": 0.01259252059217503
+}

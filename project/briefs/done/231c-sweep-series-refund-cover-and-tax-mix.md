@@ -1,6 +1,6 @@
 # 231: Save refund coverage and the tax mix in the screening sweep (household arm)
 
-- **Status:** ready
+- **Status:** done; retired 2026-12-02 (guru review: criteria met; 0 differences against 217c across 448 points; full run passed on e5596ff)
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 1
@@ -39,11 +39,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** `sweep_series2.py`; all 448 household points rerun, 0 differences from 217c (measures, per-path records, series); new series (refund cover, tax mix) in `household*_series2.npz` (8.3 MB); identity tax_total = total_current + M1 to 1.4e-14; `report_series2.md`.
+- **Next:** guru review; 230c reads the new files.
+- **Decisions:** `cover` uses S at the start of the year (end of the previous year); total tax is the pack's `total_current` (includes non-tax current receipts); a cut counts in the year it is made (M1d's convention).
+- **Gotchas:** the p90 of the cover ratio is in the thousands (small dues); year 1 has M1 = 0, so the year-1 identity check is weak and the all-years check carries it.
+- **Resume:** (branch `brief/231-series2`)
+- **Not run:** legacy arm (out of scope); no model tests (no model change).
+- **State:** done, merged
 <!-- progress:end -->

@@ -2,7 +2,7 @@
   "lanes": [
     {
       "id": "1",
-      "name": "Agent 1 · Guru prime"
+      "name": "Agent 1 \u00b7 Guru prime"
     },
     {
       "id": "2",
@@ -30,7 +30,7 @@
     },
     {
       "id": "E",
-      "name": "You · decisions"
+      "name": "You \u00b7 decisions"
     },
     {
       "id": "G",
@@ -42,8 +42,8 @@
     "E": ""
   },
   "agent1": {
-    "now": "dashboard and population briefs written",
-    "next": "review 224c, 225c, 221c part B, 217c stage 2; dispatch the convergence run after 221c part B"
+    "now": "231c retired; reviewing 221c part B (rulings given); dashboard v2 briefs 230c, 233c ready",
+    "next": "merge 221c part B (PR #20) once main is in; dispatch the convergence run; release 232c; review 230c and 233c"
   },
   "todo": [
     {
