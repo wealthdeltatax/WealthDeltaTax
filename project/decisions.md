@@ -716,3 +716,8 @@ W4 (116c) found the design note wrong on one point: the sale routes did not cap 
 - Assigned: 237c agent 2; 238c agent 3; 242c agent 4; 241c then 244c agent 5; 239c then 240c agent 6 (the plan orders by number).
 - Notes OA-20261201-01 and -02 had not been recorded in the inbox index; now recorded.
 
+## 2026-12-02: 240c retired
+- Binary and size measures agree on who fails (no setting has more than 25% failing with a small shortfall; Spearman 0.72 to 0.77) and differ in how much: 331 of 400 distinct settings fail on 90% or more of paths, where the mean unmet share of committed replacement is 35 to 60% and the median unmet years 54 to 88. At the base point x 5 to 10 the binary goes 75.0 to 95.5% and the median failing path's unmet share 39.8 to 46.3%. At the 75% line late first misses are common (70% after year 70) but not small (94% still miss 5% or more).
+- Proposed register wording P14a to P14d (unmet years, unmet share, cumulative shortfall, timing) is in `project/brief-suggestions.md`; `metrics.md` P3 wording is out of date (pre-waterfall) and needs the author's decision. No size line proposed.
+- Run sequence corrected: `fast` (the standard checks) runs by itself on the pull request and `speed` is dispatched; `quick` is not part of it. 245c asks for names that say what each run does.
+

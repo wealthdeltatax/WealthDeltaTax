@@ -111,3 +111,12 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Happened: the old path docs-slash-agents-slash-code.md does not exist; the code guide is `project/agents/agent-code.md` (AGENTS.md and START_HERE.md name it). The stub's change-report path was stale the same way.
 - Cost: one failed lookup; the router in AGENTS.md recovered it.
 - Suggest: point the stub at `project/agents/agent-code.md` and `project/agents/change-report.md` (the stub changes only when the file it points to moves; this one moved).
+### 2026-12-02 · 240c · code
+- Instruction: the plugin copy of the `wdt-code` skill (the one the Skill tool loads first) points to an old location for the code guide and the change report.
+- Happened: that location does not exist in the repo (the files are in `project/agents/`); the repo's own `.claude/skills/wdt-code/SKILL.md` has the right paths.
+- Cost: one extra look to see which copy was right. Suggest: refresh the plugin copy of the five role stubs from `.claude/skills/`.
+
+### 2026-12-02 · 240c · code
+- Instruction: `AGENTS.md` Auto-merge ("diff stays inside the brief's `Touches`").
+- Happened: setting the brief's Status to `review` makes `build_lane_plan.py --check` fail until `project/STATUS.md` (agent table) and `project/lane-plan.html` are regenerated; neither is in a brief's `Touches`.
+- Cost: one failed check, and an auto-merge that the rule forbids. Suggest: allow the two generated lane-plan files in every brief's `Touches`.
