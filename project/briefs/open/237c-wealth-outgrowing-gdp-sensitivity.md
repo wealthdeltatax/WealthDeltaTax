@@ -34,11 +34,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** Block 0: branch `brief/237-wealth-growth`, report skeleton `results/wealth-growth/report.md`; read `results/rate-trace/report.md` and the 236r note (OA-20261202-03).
+- **Next:** Block 1: read `results/screening/sweep.py` and the return and consumption rows of `model-specs/inputs.md`; write the driver `results/wealth-growth/run.py` with the calibration of the extra holding gain per case. Block 2: runs. Block 3: report.
+- **Decisions:** none yet.
+- **Gotchas:** shallow clone: set `NPY_DISABLE_CPU_FEATURES=X86_V4` before numpy; run each test suite as its own process.
+- **Resume:** `git checkout brief/237-wealth-growth`; continue at Block 1.
+- **Not run:** everything (no code yet).
+- **State:** in progress (block 0)
 <!-- progress:end -->
