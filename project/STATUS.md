@@ -14,7 +14,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent 3 | 238c (Test a commitment brake) |  |
 | Agent 4 | 242c (Dashboard) |  |
 | Agent 5 | 241c (The I1 identity fails at max_mid and media…) | 244c |
-| Agent 6 | 239c (Locate the political-success boundary prop…) | 240c |
+| Agent 6 | 240c (Political failure by the size of the short…) | 239c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
