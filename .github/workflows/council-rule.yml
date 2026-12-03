@@ -1,0 +1,80 @@
+# 249c: the council-rule study (results/council-rule/council.py): 13 cases at x of 1, 2, 3, 5 and 10, household arm, 200 paths. A study run, not a check: it starts on a push to the brief's branch or by hand,
+# never on a pull request or on main. About 15 to 30 minutes on a hosted 4-core runner (the rate rule replays the walk year by year: about 150 s a run on one core). The outputs are uploaded as one artifact.
+name: council-rule study (249c)
+on:
+  push:
+    branches: ['brief/249-council-rule']
+    paths: ['results/council-rule/**', '.github/workflows/council-rule.yml']     # a push that changes only documents does not start a second run
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: '3.13'
+  NPY_DISABLE_CPU_FEATURES: 'X86_V4'          # the one numerics path, as model-checks.yml
+  PIP_PINS: 'numpy==2.5.3 pyyaml==6.0.3 pytest==9.1.1 openpyxl==3.1.5 bibtexparser==1.4.3'
+
+jobs:
+  study:
+    name: 'council-rule study (13 cases, 65 runs)'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    concurrency:
+      group: council-rule-study
+      cancel-in-progress: false
+    steps:
+      - name: Checkout (full history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install pinned requirements, log the environment
+        run: |
+          echo "START=$(date +%s)" >> "$GITHUB_ENV"
+          sudo apt-get install -y --no-install-recommends poppler-utils   # pdftotext, read by the pack builder
+          pip install $PIP_PINS
+          python --version
+          git rev-parse HEAD
+          lscpu | grep -E 'Model name|^CPU\(s\)'
+          nproc
+
+      - name: The study (checks first, then 65 runs; each run is saved when it ends)
+        run: |
+          mkdir -p council-out
+          python -I results/council-rule/council.py --workers "$(nproc)" --out council-out 2>&1 | tee council-out/run.log
+
+      - name: Tables
+        run: python -I results/council-rule/tables.py council-out
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### council-rule study (249c)"
+            echo "- commit: $(git rev-parse --short HEAD); wall time: $(( $(date +%s) - START )) s; runner: $(lscpu | grep 'Model name' | sed 's/.*: *//')"
+            echo "- finished jobs: $(grep -c '^done' council-out/run.log 2>/dev/null || echo 0) of 65"
+            echo '```'
+            grep -m1 '^checks' council-out/run.log | cut -c1-1500 || true
+            grep '^boundary' council-out/run.log || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: council-rule-results
+          path: |
+            council-out/results.json
+            council-out/series.npz
+            council-out/paths.npz
+            council-out/tables.md
+            council-out/table_all.csv
+            council-out/run.log
+          if-no-files-found: warn

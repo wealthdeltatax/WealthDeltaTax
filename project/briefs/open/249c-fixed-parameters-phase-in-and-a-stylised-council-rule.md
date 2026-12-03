@@ -1,6 +1,6 @@
 # 249: Fixed parameters, a slow start for the wealth tax, and a stylised council rule (does L grow and then settle?)
 
-- **Status:** ready
+- **Status:** review
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 2
@@ -38,11 +38,23 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** the driver `results/council-rule/council.py` (B open-loop ramp, C rate rule by year-by-year replay on truncated runs, C2 pace rule in the hook, checks), `tables.py`, the audit table and method in `results/council-rule/report.md`, the Actions workflow `.github/workflows/council-rule.yml`; the wrapper checks pass (constant mu 0.5 equals the halved schedule, 0 of 41 fields; truncated rows equal the full run, 0).
+- **Next:** read the Actions artifact `council-rule-results` (`tables.md`, `results.json`): fill the fill-year table, the B, C, C2 tables and the plain statement on the hypothesis in `report.md`; then the brief can close.
+- **Decisions:** mu cap 1/tau_m = 1.111 instead of the brief's 1.5 (above it the top rate exceeds 100% of the gain, `rate_function` refuses it, I1 fails); the rule's counts are not restarted after a step; mu and xm decided from the year's closing L and target of the waterfall record; C2 has no cap on xm (max reported); the study runs in Actions at the author's request (2026-12-03), not locally.
+- **Gotchas:** the no-rule point differs from the stored 217c points in four fields on one path of 200 (241c changed the model; the commit before it gives 0); aggregate measures equal but `D_over_3A_max_median` at x = 5. A background run was stopped by a pause, so the driver now saves every run when it ends. In Actions the numerics are the hosted runner's (AVX2 path forced).
+- **Resume:** `NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/council-rule/council.py --workers 2 --out results/council-rule` from the repo root (about 30 min on 2 cores), then `python -I results/council-rule/tables.py`.
+- **Not run:** the 65 runs: started in Actions, not read (run id in the change report). `rough` not needed (no model code touched).
+- **State:** review
 <!-- progress:end -->
+
+Change report
+- Task: brief 249c, fixed parameters, a phased start and a stylised council rule
+- Files changed: `results/council-rule/council.py`, `tables.py`, `report.md` (new); `.github/workflows/council-rule.yml` (new, outside `Touches`: the author asked for the run in Actions); `project/brief-suggestions.md`; this brief.
+- What is different now: a study driver and an Actions run for it; the audit of what the screen holds fixed. No result is read.
+- Acceptance criteria: audit table: met (report.md). Fill year per x: not met yet (in the artifact, not read). Phased start and rule cases with the full table: started, not read. Equality with 217c: not 0 (one path, four fields, caused by 241c; checked against the commit before it: 0). Plain statement on the hypothesis: not written, no numbers yet. Limits listed: met.
+- Deviations from the brief: cap of mu 1.111 instead of 1.5 (see Decisions); the Actions workflow outside `Touches`.
+- Risks / follow-ups: brief suggestion on the stale 217c points; the report's result sections to be filled from the artifact.
+- Instruction friction: none new.
+- Verification: wrapper checks in `results.json` of the run; `tests/project` and the docs checks (see commit). Actions run: started, not read.
+- Commit / branch: brief/249-council-rule
+- NEEDS THE AUTHOR (not merged): the diff includes `.github/workflows/` and `project/lane-plan.html`, outside `Touches`, and the criteria are not met until the results are read.
