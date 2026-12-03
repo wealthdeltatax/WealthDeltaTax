@@ -1,0 +1,43 @@
+{
+ "case_a_vs_stored_217c_233c_240c": {
+  "on_current_main": {
+   "measures": 1,
+   "paths": 20,
+   "series_217": 34,
+   "series_233": 2,
+   "size_240": 0,
+   "compared": {
+    "measures": 5,
+    "paths": 205,
+    "series_217": 112,
+    "series_233": 60,
+    "size_240": 30
+   }
+  },
+  "on_code_before_241c_commit_41f6f97": {
+   "measures": 0,
+   "paths": 0,
+   "series_217": 0,
+   "series_233": 0,
+   "size_240": 0,
+   "compared": {
+    "measures": 5,
+    "paths": 205,
+    "series_217": 112,
+    "series_233": 60,
+    "size_240": 30
+   }
+  },
+  "note": "Expected 0. On current main one path differs (a dust line, 4 per-path fields, at every x) since 241c changed the dead-line tolerance in arm.py; the same driver on the code before 241c gives 0 in every count."
+ },
+ "all_25_runs_current_main_vs_before_241c": {
+  "measure_values_compared": 1725,
+  "differing": 28,
+  "by_measure": {
+   "extra/median_by_decade/M1a": 25,
+   "D_over_3A_max_median": 2,
+   "political_gbp_bn_sum_mean": 1
+  },
+  "political_failure_shares_differing": 0
+ }
+}
