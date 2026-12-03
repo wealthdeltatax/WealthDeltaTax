@@ -1,0 +1,19 @@
+s_pct,term,billions,pct_gdp,where,note
+0,"holding gain, property",91.57,4.141,"class property, the scenario gain (I-D1o)",in CG
+0,"holding gain, net_financial",19.39,0.877,"class net_financial, the scenario gain (r - y for net financial and pension, plus s x y)",in CG
+0,"holding gain, physical",0.0,0.0,"class physical, the scenario gain (I-D1j)",in CG
+0,"holding gain, pension",34.82,1.574,"class pension, the scenario gain (r - y for net financial and pension, plus s x y)",in CG
+0,saving from income (non-pension),20.95,0.947,"sav x income, to net financial (the sink)","in S; income is B.6g scaled, so it holds interest and dividends"
+0,pension accrual,100.54,4.546,"acc x income, to pension (I-D1k, D.8 over B.6g)",in S; D.8 is retained fund income plus net contributions
+0,yield earned on net financial and pension,245.42,11.097,y x balance (4.26115%),not a term of the account at s 0: consumed
+0,yield reinvested (247c),0.0,0.0,added to the holding gain of net financial and pension,in CG at s > 0
+0,change in net wealth (pre-tax),267.27,12.086,S + CG,
+100,"holding gain, property",91.57,4.141,"class property, the scenario gain (I-D1o)",in CG
+100,"holding gain, net_financial",107.4,4.857,"class net_financial, the scenario gain (r - y for net financial and pension, plus s x y)",in CG
+100,"holding gain, physical",0.0,0.0,"class physical, the scenario gain (I-D1j)",in CG
+100,"holding gain, pension",192.85,8.72,"class pension, the scenario gain (r - y for net financial and pension, plus s x y)",in CG
+100,saving from income (non-pension),20.95,0.947,"sav x income, to net financial (the sink)","in S; income is B.6g scaled, so it holds interest and dividends"
+100,pension accrual,100.54,4.546,"acc x income, to pension (I-D1k, D.8 over B.6g)",in S; D.8 is retained fund income plus net contributions
+100,yield earned on net financial and pension,245.42,11.097,y x balance (4.26115%),not a term of the account at s 0: consumed
+100,yield reinvested (247c),245.42,11.097,added to the holding gain of net financial and pension,in CG at s > 0
+100,change in net wealth (pre-tax),513.31,23.211,S + CG,

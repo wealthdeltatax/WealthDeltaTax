@@ -1,0 +1,17 @@
+item,value
+B6g,1801414.0
+D8,86949.0
+interest_D41,98189.0
+dividends_D42,142008.0
+pension_inv_income_KZK9,93911.0
+policyholder_inv_income_KZK8,12532.0
+saving_ratio_pct,9.5
+share_interest_dividends_of_B6g,0.1333
+arm_income_bn,2081.6
+arm_pension_accrual_bn,100.5
+arm_nonpension_saving_bn,20.9
+arm_pension_yield_bn,158.0
+arm_netfinancial_yield_bn,87.4
+accrual_over_pension_yield_in_arm,0.6362
+KZK9_over_arm_pension_yield,0.5943
+D8_over_KZK9,0.9259

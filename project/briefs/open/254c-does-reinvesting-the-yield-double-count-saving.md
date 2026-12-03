@@ -28,3 +28,18 @@ Changing the model or the register; other classes for the yield; council rules.
 
 ## Report back
 Change report as in `AGENTS.md`.
+
+## Implementation notes
+
+Change report
+- Task: 254c, does reinvesting the yield (247c) double count what saving already retains?
+- Files changed: `results/double-count/trace.py` (term table, 30-year trace, overlap, passive split, ONS cross-check); `corrected.py` (247c sweep with the overlap taken out); `tables.py`; `report.md`; `terms.csv`, `trace.csv`, `overlap.csv`, `split.csv`, `ons.csv`, `mapping.csv`, `uniform_check.json`, `corrected_{low,high,uniform}.json`; this brief.
+- What is different now: yes, 247c double counts. Saving (`sav × income`, and `acc × income` = D.8 over B.6g, which is almost all pension investment income) already retains 34 to 39% of the whole yield in year 1. The overlap is 34 to 39% of s·y at s 100, 38 to 45% at s 85, 52 to 61% at s 50 (year 1; 11 to 13% at s 100 in year 30). Corrected s (a rerun, not an interpolation): 1.1% a year needs s of about 70 to 72 (247c said 51); 2.1% needs about 99 to 100 (247c said 85). s 100 now gives 2.1% and a 75% boundary of 4.7 to 5.1, not 2.6% and 6.7.
+- New or changed interfaces: scripts only; nothing under `model/`. Proposal (not made): replace the gain credit by `max(s·y·W − R, 0)` per line and year, as `corrected.py` wraps `HouseholdHook._year`.
+- Acceptance criteria: (1) term table and where the yield enters: met (`terms.csv`, report section 1). (2) overlap at four values of s: met, s 0 (not defined, the whole-yield share shown), 50, 85, 100, with a low and a high reading of non-pension saving (`overlap.csv`). (3) passive against saving per s against the UK evidence: met (`split.csv`; passive 55% at s 0; as run 71 to 80% at s 50 to 100, but 37 to 27% when the yield is booked as saving; UK 75/25 matches 237c's holding-gain route, about 76% at 1.1%). (4) corrected s for 1.1% and 2.1%: met, with the interpolated reading from 247c alongside.
+- Deviations from the brief: the corrected s comes from a rerun of the arm through a wrapper, with the 247c interpolation shown next to it; the wrapper with no overlap reproduces 247c (failure shares equal at s 50, within 0.005 at s 100).
+- Risks / follow-ups: the share of non-pension saving that is yield is bracketed, not observed; pension part is the larger and better supported (D.8 against KZK9 £93.9bn). Pre-tax trace; rerun keeps the ledger class returns and the fund safe return at their 217c values. Saving 'min' and 'max' not run. One seed, 200 paths, directional. A model change (and a register row for s and the non-pension share) needs its own brief; guru to decide the default s.
+- Instruction friction: none.
+- Verification: `check_agent_docs.py` and `build_lane_plan.py --check` clean. No tests run locally, as the rules say; the tests run on the PR. Not run: other seeds, saving min and max.
+- Overview sections likely needing an update: the 247c default-yield question (corrected s about 70 for 1.1%, about 100 for 2.1%).
+- Commit / branch: see the PR, branch `brief/254-double-count-yield`.
