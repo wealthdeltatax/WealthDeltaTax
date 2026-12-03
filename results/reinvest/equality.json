@@ -1,0 +1,24 @@
+{
+ "headline_measures_compared": 340,
+ "headline_measures_differing": 1,
+ "q": {
+  "compared": 140,
+  "identical": 120,
+  "not_in_old": 150
+ },
+ "mean": {
+  "compared": 0,
+  "identical": 0,
+  "not_in_old": 100
+ },
+ "paths": {
+  "compared": 410,
+  "identical": 370,
+  "not_in_old": 0
+ },
+ "with_the_pre_241c_floor_1e-12": {
+  "headline_measures_differing": 0,
+  "paths_differing": 0,
+  "note": "s=0 rerun with arm.py dead-line floor 1e-12 (before 241c) equals the 217c saved run exactly; the 241c floor (1e-7) moves D_over_3A_max_median at x5 by 2e-4 relative and cap-dust path arrays dL_S, dL_repl, cost_paid, D_over_3A_max, refunds_due/paid summaries by up to 1e-4 relative; no political or fund failure measure changes"
+ }
+}
