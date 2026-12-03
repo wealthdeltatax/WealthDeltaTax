@@ -1,0 +1,122 @@
+---
+id: OA-20261203-01
+type: hypothesis
+question: Record the author's proposed 50% and 85% reinvestment headline cases, their real-world wealth/GDP anchors, and the hypothesis that proactive council management can make WDT sustainable indefinitely.
+in-reply-to: none
+supersedes: none
+repo-commit: 15960c4
+sources: project/STATUS.md (main, 15960c4, sections "Where the project is" and "Recently done"); research/notes/OA-20261202-03-uk-wealth-gdp-evidence.md (main, 15960c4; OBR, ONS and Resolution Foundation sources listed within); 247c reinvestment results discussed with the author on 2026-12-03 (numerical result table not independently re-fetched in this session)
+verified: read-only
+confidence: medium
+status: new
+---
+
+## Answer
+
+**The author's proposed two headline economic cases are 50% and 85% reinvestment of financial yield.** They are intended to produce approximately **1.1% and 2.1% annual growth in household wealth relative to GDP**, respectively. The author’s working hypothesis is that, under either economic case, a sufficiently proactive and competent WDT council can manage the fund, refunds and tax-replacement commitments so that the system remains sustainable indefinitely.
+
+This is a hypothesis to test, not a conclusion established by the current model. The real-world evidence gives the two resulting wealth/GDP growth rates credible scenario anchors. It does not directly establish that households reinvest 50% or 85% of financial yield, nor that council intervention can guarantee indefinite sustainability.
+
+## Evidence and rationale
+
+### 1. The two headline cases
+
+| Headline case | Model reinvestment assumption | Approximate wealth/GDP growth | Intended interpretation |
+|---|---:|---:|---|
+| Moderate reinvestment | 50% | +1.1%/year | OBR-style central long-run scenario |
+| High reinvestment | 85% | +2.1%/year | Historical-persistence / high-growth scenario |
+
+The 247c results previously reviewed with the author reported:
+
+- 0% reinvestment: wealth/GDP growth -0.07% a year.
+- 50% reinvestment: +1.07% a year.
+- 80% reinvestment: +1.92% a year.
+- 90% reinvestment: +2.26% a year.
+- 100% reinvestment: +2.62% a year.
+
+The 50% case is therefore a directly reported model point. The 85% case is an interpolation between the reported 80% and 90% points, giving approximately +2.09% a year. It should be run directly before being treated as a measured model result.
+
+### 2. Why these growth rates are reasonable real-world anchors
+
+The UK evidence note OA-20261202-03 identifies a useful pair of anchors from the OBR's July 2026 Fiscal Risks and Sustainability report:
+
+- The OBR describes household wealth rising from around 300% of GDP in 1980 to around 700% over roughly 40 years. The implied annualised growth in the ratio is approximately 2.12% (derived from rounded reported endpoints).
+- The OBR's illustrative forward scenario carries forward roughly half of that historical differential, implying approximately 1.06% annual growth in wealth/GDP (derived). The OBR does this because some historical drivers, particularly the large fall in interest rates since the early 1980s, are unlikely to repeat at the same pace.
+
+This maps neatly onto the proposed 85% and 50% cases:
+
+- **50% reinvestment / 1.1% growth:** close to the OBR's illustrative forward assumption.
+- **85% reinvestment / 2.1% growth:** close to the full historical differential implied by the OBR's 1980–2020 comparison.
+
+The Resolution Foundation's 2023 analysis provides a second relevant observation: it estimates that around three-quarters of the increase in household wealth relative to GDP from the mid-1980s to 2021 came from passive gains in the value of existing assets, with roughly one-quarter attributed to active saving. This supports the proposition that wealth/GDP growth need not be driven solely by households actively saving a large share of income.
+
+**Important distinction:** the model's reinvestment parameter is the share of financial yield retained and reinvested in the model's financial/pension wealth classes. It is not the same thing as the national household saving ratio, the proportion of all wealth gains that are passive, or the proportion of total household wealth growth caused by active saving. The historical evidence anchors the resulting wealth/GDP drift, not the literal 50% or 85% behavioural parameter.
+
+Sources:
+- OBR, *Fiscal Risks and Sustainability*, July 2026: https://obr.uk/frs/fiscal-risks-and-sustainability-july-2026/
+- Resolution Foundation, *Peaked interest?*, July 2023: https://www.resolutionfoundation.org/app/uploads/2023/07/Peaked-interest.pdf
+- ONS, Wealth and Assets Survey Round 8: https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/incomeandwealth/bulletins/totalwealthingreatbritain/april2020tomarch2022
+- Project evidence note: `research/notes/OA-20261202-03-uk-wealth-gdp-evidence.md` (main, 15960c4).
+
+### 3. The council hypothesis
+
+The author's intuition is that the economic growth generated by either headline reinvestment case, combined with active institutional management, should give the WDT system enough flexibility to remain viable over the long run.
+
+The proposed council is not merely a passive reserve administrator. It would monitor the system's future liabilities and intervene before commitments become structurally unaffordable. Relevant behaviours to test include:
+
+1. **Forward-looking reserve management:** assess the L reserve against projected future refund and replacement obligations, not only its current balance.
+2. **Commitment discipline:** avoid making permanent tax-replacement commitments solely because current reserves are temporarily high.
+3. **Early adjustment:** slow, defer, phase or reduce future replacement commitments when projected resources are insufficient.
+4. **Reserve restoration:** rebuild reserves during favourable periods rather than distributing every temporary surplus.
+5. **Refund protection:** treat the ability to meet refund obligations as a core constraint, while making clear how this interacts with replacement commitments.
+6. **Shock discrimination:** distinguish a temporary market downturn from a persistent deterioration in the wealth/GDP or fiscal outlook.
+7. **Transparent intervention:** record what the council changed, why it changed it, and whether the intervention subsequently improved the system's position.
+
+These are candidate behaviours, not a settled council specification. The council cannot create resources. If the underlying tax base and fund returns cannot support all promised replacement spending and refunds, a genuinely proactive council must change the timing or scale of commitments rather than conceal the shortfall.
+
+## Hypothesis to test
+
+> At either 50% or 85% financial-yield reinvestment, a proactive council can manage reserve levels and future commitments sufficiently well to keep WDT operationally and fiscally sustainable over a very long horizon, including through adverse market periods.
+
+The key distinction is between:
+- **Economic sufficiency:** whether the wealth base and resulting receipts provide enough resources over time.
+- **Institutional adaptability:** whether the council recognises deterioration early and adjusts commitments before the reserve system becomes insolvent.
+- **Political durability:** whether those adjustments are acceptable and do not undermine the legitimacy of WDT.
+
+The hypothesis is that the combination of plausible wealth growth and competent governance is sufficient. It is not that governance can compensate for any conceivable economic path.
+
+## What would confirm or refute it
+
+A useful first comparison is a 2 × 2 experiment:
+
+| Economic case | Existing / passive council | Proactive council |
+|---|---|---|
+| 50% reinvestment | Baseline at approximately +1.1% wealth/GDP growth | Test the author's central sustainability hypothesis |
+| 85% reinvestment | Baseline at approximately +2.1% wealth/GDP growth | Test the high-growth sustainability hypothesis |
+
+Use identical economic paths, random seeds and starting conditions within each comparison, so the effect of council behaviour can be isolated. The 85% case should be run directly rather than relying on interpolation.
+
+The experiment should report more than a binary political-success rate. At minimum, compare:
+
+- L reserve balance in real pounds and as a share of GDP, including its minimum, depletion frequency and recovery after shocks.
+- Refund obligations due, paid, delayed and outstanding.
+- Replacement commitments promised, delivered, deferred and cancelled.
+- Cumulative and annual replacement shortfalls.
+- Timing, frequency and scale of council interventions.
+- Whether the council repeatedly has to reverse its own prior commitments.
+- End-of-horizon reserve and liability position, alongside the path taken to get there.
+
+A council rule that appears successful only because it continually abandons replacement commitments may preserve the fund but fail the intended policy. Conversely, a council that honours every commitment until the reserve is exhausted is not sustainable simply because it initially delivers more replacement.
+
+A stronger test would include adverse and persistent scenarios, not only ordinary market variation: prolonged weak wealth/GDP growth, valuation reversals, lower-than-expected returns, higher refund demands, and combinations of these. The council should act on information available at the time, not on perfect knowledge of future paths.
+
+## What I could not check
+
+1. I did not independently re-fetch the full 247c report during this session. The numerical 247c points above are the results previously reviewed with the author; the 85% result is explicitly interpolated.
+2. I did not inspect the detailed implementation or output of the council rule currently under investigation. The status board records 249c as a brief concerning fixed parameters, phased start and a stylised council rule, but does not establish its result.
+3. The OBR and Resolution Foundation evidence supports the wealth/GDP growth anchors, not the model's reinvestment percentages as direct empirical estimates.
+4. No finite simulation can prove sustainability literally forever. A long run with no depletion can support a conditional claim of long-horizon resilience under specified assumptions, not an unconditional guarantee of indefinite operation.
+
+## Suggested next step
+
+The guru should treat this as an author hypothesis for the next council-design and scenario work: use 50% and 85% as the two headline reinvestment cases, validate the 85% point directly, and compare passive versus proactive council behaviour on matched paths. Keep the claim of indefinite sustainability as the proposition being tested, not as a result to be assumed.
