@@ -35,11 +35,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
+- **Done:** block 0 (branch brief/248-index-sensitivity, skeleton)
+- **Next:** read rate-trace report sections 1-2, schedule.py, revenue.py il lines; build driver in results/index-sensitivity/
 - **Decisions:**
 - **Gotchas:**
-- **Resume:**
+- **Resume:** branch brief/248-index-sensitivity; no driver yet
 - **Not run:**
-- **State:** ready
+- **State:** in progress
 <!-- progress:end -->
