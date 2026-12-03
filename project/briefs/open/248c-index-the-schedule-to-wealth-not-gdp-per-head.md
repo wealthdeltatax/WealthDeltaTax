@@ -1,7 +1,7 @@
 # 248: Does the schedule's index explain the falling rate? Test other indexations of the wealth thresholds
 
 - **Status:** ready
-- **Agent:** none
+- **Agent:** 3
 - **Needs:** none
 - **Length:** 1
 - **Author/date:** K. Ogata with the guru, 2026-12-02

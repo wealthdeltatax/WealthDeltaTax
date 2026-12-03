@@ -1,6 +1,6 @@
 # 237: Sensitivity: wealth that outgrows GDP (screening rerun, no model change)
 
-- **Status:** ready
+- **Status:** done; retired 2026-12-03 (wealth growth of 1.1 percent a year moves the 75 percent boundary from x about 2 percent to about 5 percent)
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1

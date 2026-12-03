@@ -2,7 +2,7 @@
   "lanes": [
     {
       "id": "1",
-      "name": "Agent 1 \u00b7 Guru prime"
+      "name": "Agent 1 · Guru prime"
     },
     {
       "id": "2",
@@ -30,7 +30,7 @@
     },
     {
       "id": "E",
-      "name": "You \u00b7 decisions"
+      "name": "You · decisions"
     },
     {
       "id": "G",
@@ -42,8 +42,8 @@
     "E": ""
   },
   "agent1": {
-    "now": "246c to 249c written; waiting for agents to free up",
-    "next": "read 237c, 239c, 241c, 242c, 244c as they land; assign 246c, 248c, 249c first (independent), 247c after 237c"
+    "now": "237c, 239c, 241c, 242c, 244c retired; 245c to 249c handed out",
+    "next": "read 245c to 249c as they land"
   },
   "todo": [
     {

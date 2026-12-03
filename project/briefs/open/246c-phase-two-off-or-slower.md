@@ -1,7 +1,7 @@
 # 246: Does phase two (income tax, NICs, VAT) drive the L drain? Six taxes only, slower phase two, later phase two
 
 - **Status:** ready
-- **Agent:** none
+- **Agent:** 2
 - **Needs:** none
 - **Length:** 1
 - **Author/date:** K. Ogata with the guru, 2026-12-02

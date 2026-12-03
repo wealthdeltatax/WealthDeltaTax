@@ -261,29 +261,24 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "237c (Sensitivity)" },
-    { id: "3", name: "Agent 3", note: "244c (Why L drains, further diagnostics)" },
-    { id: "4", name: "Agent 4", note: "242c (Dashboard)" },
-    { id: "5", name: "Agent 5", note: "241c (The I1 identity fails at max_mid and media…)" },
-    { id: "6", name: "Agent 6", note: "239c (Locate the political-success boundary prop…)" },
+    { id: "2", name: "Agent 2", note: "246c (Does phase two)" },
+    { id: "3", name: "Agent 3", note: "248c (Does the schedule's index explain the fall…)" },
+    { id: "4", name: "Agent 4", note: "249c (Fixed parameters, a slow start for the wea…)" },
+    { id: "5", name: "Agent 5", note: "247c (Reinvest the yield)" },
+    { id: "6", name: "Agent 6", note: "245c (Rename the runs, jobs and sizes so each na…)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "" },
-    { id: "G", name: "Held", note: "246c (Does phase two), then 248c, 249c, 245c, 247c" }
+    { id: "G", name: "Held", note: "" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-    { id: "237c", lane: "2", at: 0, len: 1, st: "ready", t: "Sensitivity: wealth that outgrows GDP (screening rerun, no model change)", needs: [], why: "Test whether L still empties if private wealth over GDP rises at the rate recent UK history suggests.", files: "results/wealth-growth/; nothing under model/." },
-    { id: "239c", lane: "6", at: 0, len: 1, st: "ready", t: "Locate the political-success boundary properly: x between 2% and 5%, 1,000 paths", needs: [], why: "The screen brackets the 75% line between x of 2% and 5% (household) and between 1% and 2% (legacy), on 200 paths where one path is half a point.", files: "results/boundary/ (driver, report, npz kept under 10 MB; thi…" },
-    { id: "241c", lane: "5", at: 0, len: 2, st: "ready", t: "The I1 identity fails at max_mid and median_high in a final-size market-path run: find why and fix", needs: [], why: "In the first final-size run with market paths (run 46885921300), the points `max_mid` and `median_high` stopped with \"I1 fails: the book's family value is not the class total, or its pension is not the pension balance\", so the merged file covers only three of the five grid points and no final run could be accepted.", files: "model/model_v3/runner/arm.py (and the file of a fault, if (b…" },
-    { id: "242c", lane: "4", at: 0, len: 2, st: "review", t: "Dashboard: an all-outputs tab for a full run (every output id, drill-down)", needs: [], why: "The headline tab (232c) shows five outputs.", files: "results/dashboard/ (builder, page, report, test in tests/pro…" },
-    { id: "244c", lane: "3", at: 0, len: 2, st: "ready", t: "Why L drains, further diagnostics: return against GDP, correlated fund returns, the L target bridge, timing, costs", needs: [], why: "235c explained the receipts side (the rate on gains falls as the top lines slide down the schedule; no fault).", files: "results/l-diagnostics/ (driver, report, small csv). Nothing…" },
-    { id: "245c", lane: "G", at: 0, len: 2, st: "hold", t: "Rename the runs, jobs and sizes so each name says what it does", needs: [{ id: "241c" }], why: "The names grew one brief at a time and several mislead: the `fast` job takes about 17 minutes, `quick` is a 1,000-path run that takes 20 to 30 minutes, the size called `final` is not the final (official) run (`--final` is), `speed` is a timing check, `split-proof` and `split-unsplit` do not say what they prove.", files: ".github/workflows/model-checks.yml, model/model_v3/run.py (s…" },
-    { id: "246c", lane: "G", at: 0, len: 1, st: "ready", t: "Does phase two (income tax, NICs, VAT) drive the L drain? Six taxes only, slower phase two, later phase two", needs: [], why: "In the base point demand D reaches 7.7% of GDP in decade 3 and 9.9% in decade 5 while receipts stall near 9%, and net M1 turns negative as phase two grows.", files: "results/phase-two/ (driver, report, small csv). Nothing unde…" },
-    { id: "247c", lane: "G", at: 0, len: 1, st: "hold", t: "Reinvest the yield: wealth that compounds (author's default), 0 to 100% of the yield", needs: [{ id: "237c" }], why: "The household arm treats the yield on net financial wealth and pension as consumed, so those classes grow only 0.94% a year and wealth over GDP stays flat.", files: "results/reinvest/ (driver, report, csv). Nothing under model…" },
-    { id: "248c", lane: "G", at: 0, len: 1, st: "ready", t: "Does the schedule's index explain the falling rate? Test other indexations of the wealth thresholds", needs: [], why: "235c found the weighted rate on gains falls 21.9% to 10.5% because the schedule reads wealth over a GDP-per-head index and the top lines grow more slowly than that index, so they slide down the marginal-rate schedule (lines above about 3m pounds go from 24% of payer wealth to nil).", files: "results/index-sensitivity/ (driver, report, csv). Nothing un…" },
-    { id: "249c", lane: "G", at: 0, len: 2, st: "ready", t: "Fixed parameters, a slow start for the wealth tax, and a stylised council rule (does L grow and then settle?)", needs: [], why: "The author's hypothesis: L never runs dry in reality.", files: "results/council-rule/ (driver, report, csv). Nothing under m…" }
+    { id: "245c", lane: "6", at: 0, len: 2, st: "ready", t: "Rename the runs, jobs and sizes so each name says what it does", needs: [], why: "The names grew one brief at a time and several mislead: the `fast` job takes about 17 minutes, `quick` is a 1,000-path run that takes 20 to 30 minutes, the size called `final` is not the final (official) run (`--final` is), `speed` is a timing check, `split-proof` and `split-unsplit` do not say what they prove.", files: ".github/workflows/model-checks.yml, model/model_v3/run.py (s…" },
+    { id: "246c", lane: "2", at: 0, len: 1, st: "ready", t: "Does phase two (income tax, NICs, VAT) drive the L drain? Six taxes only, slower phase two, later phase two", needs: [], why: "In the base point demand D reaches 7.7% of GDP in decade 3 and 9.9% in decade 5 while receipts stall near 9%, and net M1 turns negative as phase two grows.", files: "results/phase-two/ (driver, report, small csv). Nothing unde…" },
+    { id: "247c", lane: "5", at: 0, len: 1, st: "ready", t: "Reinvest the yield: wealth that compounds (author's default), 0 to 100% of the yield", needs: [], why: "The household arm treats the yield on net financial wealth and pension as consumed, so those classes grow only 0.94% a year and wealth over GDP stays flat.", files: "results/reinvest/ (driver, report, csv). Nothing under model…" },
+    { id: "248c", lane: "3", at: 0, len: 1, st: "ready", t: "Does the schedule's index explain the falling rate? Test other indexations of the wealth thresholds", needs: [], why: "235c found the weighted rate on gains falls 21.9% to 10.5% because the schedule reads wealth over a GDP-per-head index and the top lines grow more slowly than that index, so they slide down the marginal-rate schedule (lines above about 3m pounds go from 24% of payer wealth to nil).", files: "results/index-sensitivity/ (driver, report, csv). Nothing un…" },
+    { id: "249c", lane: "4", at: 0, len: 2, st: "ready", t: "Fixed parameters, a slow start for the wealth tax, and a stylised council rule (does L grow and then settle?)", needs: [], why: "The author's hypothesis: L never runs dry in reality.", files: "results/council-rule/ (driver, report, csv). Nothing under m…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });

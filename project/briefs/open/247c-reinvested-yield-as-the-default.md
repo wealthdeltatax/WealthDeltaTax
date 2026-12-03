@@ -1,8 +1,8 @@
 # 247: Reinvest the yield: wealth that compounds (author's default), 0 to 100% of the yield
 
-- **Status:** hold; waits for 237c (reuses its driver override)
-- **Agent:** none
-- **Needs:** 237c
+- **Status:** ready
+- **Agent:** 5
+- **Needs:** none
 - **Length:** 1
 - **Author/date:** K. Ogata with the guru, 2026-12-02
 - **Depends on:** 235c, 236r (retired), 237c (the driver override for wealth growth)

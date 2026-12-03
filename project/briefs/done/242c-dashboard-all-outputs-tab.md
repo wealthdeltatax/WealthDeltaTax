@@ -1,6 +1,6 @@
 # 242: Dashboard: an all-outputs tab for a full run (every output id, drill-down)
 
-- **Status:** review
+- **Status:** done; retired 2026-12-03 (dashboard All outputs tab, acceptance criteria met)
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 2

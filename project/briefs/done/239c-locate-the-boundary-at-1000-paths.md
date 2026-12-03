@@ -1,6 +1,6 @@
 # 239: Locate the political-success boundary properly: x between 2% and 5%, 1,000 paths
 
-- **Status:** ready
+- **Status:** done; retired 2026-12-03 (boundary located at 1,000 paths: x = 2.26%)
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 1

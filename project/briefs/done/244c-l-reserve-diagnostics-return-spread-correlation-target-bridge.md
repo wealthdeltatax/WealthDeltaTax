@@ -1,6 +1,6 @@
 # 244: Why L drains, further diagnostics: return against GDP, correlated fund returns, the L target bridge, timing, costs
 
-- **Status:** ready
+- **Status:** done; retired 2026-12-03 (L drain diagnostics: real depletion by committed replacement; brief premise on fund return corrected (base fund already earns the taxpayer market path))
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2

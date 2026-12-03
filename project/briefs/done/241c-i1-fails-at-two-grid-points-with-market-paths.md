@@ -1,6 +1,6 @@
 # 241: The I1 identity fails at max_mid and median_high in a final-size market-path run: find why and fix
 
-- **Status:** ready
+- **Status:** done; retired 2026-12-03 (I1 fix (dead threshold 1e-7) merged in PR 31; run 5 shows all five points)
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2
