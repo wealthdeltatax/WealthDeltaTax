@@ -1,0 +1,80 @@
+# 253c: the council-two study (results/council-two/council_two.py): 13 cases at x of 1, 2, 3, 5 and 10, household arm, 200 paths. A study run, not a check: it starts on a push to the brief's branch or by hand,
+# never on a pull request or on main. About 30 to 90 minutes on a hosted 4-core runner (G5 replays the walk year by year: about 150 to 300 s a run on one core; the other cases are seconds a run). The outputs are uploaded as one artifact.
+name: council-two study (253c)
+on:
+  push:
+    branches: ['brief/253-council-two']
+    paths: ['results/council-two/council_two.py', 'results/council-two/tables.py']     # only a change of the driver or the tables starts a run; the report, the brief and this file do not
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: '3.13'
+  NPY_DISABLE_CPU_FEATURES: 'X86_V4'          # the one numerics path, as model-checks.yml
+  PIP_PINS: 'numpy==2.5.3 pyyaml==6.0.3 pytest==9.1.1 openpyxl==3.1.5 bibtexparser==1.4.3'
+
+jobs:
+  study:
+    name: 'council-two study (262 jobs: 8 cases, s 50 and 85, 6 x, 3 scenarios)'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    concurrency:
+      group: council-two-study
+      cancel-in-progress: false
+    steps:
+      - name: Checkout (full history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install pinned requirements, log the environment
+        run: |
+          echo "START=$(date +%s)" >> "$GITHUB_ENV"
+          sudo apt-get install -y --no-install-recommends poppler-utils   # pdftotext, read by the pack builder
+          pip install $PIP_PINS
+          python --version
+          git rev-parse HEAD
+          lscpu | grep -E 'Model name|^CPU\(s\)'
+          nproc
+
+      - name: The study (checks first, then the runs; each run is saved when it ends)
+        run: |
+          mkdir -p council-two-out
+          python -I results/council-two/council_two.py --workers "$(nproc)" --out council-two-out 2>&1 | tee council-two-out/run.log
+
+      - name: Tables
+        run: python -I results/council-two/tables.py council-two-out
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### council-two study (253c)"
+            echo "- commit: $(git rev-parse --short HEAD); wall time: $(( $(date +%s) - START )) s; runner: $(lscpu | grep 'Model name' | sed 's/.*: *//')"
+            echo "- finished jobs: $(grep -c '^done' council-two-out/run.log 2>/dev/null || echo 0) of 262"
+            echo '```'
+            grep -m1 '^checks' council-two-out/run.log | cut -c1-1500 || true
+            grep '^boundary' council-two-out/run.log || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: council-two-results
+          path: |
+            council-two-out/results.json
+            council-two-out/series.npz
+            council-two-out/paths.npz
+            council-two-out/tables.md
+            council-two-out/table_all.csv
+            council-two-out/run.log
+          if-no-files-found: warn
