@@ -79,3 +79,26 @@ The test `test_headline_rows_are_the_cells_of_the_file` compares every row of th
 **Revenue view:** M1a gets a second line, the centred three-year mean of the median M1a (empty in the first and last year), with the legend and the chart note saying the raw line is lumpy by settlement timing and the mean is the fair read of the trend. Screenshot: `screenshots/light_6_revenue.png`, `dark_6_revenue.png`.
 
 **Checks:** `python -m pytest tests/project -q` and `python -I results/dashboard/check_headless.py` (both colour schemes, all eleven views, no console or page error, every term has an entry, no abbreviation outside a term, the numbers on the Headline run tab equal the file for each schedule). Screenshots: `screenshots/light_10_headline_run.png`, `dark_10_headline_run.png` (full page).
+
+
+## 242c: the All outputs tab
+
+A twelfth view, built from one outputs file named on the command line (`--all-outputs`, with `--all-commit`; a second file for the side-by-side toggle with `--all-compare`, `--all-compare-commit`, `--all-compare-gains`). Run 4 (market paths, `results/final-run/2026-12-02-run4/outputs.json`, commit 465687b) is the file; run 3 (fixed gains, `results/final-run/2026-11-29-run3/outputs.json`, commit 7338ea5e) is the comparison. No model run.
+
+**What the tab shows.** A left list of all 47 output ids with the title from `model-specs/outputs.yml` and a one-line plain meaning (54 glossary entries added: one per id, plus mean, point and range, market paths, fixed gains, failed point, reform not defined, no sign change). The glossary check fails if an id has no entry (test `test_builder_fails_when_an_output_id_has_no_glossary_entry`). Selecting an id gives its cells as a table with the dimension columns (schedule, horizon, line, and whatever `by` carries) as filters, each cell as p10, mean, p90 or low, point, high as its summary form says, to the manifest's decimals and unit (the hover title holds the file's own digits). Statuses (`no_central`, `no_payer_at_launch`, `reform_not_defined`, `no_sign_change_0_15`) are shown in words. One chart style (a dot and a whisker per category, one colour per schedule) is drawn when exactly one dimension is left free; otherwise the table stands alone and the page says why. The nine ids with no cells in the file (OP8 to OP13, OW1, OF1, CK1) are listed and open, stating the reason in words.
+
+**Run metadata at the top** for each file: size, paths, seed, run date, status, commit, grid points in the file against planned, output ids and cells, manifest version, file path, bytes and sha256. A banner lists the failed grid points and "met x of y" and shows for run 4 (2 failed points: max_mid and median_high; 0 of 3 points met their target) and not for run 3 (no failed point in the file).
+
+**The 47 ids and their cells in run 4** (total 1914; the page shows the same count): CK1 0, DH1a 2, DH1b 16, DH1c 99, O1 45, O1a 9, O1b 9, O1c 9, O1d 54, O1e 3, O1f 9, O2 45, O2b 135, O2c 135, O2d 45, O3 3, O4a 99, O4b 99, O5 90, O6 135, O7 3, O8 12, OB1 108, OD1 48, OF1 0, OH1b 5, OH1b2 3, OH1c 10, OL1 36, OM1 27, OP1 3, OP10 0, OP11 0, OP12 0, OP13 0, OP3 3, OP4 3, OP5 18, OP6 12, OP8 0, OP9 0, OR1 6, OS1 9, OT1 480, OW1 0, OW2 27, OW3 60.
+
+**Side by side.** Both files hold the same cell keys for the 38 ids that have cells (1,914 cells in each), so the toggle matches every cell; a cell present in one file only is not shown and the count says how many were left out. Hollow dot and dashed whisker are the second file.
+
+**Checks.** Page size 10,103,898 bytes before, 10,432,868 bytes (10.4 MB) after: +329 kB, of which about 307 kB is the data of the two files. The page is still one file.
+- Every id listed, opens, and shows the file's cell count: `test_all_outputs_every_id_opens_and_shows_the_file_count_and_the_banner_only_for_run4` (47 ids), `test_all_outputs_page_lists_every_id_with_the_files_cell_counts`.
+- Three filter spot checks against the file: O2 by wealth band, O1 by horizon, O1 by schedule (row count and the p10 values equal those of the matching cells).
+- Banner for run 4 and not run 3: same tests, and the headless check.
+- Run 3 beside run 4 shows the same cell in both: O1, O2, O3 (every value of every field in both files equals the file).
+- Screenshots: `results/dashboard/screenshots/all-outputs-O2-light-a.png`, `all-outputs-O2-dark-ab.png` (side by side), `all-outputs-O1-light-a.png`.
+- `python -I results/dashboard/check_headless.py`: both colour schemes, all views, every id opens, no console error, no abbreviation outside a term.
+
+**Found, not changed:** the manifest unit of O7 says percentage points but its cells hold declaration ratios; the glossary entry says so (brief suggestion appended).

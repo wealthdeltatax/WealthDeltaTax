@@ -1,6 +1,6 @@
 # 242: Dashboard: an all-outputs tab for a full run (every output id, drill-down)
 
-- **Status:** ready
+- **Status:** review
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 2
@@ -35,11 +35,24 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** the All outputs tab (47 ids, 1,914 cells in run 4), builder flags `--all-outputs` etc., 54 glossary entries, headless and pytest checks, report section, screenshots.
+- **Next:** none for the brief.
+- **Decisions:** one chart style (dot and whisker); a chart only when exactly one dimension is free; run 3 shown only where the cell key matches (all 38 ids with cells match).
+- **Gotchas:** OP8 to OP13, OW1, OF1, CK1 have no cells in run 4 (listed, reason shown). O7 manifest unit says pp but cells are ratios (brief suggestion).
+- **Resume:** n/a
+- **Not run:** `rough` (no model code touched). CI `fast`: started with the PR, not read.
+- **State:** review
 <!-- progress:end -->
+
+Change report
+- Task: brief 242c, dashboard All outputs tab
+- Files changed: `results/dashboard/build.py` (loader and flags for the all-outputs file and the comparison file); `results/dashboard/index.html` (tab, CSS, rebuilt data, 10.4 MB); `results/dashboard/glossary.json` (+54 entries); `results/dashboard/check_headless.py` (tab checks); `results/dashboard/report.md` (242c section, id list with cell counts); `results/dashboard/screenshots/all-outputs-*.png`; `tests/project/tools/test_dashboard_build.py` (7 tests); `project/brief-suggestions.md` (O7 unit); this brief.
+- What is different now: the dashboard has an All outputs tab that shows every output of run 4, with filters, one chart style, a failed-points banner and a run 3 against run 4 toggle.
+- New or changed interfaces: build flags `--all-outputs`, `--all-commit`, `--all-compare`, `--all-compare-commit`, `--all-compare-gains`.
+- Acceptance criteria: all 47 ids listed and open with the file's cell counts (met, tests and report); three filter spot checks (met); banner for run 4 and not run 3 (met); toggle shows the same cell in both for O1, O2, O3 (met); single file, 10,432,868 bytes, glossary check passes (met).
+- Deviations from the brief: none.
+- Risks / follow-ups: O7 manifest unit mismatch (brief suggestion); 9 ids have no cells in run 4.
+- Instruction friction: none new for 242c.
+- Verification: `pytest tests/project` and `check_headless.py` (see commit); `rough` not needed (no model code). CI `fast` started, not read.
+- Overview sections likely needing an update: dashboard tabs list.
+- Commit / branch: brief/242-dashboard

@@ -9,10 +9,30 @@
   "name": "reserve unit A",
   "ref": "model-specs/swf-redesign.md section 2"
  },
+ "CK1": {
+  "definition": "A test of the model, not an output: a fixed sinusoidal return path by amplitude, read through P1, P3 and P7b.",
+  "name": "Synthetic cyclical stress test (fixed sinusoidal return path, by amplitude)",
+  "ref": "model-specs/outputs.yml CK1; model-specs/metrics.md P1, P3 and P7b"
+ },
  "D": {
   "definition": "Receipts forgone each year from taxes already replaced (M1d). It is a negative part of the net fiscal effect M1.",
   "name": "replaced revenue D",
   "ref": "model-specs/metrics.md M1"
+ },
+ "DH1a": {
+  "definition": "UK top wealth shares: the share held by the top 1 and the top 10 per cent, latest year with its range. A fact from the data, not a model result.",
+  "name": "UK top wealth shares, latest year with its range",
+  "ref": "model-specs/outputs.yml DH1a"
+ },
+ "DH1b": {
+  "definition": "UK tax receipts by line as a share of GDP. A fact from the data pack, not a model result.",
+  "name": "UK tax receipts by line",
+  "ref": "model-specs/outputs.yml DH1b"
+ },
+ "DH1c": {
+  "definition": "The tax bill of people who do not pay the tax, by income decile: one value per decile. A fact from the data pack, not a model result.",
+  "name": "Tax bill of non-payers by income decile",
+  "ref": "model-specs/outputs.yml DH1c"
  },
  "E0": {
   "definition": "Surplus above target stays in L; only the planned cut is made.",
@@ -114,6 +134,221 @@
   "name": "lost refund protection (M7d)",
   "ref": "model-specs/metrics.md M7d"
  },
+ "O1": {
+  "definition": "Net revenue the state keeps from the tax, as a share of GDP: the individual tax net of refunds, the corporate levy and fund income, less the receipts of the retired taxes (M1 and its parts).",
+  "name": "Government revenue, net fiscal effect",
+  "ref": "model-specs/outputs.yml O1; model-specs/metrics.md M1"
+ },
+ "O1a": {
+  "definition": "The individual wealth tax paid, net of the refunds paid in loss years, as a share of GDP (M1a).",
+  "name": "Individual WDT net of refunds",
+  "ref": "model-specs/outputs.yml O1a; model-specs/metrics.md M1a"
+ },
+ "O1b": {
+  "definition": "The corporate levy, collected in profitable years only, as a share of GDP; kept as its own line (M1b).",
+  "name": "Corporate levy (own line)",
+  "ref": "model-specs/outputs.yml O1b; model-specs/metrics.md M1b"
+ },
+ "O1c": {
+  "definition": "Fund investment income less the growth the fund keeps in its reserves, as a share of GDP (M1c).",
+  "name": "Fund income net of retention",
+  "ref": "model-specs/outputs.yml O1c; model-specs/metrics.md M1c"
+ },
+ "O1d": {
+  "definition": "The receipts the state gives up for each retired tax, one line per tax (corporation tax, council tax, business rates, capital gains tax, inheritance tax, stamp duties), as a share of GDP (M1e).",
+  "name": "Receipts of retired taxes, one line per tax",
+  "ref": "model-specs/outputs.yml O1d; model-specs/metrics.md M1e"
+ },
+ "O1e": {
+  "definition": "The mean real return a year at which net revenue (M1) would be zero; a point with its range (M1f).",
+  "name": "Break-even mean return: the return at which net revenue is zero",
+  "ref": "model-specs/outputs.yml O1e; model-specs/metrics.md M1f"
+ },
+ "O1f": {
+  "definition": "The share of simulated paths in which net revenue (M1) is below zero in the reported year (M1g).",
+  "name": "Share of paths with negative net revenue",
+  "ref": "model-specs/outputs.yml O1f; model-specs/metrics.md M1g"
+ },
+ "O2": {
+  "definition": "Burden in life: the tax a payer pays in a year as a share of their wealth, averaged over payers weighted by tax, for each wealth band; death flows are left out (M2).",
+  "name": "Taxpayer burden in life, share of wealth",
+  "ref": "model-specs/outputs.yml O2; model-specs/metrics.md M2"
+ },
+ "O2b": {
+  "definition": "The share of payers whose tax is above a cutoff share of their income (5, 10 or 20 per cent), by wealth band (M2b).",
+  "name": "Taxpayer cash-flow burden, share of income",
+  "ref": "model-specs/outputs.yml O2b; model-specs/metrics.md M2b"
+ },
+ "O2c": {
+  "definition": "The share of payers whose tax is above a cutoff share (25, 50 or 100 per cent) of their liquid assets: cash, deposits and listed holdings, by wealth band (M2c).",
+  "name": "Taxpayer cash-flow burden, share of liquid assets",
+  "ref": "model-specs/outputs.yml O2c; model-specs/metrics.md M2c"
+ },
+ "O2d": {
+  "definition": "The same burden with the settlement at death counted as well as the tax paid in life (M2d).",
+  "name": "Taxpayer burden including settlement at death, share of wealth",
+  "ref": "model-specs/outputs.yml O2d; model-specs/metrics.md M2d"
+ },
+ "O3": {
+  "definition": "The present value of the tax a payer pays over a lifetime divided by the present value of their gains: a lifetime rate on gains (M3).",
+  "name": "Taxpayer burden, gain-weighted lifetime rate",
+  "ref": "model-specs/outputs.yml O3; model-specs/metrics.md M3"
+ },
+ "O4a": {
+  "definition": "How much people who do not pay the tax save on their own tax bill, as a share of the bill they pay today, by income decile (M4a).",
+  "name": "Non-payer savings, share of tax bill",
+  "ref": "model-specs/outputs.yml O4a; model-specs/metrics.md M4a"
+ },
+ "O4b": {
+  "definition": "The same saving as a share of the non-payer's income, by income decile (M4b).",
+  "name": "Non-payer savings, share of income",
+  "ref": "model-specs/outputs.yml O4b; model-specs/metrics.md M4b"
+ },
+ "O5": {
+  "definition": "The burden under each of five suggested wealth taxes on the same people, and its difference from this tax (M5).",
+  "name": "Burden against suggested wealth taxes",
+  "ref": "model-specs/outputs.yml O5; model-specs/metrics.md M5"
+ },
+ "O6": {
+  "definition": "The burden of today's capital gains tax and inheritance tax (both retired) on the same payers, set beside this tax, by wealth band (M6).",
+  "name": "Burden against today's income tax, CGT and IHT",
+  "ref": "model-specs/outputs.yml O6; model-specs/metrics.md M6"
+ },
+ "O7": {
+  "definition": "The tolerant zone: the range of declaration ratios in which the outcome stays within 2 percentage points of honest declaration (M7). The cells hold declaration ratios (honest declaration is 1), although the manifest gives the unit as percentage points.",
+  "name": "Tolerant zone (C.1 over TW(1))",
+  "ref": "model-specs/outputs.yml O7; model-specs/metrics.md M7"
+ },
+ "O8": {
+  "definition": "The burden and the non-payer saving if the same net revenue is raised by a reform inside the existing system (a property tax or a gains tax), on the same people (M8).",
+  "name": "Reform-in-place benchmark (same revenue, same people)",
+  "ref": "model-specs/outputs.yml O8; model-specs/metrics.md M8"
+ },
+ "OB1": {
+  "definition": "Payers, entries, exits and the fall-through refund volume, by wealth threshold (B1).",
+  "name": "Payers, entries, exits and fall-through refund volume, by threshold",
+  "ref": "model-specs/outputs.yml OB1; model-specs/metrics.md B1a to B1d"
+ },
+ "OD1": {
+  "definition": "The declaration curve: the tolerant-zone measure at each declaration ratio (M7c), and the refund protection lost (M7d).",
+  "name": "Declaration curve across alpha (C.1 over TW(1), refund protection lost)",
+  "ref": "model-specs/outputs.yml OD1; model-specs/metrics.md M7c and M7d"
+ },
+ "OF1": {
+  "definition": "The feasibility map over the schedule family: the closure share, the burden (M2) and the saving (M4a) at each grid schedule (F1).",
+  "name": "Feasibility map over the schedule family (closure share, M2 and M4a at each point)",
+  "ref": "model-specs/outputs.yml OF1; model-specs/metrics.md F1"
+ },
+ "OH1b": {
+  "definition": "The lifetime rate on gains that payers would pay under today's taxes, by wealth band (M3 under today's system).",
+  "name": "Lifetime rate on gains under today's taxes (M3-today and M3-all-tax) for payers",
+  "ref": "model-specs/outputs.yml OH1b; model-specs/metrics.md M3"
+ },
+ "OH1b2": {
+  "definition": "The average income tax and employee NICs rate of a median full-time worker, today; set beside OH1b (M11).",
+  "name": "Median worker's average income tax and NICs rate",
+  "ref": "model-specs/outputs.yml OH1b2; model-specs/metrics.md M11"
+ },
+ "OH1c": {
+  "definition": "The share of lifetime gains that escape tax today, by cause (deferred and uplifted at death, or exempt by law) and wealth band (M12).",
+  "name": "Share of lifetime gains that escape tax today, by cause",
+  "ref": "model-specs/outputs.yml OH1c; model-specs/metrics.md M12"
+ },
+ "OL1": {
+  "definition": "The non-payer's saving in pounds a month for a reference worker, a view of O4b (M4c).",
+  "name": "Non-payer saving in pounds per month for a reference worker (view of O4b)",
+  "ref": "model-specs/outputs.yml OL1; model-specs/metrics.md M4c"
+ },
+ "OM1": {
+  "definition": "Net revenue after migration: net revenue (M1) less the income tax, NICs and VAT lost from people who leave (M9).",
+  "name": "Net fiscal effect after migration (M1 less income tax, NICs and VAT lost from leavers)",
+  "ref": "model-specs/outputs.yml OM1; model-specs/metrics.md M9"
+ },
+ "OP1": {
+  "definition": "The number of years until the short and the long reserve reach their targets (P1).",
+  "name": "Reserve fill years",
+  "ref": "model-specs/outputs.yml OP1; model-specs/metrics.md P1"
+ },
+ "OP10": {
+  "definition": "Fund failure: the share of paths with no refund or operating cost left unpaid, the share with a year of empty short reserve, and the size and year of what went unpaid (P10). Exists only with the waterfall switch on.",
+  "name": "Fund failure: refunds and operating costs left unpaid",
+  "ref": "model-specs/outputs.yml OP10; model-specs/metrics.md P10"
+ },
+ "OP11": {
+  "definition": "Political failure: the share of paths with no committed replacement left unmet, the size of the shortfall and the years it lasts (P11). Exists only with the replacement switch on.",
+  "name": "Political failure: committed replacement left unmet",
+  "ref": "model-specs/outputs.yml OP11; model-specs/metrics.md P11"
+ },
+ "OP12": {
+  "definition": "Paused years: the years in which new cuts pause, and the longest pause (P12). Exists only with the replacement switch on.",
+  "name": "Paused years and the longest pause",
+  "ref": "model-specs/outputs.yml OP12; model-specs/metrics.md P12"
+ },
+ "OP13": {
+  "definition": "Long reserve backstop draws, and the years the long reserve is below its target (P13). Exists only with the waterfall switch on.",
+  "name": "Long reserve backstop draws and years below target",
+  "ref": "model-specs/outputs.yml OP13; model-specs/metrics.md P13"
+ },
+ "OP3": {
+  "definition": "Retired-tax receipts that were not replaced, added up over the years, in per cent of GDP; zero if staged retirement always held (P3).",
+  "name": "Cumulative shortfall (proof of staged retirement)",
+  "ref": "model-specs/outputs.yml OP3; model-specs/metrics.md P3"
+ },
+ "OP4": {
+  "definition": "Long-term net revenue divided by short-term net revenue, a plain ratio (P4).",
+  "name": "Sustainability: long-term over short-term revenue",
+  "ref": "model-specs/outputs.yml OP4; model-specs/metrics.md P4"
+ },
+ "OP5": {
+  "definition": "The year in which each of the six taxes is retired, one line per tax (P5).",
+  "name": "Year each retired tax is retired",
+  "ref": "model-specs/outputs.yml OP5; model-specs/metrics.md P5"
+ },
+ "OP6": {
+  "definition": "The fund's assets as a share of GDP at years 10, 25, 50 and 100 (P6).",
+  "name": "Public wealth path (fund assets, % of GDP at years 10, 25, 50, 100)",
+  "ref": "model-specs/outputs.yml OP6; model-specs/metrics.md P6"
+ },
+ "OP8": {
+  "definition": "Replacement time: the year a share (half, 90 per cent, all) of a tax group has been replaced (P8). Exists only with the replacement switch on.",
+  "name": "Replacement time: year a share of a tax group is replaced",
+  "ref": "model-specs/outputs.yml OP8; model-specs/metrics.md P8"
+ },
+ "OP9": {
+  "definition": "The fill period of the short reserve, the long reserve and both (P9). Exists only with the waterfall switch on.",
+  "name": "Fill period of the short reserve, the long reserve and both",
+  "ref": "model-specs/outputs.yml OP9; model-specs/metrics.md P9"
+ },
+ "OR1": {
+  "definition": "Reserve solvency: the share of paths in which the long reserve reaches zero, and its minimum cover (P7).",
+  "name": "Reserve solvency: share of paths where the long reserve reaches zero, and minimum cover",
+  "ref": "model-specs/outputs.yml OR1; model-specs/metrics.md P7a and P7b"
+ },
+ "OS1": {
+  "definition": "How the results move when the retired property taxes are capitalised into house prices, on against off: net revenue, burden and the payer count (S1).",
+  "name": "Capitalisation of retired property taxes (on against off)",
+  "ref": "model-specs/outputs.yml OS1; model-specs/metrics.md S1"
+ },
+ "OT1": {
+  "definition": "The tornado: the swing in four headlines (M1, M2, M4a and M3) when one input at a time is moved to its low and high value (T1).",
+  "name": "Tornado: one input at a time, low and high, on M1, M2, M4a and M3",
+  "ref": "model-specs/outputs.yml OT1; model-specs/metrics.md T1"
+ },
+ "OW1": {
+  "definition": "The welfare cost of four tax systems at equal revenue (this tax, income tax with capital gains tax, a stock wealth tax, a consumption tax), by wealth band (M13).",
+  "name": "Certainty-equivalent welfare of the tax systems at equal revenue (WDT, income tax and CGT, stock wealth tax, consumption tax)",
+  "ref": "model-specs/outputs.yml OW1; model-specs/metrics.md M13"
+ },
+ "OW2": {
+  "definition": "The welfare cost of capital gains tax locking people into assets, by embedded gain and holding period (M14).",
+  "name": "CGT lock-in welfare cost",
+  "ref": "model-specs/outputs.yml OW2; model-specs/metrics.md M14"
+ },
+ "OW3": {
+  "definition": "How often the contribution envelope binds for payers (M15a), and the liquidity timing of the cap for the fund (M15b), by wealth band.",
+  "name": "Contribution envelope binding",
+  "ref": "model-specs/outputs.yml OW3; model-specs/metrics.md M15a and M15b"
+ },
  "P6": {
   "definition": "The fund's assets as a share of GDP at years 10, 25, 50 and 100.",
   "name": "public wealth P6",
@@ -164,10 +399,20 @@
   "name": "extra cut",
   "ref": "model-specs/swf-redesign.md section 6"
  },
+ "failed point": {
+  "definition": "A grid point whose run stopped on the I1 identity check (the book's family value is not the class total, or its pension is not the pension balance). The file leaves it out, so it covers fewer points than planned.",
+  "name": "failed point",
+  "ref": "results/final-run/2026-12-02-run4/run-record.md"
+ },
  "fill year": {
   "definition": "The year the reserve (S, L, or both) first reaches its target. No cut is made before both have filled, once.",
   "name": "fill year",
   "ref": "model-specs/swf-redesign.md section 4; model-specs/metrics.md P9"
+ },
+ "fixed gains": {
+  "definition": "Run 3: class gains held at fixed values, the run default at the time, with no per-path market returns; the run 4 record calls it fixed gains.",
+  "name": "fixed gains",
+  "ref": "project/decisions.md; results/final-run/2026-12-02-run4/run-record.md"
  },
  "fund closed": {
   "definition": "The share of paths with no fund failure. The 75% closure test is met when it is at least 75%.",
@@ -204,10 +449,20 @@
   "name": "limit case",
   "ref": "model-specs/swf-redesign.md section 6"
  },
+ "market paths": {
+  "definition": "Run 4: every path carries market-return risk, with refunds and fund draws on (the run record's gains label).",
+  "name": "market paths",
+  "ref": "results/final-run/2026-12-02-run4/run-record.md"
+ },
  "market return": {
   "definition": "The yearly return on the market, per path; the same on every point of an arm (one seed).",
   "name": "market return",
   "ref": "results/screening/report.md"
+ },
+ "mean": {
+  "definition": "The average over the grid points of a p10, mean, p90 cell. Where the grid points differ it holds the status no_central instead of a number.",
+  "name": "mean",
+  "ref": "model-specs/outputs.yml (summary p10_mean_p90)"
  },
  "median": {
   "definition": "The middle value over the 200 paths.",
@@ -238,6 +493,11 @@
   "definition": "No household of that wealth band pays the tax when it starts, so the burden has no value there.",
   "name": "no payer at launch",
   "ref": "model-specs/metrics.md M2"
+ },
+ "no sign change": {
+  "definition": "The status of the break-even return (O1e) when net revenue does not change sign in the 0 to 15 per cent range searched.",
+  "name": "no sign change",
+  "ref": "model-specs/outputs.yml O1e"
  },
  "o": {
   "definition": "All recurring running costs of the fund as basis points of its assets a year (20 bp central, tested from 5 to 55).",
@@ -279,10 +539,20 @@
   "name": "paused years",
   "ref": "model-specs/swf-redesign.md section 4; model-specs/metrics.md P12"
  },
+ "point and range": {
+  "definition": "A cell with a point value and the lo to hi range around it, as the file gives them (summary point_and_range).",
+  "name": "point and range",
+  "ref": "model-specs/outputs.yml (summary point_and_range)"
+ },
  "political failure": {
   "definition": "Tax already cut is not replaced because L is empty. It is not fund failure: the refund guarantee is still met. No 75% line is drawn on it.",
   "name": "political failure",
   "ref": "model-specs/swf-redesign.md section 3 and 11"
+ },
+ "reform not defined": {
+  "definition": "The status of an O8 cell where the reform-in-place comparator has no value: no base share, or its target is not met.",
+  "name": "reform not defined",
+  "ref": "model-specs/outputs.yml O8"
  },
  "refunds due": {
   "definition": "Gross refunds owed in the year, in real pounds (billions), paid first from S, then L.",
