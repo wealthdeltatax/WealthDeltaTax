@@ -30,23 +30,53 @@ Source, tests and tools under `model/`, `project/tools/` and `tests/`, and git f
 - **Long builds stay inside the session.** A code brief that builds a module plus a run plus a findings note is several blocks, not one. Block 0: push the progress block and an empty findings-note skeleton before reading anything beyond the brief's first two Read items. Each later block is one deliverable (a loader, one run, the grid, the note): run its tests, update the progress block (Done, Next, Resume), commit and push (never piped). Read only what the current block needs; scripts print summary lines and write tables to CSV. After three blocks, or a quarter of the budget left, write the note from what exists, push and stop. The guru writes such briefs with the blocks named.
 - **Layer check.** Before writing a function that calls across modules, check the call against the layer table of `model-specs/architecture.md` 5.1; a cross-layer import fails R4. Report a signature the brief names that breaks it instead of rewriting around it.
 - **The numerics path (169c, 170c).** numpy's AVX512 `exp`, `log` and `pow` differ from the AVX2 ones, so every pin (legacy digest, `test_groups`, tripwire baseline) is held on one path: `NPY_DISABLE_CPU_FEATURES=X86_V4`. `run.py`, the model conftest, the tripwire and the workflow set it; numpy reads it once, at its first import. On your own machine set it in the shell (`export NPY_DISABLE_CPU_FEATURES=X86_V4`) before any script that is not one of those four (`python tests/model/model_v3/test_legacy_digest.py --capture`, a study driver, a notebook); `model_v3.numerics` raises if numpy was imported first. Never recapture a pin without the variable set, and only on the author's word.
-- **The split run (183c).** `run.py` is plan, units, merge: `--unit plan|point:P|o1e-point|o1e:S:A:B [--plan-file F] --out DIR` writes one partial file (`model/model_v3/out/split.py` has the format), `--merge DIR --out OUT` merges them, and a run without either flag does all of it in one process, so the unsplit and the split run share one code path (design: `results/split-run/design.md`). A merge refuses a partial whose header differs (seed, numerics, commit, inputs, sizes), a missing or extra unit and a rerun that does not reproduce its bytes; it never repairs. The proof (split equals unsplit, byte for byte, smoke size) is `tests/model/model_v3/test_split_proof.py`, marker `split`: slow, not in `fast` and not in accept.sh step 1. `workers` is not written into the output file.
-- **Running tests (friction log, five sessions; levels from 2026-12-01, `AGENTS.md` Tests).** `run_suites.py --list` shows every suite, with the run time where one is recorded (`tools` is `tests/model/tools`; `project` is all of `tests/project`, 4 s). One pytest call per directory, never several together. Locally deselect `tests/model/gate/test_gate.py::test_real_repository_is_closed_today` (it runs `accept.sh` whole; it is an Actions-level check). Never time anything while a suite runs. Levels:
+- **The split run (183c).** `run.py` is plan, units, merge: `--unit plan|point:P|o1e-point|o1e:S:A:B [--plan-file F] --out DIR` writes one partial file (`model/model_v3/out/split.py` has the format), `--merge DIR --out OUT` merges them, and a run without either flag does all of it in one process, so the unsplit and the split run share one code path (design: `results/split-run/design.md`). A merge refuses a partial whose header differs (seed, numerics, commit, inputs, sizes), a missing or extra unit and a rerun that does not reproduce its bytes; it never repairs. The proof (split equals unsplit, byte for byte, smoke size) is `tests/model/model_v3/test_split_proof.py`, marker `split`: slow, not in `standard-checks` and not in accept.sh step 1. `workers` is not written into the output file.
+- **Running tests (friction log, five sessions; levels from 2026-12-01, `AGENTS.md` Tests).** `run_suites.py --list` shows every suite, with the run time where one is recorded (`tools` is `tests/model/tools`; `project` is all of `tests/project`, 4 s). One pytest call per directory, never several together. Locally deselect `tests/model/gate/test_gate.py::test_real_repository_is_closed_today` (it runs `accept.sh` whole; it is an Actions-level check). Never time anything while a suite runs. Levels (names and times of every run and job: "Run and check names" below):
 
   | When | What runs | Time |
   |---|---|---|
   | While working | the tests of the files you changed, plus any quick check the brief names | aim for 1 to 2 min |
   | Before the push, if the change touches model code | `rough` (about 1.5 min on 2 cores): exits 0, writes `outputs.json`, no I1 error | 1.5 min |
   | A wider check | the model suite without the slow tests (`-m "not slow"`) | about 3 min |
-  | Before merge, once | the standard checks on GitHub, from a pull request on the final commit (create it with `gh api .../pulls`, not `gh pr create`), not locally | CI about 11 to 12 min |
-  | After the push, not waited for | `fast` starts by itself on the pull request; `speed` (`run_speed`) dispatched on the branch; run ids into the change report as "started, not read" | `fast` about 17 min, `speed` about 15 min, in the background |
-  | Only when the author asks | convergence, smoke, accept, final-size and split runs | hours |
+  | Before merge, once | the standard checks on GitHub, from a pull request on the final commit (create it with `gh api .../pulls`, not `gh pr create`), not locally | CI 10 to 17 min |
+  | After the push, not waited for | `standard-checks` starts by itself on the pull request; `timing-check` (`-f run_timing_check=true`) dispatched on the branch; run ids into the change report as "started, not read" | `standard-checks` 10 to 17 min, `timing-check` about 6 min, in the background |
+  | Only when the author asks | `convergence-test`, `smoke`, `acceptance-run`, `full-run` and the split runs | up to hours |
 
   `test_converge.py`, `test_heads_only.py` and the smoke test run full evaluations (minutes each) and belong to the last row. For a change that touches no file the numpy path imports, run the named subset and say so in the report. Do not rerun a pass because the rebase brought in only documents (`AGENTS.md` Tests rule 1).
 - **Limits of a session.** Tag pushes fail from a session (HTTP 403): the author pushes tags. `gh workflow run --ref <branch>` needs the workflow file on `main` already (404 otherwise). A time criterion is a ratio to a `bench.py` baseline on the same machine, not seconds from another machine.
 - **Defaults that run the model.** A default that would start a full run (an empty `--parts`, a missing size) is guarded by an explicit refusal in the code, not only by one test.
 - Bugs: reproduce first, find the root cause, fix minimally, check neighbours.
 - Commit per `AGENTS.md`; do not edit the overview.
+
+## Run and check names
+One table for every size, job and input (brief 245c); the inventory with the evidence is `results/naming/inventory.md`. The old name stays in the "was" column and, for an input, works as a deprecated alias (a dispatch that still says `-f run_speed=true` starts `timing-check`); `--size final` still runs and prints one line. Times are measured (Actions history, `results/speedup/ledger.md`); "once" means one run.
+
+**Sizes** (`run.py --size`; no output file carries the size except `rough`, so the rename touches no file or validator rule):
+
+| name | was | what it runs | time | who starts it | gates a merge |
+|---|---|---|---|---|---|
+| `rough` | | 20 paths, household, central point, level 1 and map; refused as a release file | about 1.5 min on 2 cores | the code agent, before a model push | no (a failed one stops the push) |
+| `smoke` | | 50 paths, 20 tornado paths, 3 O1e draws, first grid point | the smoke job about 30 min | the author | no |
+| `quick` | | 1,000 paths, 50 tornado paths, no O1e draws, 5 points | 13 to 19 min on one core; 6 min in the `timing-check` job (4 vCPU, once) | `timing-check`, `acceptance-run` | no |
+| `full` | `final` | 10,000 paths, 1,000 tornado paths, 200 O1e draws, 5 points: the full-size run. `--final` is the release flag and stays refused | about 11 min wall as the split `full-run` (212c) | the author | no |
+
+**Jobs** (Actions, "Model checks"; the input is what `gh workflow run model-checks.yml --ref <branch> -f <input>=true` takes):
+
+| job | was | what it runs | time | who starts it (input; old input) | gates a merge |
+|---|---|---|---|---|---|
+| `standard-checks` | `fast` | the suites, the model suite without convergence, split and smoke, agent documents, lane plan, tripwire; a documents-only change skips the heavy steps (`docs_only.py`) | 10 to 17 min (median 11); about 1 min for documents | automatic: every push to `main`, every pull request and every dispatch | **yes** |
+| `rough-run` | `rough` | the `rough` size on the runner, 4 workers, values in the job summary | a few min | dispatch (`run_rough`) | no |
+| `timing-check` | `speed` | `bench.py` small cases, then `quick` against 1,589 s; fails if over | about 6 min (once) | the code agent after a `rough` pass (`run_timing_check`; `run_speed`) | no |
+| `smoke` | | `test_smoke.py` | about 30 min | the author (`run_smoke`) | no |
+| `convergence-test` | `converge` | the 4 tests marked `converge` | 49 min (once) | the author (`run_convergence_test`; `run_converge`) | no |
+| `acceptance-run` | `accept` | `accept.sh` whole: suites, convergence, two quick runs, validation, compare | about 5 h | the author (`run_acceptance`; `run_accept`) | no |
+| `seed-noise-measurement` | `noise` | `c1_noise.py`: 10 seeds at 10,000 paths, report uploaded | about 1 h | the author (`run_seed_noise`; `run_noise`) | no |
+| `full-run` (the jobs `split-plan`, `split-points`, `split-o1e`, `split-merge`) | the split run at `final` size | plan, one job per grid point, O1e in batches of 25, merge into one `outputs.json` | about 11 min wall (212c) | the author (`run_full`; `run_final_size`) | no |
+| `split-matches-unsplit-check` (`split-unsplit`, `split-compare` and the same four split jobs at quick size) | the split run at quick size | the split run at `quick`, the unsplit `quick` run, `cmp` of the two files | about 1 h | the author (`run_split_matches_unsplit`; `run_split_quick`) | no |
+| `split-equivalence-test` | `split-proof` | the 4 tests marked `split`, smoke size, one runner | about 1 h | the author (`run_split_equivalence`; `run_split_proof`) | no |
+| `read-merged-output` | `read-merged` | prints hash, validation and the gzipped base64 file of an earlier split run | under 1 min | the code agent or the author (`read_run_id=<run id>`) | no |
+
+Artifact names (`split-merged-outputs`, `smoke-results`, `converge-results`, `speed-results`, `accept-outputs`, ...) are unchanged, so an earlier run's artifacts still read. Test groups (`run_suites.py --list`) keep their folder names: `tools` is `tests/model/tools`, `project` is all of `tests/project` (4 s); markers `slow` (13), `converge` (4) and `split` (4) select inside `tests/model/model_v3`.
 
 ## Definition of done
 Acceptance criteria measured and reported, the checks the brief names run, change report written, branch pushed.

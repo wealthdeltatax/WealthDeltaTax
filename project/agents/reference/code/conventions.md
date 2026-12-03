@@ -99,5 +99,5 @@ A switch is a scenario axis: named in the arm dict, **off by default**, never a 
   only when the brief or the author says the result changed.
 - Markers `converge` and `split` are slow and left out of step 1 of `accept.sh`:
   `-m "not converge and not split"`. `--final` is never passed by a test or a job.
-- The `fast` job of `.github/workflows/model-checks.yml` runs on pushes to `main`, on pull requests and by hand:
+- The `standard-checks` job (called `fast` before 245c) of `.github/workflows/model-checks.yml` runs on pushes to `main`, on pull requests and by hand:
   most suites, the model suite without the slow tests and smoke, `check_agent_docs.py`, lane plan, tripwire.
