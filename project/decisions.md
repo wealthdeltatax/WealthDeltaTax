@@ -738,3 +738,5 @@ W4 (116c) found the design note wrong on one point: the sale routes did not cap 
 - 2026-12-03: 249c and 250c retired and merged (PRs 38, 39). The two council-rule workflow files outside Touches accepted (author asked for the Actions run). 250c: no rule change; options with the author.
 
 - 2026-12-03: 251c to 254c written (author agreed): headline cases 50% and 85% run directly; the 237c and 247c gap; a council with a pace governor, slope rule, target and release (cap of mu stays 1.111); the double counting check. Assigned to agents 2, 3, 4, 5.
+
+- 2026-12-03: 252c and 254c retired and merged (PRs 41, 40). Headline 50% case quotes the all-class boundary (about 5.0) with 3.2 as the floor; the reinvestment share s of 247c is the share added to what saving already retains, so 50% and 85% as labelled in 247c stand for about 0.5% and 1.6% growth; the 1.1% and 2.1% cases need s of about 71 and 100 (254c). Wording of the headline cases (by growth, not by s) for the author to confirm. 251c and 253c wait for their agents to read the finished runs.

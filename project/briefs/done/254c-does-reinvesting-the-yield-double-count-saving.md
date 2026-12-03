@@ -1,6 +1,6 @@
 # 254: Does reinvesting the yield (247c) double count what saving already retains?
 
-- **Status:** ready
+- **Status:** done; retired 2026-12-03 (247c double counts: the saving rule already retains 34 to 39 percent of the yield, mostly pension; corrected s is about 71 for 1.1 percent and about 100 for 2.1 percent growth; merged PR 40)
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 1

@@ -42,8 +42,8 @@
     "E": ""
   },
   "agent1": {
-    "now": "251c to 254c handed out to agents 2 to 5; agent 6 free",
-    "next": "read 251c to 254c as they land"
+    "now": "252c, 254c retired; 251c (agent 2) and 253c (agent 4) wait for their runs to be read",
+    "next": "retire 251c and 253c; headline case wording (by growth, not by s)"
   },
   "todo": [
     {

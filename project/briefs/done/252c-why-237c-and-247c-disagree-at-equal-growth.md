@@ -1,6 +1,6 @@
 # 252: Why 237c and 247c give different boundaries at the same wealth growth (about 5 against 3.2)
 
-- **Status:** ready
+- **Status:** done; retired 2026-12-03 (the 237c and 247c gap is a class effect: all classes 5.04 against net financial and pension 3.21 at 1.07 percent growth, carried by the net settlement factor F4; quote about 5.0 for the 50 percent case; merged PR 41)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2
