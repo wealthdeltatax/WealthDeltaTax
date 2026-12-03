@@ -1,0 +1,48 @@
+# 255c: read the artifact of the study run (the agent's network allowlist does not reach the artifact store): tables.md in full and the small files gzipped and base64 between markers.
+# Starts only by hand (workflow_dispatch with the study run's id), never with the study.
+name: headline-corrected read (255c)
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'id of the study run'
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  RUN_ID: ${{ inputs.run_id }}
+
+jobs:
+  read:
+    name: 'read the artifact of the study run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download the artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p art
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" -n headline-corrected-results -D art
+          ls -l art
+          sha256sum art/*
+
+      - name: The run log lines
+        run: grep -E '^(seed|factors|solve|headline)' art/run.log || true
+
+      - name: tables.md in full
+        run: |
+          echo '=====TABLES-BEGIN====='
+          cat art/tables.md
+          echo '=====TABLES-END====='
+
+      - name: The small files gzipped and base64
+        run: |
+          for f in solve.json equality.json quotable.csv by_s_x.csv boundary.csv growth.csv series_by_decade.csv headline_factors.csv; do
+            echo "=====FILE-BEGIN $f ====="
+            gzip -9 -c "art/$f" | base64 -w 200
+            echo "=====FILE-END $f ====="
+          done

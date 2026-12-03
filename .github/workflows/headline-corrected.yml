@@ -1,0 +1,86 @@
+# 255c: the headline boundary at the corrected reinvestment shares: four cases (net financial and pension, and all four classes, each at 1.1% and 2.1% a year of payer wealth over GDP) and the reference, 1,000 paths, three seeds (results/headline-corrected/run.py).
+# A study run, not a check: it starts on a push to the brief's branch that changes the driver, the shared module or the tables, or by hand; never on a pull request or on main. About 195 points of about 8 s on one core (about 20 to 40 minutes on a hosted 4-core runner), plus the calibration and the rate trace.
+# The outputs are uploaded as one artifact (the per-path files are large and are not committed).
+name: headline-corrected study (255c)
+on:
+  push:
+    branches: ['brief/255-corrected-headline-council']
+    paths: ['results/headline-corrected/run.py', 'results/headline-corrected/corr.py', 'results/headline-corrected/tables.py']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: '3.13'
+  NPY_DISABLE_CPU_FEATURES: 'X86_V4'          # the one numerics path, as model-checks.yml
+  PIP_PINS: 'numpy==2.5.3 scipy==1.18.1 pyyaml==6.0.3 pytest==9.1.1 openpyxl==3.1.5 bibtexparser==1.4.3'
+
+jobs:
+  study:
+    name: 'headline-corrected study (5 cases, 13 x, 3 seeds, 1,000 paths)'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    concurrency:
+      group: headline-corrected-study
+      cancel-in-progress: false
+    steps:
+      - name: Checkout (full history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install pinned requirements, log the environment
+        run: |
+          echo "START=$(date +%s)" >> "$GITHUB_ENV"
+          pip install $PIP_PINS
+          python --version
+          git rev-parse HEAD
+          lscpu | grep -E 'Model name|^CPU\(s\)'
+          nproc
+
+      - name: The study (each seed prints when it ends)
+        run: |
+          mkdir -p headline-out
+          python -I results/headline-corrected/run.py --paths 1000 --workers "$(nproc)" --out headline-out 2>&1 | tee headline-out/run.log
+
+      - name: Tables
+        run: python -I results/headline-corrected/tables.py headline-out 2>&1 | tee headline-out/tables.log | tail -5
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### headline-corrected study (255c)"
+            echo "- commit: $(git rev-parse --short HEAD); wall time: $(( $(date +%s) - START )) s; runner: $(lscpu | grep 'Model name' | sed 's/.*: *//')"
+            echo '```'
+            grep -E '^(seed|factors|solve|headline)' headline-out/run.log || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: headline-corrected-results
+          path: |
+            headline-out/headline_points.json
+            headline-out/headline_series.npz
+            headline-out/headline_paths.npz
+            headline-out/headline_factors.csv
+            headline-out/solve.json
+            headline-out/by_s_x.csv
+            headline-out/boundary.csv
+            headline-out/growth.csv
+            headline-out/series_by_decade.csv
+            headline-out/comparison_247c.csv
+            headline-out/equality.json
+            headline-out/quotable.csv
+            headline-out/tables.md
+            headline-out/run.log
+          if-no-files-found: warn

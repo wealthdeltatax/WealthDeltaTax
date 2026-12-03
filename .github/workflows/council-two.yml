@@ -1,4 +1,4 @@
-# 253c: the council-two study (results/council-two/council_two.py): 13 cases at x of 1, 2, 3, 5 and 10, household arm, 200 paths. A study run, not a check: it starts on a push to the brief's branch or by hand,
+# 253c: the council-two study (results/council-two/council_two.py): 13 cases at x of 2, 3, 4, 5, 6 and 8, s of 50 and 85, household arm, 200 paths. A study run, not a check: it starts on a push to the brief's branch or by hand,
 # never on a pull request or on main. About 30 to 90 minutes on a hosted 4-core runner (G5 replays the walk year by year: about 150 to 300 s a run on one core; the other cases are seconds a run). The outputs are uploaded as one artifact.
 name: council-two study (253c)
 on:
