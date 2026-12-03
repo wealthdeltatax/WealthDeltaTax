@@ -1,6 +1,6 @@
 # 249: Fixed parameters, a slow start for the wealth tax, and a stylised council rule (does L grow and then settle?)
 
-- **Status:** review
+- **Status:** done; retired 2026-12-03 (stylised rate and pace rules do not settle L; replacement slower than about x 3 keeps L from running dry; slow start changes the first decades only; merged PR 38; equality with 217c differs by one path since 241c, accepted; two workflow files outside Touches approved)
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 2

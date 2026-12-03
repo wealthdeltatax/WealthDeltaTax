@@ -9,12 +9,12 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 <!-- agents:start -->
 | Agent | Now | Next |
 |---|---|---|
-| Agent 1 (guru prime) | 245c to 248c retired; 249c waits for its Actions run; 250c to agent 6 | read 249c when the run is done; write follow-ups from 246c to 248c if the author wants |
+| Agent 1 (guru prime) | 249c, 250c retired; all six agents free | write the next briefs (matched 50 and 85 percent headline cases, 237c against 247c gap, council with more than a rate rule, double counting) |
 | Agent 2 | free |  |
 | Agent 3 | free |  |
-| Agent 4 | 249c (Fixed parameters, a slow start for the wea…) |  |
+| Agent 4 | free |  |
 | Agent 5 | free |  |
-| Agent 6 | 250c (Repo size and history audit, with cleanup…) |  |
+| Agent 6 | free |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
@@ -27,6 +27,8 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Full run 4 (46885921300) read 2026-12-02; full run 5 (47048793126) read 2026-12-03 and recorded in `results/final-run/2026-12-03-run5/`. No run open. 241c's `fast` 47048711124 and `speed` 47048757466 were started, not read.
 
 ## Recently done
+- 2026-12-03: 249c retired (PR 38). Council rule (Actions run 47097439863, read): L grows early at every x and at x 1 to 2% keeps growing (median L over L* 67 and 26 at year 100); it runs dry once replacement is faster than about x 3 (42% of paths at zero in year 100 at x 3, 67% at 5, 81% at 10). A stylised rate rule (steps 2 or 5%, floor 0.25, cap 1.111) does not settle L and lowers the boundary (2.24 to about 1.7 to 1.9); a pace rule is worse at every x; a slow start changes only the first decades. Not shown: that no council rule works (one family tested, cap below 1.5 because tau_m times mu must stay under 1).
+- 2026-12-03: 250c retired (PR 39). Pack 339 MiB, 62% is history-only (five dead paths about 197 MB), growth is npz under results/ (about 29 MB a day in studies); LFS saves about 22%, filter-repo about 60% but rewrites 94% of hashes. Recommended: stop committing rebuildable large files, release assets plus an index for full outputs, LFS not now, decide on filter-repo once. Author decides; no rule changed.
 - 2026-12-03: 245c, 246c, 247c, 248c retired (PRs 36, 35, 34 merged; 248c on main). 245c: runs renamed (`standard-checks`, `timing-check`, `rough-run`, `full-run`; size `final` is `full`), old inputs kept as aliases. 246c: phase two is about a third of the failures, not most (x 5%: 75% fails now, 51% with the six only); boundary 2.24 to 2.51 with the six only. 247c: reinvest sweep 0 to 100% done; default stays with the author; possible double counting of retained yield at s above 0 to check. 248c: only fixed real pounds keeps the rate up; wealth-linked indexes are worse for receipts than GDP per head. Equality with 217c differs by one path since 241c in 246c and 247c: accepted.
 - 2026-12-03: new test rule: no test suite or `rough` locally; every test runs on GitHub Actions; an agent that needs a result ends its chat and the author restarts it (AGENTS.md Tests rule 2). 249c (agent 4) waits on Actions run 47097439863 (council rule), started, not read. 250c (repo size audit) to agent 6.
 - 2026-12-03: 250c (repo size and history audit, analysis only) written, no agent yet; no new file rule until it reports; LFS maybe later (author).

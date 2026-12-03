@@ -1,6 +1,6 @@
 # 250: Repo size and history audit, with cleanup suggestions (analysis only)
 
-- **Status:** ready
+- **Status:** done; retired 2026-12-03 (repo size audit: pack 339 MiB, 62 percent is dead history, growth is npz under results/; merged PR 39; decisions with the author)
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 2

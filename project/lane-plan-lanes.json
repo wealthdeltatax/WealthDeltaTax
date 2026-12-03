@@ -42,8 +42,8 @@
     "E": ""
   },
   "agent1": {
-    "now": "245c to 248c retired; 249c waits for its Actions run; 250c to agent 6",
-    "next": "read 249c when the run is done; write follow-ups from 246c to 248c if the author wants"
+    "now": "249c, 250c retired; all six agents free",
+    "next": "write the next briefs (matched 50 and 85 percent headline cases, 237c against 247c gap, council with more than a rate rule, double counting)"
   },
   "todo": [
     {
