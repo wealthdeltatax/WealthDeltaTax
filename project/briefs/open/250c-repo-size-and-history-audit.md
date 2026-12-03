@@ -29,3 +29,29 @@ The repo's `.git` is about 357 MB and growing with every study (`results/screeni
 
 ## Report back
 Change report as in `AGENTS.md`, plus the decisions the author must take.
+
+<!-- progress:start -->
+- **Done:** measured on a full clone (`analyse.py`: blobs, folders, months, days, briefs, rewrites, totals), classified the 51 `results/` folders, scratch-copy scenarios for filter-repo (A1) and LFS (D1), options table, recommendation, layout, `report.md`.
+- **Next:** the author decides the items in "Decisions"; a separate brief for any rule change ((b) touches `agent-code.md` and `.gitignore`).
+- **Decisions:** (1) the clone and tree were measured on 2026-12-03 as a snapshot. (2) A1 and D1 were run on copies only. (3) No price is quoted: GitHub's docs give none.
+- **Gotchas:** the working clone is shallow, so `analyse.py` needs a full clone as its argument; for D1 remove remote-tracking refs before `gc` or the old npz stay reachable.
+- **Resume:** `git checkout brief/250`.
+- **Not run:** the account's plan check, release-asset limits, a re-measure of rebuild times.
+- **State:** done, awaiting author decisions
+<!-- progress:end -->
+
+```
+Change report
+- Task: 250c repo size and history audit (analysis only)
+- Files changed: results/repo-size/analyse.py, report.md, blobs_top30.csv, folders.csv, months.csv, days.csv, briefs.csv, rewrites.csv, totals.json, results_folders.json; this brief.
+- What is different now: nothing in the repo behaves differently. Findings: pack 339 MiB (full clone 16 s, depth 1 12 s and 129 MiB); 62% of blob disk size is history-only, five dead paths hold about 197 MB; growth is npz under results/ (about 29 MB a day in the December studies, 118 MB of npz in the tree); LFS would save about 22% of the pack and not shrink an LFS-fetching clone; filter-repo would save 60% but change 94% of commit hashes. Recommended: (b) from now on, (d) with an index for full outputs, no LFS now, and a decision on (e) taken early.
+- New or changed interfaces: none (analyse.py is read-only: python -I results/repo-size/analyse.py <full clone>).
+- Acceptance criteria: measured table of largest blobs and growth by folder and month: met. Classification of every results/ folder: met. Five option rows with sizes and one recommendation with an ordered plan: met. Nothing deleted, moved or rewritten, diff outside results/repo-size/ empty: met apart from this brief file, which carries the required progress block and change report.
+- Deviations from the brief: none. The brief's "about 357 MB" is 339 MiB (356 MB) in a full clone.
+- Risks / follow-ups: one snapshot and a bursty growth history; scenario sizes are from copies; release-asset limits and the account plan were not checked.
+- Instruction friction: none
+- Verification: every figure in the report taken from the generated tables or the scratch-copy runs; check_agent_docs and build_lane_plan --check run before the commit; tests run on Actions.
+- Overview sections likely needing an update: none.
+- Merge: see the pull request
+- Commit / branch: brief/250
+```

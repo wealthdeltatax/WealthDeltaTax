@@ -1,0 +1,12 @@
+{
+ "commits_all_refs": 1421,
+ "blobs": 8401,
+ "blobs_raw_mb": 1095.1,
+ "blobs_disk_mb": 354.0,
+ "all_objects_disk_mb": 355.2,
+ "tree_files": 1757,
+ "tree_mb": 521.9,
+ "blobs_not_in_tree_disk_mb": 218.3,
+ "blobs_in_tree_disk_mb": 135.6,
+ "trees_commits_disk_mb": 1.2
+}
