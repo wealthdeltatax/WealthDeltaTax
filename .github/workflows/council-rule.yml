@@ -4,7 +4,7 @@ name: council-rule study (249c)
 on:
   push:
     branches: ['brief/249-council-rule']
-    paths: ['results/council-rule/**', '.github/workflows/council-rule.yml']     # a push that changes only documents does not start a second run
+    paths: ['results/council-rule/council.py', 'results/council-rule/tables.py']     # only a change of the driver or the tables starts a run; the report, the brief and this file do not
   workflow_dispatch:
 
 permissions:
