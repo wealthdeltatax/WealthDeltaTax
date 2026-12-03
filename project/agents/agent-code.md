@@ -39,7 +39,7 @@ Source, tests and tools under `model/`, `project/tools/` and `tests/`, and git f
   | Before the push, if the change touches model code | `rough` (about 1.5 min on 2 cores): exits 0, writes `outputs.json`, no I1 error | 1.5 min |
   | A wider check | the model suite without the slow tests (`-m "not slow"`) | about 3 min |
   | Before merge, once | the standard checks on GitHub, from a pull request on the final commit (create it with `gh api .../pulls`, not `gh pr create`), not locally | CI 10 to 17 min |
-  | After the push, not waited for | `standard-checks` starts by itself on the pull request; `timing-check` (`-f run_timing_check=true`) dispatched on the branch; run ids into the change report as "started, not read" | `standard-checks` 10 to 17 min, `timing-check` about 6 min, in the background |
+  | After the push, not waited for | `standard-checks` starts by itself on the pull request; `timing-check` (`-f run_timing_check=true`) dispatched on the branch; run ids into the change report as "started, not read" | `standard-checks` 10 to 17 min, `timing-check` 6 to 10 min, in the background |
   | Only when the author asks | `convergence-test`, `smoke`, `acceptance-run`, `full-run` and the split runs | up to hours |
 
   `test_converge.py`, `test_heads_only.py` and the smoke test run full evaluations (minutes each) and belong to the last row. For a change that touches no file the numpy path imports, run the named subset and say so in the report. Do not rerun a pass because the rebase brought in only documents (`AGENTS.md` Tests rule 1).
@@ -57,7 +57,7 @@ One table for every size, job and input (brief 245c); the inventory with the evi
 |---|---|---|---|---|---|
 | `rough` | | 20 paths, household, central point, level 1 and map; refused as a release file | about 1.5 min on 2 cores | the code agent, before a model push | no (a failed one stops the push) |
 | `smoke` | | 50 paths, 20 tornado paths, 3 O1e draws, first grid point | the smoke job about 30 min | the author | no |
-| `quick` | | 1,000 paths, 50 tornado paths, no O1e draws, 5 points | 13 to 19 min on one core; 6 min in the `timing-check` job (4 vCPU, once) | `timing-check`, `acceptance-run` | no |
+| `quick` | | 1,000 paths, 50 tornado paths, no O1e draws, 5 points | 13 to 19 min on one core; 6 to 10 min in the `timing-check` job (4 vCPU, two runs) | `timing-check`, `acceptance-run` | no |
 | `full` | `final` | 10,000 paths, 1,000 tornado paths, 200 O1e draws, 5 points: the full-size run. `--final` is the release flag and stays refused | about 11 min wall as the split `full-run` (212c) | the author | no |
 
 **Jobs** (Actions, "Model checks"; the input is what `gh workflow run model-checks.yml --ref <branch> -f <input>=true` takes):
@@ -66,7 +66,7 @@ One table for every size, job and input (brief 245c); the inventory with the evi
 |---|---|---|---|---|---|
 | `standard-checks` | `fast` | the suites, the model suite without convergence, split and smoke, agent documents, lane plan, tripwire; a documents-only change skips the heavy steps (`docs_only.py`) | 10 to 17 min (median 11); about 1 min for documents | automatic: every push to `main`, every pull request and every dispatch | **yes** |
 | `rough-run` | `rough` | the `rough` size on the runner, 4 workers, values in the job summary | a few min | dispatch (`run_rough`) | no |
-| `timing-check` | `speed` | `bench.py` small cases, then `quick` against 1,589 s; fails if over | about 6 min (once) | the code agent after a `rough` pass (`run_timing_check`; `run_speed`) | no |
+| `timing-check` | `speed` | `bench.py` small cases, then `quick` against 1,589 s; fails if over | 6 to 10 min (two runs) | the code agent after a `rough` pass (`run_timing_check`; `run_speed`) | no |
 | `smoke` | | `test_smoke.py` | about 30 min | the author (`run_smoke`) | no |
 | `convergence-test` | `converge` | the 4 tests marked `converge` | 49 min (once) | the author (`run_convergence_test`; `run_converge`) | no |
 | `acceptance-run` | `accept` | `accept.sh` whole: suites, convergence, two quick runs, validation, compare | about 5 h | the author (`run_acceptance`; `run_accept`) | no |
