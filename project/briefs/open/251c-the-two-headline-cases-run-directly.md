@@ -32,12 +32,27 @@ Council rules (253c); the 237c gap (252c); double counting (254c); changing the 
 Change report as in `AGENTS.md`.
 
 <!-- progress:start -->
-- **Done:** Block 0 to 1: driver `results/headline-cases/run.py` (reuses the 247c hooks and the 239c method; s of 0, 50, 85; x of 1 to 10, 13 values; 3 seeds; 1,000 paths; growth solve for 1.1% and 2.1%; rate trace at seed 1), `tables.py` (success and fund failure with Wilson, boundary with path bootstrap, growth, P14, series by decade, 247c comparison, equality with 239c, quotable table), workflows `headline-cases.yml` and `headline-cases-read.yml`. Local checks: 50-path and 100-path full grid ran; tables.py ran on the 100-path output; s 0 against 239c at 1,000 paths, seed 1, 8 points: 0 differences in measures and per-path arrays.
-- **Run:** study run id **47181318012** (Actions, "headline-cases study (251c)"), started 2026-12-03 19:06 UTC, **started, not read**. (The read workflow also fired on its first push with RUN_ID 0 and failed: expected, no artifact.)
-- **Next (after the run is green):** set RUN_ID in `.github/workflows/headline-cases-read.yml` to 47181318012 and push (starts the read job); write `results/headline-cases/report.md` from tables.md; commit the small csv/json (not the npz: they stay in the artifact `headline-cases-results`, see 250c); change report; PR; merge only if every criterion is met and `standard-checks` is green.
-- **Decisions:** (1) targets 1.1% and 2.1% (the 237c/236r measure); the brief's 1.06 and 2.12 shown beside them. (2) The s hitting each target is solved by secant at seed 1 and a case at that s is run only if s 50 or 85 misses by more than 0.1 points. (3) Per-path npz are not committed. (4) Series pooled across seeds as the mean of the per-seed quantiles.
-- **Gotchas:** `NPY_DISABLE_CPU_FEATURES=X86_V4`; the driver imports `results/reinvest/run.py` with `sys.argv` reset (it parses arguments at import); scipy is pinned in the workflow (not in model-checks).
+- **Done:** driver, tables, workflows; study run 47181318012 (green, 11 min 38 s) **read** (artifact decoded from the read job 47192470109, sha256 of every decoded file checked); `report.md` and the small csv and json committed (the npz stay in the artifact); the two-row table by growth.
+- **Run ids:** 47181318012 read (study); 47192470109 read (read job). A duplicate study run 47192470130 started by the rebase push was cancelled. `standard-checks` on the pull request: started, not read (id below).
+- **Next:** the restarted agent or the guru merges when `standard-checks` is green on the head commit.
+- **Decisions:** (1) targets 1.1% and 2.1%. (2) The run is 247c's route, unchanged; per 254c s is labelled by the growth reached, not as 50% and 85% of the yield. (3) Corrected s (about 71 and 100) is quoted from 254c (200 paths), not run: suggestion added to `project/brief-suggestions.md`. (4) npz not committed.
 - **Resume:** `git checkout brief/251-headline-cases`.
-- **Not run:** nothing under `model/`; no tests locally (Tests rule 2); `standard-checks` starts on the pull request.
-- **State:** run started, not read
+- **Not run:** corrected cases at 1,000 paths; no tests locally (Tests rule 2).
+- **State:** done, awaiting `standard-checks`
 <!-- progress:end -->
+
+```
+Change report
+- Task: 251c the two headline cases run directly at 1,000 paths and three seeds (study, no model change)
+- Files changed: results/headline-cases/ (run.py, tables.py, report.md, tables.md, by_s_x.csv, boundary.csv, growth.csv, series_by_decade.csv, headline_factors.csv, comparison_247c.csv, equality.json, solve.json, quotable.csv); .github/workflows/headline-cases.yml and headline-cases-read.yml; project/brief-suggestions.md (one entry); this brief.
+- What is different now: the two cases are quotable with intervals, by growth reached. About 1.1% a year (247c route s 50, growth 1.08%): boundary 3.28 (3.18 to 3.39), 30 years to replace a tax, success at x 5% 55.1%. About 2.1% (s 85, growth 2.14%): boundary 5.59 (5.39 to 5.76), 18 years, success at x 5% 79.2%. The s that hits 1.1% and 2.1% in 247c's sense is 50.2 and 83.3. Per 254c 247c's 50% and 85% stand for about 0.5% and 1.6%; the corrected s for 1.1% and 2.1% is about 71 and 100 (254c, 200 paths; not run here). Boundary range to quote: 3.2 (net financial and pension; s 71 is this end) to 5.0 (all classes) at 1.1%; 4.7 to 5.1 (net financial and pension, corrected) up to beyond 10 (all classes) at 2.1%. 200 paths did not mislead on measured points (18 of 18 agree); the interpolated s 85 was about 0.3 x low.
+- New or changed interfaces: none (run.py and tables.py as in the report; a study workflow).
+- Acceptance criteria: both cases at 1,000 paths and three seeds, boundary with interval each: met (for 247c's route). Realised growth against 1.1 and 2.1 stated, s that hits each: met (50.23 and 83.30; no extra case needed, misses -0.02 and +0.04). Two-row table and 200 against 1,000 comparison: met. s 0 equals the 239c 1,000-path series: met, 0 differences (24 points, 600 arrays, 624 series). Not covered: the corrected s of 254c at 1,000 paths (said above, not started: a follow-up).
+- Deviations from the brief: cases are labelled by growth, as the merged 254c requires.
+- Risks / follow-ups: the corrected cases at 1,000 paths (brief-suggestions entry); the 85 row in 247c's route overstates the boundary against 254c's rerun.
+- Instruction friction: none
+- Verification: study run 47181318012 read (sha256 checked); every figure in report.md taken from tables.md and the csv files; the two document checks run clean; no local tests (Tests rule 2); `standard-checks` started by itself on the pull request, not read.
+- Overview sections likely needing an update: the headline cases (1.1% and 2.1% boundaries and the s labels).
+- Merge: not yet; the agent that is restarted merges when `standard-checks` is green
+- Commit / branch: brief/251-headline-cases
+```
