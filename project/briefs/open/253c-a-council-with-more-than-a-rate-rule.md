@@ -1,7 +1,7 @@
 # 253: A council that does more than cut the rate: pace governor, pause level, target, slope (the 2 by 2)
 
 - **Status:** ready
-- **Agent:** 4
+- **Agent:** 6
 - **Needs:** none
 - **Length:** 3
 - **Author/date:** K. Ogata with the guru, 2026-12-03

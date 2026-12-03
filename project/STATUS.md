@@ -9,12 +9,12 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 <!-- agents:start -->
 | Agent | Now | Next |
 |---|---|---|
-| Agent 1 (guru prime) | 252c, 254c retired; 251c (agent 2) and 253c (agent 4) wait for their runs to be read | retire 251c and 253c; headline case wording (by growth, not by s) |
+| Agent 1 (guru prime) | 252c, 254c retired; 251c (agent 2) and 253c (agent 6) wait for their runs to be read | retire 251c and 253c; headline case wording (by growth, not by s) |
 | Agent 2 | 251c (The two headline cases) |  |
 | Agent 3 | free |  |
-| Agent 4 | 253c (A council that does more than cut the rate) |  |
+| Agent 4 | free |  |
 | Agent 5 | free |  |
-| Agent 6 | free |  |
+| Agent 6 | 253c (A council that does more than cut the rate) |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
@@ -27,7 +27,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Full run 4 (46885921300) read 2026-12-02; full run 5 (47048793126) read 2026-12-03 and recorded in `results/final-run/2026-12-03-run5/`. No run open. 241c's `fast` 47048711124 and `speed` 47048757466 were started, not read.
 
 ## Recently done
-- 2026-12-03: 252c and 254c retired (PRs 41, 40). 252c: the gap between 237c (boundary 5.04) and 247c (3.21) at equal growth of 1.07% is a class effect: property +2.97 x, physical +0.42, net financial -0.71, pension -0.96; the carrier is the net settlement factor F4 (the arm never sells pension, so tax on pension gains is carried as a lien). Quote about 5.0 for the 50% case; 3.2 is the floor. Back-loading the growth or restricting it to payers moves either number as much (3.2 and 6.6). 254c: 247c double counts. The saving and accrual rules already retain 34 to 39% of the yield in year 1 (pension accrual is 64% of the pension yield); with the overlap taken out s 50 gives 0.4 to 0.5% growth, s 85 gives 1.5 to 1.6%; the s for 1.1% is about 71 and for 2.1% about 100. 251c (agent 2) and 253c (agent 4): studies finished and green (runs 47181318012, 47184960470), results not read, agents to be restarted.
+- 2026-12-03: 252c and 254c retired (PRs 41, 40). 252c: the gap between 237c (boundary 5.04) and 247c (3.21) at equal growth of 1.07% is a class effect: property +2.97 x, physical +0.42, net financial -0.71, pension -0.96; the carrier is the net settlement factor F4 (the arm never sells pension, so tax on pension gains is carried as a lien). Quote about 5.0 for the 50% case; 3.2 is the floor. Back-loading the growth or restricting it to payers moves either number as much (3.2 and 6.6). 254c: 247c double counts. The saving and accrual rules already retain 34 to 39% of the yield in year 1 (pension accrual is 64% of the pension yield); with the overlap taken out s 50 gives 0.4 to 0.5% growth, s 85 gives 1.5 to 1.6%; the s for 1.1% is about 71 and for 2.1% about 100. 251c (agent 2) and 253c (agent 6, taken over from agent 4 on 2026-12-03): studies finished and green (runs 47181318012, 47184960470), results not read, agents to be restarted.
 - 2026-12-03: briefs 251c to 254c written and assigned: 251c headline cases 50% and 85% at 1,000 paths (agent 2), 252c why 237c and 247c disagree at equal growth (agent 3), 253c a council that does more than cut the rate, the 2 by 2 (agent 4), 254c double counting of the reinvested yield (agent 5). Agent 6 free.
 - 2026-12-03: 249c retired (PR 38). Council rule (Actions run 47097439863, read): L grows early at every x and at x 1 to 2% keeps growing (median L over L* 67 and 26 at year 100); it runs dry once replacement is faster than about x 3 (42% of paths at zero in year 100 at x 3, 67% at 5, 81% at 10). A stylised rate rule (steps 2 or 5%, floor 0.25, cap 1.111) does not settle L and lowers the boundary (2.24 to about 1.7 to 1.9); a pace rule is worse at every x; a slow start changes only the first decades. Not shown: that no council rule works (one family tested, cap below 1.5 because tau_m times mu must stay under 1).
 - 2026-12-03: 250c retired (PR 39). Pack 339 MiB, 62% is history-only (five dead paths about 197 MB), growth is npz under results/ (about 29 MB a day in studies); LFS saves about 22%, filter-repo about 60% but rewrites 94% of hashes. Recommended: stop committing rebuildable large files, release assets plus an index for full outputs, LFS not now, decide on filter-repo once. Author decides; no rule changed.
