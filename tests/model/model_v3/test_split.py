@@ -165,4 +165,4 @@ def test_no_workflow_step_passes_the_final_flag_and_the_split_jobs_exist():
     import re, yaml
     jobs = yaml.safe_load((ROOT / '.github/workflows/model-checks.yml').read_text(encoding='utf-8'))['jobs']
     assert not [c for j in jobs.values() for st in j['steps'] for c in [st.get('run', '')] if re.search(r'--final\b', c)]
-    assert {'split-plan', 'split-points', 'split-o1e', 'split-merge', 'split-compare', 'split-proof'} <= set(jobs)
+    assert {'split-plan', 'split-points', 'split-o1e', 'split-merge', 'split-compare', 'split-equivalence-test'} <= set(jobs)
