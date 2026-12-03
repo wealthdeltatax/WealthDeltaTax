@@ -261,10 +261,10 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "" },
-    { id: "3", name: "Agent 3", note: "" },
-    { id: "4", name: "Agent 4", note: "" },
-    { id: "5", name: "Agent 5", note: "" },
+    { id: "2", name: "Agent 2", note: "251c (The two headline cases)" },
+    { id: "3", name: "Agent 3", note: "252c (Why 237c and 247c give different boundarie…)" },
+    { id: "4", name: "Agent 4", note: "253c (A council that does more than cut the rate)" },
+    { id: "5", name: "Agent 5", note: "254c (Does reinvesting the yield)" },
     { id: "6", name: "Agent 6", note: "" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "" },
@@ -274,7 +274,10 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-
+    { id: "251c", lane: "2", at: 0, len: 2, st: "ready", t: "The two headline cases (50% and 85% of the yield reinvested), run directly at 1,000 paths", needs: [], why: "The author's two headline economic cases are 50% and 85% of the yield reinvested, standing for about 1.1% and 2.1% a year of wealth growth over GDP (the OBR forward case and the OBR 1980 to 2020 history).", files: "results/headline-cases/ (driver, workflow if needed under .g…" },
+    { id: "252c", lane: "3", at: 0, len: 2, st: "ready", t: "Why 237c and 247c give different boundaries at the same wealth growth (about 5 against 3.2)", needs: [], why: "Both studies lift payer wealth over GDP by about 1.1% a year, yet 237c puts the 75% boundary near x of 5% and 247c near 3.2%.", files: "results/gap/ (driver, report, csv, a workflow if needed). No…" },
+    { id: "253c", lane: "4", at: 0, len: 3, st: "ready", t: "A council that does more than cut the rate: pace governor, pause level, target, slope (the 2 by 2)", needs: [], why: "The author's hypothesis: at 50% or 85% of the yield reinvested, a proactive council can keep WDT sustainable over a very long horizon.", files: "results/council-two/ (driver, tables, report, csv), a workfl…" },
+    { id: "254c", lane: "5", at: 0, len: 1, st: "ready", t: "Does reinvesting the yield (247c) double count what saving already retains?", needs: [], why: "247c adds s times the regime yield (4.26%) to the gain on net financial and pension wealth.", files: "results/double-count/ (report, small csv, a short script). N…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });

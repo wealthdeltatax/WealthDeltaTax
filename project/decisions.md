@@ -736,3 +736,5 @@ W4 (116c) found the design note wrong on one point: the sale routes did not cap 
 - 2026-12-03: 245c, 246c, 247c, 248c retired. 246c and 247c merged although equality with 217c differs by one path (cap dust, 241c floor): accepted, zero differences before 241c. New rule: all tests on GitHub Actions, agents run none locally and end their chat when they need a result (author). 249c not merged: results not read (Actions run 47097439863), workflow outside Touches. 250c assigned to agent 6.
 
 - 2026-12-03: 249c and 250c retired and merged (PRs 38, 39). The two council-rule workflow files outside Touches accepted (author asked for the Actions run). 250c: no rule change; options with the author.
+
+- 2026-12-03: 251c to 254c written (author agreed): headline cases 50% and 85% run directly; the 237c and 247c gap; a council with a pace governor, slope rule, target and release (cap of mu stays 1.111); the double counting check. Assigned to agents 2, 3, 4, 5.
