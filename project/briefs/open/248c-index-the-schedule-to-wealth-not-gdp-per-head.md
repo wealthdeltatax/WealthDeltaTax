@@ -35,11 +35,24 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** block 0 (branch brief/248-index-sensitivity, skeleton)
-- **Next:** read rate-trace report sections 1-2, schedule.py, revenue.py il lines; build driver in results/index-sensitivity/
-- **Decisions:**
-- **Gotchas:**
-- **Resume:** branch brief/248-index-sensitivity; no driver yet
-- **Not run:**
-- **State:** in progress
+- **Done:** driver, six cases x x 1..10, tables, report, brief-suggestions entry
+- **Next:** merge when `fast` passes
+- **Decisions:** (f) read one-sided; walk forced to batched for the live index; (e) equals (d)
+- **Gotchas:** saved series are stale on main after 241c (report section 7)
+- **Resume:** branch brief/248-index-sensitivity
+- **Not run:** rough, model suites (nothing under model/)
+- **State:** done, merging
 <!-- progress:end -->
+
+### Change report
+- Task: 248c, does the schedule's index explain the falling rate (six threshold indexes)
+- Files changed: `results/index-sensitivity/` (index_sens.py driver, tables.py, report.md, CSVs, results.json); `project/brief-suggestions.md` (stale saved series); this brief
+- What is different now: a study of the threshold index; nothing under `model/`
+- New or changed interfaces: none
+- Acceptance criteria: (a) equals 217c: 0 of 96 fields differ at the pre-241c commit, 20 of 48 differ on current main (cause 241c, aa8458a); rate path, M1a, L, boundary per case and who-pays table: met (report 1 to 5); plain statement: met. Only no indexation (d) keeps M1a from falling (4.11 to 4.41% of GDP against 3.93 to 2.37% under GDP per head); its cost is payers doubling from 26.05m to 52.0m and middle-band rates 3 to 4 times higher. Wealth indexes (b, c, f) do worse than GDP per head. Boundary at 75%: a 2.24, b 2.30, c 2.17, d 2.56, f 2.23.
+- Deviations from the brief: equality expected 0 on main, got 20 of 48 (stale saved series); (f) read one-sided
+- Risks / follow-ups: regenerate the saved series (brief-suggestions entry); one seed, 200 paths
+- Instruction friction: none
+- Verification: equality check run (above); tests/project and doc checks run before the push; rough and model suites not run (no change under model/)
+- Overview sections likely needing an update: none
+- Commit / branch: brief/248-index-sensitivity; brief 248 merged, ready to retire (once `fast` passes)

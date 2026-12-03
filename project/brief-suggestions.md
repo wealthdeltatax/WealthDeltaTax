@@ -279,3 +279,10 @@ Entry format, newest at the bottom:
 - Problem: the dashboard shows O7 in the manifest's unit (percentage points), but the cell values are ratios of declared to true value (the headline tab already shows O7 as a declaration ratio). Not edited here (`outputs.yml` is out of scope). Also: OP8 to OP13, OW1, OF1 and CK1 hold no cells in run 4, so the All outputs tab lists them with the reason only.
 - Suggested lane: g
 - Status: open
+
+### Saved household series are stale after 241c
+- Found by: code / brief 248c, 2026-12-03
+- Where: `results/screening/household_series{,2,3,4}.npz` and the equality checks that read them
+- Problem: the unpatched model on main differs from the saved series in 20 of 48 fields at x 5% and at x 1% (at most 7 of 20,000 path-years each: S, L, relief, refunds). Cause: commit aa8458a (241c), merged after the series were saved. At aa8458a~1 the same driver matches 96 of 96 fields exactly. Any brief that expects 0 differences against the saved series will fail on main.
+- Suggested lane: c (regenerate the four series on current main and re-state the equality checks)
+- Status: open
