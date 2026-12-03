@@ -1,0 +1,72 @@
+{
+ "central": {
+  "shape": "all",
+  "extra_gain": 0.018172686833333035,
+  "extra_gain_pp": 1.8172686833333036,
+  "target_growth": 0.011,
+  "realised_growth": 0.010992367625025371,
+  "note": "all-class extra gain calibrated so that the median payer wealth over GDP grows 1.10% a year"
+ },
+ "high": {
+  "shape": "all",
+  "extra_gain": 0.035825560793521824,
+  "extra_gain_pp": 3.5825560793521825,
+  "target_growth": 0.021,
+  "realised_growth": 0.021006842710732908,
+  "note": "all-class extra gain calibrated so that the median payer wealth over GDP grows 2.10% a year"
+ },
+ "yield10": {
+  "shape": "fin",
+  "extra_gain": 0.00426115,
+  "extra_gain_pp": 0.426115,
+  "note": "10% of the regime yield (4.26115%) reinvested on net financial and pension",
+  "realised_growth": 0.0012716253063290934
+ },
+ "yield25": {
+  "shape": "fin",
+  "extra_gain": 0.010652875,
+  "extra_gain_pp": 1.0652875,
+  "note": "25% of the regime yield (4.26115%) reinvested on net financial and pension",
+  "realised_growth": 0.004984608622009213
+ },
+ "match10": {
+  "shape": "all",
+  "extra_gain": 0.002986128372198816,
+  "extra_gain_pp": 0.2986128372198816,
+  "target_growth": 0.0012716253063290934,
+  "realised_growth": 0.0012673310037534988,
+  "note": "all-class gain calibrated to the realised growth of yield10"
+ },
+ "match25": {
+  "shape": "all",
+  "extra_gain": 0.008045426868717575,
+  "extra_gain_pp": 0.8045426868717575,
+  "target_growth": 0.004984608622009213,
+  "realised_growth": 0.0049887942362805675,
+  "note": "all-class gain calibrated to the realised growth of yield25"
+ },
+ "g0.3": {
+  "shape": "all",
+  "extra_gain": 0.005333228305485105,
+  "extra_gain_pp": 0.5333228305485105,
+  "target_growth": 0.003,
+  "realised_growth": 0.003007095887543894,
+  "note": "all-class extra gain calibrated so that the median payer wealth over GDP grows 0.30% a year"
+ },
+ "g0.7": {
+  "shape": "all",
+  "extra_gain": 0.011026900778744415,
+  "extra_gain_pp": 1.1026900778744415,
+  "target_growth": 0.006999999999999999,
+  "realised_growth": 0.006992194715600671,
+  "note": "all-class extra gain calibrated so that the median payer wealth over GDP grows 0.70% a year"
+ },
+ "g1.6": {
+  "shape": "all",
+  "extra_gain": 0.027321755450925734,
+  "extra_gain_pp": 2.7321755450925735,
+  "target_growth": 0.016,
+  "realised_growth": 0.015994223619584885,
+  "note": "all-class extra gain calibrated so that the median payer wealth over GDP grows 1.60% a year"
+ }
+}
