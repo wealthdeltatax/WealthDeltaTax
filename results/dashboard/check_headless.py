@@ -55,6 +55,23 @@ with sync_playwright() as pw:
             check('commit' in pg.inner_text('#hdr') and 'seed' in pg.inner_text('#hdr') and 'size' in pg.inner_text('#hdr'), f'{scheme} Headline run: header names size, seed and commit')
             check(pg.locator('#view .lab', has_text='commit').count() >= 5, f'{scheme} Headline run: every card is labelled with size, seed, schedule and commit')
             pg.evaluate(f'st.hs="S_central";st.view=5;render()')
+        # 242c: the All outputs tab lists every id of the run, each opens with the file's cell count, the failed-points banner shows for run 4 and not run 3, no abbreviation sits outside a term
+        if 'All outputs' in views:
+            ai = views.index('All outputs')
+            pg.evaluate(f'st.view={ai};render()')
+            ids = pg.evaluate('DATA.allout.outputs.map(o=>[o.id,o.n[0]])')
+            check(pg.locator('.aoi').count() == len(ids) == 47, f'{scheme} All outputs: {len(ids)} ids listed')
+            bad_ids = []
+            for oid, n in ids:
+                pg.evaluate(f'AOS.id="{oid}";AOS.run="a";AOS.fl["{oid}"]=aoDefault(AOO["{oid}"]);render()')
+                shown = pg.locator('#aod h3').first.inner_text()
+                allc = pg.evaluate(f'(()=>{{const o=AOO["{oid}"];for(const k in AOS.fl[o.id])AOS.fl[o.id][k]="*";aoDetail($("aod"));return $("aocount")?$("aocount").textContent:"none"}})()')
+                if n and ('of %d cells' % n) not in allc or not shown.startswith(oid):
+                    bad_ids.append(oid)
+            check(not bad_ids, f'{scheme} All outputs: every id opens and shows the file cell count' + (f' ({bad_ids})' if bad_ids else ''))
+            pg.evaluate('AOS.id="O1";render()')
+            check(pg.locator('.ban[data-run="run 4"]').count() == 1 and pg.locator('.ban[data-run="run 3"]').count() == 0, f'{scheme} All outputs: failed-points banner for run 4 and not run 3')
+            check(not errs, f'{scheme} All outputs: no console error after opening every id')
         # hover and focus notes
         pg.evaluate('st.view=5;render()')
         t = pg.locator('[data-g]').first

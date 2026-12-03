@@ -238,3 +238,126 @@ def test_revenue_view_has_the_three_year_mean_of_m1a():
         assert "three-year mean" in pg.inner_text("#view") and pg.locator("#view svg path[stroke-dasharray='12 5']").count() == 1
         assert not errs
         b.close()
+
+
+# ---- 242c: the All outputs tab ----
+R4 = ROOT / "results" / "final-run" / "2026-12-02-run4" / "outputs.json"
+R3 = ROOT / "results" / "final-run" / "2026-11-29-run3" / "outputs.json"
+
+
+def _cells(path):
+    return json.loads(path.read_text(encoding="utf-8"))["outputs"]
+
+
+def _ckey(c):
+    return json.dumps([c.get("schedule"), c["horizon"], c.get("line"), sorted((c.get("by") or {}).items())])
+
+
+def _fields(o):
+    return {"p10_mean_p90": ("p10", "mean", "p90"), "point_and_range": ("lo", "point", "hi"), "point": ("point",)}[o["summary"]]
+
+
+def _norm(v):
+    """a value as the page's data-v holds it (JS text) compared with the file's (Python), numbers by value"""
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return str(v)
+
+
+def _open_all(pg, oid, run="a"):
+    pg.evaluate(f"st.view=VIEWS.indexOf('All outputs');AOS.id='{oid}';AOS.run='{run}';AOS.fl['{oid}']=aoDefault(AOO['{oid}']);render()")
+
+
+def _clear_filters(pg, oid):
+    pg.evaluate(f"(()=>{{for(const k in AOS.fl['{oid}'])AOS.fl['{oid}'][k]='*';aoDetail($('aod'))}})()")
+
+
+def test_all_outputs_page_lists_every_id_with_the_files_cell_counts():
+    d = data_of(DASH / "index.html")["allout"]
+    f = _cells(R4)
+    assert len(f) == len(d["outputs"]) == 47
+    assert {o["id"]: o["n"][0] for o in d["outputs"]} == {k: len(v["cells"]) for k, v in f.items()}
+    assert sum(o["n"][0] for o in d["outputs"]) == d["runs"][0]["n_cells"]
+    assert d["runs"][0]["sha256"] and d["runs"][0]["failed"] and not d["runs"][1]["failed"]
+
+
+def test_all_outputs_every_id_opens_and_shows_the_file_count_and_the_banner_only_for_run4():
+    sync = pytest.importorskip("playwright.sync_api")
+    f = _cells(R4)
+    with sync.sync_playwright() as pw:
+        b = pw.chromium.launch()
+        pg = b.new_page(viewport={"width": 1300, "height": 900})
+        errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+        pg.goto("file://" + str(DASH / "index.html"))
+        _open_all(pg, "O1")
+        assert pg.locator(".aoi").count() == 47
+        assert pg.locator('.ban[data-run="run 4"]').count() == 1 and pg.locator('.ban[data-run="run 3"]').count() == 0
+        for oid, o in f.items():
+            _open_all(pg, oid)
+            _clear_filters(pg, oid)
+            assert pg.locator("#aod h3").first.inner_text().startswith(oid)
+            if o["cells"]:
+                assert f"of {len(o['cells'])} cells" in pg.inner_text("#aocount")
+                assert pg.locator("#aod tr:not(.fr) td").count() >= 1
+            else:
+                assert "holds no cells" in pg.inner_text("#aod")
+        assert not errs
+        b.close()
+
+
+@pytest.mark.parametrize("oid,dim", [("O2", "wealth_band"), ("O1", "horizon"), ("O1", "schedule")])
+def test_all_outputs_filters_narrow_the_table_as_the_file_does(oid, dim):
+    sync = pytest.importorskip("playwright.sync_api")
+    cells = _cells(R4)[oid]["cells"]
+    get = (lambda c: (c.get("by") or {}).get(dim)) if dim == "wealth_band" else (lambda c: c.get(dim))
+    value = sorted({str(get(c)) for c in cells})[1]
+    want = [c for c in cells if str(get(c)) == value]
+    assert 0 < len(want) < len(cells)
+    with sync.sync_playwright() as pw:
+        b = pw.chromium.launch()
+        pg = b.new_page(viewport={"width": 1300, "height": 900})
+        pg.goto("file://" + str(DASH / "index.html"))
+        _open_all(pg, oid)
+        _clear_filters(pg, oid)
+        pg.select_option(f"#aof-{dim}", value)
+        assert f"showing {len(want)} of {len(cells)} cells" in pg.inner_text("#aocount")
+        assert pg.locator("#aod tr:not(.fr) td[data-v][data-field='mean']").count() == len(want)
+        shown = pg.eval_on_selector_all("#aod td[data-v][data-field='p10']", "es=>es.map(e=>e.dataset.v)")
+        assert sorted(map(_norm, shown), key=str) == sorted((_norm(c["p10"]) for c in want), key=str)
+        b.close()
+
+
+@pytest.mark.parametrize("oid", ["O1", "O2", "O3"])
+def test_all_outputs_run3_beside_run4_shows_the_same_cell_in_both(oid):
+    sync = pytest.importorskip("playwright.sync_api")
+    o4, o3 = _cells(R4)[oid], _cells(R3)[oid]
+    m3 = {_ckey(c): c for c in o3["cells"]}
+    both = [(c, m3[_ckey(c)]) for c in o4["cells"] if _ckey(c) in m3]
+    assert both and o4["summary"] == o3["summary"]
+    fl = _fields(o4)
+    with sync.sync_playwright() as pw:
+        b = pw.chromium.launch()
+        pg = b.new_page(viewport={"width": 1300, "height": 900})
+        pg.goto("file://" + str(DASH / "index.html"))
+        _open_all(pg, oid, "ab")
+        _clear_filters(pg, oid)
+        assert f"showing {len(both)} of" in pg.inner_text("#aocount")
+        for rk, idx in (("a", 0), ("b", 1)):
+            for j, name in enumerate(fl):
+                shown = pg.eval_on_selector_all(f"#aod td[data-run='{rk}'][data-field='{name}']", "es=>es.map(e=>e.dataset.v)")
+                assert [_norm(x) for x in shown] == [_norm(p[idx][name]) for p in both]
+        b.close()
+
+
+def test_builder_fails_when_an_output_id_has_no_glossary_entry(tmp_path):
+    gl = json.loads((DASH / "glossary.json").read_text(encoding="utf-8"))
+    del gl["O2"]
+    page = tmp_path / "p.html"
+    shutil.copy(DASH / "index.html", page)
+    d = data_of(DASH / "index.html")
+    d["glossary"] = gl
+    with pytest.raises(ValueError, match="O2"):
+        db.write(page, d)
