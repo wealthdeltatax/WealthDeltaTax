@@ -200,6 +200,14 @@ def test_the_workflow_names_the_job_and_heavy_steps_the_tool_reads():
     assert re.search(rf"^      - name: '{re.escape(do.PR_HEAD_STEP)}'$", text, re.M) and 'ref: ${{ github.event.pull_request.head.sha' in text
 
 
-def test_run_accept_is_off_by_default():
+def test_run_acceptance_is_off_by_default():
     text = (ROOT / '.github' / 'workflows' / 'model-checks.yml').read_text(encoding='utf-8')
-    assert re.search(r"run_accept:\n\s+description: .*\n\s+type: boolean\n\s+default: false", text)
+    for name in ('run_acceptance', 'run_accept'):                                            # the new name and its deprecated alias (245c)
+        assert re.search(rf"{name}:\n\s+description: .*\n\s+type: boolean\n\s+default: false", text), name
+
+
+def test_the_old_job_name_still_proves_a_pass():
+    """245c: the job was called `fast (suites, checks, tripwire)`; a run of an older commit under that name still counts."""
+    old = [dict(j, name=do.OLD_JOB_NAMES[0]) for j in passed_jobs()]
+    assert do.full_pass(old, 'push') and do.full_pass(passed_jobs(), 'push')
+    assert not do.full_pass([dict(j, name='some other job') for j in passed_jobs()], 'push')

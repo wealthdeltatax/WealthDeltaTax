@@ -2,11 +2,11 @@
 
     python -I project/tools/docs_only.py            (in CI: reads GITHUB_REPOSITORY, GITHUB_TOKEN, GITHUB_EVENT_NAME)
 
-Prints one line, `docs ...` or `all ...`. `docs`: an earlier commit passed a full run of `fast` (the suites, the model suite and the tripwire all ran
+Prints one line, `docs ...` or `all ...`. `docs`: an earlier commit passed a full run of `standard-checks` (called `fast` before 245c) (the suites, the model suite and the tripwire all ran
 and passed) and differs from HEAD only in documents of the list below, or not at all; the line names that run. `all`: everything runs, because no such
 run was found, the run is manual, or anything failed (the API, a diff, a missing token). Always exits 0; the caller reads the first word.
 
-A run counts as a pass only if it concluded `success`, came from this repository (never a fork), and its `fast` job has the three heavy steps in
+A run counts as a pass only if it concluded `success`, came from this repository (never a fork), and its `standard-checks` job (or `fast`, its old name) has the three heavy steps in
 `PASS_STEPS` all `success` (a skipped step is not one). A pull-request run counts only if its job has the step `PR_HEAD_STEP`: since 222c a pull-request
 run checks out the pull request's head commit, so the commit it tested is its `head_sha` (an older pull-request run tested a merge commit and never counts).
 A cancelled, failed or skipping run never counts. The decision is data in, verdict out (`find_proof`); the API and git calls are passed in, so the tests
@@ -22,7 +22,8 @@ DOC_PREFIXES = ('project/briefs/', 'project/inbox/', 'project/agents/', 'researc
 DOC_FILES = ('project/STATUS.md', 'project/decisions.md', 'project/lane-plan.html', 'project/lane-plan-lanes.json', 'project/brief-suggestions.md')
 
 WORKFLOW_FILE = 'model-checks.yml'
-JOB_NAME = 'fast (suites, checks, tripwire)'                                                 # the job and its heavy steps: a test checks them against the workflow
+JOB_NAME = 'standard-checks (suites, checks, tripwire)'                                      # the job and its heavy steps: a test checks them against the workflow
+OLD_JOB_NAMES = ('fast (suites, checks, tripwire)',)                                         # 245c: the name before the rename; runs of older commits still prove their commit under it
 PASS_STEPS = ('Suites, one pytest per suite', 'Model suite, without convergence and smoke', 'Tripwire')
 PR_HEAD_STEP = 'Checkout (full history; a pull request checks out its head commit, 222c)'     # the checkout step of a run that tested its head_sha
 PASS_EVENTS = ('push', 'pull_request', 'workflow_dispatch')
@@ -45,11 +46,11 @@ def decide(paths):
 
 
 def full_pass(jobs, event='push'):
-    """True if the `fast` job of this run succeeded and each heavy step ran and succeeded (jobs: the `jobs` list of the REST API).
+    """True if the `standard-checks` job (or `fast`, its name before 245c) of this run succeeded and each heavy step ran and succeeded (jobs: the `jobs` list of the REST API).
     A pull-request run also needs the step that checks out its head commit."""
     need = PASS_STEPS + ((PR_HEAD_STEP,) if event == 'pull_request' else ())
     for job in jobs or []:
-        if job.get('name') == JOB_NAME and job.get('conclusion') == 'success':
+        if job.get('name') in (JOB_NAME, *OLD_JOB_NAMES) and job.get('conclusion') == 'success':
             steps = {s.get('name'): s.get('conclusion') for s in job.get('steps') or []}
             return all(steps.get(n) == 'success' for n in need)
     return False

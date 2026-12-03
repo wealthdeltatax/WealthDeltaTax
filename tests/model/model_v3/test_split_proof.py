@@ -1,4 +1,4 @@
-"""183c stage C: a split run merges to the unsplit run's file, byte for byte (design 5). Slow (about an hour on two cores): `-m split`, not in `fast` and not in accept.sh step 1.
+"""183c stage C: a split run merges to the unsplit run's file, byte for byte (design 5). Slow (about an hour on two cores): `-m split`, not in `standard-checks` (called `fast` before 245c) and not in accept.sh step 1.
 Smoke size, two grid points, batches of 2 draws: plan, 2 point units, the point roots and 6 batches of draws, then the merge. The second pass runs the O1e units in the reverse
 order and one point unit again: every partial must come out byte-identical, and so must the merge. The refusals use the same partials."""
 import json, shutil, subprocess, sys
