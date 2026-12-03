@@ -42,8 +42,8 @@
     "E": ""
   },
   "agent1": {
-    "now": "252c, 254c retired; 251c (agent 2) and 253c (agent 6) wait for their runs to be read",
-    "next": "retire 251c and 253c; headline case wording (by growth, not by s)"
+    "now": "251c (agent 2) and 253c (agent 6) await a green standard-checks to merge; 255c to agent 3 once they merge",
+    "next": "merge and retire 251c, 253c; read 255c"
   },
   "todo": [
     {
