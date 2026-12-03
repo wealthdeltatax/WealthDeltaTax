@@ -34,11 +34,27 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** Block 0: branch `brief/246-phase-two`, `results/phase-two/` skeleton. Read `brake.py` (pattern), `replacement.py` (phase rule), `sweep.py`, `sweep_series4.py` (240c measures).
-- **Next:** Block 1: driver `results/phase-two/run.py`: (a) plain, (b) six only and (d) gated = a `Replacement` subclass put in place for the run and restored; (c) m 0.05 and (e) m 0.2 through row I-D8p. Block 2: runs and equality. Block 3: tables, report, change report, PR.
-- **Decisions:** (1) x of 1, 2, 3, 5, 10 (the brief) at E0, n 3, p 0.75, o 20. (2) (d) is a latch: phase two opens once Phi_six >= 0.9 and L >= its target for 5 years running, tested in `after`, effective the next year. (3) (a), (c), (e) use the unmodified hook (m by row), so (a) equals 217c by construction and is also compared with the saved files.
-- **Gotchas:** `NPY_DISABLE_CPU_FEATURES=X86_V4`; parse arguments before loading `sweep_series3.py` (it rewrites `sys.argv`).
-- **Resume:** `git checkout brief/246-phase-two`; continue at Block 1.
-- **Not run:** everything.
-- **State:** in progress (block 0)
+- **Done:** Blocks 0 to 3: driver `results/phase-two/run.py` (25 runs: 5 cases x x of 1, 2, 3, 5, 10), `tables.py`, `report.md`, equality check (two code states), `tests/project` (102 passed), PR opened.
+- **Next:** author or guru: decide whether the equality criterion for case (a) is met (see Decisions 4); then merge.
+- **Decisions:** (1) x of 1, 2, 3, 5, 10 at E0, n 3, p 0.75, o 20. (2) (d) is a latch (Phi_six >= 0.9 and L >= L* for 5 years, tested at the end of a year, effective the next). (3) (a), (c), (e) use the unmodified hook; m by row I-D8p. (4) Case (a) equals the stored 217c, 233c and 240c results with 0 differences on the code before 241c, but not on current main: one dust path differs since 241c changed the dead-line tolerance (no failure share changes). Not merged for that reason.
+- **Gotchas:** `NPY_DISABLE_CPU_FEATURES=X86_V4`; parse arguments before loading `sweep_series3.py`; `sweep_series4.py` and the series4 file do not exist before 240c (a worktree at an older commit needs them copied).
+- **Resume:** `git checkout brief/246-phase-two`.
+- **Not run:** a re-closing gate or other thresholds for (d); the three phase-two taxes separately; more than 200 paths; x between grid points.
+- **State:** done, not merged (NEEDS THE AUTHOR: equality criterion)
 <!-- progress:end -->
+
+```
+Change report
+- Task: 246c does phase two drive the L drain? (study, no model change)
+- Files changed: results/phase-two/run.py (driver), tables.py, report.md, boundary.csv, by_case_x.csv, series_by_case_x.csv, equality.json, phase_two_points.json, phase_two_paths.npz, phase_two_series.npz; this brief.
+- What is different now: the inference that phase two is the main drain does not hold. At x 5% the political failure share is 75% as now and 51% with the six only (phase two is 32% of the failures; 27% to 30% at x 3 and 10, 14% at x 2). With the six only the median L reaches zero only at x 10% (year 61, against 37 now); the 75% boundary moves from 2.24 to 2.51 (half pace 2.32). By pace (m 0, 0.05, 0.1, 0.2) failure at x 5% is 51, 62, 75, 85%. Gating phase two on the six being 90% replaced and L at target for 5 years changes almost nothing (74% against 75%).
+- New or changed interfaces: none (run.py: `python -I results/phase-two/run.py`).
+- Acceptance criteria: five cases at x 1, 2, 3, 5, 10 with 200 paths: met. Measures P14a to P14d, L by decade, net M1 and boundary x: met. Equality of (a) with 217c: met on the code before 241c (0 differences in all counts), not met on current main (one path differs since 241c; one headline measure, D_over_3A_max_median, 1.6108 to 1.6104; no failure share changes).
+- Deviations from the brief: none in method. Equality is reported for two code states.
+- Risks / follow-ups: 200 paths and one grid (boundary bracketed at x 2 to 3 in every case). The stored 217c, 233c and 240c files predate 241c; the guru may want them regenerated. Net M1 first turns negative in the same year as the first unmet commitment on 198 or more of 200 paths; not explained.
+- Instruction friction: none
+- Verification: `tests/project` 102 passed; check_agent_docs and build_lane_plan --check run clean; equality as above; every figure in the report checked against the saved outputs. Not run: `rough` (no model code touched); CI `fast` starts on the pull request, not read.
+- Overview sections likely needing an update: the phase-two drain (about a third of failures, not most).
+- Merge: NOT merged, NEEDS THE AUTHOR (equality criterion on current main)
+- Commit / branch: brief/246-phase-two
+```
