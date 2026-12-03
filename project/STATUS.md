@@ -9,9 +9,9 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 <!-- agents:start -->
 | Agent | Now | Next |
 |---|---|---|
-| Agent 1 (guru prime) | 252c, 254c retired; 251c (agent 2) and 253c (agent 6) wait for their runs to be read | retire 251c and 253c; headline case wording (by growth, not by s) |
+| Agent 1 (guru prime) | 251c (agent 2) and 253c (agent 6) await a green standard-checks to merge; 255c to agent 3 once they merge | merge and retire 251c, 253c; read 255c |
 | Agent 2 | 251c (The two headline cases) |  |
-| Agent 3 | free |  |
+| Agent 3 | 255c (The headline boundary and the council stud…) |  |
 | Agent 4 | free |  |
 | Agent 5 | free |  |
 | Agent 6 | 253c (A council that does more than cut the rate) |  |
