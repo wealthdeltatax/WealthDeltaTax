@@ -43,11 +43,11 @@ Whether to keep the word "fast" for the standard checks if a later brief cuts th
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
+- **Done:** block 0 (branch brief/245c-rename-runs, inventory skeleton)
+- **Next:** block 1 inventory (workflow, run.py, run_suites, markers, ledger); save a baseline `rough` outputs.json first
 - **Decisions:**
 - **Gotchas:**
 - **Resume:**
 - **Not run:**
-- **State:** hold
+- **State:** in progress (block 0)
 <!-- progress:end -->
