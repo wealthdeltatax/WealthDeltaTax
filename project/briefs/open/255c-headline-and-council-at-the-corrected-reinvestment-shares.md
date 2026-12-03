@@ -1,8 +1,8 @@
 # 255: The headline boundary and the council study at the corrected reinvestment shares (1.1% and 2.1% growth), with graceful-slowdown measures
 
-- **Status:** ready (starts when PRs 43 and 42, briefs 251c and 253c, are merged; the guru merges them when `standard-checks` is green)
+- **Status:** ready
 - **Agent:** 3
-- **Needs:** 251c, 253c
+- **Needs:** none
 - **Length:** 3
 - **Author/date:** K. Ogata with the guru, 2026-12-03
 - **Depends on:** 251c (`results/headline-cases/`), 253c (`results/council-two/`), 254c (`results/double-count/corrected.py` and `mapping.csv`), 252c (`results/gap/`)

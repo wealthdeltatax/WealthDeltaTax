@@ -9,12 +9,12 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 <!-- agents:start -->
 | Agent | Now | Next |
 |---|---|---|
-| Agent 1 (guru prime) | 251c (agent 2) and 253c (agent 6) await a green standard-checks to merge; 255c to agent 3 once they merge | merge and retire 251c, 253c; read 255c |
-| Agent 2 | 251c (The two headline cases) |  |
+| Agent 1 (guru prime) | 251c, 253c retired; 255c ready for agent 3 | read 255c when it lands; P14 register wording still unwritten |
+| Agent 2 | free |  |
 | Agent 3 | 255c (The headline boundary and the council stud…) |  |
 | Agent 4 | free |  |
 | Agent 5 | free |  |
-| Agent 6 | 253c (A council that does more than cut the rate) |  |
+| Agent 6 | free |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
@@ -27,6 +27,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Full run 4 (46885921300) read 2026-12-02; full run 5 (47048793126) read 2026-12-03 and recorded in `results/final-run/2026-12-03-run5/`. No run open. 241c's `fast` 47048711124 and `speed` 47048757466 were started, not read.
 
 ## Recently done
+- 2026-12-03 (night): 251c and 253c merged (PRs 43, 42) and retired. 255c (agent 3) is ready: its drivers and workflows are now on main. No agent has started 255c yet.
 - 2026-12-03 (evening): 251c (PR 43) and 253c (PR 42) are finished; `standard-checks` running, to be merged and retired when green. 251c: growth 1.1% gives boundary 3.28 (3.18 to 3.39) and 2.1% gives 5.59 (5.39 to 5.76), on the 247c route (double counted; the 2.1% figure is probably 0.3 to 0.9 too high); 247c's s 50 and 85 stand for about 0.4 to 0.5% and 1.5 to 1.6% growth. 253c: only the pace governor G1 helps (+5 to +16 points; boundary 3.2 to 3.8 and 5.2 to 6.8; 3 to 4 years later); G4 breaks the fund; no rule survives A1 at x of 3 or more. Author answers: quote the range 3.2 to 5.0 for 1.1%; no fixed target pace; design for a graceful slowdown in a stall. 255c written for agent 3.
 - 2026-12-03: 252c and 254c retired (PRs 41, 40). 252c: the gap between 237c (boundary 5.04) and 247c (3.21) at equal growth of 1.07% is a class effect: property +2.97 x, physical +0.42, net financial -0.71, pension -0.96; the carrier is the net settlement factor F4 (the arm never sells pension, so tax on pension gains is carried as a lien). Quote about 5.0 for the 50% case; 3.2 is the floor. Back-loading the growth or restricting it to payers moves either number as much (3.2 and 6.6). 254c: 247c double counts. The saving and accrual rules already retain 34 to 39% of the yield in year 1 (pension accrual is 64% of the pension yield); with the overlap taken out s 50 gives 0.4 to 0.5% growth, s 85 gives 1.5 to 1.6%; the s for 1.1% is about 71 and for 2.1% about 100. 251c (agent 2) and 253c (agent 6, taken over from agent 4 on 2026-12-03): studies finished and green (runs 47181318012, 47184960470), results not read, agents to be restarted.
 - 2026-12-03: briefs 251c to 254c written and assigned: 251c headline cases 50% and 85% at 1,000 paths (agent 2), 252c why 237c and 247c disagree at equal growth (agent 3), 253c a council that does more than cut the rate, the 2 by 2 (agent 4), 254c double counting of the reinvested yield (agent 5). Agent 6 free.

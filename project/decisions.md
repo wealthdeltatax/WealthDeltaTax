@@ -744,3 +744,5 @@ W4 (116c) found the design note wrong on one point: the sale routes did not cap 
 - 2026-12-03: 253c moved from agent 4 to agent 6 (agent 4 low on tokens); work continues on branch brief/253-council-two.
 
 - 2026-12-03: author rulings: the headline for 1.1% growth quotes the range (net financial and pension 3.2 to all classes 5.0); no fixed target pace is set (judge by delivered replacement); a long wealth stall is designed for as a graceful slowdown (fund solvent, commitments pause cleanly), not required to meet 75%. 255c written (the corrected shares s about 71 and 100, headline boundary and council, with graceful-slowdown measures), agent 3.
+
+- 2026-12-03: 251c and 253c retired and merged (PRs 43, 42; 253c's lane-plan.html conflict resolved by regenerating it). 255c released (Needs none).

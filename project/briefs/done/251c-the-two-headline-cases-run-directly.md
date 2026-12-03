@@ -1,6 +1,6 @@
 # 251: The two headline cases (50% and 85% of the yield reinvested), run directly at 1,000 paths
 
-- **Status:** ready
+- **Status:** done; retired 2026-12-03 (headline cases run at 1,000 paths and three seeds on the 247c route: growth 1.1 percent gives boundary 3.28, 2.1 percent gives 5.59; 247c s 50 and 85 stand for about 0.4 to 0.5 and 1.5 to 1.6 percent after 254c; corrected s about 71 and 100 not run, see 255c; merged PR 43)
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2

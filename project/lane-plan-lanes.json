@@ -42,8 +42,8 @@
     "E": ""
   },
   "agent1": {
-    "now": "251c (agent 2) and 253c (agent 6) await a green standard-checks to merge; 255c to agent 3 once they merge",
-    "next": "merge and retire 251c, 253c; read 255c"
+    "now": "251c, 253c retired; 255c ready for agent 3",
+    "next": "read 255c when it lands; P14 register wording still unwritten"
   },
   "todo": [
     {

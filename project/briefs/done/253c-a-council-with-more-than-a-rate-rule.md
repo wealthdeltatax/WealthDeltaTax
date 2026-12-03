@@ -1,6 +1,6 @@
 # 253: A council that does more than cut the rate: pace governor, pause level, target, slope (the 2 by 2)
 
-- **Status:** review
+- **Status:** done; retired 2026-12-03 (council 2 by 2 at 247c s 50 and 85: only the pace governor G1 helps, +5 to +16 points, 3 to 4 years later; G4 breaks the fund; no rule survives a 20-year zero-growth episode at x of 3 or more; corrected s 71 and 100 not run, see 255c; merged PR 42)
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3
