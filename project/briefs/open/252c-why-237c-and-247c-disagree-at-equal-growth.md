@@ -34,3 +34,14 @@ Changing the model or the register; council rules; double counting (254c).
 
 ## Report back
 Change report as in `AGENTS.md`.
+
+## Implementation notes
+<!-- progress:start -->
+- **Done:** block 0 (branch brief/252-gap, skeleton)
+- **Next:** read results/wealth-growth and results/reinvest run.py and reports, arm.py hook; build driver
+- **Decisions:**
+- **Gotchas:**
+- **Resume:** branch brief/252-gap; no driver yet
+- **Not run:**
+- **State:** in progress
+<!-- progress:end -->
