@@ -1,0 +1,18 @@
+hypothesis,case_a,case_b,boundary_a,boundary_b,delta_x,share_of_gap,delta_success_x5,share_of_gap_success_x5,note
+the gap itself (all classes flat minus net financial + pension),all_flat,finpen,5.035714285714286,3.210526315789474,1.825,1.0,0.23,1.0,gap 1.825 x; 23.0 points of success at x 5%
+1 class: property only against net financial + pension,property,finpen,6.787878787878788,3.210526315789474,3.577,1.96,0.445,1.935,
+1 class: physical only against net financial + pension,physical,finpen,3.894736842105263,3.210526315789474,0.684,0.375,0.0,0.0,
+1 class: net financial only against net financial + pension,netfin,finpen,3.64,3.210526315789474,0.429,0.235,0.06,0.261,
+1 class: pension only against net financial + pension,pension,finpen,2.75,3.210526315789474,-0.461,-0.252,-0.065,-0.283,
+1 class: all classes scaled to each class gain against net financial + pension,all_scaled,finpen,5.791666666666666,3.210526315789474,2.581,1.414,0.32,1.391,
+1 class: all classes flat against property only,all_flat,property,5.035714285714286,6.787878787878788,-1.752,-0.96,-0.215,-0.935,
+"2 who: all classes, payers lines only against everyone",all_payers,all_flat,6.583333333333333,5.035714285714286,1.548,0.848,0.125,0.543,
+"2 who: net financial + pension, payers lines only against everyone",finpen_payers,finpen,3.5,3.210526315789474,0.289,0.159,0.045,0.196,
+"2 who: all classes, top lines only against everyone",all_top,all_flat,6.640000000000001,5.035714285714286,1.604,0.879,0.17,0.739,
+"2 who: net financial + pension, top lines only against everyone",finpen_top,finpen,,3.210526315789474,,,,,
+"2 who: all classes, body lines only against everyone",all_body,all_flat,5.318181818181818,5.035714285714286,0.282,0.155,0.03,0.13,
+"2 who: net financial + pension, body lines only against everyone",finpen_body,finpen,3.282051282051282,3.210526315789474,0.072,0.039,0.0,0.0,
+3 when: all classes back-loaded against constant,all_back,all_flat,3.2,5.035714285714286,-1.836,-1.006,-0.305,-1.326,
+3 when: net financial + pension back-loaded against constant,finpen_back,finpen,2.5348837209302326,3.210526315789474,-0.676,-0.37,-0.12,-0.522,
+mechanism check: all classes via the per-line hook against the class dict,all_flat_ln,all_flat,5.035714285714286,5.035714285714286,0.0,0.0,0.0,0.0,
+mechanism check: net financial + pension via the per-line hook against the class dict,finpen_ln,finpen,3.210526315789474,3.210526315789474,0.0,0.0,0.0,0.0,

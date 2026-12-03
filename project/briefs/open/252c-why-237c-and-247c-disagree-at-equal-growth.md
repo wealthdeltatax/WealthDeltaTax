@@ -37,11 +37,24 @@ Change report as in `AGENTS.md`.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** block 0 (branch brief/252-gap, skeleton)
-- **Next:** read results/wealth-growth and results/reinvest run.py and reports, arm.py hook; build driver
-- **Decisions:**
-- **Gotchas:**
-- **Resume:** branch brief/252-gap; no driver yet
-- **Not run:**
-- **State:** in progress
+- **Done:** driver `results/gap/gap.py` (19 cases + 3 reproduction cases, run in the session, about 9 min on 2 cores), tables, report
+- **Next:** merge when `standard-checks` is green on the head commit
+- **Decisions:** all-class and "pro rata to wealth" are one case (the same pounds); the proportional-to-gain variant run separately; the per-line mechanism ('ln') checked against the class dict; finpen_top not matchable
+- **Gotchas:** the model's account check (1e-9 absolute) fails at very large balances
+- **Resume:** branch brief/252-gap
+- **Not run:** rough, model suites (nothing under model/); no workflow (the driver ran in the session)
+- **State:** done, waiting for standard-checks
 <!-- progress:end -->
+
+### Change report
+- Task: 252c, why 237c and 247c give different 75% boundaries at the same wealth growth
+- Files changed: `results/gap/` (gap.py, tables.py, report.md, csv and json outputs); this brief
+- What is different now: a study; nothing under `model/`
+- New or changed interfaces: none
+- Acceptance criteria: every case matched on realised growth at 1.07% (error 0.00 to 0.08 bp; finpen_top not matchable, recorded); the gap placed: 1.83 x (5.04 all classes against 3.21 net financial + pension) is a class effect (property +2.97 x, physical +0.42, net financial −0.71, pension −0.96, interaction +0.11); who and when explain 0 of it (both studies treat everyone, constant) but move either level (payers only 6.58, back-loaded 3.20); the mechanism is F4 net settlement (decade 10: 0.74 against 0.34; pension 0.23); recommendation: the 50% headline quotes the all-class figure, about 5.0 (237c's 5.24 at 1.10%), with 3.2 as the floor; s 0 reproduced: 0 of 430 against 247c s 0, 1 of 430 against the 237c flat case (the known 241c effect), 237c central 1 of 430, 247c s 50 0 of 430
+- Deviations from the brief: x run at 1 to 10 (the brief's 1, 2, 3, 5, 10 are included); "pro rata to wealth" and "flat pp" are the same case
+- Risks / follow-ups: one seed, 200 paths; the OBR class split is unknown (the recommendation rests on the revaluation reading); lien balance not measured separately (F4 read instead)
+- Instruction friction: none new
+- Verification: driver and tables run by hand (no local tests, AGENTS.md Tests rule 2); `check_agent_docs.py` and `build_lane_plan.py --check` run; `standard-checks` (documents and results only) started by the pull request, not read
+- Overview sections likely needing an update: none
+- Commit / branch: brief/252-gap; merge pending `standard-checks`

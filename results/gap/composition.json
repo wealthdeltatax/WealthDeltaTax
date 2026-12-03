@@ -1,0 +1,34 @@
+{
+ "pound_shares_all_flat": {
+  "property": 0.43776962064564745,
+  "physical": 0.10801072278061892,
+  "netfin": 0.16248036820941816,
+  "pension": 0.29173928836431534
+ },
+ "pound_shares_finpen": {
+  "property": 0.0,
+  "physical": 0.0,
+  "netfin": 0.35771320297989506,
+  "pension": 0.6422867970201049
+ },
+ "linear_boundary_all_flat": 4.785912046598578,
+ "linear_boundary_finpen": 3.0683647506521066,
+ "actual_all_flat": 5.035714285714286,
+ "actual_finpen": 3.210526315789474,
+ "gap": 1.8251879699248117,
+ "gap_linear": 1.7175472959464715,
+ "nonadditivity": 0.1076406739783402,
+ "class_contribution_x": {
+  "property": 2.971527121958334,
+  "physical": 0.4206733413560947,
+  "netfin": -0.7106475185645359,
+  "pension": -0.9640056488034214
+ },
+ "class_contribution_share": {
+  "property": 1.6280663531223831,
+  "physical": 0.23048220144329806,
+  "netfin": -0.3893557980188807,
+  "pension": -0.5281678734947686
+ },
+ "nonadditivity_share": 0.05897511694796807
+}
