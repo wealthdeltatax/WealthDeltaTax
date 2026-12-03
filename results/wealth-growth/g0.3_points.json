@@ -1,0 +1,1045 @@
+{
+ "case": "g0.3",
+ "extra_gain_all_classes_or_fin_pension": {
+  "shape": "all",
+  "extra_gain": 0.005333228305485105,
+  "extra_gain_pp": 0.5333228305485105
+ },
+ "note": "all-class extra gain calibrated so that the median payer wealth over GDP grows 0.30% a year",
+ "fund_safe_return": "held at the 217c value",
+ "realised_median_growth_payer_wealth_over_gdp": 0.003007095887543894,
+ "paths_share_used": 1.0,
+ "commit": "105cda4",
+ "paths": 200,
+ "seed": 20261118,
+ "point": "median_mid",
+ "schedule": {
+  "k_ln": 1.0,
+  "tau_0": 0.04,
+  "tau_m": 0.9,
+  "ratio": 0.5
+ },
+ "seconds": 27.2,
+ "points": {
+  "x1_n3_E0_p0.75_o20": {
+   "settings": {
+    "x": 1,
+    "n": 3,
+    "case": 0,
+    "p": 0.75,
+    "o": 20.0
+   },
+   "measures": {
+    "T_six_0.5": {
+     "p10_p50_p90": [
+      54.0,
+      55.0,
+      56.0
+     ],
+     "never_share": 0.0
+    },
+    "T_six_0.9": {
+     "p10_p50_p90": [
+      94.0,
+      95.0,
+      96.0
+     ],
+     "never_share": 0.0
+    },
+    "T_six_1": {
+     "p10_p50_p90": null,
+     "never_share": 1.0
+    },
+    "T_all_0.5": {
+     "p10_p50_p90": null,
+     "never_share": 1.0
+    },
+    "T_all_0.9": {
+     "p10_p50_p90": null,
+     "never_share": 1.0
+    },
+    "T_all_1": {
+     "p10_p50_p90": null,
+     "never_share": 1.0
+    },
+    "fill": {
+     "p10_p50_p90": [
+      5.0,
+      6.0,
+      7.0
+     ],
+     "never_share": 0.0
+    },
+    "s_fill": {
+     "p10_p50_p90": [
+      3.0,
+      3.0,
+      4.0
+     ],
+     "never_share": 0.0
+    },
+    "l_fill": {
+     "p10_p50_p90": [
+      5.0,
+      6.0,
+      7.0
+     ],
+     "never_share": 0.0
+    },
+    "fund_failure_share": 0.0,
+    "fund_closed_share": 1.0,
+    "closure_75_met": true,
+    "refund_unpaid_share": 0.0,
+    "cost_unpaid_share": 0.0,
+    "s_empty_share": 0.095,
+    "l_backstop_share": 0.095,
+    "l_backstop_years_mean": 0.135,
+    "l_backstop_draw_mean": 19.574401830854804,
+    "unpaid_gbp_bn_sum_mean": 0.0,
+    "political_failure_share": 0.0,
+    "political_75_line_met": true,
+    "political_years_mean": 0.0,
+    "political_gbp_bn_sum_mean": 0.0,
+    "paused_paths_share": 0.01,
+    "paused_years_mean": 0.01,
+    "longest_pause_median": 0.0,
+    "l_below_share": 1.0,
+    "s_below_years_mean": 2.26,
+    "start_never_share": 0.0,
+    "paused_year_share_mean": 0.0001,
+    "n_binds_share_mean": 0.27625,
+    "D_over_3A_max_median": 0.7788327086450915,
+    "cap_violations": 0,
+    "phi_six_end_mean": 0.9463000000000008
+   },
+   "growth": [
+    0.003007095887543894,
+    1.0
+   ]
+  },
+  "x2_n3_E0_p0.75_o20": {
+   "settings": {
+    "x": 2,
+    "n": 3,
+    "case": 0,
+    "p": 0.75,
+    "o": 20.0
+   },
+   "measures": {
+    "T_six_0.5": {
+     "p10_p50_p90": [
+      29.0,
+      30.0,
+      31.0
+     ],
+     "never_share": 0.0
+    },
+    "T_six_0.9": {
+     "p10_p50_p90": [
+      49.0,
+      50.0,
+      51.0
+     ],
+     "never_share": 0.005
+    },
+    "T_six_1": {
+     "p10_p50_p90": [
+      54.0,
+      55.0,
+      56.0
+     ],
+     "never_share": 0.005
+    },
+    "T_all_0.5": {
+     "p10_p50_p90": null,
+     "never_share": 1.0
+    },
+    "T_all_0.9": {
+     "p10_p50_p90": null,
+     "never_share": 1.0
+    },
+    "T_all_1": {
+     "p10_p50_p90": null,
+     "never_share": 1.0
+    },
+    "fill": {
+     "p10_p50_p90": [
+      5.0,
+      6.0,
+      8.0
+     ],
+     "never_share": 0.0
+    },
+    "s_fill": {
+     "p10_p50_p90": [
+      3.0,
+      3.0,
+      4.0
+     ],
+     "never_share": 0.0
+    },
+    "l_fill": {
+     "p10_p50_p90": [
+      5.0,
+      6.0,
+      8.0
+     ],
+     "never_share": 0.0
+    },
+    "fund_failure_share": 0.0,
+    "fund_closed_share": 1.0,
+    "closure_75_met": true,
+    "refund_unpaid_share": 0.0,
+    "cost_unpaid_share": 0.0,
+    "s_empty_share": 0.095,
+    "l_backstop_share": 0.095,
+    "l_backstop_years_mean": 0.135,
+    "l_backstop_draw_mean": 19.574401830854804,
+    "unpaid_gbp_bn_sum_mean": 0.0,
+    "political_failure_share": 0.13,
+    "political_75_line_met": true,
+    "political_years_mean": 2.525,
+    "political_gbp_bn_sum_mean": 855.830242567694,
+    "paused_paths_share": 0.135,
+    "paused_years_mean": 3.28,
+    "longest_pause_median": 0.0,
+    "l_below_share": 1.0,
+    "s_below_years_mean": 2.26,
+    "start_never_share": 0.0,
+    "paused_year_share_mean": 0.032799999999999996,
+    "n_binds_share_mean": 0.5278,
+    "D_over_3A_max_median": 1.1755751746462377,
+    "cap_violations": 0,
+    "phi_six_end_mean": 0.9990000000000001
+   },
+   "growth": [
+    0.003007095887543894,
+    1.0
+   ]
+  },
+  "x3_n3_E0_p0.75_o20": {
+   "settings": {
+    "x": 3,
+    "n": 3,
+    "case": 0,
+    "p": 0.75,
+    "o": 20.0
+   },
+   "measures": {
+    "T_six_0.5": {
+     "p10_p50_p90": [
+      21.0,
+      22.0,
+      23.0
+     ],
+     "never_share": 0.0
+    },
+    "T_six_0.9": {
+     "p10_p50_p90": [
+      34.0,
+      35.0,
+      36.0
+     ],
+     "never_share": 0.0
+    },
+    "T_six_1": {
+     "p10_p50_p90": [
+      38.0,
+      39.0,
+      40.0
+     ],
+     "never_share": 0.035
+    },
+    "T_all_0.5": {
+     "p10_p50_p90": null,
+     "never_share": 1.0
+    },
+    "T_all_0.9": {
+     "p10_p50_p90": null,
+     "never_share": 1.0
+    },
+    "T_all_1": {
+     "p10_p50_p90": null,
+     "never_share": 1.0
+    },
+    "fill": {
+     "p10_p50_p90": [
+      5.0,
+      6.0,
+      8.0
+     ],
+     "never_share": 0.0
+    },
+    "s_fill": {
+     "p10_p50_p90": [
+      3.0,
+      3.0,
+      4.0
+     ],
+     "never_share": 0.0
+    },
+    "l_fill": {
+     "p10_p50_p90": [
+      5.0,
+      6.0,
+      8.0
+     ],
+     "never_share": 0.0
+    },
+    "fund_failure_share": 0.0,
+    "fund_closed_share": 1.0,
+    "closure_75_met": true,
+    "refund_unpaid_share": 0.0,
+    "cost_unpaid_share": 0.0,
+    "s_empty_share": 0.095,
+    "l_backstop_share": 0.095,
+    "l_backstop_years_mean": 0.135,
+    "l_backstop_draw_mean": 19.574401830854804,
+    "unpaid_gbp_bn_sum_mean": 0.0,
+    "political_failure_share": 0.335,
+    "political_75_line_met": false,
+    "political_years_mean": 8.71,
+    "political_gbp_bn_sum_mean": 3128.287479736998,
+    "paused_paths_share": 0.35,
+    "paused_years_mean": 11.365,
+    "longest_pause_median": 0.0,
+    "l_below_share": 1.0,
+    "s_below_years_mean": 2.32,
+    "start_never_share": 0.0,
+    "paused_year_share_mean": 0.11365,
+    "n_binds_share_mean": 0.6309,
+    "D_over_3A_max_median": 1.3629422265317044,
+    "cap_violations": 0,
+    "phi_six_end_mean": 0.99785
+   },
+   "growth": [
+    0.003007095887543894,
+    1.0
+   ]
+  },
+  "x4_n3_E0_p0.75_o20": {
+   "settings": {
+    "x": 4,
+    "n": 3,
+    "case": 0,
+    "p": 0.75,
+    "o": 20.0
+   },
+   "measures": {
+    "T_six_0.5": {
+     "p10_p50_p90": [
+      17.0,
+      18.0,
+      19.0
+     ],
+     "never_share": 0.0
+    },
+    "T_six_0.9": {
+     "p10_p50_p90": [
+      27.0,
+      28.0,
+      29.0
+     ],
+     "never_share": 0.0
+    },
+    "T_six_1": {
+     "p10_p50_p90": [
+      29.0,
+      30.0,
+      32.0
+     ],
+     "never_share": 0.01
+    },
+    "T_all_0.5": {
+     "p10_p50_p90": null,
+     "never_share": 1.0
+    },
+    "T_all_0.9": {
+     "p10_p50_p90": null,
+     "never_share": 1.0
+    },
+    "T_all_1": {
+     "p10_p50_p90": null,
+     "never_share": 1.0
+    },
+    "fill": {
+     "p10_p50_p90": [
+      5.0,
+      6.0,
+      8.0
+     ],
+     "never_share": 0.0
+    },
+    "s_fill": {
+     "p10_p50_p90": [
+      3.0,
+      3.0,
+      4.0
+     ],
+     "never_share": 0.0
+    },
+    "l_fill": {
+     "p10_p50_p90": [
+      5.0,
+      6.0,
+      8.0
+     ],
+     "never_share": 0.0
+    },
+    "fund_failure_share": 0.0,
+    "fund_closed_share": 1.0,
+    "closure_75_met": true,
+    "refund_unpaid_share": 0.0,
+    "cost_unpaid_share": 0.0,
+    "s_empty_share": 0.095,
+    "l_backstop_share": 0.095,
+    "l_backstop_years_mean": 0.135,
+    "l_backstop_draw_mean": 19.574401830854804,
+    "unpaid_gbp_bn_sum_mean": 0.0,
+    "political_failure_share": 0.495,
+    "political_75_line_met": false,
+    "political_years_mean": 16.735,
+    "political_gbp_bn_sum_mean": 6549.292196369314,
+    "paused_paths_share": 0.5,
+    "paused_years_mean": 21.245,
+    "longest_pause_median": 0.5,
+    "l_below_share": 1.0,
+    "s_below_years_mean": 2.415,
+    "start_never_share": 0.0,
+    "paused_year_share_mean": 0.21245,
+    "n_binds_share_mean": 0.6931499999999999,
+    "D_over_3A_max_median": 1.5210217868028186,
+    "cap_violations": 0,
+    "phi_six_end_mean": 0.9996
+   },
+   "growth": [
+    0.003007095887543894,
+    1.0
+   ]
+  },
+  "x5_n3_E0_p0.75_o20": {
+   "settings": {
+    "x": 5,
+    "n": 3,
+    "case": 0,
+    "p": 0.75,
+    "o": 20.0
+   },
+   "measures": {
+    "T_six_0.5": {
+     "p10_p50_p90": [
+      14.0,
+      15.0,
+      16.0
+     ],
+     "never_share": 0.0
+    },
+    "T_six_0.9": {
+     "p10_p50_p90": [
+      22.0,
+      23.0,
+      24.0
+     ],
+     "never_share": 0.0
+    },
+    "T_six_1": {
+     "p10_p50_p90": [
+      24.0,
+      25.0,
+      27.0
+     ],
+     "never_share": 0.005
+    },
+    "T_all_0.5": {
+     "p10_p50_p90": [
+      90.0,
+      91.0,
+      92.0
+     ],
+     "never_share": 0.605
+    },
+    "T_all_0.9": {
+     "p10_p50_p90": null,
+     "never_share": 1.0
+    },
+    "T_all_1": {
+     "p10_p50_p90": null,
+     "never_share": 1.0
+    },
+    "fill": {
+     "p10_p50_p90": [
+      5.0,
+      6.0,
+      8.0
+     ],
+     "never_share": 0.0
+    },
+    "s_fill": {
+     "p10_p50_p90": [
+      3.0,
+      3.0,
+      4.0
+     ],
+     "never_share": 0.0
+    },
+    "l_fill": {
+     "p10_p50_p90": [
+      5.0,
+      6.0,
+      8.0
+     ],
+     "never_share": 0.0
+    },
+    "fund_failure_share": 0.01,
+    "fund_closed_share": 0.99,
+    "closure_75_met": true,
+    "refund_unpaid_share": 0.01,
+    "cost_unpaid_share": 0.0,
+    "s_empty_share": 0.095,
+    "l_backstop_share": 0.09,
+    "l_backstop_years_mean": 0.125,
+    "l_backstop_draw_mean": 17.52744704651733,
+    "unpaid_gbp_bn_sum_mean": 2.2847040056399157,
+    "political_failure_share": 0.615,
+    "political_75_line_met": false,
+    "political_years_mean": 23.445,
+    "political_gbp_bn_sum_mean": 9620.62934561912,
+    "paused_paths_share": 0.615,
+    "paused_years_mean": 29.41,
+    "longest_pause_median": 29.0,
+    "l_below_share": 1.0,
+    "s_below_years_mean": 2.545,
+    "start_never_share": 0.0,
+    "paused_year_share_mean": 0.29410000000000003,
+    "n_binds_share_mean": 0.7373000000000001,
+    "D_over_3A_max_median": 1.6144578898772581,
+    "cap_violations": 0,
+    "phi_six_end_mean": 0.9997499999999999
+   },
+   "growth": [
+    0.003007095887543894,
+    1.0
+   ]
+  },
+  "x6_n3_E0_p0.75_o20": {
+   "settings": {
+    "x": 6,
+    "n": 3,
+    "case": 0,
+    "p": 0.75,
+    "o": 20.0
+   },
+   "measures": {
+    "T_six_0.5": {
+     "p10_p50_p90": [
+      13.0,
+      14.0,
+      15.0
+     ],
+     "never_share": 0.0
+    },
+    "T_six_0.9": {
+     "p10_p50_p90": [
+      19.0,
+      20.0,
+      22.0
+     ],
+     "never_share": 0.005
+    },
+    "T_six_1": {
+     "p10_p50_p90": [
+      21.0,
+      22.0,
+      24.0
+     ],
+     "never_share": 0.01
+    },
+    "T_all_0.5": {
+     "p10_p50_p90": [
+      76.0,
+      77.0,
+      78.0
+     ],
+     "never_share": 0.635
+    },
+    "T_all_0.9": {
+     "p10_p50_p90": null,
+     "never_share": 1.0
+    },
+    "T_all_1": {
+     "p10_p50_p90": null,
+     "never_share": 1.0
+    },
+    "fill": {
+     "p10_p50_p90": [
+      5.0,
+      6.0,
+      8.0
+     ],
+     "never_share": 0.0
+    },
+    "s_fill": {
+     "p10_p50_p90": [
+      3.0,
+      3.0,
+      4.0
+     ],
+     "never_share": 0.0
+    },
+    "l_fill": {
+     "p10_p50_p90": [
+      5.0,
+      6.0,
+      8.0
+     ],
+     "never_share": 0.0
+    },
+    "fund_failure_share": 0.015,
+    "fund_closed_share": 0.985,
+    "closure_75_met": true,
+    "refund_unpaid_share": 0.015,
+    "cost_unpaid_share": 0.0,
+    "s_empty_share": 0.095,
+    "l_backstop_share": 0.085,
+    "l_backstop_years_mean": 0.125,
+    "l_backstop_draw_mean": 18.571302004063615,
+    "unpaid_gbp_bn_sum_mean": 1.0030998267911884,
+    "political_failure_share": 0.735,
+    "political_75_line_met": false,
+    "political_years_mean": 29.1,
+    "political_gbp_bn_sum_mean": 12481.381961463154,
+    "paused_paths_share": 0.74,
+    "paused_years_mean": 36.915,
+    "longest_pause_median": 41.5,
+    "l_below_share": 1.0,
+    "s_below_years_mean": 2.655,
+    "start_never_share": 0.0,
+    "paused_year_share_mean": 0.36915,
+    "n_binds_share_mean": 0.7658000000000001,
+    "D_over_3A_max_median": 1.661927361653531,
+    "cap_violations": 0,
+    "phi_six_end_mean": 0.9987
+   },
+   "growth": [
+    0.003007095887543894,
+    1.0
+   ]
+  },
+  "x7_n3_E0_p0.75_o20": {
+   "settings": {
+    "x": 7,
+    "n": 3,
+    "case": 0,
+    "p": 0.75,
+    "o": 20.0
+   },
+   "measures": {
+    "T_six_0.5": {
+     "p10_p50_p90": [
+      12.0,
+      13.0,
+      14.0
+     ],
+     "never_share": 0.0
+    },
+    "T_six_0.9": {
+     "p10_p50_p90": [
+      17.0,
+      18.0,
+      20.0
+     ],
+     "never_share": 0.005
+    },
+    "T_six_1": {
+     "p10_p50_p90": [
+      19.0,
+      20.0,
+      22.0
+     ],
+     "never_share": 0.02
+    },
+    "T_all_0.5": {
+     "p10_p50_p90": [
+      66.0,
+      67.0,
+      68.0
+     ],
+     "never_share": 0.66
+    },
+    "T_all_0.9": {
+     "p10_p50_p90": null,
+     "never_share": 1.0
+    },
+    "T_all_1": {
+     "p10_p50_p90": null,
+     "never_share": 1.0
+    },
+    "fill": {
+     "p10_p50_p90": [
+      5.0,
+      6.0,
+      8.0
+     ],
+     "never_share": 0.0
+    },
+    "s_fill": {
+     "p10_p50_p90": [
+      3.0,
+      3.0,
+      4.0
+     ],
+     "never_share": 0.0
+    },
+    "l_fill": {
+     "p10_p50_p90": [
+      5.0,
+      6.0,
+      8.0
+     ],
+     "never_share": 0.0
+    },
+    "fund_failure_share": 0.015,
+    "fund_closed_share": 0.985,
+    "closure_75_met": true,
+    "refund_unpaid_share": 0.015,
+    "cost_unpaid_share": 0.0,
+    "s_empty_share": 0.1,
+    "l_backstop_share": 0.085,
+    "l_backstop_years_mean": 0.125,
+    "l_backstop_draw_mean": 18.833927688437885,
+    "unpaid_gbp_bn_sum_mean": 2.842530325030846,
+    "political_failure_share": 0.78,
+    "political_75_line_met": false,
+    "political_years_mean": 33.99,
+    "political_gbp_bn_sum_mean": 15041.222628141579,
+    "paused_paths_share": 0.78,
+    "paused_years_mean": 42.96,
+    "longest_pause_median": 48.0,
+    "l_below_share": 1.0,
+    "s_below_years_mean": 2.805,
+    "start_never_share": 0.0,
+    "paused_year_share_mean": 0.4296,
+    "n_binds_share_mean": 0.78945,
+    "D_over_3A_max_median": 1.6953678728028312,
+    "cap_violations": 0,
+    "phi_six_end_mean": 0.9989
+   },
+   "growth": [
+    0.003007095887543894,
+    1.0
+   ]
+  },
+  "x8_n3_E0_p0.75_o20": {
+   "settings": {
+    "x": 8,
+    "n": 3,
+    "case": 0,
+    "p": 0.75,
+    "o": 20.0
+   },
+   "measures": {
+    "T_six_0.5": {
+     "p10_p50_p90": [
+      11.0,
+      12.0,
+      13.0
+     ],
+     "never_share": 0.0
+    },
+    "T_six_0.9": {
+     "p10_p50_p90": [
+      16.0,
+      17.0,
+      19.0
+     ],
+     "never_share": 0.01
+    },
+    "T_six_1": {
+     "p10_p50_p90": [
+      17.0,
+      18.0,
+      20.0
+     ],
+     "never_share": 0.01
+    },
+    "T_all_0.5": {
+     "p10_p50_p90": [
+      58.0,
+      59.0,
+      60.0
+     ],
+     "never_share": 0.66
+    },
+    "T_all_0.9": {
+     "p10_p50_p90": null,
+     "never_share": 1.0
+    },
+    "T_all_1": {
+     "p10_p50_p90": null,
+     "never_share": 1.0
+    },
+    "fill": {
+     "p10_p50_p90": [
+      5.0,
+      6.0,
+      8.0
+     ],
+     "never_share": 0.0
+    },
+    "s_fill": {
+     "p10_p50_p90": [
+      3.0,
+      3.0,
+      4.0
+     ],
+     "never_share": 0.0
+    },
+    "l_fill": {
+     "p10_p50_p90": [
+      5.0,
+      6.0,
+      8.0
+     ],
+     "never_share": 0.0
+    },
+    "fund_failure_share": 0.02,
+    "fund_closed_share": 0.98,
+    "closure_75_met": true,
+    "refund_unpaid_share": 0.02,
+    "cost_unpaid_share": 0.0,
+    "s_empty_share": 0.1,
+    "l_backstop_share": 0.085,
+    "l_backstop_years_mean": 0.115,
+    "l_backstop_draw_mean": 17.582004709353797,
+    "unpaid_gbp_bn_sum_mean": 4.094453304114935,
+    "political_failure_share": 0.83,
+    "political_75_line_met": false,
+    "political_years_mean": 37.56,
+    "political_gbp_bn_sum_mean": 16925.15370576276,
+    "paused_paths_share": 0.84,
+    "paused_years_mean": 48.375,
+    "longest_pause_median": 53.0,
+    "l_below_share": 1.0,
+    "s_below_years_mean": 2.955,
+    "start_never_share": 0.0,
+    "paused_year_share_mean": 0.48375,
+    "n_binds_share_mean": 0.8072,
+    "D_over_3A_max_median": 1.7352199546947964,
+    "cap_violations": 0,
+    "phi_six_end_mean": 0.998
+   },
+   "growth": [
+    0.003007095887543894,
+    1.0
+   ]
+  },
+  "x9_n3_E0_p0.75_o20": {
+   "settings": {
+    "x": 9,
+    "n": 3,
+    "case": 0,
+    "p": 0.75,
+    "o": 20.0
+   },
+   "measures": {
+    "T_six_0.5": {
+     "p10_p50_p90": [
+      10.0,
+      11.0,
+      12.0
+     ],
+     "never_share": 0.0
+    },
+    "T_six_0.9": {
+     "p10_p50_p90": [
+      14.0,
+      15.0,
+      17.0
+     ],
+     "never_share": 0.0
+    },
+    "T_six_1": {
+     "p10_p50_p90": [
+      16.0,
+      17.0,
+      19.0
+     ],
+     "never_share": 0.035
+    },
+    "T_all_0.5": {
+     "p10_p50_p90": [
+      53.0,
+      54.0,
+      55.0
+     ],
+     "never_share": 0.69
+    },
+    "T_all_0.9": {
+     "p10_p50_p90": null,
+     "never_share": 1.0
+    },
+    "T_all_1": {
+     "p10_p50_p90": null,
+     "never_share": 1.0
+    },
+    "fill": {
+     "p10_p50_p90": [
+      5.0,
+      6.0,
+      8.0
+     ],
+     "never_share": 0.0
+    },
+    "s_fill": {
+     "p10_p50_p90": [
+      3.0,
+      3.0,
+      4.0
+     ],
+     "never_share": 0.0
+    },
+    "l_fill": {
+     "p10_p50_p90": [
+      5.0,
+      6.0,
+      8.0
+     ],
+     "never_share": 0.0
+    },
+    "fund_failure_share": 0.025,
+    "fund_closed_share": 0.975,
+    "closure_75_met": true,
+    "refund_unpaid_share": 0.025,
+    "cost_unpaid_share": 0.005,
+    "s_empty_share": 0.1,
+    "l_backstop_share": 0.08,
+    "l_backstop_years_mean": 0.1,
+    "l_backstop_draw_mean": 14.771769505512168,
+    "unpaid_gbp_bn_sum_mean": 14.918081487910385,
+    "political_failure_share": 0.89,
+    "political_75_line_met": false,
+    "political_years_mean": 41.175,
+    "political_gbp_bn_sum_mean": 18744.235869091575,
+    "paused_paths_share": 0.89,
+    "paused_years_mean": 53.06,
+    "longest_pause_median": 58.0,
+    "l_below_share": 1.0,
+    "s_below_years_mean": 3.11,
+    "start_never_share": 0.0,
+    "paused_year_share_mean": 0.5306000000000001,
+    "n_binds_share_mean": 0.81935,
+    "D_over_3A_max_median": 1.760933073863436,
+    "cap_violations": 0,
+    "phi_six_end_mean": 0.99875
+   },
+   "growth": [
+    0.003007095887543894,
+    1.0
+   ]
+  },
+  "x10_n3_E0_p0.75_o20": {
+   "settings": {
+    "x": 10,
+    "n": 3,
+    "case": 0,
+    "p": 0.75,
+    "o": 20.0
+   },
+   "measures": {
+    "T_six_0.5": {
+     "p10_p50_p90": [
+      9.0,
+      10.0,
+      11.0
+     ],
+     "never_share": 0.0
+    },
+    "T_six_0.9": {
+     "p10_p50_p90": [
+      13.0,
+      14.0,
+      16.0
+     ],
+     "never_share": 0.0
+    },
+    "T_six_1": {
+     "p10_p50_p90": [
+      14.0,
+      15.0,
+      17.0
+     ],
+     "never_share": 0.01
+    },
+    "T_all_0.5": {
+     "p10_p50_p90": [
+      47.0,
+      48.0,
+      49.0
+     ],
+     "never_share": 0.68
+    },
+    "T_all_0.9": {
+     "p10_p50_p90": null,
+     "never_share": 1.0
+    },
+    "T_all_1": {
+     "p10_p50_p90": null,
+     "never_share": 1.0
+    },
+    "fill": {
+     "p10_p50_p90": [
+      5.0,
+      6.0,
+      8.0
+     ],
+     "never_share": 0.0
+    },
+    "s_fill": {
+     "p10_p50_p90": [
+      3.0,
+      3.0,
+      4.0
+     ],
+     "never_share": 0.0
+    },
+    "l_fill": {
+     "p10_p50_p90": [
+      5.0,
+      6.0,
+      8.0
+     ],
+     "never_share": 0.0
+    },
+    "fund_failure_share": 0.03,
+    "fund_closed_share": 0.97,
+    "closure_75_met": true,
+    "refund_unpaid_share": 0.03,
+    "cost_unpaid_share": 0.01,
+    "s_empty_share": 0.1,
+    "l_backstop_share": 0.075,
+    "l_backstop_years_mean": 0.09,
+    "l_backstop_draw_mean": 12.986680700090297,
+    "unpaid_gbp_bn_sum_mean": 18.02465540518189,
+    "political_failure_share": 0.93,
+    "political_75_line_met": false,
+    "political_years_mean": 45.465,
+    "political_gbp_bn_sum_mean": 21090.09979755342,
+    "paused_paths_share": 0.93,
+    "paused_years_mean": 58.305,
+    "longest_pause_median": 63.0,
+    "l_below_share": 1.0,
+    "s_below_years_mean": 3.345,
+    "start_never_share": 0.0,
+    "paused_year_share_mean": 0.58305,
+    "n_binds_share_mean": 0.8313499999999999,
+    "D_over_3A_max_median": 1.771029328869469,
+    "cap_violations": 0,
+    "phi_six_end_mean": 0.9990000000000001
+   },
+   "growth": [
+    0.003007095887543894,
+    1.0
+   ]
+  }
+ }
+}

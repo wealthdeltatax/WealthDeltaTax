@@ -34,11 +34,26 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** Block 0: branch `brief/237-wealth-growth`, report skeleton `results/wealth-growth/report.md`; read `results/rate-trace/report.md` and the 236r note (OA-20261202-03).
-- **Next:** Block 1: read `results/screening/sweep.py` and the return and consumption rows of `model-specs/inputs.md`; write the driver `results/wealth-growth/run.py` with the calibration of the extra holding gain per case. Block 2: runs. Block 3: report.
-- **Decisions:** none yet.
-- **Gotchas:** shallow clone: set `NPY_DISABLE_CPU_FEATURES=X86_V4` before numpy; run each test suite as its own process.
-- **Resume:** `git checkout brief/237-wealth-growth`; continue at Block 1.
-- **Not run:** everything (no code yet).
-- **State:** in progress (block 0)
+- **Done:** Blocks 0 to 3: driver `results/wealth-growth/run.py`, 12 runs (flat, central, high, 0.3/0.7/1.6% growth map, yield10/25 and growth-matched all-class cases, high with the fund return moving), `tables.py`, `report.md`, equality check, `tests/project`.
+- **Next:** guru review after merge.
+- **Decisions:** (1) Override = driver patch of `arm.household_inputs`, nothing under `model/`. (2) The fund's safe return is held at its 217c value in all cases except `high_fundmoves`. (3) x grid 1 to 10 at E0, n 3, p 0.75, o 20. (4) Growth target = median over paths of ln(R10/R1)/90, R the mean payer wealth over GDP in years 91 to 100 and 1 to 10, calibrated at x 5%. (5) Extra gains needed: 1.82 pp (central) and 3.58 pp (high), more than 235c's 1.26 and 2.26 (tax drag and saving ratios are in the run).
+- **Gotchas:** shallow clone: set `NPY_DISABLE_CPU_FEATURES=X86_V4`; `sweep_series3.py` rewrites `sys.argv` at import, so `run.py` parses its own arguments first.
+- **Resume:** `git checkout brief/237-wealth-growth`.
+- **Not run:** central case with the fund return moving; the 1.1% route by yield reinvestment (needs most of the yield); any x finer than integer; more than 200 paths.
+- **State:** done
 <!-- progress:end -->
+
+```
+Change report
+- Task: 237c wealth that outgrows GDP (screening rerun, no model change)
+- Files changed: results/wealth-growth/run.py (driver: calibrated extra holding gain, runs one case over x 1 to 10), tables.py (tables and equality check), report.md, boundary.csv, base_point.csv, wealth_by_decade.csv, equality.json, calibration.json, <case>_points.json / _paths.npz / _series.npz for 12 cases; this brief.
+- What is different now: the receipts-side question has an answer. With wealth over GDP growing 1.1% a year the 75% boundary x moves from 2 to 5 and the failure share at x 5% falls from 75% to 22%; at 2.1% it is 0%. At x 5% the paths with a political failure are exactly the paths where L empties after the fill, and D is unchanged by the cases, so the failure is the receipts side. L stops draining between 1.1% and 1.6% a year on this grid.
+- New or changed interfaces: none (run.py: `python -I results/wealth-growth/run.py --case <flat|central|high|g<PCT>|yield10|yield25|match10|match25|high_fundmoves>`).
+- Acceptance criteria: three cases, x 1 to 10 (includes 1, 2, 5, 10), base point detail, one boundary table: met. L drain in the high case and where it stops: met (none at 2.1%; between 1.1% and 1.6%; grid is coarse). Equality of flat with 217c: met, 0 of 340 headline measures differ, 140 of 140 shared quantile series and 410 of 410 per-path arrays identical.
+- Deviations from the brief: the extra gain is 1.82 and 3.58 pp, not 235c's 1.26 and 2.26 (the calibration to the realised median growth is what the brief asks for; 235c's arithmetic omits the tax's drag). x grid is 1 to 10, wider than the brief's four. Extra cases (0.3, 0.7, 1.6%) added to locate where the drain stops.
+- Risks / follow-ups: 200 paths; the 2.1% case reaches payer wealth of 39 times GDP by year 100, so late-year levels are arithmetic, not forecast. The waterfall's s_empty and L-backstop shares are not monotone across cases and were not diagnosed. Whether growth of 1.1% a year is plausible for the payers' wealth is the author's call (236r).
+- Instruction friction: none
+- Verification: `tests/project` 93 passed; check_agent_docs and build_lane_plan --check run clean; equality check as above; calibration realised growth within 0.01 pp of every target. Not run: `rough` (no model code touched); CI `fast` and `speed` start on the pull request, not read.
+- Overview sections likely needing an update: the screening and receipts-side findings (political failure is L emptying; boundary by growth).
+- Commit / branch: brief/237-wealth-growth
+```

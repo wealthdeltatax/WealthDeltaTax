@@ -1,0 +1,19 @@
+{
+ "headline_measures_compared": 340,
+ "headline_measures_differing": 0,
+ "q": {
+  "compared": 140,
+  "identical": 140,
+  "not_in_old": 150
+ },
+ "mean": {
+  "compared": 0,
+  "identical": 0,
+  "not_in_old": 100
+ },
+ "paths": {
+  "compared": 410,
+  "identical": 410,
+  "not_in_old": 0
+ }
+}
