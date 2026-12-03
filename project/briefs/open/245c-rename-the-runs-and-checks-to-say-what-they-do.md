@@ -43,11 +43,11 @@ Whether to keep the word "fast" for the standard checks if a later brief cuts th
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** block 0 (branch brief/245c-rename-runs, inventory skeleton)
-- **Next:** block 1 inventory (workflow, run.py, run_suites, markers, ledger); save a baseline `rough` outputs.json first
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** in progress (block 0)
+- **Done:** block 0 (branch, skeleton); block 1: `results/naming/inventory.md` (sizes, jobs incl. `split-o1e`, inputs, test groups, markers, corrections); baseline `rough` outputs.json saved in the session scratch dir (`rough_before/`, commit before any change).
+- **Next:** block 2: workflow renames with deprecated input aliases, `run.py` size alias, `docs_only.py` (both job names) and its test, tests that read names; then block 3 docs and the table; block 4 proof (rough cmp, PR, dispatch).
+- **Decisions:** (author, 2026-12-03) edit `project/tools/docs_only.py` to accept the old and the new job name: a Touches extension the author approved. `run.size` is written to a file only for `rough`, so the size rename reaches no output file or validator rule; alias normalised in `run.setup` so the studies that pass `size='final'` keep working. `quick`, `rough`, `smoke` keep their names (accurate). Split stage jobs keep their ids and names; `full-run` names the run, not a job.
+- **Gotchas:** `fast` also runs on every dispatch; its name is read by `docs_only.py` and by `test_docs_only.py`; the `run_accept` test regex reads the input description.
+- **Resume:** read `results/naming/inventory.md` section 6 for the names.
+- **Not run:** CI, rough after, dispatch proof, model suite.
+- **State:** in progress (block 1 done)
 <!-- progress:end -->
