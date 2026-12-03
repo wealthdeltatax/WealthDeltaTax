@@ -1,0 +1,44 @@
+{
+ "flat0_vs_237c_flat": {
+  "case": "flat0",
+  "stored": "results/wealth-growth/flat_points.json",
+  "compared": 430,
+  "differ": 1,
+  "differences": [
+   {
+    "x": 5,
+    "measure": "D_over_3A_max_median",
+    "stored": 1.6108202055251033,
+    "here": 1.6104466180237362
+   }
+  ]
+ },
+ "flat0_vs_247c_s0": {
+  "case": "flat0",
+  "stored": "results/reinvest/s0_points.json",
+  "compared": 430,
+  "differ": 0,
+  "differences": []
+ },
+ "central237_vs_237c_central": {
+  "case": "central237",
+  "stored": "results/wealth-growth/central_points.json",
+  "compared": 430,
+  "differ": 1,
+  "differences": [
+   {
+    "x": 10,
+    "measure": "n_binds_share_mean",
+    "stored": 0.6786,
+    "here": 0.6786500000000001
+   }
+  ]
+ },
+ "s50_vs_247c_s50": {
+  "case": "s50",
+  "stored": "results/reinvest/s50_points.json",
+  "compared": 430,
+  "differ": 0,
+  "differences": []
+ }
+}
