@@ -35,11 +35,24 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** hold
+- **Done:** driver `results/reinvest/run.py` (s 0 to 100 step 10, plus s 100 with `--fund-moves`), `tables.py`, `report.md`, CSVs. Realised growth −0.07% (s 0) to 2.62% (s 100); boundary x 2.2 to 6.7; success at x 5% 25% to 83%.
+- **Next:** the author picks the default s (the report gives s of about 51 for the 1.1% central, about 85 for the 2.1% high, 100 above the high case); guru reads the three open points under Risks.
+- **Decisions:** the fund's safe return held at its 217c value (it changes no measure, checked at s 100); s is a driver override of `arm.household_inputs`, nothing under `model/`.
+- **Gotchas:** on main after 241c, s 0 differs from the stored 217c run in 1 of 340 headline measures and 40 per-path arrays (floor 1e-7); with the old floor 0 differences.
+- **Resume:** none.
+- **Not run:** more seeds or paths; other classes for the yield; the full model_v3 test suite (not touched).
+- **State:** ready
 <!-- progress:end -->
+
+Change report
+- Task: 247c reinvest the yield, 0 to 100% of the yield (study driver, report, csv)
+- Files changed: `results/reinvest/run.py` (sweep driver); `results/reinvest/tables.py` (tables and equality check); `results/reinvest/report.md` (findings); `results/reinvest/*.csv`, `equality.json` (tables); `results/reinvest/s<PCT>_{points.json,paths.npz,series.npz,factors.csv}` and the `s100_fundmoves_*` set (run outputs); this brief.
+- What is different now: the effect of reinvesting a share s of the regime yield (net financial and pension) on wealth over GDP, the 235c factors, M1a, D, L, the 75% boundary, fund failure and P14, for s = 0 to 100%.
+- New or changed interfaces: `python -I results/reinvest/run.py [--s ..] [--paths N] [--workers N] [--fund-moves]` and `tables.py`. Nothing under `model/`.
+- Acceptance criteria: (1) s = 0 equals 217c: **partly met**. 0 differences at the 217c commit floor (1e-12, checked by rerun); on current main (241c floor 1e-7) 1 of 340 headline measures (`D_over_3A_max_median` x 5%, 2e-4 relative) and 40 of 410 per-path arrays differ by up to 1e-4 relative, no failure or P14 measure. (2) Growth per s against 236r and factors by decade per s: met (`summary.csv`, `factors_by_decade.csv`). (3) L to zero, boundary, tax base per s: met (`summary.csv`, `boundary.csv`, `measures_by_decade.csv`, factors file has payers and rate). (4) Unexpected arm behaviour listed: met (report, five items).
+- Deviations from the brief: none.
+- Risks / follow-ups: one seed, 200 paths, directional only. s 100 overshoots the 236r high case (2.62% against 2.1%). Possible double counting of retained yield under convention A (not separated). F4 falls to 0.11 at s 100 late and its cause is not traced. The yield route's boundary is below 237c's all-class case at equal growth (3.2 against 5.2 at 1.1%), not decomposed.
+- Instruction friction: none.
+- Verification: `python -m pytest tests/project -q` 102 passed; `check_agent_docs.py` and `build_lane_plan.py --check` clean; s 0 equality as above; s 10 equals 237c `yield10`; P14c equals `raw.r['P3']` (diff 0.0); factor identity asserted in the driver. Not run: more seeds.
+- Overview sections likely needing an update: the screening/results index for 247c; the default-yield question awaits the author.
+- Commit / branch: see the PR, branch `brief/247-reinvested-yield-default`.

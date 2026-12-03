@@ -1,0 +1,3 @@
+case,fail_x1,fail_x2,fail_x3,fail_x4,fail_x5,fail_x6,fail_x7,fail_x8,fail_x9,fail_x10,fund_fail_x10
+safe return held,0.0,0.015,0.045,0.1,0.17,0.195,0.27,0.375,0.41,0.47,0.03
+safe return moves,0.0,0.015,0.045,0.1,0.17,0.195,0.27,0.375,0.41,0.47,0.03
