@@ -33,11 +33,26 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** block 0 (branch, skeleton); block 1: driver `results/boundary/boundary.py` (reuses sweep.py, sweep_series2/3 unchanged), wiring check reproduces 217c exactly (0 differences in 6 of 6 points, 200 paths); block 2: the run, 3 seeds x (E0 at 9 x + E1 at 3 x) x 1,000 paths = 36 points, 141 s on 2 workers, files 2.7 MB.
-- **Next:** `analyse.py` (boundary x, bootstrap interval, seed comparison, 200-path agreement), fill `report.md`, `tests/project`, change report, PR.
-- **Decisions:** seeds 20261118 (217c), 20261125, 20261202; E1 run at all three seeds (cheap); boundary by linear interpolation of the pooled political success, interval by a path bootstrap (CRN: paths resampled jointly across x within a seed).
-- **Gotchas:** 1,000 paths at seed 20261118 is a fresh sample, not an extension of the 200-path one (ar1_paths draws a row of paths per year).
-- **Resume:** `NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/boundary/boundary.py --workers 2` (141 s) rebuilds the three data files.
-- **Not run:** rough (nothing under model/ touched).
-- **State:** in progress (block 3: analysis)
+- **Done:** all blocks: driver, 36-point run (3 seeds x 12 points x 1,000 paths), analysis, report, `tests/project`.
+- **Next:** pull request; merge when `fast` passes.
+- **Decisions:** seeds 20261118 (217c), 20261125, 20261202; E1 run at all three seeds; boundary by linear interpolation of the pooled share, interval by a path bootstrap (paths resampled within seed, jointly across x).
+- **Gotchas:** the 1,000 paths at the 217c seed are a fresh draw, not an extension of the 200.
+- **Resume:** `NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/boundary/boundary.py --workers 2` (141 s), then `python -I results/boundary/analyse.py`.
+- **Not run:** `rough` and the model suites (nothing under `model/` changed; main's new commits touch no `model/` or `tests/` path).
+- **State:** done, awaiting CI
 <!-- progress:end -->
+
+```
+Change report
+- Task: 239c, locate the political-success boundary at 1,000 paths
+- Files changed: results/boundary/boundary.py (driver, reuses sweep.py and sweep_series2/3 unchanged); analyse.py (boundary, bootstrap, seeds, 217c agreement); report.md; tables.md and boundary.json (generated); boundary_points.json, boundary_paths.npz, boundary_series.npz, repro217_points.json (data, 2.8 MB); this brief (progress block, report)
+- What is different now: household E0 boundary on the 75% political line is x = 2.26% (95% interval 2.21 to 2.31%), from 3 seeds x 1,000 paths; the 200-path bracket (2 to 3%) is replaced by a located value
+- New or changed interfaces: none (results scripts only)
+- Acceptance criteria: boundary x and interval stated, seeds compared (single-seed 2.323, 2.214, 2.239; SD 0.057 against bootstrap SE 0.048; seed equality not rejected at any of 9 x) MET; 200-path points agree with 217c within noise: political success 8 of 8, fund failure 8 of 8, T six 0.9 8 of 8 (exact binomial p >= 0.05; driver reproduces 217c with 0 differences in 6 of 6) MET; size 2.8 MB and time (7.7 s per point, 47 s per seed, 141 s total on 2 workers) reported MET
+- Deviations from the brief: E1 run at all three seeds, not only one; x grid 1 to 10 as the brief says (9 points: 1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 10)
+- Risks / follow-ups: interval is sampling error only; one schedule, o 20 bp (217c: o 55 moves the boundary below 2%); a rerun after 237c is 141 s; an x = 2.25 point would pin the crossing directly (PCHIP and linear differ by 0.002)
+- Instruction friction: none
+- Verification: boundary.py --repro (0 differences in 6 points); tests/project 93 passed; check_agent_docs.py and build_lane_plan.py --check clean; rough not run (nothing under model/ touched)
+- Overview sections likely needing an update: the screening results line (boundary located at 2.26%)
+- Commit / branch: brief/239c-boundary-1000-paths
+```
