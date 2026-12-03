@@ -1,6 +1,6 @@
 # 253: A council that does more than cut the rate: pace governor, pause level, target, slope (the 2 by 2)
 
-- **Status:** ready
+- **Status:** review
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3
@@ -37,3 +37,13 @@ Reversing already replaced taxes; adjusting the reserve unit A; a model of the c
 
 ## Report back
 Change report as in `AGENTS.md`, with the Actions run ids.
+
+## Implementation notes
+Change report
+- Task: brief 253c, a council that does more than cut the rate (the 2 by 2).
+- Files changed: `results/council-two/council_two.py` (driver: council hook G1 to G4, G5 replay, adverse overrides, 247c override, checks), `results/council-two/tables.py`, `results/council-two/report.md` (design and checks; results pending); `.github/workflows/council-two.yml` (study) and `council-two-read.yml` (prints the artifact in a log; its RUN_ID is to be set to the study run).
+- What is different now: the study is written and started on Actions; no result is read yet.
+- New or changed interfaces: none (nothing under `model/`).
+- Acceptance criteria: cases, adverse scenarios, plain statements: NOT MET YET (the run has not been read). Wrapper checks: run by hand once at 200 paths: P0 at s 50 equals the 247c point (0 fields, 0 aggregates differ at x 2 to 8); constant mu equals the halved schedule (0); truncated rows equal the full run (0); each rule set never to bind equals P0 (0). The Actions run repeats them. No stored s = 85 point exists.
+- Deviations from the brief: G5 at x of 3, 5, 8 only (adverse at x 5), for cost; G1's projected L uses the residual cash (the hook does not see receipts and refunds apart); the adverse scenarios hit the taxed base and the fund's assets together.
+- Risks / follow-ups: study run id and `standard-checks` run id: started, not read. The workflows and the lane plan are outside `Touches`: NEEDS THE AUTHOR. After the run is green: set RUN_ID in `council-two-read.yml`, read the artifact, write the results and the plain statement per economic case into `report.md`.
