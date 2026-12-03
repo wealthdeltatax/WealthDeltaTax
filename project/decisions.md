@@ -746,3 +746,5 @@ W4 (116c) found the design note wrong on one point: the sale routes did not cap 
 - 2026-12-03: author rulings: the headline for 1.1% growth quotes the range (net financial and pension 3.2 to all classes 5.0); no fixed target pace is set (judge by delivered replacement); a long wealth stall is designed for as a graceful slowdown (fund solvent, commitments pause cleanly), not required to meet 75%. 255c written (the corrected shares s about 71 and 100, headline boundary and council, with graceful-slowdown measures), agent 3.
 
 - 2026-12-03: 251c and 253c retired and merged (PRs 43, 42; 253c's lane-plan.html conflict resolved by regenerating it). 255c released (Needs none).
+
+- 2026-12-03: P14a to P14d adopted into the metric register as proposed by 240c (author agreed); P3 reworded (cumulative unmet replacement in % of GDP-years; P11 counts paths where it is zero). P11 stays the binary headline.

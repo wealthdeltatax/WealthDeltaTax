@@ -270,7 +270,7 @@ Entry format, newest at the bottom:
 - Where: `model-specs/metrics.md` (P3, P11; the author's file, not edited); numbers in `results/screening/report_series4.md`
 - Problem: P11 is binary (any unmet replacement in 100 years) and saturates: 331 of 400 distinct screening settings have 90% or more of paths failing, with the mean unmet share of committed replacement from 35% to 60%. P3 in `metrics.md` still carries the pre-waterfall wording; in the code `P3` is the cumulative unmet replacement in percent of GDP-years. Proposed: keep P11 as the headline and add P14 beside it, each reported as p10, median, p90 over failing paths and over all paths, plus the never-share (1 - P11). P14a unmet years: sum_t 1[U_t > 0], years 0 to 100. P14b unmet share of committed: sum U_t / sum D_t, share 0 to 1. P14c cumulative shortfall: sum_t 100 U_t / GDP_t (the code's P3), percent of GDP-years. P14d timing: first unmet year min{t : U_t > 0}, and the share of years 71 to 100 with U_t > 0. U_t = `fund['unmet']`, D_t = replacement due `fund['D']`. No new line is proposed; whether a size line is wanted is the author's decision.
 - Suggested lane: g
-- Status: open
+- Status: done (guru, 2026-12-03: P14a to P14d added to `model-specs/metrics.md` after P13, P3 reworded to the cumulative unmet replacement in % of GDP-years; `data/input-register/metrics.json` regenerated with `model/tools/build_metrics.py` (56 metrics); the count in `tests/model/data/test_build_metrics.py` changed from 52 to 56; the manifest `outputs.yml` is not changed, so P14 is cited by no output yet)
 
 
 ### O7 manifest unit says percentage points but the cells are declaration ratios
