@@ -294,3 +294,10 @@ Entry format, newest at the bottom:
 - Problem: a run of the unchanged screen path at the 217c point differs from the stored per-path records in four fields (`dL_S`, `dL_repl`, `cost_paid`, `D_over_3A_max`) on one path of 200, at every x tested; every aggregate measure is identical except `D_over_3A_max_median` at x = 5. The commit before 241c reproduces the stored file with 0 differences. Any later study that states "equals 217c, 0 differences" cannot, until the points are regenerated or the check is written against the aggregate measures. Also: a brief that scales the wealth tax rate by a multiplier should cap it at 1/tau_m (1.111 here), not 1.5: above that the top marginal rate exceeds 100% of the gain and I1 fails (249c).
 - Suggested lane: g
 - Status: open
+
+### Run the corrected reinvestment cases (s about 71 and 100) at 1,000 paths, three seeds
+- Found by: code / 251c, 2026-12-03
+- Where: `results/double-count/corrected.py` (254c), `results/headline-cases/run.py` (251c driver)
+- Problem: 251c ran the 247c route (which 254c shows double counts) at 1,000 paths; the corrected s of about 71 (1.1%) and about 100 (2.1%) exist only as 254c's 200-path, one-seed reruns (boundary 3.11 to 3.21 and 4.69 to 5.06). The headline cases can only be quoted from those, without an interval. The 251c driver can wrap the corrected hook (about 15 minutes on Actions for two cases, three seeds).
+- Suggested lane: c
+- Status: open

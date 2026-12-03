@@ -1,0 +1,28 @@
+s,x,success_247c_200,how,success_1000x3,diff_points,binom_p,agrees
+0,1,0.99,measured,0.9967,-0.67,0.144,True
+0,2,0.815,measured,0.8177,-0.27,0.927,True
+0,3,0.54,measured,0.578,-3.8,0.283,True
+0,4,0.4,measured,0.3783,2.17,0.56,True
+0,5,0.25,measured,0.2433,0.67,0.805,True
+0,6,0.195,measured,0.169,2.6,0.345,True
+0,7,0.125,measured,0.1237,0.13,0.915,True
+0,8,0.08,measured,0.0833,-0.33,1.0,True
+0,10,0.045,measured,0.0447,0.03,0.865,True
+50,1,1.0,measured,0.9993,0.07,1.0,True
+50,2,0.9,measured,0.9203,-2.03,0.294,True
+50,3,0.79,measured,0.7917,-0.17,0.931,True
+50,4,0.6,measured,0.659,-5.9,0.086,True
+50,5,0.525,measured,0.551,-2.6,0.478,True
+50,6,0.455,measured,0.4467,0.83,0.831,True
+50,7,0.395,measured,0.369,2.6,0.464,True
+50,8,0.315,measured,0.2963,1.87,0.588,True
+50,10,0.225,measured,0.193,3.2,0.245,True
+85,1,1.0,interpolated (mean of s 80 and 90),0.9997,0.03,,
+85,2,0.9625,interpolated (mean of s 80 and 90),0.9707,-0.82,,
+85,3,0.905,interpolated (mean of s 80 and 90),0.9263,-2.13,,
+85,4,0.835,interpolated (mean of s 80 and 90),0.8583,-2.33,,
+85,5,0.77,interpolated (mean of s 80 and 90),0.792,-2.2,,
+85,6,0.69,interpolated (mean of s 80 and 90),0.714,-2.4,,
+85,7,0.6,interpolated (mean of s 80 and 90),0.6473,-4.73,,
+85,8,0.5425,interpolated (mean of s 80 and 90),0.5747,-3.22,,
+85,10,0.445,interpolated (mean of s 80 and 90),0.4207,2.43,,

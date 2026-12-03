@@ -1,0 +1,4 @@
+case,growth_median_pct,growth_mean_pct,boundary_x_pct,boundary_95,years_to_replace_at_boundary,success_x5_pct,success_x5_95,fund_failure_x5_pct,fund_failure_x5_95,L_zero_share_year100_x5_pct,L_over_Lstar_median_dec1_dec5_dec10_x5,fill_year_x5
+0% of the yield reinvested,-0.0576,0.008,2.256,2.203 to 2.311,44.3,24.3,22.8 to 25.9,0.73,0.48 to 1.11,66.6,1.01/2.28/0.00,5/6/8
+50% of the yield reinvested,1.0759,1.1504,3.284,3.184 to 3.387,30.4,55.1,53.3 to 56.9,1.53,1.15 to 2.04,19.8,1.00/5.69/4.96,5/6/8
+85% of the yield reinvested,2.1427,2.1966,5.588,5.388 to 5.763,17.9,79.2,77.7 to 80.6,1.17,0.84 to 1.62,3.4,0.99/7.93/22.70,5/6/8
