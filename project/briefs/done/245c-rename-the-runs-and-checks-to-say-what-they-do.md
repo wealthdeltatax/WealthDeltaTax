@@ -1,6 +1,6 @@
 # 245: Rename the runs, jobs and sizes so each name says what it does
 
-- **Status:** ready
+- **Status:** done; retired 2026-12-03 (jobs, inputs and the full size renamed, old inputs kept as aliases; merged PR 36, run ids 47093657790 and 47093899040)
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 2

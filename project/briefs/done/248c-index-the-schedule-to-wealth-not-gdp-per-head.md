@@ -1,6 +1,6 @@
 # 248: Does the schedule's index explain the falling rate? Test other indexations of the wealth thresholds
 
-- **Status:** ready
+- **Status:** done; retired 2026-12-03 (only fixed real pounds (no indexation) keeps the rate up; wealth-linked indexes are worse for receipts; merged to main)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 1

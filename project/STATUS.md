@@ -9,12 +9,12 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 <!-- agents:start -->
 | Agent | Now | Next |
 |---|---|---|
-| Agent 1 (guru prime) | 250c (repo size audit) written, no agent yet; 245c to 249c handed out | read 245c to 249c as they land |
-| Agent 2 | 246c (Does phase two) |  |
-| Agent 3 | 248c (Does the schedule's index explain the fall…) |  |
+| Agent 1 (guru prime) | 245c to 248c retired; 249c waits for its Actions run; 250c to agent 6 | read 249c when the run is done; write follow-ups from 246c to 248c if the author wants |
+| Agent 2 | free |  |
+| Agent 3 | free |  |
 | Agent 4 | 249c (Fixed parameters, a slow start for the wea…) |  |
-| Agent 5 | 247c (Reinvest the yield) |  |
-| Agent 6 | 245c (Rename the runs, jobs and sizes so each na…) |  |
+| Agent 5 | free |  |
+| Agent 6 | 250c (Repo size and history audit, with cleanup…) |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
@@ -27,6 +27,8 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Full run 4 (46885921300) read 2026-12-02; full run 5 (47048793126) read 2026-12-03 and recorded in `results/final-run/2026-12-03-run5/`. No run open. 241c's `fast` 47048711124 and `speed` 47048757466 were started, not read.
 
 ## Recently done
+- 2026-12-03: 245c, 246c, 247c, 248c retired (PRs 36, 35, 34 merged; 248c on main). 245c: runs renamed (`standard-checks`, `timing-check`, `rough-run`, `full-run`; size `final` is `full`), old inputs kept as aliases. 246c: phase two is about a third of the failures, not most (x 5%: 75% fails now, 51% with the six only); boundary 2.24 to 2.51 with the six only. 247c: reinvest sweep 0 to 100% done; default stays with the author; possible double counting of retained yield at s above 0 to check. 248c: only fixed real pounds keeps the rate up; wealth-linked indexes are worse for receipts than GDP per head. Equality with 217c differs by one path since 241c in 246c and 247c: accepted.
+- 2026-12-03: new test rule: no test suite or `rough` locally; every test runs on GitHub Actions; an agent that needs a result ends its chat and the author restarts it (AGENTS.md Tests rule 2). 249c (agent 4) waits on Actions run 47097439863 (council rule), started, not read. 250c (repo size audit) to agent 6.
 - 2026-12-03: 250c (repo size and history audit, analysis only) written, no agent yet; no new file rule until it reports; LFS maybe later (author).
 - 2026-12-03: 237c, 239c, 241c, 242c, 244c retired (PRs 31, 29, 30, 33 merged). 237c: wealth growth of 1.1%/yr moves the 75% boundary from x about 2% to about 5%. 239c: boundary x = 2.26% at 1,000 paths. 241c: I1 fix; run 5 has all five points, 0 of 5 met target. 242c: dashboard All outputs tab. 244c: L drain is real depletion from committed replacement; the base fund already earns the taxpayer market path, so the 244c brief premise was wrong. Briefs 245c to 249c assigned to agents 6, 2, 3, 4, 5 (246c to 2, 248c to 3, 249c to 4, 247c to 5, 245c to 6).
 - 2026-12-02: briefs 246c (phase two off or slower), 247c (reinvested yield; waits for 237c), 248c (index of the schedule), 249c (fixed parameters, phased start, stylised council rule) written from the author's views on the L drain. No agent assigned yet (all six busy).

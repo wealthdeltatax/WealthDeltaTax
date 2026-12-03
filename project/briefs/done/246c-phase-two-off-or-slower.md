@@ -1,6 +1,6 @@
 # 246: Does phase two (income tax, NICs, VAT) drive the L drain? Six taxes only, slower phase two, later phase two
 
-- **Status:** ready
+- **Status:** done; retired 2026-12-03 (phase two is about a third of the failures, not most; six only moves the 75 percent boundary from 2.24 to 2.51; merged PR 35; equality with 217c differs by one path since 241c, accepted)
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1

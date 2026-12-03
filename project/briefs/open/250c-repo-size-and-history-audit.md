@@ -1,7 +1,7 @@
 # 250: Repo size and history audit, with cleanup suggestions (analysis only)
 
 - **Status:** ready
-- **Agent:** none
+- **Agent:** 6
 - **Needs:** none
 - **Length:** 2
 - **Author/date:** K. Ogata with the guru, 2026-12-03

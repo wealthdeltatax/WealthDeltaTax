@@ -261,25 +261,21 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "246c (Does phase two)" },
-    { id: "3", name: "Agent 3", note: "248c (Does the schedule's index explain the fall…)" },
+    { id: "2", name: "Agent 2", note: "" },
+    { id: "3", name: "Agent 3", note: "" },
     { id: "4", name: "Agent 4", note: "249c (Fixed parameters, a slow start for the wea…)" },
-    { id: "5", name: "Agent 5", note: "247c (Reinvest the yield)" },
-    { id: "6", name: "Agent 6", note: "245c (Rename the runs, jobs and sizes so each na…)" },
+    { id: "5", name: "Agent 5", note: "" },
+    { id: "6", name: "Agent 6", note: "250c (Repo size and history audit, with cleanup…)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "" },
-    { id: "G", name: "Held", note: "250c (Repo size and history audit, with cleanup…)" }
+    { id: "G", name: "Held", note: "" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-    { id: "245c", lane: "6", at: 0, len: 2, st: "ready", t: "Rename the runs, jobs and sizes so each name says what it does", needs: [], why: "The names grew one brief at a time and several mislead: the `fast` job takes about 17 minutes, `quick` is a 1,000-path run that takes 20 to 30 minutes, the size called `final` is not the final (official) run (`--final` is), `speed` is a timing check, `split-proof` and `split-unsplit` do not say what they prove.", files: ".github/workflows/model-checks.yml, model/model_v3/run.py (s…" },
-    { id: "246c", lane: "2", at: 0, len: 1, st: "ready", t: "Does phase two (income tax, NICs, VAT) drive the L drain? Six taxes only, slower phase two, later phase two", needs: [], why: "In the base point demand D reaches 7.7% of GDP in decade 3 and 9.9% in decade 5 while receipts stall near 9%, and net M1 turns negative as phase two grows.", files: "results/phase-two/ (driver, report, small csv). Nothing unde…" },
-    { id: "247c", lane: "5", at: 0, len: 1, st: "ready", t: "Reinvest the yield: wealth that compounds (author's default), 0 to 100% of the yield", needs: [], why: "The household arm treats the yield on net financial wealth and pension as consumed, so those classes grow only 0.94% a year and wealth over GDP stays flat.", files: "results/reinvest/ (driver, report, csv). Nothing under model…" },
-    { id: "248c", lane: "3", at: 0, len: 1, st: "ready", t: "Does the schedule's index explain the falling rate? Test other indexations of the wealth thresholds", needs: [], why: "235c found the weighted rate on gains falls 21.9% to 10.5% because the schedule reads wealth over a GDP-per-head index and the top lines grow more slowly than that index, so they slide down the marginal-rate schedule (lines above about 3m pounds go from 24% of payer wealth to nil).", files: "results/index-sensitivity/ (driver, report, csv). Nothing un…" },
     { id: "249c", lane: "4", at: 0, len: 2, st: "ready", t: "Fixed parameters, a slow start for the wealth tax, and a stylised council rule (does L grow and then settle?)", needs: [], why: "The author's hypothesis: L never runs dry in reality.", files: "results/council-rule/ (driver, report, csv). Nothing under m…" },
-    { id: "250c", lane: "G", at: 0, len: 2, st: "ready", t: "Repo size and history audit, with cleanup suggestions (analysis only)", needs: [], why: "The repo's `.git` is about 357 MB and growing with every study (`results/screening/` alone holds about 45 MB of npz; `results/dashboard/index.html` is about 10 MB and is rebuilt often).", files: "results/repo-size/ only. No change to model/, .gitignore, wo…" }
+    { id: "250c", lane: "6", at: 0, len: 2, st: "ready", t: "Repo size and history audit, with cleanup suggestions (analysis only)", needs: [], why: "The repo's `.git` is about 357 MB and growing with every study (`results/screening/` alone holds about 45 MB of npz; `results/dashboard/index.html` is about 10 MB and is rebuilt often).", files: "results/repo-size/ only. No change to model/, .gitignore, wo…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });

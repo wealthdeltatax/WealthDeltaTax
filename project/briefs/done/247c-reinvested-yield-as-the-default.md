@@ -1,6 +1,6 @@
 # 247: Reinvest the yield: wealth that compounds (author's default), 0 to 100% of the yield
 
-- **Status:** ready
+- **Status:** done; retired 2026-12-03 (reinvest sweep 0 to 100 percent of the yield; merged PR 34; equality with 217c differs by one path since 241c, accepted; the default question stays with the author)
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 1

@@ -42,8 +42,8 @@
     "E": ""
   },
   "agent1": {
-    "now": "250c (repo size audit) written, no agent yet; 245c to 249c handed out",
-    "next": "read 245c to 249c as they land"
+    "now": "245c to 248c retired; 249c waits for its Actions run; 250c to agent 6",
+    "next": "read 249c when the run is done; write follow-ups from 246c to 248c if the author wants"
   },
   "todo": [
     {

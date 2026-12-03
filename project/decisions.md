@@ -732,3 +732,5 @@ W4 (116c) found the design note wrong on one point: the sale routes did not cap 
 
 
 - 2026-12-03: 237c, 239c, 241c, 242c, 244c retired. Run 5 recorded as not a baseline. 244c: the premise that the fund earns a safe return was wrong (I-D14f = 0, fund earns the taxpayer path); a safe fund is far worse (98.5% failure at x = 5). 245c and 247c released from hold; 245c to 249c assigned (246c agent 2, 248c agent 3, 249c agent 4, 247c agent 5, 245c agent 6).
+
+- 2026-12-03: 245c, 246c, 247c, 248c retired. 246c and 247c merged although equality with 217c differs by one path (cap dust, 241c floor): accepted, zero differences before 241c. New rule: all tests on GitHub Actions, agents run none locally and end their chat when they need a result (author). 249c not merged: results not read (Actions run 47097439863), workflow outside Touches. 250c assigned to agent 6.
