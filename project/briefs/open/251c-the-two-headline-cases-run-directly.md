@@ -30,3 +30,14 @@ Council rules (253c); the 237c gap (252c); double counting (254c); changing the 
 
 ## Report back
 Change report as in `AGENTS.md`.
+
+<!-- progress:start -->
+- **Done:** Block 0 to 1: driver `results/headline-cases/run.py` (reuses the 247c hooks and the 239c method; s of 0, 50, 85; x of 1 to 10, 13 values; 3 seeds; 1,000 paths; growth solve for 1.1% and 2.1%; rate trace at seed 1), `tables.py` (success and fund failure with Wilson, boundary with path bootstrap, growth, P14, series by decade, 247c comparison, equality with 239c, quotable table), workflows `headline-cases.yml` and `headline-cases-read.yml`. Local checks: 50-path and 100-path full grid ran; tables.py ran on the 100-path output; s 0 against 239c at 1,000 paths, seed 1, 8 points: 0 differences in measures and per-path arrays.
+- **Run:** study run id **47181318012** (Actions, "headline-cases study (251c)"), started 2026-12-03 19:06 UTC, **started, not read**. (The read workflow also fired on its first push with RUN_ID 0 and failed: expected, no artifact.)
+- **Next (after the run is green):** set RUN_ID in `.github/workflows/headline-cases-read.yml` to 47181318012 and push (starts the read job); write `results/headline-cases/report.md` from tables.md; commit the small csv/json (not the npz: they stay in the artifact `headline-cases-results`, see 250c); change report; PR; merge only if every criterion is met and `standard-checks` is green.
+- **Decisions:** (1) targets 1.1% and 2.1% (the 237c/236r measure); the brief's 1.06 and 2.12 shown beside them. (2) The s hitting each target is solved by secant at seed 1 and a case at that s is run only if s 50 or 85 misses by more than 0.1 points. (3) Per-path npz are not committed. (4) Series pooled across seeds as the mean of the per-seed quantiles.
+- **Gotchas:** `NPY_DISABLE_CPU_FEATURES=X86_V4`; the driver imports `results/reinvest/run.py` with `sys.argv` reset (it parses arguments at import); scipy is pinned in the workflow (not in model-checks).
+- **Resume:** `git checkout brief/251-headline-cases`.
+- **Not run:** nothing under `model/`; no tests locally (Tests rule 2); `standard-checks` starts on the pull request.
+- **State:** run started, not read
+<!-- progress:end -->
