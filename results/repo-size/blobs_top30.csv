@@ -1,0 +1,31 @@
+size_mb,disk_mb,path,first_commit,first_date,first_subject,blob,this_version_in_tree,path_in_tree_now
+52.89,3.04,model_new_2/wid_out/wid_long.csv,32751660,2026-11-15,second model uploaded as plain file,7ffa9c8d59,yes,no
+35.85,0.61,docs/research/data/129r/ukda_data_dictionaries/was_round_6_person_eul_april_2022_ukda_data_dictionary.rtf,dd6ec9db,2026-11-22,129r research,6af40a000a,yes,no
+33.24,33.24,model_new_2/audit_d0/Research/5a SaezZucman2016.zip,32751660,2026-11-15,second model uploaded as plain file,a0199a2271,no,no
+29.03,10.39,model_new_2/SS/sweep_out/all_windows.csv,32751660,2026-11-15,second model uploaded as plain file,6ed2929ff1,no,no
+26.19,0.27,docs/research/data/129r/ukda_data_dictionaries/was_round_5_person_eul_oct_2020_ukda_data_dictionary.rtf,dd6ec9db,2026-11-22,129r research,27cee299cd,yes,no
+21.95,19.49,model_new_2/audit_d0/Research/5c SaezZucman2016QJEAppendix.pdf,32751660,2026-11-15,second model uploaded as plain file,d1a8c93409,no,no
+20.19,0.21,docs/research/data/129r/ukda_data_dictionaries/was_round_7_person_eul_june_2022_ukda_data_dictionary.rtf,dd6ec9db,2026-11-22,129r research,40b0111c5b,yes,no
+18.19,0.18,docs/research/data/129r/ukda_data_dictionaries/was_wave_3_person_eul_oct_2020_ukda_data_dictionary.rtf,dd6ec9db,2026-11-22,129r research,698afd9974,yes,no
+16.3,0.18,docs/research/data/129r/ukda_data_dictionaries/was_wave_2_person_eul_nov_2020_ukda_data_dictionary.rtf,dd6ec9db,2026-11-22,129r research,480038e531,yes,no
+15.1,0.16,docs/research/data/129r/ukda_data_dictionaries/was_wave_5_person_eul_oct_2020_ukda_data_dictionary.rtf,dd6ec9db,2026-11-22,129r research,847cab682f,yes,no
+14.09,0.14,docs/research/data/129r/ukda_data_dictionaries/was_round_8_person_eul_may_2025_230525_ukda_data_dictionary.rtf,dd6ec9db,2026-11-22,129r research,fbeb22ee1e,yes,no
+13.55,0.13,docs/research/data/129r/ukda_data_dictionaries/was_wave_4_person_eul_oct_2020_ukda_data_dictionary.rtf,dd6ec9db,2026-11-22,129r research,c087b6c1ca,yes,no
+11.45,0.11,docs/research/data/129r/ukda_data_dictionaries/was_wave_1_person_eul_nov_2020_ukda_data_dictionary.rtf,dd6ec9db,2026-11-22,129r research,c2258a7f00,yes,no
+10.43,1.61,results/dashboard/index.html,44e66658,2026-12-03,feat(dashboard): All outputs tab for a full run (242c),bb9e899fb1,yes,yes
+10.08,0.01,results/dashboard/index.html,57c7263c,2026-12-02,feat(dashboard): Headline run tab and three-year mean of M1a (232c),18f19a0194,no,yes
+10.04,0.92,results/dashboard/index.html,a271c050,2026-12-02,"fix(dashboard): rebuild on the 233c series; S alone, S + L, corrected ",dbb25ff637,no,yes
+9.69,2.14,results/dashboard/index.html,752bc59b,2026-12-02,feat(results): provisional results dashboard (228c),26d93a468c,no,yes
+8.99,0.26,"model_new_2/audit_d0/Research/2a OECD Revenue Statistics, UK code 1200.csv",32751660,2026-11-15,second model uploaded as plain file,d548cfb6e0,no,no
+8.45,0.14,results/dashboard/index.html,55443be4,2026-12-02,"feat(dashboard): v2, household only, glossary, fund and revenue views ",b48a11802f,no,yes
+8.06,0.1,docs/research/data/129r/ukda_data_dictionaries/was_round_6_hhold_eul_april_2022_ukda_data_dictionary.rtf,dd6ec9db,2026-11-22,129r research,675c398136,yes,no
+5.58,5.27,Research/Final_The_IFS_Green_Budget_2025_full_report_amended 2.pdf,1aa69bd3,2026-11-18,uploaded new research,de46fb9e47,yes,no
+4.88,4.43,Research/Koster_How-do-households_Author.pdf,1aa69bd3,2026-11-18,uploaded new research,1a9b979db3,yes,no
+4.85,4.58,results/phase-two/phase_two_series.npz,0021cbea,2026-12-03,"feat(results): 246c phase two off or slower, report and tables",096b994584,yes,yes
+4.79,1.43,model/OUTPUTS/VAL/val_data.json,bffe2a49,2026-10-16,"started MODEL refactor, moved to new branch",99be2f1a7d,no,no
+4.67,0.64,model_new_2/wid_out/catalogue.csv,32751660,2026-11-15,second model uploaded as plain file,d98c8a8ddc,no,no
+4.62,0.07,docs/research/data/129r/ukda_data_dictionaries/was_round_8_hhold_eul_may_2025_230525_ukda_data_dictionary.rtf,dd6ec9db,2026-11-22,129r research,e35846d40c,yes,no
+4.57,0.07,docs/research/data/129r/ukda_data_dictionaries/was_round_7_hhold_eul_march_2022_ukda_data_dictionary.rtf,dd6ec9db,2026-11-22,129r research,84ae927618,yes,no
+4.05,0.22,literature/readable/data/129r/ukda_data_dictionaries/was_round_6_person_eul_april_2022_ukda_data_dictionary.rtf.md,9c96e779,2026-11-24,"refactor(160c): rewrite readers of the moved datasets, literature and ",607afba653,yes,no
+4.05,0.0,docs/research/readable/data/129r/ukda_data_dictionaries/was_round_6_person_eul_april_2022_ukda_data_dictionary.rtf.md,9de25a9e,2026-11-23,feat(readable): reading copies of the ODS and RTF files (130c block 3),05cdd34466,no,no
+3.96,2.67,results/screening/legacy_2_N_paths.npz,c83c969e,2026-12-02,"feat(results): 217c screening sweep, stage 2 (four families, 400 point",bcdb2445d9,yes,yes

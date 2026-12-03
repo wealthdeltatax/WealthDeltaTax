@@ -1,0 +1,845 @@
+{
+ "screening": {
+  "mb": 66.09,
+  "files": 67,
+  "ext_mb": {
+   ".npz": 64.08,
+   ".json": 1.85,
+   ".md": 0.12,
+   ".py": 0.05
+  },
+  "py": [
+   "sweep.py",
+   "sweep_series2.py",
+   "sweep_series3.py",
+   "sweep_series4.py",
+   "tables.py",
+   "tables2.py"
+  ],
+  "big": [
+   [
+    "household_2_N_paths.npz",
+    3.9
+   ],
+   [
+    "household_2_N_series.npz",
+    2.0
+   ],
+   [
+    "household_2_N_series2.npz",
+    1.9
+   ],
+   [
+    "household_2_N_series3.npz",
+    1.9
+   ],
+   [
+    "household_2_N_series4.npz",
+    1.1
+   ],
+   [
+    "household_2_O_paths.npz",
+    2.0
+   ],
+   [
+    "household_2_O_series.npz",
+    1.0
+   ],
+   [
+    "household_2_P_paths.npz",
+    2.9
+   ],
+   [
+    "household_2_P_series.npz",
+    1.5
+   ],
+   [
+    "household_2_P_series2.npz",
+    1.4
+   ],
+   [
+    "household_2_P_series3.npz",
+    1.4
+   ],
+   [
+    "household_2_X_series.npz",
+    3.3
+   ],
+   [
+    "household_2_X_series2.npz",
+    2.1
+   ],
+   [
+    "household_2_X_series3.npz",
+    1.8
+   ],
+   [
+    "household_paths.npz",
+    1.2
+   ],
+   [
+    "household_series.npz",
+    3.4
+   ],
+   [
+    "household_series2.npz",
+    2.2
+   ],
+   [
+    "household_series3.npz",
+    1.9
+   ],
+   [
+    "legacy_2_N_paths.npz",
+    4.0
+   ],
+   [
+    "legacy_2_N_series.npz",
+    2.0
+   ],
+   [
+    "legacy_2_O_paths.npz",
+    2.0
+   ],
+   [
+    "legacy_2_O_series.npz",
+    1.0
+   ],
+   [
+    "legacy_2_P_paths.npz",
+    3.0
+   ],
+   [
+    "legacy_2_P_series.npz",
+    1.5
+   ],
+   [
+    "legacy_2_X_series.npz",
+    3.4
+   ],
+   [
+    "legacy_paths.npz",
+    1.2
+   ],
+   [
+    "legacy_series.npz",
+    3.5
+   ]
+  ]
+ },
+ "reinvest": {
+  "mb": 21.73,
+  "files": 59,
+  "ext_mb": {
+   ".npz": 21.02,
+   ".json": 0.37,
+   ".csv": 0.31,
+   ".py": 0.02,
+   ".md": 0.01
+  },
+  "py": [
+   "run.py",
+   "tables.py"
+  ],
+  "big": [
+   [
+    "s0_series.npz",
+    3.3
+   ],
+   [
+    "s100_fundmoves_series.npz",
+    1.4
+   ],
+   [
+    "s100_series.npz",
+    1.4
+   ],
+   [
+    "s10_series.npz",
+    1.4
+   ],
+   [
+    "s20_series.npz",
+    1.4
+   ],
+   [
+    "s30_series.npz",
+    1.4
+   ],
+   [
+    "s40_series.npz",
+    1.4
+   ],
+   [
+    "s50_series.npz",
+    1.4
+   ],
+   [
+    "s60_series.npz",
+    1.4
+   ],
+   [
+    "s70_series.npz",
+    1.4
+   ],
+   [
+    "s80_series.npz",
+    1.4
+   ],
+   [
+    "s90_series.npz",
+    1.4
+   ]
+  ]
+ },
+ "wealth-growth": {
+  "mb": 19.5,
+  "files": 41,
+  "ext_mb": {
+   ".npz": 19.24,
+   ".json": 0.23,
+   ".py": 0.02,
+   ".md": 0.01,
+   ".csv": 0.0
+  },
+  "py": [
+   "run.py",
+   "tables.py"
+  ],
+  "big": [
+   [
+    "central_series.npz",
+    1.4
+   ],
+   [
+    "flat_series.npz",
+    3.3
+   ],
+   [
+    "g0.3_series.npz",
+    1.4
+   ],
+   [
+    "g0.7_series.npz",
+    1.4
+   ],
+   [
+    "g1.6_series.npz",
+    1.4
+   ],
+   [
+    "high_fundmoves_series.npz",
+    1.3
+   ],
+   [
+    "high_series.npz",
+    1.3
+   ],
+   [
+    "match10_series.npz",
+    1.4
+   ],
+   [
+    "match25_series.npz",
+    1.4
+   ],
+   [
+    "yield10_series.npz",
+    1.4
+   ],
+   [
+    "yield25_series.npz",
+    1.4
+   ]
+  ]
+ },
+ "dashboard": {
+  "mb": 15.55,
+  "files": 22,
+  "ext_mb": {
+   ".html": 10.43,
+   ".png": 5.04,
+   ".py": 0.03,
+   ".json": 0.03,
+   ".md": 0.02
+  },
+  "py": [
+   "build.py",
+   "check_headless.py"
+  ],
+  "big": [
+   [
+    "index.html",
+    10.4
+   ]
+  ]
+ },
+ "phase-two": {
+  "mb": 5.73,
+  "files": 10,
+  "ext_mb": {
+   ".npz": 5.53,
+   ".json": 0.15,
+   ".csv": 0.04,
+   ".py": 0.02,
+   ".md": 0.01
+  },
+  "py": [
+   "run.py",
+   "tables.py"
+  ],
+  "big": [
+   [
+    "phase_two_series.npz",
+    4.8
+   ]
+  ]
+ },
+ "household-arm-run": {
+  "mb": 4.85,
+  "files": 60,
+  "ext_mb": {
+   ".csv": 4.84,
+   ".md": 0.01
+  },
+  "py": [],
+  "big": []
+ },
+ "commitment-brake": {
+  "mb": 3.07,
+  "files": 7,
+  "ext_mb": {
+   ".npz": 2.93,
+   ".json": 0.1,
+   ".md": 0.02,
+   ".py": 0.01,
+   ".csv": 0.0
+  },
+  "py": [
+   "brake.py",
+   "tables.py"
+  ],
+  "big": [
+   [
+    "brake_paths.npz",
+    2.9
+   ]
+  ]
+ },
+ "boundary": {
+  "mb": 2.82,
+  "files": 9,
+  "ext_mb": {
+   ".npz": 2.69,
+   ".json": 0.09,
+   ".py": 0.02,
+   ".md": 0.01
+  },
+  "py": [
+   "analyse.py",
+   "boundary.py"
+  ],
+  "big": [
+   [
+    "boundary_series.npz",
+    2.0
+   ]
+  ]
+ },
+ "converge": {
+  "mb": 2.3,
+  "files": 12,
+  "ext_mb": {
+   ".npz": 2.29,
+   ".md": 0.0,
+   ".csv": 0.0
+  },
+  "py": [],
+  "big": []
+ },
+ "final-run": {
+  "mb": 1.94,
+  "files": 17,
+  "ext_mb": {
+   ".json": 1.9,
+   ".md": 0.04
+  },
+  "py": [],
+  "big": []
+ },
+ "057c-evidence": {
+  "mb": 1.9,
+  "files": 16,
+  "ext_mb": {
+   ".json": 1.89,
+   ".py": 0.01,
+   ".md": 0.0,
+   ".log": 0.0,
+   ".txt": 0.0
+  },
+  "py": [
+   "final1.py",
+   "keys.py",
+   "o1e.py",
+   "tc.py",
+   "time_ev.py"
+  ],
+  "big": []
+ },
+ "cell-baseline": {
+  "mb": 1.71,
+  "files": 5,
+  "ext_mb": {
+   ".csv": 1.69,
+   ".md": 0.03,
+   ".json": 0.0
+  },
+  "py": [],
+  "big": [
+   [
+    "cell_paths.csv",
+    1.5
+   ]
+  ]
+ },
+ "household-headline": {
+  "mb": 0.93,
+  "files": 18,
+  "ext_mb": {
+   ".csv": 0.5,
+   ".json": 0.39,
+   ".py": 0.03,
+   ".md": 0.02
+  },
+  "py": [
+   "part_a.py",
+   "part_a_148c.py"
+  ],
+  "big": []
+ },
+ "speedup": {
+  "mb": 0.88,
+  "files": 36,
+  "ext_mb": {
+   ".jsonl": 0.73,
+   ".md": 0.11,
+   ".json": 0.03,
+   ".py": 0.01,
+   ".csv": 0.0
+  },
+  "py": [
+   "rough_study.py"
+  ],
+  "big": []
+ },
+ "194c-final-run": {
+  "mb": 0.76,
+  "files": 2,
+  "ext_mb": {
+   ".json": 0.76
+  },
+  "py": [],
+  "big": []
+ },
+ "reserve-diagnostic": {
+  "mb": 0.56,
+  "files": 8,
+  "ext_mb": {
+   ".csv": 0.55,
+   ".md": 0.02
+  },
+  "py": [],
+  "big": []
+ },
+ "l-diagnostics": {
+  "mb": 0.54,
+  "files": 15,
+  "ext_mb": {
+   ".json": 0.26,
+   ".png": 0.2,
+   ".py": 0.03,
+   ".csv": 0.03,
+   ".md": 0.02
+  },
+  "py": [
+   "diag.py",
+   "tables.py"
+  ],
+  "big": []
+ },
+ "of1-ck1": {
+  "mb": 0.52,
+  "files": 12,
+  "ext_mb": {
+   ".csv": 0.5,
+   ".md": 0.02
+  },
+  "py": [],
+  "big": []
+ },
+ "f1-household": {
+  "mb": 0.31,
+  "files": 17,
+  "ext_mb": {
+   ".csv": 0.23,
+   ".md": 0.08
+  },
+  "py": [],
+  "big": []
+ },
+ "index-sensitivity": {
+  "mb": 0.29,
+  "files": 12,
+  "ext_mb": {
+   ".json": 0.21,
+   ".csv": 0.05,
+   ".py": 0.02,
+   ".md": 0.01
+  },
+  "py": [
+   "index_sens.py",
+   "tables.py"
+  ],
+  "big": []
+ },
+ "death-phases": {
+  "mb": 0.2,
+  "files": 25,
+  "ext_mb": {
+   ".csv": 0.12,
+   ".md": 0.08
+  },
+  "py": [],
+  "big": []
+ },
+ "household-vs-legacy": {
+  "mb": 0.19,
+  "files": 4,
+  "ext_mb": {
+   ".csv": 0.17,
+   ".md": 0.02
+  },
+  "py": [],
+  "big": []
+ },
+ "tornado": {
+  "mb": 0.11,
+  "files": 11,
+  "ext_mb": {
+   ".md": 0.08,
+   ".csv": 0.03,
+   ".json": 0.0
+  },
+  "py": [],
+  "big": []
+ },
+ "household-faults": {
+  "mb": 0.1,
+  "files": 8,
+  "ext_mb": {
+   ".csv": 0.06,
+   ".py": 0.03,
+   ".md": 0.01
+  },
+  "py": [
+   "faults.py"
+  ],
+  "big": []
+ },
+ "population": {
+  "mb": 0.09,
+  "files": 6,
+  "ext_mb": {
+   ".json": 0.06,
+   ".md": 0.02,
+   ".py": 0.01
+  },
+  "py": [
+   "block1.py",
+   "driver.py",
+   "tables.py"
+  ],
+  "big": []
+ },
+ "rate-trace": {
+  "mb": 0.06,
+  "files": 11,
+  "ext_mb": {
+   ".py": 0.02,
+   ".csv": 0.02,
+   ".md": 0.02,
+   ".json": 0.01
+  },
+  "py": [
+   "trace.py"
+  ],
+  "big": []
+ },
+ "household-arm-account": {
+  "mb": 0.05,
+  "files": 3,
+  "ext_mb": {
+   ".csv": 0.03,
+   ".md": 0.02
+  },
+  "py": [],
+  "big": []
+ },
+ "retired-tax-switch": {
+  "mb": 0.05,
+  "files": 3,
+  "ext_mb": {
+   ".csv": 0.03,
+   ".md": 0.01,
+   ".py": 0.01
+  },
+  "py": [
+   "realism.py"
+  ],
+  "big": []
+ },
+ "p-trace": {
+  "mb": 0.04,
+  "files": 3,
+  "ext_mb": {
+   ".json": 0.02,
+   ".md": 0.01,
+   ".py": 0.01
+  },
+  "py": [
+   "trace.py"
+  ],
+  "big": []
+ },
+ "195c-evidence": {
+  "mb": 0.04,
+  "files": 3,
+  "ext_mb": {
+   ".json": 0.04
+  },
+  "py": [],
+  "big": []
+ },
+ "returns": {
+  "mb": 0.03,
+  "files": 7,
+  "ext_mb": {
+   ".json": 0.02,
+   ".txt": 0.01,
+   ".md": 0.01
+  },
+  "py": [],
+  "big": []
+ },
+ "run-cost": {
+  "mb": 0.03,
+  "files": 5,
+  "ext_mb": {
+   ".md": 0.02,
+   ".json": 0.01
+  },
+  "py": [],
+  "big": []
+ },
+ "household-refunds": {
+  "mb": 0.03,
+  "files": 4,
+  "ext_mb": {
+   ".json": 0.02,
+   ".py": 0.01,
+   ".md": 0.0,
+   ".csv": 0.0
+  },
+  "py": [
+   "diagnostic.py"
+  ],
+  "big": []
+ },
+ "replacement-time": {
+  "mb": 0.03,
+  "files": 3,
+  "ext_mb": {
+   ".json": 0.01,
+   ".md": 0.01,
+   ".py": 0.0
+  },
+  "py": [
+   "early_check.py"
+  ],
+  "big": []
+ },
+ "split-run": {
+  "mb": 0.03,
+  "files": 1,
+  "ext_mb": {
+   ".md": 0.03
+  },
+  "py": [],
+  "big": []
+ },
+ "fund-waterfall": {
+  "mb": 0.02,
+  "files": 3,
+  "ext_mb": {
+   ".json": 0.01,
+   ".md": 0.01,
+   ".py": 0.0
+  },
+  "py": [
+   "early_check.py"
+  ],
+  "big": []
+ },
+ "household-arm-validation": {
+  "mb": 0.02,
+  "files": 3,
+  "ext_mb": {
+   ".md": 0.01,
+   ".csv": 0.01
+  },
+  "py": [],
+  "big": []
+ },
+ "153c-evidence": {
+  "mb": 0.02,
+  "files": 4,
+  "ext_mb": {
+   ".json": 0.02
+  },
+  "py": [],
+  "big": []
+ },
+ "fund-cap": {
+  "mb": 0.02,
+  "files": 4,
+  "ext_mb": {
+   ".md": 0.01,
+   ".json": 0.01,
+   ".py": 0.0
+  },
+  "py": [
+   "early_check.py"
+  ],
+  "big": []
+ },
+ "f1-diagnostic": {
+  "mb": 0.02,
+  "files": 1,
+  "ext_mb": {
+   ".md": 0.02
+  },
+  "py": [],
+  "big": []
+ },
+ "wealth-ratio-diagnostic": {
+  "mb": 0.02,
+  "files": 1,
+  "ext_mb": {
+   ".md": 0.02
+  },
+  "py": [],
+  "big": []
+ },
+ "naming": {
+  "mb": 0.01,
+  "files": 1,
+  "ext_mb": {
+   ".md": 0.01
+  },
+  "py": [],
+  "big": []
+ },
+ "household-arm-lien": {
+  "mb": 0.01,
+  "files": 1,
+  "ext_mb": {
+   ".md": 0.01
+  },
+  "py": [],
+  "big": []
+ },
+ "194c-evidence": {
+  "mb": 0.01,
+  "files": 3,
+  "ext_mb": {
+   ".json": 0.01
+  },
+  "py": [],
+  "big": []
+ },
+ "fund-running-cost": {
+  "mb": 0.01,
+  "files": 3,
+  "ext_mb": {
+   ".md": 0.01,
+   ".py": 0.0,
+   ".json": 0.0
+  },
+  "py": [
+   "early_check.py"
+  ],
+  "big": []
+ },
+ "feasibility-map": {
+  "mb": 0.01,
+  "files": 1,
+  "ext_mb": {
+   ".md": 0.01
+  },
+  "py": [],
+  "big": []
+ },
+ "legacy-refund-floor": {
+  "mb": 0.01,
+  "files": 4,
+  "ext_mb": {
+   ".csv": 0.0,
+   ".py": 0.0,
+   ".md": 0.0
+  },
+  "py": [
+   "compare.py",
+   "dump.py"
+  ],
+  "big": []
+ },
+ "ci-test-levels": {
+  "mb": 0.01,
+  "files": 1,
+  "ext_mb": {
+   ".md": 0.01
+  },
+  "py": [],
+  "big": []
+ },
+ "169c-numerics": {
+  "mb": 0.01,
+  "files": 2,
+  "ext_mb": {
+   ".md": 0.0,
+   ".py": 0.0
+  },
+  "py": [
+   "numerics_diff.py"
+  ],
+  "big": []
+ },
+ "wiring": {
+  "mb": 0.0,
+  "files": 1,
+  "ext_mb": {
+   ".md": 0.0
+  },
+  "py": [],
+  "big": []
+ },
+ "kernel-wiring": {
+  "mb": 0.0,
+  "files": 1,
+  "ext_mb": {
+   ".csv": 0.0
+  },
+  "py": [],
+  "big": []
+ }
+}
