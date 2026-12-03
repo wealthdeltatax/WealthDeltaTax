@@ -43,7 +43,7 @@ None.
 - **Decisions:** mu cap 1/tau_m = 1.111 instead of the brief's 1.5 (above it the top rate exceeds 100% of the gain, `rate_function` refuses it, I1 fails); the rule's counts are not restarted after a step; mu and xm decided from the year's closing L and target of the waterfall record; C2 has no cap on xm (max reported); the study runs in Actions at the author's request (2026-12-03), not locally.
 - **Gotchas:** the no-rule point differs from the stored 217c points in four fields on one path of 200 (241c changed the model; the commit before it gives 0); aggregate measures equal but `D_over_3A_max_median` at x = 5. A background run was stopped by a pause, so the driver now saves every run when it ends. In Actions the numerics are the hosted runner's (AVX2 path forced).
 - **Resume:** `NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/council-rule/council.py --workers 2 --out results/council-rule` from the repo root (about 30 min on 2 cores), then `python -I results/council-rule/tables.py`.
-- **Not run:** the 65 runs: started in Actions, not read (run id in the change report). `rough` not needed (no model code touched).
+- **Not run:** the 65 runs: started in Actions (run 47097439863, workflow `council-rule study (249c)`), not read. `rough` not needed (no model code touched).
 - **State:** review
 <!-- progress:end -->
 
@@ -55,6 +55,6 @@ Change report
 - Deviations from the brief: cap of mu 1.111 instead of 1.5 (see Decisions); the Actions workflow outside `Touches`.
 - Risks / follow-ups: brief suggestion on the stale 217c points; the report's result sections to be filled from the artifact.
 - Instruction friction: none new.
-- Verification: wrapper checks in `results.json` of the run; `tests/project` and the docs checks (see commit). Actions run: started, not read.
+- Verification: wrapper checks in `results.json` of the run; `tests/project` and the docs checks (see commit). Actions run 47097439863: started, not read.
 - Commit / branch: brief/249-council-rule
 - NEEDS THE AUTHOR (not merged): the diff includes `.github/workflows/` and `project/lane-plan.html`, outside `Touches`, and the criteria are not met until the results are read.

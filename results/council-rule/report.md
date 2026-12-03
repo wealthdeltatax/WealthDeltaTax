@@ -57,4 +57,4 @@ For each of the 13 cases (base; B at N of 5 and 10 with r0 of 0.25 and 0.5; C at
 ## The plain statement on the hypothesis
 **Not written: the runs are started, not read.** To write it, read from `tables.md`: (1) in the base point, in what share of paths and from which year L is at zero (the screen's own base case); (2) for B, whether the slow start changes the long run (the by-decade tables from year 50 on) or only the first decades; (3) for C and C2, whether the median of L over L* settles between p and 1 + a, how far mu falls and in how many paths it sits at the floor or the cap (a rule that needs mu below the floor is not stabilising); (4) the paths that fail it.
 
-*Brief 249c, written 2026-12-03. Run id of the Actions run: in the change report of the brief.*
+*Brief 249c, written 2026-12-03. Actions run 47097439863 (started 2026-12-03, not read).*
