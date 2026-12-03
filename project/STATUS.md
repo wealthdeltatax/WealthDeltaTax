@@ -9,7 +9,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 <!-- agents:start -->
 | Agent | Now | Next |
 |---|---|---|
-| Agent 1 (guru prime) | 237c, 239c, 241c, 242c, 244c retired; 245c to 249c handed out | read 245c to 249c as they land |
+| Agent 1 (guru prime) | 250c (repo size audit) written, no agent yet; 245c to 249c handed out | read 245c to 249c as they land |
 | Agent 2 | 246c (Does phase two) |  |
 | Agent 3 | 248c (Does the schedule's index explain the fall…) |  |
 | Agent 4 | 249c (Fixed parameters, a slow start for the wea…) |  |
@@ -27,6 +27,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Full run 4 (46885921300) read 2026-12-02; full run 5 (47048793126) read 2026-12-03 and recorded in `results/final-run/2026-12-03-run5/`. No run open. 241c's `fast` 47048711124 and `speed` 47048757466 were started, not read.
 
 ## Recently done
+- 2026-12-03: 250c (repo size and history audit, analysis only) written, no agent yet; no new file rule until it reports; LFS maybe later (author).
 - 2026-12-03: 237c, 239c, 241c, 242c, 244c retired (PRs 31, 29, 30, 33 merged). 237c: wealth growth of 1.1%/yr moves the 75% boundary from x about 2% to about 5%. 239c: boundary x = 2.26% at 1,000 paths. 241c: I1 fix; run 5 has all five points, 0 of 5 met target. 242c: dashboard All outputs tab. 244c: L drain is real depletion from committed replacement; the base fund already earns the taxpayer market path, so the 244c brief premise was wrong. Briefs 245c to 249c assigned to agents 6, 2, 3, 4, 5 (246c to 2, 248c to 3, 249c to 4, 247c to 5, 245c to 6).
 - 2026-12-02: briefs 246c (phase two off or slower), 247c (reinvested yield; waits for 237c), 248c (index of the schedule), 249c (fixed parameters, phased start, stylised council rule) written from the author's views on the L drain. No agent assigned yet (all six busy).
 - 2026-12-02: 238c retired (commitment brakes at E0, x 1 to 10, 200 paths: only a cap at 0.5 times the reserve target and a three-year, quarter reversal raise political success, +17 and +15 points at x 5, neither reaching 75%; they move the 75% boundary from x 2.24% to 2.85% (cap) and 2.49% (reversal); the gap trigger is identical to the pause; the reversal gives back 36 to 40 points of the six taxes' replacement). 240c and its P14a to P14d proposal merged (PR 27).

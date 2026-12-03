@@ -42,7 +42,7 @@
     "E": ""
   },
   "agent1": {
-    "now": "237c, 239c, 241c, 242c, 244c retired; 245c to 249c handed out",
+    "now": "250c (repo size audit) written, no agent yet; 245c to 249c handed out",
     "next": "read 245c to 249c as they land"
   },
   "todo": [
