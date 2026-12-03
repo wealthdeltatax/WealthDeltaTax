@@ -76,6 +76,8 @@ The route does not move the boundary at these growth rates (2 in all four), but 
 ## Equality of the flat case with 217c
 `equality.json`: **0 of 340** headline measures differ over x 1 to 10 (34 measures per point); all 140 shared quantile series and all 410 per-path arrays at the base point are identical (the saved 217c file has no per-year means and no 233c series for the new wealth over GDP, so those were not compared). The extra gain is exactly 0, so the equality is by construction of the driver and it also confirms the patch changes nothing when off.
 
+After the merge-time rebase onto main (241c changed the dead-line tolerance in `arm.py`), the flat case was rerun at HEAD: 1 of 340 headline measures differs from the committed output (`D_over_3A_max_median` at x 5%, 1.6108 to 1.6104); no failure, fund or political measure changes. The committed outputs are from the code before 241c.
+
 ## Not run, and cautions
 - 200 paths and one `median_mid` point; a 1-path difference is 0.5 points. The boundary is bracketed to the integer x.
 - The growth target is calibrated at x 5% (x does not touch wealth, 235c) and by the median over paths; the path-level growth differs.
