@@ -39,11 +39,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** (b) found and fixed. `reconcile`'s dead-line floor `1e-12` -> `1e-7` (`arm.py`, as `_check`'s own tolerance). Test `test_a_line_a_cap_leaves_with_dust_restarts_from_its_saving_and_i1_holds` (2 cases: dust 3.4e-11, dust -4.1e-12): red on main, green here; a 1e-6 break still raises. Branch `brief/241-i1-max-mid-median-high`, PR 31.
+- **Next:** read split run 47048793126 (all five points, targets table, validator PASS, hash, read-back); write `results/final-run/2026-12-0x-run5/` (record, validation, outputs.json); count differing cells vs run 4 for the three surviving points; then merge (rebase on `origin/main` first; main has moved by 33 files).
+- **Decisions:** floor 1e-7 not a relative tolerance: the fault is a state (a line the cap emptied), not a rounding growth; 1e-7 equals the absolute floor `_check` already uses, so the check and the restart now agree on what dead is.
+- **Gotchas:** reproduces only at 10,000 paths (none at 1,000, as 221c part B). max_mid trips: schedule k_ln 2, ratio 0.25, tau_0 0.04, tau_m 0.9; level-1 chunks 3 (path idx 11092, year 91) and 5 (idx 13898, year 61), both in `post`. Before the trip the cap left routes A,B,C,Cv at about -1e-13 units and D at 0, so the line total was -4.1e-12 (family value) while the lien PL was 4.1e-12; the saving then entered a line with units of noise, reinflating it ~1e8 fold (book 3.5e-7 off the class total, tolerance 1e-7) or failing to enter at all. With fixed gains the same chunks do not trip (control run); with the fix both chunks replay with 0 raises, largest residual 5.5e-14.
+- **Resume:** `git fetch`, branch above, `gh run view 47048793126`; merged file via `gh workflow run model-checks.yml -f read_run_id=47048793126`.
+- **Not run:** median_high local reproduction on unfixed code (a 10,000-path single-worker replay, about 35 min, was still running at handover; not needed for the fix, the split run covers it); full local suite (CI `fast` 47048711124, started, not read); `speed` 47048757466 (started, not read); split run 47048793126 (started, not read).
+- **State:** in progress
 <!-- progress:end -->
