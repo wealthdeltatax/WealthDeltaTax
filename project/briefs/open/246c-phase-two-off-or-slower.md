@@ -34,11 +34,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** Block 0: branch `brief/246-phase-two`, `results/phase-two/` skeleton. Read `brake.py` (pattern), `replacement.py` (phase rule), `sweep.py`, `sweep_series4.py` (240c measures).
+- **Next:** Block 1: driver `results/phase-two/run.py`: (a) plain, (b) six only and (d) gated = a `Replacement` subclass put in place for the run and restored; (c) m 0.05 and (e) m 0.2 through row I-D8p. Block 2: runs and equality. Block 3: tables, report, change report, PR.
+- **Decisions:** (1) x of 1, 2, 3, 5, 10 (the brief) at E0, n 3, p 0.75, o 20. (2) (d) is a latch: phase two opens once Phi_six >= 0.9 and L >= its target for 5 years running, tested in `after`, effective the next year. (3) (a), (c), (e) use the unmodified hook (m by row), so (a) equals 217c by construction and is also compared with the saved files.
+- **Gotchas:** `NPY_DISABLE_CPU_FEATURES=X86_V4`; parse arguments before loading `sweep_series3.py` (it rewrites `sys.argv`).
+- **Resume:** `git checkout brief/246-phase-two`; continue at Block 1.
+- **Not run:** everything.
+- **State:** in progress (block 0)
 <!-- progress:end -->
