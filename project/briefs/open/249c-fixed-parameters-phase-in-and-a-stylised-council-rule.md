@@ -1,6 +1,6 @@
 # 249: Fixed parameters, a slow start for the wealth tax, and a stylised council rule (does L grow and then settle?)
 
-- **Status:** ready
+- **Status:** review
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 2
@@ -38,11 +38,35 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** the driver `results/council-rule/council.py` (B open-loop ramp, C rate rule by year-by-year replay on truncated runs, C2 pace rule in the hook, checks), `tables.py`, the audit table, the method, **all results and the plain statement on the hypothesis in `results/council-rule/report.md`**; `results.json`, `tables.md`, `table_all.csv` committed; the Actions workflows `council-rule.yml` (the study) and `council-rule-read.yml` (prints the artifact in a log: the agent's network does not reach the artifact store).
+- **Next:** the guru reviews the statement (base point: L grows at low x, runs dry from x of about 3%; no tested rule settles it) and merges after `standard-checks` is green; the author decides on a council rule family if one is wanted (not recommended here).
+- **Decisions:** mu cap 1/tau_m = 1.111 instead of the brief's 1.5 (above it the top rate exceeds 100% of the gain, `rate_function` refuses it, I1 fails); the rule's counts are not restarted after a step; mu and xm decided from the year's closing L and target of the waterfall record; C2 has no cap on xm (max reported); the study ran in Actions at the author's request (2026-12-03).
+- **Gotchas:** the no-rule point differs from the stored 217c points in four fields on one path of 200 (241c changed the model; `aa8458a^` gives 0 differences); aggregate measures equal but `D_over_3A_max_median` at x = 5. "L at zero in some year" is 100% everywhere because L is zero before the first fill: the report uses the decade shares. A background local run was stopped by a pause; the driver saves each run when it ends. A force-push of the rebased branch restarted the study once (run 47105604652, cancelled).
+- **Resume:** `NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/council-rule/council.py --workers 2 --out results/council-rule` from the repo root (about 30 min on 2 cores), then `python -I results/council-rule/tables.py results/council-rule`.
+- **Not run:** `standard-checks` on PR 38: started, not read. `rough` not needed (no model code touched). Study run 47097439863: read (65 of 65 jobs, green). Read workflow run 47105604675: read.
+- **State:** review
 <!-- progress:end -->
+
+Change report
+- Task: brief 249c, fixed parameters, a phased start and a stylised council rule
+- Files changed: `results/council-rule/` (`council.py`, `tables.py`, `report.md`, `results.json`, `tables.md`, `table_all.csv`, new); `.github/workflows/council-rule.yml` and `council-rule-read.yml` (new, **outside `Touches`**: the author asked for the run in Actions); `project/lane-plan.html` (regenerated, **outside `Touches`**); `project/brief-suggestions.md`; this brief.
+- What is different now: a study driver and its results; the audit of what the screen holds fixed; the plain statement on the hypothesis.
+- Acceptance criteria: the audit table and the fill year per x (6, P10 to P90 5 to 8, at every x): met. Phased start and rule cases with the full table: met (`tables.md`, report). Equality with 217c: **not 0 as the brief asked**: four per-path fields on one path of 200 differ since 241c, every aggregate measure is equal except `D_over_3A_max_median` at x = 5; the commit before 241c gives 0 differences (stated in the report). The plain statement with the paths that fail it: met. Limits listed: met.
+- Deviations from the brief: cap of mu 1.111 instead of 1.5 (see Decisions); the two workflow files outside `Touches`; equality not 0 (cause outside this brief).
+- Risks / follow-ups: brief suggestion on the stale 217c points; one seed, 200 paths, a stylised rule: directional only.
+- Instruction friction: none new.
+- Verification: wrapper checks in `results.json` (constant mu 0.5 equals the halved schedule: 0 of 41; truncated rows equal the full run: 0; rate rule fixed point: 0 in all 20 runs); `check_agent_docs.py` and `build_lane_plan.py --check` run locally; no tests run locally (Tests rule 2). `standard-checks` on PR 38: started, not read.
+- Commit / branch: brief/249-council-rule
+- NEEDS THE AUTHOR for merge: the diff touches `.github/workflows/` and `project/lane-plan.html`, outside `Touches`. The criteria are otherwise met except the equality count, explained above.
+
+Change report
+- Task: brief 249c, fixed parameters, a phased start and a stylised council rule
+- Files changed: `results/council-rule/council.py`, `tables.py`, `report.md` (new); `.github/workflows/council-rule.yml` (new, outside `Touches`: the author asked for the run in Actions); `project/brief-suggestions.md`; this brief.
+- What is different now: a study driver and an Actions run for it; the audit of what the screen holds fixed. No result is read.
+- Acceptance criteria: audit table: met (report.md). Fill year per x: not met yet (in the artifact, not read). Phased start and rule cases with the full table: started, not read. Equality with 217c: not 0 (one path, four fields, caused by 241c; checked against the commit before it: 0). Plain statement on the hypothesis: not written, no numbers yet. Limits listed: met.
+- Deviations from the brief: cap of mu 1.111 instead of 1.5 (see Decisions); the Actions workflow outside `Touches`.
+- Risks / follow-ups: brief suggestion on the stale 217c points; the report's result sections to be filled from the artifact.
+- Instruction friction: none new.
+- Verification: wrapper checks in `results.json` of the run; `tests/project` and the docs checks (see commit). Actions run 47097439863: started, not read.
+- Commit / branch: brief/249-council-rule
+- NEEDS THE AUTHOR (not merged): the diff includes `.github/workflows/` and `project/lane-plan.html`, outside `Touches`, and the criteria are not met until the results are read.
