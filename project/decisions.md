@@ -742,3 +742,5 @@ W4 (116c) found the design note wrong on one point: the sale routes did not cap 
 - 2026-12-03: 252c and 254c retired and merged (PRs 41, 40). Headline 50% case quotes the all-class boundary (about 5.0) with 3.2 as the floor; the reinvestment share s of 247c is the share added to what saving already retains, so 50% and 85% as labelled in 247c stand for about 0.5% and 1.6% growth; the 1.1% and 2.1% cases need s of about 71 and 100 (254c). Wording of the headline cases (by growth, not by s) for the author to confirm. 251c and 253c wait for their agents to read the finished runs.
 
 - 2026-12-03: 253c moved from agent 4 to agent 6 (agent 4 low on tokens); work continues on branch brief/253-council-two.
+
+- 2026-12-03: author rulings: the headline for 1.1% growth quotes the range (net financial and pension 3.2 to all classes 5.0); no fixed target pace is set (judge by delivered replacement); a long wealth stall is designed for as a graceful slowdown (fund solvent, commitments pause cleanly), not required to meet 75%. 255c written (the corrected shares s about 71 and 100, headline boundary and council, with graceful-slowdown measures), agent 3.

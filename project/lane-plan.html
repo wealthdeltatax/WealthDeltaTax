@@ -262,7 +262,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "251c (The two headline cases)" },
-    { id: "3", name: "Agent 3", note: "" },
+    { id: "3", name: "Agent 3", note: "255c (The headline boundary and the council stud…)" },
     { id: "4", name: "Agent 4", note: "" },
     { id: "5", name: "Agent 5", note: "" },
     { id: "6", name: "Agent 6", note: "253c (A council that does more than cut the rate)" },
@@ -275,7 +275,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // plan:start
   var B = [
     { id: "251c", lane: "2", at: 0, len: 2, st: "ready", t: "The two headline cases (50% and 85% of the yield reinvested), run directly at 1,000 paths", needs: [], why: "The author's two headline economic cases are 50% and 85% of the yield reinvested, standing for about 1.1% and 2.1% a year of wealth growth over GDP (the OBR forward case and the OBR 1980 to 2020 history).", files: "results/headline-cases/ (driver, workflow if needed under .g…" },
-    { id: "253c", lane: "6", at: 0, len: 3, st: "review", t: "A council that does more than cut the rate: pace governor, pause level, target, slope (the 2 by 2)", needs: [], why: "The author's hypothesis: at 50% or 85% of the yield reinvested, a proactive council can keep WDT sustainable over a very long horizon.", files: "results/council-two/ (driver, tables, report, csv), a workfl…" }
+    { id: "253c", lane: "6", at: 0, len: 3, st: "review", t: "A council that does more than cut the rate: pace governor, pause level, target, slope (the 2 by 2)", needs: [], why: "The author's hypothesis: at 50% or 85% of the yield reinvested, a proactive council can keep WDT sustainable over a very long horizon.", files: "results/council-two/ (driver, tables, report, csv), a workfl…" },
+    { id: "255c", lane: "3", at: 0, len: 3, st: "ready", t: "The headline boundary and the council study at the corrected reinvestment shares (1.1% and 2.1% growth), with graceful-slowdown measures", needs: [{ id: "251c" }, { id: "253c" }], why: "251c and 253c used the 247c reinvestment share, which double counts (254c).", files: "results/headline-corrected/ and results/council-corrected/ (…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
