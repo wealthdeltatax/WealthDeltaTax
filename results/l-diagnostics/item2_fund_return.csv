@@ -1,0 +1,17 @@
+x,case,subset,corr_yearly,political_failure,unmet_share_mean,unmet_pct_gdp_years_mean,unpaid_refund_share,L_backstop_share,L_backstop_draw_bn_mean,s_empty_share,M1a_pct_gdp_years_mean,refunds_due_bn_mean,fund_return_geo_30,fund_return_geo_100,L_pct_gdp_median_y30,L_pct_gdp_median_y60
+5,shared (the base),all paths,1.0,0.75,0.272,180.317,0.01,0.045,8.828,0.05,264.843,3079.508,0.044,0.044,114.7,5.9
+5,shared (the base),"worst decile of taxpayer return, years 1-30",1.0,1.0,0.346,203.728,0.0,0.0,0.0,0.0,180.104,1770.136,0.005,0.031,5.5,0.0
+5,safe,all paths,1.0,0.985,0.376,234.381,0.035,0.03,6.968,0.065,264.843,3079.677,0.006,0.005,36.4,0.0
+5,safe,"worst decile of taxpayer return, years 1-30",1.0,1.0,0.275,133.332,0.0,0.0,0.0,0.0,180.104,1770.136,-0.033,-0.007,0.0,0.0
+5,independent,all paths,-0.001,0.825,0.287,191.92,0.005,0.045,4.898,0.05,264.843,3079.508,0.043,0.043,98.7,16.0
+5,independent,"worst decile of taxpayer return, years 1-30",-0.001,1.0,0.402,261.56,0.0,0.0,0.0,0.0,180.104,1770.136,0.04,0.039,59.8,0.0
+5,lagged 1 year,all paths,0.301,0.71,0.254,168.955,0.005,0.045,6.277,0.05,264.843,3079.508,0.044,0.043,116.1,19.0
+5,lagged 1 year,"worst decile of taxpayer return, years 1-30",0.301,1.0,0.341,202.742,0.0,0.0,0.0,0.0,180.104,1770.136,0.007,0.031,6.7,0.0
+1,shared (the base),all paths,1.0,0.01,0.001,0.123,0.0,0.05,9.134,0.05,264.843,3079.508,0.044,0.044,235.7,589.8
+1,shared (the base),"worst decile of taxpayer return, years 1-30",1.0,0.1,0.005,1.228,0.0,0.0,0.0,0.0,180.104,1770.136,0.005,0.031,92.3,337.4
+1,safe,all paths,1.0,0.47,0.056,13.54,0.0,0.055,10.789,0.055,264.843,3079.508,0.006,0.005,119.7,120.0
+1,safe,"worst decile of taxpayer return, years 1-30",1.0,0.45,0.066,15.382,0.0,0.0,0.0,0.0,180.104,1770.136,-0.033,-0.007,50.1,79.2
+1,independent,all paths,-0.001,0.005,0.0,0.01,0.0,0.045,4.898,0.045,264.843,3079.508,0.043,0.043,216.4,610.9
+1,independent,"worst decile of taxpayer return, years 1-30",-0.001,0.0,0.0,0.0,0.0,0.0,0.0,0.0,180.104,1770.136,0.04,0.039,179.2,355.9
+1,lagged 1 year,all paths,0.301,0.01,0.0,0.071,0.0,0.05,6.493,0.05,264.843,3079.508,0.044,0.043,244.2,598.5
+1,lagged 1 year,"worst decile of taxpayer return, years 1-30",0.301,0.1,0.003,0.714,0.0,0.0,0.0,0.0,180.104,1770.136,0.007,0.031,92.8,318.9

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "commit": "48a7f9b",
+  "commit": "1036bb7",
   "paths": 200,
   "seed": 20261118,
   "schedule": {
@@ -6894,11 +6894,11 @@
    },
    "L_draws_total_bn_mean": 18397.025966954996,
    "bridge_err": 3.4924596548080444e-10,
-   "fund_return_geo_30": 0.10498170495901064,
-   "fund_return_geo_100": 0.061362517407346634,
-   "corr_fund_taxpayer_return_yearly_mean": 0.2979712559737616,
-   "corr_paths_fund30_vs_M1a30": 0.9739088968050841,
-   "fund_return_sd": 0.47397540165840585,
+   "fund_return_geo_30": 0.04406717854147459,
+   "fund_return_geo_100": 0.04345987390078616,
+   "corr_fund_taxpayer_return_yearly_mean": 0.3009810666401632,
+   "corr_paths_fund30_vs_M1a30": 0.9739088968050834,
+   "fund_return_sd": 0.08105835693307319,
    "worst_decile_taxpayer_return": {
     "x": 5,
     "case": "lagged 1 year",
@@ -6950,8 +6950,8 @@
     },
     "L_draws_total_bn_mean": 2044.2488672561587,
     "bridge_err": 3.4924596548080444e-10,
-    "fund_return_geo_30": 0.06563485554026235,
-    "fund_return_geo_100": 0.04907554651385119
+    "fund_return_geo_30": 0.0068894100112230905,
+    "fund_return_geo_100": 0.03138015477666641
    },
    "worst_decile_cut": 0.5433939833940026,
    "L_pct_gdp_p10_y30": 15.35238572005943
@@ -7346,11 +7346,11 @@
    },
    "L_draws_total_bn_mean": 15878.06756345334,
    "bridge_err": 8.440110832452774e-10,
-   "fund_return_geo_30": 0.10498170495901064,
-   "fund_return_geo_100": 0.061362517407346634,
-   "corr_fund_taxpayer_return_yearly_mean": 0.2979712559737616,
-   "corr_paths_fund30_vs_M1a30": 0.9739088968050841,
-   "fund_return_sd": 0.47397540165840585,
+   "fund_return_geo_30": 0.04406717854147459,
+   "fund_return_geo_100": 0.04345987390078616,
+   "corr_fund_taxpayer_return_yearly_mean": 0.3009810666401632,
+   "corr_paths_fund30_vs_M1a30": 0.9739088968050834,
+   "fund_return_sd": 0.08105835693307319,
    "worst_decile_taxpayer_return": {
     "x": 1,
     "case": "lagged 1 year",
@@ -7402,8 +7402,8 @@
     },
     "L_draws_total_bn_mean": 9997.910426077526,
     "bridge_err": 8.440110832452774e-10,
-    "fund_return_geo_30": 0.06563485554026235,
-    "fund_return_geo_100": 0.04907554651385119
+    "fund_return_geo_30": 0.0068894100112230905,
+    "fund_return_geo_100": 0.03138015477666641
    },
    "worst_decile_cut": 0.5433939833940026,
    "L_pct_gdp_p10_y30": 108.43184847582366

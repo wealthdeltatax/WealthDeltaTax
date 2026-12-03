@@ -235,7 +235,7 @@ def item2(ctx, th, gr, gd, log):
     """The fund's return against the taxpayers': the base already shares it (rr == gr, I-D14f = 0); the new cases are safe, independent market, and lagged one year."""
     T, P = gr.shape
     indep = rt.ar1_paths(rt.streams(sw.SEED)['level2_draws'], th[R.RET['mean']], th[R.RET['sd']], th[R.RET['phi']], T, P)
-    lagged = shift(gr, th[R.RET['mean']])
+    lagged = shift(gr, th[R.RET['mean']] / 100)
     cases = {'shared (the base)': None, 'safe': lambda g, safe, ss: (g, 1.0), 'independent': lambda g, safe, ss: (indep, 0.0), 'lagged 1 year': lambda g, safe, ss: (lagged, 0.0)}
     out = {}
     tp = np.prod(1 + gr[:30], axis=0) - 1                                                  # the taxpayers' compounded market return, years 1 to 30

@@ -39,12 +39,29 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** block 0; block 1: `results/l-diagnostics/diag.py` (wrapper on `waterfall_fund` + `Rec` hook, driver only), equality check (0 of 96 fields differ at x 5 and x 1 against household_series*.npz), item 1 (bridge sums to the change of L within 5.5e-10; spreads -1/0/+1; peak-to-zero bridge), item 3 (onset attribution, n 0/1/3). Results in `results/l-diagnostics/results.json`.
-- **Done (block 2):** items 2, 4, 5 in diag.py, all in results.json (full rerun 105 s, equality still 0 of 96).
-- **Next:** block 3: tables.py (csv), charts, report.md, change report, PR.
-- **Decisions:** the fund return in the base IS the taxpayer market path (`rr == gr`, safe share I-D14f = 0), so the brief's "(a) safe (now)" is wrong: the base is case (c); (a) safe, (b) independent, (d) lagged are the new cases. Spread override = deterministic fund return GDP growth + s (taxpayer paths unchanged). Timing `net` = refunds paid from the year's receipts first (A kept from the unchanged receipts and refunds); `lag` = receipts one year late.
-- **Gotchas:** the receipts are the same-year assessments (no lag built in, `run_lines`). `bridge()` is E0 only.
-- **Resume:** `NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/l-diagnostics/diag.py --items 0,1,3` (45 s); add items 2, 4, 5 to ITEMS.
-- **Not run:** nothing under model/ changed: no rough, no model suites.
-- **State:** in progress
+- **Done:** all blocks: driver, equality check, five items, tables, two figures, report.
+- **Next:** the guru reviews (criteria with numbers, status, decisions entry); the OpenAI note's premise for hypothesis 2 needs correcting (below).
+- **Decisions:** x 5 base and x 1 beside it; the base fund return IS the taxpayer market path (`rr == gr`), so case (a) "safe" is a new, worse case and the base is case (c); spread override is deterministic; timing `net` and `lag` are driver devices with A kept from the unchanged series; pause attribution at the onset year.
+- **Gotchas:** the register's return mean is in percent (4.74): a driver that builds a return fill must divide by 100 (a first version did not: caught by the 30-year geometric return, outcomes unchanged).
+- **Resume:** none; finished.
+- **Not run:** `rough` and the model suites (nothing under `model/` or `tests/` changed).
+- **State:** finished
+
+```
+Change report
+- Task: brief 244c, five L-drain diagnostics (L against GDP, fund return against taxpayers', L target bridge, timing, costs)
+- Files changed: results/l-diagnostics/ (diag.py, tables.py, report.md, results.json, eight csv, two png); this brief's progress block
+- What is different now: a diagnostic study on the 217c household base (x 5, and x 1 beside it, E0, n 3, p 0.75, o 20, 200 paths). No model change.
+- New or changed interfaces: none (NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/l-diagnostics/diag.py --items 0,1,2,3,4,5; then tables.py)
+- Acceptance criteria:
+  1. Base reproduces household_series*.npz: MET. 0 differences in 96 fields (x 5 and x 1, 48 each).
+  2. Each of the five has its table and verdict, L bridge sums to the L change to 1e-9: MET. Bridge error 5.5e-10 at worst (share of GDP: 6e-12). Verdicts: (1) real depletion, replacement draws 130.8 of the 146.1 points of GDP of L lost peak to zero, growth of GDP 28.7, and a denominator cannot make a zero; (2) the base fund already shares the taxpayer shock fully, safe 98.5% failure, independent 82.5%, lagged 71% against 75% at x 5; (3) pauses start by asset loss (77% of onsets) not target growth (0.6% at n 3); n does not change the failure (75%); (4) within-year order and a one-year lag move failure by 0 and 1 point; (5) costs off: 70% against 75% at 20 bp, 78% at 55 bp.
+  3. Report states what each check cannot show: MET (report section 7).
+- Deviations from the brief: the brief's premise for item 2 is wrong (the base fund is not the safe default; it earns the taxpayer market path, I-D14f = 0), so cases (a) safe, (b) independent, (d) lagged are run and the base is (c); x 1 added beside x 5; the pause attribution is at the onset year because the whole-spell version does not discriminate.
+- Risks / follow-ups: the OpenAI note OA-20261202-04 states the safe-fund premise and should be corrected; the lag-1 and independent-fund differences (4 and 7.5 points) were not traced; spread cases are deterministic (no return risk); bridge is E0 only.
+- Instruction friction: the brief says the household screen gives the fund the safe-fund default; the code and the register (I-D14f central 0) say otherwise.
+- Verification: tests/project 93 passed; check_agent_docs and build_lane_plan --check exit 0; equality 0 of 96; bridge 5.5e-10. Not run: rough and the model suites (nothing under model/ or tests/ changed).
+- Overview sections likely needing an update: none
+- Commit / branch: brief/244-l-diagnostics (see git log)
+```
 <!-- progress:end -->
