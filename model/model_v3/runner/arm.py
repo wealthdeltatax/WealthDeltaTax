@@ -143,7 +143,7 @@ class HouseholdHook:
         PL0, PK0, self.PL, self.PK = self.PL, self.PK, pl.accrue(self.PL, book.r_def), pl.accrue(self.PK, book.r_def)    # the lien accrues at the kernel's deferral rate (132c); U = PL - PK is the part netted from the units
         self.nw0, self.T, self.unpaid, self.new, self.accr, self.set_c, self.set_p = sum(self.q[k] for k in CLASSES) - PL0, 0.0, 0 * PL0, 0.0, self.PL - PL0, 0.0, 0.0
         N1, N0, self.ex = self._n(self.q1), N0 - (PL0 - PK0), 0 * PL0
-        dead = np.abs(N0) <= 1e-12                                                                 # the class floor (127c): a line whose units are all 0 cannot carry any flow (units grow multiplicatively), so it stays at 0; a line with negative wealth keeps its units
+        dead = np.abs(N0) <= 1e-7                                                                  # the class floor (127c): a line whose units are all 0 cannot carry any flow (units grow multiplicatively), so it stays at 0; a line with negative wealth keeps its units. 241c: 'all 0' is within the cap's own tolerance (1e-7, as _check): a cap leaves dust of 1e-12 to 1e-7, whose noise the year's saving reinflates (1e8 fold) or whose sign it cannot cross
         self.wo = np.where(dead, self.PL - self.PK, 0.0)                                                      # a lien on a line with no units left is written off: the ledger reports it (132c)
         N1, self.PL = N1 - (self.PL - self.PK), self.PL - self.wo
         back = self._restart(book, dead & (N1 > 1e-12))                                              # 137c: a dead line whose year's saving is positive restarts from it (units = saving / price), so the floor does not fire

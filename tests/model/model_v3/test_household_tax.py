@@ -161,6 +161,36 @@ def _dead_year(st, paths=1):
     return h, book, h.account(), b0
 
 
+def _dust_year(st, n0, gap):
+    """241c: year 1 as normal, then every line is left with dust, as a cap that takes all the units leaves it. `n0` is the line's non-pension total net of the lien's unit part (negative: the dust is the lien, the classes are 0), `gap` the book's family value less that total (below the 1e-12 that `reconcile` leaves). Year 2 is run."""
+    h, book = arm.HouseholdHook(st, GAIN, 0.0157), book_for(st)
+    K.step_year(book, RATE, 1.0, np.zeros(14), 0.0, hook=h, t=1)
+    for k in arm.CLASSES[:3]:
+        h.q[k] = h.q[k] * 0.0
+    h.q['net_financial'], h.PL = np.full(14, max(n0, 0.0)), np.full(14, max(-n0, 0.0))
+    d = book.R['D']                                                                                    # as the production trips left it: route D at 0, the others holding the dust (negative units, the cap's overshoot)
+    d['sold'], d['f'], d['Wp'] = d['sold'] + d['f'], d['f'] * 0.0, d['Wp'] * 0.0
+    s = (n0 + gap) / book.family_true()
+    for x in book.R.values():
+        x['f'], x['Wp'] = x['f'] * s, x['Wp'] * s
+        x['sold'] = x['tot'] - x['s'] - x['f']
+    K.step_year(book, RATE, 1.0, np.zeros(14), 0.0, hook=h, t=2)
+    return h, book, h.account()
+
+
+@pytest.mark.parametrize('n0, gap', [(3.4e-11, 1e-13), (-4.1e-12, 0.0)])
+def test_a_line_a_cap_leaves_with_dust_restarts_from_its_saving_and_i1_holds(n0, gap):
+    """241c (the two I1 trips of run 5's max_mid and median_high, years 91 and 61): a line whose units a cap took, leaving 3.4e-11 (the book's gap to the classes is noise, 8e-6 of the dust) or a negative dust, is above the 1e-12 floor, so the year's saving
+    reinflated the noise by 1e8 and more (the book 1.6e-7 off) or could not enter at all (family value 0, the saving paid to the state by `reconcile`). Dust is dead: the saving restarts the line, no floor entry, I1 holds, and a real break of 1e-6 still raises."""
+    st = {**ST, 'pos': {**ST['pos'], 'pension': ST['pos']['pension'] * 1e-3}}                          # a small pension, as the 137c test: the I1 pension check is absolute (1e-12), one ulp of the tail lines' 1e4
+    h, book, a = _dust_year(st, n0, gap)
+    assert (a['floor'] == 0).all() and K.shortfall_lines(book) == 0 and np.abs(a['residual']).max() < 1e-9
+    assert (book.family_true() > 0).all() and np.abs(book.family_true() - (sum(h.q[k] for k in arm.CLASSES[:3]) - (h.PL - h.PK))).max() < 1e-9
+    h.q = {**h.q, 'net_financial': h.q['net_financial'] + 1e-6}
+    with pytest.raises(ValueError):
+        h._check(book)
+
+
 def test_a_line_with_no_units_and_a_positive_saving_restarts_from_it_and_the_floor_does_not_fire():
     """137c: units = saving / price; the closing class total equals the family value, I1 holds (post checks it), the units identity holds, no floor entry and no shortfall."""
     h, book, a, b0 = _dead_year(ST)
