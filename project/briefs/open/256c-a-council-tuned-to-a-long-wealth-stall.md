@@ -36,3 +36,11 @@ Reversing replaced taxes; a model of the council's own calibration; a recommende
 
 ## Report back
 Change report as in `AGENTS.md`, with the Actions run ids.
+
+## Progress
+
+- **Done:** driver `results/council-stall/stall.py` (imports the 253c hook and the 254c wrapper; rules S1 detector with n raised to 4, S2 receipts slope, S3 reserve first on the S1 detector with phase two frozen five years after the stall clears, S4 = G1 + S1 + S3, S5 smoothed pace; S1 and S2 also with G1; scenarios none, A1 to A4; s fixed at the 255c values 68.64% and 98.17%), `tables.py`, workflow `.github/workflows/council-stall.yml`. Neutral check (each rule set never to bind against P0, both growths, x 5): 0 differences in all ten. Smoke runs at 20 paths only (driver debugging; no suite run).
+- **Runs, started, not read:** council-stall study (run id in the final message of the session, on the branch push).
+- **Decisions and deviations to state in the report:** (1) the detector reads payer wealth over GDP (237c's R) and receipts for rows up to the year, taken from the household run that the hook is built from (frame lookup in `Stall.__init__`; no model change). (2) The 5-year growth uses three-year means at both ends (smoothing); a smoke run showed the plain trailing-5-year growth has a p10 of -1.5 to -5% a year, so the 0.5% threshold fires on market noise in every path at least once; an added 10-year variant (S1L, S1LG1) is run beside it. (3) S3's 'refunds and running costs from L only' needs a change to the waterfall's draw order (`model/`), so it is NOT implemented; S3 is the stop of new cuts plus the phase-two freeze. (4) Calibration not repeated (255c's s). (5) The 'best new rule' for stage 2 is chosen by the driver: fewest fund failures summed over A1 to A4 at the x nearest each boundary, ties by success.
+- **Next (restarted agent, when green):** add `council-stall-read.yml` modelled on `council-corrected-read.yml` with the run id (push-triggered), read `tables.md`, `table_all.csv`, `results.json`, then write `results/council-stall/report.md` (all rules at both growths; fund failure to two decimals; pauses; reversals; delivered replacement; false alarms; never-resume share; does any rule bring fund failure to zero in A1 to A4, at what delay; what remains unshown), the change report, and open or update the PR.
+- **State:** hold (run started, not read)
