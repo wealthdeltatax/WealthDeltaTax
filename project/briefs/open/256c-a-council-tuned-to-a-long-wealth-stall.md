@@ -43,4 +43,27 @@ Change report as in `AGENTS.md`, with the Actions run ids.
 - **Runs, started, not read:** council-stall study (run id in the final message of the session, on the branch push).
 - **Decisions and deviations to state in the report:** (1) the detector reads payer wealth over GDP (237c's R) and receipts for rows up to the year, taken from the household run that the hook is built from (frame lookup in `Stall.__init__`; no model change). (2) The 5-year growth uses three-year means at both ends (smoothing); a smoke run showed the plain trailing-5-year growth has a p10 of -1.5 to -5% a year, so the 0.5% threshold fires on market noise in every path at least once; an added 10-year variant (S1L, S1LG1) is run beside it. (3) S3's 'refunds and running costs from L only' needs a change to the waterfall's draw order (`model/`), so it is NOT implemented; S3 is the stop of new cuts plus the phase-two freeze. (4) Calibration not repeated (255c's s). (5) The 'best new rule' for stage 2 is chosen by the driver: fewest fund failures summed over A1 to A4 at the x nearest each boundary, ties by success.
 - **Next (restarted agent, when green):** add `council-stall-read.yml` modelled on `council-corrected-read.yml` with the run id (push-triggered), read `tables.md`, `table_all.csv`, `results.json`, then write `results/council-stall/report.md` (all rules at both growths; fund failure to two decimals; pauses; reversals; delivered replacement; false alarms; never-resume share; does any rule bring fund failure to zero in A1 to A4, at what delay; what remains unshown), the change report, and open or update the PR.
-- **State:** hold (run started, not read)
+- **State:** run read, report written; PR 46 NEEDS THE AUTHOR (S3 partial; deviations below)
+
+## Implementation notes
+
+Results: `results/council-stall/report.md`.
+
+- Fund failure 0.00% in all five scenarios (none, A1 to A4) at both growths for S4 at 1,000 paths (30 of 30 cells) and under about 0.5% for S1, S1G1, S3, S5, S1L, S1LG1 at 200 paths; P0 has 0.1 to 3.2% and G1 0.0 to 2.0% in the adverse scenarios; S2 changes nothing.
+- Cost: time to complete the six taxes is about 2 to 4 times passive (1.1%, x 3: 34 passive, 75 under S4; 2.1%, x 5: 20 and 42), phi6 at year 30 0.23 and 0.51 against 0.74 and 1.00. Success near 100% is the absence of missed commitments, not delivered replacement.
+- The 5-year detector fires in about every path in the none scenario (false alarms about 100%); S4's detector is still on in year 100 in 37 to 50% of paths.
+
+```
+Change report
+- Task: 256c, a council tuned to a long wealth stall
+- Files changed: results/council-stall/ (stall.py driver, tables.py, report.md, table_all.csv, boundary.csv, tables.md); .github/workflows/council-stall.yml and council-stall-read.yml; this brief
+- What is different now: rules S1 to S5 (and S1L, S1LG1) tested against passive and G1 at both corrected growths in none and A1 to A4; report and tables in results/council-stall/
+- New or changed interfaces: none (study and read workflows only)
+- Acceptance criteria: five new rules at both growths, four adverse scenarios, 200 paths, 1,000 paths for the best (S4): met, with S3 partial (below). Fund failure, pauses, reversals, delivered replacement and false-alarm share beside every success figure: met (table_all.csv). Plain statement on fund failure at zero, the delay and what is unshown: met. Neutral rules equal passive: met, 0 differences in ten checks.
+- Deviations from the brief: (1) S3's "refunds and running costs from L only" not built (needs the waterfall's draw order, model/); S3 is the stop of new cuts plus a phase-two freeze. (2) S1's 5-year growth uses three-year means at the ends; a 10-year variant (S1L, S1LG1) added. (3) The 1,000-path x at 1.1% are 2, 3, 4 (nearest the passive boundary 3.17), not 3, 4, 5. (4) Only S4 at 1,000 paths. (5) Hook reads payer wealth and receipts from the household run by a frame lookup in stall.py (no model change).
+- Risks / follow-ups: detector false alarms about 100% make S1-family rules run slow in nearly every path; a detector that tells noise from stall is the open design question. One seed. PR 34 (247c) and PR 40 (254c) still await the author.
+- Instruction friction: none logged. Read workflows still must be push-triggered with a hardcoded run id (dispatch cannot run before a workflow is on main).
+- Verification: check_agent_docs.py and build_lane_plan.py --check exit 0; no test run locally except 20-path driver debugging runs. Study run 47327672594 (read through 47332482575); standard-checks 47327688122 green on the first push, the second (47332495242) not waited for. Report figures checked against table_all.csv. Nothing under model/ changed.
+- Overview sections likely needing an update: the council results (253c, 255c) and the OA-20261203-01 status
+- Commit / branch: see PR 46, brief/256-council-tuned-to-stall
+```
