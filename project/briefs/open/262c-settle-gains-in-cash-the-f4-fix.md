@@ -31,3 +31,9 @@ Pension-fund legal design; papers; the register.
 
 ## Report back
 Change report as in `AGENTS.md`.
+
+## Progress (wdt-code, 2026-12-04)
+- Branch `brief/262-settle-gains-in-cash`. Driver `results/settlement/run.py` (a driver-level override of `HouseholdHook.post`, no change under `model/`; mode off or f = 0 calls the unmodified `post`), `tables.py`, workflows `settlement.yml` and `settlement-read.yml`. Smoke at 20 paths: f = 0 gives 0 differences against off; f = 1 runs without an I1 or `_check` error.
+- Stages: A the lien measured and the f = 1 counterfactual (200 paths); B the boundary at f of 0 and 1 (cases 0, 1, 2; 1,000 paths, three seeds); C the middle designs (share 0.25, 0.5, 0.75, accrual, cap 1, 2, 5%) only if the f = 1 boundary clears the f = 0 interval (the gate is computed in the driver).
+- **Study run 47403846737 (`settlement study (262c)`): started, not read.**
+- Next (author restarts when green): set `RUN_ID` in `settlement-read.yml`, push, decode, check sha256, write `results/settlement/report.md`, change report, doc checks, PR via `gh api`, `standard-checks` id.
