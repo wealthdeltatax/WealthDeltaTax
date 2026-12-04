@@ -6,7 +6,7 @@
 - **Length:** 3
 - **Author/date:** K. Ogata with the guru, 2026-12-04
 - **Depends on:** 256c (done); 265c if landed (same driver family)
-- **Read:** `results/council-stall/report.md`, `results/council-stall/stall.py`
+- **Read:** `results/council-stall/report.md`, `results/council-stall/stall.py` (stall.py loads its own copy of the council driver as module `ct`; reuse an already loaded one, or a study that loads both patches the wrong copy)
 
 ## Hypothesis
 256c's S1 detector (5-year growth of payer wealth over GDP below 0.5%) fires in about 100% of paths with no stall, so every stall rule slows replacement 2 to 4 times. A detector with a lower false-alarm rate that still catches A1 to A4 would keep the fund safe without the slowdown.
