@@ -28,3 +28,10 @@ Constitutional or legal design of the valve; papers; the register.
 
 ## Report back
 Change report as in `AGENTS.md`.
+
+## Progress (wdt-code, 2026-12-04)
+- Branch `brief/269-reentry-valve`. Driver `results/reentry-valve/valve.py` (a subclass of the 256c Stall hook, driver level, nothing under `model/`), `tables.py`, workflows `reentry-valve.yml` and `reentry-valve-read.yml`. Smoke at 20 paths: a valve that never fires equals the no-valve run (0 differences, P0 and G1, both growths).
+- Readings of the brief's ambiguities (in the driver docstring): a use restores min(r, phi_k) of the original base of one tax at year end, holds it out of the schedule for 5 years, then the ordinary schedule may cut it again; "last retired" ties go to corporation tax (the six retire in the same year); V2 order from `results/efficiency/per_tax.csv` (CGT and IHT unsourced, placed after the sourced numbers by assumption); V3 restores at most what phase two has replaced.
+- Stages: 1 at 200 paths (x 3, 4 at 1.1%; 5, 6 at 2.1%), 2 at 1,000 paths (x 4 and 6); cases P0, V1, V2, V3 at r 0.25 and 0.5, G1 and G1 with V1 r 0.5; scenarios none, A1 to A4.
+- **Study run 47414218001 (`reentry-valve study (269c)`): started, not read.**
+- Next (author restarts when green): set `RUN_ID` in `reentry-valve-read.yml`, push, decode, check sha256, write `results/reentry-valve/report.md`, change report, doc checks, PR via `gh api`, `standard-checks` id.
