@@ -48,6 +48,6 @@ Change report
 - Deviations from the brief: stage C (the middle designs) not run because the gate is closed; "by class" is the receipts by asset class plus the lien by wealth line, because the lien sits on the pension alone.
 - Risks / follow-ups: (1) the year-100 settlement of the lien is a mean 35.8% (1.1%) and 164.3% (2.1%) of GDP and inflates the mean M1a of decade 10 (12.5 and 29.6% of GDP today against 10.6 and 20.9% settled in the year); any late-decade receipt figure quoted from the model includes it; a note for the guru. (2) The cause of the unchanged first unmet year was observed once at 200 paths locally (not committed), not tested. (3) The all-classes growth readings were not run.
 - Instruction friction: none.
-- Verification: study run 47403846737 success (read); read workflow run 47408218258 (read). `check_agent_docs.py` and `build_lane_plan.py --check`: pass (below). `standard-checks` on the pull request: started, not read (id below). No local tests (Tests rule 2).
+- Verification: study run 47403846737 success (read); read workflow run 47408218258 (read). `check_agent_docs.py` and `build_lane_plan.py --check`: pass (below). `standard-checks` on PR #54: run 47408726118, started, not read. No local tests (Tests rule 2).
 - Overview sections likely needing an update: none.
 - Commit / branch: `brief/262-settle-gains-in-cash`.
