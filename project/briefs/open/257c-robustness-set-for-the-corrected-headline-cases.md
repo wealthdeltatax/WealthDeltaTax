@@ -1,6 +1,6 @@
 # 257: Robustness set for the corrected headline cases and the council
 
-- **Status:** ready
+- **Status:** review
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2
