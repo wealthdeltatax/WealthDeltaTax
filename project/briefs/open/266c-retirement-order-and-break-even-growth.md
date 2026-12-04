@@ -1,7 +1,7 @@
 # 266: Does the order of retirement matter for growth and for the boundary? (break-even test now, with 261c later)
 
 - **Status:** ready
-- **Agent:** none
+- **Agent:** 4
 - **Needs:** none
 - **Length:** 2
 - **Author/date:** K. Ogata with the guru, 2026-12-04

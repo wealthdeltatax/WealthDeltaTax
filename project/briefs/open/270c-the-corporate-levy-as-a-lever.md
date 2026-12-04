@@ -1,7 +1,7 @@
 # 270: The corporate levy as a lever: yield, timing and who bears it
 
 - **Status:** ready
-- **Agent:** none
+- **Agent:** 3
 - **Needs:** none
 - **Length:** 3
 - **Author/date:** K. Ogata with the guru, 2026-12-04

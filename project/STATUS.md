@@ -9,10 +9,10 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 <!-- agents:start -->
 | Agent | Now | Next |
 |---|---|---|
-| Agent 1 (guru prime) | 257c (agent 3), 260c (agent 2, long run), 262c, 263c, 265c, 267c (agents 2, 4, 5, 6); 261c, 266c, 269c, 270c wait for agents (268c on hold) | read 257c, 260c and the new briefs as they land |
-| Agent 2 | 260c (How long until all nine taxes are replaced…) | 262c |
-| Agent 3 | 257c (Robustness set for the corrected headline…) |  |
-| Agent 4 | 263c (A funding-ratio pace for replacement) |  |
+| Agent 1 (guru prime) | 257c (agent 3), 260c (agent 2, long run); queued: agent 2 262c then 269c, agent 3 270c then 261c, agent 4 263c then 266c, agent 5 265c, agent 6 267c; 268c on hold until its Needs are retired | read 257c, 260c and the new briefs as they land |
+| Agent 2 | 260c (How long until all nine taxes are replaced…) | 262c, then 269c |
+| Agent 3 | 257c (Robustness set for the corrected headline…) | 261c, then 270c |
+| Agent 4 | 263c (A funding-ratio pace for replacement) | 266c |
 | Agent 5 | 265c (A council that trims rates only once repla…) |  |
 | Agent 6 | 267c (The tolerant zone in v3) |  |
 | OpenAI agent (notes only) | free |  |
@@ -27,6 +27,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Full run 4 (46885921300) read 2026-12-02; full run 5 (47048793126) read 2026-12-03 and recorded in `results/final-run/2026-12-03-run5/`. No run open. 241c's `fast` 47048711124 and `speed` 47048757466 were started, not read.
 
 ## Recently done
+- 2026-12-04: all open briefs assigned: 270c and 261c to agent 3 (after 257c), 266c to agent 4 (after 263c), 269c to agent 2 (after 262c); 268c stays on hold (Needs 256c, 257c, 260c, 262c, 263c, 265c, 266c, 267c, 270c).
 - 2026-12-04: 256c (PR 46), 258c and 259c (PR 48) retired. 256c: stall rules S1 to S5 give 0.00% fund failure in none and A1 to A4 at both growths (S4, 1,000 paths) but the 5-year detector fires in about every path, so the six taxes complete 2 to 4 times later (1.1%, x 3: 75 years against 34); a detector that tells stall from noise is open (S2 receipts slope fires too late; S3 partial). 258c: dashboard has nine study tabs by growth and a full-run slot. 259c: WFR worked out afresh: ranking of six systems depends on whether the state's risk is priced; old paper's 2% E[T] unreachable at the model's revenue (0.476% of wealth a year); old gaps 17.4 and 133.1 bp are 1.74 and 13.31 in its own table; LDW 'roughly 99%' below threshold against register 52.4% (author to rule). 262c, 263c, 265c, 267c assigned to agents 2, 4, 5, 6.
 - 2026-12-04: brief 270c written (corporate levy as a lever, no agent). Finding: the levy is matched and fixed, not swept: M1b is a constant 2.82% of GDP from year 0 (I-D7a, range 2.77 to 2.88), which is 0.84 of the corporation tax the six retire (I-D7c, 3.37% of GDP); v2's equity-return derivation is not ported; per the 094r audit it reaches no household's return, so any levy is free in the model. It is the largest steady receipt line after year 25 (M1a falls to 0.7 to 1.1% of GDP). 268c Needs 270c too.
 - 2026-12-04: briefs 262c to 269c written to test or falsify the sustainable-route ideas, none assigned: 262c settle gains in cash (the F4 fix), 263c funding-ratio pace, 265c trim rates only after replacement is complete, 266c retirement order and break-even growth, 267c the tolerant zone in v3, 269c a re-entry valve, 268c the combined hypothetical council (hold; Needs 256c, 257c, 260c, 262c, 263c, 265c, 266c, 267c). 264c is not used: the hybrid end state is folded into 260c, which is underway and untouched. Headline summaries are p10, median, mean and p90.

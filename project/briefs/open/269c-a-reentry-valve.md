@@ -1,7 +1,7 @@
 # 269: A re-entry valve: temporary partial restoration of a retired tax in a long stall
 
 - **Status:** ready
-- **Agent:** none
+- **Agent:** 2
 - **Needs:** none
 - **Length:** 2
 - **Author/date:** K. Ogata with the guru, 2026-12-04

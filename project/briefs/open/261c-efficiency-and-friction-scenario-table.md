@@ -1,7 +1,7 @@
 # 261: Efficiency and friction after full replacement: a high-level scenario table from the literature
 
 - **Status:** ready
-- **Agent:** none
+- **Agent:** 3
 - **Needs:** none
 - **Length:** 2
 - **Author/date:** K. Ogata with the guru, 2026-12-04
