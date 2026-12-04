@@ -33,3 +33,16 @@ Base erosion or relocation modelling; the design of the levy's legal base; paper
 
 ## Report back
 Change report as in `AGENTS.md`, with the Actions run ids.
+
+## Implementation notes
+<!-- progress:start -->
+- **Done:** step 1 (`results/corporate-levy/treatment.md`); driver `levy.py` (yield, timing a, b, c, incidence by `council_two.DELTA`; the levy path passed through a run-time stand-in for the scalar `levy`, nothing edited under `model/`), `tables.py`, workflow `corporate-levy.yml`; a reduced local run: both checks 0 (the constant levy equals the 255c point: 0 leaves differ; the array route equals the scalar route: 0 arrays differ)
+- **Next:** read the study run with a `-read` workflow, write `results/corporate-levy/report.md` and the change report, merge when `standard-checks` is green
+- **Decisions:** timing d (v2 equity-price form) not run: the derivation is not in the repo to port; timing c is L x GDP^(eps - 1), eps 0.5 and 1.5 (eps 1.0 is the constant form); timing b iterates 3 passes from the constant-levy retirement years; incidence uses the Round 8 net financial wealth 1,915 bn over gdp0 (0.866) as a constant ratio; passive rule P0, scenario none
+- **Gotchas:** the levy over M1a + M1b + M1c can exceed 100% when M1c is negative, so the gross share M1a + M1b is reported too
+- **Resume:** branch brief/270-corporate-levy
+- **Not run:** rough, model suites (nothing under model/)
+- **Runs:** corporate-levy study, started on the push (id below once read), not read
+- **State:** study run started, not read
+<!-- progress:end -->
+
