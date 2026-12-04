@@ -1,0 +1,38 @@
+# 256: A council tuned to a long wealth stall
+
+- **Status:** ready
+- **Agent:** 5
+- **Needs:** none
+- **Length:** 3
+- **Author/date:** K. Ogata with the guru, 2026-12-04
+- **Depends on:** 255c (retired; `results/council-corrected/`, `results/headline-corrected/`), 253c (rules G1 to G5), 254c (the corrected reinvestment)
+- **Read:** `results/council-corrected/report.md` and its driver; `results/council-two/report.md`; `project/inbox/from-openai/OA-20261203-01-two-reinvestment-headlines-and-proactive-council.md` on the `inbox/openai` branch; the author's design decision (decisions.md 2026-12-03): a long stall is designed for as a graceful slowdown, not required to meet 75%
+
+## Goal
+255c: the pace governor G1 beats the passive case in 18 of 18 pairs (3.7 to 11.4 points) but, in a 20-year zero-growth stall (A1), holds the 75% line only at the slow pace (1.1% growth, x 2), and fund failure is not zero (0.2 to 1.3%). G2 (slope) and G3 (target and pause level) did no better than passive. The author's hypothesis is that a proactive council can keep WDT sustainable; 255c tested only rules that react to the fund. Test councils that react to the cause, a stall in wealth growth, and to the slope of receipts, with the aim: fund failure at zero and clean pauses in every stall scenario, and as little lost replacement as possible.
+
+## Design
+Reuse the 255c wrapper and drivers (corrected s of 68.64% for 1.1% and 98.17% for 2.1%, net financial and pension reading), household arm, `median_mid`, the 217c schedule, n 3, p 0.75, o 20 bp, E0, seed 20261118, 200 paths first, then 1,000 paths for P0, G1 and the best new rule at the three x nearest each boundary (x of 3, 4, 5 at 1.1%; 4, 5, 6 at 2.1%). New rules, each acting only on information up to the year (no look-ahead beyond the trailing window):
+- **S1 stall detector:** growth of payer wealth over GDP, trailing 5 years, below 0.5% a year holds all new steps and raises the target n by one year of D; resumes after growth is back above 1% for 3 years. Alone and with G1.
+- **S2 receipts slope:** hold new steps while net M1 (receipts less D) falls for 3 years running and L over L* is under 1.5; resume when it has risen for 2 years. Alone and with G1.
+- **S3 reserve first:** during a detected stall, pay refunds and running costs from L only, freeze phase two (m to 0) and stop new cuts; releases in the order phase two last.
+- **S4 combined:** G1 plus S1 plus S3.
+- **S5 smoothed pace:** the planned step is x times a factor that halves for each year of the stall signal and doubles back (never above x), a continuous form of S1.
+Scenarios: none, A1 (zero growth years 30 to 49), A2 (30% valuation fall, year 40), plus **A3** (growth 0.5% a year from year 20 to year 59, a 40-year slow stall) and **A4** (two 20% valuation falls, years 30 and 60). For every case report fund failure (must be reported to two decimals; the target is zero), pauses (orderly count), reversals, delivered replacement (phi6 at years 30, 50, 100 and years to complete the six), P14a to P14d, L over L* at its lowest point and recovery, success against 75%, and the share of paths in a stall where the rule never resumes. Say for each case whether the aim is met, what it costs in delayed replacement, and what a stall detector gets wrong (false alarms in the none scenario: share of paths where the detector fires with no stall).
+The cap of mu stays 1.111; no rate-cut rule (249c, 253c found they lower the boundary), except as a documented comparison if cheap.
+**Running it:** a driver that takes more than about 10 minutes does not run in your session. Start it on GitHub Actions with a workflow modelled on `.github/workflows/council-corrected.yml` (and its `-read` workflow to print the artifact in a log), write the run id as "started, not read", and end your chat (`AGENTS.md` Tests rule 2). The author restarts you when it is green. Nothing under `model/` changes unless the brief says so.
+
+## Touches
+`results/council-stall/` (driver, tables, report, csv) and its workflows under `.github/workflows/` (outside the usual Touches, approved as for 249c). Nothing under `model/`.
+
+## Acceptance criteria
+- Five new rules (alone or combined as listed) at both growths, four adverse scenarios, 200 paths, then 1,000 paths for the best.
+- Fund failure, pauses, reversals, delivered replacement and false-alarm share beside every success figure.
+- A plain statement: does any rule bring fund failure to zero in A1 to A4, at what delay, and what remains unshown.
+- With the council neutral each rule equals the passive base (0 differences), as in 253c.
+
+## Out of scope
+Reversing replaced taxes; a model of the council's own calibration; a recommended pace; the register.
+
+## Report back
+Change report as in `AGENTS.md`, with the Actions run ids.

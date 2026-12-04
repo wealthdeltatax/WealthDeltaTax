@@ -42,8 +42,8 @@
     "E": ""
   },
   "agent1": {
-    "now": "255c retired; all six agents free; no open briefs",
-    "next": "write the next briefs from the author's decisions"
+    "now": "256c to 258c and 260c handed to agents 5, 3, 6, 2; 259c and 261c wait for a free agent",
+    "next": "read 256c, 257c, 258c, 260c as they land"
   },
   "todo": [
     {
