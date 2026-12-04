@@ -301,3 +301,9 @@ Entry format, newest at the bottom:
 - Problem: 251c ran the 247c route (which 254c shows double counts) at 1,000 paths; the corrected s of about 71 (1.1%) and about 100 (2.1%) exist only as 254c's 200-path, one-seed reruns (boundary 3.11 to 3.21 and 4.69 to 5.06). The headline cases can only be quoted from those, without an interval. The 251c driver can wrap the corrected hook (about 15 minutes on Actions for two cases, three seeds).
 - Suggested lane: c
 - Status: open
+
+### 2026-12-04 · from 259c
+- Price the state's risk in the welfare comparison: equal expected revenue gives risk-sharing to the taxpayer for free, and at market-price valuation the ranking reverses (results/welfare-check/report.md section 2). Candidate brief: state risk premium or revenue stabilisation cost for the six systems.
+- LDW says roughly 99% never cross the threshold; I-D4b says 52.4% of adults do (non-payers 47.6%). Check against the W_min of £2m the old paper used; author decision on the paper side.
+- Model non-payer wealth and saving paths by age (WAS shares) in the household arm, to test how many cross W_min over 30 years.
+- Paper-side corrections the author may want briefed: 1.74 and 13.31 bp not 17.4 and 133.1; the input series label (nominal capital total return, not equity capital gains); stock-tax concentration equal to no tax.
