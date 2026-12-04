@@ -36,4 +36,26 @@ Change report as in `AGENTS.md`, with the Actions run ids.
 - **Choices to state in the report:** the rule starts when a path's phi6 reaches 1 (complete; 'paused' is not used); T1 also returns up (to the cap 1.111) when L/L* is under 1.5, as the brief says; the wealth-tax equivalent is receipts over payers' wealth (the M2 reading), the income-side figure is receipts over GDP (M1a), because no income-tax equivalent is computed in the run; stabilisation is 10 years in the 1.5 to 3 band.
 - **Run:** started on the push of this branch, not read (run id in the final message).
 - **Next (restarted agent, when green):** add `rate-trim-read.yml` modelled on `council-stall-read.yml` with the run id, read `tables.md`, `table_all.csv`, `compare.csv`, write `results/rate-trim/report.md` (the plain verdict: the equilibrium multiple with p10, median, mean, p90, the time to it, the stall robustness; the falsifier: median L/L* after year 80 above 10), the change report, update the PR.
-- **State:** hold (run started, not read)
+- **State:** run read, report written; PR 50 NEEDS THE AUTHOR (falsifier met)
+
+## Implementation notes
+
+Results: `results/rate-trim/report.md`.
+
+- **Verdict:** the hypothesis is not shown. Without a trim the median L/L* after year 80 is 20 to 41; with any rule on it is 10.9 to 46.1 in all 50 cells (the falsifier, above 10, is met). The multiplier reaches the floor 0.25 in most paths (5% rules, T2) and is still falling in the rest (2% rules); no equilibrium rate within 100 years; if there is one it is below a quarter of today's schedule. Only 3.5 to 21% of paths spend 10 years in the 1.5 to 3 band.
+- **Late stall:** the trims leave L lower when it comes, so more paths run dry (cells with more L-at-zero after year 60: nearly all) and at 2.1% fund failure rises (A2L 3.0 to 4.2% against 1.75% with no trim). The 2% rules and T3 hurt least.
+
+```
+Change report
+- Task: 265c, a council that trims rates only once replacement is complete
+- Files changed: results/rate-trim/ (trim.py driver, tables.py, report.md, table_all.csv, compare.csv, tables.md); .github/workflows/rate-trim.yml and rate-trim-read.yml; this brief
+- What is different now: the author's hypothesis tested in the right order (no trim until phi6 = 1); report and tables in results/rate-trim/
+- New or changed interfaces: none (study and read workflows only)
+- Acceptance criteria: three rules (T1 and T3 at 2% and 5%, T2) and two bases at both growths, each with the L band (years 91 to 100 and after year 80), the final rate multiple (p10, median, mean, p90) and the stall robustness: met, except that L/L* by decade is in the artifact's results.json (not read) and is not in the report tables. Plain verdict (equilibrium, time, late stall): met. Neutral rule equals passive: met, 0 differences in four checks.
+- Deviations from the brief: (1) no income-tax equivalent is computed in the run: receipts over GDP stands in. (2) T2's form (proportional to the distance from the band) is my choice. (3) 'Paused' is not a start condition; the rule starts at phi6 = 1. (4) The late stalls are A1L (years 60 to 79) and A2L (year 70). (5) The 1,000-path stage was not asked for.
+- Risks / follow-ups: 200 paths, one seed. The floor 0.25 binds in most paths: a lower floor or a faster cut is the obvious next test (not in this brief's design). The read workflow had to be fixed once (it printed boundary.csv, which this study does not write). PR 34, 40, 46 still await the author.
+- Instruction friction: none logged.
+- Verification: check_agent_docs.py and build_lane_plan.py --check exit 0; no test run locally except 20-path driver debugging runs. Study run 47340781847 (read through 47404372239); standard-checks 47340787934 green on the first push. Report figures computed from table_all.csv and compare.csv by script. Nothing under model/ changed.
+- Overview sections likely needing an update: the council results (249c, 253c, 255c, 256c) and the OA-20261203-01 status
+- Commit / branch: see PR 50, brief/265-trim-rates-after-replacement
+```
