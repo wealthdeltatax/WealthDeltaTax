@@ -42,5 +42,6 @@ Change report as in `AGENTS.md`, with the Actions run ids.
 - **Gotchas:** the high reading may need s above 100% for 2.1% (300-path test gave 100.75%); the report must say so if the 1,000-path solve does too
 - **Resume:** branch brief/257-robustness
 - **Not run:** rough, model suites (nothing under model/)
+- **Runs:** study run 47293043610 (items 1, 2, 3, 5, 6 as parallel jobs, then the tables job), started, not read; artifacts `rob-item1` .. `rob-item6b` and `robustness-tables`
 - **State:** study run started, not read
 <!-- progress:end -->
