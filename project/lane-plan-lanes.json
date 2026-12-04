@@ -42,7 +42,7 @@
     "E": ""
   },
   "agent1": {
-    "now": "257c (agent 3), 260c (agent 2, long run); queued: agent 2 262c then 269c, agent 3 270c then 261c, agent 4 263c then 266c, agent 5 265c, agent 6 267c; 268c on hold until its Needs are retired",
+    "now": "257c (agent 3), 260c (agent 2, long run); queued: agent 2 262c then 269c, agent 3 270c then 261c, agent 4 263c then 271c then 266c, agent 5 265c then 272c, agent 6 267c then 273c; 268c on hold until its Needs are retired",
     "next": "read 257c, 260c and the new briefs as they land"
   },
   "todo": [
