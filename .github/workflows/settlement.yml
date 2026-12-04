@@ -1,0 +1,83 @@
+# 262c: settle the pension-secured lien in cash each year (results/settlement/run.py): stage A the lien measured and the f = 1 counterfactual (200 paths), stage B the boundary at f of 0 and 1 (1,000 paths, three seeds, the 251c x grid),
+# stage C the middle designs only if the f = 1 boundary clears the f = 0 interval. A study run, not a check: it starts on a push to the brief's branch that changes the driver or the tables, or by hand; never on a pull request or on main.
+# About 20 to 40 minutes on a hosted 4-core runner. The outputs are uploaded as one artifact (the per-path file is large and is not committed).
+name: settlement study (262c)
+on:
+  push:
+    branches: ['brief/262-settle-gains-in-cash']
+    paths: ['results/settlement/run.py', 'results/settlement/tables.py']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: '3.13'
+  NPY_DISABLE_CPU_FEATURES: 'X86_V4'          # the one numerics path, as model-checks.yml
+  PIP_PINS: 'numpy==2.5.3 scipy==1.18.1 pyyaml==6.0.3 pytest==9.1.1 openpyxl==3.1.5 bibtexparser==1.4.3'
+
+jobs:
+  study:
+    name: 'settlement study (A: lien, B: boundary, C: designs)'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    concurrency:
+      group: settlement-study
+      cancel-in-progress: false
+    steps:
+      - name: Checkout (full history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install pinned requirements, log the environment
+        run: |
+          echo "START=$(date +%s)" >> "$GITHUB_ENV"
+          pip install $PIP_PINS
+          python --version
+          git rev-parse HEAD
+          lscpu | grep -E 'Model name|^CPU\(s\)'
+          nproc
+
+      - name: The study (each stage prints when it ends)
+        run: |
+          mkdir -p settle-out
+          python -I results/settlement/run.py --paths 1000 --lien-paths 200 --workers "$(nproc)" --out settle-out 2>&1 | tee settle-out/run.log
+
+      - name: Tables
+        run: python -I results/settlement/tables.py settle-out 2>&1 | tee settle-out/tables.log | tail -3
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### settlement study (262c)"
+            echo "- commit: $(git rev-parse --short HEAD); wall time: $(( $(date +%s) - START )) s; runner: $(lscpu | grep 'Model name' | sed 's/.*: *//')"
+            echo '```'
+            grep -E '^(A lien|B seed|C seed|C skipped|gate|settlement|tables)' settle-out/run.log settle-out/tables.log || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: settlement-results
+          path: |
+            settle-out/settle_points.json
+            settle-out/settle_paths.npz
+            settle-out/lien_by_decade.json
+            settle-out/gate.json
+            settle-out/lien_decade.csv
+            settle-out/boundary.csv
+            settle-out/designs.csv
+            settle-out/stress.csv
+            settle-out/equality.json
+            settle-out/tables.md
+            settle-out/run.log
+          if-no-files-found: warn

@@ -1,0 +1,41 @@
+{
+ "1": {
+  "label": "net financial and pension, 1.1%",
+  "f0": {
+   "boundary": 3.271844660194174,
+   "ci_lo": 3.1674525559455904,
+   "ci_hi": 3.3842977765268785,
+   "resamples_crossing": 1000,
+   "of": 1000
+  },
+  "f1": {
+   "boundary": 3.271844660194174,
+   "ci_lo": 3.167451777291105,
+   "ci_hi": 3.3877656744515994,
+   "resamples_crossing": 1000,
+   "of": 1000
+  },
+  "moved": false,
+  "shift": 0.0
+ },
+ "2": {
+  "label": "net financial and pension, 2.1%",
+  "f0": {
+   "boundary": 5.338095238095239,
+   "ci_lo": 5.126198844111216,
+   "ci_hi": 5.548681242408469,
+   "resamples_crossing": 1000,
+   "of": 1000
+  },
+  "f1": {
+   "boundary": 5.356435643564357,
+   "ci_lo": 5.12937414500684,
+   "ci_hi": 5.575918612637361,
+   "resamples_crossing": 1000,
+   "of": 1000
+  },
+  "moved": false,
+  "shift": 0.018340405469118082
+ },
+ "open": false
+}
