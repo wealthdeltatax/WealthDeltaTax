@@ -1,19 +1,17 @@
 # 255c: read the artifact of the study run (the agent's network allowlist does not reach the artifact store): tables.md in full and the small files gzipped and base64 between markers.
-# Starts only by hand (workflow_dispatch with the study run's id), never with the study.
+# Starts only when this file changes on the brief's branch (the run id below), never with the study.
 name: headline-corrected read (255c)
 on:
-  workflow_dispatch:
-    inputs:
-      run_id:
-        description: 'id of the study run'
-        required: true
+  push:
+    branches: ['brief/255-corrected-headline-council']
+    paths: ['.github/workflows/headline-corrected-read.yml']
 
 permissions:
   contents: read
   actions: read
 
 env:
-  RUN_ID: ${{ inputs.run_id }}
+  RUN_ID: '47201458878'
 
 jobs:
   read:
