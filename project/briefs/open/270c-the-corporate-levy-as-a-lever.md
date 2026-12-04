@@ -42,7 +42,7 @@ Change report as in `AGENTS.md`, with the Actions run ids.
 - **Gotchas:** the levy over M1a + M1b + M1c can exceed 100% when M1c is negative, so the gross share M1a + M1b is reported too
 - **Resume:** branch brief/270-corporate-levy
 - **Not run:** rough, model suites (nothing under model/)
-- **Runs:** corporate-levy study, started on the push (id below once read), not read
-- **State:** study run started, not read
+- **Runs:** corporate-levy study 47415419120 (20 cases, 2 growths; 200 and 1,000 paths), started, not read; artifact `corporate-levy-results`
+- **State:** study run 47415419120 started, not read; the report and change report are written after it is read
 <!-- progress:end -->
 
