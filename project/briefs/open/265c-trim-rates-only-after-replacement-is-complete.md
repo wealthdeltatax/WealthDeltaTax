@@ -1,7 +1,7 @@
 # 265: A council that trims rates only once replacement is complete (the author's hypothesis, tested in the right order)
 
 - **Status:** ready
-- **Agent:** none
+- **Agent:** 5
 - **Needs:** none
 - **Length:** 3
 - **Author/date:** K. Ogata with the guru, 2026-12-04

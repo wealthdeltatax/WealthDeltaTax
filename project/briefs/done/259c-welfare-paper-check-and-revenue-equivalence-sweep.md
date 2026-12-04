@@ -1,6 +1,6 @@
 # 259: Rebuild the taxpayer welfare comparison (WFR) from first principles; check non-taxpayer savings
 
-- **Status:** review
+- **Status:** done; retired 2026-12-04 (PR 48; WFR rebuilt from first principles: ranking depends on whether the state's risk is priced; old paper's 2% E[T] out of reach; LDW 99% vs 52.4% needs the author)
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3

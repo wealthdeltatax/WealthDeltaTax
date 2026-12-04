@@ -1,6 +1,6 @@
 # 258: Dashboard: the studies of 246c to 255c, by growth, and a slot for the planned full runs
 
-- **Status:** review
+- **Status:** done; retired 2026-12-04 (merged by agent 6 earlier; nine study tabs by growth, full-run slot works with runs 2 to 5, 21 glossary entries)
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3

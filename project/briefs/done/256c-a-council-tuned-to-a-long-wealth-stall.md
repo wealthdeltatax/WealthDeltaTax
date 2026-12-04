@@ -1,6 +1,6 @@
 # 256: A council tuned to a long wealth stall
 
-- **Status:** ready
+- **Status:** done; retired 2026-12-04 (PR 46; stall rules S1 to S5 reach 0.00% fund failure at both growths but the 5-year detector fires in ~100% of paths, so completion is 2 to 4 times slower; S3 partial)
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 3

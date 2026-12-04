@@ -1,7 +1,7 @@
 # 263: A funding-ratio pace for replacement (an actuarial rule): test, and try to falsify
 
 - **Status:** ready
-- **Agent:** none
+- **Agent:** 4
 - **Needs:** none
 - **Length:** 3
 - **Author/date:** K. Ogata with the guru, 2026-12-04

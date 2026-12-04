@@ -1,7 +1,7 @@
 # 267: The tolerant zone in v3: how far a taxpayer can misdeclare before the consequence rises
 
 - **Status:** ready
-- **Agent:** none
+- **Agent:** 6
 - **Needs:** none
 - **Length:** 3
 - **Author/date:** K. Ogata with the guru, 2026-12-04

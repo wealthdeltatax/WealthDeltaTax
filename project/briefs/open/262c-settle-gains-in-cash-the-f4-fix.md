@@ -1,7 +1,7 @@
 # 262: Settle pension and other gains in cash each year (the F4 fix): test, and try to falsify
 
 - **Status:** ready
-- **Agent:** none
+- **Agent:** 2
 - **Needs:** none
 - **Length:** 3
 - **Author/date:** K. Ogata with the guru, 2026-12-04
