@@ -42,7 +42,7 @@
     "E": ""
   },
   "agent1": {
-    "now": "256c to 258c and 260c handed to agents 5, 3, 6, 2; 259c and 261c wait for a free agent",
+    "now": "256c to 260c handed to agents 5, 3, 6, 4, 2; 261c waits",
     "next": "read 256c, 257c, 258c, 260c as they land"
   },
   "todo": [

@@ -9,10 +9,10 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 <!-- agents:start -->
 | Agent | Now | Next |
 |---|---|---|
-| Agent 1 (guru prime) | 256c to 258c and 260c handed to agents 5, 3, 6, 2; 259c and 261c wait for a free agent | read 256c, 257c, 258c, 260c as they land |
+| Agent 1 (guru prime) | 256c to 260c handed to agents 5, 3, 6, 4, 2; 261c waits | read 256c, 257c, 258c, 260c as they land |
 | Agent 2 | 260c (How long until all nine taxes are replaced…) |  |
 | Agent 3 | 257c (Robustness set for the corrected headline…) |  |
-| Agent 4 | free |  |
+| Agent 4 | 259c (Rebuild the taxpayer welfare comparison) |  |
 | Agent 5 | 256c (A council tuned to a long wealth stall) |  |
 | Agent 6 | 258c (Dashboard) |  |
 | OpenAI agent (notes only) | free |  |
@@ -27,7 +27,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Full run 4 (46885921300) read 2026-12-02; full run 5 (47048793126) read 2026-12-03 and recorded in `results/final-run/2026-12-03-run5/`. No run open. 241c's `fast` 47048711124 and `speed` 47048757466 were started, not read.
 
 ## Recently done
-- 2026-12-04: briefs 256c to 261c written after the author's rulings. 256c a council tuned to a long stall (agent 5); 257c robustness set (agent 3); 258c dashboard studies by growth and a full-run slot (agent 6); 260c all nine taxes replacement time and the schedule bounds (agent 2); 259c WFR and non-payer savings check (no agent); 261c efficiency and friction scenario table (no agent). Papers wait until the numbers are trusted; the planned full runs follow 256c and 257c. WFR is paper 19 (taxpayer welfare, E[T] 2% of W0); LDW is paper 21.
+- 2026-12-04: briefs 256c to 261c written after the author's rulings. 256c a council tuned to a long stall (agent 5); 257c robustness set (agent 3); 258c dashboard studies by growth and a full-run slot (agent 6); 260c all nine taxes replacement time and the schedule bounds, the M2 cap of 2% (agent 2); 259c WFR rebuilt from first principles and non-payer savings (agent 4); 261c efficiency and friction scenario table (no agent). Papers wait until the numbers are trusted; the planned full runs follow 256c and 257c. WFR is paper 19 (taxpayer welfare, E[T] 2% of W0); LDW is paper 21.
 - 2026-12-04: 255c retired (PR 44; study runs 47201458878, 47201458905, read through 47283796941, 47283796922). Corrected s 68.64% (1.1%) and 98.17% (2.1%). Boundary at 1,000 paths, three seeds: no extra growth 2.26; 1.1% 3.27 (3.17 to 3.38) net financial and pension, 5.31 (5.17 to 5.46) all classes; 2.1% 5.34 (5.13 to 5.56), all classes none up to x 10. Council at 1,000 paths: G1 beats passive in 18 of 18 pairs (3.7 to 11.4 points) and completes the six taxes 3 to 4 years later; G2 and G3 no better; in a 20-year stall (A1) success falls 34 to 43 points and G1 holds 75% only at 1.1% x 2; fund failure stays 0.2 to 1.3% and G1 about halves it. The 100-year horizon says nothing about indefinite. Not run: the 'high' 254c reading, other council seeds, G2 and G3 at 1,000 paths, G5. The brief's note that PRs 34 and 40 await the author is stale: both merged.
 - 2026-12-03 (night): P14a to P14d are in the metric register (`model-specs/metrics.md`, `data/input-register/metrics.json`, 56 metrics); P3 reworded. Not in `outputs.yml`: no output cell cites them yet. The metric tests run on Actions; not read.
 - 2026-12-03 (night): 251c and 253c merged (PRs 43, 42) and retired. 255c (agent 3) is ready: its drivers and workflows are now on main. No agent has started 255c yet.
