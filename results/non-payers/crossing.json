@@ -1,0 +1,2584 @@
+{
+ "adults_m": 52.043,
+ "share_above": 0.5569642390833492,
+ "h_star": 267412.0,
+ "per_adult": 1.78,
+ "np_share": 0.42200000000000004,
+ "pay_share": 0.5234064785542734,
+ "reading_B_ratio": 0.8062567379097539,
+ "w_min": 0.15,
+ "payer_wealth_bn": 11364.332494181483,
+ "payer_adults_m": 26.046315000000003,
+ "runs": [
+  {
+   "case": "g0",
+   "reading": "A",
+   "g_np": 0.0,
+   "life_cycle_weight": 0.0,
+   "non_payers_m": 23.056910105385253,
+   "years": {
+    "0": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "1": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "2": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "3": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "4": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "5": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "6": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "7": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "8": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "9": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "10": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "11": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "12": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "13": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "14": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "15": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "16": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "17": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "18": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "19": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "20": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "21": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "22": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "23": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "24": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "25": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "26": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "27": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "28": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "29": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "30": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    }
+   }
+  },
+  {
+   "case": "g0",
+   "reading": "A",
+   "g_np": 0.0,
+   "life_cycle_weight": 1.0,
+   "non_payers_m": 23.056910105385253,
+   "years": {
+    "0": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "1": {
+     "cross_share": 0.013839327629663827,
+     "cross_m": 0.3190921330761332,
+     "ever_share": 0.013839327629663827,
+     "added_base_pct": 0.4324058010379765,
+     "added_taxweight_pct": 0.08099162286766141,
+     "mean_wealth_per_adult": 153999.5125557044
+    },
+    "2": {
+     "cross_share": 0.02705183166867422,
+     "cross_m": 0.6237316509706353,
+     "ever_share": 0.02710588853899325,
+     "added_base_pct": 0.8666455922026096,
+     "added_taxweight_pct": 0.166354166741097,
+     "mean_wealth_per_adult": 157902.01842540363
+    },
+    "3": {
+     "cross_share": 0.040101454071789173,
+     "cross_m": 0.9246156216284783,
+     "ever_share": 0.040238630740403084,
+     "added_base_pct": 1.3152852714280259,
+     "added_taxweight_pct": 0.2584202899548581,
+     "mean_wealth_per_adult": 161660.03255365553
+    },
+    "4": {
+     "cross_share": 0.05294475030046744,
+     "cross_m": 1.2207423482299466,
+     "ever_share": 0.05319309244894391,
+     "added_base_pct": 1.775625328936876,
+     "added_taxweight_pct": 0.35671424707882854,
+     "mean_wealth_per_adult": 165299.39059120786
+    },
+    "5": {
+     "cross_share": 0.06519543776103688,
+     "cross_m": 1.5032053477374665,
+     "ever_share": 0.06561510573814391,
+     "added_base_pct": 2.2354703099585045,
+     "added_taxweight_pct": 0.45924253629925416,
+     "mean_wealth_per_adult": 169003.04353943985
+    },
+    "6": {
+     "cross_share": 0.0775345807547181,
+     "cross_m": 1.7877078585202686,
+     "ever_share": 0.0781566719812479,
+     "added_base_pct": 2.7157663315590255,
+     "added_taxweight_pct": 0.570209210642587,
+     "mean_wealth_per_adult": 172639.3460835724
+    },
+    "7": {
+     "cross_share": 0.08924633646133616,
+     "cross_m": 2.0577447570239937,
+     "ever_share": 0.09013153152737968,
+     "added_base_pct": 3.1944229991745563,
+     "added_taxweight_pct": 0.6858858125301911,
+     "mean_wealth_per_adult": 176418.79521628536
+    },
+    "8": {
+     "cross_share": 0.10076000726222148,
+     "cross_m": 2.3232144296630057,
+     "ever_share": 0.10195371697513264,
+     "added_base_pct": 3.6845998797313526,
+     "added_taxweight_pct": 0.8090990383146683,
+     "mean_wealth_per_adult": 180237.42279941885
+    },
+    "9": {
+     "cross_share": 0.11210817321837654,
+     "cross_m": 2.5848680719750665,
+     "ever_share": 0.11367020702366722,
+     "added_base_pct": 4.187605479808756,
+     "added_taxweight_pct": 0.9406020911002546,
+     "mean_wealth_per_adult": 184107.42715639112
+    },
+    "10": {
+     "cross_share": 0.12279941624556867,
+     "cross_m": 2.831375101367862,
+     "ever_share": 0.12467886641336365,
+     "added_base_pct": 4.6885607872249135,
+     "added_taxweight_pct": 1.0782085483818213,
+     "mean_wealth_per_adult": 188185.46394458305
+    },
+    "11": {
+     "cross_share": 0.13363323267082494,
+     "cross_m": 3.081169432783242,
+     "ever_share": 0.1359577586621939,
+     "added_base_pct": 5.212427416802082,
+     "added_taxweight_pct": 1.2271766297793103,
+     "mean_wealth_per_adult": 192250.89550761328
+    },
+    "12": {
+     "cross_share": 0.14374510186584577,
+     "cross_m": 3.3143178918102514,
+     "ever_share": 0.14655248795884127,
+     "added_base_pct": 5.731872572539818,
+     "added_taxweight_pct": 1.3827830304615478,
+     "mean_wealth_per_adult": 196537.89363289942
+    },
+    "13": {
+     "cross_share": 0.1536421367059819,
+     "cross_m": 3.542512934429136,
+     "ever_share": 0.15694455176800426,
+     "added_base_pct": 6.261329822830288,
+     "added_taxweight_pct": 1.54787447796673,
+     "mean_wealth_per_adult": 200862.59465935966
+    },
+    "14": {
+     "cross_share": 0.16326785581047687,
+     "cross_m": 3.7644522745211666,
+     "ever_share": 0.16702228616348677,
+     "added_base_pct": 6.7955004783500454,
+     "added_taxweight_pct": 1.7205484437932885,
+     "mean_wealth_per_adult": 205146.25042008894
+    },
+    "15": {
+     "cross_share": 0.1727752229483286,
+     "cross_m": 3.983662783957507,
+     "ever_share": 0.17709566903148766,
+     "added_base_pct": 7.335610046611009,
+     "added_taxweight_pct": 1.9000397266532425,
+     "mean_wealth_per_adult": 209265.48289443486
+    },
+    "16": {
+     "cross_share": 0.18183187695481823,
+     "cross_m": 4.192481241240716,
+     "ever_share": 0.18670919344080622,
+     "added_base_pct": 7.869301230099121,
+     "added_taxweight_pct": 2.0834971406978156,
+     "mean_wealth_per_adult": 213308.89878770738
+    },
+    "17": {
+     "cross_share": 0.19032447139501252,
+     "cross_m": 4.38829422780977,
+     "ever_share": 0.19577499472285523,
+     "added_base_pct": 8.390871966140676,
+     "added_taxweight_pct": 2.269237298729581,
+     "mean_wealth_per_adult": 217297.77902089796
+    },
+    "18": {
+     "cross_share": 0.1988558225672868,
+     "cross_m": 4.585000824866372,
+     "ever_share": 0.2048221221153105,
+     "added_base_pct": 8.91638131079824,
+     "added_taxweight_pct": 2.4593781860678052,
+     "mean_wealth_per_adult": 221000.44412482769
+    },
+    "19": {
+     "cross_share": 0.20692176959640157,
+     "cross_m": 4.770976640431471,
+     "ever_share": 0.21344815252284186,
+     "added_base_pct": 9.427938023660246,
+     "added_taxweight_pct": 2.6497050518426803,
+     "mean_wealth_per_adult": 224570.83844728646
+    },
+    "20": {
+     "cross_share": 0.21487377020348672,
+     "cross_m": 4.954325203587001,
+     "ever_share": 0.2219444486972803,
+     "added_base_pct": 9.933932581334368,
+     "added_taxweight_pct": 2.8407589835254785,
+     "mean_wealth_per_adult": 227866.57756606402
+    },
+    "21": {
+     "cross_share": 0.22217265599638894,
+     "cross_m": 5.122614957183422,
+     "ever_share": 0.2298340078010796,
+     "added_base_pct": 10.415483175248863,
+     "added_taxweight_pct": 3.0279647716048244,
+     "mean_wealth_per_adult": 231063.65573133389
+    },
+    "22": {
+     "cross_share": 0.2295428614461272,
+     "cross_m": 5.292549121696257,
+     "ever_share": 0.2377334483318925,
+     "added_base_pct": 10.892654013912928,
+     "added_taxweight_pct": 3.21406660346291,
+     "mean_wealth_per_adult": 233890.5867698649
+    },
+    "23": {
+     "cross_share": 0.23638783987364098,
+     "cross_m": 5.450373173972744,
+     "ever_share": 0.2451210850825072,
+     "added_base_pct": 11.345323711925085,
+     "added_taxweight_pct": 3.394340963768341,
+     "mean_wealth_per_adult": 236556.33623790965
+    },
+    "24": {
+     "cross_share": 0.24279514940002156,
+     "cross_m": 5.5981059337398795,
+     "ever_share": 0.2520759921703168,
+     "added_base_pct": 11.773944524084559,
+     "added_taxweight_pct": 3.56769426100856,
+     "mean_wealth_per_adult": 239014.80594232996
+    },
+    "25": {
+     "cross_share": 0.2493757915672464,
+     "cross_m": 5.7498352086252895,
+     "ever_share": 0.259126725225162,
+     "added_base_pct": 12.195094134765933,
+     "added_taxweight_pct": 3.735850984223604,
+     "mean_wealth_per_adult": 241031.4374530698
+    },
+    "26": {
+     "cross_share": 0.25573330235336317,
+     "cross_m": 5.896419763314801,
+     "ever_share": 0.26606672408223714,
+     "added_base_pct": 12.594893967629469,
+     "added_taxweight_pct": 3.8949359673431707,
+     "mean_wealth_per_adult": 242744.86641472898
+    },
+    "27": {
+     "cross_share": 0.2621231372657009,
+     "cross_m": 6.043749612476825,
+     "ever_share": 0.27300289868721106,
+     "added_base_pct": 12.978077712815095,
+     "added_taxweight_pct": 4.043676934502316,
+     "mean_wealth_per_adult": 244032.59519435072
+    },
+    "28": {
+     "cross_share": 0.2684975953882744,
+     "cross_m": 6.190724920379544,
+     "ever_share": 0.27982366416252846,
+     "added_base_pct": 13.341230772225602,
+     "added_taxweight_pct": 4.179754925952798,
+     "mean_wealth_per_adult": 244905.37752383624
+    },
+    "29": {
+     "cross_share": 0.27451047481833707,
+     "cross_m": 6.329363340873019,
+     "ever_share": 0.2864656375573469,
+     "added_base_pct": 13.671557000924011,
+     "added_taxweight_pct": 4.2988933357143155,
+     "mean_wealth_per_adult": 245471.9552412754
+    },
+    "30": {
+     "cross_share": 0.2799962800154096,
+     "cross_m": 6.455849058157576,
+     "ever_share": 0.29243843285070004,
+     "added_base_pct": 13.961530637313567,
+     "added_taxweight_pct": 4.397637799904866,
+     "mean_wealth_per_adult": 245767.01663996704
+    }
+   }
+  },
+  {
+   "case": "g1",
+   "reading": "A",
+   "g_np": 0.011,
+   "life_cycle_weight": 0.0,
+   "non_payers_m": 23.056910105385253,
+   "years": {
+    "0": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "1": {
+     "cross_share": 0.006137947602801809,
+     "cross_m": 0.1415221061093662,
+     "ever_share": 0.006137947602801809,
+     "added_base_pct": 0.1859952853778576,
+     "added_taxweight_pct": 0.03400248720300543,
+     "mean_wealth_per_adult": 151007.60643203303
+    },
+    "2": {
+     "cross_share": 0.011511320120089211,
+     "cross_m": 0.2654154732032095,
+     "ever_share": 0.011511320120089211,
+     "added_base_pct": 0.3470692386789723,
+     "added_taxweight_pct": 0.06347425617004396,
+     "mean_wealth_per_adult": 151910.67575609882
+    },
+    "3": {
+     "cross_share": 0.017446121164927147,
+     "cross_m": 0.40225364738738423,
+     "ever_share": 0.017446121164927147,
+     "added_base_pct": 0.5231091971581026,
+     "added_taxweight_pct": 0.09566554916210267,
+     "mean_wealth_per_adult": 152745.35586130785
+    },
+    "4": {
+     "cross_share": 0.02357448188833794,
+     "cross_m": 0.5435547096804406,
+     "ever_share": 0.02357448188833794,
+     "added_base_pct": 0.7028305045803529,
+     "added_taxweight_pct": 0.12850568901214476,
+     "mean_wealth_per_adult": 153553.6798188024
+    },
+    "5": {
+     "cross_share": 0.029221234054423038,
+     "cross_m": 0.6737513667612541,
+     "ever_share": 0.029221234054423038,
+     "added_base_pct": 0.8665964032501942,
+     "added_taxweight_pct": 0.15848557026852508,
+     "mean_wealth_per_adult": 154435.575633259
+    },
+    "6": {
+     "cross_share": 0.03499556653036154,
+     "cross_m": 0.8068896315775748,
+     "ever_share": 0.03499556653036154,
+     "added_base_pct": 1.0322755975504858,
+     "added_taxweight_pct": 0.18881450278007317,
+     "mean_wealth_per_adult": 155306.23575594684
+    },
+    "7": {
+     "cross_share": 0.04076171434837466,
+     "cross_m": 0.9398391834718667,
+     "ever_share": 0.04076171434837466,
+     "added_base_pct": 1.195927020137621,
+     "added_taxweight_pct": 0.21878875319299165,
+     "mean_wealth_per_adult": 156183.71093665002
+    },
+    "8": {
+     "cross_share": 0.04659413683206182,
+     "cross_m": 1.0743168243748693,
+     "ever_share": 0.04659413683206182,
+     "added_base_pct": 1.3596694828647755,
+     "added_taxweight_pct": 0.2487852512938207,
+     "mean_wealth_per_adult": 157058.99681746858
+    },
+    "9": {
+     "cross_share": 0.05260583947151146,
+     "cross_m": 1.212928111712967,
+     "ever_share": 0.05260583947151146,
+     "added_base_pct": 1.5265719660354784,
+     "added_taxweight_pct": 0.27933491677466254,
+     "mean_wealth_per_adult": 157914.24433802534
+    },
+    "10": {
+     "cross_share": 0.058461621185623085,
+     "cross_m": 1.3479443442919974,
+     "ever_share": 0.058461621185623085,
+     "added_base_pct": 1.6873375589237014,
+     "added_taxweight_pct": 0.3088142308023937,
+     "mean_wealth_per_adult": 158798.47870783778
+    },
+    "11": {
+     "cross_share": 0.06417717832172706,
+     "cross_m": 1.47972743138134,
+     "ever_share": 0.06417717832172706,
+     "added_base_pct": 1.8425533843883186,
+     "added_taxweight_pct": 0.3373395924639337,
+     "mean_wealth_per_adult": 159709.92975340076
+    },
+    "12": {
+     "cross_share": 0.07000440917370307,
+     "cross_m": 1.6140853692986783,
+     "ever_share": 0.07000440917370307,
+     "added_base_pct": 1.999091803618568,
+     "added_taxweight_pct": 0.36610332855388716,
+     "mean_wealth_per_adult": 160611.64896296544
+    },
+    "13": {
+     "cross_share": 0.07603841442868726,
+     "cross_m": 1.7532108860382714,
+     "ever_share": 0.07603841442868726,
+     "added_base_pct": 2.159386976387184,
+     "added_taxweight_pct": 0.3955154735452736,
+     "mean_wealth_per_adult": 161489.52671762428
+    },
+    "14": {
+     "cross_share": 0.08177651268542248,
+     "cross_m": 1.8855137017196828,
+     "ever_share": 0.08177651268542248,
+     "added_base_pct": 2.310141624636929,
+     "added_taxweight_pct": 0.4233056900004832,
+     "mean_wealth_per_adult": 162418.01356637807
+    },
+    "15": {
+     "cross_share": 0.0877173644136465,
+     "cross_m": 2.0224913859667666,
+     "ever_share": 0.0877173644136465,
+     "added_base_pct": 2.464514482112226,
+     "added_taxweight_pct": 0.45171970275652007,
+     "mean_wealth_per_adult": 163322.94979044262
+    },
+    "16": {
+     "cross_share": 0.09354855173596552,
+     "cross_m": 2.1569405478651382,
+     "ever_share": 0.09354855173596552,
+     "added_base_pct": 2.61436259749798,
+     "added_taxweight_pct": 0.47937727615805314,
+     "mean_wealth_per_adult": 164250.7674392317
+    },
+    "17": {
+     "cross_share": 0.09945694972092471,
+     "cross_m": 2.293169949071182,
+     "ever_share": 0.09945694972092471,
+     "added_base_pct": 2.7645352004908474,
+     "added_taxweight_pct": 0.5071011326358974,
+     "mean_wealth_per_adult": 165174.45481561858
+    },
+    "18": {
+     "cross_share": 0.10528137026711153,
+     "cross_m": 2.42746309002057,
+     "ever_share": 0.10528137026711153,
+     "added_base_pct": 2.9109464416780177,
+     "added_taxweight_pct": 0.5342077239266886,
+     "mean_wealth_per_adult": 166117.6654007062
+    },
+    "19": {
+     "cross_share": 0.11102531919952018,
+     "cross_m": 2.55990080420504,
+     "ever_share": 0.11102531919952018,
+     "added_base_pct": 3.05376810387261,
+     "added_taxweight_pct": 0.5607330999227228,
+     "mean_wealth_per_adult": 167079.97294582578
+    },
+    "20": {
+     "cross_share": 0.11690150188993338,
+     "cross_m": 2.695387420260718,
+     "ever_share": 0.11690150188993338,
+     "added_base_pct": 3.198285510491222,
+     "added_taxweight_pct": 0.5875542191232049,
+     "mean_wealth_per_adult": 168029.19669178192
+    },
+    "21": {
+     "cross_share": 0.12248967412307149,
+     "cross_m": 2.8242334050935933,
+     "ever_share": 0.12248967412307149,
+     "added_base_pct": 3.334244595234148,
+     "added_taxweight_pct": 0.6129871484601913,
+     "mean_wealth_per_adult": 169029.62474335698
+    },
+    "22": {
+     "cross_share": 0.128601820087081,
+     "cross_m": 2.9651606051367536,
+     "ever_share": 0.128601820087081,
+     "added_base_pct": 3.4813271989525507,
+     "added_taxweight_pct": 0.6402572419289932,
+     "mean_wealth_per_adult": 169957.29799327528
+    },
+    "23": {
+     "cross_share": 0.13447128529619012,
+     "cross_m": 3.1004923368298694,
+     "ever_share": 0.13447128529619012,
+     "added_base_pct": 3.620984730290808,
+     "added_taxweight_pct": 0.666329169385445,
+     "mean_wealth_per_adult": 170929.2813632944
+    },
+    "24": {
+     "cross_share": 0.14019256568836536,
+     "cross_m": 3.2324073845199566,
+     "ever_share": 0.14019256568836536,
+     "added_base_pct": 3.755637652571823,
+     "added_taxweight_pct": 0.691610260884254,
+     "mean_wealth_per_adult": 171931.42754722244
+    },
+    "25": {
+     "cross_share": 0.14604744572754427,
+     "cross_m": 3.36740282726112,
+     "ever_share": 0.14604744572754427,
+     "added_base_pct": 3.8919391794107856,
+     "added_taxweight_pct": 0.7171775444471348,
+     "mean_wealth_per_adult": 172920.2627684988
+    },
+    "26": {
+     "cross_share": 0.15175804809512677,
+     "cross_m": 3.4990716726980695,
+     "ever_share": 0.15175804809512677,
+     "added_base_pct": 4.02344616321437,
+     "added_taxweight_pct": 0.7419989179368979,
+     "mean_wealth_per_adult": 173939.2165647162
+    },
+    "27": {
+     "cross_share": 0.1566368548001329,
+     "cross_m": 3.611561880316946,
+     "ever_share": 0.1566368548001329,
+     "added_base_pct": 4.134610695400342,
+     "added_taxweight_pct": 0.7636034130405729,
+     "mean_wealth_per_adult": 175093.06943808336
+    },
+    "28": {
+     "cross_share": 0.1602101814368728,
+     "cross_m": 3.6939517513574365,
+     "ever_share": 0.1602101814368728,
+     "added_base_pct": 4.215077157905714,
+     "added_taxweight_pct": 0.7803482364055112,
+     "mean_wealth_per_adult": 176449.7073561718
+    },
+    "29": {
+     "cross_share": 0.1638920218934796,
+     "cross_m": 3.7788436157877907,
+     "ever_share": 0.1638920218934796,
+     "added_base_pct": 4.297084784671944,
+     "added_taxweight_pct": 0.7973581120551528,
+     "mean_wealth_per_adult": 177786.53868147152
+    },
+    "30": {
+     "cross_share": 0.16754152195677655,
+     "cross_m": 3.8629898106768263,
+     "ever_share": 0.16754152195677655,
+     "added_base_pct": 4.3774989553374475,
+     "added_taxweight_pct": 0.8141421813420031,
+     "mean_wealth_per_adult": 179128.05043263244
+    }
+   }
+  },
+  {
+   "case": "g1",
+   "reading": "A",
+   "g_np": 0.011,
+   "life_cycle_weight": 1.0,
+   "non_payers_m": 23.056910105385253,
+   "years": {
+    "0": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "1": {
+     "cross_share": 0.01831479700356669,
+     "cross_m": 0.42228262810961636,
+     "ever_share": 0.01831479700356669,
+     "added_base_pct": 0.5680312667173542,
+     "added_taxweight_pct": 0.10620685059370234,
+     "mean_wealth_per_adult": 154557.54006866692
+    },
+    "2": {
+     "cross_share": 0.035960295849304276,
+     "cross_m": 0.8291333087604671,
+     "ever_share": 0.03603709169353752,
+     "added_base_pct": 1.1351062456297545,
+     "added_taxweight_pct": 0.2171530830083043,
+     "mean_wealth_per_adult": 159041.53590528987
+    },
+    "3": {
+     "cross_share": 0.05367501165401334,
+     "cross_m": 1.2375799186120913,
+     "ever_share": 0.05390539918671306,
+     "added_base_pct": 1.7219993467481987,
+     "added_taxweight_pct": 0.33676787988573337,
+     "mean_wealth_per_adult": 163431.35379134957
+    },
+    "4": {
+     "cross_share": 0.07061038782747718,
+     "cross_m": 1.6280573646445304,
+     "ever_share": 0.07103276497076003,
+     "added_base_pct": 2.3019237693051338,
+     "added_taxweight_pct": 0.46026944031111694,
+     "mean_wealth_per_adult": 167909.0572009626
+    },
+    "5": {
+     "cross_share": 0.08754710023421615,
+     "cross_m": 2.018565620087474,
+     "ever_share": 0.08823826283231531,
+     "added_base_pct": 2.897758721842538,
+     "added_taxweight_pct": 0.592154183167221,
+     "mean_wealth_per_adult": 172365.1563810507
+    },
+    "6": {
+     "cross_share": 0.1045193202662311,
+     "cross_m": 2.4098925716544612,
+     "ever_share": 0.10521048286433027,
+     "added_base_pct": 3.510457102895851,
+     "added_taxweight_pct": 0.7330548126171714,
+     "mean_wealth_per_adult": 176837.08808167558
+    },
+    "7": {
+     "cross_share": 0.12111417291956234,
+     "cross_m": 2.7925185974944338,
+     "ever_share": 0.12180533551766151,
+     "added_base_pct": 4.1278815305901,
+     "added_taxweight_pct": 0.8812322128591608,
+     "mean_wealth_per_adult": 181432.78093861975
+    },
+    "8": {
+     "cross_share": 0.13768854805616,
+     "cross_m": 3.1746724750718975,
+     "ever_share": 0.13837971065425914,
+     "added_base_pct": 4.760023414380591,
+     "added_taxweight_pct": 1.0389594451516357,
+     "mean_wealth_per_adult": 186068.1366602462
+    },
+    "9": {
+     "cross_share": 0.1537675314162091,
+     "cross_m": 3.5454041489905355,
+     "ever_share": 0.15445869401430826,
+     "added_base_pct": 5.393968935312463,
+     "added_taxweight_pct": 1.2046224498950382,
+     "mean_wealth_per_adult": 190889.384559397
+    },
+    "10": {
+     "cross_share": 0.17004344119353612,
+     "cross_m": 3.9206763376097253,
+     "ever_share": 0.17073460379163527,
+     "added_base_pct": 6.0489146776424985,
+     "added_taxweight_pct": 1.3822421447929838,
+     "mean_wealth_per_adult": 195718.9115041262
+    },
+    "11": {
+     "cross_share": 0.18568196263701509,
+     "cross_m": 4.281252320713159,
+     "ever_share": 0.18637312523511423,
+     "added_base_pct": 6.702530038318223,
+     "added_taxweight_pct": 1.5687822930631745,
+     "mean_wealth_per_adult": 200798.9829457967
+    },
+    "12": {
+     "cross_share": 0.20102405040347654,
+     "cross_m": 4.634993459173392,
+     "ever_share": 0.2017152130015757,
+     "added_base_pct": 7.363227285308486,
+     "added_taxweight_pct": 1.766102857499084,
+     "mean_wealth_per_adult": 206010.75038406084
+    },
+    "13": {
+     "cross_share": 0.21629765345029775,
+     "cross_m": 4.987155551609287,
+     "ever_share": 0.2169888160483969,
+     "added_base_pct": 8.035986560206725,
+     "added_taxweight_pct": 1.9753581914365563,
+     "mean_wealth_per_adult": 211268.29628409015
+    },
+    "14": {
+     "cross_share": 0.231396404096949,
+     "cross_m": 5.335286087972753,
+     "ever_share": 0.23208756669504815,
+     "added_base_pct": 8.7141759293433,
+     "added_taxweight_pct": 2.194425256397627,
+     "mean_wealth_per_adult": 216517.94347992452
+    },
+    "15": {
+     "cross_share": 0.24573778509938618,
+     "cross_m": 5.665954020533026,
+     "ever_share": 0.24642894769748533,
+     "added_base_pct": 9.379335509253064,
+     "added_taxweight_pct": 2.4191485411021563,
+     "mean_wealth_per_adult": 221871.51387427672
+    },
+    "16": {
+     "cross_share": 0.260073130108821,
+     "cross_m": 5.996482781745248,
+     "ever_share": 0.26076429270692014,
+     "added_base_pct": 10.048710698901413,
+     "added_taxweight_pct": 2.6517983498121094,
+     "mean_wealth_per_adult": 227087.64820921508
+    },
+    "17": {
+     "cross_share": 0.2742499398250617,
+     "cross_m": 6.323356208953761,
+     "ever_share": 0.27494110242316083,
+     "added_base_pct": 10.716124513693092,
+     "added_taxweight_pct": 2.890655087100369,
+     "mean_wealth_per_adult": 232191.92049897104
+    },
+    "18": {
+     "cross_share": 0.28808025482190913,
+     "cross_m": 6.642240538565235,
+     "ever_share": 0.2887714174200083,
+     "added_base_pct": 11.374423347865907,
+     "added_taxweight_pct": 3.13358480598934,
+     "mean_wealth_per_adult": 237218.75846235745
+    },
+    "19": {
+     "cross_share": 0.3014298549731659,
+     "cross_m": 6.950041069195599,
+     "ever_share": 0.302121017571265,
+     "added_base_pct": 12.01780992636461,
+     "added_taxweight_pct": 3.378550777588994,
+     "mean_wealth_per_adult": 242186.2253237138
+    },
+    "20": {
+     "cross_share": 0.31489151083637146,
+     "cross_m": 7.2604252583031625,
+     "ever_share": 0.3155058775902374,
+     "added_base_pct": 12.658899997253176,
+     "added_taxweight_pct": 3.6265211249745466,
+     "mean_wealth_per_adult": 246900.87427489774
+    },
+    "21": {
+     "cross_share": 0.3285414917219634,
+     "cross_m": 7.575151640522483,
+     "ever_share": 0.3289638688652462,
+     "added_base_pct": 13.297325444569063,
+     "added_taxweight_pct": 3.8761693117695732,
+     "mean_wealth_per_adult": 251326.87079097118
+    },
+    "22": {
+     "cross_share": 0.3425592238193015,
+     "cross_m": 7.89835722937218,
+     "ever_share": 0.3426744175856513,
+     "added_base_pct": 13.935567022004033,
+     "added_taxweight_pct": 4.126847022491367,
+     "mean_wealth_per_adult": 255405.9840688525
+    },
+    "23": {
+     "cross_share": 0.3562431272510546,
+     "cross_m": 8.213865760688885,
+     "ever_share": 0.3562431272510546,
+     "added_base_pct": 14.554815459621558,
+     "added_taxweight_pct": 4.374228874419257,
+     "mean_wealth_per_adult": 259345.99046535403
+    },
+    "24": {
+     "cross_share": 0.36913977651861174,
+     "cross_m": 8.511222643511632,
+     "ever_share": 0.36913977651861174,
+     "added_base_pct": 15.142209677163649,
+     "added_taxweight_pct": 4.614806617007562,
+     "mean_wealth_per_adult": 263266.1238761008
+    },
+    "25": {
+     "cross_share": 0.38161545742795927,
+     "cross_m": 8.79887329674193,
+     "ever_share": 0.38161545742795927,
+     "added_base_pct": 15.70394906726454,
+     "added_taxweight_pct": 4.847883338421625,
+     "mean_wealth_per_adult": 267027.9541085581
+    },
+    "26": {
+     "cross_share": 0.39346347075364985,
+     "cross_m": 9.072051874919783,
+     "ever_share": 0.39346347075364985,
+     "added_base_pct": 16.233413312154582,
+     "added_taxweight_pct": 5.070708012472826,
+     "mean_wealth_per_adult": 270680.1913374688
+    },
+    "27": {
+     "cross_share": 0.40346082575042647,
+     "cross_m": 9.302559990372085,
+     "ever_share": 0.40346082575042647,
+     "added_base_pct": 16.699484388349564,
+     "added_taxweight_pct": 5.275612375204006,
+     "mean_wealth_per_adult": 274555.39092997427
+    },
+    "28": {
+     "cross_share": 0.411621000689953,
+     "cross_m": 9.490708410396968,
+     "ever_share": 0.411621000689953,
+     "added_base_pct": 17.100678359206878,
+     "added_taxweight_pct": 5.46014380385341,
+     "mean_wealth_per_adult": 278625.8075473198
+    },
+    "29": {
+     "cross_share": 0.41954702882445805,
+     "cross_m": 9.673458128587004,
+     "ever_share": 0.41954702882445805,
+     "added_base_pct": 17.470796757053176,
+     "added_taxweight_pct": 5.62712584716248,
+     "mean_wealth_per_adult": 282367.5767198304
+    },
+    "30": {
+     "cross_share": 0.42718432321095345,
+     "cross_m": 9.849550538704792,
+     "ever_share": 0.42718432321095345,
+     "added_base_pct": 17.805979201198056,
+     "added_taxweight_pct": 5.773290124877065,
+     "mean_wealth_per_adult": 285766.00243454997
+    }
+   }
+  },
+  {
+   "case": "g1",
+   "reading": "B",
+   "g_np": 0.008868824117007294,
+   "life_cycle_weight": 0.0,
+   "non_payers_m": 23.056910105385253,
+   "years": {
+    "0": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "1": {
+     "cross_share": 0.004440624326445043,
+     "cross_m": 0.10238707590663026,
+     "ever_share": 0.004440624326445043,
+     "added_base_pct": 0.13448288757583002,
+     "added_taxweight_pct": 0.024571377020446386,
+     "mean_wealth_per_adult": 150918.70032041377
+    },
+    "2": {
+     "cross_share": 0.009442668123302697,
+     "cross_m": 0.21771875007397715,
+     "ever_share": 0.009442668123302697,
+     "added_base_pct": 0.2840437602753568,
+     "added_taxweight_pct": 0.05183294926904824,
+     "mean_wealth_per_adult": 151561.1288468715
+    },
+    "3": {
+     "cross_share": 0.014141198462364052,
+     "cross_m": 0.3260523417291401,
+     "ever_share": 0.014141198462364052,
+     "added_base_pct": 0.42261473034018743,
+     "added_taxweight_pct": 0.07704161630169591,
+     "mean_wealth_per_adult": 152241.465656035
+    },
+    "4": {
+     "cross_share": 0.01884832107162609,
+     "cross_m": 0.43458404458592137,
+     "ever_share": 0.01884832107162609,
+     "added_base_pct": 0.5596167531968573,
+     "added_taxweight_pct": 0.10191310627978256,
+     "mean_wealth_per_adult": 152921.9470135598
+    },
+    "5": {
+     "cross_share": 0.02361133188432292,
+     "cross_m": 0.5444043567252501,
+     "ever_share": 0.02361133188432292,
+     "added_base_pct": 0.6964440944864104,
+     "added_taxweight_pct": 0.12670072470132251,
+     "mean_wealth_per_adult": 153601.26635984675
+    },
+    "6": {
+     "cross_share": 0.028317003724115906,
+     "cross_m": 0.6529026093207998,
+     "ever_share": 0.028317003724115906,
+     "added_base_pct": 0.8298062537554795,
+     "added_taxweight_pct": 0.15081503479448527,
+     "mean_wealth_per_adult": 154289.24958040274
+    },
+    "7": {
+     "cross_share": 0.03299416935791702,
+     "cross_m": 0.7607435968873493,
+     "ever_share": 0.03299416935791702,
+     "added_base_pct": 0.9606158240020767,
+     "added_taxweight_pct": 0.17442840749555738,
+     "mean_wealth_per_adult": 154987.2732285103
+    },
+    "8": {
+     "cross_share": 0.03777822372165807,
+     "cross_m": 0.8710491082914028,
+     "ever_share": 0.03777822372165807,
+     "added_base_pct": 1.0926832276022833,
+     "added_taxweight_pct": 0.19821096602609542,
+     "mean_wealth_per_adult": 155673.06723559575
+    },
+    "9": {
+     "cross_share": 0.042290313127310505,
+     "cross_m": 0.9750839481049921,
+     "ever_share": 0.042290313127310505,
+     "added_base_pct": 1.2154813271222014,
+     "added_taxweight_pct": 0.2203233215062102,
+     "mean_wealth_per_adult": 156403.10463696384
+    },
+    "10": {
+     "cross_share": 0.04701712118962277,
+     "cross_m": 1.0840695366831363,
+     "ever_share": 0.04701712118962277,
+     "added_base_pct": 1.34255333913325,
+     "added_taxweight_pct": 0.2431355439162493,
+     "mean_wealth_per_adult": 157105.26269714427
+    },
+    "11": {
+     "cross_share": 0.051687840145058776,
+     "cross_m": 1.1917618837661432,
+     "ever_share": 0.051687840145058776,
+     "added_base_pct": 1.4664228294088382,
+     "added_taxweight_pct": 0.26534589128571184,
+     "mean_wealth_per_adult": 157820.45310639168
+    },
+    "12": {
+     "cross_share": 0.05654994687895485,
+     "cross_m": 1.3038670416523732,
+     "ever_share": 0.05654994687895485,
+     "added_base_pct": 1.593767789466613,
+     "added_taxweight_pct": 0.2881066816863987,
+     "mean_wealth_per_adult": 158512.14430568035
+    },
+    "13": {
+     "cross_share": 0.06124315124322944,
+     "cross_m": 1.412077832785654,
+     "ever_share": 0.06124315124322944,
+     "added_base_pct": 1.714906166469301,
+     "added_taxweight_pct": 0.3097513278737036,
+     "mean_wealth_per_adult": 159231.78705024533
+    },
+    "14": {
+     "cross_share": 0.06598130135662918,
+     "cross_m": 1.521324934016133,
+     "ever_share": 0.06598130135662918,
+     "added_base_pct": 1.835611308592789,
+     "added_taxweight_pct": 0.3312779712775767,
+     "mean_wealth_per_adult": 159949.91852905025
+    },
+    "15": {
+     "cross_share": 0.07079766708789109,
+     "cross_m": 1.6323754457164967,
+     "ever_share": 0.07079766708789109,
+     "added_base_pct": 1.9567097926035144,
+     "added_taxweight_pct": 0.35282323199390997,
+     "mean_wealth_per_adult": 160660.41566002814
+    },
+    "16": {
+     "cross_share": 0.07521065864288395,
+     "cross_m": 1.7341253952957918,
+     "ever_share": 0.07521065864288395,
+     "added_base_pct": 2.0658483671526398,
+     "added_taxweight_pct": 0.3723092944392866,
+     "mean_wealth_per_adult": 161435.002012854
+    },
+    "17": {
+     "cross_share": 0.0800516077143854,
+     "cross_m": 1.8457427228621484,
+     "ever_share": 0.0800516077143854,
+     "added_base_pct": 2.184401319020534,
+     "added_taxweight_pct": 0.3933381882970032,
+     "mean_wealth_per_adult": 162150.48988582988
+    },
+    "18": {
+     "cross_share": 0.0848823223456876,
+     "cross_m": 1.9571240758608526,
+     "ever_share": 0.0848823223456876,
+     "added_base_pct": 2.3010738629943255,
+     "added_taxweight_pct": 0.4140056230778202,
+     "mean_wealth_per_adult": 162872.00363802808
+    },
+    "19": {
+     "cross_share": 0.08935495153440512,
+     "cross_m": 2.060249084999835,
+     "ever_share": 0.08935495153440512,
+     "added_base_pct": 2.4072880689719787,
+     "added_taxweight_pct": 0.4328956743038882,
+     "mean_wealth_per_adult": 163651.43275132895
+    },
+    "20": {
+     "cross_share": 0.09434001831915177,
+     "cross_m": 2.1751893217250804,
+     "ever_share": 0.09434001831915177,
+     "added_base_pct": 2.524645224550571,
+     "added_taxweight_pct": 0.45358725591818033,
+     "mean_wealth_per_adult": 164358.44082231665
+    },
+    "21": {
+     "cross_share": 0.09892000253479534,
+     "cross_m": 2.2807896060692574,
+     "ever_share": 0.09892000253479534,
+     "added_base_pct": 2.6305542737286864,
+     "added_taxweight_pct": 0.4723529969494677,
+     "mean_wealth_per_adult": 165130.76713358614
+    },
+    "22": {
+     "cross_share": 0.10362175424252629,
+     "cross_m": 2.3891974725322513,
+     "ever_share": 0.10362175424252629,
+     "added_base_pct": 2.7379588118432943,
+     "added_taxweight_pct": 0.49132716565483275,
+     "mean_wealth_per_adult": 165889.17994152228
+    },
+    "23": {
+     "cross_share": 0.10820166390377947,
+     "cross_m": 2.4947960378825513,
+     "ever_share": 0.10820166390377947,
+     "added_base_pct": 2.841021926938396,
+     "added_taxweight_pct": 0.5095601910582855,
+     "mean_wealth_per_adult": 166670.97484150456
+    },
+    "24": {
+     "cross_share": 0.11303934842468145,
+     "cross_m": 2.606338094999202,
+     "ever_share": 0.11303934842468145,
+     "added_base_pct": 2.948731152410234,
+     "added_taxweight_pct": 0.5285077733467721,
+     "mean_wealth_per_adult": 167417.9813359727
+    },
+    "25": {
+     "cross_share": 0.11788987255248944,
+     "cross_m": 2.718176193778073,
+     "ever_share": 0.11788987255248944,
+     "added_base_pct": 3.055242098785345,
+     "added_taxweight_pct": 0.547221221434866,
+     "mean_wealth_per_adult": 168167.83741151856
+    },
+    "26": {
+     "cross_share": 0.12238445830707095,
+     "cross_m": 2.8218074534824042,
+     "ever_share": 0.12238445830707095,
+     "added_base_pct": 3.1521089039055368,
+     "added_taxweight_pct": 0.5643540638420986,
+     "mean_wealth_per_adult": 168976.37574380892
+    },
+    "27": {
+     "cross_share": 0.12726469510054916,
+     "cross_m": 2.9343306345226248,
+     "ever_share": 0.12726469510054916,
+     "added_base_pct": 3.2564213103627693,
+     "added_taxweight_pct": 0.5826405543353239,
+     "mean_wealth_per_adult": 169730.90749876367
+    },
+    "28": {
+     "cross_share": 0.13172878811312863,
+     "cross_m": 3.037258825815748,
+     "ever_share": 0.13172878811312863,
+     "added_base_pct": 3.3499351152055534,
+     "added_taxweight_pct": 0.5991804902427093,
+     "mean_wealth_per_adult": 170553.7311108099
+    },
+    "29": {
+     "cross_share": 0.13664399953378198,
+     "cross_m": 3.1505884136907154,
+     "ever_share": 0.13664399953378198,
+     "added_base_pct": 3.452198314272493,
+     "added_taxweight_pct": 0.6170685955743449,
+     "mean_wealth_per_adult": 171312.05943992484
+    },
+    "30": {
+     "cross_share": 0.14138314010401534,
+     "cross_m": 3.25985835179537,
+     "ever_share": 0.14138314010401534,
+     "added_base_pct": 3.5491491416492917,
+     "added_taxweight_pct": 0.6340857472818445,
+     "mean_wealth_per_adult": 172102.2827802213
+    }
+   }
+  },
+  {
+   "case": "g1",
+   "reading": "B",
+   "g_np": 0.008868824117007294,
+   "life_cycle_weight": 1.0,
+   "non_payers_m": 23.056910105385253,
+   "years": {
+    "0": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "1": {
+     "cross_share": 0.017443274151367632,
+     "cross_m": 0.4021880040516737,
+     "ever_share": 0.017443274151367632,
+     "added_base_pct": 0.5405741821916797,
+     "added_taxweight_pct": 0.10099505780386552,
+     "mean_wealth_per_adult": 154435.57808448336
+    },
+    "2": {
+     "cross_share": 0.034064531796838764,
+     "cross_m": 0.785422847421749,
+     "ever_share": 0.034102929718955385,
+     "added_base_pct": 1.0738695068707975,
+     "added_taxweight_pct": 0.20516605599888796,
+     "mean_wealth_per_adult": 158835.06692829306
+    },
+    "3": {
+     "cross_share": 0.05081185843828207,
+     "cross_m": 1.1715644522990307,
+     "ever_share": 0.05096545012674855,
+     "added_base_pct": 1.62686021474664,
+     "added_taxweight_pct": 0.31748976316349153,
+     "mean_wealth_per_adult": 163102.1561512398
+    },
+    "4": {
+     "cross_share": 0.06689579047975858,
+     "cross_m": 1.54241022752048,
+     "ever_share": 0.06720297385669154,
+     "added_base_pct": 2.174478826462921,
+     "added_taxweight_pct": 0.43343720132646185,
+     "mean_wealth_per_adult": 167420.32310794556
+    },
+    "5": {
+     "cross_share": 0.08299300358782613,
+     "cross_m": 1.9135622231004226,
+     "ever_share": 0.0835305744974588,
+     "added_base_pct": 2.73634913247868,
+     "added_taxweight_pct": 0.5568250194118667,
+     "mean_wealth_per_adult": 171695.553442925
+    },
+    "6": {
+     "cross_share": 0.09888462303881838,
+     "cross_m": 2.279973864210943,
+     "ever_share": 0.09942219394845107,
+     "added_base_pct": 3.30613483739078,
+     "added_taxweight_pct": 0.6869109340007641,
+     "mean_wealth_per_adult": 176034.60930789507
+    },
+    "7": {
+     "cross_share": 0.11452728923992715,
+     "cross_m": 2.640645412618456,
+     "ever_share": 0.11506486014955986,
+     "added_base_pct": 3.8822254890735453,
+     "added_taxweight_pct": 0.8237308465742333,
+     "mean_wealth_per_adult": 180449.33073462851
+    },
+    "8": {
+     "cross_share": 0.13000799792914153,
+     "cross_m": 2.997582721233328,
+     "ever_share": 0.13054556883877422,
+     "added_base_pct": 4.46704962987129,
+     "added_taxweight_pct": 0.9681507798028036,
+     "mean_wealth_per_adult": 184931.7362006616
+    },
+    "9": {
+     "cross_share": 0.14502052497213902,
+     "cross_m": 3.343725207718386,
+     "ever_share": 0.14555809588177168,
+     "added_base_pct": 5.052251614998258,
+     "added_taxweight_pct": 1.119226048080302,
+     "mean_wealth_per_adult": 189580.41844894201
+    },
+    "10": {
+     "cross_share": 0.16014892491991364,
+     "cross_m": 3.6925393653525407,
+     "ever_share": 0.1606864958295463,
+     "added_base_pct": 5.654139926483475,
+     "added_taxweight_pct": 1.2803825403136766,
+     "mean_wealth_per_adult": 194248.5308528925
+    },
+    "11": {
+     "cross_share": 0.17477675884851962,
+     "cross_m": 4.029812017280913,
+     "ever_share": 0.17531432975815228,
+     "added_base_pct": 6.2561387143847575,
+     "added_taxweight_pct": 1.4494255432000125,
+     "mean_wealth_per_adult": 199120.1202741603
+    },
+    "12": {
+     "cross_share": 0.18924722667628896,
+     "cross_m": 4.36345629316866,
+     "ever_share": 0.18978479758592162,
+     "added_base_pct": 6.866689381210265,
+     "added_taxweight_pct": 1.628111287022694,
+     "mean_wealth_per_adult": 204073.95222618003
+    },
+    "13": {
+     "cross_share": 0.20352139998691385,
+     "cross_m": 4.692574624020428,
+     "ever_share": 0.20405897089654654,
+     "added_base_pct": 7.483539350104054,
+     "added_taxweight_pct": 1.816225763409985,
+     "mean_wealth_per_adult": 209095.1221129036
+    },
+    "14": {
+     "cross_share": 0.21718677525683958,
+     "cross_m": 5.00765595317546,
+     "ever_share": 0.2177243461664723,
+     "added_base_pct": 8.092230229061467,
+     "added_taxweight_pct": 2.010288501544469,
+     "mean_wealth_per_adult": 214219.51353327418
+    },
+    "15": {
+     "cross_share": 0.2307865834589392,
+     "cross_m": 5.321225508341752,
+     "ever_share": 0.2313241543685719,
+     "added_base_pct": 8.703940840648407,
+     "added_taxweight_pct": 2.2111779877015185,
+     "mean_wealth_per_adult": 219233.43444914866
+    },
+    "16": {
+     "cross_share": 0.2440076058421265,
+     "cross_m": 5.626061432932188,
+     "ever_share": 0.24454517675175916,
+     "added_base_pct": 9.308037977810711,
+     "added_taxweight_pct": 2.4163846890812515,
+     "mean_wealth_per_adult": 224198.8791265874
+    },
+    "17": {
+     "cross_share": 0.25696609705335743,
+     "cross_m": 5.9248441998909644,
+     "ever_share": 0.25750366796299007,
+     "added_base_pct": 9.905754380218006,
+     "added_taxweight_pct": 2.6254754926754185,
+     "mean_wealth_per_adult": 229069.68592639797
+    },
+    "18": {
+     "cross_share": 0.27007816370443816,
+     "cross_m": 6.227167941960752,
+     "ever_share": 0.27061573461407085,
+     "added_base_pct": 10.504981986646333,
+     "added_taxweight_pct": 2.8388065485630136,
+     "mean_wealth_per_adult": 233689.37802243096
+    },
+    "19": {
+     "cross_share": 0.28228624965745197,
+     "cross_m": 6.508648682338209,
+     "ever_share": 0.2828238205670847,
+     "added_base_pct": 11.077089236677233,
+     "added_taxweight_pct": 3.0506247231611106,
+     "mean_wealth_per_adult": 238367.0943594854
+    },
+    "20": {
+     "cross_share": 0.29428246932897456,
+     "cross_m": 6.785244440908958,
+     "ever_share": 0.2948200402386072,
+     "added_base_pct": 11.637185341163999,
+     "added_taxweight_pct": 3.2623405805800143,
+     "mean_wealth_per_adult": 242868.48909317565
+    },
+    "21": {
+     "cross_share": 0.30635500504300234,
+     "cross_m": 7.0635998116113505,
+     "ever_share": 0.30681578010840177,
+     "added_base_pct": 12.190318844970324,
+     "added_taxweight_pct": 3.473613747483945,
+     "mean_wealth_per_adult": 247089.86704520645
+    },
+    "22": {
+     "cross_share": 0.3189964608587942,
+     "cross_m": 7.355072721957263,
+     "ever_share": 0.31922684839149384,
+     "added_base_pct": 12.746663869823749,
+     "added_taxweight_pct": 3.68514738707856,
+     "mean_wealth_per_adult": 250872.32735967162
+    },
+    "23": {
+     "cross_share": 0.33115753048423113,
+     "cross_m": 7.6354694110962935,
+     "ever_share": 0.33115753048423113,
+     "added_base_pct": 13.279224427557367,
+     "added_taxweight_pct": 3.8914154150321165,
+     "mean_wealth_per_adult": 254540.80004313888
+    },
+    "24": {
+     "cross_share": 0.3434717837620648,
+     "cross_m": 7.919398041938249,
+     "ever_share": 0.3434717837620648,
+     "added_base_pct": 13.801501193167015,
+     "added_taxweight_pct": 4.093425655460975,
+     "mean_wealth_per_adult": 257888.41344531035
+    },
+    "25": {
+     "cross_share": 0.3549010967606314,
+     "cross_m": 8.182922684312512,
+     "ever_share": 0.3549010967606314,
+     "added_base_pct": 14.28685068194346,
+     "added_taxweight_pct": 4.2854040840557674,
+     "mean_wealth_per_adult": 261217.92312512806
+    },
+    "26": {
+     "cross_share": 0.3659324638169059,
+     "cross_m": 8.43727192286854,
+     "ever_share": 0.3659324638169059,
+     "added_base_pct": 14.745014625982495,
+     "added_taxweight_pct": 4.467457003990624,
+     "mean_wealth_per_adult": 264359.7394027302
+    },
+    "27": {
+     "cross_share": 0.3766624342297197,
+     "cross_m": 8.684671886110232,
+     "ever_share": 0.3766624342297197,
+     "added_base_pct": 15.175049670357417,
+     "added_taxweight_pct": 4.637082165058411,
+     "mean_wealth_per_adult": 267242.8526847513
+    },
+    "28": {
+     "cross_share": 0.3866962512093553,
+     "cross_m": 8.916020702223578,
+     "ever_share": 0.3866962512093553,
+     "added_base_pct": 15.565960265919578,
+     "added_taxweight_pct": 4.7906652972858605,
+     "mean_wealth_per_adult": 269967.4978946916
+    },
+    "29": {
+     "cross_share": 0.3965776756812691,
+     "cross_m": 9.143855817985648,
+     "ever_share": 0.3965776756812691,
+     "added_base_pct": 15.927676396577624,
+     "added_taxweight_pct": 4.927652324232156,
+     "mean_wealth_per_adult": 272337.1733701938
+    },
+    "30": {
+     "cross_share": 0.40608998182908584,
+     "cross_m": 9.363180205730762,
+     "ever_share": 0.40608998182908584,
+     "added_base_pct": 16.253050288060027,
+     "added_taxweight_pct": 5.044713129482201,
+     "mean_wealth_per_adult": 274392.73456071224
+    }
+   }
+  },
+  {
+   "case": "g2",
+   "reading": "A",
+   "g_np": 0.021,
+   "life_cycle_weight": 0.0,
+   "non_payers_m": 23.056910105385253,
+   "years": {
+    "0": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "1": {
+     "cross_share": 0.010892446403481183,
+     "cross_m": 0.2511461575527925,
+     "ever_share": 0.010892446403481183,
+     "added_base_pct": 0.32860998435723393,
+     "added_taxweight_pct": 0.060104663993091834,
+     "mean_wealth_per_adult": 151851.2364624956
+    },
+    "2": {
+     "cross_share": 0.02223930681051645,
+     "cross_m": 0.5127696979361598,
+     "ever_share": 0.02223930681051645,
+     "added_base_pct": 0.6638450576838336,
+     "added_taxweight_pct": 0.12140448590252957,
+     "mean_wealth_per_adult": 153436.49652718563
+    },
+    "3": {
+     "cross_share": 0.033439011351771505,
+     "cross_m": 0.7710002787507526,
+     "ever_share": 0.033439011351771505,
+     "added_base_pct": 0.9877892347502345,
+     "added_taxweight_pct": 0.1806661173230103,
+     "mean_wealth_per_adult": 155065.1621962011
+    },
+    "4": {
+     "cross_share": 0.044494448168283525,
+     "cross_m": 1.0259044916048368,
+     "ever_share": 0.044494448168283525,
+     "added_base_pct": 1.3009261921839843,
+     "added_taxweight_pct": 0.2380170126325517,
+     "mean_wealth_per_adult": 156736.59023541957
+    },
+    "5": {
+     "cross_share": 0.05606476482196758,
+     "cross_m": 1.2926802425796717,
+     "ever_share": 0.05606476482196758,
+     "added_base_pct": 1.6217494247262787,
+     "added_taxweight_pct": 0.29671541519226213,
+     "mean_wealth_per_adult": 158357.08317944768
+    },
+    "6": {
+     "cross_share": 0.06682337893244149,
+     "cross_m": 1.5407406409833981,
+     "ever_share": 0.06682337893244149,
+     "added_base_pct": 1.9138536030587532,
+     "added_taxweight_pct": 0.35043851471005044,
+     "mean_wealth_per_adult": 160119.49516550684
+    },
+    "7": {
+     "cross_share": 0.078145777502422,
+     "cross_m": 1.8018001669887813,
+     "ever_share": 0.078145777502422,
+     "added_base_pct": 2.214942953496174,
+     "added_taxweight_pct": 0.4057449030799493,
+     "mean_wealth_per_adult": 161823.33342148643
+    },
+    "8": {
+     "cross_share": 0.08933588853824359,
+     "cross_m": 2.059809551210999,
+     "ever_share": 0.08933588853824359,
+     "added_base_pct": 2.5062742780238394,
+     "added_taxweight_pct": 0.4594123309547505,
+     "mean_wealth_per_adult": 163571.2354812477
+    },
+    "9": {
+     "cross_share": 0.1004053914358087,
+     "cross_m": 2.3150380844314595,
+     "ever_share": 0.1004053914358087,
+     "added_base_pct": 2.7884858955274803,
+     "added_taxweight_pct": 0.5115828297398899,
+     "mean_wealth_per_adult": 165362.07030755203
+    },
+    "10": {
+     "cross_share": 0.11139914003224742,
+     "cross_m": 2.5685199575407522,
+     "ever_share": 0.11139914003224742,
+     "added_base_pct": 3.063008439777759,
+     "added_taxweight_pct": 0.5625263109891412,
+     "mean_wealth_per_adult": 167190.278721468
+    },
+    "11": {
+     "cross_share": 0.12248967412307149,
+     "cross_m": 2.8242334050935933,
+     "ever_share": 0.12248967412307149,
+     "added_base_pct": 3.334244595234148,
+     "added_taxweight_pct": 0.6129871484601913,
+     "mean_wealth_per_adult": 169029.62474335698
+    },
+    "12": {
+     "cross_share": 0.13365363559373877,
+     "cross_m": 3.0816398611427536,
+     "ever_share": 0.13365363559373877,
+     "added_base_pct": 3.6016208319505343,
+     "added_taxweight_pct": 0.6628776898669175,
+     "mean_wealth_per_adult": 170884.33302932346
+    },
+    "13": {
+     "cross_share": 0.14517183942140108,
+     "cross_m": 3.347214051372667,
+     "ever_share": 0.14517183942140108,
+     "added_base_pct": 3.871652732996651,
+     "added_taxweight_pct": 0.7132489588387322,
+     "mean_wealth_per_adult": 172710.69654637185
+    },
+    "14": {
+     "cross_share": 0.1552723550250028,
+     "cross_m": 3.5801007316629536,
+     "ever_share": 0.1552723550250028,
+     "added_base_pct": 4.103662332556968,
+     "added_taxweight_pct": 0.757611878990306,
+     "mean_wealth_per_adult": 174784.48568119959
+    },
+    "15": {
+     "cross_share": 0.16262893409027696,
+     "cross_m": 3.749720713854139,
+     "ever_share": 0.16262893409027696,
+     "added_base_pct": 4.269054607206832,
+     "added_taxweight_pct": 0.7914519813207775,
+     "mean_wealth_per_adult": 177288.05754318787
+    },
+    "16": {
+     "cross_share": 0.16945292431064485,
+     "cross_m": 3.907060842925189,
+     "ever_share": 0.16945292431064485,
+     "added_base_pct": 4.419267114874995,
+     "added_taxweight_pct": 0.8229807382546585,
+     "mean_wealth_per_adult": 179873.40494369954
+    },
+    "17": {
+     "cross_share": 0.17674295875877438,
+     "cross_m": 4.075146511860874,
+     "ever_share": 0.17674295875877438,
+     "added_base_pct": 4.576407675446191,
+     "added_taxweight_pct": 0.8556715468152873,
+     "mean_wealth_per_adult": 182376.35840928592
+    },
+    "18": {
+     "cross_share": 0.18366327608271926,
+     "cross_m": 4.234707646299811,
+     "ever_share": 0.18366327608271926,
+     "added_base_pct": 4.72244682876167,
+     "added_taxweight_pct": 0.8867325962480431,
+     "mean_wealth_per_adult": 184948.53243899846
+    },
+    "19": {
+     "cross_share": 0.19087509842106032,
+     "cross_m": 4.40098998565095,
+     "ever_share": 0.19087509842106032,
+     "added_base_pct": 4.871482832029455,
+     "added_taxweight_pct": 0.9183424066282593,
+     "mean_wealth_per_adult": 187472.78279859287
+    },
+    "20": {
+     "cross_share": 0.19796996928573865,
+     "cross_m": 4.564575785387156,
+     "ever_share": 0.19796996928573865,
+     "added_base_pct": 5.015008910154587,
+     "added_taxweight_pct": 0.9492067727683632,
+     "mean_wealth_per_adult": 190028.57035014612
+    },
+    "21": {
+     "cross_share": 0.20487520863422032,
+     "cross_m": 4.7237892683012666,
+     "ever_share": 0.20487520863422032,
+     "added_base_pct": 5.151825180841768,
+     "added_taxweight_pct": 0.9791688913911468,
+     "mean_wealth_per_adult": 192636.42084518226
+    },
+    "22": {
+     "cross_share": 0.21178730789492484,
+     "cross_m": 4.88316091959483,
+     "ever_share": 0.21178730789492484,
+     "added_base_pct": 5.285985659060074,
+     "added_taxweight_pct": 1.0088459258257607,
+     "mean_wealth_per_adult": 195259.8388875927
+    },
+    "23": {
+     "cross_share": 0.21887817289522407,
+     "cross_m": 5.046654356476152,
+     "ever_share": 0.21887817289522407,
+     "added_base_pct": 5.420777764169852,
+     "added_taxweight_pct": 1.0387230021835456,
+     "mean_wealth_per_adult": 197863.73745811495
+    },
+    "24": {
+     "cross_share": 0.2261467320375168,
+     "cross_m": 5.214244871215672,
+     "ever_share": 0.2261467320375168,
+     "added_base_pct": 5.55602817068234,
+     "added_taxweight_pct": 1.0687678787595931,
+     "mean_wealth_per_adult": 200447.83367492506
+    },
+    "25": {
+     "cross_share": 0.23326425148584662,
+     "cross_m": 5.378352877309143,
+     "ever_share": 0.23326425148584662,
+     "added_base_pct": 5.685668363738044,
+     "added_taxweight_pct": 1.0981101743999933,
+     "mean_wealth_per_adult": 203086.36479737217
+    },
+    "26": {
+     "cross_share": 0.24006348135492148,
+     "cross_m": 5.535122109186252,
+     "ever_share": 0.24006348135492148,
+     "added_base_pct": 5.806970386792981,
+     "added_taxweight_pct": 1.1263833573464086,
+     "mean_wealth_per_adult": 205821.68244344607
+    },
+    "27": {
+     "cross_share": 0.2472613785319298,
+     "cross_m": 5.70108337734434,
+     "ever_share": 0.2472613785319298,
+     "added_base_pct": 5.9327351490195825,
+     "added_taxweight_pct": 1.155406249093232,
+     "mean_wealth_per_adult": 208490.59620662243
+    },
+    "28": {
+     "cross_share": 0.2543027469812229,
+     "cross_m": 5.8634355766985875,
+     "ever_share": 0.2543027469812229,
+     "added_base_pct": 6.053184800161246,
+     "added_taxweight_pct": 1.1838039718811544,
+     "mean_wealth_per_adult": 211222.8324567051
+    },
+    "29": {
+     "cross_share": 0.26143780358951696,
+     "cross_m": 6.0279479355128585,
+     "ever_share": 0.26143780358951696,
+     "added_base_pct": 6.172693192792776,
+     "added_taxweight_pct": 1.212194316145225,
+     "mean_wealth_per_adult": 213960.92656198042
+    },
+    "30": {
+     "cross_share": 0.26847683630329744,
+     "cross_m": 6.19024628002336,
+     "ever_share": 0.26847683630329744,
+     "added_base_pct": 6.28813288991665,
+     "added_taxweight_pct": 1.2401526559933875,
+     "mean_wealth_per_adult": 216752.06251255
+    }
+   }
+  },
+  {
+   "case": "g2",
+   "reading": "A",
+   "g_np": 0.021,
+   "life_cycle_weight": 1.0,
+   "non_payers_m": 23.056910105385253,
+   "years": {
+    "0": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "1": {
+     "cross_share": 0.02277907073831159,
+     "cross_m": 0.525214986297462,
+     "ever_share": 0.02277907073831159,
+     "added_base_pct": 0.7019561371932314,
+     "added_taxweight_pct": 0.13107095105382188,
+     "mean_wealth_per_adult": 155108.99418256962
+    },
+    "2": {
+     "cross_share": 0.045140054075133516,
+     "cross_m": 1.0407901689625827,
+     "ever_share": 0.045255247841483374,
+     "added_base_pct": 1.4061298792628547,
+     "added_taxweight_pct": 0.26824214921841444,
+     "mean_wealth_per_adult": 160120.35908547512
+    },
+    "3": {
+     "cross_share": 0.0668329865656101,
+     "cross_m": 1.5409621633176922,
+     "ever_share": 0.0672169657867763,
+     "added_base_pct": 2.1043840100963185,
+     "added_taxweight_pct": 0.41036580821110163,
+     "mean_wealth_per_adult": 165286.54514460132
+    },
+    "4": {
+     "cross_share": 0.0884633653033472,
+     "cross_m": 2.0396918614191333,
+     "ever_share": 0.08923132374567959,
+     "added_base_pct": 2.8125819704049912,
+     "added_taxweight_pct": 0.5603956290568599,
+     "mean_wealth_per_adult": 170437.55428764966
+    },
+    "5": {
+     "cross_share": 0.1098825622923345,
+     "cross_m": 2.5335523609237516,
+     "ever_share": 0.1110728978779497,
+     "added_base_pct": 3.52625112916386,
+     "added_taxweight_pct": 0.7180178225265844,
+     "mean_wealth_per_adult": 175682.37998696635
+    },
+    "6": {
+     "cross_share": 0.1316132841666707,
+     "cross_m": 3.034595661705451,
+     "ever_share": 0.1329188135186358,
+     "added_base_pct": 4.260611203293443,
+     "added_taxweight_pct": 0.8866167407662295,
+     "mean_wealth_per_adult": 180982.30237523356
+    },
+    "7": {
+     "cross_share": 0.15276805128460222,
+     "cross_m": 3.522359225443957,
+     "ever_share": 0.1540735806365673,
+     "added_base_pct": 4.990631964827488,
+     "added_taxweight_pct": 1.062288263082947,
+     "mean_wealth_per_adult": 186512.14610057086
+    },
+    "8": {
+     "cross_share": 0.17401914994210788,
+     "cross_m": 4.012343896830738,
+     "ever_share": 0.17532467929407297,
+     "added_base_pct": 5.734563664966311,
+     "added_taxweight_pct": 1.2488664045663098,
+     "mean_wealth_per_adult": 192135.50849209845
+    },
+    "9": {
+     "cross_share": 0.19519595833014192,
+     "cross_m": 4.500615664152607,
+     "ever_share": 0.196501487682107,
+     "added_base_pct": 6.487726517736999,
+     "added_taxweight_pct": 1.4462727559706616,
+     "mean_wealth_per_adult": 197900.1830057805
+    },
+    "10": {
+     "cross_share": 0.2161217966162389,
+     "cross_m": 4.983100836394975,
+     "ever_share": 0.217427325968204,
+     "added_base_pct": 7.245934001350537,
+     "added_taxweight_pct": 1.6546748499253878,
+     "mean_wealth_per_adult": 203863.96722297333
+    },
+    "11": {
+     "cross_share": 0.23680260382653265,
+     "cross_m": 5.459936349149521,
+     "ever_share": 0.23810813317849772,
+     "added_base_pct": 8.00979585010624,
+     "added_taxweight_pct": 1.875155025149012,
+     "mean_wealth_per_adult": 210038.9431220033
+    },
+    "12": {
+     "cross_share": 0.2573226991094847,
+     "cross_m": 5.933066341442486,
+     "ever_share": 0.2586282284614498,
+     "added_base_pct": 8.780327067875993,
+     "added_taxweight_pct": 2.1084000534167116,
+     "mean_wealth_per_adult": 216380.256039529
+    },
+    "13": {
+     "cross_share": 0.2776554138602847,
+     "cross_m": 6.4018759176501225,
+     "ever_share": 0.2789609432122498,
+     "added_base_pct": 9.555712989376772,
+     "added_taxweight_pct": 2.354519016683843,
+     "mean_wealth_per_adult": 222875.41762153537
+    },
+    "14": {
+     "cross_share": 0.29698711860256133,
+     "cross_m": 6.847605296076644,
+     "ever_share": 0.2982926479545264,
+     "added_base_pct": 10.313857115631818,
+     "added_taxweight_pct": 2.609025464659914,
+     "mean_wealth_per_adult": 229672.44871698847
+    },
+    "15": {
+     "cross_share": 0.3118331743666274,
+     "cross_m": 7.189909469248252,
+     "ever_share": 0.3131387037185925,
+     "added_base_pct": 10.973407590946943,
+     "added_taxweight_pct": 2.8578902666179027,
+     "mean_wealth_per_adult": 237664.75515181894
+    },
+    "16": {
+     "cross_share": 0.3262705630626851,
+     "cross_m": 7.522791042569759,
+     "ever_share": 0.32757609241465013,
+     "added_base_pct": 11.625992780040615,
+     "added_taxweight_pct": 3.1150305124353808,
+     "mean_wealth_per_adult": 245763.80808812004
+    },
+    "17": {
+     "cross_share": 0.34072383127435,
+     "cross_m": 7.85603874845514,
+     "ever_share": 0.34191416685996523,
+     "added_base_pct": 12.278943590301695,
+     "added_taxweight_pct": 3.3809085360366917,
+     "mean_wealth_per_adult": 253830.87629786343
+    },
+    "18": {
+     "cross_share": 0.3554129157072047,
+     "cross_m": 8.194723647753884,
+     "ever_share": 0.3563344658380036,
+     "added_base_pct": 12.934779156540616,
+     "added_taxweight_pct": 3.6549559321637126,
+     "mean_wealth_per_adult": 261777.28047117093
+    },
+    "19": {
+     "cross_share": 0.37001450763461435,
+     "cross_m": 8.531391240219689,
+     "ever_share": 0.37055207854424704,
+     "added_base_pct": 13.584499262346268,
+     "added_taxweight_pct": 3.934695126500752,
+     "mean_wealth_per_adult": 269681.5314915572
+    },
+    "20": {
+     "cross_share": 0.3844202577770389,
+     "cross_m": 8.863543326254211,
+     "ever_share": 0.3844202577770389,
+     "added_base_pct": 14.224034441489025,
+     "added_taxweight_pct": 4.218302764808188,
+     "mean_wealth_per_adult": 277563.9359914354
+    },
+    "21": {
+     "cross_share": 0.39871314179649014,
+     "cross_m": 9.193093068237395,
+     "ever_share": 0.39871314179649014,
+     "added_base_pct": 14.852362475918548,
+     "added_taxweight_pct": 4.504106615419105,
+     "mean_wealth_per_adult": 285365.640851277
+    },
+    "22": {
+     "cross_share": 0.411651529537524,
+     "cross_m": 9.49141231129103,
+     "ever_share": 0.411651529537524,
+     "added_base_pct": 15.442705111764514,
+     "added_taxweight_pct": 4.786759718542263,
+     "mean_wealth_per_adult": 293481.3586701123
+    },
+    "23": {
+     "cross_share": 0.4247479343596044,
+     "cross_m": 9.793374939977474,
+     "ever_share": 0.4247479343596044,
+     "added_base_pct": 16.022020522630736,
+     "added_taxweight_pct": 5.068623468824976,
+     "mean_wealth_per_adult": 301365.1773750741
+    },
+    "24": {
+     "cross_share": 0.4365385129805792,
+     "cross_m": 10.065229251331766,
+     "ever_share": 0.4365385129805792,
+     "added_base_pct": 16.56026422807364,
+     "added_taxweight_pct": 5.343586792033364,
+     "mean_wealth_per_adult": 309508.0445362759
+    },
+    "25": {
+     "cross_share": 0.4481199689587165,
+     "cross_m": 10.332261840709155,
+     "ever_share": 0.4481199689587165,
+     "added_base_pct": 17.075665065395196,
+     "added_taxweight_pct": 5.612279782407951,
+     "mean_wealth_per_adult": 317490.5175362361
+    },
+    "26": {
+     "cross_share": 0.45917579049146257,
+     "cross_m": 10.587174923930865,
+     "ever_share": 0.45917579049146257,
+     "added_base_pct": 17.561387439470415,
+     "added_taxweight_pct": 5.871863642002991,
+     "mean_wealth_per_adult": 325422.4081487181
+    },
+    "27": {
+     "cross_share": 0.4696272378405532,
+     "cross_m": 10.828153005930014,
+     "ever_share": 0.4696272378405532,
+     "added_base_pct": 18.012818622310235,
+     "added_taxweight_pct": 6.1185079731359595,
+     "mean_wealth_per_adult": 333285.32768619986
+    },
+    "28": {
+     "cross_share": 0.48007778819607083,
+     "cross_m": 11.069110406028987,
+     "ever_share": 0.48007778819607083,
+     "added_base_pct": 18.438099201357737,
+     "added_taxweight_pct": 6.3507216694912145,
+     "mean_wealth_per_adult": 340810.14579565544
+    },
+    "29": {
+     "cross_share": 0.4898040892313101,
+     "cross_m": 11.293368854656412,
+     "ever_share": 0.4898040892313101,
+     "added_base_pct": 18.82219932928688,
+     "added_taxweight_pct": 6.563404612335249,
+     "mean_wealth_per_adult": 348237.97325905354
+    },
+    "30": {
+     "cross_share": 0.49920313980765146,
+     "cross_m": 11.510081918871085,
+     "ever_share": 0.49920313980765146,
+     "added_base_pct": 19.16944122172282,
+     "added_taxweight_pct": 6.754032386454972,
+     "mean_wealth_per_adult": 355369.78074932896
+    }
+   }
+  },
+  {
+   "case": "g2",
+   "reading": "B",
+   "g_np": 0.016931391496104835,
+   "life_cycle_weight": 0.0,
+   "non_payers_m": 23.056910105385253,
+   "years": {
+    "0": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "1": {
+     "cross_share": 0.009281315735092594,
+     "cross_m": 0.2139984625637276,
+     "ever_share": 0.009281315735092594,
+     "added_base_pct": 0.27928582442630634,
+     "added_taxweight_pct": 0.05095733057472924,
+     "mean_wealth_per_adult": 151461.53557574787
+    },
+    "2": {
+     "cross_share": 0.017785961743885012,
+     "cross_m": 0.41008932106657786,
+     "ever_share": 0.017785961743885012,
+     "added_base_pct": 0.5288068723851195,
+     "added_taxweight_pct": 0.09633779782536597,
+     "mean_wealth_per_adult": 152828.00022971892
+    },
+    "3": {
+     "cross_share": 0.027080148951591797,
+     "cross_m": 0.6243845600172947,
+     "ever_share": 0.027080148951591797,
+     "added_base_pct": 0.7949427658843707,
+     "added_taxweight_pct": 0.1445113562121826,
+     "mean_wealth_per_adult": 154094.8734284496
+    },
+    "4": {
+     "cross_share": 0.03600661001862239,
+     "cross_m": 0.8302011703990404,
+     "ever_share": 0.03600661001862239,
+     "added_base_pct": 1.0439713460584932,
+     "added_taxweight_pct": 0.18944876675051345,
+     "mean_wealth_per_adult": 155428.23152427108
+    },
+    "5": {
+     "cross_share": 0.045245018489185246,
+     "cross_m": 1.043210324021638,
+     "ever_share": 0.045245018489185246,
+     "added_base_pct": 1.295334344606129,
+     "added_taxweight_pct": 0.23460485295655115,
+     "mean_wealth_per_adult": 156730.9826689572
+    },
+    "6": {
+     "cross_share": 0.05393470773711543,
+     "cross_m": 1.2435677078548968,
+     "ever_share": 0.05393470773711543,
+     "added_base_pct": 1.525510932884154,
+     "added_taxweight_pct": 0.27590533769796266,
+     "mean_wealth_per_adult": 158128.7816570096
+    },
+    "7": {
+     "cross_share": 0.06307746585465068,
+     "cross_m": 1.4543714598861883,
+     "ever_share": 0.06307746585465068,
+     "added_base_pct": 1.7619196945185853,
+     "added_taxweight_pct": 0.31811647481337674,
+     "mean_wealth_per_adult": 159476.23979151598
+    },
+    "8": {
+     "cross_share": 0.07180642779883681,
+     "cross_m": 1.655634350746617,
+     "ever_share": 0.07180642779883681,
+     "added_base_pct": 1.9815926158636443,
+     "added_taxweight_pct": 0.35731650796409653,
+     "mean_wealth_per_adult": 160899.74337330743
+    },
+    "9": {
+     "cross_share": 0.08088291522630632,
+     "cross_m": 1.8649101054344408,
+     "ever_share": 0.08088291522630632,
+     "added_base_pct": 2.20454827332959,
+     "added_taxweight_pct": 0.3969212922764718,
+     "mean_wealth_per_adult": 162288.3331109734
+    },
+    "10": {
+     "cross_share": 0.08978399733325061,
+     "cross_m": 2.0701415554149087,
+     "ever_share": 0.08978399733325061,
+     "added_base_pct": 2.417426435803398,
+     "added_taxweight_pct": 0.43469074388084294,
+     "mean_wealth_per_adult": 163718.9673075993
+    },
+    "11": {
+     "cross_share": 0.09892000253479534,
+     "cross_m": 2.2807896060692574,
+     "ever_share": 0.09892000253479534,
+     "added_base_pct": 2.6305542737286864,
+     "added_taxweight_pct": 0.4723529969494677,
+     "mean_wealth_per_adult": 165130.76713358614
+    },
+    "12": {
+     "cross_share": 0.1078476067336242,
+     "cross_m": 2.4866325735381145,
+     "ever_share": 0.1078476067336242,
+     "added_base_pct": 2.8331877963545007,
+     "added_taxweight_pct": 0.508153043908447,
+     "mean_wealth_per_adult": 166590.367102165
+    },
+    "13": {
+     "cross_share": 0.11690150188993338,
+     "cross_m": 2.695387420260718,
+     "ever_share": 0.11690150188993338,
+     "added_base_pct": 3.033517925923707,
+     "added_taxweight_pct": 0.5434435064182309,
+     "mean_wealth_per_adult": 168047.35985673475
+    },
+    "14": {
+     "cross_share": 0.12587139433629252,
+     "cross_m": 2.9022054240513953,
+     "ever_share": 0.12587139433629252,
+     "added_base_pct": 3.226701391613179,
+     "added_taxweight_pct": 0.5774552707850754,
+     "mean_wealth_per_adult": 169534.12780195705
+    },
+    "15": {
+     "cross_share": 0.13491528329458677,
+     "cross_m": 3.110729558765872,
+     "ever_share": 0.13491528329458677,
+     "added_base_pct": 3.4164882707923807,
+     "added_taxweight_pct": 0.6108012218643184,
+     "mean_wealth_per_adult": 171026.87942055764
+    },
+    "16": {
+     "cross_share": 0.14383284858481704,
+     "cross_m": 3.3163410600216148,
+     "ever_share": 0.14383284858481704,
+     "added_base_pct": 3.598513862493164,
+     "added_taxweight_pct": 0.6428058232320014,
+     "mean_wealth_per_adult": 172556.31975884186
+    },
+    "17": {
+     "cross_share": 0.15289972311508324,
+     "cross_m": 3.5253951710027693,
+     "ever_share": 0.15289972311508324,
+     "added_base_pct": 3.7789407172187324,
+     "added_taxweight_pct": 0.6744451437031512,
+     "mean_wealth_per_adult": 174080.183311713
+    },
+    "18": {
+     "cross_share": 0.15934233335424444,
+     "cross_m": 3.6739418561311443,
+     "ever_share": 0.15934233335424444,
+     "added_base_pct": 3.8993235957321692,
+     "added_taxweight_pct": 0.6967336780838413,
+     "mean_wealth_per_adult": 176020.90304924286
+    },
+    "19": {
+     "cross_share": 0.1647562205391073,
+     "cross_m": 3.7987693662732243,
+     "ever_share": 0.1647562205391073,
+     "added_base_pct": 3.995120505983493,
+     "added_taxweight_pct": 0.7151886654683761,
+     "mean_wealth_per_adult": 178120.69722004933
+    },
+    "20": {
+     "cross_share": 0.1703391933857932,
+     "cross_m": 3.927495469320068,
+     "ever_share": 0.1703391933857932,
+     "added_base_pct": 4.091681629594583,
+     "added_taxweight_pct": 0.7337034358305592,
+     "mean_wealth_per_adult": 180191.27390018603
+    },
+    "21": {
+     "cross_share": 0.17634951174500257,
+     "cross_m": 4.066074839433105,
+     "ever_share": 0.17634951174500257,
+     "added_base_pct": 4.193924169700338,
+     "added_taxweight_pct": 0.7529987835479569,
+     "mean_wealth_per_adult": 182185.16237172004
+    },
+    "22": {
+     "cross_share": 0.18205642197702268,
+     "cross_m": 4.197658555632296,
+     "ever_share": 0.18205642197702268,
+     "added_base_pct": 4.287354392373545,
+     "added_taxweight_pct": 0.7709183620312717,
+     "mean_wealth_per_adult": 184234.20159205617
+    },
+    "23": {
+     "cross_share": 0.1873972100376377,
+     "cross_m": 4.320800625837811,
+     "ever_share": 0.1873972100376377,
+     "added_base_pct": 4.371209669036497,
+     "added_taxweight_pct": 0.7873824491219051,
+     "mean_wealth_per_adult": 186356.9429681938
+    },
+    "24": {
+     "cross_share": 0.19331330318334175,
+     "cross_m": 4.457207453673395,
+     "ever_share": 0.19331330318334175,
+     "added_base_pct": 4.463334487044855,
+     "added_taxweight_pct": 0.8049974339841254,
+     "mean_wealth_per_adult": 188375.72509784042
+    },
+    "25": {
+     "cross_share": 0.19888599785523936,
+     "cross_m": 4.5856965737680975,
+     "ever_share": 0.19888599785523936,
+     "added_base_pct": 4.546537564159511,
+     "added_taxweight_pct": 0.8212719659105813,
+     "mean_wealth_per_adult": 190468.8691769954
+    },
+    "26": {
+     "cross_share": 0.20460105274592866,
+     "cross_m": 4.717468080630063,
+     "ever_share": 0.20460105274592866,
+     "added_base_pct": 4.62984328650004,
+     "added_taxweight_pct": 0.8375121794320018,
+     "mean_wealth_per_adult": 192542.24864955607
+    },
+    "27": {
+     "cross_share": 0.2104299838531193,
+     "cross_m": 4.851865221179042,
+     "ever_share": 0.2104299838531193,
+     "added_base_pct": 4.712655223932654,
+     "added_taxweight_pct": 0.8536299346009528,
+     "mean_wealth_per_adult": 194601.34734729622
+    },
+    "28": {
+     "cross_share": 0.21584775957063335,
+     "cross_m": 4.976782388868902,
+     "ever_share": 0.21584775957063335,
+     "added_base_pct": 4.78602096154106,
+     "added_taxweight_pct": 0.8683847330876173,
+     "mean_wealth_per_adult": 196759.1926667007
+    },
+    "29": {
+     "cross_share": 0.22160561192089326,
+     "cross_m": 5.109540672908927,
+     "ever_share": 0.22160561192089326,
+     "added_base_pct": 4.862881889668679,
+     "added_taxweight_pct": 0.8835838781269703,
+     "mean_wealth_per_adult": 198857.1139356819
+    },
+    "30": {
+     "cross_share": 0.22731067915594633,
+     "cross_m": 5.241081895292724,
+     "ever_share": 0.22731067915594633,
+     "added_base_pct": 4.936556107233826,
+     "added_taxweight_pct": 0.8983026327827363,
+     "mean_wealth_per_adult": 200979.88196395602
+    }
+   }
+  },
+  {
+   "case": "g2",
+   "reading": "B",
+   "g_np": 0.016931391496104835,
+   "life_cycle_weight": 1.0,
+   "non_payers_m": 23.056910105385253,
+   "years": {
+    "0": {
+     "cross_share": 0.0,
+     "cross_m": 0.0,
+     "ever_share": 0.0,
+     "added_base_pct": 0.0,
+     "added_taxweight_pct": 0.0,
+     "mean_wealth_per_adult": null
+    },
+    "1": {
+     "cross_share": 0.021017008803653123,
+     "cross_m": 0.48458728266992046,
+     "ever_share": 0.021017008803653123,
+     "added_base_pct": 0.6466172681096969,
+     "added_taxweight_pct": 0.12054844679321997,
+     "mean_wealth_per_adult": 154860.05234364225
+    },
+    "2": {
+     "cross_share": 0.041392722590460417,
+     "cross_m": 0.9543882837853951,
+     "ever_share": 0.041507916356810275,
+     "added_base_pct": 1.2856486582523579,
+     "added_taxweight_pct": 0.24453889243593838,
+     "mean_wealth_per_adult": 159654.6241088191
+    },
+    "3": {
+     "cross_share": 0.061517483752357105,
+     "cross_m": 1.4184030927875955,
+     "ever_share": 0.061824667129290065,
+     "added_base_pct": 1.9275934182624306,
+     "added_taxweight_pct": 0.37402004595768373,
+     "mean_wealth_per_adult": 164482.70866193314
+    },
+    "4": {
+     "cross_share": 0.0813206017510541,
+     "cross_m": 1.8750018042898888,
+     "ever_share": 0.08193496850492003,
+     "added_base_pct": 2.5685583124301026,
+     "added_taxweight_pct": 0.5082720087597266,
+     "mean_wealth_per_adult": 169321.61723837888
+    },
+    "5": {
+     "cross_share": 0.10090797516614648,
+     "cross_m": 2.3266261123222867,
+     "ever_share": 0.10194471906329522,
+     "added_base_pct": 3.211517884583584,
+     "added_taxweight_pct": 0.6481717082442913,
+     "mean_wealth_per_adult": 174232.2717255282
+    },
+    "6": {
+     "cross_share": 0.12064062468583178,
+     "cross_m": 2.7816000384387443,
+     "ever_share": 0.12167736858298053,
+     "added_base_pct": 3.8666954064447263,
+     "added_taxweight_pct": 0.7959689030175444,
+     "mean_wealth_per_adult": 179188.57477942313
+    },
+    "7": {
+     "cross_share": 0.13984670912294747,
+     "cross_m": 3.2244330007817594,
+     "ever_share": 0.14088345302009625,
+     "added_base_pct": 4.5152808145823835,
+     "added_taxweight_pct": 0.9487204680287096,
+     "mean_wealth_per_adult": 184338.74581392997
+    },
+    "8": {
+     "cross_share": 0.15915673807065556,
+     "cross_m": 3.6696626023614516,
+     "ever_share": 0.16019348196780428,
+     "added_base_pct": 5.174076115456784,
+     "added_taxweight_pct": 1.1097702093067616,
+     "mean_wealth_per_adult": 189544.8905718923
+    },
+    "9": {
+     "cross_share": 0.17824887627870153,
+     "cross_m": 4.109868316743959,
+     "ever_share": 0.17928562017585026,
+     "added_base_pct": 5.834513988124239,
+     "added_taxweight_pct": 1.2781710823392292,
+     "mean_wealth_per_adult": 194895.7492907551
+    },
+    "10": {
+     "cross_share": 0.19716191204820632,
+     "cross_m": 4.545944482301366,
+     "ever_share": 0.1981986559453551,
+     "added_base_pct": 6.497957210585756,
+     "added_taxweight_pct": 1.4547896216211769,
+     "mean_wealth_per_adult": 200400.35775112137
+    },
+    "11": {
+     "cross_share": 0.2158546300507173,
+     "cross_m": 4.976940800910579,
+     "ever_share": 0.21689137394786603,
+     "added_base_pct": 7.1634418747524204,
+     "added_taxweight_pct": 1.640129222544441,
+     "mean_wealth_per_adult": 206074.95958268805
+    },
+    "12": {
+     "cross_share": 0.23433547247748954,
+     "cross_m": 5.403051923416456,
+     "ever_share": 0.23537221637463832,
+     "added_base_pct": 7.830359125869627,
+     "added_taxweight_pct": 1.834398967860194,
+     "mean_wealth_per_adult": 211898.88948478928
+    },
+    "13": {
+     "cross_share": 0.2524151835465427,
+     "cross_m": 5.819914196266953,
+     "ever_share": 0.25345192744369144,
+     "added_base_pct": 8.493057396240662,
+     "added_taxweight_pct": 2.0368335354087423,
+     "mean_wealth_per_adult": 217898.28018163436
+    },
+    "14": {
+     "cross_share": 0.27044304352544357,
+     "cross_m": 6.235580943192943,
+     "ever_share": 0.2714797874225923,
+     "added_base_pct": 9.156238771082345,
+     "added_taxweight_pct": 2.2471266491851027,
+     "mean_wealth_per_adult": 223906.49812767113
+    },
+    "15": {
+     "cross_share": 0.2879563242401115,
+     "cross_m": 6.6393830822814195,
+     "ever_share": 0.2889930681372603,
+     "added_base_pct": 9.806283496073002,
+     "added_taxweight_pct": 2.462010604063608,
+     "mean_wealth_per_adult": 229997.65621787077
+    },
+    "16": {
+     "cross_share": 0.30534712827825883,
+     "cross_m": 7.040361287649353,
+     "ever_share": 0.3063838721754075,
+     "added_base_pct": 10.449806508611584,
+     "added_taxweight_pct": 2.681783845783651,
+     "mean_wealth_per_adult": 236037.05119813193
+    },
+    "17": {
+     "cross_share": 0.32250254371427445,
+     "cross_m": 7.435912159178104,
+     "ever_share": 0.32353928761142314,
+     "added_base_pct": 11.082528954925861,
+     "added_taxweight_pct": 2.9050666307212354,
+     "mean_wealth_per_adult": 242042.530973194
+    },
+    "18": {
+     "cross_share": 0.33633083268324604,
+     "cross_m": 7.754749774846972,
+     "ever_share": 0.33725238281404496,
+     "added_base_pct": 11.63733068320952,
+     "added_taxweight_pct": 3.120562024829748,
+     "mean_wealth_per_adult": 248881.6241883111
+    },
+    "19": {
+     "cross_share": 0.34941988557485515,
+     "cross_m": 8.056542890733436,
+     "ever_share": 0.3501494460950709,
+     "added_base_pct": 12.168772698352488,
+     "added_taxweight_pct": 3.33568453446507,
+     "mean_wealth_per_adult": 255814.69322611328
+    },
+    "20": {
+     "cross_share": 0.36258355947729926,
+     "cross_m": 8.360056536558696,
+     "ever_share": 0.36300593662058206,
+     "added_base_pct": 12.692256232280597,
+     "added_taxweight_pct": 3.5516971091321907,
+     "mean_wealth_per_adult": 262589.42410968477
+    },
+    "21": {
+     "cross_share": 0.37610666183323527,
+     "cross_m": 8.671857491925435,
+     "ever_share": 0.37610666183323527,
+     "added_base_pct": 13.211392573047824,
+     "added_taxweight_pct": 3.767888563719216,
+     "mean_wealth_per_adult": 269094.15440831654
+    },
+    "22": {
+     "cross_share": 0.3886403790997795,
+     "cross_m": 8.960846284226461,
+     "ever_share": 0.3886403790997795,
+     "added_base_pct": 13.697654602935296,
+     "added_taxweight_pct": 3.9789152692949976,
+     "mean_wealth_per_adult": 275730.7269610544
+    },
+    "23": {
+     "cross_share": 0.40048430373312444,
+     "cross_m": 9.233930589792452,
+     "ever_share": 0.40048430373312444,
+     "added_base_pct": 14.15521999729201,
+     "added_taxweight_pct": 4.1841087694131955,
+     "mean_wealth_per_adult": 282382.7635940156
+    },
+    "24": {
+     "cross_share": 0.411913208519208,
+     "cross_m": 9.497445820048188,
+     "ever_share": 0.411913208519208,
+     "added_base_pct": 14.587568581785963,
+     "added_taxweight_pct": 4.382620514457771,
+     "mean_wealth_per_adult": 288937.8498923404
+    },
+    "25": {
+     "cross_share": 0.422724443729564,
+     "cross_m": 9.746719498421545,
+     "ever_share": 0.422724443729564,
+     "added_base_pct": 14.98895311650764,
+     "added_taxweight_pct": 4.57204591649417,
+     "mean_wealth_per_adult": 295434.6079015419
+    },
+    "26": {
+     "cross_share": 0.4327508484606674,
+     "cross_m": 9.977897410986804,
+     "ever_share": 0.4327508484606674,
+     "added_base_pct": 15.35574663732882,
+     "added_taxweight_pct": 4.750445842477045,
+     "mean_wealth_per_adult": 301926.0757072749
+    },
+    "27": {
+     "cross_share": 0.44275912136490486,
+     "cross_m": 10.20865725964997,
+     "ever_share": 0.44275912136490486,
+     "added_base_pct": 15.698884660611881,
+     "added_taxweight_pct": 4.916936845812322,
+     "mean_wealth_per_adult": 308098.14134969603
+    },
+    "28": {
+     "cross_share": 0.45234909457341516,
+     "cross_m": 10.429772409831646,
+     "ever_share": 0.45234909457341516,
+     "added_base_pct": 16.00942886442012,
+     "added_taxweight_pct": 5.068326787628497,
+     "mean_wealth_per_adult": 314058.1688152223
+    },
+    "29": {
+     "cross_share": 0.46108139057927766,
+     "cross_m": 10.631112173852431,
+     "ever_share": 0.46108139057927766,
+     "added_base_pct": 16.2781266079917,
+     "added_taxweight_pct": 5.201168816032278,
+     "mean_wealth_per_adult": 319930.019562961
+    },
+    "30": {
+     "cross_share": 0.47001869305890415,
+     "cross_m": 10.837178753709816,
+     "ever_share": 0.47001869305890415,
+     "added_base_pct": 16.520899491309844,
+     "added_taxweight_pct": 5.315433061872901,
+     "mean_wealth_per_adult": 325287.1500264703
+    }
+   }
+  }
+ ]
+}
