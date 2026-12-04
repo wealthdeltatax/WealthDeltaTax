@@ -1,6 +1,6 @@
 # 267: The tolerant zone in v3: how far a taxpayer can misdeclare before the consequence rises
 
-- **Status:** ready
+- **Status:** review
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3
@@ -33,3 +33,20 @@ Enforcement and penalty design; papers; the register.
 
 ## Report back
 Change report as in `AGENTS.md`.
+
+## Implementation notes
+
+```
+Change report
+- Task: 267c, the tolerant zone in v3
+- Files changed: results/tolerant-zone/zone.py (driver), tables.py, report.md, results.json, zones.csv, curve.csv, tables.md; this brief (status, notes). No model/ change; no workflow (the study takes 20 s, so it ran in the session).
+- What is different now: the v3 tolerant zone is computed and read. Route C line of 20m, 217c, no extra growth, O7 settings: median zone 0.93 to 1.07 (mean edges 0.87 to 1.14); with the runner's consumption and verification 0.90 to 1.13; at 5m 0.85 to 1.11; at 1m 0.68 to 1.27. Observed understatement 0.78 is outside the zone at 20m (inside on 17% of paths), near the edge at 5m, inside at 1m, and inside when Route C is a quarter of the holding.
+- New or changed interfaces: none (a proposal for declaration_runs and out_support.py line 106 is in report.md section 1).
+- Acceptance criteria: inventory of O7 and OD1: met (report section 1: runs on the legacy kernel line, no household arm, c 0, lam_C 0, all-Route-C, one band; all four full runs hold O7 and OD1). M7c and M7d over the grid, three growth cases, two bands (plus 1m), zone edges with p10, median, mean, p90: met (zones.csv, curve.csv, tables.md); the growth cases are the 255c all-class extra gain d added to the line, because the corrected reinvestment never reaches declaration_runs; on the corrected reading the line is g0. Consequence outside the zone, 0.78 against the edge, sensitivities (schedule, third-party share, denominator): met, with the rules stated; payers "bought out or challenged" cannot be counted: the model has no such event, only an expected-value verification share (73 to 81% of units by the sale at 5% a year). v1 zone against v3: partly met: the difference is shown (v3 at v1's growth gives 0.98 to 1.02) but not explained; v1's rate function and terminal-wealth definition were not checked.
+- Deviations from the brief: no Actions run (20 s); a third band (1m) added because both asked bands sit on the plateau (w_min 0.15m).
+- Risks / follow-ups: for the author: (1) whether declaration_runs should take consumption, the verification hazard and the Route A share (proposal in report.md); the sign of C.1 for understatement flips with consumption, so O7 as run in the final runs measures a different thing from the model's wealth lines; (2) v1's zone not reproduced: a guru brief to run the v1 c1 path with the 217c rate function; (3) 080r section 4's reading holds only at 5m.
+- Instruction friction: none
+- Verification: driver run at 1,000 paths (20 s); runs() equals declaration_runs at the defaults (checked on 50 paths); stronger schedule's mean edges equal run 5's S_high to three digits; check_agent_docs.py and build_lane_plan.py --check: see the commit. Not run: any test, rough-run (no model change).
+- Overview sections likely needing an update: the O7 and OD1 note (what they compute), the tolerant zone line.
+- Commit / branch: brief/267-tolerant-zone
+```
