@@ -28,3 +28,11 @@ Changing the waterfall draw order (model/); papers.
 
 ## Report back
 Change report as in `AGENTS.md`.
+
+## Progress
+
+- **Done:** driver `results/stall-detector/detect.py` (imports the 256c driver; only the detector changes: the rule is 256c's S1G1, the pace governor plus hold and n raised to 4 while the flag is on), `tables.py`, workflow `.github/workflows/stall-detector.yml`. 34 detectors in five families (D1 windows 10 and 15 with five thresholds; D2 level against a 20-year trend, k 1 to 5; D3 hysteresis; D4 wealth growth with receipts falling; D5 persistence m of n), plus the references P0, G1 and 256c's S1G1. Inputs of 256c (s 68.64% and 98.17%), x of 3, 4 at 1.1% and 4, 5 at 2.1%, scenarios none and A1 to A4, 200 paths; the references and the two best at 1,000 paths (chosen by the driver: fund failure under 0.5% averaged over the stall cells, then the lowest share of path-years on in none). Neutral check (each family with a detector that never fires against G1): 0 differences in ten. Smoke runs at 20 paths only.
+- **Choices to state in the report:** false alarm is read two ways, share of paths that ever fire in 100 years and share of path-years on (the first is near 100% for most detectors); a detection counts inside the stall years plus 10 (A4: its first fall, years 30 to 40); paths already on at the stall's start are reported apart; D2 leaves at k/2; D2 starts at year 25.
+- **Run:** started on the push of this branch, not read (run id in the final message).
+- **Next (restarted agent, when green):** add `stall-detector-read.yml` modelled on `rate-trim-read.yml`, read the tables, write `results/stall-detector/report.md` (one table, the trade-off curve, the plain verdict and the falsifier), the change report, update the PR.
+- **State:** hold (run started, not read)
