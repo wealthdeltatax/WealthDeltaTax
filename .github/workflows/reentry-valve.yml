@@ -1,0 +1,80 @@
+# 269c: a re-entry valve (results/reentry-valve/valve.py, importing the 256c driver): V1 (last retired tax), V2 (cheapest first), V3 (phase two, VAT first) at r 0.25 and 0.5 on the passive rule, and G1 alone and with V1, at the corrected reinvestment shares (1.1% and 2.1%),
+# scenarios none and A1 to A4; stage 1 at 200 paths (x 3, 4 and 5, 6), stage 2 at 1,000 paths (x 4 and 6). A study run, not a check: it starts on a push to the brief's branch that changes the driver or the tables, or by hand; never on a pull request or on main.
+# About 20 to 60 minutes on a hosted 4-core runner. The outputs are uploaded as one artifact.
+name: reentry-valve study (269c)
+on:
+  push:
+    branches: ['brief/269-reentry-valve']
+    paths: ['results/reentry-valve/valve.py', 'results/reentry-valve/tables.py']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: '3.13'
+  NPY_DISABLE_CPU_FEATURES: 'X86_V4'          # the one numerics path, as model-checks.yml
+  PIP_PINS: 'numpy==2.5.3 scipy==1.18.1 pyyaml==6.0.3 pytest==9.1.1 openpyxl==3.1.5 bibtexparser==1.4.3'
+
+jobs:
+  study:
+    name: 'reentry-valve study (3 valve rules, 2 shares, 5 scenarios, 2 growths)'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    concurrency:
+      group: reentry-valve-study
+      cancel-in-progress: false
+    steps:
+      - name: Checkout (full history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install pinned requirements, log the environment
+        run: |
+          echo "START=$(date +%s)" >> "$GITHUB_ENV"
+          pip install $PIP_PINS
+          python --version
+          git rev-parse HEAD
+          lscpu | grep -E 'Model name|^CPU\(s\)'
+          nproc
+
+      - name: The study (each stage prints when it ends)
+        run: |
+          mkdir -p valve-out
+          python -I results/reentry-valve/valve.py --workers "$(nproc)" --out valve-out 2>&1 | tee valve-out/run.log
+
+      - name: Tables
+        run: python -I results/reentry-valve/tables.py valve-out 2>&1 | tee valve-out/tables.log | tail -3
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### reentry-valve study (269c)"
+            echo "- commit: $(git rev-parse --short HEAD); wall time: $(( $(date +%s) - START )) s; runner: $(lscpu | grep 'Model name' | sed 's/.*: *//')"
+            echo '```'
+            grep -E '^(checks|stage|done:|tables)' valve-out/run.log valve-out/tables.log || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reentry-valve-results
+          path: |
+            valve-out/results.json
+            valve-out/series.npz
+            valve-out/tables.md
+            valve-out/table_all.csv
+            valve-out/false_alarm.csv
+            valve-out/replacement_time.csv
+            valve-out/verdict.json
+            valve-out/run.log
+          if-no-files-found: warn
