@@ -748,3 +748,5 @@ W4 (116c) found the design note wrong on one point: the sale routes did not cap 
 - 2026-12-03: 251c and 253c retired and merged (PRs 43, 42; 253c's lane-plan.html conflict resolved by regenerating it). 255c released (Needs none).
 
 - 2026-12-03: P14a to P14d adopted into the metric register as proposed by 240c (author agreed); P3 reworded (cumulative unmet replacement in % of GDP-years; P11 counts paths where it is zero). P11 stays the binary headline.
+
+- 2026-12-04: 255c retired and merged (PR 44). Headline cases quoted by growth as the range (1.1%: 3.3 to 5.3; 2.1%: 5.3 to above 10). G1 is the one council rule that helps and costs 3 to 4 years; no pace recommended (author: no fixed target). Open: the 'high' saving-overlap reading, other seeds, the unchecked four-field difference at s = 0 (likely the 241c floor).

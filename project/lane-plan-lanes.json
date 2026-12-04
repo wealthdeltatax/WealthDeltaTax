@@ -42,8 +42,8 @@
     "E": ""
   },
   "agent1": {
-    "now": "251c, 253c retired; 255c ready for agent 3",
-    "next": "read 255c when it lands; P14 register wording still unwritten"
+    "now": "255c retired; all six agents free; no open briefs",
+    "next": "write the next briefs from the author's decisions"
   },
   "todo": [
     {

@@ -1,6 +1,6 @@
 # 255: The headline boundary and the council study at the corrected reinvestment shares (1.1% and 2.1% growth), with graceful-slowdown measures
 
-- **Status:** ready
+- **Status:** done; retired 2026-12-04 (corrected shares: growth 1.1 percent boundary 3.27 on net financial and pension and 5.31 on all classes, 2.1 percent boundary 5.34 and none up to x 10; G1 pace governor beats passive in 18 of 18 pairs by 3.7 to 11.4 points at 3 to 4 years later, holds 75 percent in a stall only at slow pace; G2, G3 no better; hypothesis not shown for A1, A2; merged PR 44)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3

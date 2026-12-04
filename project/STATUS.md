@@ -9,9 +9,9 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 <!-- agents:start -->
 | Agent | Now | Next |
 |---|---|---|
-| Agent 1 (guru prime) | 251c, 253c retired; 255c ready for agent 3 | read 255c when it lands; P14 register wording still unwritten |
+| Agent 1 (guru prime) | 255c retired; all six agents free; no open briefs | write the next briefs from the author's decisions |
 | Agent 2 | free |  |
-| Agent 3 | 255c (The headline boundary and the council stud…) |  |
+| Agent 3 | free |  |
 | Agent 4 | free |  |
 | Agent 5 | free |  |
 | Agent 6 | free |  |
@@ -27,6 +27,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Full run 4 (46885921300) read 2026-12-02; full run 5 (47048793126) read 2026-12-03 and recorded in `results/final-run/2026-12-03-run5/`. No run open. 241c's `fast` 47048711124 and `speed` 47048757466 were started, not read.
 
 ## Recently done
+- 2026-12-04: 255c retired (PR 44; study runs 47201458878, 47201458905, read through 47283796941, 47283796922). Corrected s 68.64% (1.1%) and 98.17% (2.1%). Boundary at 1,000 paths, three seeds: no extra growth 2.26; 1.1% 3.27 (3.17 to 3.38) net financial and pension, 5.31 (5.17 to 5.46) all classes; 2.1% 5.34 (5.13 to 5.56), all classes none up to x 10. Council at 1,000 paths: G1 beats passive in 18 of 18 pairs (3.7 to 11.4 points) and completes the six taxes 3 to 4 years later; G2 and G3 no better; in a 20-year stall (A1) success falls 34 to 43 points and G1 holds 75% only at 1.1% x 2; fund failure stays 0.2 to 1.3% and G1 about halves it. The 100-year horizon says nothing about indefinite. Not run: the 'high' 254c reading, other council seeds, G2 and G3 at 1,000 paths, G5. The brief's note that PRs 34 and 40 await the author is stale: both merged.
 - 2026-12-03 (night): P14a to P14d are in the metric register (`model-specs/metrics.md`, `data/input-register/metrics.json`, 56 metrics); P3 reworded. Not in `outputs.yml`: no output cell cites them yet. The metric tests run on Actions; not read.
 - 2026-12-03 (night): 251c and 253c merged (PRs 43, 42) and retired. 255c (agent 3) is ready: its drivers and workflows are now on main. No agent has started 255c yet.
 - 2026-12-03 (evening): 251c (PR 43) and 253c (PR 42) are finished; `standard-checks` running, to be merged and retired when green. 251c: growth 1.1% gives boundary 3.28 (3.18 to 3.39) and 2.1% gives 5.59 (5.39 to 5.76), on the 247c route (double counted; the 2.1% figure is probably 0.3 to 0.9 too high); 247c's s 50 and 85 stand for about 0.4 to 0.5% and 1.5 to 1.6% growth. 253c: only the pace governor G1 helps (+5 to +16 points; boundary 3.2 to 3.8 and 5.2 to 6.8; 3 to 4 years later); G4 breaks the fund; no rule survives A1 at x of 3 or more. Author answers: quote the range 3.2 to 5.0 for 1.1%; no fixed target pace; design for a graceful slowdown in a stall. 255c written for agent 3.
