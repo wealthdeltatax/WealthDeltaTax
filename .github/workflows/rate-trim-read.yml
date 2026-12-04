@@ -39,9 +39,9 @@ jobs:
           cat art/tables.md
           echo '=====TABLES-END====='
 
-      - name: table_all.csv and boundary.csv gzipped and base64
+      - name: table_all.csv and compare.csv gzipped and base64
         run: |
-          for f in table_all.csv boundary.csv; do
+          for f in table_all.csv compare.csv; do
             echo "=====FILE-BEGIN $f ====="
             gzip -9 -c "art/$f" | base64 -w 200
             echo "=====FILE-END $f ====="
