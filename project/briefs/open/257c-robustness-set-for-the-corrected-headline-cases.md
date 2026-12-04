@@ -36,12 +36,25 @@ Change report as in `AGENTS.md`, with the Actions run ids.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** drivers `results/robustness/rob.py` (items 1, 4, 5, 6) and `rob_council.py` (items 2, 3), `tables.py`, workflow `robustness.yml` (items 1, 2, 3, 5, 6 as parallel jobs, then tables); item 4 run in the session and committed (`item4_*.json`): 4 fields differ on main (path 59), 0 at the commit before 241c (41f6f97), and the same 4 return when only the floor line is changed to 1e-7 in that checkout
-- **Next:** read the study run (run id below) with a `-read` workflow modelled on `council-corrected-read.yml`; write `report.md` and the change report; merge when `standard-checks` is green
-- **Decisions:** item 6 is ten independent 1,000-path chunks (seeds 20261118 + 7k) pooled, x* - 0.5, x*, x* + 0.5, not one 10,000-path draw; item 5 grid 5 and 10 to 30; G2 and G3 on all three seeds
-- **Gotchas:** the high reading may need s above 100% for 2.1% (300-path test gave 100.75%); the report must say so if the 1,000-path solve does too
+- **Done:** drivers, tables, workflows; study run 47293043610 and read run 47307692707 read; `results/robustness/report.md` and `tables.md` written
+- **Next:** merge when `standard-checks` is green on the head commit
+- **Decisions:** item 6 is ten independent 1,000-path chunks (seeds 20261118 + 7k) pooled; item 5 grid 5 and 10 to 30; G2 and G3 on all three seeds
+- **Gotchas:** the 300-path test of s above 100% at 2.1% did not hold: 1,000 paths gives 98.66%
 - **Resume:** branch brief/257-robustness
 - **Not run:** rough, model suites (nothing under model/)
-- **Runs:** study run 47293043610 (items 1, 2, 3, 5, 6 as parallel jobs, then the tables job), started, not read; artifacts `rob-item1` .. `rob-item6b` and `robustness-tables`
-- **State:** study run started, not read
+- **Runs:** study 47293043610 (read), read run 47307692707 (read)
+- **State:** done, waiting for standard-checks
 <!-- progress:end -->
+
+### Change report
+- Task: 257c, robustness set for the corrected headline cases and the council
+- Files changed: `results/robustness/` (rob.py, rob_council.py, tables.py, tables.md, report.md, item4 json); `.github/workflows/robustness.yml`, `robustness-read.yml`; this brief
+- What is different now: a study; nothing under `model/`
+- New or changed interfaces: none
+- Acceptance criteria: (1) high overlap reading boundary 3.19 (3.08 to 3.30) at 1.1% and 4.88 (4.71 to 5.06) at 2.1% against 3.27 and 5.34, s 71.52% and 98.66% (below 100%); (2) G1 above P0 in 54 of 54 pairs on three seeds, +2.0 to +11.7 points, median 8.3; (3) G2k3 +0.7 to +1.5 and G3 +0.1 to +0.5 points over P0 at x 3 and 5; (4) the four-field difference is the 241c floor line (0 fields at 41f6f97, same 4 with only the floor changed); (5) all classes at 2.1%: 97.9% at x 10, 75% boundary 16.27, L-zero share 0.0 to 1.0% to x 30; (6) 10,000 paths: 3.29 (3.23 to 3.36) and 5.29 (5.17 to 5.41), both inside the 255c intervals
+- Deviations from the brief: item 6 as ten 1,000-path chunks, not one 10,000-path draw
+- Risks / follow-ups: three-seed realised growth of the high reading misses its target by 0.016 and 0.038 pp; item 4 only at 200 paths
+- Instruction friction: none new
+- Verification: no local tests (AGENTS.md Tests rule 2); study and read runs read; `check_agent_docs.py` and `build_lane_plan.py --check` run; `standard-checks` started by the pull request, not read
+- Overview sections likely needing an update: none
+- Commit / branch: brief/257-robustness; merge pending `standard-checks`
