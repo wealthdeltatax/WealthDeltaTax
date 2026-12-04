@@ -29,3 +29,11 @@ Pace rules (263c, 256c); phase two (260c); the register.
 
 ## Report back
 Change report as in `AGENTS.md`, with the Actions run ids.
+
+## Progress
+
+- **Done:** driver `results/rate-trim/trim.py` (imports the 256c and 253c drivers and the 254c wrapper; the 249c truncated replay gives the multiplier year by year), `tables.py`, workflow `.github/workflows/rate-trim.yml`. Corrected shares of 255c (68.64% and 98.17%), 200 paths, x of 2, 3 at 1.1% and 3, 4, 5 at 2.1%, bases P0 and G1 (and each base with no rule beside it), rules T1 (2% and 5%), T2 (proportional to the distance from the 1.5 to 3 band), T3 (2% and 5%, the cut on the part of the marginal rate above the base rate tau_0), scenarios none, A1L (zero growth years 60 to 79) and A2L (30% fall, year 70). Neutral check (a trim that never moves against the passive base, four cells): 0 differences; fixed point of the replay: 0 cells in the smoke runs. Smoke runs at 20 paths only.
+- **Choices to state in the report:** the rule starts when a path's phi6 reaches 1 (complete; 'paused' is not used); T1 also returns up (to the cap 1.111) when L/L* is under 1.5, as the brief says; the wealth-tax equivalent is receipts over payers' wealth (the M2 reading), the income-side figure is receipts over GDP (M1a), because no income-tax equivalent is computed in the run; stabilisation is 10 years in the 1.5 to 3 band.
+- **Run:** started on the push of this branch, not read (run id in the final message).
+- **Next (restarted agent, when green):** add `rate-trim-read.yml` modelled on `council-stall-read.yml` with the run id, read `tables.md`, `table_all.csv`, `compare.csv`, write `results/rate-trim/report.md` (the plain verdict: the equilibrium multiple with p10, median, mean, p90, the time to it, the stall robustness; the falsifier: median L/L* after year 80 above 10), the change report, update the PR.
+- **State:** hold (run started, not read)

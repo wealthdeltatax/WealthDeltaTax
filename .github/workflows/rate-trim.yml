@@ -1,0 +1,80 @@
+# 265c: a council that trims the rate only once replacement is complete (results/rate-trim/trim.py, importing the 256c and 253c drivers): rules T1 (2% and 5%), T2, T3 (2% and 5%) on P0 and G1 at the corrected shares, x of 2 and 3 at 1.1% and 3, 4, 5 at 2.1%, scenarios none, A1L and A2L (late stalls), 200 paths.
+# A study run, not a check: it starts on a push to the brief's branch that changes the driver or the tables, or by hand; never on a pull request or on main. Expected 1 to 3 hours on a hosted 4-core runner; the jobs are saved as they end. The outputs are uploaded as one artifact.
+name: rate-trim study (265c)
+on:
+  push:
+    branches: ['brief/265-trim-rates-after-replacement']
+    paths: ['results/rate-trim/trim.py', 'results/rate-trim/tables.py', 'results/headline-corrected/corr.py', 'results/council-stall/stall.py']     # only a change of the driver, the shared module or the tables starts a run; the report, the brief and this file do not
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: '3.13'
+  NPY_DISABLE_CPU_FEATURES: 'X86_V4'          # the one numerics path, as model-checks.yml
+  PIP_PINS: 'numpy==2.5.3 pyyaml==6.0.3 pytest==9.1.1 openpyxl==3.1.5 bibtexparser==1.4.3'
+
+jobs:
+  study:
+    name: 'rate-trim study (3 rules, 2 shares, 2 bases, 5 growth and x cells, 3 scenarios, 200 paths)'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    concurrency:
+      group: rate-trim-study
+      cancel-in-progress: false
+    steps:
+      - name: Checkout (full history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install pinned requirements, log the environment
+        run: |
+          echo "START=$(date +%s)" >> "$GITHUB_ENV"
+          sudo apt-get install -y --no-install-recommends poppler-utils   # pdftotext, read by the pack builder
+          pip install $PIP_PINS
+          python --version
+          git rev-parse HEAD
+          lscpu | grep -E 'Model name|^CPU\(s\)'
+          nproc
+
+      - name: The study (checks first, then the runs; each run is saved when it ends)
+        run: |
+          mkdir -p rate-trim-out
+          python -I results/rate-trim/trim.py --workers "$(nproc)" --out rate-trim-out 2>&1 | tee rate-trim-out/run.log
+
+      - name: Tables
+        run: python -I results/rate-trim/tables.py rate-trim-out
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### rate-trim study (265c)"
+            echo "- commit: $(git rev-parse --short HEAD); wall time: $(( $(date +%s) - START )) s; runner: $(lscpu | grep 'Model name' | sed 's/.*: *//')"
+            echo "- finished jobs: $(grep -c '^done' rate-trim-out/run.log 2>/dev/null || echo 0)"
+            echo '```'
+            grep -E '^(checks|done:)' rate-trim-out/run.log | cut -c1-1500 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rate-trim-results
+          path: |
+            rate-trim-out/results.json
+            rate-trim-out/series.npz
+            rate-trim-out/paths.npz
+            rate-trim-out/tables.md
+            rate-trim-out/table_all.csv
+            rate-trim-out/compare.csv
+            rate-trim-out/run.log
+          if-no-files-found: warn
