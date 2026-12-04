@@ -42,7 +42,7 @@
     "E": ""
   },
   "agent1": {
-    "now": "256c to 260c with agents 5, 3, 6, 4, 2; 261c and 262c to 269c wait for agents (268c on hold)",
+    "now": "256c to 260c with agents 5, 3, 6, 4, 2; 261c, 262c to 267c, 269c, 270c wait for agents (268c on hold)",
     "next": "read 256c, 257c, 258c, 260c as they land"
   },
   "todo": [

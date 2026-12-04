@@ -268,7 +268,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "6", name: "Agent 6", note: "258c (Dashboard)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "" },
-    { id: "G", name: "Held", note: "261c (Efficiency and friction after full replace…), then 262c, 263c, 265c, 266c, 267c, 269c, 268c" }
+    { id: "G", name: "Held", note: "261c (Efficiency and friction after full replace…), then 262c, 263c, 265c, 266c, 267c, 269c, 270c, 268c" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
@@ -285,8 +285,9 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "265c", lane: "G", at: 0, len: 3, st: "ready", t: "A council that trims rates only once replacement is complete (the author's hypothesis, tested in the right order)", needs: [], why: "", files: "results/rate-trim/ (driver, report, csv, workflows). Nothing…" },
     { id: "266c", lane: "G", at: 0, len: 2, st: "ready", t: "Does the order of retirement matter for growth and for the boundary? (break-even test now, with 261c later)", needs: [], why: "", files: "results/retirement-order/ (driver, report, csv, workflows).…" },
     { id: "267c", lane: "G", at: 0, len: 3, st: "ready", t: "The tolerant zone in v3: how far a taxpayer can misdeclare before the consequence rises", needs: [], why: "The author has not yet checked the **tolerant zone**: the range of declaration ratios alpha (declared over true wealth) over which a taxpayer who misdeclares bears little consequence, and beyond which the consequence rises: the extra net tax, and the refund protection lost when wealth is understated.", files: "results/tolerant-zone/ (driver, report, csv, workflows). No…" },
-    { id: "268c", lane: "G", at: 0, len: 3, st: "hold", t: "The hypothetical governing council: a settled set of parameters in a stated economic situation (combined test)", needs: [{ id: "256c" }, { id: "257c" }, { id: "260c" }, { id: "262c" }, { id: "263c" }, { id: "265c" }, { id: "266c" }, { id: "267c" }], why: "When the individual ideas have been tested or falsified, combine the most effective ones into one hypothetical scenario: a governing council that has settled on particular parameters, given a particular economic situation.", files: "results/council-scenario/, a full-run record under results/f…" },
-    { id: "269c", lane: "G", at: 0, len: 2, st: "ready", t: "A re-entry valve: temporary partial restoration of a retired tax in a long stall", needs: [], why: "", files: "results/reentry-valve/ (driver, report, csv, workflows). Not…" }
+    { id: "268c", lane: "G", at: 0, len: 3, st: "hold", t: "The hypothetical governing council: a settled set of parameters in a stated economic situation (combined test)", needs: [{ id: "256c" }, { id: "257c" }, { id: "260c" }, { id: "262c" }, { id: "263c" }, { id: "265c" }, { id: "266c" }, { id: "267c" }, { id: "270c" }], why: "When the individual ideas have been tested or falsified, combine the most effective ones into one hypothetical scenario: a governing council that has settled on particular parameters, given a particular economic situation.", files: "results/council-scenario/, a full-run record under results/f…" },
+    { id: "269c", lane: "G", at: 0, len: 2, st: "ready", t: "A re-entry valve: temporary partial restoration of a retired tax in a long stall", needs: [], why: "", files: "results/reentry-valve/ (driver, report, csv, workflows). Not…" },
+    { id: "270c", lane: "G", at: 0, len: 3, st: "ready", t: "The corporate levy as a lever: yield, timing and who bears it", needs: [], why: "", files: "results/corporate-levy/ (driver, tables, report, csv, workfl…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
