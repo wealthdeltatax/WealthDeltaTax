@@ -9,6 +9,26 @@
   "name": "reserve unit A",
   "ref": "model-specs/swf-redesign.md section 2"
  },
+ "A1": {
+  "definition": "An adverse scenario: wealth growth is zero in years 30 to 49 (every class gain and the fund's asset return are zero).",
+  "name": "A1, zero-growth stall",
+  "ref": "results/council-two/report.md (253c)"
+ },
+ "A2": {
+  "definition": "An adverse scenario: a one-off 30% fall in the value of every class and of the fund's assets in year 40.",
+  "name": "A2, valuation fall",
+  "ref": "results/council-two/report.md (253c)"
+ },
+ "A3": {
+  "definition": "An adverse scenario: wealth growth of 0.5% a year from year 20 to year 59, a 40-year slow stall (256c). Not yet in the data on these tabs.",
+  "name": "A3, slow stall",
+  "ref": "project/briefs/open/256c-a-council-tuned-to-a-long-wealth-stall.md"
+ },
+ "A4": {
+  "definition": "An adverse scenario: two 20% valuation falls, in years 30 and 60 (256c). Not yet in the data on these tabs.",
+  "name": "A4, two valuation falls",
+  "ref": "project/briefs/open/256c-a-council-tuned-to-a-long-wealth-stall.md"
+ },
  "CK1": {
   "definition": "A test of the model, not an output: a fixed sinusoidal return path by amplitude, read through P1, P3 and P7b.",
   "name": "Synthetic cyclical stress test (fixed sinusoidal return path, by amplitude)",
@@ -53,6 +73,31 @@
   "definition": "The surplus is used for an extra cut only if L would still meet its new target afterwards.",
   "name": "extra cut: only if L stays at target (E3)",
   "ref": "model-specs/swf-redesign.md section 6"
+ },
+ "G1": {
+  "definition": "A council rule: the step is scaled by g in 0 to 1, with g = 1 only when L over L* is at least 1.5 and the forecast of L three years ahead stays above p times L*; g rises back by 0.25 a year. It only slows or stops.",
+  "name": "G1, pace governor",
+  "ref": "results/council-two/report.md (253c)"
+ },
+ "G2": {
+  "definition": "A council rule: pause when L over L* has fallen for k years running and is under 1.5, and resume after k years of rising (k of 2 or 3).",
+  "name": "G2, slope rule",
+  "ref": "results/council-two/report.md (253c)"
+ },
+ "G3": {
+  "definition": "A council rule: when the forecast of L falls below 0.9 L*, the reserve target is raised (n from 3 to 5 and p from 0.75 to 0.9) until L over L* reaches 1.5.",
+  "name": "G3, stronger target",
+  "ref": "results/council-two/report.md (253c)"
+ },
+ "G4": {
+  "definition": "A council rule: the surplus above three times L* is paid out as extra replacement. It is the limit case E1 in effect: success falls to about zero and the fund fails on 10 to 17% of paths. Not a designed rule.",
+  "name": "G4, release the surplus",
+  "ref": "results/council-two/report.md (253c)"
+ },
+ "G5": {
+  "definition": "G1 plus the 249c rate rule limited to L over L* above 3: the wealth-tax rate factor mu falls by 2% after three years above 3, with a floor of 0.25. Run at x of 3, 5 and 8 only.",
+  "name": "G5, G1 and a rate rule",
+  "ref": "results/council-two/report.md (253c); results/council-rule/report.md (249c)"
  },
  "GDP index": {
   "definition": "Real GDP relative to year 1; the same on every point of an arm (one seed).",
@@ -349,6 +394,31 @@
   "name": "Contribution envelope binding",
   "ref": "model-specs/outputs.yml OW3; model-specs/metrics.md M15a and M15b"
  },
+ "P0": {
+  "definition": "The case with no council: the schedule runs as set and nothing decides on forecasts.",
+  "name": "P0, passive",
+  "ref": "results/council-two/report.md (253c)"
+ },
+ "P14a": {
+  "definition": "Per path, the number of years in which committed replacement goes unmet; shown as p10, median and p90 over the paths that fail politically.",
+  "name": "P14a, unmet years",
+  "ref": "model-specs/metrics.md P14a"
+ },
+ "P14b": {
+  "definition": "Per path, the share of committed replacement left unmet over the 100 years; p10, median and p90 over failing paths.",
+  "name": "P14b, unmet share",
+  "ref": "model-specs/metrics.md P14b"
+ },
+ "P14c": {
+  "definition": "Per path, the sum over years of the unmet replacement as a percent of GDP (percent of GDP-years); p10, median and p90 over failing paths.",
+  "name": "P14c, cumulative shortfall",
+  "ref": "model-specs/metrics.md P14c"
+ },
+ "P14d": {
+  "definition": "Per path, the first year with unmet replacement and the share of years 71 to 100 unmet; p10, median and p90 over failing paths.",
+  "name": "P14d, timing of the shortfall",
+  "ref": "model-specs/metrics.md P14d"
+ },
  "P6": {
   "definition": "The fund's assets as a share of GDP at years 10, 25, 50 and 100.",
   "name": "public wealth P6",
@@ -539,6 +609,16 @@
   "name": "paused years",
   "ref": "model-specs/swf-redesign.md section 4; model-specs/metrics.md P12"
  },
+ "phase two": {
+  "definition": "The three or so taxes the schedule replaces after the six phase-one taxes. 246c switches it off (six only), slows it (half pace), gates it or doubles its pace.",
+  "name": "phase two",
+  "ref": "results/phase-two/report.md (246c)"
+ },
+ "phi6": {
+  "definition": "The share of the six phase-one taxes replaced by a given year, as the run delivered it (mean over paths), against the schedule that replaces them at x a year from the fill year. The area ratio is the replaced area over the schedule's own.",
+  "name": "delivered replacement of the six (phi6)",
+  "ref": "results/council-two/report.md (253c)"
+ },
  "point and range": {
   "definition": "A cell with a point value and the lo to hi range around it, as the file gives them (summary point_and_range).",
   "name": "point and range",
@@ -548,6 +628,16 @@
   "definition": "Tax already cut is not replaced because L is empty. It is not fund failure: the refund guarantee is still met. No 75% line is drawn on it.",
   "name": "political failure",
   "ref": "model-specs/swf-redesign.md section 3 and 11"
+ },
+ "political success": {
+  "definition": "The share of paths with no unmet committed replacement in any year (one minus the political failure share). The 75% line is a screening line, not an acceptable level.",
+  "name": "political success",
+  "ref": "model-specs/swf-redesign.md section 11; results/boundary/report.md"
+ },
+ "realised growth": {
+  "definition": "The median over paths of the yearly growth of payer wealth over GDP that a run reached, as the study measured it (the log change from the first to the last decade, per year). Every study on these tabs is placed by it, not by the reinvestment share.",
+  "name": "realised growth",
+  "ref": "results/headline-corrected/report.md; results/double-count/report.md (254c)"
  },
  "reform not defined": {
   "definition": "The status of an O8 cell where the reform-in-place comparator has no value: no base share, or its target is not met.",
@@ -559,10 +649,20 @@
   "name": "refunds due",
   "ref": "model-specs/swf-redesign.md section 3"
  },
+ "reinvestment share": {
+  "definition": "The share of the yield on net financial and pension wealth that the household arm reinvests as extra holding gain (the 247c override). The same s gives much less growth once the overlap with saving is removed: s of 50 and 85 stand for about 0.4 to 0.5% and 1.5 to 1.6% a year.",
+  "name": "reinvestment share s",
+  "ref": "results/reinvest/report.md (247c); results/double-count/report.md (254c)"
+ },
  "relief": {
   "definition": "What is available to retire taxes: R = M1a + M1b + M1c.",
   "name": "relief",
   "ref": "model-specs/metrics.md P2"
+ },
+ "reversals": {
+  "definition": "The number of times, per path, that replacement stops after a step was made while taxes remain open. A rule that slows or stops can cut reversals and still delay completion.",
+  "name": "reversals",
+  "ref": "results/council-two/report.md (253c)"
  },
  "six": {
   "definition": "Corporation tax, council tax, business rates, capital gains tax, inheritance tax and stamp duties: the taxes replaced first.",

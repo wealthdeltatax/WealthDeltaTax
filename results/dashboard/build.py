@@ -26,6 +26,7 @@ YEARS = sorted(set(range(1, 100, 2)) | {24})                               # yea
 SPAG = 25                                                                  # paths drawn as spaghetti on a full-series point (every 8th of 200)
 FILL = ('fill', 's_fill', 'l_fill')
 START, END = '/*DATA:START*/', '/*DATA:END*/'
+START2, END2 = '/*STUDIES:START*/', '/*STUDIES:END*/'                           # 258c: the study tabs' code (studies.js) is inlined here; their data is data['studies'] (studies.py)
 # terms the page must define whatever the code says (brief 230c): the check below also scans the page for every G('term') it uses
 REQUIRED = ('x', 'n', 'p', 'o', 'S', 'L', 'L*', 'D', 'T(q)', 'six', 'all nine', 'fill year', 'E0', 'E1', 'E2', 'E3', 'fund failure', 'political failure', 'paused years', 'backstop draw',
             'M1', 'M1a', 'M1b', 'M1c', 'relief', 'refunds due', 'paid', 'unpaid', 'GDP index', 'market return', '75% line', 'p10', 'median', 'p90', 'limit case',
@@ -200,7 +201,13 @@ def allout(path, cmp_path=None, commit=None, cmp_commit=None, cmp_gains=None, ma
     return dict(runs=[m1, m2], manifest=man['version'], unit_labels={t: unit_label(man['unit_tags'][t]) for t in sorted(used)}, outputs=outs)
 
 
-def build(folder, commit=None, glossary=None, head=None, allo=None):
+def load_studies():
+    import importlib.util
+    sp = importlib.util.spec_from_file_location('dash_studies', os.path.join(HERE, 'studies.py')); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+    return m
+
+
+def build(folder, commit=None, glossary=None, head=None, allo=None, study=None):
     pts, common, metas = [], {}, []
     for f in sorted(glob.glob(os.path.join(folder, 'household*_points.json'))):
         stem, d = f[:-len('_points.json')], json.load(open(f))
@@ -266,12 +273,15 @@ def build(folder, commit=None, glossary=None, head=None, allo=None):
     commits = sorted({m['commit'] for m in metas})
     data = dict(commit=commit or ', '.join(commits), commits=commits, seed=sorted({m['seed'] for m in metas}), paths=sorted({m['paths'] for m in metas}), schedule=metas[0]['schedule'] if metas else None,
                 folder=os.path.basename(os.path.abspath(folder)), years=[i + 1 for i in YEARS], rdyears=[i + 1 for i in RDY], common=common, points=pts,
-                glossary=glossary if glossary is not None else json.load(open(os.path.join(HERE, 'glossary.json'), encoding='utf-8')), headline=head, allout=allo)
+                glossary=glossary if glossary is not None else json.load(open(os.path.join(HERE, 'glossary.json'), encoding='utf-8')), headline=head, allout=allo, studies=study)
     return data
 
 
 def write(page, data):
     s = open(page, encoding='utf-8').read()
+    if START2 in s:                                                                # 258c: inline the study tabs' code, so the glossary check below reads it too
+        c, d = s.index(START2), s.index(END2)
+        s = s[:c + len(START2)] + '\n' + (open(os.path.join(HERE, 'studies.js'), encoding='utf-8').read() if data.get('studies') else '') + s[d:]
     a, b = s.index(START), s.index(END)
     ao = data.get('allout')
     check_glossary(data['glossary'], s[:a] + s[b:], extra=([o['id'] for o in ao['outputs']] + list(ALLOUT_TERMS)) if ao else ())
@@ -282,10 +292,15 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('folder'); ap.add_argument('--commit'); ap.add_argument('--page', default=os.path.join(HERE, 'index.html'))
     ap.add_argument('--headline', help='outputs.json of the headline run (232c)'); ap.add_argument('--headline-commit', help='the commit the headline run was made at (the file holds none)')
     ap.add_argument('--all-outputs', help='outputs.json of the run the All outputs tab shows (242c)'); ap.add_argument('--all-commit', help='the commit that run was made at (the file holds none)')
+    ap.add_argument('--no-studies', action='store_true', help='258c: leave out the study tabs and the full-run slot')
     ap.add_argument('--all-compare', help='outputs.json of the run to set beside it (242c)'); ap.add_argument('--all-compare-commit'); ap.add_argument('--all-compare-gains', help='what that run calls its gains when its file holds no label (run 4 record: run 3 is fixed gains)')
     a = ap.parse_args()
     if a.all_compare and not a.all_outputs:
         ap.error('--all-compare needs --all-outputs')
     allo = allout(a.all_outputs, a.all_compare, a.all_commit, a.all_compare_commit, a.all_compare_gains) if a.all_outputs else None
-    d = build(a.folder, a.commit, head=headline(a.headline, a.headline_commit) if a.headline else None, allo=allo); write(a.page, d)
+    ST = None if a.no_studies else load_studies()
+    study = ST.studies(lambda p: headline(p)) if ST else None
+    if study:
+        print('studies: every table cell equals its csv:', ST.verify(study), 'cells compared;', len(study['runs']), 'full runs listed')
+    d = build(a.folder, a.commit, head=headline(a.headline, a.headline_commit) if a.headline else None, allo=allo, study=study); write(a.page, d)
     print(len(d['points']), 'points,', os.path.getsize(a.page) // 1024, 'KB', a.page)
