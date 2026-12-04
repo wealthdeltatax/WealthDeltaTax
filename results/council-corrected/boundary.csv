@@ -1,0 +1,14 @@
+code,reinvestment,case,boundary_x_75_stage1_200paths
+0,no extra gain,P0,2.24
+1,"net financial and pension, 1.1% a year",P0,3.17
+2,"net financial and pension, 2.1% a year",P0,4.94
+0,no extra gain,P0,2.24
+0,no extra gain,G1,2.49
+1,"net financial and pension, 1.1% a year",P0,3.17
+1,"net financial and pension, 1.1% a year",G1,3.8
+1,"net financial and pension, 1.1% a year",G2k3,3.26
+1,"net financial and pension, 1.1% a year",G3,3.17
+2,"net financial and pension, 2.1% a year",P0,4.94
+2,"net financial and pension, 2.1% a year",G1,6.5
+2,"net financial and pension, 2.1% a year",G2k3,5.19
+2,"net financial and pension, 2.1% a year",G3,5.0

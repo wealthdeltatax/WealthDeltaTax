@@ -1,0 +1,6 @@
+case,growth_median_pct,growth_mean_pct,boundary_x_pct,boundary_95,years_to_replace_at_boundary,success_x5_pct,success_x5_95,fund_failure_x5_pct,fund_failure_x5_95,L_zero_share_year100_x5_pct,L_over_Lstar_median_dec1_dec5_dec10_x5,fill_year_x5
+no extra gain,-0.0576,0.008,2.256,2.203 to 2.311,44.3,24.3,22.8 to 25.9,0.73,0.48 to 1.11,66.6,1.01/2.28/0.00,5/6/8
+"net financial and pension, 1.1% (s = 68.64%)",1.0845,1.1264,3.272,3.166 to 3.383,30.6,56.5,54.8 to 58.3,0.77,0.51 to 1.15,19.8,1.00/5.90/5.47,5/6/8
+"net financial and pension, 2.1% (s = 98.17%)",2.0716,2.1236,5.338,5.128 to 5.555,18.7,77.4,75.8 to 78.8,0.67,0.43 to 1.03,4.1,1.00/7.93/21.89,5/6/8
+"all four classes, 1.1% (extra gain 1.794 pp)",1.0906,1.1803,5.314,5.173 to 5.463,18.8,78.3,76.8 to 79.7,0.0,0.00 to 0.13,2.6,1.01/9.00/14.98,5/6/8
+"all four classes, 2.1% (extra gain 3.509 pp)",2.0772,2.2509,nan,nan to nan,,100.0,99.9 to 100.0,0.0,0.00 to 0.13,0.0,1.00/11.34/42.27,5/6/8
