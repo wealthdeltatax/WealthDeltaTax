@@ -1,0 +1,21 @@
+M2,M2b,confirmed,found,growth,m,ratio,success_B,target,tau0,within_B,x
+,,,False,no extra gain,,,,six in 20 years,,,
+,,,False,no extra gain,,,,nine in 50 years,,,
+,,,False,no extra gain,,,,nine in 75 years,,,
+,,,False,no extra gain,,,,nine in 100 years,,,
+,,,False,"net fin. and pension, 1.1%",,,,six in 20 years,,,
+,,,False,"net fin. and pension, 1.1%",,,,nine in 50 years,,,
+,,,False,"net fin. and pension, 1.1%",,,,nine in 75 years,,,
+,,,False,"net fin. and pension, 1.1%",,,,nine in 100 years,,,
+,,,False,"net fin. and pension, 2.1%",,,,six in 20 years,,,
+,,,False,"net fin. and pension, 2.1%",,,,nine in 50 years,,,
+,,,False,"net fin. and pension, 2.1%",,,,nine in 75 years,,,
+,,,False,"net fin. and pension, 2.1%",,,,nine in 100 years,,,
+,,,False,"all classes, 1.1%",,,,six in 20 years,,,
+,,,False,"all classes, 1.1%",,,,nine in 50 years,,,
+,,,False,"all classes, 1.1%",,,,nine in 75 years,,,
+,,,False,"all classes, 1.1%",,,,nine in 100 years,,,
+1.619193448225149,19.624920961563312,92.9 (91.9 to 93.8) / 100 / 0.0,True,"all classes, 2.1%",0.1,1.0,0.905,six in 20 years,0.04,1.0,10
+,,,False,"all classes, 2.1%",,,,nine in 50 years,,,
+1.6222354804579928,19.62961184667461,80.2 (78.7 to 81.6) / 77 / 0.0,True,"all classes, 2.1%",0.5,1.0,0.775,nine in 75 years,0.04,0.775,5
+1.6222354804579928,19.62961184667461,80.2 (78.7 to 81.6) / 98 / 0.0,True,"all classes, 2.1%",0.5,1.0,0.775,nine in 100 years,0.04,0.975,5

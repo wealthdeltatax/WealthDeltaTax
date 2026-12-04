@@ -1,0 +1,83 @@
+# 260c: how long until all nine taxes are replaced, and the relaxed schedule sweep (results/nine-taxes/run.py): stage A the 217c schedule at 1,000 paths and three seeds, stage B the schedule sweep at 200 paths, stage C the inverse winners at 1,000 paths,
+# stage D the feasibility map and the named schedules under the M2 cap at 2 to 8. A study run, not a check: it starts on a push to the brief's branch that changes the driver or the tables, or by hand; never on a pull request or on main.
+# About 40 to 70 minutes on a hosted 4-core runner. The outputs are uploaded as one artifact (the per-path file is large and is not committed).
+name: nine-taxes study (260c)
+on:
+  push:
+    branches: ['brief/260-nine-taxes']
+    paths: ['results/nine-taxes/run.py', 'results/nine-taxes/tables.py']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: '3.13'
+  NPY_DISABLE_CPU_FEATURES: 'X86_V4'          # the one numerics path, as model-checks.yml
+  PIP_PINS: 'numpy==2.5.3 scipy==1.18.1 pyyaml==6.0.3 pytest==9.1.1 openpyxl==3.1.5 bibtexparser==1.4.3'
+
+jobs:
+  study:
+    name: 'nine-taxes study (A: 217c, B: sweep, C: inverse, D: feasibility)'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    concurrency:
+      group: nine-taxes-study
+      cancel-in-progress: false
+    steps:
+      - name: Checkout (full history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install pinned requirements, log the environment
+        run: |
+          echo "START=$(date +%s)" >> "$GITHUB_ENV"
+          pip install $PIP_PINS
+          python --version
+          git rev-parse HEAD
+          lscpu | grep -E 'Model name|^CPU\(s\)'
+          nproc
+
+      - name: The study (each stage prints when it ends)
+        run: |
+          mkdir -p nine-out
+          python -I results/nine-taxes/run.py --paths 1000 --sweep-paths 200 --workers "$(nproc)" --out nine-out 2>&1 | tee nine-out/run.log
+
+      - name: Tables
+        run: python -I results/nine-taxes/tables.py nine-out 2>&1 | tee nine-out/tables.log | tail -3
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### nine-taxes study (260c)"
+            echo "- commit: $(git rev-parse --short HEAD); wall time: $(( $(date +%s) - START )) s; runner: $(lscpu | grep 'Model name' | sed 's/.*: *//')"
+            echo '```'
+            grep -E '^(A seed|B sweep|C|nine-taxes)' nine-out/run.log || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nine-taxes-results
+          path: |
+            nine-out/nine_points.json
+            nine-out/nine_paths.npz
+            nine-out/feasibility.json
+            nine-out/analytic.csv
+            nine-out/t_217c.csv
+            nine-out/burden_217c.csv
+            nine-out/sweep.csv
+            nine-out/sweep_caps.csv
+            nine-out/inverse.csv
+            nine-out/tables.md
+            nine-out/run.log
+          if-no-files-found: warn

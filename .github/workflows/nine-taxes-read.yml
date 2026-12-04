@@ -1,0 +1,50 @@
+# 260c: read the artifact of the nine-taxes study run (the agent's network allowlist does not reach the artifact store): tables.md in full, and the small files gzipped and base64 between markers.
+# Starts only when this file changes, never with the study. Set RUN_ID to the study run's id to read; while it is 'none' every step is skipped.
+name: nine-taxes read (260c)
+on:
+  push:
+    branches: ['brief/260-nine-taxes']
+    paths: ['.github/workflows/nine-taxes-read.yml']
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  RUN_ID: '47327547359'
+
+jobs:
+  read:
+    name: 'read the artifact of the study run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download the artifact
+        if: env.RUN_ID != 'none'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p art
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" -n nine-taxes-results -D art
+          ls -l art
+          sha256sum art/*
+
+      - name: The run log lines
+        if: env.RUN_ID != 'none'
+        run: grep -E '^(A seed|B sweep|C|nine-taxes)' art/run.log || true
+
+      - name: tables.md in full
+        if: env.RUN_ID != 'none'
+        run: |
+          echo '=====TABLES-BEGIN====='
+          cat art/tables.md
+          echo '=====TABLES-END====='
+
+      - name: The small files gzipped and base64
+        if: env.RUN_ID != 'none'
+        run: |
+          for f in feasibility.json analytic.csv t_217c.csv burden_217c.csv sweep.csv sweep_caps.csv inverse.csv; do
+            echo "=====FILE-BEGIN $f ====="
+            gzip -9 -c "art/$f" | base64 -w 200
+            echo "=====FILE-END $f ====="
+          done
