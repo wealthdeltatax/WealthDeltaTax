@@ -1,0 +1,19 @@
+scenario,replaced_revenue_pct_gdp,MEB_replaced_case,MEB_replaced,MEB_wdt,marginal_basis_upper_scale_pct_gdp_NOT_AN_ESTIMATE
+six replaced,8.11,low,0.24,0.24,0.0
+six replaced,8.11,mid,0.535,0.24,2.39
+six replaced,8.11,high,0.83,0.24,4.78
+six replaced,8.11,low,0.24,0.54,-2.43
+six replaced,8.11,mid,0.535,0.54,-0.04
+six replaced,8.11,high,0.83,0.54,2.35
+six replaced,8.11,low,0.24,1.2,-7.79
+six replaced,8.11,mid,0.535,1.2,-5.39
+six replaced,8.11,high,0.83,1.2,-3.0
+nine replaced,31.5,low,0.24,0.24,0.0
+nine replaced,31.5,mid,0.353,0.24,3.56
+nine replaced,31.5,high,0.466,0.24,7.12
+nine replaced,31.5,low,0.24,0.54,-9.45
+nine replaced,31.5,mid,0.353,0.54,-5.89
+nine replaced,31.5,high,0.466,0.54,-2.33
+nine replaced,31.5,low,0.24,1.2,-30.24
+nine replaced,31.5,mid,0.353,1.2,-26.68
+nine replaced,31.5,high,0.466,1.2,-23.12

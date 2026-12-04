@@ -33,3 +33,28 @@ Any model run or change; a new theory of the economy; papers.
 
 ## Report back
 Change report as in `AGENTS.md`.
+
+## Implementation notes
+<!-- progress:start -->
+- **Done:** report, per-tax table, wealth-tax evidence table, scenario table, growth range
+- **Next:** merge when `standard-checks` is green on the head commit
+- **Decisions:** efficiency per £1 of revenue; GDP-scaled grid kept as an upper-scale file, not an estimate; no bib changes (candidates listed)
+- **Gotchas:** four of the nine taxes have no sourced excess burden; most sources read at abstract level
+- **Resume:** branch brief/261-efficiency
+- **Not run:** rough, model suites (nothing under model/); no workflow
+- **State:** done, waiting for standard-checks
+<!-- progress:end -->
+
+### Change report
+- Task: 261c, efficiency and friction after full replacement: a high-level scenario table from the literature
+- Files changed: `results/efficiency/` (report.md, per_tax.csv, wealth_tax_evidence.csv, scenario_grid.csv); this brief
+- What is different now: a literature study; nothing under `model/`, no register or paper change
+- New or changed interfaces: none
+- Acceptance criteria: per-tax table for the nine, sourced (excess burden for five taxes, gap, admin, growth ranking; council tax, business rates, CGT and IHT excess burden not sourced and left blank); wealth-tax avoidance and emigration table (8 studies); scenario table with low, central, high, confidence and sign-change; growth adjustment range −0.004 to +0.02 pp a year with derivation (savings response unquantified); list of what the evidence cannot say. Every figure carries its source in the csvs
+- Deviations from the brief: the central case is a convention (mid of the sourced range), not an estimate; the scenario efficiency is per £1, with a GDP-scaled grid labelled not an estimate; Mirrlees, Kleven, CBO, Auerbach and Hines searched but no per-tax figure retrieved; `results/nine-taxes/` (260c) does not exist yet
+- Risks / follow-ups: most sources read at abstract or snippet level; Australian model for the central excess burdens; the 0.71 stamp duty figure is secondary. Bib candidates listed in the report for the research role
+- Instruction friction: none new
+- Verification: no local tests (AGENTS.md Tests rule 2); `check_agent_docs.py` and `build_lane_plan.py --check` run; `standard-checks` started by the pull request, not read
+- Overview sections likely needing an update: none
+- Commit / branch: brief/261-efficiency; merge pending `standard-checks`
+
