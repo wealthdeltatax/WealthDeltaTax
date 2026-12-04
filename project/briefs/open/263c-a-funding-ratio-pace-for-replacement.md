@@ -33,9 +33,28 @@ Change report as in `AGENTS.md`, with the Actions run ids.
 ## Implementation notes
 
 ### Progress block (2026-12-04)
-- **State:** driver and tables built and tested; the study is on Actions (run id below, "started, not read"); the report is not written.
+- **State:** done. The study ran (green) and was read; `report.md` written; change report below.
 - **Done:** `results/funding-ratio/fr.py` (rules FR1 to FR5 as a subclass of the 256c council hook; scenarios none, A1 to A4; both growths; stage 1 at 200 paths, stage 2 at 1,000 paths for P0, G1 and the two best rules at the three x nearest each boundary and x 3; one-at-a-time sensitivity around FR2 at x 3), `tables.py`, `.github/workflows/funding-ratio.yml`. Neutral-rule check (a margin that never binds, and FR5 with a G1 that never binds, against P0 at x 5, both growths): 0 differing per-path fields. A 129-run trial (x 2, 3, 4, code 1, none, A1, A2, 300 paths in stage 2) ran in 167 s on 2 cores; the full study is about 1,300 trial-sized jobs, so it goes to Actions.
 - **Rule as implemented** (docstring of `fr.py`): FR = (L + PV of expected net receipts over H years) / PV of committed replacement (D plus the step under test, grown at trailing GDP growth); expected receipts = the trailing 5-year mean of net WDT receipts grown at its own trailing 10-year growth (clipped to +-5%); FR4 subtracts one standard deviation of that growth; discount 1% real; the step is held when FR is below the margin, never sped up. FR1 to FR3 carry no separate volatility haircut (the margin is the haircut).
-- **Next:** read the run (`funding-ratio-read.yml` with the run id), write `report.md` (verdict per growth: holds, partly, false, and what is not shown; the falsification test at x 3 in A1 and A2; the slowdown in the none scenario against 10 years; the most sensitive parameter), then the change report and the merge.
+- **Next:** the author reads the verdict and decides which slowdown statistic settles the brief's 10-year test; then merge.
 - **Resume:** `git checkout brief/263-funding-ratio`; the artifact name is `funding-ratio-results`.
-- **Runs:** funding-ratio study (263c), run id 47405012226, started 2026-12-04, not read. `standard-checks` on the pull request: started by itself, not read.
+- **Runs:** funding-ratio study (263c), run id 47405012226, started 2026-12-04, not read. read with `funding-ratio-read.yml` (run 47408349542). `standard-checks` on the pull request: started by itself, not read.
+
+```
+Change report
+- Task: 263c, a funding-ratio pace for replacement: test, and try to falsify
+- Files changed: results/funding-ratio/fr.py (rules FR1 to FR5 on the 256c hook, scenarios, neutral check); tables.py; table_all.csv, boundary.csv, tables.md (outputs, from the artifact); report.md (rule, results, cost of caution, falsification, verdict); .github/workflows/funding-ratio.yml and funding-ratio-read.yml; this brief; project/lane-plan.html (regenerated); project/agents/friction-log.md; project/brief-suggestions.md
+- What is different now: the funding-ratio rule is tested. At x 3, 1,000 paths, FR3 and FR4 have fund failure 0.00 in A1 and A2 at both growths (P0 0.6 and 0.2 at 1.1%), success 0.79 to 0.98, and L reaches zero in 5 to 15% of stall paths instead of 18 to 58%. The cost: the six taxes finish at the median in 34 to 35 years but the mean is +4 to +7 years, the p90 +11 to +20, and 6 to 7% of paths never finish in 100 years (1.1%, none); in the stall scenarios 9 to 50% never finish. Reversals are 2 to 3 a path. Most sensitive: the margin and H (about 7 years of mean slowdown each).
+- New or changed interfaces: none (python3 -I results/funding-ratio/fr.py --workers 4 --out DIR, then tables.py DIR)
+- Acceptance criteria:
+  - five rules and two bases (P0, G1), four adverse scenarios and none, both growths, cost of caution: met (tables.md; FR3 and FR4 at 1,000 paths, FR1, FR2 and FR5 at 200 paths)
+  - a plain verdict per growth: met. 1.1% partly, 2.1% holds with a cost, and what is not shown (report.md)
+  - neutral rule equals the passive base: met, 0 differing per-path fields at x 5, both growths, for the FR rule and FR5
+  - falsification: fund failure above zero in A1 or A2 at x 3: not crossed (0.00 at 1,000 paths). Slowdown above 10 years: not crossed on the median (+1, 0) or the mean (+4 to +7), crossed on the p90 (+11 to +20) and by the never-finish share. The brief does not say which statistic: NEEDS THE AUTHOR
+- Deviations from the brief: the rule's forecast, window, growth clip, discount and hold-or-take form are my choices (docstring of fr.py); "two bases" read as P0 and G1; stage 2 ran two best rules (FR3, FR4), not all five
+- Risks / follow-ups: the held plan has a tail cost the success measure does not show; a smoother rule (a ramp, a hold that releases) could cut the reversals and the never-finish share (suggestion logged)
+- Instruction friction: one line added to friction-log (lane-plan files outside Touches, third time)
+- Verification: study run 47405012226 green and read (run 47408349542); neutral checks in the run log; the driver ran on Actions (708 s); no tests run locally; check_agent_docs.py and build_lane_plan.py --check run; `standard-checks` on the pull request started by itself, not read
+- Overview sections likely needing an update: the replacement-pace governor line (FR3 and FR4 against G1)
+- Commit / branch: see PR 52; branch brief/263-funding-ratio
+```
