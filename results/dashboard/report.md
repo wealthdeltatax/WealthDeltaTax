@@ -102,3 +102,31 @@ A twelfth view, built from one outputs file named on the command line (`--all-ou
 - `python -I results/dashboard/check_headless.py`: both colour schemes, all views, every id opens, no console error, no abbreviation outside a term.
 
 **Found, not changed:** the manifest unit of O7 says percentage points but its cells hold declaration ratios; the glossary entry says so (brief suggestion appended).
+
+
+## 258c: study tabs by realised growth, and the full-run slot
+
+Nine more views (21 in all): **Boundary by growth, Success and failure, Council, Phase two, Index and receipts, Reserve drain, Growth map, Class gap, Full runs.** The code of the nine is `results/dashboard/studies.js` (inlined into the page between the `STUDIES` markers by `build.py`); their data is `data.studies`, built by `results/dashboard/studies.py` from the csv of each study. Nothing runs the model and nothing is computed: each table is a csv of `results/<study>/` copied as it stands (numbers as numbers, empty and nan as null, no rounding), 28 tables, 19,240 cells.
+
+**Placed by realised growth.** Every series and table row carries the study's realised yearly growth of payer wealth over GDP, never "50% or 85% reinvested". The 253c runs (s 50 and 85 through the 247c override) are labelled about 0.4 to 0.5% and 1.5 to 1.6% a year, the 254c estimate once the overlap is removed; 255c and the corrected headline run are labelled 1.1% and 2.1%; 237c and 247c carry the growth they measured; 246c, 248c, 244c and 249c are at the 217c base, no extra gain (about 0%, -0.07% a year). The Growth map tab shows s against growth and the s that gives 1.1% (70.2 low reading, 72.3 high) and 2.1% (98.8, 99.7).
+
+**What is on the nine tabs**
+- *Boundary by growth:* the 75% boundary x against growth for the two readings (gain reaches all four classes; gain reaches net financial and pension only), with the 95% interval of the three-seed runs, years to replace a tax at the boundary, and the 252c pair at 1.07% (5.04 and 3.21). The 36 one-seed rows sit in a folded table.
+- *Success and failure:* success and fund failure against x per growth (three seeds of 1,000 paths), the 247c override at its realised 1.08% and 2.14%, the 237c ladder, and P14a to P14d for the failing paths at one x.
+- *Council:* 253c (P0, G1 to G5, adverse A1 and A2), 255c (1.1%, 2.1%, none; 200 and 1,000 paths marked) and 249c (rate rule). Every success figure stands beside delivered replacement (six taxes replaced by year 30 and 50, area against schedule, years to complete), reversals per path, fund failure and L empty at year 100.
+- *Phase two* (246c), *Index and receipts* (248c: success, M1a by decade, wealth-weighted rate, L by decade), *Reserve drain* (244c), *Class gap* (252c).
+- *Full runs:* every `results/final-run/*/outputs.json` found at build time (four now), pick one or two: record (README row, brief, run id, commit, size, paths, seed, date), baseline flag (the README status: baseline, reproduces, not a baseline, or not listed), validator verdict and the sha256 of the file against the record's, the five points with the target each met or missed, and the headline cells side by side with a same/differs mark.
+
+**A new full run needs only a new folder.** `studies.py` lists the folders at build time; no code change. Tested with a dummy folder (a copy of run 5 named `9999-dummy-run`, removed afterwards): the page listed five runs and flagged the new one "not listed in the README: status unknown".
+
+**Directional results are marked.** Each chart and table card names its paths and seed (200 paths, one seed, directional; or three seeds of 1,000), and the header says so.
+
+**Checks.**
+- `build.py` reads every table back from its csv and fails on any cell that differs (`studies.verify`: 19,240 cells) and on any run whose sha256 is not the file's.
+- `python -I results/dashboard/check_headless.py`: all views in both colour schemes, no console error, every term has an entry, no abbreviation outside a term, and new: on each study tab every table number (`td[data-t]`) is a cell of its csv (Council in all three sources); on Full runs every number shown is a value of the run's own file for all four runs and six measures; no tab carries "50% or 85% reinvested"; no horizontal scroll at 390 px; the slot lists as many runs as there are outputs files. 0 failures.
+- 21 glossary entries added (realised growth, reinvestment share s, political success, phase two, phi6 delivered replacement, reversals, P0, G1 to G5, A1 to A4, P14a to P14d).
+- Page size: 10,432,868 bytes before, 10,747,989 after (+315 kB; gzipped 1.57 MB before, 1.64 MB after); still one file, under the 12 MB line, so no data is split out. Load: first view drawn in 1.6 s with the CPU slowed four times (headless, local file, desktop and phone width); the network transfer is not measured here, and on a typical phone line the gzipped 1.6 MB is the cost.
+- Screenshots (`screenshots/258c-*`): every new view at desktop and phone, light; a few dark.
+- Rebuild: `python -I results/dashboard/build.py results/screening --commit a9fc1a7 --headline results/household-headline/quick/outputs.json --headline-commit fd5e289 --all-outputs results/final-run/2026-12-02-run4/outputs.json --all-commit 465687b --all-compare results/final-run/2026-11-29-run3/outputs.json --all-compare-commit 7338ea5e --all-compare-gains "fixed gains"` reproduces the committed page byte for byte before the studies are added (`--no-studies` leaves them out).
+
+**Not done, stated.** (1) The yearly share of the nine taxes replaced is not on the Phase two tab: 246c saved the end values and the years to 0.5 and 0.9 only, and no brief supplies the series. (2) A3 and A4 (256c) have glossary entries but no data yet; the Council tab will show them when 256c writes its csv. (3) The council tabs have no 1,000-path numbers for 253c (200 paths, one seed). (4) No new pytest was added: `tests/` is outside this brief's `Touches`; the build check and the headless check carry the csv-equals-page test.

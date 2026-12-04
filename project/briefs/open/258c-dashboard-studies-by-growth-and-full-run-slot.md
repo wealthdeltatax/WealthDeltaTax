@@ -1,6 +1,6 @@
 # 258: Dashboard: the studies of 246c to 255c, by growth, and a slot for the planned full runs
 
-- **Status:** ready
+- **Status:** review
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3
@@ -34,3 +34,18 @@ Running studies; the register or `outputs.yml`; papers; the repo size decision.
 
 ## Report back
 Change report as in `AGENTS.md`.
+
+
+## Implementation notes
+Change report
+- Task: brief 258c, the dashboard: the studies of 246c to 255c by realised growth, and a slot for the full runs.
+- Files changed (all under `results/dashboard/`): `studies.py` (new: the data of the study tabs, read from the csv, with a check that every cell equals its csv, and the full-run listing), `studies.js` (new: the nine tabs, inlined into the page), `build.py` (inlines `studies.js`, builds and verifies `data.studies`, `--no-studies`), `index.html` (rebuilt; nav, header and render hooks, CSS, STUDIES markers), `glossary.json` (+21 entries), `check_headless.py` (new checks), `report.md` (258c section), `screenshots/258c-*` (21 files).
+- What is different now: nine new tabs (Boundary by growth, Success and failure, Council, Phase two, Index and receipts, Reserve drain, Growth map, Class gap, Full runs), every study placed by realised growth, never by "50% or 85% reinvested"; the Full runs tab lists every `results/final-run/*/outputs.json` (four now) and flags a run that is not a baseline, with validator result and sha256 from its record, the five points and the headline cells of one or two runs side by side.
+- New or changed interfaces: `build.py` builds the studies by default (`--no-studies` leaves them out); `build()` takes `study=`; the rebuild command is in `report.md`. Nothing under `model/`.
+- Acceptance criteria: MET. (1) each study appears with its headline view labelled by growth: 246c phase two, 247c, 248c, 249c, 252c, 253c, 254c, 255c, 244c, 237c, the headline runs; (2) the slot works with run 4 and run 5 (and runs 2 and 3) and picked up a dummy folder `9999-dummy-run` with no code change (listed, flagged "not listed in the README"; folder removed); (3) 21 glossary entries added; phone (390 px) and desktop (1,300 px) screenshots, light and dark, looked at; (4) the build reads every table back from its csv (19,240 cells equal) and the headless check compares every table number on screen with the csv and every Full runs number with the run's file: 0 failures.
+- Deviations from the brief: the replaced share of the nine taxes year by year (view d) is not shown: 246c saved end values and years to 0.5 and 0.9 only, and no brief supplies the series (listed on the tab). A3 and A4 (256c) have glossary entries but no data yet. No pytest added: `tests/` is outside `Touches`.
+- Risks / follow-ups: the 253c council figures are one seed of 200 paths (marked directional). The growth labels of the 253c runs are the 254c estimate, not measured in that run. The 247c-based rows (realised 1.08% and 2.14%) are shown by their measured growth and kept apart from the corrected 1.1% and 2.1% rows. When 256c and the planned full runs land, rebuild the page; a new run folder needs the README row for its baseline status, else it shows "not listed".
+- Instruction friction: none.
+- Verification: `python -I results/dashboard/build.py ...` (studies verified, glossary check passes); `python -I results/dashboard/check_headless.py` (all checks passed, 0 failures); the two document checks below. No test was run locally (AGENTS.md Tests rule 2); `standard-checks` runs on the pull request.
+- Overview sections likely needing an update: the dashboard line (21 views; the studies and the full-run slot).
+- Commit / branch: branch `brief/258-dashboard-growth`.

@@ -2,7 +2,7 @@
 Opens the page in Chromium (Playwright), visits every view in light and dark, fails on any console error or page error, checks that every glossary key used on the page has an entry,
 that every dotted term shows a note on hover and on keyboard focus, that the Glossary panel opens, searches and closes with Escape, and that no abbreviation visible as plain text
 sits outside a term. With --shots it saves screenshots of a hover note, the open panel and each view. Prints one line per check and exits 1 on a failure."""
-import re, sys, os, json
+import re, sys, os, json, glob, importlib.util
 from playwright.sync_api import sync_playwright
 
 PAGE = next((a for a in sys.argv[1:] if not a.startswith('--') and a.endswith('.html')), os.path.join(os.path.dirname(os.path.abspath(__file__)), 'index.html'))
@@ -72,6 +72,46 @@ with sync_playwright() as pw:
             pg.evaluate('AOS.id="O1";render()')
             check(pg.locator('.ban[data-run="run 4"]').count() == 1 and pg.locator('.ban[data-run="run 3"]').count() == 0, f'{scheme} All outputs: failed-points banner for run 4 and not run 3')
             check(not errs, f'{scheme} All outputs: no console error after opening every id')
+        # 258c: the study tabs. Every number in a table cell (td[data-t]) is a cell of the study's csv; the Full runs slot lists every outputs.json under results/final-run and its numbers are values of the run's file;
+        # no tab says "50% reinvested" or "85% reinvested"; every tab fits a phone width; the slot lists a dummy run folder without a code change (dummy_run check below).
+        SN = ['Boundary by growth', 'Success and failure', 'Council', 'Phase two', 'Index and receipts', 'Reserve drain', 'Growth map', 'Class gap', 'Full runs']
+        if all(s in views for s in SN):
+            sp = importlib.util.spec_from_file_location('dash_studies', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'studies.py')); ST = importlib.util.module_from_spec(sp); sp.loader.exec_module(ST)
+            root = ST.ROOT
+            csv_cells = {k: {c: {r[i] for r in ST.table(rel, cols, root)['rows'] if r[i] is not None} for i, c in enumerate(ST.table(rel, cols, root)['cols'])} for k, (rel, cols) in ST.TABLES.items()}
+            for sname in SN[:-1]:
+                vi = views.index(sname)
+                for sub in ([('src', 'ct'), ('src', 'cc'), ('src', 'cr')] if sname == 'Council' else [(None, None)]):
+                    pg.evaluate(f'st.view={vi};' + (f'ZS.{sub[0]}="{sub[1]}";' if sub[0] else '') + 'render()')
+                    cells = pg.eval_on_selector_all('#view td[data-t]', 'es=>es.map(e=>[e.dataset.t,e.dataset.c,e.dataset.v])')
+                    bad = [c for c in cells if c[2] != '' and not (c[2] in csv_cells[c[0]][c[1]] or (re.fullmatch(r'[-+]?[\d.]+(e[-+]?\d+)?', c[2]) and float(c[2]) in csv_cells[c[0]][c[1]]))]
+                    check(len(cells) > 0 and not bad, f'{scheme} {sname}{" " + sub[1] if sub[1] else ""}: {len(cells)} table numbers equal cells of the csv' + (f' (not found: {bad[:3]})' if bad else ''))
+                    txt = pg.inner_text('#view')
+                    check(not re.search(r'(50|85)\s*%\s*(of the yield\s*)?reinvest', txt), f'{scheme} {sname}: no "50% or 85% reinvested" label')
+                pg.set_viewport_size({'width': 390, 'height': 800})
+                check(pg.evaluate('document.documentElement.scrollWidth') <= 390, f'{scheme} {sname}: no horizontal page scroll at 390 px')
+                pg.set_viewport_size({'width': 1300, 'height': 900})
+            pg.evaluate(f'st.view={views.index("Full runs")};render()'); pg.set_viewport_size({'width': 390, 'height': 800})
+            check(pg.evaluate('document.documentElement.scrollWidth') <= 390, f'{scheme} Full runs: no horizontal page scroll at 390 px'); pg.set_viewport_size({'width': 1300, 'height': 900})
+            ri = views.index('Full runs')
+            files = sorted(glob.glob(os.path.join(root, 'results', 'final-run', '*', 'outputs.json')))
+            pg.evaluate(f'st.view={ri};render()')
+            check(pg.evaluate('DATA.studies.runs.length') == len(files) and pg.locator('#view select').first.locator('option').count() == len(files), f'{scheme} Full runs: lists all {len(files)} outputs files under results/final-run')
+            for f in files:
+                folder = os.path.basename(os.path.dirname(f)); doc = json.load(open(f, encoding='utf-8')); leaves = set()
+                def walk(x):
+                    if isinstance(x, bool): return
+                    if isinstance(x, (int, float)): leaves.add(float(x))
+                    elif isinstance(x, dict): [walk(v) for v in x.values()]
+                    elif isinstance(x, list): [walk(v) for v in x]
+                walk(doc.get('outputs', doc))
+                for rk in ('rev', 'm2', 'm2b', 'm7', 'm7cd', 'm15b'):
+                    pg.evaluate(f'ZS.init=1;ZS.a="{folder}";ZS.b=null;ZS.rk="{rk}";render()')
+                    shown = pg.eval_on_selector_all('#view td[data-t="runs"]', 'es=>es.map(e=>e.dataset.v)')
+                    nums = [float(s) for s in shown if re.fullmatch(r'[-+]?[\d.]+(e[-+]?\d+)?', s)]
+                    miss = [n for n in nums if n not in leaves]
+                    check(not miss, f'{scheme} Full runs {folder} {rk}: {len(nums)} numbers shown are values of the file' + (f' (not found {miss[:3]})' if miss else ''))
+            pg.evaluate('ZS.init=0;ZS.a=null;ZS.b=null;ZS.rk="rev";st.view=5;render()')
         # hover and focus notes
         pg.evaluate('st.view=5;render()')
         t = pg.locator('[data-g]').first
