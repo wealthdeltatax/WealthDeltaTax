@@ -33,3 +33,14 @@ Council rules not in 253c/255c (256c); changing the model or the register; paper
 
 ## Report back
 Change report as in `AGENTS.md`, with the Actions run ids.
+
+## Implementation notes
+<!-- progress:start -->
+- **Done:** drivers `results/robustness/rob.py` (items 1, 4, 5, 6) and `rob_council.py` (items 2, 3), `tables.py`, workflow `robustness.yml` (items 1, 2, 3, 5, 6 as parallel jobs, then tables); item 4 run in the session and committed (`item4_*.json`): 4 fields differ on main (path 59), 0 at the commit before 241c (41f6f97), and the same 4 return when only the floor line is changed to 1e-7 in that checkout
+- **Next:** read the study run (run id below) with a `-read` workflow modelled on `council-corrected-read.yml`; write `report.md` and the change report; merge when `standard-checks` is green
+- **Decisions:** item 6 is ten independent 1,000-path chunks (seeds 20261118 + 7k) pooled, x* - 0.5, x*, x* + 0.5, not one 10,000-path draw; item 5 grid 5 and 10 to 30; G2 and G3 on all three seeds
+- **Gotchas:** the high reading may need s above 100% for 2.1% (300-path test gave 100.75%); the report must say so if the 1,000-path solve does too
+- **Resume:** branch brief/257-robustness
+- **Not run:** rough, model suites (nothing under model/)
+- **State:** study run started, not read
+<!-- progress:end -->

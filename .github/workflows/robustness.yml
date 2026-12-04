@@ -1,0 +1,123 @@
+# 257c: the robustness set for the corrected headline cases and the council (results/robustness/rob.py, rob_council.py): items 1, 2, 3, 5 and 6 as parallel jobs, then the tables. Item 4 (the four-field difference) was run in the session and is committed.
+# A study run, not a check: it starts on a push to the brief's branch that changes a driver, or by hand; never on a pull request or on main. Each job is about 10 to 30 minutes on a hosted 4-core runner. The outputs are uploaded as artifacts (one per item, and the tables).
+name: robustness study (257c)
+on:
+  push:
+    branches: ['brief/257-robustness']
+    paths: ['results/robustness/rob.py', 'results/robustness/rob_council.py']        # only a change of a driver starts a run; the tables, the report, the brief and this file do not
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: '3.13'
+  NPY_DISABLE_CPU_FEATURES: 'X86_V4'          # the one numerics path, as model-checks.yml
+  PIP_PINS: 'numpy==2.5.3 scipy==1.18.1 pyyaml==6.0.3 pytest==9.1.1 openpyxl==3.1.5 bibtexparser==1.4.3'
+
+jobs:
+  items:
+    name: 'item ${{ matrix.name }}'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: '1 high overlap reading', art: 'item1', cmd: 'results/robustness/rob.py --item 1'}
+          - {name: '2 council seeds', art: 'item2', cmd: 'results/robustness/rob_council.py --item 2 --seeds 1,2'}
+          - {name: '3 G2 and G3 at 1,000 paths', art: 'item3', cmd: 'results/robustness/rob_council.py --item 3 --seeds 0,1,2'}
+          - {name: '5 all classes at 2.1% to x 30', art: 'item5', cmd: 'results/robustness/rob.py --item 5'}
+          - {name: '6 10,000 paths at 1.1%', art: 'item6a', cmd: 'results/robustness/rob.py --item 6 --case 1'}
+          - {name: '6 10,000 paths at 2.1%', art: 'item6b', cmd: 'results/robustness/rob.py --item 6 --case 2'}
+    steps:
+      - name: Checkout (full history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install pinned requirements, log the environment
+        run: |
+          echo "START=$(date +%s)" >> "$GITHUB_ENV"
+          sudo apt-get install -y --no-install-recommends poppler-utils   # pdftotext, read by the pack builder
+          pip install $PIP_PINS
+          python --version
+          git rev-parse HEAD
+          lscpu | grep -E 'Model name|^CPU\(s\)'
+          nproc
+
+      - name: The item
+        run: |
+          mkdir -p out
+          python -I ${{ matrix.cmd }} --workers "$(nproc)" --out out 2>&1 | tee out/run.log
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### robustness ${{ matrix.name }} (257c)"
+            echo "- commit: $(git rev-parse --short HEAD); wall time: $(( $(date +%s) - START )) s; runner: $(lscpu | grep 'Model name' | sed 's/.*: *//')"
+            echo '```'
+            grep -E '^(solve|seed|headline|item|done)' out/run.log | cut -c1-600 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rob-${{ matrix.art }}
+          path: |
+            out/headline_points.json
+            out/headline_paths.npz
+            out/headline_series.npz
+            out/headline_factors.csv
+            out/solve.json
+            out/council_item*.json
+            out/run.log
+          if-no-files-found: warn
+
+  tables:
+    name: 'tables'
+    needs: items
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install pinned requirements
+        run: pip install $PIP_PINS
+      - name: Download the item artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: rob-*
+          path: art
+      - name: Tables
+        run: |
+          for a in art/rob-*; do mv "$a" "art/${a#art/rob-}"; done
+          ls -l art art/*
+          python -I results/robustness/tables.py art --out tables-out
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### robustness tables (257c)"
+            echo "- commit: $(git rev-parse --short HEAD)"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the tables
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: robustness-tables
+          path: tables-out
+          if-no-files-found: warn
