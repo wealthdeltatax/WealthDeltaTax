@@ -1,6 +1,6 @@
 # 263: A funding-ratio pace for replacement (an actuarial rule): test, and try to falsify
 
-- **Status:** review
+- **Status:** done; retired 2026-12-04 (PR 52; FR3 and FR4 give zero fund failure in A1, A2 at x 3 at a cost in never-finish paths; author keeps all four slowdown statistics)
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3

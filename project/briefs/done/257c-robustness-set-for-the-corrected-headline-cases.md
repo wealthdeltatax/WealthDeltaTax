@@ -1,6 +1,6 @@
 # 257: Robustness set for the corrected headline cases and the council
 
-- **Status:** review
+- **Status:** done; retired 2026-12-04 (PR 45; high-overlap boundary 3.19 and 4.88; G1 beats passive in 54 of 54 pairs; 10,000 paths 3.29 and 5.29)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2

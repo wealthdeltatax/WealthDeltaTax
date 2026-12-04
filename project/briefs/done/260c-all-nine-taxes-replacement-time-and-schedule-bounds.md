@@ -1,6 +1,6 @@
 # 260: How long until all nine taxes are replaced, and how high must the taxes be to go faster
 
-- **Status:** ready
+- **Status:** done; retired 2026-12-04 (PR 49; nine taxes take 110 years at the 217c design, never completing in 100; M2 cap not binding; tables.md 9% sentence to fix)
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 3

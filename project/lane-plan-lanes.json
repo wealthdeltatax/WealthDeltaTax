@@ -42,8 +42,8 @@
     "E": ""
   },
   "agent1": {
-    "now": "Reviewing 257c, 260c, 261c, 262c, 263c, 265c, 267c (all finished, PRs 49 to 54 green, 257c on main); not yet merged or retired. Next for agents: 2 269c, 3 270c, 4 271c then 266c, 5 272c, 6 273c; 268c on hold until its Needs are retired",
-    "next": "merge and retire the seven; author rulings on 263c (which slowdown statistic) and 267c (declaration_runs inputs); release 269c, 270c, 271c, 272c, 273c"
+    "now": "268c waits for 266c, 270c; agents running 269c (2), 270c (3), 271c then 266c (4), 272c (5), 273c (6)",
+    "next": "read 266c, 269c to 273c as they land; then release 268c"
   },
   "todo": [
     {

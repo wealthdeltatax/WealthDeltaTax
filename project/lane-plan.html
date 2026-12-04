@@ -261,11 +261,11 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "260c (How long until all nine taxes are replaced…), then 262c, 269c" },
-    { id: "3", name: "Agent 3", note: "257c (Robustness set for the corrected headline…), then 261c, 270c" },
-    { id: "4", name: "Agent 4", note: "263c (A funding-ratio pace for replacement), then 266c, 271c" },
-    { id: "5", name: "Agent 5", note: "265c (A council that trims rates only once repla…), then 272c" },
-    { id: "6", name: "Agent 6", note: "267c (The tolerant zone in v3), then 273c" },
+    { id: "2", name: "Agent 2", note: "269c (A re-entry valve)" },
+    { id: "3", name: "Agent 3", note: "270c (The corporate levy as a lever)" },
+    { id: "4", name: "Agent 4", note: "266c (Does the order of retirement matter for gr…), then 271c" },
+    { id: "5", name: "Agent 5", note: "272c (A stall detector that tells a real stall f…)" },
+    { id: "6", name: "Agent 6", note: "273c (Non-payer wealth and saving paths)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "" },
     { id: "G", name: "Held", note: "268c (The hypothetical governing council)" }
@@ -274,15 +274,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-    { id: "257c", lane: "3", at: 0, len: 2, st: "review", t: "Robustness set for the corrected headline cases and the council", needs: [], why: "Before any paper, the author wants confidence in the numbers.", files: "results/robustness/ (driver, report, csv) and workflows unde…" },
-    { id: "260c", lane: "2", at: 0, len: 3, st: "ready", t: "How long until all nine taxes are replaced, and how high must the taxes be to go faster", needs: [], why: "Two author questions.", files: "results/nine-taxes/ (script, tables, report, csv) and workfl…" },
-    { id: "261c", lane: "3", at: 0, len: 2, st: "ready", t: "Efficiency and friction after full replacement: a high-level scenario table from the literature", needs: [], why: "The author wants a high-level, deliberately less detailed analysis of what the WDT does to the economy if it replaces the six double-counting taxes and then the other replaceable taxes (income tax, NICs, VAT): does it raise efficiency and lower friction?", files: "results/efficiency/ (report.md, a csv of the table with sour…" },
-    { id: "262c", lane: "2", at: 0, len: 3, st: "ready", t: "Settle pension and other gains in cash each year (the F4 fix): test, and try to falsify", needs: [], why: "", files: "results/settlement/ (driver, report, csv, workflows); if nee…" },
-    { id: "263c", lane: "4", at: 0, len: 3, st: "review", t: "A funding-ratio pace for replacement (an actuarial rule): test, and try to falsify", needs: [], why: "", files: "results/funding-ratio/ (driver, report, csv, workflows). Not…" },
-    { id: "265c", lane: "5", at: 0, len: 3, st: "ready", t: "A council that trims rates only once replacement is complete (the author's hypothesis, tested in the right order)", needs: [], why: "", files: "results/rate-trim/ (driver, report, csv, workflows). Nothing…" },
     { id: "266c", lane: "4", at: 0, len: 2, st: "ready", t: "Does the order of retirement matter for growth and for the boundary? (break-even test now, with 261c later)", needs: [], why: "", files: "results/retirement-order/ (driver, report, csv, workflows).…" },
-    { id: "267c", lane: "6", at: 0, len: 3, st: "review", t: "The tolerant zone in v3: how far a taxpayer can misdeclare before the consequence rises", needs: [], why: "The author has not yet checked the **tolerant zone**: the range of declaration ratios alpha (declared over true wealth) over which a taxpayer who misdeclares bears little consequence, and beyond which the consequence rises: the extra net tax, and the refund protection lost when wealth is understated.", files: "results/tolerant-zone/ (driver, report, csv, workflows). No…" },
-    { id: "268c", lane: "G", at: 0, len: 3, st: "hold", t: "The hypothetical governing council: a settled set of parameters in a stated economic situation (combined test)", needs: [{ id: "257c" }, { id: "260c" }, { id: "262c" }, { id: "263c" }, { id: "265c" }, { id: "266c" }, { id: "267c" }, { id: "270c" }], why: "When the individual ideas have been tested or falsified, combine the most effective ones into one hypothetical scenario: a governing council that has settled on particular parameters, given a particular economic situation.", files: "results/council-scenario/, a full-run record under results/f…" },
+    { id: "268c", lane: "G", at: 0, len: 3, st: "hold", t: "The hypothetical governing council: a settled set of parameters in a stated economic situation (combined test)", needs: [{ id: "266c" }, { id: "270c" }], why: "When the individual ideas have been tested or falsified, combine the most effective ones into one hypothetical scenario: a governing council that has settled on particular parameters, given a particular economic situation.", files: "results/council-scenario/, a full-run record under results/f…" },
     { id: "269c", lane: "2", at: 0, len: 2, st: "ready", t: "A re-entry valve: temporary partial restoration of a retired tax in a long stall", needs: [], why: "", files: "results/reentry-valve/ (driver, report, csv, workflows). Not…" },
     { id: "270c", lane: "3", at: 0, len: 3, st: "ready", t: "The corporate levy as a lever: yield, timing and who bears it", needs: [], why: "", files: "results/corporate-levy/ (driver, tables, report, csv, workfl…" },
     { id: "271c", lane: "4", at: 0, len: 3, st: "ready", t: "Price the state's risk in the taxpayer welfare comparison (WFR follow-up)", needs: [], why: "", files: "results/welfare-risk/ (driver, tables, report, workflows). N…" },

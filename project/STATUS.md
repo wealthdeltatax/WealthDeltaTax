@@ -9,12 +9,12 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 <!-- agents:start -->
 | Agent | Now | Next |
 |---|---|---|
-| Agent 1 (guru prime) | Reviewing 257c, 260c, 261c, 262c, 263c, 265c, 267c (all finished, PRs 49 to 54 green, 257c on main); not yet merged or retired. Next for agents: 2 269c, 3 270c, 4 271c then 266c, 5 272c, 6 273c; 268c on hold until its Needs are retired | merge and retire the seven; author rulings on 263c (which slowdown statistic) and 267c (declaration_runs inputs); release 269c, 270c, 271c, 272c, 273c |
-| Agent 2 | 260c (How long until all nine taxes are replaced…) | 262c, then 269c |
-| Agent 3 | 257c (Robustness set for the corrected headline…) | 261c, then 270c |
-| Agent 4 | 263c (A funding-ratio pace for replacement) | 266c, then 271c |
-| Agent 5 | 265c (A council that trims rates only once repla…) | 272c |
-| Agent 6 | 267c (The tolerant zone in v3) | 273c |
+| Agent 1 (guru prime) | 268c waits for 266c, 270c; agents running 269c (2), 270c (3), 271c then 266c (4), 272c (5), 273c (6) | read 266c, 269c to 273c as they land; then release 268c |
+| Agent 2 | 269c (A re-entry valve) |  |
+| Agent 3 | 270c (The corporate levy as a lever) |  |
+| Agent 4 | 266c (Does the order of retirement matter for gr…) | 271c |
+| Agent 5 | 272c (A stall detector that tells a real stall f…) |  |
+| Agent 6 | 273c (Non-payer wealth and saving paths) |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
@@ -27,6 +27,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Full run 4 (46885921300) read 2026-12-02; full run 5 (47048793126) read 2026-12-03 and recorded in `results/final-run/2026-12-03-run5/`. No run open. 241c's `fast` 47048711124 and `speed` 47048757466 were started, not read.
 
 ## Recently done
+- 2026-12-04 (night): 257c, 260c, 261c, 262c, 263c, 265c, 267c retired (PRs 45, 49, 51, 52, 50, 54, 53 merged). Results: G1 beats passive in 54 of 54 pairs (257c); the nine taxes take 110 years at the 217c design (260c); settling the pension lien in cash does not move the boundary (262c); funding-ratio pace FR3 and FR4 reach zero fund failure at a tail cost (263c); trimming rates after replacement not shown to help (265c); tolerant zone median 0.93 to 1.07 at 20m (267c). Author rulings: keep all four slowdown statistics for 263c (none gates); declaration_runs question (267c) open, author needs context. Open fix: 260c tables.md 9% of GDP sentence.
 - 2026-12-04 (night): 257c (on main), 260c, 261c, 262c, 263c, 265c, 267c finished (PRs 49 to 54, `standard-checks` green on each head commit); under review, not yet merged or retired. Open for the author: 263c (which slowdown statistic counts for the 10-year test), 267c (should declaration_runs take consumption, the verification hazard and the Route A share). 260c: its tables.md section 1 has an unchecked 9% of GDP sentence to fix in tables.py. 265c: falsifier met (median L/L* after year 80 stays above 10), trims not shown to help. Agents released to the next briefs: 2 269c, 3 270c, 4 271c, 5 272c, 6 273c (266c and 261c queue as before; 261c is done).
 - 2026-12-04: author rulings: policy threshold is £150,000 (LDW's 99% is stale, to correct when papers restart). Briefs 271c (price the state's risk in WFR, agent 4), 272c (stall detector, agent 5), 273c (non-payer wealth and saving paths, agent 6) written and assigned.
 - 2026-12-04: all open briefs assigned: 270c and 261c to agent 3 (after 257c), 266c to agent 4 (after 263c), 269c to agent 2 (after 262c); 268c stays on hold (Needs 256c, 257c, 260c, 262c, 263c, 265c, 266c, 267c, 270c).

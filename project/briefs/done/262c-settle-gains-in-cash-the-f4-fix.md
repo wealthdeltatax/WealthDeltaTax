@@ -1,6 +1,6 @@
 # 262: Settle pension and other gains in cash each year (the F4 fix): test, and try to falsify
 
-- **Status:** ready
+- **Status:** done; retired 2026-12-04 (PR 54; hypothesis false: boundary unchanged when the lien is settled in cash (3.272; 5.356 vs 5.338))
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 3

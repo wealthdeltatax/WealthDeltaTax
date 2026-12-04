@@ -1,6 +1,6 @@
 # 261: Efficiency and friction after full replacement: a high-level scenario table from the literature
 
-- **Status:** ready
+- **Status:** done; retired 2026-12-04 (PR 51; literature table, four of nine taxes unsourced; growth adjustment -0.004 to +0.02 pp a year)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2

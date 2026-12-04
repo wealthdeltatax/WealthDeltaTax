@@ -1,6 +1,6 @@
 # 267: The tolerant zone in v3: how far a taxpayer can misdeclare before the consequence rises
 
-- **Status:** review
+- **Status:** done; retired 2026-12-04 (PR 53; median zone 0.93 to 1.07 at 20m; observed 0.78 outside; declaration_runs question open)
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3

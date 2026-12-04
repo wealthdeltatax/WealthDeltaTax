@@ -1,6 +1,6 @@
 # 265: A council that trims rates only once replacement is complete (the author's hypothesis, tested in the right order)
 
-- **Status:** ready
+- **Status:** done; retired 2026-12-04 (PR 50; hypothesis not shown: L stays above 10 times target after year 80; late stall worse)
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 3
