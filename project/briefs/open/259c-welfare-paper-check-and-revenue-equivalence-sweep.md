@@ -1,6 +1,6 @@
 # 259: Rebuild the taxpayer welfare comparison (WFR) from first principles; check non-taxpayer savings
 
-- **Status:** ready
+- **Status:** review
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3
@@ -33,3 +33,24 @@ Editing papers; new model features; the efficiency analysis (261c).
 
 ## Report back
 Change report as in `AGENTS.md`.
+
+## Implementation notes
+
+```
+Change report
+- Task: 259c, rebuild the taxpayer welfare comparison (WFR) from first principles; check non-taxpayer savings
+- Files changed: results/welfare-check/wfr.py (model, ten systems, limit tests, drivers); tables.py (tables from results.json); results.json, tables.md, headline.csv, sweep.csv (outputs); report.md (model, results, sweep, old-paper classification, non-payer comparison, weak-assumptions table); this brief; project/STATUS.md and project/lane-plan.html (regenerated for the Status change)
+- What is different now: a small independent welfare model exists, with its limit tests passing, and the six systems are costed with intervals. At the model's own revenue level (0.476% of wealth a year) and a safe discount rate the flat WDT beats income tax, stock and consumption tax but loses to CGT with full deferral (g11, g21) and to the progressive WDT. That lead is not robust: it rests on equal expected revenue pricing the state's risk at nothing. At market-price valuation the ranking reverses (g11 flat WDT -2,800 bp against -900). A 2% a year revenue level is out of reach of the WDT over 30 years. The old paper's 17.4 and 133.1 bp gaps are 1.74 and 13.31 bp by its own table, and its input series is mislabelled.
+- New or changed interfaces: none (a script run as python3 -I results/welfare-check/wfr.py --out results/welfare-check, then tables.py)
+- Acceptance criteria:
+  - model and limit tests, six systems with intervals at g0, g11, g21 and the historical distribution: met (report.md sections 1 and 2; intervals cover path sampling only)
+  - revenue sweep and ranking-change point: met (section 3; crossings at 0.44 to 1.41% a year for g11, 0.94 to 1.01% for g0; stylised at high revenue)
+  - old paper's numbers classified last, non-payer comparison with UK data: partly met. Classified, except the 141 to 143 bp lock-in, the 286 to 288 and 320 concentrations and the 17.4 base's own derivation, which are marked not reproducible; the old code was not run (removed in 11e22e0, recoverable). Non-payer comparison: the arm has no non-payer wealth or saving path, so "too low or too high" is judged only from UK evidence (low, probably); UK home ownership rate and pension participation by income were not found in what I read
+  - weak-assumptions table: met (section 6)
+- Deviations from the brief: CGT realisation decision replaced by a stated forced-realisation share (0, 3%, 10%) because terminal-wealth preferences always defer; revenue sweep uses multiples of the model's own M2 mean (0.5 to 6x), the 260c table not existing; three receipt valuations (safe rate, asset return, market price) were added because the ranking depends on them
+- Risks / follow-ups: the headline depends on how the state's risk is priced (new brief proposed in brief-suggestions); the LDW "99%" against I-D4b 52.4% needs the author; UK figures read from ONS and Resolution Foundation pages (RF PDF read only to character 100,000)
+- Instruction friction: one entry added to project/agents/friction-log.md (lane-plan files outside Touches, repeat of 240c)
+- Verification: limit tests in wfr.py all pass (max difference 2.5e-10); the driver ran locally in about 135 s, under the 10-minute line, so no Actions run; no tests run locally; check_agent_docs.py and build_lane_plan.py --check run (see PR)
+- Overview sections likely needing an update: welfare results and the WFR status in OVERVIEW; none beyond that
+- Commit / branch: see PR; branch brief/259-welfare-check
+```

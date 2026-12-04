@@ -120,3 +120,8 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Instruction: `AGENTS.md` Auto-merge ("diff stays inside the brief's `Touches`").
 - Happened: setting the brief's Status to `review` makes `build_lane_plan.py --check` fail until `project/STATUS.md` (agent table) and `project/lane-plan.html` are regenerated; neither is in a brief's `Touches`.
 - Cost: one failed check, and an auto-merge that the rule forbids. Suggest: allow the two generated lane-plan files in every brief's `Touches`.
+
+### 2026-12-04 · 259c · code
+- Instruction: `AGENTS.md` Auto-merge ("diff stays inside the brief's `Touches`").
+- Happened: same as the 240c entry: Status `review` needs `project/STATUS.md` and `project/lane-plan.html` regenerated, and neither is in `Touches`.
+- Cost: the auto-merge rule forbids merging. Suggest: allow the two generated lane-plan files in every brief's `Touches` (second occurrence).
