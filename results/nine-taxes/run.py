@@ -5,7 +5,7 @@ Household arm, `median_mid`, n 3, p 0.75, o 20 bp, E0, tau_m 0.9, k_ln 1. Growth
 the parameters are read from `results/headline-corrected/solve.json` (solved at the 217c schedule: the realised growth of every point is recorded, a stronger schedule lowers it a little).
 Stages (--stage, default all):
   A  the 217c schedule (tau_0 0.04, ratio 0.5), x of 2, 3, 5, 10 by m of 0.1, 0.2, 0.5, 1.0, five growth cases, --paths (1,000), three seeds. T(six), T(nine) at 0.5, 0.9, 1.0, the never-share, the mean over the paths that reach, realised M2 and M2b by decade.
-  B  the relaxed-schedule sweep: tau_0 in 0.04, 0.06, 0.08, 0.10 by ratio in 0.1, 0.25, 0.5, 1.0, the same x, m and growth cases, --sweep-paths (200), seed 1: the same measures and M2, M2b and the median payer's burden at the short window.
+  B  the relaxed-schedule sweep: tau_0 in 0.04, 0.06, 0.08, 0.10 by ratio in 0.15, 0.25, 0.5, 1.0 (0.1 is not buildable, see --ratios), the same x, m and growth cases, --sweep-paths (200), seed 1: the same measures and M2, M2b and the median payer's burden at the short window.
   C  the inverse problem, confirmed at --paths and three seeds: for each target (six in 20 years; nine in 50, 75, 100) and growth case, the lowest-M2 point of B that meets it at 75% success (`winners`), and the next point down in M2 that does not.
   D  the feasibility map (OF1: `sweeps.feasibility`, fixed gains, 2 paths repeated) over the lever grid and the sweep's schedules, and the named schedules under the M2 cap at 2, 3, 4, 5, 6, 8 (`sweeps.choose`).
 Writes under --out: `nine_points.json`, `nine_paths.npz` (stages A and C per-path T and failure flags, float32), `feasibility.json`.
@@ -23,7 +23,7 @@ ap.add_argument('--xs', default='2,3,5,10')
 ap.add_argument('--ms', default='0.1,0.2,0.5,1.0')
 ap.add_argument('--growth', default='0,1,2,3,4')
 ap.add_argument('--tau0', default='0.04,0.06,0.08,0.10')
-ap.add_argument('--ratios', default='0.1,0.25,0.5,1.0')
+ap.add_argument('--ratios', default='0.15,0.25,0.5,1.0')   # 0.1 cannot be built: W_min 0.03 m is below decile D3 (0.038 m), which has no income or liquid-asset source (study run 47292378877, stage B, BaseError)
 A = ap.parse_args()
 _argv, sys.argv = sys.argv, ['x']
 
@@ -40,6 +40,7 @@ H = _load('hc', 'results/headline-cases/run.py')
 C = _load('corr', 'results/headline-corrected/corr.py')
 sys.argv = _argv
 import numpy as np
+from model_v3.core import base as bs
 from model_v3.core import burden as bd
 from model_v3 import run as RUN
 from model_v3.core import returns as rt
@@ -191,6 +192,10 @@ def main():
     commit = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True).stdout.strip()
     os.makedirs(A.out, exist_ok=True)
     RV.ARGS.out, RV.ARGS.fund_moves = A.out, False
+    RV.ARGS.paths = 2
+    _c = SW.setup('household', 2)[0]
+    for r in RATIOS:   # fail at once, not after stage A
+        bs.build_base(_c.pack, _c.reg, r)
     pts, paths, win = {'A': {}, 'B': {}, 'C': {}}, {}, {}
     if 'A' in st:
         for sd in seeds:
