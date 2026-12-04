@@ -1,0 +1,79 @@
+# 263c: the funding-ratio pace (results/funding-ratio/fr.py, importing the 256c and 253c drivers): P0, G1, FR1 to FR5 at x of 2, 3, 4, 5, 6 and 8, scenarios none and A1 to A4, both growths, 200 paths; then 1,000 paths for P0, G1 and the two best rules; then the one-at-a-time sensitivity.
+# A study run, not a check: it starts on a push to the brief's branch that changes the driver or the tables, or by hand; never on a pull request or on main. About 30 to 60 minutes on a hosted 4-core runner (the jobs are saved as they end). The outputs are uploaded as one artifact.
+name: funding-ratio study (263c)
+on:
+  push:
+    branches: ['brief/263-funding-ratio']
+    paths: ['results/funding-ratio/fr.py', 'results/funding-ratio/tables.py', 'results/headline-corrected/corr.py', 'results/council-stall/stall.py', 'results/council-two/council_two.py']     # only a change of the driver, the shared module or the tables starts a run; the report, the brief and this file do not
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: '3.13'
+  NPY_DISABLE_CPU_FEATURES: 'X86_V4'          # the one numerics path, as model-checks.yml
+  PIP_PINS: 'numpy==2.5.3 pyyaml==6.0.3 pytest==9.1.1 openpyxl==3.1.5 bibtexparser==1.4.3'
+
+jobs:
+  study:
+    name: 'funding-ratio study (7 cases, 2 growths, 6 x, 5 scenarios, 200 and 1,000 paths, sensitivity)'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    concurrency:
+      group: funding-ratio-study
+      cancel-in-progress: false
+    steps:
+      - name: Checkout (full history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install pinned requirements, log the environment
+        run: |
+          echo "START=$(date +%s)" >> "$GITHUB_ENV"
+          sudo apt-get install -y --no-install-recommends poppler-utils   # pdftotext, read by the pack builder
+          pip install $PIP_PINS
+          python --version
+          git rev-parse HEAD
+          lscpu | grep -E 'Model name|^CPU\(s\)'
+          nproc
+
+      - name: The study (checks first, then the runs; each run is saved when it ends)
+        run: |
+          mkdir -p funding-ratio-out
+          python -I results/funding-ratio/fr.py --workers "$(nproc)" --out funding-ratio-out 2>&1 | tee funding-ratio-out/run.log
+
+      - name: Tables
+        run: python -I results/funding-ratio/tables.py funding-ratio-out
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### funding-ratio study (263c)"
+            echo "- commit: $(git rev-parse --short HEAD); wall time: $(( $(date +%s) - START )) s; runner: $(lscpu | grep 'Model name' | sed 's/.*: *//')"
+            echo "- finished jobs: $(grep -c '^done' funding-ratio-out/run.log 2>/dev/null || echo 0)"
+            echo '```'
+            grep -E '^(checks|stage 1|done:)' funding-ratio-out/run.log | cut -c1-1500 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: funding-ratio-results
+          path: |
+            funding-ratio-out/results.json
+            funding-ratio-out/series.npz
+            funding-ratio-out/tables.md
+            funding-ratio-out/table_all.csv
+            funding-ratio-out/boundary.csv
+            funding-ratio-out/run.log
+          if-no-files-found: warn

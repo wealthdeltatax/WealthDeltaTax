@@ -1,6 +1,6 @@
 # 263: A funding-ratio pace for replacement (an actuarial rule): test, and try to falsify
 
-- **Status:** ready
+- **Status:** review
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3
@@ -29,3 +29,13 @@ Rate-cut rules (265c); phase two (260c); the register.
 
 ## Report back
 Change report as in `AGENTS.md`, with the Actions run ids.
+
+## Implementation notes
+
+### Progress block (2026-12-04)
+- **State:** driver and tables built and tested; the study is on Actions (run id below, "started, not read"); the report is not written.
+- **Done:** `results/funding-ratio/fr.py` (rules FR1 to FR5 as a subclass of the 256c council hook; scenarios none, A1 to A4; both growths; stage 1 at 200 paths, stage 2 at 1,000 paths for P0, G1 and the two best rules at the three x nearest each boundary and x 3; one-at-a-time sensitivity around FR2 at x 3), `tables.py`, `.github/workflows/funding-ratio.yml`. Neutral-rule check (a margin that never binds, and FR5 with a G1 that never binds, against P0 at x 5, both growths): 0 differing per-path fields. A 129-run trial (x 2, 3, 4, code 1, none, A1, A2, 300 paths in stage 2) ran in 167 s on 2 cores; the full study is about 1,300 trial-sized jobs, so it goes to Actions.
+- **Rule as implemented** (docstring of `fr.py`): FR = (L + PV of expected net receipts over H years) / PV of committed replacement (D plus the step under test, grown at trailing GDP growth); expected receipts = the trailing 5-year mean of net WDT receipts grown at its own trailing 10-year growth (clipped to +-5%); FR4 subtracts one standard deviation of that growth; discount 1% real; the step is held when FR is below the margin, never sped up. FR1 to FR3 carry no separate volatility haircut (the margin is the haircut).
+- **Next:** read the run (`funding-ratio-read.yml` with the run id), write `report.md` (verdict per growth: holds, partly, false, and what is not shown; the falsification test at x 3 in A1 and A2; the slowdown in the none scenario against 10 years; the most sensitive parameter), then the change report and the merge.
+- **Resume:** `git checkout brief/263-funding-ratio`; the artifact name is `funding-ratio-results`.
+- **Runs:** study run id: see below (started, not read).
