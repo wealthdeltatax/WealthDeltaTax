@@ -35,5 +35,19 @@ Change report as in `AGENTS.md`.
 ## Progress (wdt-code, 2026-12-04)
 - Branch `brief/262-settle-gains-in-cash`. Driver `results/settlement/run.py` (a driver-level override of `HouseholdHook.post`, no change under `model/`; mode off or f = 0 calls the unmodified `post`), `tables.py`, workflows `settlement.yml` and `settlement-read.yml`. Smoke at 20 paths: f = 0 gives 0 differences against off; f = 1 runs without an I1 or `_check` error.
 - Stages: A the lien measured and the f = 1 counterfactual (200 paths); B the boundary at f of 0 and 1 (cases 0, 1, 2; 1,000 paths, three seeds); C the middle designs (share 0.25, 0.5, 0.75, accrual, cap 1, 2, 5%) only if the f = 1 boundary clears the f = 0 interval (the gate is computed in the driver).
-- **Study run 47403846737 (`settlement study (262c)`): started, not read.**
+- Study run 47403846737 (`settlement study (262c)`): read.
 - Next (author restarts when green): set `RUN_ID` in `settlement-read.yml`, push, decode, check sha256, write `results/settlement/report.md`, change report, doc checks, PR via `gh api`, `standard-checks` id.
+
+## Implementation notes (wdt-code, 2026-12-04)
+Change report
+- Task: 262c, settle the pension-secured lien in cash each year (the F4 fix)
+- Files changed: `results/settlement/` (`run.py`, `tables.py`, `report.md`, `tables.md`, `lien_decade.csv`, `boundary.csv`, `designs.csv`, `stress.csv`, `equality.json`, `gate.json`); `.github/workflows/settlement.yml`, `settlement-read.yml`; this brief. Nothing under `model/` (a driver-level override of `HouseholdHook.post`, so no switch and no test were needed).
+- What is different now: the report answers the question. **The hypothesis is false at the boundary**: with the whole lien settled in the year it arises the boundary is 3.272 (3.167 to 3.388) against 3.272 (3.167 to 3.384) at 1.1%, and 5.356 (5.129 to 5.576) against 5.338 (5.126 to 5.549) at 2.1%. The lien is late and small (zero before decade 4 to 5; 8.8% of the cash WDT over 100 years at 1.1%, 22.3% at 2.1%) but its balance reaches 24% and 107% of GDP by decade 10 and is settled at the horizon.
+- New or changed interfaces: none.
+- Acceptance criteria: lien measured (assessed, paid, carried) by class (receipts by class; the lien is secured on the pension), line and year (decade), met; counterfactual boundary against its interval and a plain verdict, met; "if it holds" (share curve, liquidity stress): did not hold, stage C not run by the gate; the liquidity stress at f = 1 is reported anyway (stage B, x 5); switch off equals the current run: 12 cells, 0 differences, met.
+- Deviations from the brief: stage C (the middle designs) not run because the gate is closed; "by class" is the receipts by asset class plus the lien by wealth line, because the lien sits on the pension alone.
+- Risks / follow-ups: (1) the year-100 settlement of the lien is a mean 35.8% (1.1%) and 164.3% (2.1%) of GDP and inflates the mean M1a of decade 10 (12.5 and 29.6% of GDP today against 10.6 and 20.9% settled in the year); any late-decade receipt figure quoted from the model includes it; a note for the guru. (2) The cause of the unchanged first unmet year was observed once at 200 paths locally (not committed), not tested. (3) The all-classes growth readings were not run.
+- Instruction friction: none.
+- Verification: study run 47403846737 success (read); read workflow run 47408218258 (read). `check_agent_docs.py` and `build_lane_plan.py --check`: pass (below). `standard-checks` on the pull request: started, not read (id below). No local tests (Tests rule 2).
+- Overview sections likely needing an update: none.
+- Commit / branch: `brief/262-settle-gains-in-cash`.
