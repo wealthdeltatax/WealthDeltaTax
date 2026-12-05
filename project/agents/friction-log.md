@@ -49,3 +49,8 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Happened: the two do not go together. s = 98.17% is the net financial and pension reading of 2.1% (255c `solve.json`); the all-class reading is a flat extra gain of 3.509 pp on every class (255c). Stopped to ask before any run.
 - Cost: no run until answered. Suggest: name a scenario by its parameter and the study file that holds it.
 - Status: open (the author answered 2026-12-05: all classes)
+### 2026-12-05 · 274c · code
+- Instruction: AGENTS.md "Finishing a brief" step 1 (dispatch rough-run and timing-check) and the change-report step "paste the report into the brief's Implementation notes".
+- Happened: two dispatches of the model-checks workflow on one branch share the per-ref standard-checks group, so the second cancelled the first run's standard-checks job (the first run then reads cancelled although its rough-run job passed). This brief has no Implementation notes section and Touches excludes the brief file.
+- Cost: a few minutes working out why the run read cancelled; the report goes in the pull request instead of the brief.
+- Suggest: say to dispatch rough-run alone, read it, then timing-check; or let the report go in the pull request.
