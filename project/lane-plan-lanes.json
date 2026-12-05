@@ -42,8 +42,8 @@
     "E": ""
   },
   "agent1": {
-    "now": "277c (agent 4) and 278c (agent 6) ready",
-    "next": "read 277c and 278c as they land; merge them on green checks"
+    "now": "reading finished briefs, merging on green checks, answering the author",
+    "next": "read each brief as its pull request lands; retire it; brief the follow-ups"
   },
   "todo": [
     {
