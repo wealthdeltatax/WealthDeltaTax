@@ -1,0 +1,41 @@
+{
+ "brief": "277c",
+ "commit": "3eef4186",
+ "seed": 20261118,
+ "paths": [
+  0,
+  1000
+ ],
+ "draw": 10000,
+ "n_grid": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "cases": [
+  "asc-fast",
+  "asc-matched",
+  "par"
+ ],
+ "scenarios": [
+  "none",
+  "A1",
+  "A2",
+  "A3",
+  "A4"
+ ],
+ "situations": [
+  "a",
+  "b"
+ ],
+ "phase_two_m_register": 0.1,
+ "n_one": 6,
+ "wall_s": 2650
+}

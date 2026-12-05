@@ -1,0 +1,18 @@
+{
+ "a": {
+  "n": 4,
+  "x": 25.0,
+  "success": 0.633,
+  "stored": 0.633,
+  "ok": true
+ },
+ "b": {
+  "n": 2,
+  "x": 50.0,
+  "success": 0.677,
+  "stored": 0.677,
+  "ok": true
+ },
+ "commit": "3eef4186",
+ "paths": 1000
+}
