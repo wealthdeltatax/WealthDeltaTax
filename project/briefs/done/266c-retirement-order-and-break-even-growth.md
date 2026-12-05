@@ -1,6 +1,6 @@
 # 266: Does the order of retirement matter for growth and for the boundary? (break-even test now, with 261c later)
 
-- **Status:** review
+- **Status:** done; retired 2026-12-05 (PR 59; at equal pound pace the order does not matter; one at a time, ascending by receipts is best, 0.5 to 3.8 boundary points ahead; break-even growth 0.27 to over 1.0 pp, 14 to 50 times 261c range)
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 2
