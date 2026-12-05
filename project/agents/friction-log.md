@@ -43,3 +43,8 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Happened: a caller copied from it ended in `startup_failure` (run 47526410370): `read-reusable.yml` asks for `actions: read`, which a caller cannot grant without its own block (the 268c caller has one).
 - Cost: one failed read run, a few minutes.
 - Suggest: add `permissions: {contents: read, actions: read}` to the template.
+
+### 2026-12-05 · 281c · code
+- Instruction: brief 281c (`Touches` names no workflow) against "start by dispatch" and `gh workflow run --ref` needing the file on `main`.
+- Happened: a new study needs its caller workflow, outside `Touches`, and can only start by a `[run]` push.
+- Cost: the verdict must be NEEDS THE AUTHOR for one added file. Suggest: briefs with a study name the caller in `Touches`.
