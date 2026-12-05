@@ -4,6 +4,8 @@ Any agent appends here when the **instructions, workflow or tooling** failed it:
 
 Append at the bottom, at most four lines per entry, when it happens (commit it with your next checkpoint). Never edit or delete another entry; only the guru sets `Status`. The file merges with git's union driver (`.gitattributes`), so concurrent appends do not conflict.
 
+Do not put a path that does not exist in backticks (`check_agent_docs.py` scans this file and fails on it); write it in words.
+
 Entry format:
 ```
 ### <date> · <brief or task> · <role>
@@ -21,31 +23,14 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Happened: the loaded skill says read docs/agents/code.md: "cat: docs/agents/code.md: No such file or directory".
 - Cost: a few minutes finding the guide through `AGENTS.md`.
 - Suggest: the author re-uploads the five `project/skills/*.skill` files to the claude.ai account.
-- Status: open (author to-do `skills` in the lane plan, 2026-11-30)
-
-### 2026-11-29 · 211c · code
-- Instruction: `project/agents/friction-log.md`, entry format.
-- Happened: `check_agent_docs.py` scans the log, so quoting a missing path in backticks fails it and `tests/project` ("named path does not exist").
-- Cost: a few minutes; one entry reworded.
-- Status: open (noted, one entry)
-
-### 2026-11-30 · 188g sweep · guru
-- Instruction: the claude.ai plugin copy of the `wdt-guru` skill (same fault as the 211c entry on `wdt-code`).
-- Happened: it names the guru guide and change report under an old docs folder that does not exist; found through `AGENTS.md`.
-- Cost: a few minutes.
-- Status: open (second entry on the account copies; no repo guide can fix them: author to-do `skills`)
+- Status: open (author to-do `skills` in the lane plan: the account copies of the five role skills; seen 6 times)
 
 ### 2026-11-30 · 188g retirement · guru
 - Instruction: none: missing (nothing guards `project/decisions.md` against being overwritten).
 - Happened: commit 845f398 cut it from 551 lines to 14; the lane plan check, doc check and project tests all passed on that tree.
 - Cost: history gone from main until restored from git.
 - Suggest: a project test that fails when the decision log loses an existing heading. Status: open
-
-### 2026-11-30 · 212c · code
-- Instruction: `results/final-run/how-to-run.md`, steps 1, 3 and 6.
-- Happened: step 6 gave the read dispatch without `run_accept=false`, so following it as written would also have started the 5 h accept job; the brief carried the flag. Step 6 also left out how to get the log and strip it, and steps 1 and 3 described the 181c state.
-- Cost: none (caught from the brief).
-- Status: fixed in this brief. Suggest: make `run_accept` default to false in the workflow, so no dispatch starts it by omission.
+- Status: open
 
 ### 2026-11-30 · 212c · code
 - Instruction: `results/final-run/how-to-run.md`, step 7 (`validation.md` copied from the previous record).
@@ -135,3 +120,4 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Instruction: `AGENTS.md` Auto-merge ("diff stays inside the brief's `Touches`").
 - Happened: fourth time: Status `review` needs `project/lane-plan.html` regenerated, outside `Touches`. `stall.py` still loads its own `ct`; I reused `st.ct`. `levers.json` `retirement_order` is read by no code.
 - Cost: no auto-merge. Suggest: lane-plan files allowed in every `Touches`; remove or wire the dead lever.
+- Status: open

@@ -2,7 +2,7 @@
 
 ## 1. Analytic bound (no run beyond the wealth path)
 
-Base receipts of the nine taxes, year 1, % of GDP (model pack; the brief quotes 2018-21 levels, about 21% for the three): iht 0.27, stamp_duties 0.66, cgt 0.77, business_rates 1.29, council_tax 1.75, corporation_tax 3.37, income_tax 10.6, nics 6.53, vat 6.22. **The six 8.11%, the three 23.35%, the nine 31.46% of GDP.** Total tax receipts today are about 9% of GDP in the model's WDT (M1a).
+Base receipts of the nine taxes, year 1, % of GDP (model pack; the brief quotes 2018-21 levels, about 21% for the three): iht 0.27, stamp_duties 0.66, cgt 0.77, business_rates 1.29, council_tax 1.75, corporation_tax 3.37, income_tax 10.6, nics 6.53, vat 6.22. **The six 8.11%, the three 23.35%, the nine 31.46% of GDP.**
 
 **Years to replace if fully funded** (phase one at x a year of the original; phase two opens when the six are 100% replaced, then moves at m x a year, `theta` 1.0): the six take 100 / x, phase two 100 / (m x) more, the nine 100 / x + 100 / (m x).
 

@@ -49,7 +49,7 @@ wd = {g: [np.mean([PTS['A'][key(g, sd, 0.04, 0.5, XS[0], MS[0])]['wealth'][k][dd
 wa = {g: [np.mean([PTS['A'][key(g, sd, 0.04, 0.5, XS[0], MS[0])]['wealth']['all'][dd] for sd in SEEDS]) for dd in range(10)] for g in GS} if wd else {}
 ar = []
 L += ['## 1. Analytic bound (no run beyond the wealth path)', '',
-      f'Base receipts of the nine taxes, year 1, % of GDP (model pack; the brief quotes 2018-21 levels, about 21% for the three): ' + ', '.join(f'{k} {v}' for k, v in B.items()) + f'. **The six {b6:.2f}%, the three {b3:.2f}%, the nine {b6 + b3:.2f}% of GDP.** Total tax receipts today are about 9% of GDP in the model\'s WDT (M1a).', '',
+      f'Base receipts of the nine taxes, year 1, % of GDP (model pack; the brief quotes 2018-21 levels, about 21% for the three): ' + ', '.join(f'{k} {v}' for k, v in B.items()) + f'. **The six {b6:.2f}%, the three {b3:.2f}%, the nine {b6 + b3:.2f}% of GDP.**', '',
       '**Years to replace if fully funded** (phase one at x a year of the original; phase two opens when the six are 100% replaced, then moves at m x a year, `theta` 1.0): the six take 100 / x, phase two 100 / (m x) more, the nine 100 / x + 100 / (m x).', '',
       '| x % | six (years) | phase two m 0.1 | m 0.2 | m 0.5 | m 1.0 | nine m 0.1 | m 0.2 | m 0.5 | m 1.0 |', '|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|']
 for x in (2, 3, 5, 10):

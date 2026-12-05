@@ -18,7 +18,7 @@ Base receipts (model pack, year 1, % of GDP): the six 8.11, the three 23.35, the
 
 What it asks of the wealth tax (receipts over GDP divided by wealth over GDP, about 5.0 for payers and 5.6 for all wealth in year 1): the six about 1.6% of payers' wealth a year, the three about 4.7%, the nine about 6.4%, falling as wealth grows faster than GDP (to 0.8% to 2.3% of payers' wealth by decade 10 when growth is 1.1% or 2.1%). In income-tax terms, the six are 0.77 of today's income tax receipts, the three 2.2, the nine 3.0 times it. The author's illustrative design needs 4.3% of payers' wealth a year at year 60. These are what the replacement would need to raise, and the 2% cap on M2 is below them for the three and the nine, so the cap would stop a wealth tax from raising them on its own base; the cap bounds what a schedule can raise on its own wealth base, which is why the realised rows below matter.
 
-Note: the first paragraph of `tables.md` section 1 ends with a sentence on total tax receipts being "about 9% of GDP in the model's WDT (M1a)"; that sentence is not checked and conflicts with the 31.46% for the nine, so it is not used here. Fixing it needs a rerun of `tables.py` and is listed in the follow-ups.
+Note: an unchecked sentence in `tables.md` section 1 (total tax receipts "about 9% of GDP in the model's WDT") conflicted with the 31.46% for the nine; it was removed from `tables.py` and `tables.md` on 2026-12-04 (guru). No numbers changed.
 
 ## Step 2: T(six) and T(nine) [2]
 

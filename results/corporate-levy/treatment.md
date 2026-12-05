@@ -1,0 +1,9 @@
+# 270c step 1: how the levy is treated today (read from the code, `model/model_v3/core/revenue.py` and `runner/runner.py`)
+
+- **What it is each year:** `runner.core_run` passes `theta['I-D7a']` (2.82, % of GDP) as the `levy` argument of `revenue.revenue`; `lev = levy / 100 * gdp` (gdp the path's own GDP index times `gdp0`), the same share of GDP in every year of every path, from year 1. `M1b = np.full((T, P), float(levy))`.
+- **When it starts, whether it falls:** from the first year; it does not wait for, and does not fall with, the retirement of corporation tax (the retired receipts enter only as `M1d` through `retire(relief, fill, rec)`, and `relief = M1a + M1b + M1c` counts the levy as a receipt that funds the retirements).
+- **How it enters the fund:** as cash added to the WDT receipts, `fund(wdt + lev, ...)` (or `waterfall_fund(wdt + lev - refund, ...)`); with the household ledger it is split by `safe_share`: `(1 - safe_share) * lev` to net financial, `safe_share * lev` to the safe asset.
+- **Whether it reaches households:** no. `lev` is not read by `HouseholdHook` or by the run lines; no household's wealth, return or tax base changes with it (the 094r reading, "firms: returns and cash yields are exogenous", holds). It is not in M2 (`bd.m2` reads the line flows, which carry the WDT only) and not in the income-tax-equivalent.
+- **The register range:** 2.77 to 2.88 is not swept anywhere in the repo's drivers; `levy_off` is the only other value tried.
+- **Share of receipts by decade at the base point:** in `tables.md` of the study (table "Receipt lines by decade", both growths): the levy over the gross receipts M1a + M1b and over M1a + M1b + M1c.
+- **The 094r reading is not out of date.** The one nuance: the levy is not "matched" to corporation tax year by year; it is a constant 2.82% of GDP, so after corporation tax is retired (3.37% of GDP) the levy is 0.84 of what was retired only because both are held at their opening share of GDP.
