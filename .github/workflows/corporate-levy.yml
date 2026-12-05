@@ -1,11 +1,17 @@
 # 270c: the corporate levy as a lever (results/corporate-levy/levy.py): yield sweep (0 to 5.0% of GDP), timing (constant, phased with the retirement of corporation tax, GDP^eps), incidence (share borne by shareholders), at 1.1% and 2.1% growth.
 # 200 paths at x 2 to 8 (stage 1), then 1,000 paths at the three x nearest each boundary (stage 2). A study run, not a check: it starts on a push to the brief's branch that changes the driver or the tables, or by hand; never on a pull request or on main.
 name: corporate-levy study (270c)
+run-name: ${{ inputs.by || 'code' }} 270c corporate-levy study
+# 275c: a push starts this run only when the head commit message contains [run]; a push without it starts nothing. Otherwise start it by hand (workflow_dispatch). One study run per brief: AGENTS.md, Runs.
 on:
   push:
     branches: ['brief/270-corporate-levy']
     paths: ['results/corporate-levy/levy.py', 'results/corporate-levy/tables.py']
   workflow_dispatch:
+    inputs:
+      by:
+        description: 'Role tag shown in the run name'
+        default: 'code'
 
 permissions:
   contents: read
@@ -18,6 +24,7 @@ env:
 jobs:
   study:
     name: 'corporate-levy study (20 cases, 2 growths, 6 x at 200 paths, 3 x at 1,000 paths)'
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
     runs-on: ubuntu-latest
     timeout-minutes: 240
     concurrency:

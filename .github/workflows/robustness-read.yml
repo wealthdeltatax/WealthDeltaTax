@@ -1,6 +1,7 @@
 # 257c: read the artifacts of the study run (the agent's network allowlist does not reach the artifact store): tables.md in full, the run-log lines, and the small files tarred, gzipped and base64 between markers.
 # Starts only when this file changes on the brief's branch (the run id below), never with the study.
 name: robustness read (257c)
+run-name: ${{ inputs.by || 'code' }} 257c robustness read
 on:
   push:
     branches: ['brief/257-robustness']

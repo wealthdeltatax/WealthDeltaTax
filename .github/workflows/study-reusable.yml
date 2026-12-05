@@ -1,0 +1,67 @@
+# 275c: the one study workflow. A per-brief caller (template: project/github/study-caller.yml.template) passes the brief, role, driver and tables commands. Not started by itself.
+name: study (reusable)
+on:
+  workflow_call:
+    inputs:
+      brief: {type: string, required: true, description: 'Brief id, e.g. 280c'}
+      role: {type: string, default: 'code', description: 'Role tag'}
+      driver: {type: string, required: true, description: 'Command after python -I, e.g. results/x/run.py --workers {nproc} --out out; {nproc} becomes the core count'}
+      tables: {type: string, default: '', description: 'Command after python -I that builds the tables, or empty'}
+      out_dir: {type: string, required: true, description: 'Folder the driver writes to'}
+      artifact: {type: string, required: true, description: 'Artifact name'}
+      seed: {type: string, default: '20261118', description: 'Seed, for the job summary only'}
+      timeout: {type: number, default: 350, description: 'Job timeout in minutes (limit 360)'}
+      pins: {type: string, default: 'numpy==2.5.3 pyyaml==6.0.3 pytest==9.1.1 openpyxl==3.1.5 bibtexparser==1.4.3'}
+      no_effect: {type: string, default: '', description: 'Later changes named as "no effect on the run" (for the job summary)'}
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: '3.13'
+  NPY_DISABLE_CPU_FEATURES: 'X86_V4'          # the one numerics path, as model-checks.yml
+
+jobs:
+  study:
+    name: 'study ${{ inputs.brief }}'
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ inputs.timeout }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install pinned requirements, log the environment
+        run: |
+          echo "START=$(date +%s)" >> "$GITHUB_ENV"
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          pip install ${{ inputs.pins }}
+          python --version; git rev-parse HEAD; nproc
+      - name: The study
+        run: |
+          mkdir -p "${{ inputs.out_dir }}"
+          cmd='${{ inputs.driver }}'
+          python -I ${cmd//\{nproc\}/$(nproc)} 2>&1 | tee "${{ inputs.out_dir }}/run.log"
+      - name: Tables
+        if: ${{ inputs.tables != '' }}
+        run: python -I ${{ inputs.tables }}
+      - name: Job summary (brief, role, commit, seed, artifact sha256)
+        if: always()
+        run: |
+          {
+            echo "### ${{ inputs.role }} ${{ inputs.brief }} study"
+            echo "- brief: ${{ inputs.brief }}; role: ${{ inputs.role }}; commit: $(git rev-parse --short HEAD); seed: ${{ inputs.seed }}; wall: $(( $(date +%s) - START )) s"
+            echo "- no effect on the run: ${{ inputs.no_effect || 'none named' }}"
+            echo '- artifact sha256:'
+            echo '```'
+            (cd "${{ inputs.out_dir }}" && sha256sum * 2>/dev/null | cut -c1-80)
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ inputs.artifact }}
+          path: ${{ inputs.out_dir }}
+          if-no-files-found: warn

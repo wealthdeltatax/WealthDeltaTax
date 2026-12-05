@@ -1,11 +1,17 @@
 # 265c: a council that trims the rate only once replacement is complete (results/rate-trim/trim.py, importing the 256c and 253c drivers): rules T1 (2% and 5%), T2, T3 (2% and 5%) on P0 and G1 at the corrected shares, x of 2 and 3 at 1.1% and 3, 4, 5 at 2.1%, scenarios none, A1L and A2L (late stalls), 200 paths.
 # A study run, not a check: it starts on a push to the brief's branch that changes the driver or the tables, or by hand; never on a pull request or on main. Expected 1 to 3 hours on a hosted 4-core runner; the jobs are saved as they end. The outputs are uploaded as one artifact.
 name: rate-trim study (265c)
+run-name: ${{ inputs.by || 'code' }} 265c rate-trim study
+# 275c: a push starts this run only when the head commit message contains [run]; a push without it starts nothing. Otherwise start it by hand (workflow_dispatch). One study run per brief: AGENTS.md, Runs.
 on:
   push:
     branches: ['brief/265-trim-rates-after-replacement']
     paths: ['results/rate-trim/trim.py', 'results/rate-trim/tables.py', 'results/headline-corrected/corr.py', 'results/council-stall/stall.py']     # only a change of the driver, the shared module or the tables starts a run; the report, the brief and this file do not
   workflow_dispatch:
+    inputs:
+      by:
+        description: 'Role tag shown in the run name'
+        default: 'code'
 
 permissions:
   contents: read
@@ -18,6 +24,7 @@ env:
 jobs:
   study:
     name: 'rate-trim study (3 rules, 2 shares, 2 bases, 5 growth and x cells, 3 scenarios, 200 paths)'
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
     runs-on: ubuntu-latest
     timeout-minutes: 350
     concurrency:

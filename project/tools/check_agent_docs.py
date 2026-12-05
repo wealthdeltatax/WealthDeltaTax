@@ -13,6 +13,9 @@ Rules
     own folder, unless it is on the allow-list below.
  3. Each .claude/skills/<role>/SKILL.md names AGENTS.md and a project/agents guide,
     and that guide exists.
+ 5. (275c) Every .github/workflows/*.yml that is not a reusable workflow (no `workflow_call`)
+    has a `run-name:` that starts with a role tag (guru, code, research, web, write, author,
+    openai) or with `${{ inputs.by || '<role tag>' }}`. Only checked when the folder exists.
 One line per finding, `file:line message`; exit 1 if any. Standard library only.
 Warning (never an error, brief 130c): a binary under data/ or literature/ (pdf, docx, pptx, xlsx, xls, ods, rtf, html)
 without its reading copy literature/readable/<path>.md (see project/tools/to_markdown.py copy_path) is listed on stderr as `warning: ...`.
@@ -28,6 +31,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_lane_plan  # noqa: E402  (brief 184c: the open briefs' header lines are parsed by the same code that builds the lane plan)
 
 SCAN = ("AGENTS.md", "project/START_HERE.md", "project/agents/*.md", ".claude/skills/*/SKILL.md")
+ROLES = "guru|code|research|web|write|author|openai"
+RUN_NAME = re.compile(r"^run-name:\s*(?:\$\{\{\s*inputs\.by\s*\|\|\s*'(?:%s)'\s*\}\}|(?:%s))\s" % (ROLES, ROLES), re.M)
 EXTS = (".md", ".py", ".toml", ".json", ".yml", ".yaml", ".html", ".bib", ".skill", ".qmd")
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 TICK = re.compile(r"`([^`\s]+)`")
@@ -84,6 +89,10 @@ def check(root: Path) -> list[str]:
             for g in guides:
                 if not (root / "project" / "agents" / g).is_file():
                     out.append(f"{rel}:1 guide project/agents/{g} does not exist")
+    for wf in sorted((root / ".github" / "workflows").glob("*.yml")):          # rule 5 (275c)
+        text = wf.read_text(encoding="utf-8")
+        if "workflow_call" not in text and not RUN_NAME.search(text):
+            out.append(f".github/workflows/{wf.name}:1 run-name missing or does not start with a role tag")
     if (root / "project" / "briefs" / "open").is_dir():                         # rule 4 (184c): header lines of the open briefs
         out += build_lane_plan.problems(root)
     return out

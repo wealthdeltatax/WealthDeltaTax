@@ -1,6 +1,7 @@
 # 249c: read the artifact of the council-rule study run. The agent's network allowlist does not reach the artifact store, so this job downloads the artifact on the runner and prints it in its log:
 # tables.md in full, and results.json gzipped and base64 between markers (the pattern of read_run_id in model-checks.yml). Starts only when this file changes, never with the study.
 name: council-rule read (249c)
+run-name: ${{ inputs.by || 'code' }} 249c council-rule read
 on:
   push:
     branches: ['brief/249-council-rule']

@@ -1,6 +1,7 @@
 # 269c: read the artifact of the study run (the agent's network allowlist does not reach the artifact store): tables.md in full, and the small files gzipped and base64 between markers.
 # Starts only when this file changes, never with the study. Set RUN_ID to the study run's id to read; while it is 'none' every step is skipped.
 name: reentry-valve read (269c)
+run-name: ${{ inputs.by || 'code' }} 269c reentry-valve read
 on:
   push:
     branches: ['brief/269-reentry-valve']
