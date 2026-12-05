@@ -42,7 +42,7 @@
     "E": ""
   },
   "agent1": {
-    "now": "268c waits for 266c, 270c; agents running 269c (2), 270c (3), 271c then 266c (4), 272c (5), 273c (6); 274c (declaration runs) waits for an agent",
+    "now": "268c waits for 266c, 270c; agents running 269c (2), 270c (3), 271c then 266c (4), 272c (5), 273c (6); 274c (declaration runs) waits for an agent; 275c (naming and docs refresh) waits for an agent",
     "next": "read 266c, 269c to 273c as they land; then release 268c"
   },
   "todo": [

@@ -73,6 +73,7 @@ The implementer asks rather than guesses on these.
 ```
 ## Splitting (do this first)
 Before writing a brief, ask which parts can run at the same time, and split them into separate briefs. Several small briefs on different agents beat one large brief run in sequence.
+- **A brief with stages** says for each stage whether it merges alone or waits for the guru's reading (Status `review` and stop = the stage stays on the branch).
 - **Parallel parts** touch disjoint files and do not need each other's output. Each becomes its own brief: own number, one lane letter, one session, a checkpoint that merges alone, and a `Touches` list that overlaps no sibling.
 - **Shared inputs** (data format, names, interfaces, the gate) are fixed before the children start, in an earlier brief or in a short parent brief. Children never edit a shared file. The guru alone edits `project/STATUS.md`, `project/lane-plan.html` and `project/decisions.md`.
 - **Sequential parts** stay as `Stages` in one brief, or as a `Depends on` chain when they need different lanes.

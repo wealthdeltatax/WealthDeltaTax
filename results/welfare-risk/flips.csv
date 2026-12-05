@@ -1,0 +1,46 @@
+case,revenue_multiple,versus,flat_leads_at_theta0,flip_theta_cew,flip_theta_with_reserve
+g0,1,prog,False,0.692,0.655
+g0,1,incCF,True,0.865,0.771
+g0,1,cgt3,True,0.801,0.718
+g0,1,stock,True,0.955,0.853
+g0,1,cons,True,0.945,0.85
+g0,2,prog,False,0.371,0.367
+g0,2,incCF,True,0.551,0.456
+g0,2,cgt3,True,0.251,0.126
+g0,2,stock,True,0.698,0.601
+g0,2,cons,True,0.634,0.541
+g0,3,prog,False,none to 0,none to 0
+g0,3,incCF,True,none to 0,none to 0
+g0,3,cgt3,,out of reach,out of reach
+g0,3,stock,True,none to 0,none to 0
+g0,3,cons,True,none to 0,none to 0
+g11,1,prog,False,0.47,0.426
+g11,1,incCF,True,0.504,0.463
+g11,1,cgt3,False,none,none
+g11,1,stock,True,0.515,0.467
+g11,1,cons,True,0.29,0.239
+g11,2,prog,False,0.355,0.325
+g11,2,incCF,True,0.397,0.359
+g11,2,cgt3,False,none to 0.6,none to 0.6
+g11,2,stock,True,0.428,0.387
+g11,2,cons,True,0.106,0.059
+g11,3,prog,False,0.268,0.246
+g11,3,incCF,True,0.3,0.259
+g11,3,cgt3,False,none to 0.3,none to 0.3
+g11,3,stock,True,0.338,0.299
+g11,3,cons,False,none to 0.4,none to 0.4
+g21,1,prog,False,0.405,0.369
+g21,1,incCF,True,0.4,0.373
+g21,1,cgt3,False,none,none
+g21,1,stock,True,0.366,0.336
+g21,1,cons,False,none,none
+g21,2,prog,False,0.344,0.317
+g21,2,incCF,True,0.344,0.325
+g21,2,cgt3,False,none to 0.6,none to 0.6
+g21,2,stock,True,0.322,0.297
+g21,2,cons,False,none to 0.7,none to 0.7
+g21,3,prog,False,0.296,0.278
+g21,3,incCF,True,0.308,0.286
+g21,3,cgt3,False,none to 0.4,none to 0.4
+g21,3,stock,True,0.27,0.246
+g21,3,cons,False,none to 0.4,none to 0.4
