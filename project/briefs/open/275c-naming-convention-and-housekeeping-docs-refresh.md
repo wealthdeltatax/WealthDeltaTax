@@ -63,3 +63,12 @@ Changing model code, results or papers; renaming old branches or runs; the accou
 
 ## Report back
 Change report as in `AGENTS.md`, with a table of dropped rules and their reasons.
+
+## Implementation notes
+
+### Progress
+- **Done:** branch `code/275-naming-housekeeping` from fresh main; inventory (32 workflows: 15 study and 15 read pairs, deploy, model-checks).
+- **Next:** block 1 workflows (run-name, `[run]` gate, concurrency, reusable study and read, summary, post-merge lane-plan); block 2 `AGENTS.md` finish steps, ruleset JSON, `check_agent_docs.py` run-name check; block 3 Part B shortening and archive; block 4 skills rebuild, checks, PR.
+- **Decisions:** new branches `<role>/<brief>-<slug>`; nothing already merged is renamed.
+- **Not run:** everything.
+- **State:** pushed at block 0.
