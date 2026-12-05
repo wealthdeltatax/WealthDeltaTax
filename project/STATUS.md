@@ -1,6 +1,6 @@
 # Status board
 
-Maintained by the guru. Last updated 2026-12-05 (277c, 278c ready). Plan view: `project/lane-plan.html`. Results dashboard: `results/dashboard/index.html`.
+Maintained by the guru. Last updated 2026-12-05 (277c, 278c retired). Plan view: `project/lane-plan.html`. Results dashboard: `results/dashboard/index.html`.
 
 ## Where the project is
 The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range model: government revenue, taxpayer burden and non-payer savings, reported as ranges across labelled scenario axes, never a central forecast. The v3 build is merged (scaffold, pack, schedule and kernel, base, revenue, burden, support, sweeps, output layer, runner groups). The **household arm** (Scenario B: income, saving and class-return account; 14 payer lines; pension inside the assessed base, never sold in life; pension-secured lien; per-path market returns) is built and merged through 137c; the legacy 3.5% arm is a comparator only. The diagnosis (136c) found the household arm is not low for a reason of its own: the M2 gap is the legacy arm's volatility plus one denominator defect, and the P6 gap is the fund's return. Remaining before the first official run: 135c (per-path loose ends), 138c (M2 on total wealth, fund return as a safe or market axis), 139c (register rows: lien rate 2% real central, pension basis multiplier, housing gain, fund return), then 057c `--final`. OF1 and CK1 stay pending until the feasibility diagnostic (140c) and your ruling (089c). Scenario switches queued: top-tail stock and saving gradient (147c), pension withdrawal, heir floor and per-path GDP (148c); evidence for the last (146r) is in progress. Brief files are named `NNNx-slug.md`; the letter is the skill to open (g guru, w writing, c code, r research, s website/site/web).
@@ -12,9 +12,9 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent 1 (guru prime) | 277c (agent 4) and 278c (agent 6) ready | read 277c and 278c as they land; merge them on green checks |
 | Agent 2 | free |  |
 | Agent 3 | free |  |
-| Agent 4 | 277c (One-at-a-time retirement with phase two at…) |  |
+| Agent 4 | free |  |
 | Agent 5 | free |  |
-| Agent 6 | 278c (Why a household-arm path depends on the ot…) |  |
+| Agent 6 | free |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
@@ -23,11 +23,12 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 **Findings under review (2026-11-23):** 057c: one household evaluation 4.9 s at 20 paths, a full run hours to days (ruled: O1e at `median_mid` only; parallel evaluation is 150c). 140c: no schedule feasible under the household arm, even on a constant path; the cause is the six-phase death timing (M1a lumpy every fifth year), to be tested in 149c before you rule on the feasibility rule.
 
 ## Runs started (not waited for; author reads them)
-- 2026-12-05: 268c, 274c and 276c runs read; none open from them.
+- 2026-12-05: 268c, 274c, 276c and 277c runs read (277c study 47521753641, read 47526479658); none open from them. Standard-checks on the two merge commits on `main` started, not read.
 - PR for 240c (merge/240-into-main): `fast` on the pull request; merge when green.
 - Full run 4 (46885921300) read 2026-12-02; full run 5 (47048793126) read 2026-12-03 and recorded in `results/final-run/2026-12-03-run5/`. No run open. 241c's `fast` 47048711124 and `speed` 47048757466 were started, not read.
 
 ## Recently done
+- 2026-12-05: 277c (PR 66) and 278c (PR 67) merged and retired. 277c: phase-two pace is all of 268c's one-at-a-time against parallel gap (pace -31.1 points, order +5.9 in (a) at n 4; pace -32.3, order 0.0 in (b) at n 2); at equal phase-two pace ascending order is equal or better; the slow phase two leaves the nine uncompleted in 100 years at the n that pass 75%. No pace chosen (council decision). 278c: a path depends on its batch because `settle` rescales every line when any line has a lien (seed, 2 to 4 ulp) and `assess` gives dust the whole refund (amplifier); outcomes identical, 28 of 200 paths differ by over 0.1% in year-100 receipts. Open for the author: brief the per-path gate (Fix 1, `arm.py` at budget) or not; the dust tolerance (Fix 2) needs a design call and touches the legacy arm. One friction entry (read-caller template lacks `permissions:`), noted.
 - 2026-12-05: no branch ruleset for now (author); finishing steps in `AGENTS.md` changed to match; revisit note in `project/github/README.md`.
 - 2026-12-05: 277c (one-at-a-time retirement with phase two at the parallel pace, agent 4) and 278c (why a path depends on its batch, agent 6) written and ready; suggestions from 266c and 268c triaged. Both phase-two questions answered by the author.
 - 2026-12-05: 268c, 274c, 276c merged (PRs 65, 62, 64; 63 for the register text) and retired. No brief is open. Council scenario: a route at the 75% line exists in the base only, thinly at 1.1% (75.7%) and at 2.1% (79.7%), and mostly fails the adverse scenarios; it leans on the held 2.82% corporate levy. 

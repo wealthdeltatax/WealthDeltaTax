@@ -1,7 +1,7 @@
 # 277: One-at-a-time retirement with phase two at the parallel pace
 
-- **Status:** ready
-- **Agent:** 4
+- **Status:** done
+- **Agent:** none
 - **Needs:** none
 - **Length:** 2
 - **Author/date:** K. Ogata with the guru, 2026-12-05

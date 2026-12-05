@@ -1,7 +1,7 @@
 # 278: Why a household-arm path depends on the other paths in its batch (diagnosis)
 
-- **Status:** ready
-- **Agent:** 6
+- **Status:** done
+- **Agent:** none
 - **Needs:** none
 - **Length:** 2
 - **Author/date:** K. Ogata with the guru, 2026-12-05
