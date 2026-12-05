@@ -1,6 +1,6 @@
 # 273: Non-payer wealth and saving paths: who crosses the threshold, and are their savings enough (259c follow-up)
 
-- **Status:** ready
+- **Status:** review
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3
@@ -28,3 +28,20 @@ Changing the model; papers; the LDW 99% correction (author ruled: policy thresho
 
 ## Report back
 Change report as in `AGENTS.md`.
+
+## Implementation notes
+
+```
+Change report
+- Task: 273c, non-payer wealth and saving paths
+- Files changed: results/non-payers/crossing.py (driver), tables.py, report.md, crossing.json, crossing.csv, tables.md; this brief. No model/ change; no workflow (the driver takes 10 s, so it ran in the session).
+- What is different now: the share of today's non-payers who reach W_min is projected 30 years at the two growth cases, with the added base and a tax-weight proxy; an adequacy table with and without WDT; the pension rule stated.
+- New or changed interfaces: none.
+- Acceptance criteria: crossing share by year at both growths, the added base, the adequacy table: met (report sections 1 and 2, tables.md), with two lenses (net, gross) and both readings of the growth (all-class, corrected net-financial-and-pension). Plain verdict: met: omission not harmless for the wealth base (net 3.6 to 6.3% by year 30; the falsifier fails), 0.6 to 1.2% on the revenue-weight proxy at year 30, second order for the boundary (arithmetic, not a model rerun).
+- Deviations from the brief: no explicit saving-rate and pension-accrual paths: the repo holds no joint age, income and saving table, so the WAS age-wealth cross-section (Table 2.11) stands in and the saving flows enter only through M4b and M4c arithmetic; the Resolution Foundation figures are the 259c reading, not re-fetched; no Actions run.
+- Risks / follow-ups: for the author: (1) pension counts in the base by decisions.md line 36 and in the model's threshold test; confirm the policy wording says so; (2) crossings depend on W_min being indexed to GDP per head (indexed to prices, they rise); (3) a bottom-up non-payer account (saving by income decile, inheritance) would need data not in the repo; (4) the share at or above the threshold from Table 2.11 is 55.7% against I-D4b 52.4%.
+- Instruction friction: none
+- Verification: driver and tables run (10 s); the above-threshold share and payer base compared with I-D4b and the model base (payer wealth 11,364 bn, 26.05 m adults); check_agent_docs.py and build_lane_plan.py --check: see the commit. Not run: any test, rough-run (no model change).
+- Overview sections likely needing an update: the household arm's omission of non-payers (now sized).
+- Commit / branch: brief/273-non-payer-wealth
+```
