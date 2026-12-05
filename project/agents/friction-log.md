@@ -55,3 +55,11 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Happened: two limits the wording did not allow for: L alone can only be made bit equal outside `arm.py` (design item 3 says then stop), and the 268c `collect` stores float32, so "byte for byte in every collected field" does not test full precision.
 - Cost: a trace, an extra full-precision check, a criterion left partly met.
 - Suggest: briefs asking for byte equality name the precision and the files that may change to reach it.
+
+### 2026-12-05 · 280c · code
+- Instruction: brief 280c, Design 2 (the pre-registered perturbation test: one route's price on one line at year 45, times 1 + 4.4e-16).
+- Happened: the test moves nothing even with no tolerance (at most 7.1e-15), so it cannot separate the candidates; the line and route were also unnamed.
+- Cost: the brief stops for the author with no kernel change.
+- Suggest: before registering a bar, require that today's code fails it.
+- Status: open
+
