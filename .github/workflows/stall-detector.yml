@@ -1,0 +1,82 @@
+# 272c: a stall detector that tells a real stall from noise (results/stall-detector/detect.py, importing the 256c driver): detector families D1 to D5 swept at both corrected growths in none and A1 to A4, 200 paths; the references and the best two at 1,000 paths.
+# A study run, not a check: it starts on a push to the brief's branch that changes the driver or the tables, or by hand; never on a pull request or on main. Expected 1 to 3 hours on a hosted 4-core runner; the jobs are saved as they end. The outputs are uploaded as one artifact.
+name: stall-detector study (272c)
+on:
+  push:
+    branches: ['brief/272-stall-detector']
+    paths: ['results/stall-detector/detect.py', 'results/stall-detector/tables.py', 'results/headline-corrected/corr.py', 'results/council-stall/stall.py']     # only a change of the driver, the shared module or the tables starts a run; the report, the brief and this file do not
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: '3.13'
+  NPY_DISABLE_CPU_FEATURES: 'X86_V4'          # the one numerics path, as model-checks.yml
+  PIP_PINS: 'numpy==2.5.3 pyyaml==6.0.3 pytest==9.1.1 openpyxl==3.1.5 bibtexparser==1.4.3'
+
+jobs:
+  study:
+    name: 'stall-detector study (5 families, 34 detectors, 2 growths, 2 x each, 5 scenarios)'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    concurrency:
+      group: stall-detector-study
+      cancel-in-progress: false
+    steps:
+      - name: Checkout (full history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install pinned requirements, log the environment
+        run: |
+          echo "START=$(date +%s)" >> "$GITHUB_ENV"
+          sudo apt-get install -y --no-install-recommends poppler-utils   # pdftotext, read by the pack builder
+          pip install $PIP_PINS
+          python --version
+          git rev-parse HEAD
+          lscpu | grep -E 'Model name|^CPU\(s\)'
+          nproc
+
+      - name: The study (checks first, then the runs; each run is saved when it ends)
+        run: |
+          mkdir -p stall-detector-out
+          python -I results/stall-detector/detect.py --workers "$(nproc)" --out stall-detector-out 2>&1 | tee stall-detector-out/run.log
+
+      - name: Tables
+        run: python -I results/stall-detector/tables.py stall-detector-out
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### stall-detector study (272c)"
+            echo "- commit: $(git rev-parse --short HEAD); wall time: $(( $(date +%s) - START )) s; runner: $(lscpu | grep 'Model name' | sed 's/.*: *//')"
+            echo "- finished jobs: $(grep -c '^done' stall-detector-out/run.log 2>/dev/null || echo 0)"
+            echo '```'
+            grep -E '^(checks|best two|done:)' stall-detector-out/run.log | cut -c1-1500 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stall-detector-results
+          path: |
+            stall-detector-out/results.json
+            stall-detector-out/series.npz
+            stall-detector-out/paths.npz
+            stall-detector-out/tables.md
+            stall-detector-out/table_all.csv
+            stall-detector-out/detectors.csv
+            stall-detector-out/tradeoff.csv
+            stall-detector-out/stage2.csv
+            stall-detector-out/run.log
+          if-no-files-found: warn
