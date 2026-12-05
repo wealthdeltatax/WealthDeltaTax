@@ -12,7 +12,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent 1 (guru prime) | 268c waits for 266c, 270c; agents running 269c (2), 270c (3), 271c then 266c (4), 272c (5), 273c (6); 274c (declaration runs) waits for an agent; 275c (naming and docs refresh) waits for an agent | read 266c, 269c to 273c as they land; then release 268c |
 | Agent 2 | 269c (A re-entry valve) |  |
 | Agent 3 | 270c (The corporate levy as a lever) |  |
-| Agent 4 | 266c (Does the order of retirement matter for gr…) | 271c |
+| Agent 4 | 271c (Price the state's risk in the taxpayer wel…) | 266c |
 | Agent 5 | 272c (A stall detector that tells a real stall f…) |  |
 | Agent 6 | 273c (Non-payer wealth and saving paths) |  |
 | OpenAI agent (notes only) | free |  |
