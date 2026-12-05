@@ -2,7 +2,7 @@
 out_support.py -- output group: support, declaration and welfare (model v3, brief 087c)
 ======================================================================================
 Interface: groups.py. Layer L3.5: reads core only; the runner's `Raw`, `Env` and `again` arrive as arguments. Ids and the core function behind each (core/support.py):
-  O7   M7   declaration_runs, declaration_curve, tolerant_zone: a line of I-D14h pounds m at each alpha (Route C share I-D13c, the rest Route A; consumption I-D14c, hazard I-D14a), G holding years and a sale year, the schedule's rate
+  O7   M7   declaration_runs, declaration_curve, tolerant_zone: a Route C line of I-D14h pounds m at each alpha (household arm: with consumption I-D14c and hazard I-D14a; legacy arm: bare), G holding years and a sale year, the schedule's rate
   OD1  M7c, M7d   the same curve at the manifest's eight alphas, by path
   OW1  M13  welfare (I-H5a, I-D14c, the base's lines and weights), per band: payer-weighted mean over the band's lines; one value per chunk, repeated over its paths
   OW2  M14  lockin (I-T7a); whole years drawn jointly from the pack's housing_tr and bond_tr (real, same year for both) with env.rng('support'); one value per chunk
@@ -103,9 +103,10 @@ def _s1(raw, env, again):
 def per_path(raw, env, again):
     """Per-path arrays for one chunk of paths; the certainty-equivalent leaves hold the chunk's one value repeated over its paths."""
     b, P, al = raw.base, raw.g.shape[1], [a for _, a in ALPHA]
-    c1, lost = U.declaration_curve(U.declaration_runs(raw.rate, raw.g[:b.G + 1], _row(env, 'I-D14h'), al, raw.c, env.lam['lam_C'], _row(env, 'I-D13c') / 100), al)   # 274c: the wealth lines' consumption I-D14c, hazard I-D14a and Route C share I-D13c (Route A the rest)
-    zlo, zhi = U.tolerant_zone(al, c1)
     old = raw.arm['arm'] == 'legacy'
+    run = {} if old else dict(consumption=raw.c, lam_C=env.lam['lam_C'])   # 274c: the household arm's Route C line carries the wealth lines' consumption I-D14c and verification hazard I-D14a; the legacy arm keeps the bare line
+    c1, lost = U.declaration_curve(U.declaration_runs(raw.rate, raw.g[:b.G + 1], _row(env, 'I-D14h'), al, **run), al)
+    zlo, zhi = U.tolerant_zone(al, c1)
     cew = U.welfare(raw.rate, raw.g[:b.G], b.V0, b.weights, _row(env, 'I-H5a'), b.w_min, raw.c if old else 0.0, hook=None if old else env.arm(b).make(), **env.lam)[0]   # M13: the household arm's comparators sit on its account (126c)
     pw, hA, hB = b.weights * (b.wealth >= b.w_min), *_assets(env, max(n for _, n in HOLD), P)
     one = lambda v: np.full(P, v)

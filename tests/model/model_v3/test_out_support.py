@@ -40,10 +40,10 @@ def test_the_zone_contains_alpha_one_and_c1_is_zero_there(ev, cells):
     assert cells['O7'][('single', (), None)][1] <= 1.0 <= cells['O7'][('single', (), None)][2]
 
 
-def test_274c_the_curve_carries_consumption_hazard_and_route_c_share(ctx, ev):
-    raw, al, r = R.core_run(ctx, ctx.centre, SPEC, *G()), [a for _, a in S.ALPHA], lambda i: float(ctx.reg[i].central)
-    run = lambda *a: U.declaration_curve(U.declaration_runs(raw.rate, raw.g[:raw.base.G + 1], r('I-D14h'), al, *a), al)[0][1]
-    assert raw.c > 0 and np.allclose(ev['support']['decl']['M7c']['a075'], run(raw.c, ctx.centre['I-D14a'] / 100, r('I-D13c') / 100), atol=1e-12) and not np.allclose(run(), run(raw.c))
+def test_274c_the_legacy_arm_curve_stays_the_bare_line(ctx, ev):
+    raw, al = R.core_run(ctx, ctx.centre, SPEC, *G()), [a for _, a in S.ALPHA]
+    bare = U.declaration_curve(U.declaration_runs(raw.rate, raw.g[:raw.base.G + 1], float(ctx.reg['I-D14h'].central), al), al)[0][1]
+    assert raw.c > 0 and np.allclose(ev['support']['decl']['M7c']['a075'], bare, atol=1e-12)
 
 
 def test_m9_is_m1_less_x_and_the_cap_outputs_are_sane(cells):
