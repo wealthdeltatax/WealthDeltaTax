@@ -1,6 +1,6 @@
 # 276: Wire `retirement_order` into the model as a real option (266c follow-up)
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** none
 - **Needs:** none
 - **Length:** 3

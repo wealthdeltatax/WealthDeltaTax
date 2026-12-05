@@ -1,6 +1,6 @@
 # 274: Make the declaration runs match the model's wealth lines (consumption, verification hazard, Route A share)
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2

@@ -1,6 +1,6 @@
 # 268: The hypothetical governing council: a settled set of parameters in a stated economic situation (combined test)
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 3

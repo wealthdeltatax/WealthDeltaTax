@@ -42,8 +42,8 @@
     "E": ""
   },
   "agent1": {
-    "now": "268c (agent 5, council scenario); 274c (agent 2); 276c (wire retirement order) waits for an agent",
-    "next": "read 268c, 274c, 276c as they land; author imports the ruleset after the first agent uses the new finish steps"
+    "now": "268c, 274c, 276c retired; no brief open",
+    "next": "author: phase-two pace question (268c); import the ruleset; guru triages brief suggestions"
   },
   "todo": [
     {

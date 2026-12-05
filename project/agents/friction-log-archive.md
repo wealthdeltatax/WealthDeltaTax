@@ -344,3 +344,28 @@ Closed entries (fixed or dropped) moved from `project/agents/friction-log.md` by
 - Happened: third time (240c, 259c, 263c): Status `review` needs `project/lane-plan.html` regenerated, outside `Touches`. Also: `results/council-stall/stall.py` loads its own copy of `council_two.py` as module `ct`, so a study that loads both gets two copies and patches the wrong one (cost one debug round).
 - Cost: the auto-merge rule forbids merging. Suggest: allow the generated lane-plan files in every brief's `Touches`; have `stall.py` reuse an already loaded `ct`.
 - Status: fixed 2026-12-04 (AGENTS.md Auto-merge; stall.py note moved to 272c)
+
+### 2026-12-05 · 276c · code
+- Instruction: brief 276c `Touches` against its own criterion "tripwire hashes re-pinned"; the lever checklist in `reference/code/session-rules.md` ("the entry in `build_gbr.py`'s layout").
+- Happened: the baseline file under `project/restructure/` is not in `Touches`; a top-level lever needs no builder entry (only `pack_mappings` is written by it).
+- Cost: no auto-merge. Suggest: add the baseline to `Touches` of any brief that changes a register row or a lever.
+- Status: fixed (session-rules: add the baseline to `Touches`; top-level levers need no builder entry)
+
+### 2026-12-05 · 268c · code
+- Instruction: brief 268c, Design 1: situation (b) is "2.1% growth, all-class reading (s about 98.2%)".
+- Happened: the two do not go together. s = 98.17% is the net financial and pension reading of 2.1% (255c `solve.json`); the all-class reading is a flat extra gain of 3.509 pp on every class (255c). Stopped to ask before any run.
+- Cost: no run until answered. Suggest: name a scenario by its parameter and the study file that holds it.
+- Status: dropped (answered by the author 2026-12-05: all classes; one-off brief wording)
+
+### 2026-12-05 · 274c · code
+- Instruction: AGENTS.md "Finishing a brief" step 1 (dispatch rough-run and timing-check) and the change-report step "paste the report into the brief's Implementation notes".
+- Happened: two dispatches of the model-checks workflow on one branch share the per-ref standard-checks group, so the second cancelled the first run's standard-checks job (the first run then reads cancelled although its rough-run job passed). This brief has no Implementation notes section and Touches excludes the brief file.
+- Cost: a few minutes working out why the run read cancelled; the report goes in the pull request instead of the brief.
+- Suggest: say to dispatch rough-run alone, read it, then timing-check; or let the report go in the pull request.
+- Status: fixed 4c40276
+
+### 2026-12-05 · 266c · code
+- Instruction: the Touches rule for generated lane-plan files (fixed by 275c); `stall.py` loads its own `ct`; `levers.json` `retirement_order` is read by no code.
+- Happened: Status review needed the lane plan regenerated outside Touches (fourth time); `stall.py` loaded its own copy of the council driver (reused `st.ct`); the lever is dead.
+- Cost: no auto-merge; one debug round.
+- Status: fixed (lane-plan rule by 275c; the dead lever wired by 276c)

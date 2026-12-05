@@ -1,6 +1,6 @@
 # Status board
 
-Maintained by the guru. Last updated 2026-12-02 (dashboard v2: 230c, 233c ready; 232c ready). Plan view: `project/lane-plan.html`. Results dashboard: `results/dashboard/index.html`.
+Maintained by the guru. Last updated 2026-12-05 (268c, 274c, 276c retired; no open brief). Plan view: `project/lane-plan.html`. Results dashboard: `results/dashboard/index.html`.
 
 ## Where the project is
 The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range model: government revenue, taxpayer burden and non-payer savings, reported as ranges across labelled scenario axes, never a central forecast. The v3 build is merged (scaffold, pack, schedule and kernel, base, revenue, burden, support, sweeps, output layer, runner groups). The **household arm** (Scenario B: income, saving and class-return account; 14 payer lines; pension inside the assessed base, never sold in life; pension-secured lien; per-path market returns) is built and merged through 137c; the legacy 3.5% arm is a comparator only. The diagnosis (136c) found the household arm is not low for a reason of its own: the M2 gap is the legacy arm's volatility plus one denominator defect, and the P6 gap is the fund's return. Remaining before the first official run: 135c (per-path loose ends), 138c (M2 on total wealth, fund return as a safe or market axis), 139c (register rows: lien rate 2% real central, pension basis multiplier, housing gain, fund return), then 057c `--final`. OF1 and CK1 stay pending until the feasibility diagnostic (140c) and your ruling (089c). Scenario switches queued: top-tail stock and saving gradient (147c), pension withdrawal, heir floor and per-path GDP (148c); evidence for the last (146r) is in progress. Brief files are named `NNNx-slug.md`; the letter is the skill to open (g guru, w writing, c code, r research, s website/site/web).
@@ -9,11 +9,11 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 <!-- agents:start -->
 | Agent | Now | Next |
 |---|---|---|
-| Agent 1 (guru prime) | 268c (agent 5, council scenario); 274c (agent 2); 276c (wire retirement order) waits for an agent | read 268c, 274c, 276c as they land; author imports the ruleset after the first agent uses the new finish steps |
-| Agent 2 | 274c (Make the declaration runs match the model'…) |  |
+| Agent 1 (guru prime) | 268c, 274c, 276c retired; no brief open | author: phase-two pace question (268c); import the ruleset; guru triages brief suggestions |
+| Agent 2 | free |  |
 | Agent 3 | free |  |
 | Agent 4 | free |  |
-| Agent 5 | 268c (The hypothetical governing council) |  |
+| Agent 5 | free |  |
 | Agent 6 | free |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
@@ -23,12 +23,12 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 **Findings under review (2026-11-23):** 057c: one household evaluation 4.9 s at 20 paths, a full run hours to days (ruled: O1e at `median_mid` only; parallel evaluation is 150c). 140c: no schedule feasible under the household arm, even on a constant path; the cause is the six-phase death timing (M1a lumpy every fifth year), to be tested in 149c before you rule on the feasibility rule.
 
 ## Runs started (not waited for; author reads them)
-- 2026-12-05: 268c council-scenario study, run 47515711843 (branch `code/268-council-scenario`), started, not read.
-- 2026-12-05: 274c back to Agent 2 with the author's rulings in the brief (PR 62 open).
+- 2026-12-05: 268c, 274c and 276c runs read; none open from them.
 - PR for 240c (merge/240-into-main): `fast` on the pull request; merge when green.
 - Full run 4 (46885921300) read 2026-12-02; full run 5 (47048793126) read 2026-12-03 and recorded in `results/final-run/2026-12-03-run5/`. No run open. 241c's `fast` 47048711124 and `speed` 47048757466 were started, not read.
 
 ## Recently done
+- 2026-12-05: 268c, 274c, 276c merged (PRs 65, 62, 64; 63 for the register text) and retired. No brief is open. Council scenario: a route at the 75% line exists in the base only, thinly at 1.1% (75.7%) and at 2.1% (79.7%), and mostly fails the adverse scenarios; it leans on the held 2.82% corporate levy. Open for the author: the phase-two pace under one-at-a-time retirement; the pace choice under `ascending`. Brief suggestions from 266c and 268c are not yet triaged.
 - 2026-12-05: 275c retired (PR 61 merged after one fix: a project test read the old Tests rule number). Names are role-first (branch, commit, run name); studies start only by dispatch or a `[run]` commit; reusable study and read workflows and a post-merge lane-plan workflow exist; AGENTS.md is 59 lines and finishing a brief is push, pull request, auto-merge, report, end chat. Open for the author: import `project/github/main-ruleset.json` (Settings, Rules, Rulesets, New ruleset, Import a ruleset) after one agent has finished with the new steps; re-upload the five `.skill` files from `project/skills/` to the account (friction-log item); read the shortened AGENTS.md and stubs. Not yet exercised: auto-merge, the reusable workflows (no caller yet), `lane-plan.yml` on a merge.
 - 2026-12-05: author ruled: the guru uses pull requests for everything once the ruleset is imported; import the ruleset after one agent has finished with the new finish steps; wire `retirement_order` as a real option (276c written, no agent). Friction log: a union merge of an older branch had restored the triaged entries; reset to the triaged log (4 open) on the 275c branch.
 - 2026-12-05: 266c retired (PR 59 merged). At equal pound pace the order of retirement makes no difference (same D, L, success, boundary: 3.17 at 1.1%, 4.94 at 2.1%); retiring one tax at a time at a fixed share step, ascending by receipts is best (boundary 15.4 against 11.6 for descending at 1.1%, 18.4 against 15.8 at 2.1%, every gap excludes zero) and delivers the most; the growth effect of an order that would beat it needs 0.27 to over 1.0 pp a year, 14 to 50 times the 261c range. Not shown: the model's parallel rule should be replaced (the like-for-like six-only check: ascending 0.845 against parallel 0.79 at 24 years). 268c has no unmet Needs: agent 5 can start the council scenario.
