@@ -43,9 +43,20 @@
   },
   "agent1": {
     "now": "277c (agent 4) and 278c (agent 6) ready",
-    "next": "read 277c and 278c as they land; author imports the ruleset"
+    "next": "read 277c and 278c as they land; merge them on green checks"
   },
   "todo": [
+    {
+      "id": "ruleset",
+      "t": "Revisit the branch ruleset (none for now)",
+      "tag": "later",
+      "when": "If merging by hand becomes a nuisance, main is damaged or merged red, or someone else gets write access",
+      "why": "You chose no ruleset on 2026-12-05 to avoid a deploy key.",
+      "steps": [
+        "Read the note at the top of `project/github/README.md`"
+      ],
+      "qs": []
+    },
     {
       "id": "skills",
       "t": "Re-upload the five role skills to your claude.ai account",

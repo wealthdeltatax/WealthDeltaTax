@@ -23,7 +23,7 @@ By path; where a task crosses a line, name one change owner and the other role a
 - **Results** under `results/`: a lower-case slug; final runs `results/final-run/<date>-run<N>`. A run record names who pushed it.
 
 ## Git
-- `main` deploys the site on every push. Never force-push `main`. Once the ruleset (`project/github/main-ruleset.json`) is imported, only a pull request reaches `main`; until then guru docs-only edits may go straight to it.
+- `main` deploys the site on every push. Never force-push `main`. No branch ruleset (author, 2026-12-05; `project/github/README.md`): guru docs-only edits may go straight to it.
 - One branch per task, from a fresh `main`: `git fetch`, then `git checkout main && git reset --hard origin/main`, then branch. In a shallow clone, once: `git config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'`, `git fetch --depth=50 origin` (a rebase, the tripwire or the pack build need `git fetch --unshallow origin`). Push with `git push -u origin HEAD`.
 - Never pipe `git rebase`, `git push` or `git merge` through `tail` or `head`: the pipe hides the exit code. Run it bare, then `git status -sb`.
 - A stop-hook warning of unpushed commits is checked silently (`git ls-remote origin <branch>` against `git rev-parse HEAD`); report it only when they differ.
@@ -32,12 +32,12 @@ By path; where a task crosses a line, name one change owner and the other role a
 ## Finishing a brief (no rebase loop)
 1. Push the branch. If model code changed, dispatch `rough-run` (`gh workflow run model-checks.yml --ref <branch> -f run_rough=true`; the workflow must be on `main`) and wait for its `rough-run` job (2 to 3 min); only then dispatch `timing-check` (`-f run_timing_check=true`), not waited for. The second dispatch cancels the first run's `standard-checks` job (one group per branch), so that run reads cancelled: expected, read the job; the pull request runs `standard-checks` itself.
 2. Open the pull request with `gh api repos/wealthdeltatax/WealthDeltaTax/pulls -f title= -f head= -f base=main -f body=` (`gh pr create` is blocked). `standard-checks` starts by itself.
-3. Enable auto-merge: `gh pr merge <n> --auto --merge`, or if refused `gh api graphql` with the `enablePullRequestAutoMerge` mutation. Before the ruleset exists GitHub answers "clean status": then merge with `gh pr merge <n> --merge` once `standard-checks` is green.
+3. Do not enable auto-merge (with no ruleset nothing holds a merge for the checks). The guru or the author merges once `standard-checks` on the pull request is green: `gh api -X PUT repos/wealthdeltatax/WealthDeltaTax/pulls/<n>/merge -f merge_method=merge`.
 4. Write the change report (`project/agents/change-report.md`) with every run id as "started, not read" and **end the chat**; do not wait for any run except `rough-run`. A rebase only for a textual conflict. The author or guru restarts a chat when runs finish; a failure goes to the guru (the brief and run name trace the cause).
-- **Auto-merge only when:** every criterion met and measured; every check the brief names run and passed; the change report committed; the diff inside the brief's `Touches` (plus `project/agents/friction-log.md` and the brief's own file); no open question for the author.
-- **Otherwise leave it pushed, no auto-merge, and say `NEEDS THE AUTHOR`:** a criterion unmet or a check not run; the brief says the author reviews; the diff touches `papers/legacy/` or deletes tracked files the brief does not name; a conflict needs judgement. After a merge, `standard-checks` runs on `main`; a failure goes to the guru.
+- **Say `READY TO MERGE` only when:** every criterion met and measured; every check the brief names run and passed; the change report committed; the diff inside the brief's `Touches` (plus `project/agents/friction-log.md` and the brief's own file); no open question for the author.
+- **Otherwise leave it pushed and say `NEEDS THE AUTHOR`:** a criterion unmet or a check not run; the brief says the author reviews; the diff touches `papers/legacy/` or deletes tracked files the brief does not name; a conflict needs judgement. After a merge, `standard-checks` runs on `main`; a failure goes to the guru.
 - The lane plan and the STATUS agent table are generated after a merge (`lane-plan.yml`); a brief never commits them.
-- A change under `website/`, `data/input-register/`, `literature/`, `model/` or `.github/` deploys the site when it merges: the local build the brief names must pass before you enable auto-merge; if the deploy Action fails on `main`, the guru reverts the merge commit at once.
+- A change under `website/`, `data/input-register/`, `literature/`, `model/` or `.github/` deploys the site when it merges: the local build the brief names must pass before it is merged; if the deploy Action fails on `main`, the guru reverts the merge commit at once.
 
 ## Tests (author, 2026-12-01 and 12-03)
 1. Every test runs on GitHub Actions; run none locally. Only `python -I project/tools/check_agent_docs.py` and `python -I project/tools/build_lane_plan.py --check` (seconds) may run locally. Run your own driver by hand if the brief needs its output.

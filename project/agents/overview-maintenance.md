@@ -10,7 +10,7 @@ When something it describes changes: files or modules added, moved or renamed, b
 2. Edit the affected section in place. It is a map of what exists now, not a history; history lives in `project/decisions.md`.
 3. Keep it under about 15 KB. Prefer names over prose.
 4. Move resolved items out of the findings section; add new findings with numbers and where they came from.
-5. Commit as `guru(<brief>): <what>`: by a pull request, or straight to `main` only until the ruleset (`project/github/main-ruleset.json`) is imported.
+5. Commit as `guru(<brief>): <what>`: straight to `main` if documents only, otherwise by a pull request.
 
 ## project/STATUS.md
 Runs started, waiting on the author, recently done, open findings (the agent table is generated, never hand-edited). Update when the author says an agent started or finished something, and after each merge. Keep under 5 KB.

@@ -9,7 +9,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 <!-- agents:start -->
 | Agent | Now | Next |
 |---|---|---|
-| Agent 1 (guru prime) | 277c (agent 4) and 278c (agent 6) ready | read 277c and 278c as they land; author imports the ruleset |
+| Agent 1 (guru prime) | 277c (agent 4) and 278c (agent 6) ready | read 277c and 278c as they land; merge them on green checks |
 | Agent 2 | free |  |
 | Agent 3 | free |  |
 | Agent 4 | 277c (One-at-a-time retirement with phase two at…) |  |
@@ -28,6 +28,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Full run 4 (46885921300) read 2026-12-02; full run 5 (47048793126) read 2026-12-03 and recorded in `results/final-run/2026-12-03-run5/`. No run open. 241c's `fast` 47048711124 and `speed` 47048757466 were started, not read.
 
 ## Recently done
+- 2026-12-05: no branch ruleset for now (author); finishing steps in `AGENTS.md` changed to match; revisit note in `project/github/README.md`.
 - 2026-12-05: 277c (one-at-a-time retirement with phase two at the parallel pace, agent 4) and 278c (why a path depends on its batch, agent 6) written and ready; suggestions from 266c and 268c triaged. Both phase-two questions answered by the author.
 - 2026-12-05: 268c, 274c, 276c merged (PRs 65, 62, 64; 63 for the register text) and retired. No brief is open. Council scenario: a route at the 75% line exists in the base only, thinly at 1.1% (75.7%) and at 2.1% (79.7%), and mostly fails the adverse scenarios; it leans on the held 2.82% corporate levy. 
 - 2026-12-05: 275c retired (PR 61 merged after one fix: a project test read the old Tests rule number). Names are role-first (branch, commit, run name); studies start only by dispatch or a `[run]` commit; reusable study and read workflows and a post-merge lane-plan workflow exist; AGENTS.md is 59 lines and finishing a brief is push, pull request, auto-merge, report, end chat. Open for the author: import `project/github/main-ruleset.json` (Settings, Rules, Rulesets, New ruleset, Import a ruleset) after one agent has finished with the new steps; re-upload the five `.skill` files from `project/skills/` to the account (friction-log item); read the shortened AGENTS.md and stubs. Not yet exercised: auto-merge, the reusable workflows (no caller yet), `lane-plan.yml` on a merge.
