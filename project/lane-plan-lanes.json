@@ -42,8 +42,8 @@
     "E": ""
   },
   "agent1": {
-    "now": "268c (agent 5, council scenario, ready); 274c (agent 2); 275c (agent 3, on the author's word)",
-    "next": "read 268c, 274c, 275c as they land"
+    "now": "268c (agent 5, council scenario); 274c (agent 2); 276c (wire retirement order) waits for an agent",
+    "next": "read 268c, 274c, 276c as they land; author imports the ruleset after the first agent uses the new finish steps"
   },
   "todo": [
     {

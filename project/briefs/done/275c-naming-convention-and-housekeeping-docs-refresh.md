@@ -1,6 +1,6 @@
 # 275: One short naming convention for runs, branches and commits (who pushed it), and a refresh of the skills, agent guides and housekeeping docs
 
-- **Status:** review (NEEDS THE AUTHOR)
+- **Status:** done; retired 2026-12-05 (PR 61; role-first names on branches, commits and all 32 run names; [run] gate on the 15 study workflows; reusable study and read workflows; finish without a rebase loop; guides under size; ruleset ready, not imported)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3

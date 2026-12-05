@@ -9,9 +9,9 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 <!-- agents:start -->
 | Agent | Now | Next |
 |---|---|---|
-| Agent 1 (guru prime) | 268c (agent 5, council scenario, ready); 274c (agent 2); 275c (agent 3, on the author's word) | read 268c, 274c, 275c as they land |
+| Agent 1 (guru prime) | 268c (agent 5, council scenario); 274c (agent 2); 276c (wire retirement order) waits for an agent | read 268c, 274c, 276c as they land; author imports the ruleset after the first agent uses the new finish steps |
 | Agent 2 | 274c (Make the declaration runs match the model'…) |  |
-| Agent 3 | 275c (One short naming convention for runs, bran…) |  |
+| Agent 3 | free |  |
 | Agent 4 | free |  |
 | Agent 5 | 268c (The hypothetical governing council) |  |
 | Agent 6 | free |  |
@@ -27,6 +27,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Full run 4 (46885921300) read 2026-12-02; full run 5 (47048793126) read 2026-12-03 and recorded in `results/final-run/2026-12-03-run5/`. No run open. 241c's `fast` 47048711124 and `speed` 47048757466 were started, not read.
 
 ## Recently done
+- 2026-12-05: 275c retired (PR 61 merged after one fix: a project test read the old Tests rule number). Names are role-first (branch, commit, run name); studies start only by dispatch or a `[run]` commit; reusable study and read workflows and a post-merge lane-plan workflow exist; AGENTS.md is 59 lines and finishing a brief is push, pull request, auto-merge, report, end chat. Open for the author: import `project/github/main-ruleset.json` (Settings, Rules, Rulesets, New ruleset, Import a ruleset) after one agent has finished with the new steps; re-upload the five `.skill` files from `project/skills/` to the account (friction-log item); read the shortened AGENTS.md and stubs. Not yet exercised: auto-merge, the reusable workflows (no caller yet), `lane-plan.yml` on a merge.
 - 2026-12-05: author ruled: the guru uses pull requests for everything once the ruleset is imported; import the ruleset after one agent has finished with the new finish steps; wire `retirement_order` as a real option (276c written, no agent). Friction log: a union merge of an older branch had restored the triaged entries; reset to the triaged log (4 open) on the 275c branch.
 - 2026-12-05: 266c retired (PR 59 merged). At equal pound pace the order of retirement makes no difference (same D, L, success, boundary: 3.17 at 1.1%, 4.94 at 2.1%); retiring one tax at a time at a fixed share step, ascending by receipts is best (boundary 15.4 against 11.6 for descending at 1.1%, 18.4 against 15.8 at 2.1%, every gap excludes zero) and delivers the most; the growth effect of an order that would beat it needs 0.27 to over 1.0 pp a year, 14 to 50 times the 261c range. Not shown: the model's parallel rule should be replaced (the like-for-like six-only check: ascending 0.845 against parallel 0.79 at 24 years). 268c has no unmet Needs: agent 5 can start the council scenario.
 - 2026-12-05: author fixed the council scenario (268c, agent 5, now ready): both situations (1.1% net financial and pension; 2.1% all classes) as two full runs; G1 plus the D5_n10_m8 stall hold; corporate levy fixed at 2.82%; no trim, valve or cash settlement; retirement order from 266c. 274c to agent 2, 275c to agent 3 (starts on the author's word).
