@@ -1,0 +1,78 @@
+# 270c: the corporate levy as a lever (results/corporate-levy/levy.py): yield sweep (0 to 5.0% of GDP), timing (constant, phased with the retirement of corporation tax, GDP^eps), incidence (share borne by shareholders), at 1.1% and 2.1% growth.
+# 200 paths at x 2 to 8 (stage 1), then 1,000 paths at the three x nearest each boundary (stage 2). A study run, not a check: it starts on a push to the brief's branch that changes the driver or the tables, or by hand; never on a pull request or on main.
+name: corporate-levy study (270c)
+on:
+  push:
+    branches: ['brief/270-corporate-levy']
+    paths: ['results/corporate-levy/levy.py', 'results/corporate-levy/tables.py']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: '3.13'
+  NPY_DISABLE_CPU_FEATURES: 'X86_V4'          # the one numerics path, as model-checks.yml
+  PIP_PINS: 'numpy==2.5.3 pyyaml==6.0.3 pytest==9.1.1 openpyxl==3.1.5 bibtexparser==1.4.3'
+
+jobs:
+  study:
+    name: 'corporate-levy study (20 cases, 2 growths, 6 x at 200 paths, 3 x at 1,000 paths)'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    concurrency:
+      group: corporate-levy-study
+      cancel-in-progress: false
+    steps:
+      - name: Checkout (full history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install pinned requirements, log the environment
+        run: |
+          echo "START=$(date +%s)" >> "$GITHUB_ENV"
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          pip install $PIP_PINS
+          python --version
+          git rev-parse HEAD
+          lscpu | grep -E 'Model name|^CPU\(s\)'
+          nproc
+
+      - name: The study (checks first, then the runs; each run is saved when it ends)
+        run: |
+          mkdir -p levy-out
+          python -I results/corporate-levy/levy.py --workers "$(nproc)" --out levy-out 2>&1 | tee levy-out/run.log
+
+      - name: Tables
+        run: python -I results/corporate-levy/tables.py levy-out
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### corporate-levy study (270c)"
+            echo "- commit: $(git rev-parse --short HEAD); wall time: $(( $(date +%s) - START )) s; runner: $(lscpu | grep 'Model name' | sed 's/.*: *//')"
+            echo "- finished jobs: $(grep -c '^done' levy-out/run.log 2>/dev/null || echo 0)"
+            echo '```'
+            grep -E '^(checks|stage 1|done:)' levy-out/run.log | cut -c1-1500 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: corporate-levy-results
+          path: |
+            levy-out/results.json
+            levy-out/succ.npz
+            levy-out/tables.md
+            levy-out/cases.csv
+            levy-out/run.log
+          if-no-files-found: warn
