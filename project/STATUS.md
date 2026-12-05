@@ -1,6 +1,6 @@
 # Status board
 
-Maintained by the guru. Last updated 2026-12-05 (279c, 280c briefed). Plan view: `project/lane-plan.html`. Results dashboard: `results/dashboard/index.html`.
+Maintained by the guru. Last updated 2026-12-05 (279c to 282c briefed). Plan view: `project/lane-plan.html`. Results dashboard: `results/dashboard/index.html`.
 
 ## Where the project is
 The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range model: government revenue, taxpayer burden and non-payer savings, reported as ranges across labelled scenario axes, never a central forecast. The v3 build is merged (scaffold, pack, schedule and kernel, base, revenue, burden, support, sweeps, output layer, runner groups). The **household arm** (Scenario B: income, saving and class-return account; 14 payer lines; pension inside the assessed base, never sold in life; pension-secured lien; per-path market returns) is built and merged through 137c; the legacy 3.5% arm is a comparator only. The diagnosis (136c) found the household arm is not low for a reason of its own: the M2 gap is the legacy arm's volatility plus one denominator defect, and the P6 gap is the fund's return. Remaining before the first official run: 135c (per-path loose ends), 138c (M2 on total wealth, fund return as a safe or market axis), 139c (register rows: lien rate 2% real central, pension basis multiplier, housing gain, fund return), then 057c `--final`. OF1 and CK1 stay pending until the feasibility diagnostic (140c) and your ruling (089c). Scenario switches queued: top-tail stock and saving gradient (147c), pension withdrawal, heir floor and per-path GDP (148c); evidence for the last (146r) is in progress. Brief files are named `NNNx-slug.md`; the letter is the skill to open (g guru, w writing, c code, r research, s website/site/web).
@@ -12,8 +12,8 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent 1 (guru prime) | 277c (agent 4) and 278c (agent 6) ready | read 277c and 278c as they land; merge them on green checks |
 | Agent 2 | free |  |
 | Agent 3 | free |  |
-| Agent 4 | free |  |
-| Agent 5 | free |  |
+| Agent 4 | 281c (WFR extension) |  |
+| Agent 5 | 282c (Dashboard refresh) |  |
 | Agent 6 | 279c (Make a household path independent of its b…) | 280c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
@@ -28,6 +28,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Full run 4 (46885921300) read 2026-12-02; full run 5 (47048793126) read 2026-12-03 and recorded in `results/final-run/2026-12-03-run5/`. No run open. 241c's `fast` 47048711124 and `speed` 47048757466 were started, not read.
 
 ## Recently done
+- 2026-12-05: 281c (WFR extension: CGT with the death uplift, risk per system; agent 4) and 282c (dashboard refresh after 258c; agent 5) briefed on the author's word. Held: the incremental risk of the six retired taxes (needs a research brief). Paper 1 carries no headline section, and its legacy RATES claims (100% success over 73 start years, 0.35% burden, 13.0% gain-weighted) are not the v3 model's results.
 - 2026-12-05: 279c and 280c briefed (batch dependence: per-path gate, then dust tolerance; agent 6). OpenAI notes OA-20261203-01 and OA-20261204-01 to OA-20261205-06 read and indexed; 03 promoted. For the author: whether the WFR gets a UK-style CGT with the death uplift, a theta 0 pooled-fund case and a risk comparison against the retired taxes (notes 03 to 06); whether to refresh the dashboard for 269c to 278c.
 - 2026-12-05: 277c (PR 66) and 278c (PR 67) merged and retired. 277c: phase-two pace is all of 268c's one-at-a-time against parallel gap (pace -31.1 points, order +5.9 in (a) at n 4; pace -32.3, order 0.0 in (b) at n 2); at equal phase-two pace ascending order is equal or better; the slow phase two leaves the nine uncompleted in 100 years at the n that pass 75%. No pace chosen (council decision). 278c: a path depends on its batch because `settle` rescales every line when any line has a lien (seed, 2 to 4 ulp) and `assess` gives dust the whole refund (amplifier); outcomes identical, 28 of 200 paths differ by over 0.1% in year-100 receipts. Open for the author: brief the per-path gate (Fix 1, `arm.py` at budget) or not; the dust tolerance (Fix 2) needs a design call and touches the legacy arm. One friction entry (read-caller template lacks `permissions:`), noted.
 - 2026-12-05: no branch ruleset for now (author); finishing steps in `AGENTS.md` changed to match; revisit note in `project/github/README.md`.

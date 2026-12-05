@@ -263,11 +263,11 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "" },
     { id: "3", name: "Agent 3", note: "" },
-    { id: "4", name: "Agent 4", note: "" },
-    { id: "5", name: "Agent 5", note: "" },
+    { id: "4", name: "Agent 4", note: "281c (WFR extension)" },
+    { id: "5", name: "Agent 5", note: "282c (Dashboard refresh)" },
     { id: "6", name: "Agent 6", note: "279c (Make a household path independent of its b…), then 280c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
-    { id: "E", name: "You · decisions", note: "decisions for 279c, 280c" },
+    { id: "E", name: "You · decisions", note: "decisions for 279c, 280c, 281c" },
     { id: "G", name: "Held", note: "" }
   ];
   // lanes:end
@@ -275,7 +275,9 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // plan:start
   var B = [
     { id: "279c", lane: "6", at: 0, len: 1, st: "ready", t: "Make a household path independent of its batch (278c, Fix 1)", needs: [], why: "A path's result no longer depends on which other paths share its batch.", files: "model/model_v3/runner/arm.py, tests/model/model_v3/test_batc…" },
-    { id: "280c", lane: "6", at: 0, len: 1, st: "ready", t: "Stop rounding dust from deciding a refund in assess (278c, Fix 2)", needs: [{ id: "279c" }], why: "Make the result insensitive to last-bit rounding anywhere, not only to the batch.", files: "model/model_v3/core/kernel.py, tests/model/model_v3/test_ker…" }
+    { id: "280c", lane: "6", at: 0, len: 1, st: "ready", t: "Stop rounding dust from deciding a refund in assess (278c, Fix 2)", needs: [{ id: "279c" }], why: "Make the result insensitive to last-bit rounding anywhere, not only to the batch.", files: "model/model_v3/core/kernel.py, tests/model/model_v3/test_ker…" },
+    { id: "281c", lane: "4", at: 0, len: 2, st: "ready", t: "WFR extension: UK-style CGT with the death uplift, and risk priced per system (259c, 271c follow-up)", needs: [], why: "Two things the welfare comparison does not yet show.", files: "results/welfare-extension/ (new: ext.py, report.md, tables.m…" },
+    { id: "282c", lane: "5", at: 0, len: 2, st: "ready", t: "Dashboard refresh: the studies after 258c, and the council runs", needs: [{ id: "281c", soft: true }], why: "The author can open the dashboard and see the studies that came after 258c, labelled by what they mean, with the numbers on the page equal to the study's csv.", files: "results/dashboard/ (build.py, studies.py, studies.js, index.…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -406,7 +408,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "branches", "t": "Delete the old remote branches", "tag": "now", "when": "Housekeeping; the guru never deletes remote branches", "why": "Merged and abandoned `brief/*` branches clutter the repository. Only you delete remote branches.", "steps": ["`git fetch --prune origin`", "`git branch -r --merged origin/main` lists the merged ones", "Delete those on GitHub (Branches page) or `git push origin --delete <name>`; keep `inbox/openai` and any branch of a brief that is not yet merged"], "qs": []},
     {"id": "tag", "t": "Tag the legacy models", "tag": "later", "when": "Any time", "why": "Mark the last commit with the legacy models before the clean-up as `legacy-models-2026-11`.", "steps": ["`git tag legacy-models-2026-11 <commit>` then `git push origin legacy-models-2026-11`"], "qs": []},
     {"id": "279c", "t": "279c: Make a household path independent of its b…", "tag": "decision", "when": "Needed for 279c", "why": "A path's result no longer depends on which other paths share its batch.", "steps": [], "qs": ["the stored household-arm results that move (named in the report) are not rerun here", "say which, if any, to rerun"], "bar": "279c"},
-    {"id": "280c", "t": "280c: Stop rounding dust from deciding a refund…", "tag": "decision", "when": "Needed for 280c", "why": "Make the result insensitive to last-bit rounding anywhere, not only to the batch.", "steps": [], "qs": ["the tolerance, if the pre-registered bar below picks none or two", "recapture of the legacy digest and `test_groups` pins if the fix moves them (the legacy arm shares `assess`)"], "bar": "280c"}
+    {"id": "280c", "t": "280c: Stop rounding dust from deciding a refund…", "tag": "decision", "when": "Needed for 280c", "why": "Make the result insensitive to last-bit rounding anywhere, not only to the batch.", "steps": [], "qs": ["the tolerance, if the pre-registered bar below picks none or two", "recapture of the legacy digest and `test_groups` pins if the fix moves them (the legacy arm shares `assess`)"], "bar": "280c"},
+    {"id": "281c", "t": "281c: WFR extension", "tag": "decision", "when": "Needed for 281c", "why": "Two things the welfare comparison does not yet show.", "steps": [], "qs": ["none to start", "the report returns the finding on the CGT comparator for the author's ruling on the paper 19 wording"], "bar": "281c"}
   // todo:end
   ];
   var TODO_BY_ID = {}, TODO_BY_BAR = {};
