@@ -136,7 +136,7 @@ Reporting windows: short and long term both (see Horizons). Retirement order: a 
 
 ## Confirmed on 2026-11-16 (author, "confirm all")
 1. Window cut points: transition to the long-reserve fill; short term the 10 years after it; long term the mean of years 51 to 100 and year 100.
-2. Default retirement order: ascending by receipts.
+2. Default retirement order: ascending by receipts. (This is the M1e trigger. The replacement rule's order is the lever `retirement_order`, default `parallel`, with `ascending` as the option: brief 276c, 2026-12-05.)
 3. M2 as revenue-weighted, with the check against the RATES paper's 0.35% kept as an open check (writing or research lane).
 4. Life length G = 30 years for M3.
 The retirement trigger, the named-schedule choice rule and the 0.5-point tornado cut-off were confirmed on 2026-11-16 (stage A2).

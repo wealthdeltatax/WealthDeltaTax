@@ -60,3 +60,9 @@ def test_the_waterfall_takes_its_schedule_from_a_named_grid_point_and_refuses_wi
     with pytest.raises(SystemExit, match='needs --grid-point'):
         run.waterfall_named(g, types.SimpleNamespace(grid_point=None))
     assert run.waterfall_named(g, types.SimpleNamespace(grid_point='0.04,0.7,1,0.5'))['S_low'] == dict(tau_0=0.04, tau_m=0.7, k_ln=1, ratio=0.5)
+
+
+def test_the_lever_file_sets_the_retirement_order(ctx, lv):   # 276c
+    assert lv['retirement_order'] == 'parallel' and ctx.order is None and fs.order(dict(lv, retirement_order='ascending')) == dict(order='ascending', pace=lv['retirement_pace'])
+    c = on(ctx, mode='waterfall', replacement=P2)
+    assert 'order' not in fs.kw(c)['repl'] and fs.kw(replace(c, order=dict(order='ascending', pace='share')))['repl']['pace'] == 'share'
