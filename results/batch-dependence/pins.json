@@ -1,0 +1,157 @@
+{
+ "today: 200 vs 2 x 100": {
+  "receipts": {
+   "paths_any_bit": 100,
+   "paths_over_0p1pct_in_year100": 28,
+   "paths_over_0p1pct_in_any_year": 36,
+   "largest_rel_diff_year100": 0.03145282496718653,
+   "first_year_any_bit": 46
+  },
+  "refund": {
+   "paths_any_bit": 100,
+   "paths_over_0p1pct_in_year100": 3,
+   "paths_over_0p1pct_in_any_year": 38,
+   "largest_rel_diff_year100": 0.11439272527759047,
+   "first_year_any_bit": 46
+  },
+  "L": {
+   "paths_any_bit": 84,
+   "paths_over_0p1pct_in_year100": 2,
+   "paths_over_0p1pct_in_any_year": 3,
+   "largest_rel_diff_year100": 0.00269320605111227,
+   "first_year_any_bit": 47
+  },
+  "collected_fields_with_any_difference": [
+   "L_over_Lstar",
+   "L_pct_gdp",
+   "M2",
+   "M2b",
+   "median_payer",
+   "receipts_pct_gdp",
+   "receipts_x_income_tax",
+   "revenue_pct_wealth",
+   "wealth_growth_pct"
+  ],
+  "outcome_fields_differing": []
+ },
+ "per_line_gate: 200 vs 2 x 100": {
+  "receipts": {
+   "paths_any_bit": 0,
+   "paths_over_0p1pct_in_year100": 0,
+   "paths_over_0p1pct_in_any_year": 0,
+   "largest_rel_diff_year100": 0.0,
+   "first_year_any_bit": null
+  },
+  "refund": {
+   "paths_any_bit": 0,
+   "paths_over_0p1pct_in_year100": 0,
+   "paths_over_0p1pct_in_any_year": 0,
+   "largest_rel_diff_year100": 0.0,
+   "first_year_any_bit": null
+  },
+  "L": {
+   "paths_any_bit": 0,
+   "paths_over_0p1pct_in_year100": 0,
+   "paths_over_0p1pct_in_any_year": 0,
+   "largest_rel_diff_year100": 0.0,
+   "first_year_any_bit": null
+  },
+  "collected_fields_with_any_difference": [],
+  "outcome_fields_differing": []
+ },
+ "today vs per_line_gate, same 200 batch": {
+  "receipts": {
+   "paths_any_bit": 200,
+   "paths_over_0p1pct_in_year100": 85,
+   "paths_over_0p1pct_in_any_year": 104,
+   "largest_rel_diff_year100": 0.07515662097342707,
+   "first_year_any_bit": 46
+  },
+  "refund": {
+   "paths_any_bit": 200,
+   "paths_over_0p1pct_in_year100": 28,
+   "paths_over_0p1pct_in_any_year": 105,
+   "largest_rel_diff_year100": 1.0,
+   "first_year_any_bit": 46
+  },
+  "L": {
+   "paths_any_bit": 186,
+   "paths_over_0p1pct_in_year100": 15,
+   "paths_over_0p1pct_in_any_year": 21,
+   "largest_rel_diff_year100": 0.004362271478740709,
+   "first_year_any_bit": 46
+  },
+  "collected_fields_with_any_difference": [
+   "L_over_Lstar",
+   "L_pct_gdp",
+   "M2",
+   "M2b",
+   "median_payer",
+   "receipts_pct_gdp",
+   "receipts_x_income_tax",
+   "revenue_pct_wealth",
+   "wealth_growth_pct"
+  ],
+  "outcome_fields_differing": []
+ },
+ "per_path_gate: 200 vs 2 x 100": {
+  "receipts": {
+   "paths_any_bit": 0,
+   "paths_over_0p1pct_in_year100": 0,
+   "paths_over_0p1pct_in_any_year": 0,
+   "largest_rel_diff_year100": 0.0,
+   "first_year_any_bit": null
+  },
+  "refund": {
+   "paths_any_bit": 0,
+   "paths_over_0p1pct_in_year100": 0,
+   "paths_over_0p1pct_in_any_year": 0,
+   "largest_rel_diff_year100": 0.0,
+   "first_year_any_bit": null
+  },
+  "L": {
+   "paths_any_bit": 0,
+   "paths_over_0p1pct_in_year100": 0,
+   "paths_over_0p1pct_in_any_year": 0,
+   "largest_rel_diff_year100": 0.0,
+   "first_year_any_bit": null
+  },
+  "collected_fields_with_any_difference": [],
+  "outcome_fields_differing": []
+ },
+ "today vs per_path_gate, same 200 batch": {
+  "receipts": {
+   "paths_any_bit": 199,
+   "paths_over_0p1pct_in_year100": 82,
+   "paths_over_0p1pct_in_any_year": 102,
+   "largest_rel_diff_year100": 0.07515662097342724,
+   "first_year_any_bit": 46
+  },
+  "refund": {
+   "paths_any_bit": 199,
+   "paths_over_0p1pct_in_year100": 22,
+   "paths_over_0p1pct_in_any_year": 103,
+   "largest_rel_diff_year100": 1.0,
+   "first_year_any_bit": 46
+  },
+  "L": {
+   "paths_any_bit": 185,
+   "paths_over_0p1pct_in_year100": 15,
+   "paths_over_0p1pct_in_any_year": 22,
+   "largest_rel_diff_year100": 0.004362271478740709,
+   "first_year_any_bit": 46
+  },
+  "collected_fields_with_any_difference": [
+   "L_over_Lstar",
+   "L_pct_gdp",
+   "M2",
+   "M2b",
+   "median_payer",
+   "receipts_pct_gdp",
+   "receipts_x_income_tax",
+   "revenue_pct_wealth",
+   "wealth_growth_pct"
+  ],
+  "outcome_fields_differing": []
+ }
+}

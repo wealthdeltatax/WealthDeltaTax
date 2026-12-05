@@ -1,0 +1,74 @@
+{
+ "path": 59,
+ "milestones": {
+  "1e-12": {
+   "year": 77,
+   "call": "post:out",
+   "array": "hook.q.net_financial",
+   "line": 10,
+   "first": 1.0670558324322073,
+   "second": 0.07325468369491474,
+   "line_gross_wealth": 84.61639646444318,
+   "line_balances": {
+    "property": -5.898059818321144e-17,
+    "net_financial": 1.0670558324322073,
+    "physical": -3.957337929572091e-18,
+    "pension": 83.54934063201098
+   }
+  },
+  "1e-09": {
+   "year": 77,
+   "call": "post:out",
+   "array": "hook.q.net_financial",
+   "line": 10,
+   "first": 1.0670558324322073,
+   "second": 0.07325468369491474,
+   "line_gross_wealth": 84.61639646444318,
+   "line_balances": {
+    "property": -5.898059818321144e-17,
+    "net_financial": 1.0670558324322073,
+    "physical": -3.957337929572091e-18,
+    "pension": 83.54934063201098
+   }
+  },
+  "1e-06": {
+   "year": 77,
+   "call": "post:out",
+   "array": "hook.q.net_financial",
+   "line": 10,
+   "first": 1.0670558324322073,
+   "second": 0.07325468369491474,
+   "line_gross_wealth": 84.61639646444318,
+   "line_balances": {
+    "property": -5.898059818321144e-17,
+    "net_financial": 1.0670558324322073,
+    "physical": -3.957337929572091e-18,
+    "pension": 83.54934063201098
+   }
+  },
+  "0.001": {
+   "year": 77,
+   "call": "post:out",
+   "array": "hook.q.net_financial",
+   "line": 10,
+   "first": 1.0670558324322073,
+   "second": 0.07325468369491474,
+   "line_gross_wealth": 84.61639646444318,
+   "line_balances": {
+    "property": -5.898059818321144e-17,
+    "net_financial": 1.0670558324322073,
+    "physical": -3.957337929572091e-18,
+    "pension": 83.54934063201098
+   }
+  }
+ },
+ "seed": {
+  "year": 45,
+  "phases": 10,
+  "phase": 5,
+  "line": 13,
+  "family_value": 2220.2578382621864,
+  "class_total": 2220.2578382621873,
+  "f_minus_1": 4.440892098500626e-16
+ }
+}
