@@ -15,4 +15,4 @@ jobs:
       brief: 280c
       run_id: '47567807128'
       artifact: dust-trace-results
-      files: trace.json
+      files: run.log
