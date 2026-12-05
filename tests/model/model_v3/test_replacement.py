@@ -176,3 +176,35 @@ def test_revenue_needs_the_waterfall_and_wires_the_shares_into_m1d_m1e_p5_and_p3
     assert set(on['M1e']) == set('abcdefghi') and on['P5'].shape == (P, 9) and on['P3'].shape == (P,) and on['M1d'].shape == (T, P)
     assert on['repl']['T'][('six', 1.0)].shape == (P,) and on['repl']['political_n'].shape == (P,) if 'political_n' in on['repl'] else on['repl']['political_years'].shape == (P,)
     assert np.allclose(on['M1'], on['M1a'] + on['M1b'] + on['M1c'] - on['M1d'])
+
+
+SIX = list(BASE)[:6]                                                              # 276c: ascending by base receipts is e, f (5 pounds), b, c, d (10), a (20)
+
+
+def test_the_order_is_off_by_default_and_the_option_is_checked():
+    s = rp.check({}, list(BASE))
+    assert (s['order'], s['pace']) == ('parallel', 'pounds') and list(make().queue) == [4, 5, 1, 2, 3, 0]
+    for bad in (dict(order='x'), dict(pace='x'), dict(order='ascending', m=dict(a=0.0))):
+        with pytest.raises(ValueError):
+            rp.check(dict(bad, n_one=6), list(BASE))
+    assert rp.check(dict(order='ascending', n_one=6, m=dict(g=0.0)), list(BASE))['m'][6] == 0.0     # a phase-two tax may be kept out
+
+
+def test_ascending_at_the_share_pace_steps_one_tax_at_a_time_and_the_extra_cut_follows():
+    h = make(order='ascending', pace='share', x=0.5, extra='E0')
+    for t in range(4):
+        year(h, t)
+    assert np.allclose(h.PHI[:4, :6, 0], [[0, 0, 0, 0, .5, 0], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 1, .5], [0, 0, 0, 0, 1, 1]])
+    e = make(order='ascending', pace='share', x=0.1, extra='E1')
+    assert year(e, 0, surplus=8.0)[1][0] == pytest.approx(7.5) and np.allclose(e.PHI[0, :6, 0], [0, 0, 0, 0, 1, .6])
+
+
+def test_ascending_at_the_pound_pace_hands_the_parallel_pounds_over_in_the_order():
+    h = make(order='ascending', pace='pounds', x=0.1, extra='E0')
+    assert year(h, 0)[0][0] == pytest.approx(6.0) and np.allclose(h.PHI[0, :6, 0], [0, 0, 0, 0, 1, .2])   # 6 pounds: all of e, a fifth of f
+    for extra, phase in (('E0', 'sequential'), ('E1', 'sequential'), ('E1', 'simultaneous'), ('E2', 'sequential')):
+        p, a = (make(x=0.07, extra=extra, phase=phase, m=dict(g=.1, h=.1, i=.1), **k) for k in ({}, dict(order='ascending')))
+        for t in range(25):
+            got = [year(r, t, surplus=3.0 + t % 4) for r in (p, a)]
+            assert got[0][0][0] == pytest.approx(got[1][0][0], abs=1e-12) and got[0][1][0] == pytest.approx(got[1][1][0], abs=1e-12)
+        assert np.allclose(p.m1d(), a.m1d(), rtol=0, atol=1e-12) and np.allclose(p.phi_group(SIX), a.phi_group(SIX)) and not np.allclose(p.PHI, a.PHI)

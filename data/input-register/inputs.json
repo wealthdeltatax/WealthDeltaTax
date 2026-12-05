@@ -1709,7 +1709,7 @@
    "coverage": "Not a UK measurement: a design setting of the replacement rule, kept so the model reads it from the register. No UK data fix it.",
    "high": 0.1,
    "id": "I-D8o",
-   "input": "Replacement step `x`: share of the original receipts of each eligible tax cut a year (D8; replacement rule 208c)",
+   "input": "Replacement step `x`: share of the original receipts of each eligible tax cut a year (D8; replacement rule 208c). Under lever `retirement_order` = ascending (276c) the six are cut one at a time: at pace `pounds` the six together give these pounds, at pace `share` only the current tax steps by `x`",
    "judgement": true,
    "low": 0.01,
    "nulls": {},

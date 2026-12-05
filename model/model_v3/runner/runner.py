@@ -75,6 +75,7 @@ class Ctx:
     cache: dict
     arm: object = 'legacy'  # 'legacy' or 'household' (arm.build: a dict names the scenario): read by core_run
     fund: object = None     # fund_switches.setting (216c): None, every fund switch off
+    order: object = None    # fund_switches.order (276c): None, the replacement rule's parallel order
 
 
 @dataclass(frozen=True)
@@ -98,7 +99,7 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
     bill, income = bd.pack_deciles(pack)
     gdp_g = float(np.mean(rv.gdp_growth(pack, rt.real_series(pack)[0])))
     return Ctx(pack, reg, mp, tuple(tier1), frozenset(manifest_ids), frozenset(once), {i: float(reg[i].central) for i in ids}, rv.taxes(pack, mp['x2']['lines'], mp['parts']), bill, income,
-               one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {})
+               one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {}, order=fs.order(levers))
 
 
 def reads(ctx):

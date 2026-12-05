@@ -13,15 +13,19 @@ b_k(t) = b_k(0) GDP_t / GDP_0 (a fixed share of GDP; 209c adds the wealth-follow
 - EXTRA CUT from surplus, pro rata: Delta_phi = X / sum_k b_k(t) over the eligible taxes, a tax at 1 dropping out (water-filling). E0 none (`cap` false), E1 all surplus after the planned draw (`cap` true), E2 the
   mean of the last five years' surplus (`cap` false), E3 all of it, or none, by whether L after the planned draw still meets its *new* target max(L*, n (D + Delta + X)) (`cap` false; `n` is the waterfall's, spec section 6); unspent surplus stays in L. The extra cut needs the fill and no pause too.
 COUNCIL. m_k (default 1) and the phase rule: 'sequential' (the six first; phase two opens when Phi_six >= theta, tested again inside the extra cut) or 'simultaneous' (all nine).
-The smallest-first order is the existing M1e trigger, the comparator, not built here. Years are 1-based as elsewhere, 0 means never. Flows are billions of pounds, real, arrays (T, P).
+ORDER (276c, levers.json `retirement_order` and `retirement_pace`). 'parallel' (default): every eligible tax steps at once, as above. 'ascending': the phase-one taxes are cut one at a time, smallest base receipts
+first; phase two stays parallel. Pace 'pounds': a year's planned and extra cuts are the pounds the parallel rule gives the phase-one taxes, handed over in the order (a tax is finished before the next is touched),
+so D is the parallel rule's. Pace 'share': only the current tax is eligible and steps by m_k x of its own original receipts, so the six take about six times as long at the same x; extra cuts follow.
+This order is the replacement rule's alone: the M1e trigger (`revenue.retire`) is smallest first whatever the lever says. Years are 1-based as elsewhere, 0 means never. Flows are billions of pounds, real, arrays (T, P).
 """
 
 from __future__ import annotations
 
 import numpy as np
 
-DEFAULT = dict(m=None, x=0.05, p=0.75, theta=1.0, extra='E1', phase='sequential', n_one=6, n=0.0)
+DEFAULT = dict(m=None, x=0.05, p=0.75, theta=1.0, extra='E1', phase='sequential', n_one=6, n=0.0, order='parallel', pace='pounds')
 CASES = ('E0', 'E1', 'E2', 'E3')
+ORDERS, PACES = ('parallel', 'ascending'), ('pounds', 'share')
 TOL = 1e-9
 
 
@@ -32,6 +36,8 @@ def check(spec, names):
         raise ValueError(f'replacement spec out of range: x {s["x"]}, p {s["p"]}, theta {s["theta"]} (each in (0, 1])')
     if s['phase'] not in ('sequential', 'simultaneous') or s['extra'] not in CASES:
         raise ValueError(f"phase rule {s['phase']!r} (sequential or simultaneous), extra-cut case {s['extra']!r} (one of {CASES})")
+    if s['order'] not in ORDERS or s['pace'] not in PACES:
+        raise ValueError(f"retirement order {s['order']!r} (one of {ORDERS}), pace {s['pace']!r} (one of {PACES})")
     m = s['m'] or {}
     if set(m) - set(names):
         raise ValueError(f'council vector names a tax not in the base: {sorted(set(m) - set(names))}')
@@ -39,6 +45,8 @@ def check(spec, names):
     if (s['m'] < 0).any():
         raise ValueError('council multipliers are not negative')
     s['n_one'] = int(s['n_one'])
+    if s['order'] == 'ascending' and (s['m'][:s['n_one']] == 0).any():
+        raise ValueError('ascending order: a phase-one tax with multiplier 0 would never be finished and would hold back the order')
     if s['n'] < 0:
         raise ValueError('n (years of replacement demand L must hold) is not negative')
     return s
@@ -52,6 +60,7 @@ class Replacement:
         self.spec = check(spec, self.names)
         self.pct = np.array([float(v) for v in b.values()])
         self.gdp = np.asarray(gdp, float)
+        self.queue = np.argsort(self.pct[:self.spec['n_one']], kind='stable')                       # ascending: the phase-one taxes, smallest base receipts first
         T, P = self.gdp.shape
         K = len(self.names)
         self.phi, self.started, self.start_year = np.zeros((K, P)), np.zeros(P, bool), np.zeros(P, int)
@@ -65,11 +74,28 @@ class Replacement:
         return self.spec['extra'] == 'E1'
 
     def _open(self, phi):
-        """(K, P): the taxes a cut may reach now: below 1, and phase two only once Phi_six has reached theta (always under 'simultaneous')."""
+        """(K, P): the taxes a cut may reach now: below 1, and phase two only once Phi_six has reached theta (always under 'simultaneous'); ascending at the 'share' pace: of the phase-one taxes only the first unfinished."""
         n1, P = self.spec['n_one'], phi.shape[1]
         phi6 = (phi[:n1] * self.pct[:n1, None]).sum(axis=0) / self.pct[:n1].sum()
         op = np.ones(P, bool) if self.spec['phase'] == 'simultaneous' else phi6 >= self.spec['theta'] - TOL
-        return (phi < 1.0 - TOL) & np.vstack([np.ones((n1, P), bool), np.tile(op, (len(self.names) - n1, 1))])
+        el = (phi < 1.0 - TOL) & np.vstack([np.ones((n1, P), bool), np.tile(op, (len(self.names) - n1, 1))])
+        if self._ordered('share'):
+            taken = np.zeros(P, bool)
+            for i in self.queue:
+                el[i], taken = el[i] & ~taken, taken | el[i]
+        return el
+
+    def _ordered(self, pace):
+        return self.spec['order'] == 'ascending' and self.spec['pace'] == pace
+
+    def _hand_over(self, pounds, base, el):
+        """(n_one, P): the shares of the original that `pounds` (P,) buy of the eligible phase-one taxes, taken in the ascending order."""
+        step = np.zeros((self.spec['n_one'], base.shape[1]))
+        for i in self.queue:
+            take = np.minimum((1.0 - self.phi[i]) * base[i] * el[i], pounds)
+            step[i] = np.where(base[i] > TOL, take / np.where(base[i] > TOL, base[i], 1.0), 0.0)
+            pounds = pounds - take
+        return step
 
     def _base(self, t):
         return self.pct[:, None] / 100.0 * self.gdp[t][None, :]
@@ -77,7 +103,10 @@ class Replacement:
     def demand(self, t):
         """(D_t, Delta_t): the revenue already replaced, and the cost of the next planned step if it were made (213c's L* target reads it)."""
         base = self._base(t)
-        step = np.minimum(1.0 - self.phi, self.spec['m'][:, None] * self.spec['x']) * self._open(self.phi)
+        m, x, n1, el = self.spec['m'][:, None], self.spec['x'], self.spec['n_one'], self._open(self.phi)
+        step = np.minimum(1.0 - self.phi, m * x) * el
+        if self._ordered('pounds'):
+            step[:n1] = self._hand_over(x * (m[:n1] * base[:n1]).sum(axis=0) * el[:n1].any(axis=0), base, el)
         self.seen = (base, step)
         self.d, self.delta = (self.phi * base).sum(axis=0), (step * base).sum(axis=0)
         return self.d, self.delta
@@ -100,11 +129,17 @@ class Replacement:
         if extra is None:                                                                     # E2: the five-year mean of the surplus, never more than there is
             extra = np.minimum(self.SURPLUS[max(0, t - 4):t + 1].mean(axis=0), room)
         rem, spent = extra * go, np.zeros_like(extra)
+        n1 = s['n_one']
         for _ in range(len(self.names)):                                                      # water-filling: the same share of the original to every eligible tax, a tax at 1 drops out
             el = self._open(self.phi)
             w = (base * el).sum(axis=0)
+            if self._ordered('pounds'):                                                       # the phase-one taxes weigh as one block while any is unfinished, as in the parallel rule
+                w1 = base[:n1].sum(axis=0) * el[:n1].any(axis=0)
+                w = w1 + (base[n1:] * el[n1:]).sum(axis=0)
             dphi = np.where(w > TOL, rem / np.where(w > TOL, w, 1.0), 0.0)
             inc = np.minimum(1.0 - self.phi, dphi[None, :]) * el
+            if self._ordered('pounds'):
+                inc[:n1] = self._hand_over(dphi * w1, base, el)
             used = (inc * base).sum(axis=0)
             self.phi, rem, spent = self.phi + inc, rem - used, spent + used
         self.PHI[t], self.PAUSED[t], self.STARTED[t], self.PLANNED[t], self.EXTRA[t] = self.phi, paused, self.started, planned, spent

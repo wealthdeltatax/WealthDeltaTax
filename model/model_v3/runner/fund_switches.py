@@ -34,11 +34,15 @@ def design(ctx):
     return {**d, 's_b': val(ctx, 'I-D8g')} if 'I-D8g' in ctx.fund['rows'] else d
 
 
+def order(levers):   # 276c: the lever file's retirement order; None for 'parallel', the rule's default, so such a run and its record are as before
+    return None if levers['retirement_order'] == 'parallel' else dict(order=levers['retirement_order'], pace=levers['retirement_pace'])
+
+
 def repl(ctx):
     """208c's settings from the rows: the phase-two taxes' council multiplier `m` (I-D8p) and their base receipts (percent of GDP, the pack's receipts table); `n` is the waterfall's."""
     bases = {k: pk.lookup(ctx.pack, 'receipts', line=k)[0]['pct_gdp'] for k in ctx.fund['replacement']}
     return dict(x=val(ctx, 'I-D8o'), p=val(ctx, 'I-D8q'), theta=val(ctx, 'I-D8r'), extra=f'E{int(val(ctx, "I-D8s"))}', phase=('sequential', 'simultaneous')[int(val(ctx, 'I-D8t')) - 1],
-                m={k: val(ctx, 'I-D8p') for k in ctx.fund['replacement']}, bases=bases)
+                m={k: val(ctx, 'I-D8p') for k in ctx.fund['replacement']}, bases=bases, **(ctx.order or {}))
 
 
 def kw(ctx):
@@ -65,6 +69,8 @@ def label(ctx, household):
     if f is None:
         return None
     out = dict(mode=f['mode'], replacement=f['replacement'], rows={k: v for k, v in f['rows'].items()}, central=False, running_cost_bp=val(ctx, 'I-D8m') if f['mode'] == 'waterfall' else None)
+    if f['replacement'] and ctx.order:
+        out['retirement_order'] = dict(ctx.order)
     if f['replacement'] and val(ctx, 'I-D8s') == 1:
         out['limit_case'] = 'extra-cut case E1 (all surplus) is a limit case, not a central one (author, 2026-12-01)'
     if household and f['mode'] == 'waterfall':

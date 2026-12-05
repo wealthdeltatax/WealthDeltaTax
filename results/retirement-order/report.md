@@ -74,3 +74,7 @@ The growth patch adds gamma pp a year to every class's real gain, times the rece
 ## Tables
 
 `tables.md` (checks, boundaries with intervals, gaps, break-even), `table_all.csv` (every run: success with Wilson interval, fund failure, D at years 30, 50, 100, phi6 and phi9, years to complete the six, never-done share, reversals, growth), `boundary.csv`, `breakeven.csv`, `success_curves.csv`; `six-only/` the same for the six-only variants (`results.json` not kept; reproduce with `python -I results/retirement-order/ro.py --only-six --out DIR`).
+
+## Reproduction by the model option (276c, 2026-12-05)
+
+The lever is now real: `levers.json` `retirement_order` (`parallel`, the default, or `ascending`) and `retirement_pace` (`pounds` or `share`), read by the runner and applied in `core/replacement.py`. The statement above that no code reads it was true at 266c. `tests/model/model_v3/repro_266c.py` (50 paths, x 5 for `par` and `pounds`, x 15 for `share`, both growths, run by hand on the 276c branch; `test_retirement_order.py` runs it on Actions): the default equals `par` (0 per-path fields differ); `ascending` with `share` equals `S-asc` at x 15 and with `pounds` equals `M-asc` at x 5 (largest difference in D 0). Under the register's central extra-cut case E1, which 266c did not run, `pounds` equals `parallel` in D to 4.7e-13 % of GDP. The default run was also compared with `main` at 4c40276 (E0 and E1, both growths: 204 arrays, 0 differ). Nothing measured in 266c changes.
