@@ -1,6 +1,6 @@
 # 271: Price the state's risk in the taxpayer welfare comparison (WFR follow-up)
 
-- **Status:** review
+- **Status:** done; retired 2026-12-05 (PR 60; priced state risk: WDT is not cheapest for the taxpayer at supported prices; CGT with deferral, then consumption tax)
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3

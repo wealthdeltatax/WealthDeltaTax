@@ -1,6 +1,6 @@
 # 272: A stall detector that tells a real stall from noise (256c follow-up)
 
-- **Status:** ready
+- **Status:** done; retired 2026-12-05 (PR 55; best detector D5_n10_m8: 13% hold on in no-stall path-years, fund failure 0.0 to 0.3%, 33 years against 56; misses 30 to 49% of one-off falls)
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 3

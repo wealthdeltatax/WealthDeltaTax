@@ -2,7 +2,7 @@
 
 - **Status:** hold
 - **Agent:** none
-- **Needs:** 256c, 257c, 260c, 262c, 263c, 265c, 266c, 267c, 270c
+- **Needs:** 266c
 - **Length:** 3
 - **Author/date:** K. Ogata with the guru, 2026-12-04
 - **Depends on:** the briefs listed in Needs; their reports say which ideas worked

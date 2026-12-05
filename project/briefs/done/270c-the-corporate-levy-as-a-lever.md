@@ -1,6 +1,6 @@
 # 270: The corporate levy as a lever: yield, timing and who bears it
 
-- **Status:** ready
+- **Status:** done; retired 2026-12-05 (PR 57; corporate levy as a lever: boundary rises with yield (1.1%: 2.29 to 5.69 for 1 to 5% of GDP; 2.1%: 3.82 to 7.38); phasing with the retirement cuts it)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3

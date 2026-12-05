@@ -1,6 +1,6 @@
 # 269: A re-entry valve: temporary partial restoration of a retired tax in a long stall
 
-- **Status:** ready
+- **Status:** done; retired 2026-12-05 (PR 58; re-entry valve halves fund failure but leaves it above zero in every stall cell and fires in 28 to 32% of none paths; not worth its credibility cost)
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2

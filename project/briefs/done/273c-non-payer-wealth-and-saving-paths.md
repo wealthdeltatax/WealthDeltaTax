@@ -1,6 +1,6 @@
 # 273: Non-payer wealth and saving paths: who crosses the threshold, and are their savings enough (259c follow-up)
 
-- **Status:** review
+- **Status:** done; retired 2026-12-05 (PR 56; non-payer crossings add 3.6 to 6.3% to the net wealth base by year 30; omission not harmless for the base, second order for the boundary)
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3

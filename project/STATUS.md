@@ -9,12 +9,12 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 <!-- agents:start -->
 | Agent | Now | Next |
 |---|---|---|
-| Agent 1 (guru prime) | 268c waits for 266c, 270c; agents running 269c (2), 270c (3), 271c then 266c (4), 272c (5), 273c (6); 274c (declaration runs) waits for an agent; 275c (naming and docs refresh) waits for an agent | read 266c, 269c to 273c as they land; then release 268c |
-| Agent 2 | 269c (A re-entry valve) |  |
-| Agent 3 | 270c (The corporate levy as a lever) |  |
-| Agent 4 | 271c (Price the state's risk in the taxpayer wel…) | 266c |
-| Agent 5 | 272c (A stall detector that tells a real stall f…) |  |
-| Agent 6 | 273c (Non-payer wealth and saving paths) |  |
+| Agent 1 (guru prime) | 266c (agent 4, study on Actions, restart to read); 268c on hold until 266c retires; 274c, 275c wait for agents | read 266c; assign 274c, 275c; decide the combined council test (268c) |
+| Agent 2 | free |  |
+| Agent 3 | free |  |
+| Agent 4 | 266c (Does the order of retirement matter for gr…) |  |
+| Agent 5 | free |  |
+| Agent 6 | free |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
@@ -27,6 +27,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Full run 4 (46885921300) read 2026-12-02; full run 5 (47048793126) read 2026-12-03 and recorded in `results/final-run/2026-12-03-run5/`. No run open. 241c's `fast` 47048711124 and `speed` 47048757466 were started, not read.
 
 ## Recently done
+- 2026-12-05: 269c, 270c, 271c, 272c, 273c retired (PRs 58, 57, 60, 55, 56 merged). Results: a re-entry valve is not worth it (269c); the corporate levy lifts the boundary strongly, 4.86% of GDP equals one point of growth, and phasing it with the retirement cuts it (270c); priced for the state's risk, the WDT is not the cheapest system for the taxpayer: CGT with deferral then the consumption tax (271c); a persistence detector (8 of 10 years low) holds in 13% of calm years and gives zero fund failure at 33 years against 56 for 256c's rule, but misses 30 to 49% of one-off falls (272c); non-payers crossing the threshold add 3.6 to 6.3% to the wealth base by year 30 (273c). 266c (retirement order) is finished but its study run is on Actions, not read: restart agent 4 when the run is green.
 - 2026-12-04 (late): friction log triaged: 19 entries fixed or dropped and archived, 3 open (account skill copies, decisions.md overwrite guard, empty run-2 validation.md). Fixes: Auto-merge Touches now include the generated lane-plan files; code guide gained generated-file checklists, no commit during a model run, the two Actions-level tests; brief template says what each stage does at merge. Brief 275c written (run, branch and commit naming with a role tag; shorten and refresh skills, agent guides and housekeeping docs, removed text archived), no agent; needs the author's read before merge.
 - 2026-12-04: author ruled: keep all four slowdown statistics (263c); accepted the 267c recommendation, brief 274c written (declaration runs take consumption, verification hazard, Route A share; no agent yet). 260c's unchecked '9% of GDP' sentence removed from tables.py, tables.md and the report note (no numbers changed).
 - 2026-12-04 (night): 257c, 260c, 261c, 262c, 263c, 265c, 267c retired (PRs 45, 49, 51, 52, 50, 54, 53 merged). Results: G1 beats passive in 54 of 54 pairs (257c); the nine taxes take 110 years at the 217c design (260c); settling the pension lien in cash does not move the boundary (262c); funding-ratio pace FR3 and FR4 reach zero fund failure at a tail cost (263c); trimming rates after replacement not shown to help (265c); tolerant zone median 0.93 to 1.07 at 20m (267c). Author rulings: keep all four slowdown statistics for 263c (none gates); declaration_runs question (267c) open, author needs context. Open fix: 260c tables.md 9% of GDP sentence.
