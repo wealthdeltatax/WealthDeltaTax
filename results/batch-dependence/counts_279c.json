@@ -1,0 +1,293 @@
+{
+ "today": {
+  "200 vs 2 x 100": {
+   "receipts": {
+    "paths_any_bit": 0,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 0.0,
+    "first_year_any_bit": null
+   },
+   "refund": {
+    "paths_any_bit": 0,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 0.0,
+    "first_year_any_bit": null
+   },
+   "L": {
+    "paths_any_bit": 0,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 0.0,
+    "first_year_any_bit": null
+   },
+   "collected_fields_with_any_difference": [],
+   "outcome_fields_differing": []
+  },
+  "200 phase loop vs 200 phase batch": {
+   "receipts": {
+    "paths_any_bit": 0,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 0.0,
+    "first_year_any_bit": null
+   },
+   "refund": {
+    "paths_any_bit": 0,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 0.0,
+    "first_year_any_bit": null
+   },
+   "L": {
+    "paths_any_bit": 0,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 0.0,
+    "first_year_any_bit": null
+   },
+   "collected_fields_with_any_difference": [],
+   "outcome_fields_differing": []
+  },
+  "200 vs 200 paths each alone": {
+   "receipts": {
+    "paths_any_bit": 0,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 0.0,
+    "first_year_any_bit": null
+   },
+   "refund": {
+    "paths_any_bit": 0,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 0.0,
+    "first_year_any_bit": null
+   },
+   "L": {
+    "paths_any_bit": 39,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 1.4453051551981168e-15,
+    "first_year_any_bit": 43
+   },
+   "collected_fields_with_any_difference": [],
+   "outcome_fields_differing": []
+  }
+ },
+ "per_line_gate": {
+  "200 vs 2 x 100": {
+   "receipts": {
+    "paths_any_bit": 0,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 0.0,
+    "first_year_any_bit": null
+   },
+   "refund": {
+    "paths_any_bit": 0,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 0.0,
+    "first_year_any_bit": null
+   },
+   "L": {
+    "paths_any_bit": 0,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 0.0,
+    "first_year_any_bit": null
+   },
+   "collected_fields_with_any_difference": [],
+   "outcome_fields_differing": []
+  },
+  "200 phase loop vs 200 phase batch": {
+   "receipts": {
+    "paths_any_bit": 0,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 0.0,
+    "first_year_any_bit": null
+   },
+   "refund": {
+    "paths_any_bit": 0,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 0.0,
+    "first_year_any_bit": null
+   },
+   "L": {
+    "paths_any_bit": 0,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 0.0,
+    "first_year_any_bit": null
+   },
+   "collected_fields_with_any_difference": [],
+   "outcome_fields_differing": []
+  },
+  "200 vs 200 paths each alone": {
+   "receipts": {
+    "paths_any_bit": 0,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 0.0,
+    "first_year_any_bit": null
+   },
+   "refund": {
+    "paths_any_bit": 0,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 0.0,
+    "first_year_any_bit": null
+   },
+   "L": {
+    "paths_any_bit": 39,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 1.4453051551981168e-15,
+    "first_year_any_bit": 43
+   },
+   "collected_fields_with_any_difference": [],
+   "outcome_fields_differing": []
+  },
+  "alone, today vs this gate": {
+   "receipts": {
+    "paths_any_bit": 84,
+    "paths_over_0p1pct_in_year100": 48,
+    "paths_over_0p1pct_in_any_year": 65,
+    "largest_rel_diff_year100": 0.02345320053302117,
+    "first_year_any_bit": 47
+   },
+   "refund": {
+    "paths_any_bit": 78,
+    "paths_over_0p1pct_in_year100": 17,
+    "paths_over_0p1pct_in_any_year": 66,
+    "largest_rel_diff_year100": 0.6632623724185306,
+    "first_year_any_bit": 51
+   },
+   "L": {
+    "paths_any_bit": 70,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 0.0004207115143786495,
+    "first_year_any_bit": 51
+   },
+   "collected_fields_with_any_difference": [
+    "L_over_Lstar",
+    "L_pct_gdp",
+    "M2",
+    "M2b",
+    "median_payer",
+    "receipts_pct_gdp",
+    "receipts_x_income_tax",
+    "revenue_pct_wealth",
+    "wealth_growth_pct"
+   ],
+   "outcome_fields_differing": []
+  }
+ },
+ "per_path_gate": {
+  "200 vs 2 x 100": {
+   "receipts": {
+    "paths_any_bit": 0,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 0.0,
+    "first_year_any_bit": null
+   },
+   "refund": {
+    "paths_any_bit": 0,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 0.0,
+    "first_year_any_bit": null
+   },
+   "L": {
+    "paths_any_bit": 0,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 0.0,
+    "first_year_any_bit": null
+   },
+   "collected_fields_with_any_difference": [],
+   "outcome_fields_differing": []
+  },
+  "200 phase loop vs 200 phase batch": {
+   "receipts": {
+    "paths_any_bit": 0,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 0.0,
+    "first_year_any_bit": null
+   },
+   "refund": {
+    "paths_any_bit": 0,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 0.0,
+    "first_year_any_bit": null
+   },
+   "L": {
+    "paths_any_bit": 0,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 0.0,
+    "first_year_any_bit": null
+   },
+   "collected_fields_with_any_difference": [],
+   "outcome_fields_differing": []
+  },
+  "200 vs 200 paths each alone": {
+   "receipts": {
+    "paths_any_bit": 0,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 0.0,
+    "first_year_any_bit": null
+   },
+   "refund": {
+    "paths_any_bit": 0,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 0.0,
+    "first_year_any_bit": null
+   },
+   "L": {
+    "paths_any_bit": 39,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 1.4453051551981168e-15,
+    "first_year_any_bit": 43
+   },
+   "collected_fields_with_any_difference": [],
+   "outcome_fields_differing": []
+  },
+  "alone, today vs this gate": {
+   "receipts": {
+    "paths_any_bit": 0,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 0.0,
+    "first_year_any_bit": null
+   },
+   "refund": {
+    "paths_any_bit": 0,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 0.0,
+    "first_year_any_bit": null
+   },
+   "L": {
+    "paths_any_bit": 0,
+    "paths_over_0p1pct_in_year100": 0,
+    "paths_over_0p1pct_in_any_year": 0,
+    "largest_rel_diff_year100": 0.0,
+    "first_year_any_bit": null
+   },
+   "collected_fields_with_any_difference": [],
+   "outcome_fields_differing": []
+  }
+ }
+}

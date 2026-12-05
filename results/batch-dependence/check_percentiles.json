@@ -1,0 +1,52 @@
+{
+ "receipts_pct_gdp": {
+  "largest absolute change of a P10/P50/P90": 0.0734809875488267,
+  "that value before": 27.974892234802248,
+  "largest relative change of a P10/P50/P90": 0.003685085765193484
+ },
+ "replaced_x_income_tax": {
+  "largest absolute change of a P10/P50/P90": 0.0,
+  "that value before": 9.5518866146449e-05,
+  "largest relative change of a P10/P50/P90": 0.0
+ },
+ "L_pct_gdp": {
+  "largest absolute change of a P10/P50/P90": 0.8980468749996362,
+  "that value before": 10572.234375000002,
+  "largest relative change of a P10/P50/P90": 0.00017375462771829906
+ },
+ "L_over_Lstar": {
+  "largest absolute change of a P10/P50/P90": 0.18968429565428835,
+  "that value before": 75.20824737548828,
+  "largest relative change of a P10/P50/P90": 0.0037747259620369575
+ },
+ "D_pct_gdp": {
+  "largest absolute change of a P10/P50/P90": 0.0,
+  "that value before": 0.010125000029802322,
+  "largest relative change of a P10/P50/P90": 0.0
+ },
+ "M2": {
+  "largest absolute change of a P10/P50/P90": 0.003449678421020508,
+  "that value before": 1.1951518058776855,
+  "largest relative change of a P10/P50/P90": 0.005438272712426463
+ },
+ "M2b": {
+  "largest absolute change of a P10/P50/P90": 0.42709655761718324,
+  "that value before": 44.61162490844727,
+  "largest relative change of a P10/P50/P90": 0.009573660643244402
+ },
+ "median_payer": {
+  "largest absolute change of a P10/P50/P90": 0.005948692560195812,
+  "that value before": 0.8395312249660494,
+  "largest relative change of a P10/P50/P90": 0.007085731159596091
+ },
+ "M4c_y100_p50": {
+  "largest absolute change of a P10/P50/P90": 0.0,
+  "that value before": 396.995361328125,
+  "largest relative change of a P10/P50/P90": 0.0
+ },
+ "revenue_pct_wealth": {
+  "largest absolute change of a P10/P50/P90": 0.00013390183448791504,
+  "that value before": 0.7648280560970306,
+  "largest relative change of a P10/P50/P90": 0.00017507442806325015
+ }
+}
