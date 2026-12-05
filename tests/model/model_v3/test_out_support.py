@@ -2,6 +2,7 @@
 import numpy as np
 import pytest
 
+from model_v3.core import support as U
 from model_v3.runner import out_support as S, runner as R
 from test_runner import SPEC, ctx, lv, out, tier1  # noqa: F401  (the fixtures)
 
@@ -37,6 +38,12 @@ def test_the_zone_contains_alpha_one_and_c1_is_zero_there(ev, cells):
     z, c = ev['support']['decl']['zone'], ev['support']['decl']['M7c']
     assert np.all(z['lo'] <= 1.0) and np.all(z['hi'] >= 1.0) and np.all(c['a100'] == 0.0)
     assert cells['O7'][('single', (), None)][1] <= 1.0 <= cells['O7'][('single', (), None)][2]
+
+
+def test_274c_the_legacy_arm_curve_stays_the_bare_line(ctx, ev):
+    raw, al = R.core_run(ctx, ctx.centre, SPEC, *G()), [a for _, a in S.ALPHA]
+    bare = U.declaration_curve(U.declaration_runs(raw.rate, raw.g[:raw.base.G + 1], float(ctx.reg['I-D14h'].central), al), al)[0][1]
+    assert raw.c > 0 and np.allclose(ev['support']['decl']['M7c']['a075'], bare, atol=1e-12)
 
 
 def test_m9_is_m1_less_x_and_the_cap_outputs_are_sane(cells):

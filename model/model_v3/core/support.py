@@ -14,7 +14,7 @@ Refund = tau x loss and the envelope resets at death are the kernel's (kernel.py
 Welfare is a certainty equivalent over a set of paths, so a function returns one value per call (per line), not one per path: the runner calls
 it once per block of paths (a level 2 draw) and summarises across blocks.
 
-M7 is read on a Route C line over N holding years, then a sale year in which alpha drops out (the declared value falls to the true value). The
+M7 is read on a Route C line over N holding years (with the run's consumption, verification hazard and Route A share when the caller passes them, 274c), then a sale year in which alpha drops out (the declared value falls to the true value). The
 kernel's post-surrender basis leaves nothing to settle after the sale (the declared value equals the new basis), so there is no settlement loop.
 Net is credited tax paid minus credited refunds over the whole run, in pounds; TW(1) is the terminal wealth of the honest line (alpha = 1).
 M13 compares four systems on the same paths and payers: each comparator's rate is solved so that its mean lifetime revenue per adult equals the
@@ -35,12 +35,15 @@ SYSTEMS = ('income_tax_gains', 'stock_wealth_tax', 'consumption_tax')   # the co
 # M7, M7c to M7e: the declaration curve
 # ─────────────────────────────────────────────────────────────
 
-def declaration_runs(rate_fn, g, V0, alphas):
-    """One Route C line per (alpha, path). g is (N + 1, P): N holding years then the sale year. Returns arrays (A, P): net, refunds, tw."""
+def declaration_runs(rate_fn, g, V0, alphas, consumption=0.0, lam_C=0.0, v0_share_C=1.0, **book_kw):
+    """One line per (alpha, path). g is (N + 1, P): N holding years then the sale year. Returns arrays (A, P): net, refunds, tw.
+    consumption (share of net worth a year) and lam_C (the Route C verification hazard) are the run's settings of I-D14c and I-D14a; v0_share_C is the
+    Route C share of V0, the rest Route A (declared at the true price, no alpha). The defaults (0, 0, 1) are the bare Route C line of M7; book_kw reaches run_lines."""
     g, alphas = np.asarray(g, float), np.asarray(alphas, float)
     N, P, A = g.shape[0] - 1, g.shape[1], len(alphas)
     gm = np.tile(g, (1, A))                                       # line a * P + p
-    book = K.run_lines(rate_fn, gm[:N], {'C': V0}, alpha_C=np.repeat(alphas, P), n=A * P)
+    v0 = {'C': v0_share_C * V0} | ({'A': (1.0 - v0_share_C) * V0} if v0_share_C < 1.0 else {})
+    book = K.run_lines(rate_fn, gm[:N], v0, consumption=consumption, alpha_C=np.repeat(alphas, P), lam_C=lam_C, n=A * P, **book_kw)
     K.step_year(book, rate_fn, 1.0, gm[N], 0.0, alpha_C=1.0)      # the sale: alpha drops out
     shape = lambda x: x.reshape(A, P)
     return {'net': shape(book.paid - book.refunded), 'refunds': shape(book.refunded), 'tw': shape(book.family_true())}
