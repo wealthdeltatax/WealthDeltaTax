@@ -43,3 +43,9 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Happened: Status review needed the lane plan regenerated outside Touches (fourth time); `stall.py` loaded its own copy of the council driver (reused `st.ct`); the lever is dead.
 - Cost: no auto-merge; one debug round.
 - Status: open (lane-plan rule fixed by 275c; stall.py note in 272c; dead lever: brief-suggestions)
+
+### 2026-12-05 · 274c · code
+- Instruction: AGENTS.md "Finishing a brief" step 1 (dispatch rough-run and timing-check) and the change-report step "paste the report into the brief's Implementation notes".
+- Happened: two dispatches of the model-checks workflow on one branch share the per-ref standard-checks group, so the second cancelled the first run's standard-checks job (the first run then reads cancelled although its rough-run job passed). This brief has no Implementation notes section and Touches excludes the brief file.
+- Cost: a few minutes working out why the run read cancelled; the report goes in the pull request instead of the brief.
+- Suggest: say to dispatch rough-run alone, read it, then timing-check; or let the report go in the pull request.
