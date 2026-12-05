@@ -36,13 +36,26 @@ Change report as in `AGENTS.md`, with the Actions run ids.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** step 1 (`results/corporate-levy/treatment.md`); driver `levy.py` (yield, timing a, b, c, incidence by `council_two.DELTA`; the levy path passed through a run-time stand-in for the scalar `levy`, nothing edited under `model/`), `tables.py`, workflow `corporate-levy.yml`; a reduced local run: both checks 0 (the constant levy equals the 255c point: 0 leaves differ; the array route equals the scalar route: 0 arrays differ)
-- **Next:** read the study run with a `-read` workflow, write `results/corporate-levy/report.md` and the change report, merge when `standard-checks` is green
-- **Decisions:** timing d (v2 equity-price form) not run: the derivation is not in the repo to port; timing c is L x GDP^(eps - 1), eps 0.5 and 1.5 (eps 1.0 is the constant form); timing b iterates 3 passes from the constant-levy retirement years; incidence uses the Round 8 net financial wealth 1,915 bn over gdp0 (0.866) as a constant ratio; passive rule P0, scenario none
-- **Gotchas:** the levy over M1a + M1b + M1c can exceed 100% when M1c is negative, so the gross share M1a + M1b is reported too
+- **Done:** step 1 (`treatment.md`), driver, tables, workflow, study run 47415419120 and read run 47488812119 read; `report.md`, `tables.md`, `cases.csv` committed
+- **Next:** merge when `standard-checks` is green on the head commit
+- **Decisions:** timing d not run (derivation not in the repo); timing c is L x GDP^(eps - 1), eps 0.5 and 1.5; timing b 3 passes; incidence at a fixed 0.866 NFW over GDP; one seed
+- **Gotchas:** the P14 header in `tables.md` relabelled by hand (editing `tables.py` would restart the study); levy over M1a + M1b + M1c exceeds 100% when M1c is negative
 - **Resume:** branch brief/270-corporate-levy
 - **Not run:** rough, model suites (nothing under model/)
-- **Runs:** corporate-levy study 47415419120 (20 cases, 2 growths; 200 and 1,000 paths), started, not read; artifact `corporate-levy-results`
-- **State:** study run 47415419120 started, not read; the report and change report are written after it is read
+- **Runs:** study 47415419120 (read, success), read run 47488812119 (read)
+- **State:** done, waiting for standard-checks
 <!-- progress:end -->
+
+### Change report
+- Task: 270c, the corporate levy as a lever: yield, timing, incidence
+- Files changed: `results/corporate-levy/` (levy.py, tables.py, tables.md, cases.csv, report.md, treatment.md); `.github/workflows/corporate-levy.yml`, `corporate-levy-read.yml`; this brief
+- What is different now: a study; nothing under `model/`
+- New or changed interfaces: none
+- Acceptance criteria: (1) treatment confirmed from code, `treatment.md`; (2) yield sweep 0 to 5.0% of GDP at 1.1% and 2.1% growth: boundary 1.1%: <2, 2.29, 3.40, 3.94, 4.77, 5.69; 2.1%: 2.65, 3.82, 5.52, >6, 7.38, >8; the 255c point reproduced exactly (0 differing leaves, both growths); (3) timing: phased with the retirement 3.40 to <2 (1.1%) and 5.52 to 3.42 (2.1%), GDP^0.5 and GDP^1.5 in the report, d not run; (4) incidence b 0 to 1 at levy 2.82 and 4.2; at 2.1% b about 0.41 cancels the higher levy, at 1.1% not within b 1; (5) break-evens: 4.86% of GDP equals one point of growth; six replace in 20 years (schedule) on 99.5% to 100% of paths from 2.82%
+- Deviations from the brief: one seed; timing d not run; "19 years" not reachable (20-year schedule); timing b approximate
+- Risks / follow-ups: three seeds for the headline levy points; the NFW ratio fixed in the incidence; the v2 equity-price timing form
+- Instruction friction: none new
+- Verification: no local tests (AGENTS.md Tests rule 2); two reduced local runs of the driver; study and read runs read; `check_agent_docs.py` and `build_lane_plan.py --check` run; `standard-checks` started by the pull request, not read
+- Overview sections likely needing an update: none
+- Commit / branch: brief/270-corporate-levy; merge pending `standard-checks`
 
