@@ -1,7 +1,9 @@
 """281c: the WFR extension (follow-up to 259c and 271c). Nothing under `model/`; `results/welfare-check/wfr.py` and `results/welfare-risk/risk.py` are imported and used unchanged.
 
-STAGE 0 (neutral check). With both options off (the new kind installed but not asked for) the imported 259c and 271c main programmes are run again, their table scripts applied, and every table file compared with the committed one
-  (the commit hash in the 271c table header is the only text masked). Any difference stops the run (exit 1) and names the file and line.
+STAGE 0 (neutral check). With both options off (the new kind installed but not asked for) the imported 259c and 271c main programmes are run again, their table scripts applied, and every table file compared byte for byte with
+  the committed one (the commit hash in the table headers is the only text masked). Each is run in a child process on the numerics path that made its committed files: 259c with the CPU's own path (its files came from an AVX-512
+  machine, before the repo pinned the path), 271c with NPY_DISABLE_CPU_FEATURES=X86_V4. Any difference stops the run (exit 1) and names the file and lines. One exception, written into the output: on a machine without AVX-512
+  259c's own path does not exist; there the 259c files may differ in rounding only (same text, every number within 1e-12) and the run goes on, marked "rounding only", not "identical".
 A. CGT WITH A DEATH UPLIFT (`cgt_uplift`). A share phi of the holding is realised each year, pro rata, losses lost, exactly as 259c's `cgt`, in all N years; the gain still unrealised at the horizon is forgiven (no tax), the one-life
   frame's version of death. 259c's `cgt` realises all of it in year N instead. phi 0, 0.03, 0.10; phi 0 raises nothing.
 B. RISK PRICED PER SYSTEM. x = PV of a system's net receipts on a path / its mean over paths; y = PV of the market return, M = sum_t d^t (R_t - 1) (a constant unit holding, independent of any tax) / its mean; d = 1 / 1.01.
@@ -16,6 +18,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--out', default='results/welfare-extension')
 ap.add_argument('--smoke', action='store_true')
 ap.add_argument('--no-stage0', action='store_true')
+ap.add_argument('--stage0-child', choices=('259c', '271c'), help=argparse.SUPPRESS)
 ARG = ap.parse_args()
 
 sys.argv = ['risk.py']                                            # risk.py parses the command line at import: it gets its own defaults (20,000 paths, 200 draws)
@@ -177,27 +180,58 @@ def strip(o):
 
 
 # ---- stage 0 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+NUMBER = re.compile(r'[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?')
+
+
+def rounding_only(old, new):
+    """Same lines and same text between the numbers, and every pair of numbers within 1e-12; returns (bool, largest difference)."""
+    if len(old) != len(new):
+        return False, None
+    worst = 0.0
+    for a, b in zip(old, new):
+        if a != b:
+            if NUMBER.sub('#', a) != NUMBER.sub('#', b):
+                return False, None
+            worst = max([worst] + [abs(float(x) - float(y)) for x, y in zip(NUMBER.findall(a), NUMBER.findall(b))])
+    return worst <= 1e-12, worst
+
+
+def stage0_child(brief, out):
+    if brief == '259c':
+        sys.argv = ['wfr.py', '--out', out]
+        wfr.main()
+    else:
+        risk.A.out = out
+        risk.main()
+
+
 def stage0(out):
     res, bad = {}, []
-    for brief, mod, folder, files in (('259c', wfr, 'results/welfare-check', ('tables.md', 'headline.csv', 'sweep.csv')), ('271c', risk, 'results/welfare-risk', ('tables.md', 'sweep.csv', 'flips.csv'))):
+    for brief, folder, files in (('259c', 'results/welfare-check', ('tables.md', 'headline.csv', 'sweep.csv')), ('271c', 'results/welfare-risk', ('tables.md', 'sweep.csv', 'flips.csv'))):
         d = os.path.join(out, 'stage0', brief)
         os.makedirs(d, exist_ok=True)
         t0 = time.time()
-        if brief == '259c':
-            sys.argv = ['wfr.py', '--out', d]
-        else:
-            risk.A.out = d
-        mod.main()
-        subprocess.run([sys.executable, '-I', f'{folder}/tables.py', d], check=True)
+        env = {k: v for k, v in os.environ.items() if k != 'NPY_DISABLE_CPU_FEATURES'}
+        if brief == '271c':
+            env['NPY_DISABLE_CPU_FEATURES'] = 'X86_V4'
+        own_path = True
+        if brief == '259c':                                       # asked of a process with the child's environment: the parent has X86_V4 switched off
+            own_path = subprocess.run([sys.executable, '-I', '-c', "from numpy._core._multiarray_umath import __cpu_features__ as c; print(int(c.get('X86_V4', c.get('AVX512F', False))))"], env=env, capture_output=True, text=True, check=True).stdout.strip() == '1'
+        subprocess.run([sys.executable, '-I', os.path.abspath(__file__), '--stage0-child', brief, '--out', d], env=env, check=True)
+        subprocess.run([sys.executable, '-I', f'{folder}/tables.py', d], env=env, check=True)
         for f in files:
             old, new = (open(os.path.join(p, f), encoding='utf-8').read() for p in (folder, d))
             old, new = (re.sub(r'commit [0-9a-f]{7,40}', 'commit -', s).splitlines() for s in (old, new))
             diff = [l for l in difflib.unified_diff(old, new, lineterm='', n=0)]
-            res[f'{brief}/{f}'] = dict(lines=len(old), differing=sum(l[:1] in '+-' and l[:3] not in ('+++', '---') for l in diff))
+            r = dict(lines=len(old), differing=sum(l[:1] in '+-' and l[:3] not in ('+++', '---') for l in diff) // 2, result='identical')
             if diff:
-                bad.append(f'{brief}/{f}')
-                print('\n'.join(diff[:40]), flush=True)
-        print(f'stage 0 {brief}: {time.time() - t0:.0f} s', {k: v for k, v in res.items() if k.startswith(brief)}, flush=True)
+                ok, worst = rounding_only(old, new)
+                r.update(result='rounding only' if ok else 'DIFFERS', largest_difference=worst)
+                print('\n'.join(diff[:20]), flush=True)
+                if own_path or not ok:
+                    bad.append(f'{brief}/{f}')
+            res[f'{brief}/{f}'] = r | dict(own_numerics_path=own_path)
+        print(f'stage 0 {brief} (own numerics path: {own_path}): {time.time() - t0:.0f} s', {k: v for k, v in res.items() if k.startswith(brief)}, flush=True)
     return res, bad
 
 
@@ -225,7 +259,7 @@ def main():
         s0, bad = stage0(ARG.out)
         if bad:
             sys.exit('STAGE 0 FAILED: ' + ', '.join(bad))
-        print('stage 0: zero differences', flush=True)
+        print('stage 0:', ', '.join(f'{k} {v["result"]}' for k, v in s0.items()), flush=True)
     wfr.HIST = wfr.jst_capital_tr()
     rho_model = wfr.m2_proxy()[1] / 100.0
     cs = wfr.cases(rho_model)
@@ -304,7 +338,8 @@ def tables(J, out):
     name = lambda s: 'none reachable' if s is None else LABEL[s]
     sp = lambda x: '; '.join(f'{name(n)} {a:g} to {b:g}' for n, a, b in x)
     md = [f"# 281c tables ({J['paths']} paths, B = {J['boot']}, commit {J['commit']}; gamma 2; certainty-equivalent wealth over 30 years against no tax, bp; negative = worse for the taxpayer; model revenue level {100 * J['rho_model']:.3f}% of wealth a year)\n"]
-    md.append('## Stage 0 and checks\n\n' + (table(['file', 'lines', 'differing lines'], [[k, v['lines'], v['differing']] for k, v in J['stage0'].items()]) if J['stage0'] else 'stage 0 not run\n') +
+    md.append('## Stage 0 and checks\n\n' + (table(['file', 'lines', 'differing lines', 'result', 'largest numeric difference', "run on the file's own numerics path"],
+                                                   [[k, v['lines'], v['differing'], v['result'], f"{v.get('largest_difference') or 0:.1e}", v['own_numerics_path']] for k, v in J['stage0'].items()]) if J['stage0'] else 'stage 0 not run\n') +
               '\n' + table(['check (max abs difference)', 'value'], [[k, f'{v:.1e}'] for k, v in J['checks'].items()] + [['rates here against risk.one (271c) at theta 0.5', f"{J['rates_vs_271c']:.1e}"], ['uplift revenue on a rate grid above that at 99%', f"{J['uplift_revenue_above_top_rate']:.1e}"]]))
     md.append('## A. One price for all systems (271c convention): rate and CEW [95%]\n')
     for (cn, k), c in cells.items():
@@ -379,4 +414,4 @@ def tables(J, out):
 
 
 if __name__ == '__main__':
-    main()
+    stage0_child(ARG.stage0_child, ARG.out) if ARG.stage0_child else main()
