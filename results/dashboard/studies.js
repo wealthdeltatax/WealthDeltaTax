@@ -1,7 +1,7 @@
 /* ---- 258c: the study tabs and the full-run slot. Source: results/dashboard/studies.js, inlined by build.py between the STUDIES markers.
    Every number comes from D.studies, which build.py copies from the csv of each study (studies.py checks every cell against the file). A number in a table carries data-t (table), data-c (column) and data-v (the file's value) so the headless check can compare. ---- */
 const ZD=D.studies||{tables:{},runs:[]},ZC={},Zt=id=>ZC[id]||(ZC[id]=ZD.tables[id].rows.map(r=>{const o={};ZD.tables[id].cols.forEach((c,i)=>o[c]=r[i]);return o}));
-const ZS={src:'ct',gs:50,adv:'none',x:5,ccode:1,hx:5,p2x:5,ix:5,ldx:'base',a:null,b:null,rk:'rev',rsch:'S_central',rhz:'short'};
+const ZS={src:'ct',gs:50,adv:'none',x:5,ccode:1,hx:5,p2x:5,ix:5,ldx:'base',cr:null,cc:'council',ca:'none',a:null,b:null,rk:'rev',rsch:'S_central',rhz:'short'};
 const ZPAL=[COL,C2,C3,C4,'var(--fg)','var(--mut)','var(--bad)','#8a6d00'],ZDASH=['','7 4','2 3','9 3 2 3'];
 const Zpc=v=>v==null?'–':(100*v).toFixed(1),Zf=v=>v==null?'–':(Math.abs(v)>=100?v.toFixed(0):v.toPrecision(3)),Zg=v=>v==null?'–':(v<0?'−':'')+Math.abs(v).toFixed(2),Zp0=v=>v==null?'–':(100*v).toFixed(0);
 const Zn=(t,c,v,f,a)=>({t,c,v,txt:(v==null?'–':(f||Zf)(v))+(v!=null&&a?a:'')});
@@ -227,8 +227,30 @@ function Zrmeta(par,r,tag){
  const v=r.record,sha=v.sha_stated?(v.sha_stated===r.sha256?'the record\'s sha256 equals the file\'s':'the record states a different sha256 ('+v.sha_stated+')'):'the record states no sha256';
  st_.innerHTML='<b>'+flag+'</b>'+(r.readme_status?' ('+r.readme_status+')':'')+' · validator: '+(v.validator||(v.has_validation?'no verdict found in validation.md':'no validation.md in the folder'))+' · '+sha+(r.failed.length?'<br>failed grid points: '+r.failed.map(s=>s.split(':')[0]).join(', '):'');
  par.appendChild(st_)}
+/* 268c: the council-scenario runs, labelled, below the model's full runs. Cells are the record's own numbers (results/final-run/<folder>/council.json). */
+const ZCC={council:'council',P0:'passive base',G1:'pace governor alone',P0par:'passive, all taxes at once'},ZCA={none:'base',A1:'zero growth, years 30 to 49',A2:'30% fall, year 40',A3:'slow growth, years 20 to 59',A4:'two 20% falls'};
+const ZCM={years_six:'years to replace the six taxes',years_nine:'years to replace the nine taxes',calendar_year_six:'reform year the six are done',calendar_year_nine:'reform year the nine are done',L_pct_gdp:'long reserve, % of GDP',L_over_Lstar:'long reserve over its target',replaced_six:'share of the six replaced',replaced_nine:'share of the nine replaced',D_pct_gdp:'revenue replaced, % of GDP',receipts_pct_gdp:'receipts, % of GDP',receipts_x_income_tax:'receipts, multiple of income tax today',replaced_x_income_tax:'revenue replaced, multiple of income tax today',hold_share:'share of years the stall hold is on',P14_unmet_years:'unmet years',P14_unmet_share:'unmet share of committed',P14_unmet_pct_gdp_years:'shortfall, % of GDP times years',P14_first_unmet_year:'first unmet year',P14_unmet_last30_share:'share of the last 30 years unmet',P14_committed_pct_gdp_years:'committed, % of GDP times years',M2:'wealth-tax equivalent, % of wealth, by decade',M2b:'income-tax equivalent, % of income, by decade',median_payer:'median payer, % of wealth, by decade',M2_short:'wealth-tax equivalent, % of wealth, short horizon',M2b_short:'income-tax equivalent, % of income, short horizon',median_payer_short:'median payer, % of wealth, short horizon',revenue_pct_wealth:'receipts as a share of wealth, %',wealth_growth_pct:'wealth growth, % a year'};
+const Zcm=k=>{if(ZCM[k])return ZCM[k];const m=/^M4([bc])_y(\d+)_(\w+)$/.exec(k);return m?'non-payer saving, '+(m[1]==='b'?'% of income, decile '+m[3].slice(1):'pounds a month, percentile '+m[3].slice(1))+', year '+m[2]:k};
+function Zcouncilruns(v){
+ const R=ZD.council||[];if(!R.length)return;
+ const c=Zcard(v,'Council-scenario runs');
+ note(c,'A separate study, not the model\'s full run: its own measures, 10,000 paths each. One tax retired at a time, with a pace governor and a stall hold. Success is the share of paths with no unmet committed replacement. Report: results/council-scenario/report.md.');
+ if(!R.some(r=>r.folder===ZS.cr))ZS.cr=R[0].folder;
+ Zsel(c,'run',R.map(r=>[r.folder,r.label]),ZS.cr,x=>{ZS.cr=x;render()});
+ const r=R.find(q=>q.folder===ZS.cr);
+ note(c,r.folder+' · run '+(r.run_id||'not listed')+' · commit '+(r.commit||'not listed')+' · seed '+r.seed+' · '+r.paths+' paths · yearly cut '+r.x+'% of one tax · file sha256 '+r.sha256.slice(0,16));
+ const sh=(cs,a,m)=>r.shares.find(q=>q[0]===cs&&q[1]===a&&q[2]===m),cell=(key,val,txt)=>({t:'council',c:r.folder+'|'+key,v:val,txt});
+ const pc=v=>(100*v).toFixed(1);
+ Ztab(c,['case','scenario','paths with no unmet year, % (95% interval)','fund failure, % (95% interval)'],Object.keys(ZCC).flatMap(cs=>Object.keys(ZCA).map(a=>{const p=sh(cs,a,'political_failure'),f=sh(cs,a,'fund_failure');
+  return [ZCC[cs],ZCA[a],cell(cs+'|'+a+'|ok',p[3],pc(1-p[3])+' ('+pc(1-p[5])+' to '+pc(1-p[4])+')'),cell(cs+'|'+a+'|fund',f[3],pc(f[3])+' ('+pc(f[4])+' to '+pc(f[5])+')')]})));
+ Zsel(c,'case',Object.entries(ZCC),ZS.cc,x=>{ZS.cc=x;if(x!=='council')ZS.ca='none';render()});
+ if(ZS.cc==='council')Zsel(c,'scenario',Object.entries(ZCA),ZS.ca,x=>{ZS.ca=x;render()});
+ const fv=x=>x==null?'–':x===0?'0':Math.abs(x)>=1000?Math.round(x).toLocaleString('en-GB'):x.toPrecision(3);
+ Ztab(c,['measure','year','tenth percentile','median','mean','ninetieth percentile','paths where not reached or not defined, %'],(r.rows[ZS.cc+'|'+ZS.ca]||[]).map(q=>{const k=ZS.cc+'|'+ZS.ca+'|'+q[0]+'|'+(q[1]==null?'':q[1]);
+  return [Zcm(q[0]),q[1]==null?'':String(q[1]),...[2,3,4,5].map(j=>cell(k+'|'+j,q[j],fv(q[j]))),cell(k+'|6',q[6],q[6]==null?'–':(100*q[6]).toFixed(0))]}));
+}
 function vRuns(v){
- const R=ZD.runs;if(!R.length){note(v,'No results/final-run/*/outputs.json in this build.');return}
+ const R=ZD.runs;if(!R.length){note(v,'No results/final-run/*/outputs.json in this build.');Zcouncilruns(v);return}
  H(v,'p','Every full run found in results/final-run when the page was built. Pick one or two; a run that is not the baseline is flagged. A new run needs only a new folder with its outputs.json (and, for the record, run-record.md and validation.md), then a rebuild of the page; no code changes.').className='note';
  const base=R.find(r=>r.baseline==='yes')||R[0];if(!ZS.init){ZS.a=base.folder;const last=R[R.length-1].folder;ZS.b=last!==base.folder?last:null;ZS.init=1}if(!Zrun(ZS.a))ZS.a=base.folder;if(ZS.b&&!Zrun(ZS.b))ZS.b=null
  const s=document.createElement('div');s.className='sel';const mk=(lab,key,none)=>{const l=document.createElement('label');l.textContent=lab+' ';const sel=document.createElement('select');if(none){const o=document.createElement('option');o.value='';o.textContent='none';sel.appendChild(o)}for(const r of R){const o=document.createElement('option');o.value=r.folder;o.textContent=r.folder+(r.baseline==='yes'?' (baseline)':r.baseline==='no'?' (not a baseline)':'');sel.appendChild(o)}sel.value=ZS[key]||'';sel.onchange=()=>{ZS[key]=sel.value||null;render()};l.appendChild(sel);s.appendChild(l)};
@@ -253,6 +275,7 @@ function vRuns(v){
   if(B&&raw[0]&&raw[1])diff=[5,6,7].some(j=>raw[0][j]!==raw[1][j]);const r0=[parts[0]||'(whole)',parts[1]||'',...cells,B?(raw[0]&&raw[1]?(diff?'differs':'same'):'one run only'):''];return r0});
  const head=['line','dimension',...runs.flatMap((r,i)=>(((r.cells[ZS.rk]||{}).fields)||['field 1','field 2','field 3']).map(h=>(i?'B ':'A ')+h)),B?'compare':''];
  Ztab(c,head,rows);
- note(c,'Cells are as the file holds them (four significant digits shown). The columns are the file\'s three summary fields for the measure; where a field holds a word (no_central, for example) the file holds a status instead of a number. The range is across the five grid points, not across paths.')}
+ note(c,'Cells are as the file holds them (four significant digits shown). The columns are the file\'s three summary fields for the measure; where a field holds a word (no_central, for example) the file holds a status instead of a number. The range is across the five grid points, not across paths.');
+ Zcouncilruns(v)}
 
 const STUDY_VFN={'Boundary by growth':vBg,'Success and failure':vSuc,'Council':vCouncil,'Phase two':vPhase,'Index and receipts':vIndex,'Reserve drain':vDrain,'Growth map':vMap,'Class gap':vGap,'Full runs':vRuns};

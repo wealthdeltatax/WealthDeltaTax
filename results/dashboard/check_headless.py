@@ -111,6 +111,19 @@ with sync_playwright() as pw:
                     nums = [float(s) for s in shown if re.fullmatch(r'[-+]?[\d.]+(e[-+]?\d+)?', s)]
                     miss = [n for n in nums if n not in leaves]
                     check(not miss, f'{scheme} Full runs {folder} {rk}: {len(nums)} numbers shown are values of the file' + (f' (not found {miss[:3]})' if miss else ''))
+            # 268c: the council-scenario table lists every council.json, and every number it holds is that record's
+            recs = sorted(glob.glob(os.path.join(root, 'results', 'final-run', '*', 'council.json')))
+            check(pg.evaluate('(DATA.studies.council||[]).length') == len(recs), f'{scheme} Full runs: lists all {len(recs)} council-scenario records')
+            for f in recs:
+                folder = os.path.basename(os.path.dirname(f)); stats = json.load(open(f, encoding='utf-8'))['stats']
+                leaves = {float(v) for r in stats for v in r.values() if isinstance(v, (int, float))}
+                for cs, adv in (('council', 'none'), ('council', 'A3'), ('P0', 'none'), ('G1', 'none'), ('P0par', 'none')):
+                    pg.evaluate(f'ZS.cr="{folder}";ZS.cc="{cs}";ZS.ca="{adv}";render()')
+                    shown = pg.eval_on_selector_all('#view td[data-t="council"]', 'es=>es.map(e=>e.dataset.v)')
+                    miss = [v for v in shown if v != '' and float(v) not in leaves]
+                    check(len(shown) > 40 and not miss, f'{scheme} Full runs {folder} {cs} {adv}: {len(shown)} council cells are values of the record' + (f' (not found {miss[:3]})' if miss else ''))
+            pg.set_viewport_size({'width': 390, 'height': 800})
+            check(pg.evaluate('document.documentElement.scrollWidth') <= 390, f'{scheme} Full runs with council table: no horizontal page scroll at 390 px'); pg.set_viewport_size({'width': 1300, 'height': 900})
             pg.evaluate('ZS.init=0;ZS.a=null;ZS.b=null;ZS.rk="rev";st.view=5;render()')
         # hover and focus notes
         pg.evaluate('st.view=5;render()')

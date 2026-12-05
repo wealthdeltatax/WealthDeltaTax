@@ -1,0 +1,35 @@
+# 268c: check the dashboard with the council-scenario table: the committed page is the one build.py makes, and the headless check passes. Starts on a [run] push to the brief's branch, or by hand.
+name: council-scenario dashboard check (268c)
+run-name: ${{ inputs.by || 'code' }} 268c dashboard check
+on:
+  push:
+    branches: ['code/268-council-scenario']
+    paths: ['results/dashboard/**', '.github/workflows/council-scenario-dashboard.yml']
+  workflow_dispatch:
+    inputs:
+      by:
+        description: 'Role tag shown in the run name'
+        default: 'code'
+permissions:
+  contents: read
+jobs:
+  dashboard:
+    name: 'rebuild and headless check'
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NPY_DISABLE_CPU_FEATURES: 'X86_V4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install numpy==2.5.3 pyyaml==6.0.3 playwright && python -m playwright install --with-deps chromium
+      - name: The committed page is the one build.py makes
+        run: |
+          python -I results/dashboard/build.py results/screening --commit a9fc1a7 --headline results/household-headline/quick/outputs.json --headline-commit fd5e289 \
+            --all-outputs results/final-run/2026-12-02-run4/outputs.json --all-commit 465687b --all-compare results/final-run/2026-11-29-run3/outputs.json --all-compare-commit 7338ea5e --all-compare-gains "fixed gains"
+          git diff --exit-code --stat results/dashboard/index.html
+          sha256sum results/dashboard/index.html results/final-run/*/council.json
+      - name: Headless check
+        run: python -I results/dashboard/check_headless.py

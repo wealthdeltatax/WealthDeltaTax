@@ -30,3 +30,23 @@ When the individual ideas have been tested or falsified, combine the most effect
 
 ## Report back
 Change report as in `AGENTS.md`.
+
+## Implementation notes
+Change report
+- Task: brief 268c, the hypothetical governing council (combined test).
+- Files changed: `results/council-scenario/` (driver `run.py`, `merge.py`, `probe.py`, `report.md`, tables and data); `results/final-run/2026-12-05-run6/` and `-run7/` (the two records) and `README.md` (two rows); `results/dashboard/` (`studies.py`, `studies.js`, `check_headless.py`, `index.html`, `report.md`); workflows `council-scenario.yml`, `-read.yml`, `-dashboard.yml`; `project/brief-suggestions.md`, `project/agents/friction-log.md`.
+- What is different now: both situations are run at 10,000 paths with verdicts in `results/council-scenario/report.md`; the dashboard's Full runs tab has a labelled council-scenario table. Nothing under `model/` changed.
+- New or changed interfaces: `run.py checks|solve|full|side`, `merge.py DIR`, `probe.py SIT X...`; new record file `results/final-run/<folder>/council.json`.
+- Acceptance criteria:
+  - Two full runs read and recorded with p10, median, mean, p90, same paths as P0 and G1: **met** (run 47515711843; runs 6 and 7). Shares (success, fund failure) have Wilson intervals instead, and welfare is a one-asset model with no path distribution.
+  - Pace solved with intervals: **partly met**. Solved 23.7 (23.2 to 24.0) and 49.5 (49.2 to 49.7), but success steps at x 25 and 50, so the largest x is just under those and the intervals are of an interpolated crossing (report, "The pace").
+  - Retirement order named with reason: **met** (ascending, one at a time; but see the report's warning).
+  - Verdict per situation and the lever that mattered most: **met**. (a) route in the base only (and A3), the levy, then the stall hold; (b) route in the base only, levy and G1 not separable.
+  - Dashboard slot with both runs; sha256 against the log: **met** (records equal the hashes of the merge and read jobs; dashboard check run 47517618490).
+  - Tests on Actions: **met** for the dashboard check; `standard-checks` on the pull request: see the pull request.
+- Deviations: situation (b) is the all-class reading (author, 2026-12-05); O7 and OD1 not reported on model settings (274c not landed); P0 and G1 run in the same order and x, plus `P0par` at x / 6; the dashboard is outside `Touches` (author agreed); "end-state rate multiple" read as receipts and replaced revenue over today's income tax; `probe.py` was run by hand after the study.
+- Risks / follow-ups: phase two under a one-at-a-time x is about six times faster than under the parallel rule, and parallel did better on the six; year-100 levels in (b) are extrapolation; batch dependence of household paths; both follow-ups are in `project/brief-suggestions.md`.
+- Instruction friction: one entry (situation (b) contradiction).
+- Verification: study run 47515711843 (commit `e7954f31`, artifact zip sha256 `84c1b64136344adf2422d011304342415548574c6d57781d443dcb10038781a2`), read run 47516754226, dashboard check 47517618490 (commit `f88c465`). Later commits: no effect on the run. Local: document check and lane-plan check.
+- Overview sections likely needing an update: the replacement results and open questions (council scenario, retirement order, phase-two pace).
+- Commit / branch: `code/268-council-scenario`, pull request.
