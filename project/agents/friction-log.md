@@ -63,3 +63,9 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Suggest: before registering a bar, require that today's code fails it.
 - Status: fixed (guru routines, magnitude check, 2026-12-05)
 
+
+### 2026-12-05 · 280c · code
+- Instruction: `project/github/read-caller.yml.template` (still no `permissions:` block; see the 277c entry).
+- Happened: the same `startup_failure` again (run 47568243505).
+- Cost: one failed read run. Suggest: fix the template.
+- Status: open
