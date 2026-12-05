@@ -1,6 +1,6 @@
 {
  "brief": "274c",
- "commit": "f5d0af4",
+ "commit": "19833fa",
  "paths": 10000,
  "seed": 20261118,
  "V0": 20.0,
@@ -17,7 +17,7 @@
   3.0,
   5.0
  ],
- "seconds": 6.8,
+ "seconds": 7.2,
  "schedules": {
   "S_low": {
    "spec": {
