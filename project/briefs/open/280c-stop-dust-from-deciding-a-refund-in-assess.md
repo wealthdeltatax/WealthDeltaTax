@@ -32,3 +32,22 @@ The per-path gate (279c); changing any refund or cap rule; rerunning stored stud
 
 ## Report back
 Change report as in `AGENTS.md`. Name every figure's run id and commit.
+
+## Implementation notes
+Change report
+- Task: brief 280c, a tolerance for dust in `assess`. Stopped as Design 2 says. NEEDS THE AUTHOR.
+- Files changed: results/batch-dependence/ (tol_280c.py, tol280_*.json, note-280c.md); this brief; project/agents/friction-log.md.
+- What is different now: nothing in the model. The three candidates are measured; the report is results/batch-dependence/note-280c.md.
+- New or changed interfaces: none.
+- Acceptance criteria:
+  1. Bar met and one tolerance chosen: NOT MET. All three candidates pass (i) to (iv) as written, and so does no tolerance for (i) and (ii). With each of the 14 lines perturbed in turn none passes (rel fails 1 line, 1e-9 two, 1e-12 three). Table of candidates: in the note.
+  2. Legacy digest, test_groups, four household move cases: unchanged under each candidate (by hand). The rest of the tripwire: not run.
+  3. 268c outcomes equal 279c's: success, fund failure, years unchanged on 200 paths; other fields move on 103 paths (named in the note).
+  4. standard-checks, rough-run, timing-check: rough-run and timing-check not run (no model change); standard-checks by the pull request, started, not read.
+- Deviations: added the every-line stress test; the test_groups and legacy digests were computed by the driver, not by running the tests. No kernel change, test or spec line.
+- Risks / follow-ups: remaining sensitivity on line 10 not diagnosed; only route A perturbed.
+- Instruction friction: one entry (the perturbation test has no power).
+- Verification: by hand, driver at commit 17f0c16 on main b1c5e0c; no Actions run id. check_agent_docs.py and build_lane_plan.py --check locally.
+- Overview sections likely needing update: none until a tolerance is chosen.
+- Commit / branch: code/280-dust-tolerance.
+
