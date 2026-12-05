@@ -42,8 +42,8 @@
     "E": ""
   },
   "agent1": {
-    "now": "266c (agent 4, study on Actions, restart to read); 268c on hold until 266c retires; 274c, 275c wait for agents",
-    "next": "read 266c; assign 274c, 275c; decide the combined council test (268c)"
+    "now": "266c (agent 4, study on Actions; author merges when green); ready to start: 268c (agent 5), 274c (agent 2), 275c (agent 3, on the author's say-so)",
+    "next": "read 266c, 268c, 274c, 275c as they land"
   },
   "todo": [
     {

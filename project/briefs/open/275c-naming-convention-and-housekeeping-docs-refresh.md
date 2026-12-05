@@ -1,7 +1,7 @@
 # 275: One short naming convention for runs, branches and commits (who pushed it), and a refresh of the skills, agent guides and housekeeping docs
 
 - **Status:** ready
-- **Agent:** none
+- **Agent:** 3
 - **Needs:** none
 - **Length:** 3
 - **Author/date:** K. Ogata with the guru, 2026-12-04
