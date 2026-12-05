@@ -265,16 +265,17 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "3", name: "Agent 3", note: "" },
     { id: "4", name: "Agent 4", note: "" },
     { id: "5", name: "Agent 5", note: "" },
-    { id: "6", name: "Agent 6", note: "" },
+    { id: "6", name: "Agent 6", note: "279c (Make a household path independent of its b…), then 280c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
-    { id: "E", name: "You · decisions", note: "" },
+    { id: "E", name: "You · decisions", note: "decisions for 279c, 280c" },
     { id: "G", name: "Held", note: "" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-
+    { id: "279c", lane: "6", at: 0, len: 1, st: "ready", t: "Make a household path independent of its batch (278c, Fix 1)", needs: [], why: "A path's result no longer depends on which other paths share its batch.", files: "model/model_v3/runner/arm.py, tests/model/model_v3/test_batc…" },
+    { id: "280c", lane: "6", at: 0, len: 1, st: "ready", t: "Stop rounding dust from deciding a refund in assess (278c, Fix 2)", needs: [{ id: "279c" }], why: "Make the result insensitive to last-bit rounding anywhere, not only to the batch.", files: "model/model_v3/core/kernel.py, tests/model/model_v3/test_ker…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -403,7 +404,9 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "ruleset", "t": "Revisit the branch ruleset (none for now)", "tag": "later", "when": "If merging by hand becomes a nuisance, main is damaged or merged red, or someone else gets write access", "why": "You chose no ruleset on 2026-12-05 to avoid a deploy key.", "steps": ["Read the note at the top of `project/github/README.md`"], "qs": []},
     {"id": "skills", "t": "Re-upload the five role skills to your claude.ai account", "tag": "now", "when": "Before the next agent session that loads a role skill", "why": "The account copies of the role skills name guide paths that no longer exist (seen with `wdt-code` and `wdt-guru`). The repo copies are correct.", "steps": ["Upload the five `project/skills/*.skill` files (rebuilt 2026-12-05, brief 275c: stubs now 7 lines) to your claude.ai account, replacing the old copies"], "qs": []},
     {"id": "branches", "t": "Delete the old remote branches", "tag": "now", "when": "Housekeeping; the guru never deletes remote branches", "why": "Merged and abandoned `brief/*` branches clutter the repository. Only you delete remote branches.", "steps": ["`git fetch --prune origin`", "`git branch -r --merged origin/main` lists the merged ones", "Delete those on GitHub (Branches page) or `git push origin --delete <name>`; keep `inbox/openai` and any branch of a brief that is not yet merged"], "qs": []},
-    {"id": "tag", "t": "Tag the legacy models", "tag": "later", "when": "Any time", "why": "Mark the last commit with the legacy models before the clean-up as `legacy-models-2026-11`.", "steps": ["`git tag legacy-models-2026-11 <commit>` then `git push origin legacy-models-2026-11`"], "qs": []}
+    {"id": "tag", "t": "Tag the legacy models", "tag": "later", "when": "Any time", "why": "Mark the last commit with the legacy models before the clean-up as `legacy-models-2026-11`.", "steps": ["`git tag legacy-models-2026-11 <commit>` then `git push origin legacy-models-2026-11`"], "qs": []},
+    {"id": "279c", "t": "279c: Make a household path independent of its b…", "tag": "decision", "when": "Needed for 279c", "why": "A path's result no longer depends on which other paths share its batch.", "steps": [], "qs": ["the stored household-arm results that move (named in the report) are not rerun here", "say which, if any, to rerun"], "bar": "279c"},
+    {"id": "280c", "t": "280c: Stop rounding dust from deciding a refund…", "tag": "decision", "when": "Needed for 280c", "why": "Make the result insensitive to last-bit rounding anywhere, not only to the batch.", "steps": [], "qs": ["the tolerance, if the pre-registered bar below picks none or two", "recapture of the legacy digest and `test_groups` pins if the fix moves them (the legacy arm shares `assess`)"], "bar": "280c"}
   // todo:end
   ];
   var TODO_BY_ID = {}, TODO_BY_BAR = {};

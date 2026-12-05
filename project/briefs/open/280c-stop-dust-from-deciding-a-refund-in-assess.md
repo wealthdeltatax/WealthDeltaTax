@@ -1,0 +1,34 @@
+# 280: Stop rounding dust from deciding a refund in `assess` (278c, Fix 2)
+
+- **Status:** ready
+- **Agent:** 6
+- **Needs:** 279c
+- **Length:** 1
+- **Asks:** the tolerance, if the pre-registered bar below picks none or two; recapture of the legacy digest and `test_groups` pins if the fix moves them (the legacy arm shares `assess`)
+- **Author/date:** K. Ogata with the guru, 2026-12-05
+- **Depends on:** 278c (done), 279c
+- **Read:** `results/batch-dependence/report.md` and `run.py` (stages `jump`, `dust`, `pins`); `assess` in `model/model_v3/core/kernel.py` (about line 311); `model-specs/household-arm-i1-floor.md` (the 241c dead-line floor, 1e-12 and 1e-7); `project/agents/reference/code/session-rules.md`; 279c's change report
+
+## Goal
+Make the result insensitive to last-bit rounding anywhere, not only to the batch. In `assess`, the refund weights `w` are tested against exact zero, so a route change of about 1e-19 takes a whole refund in one run and none in another (278c: a one-year jump that grows into the 3.1% year-100 differences). After 279c the batch no longer injects dust, but a new numpy, a reordered sum or another hook still can. Measured in 278c with route changes under 1e-9 snapped to zero: year-100 receipts differ by at most 2.2e-8 relative (against 3.1e-2), no path over 0.1%.
+
+## Design
+1. A tolerance for "this route did not move" in `assess`: a route change `d[r]` smaller than `tol` in size counts as zero when building `w` and the `tot <= 0` fallback (the pension and route-value-share fallback already there). Candidates, all measured: absolute 1e-9 (278c's, millions of pounds per adult), absolute 1e-12 (the dead-line floor), relative `1e-12 x (|W_new| + |W_prev|)` per line. Do not change the rate, the delta, `L` or the refund caps, only which routes share an allocation.
+2. Pre-registered bar (written before measuring). The perturbation test: with 279c in, multiply one route's price by `1 + 4.4e-16` on one line at year 45 of the 200-path council run (and the same run with no council); compare year-100 receipts, refunds and `L` with the unperturbed run. Adopt the smallest tolerance for which (i) no path differs by more than 1e-6 relative in year-100 receipts, (ii) no path differs by more than 0.1% in any year, (iii) the 200-path, 2 x 100 and alone runs stay byte-identical (279c's test), and (iv) the household-arm outcomes (success, fund failure, years to replace) are unchanged on the 200 paths. If none or more than one family passes, stop and ask.
+3. `kernel.py` has about 3 lines of budget (617 of 620). The change should be one or two lines; if it needs more, stop and report the count. The legacy arm shares `assess`: the tolerance applies to both. Measure the legacy digest and `test_groups` before and after. If either moves, report the numbers and do not recapture without the author's word.
+4. A test in `tests/model/model_v3/test_kernel.py`: a route change of 1e-19 and one of 1e-6 on a line with a refund give the dust case equal to the no-change case and the real one unchanged. Not splittable: one function, one test.
+
+## Touches
+`model/model_v3/core/kernel.py`, `tests/model/model_v3/test_kernel.py`, `model-specs/` (the kernel entry in `architecture.md` and one line in `household-arm-i1-floor.md`), `results/batch-dependence/` (the perturbation driver and its note).
+
+## Acceptance criteria
+- The bar in Design 2 is met and the chosen tolerance and the three measured candidates are in the report (table: tolerance, largest year-100 difference, paths over 0.1%, outcome fields changed).
+- The legacy digest, `test_groups`, the tripwire baseline and the four household move cases: unchanged, or reported with numbers and left unrecaptured.
+- The household-arm outcomes on the 268c council run (200 paths) equal 279c's, field for field, except as the bar allows; the difference is named.
+- `standard-checks`, `rough-run`, then `timing-check` pass on Actions; the report writes every run id as started, not read, except `rough-run`.
+
+## Out of scope
+The per-path gate (279c); changing any refund or cap rule; rerunning stored studies; changing the 241c floor.
+
+## Report back
+Change report as in `AGENTS.md`. Name every figure's run id and commit.
