@@ -30,3 +30,12 @@ When the individual ideas have been tested or falsified, combine the most effect
 
 ## Report back
 Change report as in `AGENTS.md`.
+
+## Implementation notes
+Progress block (2026-12-05)
+- **Done:** read the reports and drivers; branch `code/268-council-scenario`. No driver, workflow or run yet.
+- **Next:** author's answers (below), then `results/council-scenario/` driver, neutral checks, workflow, `[run]`.
+- **Ask:** (1) situation (b): all-class (+3.509 pp on every class, as the 12-05 decisions line says) or s 98.17% on net financial and pension; (2) the dashboard slot reads model `outputs.json` only, and `results/dashboard/` is not in Touches.
+- **Decisions:** order = 266c one tax at a time, ascending (`ro.py` `S-asc`; decisions 12-05), so x is a step of one tax's own receipts, not comparable with the parallel x.
+- **Gotchas:** build on `ro.py` `Ordered` (phase-two m 0.1) plus `detect.py` `D5_n10_m8`; both patch `st.Stall`, so compose one class. Levy 2.82 is already `theta['I-D7a']`. 274c not landed: flag O7 and OD1.
+- **Not run:** everything. **Resume:** `git fetch && git checkout code/268-council-scenario`.
