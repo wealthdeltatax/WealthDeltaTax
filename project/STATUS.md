@@ -23,6 +23,8 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 **Findings under review (2026-11-23):** 057c: one household evaluation 4.9 s at 20 paths, a full run hours to days (ruled: O1e at `median_mid` only; parallel evaluation is 150c). 140c: no schedule feasible under the household arm, even on a constant path; the cause is the six-phase death timing (M1a lumpy every fifth year), to be tested in 149c before you rule on the feasibility rule.
 
 ## Runs started (not waited for; author reads them)
+- 2026-12-05: 268c council-scenario study, run 47515711843 (branch `code/268-council-scenario`), started, not read.
+- 2026-12-05: 274c back to Agent 2 with the author's rulings in the brief (PR 62 open).
 - PR for 240c (merge/240-into-main): `fast` on the pull request; merge when green.
 - Full run 4 (46885921300) read 2026-12-02; full run 5 (47048793126) read 2026-12-03 and recorded in `results/final-run/2026-12-03-run5/`. No run open. 241c's `fast` 47048711124 and `speed` 47048757466 were started, not read.
 
