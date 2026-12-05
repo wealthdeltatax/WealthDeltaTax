@@ -1,0 +1,22 @@
+# 277c: reads the phase-two-pace study run's artifact (the agent's network cannot reach the artifact store). Starts when this file changes on the branch.
+name: phase-two-pace read (277c)
+run-name: ${{ inputs.by || 'code' }} 277c phase-two-pace read
+on:
+  push:
+    branches: ['code/277-*']
+    paths: ['.github/workflows/phase-two-pace-read.yml']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+permissions:
+  contents: read
+  actions: read
+jobs:
+  read:
+    uses: ./.github/workflows/read-reusable.yml
+    with:
+      brief: 277c
+      role: ${{ inputs.by || 'code' }}
+      run_id: '47521753641'
+      artifact: phase-two-pace-results
+      files: early.json grid.json solve.json success.csv

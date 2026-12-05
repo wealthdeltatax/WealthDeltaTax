@@ -37,3 +37,9 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Happened: the run 2 record's `validation.md` is committed empty (0 bytes); no check notices. Not edited: older records are out of 212c's scope.
 - Cost: a few minutes. Suggest: restore it from the run 2 validator output, or note the gap in that folder. Status: open
 - Status: open
+
+### 2026-12-05 · 277c · code
+- Instruction: `project/github/read-caller.yml.template` (no `permissions:` block).
+- Happened: a caller copied from it ended in `startup_failure` (run 47526410370): `read-reusable.yml` asks for `actions: read`, which a caller cannot grant without its own block (the 268c caller has one).
+- Cost: one failed read run, a few minutes.
+- Suggest: add `permissions: {contents: read, actions: read}` to the template.

@@ -1,0 +1,26 @@
+# 277c: one-at-a-time retirement with phase two at the parallel pace (results/phase-two-pace/). A study run: a push to the brief's branch whose head commit message contains [run], or by hand.
+# One job: the early check (268c's probe rows; the run stops on a miss), then n 1 to 10 x three cases x five scenarios x two situations on 1,000 paths, then the tables. Expected under 1 hour.
+name: phase-two-pace study (277c)
+run-name: ${{ inputs.by || 'code' }} 277c phase-two-pace study
+on:
+  push:
+    branches: ['code/277-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-277c-${{ github.ref }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    # A push starts the run only with [run] in the head commit message; a push without it starts nothing.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 277c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/phase-two-pace/run.py all --workers {nproc} --out out
+      tables: results/phase-two-pace/tables.py out
+      out_dir: out
+      artifact: phase-two-pace-results
+      timeout: 180
