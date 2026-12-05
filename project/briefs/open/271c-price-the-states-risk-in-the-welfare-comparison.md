@@ -1,6 +1,6 @@
 # 271: Price the state's risk in the taxpayer welfare comparison (WFR follow-up)
 
-- **Status:** ready
+- **Status:** review
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3
@@ -29,3 +29,20 @@ Papers; the old paper's corrections; non-payers.
 
 ## Report back
 Change report as in `AGENTS.md`.
+
+## Implementation notes
+
+```
+Change report
+- Task: 271c, price the state's risk in the taxpayer welfare comparison
+- Files changed: results/welfare-risk/risk.py (driver), tables.py, report.md, results.json, sweep.csv, flips.csv, tables.md; this brief. wfr.py imported unchanged. No model/ change; no workflow (the driver takes 141 s, so it ran in the session).
+- What is different now: the six systems (ten versions) are ranked at eleven prices of the state's risk, three revenue levels and three growth cases, with a reserve cost. At the supported prices (about 0.2 to 0.9 of the asset's market price, centre 0.5) the cheapest system for the taxpayer is CGT with full deferral up to 0.3 to 0.5, then the consumption tax, then at the full market price the stock tax; the flat and progressive WDT are never cheapest at g11 or g21. With no extra growth the progressive WDT is cheapest to 0.6 to 0.7. The flat WDT beats the income and stock taxes only below about 0.4 to 0.5 and the consumption tax only below 0.29 (g11).
+- New or changed interfaces: none.
+- Acceptance criteria: six systems, four prices (0, 0.2, 0.5, 1), three revenue levels, with 95% path-bootstrap intervals: met (tables.md); flip prices stated with the evidence: met (report sections 3 and 4; the evidence is the Green Book Discount Rate Review 2026, Arrow-Lind, the CJBS 125-year report, fetched, summaries read); plain verdict: met (above).
+- Deviations from the brief: the price is a share (theta) of the asset's own premium, not a Sharpe-ratio or variance premium, so it moves with the growth case; the mapping from the Review's premium (1%, 1.9%, 0.5%) to theta is my arithmetic. The target is fixed at the pound target of price 0, so at theta 1 the numbers differ from 259c's q (the code reproduces 259c's q at theta 1 with its own convention: flat WDT -2,800 bp). The reserve is sized from one holder's receipts (an upper bound for a pooled fund), not from the model's L and L*. No Actions run.
+- Risks / follow-ups: for the author: (1) the supported range of theta is an inference from a project premium, and the evidence does not price a wealth-delta stream directly; (2) the verdict is for a one-asset representative taxpayer, so it does not show the WDT's risk-sharing is worthless, only that it is not free once priced; (3) a version with the model's pooled receipts and fund (L, L*) would size the reserve properly; (4) the Review figures come from a fetch summary, not the full PDF read end to end.
+- Instruction friction: none
+- Verification: driver run (141 s); receipts() equals wfr.simulate to 2e-16; the 259c q figures reproduced; one bug found and fixed during the work (the bootstrap reference for the gap to flat WDT); check_agent_docs.py and build_lane_plan.py --check: see the commit. Not run: any test, rough-run (no model change).
+- Overview sections likely needing an update: the welfare comparison (259c) summary: its ranking holds only at price 0.
+- Commit / branch: brief/271
+```
