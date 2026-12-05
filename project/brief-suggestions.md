@@ -311,3 +311,8 @@ Entry format, newest at the bottom:
 ### 2026-12-04 · from 263c
 - A smoother funding-ratio rule: the binary hold gives 2 to 3 reversals a path, holds the pace at year 100 in 12 to 37% of paths and leaves 6 to 7% of paths never finishing the six in the none scenario (results/funding-ratio/report.md). Candidates: a ramp (step times a factor that rises with FR), a release test that resumes when FR passes margin plus a band, and the margin as a function of the stall detector (S1 of 256c). Compare against FR3 and FR4 at x 3.
 - Fund-failure resolution: 200 paths cannot see failure below about 1% (P0 at x 3 in A1 reads 0.00 at 200 and 0.60 at 1,000); a stall study that ranks rules at 200 paths should rank at 1,000 on the failure measure.
+
+### 2026-12-05 · from 266c
+- One tax at a time with phase two at `par`'s own pound pace, to rank the rules like for like with phase two on (S-family phase two runs 5x faster at x 15).
+- Break-even growth on the six-only variants and at 1,000 paths with a finer x grid.
+- Wire base-fall-after-cut into the replacement rule (`core/revenue.py` switch) so order can matter through the bases, not only through D timing.
