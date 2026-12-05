@@ -113,9 +113,33 @@ def runs(headline, root=ROOT):
     return out
 
 
+COUNCIL_CASES = ('council', 'P0', 'G1', 'P0par')
+COUNCIL_FIELDS = ('p10', 'median', 'mean', 'p90', 'never_share')
+
+
+def council(root=ROOT):
+    """268c: every results/final-run/*/council.json (a council-scenario record, not a model outputs file). Cells are the record's own numbers: success and fund failure shares for every case and scenario;
+    p10, median, mean, p90 and never share of every measure for the four cases in the base scenario and for the council in the adverse ones."""
+    rd, out = readme_rows(root), []
+    for f in sorted(glob.glob(os.path.join(root, 'results', 'final-run', '*', 'council.json'))):
+        folder = os.path.basename(os.path.dirname(f))
+        raw = open(f, 'rb').read()
+        doc = json.loads(raw.decode('utf-8'))
+        brief, run_id, sha, status = rd.get(folder, (None, None, None, None))
+        shares, rows = [], {}
+        for r in doc['stats']:
+            if r['measure'] in ('political_failure', 'fund_failure'):
+                shares.append([r['case'], r['scenario'], r['measure'], r['share'], r['share_lo'], r['share_hi']])
+            elif r['measure'] != 'started' and (r['scenario'] == 'none' or r['case'] == 'council'):
+                rows.setdefault(r['case'] + '|' + r['scenario'], []).append([r['measure'], r['decade_end_year']] + [r.get(k) for k in COUNCIL_FIELDS])
+        out.append(dict(folder=folder, file=os.path.relpath(f, root).replace(os.sep, '/'), sha256=hashlib.sha256(raw).hexdigest(), brief=brief, run_id=run_id, commit=sha, readme_status=status,
+                        label=doc['label'], paths=doc['paths'], x=doc['x'], seed=doc['seed'], shares=shares, rows=rows))
+    return out
+
+
 def studies(headline, root=ROOT):
     t = {k: table(rel, cols, root) for k, (rel, cols) in TABLES.items()}
-    return dict(tables=t, idx_cases=IDX_CASES, p2_cases=P2_CASES, runs=runs(headline, root))
+    return dict(tables=t, idx_cases=IDX_CASES, p2_cases=P2_CASES, runs=runs(headline, root), council=council(root))
 
 
 def verify(data, root=ROOT):
@@ -133,6 +157,21 @@ def verify(data, root=ROOT):
                 if want != v:
                     raise ValueError(f'{k} row {i} column {c}: stored {v!r}, csv {b[head.index(c)]!r}')
                 n += 1
+    for r in data.get('council', ()):
+        raw = open(os.path.join(root, r['file']), 'rb').read()
+        if hashlib.sha256(raw).hexdigest() != r['sha256']:
+            raise ValueError(f'{r["folder"]}: sha256 differs from the file')
+        got = {(q['case'], q['scenario'], q['measure'], q['decade_end_year']): q for q in json.loads(raw.decode('utf-8'))['stats']}
+        for case, adv, m, *v in r['shares']:
+            if v != [got[case, adv, m, None][k] for k in ('share', 'share_lo', 'share_hi')]:
+                raise ValueError(f'{r["folder"]} {case} {adv} {m}: share differs from the file')
+            n += 3
+        for key, rows in r['rows'].items():
+            case, adv = key.split('|')
+            for m, dec, *v in rows:
+                if v != [got[case, adv, m, dec].get(k) for k in COUNCIL_FIELDS]:
+                    raise ValueError(f'{r["folder"]} {key} {m} {dec}: differs from the file')
+                n += len(v)
     for r in data['runs']:
         if hashlib.sha256(open(os.path.join(root, r['file']), 'rb').read()).hexdigest() != r['sha256']:
             raise ValueError(f'{r["folder"]}: sha256 differs from the file')
