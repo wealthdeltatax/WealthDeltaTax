@@ -1,0 +1,90 @@
+{
+ "path": 59,
+ "year100_receipts_pct_gdp": {
+  "alone": 708.9647535072064,
+  "in_100": 708.9647535072064,
+  "in_200": 686.6658092072397
+ },
+ "outcomes": {
+  "alone": {
+   "political_failure": 0.0,
+   "fund_failure": 0.0,
+   "years_six": 46.0,
+   "years_nine": NaN
+  },
+  "in_100": {
+   "political_failure": 0.0,
+   "fund_failure": 0.0,
+   "years_six": 46.0,
+   "years_nine": NaN
+  },
+  "in_200": {
+   "political_failure": 0.0,
+   "fund_failure": 0.0,
+   "years_six": 46.0,
+   "years_nine": NaN
+  }
+ },
+ "pairs": {
+  "alone vs in_100": {
+   "receipts": {
+    "first_year_any_bit": null,
+    "first_year_over_0p1pct": null,
+    "rel_diff_year100": 0.0,
+    "max_rel_diff": 0.0
+   },
+   "refund": {
+    "first_year_any_bit": null,
+    "first_year_over_0p1pct": null,
+    "rel_diff_year100": 0.0,
+    "max_rel_diff": 0.0
+   },
+   "L": {
+    "first_year_any_bit": null,
+    "first_year_over_0p1pct": null,
+    "rel_diff_year100": 0.0,
+    "max_rel_diff": 0.0
+   }
+  },
+  "alone vs in_200": {
+   "receipts": {
+    "first_year_any_bit": 52,
+    "first_year_over_0p1pct": 77,
+    "rel_diff_year100": 0.03145282496718653,
+    "max_rel_diff": 0.29268425093136746
+   },
+   "refund": {
+    "first_year_any_bit": 51,
+    "first_year_over_0p1pct": 77,
+    "rel_diff_year100": 0.0,
+    "max_rel_diff": 0.29268425093136746
+   },
+   "L": {
+    "first_year_any_bit": 77,
+    "first_year_over_0p1pct": null,
+    "rel_diff_year100": 0.0003664668032539543,
+    "max_rel_diff": 0.0003664668032539543
+   }
+  },
+  "in_100 vs in_200": {
+   "receipts": {
+    "first_year_any_bit": 52,
+    "first_year_over_0p1pct": 77,
+    "rel_diff_year100": 0.03145282496718653,
+    "max_rel_diff": 0.29268425093136746
+   },
+   "refund": {
+    "first_year_any_bit": 51,
+    "first_year_over_0p1pct": 77,
+    "rel_diff_year100": 0.0,
+    "max_rel_diff": 0.29268425093136746
+   },
+   "L": {
+    "first_year_any_bit": 77,
+    "first_year_over_0p1pct": null,
+    "rel_diff_year100": 0.0003664668032539543,
+    "max_rel_diff": 0.0003664668032539543
+   }
+  }
+ }
+}

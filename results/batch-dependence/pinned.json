@@ -1,0 +1,37 @@
+{
+ "today": {
+  "settle_calls": {
+   "settle": 860,
+   "fired": 10,
+   "fired_with_a_path_without_a_lien": 0,
+   "fired_with_a_line_without_a_lien": 10
+  },
+  "differs_from_baseline": [],
+  "differs_from_today": []
+ },
+ "per_path_gate": {
+  "settle_calls": {
+   "settle": 860,
+   "fired": 10,
+   "fired_with_a_path_without_a_lien": 0,
+   "fired_with_a_line_without_a_lien": 10
+  },
+  "differs_from_baseline": [],
+  "differs_from_today": []
+ },
+ "per_line_gate": {
+  "settle_calls": {
+   "settle": 860,
+   "fired": 10,
+   "fired_with_a_path_without_a_lien": 0,
+   "fired_with_a_line_without_a_lien": 10
+  },
+  "differs_from_baseline": [],
+  "differs_from_today": []
+ },
+ "per_path_gate_and_dust_snapped": {
+  "settle_calls": null,
+  "differs_from_baseline": [],
+  "differs_from_today": []
+ }
+}

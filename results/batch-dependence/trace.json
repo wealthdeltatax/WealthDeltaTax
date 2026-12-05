@@ -1,0 +1,454 @@
+{
+ "path": 59,
+ "calls": {
+  "alone": 1388,
+  "in_100": 1388,
+  "in_200": 1388
+ },
+ "alone vs in_100": null,
+ "alone vs in_200": {
+  "call_index": 597,
+  "year": 45,
+  "call": "settle:out",
+  "previous_call": "settle:in",
+  "gate": {
+   "first": {
+    "gate_fired": false,
+    "own_lines_with_lien": 0,
+    "other_paths_lines_with_lien": 0
+   },
+   "second": {
+    "gate_fired": true,
+    "own_lines_with_lien": 0,
+    "other_paths_lines_with_lien": 1
+   }
+  },
+  "arrays": {
+   "book.R.A.V": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 48972.30987988657,
+    "second": 48972.30987988659,
+    "abs_diff": 2.1827872842550278e-11,
+    "rel_diff": 4.457186703279275e-16,
+    "ulps": 3.0
+   },
+   "book.R.A.dd": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 48972.30987988657,
+    "second": 48972.30987988659,
+    "abs_diff": 2.1827872842550278e-11,
+    "rel_diff": 4.457186703279275e-16,
+    "ulps": 3.0
+   },
+   "book.R.A.Wp": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 234.75693005327096,
+    "second": 234.75693005327108,
+    "abs_diff": 1.1368683772161603e-13,
+    "rel_diff": 4.842746823099885e-16,
+    "ulps": 4.0
+   },
+   "book.R.A.ppu": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 48972.30987988657,
+    "second": 48972.30987988659,
+    "abs_diff": 2.1827872842550278e-11,
+    "rel_diff": 4.457186703279275e-16,
+    "ulps": 3.0
+   },
+   "book.R.B.V": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 24486.154939943284,
+    "second": 24486.154939943295,
+    "abs_diff": 1.0913936421275139e-11,
+    "rel_diff": 4.457186703279275e-16,
+    "ulps": 3.0
+   },
+   "book.R.B.dd": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 24486.154939943284,
+    "second": 24486.154939943295,
+    "abs_diff": 1.0913936421275139e-11,
+    "rel_diff": 4.457186703279275e-16,
+    "ulps": 3.0
+   },
+   "book.R.B.Wp": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 117.37846502663548,
+    "second": 117.37846502663554,
+    "abs_diff": 5.684341886080802e-14,
+    "rel_diff": 4.842746823099885e-16,
+    "ulps": 4.0
+   },
+   "book.R.B.ppu": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 24486.154939943284,
+    "second": 24486.154939943295,
+    "abs_diff": 1.0913936421275139e-11,
+    "rel_diff": 4.457186703279275e-16,
+    "ulps": 3.0
+   },
+   "book.R.C.V": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 7835.569580781855,
+    "second": 7835.569580781858,
+    "abs_diff": 3.637978807091713e-12,
+    "rel_diff": 4.642902815915909e-16,
+    "ulps": 4.0
+   },
+   "book.R.C.dd": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 7835.569580781855,
+    "second": 7835.569580781858,
+    "abs_diff": 3.637978807091713e-12,
+    "rel_diff": 4.642902815915909e-16,
+    "ulps": 4.0
+   },
+   "book.R.C.Wp": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 3.7350863126397083,
+    "second": 3.73508631263971,
+    "abs_diff": 1.7763568394002505e-15,
+    "rel_diff": 4.75586556966294e-16,
+    "ulps": 4.0
+   },
+   "book.R.C.ppu": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 7835.569580781855,
+    "second": 7835.569580781858,
+    "abs_diff": 3.637978807091713e-12,
+    "rel_diff": 4.642902815915909e-16,
+    "ulps": 4.0
+   },
+   "book.R.D.V": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 16650.585359161443,
+    "second": 16650.58535916145,
+    "abs_diff": 7.275957614183426e-12,
+    "rel_diff": 4.369790885567914e-16,
+    "ulps": 2.0
+   },
+   "book.R.D.dd": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 16650.585359161443,
+    "second": 16650.58535916145,
+    "abs_diff": 7.275957614183426e-12,
+    "rel_diff": 4.369790885567914e-16,
+    "ulps": 2.0
+   },
+   "book.R.D.Wp": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 1830.5613343737566,
+    "second": 1830.5613343737575,
+    "abs_diff": 9.094947017729282e-13,
+    "rel_diff": 4.968392397974854e-16,
+    "ulps": 4.0
+   },
+   "book.R.D.ppu": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 16650.585359161443,
+    "second": 16650.58535916145,
+    "abs_diff": 7.275957614183426e-12,
+    "rel_diff": 4.369790885567914e-16,
+    "ulps": 2.0
+   },
+   "book.R.Cv.V": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 7835.569580781855,
+    "second": 7835.569580781858,
+    "abs_diff": 3.637978807091713e-12,
+    "rel_diff": 4.642902815915909e-16,
+    "ulps": 4.0
+   },
+   "book.R.Cv.dd": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 7835.569580781855,
+    "second": 7835.569580781858,
+    "abs_diff": 3.637978807091713e-12,
+    "rel_diff": 4.642902815915909e-16,
+    "ulps": 4.0
+   },
+   "book.R.Cv.Wp": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 33.82602249588359,
+    "second": 33.826022495883606,
+    "abs_diff": 1.4210854715202004e-14,
+    "rel_diff": 4.201160428167801e-16,
+    "ulps": 2.0
+   },
+   "book.R.Cv.ppu": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 7835.569580781855,
+    "second": 7835.569580781858,
+    "abs_diff": 3.637978807091713e-12,
+    "rel_diff": 4.642902815915909e-16,
+    "ulps": 4.0
+   }
+  }
+ },
+ "in_100 vs in_200": {
+  "call_index": 597,
+  "year": 45,
+  "call": "settle:out",
+  "previous_call": "settle:in",
+  "gate": {
+   "first": {
+    "gate_fired": false,
+    "own_lines_with_lien": 0,
+    "other_paths_lines_with_lien": 0
+   },
+   "second": {
+    "gate_fired": true,
+    "own_lines_with_lien": 0,
+    "other_paths_lines_with_lien": 1
+   }
+  },
+  "arrays": {
+   "book.R.A.V": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 48972.30987988657,
+    "second": 48972.30987988659,
+    "abs_diff": 2.1827872842550278e-11,
+    "rel_diff": 4.457186703279275e-16,
+    "ulps": 3.0
+   },
+   "book.R.A.dd": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 48972.30987988657,
+    "second": 48972.30987988659,
+    "abs_diff": 2.1827872842550278e-11,
+    "rel_diff": 4.457186703279275e-16,
+    "ulps": 3.0
+   },
+   "book.R.A.Wp": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 234.75693005327096,
+    "second": 234.75693005327108,
+    "abs_diff": 1.1368683772161603e-13,
+    "rel_diff": 4.842746823099885e-16,
+    "ulps": 4.0
+   },
+   "book.R.A.ppu": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 48972.30987988657,
+    "second": 48972.30987988659,
+    "abs_diff": 2.1827872842550278e-11,
+    "rel_diff": 4.457186703279275e-16,
+    "ulps": 3.0
+   },
+   "book.R.B.V": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 24486.154939943284,
+    "second": 24486.154939943295,
+    "abs_diff": 1.0913936421275139e-11,
+    "rel_diff": 4.457186703279275e-16,
+    "ulps": 3.0
+   },
+   "book.R.B.dd": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 24486.154939943284,
+    "second": 24486.154939943295,
+    "abs_diff": 1.0913936421275139e-11,
+    "rel_diff": 4.457186703279275e-16,
+    "ulps": 3.0
+   },
+   "book.R.B.Wp": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 117.37846502663548,
+    "second": 117.37846502663554,
+    "abs_diff": 5.684341886080802e-14,
+    "rel_diff": 4.842746823099885e-16,
+    "ulps": 4.0
+   },
+   "book.R.B.ppu": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 24486.154939943284,
+    "second": 24486.154939943295,
+    "abs_diff": 1.0913936421275139e-11,
+    "rel_diff": 4.457186703279275e-16,
+    "ulps": 3.0
+   },
+   "book.R.C.V": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 7835.569580781855,
+    "second": 7835.569580781858,
+    "abs_diff": 3.637978807091713e-12,
+    "rel_diff": 4.642902815915909e-16,
+    "ulps": 4.0
+   },
+   "book.R.C.dd": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 7835.569580781855,
+    "second": 7835.569580781858,
+    "abs_diff": 3.637978807091713e-12,
+    "rel_diff": 4.642902815915909e-16,
+    "ulps": 4.0
+   },
+   "book.R.C.Wp": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 3.7350863126397083,
+    "second": 3.73508631263971,
+    "abs_diff": 1.7763568394002505e-15,
+    "rel_diff": 4.75586556966294e-16,
+    "ulps": 4.0
+   },
+   "book.R.C.ppu": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 7835.569580781855,
+    "second": 7835.569580781858,
+    "abs_diff": 3.637978807091713e-12,
+    "rel_diff": 4.642902815915909e-16,
+    "ulps": 4.0
+   },
+   "book.R.D.V": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 16650.585359161443,
+    "second": 16650.58535916145,
+    "abs_diff": 7.275957614183426e-12,
+    "rel_diff": 4.369790885567914e-16,
+    "ulps": 2.0
+   },
+   "book.R.D.dd": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 16650.585359161443,
+    "second": 16650.58535916145,
+    "abs_diff": 7.275957614183426e-12,
+    "rel_diff": 4.369790885567914e-16,
+    "ulps": 2.0
+   },
+   "book.R.D.Wp": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 1830.5613343737566,
+    "second": 1830.5613343737575,
+    "abs_diff": 9.094947017729282e-13,
+    "rel_diff": 4.968392397974854e-16,
+    "ulps": 4.0
+   },
+   "book.R.D.ppu": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 16650.585359161443,
+    "second": 16650.58535916145,
+    "abs_diff": 7.275957614183426e-12,
+    "rel_diff": 4.369790885567914e-16,
+    "ulps": 2.0
+   },
+   "book.R.Cv.V": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 7835.569580781855,
+    "second": 7835.569580781858,
+    "abs_diff": 3.637978807091713e-12,
+    "rel_diff": 4.642902815915909e-16,
+    "ulps": 4.0
+   },
+   "book.R.Cv.dd": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 7835.569580781855,
+    "second": 7835.569580781858,
+    "abs_diff": 3.637978807091713e-12,
+    "rel_diff": 4.642902815915909e-16,
+    "ulps": 4.0
+   },
+   "book.R.Cv.Wp": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 33.82602249588359,
+    "second": 33.826022495883606,
+    "abs_diff": 1.4210854715202004e-14,
+    "rel_diff": 4.201160428167801e-16,
+    "ulps": 2.0
+   },
+   "book.R.Cv.ppu": {
+    "entries": 11,
+    "phase_row": 0,
+    "line": 13,
+    "first": 7835.569580781855,
+    "second": 7835.569580781858,
+    "abs_diff": 3.637978807091713e-12,
+    "rel_diff": 4.642902815915909e-16,
+    "ulps": 4.0
+   }
+  }
+ },
+ "with_per_line_gate": {
+  "alone vs in_100": null,
+  "alone vs in_200": null,
+  "in_100 vs in_200": null
+ }
+}
