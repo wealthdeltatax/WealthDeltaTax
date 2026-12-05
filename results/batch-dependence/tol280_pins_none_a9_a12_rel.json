@@ -1,0 +1,26 @@
+{
+ "none": {
+  "tripwire_household_cases_differing": [],
+  "legacy_digest_differing": [],
+  "test_groups_digest": "b875f83d280d6bb772a16e6b4fd3ee2f520b74b1582813a44965087ae0e958fe",
+  "test_groups_pin_equal": true
+ },
+ "a9": {
+  "tripwire_household_cases_differing": [],
+  "legacy_digest_differing": [],
+  "test_groups_digest": "b875f83d280d6bb772a16e6b4fd3ee2f520b74b1582813a44965087ae0e958fe",
+  "test_groups_pin_equal": true
+ },
+ "a12": {
+  "tripwire_household_cases_differing": [],
+  "legacy_digest_differing": [],
+  "test_groups_digest": "b875f83d280d6bb772a16e6b4fd3ee2f520b74b1582813a44965087ae0e958fe",
+  "test_groups_pin_equal": true
+ },
+ "rel": {
+  "tripwire_household_cases_differing": [],
+  "legacy_digest_differing": [],
+  "test_groups_digest": "b875f83d280d6bb772a16e6b4fd3ee2f520b74b1582813a44965087ae0e958fe",
+  "test_groups_pin_equal": true
+ }
+}
