@@ -44,6 +44,11 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Cost: one failed read run, a few minutes.
 - Suggest: add `permissions: {contents: read, actions: read}` to the template.
 
+### 2026-12-05 · 287c · code
+- Instruction: brief 287c, `Touches` and acceptance criteria.
+- Happened: the criteria ask for a run id for every figure and a rerun was needed, but `Touches` lists no study workflow under `.github/workflows/`; two caller files were added outside it.
+- Cost: the pull request cannot be READY TO MERGE. Suggest: briefs that may rerun list the study and read workflows in `Touches`. Status: open
+
 ### 2026-12-05 · 279c · code
 - Instruction: brief 279c, acceptance criteria 1 and 4 of the design and test ("equals each of five chosen paths run alone, byte for byte ... L ... every collected field").
 - Happened: two limits the wording did not allow for: L alone can only be made bit equal outside `arm.py` (design item 3 says then stop), and the 268c `collect` stores float32, so "byte for byte in every collected field" does not test full precision.
