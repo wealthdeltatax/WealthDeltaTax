@@ -25,6 +25,7 @@ ap.add_argument('--xs-seq', default='5,10,15,20,25,30,40,60,100')
 ap.add_argument('--gammas', default='0.1,0.25,0.5,1.0')
 ap.add_argument('--no-big', action='store_true')
 ap.add_argument('--no-gain', action='store_true')
+ap.add_argument('--only-six', action='store_true', help='run only the six-only variants (stage 1; no checks, no 1,000-path or growth runs)')
 ap.add_argument('--quick', action='store_true', help='timing probe of a few jobs, then exit')
 ARGS = ap.parse_args()
 _argv, sys.argv = sys.argv, ['x']
@@ -59,6 +60,8 @@ VARIANTS['M2-vat'] = dict(ord=dict(mode='matched', o6=ASC, o2=VAT_FIRST))
 VARIANTS['M2-it'] = dict(ord=dict(mode='matched', o6=ASC, o2=IT_FIRST))
 VARIANTS['S2-vat'] = dict(ord=dict(mode='seq', o2=VAT_FIRST))                           # the six as in par; phase two one tax at a time at the spec's m 0.1 step
 VARIANTS['S2-it'] = dict(ord=dict(mode='seq', o2=IT_FIRST))
+for k, o in [('par', None)] + list(ORDERS.items()):                                  # the six only (phase two off): the like-for-like check of one at a time against the model's parallel rule, which the phase-two pace (m 0.1 x, so 5 times faster at x 15 than at x 3) confounds
+    VARIANTS['six-par' if o is None else 'six-S-' + k] = dict(ord=dict(mode='par' if o is None else 'seq', six_only=True, **({} if o is None else dict(o6=o))))
 GAIN = dict(gamma=0.0, phi=None)
 
 
@@ -88,6 +91,9 @@ class Ordered(ct.Council):
     def _open(self, phi):
         op = super()._open(phi)
         o = self.cfg.get('ord')
+        if o and o.get('six_only'):                                                # phase two switched off (246c case b): the six are the whole plan
+            op = op.copy()
+            op[self._groups()[1]] = False
         if not o or o['mode'] != 'seq':
             return op
         out = op.copy()
@@ -246,7 +252,7 @@ def run_jobs(jobs, out):
 
 
 def xs_for(name):
-    return [int(v) for v in (ARGS.xs_seq if name.startswith('S-') else ARGS.xs_par).split(',')]
+    return [int(v) for v in (ARGS.xs_seq if name.startswith(('S-', 'six-S-')) else ARGS.xs_par).split(',')]
 
 
 def boundary(xs, sc, level=0.75):
@@ -281,11 +287,15 @@ def main():
             r = m['ro']
             print(j, f"{m['seconds']} s", 'success', m['political_success'], 'six', r['years_to_complete_six_pmmp'], 'phi6@50', r['phi6']['50'], 'D@50', r['D_pct_gdp']['50'], 'growth', round(m['growth_pct_a_year'], 4), flush=True)
         return
-    chk = neutral_checks('small')
-    print('checks', json.dumps(chk), f'{time.time() - t0:.0f} s', flush=True)
-    gchk = gain_check('small')
-    print('gain check', json.dumps(gchk), flush=True)
-    names = list(VARIANTS)
+    if ARGS.only_six:
+        ARGS.no_big = ARGS.no_gain = True
+        chk, gchk, names = {}, {}, [n for n in VARIANTS if n.startswith('six-')]
+    else:
+        chk = neutral_checks('small')
+        print('checks', json.dumps(chk), f'{time.time() - t0:.0f} s', flush=True)
+        gchk = gain_check('small')
+        print('gain check', json.dumps(gchk), flush=True)
+        names = [n for n in VARIANTS if not n.startswith('six-')]
     res1 = run_jobs([(n, c, x, 0.0, 'small') for c in codes for n in names for x in xs_for(n)], ARGS.out)
     succ = {(n, c, x): m['political_success'] for (n, c, x, g, tag), m, _ in res1}
     bnd, near = {}, {}

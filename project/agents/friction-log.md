@@ -130,3 +130,8 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Instruction: `AGENTS.md` Auto-merge ("diff stays inside the brief's `Touches`").
 - Happened: third time (240c, 259c, 263c): Status `review` needs `project/lane-plan.html` regenerated, outside `Touches`. Also: `results/council-stall/stall.py` loads its own copy of `council_two.py` as module `ct`, so a study that loads both gets two copies and patches the wrong one (cost one debug round).
 - Cost: the auto-merge rule forbids merging. Suggest: allow the generated lane-plan files in every brief's `Touches`; have `stall.py` reuse an already loaded `ct`.
+
+### 2026-12-05 · 266c · code
+- Instruction: `AGENTS.md` Auto-merge ("diff stays inside the brief's `Touches`").
+- Happened: fourth time: Status `review` needs `project/lane-plan.html` regenerated, outside `Touches`. `stall.py` still loads its own `ct`; I reused `st.ct`. `levers.json` `retirement_order` is read by no code.
+- Cost: no auto-merge. Suggest: lane-plan files allowed in every `Touches`; remove or wire the dead lever.

@@ -69,7 +69,7 @@ for c in codes:
             lo, hi, ok = interval(xs, S)
             BND[(n, c, paths)] = (b, xs, S)
             rows_b.append(dict(code=c, reinvestment=LAB[str(c)], variant=n, paths=paths, boundary_x=fmt(b), lo95=None if lo is None else round(lo, 2), hi95=None if hi is None else round(hi, 2), share_of_resamples_with_a_boundary=round(ok, 2),
-                               years_to_complete_six_at_boundary=None if not np.isfinite(b) or b <= 0 else round((6.0 / b * 100 if n.startswith('S-') else 100.0 / b), 1)))
+                               years_to_complete_six_at_boundary=None if not np.isfinite(b) or b <= 0 else round((6.0 / b * 100 if n.startswith(('S-', 'six-S-')) else 100.0 / b), 1)))
             for x, s in zip(xs, S.mean(axis=1)):
                 lo_, hi_ = wilson(float(s), S.shape[1])
                 rows_s.append(dict(code=c, variant=n, paths=paths, x=x, success=round(float(s), 4), lo=lo_, hi=hi_))
@@ -82,11 +82,12 @@ with open(f'{D}/success_curves.csv', 'w', newline='') as fh:
 gaps = []
 for c in codes:
     for paths in (d['paths_small'], d['paths_big']):
-        if ('S-asc', c, paths) not in BND:
+        for pre in ('S-', 'six-S-'):
+          if (pre + 'asc', c, paths) not in BND:
             continue
-        ba, xa, Sa = BND[('S-asc', c, paths)]
-        for n in variants:
-            if n == 'S-asc' or not n.startswith('S-') or (n, c, paths) not in BND:
+          ba, xa, Sa = BND[(pre + 'asc', c, paths)]
+          for n in variants:
+            if n == pre + 'asc' or not n.startswith(pre) or (n, c, paths) not in BND:
                 continue
             bj, xj, Sj = BND[(n, c, paths)]
             if xj != xa:
@@ -128,8 +129,9 @@ for c in codes:
         if np.isfinite(bs[0]) and len(bs) > 1 and np.isfinite(bs[1]):
             slopes[(n, c)] = (bs[1] - bs[0]) / gl[1]
         be_rows.append(dict(code=c, variant=n, window_x=xw, gammas_pp=gl, boundary_by_gamma=[None if not np.isfinite(v) else round(float(v), 2) for v in bs], boundary_asc_gamma0=None if not np.isfinite(ref) else round(float(ref), 2), gamma_needed_to_reach_ascending_pp=need))
-with open(f'{D}/breakeven.csv', 'w', newline='') as fh:
-    w = csv.DictWriter(fh, fieldnames=list(be_rows[0])); w.writeheader(); w.writerows(be_rows)
+if be_rows:
+    with open(f'{D}/breakeven.csv', 'w', newline='') as fh:
+        w = csv.DictWriter(fh, fieldnames=list(be_rows[0])); w.writeheader(); w.writerows(be_rows)
 
 r1 = lambda v: None if v is None else round(v, 3)
 P4 = lambda v: [None] * 4 if v is None else [r1(z) for z in v]
