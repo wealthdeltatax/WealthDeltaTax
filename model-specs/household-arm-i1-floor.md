@@ -26,6 +26,8 @@ No household behaviour, asset return, pension rule or settlement rule changed. T
 
 **Tests** (`test_household_tax.py`): a tax on a line in debt is followed by the book and recorded (`unpaid`, `unpaid_B`, `shortfall_lines`); a line with no units stays at 0, I1 holds, the floor is recorded and the account closes; a line that never reaches the floor records none.
 
+**The settlement gate is asked per path (279c).** A path is its 14 lines in one phase (`book.n` is laid out path-major). `HouseholdHook.settle` still returns at once when no line of the call has a lien. Otherwise only the paths that hold a lien of their own are rescaled to the class totals; a path with none keeps its route prices (`V`, `dd`, `Wp`, `ppu`), `pen`, `penp` and classes bit for bit. Before, one lien anywhere in the call moved every line by a few units in the last place, which `assess` could turn into a whole refund (278c, `results/batch-dependence/report.md`). Checks and what is still not bit identical for a path run alone: `results/batch-dependence/note-279c.md`; test `test_batch_independence.py`.
+
 ## Results (block 3, 20 paths; the arm has no spread)
 
 Files: `household-arm-run/i1_floor_checks.csv`, `i1_floor_alarms.csv` (labelled by point; the 124c files are not rewritten).

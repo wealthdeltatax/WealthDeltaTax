@@ -1,0 +1,9 @@
+{
+ "differs_from_baseline": [],
+ "cases": [
+  "median_mid_safe",
+  "median_mid_market",
+  "min_mid_safe",
+  "min_mid_market"
+ ]
+}

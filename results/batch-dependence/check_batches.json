@@ -1,0 +1,22 @@
+{
+ "council, x 15": {
+  "200 against 2 x 100": {},
+  "200 against each path alone": {
+   "L": 39,
+   "D": 200,
+   "M1d": 200
+  },
+  "200 against each path as a batch of two copies": {},
+  "largest relative difference of yearly L, path alone": 1.594489444757204e-15
+ },
+ "parallel, x 5": {
+  "200 against 2 x 100": {},
+  "200 against each path alone": {
+   "L": 150,
+   "D": 200,
+   "M1d": 200
+  },
+  "200 against each path as a batch of two copies": {},
+  "largest relative difference of yearly L, path alone": 2.4277423427080054e-13
+ }
+}
