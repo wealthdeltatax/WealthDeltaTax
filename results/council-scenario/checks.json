@@ -1,0 +1,56 @@
+{
+ "272c_D5_n10_m8_a_x3": {
+  "success": 0.949999988079071,
+  "fund_failure": 0.0,
+  "years_six_median": 43.0,
+  "phi6_y30_mean": 0.5053874850273132,
+  "phi6_y30_median": 0.5550000071525574
+ },
+ "266c_S-asc_a_x15": {
+  "success": 0.7300000190734863,
+  "fund_failure": 0.004999999888241291,
+  "years_six_median": 42.0,
+  "phi6_y30_mean": 0.2967047095298767,
+  "phi6_y30_median": 0.30505549907684326
+ },
+ "266c_par_a_x3": {
+  "success": 0.7799999713897705,
+  "fund_failure": 0.0,
+  "years_six_median": 34.0,
+  "phi6_y30_mean": 0.7395000457763672,
+  "phi6_y30_median": 0.75
+ },
+ "chunked_vs_whole_paths_differing_over_1e-3": {
+  "L_pct_gdp": 37,
+  "L_over_Lstar": 35,
+  "receipts_pct_gdp": 36,
+  "receipts_x_income_tax": 27,
+  "M2": 23,
+  "M2b": 39,
+  "median_payer": 23,
+  "revenue_pct_wealth": 1,
+  "wealth_growth_pct": 1
+ },
+ "chunked_vs_whole_max_abs_diff_of_p10_median_mean_p90": {
+  "L_pct_gdp": 1.8720703125,
+  "L_over_Lstar": 0.02327728271484375,
+  "receipts_pct_gdp": 0.010082244873046875,
+  "receipts_x_income_tax": 0.0009512901306152344,
+  "M2": 0.0019922256469726562,
+  "M2b": 0.01914215087890625,
+  "median_payer": 0.001445874571800232,
+  "revenue_pct_wealth": 7.3909759521484375e-06,
+  "wealth_growth_pct": 0.00012099742889404297
+ },
+ "chunked_vs_whole_outcome_fields_differing": 0,
+ "272c_stage2_D5_a_x3_none_1000paths": {
+  "success_pct": 95.59999704360962,
+  "years_six_median": 44.0,
+  "stored": {
+   "success_pct": 95.6,
+   "years_six_median": 44
+  }
+ },
+ "growth_a_pct_a_year": 1.043964052502128,
+ "growth_b_pct_a_year": 2.051212388391313
+}
