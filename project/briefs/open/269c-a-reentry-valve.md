@@ -43,4 +43,4 @@ Change report as in `AGENTS.md`.
 - **Checks:** a valve that never fires equals no valve (0 differences). The artifact sha256 was not compared with the log.
 - **Not done:** other triggers or terms; a boundary re-solve with the valve.
 - **Author decisions:** whether another trigger is worth a brief; whether V3 (phase two only, which leaves the six untouched) deserves a stricter trigger.
-- PR and `standard-checks`: see below.
+- PR #58. `standard-checks` run 47488788372 (Model checks): started, not read.
