@@ -39,4 +39,4 @@ Change report as in `AGENTS.md`.
 - **Trial reading (code 1, 200 paths, not the result):** at equal pound pace the order cannot matter (matched = par). One at a time at a fixed share step it does: ascending boundary x 14.6 against descending 11.1 (gap -3.5, interval -4.1 to -2.9), and `par` reaches the 75% line with the six done in 31.5 years against 41 for ascending.
 - **Next:** read the run (`retirement-order-read.yml` with the run id), write `report.md` (five orders and phase-two orders: D path, boundary with intervals, delivered replacement; the break-even growth table; the 261c column from its range, -0.004 to +0.02 pp a year for all six; a verdict), then the change report and the merge.
 - **Resume:** `git checkout brief/266-retirement-order`; the artifact name is `retirement-order-results`.
-- **Runs:** study run id: see below (started, not read).
+- **Runs:** retirement-order study (266c), run id 47488855154, started 2026-12-05, not read. `standard-checks` on the pull request: started by itself, not read.
