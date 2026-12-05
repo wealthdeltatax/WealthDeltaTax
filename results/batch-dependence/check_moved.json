@@ -1,0 +1,231 @@
+{
+ "council, x 15, 200 of a 200-path draw": {
+  "receipts": {
+   "paths": 200,
+   "share_over_0p1pct_last_row": 0.41,
+   "share_over_0p1pct_any_row": 0.51,
+   "largest_rel_diff_last_row": 0.07515662097342724
+  },
+  "refunds": {
+   "paths": 200,
+   "share_over_0p1pct_last_row": 0.11,
+   "share_over_0p1pct_any_row": 0.515,
+   "largest_rel_diff_last_row": 1.0
+  },
+  "L": {
+   "paths": 200,
+   "share_over_0p1pct_last_row": 0.005,
+   "share_over_0p1pct_any_row": 0.01,
+   "largest_rel_diff_last_row": 0.0010571753293524254
+  },
+  "M2": {
+   "paths": 200,
+   "share_over_0p1pct_last_row": 0.23,
+   "share_over_0p1pct_any_row": 0.38,
+   "largest_rel_diff_last_row": 0.17664727568626404
+  },
+  "M2b": {
+   "paths": 200,
+   "share_over_0p1pct_last_row": 0.38,
+   "share_over_0p1pct_any_row": 0.47,
+   "largest_rel_diff_last_row": 0.033992186188697815
+  },
+  "outcome_fields_differing": []
+ },
+ "council, x 15, first 1,000 of the 10,000-path draw (268c chunk 0)": {
+  "receipts": {
+   "paths": 1000,
+   "share_over_0p1pct_last_row": 0.442,
+   "share_over_0p1pct_any_row": 0.535,
+   "largest_rel_diff_last_row": 0.9628973008680527
+  },
+  "refunds": {
+   "paths": 1000,
+   "share_over_0p1pct_last_row": 0.14,
+   "share_over_0p1pct_any_row": 0.54,
+   "largest_rel_diff_last_row": 1.0
+  },
+  "L": {
+   "paths": 1000,
+   "share_over_0p1pct_last_row": 0.011,
+   "share_over_0p1pct_any_row": 0.015,
+   "largest_rel_diff_last_row": 0.005440201806823384
+  },
+  "M2": {
+   "paths": 1000,
+   "share_over_0p1pct_last_row": 0.286,
+   "share_over_0p1pct_any_row": 0.415,
+   "largest_rel_diff_last_row": 0.5902969241142273
+  },
+  "M2b": {
+   "paths": 1000,
+   "share_over_0p1pct_last_row": 0.413,
+   "share_over_0p1pct_any_row": 0.481,
+   "largest_rel_diff_last_row": 0.10187139362096786
+  },
+  "outcome_fields_differing": []
+ },
+ "parallel, x 5, 200 of a 200-path draw": {
+  "receipts": {
+   "paths": 200,
+   "share_over_0p1pct_last_row": 0.41,
+   "share_over_0p1pct_any_row": 0.51,
+   "largest_rel_diff_last_row": 0.07515662097342724
+  },
+  "refunds": {
+   "paths": 200,
+   "share_over_0p1pct_last_row": 0.11,
+   "share_over_0p1pct_any_row": 0.515,
+   "largest_rel_diff_last_row": 1.0
+  },
+  "L": {
+   "paths": 200,
+   "share_over_0p1pct_last_row": 0.075,
+   "share_over_0p1pct_any_row": 0.11,
+   "largest_rel_diff_last_row": 0.004362271478740709
+  },
+  "M2": {
+   "paths": 200,
+   "share_over_0p1pct_last_row": 0.23,
+   "share_over_0p1pct_any_row": 0.38,
+   "largest_rel_diff_last_row": 0.17664727568626404
+  },
+  "M2b": {
+   "paths": 200,
+   "share_over_0p1pct_last_row": 0.38,
+   "share_over_0p1pct_any_row": 0.47,
+   "largest_rel_diff_last_row": 0.033992186188697815
+  },
+  "outcome_fields_differing": []
+ },
+ "parallel, x 5, first 1,000 of the 10,000-path draw (268c chunk 0)": {
+  "receipts": {
+   "paths": 1000,
+   "share_over_0p1pct_last_row": 0.442,
+   "share_over_0p1pct_any_row": 0.535,
+   "largest_rel_diff_last_row": 0.9628973008680527
+  },
+  "refunds": {
+   "paths": 1000,
+   "share_over_0p1pct_last_row": 0.14,
+   "share_over_0p1pct_any_row": 0.54,
+   "largest_rel_diff_last_row": 1.0
+  },
+  "L": {
+   "paths": 1000,
+   "share_over_0p1pct_last_row": 0.078,
+   "share_over_0p1pct_any_row": 0.134,
+   "largest_rel_diff_last_row": 0.02681622369492482
+  },
+  "M2": {
+   "paths": 1000,
+   "share_over_0p1pct_last_row": 0.286,
+   "share_over_0p1pct_any_row": 0.415,
+   "largest_rel_diff_last_row": 0.5902969241142273
+  },
+  "M2b": {
+   "paths": 1000,
+   "share_over_0p1pct_last_row": 0.413,
+   "share_over_0p1pct_any_row": 0.481,
+   "largest_rel_diff_last_row": 0.10187139362096786
+  },
+  "outcome_fields_differing": []
+ },
+ "paths 40 to 79 against 2 x 20, now settle": {},
+ "paths 40 to 79 against 2 x 20, base settle": {
+  "L_pct_gdp": 8,
+  "L_over_Lstar": 8,
+  "receipts_pct_gdp": 8,
+  "receipts_x_income_tax": 8,
+  "M2": 8,
+  "M2b": 8,
+  "median_payer": 4,
+  "revenue_pct_wealth": 8,
+  "wealth_growth_pct": 8,
+  "receipts": 20,
+  "refunds": 20,
+  "L": 14
+ },
+ "paths 40 to 79 that sit in a settle call without a lien while another path has one": [
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79
+ ],
+ "paths 40 to 79 that the base settle changes when run alone against in the batch": [
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79
+ ]
+}
