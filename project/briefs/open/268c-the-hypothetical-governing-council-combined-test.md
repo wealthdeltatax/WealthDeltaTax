@@ -2,7 +2,7 @@
 
 - **Status:** ready
 - **Agent:** 5
-- **Needs:** 266c (report merged; the retirement order is the one input still open)
+- **Needs:** 266c
 - **Length:** 3
 - **Author/date:** K. Ogata with the guru, 2026-12-04
 - **Depends on:** the briefs listed in Needs; their reports say which ideas worked

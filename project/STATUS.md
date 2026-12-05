@@ -9,11 +9,11 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 <!-- agents:start -->
 | Agent | Now | Next |
 |---|---|---|
-| Agent 1 (guru prime) | 266c (agent 4, study on Actions, restart to read); 268c on hold until 266c retires; 274c, 275c wait for agents | read 266c; assign 274c, 275c; decide the combined council test (268c) |
-| Agent 2 | free |  |
-| Agent 3 | free |  |
+| Agent 1 (guru prime) | 266c (agent 4, study on Actions; author merges when green); ready to start: 268c (agent 5), 274c (agent 2), 275c (agent 3, on the author's say-so) | read 266c, 268c, 274c, 275c as they land |
+| Agent 2 | 274c (Make the declaration runs match the model'…) |  |
+| Agent 3 | 275c (One short naming convention for runs, bran…) |  |
 | Agent 4 | 266c (Does the order of retirement matter for gr…) |  |
-| Agent 5 | free |  |
+| Agent 5 | 268c (The hypothetical governing council) |  |
 | Agent 6 | free |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
