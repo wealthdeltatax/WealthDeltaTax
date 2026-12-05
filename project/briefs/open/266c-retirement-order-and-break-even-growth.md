@@ -1,6 +1,6 @@
 # 266: Does the order of retirement matter for growth and for the boundary? (break-even test now, with 261c later)
 
-- **Status:** ready
+- **Status:** review
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 2
@@ -29,3 +29,14 @@ The efficiency literature (261c); the nine-tax time (260c).
 
 ## Report back
 Change report as in `AGENTS.md`.
+
+## Implementation notes
+
+### Progress block (2026-12-05)
+- **State:** driver and tables built and tested; the study is on Actions (run id below, "started, not read"); the report is not written.
+- **Finding that shaped the design (read from code, not from the lever):** `levers.json` `retirement_order: ascending_by_receipts` is read by no code. The replacement rule steps every eligible tax by m_k x of its own receipts at once ("equal percentage", the six first, then phase two at m 0.1). "Smallest first, one tax at a time" is the M1e comparator, not built in the rule. So `ro.py` runs: `par` (the model's rule); `S-<order>` one tax at a time at a fixed share step x (asc, desc, prop, bus, trans; the reading of the lever); `M-<order>` the same pounds as `par` handed to the taxes in the order; `M2-` and `S2-` the two phase-two orders.
+- **Done:** `results/retirement-order/ro.py`, `tables.py`, `.github/workflows/retirement-order.yml`. Checks: `M-<order>` equals `par` (largest difference in D 2.7e-15 % of GDP, 0 paths with a different success) and `par` with an empty rule equals the unchanged council (0 differing fields). Growth patch (an all-class gain of gamma times the receipts-weighted share of the six retired, two passes): at gamma 0.5 the 237c growth measure rises 0.35 pp for code 1. A trial (code 1, a reduced grid, 112 runs) took 275 s on 2 cores; the full study goes to Actions.
+- **Trial reading (code 1, 200 paths, not the result):** at equal pound pace the order cannot matter (matched = par). One at a time at a fixed share step it does: ascending boundary x 14.6 against descending 11.1 (gap -3.5, interval -4.1 to -2.9), and `par` reaches the 75% line with the six done in 31.5 years against 41 for ascending.
+- **Next:** read the run (`retirement-order-read.yml` with the run id), write `report.md` (five orders and phase-two orders: D path, boundary with intervals, delivered replacement; the break-even growth table; the 261c column from its range, -0.004 to +0.02 pp a year for all six; a verdict), then the change report and the merge.
+- **Resume:** `git checkout brief/266-retirement-order`; the artifact name is `retirement-order-results`.
+- **Runs:** study run id: see below (started, not read).

@@ -1,0 +1,80 @@
+# 266c: does the order of retirement matter (results/retirement-order/ro.py, importing the 256c and 253c drivers): the model's parallel rule, five one-at-a-time orders, five pound-matched orders and two phase-two orders at both growths, 200 paths, 1,000 paths for the extreme orders, and the break-even growth runs.
+# A study run, not a check: it starts on a push to the brief's branch that changes the driver or the tables, or by hand; never on a pull request or on main. About 30 to 60 minutes on a hosted 4-core runner (the jobs are saved as they end). The outputs are uploaded as one artifact.
+name: retirement-order study (266c)
+on:
+  push:
+    branches: ['brief/266-retirement-order']
+    paths: ['results/retirement-order/ro.py', 'results/retirement-order/tables.py', 'results/headline-corrected/corr.py', 'results/council-stall/stall.py', 'results/council-two/council_two.py']     # only a change of the driver, the shared module or the tables starts a run; the report, the brief and this file do not
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: '3.13'
+  NPY_DISABLE_CPU_FEATURES: 'X86_V4'          # the one numerics path, as model-checks.yml
+  PIP_PINS: 'numpy==2.5.3 pyyaml==6.0.3 pytest==9.1.1 openpyxl==3.1.5 bibtexparser==1.4.3'
+
+jobs:
+  study:
+    name: 'retirement-order study (15 variants, 2 growths, 200 and 1,000 paths, break-even growth)'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    concurrency:
+      group: retirement-order-study
+      cancel-in-progress: false
+    steps:
+      - name: Checkout (full history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install pinned requirements, log the environment
+        run: |
+          echo "START=$(date +%s)" >> "$GITHUB_ENV"
+          sudo apt-get install -y --no-install-recommends poppler-utils   # pdftotext, read by the pack builder
+          pip install $PIP_PINS
+          python --version
+          git rev-parse HEAD
+          lscpu | grep -E 'Model name|^CPU\(s\)'
+          nproc
+
+      - name: The study (checks first, then the runs; each run is saved when it ends)
+        run: |
+          mkdir -p retirement-order-out
+          python -I results/retirement-order/ro.py --workers "$(nproc)" --out retirement-order-out 2>&1 | tee retirement-order-out/run.log
+
+      - name: Tables
+        run: python -I results/retirement-order/tables.py retirement-order-out
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### retirement-order study (266c)"
+            echo "- commit: $(git rev-parse --short HEAD); wall time: $(( $(date +%s) - START )) s; runner: $(lscpu | grep 'Model name' | sed 's/.*: *//')"
+            echo "- finished jobs: $(grep -c '^done' retirement-order-out/run.log 2>/dev/null || echo 0)"
+            echo '```'
+            grep -E '^(checks|gain check|stage 1|done:)' retirement-order-out/run.log | cut -c1-1500 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: retirement-order-results
+          path: |
+            retirement-order-out/results.json
+            retirement-order-out/tables.md
+            retirement-order-out/table_all.csv
+            retirement-order-out/boundary.csv
+            retirement-order-out/breakeven.csv
+            retirement-order-out/success_curves.csv
+            retirement-order-out/run.log
+          if-no-files-found: warn
