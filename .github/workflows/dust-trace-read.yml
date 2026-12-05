@@ -1,0 +1,15 @@
+# 280c: prints the files of the dust-trace study run (project/github/read-caller.yml.template).
+name: dust-trace read (280c)
+run-name: ${{ inputs.by || 'code' }} 280c dust-trace read
+on:
+  push:
+    branches: ['code/280-*']
+    paths: ['.github/workflows/dust-trace-read.yml']
+jobs:
+  read:
+    uses: ./.github/workflows/read-reusable.yml
+    with:
+      brief: 280c
+      run_id: '47567807128'
+      artifact: dust-trace-results
+      files: trace.json
