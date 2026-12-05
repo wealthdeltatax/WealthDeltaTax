@@ -2,26 +2,26 @@
 
 - **Status:** hold; the author's rulings in Asks come first, then the run
 - **Agent:** 6
-- **Needs:** 280c, 284c, 285c, 286c, 287c
+- **Needs:** 280c, 284c, 285c, 286c
 - **Length:** 2
-- **Asks:** (1) the claim: the six taxes or all nine, and the share of paths the author calls defensible (the 75% line is a screening line); (2) the phase-two pace (277c: none chosen); (3) the net effective rate, a point on 286c's curve; (4) whether the default levy is `credited` (285c); (5) the completion time to quote: median, P90 or the never-share. Delete each when answered.
+- **Asks:** (1) the claim: the six taxes or all nine, and the share of paths the author calls defensible (the 75% line is a screening line); (2) the phase-two pace (277c: none chosen); (3) the net effective rate, a point on 286c's curve; (4) whether the default levy is `credited` (285c); (5) the completion time to quote: median, P90 or the never-share; (6) the pounds base: the pack's base-year GDP of £2,211.48bn (dated 2020 to 2022, 287c) or a current GDP such as ONS 2025 at £3,044.6bn. Delete each when answered.
 - **Author/date:** K. Ogata with the guru, 2026-12-05
-- **Depends on:** 268c, 277c, 279c, 280c, 284c, 285c, 286c, 287c
-- **Read:** `results/council-scenario/report.md` and `run.py`; `results/final-run/README.md` and `how-to-run.md`; the reports of 285c, 286c and 287c; `project/decisions.md` (the author's headline list of 2026-12-05); `project/agents/agent-code.md`
+- **Depends on:** 268c, 277c, 279c (done), 280c, 284c, 285c, 286c, 287c (done)
+- **Read:** `results/council-scenario/report.md` and `run.py`; `results/final-run/README.md` and `how-to-run.md`; the reports of 285c, 286c and 287c (`results/replaced-revenue/report.md`); `project/decisions.md` (the author's headline list of 2026-12-05); `project/agents/agent-code.md`
 
 ## Goal
 One baseline from which the first paper's headline is written, and nothing else is quoted. The author's headline, in order: (1) the nine taxes replaced, income tax, National Insurance and VAT being the Governing Council chamber's main goal; (2) the mean and median effective rate on taxpayers; (3) a defensible time for all nine to be replaced; then derived: what the WDT raises in pounds a year by a stated year, and what the average person's taxes become. The author's rule: no papers until the numbers are trusted.
 
 ## Design
 Analysis only: nothing under `model/`; the lever values are the author's rulings above. Driver `results/headline/run.py` on the 268c council with the ruled pace, schedule and levy.
-1. **The run.** Both situations (a, b), 10,000 paths in chunks of 1,000, seed 20261118, scenario none and A1 to A4. Trusted means: one commit; the same run in a different chunking (two chunks of 5,000 against ten of 1,000) is byte-identical in every output (279c's property, proved here, not assumed); the lines reconcile (287c's table).
-2. **The table (one page), per situation.** (1) Replaced: the share of paths with the six and with the nine complete by years 25, 50, 75, 100; the never-share. (2) Net effective rate: mean and median payer, in percent of wealth and of income, by wealth band; wealth-tax and income-tax equivalents. (3) Completion time of the nine: P10, median, mean, P90 and the never-share. (4) Derived: the pound series of 287c (all three definitions) at years 30, 50, 100; the non-payer saving and the average person, from 287c's rules. (5) The four adverse scenarios beside, and the fund failure.
+1. **The run.** Both situations (a, b), 10,000 paths in chunks of 1,000, seed 20261118, scenario none and A1 to A4. Trusted means: one commit; the same run in a different chunking (two chunks of 5,000 against ten of 1,000) is byte-identical in every output (279c proved 200 = 2 x 100 byte for byte; a chunk of one path still differs in the last bits, so no chunk has one path; proved here, not assumed); the lines reconcile (287c's table).
+2. **The table (one page), per situation.** (1) Replaced: the share of paths with the six and with the nine complete by years 25, 50, 75, 100; the never-share. (2) Net effective rate: mean and median payer, in percent of wealth and of income, by wealth band; wealth-tax and income-tax equivalents. (3) Completion time of the nine: P10, median, mean, P90 and the never-share. (4) Derived: the pound series of 287c (all three definitions) at years 30, 50, 100; the non-payer saving and the average person, from 287c's rules. 287c's limits stand until briefed otherwise: the non-payer saving covers the six only (the model has no incidence of income tax, NICs or VAT), it is per household, payers still pay the WDT, and no path has all nine retired by year 30; R and M1d are not "what the WDT raises". (5) The four adverse scenarios beside, and the fund failure.
 3. **Status of each number.** Each row is labelled settled (reproduced across chunking and seeds), provisional, or open (named dependency), with the run id. Nothing labelled settled rests on a lever that is not the default.
 4. **Plain statements the first paper may open with**, drafted in a short list, each with its row and an interval; a statement that fails (for example "the nine are replaced in N years") is written as it is, with the never-share, and not softened.
 5. **The official record:** `results/final-run/<date>-run<N>/` with a run-record.md saying this is the first baseline for the headline (not the model's calibration full run, which is separate and stays provisional).
 
 ## Touches
-`results/headline/` (new), `results/final-run/` (new run folder and its README row), `project/agents/friction-log.md`. Not `model/`.
+`results/headline/` (new), `results/final-run/` (new run folder and its README row), `.github/workflows/` (the study and read callers for this driver, from the 268c caller), `project/agents/friction-log.md`. Not `model/`.
 
 ## Acceptance criteria
 - The byte-identity check across chunking passes.

@@ -1,7 +1,7 @@
 # 281: WFR extension: UK-style CGT with the death uplift, and risk priced per system (259c, 271c follow-up)
 
-- **Status:** ready
-- **Agent:** 4
+- **Status:** underway; handover from agent 4 (out of tokens), see the note at the end
+- **Agent:** 2
 - **Needs:** none
 - **Length:** 2
 - **Asks:** none to start; the report returns the finding on the CGT comparator for the author's ruling on the paper 19 wording
@@ -17,10 +17,10 @@ Keep `wfr.py` and `risk.py` as they are and add a driver `results/welfare-extens
 1. **Stage 0, neutral check.** With both options off the driver reproduces 259c's and 271c's tables (flat WDT, progressive, income tax with and without carry-forward, CGT 0, 3 and 10%, stock, consumption; theta 0, 0.2, 0.5, 1; g11 and g21; 1x, 2x, 3x revenue) to every printed digit on the same seed and paths.
 2. **A. CGT with a death uplift.** A new kind `cgt_uplift` in the driver: a share phi of the holding is realised each year (pro rata, losses lost, as 259c), and gains still unrealised at the horizon are forgiven (basis reset, no tax), the one-life frame's version of death. Run phi = 0.03 and 0.10 (and 0, which raises nothing and is reported as "no revenue at any rate"). Solve the rate to the same revenue level as the other systems; when no rate up to 99% reaches it, report "out of reach" as 259c does. Report beside 259c's no-step-up CGT: rate, certainty-equivalent welfare, rank, and the flip price against the flat WDT. State in one paragraph what the one-life frame cannot show (a chain of lives, the heir's later sale at the uplifted basis, lock-in); do not model it.
 3. **B. Risk priced per system.** For each system, from the same paths, the exposure of its discounted receipts to the market return: beta = cov(PV receipts, PV market return) / var(PV market return), both per unit of expected revenue, with a bootstrap interval. Then (i) the table of betas; (ii) the ranking at a charge of theta x (beta of the system / beta of the flat WDT), theta in {0, 0.2, 0.5, 1}, labelled as a per-system price; (iii) the flip prices as in 271c. The report states, in words, the claim a pooled-fund case at theta 0 would have to meet, and which of these results bear on it. It does not choose theta (author; 271c).
-4. **Held (not in this brief):** the incremental risk of replacing the six retired taxes (CGT, IHT, stamp duties, council tax, business rates, corporation tax) with the WDT. It needs the receipts' sensitivity to the market for each of the six, which is 289r (the evidence note on how those receipts move with asset prices). The report names the incremental-risk comparison as the next step, to be briefed once 289r is in.
+4. **Held (not in this brief):** the incremental risk of replacing the six retired taxes (CGT, IHT, stamp duties, council tax, business rates, corporation tax) with the WDT. It needs the receipts' sensitivity to the market for each of the six, now in as 289r (`research/notes/OA-20261205-08-retired-tax-market-sensitivity.md`). It is briefed as 290c, after this brief: this report needs only to give the WDT's receipts beta in a form 290c can read (B's table, with its interval).
 
 ## Touches
-`results/welfare-extension/` (new: `ext.py`, `report.md`, `tables.md`, csv), `project/agents/friction-log.md`. Not `wfr.py`, `risk.py`, `model/` or the papers.
+`results/welfare-extension/` (new: `ext.py`, `report.md`, `tables.md`, csv), `.github/workflows/welfare-extension.yml` (the study caller, added on the branch; accepted), `project/agents/friction-log.md`. Not `wfr.py`, `risk.py`, `model/` or the papers.
 
 ## Inputs and early check
 Inputs are 259c's and 271c's (same seed, paths, `data/jst/jst_r6.json`, 255c's growth cases). Early check: stage 0 reproduces, else stop and report which cell differs.
@@ -37,3 +37,6 @@ A chain of lives, interim consumption, portfolio choice, avoidance; choosing a t
 
 ## Report back
 Change report as in `AGENTS.md`. A target that is missed is reported with the numbers.
+
+## Handover (guru, 2026-12-05)
+Agent 4 ran out of tokens; agent 2 takes over. Branch `code/281-wfr-extension` (`git ls-remote origin code/281-wfr-extension`): `ext.py` and the caller are pushed. Run 47547611607 (commit 551639a) failed at stage 0 but ended `success` (the reusable workflow has no `pipefail`: friction entry on the branch); the rerun 47549474117 on 07189e0 (stage 0 on each reference's own numerics path) ended `success`, **not read**. Next: read 47549474117's log and artifact, check stage 0 passed, write `report.md` and `tables.md` from it, the change report, then the pull request. Rerun only if stage 0 failed again.

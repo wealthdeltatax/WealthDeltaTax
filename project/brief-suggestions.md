@@ -328,4 +328,11 @@ Entry format, newest at the bottom:
 - Where: `model/model_v3/runner/runner.py` `core_run` (`r['P5']` cut to the six), `core/burden.py` `incidence`, the pack's `household_incidence.csv`
 - Problem: M4a to M4c cover the six retired taxes only; with all nine retired the median worker's saving still reads 29.3% of the tax bill. The three are 23.35 of the nine's 31.46% of GDP, so no "average person" headline for the nine can be derived.
 - Suggested lane: r (incidence data by decile), then c
+- Status: open; for the author once 288c reads (288c quotes the limit)
+
+### A path run alone differs from its batch in the last bits (sum order)
+- Found by: code / 279c, 2026-12-05
+- Where: `model/model_v3/core/replacement.py` lines 111 (`(self.phi * base).sum(axis=0)`) and 150 (`m1d`); `results/council-two/council_two.py` line 94
+- Problem: numpy sums a (9, 1) array pairwise and a (9, P) array row by row, so L, D and M1d of a one-path run differ from the same path in a batch (largest 4.5e-13); M2 and other full-precision arrays not traced. Shared with the legacy arm, so pins may move.
+- Suggested lane: c (an explicit row-by-row sum, then trace the rest), after 280c
 - Status: open

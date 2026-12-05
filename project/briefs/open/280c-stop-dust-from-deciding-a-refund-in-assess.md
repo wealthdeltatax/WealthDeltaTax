@@ -2,12 +2,12 @@
 
 - **Status:** ready
 - **Agent:** 6
-- **Needs:** 279c
+- **Needs:** none
 - **Length:** 1
 - **Asks:** the tolerance, if the pre-registered bar below picks none or two; recapture of the legacy digest and `test_groups` pins if the fix moves them (the legacy arm shares `assess`)
 - **Author/date:** K. Ogata with the guru, 2026-12-05
-- **Depends on:** 278c (done), 279c
-- **Read:** `results/batch-dependence/report.md` and `run.py` (stages `jump`, `dust`, `pins`); `assess` in `model/model_v3/core/kernel.py` (about line 311); `model-specs/household-arm-i1-floor.md` (the 241c dead-line floor, 1e-12 and 1e-7); `project/agents/reference/code/session-rules.md`; 279c's change report
+- **Depends on:** 278c (done), 279c (done)
+- **Read:** `results/batch-dependence/report.md` and `run.py` (stages `jump`, `dust`, `pins`); `assess` in `model/model_v3/core/kernel.py` (about line 311); `model-specs/household-arm-i1-floor.md` (the 241c dead-line floor, 1e-12 and 1e-7); `project/agents/reference/code/session-rules.md`; 279c's change report and `results/batch-dependence/note-279c.md` (a path run alone still differs from the batch in the last bits through the sums in `core/replacement.py` lines 111 and 150: out of scope here, so criterion (iii)'s "alone" run is held to 279c's float32 collected fields, not full precision)
 
 ## Goal
 Make the result insensitive to last-bit rounding anywhere, not only to the batch. In `assess`, the refund weights `w` are tested against exact zero, so a route change of about 1e-19 takes a whole refund in one run and none in another (278c: a one-year jump that grows into the 3.1% year-100 differences). After 279c the batch no longer injects dust, but a new numpy, a reordered sum or another hook still can. Measured in 278c with route changes under 1e-9 snapped to zero: year-100 receipts differ by at most 2.2e-8 relative (against 3.1e-2), no path over 0.1%.

@@ -47,7 +47,8 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 ### 2026-12-05 · 287c · code
 - Instruction: brief 287c, `Touches` and acceptance criteria.
 - Happened: the criteria ask for a run id for every figure and a rerun was needed, but `Touches` lists no study workflow under `.github/workflows/`; two caller files were added outside it.
-- Cost: the pull request cannot be READY TO MERGE. Suggest: briefs that may rerun list the study and read workflows in `Touches`. Status: open
+- Cost: the pull request cannot be READY TO MERGE. Suggest: briefs that may rerun list the study and read workflows in `Touches`.
+- Status: fixed (guru routines, 2026-12-05; second entry on the same instruction is on the 281c branch)
 
 ### 2026-12-05 · 279c · code
 - Instruction: brief 279c, acceptance criteria 1 and 4 of the design and test ("equals each of five chosen paths run alone, byte for byte ... L ... every collected field").
