@@ -1,0 +1,23 @@
+# 268c: read the study run (the agent's network cannot reach the artifact store). Starts when this file changes on the branch.
+name: council-scenario read (268c)
+run-name: ${{ inputs.by || 'code' }} 268c council-scenario read
+on:
+  push:
+    branches: ['code/268-council-scenario']
+    paths: ['.github/workflows/council-scenario-read.yml']
+  workflow_dispatch:
+    inputs:
+      by:
+        description: 'Role tag shown in the run name'
+        default: 'code'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  read:
+    uses: ./.github/workflows/read-reusable.yml
+    with:
+      brief: 268c
+      run_id: '47515711843'
+      artifact: council-scenario-results
+      files: council_a.json council_b.json stats_side.csv welfare.json solve_a_20261118.json solve_b_20261118.json solve_a_20261125.json solve_b_20261125.json checks.json
