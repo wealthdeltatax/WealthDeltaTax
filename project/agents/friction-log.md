@@ -43,3 +43,8 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Happened: a caller copied from it ended in `startup_failure` (run 47526410370): `read-reusable.yml` asks for `actions: read`, which a caller cannot grant without its own block (the 268c caller has one).
 - Cost: one failed read run, a few minutes.
 - Suggest: add `permissions: {contents: read, actions: read}` to the template.
+
+### 2026-12-05 · 287c · code
+- Instruction: brief 287c, `Touches` and acceptance criteria.
+- Happened: the criteria ask for a run id for every figure and a rerun was needed, but `Touches` lists no study workflow under `.github/workflows/`; two caller files were added outside it.
+- Cost: the pull request cannot be READY TO MERGE. Suggest: briefs that may rerun list the study and read workflows in `Touches`. Status: open
