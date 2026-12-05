@@ -23,6 +23,11 @@ Analysis only: nothing under `model/`; the lever values are the author's rulings
 ## Touches
 `results/headline/` (new), `results/final-run/` (new run folder and its README row), `.github/workflows/` (the study and read callers for this driver, from the 268c caller), `project/agents/friction-log.md`. Not `model/`.
 
+## Stages and session budget
+- S1 (after the author's rulings): driver, tables and caller; dispatch the 10,000-path run in both chunkings; push. Checkpoint: the run ids.
+- S2: read both; the byte-identity check; the table, status labels, statements, run record; change report, pull request.
+Each stage ends with a push. A stage that dispatches a run ends at the dispatch (id written as "started, not read"); reading it is the next stage, in a later session. Nobody waits for any run but `rough-run`, and nothing runs by hand.
+
 ## Acceptance criteria
 - The byte-identity check across chunking passes.
 - The table and the status labels exist for both situations; every number has its run id, brief and commit.

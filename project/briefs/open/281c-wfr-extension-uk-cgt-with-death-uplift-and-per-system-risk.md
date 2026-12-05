@@ -1,7 +1,7 @@
 # 281: WFR extension: UK-style CGT with the death uplift, and risk priced per system (259c, 271c follow-up)
 
 - **Status:** underway; handover from agent 4 (out of tokens), see the note at the end
-- **Agent:** 2
+- **Agent:** 4
 - **Needs:** none
 - **Length:** 2
 - **Asks:** none to start; the report returns the finding on the CGT comparator for the author's ruling on the paper 19 wording
@@ -22,6 +22,11 @@ Keep `wfr.py` and `risk.py` as they are and add a driver `results/welfare-extens
 ## Touches
 `results/welfare-extension/` (new: `ext.py`, `report.md`, `tables.md`, csv), `.github/workflows/welfare-extension.yml` (the study caller, added on the branch; accepted), `project/agents/friction-log.md`. Not `wfr.py`, `risk.py`, `model/` or the papers.
 
+## Stages and session budget
+- S1 (agent 4, on handover): `gh run download 47549474117` on the branch; check stage 0 passed; write `report.md` and `tables.md` from the artifact; push. Checkpoint: the report. If stage 0 failed, fix, push a `[run]` commit and stop.
+- S2: change report, pull request.
+Each stage ends with a push. A stage that dispatches a run ends at the dispatch (id written as "started, not read"); reading it is the next stage, in a later session. Nobody waits for any run but `rough-run`, and nothing runs by hand.
+
 ## Inputs and early check
 Inputs are 259c's and 271c's (same seed, paths, `data/jst/jst_r6.json`, 255c's growth cases). Early check: stage 0 reproduces, else stop and report which cell differs.
 
@@ -39,4 +44,4 @@ A chain of lives, interim consumption, portfolio choice, avoidance; choosing a t
 Change report as in `AGENTS.md`. A target that is missed is reported with the numbers.
 
 ## Handover (guru, 2026-12-05)
-Agent 4 ran out of tokens; agent 2 takes over. Branch `code/281-wfr-extension` (`git ls-remote origin code/281-wfr-extension`): `ext.py` and the caller are pushed. Run 47547611607 (commit 551639a) failed at stage 0 but ended `success` (the reusable workflow has no `pipefail`: friction entry on the branch); the rerun 47549474117 on 07189e0 (stage 0 on each reference's own numerics path) ended `success`, **not read**. Next: read 47549474117's log and artifact, check stage 0 passed, write `report.md` and `tables.md` from it, the change report, then the pull request. Rerun only if stage 0 failed again.
+Agent 4 ran out of tokens; the author put it back on agent 4 after a restart (2026-12-05). Branch `code/281-wfr-extension` (`git ls-remote origin code/281-wfr-extension`): `ext.py` and the caller are pushed. Run 47547611607 (commit 551639a) failed at stage 0 but ended `success` (the reusable workflow has no `pipefail`: friction entry on the branch); the rerun 47549474117 on 07189e0 (stage 0 on each reference's own numerics path) ended `success`, **not read**. Next: read 47549474117's log and artifact, check stage 0 passed, write `report.md` and `tables.md` from it, the change report, then the pull request. Rerun only if stage 0 failed again.

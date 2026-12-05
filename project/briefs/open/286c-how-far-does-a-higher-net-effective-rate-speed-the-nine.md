@@ -24,6 +24,12 @@ Analysis only: nothing under `model/`. Driver `results/effective-rate-frontier/r
 ## Touches
 `results/effective-rate-frontier/` (new: `run.py`, `tables.py`, `report.md`, `tables.md`, csv), `.github/workflows/` (the study and read callers for this driver, from the 268c caller), `project/agents/friction-log.md`. Not `model/`.
 
+## Stages and session budget
+- S1: driver, tables and caller, with the neutral check as the first case; dispatch the 200-path stage over all rate levels; push. Checkpoint: the run id.
+- S2: read it (stop if the neutral check fails); dispatch the 1,000-path by three seeds run at the cells nearest the 75% line; push. Checkpoint: the cells and the run id.
+- S3: read it; the curve, the reading line, report, change report, pull request.
+Each stage ends with a push. A stage that dispatches a run ends at the dispatch (id written as "started, not read"); reading it is the next stage, in a later session. Nobody waits for any run but `rough-run`, and nothing runs by hand.
+
 ## Acceptance criteria
 - The neutral check: the 1.5% point at the 217c shape and 268c's pace reproduces 268c's success and fund failure for the same paths, else stop and report.
 - Both situations, five rate levels, three paces; every cell has its run id, brief and commit.

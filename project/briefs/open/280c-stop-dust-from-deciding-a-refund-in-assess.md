@@ -1,10 +1,10 @@
 # 280: Stop rounding dust from deciding a refund in `assess` (278c, Fix 2)
 
-- **Status:** ready
+- **Status:** author; stage 0 measured (PR 70 merged, `results/batch-dependence/note-280c.md`): the pre-registered bar could not tell the candidates apart
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 1
-- **Asks:** the tolerance, if the pre-registered bar below picks none or two; recapture of the legacy digest and `test_groups` pins if the fix moves them (the legacy arm shares `assess`)
+- **Asks:** which tolerance: none, absolute 1e-9, absolute 1e-12 or relative 1e-12 (guru: relative 1e-12, fewest failing lines, unit-free); whether the bar becomes the every-line test, which no candidate passes until line 10 is traced (guru: yes, trace first); whether the fallback by declared route value is right for dust-only lines, since adopting any tolerance moves receipts or refunds by over 0.1% on 103 of 200 paths with outcomes unchanged
 - **Author/date:** K. Ogata with the guru, 2026-12-05
 - **Depends on:** 278c (done), 279c (done)
 - **Read:** `results/batch-dependence/report.md` and `run.py` (stages `jump`, `dust`, `pins`); `assess` in `model/model_v3/core/kernel.py` (about line 311); `model-specs/household-arm-i1-floor.md` (the 241c dead-line floor, 1e-12 and 1e-7); `project/agents/reference/code/session-rules.md`; 279c's change report and `results/batch-dependence/note-279c.md` (a path run alone still differs from the batch in the last bits through the sums in `core/replacement.py` lines 111 and 150: out of scope here, so criterion (iii)'s "alone" run is held to 279c's float32 collected fields, not full precision)
@@ -20,6 +20,13 @@ Make the result insensitive to last-bit rounding anywhere, not only to the batch
 
 ## Touches
 `model/model_v3/core/kernel.py`, `tests/model/model_v3/test_kernel.py`, `model-specs/` (the kernel entry in `architecture.md` and one line in `household-arm-i1-floor.md`), `results/batch-dependence/` (the perturbation driver and its note).
+
+## Stages and session budget
+- S0 (done, PR 70): the candidates measured; stopped for the author.
+- S1 (if the every-line bar is ruled): a trace of line 10 as a study on Actions (caller under `.github/workflows/`); dispatch, push. Checkpoint: the driver and caller; the run id.
+- S2: read the trace; the kernel line, `test_kernel.py` test and spec line for the ruled tolerance; push; `rough-run` (waited), then `timing-check` dispatched. Checkpoint: the code.
+- S3: read the runs; change report; pull request.
+Each stage ends with a push. A stage that dispatches a run ends at the dispatch (id written as "started, not read"); reading it is the next stage, in a later session. Nobody waits for any run but `rough-run`, and nothing runs by hand.
 
 ## Acceptance criteria
 - The bar in Design 2 is met and the chosen tolerance and the three measured candidates are in the report (table: tolerance, largest year-100 difference, paths over 0.1%, outcome fields changed).

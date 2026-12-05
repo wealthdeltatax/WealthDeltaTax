@@ -61,5 +61,5 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Happened: the test moves nothing even with no tolerance (at most 7.1e-15), so it cannot separate the candidates; the line and route were also unnamed.
 - Cost: the brief stops for the author with no kernel change.
 - Suggest: before registering a bar, require that today's code fails it.
-- Status: open
+- Status: fixed (guru routines, magnitude check, 2026-12-05)
 
