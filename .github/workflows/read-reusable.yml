@@ -1,0 +1,39 @@
+# 275c: the one read workflow: downloads a study run's artifact and prints the small files (gzip + base64 between markers) because the agent's network cannot reach the artifact store. A per-brief caller passes the run id.
+name: read (reusable)
+on:
+  workflow_call:
+    inputs:
+      brief: {type: string, required: true}
+      role: {type: string, default: 'code'}
+      run_id: {type: string, required: true, description: 'Id of the study run'}
+      artifact: {type: string, required: true}
+      files: {type: string, required: true, description: 'Space-separated file names in the artifact; tables.md is printed in full'}
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  read:
+    name: 'read ${{ inputs.brief }}'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download the artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p art
+          gh run download "${{ inputs.run_id }}" --repo "$GITHUB_REPOSITORY" -n "${{ inputs.artifact }}" -D art
+          ls -l art; sha256sum art/*
+      - name: Print tables.md and the files
+        run: |
+          [ -f art/tables.md ] && { echo '=====TABLES-BEGIN====='; cat art/tables.md; echo '=====TABLES-END====='; }
+          for f in ${{ inputs.files }}; do
+            echo "=====FILE-BEGIN $f ====="; gzip -9 -c "art/$f" | base64 -w 200; echo "=====FILE-END $f ====="
+          done
+      - name: Job summary
+        run: |
+          { echo "### ${{ inputs.role }} ${{ inputs.brief }} read"
+            echo "- study run ${{ inputs.run_id }}; artifact ${{ inputs.artifact }}; commit $(git rev-parse --short HEAD 2>/dev/null || echo "$GITHUB_SHA")"
+            echo '```'; sha256sum art/* | cut -c1-80; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

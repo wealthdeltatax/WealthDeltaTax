@@ -1,6 +1,7 @@
 # 270c: read the artifact of the study run (the agent's network allowlist does not reach the artifact store): tables.md in full, the run-log lines, and the csv tarred, gzipped and base64 between markers.
 # Starts only when this file changes on the brief's branch (the run id below), never with the study.
 name: corporate-levy read (270c)
+run-name: ${{ inputs.by || 'code' }} 270c corporate-levy read
 on:
   push:
     branches: ['brief/270-corporate-levy']

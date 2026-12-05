@@ -1,32 +1,22 @@
 # Brief template
 
-Save to `project/briefs/open/NNNx-short-slug.md`. Keep a brief as short as the change allows.
+Save to `project/briefs/open/NNNx-short-slug.md`; keep a brief as short as the change allows. The heading inside stays `# NNN: Title` (no letter). Example file: `001c-model-audit.md`.
 
-**Lane letter `x`** (after the three-digit number) says which role runs the brief, so the author knows which skill to open:
+**Lane letter `x`** says which role runs it: `g` guru (`wdt-guru`), `w` writing (`wdt-write`), `c` code (`wdt-code`), `r` research (`wdt-research`), `s` site (`wdt-web`). Number: the next unused three digits across `project/briefs/open/` and `project/briefs/done/`.
 
-| Letter | Role / skill |
-|---|---|
-| `g` | guru (`wdt-guru`): docs, status, briefs, scaffold |
-| `w` | writing (`wdt-write`): papers |
-| `c` | code (`wdt-code`): model, pipeline code, tests |
-| `r` | research (`wdt-research`): references, literature |
-| `s` | site (`wdt-web`): Quarto site, build, deploy |
-
-The four lines above are read by `project/tools/build_lane_plan.py`, which generates the lane plan and the agent table in `project/STATUS.md`; `check_agent_docs.py` fails on a bad one. A brief whose stages run apart may add `- **Row:** 183a | agent 4 | ready | needs none | length 1 | text` lines (one extra plan row each). After editing a header run `python -I project/tools/build_lane_plan.py` and commit what it rewrites (`project/lane-plan.html`, the agent table in `project/STATUS.md`) with the header, also on merge: both files are within every brief's Touches, and the `fast` check fails when they are stale.
-
-Example: `001c-model-audit.md`. The heading inside the file stays `# 001: Title` (no letter).
+The header lines are read by `project/tools/build_lane_plan.py`, which generates the lane plan and the STATUS agent table; `check_agent_docs.py` fails on a malformed one. A brief **never commits the generated files**: `lane-plan.yml` regenerates them after the merge, so they are in no brief's `Touches`. A brief whose stages run apart may add `- **Row:** 183a | agent 4 | ready | needs none | length 1 | text` lines.
 
 ```markdown
 # NNN: <Title>
 
-- **Status:** underway | review | ready | author | hold  (first word; draft and parked read as hold; the rest is free text)
-- **Agent:** 2 to 6, author, openai (the OpenAI agent: pure research or reasoning, deliverable is notes under project/inbox), or none
+- **Status:** underway | review | ready | author | hold  (first word; the rest is free text)
+- **Agent:** 2 to 6, author, openai (notes under project/inbox), or none
 - **Needs:** <ids of open briefs, ~ before a soft file-order need, e.g. 151c, ~176c; none>
 - **Length:** <sessions; default 1>
-- **Asks:** <optional: the decisions this brief needs from the author, short, separated by semicolons; shown in the "You" lane of the plan; delete the line when answered>
+- **Asks:** <optional: decisions needed from the author, separated by semicolons; delete when answered>
 - **Author/date:** <author> with the guru, <YYYY-MM-DD>
 - **Depends on:** <brief numbers, or none>
-- **Read:** <exact files and overview sections the agent needs; nothing else need be opened>
+- **Read:** <exact files and overview sections; nothing else need be opened>
 
 ## Goal
 What the user gets, and why. One or two sentences.
@@ -35,25 +25,22 @@ What the user gets, and why. One or two sentences.
 The author's stated rules, in their words where it matters.
 
 ## Design
-Behaviour written so someone who was not in the conversation can build it.
+Behaviour written so someone who was not in the conversation can build it. A brief that cannot be split says why in one line here.
 
 ## Touches
-Files and areas affected.
+Files and areas affected (not the generated lane plan or STATUS table).
 
-## Session budget (research and data briefs)
-A session has finite tokens; the brief's length is not the risk, the work is. Cap a brief at one source group or about 15 register rows, and one reviewable note. Block 0 pushes the note skeleton (every section marked pending) before any source is opened; each later block fills one section, updates the progress block and pushes in the same commit. After three blocks, write the note from what exists, push and stop, listing the rest under Next. Name any earlier outputs and branches the agent must reuse rather than re-derive.
-
-## Stages
-One session finishes one stage; a stage is the unit of checkpoint. `- <id>: <what>. Checkpoint: <what is pushed>; check: <cheapest check>`. Stages are for sequential steps only; split parallel work into separate briefs (see Splitting). A small brief may omit this.
+## Stages and session budget
+Sequential stages only: `- <id>: <what>. Checkpoint: <what is pushed>; check: <cheapest check>`. Parallel parts are separate briefs; research and data briefs are capped by blocks. Rules and size limits: `reference/guru/brief-splitting.md`. A small brief may omit this.
 
 ## Inputs and early check (build stages)
-List each register row, pack field or file the stage reads and where it exists; a missing one needs its own brief first. If the stage feeds a target number, name the cheapest check against it and say to stop and report the numbers if it misses.
+Each register row, pack field or file the stage reads and where it exists (a missing one needs its own brief first). If the stage feeds a target number, the cheapest check against it, and: stop and report the numbers if it misses.
 
 ## Acceptance criteria
 Measurable: a test, a bound, a manual check. For experiments, an adoption bar written before measuring.
 
 ## Checks to run
-The checks that prove this brief and no more. Name the specific test files or tests that cover the change, and the quick checks it needs; do not list whole suites (the pre-merge run is one pass of the standard checks, `AGENTS.md` Tests). A check over about 10 minutes needs its reason stated here. Say why any usual check is skipped. A brief that names held workbooks or a repo script says so here: the run needs a local checkout and a shell (research sessions sometimes have neither; `research.md`). An import check run with `python -I` must add the folder to the path (`sys.path.insert(0, '.')`); see `code.md`.
+Only the checks that prove this brief: name the test files and quick checks; no whole suites (one pass of `standard-checks` runs on the pull request, `AGENTS.md`). A check over about 10 minutes needs its reason. A brief that needs held workbooks or a repo script says the run needs a checkout and a shell.
 
 ## Out of scope
 
@@ -62,24 +49,8 @@ The implementer asks rather than guesses on these.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:** (exact branch name and `git fetch origin <branch>:refs/remotes/origin/<branch>` line, last block pushed, first action; a clone tracks main only)
-- **Not run:**
-- **State:**
+- **Done:** / **Next:** / **Decisions:** / **Gotchas:** / **Not run:** / **State:** (pushed commit)
+- **Resume:** exact branch name and `git fetch origin <branch>:refs/remotes/origin/<branch>`, last block pushed, first action
 <!-- progress:end -->
 ```
-## Splitting (do this first)
-Before writing a brief, ask which parts can run at the same time, and split them into separate briefs. Several small briefs on different agents beat one large brief run in sequence.
-- **A brief with stages** says for each stage whether it merges alone or waits for the guru's reading (Status `review` and stop = the stage stays on the branch).
-- **Parallel parts** touch disjoint files and do not need each other's output. Each becomes its own brief: own number, one lane letter, one session, a checkpoint that merges alone, and a `Touches` list that overlaps no sibling.
-- **Shared inputs** (data format, names, interfaces, the gate) are fixed before the children start, in an earlier brief or in a short parent brief. Children never edit a shared file. The guru alone edits `project/STATUS.md`, `project/lane-plan.html` and `project/decisions.md`.
-- **Sequential parts** stay as `Stages` in one brief, or as a `Depends on` chain when they need different lanes.
-- **Size:** a child fits one session: about 5 files, or one paper group, or one module. If it does not, split again.
-- **Parent brief:** only when children share a design or gate. It holds the goal, decisions and gate, links the children, and retires when they all have.
-- **Lane plan:** list the siblings on different agent lanes at the same time, with the same `Depends on`.
-- A brief that cannot be split should say why in one line under `Design`.
-
-Number: the next unused three digits across `project/briefs/open/` and `project/briefs/done/` (ignore the letter when checking what is unused). If the repo keeps a generated brief index, regenerate it after changing Status or Depends on.
+Then the change report (`change-report.md`) goes under the progress block.

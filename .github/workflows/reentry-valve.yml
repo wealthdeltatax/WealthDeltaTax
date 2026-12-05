@@ -2,11 +2,17 @@
 # scenarios none and A1 to A4; stage 1 at 200 paths (x 3, 4 and 5, 6), stage 2 at 1,000 paths (x 4 and 6). A study run, not a check: it starts on a push to the brief's branch that changes the driver or the tables, or by hand; never on a pull request or on main.
 # About 20 to 60 minutes on a hosted 4-core runner. The outputs are uploaded as one artifact.
 name: reentry-valve study (269c)
+run-name: ${{ inputs.by || 'code' }} 269c reentry-valve study
+# 275c: a push starts this run only when the head commit message contains [run]; a push without it starts nothing. Otherwise start it by hand (workflow_dispatch). One study run per brief: AGENTS.md, Runs.
 on:
   push:
     branches: ['brief/269-reentry-valve']
     paths: ['results/reentry-valve/valve.py', 'results/reentry-valve/tables.py']
   workflow_dispatch:
+    inputs:
+      by:
+        description: 'Role tag shown in the run name'
+        default: 'code'
 
 permissions:
   contents: read
@@ -19,6 +25,7 @@ env:
 jobs:
   study:
     name: 'reentry-valve study (3 valve rules, 2 shares, 5 scenarios, 2 growths)'
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
     runs-on: ubuntu-latest
     timeout-minutes: 240
     concurrency:

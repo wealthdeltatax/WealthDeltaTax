@@ -1,6 +1,7 @@
 # 262c: read the artifact of the settlement study run (the agent's network allowlist does not reach the artifact store): tables.md in full, and the small files gzipped and base64 between markers.
 # Starts only when this file changes, never with the study. Set RUN_ID to the study run's id to read; while it is 'none' every step is skipped.
 name: settlement read (262c)
+run-name: ${{ inputs.by || 'code' }} 262c settlement read
 on:
   push:
     branches: ['brief/262-settle-gains-in-cash']

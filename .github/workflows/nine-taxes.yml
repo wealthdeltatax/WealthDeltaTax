@@ -2,11 +2,17 @@
 # stage D the feasibility map and the named schedules under the M2 cap at 2 to 8. A study run, not a check: it starts on a push to the brief's branch that changes the driver or the tables, or by hand; never on a pull request or on main.
 # About 40 to 70 minutes on a hosted 4-core runner. The outputs are uploaded as one artifact (the per-path file is large and is not committed).
 name: nine-taxes study (260c)
+run-name: ${{ inputs.by || 'code' }} 260c nine-taxes study
+# 275c: a push starts this run only when the head commit message contains [run]; a push without it starts nothing. Otherwise start it by hand (workflow_dispatch). One study run per brief: AGENTS.md, Runs.
 on:
   push:
     branches: ['brief/260-nine-taxes']
     paths: ['results/nine-taxes/run.py', 'results/nine-taxes/tables.py']
   workflow_dispatch:
+    inputs:
+      by:
+        description: 'Role tag shown in the run name'
+        default: 'code'
 
 permissions:
   contents: read
@@ -19,6 +25,7 @@ env:
 jobs:
   study:
     name: 'nine-taxes study (A: 217c, B: sweep, C: inverse, D: feasibility)'
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
     runs-on: ubuntu-latest
     timeout-minutes: 240
     concurrency:

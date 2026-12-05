@@ -1,6 +1,7 @@
 # 251c: read the artifact of the headline-cases study run (the agent's network allowlist does not reach the artifact store): tables.md in full, and the small files gzipped and base64 between markers.
 # Starts only when this file changes, never with the study. Set RUN_ID to the study run's id first.
 name: headline-cases read (251c)
+run-name: ${{ inputs.by || 'code' }} 251c headline-cases read
 on:
   push:
     branches: ['brief/251-headline-cases']

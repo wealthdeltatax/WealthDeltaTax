@@ -1,11 +1,17 @@
 # 263c: the funding-ratio pace (results/funding-ratio/fr.py, importing the 256c and 253c drivers): P0, G1, FR1 to FR5 at x of 2, 3, 4, 5, 6 and 8, scenarios none and A1 to A4, both growths, 200 paths; then 1,000 paths for P0, G1 and the two best rules; then the one-at-a-time sensitivity.
 # A study run, not a check: it starts on a push to the brief's branch that changes the driver or the tables, or by hand; never on a pull request or on main. About 30 to 60 minutes on a hosted 4-core runner (the jobs are saved as they end). The outputs are uploaded as one artifact.
 name: funding-ratio study (263c)
+run-name: ${{ inputs.by || 'code' }} 263c funding-ratio study
+# 275c: a push starts this run only when the head commit message contains [run]; a push without it starts nothing. Otherwise start it by hand (workflow_dispatch). One study run per brief: AGENTS.md, Runs.
 on:
   push:
     branches: ['brief/263-funding-ratio']
     paths: ['results/funding-ratio/fr.py', 'results/funding-ratio/tables.py', 'results/headline-corrected/corr.py', 'results/council-stall/stall.py', 'results/council-two/council_two.py']     # only a change of the driver, the shared module or the tables starts a run; the report, the brief and this file do not
   workflow_dispatch:
+    inputs:
+      by:
+        description: 'Role tag shown in the run name'
+        default: 'code'
 
 permissions:
   contents: read
@@ -18,6 +24,7 @@ env:
 jobs:
   study:
     name: 'funding-ratio study (7 cases, 2 growths, 6 x, 5 scenarios, 200 and 1,000 paths, sensitivity)'
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
     runs-on: ubuntu-latest
     timeout-minutes: 240
     concurrency:

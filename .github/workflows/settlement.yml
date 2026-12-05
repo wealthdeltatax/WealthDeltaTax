@@ -2,11 +2,17 @@
 # stage C the middle designs only if the f = 1 boundary clears the f = 0 interval. A study run, not a check: it starts on a push to the brief's branch that changes the driver or the tables, or by hand; never on a pull request or on main.
 # About 20 to 40 minutes on a hosted 4-core runner. The outputs are uploaded as one artifact (the per-path file is large and is not committed).
 name: settlement study (262c)
+run-name: ${{ inputs.by || 'code' }} 262c settlement study
+# 275c: a push starts this run only when the head commit message contains [run]; a push without it starts nothing. Otherwise start it by hand (workflow_dispatch). One study run per brief: AGENTS.md, Runs.
 on:
   push:
     branches: ['brief/262-settle-gains-in-cash']
     paths: ['results/settlement/run.py', 'results/settlement/tables.py']
   workflow_dispatch:
+    inputs:
+      by:
+        description: 'Role tag shown in the run name'
+        default: 'code'
 
 permissions:
   contents: read
@@ -19,6 +25,7 @@ env:
 jobs:
   study:
     name: 'settlement study (A: lien, B: boundary, C: designs)'
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
     runs-on: ubuntu-latest
     timeout-minutes: 240
     concurrency:

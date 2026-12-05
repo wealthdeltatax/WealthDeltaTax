@@ -1,6 +1,7 @@
 # 265c: read the artifact of the study run (the agent's network allowlist does not reach the artifact store): tables.md in full and the small files gzipped and base64 between markers.
 # Starts only when this file changes on the brief's branch (the run id below), never with the study.
 name: rate-trim read (265c)
+run-name: ${{ inputs.by || 'code' }} 265c rate-trim read
 on:
   push:
     branches: ['brief/265-trim-rates-after-replacement']

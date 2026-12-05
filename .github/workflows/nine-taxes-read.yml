@@ -1,6 +1,7 @@
 # 260c: read the artifact of the nine-taxes study run (the agent's network allowlist does not reach the artifact store): tables.md in full, and the small files gzipped and base64 between markers.
 # Starts only when this file changes, never with the study. Set RUN_ID to the study run's id to read; while it is 'none' every step is skipped.
 name: nine-taxes read (260c)
+run-name: ${{ inputs.by || 'code' }} 260c nine-taxes read
 on:
   push:
     branches: ['brief/260-nine-taxes']

@@ -1,4 +1,4 @@
-"""docs_only.py (briefs 220c, 222c): the list equals AGENTS.md Tests rule 1; documents-only, mixed, empty, no base and a bad base on a temp git repo;
+"""docs_only.py (briefs 220c, 222c): the list equals AGENTS.md Tests rule 2; documents-only, mixed, empty, no base and a bad base on a temp git repo;
 a moved file; the proven-pass rule on run histories given as data; the workflow names the job and steps the tool reads."""
 import importlib.util
 import re
@@ -15,7 +15,7 @@ spec.loader.exec_module(do)
 
 def rule_1_list():
     text = (ROOT / 'AGENTS.md').read_text(encoding='utf-8')
-    rule = re.search(r'^1\. \*\*Retest only on a relevant change\.\*\* (.*)$', text, re.M).group(1)
+    rule = re.search(r'^2\. Retest only on a relevant change: (.*)$', text, re.M).group(1)
     inside = rule[rule.index('(') + 1:rule.index(')')]                                    # the first parenthesis: the list of documents
     return set(re.findall(r'`([^`]+)`', inside))
 

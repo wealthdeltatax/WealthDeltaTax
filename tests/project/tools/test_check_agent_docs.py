@@ -86,3 +86,16 @@ def test_a_binary_research_file_without_a_reading_copy_is_a_warning_not_an_error
     assert "warning: no reading copy for data/x/a.pdf" in err and "warning: no reading copy for literature/l.pdf" in err and "b.csv" not in err and "c.rtf" not in err
     (tmp_path / "literature/readable/data/x/a.pdf.md").write_text("copy"); (tmp_path / "literature/readable/l.pdf.md").write_text("copy")
     assert cad.main(["--root", str(tmp_path)]) == 0 and capsys.readouterr().err == ""
+
+
+def test_rule5_workflow_run_name_needs_a_role_tag(tmp_path):
+    ok = "name: x\nrun-name: ${{ inputs.by || 'code' }} 275c x study\non: push\n"
+    ok2 = "name: d\nrun-name: web deploy site\non: push\n"
+    reusable = "name: r\non:\n  workflow_call:\n"
+    bad = "name: b\nrun-name: build it\non: push\n"
+    none = "name: n\non: push\n"
+    t = tree(tmp_path, {".github/workflows/a.yml": ok, ".github/workflows/b.yml": ok2, ".github/workflows/c.yml": reusable})
+    assert cad.check(t) == []
+    t = tree(tmp_path, {".github/workflows/d.yml": bad, ".github/workflows/e.yml": none})
+    assert cad.check(t) == [".github/workflows/d.yml:1 run-name missing or does not start with a role tag",
+                            ".github/workflows/e.yml:1 run-name missing or does not start with a role tag"]

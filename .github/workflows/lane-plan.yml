@@ -1,0 +1,40 @@
+# 275c: after a merge to main that changes a brief, regenerate the lane plan and the STATUS agent table (briefs no longer commit them) and run the check on the result.
+# A push by GITHUB_TOKEN starts no other workflow (GitHub Docs, "Triggering a workflow"), so this commit does not start standard-checks or deploy; neither is needed for these two files.
+# The push must be allowed by the main ruleset: project/github/main-ruleset.json lists the GitHub Actions app as a bypass actor.
+name: lane-plan (post-merge)
+run-name: guru lane-plan regenerate
+on:
+  push:
+    branches: [main]
+    paths: ['project/briefs/**', 'project/lane-plan-lanes.json']
+  workflow_dispatch:
+
+concurrency:
+  group: lane-plan
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  regenerate:
+    name: regenerate the lane plan and the agent table
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Regenerate, check, commit
+        run: |
+          python -I project/tools/build_lane_plan.py
+          python -I project/tools/build_lane_plan.py --check
+          if git diff --quiet; then echo "lane plan already current"; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add project/lane-plan.html project/STATUS.md
+          git commit -m 'docs(275c): regenerate lane plan and agent table'
+          git push origin HEAD:main
