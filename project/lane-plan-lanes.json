@@ -42,8 +42,8 @@
     "E": ""
   },
   "agent1": {
-    "now": "268c, 274c, 276c retired; no brief open",
-    "next": "author: phase-two pace question (268c); import the ruleset; guru triages brief suggestions"
+    "now": "277c (agent 4) and 278c (agent 6) ready",
+    "next": "read 277c and 278c as they land; author imports the ruleset"
   },
   "todo": [
     {

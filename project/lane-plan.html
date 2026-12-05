@@ -263,9 +263,9 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "" },
     { id: "3", name: "Agent 3", note: "" },
-    { id: "4", name: "Agent 4", note: "" },
+    { id: "4", name: "Agent 4", note: "277c (One-at-a-time retirement with phase two at…)" },
     { id: "5", name: "Agent 5", note: "" },
-    { id: "6", name: "Agent 6", note: "" },
+    { id: "6", name: "Agent 6", note: "278c (Why a household-arm path depends on the ot…)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "" },
     { id: "G", name: "Held", note: "" }
@@ -274,7 +274,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-
+    { id: "277c", lane: "4", at: 0, len: 2, st: "ready", t: "One-at-a-time retirement with phase two at the parallel pace", needs: [], why: "Separate the effect of retirement order from the effect of phase-two pace.", files: "results/phase-two-pace/, workflow files for the study and it…" },
+    { id: "278c", lane: "6", at: 0, len: 2, st: "ready", t: "Why a household-arm path depends on the other paths in its batch (diagnosis)", needs: [], why: "Find why the same path gives different receipts and L when run in a different batch (one path: year-100 receipts 687 against 709% of GDP; success, replacement and years were identical in a 200-path check), and say whether it is a defect or amplified rounding.", files: "results/batch-dependence/, this brief file. No change under…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
