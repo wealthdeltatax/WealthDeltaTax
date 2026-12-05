@@ -1951,7 +1951,7 @@
    "coverage": "Not a UK measurement: a run setting of the v2 model, kept so v3 reads it from the register. No UK data fix it.",
    "high": 5,
    "id": "I-D14c",
-   "input": "Consumption share of net worth each year, `c` (D14; kernel `grow_and_consume`, M1a, M2)",
+   "input": "Consumption share of net worth each year, `c` (D14; kernel `grow_and_consume`, M1a, M2, M7, M7c, M7d)",
    "judgement": true,
    "low": 0.5,
    "nulls": {},

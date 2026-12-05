@@ -5,9 +5,9 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from model_v3.core import kernel as K
+from model_v3.core import kernel as K, support as U
 from model_v3.out import assemble
-from model_v3.runner import arm as ab, runner as R
+from model_v3.runner import arm as ab, out_support as OS, runner as R
 from model_v3.out import writer
 from model_v3.runner import sweeps as S
 from test_out import INFO, INPUTS, LEVERS, MANIFEST, fixture, synthetic
@@ -142,3 +142,11 @@ def test_untaxed_path_under_per_path_returns_is_the_fixed_path_at_the_mean_and_v
     g = np.stack([np.full(30, mu - 0.05), np.full(30, mu + 0.05)], axis=1)
     f = hook.free(g)
     assert f.shape == (30, len(base.wealth), 2) and (f[:, :, 1] > f[:, :, 0]).any()
+
+
+def test_274c_the_household_declaration_curve_carries_consumption_and_hazard(ctx):
+    c2, al = replace(ctx, arm=dict(arm='household', inputs=INP, saving='median')), [a for _, a in OS.ALPHA]
+    raw, V0 = R.core_run(c2, c2.centre, SPEC, *PATHS), float(c2.reg['I-D14h'].central)
+    curve = lambda **kw: U.declaration_curve(U.declaration_runs(raw.rate, raw.g[:raw.base.G + 1], V0, al, **kw), al)[0][1]
+    got = R.evaluate(c2, c2.centre, SPEC, *PATHS)['support']['decl']['M7c']['a075']
+    assert np.allclose(got, curve(consumption=raw.c, lam_C=c2.centre['I-D14a'] / 100), atol=1e-12) and not np.allclose(got, curve())   # 274c ruling 1 and 2: Route C share 100%

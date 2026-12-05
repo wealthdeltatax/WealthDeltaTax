@@ -57,7 +57,7 @@ A count or share that compares a value with zero (O1f paths with negative net re
 ## Supporting metric
 | ID | Name | Definition | Denominator | Unit |
 |---|---|---|---|---|
-| M7 | C.1, the tolerant-zone measure | (Net(alpha) - Net(1)) / TW(1), where Net is net tax over the horizon at declaration ratio alpha and TW(1) is the tax wealth change at honest declaration (alpha = 1). The tolerant zone is the alpha range where |C.1| < 2 percentage points | TW(1) (author, 2026-11-16; v1 error B1) | percentage points |
+| M7 | C.1, the tolerant-zone measure | (Net(alpha) - Net(1)) / TW(1), where Net is net tax over the horizon at declaration ratio alpha and TW(1) is the tax wealth change at honest declaration (alpha = 1). The tolerant zone is the alpha range where |C.1| < 2 percentage points. Read on a Route C line; on the household arm with consumption (I-D14c) and the verification hazard (I-D14a), on the legacy arm without either (274c) | TW(1) (author, 2026-11-16; v1 error B1) | percentage points |
 
 ## Path metrics (needed to produce M1 and M4)
 | ID | Name | Definition |

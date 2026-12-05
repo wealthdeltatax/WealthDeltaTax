@@ -13,7 +13,7 @@ Status: **all pending.** One line per register row flagged `(J)` in `model-specs
 | I-D13e | Route B payment mode (D13; kernel, M2b, M2c) | sale | sale | sale | pending |  |
 | I-D14a | Verification hazard, Route C: yearly chance a self-declared Route C asset is verified (D14 | 0 | 5 | 10 | pending |  |
 | I-D14b | Corrective-auction hazard, Route D: yearly chance a Route D asset is re-auctioned at the t | 0 | 5 | 10 | pending |  |
-| I-D14c | Consumption share of net worth each year, `c` (D14; kernel `grow_and_consume`, M1a, M2) | 0.5 | 3.5 | 5 | pending |  |
+| I-D14c | Consumption share of net worth each year, `c` (D14; kernel `grow_and_consume`, M1a, M2, M7, M7c, M7d) | 0.5 | 3.5 | 5 | pending |  |
 | I-D14d | Trailing years in the mean refund `A`, `a_window` (D14; reserve rule, P1, P3) | 3 | 5 | 10 | pending |  |
 | I-D14e | Years after the long reserve fills over which coverage is measured, `horizon` (D14; reserv | 5 | 10 | 15 | pending |  |
 | I-D14f | Share of the fund held in the safe asset, `safe_share` (D14; fund, M1c) | 0 | 0 | 100 | pending |  |

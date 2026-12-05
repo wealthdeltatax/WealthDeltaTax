@@ -35,6 +35,50 @@ def test_U1_hand_case_on_the_kernel_path():
     assert lost[1, 0] == pytest.approx(-100 * 2.9 / 145.0, abs=1e-12)
 
 
+ALPHAS8 = np.array([0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 3.0, 5.0])
+G50 = np.random.default_rng(274).normal(0.047, 0.081, (31, 50))                    # 50 paths: 30 holding years and the sale year
+
+
+def _old_declaration_runs(rate_fn, g, V0, alphas):
+    """declaration_runs as it stood before 274c (a frozen copy): one bare Route C line, no consumption, no hazard."""
+    g, alphas = np.asarray(g, float), np.asarray(alphas, float)
+    N, P, A = g.shape[0] - 1, g.shape[1], len(alphas)
+    gm = np.tile(g, (1, A))
+    book = K.run_lines(rate_fn, gm[:N], {'C': V0}, alpha_C=np.repeat(alphas, P), n=A * P)
+    K.step_year(book, rate_fn, 1.0, gm[N], 0.0, alpha_C=1.0)
+    shape = lambda x: x.reshape(A, P)
+    return {'net': shape(book.paid - book.refunded), 'refunds': shape(book.refunded), 'tw': shape(book.family_true())}
+
+
+def _zone_runs():
+    """`runs` of results/tolerant-zone/zone.py (the 267c copy of the change), taken from its source: the script parses arguments at import."""
+    src = pathlib.Path(__file__).resolve().parents[3] / 'results' / 'tolerant-zone' / 'zone.py'
+    fn = next(n for n in ast.parse(src.read_text(encoding='utf-8')).body if isinstance(n, ast.FunctionDef) and n.name == 'runs')
+    ns = {'np': np, 'K': K}
+    exec(compile(ast.Module(body=[fn], type_ignores=[]), str(src), 'exec'), ns)
+    return ns['runs']
+
+
+def test_274c_the_defaults_equal_the_old_declaration_runs_exactly():
+    new, old = U.declaration_runs(RATE, G50, 20.0, ALPHAS8), _old_declaration_runs(RATE, G50, 20.0, ALPHAS8)
+    assert all(np.array_equal(new[k], old[k]) for k in ('net', 'refunds', 'tw')) and set(new) == set(old)
+
+
+def test_274c_the_run_settings_equal_zone_py_on_50_paths():
+    runs = _zone_runs()
+    for q in (1.0, 0.5, 0.08):
+        new, ref = U.declaration_runs(RATE, G50, 20.0, ALPHAS8, 0.035, 0.05, q), runs(RATE, G50, 20.0, ALPHAS8, q=q, c=0.035, lam=0.05)
+        assert all(np.array_equal(new[k], ref[k]) for k in ('net', 'refunds', 'tw'))
+    bare = U.declaration_runs(RATE, G50, 20.0, ALPHAS8)
+    assert not np.array_equal(new['net'], bare['net'])                              # the settings change the curve: the equality is not vacuous
+
+
+def test_274c_book_rules_reach_the_kernel():
+    new = U.declaration_runs(RATE, G50, 20.0, ALPHAS8, 0.035, 0.0, 1.0, c_cap='units_and_value', verify_down='reset')
+    ref = _zone_runs()(RATE, G50, 20.0, ALPHAS8, c=0.035, cap='units_and_value', down='reset')
+    assert all(np.array_equal(new[k], ref[k]) for k in ('net', 'refunds', 'tw'))
+
+
 def test_tolerant_zone_and_modal_alpha():
     al = np.array([0.5, 0.8, 1.0, 1.5, 2.0])
     c1 = np.array([[-5.0], [-1.0], [0.0], [1.0], [3.0]])
