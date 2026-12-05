@@ -43,3 +43,8 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Happened: Status review needed the lane plan regenerated outside Touches (fourth time); `stall.py` loaded its own copy of the council driver (reused `st.ct`); the lever is dead.
 - Cost: no auto-merge; one debug round.
 - Status: open (lane-plan rule fixed by 275c; stall.py note in 272c; dead lever: brief-suggestions)
+
+### 2026-12-05 · 276c · code
+- Instruction: brief 276c `Touches` against its own criterion "tripwire hashes re-pinned"; the lever checklist in `reference/code/session-rules.md` ("the entry in `build_gbr.py`'s layout").
+- Happened: the baseline file under `project/restructure/` is not in `Touches`; a top-level lever needs no builder entry (only `pack_mappings` is written by it).
+- Cost: no auto-merge. Suggest: add the baseline to `Touches` of any brief that changes a register row or a lever.
