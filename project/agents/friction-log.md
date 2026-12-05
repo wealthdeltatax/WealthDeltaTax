@@ -42,18 +42,6 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Cost: a few minutes.
 - Suggest: fix the account copy of the skill (see the 2026-11-29 entry); no repo guide can.
 
-### 2026-11-30 · 212c and 207c · code (entered by the guru; the 212c agent's own entry is on its branch)
-- Instruction: `project/agents/brief-template.md` (run `build_lane_plan.py` after editing a header).
-- Happened: briefs changed their status and merged without the generated lane plan, which is outside a code brief's Touches; the local doc check and project tests passed and only `fast` on `main` failed (runs 46373721306, 46383648278, 46388384287), skipping the steps after it.
-- Cost: `main` red for about 12 hours. Fix: the template now puts the two generated files inside every brief's Touches. A local check for it is still missing (brief-suggestions).
-- Status: fixed (brief-template.md, 2026-11-30)
-
-### 2026-11-30 · 207c · guru
-- Instruction: register row checklist (`project/agents/agent-guru.md`).
-- Happened: it did not name the tripwire's register hash; 207c added rows, did not run the tripwire, and `main`'s `fast` would have failed on it (hidden behind the stale lane plan).
-- Cost: one more red run and push.
-- Status: fixed (checklist, 2026-11-30)
-
 ### 2026-11-30 · 215c · code
 - Instruction: none: missing (a checklist for adding manifest ids, like the register row checklist in `project/agents/agent-guru.md`).
 - Happened: ids also have to reach `metrics.json`, the page cards, the tripwire `output_ids` value, the 2.10 table, id pins in the model tests and step 5 of `accept.sh`; the last is in no fast check ("no entry for OP8").

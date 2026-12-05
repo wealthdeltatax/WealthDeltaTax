@@ -1,6 +1,6 @@
 # 275: One short naming convention for runs, branches and commits (who pushed it), and a refresh of the skills, agent guides and housekeeping docs
 
-- **Status:** ready
+- **Status:** review (NEEDS THE AUTHOR)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3
@@ -67,8 +67,39 @@ Change report as in `AGENTS.md`, with a table of dropped rules and their reasons
 ## Implementation notes
 
 ### Progress
-- **Done:** branch `code/275-naming-housekeeping` from fresh main; inventory (32 workflows: 15 study and 15 read pairs, deploy, model-checks).
-- **Next:** block 1 workflows (run-name, `[run]` gate, concurrency, reusable study and read, summary, post-merge lane-plan); block 2 `AGENTS.md` finish steps, ruleset JSON, `check_agent_docs.py` run-name check; block 3 Part B shortening and archive; block 4 skills rebuild, checks, PR.
-- **Decisions:** new branches `<role>/<brief>-<slug>`; nothing already merged is renamed.
-- **Not run:** everything.
-- **State:** pushed at block 0.
+- **Done:** all blocks: Part A naming (AGENTS.md Names, run-name on all 32 workflows, check in `check_agent_docs.py` plus a test); A2 `[run]` gate and dispatch input on the 15 study workflows; A3 reusable `study-reusable.yml` and `read-reusable.yml`, caller templates in `project/github/`, job summary with artifact sha256, `lane-plan.yml`, `project/github/main-ruleset.json`, new finish steps in AGENTS.md; Part B shortened guides, archive, `.skill` packages rebuilt.
+- **Next (author):** read the shortened `AGENTS.md` and the five stubs; import the ruleset after the merge; re-upload the five `.skill` files. **State:** NEEDS THE AUTHOR; PR opened, `standard-checks` started, not read.
+- **Not run:** `tests/project` (on Actions via `standard-checks`); the ruleset (never tested; no change on `main`); auto-merge (cannot be exercised before the ruleset exists).
+
+```
+Change report
+- Task: 275c One naming convention for runs, branches and commits, and a refresh of the instruction documents
+- Files changed: AGENTS.md and project/agents/* (shortened, new Names, Finishing, Runs sections); project/agents/reference/{code,guru,research}/ (moved text); .claude/skills/*/SKILL.md (7 lines each) and project/skills/*.skill (rebuilt); archive/project/docs/*-2026-12-05.md and archive/README.md (the old text); .github/workflows/*.yml (run-name on all 32; [run] gate, dispatch input `by` and a note on the 15 study files; `by` input, run-name and the lane-plan step removed in model-checks.yml; new study-reusable.yml, read-reusable.yml, lane-plan.yml); project/github/ (main-ruleset.json, README.md, two caller templates); project/tools/check_agent_docs.py and tests/project/tools/test_check_agent_docs.py (rule 5); results/final-run/how-to-run.md; project/lane-plan-lanes.json, project/lane-plan.html (regenerated); this brief
+- What is different now: names carry the role first (branch, commit, run name); a study starts only by dispatch or a `[run]` commit; a study or read is a thin caller of one reusable workflow with a job summary (brief, role, commit, seed, artifact sha256, "no effect on the run"); finishing a brief is push, pull request, auto-merge, report, end chat, with no rebase loop; the lane plan and agent table are regenerated after a merge; a ruleset file is ready for the author
+- New or changed interfaces: dispatch input `by` (default code) on model-checks and the study workflows; `[run]` in a head commit message; `check_agent_docs.py` fails on a workflow without a role-tagged run-name; `lane-plan.yml`
+- Acceptance criteria: A3 items as written: met in files, not exercised (the ruleset is not imported, auto-merge needs it, the reusable workflows have no caller yet). No study workflow starts on a plain push: met (job `if` on dispatch or `[run]`; read workflows keep their own-file push trigger, 15-minute reads). Naming rule in one place, every workflow role-tagged: met (AGENTS.md Names; check in `check_agent_docs.py`). Target sizes: AGENTS.md 59 (<60), guides code 37, guru 30, research 32, web 25, writing 27, openai 38 (<40), stubs 7 (<10), brief-template 56 (<60): met. Every removed passage archived: met (whole old file per source). Script checks pass locally; `tests/project` and `standard-checks` on the pull request: started, not read. `.skill` packages rebuilt: listed for the author (lane-plan to-do `skills`). Author reads AGENTS.md and the stubs: pending
+- Deviations from the brief: `build_lane_plan.py --check` is not in `standard-checks` on `main` either; `lane-plan.yml` runs it after regenerating, because a check on `main` would be red until the regeneration lands (a branch's header syntax is still checked by `check_agent_docs.py`). Auto-merge command not exercised: the GraphQL fallback is documented only. The reusable workflows are untested until the first brief calls them. Docs did not say a ruleset satisfies auto-merge (they name branch protection); expected, to confirm on first use. Bypass: owner role Admin through a pull request only; GitHub Actions app always (id 15368, read from check runs); verify the ids on import. Required check context read from PR 55: `standard-checks (suites, checks, tripwire)`. Merge queue not checked. Existing 15 study and read workflows were not converted to callers (names, triggers only, as A2 says); the dashboard full-run listing was not found in `project/tools`
+- Risks / follow-ups: the ruleset blocks direct pushes to `main` for everyone but the bypass actors: sessions pushing as the owner keep the PR-only bypass; the guru's docs-only direct pushes stop after import; a push by `lane-plan.yml` must be accepted (check on the first merge after import). Friction-log entry 266c (second study run) is addressed by the Runs rule; the guru sets its status. Old study branches filters still name `brief/NNN-*`
+- Instruction friction: none new; the two entries with Status fixed moved to the archive
+- Verification: `check_agent_docs.py` and `build_lane_plan.py --check` pass (rc 0); every workflow parsed with a YAML loader; sizes counted with `wc -l`; no test run locally (AGENTS.md Tests). Pull request `standard-checks`: started, not read
+- Overview sections likely needing an update: the agent and workflow sections of OVERVIEW (names, finish steps, `lane-plan.yml`, `project/github/`)
+- Commit / branch: code/275-naming-housekeeping (PR below)
+```
+
+Dropped or changed rules (every one; reason in one line):
+
+| Rule (old place) | Now | Reason |
+|---|---|---|
+| Push to `main` only by auto-merge or guru docs-only (AGENTS Git) | PR route; docs-only direct until the ruleset | Part A3 |
+| Rebase on `origin/main`, push HEAD:main fast-forward (Auto-merge) | push, PR, enable auto-merge, no rebase | Part A3: the rebase loop |
+| Commit types `feat fix refactor docs chore perf` | `<role>(<brief>): <what>` | Part A |
+| STATUS.md and lane-plan edits conflict, fetch before editing (Git) | prose only; generated files not committed by briefs | generated after merge |
+| Generated lane-plan files in every Touches; "the `fast` check fails when stale" (template, guru) | out of every Touches | Part A3; `fast` renamed in 245c |
+| Running tests table and "friction log, five sessions" history (code guide) | AGENTS.md Tests | duplicate; history |
+| `pytest tests/project` run by the guru locally | Actions | Tests rule 2 |
+| "If the repo keeps a generated brief index, regenerate it" (template) | dropped | no such index exists |
+| `research.md`, `code.md` pointers in the template | removed | files do not exist (now `agent-*.md`) |
+| Stop-hook paragraph in handover | AGENTS.md Git | duplicate |
+| "Read first" section of the OpenAI guide | the session-start checklist | duplicate |
+| Guru: "Keep files within budget. Docs-only edits may go straight to main" | Owns line; AGENTS Git | duplicate, ruleset |
+| "Wait for local build, watch the Action" wording (Auto-merge) | one line in Finishing | shortened, meaning kept |

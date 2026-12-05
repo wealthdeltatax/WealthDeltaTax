@@ -11,9 +11,9 @@ Change report
 - Deviations from the brief: <or "none">
 - Risks / follow-ups: <or "none">
 - Instruction friction: <entries added to `project/agents/friction-log.md`, or "none"; write "none" only after asking whether any instruction, workflow or tool failed you>
-- Verification: <checks run and results; anything not run>
+- Verification: <checks run and results; anything not run; every run as "started, not read" with its id; for a study the first run's id and artifact sha256, and "no effect on the run" for later commits>
 - Overview sections likely needing an update: <or "none">
-- Commit / branch: <hash, branch>
+- Commit / branch: <hash, branch, PR>
 ```
 If the work came from a brief, paste the report into the brief's "Implementation notes" and commit it with the work. Keep the final message to the author short: what changed, which criteria are met or not, what needs their decision.
 
