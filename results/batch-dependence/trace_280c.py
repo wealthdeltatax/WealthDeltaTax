@@ -122,7 +122,9 @@ def parts(a, b):
         if name in events:
             return
         k, ln = (int(z) for z in mask_or_value)
-        events[name] = dict(call_index=i, year=a[i][0], caller=a[i][1], phase_row=k, line=ln, value=float(value[k, ln]), at=line_of(i, k, ln), before=line_of(i - 1, k, ln) if i else None)
+        rows = a[i][2]['W_new'].shape[0]
+        prev = next((h for h in range(i - 1, -1, -1) if a[h][2]['W_new'].shape[0] == rows), None)     # not every call has the same phase rows: the last earlier one that does
+        events[name] = dict(call_index=i, year=a[i][0], caller=a[i][1], rows=rows, phase_row=k, line=ln, value=float(value[k, ln]), at=line_of(i, k, ln), before=None if prev is None else line_of(prev, k, ln))
 
     for i, ((t, _, u, routes), (_, _, v, _)) in enumerate(zip(a, b)):
         scale = np.maximum.reduce([np.abs(u['W_new']), np.abs(u['W_prev']), np.abs(v['W_new']), np.abs(v['W_prev']), np.full(u['W_new'].shape, 1e-6)])

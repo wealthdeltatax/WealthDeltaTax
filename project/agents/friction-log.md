@@ -69,3 +69,9 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Happened: the same `startup_failure` again (run 47568243505).
 - Cost: one failed read run. Suggest: fix the template.
 - Status: open
+
+### 2026-12-05 · 280c · code
+- Instruction: `.github/workflows/study-reusable.yml`, step "The study" (`python ... | tee`, default shell has no `pipefail`).
+- Happened: the driver crashed and run 47567807128 still ended `success`; the artifact held only `run.log`, and the crash showed only after a read run.
+- Cost: two read runs and a rerun. Suggest: `shell: bash` (it sets `pipefail`) on that step.
+- Status: open
