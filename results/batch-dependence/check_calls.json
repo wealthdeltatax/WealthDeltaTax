@@ -1,0 +1,42 @@
+{
+ "council, x 15, 200 paths": {
+  "no lien": {
+   "calls": 14,
+   "calls_with_any_differing_byte": 0
+  },
+  "lien on some paths": {
+   "calls": 29,
+   "calls_with_any_differing_byte": 29
+  }
+ },
+ "council, x 15, path 59 alone": {
+  "no lien": {
+   "calls": 17,
+   "calls_with_any_differing_byte": 0
+  },
+  "lien on every path": {
+   "calls": 26,
+   "calls_with_any_differing_byte": 0
+  }
+ },
+ "parallel, x 5, 200 paths": {
+  "no lien": {
+   "calls": 14,
+   "calls_with_any_differing_byte": 0
+  },
+  "lien on some paths": {
+   "calls": 29,
+   "calls_with_any_differing_byte": 29
+  }
+ },
+ "parallel, x 5, path 59 alone": {
+  "no lien": {
+   "calls": 17,
+   "calls_with_any_differing_byte": 0
+  },
+  "lien on every path": {
+   "calls": 26,
+   "calls_with_any_differing_byte": 0
+  }
+ }
+}
