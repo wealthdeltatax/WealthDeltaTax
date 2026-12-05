@@ -8,6 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       by: {description: 'Role tag shown in the run name', default: 'code'}
+permissions:
+  contents: read
+  actions: read
 jobs:
   read:
     uses: ./.github/workflows/read-reusable.yml
