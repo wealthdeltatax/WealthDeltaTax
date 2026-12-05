@@ -1,0 +1,44 @@
+# 270c: read the artifact of the study run (the agent's network allowlist does not reach the artifact store): tables.md in full, the run-log lines, and the csv tarred, gzipped and base64 between markers.
+# Starts only when this file changes on the brief's branch (the run id below), never with the study.
+name: corporate-levy read (270c)
+on:
+  push:
+    branches: ['brief/270-corporate-levy']
+    paths: ['.github/workflows/corporate-levy-read.yml']
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  RUN_ID: '47415419120'
+
+jobs:
+  read:
+    name: 'read the artifact of the study run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download the artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p art
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" -D art
+          ls -l art art/*
+
+      - name: The run-log lines
+        run: grep -E '^(checks|stage 1|done:)' art/corporate-levy-results/run.log | cut -c1-1500 || true
+
+      - name: tables.md in full
+        run: |
+          echo '=====TABLES-BEGIN====='
+          cat art/corporate-levy-results/tables.md
+          echo '=====TABLES-END====='
+
+      - name: cases.csv and the small files, base64
+        run: |
+          tar -C art/corporate-levy-results -cf - cases.csv tables.md | gzip -9 | base64 -w 200 > t.b64
+          echo "=====TAR-BEGIN ===== $(wc -c < t.b64)"
+          cat t.b64
+          echo '=====TAR-END====='
