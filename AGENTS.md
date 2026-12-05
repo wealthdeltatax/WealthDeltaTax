@@ -41,7 +41,7 @@ By path; where a task crosses a line, name one change owner and the other role a
 
 ## Tests (author, 2026-12-01 and 12-03)
 1. Every test runs on GitHub Actions; run none locally. Only `python -I project/tools/check_agent_docs.py` and `python -I project/tools/build_lane_plan.py --check` (seconds) may run locally. Run your own driver by hand if the brief needs its output.
-2. Retest only on a relevant change: a rebase or pull that brings in only documents (`project/briefs/`, `project/STATUS.md`, `project/decisions.md`, `project/agents/`, `project/inbox/`, `research/notes/`) needs those two checks and `tests/project`; any other path means the tests for it (`git diff --stat <last-tested> origin/main`; unsure: relevant).
+2. Retest only on a relevant change: a rebase or pull that brings in only documents (`project/briefs/`, `project/STATUS.md`, `project/decisions.md`, `project/lane-plan.html`, `project/lane-plan-lanes.json`, `project/brief-suggestions.md`, `project/agents/`, `project/inbox/`, `research/notes/`) needs those two checks and `tests/project`; any other path means the tests for it (`git diff --stat <last-tested> origin/main`; unsure: relevant).
 3. Write every run id in the report as "started, not read" (`rough-run` as read, with its result); never write "passed" before the result exists. No reruns after the merge without a reason in the review.
 4. The big runs (`convergence-test`, `smoke`, `acceptance-run`, `full-run`, split runs, anything over about 10 minutes) run only when the author asks or the brief says why. Nobody waits: the guru writes the id in `project/STATUS.md` (Runs started) and goes on.
 
