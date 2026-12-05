@@ -319,3 +319,6 @@ Entry format, newest at the bottom:
 
 ### 2026-12-05 · from 268c
 - Household-arm paths depend on which other paths are in the batch: the same path run in a batch of 100 or of 200 gives different receipts from about year 50 to 80 on (one path: year 100 receipts 687 against 709% of GDP; refunds differ by 40% in one year). Success, fund failure, replacement and years to complete were identical in a 200-path check; decade p10/median/mean/p90 moved by at most 0.02 (L/L*, M2b) and 1.9% of GDP (L). Likely the batch-wide `if np.any(...)` branches in `core/household.py`, `core/kernel.py` or `runner/arm.py` followed by chaotic amplification (not confirmed). Evidence: `results/council-scenario/run.py checks`.
+- Pace solves: success is a step function of x (a tax retires in ceil(100 / x) whole years), so linear interpolation between grid points understates the largest x at the 75% line and its bootstrap interval misses it (268c: 23.7 solved against just under 25; 49.5 against just under 50). Solve over the number of years per tax instead.
+- One-at-a-time retirement with phase two at "m 0.1 of x": x is then the step of one tax, so phase two moves about six times faster than under the parallel rule. Run the order with phase two at the parallel pound pace before reading the one-at-a-time against parallel comparison (268c, 266c).
+

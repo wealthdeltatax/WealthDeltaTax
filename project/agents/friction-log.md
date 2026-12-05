@@ -48,4 +48,4 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Instruction: brief 268c, Design 1: situation (b) is "2.1% growth, all-class reading (s about 98.2%)".
 - Happened: the two do not go together. s = 98.17% is the net financial and pension reading of 2.1% (255c `solve.json`); the all-class reading is a flat extra gain of 3.509 pp on every class (255c). Stopped to ask before any run.
 - Cost: no run until answered. Suggest: name a scenario by its parameter and the study file that holds it.
-- Status: open
+- Status: open (the author answered 2026-12-05: all classes)
