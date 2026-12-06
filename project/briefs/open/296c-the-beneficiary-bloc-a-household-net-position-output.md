@@ -1,0 +1,57 @@
+# 296: The beneficiary bloc: the share of households better off, by year
+
+- **Status:** ready
+- **Agent:** 5
+- **Needs:** none
+- **Length:** 2
+- **Asks:** none
+- **Author/date:** K. Ogata with the guru, 2026-12-06
+- **Depends on:** 268c (done), 287c (done)
+- **Read:** `model-specs/metrics.md` (M2, M4a, M4b, M4c, M8); `model-specs/outputs.yml` (O4a, O4b, DH1c); `model/model_v3/core/support.py` and `burden.py`; `model/model_v3/runner/` (where outputs are assembled); `results/replaced-revenue/report.md` (287c, the non-payer saving covers the six only); `model-specs/architecture.md` (the `arm.py` line budget)
+
+## Goal
+An output that says how large the public beneficiary bloc is and when it forms: the share of households whose net position is positive, by year, and the year that share first passes 50% and whether it stays there.
+
+## Decisions (author, 2026-12-06)
+- Success is a vector, not a pass line (project/decisions.md, 2026-12-06): the beneficiary bloc is one of its parts, "the right thing to measure" with 50% as the threshold. Just the map: no pass or fail, no robustness floor.
+- The nine taxes create the public beneficiary; the six must go first (double counting), so the bloc is read as the six are retired and then the other three.
+
+## Design
+1. **Definition.** A household's net position in year t = (the tax it pays today that has been retired by year t, by the incidence inputs of M4a) minus (its WDT paid, net of loss refunds) plus any retained transfer from the fund, all as a share of its income and in pounds. Non-payers have a net position equal to their saving (M4a); payers have saving minus WDT. The bloc is the weighted share of households with net position above zero. Say which side of the line a household with exactly zero is on (not in the bloc) and report the share within 0.1% of zero.
+2. **Outputs.** Per path and year: the bloc share overall and by income decile and by wealth band; the first year the share passes 50%; the share of paths where it passes 50% and holds to the horizon; the share of paths where it passes and later falls back (the stall that matters politically). Summary forms as `outputs.yml` (p10, mean, p90). The same for the six retired and for the nine.
+3. **Reuse.** Use M4a, the household arm's payer lines and the retired-tax lines; add as little as possible. If it needs a new pack field or an arm change beyond the budget (`arm.py` 329 of 330 lines), stop at S1 and report exactly what and how many lines.
+4. **Run.** The 268c council, both situations, scenario none and A1 to A4, 200 paths, then 1,000 by seeds 20261118 to 20261120; report the bloc curve beside the replacement timeline of the same paths.
+5. Not splittable: one output, one run.
+
+## Touches
+`model/model_v3/` (the output only; `core/support.py` or a new small module), `model-specs/outputs.yml`, `model-specs/metrics.md` (one row), `results/beneficiary-bloc/` (new: `run.py`, `tables.py`, `report.md`, `tables.md`, csv), `.github/workflows/beneficiary-bloc.yml` (study caller), `tests/model/model_v3/`, `project/agents/friction-log.md`.
+
+## Stages and session budget
+- S1: read the code, write the definition into `metrics.md`, build the output and its unit test (a household with all its taxes retired and no WDT has a positive position; a payer at the top with no retirement has a negative one; the sum of positions weighted equals the fund identity within tolerance); neutral check that no existing output changes (0 differences); push. Checkpoint: pushed; check: `python -I project/tools/check_agent_docs.py`.
+- S2: the study driver and caller, 200 paths; dispatch with `[run]`; push. Checkpoint: the run id as "started, not read".
+- S3: read it; fix the 1,000-path run; dispatch; push. Checkpoint: the run id.
+- S4: read it; tables, report, change report, pull request.
+Stages are the order of work, not session limits (`AGENTS.md`, Sessions and stages): carry on through them, push after each, and end the session only where the next stage needs the output of a run just started. Nobody waits for any run but `rough-run`, and nothing runs by hand.
+
+## Inputs and early check
+M4a incidence inputs (a stated limit of the pack). Early check: the share of households that are payers at the 268c defaults must equal the base's payer share (about 1% under the £150,000 policy threshold; read it from the base), and the non-payer saving must equal 287c's. Stop and report if not.
+
+## Acceptance criteria
+- No existing output changes (0 differences); the unit tests pass.
+- The bloc share by year, the first year above 50%, held-or-fell-back shares, both situations, six and nine, with run ids, brief and commit.
+- The definition and its incidence limits are written in `metrics.md`.
+
+## Checks to run
+The unit test and the neutral check through `standard-checks` on the pull request; the study on Actions. Nothing run by hand.
+
+## Out of scope
+A pass line; transition rebates and loans (not a model concern); the phased threshold (`model-specs/phased-threshold-plan.md`); the corporate levy and the cap (293c, 294c).
+
+## Open questions
+Whether the fund's retained transfer counts in a household's position: leave it out and say so unless the model already attributes it per household.
+
+## Implementation notes
+<!-- progress:start -->
+- **Done:** / **Next:** / **Decisions:** / **Gotchas:** / **Not run:** / **State:** (pushed commit)
+- **Resume:** branch `code/296-beneficiary-bloc`, first action `git fetch origin main`
+<!-- progress:end -->

@@ -2,6 +2,10 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-06: success vector, the beneficiary bloc and the phased threshold
+- Success criteria replace the 75% line, as a map and not a pass line (author): replacement timeline (six, then nine; P10, median, P90, never-share, share done by 100 to 300 years); fund health (fund failure, years a committed replacement is unmet); transition burden (peak and cumulative, net of retired taxes); the beneficiary bloc (share of households with positive net position, first year above 50% and whether it holds); robustness as the spread across A1 to A4. No robustness floor.
+- 296c (agent 5): the bloc output. The phased threshold (start high, lower slowly) is unexplored; plan in `model-specs/phased-threshold-plan.md`, to follow 293c to 296c (the author wants the whole system working first).
+
 ## 2026-12-06: author rulings after 285c and 286c; briefs 293c to 295c
 - Corporate levy by tranche (293c): native attributed holders pay and reclaim (net 0, 100% native attribution assumed, conservative); foreign attributed pay `tau_f`; foreign unattributed pay `tau_h`; `tau_m` anchored to `tau_h` against arbitrage; the company chooses `tau_prov` to match expected cash flows (0 if all holders are native taxpayers). The aim is a mapped region where the levy gives up to x% of GDP, set beside UK business taxes. The 284c/285c single-rate calibration was an anchor only; `credited` is not the default.
 - Burden cap (294c): relax the 2% cap; reshape the schedule with `tau_m` fixed as the top rather than scaling it; `tau_m` above 100% is explored and labelled a redistribution device. No headline rate chosen; the whole space is to be shown.
