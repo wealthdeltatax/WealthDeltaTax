@@ -74,7 +74,7 @@ with sync_playwright() as pw:
             check(not errs, f'{scheme} All outputs: no console error after opening every id')
         # 258c: the study tabs. Every number in a table cell (td[data-t]) is a cell of the study's csv; the Full runs slot lists every outputs.json under results/final-run and its numbers are values of the run's file;
         # no tab says "50% reinvested" or "85% reinvested"; every tab fits a phone width; the slot lists a dummy run folder without a code change (dummy_run check below).
-        SN = ['Boundary by growth', 'Success and failure', 'Council', 'Phase two', 'Index and receipts', 'Reserve drain', 'Growth map', 'Class gap', 'Stall rules', 'Welfare check', 'Nine taxes', 'Efficiency table', 'Settle in cash', 'Funding-ratio pace', 'Rate trim', 'Tolerant zone', 'Re-entry valve', 'Corporate levy', 'Retired, no table', 'Full runs']
+        SN = ['Boundary by growth', 'Success and failure', 'Council', 'Phase two', 'Index and receipts', 'Reserve drain', 'Growth map', 'Class gap', 'Stall rules', 'Welfare check', 'Nine taxes', 'Efficiency table', 'Settle in cash', 'Funding-ratio pace', 'Rate trim', 'Tolerant zone', 'Re-entry valve', 'Corporate levy', 'Retirement order', 'Welfare risk', 'Stall detector', 'Non-payers', 'Phase-two pace', 'Welfare extension', 'Retired, no table', 'Full runs']
         NOTAB = ('Retired, no table',)   # 282c: a tab with words only (no csv cell): the check lists its studies instead
         if all(s in views for s in SN):
             sp = importlib.util.spec_from_file_location('dash_studies', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'studies.py')); ST = importlib.util.module_from_spec(sp); sp.loader.exec_module(ST)

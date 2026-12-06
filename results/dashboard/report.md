@@ -152,3 +152,23 @@ Every folder of `results/` that a brief after 258c wrote, with what the dashboar
 | 265c to 278c, 281c | rate-trim, tolerant-zone, council-scenario, reentry-valve, corporate-levy, welfare-risk, stall-detector, non-payers, retirement-order, phase-two-pace, batch-dependence, welfare-extension | | stage B |
 
 Notes. Each new tab opens with a strip naming the study's brief, run id and commit (run ids from the reports; commits are the run's head commit read from GitHub Actions, or the commit that added the files for 259c and 261c, which ran no workflow). Columns of wide csvs are a subset (the full file stays in `results/<study>/`); `build.py` fails if a stored cell differs from its csv (98,726 cells compared) or a tab's study record lacks run, brief, commit, paths, a caveat or its folder. Page 11,361 KB (line 12 MB). The existing tabs 'Boundary by growth', 'Success and failure' and 'Council' carry a superseded strip (247c override by 255c, 237c by 252c). Glossary: 14 entries added (council, stall hold, WFR, success, S1 to S5, FR1 to FR5). The page was built locally with the documented command (it makes a tracked file; no study or test was run here); verify and the headless check run on Actions.
+
+## 282c, stage B: the studies of 265c to 281c, and the run slot
+
+| Study (brief) | Folder | Files with a table | Dashboard |
+|---|---|---|---|
+| 265c | rate-trim | compare.csv, table_all.csv (column subset) | tab Rate trim |
+| 266c, 276c | retirement-order | boundary, breakeven, success_curves (table_all.csv, 131 KB, and six-only not shown) | tab Retirement order |
+| 267c | tolerant-zone | zones.csv (curve.csv, 1.4 MB, not shown) | tab Tolerant zone |
+| 268c | council-scenario | the council tables are on the Full runs tab; stats_side.csv not shown | tab Full runs (run 6 and 7 labelled as council runs, situations a and b) |
+| 269c | reentry-valve | table_all.csv (subset), false_alarm.csv (replacement_time.csv not shown) | tab Re-entry valve |
+| 270c | corporate-levy | cases.csv (subset) | tab Corporate levy |
+| 271c | welfare-risk | flips.csv, sweep.csv (subset) | tab Welfare risk |
+| 272c | stall-detector | detectors (subset), stage2 (subset), tradeoff | tab Stall detector |
+| 273c | non-payers | crossing.csv (subset) | tab Non-payers |
+| 274c | tolerant-zone | none (274c-comparison.md and json) | row in Retired, no table |
+| 277c | phase-two-pace | success.csv | tab Phase-two pace, with the superseded strip for 268c |
+| 278c | batch-dependence | none (json and report) | row in Retired, no table |
+| 281c | welfare-extension | betas, flips, sweep (subset; results.json not shown) | tab Welfare extension |
+
+Run slot: Full runs now labels run 5 "provisional: 0 of 5 targets met" next to its not-a-baseline flag, and runs 6 and 7 as council runs (268c, situations a and b), not baselines. Page 11,737 KB (limit 12 MB). `verify` in the build compared 149,645 cells. Screenshots: `screenshots/282c-desktop-light-*.png` (ten tabs). Five glossary entries added (valve, levy, trim, theta, D5_n10_m8). Header line now reads "studies of 246c to 281c".

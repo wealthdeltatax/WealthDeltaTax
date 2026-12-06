@@ -46,7 +46,7 @@ const Zleg=(par,ser)=>legend(par,ser.map((s,i)=>[s.label,s.col,s.dash]));
 const Zco=i=>({col:ZPAL[i%ZPAL.length],dash:ZDASH[Math.floor(i/ZPAL.length)%4]});
 function Zchart(par,title,badge,series,o,cap){const c=Zcard(par,title,badge);if(cap)note(c,cap);if(!Zchart.shared)Zleg(c,series);Zline(c,series,o);return c}
 const GROWTH_NOTE='Every result is placed by the realised growth of payer wealth over GDP (a year, median over paths), not by the share of the yield reinvested, {reinvestment share|s}. Where a study used the 247c override with s of 50 and 85, those stand for about 0.4 to 0.5% and 1.5 to 1.6% a year once the overlap with saving is removed (254c); the studies that measured their own growth show that.';
-const shdr=()=>'<b>studies of 246c to 258c</b> · household arm (approximate: the state\'s class returns are replaced by the fund\'s asset return, 216c) · every study is placed by <b>realised wealth growth over GDP</b> · a result on 200 paths or one seed is marked directional · each table cell is a cell of the study\'s csv · nothing here reruns the model';
+const shdr=()=>'<b>studies of 246c to 281c</b> · household arm (approximate: the state\'s class returns are replaced by the fund\'s asset return, 216c) · every study is placed by <b>realised wealth growth over GDP</b> · a result on 200 paths or one seed is marked directional · each table cell is a cell of the study\'s csv · nothing here reruns the model';
 
 /* ---- (a) the boundary by growth and reading ---- */
 function Zjoin(a,b,k){return Zt(a).map(r=>Object.assign({},r,Zt(b).find(q=>q[k]===r[k])||{}))}
@@ -221,12 +221,12 @@ const ZRK=[['rev','revenue M1 and its parts (O1)'],['m2','burden, share of wealt
 const Zrun=f=>ZD.runs.find(r=>r.folder===f);
 function Zrmeta(par,r,tag){
  const c=document.createElement('div');c.className='aorun';
- const flag={yes:'the baseline for main',reproduces:'reproduces the baseline; not a replacement',no:'NOT A BASELINE',unlisted:'not listed in the README: status unknown'}[r.baseline];
+ const flag={yes:'the baseline for main',reproduces:'reproduces the baseline; not a replacement',no:'NOT A BASELINE',unlisted:'not listed in the README: status unknown'}[r.baseline];const flag2=flag+(/run5$/.test(r.folder)?' · provisional: 0 of 5 targets met':'');
  c.innerHTML='<b>'+tag+' · '+r.folder+'</b> · brief '+(r.brief||'–')+' · run id '+(r.run_id||'–')+' · commit '+(r.commit||'–')+' · size '+r.size+' · '+r.paths+' paths · seed '+r.seed+' · '+(r.run_date||'run date not in file')+' · '+(r.gains||'gains not labelled')+' · '+(r.met||'')+'<br>file '+r.file+' · '+r.bytes+' bytes · sha256 '+r.sha256;
  par.appendChild(c);
  const st_=document.createElement('div');st_.className=r.baseline==='no'||r.baseline==='unlisted'?'ban':'aorun';
  const v=r.record,sha=v.sha_stated?(v.sha_stated===r.sha256?'the record\'s sha256 equals the file\'s':'the record states a different sha256 ('+v.sha_stated+')'):'the record states no sha256';
- st_.innerHTML='<b>'+flag+'</b>'+(r.readme_status?' ('+r.readme_status+')':'')+' · validator: '+(v.validator||(v.has_validation?'no verdict found in validation.md':'no validation.md in the folder'))+' · '+sha+(r.failed.length?'<br>failed grid points: '+r.failed.map(s=>s.split(':')[0]).join(', '):'');
+ st_.innerHTML='<b>'+flag2+'</b>'+(r.readme_status?' ('+r.readme_status+')':'')+' · validator: '+(v.validator||(v.has_validation?'no verdict found in validation.md':'no validation.md in the folder'))+' · '+sha+(r.failed.length?'<br>failed grid points: '+r.failed.map(s=>s.split(':')[0]).join(', '):'');
  par.appendChild(st_)}
 /* 268c: the council-scenario runs, labelled, below the model's full runs. Cells are the record's own numbers (results/final-run/<folder>/council.json). */
 const ZCC={council:'council',P0:'passive base',G1:'pace governor alone',P0par:'passive, all taxes at once'},ZCA={none:'base',A1:'zero growth, years 30 to 49',A2:'30% fall, year 40',A3:'slow growth, years 20 to 59',A4:'two 20% falls'};
@@ -235,9 +235,10 @@ const Zcm=k=>{if(ZCM[k])return ZCM[k];const m=/^M4([bc])_y(\d+)_(\w+)$/.exec(k);
 function Zcouncilruns(v){
  const R=ZD.council||[];if(!R.length)return;
  const c=Zcard(v,'Council-scenario runs');
+ note(c,'Runs 6 and 7 are council runs (brief 268c, situations (a) and (b)), not baselines and not model full runs; they have no outputs.json. Run 5 (above, in the list of full runs) is provisional: all 5 points present, 0 of 5 met the target.');
  note(c,'A separate study, not the model\'s full run: its own measures, 10,000 paths each. One tax retired at a time, with a pace governor and a stall hold. Success is the share of paths with no unmet committed replacement. Report: results/council-scenario/report.md.');
  if(!R.some(r=>r.folder===ZS.cr))ZS.cr=R[0].folder;
- Zsel(c,'run',R.map(r=>[r.folder,r.label]),ZS.cr,x=>{ZS.cr=x;render()});
+ Zsel(c,'run',R.map(r=>[r.folder,'run '+(r.folder.match(/run(\d+)/)||[0,'?'])[1]+' · situation '+(/run6$/.test(r.folder)?'(a) ':/run7$/.test(r.folder)?'(b) ':'')+r.label]),ZS.cr,x=>{ZS.cr=x;render()});
  const r=R.find(q=>q.folder===ZS.cr);
  note(c,r.folder+' · run '+(r.run_id||'not listed')+' · commit '+(r.commit||'not listed')+' · seed '+r.seed+' · '+r.paths+' paths · yearly cut '+r.x+'% of one tax · file sha256 '+r.sha256.slice(0,16));
  const sh=(cs,a,m)=>r.shares.find(q=>q[0]===cs&&q[1]===a&&q[2]===m),cell=(key,val,txt)=>({t:'council',c:r.folder+'|'+key,v:val,txt});
@@ -438,10 +439,52 @@ function vLevy(v){Zstrip(v,'Corporate levy');const T=Zt('cl'),S=ZS.cl;
  const sub=T.filter(r=>r.growth===S.g),c=Zcard(v,'The 75% boundary x, by levy form and size (L is the levy as % of GDP)','d200');
  Ztab(c,['form','L % of GDP','eps','b','boundary, 200 paths','boundary, 1,000 paths','95% interval','success % at x 5','fund failure % at x 5','realised growth % a year','six complete %','years to complete: p10','median','mean','p90'],sub.map(r=>[ZLF[r.form]||r.form,String(r.L),String(r.eps),String(r.b),Zn('cl','boundary_200',r.boundary_200,x=>typeof x==='string'?x:Zf(x)),Zn('cl','boundary_1000',r.boundary_1000,x=>typeof x==='string'?x:Zf(x)),(r.ci_low==null||typeof r.ci_low==='string')?(r.ci_low||'–'):Zg(r.ci_low)+' to '+Zg(r.ci_high),Zn('cl','success_x5',r.success_x5,Zpc),Zn('cl','fund_failure_x5',r.fund_failure_x5,Zpc),Zn('cl','realised_growth_pct',r.realised_growth_pct,Zf),Zn('cl','six_complete_share_x5',r.six_complete_share_x5,Zpc),Zn('cl','six_years_p10',r.six_years_p10,Zf),Zn('cl','six_years_median',r.six_years_median,Zf),Zn('cl','six_years_mean',r.six_years_mean,Zf),Zn('cl','six_years_p90',r.six_years_p90,Zf)]));
  note(c,'"<2" means the line already holds at the smallest x run (2). The boundary at 1,000 paths is the one to read; the 200-path one finds where to look. A single seed.')}
+/* 282c block 3: a plain table from a stored csv; cols [header, key, format]; text and booleans pass through */
+const Zv2=f=>x=>typeof x==='string'||typeof x==='boolean'?String(x):(f||Zf)(x);
+function Zgen(par,title,badge,tid,rows,cols){const c=Zcard(par,title,badge);Ztab(c,cols.map(k=>k[0]),rows.map(r=>cols.map(k=>{const x=r[k[1]];return x==null?'–':k[3]?String(x):Zn(tid,k[1],x,Zv2(k[2]))})));return c}
+const ZSYS2={flat:'flat symmetric WDT',flat_env:'flat WDT with lifetime envelope',prog:'progressive symmetric WDT',inc0:'income tax, no loss offset',incCF:'income tax, losses carried forward',cgt0:'CGT, full deferral',cgt3:'CGT, 3% realised a year',cgt10:'CGT, 10% realised a year',stock:'stock wealth tax',cons:'consumption tax'};
+const ZGC={g0:'no extra growth',g11:'1.1% a year',g21:'2.1% a year'};
+const ZROV={par:'par: equal percentage, parallel'};
+ZS.ro={c:1};
+function vRetire(v){Zstrip(v,'Retirement order');const B=Zt('ro_boundary'),K=Zt('ro_curves'),E=Zt('ro_break'),S=ZS.ro;
+ Zsel(v,'growth',ZGR,S.c,c=>{S.c=c;render()});
+ const vs=Zuniq(K.filter(r=>r.code===S.c).map(r=>r.variant)),ser=vs.map((q,i)=>({label:q,...Zco(i),pts:Zxy(K.filter(r=>r.code===S.c&&r.variant===q&&r.paths===200),'x','success',v=>100*v,'lo','hi')}));Zleg(v,ser);Zchart.shared=true;const g=Zgrid(v);
+ Zchart(g,'Success against x, by retirement variant (200 paths)','d200',ser,{xl:'x (%)',yl:'success (%)',ymin:0,ymax:100,fmty:v=>v,hline:75,hlab:'75'},'par is the model\'s rule; M variants hand the same pounds to one tax at a time and equal par; S variants take a fixed step of one tax at a time.');Zchart.shared=false;
+ Zgen(v,'The 75% boundary by variant','mix','ro_boundary',B.filter(r=>r.code===S.c),[['variant','variant',null,1],['paths','paths',null,1],['boundary x','boundary_x',Zg],['lower 95%','lo95',Zg],['upper 95%','hi95',Zg],['share of resamples with a boundary %','share_of_resamples_with_a_boundary',Zpc],['years to complete the six at the boundary','years_to_complete_six_at_boundary']]);
+ const c=Zgen(v,'Break-even: how much extra growth ascending needs to match par','d200','ro_break',E.filter(r=>r.code===S.c),[['variant','variant',null,1],['window of x','window_x',null,1],['growth gamma (pp)','gammas_pp',null,1],['boundary by gamma','boundary_by_gamma',null,1],['ascending at gamma 0','boundary_asc_gamma0'],['gamma needed to reach ascending (pp)','gamma_needed_to_reach_ascending_pp']]);
+ note(c,'At equal pound pace every M and M2 variant equals par exactly (0 paths with a different success); the order only matters at a fixed share step.')}
+ZS.wr={c:'g11',m:1,p:0};
+function vWrisk(v){Zstrip(v,'Welfare risk');const F=Zt('wr_flips'),W=Zt('wr_sweep'),S=ZS.wr;
+ Zsel(v,'growth',Object.entries(ZGC),S.c,c=>{S.c=c;render()});Zsel(v,'revenue multiple',[[1,'1x the model level'],[2,'2x'],[3,'3x']],S.m,c=>{S.m=c;render()});
+ const sub=W.filter(r=>r.case===S.c&&r.revenue_multiple===S.m),sy=Zuniq(sub.map(r=>r.system)),ser=sy.map((q,i)=>({label:ZSYS2[q]||q,...Zco(i),pts:sub.filter(r=>r.system===q&&r.cew_bp!=null).map(r=>[r.price_of_risk,r.cew_bp]).sort((a,b)=>a[0]-b[0])}));
+ Zleg(v,ser);Zchart.shared=true;const g=Zgrid(v);Zchart(g,'Cost to the taxpayer against the price of risk','wc',ser,{xl:'theta, the share of the market price of risk charged',yl:'cost, bp of certainty-equivalent wealth (negative is worse)'},'Higher is cheaper for the taxpayer. Systems that cross change rank at that price.');Zchart.shared=false;
+ Zgen(v,'The price at which each system overtakes the flat WDT (flip price)','wc','wr_flips',F.filter(r=>r.case===S.c&&r.revenue_multiple===S.m),[['versus','versus',null,1],['flat leads at theta 0','flat_leads_at_theta0',null,1],['flip theta, certainty equivalent','flip_theta_cew',Zg],['flip theta, with the reserve carried','flip_theta_with_reserve',Zg]]);
+ Zgen(v,'Every price and system','wc','wr_sweep',sub.filter(r=>[0,0.2,0.5,1].includes(r.price_of_risk)),[['theta','price_of_risk',Zg],['system','system',null,1],['rate','rate',Zf],['cost, bp','cew_bp',Zf],['cost with the reserve carried, bp','total_bp_p95_o20',Zf]])}
+function vDetect(v){Zstrip(v,'Stall detector');const D=Zt('sd_det'),T=Zt('sd_trade'),S2=Zt('sd_s2');
+ Zgen(v,'The trade-off: false alarms against fund failure (efficient points marked)','d200','sd_trade',T,[['detector','detector',null,1],['ever fires in a no-stall path %','false_alarm_share_ever_fired',Zpc],['hold on in no-stall path-years %','false_alarm_active_path_year_share',Zpc],['fund failure % under a stall, mean','fund_failure_pct_stall_mean',Zf],['years to complete the six, no stall','years_to_complete_six_none',Zf],['efficient','efficient',null,1]]);
+ Zgen(v,'All 34 detectors (200 paths): false alarms, success, misses','d200','sd_det',D,[['detector','detector',null,1],['family','family',null,1],['ever fires %','false_alarm_share_ever_fired',Zpc],['on in path-years %','false_alarm_active_path_year_share',Zpc],['fund failure % no stall','fund_failure_pct_none',Zf],['fund failure % stall mean','fund_failure_pct_stall_mean',Zf],['success % no stall','success_none',Zpc],['success % stall mean','success_stall_mean',Zpc],['years, no stall','years_to_complete_six_none',Zf],['A1 missed %','A1_missed_share',Zpc],['A2 missed %','A2_missed_share',Zpc],['A3 missed %','A3_missed_share',Zpc],['A4 missed %','A4_missed_share',Zpc]]);
+ Zgen(v,'Stage 2: the best detectors at 1,000 paths','m3000','sd_s2',S2,[['case','case',null,1],['growth','code',x=>x===1?'1.1%':'2.1%'],['x (%)','x'],['scenario','scenario',null,1],['paths','paths'],['success %','success',Zpc],['lower','success_lo',Zpc],['upper','success_hi',Zpc],['fund failure %','fund_failure_pct',Zf],['hold on in path-years %','active_path_year_share',Zpc],['falls missed %','missed_share',Zpc],['years to complete the six, median','years_to_complete_six_med',Zf]])}
+ZS.np={r:'A'};
+function vNonpay(v){Zstrip(v,'Non-payers');const T=Zt('np_x'),S=ZS.np;
+ Zsel(v,'reading',[['A','A: extra growth on all wealth'],['B','B: on net financial and pension']],S.r,c=>{S.r=c;render()});
+ const sub=T.filter(r=>r.reading===S.r),cs=Zuniq(sub.map(r=>r.case+'|'+r.life_cycle_weight)),ser=cs.map((k,i)=>{const [c,w]=k.split('|');return {label:(ZGC[c]||c)+(+w?', gross':', net'),...Zco(i),pts:Zxy(sub.filter(r=>r.case===c&&String(r.life_cycle_weight)===w),'year','added_base_pct_of_payer_wealth')}});
+ Zleg(v,ser);Zchart.shared=true;const g=Zgrid(v);Zchart(g,'Wealth the crossers add, % of payer wealth','wc',ser,{xl:'year',yl:'added base (%)',ymin:0},'Net is growth alone; gross adds the age gradient and is an upper bound.');Zchart.shared=false;
+ Zgen(v,'Crossings by year','wc','np_x',sub.filter(r=>r.year%5===0),[['growth','case',null,1],['life-cycle weight','life_cycle_weight'],['year','year'],['non-payers at or above W_min %','cross_share_of_nonpayers',Zpc],['crossers, millions','crossers_m',Zf],['added base, % of payer wealth','added_base_pct_of_payer_wealth',Zf],['added tax weight, %','added_taxweight_pct',Zf]])}
+function vPhase2(v){Zstrip(v,'Phase-two pace');const T=Zt('p2');
+ Zgen(v,'Success by n (the whole years per phase-one tax), situation and rule','m3000','p2',T,[['situation','situation',null,1],['case','case',null,1],['n','n'],['success %','success',Zpc],['Wilson lower','wilson_lo',Zpc],['Wilson upper','wilson_hi',Zpc],['fund failure %','fund_failure',Zpc]]);
+ note(Zcard(v,'How to read'),'Success is no political failure in 100 years. Compare asc-fast with asc-matched for the phase-two pace, and asc-matched with par for the order. The 75% line is first reached at: (a) asc-fast n 5, asc-matched n 3, par n 4 (n 3 is 74.7%); (b) asc-fast n 3, asc-matched and par n 1 or below.')}
+ZS.we={c:'g11',m:1,pr:'one_price'};
+function vWext(v){Zstrip(v,'Welfare extension');const F=Zt('we_flips'),Bt=Zt('we_betas'),W=Zt('we_sweep'),S=ZS.we;
+ Zsel(v,'growth',Object.entries(ZGC),S.c,c=>{S.c=c;render()});Zsel(v,'revenue multiple',[[1,'1x'],[2,'2x'],[3,'3x']],S.m,c=>{S.m=c;render()});Zsel(v,'pricing',[['one_price','one price of risk'],['own_beta','each system\'s own market risk']],S.pr,c=>{S.pr=c;render()});
+ const sub=W.filter(r=>r.case===S.c&&r.revenue_multiple===S.m&&r.pricing===S.pr),sy=Zuniq(sub.map(r=>r.system)),ser=sy.map((q,i)=>({label:ZSYS2[q]||q,...Zco(i),pts:Zxy(sub.filter(r=>r.system===q&&r.cew_bp!=null),'theta','cew_bp',null,'cew_lo','cew_hi')}));
+ Zleg(v,ser);Zchart.shared=true;const g=Zgrid(v);Zchart(g,'Cost to the taxpayer against the price of risk','wc',ser,{xl:'theta',yl:'cost, bp of certainty-equivalent wealth (negative is worse)'},'A missing point means the system cannot raise the revenue at any rate below 99%.');Zchart.shared=false;
+ Zgen(v,'Flip prices against each system','wc','we_flips',F.filter(r=>r.case===S.c&&r.revenue_multiple===S.m&&r.pricing===S.pr),[['versus','versus',null,1],['flat leads at theta 0','flat_leads_at_theta0',null,1],['flip theta','flip_theta',Zg],['last theta both are reachable','last_theta_both_reachable',Zg]]);
+ Zgen(v,'Each system\'s market beta, and per unit of revenue against the flat WDT','wc','we_betas',Bt.filter(r=>r.case===S.c&&r.revenue_multiple===S.m),[['system','system',null,1],['market','market',null,1],['beta','beta',Zf],['lower','lo',Zf],['upper','hi',Zf],['ratio to flat','ratio_to_flat',Zf]]);
+ Zgen(v,'The sweep at four prices','wc','we_sweep',sub.filter(r=>[0,0.2,0.5,1].includes(r.theta)),[['theta','theta',Zg],['system','system',null,1],['rate','rate',Zf],['cost, bp','cew_bp',Zf],['lower','cew_lo',Zf],['upper','cew_hi',Zf],['gap to flat WDT, bp','gap_flat_bp',Zf]])}
 /* the studies with no table to show: one line each */
 function vNoTable(v){
  H(v,'p','Studies that came after the 258c dashboard and have no csv to show: their finding in one line, with the run that made it. A study joins a tab as soon as it writes a csv.').className='note';
  const c=Zcard(v,'Recently retired, no table');
  Ztab(c,['study','brief','study run','commit','finding','why no table'],(ZD.notable||[]).map(r=>[r.study,r.brief,r.run,r.commit,r.finding,r.why]))}
 
-const STUDY_VFN={'Boundary by growth':vBg,'Success and failure':vSuc,'Council':vCouncil,'Phase two':vPhase,'Index and receipts':vIndex,'Reserve drain':vDrain,'Growth map':vMap,'Class gap':vGap,'Stall rules':vStall,'Welfare check':vWelfare,'Nine taxes':vNine,'Efficiency table':vEff,'Settle in cash':vSettle,'Funding-ratio pace':vFrp,'Rate trim':vTrim,'Tolerant zone':vTolerant,'Re-entry valve':vValve,'Corporate levy':vLevy,'Retired, no table':vNoTable,'Full runs':vRuns};
+const STUDY_VFN={'Boundary by growth':vBg,'Success and failure':vSuc,'Council':vCouncil,'Phase two':vPhase,'Index and receipts':vIndex,'Reserve drain':vDrain,'Growth map':vMap,'Class gap':vGap,'Stall rules':vStall,'Welfare check':vWelfare,'Nine taxes':vNine,'Efficiency table':vEff,'Settle in cash':vSettle,'Funding-ratio pace':vFrp,'Rate trim':vTrim,'Tolerant zone':vTolerant,'Re-entry valve':vValve,'Corporate levy':vLevy,'Retirement order':vRetire,'Welfare risk':vWrisk,'Stall detector':vDetect,'Non-payers':vNonpay,'Phase-two pace':vPhase2,'Welfare extension':vWext,'Retired, no table':vNoTable,'Full runs':vRuns};
