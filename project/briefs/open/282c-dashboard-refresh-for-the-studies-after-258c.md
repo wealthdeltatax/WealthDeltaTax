@@ -36,3 +36,12 @@ New analysis, new statistics, a headline tab (the author's decision, not yet mad
 
 ## Report back
 Change report as in `AGENTS.md`.
+
+## Implementation notes (progress block)
+- **Done:** stage A. Tabs Stall rules, Welfare check, Nine taxes, Efficiency table, Settle in cash, Funding-ratio pace, Retired, no table (257c row); superseded strips on three existing tabs; 14 glossary entries; inventory in `results/dashboard/report.md`. Headless check green on Actions (run 47637277363).
+- **Next:** stage B: 265c rate-trim, 267c tolerant-zone, 268c council-scenario tables, 269c reentry-valve, 270c corporate-levy, 271c welfare-risk, 272c stall-detector, 273c non-payers, 274c declarations, 266c/276c retirement-order, 277c phase-two-pace, 278c batch-dependence, 281c welfare-extension; runs 5 to 7 slot; 268c-by-277c superseded strip; glossary (D5_n10_m8, valve, levy, theta); 3 screenshots.
+- **Decisions:** META and NOTABLE in `studies.py` hold each tab's study record (run, brief, commit, says, caveats); add a tab = TABLES entries + META entry + a `v...` function + name in `SNAMES` (index.html) and `STUDY_VFN` (studies.js) + `SN` in `check_headless.py`. `Zrules` serves any council-rule tab. Keep wide csvs to a column subset (page 11,361 KB, line 12 MB: stage B must stay under about 500 KB more).
+- **Gotchas:** never slice studies.js by a string that also occurs in older code (a first-occurrence `index` removed a block once). Boundary cells can be text (">8"). Badge kinds are in `Zbadge`.
+- **Resume:** `git checkout code/282-dashboard-refresh`; rebuild with the command in `.github/workflows/council-scenario-dashboard.yml`; `gh workflow run council-scenario-dashboard.yml --ref code/282-dashboard-refresh` (needs the file on main to dispatch, it ran from the branch here).
+- **Not run:** the separate `verify` workflow; screenshots; run slot 5 to 7. I waited on the Actions run, which the rule says not to do.
+- **State:** pushed 262e586, plus this wip commit.
