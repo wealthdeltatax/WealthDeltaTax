@@ -493,10 +493,10 @@ def settle_B(book):
 # A FULL YEAR AND A DEATH
 # ─────────────────────────────────────────────────────────────
 
-def step_year(book, rate_fn, idx, g, consumption, alpha_C=1.0, alpha_D=1.0, lam_C=0.0, lam_D=0.0, reset_D=False, hook=None, t=0):
+def step_year(book, rate_fn, idx, g, consumption, alpha_C=1.0, alpha_D=1.0, lam_C=0.0, lam_D=0.0, reset_D=False, hook=None, t=0, thr=None):
     """
     One holding year. Returns a list of (kind, Flows): 'growth' (growth_family / growth_state / consumed),
-    'verify', 'tax', 'reset_D'. idx is the index factor (1 + index_rate)^t for W_min and k.
+    'verify', 'tax', 'reset_D'. idx is the index factor (1 + index_rate)^t for W_min and k; `thr` (298c), when given, is the factor the rate reads in place of idx (idx x the threshold's phase), idx keeping the income allowance.
     `hook` (None: the legacy kernel, growth g and consumption share `consumption`) is an object with pre(book, t, g) -> (g_N, x), the growth rate
     and the signed flow share the year uses, and post(book, fl), called with the year's assessment after settlement (kernel-wiring-design 3.2).
     """
@@ -514,7 +514,7 @@ def step_year(book, rate_fn, idx, g, consumption, alpha_C=1.0, alpha_D=1.0, lam_
     if book.verify_down == 'reset' and 'D' in book.R:
         m = (D_excl < 0.0) & (Wn['D'] < Wp['D'])
         Wp['D'] = np.where(m, Wp['D'] + np.maximum(D_excl, Wn['D'] - Wp['D']), Wp['D'])
-    fl = assess(book, rate_fn, idx, Wn, Wp)
+    fl = assess(book, rate_fn, idx if thr is None else thr, Wn, Wp)
     ops.append(('tax', fl))
     rebase(book)
     if hook is not None:
@@ -527,18 +527,19 @@ def step_year(book, rate_fn, idx, g, consumption, alpha_C=1.0, alpha_D=1.0, lam_
     return ops
 
 
-def step_death(book, rate_fn, idx, death_verify=False):
+def step_death(book, rate_fn, idx, death_verify=False, thr=None):
     """
     Death of the holder, after the year's assessment. Death verifies Route C with certainty (D6) and holds a
     corrective auction on Route D (declared price -> true price); accrued D and any deferred B balance are
     settled; the heir starts with clean envelopes (C1 item 10) and is taxed on the receipt as a delta from zero.
     The cumulative payer record is kept. Returns a list of (kind, Flows).
     """
+    thr = idx if thr is None else thr
     ops = []
     n = book.n
     if death_verify and 'Cv' in book.R:
         ops.append(('verify_death', verify_C(book, 1.0)))
-        ops.append(('tax_death_C', assess(book, rate_fn, idx)))
+        ops.append(('tax_death_C', assess(book, rate_fn, thr)))
         rebase(book)
     if 'D' in book.R:
         x = book.R['D']
@@ -549,7 +550,7 @@ def step_death(book, rate_fn, idx, death_verify=False):
         if book.verify_down == 'reset':
             m = Wn2['D'] < Wp2['D']
             Wp2['D'] = np.where(m, Wp2['D'] + np.maximum(x['f'] * (x['dd'] - dd_old), Wn2['D'] - Wp2['D']), Wp2['D'])
-        ops.append(('tax_death', assess(book, rate_fn, idx, Wn2, Wp2)))
+        ops.append(('tax_death', assess(book, rate_fn, thr, Wn2, Wp2)))
         rebase(book)
         ops.append(('death_D', settle_D(book)))
     ops.append(('death_B', settle_B(book)))
@@ -559,7 +560,7 @@ def step_death(book, rate_fn, idx, death_verify=False):
     book.inc_paid = np.zeros(n)                                # the heir: clean income envelope, a full year's income
     book.inc_left = book.inc_allow * idx
     Wn = book.declared()
-    ops.append(('tax_heir', assess(book, rate_fn, idx, Wn, {r: np.zeros(n) for r in book.routes})))
+    ops.append(('tax_heir', assess(book, rate_fn, thr, Wn, {r: np.zeros(n) for r in book.routes})))
     rebase(book)                                               # post-heir-tax basis
     return ops
 

@@ -53,6 +53,23 @@ Whether the schedule's shape (tau_0 at the threshold) should move with the thres
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** / **Next:** / **Decisions:** / **Gotchas:** / **Not run:** / **State:** (pushed commit)
-- **Resume:** branch `code/298-threshold-path`, first action `git fetch origin main`
+- **Done:** S1 audit, lever, `core/threshold.py`, tests; S2 driver and caller, study run 47701326038 (a166bda) read in S3: `results/threshold-path/report.md` (Results) and `tables.md`. Checks on the pull request went green after four fixes (below). Main merged (295c's `arm.py` change and `horizon` brought in; `runner.py` 409 of 410).
+- **Decisions:** schedule anchored at W_min(t); entry = first year wealth >= threshold, no retroactive tax, entry-year change taxed (alternative: none in the entry year, not built); `fixed` adds no key and no lever argument.
+- **Gotchas:** the payer set is 14 steps (1%, 10% and 25% years coincide); the legacy `line_flows` refuses a path.
+- **Study run:** 47701326038 (a166bda), read. Later commits: no effect on the run.
+- **Verification:** `standard-checks` on PR 82: 47701373415 red (shadowed `ph` in `_walk_batched`), 47702624765 red (rule table lacked `core/threshold`; a currency symbol in a docstring), 47704500927 red (tripwire levers hash), 47705732293 green. After the merge of main: started, not read (id on the PR).
+- **State:** S3 written; merge of main pushed.
 <!-- progress:end -->
+
+Change report
+- Task: 298c, a threshold that descends over time
+- Files changed: `core/threshold.py` (new: `phase`, `setting`); `core/kernel.py` (`thr` argument of `step_year`, `step_death`); `core/revenue.py` (`threshold_path` argument, `th = idx x phase` in both walks, `tax_entrants` only for a descending path); `core/burden.py` (`line_flows` refuses a path); `runner/runner.py` (Ctx field `thr`); `levers.json` (`threshold_path`, default fixed); `model-specs/architecture.md` (budget row, L1 list, totals); `tests/model/model_v3/test_threshold.py` (new), `conftest.py` (layer table); `project/restructure/move-tripwire-baseline.json` (levers hash); `results/threshold-path/` (driver, tables, report); `.github/workflows/threshold-path.yml`; friction log.
+- What is different now: `threshold_path: descending` (with `w_start`, `years`, `shape`) runs a threshold that falls from `w_start` times the end threshold to the end threshold; the default `fixed` is unchanged.
+- New or changed interfaces: the `threshold_path` lever; `tax_entrants` output (descending only).
+- Acceptance criteria: `fixed` unchanged and degenerate = `fixed`: met (0 cells, run 47701326038); entry-year, no-retroactive-tax and identity tests: green in `standard-checks` 47705732293; payers by year and first years past 1% and 10%: met (report); entry reading with its alternative: met.
+- Deviations from the brief: Touches extended to `conftest.py`, the tripwire baseline and the architecture layer list (required by the new module and lever).
+- Risks / follow-ups: the payer set is a step function of 14 lines; outputs that read the base at launch (burden by decile, bloc) ignore the path; the alternative entry reading is not built.
+- Instruction friction: one entry in the friction log (four gates the Touches list did not name).
+- Verification: study run 47701326038 (a166bda, read); later commits no effect on the run; `standard-checks` 47705732293 green before the merge of main; after the merge: started, not read (see PR 82).
+- Overview sections likely needing an update: the model's lever list and the layer table.
+- Commit / branch: code/298-threshold-path, PR 82
