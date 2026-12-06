@@ -276,5 +276,6 @@ def test_K11_a_route_change_of_rounding_size_takes_no_share_of_the_tax():
         b.R['A']['dd'] = np.array([130.0]); b.R['A']['V'] = np.array([130.0])
         return K.assess(b, FLAT, 1.0)
     base, dust, real = run(0.0), run(1e-19), run(1e-6)
-    assert dust.L[0] == base.L[0] and dust.credited['C'][0] == base.credited['C'][0] == 0.0 and dust.credited['A'][0] == base.credited['A'][0]
-    assert real.credited['C'][0] > 0.0 and real.credited['C'][0] == pytest.approx(real.L[0] * 1e-6 / (30.0 + 1e-6))
+    cr = lambda fl, r: fl.credited[r][0] if r in fl.credited else 0.0       # a route that takes no share is not in the dict
+    assert dust.L[0] == base.L[0] and cr(dust, 'C') == cr(base, 'C') == 0.0 and cr(dust, 'A') == cr(base, 'A')
+    assert cr(real, 'C') > 0.0 and cr(real, 'C') == pytest.approx(real.L[0] * 1e-6 / (30.0 + 1e-6))
