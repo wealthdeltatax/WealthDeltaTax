@@ -1,0 +1,282 @@
+"""286c: how far does a higher net effective rate on taxpayers speed the replacement of the nine? ANALYSIS ONLY: nothing under `model/` changes; the 268c driver (`results/council-scenario/run.py`) is loaded as is.
+The 268c council (G1, the 256c hold on the 272c D5_n10_m8 detector, the 266c order one tax at a time, smallest receipts first), situations a and b as in 268c, the first N of the 10,000 paths drawn at seed 20261118, scenario none.
+Three things are added to 268c, all by arguments or run-time stand-ins (the 277c pattern), none by an edit:
+  rate     the schedule's entry rate tau_0 is scaled (`spec` of `council_two.core`, as 260c's sweep) until the mean wealth-tax equivalent M2 of the short window is the target (1.0, 1.5, 2.0, 3.0, 4.0, 5.0 % of wealth);
+           tau_m 0.9 and k_ln 1 held, ratio 0.5 and also 0.25 and 1.0. Calibrated per situation and ratio on the calibration paths (M2 does not depend on the levy: the levy is exogenous to the households, 094r).
+  levy     `credited` (284c: `core/levy.py`, tau 4% of the market-cap gain, net of the inside holders' credit, zero in loss years) at the central tau, NOT scaled with the rate (the levy design is 284c and 285c);
+           `constant` (the register's I-D7a 2.82% of GDP, 268c's levy) for comparison, at ratio 0.5 only. The credited route is `replace(ctx, levy={'tau': TAU_LEVY})` passed to `core_run` by a stand-in for `council_two.R`.
+  phase two  I-D8p, the phase-two multiplier m: the parallel pace of 277c (the register's 0.1 divided by the six phase-one taxes), and m 0.5 and 1.0 (step m x a year).
+Stages (from the repo root, NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/effective-rate-frontier/run.py STAGE ..., on Actions only):
+  checks   the neutral check: the 217c schedule (lam 1) with the constant levy reproduces 268c's success and fund failure on the same 1,000 paths (a at x 23.7, b at x 49.4); and the credited levy's net mean
+           is near 284c's 0.144% of GDP. A miss writes checks.json and stops the run.
+  calib    tau_0 for each (situation, ratio, target M2) on CALIB_PATHS paths: calib.json
+  grid     every (situation, ratio, levy, target, phase-two pace) at every x of 268c's grid, GRID_PATHS paths: cells.jsonl (one row per cell, written as it finishes) and grid.json (the run record)
+  all      checks, calib, grid (the study run)
+--smoke cuts the paths to 40 and the grids, to test the code."""
+import sys, json, time, argparse, importlib.util, os, subprocess, multiprocessing as mp
+
+sys.path.insert(0, 'model')
+ap = argparse.ArgumentParser()
+ap.add_argument('stage', choices=('checks', 'calib', 'grid', 'all'))
+ap.add_argument('--workers', type=int, default=1)
+ap.add_argument('--out', default='out')
+ap.add_argument('--smoke', action='store_true')
+ARGS = ap.parse_args()
+_argv, sys.argv = sys.argv, ['x', 'checks'] + (['--smoke'] if ARGS.smoke else [])
+
+
+def _load(name, path):
+    s = importlib.util.spec_from_file_location(name, path)
+    m = importlib.util.module_from_spec(s)
+    sys.modules[name] = m
+    s.loader.exec_module(m)
+    return m
+
+
+cs = _load('run268', 'results/council-scenario/run.py')
+sys.argv = _argv
+import numpy as np
+from dataclasses import replace
+from model_v3.core import burden as bd
+
+ct, sw = cs.ct, cs.sw
+SEED = 20261118
+SM = ARGS.smoke
+CALIB_PATHS = 40 if SM else 200
+GRID_PATHS = 40 if SM else 200
+CHECK_PATHS = 40 if SM else 1_000
+TARGETS = (1.5, 3.0) if SM else (1.0, 1.5, 2.0, 3.0, 4.0, 5.0)                 # mean M2 in the short window, % of wealth a year (the brief lists six; its acceptance line says five)
+RATIOS = (0.5, 1.0) if SM else (0.5, 0.25, 1.0)
+XGRID = (10, 40) if SM else cs.GRID                                              # 268c's grid of x
+P2 = ('par', 'm0.5', 'm1.0')
+LEVIES = ('credited', 'constant')
+TAU_LEVY = 0.04                                                                  # the central tau_0 of the levy (284c); the schedule's own tau_0 is scaled, the levy's is not
+N_ONE = len(cs.ASC)                                                              # the six phase-one taxes
+CALIB_X = 10.0                                                                   # the pace of the calibration runs: M2 of the short window does not depend on it to the precision wanted
+TOL_M2 = 0.01                                                                    # relative: a calibration inside this is converged
+SPEC0 = dict(cs.sw.SPEC)                                                         # the 217c schedule: tau_0 0.04, tau_m 0.9, k_ln 1, ratio 0.5
+STORED = {'a': dict(x=23.7, political_failure=0.236, fund_failure=0.002), 'b': dict(x=49.4, political_failure=0.193, fund_failure=0.0)}   # 268c stats_side.csv, council, none, 1,000 paths (3 decimals)
+LEVY_NET_284C = 0.144                                                            # 284c size report: the mean net credited levy, % of GDP, first 1,000 paths
+
+
+class _Rows:
+    """Stands in for `fund_switches` inside council_two.core only: adds EXTRA to the fund rows (I-D8p, the phase-two multiplier). Every other attribute is the module's (277c)."""
+    EXTRA = {}
+
+    def __init__(self, mod):
+        self._m = mod
+
+    def __getattr__(self, k):
+        return getattr(self._m, k)
+
+    def setting(self, mode='off', replacement=(), rows=None):
+        return self._m.setting(mode, replacement, {**(rows or {}), **self.EXTRA})
+
+
+class _Runner:
+    """Stands in for the runner module inside council_two.core only: `core_run` gets the credited levy in the run's context when LEVY['cfg'] is set; nothing else changes."""
+    LEVY = {'cfg': None}
+
+    def __init__(self, mod):
+        self._m = mod
+
+    def __getattr__(self, k):
+        return getattr(self._m, k)
+
+    def core_run(self, ctx, *a, **k):
+        cfg = _Runner.LEVY['cfg']
+        return self._m.core_run(ctx if cfg is None else replace(ctx, levy=cfg), *a, **k)
+
+
+ct.fs = _Rows(ct.fs)
+ct.R = _Runner(ct.R)
+
+
+def p2_value(mode, ctx):
+    """The I-D8p override for a phase-two pace."""
+    if mode == 'par':
+        return float(ctx.reg['I-D8p'].central) / N_ONE
+    return float(mode[1:])
+
+
+def spec_for(tau0, ratio):
+    return dict(SPEC0, tau_0=float(tau0), ratio=float(ratio))
+
+
+def core(sit, n_paths, council, x, spec, levy, p2=None):
+    """One run on the first n_paths of the 10,000 drawn; levy 'credited' or 'constant'; p2 'par', 'm0.5', 'm1.0' or None (the register's I-D8p)."""
+    ctx, th, gr, gd = cs.context(SEED, cs.N_ALL)
+    cs.set_sit(sit, ctx)
+    _Runner.LEVY['cfg'] = dict(tau=TAU_LEVY) if levy == 'credited' else None
+    _Rows.EXTRA = {} if p2 is None else {'I-D8p': p2_value(p2, ctx)}
+    try:
+        raw = ct.core(ctx, {**th, 'I-D7a': cs.LEVY}, gr[:, :n_paths], gd[:, :n_paths], x, council=dict(council), adv=None, spec=spec)
+    finally:
+        _Rows.EXTRA = {}
+        _Runner.LEVY['cfg'] = None
+    return raw, ct.HOOK[0]
+
+
+def commit():
+    return subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True).stdout.strip()
+
+
+def pool_map(fn, jobs, unordered=False):
+    if ARGS.workers > 1 and len(jobs) > 1:
+        with mp.get_context('fork').Pool(ARGS.workers) as p:
+            it = p.imap_unordered(fn, jobs, chunksize=1) if unordered else p.map(fn, jobs, chunksize=1)
+            for r in it:
+                yield r
+    else:
+        for j in jobs:
+            yield fn(j)
+
+
+def nm(v, f):
+    v = np.asarray(v, float)
+    v = v[np.isfinite(v)]
+    return float(f(v)) if v.size else None
+
+
+def metrics(raw, hk):
+    """Per-cell scalars: outcomes of the run and the burden of the short window (M2, M2b, the median payer, M2 by the top bands)."""
+    r = raw.r
+    rec = sw.per_path(r)
+    pf, ff = np.asarray(rec['political_n']) > 0, np.asarray(rec['fund_fail']) > 0
+    start = hk.start_year
+
+    def years(phi):
+        full = phi >= 1.0 - 1e-9
+        has = full.any(axis=0) & (start > 0)
+        return np.where(has, full.argmax(axis=0) + 1 - start + 1, np.nan)
+
+    y6, y9 = years(hk.phi_group(hk.names[:6])), years(hk.phi_group(None))
+    six_never, nine_never = ~np.isfinite(y6), ~np.isfinite(y9)
+    fl, ok, P = raw.fl, raw.ok, len(pf)
+    lo, hi = raw.lo['short'], raw.hi['short']
+    gate = lambda v: np.where(ok, v, np.nan)
+    m2 = bd.m2(fl, lo, hi)
+    p75 = lambda y: (lambda v: None if not np.isfinite(v) else float(v))(np.percentile(np.where(np.isfinite(y), y, np.inf), 75, method='higher'))   # the 75th percentile over all paths, a path that never finishes counting as infinite: "within Y years in 75% of paths" is p75 <= Y
+    out = dict(n_paths=int(P), success=float(1 - pf.mean()), political_failure=float(pf.mean()), fund_failure=float(ff.mean()), started=float((start > 0).mean()),
+               six_never=float(six_never.mean()), nine_never=float(nine_never.mean()),
+               six_done_nine_never=float((~six_never & nine_never).mean()),               # phase two binds
+               years_six_median=nm(y6, np.median), years_nine_median=nm(y9, np.median), years_six_p75_all=p75(y6), years_nine_p75_all=p75(y9),
+               years_nine_p10=nm(y9, lambda v: np.percentile(v, 10)), years_nine_p90=nm(y9, lambda v: np.percentile(v, 90)),
+               M2_short=nm(gate(m2['overall']), np.mean), M2_D8_9=nm(gate(m2['D8_9']), np.mean), M2_D10=nm(gate(m2['D10']), np.mean),
+               M2b_short=nm(gate(bd.m2b(fl, lo, hi)['overall']['mean']), np.mean),
+               median_payer_p50=nm(gate(cs.median_payer(fl, lo, hi)), np.median), median_payer_mean=nm(gate(cs.median_payer(fl, lo, hi)), np.mean),
+               growth_pct=float(100 * cs.C.growth(raw)))
+    m1b = r.get('M1b')
+    out['levy_net_mean_pct_gdp'] = None if m1b is None else float(np.asarray(m1b, float).mean())
+    return out
+
+
+# ---- the neutral check ------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+def checks():
+    res, bad = {}, []
+    for sit, st in STORED.items():                                                # lam 1: the 217c schedule, the constant levy, 268c's x: the same paths, the same rule, so the same numbers
+        raw, hk = core(sit, CHECK_PATHS, cs.COUNCIL, st['x'], spec_for(SPEC0['tau_0'], SPEC0['ratio']), 'constant')
+        m = metrics(raw, hk)
+        res[f'neutral_{sit}'] = dict(x=st['x'], stored_political_failure=st['political_failure'], stored_fund_failure=st['fund_failure'], political_failure=m['political_failure'], fund_failure=m['fund_failure'],
+                                     ok=bool(abs(m['political_failure'] - st['political_failure']) < 6e-4 and abs(m['fund_failure'] - st['fund_failure']) < 6e-4))
+        print('check', sit, res[f'neutral_{sit}'], flush=True)
+        if not res[f'neutral_{sit}']['ok']:
+            bad.append(f'neutral_{sit}')
+    raw, hk = core('a', CHECK_PATHS, cs.COUNCIL, STORED['a']['x'], spec_for(SPEC0['tau_0'], SPEC0['ratio']), 'credited')
+    m = metrics(raw, hk)
+    lv = m['levy_net_mean_pct_gdp']
+    res['credited_a'] = dict(x=STORED['a']['x'], levy_net_mean_pct_gdp=lv, stored_284c=LEVY_NET_284C, success=m['success'], fund_failure=m['fund_failure'],
+                             ok=bool(lv is not None and abs(lv - LEVY_NET_284C) < 0.03))
+    print('check credited_a', res['credited_a'], flush=True)
+    if not res['credited_a']['ok']:
+        bad.append('credited_a')
+    res['commit'], res['paths'], res['stop'] = commit(), CHECK_PATHS, bad
+    json.dump(res, open(f'{ARGS.out}/checks.json', 'w'), indent=1)
+    if not SM and bad:
+        sys.exit(f'286c check: {bad} do not reproduce the stored values; stop (see checks.json)')
+
+
+# ---- calibration of the rate ------------------------------------------------------------------------------------------------------------------------------------------------------------------
+def _calib(job):
+    sit, ratio, target = job
+    t0, tau, hist = time.time(), SPEC0['tau_0'] * target / 1.6, []
+    try:
+        for it in range(7):
+            raw, hk = core(sit, CALIB_PATHS, cs.COUNCIL, CALIB_X, spec_for(tau, ratio), 'constant')
+            m2 = metrics(raw, hk)['M2_short']
+            hist.append((tau, m2))
+            if m2 is None or not np.isfinite(m2) or m2 <= 0:
+                raise ValueError(f'M2 not finite at tau_0 {tau:.4f}')
+            if abs(m2 - target) <= TOL_M2 * target:
+                break
+            tau = tau * target / m2                                              # M2 is close to proportional to tau_0: the fixed-point step
+        status = 'converged' if abs(hist[-1][1] - target) <= TOL_M2 * target else 'not_converged'
+        res = dict(sit=sit, ratio=ratio, target=target, tau_0=float(hist[-1][0]), M2=float(hist[-1][1]), iterations=len(hist), status=status, history=[[float(a), None if b is None else float(b)] for a, b in hist])
+    except Exception as e:                                                      # a schedule that cannot be built (260c: ratio 0.1 raised BaseError) is a result, not a crash
+        res = dict(sit=sit, ratio=ratio, target=target, tau_0=None, M2=None, iterations=len(hist), status='unbuildable', error=f'{type(e).__name__}: {str(e)[:200]}',
+                   history=[[float(a), None if b is None else float(b)] for a, b in hist])
+    res['wall_s'] = round(time.time() - t0)
+    print('calib', sit, ratio, target, res['status'], res.get('tau_0'), res.get('M2'), flush=True)
+    return res
+
+
+def calib():
+    cs.context(SEED, cs.N_ALL)                                                   # build the draw once, before the fork
+    jobs = [(s, r, t) for s in cs.SIT for r in RATIOS for t in TARGETS]
+    out = {f'{r["sit"]}|{r["ratio"]}|{r["target"]}': r for r in pool_map(_calib, jobs)}
+    json.dump(out, open(f'{ARGS.out}/calib.json', 'w'), indent=1)
+    return out
+
+
+# ---- the grid ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+def _cell(job):
+    sit, ratio, levy, target, p2, x, tau0 = job
+    t0 = time.time()
+    row = dict(sit=sit, ratio=ratio, levy=levy, target_M2=target, p2=p2, x=float(x), tau_0=tau0)
+    try:
+        raw, hk = core(sit, GRID_PATHS, cs.COUNCIL, float(x), spec_for(tau0, ratio), levy, p2)
+        row.update(metrics(raw, hk))
+        row['error'] = None
+    except Exception as e:
+        row['error'] = f'{type(e).__name__}: {str(e)[:200]}'
+    row['wall_s'] = round(time.time() - t0, 1)
+    print('cell', sit, ratio, levy, target, p2, f'x {x:g}', 'success', row.get('success'), row['error'] or '', flush=True)
+    return row
+
+
+def grid(cal):
+    ctx = cs.context(SEED, cs.N_ALL)[0]
+    jobs, skipped = [], []
+    for sit in cs.SIT:
+        for ratio in RATIOS:
+            for target in TARGETS:
+                c = cal.get(f'{sit}|{ratio}|{target}')
+                if c is None or c['tau_0'] is None:
+                    skipped.append(f'{sit}|{ratio}|{target}')
+                    continue
+                for levy in LEVIES:
+                    if levy == 'constant' and ratio != 0.5:
+                        continue
+                    for p2 in P2:
+                        for x in XGRID:
+                            jobs.append((sit, ratio, levy, target, p2, x, c['tau_0']))
+    t0, n = time.time(), 0
+    with open(f'{ARGS.out}/cells.jsonl', 'w') as f:
+        for row in pool_map(_cell, jobs, unordered=True):
+            f.write(json.dumps(row) + '\n')
+            f.flush()
+            n += 1
+    json.dump(dict(brief='286c', commit=commit(), seed=SEED, paths=[0, GRID_PATHS], draw=cs.N_ALL, targets=list(TARGETS), ratios=list(RATIOS), x_grid=list(XGRID), phase_two=list(P2), levies=list(LEVIES),
+                   tau_levy=TAU_LEVY, calib_paths=CALIB_PATHS, calib_x=CALIB_X, cells=n, skipped_unbuildable=skipped, phase_two_values={p: p2_value(p, ctx) for p in P2},
+                   situations=list(cs.SIT), wall_s=round(time.time() - t0)), open(f'{ARGS.out}/grid.json', 'w'), indent=1)
+
+
+if __name__ == '__main__':
+    os.makedirs(ARGS.out, exist_ok=True)
+    cal = None
+    if ARGS.stage in ('checks', 'all'):
+        checks()
+    if ARGS.stage in ('calib', 'grid', 'all'):
+        cal = calib() if ARGS.stage in ('calib', 'all') else json.load(open(f'{ARGS.out}/calib.json'))
+    if ARGS.stage in ('grid', 'all'):
+        grid(cal)

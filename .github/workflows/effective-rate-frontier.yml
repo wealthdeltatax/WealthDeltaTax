@@ -1,0 +1,29 @@
+# 286c: how far does a higher net effective rate speed the replacement of the nine (results/effective-rate-frontier/). A study run: a push to the brief's branch whose head commit message contains [run], or by hand.
+# Stage 1: the neutral check (stops the run on a miss), the rate calibration, then every rate x ratio x levy x phase-two pace x pace x of 268c's grid at 200 paths, both situations, then the tables.
+# Stage 2 (1,000 paths by three seeds near the 75% line) is a later run of the same driver, started from the stage-1 cells.
+name: effective-rate-frontier study (286c)
+run-name: ${{ inputs.by || 'code' }} 286c effective-rate-frontier study
+on:
+  push:
+    branches: ['code/286-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-286c-${{ github.ref }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    # A push starts the run only with [run] in the head commit message; a push without it starts nothing.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 286c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/effective-rate-frontier/run.py all --workers {nproc} --out out
+      tables: results/effective-rate-frontier/tables.py out
+      out_dir: out
+      artifact: effective-rate-frontier-results
+      timeout: 330
+      print: checks.json calib.json grid.json boundaries.csv curve.csv stage2_cells.json cells.csv
+      print_max_kb: 900

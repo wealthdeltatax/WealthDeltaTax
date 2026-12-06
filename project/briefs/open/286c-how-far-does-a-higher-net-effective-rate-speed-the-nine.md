@@ -41,3 +41,13 @@ Choosing the rate; changing the 2% cap constant (260c: it does not bind); a diff
 
 ## Report back
 Change report as in `AGENTS.md`.
+
+## Implementation notes
+
+### Progress block (agent 4, 2026-12-06)
+- **Done (S1 code):** `results/effective-rate-frontier/run.py` (stages `checks`, `calib`, `grid`, `all`), `tables.py`, caller `.github/workflows/effective-rate-frontier.yml` (branch `code/286-*`, push with `[run]`). Nothing was run by hand (`AGENTS.md` Tests); the code is checked by syntax only.
+- **Next:** S1 run (dispatch), then S2: read it, write the 1,000-path three-seed stage into `run.py` from `stage2_cells.json`, dispatch it; S3: curve, reading line, report.
+- **Decisions (do not redo):** rate scaled by `tau_0` only (260c: `tau_m` 0.9, `k_ln` 1 held), calibrated per situation and ratio to the mean short-window M2 on 200 paths at x 10, tolerance 1%; the credited levy stays at tau 4% (not scaled with the rate), the constant 2.82% only at ratio 0.5; ratios 0.25 and 1.0 with the credited levy only; phase two at the parallel pace (I-D8p 0.1 / 6, 277c's asc-matched), m 0.5 and m 1.0; x on 268c's grid (5 to 100); scenario none only. Six rate levels are run (the Design lists 1.0, 1.5, 2.0, 3.0, 4.0, 5.0; the acceptance line says five).
+- **Neutral check:** lam 1 (the 217c schedule, constant 2.82% levy) on 1,000 paths at 268c's x (a 23.7, b 49.4) against `results/council-scenario/stats_side.csv` (political failure 0.236 and 0.193, fund failure 0.002 and 0), within 6e-4; the run stops on a miss. The brief's "1.5% point" is the lam 1 schedule itself: 268c's M2 of 1.45 to 1.82 is not 1.5 exactly, so the calibrated 1.5 point is a separate cell.
+- **Gotchas:** the credited levy enters through a stand-in for `council_two.R` (`replace(ctx, levy={'tau': 0.04})`), the phase-two rows through a stand-in for `council_two.fs` (277c); `ratio` 0.1 is unbuildable (260c), a failed calibration or cell is a recorded row, not a crash.
+- **Not run:** everything (study on Actions only). **State:** see the branch head.
