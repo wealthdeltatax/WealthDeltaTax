@@ -52,6 +52,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** / **Next:** / **Decisions:** / **Gotchas:** / **Not run:** / **State:** (pushed commit)
+- **Done:** S1: M17 in `metrics.md` (metrics.json regenerated, count pin 57 to 58), `support.burden`, three tests in `test_support.py`, driver `results/transition-burden/run.py` (296c's walk, `burden` beside `bloc`, the early check in `meta.json`), `tables.py`, caller `transition-burden.yml`.
+- **Next:** S1 run (200 paths, seed 20261118) started by the `[run]` push: read it, check the early check (burden share against one minus the bloc share within the zero band); then dispatch 1,000 paths by seeds 20261118 to 20261120 (`gh workflow run transition-burden.yml --ref code/300-transition-burden -f paths=1000 -f seeds=20261118,20261119,20261120`); then report, change report, `rough-run`, pull request.
+- **Decisions:** in burden is strictly positive (`wdt - saving > 0`), so the zero band is the share at exactly zero (`near0`). Payer half = lines above the threshold at the start or paying WDT in any year of the path. Rebate-sized figure reported two ways: the mean peak burden times the payers' share, summed over deciles (the brief's form, an upper bound since peaks fall in different years) and the largest yearly aggregate burden of the worst decile; both as % of GDP (each decile a tenth of households; GDP a household from the pack).
+- **Gotchas:** `burden` loops over deciles to hold one (T, lines, paths) array at a time; slices of 50 paths.
+- **Not run:** all tests (Actions only); the study run is started, not read.
+- **State:** see the latest pushed commit on `code/300-transition-burden`.
 - **Resume:** branch `code/300-transition-burden`, first action `git fetch origin main`
 <!-- progress:end -->
