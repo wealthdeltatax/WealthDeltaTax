@@ -261,22 +261,20 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "285c (Corporate levy sensitivity)" },
+    { id: "2", name: "Agent 2", note: "" },
     { id: "3", name: "Agent 3", note: "" },
-    { id: "4", name: "Agent 4", note: "286c (How far does a higher net effective rate o…)" },
+    { id: "4", name: "Agent 4", note: "" },
     { id: "5", name: "Agent 5", note: "" },
     { id: "6", name: "Agent 6", note: "288c (The headline baseline run and the headline…)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
-    { id: "E", name: "You · decisions", note: "decisions for 285c, 286c, 288c" },
+    { id: "E", name: "You · decisions", note: "decisions for 288c" },
     { id: "G", name: "Held", note: "" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-    { id: "285c", lane: "2", at: 0, len: 2, st: "review", t: "Corporate levy sensitivity: the levy rate, the listed base and the credited share at their ranges, and what the levy costs companies", needs: [], why: "Show how much of the 268c headline (success, completion time of the six and the nine, fund failure) rests on the levy once it is built as paper 6 describes, across the range of the levy rate, and say what the levy costs the companies that pay it.", files: "results/corporate-levy-credited/ (new: run.py, tables.py, re…" },
-    { id: "286c", lane: "4", at: 0, len: 2, st: "ready", t: "How far does a higher net effective rate on taxpayers speed the replacement of the nine?", needs: [], why: "The author reads 268c's median payer at 0.29 to 0.44% of wealth a year as room to tax more, against proposals of up to 2%.", files: "results/effective-rate-frontier/ (new: run.py, tables.py, re…" },
-    { id: "288c", lane: "6", at: 0, len: 2, st: "hold", t: "The headline baseline run and the headline table (the numbers the first paper opens with)", needs: [{ id: "285c" }, { id: "286c" }], why: "One baseline from which the first paper's headline is written, and nothing else is quoted.", files: "results/headline/ (new), results/final-run/ (new run folder…" }
+    { id: "288c", lane: "6", at: 0, len: 2, st: "hold", t: "The headline baseline run and the headline table (the numbers the first paper opens with)", needs: [], why: "One baseline from which the first paper's headline is written, and nothing else is quoted.", files: "results/headline/ (new), results/final-run/ (new run folder…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -406,8 +404,6 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "skills", "t": "Re-upload the five role skills to your claude.ai account", "tag": "now", "when": "Before the next agent session that loads a role skill", "why": "The account copies of the role skills name guide paths that no longer exist (seen with `wdt-code` and `wdt-guru`). The repo copies are correct.", "steps": ["Upload the five `project/skills/*.skill` files (rebuilt 2026-12-05, brief 275c: stubs now 7 lines) to your claude.ai account, replacing the old copies"], "qs": []},
     {"id": "branches", "t": "Delete the old remote branches", "tag": "now", "when": "Housekeeping; the guru never deletes remote branches", "why": "Merged and abandoned `brief/*` branches clutter the repository. Only you delete remote branches.", "steps": ["`git fetch --prune origin`", "`git branch -r --merged origin/main` lists the merged ones", "Delete those on GitHub (Branches page) or `git push origin --delete <name>`; keep `inbox/openai` and any branch of a brief that is not yet merged"], "qs": []},
     {"id": "tag", "t": "Tag the legacy models", "tag": "later", "when": "Any time", "why": "Mark the last commit with the legacy models before the clean-up as `legacy-models-2026-11`.", "steps": ["`git tag legacy-models-2026-11 <commit>` then `git push origin legacy-models-2026-11`"], "qs": []},
-    {"id": "285c", "t": "285c: Corporate levy sensitivity", "tag": "decision", "when": "Needed for 285c", "why": "Show how much of the 268c headline (success, completion time of the six and the nine, fund failure) rests on the levy once it is built as paper 6 describes, across the range of the levy rate, and say what the levy costs the companies that pay it.", "steps": [], "qs": ["whether the default `corporate_levy` becomes `credited`, once this reads"], "bar": "285c"},
-    {"id": "286c", "t": "286c: How far does a higher net effective rate o…", "tag": "decision", "when": "Needed for 286c", "why": "The author reads 268c's median payer at 0.29 to 0.44% of wealth a year as room to tax more, against proposals of up to 2%.", "steps": [], "qs": ["which point on the curve the author takes as the headline rate (read the report, then choose)"], "bar": "286c"},
     {"id": "288c", "t": "288c: The headline baseline run and the headline…", "tag": "decision", "when": "Needed for 288c", "why": "One baseline from which the first paper's headline is written, and nothing else is quoted.", "steps": [], "qs": ["(1) the claim: the six taxes or all nine, and the share of paths the author calls defensible (the 75% line is a screening line)", "(2) the phase-two pace (277c: none chosen)", "(3) the net effective rate, a point on 286c's curve", "(4) whether the default levy is `credited` (285c)", "(5) the completion time to quote: median, P90 or the never-share", "(6) the pounds base: the pack's base-year GDP of £2,211.48bn (dated 2020 to 2022, 287c) or a current GDP such as ONS 2025 at £3,044.6bn. Delete each when answered."], "bar": "288c"}
   // todo:end
   ];

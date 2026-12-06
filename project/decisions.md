@@ -2,6 +2,11 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-06: 285c credited corporate levy sensitivity and 286c higher net effective rate retired
+- 285c (PR 78, run 47648161003, neutral check 0 differences): the 268c boundary pace falls from 23.3 (a) and 48.9 (b) to 16.7 and 36.4 under the credited central levy (about 0.14% of GDP net against 2.82%), and fund failure at the boundary rises from about 0% to 34% (a) and 12% (b). Only the levy rate matters; market cap and s_in do not. Default stays `constant` (author to rule).
+- 286c (PR 79, runs 47648930696, 47653560751): only M2 1.0 and 1.5% can be built (above, lam passes 1.11 and the 249c cap or I1 fails), so the brief's five rate levels are not answered. +0.5 point of M2 buys about 6 years on the nine in (b) (45 to 39) and nothing in (a) (82 and 82, bound by phase two and the levy). Median payer pays 0.17 to 0.34% net; D10 bears M2 1.3 to 2.0%.
+- Open for the author: whether the default levy stays `constant`; which curve point is the headline rate; whether a burden range above I1 is worth exploring (OA-20261206-09). 288c needs none of the briefs now and stays on hold for its six asks.
+
 ## 2026-12-06: 280c route dust in `assess`, relative 1e-12 adopted
 - `kernel.py` `DUST_REL = 1e-12`: a route change under 1e-12 of `W_new + W_prev` counts as zero in the allocation (one line; kernel 619 of 620); test K11; lines in `architecture.md` and `household-arm-i1-floor.md`. Legacy arm shares it. Pull request 72, merged 1cd9728.
 - Author ruling (2026-12-06): relative 1e-12 and the stricter every-line bar, then, once the trace showed no threshold meets it, the bar stated as a share of paths (guru option a).
