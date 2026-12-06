@@ -429,7 +429,8 @@ def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horiz
     led = run.get('ledger')
     if led is not None:
         wdt = wdt - (led['rec']['new'] - led['rec']['xnew']) + led['rec']['settled']      # cash: the lien is not a receipt of the year, its settlement is (132c); the cap's excess (133c) was never in the value paid; all zero without a lien, so nothing moves
-    lev = levy / 100.0 * gdp
+    lv = levy if isinstance(levy, dict) else dict(net=levy)                             # 284c: a number is the constant levy (I-D7a); a dict is core/levy.py's lines (credited), the fund gets the net
+    lev = lv['net'] / 100.0 * gdp
     if led is not None:                                                                  # the public ledger (120c): the levy enters as cash, safe_share of it in the safe asset and the rest as net financial
         if safe_share > 0.0 and safe is None:
             raise ValueError('safe returns are needed when safe_share > 0')
@@ -449,7 +450,7 @@ def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horiz
         fund(wdt + lev, E_pct / 100.0 * gdp, g, ms, ml, a_window, safe, safe_share, unfilled_after, led) if design is None else \
         fd.fund_view(fd.capped_fund(wdt + lev, g, design, -run['refund'], safe, safe_share, unfilled_after, led))      # 207c: the capped fund, off by default; the household ledger is refused there
     S, Sp = f['S'], np.vstack([np.zeros((1, P)), f['S'][:-1]])
-    m1a, m1b, m1c = 100 * wdt / gdp, np.full((T, P), float(levy)), 100 * (Sp * f['rr'] - (S - Sp)) / gdp
+    m1a, m1b, m1c = 100 * wdt / gdp, np.broadcast_to(np.asarray(lv['net'], float), (T, P)).copy(), 100 * (Sp * f['rr'] - (S - Sp)) / gdp
     relief = m1a + m1b + m1c
     if eta:                                                                              # 209c: some retired taxes follow household wealth, read from the walk's line flows `fl`
         rec = follow(rec, eta, fl, gdp0, gdp)
@@ -476,6 +477,7 @@ def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horiz
     out['M1e'] = {k: np.where(years[:, i][None, :] > 0, (t >= years[:, i][None, :]) * v, 0.0) for i, (k, v) in enumerate(rec.items())}
     if rpl is not None:                                                                  # 208c: the shares give M1d and M1e; P3 is the political failure, the revenue of a cut tax L could not replace (percent of GDP, summed over the years)
         out['M1e'], out['P3'], out['repl'] = rpl.m1e(), (100 * f['unmet'] / gdp).sum(axis=0), rpl.result(f)
+    out.update({} if 'gross' not in lv else dict(levy_gross=lv['gross'], levy_credit=lv['credit']))    # 284c memo lines (percent of GDP): the companies' cost and the credit; M1b is the net
     return out
 
 

@@ -1,0 +1,25 @@
+# 284c S3: the size of the credited levy (results/corporate-levy/size_284c.py). Template: project/github/study-caller.yml.template.
+name: levy-size study (284c)
+run-name: ${{ inputs.by || 'code' }} 284c levy-size study
+on:
+  push:
+    branches: ['code/284-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-284c-size-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  study:
+    # A push starts the run only with [run] in the head commit message.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 284c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/corporate-levy/size_284c.py --out out
+      out_dir: out
+      artifact: levy-size-results
+      timeout: 60
+      pins: numpy==2.5.3 pandas pyyaml==6.0.3 pytest==9.1.1 openpyxl==3.1.5 bibtexparser==1.4.3

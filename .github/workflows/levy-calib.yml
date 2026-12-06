@@ -1,0 +1,21 @@
+# 284c S0: the calibration read of v2's corporate levy (results/corporate-levy/calib_284c.py). Template: project/github/study-caller.yml.template.
+name: levy-calib study (284c)
+run-name: ${{ inputs.by || 'code' }} 284c levy-calib study
+on:
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-284c-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  study:
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 284c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/corporate-levy/calib_284c.py --out out
+      out_dir: out
+      artifact: levy-calib-results
+      timeout: 30
+      pins: numpy==2.5.3 pandas pyyaml==6.0.3 pytest==9.1.1 openpyxl==3.1.5 bibtexparser==1.4.3

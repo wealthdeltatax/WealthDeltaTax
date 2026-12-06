@@ -39,7 +39,7 @@ A count or share that compares a value with zero (O1f paths with negative net re
 | ID | Name | Definition | Unit |
 |---|---|---|---|
 | M1a | Individual WDT, net | WDT paid by payers in year t minus refunds paid in loss years (refund capped by the tax paid to date, as the papers state) | % of GDP |
-| M1b | Corporate levy | The CORP delta levy collected in year t (positive years only; no levy and no refund in loss years). Own line, never merged into M1a | % of GDP |
+| M1b | Corporate levy | The CORP delta levy collected in year t (positive years only; no levy and no refund in loss years). Own line, never merged into M1a. Under `corporate_levy: credited` (284c) it is the net: the gross levy less the credit for the part held inside the UK household base; gross and credit are memo lines (`levy_gross`, `levy_credit`), the company cost is the gross. Default `constant`: the register's I-D7a every year | % of GDP |
 | M1c | Fund income net of retention | Fund investment income minus fund growth retained in the reserves (v2: 5.29 and 5.88 for one schedule, so about -0.6) | % of GDP |
 
 ## Comparison metrics (for the whitepaper's argument)

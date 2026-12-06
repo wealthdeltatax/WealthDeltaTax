@@ -52,6 +52,7 @@ Status: **all pending.** One line per register row flagged `(J)` in `model-specs
 | I-D6m | Share of stamp duties on property receipts borne by the bottom five income deciles (D6; M1 | 24.5 | 36.0 | 36.0 | pending |  |
 | I-D6n | Share of stamp taxes on shares receipts borne by the bottom five income deciles (D6; M1d,  | 33.3 | 33.3 | 36.0 | pending |  |
 | I-D7a | Corporate levy yield, v2 (M1b) | 2.77 | 2.82 | 2.88 | pending |  |
+| I-D7f | Share of the listed companies' market-cap gain held inside the UK household base (`s_in`; corporate levy) | 11.6 | 30 | 41.2 | pending |  |
 | I-D9a | Mean gross household income, wealth D4 to 5 (M2b, M2c) | 40,200 | 50,300 | 60,400 | pending |  |
 | I-D9b | Mean gross household income, wealth D6 to 7 | 50,400 | 63,000 | 75,600 | pending |  |
 | I-D9c | Mean gross household income, wealth D8 to 9 | 57,200 | 71,500 | 85,800 | pending |  |
