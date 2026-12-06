@@ -124,6 +124,10 @@ inputs:
   I-D7d: {unit: gbp_bn, decimals: 1, display_unit: "£bn", scale: 1}
   I-D7e: {unit: pct_gdp, decimals: 1, display_unit: "% of GDP", scale: 1}
   I-D7f: {unit: pct, decimals: 1, display_unit: "% of the market-cap gain", scale: 1}
+  I-D7g: {unit: pct, decimals: 0, display_unit: "% of the market-cap gain", scale: 1}
+  I-D7h: {unit: ratio, decimals: 0, display_unit: "ratio", scale: 1}
+  I-D7i: {unit: pct, decimals: 0, display_unit: "% of foreign holdings", scale: 1}
+  I-D7j: {unit: pct, decimals: 1, display_unit: "% of the market cap", scale: 1}
   I-D8a: {unit: ratio, decimals: 0, display_unit: "multiple", scale: 1}
   I-D8b: {unit: years, decimals: 0, display_unit: "years", scale: 1}
   I-D8c: {unit: years, decimals: 0, display_unit: "years", scale: 1}
