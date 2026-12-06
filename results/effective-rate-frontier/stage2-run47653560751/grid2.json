@@ -1,0 +1,26 @@
+{
+ "brief": "286c",
+ "stage": 2,
+ "commit": "e228a251",
+ "seeds": [
+  20261118,
+  20261119,
+  20261120
+ ],
+ "paths": [
+  0,
+  1000
+ ],
+ "draw": 10000,
+ "cell_sets": 48,
+ "cells": 432,
+ "tau_levy": 0.04,
+ "shape": {
+  "k_ln": 1.0,
+  "tau_0": 0.04,
+  "tau_m": 0.9,
+  "ratio": 0.5
+ },
+ "stage1_input": "results/effective-rate-frontier/stage2_cells.json (stage 1, run 47648930696, commit 320b221)",
+ "wall_s": 1888
+}

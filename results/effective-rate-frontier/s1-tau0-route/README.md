@@ -1,0 +1,5 @@
+# 286c S1, first version: the rate scaled through tau_0 alone (not used)
+
+Run 47646448617 (brief 286c, commit 17081e94, read by the agent 2026-12-06), 200 calibration paths at x 10, the 217c shape tau_m 0.9, k_ln 1. `calib.json` is its calibration. The neutral check passed (political failure 0.236 and 0.193, fund failure 0.002 and 0, net credited levy 0.1442% of GDP against 284c's 0.144).
+Finding: tau_0 alone cannot set M2. M2 of the short window is not monotone in tau_0: at ratio 0.5 it falls from 1.66 (tau_0 0.025) to a floor near 1.3 (situation a, tau_0 about 0.014) and rises again as tau_0 goes to 0 (2.60 at 0.001 in b), because the logistic then reaches tau_m 0.9 at a lower wealth. Above it, tau_0 of 0.30 gives M2 2.90, 0.63 gives 3.82, and M2 5.0 has no buildable schedule in situation a ("schedule is not progressive"). Targets 1.0 and 5.0 were missed and most others did not converge in 7 steps.
+The driver now scales the whole schedule by a multiplier lam (259c, `council_two.core`'s `mu`), which is what the brief says. The cells of that run are not kept.

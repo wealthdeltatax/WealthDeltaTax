@@ -1,0 +1,722 @@
+[
+ {
+  "sit": "a",
+  "ratio": 0.25,
+  "levy": "credited",
+  "p2": "m0.5",
+  "target_M2": 1.0,
+  "lam": 0.5318192415851287,
+  "x_star": 12.5,
+  "status": "crossing",
+  "x": [
+   5.0,
+   10.0,
+   15.0
+  ]
+ },
+ {
+  "sit": "a",
+  "ratio": 0.25,
+  "levy": "credited",
+  "p2": "m0.5",
+  "target_M2": 1.5,
+  "lam": 0.8401999431476219,
+  "x_star": 14.895833333333332,
+  "status": "crossing",
+  "x": [
+   10.0,
+   15.0,
+   20.0
+  ]
+ },
+ {
+  "sit": "a",
+  "ratio": 0.25,
+  "levy": "credited",
+  "p2": "m1.0",
+  "target_M2": 1.0,
+  "lam": 0.5318192415851287,
+  "x_star": 12.052631578947368,
+  "status": "crossing",
+  "x": [
+   5.0,
+   10.0,
+   15.0
+  ]
+ },
+ {
+  "sit": "a",
+  "ratio": 0.25,
+  "levy": "credited",
+  "p2": "m1.0",
+  "target_M2": 1.5,
+  "lam": 0.8401999431476219,
+  "x_star": 14.017857142857142,
+  "status": "crossing",
+  "x": [
+   10.0,
+   15.0,
+   20.0
+  ]
+ },
+ {
+  "sit": "a",
+  "ratio": 0.25,
+  "levy": "credited",
+  "p2": "par",
+  "target_M2": 1.0,
+  "lam": 0.5318192415851287,
+  "x_star": 17.777777777777775,
+  "status": "crossing",
+  "x": [
+   15.0,
+   20.0,
+   25.0
+  ]
+ },
+ {
+  "sit": "a",
+  "ratio": 0.25,
+  "levy": "credited",
+  "p2": "par",
+  "target_M2": 1.5,
+  "lam": 0.8401999431476219,
+  "x_star": 23.75,
+  "status": "crossing",
+  "x": [
+   20.0,
+   25.0,
+   30.0
+  ]
+ },
+ {
+  "sit": "a",
+  "ratio": 0.5,
+  "levy": "constant",
+  "p2": "m0.5",
+  "target_M2": 1.0,
+  "lam": 0.6344634509480117,
+  "x_star": 15.0,
+  "status": "crossing",
+  "x": [
+   10.0,
+   15.0,
+   20.0
+  ]
+ },
+ {
+  "sit": "a",
+  "ratio": 0.5,
+  "levy": "constant",
+  "p2": "m0.5",
+  "target_M2": 1.5,
+  "lam": 1.0107181697226975,
+  "x_star": 16.607142857142858,
+  "status": "crossing",
+  "x": [
+   10.0,
+   15.0,
+   20.0
+  ]
+ },
+ {
+  "sit": "a",
+  "ratio": 0.5,
+  "levy": "constant",
+  "p2": "m1.0",
+  "target_M2": 1.0,
+  "lam": 0.6344634509480117,
+  "x_star": 14.051724137931036,
+  "status": "crossing",
+  "x": [
+   10.0,
+   15.0,
+   20.0
+  ]
+ },
+ {
+  "sit": "a",
+  "ratio": 0.5,
+  "levy": "constant",
+  "p2": "m1.0",
+  "target_M2": 1.5,
+  "lam": 1.0107181697226975,
+  "x_star": 15.90909090909091,
+  "status": "crossing",
+  "x": [
+   10.0,
+   15.0,
+   20.0
+  ]
+ },
+ {
+  "sit": "a",
+  "ratio": 0.5,
+  "levy": "constant",
+  "p2": "par",
+  "target_M2": 1.0,
+  "lam": 0.6344634509480117,
+  "x_star": 32.42424242424243,
+  "status": "crossing",
+  "x": [
+   25.0,
+   30.0,
+   40.0
+  ]
+ },
+ {
+  "sit": "a",
+  "ratio": 0.5,
+  "levy": "constant",
+  "p2": "par",
+  "target_M2": 1.5,
+  "lam": 1.0107181697226975,
+  "x_star": 40.0,
+  "status": "crossing",
+  "x": [
+   25.0,
+   30.0,
+   40.0
+  ]
+ },
+ {
+  "sit": "a",
+  "ratio": 0.5,
+  "levy": "credited",
+  "p2": "m0.5",
+  "target_M2": 1.0,
+  "lam": 0.6344634509480117,
+  "x_star": 11.827956989247312,
+  "status": "crossing",
+  "x": [
+   5.0,
+   10.0,
+   15.0
+  ]
+ },
+ {
+  "sit": "a",
+  "ratio": 0.5,
+  "levy": "credited",
+  "p2": "m0.5",
+  "target_M2": 1.5,
+  "lam": 1.0107181697226975,
+  "x_star": 13.384615384615385,
+  "status": "crossing",
+  "x": [
+   10.0,
+   15.0,
+   20.0
+  ]
+ },
+ {
+  "sit": "a",
+  "ratio": 0.5,
+  "levy": "credited",
+  "p2": "m1.0",
+  "target_M2": 1.0,
+  "lam": 0.6344634509480117,
+  "x_star": 11.391752577319588,
+  "status": "crossing",
+  "x": [
+   5.0,
+   10.0,
+   15.0
+  ]
+ },
+ {
+  "sit": "a",
+  "ratio": 0.5,
+  "levy": "credited",
+  "p2": "m1.0",
+  "target_M2": 1.5,
+  "lam": 1.0107181697226975,
+  "x_star": 12.721518987341772,
+  "status": "crossing",
+  "x": [
+   10.0,
+   15.0,
+   20.0
+  ]
+ },
+ {
+  "sit": "a",
+  "ratio": 0.5,
+  "levy": "credited",
+  "p2": "par",
+  "target_M2": 1.0,
+  "lam": 0.6344634509480117,
+  "x_star": 15.512820512820513,
+  "status": "crossing",
+  "x": [
+   10.0,
+   15.0,
+   20.0
+  ]
+ },
+ {
+  "sit": "a",
+  "ratio": 0.5,
+  "levy": "credited",
+  "p2": "par",
+  "target_M2": 1.5,
+  "lam": 1.0107181697226975,
+  "x_star": 19.242424242424242,
+  "status": "crossing",
+  "x": [
+   15.0,
+   20.0,
+   25.0
+  ]
+ },
+ {
+  "sit": "a",
+  "ratio": 1.0,
+  "levy": "credited",
+  "p2": "m0.5",
+  "target_M2": 1.0,
+  "lam": 0.6811594817606744,
+  "x_star": 10.526315789473685,
+  "status": "crossing",
+  "x": [
+   5.0,
+   10.0,
+   15.0
+  ]
+ },
+ {
+  "sit": "a",
+  "ratio": 1.0,
+  "levy": "credited",
+  "p2": "m0.5",
+  "target_M2": 1.5,
+  "lam": 1.1087457909886977,
+  "x_star": 11.74698795180723,
+  "status": "crossing",
+  "x": [
+   5.0,
+   10.0,
+   15.0
+  ]
+ },
+ {
+  "sit": "a",
+  "ratio": 1.0,
+  "levy": "credited",
+  "p2": "m1.0",
+  "target_M2": 1.0,
+  "lam": 0.6811594817606744,
+  "x_star": 10.0,
+  "status": "crossing",
+  "x": [
+   5.0,
+   10.0,
+   15.0
+  ]
+ },
+ {
+  "sit": "a",
+  "ratio": 1.0,
+  "levy": "credited",
+  "p2": "m1.0",
+  "target_M2": 1.5,
+  "lam": 1.1087457909886977,
+  "x_star": 11.292134831460674,
+  "status": "crossing",
+  "x": [
+   5.0,
+   10.0,
+   15.0
+  ]
+ },
+ {
+  "sit": "a",
+  "ratio": 1.0,
+  "levy": "credited",
+  "p2": "par",
+  "target_M2": 1.0,
+  "lam": 0.6811594817606744,
+  "x_star": 12.352941176470589,
+  "status": "crossing",
+  "x": [
+   5.0,
+   10.0,
+   15.0
+  ]
+ },
+ {
+  "sit": "a",
+  "ratio": 1.0,
+  "levy": "credited",
+  "p2": "par",
+  "target_M2": 1.5,
+  "lam": 1.1087457909886977,
+  "x_star": 14.871794871794872,
+  "status": "crossing",
+  "x": [
+   10.0,
+   15.0,
+   20.0
+  ]
+ },
+ {
+  "sit": "b",
+  "ratio": 0.25,
+  "levy": "credited",
+  "p2": "m0.5",
+  "target_M2": 1.0,
+  "lam": 0.4114958760612227,
+  "x_star": 19.32692307692308,
+  "status": "crossing",
+  "x": [
+   15.0,
+   20.0,
+   25.0
+  ]
+ },
+ {
+  "sit": "b",
+  "ratio": 0.25,
+  "levy": "credited",
+  "p2": "m0.5",
+  "target_M2": 1.5,
+  "lam": 0.6507808330715962,
+  "x_star": 21.714285714285715,
+  "status": "crossing",
+  "x": [
+   15.0,
+   20.0,
+   25.0
+  ]
+ },
+ {
+  "sit": "b",
+  "ratio": 0.25,
+  "levy": "credited",
+  "p2": "m1.0",
+  "target_M2": 1.0,
+  "lam": 0.4114958760612227,
+  "x_star": 18.448275862068964,
+  "status": "crossing",
+  "x": [
+   15.0,
+   20.0,
+   25.0
+  ]
+ },
+ {
+  "sit": "b",
+  "ratio": 0.25,
+  "levy": "credited",
+  "p2": "m1.0",
+  "target_M2": 1.5,
+  "lam": 0.6507808330715962,
+  "x_star": 20.571428571428573,
+  "status": "crossing",
+  "x": [
+   15.0,
+   20.0,
+   25.0
+  ]
+ },
+ {
+  "sit": "b",
+  "ratio": 0.25,
+  "levy": "credited",
+  "p2": "par",
+  "target_M2": 1.0,
+  "lam": 0.4114958760612227,
+  "x_star": 99.06976744186046,
+  "status": "crossing",
+  "x": [
+   40.0,
+   60.0,
+   100.0
+  ]
+ },
+ {
+  "sit": "b",
+  "ratio": 0.25,
+  "levy": "credited",
+  "p2": "par",
+  "target_M2": 1.5,
+  "lam": 0.6507808330715962,
+  "x_star": null,
+  "status": "above_grid",
+  "x": [
+   40.0,
+   60.0,
+   100.0
+  ]
+ },
+ {
+  "sit": "b",
+  "ratio": 0.5,
+  "levy": "constant",
+  "p2": "m0.5",
+  "target_M2": 1.0,
+  "lam": 0.48392453592516493,
+  "x_star": 22.16216216216216,
+  "status": "crossing",
+  "x": [
+   15.0,
+   20.0,
+   25.0
+  ]
+ },
+ {
+  "sit": "b",
+  "ratio": 0.5,
+  "levy": "constant",
+  "p2": "m0.5",
+  "target_M2": 1.5,
+  "lam": 0.7943067193809332,
+  "x_star": 27.142857142857142,
+  "status": "crossing",
+  "x": [
+   20.0,
+   25.0,
+   30.0
+  ]
+ },
+ {
+  "sit": "b",
+  "ratio": 0.5,
+  "levy": "constant",
+  "p2": "m1.0",
+  "target_M2": 1.0,
+  "lam": 0.48392453592516493,
+  "x_star": 20.135135135135137,
+  "status": "crossing",
+  "x": [
+   15.0,
+   20.0,
+   25.0
+  ]
+ },
+ {
+  "sit": "b",
+  "ratio": 0.5,
+  "levy": "constant",
+  "p2": "m1.0",
+  "target_M2": 1.5,
+  "lam": 0.7943067193809332,
+  "x_star": 24.242424242424242,
+  "status": "crossing",
+  "x": [
+   20.0,
+   25.0,
+   30.0
+  ]
+ },
+ {
+  "sit": "b",
+  "ratio": 0.5,
+  "levy": "constant",
+  "p2": "par",
+  "target_M2": 1.0,
+  "lam": 0.48392453592516493,
+  "x_star": null,
+  "status": "above_grid",
+  "x": [
+   40.0,
+   60.0,
+   100.0
+  ]
+ },
+ {
+  "sit": "b",
+  "ratio": 0.5,
+  "levy": "constant",
+  "p2": "par",
+  "target_M2": 1.5,
+  "lam": 0.7943067193809332,
+  "x_star": null,
+  "status": "above_grid",
+  "x": [
+   40.0,
+   60.0,
+   100.0
+  ]
+ },
+ {
+  "sit": "b",
+  "ratio": 0.5,
+  "levy": "credited",
+  "p2": "m0.5",
+  "target_M2": 1.0,
+  "lam": 0.48392453592516493,
+  "x_star": 18.41269841269841,
+  "status": "crossing",
+  "x": [
+   15.0,
+   20.0,
+   25.0
+  ]
+ },
+ {
+  "sit": "b",
+  "ratio": 0.5,
+  "levy": "credited",
+  "p2": "m0.5",
+  "target_M2": 1.5,
+  "lam": 0.7943067193809332,
+  "x_star": 20.714285714285715,
+  "status": "crossing",
+  "x": [
+   15.0,
+   20.0,
+   25.0
+  ]
+ },
+ {
+  "sit": "b",
+  "ratio": 0.5,
+  "levy": "credited",
+  "p2": "m1.0",
+  "target_M2": 1.0,
+  "lam": 0.48392453592516493,
+  "x_star": 17.8125,
+  "status": "crossing",
+  "x": [
+   15.0,
+   20.0,
+   25.0
+  ]
+ },
+ {
+  "sit": "b",
+  "ratio": 0.5,
+  "levy": "credited",
+  "p2": "m1.0",
+  "target_M2": 1.5,
+  "lam": 0.7943067193809332,
+  "x_star": 19.1,
+  "status": "crossing",
+  "x": [
+   15.0,
+   20.0,
+   25.0
+  ]
+ },
+ {
+  "sit": "b",
+  "ratio": 0.5,
+  "levy": "credited",
+  "p2": "par",
+  "target_M2": 1.0,
+  "lam": 0.48392453592516493,
+  "x_star": 86.12244897959184,
+  "status": "crossing",
+  "x": [
+   40.0,
+   60.0,
+   100.0
+  ]
+ },
+ {
+  "sit": "b",
+  "ratio": 0.5,
+  "levy": "credited",
+  "p2": "par",
+  "target_M2": 1.5,
+  "lam": 0.7943067193809332,
+  "x_star": null,
+  "status": "above_grid",
+  "x": [
+   40.0,
+   60.0,
+   100.0
+  ]
+ },
+ {
+  "sit": "b",
+  "ratio": 1.0,
+  "levy": "credited",
+  "p2": "m0.5",
+  "target_M2": 1.0,
+  "lam": 0.5307694936522722,
+  "x_star": 18.272727272727273,
+  "status": "crossing",
+  "x": [
+   15.0,
+   20.0,
+   25.0
+  ]
+ },
+ {
+  "sit": "b",
+  "ratio": 1.0,
+  "levy": "credited",
+  "p2": "m0.5",
+  "target_M2": 1.5,
+  "lam": 0.896640259112125,
+  "x_star": 18.70689655172414,
+  "status": "crossing",
+  "x": [
+   15.0,
+   20.0,
+   25.0
+  ]
+ },
+ {
+  "sit": "b",
+  "ratio": 1.0,
+  "levy": "credited",
+  "p2": "m1.0",
+  "target_M2": 1.0,
+  "lam": 0.5307694936522722,
+  "x_star": 16.8,
+  "status": "crossing",
+  "x": [
+   10.0,
+   15.0,
+   20.0
+  ]
+ },
+ {
+  "sit": "b",
+  "ratio": 1.0,
+  "levy": "credited",
+  "p2": "m1.0",
+  "target_M2": 1.5,
+  "lam": 0.896640259112125,
+  "x_star": 17.936507936507937,
+  "status": "crossing",
+  "x": [
+   15.0,
+   20.0,
+   25.0
+  ]
+ },
+ {
+  "sit": "b",
+  "ratio": 1.0,
+  "levy": "credited",
+  "p2": "par",
+  "target_M2": 1.0,
+  "lam": 0.5307694936522722,
+  "x_star": 60.0,
+  "status": "crossing",
+  "x": [
+   30.0,
+   40.0,
+   60.0
+  ]
+ },
+ {
+  "sit": "b",
+  "ratio": 1.0,
+  "levy": "credited",
+  "p2": "par",
+  "target_M2": 1.5,
+  "lam": 0.896640259112125,
+  "x_star": 85.88235294117646,
+  "status": "crossing",
+  "x": [
+   40.0,
+   60.0,
+   100.0
+  ]
+ }
+]
