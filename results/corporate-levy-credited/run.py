@@ -8,7 +8,8 @@ corner_low (tau 4, MC 63.6, s_in 41.2: smallest net levy), corner_high (tau 15, 
 Stage and its inputs come from `results/corporate-levy-credited/stage.json` (a commit with [run] starts the study; nothing is run by hand):
   boundary  neutral check against 268c's stored figures (stop on any difference), then for every case and situation the pooled success of five seeds x 200 paths, scenario none, over x, found by a bracket
             search (grid below, extended downward to x = 1 until a cell reaches the 75% line), refined at one decimal as 268c does. Writes boundary.json and checks.json.
-  final     (written at S2) 1,000 paths by three seeds at the three x nearest each boundary, and the adverse scenarios.
+  final     1,000 paths by three seeds (20261118, 20261125, 20261201): the three x nearest each boundary (stage1/boundary.json), and the verdict cases at their own x and at 268c's, calm and A1 to A4
+            (the levy's return shocked with the scenario, and unshocked as in 268c). Writes final.npz; tables.py builds every table from it.
 Run: NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/corporate-levy-credited/run.py --workers N --out DIR   (on Actions only)."""
 import sys, os, json, time, argparse, importlib.util, csv, multiprocessing as mp
 from dataclasses import replace
@@ -31,6 +32,33 @@ sys.modules['run268'] = m
 _spec.loader.exec_module(m)
 sys.argv = _argv
 import numpy as np
+from model_v3.core import levy as LV
+
+# The adverse scenarios of 268c (A1 to A4) act on the household's growth and on the fund's return mix, not on the return the levy reads (the pack's real return `g` passed to `levy.net`).
+# `shock=True` applies the same replacement to that return for the levy: the listed companies' gain is stalled or crashed with the households' (a loss year pays nothing). `shock=False` leaves it, 268c's reading.
+SHOCK = [None]
+_NET0 = LV.net
+
+
+def _net_shocked(cfg, theta, g, gdp_g):
+    a = SHOCK[0]
+    if a is None or cfg is None:
+        return _NET0(cfg, theta, g, gdp_g)
+    g = np.array(g, float)
+    if a == 'A1':
+        g[29:49] = 0.0                                              # years 30 to 49: no gain
+    elif a == 'A2' and len(g) > 39:
+        g[39] = (1.0 + g[39]) * 0.7 - 1.0                           # year 40: a 30% fall
+    elif a == 'A3':
+        g[19:59] = 0.005                                            # years 20 to 59: 0.5% a year
+    elif a == 'A4':
+        for i in (29, 59):                                          # years 30 and 60: a 20% fall
+            if len(g) > i:
+                g[i] = (1.0 + g[i]) * 0.8 - 1.0
+    return _NET0(cfg, theta, g, gdp_g)
+
+
+LV.net = _net_shocked                                               # runner.py reads `lv.net` at call time
 
 SEEDS = (20261118, 20261125, 20261201, 20261202, 20261203)        # five seeds of 200 paths (stage 1); 268c's two plus three; stage 2 uses the first three
 LINE = 0.75
@@ -54,7 +82,7 @@ CASES = {
 }
 
 
-def run_case(case, sit, x, seed, a, b, adv='none'):
+def run_case(case, sit, x, seed, a, b, adv='none', shock=False):
     """One council run of `case` on the paths a to b - 1 of the 10,000 drawn at `seed` (268c's draw). Returns (raw, hook)."""
     spec = CASES[case]
     ctx, th, gr, gd = m.context(seed, m.N_ALL)
@@ -66,7 +94,11 @@ def run_case(case, sit, x, seed, a, b, adv='none'):
         th.update({'I-D7e': spec['mc'], 'I-D7f': spec['s']})
     else:
         th['I-D7a'] = spec['yield_']
-    raw = m.ct.core(ctx, th, gr[:, a:b], gd[:, a:b], x, council=dict(m.COUNCIL), adv=None if adv == 'none' else adv)
+    SHOCK[0] = adv if (shock and adv != 'none') else None
+    try:
+        raw = m.ct.core(ctx, th, gr[:, a:b], gd[:, a:b], x, council=dict(m.COUNCIL), adv=None if adv == 'none' else adv)
+    finally:
+        SHOCK[0] = None
     return raw, m.ct.HOOK[0]
 
 
@@ -236,6 +268,92 @@ def boundary():
     print(json.dumps({k: dict(status=v['status'], x_star=v['x_star'], nearest_x=v['nearest_x']) for k, v in out['cases'].items()}), flush=True)
 
 
+# ---- stage 2: 1,000 paths by three seeds -------------------------------------------------------------------------------------------------------------------------------------------------------------
+S2_SEEDS = SEEDS[:3]
+VERDICT = ('constant', 'central', 'corner_low', 'corner_high')     # the 268c reference, the low corner, central and the high corner (central stands between the corners)
+ADV4 = ('A1', 'A2', 'A3', 'A4')
+DEC = m.DEC
+
+
+def lean(raw, hk):
+    """Per-path arrays of one run: failures, years to replace the six and the nine from the schedule start (nan = not within 100 years), decade means of M1a, M1b and the gross levy (percent of GDP)."""
+    r = raw.r
+    rec = m.sw.per_path(r)
+    start = hk.start_year
+    phi6, phi9 = hk.phi_group(hk.names[:6]), hk.phi_group(None)
+
+    def years(phi):
+        full = phi >= 1.0 - 1e-9
+        has = full.any(axis=0) & (start > 0)
+        return np.where(has, full.argmax(axis=0) + 1 - start + 1, np.nan)
+
+    dm = lambda a: np.stack([np.asarray(a, float)[d - 10:d].mean(axis=0) for d in DEC])
+    m1b = np.asarray(r['M1b'], float)
+    gross = np.asarray(r['levy_gross'], float) if 'levy_gross' in r else m1b          # constant: the whole levy is the cost and the receipt
+    out = dict(political_failure=np.asarray(rec['political_n']) > 0, fund_failure=np.asarray(rec['fund_fail']) > 0, started=start > 0, years_six=years(phi6), years_nine=years(phi9),
+               M1a=dm(r['M1a']), M1b=dm(m1b), gross=dm(gross))
+    return {k: np.asarray(v, np.float32) for k, v in out.items()}
+
+
+def _final_job(job):
+    group, case, sit, x, seed, adv, shock = job
+    t0 = time.time()
+    raw, hk = run_case(case, sit, x, seed, 0, N_STORED, adv, shock)
+    res = lean(raw, hk)
+    key = '|'.join([group, case, sit, f'{x:g}', adv, 'sh' if shock else 'ns', str(seed)])
+    print('final', key, 'success', int((res['political_failure'] == 0).sum()), f'{time.time() - t0:.0f} s', flush=True)
+    return key, res
+
+
+def plan(cfg):
+    b = json.load(open(cfg['boundary']))['cases']
+    x268 = {sit: json.load(open(f'results/council-scenario/solve_{sit}_20261118.json'))['x_used'] for sit in SITS}
+    jobs = []
+    for case in VERDICT:                                           # B2: the verdict rows, calm and the four adverse scenarios (shocked and unshocked levy)
+        for sit in SITS:
+            x = x268[sit] if case == 'constant' else b[f'{case}|{sit}']['x_used']
+            for seed in S2_SEEDS:
+                jobs.append(('verdict', case, sit, x, seed, 'none', False))
+                for adv in ADV4:
+                    for shock in ((False,) if case == 'constant' else (True, False)):
+                        jobs.append(('verdict', case, sit, x, seed, adv, shock))
+    for case in VERDICT:                                           # B1: every verdict case at 268c's pace, calm
+        for sit in SITS:
+            for seed in S2_SEEDS:
+                jobs.append(('pace268', case, sit, x268[sit], seed, 'none', False))
+    for case in CASES:                                             # A: the three x nearest each boundary, calm
+        for sit in SITS:
+            for x in b[f'{case}|{sit}']['nearest_x']:
+                for seed in S2_SEEDS:
+                    jobs.append(('near', case, sit, x, seed, 'none', False))
+    seen, out = set(), []
+    for j in jobs:                                                 # a run is made once: the same case, x, seed, scenario and shock
+        k = j[1:]
+        if k not in seen:
+            seen.add(k)
+            out.append(j)
+    return out
+
+
+def final():
+    cfg = json.load(open(f'{HERE}/stage.json'))
+    for s in S2_SEEDS:
+        m.context(s, m.N_ALL)
+    jobs = plan(cfg)
+    print(f'{len(jobs)} runs of {N_STORED} paths, seeds {list(S2_SEEDS)}', flush=True)
+    res, i, skipped = {}, 0, 0
+    while i < len(jobs):
+        if (time.time() - T0) / 60.0 > ARGS.budget_min:
+            skipped = len(jobs) - i
+            print(f'time budget reached: {skipped} runs not made', flush=True)
+            break
+        for key, r in pool_map(_final_job, jobs[i:i + 8 * max(ARGS.workers, 1)]):
+            res[key] = r
+        i += 8 * max(ARGS.workers, 1)
+    np.savez_compressed(f'{ARGS.out}/final.npz', **{f'{k}|{f}': v for k, d in res.items() for f, v in d.items()})
+    json.dump(dict(runs=len(res), planned=len(jobs), skipped=skipped, seeds=list(S2_SEEDS), paths=N_STORED, minutes=round((time.time() - T0) / 60, 1)), open(f'{ARGS.out}/final.json', 'w'))
+
+
 if __name__ == '__main__':
     os.makedirs(ARGS.out, exist_ok=True)
     commit = os.popen('git rev-parse --short HEAD').read().strip()
@@ -243,6 +361,8 @@ if __name__ == '__main__':
     if STAGE == 'boundary':
         checks()
         boundary()
+    elif STAGE == 'final':
+        final()
     else:
-        raise SystemExit(f'stage {STAGE!r} is not written yet (S2 and S3)')
+        raise SystemExit(f'stage {STAGE!r} unknown')
     json.dump(dict(stage=STAGE, commit=commit, seeds=list(SEEDS), minutes=round((time.time() - T0) / 60, 1)), open(f'{ARGS.out}/meta.json', 'w'))

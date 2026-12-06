@@ -24,4 +24,5 @@ jobs:
       out_dir: out
       artifact: corporate-levy-credited-results
       timeout: 355
-      print: boundary.json checks.json
+      print: summary.json cases.csv
+      print_max_kb: 600
