@@ -2,7 +2,7 @@
 
 - **Status:** ready
 - **Agent:** 5
-- **Needs:** ~281c
+- **Needs:** none
 - **Length:** 2
 - **Author/date:** K. Ogata with the guru, 2026-12-05
 - **Depends on:** 258c (done), 268c (done)

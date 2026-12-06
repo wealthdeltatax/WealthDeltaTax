@@ -2,7 +2,7 @@
 
 - **Status:** ready
 - **Agent:** 4
-- **Needs:** 281c
+- **Needs:** none
 - **Length:** 1
 - **Asks:** none to start; the report returns a range for the author's ruling on the paper 19 wording about the WDT's downturn exposure
 - **Author/date:** K. Ogata with the guru, 2026-12-05
