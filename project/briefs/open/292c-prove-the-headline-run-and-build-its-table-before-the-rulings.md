@@ -51,7 +51,7 @@ None. If 280c's ruling changes the kernel after the proof, the proof is rerun on
 
 ## Implementation notes
 <!-- progress:start -->
-- All three stages done; the change report is below. State: branch `code/292-chunk-proof`, pull request opened; `standard-checks` on it started, not read.
+- All three stages done; the change report is below. State: branch `code/292-chunk-proof`, pull request 77 opened; `standard-checks` run 47642978637 started, not read.
 - Resume: branch `code/292-chunk-proof`, first action `git fetch origin main`
 <!-- progress:end -->
 
@@ -70,7 +70,7 @@ Change report
 - Deviations: the 5,000 chunking needs a wrapper (run.py fixes CHUNK at 1,000), author accepted; 5,000-path chunks run at 1 worker and one situation per job (memory about 9.5 GB per worker; 4 workers were killed); comparison with 268c dropped (above).
 - Risks / follow-ups: the compare job read the chunk-1,000 artifact from another run (47634615195; its id is in the workflow file for the [only5000] case): artifacts expire. 288c's run can use chunk 1,000 (40 min, 4 workers) or 5,000 (70 min per situation at 1 worker): the bytes are the same. The table builder's stubs (paths complete by year, by wealth band) need per-path arrays in a run's output.
 - Instruction friction: one entry in project/agents/friction-log.md (the brief assumed --chunk reaches 5,000).
-- Verification: check_agent_docs.py passes. Read: runs 47634615195 (chunk1000 success; chunk5000 failed, memory, superseded) and 47636104326 (all jobs success). Started, not read: standard-checks on the pull request (id in its description). No model code changed: no rough-run or timing-check.
+- Verification: check_agent_docs.py passes. Read: runs 47634615195 (chunk1000 success; chunk5000 failed, memory, superseded) and 47636104326 (all jobs success). Started, not read: standard-checks on PR 77, run 47642978637. No model code changed: no rough-run or timing-check.
 - Overview sections likely needing an update: none; the headline run's chunking (288c, how-to-run step 7) can say chunk 1,000 and 5,000 give the same bytes.
-- Commit / branch: branch code/292-chunk-proof; pull request in its description. Not merged, no auto-merge.
+- Commit / branch: branch code/292-chunk-proof; pull request in its description. PR 77. Not merged, no auto-merge.
 ```
