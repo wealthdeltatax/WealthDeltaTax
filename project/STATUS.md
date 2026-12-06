@@ -14,7 +14,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent 3 | 284c (Rebuild the corporate levy as paper 6 desc…) | 285c |
 | Agent 4 | 281c (WFR extension) | 290c |
 | Agent 5 | 282c (Dashboard refresh) | 286c |
-| Agent 6 | 280c (Stop rounding dust from deciding a refund…) | 288c |
+| Agent 6 | 288c (The headline baseline run and the headline…) |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 

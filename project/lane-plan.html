@@ -265,7 +265,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "3", name: "Agent 3", note: "284c (Rebuild the corporate levy as paper 6 desc…), then 285c" },
     { id: "4", name: "Agent 4", note: "281c (WFR extension), then 290c" },
     { id: "5", name: "Agent 5", note: "282c (Dashboard refresh), then 286c" },
-    { id: "6", name: "Agent 6", note: "280c (Stop rounding dust from deciding a refund…), then 288c" },
+    { id: "6", name: "Agent 6", note: "288c (The headline baseline run and the headline…)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "decisions for 280c, 281c, 284c, 285c, 286c, 288c, 290c, 291c" },
     { id: "G", name: "Held", note: "" }
@@ -274,7 +274,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-    { id: "280c", lane: "6", at: 0, len: 1, st: "author", t: "Stop rounding dust from deciding a refund in assess (278c, Fix 2)", needs: [], why: "Make the result insensitive to last-bit rounding anywhere, not only to the batch.", files: "model/model_v3/core/kernel.py, tests/model/model_v3/test_ker…" },
+    { id: "280c", lane: "E", at: 0, len: 1, st: "author", t: "Stop rounding dust from deciding a refund in assess (278c, Fix 2)", needs: [], why: "Make the result insensitive to last-bit rounding anywhere, not only to the batch.", files: "model/model_v3/core/kernel.py, tests/model/model_v3/test_ker…" },
     { id: "281c", lane: "4", at: 0, len: 2, st: "under", t: "WFR extension: UK-style CGT with the death uplift, and risk priced per system (259c, 271c follow-up)", needs: [], why: "Two things the welfare comparison does not yet show.", files: "results/welfare-extension/ (new: ext.py, report.md, tables.m…" },
     { id: "282c", lane: "5", at: 0, len: 2, st: "ready", t: "Dashboard refresh: the studies after 258c, and the council runs", needs: [{ id: "281c", soft: true }], why: "The author can open the dashboard and see the studies that came after 258c, labelled by what they mean, with the numbers on the page equal to the study's csv.", files: "results/dashboard/ (build.py, studies.py, studies.js, index.…" },
     { id: "284c", lane: "3", at: 0, len: 2, st: "ready", t: "Rebuild the corporate levy as paper 6 describes it: a credited collection device on the listed companies' gain", needs: [{ id: "280c", soft: true }], why: "Today M1b is a constant 2.82% of GDP in every year of every path, from year 1, never credited to anyone, never zero in a loss year, and so contradicts both paper 6 and `metrics.md` (positive years only).", files: "model/model_v3/core/levy.py (new), core/revenue.py, runner/r…" },
