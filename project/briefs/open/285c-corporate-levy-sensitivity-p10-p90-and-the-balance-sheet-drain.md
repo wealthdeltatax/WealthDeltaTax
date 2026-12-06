@@ -1,7 +1,7 @@
 # 285: Corporate levy sensitivity: the levy rate, the listed base and the credited share at their ranges, and what the levy costs companies
 
 - **Status:** ready
-- **Agent:** 3
+- **Agent:** 2
 - **Needs:** 284c
 - **Length:** 2
 - **Asks:** whether the default `corporate_levy` becomes `credited`, once this reads

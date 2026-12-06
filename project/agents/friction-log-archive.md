@@ -396,3 +396,29 @@ Closed entries (fixed or dropped) moved from `project/agents/friction-log.md` by
 - Cost: the brief stops for the author with no kernel change.
 - Suggest: before registering a bar, require that today's code fails it.
 - Status: fixed (guru routines, magnitude check, 2026-12-05)
+
+### 2026-12-05 · 280c · code
+- Instruction: `project/github/read-caller.yml.template` (still no `permissions:` block; see the 277c entry).
+- Happened: the same `startup_failure` again (run 47568243505).
+- Cost: one failed read run. Suggest: fix the template.
+- Status: fixed (permissions block added 2026-12-06; template retired by 291c)
+
+### 2026-12-05 · 280c · code
+- Instruction: `.github/workflows/study-reusable.yml`, step "The study" (`python ... | tee`, default shell has no `pipefail`).
+- Happened: the driver crashed and run 47567807128 still ended `success`; the artifact held only `run.log`, and the crash showed only after a read run.
+- Cost: two read runs and a rerun. Suggest: `shell: bash` (it sets `pipefail`) on that step.
+- Status: open
+- Cost: a few minutes. Suggest: restore it from the run 2 validator output, or note the gap in that folder. 
+- Status: fixed (291c: `shell: bash` in the study step, merged PR 73)
+
+### 2026-12-05 · 281c · code
+- Instruction: `.github/workflows/study-reusable.yml`, step "The study" (`python ... | tee run.log`, no `pipefail`).
+- Happened: run 47547611607's driver exited 1 ("STAGE 0 FAILED") and the run ended `success`.
+- Cost: one wasted run; a failed study can be read as passed. Suggest: `set -o pipefail` in that step.
+- Status: fixed (291c, merged PR 73)
+
+### 2026-12-05 · 281c · code
+- Instruction: brief 281c (`Touches` names no workflow) against "start by dispatch" and `gh workflow run --ref` needing the file on `main`.
+- Happened: a new study needs its caller workflow, outside `Touches`, and can only start by a `[run]` push.
+- Cost: the verdict must be NEEDS THE AUTHOR for one added file. Suggest: briefs with a study name the caller in `Touches`.
+- Status: fixed (brief template Touches rule, 2026-12-06; second entry after 287c)

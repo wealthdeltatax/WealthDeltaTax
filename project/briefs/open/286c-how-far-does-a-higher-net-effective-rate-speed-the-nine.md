@@ -1,7 +1,7 @@
 # 286: How far does a higher net effective rate on taxpayers speed the replacement of the nine?
 
 - **Status:** ready
-- **Agent:** 5
+- **Agent:** 4
 - **Needs:** 284c, ~282c
 - **Length:** 2
 - **Asks:** which point on the curve the author takes as the headline rate (read the report, then choose)
