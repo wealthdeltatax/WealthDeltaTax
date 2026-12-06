@@ -2,7 +2,7 @@
 
 - **Status:** ready
 - **Agent:** 6
-- **Needs:** ~291c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none to start. The proof is a 10,000-path run on Actions (the council `full` stage, about an hour of job time); the author's own 288c design requires it ("proved here, not assumed"), so the brief says why
 - **Author/date:** K. Ogata with the guru, 2026-12-06

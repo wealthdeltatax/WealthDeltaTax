@@ -95,3 +95,10 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Happened: 259c's committed files came from the CPU's own AVX-512 path; on the pinned path they differ by up to 5.6e-16 in the csv files and in three residual checks.
 - Cost: a rerun. Suggest: a study records its numerics path beside its committed tables.
 - Status: open (one entry; a study should record its numerics path beside its committed tables)
+
+### 2026-12-06 · 280c · guru
+- Instruction: `AGENTS.md` Finishing step 1 (dispatch `timing-check` on the branch, read it after the merge).
+- Happened: `timing-check` on `main` for 280c (47616838587) ended cancelled; standard-checks on `main` shares one concurrency group per ref, and each guru or agent push to `main` after the merge starts a new group run. Cause not verified.
+- Cost: no timing result for a kernel change; a rerun is due.
+- Suggest: dispatch it on a quiet `main`, or give `timing-check` its own concurrency group.
+- Status: open (one entry)
