@@ -52,14 +52,17 @@ for s in SITS:
     for a in ADVS:
         d = load(s, a)
         n = d['share_six'].shape[1]
-        md += [f'### scenario {a} ({n} paths): by year', '', LIMIT, '', '| year | ' + ' | '.join(f'{lab} {t}' for t in SETS for lab in ('in burden %', 'mean burden of those in burden, £', 'aggregate burden, % of GDP')) + ' |', '|---|' + '---|' * 6]
+        md += [f'### scenario {a} ({n} paths): by year', '', LIMIT, '', '| year | ' + ' | '.join(f'{lab} {t}' for t in SETS for lab in ('in burden %', 'mean burden of those in burden, £ (P10 / median / P90)', 'aggregate burden, % of GDP')) + ' |', '|---|' + '---|' * 6]
         for y in YEARS:
             cs_ = []
             for t in SETS:
                 for m, sc, dd in (('share', 100, 1), ('meanb', 1, 0), ('aggpct', 1, 2)):
                     v = sc * d[f'{m}_{t}'][y - 1]
-                    cs_.append(cell(q(v), dd))
-                    yr_rows.append([s, a, t, m, y, *q(v)])
+                    qq = q(v)
+                    if m == 'meanb':
+                        qq[1] = float(np.nanmedian(v))                                  # the mean of those in burden has a heavy tail (a few top lines pay millions): the median across paths
+                    cs_.append(cell(qq, dd))
+                    yr_rows.append([s, a, t, m, y, *qq])
             md.append(f'| {y} | ' + ' | '.join(cs_) + ' |')
         md += ['', f'### scenario {a}: peak, cumulative and years in burden (payers in burden at some point; mean over the ten deciles; by decile in `burden_by_decile.csv`)', '',
                '| set | peak £ a year | peak % of income | peak year | cumulative, years of income | years in burden before the position turns positive | never positive % | payers never in burden % | rebate-sized: mean peak x payers, % of GDP | largest yearly aggregate of the worst decile, % of GDP |', '|---|---|---|---|---|---|---|---|---|---|']
