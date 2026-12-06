@@ -362,7 +362,7 @@ def level1(ctx, specs, rng, n=N1, chunk=CHUNK, theta=None, workers=1, cap=None):
     serial stream) and the evaluations of (chunk, schedule) go through `pmap` (154c): the result does not depend on `workers`. `cap` is the caller's `support.capping` store: a shortfall met in a unit comes back with
     it and is merged in chunk order, the first record standing as in the serial run."""
     th, seq = theta or ctx.centre, rng.bit_generator.seed_seq
-    gs = [rt.ar1_paths(rng, th[RET['mean']], th[RET['sd']], th[RET['phi']], ctx.years, min(chunk, n - a)) for a in range(0, n, chunk)]
+    gs = [rt.ar1_paths(rng, th[RET['mean']], th[RET['sd']], th[RET['phi']], getattr(ctx, 'years', T), min(chunk, n - a)) for a in range(0, n, chunk)]
     rp = reps(specs); jobs = [(i, s) for i in range(len(gs)) for s in specs if rp[s] == s]   # one unit per (chunk, distinct spec: a spec two named schedules share is read under both names, 191c), in the serial order: 3 per chunk, 30 per grid point at final size
     def unit(j):
         rec = {} if cap is not None else None
@@ -381,7 +381,7 @@ def level1(ctx, specs, rng, n=N1, chunk=CHUNK, theta=None, workers=1, cap=None):
 def level2(ctx, specs, rng, n=N2, n_paths=N2P):
     """Level 2: n Latin hypercube draws of every tier 1 input, each run on n_paths common random paths for every schedule."""
     draws = draw_theta(rng, ctx, ctx.tier1, n)
-    eps = rng.standard_normal((ctx.years, n_paths))
+    eps = rng.standard_normal((getattr(ctx, 'years', T), n_paths))
     seq = rng.bit_generator.seed_seq
     acc, ev, st = {s: [] for s in specs}, make_ev(ctx, eps, seq), []
     for i in range(n):
