@@ -40,7 +40,63 @@ TABLES = {
     'ld_bridge': ('l-diagnostics/item1_peak_to_zero_bridge.csv', None),
     'ld_return': ('l-diagnostics/item2_fund_return.csv', ('x', 'case', 'subset', 'political_failure', 'L_pct_gdp_median_y30', 'L_pct_gdp_median_y60')),
     'ld_target': ('l-diagnostics/item3_target_bridge.csv', ('x', 'n', 'paused_path_share', 'share_target_only', 'share_assets_only', 'share_either_alone', 'share_together_only', 'political_failure')),
+    # 282c, block 1 (256c to 263c): the tables of the studies after 258c, each a csv of results/<study>/ as it stands (a column subset where the file is wide)
+    'sr_boundary': ('council-stall/boundary.csv', None),
+    'sr_all': ('council-stall/table_all.csv', ('case', 'code', 'reinvestment', 'x', 'scenario', 'paths', 'success', 'success_lo', 'success_hi', 'fund_failure_pct', 'held_share_paths', 'phi6_y30', 'phi6_y50', 'phi6_y100',
+                                               'six_complete_share', 'years_to_complete_six_med', 'reversals_per_path')),
+    'wc_head': ('welfare-check/headline.csv', None),
+    'wc_sweep': ('welfare-check/sweep.csv', None),
+    'nt_t': ('nine-taxes/t_217c.csv', ('growth', 'g', 'x', 'm', 'success', 'success_lo', 'success_hi', 'fund_failure', 'six_t50', 'six_t90', 'six_t100', 'six_never', 'nine_t50', 'nine_t90', 'nine_t100', 'nine_never_100', 'analytic_nine')),
+    'nt_analytic': ('nine-taxes/analytic.csv', None),
+    'nt_burden': ('nine-taxes/burden_217c.csv', None),
+    'nt_caps': ('nine-taxes/sweep_caps.csv', None),
+    'nt_sweep': ('nine-taxes/sweep.csv', ('g', 'tau0', 'ratio', 'x', 'm', 'success', 'fund_failure', 'M2_short', 'growth_pct', 'six_t100_med', 'nine_t100_med', 'nine_never')),
+    'ef_tax': ('efficiency/per_tax.csv', None),
+    'ef_scen': ('efficiency/scenario_grid.csv', None),
+    'ef_wte': ('efficiency/wealth_tax_evidence.csv', None),
+    'se_boundary': ('settlement/boundary.csv', ('label', 'design', 'boundary_x', 'ci_lo', 'ci_hi', 'seed1', 'seed2', 'seed3')),
+    'se_designs': ('settlement/designs.csv', None),
+    'se_stress': ('settlement/stress.csv', None),
+    'fr_boundary': ('funding-ratio/boundary.csv', None),
+    'fr_all': ('funding-ratio/table_all.csv', ('case', 'code', 'reinvestment', 'x', 'scenario', 'paths', 'success', 'success_lo', 'success_hi', 'fund_failure_pct', 'fr_held_share_paths', 'reversals_per_path', 'phi6_y30_mean', 'phi6_y50_mean',
+                                               'phi6_y100_mean', 'six_complete_share', 'six_never_share', 'share_L_zero_from_year30', 'growth_pct')),
 }
+# 282c: what each new tab says about its study. Words, taken from the study's own report; the run id, brief and commit are the study's (the run's head commit on GitHub Actions, or the commit that added the files for a study that ran no workflow).
+# Fields: study (tab name in the page), brief, run (id or the reason there is none), commit, says, caveats (a strip each), superseded (strips naming the later study), paths (a short statement of paths and seeds).
+META = {
+    'Stall rules': dict(brief='256c', folder='council-stall', run='47327672594 (read through 47332482575)', commit='26660cad', paths='200 paths, one seed (20261118); 1,000 paths for P0, G1 and S4 at the three x nearest each passive boundary',
+        says='Rules that hold new tax cuts during a long stall in wealth growth (S1 to S5) show success near 100% because they also hold back the commitments that could be missed, so success has to be read beside how much replacement is delivered. The 5-year stall detector fires in about every path, so the six taxes complete 2 to 4 times later (1.1%, x 3: 75 years against 34 for the passive plan). No pace is recommended. S4 at 1,000 paths: fund failure 0.00% in none and A1 to A4 at both growths.',
+        caveats=['Success is near 100% by construction for a rule that holds cuts: read it only beside delivered replacement (six taxes replaced by year 30 and 50, years to complete the six).',
+                 'A 1,000-path interval is about 2.7 points at 75%; at 200 paths about 6 points. Only S4 was run at 1,000 paths.',
+                 'S3 is partial: the waterfall change the brief asked for is outside the study, so S3 here is only "new cuts stop in a detected stall".']),
+    'Welfare check': dict(brief='259c', folder='welfare-check', run='none: a stand-alone script run by hand (about 135 s) before the Actions rule; the report gives the command', commit='ea534389', paths='20,000 paths (10,000 in the revenue sweep), 200 bootstrap draws',
+        says='At equal expected revenue, with receipts valued at a safe rate, the flat symmetric WDT costs the taxpayer less than the income tax and the stock wealth tax (and than the consumption tax, except at 2.1% growth), and more than capital gains tax with full deferral at 1.1% and 2.1% growth. The lead disappears when the state\'s risk is priced: valued at the market price the ranking reverses and the stock and consumption taxes are cheapest. The old paper\'s 2% of wealth a year is out of reach in the multi-year model.',
+        caveats=['A stylised taxpayer: one risky asset, 30 years, no portfolio choice, no interim consumption. It is not a model v3 run.',
+                 'Cost is certainty-equivalent wealth against no tax over 30 years; 100 basis points is one percentage point. The intervals are a path bootstrap and cover path sampling only, not parameter uncertainty.',
+                 'A rate above 99% is "out of reach" (the system cannot raise the revenue). Read the high-revenue rows as direction, not size.']),
+    'Nine taxes': dict(brief='260c', folder='nine-taxes', run='47327547359 (the first run, 47292378877, failed at stage B and produced no results)', commit='a65df28e', paths='1,000 paths by three seeds (3,000 per cell) for the 217c schedule; 200 paths, seed 1, for the sweep',
+        says='At the 217c design (six taxes in 10 years at x 10, phase two at m 0.1) the nine taxes need 110 years if fully funded, beyond the model\'s 100 years; in the runs the nine are not fully replaced within 100 years in any growth case. The six are fully replaced in about 15 years in the median path at x 10. A faster phase two (m 1.0) takes 25 years but only 0.1% to 19% of paths pass the political test.',
+        caveats=['Most cells are censored at 100 years: the mean over paths that finish leaves out the paths that stop, so read every time beside its never-share.',
+                 'The 2% cap on the wealth-tax equivalent (M2) is below what the three phase-two taxes and the nine would need, so a schedule cannot raise them on its own base.',
+                 'The brief\'s sweep ratio 0.1 could not be built; 0.15 replaces it.']),
+    'Efficiency table': dict(brief='261c', folder='efficiency', run='none: research and arithmetic, no model run', commit='533305bb', paths='no paths: literature values and arithmetic',
+        says='The literature does not support one number for the efficiency gain of replacing the nine taxes with the WDT. It supports a comparison per pound of revenue and a list of what would flip the sign. Sourced marginal excess burdens of the taxes to be replaced run from 0.24 (consumption) to 0.83 (company income) per £1; no number was found for council tax, business rates, capital gains tax and inheritance tax.',
+        caveats=['No model run. Most sources were read at the abstract or search-snippet level; a number that could not be sourced is left blank, not guessed.',
+                 'Several figures come from Australian or Scandinavian studies, not UK ones, and the cost side of a wealth tax is large and uncertain.']),
+    'Settle in cash': dict(brief='262c', folder='settlement', run='47403846737 (read by 47408218258)', commit='1c27a3d6', paths='stage A 200 paths, seed 1; stage B 1,000 paths by three seeds (3,000 pooled)',
+        says='Settling the whole pension lien in the year it arises (f = 1, drawn from the pension) does not move the 75% boundary beyond its interval: 3.272 against 3.272 at 1.1% and 5.338 against 5.356 at 2.1%. The 251c and 255c boundaries are not an artefact of deferring the settlement.',
+        caveats=['The reinvestment share s is held fixed at the 255c corrected values; the 3,000-path boundary interval is about 0.2 x at 1.1% and 0.4 x at 2.1%.']),
+    'Funding-ratio pace': dict(brief='263c', folder='funding-ratio', run='47405012226 (read by 47408349542)', commit='15e39afb', paths='stage 1 200 paths, seed 20261118; stage 2 1,000 paths for P0, G1, FR3 and FR4',
+        says='A pace rule that holds a step when the fund\'s cover of committed replacement falls under a margin (FR3 and FR4) reaches zero fund failure at x 3 in A1 and A2 at both growths, and lifts the 75% boundary above x 8 at 1.1%. The cost is in the tail: at 1.1% the six take 41 and 39 years on average against 34 passive, 6% and 7% of paths never finish in 100 years, and stop-and-go reversals rise to 3.0 and 1.9 per path against 0.26.',
+        caveats=['Success counts unmet commitments; a held step is a deferral, not an unmet commitment, so part of the gain in success is the plan not being made.',
+                 'At 200 paths a zero fund failure means "below about 1%", not zero; at 1,000 paths below about 0.4%. A 1,000-path interval at 75% success is about 2.7 points.',
+                 'Case names FR2_H10 to FR2_win3 are one-at-a-time variants of FR2; the definitions of FR1 to FR5 are the study\'s implementation choices.']),
+}
+# a study with no table to show: one line each, with its finding (words from its report)
+NOTABLE = [
+    dict(study='257c robustness set', folder='robustness', brief='257c', run='47293043610', commit='6d003be7', finding='G1 beats the passive plan in 54 of 54 pairs (gain 2.0 to 11.7 points); G2 (k 3) adds 1 to 1.5 points and G3 nothing; 10,000 paths (ten 1,000-path chunks) confirm both boundaries (3.29 at 1.1% and 5.29 at 2.1%); all classes at 2.1% cross 75% at x 16.3; the four-field difference at s = 0 is the 241c dead-line floor, one path.',
+         why='its results are in tables.md and three small json files, not in a csv'),
+]
 # what a case letter or code means, from the reports of the study (a label, not a number)
 IDX_CASES = {'a': 'GDP per head (the model)', 'b': 'mean wealth per adult', 'c': 'median wealth per adult', 'd': 'fixed real pounds (no indexation)', 'f': 'GDP per head times wealth drift (one-sided)'}
 P2_CASES = {'a': 'as now', 'b': 'six taxes only', 'c': 'half pace (m 0.05)', 'd': 'gated', 'e': 'double pace (m 0.2)'}
@@ -139,7 +195,7 @@ def council(root=ROOT):
 
 def studies(headline, root=ROOT):
     t = {k: table(rel, cols, root) for k, (rel, cols) in TABLES.items()}
-    return dict(tables=t, idx_cases=IDX_CASES, p2_cases=P2_CASES, runs=runs(headline, root), council=council(root))
+    return dict(tables=t, idx_cases=IDX_CASES, p2_cases=P2_CASES, runs=runs(headline, root), council=council(root), meta=META, notable=NOTABLE)
 
 
 def verify(data, root=ROOT):
@@ -172,6 +228,10 @@ def verify(data, root=ROOT):
                 if v != [got[case, adv, m, dec].get(k) for k in COUNCIL_FIELDS]:
                     raise ValueError(f'{r["folder"]} {key} {m} {dec}: differs from the file')
                 n += len(v)
+    for tab, m in data.get('meta', {}).items():      # 282c: every new tab names its study's run id, brief and commit, says what the study says, and its folder exists
+        miss = [k for k in ('brief', 'run', 'commit', 'says', 'folder', 'paths') if not m.get(k)]
+        if miss or not m.get('caveats') or not os.path.isdir(os.path.join(root, 'results', m['folder'])):
+            raise ValueError(f'tab {tab}: study record incomplete ({miss})')
     for r in data['runs']:
         if hashlib.sha256(open(os.path.join(root, r['file']), 'rb').read()).hexdigest() != r['sha256']:
             raise ValueError(f'{r["folder"]}: sha256 differs from the file')

@@ -135,3 +135,20 @@ Nine more views (21 in all): **Boundary by growth, Success and failure, Council,
 
 Below the model's full runs, the tab now has **Council-scenario runs**: one labelled run per `results/final-run/*/council.json` (two now, runs 6 and 7). It shows success and fund failure (with intervals) for the four cases in the five scenarios, and the p10, median, mean and p90 and never share of every measure for each case in the base scenario and for the council in the adverse ones. These records are not model `outputs.json` files, so they are not in the run selectors above. `studies.verify` rereads every cell against the record and `check_headless.py` checks the cells shown. The rebuild command above is unchanged. Checked on Actions by `.github/workflows/council-scenario-dashboard.yml`.
 
+
+## 282c, stage A: inventory of the studies after 258c, and block 1
+
+Every folder of `results/` that a brief after 258c wrote, with what the dashboard does with it.
+
+| Study (brief) | Folder | Files with a table | Dashboard |
+|---|---|---|---|
+| 256c | council-stall | boundary.csv, table_all.csv | tab Stall rules (done) |
+| 257c | robustness | none (tables.md and json) | row in Retired, no table (done) |
+| 259c | welfare-check | headline.csv, sweep.csv | tab Welfare check (done) |
+| 260c | nine-taxes | t_217c, analytic, burden_217c, sweep, sweep_caps | tab Nine taxes (done) |
+| 261c | efficiency | per_tax, scenario_grid, wealth_tax_evidence | tab Efficiency table (done) |
+| 262c | settlement | boundary, designs, stress (lien_decade.csv not shown: 1,040 rows by decade, the stress table carries the same shares) | tab Settle in cash (done) |
+| 263c | funding-ratio | boundary.csv, table_all.csv | tab Funding-ratio pace (done) |
+| 265c to 278c, 281c | rate-trim, tolerant-zone, council-scenario, reentry-valve, corporate-levy, welfare-risk, stall-detector, non-payers, retirement-order, phase-two-pace, batch-dependence, welfare-extension | | stage B |
+
+Notes. Each new tab opens with a strip naming the study's brief, run id and commit (run ids from the reports; commits are the run's head commit read from GitHub Actions, or the commit that added the files for 259c and 261c, which ran no workflow). Columns of wide csvs are a subset (the full file stays in `results/<study>/`); `build.py` fails if a stored cell differs from its csv (98,726 cells compared) or a tab's study record lacks run, brief, commit, paths, a caveat or its folder. Page 11,361 KB (line 12 MB). The existing tabs 'Boundary by growth', 'Success and failure' and 'Council' carry a superseded strip (247c override by 255c, 237c by 252c). Glossary: 14 entries added (council, stall hold, WFR, success, S1 to S5, FR1 to FR5). The page was built locally with the documented command (it makes a tracked file; no study or test was run here); verify and the headless check run on Actions.

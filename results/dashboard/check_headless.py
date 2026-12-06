@@ -74,7 +74,8 @@ with sync_playwright() as pw:
             check(not errs, f'{scheme} All outputs: no console error after opening every id')
         # 258c: the study tabs. Every number in a table cell (td[data-t]) is a cell of the study's csv; the Full runs slot lists every outputs.json under results/final-run and its numbers are values of the run's file;
         # no tab says "50% reinvested" or "85% reinvested"; every tab fits a phone width; the slot lists a dummy run folder without a code change (dummy_run check below).
-        SN = ['Boundary by growth', 'Success and failure', 'Council', 'Phase two', 'Index and receipts', 'Reserve drain', 'Growth map', 'Class gap', 'Full runs']
+        SN = ['Boundary by growth', 'Success and failure', 'Council', 'Phase two', 'Index and receipts', 'Reserve drain', 'Growth map', 'Class gap', 'Stall rules', 'Welfare check', 'Nine taxes', 'Efficiency table', 'Settle in cash', 'Funding-ratio pace', 'Retired, no table', 'Full runs']
+        NOTAB = ('Retired, no table',)   # 282c: a tab with words only (no csv cell): the check lists its studies instead
         if all(s in views for s in SN):
             sp = importlib.util.spec_from_file_location('dash_studies', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'studies.py')); ST = importlib.util.module_from_spec(sp); sp.loader.exec_module(ST)
             root = ST.ROOT
@@ -83,6 +84,11 @@ with sync_playwright() as pw:
                 vi = views.index(sname)
                 for sub in ([('src', 'ct'), ('src', 'cc'), ('src', 'cr')] if sname == 'Council' else [(None, None)]):
                     pg.evaluate(f'st.view={vi};' + (f'ZS.{sub[0]}="{sub[1]}";' if sub[0] else '') + 'render()')
+                    if sname in NOTAB:
+                        txt = pg.inner_text('#view')
+                        nb = pg.evaluate('(DATA.studies.notable||[]).map(r=>r.study)')
+                        check(len(nb) > 0 and all(n in txt for n in nb), f'{scheme} {sname}: lists all {len(nb)} studies with no table')
+                        continue
                     cells = pg.eval_on_selector_all('#view td[data-t]', 'es=>es.map(e=>[e.dataset.t,e.dataset.c,e.dataset.v])')
                     bad = [c for c in cells if c[2] != '' and not (c[2] in csv_cells[c[0]][c[1]] or (re.fullmatch(r'[-+]?[\d.]+(e[-+]?\d+)?', c[2]) and float(c[2]) in csv_cells[c[0]][c[1]]))]
                     check(len(cells) > 0 and not bad, f'{scheme} {sname}{" " + sub[1] if sub[1] else ""}: {len(cells)} table numbers equal cells of the csv' + (f' (not found: {bad[:3]})' if bad else ''))
