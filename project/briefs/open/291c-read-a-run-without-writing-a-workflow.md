@@ -16,16 +16,17 @@ An agent never writes a read workflow. A study run prints its own small results 
 "Perhaps a tool for agents, or automate it in the actions." The agent's network cannot reach the artifact store (275c), so only Actions can read an artifact; the tool is the decoder on the agent's side.
 
 ## Design
-Today every study needs a hand-copied `<slug>-read.yml` (13 exist) with the run id typed into the file: one more commit, one more run, and a copy error ends in `startup_failure` (277c). Replace it with three parts.
+Today every study needs a hand-copied `<slug>-read.yml` (13 exist) with the run id typed into the file: one more commit, one more run, and a copy error ends in `startup_failure` (277c). Replace it with three parts, plus one fix to the same file.
 1. **Print in the study run.** `study-reusable.yml` gets inputs `print` (space-separated file names in `out_dir`, default none) and `print_max_kb` (default 200). A last step, `if: always()`, prints `tables.md` in full and each listed file as gzip plus base64 between the markers `read-reusable.yml` already uses (`=====TABLES-BEGIN=====`, `=====FILE-BEGIN <name> =====`), then the sha256 of each file. A file over the limit is skipped with one line naming its size, never cut. The step runs after the artifact upload is prepared and changes no output of the study. The study caller template gains an optional `print:` line.
 2. **Read any finished run.** New `.github/workflows/read.yml`: `workflow_dispatch` only, inputs `run_id`, `artifact`, `files`, `brief`, `by` (default `code`), calling `read-reusable.yml`, with its own `permissions:` block (`contents: read`, `actions: read`) and a `run-name`. Dispatch: `gh workflow run read.yml --ref main -f run_id=... -f artifact=... -f files="a.csv b.csv" -f brief=NNNc`. Nothing is committed, so no path trigger and no id in a file.
 3. **The decoder.** `project/tools/decode_read.py LOG OUTDIR`: reads a text log (`gh run view <id> --log` of the study or the read run), writes every marked file to `OUTDIR` (gunzip, base64 decoded), `tables.md` included, and fails if a printed sha256 does not match the decoded bytes. Standard library only, run with `python -I`. A test under `tests/project/tools/` feeds it a fixture log.
-4. **Retire the copy step.** Delete `project/github/read-caller.yml.template`. Leave the 13 existing `*-read.yml` files (history; each fires only on its own branch path). Doc edits (`agent-code.md` "Study runs", `project/github/README.md`) are the guru's at review, not this brief's.
-5. Alternative considered and rejected: a script that writes the per-study read caller. It keeps the extra commit and the typed run id.
+4. **A failed driver fails the run.** In `study-reusable.yml` the step "The study" pipes the driver through `tee` with no `pipefail`, so a crashed driver ends `success` (friction 281c and 280c: runs 47547611607 and 47567807128). Give that step `shell: bash` (which sets `pipefail`) and keep the artifact upload `if: always()`. The self-test gains a second dispatch input that makes its driver exit 1; the run must end `failure` and still upload `run.log`.
+5. **Retire the copy step.** Delete `project/github/read-caller.yml.template`. Leave the 13 existing `*-read.yml` files (history; each fires only on its own branch path). Doc edits (`agent-code.md` "Study runs", `project/github/README.md`) are the guru's at review, not this brief's.
+6. Alternative considered and rejected: a script that writes the per-study read caller. It keeps the extra commit and the typed run id.
 Not splittable: the three parts are one small change to one reader.
 
 ## Touches
-`.github/workflows/study-reusable.yml`, `.github/workflows/read.yml` (new), `.github/workflows/print-selftest.yml` (new, below), `project/tools/decode_read.py` (new), `project/tools/print_selftest.py` (new), `project/github/study-caller.yml.template`, `project/github/read-caller.yml.template` (deleted), `tests/project/tools/` (one new test and fixture), `project/agents/friction-log.md`.
+`.github/workflows/study-reusable.yml` (print step, `shell: bash`), `.github/workflows/read.yml` (new), `.github/workflows/print-selftest.yml` (new, below), `project/tools/decode_read.py` (new), `project/tools/print_selftest.py` (new), `project/github/study-caller.yml.template`, `project/github/read-caller.yml.template` (deleted), `tests/project/tools/` (one new test and fixture), `project/agents/friction-log.md`.
 
 ## Stages and session budget
 - S1: build the three parts and the self-test; push with `[run]` in the head commit so `print-selftest.yml` starts. Checkpoint: the self-test run id as "started, not read"; check: `python -I project/tools/check_agent_docs.py`.
@@ -38,7 +39,7 @@ One session does one stage; each ends with a push; nobody waits for any run but 
 
 ## Acceptance criteria
 1. The self-test log decodes to `tables.md` and the csv with matching sha256; the oversize file is skipped with one line, not printed.
-2. A study run without `print:` behaves as before (same artifact, same job summary); the self-test's artifact still uploads when the print step fails (`if: always()`).
+2. A study run without `print:` behaves as before (same artifact, same job summary); the self-test's artifact still uploads when the print step fails (`if: always()`); a self-test whose driver exits 1 ends `failure` with `run.log` uploaded.
 3. The decoder test passes on `tests/project` in `standard-checks`, including a corrupted-fixture case that must fail.
 4. `read.yml` has a `permissions:` block and a `run-name`; `check_agent_docs.py` passes with the template gone and no stale reference to it.
 5. S3: the decoded 277c `tables.md`, `early.json`, `grid.json`, `solve.json` and `success.csv` equal the committed copies in `results/phase-two-pace/`.
