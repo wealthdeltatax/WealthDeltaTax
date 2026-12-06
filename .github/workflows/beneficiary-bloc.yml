@@ -7,8 +7,8 @@ on:
   workflow_dispatch:
     inputs:
       by: {description: 'Role tag shown in the run name', default: 'code'}
-      paths: {description: 'Paths a run', default: '200'}
-      seeds: {description: 'Seeds, comma separated', default: '20261118'}
+      paths: {description: 'Paths a run', default: '1000'}
+      seeds: {description: 'Seeds, comma separated', default: '20261118,20261119,20261120'}
 concurrency:
   group: study-296c-${{ github.ref }}
   cancel-in-progress: false          # a cancel would lose the run
@@ -20,7 +20,7 @@ jobs:
     with:
       brief: 296c
       role: ${{ inputs.by || 'code' }}
-      driver: results/beneficiary-bloc/run.py --workers {nproc} --paths ${{ inputs.paths || '200' }} --seeds ${{ inputs.seeds || '20261118' }} --out out
+      driver: results/beneficiary-bloc/run.py --workers {nproc} --paths ${{ inputs.paths || '1000' }} --seeds ${{ inputs.seeds || '20261118,20261119,20261120' }} --out out
       tables: results/beneficiary-bloc/tables.py out
       out_dir: out
       artifact: beneficiary-bloc-results
