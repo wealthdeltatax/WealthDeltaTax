@@ -219,12 +219,11 @@ out/writer.py                  220    120
 out/split.py                   160    170
 interface.py                    50      0
 run.py                         240     80
-overrides.py                    25      0
+overrides.py                    25     45
 rules and budget tests           0    151
 tests/model/model_v3/accept.sh         0     30
 tests/model/model_v3/test_converge.py 0     60
 tests/model/model_v3/test_horizon.py  0     60
-tests/model/model_v3/test_overrides.py 0     45
 tests/model/model_v3/test_pack_base.py 0     58
 ```
 
