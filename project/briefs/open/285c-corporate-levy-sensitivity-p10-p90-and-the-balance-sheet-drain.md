@@ -27,7 +27,7 @@ Analysis only: nothing under `model/`. Driver `results/corporate-levy-credited/r
 - S1: driver, tables and caller; dispatch the 200-path boundary search (five seeds, all cases); push. Checkpoint: the run id.
 - S2: read it; fix the three x nearest each boundary; dispatch the 1,000-path by three seeds run; push. Checkpoint: the chosen x and the run id.
 - S3: read it; tables, the drain, the verdict table, report, change report, pull request.
-Each stage ends with a push. A stage that dispatches a run ends at the dispatch (id written as "started, not read"); reading it is the next stage, in a later session. Nobody waits for any run but `rough-run`, and nothing runs by hand.
+Stages are the order of work, not session limits (`AGENTS.md`, Sessions and stages): carry on through them, push after each, and end the session only where the next stage needs the output of a run just started. Nobody waits for any run but `rough-run`, and nothing runs by hand.
 
 ## Acceptance criteria
 - The neutral check: the `constant` case reproduces 268c's success and fund-failure figures for the same paths (0 differences), else stop and report.

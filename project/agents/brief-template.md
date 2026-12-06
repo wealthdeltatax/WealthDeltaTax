@@ -31,7 +31,7 @@ Behaviour written so someone who was not in the conversation can build it. A bri
 Files and areas affected (not the generated lane plan or STATUS table). A brief that runs a study names its caller workflow under `.github/workflows/` here (friction 287c, 281c: otherwise the verdict is NEEDS THE AUTHOR for one added file).
 
 ## Stages and session budget
-Sequential stages only: `- <id>: <what>. Checkpoint: <what is pushed>; check: <cheapest check>`. Parallel parts are separate briefs; research and data briefs are capped by blocks. Rules and size limits: `reference/guru/brief-splitting.md`. Required in every brief (author, 2026-12-05): one session does at most one stage, each stage ends with a push, and a stage that dispatches a run ends at the dispatch (reading it is the next stage). A one-stage brief writes one line.
+Sequential stages only: `- <id>: <what>. Checkpoint: <what is pushed>; check: <cheapest check>`. Parallel parts are separate briefs; research and data briefs are capped by blocks. Rules and size limits: `reference/guru/brief-splitting.md`. Required in every brief (author, 2026-12-06): stages are the order of work, not session limits; each stage ends with a push; the session carries on and ends only where a run's output is needed or the author must rule (`AGENTS.md`, Sessions and stages). A one-stage brief writes one line.
 
 ## Inputs and early check (build stages)
 Each register row, pack field or file the stage reads and where it exists (a missing one needs its own brief first). If the stage feeds a target number, the cheapest check against it, and: stop and report the numbers if it misses.

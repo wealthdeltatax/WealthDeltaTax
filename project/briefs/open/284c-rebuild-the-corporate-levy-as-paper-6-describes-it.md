@@ -37,7 +37,7 @@ Today M1b is a constant 2.82% of GDP in every year of every path, from year 1, n
 - S2: `core/levy.py`, the `revenue` wiring, `test_levy.py` (Design 3); push; `rough-run` (waited), `timing-check` dispatched. Checkpoint: the code.
 - S3: the size driver and caller (Design 5); dispatch; push. Checkpoint: the run id.
 - S4: read the size run; stop if it is not within a factor of two of the magnitude check; the size report, change report, pull request.
-Each stage ends with a push. A stage that dispatches a run ends at the dispatch (id written as "started, not read"); reading it is the next stage, in a later session. Nobody waits for any run but `rough-run`, and nothing runs by hand.
+Stages are the order of work, not session limits (`AGENTS.md`, Sessions and stages): carry on through them, push after each, and end the session only where the next stage needs the output of a run just started. Nobody waits for any run but `rough-run`, and nothing runs by hand.
 
 ## Acceptance criteria
 - Default `constant`: outputs identical to today on the stored `rough-run` reference and the tripwire in `standard-checks` (Actions); 0 differences.

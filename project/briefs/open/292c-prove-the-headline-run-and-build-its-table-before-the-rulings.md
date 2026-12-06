@@ -28,7 +28,7 @@
 - S1: guards (3a, 3b) and the table builder with its dry run on stored output; push. Checkpoint: the builder and tests pushed; check: `python -I project/tools/check_agent_docs.py`.
 - S2: the caller and the two chunkings dispatched; push. Checkpoint: both run ids as "started, not read".
 - S3: read both; the byte comparison and the comparison with 268c; change report; pull request.
-One session does one stage; each ends with a push; a stage that dispatches a run ends at the dispatch; nobody waits for any run but `rough-run`; nothing runs by hand (`AGENTS.md` Tests).
+Stages are the order of work, not session limits (`AGENTS.md`, Sessions and stages): carry on through them, push after each, and end the session only where the next stage needs the output of a run just started. Nobody waits for any run but `rough-run`, and nothing runs by hand.
 
 ## Inputs and early check
 The 268c outputs under `results/council-scenario/` exist and are the dry-run input. Early check in S1: the builder's stored-input rows reproduce 287c's table figures where the two overlap (net WDT, R and M1d, years 91 to 100, % of GDP: (a) 13.2, 30.0, 27.3; (b) 52.8, 39.1, 31.3). Stop and report the numbers if they differ.
