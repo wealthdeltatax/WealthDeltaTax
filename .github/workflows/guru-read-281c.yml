@@ -1,19 +1,45 @@
-# guru review of 281c: reads the artifact of study run 47549474117 to compare its sha256 with the committed files. Starts when this file changes on a guru branch; not for main.
+# guru review of 281c (one-off, guru branch only): compare the artifact of study run 47549474117 with the files committed on code/281-wfr-extension.
 name: guru read 281c
-run-name: guru 281c review read
+run-name: guru 281c review compare
 on:
   push:
     branches: ['guru/read-281c']
     paths: ['.github/workflows/guru-read-281c.yml']
-jobs:
-  read:
-    uses: ./.github/workflows/read-reusable.yml
-    with:
-      brief: 281c
-      role: guru
-      run_id: '47549474117'
-      artifact: welfare-extension-results
-      files: results.json
 permissions:
   contents: read
   actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: code/281-wfr-extension
+          path: repo
+      - name: Download and compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir art
+          gh run download 47549474117 --repo "$GITHUB_REPOSITORY" -n welfare-extension-results -D art
+          for f in betas.csv flips.csv sweep.csv results.json tables.md; do
+            if cmp -s "art/$f" "repo/results/welfare-extension/$f"; then echo "SAME $f"; else echo "DIFFERENT $f: artifact $(wc -c < art/$f) bytes, committed $(wc -c < repo/results/welfare-extension/$f) bytes"; fi
+          done
+          echo '=====TABLES-DIFF====='
+          diff art/tables.md repo/results/welfare-extension/tables.md | head -60 | cut -c1-200 || true
+          echo '=====RESULTS-DIFF====='
+          python3 - <<'PY'
+          import json
+          a=json.load(open('art/results.json')); b=json.load(open('repo/results/welfare-extension/results.json'))
+          def walk(x,y,p=''):
+              if isinstance(x,dict) and isinstance(y,dict):
+                  for k in sorted(set(x)|set(y)):
+                      if k not in x: print('only committed:',p+'/'+k)
+                      elif k not in y: print('only artifact:',p+'/'+k)
+                      else: walk(x[k],y[k],p+'/'+k)
+              elif x!=y and not (isinstance(x,list) and isinstance(y,list) and len(x)==len(y) and all(abs(i-j)<=1e-12*max(1,abs(i)) for i,j in zip(x,y) if isinstance(i,(int,float)) and isinstance(j,(int,float)))):
+                  print('differs:',p, str(x)[:80], '|', str(y)[:80])
+          print('top keys artifact:',sorted(a)[:12]); print('top keys committed:',sorted(b)[:12])
+          walk(a,b)
+          PY
