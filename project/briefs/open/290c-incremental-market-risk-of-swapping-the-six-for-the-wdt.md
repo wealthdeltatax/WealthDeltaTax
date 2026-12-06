@@ -42,3 +42,17 @@ A regression panel of receipts on asset prices (289r's suggested next step: a re
 
 ## Report back
 Change report as in `AGENTS.md`. A target that is missed is reported with the numbers.
+
+## Implementation notes
+Change report
+- Task: 290c incremental market risk of swapping the six retired taxes for the WDT
+- Files changed: `results/welfare-risk-swap/swap.py` (driver), `report.md`, `tables.md`, `swap.csv`, `swap.json`; `.github/workflows/welfare-risk-swap.yml` (study caller) and `welfare-risk-swap-read.yml` (read of run 47614383260; not named in `Touches`, needed to read the artifact); this file.
+- What is different now: the report prices the extra market risk of the swap as a range. Basket beta 5 to 16% of the flat WDT's (up to 28% in the most generous reading), so the data support "the WDT adds market risk the current system does not carry"; charge at 281c's thetas; downturn check; range for the paper 19 ruling.
+- New or changed interfaces: `python -I results/welfare-risk-swap/swap.py --out DIR`.
+- Acceptance criteria: basket beta at three ends, both CGT readings, judgement inputs labelled (met); difference and charge for g11, g21 and thetas 0, 0.2, 0.5, 1 with 281c's interval (met; theta 0.9 not on 281c's grid, not shown); verdict table and downturn check (met); every figure names run, brief, commit (met). Early check (weights 8.11) passed.
+- Deviations from the brief: a read workflow added; the charge is 281c's flat-WDT charge scaled linearly by the beta difference, not a re-simulation.
+- Risks / follow-ups: shares are 289r judgements; the downturn check says the basket beta is more likely understated (factor up to 2 still reads "adds"). A regression panel would be a research brief.
+- Instruction friction: none new (the brief's "never by hand" and the read workflow worked; the read workflow outside `Touches` is noted above).
+- Verification: study run 47614383260 (commit d9197b1) success, read run 47632497936 success; check_agent_docs run locally; standard-checks on the PR: started, not read.
+- Overview sections likely needing an update: none.
+- Commit / branch: code/290-incremental-risk, PR below.
