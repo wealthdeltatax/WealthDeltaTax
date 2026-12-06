@@ -30,7 +30,7 @@ The pounds a year a compensating rebate would have to carry in the worst decile 
 - **The burden is not a one-off start-up cost.** In (a) a third to two fifths of households are in burden for the first thirty years and the aggregate stays near 3% of GDP; with six taxes retired it is still 2.96% at year 100 (21.6% of households), with nine 1.11% (7.0%). In (b) it grows: 5.8% of GDP at year 10, 9.2% at year 100 with six.
 - **Retiring the other three taxes is what ends it.** Between six and nine the share in burden at year 100 falls from 21.6% to 7.0% in (a) and from 30.2% to 15.8% in (b); at year 10 and 30 the two are the same or close, because the three extra taxes retire late.
 - **Every payer's position does turn positive at some point** (never positive 0%), after a mean 3.5 to 7.6 years in burden before the first positive year, but a position that turns positive can fall back (the share in burden does not fall monotonically; the bloc of 296c falls back in nearly every path).
-- **Situation (b) carries about two and a half times the burden of (a)** (peak 151% of the decile's income against 68%): higher growth means a larger WDT take on the same fixed saving schedule.
+- **Situation (b) carries about two and a half times the burden of (a)** (peak 151% of the decile's income against 68%); the saving schedule is the same, so the difference is the WDT the payers pay (not decomposed here).
 - **The scenarios A1 to A4 lower the burden** (largest yearly aggregate of the worst decile, six / nine, % of GDP; none for reference): (a) A1 1.88 / 1.74, A2 2.12 / 1.96, A3 1.50 / 1.42, A4 1.98 / 1.84 (none 2.60 / 2.40); (b) A1 4.51 / 4.16, A2 5.76 / 5.28, A3 3.16 / 3.00, A4 5.46 / 4.97 (none 6.83 / 6.30). A3 is the lightest in both.
 
 ## Departures and cautions
