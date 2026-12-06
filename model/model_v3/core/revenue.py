@@ -145,9 +145,9 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
             if kind == 'tax':
                 pt += _value(fl, N)
                 ass = np.where(fl.L > 0, fl.L, 0.0)
-        for i, ph in enumerate(phs):
+        for i, p0 in enumerate(phs):
             s = slice(i * n, (i + 1) * n)
-            if t < T and t >= ph and (t - ph) % G == 0:
+            if t < T and t >= p0 and (t - p0) % G == 0:
                 def die(sb, sh):
                     for kind, fl in K.step_death(sb, rate_fn, il[s], death_verify, th[s]):
                         if tap: tap.add(kind, fl, s)
@@ -234,7 +234,7 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
     hh = hook is not None and hook.household                                           # the household arm keeps the public ledger (120c)
     keys = ('assessed', 'tax', 'refund', 'death_tax', 'heir', 'death_B', 'death_D', 'payers', 'entries', 'exits', 'fall_through', 'wbase', 'wtau') + (('wgain',) if hook is not None else ()) + (tuple('rc_' + k for k in _CLASSES) + tuple('pl_' + k for k in _REC) if hh else ())
     ph_t = TH.phase(T, threshold_path)                                                  # 298c: W_min(t) = w_end x idx x phase(t); None or 'fixed': ones
-    out = {k: np.zeros((T, P)) for k in keys + (('tax_entrants',) if threshold_path else ())}
+    out = {k: np.zeros((T, P)) for k in keys + (('tax_entrants',) if (threshold_path and threshold_path.get('path', 'fixed') != 'fixed') else ())}
     agg = lambda x, ww=w: (ww[None, :] * x.reshape(P, L)).sum(axis=1) * A
     cnt = lambda m: (base.adults_k[None, :] * m.reshape(P, L)).sum(axis=1) / n_phase
     wmin = base.w_min
