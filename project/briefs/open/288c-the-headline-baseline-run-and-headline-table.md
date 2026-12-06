@@ -2,7 +2,7 @@
 
 - **Status:** hold; the author's rulings in Asks come first, then the run
 - **Agent:** 6
-- **Needs:** 293c, 294c, 295c, 296c
+- **Needs:** 294c, 295c, 296c
 - **Length:** 2
 - **Asks:** the success criteria that replace the 75% line (the guru drafts them with the author); then redraft Goal and Design below to the rulings, and release
 - **Author/date:** K. Ogata with the guru, 2026-12-05

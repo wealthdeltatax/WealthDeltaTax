@@ -49,6 +49,10 @@ Changing the generator, demography or the schedule over time; the headline run (
 ## Open questions
 If a component cannot run past 100 years without a model change beyond horizon handling, stop at S1 and report what, with the line count.
 
+
+## Ruling (guru, 2026-12-06, from the S2 diagnostic run 47695400590)
+The 300-year stop is a rounding artefact, not a model error: at year 199 the family-value check passes (difference 5e-17 against 1e-7) and the pension check fails by 1.8e-12 with the largest pension 9,774, one unit in the last place at that size, against an absolute tolerance of 1e-12. You may change that one comparison in `arm.py` `_check` to a relative tolerance (about 1e-9 times the pension, matching the family check), no new line. Neutral check: the horizon-100 equality and 268c reproduced with 0 differences, and the tripwire hashes unchanged. 294c's failures above `tau_m` 1.1 (line D1, tax 0, family value equal to the class total) look like the same cause; the 294c agent confirms that with this fix before reporting the cap above 100% as a model limit.
+
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** / **Next:** / **Decisions:** / **Gotchas:** / **Not run:** / **State:** (pushed commit)

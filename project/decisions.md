@@ -2,6 +2,13 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-06: 293c corporate levy by holder tranche retired (PR 81)
+- `corporate_levy: tranche` exists (default stays `constant`); the neutral check reproduces 268c with 0 differences. The five parameters act through one number, `K = (1 - n)(a tau_f + (1 - a) tau_h) m` (tested: equal-K cells give identical paths); mean net levy = K x 6.09% of GDP.
+- Pace follows the net levy: about +2 points (a) and +4 (b) per 1% of GDP; the tranche at net 3.0% matches the constant 2.82% levy (23.4 / 47.0 against 23.4 / 48.5). The nine finish in (b) (median 45 to 52 years) and barely in (a).
+- Fund failure at the boundary is 33 to 37% (a) and 9 to 12% (b) with the tranche levy against 0% with the constant levy: the tranche levy pays nothing in a loss year, so it does not fund the refunds. Relevant to the author's reserve-fill priority.
+- Drain on companies: up to net 2% of GDP every cell is inside today's 2.89% of GDP (0.89x at most); at net 3% only 3 of 14 ONS-range cells; net 3% needs `tau_h` 48 to 90%.
+- Open for the author: which net levy to aim for; the stabilising role of a constant component (a floor that pays in loss years).
+
 ## 2026-12-06: success vector, the beneficiary bloc and the phased threshold
 - Success criteria replace the 75% line, as a map and not a pass line (author): replacement timeline (six, then nine; P10, median, P90, never-share, share done by 100 to 300 years); fund health (fund failure, years a committed replacement is unmet); transition burden (peak and cumulative, net of retired taxes); the beneficiary bloc (share of households with positive net position, first year above 50% and whether it holds); robustness as the spread across A1 to A4. No robustness floor.
 - 296c (agent 5): the bloc output. The phased threshold (start high, lower slowly) is unexplored; plan in `model-specs/phased-threshold-plan.md`, to follow 293c to 296c (the author wants the whole system working first). Rulings: start about £10m as a proof of concept (swept), end £150,000 swept (half a house; the moral case for taxing the secure before the renting), calendar paths first then a council-triggered rule; coupled or decoupled retirement is a council decision, both shown, guru recommends decoupled for the base. Second round: in the first phase the reserve fill rate and the refund guarantee matter more than tax replacement; political support is assumed; the threshold path and retirement coupling are council decisions, so studies map consequences and pick nothing.

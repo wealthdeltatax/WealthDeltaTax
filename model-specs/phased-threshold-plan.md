@@ -14,6 +14,9 @@ The WDT is meant to start at a high threshold `W_min` and lower it slowly. Every
 6. **The fund (L) builds slowly at first.** Small early receipts give a small early fund; the 249c result (slower replacement keeps L from running dry) may now come from the threshold instead of the rate.
 7. **Outside the model:** restructuring ahead of an announced path (assets moved below a coming threshold, companies, trusts), and the tranche-three opacity of paper 6a. Named as limits, as with the corporate levy.
 
+## A fact from 296c that changes the start
+In the base, 50% of households are payers at the £150,000 threshold (every wealth line from D6 up is over it), not the 1% the guru assumed when briefing 296c. So the end state has half of households paying; a £10m start has a tiny payer set, and the whole path from £10m to £150,000 is the path from a few thousand payers to half the population. It also means the bloc test at 50% sits on the payer share itself: read the first year above 50% together with how many payers are better off (296c reports both).
+
 ## What has to exist
 To be checked by the agent at S1 of the model brief, not assumed: whether `base.py` builds the payer lines for one fixed `W_min` (architecture B2 says so), so a time-varying `W_min(t)` needs the lines below the threshold to be kept and entered as the threshold passes them, with their embedded gain and basis; and whether the household arm's year loop can take a per-year threshold. This is a model change (budget table in `architecture.md`; `arm.py` is at 329 of 330 lines).
 
