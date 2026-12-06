@@ -1,5 +1,5 @@
 name: Model checks
-run-name: ${{ inputs.by || 'code' }} ${{ inputs.run_full && 'full-run' || inputs.run_rough && 'rough-run' || inputs.run_timing_check && 'timing-check' || inputs.run_smoke && 'smoke' || inputs.run_convergence_test && 'convergence-test' || inputs.run_acceptance && 'acceptance-run' || inputs.run_seed_noise && 'seed-noise' || inputs.run_split_matches_unsplit && 'split-matches-unsplit' || inputs.run_split_equivalence && 'split-equivalence' || inputs.read_run_id && 'read-merged' || 'standard-checks' }}
+run-name: ${{ inputs.by || 'code' }} ${{ github.event_name == 'workflow_dispatch' && format('{0} {1}', inputs.brief, inputs.run_full && 'full-run' || inputs.run_rough && 'rough-run' || inputs.run_timing_check && 'timing-check' || inputs.run_smoke && 'smoke' || inputs.run_convergence_test && 'convergence-test' || inputs.run_acceptance && 'acceptance-run' || inputs.run_seed_noise && 'seed-noise' || inputs.run_split_matches_unsplit && 'split-matches-unsplit' || inputs.run_split_equivalence && 'split-equivalence' || inputs.read_run_id && 'read-merged' || 'standard-checks') || format('standard-checks {0}', github.event.pull_request.title || github.event.head_commit.message) }}
 
 # 168c. The standard-checks job (called `fast` before 245c; it takes 10 to 17 minutes) runs on every push to main, on pull requests and by hand (222c: it skips the heavy steps only after a proven full pass, see docs_only.py). The long jobs run only by hand
 # (Actions tab, "Model checks", "Run workflow"). No job passes --final: the run script refuses it, and no input exists for it.
@@ -12,6 +12,10 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
+      brief:
+        description: 'Brief number shown in the run name (for example 285c); every dispatch names its brief'
+        type: string
+        default: ''
       by:
         description: 'Role tag shown in the run name (code, guru, research, web, write, author, openai)'
         type: string

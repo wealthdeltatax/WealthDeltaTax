@@ -1,5 +1,5 @@
 name: Deploy WDT site
-run-name: web deploy site
+run-name: web deploy site ${{ github.event.head_commit.message }}
 
 on:
   push:
