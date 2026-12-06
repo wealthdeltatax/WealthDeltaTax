@@ -7,7 +7,7 @@ The threshold in year t is W_min(t) = w_end x idx(t) x phase(t): the base's W_mi
 that falls from `w_start` in year 1 to 1 after `years` years, and stays 1. Setting `threshold_path` (levers.json):
 
     path     'fixed' (default: phase = 1 in every year, today's model bit for bit) or 'descending'
-    w_start  the start threshold as a multiple of the end threshold (£10m over £150,000 is about 67)
+    w_start  the start threshold as a multiple of the end threshold (10 million over 150 thousand is about 67)
     years    N, the years the threshold takes to reach the end value (year N + 1 is the end threshold)
     shape    'log_linear': ln phase falls in a straight line over the N years; 'slow_early': ln phase = ln(w_start) x (1 - u)^0.5, which stays high early and falls late; 'slow_late': the exponent is 2, a
              fast fall first and a slow end; u = (year - 1) / N, clipped to 0 to 1
