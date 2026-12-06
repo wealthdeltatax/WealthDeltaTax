@@ -13,6 +13,8 @@ on:
       timeout: {type: number, default: 350, description: 'Job timeout in minutes (limit 360)'}
       pins: {type: string, default: 'numpy==2.5.3 pyyaml==6.0.3 pytest==9.1.1 openpyxl==3.1.5 bibtexparser==1.4.3'}
       no_effect: {type: string, default: '', description: 'Later changes named as "no effect on the run" (for the job summary)'}
+      print: {type: string, default: '', description: 'Space-separated file names in out_dir to print in the log (gzip + base64); tables.md is always printed when present. Read with project/tools/decode_read.py'}
+      print_max_kb: {type: number, default: 200, description: 'A listed file larger than this many KB (1 KB = 1024 bytes) is skipped with one line, never cut'}
 
 permissions:
   contents: read
@@ -40,6 +42,7 @@ jobs:
           pip install ${{ inputs.pins }}
           python --version; git rev-parse HEAD; nproc
       - name: The study
+        shell: bash          # sets pipefail: a crashed driver fails the step (291c; friction 280c, 281c)
         run: |
           mkdir -p "${{ inputs.out_dir }}"
           cmd='${{ inputs.driver }}'
@@ -65,3 +68,31 @@ jobs:
           name: ${{ inputs.artifact }}
           path: ${{ inputs.out_dir }}
           if-no-files-found: warn
+      - name: Print the small results (read them with project/tools/decode_read.py)
+        if: always()
+        env:
+          OUT_DIR: ${{ inputs.out_dir }}
+          PRINT_FILES: ${{ inputs.print }}
+          PRINT_MAX_KB: ${{ inputs.print_max_kb }}
+        run: |
+          # 291c: after the upload, so it changes no output of the study. tables.md in full, then each listed file as gzip + base64
+          # between the markers read-reusable.yml uses, then its sha256. An oversize file is skipped with one line, never cut.
+          cd "$OUT_DIR" 2>/dev/null || { echo "print: $OUT_DIR does not exist"; exit 0; }
+          limit=$(( PRINT_MAX_KB * 1024 ))
+          if [ -f tables.md ]; then
+            echo '=====TABLES-BEGIN====='
+            cat tables.md
+            if [ -n "$(tail -c1 tables.md)" ]; then echo; fi
+            echo '=====TABLES-END====='
+            sha256sum tables.md
+          fi
+          for f in $PRINT_FILES; do
+            if [ "$f" = tables.md ]; then continue; fi
+            if [ ! -f "$f" ]; then echo "print: $f not found in $OUT_DIR"; continue; fi
+            size=$(stat -c %s "$f")
+            if [ "$size" -gt "$limit" ]; then echo "print: $f skipped, $size bytes is over the limit of $limit bytes (print_max_kb $PRINT_MAX_KB)"; continue; fi
+            echo "=====FILE-BEGIN $f ====="
+            gzip -9 -n -c "$f" | base64 -w 200
+            echo "=====FILE-END $f ====="
+            sha256sum "$f"
+          done
