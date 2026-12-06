@@ -53,6 +53,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** / **Next:** / **Decisions:** / **Gotchas:** / **Not run:** / **State:** (pushed commit)
+- **Done (S1):** `model/model_v3/overrides.py` (`load`), `--lever` in `run.py` (no new lines: 240/240), `lever_smoke.json` (5 entries: credited, tranche, retirement ascending pounds and share, horizon 150), `tests/model/model_v3/test_overrides.py`, budget rows in architecture.md.
+- **Next:** S2 the two standard-checks steps (same `DOCS_ONLY != 'true'` condition), `rough-run` alias line, `run-and-check-names.md` row, open the PR, read the two step times.
+- **Decisions:** an unknown key exits through `SystemExit(message)` inside `overrides.load`, so `run.py` needs no handler. Touches beyond the brief, forced: `model/tools/validate_outputs.py` (`overrides` in `RUN_FIELDS`; a run with overrides is refused as a final file) and `architecture.md` budget rows.
+- **Gotchas:** a `--unit`/`--merge` split run applies the overrides per unit but `split.py` COMMON does not carry them to the merged file, so a merged file would not show `run.overrides`; smoke entries do not use split runs.
+- **Not run:** the test and the seed entries (Actions only); they first run on the S2 PR.
+- **State:** S1 pushed (see the branch head).
 - **Resume:** branch `code/302-quick-end-to-end-check`, first action `git fetch origin main`
 <!-- progress:end -->
