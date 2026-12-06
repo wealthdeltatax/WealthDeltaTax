@@ -336,3 +336,11 @@ Entry format, newest at the bottom:
 - Problem: numpy sums a (9, 1) array pairwise and a (9, P) array row by row, so L, D and M1d of a one-path run differ from the same path in a batch (largest 4.5e-13); M2 and other full-precision arrays not traced. Shared with the legacy arm, so pins may move.
 - Suggested lane: c (an explicit row-by-row sum, then trace the rest), after 280c
 - Status: open
+
+### Dashboard: the true commit and run id for four studies
+- Found by: guru, 282c review, 2026-12-06
+- Where: `results/dashboard/studies.py` META for 271c, 272c, 273c and 278c; the `report.md` of 272c
+- Problem: the commit shown for four studies is 8817031, the first commit in a shallow clone, not the commit that made them; 272c's report has no run id.
+- Suggested lane: c
+- Status: open
+

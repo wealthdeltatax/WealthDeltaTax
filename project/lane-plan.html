@@ -261,27 +261,24 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "291c (Read a finished run without writing a work…)" },
-    { id: "3", name: "Agent 3", note: "284c (Rebuild the corporate levy as paper 6 desc…), then 285c" },
-    { id: "4", name: "Agent 4", note: "290c (Incremental market risk of swapping the si…)" },
-    { id: "5", name: "Agent 5", note: "282c (Dashboard refresh), then 286c" },
+    { id: "2", name: "Agent 2", note: "285c (Corporate levy sensitivity)" },
+    { id: "3", name: "Agent 3", note: "284c (Rebuild the corporate levy as paper 6 desc…)" },
+    { id: "4", name: "Agent 4", note: "286c (How far does a higher net effective rate o…)" },
+    { id: "5", name: "Agent 5", note: "" },
     { id: "6", name: "Agent 6", note: "292c (Prove the headline run is chunk-independen…), then 288c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
-    { id: "E", name: "You · decisions", note: "decisions for 284c, 285c, 286c, 288c, 290c, 291c, 292c" },
+    { id: "E", name: "You · decisions", note: "decisions for 284c, 285c, 286c, 288c, 292c" },
     { id: "G", name: "Held", note: "" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-    { id: "282c", lane: "5", at: 0, len: 2, st: "ready", t: "Dashboard refresh: the studies after 258c, and the council runs", needs: [], why: "The author can open the dashboard and see the studies that came after 258c, labelled by what they mean, with the numbers on the page equal to the study's csv.", files: "results/dashboard/ (build.py, studies.py, studies.js, index.…" },
     { id: "284c", lane: "3", at: 0, len: 2, st: "ready", t: "Rebuild the corporate levy as paper 6 describes it: a credited collection device on the listed companies' gain", needs: [], why: "Today M1b is a constant 2.82% of GDP in every year of every path, from year 1, never credited to anyone, never zero in a loss year, and so contradicts both paper 6 and `metrics.md` (positive years only).", files: "model/model_v3/core/levy.py (new), core/revenue.py, runner/r…" },
-    { id: "285c", lane: "3", at: 0, len: 2, st: "ready", t: "Corporate levy sensitivity: the levy rate, the listed base and the credited share at their ranges, and what the levy costs companies", needs: [{ id: "284c" }], why: "Show how much of the 268c headline (success, completion time of the six and the nine, fund failure) rests on the levy once it is built as paper 6 describes, across the range of the levy rate, and say what the levy costs the companies that pay it.", files: "results/corporate-levy-credited/ (new: run.py, tables.py, re…" },
-    { id: "286c", lane: "5", at: 0, len: 2, st: "ready", t: "How far does a higher net effective rate on taxpayers speed the replacement of the nine?", needs: [{ id: "284c" }, { id: "282c", soft: true }], why: "The author reads 268c's median payer at 0.29 to 0.44% of wealth a year as room to tax more, against proposals of up to 2%.", files: "results/effective-rate-frontier/ (new: run.py, tables.py, re…" },
+    { id: "285c", lane: "2", at: 0, len: 2, st: "ready", t: "Corporate levy sensitivity: the levy rate, the listed base and the credited share at their ranges, and what the levy costs companies", needs: [{ id: "284c" }], why: "Show how much of the 268c headline (success, completion time of the six and the nine, fund failure) rests on the levy once it is built as paper 6 describes, across the range of the levy rate, and say what the levy costs the companies that pay it.", files: "results/corporate-levy-credited/ (new: run.py, tables.py, re…" },
+    { id: "286c", lane: "4", at: 0, len: 2, st: "ready", t: "How far does a higher net effective rate on taxpayers speed the replacement of the nine?", needs: [{ id: "284c" }], why: "The author reads 268c's median payer at 0.29 to 0.44% of wealth a year as room to tax more, against proposals of up to 2%.", files: "results/effective-rate-frontier/ (new: run.py, tables.py, re…" },
     { id: "288c", lane: "6", at: 0, len: 2, st: "hold", t: "The headline baseline run and the headline table (the numbers the first paper opens with)", needs: [{ id: "284c" }, { id: "285c" }, { id: "286c" }, { id: "292c" }], why: "One baseline from which the first paper's headline is written, and nothing else is quoted.", files: "results/headline/ (new), results/final-run/ (new run folder…" },
-    { id: "290c", lane: "4", at: 0, len: 1, st: "ready", t: "Incremental market risk of swapping the six retired taxes for the WDT (281c's held part)", needs: [], why: "The WDT's receipts move with asset prices; so do some of the taxes it replaces.", files: "results/welfare-risk-swap/ (new: swap.py, report.md, tables.…" },
-    { id: "291c", lane: "2", at: 0, len: 1, st: "ready", t: "Read a finished run without writing a workflow", needs: [], why: "An agent never writes a read workflow.", files: ".github/workflows/study-reusable.yml (print step, shell: bas…" },
-    { id: "292c", lane: "6", at: 0, len: 3, st: "ready", t: "Prove the headline run is chunk-independent and build its table, before the rulings", needs: [{ id: "291c", soft: true }], why: "288c, once the author has ruled, should be one run and one read.", files: "results/headline/ (new: tables.py, layout.md), results/counc…" }
+    { id: "292c", lane: "6", at: 0, len: 3, st: "ready", t: "Prove the headline run is chunk-independent and build its table, before the rulings", needs: [], why: "288c, once the author has ruled, should be one run and one read.", files: "results/headline/ (new: tables.py, layout.md), results/counc…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -415,8 +412,6 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "285c", "t": "285c: Corporate levy sensitivity", "tag": "decision", "when": "Needed for 285c", "why": "Show how much of the 268c headline (success, completion time of the six and the nine, fund failure) rests on the levy once it is built as paper 6 describes, across the range of the levy rate, and say what the levy costs the companies that pay it.", "steps": [], "qs": ["whether the default `corporate_levy` becomes `credited`, once this reads"], "bar": "285c"},
     {"id": "286c", "t": "286c: How far does a higher net effective rate o…", "tag": "decision", "when": "Needed for 286c", "why": "The author reads 268c's median payer at 0.29 to 0.44% of wealth a year as room to tax more, against proposals of up to 2%.", "steps": [], "qs": ["which point on the curve the author takes as the headline rate (read the report, then choose)"], "bar": "286c"},
     {"id": "288c", "t": "288c: The headline baseline run and the headline…", "tag": "decision", "when": "Needed for 288c", "why": "One baseline from which the first paper's headline is written, and nothing else is quoted.", "steps": [], "qs": ["(1) the claim: the six taxes or all nine, and the share of paths the author calls defensible (the 75% line is a screening line)", "(2) the phase-two pace (277c: none chosen)", "(3) the net effective rate, a point on 286c's curve", "(4) whether the default levy is `credited` (285c)", "(5) the completion time to quote: median, P90 or the never-share", "(6) the pounds base: the pack's base-year GDP of £2,211.48bn (dated 2020 to 2022, 287c) or a current GDP such as ONS 2025 at £3,044.6bn. Delete each when answered."], "bar": "288c"},
-    {"id": "290c", "t": "290c: Incremental market risk of swapping the si…", "tag": "decision", "when": "Needed for 290c", "why": "The WDT's receipts move with asset prices; so do some of the taxes it replaces.", "steps": [], "qs": ["none to start", "the report returns a range for the author's ruling on the paper 19 wording about the WDT's downturn exposure"], "bar": "290c"},
-    {"id": "291c", "t": "291c: Read a finished run without writing a work…", "tag": "decision", "when": "Needed for 291c", "why": "An agent never writes a read workflow.", "steps": [], "qs": ["may an agent decode a log file locally with `decode_read.py`? Default yes: it reads text and runs no model, study or test (`AGENTS.md` Tests lets two checks run locally)"], "bar": "291c"},
     {"id": "292c", "t": "292c: Prove the headline run is chunk-independen…", "tag": "decision", "when": "Needed for 292c", "why": "288c, once the author has ruled, should be one run and one read.", "steps": [], "qs": ["none to start. The proof is a 10,000-path run on Actions (the council `full` stage, about an hour of job time)", "the author's own 288c design requires it (\"proved here, not assumed\"), so the brief says why"], "bar": "292c"}
   // todo:end
   ];
