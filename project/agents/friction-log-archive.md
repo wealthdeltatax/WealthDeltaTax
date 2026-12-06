@@ -428,3 +428,17 @@ Closed entries (fixed or dropped) moved from `project/agents/friction-log.md` by
 - Happened: the dashboard page is a tracked file that only a local `results/dashboard/build.py` run writes, and the workflow then checks that the committed page equals it. Unclear whether the build counts as a test; built locally (precedent 268c).
 - Cost: a doubt, nothing lost. Suggest: a line saying the build may run locally, or a workflow that commits the page.
 - Status: fixed (AGENTS.md Tests: `build.py` may run locally, author 2026-12-06)
+
+### 2026-12-06 · 286c · code
+- Instruction: brief 286c Design 1, rate levels 1.0 to 5.0 (six listed) and the acceptance line "five rate levels".
+- Happened: the brief lists six levels and accepts five, and levels from 2.0 up cannot be built (the multiplier passes the 249c top-rate cap, I1 fails); a first version scaling tau_0 alone could not set M2 either. The first stage-1 run and a rerun were spent finding this.
+- Cost: one extra 200-path run (about 9 minutes of wall) and a result that stops at M2 1.5.
+- Suggest: a brief that names rates above the current schedule says which part of the schedule moves and checks that the cap allows it.
+- Status: fixed (routines-and-checklists: a brief checks a named base quantity and the cap before release)
+
+### 2026-12-06 · 296c · code
+- Instruction: brief 296c Inputs and early check, "payers about 1% under the 150,000 pound policy threshold".
+- Happened: the base's payer share is 50% (every line from D6 up is over the threshold), the first run put payers in decile 10 and was invalid; the author chose independence.
+- Cost: one invalid run and a rewrite of `bloc`.
+- Suggest: a brief that states a base quantity says where to read it, and the guru checks it against the base before writing.
+- Status: fixed (routines-and-checklists: a brief checks a named base quantity and the cap before release)

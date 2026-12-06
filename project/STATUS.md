@@ -10,10 +10,10 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 293c (Corporate levy by holder tranche) |  |
+| Agent 2 | free |  |
 | Agent 3 | 295c (Extend the horizon past 100 years) |  |
-| Agent 4 | 294c (Relax the burden cap) |  |
-| Agent 5 | 296c (The beneficiary bloc) |  |
+| Agent 4 | 294c (Relax the burden cap) | 299c |
+| Agent 5 | 298c (A threshold that descends over time) |  |
 | Agent 6 | 288c (The headline baseline run and the headline…) |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
@@ -28,7 +28,9 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
-- 2026-12-06: 296c briefed (agent 5): the beneficiary bloc output (share of households better off, by year). Success criteria are a vector, not a pass line (decisions). The phased threshold is planned, not briefed: `model-specs/phased-threshold-plan.md`, after 293c to 296c. Open for the author: four questions at the end of that plan.
+- 2026-12-06 (night): 296c merged (PR 80) and retired: the bloc passes 50% around year 17 but 93 to 100% of paths fall back; 294c and 295c runs read, their agents resume to finish. Three OpenAI notes (-11, -12, -13) read.
+- 2026-12-06 (late): 293c merged (PR 81) and retired: the tranche levy acts through K alone; pace +2 (a) and +4 (b) per 1% of GDP of net levy; fund failure 33 to 37% (a) with the tranche levy against 0% with the constant. Runs finished and waiting for their agent sessions to read them: 294c S2 (47671677247), 295c diagnostic (47695400590: the 300-year stop is a 1.8e-12 rounding difference in the pension check; guru ruling in the brief), 296c 1,000 paths (47679270079: payers are 50% of households in the base, not 1%).
+- 2026-12-06: 296c briefed (agent 5): the beneficiary bloc output (share of households better off, by year). Success criteria are a vector, not a pass line (decisions). The phased threshold is planned, not briefed: `model-specs/phased-threshold-plan.md`, after 293c to 296c. The author has answered its four questions (start about £10m, end £150,000, both swept; calendar then triggered).
 - 2026-12-06: author rulings: the levy is recalibrated by holder tranche (293c, agent 2); the burden cap is relaxed and `tau_m` may exceed 100% (294c, agent 4); the horizon extends past 100 years (295c, agent 3). 288c waits for the three and for new success criteria (the 75% line is retired as a test); six taxes first, then the other three, to judge the beneficiary bloc. `build.py` may run locally. Open for the guru and author: the success criteria.
 - 2026-12-06: 285c (PR 78) and 286c (PR 79) merged and retired. 285c: the credited levy slows the boundary pace by about 28% (a) and 26% (b) and puts fund failure at 34% and 12% at the boundary; only the levy rate matters. 286c: only M2 1.0 and 1.5% are buildable; the higher rate buys about 6 years on the nine in (b), none in (a). Four OpenAI notes (OA-20261206-01, -02, -09, -10) read and indexed. Author to rule: default levy, headline rate point, 288c asks.
 - 2026-12-06: 284c (PR 76) and 292c (PR 77) merged and retired. 284c: the credited corporate levy exists as a lever, default `constant` unchanged; it raises about 0.14% of GDP net against the constant 2.82%. 292c: the 10,000-path council gives the same bytes at chunk 1,000 and 5,000; the headline table builder and two repo guards exist. 285c (agent 2) and 286c (agent 4) are unblocked; 288c now waits for them and your rulings.

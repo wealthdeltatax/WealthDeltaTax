@@ -1,5 +1,5 @@
 {
- "count": 326,
+ "count": 330,
  "inputs": [
   {
    "central": 5.94,
@@ -1556,6 +1556,54 @@
    "input": "Share of the listed companies' market-cap gain that is held inside the UK household base, credited against the households' own WDT (`s_in`; corporate levy)",
    "judgement": true,
    "low": 11.6,
+   "nulls": {},
+   "sources": [],
+   "unit": "share of listed equity"
+  },
+  {
+   "central": 15,
+   "coverage": "UK listed equity",
+   "high": 70,
+   "id": "I-D7g",
+   "input": "Rate on the foreign holders whose beneficial owner is attributed, a final charge on the market-cap gain (`tau_f`; corporate levy, `corporate_levy: tranche`)",
+   "judgement": true,
+   "low": 4,
+   "nulls": {},
+   "sources": [],
+   "unit": "% of the market-cap gain"
+  },
+  {
+   "central": 2,
+   "coverage": "UK listed equity",
+   "high": 6,
+   "id": "I-D7h",
+   "input": "Ratio of the final charge on unattributed foreign holders to the attributed foreign rate (`tau_h / tau_f`; corporate levy, `tranche`)",
+   "judgement": true,
+   "low": 1,
+   "nulls": {},
+   "sources": [],
+   "unit": "ratio"
+  },
+  {
+   "central": 50,
+   "coverage": "UK, 2024",
+   "high": 100,
+   "id": "I-D7i",
+   "input": "Share of the foreign holders' gain whose beneficial owner is attributed (`a`; corporate levy, `tranche`)",
+   "judgement": true,
+   "low": 0,
+   "nulls": {},
+   "sources": [],
+   "unit": "share of foreign holdings"
+  },
+  {
+   "central": 41.2,
+   "coverage": "UK, 2014 to 2024",
+   "high": 46.3,
+   "id": "I-D7j",
+   "input": "Native share of the listed companies' market capitalisation, all treated as attributed (`n`; corporate levy, `tranche`)",
+   "judgement": false,
+   "low": 41.2,
    "nulls": {},
    "sources": [],
    "unit": "share of listed equity"

@@ -2,9 +2,28 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-06 (night): briefs 297g, 298c, 299c; coarse-effects plan
+- 297g (a claim-to-model coverage map of the papers) was written and dropped the same night: the author has no well-defined claims yet, the legacy papers are not to be followed, and the author will diverge from them after the model results. OA-20261206-12 stays a recorded discussion. 298c (agent 5): `threshold_path` option, a descending `W_min(t)`, default fixed. 299c (agent 4, hold): the phased-design study (reserve fill, refund guarantee, payers, levy share) after 294c and 298c.
+- `model-specs/coarse-effects-plan.md`: economic scenarios by four channels, behavioural sweeps, a coarse support model, each with a zero-effect case first; planned, not briefed.
+
+## 2026-12-06: 296c beneficiary bloc retired (PR 80)
+- M16 and `support.bloc` exist (append-only; no existing output changes; the weighted non-payer saving equals M4a, gap 0). The base's payer share is 50% of households at £150,000, not the 1% the brief assumed; the author ruled independence of wealth and income, so the bloc is the non-payer half plus payers who gain.
+- 1,000 paths by three seeds (run 47679270079): the bloc first passes 50% in year about 17 (a and b), long before half the six are replaced (38 a, 23 b); 93 to 100% of paths that pass fall back later and 0 to 6% hold to year 100; the mean share ends at 70 to 93%. The six alone never reach "half the households save half their bill"; the nine do in year 58.5 (a) and 35 (b).
+- Limits: no joint income-by-wealth table; the 50% line equals the non-payer share, so falling back is frequent. A different line (say 60%) is a different map, not run. Open for the author: whether 50% remains the right line given that.
+
+## 2026-12-06 (late): transition burden in the success vector
+- Reconciled (OA-20261206-11): the success vector measures transition burden as an output (peak and cumulative extra burden on payers, net of retired taxes, from the existing burden and retired-tax lines). Designing rebates, loans or other compensation is an investigation outside the model; 288c reports the burden and does not model compensation.
+
+## 2026-12-06: 293c corporate levy by holder tranche retired (PR 81)
+- `corporate_levy: tranche` exists (default stays `constant`); the neutral check reproduces 268c with 0 differences. The five parameters act through one number, `K = (1 - n)(a tau_f + (1 - a) tau_h) m` (tested: equal-K cells give identical paths); mean net levy = K x 6.09% of GDP.
+- Pace follows the net levy: about +2 points (a) and +4 (b) per 1% of GDP; the tranche at net 3.0% matches the constant 2.82% levy (23.4 / 47.0 against 23.4 / 48.5). The nine finish in (b) (median 45 to 52 years) and barely in (a).
+- Fund failure at the boundary is 33 to 37% (a) and 9 to 12% (b) with the tranche levy against 0% with the constant levy: the tranche levy pays nothing in a loss year, so it does not fund the refunds. Relevant to the author's reserve-fill priority.
+- Drain on companies: up to net 2% of GDP every cell is inside today's 2.89% of GDP (0.89x at most); at net 3% only 3 of 14 ONS-range cells; net 3% needs `tau_h` 48 to 90%.
+- Open for the author: which net levy to aim for; the stabilising role of a constant component (a floor that pays in loss years).
+
 ## 2026-12-06: success vector, the beneficiary bloc and the phased threshold
 - Success criteria replace the 75% line, as a map and not a pass line (author): replacement timeline (six, then nine; P10, median, P90, never-share, share done by 100 to 300 years); fund health (fund failure, years a committed replacement is unmet); transition burden (peak and cumulative, net of retired taxes); the beneficiary bloc (share of households with positive net position, first year above 50% and whether it holds); robustness as the spread across A1 to A4. No robustness floor.
-- 296c (agent 5): the bloc output. The phased threshold (start high, lower slowly) is unexplored; plan in `model-specs/phased-threshold-plan.md`, to follow 293c to 296c (the author wants the whole system working first).
+- 296c (agent 5): the bloc output. The phased threshold (start high, lower slowly) is unexplored; plan in `model-specs/phased-threshold-plan.md`, to follow 293c to 296c (the author wants the whole system working first). Rulings: start about £10m as a proof of concept (swept), end £150,000 swept (half a house; the moral case for taxing the secure before the renting), calendar paths first then a council-triggered rule; coupled or decoupled retirement is a council decision, both shown, guru recommends decoupled for the base. Second round: in the first phase the reserve fill rate and the refund guarantee matter more than tax replacement; political support is assumed; the threshold path and retirement coupling are council decisions, so studies map consequences and pick nothing.
 
 ## 2026-12-06: author rulings after 285c and 286c; briefs 293c to 295c
 - Corporate levy by tranche (293c): native attributed holders pay and reclaim (net 0, 100% native attribution assumed, conservative); foreign attributed pay `tau_f`; foreign unattributed pay `tau_h`; `tau_m` anchored to `tau_h` against arbitrage; the company chooses `tau_prov` to match expected cash flows (0 if all holders are native taxpayers). The aim is a mapped region where the levy gives up to x% of GDP, set beside UK business taxes. The 284c/285c single-rate calibration was an anchor only; `credited` is not the default.

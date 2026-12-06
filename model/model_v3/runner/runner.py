@@ -52,7 +52,7 @@ N1, N2, N2P, CHUNK = 10_000, 200, 1_000, 1_000
 HORIZONS = ('transition', 'short', 'long')
 RET = {'mean': 'I-D1a', 'sd': 'I-D1b', 'phi': 'I-D1b2'}
 SHAPE = ('I-D4a', 'I-D5a')
-RUN = ('I-D14a', 'I-D14b', 'I-D14c', 'I-D14d', 'I-D14e', 'I-D14f', 'I-D7a', 'I-D7e', 'I-D7f', 'I-D8a', 'I-D11a', 'I-D11b', 'I-D11c')
+RUN = ('I-D14a', 'I-D14b', 'I-D14c', 'I-D14d', 'I-D14e', 'I-D14f', 'I-D7a', 'I-D7e', 'I-D7f', 'I-D7g', 'I-D7h', 'I-D7i', 'I-D7j', 'I-D8a', 'I-D11a', 'I-D11b', 'I-D11c')
 Z90 = 1.2815515655446004
 TAIL = 0.0013498980316301     # the normal probability beyond three standard deviations: the quantile map of draw_theta stops at plus and minus three
 
