@@ -1,0 +1,19 @@
+# guru review of 281c: reads the artifact of study run 47549474117 to compare its sha256 with the committed files. Starts when this file changes on a guru branch; not for main.
+name: guru read 281c
+run-name: guru 281c review read
+on:
+  push:
+    branches: ['guru/read-281c']
+    paths: ['.github/workflows/guru-read-281c.yml']
+jobs:
+  read:
+    uses: ./.github/workflows/read-reusable.yml
+    with:
+      brief: 281c
+      role: guru
+      run_id: '47549474117'
+      artifact: welfare-extension-results
+      files: results.json
+permissions:
+  contents: read
+  actions: read
