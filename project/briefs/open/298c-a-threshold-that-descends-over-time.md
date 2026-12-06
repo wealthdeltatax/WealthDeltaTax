@@ -53,12 +53,10 @@ Whether the schedule's shape (tau_0 at the threshold) should move with the thres
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1: audit (`results/threshold-path/report.md`), `core/threshold.py`, `thr` through kernel, both revenue walks and runner, `threshold_path` lever (default fixed), budget row, `tests/model/model_v3/test_threshold.py` (entry year, no retroactive tax, degenerate equals fixed, identity).
-- **Next:** S3: read the study run (decode with `project/tools/decode_read.py`), report payers by year, receipts, entrants' share, first year payers pass 1% and 10%, the fixed equality; `report.md`, `tables.md`, change report. Read the standard-checks result on PR 82 (S1 head) first.
+- **Done:** S1 audit, lever, `core/threshold.py`, tests; S2 driver and caller, study run 47701326038 (a166bda) read in S3: `results/threshold-path/report.md` (Results) and `tables.md`. Checks on the pull request went green after four fixes (below). Main merged (295c's `arm.py` change and `horizon` brought in; `runner.py` 409 of 410).
 - **Decisions:** schedule anchored at W_min(t); entry = first year wealth >= threshold, no retroactive tax, entry-year change taxed (alternative: none in the entry year, not built); `fixed` adds no key and no lever argument.
-- **Gotchas:** `runner.py` is at its 400-line budget (Ctx field shares the `levy` line); the legacy `line_flows` refuses a path; the payer set is 14 steps.
-- **Study run:** started, not read (S2 head, pushed with `[run]`; run 47701326038 on a166bda).
-- **Not run:** tests and the neutral check (Actions only); nothing run by hand.
-- **State:** S2 pushed (a166bda); study run 47701326038 started, not read; PR 82 draft.
-- **Resume:** branch `code/298-threshold-path`, first action `git fetch origin main`
+- **Gotchas:** the payer set is 14 steps (1%, 10% and 25% years coincide); the legacy `line_flows` refuses a path.
+- **Study run:** 47701326038 (a166bda), read. Later commits: no effect on the run.
+- **Verification:** `standard-checks` on PR 82: 47701373415 red (shadowed `ph` in `_walk_batched`), 47702624765 red (rule table lacked `core/threshold`; a currency symbol in a docstring), 47704500927 red (tripwire levers hash), 47705732293 green. After the merge of main: started, not read (id on the PR).
+- **State:** S3 written; merge of main pushed.
 <!-- progress:end -->
