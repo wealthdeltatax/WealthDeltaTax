@@ -53,6 +53,11 @@ Whether the schedule's shape (tau_0 at the threshold) should move with the thres
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** / **Next:** / **Decisions:** / **Gotchas:** / **Not run:** / **State:** (pushed commit)
+- **Done:** S1: audit (`results/threshold-path/report.md`), `core/threshold.py`, `thr` through kernel, both revenue walks and runner, `threshold_path` lever (default fixed), budget row, `tests/model/model_v3/test_threshold.py` (entry year, no retroactive tax, degenerate equals fixed, identity).
+- **Next:** PR so standard-checks runs the tests and neutral check; then S2: check driver, caller (200 paths, 268c council, situation a, w_start 67 and 20, N 20 and 60, log_linear), dispatch with `[run]`.
+- **Decisions:** schedule anchored at W_min(t); entry = first year wealth >= threshold, no retroactive tax, entry-year change taxed (alternative: none in the entry year, not built); `fixed` adds no key and no lever argument.
+- **Gotchas:** `runner.py` is at its 400-line budget (Ctx field shares the `levy` line); the legacy `line_flows` refuses a path; the payer set is 14 steps.
+- **Not run:** tests and the neutral check (Actions only); nothing run by hand.
+- **State:** see the pushed head of `code/298-threshold-path`.
 - **Resume:** branch `code/298-threshold-path`, first action `git fetch origin main`
 <!-- progress:end -->
