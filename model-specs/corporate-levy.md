@@ -25,5 +25,5 @@ Household WDT on inside holders' gain is already in M1a. The credit is the aggre
 ## Outputs
 O1b stays the net M1b. Memo series (not manifest ids): gross levy, credit, gross levy as a share of the corporate profit base (gross operating surplus 20.4% of GDP; corporation tax liabilities £87.9bn 2024-25 = 19.3% of trading profits, a proxy and not an effective rate). The company cost is the gross `G_t` and is reported. The fund receives net; the gross is a memo.
 
-## Code (stage 2)
-New `core/levy.py` (at most about 80 lines, row in the budgets block of `architecture.md`); `revenue.revenue` takes the levy per path and year when credited, scalar `levy` otherwise.
+## Code (stage 2, written)
+`core/levy.py` (48 lines; budget row 80 and 70 in `architecture.md`; layer 1): `setting(levers)` (None for `constant`), `lines(cfg, theta, g, gdp_g)` (net, gross, credit), `net(...)` (the scalar I-D7a when `constant`). `revenue.revenue` takes `levy` as a number (as before) or as that dict: M1b and the fund take the net, the memo keys `levy_gross` and `levy_credit` are added only when credited. `runner.Ctx.levy` carries the setting; I-D7e and I-D7f are in `runner.RUN`. The share of the corporate profit base (20.4% of GDP gross operating surplus) is computed in the size report, not in the model: it is not a register row.

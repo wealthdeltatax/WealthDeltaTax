@@ -36,7 +36,7 @@ from dataclasses import dataclass, replace
 
 import numpy as np
 
-from model_v3.core import base as bs, kernel as K
+from model_v3.core import base as bs, kernel as K, levy as lv
 from model_v3.core import burden as bd
 from model_v3.core import pack as pk
 from model_v3.core import returns as rt
@@ -52,7 +52,7 @@ N1, N2, N2P, CHUNK = 10_000, 200, 1_000, 1_000
 HORIZONS = ('transition', 'short', 'long')
 RET = {'mean': 'I-D1a', 'sd': 'I-D1b', 'phi': 'I-D1b2'}
 SHAPE = ('I-D4a', 'I-D5a')
-RUN = ('I-D14a', 'I-D14b', 'I-D14c', 'I-D14d', 'I-D14e', 'I-D14f', 'I-D7a', 'I-D8a', 'I-D11a', 'I-D11b', 'I-D11c')
+RUN = ('I-D14a', 'I-D14b', 'I-D14c', 'I-D14d', 'I-D14e', 'I-D14f', 'I-D7a', 'I-D7e', 'I-D7f', 'I-D8a', 'I-D11a', 'I-D11b', 'I-D11c')
 Z90 = 1.2815515655446004
 TAIL = 0.0013498980316301     # the normal probability beyond three standard deviations: the quantile map of draw_theta stops at plus and minus three
 
@@ -76,6 +76,7 @@ class Ctx:
     arm: object = 'legacy'  # 'legacy' or 'household' (arm.build: a dict names the scenario): read by core_run
     fund: object = None     # fund_switches.setting (216c): None, every fund switch off
     order: object = None    # fund_switches.order (276c): None, the replacement rule's parallel order
+    levy: object = None     # levy.setting (284c): None, M1b is I-D7a every year; else {'tau'}, the credited levy
 
 
 @dataclass(frozen=True)
@@ -99,7 +100,7 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
     bill, income = bd.pack_deciles(pack)
     gdp_g = float(np.mean(rv.gdp_growth(pack, rt.real_series(pack)[0])))
     return Ctx(pack, reg, mp, tuple(tier1), frozenset(manifest_ids), frozenset(once), {i: float(reg[i].central) for i in ids}, rv.taxes(pack, mp['x2']['lines'], mp['parts']), bill, income,
-               one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {}, order=fs.order(levers))
+               one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {}, order=fs.order(levers), levy=lv.setting(levers))
 
 
 def reads(ctx):
@@ -213,7 +214,7 @@ def core_run(ctx, theta, spec, g, gdp_g, full=False, tweak=None):
         net, z = np.einsum('tnp,n->tp', fl['net'], fl['wt']) * fl['adults_k'], np.zeros((T, P))
         run = dict(tax=net, refund=z, death_tax=z, heir=z, death_B=z, death_D=z, payers=z, entries=z, exits=z, fall_through=z, gdp_index=np.cumprod(1.0 + gdp_g, axis=0), adults_k=fl['adults_k'])
     h, ms = int(theta['I-D14e']), theta['I-D8a']
-    r = rv.revenue(run, ctx.gdp0, theta['I-D7a'], ctx.rec, g, ctx.exp, c, int(theta['I-D14d']), ms, ms, h, ar.safe(T, P), theta['I-D14f'] / 100, eta=(eta := fsw.tax_eta(ctx)), fl=fl, **fs.kw(ctx))
+    r = rv.revenue(run, ctx.gdp0, lv.net(ctx.levy, theta, g, gdp_g), ctx.rec, g, ctx.exp, c, int(theta['I-D14d']), ms, ms, h, ar.safe(T, P), theta['I-D14f'] / 100, eta=(eta := fsw.tax_eta(ctx)), fl=fl, **fs.kw(ctx))
     r['P5'] = r['P5'][:, :len(ctx.rec)]                                       # the replacement rule also times the three phase-two taxes (r['repl']); the incidence is of the retired taxes only (216c)
     fill, ok, one = r['fill'], ~r['unfilled'], np.ones(P, int)
     lo = {'transition': one, 'short': fill + 1, 'long': 51 * one}
