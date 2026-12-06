@@ -39,6 +39,11 @@
   "name": "replaced revenue D",
   "ref": "model-specs/metrics.md M1"
  },
+ "D5_n10_m8": {
+  "definition": "The stall detector that holds the cuts when 8 of the last 10 yearly five-year wealth-growth readings are below 0.5%. The best detector of 272c: the hold is on in 13% of no-stall path-years.",
+  "name": "D5_n10_m8",
+  "ref": "results/stall-detector/report.md"
+ },
  "DH1a": {
   "definition": "UK top wealth shares: the share held by the top 1 and the top 10 per cent, latest year with its range. A fact from the data, not a model result.",
   "name": "UK top wealth shares, latest year with its range",
@@ -73,6 +78,31 @@
   "definition": "The surplus is used for an extra cut only if L would still meet its new target afterwards.",
   "name": "extra cut: only if L stays at target (E3)",
   "ref": "model-specs/swf-redesign.md section 6"
+ },
+ "FR1": {
+  "definition": "Funding-ratio rule FR1: a step is taken when the cover of committed replacement (long reserve plus expected receipts, over 10 years, against committed replacement) is at least 1.2; otherwise held. It behaves like G1.",
+  "name": "FR1, funding ratio over 10 years",
+  "ref": "results/funding-ratio/report.md (263c)"
+ },
+ "FR2": {
+  "definition": "Funding-ratio rule FR2: as FR1 over 20 years, margin 1.2.",
+  "name": "FR2, funding ratio over 20 years",
+  "ref": "results/funding-ratio/report.md (263c)"
+ },
+ "FR3": {
+  "definition": "Funding-ratio rule FR3: as FR2 with margin 1.5. With FR4 it reaches zero fund failure at x 3 in A1 and A2, at a cost in the tail.",
+  "name": "FR3, funding ratio with margin 1.5",
+  "ref": "results/funding-ratio/report.md (263c)"
+ },
+ "FR4": {
+  "definition": "Funding-ratio rule FR4: as FR2 with expected growth cut by one standard deviation of the trailing growth.",
+  "name": "FR4, funding ratio with a growth haircut",
+  "ref": "results/funding-ratio/report.md (263c)"
+ },
+ "FR5": {
+  "definition": "Funding-ratio rule FR5: FR2 together with the pace governor G1.",
+  "name": "FR5, funding ratio with G1",
+  "ref": "results/funding-ratio/report.md (263c)"
  },
  "G1": {
   "definition": "A council rule: the step is scaled by g in 0 to 1, with g = 1 only when L over L* is at least 1.5 and the forecast of L three years ahead stays above p times L*; g rises back by 0.25 a year. It only slows or stops.",
@@ -429,10 +459,40 @@
   "name": "short reserve S",
   "ref": "model-specs/swf-redesign.md section 3"
  },
+ "S1": {
+  "definition": "Stall rule S1: the five-year growth of payer wealth over GDP (three-year ends) below 0.5% holds every new step and raises the plan length n from 3 to 4; it resumes after growth above 1% for 3 years running.",
+  "name": "S1, stall detector",
+  "ref": "results/council-stall/stall.py (256c)"
+ },
+ "S2": {
+  "definition": "Stall rule S2: net receipts over GDP less revenue replaced have fallen for 3 years running and the long reserve is under 1.5 times its target: hold; resume after a rise for 2 years running.",
+  "name": "S2, receipts slope",
+  "ref": "results/council-stall/stall.py (256c)"
+ },
+ "S3": {
+  "definition": "Stall rule S3: during a stall new cuts stop and phase two stays frozen until 5 years after the stall has cleared, so phase one is released first. The brief's change to the waterfall's draw order is not implemented.",
+  "name": "S3, reserve first",
+  "ref": "results/council-stall/stall.py (256c)"
+ },
+ "S4": {
+  "definition": "Stall rule S4: G1 together with S1 and S3. The only stall rule run at 1,000 paths.",
+  "name": "S4",
+  "ref": "results/council-stall/stall.py (256c)"
+ },
+ "S5": {
+  "definition": "Stall rule S5: the step is x times a factor f that halves each year growth is below 0.5% and doubles back each year it is not, never above 1.",
+  "name": "S5, smoothed pace",
+  "ref": "results/council-stall/stall.py (256c)"
+ },
  "T(q)": {
   "definition": "The first year in which the share q of a group of taxes (the six, or all nine), weighted by receipts, has been replaced. Median with p10 to p90 over the paths that reach it.",
   "name": "replacement time T(q)",
   "ref": "model-specs/swf-redesign.md section 9; model-specs/metrics.md P8"
+ },
+ "WFR": {
+  "definition": "Paper 19: it compares the taxpayer's welfare cost of the WDT with other tax systems at equal expected revenue. 259c rebuilt its numbers from first principles in a stand-alone one-asset model.",
+  "name": "WFR, the taxpayer welfare paper",
+  "ref": "results/welfare-check/report.md (259c)"
  },
  "all nine": {
   "definition": "The six taxes plus income tax, NICs and VAT, which are replaced in a second phase once the six are done.",
@@ -448,6 +508,11 @@
   "definition": "Share of paths in which a reserve is below its target in the year (or, for the empty line, at zero). The targets are S* for the short reserve and L* for the long reserve.",
   "name": "share of paths below target",
   "ref": "results/screening/report_series3.md"
+ },
+ "council": {
+  "definition": "The set of rules that slow or stop the yearly replacement of taxes by the wealth tax when the long reserve or wealth growth falls short: the pace governor G1 and the stall hold. A council never speeds up the plan.",
+  "name": "council",
+  "ref": "results/council-two/report.md (253c); results/council-stall/report.md (256c)"
  },
  "cover": {
   "definition": "The balance at the start of the year divided by that year's gross refunds due: years of this year's refunds the balance would pay. A one-year stress ratio, not a solvency guarantee.",
@@ -513,6 +578,11 @@
   "definition": "Thin lines for 25 of the 200 paths on the five full-path points: illustrations, not a tail sample.",
   "name": "illustrative paths",
   "ref": "results/screening/report.md"
+ },
+ "levy": {
+  "definition": "The corporate levy: a charge on companies, as a share of GDP, that pays into the fund. The register holds it at 2.82% of GDP. 270c varied its size, its start and its form.",
+  "name": "corporate levy",
+  "ref": "results/corporate-levy/report.md"
  },
  "limit case": {
   "definition": "A case shown to mark an extreme, not a recommended or central setting (E1).",
@@ -669,15 +739,35 @@
   "name": "the six taxes",
   "ref": "model-specs/metrics.md M1e"
  },
+ "stall hold": {
+  "definition": "A council rule that holds every new tax cut while a stall in payer wealth growth is detected (the five-year growth of payer wealth over GDP below 0.5% a year), and resumes after growth is above 1% for three years running. The 5-year detector fires in about every path, which is why completion is late.",
+  "name": "stall hold",
+  "ref": "results/council-stall/report.md (256c, rule S1)"
+ },
+ "success": {
+  "definition": "The share of paths with no unmet committed replacement in any year (the same as political success). A rule that holds steps has fewer commitments to miss, so read it beside delivered replacement. The 75% line is a screening line.",
+  "name": "success",
+  "ref": "results/council-stall/report.md (256c); results/council-scenario/report.md (268c)"
+ },
  "tax mix": {
   "definition": "Total tax over GDP and its split by head: wealth tax net of refunds, corporate levy, fund income, the nine existing taxes and the rest.",
   "name": "tax mix",
   "ref": "results/screening/report.md"
  },
+ "theta": {
+  "definition": "The share of the market price of the asset's risk that is charged to the state's receipts when they are valued. At theta 0 receipts are valued at the safe 1%; at theta 1 at full market price.",
+  "name": "theta",
+  "ref": "results/welfare-risk/report.md"
+ },
  "tolerant zone": {
   "definition": "The range of declaration ratios where M7 is under 2 percentage points in absolute value: declaring a little more or less than the truth changes the net tax by less than that.",
   "name": "tolerant zone",
   "ref": "model-specs/metrics.md M7"
+ },
+ "trim": {
+  "definition": "A cut in the tax rate once the six taxes are fully replaced, applied by a rule that scales the rate by a multiplier with a floor of 0.25. 265c tested five trim rules.",
+  "name": "rate trim",
+  "ref": "results/rate-trim/report.md"
  },
  "trough": {
   "definition": "The lowest value over the 100 years and the year it falls.",
@@ -688,6 +778,11 @@
   "definition": "The part of refunds due left unpaid after S and L, in real pounds (billions). Any unpaid refund is a fund failure.",
   "name": "refunds unpaid",
   "ref": "model-specs/swf-redesign.md section 3"
+ },
+ "valve": {
+  "definition": "A re-entry valve: a rule that lets the council restore a replaced tax step when the reserve runs short. 269c tested seven designs (V1 to V3, restoring 25% or 50%).",
+  "name": "re-entry valve",
+  "ref": "results/reentry-valve/report.md"
  },
  "wealth band": {
   "definition": "A group of payers by net wealth: overall, or the wealth deciles 4 to 5, 6 to 7, 8 to 9 and D10 (the top tenth).",
