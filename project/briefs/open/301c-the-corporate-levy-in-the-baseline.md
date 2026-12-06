@@ -1,7 +1,7 @@
 # 301: The corporate levy in the baseline: the fund failure, the phase-in and the net levy to use
 
 - **Status:** ready
-- **Agent:** 3
+- **Agent:** 6
 - **Needs:** none
 - **Length:** 3
 - **Asks:** none; the recommendation at the end is for the author to confirm

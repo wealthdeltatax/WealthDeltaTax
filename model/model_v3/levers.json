@@ -16,6 +16,10 @@
   "horizon_note": "Brief 295c: the years a run covers (a whole number, 100 to 300). 100 (default) is today. The last year of a run differs from the same year of a longer run: the household arm settles its liens at the last year, and a death falling in the last year is not taxed (the walk's t < T); the years before it are equal.",
   "corporate_levy": "constant",
   "corporate_levy_note": "Brief 284c, model-specs/corporate-levy.md. constant (default): M1b is I-D7a % of GDP in every year of every path, as before. credited: M1b is the part of tau_0 times the positive market-cap gain that is held outside the UK household base (I-D7e, I-D7f), nothing in a loss year; the part inside is a credit against the households' own WDT. tranche (293c): M1b is the foreign holders' final charges, f (a tau_f + (1 - a) tau_h) times the positive market-cap gain, with the native share n credited at tau_0 (I-D7g to I-D7j, I-D7e; model-specs/corporate-levy.md). Switching the default waits for the author's reading of 285c and 293c.",
+  "threshold_path": {
+    "path": "fixed",
+    "note": "Brief 298c, core/threshold.py. fixed (default): W_min(t) is the end threshold times the index, as before. descending: W_min(t) = end threshold x index x phase(t), phase falling from w_start (a multiple of the end threshold) in year 1 to 1 after `years` years, by `shape` (log_linear, slow_early, slow_late). A line enters in the first year its wealth is at or above the threshold, taxed on that year's change at the schedule's rate (no retroactive tax); the schedule's anchor is W_min(t). Set with path, w_start, years, shape."
+  },
   "pack_mappings": {
     "note": "Mappings that core/pack.py leaves to the caller (047c, 048c). x1_pointers and x1_skipped are written by pack/build_gbr.py; parts, groups and x2 are typed here.",
     "x1_pointers": {

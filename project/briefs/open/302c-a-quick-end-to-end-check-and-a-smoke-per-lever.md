@@ -1,7 +1,7 @@
 # 302: A quick end-to-end check inside standard-checks, and a smoke of each new lever
 
 - **Status:** ready
-- **Agent:** 2
+- **Agent:** 3
 - **Needs:** none
 - **Length:** 2
 - **Asks:** none

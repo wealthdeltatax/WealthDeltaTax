@@ -2,7 +2,7 @@
 
 - **Status:** hold
 - **Agent:** 4
-- **Needs:** 294c, 298c
+- **Needs:** 294c
 - **Length:** 3
 - **Asks:** redraft Goal and Design when 298c and 294c are merged and read; the guru does it with the author
 - **Author/date:** K. Ogata with the guru, 2026-12-06
