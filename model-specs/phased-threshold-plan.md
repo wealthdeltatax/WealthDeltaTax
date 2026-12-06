@@ -26,8 +26,20 @@ To be checked by the agent at S1 of the model brief, not assumed: whether `base.
 3. Then a study brief: calendar paths (grid of `W_hi`, N, shape), both situations, success vector (project/decisions.md, 2026-12-06), with 293c's levy regions and 294c's schedules as inputs. The triggered rule after.
 4. Then 288c is redrafted and released: the headline is read from the phased design, the fixed threshold being its limiting case.
 
-## Questions for the author
-1. Start and end: `W_hi` as a pound figure or a multiple of the median house price per adult (the register uses the latter for `W_min`)? Candidates: 20, 10 and 5 times the policy threshold.
-2. Is the end point always £150,000, or part of the swept space?
-3. Do the six taxes retire in step with the threshold (coupled) or follow revenue as now (decoupled)?
-4. Calendar first, then a council-triggered rule: agreed?
+## Rulings (author, 2026-12-06)
+1. Start: about £10 million, as a proof of concept; the system starts slowly and carefully and the threshold is lowered. This also removes much political risk. To be tested, not assumed. The start is swept (candidates £10m, £5m, £2m, £1m) and shown beside the fixed-threshold limiting case.
+2. End: £150,000 is half the price of a house (two buyers or a dependant, no mortgage), which gives the start of a moral argument for taxing people with an assured home before people who rent and are insecure. The value is swept (suggest £75,000, £150,000, £300,000, £600,000), not fixed.
+3. Coupled or decoupled retirement: the author does not know; it is a council decision. Show both, with a recommendation (below).
+4. Calendar paths first, then a council-triggered rule: agreed.
+
+## Rulings, second round (author, 2026-12-06)
+- **What the early phase is for:** the fill rate of the reserves matters more than tax replacement in this period: it is the proof of the refund guarantee. The study shows the effects as the threshold is lowered, assuming political support (no stall, no reversal).
+- **The choices belong to the council.** The threshold path, the retirement coupling, the steps: the author does not fix them. The council (taxpayer, government and public representatives) is designed to make the best decision it can over many variables and unknowns in the moment. The studies therefore map consequences under named rules and do not pick a path.
+
+## What the first phase study reports (replaces success for this phase)
+Per year and path, by threshold path: the fund's size and its fill rate (% of GDP a year and years to reach a stated reserve); the refund coverage ratio (fund against the refunds owed in a loss year, in the calm base and in a crash A1 to A4: the share of paths where a stated crash is fully refunded); the number of payers and the net WDT receipts by decile; the corporate levy's share of inflow; the bloc (296c) and the six's retirement only as a secondary row. With political support assumed, the stall detector is off and its absence is stated.
+
+## Recommendation on retirement (guru; a default for the base study, not a ruling)
+Decoupled for the base study: the six retire as cash allows (the 188g rule the repo already has), the threshold follows its calendar. Reasons: (a) it keeps the threshold path and the retirement path as two separate things, so the study can say what each does; (b) coupling hides which of the two causes a stall; (c) coupled retirement can spend ahead of cash, the failure the fund design exists to prevent. Show the coupled variant as the triggered rule of the second study: the threshold steps down only when the previous retirement milestone is met and the fund is above a floor. That is the council's real choice; the study shows both and the council decides.
+
+Two cautions. At £10m very few households pay, so the WDT raises little and the six cannot start retiring from it: the early years are carried by the corporate levy (293c) alone, which makes 293c's regions the first thing to read. And from £10m to £150,000 the threshold falls by a factor of about 67 (4.2 in ln W): the shape and length of the path matter more than its two ends, so the grid must include slow-early and slow-late paths and report revenue and the bloc by decade.
