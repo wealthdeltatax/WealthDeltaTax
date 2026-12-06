@@ -60,4 +60,22 @@ Whether the fund's retained transfer counts in a household's position: leave it 
 - **Not run:** unit tests (Actions only; `standard-checks` on the pull request).
 - **State:** pushed. Unverified: the driver and tables were never run (Actions only): the first read may show a shape or name error.
 - **Resume:** branch `code/296-beneficiary-bloc`, first action `git fetch origin main`
+- **S3 run read (code, 2026-12-06):** 47679270079 green (commit 6070b50, 1,000 paths by three seeds); S4 done: `results/beneficiary-bloc/{report.md,tables.md}`; the csv stay in the artifact.
 <!-- progress:end -->
+
+### Change report
+```
+Change report
+- Task: 296c, the beneficiary bloc: a household net-position output
+- Files changed: model/model_v3/core/support.py (support.bloc, support.first_pass, append-only), tests/model/model_v3/test_support.py (four tests), model-specs/metrics.md (M16), metrics.json and the register count 56 to 57, results/beneficiary-bloc/ (run.py, tables.py, report.md, tables.md), .github/workflows/beneficiary-bloc.yml; this brief. outputs.yml unchanged (no manifest id).
+- What is different now: the bloc share by year, the first year above 50%, held and fell-back shares, the "half" measure, by decile, six and nine, both situations, scenario none and A1 to A4. The bloc passes 50% in year about 17 (a) and 17 (b), long before half the six are replaced (38 and 23); 93 to 100% of paths fall back later, 0 to 6% hold to year 100; the six alone never reach "half"; the nine reach it in year 58.5 (a) and 35 (b).
+- New or changed interfaces: support.bloc, support.first_pass; metrics row M16.
+- Acceptance criteria: no existing output changes (0 differences) and the unit tests pass: met by design, tests on `standard-checks` of the pull request: started, not read. Bloc share by year, first year above 50%, held and fell-back shares, both situations, six and nine, with run ids, brief and commit: met. Definition and incidence limits in metrics.md: met.
+- Deviations from the brief: the early check failed (payer share 50%, not about 1%); the author chose independence of wealth and income; the first run (47671173519) is invalid; the bloc is computed in the study driver from raw, not as a GROUPS member; "half" added at the author's request; csv not printed.
+- Risks / follow-ups: the bloc is mostly the non-payer half under independence; a joint income-by-wealth table would change the payer half; the 50% line equals the non-payer share, so falling back is frequent.
+- Instruction friction: the brief's premise (payers about 1%) was wrong for this base; costed one invalid run (about 15 minutes of wall).
+- Verification: check_agent_docs.py run locally (exit 0); study runs 47673125255 and 47679270079 green and read; standard-checks on the pull request: started, not read.
+- Overview sections likely needing an update: success vector (the beneficiary bloc part); the metrics list (M16).
+- Commit / branch: code/296-beneficiary-bloc; PR below.
+```
+

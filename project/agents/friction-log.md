@@ -62,3 +62,9 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Happened: the brief lists six levels and accepts five, and levels from 2.0 up cannot be built (the multiplier passes the 249c top-rate cap, I1 fails); a first version scaling tau_0 alone could not set M2 either. The first stage-1 run and a rerun were spent finding this.
 - Cost: one extra 200-path run (about 9 minutes of wall) and a result that stops at M2 1.5.
 - Suggest: a brief that names rates above the current schedule says which part of the schedule moves and checks that the cap allows it.
+
+### 2026-12-06 · 296c · code
+- Instruction: brief 296c Inputs and early check, "payers about 1% under the 150,000 pound policy threshold".
+- Happened: the base's payer share is 50% (every line from D6 up is over the threshold), the first run put payers in decile 10 and was invalid; the author chose independence.
+- Cost: one invalid run and a rewrite of `bloc`.
+- Suggest: a brief that states a base quantity says where to read it, and the guru checks it against the base before writing.
