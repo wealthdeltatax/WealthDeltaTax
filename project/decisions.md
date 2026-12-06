@@ -2,6 +2,10 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-06 (night): rough-run folded into standard-checks (302c)
+- Finding: `rough-run` (`run.py --size rough`: 20 paths, one grid point, level1 and map) is a manual dispatch the agent waits for; its job takes 27 to 61 seconds, always passed in the five runs read; it runs only default levers, so it does not exercise a brief's new lever; its second dispatch cancels `standard-checks` on the branch, which is why runs read cancelled.
+- 302c (agent 2): the rough run becomes a step of `standard-checks`; `run.py --lever name=value`; a committed `lever_smoke.json` with a 2-path run of each non-default lever. When it merges the guru edits `AGENTS.md` Finishing and Tests (nobody dispatches or waits for `rough-run`), the handover, the brief template and the code guide.
+
 ## 2026-12-06 (night): corporate levy rulings; briefs 300c and 301c
 - Corporate levy: no refund and no carry-forward in a loss year (symmetry does not apply to it); scaled and phased with corporation tax and business rates (and what the council agrees) during phase 1, so not full from day 1. The simplifications (timing of reclaim, company-chosen `tau_prov`, unlisted, unattributed native) are incidental; the money is in `tau_f` and `tau_h` on foreign and unidentified ownership.
 - 300c (agent 2): transition burden, the size of a household's net position (peak, cumulative, years in burden, the rebate-sized figure; no compensation design). 301c (agent 3): where the 33 to 37% fund failure comes from (pace, loss-year runs or the pace rule), the levy phase-in lever, and the net levy points a baseline should report, with a recommendation. 288c still needs 294c and 295c; the guru adds 300c and 301c to its `Needs` and redrafts it.
