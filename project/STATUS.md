@@ -10,8 +10,8 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | free |  |
-| Agent 3 | 295c (Extend the horizon past 100 years) |  |
+| Agent 2 | 300c (Transition burden) | 302c |
+| Agent 3 | 295c (Extend the horizon past 100 years) | 301c |
 | Agent 4 | 294c (Relax the burden cap) | 299c |
 | Agent 5 | 298c (A threshold that descends over time) |  |
 | Agent 6 | 288c (The headline baseline run and the headline…) |  |

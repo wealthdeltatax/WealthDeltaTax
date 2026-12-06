@@ -57,3 +57,10 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Cost: one stop for a ruling, one failed job, one extra run (a 70-minute chunk 5,000 at one worker).
 - Suggest: a brief naming a larger batch than any stored run says its memory per worker or tells the agent to split by worker count.
 - Status: open (one entry; 295c measures memory per worker at 300 years)
+
+### 2026-12-06 · 295c · code
+- Instruction: brief 295c Open questions, "if a component cannot run past 100 years without a model change beyond horizon handling, stop at S1 and report what".
+- Happened: the audit found no fixed 100 in the core, but two checks written with absolute tolerances (`arm.py` pension balance 1e-12; `household.py` account gap 1e-9) stopped 200- and 300-year runs once balances reached 1e4 (year 199; situation b at 200 paths), found one study run at a time. Each needed a ruling and a rerun; my own syntax error in the first fix cost a further run.
+- Cost: four study runs and two stops for a ruling; a search of the code for absolute tolerances (`> 1e-`) at S1 would have listed both.
+- Suggest: a brief that lengthens a run lists the absolute tolerances in the checks that run every year, as part of its audit, and asks the guru once.
+- Status: open (one entry)

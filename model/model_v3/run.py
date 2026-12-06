@@ -73,7 +73,7 @@ def run_point(ctx, inp, pt, named, man, n1, n2p, seed, w=1, parts=PARTS, paths=F
     st, cap = rt.streams(seed), {}
     with U.capping(cap):   # a comparator that cannot raise its target stays at the cap and is recorded (the first record, level 1's, stands): the point is labelled, never repaired
         smp, info = R.level1(cp, named, st['level1_paths'], n=n1, workers=w, cap=cap) if 'level1' in parts else ({}, dict(unfilled_paths=dict(S_central=0)))
-        eps = st['tornado_crn'].standard_normal((R.T, n2p)); ev = R.make_ev(cp, eps, heads=True)   # the tornado reads headlines only (151c)
+        eps = st['tornado_crn'].standard_normal((cp.years, n2p)); ev = R.make_ev(cp, eps, heads=True)   # the tornado reads headlines only (151c)
         smp.update(osw.ot1(S.tornado(ev, named, {i: cp.reg[i] for i in cp.tier1}, R.reads(cp), workers=w, same=set() if fsw.reads_paths(cp.arm) else set(R.RET.values()))) if 'tornado' in parts else {})
     ents = asm.entries(man)
     smp.update({o: {k: reduce(o, ents[o]['summary'], k[3], v) for k, v in smp[o].items()} for o in smp if ents[o]['summary'] == 'point' or o in ('OR1', 'OT1') or o in SW})
@@ -134,7 +134,7 @@ def plan_unit(g, a):
         named = waterfall_named(g, a)
         return sp.dumps(dict(header=sp.header('plan', sp.unit('plan'), common(g, a, named), a.workers), body=dict(named=sp.enc([[s, list(spec.items())] for s, spec in named.items()]))))
     c0, st = arm_ctx(g, g.pts[0], paths=False), rt.streams(a.seed)   # 221c: the map chooses the schedules on fixed gains in both settings
-    eps = st['tornado_crn'].standard_normal((R.T, g.n2p))
+    eps = st['tornado_crn'].standard_normal((c0.years, g.n2p))
     fmap, _ = S.feasibility(S.map_ev(R.make_ev(c0, eps[:, :2], only=('sweeps',)), R.make_ev(c0, eps, only=('sweeps',)), g.n2p), S.grid(g.lv), workers=a.workers)   # 197c: 2 paths, repeated
     named = S.choose(fmap, g.man['feasibility'])
     if named is None: sys.exit('no feasible schedule point under the manifest rule: nothing is chosen in its place')
@@ -159,7 +159,7 @@ def o1e_unit(g, a, plan_raw, u):
     """O1e at the first point under the market fund: the point roots and end values (`o1e-point`) or a batch of draws of one schedule (`o1e`)."""
     draws = R.draw_theta(rt.streams(a.seed)['level2_draws'], g.ctx, g.ctx.tier1, g.n2) if g.n2 else {}   # all draws, then the slice: the Latin hypercube depends on n
     named, h = unit_head(g, a, plan_raw, u, draws)
-    eps, cap, body = rt.streams(a.seed)['tornado_crn'].standard_normal((R.T, g.n2p)), {}, {}
+    eps, cap, body = rt.streams(a.seed)['tornado_crn'].standard_normal((g.ctx.years, g.n2p)), {}, {}
     evm = R.make_ev(arm_ctx(g, g.pts[0], market=True), eps, m1=True)   # the roots read the short window of M1 only (195c)
     try:
         with U.capping(cap):
