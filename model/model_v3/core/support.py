@@ -267,18 +267,20 @@ def s1_effect(on, off):
 def bloc(phi, inc, bill, income, wdt, hw, payer0, tol=1e-3, half=0.5):
     """M16 per year and path. phi (T, K, P) is the share of each tax's receipts already replaced, inc (K, 10) the pounds a household in each income decile pays of each tax (M4a's incidence), bill and
     income (10,) the decile's total tax bill and gross income, wdt (T, N, P) the in-life WDT net of refunds in pounds a household a year of the lines, hw (N,) the lines' share of households, payer0 (N,) the lines
-    at or above the threshold at the start. A household's position is the saving of its income decile less its WDT. A line that starts above the threshold or pays WDT is read in income decile 10; every other
-    household has its decile's saving (the pack has no joint income-by-wealth table). Above zero is in the bloc; exactly zero is not. Returns (T, P): share (the bloc), half (households whose saving is at
-    least `half` of their old tax bill), near0 (positions within `tol` of income from zero), net_gbp (the mean position); and dec (T, P, 10), the bloc share of each income decile."""
+    at or above the threshold at the start. A household's position is the saving of its income decile less its WDT. A line that starts above the threshold or pays WDT in the year is a payer line; the pack has no
+    joint income-by-wealth table, so wealth and income are taken as independent: every income decile holds the same share of payers, who pay their line's WDT, and the rest, who pay none. Above zero is in the
+    bloc; exactly zero is not. Returns (T, P): share (the bloc), half (households whose position is at least `half` of their old tax bill), near0 (positions within `tol` of income from zero), net_gbp (the
+    mean position); and dec (T, P, 10), the bloc share of each income decile."""
     s = np.einsum('tkp,kd->tpd', np.asarray(phi, float), np.asarray(inc, float))
     bill, income, hw, wdt = (np.asarray(x, float) for x in (bill, income, hw, wdt))
     pw = hw[None, :, None] * (np.asarray(payer0, bool)[None, :, None] | (wdt > 0))
-    rest = np.clip(0.1 - pw.sum(1), 0.0, None)                                  # the households of decile 10 that pay no WDT
-    pos = s[:, None, :, 9] - wdt
-    side = lambda a, b: np.concatenate([0.1 * a[..., :9], (rest * a[..., 9] + (pw * b).sum(1))[..., None]], -1)    # households' share of all, by decile
-    dec, hf, nr = side(s > 0, pos > 0), side(s >= half * bill, pos >= half * bill[9]), side(np.abs(s) <= tol * income, np.abs(pos) <= tol * income[9])
-    return dict(share=dec.sum(-1), half=hf.sum(-1), near0=nr.sum(-1), dec=dec / 0.1,
-                net_gbp=0.1 * s[..., :9].sum(-1) + rest * s[..., 9] + (pw * pos).sum(1))
+    non = 1.0 - pw.sum(1)                                                       # the households that pay no WDT, in every decile
+    side = lambda ok_non, ok_pay: np.stack([non * ok_non(d) + (pw * ok_pay(d)).sum(1) for d in range(10)], -1)
+    pos = lambda d: s[:, None, :, d] - wdt
+    dec = side(lambda d: s[..., d] > 0, lambda d: pos(d) > 0)
+    hf = side(lambda d: s[..., d] >= half * bill[d], lambda d: pos(d) >= half * bill[d])
+    nr = side(lambda d: np.abs(s[..., d]) <= tol * income[d], lambda d: np.abs(pos(d)) <= tol * income[d])
+    return dict(share=dec.mean(-1), half=hf.mean(-1), near0=nr.mean(-1), dec=dec, net_gbp=s.mean(-1) - (pw * wdt).sum(1))
 
 
 def first_pass(x, thr=0.5):

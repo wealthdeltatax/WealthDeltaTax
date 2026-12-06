@@ -212,8 +212,8 @@ def test_support_imports_numpy_and_kernel_only():
 INC, BILL, INCOME = np.full((1, 10), 1000.0), np.full(10, 4000.0), np.full(10, 30000.0)
 
 
-def _bloc(phi, wdt, hw=(0.9, 0.1), payer0=(False, True), **kw):
-    """Two lines: non-payers (nine deciles' households) and payers (all of decile 10), paying `wdt` a household."""
+def _bloc(phi, wdt, hw=(0.5, 0.5), payer0=(False, True), **kw):
+    """Two lines: non-payers and payers (half of the households each), the payers paying `wdt` a household."""
     return U.bloc(np.full((1, 1, 1), phi), INC, BILL, INCOME, np.array([[[0.0], [wdt]]]), np.array(hw), np.array(payer0), **kw)
 
 
@@ -225,18 +225,18 @@ def test_m16_everything_retired_and_no_wdt_is_all_in_the_bloc_and_zero_is_out():
     assert _bloc(2.0, 0.0)['half'][0, 0] == pytest.approx(1.0)                                                              # a saving of 2000 is half the bill
 
 
-def test_m16_a_top_payer_with_no_retirement_is_out_and_a_saving_larger_than_the_wdt_brings_them_in():
+def test_m16_a_payer_with_no_retirement_is_out_and_a_saving_larger_than_the_wdt_brings_them_in():
     r = _bloc(0.0, 500.0)
-    assert r['share'][0, 0] == 0.0 and r['dec'][0, 0, 9] == 0.0 and r['net_gbp'][0, 0] == pytest.approx(-50.0)
+    assert r['share'][0, 0] == 0.0 and r['dec'][0, 0].max() == 0.0 and r['net_gbp'][0, 0] == pytest.approx(-250.0)
     assert _bloc(1.0, 500.0)['share'][0, 0] == pytest.approx(1.0)
     r = _bloc(1.0, 2000.0)
-    assert r['share'][0, 0] == pytest.approx(0.9) and r['dec'][0, 0, 9] == 0.0
+    assert r['share'][0, 0] == pytest.approx(0.5) and r['dec'][0, 0].min() == pytest.approx(0.5)                           # the non-payers only
 
 
 def test_m16_the_weighted_positions_sum_to_saving_less_wdt_and_a_crossing_line_is_a_payer_from_that_year():
-    assert _bloc(0.4, 300.0)['net_gbp'][0, 0] == pytest.approx(0.9 * 400.0 + 0.1 * (400.0 - 300.0))
+    assert _bloc(0.4, 300.0)['net_gbp'][0, 0] == pytest.approx(400.0 - 0.5 * 300.0)
     q = U.bloc(np.full((1, 1, 1), 1.0), INC, BILL, INCOME, np.array([[[2000.0], [0.0]]]), np.array([0.05, 0.05]), np.array([False, False]))
-    assert q['share'][0, 0] == pytest.approx(0.95) and q['dec'][0, 0, 9] == pytest.approx(0.5)
+    assert q['share'][0, 0] == pytest.approx(0.95) and q['dec'][0, 0, 3] == pytest.approx(0.95)
 
 
 def test_m16_first_pass_held_and_fell_back():
