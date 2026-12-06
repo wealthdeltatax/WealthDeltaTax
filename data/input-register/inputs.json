@@ -1,5 +1,5 @@
 {
- "count": 324,
+ "count": 326,
  "inputs": [
   {
    "central": 5.94,
@@ -1535,6 +1535,30 @@
     "S43"
    ],
    "unit": "£bn"
+  },
+  {
+   "central": 84.1,
+   "coverage": "UK, end 2024 and 1999 to 2024",
+   "high": 175.3,
+   "id": "I-D7e",
+   "input": "Market capitalisation of UK-incorporated LSE-listed companies over GDP, start of path (corporate levy, `corporate_levy: credited`)",
+   "judgement": false,
+   "low": 63.6,
+   "nulls": {},
+   "sources": [],
+   "unit": "% of GDP"
+  },
+  {
+   "central": 30,
+   "coverage": "UK, 2024",
+   "high": 41.2,
+   "id": "I-D7f",
+   "input": "Share of the listed companies' market-cap gain that is held inside the UK household base, credited against the households' own WDT (`s_in`; corporate levy)",
+   "judgement": true,
+   "low": 11.6,
+   "nulls": {},
+   "sources": [],
+   "unit": "share of listed equity"
   },
   {
    "central": 3,
