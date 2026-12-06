@@ -1,6 +1,6 @@
 # 285: Corporate levy sensitivity: the levy rate, the listed base and the credited share at their ranges, and what the levy costs companies
 
-- **Status:** ready
+- **Status:** review (PR open)
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2
@@ -52,3 +52,22 @@ Change report as in `AGENTS.md`.
 - **Gotchas:** nothing is run locally (only `check_agent_docs.py` and `build_lane_plan.py --check`); a commit message with `[run]` starts the study. A later change to the driver changes the run only if it alters numbers: say "no effect on the run" for anything else.
 - **Not run:** everything that needs the model.
 - **State:** branch `code/285-corporate-levy-credited`, `7404b23` pushed.
+
+- **S3 done:** study 47648161003 (commit `7404b23`, success) read by 47653013283 (artifact files sha256: `tables.md` e6b01148..., `summary.json` 724078c4..., `cases.csv` 2ff654a4...). Report `results/corporate-levy-credited/report.md`; `tables.md`, `cases.csv` committed.
+
+## Implementation notes
+
+```
+Change report
+- Task: 285c, corporate levy sensitivity: the 268c headline under the credited levy, and what the levy costs companies
+- Files changed: results/corporate-levy-credited/ (run.py, tables.py, stage.json, stage1/ boundary.json checks.json tables.md, tables.md, cases.csv, report.md); .github/workflows/corporate-levy-credited.yml (the study caller); this brief
+- What is different now: the 268c headline has a second reading under the credited levy. At the central credited levy (about 0.2% of GDP gross, 0.14% net) the 75% pace falls from 23.3 to 16.7 (a) and 48.9 to 36.4 (b); fund failure at that pace is 34% (a) and 12% (b) against about 0%; the nine does not complete in a (never 100%). Only the levy rate matters across the 283r ranges; the high corner (tau 15%, MC 175.3%, s_in 11.6%) gets 19.5 and 41.5, still under the constant.
+- New or changed interfaces: none (analysis only, nothing under model/)
+- Acceptance criteria: neutral check, constant reproduces 268c: met, 0 differences (a 236 and 2, b 193 and 0). Every case of Design 1 for both situations: met (20 searches, 387 runs, ranges quoted with OA-20261205-07). Drain table for A1 to A4 and calm: met (tables.md section 4, central and high corner; the low corner and constant in the calm table). Run id, brief and commit on every figure; study by dispatch/[run], nobody waited: met.
+- Deviations from the brief: (1) the levy's return is shocked with A1 to A4 (shocked rows main, unshocked in brackets): 268c's scenarios do not touch the return the levy reads. (2) Adverse-scenario drain tables are given for central and the high corner, not all ten cases. (3) "no levy" added by the brief; x grid extended to 1 as asked: no case needed it below 10.
+- Risks / follow-ups: fund failure at the credited boundary (34% a, 12% b) is not what the 75% line tests; a joint rule would lower the pace. The net-share mean at decade 90 (central, a) is distorted by near-zero denominators: use medians. Ask for the author: whether the default corporate_levy becomes credited (this says it cuts the pace by about a quarter and the nine does not finish in a).
+- Instruction friction: none new (asked: the read and study workflows worked as documented).
+- Verification: local, only check_agent_docs.py and build_lane_plan.py --check. Actions: boundary search 47646139086 (a94f7c8) read; final study 47648161003 (7404b23) read by 47653013283. Later commits touch the brief and report only: no effect on the run.
+- Overview sections likely needing an update: corporate levy status; 268c headline caveat
+- Commit / branch: code/285-corporate-levy-credited, PR below
+```
