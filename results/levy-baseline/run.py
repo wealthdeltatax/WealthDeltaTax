@@ -65,17 +65,17 @@ def one(job):
     idx = np.where(ff)[0]
     y = yr[idx].astype(int)
     row['first_year'] = y.tolist()
-    Ls = np.array([L[yy - 2, p] if yy >= 2 else 0.0 for p, yy in zip(idx, y)])
-    Lts = np.array([Lt[yy - 2, p] if yy >= 2 else Lt[0, p] for p, yy in zip(idx, y)])
+    Ls = np.array([L[yy - 2, p] if yy >= 2 else 0.0 for p, yy in zip(idx, y)], dtype=float)
+    Lts = np.array([Lt[yy - 2, p] if yy >= 2 else Lt[0, p] for p, yy in zip(idx, y)], dtype=float)
     row['L_start_empty'] = int((Ls <= EPS).sum())
     row['L_start_below'] = int(((Ls > EPS) & (Ls < Lts - EPS)).sum())
     row['L_start_at_or_above'] = int((Ls >= Lts - EPS).sum())
     row['fail_year_is_loss'] = int(sum(loss[yy - 1, p] for p, yy in zip(idx, y)))
     run_w = {}
     for w in WINDOWS:
-        run_w[w] = np.array([bool(loss[max(yy - 1 - w, 0):yy - 1, p].any()) for p, yy in zip(idx, y)])
+        run_w[w] = np.array([bool(loss[max(yy - 1 - w, 0):yy - 1, p].any()) for p, yy in zip(idx, y)], dtype=bool)
         row[f'loss_run_{w}'] = int(run_w[w].sum())
-    before = np.array([(fill[p] == 0) or (yy < fill[p]) for p, yy in zip(idx, y)])
+    before = np.array([(fill[p] == 0) or (yy < fill[p]) for p, yy in zip(idx, y)], dtype=bool)
     row['before_fill'] = int(before.sum())
     row['never_filled'] = int((fill[idx] == 0).sum())
     row['refund_first'] = int(sum((ru[p] > 0) and (cu[p] == 0 or ru[p] <= cu[p]) for p in idx))
