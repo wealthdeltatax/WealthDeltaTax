@@ -18,7 +18,7 @@ ctx, th, gr, gd = m.context(SEED, 10_000)
 g, gg = np.asarray(gr)[:, :A.paths], np.asarray(gd)[:, :A.paths]
 T, P = g.shape
 need = ('I-D7a', 'I-D7b', 'I-D7e', 'I-D7f')
-rows = {k: float(th[k]) for k in need}
+rows = {k: float(th[k]) if k in th else float(ctx.reg[k].central) for k in need}      # I-D7b is not in the run's theta: the register's central value
 dec = [(a, a + 10) for a in range(0, T, 10)]
 q = lambda x: [float(np.percentile(x, 10)), float(np.median(x)), float(np.mean(x)), float(np.percentile(x, 90))]
 
