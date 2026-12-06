@@ -52,6 +52,27 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** / **Next:** / **Decisions:** / **Gotchas:** / **Not run:** / **State:** (pushed commit)
+- **Done:** S1, S2, S3: M17, `support.burden`, tests, driver, caller, tables, report; runs read (200 paths 47705825124, 1,000 paths 47706073990); report at `results/transition-burden/report.md`; change report below.
+- **Next:** pull request; the guru or the author merges once `standard-checks` on the pull request is green.
+- **Decisions:** in burden is strictly positive; payer half = lines above the threshold at the start or paying WDT in any year; the rebate-sized figure is the largest yearly aggregate burden of the worst decile (the brief's mean peak x payers is kept as an upper bound and is not a rebate size).
+- **Gotchas:** the first 200-path run lost its artifact to a tables.py bug (study step green); the sandbox cannot download artifacts, so the csv files are only in the run's artifact.
+- **Not run:** all tests except `rough-run` (Actions only; `standard-checks` on the pull request is their first run).
+- **State:** see the latest pushed commit on `code/300-transition-burden`.
 - **Resume:** branch `code/300-transition-burden`, first action `git fetch origin main`
 <!-- progress:end -->
+
+### Change report
+```
+Change report
+- Task: 300c Transition burden: the size of a household's net position, by year
+- Files changed: model-specs/metrics.md (M17); data/input-register/metrics.json (regenerated); model/model_v3/core/support.py (`burden`, append); tests/model/model_v3/test_support.py (three M17 tests); tests/model/data/test_build_metrics.py (count pin 57 to 58); results/transition-burden/{run.py,tables.py,tables.md,report.md}; .github/workflows/transition-burden.yml; this brief
+- What is different now: M17 exists as an output: the share of households in burden, the mean burden, peak, cumulative, years in burden, the share never in burden, by income decile and for the payers, for the six and the nine; nothing existing changes
+- New or changed interfaces: `support.burden(phi, inc, income, wdt, hw, payer0)`; no setting
+- Acceptance criteria: no existing output changes: `burden` is a new function, nothing existing is edited (not exercised by a model test here; `standard-checks` on the PR); tests: written, not run locally; peak, cumulative, years in burden, share ever in burden by decile and payers, six and nine, both situations, scenario none and A1 to A4: met (`report.md`, `tables.md`; csv in the artifact); rebate-sized figure for (a) and (b): met, with the caveat that the brief's literal form (mean peak x payers) is an upper bound and not a rebate size, so the largest yearly aggregate of the worst decile is the headline (2.6 / 2.4% of GDP in (a), 6.8 / 6.3% in (b), six / nine); limits stated beside every table: met; early check: met (largest excess over the zero band 9e-16, 0 outside, 60 run and set cells)
+- Deviations from the brief: the brief's "peak burden x payers" is reported but not used as the rebate size (reason above); metrics.json count pin edited in a test file the brief names ("the register count pin if the tests demand it")
+- Risks / follow-ups: peaks in situation (b) exceed 100% of a decile's income because the wealthiest payer lines are spread over every income decile (independence); a joint income-by-wealth table would change that; the csv files are not committed (artifact only)
+- Instruction friction: none
+- Verification: rough-run 47706749819 read, rough-run job success; timing-check started, not read; study runs: 47705668700 (first 200-path run, study green, tables step failed, no artifact), 47705825124 (200 paths, read, green), 47706073990 (1,000 paths x 3 seeds, read, green, tables.md sha256 f8e7e1f73b99fabc2f2fc7e2b19a661c1b4d6fab99082a429e4061ecc8ed1e1d); standard-checks on the PR: started, not read
+- Overview sections likely needing an update: the metric register (M17), the supporting-metrics line of STATUS
+- Commit / branch: code/300-transition-burden, PR below
+```
