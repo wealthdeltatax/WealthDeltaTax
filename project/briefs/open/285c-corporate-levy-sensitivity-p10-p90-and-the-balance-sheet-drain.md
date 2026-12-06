@@ -2,7 +2,7 @@
 
 - **Status:** ready
 - **Agent:** 2
-- **Needs:** 284c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** whether the default `corporate_levy` becomes `credited`, once this reads
 - **Author/date:** K. Ogata with the guru, 2026-12-05

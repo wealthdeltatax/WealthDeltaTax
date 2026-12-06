@@ -2,7 +2,7 @@
 
 - **Status:** ready
 - **Agent:** 4
-- **Needs:** 284c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** which point on the curve the author takes as the headline rate (read the report, then choose)
 - **Author/date:** K. Ogata with the guru, 2026-12-05

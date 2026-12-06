@@ -2,7 +2,7 @@
 
 - **Status:** hold; the author's rulings in Asks come first, then the run
 - **Agent:** 6
-- **Needs:** 280c, 284c, 285c, 286c, 292c
+- **Needs:** 285c, 286c
 - **Length:** 2
 - **Asks:** (1) the claim: the six taxes or all nine, and the share of paths the author calls defensible (the 75% line is a screening line); (2) the phase-two pace (277c: none chosen); (3) the net effective rate, a point on 286c's curve; (4) whether the default levy is `credited` (285c); (5) the completion time to quote: median, P90 or the never-share; (6) the pounds base: the pack's base-year GDP of £2,211.48bn (dated 2020 to 2022, 287c) or a current GDP such as ONS 2025 at £3,044.6bn. Delete each when answered.
 - **Author/date:** K. Ogata with the guru, 2026-12-05
