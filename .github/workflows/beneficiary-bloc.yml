@@ -1,0 +1,26 @@
+# 296c: the beneficiary bloc of 268c's council case (results/beneficiary-bloc/). A study run: starts by dispatch or a [run] commit.
+name: beneficiary-bloc study (296c)
+run-name: ${{ inputs.by || 'code' }} 296c beneficiary-bloc study
+on:
+  push:
+    branches: ['code/296-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      paths: {description: 'Paths a run', default: '200'}
+      seeds: {description: 'Seeds, comma separated', default: '20261118'}
+concurrency:
+  group: study-296c-${{ github.ref }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    # A push starts the run only with [run] in the head commit message; a push without it starts nothing.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 296c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/beneficiary-bloc/run.py --workers {nproc} --paths ${{ inputs.paths || '200' }} --seeds ${{ inputs.seeds || '20261118' }} --out out
+      tables: results/beneficiary-bloc/tables.py out
+      out_dir: out
+      artifact: beneficiary-bloc-results
