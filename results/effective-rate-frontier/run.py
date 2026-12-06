@@ -13,12 +13,13 @@ Stages (from the repo root, NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/ef
   calib    lam for each (situation, ratio, target M2) on CALIB_PATHS paths: calib.json
   grid     every (situation, ratio, levy, target, phase-two pace) at every x of 268c's grid, GRID_PATHS paths: cells.jsonl (one row per cell, written as it finishes) and grid.json (the run record)
   all      checks, calib, grid (the study run)
+  stage2   the cells of stage2_cells.json (written by stage 1: the three x nearest each 75% boundary, lam as calibrated) at STAGE2_PATHS paths by three seeds (SEED, SEED+1, SEED+2): cells2.jsonl, one row per cell and seed, and grid2.json
 --smoke cuts the paths to 40 and the grids, to test the code."""
 import sys, json, time, argparse, importlib.util, os, subprocess, multiprocessing as mp
 
 sys.path.insert(0, 'model')
 ap = argparse.ArgumentParser()
-ap.add_argument('stage', choices=('checks', 'calib', 'grid', 'all'))
+ap.add_argument('stage', choices=('checks', 'calib', 'grid', 'all', 'stage2'))
 ap.add_argument('--workers', type=int, default=1)
 ap.add_argument('--out', default='out')
 ap.add_argument('--smoke', action='store_true')
@@ -45,6 +46,8 @@ SEED = 20261118
 SM = ARGS.smoke
 CALIB_PATHS = 40 if SM else 200
 GRID_PATHS = 40 if SM else 200
+STAGE2_PATHS = 40 if SM else 1_000
+SEEDS = tuple(SEED + i for i in range(3))
 CHECK_PATHS = 40 if SM else 1_000
 TARGETS = (1.5, 3.0) if SM else (1.0, 1.5, 2.0, 3.0, 4.0, 5.0)                 # mean M2 in the short window, % of wealth a year (the brief lists six; its acceptance line says five)
 RATIOS = (0.5, 1.0) if SM else (0.5, 0.25, 1.0)
@@ -105,10 +108,10 @@ def spec_for(ratio):
     return dict(SPEC0, ratio=float(ratio))
 
 
-def core(sit, n_paths, council, x, spec, levy, p2=None, lam=1.0, force_mu=False):
+def core(sit, n_paths, council, x, spec, levy, p2=None, lam=1.0, force_mu=False, seed=None):
     """One run on the first n_paths of the 10,000 drawn; levy 'credited' or 'constant'; p2 'par', 'm0.5', 'm1.0' or None (the register's I-D8p); lam the rate multiplier (1 passes no `mu`, as 268c, unless force_mu).
     `council_two`'s rate hook skips a call whose length is not a multiple of the paths and counts it in ODD: a count above 0 with lam not 1 means the multiplier was not applied, and the run raises."""
-    ctx, th, gr, gd = cs.context(SEED, cs.N_ALL)
+    ctx, th, gr, gd = cs.context(SEED if seed is None else seed, cs.N_ALL)
     cs.set_sit(sit, ctx)
     _Runner.LEVY['cfg'] = dict(tau=TAU_LEVY) if levy == 'credited' else None
     _Rows.EXTRA = {} if p2 is None else {'I-D8p': p2_value(p2, ctx)}
@@ -284,9 +287,44 @@ def grid(cal):
                    situations=list(cs.SIT), wall_s=round(time.time() - t0)), open(f'{ARGS.out}/grid.json', 'w'), indent=1)
 
 
+# ---- stage 2 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+def _cell2(job):
+    sit, ratio, levy, target, p2, x, lam, seed = job
+    t0 = time.time()
+    row = dict(sit=sit, ratio=ratio, levy=levy, target_M2=target, p2=p2, x=float(x), lam=lam, seed=seed)
+    try:
+        raw, hk = core(sit, STAGE2_PATHS, cs.COUNCIL, float(x), spec_for(ratio), levy, p2, lam=lam, seed=seed)
+        row.update(metrics(raw, hk))
+        row['error'] = None
+    except Exception as e:
+        row['error'] = f'{type(e).__name__}: {str(e)[:200]}'
+    row['wall_s'] = round(time.time() - t0, 1)
+    print('cell2', sit, ratio, levy, target, p2, f'x {x:g}', 'seed', seed, 'success', row.get('success'), row['error'] or '', flush=True)
+    return row
+
+
+def stage2():
+    here = os.path.dirname(os.path.abspath(__file__))
+    sets = json.load(open(os.path.join(here, 'stage2_cells.json')))
+    for sd in SEEDS:
+        cs.context(sd, cs.N_ALL)                                                 # the draws, before the fork
+    jobs = [(c['sit'], c['ratio'], c['levy'], c['target_M2'], c['p2'], x, c['lam'], sd) for c in sets for x in c['x'] for sd in SEEDS]
+    t0, n = time.time(), 0
+    with open(f'{ARGS.out}/cells2.jsonl', 'w') as f:
+        for row in pool_map(_cell2, jobs, unordered=True):
+            f.write(json.dumps(row) + '\n')
+            f.flush()
+            n += 1
+    json.dump(dict(brief='286c', stage=2, commit=commit(), seeds=list(SEEDS), paths=[0, STAGE2_PATHS], draw=cs.N_ALL, cell_sets=len(sets), cells=n, tau_levy=TAU_LEVY, shape=SPEC0,
+                   stage1_input='results/effective-rate-frontier/stage2_cells.json (stage 1, run 47648930696, commit 320b221)', wall_s=round(time.time() - t0)), open(f'{ARGS.out}/grid2.json', 'w'), indent=1)
+
+
 if __name__ == '__main__':
     os.makedirs(ARGS.out, exist_ok=True)
     cal = None
+    if ARGS.stage == 'stage2':
+        stage2()
+        sys.exit(0)
     if ARGS.stage in ('checks', 'all'):
         checks()
     if ARGS.stage in ('calib', 'grid', 'all'):
