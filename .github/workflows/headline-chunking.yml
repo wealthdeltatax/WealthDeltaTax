@@ -1,0 +1,76 @@
+# 292c: the council `full` stage at chunk 1,000 and chunk 5,000 (10,000 paths, both situations), then the byte comparison. A study run, not a check: it starts by dispatch or a [run] commit on code/292-*; a plain push starts nothing.
+# First run 47634615195: chunk 5,000 with 4 workers on one job was killed (runner shutdown signal, about 2 minutes in: memory). Second start: a commit with [run] [only5000] runs chunk 5,000 at 1 worker, one job per situation,
+# and compares it with the chunk-1,000 artifact of run 47634615195 (the same code for the study: only this workflow file and the wrapper's --sits option differ).
+name: headline-chunking study (292c)
+run-name: ${{ inputs.by || 'code' }} 292c headline-chunking study
+on:
+  push:
+    branches: ['code/292-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-292c-${{ github.ref }}-${{ contains(github.event.head_commit.message, '[only5000]') }}
+  cancel-in-progress: false          # a cancel would lose the run
+permissions:
+  contents: read
+  actions: read
+jobs:
+  chunk1000:
+    if: github.event_name == 'workflow_dispatch' || (contains(github.event.head_commit.message, '[run]') && !contains(github.event.head_commit.message, '[only5000]'))
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 292c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/headline/chunking.py run --size 1000 --workers {nproc} --out out
+      out_dir: out
+      artifact: headline-chunk-1000
+  chunk5000a:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 292c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/headline/chunking.py run --size 5000 --sits a --workers 1 --out out
+      out_dir: out
+      artifact: headline-chunk-5000-a
+  chunk5000b:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 292c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/headline/chunking.py run --size 5000 --sits b --workers 1 --out out
+      out_dir: out
+      artifact: headline-chunk-5000-b
+  compare:
+    name: 'byte comparison'
+    needs: [chunk1000, chunk5000a, chunk5000b]
+    if: ${{ !cancelled() && needs.chunk5000a.result == 'success' && needs.chunk5000b.result == 'success' && (needs.chunk1000.result == 'success' || needs.chunk1000.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install numpy==2.5.3
+      - uses: actions/download-artifact@v4
+        with:
+          name: headline-chunk-1000
+          path: c1000
+          run-id: ${{ needs.chunk1000.result == 'skipped' && '47634615195' || github.run_id }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with: {name: headline-chunk-5000-a, path: c5000a}
+      - uses: actions/download-artifact@v4
+        with: {name: headline-chunk-5000-b, path: c5000b}
+      - name: Compare every array, byte for byte
+        shell: bash
+        env: {NPY_DISABLE_CPU_FEATURES: X86_V4}
+        run: |
+          python -I results/headline/chunking.py compare c1000 c5000a c5000b --out proof | tee proof.log
+          { echo '### 292c chunk proof'; echo '```'; tail -3 proof.log | cut -c1-400; echo '```'; echo "commit: $(git rev-parse --short HEAD)"; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: headline-chunk-proof, path: proof, if-no-files-found: warn}

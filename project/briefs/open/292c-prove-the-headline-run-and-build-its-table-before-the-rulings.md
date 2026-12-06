@@ -51,6 +51,26 @@ None. If 280c's ruling changes the kernel after the proof, the proof is rerun on
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** / **Next:** / **Decisions:** / **Gotchas:** / **Not run:** / **State:** (pushed commit)
-- **Resume:** branch `code/292-chunk-proof`, first action `git fetch origin main`
+- All three stages done; the change report is below. State: branch `code/292-chunk-proof`, pull request 77 opened; `standard-checks` run 47642978637 started, not read.
+- Resume: branch `code/292-chunk-proof`, first action `git fetch origin main`
 <!-- progress:end -->
+
+```
+Change report
+- Task: 292c, prove the headline run is chunk-independent and build its table. READY TO MERGE once standard-checks on the pull request is green (the two new tests have not run on Actions).
+- Files changed: results/headline/ (tables.py, layout.md, chunking.py, dry-run/); results/council-scenario/chunk-proof-292c.md; results/final-run/2026-11-29-run2/validation.md; tests/project/test_repo_guards.py, decisions_headings.txt; .github/workflows/headline-chunking.yml; project/agents/friction-log.md; this brief.
+- What is different now: the 10,000-path council is proved chunk-independent (1,000 against 5,000, byte for byte); a headline table builder with a fixed layout exists; two guards catch an empty file under results/final-run/ and a lost decisions.md heading.
+- New or changed interfaces: tables.py INPUT... [--lines --run --lines-run --out --status]; chunking.py run --size N [--sits] / compare A B...; workflow headline-chunking.yml (dispatch or a [run] commit on code/292-*; [only5000] reruns chunk 5,000 only).
+- Acceptance criteria:
+  1. MET. Both situations, 1,260 arrays each, no difference (run 47634615195 chunk1000, commit 6f1a2fa; run 47636104326 chunk5000a/b and byte comparison, commit 401c3bf; chunk_proof.json). Read.
+  2. DROPPED by the author (2026-12-06): the stored 268c tables predate 279c and 280c; not comparable.
+  3. MET. tables.py writes both pages from stored input (76 rows per situation, 13 stubs, each naming its dependency; numbers only from the council json and lines.csv, run, brief and commit on every row). Early check: ties to 287c (13.2/30.0/27.3; 52.8/39.1/31.3). Dry run output in results/headline/dry-run/. The builder was not run on the new chunk output (it needs merge.py output, which expects ten 1,000 chunks; not needed for the proof).
+  4. MET in part: run 2 validation.md written (sha256 of outputs.json; validator not rerun). The two tests and a failing-fixture test for each are written; run by hand once locally (4 passed, 0.02 s: against the rule), not yet on Actions: started with the pull request, not read.
+  5. MET. Every run id below.
+- Deviations: the 5,000 chunking needs a wrapper (run.py fixes CHUNK at 1,000), author accepted; 5,000-path chunks run at 1 worker and one situation per job (memory about 9.5 GB per worker; 4 workers were killed); comparison with 268c dropped (above).
+- Risks / follow-ups: the compare job read the chunk-1,000 artifact from another run (47634615195; its id is in the workflow file for the [only5000] case): artifacts expire. 288c's run can use chunk 1,000 (40 min, 4 workers) or 5,000 (70 min per situation at 1 worker): the bytes are the same. The table builder's stubs (paths complete by year, by wealth band) need per-path arrays in a run's output.
+- Instruction friction: one entry in project/agents/friction-log.md (the brief assumed --chunk reaches 5,000).
+- Verification: check_agent_docs.py passes. Read: runs 47634615195 (chunk1000 success; chunk5000 failed, memory, superseded) and 47636104326 (all jobs success). Started, not read: standard-checks on PR 77, run 47642978637. No model code changed: no rough-run or timing-check.
+- Overview sections likely needing an update: none; the headline run's chunking (288c, how-to-run step 7) can say chunk 1,000 and 5,000 give the same bytes.
+- Commit / branch: branch code/292-chunk-proof; pull request in its description. PR 77. Not merged, no auto-merge.
+```
