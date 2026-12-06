@@ -191,6 +191,41 @@ jobs:
           echo '+ python -m pytest tests/model/model_v3 -q -m "not converge and not split" --ignore=tests/model/model_v3/test_smoke.py'
           python -m pytest tests/model/model_v3 -q -m "not converge and not split" --ignore=tests/model/model_v3/test_smoke.py -p no:cacheprovider
 
+      - name: 'Quick end-to-end check (302c): the rough run, the same as the rough-run job'
+        if: ${{ env.DOCS_ONLY != 'true' }}
+        run: |
+          echo "+ python -I -c \"... run.main(['--size', 'rough', '--workers', '4', '--out', 'rough-out'])\""
+          python -I -c "import sys; sys.path.insert(0, 'model'); from model_v3 import run; run.main(['--size', 'rough', '--workers', '4', '--out', 'rough-out'])"
+          test -s rough-out/outputs.json
+          python -I -c "import json, sys; sys.path.insert(0, 'results/speedup/190c-rough'); import rough_study as r; v = r.values(json.load(open('rough-out/outputs.json'))); print('\n'.join(f'| {k} | {x} |' for k, x in v.items()))" | { echo '### Rough run: for refining the model by eye, not for acceptance'; echo '| value (S_central, central point) | number |'; echo '|---|---|'; cat; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 'Lever smoke (302c): one rough run per entry of model/model_v3/lever_smoke.json'
+        if: ${{ env.DOCS_ONLY != 'true' }}
+        run: |
+          python -I - <<'PY'
+          import json, subprocess, sys, time
+          from pathlib import Path
+          entries = json.loads(Path('model/model_v3/lever_smoke.json').read_text(encoding='utf-8'))
+          call = "import sys; sys.path.insert(0, 'model'); from model_v3 import run; run.main(sys.argv[1:])"
+          rows, bad = [], 0
+          for i, e in enumerate(entries):
+              out = f'lever-smoke-out/{i}'
+              t0 = time.time()
+              r = subprocess.run([sys.executable, '-I', '-c', call, '--size', 'rough', '--paths', '2', '--out', out, *e['args']], capture_output=True, text=True)
+              dt = time.time() - t0
+              ok = r.returncode == 0 and Path(out, 'outputs.json').is_file()
+              if not ok:
+                  bad += 1
+                  last = [l for l in (r.stderr or r.stdout).strip().splitlines() if l.strip()]
+                  print(f"::error::lever smoke {e['brief']} {e['name']} failed (exit {r.returncode}): {last[-1] if last else 'no output'}")
+                  print(r.stderr[-3000:])
+              rows.append(f"| {e['brief']} | {e['name']} | {'ok' if ok else 'FAILED'} | {dt:.1f} |")
+              print(rows[-1], flush=True)
+          with open(__import__('os').environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+              f.write('### Lever smoke (302c)\n| brief | entry | result | seconds |\n|---|---|---|---:|\n' + '\n'.join(rows) + '\n')
+          sys.exit(1 if bad else 0)
+          PY
+
       - name: 'Agent documents (also the syntax of the brief headers and every workflow run-name; the generated lane plan is regenerated after a merge by lane-plan.yml, 275c)'
         run: |
           echo '+ python -I project/tools/check_agent_docs.py'
@@ -393,6 +428,7 @@ jobs:
 
       - name: Rough run (refinement only, not acceptance)
         run: |
+          echo 'rough-run is a deprecated alias: the rough run now runs inside standard-checks (302c), on every pull request that changes more than documents'
           echo "+ python -I -c \"... run.main(['--size', 'rough', '--workers', '4', '--out', 'rough-out'])\""
           python -I -c "import sys; sys.path.insert(0, 'model'); from model_v3 import run; run.main(['--size', 'rough', '--workers', '4', '--out', 'rough-out'])"
           python -I -c "import json, sys; sys.path.insert(0, 'results/speedup/190c-rough'); import rough_study as r; v = r.values(json.load(open('rough-out/outputs.json'))); print('\n'.join(f'| {k} | {x} |' for k, x in v.items()))" | { echo '### Rough run: for refining the model by eye, not for acceptance'; echo '| value (S_central, central point) | number |'; echo '|---|---|'; cat; } >> "$GITHUB_STEP_SUMMARY"
