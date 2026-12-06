@@ -51,18 +51,11 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Suggest: dispatch it on a quiet `main`, or give `timing-check` its own concurrency group.
 - Status: open (one entry)
 
-### 2026-12-06 · 282c · code
-- Instruction: `AGENTS.md` Tests ("run no test locally").
-- Happened: the dashboard page is a tracked file that only a local `results/dashboard/build.py` run writes, and the workflow then checks that the committed page equals it. Unclear whether the build counts as a test; built locally (precedent 268c).
-- Cost: a doubt, nothing lost. Suggest: a line saying the build may run locally, or a workflow that commits the page.
-- Status: open (the author: may `build.py` run locally? it reads committed csv and runs no model)
-
 ### 2026-12-06 · 292c · code
 - Instruction: brief 292c Design 1, "chunk 5,000 (two chunks), `--workers {nproc}`", and its "unless `--chunk` cannot reach 5,000, then stop and report".
 - Happened: `run.py` fixes `CHUNK = 1_000`, so `--chunk` cannot name 5,000; and a 5,000-path chunk needs about 9.5 GB per worker, so `--workers {nproc}` (4) was killed by the runner after 2 minutes.
 - Cost: one stop for a ruling, one failed job, one extra run (a 70-minute chunk 5,000 at one worker).
 - Suggest: a brief naming a larger batch than any stored run says its memory per worker or tells the agent to split by worker count.
-
 
 ### 2026-12-06 · 286c · code
 - Instruction: brief 286c Design 1, rate levels 1.0 to 5.0 (six listed) and the acceptance line "five rate levels".

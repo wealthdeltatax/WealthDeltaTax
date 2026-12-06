@@ -1,6 +1,6 @@
 # Status board
 
-Maintained by the guru. Last updated 2026-12-06 (285c and 286c merged and retired; 288c waits only for the author's asks). Plan view: `project/lane-plan.html`. Results dashboard: `results/dashboard/index.html`.
+Maintained by the guru. Last updated 2026-12-06 (author rulings on the levy, the cap and the headline; 293c, 294c, 295c briefed; 288c on hold). Plan view: `project/lane-plan.html`. Results dashboard: `results/dashboard/index.html`.
 
 ## Where the project is
 The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range model: government revenue, taxpayer burden and non-payer savings, reported as ranges across labelled scenario axes, never a central forecast. The v3 build is merged (scaffold, pack, schedule and kernel, base, revenue, burden, support, sweeps, output layer, runner groups). The **household arm** (Scenario B: income, saving and class-return account; 14 payer lines; pension inside the assessed base, never sold in life; pension-secured lien; per-path market returns) is built and merged through 137c; the legacy 3.5% arm is a comparator only. The diagnosis (136c) found the household arm is not low for a reason of its own: the M2 gap is the legacy arm's volatility plus one denominator defect, and the P6 gap is the fund's return. Remaining before the first official run: 135c (per-path loose ends), 138c (M2 on total wealth, fund return as a safe or market axis), 139c (register rows: lien rate 2% real central, pension basis multiplier, housing gain, fund return), then 057c `--final`. OF1 and CK1 stay pending until the feasibility diagnostic (140c) and your ruling (089c). Scenario switches queued: top-tail stock and saving gradient (147c), pension withdrawal, heir floor and per-path GDP (148c); evidence for the last (146r) is in progress. Brief files are named `NNNx-slug.md`; the letter is the skill to open (g guru, w writing, c code, r research, s website/site/web).
@@ -10,9 +10,9 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | free |  |
-| Agent 3 | free |  |
-| Agent 4 | free |  |
+| Agent 2 | 293c (Corporate levy by holder tranche) |  |
+| Agent 3 | 295c (Extend the horizon past 100 years) |  |
+| Agent 4 | 294c (Relax the burden cap) |  |
 | Agent 5 | free |  |
 | Agent 6 | 288c (The headline baseline run and the headline…) |  |
 | OpenAI agent (notes only) | free |  |
@@ -28,6 +28,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-06: author rulings: the levy is recalibrated by holder tranche (293c, agent 2); the burden cap is relaxed and `tau_m` may exceed 100% (294c, agent 4); the horizon extends past 100 years (295c, agent 3). 288c waits for the three and for new success criteria (the 75% line is retired as a test); six taxes first, then the other three, to judge the beneficiary bloc. `build.py` may run locally. Open for the guru and author: the success criteria.
 - 2026-12-06: 285c (PR 78) and 286c (PR 79) merged and retired. 285c: the credited levy slows the boundary pace by about 28% (a) and 26% (b) and puts fund failure at 34% and 12% at the boundary; only the levy rate matters. 286c: only M2 1.0 and 1.5% are buildable; the higher rate buys about 6 years on the nine in (b), none in (a). Four OpenAI notes (OA-20261206-01, -02, -09, -10) read and indexed. Author to rule: default levy, headline rate point, 288c asks.
 - 2026-12-06: 284c (PR 76) and 292c (PR 77) merged and retired. 284c: the credited corporate levy exists as a lever, default `constant` unchanged; it raises about 0.14% of GDP net against the constant 2.82%. 292c: the 10,000-path council gives the same bytes at chunk 1,000 and 5,000; the headline table builder and two repo guards exist. 285c (agent 2) and 286c (agent 4) are unblocked; 288c now waits for them and your rulings.
 - 2026-12-06: 282c (PR 75) retired: the dashboard now has the studies of 256c to 281c (16 new tabs, supersession marked, run 5 provisional, runs 6 and 7 council runs); dashboard check green. 285c moved to agent 2 and 286c to agent 4 (both still wait for 284c on agent 3).

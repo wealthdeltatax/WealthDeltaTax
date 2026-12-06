@@ -2,12 +2,20 @@
 
 - **Status:** hold; the author's rulings in Asks come first, then the run
 - **Agent:** 6
-- **Needs:** none
+- **Needs:** 293c, 294c, 295c
 - **Length:** 2
-- **Asks:** (1) the claim: the six taxes or all nine, and the share of paths the author calls defensible (the 75% line is a screening line); (2) the phase-two pace (277c: none chosen); (3) the net effective rate, a point on 286c's curve; (4) whether the default levy is `credited` (285c); (5) the completion time to quote: median, P90 or the never-share; (6) the pounds base: the pack's base-year GDP of £2,211.48bn (dated 2020 to 2022, 287c) or a current GDP such as ONS 2025 at £3,044.6bn. Delete each when answered.
+- **Asks:** the success criteria that replace the 75% line (the guru drafts them with the author); then redraft Goal and Design below to the rulings, and release
 - **Author/date:** K. Ogata with the guru, 2026-12-05
-- **Depends on:** 268c, 277c, 279c (done), 280c, 284c, 285c, 286c, 287c (done)
+- **Depends on:** 268c, 277c, 279c (done), 280c, 284c, 285c, 286c, 287c (done), 293c, 294c, 295c
 - **Read:** `results/council-scenario/report.md` and `run.py`; `results/final-run/README.md` and `how-to-run.md`; the reports of 285c, 286c and 287c (`results/replaced-revenue/report.md`); `project/decisions.md` (the author's headline list of 2026-12-05); `project/agents/agent-code.md`
+
+## Decisions (author, 2026-12-06): these supersede the Goal and Design below until redrafted
+- Six taxes first: they must go to avoid double counting. The headline is how long the six take to replace, then how much of the other three over what period, to judge the size of the public beneficiary bloc. Transition burden on taxpayers (extra burden, rebates, loans for political stability) is an investigation, not a model concern.
+- The 75% line has outlived its usefulness: new success criteria are being defined (guru and author); until then 288c reports distributions, not pass or fail.
+- No single phase-two pace and no single net effective rate: present the information so later people can work within a defined space (293c, 294c).
+- Horizon: extend past 100 years to put a number on completion (295c); report the median, the never-share and the share done by each of 100 to 300 years.
+- The levy is being recalibrated (293c); `credited` is not the default until the author reads it.
+- Pounds base: low priority, for scale; use the current GDP and state the year.
 
 ## Goal
 One baseline from which the first paper's headline is written, and nothing else is quoted. The author's headline, in order: (1) the nine taxes replaced, income tax, National Insurance and VAT being the Governing Council chamber's main goal; (2) the mean and median effective rate on taxpayers; (3) a defensible time for all nine to be replaced; then derived: what the WDT raises in pounds a year by a stated year, and what the average person's taxes become. The author's rule: no papers until the numbers are trusted.

@@ -2,6 +2,12 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-06: author rulings after 285c and 286c; briefs 293c to 295c
+- Corporate levy by tranche (293c): native attributed holders pay and reclaim (net 0, 100% native attribution assumed, conservative); foreign attributed pay `tau_f`; foreign unattributed pay `tau_h`; `tau_m` anchored to `tau_h` against arbitrage; the company chooses `tau_prov` to match expected cash flows (0 if all holders are native taxpayers). The aim is a mapped region where the levy gives up to x% of GDP, set beside UK business taxes. The 284c/285c single-rate calibration was an anchor only; `credited` is not the default.
+- Burden cap (294c): relax the 2% cap; reshape the schedule with `tau_m` fixed as the top rather than scaling it; `tau_m` above 100% is explored and labelled a redistribution device. No headline rate chosen; the whole space is to be shown.
+- Headline (288c): six taxes first (double counting), then the other three over time, to judge the public beneficiary bloc; transition burden is an investigation, not a model concern; the 75% line is retired as a success test and new criteria are being drafted; no single phase-two pace; the horizon extends past 100 years (295c); pounds base low priority, current GDP.
+- `results/dashboard/build.py` may run locally (AGENTS.md Tests). Paper 19 wording: parked by the author.
+
 ## 2026-12-06: 285c credited corporate levy sensitivity and 286c higher net effective rate retired
 - 285c (PR 78, run 47648161003, neutral check 0 differences): the 268c boundary pace falls from 23.3 (a) and 48.9 (b) to 16.7 and 36.4 under the credited central levy (about 0.14% of GDP net against 2.82%), and fund failure at the boundary rises from about 0% to 34% (a) and 12% (b). Only the levy rate matters; market cap and s_in do not. Default stays `constant` (author to rule).
 - 286c (PR 79, runs 47648930696, 47653560751): only M2 1.0 and 1.5% can be built (above, lam passes 1.11 and the 249c cap or I1 fails), so the brief's five rate levels are not answered. +0.5 point of M2 buys about 6 years on the nine in (b) (45 to 39) and nothing in (a) (82 and 82, bound by phase two and the levy). Median payer pays 0.17 to 0.34% net; D10 bears M2 1.3 to 2.0%.

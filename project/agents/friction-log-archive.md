@@ -422,3 +422,9 @@ Closed entries (fixed or dropped) moved from `project/agents/friction-log.md` by
 - Happened: a new study needs its caller workflow, outside `Touches`, and can only start by a `[run]` push.
 - Cost: the verdict must be NEEDS THE AUTHOR for one added file. Suggest: briefs with a study name the caller in `Touches`.
 - Status: fixed (brief template Touches rule, 2026-12-06; second entry after 287c)
+
+### 2026-12-06 · 282c · code
+- Instruction: `AGENTS.md` Tests ("run no test locally").
+- Happened: the dashboard page is a tracked file that only a local `results/dashboard/build.py` run writes, and the workflow then checks that the committed page equals it. Unclear whether the build counts as a test; built locally (precedent 268c).
+- Cost: a doubt, nothing lost. Suggest: a line saying the build may run locally, or a workflow that commits the page.
+- Status: fixed (AGENTS.md Tests: `build.py` may run locally, author 2026-12-06)

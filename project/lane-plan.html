@@ -261,20 +261,23 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "" },
-    { id: "3", name: "Agent 3", note: "" },
-    { id: "4", name: "Agent 4", note: "" },
+    { id: "2", name: "Agent 2", note: "293c (Corporate levy by holder tranche)" },
+    { id: "3", name: "Agent 3", note: "295c (Extend the horizon past 100 years)" },
+    { id: "4", name: "Agent 4", note: "294c (Relax the burden cap)" },
     { id: "5", name: "Agent 5", note: "" },
     { id: "6", name: "Agent 6", note: "288c (The headline baseline run and the headline…)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
-    { id: "E", name: "You · decisions", note: "decisions for 288c" },
+    { id: "E", name: "You · decisions", note: "decisions for 288c, 293c, 294c, 295c" },
     { id: "G", name: "Held", note: "" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-    { id: "288c", lane: "6", at: 0, len: 2, st: "hold", t: "The headline baseline run and the headline table (the numbers the first paper opens with)", needs: [], why: "One baseline from which the first paper's headline is written, and nothing else is quoted.", files: "results/headline/ (new), results/final-run/ (new run folder…" }
+    { id: "288c", lane: "6", at: 0, len: 2, st: "hold", t: "The headline baseline run and the headline table (the numbers the first paper opens with)", needs: [{ id: "293c" }, { id: "294c" }, { id: "295c" }], why: "One baseline from which the first paper's headline is written, and nothing else is quoted.", files: "results/headline/ (new), results/final-run/ (new run folder…" },
+    { id: "293c", lane: "2", at: 0, len: 2, st: "ready", t: "Corporate levy by holder tranche: recalibrate credited and sweep the space", needs: [], why: "Replace 284c's one-rate rule (`tau_0` on every holder, a judged `s_in` credit) with the tranche structure of paper 6, and sweep its parameters, so the corporate levy's contribution is mapped as a share of GDP and set beside what UK companies pay today.", files: "model/model_v3/core/levy.py, core/revenue.py, runner/ (the l…" },
+    { id: "294c", lane: "4", at: 0, len: 2, st: "ready", t: "Relax the burden cap: what tax rates does each take need, and what is the ceiling?", needs: [], why: "Open the design space the 2% line closed.", files: "results/relaxed-cap/ (new: run.py, tables.py, report.md, tab…" },
+    { id: "295c", lane: "3", at: 0, len: 1, st: "ready", t: "Extend the horizon past 100 years", needs: [], why: "Be able to run the council scenario for 200 and 300 years, so a replacement time past 100 years gets a number instead of \"never\".", files: "model/model_v3/ (horizon handling only), results/council-sce…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -404,7 +407,10 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "skills", "t": "Re-upload the five role skills to your claude.ai account", "tag": "now", "when": "Before the next agent session that loads a role skill", "why": "The account copies of the role skills name guide paths that no longer exist (seen with `wdt-code` and `wdt-guru`). The repo copies are correct.", "steps": ["Upload the five `project/skills/*.skill` files (rebuilt 2026-12-05, brief 275c: stubs now 7 lines) to your claude.ai account, replacing the old copies"], "qs": []},
     {"id": "branches", "t": "Delete the old remote branches", "tag": "now", "when": "Housekeeping; the guru never deletes remote branches", "why": "Merged and abandoned `brief/*` branches clutter the repository. Only you delete remote branches.", "steps": ["`git fetch --prune origin`", "`git branch -r --merged origin/main` lists the merged ones", "Delete those on GitHub (Branches page) or `git push origin --delete <name>`; keep `inbox/openai` and any branch of a brief that is not yet merged"], "qs": []},
     {"id": "tag", "t": "Tag the legacy models", "tag": "later", "when": "Any time", "why": "Mark the last commit with the legacy models before the clean-up as `legacy-models-2026-11`.", "steps": ["`git tag legacy-models-2026-11 <commit>` then `git push origin legacy-models-2026-11`"], "qs": []},
-    {"id": "288c", "t": "288c: The headline baseline run and the headline…", "tag": "decision", "when": "Needed for 288c", "why": "One baseline from which the first paper's headline is written, and nothing else is quoted.", "steps": [], "qs": ["(1) the claim: the six taxes or all nine, and the share of paths the author calls defensible (the 75% line is a screening line)", "(2) the phase-two pace (277c: none chosen)", "(3) the net effective rate, a point on 286c's curve", "(4) whether the default levy is `credited` (285c)", "(5) the completion time to quote: median, P90 or the never-share", "(6) the pounds base: the pack's base-year GDP of £2,211.48bn (dated 2020 to 2022, 287c) or a current GDP such as ONS 2025 at £3,044.6bn. Delete each when answered."], "bar": "288c"}
+    {"id": "288c", "t": "288c: The headline baseline run and the headline…", "tag": "decision", "when": "Needed for 288c", "why": "One baseline from which the first paper's headline is written, and nothing else is quoted.", "steps": [], "qs": ["the success criteria that replace the 75% line (the guru drafts them with the author)", "then redraft Goal and Design below to the rulings, and release"], "bar": "288c"},
+    {"id": "293c", "t": "293c: Corporate levy by holder tranche", "tag": "decision", "when": "Needed for 293c", "why": "Replace 284c's one-rate rule (`tau_0` on every holder, a judged `s_in` credit) with the tranche structure of paper 6, and sweep its parameters, so the corporate levy's contribution is mapped as a share of GDP and set beside what UK companies pay today.", "steps": [], "qs": ["none", "the reconciliation reading in Design 1 is the default, the agent states if the register or paper 6 says otherwise"], "bar": "293c"},
+    {"id": "294c", "t": "294c: Relax the burden cap", "tag": "decision", "when": "Needed for 294c", "why": "Open the design space the 2% line closed.", "steps": [], "qs": ["none"], "bar": "294c"},
+    {"id": "295c", "t": "295c: Extend the horizon past 100 years", "tag": "decision", "when": "Needed for 295c", "why": "Be able to run the council scenario for 200 and 300 years, so a replacement time past 100 years gets a number instead of \"never\".", "steps": [], "qs": ["none"], "bar": "295c"}
   // todo:end
   ];
   var TODO_BY_ID = {}, TODO_BY_BAR = {};
