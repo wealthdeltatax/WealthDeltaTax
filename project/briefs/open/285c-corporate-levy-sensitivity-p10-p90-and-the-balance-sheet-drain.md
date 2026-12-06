@@ -40,3 +40,15 @@ Changing the default; incidence on shareholders beyond the credit (270c did the 
 
 ## Report back
 Change report as in `AGENTS.md`.
+
+## Implementation notes
+
+### Progress block (code, 2026-12-06)
+- **Done (S1):** `results/corporate-levy-credited/` `run.py`, `tables.py`, `stage.json` (`boundary`); caller `.github/workflows/corporate-levy-credited.yml` (push to `code/285-*` with `[run]`, or dispatch from `main`); pushed `a94f7c8`. Stage 1 starts with the neutral check (the `constant` case against 268c's stored first-1,000-path council counts at 268c's x_used, both situations; any difference stops the run) and a wiring check (M1b = 0.7 x gross), then the boundary search: 10 cases x 2 situations, five seeds (20261118, 20261125, 20261201, 20261202, 20261203) x 200 paths pooled, scenario none, grid 1 to 100 (268c's 5 to 100 extended down to 1), bracket search plus up to two one-decimal refinements; a time budget of 300 min.
+- **Run:** study 47646139086 on `a94f7c8`, **started, not read**. Artifact `corporate-levy-credited-results`; the log prints `boundary.json`, `checks.json` and `tables.md`.
+- **Next (S2):** read it (`gh run view 47646139086 --log > run.log`, `python -I project/tools/decode_read.py run.log outdir`). If `checks.json` shows a difference, stop and report (acceptance 1). Else take `nearest_x` per case from `boundary.json`, write `stage: final` into `stage.json` with the 1,000-path by three-seed jobs (seeds 20261118, 20261125, 20261201), the scenarios none and A1 to A4 where the drain and verdict tables need them, add the drain measures, and push with `[run]`. Size the S2 job from the per-cell seconds in the log (a 1,000-path council run costs about five times a 200-path one); several matrix jobs of the caller are allowed if one job is too small.
+- **Then (S3):** read S2, `tables.py` (per-case report, drain table, verdict table), `report.md`, change report, pull request.
+- **Decisions:** the ranges are low and high values of 283r (OA-20261205-07), not P10 and P90, as the brief says. `tau` 4% is the `central` case; 15% is `tau15`. No read workflow is written: `read.yml` (291c) reads any run, so the brief's "read caller" is not needed. Nothing under `model/`: the credited levy is switched on in the driver by `replace(ctx, levy={'tau': tau})` and the theta rows I-D7e and I-D7f.
+- **Gotchas:** nothing is run locally; only `check_agent_docs.py` and `build_lane_plan.py --check` ran (both exit 0), plus a no-model dry run of the search logic on fake success curves. A commit message with `[run]` starts the study again: use it only on purpose.
+- **Not run:** everything that needs the model.
+- **State:** branch `code/285-corporate-levy-credited`, `a94f7c8` pushed.
