@@ -1,0 +1,23 @@
+# Copy to .github/workflows/<slug>.yml. Replace 290c, welfare-risk-swap, the paths and the artifact name. One study run per brief (AGENTS.md, Runs).
+name: welfare-risk-swap study (290c)
+run-name: ${{ inputs.by || 'code' }} 290c welfare-risk-swap study
+on:
+  push:
+    branches: ['code/290-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-290c-${{ github.ref }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    # A push starts the run only with [run] in the head commit message; a push without it starts nothing.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 290c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/welfare-risk-swap/swap.py --out out
+      out_dir: out
+      artifact: welfare-risk-swap-results
