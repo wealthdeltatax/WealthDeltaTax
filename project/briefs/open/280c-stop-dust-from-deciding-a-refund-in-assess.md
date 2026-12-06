@@ -1,10 +1,10 @@
 # 280: Stop rounding dust from deciding a refund in `assess` (278c, Fix 2)
 
-- **Status:** author; stage 0 measured (PR 70 merged, `results/batch-dependence/note-280c.md`): the pre-registered bar could not tell the candidates apart
-- **Agent:** 6
+- **Status:** author; S2 read (run 47568525972): relative 1e-12 reproduces the stored numbers, but no tolerance can meet the every-line bar, because a hard cut has a boundary a path can sit on
+- **Agent:** author
 - **Needs:** none
 - **Length:** 1
-- **Asks:** which tolerance: none, absolute 1e-9, absolute 1e-12 or relative 1e-12 (guru: relative 1e-12, fewest failing lines, unit-free); whether the bar becomes the every-line test, which no candidate passes until line 10 is traced (guru: yes, trace first); whether the fallback by declared route value is right for dust-only lines, since adopting any tolerance moves receipts or refunds by over 0.1% on 103 of 200 paths with outcomes unchanged
+- **Asks:** one ruling on the S2 finding, three ways to go. (a) **Guru recommends:** adopt relative 1e-12 (one line in `assess`, stored numbers unchanged: paths 2, 127 and 143 of 200 move by 6e-6, 1.2e-4 and 3.7e-5 in year-100 receipts under a one-ulp bump) and restate the bar as a share of paths and a size (for example at most 2% of paths over 1e-3 in year 100), since an every-line bar cannot be met by any threshold; (b) replace the hard cut by a rule continuous in the declared values (a ramp, no boundary): the only way to be insensitive in principle, but it changes how near-zero routes share an allocation, fits 3 spare kernel lines only if tiny, and is shared with the legacy arm, so it needs a design brief first; (c) adopt none and rely on the pinned numerics path, 279c having removed the batch dust. Say a, b or c; the guru writes the stages
 - **Author/date:** K. Ogata with the guru, 2026-12-05
 - **Depends on:** 278c (done), 279c (done)
 - **Read:** `results/batch-dependence/report.md` and `run.py` (stages `jump`, `dust`, `pins`); `assess` in `model/model_v3/core/kernel.py` (about line 311); `model-specs/household-arm-i1-floor.md` (the 241c dead-line floor, 1e-12 and 1e-7); `project/agents/reference/code/session-rules.md`; 279c's change report and `results/batch-dependence/note-279c.md` (a path run alone still differs from the batch in the last bits through the sums in `core/replacement.py` lines 111 and 150: out of scope here, so criterion (iii)'s "alone" run is held to 279c's float32 collected fields, not full precision)
