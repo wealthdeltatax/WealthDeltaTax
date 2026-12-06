@@ -13,6 +13,6 @@ jobs:
     uses: ./.github/workflows/read-reusable.yml
     with:
       brief: 280c
-      run_id: '47567807128'
+      run_id: '47568525972'
       artifact: dust-trace-results
-      files: run.log
+      files: trace.json
