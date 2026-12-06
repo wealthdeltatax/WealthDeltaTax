@@ -19,7 +19,7 @@ By path; where a task crosses a line, name one change owner and the other role a
 ## Names (275c: one scheme, role first)
 - **Branch** `<role>/<brief>-<slug>`, e.g. `code/275-naming`; from now on only. Older `brief/NNN-slug` branches keep their name; nothing merged is renamed.
 - **Commit subject** `<role>(<brief>): <what>`, e.g. `code(275c): add run-name`; outside a brief `<role>(fix): <what>`. Stage specific files; one logical change per commit.
-- **Run name** (`run-name:` on every workflow) `<role> <brief> <what> [<detail>]`, about 40 characters: `code 260c nine-taxes study`, `code standard-checks`, `guru final-run 6`. A dispatch takes the inputs `by` (default `code`) and, on `model-checks.yml`, `brief` (always give it: `code 285c rough-run`). A push or pull-request run of `standard-checks` and the site deploy carry the commit message or pull-request title, which names the brief as `role(NNNc): ...`, so every run shows its brief (author, 2026-12-06). `check_agent_docs.py` fails on a workflow without one.
+- **Run name** (`run-name:` on every workflow) `<role> <brief> <what> [<detail>]`, about 40 characters: `code 260c nine-taxes study`, `code standard-checks`, `guru final-run 6`. A push-triggered run has the fixed prefix in its file; a dispatch takes the input `by` (default `code`). `check_agent_docs.py` fails on a workflow without one.
 - **Results** under `results/`: a lower-case slug; final runs `results/final-run/<date>-run<N>`. A run record names who pushed it.
 
 ## Sessions and stages (author, 2026-12-06)
