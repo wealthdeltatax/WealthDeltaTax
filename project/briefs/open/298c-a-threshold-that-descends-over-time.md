@@ -54,9 +54,10 @@ Whether the schedule's shape (tau_0 at the threshold) should move with the thres
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** S1: audit (`results/threshold-path/report.md`), `core/threshold.py`, `thr` through kernel, both revenue walks and runner, `threshold_path` lever (default fixed), budget row, `tests/model/model_v3/test_threshold.py` (entry year, no retroactive tax, degenerate equals fixed, identity).
-- **Next:** PR so standard-checks runs the tests and neutral check; then S2: check driver, caller (200 paths, 268c council, situation a, w_start 67 and 20, N 20 and 60, log_linear), dispatch with `[run]`.
+- **Next:** S3: read the study run (decode with `project/tools/decode_read.py`), report payers by year, receipts, entrants' share, first year payers pass 1% and 10%, the fixed equality; `report.md`, `tables.md`, change report. Read the standard-checks result on PR 82 (S1 head) first.
 - **Decisions:** schedule anchored at W_min(t); entry = first year wealth >= threshold, no retroactive tax, entry-year change taxed (alternative: none in the entry year, not built); `fixed` adds no key and no lever argument.
 - **Gotchas:** `runner.py` is at its 400-line budget (Ctx field shares the `levy` line); the legacy `line_flows` refuses a path; the payer set is 14 steps.
+- **Study run:** started, not read (S2 head, pushed with `[run]`; run id in the S2 note below).
 - **Not run:** tests and the neutral check (Actions only); nothing run by hand.
 - **State:** see the pushed head of `code/298-threshold-path`.
 - **Resume:** branch `code/298-threshold-path`, first action `git fetch origin main`
