@@ -1,0 +1,111 @@
+## 2026-11-30: 188g SWF redesign specification, ruled
+## 2026-11-27: 176c speed-up bench and the rules every speed-up follows
+## 2026-11-27: 185r SWF precedents (OpenAI agent pilot), closed
+## 2026-11-22: tail pension ceiling (119c), a labelled scenario
+## 2026-11-21: 100r JST cash yield and holding-gain split (data design)
+## 2026-11-21: parameter-map phase approved; pension wealth is in the WDT base
+## 2026-11-21: Scenario B and the household-flow plan
+## 2026-11-20: I-D14c (3.5%) abandoned as the central assumption
+## 2026-11-20: after the output-group briefs (085c to 088c, 090c; 093r)
+## 2026-11-20: 055c range runner merged; no schedule closes (briefs 055c, 083c to 089c)
+## 2026-11-17: research inputs merged, ONS decile data read (briefs 022r to 024r)
+## 2026-11-16: model v3 design review and stage A2 (brief 011)
+## 2026-11-16: model v3 stage A passed (brief 011, stage A)
+## 2026-11-16: site architecture doc refreshed (brief 004)
+## 2026-11-16: audit stage D merged (brief 001c)
+## 2026-11-16: audit stages B and C merged (brief 001c)
+## 2026-11-16: model audit and the v3 reframe (brief 001)
+## 2026-11-15: model folders renamed (brief 010)
+## 2026-11-15: output and CI hygiene (brief 003)
+## 2026-11-15: model folder cleanup (brief 006)
+## 2026-11-15: docs and naming housekeeping (brief 008)
+## 2026-11-15: repo triage (brief 002)
+## 2026-11-15: tools and skills cleanup (brief 005)
+## 2026-11-15: agent scaffold
+## 2026-11-16: restructure of the series (013g)
+## 2026-11-17: briefs are split for parallel work
+## 2026-11-17: 012r and 013g stage B merged
+## 2026-11-17: author decisions on 012r and 013g stage B
+## 2026-11-17: 012r retired
+## 2026-11-17: spoke template approved; figures framework
+## 2026-11-17: output definitions merged; stage D and research follow-ups split
+## 2026-11-17: author answers on the added outputs
+## 2026-11-17: added outputs integrated
+## 2026-11-17 (afternoon): shortcodes, concentration output dropped, stage D accepted
+## 2026-11-17: four calls
+## 2026-11-17: spoke checker questions (020w)
+## 2026-11-17 (evening): ledger in shortcodes (025w), navigation (021s)
+## 2026-11-17 (night): tornado, 028r, site.md approved
+## 2026-11-17 (night): order.md approved, restructure plan complete
+## 2026-11-18: model v3 stage C1 decisions (brief 035g; `docs/model-v3/stage-c-decisions.md`)
+## 2026-11-18: return model, refund rule, merges
+## 2026-11-18: architecture approved, return sample ends 2019
+## 2026-11-18: file layout
+## 2026-11-18: acceptance plan approved
+## 2026-11-18: model v3 build briefs approved
+## 2026-11-18: feasibility constants (A5)
+## 2026-11-18: pack hash error message (P2) and pack mappings
+## 2026-11-18: register corrections from the source check
+## 2026-11-19: review of the first site tooling and the UK pack
+## 2026-11-19: base inputs
+## 2026-11-19: revenue stage inputs
+## 2026-11-19: base tail and identity I3
+## 2026-11-19: I1 and I2 gap
+## 2026-11-19: closing I1
+## 2026-11-19: the statistic behind 7.34
+## 2026-11-19: I1 and I2 restated
+## 2026-11-20: burden metrics (053c)
+## 2026-11-20: M7e
+## 2026-11-20: check of MISSING flags in the design files
+## 2026-11-20: M7e dropped; the alpha 1.1 claim retracted
+## 2026-11-21: stage, physical wealth and register fixes after 101r and 102r
+## 2026-11-21: rulings after 103r (accounting)
+## 2026-11-21: I-D4b refit, adult age, I-W3 citations
+## 2026-11-21: I-D4b refitted; I-D4c to follow
+## 2026-11-21: 104r rulings; build starts
+## 2026-11-21: settlement ruling replaced
+## 2026-11-21: scenario return ranges
+## 2026-11-21: first cell run inputs
+## 2026-11-21: 110c income gap
+## 2026-11-22: pension accrual on income
+## 2026-11-22: D.8 base accepted; wiring design next
+## 2026-11-22: kernel wiring design rulings (112r)
+## 2026-11-22: decile mix and the debt return
+## 2026-11-22: W4 merged; W5 split
+## 2026-11-30: sweep, 211c retired, 188g to Agent 2
+## 2026-11-30: decision log restored; 188g checked
+## 2026-11-30: lanes for the code group and 212c
+## 2026-11-30: SWF waterfall, L backstop and failure events (author's discussion with the second guru)
+## 2026-12-01: 213c reviewed and retired; 208c released
+## 2026-12-01: second sweep: 215c and 218r retired; 208c reviewed, fix E3; 209c waits for the author
+## 2026-12-01: author's answers: 209c, E1, running cost
+## 2026-12-01: 208c and 220c retired; 209c released
+## 2026-12-01: 214c finding and ruling (household refunds)
+## 2026-12-01: author: the household headline carries market risk
+## 2026-12-01: 209c and 214c retired; 222c written
+## 2026-12-01: 219c retired; 216c ready
+## 2026-12-01: author: household headline varies market returns only, for now
+## 2026-12-01: 222c reviewed and sent back
+## 2026-12-01: 221c part A accepted; 223c written; 216c sent back
+## 2026-12-01: 222c retired
+## 2026-12-01: 217c waits for 223c, not for 221c
+## 2026-12-01: 216c retired; 217c released for the legacy arm
+## 2026-12-01: 223c retired; 221c part B and 217c (both arms) released
+## 2026-12-01: author's answers on the open questions (night)
+## 2026-12-02: dashboard and population
+## 2026-12-02: 224c and 225c retired
+## 2026-12-02: 226r retired; 227c released
+## 2026-12-02: provisional dashboard briefed
+## 2026-12-02: 217c retired; 229c written; 228c on the full data
+## 2026-12-02: 227c retired (population sensitivity)
+## 2026-12-02: 229c and 228c retired
+## 2026-12-02: dashboard v2 (author's review)
+## 2026-12-02: 231c retired; OpenAI dashboard review folded in; 221c part B rulings
+## 2026-12-02: 230c, 233c, 234c retired
+## 2026-12-02: analysis of the screen and the follow-up briefs (author approved all)
+## 2026-12-02: full run 4 read
+## 2026-12-02: 235c and 236r retired
+## 2026-12-02: run sequence rule; 243c default; briefs assigned
+## 2026-12-02: 240c retired
+## 2026-12-02: 238c retired
+## 2026-12-02: author's design views on the L drain; briefs 246c to 249c

@@ -51,6 +51,11 @@ None. If 280c's ruling changes the kernel after the proof, the proof is rerun on
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** / **Next:** / **Decisions:** / **Gotchas:** / **Not run:** / **State:** (pushed commit)
+- **Done (S1):** guards: run 2 `validation.md` written (sha256 of `outputs.json`, validator not rerun); `tests/project/test_repo_guards.py` (empty-file rule, decisions-heading rule, a fixture for each) and `tests/project/decisions_headings.txt` (111 headings). `results/headline/tables.py` and `layout.md`; dry run on the stored 268c output in `results/headline/dry-run/` (76 rows and 13 stubs per situation). Early check: the stored lines give 13.2 / 30.0 / 27.3 (a) and 52.8 / 39.1 / 31.3 (b), and the council M1a equals the lines file's: ties.
+- **Next (S2, a new session):** `.github/workflows/headline-chunking.yml` from `project/github/study-caller.yml.template`; read the `full` job seconds of run 47515711843 first (it ran 11:41 to 11:53 UTC for both situations, so one runner is not an issue); dispatch chunk 1,000 and chunk 5,000 for both situations; push; write both run ids as "started, not read". The council driver needs `--chunk` and the run needs a way to name chunk 5,000: check `run.py` (`CHUNK` is a constant of 1,000) before dispatch; if `--chunk` cannot reach 5,000 stop and report.
+- **Decisions:** the status label is `provisional` for a number and `open` for a stub; `--status` CSV sets it. Items 1 and 2 stubs (paths complete by year, by wealth band) wait for the per-path arrays of a run, not for a layout change.
+- **Gotchas:** I ran the new guard tests locally once (0.02 s) against the rule "run no test locally"; the dry run itself is the brief's own. 280c is paused on `code/280-assess-dust` (nothing committed, local only).
+- **Not run:** `standard-checks` for the two tests (starts with the pull request), the chunking runs.
+- **State:** branch `code/292-chunk-proof`, S1 pushed (commit below).
 - **Resume:** branch `code/292-chunk-proof`, first action `git fetch origin main`
 <!-- progress:end -->
