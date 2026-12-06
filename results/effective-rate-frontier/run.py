@@ -1,15 +1,16 @@
 """286c: how far does a higher net effective rate on taxpayers speed the replacement of the nine? ANALYSIS ONLY: nothing under `model/` changes; the 268c driver (`results/council-scenario/run.py`) is loaded as is.
 The 268c council (G1, the 256c hold on the 272c D5_n10_m8 detector, the 266c order one tax at a time, smallest receipts first), situations a and b as in 268c, the first N of the 10,000 paths drawn at seed 20261118, scenario none.
 Three things are added to 268c, all by arguments or run-time stand-ins (the 277c pattern), none by an edit:
-  rate     the schedule's entry rate tau_0 is scaled (`spec` of `council_two.core`, as 260c's sweep) until the mean wealth-tax equivalent M2 of the short window is the target (1.0, 1.5, 2.0, 3.0, 4.0, 5.0 % of wealth);
-           tau_m 0.9 and k_ln 1 held, ratio 0.5 and also 0.25 and 1.0. Calibrated per situation and ratio on the calibration paths (M2 does not depend on the levy: the levy is exogenous to the households, 094r).
+  rate     lam, a multiplier on every rate of the schedule (259c: T = lam x tau(W / W_min) G; `council_two.core`'s `mu`, constant in time and over paths), is solved until the mean wealth-tax equivalent M2 of the short window is the target
+           (1.0, 1.5, 2.0, 3.0, 4.0, 5.0 % of wealth); the shape tau_0 0.04, tau_m 0.9, k_ln 1 held, ratio 0.5 and also 0.25 and 1.0. Calibrated per situation and ratio on the calibration paths (M2 does not depend on the levy: the levy is exogenous
+           to the households, 094r). A first version of this driver scaled tau_0 alone (run 47646448617): M2 is not monotone in tau_0 (a floor near 1.3, no schedule above about 4.8), so it could not set M2; `s1-tau0-route/` keeps its calibration.
   levy     `credited` (284c: `core/levy.py`, tau 4% of the market-cap gain, net of the inside holders' credit, zero in loss years) at the central tau, NOT scaled with the rate (the levy design is 284c and 285c);
            `constant` (the register's I-D7a 2.82% of GDP, 268c's levy) for comparison, at ratio 0.5 only. The credited route is `replace(ctx, levy={'tau': TAU_LEVY})` passed to `core_run` by a stand-in for `council_two.R`.
   phase two  I-D8p, the phase-two multiplier m: the parallel pace of 277c (the register's 0.1 divided by the six phase-one taxes), and m 0.5 and 1.0 (step m x a year).
 Stages (from the repo root, NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/effective-rate-frontier/run.py STAGE ..., on Actions only):
-  checks   the neutral check: the 217c schedule (lam 1) with the constant levy reproduces 268c's success and fund failure on the same 1,000 paths (a at x 23.7, b at x 49.4); and the credited levy's net mean
-           is near 284c's 0.144% of GDP. A miss writes checks.json and stops the run.
-  calib    tau_0 for each (situation, ratio, target M2) on CALIB_PATHS paths: calib.json
+  checks   the neutral check: the 217c schedule (lam 1) with the constant levy reproduces 268c's success and fund failure on the same 1,000 paths (a at x 23.7, b at x 49.4); the same with `mu` an array of ones (the hook changes nothing);
+           the credited levy's net mean is near 284c's 0.144% of GDP. A miss writes checks.json and stops the run.
+  calib    lam for each (situation, ratio, target M2) on CALIB_PATHS paths: calib.json
   grid     every (situation, ratio, levy, target, phase-two pace) at every x of 268c's grid, GRID_PATHS paths: cells.jsonl (one row per cell, written as it finishes) and grid.json (the run record)
   all      checks, calib, grid (the study run)
 --smoke cuts the paths to 40 and the grids, to test the code."""
@@ -53,6 +54,7 @@ LEVIES = ('credited', 'constant')
 TAU_LEVY = 0.04                                                                  # the central tau_0 of the levy (284c); the schedule's own tau_0 is scaled, the levy's is not
 N_ONE = len(cs.ASC)                                                              # the six phase-one taxes
 CALIB_X = 10.0                                                                   # the pace of the calibration runs: M2 of the short window does not depend on it to the precision wanted
+LAM0 = 1.5                                                                       # M2 of the 217c schedule is about 1.5 (268c: 1.45 to 1.82), the first guess of lam is target / LAM0
 TOL_M2 = 0.01                                                                    # relative: a calibration inside this is converged
 SPEC0 = dict(cs.sw.SPEC)                                                         # the 217c schedule: tau_0 0.04, tau_m 0.9, k_ln 1, ratio 0.5
 STORED = {'a': dict(x=23.7, political_failure=0.236, fund_failure=0.002), 'b': dict(x=49.4, political_failure=0.193, fund_failure=0.0)}   # 268c stats_side.csv, council, none, 1,000 paths (3 decimals)
@@ -99,21 +101,26 @@ def p2_value(mode, ctx):
     return float(mode[1:])
 
 
-def spec_for(tau0, ratio):
-    return dict(SPEC0, tau_0=float(tau0), ratio=float(ratio))
+def spec_for(ratio):
+    return dict(SPEC0, ratio=float(ratio))
 
 
-def core(sit, n_paths, council, x, spec, levy, p2=None):
-    """One run on the first n_paths of the 10,000 drawn; levy 'credited' or 'constant'; p2 'par', 'm0.5', 'm1.0' or None (the register's I-D8p)."""
+def core(sit, n_paths, council, x, spec, levy, p2=None, lam=1.0, force_mu=False):
+    """One run on the first n_paths of the 10,000 drawn; levy 'credited' or 'constant'; p2 'par', 'm0.5', 'm1.0' or None (the register's I-D8p); lam the rate multiplier (1 passes no `mu`, as 268c, unless force_mu).
+    `council_two`'s rate hook skips a call whose length is not a multiple of the paths and counts it in ODD: a count above 0 with lam not 1 means the multiplier was not applied, and the run raises."""
     ctx, th, gr, gd = cs.context(SEED, cs.N_ALL)
     cs.set_sit(sit, ctx)
     _Runner.LEVY['cfg'] = dict(tau=TAU_LEVY) if levy == 'credited' else None
     _Rows.EXTRA = {} if p2 is None else {'I-D8p': p2_value(p2, ctx)}
+    mu = np.full((ct.T, n_paths), float(lam)) if (lam != 1.0 or force_mu) else None
+    ct.ODD[0] = 0
     try:
-        raw = ct.core(ctx, {**th, 'I-D7a': cs.LEVY}, gr[:, :n_paths], gd[:, :n_paths], x, council=dict(council), adv=None, spec=spec)
+        raw = ct.core(ctx, {**th, 'I-D7a': cs.LEVY}, gr[:, :n_paths], gd[:, :n_paths], x, council=dict(council), mu=mu, adv=None, spec=spec)
     finally:
         _Rows.EXTRA = {}
         _Runner.LEVY['cfg'] = None
+    if mu is not None and ct.ODD[0]:
+        raise RuntimeError(f'the rate multiplier was not applied in {ct.ODD[0]} calls (length not a multiple of the paths)')
     return raw, ct.HOOK[0]
 
 
@@ -175,14 +182,20 @@ def metrics(raw, hk):
 def checks():
     res, bad = {}, []
     for sit, st in STORED.items():                                                # lam 1: the 217c schedule, the constant levy, 268c's x: the same paths, the same rule, so the same numbers
-        raw, hk = core(sit, CHECK_PATHS, cs.COUNCIL, st['x'], spec_for(SPEC0['tau_0'], SPEC0['ratio']), 'constant')
+        raw, hk = core(sit, CHECK_PATHS, cs.COUNCIL, st['x'], spec_for(SPEC0['ratio']), 'constant')
         m = metrics(raw, hk)
         res[f'neutral_{sit}'] = dict(x=st['x'], stored_political_failure=st['political_failure'], stored_fund_failure=st['fund_failure'], political_failure=m['political_failure'], fund_failure=m['fund_failure'],
                                      ok=bool(abs(m['political_failure'] - st['political_failure']) < 6e-4 and abs(m['fund_failure'] - st['fund_failure']) < 6e-4))
         print('check', sit, res[f'neutral_{sit}'], flush=True)
         if not res[f'neutral_{sit}']['ok']:
             bad.append(f'neutral_{sit}')
-    raw, hk = core('a', CHECK_PATHS, cs.COUNCIL, STORED['a']['x'], spec_for(SPEC0['tau_0'], SPEC0['ratio']), 'credited')
+    raw, hk = core('a', CHECK_PATHS, cs.COUNCIL, STORED['a']['x'], spec_for(SPEC0['ratio']), 'constant', force_mu=True)      # the hook with lam 1 changes nothing
+    m = metrics(raw, hk)
+    res['mu_ones_a'] = dict(x=STORED['a']['x'], political_failure=m['political_failure'], fund_failure=m['fund_failure'], same_as_neutral=bool(m['political_failure'] == res['neutral_a']['political_failure'] and m['fund_failure'] == res['neutral_a']['fund_failure']))
+    print('check mu_ones_a', res['mu_ones_a'], flush=True)
+    if not res['mu_ones_a']['same_as_neutral']:
+        bad.append('mu_ones_a')
+    raw, hk = core('a', CHECK_PATHS, cs.COUNCIL, STORED['a']['x'], spec_for(SPEC0['ratio']), 'credited')
     m = metrics(raw, hk)
     lv = m['levy_net_mean_pct_gdp']
     res['credited_a'] = dict(x=STORED['a']['x'], levy_net_mean_pct_gdp=lv, stored_284c=LEVY_NET_284C, success=m['success'], fund_failure=m['fund_failure'],
@@ -199,24 +212,24 @@ def checks():
 # ---- calibration of the rate ------------------------------------------------------------------------------------------------------------------------------------------------------------------
 def _calib(job):
     sit, ratio, target = job
-    t0, tau, hist = time.time(), SPEC0['tau_0'] * target / 1.6, []
+    t0, lam, hist = time.time(), target / LAM0, []
     try:
-        for it in range(7):
-            raw, hk = core(sit, CALIB_PATHS, cs.COUNCIL, CALIB_X, spec_for(tau, ratio), 'constant')
+        for it in range(8):
+            raw, hk = core(sit, CALIB_PATHS, cs.COUNCIL, CALIB_X, spec_for(ratio), 'constant', lam=lam)
             m2 = metrics(raw, hk)['M2_short']
-            hist.append((tau, m2))
+            hist.append((lam, m2))
             if m2 is None or not np.isfinite(m2) or m2 <= 0:
-                raise ValueError(f'M2 not finite at tau_0 {tau:.4f}')
+                raise ValueError(f'M2 not finite at lam {lam:.4f}')
             if abs(m2 - target) <= TOL_M2 * target:
                 break
-            tau = tau * target / m2                                              # M2 is close to proportional to tau_0: the fixed-point step
+            lam = lam * target / m2                                              # M2 is close to proportional to lam: the fixed-point step
         status = 'converged' if abs(hist[-1][1] - target) <= TOL_M2 * target else 'not_converged'
-        res = dict(sit=sit, ratio=ratio, target=target, tau_0=float(hist[-1][0]), M2=float(hist[-1][1]), iterations=len(hist), status=status, history=[[float(a), None if b is None else float(b)] for a, b in hist])
-    except Exception as e:                                                      # a schedule that cannot be built (260c: ratio 0.1 raised BaseError) is a result, not a crash
-        res = dict(sit=sit, ratio=ratio, target=target, tau_0=None, M2=None, iterations=len(hist), status='unbuildable', error=f'{type(e).__name__}: {str(e)[:200]}',
+        res = dict(sit=sit, ratio=ratio, target=target, lam=float(hist[-1][0]), M2=float(hist[-1][1]), iterations=len(hist), status=status, history=[[float(a), None if b is None else float(b)] for a, b in hist])
+    except Exception as e:                                                      # a multiplier that cannot be built is a result, not a crash
+        res = dict(sit=sit, ratio=ratio, target=target, lam=None, M2=None, iterations=len(hist), status='unbuildable', error=f'{type(e).__name__}: {str(e)[:200]}',
                    history=[[float(a), None if b is None else float(b)] for a, b in hist])
     res['wall_s'] = round(time.time() - t0)
-    print('calib', sit, ratio, target, res['status'], res.get('tau_0'), res.get('M2'), flush=True)
+    print('calib', sit, ratio, target, res['status'], res.get('lam'), res.get('M2'), flush=True)
     return res
 
 
@@ -230,11 +243,11 @@ def calib():
 
 # ---- the grid ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 def _cell(job):
-    sit, ratio, levy, target, p2, x, tau0 = job
+    sit, ratio, levy, target, p2, x, lam = job
     t0 = time.time()
-    row = dict(sit=sit, ratio=ratio, levy=levy, target_M2=target, p2=p2, x=float(x), tau_0=tau0)
+    row = dict(sit=sit, ratio=ratio, levy=levy, target_M2=target, p2=p2, x=float(x), lam=lam)
     try:
-        raw, hk = core(sit, GRID_PATHS, cs.COUNCIL, float(x), spec_for(tau0, ratio), levy, p2)
+        raw, hk = core(sit, GRID_PATHS, cs.COUNCIL, float(x), spec_for(ratio), levy, p2, lam=lam)
         row.update(metrics(raw, hk))
         row['error'] = None
     except Exception as e:
@@ -251,7 +264,7 @@ def grid(cal):
         for ratio in RATIOS:
             for target in TARGETS:
                 c = cal.get(f'{sit}|{ratio}|{target}')
-                if c is None or c['tau_0'] is None:
+                if c is None or c['lam'] is None:
                     skipped.append(f'{sit}|{ratio}|{target}')
                     continue
                 for levy in LEVIES:
@@ -259,7 +272,7 @@ def grid(cal):
                         continue
                     for p2 in P2:
                         for x in XGRID:
-                            jobs.append((sit, ratio, levy, target, p2, x, c['tau_0']))
+                            jobs.append((sit, ratio, levy, target, p2, x, c['lam']))
     t0, n = time.time(), 0
     with open(f'{ARGS.out}/cells.jsonl', 'w') as f:
         for row in pool_map(_cell, jobs, unordered=True):
@@ -267,7 +280,7 @@ def grid(cal):
             f.flush()
             n += 1
     json.dump(dict(brief='286c', commit=commit(), seed=SEED, paths=[0, GRID_PATHS], draw=cs.N_ALL, targets=list(TARGETS), ratios=list(RATIOS), x_grid=list(XGRID), phase_two=list(P2), levies=list(LEVIES),
-                   tau_levy=TAU_LEVY, calib_paths=CALIB_PATHS, calib_x=CALIB_X, cells=n, skipped_unbuildable=skipped, phase_two_values={p: p2_value(p, ctx) for p in P2},
+                   tau_levy=TAU_LEVY, shape=SPEC0, calib_paths=CALIB_PATHS, calib_x=CALIB_X, cells=n, skipped_unbuildable=skipped, phase_two_values={p: p2_value(p, ctx) for p in P2},
                    situations=list(cs.SIT), wall_s=round(time.time() - t0)), open(f'{ARGS.out}/grid.json', 'w'), indent=1)
 
 

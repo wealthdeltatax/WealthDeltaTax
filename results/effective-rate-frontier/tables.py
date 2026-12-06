@@ -63,10 +63,10 @@ if CHK:
         L.append(f"| credited levy, situation a: net mean, % of GDP | {c['x']} | {c['stored_284c']} | {f(c['levy_net_mean_pct_gdp'], 4)} | {c['ok']} |")
     L += ['', f"Paths {CHK.get('paths')}, commit {CHK.get('commit')}; checks that missed: {CHK.get('stop') or 'none'}.", '']
 
-L += ['## 2. The rate: tau_0 that gives each mean M2 (short window), per situation and ratio', '', '| situation | ratio | target M2 | tau_0 | achieved M2 | iterations | status |', '|---|---:|---:|---:|---:|---:|---|']
+L += ['## 2. The rate: the multiplier lam of the schedule that gives each mean M2 (short window), per situation and ratio', '', '| situation | ratio | target M2 | lam | achieved M2 | iterations | status |', '|---|---:|---:|---:|---:|---:|---|']
 for k in sorted(CAL, key=lambda k: (k.split('|')[0], float(k.split('|')[1]), float(k.split('|')[2]))):
     c = CAL[k]
-    L.append(f"| {c['sit']} | {c['ratio']} | {c['target']} | {f(c['tau_0'], 4)} | {f(c['M2'], 3)} | {c['iterations']} | {c['status']}{' (' + c['error'][:60] + ')' if c.get('error') else ''} |")
+    L.append(f"| {c['sit']} | {c['ratio']} | {c['target']} | {f(c['lam'], 4)} | {f(c['M2'], 3)} | {c['iterations']} | {c['status']}{' (' + c['error'][:60] + ')' if c.get('error') else ''} |")
 L.append('')
 
 # ---- success by x and the boundaries ------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -96,7 +96,7 @@ for k, cs_ in groups.items():
     sit, ratio, levy, p2, target = k
     n = cs_[0]['n_paths']
     passing = [c for c in cs_ if c['success'] >= LINE]
-    row = dict(sit=sit, ratio=ratio, levy=levy, p2=p2, target_M2=target, tau_0=cs_[0]['tau_0'], best_success=max(c['success'] for c in cs_))
+    row = dict(sit=sit, ratio=ratio, levy=levy, p2=p2, target_M2=target, lam=cs_[0]['lam'], best_success=max(c['success'] for c in cs_))
     fin = [c for c in passing if c.get('years_nine_median') is not None]
     if fin:
         b = min(fin, key=lambda c: (c['years_nine_median'], c['nine_never']))
@@ -115,14 +115,14 @@ for sit in SITS:
         rows = [r for r in CURVE if r['sit'] == sit and r['ratio'] == ratio and r['levy'] == levy]
         if not rows:
             continue
-        L += [f'### Situation {sit}, ratio {ratio}, {levy} levy', '', '| phase two | target M2 | tau_0 | x | success (lo) | nine, median years | nine never | six, median years | six never | political | fund | phase two binds | M2 D8-9 | M2 D10 | M2b | median payer |',
+        L += [f'### Situation {sit}, ratio {ratio}, {levy} levy', '', '| phase two | target M2 | lam | x | success (lo) | nine, median years | nine never | six, median years | six never | political | fund | phase two binds | M2 D8-9 | M2 D10 | M2b | median payer |',
               '|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
         for r in rows:
             if r['status'] == 'fastest':
-                L.append(f"| {r['p2']} | {r['target_M2']} | {f(r['tau_0'], 4)} | {r['x']:g} | {f(r['success'], 3)} ({f(r['success_lo'], 3)}) | {f(r['years_nine_median'], 0)} | {f(r['nine_never'], 3)} | {f(r['years_six_median'], 0)} | {f(r['six_never'], 3)} | "
+                L.append(f"| {r['p2']} | {r['target_M2']} | {f(r['lam'], 3)} | {r['x']:g} | {f(r['success'], 3)} ({f(r['success_lo'], 3)}) | {f(r['years_nine_median'], 0)} | {f(r['nine_never'], 3)} | {f(r['years_six_median'], 0)} | {f(r['six_never'], 3)} | "
                          f"{f(r['political_failure'], 3)} | {f(r['fund_failure'], 3)} | {f(r['six_done_nine_never'], 3)} | {f(r['M2_D8_9'], 2)} | {f(r['M2_D10'], 2)} | {f(r['M2b_short'], 1)} | {f(r['median_payer_p50'], 2)} |")
             else:
-                L.append(f"| {r['p2']} | {r['target_M2']} | {f(r['tau_0'], 4)} | none | best {f(r['best_success'], 3)} ({r['status']}) |  |  |  |  |  |  |  |  |  |  |  |")
+                L.append(f"| {r['p2']} | {r['target_M2']} | {f(r['lam'], 3)} | none | best {f(r['best_success'], 3)} ({r['status']}) |  |  |  |  |  |  |  |  |  |  |  |")
         L.append('')
 
 # ---- the reading line ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -168,7 +168,7 @@ for k, cs_ in sorted(groups.items()):
         near = xs_ok[-3:]
     else:
         near = sorted(sorted(xs_ok, key=lambda x: (abs(x - cr), x))[:3])
-    S2.append(dict(sit=k[0], ratio=k[1], levy=k[2], p2=k[3], target_M2=k[4], tau_0=cs_[0]['tau_0'], x_star=None if cr is None or not np.isfinite(cr) else float(cr), status='below_grid' if cr is None else ('above_grid' if not np.isfinite(cr) else 'crossing'), x=near))
+    S2.append(dict(sit=k[0], ratio=k[1], levy=k[2], p2=k[3], target_M2=k[4], lam=cs_[0]['lam'], x_star=None if cr is None or not np.isfinite(cr) else float(cr), status='below_grid' if cr is None else ('above_grid' if not np.isfinite(cr) else 'crossing'), x=near))
 json.dump(S2, open(f'{OUT}/stage2_cells.json', 'w'), indent=1)
 open(f'{OUT}/tables.md', 'w').write('\n'.join(L) + '\n')
 FIELDS = sorted({k for c in CELLS for k in c})
