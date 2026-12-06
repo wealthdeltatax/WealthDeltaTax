@@ -51,13 +51,26 @@ None. If 280c's ruling changes the kernel after the proof, the proof is rerun on
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done (S1):** guards: run 2 `validation.md` written (sha256 of `outputs.json`, validator not rerun); `tests/project/test_repo_guards.py` (empty-file rule, decisions-heading rule, a fixture for each) and `tests/project/decisions_headings.txt` (111 headings). `results/headline/tables.py` and `layout.md`; dry run on the stored 268c output in `results/headline/dry-run/` (76 rows and 13 stubs per situation). Early check: the stored lines give 13.2 / 30.0 / 27.3 (a) and 52.8 / 39.1 / 31.3 (b), and the council M1a equals the lines file's: ties.
-- **S2 (author's rulings, 2026-12-06: wrapper accepted; the comparison with the stored 268c tables dropped as not comparable):** `results/headline/chunking.py` (imports the 268c driver, `run.py` unchanged, sets its `CHUNK`; `run --size N` and `compare`) and `.github/workflows/headline-chunking.yml` (jobs `chunk1000`, `chunk5000`, then `compare`, which joins the chunks as `merge.py` does and compares every array byte for byte). `--chunk` could not reach 5,000 (constant `CHUNK = 1_000`, `run.py` line 44); the sizes 1 and one not dividing 10,000 are refused. Started by the `[run]` commit `6f1a2fa`: run **47634615195** ("code 292c headline-chunking study"), **started, not read**.
-- **S2 first run failed in one job:** run 47634615195, job `chunk5000` (4 workers, both situations) was killed about 2 minutes in ("runner shutdown signal", exit 143, no Python error): memory at 5,000 paths. Job `chunk1000` of the same run kept going (it is the chunk-1,000 evidence; its `compare` job is skipped). Second start (commit `401c3bf` with `[run] [only5000]`: run **47636104326**, **started, not read**): chunk 5,000 at 1 worker, one job per situation (`--sits`), peak memory printed after each chunk, and a `compare` job that takes the chunk-1,000 artifact from run 47634615195. Study code unchanged: only the workflow and the wrapper's option and log line differ from the commit that run used.
-- **Next (S3, a new session):** read both runs and the `compare` job; report byte identity or the first differing array; the table builder on the 1,000-chunk output if useful; change report; pull request. Acceptance 2 is dropped (author), so say so in the report. If the `compare` job fails for a reason other than a difference (e.g. memory at 5,000 paths), report it first.
-- **Decisions:** the status label is `provisional` for a number and `open` for a stub; `--status` CSV sets it. Items 1 and 2 stubs (paths complete by year, by wealth band) wait for the per-path arrays of a run, not for a layout change.
-- **Gotchas:** I ran the new guard tests locally once (0.02 s) against the rule "run no test locally"; the dry run itself is the brief's own. 280c is paused on `code/280-assess-dust` (nothing committed, local only).
-- **Not run:** `standard-checks` for the two tests (starts with the pull request), the chunking runs.
-- **State:** branch `code/292-chunk-proof`, S1 and S2 pushed; runs 47634615195 (chunk 1,000 in progress; its chunk 5,000 job failed) and 47636104326 (chunk 5,000) started, not read.
-- **Resume:** branch `code/292-chunk-proof`, first action `git fetch origin main`
+- All three stages done; the change report is below. State: branch `code/292-chunk-proof`, pull request opened; `standard-checks` on it started, not read.
+- Resume: branch `code/292-chunk-proof`, first action `git fetch origin main`
 <!-- progress:end -->
+
+```
+Change report
+- Task: 292c, prove the headline run is chunk-independent and build its table. READY TO MERGE once standard-checks on the pull request is green (the two new tests have not run on Actions).
+- Files changed: results/headline/ (tables.py, layout.md, chunking.py, dry-run/); results/council-scenario/chunk-proof-292c.md; results/final-run/2026-11-29-run2/validation.md; tests/project/test_repo_guards.py, decisions_headings.txt; .github/workflows/headline-chunking.yml; project/agents/friction-log.md; this brief.
+- What is different now: the 10,000-path council is proved chunk-independent (1,000 against 5,000, byte for byte); a headline table builder with a fixed layout exists; two guards catch an empty file under results/final-run/ and a lost decisions.md heading.
+- New or changed interfaces: tables.py INPUT... [--lines --run --lines-run --out --status]; chunking.py run --size N [--sits] / compare A B...; workflow headline-chunking.yml (dispatch or a [run] commit on code/292-*; [only5000] reruns chunk 5,000 only).
+- Acceptance criteria:
+  1. MET. Both situations, 1,260 arrays each, no difference (run 47634615195 chunk1000, commit 6f1a2fa; run 47636104326 chunk5000a/b and byte comparison, commit 401c3bf; chunk_proof.json). Read.
+  2. DROPPED by the author (2026-12-06): the stored 268c tables predate 279c and 280c; not comparable.
+  3. MET. tables.py writes both pages from stored input (76 rows per situation, 13 stubs, each naming its dependency; numbers only from the council json and lines.csv, run, brief and commit on every row). Early check: ties to 287c (13.2/30.0/27.3; 52.8/39.1/31.3). Dry run output in results/headline/dry-run/. The builder was not run on the new chunk output (it needs merge.py output, which expects ten 1,000 chunks; not needed for the proof).
+  4. MET in part: run 2 validation.md written (sha256 of outputs.json; validator not rerun). The two tests and a failing-fixture test for each are written; run by hand once locally (4 passed, 0.02 s: against the rule), not yet on Actions: started with the pull request, not read.
+  5. MET. Every run id below.
+- Deviations: the 5,000 chunking needs a wrapper (run.py fixes CHUNK at 1,000), author accepted; 5,000-path chunks run at 1 worker and one situation per job (memory about 9.5 GB per worker; 4 workers were killed); comparison with 268c dropped (above).
+- Risks / follow-ups: the compare job read the chunk-1,000 artifact from another run (47634615195; its id is in the workflow file for the [only5000] case): artifacts expire. 288c's run can use chunk 1,000 (40 min, 4 workers) or 5,000 (70 min per situation at 1 worker): the bytes are the same. The table builder's stubs (paths complete by year, by wealth band) need per-path arrays in a run's output.
+- Instruction friction: one entry in project/agents/friction-log.md (the brief assumed --chunk reaches 5,000).
+- Verification: check_agent_docs.py passes. Read: runs 47634615195 (chunk1000 success; chunk5000 failed, memory, superseded) and 47636104326 (all jobs success). Started, not read: standard-checks on the pull request (id in its description). No model code changed: no rough-run or timing-check.
+- Overview sections likely needing an update: none; the headline run's chunking (288c, how-to-run step 7) can say chunk 1,000 and 5,000 give the same bytes.
+- Commit / branch: branch code/292-chunk-proof; pull request in its description. Not merged, no auto-merge.
+```
