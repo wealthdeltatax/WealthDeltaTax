@@ -8,7 +8,7 @@ tau is the lever grid's one tau_0, so a grid of several is refused (the levy rat
 
 THE RULE (percent of GDP, real terms, per path and year; g the path's real return, gdp_g real GDP growth, m market cap over GDP)
    gross   G_t = 100 tau m_{t-1} max(g_t, 0) / (1 + gdp_g_t)        nothing in a loss year, and no refund
-   credit  C_t = s_in G_t     the part held inside the UK household base, a credit against those households' own WDT: it adds no revenue
+   credit  C_t = s_in G_t     the part held inside the household base, a credit against those households' own WDT: it adds no revenue
    net     N_t = (1 - s_in) G_t     the receipt, M1b
 m_0 = I-D7e / 100. Default `anchored`: m stays m_0 (market cap re-anchored to GDP). `compound` (the size study only, cfg['mc']): m_t = m_{t-1} (1 + g_t) / (1 + gdp_g_t).
 s_in = I-D7f / 100. The household WDT on the inside holders' gain is already in M1a, so the credit nets in aggregate and is not taken from M1a again; timing, buybacks and
