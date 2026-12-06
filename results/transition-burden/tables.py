@@ -6,7 +6,8 @@ import numpy as np
 
 D = sys.argv[1]
 M = json.load(open(f'{D}/meta.json'))
-INCOME = np.array(M['income'])
+R0 = next(iter(M['runs'].values()))                                            # income and gdp_hh are per run (the same in all)
+INCOME, GDP_HH = np.array(R0['income']), R0['gdp_hh']
 SITS = {'a': '(a) 1.1% growth, net financial and pension', 'b': '(b) 2.1% growth, all four classes'}
 ADVS = ('none', 'A1', 'A2', 'A3', 'A4')
 YEARS = (5, 10, 15, 20, 25, 30, 40, 50, 60, 75, 100)
@@ -39,7 +40,7 @@ def dmean(x):
 
 
 md, yr_rows, sm_rows, dec_rows = [], [], [], []
-md += ['# 300c: the transition burden (M17)', '', f"Study run: brief 300c, commit `{M['commit']}`, seeds {M['seeds']}, {M['paths']} paths a seed (pooled). Payer households: {100 * M['payer_household_share']:.3f}% of households at the start (W_min {M['w_min']:.4f} million pounds an adult). Base-year GDP a household £{M['gdp_hh']:,.0f}. Pounds are base-year pounds a household a year. Cells are P10 / mean / P90 over paths.", '', LIMIT, '',
+md += ['# 300c: the transition burden (M17)', '', f"Study run: brief 300c, commit `{M['commit']}`, seeds {M['seeds']}, {M['paths']} paths a seed (pooled). Payer households: {100 * M['payer_household_share']:.3f}% of households at the start (W_min {M['w_min']:.4f} million pounds an adult). Base-year GDP a household £{GDP_HH:,.0f}. Pounds are base-year pounds a household a year. Cells are P10 / mean / P90 over paths.", '', LIMIT, '',
        '## Early check: the share in burden against one minus the 296c bloc share', '', 'The difference between the two (largest over years and paths) must lie within the share at exactly zero (`near0`, positions within 0.1% of income of zero).', '', '| run | set | largest difference | mean zero band | largest excess over the band | year-paths outside the band |', '|---|---|---|---|---|---|']
 for key, r in M['runs'].items():
     for t in SETS:
