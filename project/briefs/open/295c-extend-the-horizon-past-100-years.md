@@ -1,6 +1,6 @@
 # 295: Extend the horizon past 100 years
 
-- **Status:** underway
+- **Status:** review (PR open)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 1
@@ -63,7 +63,24 @@ The 300-year stop is a rounding artefact, not a model error: at year 199 the fam
 - **Diagnosis read (run 47695400590, read 47700169941; tables.md sha256 e70af7f2...):** 50-path runs at horizons 101, 110, 130, 160 run; 200 and 250 stop at year 199 on one line of 7,000, in the pension half of `arm.py` `_check` only: difference 1.82e-12 on a pension of 7,814 (largest 9,774) against the absolute 1e-12; the family half passes (4.9e-17 against 1e-7). The guru's ruling (above) allows one comparison changed.
 - **Done (S2b, 2026-12-06):** `arm.py` `_check`: the pension tolerance is `max(1e-12, 1e-9 * |pension|)` (same line, `arm.py` stays 330 of 330; the check only raises, so no run that passes today changes). Merged main (the other briefs' levers and rows); `levers_sha256` re-pinned ab010a2b (main's lever file plus `horizon_years`); budgets re-summed (7,750 and 5,553). The first rerun (47700383293) failed at once: a SyntaxError in my `arm.py` edit (the comment sat before the colon); fixed, compiled, and rerun by the push of the fix ([run]): started, not read. The neutral check at 100 years (236 and 2, 193 and 0) guards the tolerance change in the same run.
 - **S2b read (run 47700723850 success, read 47702091450; tables.md sha256 7bf1a1af...):** with the ruled `arm.py` tolerance, situation a runs to year 300 in all five scenarios and the ladder to 250; neutral check 0 differences; first 90 years of the 300-year run equal the 100-year run (a, none: every decade measure and the finishing years, difference 0). Situation b stops in four units (none, A2, A4 at 200 paths; 1,000 paths at 300 years in a) at a second check of the same kind: `core/household.py` line 88, `np.abs(gap) > 1e-9`, the account's closing gap, absolute, with wealth at 1e4 and above (the printed gaps are 1e-12 to 1e-13; the element over 1e-9 is hidden by numpy's elision). Fix would be one edited line (89 of 120 lines): `> 1e-9 * np.maximum(1.0, np.abs(dnw))`. It is a second comparison, not the one the ruling allows, so author allowed it (2026-12-06, "i allow"): `household.py` line 88 now `> 1e-9 * np.maximum(1.0, np.abs(dnw))`, 89 of 120 lines; study rerun by the push of this commit ([run]): started, not read.
-- **Next (superseded):** read the rerun; if past year 199 another limit stops a unit, report which (the ladder shows it); then S3: tables, report, change report, PR (standard-checks on the PR).
+- **Done (S3, 2026-12-06):** final study 47702315343 (commit 18babbd2, success) read by 47704475317 (`tables.md` sha256 d789055d, `summary.json` e278abce, `units.json` 526a7f36): every unit ran, both situations, both horizons, 0 differences at 100 years, first 99 years equal. Report `results/horizon/report.md`, `tables.md`, `summary.json` committed; friction entry added.
+
+## Change report
+
+```
+Change report
+- Task: 295c, extend the horizon past 100 years: option, study at 100 and 300 years, cost, far-year statement
+- Files changed: model/model_v3/runner/runner.py (horizon(), Ctx.years, core_run takes its years from the paths; 409 of 410); run.py (tornado draws use ctx years); core/household.py line 88 and runner/arm.py _check (relative tolerances, no new lines); levers.json (horizon_years, horizon_note); results/council-scenario/run.py (--horizon); results/horizon/ (run.py, tables.py, tables.md, summary.json, report.md); .github/workflows/horizon.yml; tests/model/model_v3/test_horizon.py (H1, H2); model-specs/architecture.md (3.4 sentence, budgets); project/restructure/move-tripwire-baseline.json (levers hash); project/agents/friction-log.md
+- What is different now: lever horizon_years (100 to 300, default 100) and council --horizon. Default behaviour unchanged (0 differences against 268c's 236 and 2, 193 and 0 on 1,000 paths). Both situations run 300 years. Nine done by 300 years: a 80% (47% never within 100 years, 20% never within 300), b 100%; the six by year 100 in every path.
+- New or changed interfaces: lever horizon_years; driver flag --horizon; Ctx.years
+- Acceptance criteria: horizon_years 100 reproduces today's outputs: met (0 differences; the standard-checks tripwire on the PR). First 100 years of a longer run equal: met for the first 99 years (year 100 differs by construction: a death in a run's last year is not taxed, liens settle in the last year). Shares by 100 to 300 for both situations: met (report). Memory and time at 300 years and the settings for 10,000 paths: met (4.16 MB and 0.062 s a path; chunks of 1,000, two workers). What is held fixed: met (report).
+- Deviations from the brief: (1) model code changed beyond horizon handling: two absolute tolerances made relative, `arm.py` _check (guru ruling 2026-12-06) and `household.py` line 88 (author allowed in session); outside Touches. (2) runner.py budget raised 400 to 410 (architecture, with test_horizon.py 60). (3) the neutral check is on 1,000 paths and the study on 200.
+- Risks / follow-ups: the pace was not re-solved at 300 years; 200 paths, one seed. Fund and receipt levels past year 100 are arithmetic of a constant return premium, not forecasts. Other absolute tolerances may exist past year 300 or on other paths (none found to 300 in 1,000 paths in a). 288c should read the report before using 200 or 300 years. A 10,000-path run at 300 years needs chunks of 1,000 and two workers.
+- Instruction friction: one entry added (absolute tolerances stop long runs one at a time).
+- Verification: local, only check_agent_docs.py. Actions: standard-checks 47672913593 green (6d8fa4f0, before the tolerance edits); study 47692589669, 47695400590, 47700723850 (red on my syntax error, 47700383293), final 47702315343 read by 47704475317. standard-checks on the PR: started by the PR, not read. rough-run and timing-check: not yet dispatched (model code changed): see the PR.
+- Overview sections likely needing an update: horizon (OVERVIEW: 100-year runs); 268c headline caveat (the 75% line is a 100-year line)
+- Commit / branch: code/295-horizon, PR below
+```
 - **Decisions:** the option is a lever (read in `context`) and a driver flag, not a change to `T`; the equality test is on rows that do not depend on the last year.
 - **Gotchas:** nothing is run locally but `check_agent_docs.py`. A second dispatch of model-checks on a branch cancels the first run's standard-checks.
 - **Not run:** everything that needs the model.
