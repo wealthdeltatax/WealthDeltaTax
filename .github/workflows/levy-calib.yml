@@ -2,8 +2,6 @@
 name: levy-calib study (284c)
 run-name: ${{ inputs.by || 'code' }} 284c levy-calib study
 on:
-  push:
-    branches: ['code/284-*']
   workflow_dispatch:
     inputs:
       by: {description: 'Role tag shown in the run name', default: 'code'}
@@ -12,8 +10,6 @@ concurrency:
   cancel-in-progress: false
 jobs:
   study:
-    # A push starts the run only with [run] in the head commit message.
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
     uses: ./.github/workflows/study-reusable.yml
     with:
       brief: 284c
