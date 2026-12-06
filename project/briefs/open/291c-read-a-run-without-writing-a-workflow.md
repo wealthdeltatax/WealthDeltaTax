@@ -55,6 +55,10 @@ None. The size limit (200 KB) is a default; if the self-test log shows GitHub tr
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** / **Next:** / **Decisions:** / **Gotchas:** / **Not run:** / **State:** (pushed commit)
+- **Done (S1):** `study-reusable.yml` (inputs `print`, `print_max_kb`; last step prints tables.md and listed files after the upload, `if: always()`; `shell: bash` on "The study"), `read.yml`, `print-selftest.yml` + `project/tools/print_selftest.py`, `project/tools/decode_read.py`, `tests/project/tools/test_decode_read.py` + `fixtures/decode_read_study.log`, `print:` line in the study caller template, read-caller template deleted. `check_agent_docs.py` and `build_lane_plan.py --check` pass. Print-step shell and decoder checked locally on hand-made files (byte equal); pytest not run (Actions only).
+- **Next (S2):** read the self-test run (`gh run view <id> --log > st.log`; `python -I project/tools/decode_read.py st.log out`); compare tables.md and small.csv sha256 with the job summary; confirm big.bin is skipped by one line. Then one more push whose head commit message has both the run marker and the word fail in square brackets: the run must end `failure` with `run.log` uploaded and printed. Change report, pull request.
+- **Decisions:** the print step is the last step, after the upload (a print problem cannot lose the artifact); tables.md is printed whenever it exists, `print:` lists the other files; 1 KB = 1024 bytes; a listed file that is missing prints one line, no failure; `read-reusable.yml` is untouched (the decoder reads its output too: sha256 lines come from its `sha256sum art/*`, a glued end marker is handled); the failing case also starts by a push marker because a new workflow cannot be dispatched from a branch.
+- **Gotchas:** the log echoes the step's script, so a block opens only on a line that is exactly a marker. Real `gh run view --log` format is assumed (`job<TAB>step<TAB>timestamp text`); if the self-test log differs, fix the prefix regex in `decode_read.py` and say so.
+- **Not run:** the self-test (started by the S1 push, id below), pytest, `read.yml` (S3, after the merge).
 - **Resume:** branch `code/291-read-a-run`, first action `git fetch origin main`
 <!-- progress:end -->
