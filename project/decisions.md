@@ -2,6 +2,10 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-06 (night): corporate levy rulings; briefs 300c and 301c
+- Corporate levy: no refund and no carry-forward in a loss year (symmetry does not apply to it); scaled and phased with corporation tax and business rates (and what the council agrees) during phase 1, so not full from day 1. The simplifications (timing of reclaim, company-chosen `tau_prov`, unlisted, unattributed native) are incidental; the money is in `tau_f` and `tau_h` on foreign and unidentified ownership.
+- 300c (agent 2): transition burden, the size of a household's net position (peak, cumulative, years in burden, the rebate-sized figure; no compensation design). 301c (agent 3): where the 33 to 37% fund failure comes from (pace, loss-year runs or the pace rule), the levy phase-in lever, and the net levy points a baseline should report, with a recommendation. 288c still needs 294c and 295c; the guru adds 300c and 301c to its `Needs` and redrafts it.
+
 ## 2026-12-06 (night): briefs 297g, 298c, 299c; coarse-effects plan
 - 297g (a claim-to-model coverage map of the papers) was written and dropped the same night: the author has no well-defined claims yet, the legacy papers are not to be followed, and the author will diverge from them after the model results. OA-20261206-12 stays a recorded discussion. 298c (agent 5): `threshold_path` option, a descending `W_min(t)`, default fixed. 299c (agent 4, hold): the phased-design study (reserve fill, refund guarantee, payers, levy share) after 294c and 298c.
 - `model-specs/coarse-effects-plan.md`: economic scenarios by four channels, behavioural sweeps, a coarse support model, each with a zero-effect case first; planned, not briefed.

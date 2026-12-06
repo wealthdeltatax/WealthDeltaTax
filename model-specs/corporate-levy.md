@@ -50,4 +50,6 @@ O1b stays the net M1b. Memo series (not manifest ids): gross levy, credit, gross
 
 
 ## Known simplifications (author, 2026-12-06: incidental, kept as a note)
-Not modelled, judged to change timing and not the size of the result: whether a loss year refunds or carries forward the levy (it pays and refunds nothing); the lag between a company's provisional payment and the holder's reclaim at WDT assessment; the company choosing `tau_prov` year by year (it is the fixed blend); unlisted companies and unattributed native holders (100% native attribution assumed). The money is in `tau_f` and `tau_h` on foreign and unidentified ownership, not in how a net-zero native holder settles.
+Not modelled, judged to change timing and not the size of the result: whether a loss year refunds or carries forward the levy (ruled by the author: no refund and no carry-forward, symmetry does not apply to the levy; it pays nothing in a loss year); the lag between a company's provisional payment and the holder's reclaim at WDT assessment; the company choosing `tau_prov` year by year (it is the fixed blend); unlisted companies and unattributed native holders (100% native attribution assumed). The money is in `tau_f` and `tau_h` on foreign and unidentified ownership, not in how a net-zero native holder settles.
+
+The levy is scaled and phased with corporation tax and business rates (and other taxes and concessions the council agrees) during phase 1, so full revenue is not expected from day 1 (author, 2026-12-06): a phase-in lever is specified by 301c.
