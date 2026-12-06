@@ -59,6 +59,6 @@ Whether the five-year window for "follows a run of loss years" is the right one:
 - **Decisions:** the driver reuses 293c's (`results/corporate-levy-tranche/run.py` imported as a module: `run_spec`, `CASES`, `unit_levy`). Fixed pace x 5, 10, 15, 20, 25; K 0, 0.10, 0.18, 0.34, 0.50, 0.80 plus the constant levy; 1,000 paths by seeds 20261118, 20261125, 20261201 (the first three of 293c's). First failure = `insolvent_year` (first unpaid refund or cost). Loss year = levy U_t = 0 (g_t <= 0). Cause shares are exclusive in the order slow fill, loss-year run (w 5; also w 1 and 10 reported), pace rule not holding (L at or above L* at the start of the failure year), other.
 - **Gotchas:** the early-check points are 293c's 200-path boundaries, so at 1,000 paths they agree to sampling error, not exactly.
 - **Not run:** S2 to S4.
-- **State:** S1 pushed; run id below once dispatched.
+- **State:** S1 pushed. **S1 run:** 47710118102 (levy-baseline study, branch `code/301-levy-baseline`, commit 768d562), started, not read. **Resume:** `gh run view 47710118102 --log > run.log`, `python -I project/tools/decode_read.py run.log outdir` (grid.json, tables.md, cells.csv printed).
 - **Resume:** branch `code/301-levy-baseline`, first action `git fetch origin main`
 <!-- progress:end -->
