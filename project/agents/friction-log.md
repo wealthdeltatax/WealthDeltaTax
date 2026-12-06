@@ -55,3 +55,5 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Happened: 259c's committed files came from the CPU's own AVX-512 path; on the pinned path they differ by up to 5.6e-16 in the csv files and in three residual checks.
 - Cost: a rerun. Suggest: a study records its numerics path beside its committed tables.
 - Status: open (one entry; a study should record its numerics path beside its committed tables)
+
+- 2026-12-06 (code, 282c): AGENTS.md says run no test locally, but the dashboard page is a tracked file that only a local `build.py` run writes, and the workflow then checks that the committed page equals it. Unclear whether the build counts as a test; I built locally (precedent 268c). Suggest a line saying so, or a workflow that commits the page.
