@@ -55,11 +55,32 @@ None. The size limit (200 KB) is a default; if the self-test log shows GitHub tr
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done (S1):** `study-reusable.yml` (inputs `print`, `print_max_kb`; last step prints tables.md and listed files after the upload, `if: always()`; `shell: bash` on "The study"), `read.yml`, `print-selftest.yml` + `project/tools/print_selftest.py`, `project/tools/decode_read.py`, `tests/project/tools/test_decode_read.py` + `fixtures/decode_read_study.log`, `print:` line in the study caller template, read-caller template deleted. `check_agent_docs.py` and `build_lane_plan.py --check` pass. Print-step shell and decoder checked locally on hand-made files (byte equal); pytest not run (Actions only).
-- **Next (S2):** read the self-test run (`gh run view <id> --log > st.log`; `python -I project/tools/decode_read.py st.log out`); compare tables.md and small.csv sha256 with the job summary; confirm big.bin is skipped by one line. Then one more push whose head commit message has both the run marker and the word fail in square brackets: the run must end `failure` with `run.log` uploaded and printed. Change report, pull request.
-- **Decisions:** the print step is the last step, after the upload (a print problem cannot lose the artifact); tables.md is printed whenever it exists, `print:` lists the other files; 1 KB = 1024 bytes; a listed file that is missing prints one line, no failure; `read-reusable.yml` is untouched (the decoder reads its output too: sha256 lines come from its `sha256sum art/*`, a glued end marker is handled); the failing case also starts by a push marker because a new workflow cannot be dispatched from a branch.
-- **Gotchas:** the log echoes the step's script, so a block opens only on a line that is exactly a marker. Real `gh run view --log` format is assumed (`job<TAB>step<TAB>timestamp text`); if the self-test log differs, fix the prefix regex in `decode_read.py` and say so.
-- **Not run:** pytest (Actions only), `read.yml` (S3, after the merge). Self-test run 47613638191 (print-selftest.yml, push 2601eda): started, not read.
-- **State:** S1 pushed at 2601eda on `code/291-read-a-run`.
+- **Done (S1, S2):** all parts built (see the change report below); both self-test runs read and decoded; pull request opened.
+- **Next:** the guru merges once `standard-checks` on the pull request is green (it carries `tests/project`, criterion 3); then S3: dispatch `read.yml` on 277c run 47521753641, decode, compare with `results/phase-two-pace/`, edit the two docs and the code guide.
+- **Decisions:** the print step is last, after the upload; tables.md is printed whenever it exists, `print:` lists the other files; 1 KB = 1024 bytes; a missing listed file prints one line, no failure; `read-reusable.yml` untouched (the decoder reads its output too); the failing case also starts by a push marker (a new workflow cannot be dispatched from a branch).
+- **Gotchas:** the log echoes the step's script, so a block opens only on a line that is exactly a marker. The real `gh run view --log` format is `job<TAB>step<TAB>timestamp text` (job name `study / study 291c`), as assumed.
+- **Not run:** pytest (Actions only); `read.yml` (S3, after the merge); the job summary page's sha256 (not readable from the agent side).
+- **State:** branch `code/291-read-a-run` pushed; see the pull request.
 - **Resume:** branch `code/291-read-a-run`, first action `git fetch origin main`
 <!-- progress:end -->
+
+### Change report (S1 and S2)
+```
+Change report
+- Task: brief 291c, read a finished run without writing a workflow
+- Files changed: .github/workflows/study-reusable.yml (inputs print, print_max_kb; last print step; shell: bash on "The study"); .github/workflows/read.yml (new, dispatch only, permissions, run-name); .github/workflows/print-selftest.yml (new); project/tools/print_selftest.py (new driver); project/tools/decode_read.py (new decoder); tests/project/tools/test_decode_read.py and fixtures/decode_read_study.log (new); project/github/study-caller.yml.template (print: line, pointer to read.yml); project/github/read-caller.yml.template (deleted); this brief (progress block, report)
+- What is different now: a study run prints tables.md and listed small files in its log; any finished run is read by one dispatch of read.yml and decoded with decode_read.py; a crashed driver now fails the study run; no per-study read workflow is written
+- New or changed interfaces: study-reusable inputs print, print_max_kb; gh workflow run read.yml --ref main -f run_id= -f artifact= -f files= -f brief=; python -I project/tools/decode_read.py LOG OUTDIR (LOG - reads stdin)
+- Acceptance criteria:
+  1. Met. Self-test run 47613638191 (brief 291c, commit 2601eda): decode_read.py decoded tables.md (125 bytes, sha256 5650c078...) and small.csv (56 bytes, b62a81b3...), both OK against the printed sha256 and equal to the expected content; big.bin (205000 bytes) skipped with one line, no FILE-BEGIN for it. Not compared with the job summary page (not readable from the agent side); the artifact is 205758 bytes.
+  2. Met. Without print: the new step only adds log lines; the artifact upload and job summary steps are unchanged (their code is untouched). Self-test run 47614194378 (commit f491178, driver exits 1): run ended failure, "The study" failure, Tables skipped, job summary and upload-artifact success (artifact print-selftest, 205781 bytes, with run.log), print step success and decoded OK. Not measured: a study run without print: on a real study (none started).
+  3. Not yet read: tests/project runs in standard-checks on the pull request (cases: decode, wrong sha, corrupted payload, cut log, no markers, path name, glued end marker, isolated command line).
+  4. Met by check_agent_docs.py (exit 0) with the template deleted; read.yml has permissions and a run-name. agent-code.md and project/github/README.md still name read-caller.yml.template: guru edits at review (the checker does not flag them: no slash in the name).
+  5. S3 (guru, after the merge).
+- Deviations from the brief: (a) the failing self-test case also starts by a push marker, because a new workflow cannot be dispatched from a branch; (b) tables.md is printed whenever it exists, not only when print: is set; (c) read.yml's files input is required, as the dispatch example shows
+- Risks / follow-ups: the first pytest run is on the pull request; a log from a very large tables.md is printed whole, as the brief says; 13 old *-read.yml files remain (out of scope)
+- Instruction friction: none
+- Verification: check_agent_docs.py and build_lane_plan.py --check pass; print-step shell and decoder run locally on hand-made files (byte equal); pytest not run locally. Runs, both read: 47613638191 (success, expected) and 47614194378 (failure, expected). No model or study run. Run on the docs-only commit c91725b was skipped as designed.
+- Overview sections likely needing an update: the study-run and read workflow description (OVERVIEW, GitHub workflows); agent-code.md "Study runs"; project/github/README.md
+- Commit / branch: code/291-read-a-run; pull request in the next line of the brief once opened
+```
