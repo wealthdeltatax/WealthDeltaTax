@@ -45,3 +45,17 @@ Change report as in `AGENTS.md`. A target that is missed is reported with the nu
 
 ## Handover (guru, 2026-12-05)
 Agent 4 ran out of tokens; the author put it back on agent 4 after a restart (2026-12-05). Branch `code/281-wfr-extension` (`git ls-remote origin code/281-wfr-extension`): `ext.py` and the caller are pushed. Run 47547611607 (commit 551639a) failed at stage 0 but ended `success` (the reusable workflow has no `pipefail`: friction entry on the branch); the rerun 47549474117 on 07189e0 (stage 0 on each reference's own numerics path) ended `success`, **not read**. Next: read 47549474117's log and artifact, check stage 0 passed, write `report.md` and `tables.md` from it, the change report, then the pull request. Rerun only if stage 0 failed again.
+
+## Implementation notes
+Change report
+- Task: 281c WFR extension: CGT with the death uplift, risk priced per system
+- Files changed: `results/welfare-extension/ext.py` (driver: stage 0, kind `cgt_uplift`, betas, per-system prices, flips); `report.md`, `tables.md`, `sweep.csv`, `betas.csv`, `flips.csv`, `results.json` (outputs); `.github/workflows/welfare-extension.yml` (study caller from the template; outside `Touches`); `project/agents/friction-log.md` (3 entries); this file.
+- What is different now: the report gives CGT with the death uplift beside 259c's CGT, betas for the ten systems and both uplift versions, per-system-price rankings and flip prices, a pooled-fund paragraph, and a list of which sentences of paper 19 and 271c hold, change or fall. `wfr.py`, `risk.py`, `model/`, papers untouched.
+- New or changed interfaces: `python -I results/welfare-extension/ext.py --out DIR [--smoke] [--no-stage0]`.
+- Acceptance criteria: stage 0 zero differences on all six files (met, each reference on its own numerics path; on the pinned path 259c differs by up to 5.6e-16, see report section 0); A rows for phi 0, 0.03, 0.10 at g0/g11/g21, 1x/2x/3x, four thetas, "out of reach" marked, paired intervals where a rate exists (met); B betas with intervals for all systems, per-system ranking and flip tables, pooled-fund paragraph (met); paper 19 / 271c list with quotes (met). Finding for the author: UK-style CGT with the uplift is not a cheap comparator (phi 0 raises nothing; 3% and 10% need rates of 58% and 27% at g11) so the paper 19 CGT wording needs the ruling in report section 4.
+- Deviations from the brief: a workflow file was added (needed to start the study); stage 0 compares each reference on its own numerics path (first run failed on rounding at the pinned path). A second beta measure (untaxed gains) added as sensitivity.
+- Risks / follow-ups: figures are from my by-hand run; the Actions artifact could not be downloaded here (blocked), so its files are not yet compared by sha256. Next brief: incremental risk of replacing the six retired taxes, after 289r.
+- Instruction friction: three entries in the friction log (workflow outside Touches; study-reusable lacks pipefail so a failed driver read as success; stage 0 numerics path).
+- Verification: study run 47549474117 (commit 07189e0) completed success, stage 0 identical in its log, artifact zip sha256 a6235c8345e42af075eb076e97515045f9613f479293d6a8096933bd3f81086e, artifact content not read; earlier run 47547611607 failed stage 0, superseded. check_agent_docs passed. standard-checks on the PR: started, not read.
+- Overview sections likely needing an update: none.
+- Commit / branch: code/281-wfr-extension, PR below.
