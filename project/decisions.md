@@ -3,7 +3,7 @@
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
 ## 2026-12-06 (night): briefs 297g, 298c, 299c; coarse-effects plan
-- 297g (agent 2): a claim-to-model coverage map of the papers (status per claim; reconciliation list for the S/L split, the corporate tranches, the phased threshold, the horizon). 298c (agent 5): `threshold_path` option, a descending `W_min(t)`, default fixed. 299c (agent 4, hold): the phased-design study (reserve fill, refund guarantee, payers, levy share) after 294c and 298c.
+- 297g (a claim-to-model coverage map of the papers) was written and dropped the same night: the author has no well-defined claims yet, the legacy papers are not to be followed, and the author will diverge from them after the model results. OA-20261206-12 stays a recorded discussion. 298c (agent 5): `threshold_path` option, a descending `W_min(t)`, default fixed. 299c (agent 4, hold): the phased-design study (reserve fill, refund guarantee, payers, levy share) after 294c and 298c.
 - `model-specs/coarse-effects-plan.md`: economic scenarios by four channels, behavioural sweeps, a coarse support model, each with a zero-effect case first; planned, not briefed.
 
 ## 2026-12-06: 296c beneficiary bloc retired (PR 80)
