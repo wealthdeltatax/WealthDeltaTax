@@ -1,6 +1,6 @@
 # 284: Rebuild the corporate levy as paper 6 describes it: a credited collection device on the listed companies' gain
 
-- **Status:** ready
+- **Status:** underway
 - **Agent:** 3
 - **Needs:** ~280c
 - **Length:** 2
@@ -50,3 +50,7 @@ The sensitivity study (285c); switching the default; paper 6's tranche rates, bu
 
 ## Report back
 Change report as in `AGENTS.md`.
+
+### Progress
+- **S0 pushed** (branch `code/284-corporate-levy`, commit `bfe3b0d`): `model-specs/corporate-levy.md`; `results/corporate-levy/note-284c.md` (v2 read: tau0 was solved to hit corporation tax, not chosen); `calib_284c.py` and `levy-calib.yml`. Run 47632726190: started, not read.
+- **Next, S0b (read):** read `calib.json` with `read.yml` (291c); add the numbers and the magnitude check (guru's 0.34% uses the mean of positive gains; the unconditional mean of max(g,0) is lower, about 0.20%) to the note; stop if v2 cannot be reproduced. Then S1.
