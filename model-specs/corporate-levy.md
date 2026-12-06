@@ -49,6 +49,13 @@ O1b stays the net M1b. Memo series (not manifest ids): gross levy, credit, gross
 **Rows.** `I-D7g` `tau_f` (percent of the gain: 4 / 15 / 70, all judgement: v3's `tau_0`, RATES' Balanced `tau_0`, RATES' `tau_c = tau_m`), `I-D7h` ratio `tau_h / tau_f` (1 / 2 / 6, judgement; 283r gives no number), `I-D7i` `a` (0 / 50 / 100, judgement), `I-D7j` `n` (41.2 / 41.2 / 46.3: ONS 2024 and 2014, measured). `m` is `I-D7e`.
 
 
+## Phase-in (`levy_phase`, brief 301c)
+The levy is meant to be scaled and phased with corporation tax and business rates (author, 2026-12-06), so full revenue is not expected from day 1. Two levers, read by `levy.setting`; both leave a `constant` levy alone.
+- `levy_phase: fixed` (default): no phase; every line is today's, bit for bit.
+- `levy_phase: ramp` with `levy_phase_years` P (a whole number, 0 or more, default 0): every line of the levy (net, gross, credit) is multiplied by `min(t / P, 1)`, t the year of the run counted from 1 (the year after introduction), so year 1 is 1/P and year P and after are full. P = 0 is `fixed`: the scale is 1 and the lines are not touched. The phase scales the levy lines only, so gross cash and credit scale with the net receipt (`K x U_t` becomes `s_t K U_t`); the council still sees the levy only through the net receipt. `ramp` with `constant` is refused (the constant has no lines to scale).
+- `levy_phase: with_retirement` (the scale is the share retired of the corporation tax and business rates lines) is **not built**. The levy is assembled as one (T, P) array before the run (`lv.net` into `revenue.revenue`) while the share retired is a result of the run, which depends on the fund and so on the levy; the scale would have to be read year by year from the replacement state inside the waterfall, a new coupling and not a change to `levy.py`. `setting` refuses it with this reason. 301c's report names it as the next step if the author wants it.
+- No refund and no carry-forward in a loss year for the levy (author, 2026-12-06): the tranche rule's zero in a loss year stands, with or without a phase.
+
 ## Known simplifications (author, 2026-12-06: incidental, kept as a note)
 Not modelled, judged to change timing and not the size of the result: whether a loss year refunds or carries forward the levy (ruled by the author: no refund and no carry-forward, symmetry does not apply to the levy; it pays nothing in a loss year); the lag between a company's provisional payment and the holder's reclaim at WDT assessment; the company choosing `tau_prov` year by year (it is the fixed blend); unlisted companies and unattributed native holders (100% native attribution assumed). The money is in `tau_f` and `tau_h` on foreign and unidentified ownership, not in how a net-zero native holder settles.
 

@@ -16,6 +16,9 @@
   "horizon_note": "Brief 295c: the years a run covers (a whole number, 100 to 300). 100 (default) is today. The last year of a run differs from the same year of a longer run: the household arm settles its liens at the last year, and a death falling in the last year is not taxed (the walk's t < T); the years before it are equal.",
   "corporate_levy": "constant",
   "corporate_levy_note": "Brief 284c, model-specs/corporate-levy.md. constant (default): M1b is I-D7a % of GDP in every year of every path, as before. credited: M1b is the part of tau_0 times the positive market-cap gain that is held outside the UK household base (I-D7e, I-D7f), nothing in a loss year; the part inside is a credit against the households' own WDT. tranche (293c): M1b is the foreign holders' final charges, f (a tau_f + (1 - a) tau_h) times the positive market-cap gain, with the native share n credited at tau_0 (I-D7g to I-D7j, I-D7e; model-specs/corporate-levy.md). Switching the default waits for the author's reading of 285c and 293c.",
+  "levy_phase": "fixed",
+  "levy_phase_years": 0,
+  "levy_phase_note": "Brief 301c, model-specs/corporate-levy.md (Phase-in). fixed (default): the corporate levy's lines are today's, bit for bit. ramp with levy_phase_years P (a whole number, 0 or more): net, gross and credit are multiplied by min(t / P, 1), t = 1 for the first year; P 0 is fixed. Needs corporate_levy credited or tranche (refused with constant). with_retirement is not built (the share retired is a result of the run): setting refuses it.",
   "pack_mappings": {
     "note": "Mappings that core/pack.py leaves to the caller (047c, 048c). x1_pointers and x1_skipped are written by pack/build_gbr.py; parts, groups and x2 are typed here.",
     "x1_pointers": {
