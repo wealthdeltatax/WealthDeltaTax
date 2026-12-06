@@ -1,5 +1,5 @@
 """293c tables. Run after the study on Actions:  python -I results/corporate-levy-tranche/tables.py out
-Reads checks.json, boundary.json, unit.json (stage 1; from `out`, or the copy in results/corporate-levy-tranche/stage1/ when `out` has none) and, after stage 2, final.npz.
+Reads checks.json, boundary.json, unit.json (stage 1; from `out`, or the copy in results/corporate-levy-tranche/stage1/ when `out` has none) and, after stage 2, final.npz (from `out`, or the copy in stage2/). Stage 2 gives final.csv and, where it brackets the 75% line, the boundary x* that the pace of the regions then uses.
 Writes tables.md and cases.csv: the five-way sweep (tau_f, ratio tau_h / tau_f, a, m, n) mapped to K = (1 - n)(a tau_f + (1 - a) tau_h) m, the only way they reach the council (run.py), with the levy and the drain of
 each cell computed exactly from the unit profile (net = K U, gross = m tau_prov U), and the regions. Every section is built on its own: an error in one is printed in tables.md and does not stop the others."""
 import sys, os, json, csv, itertools, traceback
@@ -48,12 +48,61 @@ bnd = json.load(open(BND))['cases'] if BND else None
 unit = json.load(open(UNI)) if UNI else None
 
 
+FINP = first(f'{out}/final.npz', f'{HERE}/stage2/final.npz')
+FIN = {}                                                            # (case, sit, x) -> {field: concatenated over the three seeds}
+if FINP:
+    z = np.load(FINP)
+    for k in z.files:
+        case, sit, x, seed, field = k.split('|')
+        FIN.setdefault((case, sit, float(x)), {}).setdefault(field, []).append(z[k])
+    FIN = {k: {f: np.concatenate(v) for f, v in d.items()} for k, d in FIN.items()}
+FINX = {}                                                           # (case, sit) -> x* of the pooled 1,000-path-by-three-seeds success, linear between the x run; None where the 75% line is not bracketed
+
+
+def wilson(k, n, z=1.959964):
+    p = k / n
+    d = 1 + z * z / n
+    c, h = (p + z * z / (2 * n)) / d, z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return c - h, c + h
+
+
+def final_cells():
+    rows = []
+    for (case, sit, x), d in sorted(FIN.items()):
+        n = len(d['political_failure'])
+        ok = int((d['political_failure'] == 0).sum())
+        y6, y9 = d['years_six'], d['years_nine']
+        fin9 = np.isfinite(y9)
+        p75 = np.percentile(np.where(fin9, y9, np.inf), 75, method='higher')
+        lo, hi = wilson(ok, n)
+        rows.append(dict(case=case, label=bnd[f'{case}|{sit}']['label'] if bnd and f'{case}|{sit}' in bnd else case, sit=sit, x=x, paths=n, success=ok / n, success_lo=lo, success_hi=hi, fund_failure=float(d['fund_failure'].mean()),
+                         six_never=float((~np.isfinite(y6)).mean()), nine_never=float((~fin9).mean()), years_six_median=float(np.median(y6[np.isfinite(y6)])) if np.isfinite(y6).any() else None,
+                         years_nine_median=float(np.median(y9[fin9])) if fin9.any() else None, years_nine_p75_all=float(p75) if np.isfinite(p75) else None))
+    return rows
+
+
+def crossing(xs, ss, line=0.75):
+    if ss[0] < line:
+        return None, 'below_run'
+    for i in range(1, len(xs)):
+        if ss[i] < line:
+            return xs[i - 1] + (ss[i - 1] - line) / (ss[i - 1] - ss[i]) * (xs[i] - xs[i - 1]), 'bracketed'
+    return None, 'above_run'
+
+
 def pace_curve():
-    """Per situation: K and x* (stage 1) of the K cases that have a bracketed boundary, for linear interpolation in K."""
+    """Per situation: K and x* of the K cases that have a bracketed boundary, for linear interpolation in K. x* is the pooled 1,000-path three-seed one where stage 2 ran and brackets the line, else stage 1's (200 paths by five seeds)."""
     c = {}
     for sit in ('a', 'b'):
-        pts = sorted((v['K'], v['x_star']) for v in bnd.values() if v['sit'] == sit and v['K'] is not None and v['x_star'] is not None)
-        c[sit] = pts
+        pts = []
+        for v in bnd.values():
+            if v['sit'] != sit or v['K'] is None:
+                continue
+            xs = FINX.get((v['case'], sit))
+            x = xs if xs is not None else v['x_star']
+            if x is not None:
+                pts.append((v['K'], x))
+        c[sit] = sorted(pts)
     return c
 
 
@@ -164,9 +213,44 @@ def sweep():
     L.append('')
 
 
+FROWS = []
+
+
+def stage2():
+    if not FIN:
+        return
+    rows = final_cells()
+    FROWS.extend(rows)
+    L.extend(['# 293c stage 2: the 1,000-path cells nearest each boundary (three seeds pooled, 3,000 paths per cell)', '',
+              'Success = no political failure; Wilson 95% on the pooled paths. Years from the schedule start; nine median is among the paths that finish within 100 years, "never" the share that does not. x* is the 75% crossing between the x run (linear), where bracketed.', '',
+              '| case | sit | x | success (95%) | fund failure | six never | nine never | six median yr | nine median yr | nine p75, all paths |', '|---|---|---:|---|---:|---:|---:|---:|---:|---:|'])
+    for r in rows:
+        L.append(f"| {r['label']} | {r['sit']} | {r['x']:g} | {pc(r['success'])} ({pc(r['success_lo'])} to {pc(r['success_hi'])}) | {pc(r['fund_failure'])} | {pc(r['six_never'])} | {pc(r['nine_never'])} | {f2(r['years_six_median'], 0)} | {f2(r['years_nine_median'], 0)} | {f2(r['years_nine_p75_all'], 0)} |")
+    L.extend(['', '## The 75% boundary at 1,000 paths by three seeds', '', '| case | K | x* a (stage 1) | x* a (stage 2) | x* b (stage 1) | x* b (stage 2) | status a / b |', '|---|---|---|---|---|---|---|'])
+    for case in dict.fromkeys(v['case'] for v in bnd.values()):
+        cells_ = {}
+        for sit in ('a', 'b'):
+            pts = sorted((r['x'], r['success']) for r in rows if r['case'] == case and r['sit'] == sit)
+            if pts:
+                xs, st = crossing([p[0] for p in pts], [p[1] for p in pts])
+                cells_[sit] = (xs, st)
+                if xs is not None:
+                    FINX[(case, sit)] = xs
+        a, b = bnd[f'{case}|a'], bnd[f'{case}|b']
+        ga, gb = cells_.get('a', (None, '-')), cells_.get('b', (None, '-'))
+        L.append(f"| {a['label']} | {f2(a['K']) if a['K'] is not None else '-'} | {f2(a['x_star'])} | {f2(ga[0])} | {f2(b['x_star'])} | {f2(gb[0])} | {ga[1]} / {gb[1]} |")
+    L.append('')
+
+
 section('stage 1', stage1)
+section('stage 2', stage2)
 section('sweep', sweep)
 open(f'{out}/tables.md', 'w').write('\n'.join(L) + '\n')
+if FROWS:
+    with open(f'{out}/final.csv', 'w', newline='') as fh:
+        w = csv.DictWriter(fh, fieldnames=list(FROWS[0]))
+        w.writeheader()
+        w.writerows(FROWS)
 if ROWS:
     keys = list(dict.fromkeys(k for r in ROWS for k in r))
     with open(f'{out}/cases.csv', 'w', newline='') as fh:
