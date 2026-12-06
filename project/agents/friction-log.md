@@ -29,8 +29,8 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Instruction: none: missing (nothing guards `project/decisions.md` against being overwritten).
 - Happened: commit 845f398 cut it from 551 lines to 14; the lane plan check, doc check and project tests all passed on that tree.
 - Cost: history gone from main until restored from git.
-- Suggest: a project test that fails when the decision log loses an existing heading. Status: open
-- Status: open
+- Suggest: a project test that fails when the decision log loses an existing heading.
+- Status: open (one entry; brief it when an agent is free)
 
 ### 2026-11-30 · 212c · code
 - Instruction: `results/final-run/how-to-run.md`, step 7 (`validation.md` copied from the previous record).
@@ -75,3 +75,5 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Happened: the driver crashed and run 47567807128 still ended `success`; the artifact held only `run.log`, and the crash showed only after a read run.
 - Cost: two read runs and a rerun. Suggest: `shell: bash` (it sets `pipefail`) on that step.
 - Status: open
+- Cost: a few minutes. Suggest: restore it from the run 2 validator output, or note the gap in that folder. 
+- Status: open (restore the run 2 `validation.md`; one entry)

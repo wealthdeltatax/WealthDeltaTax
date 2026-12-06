@@ -369,3 +369,30 @@ Closed entries (fixed or dropped) moved from `project/agents/friction-log.md` by
 - Happened: Status review needed the lane plan regenerated outside Touches (fourth time); `stall.py` loaded its own copy of the council driver (reused `st.ct`); the lever is dead.
 - Cost: no auto-merge; one debug round.
 - Status: fixed (lane-plan rule by 275c; the dead lever wired by 276c)
+
+### 2026-12-05 · 277c · code
+- Instruction: `project/github/read-caller.yml.template` (no `permissions:` block).
+- Happened: a caller copied from it ended in `startup_failure` (run 47526410370): `read-reusable.yml` asks for `actions: read`, which a caller cannot grant without its own block (the 268c caller has one).
+- Cost: one failed read run, a few minutes.
+- Suggest: add `permissions: {contents: read, actions: read}` to the template.
+- Status: fixed (permissions block added to the template 2026-12-06; the template is retired by 291c)
+
+### 2026-12-05 · 287c · code
+- Instruction: brief 287c, `Touches` and acceptance criteria.
+- Happened: the criteria ask for a run id for every figure and a rerun was needed, but `Touches` lists no study workflow under `.github/workflows/`; two caller files were added outside it.
+- Cost: the pull request cannot be READY TO MERGE. Suggest: briefs that may rerun list the study and read workflows in `Touches`.
+- Status: fixed (guru routines, 2026-12-05; second entry on the same instruction is on the 281c branch)
+
+### 2026-12-05 · 279c · code
+- Instruction: brief 279c, acceptance criteria 1 and 4 of the design and test ("equals each of five chosen paths run alone, byte for byte ... L ... every collected field").
+- Happened: two limits the wording did not allow for: L alone can only be made bit equal outside `arm.py` (design item 3 says then stop), and the 268c `collect` stores float32, so "byte for byte in every collected field" does not test full precision.
+- Cost: a trace, an extra full-precision check, a criterion left partly met.
+- Suggest: briefs asking for byte equality name the precision and the files that may change to reach it.
+- Status: fixed (guru routines, magnitude check line: byte equality names the precision, 2026-12-06)
+
+### 2026-12-05 · 280c · code
+- Instruction: brief 280c, Design 2 (the pre-registered perturbation test: one route's price on one line at year 45, times 1 + 4.4e-16).
+- Happened: the test moves nothing even with no tolerance (at most 7.1e-15), so it cannot separate the candidates; the line and route were also unnamed.
+- Cost: the brief stops for the author with no kernel change.
+- Suggest: before registering a bar, require that today's code fails it.
+- Status: fixed (guru routines, magnitude check, 2026-12-05)
