@@ -1,7 +1,7 @@
 # 280: Stop rounding dust from deciding a refund in `assess` (278c, Fix 2)
 
 - **Status:** author; stage 0 measured (PR 70 merged, `results/batch-dependence/note-280c.md`): the pre-registered bar could not tell the candidates apart
-- **Agent:** 6
+- **Agent:** author
 - **Needs:** none
 - **Length:** 1
 - **Asks:** which tolerance: none, absolute 1e-9, absolute 1e-12 or relative 1e-12 (guru: relative 1e-12, fewest failing lines, unit-free); whether the bar becomes the every-line test, which no candidate passes until line 10 is traced (guru: yes, trace first); whether the fallback by declared route value is right for dust-only lines, since adopting any tolerance moves receipts or refunds by over 0.1% on 103 of 200 paths with outcomes unchanged
