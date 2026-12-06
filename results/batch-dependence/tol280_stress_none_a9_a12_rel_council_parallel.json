@@ -1,0 +1,2706 @@
+{
+ "none | council": {
+  "0": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 0.0003911494595447513,
+    "max_rel_any_year": 0.08012948793168202,
+    "paths_over_1e6_year100": 5,
+    "paths_over_0p1pct_any_year": 4,
+    "paths_any_bit": 122
+   },
+   "refunds": {
+    "max_rel_year100": 0.10653542695218891,
+    "max_rel_any_year": 0.40343234214381135,
+    "paths_over_1e6_year100": 2,
+    "paths_over_0p1pct_any_year": 5,
+    "paths_any_bit": 109
+   },
+   "L": {
+    "max_rel_year100": 2.5015080537526404e-06,
+    "max_rel_any_year": 2.8347380095549902e-06,
+    "paths_over_1e6_year100": 4,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 11
+   }
+  },
+  "1": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 0.0022739132591939612,
+    "max_rel_any_year": 0.3314841485878428,
+    "paths_over_1e6_year100": 2,
+    "paths_over_0p1pct_any_year": 2,
+    "paths_any_bit": 129
+   },
+   "refunds": {
+    "max_rel_year100": 0.4635308468409918,
+    "max_rel_any_year": 0.962031067357028,
+    "paths_over_1e6_year100": 1,
+    "paths_over_0p1pct_any_year": 2,
+    "paths_any_bit": 116
+   },
+   "L": {
+    "max_rel_year100": 1.545704258960569e-05,
+    "max_rel_any_year": 2.295868671868572e-05,
+    "paths_over_1e6_year100": 1,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 9
+   }
+  },
+  "2": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 0.0031928840774913822,
+    "max_rel_any_year": 0.3005922671579896,
+    "paths_over_1e6_year100": 9,
+    "paths_over_0p1pct_any_year": 8,
+    "paths_any_bit": 158
+   },
+   "refunds": {
+    "max_rel_year100": 0.2881404487356394,
+    "max_rel_any_year": 0.3005922671579895,
+    "paths_over_1e6_year100": 4,
+    "paths_over_0p1pct_any_year": 9,
+    "paths_any_bit": 144
+   },
+   "L": {
+    "max_rel_year100": 2.8097401572328605e-05,
+    "max_rel_any_year": 2.8097401572328605e-05,
+    "paths_over_1e6_year100": 6,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 23
+   }
+  },
+  "3": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 0.0024293094301420987,
+    "max_rel_any_year": 0.45258231791018827,
+    "paths_over_1e6_year100": 11,
+    "paths_over_0p1pct_any_year": 10,
+    "paths_any_bit": 190
+   },
+   "refunds": {
+    "max_rel_year100": 0.07295931619819178,
+    "max_rel_any_year": 0.4525823179101883,
+    "paths_over_1e6_year100": 3,
+    "paths_over_0p1pct_any_year": 11,
+    "paths_any_bit": 184
+   },
+   "L": {
+    "max_rel_year100": 3.7411793773509356e-05,
+    "max_rel_any_year": 3.7411793773509356e-05,
+    "paths_over_1e6_year100": 11,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 47
+   }
+  },
+  "4": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 0.0068170708151672164,
+    "max_rel_any_year": 0.3919152466380719,
+    "paths_over_1e6_year100": 22,
+    "paths_over_0p1pct_any_year": 21,
+    "paths_any_bit": 196
+   },
+   "refunds": {
+    "max_rel_year100": 0.01948005407835658,
+    "max_rel_any_year": 0.3919152466380719,
+    "paths_over_1e6_year100": 3,
+    "paths_over_0p1pct_any_year": 22,
+    "paths_any_bit": 195
+   },
+   "L": {
+    "max_rel_year100": 5.639927039585576e-05,
+    "max_rel_any_year": 8.990498965745311e-05,
+    "paths_over_1e6_year100": 19,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 78
+   }
+  },
+  "5": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 0.00696694418213191,
+    "max_rel_any_year": 0.48730508093749203,
+    "paths_over_1e6_year100": 20,
+    "paths_over_0p1pct_any_year": 18,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 0.14937851112311912,
+    "max_rel_any_year": 0.4873050809374921,
+    "paths_over_1e6_year100": 4,
+    "paths_over_0p1pct_any_year": 21,
+    "paths_any_bit": 200
+   },
+   "L": {
+    "max_rel_year100": 0.00027169722617695265,
+    "max_rel_any_year": 0.0002863554518296236,
+    "paths_over_1e6_year100": 18,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 80
+   }
+  },
+  "6": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 0.012271840800778618,
+    "max_rel_any_year": 0.448093298702779,
+    "paths_over_1e6_year100": 29,
+    "paths_over_0p1pct_any_year": 27,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 0.11438711111638125,
+    "max_rel_any_year": 0.4645697648203111,
+    "paths_over_1e6_year100": 5,
+    "paths_over_0p1pct_any_year": 29,
+    "paths_any_bit": 200
+   },
+   "L": {
+    "max_rel_year100": 0.00019326845312012618,
+    "max_rel_any_year": 0.0001950703444767911,
+    "paths_over_1e6_year100": 25,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 107
+   }
+  },
+  "7": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 0.02277287197350785,
+    "max_rel_any_year": 1.0646879206142243,
+    "paths_over_1e6_year100": 46,
+    "paths_over_0p1pct_any_year": 47,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 0.08306569301616444,
+    "max_rel_any_year": 1.0,
+    "paths_over_1e6_year100": 8,
+    "paths_over_0p1pct_any_year": 47,
+    "paths_any_bit": 200
+   },
+   "L": {
+    "max_rel_year100": 0.00044315666388386395,
+    "max_rel_any_year": 0.0010584910604116535,
+    "paths_over_1e6_year100": 45,
+    "paths_over_0p1pct_any_year": 1,
+    "paths_any_bit": 141
+   }
+  },
+  "8": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 0.03163858485824156,
+    "max_rel_any_year": 0.8550934708760768,
+    "paths_over_1e6_year100": 88,
+    "paths_over_0p1pct_any_year": 81,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 0.13873557231288153,
+    "max_rel_any_year": 0.7746101010931324,
+    "paths_over_1e6_year100": 12,
+    "paths_over_0p1pct_any_year": 83,
+    "paths_any_bit": 200
+   },
+   "L": {
+    "max_rel_year100": 0.00044587670405418393,
+    "max_rel_any_year": 0.00045167045982199856,
+    "paths_over_1e6_year100": 82,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 174
+   }
+  },
+  "9": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 0.056356019179626425,
+    "max_rel_any_year": 0.917990327165853,
+    "paths_over_1e6_year100": 94,
+    "paths_over_0p1pct_any_year": 93,
+    "paths_any_bit": 199
+   },
+   "refunds": {
+    "max_rel_year100": 0.1762620929637902,
+    "max_rel_any_year": 1.0,
+    "paths_over_1e6_year100": 9,
+    "paths_over_0p1pct_any_year": 93,
+    "paths_any_bit": 199
+   },
+   "L": {
+    "max_rel_year100": 0.0017619090346725414,
+    "max_rel_any_year": 0.0017665987224368914,
+    "paths_over_1e6_year100": 89,
+    "paths_over_0p1pct_any_year": 1,
+    "paths_any_bit": 180
+   }
+  },
+  "10": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 0.01907097657431357,
+    "max_rel_any_year": 1.076410836956873,
+    "paths_over_1e6_year100": 88,
+    "paths_over_0p1pct_any_year": 85,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 1.0,
+    "max_rel_any_year": 1.0,
+    "paths_over_1e6_year100": 14,
+    "paths_over_0p1pct_any_year": 88,
+    "paths_any_bit": 200
+   },
+   "L": {
+    "max_rel_year100": 0.0003833810496457965,
+    "max_rel_any_year": 0.0007758708263251918,
+    "paths_over_1e6_year100": 83,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 175
+   }
+  },
+  "11": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 1.1749949764555133e-05,
+    "max_rel_any_year": 0.0023126324175288897,
+    "paths_over_1e6_year100": 5,
+    "paths_over_0p1pct_any_year": 1,
+    "paths_any_bit": 176
+   },
+   "refunds": {
+    "max_rel_year100": 0.20112436920621193,
+    "max_rel_any_year": 0.20112436920621193,
+    "paths_over_1e6_year100": 4,
+    "paths_over_0p1pct_any_year": 2,
+    "paths_any_bit": 102
+   },
+   "L": {
+    "max_rel_year100": 6.252111902965677e-08,
+    "max_rel_any_year": 6.252111902965677e-08,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 13
+   }
+  },
+  "12": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 1.4901046930286342e-16,
+    "max_rel_any_year": 8.622610629573852e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 126
+   },
+   "refunds": {
+    "max_rel_year100": 2.247473034147243e-16,
+    "max_rel_any_year": 3.1207691620811834e-16,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 52
+   },
+   "L": {
+    "max_rel_year100": 4.869297141906416e-16,
+    "max_rel_any_year": 5.436186716870043e-16,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 4
+   }
+  },
+  "13": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 2.8680238220920754e-16,
+    "max_rel_any_year": 7.064621288907601e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 117
+   },
+   "refunds": {
+    "max_rel_year100": 0.0,
+    "max_rel_any_year": 2.4746492698472674e-16,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 47
+   },
+   "L": {
+    "max_rel_year100": 0.0,
+    "max_rel_any_year": 1.889714778186254e-16,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 1
+   }
+  }
+ },
+ "a9 | council": {
+  "0": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 4.310238946288334e-16,
+    "max_rel_any_year": 1.1063697540459836e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 121
+   },
+   "refunds": {
+    "max_rel_year100": 2.35795320549554e-15,
+    "max_rel_any_year": 4.0974327551169615e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 110
+   },
+   "L": {
+    "max_rel_year100": 4.914066943207515e-16,
+    "max_rel_any_year": 5.503290251060212e-16,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 9
+   }
+  },
+  "1": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 3.5996950190161863e-16,
+    "max_rel_any_year": 1.3535374650564062e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 131
+   },
+   "refunds": {
+    "max_rel_year100": 1.3716734277922244e-14,
+    "max_rel_any_year": 4.3577995599167894e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 115
+   },
+   "L": {
+    "max_rel_year100": 4.914066943207515e-16,
+    "max_rel_any_year": 5.503290251060212e-16,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 11
+   }
+  },
+  "2": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 2.5214897835786756e-14,
+    "max_rel_any_year": 4.917198906869165e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 158
+   },
+   "refunds": {
+    "max_rel_year100": 1.1211592022311783e-09,
+    "max_rel_any_year": 1.1211592022311783e-09,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 143
+   },
+   "L": {
+    "max_rel_year100": 7.371100414811272e-16,
+    "max_rel_any_year": 7.371100414811272e-16,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 24
+   }
+  },
+  "3": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 4.245077217380909e-16,
+    "max_rel_any_year": 2.4025832986351284e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 190
+   },
+   "refunds": {
+    "max_rel_year100": 3.988757799939993e-15,
+    "max_rel_any_year": 8.657736379422687e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 184
+   },
+   "L": {
+    "max_rel_year100": 6.039623844495004e-16,
+    "max_rel_any_year": 1.1927110134958507e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 36
+   }
+  },
+  "4": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 5.2811915665798686e-14,
+    "max_rel_any_year": 6.445695167135873e-11,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 196
+   },
+   "refunds": {
+    "max_rel_year100": 2.6467051143459805e-11,
+    "max_rel_any_year": 1.4080394407099e-10,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 194
+   },
+   "L": {
+    "max_rel_year100": 2.504901036415156e-15,
+    "max_rel_any_year": 1.30005500471031e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 64
+   }
+  },
+  "5": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 7.198099040301518e-14,
+    "max_rel_any_year": 6.445695167135873e-11,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 2.9933282275965254e-15,
+    "max_rel_any_year": 1.47573322920746e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 199
+   },
+   "L": {
+    "max_rel_year100": 7.869208018114729e-16,
+    "max_rel_any_year": 1.2463830091030102e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 64
+   }
+  },
+  "6": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 1.3701589855054662e-08,
+    "max_rel_any_year": 8.136570657298471e-07,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 4.3572235590062344e-15,
+    "max_rel_any_year": 8.136570657918685e-07,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 200
+   },
+   "L": {
+    "max_rel_year100": 1.234954065113505e-10,
+    "max_rel_any_year": 1.234954065113505e-10,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 93
+   }
+  },
+  "7": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 9.473376242652351e-09,
+    "max_rel_any_year": 1.1695165988898196e-07,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 1.2677625434526497e-14,
+    "max_rel_any_year": 7.118545932524885e-09,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 199
+   },
+   "L": {
+    "max_rel_year100": 8.684452745680676e-11,
+    "max_rel_any_year": 8.684452745680676e-11,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 115
+   }
+  },
+  "8": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 3.694389560270982e-12,
+    "max_rel_any_year": 2.7085605634790206e-08,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 2.2432791368792426e-11,
+    "max_rel_any_year": 1.6206152129318603e-08,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 198
+   },
+   "L": {
+    "max_rel_year100": 1.2116928977911927e-13,
+    "max_rel_any_year": 1.2116928977911927e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 139
+   }
+  },
+  "9": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 2.431107697620522e-09,
+    "max_rel_any_year": 4.327680685244993e-07,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 199
+   },
+   "refunds": {
+    "max_rel_year100": 2.3812958257267156e-07,
+    "max_rel_any_year": 1.0,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 1,
+    "paths_any_bit": 199
+   },
+   "L": {
+    "max_rel_year100": 7.326993478061752e-10,
+    "max_rel_any_year": 7.443555457296267e-10,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 154
+   }
+  },
+  "10": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 0.00018979662662090856,
+    "max_rel_any_year": 0.03550355049800048,
+    "paths_over_1e6_year100": 2,
+    "paths_over_0p1pct_any_year": 1,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 4.73103194662028e-06,
+    "max_rel_any_year": 1.0,
+    "paths_over_1e6_year100": 1,
+    "paths_over_0p1pct_any_year": 3,
+    "paths_any_bit": 200
+   },
+   "L": {
+    "max_rel_year100": 5.739299666783659e-05,
+    "max_rel_any_year": 5.833779318377461e-05,
+    "paths_over_1e6_year100": 1,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 145
+   }
+  },
+  "11": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 2.544796789756699e-16,
+    "max_rel_any_year": 1.1927747175618092e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 175
+   },
+   "refunds": {
+    "max_rel_year100": 2.2087538388794157e-16,
+    "max_rel_any_year": 8.080878231916527e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 101
+   },
+   "L": {
+    "max_rel_year100": 0.0,
+    "max_rel_any_year": 1.2016885340590729e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 2
+   }
+  },
+  "12": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 3.5996950190161863e-16,
+    "max_rel_any_year": 8.622610629573852e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 128
+   },
+   "refunds": {
+    "max_rel_year100": 0.0,
+    "max_rel_any_year": 1.421119964923251e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 53
+   },
+   "L": {
+    "max_rel_year100": 4.869297141906416e-16,
+    "max_rel_any_year": 5.436186716870043e-16,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 4
+   }
+  },
+  "13": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 2.8680238220920754e-16,
+    "max_rel_any_year": 7.064621288907601e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 121
+   },
+   "refunds": {
+    "max_rel_year100": 0.0,
+    "max_rel_any_year": 2.368533274872085e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 45
+   },
+   "L": {
+    "max_rel_year100": 0.0,
+    "max_rel_any_year": 0.0,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 0
+   }
+  }
+ },
+ "a12 | council": {
+  "0": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 6.465354883300631e-16,
+    "max_rel_any_year": 1.1063738925823656e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 122
+   },
+   "refunds": {
+    "max_rel_year100": 2.357953196796899e-15,
+    "max_rel_any_year": 4.0974327551169615e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 112
+   },
+   "L": {
+    "max_rel_year100": 2.4570334716606233e-16,
+    "max_rel_any_year": 4.02103869940671e-16,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 10
+   }
+  },
+  "1": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 3.4018476220500814e-16,
+    "max_rel_any_year": 1.3535425281594268e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 131
+   },
+   "refunds": {
+    "max_rel_year100": 1.3716746407960033e-14,
+    "max_rel_any_year": 4.3577995599167894e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 115
+   },
+   "L": {
+    "max_rel_year100": 2.4570334716606233e-16,
+    "max_rel_any_year": 4.02103869940671e-16,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 11
+   }
+  },
+  "2": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 6.465354883300631e-16,
+    "max_rel_any_year": 4.917217300364196e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 158
+   },
+   "refunds": {
+    "max_rel_year100": 8.15511726537281e-15,
+    "max_rel_any_year": 2.0845811865015192e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 144
+   },
+   "L": {
+    "max_rel_year100": 6.58220925058086e-16,
+    "max_rel_any_year": 6.719936487074441e-16,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 20
+   }
+  },
+  "3": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 4.245077217380909e-16,
+    "max_rel_any_year": 2.405929018473196e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 190
+   },
+   "refunds": {
+    "max_rel_year100": 3.988696305288306e-15,
+    "max_rel_any_year": 2.407201312507296e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 184
+   },
+   "L": {
+    "max_rel_year100": 6.039623844495004e-16,
+    "max_rel_any_year": 1.1927110134958507e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 37
+   }
+  },
+  "4": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 5.294532959246079e-14,
+    "max_rel_any_year": 6.445695167135873e-11,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 196
+   },
+   "refunds": {
+    "max_rel_year100": 2.646707454890924e-11,
+    "max_rel_any_year": 1.3741685987007846e-10,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 194
+   },
+   "L": {
+    "max_rel_year100": 2.191855841818646e-15,
+    "max_rel_any_year": 1.30005500471031e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 67
+   }
+  },
+  "5": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 7.21964628635237e-14,
+    "max_rel_any_year": 6.445695167135873e-11,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 2.9933282275965254e-15,
+    "max_rel_any_year": 1.188079318287362e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 199
+   },
+   "L": {
+    "max_rel_year100": 7.788830551710074e-16,
+    "max_rel_any_year": 1.2463830091030102e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 66
+   }
+  },
+  "6": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 1.3701592312977726e-08,
+    "max_rel_any_year": 8.136570657298471e-07,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 4.357223547976323e-15,
+    "max_rel_any_year": 8.136570657918685e-07,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 200
+   },
+   "L": {
+    "max_rel_year100": 1.234958618778458e-10,
+    "max_rel_any_year": 1.234958618778458e-10,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 95
+   }
+  },
+  "7": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 9.47337823431433e-09,
+    "max_rel_any_year": 1.1695165948862118e-07,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 1.2677625434526497e-14,
+    "max_rel_any_year": 7.172759181001555e-09,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 199
+   },
+   "L": {
+    "max_rel_year100": 8.684452760705262e-11,
+    "max_rel_any_year": 8.684452760705262e-11,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 117
+   }
+  },
+  "8": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 0.00022748614262678522,
+    "max_rel_any_year": 0.2880811176342746,
+    "paths_over_1e6_year100": 1,
+    "paths_over_0p1pct_any_year": 1,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 2.243279080419406e-11,
+    "max_rel_any_year": 0.194922957460254,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 1,
+    "paths_any_bit": 198
+   },
+   "L": {
+    "max_rel_year100": 1.5176271141961171e-06,
+    "max_rel_any_year": 1.5176271141961171e-06,
+    "paths_over_1e6_year100": 1,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 143
+   }
+  },
+  "9": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 6.564431039342146e-06,
+    "max_rel_any_year": 0.06407207630458527,
+    "paths_over_1e6_year100": 1,
+    "paths_over_0p1pct_any_year": 1,
+    "paths_any_bit": 199
+   },
+   "refunds": {
+    "max_rel_year100": 1.6171159731209288e-12,
+    "max_rel_any_year": 0.058983862528642045,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 1,
+    "paths_any_bit": 199
+   },
+   "L": {
+    "max_rel_year100": 3.856838009827818e-06,
+    "max_rel_any_year": 4.36967251685111e-06,
+    "paths_over_1e6_year100": 1,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 155
+   }
+  },
+  "10": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 0.0007255098576190309,
+    "max_rel_any_year": 0.22337187075119824,
+    "paths_over_1e6_year100": 7,
+    "paths_over_0p1pct_any_year": 6,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 4.61722925709373e-10,
+    "max_rel_any_year": 0.23465618412515155,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 7,
+    "paths_any_bit": 200
+   },
+   "L": {
+    "max_rel_year100": 6.323749692383637e-05,
+    "max_rel_any_year": 0.00012578835647050735,
+    "paths_over_1e6_year100": 6,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 142
+   }
+  },
+  "11": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 2.544796789756699e-16,
+    "max_rel_any_year": 1.1927747175618092e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 176
+   },
+   "refunds": {
+    "max_rel_year100": 2.2087538388794157e-16,
+    "max_rel_any_year": 1.903927287254646e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 99
+   },
+   "L": {
+    "max_rel_year100": 1.1663309491065262e-16,
+    "max_rel_any_year": 1.2016885340590729e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 3
+   }
+  },
+  "12": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 2.2715104786403768e-16,
+    "max_rel_any_year": 8.622610629573852e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 130
+   },
+   "refunds": {
+    "max_rel_year100": 0.0,
+    "max_rel_any_year": 2.671894274286276e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 53
+   },
+   "L": {
+    "max_rel_year100": 4.869297141906416e-16,
+    "max_rel_any_year": 5.436186716870043e-16,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 4
+   }
+  },
+  "13": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 2.8680238220920754e-16,
+    "max_rel_any_year": 7.064621288907601e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 121
+   },
+   "refunds": {
+    "max_rel_year100": 0.0,
+    "max_rel_any_year": 4.11060657582504e-16,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 45
+   },
+   "L": {
+    "max_rel_year100": 0.0,
+    "max_rel_any_year": 0.0,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 0
+   }
+  }
+ },
+ "rel | council": {
+  "0": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 4.3102393667549247e-16,
+    "max_rel_any_year": 1.1063738925823656e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 122
+   },
+   "refunds": {
+    "max_rel_year100": 2.357953196758765e-15,
+    "max_rel_any_year": 4.0974327551169615e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 112
+   },
+   "L": {
+    "max_rel_year100": 4.6468293878567e-16,
+    "max_rel_any_year": 6.069201506614873e-16,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 12
+   }
+  },
+  "1": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 3.4018476220500814e-16,
+    "max_rel_any_year": 1.3535425281594268e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 131
+   },
+   "refunds": {
+    "max_rel_year100": 1.3839212114677922e-14,
+    "max_rel_any_year": 4.3577995599167894e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 115
+   },
+   "L": {
+    "max_rel_year100": 2.4570334716606233e-16,
+    "max_rel_any_year": 4.02103869940671e-16,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 10
+   }
+  },
+  "2": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 1.5904783263323142e-13,
+    "max_rel_any_year": 4.917217300364196e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 158
+   },
+   "refunds": {
+    "max_rel_year100": 7.167800163923591e-09,
+    "max_rel_any_year": 7.167800163923591e-09,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 144
+   },
+   "L": {
+    "max_rel_year100": 1.2205003442635009e-15,
+    "max_rel_any_year": 1.2205003442635009e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 23
+   }
+  },
+  "3": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 4.245077217380909e-16,
+    "max_rel_any_year": 2.4025832986351284e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 190
+   },
+   "refunds": {
+    "max_rel_year100": 3.988757799939993e-15,
+    "max_rel_any_year": 8.657736379422687e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 184
+   },
+   "L": {
+    "max_rel_year100": 6.039623844495004e-16,
+    "max_rel_any_year": 1.1927110134958507e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 38
+   }
+  },
+  "4": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 5.322995190710632e-14,
+    "max_rel_any_year": 6.445695167135873e-11,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 196
+   },
+   "refunds": {
+    "max_rel_year100": 2.646706452115868e-11,
+    "max_rel_any_year": 1.4080395631852123e-10,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 194
+   },
+   "L": {
+    "max_rel_year100": 2.6614573601803653e-15,
+    "max_rel_any_year": 1.30005500471031e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 66
+   }
+  },
+  "5": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 7.198099742480724e-14,
+    "max_rel_any_year": 6.445695167135873e-11,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 2.9933282275965254e-15,
+    "max_rel_any_year": 1.4757336659208457e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 199
+   },
+   "L": {
+    "max_rel_year100": 7.788830551710074e-16,
+    "max_rel_any_year": 1.2463830091030102e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 66
+   }
+  },
+  "6": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 1.3701589445920865e-08,
+    "max_rel_any_year": 8.136570657298471e-07,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 4.357223547976323e-15,
+    "max_rel_any_year": 8.136570657918685e-07,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 200
+   },
+   "L": {
+    "max_rel_year100": 1.2349525478853833e-10,
+    "max_rel_any_year": 1.2349525478853833e-10,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 94
+   }
+  },
+  "7": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 9.473376025915887e-09,
+    "max_rel_any_year": 1.1695165722969493e-07,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 1.2677625434526497e-14,
+    "max_rel_any_year": 7.118545932524885e-09,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 199
+   },
+   "L": {
+    "max_rel_year100": 8.68446791707645e-11,
+    "max_rel_any_year": 8.68446791707645e-11,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 117
+   }
+  },
+  "8": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 3.694389682022141e-12,
+    "max_rel_any_year": 2.708561903112289e-08,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 2.2432790800571468e-11,
+    "max_rel_any_year": 1.620615692520137e-08,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 198
+   },
+   "L": {
+    "max_rel_year100": 1.2056344331407974e-13,
+    "max_rel_any_year": 1.2056344331407974e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 144
+   }
+  },
+  "9": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 6.588380219736277e-09,
+    "max_rel_any_year": 1.56540143960954e-07,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 199
+   },
+   "refunds": {
+    "max_rel_year100": 2.3812970293462016e-07,
+    "max_rel_any_year": 4.769085469856233e-07,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 199
+   },
+   "L": {
+    "max_rel_year100": 5.93437376703098e-11,
+    "max_rel_any_year": 5.93437376703098e-11,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 153
+   }
+  },
+  "10": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 0.00012238190404886395,
+    "max_rel_any_year": 0.026872952818104236,
+    "paths_over_1e6_year100": 3,
+    "paths_over_0p1pct_any_year": 1,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 4.61722925709373e-10,
+    "max_rel_any_year": 0.03007829533591339,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 2,
+    "paths_any_bit": 200
+   },
+   "L": {
+    "max_rel_year100": 3.4108687601358744e-05,
+    "max_rel_any_year": 3.4708777487826385e-05,
+    "paths_over_1e6_year100": 1,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 142
+   }
+  },
+  "11": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 2.544796789756699e-16,
+    "max_rel_any_year": 1.1927747175618092e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 176
+   },
+   "refunds": {
+    "max_rel_year100": 2.2087538388794157e-16,
+    "max_rel_any_year": 8.080878231916527e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 100
+   },
+   "L": {
+    "max_rel_year100": 0.0,
+    "max_rel_any_year": 1.2016885340590729e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 2
+   }
+  },
+  "12": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 2.2715104786403768e-16,
+    "max_rel_any_year": 8.622610629573852e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 131
+   },
+   "refunds": {
+    "max_rel_year100": 0.0,
+    "max_rel_any_year": 1.421119964923251e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 54
+   },
+   "L": {
+    "max_rel_year100": 4.869297141906416e-16,
+    "max_rel_any_year": 5.436186716870043e-16,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 4
+   }
+  },
+  "13": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 2.8680238220920754e-16,
+    "max_rel_any_year": 7.064621288907601e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 121
+   },
+   "refunds": {
+    "max_rel_year100": 0.0,
+    "max_rel_any_year": 2.368533274872085e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 45
+   },
+   "L": {
+    "max_rel_year100": 0.0,
+    "max_rel_any_year": 0.0,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 0
+   }
+  }
+ },
+ "none | parallel": {
+  "0": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 0.0003911494595447513,
+    "max_rel_any_year": 0.08012948793168202,
+    "paths_over_1e6_year100": 5,
+    "paths_over_0p1pct_any_year": 4,
+    "paths_any_bit": 122
+   },
+   "refunds": {
+    "max_rel_year100": 0.10653542695218891,
+    "max_rel_any_year": 0.40343234214381135,
+    "paths_over_1e6_year100": 2,
+    "paths_over_0p1pct_any_year": 5,
+    "paths_any_bit": 109
+   },
+   "L": {
+    "max_rel_year100": 4.1336072973727904e-06,
+    "max_rel_any_year": 4.47701364205821e-06,
+    "paths_over_1e6_year100": 4,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 26
+   }
+  },
+  "1": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 0.0022739132591939612,
+    "max_rel_any_year": 0.3314841485878428,
+    "paths_over_1e6_year100": 2,
+    "paths_over_0p1pct_any_year": 2,
+    "paths_any_bit": 129
+   },
+   "refunds": {
+    "max_rel_year100": 0.4635308468409918,
+    "max_rel_any_year": 0.962031067357028,
+    "paths_over_1e6_year100": 1,
+    "paths_over_0p1pct_any_year": 2,
+    "paths_any_bit": 116
+   },
+   "L": {
+    "max_rel_year100": 2.3935553421320842e-05,
+    "max_rel_any_year": 3.795835334874585e-05,
+    "paths_over_1e6_year100": 1,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 33
+   }
+  },
+  "2": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 0.0031928840774913822,
+    "max_rel_any_year": 0.3005922671579896,
+    "paths_over_1e6_year100": 9,
+    "paths_over_0p1pct_any_year": 8,
+    "paths_any_bit": 158
+   },
+   "refunds": {
+    "max_rel_year100": 0.2881404487356394,
+    "max_rel_any_year": 0.3005922671579895,
+    "paths_over_1e6_year100": 4,
+    "paths_over_0p1pct_any_year": 9,
+    "paths_any_bit": 144
+   },
+   "L": {
+    "max_rel_year100": 3.8371473079598996e-05,
+    "max_rel_any_year": 3.8371473079598996e-05,
+    "paths_over_1e6_year100": 6,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 54
+   }
+  },
+  "3": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 0.0024293094301420987,
+    "max_rel_any_year": 0.45258231791018827,
+    "paths_over_1e6_year100": 11,
+    "paths_over_0p1pct_any_year": 10,
+    "paths_any_bit": 190
+   },
+   "refunds": {
+    "max_rel_year100": 0.07295931619819178,
+    "max_rel_any_year": 0.4525823179101883,
+    "paths_over_1e6_year100": 3,
+    "paths_over_0p1pct_any_year": 11,
+    "paths_any_bit": 184
+   },
+   "L": {
+    "max_rel_year100": 4.978815238612795e-05,
+    "max_rel_any_year": 4.978815238612795e-05,
+    "paths_over_1e6_year100": 11,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 94
+   }
+  },
+  "4": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 0.0068170708151672164,
+    "max_rel_any_year": 0.3919152466380719,
+    "paths_over_1e6_year100": 22,
+    "paths_over_0p1pct_any_year": 21,
+    "paths_any_bit": 196
+   },
+   "refunds": {
+    "max_rel_year100": 0.01948005407835658,
+    "max_rel_any_year": 0.3919152466380719,
+    "paths_over_1e6_year100": 3,
+    "paths_over_0p1pct_any_year": 22,
+    "paths_any_bit": 195
+   },
+   "L": {
+    "max_rel_year100": 0.0001228775952778624,
+    "max_rel_any_year": 0.00016767038862764675,
+    "paths_over_1e6_year100": 19,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 124
+   }
+  },
+  "5": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 0.00696694418213191,
+    "max_rel_any_year": 0.48730508093749203,
+    "paths_over_1e6_year100": 20,
+    "paths_over_0p1pct_any_year": 18,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 0.14937851112311912,
+    "max_rel_any_year": 0.4873050809374921,
+    "paths_over_1e6_year100": 4,
+    "paths_over_0p1pct_any_year": 21,
+    "paths_any_bit": 200
+   },
+   "L": {
+    "max_rel_year100": 0.0006061202420017783,
+    "max_rel_any_year": 0.0006437148613543857,
+    "paths_over_1e6_year100": 19,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 147
+   }
+  },
+  "6": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 0.012271840800778618,
+    "max_rel_any_year": 0.448093298702779,
+    "paths_over_1e6_year100": 29,
+    "paths_over_0p1pct_any_year": 27,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 0.11438711111638125,
+    "max_rel_any_year": 0.4645697648203111,
+    "paths_over_1e6_year100": 5,
+    "paths_over_0p1pct_any_year": 29,
+    "paths_any_bit": 200
+   },
+   "L": {
+    "max_rel_year100": 0.00024070906713487627,
+    "max_rel_any_year": 0.00024321420574989418,
+    "paths_over_1e6_year100": 25,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 159
+   }
+  },
+  "7": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 0.02277287197350785,
+    "max_rel_any_year": 1.0646879206142243,
+    "paths_over_1e6_year100": 46,
+    "paths_over_0p1pct_any_year": 47,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 0.08306569301616444,
+    "max_rel_any_year": 1.0,
+    "paths_over_1e6_year100": 8,
+    "paths_over_0p1pct_any_year": 47,
+    "paths_any_bit": 200
+   },
+   "L": {
+    "max_rel_year100": 0.0007121037742610436,
+    "max_rel_any_year": 0.0014825958653006239,
+    "paths_over_1e6_year100": 45,
+    "paths_over_0p1pct_any_year": 1,
+    "paths_any_bit": 174
+   }
+  },
+  "8": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 0.03163858485824156,
+    "max_rel_any_year": 0.8550934708760768,
+    "paths_over_1e6_year100": 88,
+    "paths_over_0p1pct_any_year": 81,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 0.13873557231288153,
+    "max_rel_any_year": 0.7746101010931324,
+    "paths_over_1e6_year100": 12,
+    "paths_over_0p1pct_any_year": 83,
+    "paths_any_bit": 200
+   },
+   "L": {
+    "max_rel_year100": 0.0023054101122932753,
+    "max_rel_any_year": 0.008174910985928941,
+    "paths_over_1e6_year100": 87,
+    "paths_over_0p1pct_any_year": 4,
+    "paths_any_bit": 185
+   }
+  },
+  "9": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 0.056356019179626425,
+    "max_rel_any_year": 0.917990327165853,
+    "paths_over_1e6_year100": 94,
+    "paths_over_0p1pct_any_year": 93,
+    "paths_any_bit": 199
+   },
+   "refunds": {
+    "max_rel_year100": 0.1762620929637902,
+    "max_rel_any_year": 1.0,
+    "paths_over_1e6_year100": 9,
+    "paths_over_0p1pct_any_year": 93,
+    "paths_any_bit": 199
+   },
+   "L": {
+    "max_rel_year100": 0.006039125468723051,
+    "max_rel_any_year": 0.010186983281210234,
+    "paths_over_1e6_year100": 92,
+    "paths_over_0p1pct_any_year": 17,
+    "paths_any_bit": 189
+   }
+  },
+  "10": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 0.01907097657431357,
+    "max_rel_any_year": 1.076410836956873,
+    "paths_over_1e6_year100": 88,
+    "paths_over_0p1pct_any_year": 85,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 1.0,
+    "max_rel_any_year": 1.0,
+    "paths_over_1e6_year100": 14,
+    "paths_over_0p1pct_any_year": 88,
+    "paths_any_bit": 200
+   },
+   "L": {
+    "max_rel_year100": 0.004362271478736651,
+    "max_rel_any_year": 0.00823759661885436,
+    "paths_over_1e6_year100": 84,
+    "paths_over_0p1pct_any_year": 3,
+    "paths_any_bit": 187
+   }
+  },
+  "11": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 1.1749949764555133e-05,
+    "max_rel_any_year": 0.0023126324175288897,
+    "paths_over_1e6_year100": 5,
+    "paths_over_0p1pct_any_year": 1,
+    "paths_any_bit": 176
+   },
+   "refunds": {
+    "max_rel_year100": 0.20112436920621193,
+    "max_rel_any_year": 0.20112436920621193,
+    "paths_over_1e6_year100": 4,
+    "paths_over_0p1pct_any_year": 2,
+    "paths_any_bit": 102
+   },
+   "L": {
+    "max_rel_year100": 8.455429812069599e-08,
+    "max_rel_any_year": 8.455429812069599e-08,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 25
+   }
+  },
+  "12": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 1.4901046930286342e-16,
+    "max_rel_any_year": 8.622610629573852e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 126
+   },
+   "refunds": {
+    "max_rel_year100": 2.247473034147243e-16,
+    "max_rel_any_year": 3.1207691620811834e-16,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 52
+   },
+   "L": {
+    "max_rel_year100": 5.386623376145822e-16,
+    "max_rel_any_year": 2.4939551688125883e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 15
+   }
+  },
+  "13": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 2.8680238220920754e-16,
+    "max_rel_any_year": 7.064621288907601e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 117
+   },
+   "refunds": {
+    "max_rel_year100": 0.0,
+    "max_rel_any_year": 2.4746492698472674e-16,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 47
+   },
+   "L": {
+    "max_rel_year100": 2.983276334924738e-16,
+    "max_rel_any_year": 2.379784916371471e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 5
+   }
+  }
+ },
+ "a9 | parallel": {
+  "0": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 4.310238946288334e-16,
+    "max_rel_any_year": 1.1063697540459836e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 121
+   },
+   "refunds": {
+    "max_rel_year100": 2.35795320549554e-15,
+    "max_rel_any_year": 4.0974327551169615e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 110
+   },
+   "L": {
+    "max_rel_year100": 2.979891242017567e-15,
+    "max_rel_any_year": 1.2539112627491992e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 22
+   }
+  },
+  "1": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 3.5996950190161863e-16,
+    "max_rel_any_year": 1.3535374650564062e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 131
+   },
+   "refunds": {
+    "max_rel_year100": 1.3716734277922244e-14,
+    "max_rel_any_year": 4.3577995599167894e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 115
+   },
+   "L": {
+    "max_rel_year100": 4.103289430268323e-15,
+    "max_rel_any_year": 4.103289430268323e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 26
+   }
+  },
+  "2": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 2.5214897835786756e-14,
+    "max_rel_any_year": 4.917198906869165e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 158
+   },
+   "refunds": {
+    "max_rel_year100": 1.1211592022311783e-09,
+    "max_rel_any_year": 1.1211592022311783e-09,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 143
+   },
+   "L": {
+    "max_rel_year100": 1.230986829080502e-15,
+    "max_rel_any_year": 1.7325780017855212e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 49
+   }
+  },
+  "3": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 4.245077217380909e-16,
+    "max_rel_any_year": 2.4025832986351284e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 190
+   },
+   "refunds": {
+    "max_rel_year100": 3.988757799939993e-15,
+    "max_rel_any_year": 8.657736379422687e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 184
+   },
+   "L": {
+    "max_rel_year100": 8.110021032214213e-15,
+    "max_rel_any_year": 1.7325780017855212e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 89
+   }
+  },
+  "4": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 5.2811915665798686e-14,
+    "max_rel_any_year": 6.445695167135873e-11,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 196
+   },
+   "refunds": {
+    "max_rel_year100": 2.6467051143459805e-11,
+    "max_rel_any_year": 1.4080394407099e-10,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 194
+   },
+   "L": {
+    "max_rel_year100": 4.249757707144758e-14,
+    "max_rel_any_year": 1.1420634211961821e-12,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 109
+   }
+  },
+  "5": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 7.198099040301518e-14,
+    "max_rel_any_year": 6.445695167135873e-11,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 2.9933282275965254e-15,
+    "max_rel_any_year": 1.47573322920746e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 199
+   },
+   "L": {
+    "max_rel_year100": 7.08292951190793e-14,
+    "max_rel_any_year": 1.0036314913542207e-12,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 130
+   }
+  },
+  "6": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 1.3701589855054662e-08,
+    "max_rel_any_year": 8.136570657298471e-07,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 4.3572235590062344e-15,
+    "max_rel_any_year": 8.136570657918685e-07,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 200
+   },
+   "L": {
+    "max_rel_year100": 1.6440393759542625e-10,
+    "max_rel_any_year": 1.6440393759542625e-10,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 145
+   }
+  },
+  "7": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 9.473376242652351e-09,
+    "max_rel_any_year": 1.1695165988898196e-07,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 1.2677625434526497e-14,
+    "max_rel_any_year": 7.118545932524885e-09,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 199
+   },
+   "L": {
+    "max_rel_year100": 1.15612253734913e-10,
+    "max_rel_any_year": 1.15612253734913e-10,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 158
+   }
+  },
+  "8": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 3.694389560270982e-12,
+    "max_rel_any_year": 2.7085605634790206e-08,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 2.2432791368792426e-11,
+    "max_rel_any_year": 1.6206152129318603e-08,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 198
+   },
+   "L": {
+    "max_rel_year100": 2.0118121435941255e-13,
+    "max_rel_any_year": 2.1110869300899124e-12,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 174
+   }
+  },
+  "9": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 2.431107697620522e-09,
+    "max_rel_any_year": 4.327680685244993e-07,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 199
+   },
+   "refunds": {
+    "max_rel_year100": 2.3812958257267156e-07,
+    "max_rel_any_year": 1.0,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 1,
+    "paths_any_bit": 199
+   },
+   "L": {
+    "max_rel_year100": 1.2447252186093654e-09,
+    "max_rel_any_year": 1.2672896042161945e-09,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 181
+   }
+  },
+  "10": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 0.00018979662662090856,
+    "max_rel_any_year": 0.03550355049800048,
+    "paths_over_1e6_year100": 2,
+    "paths_over_0p1pct_any_year": 1,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 4.73103194662028e-06,
+    "max_rel_any_year": 1.0,
+    "paths_over_1e6_year100": 1,
+    "paths_over_0p1pct_any_year": 3,
+    "paths_any_bit": 200
+   },
+   "L": {
+    "max_rel_year100": 7.151980229654623e-05,
+    "max_rel_any_year": 7.277561700914267e-05,
+    "paths_over_1e6_year100": 1,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 172
+   }
+  },
+  "11": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 2.544796789756699e-16,
+    "max_rel_any_year": 1.1927747175618092e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 175
+   },
+   "refunds": {
+    "max_rel_year100": 2.2087538388794157e-16,
+    "max_rel_any_year": 8.080878231916527e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 101
+   },
+   "L": {
+    "max_rel_year100": 4.249757707144758e-14,
+    "max_rel_any_year": 4.249757707144758e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 15
+   }
+  },
+  "12": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 3.5996950190161863e-16,
+    "max_rel_any_year": 8.622610629573852e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 128
+   },
+   "refunds": {
+    "max_rel_year100": 0.0,
+    "max_rel_any_year": 1.421119964923251e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 53
+   },
+   "L": {
+    "max_rel_year100": 3.916029912624106e-16,
+    "max_rel_any_year": 2.4939551688125883e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 14
+   }
+  },
+  "13": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 2.8680238220920754e-16,
+    "max_rel_any_year": 7.064621288907601e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 121
+   },
+   "refunds": {
+    "max_rel_year100": 0.0,
+    "max_rel_any_year": 2.368533274872085e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 45
+   },
+   "L": {
+    "max_rel_year100": 2.983276334924738e-16,
+    "max_rel_any_year": 2.379784916371471e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 5
+   }
+  }
+ },
+ "a12 | parallel": {
+  "0": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 6.465354883300631e-16,
+    "max_rel_any_year": 1.1063738925823656e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 122
+   },
+   "refunds": {
+    "max_rel_year100": 2.357953196796899e-15,
+    "max_rel_any_year": 4.0974327551169615e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 112
+   },
+   "L": {
+    "max_rel_year100": 2.979891242017567e-15,
+    "max_rel_any_year": 1.2539112627491992e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 21
+   }
+  },
+  "1": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 3.4018476220500814e-16,
+    "max_rel_any_year": 1.3535425281594268e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 131
+   },
+   "refunds": {
+    "max_rel_year100": 1.3716746407960033e-14,
+    "max_rel_any_year": 4.3577995599167894e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 115
+   },
+   "L": {
+    "max_rel_year100": 4.103289430268323e-15,
+    "max_rel_any_year": 4.103289430268323e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 31
+   }
+  },
+  "2": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 6.465354883300631e-16,
+    "max_rel_any_year": 4.917217300364196e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 158
+   },
+   "refunds": {
+    "max_rel_year100": 8.15511726537281e-15,
+    "max_rel_any_year": 2.0845811865015192e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 144
+   },
+   "L": {
+    "max_rel_year100": 1.230986829080502e-15,
+    "max_rel_any_year": 1.7325780017855212e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 44
+   }
+  },
+  "3": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 4.245077217380909e-16,
+    "max_rel_any_year": 2.405929018473196e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 190
+   },
+   "refunds": {
+    "max_rel_year100": 3.988696305288306e-15,
+    "max_rel_any_year": 2.407201312507296e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 184
+   },
+   "L": {
+    "max_rel_year100": 8.110021032214213e-15,
+    "max_rel_any_year": 1.7325780017855212e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 88
+   }
+  },
+  "4": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 5.294532959246079e-14,
+    "max_rel_any_year": 6.445695167135873e-11,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 196
+   },
+   "refunds": {
+    "max_rel_year100": 2.646707454890924e-11,
+    "max_rel_any_year": 1.3741685987007846e-10,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 194
+   },
+   "L": {
+    "max_rel_year100": 4.249757707144758e-14,
+    "max_rel_any_year": 1.1420634211961821e-12,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 114
+   }
+  },
+  "5": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 7.21964628635237e-14,
+    "max_rel_any_year": 6.445695167135873e-11,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 2.9933282275965254e-15,
+    "max_rel_any_year": 1.188079318287362e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 199
+   },
+   "L": {
+    "max_rel_year100": 7.08292951190793e-14,
+    "max_rel_any_year": 1.0036314913542207e-12,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 130
+   }
+  },
+  "6": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 1.3701592312977726e-08,
+    "max_rel_any_year": 8.136570657298471e-07,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 4.357223547976323e-15,
+    "max_rel_any_year": 8.136570657918685e-07,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 200
+   },
+   "L": {
+    "max_rel_year100": 1.6440434192388473e-10,
+    "max_rel_any_year": 1.6440434192388473e-10,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 147
+   }
+  },
+  "7": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 9.47337823431433e-09,
+    "max_rel_any_year": 1.1695165948862118e-07,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 1.2677625434526497e-14,
+    "max_rel_any_year": 7.172759181001555e-09,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 199
+   },
+   "L": {
+    "max_rel_year100": 1.1561245597609105e-10,
+    "max_rel_any_year": 1.1561245597609105e-10,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 160
+   }
+  },
+  "8": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 0.00022748614262678522,
+    "max_rel_any_year": 0.2880811176342746,
+    "paths_over_1e6_year100": 1,
+    "paths_over_0p1pct_any_year": 1,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 2.243279080419406e-11,
+    "max_rel_any_year": 0.194922957460254,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 1,
+    "paths_any_bit": 198
+   },
+   "L": {
+    "max_rel_year100": 2.5260770748800603e-06,
+    "max_rel_any_year": 2.5260770748800603e-06,
+    "paths_over_1e6_year100": 1,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 175
+   }
+  },
+  "9": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 6.564431039342146e-06,
+    "max_rel_any_year": 0.06407207630458527,
+    "paths_over_1e6_year100": 1,
+    "paths_over_0p1pct_any_year": 1,
+    "paths_any_bit": 199
+   },
+   "refunds": {
+    "max_rel_year100": 1.6171159731209288e-12,
+    "max_rel_any_year": 0.058983862528642045,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 1,
+    "paths_any_bit": 199
+   },
+   "L": {
+    "max_rel_year100": 5.938470023854349e-06,
+    "max_rel_any_year": 6.786531235127791e-06,
+    "paths_over_1e6_year100": 1,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 182
+   }
+  },
+  "10": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 0.0007255098576190309,
+    "max_rel_any_year": 0.22337187075119824,
+    "paths_over_1e6_year100": 7,
+    "paths_over_0p1pct_any_year": 6,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 4.61722925709373e-10,
+    "max_rel_any_year": 0.23465618412515155,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 7,
+    "paths_any_bit": 200
+   },
+   "L": {
+    "max_rel_year100": 9.452603436076411e-05,
+    "max_rel_any_year": 0.00018869558149437507,
+    "paths_over_1e6_year100": 6,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 172
+   }
+  },
+  "11": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 2.544796789756699e-16,
+    "max_rel_any_year": 1.1927747175618092e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 176
+   },
+   "refunds": {
+    "max_rel_year100": 2.2087538388794157e-16,
+    "max_rel_any_year": 1.903927287254646e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 99
+   },
+   "L": {
+    "max_rel_year100": 4.249757707144758e-14,
+    "max_rel_any_year": 4.249757707144758e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 14
+   }
+  },
+  "12": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 2.2715104786403768e-16,
+    "max_rel_any_year": 8.622610629573852e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 130
+   },
+   "refunds": {
+    "max_rel_year100": 0.0,
+    "max_rel_any_year": 2.671894274286276e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 53
+   },
+   "L": {
+    "max_rel_year100": 7.23302800411027e-16,
+    "max_rel_any_year": 2.4939551688125883e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 15
+   }
+  },
+  "13": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 2.8680238220920754e-16,
+    "max_rel_any_year": 7.064621288907601e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 121
+   },
+   "refunds": {
+    "max_rel_year100": 0.0,
+    "max_rel_any_year": 4.11060657582504e-16,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 45
+   },
+   "L": {
+    "max_rel_year100": 2.983276334924738e-16,
+    "max_rel_any_year": 2.379784916371471e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 5
+   }
+  }
+ },
+ "rel | parallel": {
+  "0": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 4.3102393667549247e-16,
+    "max_rel_any_year": 1.1063738925823656e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 122
+   },
+   "refunds": {
+    "max_rel_year100": 2.357953196758765e-15,
+    "max_rel_any_year": 4.0974327551169615e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 112
+   },
+   "L": {
+    "max_rel_year100": 2.979891242017567e-15,
+    "max_rel_any_year": 1.2539112627491992e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 21
+   }
+  },
+  "1": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 3.4018476220500814e-16,
+    "max_rel_any_year": 1.3535425281594268e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 131
+   },
+   "refunds": {
+    "max_rel_year100": 1.3839212114677922e-14,
+    "max_rel_any_year": 4.3577995599167894e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 115
+   },
+   "L": {
+    "max_rel_year100": 4.103289430268323e-15,
+    "max_rel_any_year": 4.103289430268323e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 29
+   }
+  },
+  "2": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 1.5904783263323142e-13,
+    "max_rel_any_year": 4.917217300364196e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 158
+   },
+   "refunds": {
+    "max_rel_year100": 7.167800163923591e-09,
+    "max_rel_any_year": 7.167800163923591e-09,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 144
+   },
+   "L": {
+    "max_rel_year100": 1.6807788134774686e-15,
+    "max_rel_any_year": 1.7325780017855212e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 45
+   }
+  },
+  "3": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 4.245077217380909e-16,
+    "max_rel_any_year": 2.4025832986351284e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 190
+   },
+   "refunds": {
+    "max_rel_year100": 3.988757799939993e-15,
+    "max_rel_any_year": 8.657736379422687e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 184
+   },
+   "L": {
+    "max_rel_year100": 8.110021032214213e-15,
+    "max_rel_any_year": 1.7325780017855212e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 88
+   }
+  },
+  "4": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 5.322995190710632e-14,
+    "max_rel_any_year": 6.445695167135873e-11,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 196
+   },
+   "refunds": {
+    "max_rel_year100": 2.646706452115868e-11,
+    "max_rel_any_year": 1.4080395631852123e-10,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 194
+   },
+   "L": {
+    "max_rel_year100": 4.249757707144758e-14,
+    "max_rel_any_year": 1.1420634211961821e-12,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 115
+   }
+  },
+  "5": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 7.198099742480724e-14,
+    "max_rel_any_year": 6.445695167135873e-11,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 2.9933282275965254e-15,
+    "max_rel_any_year": 1.4757336659208457e-13,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 199
+   },
+   "L": {
+    "max_rel_year100": 7.08292951190793e-14,
+    "max_rel_any_year": 1.0036314913542207e-12,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 130
+   }
+  },
+  "6": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 1.3701589445920865e-08,
+    "max_rel_any_year": 8.136570657298471e-07,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 4.357223547976323e-15,
+    "max_rel_any_year": 8.136570657918685e-07,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 200
+   },
+   "L": {
+    "max_rel_year100": 1.64403937586213e-10,
+    "max_rel_any_year": 1.64403937586213e-10,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 146
+   }
+  },
+  "7": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 9.473376025915887e-09,
+    "max_rel_any_year": 1.1695165722969493e-07,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 1.2677625434526497e-14,
+    "max_rel_any_year": 7.118545932524885e-09,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 199
+   },
+   "L": {
+    "max_rel_year100": 1.1561205175352848e-10,
+    "max_rel_any_year": 1.1561205175352848e-10,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 162
+   }
+  },
+  "8": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 3.694389682022141e-12,
+    "max_rel_any_year": 2.708561903112289e-08,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 2.2432790800571468e-11,
+    "max_rel_any_year": 1.620615692520137e-08,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 198
+   },
+   "L": {
+    "max_rel_year100": 2.0118121431457282e-13,
+    "max_rel_any_year": 2.1110869300899124e-12,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 178
+   }
+  },
+  "9": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 6.588380219736277e-09,
+    "max_rel_any_year": 1.56540143960954e-07,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 199
+   },
+   "refunds": {
+    "max_rel_year100": 2.3812970293462016e-07,
+    "max_rel_any_year": 4.769085469856233e-07,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 199
+   },
+   "L": {
+    "max_rel_year100": 7.900127247127524e-11,
+    "max_rel_any_year": 7.900127247127524e-11,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 180
+   }
+  },
+  "10": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 0.00012238190404886395,
+    "max_rel_any_year": 0.026872952818104236,
+    "paths_over_1e6_year100": 3,
+    "paths_over_0p1pct_any_year": 1,
+    "paths_any_bit": 200
+   },
+   "refunds": {
+    "max_rel_year100": 4.61722925709373e-10,
+    "max_rel_any_year": 0.03007829533591339,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 2,
+    "paths_any_bit": 200
+   },
+   "L": {
+    "max_rel_year100": 4.250449904096008e-05,
+    "max_rel_any_year": 4.3298989004022786e-05,
+    "paths_over_1e6_year100": 1,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 172
+   }
+  },
+  "11": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 2.544796789756699e-16,
+    "max_rel_any_year": 1.1927747175618092e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 176
+   },
+   "refunds": {
+    "max_rel_year100": 2.2087538388794157e-16,
+    "max_rel_any_year": 8.080878231916527e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 100
+   },
+   "L": {
+    "max_rel_year100": 4.249757707144758e-14,
+    "max_rel_any_year": 4.249757707144758e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 14
+   }
+  },
+  "12": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 2.2715104786403768e-16,
+    "max_rel_any_year": 8.622610629573852e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 131
+   },
+   "refunds": {
+    "max_rel_year100": 0.0,
+    "max_rel_any_year": 1.421119964923251e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 54
+   },
+   "L": {
+    "max_rel_year100": 7.23302800411027e-16,
+    "max_rel_any_year": 2.4939551688125883e-14,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 15
+   }
+  },
+  "13": {
+   "prices_changed": 2000,
+   "receipts": {
+    "max_rel_year100": 2.8680238220920754e-16,
+    "max_rel_any_year": 7.064621288907601e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 121
+   },
+   "refunds": {
+    "max_rel_year100": 0.0,
+    "max_rel_any_year": 2.368533274872085e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 45
+   },
+   "L": {
+    "max_rel_year100": 2.983276334924738e-16,
+    "max_rel_any_year": 2.379784916371471e-15,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 5
+   }
+  }
+ }
+}

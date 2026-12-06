@@ -33,3 +33,18 @@ Changing any model line or definition; the credited levy (284c; this brief is re
 
 ## Report back
 Change report as in `AGENTS.md`.
+
+## Implementation notes (code, 2026-12-05)
+Change report
+- Task: 287c, what the replaced revenue is made of, and the pounds per year.
+- Files changed: `results/replaced-revenue/` (`run.py` driver, `tables.py`, `report.md`, `tables.md`, `lines.csv`, `person.csv`, `meta.json`); `.github/workflows/replaced-revenue.yml` and `-read.yml` (outside Touches); `project/agents/friction-log.md`, `project/brief-suggestions.md`; this file.
+- What is different now: the lines behind 268c's "revenue replaced" are separated, in percent and pounds, with the average-person tables. Nothing under `model/` changed.
+- New or changed interfaces: two study workflows; none in the model.
+- Acceptance criteria: (1) lines table for both situations, reconciling to 268c: met (7,972 stored numbers, none differs); M1d equals R only after the running cost and unmet replacement, shown as a bridge. (2) three definitions with numbers and the fund's contribution: met; the split of the fund balance between levy and WDT was not isolated. (3) pound series and average-person table with run, brief, commit: PARTLY met: non-payer saving covers the six only (the model has no incidence for income tax, NICs, VAT) and is per household, not per adult; per-adult figures are aggregates only. (4) which sentences are supported: met.
+- Deviations from the brief: 10,000 paths, not 1,000 (needed to reconcile to the printed rows); rerun because `council.json` lacks the lines; two workflow files outside Touches (acceptance asks for a run id).
+- Risks / follow-ups: pounds rest on the pack's base GDP £2,211.48bn (dated 2020-22), unadjusted: for the author. Non-payer incidence of the three (brief suggestion). 288c reruns this on the credited levy.
+- Instruction friction: one entry (Touches omits the study workflows).
+- Overview sections likely needing an update: headline results (revenue replaced is not WDT receipts; M4 covers the six).
+- Verification: study run 47547597082 (read by 47550110043; artifact 15945561083, zip sha256 bcf0ec763f9d5a61265e5eafa880c11a04cc2a6aa70273fa4435c2527abffd84; commit 512f3dc1), succeeded; identity and reconciliation checks in `tables.md` 7 and 8. Later commits add the read workflow and documents: no effect on the run. Local: `check_agent_docs.py` and `build_lane_plan.py --check`. `standard-checks` on the pull request: started, not read. Model tests not run (no model change).
+- Commit / branch: `code/287-replaced-revenue`; pull request: see the branch.
+- Verdict: NEEDS THE AUTHOR (criterion 3 partly met; files outside Touches; GDP base question).

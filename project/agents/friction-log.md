@@ -29,8 +29,8 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Instruction: none: missing (nothing guards `project/decisions.md` against being overwritten).
 - Happened: commit 845f398 cut it from 551 lines to 14; the lane plan check, doc check and project tests all passed on that tree.
 - Cost: history gone from main until restored from git.
-- Suggest: a project test that fails when the decision log loses an existing heading. Status: open
-- Status: open
+- Suggest: a project test that fails when the decision log loses an existing heading.
+- Status: open (one entry; brief it when an agent is free)
 
 ### 2026-11-30 · 212c · code
 - Instruction: `results/final-run/how-to-run.md`, step 7 (`validation.md` copied from the previous record).
@@ -58,3 +58,5 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Instruction: brief 281c stage 0 ("to every printed digit") under the pinned numerics path.
 - Happened: 259c's committed files came from the CPU's own AVX-512 path; on the pinned path they differ by up to 5.6e-16 in the csv files and in three residual checks.
 - Cost: a rerun. Suggest: a study records its numerics path beside its committed tables.
+- Cost: a few minutes. Suggest: restore it from the run 2 validator output, or note the gap in that folder. 
+- Status: open (restore the run 2 `validation.md`; one entry)

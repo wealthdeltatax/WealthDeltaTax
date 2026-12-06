@@ -1,0 +1,561 @@
+{
+ "none | council": {
+  "arrays": {
+   "receipts": {
+    "max_rel_year100": 0.0,
+    "max_rel_any_year": 0.0,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 0
+   },
+   "refunds": {
+    "max_rel_year100": 0.0,
+    "max_rel_any_year": 0.0,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 0
+   },
+   "L": {
+    "max_rel_year100": 0.0,
+    "max_rel_any_year": 0.0,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 0
+   }
+  },
+  "collected_fields_differing": {}
+ },
+ "a9 | council": {
+  "arrays": {
+   "receipts": {
+    "max_rel_year100": 0.08927717137764424,
+    "max_rel_any_year": 1.8906080367978433,
+    "paths_over_1e6_year100": 103,
+    "paths_over_0p1pct_any_year": 103,
+    "paths_any_bit": 106
+   },
+   "refunds": {
+    "max_rel_year100": 0.5761831881172343,
+    "max_rel_any_year": 1.0,
+    "paths_over_1e6_year100": 27,
+    "paths_over_0p1pct_any_year": 103,
+    "paths_any_bit": 105
+   },
+   "L": {
+    "max_rel_year100": 0.004857121975249652,
+    "max_rel_any_year": 0.004857121975249652,
+    "paths_over_1e6_year100": 103,
+    "paths_over_0p1pct_any_year": 7,
+    "paths_any_bit": 106
+   }
+  },
+  "collected_fields_differing": {
+   "L_pct_gdp": {
+    "paths": 103,
+    "max_rel": 0.004857105590462327,
+    "max_abs": 45.4931640625
+   },
+   "L_over_Lstar": {
+    "paths": 103,
+    "max_rel": 0.06503250887041116,
+    "max_abs": 4.401176452636719
+   },
+   "replaced_nine": {
+    "paths": 1,
+    "max_rel": 0.03693113542619126,
+    "max_abs": 0.022266387939453125
+   },
+   "D_pct_gdp": {
+    "paths": 1,
+    "max_rel": 0.03693113142014069,
+    "max_abs": 0.70050048828125
+   },
+   "receipts_pct_gdp": {
+    "paths": 103,
+    "max_rel": 0.3851284638039605,
+    "max_abs": 5.1758270263671875
+   },
+   "receipts_x_income_tax": {
+    "paths": 103,
+    "max_rel": 0.38512850210049854,
+    "max_abs": 0.4882850646972656
+   },
+   "replaced_x_income_tax": {
+    "paths": 1,
+    "max_rel": 0.033526148805517554,
+    "max_abs": 0.0660848617553711
+   },
+   "hold_share": {
+    "paths": 1,
+    "max_rel": 0.20000002980232195,
+    "max_abs": 0.020000003278255463
+   },
+   "P14_committed_pct_gdp_years": {
+    "paths": 1,
+    "max_rel": 0.01598071183827706,
+    "max_abs": 13.65972900390625
+   },
+   "M2": {
+    "paths": 99,
+    "max_rel": 0.5796967970493615,
+    "max_abs": 0.4920259118080139
+   },
+   "M2b": {
+    "paths": 104,
+    "max_rel": 0.20002736177897895,
+    "max_abs": 49.79316711425781
+   },
+   "median_payer": {
+    "paths": 105,
+    "max_rel": 0.3355021039286034,
+    "max_abs": 0.15962395071983337
+   },
+   "revenue_pct_wealth": {
+    "paths": 103,
+    "max_rel": 0.00788757159936528,
+    "max_abs": 0.006330311298370361
+   },
+   "wealth_growth_pct": {
+    "paths": 102,
+    "max_rel": 0.003544582586885025,
+    "max_abs": 0.006508469581604004
+   }
+  }
+ },
+ "a12 | council": {
+  "arrays": {
+   "receipts": {
+    "max_rel_year100": 0.08927717137764424,
+    "max_rel_any_year": 1.8906080367978433,
+    "paths_over_1e6_year100": 103,
+    "paths_over_0p1pct_any_year": 103,
+    "paths_any_bit": 103
+   },
+   "refunds": {
+    "max_rel_year100": 0.5761831114365197,
+    "max_rel_any_year": 1.0,
+    "paths_over_1e6_year100": 27,
+    "paths_over_0p1pct_any_year": 103,
+    "paths_any_bit": 103
+   },
+   "L": {
+    "max_rel_year100": 0.004857129688886837,
+    "max_rel_any_year": 0.004857129688886837,
+    "paths_over_1e6_year100": 103,
+    "paths_over_0p1pct_any_year": 7,
+    "paths_any_bit": 103
+   }
+  },
+  "collected_fields_differing": {
+   "L_pct_gdp": {
+    "paths": 103,
+    "max_rel": 0.004857105590462327,
+    "max_abs": 45.4931640625
+   },
+   "L_over_Lstar": {
+    "paths": 103,
+    "max_rel": 0.06503271967410194,
+    "max_abs": 4.401191711425781
+   },
+   "replaced_nine": {
+    "paths": 1,
+    "max_rel": 0.03693113542619126,
+    "max_abs": 0.022266387939453125
+   },
+   "D_pct_gdp": {
+    "paths": 1,
+    "max_rel": 0.03693113142014069,
+    "max_abs": 0.70050048828125
+   },
+   "receipts_pct_gdp": {
+    "paths": 103,
+    "max_rel": 0.3851284638039605,
+    "max_abs": 5.175834655761719
+   },
+   "receipts_x_income_tax": {
+    "paths": 103,
+    "max_rel": 0.38512843023453025,
+    "max_abs": 0.48828649520874023
+   },
+   "replaced_x_income_tax": {
+    "paths": 1,
+    "max_rel": 0.033526148805517554,
+    "max_abs": 0.0660848617553711
+   },
+   "hold_share": {
+    "paths": 1,
+    "max_rel": 0.20000002980232195,
+    "max_abs": 0.020000003278255463
+   },
+   "P14_committed_pct_gdp_years": {
+    "paths": 1,
+    "max_rel": 0.01598071183827706,
+    "max_abs": 13.65972900390625
+   },
+   "M2": {
+    "paths": 99,
+    "max_rel": 0.5796967970493615,
+    "max_abs": 0.4920259118080139
+   },
+   "M2b": {
+    "paths": 103,
+    "max_rel": 0.20002736177897895,
+    "max_abs": 45.14152526855469
+   },
+   "median_payer": {
+    "paths": 105,
+    "max_rel": 0.33550272281077625,
+    "max_abs": 0.15962395071983337
+   },
+   "revenue_pct_wealth": {
+    "paths": 103,
+    "max_rel": 0.00788757159936528,
+    "max_abs": 0.006330311298370361
+   },
+   "wealth_growth_pct": {
+    "paths": 102,
+    "max_rel": 0.003544582586885025,
+    "max_abs": 0.006508469581604004
+   }
+  }
+ },
+ "rel | council": {
+  "arrays": {
+   "receipts": {
+    "max_rel_year100": 0.08927717137764424,
+    "max_rel_any_year": 1.8906080367978433,
+    "paths_over_1e6_year100": 103,
+    "paths_over_0p1pct_any_year": 103,
+    "paths_any_bit": 103
+   },
+   "refunds": {
+    "max_rel_year100": 0.5761831911550686,
+    "max_rel_any_year": 1.0,
+    "paths_over_1e6_year100": 27,
+    "paths_over_0p1pct_any_year": 103,
+    "paths_any_bit": 103
+   },
+   "L": {
+    "max_rel_year100": 0.004857129688886837,
+    "max_rel_any_year": 0.004857129688886837,
+    "paths_over_1e6_year100": 103,
+    "paths_over_0p1pct_any_year": 7,
+    "paths_any_bit": 103
+   }
+  },
+  "collected_fields_differing": {
+   "L_pct_gdp": {
+    "paths": 103,
+    "max_rel": 0.004857105590462327,
+    "max_abs": 45.4931640625
+   },
+   "L_over_Lstar": {
+    "paths": 103,
+    "max_rel": 0.06503250887041116,
+    "max_abs": 4.401176452636719
+   },
+   "replaced_nine": {
+    "paths": 1,
+    "max_rel": 0.03693113542619126,
+    "max_abs": 0.022266387939453125
+   },
+   "D_pct_gdp": {
+    "paths": 1,
+    "max_rel": 0.03693113142014069,
+    "max_abs": 0.70050048828125
+   },
+   "receipts_pct_gdp": {
+    "paths": 103,
+    "max_rel": 0.3851284638039605,
+    "max_abs": 5.1758270263671875
+   },
+   "receipts_x_income_tax": {
+    "paths": 103,
+    "max_rel": 0.38512850210049854,
+    "max_abs": 0.4882850646972656
+   },
+   "replaced_x_income_tax": {
+    "paths": 1,
+    "max_rel": 0.033526148805517554,
+    "max_abs": 0.0660848617553711
+   },
+   "hold_share": {
+    "paths": 1,
+    "max_rel": 0.20000002980232195,
+    "max_abs": 0.020000003278255463
+   },
+   "P14_committed_pct_gdp_years": {
+    "paths": 1,
+    "max_rel": 0.01598071183827706,
+    "max_abs": 13.65972900390625
+   },
+   "M2": {
+    "paths": 99,
+    "max_rel": 0.5796967970493615,
+    "max_abs": 0.4920259118080139
+   },
+   "M2b": {
+    "paths": 103,
+    "max_rel": 0.20002736177897895,
+    "max_abs": 49.79316711425781
+   },
+   "median_payer": {
+    "paths": 105,
+    "max_rel": 0.33550266654880817,
+    "max_abs": 0.15962395071983337
+   },
+   "revenue_pct_wealth": {
+    "paths": 103,
+    "max_rel": 0.00788757159936528,
+    "max_abs": 0.006330311298370361
+   },
+   "wealth_growth_pct": {
+    "paths": 102,
+    "max_rel": 0.003544582586885025,
+    "max_abs": 0.006508469581604004
+   }
+  }
+ },
+ "none | parallel": {
+  "arrays": {
+   "receipts": {
+    "max_rel_year100": 0.0,
+    "max_rel_any_year": 0.0,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 0
+   },
+   "refunds": {
+    "max_rel_year100": 0.0,
+    "max_rel_any_year": 0.0,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 0
+   },
+   "L": {
+    "max_rel_year100": 0.0,
+    "max_rel_any_year": 0.0,
+    "paths_over_1e6_year100": 0,
+    "paths_over_0p1pct_any_year": 0,
+    "paths_any_bit": 0
+   }
+  },
+  "collected_fields_differing": {}
+ },
+ "a9 | parallel": {
+  "arrays": {
+   "receipts": {
+    "max_rel_year100": 0.08927717137764424,
+    "max_rel_any_year": 1.8906080367978433,
+    "paths_over_1e6_year100": 103,
+    "paths_over_0p1pct_any_year": 103,
+    "paths_any_bit": 106
+   },
+   "refunds": {
+    "max_rel_year100": 0.5761831881172343,
+    "max_rel_any_year": 1.0,
+    "paths_over_1e6_year100": 27,
+    "paths_over_0p1pct_any_year": 103,
+    "paths_any_bit": 105
+   },
+   "L": {
+    "max_rel_year100": 0.007032117440634793,
+    "max_rel_any_year": 0.020096378442111384,
+    "paths_over_1e6_year100": 103,
+    "paths_over_0p1pct_any_year": 36,
+    "paths_any_bit": 105
+   }
+  },
+  "collected_fields_differing": {
+   "L_pct_gdp": {
+    "paths": 103,
+    "max_rel": 0.007032124817664117,
+    "max_abs": 41.01171875
+   },
+   "L_over_Lstar": {
+    "paths": 103,
+    "max_rel": 0.06473414929522867,
+    "max_abs": 3.2908668518066406
+   },
+   "receipts_pct_gdp": {
+    "paths": 103,
+    "max_rel": 0.3851284638039605,
+    "max_abs": 5.1758270263671875
+   },
+   "receipts_x_income_tax": {
+    "paths": 103,
+    "max_rel": 0.38512850210049854,
+    "max_abs": 0.4882850646972656
+   },
+   "M2": {
+    "paths": 99,
+    "max_rel": 0.5796967970493615,
+    "max_abs": 0.4920259118080139
+   },
+   "M2b": {
+    "paths": 104,
+    "max_rel": 0.20002736177897895,
+    "max_abs": 49.79316711425781
+   },
+   "median_payer": {
+    "paths": 105,
+    "max_rel": 0.3355021039286034,
+    "max_abs": 0.15962395071983337
+   },
+   "revenue_pct_wealth": {
+    "paths": 103,
+    "max_rel": 0.00788757159936528,
+    "max_abs": 0.006330311298370361
+   },
+   "wealth_growth_pct": {
+    "paths": 102,
+    "max_rel": 0.003544582586885025,
+    "max_abs": 0.006508469581604004
+   }
+  }
+ },
+ "a12 | parallel": {
+  "arrays": {
+   "receipts": {
+    "max_rel_year100": 0.08927717137764424,
+    "max_rel_any_year": 1.8906080367978433,
+    "paths_over_1e6_year100": 103,
+    "paths_over_0p1pct_any_year": 103,
+    "paths_any_bit": 103
+   },
+   "refunds": {
+    "max_rel_year100": 0.5761831114365197,
+    "max_rel_any_year": 1.0,
+    "paths_over_1e6_year100": 27,
+    "paths_over_0p1pct_any_year": 103,
+    "paths_any_bit": 103
+   },
+   "L": {
+    "max_rel_year100": 0.007032117469143497,
+    "max_rel_any_year": 0.020096378342892466,
+    "paths_over_1e6_year100": 103,
+    "paths_over_0p1pct_any_year": 36,
+    "paths_any_bit": 103
+   }
+  },
+  "collected_fields_differing": {
+   "L_pct_gdp": {
+    "paths": 103,
+    "max_rel": 0.007032124817664117,
+    "max_abs": 41.970703125
+   },
+   "L_over_Lstar": {
+    "paths": 103,
+    "max_rel": 0.06473435983756905,
+    "max_abs": 3.2908782958984375
+   },
+   "receipts_pct_gdp": {
+    "paths": 103,
+    "max_rel": 0.3851284638039605,
+    "max_abs": 5.175834655761719
+   },
+   "receipts_x_income_tax": {
+    "paths": 103,
+    "max_rel": 0.38512843023453025,
+    "max_abs": 0.48828649520874023
+   },
+   "M2": {
+    "paths": 99,
+    "max_rel": 0.5796967970493615,
+    "max_abs": 0.4920259118080139
+   },
+   "M2b": {
+    "paths": 103,
+    "max_rel": 0.20002736177897895,
+    "max_abs": 45.14152526855469
+   },
+   "median_payer": {
+    "paths": 105,
+    "max_rel": 0.33550272281077625,
+    "max_abs": 0.15962395071983337
+   },
+   "revenue_pct_wealth": {
+    "paths": 103,
+    "max_rel": 0.00788757159936528,
+    "max_abs": 0.006330311298370361
+   },
+   "wealth_growth_pct": {
+    "paths": 102,
+    "max_rel": 0.003544582586885025,
+    "max_abs": 0.006508469581604004
+   }
+  }
+ },
+ "rel | parallel": {
+  "arrays": {
+   "receipts": {
+    "max_rel_year100": 0.08927717137764424,
+    "max_rel_any_year": 1.8906080367978433,
+    "paths_over_1e6_year100": 103,
+    "paths_over_0p1pct_any_year": 103,
+    "paths_any_bit": 103
+   },
+   "refunds": {
+    "max_rel_year100": 0.5761831911550686,
+    "max_rel_any_year": 1.0,
+    "paths_over_1e6_year100": 27,
+    "paths_over_0p1pct_any_year": 103,
+    "paths_any_bit": 103
+   },
+   "L": {
+    "max_rel_year100": 0.007032117469143497,
+    "max_rel_any_year": 0.020096378342892466,
+    "paths_over_1e6_year100": 103,
+    "paths_over_0p1pct_any_year": 36,
+    "paths_any_bit": 103
+   }
+  },
+  "collected_fields_differing": {
+   "L_pct_gdp": {
+    "paths": 103,
+    "max_rel": 0.007032124817664117,
+    "max_abs": 41.484375
+   },
+   "L_over_Lstar": {
+    "paths": 103,
+    "max_rel": 0.06473414929522867,
+    "max_abs": 3.2908668518066406
+   },
+   "receipts_pct_gdp": {
+    "paths": 103,
+    "max_rel": 0.3851284638039605,
+    "max_abs": 5.1758270263671875
+   },
+   "receipts_x_income_tax": {
+    "paths": 103,
+    "max_rel": 0.38512850210049854,
+    "max_abs": 0.4882850646972656
+   },
+   "M2": {
+    "paths": 99,
+    "max_rel": 0.5796967970493615,
+    "max_abs": 0.4920259118080139
+   },
+   "M2b": {
+    "paths": 103,
+    "max_rel": 0.20002736177897895,
+    "max_abs": 49.79316711425781
+   },
+   "median_payer": {
+    "paths": 105,
+    "max_rel": 0.33550266654880817,
+    "max_abs": 0.15962395071983337
+   },
+   "revenue_pct_wealth": {
+    "paths": 103,
+    "max_rel": 0.00788757159936528,
+    "max_abs": 0.006330311298370361
+   },
+   "wealth_growth_pct": {
+    "paths": 102,
+    "max_rel": 0.003544582586885025,
+    "max_abs": 0.006508469581604004
+   }
+  }
+ }
+}

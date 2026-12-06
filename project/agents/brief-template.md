@@ -31,7 +31,7 @@ Behaviour written so someone who was not in the conversation can build it. A bri
 Files and areas affected (not the generated lane plan or STATUS table).
 
 ## Stages and session budget
-Sequential stages only: `- <id>: <what>. Checkpoint: <what is pushed>; check: <cheapest check>`. Parallel parts are separate briefs; research and data briefs are capped by blocks. Rules and size limits: `reference/guru/brief-splitting.md`. A small brief may omit this.
+Sequential stages only: `- <id>: <what>. Checkpoint: <what is pushed>; check: <cheapest check>`. Parallel parts are separate briefs; research and data briefs are capped by blocks. Rules and size limits: `reference/guru/brief-splitting.md`. Required in every brief (author, 2026-12-05): one session does at most one stage, each stage ends with a push, and a stage that dispatches a run ends at the dispatch (reading it is the next stage). A one-stage brief writes one line.
 
 ## Inputs and early check (build stages)
 Each register row, pack field or file the stage reads and where it exists (a missing one needs its own brief first). If the stage feeds a target number, the cheapest check against it, and: stop and report the numbers if it misses.

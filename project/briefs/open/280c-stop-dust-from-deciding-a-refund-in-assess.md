@@ -1,13 +1,13 @@
 # 280: Stop rounding dust from deciding a refund in `assess` (278c, Fix 2)
 
-- **Status:** ready
+- **Status:** author; stage 0 measured (PR 70 merged, `results/batch-dependence/note-280c.md`): the pre-registered bar could not tell the candidates apart
 - **Agent:** 6
-- **Needs:** 279c
+- **Needs:** none
 - **Length:** 1
-- **Asks:** the tolerance, if the pre-registered bar below picks none or two; recapture of the legacy digest and `test_groups` pins if the fix moves them (the legacy arm shares `assess`)
+- **Asks:** which tolerance: none, absolute 1e-9, absolute 1e-12 or relative 1e-12 (guru: relative 1e-12, fewest failing lines, unit-free); whether the bar becomes the every-line test, which no candidate passes until line 10 is traced (guru: yes, trace first); whether the fallback by declared route value is right for dust-only lines, since adopting any tolerance moves receipts or refunds by over 0.1% on 103 of 200 paths with outcomes unchanged
 - **Author/date:** K. Ogata with the guru, 2026-12-05
-- **Depends on:** 278c (done), 279c
-- **Read:** `results/batch-dependence/report.md` and `run.py` (stages `jump`, `dust`, `pins`); `assess` in `model/model_v3/core/kernel.py` (about line 311); `model-specs/household-arm-i1-floor.md` (the 241c dead-line floor, 1e-12 and 1e-7); `project/agents/reference/code/session-rules.md`; 279c's change report
+- **Depends on:** 278c (done), 279c (done)
+- **Read:** `results/batch-dependence/report.md` and `run.py` (stages `jump`, `dust`, `pins`); `assess` in `model/model_v3/core/kernel.py` (about line 311); `model-specs/household-arm-i1-floor.md` (the 241c dead-line floor, 1e-12 and 1e-7); `project/agents/reference/code/session-rules.md`; 279c's change report and `results/batch-dependence/note-279c.md` (a path run alone still differs from the batch in the last bits through the sums in `core/replacement.py` lines 111 and 150: out of scope here, so criterion (iii)'s "alone" run is held to 279c's float32 collected fields, not full precision)
 
 ## Goal
 Make the result insensitive to last-bit rounding anywhere, not only to the batch. In `assess`, the refund weights `w` are tested against exact zero, so a route change of about 1e-19 takes a whole refund in one run and none in another (278c: a one-year jump that grows into the 3.1% year-100 differences). After 279c the batch no longer injects dust, but a new numpy, a reordered sum or another hook still can. Measured in 278c with route changes under 1e-9 snapped to zero: year-100 receipts differ by at most 2.2e-8 relative (against 3.1e-2), no path over 0.1%.
@@ -21,6 +21,13 @@ Make the result insensitive to last-bit rounding anywhere, not only to the batch
 ## Touches
 `model/model_v3/core/kernel.py`, `tests/model/model_v3/test_kernel.py`, `model-specs/` (the kernel entry in `architecture.md` and one line in `household-arm-i1-floor.md`), `results/batch-dependence/` (the perturbation driver and its note).
 
+## Stages and session budget
+- S0 (done, PR 70): the candidates measured; stopped for the author.
+- S1 (if the every-line bar is ruled): a trace of line 10 as a study on Actions (caller under `.github/workflows/`); dispatch, push. Checkpoint: the driver and caller; the run id.
+- S2: read the trace; the kernel line, `test_kernel.py` test and spec line for the ruled tolerance; push; `rough-run` (waited), then `timing-check` dispatched. Checkpoint: the code.
+- S3: read the runs; change report; pull request.
+Each stage ends with a push. A stage that dispatches a run ends at the dispatch (id written as "started, not read"); reading it is the next stage, in a later session. Nobody waits for any run but `rough-run`, and nothing runs by hand.
+
 ## Acceptance criteria
 - The bar in Design 2 is met and the chosen tolerance and the three measured candidates are in the report (table: tolerance, largest year-100 difference, paths over 0.1%, outcome fields changed).
 - The legacy digest, `test_groups`, the tripwire baseline and the four household move cases: unchanged, or reported with numbers and left unrecaptured.
@@ -32,3 +39,22 @@ The per-path gate (279c); changing any refund or cap rule; rerunning stored stud
 
 ## Report back
 Change report as in `AGENTS.md`. Name every figure's run id and commit.
+
+## Implementation notes
+Change report
+- Task: brief 280c, a tolerance for dust in `assess`. Stopped as Design 2 says. NEEDS THE AUTHOR.
+- Files changed: results/batch-dependence/ (tol_280c.py, tol280_*.json, note-280c.md); this brief; project/agents/friction-log.md.
+- What is different now: nothing in the model. The three candidates are measured; the report is results/batch-dependence/note-280c.md.
+- New or changed interfaces: none.
+- Acceptance criteria:
+  1. Bar met and one tolerance chosen: NOT MET. All three candidates pass (i) to (iv) as written, and so does no tolerance for (i) and (ii). With each of the 14 lines perturbed in turn none passes (rel fails 1 line, 1e-9 two, 1e-12 three). Table of candidates: in the note.
+  2. Legacy digest, test_groups, four household move cases: unchanged under each candidate (by hand). The rest of the tripwire: not run.
+  3. 268c outcomes equal 279c's: success, fund failure, years unchanged on 200 paths; other fields move on 103 paths (named in the note).
+  4. standard-checks, rough-run, timing-check: rough-run and timing-check not run (no model change); standard-checks by the pull request, started, not read.
+- Deviations: added the every-line stress test; the test_groups and legacy digests were computed by the driver, not by running the tests. No kernel change, test or spec line.
+- Risks / follow-ups: remaining sensitivity on line 10 not diagnosed; only route A perturbed.
+- Instruction friction: one entry (the perturbation test has no power).
+- Verification: by hand, driver at commit 17f0c16 on main b1c5e0c; no Actions run id. check_agent_docs.py and build_lane_plan.py --check locally.
+- Overview sections likely needing update: none until a tolerance is chosen.
+- Commit / branch: code/280-dust-tolerance.
+
