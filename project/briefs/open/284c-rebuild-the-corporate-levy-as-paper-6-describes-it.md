@@ -52,5 +52,5 @@ The sensitivity study (285c); switching the default; paper 6's tranche rates, bu
 Change report as in `AGENTS.md`.
 
 ### Progress
-- **S0 pushed** (branch `code/284-corporate-levy`, commit `bfe3b0d`): `model-specs/corporate-levy.md`; `results/corporate-levy/note-284c.md` (v2 read: tau0 was solved to hit corporation tax, not chosen); `calib_284c.py` and `levy-calib.yml`. Run 47632726190: started, not read.
-- **Next, S0b (read):** read `calib.json` with `read.yml` (291c); add the numbers and the magnitude check (guru's 0.34% uses the mean of positive gains; the unconditional mean of max(g,0) is lower, about 0.20%) to the note; stop if v2 cannot be reproduced. Then S1.
+- **S0 done** (branch `code/284-corporate-levy`): `model-specs/corporate-levy.md`; `results/corporate-levy/note-284c.md` with the v2 reconstruction (run 47632726190, read by 47634414731): v2's 2.77 to 2.88 reproduced from its code with tau0 solved to 56% to 69% to hit corporation tax 3.08%; guru's magnitude check confirmed (0.34% gross at tau 4%).
+- **Next, S1:** lever `corporate_levy`, register rows `MC_0/GDP_0` and `s_in`, re-pinned inputs and levers hashes, `check_agent_docs`; checkpoint push.
