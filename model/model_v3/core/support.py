@@ -258,3 +258,33 @@ def payer_count(wealth, adults_k, w_min):
 def s1_effect(on, off):
     """OS1: the switch on minus off, for each quantity the two dicts share (m1, m2, payer_count)."""
     return {k: np.asarray(on[k], float) - np.asarray(off[k], float) for k in off}
+
+
+# ─────────────────────────────────────────────────────────────
+# M16 (296c): the beneficiary bloc
+# ─────────────────────────────────────────────────────────────
+
+def bloc(phi, inc, bill, income, wdt, hw, payer0, tol=1e-3, half=0.5):
+    """M16 per year and path. phi (T, K, P) is the share of each tax's receipts already replaced, inc (K, 10) the pounds a household in each income decile pays of each tax (M4a's incidence), bill and
+    income (10,) the decile's total tax bill and gross income, wdt (T, N, P) the in-life WDT net of refunds in pounds a household a year of the lines, hw (N,) the lines' share of households, payer0 (N,) the lines
+    at or above the threshold at the start. A household's position is the saving of its income decile less its WDT. A line that starts above the threshold or pays WDT is read in income decile 10; every other
+    household has its decile's saving (the pack has no joint income-by-wealth table). Above zero is in the bloc; exactly zero is not. Returns (T, P): share (the bloc), half (households whose saving is at
+    least `half` of their old tax bill), near0 (positions within `tol` of income from zero), net_gbp (the mean position); and dec (T, P, 10), the bloc share of each income decile."""
+    s = np.einsum('tkp,kd->tpd', np.asarray(phi, float), np.asarray(inc, float))
+    bill, income, hw, wdt = (np.asarray(x, float) for x in (bill, income, hw, wdt))
+    pw = hw[None, :, None] * (np.asarray(payer0, bool)[None, :, None] | (wdt > 0))
+    rest = np.clip(0.1 - pw.sum(1), 0.0, None)                                  # the households of decile 10 that pay no WDT
+    pos = s[:, None, :, 9] - wdt
+    side = lambda a, b: np.concatenate([0.1 * a[..., :9], (rest * a[..., 9] + (pw * b).sum(1))[..., None]], -1)    # households' share of all, by decile
+    dec, hf, nr = side(s > 0, pos > 0), side(s >= half * bill, pos >= half * bill[9]), side(np.abs(s) <= tol * income, np.abs(pos) <= tol * income[9])
+    return dict(share=dec.sum(-1), half=hf.sum(-1), near0=nr.sum(-1), dec=dec / 0.1,
+                net_gbp=0.1 * s[..., :9].sum(-1) + rest * s[..., 9] + (pw * pos).sum(1))
+
+
+def first_pass(x, thr=0.5):
+    """First 1-based year x (T, P) is above thr (0 = never), whether it then holds to the last year, and whether it falls back after passing: (P,) each."""
+    ok = np.asarray(x) > thr
+    first = np.where(ok.any(0), ok.argmax(0) + 1, 0)
+    tail = np.flip(np.logical_and.accumulate(np.flip(ok, 0), 0), 0)             # tail[t]: above thr from t to the last year
+    held = ok.any(0) & np.take_along_axis(tail, np.maximum(first - 1, 0)[None], 0)[0]
+    return first, held, ok.any(0) & ~held
