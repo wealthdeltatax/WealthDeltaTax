@@ -1,0 +1,35 @@
+{
+ "neutral_a": {
+  "x": 23.7,
+  "stored_political_failure": 0.236,
+  "stored_fund_failure": 0.002,
+  "political_failure": 0.236,
+  "fund_failure": 0.002,
+  "ok": true
+ },
+ "neutral_b": {
+  "x": 49.4,
+  "stored_political_failure": 0.193,
+  "stored_fund_failure": 0.0,
+  "political_failure": 0.193,
+  "fund_failure": 0.0,
+  "ok": true
+ },
+ "mu_ones_a": {
+  "x": 23.7,
+  "political_failure": 0.236,
+  "fund_failure": 0.002,
+  "same_as_neutral": true
+ },
+ "credited_a": {
+  "x": 23.7,
+  "levy_net_mean_pct_gdp": 0.1441742280373422,
+  "stored_284c": 0.144,
+  "success": 0.45699999999999996,
+  "fund_failure": 0.592,
+  "ok": true
+ },
+ "commit": "320b221c",
+ "paths": 1000,
+ "stop": []
+}
