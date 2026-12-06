@@ -1,6 +1,6 @@
 # 295: Extend the horizon past 100 years
 
-- **Status:** ready
+- **Status:** underway
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 1
@@ -51,6 +51,11 @@ If a component cannot run past 100 years without a model change beyond horizon h
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** / **Next:** / **Decisions:** / **Gotchas:** / **Not run:** / **State:** (pushed commit)
+- **Done (S1, 2026-12-06):** audit and option. Where 100 is fixed: `runner.T = 100` (the default now; `core_run` takes its years from the rows of `g`, `headlines` from `r['gdp']`); `level1`, `level2` and the three `run.py` tornado draws use the new `Ctx.years`, read from the lever `horizon_years` by `runner.horizon` (whole number 100 to 300, else `RunnerError`); `levers.json` carries `horizon_years: 100` (`levers_sha256` re-pinned 37b34f3c); `results/council-scenario/run.py --horizon H` (the same stream drawn to H rows, `rows=H` to `council_two.core`, the wealth growth divisor from the rows). Core modules take their years from array shapes and needed no change; `revenue` P6 reads years 10, 25, 50, 100 only if they exist; `switches.HORIZON = 100` is the setup-time floor probe and stays (the first 100 years must not move). Not fixed and said so: the household arm settles liens at the last year, so year H of a longer run differs from year H of an H-year run (levers.json note, architecture 3.4); the windows `long` = years 51 to H, `P1 = T`, `short` stay as written (H is the last year). `runner.py` 409 of 410 (budget raised from 400 by this brief, with `test_horizon.py` 60 added; totals 7,750 and 5,503). Tests `test_horizon.py` H1, H2 (lever read and refused; a 160-year legacy-arm run equals the 100-year run in all 100 rows of M1, M1a, M1b, M1d, gdp and the fund's S).
+- **Next:** S1 checks: standard-checks dispatched on the branch (started, not read). S2: `results/horizon/run.py`, `.github/workflows/horizon.yml`; the early check (horizon 100 through the option gives 236 political and 2 fund failures in a and 193 and 0 in b on 1,000 paths at 268c's x 23.7 and 49.4, as 285c's neutral check read); the 100 against 300 comparison on 200 paths, both situations, none and A1 to A4; the cost measurements.
+- **Decisions:** the option is a lever (read in `context`) and a driver flag, not a change to `T`; the equality test is on rows that do not depend on the last year.
+- **Gotchas:** nothing is run locally but `check_agent_docs.py`. A second dispatch of model-checks on a branch cancels the first run's standard-checks.
+- **Not run:** everything that needs the model.
+- **State:** branch `code/295-horizon`.
 - **Resume:** branch `code/295-horizon`, first action `git fetch origin main`
 <!-- progress:end -->

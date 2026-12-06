@@ -138,7 +138,7 @@ The kernel's lines are independent: state is per line and routes sum within a li
 `model/model_v3/levers.json` holds what is a lever and not an input (`metrics.md`, range design; `drivers.md` item 3). Proposed contents (author to confirm, section 9 item 5): axes of the schedule family, centred on v2's `logistic_ln_ref` point (`tau_0` 4%, `tau_m` 90%, `k_ln` 1, threshold at half the median house price per adult): `tau_m` in {0.5, 0.7, 0.9}, `k_ln` in {0.5, 1, 2}, `tau_0` fixed at 0.04, threshold ratio in {0.25, 0.5, 1.0}; the retirement order and its pace (`retirement_order` parallel or ascending, `retirement_pace` pounds or share: the replacement rule's order, brief 276c; the M1e trigger is ascending by receipts whatever is set); the feasibility rule's cap on M2, floor on M4a and the closure share, set by the author in the manifest's amendment A5. The named schedules S_low, S_central and S_high are **computed** from the grid by the confirmed rule (section 2.8), not typed.
 
 ### 3.4 Horizons
-- **Base year** 2025-26, money in 2025-26 prices (the pack's `base_year`). Introduction is at the start of year 1; **reporting starts at the first year after introduction** (C1 item 6). Every path runs **T = 100 years**.
+- **Base year** 2025-26, money in 2025-26 prices (the pack's `base_year`). Introduction is at the start of year 1; **reporting starts at the first year after introduction** (C1 item 6). Every path runs **T = 100 years**; the lever `horizon_years` (295c, 100 to 300, default 100) lengthens a run: `core_run` runs the rows of the paths it is given, the windows above stay as written, and the household arm settles liens at the last year, so the last year of a longer run differs from that year of a 100-year run.
 - **Transition:** years 1 to the fill year of that path (the year the long reserve first reaches the fill rule). **Short term:** the 10 years after the fill year. **Long term:** the mean of years 51 to 100 and the year 100 value (confirmed 2026-11-16). The long window is read as a steady-state property.
 - **A path that does not fill by year 90** is `unfilled`: P1 records T = 100 for it, it is left out of the short-window statistics, and the number of such paths is written to `run.unfilled_paths` and shown beside the cell. (Section 9 item 3 flags this.)
 
@@ -202,7 +202,7 @@ core/support.py                520    300
 core/household.py             120    150
 core/pension_lien.py            80     95
 core/cells.py                  80     60
-runner/runner.py               400    154
+runner/runner.py               410    154
 runner/arm.py                  330    330
 runner/switches.py             200     60
 runner/flow_switches.py        200    150
@@ -222,19 +222,20 @@ run.py                         240     80
 rules and budget tests           0    151
 tests/model/model_v3/accept.sh         0     30
 tests/model/model_v3/test_converge.py 0     60
+tests/model/model_v3/test_horizon.py  0     60
 tests/model/model_v3/test_pack_base.py 0     58
 ```
 
 | Group | Code lines | Test lines |
 |---|---:|---:|
 | Core (`levy.py` added by 284c; ten files; `household.py` added by 108c, `cells.py` by 110c; `kernel.py` raised to 660 by 114c; `pack.py` to 360 and its tests to 280 by 115c; `pension_lien.py` added by 132c, its tests raised to 95 by the ledger test of block 2) | 3,660 | 2,623 |
-| Runner (`runner.py`, `sweeps.py`, `groups.py`, four `out_*.py` groups; 084c; `arm.py` by 114c, its tests raised to 330 by 118c, itself to 160 by 119c, 180 by 120c, 215 by 121c, 245 by 126c, 310 by 128c and 255 by 127c and 280 by 132c and 330 by 133c) | 1,628 | 992 |
-| **Core plus runner** | **5,748** | **3,825** |
+| Runner (`runner.py` raised to 410 by 295c for `horizon` and `test_horizon.py` 60 added; `runner.py`, `sweeps.py`, `groups.py`, four `out_*.py` groups; 084c; `arm.py` by 114c, its tests raised to 330 by 118c, itself to 160 by 119c, 180 by 120c, 215 by 121c, 245 by 126c, 310 by 128c and 255 by 127c and 280 by 132c and 330 by 133c) | 1,638 | 992 |
+| **Core plus runner** | **5,758** | **3,825** |
 | Output layer (`out/`; `split.py` by 183c: the partial files of a split run and the checks before a merge) | 860 | 470 |
 | `interface.py` and `run.py` (`run.py` by 183c: the unsplit run is plan, units and merge, one code path with the split run) | 265 | 80 |
 | Rules, budget and smoke tests | 0 | 150 |
 | Acceptance script and convergence test (040g Q1) | 0 | 90 |
-| **Total** | **7,740** | **5,443** |
+| **Total** | **7,750** | **5,503** |
 
 Core plus runner 5,648 (195c: `runner.py` 396 for `short_m1`, the O1e roots' walk cut to the short window, `test_short_m1.py` outside the budget; 193c: `runner.py` 382 for the one-path split of level 1 and its two helpers, `test_support_paths.py` outside the budget; 154c: `runner.py` 368 for level 1 through `pmap`, the cap records of a unit carried back to the caller, and `test_pool.py` 103 for its two tests, raised to 135 by 191c for the test of the spec computed once; 148c: `flow_switches.py` 200 and its tests 150, a new file for the withdrawal, heir-floor and GDP-path switches because `switches.py` is full; 150c: `pool.py` 50 and its tests 75, the ordered process map the sweeps call, layer 3.8; and the totals now include the `switches.py` 200 row the housekeeping commit 472e88e added to the block without the totals, which had left `test_budget` failing on main; 133c: `arm.py` 330 for the cap callback `carry` and the kernel-pension netting; 128c: `arm.py` 310 for per-path market returns; 132c: `pension_lien.py` 80 and `arm.py` 280 for the lien calls and `settle`; 127c: `arm.py` 255 for the class floor; earlier raise: 5,025, raised from 4,995 by 121c: `arm.py` 225 for the withheld table; 126c: `arm.py` 245 for the household untaxed path `free` and the comparators' account `system`) is a ceiling, not a target; `runner/pool.py` was counted only if triggered; 150c triggered it (section 6.5: a full run is days serial). The data tooling `pack/build_gbr.py` has its own budget of 200 lines (067c) and no test beyond a hash check of its output. Output layer 860 (183c: `split.py` 160, tests 170; the split-equals-unsplit proof is `test_split_proof.py`, marker `split`, outside the budget like the smoke test) is 15% of core plus runner; R9 asks for smaller. 183c raised `run.py` from 120 to 215 for `setup`, the four units and `merge`, which replace the body of the former `main` and `run_point`.
 

@@ -12,6 +12,8 @@
   "retirement_order": "parallel",
   "retirement_pace": "pounds",
   "retirement_note": "The order of the replacement rule (core/replacement.py, brief 276c). retirement_order: parallel (every eligible tax steps at once by the same share of its own original receipts) or ascending (the six one at a time, smallest receipts first; phase two parallel). retirement_pace, read only under ascending: pounds (the parallel rule's pounds each year, so the same replaced revenue) or share (only the current tax steps, by x of its own receipts, so the six take longer). The M1e trigger used without the rule is smallest first whatever is set here.",
+  "horizon_years": 100,
+  "horizon_note": "Brief 295c: the years a run covers (a whole number, 100 to 300). 100 (default) is today. The household arm settles its liens at the last year, so the last year of a longer run differs from the same year of a 100-year run; the years before it are equal.",
   "corporate_levy": "constant",
   "corporate_levy_note": "Brief 284c, model-specs/corporate-levy.md. constant (default): M1b is I-D7a % of GDP in every year of every path, as before. credited: M1b is the part of tau_0 times the positive market-cap gain that is held outside the UK household base (I-D7e, I-D7f), nothing in a loss year; the part inside is a credit against the households' own WDT. Switching the default waits for 285c.",
   "pack_mappings": {

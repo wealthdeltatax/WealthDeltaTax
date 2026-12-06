@@ -77,6 +77,7 @@ class Ctx:
     fund: object = None     # fund_switches.setting (216c): None, every fund switch off
     order: object = None    # fund_switches.order (276c): None, the replacement rule's parallel order
     levy: object = None     # levy.setting (284c): None, M1b is I-D7a every year; else {'tau'}, the credited levy
+    years: int = 100        # horizon(levers) (295c): the years level 1 and level 2 draw, 100 to 300
 
 
 @dataclass(frozen=True)
@@ -100,7 +101,15 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
     bill, income = bd.pack_deciles(pack)
     gdp_g = float(np.mean(rv.gdp_growth(pack, rt.real_series(pack)[0])))
     return Ctx(pack, reg, mp, tuple(tier1), frozenset(manifest_ids), frozenset(once), {i: float(reg[i].central) for i in ids}, rv.taxes(pack, mp['x2']['lines'], mp['parts']), bill, income,
-               one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {}, order=fs.order(levers), levy=lv.setting(levers))
+               one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {}, order=fs.order(levers), levy=lv.setting(levers), years=horizon(levers))
+
+
+def horizon(levers):
+    """295c: the lever `horizon_years`, a whole number of years from 100 (today, the default) to 300; core_run runs the years of the paths it is given."""
+    h = levers.get('horizon_years', T)
+    if isinstance(h, bool) or not isinstance(h, int) or not T <= h <= 300:
+        raise RunnerError(f'horizon_years must be a whole number from {T} to 300, not {h!r}')
+    return h
 
 
 def reads(ctx):
@@ -202,7 +211,7 @@ class Raw:
 def core_run(ctx, theta, spec, g, gdp_g, full=False, tweak=None):
     """One schedule (`spec`) on the paths g (T, P): the core modules run once, kept raw, under the arm `ctx.arm`. `full` takes the receipts from revenue.run_lines (the same numbers, a test); `tweak` maps the base."""
     g, gdp_g = np.asarray(g, float), np.asarray(gdp_g, float)
-    P = g.shape[1]
+    T, P = g.shape                                                            # 295c: the run's years are the rows of g (the module's T is the default horizon)
     b = (tweak or (lambda x: x))(shaped(ctx, theta, spec['ratio']))
     rate = sc.rate_function(spec['k_ln'], spec['tau_0'], spec['tau_m'], b.w_min, 'logistic_ln')
     lam, ar = {**env_of(ctx, theta).lam, **sw.phase_kw(ctx.arm)}, ab.build(ctx.arm, ctx, theta, b, g, gdp_g)
@@ -228,7 +237,7 @@ def headlines(raw, ctx, theta):
     r, lo, hi, ok, fl = raw.r, raw.lo, raw.hi, raw.ok, raw.fl
     gate = lambda k, v: np.where(ok, v, np.nan) if k == 'short' else v
     win = lambda x, k: gate(k, rv.window_mean(x, r['gdp'], lo[k], hi[k]))
-    ex, t = np.maximum(0.0, r['M1d'] - r['relief']), np.arange(1, T + 1)[:, None]
+    ex, t = np.maximum(0.0, r['M1d'] - r['relief']), np.arange(1, len(r['gdp']) + 1)[:, None]
     out = {x: {k: win(r[x], k) for k in HORIZONS} for x in ('M1', 'M1a', 'M1b', 'M1c', 'M1d')}
     out['M2'] = {k: {b_: gate(k, v) for b_, v in bd.m2(fl, lo[k], hi[k]).items()} for k in HORIZONS}
     out['M4a'] = {k: {d: gate(k, v) for d, v in bd.m4(r['P5'], hi[k], raw.inc, ctx.bill, ctx.income)['M4a'].items()} for k in HORIZONS}
@@ -353,7 +362,7 @@ def level1(ctx, specs, rng, n=N1, chunk=CHUNK, theta=None, workers=1, cap=None):
     serial stream) and the evaluations of (chunk, schedule) go through `pmap` (154c): the result does not depend on `workers`. `cap` is the caller's `support.capping` store: a shortfall met in a unit comes back with
     it and is merged in chunk order, the first record standing as in the serial run."""
     th, seq = theta or ctx.centre, rng.bit_generator.seed_seq
-    gs = [rt.ar1_paths(rng, th[RET['mean']], th[RET['sd']], th[RET['phi']], T, min(chunk, n - a)) for a in range(0, n, chunk)]
+    gs = [rt.ar1_paths(rng, th[RET['mean']], th[RET['sd']], th[RET['phi']], ctx.years, min(chunk, n - a)) for a in range(0, n, chunk)]
     rp = reps(specs); jobs = [(i, s) for i in range(len(gs)) for s in specs if rp[s] == s]   # one unit per (chunk, distinct spec: a spec two named schedules share is read under both names, 191c), in the serial order: 3 per chunk, 30 per grid point at final size
     def unit(j):
         rec = {} if cap is not None else None
@@ -372,7 +381,7 @@ def level1(ctx, specs, rng, n=N1, chunk=CHUNK, theta=None, workers=1, cap=None):
 def level2(ctx, specs, rng, n=N2, n_paths=N2P):
     """Level 2: n Latin hypercube draws of every tier 1 input, each run on n_paths common random paths for every schedule."""
     draws = draw_theta(rng, ctx, ctx.tier1, n)
-    eps = rng.standard_normal((T, n_paths))
+    eps = rng.standard_normal((ctx.years, n_paths))
     seq = rng.bit_generator.seed_seq
     acc, ev, st = {s: [] for s in specs}, make_ev(ctx, eps, seq), []
     for i in range(n):

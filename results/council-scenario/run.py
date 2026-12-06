@@ -21,6 +21,7 @@ ap.add_argument('--seed', type=int, default=20261118)
 ap.add_argument('--workers', type=int, default=1)
 ap.add_argument('--out', default='out')
 ap.add_argument('--smoke', action='store_true')
+ap.add_argument('--horizon', type=int, default=100, help='295c: years of every run, 100 (today) to 300; the first 100 rows of the paths are the 100-year paths')
 ARGS = ap.parse_args()
 _argv, sys.argv = sys.argv, ['x']
 
@@ -111,7 +112,11 @@ CTX = {}
 def context(seed, n_draw):
     if (seed, n_draw) not in CTX:
         sw.SEED = seed
-        CTX[seed, n_draw] = sw.setup('household', n_draw)
+        CTX[seed, n_draw] = ctx4 = sw.setup('household', n_draw)
+        if ARGS.horizon != 100:                                         # 295c: the same stream, longer: its first 100 rows are the 100-year paths (the AR(1) draws year by year)
+            c, th = ctx4[0], ctx4[1]
+            gr = sw.rt.ar1_paths(sw.rt.streams(seed)['tornado_crn'], th[sw.R.RET['mean']], th[sw.R.RET['sd']], th[sw.R.RET['phi']], ARGS.horizon, n_draw)
+            CTX[seed, n_draw] = (c, th, gr, np.full(gr.shape, c.gdp_g))
         C.MODE['y'] = float(CTX[seed, n_draw][0].arm['inputs']['yreg']['mid'])
     return CTX[seed, n_draw]
 
@@ -127,7 +132,7 @@ def core(sit, a, b, council, x, adv='none', levy=LEVY, seed=20261118, n_draw=Non
     """One run on the paths a to b - 1 of the draw."""
     ctx, th, gr, gd = context(seed, n_draw or N_ALL)
     set_sit(sit, ctx)
-    raw = ct.core(ctx, {**th, 'I-D7a': levy}, gr[:, a:b], gd[:, a:b], x, council=dict(council), adv=None if adv == 'none' else adv)
+    raw = ct.core(ctx, {**th, 'I-D7a': levy}, gr[:, a:b], gd[:, a:b], x, rows=ARGS.horizon, council=dict(council), adv=None if adv == 'none' else adv)
     return raw, ct.HOOK[0]
 
 
@@ -203,7 +208,7 @@ def collect(raw, hk, ctx):
     out['revenue_pct_wealth'] = rw.mean(axis=0)
     wg = np.asarray(raw.run['wbase']) / gdp
     a, b = wg[:10].mean(axis=0), wg[-10:].mean(axis=0)
-    out['wealth_growth_pct'] = 100.0 * np.where((a > 0) & (b > 0), np.log(np.where(b > 0, b, 1.0) / np.where(a > 0, a, 1.0)) / 90.0, np.nan)
+    out['wealth_growth_pct'] = 100.0 * np.where((a > 0) & (b > 0), np.log(np.where(b > 0, b, 1.0) / np.where(a > 0, a, 1.0)) / (len(wg) - 10.0), np.nan)
     return {k: np.asarray(v, np.float32) for k, v in out.items()}
 
 
