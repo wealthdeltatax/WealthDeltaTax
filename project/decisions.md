@@ -2,6 +2,15 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-06 (night): briefs 297g, 298c, 299c; coarse-effects plan
+- 297g (agent 2): a claim-to-model coverage map of the papers (status per claim; reconciliation list for the S/L split, the corporate tranches, the phased threshold, the horizon). 298c (agent 5): `threshold_path` option, a descending `W_min(t)`, default fixed. 299c (agent 4, hold): the phased-design study (reserve fill, refund guarantee, payers, levy share) after 294c and 298c.
+- `model-specs/coarse-effects-plan.md`: economic scenarios by four channels, behavioural sweeps, a coarse support model, each with a zero-effect case first; planned, not briefed.
+
+## 2026-12-06: 296c beneficiary bloc retired (PR 80)
+- M16 and `support.bloc` exist (append-only; no existing output changes; the weighted non-payer saving equals M4a, gap 0). The base's payer share is 50% of households at £150,000, not the 1% the brief assumed; the author ruled independence of wealth and income, so the bloc is the non-payer half plus payers who gain.
+- 1,000 paths by three seeds (run 47679270079): the bloc first passes 50% in year about 17 (a and b), long before half the six are replaced (38 a, 23 b); 93 to 100% of paths that pass fall back later and 0 to 6% hold to year 100; the mean share ends at 70 to 93%. The six alone never reach "half the households save half their bill"; the nine do in year 58.5 (a) and 35 (b).
+- Limits: no joint income-by-wealth table; the 50% line equals the non-payer share, so falling back is frequent. A different line (say 60%) is a different map, not run. Open for the author: whether 50% remains the right line given that.
+
 ## 2026-12-06 (late): transition burden in the success vector
 - Reconciled (OA-20261206-11): the success vector measures transition burden as an output (peak and cumulative extra burden on payers, net of retired taxes, from the existing burden and retired-tax lines). Designing rebates, loans or other compensation is an investigation outside the model; 288c reports the burden and does not model compensation.
 

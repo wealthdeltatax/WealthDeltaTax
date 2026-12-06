@@ -261,23 +261,25 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "" },
+    { id: "2", name: "Agent 2", note: "297g (A claim-to-model coverage map of the paper…)" },
     { id: "3", name: "Agent 3", note: "295c (Extend the horizon past 100 years)" },
-    { id: "4", name: "Agent 4", note: "294c (Relax the burden cap)" },
-    { id: "5", name: "Agent 5", note: "296c (The beneficiary bloc)" },
+    { id: "4", name: "Agent 4", note: "294c (Relax the burden cap), then 299c" },
+    { id: "5", name: "Agent 5", note: "298c (A threshold that descends over time)" },
     { id: "6", name: "Agent 6", note: "288c (The headline baseline run and the headline…)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
-    { id: "E", name: "You · decisions", note: "decisions for 288c, 294c, 295c, 296c" },
+    { id: "E", name: "You · decisions", note: "decisions for 288c, 294c, 295c, 297g, 298c, 299c" },
     { id: "G", name: "Held", note: "" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-    { id: "288c", lane: "6", at: 0, len: 2, st: "hold", t: "The headline baseline run and the headline table (the numbers the first paper opens with)", needs: [{ id: "294c" }, { id: "295c" }, { id: "296c" }], why: "One baseline from which the first paper's headline is written, and nothing else is quoted.", files: "results/headline/ (new), results/final-run/ (new run folder…" },
+    { id: "288c", lane: "6", at: 0, len: 2, st: "hold", t: "The headline baseline run and the headline table (the numbers the first paper opens with)", needs: [{ id: "294c" }, { id: "295c" }], why: "One baseline from which the first paper's headline is written, and nothing else is quoted.", files: "results/headline/ (new), results/final-run/ (new run folder…" },
     { id: "294c", lane: "4", at: 0, len: 2, st: "ready", t: "Relax the burden cap: what tax rates does each take need, and what is the ceiling?", needs: [], why: "Open the design space the 2% line closed.", files: "results/relaxed-cap/ (new: run.py, tables.py, report.md, tab…" },
     { id: "295c", lane: "3", at: 0, len: 1, st: "ready", t: "Extend the horizon past 100 years", needs: [], why: "Be able to run the council scenario for 200 and 300 years, so a replacement time past 100 years gets a number instead of \"never\".", files: "model/model_v3/ (horizon handling only), results/council-sce…" },
-    { id: "296c", lane: "5", at: 0, len: 2, st: "ready", t: "The beneficiary bloc: the share of households better off, by year", needs: [], why: "An output that says how large the public beneficiary bloc is and when it forms: the share of households whose net position is positive, by year, and the year that share first passes 50% and whether it stays there.", files: "model/model_v3/ (the output only; core/support.py or a new s…" }
+    { id: "297g", lane: "2", at: 0, len: 2, st: "ready", t: "A claim-to-model coverage map of the papers", needs: [], why: "One table that says, for every substantive claim in the paper series, how far the model supports it, so nobody presents a fiscal-model result as evidence for a wider claim.", files: "model-specs/claim-coverage-map.md (new), project/inbox/index…" },
+    { id: "298c", lane: "5", at: 0, len: 3, st: "ready", t: "A threshold that descends over time (W_min(t))", needs: [], why: "The threshold can start high and fall along a path, so the study of the phased design (299c) has something to run.", files: "model/model_v3/core/base.py, core/kernel.py, core/schedule.p…" },
+    { id: "299c", lane: "4", at: 0, len: 3, st: "hold", t: "The phased design: reserve fill, refund guarantee and the payers as the threshold falls", needs: [{ id: "294c" }, { id: "298c" }], why: "Show what happens to the reserves, the refund guarantee, the payers and the corporate levy's share as the threshold is lowered along calendar paths, assuming political support.", files: "results/phased-design/ (new), .github/workflows/phased-desig…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -410,7 +412,9 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "288c", "t": "288c: The headline baseline run and the headline…", "tag": "decision", "when": "Needed for 288c", "why": "One baseline from which the first paper's headline is written, and nothing else is quoted.", "steps": [], "qs": ["the success criteria that replace the 75% line (the guru drafts them with the author)", "then redraft Goal and Design below to the rulings, and release"], "bar": "288c"},
     {"id": "294c", "t": "294c: Relax the burden cap", "tag": "decision", "when": "Needed for 294c", "why": "Open the design space the 2% line closed.", "steps": [], "qs": ["none"], "bar": "294c"},
     {"id": "295c", "t": "295c: Extend the horizon past 100 years", "tag": "decision", "when": "Needed for 295c", "why": "Be able to run the council scenario for 200 and 300 years, so a replacement time past 100 years gets a number instead of \"never\".", "steps": [], "qs": ["none"], "bar": "295c"},
-    {"id": "296c", "t": "296c: The beneficiary bloc", "tag": "decision", "when": "Needed for 296c", "why": "An output that says how large the public beneficiary bloc is and when it forms: the share of households whose net position is positive, by year, and the year that share first passes 50% and whether it stays there.", "steps": [], "qs": ["none"], "bar": "296c"}
+    {"id": "297g", "t": "297g: A claim-to-model coverage map of the paper…", "tag": "decision", "when": "Needed for 297g", "why": "One table that says, for every substantive claim in the paper series, how far the model supports it, so nobody presents a fiscal-model result as evidence for a wider claim.", "steps": [], "qs": ["none"], "bar": "297g"},
+    {"id": "298c", "t": "298c: A threshold that descends over time", "tag": "decision", "when": "Needed for 298c", "why": "The threshold can start high and fall along a path, so the study of the phased design (299c) has something to run.", "steps": [], "qs": ["none"], "bar": "298c"},
+    {"id": "299c", "t": "299c: The phased design", "tag": "decision", "when": "Needed for 299c", "why": "Show what happens to the reserves, the refund guarantee, the payers and the corporate levy's share as the threshold is lowered along calendar paths, assuming political support.", "steps": [], "qs": ["redraft Goal and Design when 298c and 294c are merged and read", "the guru does it with the author"], "bar": "299c"}
   // todo:end
   ];
   var TODO_BY_ID = {}, TODO_BY_BAR = {};
