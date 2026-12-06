@@ -60,6 +60,14 @@ TABLES = {
     'fr_boundary': ('funding-ratio/boundary.csv', None),
     'fr_all': ('funding-ratio/table_all.csv', ('case', 'code', 'reinvestment', 'x', 'scenario', 'paths', 'success', 'success_lo', 'success_hi', 'fund_failure_pct', 'fr_held_share_paths', 'reversals_per_path', 'phi6_y30_mean', 'phi6_y50_mean',
                                                'phi6_y100_mean', 'six_complete_share', 'six_never_share', 'share_L_zero_from_year30', 'growth_pct')),
+    # 282c, block 2 (265c to 270c)
+    'rt_all': ('rate-trim/table_all.csv', ('rule', 'base', 'code', 'growth', 'x', 'scenario', 'success', 'fund_failure_pct', 'six_complete_year_median', 'ratio80_median', 'share_in_band_years91_100', 'share_above3_years91_100', 'band_reached_share', 'mu_end_median',
+                                          'mu_share_at_floor_year100', 'wte_pct_y91_100_median', 'M1a_pct_gdp_y91_100_median')),
+    'rt_cmp': ('rate-trim/compare.csv', None),
+    'tz': ('tolerant-zone/zones.csv', None),
+    'rv_all': ('reentry-valve/table_all.csv', ('case', 'desc', 'code', 'x', 'scenario', 'paths', 'success_A', 'success_A_lo', 'success_A_hi', 'success_B', 'fund_failure', 'fund_lo', 'fund_hi', 'fired_share', 'cannot_fire_share', 'reversals_model', 'reversals_incl_valve', 'six_final_never')),
+    'rv_fa': ('reentry-valve/false_alarm.csv', None),
+    'cl': ('corporate-levy/cases.csv', ('growth', 'form', 'L', 'eps', 'b', 'boundary_200', 'boundary_1000', 'ci_low', 'ci_high', 'success_x5', 'fund_failure_x5', 'realised_growth_pct', 'six_complete_share_x5', 'six_years_mean')),
 }
 # 282c: what each new tab says about its study. Words, taken from the study's own report; the run id, brief and commit are the study's (the run's head commit on GitHub Actions, or the commit that added the files for a study that ran no workflow).
 # Fields: study (tab name in the page), brief, run (id or the reason there is none), commit, says, caveats (a strip each), superseded (strips naming the later study), paths (a short statement of paths and seeds).
@@ -91,6 +99,22 @@ META = {
         caveats=['Success counts unmet commitments; a held step is a deferral, not an unmet commitment, so part of the gain in success is the plan not being made.',
                  'At 200 paths a zero fund failure means "below about 1%", not zero; at 1,000 paths below about 0.4%. A 1,000-path interval at 75% success is about 2.7 points.',
                  'Case names FR2_H10 to FR2_win3 are one-at-a-time variants of FR2; the definitions of FR1 to FR5 are the study\'s implementation choices.']),
+    'Rate trim': dict(brief='265c', folder='rate-trim', run='47340781847 (read through 47404372239)', commit='ba3ac3f0', paths='200 paths, one seed (20261118), directional only',
+        says='A council that trims the tax rate only once the six taxes are fully replaced does not settle the long reserve in 100 years at any x in range: the median reserve over its target after year 80 stays above 10 (10.9 to 46.1) in all 50 trimmed cells, the rate multiplier reaches its floor of 0.25 in most paths, and only 3.5 to 21% of paths spend 10 years in the 1.5 to 3 band. Without a stall success is 1.1 to 4.5 points lower than the same cell without a trim; in a late stall (A1L, A2L) a trim leaves the reserve lower, so more paths run dry and at 2.1% growth fund failure rises (A2L 3.0 to 4.2% against 1.75%). No pace is recommended.',
+        caveats=['200 paths: a difference of 0.5% in fund failure is one path. Other seeds, 1,000 paths and a floor below 0.25 were not run.',
+                 'The brief set the floor at 0.25 of today\'s rate; if an equilibrium rate exists it is below that floor. L/L* after year 80 is the study\'s reading; L by decade is in its results.json, not here.']),
+    'Tolerant zone': dict(brief='267c', folder='tolerant-zone', run='none: the study took 20 seconds and ran in the session, not on Actions', commit='3a9e8788', paths='1,000 paths, seed 20261118',
+        says='For a single £20m holding on Route C, with the model\'s run settings, misdeclaring by up to about 10% either way (0.90 to 1.13 of the true value) changes the net tax paid by less than 2 points of honest terminal wealth. Understating to 0.78 is punished through refunds forgone and terminal wealth, not through net tax. The v3 zone is far narrower than v1\'s (0.10 to 1.85); the study states that difference and could not explain it.',
+        caveats=['The model has no enforcement probability, no penalty and no choice of alpha (it is a fixed strategy), and consumption is 0 in the settings as run: the sign of the net-tax effect depends on consumption.',
+                 'The household arm and the 255c corrected growth never reach this line; g1 and g2 add the 255c extra gain to the line\'s growth by hand. An edge at the end of the alpha grid means the zone runs past it (shown as a share).']),
+    'Re-entry valve': dict(brief='269c', folder='reentry-valve', run='47414218001 (read by 47423604744)', commit='6ba93418', paths='200 paths (stage 1); 1,000 paths at x 4 (1.1%) and x 6 (2.1%) (stage 2)',
+        says='Verdict: no, not as specified. A re-entry valve cuts fund failure by about half in the stall scenarios but leaves it above zero in every valve and scenario cell at 1,000 paths, and it fires in 28 to 32% of paths with no stall (the brief\'s limit was 10%; 91 to 98% in A3). The trigger does not tell a stall from an ordinary path. The best cell is the pace governor G1 with the first valve at r 0.5.',
+        caveats=['Success A counts a valve use as a restoration (the model\'s own convention); success B counts it as a failure. The gain from a valve depends on which is used; both are shown.',
+                 'A 1,000-path interval is about 2.7 points at 75%; at 200 paths about 6. The artifact\'s sha256 was not compared with the log\'s.']),
+    'Corporate levy': dict(brief='270c', folder='corporate-levy', run='47415419120 (read through 47488812119)', commit='d1fadc03', paths='one seed (20261118): 200 paths at x 2 to 8, then 1,000 paths at the three x nearest each boundary',
+        says='The corporate levy is the largest single lever in the model after growth, and the register\'s 2.77 to 2.88% of GDP barely matters. At 1.1% growth the 75% boundary is 3.40 (3.20 to 3.61) at the register levy of 2.82% and below 2 with no levy; at 2.1% it is 5.52. A levy that starts only when corporation tax is retired removes the cash the fund needs early: the boundary falls below 2 at 1.1%. Shareholders bearing part of the levy lowers the boundary. The levy changes how many paths complete the six, not how fast.',
+        caveats=['One seed: the boundaries carry single-seed intervals (about 0.2 x at 1.1% and 0.3 to 0.4 at 2.1%), unlike the three-seed 255c headline. The register point reproduces 255c within that interval (3.40 and 5.52 against 3.27 and 5.34).',
+                 'The phased-in boundaries (form b) are approximate: 13 to 20% of paths still moved their retirement year in the last pass. Pass-through cost uses a fixed net financial wealth of 0.866 of GDP, which overstates the cut as wealth grows. The levy does not reach households in the base case.']),
 }
 # a study with no table to show: one line each, with its finding (words from its report)
 NOTABLE = [

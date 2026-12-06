@@ -39,6 +39,11 @@
   "name": "replaced revenue D",
   "ref": "model-specs/metrics.md M1"
  },
+ "D5_n10_m8": {
+  "definition": "The stall detector that holds the cuts when 8 of the last 10 yearly five-year wealth-growth readings are below 0.5%. The best detector of 272c: the hold is on in 13% of no-stall path-years.",
+  "name": "D5_n10_m8",
+  "ref": "results/stall-detector/report.md"
+ },
  "DH1a": {
   "definition": "UK top wealth shares: the share held by the top 1 and the top 10 per cent, latest year with its range. A fact from the data, not a model result.",
   "name": "UK top wealth shares, latest year with its range",
@@ -574,6 +579,11 @@
   "name": "illustrative paths",
   "ref": "results/screening/report.md"
  },
+ "levy": {
+  "definition": "The corporate levy: a charge on companies, as a share of GDP, that pays into the fund. The register holds it at 2.82% of GDP. 270c varied its size, its start and its form.",
+  "name": "corporate levy",
+  "ref": "results/corporate-levy/report.md"
+ },
  "limit case": {
   "definition": "A case shown to mark an extreme, not a recommended or central setting (E1).",
   "name": "limit case",
@@ -744,10 +754,20 @@
   "name": "tax mix",
   "ref": "results/screening/report.md"
  },
+ "theta": {
+  "definition": "The share of the market price of the asset's risk that is charged to the state's receipts when they are valued. At theta 0 receipts are valued at the safe 1%; at theta 1 at full market price.",
+  "name": "theta",
+  "ref": "results/welfare-risk/report.md"
+ },
  "tolerant zone": {
   "definition": "The range of declaration ratios where M7 is under 2 percentage points in absolute value: declaring a little more or less than the truth changes the net tax by less than that.",
   "name": "tolerant zone",
   "ref": "model-specs/metrics.md M7"
+ },
+ "trim": {
+  "definition": "A cut in the tax rate once the six taxes are fully replaced, applied by a rule that scales the rate by a multiplier with a floor of 0.25. 265c tested five trim rules.",
+  "name": "rate trim",
+  "ref": "results/rate-trim/report.md"
  },
  "trough": {
   "definition": "The lowest value over the 100 years and the year it falls.",
@@ -758,6 +778,11 @@
   "definition": "The part of refunds due left unpaid after S and L, in real pounds (billions). Any unpaid refund is a fund failure.",
   "name": "refunds unpaid",
   "ref": "model-specs/swf-redesign.md section 3"
+ },
+ "valve": {
+  "definition": "A re-entry valve: a rule that lets the council restore a replaced tax step when the reserve runs short. 269c tested seven designs (V1 to V3, restoring 25% or 50%).",
+  "name": "re-entry valve",
+  "ref": "results/reentry-valve/report.md"
  },
  "wealth band": {
   "definition": "A group of payers by net wealth: overall, or the wealth deciles 4 to 5, 6 to 7, 8 to 9 and D10 (the top tenth).",
