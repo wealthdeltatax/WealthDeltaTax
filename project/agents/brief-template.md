@@ -28,7 +28,7 @@ The author's stated rules, in their words where it matters.
 Behaviour written so someone who was not in the conversation can build it. A brief that cannot be split says why in one line here.
 
 ## Touches
-Files and areas affected (not the generated lane plan or STATUS table).
+Files and areas affected (not the generated lane plan or STATUS table). A brief that runs a study names its caller workflow under `.github/workflows/` here (friction 287c, 281c: otherwise the verdict is NEEDS THE AUTHOR for one added file).
 
 ## Stages and session budget
 Sequential stages only: `- <id>: <what>. Checkpoint: <what is pushed>; check: <cheapest check>`. Parallel parts are separate briefs; research and data briefs are capped by blocks. Rules and size limits: `reference/guru/brief-splitting.md`. Required in every brief (author, 2026-12-05): one session does at most one stage, each stage ends with a push, and a stage that dispatches a run ends at the dispatch (reading it is the next stage). A one-stage brief writes one line.
