@@ -57,8 +57,8 @@ Whether the schedule's shape (tau_0 at the threshold) should move with the thres
 - **Next:** S3: read the study run (decode with `project/tools/decode_read.py`), report payers by year, receipts, entrants' share, first year payers pass 1% and 10%, the fixed equality; `report.md`, `tables.md`, change report. Read the standard-checks result on PR 82 (S1 head) first.
 - **Decisions:** schedule anchored at W_min(t); entry = first year wealth >= threshold, no retroactive tax, entry-year change taxed (alternative: none in the entry year, not built); `fixed` adds no key and no lever argument.
 - **Gotchas:** `runner.py` is at its 400-line budget (Ctx field shares the `levy` line); the legacy `line_flows` refuses a path; the payer set is 14 steps.
-- **Study run:** started, not read (S2 head, pushed with `[run]`; run id in the S2 note below).
+- **Study run:** started, not read (S2 head, pushed with `[run]`; run 47701326038 on a166bda).
 - **Not run:** tests and the neutral check (Actions only); nothing run by hand.
-- **State:** see the pushed head of `code/298-threshold-path`.
+- **State:** S2 pushed (a166bda); study run 47701326038 started, not read; PR 82 draft.
 - **Resume:** branch `code/298-threshold-path`, first action `git fetch origin main`
 <!-- progress:end -->
