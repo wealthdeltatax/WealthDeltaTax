@@ -55,6 +55,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 ZERO_TOL = 1e-9   # |x| below it is zero in a count or share (171c): the rounding noise of a zero-in-theory value is at most 1e-12, a real value is at least 1e-9
+DUST_REL = 1e-12   # 280c: a route change below it times (W_new + W_prev) did not move, so it takes no share of an allocation; set by the last-bit rounding of a sum, not by any rate
 
 
 def neg(x):
@@ -333,6 +334,7 @@ def assess(book, rate_fn, idx, Wn=None, Wp=None):
     d = {r: Wn[r] - Wp[r] for r in book.routes}
     if lien:
         d['B'] = d['B'] - (adj_n - adj_p)
+    d = {r: np.where(np.abs(v) < DUST_REL * (W_new + W_prev), 0.0, v) for r, v in d.items()}
     up = delta > 0.0
     down = delta < 0.0
     L = rate * delta

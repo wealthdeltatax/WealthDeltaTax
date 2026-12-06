@@ -1,10 +1,10 @@
 # Copy to .github/workflows/<slug>-read.yml. It starts when this file changes on the branch (set run_id to the finished study run); no [run] marker is needed, it is a 15-minute read.
-name: SLUG read (NNNc)
-run-name: ${{ inputs.by || 'code' }} NNNc SLUG read
+name: welfare-risk-swap read (290c)
+run-name: ${{ inputs.by || 'code' }} 290c welfare-risk-swap read
 on:
   push:
-    branches: ['code/NNN-*']
-    paths: ['.github/workflows/SLUG-read.yml']
+    branches: ['code/290-*']
+    paths: ['.github/workflows/welfare-risk-swap-read.yml']
 permissions:
   contents: read
   actions: read
@@ -13,7 +13,7 @@ jobs:
   read:
     uses: ./.github/workflows/read-reusable.yml
     with:
-      brief: NNNc
-      run_id: 'RUN_ID'
-      artifact: SLUG-results
-      files: detectors.csv stage2.csv
+      brief: 290c
+      run_id: '47614383260'
+      artifact: welfare-risk-swap-results
+      files: swap.csv swap.json

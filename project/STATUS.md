@@ -1,6 +1,6 @@
 # Status board
 
-Maintained by the guru. Last updated 2026-12-06 (281c merged and retired; 280c waits for the author with one ruling; 291c and 292c briefed; all six agents free). Plan view: `project/lane-plan.html`. Results dashboard: `results/dashboard/index.html`.
+Maintained by the guru. Last updated 2026-12-06 (281c, 280c, 291c and 290c retired; sessions now carry on through stages; 284c and 292c in flight). Plan view: `project/lane-plan.html`. Results dashboard: `results/dashboard/index.html`.
 
 ## Where the project is
 The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range model: government revenue, taxpayer burden and non-payer savings, reported as ranges across labelled scenario axes, never a central forecast. The v3 build is merged (scaffold, pack, schedule and kernel, base, revenue, burden, support, sweeps, output layer, runner groups). The **household arm** (Scenario B: income, saving and class-return account; 14 payer lines; pension inside the assessed base, never sold in life; pension-secured lien; per-path market returns) is built and merged through 137c; the legacy 3.5% arm is a comparator only. The diagnosis (136c) found the household arm is not low for a reason of its own: the M2 gap is the legacy arm's volatility plus one denominator defect, and the P6 gap is the fund's return. Remaining before the first official run: 135c (per-path loose ends), 138c (M2 on total wealth, fund return as a safe or market axis), 139c (register rows: lien rate 2% real central, pension basis multiplier, housing gain, fund return), then 057c `--final`. OF1 and CK1 stay pending until the feasibility diagnostic (140c) and your ruling (089c). Scenario switches queued: top-tail stock and saving gradient (147c), pension withdrawal, heir floor and per-path GDP (148c); evidence for the last (146r) is in progress. Brief files are named `NNNx-slug.md`; the letter is the skill to open (g guru, w writing, c code, r research, s website/site/web).
@@ -10,9 +10,9 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 291c (Read a finished run without writing a work…) |  |
+| Agent 2 | free |  |
 | Agent 3 | 284c (Rebuild the corporate levy as paper 6 desc…) | 285c |
-| Agent 4 | 290c (Incremental market risk of swapping the si…) |  |
+| Agent 4 | free |  |
 | Agent 5 | 282c (Dashboard refresh) | 286c |
 | Agent 6 | 292c (Prove the headline run is chunk-independen…) | 288c |
 | OpenAI agent (notes only) | free |  |
@@ -23,11 +23,12 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 **Findings under review (2026-11-23):** 057c: one household evaluation 4.9 s at 20 paths, a full run hours to days (ruled: O1e at `median_mid` only; parallel evaluation is 150c). 140c: no schedule feasible under the household arm, even on a constant path; the cause is the six-phase death timing (M1a lumpy every fifth year), to be tested in 149c before you rule on the feasibility rule.
 
 ## Runs started (not waited for; author reads them)
-- 2026-12-06: `standard-checks` on the merge commit of PR 71 on `main`: started, not read. 281c study 47549474117 read by guru run 47612753452 (green); no run open from it.
-- 2026-12-05: 280c trace 47568525972 read (guru, 2026-12-06: the relative 1e-12 cut has a boundary at line 10; one ruling asked). 268c, 274c, 276c and 277c runs read.
-- Full run 4 (46885921300) read 2026-12-02; full run 5 (47048793126) read 2026-12-03 and recorded in `results/final-run/2026-12-03-run5/`. No run open.
+- 2026-12-06: `timing-check` on `main` for 280c (47616838587) was cancelled, not run; one rerun on a quiet `main` is due (friction log). `standard-checks` on `main` after the 291c and 290c merges: 47634462357 green; on the guru docs push 99a5850: 47637324361 started, not read.
+- In flight, read by their agents: 292c (agent 6) chunking runs 47634615195 and 47636104326, started, not read; 284c (agent 3) `rough-run` 47637294894 in progress.
+- Read: 281c study 47549474117 (guru 47612753452), 280c trace 47568525972, 291c self-tests 47613638191 and 47614194378, 290c 47614383260 (read 47632497936), 277c via `read.yml` 47637336808. Full run 4 (46885921300) and full run 5 (47048793126) read and recorded.
 
 ## Recently done
+- 2026-12-06: 290c (PR 74) and 291c (PR 73) retired; 280c (PR 72) was retired earlier today after the author ruled relative 1e-12. 290c: the swap adds market risk (basket beta 5 to 16% of the flat WDT's); 291c: runs print their results and `read.yml` reads any run, verified on the 277c run (five files byte-identical). The author's new rule is in `AGENTS.md`: a session carries on through the stages and stops only for a run's output or a ruling.
 - 2026-12-06: 292c briefed (agent 6): the 10,000-path council in two chunkings must be byte-identical (288c's trust test, run now on the 268c defaults), the headline table builder from stored output, the empty run 2 `validation.md`, and a guard test for `decisions.md`. 288c needs it. Two suggestions closed: `run_accept` defaults to false and 234c leaves out and counts a path with no payer.
 - 2026-12-06: 281c (PR 71) merged and retired: UK CGT with the death uplift is not a cheap comparator (nothing realised raises nothing; 3% and 10% realised need 58% and 27% at g11); per-system prices move most flip prices against the flat WDT; no price chosen. Verified against the Actions artifact (byte-identical files). Open for the author: the paper 19 CGT wording. 290c and 282c start now.
 - 2026-12-06: 291c briefed (agent 2): study runs print their small results in their own log, one dispatch-only `read.yml` for any run, a log decoder, and `pipefail` in the study step. Friction log triaged: 277c, 279c, 280c, 287c fixed or briefed; brief template says a study brief names its caller in `Touches`.
@@ -257,8 +258,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 See `project/OVERVIEW.md` section 6. Priority list carried over from `project/todo.md`: citation button, CLOSE updates, PDF title page, WFR refactor, WP Appendix B forward links, internal bibliography to Zenodo v2.
 
 ## Waiting on the author
-- **280c ruling (a, b or c):** a tolerance cannot meet the every-line bar; adopt relative 1e-12 with a share-of-paths bar (guru), a continuous rule (design brief first), or nothing. See the Asks line of the brief.
-- **Paper 19 CGT wording (281c section 4):** nine paper 19 sentences and seven 271c ones change or fall for UK CGT with the death uplift; rule how the paper says it, then the writing agent drafts.
+- **Paper 19 wording (281c section 4 and 290c's last section):** nine paper 19 sentences and seven 271c ones change or fall for UK CGT with the death uplift (281c), and the sentence on the state's net receipts swinging with the market bears on the swap (290c: the swap adds 78 to 95% of the WDT's own market exposure, judgement shares). Rule how the paper says it, then the writing agent drafts.
 - **Feasibility rule:** after 140c reports (the household-arm diagnostic) you rule on the rule; 089c follows. You decided to abandon 3.5% as the central value. **Data acquisition (your action, optional; the full register is `research/notes/095r-source-acquisition-and-verification.md`):** public and quick: download the Bank of England NMG survey files (2011 to 2026) and Stata code; ONS quarterly sector accounts and UK Economic Accounts spreadsheets (S.14 D41, D42, D44, D45); HMRC Personal Incomes Table 3.7, CGT, IHT and property rental tables. Registration or licence: UK Data Service WAS study 7215 (safeguarded, EUL; try first for the passive/active panel work; secure study 6709 only if needed), ELSA Wave 11 (study 5050), ONS SRS enquiry for matched LCF-WAS. A PDF: Bozio and others 2013 (IFS WP 13/30, `ifs.org.uk/wps/wp201330.pdf`); no session could fetch it.
 - **G3 judgement rows:** the 107 `(J)` rows in `model-specs/judgement-decisions.md` (register 291 rows) need decisions before the gate; no hurry until the model is built.
 - **Register mismatches:** I-D4a wealth to GDP 5.94 against the pack's 6.14; I-D4b implies 1.77 adults per household against I-D4h's 1.93 (16 and over). Both in `project/brief-suggestions.md`; an ONS mid-2021 population-by-age upload would separate 16 and 17-year-olds.

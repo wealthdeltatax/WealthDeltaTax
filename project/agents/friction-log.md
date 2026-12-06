@@ -36,19 +36,7 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Instruction: `results/final-run/how-to-run.md`, step 7 (`validation.md` copied from the previous record).
 - Happened: the run 2 record's `validation.md` is committed empty (0 bytes); no check notices. Not edited: older records are out of 212c's scope.
 - Cost: a few minutes. Suggest: restore it from the run 2 validator output, or note the gap in that folder. 
-- Status: open (restore the run 2 `validation.md`; one entry)
-
-### 2026-12-05 · 281c · code
-- Instruction: brief 281c (`Touches` names no workflow) against "start by dispatch" and `gh workflow run --ref` needing the file on `main`.
-- Happened: a new study needs its caller workflow, outside `Touches`, and can only start by a `[run]` push.
-- Cost: the verdict must be NEEDS THE AUTHOR for one added file. Suggest: briefs with a study name the caller in `Touches`.
-- Status: fixed (brief template Touches rule, 2026-12-06; second entry after 287c)
-
-### 2026-12-05 · 281c · code
-- Instruction: `.github/workflows/study-reusable.yml`, step "The study" (`python ... | tee run.log`, no `pipefail`).
-- Happened: run 47547611607's driver exited 1 ("STAGE 0 FAILED") and the run ended `success`.
-- Cost: one wasted run; a failed study can be read as passed. Suggest: `set -o pipefail` in that step.
-- Status: briefed 291c (pipefail in the study step; second entry with 280c)
+- Status: briefed 292c (the empty `validation.md` and a guard test)
 
 ### 2026-12-05 · 281c · code
 - Instruction: brief 281c stage 0 ("to every printed digit") under the pinned numerics path.
@@ -56,4 +44,15 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Cost: a rerun. Suggest: a study records its numerics path beside its committed tables.
 - Status: open (one entry; a study should record its numerics path beside its committed tables)
 
-- 2026-12-06 (code, 282c): AGENTS.md says run no test locally, but the dashboard page is a tracked file that only a local `build.py` run writes, and the workflow then checks that the committed page equals it. Unclear whether the build counts as a test; I built locally (precedent 268c). Suggest a line saying so, or a workflow that commits the page.
+### 2026-12-06 · 280c · guru
+- Instruction: `AGENTS.md` Finishing step 1 (dispatch `timing-check` on the branch, read it after the merge).
+- Happened: `timing-check` on `main` for 280c (47616838587) ended cancelled; standard-checks on `main` shares one concurrency group per ref, and each guru or agent push to `main` after the merge starts a new group run. Cause not verified.
+- Cost: no timing result for a kernel change; a rerun is due.
+- Suggest: dispatch it on a quiet `main`, or give `timing-check` its own concurrency group.
+- Status: open (one entry)
+
+### 2026-12-06 · 282c · code
+- Instruction: `AGENTS.md` Tests ("run no test locally").
+- Happened: the dashboard page is a tracked file that only a local `results/dashboard/build.py` run writes, and the workflow then checks that the committed page equals it. Unclear whether the build counts as a test; built locally (precedent 268c).
+- Cost: a doubt, nothing lost. Suggest: a line saying the build may run locally, or a workflow that commits the page.
+- Status: open (the author: may `build.py` run locally? it reads committed csv and runs no model)

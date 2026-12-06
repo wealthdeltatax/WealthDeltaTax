@@ -1,0 +1,28 @@
+# 291c: self-test of the print step of study-reusable.yml. Starts by hand or on a push to the brief's branch whose head commit message contains [run]; about one minute, no model.
+# Writes tables.md, a small csv and a file just over 200 KB (skipped with one line). With fail=true its driver exits 1: the run must end failure and still upload run.log.
+# A new workflow cannot be dispatched from a branch (it must be on main first), so before the merge the failing case starts by a push whose head commit message contains both [run] and the word fail in square brackets.
+name: print selftest (291c)
+run-name: ${{ inputs.by || 'code' }} 291c print selftest
+on:
+  push:
+    branches: ['code/291-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      fail: {description: 'Make the driver exit 1 (the run must end failure and still upload run.log)', type: boolean, default: false}
+concurrency:
+  group: study-291c-${{ github.ref }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    # A push starts the run only with [run] in the head commit message; a push without it starts nothing.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 291c
+      role: ${{ inputs.by || 'code' }}
+      driver: project/tools/print_selftest.py --out out ${{ (inputs.fail || contains(github.event.head_commit.message, '[fail]')) && '--fail' || '' }}
+      out_dir: out
+      artifact: print-selftest
+      print: small.csv big.bin run.log
+      timeout: 10

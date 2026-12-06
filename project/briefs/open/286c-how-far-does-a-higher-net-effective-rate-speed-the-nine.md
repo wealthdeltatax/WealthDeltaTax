@@ -1,7 +1,7 @@
 # 286: How far does a higher net effective rate on taxpayers speed the replacement of the nine?
 
 - **Status:** ready
-- **Agent:** 5
+- **Agent:** 4
 - **Needs:** 284c, ~282c
 - **Length:** 2
 - **Asks:** which point on the curve the author takes as the headline rate (read the report, then choose)
@@ -28,7 +28,7 @@ Analysis only: nothing under `model/`. Driver `results/effective-rate-frontier/r
 - S1: driver, tables and caller, with the neutral check as the first case; dispatch the 200-path stage over all rate levels; push. Checkpoint: the run id.
 - S2: read it (stop if the neutral check fails); dispatch the 1,000-path by three seeds run at the cells nearest the 75% line; push. Checkpoint: the cells and the run id.
 - S3: read it; the curve, the reading line, report, change report, pull request.
-Each stage ends with a push. A stage that dispatches a run ends at the dispatch (id written as "started, not read"); reading it is the next stage, in a later session. Nobody waits for any run but `rough-run`, and nothing runs by hand.
+Stages are the order of work, not session limits (`AGENTS.md`, Sessions and stages): carry on through them, push after each, and end the session only where the next stage needs the output of a run just started. Nobody waits for any run but `rough-run`, and nothing runs by hand.
 
 ## Acceptance criteria
 - The neutral check: the 1.5% point at the 217c shape and 268c's pace reproduces 268c's success and fund failure for the same paths, else stop and report.

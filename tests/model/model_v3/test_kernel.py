@@ -266,3 +266,16 @@ def test_zero_tolerance_helpers_treat_noise_as_zero_and_keep_real_signs():
     x = np.array([-1e-3, -2e-9, -1e-12, 0.0, 1e-15, 1e-12, 2e-9, 1e-3, np.nan])
     assert K.neg(x).tolist() == [True, True, False, False, False, False, False, False, False]
     assert K.pos(x).tolist() == [False, False, False, False, False, False, True, True, False]
+
+
+def test_K11_a_route_change_of_rounding_size_takes_no_share_of_the_tax():
+    # 280c: two routes, A gains 30 and C moves by `eps`. Dust (1e-19, below 1e-12 of the base) equals no change; 1e-6 is real and takes a share.
+    def run(eps):
+        b = K.Book(1, {'A': 100.0, 'C': 100.0})
+        b.R['C']['Wp'] = np.array([100.0]); b.R['C']['dd'] = np.array([100.0 + eps])
+        b.R['A']['dd'] = np.array([130.0]); b.R['A']['V'] = np.array([130.0])
+        return K.assess(b, FLAT, 1.0)
+    base, dust, real = run(0.0), run(1e-19), run(1e-6)
+    cr = lambda fl, r: fl.credited[r][0] if r in fl.credited else 0.0       # a route that takes no share is not in the dict
+    assert dust.L[0] == base.L[0] and cr(dust, 'C') == cr(base, 'C') == 0.0 and cr(dust, 'A') == cr(base, 'A')
+    assert cr(real, 'C') > 0.0 and cr(real, 'C') == pytest.approx(real.L[0] * 1e-6 / (30.0 + 1e-6))

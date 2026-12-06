@@ -26,7 +26,7 @@ Analysis only: nothing under `model/`; the lever values are the author's rulings
 ## Stages and session budget
 - S1 (after the author's rulings): driver, tables and caller; dispatch the 10,000-path run in both chunkings; push. Checkpoint: the run ids.
 - S2: read both; the byte-identity check; the table, status labels, statements, run record; change report, pull request.
-Each stage ends with a push. A stage that dispatches a run ends at the dispatch (id written as "started, not read"); reading it is the next stage, in a later session. Nobody waits for any run but `rough-run`, and nothing runs by hand.
+Stages are the order of work, not session limits (`AGENTS.md`, Sessions and stages): carry on through them, push after each, and end the session only where the next stage needs the output of a run just started. Nobody waits for any run but `rough-run`, and nothing runs by hand.
 
 ## Acceptance criteria
 - The byte-identity check across chunking passes.
