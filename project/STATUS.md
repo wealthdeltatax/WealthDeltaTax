@@ -10,10 +10,10 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | free |  |
-| Agent 3 | 284c (Rebuild the corporate levy as paper 6 desc…) | 285c |
-| Agent 4 | free |  |
-| Agent 5 | 282c (Dashboard refresh) | 286c |
+| Agent 2 | 285c (Corporate levy sensitivity) |  |
+| Agent 3 | 284c (Rebuild the corporate levy as paper 6 desc…) |  |
+| Agent 4 | 286c (How far does a higher net effective rate o…) |  |
+| Agent 5 | 282c (Dashboard refresh) |  |
 | Agent 6 | 292c (Prove the headline run is chunk-independen…) | 288c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
