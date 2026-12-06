@@ -1,0 +1,93 @@
+"""295c: what the 268c council gives over 100 and over 300 years, and what a 300-year run costs. ANALYSIS ONLY: nothing under `model/` changes beyond the option `horizon_years` of this brief.
+Reuses 268c's machinery (`results/council-scenario/run.py --horizon H`: council = G1 plus the 256c stall hold with the 272c D5 detector, ascending one-at-a-time order, phase two as in 268c; situations a and b;
+household arm, 217c schedule, n 3, p 0.75, o 20 bp, E0, the constant levy of 2.82% of GDP) at 268c's own pace x_used (23.7 and 49.4: the pace is NOT re-solved for 300 years).
+The paths are the first N of the 10,000 drawn at seed 20261118; with --horizon 300 the same stream is drawn to 300 rows, whose first 100 are the 100-year paths.
+Units (each in a forked child process, run one after the other, so that time and peak memory belong to the unit):
+  neutral   1,000 paths, horizon 100, scenario none, both situations: political and fund failure counts against 268c's stored 236 and 2 (a), 193 and 0 (b); any difference stops the study.
+  study     200 paths, horizons 100 and 300, both situations, scenarios none, A1 to A4: `collect`'s arrays and the state at years 100, 150, 200, 250, 300.
+  scale     horizon 300 and 100, situation a, scenario none, 50 to 1,000 paths: seconds and peak memory against paths (the cost of a 10,000-path study is read from this).
+A unit that raises is recorded with its traceback in units.json and the next one runs; tables.py says so. Run: NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/horizon/run.py --out DIR (on Actions only)."""
+import sys, os, json, time, argparse, importlib.util, csv, resource, traceback, multiprocessing as mp
+
+sys.path.insert(0, 'model')
+ap = argparse.ArgumentParser()
+ap.add_argument('--out', default='out')
+ap.add_argument('--workers', type=int, default=1)                  # accepted for the study caller; units run one at a time
+ARGS = ap.parse_args()
+_spec = importlib.util.spec_from_file_location('run268', 'results/council-scenario/run.py')
+sys.argv = ['x', 'checks']
+m = importlib.util.module_from_spec(_spec)
+sys.modules['run268'] = m
+_spec.loader.exec_module(m)
+import numpy as np
+
+SITS = ('a', 'b')
+YEARS = (100, 150, 200, 250, 300)
+STORED = {'a': (236, 2), 'b': (193, 0)}                            # 268c's first 1,000 paths at x_used, scenario none (285c's neutral check read the same)
+KEEP = ('political_failure', 'fund_failure', 'started', 'years_six', 'years_nine', 'calendar_year_six', 'calendar_year_nine', 'L_pct_gdp', 'L_over_Lstar', 'replaced_six', 'replaced_nine', 'D_pct_gdp', 'receipts_pct_gdp', 'hold_share')
+
+
+def x_used(sit):
+    return json.load(open(f'results/council-scenario/solve_{sit}_20261118.json'))['x_used']
+
+
+def unit(job):
+    """One council run in this (forked) process: job = dict(name, sit, horizon, n, adv). Returns the record; the arrays are saved to OUT/<name>.npz."""
+    name, sit, H, n, adv = job['name'], job['sit'], job['horizon'], job['n'], job['adv']
+    rec = dict(job)
+    t0 = time.time()
+    try:
+        m.ARGS.horizon = H
+        m.CTX.clear()
+        x = x_used(sit)
+        raw, hk = m.core(sit, 0, n, m.COUNCIL, x, adv=adv)
+        t1 = time.time()
+        ctx = m.context(20261118, m.N_ALL)[0]
+        out = m.collect(raw, hk, ctx)
+        r, f = raw.r, raw.r['fund']
+        L, gdp = np.asarray(f['L']), np.asarray(r['gdp'])
+        six = hk.names[:6]
+        phi6, phi9 = hk.phi_group(six), hk.phi_group(None)
+        ex = {f'at{Y}_{k}': np.asarray(v[Y - 1], np.float32) for Y in YEARS if Y <= H for k, v in (('L_pct_gdp', 100.0 * L / gdp), ('replaced_six', phi6), ('replaced_nine', phi9), ('M1a', np.asarray(r['M1a'])), ('M1d', np.asarray(r['M1d'])))}
+        okp = np.asarray(f['political_n']) == 0
+        rec.update(rows=int(L.shape[0]), paths=int(L.shape[1]), political_ok=int(okp.sum()), fund_failures=int((np.asarray(m.sw.per_path(r)['fund_fail']) > 0).sum()),
+                   seconds_run=round(t1 - t0, 2), seconds_collect=round(time.time() - t1, 2), x=x)
+        np.savez_compressed(f"{ARGS.out}/{name}.npz", **{k: out[k] for k in KEEP}, **ex)
+        rec['status'] = 'ok'
+    except Exception:
+        rec.update(status='error', traceback=traceback.format_exc())
+    rec['seconds'] = round(time.time() - t0, 2)
+    rec['maxrss_mb'] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0, 1)          # this process: the fork starts from the small parent
+    print('unit', name, rec['status'], rec['seconds'], 's', rec['maxrss_mb'], 'MB', flush=True)
+    return rec
+
+
+def run_unit(job):
+    with mp.get_context('fork').Pool(1, maxtasksperchild=1) as p:
+        return p.apply(unit, (job,))
+
+
+def main():
+    os.makedirs(ARGS.out, exist_ok=True)
+    recs = []
+    t0 = time.time()
+    for sit in SITS:                                                # neutral check first: stop on any difference
+        r = run_unit(dict(name=f'neutral_{sit}', sit=sit, horizon=100, n=1000, adv='none', kind='neutral'))
+        r['expected'] = dict(political_failures=STORED[sit][0], fund_failures=STORED[sit][1])
+        if r['status'] == 'ok':
+            r['differences'] = int(1000 - r['political_ok'] != STORED[sit][0]) + int(r['fund_failures'] != STORED[sit][1])
+        recs.append(r)
+    json.dump(recs, open(f'{ARGS.out}/units.json', 'w'), indent=1)
+    if any(r['status'] != 'ok' or r['differences'] for r in recs):
+        print('STOP: the neutral check failed (units.json); nothing else is run', flush=True)
+        return
+    jobs = [dict(name=f'study_{sit}_{H}_{adv}', sit=sit, horizon=H, n=200, adv=adv, kind='study') for sit in SITS for H in (100, 300) for adv in m.ADVS]
+    jobs += [dict(name=f'scale_{H}_{n}', sit='a', horizon=H, n=n, adv='none', kind='scale') for H, ns in ((300, (50, 100, 400, 1000)), (100, (200, 1000))) for n in ns]
+    for j in jobs:
+        recs.append(run_unit(j))
+        json.dump(recs, open(f'{ARGS.out}/units.json', 'w'), indent=1)
+    print('done', round(time.time() - t0), 's', flush=True)
+
+
+if __name__ == '__main__':
+    main()
