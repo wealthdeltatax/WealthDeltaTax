@@ -2,6 +2,9 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-06 (late): transition burden in the success vector
+- Reconciled (OA-20261206-11): the success vector measures transition burden as an output (peak and cumulative extra burden on payers, net of retired taxes, from the existing burden and retired-tax lines). Designing rebates, loans or other compensation is an investigation outside the model; 288c reports the burden and does not model compensation.
+
 ## 2026-12-06: 293c corporate levy by holder tranche retired (PR 81)
 - `corporate_levy: tranche` exists (default stays `constant`); the neutral check reproduces 268c with 0 differences. The five parameters act through one number, `K = (1 - n)(a tau_f + (1 - a) tau_h) m` (tested: equal-K cells give identical paths); mean net levy = K x 6.09% of GDP.
 - Pace follows the net levy: about +2 points (a) and +4 (b) per 1% of GDP; the tranche at net 3.0% matches the constant 2.82% levy (23.4 / 47.0 against 23.4 / 48.5). The nine finish in (b) (median 45 to 52 years) and barely in (a).
