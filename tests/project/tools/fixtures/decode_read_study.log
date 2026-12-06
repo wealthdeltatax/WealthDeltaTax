@@ -1,0 +1,56 @@
+study 291c	Set up job	2026-12-06T07:41:00.0001000Z ﻿Current runner version: '2.329.0'
+study 291c	Set up job	2026-12-06T07:41:00.0002000Z Runner Image
+study 291c	The study	2026-12-06T07:41:00.0003000Z python -I project/tools/print_selftest.py --out out
+study 291c	The study	2026-12-06T07:41:00.0004000Z print_selftest: wrote tables.md, small.csv, big.bin (205000 bytes) to out
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0005000Z ##[group]Run # 291c: after the upload, so it changes no output of the study. tables.md in full, then each listed file as gzip + base64
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0006000Z # 291c: after the upload, so it changes no output of the study. tables.md in full, then each listed file as gzip + base64
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0007000Z # between the markers read-reusable.yml uses, then its sha256. An oversize file is skipped with one line, never cut.
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0008000Z cd "$OUT_DIR" 2>/dev/null || { echo "print: $OUT_DIR does not exist"; exit 0; }
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0009000Z limit=$(( PRINT_MAX_KB * 1024 ))
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0010000Z if [ -f tables.md ]; then
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0011000Z   echo '=====TABLES-BEGIN====='
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0012000Z   cat tables.md
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0013000Z   if [ -n "$(tail -c1 tables.md)" ]; then echo; fi
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0014000Z   echo '=====TABLES-END====='
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0015000Z   sha256sum tables.md
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0016000Z fi
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0017000Z for f in $PRINT_FILES; do
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0018000Z   if [ "$f" = tables.md ]; then continue; fi
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0019000Z   if [ ! -f "$f" ]; then echo "print: $f not found in $OUT_DIR"; continue; fi
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0020000Z   size=$(stat -c %s "$f")
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0021000Z   if [ "$size" -gt "$limit" ]; then echo "print: $f skipped, $size bytes is over the limit of $limit bytes (print_max_kb $PRINT_MAX_KB)"; continue; fi
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0022000Z   echo "=====FILE-BEGIN $f ====="
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0023000Z   gzip -9 -n -c "$f" | base64 -w 200
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0024000Z   echo "=====FILE-END $f ====="
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0025000Z   sha256sum "$f"
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0026000Z done
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0027000Z shell: /usr/bin/bash -e {0}
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0028000Z env:
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0029000Z   OUT_DIR: out
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0030000Z   PRINT_FILES: small.csv big.bin run.log
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0031000Z   PRINT_MAX_KB: 200
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0032000Z ##[endgroup]
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0033000Z =====TABLES-BEGIN=====
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0034000Z # print selftest (291c)
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0035000Z 
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0036000Z | item | value |
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0037000Z |---|---|
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0038000Z | small.csv rows | 5 |
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0039000Z | big.bin bytes | 205000 |
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0040000Z | sign test | −1.5 |
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0041000Z =====TABLES-END=====
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0042000Z 5650c078a9f399eb59b830ac3391d83118b7a74b7e69fbdb6c4c81ebd0c03a31  tables.md
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0043000Z =====FILE-BEGIN small.csv =====
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0044000Z H4sIAAAAAAAC/8vTKS4sTSxK1clIzEnjMtQx1DHQM+Uy0jHRMdQz4DLWsQTSplxAnpmOEVDAVMcIiPRMuQCYx2fwOAAAAA==
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0045000Z =====FILE-END small.csv =====
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0046000Z b62a81b3cd2ec85b7440b1502770af5fedcf39ed3226aba34a78f4b006e4b5df  small.csv
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0047000Z print: big.bin skipped, 205000 bytes is over the limit of 204800 bytes (print_max_kb 200)
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0048000Z =====FILE-BEGIN blob.bin =====
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0049000Z H4sIAAAAAAAC/wG8AkP9OLTmUuRNp/I3DZ4mDicTZVCko6bQf1wMMy+LEiQIP9IrkC+JEegYGPjJnV1dmDGVdQTZDpRd4uj1TueBzHX2NthQmQlaowAWWmcDb5tUDWuPC+IRJBecPdn3OBfObhGNJkqtbLbdIQ+vlKzTz5LBkCN8sR9dEIzyWTAmOTizcKG1dp+g8Ug/
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0050000Z lakNnfLxMNYPzwS9k/UK5pUU2oxlnOKxDMza6/mQ0Zg4sNfsCz6XgY7LlsTbrb4XIpbVI0pCskxrpObtJOxjaorAoSceWGYnkjiq+E5YBW2PL6jt0JS6l66LFUQu4tthGpG/45RpczqSR9WPo8VQGDADclVf0jXxGCn7OIwi5Ey2N/ASEMNwepC0BUIPsWl3nt+1uTQk
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0051000Z BRV/VLEurmLRHoh+sHZtGHf4xu/ya1AQrzF30WHnlYenZuww5AN0WKmQXK2HvUx34pg/J3Rcy5oxBS6UTPGyIOqix/sbfT4/c/QUr24Nk1Ug3UwhR3OGBvK/fscCCeDNBe5XIO28ujrM5nIISrZJ/Lzkmzi97PrOSr0SEI85HrwHDoPoGApr1PQ6Kv/808Eu+JBXVXXo
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0052000Z JuLL6u6Cryx9aWz0a5d8CQr04Ub20DEQq4bv3hOe6rrDeg3ejvLTsZJeEwLKV1Af4Mqaf9HMwVFQQkISV4/g/rF7SqVZzZ8omEsUJn8bA3SU3RwBzGrfyXTRcpoR/iAI1zfo9RfWntbxgb0aRSmCXnlFWXGyGuEFqrLWoxALCIgPD0Ituzb7lLPLbUJPgTyqpbNI9JML
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0053000Z iTv+M49lrqWpadJwgxVyr0DbSFLrdLdPOsNiiBIV4x7TLKs9VtVYB6/GBTVYzvCSqTF2KbL/WuY3BSs4OWWceP35HQqqYn4AoxcP+3bcN8HqqsSZI5VJz3AcIeZhBb2Dr2M/UJ/cZZxHFWTSd7TqsIIV31vXOKa8AgAA
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0054000Z =====FILE-END blob.bin =====
+study 291c	Print the small results (read them with project/tools/decode_read.py)	2026-12-06T07:41:00.0055000Z cfc47da97071cc0be465a8e9631c003291dbe76a4cca6f89c48f9a7ede7fa624  blob.bin
+study 291c	Complete job	2026-12-06T07:41:00.0056000Z Cleaning up orphan processes
