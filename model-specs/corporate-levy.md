@@ -48,3 +48,6 @@ O1b stays the net M1b. Memo series (not manifest ids): gross levy, credit, gross
 
 **Rows.** `I-D7g` `tau_f` (percent of the gain: 4 / 15 / 70, all judgement: v3's `tau_0`, RATES' Balanced `tau_0`, RATES' `tau_c = tau_m`), `I-D7h` ratio `tau_h / tau_f` (1 / 2 / 6, judgement; 283r gives no number), `I-D7i` `a` (0 / 50 / 100, judgement), `I-D7j` `n` (41.2 / 41.2 / 46.3: ONS 2024 and 2014, measured). `m` is `I-D7e`.
 
+
+## Known simplifications (author, 2026-12-06: incidental, kept as a note)
+Not modelled, judged to change timing and not the size of the result: whether a loss year refunds or carries forward the levy (it pays and refunds nothing); the lag between a company's provisional payment and the holder's reclaim at WDT assessment; the company choosing `tau_prov` year by year (it is the fixed blend); unlisted companies and unattributed native holders (100% native attribution assumed). The money is in `tau_f` and `tau_h` on foreign and unidentified ownership, not in how a net-zero native holder settles.
