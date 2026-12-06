@@ -77,3 +77,21 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Status: open
 - Cost: a few minutes. Suggest: restore it from the run 2 validator output, or note the gap in that folder. 
 - Status: open (restore the run 2 `validation.md`; one entry)
+
+### 2026-12-05 · 281c · code
+- Instruction: brief 281c (`Touches` names no workflow) against "start by dispatch" and `gh workflow run --ref` needing the file on `main`.
+- Happened: a new study needs its caller workflow, outside `Touches`, and can only start by a `[run]` push.
+- Cost: the verdict must be NEEDS THE AUTHOR for one added file. Suggest: briefs with a study name the caller in `Touches`.
+- Status: fixed (brief template Touches rule, 2026-12-06; second entry after 287c)
+
+### 2026-12-05 · 281c · code
+- Instruction: `.github/workflows/study-reusable.yml`, step "The study" (`python ... | tee run.log`, no `pipefail`).
+- Happened: run 47547611607's driver exited 1 ("STAGE 0 FAILED") and the run ended `success`.
+- Cost: one wasted run; a failed study can be read as passed. Suggest: `set -o pipefail` in that step.
+- Status: briefed 291c (pipefail in the study step; second entry with 280c)
+
+### 2026-12-05 · 281c · code
+- Instruction: brief 281c stage 0 ("to every printed digit") under the pinned numerics path.
+- Happened: 259c's committed files came from the CPU's own AVX-512 path; on the pinned path they differ by up to 5.6e-16 in the csv files and in three residual checks.
+- Cost: a rerun. Suggest: a study records its numerics path beside its committed tables.
+- Status: open (one entry; a study should record its numerics path beside its committed tables)

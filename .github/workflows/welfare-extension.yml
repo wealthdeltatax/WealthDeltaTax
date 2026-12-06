@@ -1,0 +1,23 @@
+# 281c: the WFR extension study (results/welfare-extension/ext.py). Copy of project/github/study-caller.yml.template.
+name: welfare-extension study (281c)
+run-name: ${{ inputs.by || 'code' }} 281c welfare-extension study
+on:
+  push:
+    branches: ['code/281-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-281c-${{ github.ref }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    # A push starts the run only with [run] in the head commit message; a push without it starts nothing.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 281c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/welfare-extension/ext.py --out out
+      out_dir: out
+      artifact: welfare-extension-results

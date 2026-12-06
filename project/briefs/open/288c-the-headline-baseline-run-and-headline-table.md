@@ -2,7 +2,7 @@
 
 - **Status:** hold; the author's rulings in Asks come first, then the run
 - **Agent:** 6
-- **Needs:** 280c, 284c, 285c, 286c
+- **Needs:** 280c, 284c, 285c, 286c, 292c
 - **Length:** 2
 - **Asks:** (1) the claim: the six taxes or all nine, and the share of paths the author calls defensible (the 75% line is a screening line); (2) the phase-two pace (277c: none chosen); (3) the net effective rate, a point on 286c's curve; (4) whether the default levy is `credited` (285c); (5) the completion time to quote: median, P90 or the never-share; (6) the pounds base: the pack's base-year GDP of £2,211.48bn (dated 2020 to 2022, 287c) or a current GDP such as ONS 2025 at £3,044.6bn. Delete each when answered.
 - **Author/date:** K. Ogata with the guru, 2026-12-05
@@ -14,7 +14,7 @@ One baseline from which the first paper's headline is written, and nothing else 
 
 ## Design
 Analysis only: nothing under `model/`; the lever values are the author's rulings above. Driver `results/headline/run.py` on the 268c council with the ruled pace, schedule and levy.
-1. **The run.** Both situations (a, b), 10,000 paths in chunks of 1,000, seed 20261118, scenario none and A1 to A4. Trusted means: one commit; the same run in a different chunking (two chunks of 5,000 against ten of 1,000) is byte-identical in every output (279c proved 200 = 2 x 100 byte for byte; a chunk of one path still differs in the last bits, so no chunk has one path; proved here, not assumed); the lines reconcile (287c's table).
+1. **The run.** Both situations (a, b), 10,000 paths in chunks of 1,000, seed 20261118, scenario none and A1 to A4. Trusted means: one commit; the same run in a different chunking (two chunks of 5,000 against ten of 1,000) is byte-identical in every output (279c proved 200 = 2 x 100 byte for byte; a chunk of one path still differs in the last bits, so no chunk has one path; proved here, not assumed) - 292c proves this at 10,000 paths on the 268c defaults and builds `results/headline/tables.py`; cite its run ids, and repeat the proof here only if the kernel changed after it; the lines reconcile (287c's table).
 2. **The table (one page), per situation.** (1) Replaced: the share of paths with the six and with the nine complete by years 25, 50, 75, 100; the never-share. (2) Net effective rate: mean and median payer, in percent of wealth and of income, by wealth band; wealth-tax and income-tax equivalents. (3) Completion time of the nine: P10, median, mean, P90 and the never-share. (4) Derived: the pound series of 287c (all three definitions) at years 30, 50, 100; the non-payer saving and the average person, from 287c's rules. 287c's limits stand until briefed otherwise: the non-payer saving covers the six only (the model has no incidence of income tax, NICs or VAT), it is per household, payers still pay the WDT, and no path has all nine retired by year 30; R and M1d are not "what the WDT raises". (5) The four adverse scenarios beside, and the fund failure.
 3. **Status of each number.** Each row is labelled settled (reproduced across chunking and seeds), provisional, or open (named dependency), with the run id. Nothing labelled settled rests on a lever that is not the default.
 4. **Plain statements the first paper may open with**, drafted in a short list, each with its row and an interval; a statement that fails (for example "the nine are replaced in N years") is written as it is, with the never-share, and not softened.

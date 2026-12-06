@@ -1,6 +1,6 @@
 # 280: Stop rounding dust from deciding a refund in `assess` (278c, Fix 2)
 
-- **Status:** author; S2 read (run 47568525972): relative 1e-12 reproduces the stored numbers, but no tolerance can meet the every-line bar, because a hard cut has a boundary a path can sit on
+- **Status:** review; pull request 72: relative 1e-12 in `assess` (the author ruled option a, 2026-12-06); bar restated as a share of paths; merge, then retire
 - **Agent:** author
 - **Needs:** none
 - **Length:** 1

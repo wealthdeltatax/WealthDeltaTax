@@ -164,7 +164,7 @@ Entry format, newest at the bottom:
 - Where: `.github/workflows/model-checks.yml`, `results/final-run/`, `project/tools/check_agent_docs.py`
 - Problem: `run_accept` defaults to true (about 5 h on any dispatch that omits it); the merged file carries no run id or SHA; `2026-11-29-run2/validation.md` is committed empty (0 bytes); no local check runs `build_lane_plan.py --check`.
 - Suggested lane: c
-- Status: open
+- Status: briefed 292c (the empty run 2 `validation.md` and a guard test; `run_accept` now defaults to false and the local lane-plan check is in `AGENTS.md` Tests: fixed)
 
 ### One grid walk fails identity I1 on household market paths
 - Found by: code / 209c, 2026-11-30
@@ -242,7 +242,7 @@ Entry format, newest at the bottom:
 - Where: `model/model_v3/core/burden.py` `m2` (nan where no one paid); `model/model_v3/out/assemble.py` `_stats` (a non-finite draw: null cell, or `AssembleError` in a final run)
 - Problem: with market paths on, one path in 1,000 can have no paying line in the transition window (a crash in year 1: path 712, median_mid, tau_m 0.7, k_ln 1, ratio 1). `quick` has 12 empty cells (O2 overall and O5 diff, transition, S_low and S_central). Fixed gains never had a nan path. Rule needed: leave such a path out and count it (as out_sweeps does), or report it as zero. `results/household-headline/part-b.md`
 - Suggested lane: c
-- Status: open
+- Status: dropped (fixed by 234c: a path with no payer is left out and counted; the 12 empty quick cells are filled)
 
 ### The run record's `fund['S']` is the whole stock, not the short reserve
 - Found by: code / 233c, 2026-12-02
