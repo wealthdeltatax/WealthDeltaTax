@@ -1,6 +1,6 @@
 # 284: Rebuild the corporate levy as paper 6 describes it: a credited collection device on the listed companies' gain
 
-- **Status:** underway
+- **Status:** review (PR open)
 - **Agent:** 3
 - **Needs:** ~280c
 - **Length:** 2
@@ -60,3 +60,21 @@ Change report as in `AGENTS.md`.
 - **S2 checks read:** standard-checks 47638621769 (commit `7970459`, after the R11 fix) succeeded, tripwire included: the default `constant` is unchanged (0 differences, inputs and levers re-pinned right). timing-check 47641150274 (commit `7970459`): started, not read.
 - **S3 pushed** (commit `42634ab`): `results/corporate-levy/size_284c.py` (the credited levy on the first 1,000 of the 10,000 council-study paths, seed 20261118: net and gross by decade, share of corporation tax, `anchored` against `compound`, register points of `s_in` and market cap, the factor-of-two test against 0.34%) and `.github/workflows/levy-size.yml`; `levy-calib.yml` made dispatch-only (no effect on the finished run 47632726190). Run 47641261263 FAILED at once (`KeyError: 'I-D7b'`: that row is not in the run's theta; the driver now reads the register); rerun: run 47642065675 (commit `6dc4d8e`), started, not read. The driver calls `levy.lines`, the function the model uses; it does not rerun the household walk (the wiring is test L6).
 - **Next, S4:** read run 47642065675 (`size.json`, `tables.md`, with `read.yml`); stop if the model's gross mean is outside 0.17 to 0.68; write `results/corporate-levy/report-284c.md`, the change report, the pull request; read timing-check.
+- **S4 done:** size run 47642065675 read by 47642407794: gross mean 0.206, ratio to guru 0.606, stop test passed. Report `results/corporate-levy/report-284c.md`. timing-check 47641150274 succeeded (started, not read for numbers).
+
+## Implementation notes
+
+```
+Change report
+- Task: 284c, rebuild the corporate levy as a credited collection device on the listed companies' gain
+- Files changed: model/model_v3/core/levy.py (new, the rule and memo lines); core/revenue.py (takes net levy as number or dict; memo keys levy_gross, levy_credit); runner/runner.py (Ctx.levy, setting, net; I-D7e and I-D7f in RUN); levers.json (corporate_levy, default constant); model-specs (corporate-levy.md new; inputs.md, judgement-decisions.md, metrics.md, architecture.md); data/input-register/ (display yml, generated inputs.json, 326 rows); tests/model/model_v3/test_levy.py and conftest.py; project/restructure/move-tripwire-baseline.json (re-pinned); results/corporate-levy/ (note-284c.md, calib_284c.py, size_284c.py, report-284c.md); .github/workflows/levy-calib.yml, levy-size.yml; tests/model/data/ (fixture, 324 to 326 pin); website/notes/pages/CORP, FISC, UNCER (generated cards)
+- What is different now: lever corporate_levy = credited gives net levy (1 - s_in) x 100 x tau x m x max(g,0) / (1 + gdp growth) to M1b and the fund, with gross and credit as memo lines; default constant leaves every output unchanged. Register rows I-D7e (market cap over GDP) and I-D7f (s_in, judgement).
+- New or changed interfaces: lever corporate_levy (constant | credited); rows I-D7e, I-D7f; memo keys levy_gross, levy_credit (credited only)
+- Acceptance criteria: default constant identical, tripwire 0 differences: met (standard-checks 47638621769 green). credited: loss year 0, s_in = 1 gives 0, s_in = 0 gives G, hand case, fund receives net, gross = credit + net: met (test_levy L1 to L6, in 607+ passing tests). Stage 0 and size report with run ids: met (47632726190, 47642065675); no tau tuned. standard-checks and rough-run (47637294894 job passed), timing-check 47641150274 success; hashes re-pinned: met. Legacy digest and test_groups unchanged: met (tripwire green).
+- Deviations from the brief: (1) diff outside Touches, forced by the register checklist: tests/model/data/ (pin, fixture) and website/notes/pages/ (three cards; a merge deploys the site). (2) The profit-base share (gross over the 20.4% operating surplus) is computed in the size report, not the model: no register row for the base. (3) Generator scripts run locally per agent-code.md.
+- Risks / follow-ups: size driver uses the study's return paths, not a household walk. compound is for size study only (MC/GDP x29.9 by year 100). Net levy is about 0.14% of GDP against the constant 2.82%: switching the default to credited cuts M1b by about 2.7 points; that is the author's call after 285c. Ask: whether the default stays constant after 285c reads.
+- Instruction friction: entries added to project/agents/friction-log.md earlier (read template lacks permissions; study step success after a crashed script); nothing new in S4.
+- Verification: local: check_agent_docs.py and build_lane_plan.py --check only (lane plan reports stale once brief status changes, expected). Actions: standard-checks 47638621769 green (commit 7970459); rough-run 47637294894 job passed; timing-check 47641150274 success, started, not read for numbers; calibration run 47632726190 read by 47634414731; size run 47642065675 read by 47642407794 (started, read). No effect on the run from later commits (docs only).
+- Overview sections likely needing an update: corporate levy / M1b description; register count 326
+- Commit / branch: code/284-corporate-levy, PR below
+```
