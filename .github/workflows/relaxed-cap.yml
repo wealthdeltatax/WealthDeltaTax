@@ -40,3 +40,29 @@ jobs:
       timeout: 330
       print: grid_solve.json grid_pace.json solve.csv ceiling2.csv probe.csv tables2.md
       print_max_kb: 900
+  stage3a:
+    if: contains(github.event.head_commit.message, '[run3]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 294c
+      role: code
+      driver: results/relaxed-cap/run.py detail --workers {nproc} --solve-csv results/relaxed-cap/stage2-run47671677247/solve.csv --ceiling-csv results/relaxed-cap/stage2-run47671677247/ceiling2.csv --out out3a
+      tables: results/relaxed-cap/tables3.py out3a
+      out_dir: out3a
+      artifact: relaxed-cap-stage3a
+      timeout: 330
+      print: grid_detail.json tables3.md
+      print_max_kb: 900
+  stage3b:
+    if: contains(github.event.head_commit.message, '[run3]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 294c
+      role: code
+      driver: results/relaxed-cap/run.py high --workers {nproc} --out out3b
+      tables: results/relaxed-cap/tables2.py out3b
+      out_dir: out3b
+      artifact: relaxed-cap-stage3b
+      timeout: 330
+      print: checks3.json grid_solve.json grid_pace.json solve.csv ceiling2.csv probe.csv tables2.md
+      print_max_kb: 900

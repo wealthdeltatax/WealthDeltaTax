@@ -12,14 +12,19 @@ Stages (from the repo root, NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/re
   all      checks, grid (the study run, S1: run 47669906431)
   solve    S2a (200 paths, x 10): the ceiling search past S1's grid edge (tau_0 up to the flat limit, ratio 0.25 to 0.15, k_ln up to 16), the break probe with the I1 failure's state recorded, and for each tau_m and shape (mild 0.5/1, mid 0.25/2, steep 0.25/4) the tau_0 that gives M2 2, 3, 4 and 5 (or 'not reachable' with the largest M2)
   pace     S2b (1,000 paths by seeds 20261118 to 20): every solved schedule and each ceiling at x 5, 10, 20, 40, 80 in scenario none, and the ceilings under A1 to A4 at x 10, 20, 40; reads solve.json
-  all2     solve, pace (the S2 run)
+  all2     solve, pace (the S2 run: 47671677247)
+  detail   S3a: the 91 solved S2 schedules and the 8 ceilings (read from the committed solve.csv and ceiling2.csv of S2) at x 10 and 20, by three seeds of 1,000 paths, with the register's phase-two multiplier and with 1.0 (the nine never finish under the register's, S2): the decile and base outputs
+  high     S3b: tau_m 1.15 to 1.5 with the arm's I1 pension comparison relative (--i1-rel, a driver-side stand-in for the 295c change in `arm.py` `_check`; `model/` is not edited): a neutral check that the stand-in changes nothing where the arm ran, the probe, then solve and pace as S2 for tau_m 1.25 and 1.5
 --smoke cuts the paths and the grid, to test the code.
 S1 left ratio 0.1 unbuildable at every tau_m (BaseError: a line at or above W_min has no income or liquid assets, as 260c's 0.1); S2 uses 0.15 and 0.2."""
 import sys, json, time, argparse, importlib.util, os, subprocess, csv, itertools, multiprocessing as mp
 
 sys.path.insert(0, 'model')
 ap = argparse.ArgumentParser()
-ap.add_argument('stage', choices=('checks', 'grid', 'all', 'solve', 'pace', 'all2'))
+ap.add_argument('stage', choices=('checks', 'grid', 'all', 'solve', 'pace', 'all2', 'detail', 'high'))
+ap.add_argument('--i1-rel', action='store_true')
+ap.add_argument('--solve-csv')
+ap.add_argument('--ceiling-csv')
 ap.add_argument('--workers', type=int, default=1)
 ap.add_argument('--out', default='out')
 ap.add_argument('--smoke', action='store_true')
@@ -128,20 +133,32 @@ DIAG = {}
 _ORIG_CHECK = armmod.HouseholdHook._check
 
 
+I1 = {'rel': ARGS.i1_rel or ARGS.stage == 'high'}                               # True: the pension half of the check uses a relative tolerance (about 1e-9 of the pension balance, the family half's own); 295c changes that comparison in `arm.py`; this is the same comparison as a stand-in, driver side
+
+
+def _check_rel(self, book):
+    N = self._n(self.q) - (0.0 if self.c is not None else self.PL - self.PK)
+    pb = self.q['pension'] - self.PK
+    if np.any(np.abs(book.family_true() - N) > np.maximum(1e-7, 1e-9 * np.abs(N))) or (self.c is None and np.any(np.abs(book.pen - pb) > np.maximum(1e-12, 1e-9 * np.abs(pb)))):
+        raise ValueError("I1 fails: the book's family value is not the class total, or its pension is not the pension balance (relative pension tolerance, stand-in)")
+
+
 def _check_diag(self, book):
-    """Calls the arm's I1 check as it is; when it raises, records the state of the worst line (year, family value, class total, the year's tax, the lien) in DIAG and re-raises the same error. Driver only: `model/` is not edited."""
+    """Calls the arm's I1 check as it is (or with the relative pension comparison, I1['rel']); when it raises, records the state of the worst line (year, family value, class total, the year's tax, the lien) in DIAG and re-raises the same error. Driver only: `model/` is not edited."""
     try:
-        return _ORIG_CHECK(self, book)
+        return (_check_rel if I1['rel'] else _ORIG_CHECK)(self, book)
     except ValueError:
         try:
             fam = np.asarray(book.family_true(), float)
             N = np.asarray(self._n(self.q) - (0.0 if self.c is not None else self.PL - self.PK), float)
             d = np.abs(fam - N)
             bad = d > np.maximum(1e-7, 1e-9 * np.abs(N))
-            i = int(np.argmax(np.where(bad, d, -1.0)))
+            pb = np.asarray(self.q['pension'] - self.PK, float)
+            pd = np.abs(np.asarray(book.pen, float) - pb)
+            i = int(np.argmax(np.where(bad, d, -1.0))) if bad.any() else int(np.argmax(pd))
             at = lambda v: float(np.broadcast_to(np.asarray(v, float), fam.shape)[i])
             DIAG.update(year=int(ct.YEAR[0]), n_bad=int(bad.sum()), n_lines=int(fam.size), line=i % len(bs.LABELS), label=bs.LABELS[i % len(bs.LABELS)], family_true=float(fam[i]), class_total=float(N[i]), diff=float(d[i]),
-                        tax_year=at(self.T), lien=at(self.PL), unpaid_year=at(self.new), q_property=at(self.q['property']), q_net_financial=at(self.q['net_financial']), q_physical=at(self.q['physical']), q_pension=at(self.q['pension']), pen_book=at(book.pen))
+                        tax_year=at(self.T), lien=at(self.PL), unpaid_year=at(self.new), q_property=at(self.q['property']), q_net_financial=at(self.q['net_financial']), q_physical=at(self.q['physical']), q_pension=at(self.q['pension']), pen_book=at(book.pen), pen_diff=float(pd[i]) if pd.ndim else float(pd), pen_balance=float(pb[i]) if pb.ndim else float(pb), pen_diff_max=float(pd.max()), pen_balance_max=float(np.abs(pb).max()), family_half_fails=bool(bad.any()))
         except Exception as e:
             DIAG['diag_error'] = f'{type(e).__name__}: {str(e)[:120]}'
         raise
@@ -305,6 +322,14 @@ XP = (10, 40) if SM else (5, 10, 20, 40, 80)
 XADV = (10,) if SM else (10, 20, 40)
 SEEDS = (SEED, SEED + 1, SEED + 2)
 PACE_PATHS = 40 if SM else 1_000
+XP2 = (10,) if SM else (10, 20, 40)
+XD = (10,) if SM else (10, 20)                                                   # the detail job's x
+P2_ON = ARGS.stage in ('high',)                                                  # S2 (all2) ran the register's phase-two multiplier only; S3b adds 1.0
+
+
+if ARGS.stage == 'high':
+    TAU_M2 = (1.25,) if SM else (1.25, 1.5)
+    PROBE_TM = (1.15, 1.5) if SM else (1.15, 1.2, 1.25, 1.3, 1.4, 1.5)
 
 
 def _m2(sit, tau_m, tau_0, ratio, k):
@@ -385,19 +410,19 @@ def solve():
 
 # ---- S2b: pace and the political line at the solved schedules, 1,000 paths by three seeds ------------------------------------------------------------------------------------------------
 def _pace(job):
-    sch, x, adv, seed = job
+    sch, x, adv, seed, p2 = job
     t0 = time.time()
-    row = dict(sit=sch['sit'], tau_m=sch['tau_m'], regime=sch['regime'], shape=sch['shape'], target_M2=sch.get('target_M2'), status=sch['status'], tau_0=sch['tau_0'], ratio=sch['ratio'], k_ln=sch['k_ln'], solved_M2=sch['M2'], x=float(x), adv=adv, seed=seed)
+    row = dict(sit=sch['sit'], tau_m=sch['tau_m'], regime=sch['regime'], shape=sch['shape'], target_M2=sch.get('target_M2'), status=sch['status'], tau_0=sch['tau_0'], ratio=sch['ratio'], k_ln=sch['k_ln'], solved_M2=sch['M2'], x=float(x), adv=adv, seed=seed, p2=p2)
     DIAG.clear()
     try:
         spec, mu = build(sch['tau_m'], sch['tau_0'], sch['ratio'], sch['k_ln'])
-        row.update(metrics(*core(sch['sit'], PACE_PATHS, spec, mu, x=float(x), adv=adv, seed=seed)))
+        row.update(metrics(*core(sch['sit'], PACE_PATHS, spec, mu, x=float(x), adv=adv, seed=seed, p2=p2)))
         row['error'] = None
     except Exception as e:
         row['error'] = f'{type(e).__name__}: {str(e)[:200]}'
         row['diag'] = dict(DIAG) or None
     row['wall_s'] = round(time.time() - t0, 1)
-    print('pace', row['sit'], row['tau_m'], row['shape'], row['target_M2'], f'x {x:g}', adv, seed, 'success', row.get('success'), row['error'] or '', flush=True)
+    print('pace', row['sit'], row['tau_m'], row['shape'], row['target_M2'], f'x {x:g}', adv, f'p2 {p2}', seed, 'success', row.get('success'), row['error'] or '', flush=True)
     return row
 
 
@@ -405,8 +430,9 @@ def pace():
     sol = json.load(open(f'{ARGS.out}/solve.json'))
     for sd in SEEDS:
         cs.context(sd, cs.N_ALL)
-    jobs = [(sc, x, 'none', sd) for sc in sol['schedules'] for x in XP for sd in SEEDS]
-    jobs += [(sc, x, adv, sd) for sc in sol['ceilings'] for adv in ('A1', 'A2', 'A3', 'A4') for x in XADV for sd in SEEDS]
+    jobs = [(sc, x, 'none', sd, p2) for sc in sol['schedules'] for x in XP for sd in SEEDS for p2 in ((None,) if not P2_ON else (None,))]
+    jobs += [(sc, x, 'none', sd, 1.0) for sc in sol['schedules'] for x in XP2 for sd in SEEDS if P2_ON]                                  # the phase-two multiplier 1.0 (the register's 0.1 leaves the nine unfinished in S2)
+    jobs += [(sc, x, adv, sd, None) for sc in sol['ceilings'] for adv in ('A1', 'A2', 'A3', 'A4') for x in XADV for sd in SEEDS]
     t0, n = time.time(), 0
     with open(f'{ARGS.out}/cells_pace.jsonl', 'w') as f:
         for row in pool_map(_pace, jobs, unordered=True):
@@ -417,13 +443,59 @@ def pace():
               open(f'{ARGS.out}/grid_pace.json', 'w'), indent=1)
 
 
+def detail():
+    """S3a: the S2 schedules (committed solve.csv, ceiling2.csv) at x XD by three seeds, the register's phase-two multiplier and 1.0."""
+    sch = []
+    for r in csv.DictReader(open(ARGS.solve_csv)):
+        if r['status'] in ('converged', 'not_converged') and r['tau_0']:
+            sch.append(dict(sit=r['sit'], tau_m=float(r['tau_m']), regime=regime(float(r['tau_m'])), shape=r['shape'], ratio=float(r['ratio']), k_ln=float(r['k_ln']), target_M2=float(r['target_M2']), status=r['status'], tau_0=float(r['tau_0']), M2=float(r['M2'])))
+    for r in csv.DictReader(open(ARGS.ceiling_csv)):
+        sch.append(dict(sit=r['sit'], tau_m=float(r['tau_m']), regime=regime(float(r['tau_m'])), shape='ceiling', ratio=float(r['ratio']), k_ln=float(r['k_ln']), target_M2=None, status='ceiling', tau_0=float(r['tau_0']), M2=float(r['M2'])))
+    for sd in SEEDS:
+        cs.context(sd, cs.N_ALL)
+    jobs = [(sc, x, 'none', sd, p2) for sc in sch for x in XD for sd in SEEDS for p2 in (None, 1.0)]
+    t0, n = time.time(), 0
+    with open(f'{ARGS.out}/cells_detail.jsonl', 'w') as f:
+        for row in pool_map(_pace, jobs, unordered=True):
+            f.write(json.dumps(row) + '\n')
+            f.flush()
+            n += 1
+    json.dump(dict(brief='294c', stage='3a', commit=commit(), seeds=list(SEEDS), paths=[0, PACE_PATHS], x=list(XD), p2=['register', 1.0], schedules=len(sch), cells=n, source=ARGS.solve_csv, wall_s=round(time.time() - t0)), open(f'{ARGS.out}/grid_detail.json', 'w'), indent=1)
+
+
+def check3():
+    """The stand-in must change nothing where the arm ran: the same cells with the strict and the relative pension comparison give the same numbers."""
+    res, bad = {}, []
+    for sit, (tm, t0_, r, k) in (('a', (1.1, 0.04, 0.5, 1.0)), ('b', (0.9, 0.04, 0.5, 1.0)), ('a', (1.0, 0.2, 0.25, 4.0))):
+        spec, mu = build(tm, t0_, r, k)
+        out = {}
+        for rel in (False, True):
+            I1['rel'] = rel
+            m = metrics(*core(sit, GRID_PATHS, spec, mu))
+            out[rel] = {q: m[q] for q in ('M2_short', 'success', 'fund_failure', 'years_six_median', 'M2_dec10')}
+        I1['rel'] = True
+        same = all(out[False][q] == out[True][q] for q in out[False])
+        res[f'{sit}_{tm}_{t0_}_{r}_{k}'] = dict(strict=out[False], relative=out[True], same=bool(same))
+        print('check3', sit, tm, res[f'{sit}_{tm}_{t0_}_{r}_{k}'], flush=True)
+        if not same:
+            bad.append(f'{sit}_{tm}')
+    res['commit'], res['stop'] = commit(), bad
+    json.dump(res, open(f'{ARGS.out}/checks3.json', 'w'), indent=1)
+    if not SM and bad:
+        sys.exit(f'294c S3b: the relative pension comparison changes cells that ran under the strict one: {bad}; stop (see checks3.json)')
+
+
 if __name__ == '__main__':
     os.makedirs(ARGS.out, exist_ok=True)
     if ARGS.stage in ('checks', 'all'):
         checks()
     if ARGS.stage in ('grid', 'all'):
         grid()
-    if ARGS.stage in ('solve', 'all2'):
+    if ARGS.stage == 'high':
+        check3()
+    if ARGS.stage in ('solve', 'all2', 'high'):
         solve()
-    if ARGS.stage in ('pace', 'all2'):
+    if ARGS.stage in ('pace', 'all2', 'high'):
         pace()
+    if ARGS.stage == 'detail':
+        detail()

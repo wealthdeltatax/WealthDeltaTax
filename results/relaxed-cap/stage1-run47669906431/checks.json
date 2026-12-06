@@ -1,0 +1,113 @@
+{
+ "a_1.0": {
+  "lam": 0.6344634509480117,
+  "stored": {
+   "M2_short": 1.0061698555463119,
+   "success": 0.985,
+   "fund_failure": 0.0,
+   "years_nine_median": 82.0,
+   "years_six_median": 74.0
+  },
+  "via_mu": {
+   "M2_short": 1.0061698555463119,
+   "success": 0.985,
+   "fund_failure": 0.0,
+   "years_nine_median": 82.0,
+   "years_six_median": 74.0
+  },
+  "direct": {
+   "M2_short": 1.0061698555463119,
+   "success": 0.985,
+   "fund_failure": 0.0,
+   "years_nine_median": 82.0,
+   "years_six_median": 74.0
+  },
+  "ok": true,
+  "M2_286c_calibrated": 1.0061698555463119
+ },
+ "a_1.5": {
+  "lam": 1.0107181697226975,
+  "stored": {
+   "M2_short": 1.4979902626715318,
+   "success": 0.995,
+   "fund_failure": 0.0,
+   "years_nine_median": 82.0,
+   "years_six_median": 75.0
+  },
+  "via_mu": {
+   "M2_short": 1.4979902626715318,
+   "success": 0.995,
+   "fund_failure": 0.0,
+   "years_nine_median": 82.0,
+   "years_six_median": 75.0
+  },
+  "direct": {
+   "M2_short": 1.4979902626715316,
+   "success": 0.995,
+   "fund_failure": 0.0,
+   "years_nine_median": 82.0,
+   "years_six_median": 75.0
+  },
+  "ok": true,
+  "M2_286c_calibrated": 1.4979902626715318
+ },
+ "b_1.0": {
+  "lam": 0.48392453592516493,
+  "stored": {
+   "M2_short": 1.006582128759643,
+   "success": 1.0,
+   "fund_failure": 0.0,
+   "years_nine_median": 74.0,
+   "years_six_median": 64.0
+  },
+  "via_mu": {
+   "M2_short": 1.006582128759643,
+   "success": 1.0,
+   "fund_failure": 0.0,
+   "years_nine_median": 74.0,
+   "years_six_median": 64.0
+  },
+  "direct": {
+   "M2_short": 1.006582128759643,
+   "success": 1.0,
+   "fund_failure": 0.0,
+   "years_nine_median": 74.0,
+   "years_six_median": 64.0
+  },
+  "ok": true,
+  "M2_286c_calibrated": 1.006582128759643
+ },
+ "b_1.5": {
+  "lam": 0.7943067193809332,
+  "stored": {
+   "M2_short": 1.5144677409341802,
+   "success": 1.0,
+   "fund_failure": 0.0,
+   "years_nine_median": 75.0,
+   "years_six_median": 64.0
+  },
+  "via_mu": {
+   "M2_short": 1.5144677409341802,
+   "success": 1.0,
+   "fund_failure": 0.0,
+   "years_nine_median": 75.0,
+   "years_six_median": 64.0
+  },
+  "direct": {
+   "M2_short": 1.5144677409341802,
+   "success": 1.0,
+   "fund_failure": 0.0,
+   "years_nine_median": 75.0,
+   "years_six_median": 64.0
+  },
+  "ok": true,
+  "M2_286c_calibrated": 1.5144677409341802
+ },
+ "mu_route_equivalence": {
+  "via_mu": 1.4840932368036313,
+  "direct": 1.4840932368036313,
+  "ok": true
+ },
+ "commit": "e48b5564",
+ "stop": []
+}
