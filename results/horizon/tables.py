@@ -26,6 +26,12 @@ if bad:
     L += ['## UNITS THAT FAILED', ''] + [f"- {u['name']}: {u['traceback'].strip().splitlines()[-1]}" for u in bad] + ['']
     S['failed'] = {u['name']: u['traceback'] for u in bad}
 
+L += ['## 0. Where the 300-year runs stop (the household arm\'s I1 check; ladder units: 50 paths, situation a, scenario none)', '', '| unit | horizon | status | year | family-value failing lines | pension failing lines | abs diff / tolerance (family) | pension abs diff | largest pension |', '|---|---:|---|---:|---:|---:|---|---:|---:|']
+for u in U.values():
+    if u['name'].startswith(('ladder_', 'scale_300_50', 'study_a_300_none')):
+        d = u.get('diag') or {}
+        L.append(f"| {u['name']} | {u['horizon']} | {u['status']} | {d.get('year', '')} | {d.get('family_fail_lines', '')} | {d.get('pension_fail_lines', '')} | {d.get('abs_diff', '')} / {d.get('tol', '')} | {d.get('pen_abs_diff', '')} | {d.get('max_pension', '')} |")
+L.append('')
 L += ['## 1. Neutral check: horizon 100 through the option against 268c (first 1,000 paths, x_used, scenario none)', '', '| situation | x | political failures | stored | fund failures | stored | differences |', '|---|---:|---:|---:|---:|---:|---:|']
 for sit in 'ab':
     u = U.get(f'neutral_{sit}')

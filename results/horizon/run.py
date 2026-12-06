@@ -20,6 +20,35 @@ m = importlib.util.module_from_spec(_spec)
 sys.modules['run268'] = m
 _spec.loader.exec_module(m)
 import numpy as np
+from model_v3.runner import arm as AR
+
+# Diagnosis of the 300-year failure (the first read: every 300-year unit stopped at the household arm's I1 check): the year, the line and which half of the check failed are recorded in the unit.
+DIAG, LAST_T = {}, [0]
+_PRE, _CHK = AR.HouseholdHook.pre, AR.HouseholdHook._check
+
+
+def _pre(self, book, t, g):
+    LAST_T[0] = t
+    return _PRE(self, book, t, g)
+
+
+def _chk(self, book):
+    try:
+        return _CHK(self, book)
+    except ValueError:
+        N = self._n(self.q) - (0.0 if self.c is not None else self.PL - self.PK)
+        fam = book.family_true()
+        tol = np.maximum(1e-7, 1e-9 * np.abs(N))
+        d = np.abs(fam - N)
+        pk = np.broadcast_to(self.PK, N.shape)
+        dp = np.abs(book.pen - (self.q['pension'] - pk))
+        i = int(np.argmax(d - tol)) if np.any(d > tol) else int(np.argmax(dp))
+        DIAG.update(year=LAST_T[0], lines=int(N.size), family_fail_lines=int((d > tol).sum()), pension_fail_lines=int((dp > 1e-12).sum()), line=i, fam=float(fam[i]), N=float(N[i]),
+                    abs_diff=float(d[i]), tol=float(tol[i]), pen_book=float(book.pen[i]), pen_class=float(self.q['pension'][i]), PK=float(pk[i]), pen_abs_diff=float(dp[i]), max_pension=float(np.max(self.q['pension'])))
+        raise
+
+
+AR.HouseholdHook.pre, AR.HouseholdHook._check = _pre, _chk
 
 SITS = ('a', 'b')
 YEARS = (100, 150, 200, 250, 300)
@@ -55,7 +84,7 @@ def unit(job):
         np.savez_compressed(f"{ARGS.out}/{name}.npz", **{k: out[k] for k in KEEP}, **ex)
         rec['status'] = 'ok'
     except Exception:
-        rec.update(status='error', traceback=traceback.format_exc())
+        rec.update(status='error', traceback=traceback.format_exc(), diag=dict(DIAG))
     rec['seconds'] = round(time.time() - t0, 2)
     rec['maxrss_mb'] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0, 1)          # this process: the fork starts from the small parent
     print('unit', name, rec['status'], rec['seconds'], 's', rec['maxrss_mb'], 'MB', flush=True)
@@ -82,6 +111,7 @@ def main():
         print('STOP: the neutral check failed (units.json); nothing else is run', flush=True)
         return
     jobs = [dict(name=f'study_{sit}_{H}_{adv}', sit=sit, horizon=H, n=200, adv=adv, kind='study') for sit in SITS for H in (100, 300) for adv in m.ADVS]
+    jobs = [dict(name=f'ladder_{H}', sit='a', horizon=H, n=50, adv='none', kind='ladder') for H in (101, 110, 130, 160, 200, 250)] + jobs
     jobs += [dict(name=f'scale_{H}_{n}', sit='a', horizon=H, n=n, adv='none', kind='scale') for H, ns in ((300, (50, 100, 400, 1000)), (100, (200, 1000))) for n in ns]
     for j in jobs:
         recs.append(run_unit(j))
