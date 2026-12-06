@@ -1,0 +1,2477 @@
+{
+ "seeds": [
+  20261118,
+  20261125,
+  20261201,
+  20261202,
+  20261203
+ ],
+ "paths_per_seed": 200,
+ "grid": [
+  1,
+  1.5,
+  2,
+  3,
+  4,
+  5,
+  7,
+  10,
+  15,
+  20,
+  25,
+  30,
+  40,
+  60,
+  100
+ ],
+ "line": 0.75,
+ "rounds": 9,
+ "minutes": 11.9,
+ "cases": {
+  "constant|a": {
+   "case": "constant",
+   "sit": "a",
+   "label": "constant 2.82% of GDP (268c, today's default)",
+   "status": "solved",
+   "x_star": 23.30065359477124,
+   "x_used": 23.3,
+   "nearest_x": [
+    22.0,
+    23.0,
+    25
+   ],
+   "extended_below_5": false,
+   "curve": [
+    {
+     "x": 20.0,
+     "success": 0.835,
+     "success_lo_hi": [
+      0.8107207514688197,
+      0.8567153203055651
+     ],
+     "fund_failure": 0.0,
+     "paths": 1000,
+     "per_seed_success": [
+      0.83,
+      0.82,
+      0.875,
+      0.84,
+      0.81
+     ]
+    },
+    {
+     "x": 22.0,
+     "success": 0.813,
+     "success_lo_hi": [
+      0.7876522640280523,
+      0.835952185122343
+     ],
+     "fund_failure": 0.0,
+     "paths": 1000,
+     "per_seed_success": [
+      0.81,
+      0.795,
+      0.845,
+      0.83,
+      0.785
+     ]
+    },
+    {
+     "x": 23.0,
+     "success": 0.773,
+     "success_lo_hi": [
+      0.7460212139137997,
+      0.7978893759202513
+     ],
+     "fund_failure": 0.0,
+     "paths": 1000,
+     "per_seed_success": [
+      0.755,
+      0.745,
+      0.81,
+      0.79,
+      0.765
+     ]
+    },
+    {
+     "x": 25.0,
+     "success": 0.62,
+     "success_lo_hi": [
+      0.5895108840773737,
+      0.6495706938716597
+     ],
+     "fund_failure": 0.008,
+     "paths": 1000,
+     "per_seed_success": [
+      0.625,
+      0.56,
+      0.655,
+      0.645,
+      0.615
+     ]
+    }
+   ]
+  },
+  "constant|b": {
+   "case": "constant",
+   "sit": "b",
+   "label": "constant 2.82% of GDP (268c, today's default)",
+   "status": "solved",
+   "x_star": 48.919402985074626,
+   "x_used": 48.9,
+   "nearest_x": [
+    40,
+    48.0,
+    50.8
+   ],
+   "extended_below_5": false,
+   "curve": [
+    {
+     "x": 40.0,
+     "success": 0.848,
+     "success_lo_hi": [
+      0.8244190784606505,
+      0.8689174975915462
+     ],
+     "fund_failure": 0.0,
+     "paths": 1000,
+     "per_seed_success": [
+      0.82,
+      0.815,
+      0.88,
+      0.875,
+      0.85
+     ]
+    },
+    {
+     "x": 48.0,
+     "success": 0.794,
+     "success_lo_hi": [
+      0.7678312569285212,
+      0.8179186090466107
+     ],
+     "fund_failure": 0.0,
+     "paths": 1000,
+     "per_seed_success": [
+      0.775,
+      0.76,
+      0.825,
+      0.83,
+      0.78
+     ]
+    },
+    {
+     "x": 50.8,
+     "success": 0.66,
+     "success_lo_hi": [
+      0.6300773193497295,
+      0.6886981179156484
+     ],
+     "fund_failure": 0.0,
+     "paths": 1000,
+     "per_seed_success": [
+      0.63,
+      0.615,
+      0.685,
+      0.715,
+      0.655
+     ]
+    },
+    {
+     "x": 60.0,
+     "success": 0.603,
+     "success_lo_hi": [
+      0.5723362731085945,
+      0.6328754146309924
+     ],
+     "fund_failure": 0.0,
+     "paths": 1000,
+     "per_seed_success": [
+      0.605,
+      0.545,
+      0.59,
+      0.65,
+      0.625
+     ]
+    }
+   ]
+  },
+  "central|a": {
+   "case": "central",
+   "sit": "a",
+   "label": "credited, central (tau 4%, MC 84.1%, s_in 30%)",
+   "status": "solved",
+   "x_star": 16.690322580645162,
+   "x_used": 16.6,
+   "nearest_x": [
+    15,
+    16.4,
+    17.0
+   ],
+   "extended_below_5": false,
+   "curve": [
+    {
+     "x": 10.0,
+     "success": 0.991,
+     "success_lo_hi": [
+      0.9829841837523917,
+      0.9952579393557367
+     ],
+     "fund_failure": 0.215,
+     "paths": 1000,
+     "per_seed_success": [
+      0.99,
+      0.99,
+      1.0,
+      0.985,
+      0.99
+     ]
+    },
+    {
+     "x": 15.0,
+     "success": 0.831,
+     "success_lo_hi": [
+      0.8065163111654948,
+      0.8529503746772557
+     ],
+     "fund_failure": 0.304,
+     "paths": 1000,
+     "per_seed_success": [
+      0.815,
+      0.8,
+      0.87,
+      0.845,
+      0.825
+     ]
+    },
+    {
+     "x": 16.4,
+     "success": 0.795,
+     "success_lo_hi": [
+      0.7688722987548496,
+      0.8188699137031908
+     ],
+     "fund_failure": 0.323,
+     "paths": 1000,
+     "per_seed_success": [
+      0.78,
+      0.76,
+      0.835,
+      0.815,
+      0.785
+     ]
+    },
+    {
+     "x": 17.0,
+     "success": 0.702,
+     "success_lo_hi": [
+      0.6729225760762448,
+      0.7295314134712946
+     ],
+     "fund_failure": 0.398,
+     "paths": 1000,
+     "per_seed_success": [
+      0.69,
+      0.645,
+      0.74,
+      0.745,
+      0.69
+     ]
+    },
+    {
+     "x": 20.0,
+     "success": 0.537,
+     "success_lo_hi": [
+      0.5060124887817137,
+      0.5677043310859051
+     ],
+     "fund_failure": 0.526,
+     "paths": 1000,
+     "per_seed_success": [
+      0.545,
+      0.47,
+      0.54,
+      0.58,
+      0.55
+     ]
+    }
+   ]
+  },
+  "central|b": {
+   "case": "central",
+   "sit": "b",
+   "label": "credited, central (tau 4%, MC 84.1%, s_in 30%)",
+   "status": "solved",
+   "x_star": 36.41276595744681,
+   "x_used": 36.4,
+   "nearest_x": [
+    36.6,
+    36.8,
+    40
+   ],
+   "extended_below_5": false,
+   "curve": [
+    {
+     "x": 10.0,
+     "success": 1.0,
+     "success_lo_hi": [
+      0.9961732414543059,
+      1.0
+     ],
+     "fund_failure": 0.031,
+     "paths": 1000,
+     "per_seed_success": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "x": 15.0,
+     "success": 1.0,
+     "success_lo_hi": [
+      0.9961732414543059,
+      1.0
+     ],
+     "fund_failure": 0.031,
+     "paths": 1000,
+     "per_seed_success": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "x": 20.0,
+     "success": 0.998,
+     "success_lo_hi": [
+      0.9927371920716791,
+      0.9994513564168096
+     ],
+     "fund_failure": 0.032,
+     "paths": 1000,
+     "per_seed_success": [
+      0.995,
+      1.0,
+      0.995,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "x": 25.0,
+     "success": 0.952,
+     "success_lo_hi": [
+      0.9369339112161272,
+      0.9636066990585652
+     ],
+     "fund_failure": 0.036,
+     "paths": 1000,
+     "per_seed_success": [
+      0.96,
+      0.945,
+      0.96,
+      0.945,
+      0.95
+     ]
+    },
+    {
+     "x": 30.0,
+     "success": 0.887,
+     "success_lo_hi": [
+      0.8658784470701341,
+      0.9051596418154987
+     ],
+     "fund_failure": 0.05,
+     "paths": 1000,
+     "per_seed_success": [
+      0.885,
+      0.875,
+      0.915,
+      0.875,
+      0.885
+     ]
+    },
+    {
+     "x": 36.6,
+     "success": 0.746,
+     "success_lo_hi": [
+      0.7181143096969461,
+      0.7720029250985724
+     ],
+     "fund_failure": 0.117,
+     "paths": 1000,
+     "per_seed_success": [
+      0.71,
+      0.725,
+      0.77,
+      0.785,
+      0.74
+     ]
+    },
+    {
+     "x": 36.8,
+     "success": 0.745,
+     "success_lo_hi": [
+      0.7170834251660178,
+      0.7710414631465922
+     ],
+     "fund_failure": 0.117,
+     "paths": 1000,
+     "per_seed_success": [
+      0.71,
+      0.715,
+      0.765,
+      0.79,
+      0.745
+     ]
+    },
+    {
+     "x": 40.0,
+     "success": 0.685,
+     "success_lo_hi": [
+      0.6555480064797485,
+      0.7130360928583448
+     ],
+     "fund_failure": 0.15,
+     "paths": 1000,
+     "per_seed_success": [
+      0.665,
+      0.655,
+      0.7,
+      0.725,
+      0.68
+     ]
+    }
+   ]
+  },
+  "tau15|a": {
+   "case": "tau15",
+   "sit": "a",
+   "label": "credited, tau 15% (legacy RATES Balanced)",
+   "status": "solved",
+   "x_star": 16.9672131147541,
+   "x_used": 16.9,
+   "nearest_x": [
+    15,
+    17.0,
+    17.1
+   ],
+   "extended_below_5": false,
+   "curve": [
+    {
+     "x": 10.0,
+     "success": 0.992,
+     "success_lo_hi": [
+      0.9842936653888887,
+      0.9959408042021483
+     ],
+     "fund_failure": 0.209,
+     "paths": 1000,
+     "per_seed_success": [
+      0.99,
+      0.995,
+      1.0,
+      0.985,
+      0.99
+     ]
+    },
+    {
+     "x": 15.0,
+     "success": 0.87,
+     "success_lo_hi": [
+      0.8477319731586748,
+      0.8894362255175117
+     ],
+     "fund_failure": 0.274,
+     "paths": 1000,
+     "per_seed_success": [
+      0.865,
+      0.855,
+      0.91,
+      0.87,
+      0.85
+     ]
+    },
+    {
+     "x": 17.0,
+     "success": 0.748,
+     "success_lo_hi": [
+      0.720176638802911,
+      0.7739252889584246
+     ],
+     "fund_failure": 0.358,
+     "paths": 1000,
+     "per_seed_success": [
+      0.735,
+      0.715,
+      0.79,
+      0.77,
+      0.73
+     ]
+    },
+    {
+     "x": 17.1,
+     "success": 0.746,
+     "success_lo_hi": [
+      0.7181143096969461,
+      0.7720029250985724
+     ],
+     "fund_failure": 0.359,
+     "paths": 1000,
+     "per_seed_success": [
+      0.725,
+      0.715,
+      0.79,
+      0.77,
+      0.73
+     ]
+    },
+    {
+     "x": 20.0,
+     "success": 0.583,
+     "success_lo_hi": [
+      0.5521794614773657,
+      0.6131852966040489
+     ],
+     "fund_failure": 0.484,
+     "paths": 1000,
+     "per_seed_success": [
+      0.585,
+      0.53,
+      0.6,
+      0.61,
+      0.59
+     ]
+    }
+   ]
+  },
+  "tau15|b": {
+   "case": "tau15",
+   "sit": "b",
+   "label": "credited, tau 15% (legacy RATES Balanced)",
+   "status": "solved",
+   "x_star": 38.5,
+   "x_used": 38.5,
+   "nearest_x": [
+    30,
+    38.5,
+    40
+   ],
+   "extended_below_5": false,
+   "curve": [
+    {
+     "x": 10.0,
+     "success": 1.0,
+     "success_lo_hi": [
+      0.9961732414543059,
+      1.0
+     ],
+     "fund_failure": 0.03,
+     "paths": 1000,
+     "per_seed_success": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "x": 15.0,
+     "success": 1.0,
+     "success_lo_hi": [
+      0.9961732414543059,
+      1.0
+     ],
+     "fund_failure": 0.03,
+     "paths": 1000,
+     "per_seed_success": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "x": 20.0,
+     "success": 0.998,
+     "success_lo_hi": [
+      0.9927371920716791,
+      0.9994513564168096
+     ],
+     "fund_failure": 0.031,
+     "paths": 1000,
+     "per_seed_success": [
+      0.995,
+      1.0,
+      0.995,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "x": 25.0,
+     "success": 0.956,
+     "success_lo_hi": [
+      0.9414482107196687,
+      0.9670617854866581
+     ],
+     "fund_failure": 0.034,
+     "paths": 1000,
+     "per_seed_success": [
+      0.96,
+      0.945,
+      0.965,
+      0.955,
+      0.955
+     ]
+    },
+    {
+     "x": 30.0,
+     "success": 0.911,
+     "success_lo_hi": [
+      0.8917426482731052,
+      0.9271117562023343
+     ],
+     "fund_failure": 0.047,
+     "paths": 1000,
+     "per_seed_success": [
+      0.91,
+      0.89,
+      0.93,
+      0.91,
+      0.915
+     ]
+    },
+    {
+     "x": 38.5,
+     "success": 0.75,
+     "success_lo_hi": [
+      0.7222397195149965,
+      0.7758469012121565
+     ],
+     "fund_failure": 0.117,
+     "paths": 1000,
+     "per_seed_success": [
+      0.71,
+      0.73,
+      0.775,
+      0.795,
+      0.74
+     ]
+    },
+    {
+     "x": 40.0,
+     "success": 0.721,
+     "success_lo_hi": [
+      0.6923963658007438,
+      0.7479122069220593
+     ],
+     "fund_failure": 0.136,
+     "paths": 1000,
+     "per_seed_success": [
+      0.68,
+      0.69,
+      0.745,
+      0.775,
+      0.715
+     ]
+    }
+   ]
+  },
+  "mc_low|a": {
+   "case": "mc_low",
+   "sit": "a",
+   "label": "credited, MC_0/GDP_0 63.6%",
+   "status": "solved",
+   "x_star": 16.56590909090909,
+   "x_used": 16.5,
+   "nearest_x": [
+    15,
+    16.3,
+    16.9
+   ],
+   "extended_below_5": false,
+   "curve": [
+    {
+     "x": 10.0,
+     "success": 0.991,
+     "success_lo_hi": [
+      0.9829841837523917,
+      0.9952579393557367
+     ],
+     "fund_failure": 0.216,
+     "paths": 1000,
+     "per_seed_success": [
+      0.99,
+      0.99,
+      1.0,
+      0.985,
+      0.99
+     ]
+    },
+    {
+     "x": 15.0,
+     "success": 0.829,
+     "success_lo_hi": [
+      0.8044158478934519,
+      0.8510661449834812
+     ],
+     "fund_failure": 0.305,
+     "paths": 1000,
+     "per_seed_success": [
+      0.815,
+      0.8,
+      0.87,
+      0.84,
+      0.82
+     ]
+    },
+    {
+     "x": 16.3,
+     "success": 0.789,
+     "success_lo_hi": [
+      0.7626295061426136,
+      0.8131586274179752
+     ],
+     "fund_failure": 0.323,
+     "paths": 1000,
+     "per_seed_success": [
+      0.775,
+      0.755,
+      0.825,
+      0.815,
+      0.775
+     ]
+    },
+    {
+     "x": 16.9,
+     "success": 0.701,
+     "success_lo_hi": [
+      0.6718992772762379,
+      0.728562365788393
+     ],
+     "fund_failure": 0.399,
+     "paths": 1000,
+     "per_seed_success": [
+      0.69,
+      0.64,
+      0.74,
+      0.745,
+      0.69
+     ]
+    },
+    {
+     "x": 20.0,
+     "success": 0.536,
+     "success_lo_hi": [
+      0.505011804992341,
+      0.566712668392369
+     ],
+     "fund_failure": 0.529,
+     "paths": 1000,
+     "per_seed_success": [
+      0.545,
+      0.47,
+      0.54,
+      0.585,
+      0.54
+     ]
+    }
+   ]
+  },
+  "mc_low|b": {
+   "case": "mc_low",
+   "sit": "b",
+   "label": "credited, MC_0/GDP_0 63.6%",
+   "status": "solved",
+   "x_star": 36.26950354609929,
+   "x_used": 36.2,
+   "nearest_x": [
+    36.5,
+    36.8,
+    40
+   ],
+   "extended_below_5": false,
+   "curve": [
+    {
+     "x": 10.0,
+     "success": 1.0,
+     "success_lo_hi": [
+      0.9961732414543059,
+      1.0
+     ],
+     "fund_failure": 0.031,
+     "paths": 1000,
+     "per_seed_success": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "x": 15.0,
+     "success": 1.0,
+     "success_lo_hi": [
+      0.9961732414543059,
+      1.0
+     ],
+     "fund_failure": 0.031,
+     "paths": 1000,
+     "per_seed_success": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "x": 20.0,
+     "success": 0.998,
+     "success_lo_hi": [
+      0.9927371920716791,
+      0.9994513564168096
+     ],
+     "fund_failure": 0.032,
+     "paths": 1000,
+     "per_seed_success": [
+      0.995,
+      1.0,
+      0.995,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "x": 25.0,
+     "success": 0.948,
+     "success_lo_hi": [
+      0.9324442605433482,
+      0.9601269637997097
+     ],
+     "fund_failure": 0.037,
+     "paths": 1000,
+     "per_seed_success": [
+      0.955,
+      0.935,
+      0.955,
+      0.945,
+      0.95
+     ]
+    },
+    {
+     "x": 30.0,
+     "success": 0.886,
+     "success_lo_hi": [
+      0.8648073993673671,
+      0.9042383430353571
+     ],
+     "fund_failure": 0.052,
+     "paths": 1000,
+     "per_seed_success": [
+      0.89,
+      0.87,
+      0.91,
+      0.875,
+      0.885
+     ]
+    },
+    {
+     "x": 36.5,
+     "success": 0.745,
+     "success_lo_hi": [
+      0.7170834251660178,
+      0.7710414631465922
+     ],
+     "fund_failure": 0.115,
+     "paths": 1000,
+     "per_seed_success": [
+      0.71,
+      0.72,
+      0.765,
+      0.79,
+      0.74
+     ]
+    },
+    {
+     "x": 36.8,
+     "success": 0.743,
+     "success_lo_hi": [
+      0.7150222125546694,
+      0.7691179827921232
+     ],
+     "fund_failure": 0.117,
+     "paths": 1000,
+     "per_seed_success": [
+      0.705,
+      0.715,
+      0.765,
+      0.785,
+      0.745
+     ]
+    },
+    {
+     "x": 40.0,
+     "success": 0.685,
+     "success_lo_hi": [
+      0.6555480064797485,
+      0.7130360928583448
+     ],
+     "fund_failure": 0.152,
+     "paths": 1000,
+     "per_seed_success": [
+      0.66,
+      0.65,
+      0.7,
+      0.735,
+      0.68
+     ]
+    }
+   ]
+  },
+  "mc_high|a": {
+   "case": "mc_high",
+   "sit": "a",
+   "label": "credited, MC_0/GDP_0 175.3%",
+   "status": "solved",
+   "x_star": 16.614772727272726,
+   "x_used": 16.6,
+   "nearest_x": [
+    15,
+    16.4,
+    16.7
+   ],
+   "extended_below_5": false,
+   "curve": [
+    {
+     "x": 10.0,
+     "success": 0.991,
+     "success_lo_hi": [
+      0.9829841837523917,
+      0.9952579393557367
+     ],
+     "fund_failure": 0.214,
+     "paths": 1000,
+     "per_seed_success": [
+      0.99,
+      0.99,
+      1.0,
+      0.985,
+      0.99
+     ]
+    },
+    {
+     "x": 15.0,
+     "success": 0.85,
+     "success_lo_hi": [
+      0.826531341377629,
+      0.8707899276403852
+     ],
+     "fund_failure": 0.29,
+     "paths": 1000,
+     "per_seed_success": [
+      0.84,
+      0.825,
+      0.9,
+      0.85,
+      0.835
+     ]
+    },
+    {
+     "x": 16.4,
+     "success": 0.813,
+     "success_lo_hi": [
+      0.7876522640280523,
+      0.835952185122343
+     ],
+     "fund_failure": 0.31,
+     "paths": 1000,
+     "per_seed_success": [
+      0.795,
+      0.765,
+      0.87,
+      0.825,
+      0.81
+     ]
+    },
+    {
+     "x": 16.7,
+     "success": 0.725,
+     "success_lo_hi": [
+      0.6965038324731362,
+      0.7517741261813015
+     ],
+     "fund_failure": 0.378,
+     "paths": 1000,
+     "per_seed_success": [
+      0.71,
+      0.69,
+      0.755,
+      0.755,
+      0.715
+     ]
+    },
+    {
+     "x": 20.0,
+     "success": 0.553,
+     "success_lo_hi": [
+      0.5220403710571446,
+      0.5835539925370119
+     ],
+     "fund_failure": 0.514,
+     "paths": 1000,
+     "per_seed_success": [
+      0.56,
+      0.485,
+      0.565,
+      0.595,
+      0.56
+     ]
+    }
+   ]
+  },
+  "mc_high|b": {
+   "case": "mc_high",
+   "sit": "b",
+   "label": "credited, MC_0/GDP_0 175.3%",
+   "status": "solved",
+   "x_star": 37.406369426751596,
+   "x_used": 37.4,
+   "nearest_x": [
+    37.6,
+    37.8,
+    40
+   ],
+   "extended_below_5": false,
+   "curve": [
+    {
+     "x": 10.0,
+     "success": 1.0,
+     "success_lo_hi": [
+      0.9961732414543059,
+      1.0
+     ],
+     "fund_failure": 0.031,
+     "paths": 1000,
+     "per_seed_success": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "x": 15.0,
+     "success": 1.0,
+     "success_lo_hi": [
+      0.9961732414543059,
+      1.0
+     ],
+     "fund_failure": 0.031,
+     "paths": 1000,
+     "per_seed_success": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "x": 20.0,
+     "success": 0.998,
+     "success_lo_hi": [
+      0.9927371920716791,
+      0.9994513564168096
+     ],
+     "fund_failure": 0.032,
+     "paths": 1000,
+     "per_seed_success": [
+      0.995,
+      1.0,
+      0.995,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "x": 25.0,
+     "success": 0.954,
+     "success_lo_hi": [
+      0.9391877959265257,
+      0.9653375073139839
+     ],
+     "fund_failure": 0.036,
+     "paths": 1000,
+     "per_seed_success": [
+      0.955,
+      0.945,
+      0.96,
+      0.955,
+      0.955
+     ]
+    },
+    {
+     "x": 30.0,
+     "success": 0.903,
+     "success_lo_hi": [
+      0.883084794281343,
+      0.9198308383308277
+     ],
+     "fund_failure": 0.048,
+     "paths": 1000,
+     "per_seed_success": [
+      0.91,
+      0.89,
+      0.915,
+      0.895,
+      0.905
+     ]
+    },
+    {
+     "x": 37.6,
+     "success": 0.746,
+     "success_lo_hi": [
+      0.7181143096969461,
+      0.7720029250985724
+     ],
+     "fund_failure": 0.122,
+     "paths": 1000,
+     "per_seed_success": [
+      0.705,
+      0.725,
+      0.77,
+      0.79,
+      0.74
+     ]
+    },
+    {
+     "x": 37.8,
+     "success": 0.745,
+     "success_lo_hi": [
+      0.7170834251660178,
+      0.7710414631465922
+     ],
+     "fund_failure": 0.123,
+     "paths": 1000,
+     "per_seed_success": [
+      0.705,
+      0.725,
+      0.77,
+      0.785,
+      0.74
+     ]
+    },
+    {
+     "x": 40.0,
+     "success": 0.706,
+     "success_lo_hi": [
+      0.6770173842901601,
+      0.7334059911890138
+     ],
+     "fund_failure": 0.141,
+     "paths": 1000,
+     "per_seed_success": [
+      0.67,
+      0.67,
+      0.735,
+      0.75,
+      0.705
+     ]
+    }
+   ]
+  },
+  "s_in_high|a": {
+   "case": "s_in_high",
+   "sit": "a",
+   "label": "credited, s_in 41.2% (smaller net)",
+   "status": "solved",
+   "x_star": 16.66590909090909,
+   "x_used": 16.6,
+   "nearest_x": [
+    15,
+    16.4,
+    17.0
+   ],
+   "extended_below_5": false,
+   "curve": [
+    {
+     "x": 10.0,
+     "success": 0.991,
+     "success_lo_hi": [
+      0.9829841837523917,
+      0.9952579393557367
+     ],
+     "fund_failure": 0.216,
+     "paths": 1000,
+     "per_seed_success": [
+      0.99,
+      0.99,
+      1.0,
+      0.985,
+      0.99
+     ]
+    },
+    {
+     "x": 15.0,
+     "success": 0.83,
+     "success_lo_hi": [
+      0.8054659348348435,
+      0.8520084045249984
+     ],
+     "fund_failure": 0.304,
+     "paths": 1000,
+     "per_seed_success": [
+      0.815,
+      0.8,
+      0.87,
+      0.845,
+      0.82
+     ]
+    },
+    {
+     "x": 16.4,
+     "success": 0.789,
+     "success_lo_hi": [
+      0.7626295061426136,
+      0.8131586274179752
+     ],
+     "fund_failure": 0.323,
+     "paths": 1000,
+     "per_seed_success": [
+      0.775,
+      0.755,
+      0.825,
+      0.815,
+      0.775
+     ]
+    },
+    {
+     "x": 17.0,
+     "success": 0.701,
+     "success_lo_hi": [
+      0.6718992772762379,
+      0.728562365788393
+     ],
+     "fund_failure": 0.4,
+     "paths": 1000,
+     "per_seed_success": [
+      0.69,
+      0.64,
+      0.74,
+      0.745,
+      0.69
+     ]
+    },
+    {
+     "x": 20.0,
+     "success": 0.537,
+     "success_lo_hi": [
+      0.5060124887817137,
+      0.5677043310859051
+     ],
+     "fund_failure": 0.528,
+     "paths": 1000,
+     "per_seed_success": [
+      0.545,
+      0.47,
+      0.545,
+      0.585,
+      0.54
+     ]
+    }
+   ]
+  },
+  "s_in_high|b": {
+   "case": "s_in_high",
+   "sit": "b",
+   "label": "credited, s_in 41.2% (smaller net)",
+   "status": "solved",
+   "x_star": 36.316901408450704,
+   "x_used": 36.3,
+   "nearest_x": [
+    36.5,
+    36.7,
+    40
+   ],
+   "extended_below_5": false,
+   "curve": [
+    {
+     "x": 10.0,
+     "success": 1.0,
+     "success_lo_hi": [
+      0.9961732414543059,
+      1.0
+     ],
+     "fund_failure": 0.031,
+     "paths": 1000,
+     "per_seed_success": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "x": 15.0,
+     "success": 1.0,
+     "success_lo_hi": [
+      0.9961732414543059,
+      1.0
+     ],
+     "fund_failure": 0.031,
+     "paths": 1000,
+     "per_seed_success": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "x": 20.0,
+     "success": 0.998,
+     "success_lo_hi": [
+      0.9927371920716791,
+      0.9994513564168096
+     ],
+     "fund_failure": 0.032,
+     "paths": 1000,
+     "per_seed_success": [
+      0.995,
+      1.0,
+      0.995,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "x": 25.0,
+     "success": 0.949,
+     "success_lo_hi": [
+      0.9335645135187587,
+      0.9609990573072078
+     ],
+     "fund_failure": 0.036,
+     "paths": 1000,
+     "per_seed_success": [
+      0.955,
+      0.94,
+      0.955,
+      0.945,
+      0.95
+     ]
+    },
+    {
+     "x": 30.0,
+     "success": 0.888,
+     "success_lo_hi": [
+      0.8669499761461334,
+      0.9060804592224079
+     ],
+     "fund_failure": 0.052,
+     "paths": 1000,
+     "per_seed_success": [
+      0.89,
+      0.875,
+      0.915,
+      0.875,
+      0.885
+     ]
+    },
+    {
+     "x": 36.5,
+     "success": 0.746,
+     "success_lo_hi": [
+      0.7181143096969461,
+      0.7720029250985724
+     ],
+     "fund_failure": 0.117,
+     "paths": 1000,
+     "per_seed_success": [
+      0.71,
+      0.725,
+      0.765,
+      0.79,
+      0.74
+     ]
+    },
+    {
+     "x": 36.7,
+     "success": 0.745,
+     "success_lo_hi": [
+      0.7170834251660178,
+      0.7710414631465922
+     ],
+     "fund_failure": 0.117,
+     "paths": 1000,
+     "per_seed_success": [
+      0.71,
+      0.715,
+      0.765,
+      0.79,
+      0.745
+     ]
+    },
+    {
+     "x": 40.0,
+     "success": 0.682,
+     "success_lo_hi": [
+      0.6524865704087802,
+      0.7101204894805871
+     ],
+     "fund_failure": 0.151,
+     "paths": 1000,
+     "per_seed_success": [
+      0.66,
+      0.65,
+      0.695,
+      0.725,
+      0.68
+     ]
+    }
+   ]
+  },
+  "s_in_low|a": {
+   "case": "s_in_low",
+   "sit": "a",
+   "label": "credited, s_in 11.6% (larger net)",
+   "status": "solved",
+   "x_star": 16.798924731182797,
+   "x_used": 16.7,
+   "nearest_x": [
+    15,
+    16.4,
+    17.1
+   ],
+   "extended_below_5": false,
+   "curve": [
+    {
+     "x": 10.0,
+     "success": 0.991,
+     "success_lo_hi": [
+      0.9829841837523917,
+      0.9952579393557367
+     ],
+     "fund_failure": 0.215,
+     "paths": 1000,
+     "per_seed_success": [
+      0.99,
+      0.99,
+      1.0,
+      0.985,
+      0.99
+     ]
+    },
+    {
+     "x": 15.0,
+     "success": 0.836,
+     "success_lo_hi": [
+      0.8117726058321529,
+      0.8576558124251404
+     ],
+     "fund_failure": 0.3,
+     "paths": 1000,
+     "per_seed_success": [
+      0.825,
+      0.805,
+      0.875,
+      0.845,
+      0.83
+     ]
+    },
+    {
+     "x": 16.4,
+     "success": 0.803,
+     "success_lo_hi": [
+      0.7772091458813424,
+      0.826471838439967
+     ],
+     "fund_failure": 0.318,
+     "paths": 1000,
+     "per_seed_success": [
+      0.79,
+      0.765,
+      0.85,
+      0.82,
+      0.79
+     ]
+    },
+    {
+     "x": 17.1,
+     "success": 0.71,
+     "success_lo_hi": [
+      0.6811147961965298,
+      0.7372779652142787
+     ],
+     "fund_failure": 0.398,
+     "paths": 1000,
+     "per_seed_success": [
+      0.695,
+      0.655,
+      0.74,
+      0.75,
+      0.71
+     ]
+    },
+    {
+     "x": 20.0,
+     "success": 0.539,
+     "success_lo_hi": [
+      0.5080142292075353,
+      0.5696872836259007
+     ],
+     "fund_failure": 0.525,
+     "paths": 1000,
+     "per_seed_success": [
+      0.55,
+      0.475,
+      0.545,
+      0.575,
+      0.55
+     ]
+    }
+   ]
+  },
+  "s_in_low|b": {
+   "case": "s_in_low",
+   "sit": "b",
+   "label": "credited, s_in 11.6% (larger net)",
+   "status": "solved",
+   "x_star": 36.5687074829932,
+   "x_used": 36.5,
+   "nearest_x": [
+    36.8,
+    37.1,
+    40
+   ],
+   "extended_below_5": false,
+   "curve": [
+    {
+     "x": 10.0,
+     "success": 1.0,
+     "success_lo_hi": [
+      0.9961732414543059,
+      1.0
+     ],
+     "fund_failure": 0.031,
+     "paths": 1000,
+     "per_seed_success": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "x": 15.0,
+     "success": 1.0,
+     "success_lo_hi": [
+      0.9961732414543059,
+      1.0
+     ],
+     "fund_failure": 0.031,
+     "paths": 1000,
+     "per_seed_success": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "x": 20.0,
+     "success": 0.998,
+     "success_lo_hi": [
+      0.9927371920716791,
+      0.9994513564168096
+     ],
+     "fund_failure": 0.032,
+     "paths": 1000,
+     "per_seed_success": [
+      0.995,
+      1.0,
+      0.995,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "x": 25.0,
+     "success": 0.952,
+     "success_lo_hi": [
+      0.9369339112161272,
+      0.9636066990585652
+     ],
+     "fund_failure": 0.035,
+     "paths": 1000,
+     "per_seed_success": [
+      0.955,
+      0.945,
+      0.96,
+      0.945,
+      0.955
+     ]
+    },
+    {
+     "x": 30.0,
+     "success": 0.892,
+     "success_lo_hi": [
+      0.8712410197340538,
+      0.9097588015661221
+     ],
+     "fund_failure": 0.049,
+     "paths": 1000,
+     "per_seed_success": [
+      0.89,
+      0.88,
+      0.915,
+      0.875,
+      0.9
+     ]
+    },
+    {
+     "x": 36.8,
+     "success": 0.745,
+     "success_lo_hi": [
+      0.7170834251660178,
+      0.7710414631465922
+     ],
+     "fund_failure": 0.122,
+     "paths": 1000,
+     "per_seed_success": [
+      0.705,
+      0.725,
+      0.77,
+      0.785,
+      0.74
+     ]
+    },
+    {
+     "x": 37.1,
+     "success": 0.744,
+     "success_lo_hi": [
+      0.7160527263556572,
+      0.7700798154740441
+     ],
+     "fund_failure": 0.122,
+     "paths": 1000,
+     "per_seed_success": [
+      0.71,
+      0.71,
+      0.765,
+      0.79,
+      0.745
+     ]
+    },
+    {
+     "x": 40.0,
+     "success": 0.691,
+     "success_lo_hi": [
+      0.6616750357388649,
+      0.7188631424966799
+     ],
+     "fund_failure": 0.15,
+     "paths": 1000,
+     "per_seed_success": [
+      0.67,
+      0.655,
+      0.71,
+      0.725,
+      0.695
+     ]
+    }
+   ]
+  },
+  "corner_low|a": {
+   "case": "corner_low",
+   "sit": "a",
+   "label": "low corner (tau 4%, MC 63.6%, s_in 41.2%: smallest net levy)",
+   "status": "solved",
+   "x_star": 16.55909090909091,
+   "x_used": 16.5,
+   "nearest_x": [
+    15,
+    16.3,
+    16.9
+   ],
+   "extended_below_5": false,
+   "curve": [
+    {
+     "x": 10.0,
+     "success": 0.99,
+     "success_lo_hi": [
+      0.9816905310453642,
+      0.9945592455798556
+     ],
+     "fund_failure": 0.216,
+     "paths": 1000,
+     "per_seed_success": [
+      0.99,
+      0.99,
+      1.0,
+      0.98,
+      0.99
+     ]
+    },
+    {
+     "x": 15.0,
+     "success": 0.826,
+     "success_lo_hi": [
+      0.8012673035282363,
+      0.8482376498999711
+     ],
+     "fund_failure": 0.305,
+     "paths": 1000,
+     "per_seed_success": [
+      0.81,
+      0.795,
+      0.87,
+      0.84,
+      0.815
+     ]
+    },
+    {
+     "x": 16.3,
+     "success": 0.788,
+     "success_lo_hi": [
+      0.7615898392030916,
+      0.8122059478745886
+     ],
+     "fund_failure": 0.323,
+     "paths": 1000,
+     "per_seed_success": [
+      0.77,
+      0.755,
+      0.825,
+      0.815,
+      0.775
+     ]
+    },
+    {
+     "x": 16.9,
+     "success": 0.7,
+     "success_lo_hi": [
+      0.6708761388477603,
+      0.7275931577339619
+     ],
+     "fund_failure": 0.403,
+     "paths": 1000,
+     "per_seed_success": [
+      0.69,
+      0.64,
+      0.735,
+      0.745,
+      0.69
+     ]
+    },
+    {
+     "x": 20.0,
+     "success": 0.534,
+     "success_lo_hi": [
+      0.5030108099881843,
+      0.5647289704307086
+     ],
+     "fund_failure": 0.534,
+     "paths": 1000,
+     "per_seed_success": [
+      0.545,
+      0.465,
+      0.54,
+      0.58,
+      0.54
+     ]
+    }
+   ]
+  },
+  "corner_low|b": {
+   "case": "corner_low",
+   "sit": "b",
+   "label": "low corner (tau 4%, MC 63.6%, s_in 41.2%: smallest net levy)",
+   "status": "solved",
+   "x_star": 36.17464788732394,
+   "x_used": 36.1,
+   "nearest_x": [
+    36.4,
+    36.7,
+    40
+   ],
+   "extended_below_5": false,
+   "curve": [
+    {
+     "x": 10.0,
+     "success": 1.0,
+     "success_lo_hi": [
+      0.9961732414543059,
+      1.0
+     ],
+     "fund_failure": 0.031,
+     "paths": 1000,
+     "per_seed_success": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "x": 15.0,
+     "success": 1.0,
+     "success_lo_hi": [
+      0.9961732414543059,
+      1.0
+     ],
+     "fund_failure": 0.031,
+     "paths": 1000,
+     "per_seed_success": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "x": 20.0,
+     "success": 0.998,
+     "success_lo_hi": [
+      0.9927371920716791,
+      0.9994513564168096
+     ],
+     "fund_failure": 0.032,
+     "paths": 1000,
+     "per_seed_success": [
+      0.995,
+      1.0,
+      0.995,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "x": 25.0,
+     "success": 0.948,
+     "success_lo_hi": [
+      0.9324442605433482,
+      0.9601269637997097
+     ],
+     "fund_failure": 0.037,
+     "paths": 1000,
+     "per_seed_success": [
+      0.955,
+      0.935,
+      0.955,
+      0.945,
+      0.95
+     ]
+    },
+    {
+     "x": 30.0,
+     "success": 0.887,
+     "success_lo_hi": [
+      0.8658784470701341,
+      0.9051596418154987
+     ],
+     "fund_failure": 0.052,
+     "paths": 1000,
+     "per_seed_success": [
+      0.89,
+      0.87,
+      0.91,
+      0.88,
+      0.885
+     ]
+    },
+    {
+     "x": 36.4,
+     "success": 0.745,
+     "success_lo_hi": [
+      0.7170834251660178,
+      0.7710414631465922
+     ],
+     "fund_failure": 0.115,
+     "paths": 1000,
+     "per_seed_success": [
+      0.71,
+      0.72,
+      0.765,
+      0.79,
+      0.74
+     ]
+    },
+    {
+     "x": 36.7,
+     "success": 0.743,
+     "success_lo_hi": [
+      0.7150222125546694,
+      0.7691179827921232
+     ],
+     "fund_failure": 0.117,
+     "paths": 1000,
+     "per_seed_success": [
+      0.705,
+      0.715,
+      0.765,
+      0.785,
+      0.745
+     ]
+    },
+    {
+     "x": 40.0,
+     "success": 0.684,
+     "success_lo_hi": [
+      0.6545273747442284,
+      0.7120643781109564
+     ],
+     "fund_failure": 0.154,
+     "paths": 1000,
+     "per_seed_success": [
+      0.655,
+      0.65,
+      0.7,
+      0.735,
+      0.68
+     ]
+    }
+   ]
+  },
+  "corner_high|a": {
+   "case": "corner_high",
+   "sit": "a",
+   "label": "high corner (tau 15%, MC 175.3%, s_in 11.6%: largest net levy)",
+   "status": "solved",
+   "x_star": 19.506086956521738,
+   "x_used": 19.5,
+   "nearest_x": [
+    18.6,
+    19.2,
+    20
+   ],
+   "extended_below_5": false,
+   "curve": [
+    {
+     "x": 10.0,
+     "success": 0.997,
+     "success_lo_hi": [
+      0.9912169858787878,
+      0.9989792161267923
+     ],
+     "fund_failure": 0.202,
+     "paths": 1000,
+     "per_seed_success": [
+      0.995,
+      1.0,
+      1.0,
+      0.995,
+      0.995
+     ]
+    },
+    {
+     "x": 15.0,
+     "success": 0.933,
+     "success_lo_hi": [
+      0.9157879466084792,
+      0.9468980804909498
+     ],
+     "fund_failure": 0.231,
+     "paths": 1000,
+     "per_seed_success": [
+      0.925,
+      0.93,
+      0.96,
+      0.935,
+      0.915
+     ]
+    },
+    {
+     "x": 18.6,
+     "success": 0.799,
+     "success_lo_hi": [
+      0.7730388132545092,
+      0.8226727851351658
+     ],
+     "fund_failure": 0.317,
+     "paths": 1000,
+     "per_seed_success": [
+      0.78,
+      0.755,
+      0.84,
+      0.825,
+      0.795
+     ]
+    },
+    {
+     "x": 19.2,
+     "success": 0.794,
+     "success_lo_hi": [
+      0.7678312569285212,
+      0.8179186090466107
+     ],
+     "fund_failure": 0.319,
+     "paths": 1000,
+     "per_seed_success": [
+      0.775,
+      0.755,
+      0.825,
+      0.82,
+      0.795
+     ]
+    },
+    {
+     "x": 20.0,
+     "success": 0.679,
+     "success_lo_hi": [
+      0.6494265059866434,
+      0.7072035144539982
+     ],
+     "fund_failure": 0.403,
+     "paths": 1000,
+     "per_seed_success": [
+      0.675,
+      0.625,
+      0.71,
+      0.715,
+      0.67
+     ]
+    }
+   ]
+  },
+  "corner_high|b": {
+   "case": "corner_high",
+   "sit": "b",
+   "label": "high corner (tau 15%, MC 175.3%, s_in 11.6%: largest net levy)",
+   "status": "solved",
+   "x_star": 41.5,
+   "x_used": 41.5,
+   "nearest_x": [
+    40,
+    41.3,
+    41.5
+   ],
+   "extended_below_5": false,
+   "curve": [
+    {
+     "x": 10.0,
+     "success": 1.0,
+     "success_lo_hi": [
+      0.9961732414543059,
+      1.0
+     ],
+     "fund_failure": 0.03,
+     "paths": 1000,
+     "per_seed_success": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "x": 15.0,
+     "success": 1.0,
+     "success_lo_hi": [
+      0.9961732414543059,
+      1.0
+     ],
+     "fund_failure": 0.03,
+     "paths": 1000,
+     "per_seed_success": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "x": 20.0,
+     "success": 0.999,
+     "success_lo_hi": [
+      0.9943574413400738,
+      0.9998234536313233
+     ],
+     "fund_failure": 0.03,
+     "paths": 1000,
+     "per_seed_success": [
+      0.995,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "x": 25.0,
+     "success": 0.967,
+     "success_lo_hi": [
+      0.9540187354146313,
+      0.9764070721036903
+     ],
+     "fund_failure": 0.032,
+     "paths": 1000,
+     "per_seed_success": [
+      0.96,
+      0.965,
+      0.97,
+      0.97,
+      0.97
+     ]
+    },
+    {
+     "x": 30.0,
+     "success": 0.933,
+     "success_lo_hi": [
+      0.9157879466084792,
+      0.9468980804909498
+     ],
+     "fund_failure": 0.039,
+     "paths": 1000,
+     "per_seed_success": [
+      0.945,
+      0.915,
+      0.95,
+      0.925,
+      0.93
+     ]
+    },
+    {
+     "x": 40.0,
+     "success": 0.767,
+     "success_lo_hi": [
+      0.7398071299986606,
+      0.7921493809379387
+     ],
+     "fund_failure": 0.112,
+     "paths": 1000,
+     "per_seed_success": [
+      0.745,
+      0.735,
+      0.795,
+      0.805,
+      0.755
+     ]
+    },
+    {
+     "x": 41.3,
+     "success": 0.752,
+     "success_lo_hi": [
+      0.7243035577995436,
+      0.7777677558934266
+     ],
+     "fund_failure": 0.116,
+     "paths": 1000,
+     "per_seed_success": [
+      0.73,
+      0.73,
+      0.77,
+      0.785,
+      0.745
+     ]
+    },
+    {
+     "x": 41.5,
+     "success": 0.75,
+     "success_lo_hi": [
+      0.7222397195149965,
+      0.7758469012121565
+     ],
+     "fund_failure": 0.117,
+     "paths": 1000,
+     "per_seed_success": [
+      0.725,
+      0.725,
+      0.765,
+      0.79,
+      0.745
+     ]
+    },
+    {
+     "x": 60.0,
+     "success": 0.511,
+     "success_lo_hi": [
+      0.4800349631929444,
+      0.5418808481190504
+     ],
+     "fund_failure": 0.274,
+     "paths": 1000,
+     "per_seed_success": [
+      0.515,
+      0.455,
+      0.53,
+      0.515,
+      0.54
+     ]
+    }
+   ]
+  },
+  "no_levy|a": {
+   "case": "no_levy",
+   "sit": "a",
+   "label": "no levy",
+   "status": "solved",
+   "x_star": 16.937404580152673,
+   "x_used": 16.9,
+   "nearest_x": [
+    15,
+    16.1,
+    16.6
+   ],
+   "extended_below_5": false,
+   "curve": [
+    {
+     "x": 10.0,
+     "success": 0.987,
+     "success_lo_hi": [
+      0.9778855575343942,
+      0.9923871796420997
+     ],
+     "fund_failure": 0.216,
+     "paths": 1000,
+     "per_seed_success": [
+      0.99,
+      0.99,
+      0.995,
+      0.975,
+      0.985
+     ]
+    },
+    {
+     "x": 15.0,
+     "success": 0.816,
+     "success_lo_hi": [
+      0.7907901790055152,
+      0.8387913095936059
+     ],
+     "fund_failure": 0.314,
+     "paths": 1000,
+     "per_seed_success": [
+      0.8,
+      0.775,
+      0.865,
+      0.83,
+      0.81
+     ]
+    },
+    {
+     "x": 16.1,
+     "success": 0.781,
+     "success_lo_hi": [
+      0.7543184068874955,
+      0.8055309548098244
+     ],
+     "fund_failure": 0.334,
+     "paths": 1000,
+     "per_seed_success": [
+      0.77,
+      0.745,
+      0.825,
+      0.8,
+      0.765
+     ]
+    },
+    {
+     "x": 16.6,
+     "success": 0.776,
+     "success_lo_hi": [
+      0.7491310657571941,
+      0.8007565635255827
+     ],
+     "fund_failure": 0.335,
+     "paths": 1000,
+     "per_seed_success": [
+      0.77,
+      0.745,
+      0.815,
+      0.79,
+      0.76
+     ]
+    },
+    {
+     "x": 20.0,
+     "success": 0.514,
+     "success_lo_hi": [
+      0.48302810618302305,
+      0.5448647445776975
+     ],
+     "fund_failure": 0.54,
+     "paths": 1000,
+     "per_seed_success": [
+      0.52,
+      0.44,
+      0.525,
+      0.565,
+      0.52
+     ]
+    }
+   ]
+  },
+  "no_levy|b": {
+   "case": "no_levy",
+   "sit": "b",
+   "label": "no levy",
+   "status": "solved",
+   "x_star": 35.7726618705036,
+   "x_used": 35.7,
+   "nearest_x": [
+    35.9,
+    36.4,
+    40
+   ],
+   "extended_below_5": false,
+   "curve": [
+    {
+     "x": 10.0,
+     "success": 1.0,
+     "success_lo_hi": [
+      0.9961732414543059,
+      1.0
+     ],
+     "fund_failure": 0.031,
+     "paths": 1000,
+     "per_seed_success": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "x": 15.0,
+     "success": 1.0,
+     "success_lo_hi": [
+      0.9961732414543059,
+      1.0
+     ],
+     "fund_failure": 0.031,
+     "paths": 1000,
+     "per_seed_success": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "x": 20.0,
+     "success": 0.998,
+     "success_lo_hi": [
+      0.9927371920716791,
+      0.9994513564168096
+     ],
+     "fund_failure": 0.032,
+     "paths": 1000,
+     "per_seed_success": [
+      0.995,
+      1.0,
+      0.995,
+      1.0,
+      1.0
+     ]
+    },
+    {
+     "x": 25.0,
+     "success": 0.943,
+     "success_lo_hi": [
+      0.9268629321988295,
+      0.9557465597296855
+     ],
+     "fund_failure": 0.039,
+     "paths": 1000,
+     "per_seed_success": [
+      0.945,
+      0.935,
+      0.955,
+      0.935,
+      0.945
+     ]
+    },
+    {
+     "x": 30.0,
+     "success": 0.886,
+     "success_lo_hi": [
+      0.8648073993673671,
+      0.9042383430353571
+     ],
+     "fund_failure": 0.053,
+     "paths": 1000,
+     "per_seed_success": [
+      0.88,
+      0.865,
+      0.905,
+      0.885,
+      0.895
+     ]
+    },
+    {
+     "x": 35.9,
+     "success": 0.747,
+     "success_lo_hi": [
+      0.7191453806671427,
+      0.7729642006112843
+     ],
+     "fund_failure": 0.117,
+     "paths": 1000,
+     "per_seed_success": [
+      0.71,
+      0.72,
+      0.77,
+      0.79,
+      0.745
+     ]
+    },
+    {
+     "x": 36.4,
+     "success": 0.739,
+     "success_lo_hi": [
+      0.7109019934778632,
+      0.765268815937295
+     ],
+     "fund_failure": 0.119,
+     "paths": 1000,
+     "per_seed_success": [
+      0.695,
+      0.71,
+      0.765,
+      0.78,
+      0.745
+     ]
+    },
+    {
+     "x": 40.0,
+     "success": 0.674,
+     "success_lo_hi": [
+      0.6443294192446698,
+      0.7023388687814287
+     ],
+     "fund_failure": 0.157,
+     "paths": 1000,
+     "per_seed_success": [
+      0.64,
+      0.64,
+      0.69,
+      0.73,
+      0.67
+     ]
+    }
+   ]
+  }
+ }
+}

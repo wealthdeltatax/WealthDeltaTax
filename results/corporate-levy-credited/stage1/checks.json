@@ -1,0 +1,40 @@
+{
+ "neutral": {
+  "a": {
+   "this_run": {
+    "x": 23.7,
+    "political_failures": 236,
+    "fund_failures": 2,
+    "paths": 1000
+   },
+   "stored_268c": {
+    "x": 23.7,
+    "political_failures": 236,
+    "fund_failures": 2
+   },
+   "differences": 0
+  },
+  "b": {
+   "this_run": {
+    "x": 49.4,
+    "political_failures": 193,
+    "fund_failures": 0,
+    "paths": 1000
+   },
+   "stored_268c": {
+    "x": 49.4,
+    "political_failures": 193,
+    "fund_failures": 0
+   },
+   "differences": 0
+  }
+ },
+ "differences": 0,
+ "wiring": {
+  "net_equals_70pct_of_gross": true,
+  "credit_plus_net_equals_gross": true,
+  "gross_mean_pct_gdp": 0.1996603311090012,
+  "net_mean_pct_gdp": 0.13976223177630084,
+  "zero_share_of_path_years": 0.28
+ }
+}
