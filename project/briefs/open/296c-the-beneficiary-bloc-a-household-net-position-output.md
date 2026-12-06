@@ -52,11 +52,11 @@ Whether the fund's retained transfer counts in a household's position: leave it 
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1. M16 row in `metrics.md`; `support.bloc` and `support.first_pass` (append-only, `core/support.py` 290 of 520 lines) with four tests in `test_support.py` (245 of 300). No existing code changed.
-- **Next:** S2: `results/beneficiary-bloc/run.py` (from 287c's driver: `cs.core`, `hk.PHI`, names), `tables.py`, `.github/workflows/beneficiary-bloc.yml`, a smoke run, then 200 paths with `[run]`.
+- **Done:** S1 and S2 (driver, tables and caller pushed; 200-path run 47671173519 started, not read). M16 row in `metrics.md`; `support.bloc` and `support.first_pass` (append-only, `core/support.py` 290 of 520 lines) with four tests in `test_support.py` (245 of 300). No existing code changed.
+- **Next:** S3: read study run 47671173519 (200 paths, seed 20261118; `gh run view 47671173519 --log > run.log`, `python -I project/tools/decode_read.py run.log outdir`). A failure is read from the log and fixed (a failed run is a reason to rerun). Then dispatch the 1,000-path run: `--paths 1000 --seeds 20261118,20261119,20261120` (workflow inputs `paths`, `seeds`).
 - **Decisions:** (author, 2026-12-06) build as briefed; also report the first year half the households save at least half their old tax bill ("half" in `support.bloc`). The bloc is computed in the study driver from `raw`, not as a new `GROUPS` member (a fifth group changes `test_groups` and the legacy digest). `outputs.yml` is not changed: no manifest id is produced.
 - **Gotchas:** non-payer households in a decile all have that decile's saving (pack limit), so the bloc is about the non-payer share from the first retirement. WDT enters in base-year pounds (divide by `fl['idx']`).
 - **Not run:** unit tests (Actions only; `standard-checks` on the pull request).
-- **State:** pushed with this block.
+- **State:** pushed. Unverified: the driver and tables were never run (Actions only): the first read may show a shape or name error.
 - **Resume:** branch `code/296-beneficiary-bloc`, first action `git fetch origin main`
 <!-- progress:end -->
