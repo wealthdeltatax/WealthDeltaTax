@@ -15,7 +15,7 @@ s_in = I-D7f / 100. The household WDT on the inside holders' gain is already in 
 issuance are not modelled. `g` is the pack's real capital return, not an equity price return (corporate-levy.md).
 
 TRANCHE (293c): native share n (I-D7j) is attributed and credited at tau_0; the foreign rest f = 1 - n pays tau_f (I-D7g) on the attributed share a (I-D7i) and tau_h = ratio (I-D7h) x tau_f on the
-unattributed, tau_h <= tau_m. net = f (a tau_f + (1 - a) tau_h) U, credit = n tau_0 U, gross = credit + net (tau_prov = gross / U is an output), U = 100 m max(g, 0) / (1 + gdp_g).
+unattributed, tau_h <= tau_m. net = f (a tau_f + (1 - a) tau_h) U, credit = n tau_0 U, gross = credit + net (tau_prov = gross / U is an output), U = 100*m*max(g, 0) / (1 + gdp_g).
 """
 import numpy as np
 
