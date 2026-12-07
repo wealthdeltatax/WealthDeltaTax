@@ -11,7 +11,7 @@
  "seed": 20261118,
  "checks": {
   "inputs": {
-   "inputs.json": "54f204b0d9cadfdf8fa538cc883784e5b73dce4c00a130adf0f586ca01401a7f",
+   "inputs.json": "e89874f74f898d92112efa2e59f9145b33da9189133e2598be1f9578677f559e",
    "legacy_digest.json": "9bdce7d620fa5428198ed097d2063fd29a5654600d7de64dab8babfb8863de03"
   },
   "legacy": {

@@ -1,5 +1,5 @@
 {
- "count": 330,
+ "count": 338,
  "inputs": [
   {
    "central": 5.94,
@@ -2149,6 +2149,102 @@
    "nulls": {},
    "sources": [],
    "unit": "elasticity"
+  },
+  {
+   "central": 1.2,
+   "coverage": "UK",
+   "high": 1.5,
+   "id": "I-C1a",
+   "input": "Elasticity `eps` of income tax receipts to GDP, around the trend (C1; comparator, `model-specs/comparator.md`)",
+   "judgement": true,
+   "low": 1,
+   "nulls": {},
+   "sources": [],
+   "unit": "elasticity"
+  },
+  {
+   "central": 1,
+   "coverage": "UK",
+   "high": 1.1,
+   "id": "I-C1b",
+   "input": "Elasticity `eps` of National Insurance receipts to GDP, around the trend (C1; comparator)",
+   "judgement": true,
+   "low": 0.9,
+   "nulls": {},
+   "sources": [],
+   "unit": "elasticity"
+  },
+  {
+   "central": 1,
+   "coverage": "UK",
+   "high": 1.1,
+   "id": "I-C1c",
+   "input": "Elasticity `eps` of VAT receipts to GDP, around the trend (C1; comparator)",
+   "judgement": true,
+   "low": 0.9,
+   "nulls": {},
+   "sources": [],
+   "unit": "elasticity"
+  },
+  {
+   "central": 1.5,
+   "coverage": "UK",
+   "high": 2,
+   "id": "I-C1d",
+   "input": "Elasticity `eps` of corporation tax receipts to GDP, around the trend (C1; comparator)",
+   "judgement": true,
+   "low": 1,
+   "nulls": {},
+   "sources": [],
+   "unit": "elasticity"
+  },
+  {
+   "central": 0.3,
+   "coverage": "UK",
+   "high": 0.6,
+   "id": "I-C1e",
+   "input": "Elasticity `eps` of business rates receipts to GDP, around the trend (C1; comparator)",
+   "judgement": true,
+   "low": 0,
+   "nulls": {},
+   "sources": [],
+   "unit": "elasticity"
+  },
+  {
+   "central": 0.2,
+   "coverage": "UK",
+   "high": 0.5,
+   "id": "I-C1f",
+   "input": "Elasticity `eps` of council tax receipts to GDP, around the trend (C1; comparator)",
+   "judgement": true,
+   "low": 0,
+   "nulls": {},
+   "sources": [],
+   "unit": "elasticity"
+  },
+  {
+   "central": 1.5,
+   "coverage": "UK",
+   "high": 3,
+   "id": "I-C2a",
+   "input": "Ageing drift of public spending in the comparator (C2; swept, never a forecast)",
+   "judgement": true,
+   "low": 0,
+   "nulls": {},
+   "sources": [],
+   "unit": "pp of GDP per decade"
+  },
+  {
+   "central": 2.5,
+   "coverage": "UK",
+   "high": 5,
+   "id": "I-C2b",
+   "input": "Fall of the labour share, eroding income tax and National Insurance receipts in the comparator (C2; swept, never a forecast)",
+   "judgement": true,
+   "low": 0,
+   "nulls": {},
+   "sources": [],
+   "unit": "percent per decade"
   },
   {
    "central": 11,

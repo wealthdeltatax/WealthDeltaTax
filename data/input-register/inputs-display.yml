@@ -348,3 +348,11 @@ inputs:
   I-H2a8: {unit: pct, decimals: 1, display_unit: "% of households in the decile", scale: 1}
   I-H2a9: {unit: pct, decimals: 1, display_unit: "% of households in the decile", scale: 1}
   I-H2a10: {unit: pct, decimals: 1, display_unit: "% of households in the decile", scale: 1}
+  I-C1a: {unit: ratio, decimals: 1, display_unit: "elasticity", scale: 1}
+  I-C1b: {unit: ratio, decimals: 1, display_unit: "elasticity", scale: 1}
+  I-C1c: {unit: ratio, decimals: 1, display_unit: "elasticity", scale: 1}
+  I-C1d: {unit: ratio, decimals: 1, display_unit: "elasticity", scale: 1}
+  I-C1e: {unit: ratio, decimals: 1, display_unit: "elasticity", scale: 1}
+  I-C1f: {unit: ratio, decimals: 1, display_unit: "elasticity", scale: 1}
+  I-C2a: {unit: ratio, decimals: 1, display_unit: "pp of GDP per decade", scale: 1}
+  I-C2b: {unit: ratio, decimals: 1, display_unit: "% per decade", scale: 1}
