@@ -32,3 +32,8 @@ Three unexplained results: (1) fund failure and political failure jump 7 and 9 p
 
 ## Out of scope
 Fixing a defect found (the guru briefs it), the levy ramp, the cost rule (304c).
+
+<!-- progress:start -->
+- S1 done: drivers, tables and workflow pushed on `code/307-pace-rule-anomalies`. Run 47816931264 (stages jump, trace, payers, n60): started, not read.
+- S2 to do: read the run, write `results/pace-rule-anomalies/report.md` and `tables.md`, classify the three findings, change report, PR.
+<!-- progress:end -->
