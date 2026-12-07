@@ -1,0 +1,26 @@
+{
+ "brief": "294c",
+ "stage": "3a",
+ "commit": "b852fd46",
+ "seeds": [
+  20261118,
+  20261119,
+  20261120
+ ],
+ "paths": [
+  0,
+  1000
+ ],
+ "x": [
+  10,
+  20
+ ],
+ "p2": [
+  "register",
+  1.0
+ ],
+ "schedules": 91,
+ "cells": 1092,
+ "source": "results/relaxed-cap/stage2-run47671677247/solve.csv",
+ "wall_s": 6789
+}

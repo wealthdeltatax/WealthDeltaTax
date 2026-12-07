@@ -1,0 +1,55 @@
+{
+ "a_1.1_0.04_0.5_1.0": {
+  "strict": {
+   "M2_short": 1.6936033107931836,
+   "success": 1.0,
+   "fund_failure": 0.0,
+   "years_six_median": 75.0,
+   "M2_dec10": 2.150240298509962
+  },
+  "relative": {
+   "M2_short": 1.6936033107931836,
+   "success": 1.0,
+   "fund_failure": 0.0,
+   "years_six_median": 75.0,
+   "M2_dec10": 2.150240298509962
+  },
+  "same": true
+ },
+ "b_0.9_0.04_0.5_1.0": {
+  "strict": {
+   "M2_short": 1.8079661311826423,
+   "success": 1.0,
+   "fund_failure": 0.0,
+   "years_six_median": 65.0,
+   "M2_dec10": 2.3827524287999466
+  },
+  "relative": {
+   "M2_short": 1.8079661311826423,
+   "success": 1.0,
+   "fund_failure": 0.0,
+   "years_six_median": 65.0,
+   "M2_dec10": 2.3827524287999466
+  },
+  "same": true
+ },
+ "a_1.0_0.2_0.25_4.0": {
+  "strict": {
+   "M2_short": 4.626263868848014,
+   "success": 1.0,
+   "fund_failure": 0.005,
+   "years_six_median": 81.0,
+   "M2_dec10": 4.784708459564919
+  },
+  "relative": {
+   "M2_short": 4.626263868848014,
+   "success": 1.0,
+   "fund_failure": 0.005,
+   "years_six_median": 81.0,
+   "M2_dec10": 4.784708459564919
+  },
+  "same": true
+ },
+ "commit": "b852fd46",
+ "stop": []
+}
