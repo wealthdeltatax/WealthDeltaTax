@@ -58,3 +58,10 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Suggest: say so in the guide, or make `decode_read.py` split by job name.
 - Status: open (one entry)
 
+
+### 2026-12-07 · 311c · code
+- Instruction: `AGENTS.md`, Runs ("a study starts on a push whose head commit message contains [run]") and Finishing a brief ("`standard-checks` starts by itself" on the pull request).
+- Happened: on `code/311-economic-effect-scenarios` (rebased on main, force-pushed with lease, draft pull request 95 opened) no push or pull_request event started any run: three pushes, two with `[run]` in the head commit (407df3b5 and the one after), and the pull request open produced no workflow run, not even a skipped one. A hand dispatch of `model-checks.yml --ref <branch>` worked (47903387593). `effects-stage-one.yml` is not registered (`actions/workflows`), and a study workflow that is not on main cannot be dispatched.
+- Cost: the study run of 311c could not be started from the session; about 15 minutes of checking.
+- Suggest: the guru or web checks why events from this branch are not delivered (draft pull request? the force push? a delay); if nothing else, the guru merges the workflow file to main so it can be dispatched.
+- Status: open (one entry)
