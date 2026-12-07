@@ -14,7 +14,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent 3 | 304c (Government funds the fund's running cost) |  |
 | Agent 4 | free |  |
 | Agent 5 | free |  |
-| Agent 6 | 301c (The corporate levy in the baseline) | 288c |
+| Agent 6 | 288c (The headline baseline run and the headline…) |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
@@ -28,6 +28,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-07: 301c merged (PR 86) and retired: the tranche levy's fund failure is a year-2 slow fill (22 to 23% of a) that no levy size removes; the ramp only delays receipts; baseline points N 3, 2 and 1 proposed. 288c waits on 304c.
 - 2026-12-07: 299c merged (PR 89) and retired: the start threshold changes the fund and the payers but not early refund cover; early failures are running cost, which 304c addresses; a 0.5% of GDP seed reserve gives 100% refund cover.
 - 2026-12-07: 303c merged (PR 88) and retired: the bloc and the burden follow the threshold path; the bloc is 0% until the first replacement, 80 to 99% around year 15, 52 to 62% when half pay, ends 76 to 83% at year 100.
 - 2026-12-07: 294c merged (PR 87) and retired: the take is reshaped not scaled; ceilings 3.5 to 7.3% of wealth a year; the cap above 100% is not a model limit; the take buys political room (the 75% line at x 65 to 69) and not speed of the six at a fixed pace. 288c now waits only for 301c.
