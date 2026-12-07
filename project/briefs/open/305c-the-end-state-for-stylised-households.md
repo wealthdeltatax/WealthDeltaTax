@@ -38,3 +38,12 @@ Behavioural response, rebates for the worse off (a later brief if the table show
 
 ## Open questions
 None: if the joint cannot be built from Table 2.6, say so and give the independent reading only.
+
+## Implementation notes
+- **Done:** S1: `results/stylised-households/` `run.py` (stage `today`: the five households, the Table 2.6 wealth reading in `table26.csv`, today's tax by decile with the ETB direct and indirect split, the retired taxes' pounds by decile, the line each household maps to; no run), `tables.py`.
+- **Next:** S2: add stage `core` to `run.py` (cells: sit a and b x fixed and `w5m_n40_log_linear` x end 75k, 150k, 300k, 600k; x = 299c's `x_solved`; horizon 200; per household net position of the joint and the independent reading, six and nine, at the run's replaced share and at the limit), the workflow `.github/workflows/stylised-households.yml`, push with `[run]`; S3 reads the run and writes `report.md`.
+- **Decisions:** minimum wage = income decile 2 (decile 1 shown as a variant); (ii) home = GBP 300,000 (pack median house price), (iii) = decile 1 P75 of Table 2.6 (GBP 376,600), (iv) and (v) the decile medians; a household takes the WDT of the model line nearest its wealth (ln distance); the independent reading = the mean WDT of all households; "same" = within 0.1% of the decile's gross income of zero. The threshold is per adult (1.93 adults a household).
+- **Gotchas:** the model's incidence of a tax with no published decile split is gross-income-proportional, so the VAT and NI saving of the low deciles is the model's, not the ETB's indirect tax by decile; the report must say so. 299c's driver (`results/phased-design/run.py`) is imported, as 299c imported 293c's.
+- **Not run:** nothing; no run is started before S2.
+- **State:** branch `code/305-stylised-households`.
+- **Resume:** branch `code/305-stylised-households`, first action `git fetch origin main`, then S2 as in Next.
