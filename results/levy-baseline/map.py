@@ -1,6 +1,7 @@
 """301c S3: the baseline map. Net levy target N (% of GDP at full phase) x ramp P, both situations, the 268c council, scenario none, 293c's machinery (results/corporate-levy-tranche/run.py).
 Run from the repo root:  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/levy-baseline/map.py --workers 4 --out out    (--smoke: tiny sizes, two combos)
 Stages (all in one run; each writes its file before the next starts):
+  R  the ruling's cells: K 0 in (a) at x 16, 16.6, 16.94, 17.5, 1,000 paths by three seeds, both fund-failure definitions -> ruling.jsonl
   A  pace search for the 75% line, 200 paths by three seeds per cell (293c's rule and grid)      -> grid.json
   B  1,000 paths by three seeds at each cell's solved pace (kind pace) and at fixed pace x = 10 and 20 (kind fixed): failures by two definitions,
      years to replace the six and the nine, decade means of inflow M1, levy net M1b and levy gross                -> runs.jsonl (hist_six, hist_nine: counts by year 1..100)
@@ -92,6 +93,28 @@ def pool_imap(fn, jobs, maxtasks=None):
     else:
         for j in jobs:
             yield fn(j)
+
+
+# ---- stage R: the guru's ruling on the S1 early check (brief 301c, Ruling) ---------------------------------------------------------------------------------------------------------
+RULING_X = (16.0, 16.6, 16.94, 17.5)
+
+
+def _jobR(job):
+    x, seed = job
+    t0 = time.time()
+    raw, _ = T.run_spec(T.CASES['N0'], 'a', float(x), seed, 0, N_BIG)
+    rec = m.sw.per_path(raw.r)
+    row = dict(case='N0', sit='a', x=float(x), seed=seed, n=N_BIG, political_failures=int((np.asarray(raw.r['fund']['political_n']) > 0).sum()),
+               fund_fail_293c=int((np.asarray(rec['fund_fail']) > 0).sum()), insolvent=int((np.asarray(rec['insolvent_year']) > 0).sum()), wall_s=round(time.time() - t0, 1))
+    print('R', x, seed, 'insolvent', row['insolvent'], 'fund_fail', row['fund_fail_293c'], flush=True)
+    return row
+
+
+def stage_r():
+    jobs = [(x, seed) for x in RULING_X for seed in SEEDS]
+    with open(f'{ARGS.out}/ruling.jsonl', 'w') as fh:
+        for row in pool_imap(_jobR, jobs):
+            fh.write(json.dumps(row) + '\n')
 
 
 # ---- stage A ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -325,6 +348,7 @@ def main():
         m.context(s, m.N_ALL)
     cases, mu, n = build_cases()
     sh(f'{ARGS.out}/cases.json', dict(mean_unit=mu, unit_paths=n, seeds=list(SEEDS), commit=commit(), cases={k: {x: y for x, y in v.items() if x != 'label'} for k, v in cases.items()}))
+    stage_r()
     grid = stage_a(cases)
     stage_b(cases, grid)
     stage_c(cases, grid)

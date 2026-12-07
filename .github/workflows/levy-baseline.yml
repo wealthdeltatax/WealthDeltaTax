@@ -38,5 +38,5 @@ jobs:
       out_dir: out
       artifact: levy-map-results
       timeout: 355
-      print: cases.json grid.json runs.jsonl bloc.jsonl h300.jsonl meta.json
+      print: cases.json ruling.jsonl grid.json runs.jsonl bloc.jsonl h300.jsonl meta.json
       print_max_kb: 2400
