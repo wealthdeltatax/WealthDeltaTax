@@ -63,3 +63,11 @@ def test_a_path_that_never_fills_gives_nan_in_the_short_window_only(ctx, run):
     zero = np.full((100, 4), -0.2)                                                          # a ruinous path: the reserve never fills
     e = R.evaluate(ctx, ctx.centre, SPEC, zero, np.full(zero.shape, ctx.gdp_g))['revenue']
     assert np.isnan(e['M1e'][next(iter(e['M1e']))]['short']).all() and not np.isnan(e['M1e'][next(iter(e['M1e']))]['long']).any()
+
+
+def test_severity_lines_size_and_duration_of_the_unpaid_refund_and_cost_310c():   # a path with no failure reads zero; the run is the longest consecutive stretch
+    u = np.array([[0, 2.0], [0, 2.0], [0, 0], [0, 1.0], [0, 1.0]]) * 1e-2
+    z, d = np.zeros_like(u), np.ones_like(u) * 0.1
+    s = M._severity(dict(unpaid=u, due=d, cost_unpaid=z), np.ones_like(u), np.maximum(u, 0))
+    assert list(s['refund_run']) == [0, 2] and list(s['cost_run']) == [0, 0] and s['refund_peak'][0] == 0 and s['refund_peak'][1] == pytest.approx(2.0)
+    assert s['refund_share'][1] == pytest.approx(20.0) and s['cost_total'].sum() == 0 and s['refund_total'][0] == 0
