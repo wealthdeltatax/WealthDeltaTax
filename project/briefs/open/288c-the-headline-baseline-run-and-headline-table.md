@@ -1,8 +1,8 @@
 # 288: The headline baseline run and the headline table (the numbers the first paper opens with)
 
-- **Status:** ready
+- **Status:** hold; released by the guru when all six Needs are merged (the author wants as few headline runs as possible and accepts the delay)
 - **Agent:** 6
-- **Needs:** 315c
+- **Needs:** 311c, 312c, 313c, 314c, 315c, 319c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-05
@@ -17,8 +17,8 @@
 - The levy is being recalibrated (293c); `credited` is not the default until the author reads it.
 - Pounds base: low priority, for scale; use the current GDP and state the year.
 
-## A living headline (author and guru, 2026-12-07): this replaces the gate, the Goal and the Design above
-The author re-runs the headline whenever a lever lands, so 288c waits only for 315c (it carries `maj50` and the decile incidence, the headline's political benchmark): run it as soon as 315c merges on what is merged then, mark what is not in as open, and re-run (a dispatch, no new code) after each of 311c, 312c, 313c, 314c, 315c and 319c merges. Each run gets its own folder under `results/final-run/` and a row in its README.
+## Run it as few times as possible (author, 2026-12-07)
+The headline is expensive to read and re-state, so it runs once, on the final levers, and again only when a later merge changes a number it quotes. It waits for 311c effects levers, 312c smooth pace rule, 313c promise for the whole life, 314c GDP and wage shocks, 315c `maj50` and decile incidence, and 319c the threshold map. The author accepts that it is pushed back as the model is refined. Parked briefs (316c, 317c, 318c, 320c) do not gate it; the headline marks what they would have settled as open. Each run gets its own folder under `results/final-run/` and a row in its README.
 
 ## Goal
 One baseline, a map and not a forecast: the grounded case (a pure continuation of today's data, every effect at zero), with situations (a) and (b) as the band ((b) the author's closer match to current UK reinvestment, the central reading; (a) the cautious bound). Never a single number, no pass line.
@@ -27,7 +27,7 @@ One baseline, a map and not a forecast: the grounded case (a pure continuation o
 Analysis only: nothing under `model/`. Driver `results/headline/run.py` on the 268c council.
 1. **The run.** Both situations, 10,000 paths in chunks of 1,000, seed 20261118, scenario none and A1 to A4, horizon 300 years. Levy: `tranche` (the default, N 3, 2 and 1) with the constant 2.82% beside it as a labelled comparator. Schedule ceiling: the 294c grid (3.5 to 7.3% of wealth a year), no single baseline. Cost rule `fund_cost: government` (g 1, Y 10) beside `own`. The redistribution regime (`tau_m` above 100%) is a separate labelled region, not in the headline. Trusted means: one commit; the same run in a different chunking (two chunks of 5,000 against ten of 1,000) is byte-identical in every output; no chunk has one path.
 2. **The table (per situation), in the order the author set:** (1) the six first: the share of paths replaced by years 25, 50, 75, 100, 150, 200, 300, the median, P10, P90 and the never-share; then the three: the same, and the share of the nine replaced over what period. (2) The marks, as tiers: the promise (unpaid refunds: count, total, peak, run, 310c), running cost (the reliance on government, 304c), political failure (a pause: size and years), time to replace as a rate. (3) The payers and the net WDT by decade; the net effective rate (mean and median payer, in percent of wealth and income, by wealth band). (4) The beneficiary bloc as a curve by year, with `half` and `maj50` (the author's political benchmark, at least 50% of households with a net cut of at least half their old bill after the WDT; 315c) beside it, and the transition burden (M17). (5) `fixed` against one descent (the map is 319c). (6) The pounds are low priority: the current GDP, the year stated.
-3. **Status of each number:** settled (reproduced across chunking and seeds), provisional, or open with the named dependency (311c effects as differences, 312c smooth pace, 313c promise for the whole life, 314c GDP and wage shocks, 315c `maj50` and incidence, 319c threshold map). Nothing labelled settled rests on a lever that is not the default.
+3. **Status of each number:** settled (reproduced across chunking and seeds), provisional, or open with the named dependency (the parked briefs, and any later merge). Nothing labelled settled rests on a lever that is not the default.
 4. **Plain statements** the first paper may open with, each with its row and an interval; a statement that fails is written as it is, with the never-share.
 5. **The official record:** `results/final-run/<date>-run<N>/` with a run-record.md saying which levers were in and which were open.
 

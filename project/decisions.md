@@ -17,8 +17,8 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 - The take buys political room, not speed: at x 10 the six take a median 80 to 82 years (a), 71 to 74 (b) across every schedule from M2 3.5 to 6.0; the 75% line moves from x about 22 (M2 2) to 65 to 69 at the ceilings. Flat schedules put the highest M2 on the lowest deciles (D1 10.6, D10 4.9 at tau_m 1); steep ones on the top (D10 4.6 to 4.8). D10 wealth over GDP after 30 years falls 39 to 55% (a) at the ceilings. Under A1 to A4 at x 40 success is 0.66 to 0.84.
 - Open for the author: the shape and take to use in the baseline; whether the redistribution regime (tau_m above 1) is wanted in the map; the mechanism of the flat replacement time at fixed x is not investigated.
 
-## 2026-12-07: keep the ambition constrained; the headline is living (author)
-- Author re-runs 288c whenever a lever lands, so the gate (my reasoning: run once) was wrong and is removed. 288c needs 315c only (author: it is dependent on the `maj50` benchmark), then runs on what is merged, marks the rest open, re-run after 311c, 312c, 313c, 314c, 315c and 319c. Goal and Design redrafted to the rulings.
+## 2026-12-07: keep the ambition constrained; run the headline as few times as possible (author)
+- Author: run 288c as few times as possible and accept the delay as the model is refined. The gate stands (corrected after a misreading): 288c needs 311c, 312c, 313c, 314c, 315c and 319c, then runs once on the final levers; Goal and Design are redrafted to the rulings.
 - Parked, not queued (revive only when the headline needs them): 316c grant floor, 317c coupled retirement, 318c cash reading, 320c reserve targets. In flight: 311c, 312c, 313c, 314c, 315c; queued: 319c (threshold map).
 - Rule from here: a new brief is written only if it serves a headline question or removes a known artefact; everything else goes to the parked list.
 
