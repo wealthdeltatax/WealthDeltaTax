@@ -60,6 +60,22 @@ The fund is meant to rely on central government for its running cost, especially
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** / **Next:** / **Decisions:** / **Gotchas:** / **Not run:** / **State:** (pushed commit)
-- **Resume:** branch `code/301-levy-baseline`, first action `git fetch origin main`
+- **Done:** S1 run 47710463134, S2 (`levy_phase` fixed and ramp, spec phase section, tests; `with_retirement` not built, stated), S3 map 47773271013 and its rerun with tables 47791719923, all read; `report.md`, `tables.md`, stored outputs under `results/levy-baseline/stage1-run…` and `stage3-run…`.
+- **Decisions:** failure = `insolvent_year > 0` (the ruling); the three-cause statement from S1; ruling cells answered in the report (a jump of 7 points between x 16.6 and 16.94, both definitions equal, not explained); the recommendation is for the author.
+- **Gotchas:** the rerun's tables omit the 300-year histograms (`h300.jsonl` printed only in run 47773271013's log, not stored or used).
+- **Not run:** nothing outstanding.
+- **State:** S4 written; PR 86 ready.
 <!-- progress:end -->
+
+Change report
+- Task: 301c, the corporate levy in the baseline: the fund failure, the phase-in and the net levy to use
+- Files changed: `model/model_v3/core/levy.py` (the phase), `runner/` (the lever), `levers.json` (`levy_phase`, `levy_phase_years`), `model-specs/corporate-levy.md` (Phase-in section), `tests/model/model_v3/test_levy.py`, lever-smoke entry; `results/levy-baseline/` (run.py, map.py, tables.py, map_tables.py, report.md, tables.md, stored outputs of runs 47710463134 and 47791719923); `.github/workflows/levy-baseline.yml`.
+- What is different now: `levy_phase: ramp` with `levy_phase_years` P scales the corporate levy's net, gross and credit by `min(t / P, 1)`; the default `fixed` is today's levy. The report gives the cause of the fund failures, the ruling's answer, the map and the recommendation.
+- New or changed interfaces: the levers `levy_phase` and `levy_phase_years`.
+- Acceptance criteria: three-cause statement with numbers, both situations: met (report section 1); `fixed` unchanged and `ramp` P 0 equals `fixed`: met in `standard-checks`; the map for N {0, 0.5, 1, 2, 3} x P {0, 10, 20, 30}: met; recommendation names three points with reasons: met, for the author to confirm; every figure names its run id, brief and commit: met.
+- Deviations from the brief: `with_retirement` not built (the share retired is a result of the run); the 300-year extension is not in the report (not printed by the rerun).
+- Risks / follow-ups: the year-2 failure (fund empty when the first refunds fall due) is not a function of N or P and is only removed by the constant levy; the jump in the pace rule between x 16.6 and 16.94 is not explained.
+- Instruction friction: none new.
+- Verification: S1, S3 and the rerun read (run ids above); `standard-checks` green on PR 86 before the merge of main (started again after it, not read).
+- Overview sections likely needing an update: the corporate levy section (the phase lever, the baseline recommendation once confirmed).
+- Commit / branch: code/301-levy-baseline, PR 86.

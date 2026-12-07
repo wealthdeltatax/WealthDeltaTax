@@ -113,3 +113,46 @@ def test_T5_revenue_takes_the_tranche_net():
     r = rv.revenue(run, env['gdp0'], o, env['rec'], g, env['exp'], env['c'])
     assert np.array_equal(r['M1b'], o['net']) and np.allclose(r['levy_gross'], r['levy_credit'] + r['M1b'], atol=1e-12)
 
+
+
+# ---- brief 301c: the phase-in (model-specs/corporate-levy.md, Phase-in)
+AXP = {'tau_0': [0.04], 'tau_m': [0.5, 0.7, 0.9]}
+
+
+def _lv(**kw):
+    return {'corporate_levy': 'tranche', 'axes': AXP, **kw}
+
+
+def test_P1_fixed_is_todays_bit_for_bit_and_ramp_P0_equals_fixed():
+    base = lv.setting(_lv())
+    assert base == TR and lv.setting(_lv(levy_phase='fixed')) == base and lv.setting(_lv(levy_phase='fixed', levy_phase_years=10)) == base
+    assert lv.setting(_lv(levy_phase='ramp', levy_phase_years=0)) == base and 'phase_years' not in base
+    a, b = lv.lines(base, TT, G, GG), lv.lines(lv.setting(_lv(levy_phase='ramp', levy_phase_years=0)), TT, G, GG)
+    for k in a:
+        assert np.array_equal(a[k], b[k])
+    cr = lv.setting({'corporate_levy': 'credited', 'axes': AXP, 'levy_phase': 'ramp', 'levy_phase_years': 0})
+    assert cr == dict(tau=0.04) and lv.setting({'corporate_levy': 'constant', 'levy_phase': 'ramp', 'levy_phase_years': 0}) is None
+
+
+def test_P2_ramp_hand_case_min_t_over_P_on_every_line():
+    g = np.full((6, 2), 0.10)
+    g[2, 1] = -0.1                                                  # a loss year stays zero under the ramp
+    gg = np.full((6, 2), 0.02)
+    full = lv.lines(TR, TT, g, gg)
+    for cfg in (lv.setting(_lv(levy_phase='ramp', levy_phase_years=4)), {**dict(tau=0.04), 'phase_years': 4}):
+        full = lv.lines({k: v for k, v in cfg.items() if k != 'phase_years'}, TT, g, gg)
+        o = lv.lines(cfg, TT, g, gg)
+        s = np.array([0.25, 0.5, 0.75, 1.0, 1.0, 1.0])[:, None]
+        for k in o:
+            assert np.allclose(o[k], full[k] * s, rtol=1e-14, atol=0)
+        assert o['net'][2, 1] == 0.0 and np.allclose(o['gross'], o['credit'] + o['net'], atol=1e-15)
+
+
+def test_P3_refusals():
+    with pytest.raises(ValueError, match='not built'):
+        lv.setting(_lv(levy_phase='with_retirement'))
+    with pytest.raises(ValueError):
+        lv.setting({'corporate_levy': 'constant', 'axes': AXP, 'levy_phase': 'ramp', 'levy_phase_years': 10})
+    for bad in ({'levy_phase': 'slow'}, {'levy_phase': 'ramp', 'levy_phase_years': -1}, {'levy_phase': 'ramp', 'levy_phase_years': 2.5}):
+        with pytest.raises(ValueError):
+            lv.setting(_lv(**bad))

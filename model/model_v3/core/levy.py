@@ -16,21 +16,32 @@ issuance are not modelled. `g` is the pack's real capital return, not an equity 
 
 TRANCHE (293c): native share n (I-D7j) is attributed and credited at tau_0; the foreign rest f = 1 - n pays tau_f (I-D7g) on the attributed share a (I-D7i) and tau_h = ratio (I-D7h) x tau_f on the
 unattributed, tau_h <= tau_m. net = f (a tau_f + (1 - a) tau_h) U, credit = n tau_0 U, gross = credit + net (tau_prov = gross / U is an output), U = 100*m*max(g, 0) / (1 + gdp_g).
+
+PHASE (301c, spec Phase-in): `levy_phase` fixed (default) or ramp with `levy_phase_years` P: net, gross and credit times min(t / P, 1), t = 1 in year 1; fixed and P 0 change nothing. with_retirement is refused (a result of the run).
 """
 import numpy as np
 
 MC = ('anchored', 'compound')
+PHASES = ('fixed', 'ramp')
 
 
 def setting(levers):
     """None for `constant`; {'tau': tau_0} for `credited`; ValueError otherwise or when the tau_0 grid has more than one point."""
     v = levers.get('corporate_levy', 'constant')
+    ph, yrs = levers.get('levy_phase', 'fixed'), levers.get('levy_phase_years', 0)
+    if ph == 'with_retirement':
+        raise ValueError("levy_phase 'with_retirement' is not built: the share retired is a result of the run (model-specs/corporate-levy.md, Phase-in)")
+    if ph not in PHASES or isinstance(yrs, bool) or not isinstance(yrs, int) or yrs < 0:
+        raise ValueError(f"levy_phase must be one of {PHASES} and levy_phase_years a whole number of 0 or more, not {ph!r} and {yrs!r}")
     if v == 'constant':
+        if ph == 'ramp' and yrs > 0:
+            raise ValueError("levy_phase 'ramp' needs corporate_levy 'credited' or 'tranche', not 'constant'")
         return None
     taus = levers['axes']['tau_0']
     if v not in ('credited', 'tranche') or len(taus) != 1:
         raise ValueError(f"corporate_levy must be 'constant', 'credited' or 'tranche' with one tau_0 on the grid, not {v!r} with {taus}")
-    return dict(tau=float(taus[0])) if v == 'credited' else dict(tau=float(taus[0]), kind='tranche', tau_m=float(max(levers['axes']['tau_m'])))
+    cfg = dict(tau=float(taus[0])) if v == 'credited' else dict(tau=float(taus[0]), kind='tranche', tau_m=float(max(levers['axes']['tau_m'])))
+    return {**cfg, 'phase_years': yrs} if ph == 'ramp' and yrs > 0 else cfg
 
 
 def tranche(cfg, theta, amt):
@@ -56,9 +67,12 @@ def lines(cfg, theta, g, gdp_g):
     m = np.full(g.shape, m0) if mode == 'anchored' else m0 * np.cumprod(np.vstack([np.ones((1, g.shape[1])), ((1.0 + g) / (1.0 + gg))[:-1]]), axis=0)     # m_{t-1} at row t
     amt = lambda rate: 100.0 * rate * m * np.maximum(g, 0.0) / (1.0 + gg)
     if cfg.get('kind') == 'tranche':
-        return tranche(cfg, theta, amt)
-    s, gross = theta['I-D7f'] / 100.0, amt(cfg['tau'])
-    return dict(net=(1.0 - s) * gross, gross=gross, credit=s * gross)
+        out = tranche(cfg, theta, amt)
+    else:
+        s, gross = theta['I-D7f'] / 100.0, amt(cfg['tau'])
+        out = dict(net=(1.0 - s) * gross, gross=gross, credit=s * gross)
+    P = cfg.get('phase_years', 0)
+    return out if not P else {k: v * np.minimum(np.arange(1, g.shape[0] + 1) / P, 1.0)[:, None] for k, v in out.items()}
 
 
 def net(cfg, theta, g, gdp_g):
