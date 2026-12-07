@@ -354,5 +354,6 @@ inputs:
   I-C1d: {unit: ratio, decimals: 1, display_unit: "elasticity", scale: 1}
   I-C1e: {unit: ratio, decimals: 1, display_unit: "elasticity", scale: 1}
   I-C1f: {unit: ratio, decimals: 1, display_unit: "elasticity", scale: 1}
+  I-C1g: {unit: years, decimals: 0, display_unit: "years", scale: 1}
   I-C2a: {unit: ratio, decimals: 1, display_unit: "pp of GDP per decade", scale: 1}
   I-C2b: {unit: ratio, decimals: 1, display_unit: "% per decade", scale: 1}

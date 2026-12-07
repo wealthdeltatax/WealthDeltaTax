@@ -1,5 +1,5 @@
 {
- "count": 338,
+ "count": 339,
  "inputs": [
   {
    "central": 5.94,
@@ -2221,6 +2221,18 @@
    "nulls": {},
    "sources": [],
    "unit": "elasticity"
+  },
+  {
+   "central": 5,
+   "coverage": "UK",
+   "high": 10,
+   "id": "I-C1g",
+   "input": "Response window `L` of the GDP elasticities: years over which GDP growth is compared with the trend's (C1; comparator)",
+   "judgement": true,
+   "low": 3,
+   "nulls": {},
+   "sources": [],
+   "unit": "years"
   },
   {
    "central": 1.5,
