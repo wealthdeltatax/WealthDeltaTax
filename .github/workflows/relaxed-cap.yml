@@ -1,0 +1,81 @@
+# 294c: relax the burden cap (results/relaxed-cap/). A study run: a push to the brief's branch whose head commit message contains [run], or by hand.
+# Stage 1: the early check against 286c (stops the run on a miss), then the reshaped-schedule grid (tau_m x tau_0 x ratio x k_ln, plus the probe) at 200 paths, both situations, then the tables.
+# Stage 2 (a push whose head commit message contains [run2]): the ceiling search, the break probe and the target solves at 200 paths, then the pace at the solved schedules at 1,000 paths by three seeds (the 294c S2 run).
+name: relaxed-cap study (294c)
+run-name: ${{ inputs.by || 'code' }} 294c relaxed-cap study
+on:
+  push:
+    branches: ['code/294-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-294c-${{ github.ref }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    # A push starts the run only with [run] in the head commit message; a push without it starts nothing.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')   # [run2] does not contain [run]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 294c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/relaxed-cap/run.py all --workers {nproc} --out out
+      tables: results/relaxed-cap/tables.py out
+      out_dir: out
+      artifact: relaxed-cap-results
+      timeout: 330
+      print: checks.json grid.json ceiling.csv errors.csv cells.csv
+      print_max_kb: 900
+  stage2:
+    if: contains(github.event.head_commit.message, '[run2]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 294c
+      role: code
+      driver: results/relaxed-cap/run.py all2 --workers {nproc} --out out2
+      tables: results/relaxed-cap/tables2.py out2
+      out_dir: out2
+      artifact: relaxed-cap-stage2
+      timeout: 330
+      print: grid_solve.json grid_pace.json solve.csv ceiling2.csv probe.csv tables2.md
+      print_max_kb: 900
+  stage3a:
+    if: contains(github.event.head_commit.message, '[run3]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 294c
+      role: code
+      driver: results/relaxed-cap/run.py detail --workers {nproc} --solve-csv results/relaxed-cap/stage2-run47671677247/solve.csv --ceiling-csv results/relaxed-cap/stage2-run47671677247/ceiling2.csv --out out3a
+      tables: results/relaxed-cap/tables3.py out3a
+      out_dir: out3a
+      artifact: relaxed-cap-stage3a
+      timeout: 330
+      print: grid_detail.json tables3.md
+      print_max_kb: 900
+  stage3b:
+    if: contains(github.event.head_commit.message, '[run3]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 294c
+      role: code
+      driver: results/relaxed-cap/run.py high --workers {nproc} --out out3b
+      tables: results/relaxed-cap/tables2.py out3b
+      out_dir: out3b
+      artifact: relaxed-cap-stage3b
+      timeout: 330
+      print: checks3.json grid_solve.json grid_pace.json solve.csv ceiling2.csv probe.csv tables2.md
+      print_max_kb: 900
+  stage4:
+    if: contains(github.event.head_commit.message, '[run4]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 294c
+      role: code
+      driver: results/relaxed-cap/run.py probe --workers {nproc} --out out4
+      tables: results/relaxed-cap/tables4.py out4
+      out_dir: out4
+      artifact: relaxed-cap-stage4
+      timeout: 120
+      print: grid_probe.json tables4.md probe4.csv
+      print_max_kb: 400

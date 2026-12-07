@@ -1,0 +1,288 @@
+sit,tau_m,tau_0,ratio,k_ln,class,error
+a,0.7,0.04,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.7,0.04,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.7,0.04,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.7,0.04,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.7,0.08,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.7,0.08,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.7,0.08,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.7,0.08,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.7,0.12,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.7,0.12,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.7,0.12,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.7,0.12,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.7,0.2,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.7,0.2,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.7,0.2,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.7,0.2,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.9,0.04,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.9,0.04,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.9,0.04,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.9,0.04,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.9,0.08,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.9,0.08,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.9,0.08,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.9,0.08,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.9,0.12,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.9,0.12,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.9,0.12,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.9,0.12,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.9,0.2,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.9,0.2,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.9,0.2,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,0.9,0.2,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.0,0.04,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.0,0.04,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.0,0.04,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.0,0.04,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.0,0.08,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.0,0.08,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.0,0.08,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.0,0.08,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.0,0.12,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.0,0.12,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.0,0.12,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.0,0.12,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.0,0.2,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.0,0.2,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.0,0.2,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.0,0.2,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.25,0.04,0.5,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.04,0.5,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.04,0.5,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.04,0.25,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.04,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.25,0.04,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.25,0.04,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.25,0.04,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.25,0.04,0.25,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.04,0.25,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.04,0.25,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.08,0.5,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.08,0.5,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.08,0.5,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.08,0.5,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.08,0.25,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.08,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.25,0.08,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.25,0.08,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.25,0.08,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.25,0.08,0.25,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.08,0.25,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.08,0.25,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.12,0.5,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.12,0.5,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.12,0.5,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.12,0.5,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.12,0.25,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.12,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.25,0.12,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.25,0.12,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.25,0.12,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.25,0.12,0.25,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.12,0.25,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.12,0.25,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.2,0.5,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.2,0.5,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.2,0.5,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.2,0.5,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.2,0.25,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.2,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.25,0.2,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.25,0.2,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.25,0.2,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.5,0.04,0.5,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.04,0.5,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.04,0.5,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.04,0.5,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.04,0.25,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.04,0.25,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.04,0.25,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.04,0.25,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.04,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.5,0.04,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.5,0.04,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.5,0.04,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.5,0.08,0.5,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.08,0.5,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.08,0.5,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.08,0.5,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.08,0.25,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.08,0.25,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.08,0.25,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.08,0.25,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.08,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.5,0.08,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.5,0.08,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.5,0.08,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.5,0.12,0.5,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.12,0.5,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.12,0.5,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.12,0.5,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.12,0.25,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.12,0.25,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.12,0.25,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.12,0.25,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.12,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.5,0.12,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.5,0.12,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.5,0.12,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.5,0.2,0.5,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.2,0.5,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.2,0.5,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.2,0.25,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.2,0.5,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.2,0.25,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.2,0.25,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.2,0.25,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.5,0.2,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.5,0.2,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.5,0.2,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.5,0.2,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+a,1.5,0.2,0.25,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.2,0.25,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+a,1.25,0.2,0.25,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,0.7,0.04,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.7,0.04,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.7,0.04,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.7,0.04,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.7,0.08,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.7,0.08,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.7,0.08,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.7,0.08,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.7,0.12,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.7,0.12,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.7,0.12,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.7,0.12,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.7,0.2,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.7,0.2,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.7,0.2,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.7,0.2,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.9,0.04,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.9,0.04,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.9,0.04,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.9,0.04,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.9,0.08,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.9,0.08,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.9,0.08,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.9,0.08,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.9,0.12,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.9,0.12,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.9,0.12,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.9,0.12,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.9,0.2,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.9,0.2,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.9,0.2,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,0.9,0.2,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.0,0.04,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.0,0.04,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.0,0.04,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.0,0.04,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.0,0.08,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.0,0.08,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.0,0.08,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.0,0.08,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.0,0.12,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.0,0.12,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.0,0.12,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.0,0.12,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.0,0.2,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.0,0.2,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.0,0.2,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.0,0.2,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.25,0.04,0.5,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.04,0.5,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.04,0.5,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.04,0.5,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.04,0.25,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.04,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.25,0.04,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.25,0.04,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.25,0.04,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.25,0.04,0.25,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.04,0.25,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.04,0.25,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.08,0.5,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.08,0.5,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.08,0.5,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.08,0.5,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.08,0.25,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.08,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.25,0.08,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.25,0.08,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.25,0.08,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.25,0.08,0.25,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.08,0.25,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.08,0.25,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.12,0.5,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.12,0.5,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.12,0.5,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.12,0.5,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.12,0.25,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.12,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.25,0.12,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.25,0.12,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.25,0.12,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.25,0.12,0.25,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.12,0.25,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.12,0.25,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.2,0.5,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.2,0.5,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.2,0.5,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.2,0.5,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.2,0.25,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.2,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.25,0.2,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.25,0.2,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.25,0.2,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.5,0.04,0.5,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.04,0.5,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.04,0.5,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.04,0.5,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.04,0.25,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.04,0.25,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.2,0.25,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.04,0.25,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.04,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.5,0.04,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.5,0.04,0.25,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.04,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.5,0.04,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.5,0.08,0.5,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.08,0.5,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.08,0.5,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.08,0.5,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.08,0.25,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.08,0.25,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.08,0.25,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.08,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.5,0.08,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.5,0.08,0.25,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.08,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.5,0.08,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.5,0.12,0.5,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.12,0.5,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.12,0.5,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.12,0.5,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.12,0.25,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.12,0.25,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.12,0.25,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.12,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.5,0.12,0.25,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.12,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.5,0.12,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.5,0.12,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.5,0.2,0.5,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.2,0.5,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.2,0.5,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.2,0.5,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.2,0.25,0.5,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.2,0.25,1.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.2,0.25,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.2,0.1,0.5,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.5,0.2,0.1,1.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.5,0.2,0.25,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.5,0.2,0.1,4.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.5,0.2,0.1,2.0,BaseError: a line at or above W_min has no income ,BaseError: a line at or above W_min has no income or liquid assets: no source gives them
+b,1.25,0.2,0.25,2.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance
+b,1.25,0.2,0.25,4.0,I1 fails,ValueError: I1 fails: the book's family value is not the class total; or its pension is not the pension balance

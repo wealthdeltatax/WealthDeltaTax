@@ -60,6 +60,22 @@ S2's I1 failures above `tau_m` 1.1 fail on line D1 with the family value equal t
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** / **Next:** / **Decisions:** / **Gotchas:** / **Not run:** / **State:** (pushed commit)
-- **Resume:** branch `code/294-relaxed-cap`, first action `git fetch origin main`
+- **Done:** S1 run 47669906431, S2 run 47671677247, S3 run 47700724647 (a, b) and S4 probe run 47772428539 all read; `report.md`, `tables.md`, stored outputs under `results/relaxed-cap/stage*-run*/`. Main merged (295c's `arm.py` fix is on it); the probe on that arm runs every cell to `tau_m` 1.5.
+- **Decisions:** the cap above 100% is not reported as a model limit (guru's ruling; confirmed by S3b stand-in and S4 on main). Ceilings are box-edge lower bounds.
+- **Gotchas:** ratio 0.1 raises `BaseError`; ratios 0.25, 0.2, 0.15 used. The artifact download is blocked by the session proxy; the printed tables are the record.
+- **Not run:** nothing outstanding.
+- **State:** S3 done, pull request opened.
 <!-- progress:end -->
+
+Change report
+- Task: 294c, relax the burden cap: tax rates per take and the ceiling
+- Files changed: `results/relaxed-cap/` (run.py with stages grid, solve, pace, detail, high, probe; tables.py to tables4.py; report.md, tables.md; stored outputs of four runs); `.github/workflows/relaxed-cap.yml` (jobs study, stage2, stage3a, stage3b, stage4); this brief. No change under `model/`.
+- What is different now: the answer to the brief's question, in `results/relaxed-cap/report.md`: tax rates and shapes per take M2 2 to 5, the ceiling per `tau_m` (3.5 to 7.3 % of wealth a year, 1.10 to 1.33 times the arithmetic bound, box-edge lower bounds), decile and erosion tables, replacement times, the 75% line, A1 to A4 at the ceilings.
+- New or changed interfaces: none.
+- Acceptance criteria: stated as findings in the report; ceilings are lower bounds; the cap above 100% of the gain is not a model limit (36 of 36 probe cells run on main's arm).
+- Deviations from the brief: ratio 0.1 not run (a pack limit); ratios 0.25, 0.2, 0.15 in its place. A driver stand-in for 295c's `arm.py` comparison was used in S3b, then replaced by a run on main's arm (S4).
+- Risks / follow-ups: the ceilings sit on the edge of the searched box; mechanism of the take exceeding the bound and of the flat replacement time at fixed x not investigated.
+- Instruction friction: none new.
+- Verification: runs 47669906431, 47671677247, 47700724647, 47772428539, all read; the S3b neutral check (`checks3.json`) shows the stand-in changes nothing; smoke of the probe stage run locally on 40 paths before dispatch. The pull request runs `standard-checks` (started, not read). No model change.
+- Overview sections likely needing an update: none.
+- Commit / branch: code/294-relaxed-cap, pull request below.

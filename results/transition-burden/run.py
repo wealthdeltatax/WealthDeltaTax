@@ -50,7 +50,7 @@ def job(j):
         ph, ic = hk.PHI[:, sl], inc[sl]
         parts = [(su.bloc(ph[:, :, a:a + SLICE], ic, bill, income, wdt[:, :, a:a + SLICE], hw, fl['payer0']), su.burden(ph[:, :, a:a + SLICE], ic, income, wdt[:, :, a:a + SLICE], hw, fl['payer0'])) for a in range(0, P, SLICE)]
         bl = {k: np.concatenate([p[0][k] for p in parts], axis=1) for k in parts[0][0]}
-        bu = {k: np.concatenate([p[1][k] for p in parts], axis=1 if k in ('share', 'agg', 'mean') else 0) for k in parts[0][1]}
+        bu = {k: np.concatenate([p[1][k] for p in parts], axis=1 if k in ('share', 'agg', 'mean', 'payer') else 0) for k in parts[0][1]}
         share, agg = bu['share'].mean(-1), bu['agg'].mean(-1)                           # all households: the deciles are a tenth each
         out.update({f'share_{tag}': share, f'agg_{tag}': agg, f'meanb_{tag}': agg / np.where(share > 0, share, np.nan), f'aggpct_{tag}': 100 * agg / gdp_hh, f'bloc_{tag}': bl['share']})
         for k in PER_PATH:
