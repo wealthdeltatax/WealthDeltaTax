@@ -32,3 +32,6 @@ Replacement of the six taxes takes 40 to 50 years at the pace the model finds fe
 
 ## Out of scope
 New model rules, the coupled retirement rule, behavioural response, choosing a baseline.
+
+## Progress (code)
+- S1 done: model-specs/pace.md, results/pace-of-replacement/{run.py,tables.py}, workflow. Study run 47817844343 (branch code/306-pace-of-replacement, commit c3788f7): started, not read. S2 next: read via decode_read, write tables.md, report.md, change report, pull request. 304c running-cost rule is not on main (say so).
