@@ -1,4 +1,4 @@
-# 315: Decile-specific incidence of income tax, NICs and VAT
+# 315: Decile-specific incidence of income tax, NICs and VAT; and the visible-majority benchmark
 
 - **Status:** ready
 - **Agent:** 6
@@ -17,6 +17,7 @@ For income tax, employee and employer NICs and VAT the model has no published de
 2. **Where it enters.** The saving by decile (M4a, M16, M17, the household arm). Totals across deciles are unchanged by construction (a test: the sum of decile savings equals the tax's receipts); only the split moves.
 3. **A lever** `incidence: proportional|etb` (default `proportional`: today's, byte-equal; `etb` is the new split), so no stored result moves.
 4. **Re-run** 305c's five households under `etb` (the same grid, both situations, fixed and the descent) and 296c/300c at the base cell: which households change verdict (305c: the median earner in (b) at end thresholds of £300,000 and £600,000, and the cap), the bloc at years 30 and 100 under `etb` against `proportional`, and the transition burden.
+5. **The visible-majority benchmark (author, 2026-12-07; political success).** A new M16 reading, `maj50`: the share of households whose net position (decile saving less WDT paid, net of refunds) is **at least half their old total tax bill**, per path and year, for the six retired and for the nine; the first year the share reaches 50% of households, and whether it holds to the horizon or falls back (as M16 does for the bloc). The author's reasoning: a majority that has visibly benefited (a 50% cut in its taxes after the WDT is counted) is both the majority and motivated. It is stricter than the bloc (net above zero) and than the earlier `half` row (saving, gross of WDT, at least half the bill). Households, as every M16 share; if the pack gives households' adults, add the adult-weighted share and say which. Report it under both incidences (`proportional`, `etb`), for `fixed` and for the 298c/299c descending paths, both situations; and the three readings (bloc, `half`, `maj50`) in one table by decade. Add it to `model-specs/metrics.md` as M16b, with the exact old-bill definition (the decile's old total tax, the I-H1 rows) and a test (position at least half the bill implies the bloc; with no WDT paid it equals the `half` reading).
 
 ## Touches
 `model-specs/inputs.md`, `data/input-register/`, `inputs.json`, `core/pack.py` or the decile builder, `core/support.py`, `levers.json`, `lever_smoke.json`, `tests/model/`, `results/decile-incidence/` (new), its workflow. Name the layer, budget and tripwire rows (guru checklist).
@@ -27,6 +28,7 @@ For income tax, employee and employer NICs and VAT the model has no published de
 ## Acceptance criteria
 - `proportional` unchanged (0 differences, tripwire); the sum test passes under `etb`.
 - A table of each household's position under both incidences, and the changed verdicts; the bloc and burden under both.
+- `maj50` defined in `metrics.md` (M16b) with its tests, and the three readings by decade for `fixed` and the descents, both situations, with run id, brief and commit.
 
 ## Out of scope
 Behavioural response, the joint income-by-wealth work, rebates for the worse off.

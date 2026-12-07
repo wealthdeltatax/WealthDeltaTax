@@ -32,6 +32,7 @@ Already in (done): 293c levy tranche, 294c relaxed cap, 295c horizon to 300, 296
 - The grounded case is a pure continuation of today's data, every effect at zero; (a) and (b) are the band, (b) the central reading from data. Never one number.
 - Marks are tiers by what breaks: (1) promise, a constraint, expected to hold in every path; (2) running cost, government reliance; (3) political failure, a pause; (4) time to replace, a rate. Every mark reports severity, not a path count.
 - Six taxes first, then the three; distributions, no pass line; horizon to 300 years; the tranche levy at N 3, 2, 1 with the constant levy beside it as a labelled comparator.
+- Political benchmark (author, 2026-12-07): at least 50% of households with a net tax cut of at least half their old bill after the WDT (`maj50`, 315c), with the bloc and the `half` row beside it, as a curve by year; read it with the payer share, since lowering the threshold adds payers and works against it. 315c is supporting, not a gate; the headline labels `maj50` open until it merges.
 - Layer 2: each predicted effect as a difference with a break-even (311c).
 
 ## Goal

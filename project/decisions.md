@@ -17,6 +17,10 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 - The take buys political room, not speed: at x 10 the six take a median 80 to 82 years (a), 71 to 74 (b) across every schedule from M2 3.5 to 6.0; the 75% line moves from x about 22 (M2 2) to 65 to 69 at the ceilings. Flat schedules put the highest M2 on the lowest deciles (D1 10.6, D10 4.9 at tau_m 1); steep ones on the top (D10 4.6 to 4.8). D10 wealth over GDP after 30 years falls 39 to 55% (a) at the ceilings. Under A1 to A4 at x 40 success is 0.66 to 0.84.
 - Open for the author: the shape and take to use in the baseline; whether the redistribution regime (tau_m above 1) is wanted in the map; the mechanism of the flat replacement time at fixed x is not investigated.
 
+## 2026-12-07: the political benchmark is a visible majority (author); brief 315c extended
+- Author: political success is read as at least 50% of the population with a net tax cut of at least half their old bill after the WDT is counted (a visibly benefited, motivated majority). Built as M16b `maj50` in 315c, beside the bloc (net above zero) and `half` (saving, gross of WDT, at least half the bill). Units are households unless the pack allows adults. The threshold path is the political trade: more payers lowers the benchmark.
+- Threshold maps: `fixed` is the reference line and descents are shown over a grid of start, speed, shape and end (298c: `w_start`, `years`, `shape`, `w_end`).
+
 ## 2026-12-07: author answers on the headline (levy default, bloc, take shape, redistribution)
 - `tranche` is the default corporate levy for the headline; the constant 2.82% is a labelled comparator (author: yes).
 - The bloc is reported as a full curve, no single pass line (author). Definition check: M16's bloc is the share of households with a net position above zero (decile saving less WDT paid net of refunds); a separate reading, "half", is the share whose saving (gross of WDT) is at least half their old tax bill. Neither is a net-of-WDT half-the-bill reading; asked whether to add one.
