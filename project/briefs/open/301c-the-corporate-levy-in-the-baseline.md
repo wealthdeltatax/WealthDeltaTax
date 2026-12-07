@@ -62,6 +62,6 @@ The early check is not a stop. 293c's 33% was read at x 15 to 16.6 (32.9 to 34.9
 - **Decisions:** the driver reuses 293c's (`results/corporate-levy-tranche/run.py` imported as a module: `run_spec`, `CASES`, `unit_levy`). Fixed pace x 5, 10, 15, 20, 25; K 0, 0.10, 0.18, 0.34, 0.50, 0.80 plus the constant levy; 1,000 paths by seeds 20261118, 20261125, 20261201 (the first three of 293c's). First failure = `insolvent_year` (first unpaid refund or cost). Loss year = levy U_t = 0 (g_t <= 0). Cause shares are exclusive in the order slow fill, loss-year run (w 5; also w 1 and 10 reported), pace rule not holding (L at or above L* at the start of the failure year), other.
 - **Gotchas:** the early-check points are 293c's 200-path boundaries, so at 1,000 paths they agree to sampling error, not exactly.
 - **Not run:** S2 to S4.
-- **State:** S3 run 47773271013 read (green, 82552b3); main merged again (294c, 303c); `map_tables.py` and the tables step added to the map job; rerun pushed with `[run2]`: started, not read (id below).
+- **State:** S3 run 47773271013 read (green, 82552b3); main merged again (294c, 303c); `map_tables.py` and the tables step added to the map job; rerun pushed with `[run2]`: started, not read: run 47791719923 on 57c24ca.
 - **Resume:** branch `code/301-levy-baseline`, first action `git fetch origin main`
 <!-- progress:end -->
