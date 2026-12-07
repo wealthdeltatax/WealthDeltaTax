@@ -17,6 +17,12 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 - The take buys political room, not speed: at x 10 the six take a median 80 to 82 years (a), 71 to 74 (b) across every schedule from M2 3.5 to 6.0; the 75% line moves from x about 22 (M2 2) to 65 to 69 at the ceilings. Flat schedules put the highest M2 on the lowest deciles (D1 10.6, D10 4.9 at tau_m 1); steep ones on the top (D10 4.6 to 4.8). D10 wealth over GDP after 30 years falls 39 to 55% (a) at the ceilings. Under A1 to A4 at x 40 success is 0.66 to 0.84.
 - Open for the author: the shape and take to use in the baseline; whether the redistribution regime (tau_m above 1) is wanted in the map; the mechanism of the flat replacement time at fixed x is not investigated.
 
+## 2026-12-07: author answers on the headline (levy default, bloc, take shape, redistribution)
+- `tranche` is the default corporate levy for the headline; the constant 2.82% is a labelled comparator (author: yes).
+- The bloc is reported as a full curve, no single pass line (author). Definition check: M16's bloc is the share of households with a net position above zero (decile saving less WDT paid net of refunds); a separate reading, "half", is the share whose saving (gross of WDT) is at least half their old tax bill. Neither is a net-of-WDT half-the-bill reading; asked whether to add one.
+- The headline baseline is a grid of schedule ceilings (294c: 3.5 to 7.3% of wealth a year), no single baseline (author: yes).
+- The redistribution regime (`tau_m` above 100%) is a separate labelled region, not in the headline (author: yes).
+
 ## 2026-12-07: the headline gate (author asked to stay on goal)
 - 288c, the headline, is gated on 311c, 312c, 313c and 314c (a `Needs`), so it runs once on final levers. 315c, 316c, 317c and 318c are supporting work on free agents and never block it; if tokens are short, 316c and 317c are dropped first. After the headline: a short "what the model says so far" note as the bridge to the papers (no brief yet).
 
