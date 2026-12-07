@@ -17,6 +17,13 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 - The take buys political room, not speed: at x 10 the six take a median 80 to 82 years (a), 71 to 74 (b) across every schedule from M2 3.5 to 6.0; the 75% line moves from x about 22 (M2 2) to 65 to 69 at the ceilings. Flat schedules put the highest M2 on the lowest deciles (D1 10.6, D10 4.9 at tau_m 1); steep ones on the top (D10 4.6 to 4.8). D10 wealth over GDP after 30 years falls 39 to 55% (a) at the ceilings. Under A1 to A4 at x 40 success is 0.66 to 0.84.
 - Open for the author: the shape and take to use in the baseline; whether the redistribution regime (tau_m above 1) is wanted in the map; the mechanism of the flat replacement time at fixed x is not investigated.
 
+## 2026-12-07: 303c retired (PR 88)
+- M16 and M17 read the payer flag of each year, not the launch flag; a launch flag gives the same arithmetic (0 differing cells in 5 cases at 200 paths, run 47778027079). Not re-run against the 1,000-path stored 296c and 300c runs.
+- Audit: the bloc and yearly burden shares were already path-correct (a line below the threshold pays exactly 0); only the payer-group statistics of the burden changed, and the group is 100% here.
+- Along a descending path the bloc is 0% until the first retired taxes are replaced (about year 10), jumps to 80 to 99% from about year 15, falls to 52 to 62% when half pay (N 20) and 76% at year 53 (67x, N 60), and ends 76 to 83% at year 100.
+- The payer share is a 14-step function, so the 1% and 10% marks land on 10% and 20%. Wealth and income are independent in the pack, so deciles cross 50% together.
+- Exit (a line falling below the threshold) is a non-payer again with nothing carried; how often it occurs is unmeasured.
+
 ## 2026-12-07: 299c released, 303c written
 - 299c (agent 2) redrafted and released: the phased-design map (reserve fill, refund coverage in years 1 to 5 and by year 30, payers, net receipts, levy share, seed reserve for 99 and 99.9% coverage) over `w_start` 6.7 to 66.7 times the end threshold, N 20 to 100, three shapes, decoupled retirement only, one-at-a-time sweeps of the end threshold, the net levy and the pace; stage 3 adds 294c's reshaped schedules and 301c's phase-in when merged. Bloc and burden are not reported until 303c.
 - 303c (agent 3): M16 and M17 read the payer set of each year instead of the launch payer set, so the success vector can be read along a descending threshold.

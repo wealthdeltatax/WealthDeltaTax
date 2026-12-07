@@ -19,7 +19,7 @@ Show what happens to the reserves, the refund guarantee, the payers and the corp
 
 ## Facts from the merged briefs that shape this one
 - 298c: `threshold_path: descending` (`w_start` a multiple of the end threshold, `years`, `shape`); the payer set moves in 14 steps; `fixed` already reaches 100% of adults as payers by year 100 (the threshold is indexed to GDP per head and wealth outgrows it), so the end state is not "half the households"; a 67-times start has 0% payers until about year 5.
-- 298c limit: outputs that read the base at launch (M16 bloc, M17 burden by decile) ignore the path. They are not reported here until 303c makes them path-aware; say so in the report.
+- 298c limit: the bloc and burden were launch-flag outputs; 303c (merged) made M16 and M17 path-aware (`support.bloc`, `support.burden` take the payer flag of each year). Report them.
 - 301c (branch notes): at a full-breadth launch with an empty fund, 22 to 23% of paths in (a) fail in year 2 at every levy size (3.8% in b; 0 with the constant levy): the first crash's refunds fall due before the fund fills. A high start threshold should shrink this, since few payers owe few refunds; this study measures how much.
 - The retirement rule is decoupled today (the six retire as cash allows). A coupled rule is not implemented: show decoupled only, and name the coupled variant as a later brief.
 
@@ -50,13 +50,13 @@ Stages are the order of work, not session limits (`AGENTS.md`, Sessions and stag
 - For the core grid, both situations: fund fill (years to the stated reserve), refund coverage in years 1 to 5 and by year 30, payers by decade, net receipts, the levy's share, with run ids, brief and commit.
 - One-at-a-time sweeps for the end threshold, the net levy and the pace.
 - The seed reserve for 99% and 99.9% for the extremes and the base cell; the report states how the starting threshold changes it.
-- The report says plainly which outputs are not reported (bloc, burden by decile: 303c) and that retirement is decoupled only.
+- The report says plainly which outputs are not reported (none; bloc and burden are path-aware after 303c) and that retirement is decoupled only.
 
 ## Checks to run
 The study on Actions; `standard-checks` on the pull request (it runs the lever smoke). Nothing by hand.
 
 ## Out of scope
-The council-triggered rule and coupled retirement (a later brief); behavioural response, restructuring ahead of an announced path; a chosen path; the bloc and burden (303c).
+The council-triggered rule and coupled retirement (a later brief); behavioural response, restructuring ahead of an announced path; a chosen path; 
 
 ## Open questions
 If the 14-step payer set makes the paths indistinguishable below a certain `w_start` or N, report which cells coincide, not a spurious difference.
