@@ -68,6 +68,6 @@ If the 14-step payer set makes the paths indistinguishable below a certain `w_st
 - **Decisions:** all thresholds in pounds, model `ratio` = pounds / 300,000 (the brief's "ratio 1.0 = 150k" is a factor 2 from the lever: 150k is ratio 0.5; the end sweep 75k, 150k, 300k, 600k is ratio 0.25, 0.5, 1.0, 2.0; levers.json lists 0.25, 0.5, 1.0, so 600k may not build: the run reports it under "failed"). Base x = 293c stage-1 `x_star` interpolated in K = 1.0 / 6.09, floored to a tenth. w_start = start pounds / 150,000 (exact, not 6.7). Stated reserve = closing stock S + L at 5% of GDP (`r['S_gdp']`). Seed reserve = `S0` of `waterfall_fund`, wrapped from the driver (no model change needed). OAT extremes: `w10m_n100_log_linear`, `w1m_n20_log_linear`; the OAT keeps the base x and the paths' multiples. Stage 3 (294c, 301c) left out: both are unmerged branches.
 - **Gotchas:** the workflow can start only by `[run]` push until it is on `main` (dispatch 404s). The base cell's x is interpolated, not re-solved: say so in the report.
 - **Not run:** core, crash, oat, seed search; nothing run locally.
-- **State:** branch `code/299-phased-design`, head commit pushed with `[run]`; run id in the change report once read.
+- **State:** branch `code/299-phased-design`, driver commit `72e1696`. Smoke run 47775156721 (brief 299c, commit 72e1696, 40 paths): started, not read.
 - **Resume:** branch `code/299-phased-design`, first action `git fetch origin main`
 <!-- progress:end -->
