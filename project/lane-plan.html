@@ -261,20 +261,20 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "312c (A smooth pace rule)" },
-    { id: "3", name: "Agent 3", note: "311c (Economic effect scenarios, stage one)" },
+    { id: "2", name: "Agent 2", note: "312c (A smooth pace rule), then 319c" },
+    { id: "3", name: "Agent 3", note: "311c (Economic effect scenarios, stage one), then 320c" },
     { id: "4", name: "Agent 4", note: "313c (The refund promise for the whole life of t…), then 316c" },
     { id: "5", name: "Agent 5", note: "314c (GDP and wage shocks in the draws, drawn jo…), then 317c" },
     { id: "6", name: "Agent 6", note: "315c (Decile-specific incidence of income tax, N…), then 318c, 288c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
-    { id: "E", name: "You · decisions", note: "decisions for 288c, 311c, 312c, 313c, 314c, 315c, 316c, 317c, 318c" },
+    { id: "E", name: "You · decisions", note: "decisions for 288c, 311c, 312c, 313c, 314c, 315c, 316c, 317c, 318c, 319c, 320c" },
     { id: "G", name: "Held", note: "" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-    { id: "288c", lane: "6", at: 0, len: 2, st: "hold", t: "The headline baseline run and the headline table (the numbers the first paper opens with)", needs: [{ id: "311c" }, { id: "312c" }, { id: "313c" }, { id: "314c" }], why: "One baseline from which the first paper's headline is written, and nothing else is quoted.", files: "results/headline/ (new), results/final-run/ (new run folder…" },
+    { id: "288c", lane: "6", at: 0, len: 2, st: "hold", t: "The headline baseline run and the headline table (the numbers the first paper opens with)", needs: [{ id: "311c" }, { id: "312c" }, { id: "313c" }, { id: "314c" }, { id: "319c" }], why: "One baseline from which the first paper's headline is written, and nothing else is quoted.", files: "results/headline/ (new), results/final-run/ (new run folder…" },
     { id: "311c", lane: "3", at: 0, len: 3, st: "ready", t: "Economic effect scenarios, stage one: the author's predicted effects as levers, and how large each must be", needs: [], why: "The author predicts effects the data cannot show.", files: "model/model_v3/levers.json, the return and GDP draw module a…" },
     { id: "312c", lane: "2", at: 0, len: 2, st: "ready", t: "A smooth pace rule: carry the remainder to the next tax", needs: [], why: "At pace x a tax takes `ceil(1/x)` years and the unused part of its last year is not given to the next tax, so every result is step-shaped in x (jumps at 100/5, 100/6, 100/7: 7 points of fund failure and 9 of political failure at 100/6).", files: "model/model_v3/council_two.py (or the runner's pace hook), m…" },
     { id: "313c", lane: "4", at: 0, len: 3, st: "ready", t: "The refund promise for the whole life of the system: a standing coverage floor", needs: [], why: "The author rules (2026-12-07) that the refund promise holds for the whole life of the system, not for 30 years.", files: "model/model_v3/core/kernel.py (the accessor), core/replaceme…" },
@@ -282,7 +282,9 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "315c", lane: "6", at: 0, len: 2, st: "ready", t: "Decile-specific incidence of income tax, NICs and VAT; and the visible-majority benchmark", needs: [], why: "For income tax, employee and employer NICs and VAT the model has no published decile split and falls back to gross income, proportional.", files: "model-specs/inputs.md, data/input-register/, inputs.json, co…" },
     { id: "316c", lane: "4", at: 0, len: 2, st: "ready", t: "The late claim and a floor on the government grant", needs: [{ id: "313c" }], why: "304c's grant ends after Y years (a floor of 0), so the claim on government comes late, when the cost has grown with the fund.", files: "results/grant-floor/ (new: run.py, tables.py, report.md, tab…" },
     { id: "317c", lane: "5", at: 0, len: 3, st: "ready", t: "Coupled retirement: the threshold steps down only when the retirement milestone is met", needs: [{ id: "314c" }], why: "The author asks for the coupled rule to be built so the council can see both.", files: "model/model_v3/core/threshold.py, runner/, levers.json, leve…" },
-    { id: "318c", lane: "6", at: 0, len: 2, st: "ready", t: "What \"worse off\" looks like in cash: a bill, a sale or a deferral", needs: [{ id: "315c" }], why: "305c measures a household's net position in pounds a year (saving less WDT) and does not say how the WDT is settled.", files: "results/cash-settlement/ (new: run.py, tables.py, report.md,…" }
+    { id: "318c", lane: "6", at: 0, len: 2, st: "ready", t: "What \"worse off\" looks like in cash: a bill, a sale or a deferral", needs: [{ id: "315c" }], why: "305c measures a household's net position in pounds a year (saving less WDT) and does not say how the WDT is settled.", files: "results/cash-settlement/ (new: run.py, tables.py, report.md,…" },
+    { id: "319c", lane: "2", at: 0, len: 3, st: "ready", t: "The threshold map: fixed against descents, to \"all adults\", read against the visible-majority benchmark", needs: [{ id: "312c" }, { id: "315c" }], why: "The author asks for the threshold map before the headline.", files: "results/threshold-map/ (new: run.py, tables.py, report.md, t…" },
+    { id: "320c", lane: "3", at: 0, len: 2, st: "ready", t: "The reserve targets as the council's pace lever", needs: [{ id: "313c" }], why: "The author's question: the reserves grow with GDP, is that necessary, and is their growth rate a lever the council can pull to speed tax replacement?", files: "model-specs/reserve-targets.md (new), results/reserve-target…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -420,7 +422,9 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "315c", "t": "315c: Decile-specific incidence of income tax, N…", "tag": "decision", "when": "Needed for 315c", "why": "For income tax, employee and employer NICs and VAT the model has no published decile split and falls back to gross income, proportional.", "steps": [], "qs": ["none"], "bar": "315c"},
     {"id": "316c", "t": "316c: The late claim and a floor on the governme…", "tag": "decision", "when": "Needed for 316c", "why": "304c's grant ends after Y years (a floor of 0), so the claim on government comes late, when the cost has grown with the fund.", "steps": [], "qs": ["none"], "bar": "316c"},
     {"id": "317c", "t": "317c: Coupled retirement", "tag": "decision", "when": "Needed for 317c", "why": "The author asks for the coupled rule to be built so the council can see both.", "steps": [], "qs": ["none", "the council decides, both are shown"], "bar": "317c"},
-    {"id": "318c", "t": "318c: What \"worse off\" looks like in cash", "tag": "decision", "when": "Needed for 318c", "why": "305c measures a household's net position in pounds a year (saving less WDT) and does not say how the WDT is settled.", "steps": [], "qs": ["none"], "bar": "318c"}
+    {"id": "318c", "t": "318c: What \"worse off\" looks like in cash", "tag": "decision", "when": "Needed for 318c", "why": "305c measures a household's net position in pounds a year (saving less WDT) and does not say how the WDT is settled.", "steps": [], "qs": ["none"], "bar": "318c"},
+    {"id": "319c", "t": "319c: The threshold map", "tag": "decision", "when": "Needed for 319c", "why": "The author asks for the threshold map before the headline.", "steps": [], "qs": ["none", "the author reads the map"], "bar": "319c"},
+    {"id": "320c", "t": "320c: The reserve targets as the council's pace…", "tag": "decision", "when": "Needed for 320c", "why": "The author's question: the reserves grow with GDP, is that necessary, and is their growth rate a lever the council can pull to speed tax replacement?", "steps": [], "qs": ["none"], "bar": "320c"}
   // todo:end
   ];
   var TODO_BY_ID = {}, TODO_BY_BAR = {};

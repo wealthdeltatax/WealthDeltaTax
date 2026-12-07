@@ -1,0 +1,34 @@
+# 319: The threshold map: fixed against descents, to "all adults", read against the visible-majority benchmark
+
+- **Status:** ready
+- **Agent:** 2
+- **Needs:** 312c, 315c
+- **Length:** 3
+- **Asks:** none; the author reads the map
+- **Author/date:** K. Ogata with the guru, 2026-12-07
+- **Depends on:** 298c, 299c, 303c (done), 312c (smooth pace), 315c (`maj50`, M16b)
+- **Read:** `core/threshold.py` (`phase`, `w_start`, `years`, `shape`); `model-specs/phased-threshold-plan.md`; `results/phased-design/report.md` (299c); `results/path-aware-support/report.md` (303c); `results/stylised-households/report.md` (305c); `model-specs/metrics.md` (M16, M16b); `results/pace-rule-anomalies/report.md` (307c: under `fixed` payers reach 94 to 100% by year 100 because the lowest lines' wealth outgrows the index)
+
+## Goal
+The author asks for the threshold map before the headline. Show `fixed` as the reference line and a grid of descents over start, speed, shape and end, including an end that reaches all adults; and read it against the author's political benchmark: at least 50% of households with a net tax cut of at least half their old bill after the WDT (`maj50`), and against how fast the fund fills.
+
+## Design
+1. **Grid** (the 298c lever `threshold_path`): `fixed` (£150,000 end, indexed); start £1m, £2m, £10m; speed (years to the end) 20, 50, 100, 200; shape `log_linear`, `slow_early`, `slow_late`; end £600k, £300k, £150k, £75k and **"all adults"**: an end below the poorest line's wealth, so every household is a payer line (state the value used and how it relates to D1; a line with no wealth pays nothing). Where the grid is too large, run a stated sub-grid (the corners and the centre) and say so.
+2. **Fixed settings:** the 268c council, both situations, 200 paths by three seeds, 300 years, `pace_carry: on` (312c) and `off` at the centre cell only to show the difference; tranche levy N 3, 2 and 1 and the constant levy as comparator; `fund_cost: government` g 1, Y 10; `incidence: etb` (315c) and `proportional` at the centre cell; the opening reserve as 310c found it.
+3. **Outputs, by decade and cell:** the threshold, payers (share and number), the six's and the nine's replaced share, the net WDT as % of GDP, the fund's fill (S plus L as % of GDP, the first year the fund meets L*), fund failure (refund and cost split), political failure, the refund promise (310c severity), the bloc, `half`, `maj50`: the first year `maj50` reaches 50% and whether it holds or falls back, and the years `maj50` is above 50% as a share of the horizon.
+4. **Reading:** a map of the first year `maj50` is met and its hold against the fund's fill time, per start, speed, shape and end; where lowering the threshold adds payers fast enough to pull `maj50` below 50% or lose it; whether any end below £150,000 (including all adults) is reached before 300 years and what it costs the six's time and the promise.
+5. State what the map does not say: households not adults, the independence of wealth and income, the 14-line payer step.
+
+## Touches
+`results/threshold-map/` (new: `run.py`, `tables.py`, `report.md`, `tables.md`), its workflow. No model code unless the "all adults" end needs a value the lever refuses (a `w_end` below the poorest line): then one change in `threshold.py`, default unchanged, a test, a smoke entry and the guru checklist rows.
+
+## Stages
+- S1: the driver and the grid; dispatch with `[run]`; push. S2: read; report with the map; change report; pull request.
+
+## Acceptance criteria
+- `fixed` and the descents in one table per situation by decade, with run id, brief and commit.
+- The three readings (bloc, `half`, `maj50`) per cell; the first year `maj50` is met and whether it holds.
+- The "all adults" end named with its value.
+
+## Out of scope
+Coupled retirement (317c), choosing a path (the council decides), the effects levers, redistribution (`tau_m` above 100%).

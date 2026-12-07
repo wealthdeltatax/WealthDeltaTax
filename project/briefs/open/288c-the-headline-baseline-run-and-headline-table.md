@@ -2,7 +2,7 @@
 
 - **Status:** hold; released by the guru when the gate below is met (311c, 312c, 313c, 314c merged), after redrafting Goal and Design
 - **Agent:** 6
-- **Needs:** 311c, 312c, 313c, 314c
+- **Needs:** 311c, 312c, 313c, 314c, 319c
 - **Length:** 2
 - **Asks:** the success criteria that replace the 75% line (the guru drafts them with the author); then redraft Goal and Design below to the rulings, and release
 - **Author/date:** K. Ogata with the guru, 2026-12-05
@@ -25,14 +25,15 @@ Release 288c only when all four are merged, so the headline is run once on the f
 | 312c smooth pace rule (agent 2) | removes the step at x = 100/6 so the pace results are smooth; the author then chooses the default rule |
 | 313c refund promise for the whole life (agent 4) | the promise as a constraint over 300 years: the smallest coverage floor that holds in every path and crash |
 | 314c GDP and wage shocks in the draws (agent 5) | a recession in the draws, joint with the asset returns, so the grounded case has bad years for output |
+| 319c the threshold map (agent 2; needs 312c and 315c, so 315c is a gate by it) | `fixed` against descents to all adults, read against the visible-majority benchmark `maj50` and the fund's fill |
 Already in (done): 293c levy tranche, 294c relaxed cap, 295c horizon to 300, 296c/300c/303c bloc and burden, 298c/299c phased threshold, 301c levy baseline (N 3, 2, 1), 304c cost rule, 305c households, 306c pace, 307c anomalies, 308c comparator, 309c cost of stopping, 310c severity.
-**Not a gate (supporting; run on free agents, never block this):** 315c decile incidence, 316c grant floor, 317c coupled retirement, 318c cash reading. The headline may quote their results where merged and labels them open where not.
+**Not a gate (supporting; run on free agents, never block this):** 316c grant floor, 317c coupled retirement, 318c cash reading, 320c reserve targets (315c is a gate through 319c). The headline may quote their results where merged and labels them open where not.
 
 ## Headline layout (rulings of 2026-12-07, for the redraft)
 - The grounded case is a pure continuation of today's data, every effect at zero; (a) and (b) are the band, (b) the central reading from data. Never one number.
 - Marks are tiers by what breaks: (1) promise, a constraint, expected to hold in every path; (2) running cost, government reliance; (3) political failure, a pause; (4) time to replace, a rate. Every mark reports severity, not a path count.
 - Six taxes first, then the three; distributions, no pass line; horizon to 300 years; the tranche levy at N 3, 2, 1 with the constant levy beside it as a labelled comparator.
-- Political benchmark (author, 2026-12-07): at least 50% of households with a net tax cut of at least half their old bill after the WDT (`maj50`, 315c), with the bloc and the `half` row beside it, as a curve by year; read it with the payer share, since lowering the threshold adds payers and works against it. 315c is supporting, not a gate; the headline labels `maj50` open until it merges.
+- Political benchmark (author, 2026-12-07): at least 50% of households with a net tax cut of at least half their old bill after the WDT (`maj50`, 315c), with the bloc and the `half` row beside it, as a curve by year; read it with the payer share, since lowering the threshold adds payers and works against it. 315c and the threshold map 319c are gates, so `maj50` is in.
 - Layer 2: each predicted effect as a difference with a break-even (311c).
 
 ## Goal
