@@ -112,7 +112,7 @@ def drift():
 
 
 def variants():
-    w('## One at a time: each elasticity and the response window at its low and high (R2, scenario none, zero drift, nine taxes)')
+    w('## One at a time: each elasticity and the response window at its low and high (R2, scenario ng10: GDP growth zero for ten years from year 10, zero drift, nine taxes)')
     w()
     tags = sorted({r['variant'] for r in ROWS if r['variant']})
     for sit in ('a', 'b'):
@@ -121,7 +121,7 @@ def variants():
         w('| variant | current: any / >10 / median largest gap | WDT: any / >10 / median largest gap |')
         w('|---|---|---|')
         for tag in [''] + tags:
-            c, x = get(sit, 'fixed', 'none', 'current', var=tag), get(sit, 'fixed', 'none', 'WDT', var=tag)
+            c, x = get(sit, 'fixed', 'ng10', 'current', var=tag), get(sit, 'fixed', 'ng10', 'WDT', var=tag)
             f = lambda r: f"{100 * r['any_gap']:.0f}% / {100 * r['run_gt10']:.0f}% / {r['gap_max'][1]:.1f}"
             w(f"| {tag or 'central'} | {f(c)} | {f(x)} |")
         w()

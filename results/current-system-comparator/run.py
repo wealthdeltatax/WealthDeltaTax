@@ -4,7 +4,7 @@ One job = (situation, path, scenario): the council run of 299c's base cell on 20
 both systems' funding gaps per path, and the per-path metrics pooled over the seeds before they are summarised. Output: `rows.jsonl` (one row per pooled cell: system x unit x response case x drift), `marks.jsonl`
 (the WDT's own marks per job), `checks.jsonl` (the identities of spec section 2), `meta.json`.
 Response cases: R0 fixed shares (eps 1, eta 0); R1 GDP response (eps_k); R2 GDP and asset response (eps_k and the D15 central eta). Eps and the window one at a time (low, high of each I-C1 row) at R2, drift (0, 0), scenario none only.
-Drift grid (ageing a pp of GDP per decade x labour-share fall d % per decade): scenario none; the other scenarios at (0, 0). The six unit at drift (0, 0), R0 to R2."""
+Drift grid (ageing a pp of GDP per decade x labour-share fall d % per decade): scenario none; the other scenarios at (0, 0). The six unit at drift (0, 0), R0 to R2. Elasticity and window sweeps at ng10."""
 import sys, os, json, time, argparse, importlib.util, subprocess, multiprocessing as mp
 from dataclasses import replace
 
@@ -119,7 +119,7 @@ def cases(scen):
         for a, d in drift:
             out.append((rn, eps, eta, a, d, 'nine', '', WINDOW[1]))
         out.append((rn, eps, eta, 0.0, 0.0, 'six', '', WINDOW[1]))
-    if scen == 'none':
+    if scen == 'ng10':                                                           # the sweeps need a GDP deviation: scenario none has none (dev = 1)
         for k, v in EPS.items():
             for j, tag in ((0, 'low'), (2, 'high')):
                 out.append(('R2', {**eps_c, k: v[j]}, ETA, 0.0, 0.0, 'nine', f'eps_{k}_{tag}', WINDOW[1]))
@@ -166,7 +166,7 @@ def job(item):
             spend = spend0 + a * np.arange(1, T + 1) / 10.0
             keys = NINE if unit == 'nine' else NINE[:6]
             cur = sum(b[k] for k in keys)
-            rel = relief if unit == 'nine' else relief - sum(phi[:, i, :] * b[k] for i, k in enumerate(NINE) if i >= 6)
+            rel = relief if unit == 'nine' else relief - sum(phi[:, i, :] * B0[k] for i, k in enumerate(NINE) if i >= 6)   # six: the relief is sized at constant shares, so the retired receipts of taxes 7 to 9 leave it at constant shares
             wdt = sum((1.0 - phi[:, i, :]) * b[k] for i, k in enumerate(NINE) if k in keys) + rel
             for system, rev in (('current', cur), ('WDT', wdt)):
                 m = metrics(rev, spend)
