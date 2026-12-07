@@ -46,3 +46,4 @@ Refunds backed by government (below); how the grant is legislated; the council s
 - **Done (S2):** `results/fund-cost-government/{run.py,tables.py}`, `.github/workflows/fund-cost-government.yml`. Two levies (constant 2.82% and tranche K 0, at their 301c early-check paces) x six rules (own, grant 0, g 0.5 and 1 x Y 10 and 20), both situations, 200 paths, seed 20261118. g 0 and Y 0 are the same rule (grant 0), as is gov_cooperates false. The `[run]` push starts it.
 - **Next:** S3: read the run, report (old and new fund failure, the reliance line by decade), change report, pull request.
 
+- **Run:** study run 47817158520 (brief 304c, commit 8adb9194, 200 paths), started, not read.
