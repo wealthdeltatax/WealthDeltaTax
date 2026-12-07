@@ -1,4 +1,4 @@
-# 301c: the corporate levy in the baseline (results/levy-baseline/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
+# 301c: the corporate levy in the baseline (results/levy-baseline/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run] (S1) or [run2] (S3, the map), or by dispatch.
 # Read a finished run with .github/workflows/read.yml (291c); no read workflow is written for this brief.
 name: levy-baseline study (301c)
 run-name: ${{ inputs.by || 'code' }} 301c levy-baseline study
@@ -8,13 +8,14 @@ on:
   workflow_dispatch:
     inputs:
       by: {description: 'Role tag shown in the run name', default: 'code'}
+      job: {description: 'study (S1, the default) or map (S3)', default: 'study'}
 concurrency:
   group: study-301c-${{ github.ref }}
   cancel-in-progress: false          # a cancel would lose the run
 jobs:
   study:
     # A push starts the run only with [run] in the head commit message; a push without it starts nothing.
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    if: contains(github.event.head_commit.message, '[run]') || (github.event_name == 'workflow_dispatch' && inputs.job != 'map')
     uses: ./.github/workflows/study-reusable.yml
     with:
       brief: 301c
@@ -26,3 +27,16 @@ jobs:
       timeout: 330
       print: grid.json tables.md cells.csv
       print_max_kb: 900
+  map:
+    # S3 (the baseline map): [run2] in the head commit message, or dispatch with job = map.
+    if: contains(github.event.head_commit.message, '[run2]') || (github.event_name == 'workflow_dispatch' && inputs.job == 'map')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 301c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/levy-baseline/map.py --workers {nproc} --out out
+      out_dir: out
+      artifact: levy-map-results
+      timeout: 355
+      print: cases.json grid.json runs.jsonl bloc.jsonl h300.jsonl meta.json
+      print_max_kb: 2400
