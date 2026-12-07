@@ -57,6 +57,6 @@ Change report
 - Deviations from the brief: the grid g x Y x cooperation is five government rules (g 0 or Y 0 or no cooperation are the same rule); two levies at one pace each; the neutral check for `own` is by construction and the standard-checks, not a comparison with a stored run of the same cases; the floor above 0 and the early refund backstop are not swept.
 - Risks / follow-ups: the claim is late (median first claim year 73 to 83, up to 23.5% of paths in years 91 to 100), so a step grant that ends at Y 10 or 20 does not reach it; a floor above 0 is the next sweep. The grant and the claim are not netted from M1. 200 paths: one path is 0.5 points.
 - Instruction friction: none.
-- Verification: `check_agent_docs.py` pass; study run 47817158520 success, read; `standard-checks` on PR 91 started, not read; timing-check dispatched, started, not read. Verdict: NEEDS THE AUTHOR only if standard-checks fails; otherwise the guru can merge when it is green (the brief names no author review).
+- Verification: `check_agent_docs.py` pass; study run 47817158520 success, read; `standard-checks` on PR 91 started, not read; timing-check 47818662679 started, not read. Verdict: NEEDS THE AUTHOR only if standard-checks fails; otherwise the guru can merge when it is green (the brief names no author review).
 - Overview sections likely needing an update: the waterfall section and the fund failure definition (P10).
 - Commit / branch: `code/304-fund-running-cost`, PR 91.
