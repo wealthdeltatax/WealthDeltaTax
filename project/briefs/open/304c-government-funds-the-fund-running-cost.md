@@ -47,3 +47,16 @@ Refunds backed by government (below); how the grant is legislated; the council s
 - **Next:** S3: read the run, report (old and new fund failure, the reliance line by decade), change report, pull request.
 
 - **Run:** study run 47817158520 (brief 304c, commit 8adb9194, 200 paths), started, not read.
+
+Change report
+- Task: 304c, government funds the fund's running cost; the fund claims it if government does not
+- Files changed: `model/model_v3/core/waterfall.py` (`gov` grant and claim, `cost_due`, `gov_grant`, `gov_claim`, event `gov_claim`); `model/model_v3/runner/fund_switches.py` (`cost`, `kw`, `label`); `runner/runner.py` (`Ctx.gov`, no new lines); `model/model_v3/levers.json` (`fund_cost`, `gov_cost_share`, `gov_cost_years`, `gov_cost_floor`, `gov_cooperates`, note); `project/restructure/move-tripwire-baseline.json` (levers hash); `model/model_v3/lever_smoke.json` (+2); `model-specs/swf-redesign.md`, `model-specs/metrics.md` (P10), `model-specs/architecture.md` (budget rows); `tests/model/model_v3/test_waterfall.py` (+13), `test_fund_switches.py` (+8); `results/fund-cost-government/{run.py,tables.py,tables.md,report.md}` and `.github/workflows/fund-cost-government.yml` (new).
+- What is different now: `fund_cost: government` makes government grant a share of the running cost for Y years and claim the unmet rest; an unpaid running cost is then a recorded transfer, not a fund failure. `own` (default) is as before.
+- New or changed interfaces: levers `fund_cost` and `gov_*`; waterfall records `cost_due`, `gov_grant`, `gov_claim`, `gov_claim_year/_n/_flag`; `waterfall` cfg key `gov`.
+- Acceptance criteria: `own` unchanged: by construction; tripwire, legacy digest and smoke run in `standard-checks` on PR 91, started, not read (47817266580 at the time of reading). Under `government` `cost_unpaid` 0 in every path and year: met in all 20 government cases (run 47817158520); grant + claim + fund-paid = cost: met (largest gap 9.1e-13 £bn). Old and new fund failure in both situations and the reliance line by decade: met (report): tranche levy 39.5% to 11.5% (a), 13.5% to 1.0% (b); constant levy 0 either way.
+- Deviations from the brief: the grid g x Y x cooperation is five government rules (g 0 or Y 0 or no cooperation are the same rule); two levies at one pace each; the neutral check for `own` is by construction and the standard-checks, not a comparison with a stored run of the same cases; the floor above 0 and the early refund backstop are not swept.
+- Risks / follow-ups: the claim is late (median first claim year 73 to 83, up to 23.5% of paths in years 91 to 100), so a step grant that ends at Y 10 or 20 does not reach it; a floor above 0 is the next sweep. The grant and the claim are not netted from M1. 200 paths: one path is 0.5 points.
+- Instruction friction: none.
+- Verification: `check_agent_docs.py` pass; study run 47817158520 success, read; `standard-checks` on PR 91 started, not read; timing-check dispatched, started, not read. Verdict: NEEDS THE AUTHOR only if standard-checks fails; otherwise the guru can merge when it is green (the brief names no author review).
+- Overview sections likely needing an update: the waterfall section and the fund failure definition (P10).
+- Commit / branch: `code/304-fund-running-cost`, PR 91.
