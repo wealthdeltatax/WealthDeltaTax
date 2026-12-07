@@ -32,4 +32,4 @@ The author predicts effects the data cannot show. Build each as a swept lever, z
 Behavioural simulation, political durability (stage 3 of the plan), institutional stress (stage 4), and any claim that an effect is real.
 
 ## Progress (code)
-- S1 done: model-specs/effects.md written before the code; plan note updated. Next: S2 core/effects.py, levers, tests, smoke entries. Resume: branch code/311-economic-effect-scenarios.
+- S1 done: model-specs/effects.md. S2 done: core/effects.py (+ replacement `spend`, runner Ctx.eff and core_run, levers.json keys, lever_smoke 10 entries, test_effects.py 8 tests, LAYER and budget rows, tripwire levers_sha256 re-pinned); rough local checks only (test_effects, test_budget, test_rules, six rough runs); the full checks run on the pull request. Next: S3 the study driver (results/effects-stage-one/run.py, tables.py, workflow), dispatch with [run]. Resume: branch code/311-economic-effect-scenarios.
