@@ -32,6 +32,7 @@ Every stage ends with a commit and a push (`<role>(<brief>): wip stage N done`),
 ## Git
 - `main` deploys the site on every push. Never force-push `main`. No branch ruleset (author, 2026-12-05; `project/github/README.md`): guru docs-only edits may go straight to it.
 - One branch per task, from a fresh `main`: `git fetch`, then `git checkout main && git reset --hard origin/main`, then branch. In a shallow clone, once: `git config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'`, `git fetch --depth=50 origin` (a rebase, the tripwire or the pack build need `git fetch --unshallow origin`). Push with `git push -u origin HEAD`.
+- A pull request that conflicts with main runs no checks and prints no message (`mergeable` false): merge main into the branch first (302c).
 - Never pipe `git rebase`, `git push` or `git merge` through `tail` or `head`: the pipe hides the exit code. Run it bare, then `git status -sb`.
 - A stop-hook warning of unpushed commits is checked silently (`git ls-remote origin <branch>` against `git rev-parse HEAD`); report it only when they differ.
 - `project/STATUS.md` prose and `project/decisions.md` are edited by several agents: fetch immediately before editing, keep to your own lines, on a conflict take upstream and reapply.

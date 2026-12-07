@@ -11,8 +11,8 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 299c (The phased design) |  |
-| Agent 3 | 303c (Make the bloc and the burden follow the th…) |  |
-| Agent 4 | 294c (Relax the burden cap) |  |
+| Agent 3 | free |  |
+| Agent 4 | free |  |
 | Agent 5 | free |  |
 | Agent 6 | 301c (The corporate levy in the baseline) | 288c |
 | OpenAI agent (notes only) | free |  |
@@ -28,6 +28,8 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-07: 303c merged (PR 88) and retired: the bloc and the burden follow the threshold path; the bloc is 0% until the first replacement, 80 to 99% around year 15, 52 to 62% when half pay, ends 76 to 83% at year 100.
+- 2026-12-07: 294c merged (PR 87) and retired: the take is reshaped not scaled; ceilings 3.5 to 7.3% of wealth a year; the cap above 100% is not a model limit; the take buys political room (the 75% line at x 65 to 69) and not speed of the six at a fixed pace. 288c now waits only for 301c.
 - 2026-12-07: 302c merged (PR 85) and retired: the rough end-to-end run and a 2-path smoke of each non-default lever are steps of `standard-checks` (27 s together); agents no longer dispatch or wait for `rough-run` (AGENTS.md updated).
 - 2026-12-07: 295c, 298c and 300c merged (PRs 83, 82, 84) and retired: the horizon option and the 300-year result, the descending threshold, and the transition-burden output. Waiting: 294c (agent 4 resumes after its tokens: merge main, re-run the probe), 301c (agent 6), 302c (agent 3, PR 85, one check red), 288c (needs 294c and 301c); 299c on hold behind 294c.
 - 2026-12-06 (night): 296c merged (PR 80) and retired: the bloc passes 50% around year 17 but 93 to 100% of paths fall back; 294c and 295c runs read, their agents resume to finish. Three OpenAI notes (-11, -12, -13) read.

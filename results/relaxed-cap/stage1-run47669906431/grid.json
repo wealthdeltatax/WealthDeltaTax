@@ -1,0 +1,52 @@
+{
+ "brief": "294c",
+ "stage": 1,
+ "commit": "e48b5564",
+ "seed": 20261118,
+ "paths": [
+  0,
+  200
+ ],
+ "draw": 10000,
+ "x": 10.0,
+ "council": "268c",
+ "levy": "constant 2.82% (I-D7a)",
+ "scenario": "none",
+ "tau_m": [
+  0.7,
+  0.9,
+  1.0,
+  1.25,
+  1.5
+ ],
+ "tau_0": [
+  0.04,
+  0.08,
+  0.12,
+  0.2
+ ],
+ "ratios": [
+  0.5,
+  0.25,
+  0.1
+ ],
+ "k_ln": [
+  0.5,
+  1.0,
+  2.0,
+  4.0
+ ],
+ "probe": [
+  1.02,
+  1.05,
+  1.1
+ ],
+ "real_return_pct": 4.3,
+ "cells": 486,
+ "situations": [
+  "a",
+  "b"
+ ],
+ "early_check_against": "results/effective-rate-frontier/stage1-run47648930696 (286c stage 1, run 47648930696, commit 320b221)",
+ "wall_s": 379
+}

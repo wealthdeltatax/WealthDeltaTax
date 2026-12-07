@@ -174,7 +174,7 @@ No module-level statement except definitions, constants and the `if __name__` gu
 The 038c scan (classes N, T and A over `model_v3/**/*.py`, comments excluded, `pack/build_gbr.py` and `tests/` excepted) must return **zero** hits outside `core/pack.py`'s own handling of `country` and the manifest labels. The test ships in stage V3-1; stage V3-2 adds a second, tiny pack (`ZZZ`) in the test fixtures that loads with no code change. A second country is a pack, not a v3 feature.
 
 ### 5.4 R9: size
-The budgets of section 6.1 are machine-readable in the fenced block there. `tests/model/model_v3/test_budget.py` counts lines of every file, fails when a file is over its budget, when the output layer (`out/`) is not smaller than core plus runner, or when the sums differ from the stated totals. A build brief may raise a budget only by editing this document, with a reason.
+The budgets of section 6.1 are machine-readable in the fenced block there. A test file named `test_<stem>.py` is counted in the test column of the code row of `<stem>` (302c): give the test file no row of its own, add its lines to that column. `tests/model/model_v3/test_budget.py` counts lines of every file, fails when a file is over its budget, when the output layer (`out/`) is not smaller than core plus runner, or when the sums differ from the stated totals. A build brief may raise a budget only by editing this document, with a reason.
 
 ### 5.5 R5, R6, R7
 - **R5.** One seed (3.1), recorded; the same inputs give the same file, byte for byte, under `python -I`. The run script and the smoke test (section 6.5) fail loudly when a file is renamed or an import breaks. The output location is a command argument, never a path inside a module.
