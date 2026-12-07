@@ -39,3 +39,9 @@ Refunds backed by government (below); how the grant is legislated; the council s
 
 ## Open question (guru default)
 301c reports that most early failures at a full-breadth launch are refunds unpaid (22 to 23% of paths in (a), year 2), not running cost. This brief covers running cost only. A government backstop for early refunds is the author's earlier question (seed reserve, levy floor, Treasury backstop, early refund cap) and goes to 299c's seed-reserve row; do not add it here.
+
+## Progress
+- **Done (S1, 2026-12-07):** rule in `swf-redesign.md` (event table, step 3, failure share); `core/waterfall.py` (`gov` key of the waterfall cfg: grant = share x cost for the first Y years, floor after; claim = what cash and L cannot meet; records `cost_due`, `gov_grant`, `gov_claim`, event `gov_claim`; none of it with `own`, `cost - 0.0` bit for bit); `runner/fund_switches.py` (`cost(levers)`, `kw` and `label`), `runner/runner.py` (`Ctx.gov`, no new lines); `levers.json` (`fund_cost` own, `gov_cost_share` 1, `gov_cost_years` 10, `gov_cost_floor` 0, `gov_cooperates` true, note), tripwire hash re-pinned; `lever_smoke.json` (+2 entries, with a named grid point under the waterfall); tests in `test_waterfall.py` (+13) and `test_fund_switches.py` (+8); `metrics.md` P10 clause; budget rows (`fund_switches.py` 90 and 78 tests, totals 7,865 and 5,766).
+- **Decisions:** the phase is a step (grant share g for years 1 to Y, floor after); the grant and the claim are recorded and not netted from M1 (the reliance line in the report is the measure); a claim is made on the fund's own-share cost only, so the claim never exceeds what cash and L could not meet. Lever defaults when `government` is chosen: g 1, Y 10, floor 0, cooperates true.
+- **Next:** S2 the study `results/fund-cost-government/` (g x Y x cooperation, both situations, 200 paths), its workflow.
+

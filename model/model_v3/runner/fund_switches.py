@@ -38,6 +38,15 @@ def order(levers):   # 276c: the lever file's retirement order; None for 'parall
     return None if levers['retirement_order'] == 'parallel' else dict(order=levers['retirement_order'], pace=levers['retirement_pace'])
 
 
+def cost(levers):   # 304c: the lever file's running-cost rule; None for 'own', the rule's default, so such a run and its record are as before
+    if levers.get('fund_cost', 'own') == 'own':
+        return None
+    g = dict(share=levers['gov_cost_share'], years=levers['gov_cost_years'], floor=levers['gov_cost_floor'], cooperates=levers['gov_cooperates'])
+    if levers['fund_cost'] != 'government' or not all(isinstance(g[k], (int, float)) and not isinstance(g[k], bool) and (0 <= g[k] <= 1 or k == 'years') for k in ('share', 'floor', 'years')) or g['years'] < 0 or g['years'] != int(g['years']) or not isinstance(g['cooperates'], bool):
+        raise ValueError(f'fund_cost is own or government; gov_cost_share and gov_cost_floor lie in [0, 1], gov_cost_years is a whole number from 0, gov_cooperates is true or false: {g}')
+    return dict(g, years=int(g['years']))
+
+
 def repl(ctx):
     """208c's settings from the rows: the phase-two taxes' council multiplier `m` (I-D8p) and their base receipts (percent of GDP, the pack's receipts table); `n` is the waterfall's."""
     bases = {k: pk.lookup(ctx.pack, 'receipts', line=k)[0]['pct_gdp'] for k in ctx.fund['replacement']}
@@ -52,7 +61,7 @@ def kw(ctx):
         return {}
     if f['mode'] == 'capped':
         return dict(design=design(ctx))
-    w = {**design(ctx), 'n': val(ctx, 'I-D8l'), 'o': val(ctx, 'I-D8m')}
+    w = {**design(ctx), 'n': val(ctx, 'I-D8l'), 'o': val(ctx, 'I-D8m'), **({'gov': ctx.gov} if getattr(ctx, 'gov', None) else {})}
     return dict(waterfall=w if f['replacement'] else {**w, 'cap': bool(val(ctx, 'I-D8n'))}, **(dict(repl=repl(ctx)) if f['replacement'] else {}))   # with the rule the extra-cut case sets `cap` (revenue.py)
 
 
@@ -69,6 +78,8 @@ def label(ctx, household):
     if f is None:
         return None
     out = dict(mode=f['mode'], replacement=f['replacement'], rows={k: v for k, v in f['rows'].items()}, central=False, running_cost_bp=val(ctx, 'I-D8m') if f['mode'] == 'waterfall' else None)
+    if f['mode'] == 'waterfall' and getattr(ctx, 'gov', None):
+        out['fund_cost'] = dict(ctx.gov, rule='government')
     if f['replacement'] and ctx.order:
         out['retirement_order'] = dict(ctx.order)
     if f['replacement'] and val(ctx, 'I-D8s') == 1:

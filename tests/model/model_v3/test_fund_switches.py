@@ -66,3 +66,11 @@ def test_the_lever_file_sets_the_retirement_order(ctx, lv):   # 276c
     assert lv['retirement_order'] == 'parallel' and ctx.order is None and fs.order(dict(lv, retirement_order='ascending')) == dict(order='ascending', pace=lv['retirement_pace'])
     c = on(ctx, mode='waterfall', replacement=P2)
     assert 'order' not in fs.kw(c)['repl'] and fs.kw(replace(c, order=dict(order='ascending', pace='share')))['repl']['pace'] == 'share'
+
+
+def test_the_lever_file_sets_the_fund_cost(ctx, lv):   # 304c
+    assert lv['fund_cost'] == 'own' and ctx.gov is None and fs.cost(lv) is None and 'gov' not in fs.kw(on(ctx, mode='waterfall'))['waterfall']
+    g = fs.cost(dict(lv, fund_cost='government', gov_cost_share=0.5, gov_cost_years=5))
+    assert g == dict(share=0.5, years=5, floor=0.0, cooperates=True) and fs.kw(replace(on(ctx, mode='waterfall'), gov=g))['waterfall']['gov'] == g
+    with pytest.raises(ValueError, match='fund_cost'):
+        fs.cost(dict(lv, fund_cost='government', gov_cost_share=1.5))
