@@ -213,7 +213,7 @@ class HouseholdHook:
 
     def _check(self, book):
         N = self._n(self.q) - (0.0 if self.c is not None else self.PL - self.PK)                  # the family value is net of the lien's unit part
-        if np.any(np.abs(book.family_true() - N) > np.maximum(1e-7, 1e-9 * np.abs(N))) or (self.c is None and np.any(np.abs(book.pen - (self.q['pension'] - self.PK)) > 1e-12)):
+        if np.any(np.abs(book.family_true() - N) > np.maximum(1e-7, 1e-9 * np.abs(N))) or (self.c is None and np.any(np.abs(book.pen - (self.q['pension'] - self.PK)) > np.maximum(1e-12, 1e-9 * np.abs(self.q['pension'])))):   # 295c: relative at a large balance (a rounding of 1.8e-12 on 7,814 stopped year 199)
             raise ValueError("I1 fails: the book's family value is not the class total, or its pension is not the pension balance")
 
     def reconcile(self, book):

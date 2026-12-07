@@ -258,3 +258,67 @@ def payer_count(wealth, adults_k, w_min):
 def s1_effect(on, off):
     """OS1: the switch on minus off, for each quantity the two dicts share (m1, m2, payer_count)."""
     return {k: np.asarray(on[k], float) - np.asarray(off[k], float) for k in off}
+
+
+# ─────────────────────────────────────────────────────────────
+# M16 (296c): the beneficiary bloc
+# ─────────────────────────────────────────────────────────────
+
+def bloc(phi, inc, bill, income, wdt, hw, payer0, tol=1e-3, half=0.5):
+    """M16 per year and path. phi (T, K, P) is the share of each tax's receipts already replaced, inc (K, 10) the pounds a household in each income decile pays of each tax (M4a's incidence), bill and
+    income (10,) the decile's total tax bill and gross income, wdt (T, N, P) the in-life WDT net of refunds in pounds a household a year of the lines, hw (N,) the lines' share of households, payer0 (N,) the lines
+    at or above the threshold at the start. A household's position is the saving of its income decile less its WDT. A line that starts above the threshold or pays WDT in the year is a payer line; the pack has no
+    joint income-by-wealth table, so wealth and income are taken as independent: every income decile holds the same share of payers, who pay their line's WDT, and the rest, who pay none. Above zero is in the
+    bloc; exactly zero is not. Returns (T, P): share (the bloc), half (households whose position is at least `half` of their old tax bill), near0 (positions within `tol` of income from zero), net_gbp (the
+    mean position); and dec (T, P, 10), the bloc share of each income decile."""
+    s = np.einsum('tkp,kd->tpd', np.asarray(phi, float), np.asarray(inc, float))
+    bill, income, hw, wdt = (np.asarray(x, float) for x in (bill, income, hw, wdt))
+    pw = hw[None, :, None] * (np.asarray(payer0, bool)[None, :, None] | (wdt > 0))
+    non = 1.0 - pw.sum(1)                                                       # the households that pay no WDT, in every decile
+    side = lambda ok_non, ok_pay: np.stack([non * ok_non(d) + (pw * ok_pay(d)).sum(1) for d in range(10)], -1)
+    pos = lambda d: s[:, None, :, d] - wdt
+    dec = side(lambda d: s[..., d] > 0, lambda d: pos(d) > 0)
+    hf = side(lambda d: s[..., d] >= half * bill[d], lambda d: pos(d) >= half * bill[d])
+    nr = side(lambda d: np.abs(s[..., d]) <= tol * income[d], lambda d: np.abs(pos(d)) <= tol * income[d])
+    return dict(share=dec.mean(-1), half=hf.mean(-1), near0=nr.mean(-1), dec=dec, net_gbp=s.mean(-1) - (pw * wdt).sum(1))
+
+
+def first_pass(x, thr=0.5):
+    """First 1-based year x (T, P) is above thr (0 = never), whether it then holds to the last year, and whether it falls back after passing: (P,) each."""
+    ok = np.asarray(x) > thr
+    first = np.where(ok.any(0), ok.argmax(0) + 1, 0)
+    tail = np.flip(np.logical_and.accumulate(np.flip(ok, 0), 0), 0)             # tail[t]: above thr from t to the last year
+    held = ok.any(0) & np.take_along_axis(tail, np.maximum(first - 1, 0)[None], 0)[0]
+    return first, held, ok.any(0) & ~held
+
+
+# ─────────────────────────────────────────────────────────────
+# M17 (300c): the transition burden
+# ─────────────────────────────────────────────────────────────
+
+def burden(phi, inc, income, wdt, hw, payer0):
+    """M17 by income decile d. Arguments as `bloc` (phi (T, K, P), inc (K, 10), income (10,), wdt (T, N, P), hw (N,), payer0 (N,)). A household's burden in a year is max(WDT paid net of refunds less its decile's saving, 0),
+    pounds a year in base-year pounds; in burden is strictly positive, so a year at exactly zero is in neither the bloc nor the burden. A line is a payer line (the payer half) when it starts above the threshold or pays
+    WDT in any year of the path; its households are in the group `payers`. Per year (T, P, 10): share (of the decile's households in burden), agg (pounds a household of the decile, zeros included), mean (pounds a household
+    in burden, nan where none). Per path (P, 10), over the payer households that are in burden at some point: peak (largest yearly burden, pounds), year (of the peak), cum (the sum over the horizon, in years of the decile's
+    income), before (years in burden before the first year the position is above zero; every year if it never is), never_pos (share never above zero), and peaks (the mean peak times the share, pounds a household of
+    the decile: the brief's peak burden times payers); and never (share of payer households never in burden) and payers (their share of the decile's households)."""
+    phi, inc, income, wdt, hw = (np.asarray(x, float) for x in (phi, inc, income, wdt, hw))
+    s, T = np.einsum('tkp,kd->tpd', phi, inc), wdt.shape[0]
+    w, ever = hw[None, :, None], (np.asarray(payer0, bool)[:, None] | (wdt > 0).any(0))
+    yr = np.arange(T)[:, None, None]
+    out = {k: [] for k in ('share', 'agg', 'mean', 'peak', 'year', 'cum', 'before', 'never_pos', 'peaks', 'never', 'payers')}
+    for d in range(10):
+        B = np.maximum(wdt - s[:, None, :, d], 0.0)
+        inb, pos = B > 0, (s[:, None, :, d] - wdt) > 0
+        share, agg = (w * inb).sum(1), (w * B).sum(1)
+        wp, ib = hw[:, None] * ever, inb.any(0)
+        wb = hw[:, None] * (ib & ever)
+        n = np.where(wb.sum(0) > 0, wb.sum(0), np.nan)
+        fp = np.where(pos.any(0), pos.argmax(0), T)
+        avg = lambda v: (wb * v).sum(0) / n
+        pk = B.max(0)
+        for k, v in dict(share=share, agg=agg, mean=agg / np.where(share > 0, share, np.nan), peak=avg(pk), year=avg(np.where(ib, B.argmax(0) + 1, 0)), cum=avg(B.sum(0) / income[d]),
+                         before=avg((inb & (yr < fp[None])).sum(0)), never_pos=avg(~pos.any(0)), peaks=(wb * pk).sum(0), never=1.0 - wb.sum(0) / np.where(wp.sum(0) > 0, wp.sum(0), np.nan), payers=wp.sum(0)).items():
+            out[k].append(v)
+    return {k: np.stack(v, -1) for k, v in out.items()}

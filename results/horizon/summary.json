@@ -1,0 +1,130 @@
+{
+ "checks": {
+  "a": {
+   "differences": 0
+  },
+  "b": {
+   "differences": 0
+  },
+  "equal_a": {
+   "L_pct_gdp": true,
+   "L_over_Lstar": true,
+   "replaced_six": true,
+   "replaced_nine": true,
+   "D_pct_gdp": true,
+   "receipts_pct_gdp": true,
+   "calendar_year_six": true,
+   "calendar_year_nine": true
+  },
+  "equal_b": {
+   "L_pct_gdp": true,
+   "L_over_Lstar": true,
+   "replaced_six": true,
+   "replaced_nine": true,
+   "D_pct_gdp": true,
+   "receipts_pct_gdp": true,
+   "calendar_year_six": true,
+   "calendar_year_nine": true
+  }
+ },
+ "finished": {
+  "study_a_100_none": {
+   "six_never": 0.0,
+   "nine_never": 0.47
+  },
+  "study_a_300_none": {
+   "six_never": 0.0,
+   "nine_never": 0.205
+  },
+  "study_a_100_A1": {
+   "six_never": 0.005,
+   "nine_never": 0.875
+  },
+  "study_a_300_A1": {
+   "six_never": 0.0,
+   "nine_never": 0.34
+  },
+  "study_a_100_A2": {
+   "six_never": 0.0,
+   "nine_never": 0.57
+  },
+  "study_a_300_A2": {
+   "six_never": 0.0,
+   "nine_never": 0.31
+  },
+  "study_a_100_A3": {
+   "six_never": 0.005,
+   "nine_never": 1.0
+  },
+  "study_a_300_A3": {
+   "six_never": 0.0,
+   "nine_never": 0.355
+  },
+  "study_a_100_A4": {
+   "six_never": 0.005,
+   "nine_never": 0.605
+  },
+  "study_a_300_A4": {
+   "six_never": 0.0,
+   "nine_never": 0.295
+  },
+  "study_b_100_none": {
+   "six_never": 0.0,
+   "nine_never": 0.035
+  },
+  "study_b_300_none": {
+   "six_never": 0.0,
+   "nine_never": 0.0
+  },
+  "study_b_100_A1": {
+   "six_never": 0.0,
+   "nine_never": 0.6
+  },
+  "study_b_300_A1": {
+   "six_never": 0.0,
+   "nine_never": 0.02
+  },
+  "study_b_100_A2": {
+   "six_never": 0.0,
+   "nine_never": 0.255
+  },
+  "study_b_300_A2": {
+   "six_never": 0.0,
+   "nine_never": 0.0
+  },
+  "study_b_100_A3": {
+   "six_never": 0.005,
+   "nine_never": 0.86
+  },
+  "study_b_300_A3": {
+   "six_never": 0.0,
+   "nine_never": 0.035
+  },
+  "study_b_100_A4": {
+   "six_never": 0.0,
+   "nine_never": 0.245
+  },
+  "study_b_300_A4": {
+   "six_never": 0.0,
+   "nine_never": 0.0
+  }
+ },
+ "cost": {
+  "100": {
+   "sec_per_path": 0.020637500000000003,
+   "sec_fixed": 1.8674999999999897,
+   "mb_per_path": 1.4151875000000003,
+   "mb_fixed": 55.562499999999304,
+   "sec_10000": 208.2425,
+   "mb_10000": 14207.437500000002
+  },
+  "300": {
+   "sec_per_path": 0.06209,
+   "sec_fixed": 3.1545000000000045,
+   "mb_per_path": 4.156208333333333,
+   "mb_fixed": 149.50708333333378,
+   "sec_10000": 624.0545,
+   "mb_10000": 41711.59041666666
+  }
+ }
+}

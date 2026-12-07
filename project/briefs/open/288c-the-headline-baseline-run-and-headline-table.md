@@ -2,15 +2,15 @@
 
 - **Status:** hold; the author's rulings in Asks come first, then the run
 - **Agent:** 6
-- **Needs:** 293c, 294c, 295c, 296c
+- **Needs:** 294c, 301c
 - **Length:** 2
 - **Asks:** the success criteria that replace the 75% line (the guru drafts them with the author); then redraft Goal and Design below to the rulings, and release
 - **Author/date:** K. Ogata with the guru, 2026-12-05
-- **Depends on:** 268c, 277c, 279c (done), 280c, 284c, 285c, 286c, 287c (done), 293c, 294c, 295c, 296c; and the phased threshold plan (`model-specs/phased-threshold-plan.md`) decides whether it is released before or after that study
+- **Depends on:** 268c, 277c, 279c (done), 280c, 284c, 285c, 286c, 287c (done), 293c, 294c, 295c, 296c (done: 293c, 296c); and the phased threshold plan (`model-specs/phased-threshold-plan.md`) decides whether it is released before or after that study
 - **Read:** `results/council-scenario/report.md` and `run.py`; `results/final-run/README.md` and `how-to-run.md`; the reports of 285c, 286c and 287c (`results/replaced-revenue/report.md`); `project/decisions.md` (the author's headline list of 2026-12-05); `project/agents/agent-code.md`
 
 ## Decisions (author, 2026-12-06): these supersede the Goal and Design below until redrafted
-- Six taxes first: they must go to avoid double counting. The headline is how long the six take to replace, then how much of the other three over what period, to judge the size of the public beneficiary bloc. Transition burden on taxpayers (extra burden, rebates, loans for political stability) is an investigation, not a model concern.
+- Six taxes first: they must go to avoid double counting. The headline is how long the six take to replace, then how much of the other three over what period, to judge the size of the public beneficiary bloc. Transition burden is reported as an output (peak and cumulative extra burden, net of retired taxes); compensation (rebates, loans for political stability) is an investigation, not a model concern.
 - The 75% line has outlived its usefulness: new success criteria are being defined (guru and author); until then 288c reports distributions, not pass or fail.
 - No single phase-two pace and no single net effective rate: present the information so later people can work within a defined space (293c, 294c).
 - Horizon: extend past 100 years to put a number on completion (295c); report the median, the never-share and the share done by each of 100 to 300 years.

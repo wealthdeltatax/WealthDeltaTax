@@ -51,14 +51,9 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Suggest: dispatch it on a quiet `main`, or give `timing-check` its own concurrency group.
 - Status: open (one entry)
 
-### 2026-12-06 · 292c · code
-- Instruction: brief 292c Design 1, "chunk 5,000 (two chunks), `--workers {nproc}`", and its "unless `--chunk` cannot reach 5,000, then stop and report".
-- Happened: `run.py` fixes `CHUNK = 1_000`, so `--chunk` cannot name 5,000; and a 5,000-path chunk needs about 9.5 GB per worker, so `--workers {nproc}` (4) was killed by the runner after 2 minutes.
-- Cost: one stop for a ruling, one failed job, one extra run (a 70-minute chunk 5,000 at one worker).
-- Suggest: a brief naming a larger batch than any stored run says its memory per worker or tells the agent to split by worker count.
-
-### 2026-12-06 · 286c · code
-- Instruction: brief 286c Design 1, rate levels 1.0 to 5.0 (six listed) and the acceptance line "five rate levels".
-- Happened: the brief lists six levels and accepts five, and levels from 2.0 up cannot be built (the multiplier passes the 249c top-rate cap, I1 fails); a first version scaling tau_0 alone could not set M2 either. The first stage-1 run and a rerun were spent finding this.
-- Cost: one extra 200-path run (about 9 minutes of wall) and a result that stops at M2 1.5.
-- Suggest: a brief that names rates above the current schedule says which part of the schedule moves and checks that the cap allows it.
+### 2026-12-07 · 302c · code
+- Instruction: `architecture.md` budgets block (a new test file gets its own row) and the PR flow in `AGENTS.md`.
+- Happened: I gave `test_overrides.py` its own row (`tests/model/model_v3/test_overrides.py 0 45`); `budget_errors` pairs every code row with `test_<stem>.py` and measured it against the code row's test lines (0), so test_budget and test_rules failed (run 47709595144). Later a PR that conflicted with main started no run at all after a push, with no message saying why (`mergeable` false).
+- Cost: two pushes and one 11 minute run.
+- Suggest: say in the budget block note that a test named `test_<stem>.py` is counted on its code row's test column, and that a conflicted PR runs nothing until main is merged in.
+- Status: open (one entry)

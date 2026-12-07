@@ -35,7 +35,7 @@ depends: [MECH, VAL, FISC]
 
 `order.md` section 3: D7
 
-- **D7** (6 rows): I-D7a, I-D7b, I-D7c, I-D7d, I-D7e, I-D7f
+- **D7** (10 rows): I-D7a, I-D7b, I-D7c, I-D7d, I-D7e, I-D7f, I-D7g, I-D7h, I-D7i, I-D7j
 
 ## Words against the cap
 

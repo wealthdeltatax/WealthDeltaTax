@@ -84,6 +84,6 @@ def household_step(cell, pos, flows, rets, defl, convention, T_WDT=0.0, source_w
     acct = dict(cell=cell, dNW=dnw, S=S, CG=CG, CG_wedge=wedge, TR=0.0 * dnw, O=np.asarray(O, float) * (convention != 'legacy'), T_WDT=T,
                 pay_over_fin=_ratio(T, fin_w), pay_over_nonpension=_ratio(T, nonpen), pay_exceeds_fin=T > fin_w, shares=share)
     gap = dnw - (S + CG + acct['TR'] + acct['O'] - T)
-    if np.any(np.abs(gap) > 1e-9):
+    if np.any(np.abs(gap) > 1e-9 * np.maximum(1.0, np.abs(dnw))):                                 # 295c: relative at a large balance (an absolute 1e-9 stopped situation b past year 100)
         raise ValueError(f'the account does not close: dNW minus its flows is {gap}')
     return q, acct

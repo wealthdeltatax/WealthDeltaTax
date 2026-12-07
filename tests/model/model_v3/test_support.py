@@ -206,3 +206,68 @@ def test_support_imports_numpy_and_kernel_only():
     mods = {a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
     mods |= {n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)}
     assert mods <= {'numpy', '__future__', 'model_v3.core'} and 'burden' not in pathlib.Path(U.__file__).read_text().split('"""')[2]
+
+
+# ---- 296c: the beneficiary bloc (M16) ----
+INC, BILL, INCOME = np.full((1, 10), 1000.0), np.full(10, 4000.0), np.full(10, 30000.0)
+
+
+def _bloc(phi, wdt, hw=(0.5, 0.5), payer0=(False, True), **kw):
+    """Two lines: non-payers and payers (half of the households each), the payers paying `wdt` a household."""
+    return U.bloc(np.full((1, 1, 1), phi), INC, BILL, INCOME, np.array([[[0.0], [wdt]]]), np.array(hw), np.array(payer0), **kw)
+
+
+def test_m16_everything_retired_and_no_wdt_is_all_in_the_bloc_and_zero_is_out():
+    r = _bloc(1.0, 0.0)
+    assert r['share'][0, 0] == pytest.approx(1.0) and r['dec'][0, 0].min() == pytest.approx(1.0) and r['half'][0, 0] == 0.0     # 1000 is a quarter of the 4000 bill
+    z = _bloc(0.0, 0.0)
+    assert z['share'][0, 0] == 0.0 and z['near0'][0, 0] == pytest.approx(1.0)                                              # nobody gains; all of them sit exactly at zero
+    assert _bloc(2.0, 0.0)['half'][0, 0] == pytest.approx(1.0)                                                              # a saving of 2000 is half the bill
+
+
+def test_m16_a_payer_with_no_retirement_is_out_and_a_saving_larger_than_the_wdt_brings_them_in():
+    r = _bloc(0.0, 500.0)
+    assert r['share'][0, 0] == 0.0 and r['dec'][0, 0].max() == 0.0 and r['net_gbp'][0, 0] == pytest.approx(-250.0)
+    assert _bloc(1.0, 500.0)['share'][0, 0] == pytest.approx(1.0)
+    r = _bloc(1.0, 2000.0)
+    assert r['share'][0, 0] == pytest.approx(0.5) and r['dec'][0, 0].min() == pytest.approx(0.5)                           # the non-payers only
+
+
+def test_m16_the_weighted_positions_sum_to_saving_less_wdt_and_a_crossing_line_is_a_payer_from_that_year():
+    assert _bloc(0.4, 300.0)['net_gbp'][0, 0] == pytest.approx(400.0 - 0.5 * 300.0)
+    q = U.bloc(np.full((1, 1, 1), 1.0), INC, BILL, INCOME, np.array([[[2000.0], [0.0]]]), np.array([0.05, 0.05]), np.array([False, False]))
+    assert q['share'][0, 0] == pytest.approx(0.95) and q['dec'][0, 0, 3] == pytest.approx(0.95)
+
+
+def test_m16_first_pass_held_and_fell_back():
+    x = np.array([[.2, .6, .2, .6], [.6, .6, .2, .4], [.6, .6, .2, .6], [.6, .6, .2, .6]])      # (year, path)
+    f, held, fell = U.first_pass(x)
+    assert f.tolist() == [2, 1, 0, 1] and held.tolist() == [True, True, False, False] and fell.tolist() == [False, False, False, True]
+
+
+# ---- 300c: the transition burden (M17) ----
+def _burden(phi, wdt, hw=(0.5, 0.5), payer0=(False, True)):
+    """The same two lines as `_bloc`: non-payers and payers, the payers paying `wdt` a household."""
+    return U.burden(np.full((1, 1, 1), phi), INC, INCOME, np.array([[[0.0], [wdt]]]), np.array(hw), np.array(payer0))
+
+
+def test_m17_everything_retired_and_no_wdt_has_no_burden_and_a_payer_with_nothing_retired_carries_its_wdt():
+    r = _burden(1.0, 0.0)
+    assert r['share'].max() == 0.0 and r['agg'].max() == 0.0 and np.isnan(r['peak']).all() and r['never'][0, 0] == pytest.approx(1.0)
+    r = _burden(0.0, 500.0)
+    assert r['share'][0, 0].min() == pytest.approx(0.5) and r['peak'][0, 0] == pytest.approx(500.0) and r['cum'][0, 0] == pytest.approx(500.0 / 30000.0)
+    assert r['agg'][0, 0, 0] == pytest.approx(250.0) and r['mean'][0, 0, 0] == pytest.approx(500.0) and r['peaks'][0, 0] == pytest.approx(250.0) and r['never_pos'][0, 0] == 1.0
+
+
+def test_m17_a_saving_inside_the_wdt_leaves_the_difference_and_one_above_it_none():
+    assert _burden(0.4, 1000.0)['peak'][0, 0] == pytest.approx(600.0) and _burden(1.0, 1000.0)['share'].max() == 0.0 and _burden(1.0, 1500.0)['peak'][0, 0] == pytest.approx(500.0)
+    assert _burden(0.0, -300.0)['share'].max() == 0.0                                                                       # a refund year is no burden
+
+
+def test_m17_burden_bloc_and_exact_zero_make_one_and_the_years_before_the_position_turns_positive():
+    for phi, wdt in ((0.0, 0.0), (0.4, 300.0), (1.0, 1000.0), (1.0, 2000.0), (0.5, 500.0)):
+        b, m = _burden(phi, wdt), _bloc(phi, wdt)
+        assert abs(b['share'][0, 0].mean() - (1.0 - m['share'][0, 0])) <= m['near0'][0, 0] + 1e-12                     # in burden plus the bloc is 1 within the zero band
+    wd = np.array([[[0.0], [1500.0]], [[0.0], [900.0]], [[0.0], [500.0]], [[0.0], [2000.0]]])                             # the saving is 1000: in burden, then positive, then in burden again
+    r = U.burden(np.ones((4, 1, 1)), INC, INCOME, wd, np.array([0.5, 0.5]), np.array([False, True]))
+    assert r['peak'][0, 0] == pytest.approx(1000.0) and r['year'][0, 0] == 4 and r['before'][0, 0] == 1 and r['never_pos'][0, 0] == 0.0

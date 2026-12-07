@@ -428,3 +428,38 @@ Closed entries (fixed or dropped) moved from `project/agents/friction-log.md` by
 - Happened: the dashboard page is a tracked file that only a local `results/dashboard/build.py` run writes, and the workflow then checks that the committed page equals it. Unclear whether the build counts as a test; built locally (precedent 268c).
 - Cost: a doubt, nothing lost. Suggest: a line saying the build may run locally, or a workflow that commits the page.
 - Status: fixed (AGENTS.md Tests: `build.py` may run locally, author 2026-12-06)
+
+### 2026-12-06 · 286c · code
+- Instruction: brief 286c Design 1, rate levels 1.0 to 5.0 (six listed) and the acceptance line "five rate levels".
+- Happened: the brief lists six levels and accepts five, and levels from 2.0 up cannot be built (the multiplier passes the 249c top-rate cap, I1 fails); a first version scaling tau_0 alone could not set M2 either. The first stage-1 run and a rerun were spent finding this.
+- Cost: one extra 200-path run (about 9 minutes of wall) and a result that stops at M2 1.5.
+- Suggest: a brief that names rates above the current schedule says which part of the schedule moves and checks that the cap allows it.
+- Status: fixed (routines-and-checklists: a brief checks a named base quantity and the cap before release)
+
+### 2026-12-06 · 296c · code
+- Instruction: brief 296c Inputs and early check, "payers about 1% under the 150,000 pound policy threshold".
+- Happened: the base's payer share is 50% (every line from D6 up is over the threshold), the first run put payers in decile 10 and was invalid; the author chose independence.
+- Cost: one invalid run and a rewrite of `bloc`.
+- Suggest: a brief that states a base quantity says where to read it, and the guru checks it against the base before writing.
+- Status: fixed (routines-and-checklists: a brief checks a named base quantity and the cap before release)
+
+### 2026-12-06 · 292c · code
+- Instruction: brief 292c Design 1, "chunk 5,000 (two chunks), `--workers {nproc}`", and its "unless `--chunk` cannot reach 5,000, then stop and report".
+- Happened: `run.py` fixes `CHUNK = 1_000`, so `--chunk` cannot name 5,000; and a 5,000-path chunk needs about 9.5 GB per worker, so `--workers {nproc}` (4) was killed by the runner after 2 minutes.
+- Cost: one stop for a ruling, one failed job, one extra run (a 70-minute chunk 5,000 at one worker).
+- Suggest: a brief naming a larger batch than any stored run says its memory per worker or tells the agent to split by worker count.
+- Status: fixed (295c measured memory: 4.16 MB a path at 300 years; checklist: a brief naming a larger batch says memory per worker)
+
+### 2026-12-06 · 295c · code
+- Instruction: brief 295c Open questions, "if a component cannot run past 100 years without a model change beyond horizon handling, stop at S1 and report what".
+- Happened: the audit found no fixed 100 in the core, but two checks written with absolute tolerances (`arm.py` pension balance 1e-12; `household.py` account gap 1e-9) stopped 200- and 300-year runs once balances reached 1e4 (year 199; situation b at 200 paths), found one study run at a time. Each needed a ruling and a rerun; my own syntax error in the first fix cost a further run.
+- Cost: four study runs and two stops for a ruling; a search of the code for absolute tolerances (`> 1e-`) at S1 would have listed both.
+- Suggest: a brief that lengthens a run lists the absolute tolerances in the checks that run every year, as part of its audit, and asks the guru once.
+- Status: fixed (checklist: a brief that lengthens a run lists the absolute tolerances of the yearly checks; tolerances made relative in 295c)
+
+### 2026-12-07 · 298c · code
+- Instruction: brief 298c Touches, a list of model files, `levers.json`, the budget row, tests and `results/threshold-path/`; "Checks to run: the new tests through `standard-checks`".
+- Happened: a new `core` module and a new lever broke four gates the Touches list does not name: the layer table in `tests/model/model_v3/conftest.py` (and its line in `architecture.md`), the country rule on a currency symbol in a docstring, the move tripwire's `levers_sha256` (`project/restructure/move-tripwire-baseline.json`), and a loop variable that reused the new parameter's name in `_walk_batched`. The last one a local run of the changed test file would have found.
+- Cost: four red `standard-checks` runs (3 to 10 minutes each) and four fix commits; the last two (tripwire hash, merge of main moving it again) were mechanical.
+- Suggest: a brief that adds a module or a lever names the layer table, the budget table and the tripwire baseline in Touches, and says "run the changed test file locally before the first push" (the rule that no test runs locally cost three rounds here).
+- Status: fixed (checklist: a module or lever brief names the layer table, the budget table and the tripwire baseline)

@@ -83,10 +83,12 @@ def _ratio(num, den):
     return np.where(den > 0, 100 * num / np.where(den > 0, den, 1.0), np.nan)
 
 
-def line_flows(base, rate_fn, g, gdp_g, c, G=G, n_phase=6, index='gdp_pc', routes=None, lam_C=0.0, lam_D=0.0, death_verify=False, hook=None, **book_kw):
+def line_flows(base, rate_fn, g, gdp_g, c, G=G, n_phase=6, index='gdp_pc', routes=None, lam_C=0.0, lam_D=0.0, death_verify=False, hook=None, threshold_path=None, **book_kw):
     """The kernel over every path and death phase, every line kept. g and gdp_g are (T, P) real returns and GDP-per-head growth, c the consumption
     share. Returns net (tax paid, refunds negative, death and heir assessments), death (the part of net a death triggers), w0 (start-of-year wealth), delta (the real change in net wealth before
     tax: the assessed quantity), wt (N,), band (N,), payer0 (N,), idx (T, P) the threshold index, adults_k and w_min."""
+    if threshold_path:
+        raise NotImplementedError('line_flows (the legacy arm) does not walk a descending threshold (298c); run the household arm with a tap')
     g, gdp_g = np.asarray(g, float), np.asarray(gdp_g, float)
     T, P = g.shape
     L, n = len(base.labels), P * len(base.labels)
