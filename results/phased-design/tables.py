@@ -25,6 +25,12 @@ def cover(z, b):
     return float(((iy == 0) | (iy > b)).mean())
 
 
+def cover_refund(z, b):
+    """Share of paths with no unpaid REFUND in years 1 to b (refund_unpaid_year; running-cost shortfalls are not counted)."""
+    iy = z['refund_unpaid_year']
+    return float(((iy == 0) | (iy > b)).mean())
+
+
 def label(c):
     t = c['thr']
     if t is None:
@@ -72,23 +78,30 @@ def seed_section():
             ks = sorted((CELLS[k]['seed_pct'], k) for k in R if CELLS[k]['sit'] == sit and CELLS[k]['path'] == path)
             lab = 'fixed' if path is None else path
             out += [f'### Situation {sit}, {lab}', '', '| S0 % GDP | covered | refund unpaid | cost unpaid | fund y5 % GDP (median) | years to reserve (median of reached) | max unpaid y1-5 % GDP (P99) |', '|---:|---:|---:|---:|---:|---:|---:|']
-            cov, mins = {}, None
+            cov, covr, mins = {}, {}, None
             for sd, k in ks:
                 z = R[k]
                 iy, ry, cy = z['insolvent_year'], z['refund_unpaid_year'], z['cost_unpaid_year']
                 ok = (iy == 0) | (iy > 5)
                 cov[sd] = ok
                 r5, c5 = ((ry > 0) & (ry <= 5)), ((cy > 0) & (cy <= 5))
+                covr[sd] = ~r5
                 yr = z['years_reserve']
                 out.append(f"| {sd:g} | {pct(ok.mean())}% | {pct(r5.mean())}% | {pct(c5.mean())}% | {f1(med(z['fund_y5']))} | {f1(med(np.where(yr > 0, yr, np.nan)))} | {f2(p(z['unpaid_max_pct'], 99))} |")
-                rows.append(dict(sit=sit, path=lab, seed_pct=sd, paths=int(ok.size), covered=float(ok.mean()), refund_unpaid_1_5=float(r5.mean()), cost_unpaid_1_5=float(c5.mean()), fund_y5=med(z['fund_y5'])))
+                rows.append(dict(sit=sit, path=lab, seed_pct=sd, paths=int(ok.size), covered=float(ok.mean()), covered_refund_only=float((~r5).mean()), refund_unpaid_1_5=float(r5.mean()), cost_unpaid_1_5=float(c5.mean()), fund_y5=med(z['fund_y5'])))
             grid = [sd for sd, _ in ks]
             first = lambda t: next((sd for sd in grid if cov[sd].mean() >= t), None)
             mins = np.full(len(cov[grid[0]]), np.inf)
             for sd in reversed(grid):
                 mins = np.where(cov[sd], sd, mins)
             q = lambda t: 'not reached by ' + f'{grid[-1]:g}' if first(t) is None else f'{first(t):g}'
-            out += ['', f"Smallest grid S0 for 99%: {q(0.99)}; for 99.9%: {q(0.999)}. Per-path smallest grid seed: median {np.percentile(mins, 50):g}, P90 {np.percentile(mins, 90):g}, P99 {np.percentile(mins, 99):g}, "
+            firstr = lambda t: next((sd for sd in grid if covr[sd].mean() >= t), None)
+            qr = lambda t: 'not reached by ' + f'{grid[-1]:g}' if firstr(t) is None else f'{firstr(t):g}'
+            minr = np.full(len(covr[grid[0]]), np.inf)
+            for sd in reversed(grid):
+                minr = np.where(covr[sd], sd, minr)
+            out += ['', f"REFUND ONLY (no unpaid refund in years 1-5; the refund guarantee itself): smallest grid S0 for 99%: {qr(0.99)}; for 99.9%: {qr(0.999)}; per-path smallest grid seed P99 {np.percentile(minr, 99):g}, never covered {pct(np.isinf(minr).mean())}%.",
+                    '', f"REFUND OR COST (the brief's measure): smallest grid S0 for 99%: {q(0.99)}; for 99.9%: {q(0.999)}. Per-path smallest grid seed: median {np.percentile(mins, 50):g}, P90 {np.percentile(mins, 90):g}, P99 {np.percentile(mins, 99):g}, "
                         f"never covered {pct(np.isinf(mins).mean())}%.", '']
     return out
 
@@ -113,14 +126,14 @@ for sit in ([] if SEEDSTAGE else sorted({c['sit'] for c in CELLS.values()})):
     if not keys:
         continue
     md += [f'## Situation {sit}', '', '### Fund and refund guarantee', '',
-           f'| cell | paths | fund y5 / y10 / y30 (% GDP, median) | years to {RES:g}% (median of reached; never) | no unpaid refund yrs 1-5 | by yr 30 | by yr 100 |', '|---|---:|---|---|---:|---:|---:|']
+           f'| cell | paths | fund y5 / y10 / y30 (% GDP, median) | years to {RES:g}% (median of reached; never) | no unpaid refund or cost yrs 1-5 | by yr 30 | by yr 100 | no unpaid refund alone yrs 1-5 | by yr 30 |', '|---|---:|---|---|---:|---:|---:|---:|---:|']
     for k in keys:
         z, c = R[k], CELLS[k]
         st = z['stock_pct']
         yr = z['years_reserve']
         reached = yr > 0
         row = dict(sit=sit, cell=k, label=label(c), paths=int(st.shape[1]), fund_y5=med(st[4]), fund_y10=med(st[9]), fund_y30=med(st[29]), reserve_year_median=med(np.where(reached, yr, np.nan)),
-                   reserve_never=float(1 - reached.mean()), cover_1_5=cover(z, 5), cover_30=cover(z, 30), cover_100=cover(z, 100), w_min_m=float(z['w_min']))
+                   reserve_never=float(1 - reached.mean()), cover_1_5=cover(z, 5), cover_30=cover(z, 30), cover_100=cover(z, 100), cover_refund_1_5=cover_refund(z, 5), cover_refund_30=cover_refund(z, 30), w_min_m=float(z['w_min']))
         for d in DEC:
             row[f'payers_y{d}'] = med(z['payers_pct'][d - 1])
             row[f'net_pct_gdp_dec{d}'] = med(z['net_pct'][d - 10:d].astype(float).mean(axis=0))
@@ -132,7 +145,7 @@ for sit in ([] if SEEDSTAGE else sorted({c['sit'] for c in CELLS.values()})):
         row['six_replaced_y30_median'] = med(z['phi6'][29])
         rows.append(row)
         md.append(f"| {label(c)} | {row['paths']} | {f1(row['fund_y5'])} / {f1(row['fund_y10'])} / {f1(row['fund_y30'])} | {f1(row['reserve_year_median'])}; {pct(row['reserve_never'])}% | "
-                  f"{pct(row['cover_1_5'])}% | {pct(row['cover_30'])}% | {pct(row['cover_100'])}% |")
+                  f"{pct(row['cover_1_5'])}% | {pct(row['cover_30'])}% | {pct(row['cover_100'])}% | {pct(row['cover_refund_1_5'])}% | {pct(row['cover_refund_30'])}% |")
     md += ['', '### Payers, net WDT receipts and the levy (medians over paths)', '',
            '| cell | payers % adults y1 / y5 / y10 / y30 / y100 | net WDT % GDP, decade means 1-10 / 21-30 / 91-100 | levy share of inflow y1-5 / 6-10 / 11-30 (%) | six: median yrs; never; replaced y30 |', '|---|---|---|---|---|']
     for k, row in zip(keys, [r for r in rows if r['sit'] == sit]):
