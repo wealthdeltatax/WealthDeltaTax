@@ -1,0 +1,28 @@
+# 308c: the current tax system under the same draws and shocks (results/current-system-comparator/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
+# Read a finished run with .github/workflows/read.yml (291c); no read workflow is written for this brief.
+name: current-system comparator study (308c)
+run-name: ${{ inputs.by || 'code' }} 308c current-system comparator study
+on:
+  push:
+    branches: ['code/308-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-308c-${{ github.ref }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    # A push starts the run only with [run] in the head commit message; a push without it starts nothing.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 308c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/current-system-comparator/run.py --workers {nproc} --out out
+      tables: results/current-system-comparator/tables.py out
+      out_dir: out
+      artifact: current-system-comparator-results
+      timeout: 200
+      print: tables.md cells.csv checks.jsonl marks.jsonl meta.json
+      print_max_kb: 900
