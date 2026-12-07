@@ -2,6 +2,17 @@
 
 Status: plan, not briefed (guru, 2026-12-06). Source: OA-20261206-13 (unverified; the author's rulings below). To start after 294c, 295c, 298c and the phased-design study.
 
+## The author's predicted effects (2026-12-07), mapped to channels
+Unproven and not provable from today's data; the model's job is to say how large each must be to matter (break-even), not whether it is real. Both signs are swept (flight and avoidance beside inbound investment and migration).
+1. Lower friction in tax decisions raises private wealth growth: E4 efficiency dividend, with B1 if it shows as asset growth.
+2. Removing NI on both sides raises efficiency: E4, and E3 productivity for the employment effect.
+3. A lower tax burden on average households reduces welfare and health spending: S1 spending response.
+4. Corporate wealth growing far faster than citizens' and automation reducing employment are tolerated, even encouraged, which raises the taxable base: B1 base growth and composition.
+5. The fund stabilises the economy and reduces government borrowing, interest and spending: S1 debt-service line.
+6. The refund commitment dampens shocks by stabilising outflows of those most affected: T1 shock dampening.
+7. The WDT becomes the most attractive tax system for the wealthy anywhere, attracting investment and immigration: M1 inbound base, beside the negative case.
+The model's own run on today's data maps what the WDT can do under today's economy. It is not a forecast of the economy the WDT would produce (author, 2026-12-07). Stage 1 is brief 311c.
+
 ## Principle
 No full macro or behavioural model yet. Use explicit sensitivity scenarios that measure the fiscal consequence of an assumed effect, never claiming to estimate the effect. Every scenario set includes a zero-effect case, run first, and equals today's output (0 differences).
 

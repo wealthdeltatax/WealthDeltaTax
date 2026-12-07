@@ -11,10 +11,10 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 305c (The end state for stylised households) |  |
-| Agent 3 | 304c (Government funds the fund's running cost) |  |
-| Agent 4 | 306c (What sets the pace of replacement, and whi…) |  |
+| Agent 3 | 304c (Government funds the fund's running cost) | 310c |
+| Agent 4 | 306c (What sets the pace of replacement, and whi…) | 311c |
 | Agent 5 | 307c (The jump in the pace rule between x 16.6 a…) |  |
-| Agent 6 | 288c (The headline baseline run and the headline…) |  |
+| Agent 6 | 308c (The current tax system under the same shoc…) | 309c, then 288c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 

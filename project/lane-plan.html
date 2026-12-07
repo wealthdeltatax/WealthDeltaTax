@@ -262,12 +262,12 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "305c (The end state for stylised households)" },
-    { id: "3", name: "Agent 3", note: "304c (Government funds the fund's running cost)" },
-    { id: "4", name: "Agent 4", note: "306c (What sets the pace of replacement, and whi…)" },
+    { id: "3", name: "Agent 3", note: "304c (Government funds the fund's running cost), then 310c" },
+    { id: "4", name: "Agent 4", note: "306c (What sets the pace of replacement, and whi…), then 311c" },
     { id: "5", name: "Agent 5", note: "307c (The jump in the pace rule between x 16.6 a…)" },
-    { id: "6", name: "Agent 6", note: "288c (The headline baseline run and the headline…)" },
+    { id: "6", name: "Agent 6", note: "308c (The current tax system under the same shoc…), then 309c, 288c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
-    { id: "E", name: "You · decisions", note: "decisions for 288c, 304c, 305c, 306c, 307c" },
+    { id: "E", name: "You · decisions", note: "decisions for 288c, 304c, 305c, 306c, 307c, 308c, 309c, 310c, 311c" },
     { id: "G", name: "Held", note: "" }
   ];
   // lanes:end
@@ -278,7 +278,11 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "304c", lane: "3", at: 0, len: 2, st: "ready", t: "Government funds the fund's running cost; the fund claims it if government does not", needs: [], why: "Model the author's rule: the fund and government depend on each other.", files: "model/model_v3/core/waterfall.py, core/revenue.py, runner/,…" },
     { id: "305c", lane: "2", at: 0, len: 3, st: "ready", t: "The end state for stylised households: do they pay more or less than today?", needs: [], why: "The author's claim, unproven: at the end state (all adults pay WDT, 100% of the retired taxes replaced) a household on minimum wage pays less total tax than today, because it saves VAT, employee NI and employer NI (borne as lower pay) and pays little or no WDT.", files: "results/stylised-households/ (new: run.py, tables.py, report…" },
     { id: "306c", lane: "4", at: 0, len: 3, st: "ready", t: "What sets the pace of replacement, and which levers shorten it", needs: [], why: "Replacement of the six taxes takes 40 to 50 years at the pace the model finds feasible, and never in 1 to 32% of paths; pace matters far more than the threshold path or the levy.", files: "model-specs/pace.md (new), results/pace-of-replacement/ (new…" },
-    { id: "307c", lane: "5", at: 0, len: 2, st: "ready", t: "The jump in the pace rule between x 16.6 and 16.94, and two 298c anomalies", needs: [], why: "Three unexplained results: (1) fund failure and political failure jump 7 and 9 points between pace x 16.6 and 16.94 (K 0, situation a); (2) `fixed` reaches 100% of adults as payers by year 100; (3) N60 receipts exceed `fixed` from year 60 (298c).", files: "results/pace-rule-anomalies/ (new: run.py, report.md, tables…" }
+    { id: "307c", lane: "5", at: 0, len: 2, st: "ready", t: "The jump in the pace rule between x 16.6 and 16.94, and two 298c anomalies", needs: [], why: "Three unexplained results: (1) fund failure and political failure jump 7 and 9 points between pace x 16.6 and 16.94 (K 0, situation a); (2) `fixed` reaches 100% of adults as payers by year 100; (3) N60 receipts exceed `fixed` from year 60 (298c).", files: "results/pace-rule-anomalies/ (new: run.py, report.md, tables…" },
+    { id: "308c", lane: "6", at: 0, len: 3, st: "ready", t: "The current tax system under the same shocks: a comparator for the WDT's failure marks", needs: [], why: "The author's point: a failure mark means little unless the system it replaces is held to the same test.", files: "results/current-system-comparator/ (new: run.py, tables.py,…" },
+    { id: "309c", lane: "6", at: 0, len: 2, st: "ready", t: "The cost of stopping: the largest promise outstanding and the taxes to restore, by year", needs: [{ id: "308c" }], why: "The author designs the high start threshold so that a failure is cheap: few payers, small refund liabilities, small economic shock.", files: "results/cost-of-stopping/ (new: run.py, tables.py, report.md…" },
+    { id: "310c", lane: "3", at: 0, len: 3, st: "ready", t: "Severity on every failure mark, and the refund promise as a constraint", needs: [{ id: "304c" }], why: "Two rulings (author, 2026-12-07).", files: "model/model_v3/core/waterfall.py or revenue.py (the severity…" },
+    { id: "311c", lane: "4", at: 0, len: 3, st: "ready", t: "Economic effect scenarios, stage one: the author's predicted effects as levers, and how large each must be", needs: [{ id: "306c" }], why: "The author predicts effects the data cannot show.", files: "model/model_v3/levers.json, the return and GDP draw module a…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -412,7 +416,11 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "304c", "t": "304c: Government funds the fund's running cost", "tag": "decision", "when": "Needed for 304c", "why": "Model the author's rule: the fund and government depend on each other.", "steps": [], "qs": ["the early-refund question at the end (guru default given)"], "bar": "304c"},
     {"id": "305c", "t": "305c: The end state for stylised households", "tag": "decision", "when": "Needed for 305c", "why": "The author's claim, unproven: at the end state (all adults pay WDT, 100% of the retired taxes replaced) a household on minimum wage pays less total tax than today, because it saves VAT, employee NI and employer NI (borne as lower pay) and pays little or no WDT.", "steps": [], "qs": ["none", "the author reads the table"], "bar": "305c"},
     {"id": "306c", "t": "306c: What sets the pace of replacement, and whi…", "tag": "decision", "when": "Needed for 306c", "why": "Replacement of the six taxes takes 40 to 50 years at the pace the model finds feasible, and never in 1 to 32% of paths; pace matters far more than the threshold path or the levy.", "steps": [], "qs": ["none"], "bar": "306c"},
-    {"id": "307c", "t": "307c: The jump in the pace rule between x 16.6 a…", "tag": "decision", "when": "Needed for 307c", "why": "Three unexplained results: (1) fund failure and political failure jump 7 and 9 points between pace x 16.6 and 16.94 (K 0, situation a); (2) `fixed` reaches 100% of adults as payers by year 100; (3) N60 receipts exceed `fixed` from year 60 (298c).", "steps": [], "qs": ["none"], "bar": "307c"}
+    {"id": "307c", "t": "307c: The jump in the pace rule between x 16.6 a…", "tag": "decision", "when": "Needed for 307c", "why": "Three unexplained results: (1) fund failure and political failure jump 7 and 9 points between pace x 16.6 and 16.94 (K 0, situation a); (2) `fixed` reaches 100% of adults as payers by year 100; (3) N60 receipts exceed `fixed` from year 60 (298c).", "steps": [], "qs": ["none"], "bar": "307c"},
+    {"id": "308c", "t": "308c: The current tax system under the same shoc…", "tag": "decision", "when": "Needed for 308c", "why": "The author's point: a failure mark means little unless the system it replaces is held to the same test.", "steps": [], "qs": ["none", "the author reads the comparison"], "bar": "308c"},
+    {"id": "309c", "t": "309c: The cost of stopping", "tag": "decision", "when": "Needed for 309c", "why": "The author designs the high start threshold so that a failure is cheap: few payers, small refund liabilities, small economic shock.", "steps": [], "qs": ["none"], "bar": "309c"},
+    {"id": "310c", "t": "310c: Severity on every failure mark, and the re…", "tag": "decision", "when": "Needed for 310c", "why": "Two rulings (author, 2026-12-07).", "steps": [], "qs": ["none"], "bar": "310c"},
+    {"id": "311c", "t": "311c: Economic effect scenarios, stage one", "tag": "decision", "when": "Needed for 311c", "why": "The author predicts effects the data cannot show.", "steps": [], "qs": ["none"], "bar": "311c"}
   // todo:end
   ];
   var TODO_BY_ID = {}, TODO_BY_BAR = {};
