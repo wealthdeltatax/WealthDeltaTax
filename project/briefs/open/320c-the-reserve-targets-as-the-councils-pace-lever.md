@@ -1,7 +1,7 @@
 # 320: The reserve targets as the council's pace lever
 
-- **Status:** ready
-- **Agent:** 3
+- **Status:** parked (author, 2026-12-07: keep the ambition constrained; revive when the headline asks for it)
+- **Agent:** none
 - **Needs:** 313c
 - **Length:** 2
 - **Asks:** none

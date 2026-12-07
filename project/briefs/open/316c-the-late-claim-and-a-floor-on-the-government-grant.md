@@ -1,7 +1,7 @@
 # 316: The late claim and a floor on the government grant
 
-- **Status:** ready
-- **Agent:** 4
+- **Status:** parked (author, 2026-12-07: keep the ambition constrained; revive when the headline asks for it)
+- **Agent:** none
 - **Needs:** 313c
 - **Length:** 2
 - **Asks:** none

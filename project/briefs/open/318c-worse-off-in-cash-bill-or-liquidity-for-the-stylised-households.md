@@ -1,7 +1,7 @@
 # 318: What "worse off" looks like in cash: a bill, a sale or a deferral
 
-- **Status:** ready
-- **Agent:** 6
+- **Status:** parked (author, 2026-12-07: keep the ambition constrained; revive when the headline asks for it)
+- **Agent:** none
 - **Needs:** 315c
 - **Length:** 2
 - **Asks:** none

@@ -1,7 +1,7 @@
 # 317: Coupled retirement: the threshold steps down only when the retirement milestone is met
 
-- **Status:** ready
-- **Agent:** 5
+- **Status:** parked (author, 2026-12-07: keep the ambition constrained; revive when the headline asks for it)
+- **Agent:** none
 - **Needs:** 314c
 - **Length:** 3
 - **Asks:** none; the council decides, both are shown
