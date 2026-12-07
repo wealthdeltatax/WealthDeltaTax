@@ -1,28 +1,33 @@
-# 299c: the phased design (results/phased-design/). A study run: starts by dispatch or a [run] commit. Stages: smoke (40 paths), core, crash, oat (200 paths); --part k/n splits a stage.
+# 299c: the phased design (results/phased-design/). A study run: starts by dispatch or a [run] commit. A push runs core, crash and oat in parallel at 200 paths; a dispatch takes one stage (smoke, core, crash, oat)
+# and the paths; --part k/n splits a stage across jobs.
 name: phased-design study (299c)
-run-name: ${{ inputs.by || 'code' }} 299c phased-design ${{ inputs.stage || 'smoke' }}
+run-name: ${{ inputs.by || 'code' }} 299c phased-design ${{ inputs.stage || 'core crash oat' }}
 on:
   push:
     branches: ['code/299-*']
   workflow_dispatch:
     inputs:
       by: {description: 'Role tag shown in the run name', default: 'code'}
-      stage: {description: 'smoke, core, crash or oat', default: 'smoke'}
-      paths: {description: 'Paths a cell', default: '40'}
+      stage: {description: 'smoke, core, crash or oat (empty: core, crash and oat)', default: ''}
+      paths: {description: 'Paths a cell', default: '200'}
       part: {description: 'k/n: every n-th cell from k', default: '1/1'}
 concurrency:
-  group: study-299c-${{ github.ref }}-${{ inputs.stage || 'smoke' }}-${{ inputs.part || '1/1' }}
+  group: study-299c-${{ github.ref }}-${{ inputs.stage || 'all' }}-${{ inputs.part || '1/1' }}
   cancel-in-progress: false          # a cancel would lose the run
 jobs:
   study:
     # A push starts the run only with [run] in the head commit message; a push without it starts nothing.
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: ${{ fromJSON(inputs.stage && format('["{0}"]', inputs.stage) || '["core","crash","oat"]') }}
     uses: ./.github/workflows/study-reusable.yml
     with:
       brief: 299c
       role: ${{ inputs.by || 'code' }}
-      driver: results/phased-design/run.py --workers {nproc} --stage ${{ inputs.stage || 'smoke' }} --paths ${{ inputs.paths || '40' }} --part ${{ inputs.part || '1/1' }} --out out
+      driver: results/phased-design/run.py --workers {nproc} --stage ${{ matrix.stage }} --paths ${{ inputs.paths || '200' }} --part ${{ inputs.part || '1/1' }} --out out
       tables: results/phased-design/tables.py out
       out_dir: out
-      artifact: ${{ format('phased-design-{0}-{1}', inputs.stage || 'smoke', github.run_id) }}
+      artifact: ${{ format('phased-design-{0}-{1}', matrix.stage, github.run_id) }}
       print: cells.csv meta.json
