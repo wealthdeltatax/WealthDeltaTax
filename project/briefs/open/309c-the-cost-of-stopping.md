@@ -33,5 +33,6 @@ Any rule for stopping or winding down (a later brief if the table shows a need),
 <!-- progress:start -->
 - S1 done: `model-specs/cost-of-stopping.md` (definitions of (a) to (e), derived from the refund rule because the code keeps no refund stock; no model change, no accessor).
 - S2 done: `results/cost-of-stopping/{run.py,tables.py}`, `.github/workflows/cost-of-stopping.yml`. Run 47904257668 (stages smoke 40 paths and core 200 paths, commit 3d95142): started, not read. It appeared about three minutes after the push; an empty `[run]` commit (65f6936) was pushed meanwhile in case the first push had started nothing, so a second run may exist: read the one on 3d95142, and say if both ran.
+- Run 47904257668 read: the driver ran (core: all 8 cells in 6 to 7 s; the lines' payer share equals B1a to 1e-14), `tables.py` failed on a line (`rows` unassigned; a slip of mine). The run on 65f6936 failed the same way. Fix pushed with `[run]` (the driver is unchanged, so the numbers are the same; the run's artifacts cannot be downloaded, so the tables need a rerun): new run id in the next line.
 - S3 to do (next session): decode each leg of the run, fill `results/cost-of-stopping/report.md` and `tables.md`, change report, pull request.
 <!-- progress:end -->

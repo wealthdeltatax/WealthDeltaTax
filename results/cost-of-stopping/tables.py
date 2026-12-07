@@ -16,7 +16,8 @@ f1 = lambda v: '-' if v is None or v != v else f'{v:.2f}'
 f0 = lambda v: '-' if v is None or v != v else f'{v:.1f}'
 pc = lambda v: '-' if v is None or v != v else f'{100 * v:.0f}%'
 q90 = lambda a: float(np.nanpercentile(a, 90))
-L, rows = ['# 309c: the cost of stopping', '',
+rows = []
+L = ['# 309c: the cost of stopping', '',
            f"Run: commit {meta['commit']}, stage {meta['stage']}, {meta['paths']} paths, seed {meta['seed']}, the 268c council at the scenario none, tranche levy net 1% of GDP, x solved per situation, end threshold GBP 150,000. "
            'Definitions: `model-specs/cost-of-stopping.md`. Percentages are of that year\'s GDP unless said. liab20 and liab30 are the unpaid carried refund plus the claim if every payer line\'s wealth fell 20% (A4) or 30% (A2); '
            'A1 and A3 are not falls in wealth and give no claim (spec). The claim is at most (capped by cumulative net WDT paid). Paths: fixed, and log-linear descents from GBP 10m over 100 years, 2m over 100, 1m over 20.', '']
