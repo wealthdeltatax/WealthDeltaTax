@@ -30,3 +30,20 @@ Two rulings (author, 2026-12-07). (1) The refund promise is a constraint, not a 
 
 ## Out of scope
 Choosing the backstop, the coupled retirement rule, changing `o`.
+
+## Implementation notes
+```
+Change report
+- Task: 310c severity on every failure mark, and the refund promise as a constraint
+- Files changed: model/model_v3/runner/out_revenue.py (`_run`, `_severity`; OP10 + refund_total, refund_peak, refund_share, refund_run, cost_total, cost_peak, cost_run; OP11 + peak, run); model-specs/outputs.yml, metrics.md (P10, P11); tests/model/data/fixtures/outputs.fixture.json (regenerated after merging main); tests/model/model_v3/test_out_revenue.py (severity unit test); results/promise-constraint/{run.py,tables.py,tables.md,report.md}; .github/workflows/promise-constraint.yml
+- What is different now: failure marks report size and duration; the promise-constraint table exists for both situations (results/promise-constraint/report.md).
+- New or changed interfaces: new manifest lines on OP10 and OP11 (defaults unchanged); no new lever
+- Acceptance criteria: seed table per path and levy, both situations, with run id, brief and commit: met (run 47898140292, 310c, 2268e980; fixed and two extreme paths calm, A1 to A4 and the government rules on the fixed path only). Severity of every residual failure: met with caveats in the report (medians diluted by cost-only paths, max reliable). Outputs default unchanged (0 differences, tripwire): not measured, standard-checks and tripwire not read.
+- Deviations from the brief: refund share = peak share of the refund due (aggregate model); grid tried upward and stopped at first holding point; crashes and government rules on the fixed path only; no backstop cell (every case had a holding grid point); crash x 10 as 299c.
+- Risks / follow-ups: grants 1 and 0.5 give identical rows with cooperation off, cause not found; refunds still fail after year 30 at the holding seed; the severity medians need a rerun to separate refund-only paths; a second study run 47898261741 appeared on the branch, not read (probably the progress-note push).
+- Instruction friction: none; the artifact download is blocked by the agent proxy, so figures come from the run log.
+- Verification: study run 47898140292 read (success). timing-check 47902674701 started, not read. standard-checks on PR 96 started, not read. Local: check_agent_docs, build_lane_plan --check, py_compile, fixture --check.
+- Overview sections likely needing an update: none
+- Commit / branch: code/310-severity-promise, PR 96
+```
+NEEDS THE AUTHOR: acceptance "outputs default unchanged" is unmeasured until standard-checks and the tripwire are read; the beyond-year-30 refund failures are for the author to rule on.

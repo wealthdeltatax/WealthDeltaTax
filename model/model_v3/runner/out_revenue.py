@@ -54,6 +54,24 @@ def _yearly(x, gdp):
     return (100 * x / gdp).sum(axis=0)
 
 
+def _run(flag):
+    """Longest run of consecutive True years a path (310c): flag is (T, P)."""
+    cur, best = np.zeros(flag.shape[1]), np.zeros(flag.shape[1])
+    for row in flag:
+        cur = np.where(row, cur + 1, 0.0)
+        best = np.maximum(best, cur)
+    return best
+
+
+def _severity(f, gdp, new):
+    """310c: size and duration of the refund and cost failures: total (sum of new unpaid, % of GDP), peak (largest unpaid stock, % of GDP), the peak share of the amount due, and the longest run of years unpaid."""
+    tol = 1e-9
+    share = np.where(f['due'] > tol, f['unpaid'] / np.maximum(f['due'], tol), 0.0)
+    cnew = np.maximum(f['cost_unpaid'] - np.vstack([np.zeros((1, gdp.shape[1])), f['cost_unpaid'][:-1]]), 0.0)
+    return dict(refund_total=_yearly(np.maximum(new - cnew, 0.0), gdp), refund_peak=(100 * f['unpaid'] / gdp).max(axis=0), refund_share=100 * share.max(axis=0), refund_run=_run(f['unpaid'] > tol),
+                cost_total=_yearly(cnew, gdp), cost_peak=(100 * f['cost_unpaid'] / gdp).max(axis=0), cost_run=_run(f['cost_unpaid'] > tol))
+
+
 def switched(raw, env):
     """OP8 to OP13 per-path arrays, only for the switches that are on (waterfall: OP9, OP10, OP13; replacement: OP8, OP11, OP12). A year is 1-based, nan where it is never reached (0 in the core); a share line is a 0 or 1 a path."""
     f, out = raw.r['fund'], {}
@@ -65,12 +83,13 @@ def switched(raw, env):
     new = np.maximum(f['unpaid'] - close, 0.0) + np.maximum(f['cost_unpaid'] - cprev, 0.0)      # the year's new unpaid refunds and costs (a carried amount is not counted again)
     out['P9'] = {k: dict(T=nan(f[y]), never=(f[y] == 0).astype(float)) for k, y in (('S', 's_fill'), ('L', 'l_fill'), ('both', 'fill'))}
     out['P10'] = dict(closed=((f['refund_unpaid_year'] == 0) & (f['cost_unpaid_year'] == 0)).astype(float), s_empty=(f['s_empty_year'] > 0).astype(float), unpaid=_yearly(new, gdp),
-                      unpaid_year=np.where(f['insolvent_year'] > 0, f['insolvent_year'], 0).astype(float))
+                      unpaid_year=np.where(f['insolvent_year'] > 0, f['insolvent_year'], 0).astype(float), **_severity(f, gdp, new))
     out['P13'] = dict(draw=_yearly(f['dL_refund'], gdp), below_target=f['l_below_n'].astype(float))
     if env.ctx.fund['replacement']:
         rp = raw.r['repl']
         out['P8'] = {(g, q): dict(T=nan(rp['T'][(k, v)]), never=(rp['T'][(k, v)] == 0).astype(float)) for g, k in {**GROUPS, **{n: n for n in rp['names']}}.items() for q, v in QS}
-        out['P11'] = dict(met=(f['political_n'] == 0).astype(float), shortfall=raw.r['P3'], years=f['political_n'].astype(float))
+        out['P11'] = dict(met=(f['political_n'] == 0).astype(float), shortfall=raw.r['P3'], years=f['political_n'].astype(float),
+                          peak=(100 * f['unmet'] / raw.r['gdp']).max(axis=0), run=_run(f['unmet'] > 1e-9))
         out['P12'] = dict(paused=rp['paused_years'].astype(float), longest=rp['longest_pause'].astype(float))
     return out
 
