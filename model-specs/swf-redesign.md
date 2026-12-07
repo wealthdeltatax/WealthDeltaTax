@@ -44,7 +44,8 @@ Events, recorded per path with the year and the amount of each (the measures are
 | L tops S up for the target | amount recorded |
 | L below the pause threshold at year end | new cuts pause |
 | L below its target | warning to the council |
-| Refund or operating cost unpaid after S and L | **fund failure**; refunds carried and paid first |
+| Refund unpaid after S and L, or (`fund_cost: own`, the default) operating cost unpaid after cash and L | **fund failure**; refunds carried and paid first |
+| Operating cost the fund cannot meet after the grant, cash and L (`fund_cost: government`, 304c) | **government claim** (`gov_claim`): a transfer from government to the fund, recorded; not a fund failure |
 | Committed replacement not met after L is exhausted | **political failure**; size and years recorded; not fund debt |
 
 Fund units and the council adjusting A are not modelled: refunds are paid in cash, and S is not shrunk for unit take-up (units are claims on fund assets and would have to be netted out of S and L; deferred, notes 05, 06 and 08). Operating costs are a setting `o`. Rule (author, 2026-12-01, on the 218r evidence): `o` is all recurring running costs, investment managers' fees included, as a share of fund assets a year: 20 basis points, tested from 5 to 55. The three figures are guesses anchored on comparator funds (`project/inbox/from-openai/OA-20261130-09-operating-cost.md`). In the code (219c) the cost is charged on S plus L at the start of the year, after revaluation and before refunds (the guru's placement, Proposed); it is paid from cash, then L, and any unpaid part is a fund failure that is carried. The code default is zero until 216c passes the register value.
@@ -81,7 +82,7 @@ x grid (Grid): 1, 2, 5, 10% of the original a year (100, 50, 20, 10 years). The 
 The year, in order (Rule 2026-11-30; step 5 before 6 is the guru's placement, Proposed). Gross figures; refunds are paid before the year's tax arrives.
 1. Pay refunds due: from S, then L; any remainder is unpaid (fund failure), carried and paid first.
 2. Receive tax, levy and fund income.
-3. Pay operating costs `o`; unpaid is a fund failure.
+3. Pay operating costs `o`. `fund_cost: own` (default): cash, then L; unpaid is a fund failure, carried. `fund_cost: government` (304c, author 2026-12-07): government grants the share `gov_cost_share` of the year's cost for the first `gov_cost_years` years and `gov_cost_floor` after (a step; 0 after by default); the fund pays the rest from cash, then L; what they cannot meet is claimed from government's receipts that year (`gov_claim`), so no cost is unpaid. `gov_cooperates: false` makes the grant 0 and the claim everything cash and L cannot meet. The grant and the claim are recorded beside the cost paid (`cost_due = gov_grant + gov_claim + cost_paid`); they are not netted from M1.
 4. Restore S to S*, from L if revenue falls short.
 5. Replace the revenue of taxes already cut, D_t = sum_k phi_k b_k(t): from the residual, then L; what L cannot cover is a political failure.
 6. Refill L to L*.
@@ -125,7 +126,7 @@ The evidence is about sign, not size: 14 of 81 tests were significant, about 4 e
 New ids and names are for 215c to assign in `outputs.yml`; these are the definitions. The grid is run in stages (217c); a measure is added only with its reason written beside it, the 75% figure is always reported beside any new measure, and the rules and the measures are not changed in the same comparison. The measures are fixed before the first official run.
 - **Replacement time** T_G(q): first year with Phi_G >= q, for q in {0.5, 0.9, 1.0} and G in {the six, all nine, each tax}. Per path; median, P10, P90 over paths and the share of paths that do not reach q by year 100 (a stated marker). P5 (retirement year) is T(1.0) for each tax. The headline.
 - **Fill period**: the year S first reaches target, the year L first reaches target and the year both have (cuts may start), each with the spread over paths and the share that never fill.
-- **Fund failure share**: the share of paths with no refund or operating cost left unpaid. The 75% closure test applies here (the author, 2026-11-30). Reported beside it: paths with an S-empty year, the L backstop draw, the size and year of any unpaid amount.
+- **Fund failure share**: the share of paths with no refund or operating cost left unpaid (under `fund_cost: government` the cost is never unpaid, so it is refunds only; the study of 304c gives both definitions side by side, and the reliance on government: support as a share of the running cost and of the year's net WDT take, by decade, and the years of any claim). The 75% closure test applies here (the author, 2026-11-30). Reported beside it: paths with an S-empty year, the L backstop draw, the size and year of any unpaid amount.
 - **Political failure share**: the share of paths with P3 = 0, that is no committed replacement left unmet after L is exhausted. This is F1 under its confirmed thresholds (section 11). The size and years of the shortfall are recorded; it is not fund debt.
 - **Pause**: paused years per path and the longest pause; L below target; S below target years.
 - **Waterfall record** per path and year (for reports, not necessarily a manifest output): refunds due and paid, S and L closing and target, L draws for refunds, for S restoration and for replacement, operating costs paid, surplus and release, the extra cut.

@@ -76,7 +76,7 @@ class Ctx:
     arm: object = 'legacy'  # 'legacy' or 'household' (arm.build: a dict names the scenario): read by core_run
     fund: object = None     # fund_switches.setting (216c): None, every fund switch off
     order: object = None    # fund_switches.order (276c): None, the replacement rule's parallel order
-    levy: object = None; thr: object = None   # levy.setting (284c): None, M1b is I-D7a every year; else {'tau'}, the credited levy | threshold.setting (298c): None, a fixed threshold
+    levy: object = None; thr: object = None; gov: object = None   # gov: fund_switches.cost (304c): None, the fund pays its own running cost | levy.setting (284c): None, M1b is I-D7a every year; else {'tau'}, the credited levy | threshold.setting (298c): None, a fixed threshold
     years: int = 100        # horizon(levers) (295c): the years level 1 and level 2 draw, 100 to 300
 
 
@@ -101,7 +101,7 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
     bill, income = bd.pack_deciles(pack)
     gdp_g = float(np.mean(rv.gdp_growth(pack, rt.real_series(pack)[0])))
     return Ctx(pack, reg, mp, tuple(tier1), frozenset(manifest_ids), frozenset(once), {i: float(reg[i].central) for i in ids}, rv.taxes(pack, mp['x2']['lines'], mp['parts']), bill, income,
-               one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {}, order=fs.order(levers), levy=lv.setting(levers), thr=ths.setting(levers), years=horizon(levers))
+               one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {}, order=fs.order(levers), levy=lv.setting(levers), thr=ths.setting(levers), gov=fs.cost(levers), years=horizon(levers))
 
 
 def horizon(levers):

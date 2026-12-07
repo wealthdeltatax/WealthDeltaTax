@@ -11,9 +11,9 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 305c (The end state for stylised households) |  |
-| Agent 3 | 304c (Government funds the fund's running cost) | 310c |
-| Agent 4 | 306c (What sets the pace of replacement, and whi…) | 311c |
-| Agent 5 | 307c (The jump in the pace rule between x 16.6 a…) |  |
+| Agent 3 | 310c (Severity on every failure mark, and the re…) |  |
+| Agent 4 | 311c (Economic effect scenarios, stage one) |  |
+| Agent 5 | free |  |
 | Agent 6 | 308c (The current tax system under the same shoc…) | 309c, then 288c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
@@ -28,6 +28,9 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-07: 306c merged (PR 92) and retired: pace x and asset return set the six's time; the six finish in all paths in 300 years; what never finishes is the nine in (a) (19.5%), because payers' wealth grows slower than GDP there; the ceiling trades the six's time against the nine.
+- 2026-12-07: 304c merged (PR 91) and retired: government funds the fund's running cost; fund failure falls from 39.5 to 11.5% (a) and 13.5 to 1.0% (b) under the tranche levy once running cost is not a failure; the remaining claims are late (years 61 to 100). `fund_cost: own` is the default.
+- 2026-12-07: 307c merged (PR 90) and retired: the pace-rule jump is a rounding step at x = 100/6 (a tax takes ceil(1/x) years, the remainder is not carried); no defect; the lowest lines outgrow the threshold index.
 - 2026-12-07: 301c merged (PR 86) and retired: the tranche levy's fund failure is a year-2 slow fill (22 to 23% of a) that no levy size removes; the ramp only delays receipts; baseline points N 3, 2 and 1 proposed. 288c waits on 304c.
 - 2026-12-07: 299c merged (PR 89) and retired: the start threshold changes the fund and the payers but not early refund cover; early failures are running cost, which 304c addresses; a 0.5% of GDP seed reserve gives 100% refund cover.
 - 2026-12-07: 303c merged (PR 88) and retired: the bloc and the burden follow the threshold path; the bloc is 0% until the first replacement, 80 to 99% around year 15, 52 to 62% when half pay, ends 76 to 83% at year 100.

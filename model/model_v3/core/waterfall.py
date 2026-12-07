@@ -9,7 +9,7 @@ tops S up when revenue is short, and meets the replacement of cut taxes. A draw 
 
 The year, steps 1 to 6 as the specification orders them (step 7, the cut, is 208c's: a hook, a no-op by default):
 1 pay refunds due (this year's and any carried): S, then L; the rest is unpaid, a FUND FAILURE, carried.   2 receive receipts; the carried refund is paid from them first. The year's return revalues the opening S and L before step 1.
-3 pay the running cost (cash, then L; S is for refunds only; `o` basis points of the fund's assets, below); unpaid is a fund failure, carried.   4 restore S to S* (S above S* goes to the residual), from cash, then L.
+3 pay the running cost (cash, then L; S is for refunds only; `o` basis points of the fund's assets, below); unpaid is a fund failure, carried; with `gov` (304c, `fund_cost: government`) the government pays its share first (the grant) and claims what cash and L cannot meet, a transfer and not a failure.   4 restore S to S* (S above S* goes to the residual), from cash, then L.
 5 replace D_t, the revenue of taxes already cut: cash, then L; what L cannot meet is a POLITICAL FAILURE (not fund debt).   6 refill L to L* = max(l A, n (D_t + Delta_t)).
 After 6: the surplus is S + L + cash above the cap C = S* + L* (flag `cap`, default true): released, the cash that leaves the fund. With `cap` false it stays in L above target and is reported.
 `swap56` runs 6 before 5 (the guru's placement is 5 before 6, Proposed); it is for the report only.
@@ -25,7 +25,7 @@ from model_v3.core import fund_design as fd
 
 EXTRA = dict(n=0.0, o=0.0, cap=True)      # n: years of (D + Delta) in L*; n = 0 is the plain 3 A comparator. o: running cost, basis points of fund assets a year (219c). cap: the cap binds.
 TOL = 1e-9
-EVENTS = ('s_empty', 'l_backstop', 'l_tops_s', 's_below', 'l_below', 'refund_unpaid', 'cost_unpaid', 'political')
+EVENTS = ('s_empty', 'l_backstop', 'l_tops_s', 's_below', 'l_below', 'refund_unpaid', 'cost_unpaid', 'political', 'gov_claim')
 
 
 class NoHook:
@@ -44,6 +44,7 @@ class NoHook:
 def check(cfg):
     """(design, n, o, cap) with the defaults filled in; ValueError outside the options."""
     cfg = dict(cfg or {})
+    cfg.pop('gov', None)                                                              # 304c: the government's part of the running cost is read by waterfall_fund
     x = {k: cfg.pop(k, v) for k, v in EXTRA.items()}
     if x['n'] < 0 or x['o'] < 0:
         raise ValueError(f'waterfall n and o must not be negative: {x}')
@@ -58,6 +59,7 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     if led is not None:
         raise ValueError('a ledger was passed: the waterfall holds no fund units and pays refunds in cash; the household run keeps its refunds as their own series (run["refund"]), so revenue.py passes led=None (214c)')
     d, n, o, cap_on = check(cfg)
+    gov = (cfg or {}).get('gov')                                                      # 304c: None (fund_cost own: the fund pays its cost) or dict(share, years, floor, cooperates)
     rec, ref = np.asarray(rec, float), np.asarray(ref, float)
     if rec.shape != ref.shape:
         raise ValueError('gross receipts and gross refunds must have one shape (T, P)')
@@ -68,7 +70,7 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     st = d['s'] * A if d['s_b'] is None else fd.stress_target(ref, d['s_b'])
     hook = NoHook(P) if hook is None else hook
     z = lambda: np.zeros((T, P))
-    rc = {k: z() for k in ('S', 'L', 'Lt', 'cap', 'due', 'paidS', 'paidL', 'unpaid', 'dL_refund', 'dL_S', 'dL_repl', 'dL_plan', 'carried_paid', 'cost_paid', 'cost_unpaid', 'D', 'repl_paid', 'unmet', 'surplus', 'release', 'extra_used', 'L_above')}
+    rc = {k: z() for k in ('S', 'L', 'Lt', 'cap', 'due', 'paidS', 'paidL', 'unpaid', 'dL_refund', 'dL_S', 'dL_repl', 'dL_plan', 'carried_paid', 'cost_paid', 'cost_unpaid', 'cost_due', 'gov_grant', 'gov_claim', 'D', 'repl_paid', 'unmet', 'surplus', 'release', 'extra_used', 'L_above')}
     S, L, U, Uo = np.zeros(P) + S0, np.zeros(P) + L0, np.zeros(P), np.zeros(P)
     ev = {k: np.zeros(P, int) for k in EVENTS}
     evn = {k: np.zeros(P, int) for k in EVENTS}
@@ -86,10 +88,14 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         c = rec[t].copy()                                                                 # 2: gross receipts (taxes and levy); a carried refund is paid from them first
         pU = np.minimum(c, U1)
         c, U = c - pU, U1 - pU
-        dueo = o / 10000.0 * (S0t + L0t) + Uo                                                                # 3: operating costs: cash, then L (S is for refunds only)
+        cost = o / 10000.0 * (S0t + L0t)                                                  # 3: operating costs: the government's grant first (304c; none under `own`), the rest cash, then L (S is for refunds only)
+        grant = 0.0 if gov is None or not gov['cooperates'] else (gov['share'] if t < gov['years'] else gov['floor']) * cost
+        dueo = cost - grant + Uo
         po = np.minimum(c, dueo)
         c, qL = c - po, np.minimum(L, dueo - po)
         L, Uo = L - qL, dueo - po - qL
+        claim = np.zeros(P) if gov is None else Uo                                        # 304c: what cash and L cannot meet is claimed from government's receipts: a transfer, not a failure
+        Uo = Uo - claim
         Snt = st[t]                                                                       # 4: restore S: the part above S* to the residual, the part below from cash, then L
         ex = np.maximum(S - Snt, 0.0)
         S, c = S - ex, c + ex
@@ -141,13 +147,13 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         l_fill = np.where((l_fill == 0) & lok, t + 1, l_fill)
         both = np.where((both == 0) & sok & lok, t + 1, both)
         flags = dict(s_empty=(s1 <= TOL) & (due > TOL), l_backstop=pL > TOL, l_tops_s=tS > TOL, s_below=live & (S < Snt - TOL), l_below=live & (L < Lt - TOL),
-                     refund_unpaid=U1 > TOL, cost_unpaid=Uo > TOL, political=unmet > TOL)
+                     refund_unpaid=U1 > TOL, cost_unpaid=Uo > TOL, political=unmet > TOL, gov_claim=claim > TOL)
         for k, m in flags.items():
             ev[k] = np.where((ev[k] == 0) & m, t + 1, ev[k])
             evn[k] += m
             evf[k][t] = m
         viol += cap_on & (S + L > C + TOL)
-        for k, v in dict(S=S, L=L, Lt=Lt, cap=C, due=due, paidS=pS, paidL=pL, unpaid=U1, carried_paid=pU, dL_refund=pL, dL_S=tS, dL_repl=rL, dL_plan=pl, cost_paid=po + qL, cost_unpaid=Uo, D=D, repl_paid=pay + rL, unmet=unmet,
+        for k, v in dict(S=S, L=L, Lt=Lt, cap=C, due=due, paidS=pS, paidL=pL, unpaid=U1, carried_paid=pU, dL_refund=pL, dL_S=tS, dL_repl=rL, dL_plan=pl, cost_paid=po + qL, cost_unpaid=Uo, cost_due=cost, gov_grant=grant, gov_claim=claim, D=D, repl_paid=pay + rL, unmet=unmet,
                          surplus=X + held, release=X, extra_used=used, L_above=np.maximum(L - Lt, 0.0)).items():
             rc[k][t] = v
     out = {**rc, 'stock': rc['S'] + rc['L'], 'A': A, 'S_target': st, 'L_target': rc['Lt'], 'rr': r, 's_fill': s_fill, 'l_fill': l_fill, 'fill': both, 'unfilled': (both == 0) | (both > unfilled_after),

@@ -32,3 +32,22 @@ Replacement of the six taxes takes 40 to 50 years at the pace the model finds fe
 
 ## Out of scope
 New model rules, the coupled retirement rule, behavioural response, choosing a baseline.
+
+## Progress (code)
+- S1 done: model-specs/pace.md, results/pace-of-replacement/{run.py,tables.py}, workflow. Study run 47817844343 (branch code/306-pace-of-replacement, commit c3788f7): started, not read. S2 next: read via decode_read, write tables.md, report.md, change report, pull request. 304c running-cost rule is not on main (say so).
+
+## Implementation notes
+```
+Change report
+- Task: 306c What sets the pace of replacement, and which levers shorten it
+- Files changed: model-specs/pace.md (identity, completion condition); results/pace-of-replacement/{run.py,tables.py,report.md,tables.md,stage1-run47817844343/}; .github/workflows/pace-of-replacement.yml; this brief
+- What is different now: the pace, the completion condition and the lever ranking are measured on the 268c council, both situations, 300 years
+- New or changed interfaces: none (no model code)
+- Acceptance criteria: identity and completion condition stated and tested against the draws: met (six: 19,797 of 19,800 reach it, 3 do not and none finish; nine: unmet replacement lets 396 of 3,948 under it finish); cause split of never-finishing paths, both situations, with run id 47817844343, brief 306c, commit c3788f70: met (six never finish 0 of 600 at base; nine in a 117, of which 115 cause A); lever ranking and answer to 4: met, with the qualification that finish counts unmet replacement and the failure is not dated against the finish (a follow-up); 304c's rule is not on main, so that lever is "not in"
+- Deviations from the brief: none
+- Risks / follow-ups: clean-finish share inside 25 years needs the failure year in the per-path record; the answer to 4 differs by definition (from start year vs calendar year)
+- Instruction friction: none
+- Verification: run 47817844343 read (decode_read, sha256 OK), 198 runs, 0 errors, neutral check equal to 268c; check_agent_docs passes; no tests run (no model code); first run's artifact files committed under stage1-run47817844343; later commits have no effect on the run
+- Overview sections likely needing an update: replacement pace; levers
+- Commit / branch: code/306-pace-of-replacement, PR below
+```

@@ -177,3 +177,16 @@ def test_fund_view_carries_fund_keys_and_the_failure_years():
     for k in ('S', 'R', 'A', 'rr', 'srr', 'fill', 'srr_fill', 'unfilled', 'ring_year', 'insolvent_year', 'unmet_year'):
         assert k in f
     assert int(f['insolvent_year'][0]) == 2 and np.array_equal(f['S'], f['stock'])
+
+
+def test_government_grant_and_claim_304c():
+    z, gov = np.zeros((4, 1)), lambda **g: dict(share=1.0, years=2, floor=0.0, cooperates=True) | g
+    one = lambda g=None: wf.waterfall_fund(z, z, z, cfg=dict(o=1000.0) | ({} if g is None else dict(gov=g)), A=np.full((4, 1), 4.0), S0=1000.0)   # year 0: no cash, L empty (S releases 988 only after the cost): the fund can pay nothing itself
+    own, full, half, off = one(), one(gov()), one(gov(share=0.5, years=4)), one(gov(cooperates=False))
+    assert at(own, 'cost_unpaid', 0) == pytest.approx(100.0) and (own['gov_claim'] == 0).all() and yr(own, 'gov_claim') == 0         # own: today's failure, no claim
+    for f in (full, half, off):
+        assert (f['cost_unpaid'] == 0).all() and yr(f, 'cost_unpaid') == 0 and np.allclose(f['gov_grant'] + f['gov_claim'] + f['cost_paid'], f['cost_due'])   # no unpaid cost; the parts sum to the cost
+    assert (at(full, 'gov_grant', 0), at(full, 'gov_claim', 0), at(full, 'cost_paid', 0)) == pytest.approx((100.0, 0.0, 0.0)) and yr(full, 'gov_claim') == 0   # g = 1: the cost never reaches L; from year 3 L pays it, no claim
+    assert (at(half, 'gov_grant', 0), at(half, 'gov_claim', 0)) == pytest.approx((50.0, 50.0)) and yr(half, 'gov_claim') == 1             # half granted, the rest L could not meet is claimed
+    assert (at(off, 'gov_grant', 0), at(off, 'gov_claim', 0)) == pytest.approx((0.0, 100.0)) and (off['gov_grant'] == 0).all()            # no cooperation: everything unmet is claimed
+    assert wf.check(dict(o=1.0, gov=gov()))[2] == 1.0                                                                                       # check ignores the key
