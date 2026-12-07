@@ -29,3 +29,9 @@ The author designs the high start threshold so that a failure is cheap: few paye
 
 ## Out of scope
 Any rule for stopping or winding down (a later brief if the table shows a need), the cost of political reversal.
+
+<!-- progress:start -->
+- S1 done: `model-specs/cost-of-stopping.md` (definitions of (a) to (e), derived from the refund rule because the code keeps no refund stock; no model change, no accessor).
+- S2 done: `results/cost-of-stopping/{run.py,tables.py}`, `.github/workflows/cost-of-stopping.yml`. Run 47904257668 (stages smoke 40 paths and core 200 paths, commit 3d95142): started, not read. It appeared about three minutes after the push; an empty `[run]` commit (65f6936) was pushed meanwhile in case the first push had started nothing, so a second run may exist: read the one on 3d95142, and say if both ran.
+- S3 to do (next session): decode each leg of the run, fill `results/cost-of-stopping/report.md` and `tables.md`, change report, pull request.
+<!-- progress:end -->
