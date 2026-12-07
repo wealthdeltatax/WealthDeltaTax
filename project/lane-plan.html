@@ -262,8 +262,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "312c (A smooth pace rule)" },
-    { id: "3", name: "Agent 3", note: "313c (The refund promise for the whole life of t…), then 316c" },
-    { id: "4", name: "Agent 4", note: "311c (Economic effect scenarios, stage one)" },
+    { id: "3", name: "Agent 3", note: "311c (Economic effect scenarios, stage one)" },
+    { id: "4", name: "Agent 4", note: "313c (The refund promise for the whole life of t…), then 316c" },
     { id: "5", name: "Agent 5", note: "314c (GDP and wage shocks in the draws, drawn jo…), then 317c" },
     { id: "6", name: "Agent 6", note: "315c (Decile-specific incidence of income tax, N…), then 318c, 288c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
@@ -275,12 +275,12 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // plan:start
   var B = [
     { id: "288c", lane: "6", at: 0, len: 2, st: "hold", t: "The headline baseline run and the headline table (the numbers the first paper opens with)", needs: [], why: "One baseline from which the first paper's headline is written, and nothing else is quoted.", files: "results/headline/ (new), results/final-run/ (new run folder…" },
-    { id: "311c", lane: "4", at: 0, len: 3, st: "ready", t: "Economic effect scenarios, stage one: the author's predicted effects as levers, and how large each must be", needs: [], why: "The author predicts effects the data cannot show.", files: "model/model_v3/levers.json, the return and GDP draw module a…" },
+    { id: "311c", lane: "3", at: 0, len: 3, st: "ready", t: "Economic effect scenarios, stage one: the author's predicted effects as levers, and how large each must be", needs: [], why: "The author predicts effects the data cannot show.", files: "model/model_v3/levers.json, the return and GDP draw module a…" },
     { id: "312c", lane: "2", at: 0, len: 2, st: "ready", t: "A smooth pace rule: carry the remainder to the next tax", needs: [], why: "At pace x a tax takes `ceil(1/x)` years and the unused part of its last year is not given to the next tax, so every result is step-shaped in x (jumps at 100/5, 100/6, 100/7: 7 points of fund failure and 9 of political failure at 100/6).", files: "model/model_v3/council_two.py (or the runner's pace hook), m…" },
-    { id: "313c", lane: "3", at: 0, len: 3, st: "ready", t: "The refund promise for the whole life of the system: a standing coverage floor", needs: [], why: "The author rules (2026-12-07) that the refund promise holds for the whole life of the system, not for 30 years.", files: "model/model_v3/core/kernel.py (the accessor), core/replaceme…" },
+    { id: "313c", lane: "4", at: 0, len: 3, st: "ready", t: "The refund promise for the whole life of the system: a standing coverage floor", needs: [], why: "The author rules (2026-12-07) that the refund promise holds for the whole life of the system, not for 30 years.", files: "model/model_v3/core/kernel.py (the accessor), core/replaceme…" },
     { id: "314c", lane: "5", at: 0, len: 3, st: "ready", t: "GDP and wage shocks in the draws, drawn jointly with the asset returns", needs: [], why: "The council's GDP grows 1.57% a year on every path.", files: "model/model_v3/core/returns.py (the draw), runner/ (the leve…" },
     { id: "315c", lane: "6", at: 0, len: 2, st: "ready", t: "Decile-specific incidence of income tax, NICs and VAT", needs: [], why: "For income tax, employee and employer NICs and VAT the model has no published decile split and falls back to gross income, proportional.", files: "model-specs/inputs.md, data/input-register/, inputs.json, co…" },
-    { id: "316c", lane: "3", at: 0, len: 2, st: "ready", t: "The late claim and a floor on the government grant", needs: [{ id: "313c" }], why: "304c's grant ends after Y years (a floor of 0), so the claim on government comes late, when the cost has grown with the fund.", files: "results/grant-floor/ (new: run.py, tables.py, report.md, tab…" },
+    { id: "316c", lane: "4", at: 0, len: 2, st: "ready", t: "The late claim and a floor on the government grant", needs: [{ id: "313c" }], why: "304c's grant ends after Y years (a floor of 0), so the claim on government comes late, when the cost has grown with the fund.", files: "results/grant-floor/ (new: run.py, tables.py, report.md, tab…" },
     { id: "317c", lane: "5", at: 0, len: 3, st: "ready", t: "Coupled retirement: the threshold steps down only when the retirement milestone is met", needs: [{ id: "314c" }], why: "The author asks for the coupled rule to be built so the council can see both.", files: "model/model_v3/core/threshold.py, runner/, levers.json, leve…" },
     { id: "318c", lane: "6", at: 0, len: 2, st: "ready", t: "What \"worse off\" looks like in cash: a bill, a sale or a deferral", needs: [{ id: "315c" }], why: "305c measures a household's net position in pounds a year (saving less WDT) and does not say how the WDT is settled.", files: "results/cash-settlement/ (new: run.py, tables.py, report.md,…" }
   ];
