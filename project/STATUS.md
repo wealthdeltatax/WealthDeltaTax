@@ -10,8 +10,8 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 299c (The phased design) |  |
-| Agent 3 | free |  |
+| Agent 2 | free |  |
+| Agent 3 | 304c (Government funds the fund's running cost) |  |
 | Agent 4 | free |  |
 | Agent 5 | free |  |
 | Agent 6 | 301c (The corporate levy in the baseline) | 288c |
@@ -28,6 +28,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-07: 299c merged (PR 89) and retired: the start threshold changes the fund and the payers but not early refund cover; early failures are running cost, which 304c addresses; a 0.5% of GDP seed reserve gives 100% refund cover.
 - 2026-12-07: 303c merged (PR 88) and retired: the bloc and the burden follow the threshold path; the bloc is 0% until the first replacement, 80 to 99% around year 15, 52 to 62% when half pay, ends 76 to 83% at year 100.
 - 2026-12-07: 294c merged (PR 87) and retired: the take is reshaped not scaled; ceilings 3.5 to 7.3% of wealth a year; the cap above 100% is not a model limit; the take buys political room (the 75% line at x 65 to 69) and not speed of the six at a fixed pace. 288c now waits only for 301c.
 - 2026-12-07: 302c merged (PR 85) and retired: the rough end-to-end run and a 2-path smoke of each non-default lever are steps of `standard-checks` (27 s together); agents no longer dispatch or wait for `rough-run` (AGENTS.md updated).

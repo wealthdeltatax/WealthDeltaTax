@@ -50,3 +50,11 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Cost: no timing result on `main` for the kernel change; covered by `timing-check` 47641150274 on 284c's branch (a commit with 280c's line), so no rerun.
 - Suggest: dispatch it on a quiet `main`, or give `timing-check` its own concurrency group.
 - Status: open (one entry)
+
+### 2026-12-07 · 299c · code
+- Instruction: `project/agents/agent-code.md`, Reading a run (decode the log with `decode_read.py`).
+- Happened: a matrix run with several legs prints files of the same name (`tables.md`, `cells.csv`, `meta.json`) into one log; decoding the whole log mixes legs and reports FAIL on sha256. Also the artifact zip cannot be downloaded from a session (blob host blocked), and `cells.csv` over `print_max_kb` is skipped.
+- Cost: about ten minutes to find that each leg must be decoded on its own (`grep -a '^study (leg) ' run.log | cut -f3-`).
+- Suggest: say so in the guide, or make `decode_read.py` split by job name.
+- Status: open (one entry)
+

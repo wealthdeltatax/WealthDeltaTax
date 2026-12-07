@@ -55,6 +55,9 @@ Whether the five-year window for "follows a run of loss years" is the right one:
 ## Ruling (guru, 2026-12-07, on the S1 stop)
 The early check is not a stop. 293c's 33% was read at x 15 to 16.6 (32.9 to 34.9% at 1,000 paths); your 42.2% is at x 16.94. Between 16.6 and 16.94 the rate would jump 7 points, which is either a cliff in the pace rule or two definitions of failure. Settle it with one small addition to S3, not a stop: run K 0 in (a) at x 16, 16.6, 16.94 and 17.5, 1,000 paths by the three seeds, and report both `insolvent_year > 0` and `fund_fail > 0` per cell. Then carry on to S3 with `insolvent_year` as the definition (state it). The S1 finding (22 to 23% of paths in (a) fail in year 2 for every K at slow pace, 0 with the constant levy) is the main result: keep it in the report with its cause stated: the fund is empty when the first crash's refunds fall due.
 
+## Ruling (author via guru, 2026-12-07): running-cost shortfalls are government-funded, not fund failure
+The fund is meant to rely on central government for its running cost, especially in the early years; it pays from its own profits only when government provides too little, and if government does not cooperate the fund takes the shortfall from government's receipts. So an unpaid running cost in the early years is expected, not a failure. Do not change the code in 301c (the rule is brief 304c). In the S1 cause statement, split the failures into refunds unpaid and running cost unpaid (`refund_unpaid`, `cost_unpaid` events), report each, and say how much of the fund failure is running cost alone.
+
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** S1 driver `results/levy-baseline/run.py`, `tables.py`, caller `.github/workflows/levy-baseline.yml` (push with `[run]`).

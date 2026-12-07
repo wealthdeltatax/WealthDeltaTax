@@ -1,0 +1,41 @@
+# 304: Government funds the fund's running cost; the fund claims it if government does not
+
+- **Status:** ready
+- **Agent:** 3
+- **Needs:** none
+- **Length:** 2
+- **Asks:** the early-refund question at the end (guru default given)
+- **Author/date:** K. Ogata with the guru, 2026-12-07
+- **Depends on:** 213c, 219c (done)
+- **Read:** `model/model_v3/core/waterfall.py` (step 3, `cost_unpaid`, `o`); `model-specs/swf-redesign.md` (the event table: "Refund or operating cost unpaid after S and L: fund failure"); `core/revenue.py` (where the waterfall is called; the net receipts line); `results/levy-baseline/` on branch `code/301-levy-baseline` if pushed (the split of failures by cause)
+
+## Goal
+Model the author's rule: the fund and government depend on each other. Government funds the fund's running cost, most of all in the early years. The fund pays it from its own profits only when government provides too little. If government does not cooperate, the fund takes the shortfall from government's receipts. An unpaid running cost is then a government transfer, recorded and reported, not a fund failure.
+
+## Rule (author, 2026-12-07)
+1. Each year the running cost is `o` basis points of fund assets (219c, unchanged).
+2. **Government grant** `gov_cost_share` g in [0, 1] of the cost, with a phase `gov_cost_years` Y over which g applies in full and then falls to `gov_cost_floor` (default 0: the fund carries its own cost from its profits). Defaults for the sweep: g in {0, 0.5, 1}, Y in {0, 10, 20}.
+3. The fund pays the rest of the cost from cash, then L (as today; S stays refunds only).
+4. **Claim.** If cash and L cannot meet the rest, the fund claims the unmet cost from government's receipts that year (the net WDT take and the replaced taxes' lines). The claim is a transfer from government to the fund, not a fund failure. It is a line in the record: `gov_support` (grant plus claim, split) per year.
+5. **Cooperation switch** `gov_cooperates` true (default for the new lever) or false: false means the grant is 0 and the fund claims everything it cannot meet. Both ends are to be shown.
+6. Default of the lever: off (`waterfall` behaves as today, 0 differences). The lever is `fund_cost: own` (today), `government` (this rule).
+7. The success vector gains a reliance line: government support as a share of the running cost, and as a share of the year's government net take, by decade, and the years of any claim. Fund failure then means refunds unpaid only, and the report gives both definitions side by side for the old and new rule.
+
+## Stages
+- S1: write the rule into `model-specs/swf-redesign.md` (the event table and step 3), then `waterfall.py`, the lever in `levers.json` and `lever_smoke.json`, the tests (`own` equals today, 0 differences; with g = 1 the cost never reaches L; claim equals the cost L could not meet; no unpaid cost under `government`). Push.
+- S2: a study on the 268c council, both situations, grid g x Y x cooperation, 200 paths: fund failure both definitions, `gov_support` by decade, the claim's share. Dispatch with `[run]`. Push.
+- S3: read it, report, change report, pull request.
+
+## Touches
+`model/model_v3/core/waterfall.py`, `core/revenue.py`, `runner/`, `model/model_v3/levers.json`, `lever_smoke.json`, `model-specs/swf-redesign.md`, `model-specs/metrics.md` (the reliance line), `tests/model/model_v3/test_waterfall.py`, `results/fund-cost-government/` (new), its workflow.
+
+## Acceptance criteria
+- `fund_cost: own` unchanged (0 differences, tripwire).
+- Under `government`, `cost_unpaid` is 0 in every path and year; the claim and grant sum with the fund-paid part to the cost (checked by identity).
+- The report shows the old and new fund failure in both situations, and the reliance line by decade.
+
+## Out of scope
+Refunds backed by government (below); how the grant is legislated; the council setting `o`; the corporate levy (301c); the phased threshold design (299c).
+
+## Open question (guru default)
+301c reports that most early failures at a full-breadth launch are refunds unpaid (22 to 23% of paths in (a), year 2), not running cost. This brief covers running cost only. A government backstop for early refunds is the author's earlier question (seed reserve, levy floor, Treasury backstop, early refund cap) and goes to 299c's seed-reserve row; do not add it here.
