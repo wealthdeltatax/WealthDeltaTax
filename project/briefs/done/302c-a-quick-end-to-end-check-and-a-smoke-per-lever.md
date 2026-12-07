@@ -1,7 +1,7 @@
 # 302: A quick end-to-end check inside standard-checks, and a smoke of each new lever
 
 - **Status:** ready
-- **Agent:** 2
+- **Agent:** 3
 - **Needs:** none
 - **Length:** 2
 - **Asks:** none
@@ -53,6 +53,26 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** / **Next:** / **Decisions:** / **Gotchas:** / **Not run:** / **State:** (pushed commit)
+- **Done (S1):** `model/model_v3/overrides.py` (`load`), `--lever` in `run.py` (no new lines: 240/240), `lever_smoke.json` (5 entries: credited, tranche, retirement ascending pounds and share, horizon 150), `tests/model/model_v3/test_overrides.py`, budget rows in architecture.md.
+- **S2 done (pushed):** the two steps `Quick end-to-end check (302c)` and `Lever smoke (302c)` after the model suite, alias line in `rough-run`, names row. **Next:** read the two step times from the PR run; then S3. (was: S2 the two standard-checks steps (same `DOCS_ONLY != 'true'` condition), `rough-run` alias line, `run-and-check-names.md` row, open the PR, read the two step times.
+- **Decisions:** an unknown key exits through `SystemExit(message)` inside `overrides.load`, so `run.py` needs no handler. Touches beyond the brief, forced: `model/tools/validate_outputs.py` (`overrides` in `RUN_FIELDS`; a run with overrides is refused as a final file) and `architecture.md` budget rows.
+- **Gotchas:** a `--unit`/`--merge` split run applies the overrides per unit but `split.py` COMMON does not carry them to the merged file, so a merged file would not show `run.overrides`; smoke entries do not use split runs.
+- **Not run:** the test and the seed entries (Actions only); they first run on the S2 PR.
+- **Finding (S2 run 47711847885):** quick rough step 8 s ok; smoke: `corporate_levy=credited` and `=tranche` exit 1 at 16 s with `no feasible schedule point under the manifest rule` (run.py line 140: the feasibility map on the default register values finds no point under the lever); retirement entries 3 s each ok; horizon 150 ok 17 s. Changed the two levy entries to name a grid point under the waterfall (as the retirement entries do) so no feasibility choice is needed; the finding itself is for the change report.
+- **S2 green (run 47765730985 at dea1806a):** quick end-to-end step 6 s; lever smoke step 21 s (credited 2.2, tranche 2.2, retirement pounds 2.3, share 2.1, horizon 150 12.8 s); together 27 s, under the 3 minutes. Next: docs-only push to see both steps skip, dispatch `run_rough` for the alias, then S3.
+- **State:** S1 pushed (see the branch head).
 - **Resume:** branch `code/302-quick-end-to-end-check`, first action `git fetch origin main`
+
+Change report
+- Task: 302c, a quick end-to-end check in standard-checks and a smoke of each non-default lever
+- Files changed: `model/model_v3/overrides.py` (new: `load`, the `--lever` parse); `model/model_v3/run.py` (`--lever`, `run.overrides`; still 240 lines); `model/model_v3/lever_smoke.json` (new, 5 entries); `tests/model/model_v3/test_overrides.py` (new); `.github/workflows/model-checks.yml` (two steps after the model suite, alias line in `rough-run`); `model/tools/validate_outputs.py` (`overrides` is a run field, refused in a final file); `model-specs/architecture.md` (budget rows, totals 7,855 and 5,718); `project/agents/reference/code/run-and-check-names.md`; `project/agents/friction-log.md`.
+- What is different now: every pull request that changes more than documents runs the rough run and one rough run per lever in `lever_smoke.json`, so a merged lever that breaks the run fails the check. `run.py --lever name=value` overrides a key of `levers.json` for one run and records it under `run.overrides`; the file is never final. `rough-run` dispatch still works and prints that it now runs inside standard-checks.
+- New or changed interfaces: `run.py --lever NAME=VALUE` (repeatable); `lever_smoke.json` (a new merged lever adds an entry).
+- Acceptance criteria: no-`--lever` output identical: met (legacy digest and the whole model suite green, 621 tests, run 47765730985). Unknown key exits naming the key: met (test_overrides). Standard-checks on the PR runs both steps and passes: met (47765730985 at dea1806a). Docs-only skips both: met (47767261417, both skipped). Entries cover every non-default lever merged to main: met for corporate_levy (credited, tranche), retirement order and pace, horizon_years. Added time: quick step 6 s, lever smoke 21 s (credited 2.2, tranche 2.2, retirement pounds 2.3, share 2.1, horizon 150 12.8 s), 27 s in all, under 3 minutes; each entry at or under 20 s. `run_rough` dispatch works and says what it now means: met (47767455700, success).
+- Deviations from the brief: touched `validate_outputs.py` and `architecture.md`, outside Touches, because the writer's validator would otherwise flag `run.overrides` and the budget test needs rows. The quick step runs without the `rough-run` job's concurrency group, as asked. The two levy entries add `--fund waterfall --replacement income_tax,nics,vat --grid-point 0.04,0.7,1,0.5`: without it both stopped with `no feasible schedule point under the manifest rule` (run 47711847885).
+- Risks / follow-ups: the levy finding is real: under `credited` and `tranche` at the default register values the feasibility map finds no schedule point, so those levers run only with a named grid point; worth the guru's note for the 285c default decision. A split run (`--unit`, `--merge`) does not carry `run.overrides` into the merged file (`split.py` COMMON). The smoke runs at 2 paths and checks that a run completes, not its values.
+- Instruction friction: one entry in `project/agents/friction-log.md` (budget row pairing, conflicted PR runs nothing).
+- Verification: `check_agent_docs.py` pass locally; standard-checks 47765730985 green (first red 47709595144: budget row; second red 47711847885: levy entries); docs-only run 47767261417 green with both steps skipped; rough-run dispatch 47767455700 green. timing-check 47769429405 started, not read (the model code change is an option parse only).
+- Overview sections likely needing an update: the run and check names table; the model checks section.
+- Commit / branch: `code/302-quick-end-to-end-check`, PR 85
 <!-- progress:end -->

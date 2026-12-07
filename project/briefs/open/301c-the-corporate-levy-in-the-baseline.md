@@ -1,7 +1,7 @@
 # 301: The corporate levy in the baseline: the fund failure, the phase-in and the net levy to use
 
 - **Status:** ready
-- **Agent:** 3
+- **Agent:** 6
 - **Needs:** none
 - **Length:** 3
 - **Asks:** none; the recommendation at the end is for the author to confirm
@@ -51,6 +51,9 @@ Making `tranche` the default (the author decides); refunds or carry-forward for 
 
 ## Open questions
 Whether the five-year window for "follows a run of loss years" is the right one: use five and say so; also report one and ten.
+
+## Ruling (guru, 2026-12-07, on the S1 stop)
+The early check is not a stop. 293c's 33% was read at x 15 to 16.6 (32.9 to 34.9% at 1,000 paths); your 42.2% is at x 16.94. Between 16.6 and 16.94 the rate would jump 7 points, which is either a cliff in the pace rule or two definitions of failure. Settle it with one small addition to S3, not a stop: run K 0 in (a) at x 16, 16.6, 16.94 and 17.5, 1,000 paths by the three seeds, and report both `insolvent_year > 0` and `fund_fail > 0` per cell. Then carry on to S3 with `insolvent_year` as the definition (state it). The S1 finding (22 to 23% of paths in (a) fail in year 2 for every K at slow pace, 0 with the constant levy) is the main result: keep it in the report with its cause stated: the fund is empty when the first crash's refunds fall due.
 
 ## Implementation notes
 <!-- progress:start -->

@@ -165,7 +165,7 @@ Rewritten, from `metrics.md` and not from v2 text: `threshold_outcomes`, `thresh
 ## 5. Rules
 
 ### 5.1 R4: import rules and layers
-Layers, lowest first: **L0** `core/pack.py`; **L1** `core/returns.py`, `core/base.py`, `core/schedule.py`, `core/kernel.py`, `core/fund_design.py`, `core/replacement.py` (208c; numpy only: 208c's hook for the waterfall, `revenue.py` builds it and `waterfall.py` calls it, so neither imports the other's module), `core/waterfall.py` as layer 1.5 (213c; numpy and `fund_design`, which it must sit above; `revenue.py` calls it) (numpy only: the capped fund of 207c, `revenue.py` calls it; layer set by the agent, the guru confirms); **L2** `core/revenue.py`; **L3** `core/burden.py`, `core/support.py`; **L3.5** `runner/out_revenue.py`, `out_burden.py`, `out_support.py`, `out_sweeps.py` (the output groups: each reads `core` and takes the runner's `Raw` as an argument, and imports no other group); **L3.55** `runner/switches.py` (numpy only: the labelled scenario switches `arm.build` calls, 138c); **L3.6** `runner/arm.py` (numpy only: the hooks the runner builds and passes down, 114c); **L3.7** `runner/groups.py`; **L3.8** `runner/pool.py` (stdlib only: the ordered process map, 150c); **L4** `runner/`; **L5** `out/`, with `interface.py` importable from L4 and L5 only. A module imports only from strictly lower layers (and the standard library and numpy); no two modules of one layer import each other; `kernel.py` and `schedule.py` import no project module; `out/` imports no `core` and no `runner`; nothing imports `out`. The test (stage V3-1) builds the import graph with `ast` from this table and fails on any other edge, and fails on an import inside a function (no lazy imports to hide layering).
+Layers, lowest first: **L0** `core/pack.py`; **L1** `core/returns.py`, `core/threshold.py` (298c; numpy only), `core/base.py`, `core/schedule.py`, `core/kernel.py`, `core/fund_design.py`, `core/replacement.py` (208c; numpy only: 208c's hook for the waterfall, `revenue.py` builds it and `waterfall.py` calls it, so neither imports the other's module), `core/waterfall.py` as layer 1.5 (213c; numpy and `fund_design`, which it must sit above; `revenue.py` calls it) (numpy only: the capped fund of 207c, `revenue.py` calls it; layer set by the agent, the guru confirms); **L2** `core/revenue.py`; **L3** `core/burden.py`, `core/support.py`; **L3.5** `runner/out_revenue.py`, `out_burden.py`, `out_support.py`, `out_sweeps.py` (the output groups: each reads `core` and takes the runner's `Raw` as an argument, and imports no other group); **L3.55** `runner/switches.py` (numpy only: the labelled scenario switches `arm.build` calls, 138c); **L3.6** `runner/arm.py` (numpy only: the hooks the runner builds and passes down, 114c); **L3.7** `runner/groups.py`; **L3.8** `runner/pool.py` (stdlib only: the ordered process map, 150c); **L4** `runner/`; **L5** `out/`, with `interface.py` importable from L4 and L5 only. A module imports only from strictly lower layers (and the standard library and numpy); no two modules of one layer import each other; `kernel.py` and `schedule.py` import no project module; `out/` imports no `core` and no `runner`; nothing imports `out`. The test (stage V3-1) builds the import graph with `ast` from this table and fails on any other edge, and fails on an import inside a function (no lazy imports to hide layering).
 
 ### 5.2 R8: no side effects, no orphans
 No module-level statement except definitions, constants and the `if __name__` guard. No module reads a file, sets an environment variable, changes the working directory or writes at import. The test imports every module in a subprocess with `python -B -I`, compares `os.environ`, the working directory and a listing of the tree before and after, and fails on a difference. No code is kept that nothing calls: the test lists every top-level function and fails on one no module and no test references.
@@ -194,6 +194,7 @@ core/schedule.py               170    120
 core/kernel.py                 660    450
 core/revenue.py                520    350
 core/levy.py                    80    160
+core/threshold.py               80    120
 core/fund_design.py            250    200
 core/waterfall.py              250    200
 core/replacement.py            250    250
@@ -219,6 +220,7 @@ out/writer.py                  220    120
 out/split.py                   160    170
 interface.py                    50      0
 run.py                         240     80
+overrides.py                    25     45
 rules and budget tests           0    151
 tests/model/model_v3/accept.sh         0     30
 tests/model/model_v3/test_converge.py 0     60
@@ -228,14 +230,14 @@ tests/model/model_v3/test_pack_base.py 0     58
 
 | Group | Code lines | Test lines |
 |---|---:|---:|
-| Core (`levy.py` added by 284c, its tests raised to 120 by 293c for the tranche rule and to 160 by 301c for the phase-in; ten files; `household.py` added by 108c, `cells.py` by 110c; `kernel.py` raised to 660 by 114c; `pack.py` to 360 and its tests to 280 by 115c; `pension_lien.py` added by 132c, its tests raised to 95 by the ledger test of block 2) | 3,660 | 2,713 |
+| Core (`levy.py` added by 284c, its tests raised to 120 by 293c for the tranche rule and to 160 by 301c for the phase-in; eleven files, `threshold.py` added by 298c for the descending threshold; `household.py` added by 108c, `cells.py` by 110c; `kernel.py` raised to 660 by 114c; `pack.py` to 360 and its tests to 280 by 115c; `pension_lien.py` added by 132c, its tests raised to 95 by the ledger test of block 2) | 3,740 | 2,833 |
 | Runner (`runner.py` raised to 410 by 295c for `horizon`, `test_horizon.py` 60 added; `runner.py`, `sweeps.py`, `groups.py`, four `out_*.py` groups; 084c; `arm.py` by 114c, its tests raised to 330 by 118c, itself to 160 by 119c, 180 by 120c, 215 by 121c, 245 by 126c, 310 by 128c and 255 by 127c and 280 by 132c and 330 by 133c) | 1,638 | 992 |
-| **Core plus runner** | **5,758** | **3,875** |
+| **Core plus runner** | **5,838** | **4,035** |
 | Output layer (`out/`; `split.py` by 183c: the partial files of a split run and the checks before a merge) | 860 | 470 |
-| `interface.py` and `run.py` (`run.py` by 183c: the unsplit run is plan, units and merge, one code path with the split run) | 265 | 80 |
+| `interface.py`, `run.py` and `overrides.py` (`run.py` by 183c: the unsplit run is plan, units and merge, one code path with the split run; `overrides.py` 25 and `test_overrides.py` 45 added by 302c for `--lever`) | 290 | 125 |
 | Rules, budget and smoke tests | 0 | 150 |
 | Acceptance script and convergence test (040g Q1) | 0 | 90 |
-| **Total** | **7,750** | **5,593** |
+| **Total** | **7,855** | **5,758** |
 
 Core plus runner 5,648 (195c: `runner.py` 396 for `short_m1`, the O1e roots' walk cut to the short window, `test_short_m1.py` outside the budget; 193c: `runner.py` 382 for the one-path split of level 1 and its two helpers, `test_support_paths.py` outside the budget; 154c: `runner.py` 368 for level 1 through `pmap`, the cap records of a unit carried back to the caller, and `test_pool.py` 103 for its two tests, raised to 135 by 191c for the test of the spec computed once; 148c: `flow_switches.py` 200 and its tests 150, a new file for the withdrawal, heir-floor and GDP-path switches because `switches.py` is full; 150c: `pool.py` 50 and its tests 75, the ordered process map the sweeps call, layer 3.8; and the totals now include the `switches.py` 200 row the housekeeping commit 472e88e added to the block without the totals, which had left `test_budget` failing on main; 133c: `arm.py` 330 for the cap callback `carry` and the kernel-pension netting; 128c: `arm.py` 310 for per-path market returns; 132c: `pension_lien.py` 80 and `arm.py` 280 for the lien calls and `settle`; 127c: `arm.py` 255 for the class floor; earlier raise: 5,025, raised from 4,995 by 121c: `arm.py` 225 for the withheld table; 126c: `arm.py` 245 for the household untaxed path `free` and the comparators' account `system`) is a ceiling, not a target; `runner/pool.py` was counted only if triggered; 150c triggered it (section 6.5: a full run is days serial). The data tooling `pack/build_gbr.py` has its own budget of 200 lines (067c) and no test beyond a hash check of its output. Output layer 860 (183c: `split.py` 160, tests 170; the split-equals-unsplit proof is `test_split_proof.py`, marker `split`, outside the budget like the smoke test) is 15% of core plus runner; R9 asks for smaller. 183c raised `run.py` from 120 to 215 for `setup`, the four units and `merge`, which replace the body of the former `main` and `run_point`.
 

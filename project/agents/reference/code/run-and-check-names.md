@@ -7,7 +7,7 @@ One table for every size, job and input (brief 245c); the inventory with the evi
 
 | name | was | what it runs | time | who starts it | gates a merge |
 |---|---|---|---|---|---|
-| `rough` | | 20 paths, household, central point, level 1 and map; refused as a release file | about 1.5 min on 2 cores | the code agent, before a model push | no (a failed one stops the push) |
+| `rough` | | 20 paths, household, central point, level 1 and map; refused as a release file | about 1.5 min on 2 cores | `standard-checks` (302c), no dispatch | no |
 | `smoke` | | 50 paths, 20 tornado paths, 3 O1e draws, first grid point | the smoke job about 30 min | the author | no |
 | `quick` | | 1,000 paths, 50 tornado paths, no O1e draws, 5 points | 13 to 19 min on one core; 6 to 10 min in the `timing-check` job (4 vCPU, two runs) | `timing-check`, `acceptance-run` | no |
 | `full` | `final` | 10,000 paths, 1,000 tornado paths, 200 O1e draws, 5 points: the full-size run. `--final` is the release flag and stays refused | about 11 min wall as the split `full-run` (212c) | the author | no |
@@ -17,8 +17,9 @@ One table for every size, job and input (brief 245c); the inventory with the evi
 | job | was | what it runs | time | who starts it (input; old input) | gates a merge |
 |---|---|---|---|---|---|
 | `standard-checks` | `fast` | the suites, the model suite without convergence, split and smoke, agent documents, lane plan, tripwire; a documents-only change skips the heavy steps (`docs_only.py`) | 10 to 17 min (median 11); about 1 min for documents | automatic: every push to `main`, every pull request and every dispatch | **yes** |
-| `rough-run` | `rough` | the `rough` size on the runner, 4 workers, values in the job summary | a few min | dispatch (`run_rough`) | no |
-| `timing-check` | `speed` | `bench.py` small cases, then `quick` against 1,589 s; fails if over | 6 to 10 min (two runs) | the code agent after a `rough` pass (`run_timing_check`; `run_speed`) | no |
+| `rough-run` | `rough` | deprecated alias (302c): the same `rough` run, now a step of `standard-checks` on every non-docs push; the dispatch (`run_rough`) still works and prints one line saying so | a few min | dispatch (`run_rough`) | no |
+| `quick end-to-end` and `lever smoke` | | two steps of `standard-checks` (302c): the rough run, then one `--size rough --paths 2` run per entry of `model/model_v3/lever_smoke.json` (`run.py --lever name=value` overrides a lever for that run; a new non-default lever adds an entry); skipped on a documents-only change | under 3 min together | every pull request | yes (fails the check) |
+| `timing-check` | `speed` | `bench.py` small cases, then `quick` against 1,589 s; fails if over | 6 to 10 min (two runs) | the code agent after a model change (`run_timing_check`; `run_speed`) | no |
 | `smoke` | | `test_smoke.py` | about 30 min | the author (`run_smoke`) | no |
 | `convergence-test` | `converge` | the 4 tests marked `converge` | 49 min (once) | the author (`run_convergence_test`; `run_converge`) | no |
 | `acceptance-run` | `accept` | `accept.sh` whole: suites, convergence, two quick runs, validation, compare | about 5 h | the author (`run_acceptance`; `run_accept`) | no |

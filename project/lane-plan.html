@@ -261,27 +261,23 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "300c (Transition burden), then 302c" },
-    { id: "3", name: "Agent 3", note: "295c (Extend the horizon past 100 years), then 301c" },
+    { id: "2", name: "Agent 2", note: "" },
+    { id: "3", name: "Agent 3", note: "" },
     { id: "4", name: "Agent 4", note: "294c (Relax the burden cap), then 299c" },
-    { id: "5", name: "Agent 5", note: "298c (A threshold that descends over time)" },
-    { id: "6", name: "Agent 6", note: "288c (The headline baseline run and the headline…)" },
+    { id: "5", name: "Agent 5", note: "" },
+    { id: "6", name: "Agent 6", note: "301c (The corporate levy in the baseline), then 288c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
-    { id: "E", name: "You · decisions", note: "decisions for 288c, 294c, 295c, 298c, 299c, 300c, 301c, 302c" },
+    { id: "E", name: "You · decisions", note: "decisions for 288c, 294c, 299c, 301c" },
     { id: "G", name: "Held", note: "" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-    { id: "288c", lane: "6", at: 0, len: 2, st: "hold", t: "The headline baseline run and the headline table (the numbers the first paper opens with)", needs: [{ id: "294c" }, { id: "295c" }, { id: "300c" }, { id: "301c" }], why: "One baseline from which the first paper's headline is written, and nothing else is quoted.", files: "results/headline/ (new), results/final-run/ (new run folder…" },
+    { id: "288c", lane: "6", at: 0, len: 2, st: "hold", t: "The headline baseline run and the headline table (the numbers the first paper opens with)", needs: [{ id: "294c" }, { id: "301c" }], why: "One baseline from which the first paper's headline is written, and nothing else is quoted.", files: "results/headline/ (new), results/final-run/ (new run folder…" },
     { id: "294c", lane: "4", at: 0, len: 2, st: "ready", t: "Relax the burden cap: what tax rates does each take need, and what is the ceiling?", needs: [], why: "Open the design space the 2% line closed.", files: "results/relaxed-cap/ (new: run.py, tables.py, report.md, tab…" },
-    { id: "295c", lane: "3", at: 0, len: 1, st: "review", t: "Extend the horizon past 100 years", needs: [], why: "Be able to run the council scenario for 200 and 300 years, so a replacement time past 100 years gets a number instead of \"never\".", files: "model/model_v3/ (horizon handling only), results/council-sce…" },
-    { id: "298c", lane: "5", at: 0, len: 3, st: "ready", t: "A threshold that descends over time (W_min(t))", needs: [], why: "The threshold can start high and fall along a path, so the study of the phased design (299c) has something to run.", files: "model/model_v3/core/base.py, core/kernel.py, core/schedule.p…" },
-    { id: "299c", lane: "4", at: 0, len: 3, st: "hold", t: "The phased design: reserve fill, refund guarantee and the payers as the threshold falls", needs: [{ id: "294c" }, { id: "298c" }], why: "Show what happens to the reserves, the refund guarantee, the payers and the corporate levy's share as the threshold is lowered along calendar paths, assuming political support.", files: "results/phased-design/ (new), .github/workflows/phased-desig…" },
-    { id: "300c", lane: "2", at: 0, len: 2, st: "ready", t: "Transition burden: the size of a household's net position, by year", needs: [], why: "296c gives the sign of each household's net position.", files: "model/model_v3/core/support.py (append), tests/model/model_v…" },
-    { id: "301c", lane: "3", at: 0, len: 3, st: "ready", t: "The corporate levy in the baseline: the fund failure, the phase-in and the net levy to use", needs: [], why: "Explain the 33 to 37% fund failure (a) and 9 to 12% (b) at the 75% boundary under the tranche levy, build the levy's phase-in, and give the author the net levy points a baseline should use.", files: "model/model_v3/core/levy.py (the phase), runner/ (the lever)…" },
-    { id: "302c", lane: "2", at: 0, len: 2, st: "ready", t: "A quick end-to-end check inside standard-checks, and a smoke of each new lever", needs: [], why: "An agent never dispatches or waits for `rough-run`.", files: ".github/workflows/model-checks.yml, model/model_v3/run.py (t…" }
+    { id: "299c", lane: "4", at: 0, len: 3, st: "hold", t: "The phased design: reserve fill, refund guarantee and the payers as the threshold falls", needs: [{ id: "294c" }], why: "Show what happens to the reserves, the refund guarantee, the payers and the corporate levy's share as the threshold is lowered along calendar paths, assuming political support.", files: "results/phased-design/ (new), .github/workflows/phased-desig…" },
+    { id: "301c", lane: "6", at: 0, len: 3, st: "ready", t: "The corporate levy in the baseline: the fund failure, the phase-in and the net levy to use", needs: [], why: "Explain the 33 to 37% fund failure (a) and 9 to 12% (b) at the 75% boundary under the tranche levy, build the levy's phase-in, and give the author the net levy points a baseline should use.", files: "model/model_v3/core/levy.py (the phase), runner/ (the lever)…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -413,12 +409,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "tag", "t": "Tag the legacy models", "tag": "later", "when": "Any time", "why": "Mark the last commit with the legacy models before the clean-up as `legacy-models-2026-11`.", "steps": ["`git tag legacy-models-2026-11 <commit>` then `git push origin legacy-models-2026-11`"], "qs": []},
     {"id": "288c", "t": "288c: The headline baseline run and the headline…", "tag": "decision", "when": "Needed for 288c", "why": "One baseline from which the first paper's headline is written, and nothing else is quoted.", "steps": [], "qs": ["the success criteria that replace the 75% line (the guru drafts them with the author)", "then redraft Goal and Design below to the rulings, and release"], "bar": "288c"},
     {"id": "294c", "t": "294c: Relax the burden cap", "tag": "decision", "when": "Needed for 294c", "why": "Open the design space the 2% line closed.", "steps": [], "qs": ["none"], "bar": "294c"},
-    {"id": "295c", "t": "295c: Extend the horizon past 100 years", "tag": "decision", "when": "Needed for 295c", "why": "Be able to run the council scenario for 200 and 300 years, so a replacement time past 100 years gets a number instead of \"never\".", "steps": [], "qs": ["none"], "bar": "295c"},
-    {"id": "298c", "t": "298c: A threshold that descends over time", "tag": "decision", "when": "Needed for 298c", "why": "The threshold can start high and fall along a path, so the study of the phased design (299c) has something to run.", "steps": [], "qs": ["none"], "bar": "298c"},
     {"id": "299c", "t": "299c: The phased design", "tag": "decision", "when": "Needed for 299c", "why": "Show what happens to the reserves, the refund guarantee, the payers and the corporate levy's share as the threshold is lowered along calendar paths, assuming political support.", "steps": [], "qs": ["redraft Goal and Design when 298c and 294c are merged and read", "the guru does it with the author"], "bar": "299c"},
-    {"id": "300c", "t": "300c: Transition burden", "tag": "decision", "when": "Needed for 300c", "why": "296c gives the sign of each household's net position.", "steps": [], "qs": ["none"], "bar": "300c"},
-    {"id": "301c", "t": "301c: The corporate levy in the baseline", "tag": "decision", "when": "Needed for 301c", "why": "Explain the 33 to 37% fund failure (a) and 9 to 12% (b) at the 75% boundary under the tranche levy, build the levy's phase-in, and give the author the net levy points a baseline should use.", "steps": [], "qs": ["none", "the recommendation at the end is for the author to confirm"], "bar": "301c"},
-    {"id": "302c", "t": "302c: A quick end-to-end check inside standard-c…", "tag": "decision", "when": "Needed for 302c", "why": "An agent never dispatches or waits for `rough-run`.", "steps": [], "qs": ["none"], "bar": "302c"}
+    {"id": "301c", "t": "301c: The corporate levy in the baseline", "tag": "decision", "when": "Needed for 301c", "why": "Explain the 33 to 37% fund failure (a) and 9 to 12% (b) at the 75% boundary under the tranche levy, build the levy's phase-in, and give the author the net levy points a baseline should use.", "steps": [], "qs": ["none", "the recommendation at the end is for the author to confirm"], "bar": "301c"}
   // todo:end
   ];
   var TODO_BY_ID = {}, TODO_BY_BAR = {};

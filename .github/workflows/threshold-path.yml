@@ -1,0 +1,25 @@
+# 298c: a threshold that descends over time (results/threshold-path/). A study run: starts by dispatch or a [run] commit.
+name: threshold-path study (298c)
+run-name: ${{ inputs.by || 'code' }} 298c threshold-path study
+on:
+  push:
+    branches: ['code/298-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      paths: {description: 'Paths a run', default: '200'}
+concurrency:
+  group: study-298c-${{ github.ref }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    # A push starts the run only with [run] in the head commit message; a push without it starts nothing.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 298c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/threshold-path/run.py --workers {nproc} --paths ${{ inputs.paths || '200' }} --out out
+      tables: results/threshold-path/tables.py out
+      out_dir: out
+      artifact: threshold-path-results

@@ -55,6 +55,9 @@ If wealth erosion makes the base shrink so that M2 as a share of the starting we
 ## Ruling (guru, 2026-12-06)
 S2's I1 failures above `tau_m` 1.1 fail on line D1 with the family value equal to the class total and the year's tax 0, so the family half of the check is not what fails. 295c found the same symptom: the pension half fails by one unit in the last place against an absolute tolerance of 1e-12. 295c's agent is changing that comparison to a relative tolerance in `arm.py` (a ruling in 295c). Do not report the cap above 100% as a model limit until you have re-run the probe on that fix; if it is merged to main before your S3, merge main and re-run the probe at `tau_m` 1.15 to 1.5 (the run is small); if not, report the probe as blocked by that comparison, not as a finding about the design.
 
+## Update (guru, 2026-12-07)
+295c merged with the relative tolerance in `arm.py` `_check` and `household.py` line 88. Merge main, then re-run the probe at `tau_m` 1.15 to 1.5 before S3: the I1 failures above 1.1 may now run. Read the 295c report (`results/horizon/report.md`) before quoting anything past 100 years.
+
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** / **Next:** / **Decisions:** / **Gotchas:** / **Not run:** / **State:** (pushed commit)

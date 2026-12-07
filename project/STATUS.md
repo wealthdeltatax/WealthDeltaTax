@@ -10,11 +10,11 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 300c (Transition burden) | 302c |
-| Agent 3 | 295c (Extend the horizon past 100 years) | 301c |
+| Agent 2 | free |  |
+| Agent 3 | free |  |
 | Agent 4 | 294c (Relax the burden cap) | 299c |
-| Agent 5 | 298c (A threshold that descends over time) |  |
-| Agent 6 | 288c (The headline baseline run and the headline…) |  |
+| Agent 5 | free |  |
+| Agent 6 | 301c (The corporate levy in the baseline) | 288c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
@@ -28,6 +28,8 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-07: 302c merged (PR 85) and retired: the rough end-to-end run and a 2-path smoke of each non-default lever are steps of `standard-checks` (27 s together); agents no longer dispatch or wait for `rough-run` (AGENTS.md updated).
+- 2026-12-07: 295c, 298c and 300c merged (PRs 83, 82, 84) and retired: the horizon option and the 300-year result, the descending threshold, and the transition-burden output. Waiting: 294c (agent 4 resumes after its tokens: merge main, re-run the probe), 301c (agent 6), 302c (agent 3, PR 85, one check red), 288c (needs 294c and 301c); 299c on hold behind 294c.
 - 2026-12-06 (night): 296c merged (PR 80) and retired: the bloc passes 50% around year 17 but 93 to 100% of paths fall back; 294c and 295c runs read, their agents resume to finish. Three OpenAI notes (-11, -12, -13) read.
 - 2026-12-06 (late): 293c merged (PR 81) and retired: the tranche levy acts through K alone; pace +2 (a) and +4 (b) per 1% of GDP of net levy; fund failure 33 to 37% (a) with the tranche levy against 0% with the constant. Runs finished and waiting for their agent sessions to read them: 294c S2 (47671677247), 295c diagnostic (47695400590: the 300-year stop is a 1.8e-12 rounding difference in the pension check; guru ruling in the brief), 296c 1,000 paths (47679270079: payers are 50% of households in the base, not 1%).
 - 2026-12-06: 296c briefed (agent 5): the beneficiary bloc output (share of households better off, by year). Success criteria are a vector, not a pass line (decisions). The phased threshold is planned, not briefed: `model-specs/phased-threshold-plan.md`, after 293c to 296c. The author has answered its four questions (start about £10m, end £150,000, both swept; calendar then triggered).

@@ -1,5 +1,5 @@
 {
- "count": 57,
+ "count": 58,
  "metrics": [
   {
    "horizon_same_as": null,
@@ -622,6 +622,25 @@
    ],
    "unit_text": "%",
    "unit_unmapped": []
+  },
+  {
+   "horizon_same_as": null,
+   "horizon_text": "transition, short, long",
+   "horizons": [
+    "transition",
+    "short",
+    "long"
+   ],
+   "id": "M17",
+   "name": "Transition burden",
+   "section": "Welfare metrics (spoke S6-B)",
+   "status": "active",
+   "unit_tags": [],
+   "unit_text": "% of income; years of income",
+   "unit_unmapped": [
+    "% of income",
+    "years of income"
+   ]
   },
   {
    "horizon_same_as": null,

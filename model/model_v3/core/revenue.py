@@ -40,6 +40,7 @@ from model_v3.core import kernel as K
 from model_v3.core import replacement as rp
 from model_v3.core import waterfall as wf
 from model_v3.core import pack as pk
+from model_v3.core import threshold as TH
 
 
 
@@ -116,7 +117,7 @@ def _block(book, hook, s, N, fn):
     return r
 
 
-def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, tap, has_cv, death_verify, book_kw, out, A, w):
+def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, tap, has_cv, death_verify, book_kw, out, A, w, ph):
     """200c: the V phases as one book of V * P * L lines. Per year the step runs once on every line; a death, and the horizon's settlement, run on the dying phase's block alone (`_block`), so no
     other phase sees them. The year's sums are taken per phase (the same row sums) and added in phase order, so every output is bit for bit that of the phase loop."""
     T, P = g.shape
@@ -130,24 +131,25 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
     book = K.Book(N, V0, alpha0={'C': 1.0, 'D': 1.0}, has_cv=has_cv, **book_kw)
     book.ledger = {k: np.zeros(N) for k in _CLASSES} if hh else None
     if tap: tap.batched()
-    prev = np.ones(N, bool) & (np.tile(np.tile(base.wealth, P), V) >= wmin)
+    prev = np.ones(N, bool) & (np.tile(np.tile(base.wealth, P), V) >= wmin * ph[0])
     phs = [int(np.ceil((i + 1) * G / V)) for i in range(V)]
     for t in range(1, T + 1):
         il = np.tile(np.repeat(idx[t - 1], L), V)
+        th = il * ph[t - 1]                                   # the threshold's factor: the index x the path's phase (298c; ones when fixed)
         W0 = book.family_true() + book.pen
-        pay = W0 >= wmin * il
+        pay = W0 >= wmin * th
         gr = np.tile(np.repeat(g[t - 1], L), V)
         pt, xv, hv, lv, dv, ass = (np.zeros(N) for _ in range(6))
-        for kind, fl in K.step_year(book, rate_fn, il, gr, c, 1.0, 1.0, lam_C, lam_D, False, hook, t):
+        for kind, fl in K.step_year(book, rate_fn, il, gr, c, 1.0, 1.0, lam_C, lam_D, False, hook, t, th):
             if tap: tap.add(kind, fl)
             if kind == 'tax':
                 pt += _value(fl, N)
                 ass = np.where(fl.L > 0, fl.L, 0.0)
-        for i, ph in enumerate(phs):
+        for i, p0 in enumerate(phs):
             s = slice(i * n, (i + 1) * n)
-            if t < T and t >= ph and (t - ph) % G == 0:
+            if t < T and t >= p0 and (t - p0) % G == 0:
                 def die(sb, sh):
-                    for kind, fl in K.step_death(sb, rate_fn, il[s], death_verify):
+                    for kind, fl in K.step_death(sb, rate_fn, il[s], death_verify, th[s]):
                         if tap: tap.add(kind, fl, s)
                         v = _value(fl, n)
                         if kind in ('tax_death_C', 'tax_death'): xv[s] += v
@@ -171,8 +173,8 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
                     sh.settle(sb)
                 _block(book, hook, s, N, end)
         W1 = W0 * (1.0 + gr) * (1.0 - c) if hook is None else hook.grown(W0, gr)
-        pay1 = W1 >= wmin * il
-        rate1 = np.asarray(rate_fn(W1 / il), float)
+        pay1 = W1 >= wmin * th
+        rate1 = np.asarray(rate_fn(W1 / th), float)
         if tap: tap.year(None, t, W0, pt)
         pt = np.where(np.abs(pt) < 1e-12, 0.0, pt)
         tt = t - 1
@@ -185,6 +187,7 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
         out['death_D'][tt] += agg(dv)
         out['payers'][tt] += cnt(pay)
         out['entries'][tt] += cnt(pay & ~prev)
+        if 'tax_entrants' in out: out['tax_entrants'][tt] += agg(np.where(pay & ~prev & (pt > 0), pt, 0.0))
         out['exits'][tt] += cnt(prev & ~pay)
         out['fall_through'][tt] += agg(np.where((pt < 0) & prev & ~pay, -pt, 0.0))
         out['wbase'][tt] += agg(np.where(pay1, W0, 0.0))
@@ -212,7 +215,7 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
         hook.__dict__.update(last.__dict__)
 
 
-def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6, index='gdp_pc', routes=None, death_verify=False, hook=None, tap=None, batch=None, **book_kw):
+def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6, index='gdp_pc', routes=None, death_verify=False, hook=None, tap=None, batch=None, threshold_path=None, **book_kw):
     """The kernel over every path and phase (`batch`, 200c: the phases walk as one book, a phase axis in the line axis, bit for bit the same; None: WDT_PHASE_BATCH=1 or 0, else on up to BATCH_PATHS paths); `tap` (152c, burden.Tap) is fed each flow and each year so the burden's line flows come from this walk. g and gdp_g are (T, P) real returns and GDP-per-head growth; c is the consumption share of
     wealth (read when `hook` is None; otherwise the hook of runner/arm.py carries the year, kernel.step_year); routes overrides the base's V0 by route (a dict of arrays). Returns billions-of-pounds flows (T, P): tax and refund (the year's
     assessments, split by sign per line; assessed is the tax assessed on gains before the routes settle it), death_tax (the assessments a death triggers: Route C verified, Route D auctioned), heir, death_B (a deferred balance
@@ -230,7 +233,8 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
     V0 = {r: np.tile(v, P) for r, v in (routes or base.V0).items()}
     hh = hook is not None and hook.household                                           # the household arm keeps the public ledger (120c)
     keys = ('assessed', 'tax', 'refund', 'death_tax', 'heir', 'death_B', 'death_D', 'payers', 'entries', 'exits', 'fall_through', 'wbase', 'wtau') + (('wgain',) if hook is not None else ()) + (tuple('rc_' + k for k in _CLASSES) + tuple('pl_' + k for k in _REC) if hh else ())
-    out = {k: np.zeros((T, P)) for k in keys}
+    ph_t = TH.phase(T, threshold_path)                                                  # 298c: W_min(t) = w_end x idx x phase(t); None or 'fixed': ones
+    out = {k: np.zeros((T, P)) for k in keys + (('tax_entrants',) if (threshold_path and threshold_path.get('path', 'fixed') != 'fixed') else ())}
     agg = lambda x, ww=w: (ww[None, :] * x.reshape(P, L)).sum(axis=1) * A
     cnt = lambda m: (base.adults_k[None, :] * m.reshape(P, L)).sum(axis=1) / n_phase
     wmin = base.w_min
@@ -241,20 +245,21 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
         ph = int(np.ceil((i + 1) * G / n_phase))
         book = K.Book(n, V0, alpha0={'C': 1.0, 'D': 1.0}, has_cv=has_cv, **book_kw)
         book.ledger = {k: np.zeros(n) for k in _CLASSES} if hh else None                 # per line, the state's stake by class: state_true and the refund cap read it
-        prev = np.ones(n, bool) & (np.tile(base.wealth, P) >= wmin)
+        prev = np.ones(n, bool) & (np.tile(base.wealth, P) >= wmin * ph_t[0])
         for t in range(1, T + 1):
             il = np.repeat(idx[t - 1], L)
+            th = il * ph_t[t - 1]
             W0 = book.family_true() + book.pen                                          # the assessed base: units plus the pension balance (zero in the legacy arm)
-            pay = W0 >= wmin * il
+            pay = W0 >= wmin * th
             gr = np.repeat(g[t - 1], L)
             pt, xv, hv, lv, dv, ass = (np.zeros(n) for _ in range(6))
-            for kind, fl in K.step_year(book, rate_fn, il, gr, c, 1.0, 1.0, lam_C, lam_D, False, hook, t):
+            for kind, fl in K.step_year(book, rate_fn, il, gr, c, 1.0, 1.0, lam_C, lam_D, False, hook, t, th):
                 if tap: tap.add(kind, fl)
                 if kind == 'tax':
                     pt += _value(fl, n)
                     ass = np.where(fl.L > 0, fl.L, 0.0)                                   # assessed, before routes: Route D accrues, C pays in kind
             if t < T and t >= ph and (t - ph) % G == 0:
-                for kind, fl in K.step_death(book, rate_fn, il, death_verify):
+                for kind, fl in K.step_death(book, rate_fn, il, death_verify, th):
                     if tap: tap.add(kind, fl)
                     v = _value(fl, n)
                     if kind in ('tax_death_C', 'tax_death'):
@@ -279,8 +284,8 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
                 hook.reconcile(book)
                 hook.settle(book)                                                           # and at the horizon (132c)
             W1 = W0 * (1.0 + gr) * (1.0 - c) if hook is None else hook.grown(W0, gr)   # wealth after growth and flow, before tax (read after the year: the household hook sets it in the step)
-            pay1 = W1 >= wmin * il
-            rate1 = np.asarray(rate_fn(W1 / il), float)                                    # the kernel reads the rate at the new wealth
+            pay1 = W1 >= wmin * th
+            rate1 = np.asarray(rate_fn(W1 / th), float)                                    # the kernel reads the rate at the new wealth
             if tap: tap.year(i, t, W0, pt)
             pt = np.where(np.abs(pt) < 1e-12, 0.0, pt)
             tt = t - 1
@@ -293,6 +298,7 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
             out['death_D'][tt] += agg(dv)
             out['payers'][tt] += cnt(pay)
             out['entries'][tt] += cnt(pay & ~prev)
+            if 'tax_entrants' in out: out['tax_entrants'][tt] += agg(np.where(pay & ~prev & (pt > 0), pt, 0.0))
             out['exits'][tt] += cnt(prev & ~pay)
             out['fall_through'][tt] += agg(np.where((pt < 0) & prev & ~pay, -pt, 0.0))
             out['wbase'][tt] += agg(np.where(pay1, W0, 0.0))
@@ -308,7 +314,7 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
                     out['pl_' + k][tt] += agg(np.zeros(n) + v)
             prev = pay
     if batch:
-        _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, n_phase, V0, hh, hook, tap, has_cv, death_verify, book_kw, out, A, w)
+        _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, n_phase, V0, hh, hook, tap, has_cv, death_verify, book_kw, out, A, w, ph_t)
     led = dict(rc={k: out.pop('rc_' + k) for k in _CLASSES}, rec={k: out.pop('pl_' + k) for k in _REC}, rk=hook.class_paths(T, P)) if hh else None
     return {**out, 'gdp_index': yy, 'adults_k': A, **({'ledger': led} if hh else {})}
 

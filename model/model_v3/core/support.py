@@ -290,3 +290,35 @@ def first_pass(x, thr=0.5):
     tail = np.flip(np.logical_and.accumulate(np.flip(ok, 0), 0), 0)             # tail[t]: above thr from t to the last year
     held = ok.any(0) & np.take_along_axis(tail, np.maximum(first - 1, 0)[None], 0)[0]
     return first, held, ok.any(0) & ~held
+
+
+# ─────────────────────────────────────────────────────────────
+# M17 (300c): the transition burden
+# ─────────────────────────────────────────────────────────────
+
+def burden(phi, inc, income, wdt, hw, payer0):
+    """M17 by income decile d. Arguments as `bloc` (phi (T, K, P), inc (K, 10), income (10,), wdt (T, N, P), hw (N,), payer0 (N,)). A household's burden in a year is max(WDT paid net of refunds less its decile's saving, 0),
+    pounds a year in base-year pounds; in burden is strictly positive, so a year at exactly zero is in neither the bloc nor the burden. A line is a payer line (the payer half) when it starts above the threshold or pays
+    WDT in any year of the path; its households are in the group `payers`. Per year (T, P, 10): share (of the decile's households in burden), agg (pounds a household of the decile, zeros included), mean (pounds a household
+    in burden, nan where none). Per path (P, 10), over the payer households that are in burden at some point: peak (largest yearly burden, pounds), year (of the peak), cum (the sum over the horizon, in years of the decile's
+    income), before (years in burden before the first year the position is above zero; every year if it never is), never_pos (share never above zero), and peaks (the mean peak times the share, pounds a household of
+    the decile: the brief's peak burden times payers); and never (share of payer households never in burden) and payers (their share of the decile's households)."""
+    phi, inc, income, wdt, hw = (np.asarray(x, float) for x in (phi, inc, income, wdt, hw))
+    s, T = np.einsum('tkp,kd->tpd', phi, inc), wdt.shape[0]
+    w, ever = hw[None, :, None], (np.asarray(payer0, bool)[:, None] | (wdt > 0).any(0))
+    yr = np.arange(T)[:, None, None]
+    out = {k: [] for k in ('share', 'agg', 'mean', 'peak', 'year', 'cum', 'before', 'never_pos', 'peaks', 'never', 'payers')}
+    for d in range(10):
+        B = np.maximum(wdt - s[:, None, :, d], 0.0)
+        inb, pos = B > 0, (s[:, None, :, d] - wdt) > 0
+        share, agg = (w * inb).sum(1), (w * B).sum(1)
+        wp, ib = hw[:, None] * ever, inb.any(0)
+        wb = hw[:, None] * (ib & ever)
+        n = np.where(wb.sum(0) > 0, wb.sum(0), np.nan)
+        fp = np.where(pos.any(0), pos.argmax(0), T)
+        avg = lambda v: (wb * v).sum(0) / n
+        pk = B.max(0)
+        for k, v in dict(share=share, agg=agg, mean=agg / np.where(share > 0, share, np.nan), peak=avg(pk), year=avg(np.where(ib, B.argmax(0) + 1, 0)), cum=avg(B.sum(0) / income[d]),
+                         before=avg((inb & (yr < fp[None])).sum(0)), never_pos=avg(~pos.any(0)), peaks=(wb * pk).sum(0), never=1.0 - wb.sum(0) / np.where(wp.sum(0) > 0, wp.sum(0), np.nan), payers=wp.sum(0)).items():
+            out[k].append(v)
+    return {k: np.stack(v, -1) for k, v in out.items()}
