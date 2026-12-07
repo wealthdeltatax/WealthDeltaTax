@@ -8,7 +8,7 @@ Header lines of a brief in project/briefs/open/ (before its first `## `):
   - **Status:** underway | review | ready | author | hold   (draft and parked read as hold; the rest of the line is free text)
   - **Agent:** 1 (the guru) to 6, author, openai (the OpenAI agent), or none
   - **Needs:** 151c, 154c, ~176c   (ids of open briefs or rows; ~ = soft, same files so keep in order; ids of briefs in done/ count as met; none when empty)
-  - **Length:** sessions (default 1)
+  - **Length:** sessions (default 1); used only when the brief has no `## Stages` section: otherwise the bar is the highest S<n> in that section
   - **Row:** 183a | agent 4 | ready | needs none | length 1 | Split run, stage A   (optional, repeatable: an extra plan row for a stage that runs apart)
 Generated: the B array and the lane notes of project/lane-plan.html (between `// plan:start` and `// plan:end`, `// lanes:start` and `// lanes:end`)
 and the agent table of project/STATUS.md (between `<!-- agents:start -->` and `<!-- agents:end -->`). Agent 1, the author lane and the held lane
@@ -54,6 +54,20 @@ def parse_needs(text: str):
 def status_of(text: str):
     m = re.match(r'(\w+)', text.strip())
     return STATUS_WORDS.get(m.group(1).lower()) if m else None
+
+
+def stage_count(lines: list[str]) -> int:
+    """The number of stages a brief lists: the highest S<n> in its `## Stages...` section (0 if it has none)."""
+    for i, l in enumerate(lines):
+        if l.startswith('## Stages'):
+            body = []
+            for m in lines[i + 1:]:
+                if m.startswith('## '):
+                    break
+                body.append(m)
+            nums = [int(x) for x in re.findall(r'\bS(\d+)\b', '\n'.join(body))]
+            return max(nums) if nums else 0
+    return 0
 
 
 def section(lines: list[str], name: str) -> str:
@@ -120,6 +134,9 @@ def parse_brief(path: Path, root: Path):
             length = int(seen['Length'])
         else:
             errors.append(f'{rel}:{line_of["Length"]} Length "{seen["Length"]}" is not a whole number of sessions')
+    stages = stage_count(lines)
+    if stages:
+        length = stages    # the bar is the number of stages the brief lists (author, 2026-12-07); `Length:` is the fallback
     out = [Brief(bid, rel, line_of['Status'], title, goal, touches, agent, needs or [], length, st, asks=seen.get('Asks', '').strip())]
     for n, val in rows:
         f = [x.strip() for x in val.split('|')]
