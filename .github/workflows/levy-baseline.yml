@@ -35,8 +35,9 @@ jobs:
       brief: 301c
       role: ${{ inputs.by || 'code' }}
       driver: results/levy-baseline/map.py --workers {nproc} --out out
+      tables: results/levy-baseline/map_tables.py out
       out_dir: out
       artifact: levy-map-results
       timeout: 355
-      print: cases.json ruling.jsonl grid.json runs.jsonl bloc.jsonl h300.jsonl meta.json
-      print_max_kb: 2400
+      print: tables.md cells.csv cases.json ruling.jsonl grid.json meta.json
+      print_max_kb: 900
