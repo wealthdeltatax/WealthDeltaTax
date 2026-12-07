@@ -59,6 +59,7 @@ None.
 - **Gotchas:** a `--unit`/`--merge` split run applies the overrides per unit but `split.py` COMMON does not carry them to the merged file, so a merged file would not show `run.overrides`; smoke entries do not use split runs.
 - **Not run:** the test and the seed entries (Actions only); they first run on the S2 PR.
 - **Finding (S2 run 47711847885):** quick rough step 8 s ok; smoke: `corporate_levy=credited` and `=tranche` exit 1 at 16 s with `no feasible schedule point under the manifest rule` (run.py line 140: the feasibility map on the default register values finds no point under the lever); retirement entries 3 s each ok; horizon 150 ok 17 s. Changed the two levy entries to name a grid point under the waterfall (as the retirement entries do) so no feasibility choice is needed; the finding itself is for the change report.
+- **S2 green (run 47765730985 at dea1806a):** quick end-to-end step 6 s; lever smoke step 21 s (credited 2.2, tranche 2.2, retirement pounds 2.3, share 2.1, horizon 150 12.8 s); together 27 s, under the 3 minutes. Next: docs-only push to see both steps skip, dispatch `run_rough` for the alias, then S3.
 - **State:** S1 pushed (see the branch head).
 - **Resume:** branch `code/302-quick-end-to-end-check`, first action `git fetch origin main`
 <!-- progress:end -->
