@@ -1,0 +1,20 @@
+{
+ "a": {
+  "political": 236,
+  "fund": 2,
+  "stored": [
+   236,
+   2
+  ],
+  "same": true
+ },
+ "b": {
+  "political": 193,
+  "fund": 0,
+  "stored": [
+   193,
+   0
+  ],
+  "same": true
+ }
+}
