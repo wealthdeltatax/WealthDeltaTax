@@ -155,6 +155,9 @@ def household_record(c, raw, hk, n):
     hw = np.tile(base.households_k, k)
     hw = hw / hw.sum()
     wdt = 1e6 * bd._net(fl, True) * np.tile(base.adults_k / base.households_k, k)[None, :, None] / fl['idx'][:, None, :]   # (T, lines x phases, P): in-life WDT net of refunds, base-year pounds a household
+    flag = su._flag(fl['payer0'], wdt)                                           # M16's payer flag (303c): a line below the threshold that pays nothing is refunded nothing, so only flagged lines carry WDT
+    mean_wdt_all = (hw[None, :, None] * wdt).sum(1)                              # every line, refunds on unflagged lines included (the first run's reading, which missed M16 by 5e3 to 6e4 pounds)
+    wdt = np.where(flag, wdt, 0.0)
     mean_wdt = (hw[None, :, None] * wdt).sum(1)
     bill, income = base.income_deciles['total_tax'], base.income_deciles['gross_income']
     inc = bd.incidence(R.patched(ctx, th_), list(hk.names), ctx.mp['parts'], ctx.mp['payer_taxes'])
@@ -173,6 +176,8 @@ def household_record(c, raw, hk, n):
                 for mode, sv in (('run', s_run), ('limit', s_full)):
                     for stat, v in summarise(sv - wd, TOL * income[d]).items():
                         out[f'{key}|{reading}|{sname}|{mode}|{stat}'] = v
+    out['unflagged_refund_max'] = np.float64(np.abs(mean_wdt_all - mean_wdt).max())    # what the refunds on unflagged lines add to the mean WDT, pounds a household
+    out['inc9'] = np.asarray(inc, np.float64)
     out['names_match'] = np.float64(list(hk.names) == list(ctx.rec))                # today's tables label the taxes by `ctx.rec`; the run's order is `hk.names`
     out['mean_wdt_med'] = np.median(mean_wdt, 1)
     out['phi6_med'], out['phi9_med'] = (np.median(hk.phi_group(g), 1) for g in (list(hk.names)[:6], None))
@@ -190,9 +195,9 @@ def job(item):
         res = household_record(c, raw, hk, n)
     except Exception as e:                                                       # a cell the base cannot build is reported, not hidden
         print('FAILED', key, repr(e), flush=True)
-        return key, None, repr(e)
+        return key, None, repr(e), None
     print('done', key, f'{time.time() - t0:.0f} s', flush=True)
-    return key, res, None
+    return key, res, None, list(hk.names)
 
 
 def main():
@@ -204,15 +209,18 @@ def main():
         return
     cs.context(ARGS.seed, ARGS.paths)                                            # built before the fork: each worker inherits it
     cl = cells()
-    failed, t0, chk = {}, time.time(), {}
+    failed, t0, chk, unf = {}, time.time(), {}, {}
     with mp.get_context('fork').Pool(max(1, min(ARGS.workers, len(cl))), maxtasksperchild=1) as pool:
-        for key, res, err in pool.imap_unordered(job, [(k, c, ARGS.paths) for k, c in cl.items()], chunksize=1):
+        for key, res, err, nm in pool.imap_unordered(job, [(k, c, ARGS.paths) for k, c in cl.items()], chunksize=1):
             if err:
                 failed[key] = err
             else:
                 chk[key] = float(res['check_bloc_net_max_abs_diff'])
+                unf[key] = float(res['unflagged_refund_max'])
+                meta['today'].setdefault('inc9', res['inc9'].tolist())
+                meta['today'].setdefault('names9', nm)
                 np.savez_compressed(f'{ARGS.out}/cell_{key}.npz', **res)
-    meta.update(cells=cl, failed=failed, check_bloc_net_max_abs_diff=chk, x_base={s: pd.x_solved(s, pd.NET_BASE / pd.NET_PER_K) for s in SITS}, wall_s=round(time.time() - t0))
+    meta.update(cells=cl, failed=failed, check_bloc_net_max_abs_diff=chk, unflagged_refund_max=unf, x_base={s: pd.x_solved(s, pd.NET_BASE / pd.NET_PER_K) for s in SITS}, wall_s=round(time.time() - t0))
     json.dump(meta, open(f'{ARGS.out}/meta.json', 'w'), indent=1)
 
 

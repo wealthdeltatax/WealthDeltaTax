@@ -13,12 +13,13 @@ md = [f"# 305c: stylised households", '', f"Study run: brief 305c, commit `{M['c
 
 
 def today_tables(T):
-    n, inc = T['names'], np.array(T['inc'])
+    n, inc = T.get('names9') or T['names'], np.array(T.get('inc9') or T['inc'])
+    sav6, sav9 = inc[:6].sum(0), inc.sum(0)
     out = ['## Today\'s tax by income decile (ETB FYE 2024, Table 2b; pounds a household a year)', '',
            '| decile | gross income | direct | indirect | total | total % of gross | direct + indirect less pack total | saving at the limit, six | six % of total | saving at the limit, nine | nine % of total |', '|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
     for d in range(10):
         b = T['bill'][d]
-        out.append(f"| {d + 1} | {f0(T['income'][d])} | {f0(T['direct'][d])} | {f0(T['indirect'][d])} | {f0(b)} | {f1(100 * b / T['income'][d])} | {f0(T['direct_plus_indirect_minus_bill'][d])} | {f0(T['saving_full_six'][d])} | {f1(100 * T['saving_full_six'][d] / b)} | {f0(T['saving_full_nine'][d])} | {f1(100 * T['saving_full_nine'][d] / b)} |")
+        out.append(f"| {d + 1} | {f0(T['income'][d])} | {f0(T['direct'][d])} | {f0(T['indirect'][d])} | {f0(b)} | {f1(100 * b / T['income'][d])} | {f0(T['direct_plus_indirect_minus_bill'][d])} | {f0(sav6[d])} | {f1(100 * sav6[d] / b)} | {f0(sav9[d])} | {f1(100 * sav9[d] / b)} |")
     out += ['', 'The saving at the limit is the retired taxes\' pounds by decile (the model\'s incidence, `burden.incidence`), all replaced. The six are the first six taxes retired, the nine all; the order and the split by tax are below. '
             'The incidence of a tax with no published decile split follows gross income (proportional), not the ETB\'s indirect tax by decile, which is regressive: the saving of the low deciles from VAT and the NI taxes is the model\'s, and a line for the ETB shows how far it differs.', '',
             '### Pounds a household of each retired tax, by income decile (the model\'s incidence)', '', '| tax | ' + ' | '.join(f'D{d}' for d in range(1, 11)) + ' |', '|---|' + '---:|' * 10]
@@ -51,7 +52,7 @@ sel = lambda sit, path, end: next((k for k, c in cells.items() if c['sit'] == si
 pos = lambda z, k, r, s, m, st: z[f'{k}|{r}|{s}|{m}|{st}']
 cellfmt = lambda z, k, r, s, m, y: (lambda v: f"{v:,.0f} ({100 * v / bill(k):+.1f}%) {verdict(v, k)}")(float(pos(z, k, r, s, m, 'med')[y - 1]))
 if cells:
-    md += ['## Early checks', '', f"- The independent reading's mean position equals the model's own bloc mean position (M16 `net_gbp`, six, first 50 paths): largest absolute difference over cells {max(M['check_bloc_net_max_abs_diff'].values()):.3g} pounds.",
+    md += ['## Early checks', '', f"- The independent reading's mean position equals the model's own bloc mean position (M16 `net_gbp`, six, first 50 paths): largest absolute difference over cells {max(M['check_bloc_net_max_abs_diff'].values()):.3g} pounds (the flagged-lines reading, as M16). Refunds on lines that are never payers, if counted, move the mean WDT by up to {max(M.get('unflagged_refund_max', {'x': float('nan')}).values()):.3g} pounds a household (the first run counted them and missed M16 by 5.4e3 to 6.1e4).",
            f"- Cells run {len(Z)} of {len(cells)}; failed: {M['failed'] or 'none'}. Horizon {M['horizon']} years, {M['paths']} paths, seed {M['seed']}; pace x {M['x_base']}.", '']
     md += ['## Reading the tables', '', 'Each cell is the median over paths of the household\'s net position, pounds a household a year in base-year pounds (saving of its income decile less the WDT of its line), then in brackets the position as a percent of the household\'s old total tax bill, then the verdict. '
            '`Same` is within 0.1% of the decile\'s gross income of zero. Positive is better off than today. At the limit every retired tax is replaced (the six or the nine); at the run\'s share the replaced share of each path at that year.', '']
