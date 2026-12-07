@@ -64,7 +64,7 @@ If the 14-step payer set makes the paths indistinguishable below a certain `w_st
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** S1: driver, tables, caller. Smoke run 47775156721 (commit 72e1696) read: green, every early check 0 cells differing, stored D5 row difference 0, seed 0 equals unset, ~1 s a cell at 40 paths. S2 launched: a `[run]` push runs core, crash and oat as three matrix legs at 200 paths.
-- **Next:** read the full run (core, crash, oat at 200 paths; seed at 1000; support at 200; decode each leg separately), then S4: `report.md`, `tables.md`, csv, the map, change report, PR. Stage 3 of the design (294c reshaped schedules, 301c phase-in) stays out: 301c is not merged; say so.
+- **Next:** open the PR, read standard-checks once, then say READY TO MERGE or NEEDS THE AUTHOR.
 - **Smoke notes (40 paths, not conclusions):** fund 265% (a) and 420% (b) of GDP at year 30 on fixed; year 1-5 refund cover 70% (a) and 92.5% (b) on fixed; a 2% seed did not raise cover in a (67.5%); 5m/N40 start has 0% payers in year 1.
 - **Decisions:** all thresholds in pounds, model `ratio` = pounds / 300,000 (the brief's "ratio 1.0 = 150k" is a factor 2 from the lever: 150k is ratio 0.5; the end sweep 75k, 150k, 300k, 600k is ratio 0.25, 0.5, 1.0, 2.0; levers.json lists 0.25, 0.5, 1.0, so 600k may not build: the run reports it under "failed"). Base x = 293c stage-1 `x_star` interpolated in K = 1.0 / 6.09, floored to a tenth. w_start = start pounds / 150,000 (exact, not 6.7). Stated reserve = closing stock S + L at 5% of GDP (`r['S_gdp']`). Seed reserve = `S0` of `waterfall_fund`, wrapped from the driver (no model change needed). OAT extremes: `w10m_n100_log_linear`, `w1m_n20_log_linear`; the OAT keeps the base x and the paths' multiples. Stage 3 (294c, 301c) left out: both are unmerged branches.
 - **Gotchas:** the workflow can start only by `[run]` push until it is on `main` (dispatch 404s). The base cell's x is interpolated, not re-solved: say so in the report.
@@ -72,7 +72,20 @@ If the 14-step payer set makes the paths indistinguishable below a certain `w_st
 - **S3 smoke read (run 47789201790, 40 paths, green):** the unpaid items in years 1-5 are running-cost shortfalls (30% of paths at seed 0 in (a)), not refunds (5% at seed 0, 0% from a 0.5% seed): `cost_unpaid` is the operating cost o x (S+L) not met from the year's cash or L (S is for refunds only), in crash years of low receipts. The brief's measure (refund or cost) therefore plateaus (about 80% at a 20% seed); report BOTH it and refund-only cover (tables now carry both). A seed raises the cost base, so it does not cure the cost shortfall. The support stage runs (bloc, burden path-aware).
 - **S3 added:** driver stages `seed` (grid of S0 0-20% of GDP on base and the two extremes, both situations, per-path scalars) and `support` (path-aware bloc M16 and burden M17, 303c merged: the brief now asks to report them); merged main (303c, 294c).
 - **Not run:** core, crash, oat, seed search; nothing run locally.
-- **State:** branch `code/299-phased-design`; full run (core, crash, oat, seed 1000 paths, support) pushed with `[run]`: started, not read: run 47791186489 on e65c6d3.
+- **State:** full run 47791186489 read; report, tables and change report written; PR next.
 - **S3 caution:** 99.9% of paths needs at least 1,000 paths to resolve (200 paths cannot show 0.1%); read the S2 failure shares first and size the search accordingly.
 - **Resume:** branch `code/299-phased-design`, first action `git fetch origin main`
+
+Change report
+- Task: 299c, the phased design: reserve fill, refund guarantee and payers as the threshold falls (map, no path chosen)
+- Files changed: `results/phased-design/{run.py,tables.py,report.md,tables.md,run-47791186489/*}` (driver with stages smoke, core, crash, oat, seed, support; tables; report; the five legs' tables and csv), `.github/workflows/phased-design.yml` (study caller), `project/agents/friction-log.md` (one entry), this brief's notes. Nothing under `model/`.
+- What is different now: a map of fund, refund cover, payers, receipts, levy share, bloc and burden along calendar threshold paths; a seed-reserve search.
+- New or changed interfaces: none (analysis only).
+- Acceptance criteria: early checks hold (0 cells differing, stored D5 row 0): met. Core grid both situations with fund fill, cover in years 1-5 and by year 30, payers by decade, net receipts, levy share, run id, brief, commit: met (`run-47791186489`). One-at-a-time sweeps end threshold, net levy, pace: met (all four end thresholds built). Seed reserve for 99% and 99.9%, extremes and base cell, with how the start changes it: met for the refund guarantee (0.5% of GDP, the same at every path); the brief's combined refund-or-cost measure does not reach 99% at any seed to 20% (a cost shortfall the seed worsens): reported, not met as a target. Outputs not reported: none (bloc and burden reported, four cells a situation); retirement decoupled only: stated.
+- Deviations from the brief: stage 3 (294c reshaped schedules, 301c phase-in) not run: 301c not merged. The base pace x is interpolated, not re-solved. Bloc and burden at four cells, not the whole grid. The seed stage reports refund-only cover beside the brief's measure.
+- Risks / follow-ups: the cost-shortfall rule (S is for refunds only; cost is a share of S + L) drives the early failures and is not a reserve-size question; a brief on it, and the coupled retirement rule, are the follow-ups. 99.9% needs the 1,000-path seed stage only.
+- Instruction friction: one entry added (legs print same-named files; artifact download blocked).
+- Verification: studies on Actions only: smoke 47775156721 (read), S2 47776972501 (read), S3 smoke 47789201790 (read), full run 47791186489 (read; green, no failed cells). standard-checks on the pull request: not yet read. Nothing run by hand.
+- Overview sections likely needing an update: the phased-threshold plan; the fund and refund guarantee.
+- Commit / branch: `code/299-phased-design`, PR to be opened.
 <!-- progress:end -->
