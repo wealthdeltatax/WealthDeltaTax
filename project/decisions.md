@@ -17,6 +17,11 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 - The take buys political room, not speed: at x 10 the six take a median 80 to 82 years (a), 71 to 74 (b) across every schedule from M2 3.5 to 6.0; the 75% line moves from x about 22 (M2 2) to 65 to 69 at the ceilings. Flat schedules put the highest M2 on the lowest deciles (D1 10.6, D10 4.9 at tau_m 1); steep ones on the top (D10 4.6 to 4.8). D10 wealth over GDP after 30 years falls 39 to 55% (a) at the ceilings. Under A1 to A4 at x 40 success is 0.66 to 0.84.
 - Open for the author: the shape and take to use in the baseline; whether the redistribution regime (tau_m above 1) is wanted in the map; the mechanism of the flat replacement time at fixed x is not investigated.
 
+## 2026-12-07: the fund and government depend on each other; running cost (304c)
+- Author: the fund expects central government to fund its running cost, especially early; it pays from its own profits only if government provides too little, and if government does not cooperate the fund takes the shortfall from government's receipts. An unpaid running cost early is expected, not a failure.
+- 301c is told to split failures into refunds unpaid and running cost unpaid and not to change code. 304c (agent 3) builds the rule: `fund_cost: own|government`, grant share and phase, cooperation switch, a claim on government receipts, a `gov_support` line and a reliance line in the success vector. Fund failure becomes refunds unpaid only, both definitions shown.
+- Early refunds are a separate question, left to 299c's seed-reserve row.
+
 ## 2026-12-07: 303c retired (PR 88)
 - M16 and M17 read the payer flag of each year, not the launch flag; a launch flag gives the same arithmetic (0 differing cells in 5 cases at 200 paths, run 47778027079). Not re-run against the 1,000-path stored 296c and 300c runs.
 - Audit: the bloc and yearly burden shares were already path-correct (a line below the threshold pays exactly 0); only the payer-group statistics of the burden changed, and the group is 100% here.
