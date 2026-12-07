@@ -58,6 +58,7 @@ None.
 - **Decisions:** an unknown key exits through `SystemExit(message)` inside `overrides.load`, so `run.py` needs no handler. Touches beyond the brief, forced: `model/tools/validate_outputs.py` (`overrides` in `RUN_FIELDS`; a run with overrides is refused as a final file) and `architecture.md` budget rows.
 - **Gotchas:** a `--unit`/`--merge` split run applies the overrides per unit but `split.py` COMMON does not carry them to the merged file, so a merged file would not show `run.overrides`; smoke entries do not use split runs.
 - **Not run:** the test and the seed entries (Actions only); they first run on the S2 PR.
+- **Finding (S2 run 47711847885):** quick rough step 8 s ok; smoke: `corporate_levy=credited` and `=tranche` exit 1 at 16 s with `no feasible schedule point under the manifest rule` (run.py line 140: the feasibility map on the default register values finds no point under the lever); retirement entries 3 s each ok; horizon 150 ok 17 s. Changed the two levy entries to name a grid point under the waterfall (as the retirement entries do) so no feasibility choice is needed; the finding itself is for the change report.
 - **State:** S1 pushed (see the branch head).
 - **Resume:** branch `code/302-quick-end-to-end-check`, first action `git fetch origin main`
 <!-- progress:end -->

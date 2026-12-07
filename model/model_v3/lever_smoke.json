@@ -1,6 +1,6 @@
 [
- {"brief": "285c", "name": "corporate levy credited", "args": ["--lever", "corporate_levy=credited"]},
- {"brief": "293c", "name": "corporate levy tranche", "args": ["--lever", "corporate_levy=tranche"]},
+ {"brief": "285c", "name": "corporate levy credited", "args": ["--lever", "corporate_levy=credited", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
+ {"brief": "293c", "name": "corporate levy tranche", "args": ["--lever", "corporate_levy=tranche", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
  {"brief": "276c", "name": "retirement order ascending, pace pounds", "args": ["--lever", "retirement_order=ascending", "--lever", "retirement_pace=pounds", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
  {"brief": "276c", "name": "retirement order ascending, pace share", "args": ["--lever", "retirement_order=ascending", "--lever", "retirement_pace=share", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
  {"brief": "295c", "name": "horizon 150 years", "args": ["--lever", "horizon_years=150"]}
