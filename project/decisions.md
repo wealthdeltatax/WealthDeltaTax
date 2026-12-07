@@ -17,6 +17,11 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 - The take buys political room, not speed: at x 10 the six take a median 80 to 82 years (a), 71 to 74 (b) across every schedule from M2 3.5 to 6.0; the 75% line moves from x about 22 (M2 2) to 65 to 69 at the ceilings. Flat schedules put the highest M2 on the lowest deciles (D1 10.6, D10 4.9 at tau_m 1); steep ones on the top (D10 4.6 to 4.8). D10 wealth over GDP after 30 years falls 39 to 55% (a) at the ceilings. Under A1 to A4 at x 40 success is 0.66 to 0.84.
 - Open for the author: the shape and take to use in the baseline; whether the redistribution regime (tau_m above 1) is wanted in the map; the mechanism of the flat replacement time at fixed x is not investigated.
 
+## 2026-12-07: briefs 305c, 306c, 307c written; all agents available
+- 305c (agent 2): the end state for five stylised households (minimum wage with and without a home, asset-rich pensioner, median, high earner) against today's tax, to test the author's claim that the minimum-wage household ends up better off. The joint income-by-wealth is approximated from Round 8 Table 2.6 and shown beside independence.
+- 306c (agent 4): what sets the time to replace the six (identity, cause split of the never-finishing paths, lever ranking). 307c (agent 5): the 7-point jump in the pace rule at x 16.6 to 16.94, the 100% payers by year 100, N60 above fixed.
+- Author confirmed 301c's recommendation: report net levy N 3, 2 and 1 beside the constant levy. 288c waits on 304c (agent 6 free until then).
+
 ## 2026-12-07: 301c retired (PR 86)
 - Fund failure under the tranche levy has three causes (S1, K 0, 1,000 paths by three seeds): a slow fill (the fund empty when the first crash's refunds fall due, a year-2 failure: 22 to 23% of (a) at x 5 to 10, 3.8% of (b), the same for every K and phase, 0.0% with the constant levy), a run of zero-levy loss years (42% of failures at x 20), and never the pace rule. 293c's 33% and S1's 42.2% are one rule across a 7-point jump between x 16.6 and 16.94 (cause not found).
 - `levy_phase: fixed|ramp` and `levy_phase_years` built (default unchanged, ramp P 0 equals fixed). A ramp only delays receipts and costs the nine in (a): do not use for revenue.

@@ -1,0 +1,34 @@
+# 306: What sets the pace of replacement, and which levers shorten it
+
+- **Status:** ready
+- **Agent:** 4
+- **Needs:** none
+- **Length:** 3
+- **Asks:** none
+- **Author/date:** K. Ogata with the guru, 2026-12-07
+- **Depends on:** 294c, 295c, 298c, 301c (done)
+- **Read:** `results/replaced-revenue/report.md`; `results/relaxed-cap/report.md` (294c); `results/replacement-time/report.md` (the 300-year horizon, 295c; check it is the right folder); `results/levy-baseline/report.md` (301c); `core/replacement.py` (the pace `x`, E0 to E3); `core/revenue.py`; `model-specs/swf-redesign.md`; `project/decisions.md` (the six taxes first, the 75% line retired)
+
+## Goal
+Replacement of the six taxes takes 40 to 50 years at the pace the model finds feasible, and never in 1 to 32% of paths; pace matters far more than the threshold path or the levy. The author's belief is that wealth outgrows government spending, so replacement is a matter of time. Explain what sets the time and what shortens it.
+
+## Design
+1. **The identity.** Write down, in `model-specs/pace.md`, the quantities that decide time to replace: the take as a share of wealth, the growth of wealth against the growth of the revenue to replace, the fund's drag (running cost, refunds), the pace `x`. State the condition under which replacement completes at all (take growth above the replaced tax's growth) and check it against the council's return, wealth and GDP draws.
+2. **Decomposition.** On the 268c council, both situations, 200 paths by three seeds at the base cell: of the paths that never finish, how many fail because the take never exceeds the replaced tax (the fundamental fails), because the fund is drawn down (returns), or because the pace rule slows to zero. Median and P90 time to replace, by cause, with the 300-year horizon.
+3. **Levers.** One at a time, the time to replace the six (median, P90, never-share): the schedule's ceiling (294c), the pace `x`, the net levy N (301c, N 1 to 3 and the constant levy), the start and end threshold (299c's map), the running-cost rule (304c if merged, else say it is not in), the asset return. Rank by the years saved per unit.
+4. **The question.** Is there any setting in the map where all six replace in under 25 years in 90% of paths? If not, which combination comes closest.
+
+## Touches
+`model-specs/pace.md` (new), `results/pace-of-replacement/` (new: `run.py`, `tables.py`, `report.md`, `tables.md`), its workflow. No model code.
+
+## Stages
+- S1: the spec note and a driver; dispatch with `[run]`; push.
+- S2: read, tables, report, change report, pull request.
+
+## Acceptance criteria
+- The identity and the completion condition stated and tested against the draws.
+- A cause split of the never-finishing paths, both situations, with run id, brief and commit.
+- The lever ranking and the answer to the question in 4.
+
+## Out of scope
+New model rules, the coupled retirement rule, behavioural response, choosing a baseline.
