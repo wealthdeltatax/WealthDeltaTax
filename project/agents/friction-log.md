@@ -60,8 +60,8 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 
 
 ### 2026-12-07 · 311c · code
-- Instruction: `AGENTS.md`, Runs ("a study starts on a push whose head commit message contains [run]") and Finishing a brief ("`standard-checks` starts by itself" on the pull request).
-- Happened: on `code/311-economic-effect-scenarios` (rebased on main, force-pushed with lease, draft pull request 95 opened) no push or pull_request event started any run: three pushes, two with `[run]` in the head commit (407df3b5 and the one after), and the pull request open produced no workflow run, not even a skipped one. A hand dispatch of `model-checks.yml --ref <branch>` worked (47903387593). `effects-stage-one.yml` is not registered (`actions/workflows`), and a study workflow that is not on main cannot be dispatched.
-- Cost: the study run of 311c could not be started from the session; about 15 minutes of checking.
-- Suggest: the guru or web checks why events from this branch are not delivered (draft pull request? the force push? a delay); if nothing else, the guru merges the workflow file to main so it can be dispatched.
+- Instruction: `AGENTS.md`, Runs (a study starts on a push whose head commit message contains the run marker) and Finishing a brief (`standard-checks` starts by itself on the pull request).
+- Happened: on `code/311-economic-effect-scenarios` (rebased on main, force-pushed with lease, draft pull request 95 opened) no run appeared for about eight minutes after each push and after the pull request opened; `gh run list` was empty, and `effects-stage-one.yml` was not among the registered workflows. A hand dispatch of `model-checks.yml --ref <branch>` started at once (47903387593). Then the study run for the first marked push (407df3b) appeared (47904116146) with the skipped run of the earlier push. So the events were delayed, not lost; I had pushed a second marked commit meanwhile in the belief they were lost, which may queue a duplicate study run.
+- Cost: about 15 minutes, a hand dispatch of `standard-checks` and a possible duplicate study run.
+- Suggest: say in `AGENTS.md` that a run can take up to ten minutes to appear after a push, and not to push a second marked commit.
 - Status: open (one entry)
