@@ -66,3 +66,16 @@ jobs:
       timeout: 330
       print: checks3.json grid_solve.json grid_pace.json solve.csv ceiling2.csv probe.csv tables2.md
       print_max_kb: 900
+  stage4:
+    if: contains(github.event.head_commit.message, '[run4]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 294c
+      role: code
+      driver: results/relaxed-cap/run.py probe --workers {nproc} --out out4
+      tables: results/relaxed-cap/tables4.py out4
+      out_dir: out4
+      artifact: relaxed-cap-stage4
+      timeout: 120
+      print: grid_probe.json tables4.md probe4.csv
+      print_max_kb: 400

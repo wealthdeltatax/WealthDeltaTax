@@ -14,6 +14,7 @@ Stages (from the repo root, NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/re
   pace     S2b (1,000 paths by seeds 20261118 to 20): every solved schedule and each ceiling at x 5, 10, 20, 40, 80 in scenario none, and the ceilings under A1 to A4 at x 10, 20, 40; reads solve.json
   all2     solve, pace (the S2 run: 47671677247)
   detail   S3a: the 91 solved S2 schedules and the 8 ceilings (read from the committed solve.csv and ceiling2.csv of S2) at x 10 and 20, by three seeds of 1,000 paths, with the register's phase-two multiplier and with 1.0 (the nine never finish under the register's, S2): the decile and base outputs
+  probe    S4: the break probe alone (tau_m 1.15 to 1.5, three shapes, both situations, 200 paths) on the arm as it is on main with 295c's relative pension comparison, no stand-in (the ruling in the brief: re-run the probe on the fix)
   high     S3b: tau_m 1.15 to 1.5 with the arm's I1 pension comparison relative (--i1-rel, a driver-side stand-in for the 295c change in `arm.py` `_check`; `model/` is not edited): a neutral check that the stand-in changes nothing where the arm ran, the probe, then solve and pace as S2 for tau_m 1.25 and 1.5
 --smoke cuts the paths and the grid, to test the code.
 S1 left ratio 0.1 unbuildable at every tau_m (BaseError: a line at or above W_min has no income or liquid assets, as 260c's 0.1); S2 uses 0.15 and 0.2."""
@@ -21,7 +22,7 @@ import sys, json, time, argparse, importlib.util, os, subprocess, csv, itertools
 
 sys.path.insert(0, 'model')
 ap = argparse.ArgumentParser()
-ap.add_argument('stage', choices=('checks', 'grid', 'all', 'solve', 'pace', 'all2', 'detail', 'high'))
+ap.add_argument('stage', choices=('checks', 'grid', 'all', 'solve', 'pace', 'all2', 'detail', 'high', 'probe'))
 ap.add_argument('--i1-rel', action='store_true')
 ap.add_argument('--solve-csv')
 ap.add_argument('--ceiling-csv')
@@ -133,7 +134,8 @@ DIAG = {}
 _ORIG_CHECK = armmod.HouseholdHook._check
 
 
-I1 = {'rel': ARGS.i1_rel or ARGS.stage == 'high'}                               # True: the pension half of the check uses a relative tolerance (about 1e-9 of the pension balance, the family half's own); 295c changes that comparison in `arm.py`; this is the same comparison as a stand-in, driver side
+I1 = {'rel': ARGS.i1_rel or ARGS.stage == 'high'}                               # the 'probe' stage uses the arm's own check
+
 
 
 def _check_rel(self, book):
@@ -327,7 +329,7 @@ XD = (10,) if SM else (10, 20)                                                  
 P2_ON = ARGS.stage in ('high',)                                                  # S2 (all2) ran the register's phase-two multiplier only; S3b adds 1.0
 
 
-if ARGS.stage == 'high':
+if ARGS.stage in ('high', 'probe'):
     TAU_M2 = (1.25,) if SM else (1.25, 1.5)
     PROBE_TM = (1.15, 1.5) if SM else (1.15, 1.2, 1.25, 1.3, 1.4, 1.5)
 
@@ -443,6 +445,17 @@ def pace():
               open(f'{ARGS.out}/grid_pace.json', 'w'), indent=1)
 
 
+def probe_only():
+    """S4: the probe cells of solve() alone, on the arm's own check (295c's relative pension comparison is in `arm.py` on main)."""
+    cs.context(SEED, cs.N_ALL)
+    jobs = [(s, tm, t0_, r, k, f'probe_{nm_}') for s in cs.SIT for tm in PROBE_TM for nm_, (t0_, r, k) in PROBE_SHAPES.items()]
+    rows = list(pool_map(_cell, jobs, unordered=True))
+    with open(f'{ARGS.out}/cells_probe.jsonl', 'w') as f:
+        for row in rows:
+            f.write(json.dumps(row) + '\n')
+    json.dump(dict(brief='294c', stage='4', commit=commit(), seed=SEED, paths=[0, GRID_PATHS], x=X_RUN, probe_tau_m=list(PROBE_TM), arm_check='arm.py as on main (295c relative pension comparison)', cells=len(rows)), open(f'{ARGS.out}/grid_probe.json', 'w'), indent=1)
+
+
 def detail():
     """S3a: the S2 schedules (committed solve.csv, ceiling2.csv) at x XD by three seeds, the register's phase-two multiplier and 1.0."""
     sch = []
@@ -499,3 +512,5 @@ if __name__ == '__main__':
         pace()
     if ARGS.stage == 'detail':
         detail()
+    if ARGS.stage == 'probe':
+        probe_only()
