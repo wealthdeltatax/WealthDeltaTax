@@ -30,3 +30,6 @@ The author predicts effects the data cannot show. Build each as a swept lever, z
 
 ## Out of scope
 Behavioural simulation, political durability (stage 3 of the plan), institutional stress (stage 4), and any claim that an effect is real.
+
+## Progress (code)
+- S1 done: model-specs/effects.md written before the code; plan note updated. Next: S2 core/effects.py, levers, tests, smoke entries. Resume: branch code/311-economic-effect-scenarios.
