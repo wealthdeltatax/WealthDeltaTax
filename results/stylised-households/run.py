@@ -114,13 +114,106 @@ def today(n=20):
     return tab
 
 
+def cells():
+    out = {}
+    for sit in SITS:
+        for path in PATHS:
+            for e in ENDS:
+                c = pd.cell(sit, path, end=e)
+                out[pd.name(c)] = c
+    return out
+
+
+def run_cell(c, n):
+    """One council run of a cell on the first n paths of the draw, ARGS.horizon years (299c's `run_cell` with `rows`). Returns (raw, hook)."""
+    ctx0, th_, gr, gd = cs.context(ARGS.seed, n)
+    cs.set_sit(c['sit'], ctx0)
+    spec = dict(levy='tranche', K=c['K'])
+    object.__setattr__(ctx0, 'thr', c['thr'])                                    # the frozen Ctx of the cached context carries the lever for this run (298c)
+    try:
+        ctx = replace(ctx0, levy=lt.levy_cfg(spec))
+        raw = cs.ct.core(ctx, lt.theta_for(spec, th_), gr, gd, c['x'], rows=ARGS.horizon, council=dict(cs.COUNCIL), spec=dict(cs.sw.SPEC, ratio=c['ratio']))
+        return raw, cs.ct.HOOK[0]
+    finally:
+        object.__setattr__(ctx0, 'thr', None)
+
+
+def summarise(pos, tol):
+    """pos (T, P): the median, P10, P90 over paths, the share of paths worse off (below -tol) and better off (above tol), by year."""
+    q = np.percentile(pos, [10, 90], axis=1)
+    return dict(med=np.median(pos, 1), p10=q[0], p90=q[1], worse=(pos < -tol).mean(1), better=(pos > tol).mean(1))
+
+
+def household_record(c, raw, hk, n):
+    """The net position of each household by year over the paths: saving (the retired taxes of its income decile x the share replaced, or all of them at the limit) less its WDT paid in life net of loss refunds.
+    joint: the WDT of the line nearest its wealth; indep: the mean WDT of all households. Sets: the six first retired taxes and the nine."""
+    ctx, th_ = cs.context(ARGS.seed, n)[:2]
+    cs.set_sit(c['sit'], ctx)
+    fl, base = raw.fl, raw.base
+    L = len(base.labels)
+    k = len(fl['wt']) // L
+    hw = np.tile(base.households_k, k)
+    hw = hw / hw.sum()
+    wdt = 1e6 * bd._net(fl, True) * np.tile(base.adults_k / base.households_k, k)[None, :, None] / fl['idx'][:, None, :]   # (T, lines x phases, P): in-life WDT net of refunds, base-year pounds a household
+    mean_wdt = (hw[None, :, None] * wdt).sum(1)
+    bill, income = base.income_deciles['total_tax'], base.income_deciles['gross_income']
+    inc = bd.incidence(R.patched(ctx, th_), list(hk.names), ctx.mp['parts'], ctx.mp['payer_taxes'])
+    K9 = len(hk.names)
+    ln, t26, out = lines_of(base), table26(), {}
+    for key, h in {**HH, **VARIANT}.items():
+        d, j = h['dec'] - 1, nearest_line(wealth_of(h, t26), lines_of(base)['wealth_hh'])
+        q = [j + L * i for i in range(k)]
+        w_line = (wdt[:, q, :] * hw[q][None, :, None]).sum(1) / hw[q].sum()      # the line over its phases
+        out[f'{key}|payer'] = (w_line > 0).mean(1)
+        out[f'{key}|wdt_med'] = np.median(w_line, 1)
+        for sname, K in (('six', 6), ('nine', K9)):
+            s_run = np.einsum('tkp,k->tp', hk.PHI[:, :K], inc[:K, d])
+            s_full = np.full_like(s_run, inc[:K, d].sum())
+            for reading, wd in (('joint', w_line), ('indep', mean_wdt)):
+                for mode, sv in (('run', s_run), ('limit', s_full)):
+                    for stat, v in summarise(sv - wd, TOL * income[d]).items():
+                        out[f'{key}|{reading}|{sname}|{mode}|{stat}'] = v
+    out['names_match'] = np.float64(list(hk.names) == list(ctx.rec))                # today's tables label the taxes by `ctx.rec`; the run's order is `hk.names`
+    out['mean_wdt_med'] = np.median(mean_wdt, 1)
+    out['phi6_med'], out['phi9_med'] = (np.median(hk.phi_group(g), 1) for g in (list(hk.names)[:6], None))
+    bl = su.bloc(hk.PHI[:, :6, :50], inc[:6], bill, income, wdt[:, :, :50], hw, fl['payer0'])['net_gbp']     # the early check: the mean position of the independent reading is the model's own (M16)
+    mine = np.mean([np.einsum('tkp,k->tp', hk.PHI[:, :6, :50], inc[:6, d]) - mean_wdt[:, :50] for d in range(10)], 0)
+    out['check_bloc_net_max_abs_diff'] = np.float64(np.abs(bl - mine).max())
+    return {k_: np.asarray(v, np.float32 if np.ndim(v) else np.float64) for k_, v in out.items()}
+
+
+def job(item):
+    key, c, n = item
+    t0 = time.time()
+    try:
+        raw, hk = run_cell(c, n)
+        res = household_record(c, raw, hk, n)
+    except Exception as e:                                                       # a cell the base cannot build is reported, not hidden
+        print('FAILED', key, repr(e), flush=True)
+        return key, None, repr(e)
+    print('done', key, f'{time.time() - t0:.0f} s', flush=True)
+    return key, res, None
+
+
 def main():
     os.makedirs(ARGS.out, exist_ok=True)
     commit = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True).stdout.strip()
+    meta = dict(commit=commit, stage=ARGS.stage, seed=ARGS.seed, paths=ARGS.paths, horizon=ARGS.horizon, today=today())
     if ARGS.stage == 'today':
-        json.dump(dict(commit=commit, stage='today', seed=ARGS.seed, today=today()), open(f'{ARGS.out}/meta.json', 'w'), indent=1)
+        json.dump(meta, open(f'{ARGS.out}/meta.json', 'w'), indent=1)
         return
-    raise SystemExit('stage core: not written yet (S2)')
+    cs.context(ARGS.seed, ARGS.paths)                                            # built before the fork: each worker inherits it
+    cl = cells()
+    failed, t0, chk = {}, time.time(), {}
+    with mp.get_context('fork').Pool(max(1, min(ARGS.workers, len(cl))), maxtasksperchild=1) as pool:
+        for key, res, err in pool.imap_unordered(job, [(k, c, ARGS.paths) for k, c in cl.items()], chunksize=1):
+            if err:
+                failed[key] = err
+            else:
+                chk[key] = float(res['check_bloc_net_max_abs_diff'])
+                np.savez_compressed(f'{ARGS.out}/cell_{key}.npz', **res)
+    meta.update(cells=cl, failed=failed, check_bloc_net_max_abs_diff=chk, x_base={s: pd.x_solved(s, pd.NET_BASE / pd.NET_PER_K) for s in SITS}, wall_s=round(time.time() - t0))
+    json.dump(meta, open(f'{ARGS.out}/meta.json', 'w'), indent=1)
 
 
 if __name__ == '__main__':
