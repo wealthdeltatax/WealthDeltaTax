@@ -1,4 +1,4 @@
-# 299c: the phased design (results/phased-design/). A study run: starts by dispatch or a [run] commit. A push runs core, crash and oat in parallel at 200 paths; a dispatch takes one stage (smoke, core, crash, oat)
+# 299c: the phased design (results/phased-design/). A study run: starts by dispatch or a [run] commit. A push runs the stages named in the matrix default below in parallel; a dispatch takes one stage (smoke, core, crash, oat, seed, support)
 # and the paths; --part k/n splits a stage across jobs.
 name: phased-design study (299c)
 run-name: ${{ inputs.by || 'code' }} 299c phased-design ${{ inputs.stage || 'core crash oat' }}
@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       by: {description: 'Role tag shown in the run name', default: 'code'}
-      stage: {description: 'smoke, core, crash or oat (empty: core, crash and oat)', default: ''}
+      stage: {description: 'smoke, core, crash, oat, seed or support (empty: the push default, seed and support)', default: ''}
       paths: {description: 'Paths a cell', default: '200'}
       part: {description: 'k/n: every n-th cell from k', default: '1/1'}
 concurrency:
@@ -21,12 +21,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        stage: ${{ fromJSON(inputs.stage && format('["{0}"]', inputs.stage) || '["core","crash","oat"]') }}
+        stage: ${{ fromJSON(inputs.stage && format('["{0}"]', inputs.stage) || '["seed","support"]') }}
     uses: ./.github/workflows/study-reusable.yml
     with:
       brief: 299c
       role: ${{ inputs.by || 'code' }}
-      driver: results/phased-design/run.py --workers {nproc} --stage ${{ matrix.stage }} --paths ${{ inputs.paths || '200' }} --part ${{ inputs.part || '1/1' }} --out out
+      driver: results/phased-design/run.py --workers {nproc} --stage ${{ matrix.stage }} --paths ${{ inputs.paths || (matrix.stage == 'seed' && '40' || '40') }} --part ${{ inputs.part || '1/1' }} --out out
       tables: results/phased-design/tables.py out
       out_dir: out
       artifact: ${{ format('phased-design-{0}-{1}', matrix.stage, github.run_id) }}

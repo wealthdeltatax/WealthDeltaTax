@@ -59,7 +59,56 @@ if M.get('failed'):
     md += ['## Cells that did not run', ''] + [f'- `{k}`: {v}' for k, v in M['failed'].items()] + ['']
 
 rows = []
-for sit in sorted({c['sit'] for c in CELLS.values()}):
+SEEDSTAGE = M['stage'] == 'seed'
+
+
+def seed_section():
+    """S3: for each situation and calendar path, the share of paths with no unpaid refund or cost in years 1-5 against the opening reserve S0 (% of year-1 GDP); the smallest grid value giving 99% and 99.9%; the
+    per-path smallest grid seed (inf: not covered at the largest) at quantiles. The grid is coarse: a threshold is 'the smallest grid value at or above the target'."""
+    out = ['## Seed reserve (S3)', '', f"Opening short reserve S0 as a percent of year-1 GDP; {M['paths']} paths. Covered = no unpaid refund or cost in years 1 to 5 (`insolvent_year` 0 or above 5). At {M['paths']} paths 99.9% allows "
+           f"{int(M['paths'] * 0.001)} uncovered paths. 'refund' and 'cost' are the shares of paths whose first unpaid item in years 1-5 is a refund or a running cost.", '']
+    for sit in sorted({c['sit'] for c in CELLS.values()}):
+        for path in dict.fromkeys(CELLS[k]['path'] for k in R if CELLS[k]['sit'] == sit):
+            ks = sorted((CELLS[k]['seed_pct'], k) for k in R if CELLS[k]['sit'] == sit and CELLS[k]['path'] == path)
+            lab = 'fixed' if path is None else path
+            out += [f'### Situation {sit}, {lab}', '', '| S0 % GDP | covered | refund unpaid | cost unpaid | fund y5 % GDP (median) | years to reserve (median of reached) | max unpaid y1-5 % GDP (P99) |', '|---:|---:|---:|---:|---:|---:|---:|']
+            cov, mins = {}, None
+            for sd, k in ks:
+                z = R[k]
+                iy, ry, cy = z['insolvent_year'], z['refund_unpaid_year'], z['cost_unpaid_year']
+                ok = (iy == 0) | (iy > 5)
+                cov[sd] = ok
+                r5, c5 = ((ry > 0) & (ry <= 5)), ((cy > 0) & (cy <= 5))
+                yr = z['years_reserve']
+                out.append(f"| {sd:g} | {pct(ok.mean())}% | {pct(r5.mean())}% | {pct(c5.mean())}% | {f1(med(z['fund_y5']))} | {f1(med(np.where(yr > 0, yr, np.nan)))} | {f2(p(z['unpaid_max_pct'], 99))} |")
+                rows.append(dict(sit=sit, path=lab, seed_pct=sd, paths=int(ok.size), covered=float(ok.mean()), refund_unpaid_1_5=float(r5.mean()), cost_unpaid_1_5=float(c5.mean()), fund_y5=med(z['fund_y5'])))
+            grid = [sd for sd, _ in ks]
+            first = lambda t: next((sd for sd in grid if cov[sd].mean() >= t), None)
+            mins = np.full(len(cov[grid[0]]), np.inf)
+            for sd in reversed(grid):
+                mins = np.where(cov[sd], sd, mins)
+            q = lambda t: 'not reached by ' + f'{grid[-1]:g}' if first(t) is None else f'{first(t):g}'
+            out += ['', f"Smallest grid S0 for 99%: {q(0.99)}; for 99.9%: {q(0.999)}. Per-path smallest grid seed: median {np.percentile(mins, 50):g}, P90 {np.percentile(mins, 90):g}, P99 {np.percentile(mins, 99):g}, "
+                        f"never covered {pct(np.isinf(mins).mean())}%.", '']
+    return out
+
+
+def support_section():
+    """Bloc (M16) and burden (M17) with the payer flag of each year (303c), `six` replaced taxes; medians over paths."""
+    out = ['## Beneficiary bloc and transition burden (path-aware, 303c)', '', 'Bloc: share of households with a position above zero; half: households saving at least half their old tax bill; payer: share of households in payer lines; burden: '
+           'share in burden (mean over income deciles); peak: the largest yearly burden of the payer households that are ever in burden, pounds. Medians over paths at the years shown.', '']
+    for sit in sorted({c['sit'] for c in CELLS.values()}):
+        out += [f'### Situation {sit}', '', '| cell | bloc % y1 / y10 / y30 / y60 / y100 | half % y10 / y30 / y60 | payer households % y1 / y10 / y30 | burden % y1 / y10 / y30 | peak burden £ (median) | never in the bloc % (payers) |', '|---|---|---|---|---|---:|---:|']
+        for k in (k for k in R if CELLS[k]['sit'] == sit and 'bloc_share' in R[k].files):
+            z, c = R[k], CELLS[k]
+            m = lambda key, ys, f=1: ' / '.join(f1(100 * med(z[key][y - 1])) if f else f1(med(z[key][y - 1])) for y in ys)
+            out.append(f"| {label(c)} | {m('bloc_share', (1, 10, 30, 60, 100))} | {m('bloc_half', (10, 30, 60))} | {m('bloc_payer', (1, 10, 30))} | {m('burden_share', (1, 10, 30))} | "
+                       f"{f1(med(z['burden_peak']))} | {pct(med(z['burden_never_pos']))} |")
+        out.append('')
+    return out
+
+
+for sit in ([] if SEEDSTAGE else sorted({c['sit'] for c in CELLS.values()})):
     keys = [k for k in R if CELLS[k]['sit'] == sit]
     if not keys:
         continue
@@ -93,12 +142,16 @@ for sit in sorted({c['sit'] for c in CELLS.values()}):
         lv = ' / '.join(f1(row[f'levy_share_y{a}_{b}']) for a, b in ((1, 5), (6, 10), (11, 30)))
         md.append(f"| {label(c)} | {pay} | {net} | {lv} | {f1(row['six_years_median'])}; {pct(row['six_never'])}%; {f2(row['six_replaced_y30_median'])} |")
     md.append('')
+if SEEDSTAGE:
+    md += seed_section()
+if M['stage'] == 'support':
+    md += support_section()
 md += ['Limits: the payer set is a step function of the base lines (14 steps), so cells with different start or N can coincide; the first years of a high start have 0% payers until the threshold passes the first line.']
 open(f'{D}/tables.md', 'w').write('\n'.join(md) + '\n')
 if rows:
-    names = list(rows[0])
+    names = list({k: 0 for r in rows for k in r})
     with open(f'{D}/cells.csv', 'w', newline='') as f:
-        w = csv.DictWriter(f, fieldnames=names)
+        w = csv.DictWriter(f, fieldnames=names, restval='')
         w.writeheader()
         w.writerows(rows)
 print('\n'.join(md))

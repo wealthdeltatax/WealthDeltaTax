@@ -11,7 +11,10 @@ Stages (--stage):
   core   the base cell, `fixed`, and the 48 descending paths (starts GBP 1, 2, 5, 10m x N 20, 40, 60, 100 x three shapes), both situations (200 paths)
   crash  the core grid again under the stated crashes A1 to A4 at x 10 (the share of paths where a crash is fully refunded)
   oat    one factor at a time around the base cell (end threshold, net levy, pace x) at the two paths nearest the extremes of the core grid, both situations
---part k/n takes every n-th cell starting at k (to split a stage across jobs). The seed-reserve search is a later stage (S3).
+  seed   the seed-reserve search (S3): the base cell (fixed) and the two extreme paths, both situations, over the grid SEEDS of opening reserves (% of year-1 GDP); per-path scalars only (use 1000 paths: 99.9%
+         of paths needs at least 1,000)
+  support the beneficiary bloc (M16) and the transition burden (M17) on the base cell, the two extreme paths and a middle path, both situations (303c made them path-aware; 200 paths)
+--part k/n takes every n-th cell starting at k (to split a stage across jobs).
 Seed reserve (`seeded`): the model's opening balance `S0` of `waterfall_fund` (core/waterfall.py; the short reserve S, in the units of the receipts), set to a percent of year-1 GDP by wrapping `wf.waterfall_fund`
 from here; no change under `model/`. `seed_pct` None leaves the model as it is; 0.0 is checked equal to None."""
 import sys, os, json, time, argparse, importlib.util, subprocess, multiprocessing as mp
@@ -20,7 +23,7 @@ from dataclasses import replace
 sys.path.insert(0, 'model')
 ap = argparse.ArgumentParser()
 ap.add_argument('--workers', type=int, default=1)
-ap.add_argument('--stage', choices=('smoke', 'core', 'crash', 'oat'), default='smoke')
+ap.add_argument('--stage', choices=('smoke', 'core', 'crash', 'oat', 'seed', 'support'), default='smoke')
 ap.add_argument('--paths', type=int, default=200)
 ap.add_argument('--seed', type=int, default=20261118)
 ap.add_argument('--part', default='1/1')
@@ -36,9 +39,11 @@ _s.loader.exec_module(lt)
 sys.argv = _argv
 cs = lt.m                                                                        # 268c's driver, one copy only (it patches the council hook)
 import numpy as np
-from model_v3.core import waterfall as wf
+from model_v3.core import burden as bd, support as su, threshold as th, waterfall as wf
+from model_v3.runner import runner as R
 
 SITS = ('a', 'b')
+SLICE = 50                                                                       # paths a call of bloc and burden: their (T, lines, paths) arrays are large
 HOUSE, END_GBP = 300_000.0, 150_000.0
 NET_BASE, NET_PER_K = 1.0, 6.09                                                  # net levy of the base cell, % of GDP; the mean unit gain U of 293c (K x U = net levy)
 RESERVE = 5.0                                                                    # the stated reserve: the fund's closing stock (S + L) at 5% of GDP
@@ -55,6 +60,8 @@ def thr(start, n, shape):
 
 
 THR = {f'w{s}_n{n}_{sh}': thr(v, n, sh) for s, v in STARTS.items() for n in NS for sh in SHAPES}
+SEEDS = (0.0, 0.5, 1.0, 2.0, 3.0, 5.0, 8.0, 12.0, 20.0)                      # opening short reserve S0, % of year-1 GDP: the grid the search reads
+MIDDLE = 'w5m_n40_log_linear'
 EXTREMES = ('w10m_n100_log_linear', 'w1m_n20_log_linear')                        # the slowest and the fastest of the core grid (the middle shape): the two paths the one-at-a-time sweeps use
 X_CACHE = {}
 
@@ -133,12 +140,54 @@ def record(raw, hk):
     return out
 
 
+def slim(raw, hk):
+    """The seed stage keeps per-path scalars only: when the first unpaid refund and the first unpaid cost fall, the fund at year 5 and the reserve year."""
+    f, st = raw.r['fund'], np.asarray(raw.r['S_gdp'])
+    out = {k: np.asarray(f[k], np.float32) for k in ('insolvent_year', 'refund_unpaid_year', 'cost_unpaid_year', 's_fill', 'fill')}
+    out['fund_y5'] = np.asarray(st[4], np.float32)
+    out['years_reserve'] = np.asarray(np.where((st >= RESERVE).any(axis=0), (st >= RESERVE).argmax(axis=0) + 1, 0), np.float32)
+    out['unpaid_max_pct'] = np.asarray((100.0 * np.asarray(f['unpaid']) / np.asarray(raw.r['gdp']))[:5].max(axis=0), np.float32)
+    out['w_min'] = np.float64(raw.base.w_min)
+    return out
+
+
+def support_record(c, raw, hk, n):
+    """M16 and M17 on the walk's lines with the payer flag of each year (303c's call): `six` replaced taxes; series (100, P), per-path scalars (P,) as the mean over income deciles."""
+    ctx, th_ = cs.context(ARGS.seed, n)[:2]
+    cs.set_sit(c['sit'], ctx)
+    fl, base = raw.fl, raw.base
+    L = len(base.labels)
+    k = len(fl['wt']) // L
+    hw = np.tile(base.households_k, k)
+    hw = hw / hw.sum()
+    wdt = 1e6 * bd._net(fl, True) * np.tile(base.adults_k / base.households_k, k)[None, :, None] / fl['idx'][:, None, :]
+    T, P = wdt.shape[0], wdt.shape[2]
+    bill, income = base.income_deciles['total_tax'], base.income_deciles['gross_income']
+    inc = R.patched(ctx, th_)
+    inc = bd.incidence(inc, list(hk.names), ctx.mp['parts'], ctx.mp['payer_taxes'])
+    flag = fl['w0'] >= base.w_min * fl['idx'][:, None, :] * th.phase(T, c['thr'])[:, None, None]
+    ph, ic, out = hk.PHI[:, :6], inc[:6], {}
+    parts = []
+    for a in range(0, P, SLICE):
+        w, f, p = wdt[:, :, a:a + SLICE], flag[:, :, a:a + SLICE], ph[:, :, a:a + SLICE]
+        parts.append((su.bloc(p, ic, bill, income, w, hw, f), su.burden(p, ic, income, w, hw, f)))
+    for key in ('share', 'half', 'net_gbp', 'payer'):
+        out[f'bloc_{key}'] = np.concatenate([q[0][key] for q in parts], axis=1)
+    out['burden_share'] = np.concatenate([q[1]['share'] for q in parts], axis=1).mean(-1)
+    out['burden_agg'] = np.concatenate([q[1]['agg'] for q in parts], axis=1).mean(-1)
+    for key in ('peak', 'year', 'before', 'never_pos', 'peaks', 'never', 'payers'):
+        out[f'burden_{key}'] = np.nanmean(np.concatenate([q[1][key] for q in parts], axis=0), axis=-1)
+    return {k: np.asarray(v, np.float32) for k, v in out.items()}
+
+
 def job(item):
     key, c, n = item
     t0 = time.time()
     try:
         raw, hk = run_cell(c, n)
-        res = record(raw, hk)
+        res = slim(raw, hk) if ARGS.stage == 'seed' else record(raw, hk)
+        if ARGS.stage == 'support':
+            res.update(support_record(c, raw, hk, n))
     except Exception as e:                                                       # a cell the base cannot build (an end threshold with no line data) is reported, not hidden
         print('FAILED', key, repr(e), flush=True)
         return key, None, repr(e)
@@ -213,6 +262,15 @@ def stage_cells():
                     for a in ADVS:
                         c = cell(sit, p, x=10.0, adv=a)
                         out[name(c)] = c
+        elif s == 'seed':
+            for p in (None, *EXTREMES):
+                for sd in SEEDS:
+                    c = cell(sit, p, seed_pct=sd)
+                    out[name(c)] = c
+        elif s == 'support':
+            for p in (None, *EXTREMES, MIDDLE):
+                c = cell(sit, p)
+                out[name(c)] = c
         else:                                                                    # oat: one factor at a time at the two extreme paths
             for p in EXTREMES:
                 for c in ([cell(sit, p)] + [cell(sit, p, end=e) for e in (75_000.0, 150_000.0, 300_000.0, 600_000.0)] + [cell(sit, p, net=v) for v in (0.0, 0.5, 1.0, 2.0)] + [cell(sit, p, x=v) for v in (5.0, 10.0, 20.0)]):
