@@ -261,13 +261,13 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "" },
+    { id: "2", name: "Agent 2", note: "312c (A smooth pace rule)" },
     { id: "3", name: "Agent 3", note: "310c (Severity on every failure mark, and the re…)" },
     { id: "4", name: "Agent 4", note: "311c (Economic effect scenarios, stage one)" },
     { id: "5", name: "Agent 5", note: "" },
     { id: "6", name: "Agent 6", note: "309c (The cost of stopping), then 288c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
-    { id: "E", name: "You · decisions", note: "decisions for 288c, 309c, 310c, 311c" },
+    { id: "E", name: "You · decisions", note: "decisions for 288c, 309c, 310c, 311c, 312c" },
     { id: "G", name: "Held", note: "" }
   ];
   // lanes:end
@@ -277,7 +277,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "288c", lane: "6", at: 0, len: 2, st: "hold", t: "The headline baseline run and the headline table (the numbers the first paper opens with)", needs: [], why: "One baseline from which the first paper's headline is written, and nothing else is quoted.", files: "results/headline/ (new), results/final-run/ (new run folder…" },
     { id: "309c", lane: "6", at: 0, len: 2, st: "ready", t: "The cost of stopping: the largest promise outstanding and the taxes to restore, by year", needs: [], why: "The author designs the high start threshold so that a failure is cheap: few payers, small refund liabilities, small economic shock.", files: "results/cost-of-stopping/ (new: run.py, tables.py, report.md…" },
     { id: "310c", lane: "3", at: 0, len: 3, st: "ready", t: "Severity on every failure mark, and the refund promise as a constraint", needs: [], why: "Two rulings (author, 2026-12-07).", files: "model/model_v3/core/waterfall.py or revenue.py (the severity…" },
-    { id: "311c", lane: "4", at: 0, len: 3, st: "ready", t: "Economic effect scenarios, stage one: the author's predicted effects as levers, and how large each must be", needs: [], why: "The author predicts effects the data cannot show.", files: "model/model_v3/levers.json, the return and GDP draw module a…" }
+    { id: "311c", lane: "4", at: 0, len: 3, st: "ready", t: "Economic effect scenarios, stage one: the author's predicted effects as levers, and how large each must be", needs: [], why: "The author predicts effects the data cannot show.", files: "model/model_v3/levers.json, the return and GDP draw module a…" },
+    { id: "312c", lane: "2", at: 0, len: 2, st: "ready", t: "A smooth pace rule: carry the remainder to the next tax", needs: [], why: "At pace x a tax takes `ceil(1/x)` years and the unused part of its last year is not given to the next tax, so every result is step-shaped in x (jumps at 100/5, 100/6, 100/7: 7 points of fund failure and 9 of political failure at 100/6).", files: "model/model_v3/council_two.py (or the runner's pace hook), m…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -410,7 +411,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "288c", "t": "288c: The headline baseline run and the headline…", "tag": "decision", "when": "Needed for 288c", "why": "One baseline from which the first paper's headline is written, and nothing else is quoted.", "steps": [], "qs": ["the success criteria that replace the 75% line (the guru drafts them with the author)", "then redraft Goal and Design below to the rulings, and release"], "bar": "288c"},
     {"id": "309c", "t": "309c: The cost of stopping", "tag": "decision", "when": "Needed for 309c", "why": "The author designs the high start threshold so that a failure is cheap: few payers, small refund liabilities, small economic shock.", "steps": [], "qs": ["none"], "bar": "309c"},
     {"id": "310c", "t": "310c: Severity on every failure mark, and the re…", "tag": "decision", "when": "Needed for 310c", "why": "Two rulings (author, 2026-12-07).", "steps": [], "qs": ["none"], "bar": "310c"},
-    {"id": "311c", "t": "311c: Economic effect scenarios, stage one", "tag": "decision", "when": "Needed for 311c", "why": "The author predicts effects the data cannot show.", "steps": [], "qs": ["none"], "bar": "311c"}
+    {"id": "311c", "t": "311c: Economic effect scenarios, stage one", "tag": "decision", "when": "Needed for 311c", "why": "The author predicts effects the data cannot show.", "steps": [], "qs": ["none"], "bar": "311c"},
+    {"id": "312c", "t": "312c: A smooth pace rule", "tag": "decision", "when": "Needed for 312c", "why": "At pace x a tax takes `ceil(1/x)` years and the unused part of its last year is not given to the next tax, so every result is step-shaped in x (jumps at 100/5, 100/6, 100/7: 7 points of fund failure and 9 of political failure at 100/6).", "steps": [], "qs": ["none"], "bar": "312c"}
   // todo:end
   ];
   var TODO_BY_ID = {}, TODO_BY_BAR = {};
