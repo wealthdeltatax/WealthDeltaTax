@@ -4,7 +4,7 @@
 Author rulings 2026-11-23: household arm first; O1e at the first point only, fund_return=market (the safe fund ignores the mean), range over draws `not_run_this_run` at 0 draws; markers `no_payer_at_launch`; OF1, CK1 pending. Sets NPY_DISABLE_CPU_FEATURES (numerics.py, imported first: one numerics path on every machine, 169c)."""
 from __future__ import annotations
 import argparse, copy, datetime, hashlib, json, os, subprocess, sys, time, types
-from model_v3 import numerics  # noqa: F401  first, before numpy: one numerics path (169c)
+from model_v3 import numerics, overrides as ov  # noqa: F401  numerics first, before numpy: one numerics path (169c)
 from dataclasses import replace; from pathlib import Path
 import numpy as np
 import yaml
@@ -86,13 +86,13 @@ def parts_of(a):
 def setup(a):
     """What every unit shares: the sizes, the manifest, the context and the grid points."""
     a.size = SIZE_ALIASES.get(a.size, a.size); n1, n2p, n2, tol, npts = SIZES[a.size]   # a caller with its own namespace (the run-cost studies pass size='final') gets the same size
-    man, lv = yaml.safe_load(MANIFEST.read_text(encoding='utf-8')), json.loads(LEVERS.read_text(encoding='utf-8'))
+    man, (lv, over) = yaml.safe_load(MANIFEST.read_text(encoding='utf-8')), ov.load(LEVERS, getattr(a, 'lever', None))   # 302c: `--lever name=value` overrides a key for this run only
     tier1 = next(o for o in man['outputs'] if o['id'] == 'OT1')['by']['input']
     once = [e['id'] for e in asm.entries(man).values() if e.get('once_not_per_schedule')]
     ctx = R.context(pk.load_pack(next(d for d in sorted(PACKS.iterdir()) if (d / 'manifest.json').is_file())), pk.load_register(INPUTS), lv, tier1, list(asm.entries(man)), once)
     ctx = replace(ctx, fund=fs.setting(getattr(a, 'fund', 'off'), tuple(x for x in getattr(a, 'replacement', '').split(',') if x)))   # 216c: off unless --fund or --replacement says otherwise
     pts = [None] if a.arm == 'legacy' else (a.point or list(POINTS)[:npts])   # the range merge has its own test
-    return types.SimpleNamespace(man=man, lv=lv, ctx=ctx, inp=json.loads(HH_INPUTS.read_text(encoding='utf-8')), pts=pts, n1=a.paths or n1, n2p=n2p, n2=n2 if a.o1e_draws is None else a.o1e_draws, tol=tol, paths=not getattr(a, 'fixed_gains', False))
+    return types.SimpleNamespace(man=man, lv=lv, ctx=ctx, inp=json.loads(HH_INPUTS.read_text(encoding='utf-8')), pts=pts, n1=a.paths or n1, n2p=n2p, n2=n2 if a.o1e_draws is None else a.o1e_draws, tol=tol, paths=not getattr(a, 'fixed_gains', False), over=over)
 
 def arm_ctx(g, pt, market=False, paths=None):
     paths = g.paths if paths is None else paths
@@ -203,7 +203,7 @@ def merge(files, g, a):
     run = wr.run_block(g.man, MANIFEST, INPUTS, LEVERS, dict(status='provisional', run_date=a.run_date or datetime.date.today().isoformat(), model_version='model_v3', paths=g.n1, base_year=int(str(g.ctx.pack.base_year)[:4]),
                        pack_country=g.ctx.pack.country, pack_sha256=g.ctx.pack.sha256, seed=a.seed, level2_draws=n2, level2_paths=g.n2p, unfilled_paths=info['unfilled_paths']['S_central'], arm=label))
     run |= ({} if (sw := fs.switches(g.ctx)) is None else dict(switches=sw))   # 216c: written only when a switch is on, so a run with every switch off is byte for byte as before
-    run |= ({} if parts == PARTS else dict(parts=list(parts))) | ({'size': 'rough'} if a.size == 'rough' else {})   # a default run writes neither: its file is unchanged; rough (190c) is for refinement, never acceptance
+    run |= ({} if parts == PARTS else dict(parts=list(parts))) | ({'size': 'rough'} if a.size == 'rough' else {}) | ({'overrides': g.over} if g.over else {})   # a default run writes neither: its file is unchanged; rough (190c) is for refinement, never acceptance
     path = wr.write_outputs(a.out, wr.document(outs, {}, run), MANIFEST, INPUTS)
     print(('ROUGH RUN: for refining the model by eye, not for acceptance; the file is refused as a final file. ' if a.size == 'rough' else '') + f'wrote {path}: {json.dumps({k: run[k] for k in ("status", "paths", "seed", "level2_draws", "unfilled_paths")})}; arm {label["arm"]}, points {label.get("points", "legacy")}, failed {len(failed)}' + asm.left_out(outs))
 
@@ -212,7 +212,7 @@ def main(argv=None):
     p.add_argument('--size', choices=(*SIZES, *SIZE_ALIASES), default='full'); p.add_argument('--paths', type=int); p.add_argument('--o1e-draws', type=int); p.add_argument('--workers', type=int, default=1)
     p.add_argument('--point', action='append', choices=list(POINTS)); p.add_argument('--seed', type=int, default=SEED); p.add_argument('--out', required=True); p.add_argument('--final', action='store_true')
     p.add_argument('--arm', choices=('household', 'legacy'), default='household'); p.add_argument('--parts'); p.add_argument('--fund', choices=fs.MODES, default='off'); p.add_argument('--grid-point', help='the schedule under --fund waterfall: TAU_0,TAU_M,K_LN,RATIO, a point of the lever grid (--point already names the household scenario point)'); p.add_argument('--replacement', default='', help='the replacement rule, on: the phase-two taxes\' receipts lines, comma separated (needs --fund waterfall)')
-    p.add_argument('--fixed-gains', action='store_true', help='the comparator "no refunds": fixed class gains, no market paths (the household headline carries market risk by default, 221c)'); p.add_argument('--unit'); p.add_argument('--plan-file'); p.add_argument('--merge', metavar='DIR'); p.add_argument('--batch', type=int, default=25); p.add_argument('--run-date')
+    p.add_argument('--fixed-gains', action='store_true', help='the comparator "no refunds": fixed class gains, no market paths (the household headline carries market risk by default, 221c)'); p.add_argument('--unit'); p.add_argument('--lever', action='append', metavar='NAME=VALUE', help='override a top-level key of levers.json for this run only (repeatable; the file records it in run.overrides and is never final)'); p.add_argument('--plan-file'); p.add_argument('--merge', metavar='DIR'); p.add_argument('--batch', type=int, default=25); p.add_argument('--run-date')
     a = p.parse_args(argv); print(f'--size {a.size} is deprecated: use --size {SIZE_ALIASES[a.size]} (--final is the release flag, still refused)', file=sys.stderr) if a.size in SIZE_ALIASES else None; a.parts = ('level1,map' if a.size == 'rough' else ','.join(PARTS)) if a.parts is None else a.parts; ps = a.parts.split(',')
     if set(ps) - set(PARTS) or 'map' not in ps: p.error(f'--parts: a comma list from {",".join(PARTS)} that includes map (every part reads its schedules), found {a.parts!r}')
     if a.final or (a.size == 'rough' and a.arm == 'legacy'): sys.exit('--final is refused: it waits for the every-test rule (brief 057 block 3)' if a.final else 'rough is for the household arm: the legacy arm reads the path draws and 20 paths is noise (190c)')
