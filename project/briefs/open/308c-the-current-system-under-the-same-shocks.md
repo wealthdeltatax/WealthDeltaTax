@@ -39,9 +39,9 @@ Behavioural response, forecasting, any change to the WDT rules, welfare and heal
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** S1: `model-specs/comparator.md` (unit, identity, response cases R0 to R2, shocks, outputs, what the table does not say), nine judgement rows I-C1a to I-C1g and I-C2a, I-C2b (register 339 rows), display entries, `inputs.json` rebuilt, test counts, tripwire pin.
-- **Next:** S2: `results/current-system-comparator/run.py` (reuse 299c's cell and 293c's levy through `results/phased-design/run.py`), `tables.py`, caller workflow; dispatch `[run]`.
-- **Decisions:** unit = the nine taxes (six as a sub-unit); WDT arm revenue = `sum (1 - PHI_k) b_k + relief`, checked against `M1` and `M1d`; the council's GDP growth has zero variance (verified), so the current system moves only through the asset channel (D15 etas, case R2) and the explicit no-growth shock; A1 to A4 are asset shocks, not GDP shocks; the elasticity acts on the deviation of GDP from trend so zero drift reproduces today's shares exactly.
-- **Gotchas:** 296c and 299c cells run with `n_draw = n` contexts (200 paths drawn, not the first 200 of 10,000); keep that route.
-- **Not run:** nothing yet.
-- **State:** S1 pushed.
+- **Next:** S3: read the run (`gh run view 47820205594 --log > run.log`, `python -I project/tools/decode_read.py run.log outdir`; tables.md, cells.csv, checks.jsonl, marks.jsonl, meta.json are printed), report with the tables (where the WDT is worse and where better), change report, pull request.
+- **Decisions:** unit = the nine taxes (six as a sub-unit); WDT arm revenue = `sum (1 - PHI_k) b_k + relief`, checked against `M1` and `M1d` (0 differences in the smoke run); the council's GDP growth has zero variance (verified), so the current system moves only through the asset channel (D15 etas, case R2) and the explicit no-growth shock; A1 to A4 are asset shocks, not GDP shocks; the elasticity acts on GDP growth over a window `L` (row I-C1g, central 5) against the trend's, so zero drift reproduces today's shares exactly and a shock fades `L` years after it ends (the first draft used the level against trend and left a permanent gap; dropped); nine judgement rows I-C1a to I-C1g, I-C2a, I-C2b (register 339).
+- **Gotchas:** 296c and 299c cells run with `n_draw = n` contexts (200 paths drawn, not the first 200 of 10,000); the driver keeps that route. The gate test suite is too slow to run in a session; CI runs it.
+- **Not run:** the full run is not read yet.
+- **State:** S2 pushed. **S2 run:** 47820205594 (current-system comparator study, branch `code/308-current-system-comparator`, commit 35bd050), started, not read.
 <!-- progress:end -->
