@@ -463,3 +463,10 @@ Closed entries (fixed or dropped) moved from `project/agents/friction-log.md` by
 - Cost: four red `standard-checks` runs (3 to 10 minutes each) and four fix commits; the last two (tripwire hash, merge of main moving it again) were mechanical.
 - Suggest: a brief that adds a module or a lever names the layer table, the budget table and the tripwire baseline in Touches, and says "run the changed test file locally before the first push" (the rule that no test runs locally cost three rounds here).
 - Status: fixed (checklist: a module or lever brief names the layer table, the budget table and the tripwire baseline)
+
+### 2026-12-07 · 302c · code
+- Instruction: `architecture.md` budgets block (a new test file gets its own row) and the PR flow in `AGENTS.md`.
+- Happened: I gave `test_overrides.py` its own row (`tests/model/model_v3/test_overrides.py 0 45`); `budget_errors` pairs every code row with `test_<stem>.py` and measured it against the code row's test lines (0), so test_budget and test_rules failed (run 47709595144). Later a PR that conflicted with main started no run at all after a push, with no message saying why (`mergeable` false).
+- Cost: two pushes and one 11 minute run.
+- Suggest: say in the budget block note that a test named `test_<stem>.py` is counted on its code row's test column, and that a conflicted PR runs nothing until main is merged in.
+- Status: fixed (architecture.md 6: the test column rule; AGENTS.md Git: a conflicted pull request runs nothing)
