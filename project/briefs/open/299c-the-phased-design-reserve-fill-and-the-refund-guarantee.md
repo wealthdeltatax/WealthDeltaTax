@@ -72,7 +72,7 @@ If the 14-step payer set makes the paths indistinguishable below a certain `w_st
 - **S3 smoke read (run 47789201790, 40 paths, green):** the unpaid items in years 1-5 are running-cost shortfalls (30% of paths at seed 0 in (a)), not refunds (5% at seed 0, 0% from a 0.5% seed): `cost_unpaid` is the operating cost o x (S+L) not met from the year's cash or L (S is for refunds only), in crash years of low receipts. The brief's measure (refund or cost) therefore plateaus (about 80% at a 20% seed); report BOTH it and refund-only cover (tables now carry both). A seed raises the cost base, so it does not cure the cost shortfall. The support stage runs (bloc, burden path-aware).
 - **S3 added:** driver stages `seed` (grid of S0 0-20% of GDP on base and the two extremes, both situations, per-path scalars) and `support` (path-aware bloc M16 and burden M17, 303c merged: the brief now asks to report them); merged main (303c, 294c).
 - **Not run:** core, crash, oat, seed search; nothing run locally.
-- **State:** branch `code/299-phased-design`; full run (core, crash, oat, seed 1000 paths, support) pushed with `[run]`: started, not read (id below).
+- **State:** branch `code/299-phased-design`; full run (core, crash, oat, seed 1000 paths, support) pushed with `[run]`: started, not read: run 47791186489 on e65c6d3.
 - **S3 caution:** 99.9% of paths needs at least 1,000 paths to resolve (200 paths cannot show 0.1%); read the S2 failure shares first and size the search accordingly.
 - **Resume:** branch `code/299-phased-design`, first action `git fetch origin main`
 <!-- progress:end -->
