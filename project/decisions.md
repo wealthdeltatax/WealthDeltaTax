@@ -18,7 +18,7 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 - Open for the author: the shape and take to use in the baseline; whether the redistribution regime (tau_m above 1) is wanted in the map; the mechanism of the flat replacement time at fixed x is not investigated.
 
 ## 2026-12-07: keep the ambition constrained; the headline is living (author)
-- Author re-runs 288c whenever a lever lands, so the gate (my reasoning: run once) was wrong and is removed. 288c is ready now: run on what is merged, mark the rest open, re-run after 311c, 312c, 313c, 314c, 315c and 319c. Goal and Design redrafted to the rulings.
+- Author re-runs 288c whenever a lever lands, so the gate (my reasoning: run once) was wrong and is removed. 288c needs 315c only (author: it is dependent on the `maj50` benchmark), then runs on what is merged, marks the rest open, re-run after 311c, 312c, 313c, 314c, 315c and 319c. Goal and Design redrafted to the rulings.
 - Parked, not queued (revive only when the headline needs them): 316c grant floor, 317c coupled retirement, 318c cash reading, 320c reserve targets. In flight: 311c, 312c, 313c, 314c, 315c; queued: 319c (threshold map).
 - Rule from here: a new brief is written only if it serves a headline question or removes a known artefact; everything else goes to the parked list.
 

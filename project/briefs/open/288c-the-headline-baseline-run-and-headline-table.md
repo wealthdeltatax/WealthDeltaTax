@@ -2,7 +2,7 @@
 
 - **Status:** ready
 - **Agent:** 6
-- **Needs:** none
+- **Needs:** 315c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-05
@@ -18,7 +18,7 @@
 - Pounds base: low priority, for scale; use the current GDP and state the year.
 
 ## A living headline (author and guru, 2026-12-07): this replaces the gate, the Goal and the Design above
-The author re-runs the headline whenever a lever lands, so 288c does not wait: run it now on what is merged, mark what is not in as open, and re-run (a dispatch, no new code) after each of 311c, 312c, 313c, 314c, 315c and 319c merges. Each run gets its own folder under `results/final-run/` and a row in its README.
+The author re-runs the headline whenever a lever lands, so 288c waits only for 315c (it carries `maj50` and the decile incidence, the headline's political benchmark): run it as soon as 315c merges on what is merged then, mark what is not in as open, and re-run (a dispatch, no new code) after each of 311c, 312c, 313c, 314c, 315c and 319c merges. Each run gets its own folder under `results/final-run/` and a row in its README.
 
 ## Goal
 One baseline, a map and not a forecast: the grounded case (a pure continuation of today's data, every effect at zero), with situations (a) and (b) as the band ((b) the author's closer match to current UK reinvestment, the central reading; (a) the cautious bound). Never a single number, no pass line.

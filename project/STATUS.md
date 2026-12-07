@@ -14,7 +14,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent 3 | 311c (Economic effect scenarios, stage one) |  |
 | Agent 4 | 313c (The refund promise for the whole life of t…) |  |
 | Agent 5 | 314c (GDP and wage shocks in the draws, drawn jo…) |  |
-| Agent 6 | 288c (The headline baseline run and the headline…) | 315c |
+| Agent 6 | 315c (Decile-specific incidence of income tax, N…) | 288c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
