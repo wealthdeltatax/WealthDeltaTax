@@ -271,3 +271,19 @@ def test_m17_burden_bloc_and_exact_zero_make_one_and_the_years_before_the_positi
     wd = np.array([[[0.0], [1500.0]], [[0.0], [900.0]], [[0.0], [500.0]], [[0.0], [2000.0]]])                             # the saving is 1000: in burden, then positive, then in burden again
     r = U.burden(np.ones((4, 1, 1)), INC, INCOME, wd, np.array([0.5, 0.5]), np.array([False, True]))
     assert r['peak'][0, 0] == pytest.approx(1000.0) and r['year'][0, 0] == 4 and r['before'][0, 0] == 1 and r['never_pos'][0, 0] == 0.0
+
+
+# ---- 303c: the payer flag of each year ----
+def _both(flag, wd, phi):
+    h = np.array([0.5, 0.5])
+    return U.bloc(phi, INC, BILL, INCOME, wd, h, flag), U.burden(phi, INC, INCOME, wd, h, flag)
+
+
+def test_a_launch_flag_repeated_each_year_changes_nothing_and_the_payer_share_follows_the_flag():
+    wd, phi = np.array([[[0.0], [0.0]], [[0.0], [0.0]], [[0.0], [1500.0]], [[0.0], [900.0]]]), np.ones((4, 1, 1))
+    one, rep = _both(np.array([False, True]), wd, phi), _both(np.tile([False, True], (4, 1)), wd, phi)
+    assert all(np.array_equal(a[k], b[k], equal_nan=True) for a, b in zip(one, rep) for k in a)
+    ent = _both(np.array([[0, 0], [0, 0], [0, 1], [0, 1]], bool), wd, phi)           # the line enters in year 3: before it the group is empty, its WDT is 0 either way
+    assert ent[0]['payer'][:, 0].tolist() == [0.0, 0.0, 0.5, 0.5] and one[0]['payer'][:, 0].tolist() == [0.5] * 4 and ent[1]['payer'].shape == (4, 1)
+    assert all(np.allclose(ent[0][k][:2], one[0][k][:2]) for k in ('share', 'half', 'near0', 'net_gbp'))   # a line paying nothing is a payer or not with the same position
+    assert np.array_equal(U.at_years(np.arange(1.0, 5.0)[:, None], [3]), [3.0]) and np.isnan(U.at_years(np.ones((4, 1)), [0])).all()
