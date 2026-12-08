@@ -32,5 +32,5 @@ Choosing between them (the council), the council's own capture or interference (
 
 <!-- progress:start -->
 - S1 done (spec, `model-specs/phased-threshold-plan.md`), S2 done (rule in `core/threshold.py`, per-path phase in `core/revenue.py`, fixed-point passes in `runner.core_run`, `levers.json`, `lever_smoke.json`, `tests/model/model_v3/test_threshold_triggered.py`, budgets 95 and 440 in `architecture.md`). Author ruling 2026-12-08: the feedback is a fixed point over whole runs.
-- S3: study run (stages a_constant, a_history, b_constant, b_history) started, not read.
+- S3: study run 48044662255 (stages a_constant, a_history, b_constant, b_history; commit be8befb) started, not read.
 <!-- progress:end -->
