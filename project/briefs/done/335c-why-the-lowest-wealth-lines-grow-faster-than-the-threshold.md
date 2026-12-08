@@ -1,6 +1,6 @@
 # 335: Why the lowest wealth lines grow 3.2 to 6.2% a year against a threshold index of 1.57%
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 2
@@ -45,7 +45,7 @@ None.
 - **Gotchas:** the workflow file is outside `Touches`. The brief's `results/pace-jump/` is `results/pace-rule-anomalies/`. The printed `tables.md` of the run holds only the `replace` stage (two jobs, one file name); the committed `tables.md` was rebuilt from the printed json with `tables.py` after the run (one column added; no effect on the run).
 - **Resume:** none.
 - **Not run:** no model test, tripwire or lever smoke (no model or lever file changed); the pull request's `standard-checks` is not read.
-- **State:** done, pushed, pull request open (NEEDS THE AUTHOR: the diff touches `.github/workflows/`)
+- **State:** done
 <!-- progress:end -->
 
 ```

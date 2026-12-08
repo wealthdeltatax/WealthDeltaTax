@@ -1,6 +1,6 @@
 # 313: The refund promise for the whole life of the system: a standing coverage floor
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3

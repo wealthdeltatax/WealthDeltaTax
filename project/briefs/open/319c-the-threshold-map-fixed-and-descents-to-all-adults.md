@@ -1,8 +1,8 @@
 # 319: The threshold map: fixed against descents, to "all adults", read against the visible-majority benchmark
 
 - **Status:** ready
-- **Agent:** 2
-- **Needs:** 337r
+- **Agent:** 5
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none; the author reads the map
 - **Author/date:** K. Ogata with the guru, 2026-12-07
@@ -26,7 +26,8 @@ Also report `maj50` durability (the share of paths where it passes 50% and stays
 `results/threshold-map/` (new: `run.py`, `tables.py`, `report.md`, `tables.md`), its workflow. No model code unless the "all adults" end needs a value the lever refuses (a `w_end` below the poorest line): then one change in `threshold.py`, default unchanged, a test, a smoke entry and the guru checklist rows.
 
 ## Stages
-- S1: the driver and the grid; dispatch with `[run]`; push. S2: read; report with the map; change report; pull request.
+- S0 (new, after 337r merged): enter the register rows I-D9i to I-D9n (D1 to D3 income and net financial wealth; research note `research/notes/337r-d1-d3-income-and-liquid-assets.md`, proposed rows in the note) in `model-specs/inputs.md` and the generated files (`data/input-register/inputs.json`, page cards, fixture, tripwire hash: the `session-rules.md` checklist); band D1-3 in `base.py` (`BANDS`, `IDS`), default unchanged, with a test; `ALL_END_GBP` in `results/threshold-map/run.py`. The liquid-asset reading is net financial wealth, which is negative for D1; settle in S0 how `base.py` uses it (the note says liquid assets cannot be read from it).
+- S1: the driver and the grid (the branch `code/319-threshold-map` holds a first driver, tables and workflow; merge main into it first); dispatch with `[run]`; push. S2: read; report with the map, `maj50` durability and the coupled cells; change report; pull request.
 
 ## Acceptance criteria
 - `fixed` and the descents in one table per situation by decade, with run id, brief and commit.
