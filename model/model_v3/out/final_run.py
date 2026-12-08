@@ -1,7 +1,7 @@
 """Output layer, final-run writer (334c): the files the presentation reads, under results/final-run/<run>/. Pure arrays in, files out.
 
 Takes plain numpy arrays (years x paths) per situation and metric from a driver (the driver, not this module, runs the model: R4, out/ imports no core and no runner),
-takes P10, P50 and P90 across paths, and writes point.json, fan.csv and levers.csv (S1; ribbons.csv and cube.csv follow in S2). `read` loads the files back and
+takes P10, P50 and P90 across paths, and writes point.json, fan.csv, levers.csv, ribbons.csv and cube.csv. `read` loads the files back and
 raises on a missing file, an empty file or a missing column: it is the contract of model-specs/lever-register.md ('The data contract') as code.
 Conventions: every file carries run, brief and commit (CSV: the first three columns; point.json: `meta`); a final run pools at least three seeds and refuses a
 non-finite number, a provisional one (the dry run) writes an empty cell; floats go out with 12 significant digits so the bytes are the same on every platform.
@@ -29,6 +29,9 @@ COLUMNS = {
     "cube.csv": (*META, "situation", "x", "end_threshold", "gap", "six_median_time", "nine_never_share", "promise_severity", "fund_failure", "label"),
 }
 POINT_KEYS = ("lever", "value", "kind", "source")
+RIBBON_LABEL = "range across the grid, not a probability"
+RIBBON_YEARS = (25, 50, 100, 300)    # a year beyond the run's horizon is left out
+CUBE_VALUES = ("six_median_time", "nine_never_share", "promise_severity", "fund_failure")
 
 
 class FinalRunError(ValueError):
@@ -131,6 +134,59 @@ def write_levers(out_dir, meta: dict, rows, final: bool = False) -> Path:
         raise FinalRunError("levers.csv needs at least one lever")
     cols = COLUMNS["levers.csv"][len(META):]
     return _write_csv(Path(out_dir), "levers.csv", [[m["run"], m["brief"], m["commit"], *(str(r[k]) for k in cols)] for r in rows])
+
+
+def time_stats(t) -> tuple:
+    """(P10, P50, P90 over the paths that finished, share that never did) of a per-path year array in which NaN means never."""
+    t = np.asarray(t, float)
+    done = t[np.isfinite(t)]
+    q = np.percentile(done, (10, 50, 90)) if done.size else (np.nan,) * 3
+    return (*q, 1.0 - done.size / t.size)
+
+
+def sign_of(value) -> str:
+    """'-', '0' or '+' for a numeric lever value; '' for a named one (a levy rule, a path shape)."""
+    try:
+        v = float(value)
+    except (TypeError, ValueError):
+        return ""
+    return "-" if v < 0 else "+" if v > 0 else "0"
+
+
+def write_ribbons(out_dir, meta: dict, cells, effects=(), final: bool = False) -> Path:
+    """ribbons.csv from one-at-a-time cells {situation, lever, value, series {metric: (T, P)}, times {'six' | 'nine': (P,)}} or a skipped cell {situation, lever, value, skipped: reason}.
+    Rows: every fan metric at the years of RIBBON_YEARS the run reaches (P10, P50, P90), then the six's and nine's time (median and P10 to P90 of those done) and never-share.
+    `effects` names the effect levers: each must appear on both sides of zero, or carry a skipped cell with its reason (333c: T1, S1 and S1d negative), else this raises."""
+    m, rows, seen = _meta(meta, final), [], {}
+    for c in cells:
+        s, lev, val, sg = c["situation"], c["lever"], c["value"], sign_of(c["value"])
+        seen.setdefault(lev, set()).add(sg)
+        head = [m["run"], m["brief"], m["commit"], s, lev, val, sg]
+        if c.get("skipped"):
+            rows.append([*head, "skipped", "", "", "", "", f"skipped: {c['skipped']}"])
+            continue
+        for k in FAN_METRICS:
+            q = quantiles(c["series"][k])
+            rows += [[*head, k, y, *(num(v, final) for v in q[y - 1]), RIBBON_LABEL] for y in RIBBON_YEARS if y <= len(q)]
+        for g in ("six", "nine"):
+            lo, mid, hi, never = time_stats(c["times"][g])
+            rows += [[*head, f"{g}_median_time", "", *(num(v, final) for v in (lo, mid, hi)), RIBBON_LABEL], [*head, f"{g}_never_share", "", *(num(never, final),) * 3, RIBBON_LABEL]]
+    lost = [e for e in effects if not ({"-", "+"} <= seen.get(e, set()))]
+    if lost:
+        raise FinalRunError(f"effect levers without both signs or a skipped cell: {lost}")
+    return _write_csv(Path(out_dir), "ribbons.csv", rows)
+
+
+def write_cube(out_dir, meta: dict, cells, final: bool = False) -> Path:
+    """cube.csv from cells {situation, x, end_threshold, gap, six_median_time, nine_never_share, promise_severity, fund_failure}: the grid of the 3D view. `gap` may name a case ('a', 'b', 'b+B1') as well as a number."""
+    m, rows = _meta(meta, final), []
+    for c in cells:
+        if c["situation"] not in SITUATIONS:
+            raise FinalRunError(f"cube cell: situation {c['situation']!r} is not one of {SITUATIONS}")
+        rows.append([m["run"], m["brief"], m["commit"], c["situation"], *(c[k] for k in ("x", "end_threshold", "gap")), *(num(c[k], final) for k in CUBE_VALUES), RIBBON_LABEL])
+    if not rows:
+        raise FinalRunError("cube.csv needs at least one cell")
+    return _write_csv(Path(out_dir), "cube.csv", rows)
 
 
 def read(out_dir, files=("point.json", "fan.csv", "levers.csv")) -> dict:

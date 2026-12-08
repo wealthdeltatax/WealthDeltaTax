@@ -107,3 +107,53 @@ def test_the_same_input_gives_the_same_bytes(tmp_path):
     for d in ('x', 'y'):
         fr.write_point(tmp_path / d, META, POINT); fr.write_fan(tmp_path / d, META, fan_arrays())
     assert all((tmp_path / 'x' / f).read_bytes() == (tmp_path / 'y' / f).read_bytes() for f in ('point.json', 'fan.csv'))
+
+# stage 2: ribbons.csv and cube.csv, both signs and the labels
+EFFECTS = ('E1', 'T1')
+
+def cell(lever, value, seed=2, T=30, P=40, situation='a'):
+    rng = np.random.default_rng(seed)
+    times = lambda: np.where(rng.random(P) < 0.3, np.nan, rng.integers(5, 60, P).astype(float))
+    return dict(situation=situation, lever=lever, value=value, series={k: rng.normal(0, 1, (T, P)) for k in fr.FAN_METRICS}, times=dict(six=times(), nine=times()))
+
+def skipped(lever, value):
+    return dict(situation='a', lever=lever, value=value, skipped='needs 333c, signed effects')
+
+def test_ribbons_write_both_signs_with_the_label_and_the_years_the_run_reaches(tmp_path):
+    fr.write_ribbons(tmp_path, META, [cell('E1', -5), cell('E1', 5), cell('T1', 0.5), skipped('T1', -0.5)], EFFECTS)
+    r = fr.read(tmp_path, ('ribbons.csv',))['ribbons.csv']
+    assert {x['sign'] for x in r if x['lever'] == 'E1'} == {'-', '+'} and {x['label'] for x in r if x['metric'] == 'bloc'} == {fr.RIBBON_LABEL}
+    assert {x['year'] for x in r if x['metric'] == 'bloc' and x['lever'] == 'E1'} == {'25'}   # 30 years: 50, 100 and 300 are beyond the run
+    assert {x['metric'] for x in r if x['lever'] == 'E1'} == set(fr.FAN_METRICS) | {'six_median_time', 'six_never_share', 'nine_median_time', 'nine_never_share'}
+    s = [x for x in r if x['metric'] == 'skipped']
+    assert len(s) == 1 and s[0]['lever'] == 'T1' and s[0]['sign'] == '-' and '333c' in s[0]['label'] and s[0]['p50'] == ''
+
+def test_ribbons_refuse_an_effect_lever_on_one_side_only(tmp_path):
+    with pytest.raises(fr.FinalRunError, match='E1'):
+        fr.write_ribbons(tmp_path, META, [cell('E1', 5)], ('E1',))
+    with pytest.raises(fr.FinalRunError, match='T1'):
+        fr.write_ribbons(tmp_path, META, [cell('E1', -5), cell('E1', 5)], EFFECTS)
+
+def test_time_stats_and_signs():
+    lo, mid, hi, never = fr.time_stats([10.0, 20.0, 30.0, np.nan])
+    assert (mid, never) == (20.0, 0.25) and lo < mid < hi and np.isnan(fr.time_stats([np.nan, np.nan])[1]) and fr.time_stats([np.nan])[3] == 1.0
+    assert [fr.sign_of(v) for v in (-1, 0, 2.5, 'tranche', None)] == ['-', '0', '+', '', '']
+
+def test_ribbon_numbers_equal_a_direct_percentile(tmp_path):
+    c = cell('E1', 5); fr.write_ribbons(tmp_path, META, [c])
+    x = next(r for r in rows(tmp_path / 'ribbons.csv') if (r['metric'], r['year']) == ('fund_pct_gdp', '25'))
+    assert [float(x[k]) for k in ('p10', 'p50', 'p90')] == [float(format(v, '.12g')) for v in np.percentile(c['series']['fund_pct_gdp'][24], (10, 50, 90))]
+    t = next(r for r in rows(tmp_path / 'ribbons.csv') if r['metric'] == 'six_never_share')
+    assert float(t['p50']) == pytest.approx(float(np.isnan(c['times']['six']).mean()))
+
+def test_cube_writes_the_grid_and_the_reader_checks_its_columns(tmp_path):
+    g = [dict(situation=s, x=x, end_threshold=e, gap=gp, six_median_time=40.0, nine_never_share=0.1, promise_severity=0.02, fund_failure=0.0) for s in 'ab' for x in (10, 25) for e in (1.0, 10.0) for gp in (0.0, 'b+B1')]
+    fr.write_cube(tmp_path, META, g)
+    r = fr.read(tmp_path, ('cube.csv',))['cube.csv']
+    assert len(r) == 16 and {x['gap'] for x in r} == {'0.0', 'b+B1'} and all(set(fr.CUBE_VALUES) <= set(x) and x['label'] == fr.RIBBON_LABEL for x in r)
+    with pytest.raises(fr.FinalRunError):
+        fr.write_cube(tmp_path, META, [])
+    with pytest.raises(fr.FinalRunError, match='situation'):
+        fr.write_cube(tmp_path, META, [dict(g[0], situation='c')])
+    with pytest.raises(fr.FinalRunError, match='non-finite'):
+        fr.write_cube(tmp_path, META, [dict(g[0], fund_failure=np.nan)], final=True)
