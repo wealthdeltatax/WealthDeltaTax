@@ -107,7 +107,7 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
 
 
 def incidence_method(levers):
-    """315c: the lever `incidence`: 'proportional' (default, the model as before) or 'etb' (income tax, NICs and VAT split by the ONS decile shares)."""
+    """315c: the lever `incidence`: 'proportional' (default, the model as before) or 'etb' (the pack's published decile shares where it has them)."""
     m = levers.get('incidence', 'proportional')
     if m not in bd.METHODS:
         raise RunnerError(f'incidence must be one of {bd.METHODS}, not {m!r}')

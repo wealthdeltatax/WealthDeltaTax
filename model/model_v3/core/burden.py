@@ -22,7 +22,7 @@ OH1c (M12)  escape share of the present value of accrued gains: exempt by law (w
     left at the end of the life, discounted). Realisation is a share of gain-bearing wealth a year (register), capped by the stock.
 M4a, M4b, M4c, DH1c  the retired taxes' incidence by income decile of all households (the non-payers' share is taken as the decile's: no joint income and
     wealth table is held). Where the pack gives a tax's share for the top decile and the bottom five, the other deciles split the rest evenly; a retired
-    tax with no row is spread in proportion to gross income (315c: or, under the lever `incidence: etb`, by the pack's `tax_share_decile` rows where it has them: income tax, NICs, VAT); the taxes in `payer_taxes` fall on payers and give the non-payers nothing.
+    tax with no row is spread in proportion to gross income (315c: or, under the lever `incidence: etb`, by the pack's `tax_share_decile` rows where it has them); the taxes in `payer_taxes` fall on payers and give the non-payers nothing.
 M5  burden of each suggested wealth tax on the same lines at launch; M6 today's liabilities over wealth (a gains-tax row over the payers' wealth is reused for the bands that have none); M8 a reform inside the existing system raising
     the revenue of M1 from the same payers (shares of wealth in its base from the pack); M11 the worker's average rate (a register row).
 """
