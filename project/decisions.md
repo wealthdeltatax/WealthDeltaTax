@@ -985,3 +985,7 @@ Eleven OpenAI notes ingested (`research/notes/OA-20261208-01..11`), briefs retir
 ## 2026-12-08 Labour-share drift stays a sweep
 
 History (323r) gives a central drift of 0, but the author predicts more automation (AI and robotics), so I-C2b stays a sweep to a lower labour share (0 to 5 pp a decade). It is a forward-looking author assumption, labelled as such, not a sourced value.
+
+## 2026-12-08 Effects are swept on both signs
+
+The author asked that every effect be swept negative as well as positive, to map the space. E1 to E4, B1 and M1 already accept negatives; brief 333c opens T1, S1 and S1d. 288c is gated on 333c and its ribbons run both sides. Defaults stay 0.

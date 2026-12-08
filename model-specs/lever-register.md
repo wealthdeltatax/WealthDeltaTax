@@ -39,6 +39,8 @@ Written by the guru 2026-12-08 at the author's request: every lever the model ha
 | Coupled retirement | decoupled | milestone, fund floor, dwell | flight (317c) | |
 
 ## 3. Effects (assumed, all zero)
+All effects are swept on both sides of zero (author ruling 2026-12-08). E1 to E4, B1 and M1 already accept negatives; T1, S1 and S1d need 333c. Negative sides: E1/E3/E4 valuation, compliance and lock-in costs; E2 lower saving or investment; B1 avoidance; M1 flight; T1 moral hazard; S1 demand does not fall; S1d the fund adds borrowing cost.
+
 | Lever | Size tried | Built | Evidence |
 |---|---|---|---|
 | E1 output level, % | 1 to 10 | 311c | none |
