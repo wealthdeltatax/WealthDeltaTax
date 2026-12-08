@@ -4,7 +4,7 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from model_v3.core import effects as ef, replacement as rp, waterfall as wf
+from model_v3.core import effects as ef, replacement as rp
 from model_v3.runner import fund_switches as fs, runner as R
 from test_effects import G, GD, ON, P2, SPEC
 from test_runner import ctx, lv, out, tier1  # noqa: F401  (the fixtures)
@@ -36,20 +36,12 @@ def test_S1_and_the_debt_line_move_against_their_positive_sizes():
     gdp = np.full((5, 1), 100.0)
     demand = []
     for s in (-0.2, 0.0, 0.2):
-        r = rp.Replacement({'a': 10.0, 'b': 5.0}, gdp, dict(spend=s))
+        r = rp.Replacement({'a': 10.0, 'b': 5.0}, gdp, dict(spend=s, n_one=2))
         r.phi[:] = 0.5
         demand.append(r.demand(0)[0][0])
     assert np.allclose(demand, [9.0, 7.5, 6.0])
     x = ef.levy(ON(effect_debt_pct=-0.4, effect_ramp_years=20), 2.82, 100)['net']
     assert np.isclose(x[9, 0], 2.82 - 0.2) and np.isclose(x[99, 0], 2.42)
-
-
-def test_receipts_below_zero_are_a_cost_not_an_unpaid_refund():
-    one = lambda v: np.array(v, float)[:, None]
-    for L0, left, short in ((5.0, 3.0, 0.0), (1.0, 0.0, 1.0)):
-        f = wf.waterfall_fund(one([-2.0]), one([0.0]), one([0.0]), cfg=dict(cap=False), A=one([0.0]), L0=L0)
-        assert f['L'][0, 0] == pytest.approx(left) and f['cost_unpaid'][0, 0] == pytest.approx(short) and f['unpaid'][0, 0] == 0
-        assert f['cost_due'][0, 0] == pytest.approx(2.0) and f['cost_paid'][0, 0] + f['cost_unpaid'][0, 0] == pytest.approx(2.0)
 
 
 def test_T1_in_the_runner_raises_the_refunds_due_in_a_loss_year(ctx):

@@ -37,28 +37,28 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** code, spec, four smoke rows, tests; pushed; pull request 103 open.
-- **Next:** read the two runs; fix any failing test; author confirms the points under Deviations.
-- **Decisions:** receipts below 0 are a step 3 cost; an amplified return at or below -100% is refused.
+- **Done:** code, spec, smoke rows, tests; red runs read; waterfall change reverted; two tests fixed.
+- **Next:** read the new `standard-checks`; author confirms the points under Deviations.
+- **Decisions:** `waterfall.py` stays as on main (its identity test already feeds negative receipts); an amplified return at or below -100% is refused.
 - **Gotchas:** `test_effects.py` is at 149 of 150 lines, so the new tests are in `test_effects_signed.py`.
 - **Resume:** `gh run list --branch code/333-signed-effects`
-- **Not run:** no test run has been read.
+- **Not run:** lever smoke and tripwire (skipped after the model suite failed).
 - **State:** NEEDS THE AUTHOR
 <!-- progress:end -->
 
 Change report
 - Task: brief 333c, signed effects for T1, S1 and debt service
-- Files changed: `core/effects.py` (ranges; T1 refusal at -100%); `core/replacement.py` (spend from -0.5); `core/waterfall.py` (receipts below 0 become a cost); `lever_smoke.json` (four negative rows); `model-specs/effects.md`; `tests/model/model_v3/test_effects_signed.py` (new); friction log; brief suggestions
+- Files changed: `core/effects.py` (ranges; T1 refusal at -100%); `core/replacement.py` (spend from -0.5); `lever_smoke.json` (four negative rows); `model-specs/effects.md`; `test_effects.py` (E6: the refused debt value is now -1.1, as the brief changed the range); `test_effects_signed.py` (new); friction log; brief suggestions
 - What is different now: the three levers accept negative sizes; defaults stay 0
-- New or changed interfaces: lever ranges T1 -1 to 1, S1 -0.5 to 0.5, S1d -1 to 1; `cost_due` also holds any borrowing cost above the year's receipts
-- Acceptance criteria (written as tests, none measured until the run is read):
+- New or changed interfaces: lever ranges T1 -1 to 1, S1 -0.5 to 0.5, S1d -1 to 1
+- Acceptance criteria (run 48147989708: the bounds, T1 and S1d tests passed; S1 not yet):
   - Negative bounds accepted, outside refused: tested.
   - T1 more unpaid refunds: partly. The test asks for strictly more refunds due and no fewer unpaid; a strict rise in unpaid is not asserted.
   - S1 larger fund payout: tested on the replacement demand. S1d smaller fund: tested in the runner.
-  - Invariants on both sides, `tests/project`, model tests: waiting for `standard-checks`.
-- Deviations from the brief: `core/replacement.py` and `core/waterfall.py` are outside Touches. With the `credited` or `tranche` levy (nil in loss years) a negative S1d can make receipts negative, which the waterfall would have booked as unpaid refunds; it now pays them as a cost (author to confirm).
-- Risks / follow-ups: at large negative T1 a run stops if a drawn loss reaches -100% once amplified (at -1, a loss of 50%). The waterfall change should not move positive-side runs, since receipts are not expected below 0 there. `effect_note` in `levers.json` states the old ranges (brief suggestion). 334c can drop its skip label after the merge.
+  - Invariants on both sides, `tests/project`, model tests: waiting for the `standard-checks` of the fix.
+- Deviations from the brief: `core/replacement.py` is outside Touches. Known limitation, for the author: with the `credited` or `tranche` levy a negative S1d can exceed the year's receipts; the unchanged waterfall adds the excess to the next year's refunds due (paid from S, then L). A first attempt to book it as a cost broke the fund's budget identity test and is reverted.
+- Risks / follow-ups: at large negative T1 a run stops if a drawn loss reaches -100% once amplified (at -1, a loss of 50%). `effect_note` in `levers.json` states the old ranges (brief suggestion). 334c can drop its skip label after the merge.
 - Instruction friction: one entry (2026-12-08, 333c)
-- Verification: `check_agent_docs.py` and `build_lane_plan.py --check` passed locally; sources parse. `timing-check` 48147846849 started, not read. `standard-checks` on pull request 103 started, not read (first run 48147869164; the push of this report starts a newer one).
+- Verification: `standard-checks` 48147989708 (ab79bbd) failed, 4 of 671 model tests: E6 (old range), the new S1 test (setup error), the budget identity twice (the waterfall change). The other new tests passed. `timing-check` 48147846849: the timing job passed (428 s, budget 1589 s), on 7fdd01f; its `standard-checks` job failed on the same four. The `standard-checks` run of the fix is started, not read.
 - Overview sections likely needing an update: `model-specs/lever-register.md` section 3 ("need 333c")
-- Commit / branch: code `7fdd01f`, `code/333-signed-effects`, pull request 103
+- Commit / branch: `code/333-signed-effects`, pull request 103
