@@ -103,7 +103,7 @@ def write_fan(out_dir, meta: dict, fan: dict, final: bool = False) -> Path:
             raise FinalRunError(f"fan[{s!r}]: a situation of {SITUATIONS} with every metric of the contract; missing {missing}")
         for k in FAN_METRICS:
             q = quantiles(fan[s][k])
-            rows += [[m["run"], m["brief"], m["commit"], s, t + 1, k, *(num(v, final) for v in q[t]), FAN_LABEL] for t in range(len(q))]
+            rows += [[m["run"], m["brief"], m["commit"], s, str(t + 1), k, *(num(v, final) for v in q[t]), FAN_LABEL] for t in range(len(q))]
     return _write_csv(Path(out_dir), "fan.csv", rows)
 
 
