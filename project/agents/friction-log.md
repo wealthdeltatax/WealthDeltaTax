@@ -58,3 +58,10 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Suggest: say so in the guide, or make `decode_read.py` split by job name.
 - Status: open (one entry)
 
+
+### 2026-12-07 · 311c · code
+- Instruction: `AGENTS.md`, Runs (a study starts on a push whose head commit message contains the run marker) and Finishing a brief (`standard-checks` starts by itself on the pull request).
+- Happened: on `code/311-economic-effect-scenarios` (rebased on main, force-pushed with lease, draft pull request 95 opened) no run appeared for about eight minutes after each push and after the pull request opened; `gh run list` was empty, and `effects-stage-one.yml` was not among the registered workflows. A hand dispatch of `model-checks.yml --ref <branch>` started at once (47903387593). Then the study run for the first marked push (407df3b) appeared (47904116146) with the skipped run of the earlier push. So the events were delayed, not lost; I had pushed a second marked commit meanwhile in the belief they were lost, which may queue a duplicate study run.
+- Cost: about 15 minutes, a hand dispatch of `standard-checks` and a possible duplicate study run.
+- Suggest: say in `AGENTS.md` that a run can take up to ten minutes to appear after a push, and not to push a second marked commit.
+- Status: open (one entry)

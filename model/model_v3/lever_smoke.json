@@ -6,5 +6,15 @@
  {"brief": "295c", "name": "horizon 150 years", "args": ["--lever", "horizon_years=150"]},
  {"brief": "301c", "name": "corporate levy tranche, ramp over 10 years", "args": ["--lever", "corporate_levy=tranche", "--lever", "levy_phase=ramp", "--lever", "levy_phase_years=10", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
  {"brief": "304c", "name": "fund cost government grant", "args": ["--lever", "fund_cost=government", "--fund", "waterfall", "--grid-point", "0.04,0.7,1,0.5"]},
- {"brief": "304c", "name": "fund cost government no cooperation", "args": ["--lever", "fund_cost=government", "--lever", "gov_cooperates=false", "--fund", "waterfall", "--grid-point", "0.04,0.7,1,0.5"]}
+ {"brief": "304c", "name": "fund cost government no cooperation", "args": ["--lever", "fund_cost=government", "--lever", "gov_cooperates=false", "--fund", "waterfall", "--grid-point", "0.04,0.7,1,0.5"]},
+ {"brief": "311c", "name": "E1 output level boost 5%", "args": ["--lever", "effect_level_pct=5"]},
+ {"brief": "311c", "name": "E2 extra growth 0.5 point", "args": ["--lever", "effect_growth_pts=0.5"]},
+ {"brief": "311c", "name": "E3 productivity 5%", "args": ["--lever", "effect_productivity_pct=5"]},
+ {"brief": "311c", "name": "E4 efficiency dividend 2%", "args": ["--lever", "effect_efficiency_pct=2"]},
+ {"brief": "311c", "name": "B1 taxable base growth 1 point", "args": ["--lever", "effect_base_pts=1", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
+ {"brief": "311c", "name": "T1 shock dampening 0.5", "args": ["--lever", "effect_shock_absorb=0.5", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
+ {"brief": "311c", "name": "S1 spending response 0.2", "args": ["--lever", "effect_spend_share=0.2", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
+ {"brief": "311c", "name": "S1 debt service 0.3% of GDP", "args": ["--lever", "effect_debt_pct=0.3", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
+ {"brief": "311c", "name": "M1 inbound base 1%", "args": ["--lever", "effect_inflow_pct=1", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
+ {"brief": "311c", "name": "M1 outbound base -1%", "args": ["--lever", "effect_inflow_pct=-1", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]}
 ]

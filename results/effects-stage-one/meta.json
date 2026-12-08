@@ -1,0 +1,97 @@
+{
+ "brief": "311c",
+ "commit": "68e913a6",
+ "seeds": [
+  20261118,
+  20261125,
+  20261201
+ ],
+ "paths": 200,
+ "horizon": 300,
+ "grid": {
+  "E1": [
+   1,
+   2,
+   5,
+   10
+  ],
+  "E2": [
+   0.1,
+   0.25,
+   0.5,
+   1.0
+  ],
+  "E3": [
+   1,
+   2,
+   5,
+   10
+  ],
+  "E4": [
+   1,
+   2,
+   5,
+   10
+  ],
+  "B1": [
+   0.5,
+   1.0,
+   1.5,
+   2.0
+  ],
+  "M1": [
+   -2.0,
+   -1.0,
+   0.5,
+   1.0,
+   2.0
+  ],
+  "T1": [
+   0.25,
+   0.5,
+   0.75,
+   1.0
+  ],
+  "S1": [
+   0.1,
+   0.2,
+   0.3,
+   0.5
+  ],
+  "S1d": [
+   0.25,
+   0.5,
+   0.75,
+   1.0
+  ]
+ },
+ "levers": {
+  "E1": "effect_level_pct",
+  "E2": "effect_growth_pts",
+  "E3": "effect_productivity_pct",
+  "E4": "effect_efficiency_pct",
+  "B1": "effect_base_pts",
+  "M1": "effect_inflow_pct",
+  "T1": "effect_shock_absorb",
+  "S1": "effect_spend_share",
+  "S1d": "effect_debt_pct"
+ },
+ "constants": {
+  "asset_pass": 0.5,
+  "capital_share": 0.4,
+  "ramp_years": 20,
+  "inflow_years": 10,
+  "note": "levers.json defaults; judgement, not estimates"
+ },
+ "x_used": {
+  "a": 23.7,
+  "b": 49.4
+ },
+ "combos": 6,
+ "targets": [
+  "save5",
+  "save10"
+ ],
+ "wall_s": 742,
+ "status": "every effect is assumed, none is estimated; the 310c severity marks are merged and are not in this run"
+}

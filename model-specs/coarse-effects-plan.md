@@ -1,6 +1,6 @@
 # Plan: coarse economic, behavioural and political effects
 
-Status: plan, not briefed (guru, 2026-12-06). Source: OA-20261206-13 (unverified; the author's rulings below). To start after 294c, 295c, 298c and the phased-design study.
+Status: plan; stage 1 is briefed (311c) and specified in `effects.md` (code, 2026-12-07); stages 2 to 4 not briefed (guru, 2026-12-06). Source: OA-20261206-13 (unverified; the author's rulings below). To start after 294c, 295c, 298c and the phased-design study.
 
 ## The author's predicted effects (2026-12-07), mapped to channels
 Unproven and not provable from today's data; the model's job is to say how large each must be to matter (break-even), not whether it is real. Both signs are swept (flight and avoidance beside inbound investment and migration).
