@@ -225,7 +225,7 @@ def core_run(ctx, theta, spec, g, gdp_g, full=False, tweak=None):
         due = f['due'] + f['cost_due']
         k2, wait = ths.levels(s, rp['phi_six'], np.where(due > 1e-9, f['stock'] / np.maximum(due, 1e-9), np.inf))
         moved = (k2 != (ths.phase_levels(k2.shape[0], s) if k is None else k)).any(axis=0)
-        raw.thr = dict(k=k2, wait=wait, passes=n, unsettled=moved)
+        object.__setattr__(raw, 'thr', dict(k=k2, wait=wait, passes=n, unsettled=moved))        # (Raw is frozen)
         if not moved.any():
             return raw
         k = k2

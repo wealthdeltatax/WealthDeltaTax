@@ -20,7 +20,7 @@ def test_the_always_met_trigger_is_the_staircase_calendar():
     s = dict(TRG, milestone=0.0, floor=0.0)
     k, wait = th.levels(s, np.zeros((T, P)), np.zeros((T, P)))
     want = np.minimum(np.arange(T) // s['dwell'], s['steps'])
-    assert (k == want[:, None]).all() and (wait == 0).all() and np.array_equal(th.phase_levels(T, s)[:, 0], want)
+    assert (k == want[:, None]).all() and ((wait & 3) == 0).all() and np.array_equal(th.phase_levels(T, s)[:, 0], want)
     assert np.array_equal(th.phase(T, s), th.ladder(s)[want])                                  # the (T,) calendar, no levels given
     assert np.array_equal(th.phase(T, dict(s, k=k)), th.ladder(s)[k])                          # the same with the levels given: (T, P)
 
@@ -46,11 +46,13 @@ def test_a_step_never_occurs_while_a_condition_fails():
     assert stepped.any() and (wait > 0).any()
 
 
-def test_a_floor_and_a_milestone_that_are_never_met_hold_the_threshold_after_the_free_first_step():
+def test_an_unmet_milestone_holds_after_the_free_first_step_and_an_unmet_floor_holds_every_step():
     T, P = 30, 2
-    k, wait = th.levels(TRG, np.zeros((T, P)), np.zeros((T, P)))
-    assert k.max() == 1 and (k[TRG['dwell']:] == 1).all()                                          # level 0 leaves free (milestone 0 x 0); level 1 needs 1/5 of the six
-    assert ((wait[TRG['dwell'] + 1:] & 3) == 3).all()                                              # both a and b fail from then on
+    k, wait = th.levels(TRG, np.zeros((T, P)), np.ones((T, P)))                                   # fund met, nothing replaced
+    assert k.max() == 1 and (k[TRG['dwell']:] == 1).all()                                          # level 0 leaves free (milestone x 0); level 1 needs 1/5 of the six
+    assert ((wait[TRG['dwell'] + 1:] & 1) == 1).all() and ((wait & 2) == 0).all()                  # the milestone (a) holds, the floor never fails
+    k, wait = th.levels(TRG, np.ones((T, P)), np.zeros((T, P)))                                    # all replaced, fund empty
+    assert k.max() == 0 and ((wait[1:] & 2) == 2).all() and ((wait & 1) == 0).all()               # the floor (b) holds from the first step
 
 
 def test_a_bad_ladder_is_refused():
