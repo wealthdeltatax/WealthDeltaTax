@@ -23,7 +23,7 @@ ON = lambda **k: ef.setting(k)
 def test_E1_zero_is_none_and_the_levers_file_defaults_to_zero(ctx):
     levers = json.loads((ROOT / 'model/model_v3/levers.json').read_text(encoding='utf-8'))
     assert ef.setting({}) is None and ef.setting(levers) is None and ctx.eff is None and ef.label(None) is None
-    assert all(levers[k] == 0 for k in ef.SIZES) and ef.apply(None, G, GD)[0] is G and ef.levy(None, 2.82, 100) == 2.82 and ef.dampen(None, -0.3) == -0.3 and ef.fund_kw(None, {}) == {}
+    assert all(levers[k] == ef.DEFAULT.get(k, 0) for k in ef.SIZES) and ef.apply(None, G, GD)[0] is G and ef.levy(None, 2.82, 100) == 2.82 and ef.dampen(None, -0.3) == -0.3 and ef.fund_kw(None, {}) == {}
 
 
 def test_E2_a_lever_alone_moves_only_its_channels():
@@ -100,7 +100,7 @@ def test_E7_the_runner_takes_the_levers_gdp_and_the_replacement_cost(ctx):
 def test_E8_every_size_at_zero_gives_todays_output_byte_for_byte(tmp_path):
     call = "import sys; sys.path.insert(0, 'model'); from model_v3 import run; run.main(sys.argv[1:])"
     args = ['--size', 'rough', '--paths', '2', '--fund', 'waterfall', '--replacement', 'income_tax,nics,vat', '--grid-point', '0.04,0.7,1,0.5']
-    zero = [x for k in (*ef.SIZES, 'effect_asset_pass', 'effect_ramp_years') for x in ('--lever', f'{k}={0 if k in ef.SIZES else 0.9 if k.endswith("pass") else 7}')]
+    zero = [x for k in (*ef.SIZES, 'effect_asset_pass', 'effect_ramp_years') for x in ('--lever', f'{k}={ef.DEFAULT.get(k, 0) if k in ef.SIZES else 0.9 if k.endswith("pass") else 7}')]
     a, b = (subprocess.run([sys.executable, '-I', '-c', call, *args, '--out', str(tmp_path / d), *extra], cwd=ROOT, capture_output=True, text=True) for d, extra in (('a', []), ('b', zero)))
     assert a.returncode == 0 and b.returncode == 0, (a.stderr[-300:], b.stderr[-300:])
     x, y = (json.loads((tmp_path / d / 'outputs.json').read_text(encoding='utf-8')) for d in 'ab')
@@ -118,3 +118,32 @@ def test_E9_the_book_check_is_relative_to_the_lines_largest_balance_not_its_net_
         call(2.05e-7, 0.5)                                          # the same gap on a small line: still fails (the absolute floor is not loosened)
     with pytest.raises(ValueError, match='I1'):
         call(1e-3, 6153.7)                                          # a real gap on the large line: still fails
+
+
+GDPS = 100.0 * 1.0157 ** np.arange(60.0)[:, None] * np.ones((1, 3))                  # constant growth of 1.57% a year (321c)
+
+
+def test_E10_elasticity_one_is_today_the_base_is_not_touched():                  # 321c: the default 1 is None, the factor is None, the arrays are today's
+    assert ef.setting({'effect_spend_elast': 1}) is None and rp.factor(GDPS, 1.0, 20) is None
+    r0, r1 = rp.Replacement({'a': 10.0, 'b': 5.0}, GDPS), rp.Replacement({'a': 10.0, 'b': 5.0}, GDPS, dict(elast=1.0, elast_ramp=7))
+    assert r0.F is None and r1.F is None and np.array_equal(r0._base(30), r1._base(30)) and np.array_equal(r0._base(30), np.array([[10.0], [5.0]]) / 100 * GDPS[30][None, :])
+
+
+def test_E11_elasticity_half_grows_the_base_at_half_gdps_rate_after_the_ramp_and_phases_in_before():   # 321c
+    r = rp.Replacement({'a': 10.0, 'b': 5.0}, GDPS, dict(elast=0.5, elast_ramp=20))
+    b = np.array([r._base(t)[0, 0] for t in range(60)])
+    assert b[0] == pytest.approx(0.1 * GDPS[0, 0]) and b[1] / b[0] == pytest.approx(1.0157 ** (1 - 0.5 / 20)) and b[40] / b[39] == pytest.approx(1.0157 ** 0.5) and b[21] / b[20] == pytest.approx(1.0157 ** 0.5)
+    assert r._base(40)[1, 0] / r._base(40)[0, 0] == pytest.approx(0.5)             # every tax takes the same factor: the shares and the order are unchanged
+    r.PHI[:] = 0.5
+    assert np.allclose(r.m1d(), 0.5 * 15.0 * r.F) and np.allclose(r.m1e()['a'], 0.5 * 10.0 * r.F) and r.F[59, 0] == pytest.approx((1.0157 ** 59) ** 0 * np.prod(1.0157 ** (-0.5 * np.minimum(np.arange(1, 60) / 20, 1))))
+
+
+def test_E12_elasticity_is_refused_outside_its_range_needs_the_rule_and_reaches_it():   # 321c
+    with pytest.raises(ValueError, match='out of range'):
+        ON(effect_spend_elast=0.4)
+    with pytest.raises(ValueError, match='replacement rule'):
+        ef.fund_kw(ON(effect_spend_elast=0.8), {})
+    with pytest.raises(ValueError, match='elast'):
+        rp.check(dict(elast=0.0), ['a'])
+    kw = ef.fund_kw(ON(effect_spend_elast=0.8, effect_ramp_years=10), {'repl': {'x': 0.05}})
+    assert kw['repl'] == {'x': 0.05, 'elast': 0.8, 'elast_ramp': 10} and ef.fund_kw(ON(effect_level_pct=1), {}) == {}
