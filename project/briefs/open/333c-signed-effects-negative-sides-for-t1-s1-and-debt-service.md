@@ -1,7 +1,7 @@
 # 333: Signed effects: let T1, S1 and the debt-service lever go negative
 
 - **Status:** ready
-- **Agent:** none
+- **Agent:** 3
 - **Needs:** none
 - **Length:** 1
 - **Asks:** none
