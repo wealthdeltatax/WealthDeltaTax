@@ -37,11 +37,28 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** code, spec, four smoke rows, tests; pushed; pull request 103 open.
+- **Next:** read the two runs; fix any failing test; author confirms the points under Deviations.
+- **Decisions:** receipts below 0 are a step 3 cost; an amplified return at or below -100% is refused.
+- **Gotchas:** `test_effects.py` is at 149 of 150 lines, so the new tests are in `test_effects_signed.py`.
+- **Resume:** `gh run list --branch code/333-signed-effects`
+- **Not run:** no test run has been read.
+- **State:** NEEDS THE AUTHOR
 <!-- progress:end -->
+
+Change report
+- Task: brief 333c, signed effects for T1, S1 and debt service
+- Files changed: `core/effects.py` (ranges; T1 refusal at -100%); `core/replacement.py` (spend from -0.5); `core/waterfall.py` (receipts below 0 become a cost); `lever_smoke.json` (four negative rows); `model-specs/effects.md`; `tests/model/model_v3/test_effects_signed.py` (new); friction log; brief suggestions
+- What is different now: the three levers accept negative sizes; defaults stay 0
+- New or changed interfaces: lever ranges T1 -1 to 1, S1 -0.5 to 0.5, S1d -1 to 1; `cost_due` also holds any borrowing cost above the year's receipts
+- Acceptance criteria (written as tests, none measured until the run is read):
+  - Negative bounds accepted, outside refused: tested.
+  - T1 more unpaid refunds: partly. The test asks for strictly more refunds due and no fewer unpaid; a strict rise in unpaid is not asserted.
+  - S1 larger fund payout: tested on the replacement demand. S1d smaller fund: tested in the runner.
+  - Invariants on both sides, `tests/project`, model tests: waiting for `standard-checks`.
+- Deviations from the brief: `core/replacement.py` and `core/waterfall.py` are outside Touches. With the `credited` or `tranche` levy (nil in loss years) a negative S1d can make receipts negative, which the waterfall would have booked as unpaid refunds; it now pays them as a cost (author to confirm).
+- Risks / follow-ups: at large negative T1 a run stops if a drawn loss reaches -100% once amplified (at -1, a loss of 50%). The waterfall change should not move positive-side runs, since receipts are not expected below 0 there. `effect_note` in `levers.json` states the old ranges (brief suggestion). 334c can drop its skip label after the merge.
+- Instruction friction: one entry (2026-12-08, 333c)
+- Verification: `check_agent_docs.py` and `build_lane_plan.py --check` passed locally; sources parse. `timing-check` 48147846849 started, not read. `standard-checks` on pull request 103 started, not read (first run 48147869164; the push of this report starts a newer one).
+- Overview sections likely needing an update: `model-specs/lever-register.md` section 3 ("need 333c")
+- Commit / branch: code `7fdd01f`, `code/333-signed-effects`, pull request 103
