@@ -1,6 +1,6 @@
 # 326: Does a lower tax burden reduce welfare, health and pension demand?
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 1
@@ -44,5 +44,5 @@ None.
 - **Gotchas:**
 - **Resume:**
 - **Not run:**
-- **State:** ready
+- **State:** done
 <!-- progress:end -->

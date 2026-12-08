@@ -1,6 +1,6 @@
 # 332: A UK wage series and a joint distribution of household income and net wealth
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 1
@@ -44,5 +44,5 @@ None.
 - **Gotchas:**
 - **Resume:**
 - **Not run:**
-- **State:** ready
+- **State:** done
 <!-- progress:end -->

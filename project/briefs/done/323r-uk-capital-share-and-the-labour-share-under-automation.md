@@ -1,6 +1,6 @@
 # 323: The UK capital share of income and the labour share, and what automation has done to them
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 1
@@ -44,5 +44,5 @@ None.
 - **Gotchas:**
 - **Resume:**
 - **Not run:**
-- **State:** ready
+- **State:** done
 <!-- progress:end -->

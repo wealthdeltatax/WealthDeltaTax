@@ -1,6 +1,6 @@
 # 322: UK reinvestment and saving by wealth group: which of situations (a) and (b) is closer to the UK
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 1
@@ -44,5 +44,5 @@ None.
 - **Gotchas:**
 - **Resume:**
 - **Not run:**
-- **State:** ready
+- **State:** done
 <!-- progress:end -->

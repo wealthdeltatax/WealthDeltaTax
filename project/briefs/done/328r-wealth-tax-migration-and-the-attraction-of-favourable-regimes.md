@@ -1,6 +1,6 @@
 # 328: Wealth-tax migration: leaving, and the attraction of favourable regimes
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 1
@@ -44,5 +44,5 @@ None.
 - **Gotchas:**
 - **Resume:**
 - **Not run:**
-- **State:** ready
+- **State:** done
 <!-- progress:end -->

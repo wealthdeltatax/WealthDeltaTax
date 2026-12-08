@@ -53,7 +53,26 @@ Written by the guru 2026-12-08 at the author's request: every lever the model ha
 | Spending-growth scalar `e` | 0.5 to 1.5 (1 is today) | flight (321c) | none |
 
 ## 4. Judgement constants
-Asset pass-through 0.5, capital share 0.4, ramp 20 years, inflow 10 years (`levers.json`): no source. The capital share has UK national-accounts evidence available and is not yet sourced. The comparator's tax elasticities and ageing and automation drifts (rows I-C1a to I-C2b, 308c): all judgement, swept.
+Asset pass-through 0.5, capital share 0.4, ramp 20 years, inflow 10 years (`levers.json`): no source. The capital share is now sourced (0.40, see Evidence found). The comparator's tax elasticities and ageing and automation drifts (rows I-C1a to I-C2b, 308c): all judgement, swept.
+
+## Evidence found (OpenAI notes OA-20261208-01 to -11, briefs 322r to 332r, ingested 2026-12-08)
+| Lever or input | Evidence-backed value | Range | Note | Reading |
+|---|---|---|---|---|
+| (a)/(b) payers' wealth growth | none for payers; aggregate anchors 0, 1.1, 2.1% a year | not a CI | 01 | (b) as closer is the author's reading, not sourced |
+| capital share (`effect_capital_share`) | 0.40 | 0.34-0.45 | 02 | sourced |
+| labour-share drift (I-C2b) | 0 pp a decade | adverse 0-1.5; 2.5 adverse, 5 severe | 02 | comparator 2.5 is an adverse case |
+| spending elasticity (321c `e`) | 1.0 | 0.8-1.0 by category | 03 | 0.5-1.5 stays a sweep |
+| ageing drift (I-C2a) | 1.8 pp GDP a decade | 0.9-2.7 | 03 | OBR July 2026 FRS |
+| debt interest | 3.5% GDP (4.2% by 2031-32) | OBR sensitivities | 03 | |
+| `effect_debt_pct` (S1d) | 0 | net worth +1pp GDP about 1.9bp (to 3.7bp) | 04 | only through debt retired or a net-worth channel |
+| `effect_spend_share` (S1) | 0 | 0-0.5 is a sweep | 05 | only disability-type claims have causal evidence |
+| E3, E4 efficiency | 0 or small | employer NIC 0.1%, corp tax 0.2-0.3% of output | 06 | 1-10% not supported |
+| M1 net inflow | 0 | +-2% a stress only | 07 | do not double-count I-D5a |
+| T1 shock absorb | mechanism supported: avoided loss = T1 x MPC (4-6p per pound) | design choice | 08 | size is a policy choice |
+| threshold descent speed | none direct | descriptive 30-100 years, anchor 65 | 09 | does not validate maj50 |
+| opening reserve | 0.2-1.8% GDP precedents | within 0.25-2% | 10 | no precedent for a value guarantee; model seed, operating support, backstop separately |
+| wage series | BoE Millennium 1896-2016 (splice to 2019 is a break) | | 11 | not yet downloaded or correlated |
+| joint income-wealth | none published; WAS R8 microdata route (UKDS 7215/6709) | | 11 | I-D9 stays derived |
 
 ## The hand-picked point (author's design for the final presentation)
 One point in this space, every coordinate named with its evidence. Coordinates: environment levers from section 1 (each with its register row), policy levers from section 2 (each with its justification, marked as a choice), effects at 0 (the evidence-backed value) unless the author labels a sensitivity. For each coordinate the point file records: lever, value, kind, source row or "choice" or "assumed", and "evidence missing" where it is. The point is the author's pick; the guru drafts the sheet and flags every missing row.
