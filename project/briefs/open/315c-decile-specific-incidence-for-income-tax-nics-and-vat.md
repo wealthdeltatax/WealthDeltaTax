@@ -36,9 +36,10 @@ Behavioural response, the joint income-by-wealth work, rebates for the worse off
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** S1: pack rows `tax_share_decile` (income tax, NICs, VAT; ten deciles each; ETB Tables 2b central, 2c and 13 for low/high) in `build_gbr.py` and the pack; register rows I-H9a to I-H11j (369 rows); lever `incidence: proportional|etb` (`burden.incidence(method=)`, `runner.incidence_method`, `Ctx.inc`); `lever_smoke.json` entry; tests (sum test, default byte-equal, progressive income tax, bad method); fixture, display, tripwire pins (inputs.json, pack tree, levers).
-- **Next:** S2: the M16b `maj50` reading (metrics.md, code, tests), driver `results/decile-incidence/run.py` + tables + workflow; push with `[run]`. S3: read, report, change report, PR.
+- **Done (S2 code):** M16b `maj50` in `metrics.md`, `support.bloc` (keys `maj50`, `half_gross`; `half` unchanged), test; driver `results/decile-incidence/run.py`, `tables.py`, `.github/workflows/decile-incidence.yml` (a `[smoke]` in the head commit message runs two cells at 20 paths).
+- **Next:** read the smoke run, then push `[run]` (the one study run); S3: read (`gh run view ID --log > run.log`, `python -I project/tools/decode_read.py run.log outdir`), report, change report, PR.
 - **Decisions:** all three taxes are in the ETB, so no fallback is kept; employer NICs are allocated by wages and salaries (borne by the employee as lower pay), combined with the employee line into one NICs share; a suppressed cell counts as zero; shares printed to two decimals and divided by their sum, so each tax's total is unchanged.
 - **Gotchas:** the shallow clone makes `build_gbr.py` rewrite every `retrieved` date in `manifest.json`; I restored them and kept only the household_incidence entry's new sha and row count. Tests not run locally (AGENTS: Actions only).
 - **Not run:** all tests (Actions).
-- **State:** S1 committed and pushed.
+- **State:** S2 code pushed; smoke run and study run ids below.
 <!-- progress:end -->
