@@ -1,0 +1,64 @@
+{
+ "coordinates": [
+  {
+   "kind": "environment",
+   "lever": "situation",
+   "source": "255c, 268c (a 1.1% growth, b 2.1%)",
+   "value": "a"
+  },
+  {
+   "kind": "environment",
+   "lever": "situation",
+   "source": "255c, 268c (a 1.1% growth, b 2.1%)",
+   "value": "b"
+  },
+  {
+   "kind": "policy",
+   "lever": "pace x (a)",
+   "source": "choice: 268c solve, 75% political success",
+   "value": 23.7
+  },
+  {
+   "kind": "policy",
+   "lever": "pace x (b)",
+   "source": "choice: 268c solve, 75% political success",
+   "value": 49.4
+  },
+  {
+   "kind": "environment",
+   "lever": "levy I-D7a",
+   "source": "I-D7a",
+   "value": 2.82
+  },
+  {
+   "kind": "policy",
+   "lever": "retirement order",
+   "source": "choice: 266c",
+   "value": "smallest receipts first"
+  },
+  {
+   "kind": "effect",
+   "lever": "effects E1 to S1d",
+   "source": "assumed: zero is the evidence-backed value",
+   "value": 0
+  },
+  {
+   "kind": "judgement",
+   "lever": "horizon",
+   "source": "dry run: 30 years, not the 300 of 288c",
+   "value": 30
+  },
+  {
+   "kind": "judgement",
+   "lever": "paths",
+   "source": "dry run: tiny size, not 10,000",
+   "value": 50
+  }
+ ],
+ "meta": {
+  "brief": "334c",
+  "commit": "f9d56acf",
+  "run": "dry-run",
+  "seeds": 1
+ }
+}

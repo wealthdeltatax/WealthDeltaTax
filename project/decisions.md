@@ -1033,3 +1033,7 @@ Opening reserve 0.5% of year-1 GDP; named descents start at £10m; the governmen
 ## 2026-12-08 319c waits on D1 to D3 data (337r)
 
 319c's agent found that an end threshold at or below the D3 line (about £45,000 an adult) raises `BaseError`: D1 to D3 have no income or liquid-asset rows (liquid assets are 0 in `band_composition.csv`). The author ruled to add D1 to D3 as judgement rows (low, central, high) derived by the 012r method from Table 2.6. Brief 337r (OpenAI) derives them with a cross-check; then a small code brief for `base.py` (guru, after the note). 319c's run waits on 337r (one study run per brief); its driver, tables and workflow stay on its branch.
+
+## 2026-12-08 337r reassigned to agent 2
+
+OpenAI could not complete 337r (no held workbooks or shell; note OA-20261208-16, which supplied published cross-checks and the caveats). Author: agent 2 takes 337r before continuing 319c. 319c's Needs stays 337r (same agent, in order). The `base.py` change is stage 1 of 319c after 337r merges.

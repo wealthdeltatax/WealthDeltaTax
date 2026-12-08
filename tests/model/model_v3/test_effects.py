@@ -76,7 +76,7 @@ def test_E5_the_fund_lines():
 
 
 def test_E6_sizes_and_constants_are_refused_outside_their_range():
-    for bad in ({'effect_level_pct': 11}, {'effect_growth_pts': -1.5}, {'effect_shock_absorb': 1.2}, {'effect_spend_share': 0.6}, {'effect_debt_pct': -0.1}, {'effect_base_pts': '1'}, {'effect_inflow_pct': True}):
+    for bad in ({'effect_level_pct': 11}, {'effect_growth_pts': -1.5}, {'effect_shock_absorb': 1.2}, {'effect_spend_share': 0.6}, {'effect_debt_pct': -1.1}, {'effect_base_pts': '1'}, {'effect_inflow_pct': True}):
         with pytest.raises(ValueError, match='out of range'):
             ef.setting(bad)
     for bad in ({'effect_asset_pass': 1.5}, {'effect_capital_share': -0.1}, {'effect_ramp_years': 0}, {'effect_ramp_years': 2.5}, {'effect_inflow_years': 'ten'}):

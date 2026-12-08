@@ -1,0 +1,5 @@
+run,brief,commit,situation,x,end_threshold,gap,six_median_time,nine_never_share,promise_severity,fund_failure,label
+dry-run,334c,f9d56acf,a,11.85,fixed,a,,1,0,0,"range across the grid, not a probability"
+dry-run,334c,f9d56acf,a,35.55,fixed,a,27,1,0,0,"range across the grid, not a probability"
+dry-run,334c,f9d56acf,b,24.7,fixed,b,,1,0,0,"range across the grid, not a probability"
+dry-run,334c,f9d56acf,b,74.1,fixed,b,21,1,0,0,"range across the grid, not a probability"
