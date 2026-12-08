@@ -2,7 +2,7 @@
 
 - **Status:** hold; released by the guru when all six Needs are merged (the author wants as few headline runs as possible and accepts the delay)
 - **Agent:** 6
-- **Needs:** 311c, 312c, 313c, 314c, 315c, 319c
+- **Needs:** 312c, 313c, 315c, 319c, 321c, 333c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-05
@@ -18,7 +18,10 @@
 - Pounds base: low priority, for scale; use the current GDP and state the year.
 
 ## Run it as few times as possible (author, 2026-12-07)
-The headline is expensive to read and re-state, so it runs once, on the final levers, and again only when a later merge changes a number it quotes. It waits for 311c effects levers, 312c smooth pace rule, 313c promise for the whole life, 314c GDP and wage shocks, 315c `maj50` and decile incidence, and 319c the threshold map. The author accepts that it is pushed back as the model is refined. Parked briefs (316c, 317c, 318c, 320c) do not gate it; the headline marks what they would have settled as open. Each run gets its own folder under `results/final-run/` and a row in its README.
+The headline is expensive to read and re-state, so it runs once, on the final levers, and again only when a later merge changes a number it quotes. It waited for 311c effects levers and 314c GDP draws (merged 2026-12-08) and still waits for 321c government spending that does not grow with GDP (the author's spending hypothesis, layer 2), 312c smooth pace rule, 313c promise for the whole life, 315c `maj50` and decile incidence, and 319c the threshold map. The author accepts that it is pushed back as the model is refined. Parked briefs (316c, 317c, 318c, 320c) do not gate it; the headline marks what they would have settled as open. Each run gets its own folder under `results/final-run/` and a row in its README.
+
+## What the presentation will read (author, 2026-12-08; the data contract)
+The final presentation work (after 288c) draws one explorable chart in three or four dimensions: the author's hand-picked, evidence-backed point, with the P10 to P90 range across paths at the point and the range across every lever. It adds no model run, so this run must write the data it needs. Read `model-specs/lever-register.md`: its last section lists five files to write under `results/final-run/<run>/` (`point.json`, `fan.csv` with quantiles by year not medians, `ribbons.csv` one-at-a-time sweeps around the point, `cube.csv`, `levers.csv`). The run's design (Design, item 1) therefore adds: the point plus one-at-a-time sweeps of every lever in the register across its range, at 1,000 paths a cell, and the point itself at 10,000. Every effect lever is swept on both sides of zero (author ruling 2026-12-08; 333c opens the three that were bounded at zero). Ribbons are labelled "range across the grid, not a probability". Until the author hands the point over, the run uses the grounded case (effects 0, environment from the pack, policy at the register's defaults) as a placeholder point.
 
 ## Goal
 One baseline, a map and not a forecast: the grounded case (a pure continuation of today's data, every effect at zero), with situations (a) and (b) as the band ((b) the author's closer match to current UK reinvestment, the central reading; (a) the cautious bound). Never a single number, no pass line.

@@ -1,8 +1,8 @@
 # 317: Coupled retirement: the threshold steps down only when the retirement milestone is met
 
-- **Status:** parked (author, 2026-12-07: keep the ambition constrained; revive when the headline asks for it)
-- **Agent:** none
-- **Needs:** 314c
+- **Status:** ready
+- **Agent:** 5
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none; the council decides, both are shown
 - **Author/date:** K. Ogata with the guru, 2026-12-07
@@ -14,7 +14,7 @@ The author asks for the coupled rule to be built so the council can see both. De
 
 ## Design
 1. **The rule** `threshold_path: triggered` with a ladder of steps `w_0 > w_1 > ... > w_end` (the 298c descending shape, `w_start`, `w_end`, `shape`, now a ladder of 14 steps) and a trigger: the threshold steps down from `w_i` to `w_(i+1)` in a year only when (a) the share of the six replaced has reached `m_i` (the milestone, a schedule such as the next 1/14 of the six, swept) and (b) the fund (S plus L) is at least `f` times its refund and cost liability (313c's `L_t` if merged, else the running cost and the refund owed) and (c) at least `d` years have passed since the last step (a dwell, swept 0, 5, 10). Otherwise the threshold holds. The calendar path is the limit when the trigger is always met.
-2. **Study:** `fixed`, decoupled descents (298c shapes from 299c) and the triggered rule, both situations, 200 paths by three seeds, 300 years, tranche N 3, 2, 1 and the constant levy; the milestone and floor grid; the 314c `history` draws if merged, else `constant`. Report by decade the threshold, the payers (share and number), the six's and the nine's replaced share, the net WDT as % of GDP, fund failure and political failure, the bloc and burden (303c), the time to the end threshold (and "never reached in range"), the years a step waited and for which of (a), (b), (c).
+2. **Study:** `fixed`, decoupled descents (298c shapes from 299c) and the triggered rule, both situations, 200 paths by three seeds, 300 years, tranche N 3, 2, 1 and the constant levy; the milestone and floor grid; `gdp_draw: history` (the 314c driver switch) beside `constant`. Report by decade the threshold, the payers (share and number), the six's and the nine's replaced share, the net WDT as % of GDP, fund failure and political failure, the bloc and burden (303c), the time to the end threshold (and "never reached in range"), the years a step waited and for which of (a), (b), (c).
 3. **Reading.** Whether coupling avoids spending ahead of cash (the failure the fund design exists to prevent), what it costs in time to the end threshold, and whether it stalls (a threshold that never reaches £150,000): report where it does.
 
 ## Touches

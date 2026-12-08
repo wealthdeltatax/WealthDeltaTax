@@ -26,7 +26,7 @@ from __future__ import annotations
 
 import numpy as np
 
-DEFAULT = dict(m=None, x=0.05, p=0.75, theta=1.0, extra='E1', phase='sequential', n_one=6, n=0.0, order='parallel', pace='pounds', carry=False)
+DEFAULT = dict(m=None, x=0.05, p=0.75, theta=1.0, extra='E1', phase='sequential', n_one=6, n=0.0, order='parallel', pace='pounds', carry=False, spend=0.0)
 CASES = ('E0', 'E1', 'E2', 'E3')
 ORDERS, PACES = ('parallel', 'ascending'), ('pounds', 'share')
 TOL = 1e-9
@@ -55,6 +55,8 @@ def check(spec, names):
     s['carry'] = s['carry'] in (True, 'on')
     if s['n'] < 0:
         raise ValueError('n (years of replacement demand L must hold) is not negative')
+    if not 0.0 <= s['spend'] < 1.0:
+        raise ValueError(f"spend (311c, the share of the replaced revenue government spending falls by) lies in [0, 1), not {s['spend']!r}")
     return s
 
 
@@ -64,7 +66,7 @@ class Replacement:
     def __init__(self, b, gdp, spec=None):
         self.names = list(b)
         self.spec = check(spec, self.names)
-        self.pct = np.array([float(v) for v in b.values()])
+        self.pct = np.array([float(v) for v in b.values()]) * (1.0 - self.spec['spend'])                          # 311c S1: lower spending scales the receipts to be replaced (1 - spend); spend 0 multiplies by exactly 1
         self.gdp = np.asarray(gdp, float)
         self.queue = np.argsort(self.pct[:self.spec['n_one']], kind='stable')                       # ascending: the phase-one taxes, smallest base receipts first
         T, P = self.gdp.shape
