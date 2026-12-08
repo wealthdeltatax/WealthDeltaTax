@@ -1,6 +1,6 @@
 # 321: Government spending that does not grow with GDP: a spending-growth scalar
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 4
