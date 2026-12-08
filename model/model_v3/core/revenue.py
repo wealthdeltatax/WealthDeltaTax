@@ -131,11 +131,11 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
     book = K.Book(N, V0, alpha0={'C': 1.0, 'D': 1.0}, has_cv=has_cv, **book_kw)
     book.ledger = {k: np.zeros(N) for k in _CLASSES} if hh else None
     if tap: tap.batched()
-    prev = np.ones(N, bool) & (np.tile(np.tile(base.wealth, P), V) >= wmin * ph[0])
+    prev = np.ones(N, bool) & (np.tile(np.tile(base.wealth, P), V) >= wmin * TH.row(ph, 0, L, V))
     phs = [int(np.ceil((i + 1) * G / V)) for i in range(V)]
     for t in range(1, T + 1):
         il = np.tile(np.repeat(idx[t - 1], L), V)
-        th = il * ph[t - 1]                                   # the threshold's factor: the index x the path's phase (298c; ones when fixed)
+        th = il * TH.row(ph, t - 1, L, V)                                   # the threshold's factor: the index x the path's phase (298c; ones when fixed)
         W0 = book.family_true() + book.pen
         pay = W0 >= wmin * th
         gr = np.tile(np.repeat(g[t - 1], L), V)
@@ -247,10 +247,10 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
         ph = int(np.ceil((i + 1) * G / n_phase))
         book = K.Book(n, V0, alpha0={'C': 1.0, 'D': 1.0}, has_cv=has_cv, **book_kw)
         book.ledger = {k: np.zeros(n) for k in _CLASSES} if hh else None                 # per line, the state's stake by class: state_true and the refund cap read it
-        prev = np.ones(n, bool) & (np.tile(base.wealth, P) >= wmin * ph_t[0])
+        prev = np.ones(n, bool) & (np.tile(base.wealth, P) >= wmin * TH.row(ph_t, 0, L))
         for t in range(1, T + 1):
             il = np.repeat(idx[t - 1], L)
-            th = il * ph_t[t - 1]
+            th = il * TH.row(ph_t, t - 1, L)
             W0 = book.family_true() + book.pen                                          # the assessed base: units plus the pension balance (zero in the legacy arm)
             pay = W0 >= wmin * th
             gr = np.repeat(g[t - 1], L)

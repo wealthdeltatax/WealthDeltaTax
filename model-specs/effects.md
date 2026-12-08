@@ -1,0 +1,64 @@
+# Economic effect scenarios, stage one: the author's predicted effects as levers
+
+Brief 311c; plan `coarse-effects-plan.md`. Written before the code (S1). **Nothing here estimates an effect.** Every lever is an assumption the author may sweep: the model measures the fiscal consequence of a stated effect and the size at which it would change a result (the break-even). A lever at its default 0 changes nothing: the run, its outputs and its bytes are today's (a test, E1). The module is `core/effects.py` (layer 1, numpy only); `runner.core_run` calls it, so `run.py --lever` and the 268c council driver (`replace(ctx, eff=...)`) take the same code.
+
+## What a lever can touch (four channels, nothing else)
+| Channel | What moves | Who sees it |
+|---|---|---|
+| GDP | real GDP growth `gdp_g` (T, P): the GDP index, the replaced taxes' receipts (a fixed share of GDP), the corporate levy (a share of GDP) | the replacement rule, the fund's receipts, the walk's income growth |
+| Market | the real asset return paths `g`: asset values and the fund's return | the households' holdings, the wealth tax base, the fund |
+| Household only | `g` for the households alone, the fund's own return unchanged | the payers' wealth accrual (taxable wealth), not the fund |
+| Fund line | the replaced revenue the fund must pay (S1) and an extra inflow (debt service) | the waterfall |
+
+A rise in output is **not** revenue one for one. Replaced taxes and the levy follow GDP; the wealth tax follows payers' wealth, which follows asset returns; only the share `effect_asset_pass` of an output gain shows in asset values (default 0.5, a judgement, swept 0 to 1). With pass 0 a GDP boost raises what must be replaced as fast as the levy and leaves the wealth tax where it was.
+
+## Constants (levers.json, labelled judgement until a brief gives a register row)
+`effect_asset_pass` 0.5 (share of an output gain in asset values); `effect_capital_share` 0.4 (E3: the part of a productivity gain that is profit; the rest is wages); `effect_ramp_years` 20 (E3, E4 and the debt line phase in linearly over this many years); `effect_inflow_years` 10 (M1 runs this many years).
+
+## The levers (default 0; each names its transmission)
+Let `L(t)` be the output level gain of a lever in year t (a fraction; year 1 is the first model year, `L(0) = 0`), and `A(t) = 1 + s L(t)` the asset-value index it implies, `s` the pass-through of that lever. Then `gdp_g(t)` becomes `(1 + gdp_g(t)) (1 + L(t)) / (1 + L(t-1)) - 1` and the market return `g(t)` becomes `(1 + g(t)) A(t) / A(t-1) - 1`; several levers multiply.
+- **E1 `effect_level_pct`** (percent, -10 to 10): a one-off output level gain, in year 1: `L = b` for every t. Pass `s = effect_asset_pass`. Transmission: GDP level (wages and profits together) and, by the pass, asset prices once; receipts of the replaced taxes and the levy rise with GDP at once.
+- **E2 `effect_growth_pts`** (points a year, -1 to 1): extra growth every year: `L(t) = (1 + e)^t - 1`. Pass `s = effect_asset_pass`: asset returns rise by about `s e` a year. Transmission: a lasting change in GDP growth and in asset returns together; this is the one that changes the condition for completing at all (pace.md: take growth against the replaced tax's growth).
+- **E3 `effect_productivity_pct`** (percent, -10 to 10): output per hour: a level gain phased in over `effect_ramp_years`, `L(t) = p min(t / Y, 1)`. Pass `s = effect_asset_pass x effect_capital_share`: the wage part raises GDP and the replaced taxes (income tax, NI and VAT follow it) and reaches the wealth tax only through saving, which the model does not move.
+- **E4 `effect_efficiency_pct`** (percent, -10 to 10): the efficiency dividend of less friction in tax decisions and the end of NI on both sides: a level gain phased in over `effect_ramp_years` on the calendar, not tied to the share replaced (a coupled rule is a later brief). Pass `s = effect_asset_pass`. Transmission as E1, slower. Its size is read as "output rises by this much once the system has run for the ramp".
+- **B1 `effect_base_pts`** (points a year, -2 to 2): taxable base growth beyond GDP (automation and corporate wealth tolerated, the wealth share rising): the households' real return rises by this each year, `g_h = (1 + g)(1 + b) - 1`; the fund's return and GDP do not move. Transmission: taxable wealth accrual only.
+- **M1 `effect_inflow_pct`** (percent of payers' wealth a year, -2 to 2, for `effect_inflow_years` years): a positive base inflow of investment and migration; the same size negative is flight and avoidance. Same channel as B1, for the first Y years only. Transmission: taxable wealth only; GDP, wages and the replaced taxes are not moved by it (a conservative reading, stated). The sign is the only difference between the case and its mirror.
+- **T1 `effect_shock_absorb`** (0 to 1): the refund commitment dampens a share of the outflow shock: a household's negative real return in a year is reduced by this share, `g_h = g_h - T1 min(g_h, 0)` (after B1 and M1); the fund's own loss is not. Transmission: the fall in payers' wealth in a bad year (and so the refund it triggers), not its upside. On the council's adverse years A1 and A2 the driver applies the same rule to the scenario's class gains (`dampen`); A3 and A4 only as the draws' own losses.
+- **S1 `effect_spend_share`** (0 to 0.5) **and `effect_debt_pct`** (percent of GDP a year, 0 to 1): government spending falls as the burden on average households falls (the replaced revenue the fund must pay is smaller by this share, from the first step: `b_k` is scaled by `1 - S1` in the rule, so the pounds of every step and `M1d` scale and the share replaced `phi` does not), and the fund lowers borrowing and interest (an extra inflow into the fund, `debt` percent of GDP phased in over `effect_ramp_years`, added to the levy line). Transmission: the cost the fund meets and its inflow; no change in wealth or GDP.
+
+## Zero equals today
+`setting(levers)` returns None when every size is 0 (the constants are not read); `core_run` then runs no line of this module. A lever at 0 with another on changes only the other's effect (a test, E2). Household-side levers (B1, M1, T1) reach the households through the market paths: every `--fund` run and the council's have them; under fixed class gains (the feasibility map, `--fixed-gains`) the household arm's gains are constants and these three change nothing there (stated, not refused: the map runs on fixed gains by design).
+
+## Output and break-even (S3, S4)
+Per lever and both situations: the six's and the nine's median time to replace and never-share, fund failure and political failure, the bloc (M16) at year 30. The 310c severity marks are merged and are not in the stage-one study. The **break-evens** of a lever (author, 2026-12-08, replacing the first targets of 50 and 25 years, which the base already met) are the size that saves 5 and 10 years on the six's median against the base (from the start year, and by calendar year), the size at which the nine's never-finish share falls to 10% and to 5% (situation a, base 19.5%), and the size at which the six are within 25 years in 90% of paths, found on a grid of sizes by linear interpolation; "at base" where the base meets it; if no size in the range reaches it the report says "not reached in range", never an extrapolation. Combinations: E4 with B1, and E4 with T1, at their break-evens.
+
+## Not in
+Behaviour simulated, political durability, institutional stress, a coupled retirement rule, and any claim that an effect is real.
+
+
+## S1-spend-elasticity: the spending-growth scalar `effect_spend_elast` (brief 321c)
+**Assumed, not estimated.** 311c's S1 cut the replaced revenue by a fixed share from the first step (a level). The author's hypothesis is different: government spending does not have to grow with GDP, so the replaced revenue `b_k(t)` grows more slowly than GDP. The scalar `e` (`effect_spend_elast`, default **1**, range 0.5 to 1.5) sets the growth of `b_k`: `b_k(t) = b_k(0) (G_t / G_0)^e` with G the GDP index; with e = 1, `b_k` follows GDP one for one (today, 0 differences, bytes unchanged). With constant GDP growth of 1.57%, `b_k` grows at e times that. e below 1 is the hypothesis (spending grows slower than GDP); e above 1 is the opposite sign (the ageing and automation drift of 308c: spending rising faster than GDP).
+
+**Ramp.** The exponent builds in over `effect_ramp_years` (20): in year index t (1-based; year 1 has no growth step) the year's GDP growth ratio is raised to `1 + (e - 1) min(t / Y, 1)`, so the factor on the GDP-following base is `F(t) = prod_(s<=t) (G_s / G_(s-1))^((e - 1) min(s / Y, 1))`, `F(0) = 1`. The claimed health, welfare and pension effects take time; the ramp is a judgement (the same constant as E3, E4 and the debt line).
+
+**Where it enters.** `core/replacement.py` `Replacement`: the base receipts of every replaced tax in year t are `pct_k / 100 x F(t) x GDP_t` (the same factor for every tax, so the shares replaced, the retirement order and the weights `phi_group` do not change); `m1d` and `m1e` (percent of GDP) carry the factor. `core/effects.py` hands `elast` and the ramp to the rule as it hands S1's `spend` (`fund_kw`); it needs the replacement rule on. With e = 1 the factor is not applied (the arrays are the ones of today). It multiplies S1's `(1 - spend)`: the two both lower the replaced revenue, so they overlap (a double count if read as separate sources: S1 is a level from year 1, e a growth path).
+
+**Channels.** The author names three mechanisms. The scalar does not split them. The interest channel (lower borrowing, lower debt service) is carried by `effect_debt_pct`, a level inflow into the fund, not by e: interest is a flow the fund receives, not a part of the replaced revenue. A growth scalar is the right shape for the welfare, health and pension channels: each is a part of spending that grows with the population served and the cost per person, so its share of GDP drifts, and the effect of fewer hardships builds over years; a level cut does not describe a drift. Splitting e into the three needs data the pack does not hold (out of scope).
+
+**Size in units the author can compare.** Today's total public expenditure is 36.82% of GDP (the pack's `public_expenditure` total row, fiscal year 2019, the share the context carries). If total spending took the factor F, with constant GDP growth of 1.57% a year and the 20-year ramp, its share of GDP at year 50 and year 100 would be:
+
+| e | factor, year 50 | spending share, year 50 | factor, year 100 | spending share, year 100 |
+|---|---|---|---|---|
+| 0.5 | 0.729 | 26.9% | 0.494 | 18.2% |
+| 0.6 | 0.777 | 28.6% | 0.569 | 20.9% |
+| 0.7 | 0.828 | 30.5% | 0.655 | 24.1% |
+| 0.8 | 0.881 | 32.5% | 0.754 | 27.8% |
+| 0.9 | 0.939 | 34.6% | 0.869 | 32.0% |
+| 1 | 1.000 | 36.8% | 1.000 | 36.8% |
+| 1.1 | 1.065 | 39.2% | 1.151 | 42.4% |
+| 1.25 | 1.171 | 43.1% | 1.423 | 52.4% |
+| 1.5 | 1.371 | 50.5% | 2.024 | 74.5% |
+
+(The model applies F to the six and the nine taxes' receipts, not to total spending; the table reads e as the drift of the whole of spending, to compare with evidence.)
+
+**Zero equals today.** e = 1 is the default and `setting` returns None when every other lever is 0 as well; a run with e = 1 and another lever on changes only the other lever's effect. Break-evens, the gap (payers' wealth growth against the growth of the replaced revenue) and the package are the study's (`results/effects-spending/`).

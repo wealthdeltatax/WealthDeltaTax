@@ -1,0 +1,32 @@
+{
+ "a": {
+  "zero_differences": 0,
+  "political": 236,
+  "fund": 2,
+  "stored": [
+   236,
+   2
+  ],
+  "same_as_268c": true,
+  "paths": 1000,
+  "e1_differences": 0,
+  "e_half_differs": true,
+  "e_half_F_is_set": true,
+  "e1_F_is_none": true
+ },
+ "b": {
+  "zero_differences": 0,
+  "political": 193,
+  "fund": 0,
+  "stored": [
+   193,
+   0
+  ],
+  "same_as_268c": true,
+  "paths": 1000,
+  "e1_differences": 0,
+  "e_half_differs": true,
+  "e_half_F_is_set": true,
+  "e1_F_is_none": true
+ }
+}

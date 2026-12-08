@@ -2,7 +2,7 @@
 
 - **Status:** ready
 - **Agent:** 2
-- **Needs:** 312c, 315c
+- **Needs:** 337r
 - **Length:** 3
 - **Asks:** none; the author reads the map
 - **Author/date:** K. Ogata with the guru, 2026-12-07
@@ -18,6 +18,9 @@ The author asks for the threshold map before the headline. Show `fixed` as the r
 3. **Outputs, by decade and cell:** the threshold, payers (share and number), the six's and the nine's replaced share, the net WDT as % of GDP, the fund's fill (S plus L as % of GDP, the first year the fund meets L*), fund failure (refund and cost split), political failure, the refund promise (310c severity), the bloc, `half`, `maj50`: the first year `maj50` reaches 50% and whether it holds or falls back, and the years `maj50` is above 50% as a share of the horizon.
 4. **Reading:** a map of the first year `maj50` is met and its hold against the fund's fill time, per start, speed, shape and end; where lowering the threshold adds payers fast enough to pull `maj50` below 50% or lose it; whether any end below £150,000 (including all adults) is reached before 300 years and what it costs the six's time and the promise.
 5. State what the map does not say: households not adults, the independence of wealth and income, the 14-line payer step.
+
+## Added scope (author, 2026-12-08)
+Also report `maj50` durability (the share of paths where it passes 50% and stays above for 10, 25 and 50 years, and the year it falls back) for every cell, and include the coupled-retirement cells (`threshold_path: triggered`, 317c: milestone 0.5 and 1, dwell 1 and 5) beside the decoupled descents. Reading only; no new lever.
 
 ## Touches
 `results/threshold-map/` (new: `run.py`, `tables.py`, `report.md`, `tables.md`), its workflow. No model code unless the "all adults" end needs a value the lever refuses (a `w_end` below the poorest line): then one change in `threshold.py`, default unchanged, a test, a smoke entry and the guru checklist rows.

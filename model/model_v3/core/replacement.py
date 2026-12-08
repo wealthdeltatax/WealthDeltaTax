@@ -16,6 +16,9 @@ COUNCIL. m_k (default 1) and the phase rule: 'sequential' (the six first; phase 
 ORDER (276c, levers.json `retirement_order` and `retirement_pace`). 'parallel' (default): every eligible tax steps at once, as above. 'ascending': the phase-one taxes are cut one at a time, smallest base receipts
 first; phase two stays parallel. Pace 'pounds': a year's planned and extra cuts are the pounds the parallel rule gives the phase-one taxes, handed over in the order (a tax is finished before the next is touched),
 so D is the parallel rule's. Pace 'share': only the current tax is eligible and steps by m_k x of its own original receipts, so the six take about six times as long at the same x; extra cuts follow.
+CARRY (312c, levers.json `pace_carry`, default off). With one tax stepping at a time, a tax that finishes in a year with less than its step to go leaves the unused pounds of that year's step (m_k x of its receipts, less
+what it took); on, they open the next taxes of the six in the queue the same year (share of the next tax = pounds / its receipts, at most its own step), so the total step never exceeds the funded step and the six take
+100 n / x years, not n ceil(100 / x). The funding checks read the total step. Phase two is never reached by the carry: its planned step opens the year after Phi_six reaches theta, as the rule tests it (the extra cut tests it again).
 This order is the replacement rule's alone: the M1e trigger (`revenue.retire`) is smallest first whatever the lever says. Years are 1-based as elsewhere, 0 means never. Flows are billions of pounds, real, arrays (T, P).
 """
 
@@ -23,7 +26,7 @@ from __future__ import annotations
 
 import numpy as np
 
-DEFAULT = dict(m=None, x=0.05, p=0.75, theta=1.0, extra='E1', phase='sequential', n_one=6, n=0.0, order='parallel', pace='pounds', cover=0.0)
+DEFAULT = dict(m=None, x=0.05, p=0.75, theta=1.0, extra='E1', phase='sequential', n_one=6, n=0.0, order='parallel', pace='pounds', carry=False, spend=0.0, elast=1.0, elast_ramp=20, cover=0.0)
 CASES = ('E0', 'E1', 'E2', 'E3')
 ORDERS, PACES = ('parallel', 'ascending'), ('pounds', 'share')
 TOL = 1e-9
@@ -47,11 +50,26 @@ def check(spec, names):
     s['n_one'] = int(s['n_one'])
     if s['order'] == 'ascending' and (s['m'][:s['n_one']] == 0).any():
         raise ValueError('ascending order: a phase-one tax with multiplier 0 would never be finished and would hold back the order')
+    if s['carry'] not in (True, False, 'on', 'off'):
+        raise ValueError(f"carry {s['carry']!r} (on or off)")
+    s['carry'] = s['carry'] in (True, 'on')
     if s['n'] < 0:
         raise ValueError('n (years of replacement demand L must hold) is not negative')
     if s['cover'] < 0:
         raise ValueError('cover (313c promise_cover, the refund reserve as a multiple of the liability a step must leave) is not negative; 0 is off')
+    if not 0.0 <= s['spend'] < 1.0:
+        raise ValueError(f"spend (311c, the share of the replaced revenue government spending falls by) lies in [0, 1), not {s['spend']!r}")
+    if not 0.0 < s['elast'] <= 2.0 or int(s['elast_ramp']) != s['elast_ramp'] or s['elast_ramp'] < 1:
+        raise ValueError(f"elast (321c, the elasticity of the replaced revenue to GDP) lies in (0, 2] and elast_ramp is a whole number of years from 1, not {s['elast']!r}, {s['elast_ramp']!r}")
     return s
+
+
+def factor(gdp, e, ramp):
+    """321c: (T, P) the factor F(t) on the GDP-following base, `prod_{s<=t} (G_s / G_{s-1})^((e - 1) min(s / ramp, 1))`, F(0) = 1; None at e = 1 (today: the base is not touched, bits unchanged)."""
+    if e == 1.0:
+        return None
+    ex = ((e - 1.0) * np.minimum(np.arange(1, gdp.shape[0]) / float(ramp), 1.0))[:, None]
+    return np.vstack([np.ones((1, gdp.shape[1])), np.cumprod((gdp[1:] / gdp[:-1]) ** ex, axis=0)])
 
 
 class Replacement:
@@ -61,8 +79,9 @@ class Replacement:
         self.names = list(b)
         self.spec = check(spec, self.names)
         self.liab = None          # 313c: (T, P) liability series, set by revenue.revenue when cover > 0
-        self.pct = np.array([float(v) for v in b.values()])
+        self.pct = np.array([float(v) for v in b.values()]) * (1.0 - self.spec['spend'])                          # 311c S1: lower spending scales the receipts to be replaced (1 - spend); spend 0 multiplies by exactly 1
         self.gdp = np.asarray(gdp, float)
+        self.F = factor(self.gdp, self.spec['elast'], self.spec['elast_ramp'])                         # 321c: b_k grows e times GDP (None at e 1: today)
         self.queue = np.argsort(self.pct[:self.spec['n_one']], kind='stable')                       # ascending: the phase-one taxes, smallest base receipts first
         T, P = self.gdp.shape
         K = len(self.names)
@@ -100,8 +119,22 @@ class Replacement:
             pounds = pounds - take
         return step
 
+    def _carried(self, step, base, el):
+        """(K, P): `step` with the unused part of a finishing phase-one tax's step opened on the taxes still waiting in the queue (spec `carry`, 312c); `step` itself when off. A tax waits if it is unfinished and not open."""
+        if not self.spec['carry']:
+            return step
+        out, left, mx = step.copy(), np.zeros(step.shape[1]), self.spec['m'][:, None] * self.spec['x']
+        for i in self.queue:
+            wait = (self.phi[i] < 1.0 - TOL) & ~el[i] & (base[i] > TOL) & (left > 0)
+            take = np.where(wait, np.minimum(np.minimum(1.0 - self.phi[i], mx[i]), left / np.where(base[i] > TOL, base[i], 1.0)), 0.0)
+            out[i], left = out[i] + take, left - take * base[i]
+            unused = mx[i] - step[i]
+            left = left + np.where(el[i] & (unused > TOL), unused * base[i], 0.0)
+        return out
+
     def _base(self, t):
-        return self.pct[:, None] / 100.0 * self.gdp[t][None, :]
+        base = self.pct[:, None] / 100.0 * self.gdp[t][None, :]
+        return base if self.F is None else base * self.F[t][None, :]
 
     def demand(self, t):
         """(D_t, Delta_t): the revenue already replaced, and the cost of the next planned step if it were made (213c's L* target reads it)."""
@@ -110,6 +143,7 @@ class Replacement:
         step = np.minimum(1.0 - self.phi, m * x) * el
         if self._ordered('pounds'):
             step[:n1] = self._hand_over(x * (m[:n1] * base[:n1]).sum(axis=0) * el[:n1].any(axis=0), base, el)
+        step = self._carried(step, base, el)
         self.seen = (base, step)
         self.d, self.delta = (self.phi * base).sum(axis=0), (step * base).sum(axis=0)
         return self.d, self.delta
@@ -157,11 +191,12 @@ class Replacement:
 
     def m1d(self):
         """The forgone receipts D_t / GDP_t (T, P), percent of GDP."""
-        return (self.PHI * self.pct[None, :, None]).sum(axis=1)
+        m = (self.PHI * self.pct[None, :, None]).sum(axis=1)
+        return m if self.F is None else m * self.F
 
     def m1e(self):
         """{tax: phi_k b_k(t) as percent of GDP (T, P)} for every tax of the base."""
-        return {k: self.PHI[:, i, :] * self.pct[i] for i, k in enumerate(self.names)}
+        return {k: self.PHI[:, i, :] * self.pct[i] * (1.0 if self.F is None else self.F) for i, k in enumerate(self.names)}
 
     def years(self):
         """(P, K): first year phi_k = 1, 0 never (P5, the retirement year)."""

@@ -36,7 +36,7 @@ from dataclasses import dataclass, replace
 
 import numpy as np
 
-from model_v3.core import base as bs, kernel as K, levy as lv, threshold as ths
+from model_v3.core import base as bs, effects as ef, kernel as K, levy as lv, threshold as ths
 from model_v3.core import burden as bd
 from model_v3.core import pack as pk
 from model_v3.core import returns as rt
@@ -78,7 +78,9 @@ class Ctx:
     order: object = None    # fund_switches.order (276c): None, the replacement rule's parallel order
     levy: object = None; thr: object = None; gov: object = None   # gov: fund_switches.cost (304c): None, the fund pays its own running cost | levy.setting (284c): None, M1b is I-D7a every year; else {'tau'}, the credited levy | threshold.setting (298c): None, a fixed threshold
     promise: object = None  # promise(levers) (313c): None, no coverage floor | {'cover', 'fall'}
+    inc: str = 'proportional'   # incidence(levers) (315c): the lever `incidence`, 'proportional' (default) or 'etb'
     years: int = 100        # horizon(levers) (295c): the years level 1 and level 2 draw, 100 to 300
+    eff: object = None      # effects.setting(levers) (311c): None, every effect lever 0
 
 
 @dataclass(frozen=True)
@@ -102,7 +104,15 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
     bill, income = bd.pack_deciles(pack)
     gdp_g = float(np.mean(rv.gdp_growth(pack, rt.real_series(pack)[0])))
     return Ctx(pack, reg, mp, tuple(tier1), frozenset(manifest_ids), frozenset(once), {i: float(reg[i].central) for i in ids}, rv.taxes(pack, mp['x2']['lines'], mp['parts']), bill, income,
-               one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {}, order=fs.order(levers), levy=lv.setting(levers), thr=ths.setting(levers), gov=fs.cost(levers), promise=promise(levers), years=horizon(levers))
+               one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {}, order=fs.order(levers), levy=lv.setting(levers), thr=ths.setting(levers), gov=fs.cost(levers), promise=promise(levers), inc=incidence_method(levers), years=horizon(levers), eff=ef.setting(levers))
+
+
+def incidence_method(levers):
+    """315c: the lever `incidence`: 'proportional' (default, the model as before) or 'etb' (the pack's published decile shares where it has them)."""
+    m = levers.get('incidence', 'proportional')
+    if m not in bd.METHODS:
+        raise RunnerError(f'incidence must be one of {bd.METHODS}, not {m!r}')
+    return m
 
 
 def horizon(levers):
@@ -215,19 +225,43 @@ class Raw:
     c: float
     h: int
     arm: dict = None
+    thr: dict = None                                          # 317c: the triggered threshold's levels k (T, P), the conditions that held a step (T, P), the passes and the paths still moving
 
 
 def core_run(ctx, theta, spec, g, gdp_g, full=False, tweak=None):
+    """317c: ctx.thr 'triggered' is a fixed point: pass 0 walks the staircase calendar, each next pass sets every path's levels from the last pass's share of the six replaced and fund over liabilities (ths.levels) and walks again, until no
+    level moves or `max_passes` (raw.thr: k, wait, passes, unsettled). Anything else is one pass, exactly as before."""
+    s = ctx.thr
+    if not s or s.get('path') != 'triggered':
+        return _core_pass(ctx, theta, spec, g, gdp_g, full, tweak)
+    k = None
+    for n in range(1, int(s.get('max_passes', 40)) + 1):
+        raw = _core_pass(ctx, theta, spec, g, gdp_g, full, tweak, {**s, 'k': k})
+        f, rp = raw.r.get('fund'), raw.r.get('repl')
+        if f is None or rp is None:
+            raise ValueError("threshold_path 'triggered' needs the waterfall fund and a replacement rule (--fund waterfall --replacement ...)")
+        due = f['due'] + f['cost_due']
+        k2, wait = ths.levels(s, rp['phi_six'], np.where(due > 1e-9, f['stock'] / np.maximum(due, 1e-9), np.inf))
+        moved = (k2 != (ths.phase_levels(k2.shape[0], s) if k is None else k)).any(axis=0)
+        object.__setattr__(raw, 'thr', dict(k=k2, wait=wait, passes=n, unsettled=moved))        # (Raw is frozen)
+        if not moved.any():
+            return raw
+        k = k2
+    return raw
+
+
+def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None):
     """One schedule (`spec`) on the paths g (T, P): the core modules run once, kept raw, under the arm `ctx.arm`. `full` takes the receipts from revenue.run_lines (the same numbers, a test); `tweak` maps the base."""
     g, gdp_g = np.asarray(g, float), np.asarray(gdp_g, float)
+    g, gdp_g, gh = ef.apply(ctx.eff, g, gdp_g)                      # 311c: effect levers (None: nothing); gh the households' own return, the fund and the state's ledger keep g
     T, P = g.shape                                                            # 295c: the run's years are the rows of g (the module's T is the default horizon)
     b = (tweak or (lambda x: x))(shaped(ctx, theta, spec['ratio']))
     rate = sc.rate_function(spec['k_ln'], spec['tau_0'], spec['tau_m'], b.w_min, 'logistic_ln')
-    lam, ar = {**env_of(ctx, theta).lam, **sw.phase_kw(ctx.arm)}, ab.build(ctx.arm, ctx, theta, b, g, gdp_g)
+    lam, ar = {**env_of(ctx, theta).lam, **sw.phase_kw(ctx.arm), **({'threshold_path': thr} if thr else {})}, ab.build(ctx.arm, ctx, theta, b, g, gdp_g)
     c, tap = ar.c, (bd.Tap(b, gdp_g, len(b.labels), P, **{k: lam[k] for k in ('n_phase', 'index') if k in lam}) if ar.name != 'legacy' else None)    # 152c: the household arm walks the years once: the ledger's walk (revenue.run_lines) feeds the burden's line flows
-    fl = None if tap else bd.line_flows(b, rate, g, gdp_g, c, hook=ar.make(), **lam)
+    fl = None if tap else bd.line_flows(b, rate, gh, gdp_g, c, hook=ar.make(), **lam)
     if tap or full or ctx.promise:
-        run, fl = rv.run_lines(b, rate, g, gdp_g, c, hook=ar.make(), tap=tap, **lam, **({'claim_phi': ctx.promise['fall']} if ctx.promise else {})), (tap.flows() if tap else fl)    # (the right side reads the tap after the walk)
+        run, fl = rv.run_lines(b, rate, gh, gdp_g, c, hook=ar.make(), tap=tap, **lam, **({'claim_phi': ctx.promise['fall']} if ctx.promise else {})), (tap.flows() if tap else fl)    # (the right side reads the tap after the walk)
     else:
         net, z = np.einsum('tnp,n->tp', fl['net'], fl['wt']) * fl['adults_k'], np.zeros((T, P))
         run = dict(tax=net, refund=z, death_tax=z, heir=z, death_B=z, death_D=z, payers=z, entries=z, exits=z, fall_through=z, gdp_index=np.cumprod(1.0 + gdp_g, axis=0), adults_k=fl['adults_k'])
@@ -237,12 +271,12 @@ def core_run(ctx, theta, spec, g, gdp_g, full=False, tweak=None):
     if ctx.promise:
         kw['repl'] = {**kw['repl'], 'cover': ctx.promise['cover']}
     h, ms = int(theta['I-D14e']), theta['I-D8a']
-    r = rv.revenue(run, ctx.gdp0, lv.net(ctx.levy, theta, g, gdp_g), ctx.rec, g, ctx.exp, c, int(theta['I-D14d']), ms, ms, h, ar.safe(T, P), theta['I-D14f'] / 100, eta=(eta := fsw.tax_eta(ctx)), fl=fl, **kw)
+    r = rv.revenue(run, ctx.gdp0, ef.levy(ctx.eff, lv.net(ctx.levy, theta, g, gdp_g), T), ctx.rec, g, ctx.exp, c, int(theta['I-D14d']), ms, ms, h, ar.safe(T, P), theta['I-D14f'] / 100, eta=(eta := fsw.tax_eta(ctx)), fl=fl, **ef.fund_kw(ctx.eff, fs.kw(ctx)))
     r['P5'] = r['P5'][:, :len(ctx.rec)]                                       # the replacement rule also times the three phase-two taxes (r['repl']); the incidence is of the retired taxes only (216c)
     fill, ok, one = r['fill'], ~r['unfilled'], np.ones(P, int)
     lo = {'transition': one, 'short': fill + 1, 'long': 51 * one}
     hi = {'transition': np.where(ok, fill, T), 'short': fill + h, 'long': T * one}
-    inc = bd.incidence(patched(ctx, theta), list(ctx.rec), ctx.mp['parts'], ctx.mp['payer_taxes'])
+    inc = bd.incidence(patched(ctx, theta), list(ctx.rec), ctx.mp['parts'], ctx.mp['payer_taxes'], ctx.inc)
     return Raw(spec, b, rate, fl, run, r, lo, hi, ok, inc, g, gdp_g, c, h, fsw.stated(ar.label, eta))
 
 

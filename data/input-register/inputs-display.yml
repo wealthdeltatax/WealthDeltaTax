@@ -357,3 +357,33 @@ inputs:
   I-C1g: {unit: years, decimals: 0, display_unit: "years", scale: 1}
   I-C2a: {unit: ratio, decimals: 1, display_unit: "pp of GDP per decade", scale: 1}
   I-C2b: {unit: ratio, decimals: 1, display_unit: "% per decade", scale: 1}
+  I-H9a: {unit: pct, decimals: 2, display_unit: "% of the tax", scale: 1}
+  I-H9b: {unit: pct, decimals: 2, display_unit: "% of the tax", scale: 1}
+  I-H9c: {unit: pct, decimals: 2, display_unit: "% of the tax", scale: 1}
+  I-H9d: {unit: pct, decimals: 2, display_unit: "% of the tax", scale: 1}
+  I-H9e: {unit: pct, decimals: 2, display_unit: "% of the tax", scale: 1}
+  I-H9f: {unit: pct, decimals: 2, display_unit: "% of the tax", scale: 1}
+  I-H9g: {unit: pct, decimals: 2, display_unit: "% of the tax", scale: 1}
+  I-H9h: {unit: pct, decimals: 2, display_unit: "% of the tax", scale: 1}
+  I-H9i: {unit: pct, decimals: 2, display_unit: "% of the tax", scale: 1}
+  I-H9j: {unit: pct, decimals: 2, display_unit: "% of the tax", scale: 1}
+  I-H10a: {unit: pct, decimals: 2, display_unit: "% of the tax", scale: 1}
+  I-H10b: {unit: pct, decimals: 2, display_unit: "% of the tax", scale: 1}
+  I-H10c: {unit: pct, decimals: 2, display_unit: "% of the tax", scale: 1}
+  I-H10d: {unit: pct, decimals: 2, display_unit: "% of the tax", scale: 1}
+  I-H10e: {unit: pct, decimals: 2, display_unit: "% of the tax", scale: 1}
+  I-H10f: {unit: pct, decimals: 2, display_unit: "% of the tax", scale: 1}
+  I-H10g: {unit: pct, decimals: 2, display_unit: "% of the tax", scale: 1}
+  I-H10h: {unit: pct, decimals: 2, display_unit: "% of the tax", scale: 1}
+  I-H10i: {unit: pct, decimals: 2, display_unit: "% of the tax", scale: 1}
+  I-H10j: {unit: pct, decimals: 2, display_unit: "% of the tax", scale: 1}
+  I-H11a: {unit: pct, decimals: 2, display_unit: "% of the tax", scale: 1}
+  I-H11b: {unit: pct, decimals: 2, display_unit: "% of the tax", scale: 1}
+  I-H11c: {unit: pct, decimals: 2, display_unit: "% of the tax", scale: 1}
+  I-H11d: {unit: pct, decimals: 2, display_unit: "% of the tax", scale: 1}
+  I-H11e: {unit: pct, decimals: 2, display_unit: "% of the tax", scale: 1}
+  I-H11f: {unit: pct, decimals: 2, display_unit: "% of the tax", scale: 1}
+  I-H11g: {unit: pct, decimals: 2, display_unit: "% of the tax", scale: 1}
+  I-H11h: {unit: pct, decimals: 2, display_unit: "% of the tax", scale: 1}
+  I-H11i: {unit: pct, decimals: 2, display_unit: "% of the tax", scale: 1}
+  I-H11j: {unit: pct, decimals: 2, display_unit: "% of the tax", scale: 1}

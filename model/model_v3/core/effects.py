@@ -1,0 +1,118 @@
+"""
+effects.py -- economic effect levers, stage one (model v3, brief 311c; `model-specs/effects.md`)
+================================================================================================
+Layer L1 (numpy only, no project import). Every lever is an ASSUMED effect, zero by default: the model measures the fiscal consequence of a stated size, it never estimates the effect. `setting(levers)` is None when every size
+is 0, and `runner.core_run` then calls nothing here, so a run is byte for byte what it was. Four channels: GDP growth, the market return paths, the households' own return, and two fund lines (`fund_kw`, `levy`).
+A rise in output is not revenue one for one: only the share `effect_asset_pass` of an output gain shows in asset values (E3: times `effect_capital_share`). Level gains: E1 `effect_level_pct` once in year 1; E2 `effect_growth_pts` a
+year, compounding; E3 `effect_productivity_pct` and E4 `effect_efficiency_pct` phased in linearly over `effect_ramp_years`. Households only: B1 `effect_base_pts` a year, M1 `effect_inflow_pct` for `effect_inflow_years` (either sign),
+T1 `effect_shock_absorb` (a share of a household's negative real return absorbed). Fund: S1 `effect_spend_share` (the replaced revenue the fund pays is smaller by this share) and `effect_debt_pct` (an inflow, percent of GDP,
+phased in over `effect_ramp_years`, added to the levy line, so to M1b); 321c: `effect_spend_elast` (default 1) the growth of the replaced revenue as e times GDP's, the exponent
+building in over the ramp (replacement.factor). Years are 1-based; `L(0) = 0`.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+
+SIZES = {'effect_level_pct': (-10, 10), 'effect_growth_pts': (-1, 1), 'effect_productivity_pct': (-10, 10), 'effect_efficiency_pct': (-10, 10), 'effect_base_pts': (-2, 2), 'effect_inflow_pct': (-2, 2),
+         'effect_shock_absorb': (0, 1), 'effect_spend_share': (0, 0.5), 'effect_debt_pct': (0, 1), 'effect_spend_elast': (0.5, 1.5)}
+DEFAULT = {'effect_spend_elast': 1}                 # 321c: the one lever whose "off" is 1, not 0
+HOUSEHOLD = ('effect_base_pts', 'effect_inflow_pct', 'effect_shock_absorb')
+NUM = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def setting(levers):
+    """None when every size is 0 (the constants are then not read); else the sizes and the four constants as a dict. ValueError for a size outside its range or a constant outside [0, 1] or not a whole number of years."""
+    e = {k: levers.get(k, DEFAULT.get(k, 0)) for k in SIZES}
+    bad = [k for k, (lo, hi) in SIZES.items() if not NUM(e[k]) or not lo <= e[k] <= hi]
+    if bad:
+        raise ValueError(f'effect levers out of range: {[(k, e[k], SIZES[k]) for k in bad]}')
+    if all(e[k] == DEFAULT.get(k, 0) for k in e):
+        return None
+    c = dict(asset_pass=levers.get('effect_asset_pass', 0.5), capital_share=levers.get('effect_capital_share', 0.4), ramp=levers.get('effect_ramp_years', 20), inflow=levers.get('effect_inflow_years', 10))
+    if not all(NUM(c[k]) and 0 <= c[k] <= 1 for k in ('asset_pass', 'capital_share')) or not all(NUM(c[k]) and c[k] == int(c[k]) and c[k] >= 1 for k in ('ramp', 'inflow')):
+        raise ValueError(f'effect constants: asset_pass and capital_share in [0, 1], ramp and inflow years whole numbers from 1: {c}')
+    return {**e, **c, 'ramp': int(c['ramp']), 'inflow': int(c['inflow'])}
+
+
+def _col(a, x):
+    return np.asarray(a, float).reshape((-1,) + (1,) * (np.ndim(x) - 1))
+
+
+def _levels(e, T):
+    """[(L, s)]: the output level gain L (T + 1,) of each lever in use and the share s of it that shows in asset values."""
+    t, ap = np.arange(T + 1.0), e['asset_pass']
+    ramp = np.minimum(t / e['ramp'], 1.0)
+    out = []
+    if e['effect_level_pct']:
+        out.append((np.where(t >= 1, e['effect_level_pct'] / 100.0, 0.0), ap))
+    if e['effect_growth_pts']:
+        out.append(((1.0 + e['effect_growth_pts'] / 100.0) ** t - 1.0, ap))
+    if e['effect_productivity_pct']:
+        out.append((e['effect_productivity_pct'] / 100.0 * ramp, ap * e['capital_share']))
+    if e['effect_efficiency_pct']:
+        out.append((e['effect_efficiency_pct'] / 100.0 * ramp, ap))
+    return out
+
+
+def _grow(r, rate):
+    """Rate `rate` (T, ...) compounded by the ratio r (T,) of an index; where the ratio is exactly 1 the rate is returned as it is (bits unchanged)."""
+    r = _col(r, rate)
+    return np.where(r == 1.0, rate, (1.0 + rate) * r - 1.0)
+
+
+def paths(e, g, gdp_g):
+    """(g, gdp_g) after the output levers: GDP growth by the product of the levels, the market return by the product of their asset-value indices (E1 to E4)."""
+    g, gdp_g = np.asarray(g, float), np.asarray(gdp_g, float)
+    lv = _levels(e, g.shape[0])
+    if not lv:
+        return g, gdp_g
+    G, A = np.prod([1.0 + L for L, _ in lv], axis=0), np.prod([1.0 + s * L for L, s in lv], axis=0)
+    return _grow(A[1:] / A[:-1], g), _grow(G[1:] / G[:-1], gdp_g)
+
+
+def household(e, g):
+    """The households' own real return paths (T, P): B1 and M1 compound their extra return, T1 then absorbs its share of a negative return; the fund's return is not this. The household arm reads these paths only with market
+    paths on (every `--fund` run, the council's); under fixed class gains (the feasibility map, `--fixed-gains`) its gains are constants and these three levers change nothing there (spec, Zero equals today)."""
+    if not any(e[k] for k in HOUSEHOLD):
+        return g
+    t = np.arange(1, g.shape[0] + 1)
+    h = _grow((1.0 + e['effect_base_pts'] / 100.0) * (1.0 + e['effect_inflow_pct'] / 100.0 * (t <= e['inflow'])), g) if e['effect_base_pts'] or e['effect_inflow_pct'] else g
+    return h - e['effect_shock_absorb'] * np.minimum(h, 0.0) if e['effect_shock_absorb'] else h
+
+
+def apply(e, g, gdp_g):
+    """(g, gdp_g, g_households): the market and GDP paths after the output levers and the households' own return; with e None, the paths as given and g again."""
+    if e is None:
+        return g, gdp_g, g
+    g, gdp_g = paths(e, g, gdp_g)
+    return g, gdp_g, household(e, g)
+
+
+def dampen(e, x):
+    """T1 on a class gain (a number or an array) outside the household path, as a driver applies it to a scenario's shock: the negative part reduced by the absorbed share; x as it is when T1 is 0 or e is None."""
+    return x if e is None or not e['effect_shock_absorb'] else np.asarray(x, float) - e['effect_shock_absorb'] * np.minimum(np.asarray(x, float), 0.0)
+
+
+def levy(e, net, T):
+    """The levy `revenue.revenue` reads (a number or core/levy.py's lines) with the debt-service inflow added to its net (and gross): percent of GDP, linear over `effect_ramp_years`."""
+    if e is None or not e['effect_debt_pct']:
+        return net
+    x = (e['effect_debt_pct'] * np.minimum(np.arange(1.0, T + 1) / e['ramp'], 1.0))[:, None]
+    lines = net if isinstance(net, dict) else dict(net=net)
+    return {**lines, 'net': lines['net'] + x, **({'gross': lines['gross'] + x} if 'gross' in lines else {})}
+
+
+def fund_kw(e, kw):
+    """`fs.kw(ctx)` with S1 and the spending elasticity (321c) handed to the replacement rule (`spend`, `elast`, `elast_ramp`); both need the rule on."""
+    if e is None or not (e['effect_spend_share'] or e['effect_spend_elast'] != 1):
+        return kw
+    if 'repl' not in kw:
+        raise ValueError('effect_spend_share and effect_spend_elast need the replacement rule (--fund waterfall --replacement ...): they scale the replaced revenue')
+    el = e['effect_spend_elast'] != 1
+    return {**kw, 'repl': {**kw['repl'], **({'spend': e['effect_spend_share']} if e['effect_spend_share'] else {}), **({'elast': e['effect_spend_elast'], 'elast_ramp': e['ramp']} if el else {})}}
+
+
+def label(e):
+    """The run record's statement (None when off): every size is an assumption, never an estimate."""
+    return None if e is None else {**e, 'status': 'assumed, not estimated: the model measures the fiscal consequence of each size'}

@@ -1,5 +1,5 @@
 {
- "count": 339,
+ "count": 369,
  "inputs": [
   {
    "central": 5.94,
@@ -4820,6 +4820,426 @@
     "SH8"
    ],
    "unit": "%"
+  },
+  {
+   "central": 1.73,
+   "coverage": "UK households, FYE 2024, decile of individuals",
+   "high": 1.73,
+   "id": "I-H9a",
+   "input": "Share of Income tax borne by the bottom equivalised-disposable-income decile of households, FYE 2024 (315c; M4a, M16, M17, the household arm)",
+   "judgement": false,
+   "low": 0.12,
+   "nulls": {},
+   "sources": [
+    "SH11"
+   ],
+   "unit": "% of the tax"
+  },
+  {
+   "central": 1.49,
+   "coverage": "UK households, FYE 2024, decile of individuals",
+   "high": 1.49,
+   "id": "I-H9b",
+   "input": "Share of Income tax borne by the 2nd equivalised-disposable-income decile of households, FYE 2024 (315c; M4a, M16, M17, the household arm)",
+   "judgement": false,
+   "low": 0.61,
+   "nulls": {},
+   "sources": [
+    "SH11"
+   ],
+   "unit": "% of the tax"
+  },
+  {
+   "central": 2.54,
+   "coverage": "UK households, FYE 2024, decile of individuals",
+   "high": 2.54,
+   "id": "I-H9c",
+   "input": "Share of Income tax borne by the 3rd equivalised-disposable-income decile of households, FYE 2024 (315c; M4a, M16, M17, the household arm)",
+   "judgement": false,
+   "low": 1.68,
+   "nulls": {},
+   "sources": [
+    "SH11"
+   ],
+   "unit": "% of the tax"
+  },
+  {
+   "central": 3.56,
+   "coverage": "UK households, FYE 2024, decile of individuals",
+   "high": 3.56,
+   "id": "I-H9d",
+   "input": "Share of Income tax borne by the 4th equivalised-disposable-income decile of households, FYE 2024 (315c; M4a, M16, M17, the household arm)",
+   "judgement": false,
+   "low": 2.95,
+   "nulls": {},
+   "sources": [
+    "SH11"
+   ],
+   "unit": "% of the tax"
+  },
+  {
+   "central": 4.83,
+   "coverage": "UK households, FYE 2024, decile of individuals",
+   "high": 4.83,
+   "id": "I-H9e",
+   "input": "Share of Income tax borne by the 5th equivalised-disposable-income decile of households, FYE 2024 (315c; M4a, M16, M17, the household arm)",
+   "judgement": false,
+   "low": 4.43,
+   "nulls": {},
+   "sources": [
+    "SH11"
+   ],
+   "unit": "% of the tax"
+  },
+  {
+   "central": 5.82,
+   "coverage": "UK households, FYE 2024, decile of individuals",
+   "high": 5.82,
+   "id": "I-H9f",
+   "input": "Share of Income tax borne by the 6th equivalised-disposable-income decile of households, FYE 2024 (315c; M4a, M16, M17, the household arm)",
+   "judgement": false,
+   "low": 5.51,
+   "nulls": {},
+   "sources": [
+    "SH11"
+   ],
+   "unit": "% of the tax"
+  },
+  {
+   "central": 7.77,
+   "coverage": "UK households, FYE 2024, decile of individuals",
+   "high": 7.93,
+   "id": "I-H9g",
+   "input": "Share of Income tax borne by the 7th equivalised-disposable-income decile of households, FYE 2024 (315c; M4a, M16, M17, the household arm)",
+   "judgement": false,
+   "low": 7.69,
+   "nulls": {},
+   "sources": [
+    "SH11"
+   ],
+   "unit": "% of the tax"
+  },
+  {
+   "central": 10.15,
+   "coverage": "UK households, FYE 2024, decile of individuals",
+   "high": 10.15,
+   "id": "I-H9h",
+   "input": "Share of Income tax borne by the 8th equivalised-disposable-income decile of households, FYE 2024 (315c; M4a, M16, M17, the household arm)",
+   "judgement": false,
+   "low": 9.97,
+   "nulls": {},
+   "sources": [
+    "SH11"
+   ],
+   "unit": "% of the tax"
+  },
+  {
+   "central": 14.18,
+   "coverage": "UK households, FYE 2024, decile of individuals",
+   "high": 15.42,
+   "id": "I-H9i",
+   "input": "Share of Income tax borne by the 9th equivalised-disposable-income decile of households, FYE 2024 (315c; M4a, M16, M17, the household arm)",
+   "judgement": false,
+   "low": 14.18,
+   "nulls": {},
+   "sources": [
+    "SH11"
+   ],
+   "unit": "% of the tax"
+  },
+  {
+   "central": 47.93,
+   "coverage": "UK households, FYE 2024, decile of individuals",
+   "high": 51.35,
+   "id": "I-H9j",
+   "input": "Share of Income tax borne by the top equivalised-disposable-income decile of households, FYE 2024 (315c; M4a, M16, M17, the household arm)",
+   "judgement": false,
+   "low": 47.93,
+   "nulls": {},
+   "sources": [
+    "SH11"
+   ],
+   "unit": "% of the tax"
+  },
+  {
+   "central": 1.52,
+   "coverage": "UK households, FYE 2024, decile of individuals",
+   "high": 1.52,
+   "id": "I-H10a",
+   "input": "Share of National Insurance contributions (employee and employer) borne by the bottom equivalised-disposable-income decile of households, FYE 2024 (315c; M4a, M16, M17, the household arm)",
+   "judgement": false,
+   "low": 0.01,
+   "nulls": {},
+   "sources": [
+    "SH11"
+   ],
+   "unit": "% of the tax"
+  },
+  {
+   "central": 2.57,
+   "coverage": "UK households, FYE 2024, decile of individuals",
+   "high": 2.57,
+   "id": "I-H10b",
+   "input": "Share of National Insurance contributions (employee and employer) borne by the 2nd equivalised-disposable-income decile of households, FYE 2024 (315c; M4a, M16, M17, the household arm)",
+   "judgement": false,
+   "low": 0.25,
+   "nulls": {},
+   "sources": [
+    "SH11"
+   ],
+   "unit": "% of the tax"
+  },
+  {
+   "central": 4.42,
+   "coverage": "UK households, FYE 2024, decile of individuals",
+   "high": 4.42,
+   "id": "I-H10c",
+   "input": "Share of National Insurance contributions (employee and employer) borne by the 3rd equivalised-disposable-income decile of households, FYE 2024 (315c; M4a, M16, M17, the household arm)",
+   "judgement": false,
+   "low": 2.52,
+   "nulls": {},
+   "sources": [
+    "SH11"
+   ],
+   "unit": "% of the tax"
+  },
+  {
+   "central": 5.64,
+   "coverage": "UK households, FYE 2024, decile of individuals",
+   "high": 5.64,
+   "id": "I-H10d",
+   "input": "Share of National Insurance contributions (employee and employer) borne by the 4th equivalised-disposable-income decile of households, FYE 2024 (315c; M4a, M16, M17, the household arm)",
+   "judgement": false,
+   "low": 4.57,
+   "nulls": {},
+   "sources": [
+    "SH11"
+   ],
+   "unit": "% of the tax"
+  },
+  {
+   "central": 7.79,
+   "coverage": "UK households, FYE 2024, decile of individuals",
+   "high": 7.79,
+   "id": "I-H10e",
+   "input": "Share of National Insurance contributions (employee and employer) borne by the 5th equivalised-disposable-income decile of households, FYE 2024 (315c; M4a, M16, M17, the household arm)",
+   "judgement": false,
+   "low": 7.04,
+   "nulls": {},
+   "sources": [
+    "SH11"
+   ],
+   "unit": "% of the tax"
+  },
+  {
+   "central": 9.17,
+   "coverage": "UK households, FYE 2024, decile of individuals",
+   "high": 9.45,
+   "id": "I-H10f",
+   "input": "Share of National Insurance contributions (employee and employer) borne by the 6th equivalised-disposable-income decile of households, FYE 2024 (315c; M4a, M16, M17, the household arm)",
+   "judgement": false,
+   "low": 9.17,
+   "nulls": {},
+   "sources": [
+    "SH11"
+   ],
+   "unit": "% of the tax"
+  },
+  {
+   "central": 11.07,
+   "coverage": "UK households, FYE 2024, decile of individuals",
+   "high": 12.12,
+   "id": "I-H10g",
+   "input": "Share of National Insurance contributions (employee and employer) borne by the 7th equivalised-disposable-income decile of households, FYE 2024 (315c; M4a, M16, M17, the household arm)",
+   "judgement": false,
+   "low": 11.07,
+   "nulls": {},
+   "sources": [
+    "SH11"
+   ],
+   "unit": "% of the tax"
+  },
+  {
+   "central": 14.64,
+   "coverage": "UK households, FYE 2024, decile of individuals",
+   "high": 15.19,
+   "id": "I-H10h",
+   "input": "Share of National Insurance contributions (employee and employer) borne by the 8th equivalised-disposable-income decile of households, FYE 2024 (315c; M4a, M16, M17, the household arm)",
+   "judgement": false,
+   "low": 13.23,
+   "nulls": {},
+   "sources": [
+    "SH11"
+   ],
+   "unit": "% of the tax"
+  },
+  {
+   "central": 16.7,
+   "coverage": "UK households, FYE 2024, decile of individuals",
+   "high": 19.33,
+   "id": "I-H10i",
+   "input": "Share of National Insurance contributions (employee and employer) borne by the 9th equivalised-disposable-income decile of households, FYE 2024 (315c; M4a, M16, M17, the household arm)",
+   "judgement": false,
+   "low": 16.7,
+   "nulls": {},
+   "sources": [
+    "SH11"
+   ],
+   "unit": "% of the tax"
+  },
+  {
+   "central": 26.47,
+   "coverage": "UK households, FYE 2024, decile of individuals",
+   "high": 29.46,
+   "id": "I-H10j",
+   "input": "Share of National Insurance contributions (employee and employer) borne by the top equivalised-disposable-income decile of households, FYE 2024 (315c; M4a, M16, M17, the household arm)",
+   "judgement": false,
+   "low": 26.47,
+   "nulls": {},
+   "sources": [
+    "SH11"
+   ],
+   "unit": "% of the tax"
+  },
+  {
+   "central": 6.53,
+   "coverage": "UK households, FYE 2024, decile of individuals",
+   "high": 6.53,
+   "id": "I-H11a",
+   "input": "Share of VAT borne by the bottom equivalised-disposable-income decile of households, FYE 2024 (315c; M4a, M16, M17, the household arm)",
+   "judgement": false,
+   "low": 5.16,
+   "nulls": {},
+   "sources": [
+    "SH11"
+   ],
+   "unit": "% of the tax"
+  },
+  {
+   "central": 6.54,
+   "coverage": "UK households, FYE 2024, decile of individuals",
+   "high": 7.78,
+   "id": "I-H11b",
+   "input": "Share of VAT borne by the 2nd equivalised-disposable-income decile of households, FYE 2024 (315c; M4a, M16, M17, the household arm)",
+   "judgement": false,
+   "low": 5.72,
+   "nulls": {},
+   "sources": [
+    "SH11"
+   ],
+   "unit": "% of the tax"
+  },
+  {
+   "central": 9.07,
+   "coverage": "UK households, FYE 2024, decile of individuals",
+   "high": 9.07,
+   "id": "I-H11c",
+   "input": "Share of VAT borne by the 3rd equivalised-disposable-income decile of households, FYE 2024 (315c; M4a, M16, M17, the household arm)",
+   "judgement": false,
+   "low": 6.56,
+   "nulls": {},
+   "sources": [
+    "SH11"
+   ],
+   "unit": "% of the tax"
+  },
+  {
+   "central": 7.7,
+   "coverage": "UK households, FYE 2024, decile of individuals",
+   "high": 9.89,
+   "id": "I-H11d",
+   "input": "Share of VAT borne by the 4th equivalised-disposable-income decile of households, FYE 2024 (315c; M4a, M16, M17, the household arm)",
+   "judgement": false,
+   "low": 7.7,
+   "nulls": {},
+   "sources": [
+    "SH11"
+   ],
+   "unit": "% of the tax"
+  },
+  {
+   "central": 8.32,
+   "coverage": "UK households, FYE 2024, decile of individuals",
+   "high": 8.32,
+   "id": "I-H11e",
+   "input": "Share of VAT borne by the 5th equivalised-disposable-income decile of households, FYE 2024 (315c; M4a, M16, M17, the household arm)",
+   "judgement": false,
+   "low": 7.53,
+   "nulls": {},
+   "sources": [
+    "SH11"
+   ],
+   "unit": "% of the tax"
+  },
+  {
+   "central": 9.37,
+   "coverage": "UK households, FYE 2024, decile of individuals",
+   "high": 10.31,
+   "id": "I-H11f",
+   "input": "Share of VAT borne by the 6th equivalised-disposable-income decile of households, FYE 2024 (315c; M4a, M16, M17, the household arm)",
+   "judgement": false,
+   "low": 9.37,
+   "nulls": {},
+   "sources": [
+    "SH11"
+   ],
+   "unit": "% of the tax"
+  },
+  {
+   "central": 9.53,
+   "coverage": "UK households, FYE 2024, decile of individuals",
+   "high": 9.96,
+   "id": "I-H11g",
+   "input": "Share of VAT borne by the 7th equivalised-disposable-income decile of households, FYE 2024 (315c; M4a, M16, M17, the household arm)",
+   "judgement": false,
+   "low": 9.22,
+   "nulls": {},
+   "sources": [
+    "SH11"
+   ],
+   "unit": "% of the tax"
+  },
+  {
+   "central": 12.17,
+   "coverage": "UK households, FYE 2024, decile of individuals",
+   "high": 12.17,
+   "id": "I-H11h",
+   "input": "Share of VAT borne by the 8th equivalised-disposable-income decile of households, FYE 2024 (315c; M4a, M16, M17, the household arm)",
+   "judgement": false,
+   "low": 11.7,
+   "nulls": {},
+   "sources": [
+    "SH11"
+   ],
+   "unit": "% of the tax"
+  },
+  {
+   "central": 13.06,
+   "coverage": "UK households, FYE 2024, decile of individuals",
+   "high": 14.6,
+   "id": "I-H11i",
+   "input": "Share of VAT borne by the 9th equivalised-disposable-income decile of households, FYE 2024 (315c; M4a, M16, M17, the household arm)",
+   "judgement": false,
+   "low": 12.49,
+   "nulls": {},
+   "sources": [
+    "SH11"
+   ],
+   "unit": "% of the tax"
+  },
+  {
+   "central": 17.7,
+   "coverage": "UK households, FYE 2024, decile of individuals",
+   "high": 20.56,
+   "id": "I-H11j",
+   "input": "Share of VAT borne by the top equivalised-disposable-income decile of households, FYE 2024 (315c; M4a, M16, M17, the household arm)",
+   "judgement": false,
+   "low": 17.7,
+   "nulls": {},
+   "sources": [
+    "SH11"
+   ],
+   "unit": "% of the tax"
   },
   {
    "central": 63.8,
