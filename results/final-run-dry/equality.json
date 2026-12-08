@@ -1,0 +1,37 @@
+{
+ "equal": true,
+ "differing": {
+  "a": [],
+  "b": []
+ },
+ "paths": 50,
+ "horizon": 30,
+ "commit": "f9d56acf",
+ "x": {
+  "a": 23.7,
+  "b": 49.4
+ },
+ "rows": {
+  "fan.csv": 660,
+  "ribbons.csv": 93,
+  "cube.csv": 4,
+  "levers.csv": 34
+ },
+ "ribbon_levers": [
+  "E1 output level, %",
+  "S1 spending share",
+  "S1d debt-service inflow, % of GDP",
+  "T1 shock dampening, share",
+  "levy I-D7a",
+  "pace x"
+ ],
+ "ribbon_signs_E1": [
+  "+",
+  "-"
+ ],
+ "skipped": [
+  "T1 shock dampening, share",
+  "S1 spending share",
+  "S1d debt-service inflow, % of GDP"
+ ]
+}

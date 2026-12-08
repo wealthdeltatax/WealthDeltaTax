@@ -57,8 +57,8 @@ def check(spec, names):
         raise ValueError('n (years of replacement demand L must hold) is not negative')
     if s['cover'] < 0:
         raise ValueError('cover (313c promise_cover, the refund reserve as a multiple of the liability a step must leave) is not negative; 0 is off')
-    if not 0.0 <= s['spend'] < 1.0:
-        raise ValueError(f"spend (311c, the share of the replaced revenue government spending falls by) lies in [0, 1), not {s['spend']!r}")
+    if not -0.5 <= s['spend'] < 1.0:
+        raise ValueError(f"spend (311c, the share of the replaced revenue government spending falls by; below 0 it rises, 333c) lies in [-0.5, 1), not {s['spend']!r}")
     if not 0.0 < s['elast'] <= 2.0 or int(s['elast_ramp']) != s['elast_ramp'] or s['elast_ramp'] < 1:
         raise ValueError(f"elast (321c, the elasticity of the replaced revenue to GDP) lies in (0, 2] and elast_ramp is a whole number of years from 1, not {s['elast']!r}, {s['elast_ramp']!r}")
     return s
