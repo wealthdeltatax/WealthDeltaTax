@@ -1,0 +1,31 @@
+# 319c: the threshold map (results/threshold-map/). A study run: starts by dispatch or a [run] commit.
+# A push runs the six stages (situation a or b, group core, levy or var) in parallel; a dispatch takes one stage.
+name: threshold-map study (319c)
+run-name: ${{ inputs.by || 'code' }} 319c threshold-map ${{ inputs.stage || 'all six stages' }}
+on:
+  push:
+    branches: ['code/319-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      stage: {description: 'a_core, a_levy, a_var, b_core, b_levy or b_var (empty: all six)', default: ''}
+concurrency:
+  group: study-319c-${{ github.ref }}-${{ inputs.stage || 'all' }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    # A push starts the run only with [run] in the head commit message; a push without it starts nothing.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: ${{ fromJSON(inputs.stage && format('["{0}"]', inputs.stage) || '["a_core","a_levy","a_var","b_core","b_levy","b_var"]') }}
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 319c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/threshold-map/run.py --workers {nproc} --stage ${{ matrix.stage }} --out out
+      tables: results/threshold-map/tables.py out
+      out_dir: out
+      artifact: ${{ format('threshold-map-{0}-{1}', matrix.stage, github.run_id) }}
+      print: tables.md meta.json
