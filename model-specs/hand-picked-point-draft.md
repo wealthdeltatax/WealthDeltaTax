@@ -5,7 +5,7 @@ One point in the lever space for the final presentation. Each coordinate is labe
 ## Environment
 | Lever | Proposed value | Label | Source and confidence | Author to decide |
 |---|---|---|---|---|
-| Situation | both (a) and (b), shown as a band | judgement | (a) 1.1% a year and (b) 2.1% are anchors from the aggregate wealth over GDP cases (OA-20261202-03, 236r); 322r found no payer-specific figure (confidence low) | which is labelled cautious bound and which central reading |
+| Situation | both (a) and (b), shown as a band | judgement | (a) 1.1% a year and (b) 2.1% are anchors from the aggregate wealth over GDP cases (OA-20261202-03, 236r); 322r found no payer-specific figure (confidence low) | (b) central reading (the author's judgement, unsourced), (a) cautious bound (confirmed 2026-12-08) |
 | Asset returns, volatility | JST bootstrap, mean I-D1a, SD I-D1b | sourced | I-D1a to I-D1g | none |
 | GDP | constant 1.57%; `history` as a labelled row | sourced | pack moments, one series (314c) | none |
 | Crash scenario | none at the point; A1 to A4 and stalls as ribbons | choice | named scenarios | none |
@@ -23,12 +23,12 @@ One point in the lever space for the final presentation. Each coordinate is labe
 | Rate ceiling `tau_m` | 0.9 | choice | the council's default; grid 0.5, 0.7, 0.9 shown | confirm |
 | Steepness `k_ln`, anchor `tau_0` | 1, 0.04 | choice | defaults | confirm |
 | End threshold | about £150,000 (0.5 of median house price per adult) | choice | I-D4b share of adults above it | confirm |
-| Threshold path | fixed, plus a named set of descents (40, 100, 200 years) and one coupled cell | choice | author ruling 2026-12-08 | which start (£1m to £10m) |
+| Threshold path | fixed, plus a named set of descents (40, 100, 200 years) and one coupled cell | choice | author ruling 2026-12-08 | £10m (confirmed 2026-12-08) |
 | Order | the six, then the three | choice | author ruling | none |
 | Pace | solved by the council; carry off, one extra row with carry on | choice | author ruling | none |
 | Corporate levy | `tranche`, net 1% of GDP at N 3/2/1 beside the constant 2.82% as comparator | choice | author ruling | none |
-| Fund cost | `government`, grant share per 304c, cooperation on | choice | author ruling (304c) | share and years |
-| Opening reserve | 0.5% of year-1 GDP | choice, range sourced | seed precedents 0.2 to 1.8% (331r, confidence medium) | confirm 0.5% |
+| Fund cost | `government`, grant share per 304c, cooperation on | choice | author ruling (304c) | full cost for 20 years, cooperation on (confirmed 2026-12-08) |
+| Opening reserve | 0.5% of year-1 GDP | choice, range sourced | seed precedents 0.2 to 1.8% (331r, confidence medium) | confirmed 2026-12-08 |
 | Refund promise | whole life; `promise_cover` per 313c | choice | author ruling; three regimes if none holds | after 313c |
 | Fund cap | `fund_cap` off at the point, swept in ribbons | choice | 336c, no precedent for a hard cap (OA-20261127-01) | after 336c |
 | Fund running cost `o` | 20 basis points | sourced | I-D8m, Norway 3.9 to Alaska 55 | none |

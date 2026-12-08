@@ -1025,3 +1025,7 @@ Chart: heatmap explorer (OpenAI 13a) over `cube.csv`, not parallel coordinates; 
 ## 2026-12-08 Hand-picked point draft
 
 The author asked for the full point sheet; `model-specs/hand-picked-point-draft.md` labels every lever (sourced, judgement, choice, zero) with its note and confidence. (a) and (b) are shown as a band. Papers state `maj50` as a conditional design target, not evidence of support. Proposed (to confirm): opening reserve 0.5% of year-1 GDP; the other values are the current defaults.
+
+## 2026-12-08 Point values confirmed
+
+Opening reserve 0.5% of year-1 GDP; named descents start at £10m; the government grant covers the full running cost for 20 years with cooperation on; the chart labels (b) the central reading (the author's judgement, flagged unsourced) and (a) the cautious bound.
