@@ -1,0 +1,35 @@
+run,brief,commit,lever,kind,default,range,brief,evidence
+dry-run,334c,f9d56acf,Situation,environment,"(a) wealth growth 1.1% a year, net financial and pension wealth reinvested (s 68.64%); (b) 2.1%, all four classes reinvested",the two cases are the band (author: (b) closer to current UK reinvestment),"255c, 268c","UK wealth over GDP cases 0, 1.1 and 2.1% a year (note OA-20261202-03 / 236r); the choice between them is the author's reading of the data"
+dry-run,334c,f9d56acf,Real asset returns,environment,"the JST history bootstrap, mean `I-D1a`, SD `I-D1b`, lag-1 `I-D1b2`",fixed by the pack,built,I-D1a to I-D1g; sourced
+dry-run,334c,f9d56acf,Crash scenario,environment,"none; A1 to A4 (the council's named crashes); stalls ng5, ng10, ng20",each run on its own,"268c, 308c","named scenarios, judgement on size (I-D1f for the UK break)"
+dry-run,334c,f9d56acf,GDP,environment,"constant 1.57% (default) or `history` (SD 2.68 points, lag-1 0.28, correlation 0.37 with return)",driver switch,314c,"the pack's own moments, one series; no wage series"
+dry-run,334c,f9d56acf,"Wealth stock, distribution",environment,"I-D4a to I-D4k (wealth over GDP, share above £150,000, the tail)",fixed by the pack,built,"sourced (ONS WAS Round 8, Rich List); the pension valuation break and the Round 9 gap are noted in the register"
+dry-run,334c,f9d56acf,Income and liquid assets by wealth band,environment,I-D9a to I-D9h,fixed,built,"sourced; no joint income-by-wealth table (independence ruled, 305c uses Table 2.6 as an approximation)"
+dry-run,334c,f9d56acf,"Route shares, lien rate",environment,"Route B 25% by sale, Route D 17% by auction (I-D13a to e); `r_def` (I-D1m)",scenario ranges,built,I-D13; I-D1m scenario range
+dry-run,334c,f9d56acf,Pension and account rates,environment,"`r_pension`, `r_financial`, `r_physical`, `pen_in`, `pension_cap`, `PROPERTY_GAIN` (I-D1h to I-D1o)",scenario ranges,built,"scenario assumptions, not estimates (the register says so)"
+dry-run,334c,f9d56acf,Tax shares of GDP and incidence by decile,environment,"retired taxes' receipts, decile shares (I-D6, I-H1)",`incidence: proportional` (default) or `etb`,built and merged (315c); `etb` moves little,"sourced; proportional is a fallback for income tax, NICs and VAT"
+dry-run,334c,f9d56acf,Rate ceiling `tau_m`,policy,0.9,"0.5, 0.7, 0.9; 1.0 to 1.5 (relaxed cap); above 1.0 is the redistribution regime, a separate region","249c, 294c",ceilings 3.5 to 7.3% of wealth a year
+dry-run,334c,f9d56acf,Steepness `k_ln`,policy,1,"0.5, 1, 2",built,
+dry-run,334c,f9d56acf,Anchor `tau_0`,policy,0.04,fixed,built,
+dry-run,334c,f9d56acf,Threshold ratio,policy,"0.5 of median house price per adult (about £150,000)","0.25, 0.5, 1.0; 75k to 600k",built,I-D4b: the share of adults above it
+dry-run,334c,f9d56acf,Threshold path,policy,`fixed`,"`descending`: start £1m to £10m, 20 to 200 years, three shapes, end to ""all adults""",298c; `triggered` coupled retirement merged (317c); map 319c in flight,
+dry-run,334c,f9d56acf,"Retirement order, scope, horizon",policy,"one at a time, six first then three; horizon 100",horizon 100 to 300,built,the six first is the author's ruling
+dry-run,334c,f9d56acf,Pace `x`,policy,"solved by the council (23.7 a, 49.4 b)",5 to 100,built,steps at x = 100/n until 312c
+dry-run,334c,f9d56acf,Smooth pace rule `pace_carry`,policy,off,"off, on",built and merged (312c); 288c shows one labelled row,
+dry-run,334c,f9d56acf,Corporate levy,policy,constant 2.82% of GDP (to become `tranche`),"`tranche` N 1, 2, 3; `credited`; phase-in P years","293c, 301c","author: `tranche` is the default, the constant a labelled comparator; evidence rows I-D7e to I-D7j"
+dry-run,334c,f9d56acf,Fund reserves,policy,"S 3 A, L at least 3 A and n times replaced revenue, pause at p of L","n 1 to 5, p 0.5 to 1, s 1 to 6 months",213c to 221c,"n and p unranked (320c, parked)"
+dry-run,334c,f9d56acf,Fund running cost `o`,policy,20 basis points of assets,"5, 20, 55",219c,"I-D8m: Norway 3.9, NZ Super 26, LGPS 41 to 49, Alaska 55"
+dry-run,334c,f9d56acf,Fund cost rule,policy,`own`,"`government`: grant share 0 to 1, years 10 or 20, floor 0 to 1, cooperation off",304c,floor sweep parked (316c)
+dry-run,334c,f9d56acf,Opening reserve,policy,0,0.25 to 2% of year-1 GDP,"299c, 310c",holds the refund promise to year 30 only
+dry-run,334c,f9d56acf,Refund promise floor `promise_cover`,policy,off,0.5 to 2 times liability,flight (313c),the whole-life constraint; three regimes if none holds
+dry-run,334c,f9d56acf,Coupled retirement,policy,decoupled,"milestone, fund floor, dwell",built and merged (317c),
+dry-run,334c,f9d56acf,"E1 output level, %",effect,0,1 to 10,311c,none
+dry-run,334c,f9d56acf,"E2 extra growth, points a year",effect,0,0.1 to 1,311c,none
+dry-run,334c,f9d56acf,"E3 productivity, %",effect,0,1 to 10,311c,none
+dry-run,334c,f9d56acf,"E4 efficiency, %",effect,0,1 to 10,311c,none
+dry-run,334c,f9d56acf,"B1 base growth, points a year",effect,0,0.5 to 2,311c,none
+dry-run,334c,f9d56acf,"M1 inbound investment, % a year",effect,0,0.5 to 2 (and negative: flight),311c,none
+dry-run,334c,f9d56acf,"T1 shock dampening, share",effect,0,0.25 to 1,311c,none
+dry-run,334c,f9d56acf,S1 spending share,effect,0,0.1 to 0.5,311c,none
+dry-run,334c,f9d56acf,"S1d debt-service inflow, % of GDP",effect,0,0.25 to 1,311c,none
+dry-run,334c,f9d56acf,Spending-growth scalar `e`,effect,0,0.5 to 1.5 (1 is today),built and merged (321c),none
