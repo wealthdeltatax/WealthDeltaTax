@@ -81,6 +81,8 @@ class Council(rp.Replacement):
         super().__init__(b, gdp, spec)
         Tn, P = self.gdp.shape
         self.cfg = CFG['council'] or {}
+        if self.cfg.get('carry'):                                                              # 312c: the pace carry (core/replacement.py `_carried`); absent: the rule as it was
+            self.spec['carry'] = True
         self.g_prev, self.prev_ratio = np.ones(P), np.full(P, np.nan)
         self.fall, self.rise, self.paused2, self.hard = np.zeros(P, int), np.zeros(P, int), np.zeros(P, bool), np.zeros(P, bool)
         self.G, self.HARD, self.FULL = np.ones((Tn, P)), np.zeros((Tn, P), bool), np.zeros((Tn, P))

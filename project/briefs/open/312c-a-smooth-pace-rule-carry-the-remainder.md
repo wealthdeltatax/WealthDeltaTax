@@ -37,3 +37,8 @@ Making `on` the default, re-running the earlier studies, the phase rule, the cou
 - Choice: the carry is in pounds (the unused pounds of the open tax's step buy a share of the next tax, at most its own step), so the total step never exceeds the funded step as the brief's test says; the six then take less than ceil but not exactly 100 n / x years when the bases differ.
 - Next: S2, `results/pace-carry/` driver (grid x 14 to 24 step 0.5, plus 14.2, 14.3, 16.66, 16.67, 19.9, 20; both situations; tranche N 3 and constant levy; off against on; 200 paths x 3 seeds; horizon 100), workflow, `[run]`.
 
+
+### Stage 2 (code): study written, run started, not read
+- Driver `results/pace-carry/run.py`, tables `results/pace-carry/tables.py`, workflow `.github/workflows/pace-carry.yml` (a `[run]` head commit starts it). The council hook is one line in `results/council-two/council_two.py` (`carry` key to the spec). Smoke run local, 34 cells, 0 errors.
+- Check (iii), `on` against `off` at an integer 1/x: the first tax of the six starts part replaced (phi 0.9 or 0.95 in the central schedule), so its first year has a remainder even where 1/x is an integer, and a few record fields differ in the smoke (no path's six time did). So the run does not stop on it; it is printed in the tables. `on` equals `off` from a zero start (unit test). The author may want the acceptance line read this way.
+- Run id: started, not read.
