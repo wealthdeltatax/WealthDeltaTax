@@ -11,7 +11,7 @@ for r in R:
     G[r['sit'], r['levy'], r['rule']].append(r)
 mean = lambda xs: None if not [x for x in xs if x is not None] else sum(x for x in xs if x is not None) / len([x for x in xs if x is not None])
 fmt = lambda v, d=1: 'n/a' if v is None else f'{v:.{d}f}'
-pct = lambda k, rs: 100 * sum(r[k] for r in rs) / sum(r['n'] for r in rs)
+pct = lambda k, rs: 100 * sum(r[k] for r in rs) / sum(r['n'] for r in rs) if rs else float('nan')
 dec = lambda y: None if y is None else int((y - 1) // 10 + 1)
 rules = list(M['rules'])
 lab = lambda ru: 'reference: no grant, claim all' if ru == 'ref' else f"floor {int(ru[1:].split('_')[0]) / 100:g}, Y {ru.split('Y')[1]}"
@@ -24,8 +24,8 @@ for sit in ('a', 'b'):
     for lv in M['levies']:
         cells = []
         for y in (10, 20):
-            ok = [f for f in (0, 10, 25, 50, 100) if sum(r['late_claim_paths'] for r in G[sit, lv, f'f{f}_Y{y}']) == 0]
-            cells.append('not reached in range' if not ok else f'{ok[0] / 100:g}')
+            ok = [f for f in (0, 10, 25, 50, 100) if G.get((sit, lv, f'f{f}_Y{y}')) and sum(r['late_claim_paths'] for r in G[sit, lv, f'f{f}_Y{y}']) == 0]
+            cells.append('no data' if not any(G.get((sit, lv, f'f{f}_Y{y}')) for f in (0, 10, 25, 50, 100)) else 'not reached in range' if not ok else f'{ok[0] / 100:g}')
         md.append(f'| {sit} | {lv} | {cells[0]} | {cells[1]} |')
 md += ['', '## Claim share, late claims, first claim decade and size, by rule', '',
        '| situation | levy | rule | paths with a claim % | paths with a late claim % | first claim decade (median) | years of claim (median) | peak claim / that year\'s take (median) |', '|---|---|---|---:|---:|---:|---:|---:|']
@@ -36,7 +36,9 @@ md += ['', '## Support by decade (grant plus claim) and the cost against the tak
 for sit in ('a', 'b'):
     for lv in M['levies']:
         for ru in ('ref', 'f0_Y20', 'f50_Y20'):
-            rs = G[sit, lv, ru]
+            rs = G.get((sit, lv, ru))
+            if not rs:
+                continue
             md += [f'**{sit}, {lv}, {lab(ru)}**', '', '| years | support / cost % | support / take % | cost / take % | paths with a claim |', '|---|---:|---:|---:|---:|']
             for i, d in enumerate(rs[0]['decades']):
                 v = lambda k: mean([r['decades'][i][k] for r in rs])
