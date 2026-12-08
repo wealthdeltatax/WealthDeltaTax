@@ -11,7 +11,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 319c (The threshold map) |  |
-| Agent 3 | 333c (Signed effects) |  |
+| Agent 3 | 333c (Signed effects) | 336c |
 | Agent 4 | 313c (The refund promise for the whole life of t…) |  |
 | Agent 5 | 334c (The final-run writer) |  |
 | Agent 6 | 335c (Why the lowest wealth lines grow 3.2 to 6.…) | 288c |

@@ -1,8 +1,8 @@
 # 336: Excess release: a cap on the fund above its target
 
 - **Status:** ready
-- **Agent:** none
-- **Needs:** none
+- **Agent:** 3
+- **Needs:** 333c
 - **Length:** 3
 - **Asks:** none; the council decides, both are shown
 - **Author/date:** K. Ogata with the guru, 2026-12-08

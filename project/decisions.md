@@ -1017,3 +1017,7 @@ Six notes (the ids 12 and 13 are each used twice; indexed as 12a, 12b, 13a, 13b)
 ## 2026-12-08 Author rulings: chart, descent, promise, 319c scope, spend levers, fund cap
 
 Chart: heatmap explorer (OpenAI 13a) over `cube.csv`, not parallel coordinates; the point as a marker; P10 to P90 bands. 288c shows fixed plus a defined set of descents (the map stays in 319c). If 313c finds no coverage holds the promise for 300 years, three labelled regimes are reported (strongest feasible rule, explicit government backstop, qualified promise). 319c gains `maj50` durability (stays above 50% for 10, 25, 50 years) and the 317c coupled cells. `pace_carry` default off with one labelled extra row in 288c. e and S1 are separate ribbons, never combined; the cube uses e only. 335c is not a gate. The fund: the author chose to cap it, so brief 336c (`fund_cap`, a multiple of L*, release as faster replacement or as a rebate, default off; the 313c cover floor always wins) is a new gate on 288c; the final chart reads the fund on a log axis and fans to year 150. 336c has no agent yet.
+
+## 2026-12-08 More author rulings
+
+336c (fund cap) goes to agent 3 after 333c (Needs 333c). Fan charts are labelled 'across 10,000 paths of this case; not a confidence interval; policy and effect ranges are swept, not sampled' (334c writer carries the label). The 'what the model says so far' note is written after 288c as the bridge to the papers, and it includes a limits section drawn from OpenAI notes 14 and 15 and the lever register's evidence gaps.
