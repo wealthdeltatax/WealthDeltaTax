@@ -1,6 +1,6 @@
 # 317: Coupled retirement: the threshold steps down only when the retirement milestone is met
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 3

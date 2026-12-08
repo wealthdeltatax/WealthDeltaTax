@@ -13,7 +13,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent 2 | 319c (The threshold map) |  |
 | Agent 3 | free |  |
 | Agent 4 | 313c (The refund promise for the whole life of t…) |  |
-| Agent 5 | 317c (Coupled retirement) |  |
+| Agent 5 | free |  |
 | Agent 6 | 288c (The headline baseline run and the headline…) |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
@@ -28,6 +28,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-08: 317c merged (PR 102) and retired: `threshold_path: triggered` (the threshold steps down only when the retirement milestone is met; a fixed point over whole runs, at most 20 passes). In (a) coupling cuts fund failure from 60-73% to 34-45% and political failure from 68-70% to 21-35%, at a cost in time (end threshold median year 76-89 at dwell 1, 116-122 at dwell 5; the six 80-86 years against 41-52 decoupled); in (b) it is no worse. It never stalls within 300 years. The fund-floor condition did nothing.
 - 2026-12-08: 321c merged (PR 101) and retired: lever `effect_spend_elast` e (default 1, range 0.5 to 1.5, assumed, never estimated). The six do not move with e (they are bound by the pace floor); the nine in (a) move a lot: never share 19.5% at e 1, 10% at e 0.85, 5% at e 0.76, 40% at e 1.27; in (b) the nine are already at 0% never at e 1. Spending would have to grow about 15% slower than GDP to halve the nine's tail in (a).
 - 2026-12-08: 315c merged (PR 100) and retired: `incidence: etb` (ONS Effects of Taxes and Benefits shares; default `proportional`) moves little: the bloc 0 to 2 points, the five households' verdicts at the 150,000 base cell not at all (13 of 1,600 comparisons change, all with the nine retired in (b)); the six do not move. `maj50` equals the stored M16 `half` array for array; it first passes 50% of households at year 62 (a) and 37 (b) fixed, but does not hold (96 to 98% of paths that pass fall back).
 - 2026-12-08: 312c merged (PR 99) and retired: the carry (`pace_carry: on`, default off) removes the jumps at x = 100/5, 100/6, 100/7 and leaves the real slope of the outcome in x; in (a) neighbouring steps still exceed 2 points (political failure rises 2 to 6 points per half point of pace between x 18 and 24); at the same x the six finish 1 to 5 years sooner and political failure is 3 to 10 points higher, so the move is mostly 'same x, faster'. Default left off for the author.
