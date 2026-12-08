@@ -261,12 +261,12 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "319c (The threshold map)" },
+    { id: "2", name: "Agent 2", note: "337r (Income and liquid assets of the lowest wea…), then 319c" },
     { id: "3", name: "Agent 3", note: "333c (Signed effects), then 336c" },
     { id: "4", name: "Agent 4", note: "313c (The refund promise for the whole life of t…)" },
     { id: "5", name: "Agent 5", note: "334c (The final-run writer)" },
     { id: "6", name: "Agent 6", note: "335c (Why the lowest wealth lines grow 3.2 to 6.…), then 288c" },
-    { id: "O", name: "OpenAI agent (notes only)", note: "337r (Income and liquid assets of the lowest wea…)" },
+    { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "decisions for 288c, 313c, 316c, 318c, 319c, 320c, 333c, 334c, 335c, 336c, 337r" },
     { id: "G", name: "Held", note: "318c (What \"worse off\" looks like in cash), then 316c, 320c" }
   ];
@@ -284,7 +284,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "334c", lane: "5", at: 0, len: 3, st: "ready", t: "The final-run writer: write the files the presentation reads, proved on a small dry run", needs: [], why: "288c is the one expensive run and the author wants it run as few times as possible.", files: "model/model_v3/out/ (a final_run.py writer, within the budge…" },
     { id: "335c", lane: "6", at: 0, len: 2, st: "ready", t: "Why the lowest wealth lines grow 3.2 to 6.2% a year against a threshold index of 1.57%", needs: [], why: "307c found that `fixed` reaches 100% payers because the lowest lines' wealth grows 3.2 to 6.2% a year while the threshold index grows 1.57%.", files: "results/threshold-growth/ (report and a small table); a test…" },
     { id: "336c", lane: "3", at: 0, len: 3, st: "ready", t: "Excess release: a cap on the fund above its target", needs: [{ id: "333c" }], why: "The fund reaches 10^4 to 10^6 % of GDP by year 300 on a 4.7% return against 1.57% GDP growth (317c, 299c), so stock medians are unreadable beyond year 150 and the number is not a design.", files: "model/model_v3/core/fund_design.py or the waterfall file, le…" },
-    { id: "337r", lane: "O", at: 0, len: 1, st: "ready", t: "Income and liquid assets of the lowest wealth lines (D1 to D3), for an \"all adults\" end threshold", needs: [], why: "319c's threshold map cannot run an end threshold at or below the D3 wealth line (about £45,000 an adult): `core/base.py` refuses a line at or above the threshold that has no income or liquid assets, and the register rows I-D9a to d cover D4 and above only.", files: "A note on inbox/openai (the guru ingests it into research/no…" }
+    { id: "337r", lane: "2", at: 0, len: 1, st: "ready", t: "Income and liquid assets of the lowest wealth lines (D1 to D3), for an \"all adults\" end threshold", needs: [], why: "319c's threshold map cannot run an end threshold at or below the D3 wealth line (about £45,000 an adult): `core/base.py` refuses a line at or above the threshold that has no income or liquid assets, and the register rows I-D9a to d cover D4 and above only.", files: "research/notes/337r-d1-d3-income-and-liquid-assets.md (the d…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
