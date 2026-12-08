@@ -60,7 +60,7 @@ Asset pass-through 0.5, capital share 0.4, ramp 20 years, inflow 10 years (`leve
 |---|---|---|---|---|
 | (a)/(b) payers' wealth growth | none for payers; aggregate anchors 0, 1.1, 2.1% a year | not a CI | 01 | (b) as closer is the author's reading, not sourced |
 | capital share (`effect_capital_share`) | 0.40 | 0.34-0.45 | 02 | sourced |
-| labour-share drift (I-C2b) | 0 pp a decade | adverse 0-1.5; 2.5 adverse, 5 severe | 02 | comparator 2.5 is an adverse case |
+| labour-share drift (I-C2b) | 0 pp a decade (history) | adverse 0-1.5; 2.5 adverse, 5 severe | 02 | author ruling 2026-12-08: stays a sweep to a lower labour share, on the author's prediction of increased automation (AI and robotics); forward-looking, not sourced |
 | spending elasticity (321c `e`) | 1.0 | 0.8-1.0 by category | 03 | 0.5-1.5 stays a sweep |
 | ageing drift (I-C2a) | 1.8 pp GDP a decade | 0.9-2.7 | 03 | OBR July 2026 FRS |
 | debt interest | 3.5% GDP (4.2% by 2031-32) | OBR sensitivities | 03 | |
