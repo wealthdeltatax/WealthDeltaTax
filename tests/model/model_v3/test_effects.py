@@ -146,4 +146,4 @@ def test_E12_elasticity_is_refused_outside_its_range_needs_the_rule_and_reaches_
     with pytest.raises(ValueError, match='elast'):
         rp.check(dict(elast=0.0), ['a'])
     kw = ef.fund_kw(ON(effect_spend_elast=0.8, effect_ramp_years=10), {'repl': {'x': 0.05}})
-    assert kw['repl'] == {'x': 0.05, 'spend': 0, 'elast': 0.8, 'elast_ramp': 10} and ef.fund_kw(ON(effect_level_pct=1), {}) == {}
+    assert kw['repl'] == {'x': 0.05, 'elast': 0.8, 'elast_ramp': 10} and ef.fund_kw(ON(effect_level_pct=1), {}) == {}

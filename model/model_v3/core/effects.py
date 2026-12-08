@@ -109,7 +109,8 @@ def fund_kw(e, kw):
         return kw
     if 'repl' not in kw:
         raise ValueError('effect_spend_share and effect_spend_elast need the replacement rule (--fund waterfall --replacement ...): they scale the replaced revenue')
-    return {**kw, 'repl': {**kw['repl'], 'spend': e['effect_spend_share'], 'elast': e['effect_spend_elast'], 'elast_ramp': e['ramp']}}
+    el = e['effect_spend_elast'] != 1
+    return {**kw, 'repl': {**kw['repl'], **({'spend': e['effect_spend_share']} if e['effect_spend_share'] else {}), **({'elast': e['effect_spend_elast'], 'elast_ramp': e['ramp']} if el else {})}}
 
 
 def label(e):
