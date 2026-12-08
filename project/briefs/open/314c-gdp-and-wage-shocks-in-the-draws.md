@@ -33,5 +33,5 @@ Fitted models of GDP or wages, forecasts, behavioural response, a demographic or
 
 <!-- progress:start -->
 - S1 done (d2e0190): `results/gdp-draws/` driver and tables, `.github/workflows/gdp-draws.yml`. The lever `gdp_draw: constant|history` is a driver switch reusing the existing `gdp_paths=hist` draw (author ruling); no `model/` change; no wage lever (the pack has no wage series).
-- S2: study run (stages check, base, cmp_constant, cmp_history) started, not read.
+- S2: study run 47998385202 (stages check, base, cmp_constant, cmp_history; commit 24124b5) started, not read.
 <!-- progress:end -->
