@@ -26,7 +26,7 @@ from __future__ import annotations
 
 import numpy as np
 
-DEFAULT = dict(m=None, x=0.05, p=0.75, theta=1.0, extra='E1', phase='sequential', n_one=6, n=0.0, order='parallel', pace='pounds', carry=False, spend=0.0)
+DEFAULT = dict(m=None, x=0.05, p=0.75, theta=1.0, extra='E1', phase='sequential', n_one=6, n=0.0, order='parallel', pace='pounds', carry=False, spend=0.0, elast=1.0, elast_ramp=20)
 CASES = ('E0', 'E1', 'E2', 'E3')
 ORDERS, PACES = ('parallel', 'ascending'), ('pounds', 'share')
 TOL = 1e-9
@@ -57,7 +57,17 @@ def check(spec, names):
         raise ValueError('n (years of replacement demand L must hold) is not negative')
     if not 0.0 <= s['spend'] < 1.0:
         raise ValueError(f"spend (311c, the share of the replaced revenue government spending falls by) lies in [0, 1), not {s['spend']!r}")
+    if not 0.0 < s['elast'] <= 2.0 or int(s['elast_ramp']) != s['elast_ramp'] or s['elast_ramp'] < 1:
+        raise ValueError(f"elast (321c, the elasticity of the replaced revenue to GDP) lies in (0, 2] and elast_ramp is a whole number of years from 1, not {s['elast']!r}, {s['elast_ramp']!r}")
     return s
+
+
+def factor(gdp, e, ramp):
+    """321c: (T, P) the factor F(t) on the GDP-following base, `prod_{s<=t} (G_s / G_{s-1})^((e - 1) min(s / ramp, 1))`, F(0) = 1; None at e = 1 (today: the base is not touched, bits unchanged)."""
+    if e == 1.0:
+        return None
+    ex = ((e - 1.0) * np.minimum(np.arange(1, gdp.shape[0]) / float(ramp), 1.0))[:, None]
+    return np.vstack([np.ones((1, gdp.shape[1])), np.cumprod((gdp[1:] / gdp[:-1]) ** ex, axis=0)])
 
 
 class Replacement:
@@ -68,6 +78,7 @@ class Replacement:
         self.spec = check(spec, self.names)
         self.pct = np.array([float(v) for v in b.values()]) * (1.0 - self.spec['spend'])                          # 311c S1: lower spending scales the receipts to be replaced (1 - spend); spend 0 multiplies by exactly 1
         self.gdp = np.asarray(gdp, float)
+        self.F = factor(self.gdp, self.spec['elast'], self.spec['elast_ramp'])                         # 321c: b_k grows e times GDP (None at e 1: today)
         self.queue = np.argsort(self.pct[:self.spec['n_one']], kind='stable')                       # ascending: the phase-one taxes, smallest base receipts first
         T, P = self.gdp.shape
         K = len(self.names)
@@ -119,7 +130,8 @@ class Replacement:
         return out
 
     def _base(self, t):
-        return self.pct[:, None] / 100.0 * self.gdp[t][None, :]
+        base = self.pct[:, None] / 100.0 * self.gdp[t][None, :]
+        return base if self.F is None else base * self.F[t][None, :]
 
     def demand(self, t):
         """(D_t, Delta_t): the revenue already replaced, and the cost of the next planned step if it were made (213c's L* target reads it)."""
@@ -169,11 +181,12 @@ class Replacement:
 
     def m1d(self):
         """The forgone receipts D_t / GDP_t (T, P), percent of GDP."""
-        return (self.PHI * self.pct[None, :, None]).sum(axis=1)
+        m = (self.PHI * self.pct[None, :, None]).sum(axis=1)
+        return m if self.F is None else m * self.F
 
     def m1e(self):
         """{tax: phi_k b_k(t) as percent of GDP (T, P)} for every tax of the base."""
-        return {k: self.PHI[:, i, :] * self.pct[i] for i, k in enumerate(self.names)}
+        return {k: self.PHI[:, i, :] * self.pct[i] * (1.0 if self.F is None else self.F) for i, k in enumerate(self.names)}
 
     def years(self):
         """(P, K): first year phi_k = 1, 0 never (P5, the retirement year)."""

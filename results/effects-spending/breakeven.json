@@ -1,0 +1,240 @@
+{
+ "a": {
+  "constant": {
+   "down": {
+    "save5": {
+     "years": {
+      "status": "not reached in range",
+      "size": null,
+      "bracket": null
+     },
+     "calendar": {
+      "status": "not reached in range",
+      "size": null,
+      "bracket": null
+     }
+    },
+    "save10": {
+     "years": {
+      "status": "not reached in range",
+      "size": null,
+      "bracket": null
+     },
+     "calendar": {
+      "status": "not reached in range",
+      "size": null,
+      "bracket": null
+     }
+    },
+    "never10": {
+     "years": {
+      "status": "interpolated",
+      "size": 0.15,
+      "bracket": [
+       0.1,
+       0.2
+      ]
+     }
+    },
+    "never5": {
+     "years": {
+      "status": "interpolated",
+      "size": 0.2357142857142857,
+      "bracket": [
+       0.2,
+       0.3
+      ]
+     }
+    },
+    "p90_25": {
+     "years": {
+      "status": "not reached in range",
+      "size": null,
+      "bracket": null
+     }
+    }
+   },
+   "up40": {
+    "status": "interpolated",
+    "size": 0.2652173913043479,
+    "bracket": [
+     0.25,
+     0.5
+    ]
+   }
+  },
+  "N3": {
+   "down": {
+    "save5": {
+     "years": {
+      "status": "not reached in range",
+      "size": null,
+      "bracket": null
+     },
+     "calendar": {
+      "status": "not reached in range",
+      "size": null,
+      "bracket": null
+     }
+    },
+    "save10": {
+     "years": {
+      "status": "not reached in range",
+      "size": null,
+      "bracket": null
+     },
+     "calendar": {
+      "status": "not reached in range",
+      "size": null,
+      "bracket": null
+     }
+    },
+    "never10": {
+     "years": {
+      "status": "interpolated",
+      "size": 0.1418604651162791,
+      "bracket": [
+       0.1,
+       0.2
+      ]
+     }
+    },
+    "never5": {
+     "years": {
+      "status": "interpolated",
+      "size": 0.22083333333333333,
+      "bracket": [
+       0.2,
+       0.3
+      ]
+     }
+    },
+    "p90_25": {
+     "years": {
+      "status": "not reached in range",
+      "size": null,
+      "bracket": null
+     }
+    }
+   },
+   "up40": {
+    "status": "interpolated",
+    "size": 0.25490196078431376,
+    "bracket": [
+     0.25,
+     0.5
+    ]
+   }
+  }
+ },
+ "b": {
+  "constant": {
+   "down": {
+    "save5": {
+     "years": {
+      "status": "not reached in range",
+      "size": null,
+      "bracket": null
+     },
+     "calendar": {
+      "status": "not reached in range",
+      "size": null,
+      "bracket": null
+     }
+    },
+    "save10": {
+     "years": {
+      "status": "not reached in range",
+      "size": null,
+      "bracket": null
+     },
+     "calendar": {
+      "status": "not reached in range",
+      "size": null,
+      "bracket": null
+     }
+    },
+    "never10": {
+     "years": {
+      "status": "at base",
+      "size": 0.0,
+      "bracket": null
+     }
+    },
+    "never5": {
+     "years": {
+      "status": "at base",
+      "size": 0.0,
+      "bracket": null
+     }
+    },
+    "p90_25": {
+     "years": {
+      "status": "at base",
+      "size": 0.0,
+      "bracket": null
+     }
+    }
+   },
+   "up40": {
+    "status": "not reached in range",
+    "size": null,
+    "bracket": null
+   }
+  },
+  "N3": {
+   "down": {
+    "save5": {
+     "years": {
+      "status": "not reached in range",
+      "size": null,
+      "bracket": null
+     },
+     "calendar": {
+      "status": "not reached in range",
+      "size": null,
+      "bracket": null
+     }
+    },
+    "save10": {
+     "years": {
+      "status": "not reached in range",
+      "size": null,
+      "bracket": null
+     },
+     "calendar": {
+      "status": "not reached in range",
+      "size": null,
+      "bracket": null
+     }
+    },
+    "never10": {
+     "years": {
+      "status": "at base",
+      "size": 0.0,
+      "bracket": null
+     }
+    },
+    "never5": {
+     "years": {
+      "status": "at base",
+      "size": 0.0,
+      "bracket": null
+     }
+    },
+    "p90_25": {
+     "years": {
+      "status": "at base",
+      "size": 0.0,
+      "bracket": null
+     }
+    }
+   },
+   "up40": {
+    "status": "not reached in range",
+    "size": null,
+    "bracket": null
+   }
+  }
+ }
+}
