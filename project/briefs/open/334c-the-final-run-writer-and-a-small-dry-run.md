@@ -40,11 +40,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** S1 and S2 (commits on `code/334-final-run-writer`): `model/model_v3/out/final_run.py` (point.json, fan.csv, levers.csv, ribbons.csv, cube.csv writers and `read`, the contract as code) with `tests/model/model_v3/test_final_run.py`; budget row (260 / 160) in `model-specs/architecture.md` and `out/final_run` in the conftest LAYER. No test has run yet (Actions only): not run.
+- **Next:** S3. A driver under `results/final-run-dry/` that runs one tiny point (50 paths, 30 years, two cells a ribbon) through `runner.evaluate`, takes the (T, P) series from `Raw` (`raw.r['fund']`, `raw.r['repl']['phi_six']`, `phi_all`, the support group's bloc, half, maj50, payer) and the times from replacement, writes the five files, reads them back with `final_run.read`, and compares the numbers with a direct run of the same point and seed. Reuse the 268c council wiring (`results/council-scenario/run.py`, `results/headline/chunking.py`). Study caller from `project/github/study-caller.yml.template`; dispatch once, write the run id as "started, not read".
+- **Decisions:** author ruled (2026-12-08, this session) that the driver reads `Raw` and out/ takes plain arrays (no change to interface.py, the manifest or the validator), and that the budget row and LAYER entry may be edited. Per-path scalars (refund peak and total, political failure) are passed as running values by year. Ribbon years 25, 50, 100, 300 are left out when beyond the run's horizon. T1, S1, S1d negative: a `skipped` cell with its reason (333c), enforced by `write_ribbons(effects=...)`.
+- **Gotchas:** this session's push clone is `/home/claude/wdt`; no local test runs (AGENTS.md Tests); standard-checks on the pull request runs the suites.
+- **Resume:** branch `code/334-final-run-writer`, then S3 as above, then the pull request and change report.
+- **Not run:** the model suite, `tests/project`, the tripwire (none touched model code, but `test_final_run.py`, `test_budget.py` and the LAYER rule need Actions).
+- **State:** in progress (S2 done)
 <!-- progress:end -->
