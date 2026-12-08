@@ -32,6 +32,21 @@ The council's GDP grows 1.57% a year on every path. So the comparator (308c) und
 Fitted models of GDP or wages, forecasts, behavioural response, a demographic or automation drift (308c's swept rows), the effects levers (311c).
 
 <!-- progress:start -->
-- S1 done (d2e0190): `results/gdp-draws/` driver and tables, `.github/workflows/gdp-draws.yml`. The lever `gdp_draw: constant|history` is a driver switch reusing the existing `gdp_paths=hist` draw (author ruling); no `model/` change; no wage lever (the pack has no wage series).
-- S2: study run 47998385202 (stages check, base, cmp_constant, cmp_history; commit 24124b5) started, not read.
+- S1 done (d2e0190), S2 done (24124b5), S3 done: run 47998385202 read; `results/gdp-draws/report.md`, `tables.md`, `run-47998385202/`.
 <!-- progress:end -->
+
+## Implementation notes
+```
+Change report
+- Task: 314c GDP (and wage) draws in the council cells
+- Files changed: results/gdp-draws/run.py, tables.py (driver and tables); .github/workflows/gdp-draws.yml (study workflow); results/gdp-draws/report.md, tables.md, run-47998385202/ (the read); this brief
+- What is different now: the council and comparator cells can be run with a GDP growth draw (mean 1.57%, SD 2.68 pts, lag-1 0.28, correlation 0.37 with the real return); the default is unchanged
+- New or changed interfaces: none in the model. Driver switch of results/gdp-draws/run.py: stages check, base, cmp_constant, cmp_history
+- Acceptance criteria: constant unchanged: met (cmp_constant matches stored 308c run 47897900858, 0 differing fields over 32 marks rows and 688 cells rows; identities 0.0; no model/ file changed, so the tripwire and 268c neutral check are untouched). Checks met: mean 1.561% (se 0.013, 1000 paths) against 1.57%; correlation 0.372 against the sample's 0.367; plus SD and lag-1. Tables for (i) and (ii) with run id, brief and commit: met (report.md). Statement on 308c: met (does not change; the WDT stays worse in b and in the tails)
+- Deviations from the brief: (1) no returns.py draw, no runner lever, no levers.json or lever_smoke.json row, no model-specs change: by the author's ruling the existing gdp_paths=hist draw (146r) is reused as a driver-side switch; (2) no wage draw: the pack has no wage series; (3) pairing is by correlation 0.37, not by resampling the same year, the returns staying AR(1); (4) no tests/model/ test (the checks are the run's check stage); (5) study (i) severity is refund_total only, per-path lines not printed
+- Risks / follow-ups: the severity median is 0.00 in all rows; a per-path severity print would be needed to say more. A model-level lever (levers.json) is open if the author wants it for later briefs
+- Instruction friction: none
+- Verification: local doc checks (check_agent_docs, build_lane_plan --check) passed; study run 47998385202 green, read; standard-checks on the PR not read
+- Overview sections likely needing an update: comparator (308c verdict robust to GDP draws)
+- Commit / branch: code/314-gdp-wage-draws, PR 98
+```
