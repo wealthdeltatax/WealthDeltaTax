@@ -277,7 +277,7 @@ def bloc(phi, inc, bill, income, wdt, hw, payer0, tol=1e-3, half=0.5):
     at or above the threshold at the start. A household's position is the saving of its income decile less its WDT. A line that starts above the threshold or pays WDT in the year is a payer line; the pack has no
     joint income-by-wealth table, so wealth and income are taken as independent: every income decile holds the same share of payers, who pay their line's WDT, and the rest, who pay none. Above zero is in the
     bloc; exactly zero is not. Returns (T, P): share (the bloc), half (households whose position is at least `half` of their old tax bill), near0 (positions within `tol` of income from zero), net_gbp (the
-    mean position); and dec (T, P, 10), the bloc share of each income decile; payer (T, P), the share of households in payer lines in the year (303c; the same in every income decile)."""
+    mean position); 315c: maj50 (M16b, the net position at least `half` of the old bill: the same arrays as half, which has always netted the payers' WDT) and half_gross (the saving alone at least `half` of the bill); and dec (T, P, 10), the bloc share of each income decile; payer (T, P), the share of households in payer lines in the year (303c; the same in every income decile)."""
     s = np.einsum('tkp,kd->tpd', np.asarray(phi, float), np.asarray(inc, float))
     bill, income, hw, wdt = (np.asarray(x, float) for x in (bill, income, hw, wdt))
     pw = hw[None, :, None] * _flag(payer0, wdt)                                  # 303c: payer0 is (N,), (T, N) or (T, N, P): a line enters the payer group in the year the flag turns on and leaves it when the flag turns off
@@ -287,7 +287,8 @@ def bloc(phi, inc, bill, income, wdt, hw, payer0, tol=1e-3, half=0.5):
     dec = side(lambda d: s[..., d] > 0, lambda d: pos(d) > 0)
     hf = side(lambda d: s[..., d] >= half * bill[d], lambda d: pos(d) >= half * bill[d])
     nr = side(lambda d: np.abs(s[..., d]) <= tol * income[d], lambda d: np.abs(pos(d)) <= tol * income[d])
-    return dict(share=dec.mean(-1), half=hf.mean(-1), near0=nr.mean(-1), dec=dec, net_gbp=s.mean(-1) - (pw * wdt).sum(1), payer=pw.sum(1))
+    gr = side(lambda d: s[..., d] >= half * bill[d], lambda d: s[:, None, :, d] >= half * bill[d] + 0.0 * wdt)           # 315c: the saving alone (gross of the WDT) at least `half` of the old bill
+    return dict(share=dec.mean(-1), half=hf.mean(-1), maj50=hf.mean(-1), half_gross=gr.mean(-1), near0=nr.mean(-1), dec=dec, net_gbp=s.mean(-1) - (pw * wdt).sum(1), payer=pw.sum(1))
 
 
 def at_years(x, years):
