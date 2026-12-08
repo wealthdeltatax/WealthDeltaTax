@@ -17,7 +17,7 @@ Written by the guru 2026-12-08 at the author's request: every lever the model ha
 | Income and liquid assets by wealth band | I-D9a to I-D9h | fixed | built | sourced; no joint income-by-wealth table (independence ruled, 305c uses Table 2.6 as an approximation) |
 | Route shares, lien rate | Route B 25% by sale, Route D 17% by auction (I-D13a to e); `r_def` (I-D1m) | scenario ranges | built | I-D13; I-D1m scenario range |
 | Pension and account rates | `r_pension`, `r_financial`, `r_physical`, `pen_in`, `pension_cap`, `PROPERTY_GAIN` (I-D1h to I-D1o) | scenario ranges | built | scenario assumptions, not estimates (the register says so) |
-| Tax shares of GDP and incidence by decile | retired taxes' receipts, decile shares (I-D6, I-H1) | `incidence: proportional` (default) or `etb` | built; `etb` in flight (315c) | sourced; proportional is a fallback for income tax, NICs and VAT |
+| Tax shares of GDP and incidence by decile | retired taxes' receipts, decile shares (I-D6, I-H1) | `incidence: proportional` (default) or `etb` | built and merged (315c); `etb` moves little | sourced; proportional is a fallback for income tax, NICs and VAT |
 
 ## 2. Policy (the design)
 | Lever | Default | Range tried | Built | Note |
@@ -26,7 +26,7 @@ Written by the guru 2026-12-08 at the author's request: every lever the model ha
 | Steepness `k_ln` | 1 | 0.5, 1, 2 | built | |
 | Anchor `tau_0` | 0.04 | fixed | built | |
 | Threshold ratio | 0.5 of median house price per adult (about £150,000) | 0.25, 0.5, 1.0; 75k to 600k | built | I-D4b: the share of adults above it |
-| Threshold path | `fixed` | `descending`: start £1m to £10m, 20 to 200 years, three shapes, end to "all adults" | 298c; map 319c in flight | |
+| Threshold path | `fixed` | `descending`: start £1m to £10m, 20 to 200 years, three shapes, end to "all adults" | 298c; `triggered` coupled retirement merged (317c); map 319c in flight | |
 | Retirement order, scope, horizon | one at a time, six first then three; horizon 100 | horizon 100 to 300 | built | the six first is the author's ruling |
 | Pace `x` | solved by the council (23.7 a, 49.4 b) | 5 to 100 | built | steps at x = 100/n until 312c |
 | Smooth pace rule `pace_carry` | off | off, on | flight (312c) | |
@@ -52,7 +52,7 @@ All effects are swept on both sides of zero (author ruling 2026-12-08). E1 to E4
 | T1 shock dampening, share | 0.25 to 1 | 311c | none |
 | S1 spending share | 0.1 to 0.5 | 311c | none |
 | S1d debt-service inflow, % of GDP | 0.25 to 1 | 311c | none |
-| Spending-growth scalar `e` | 0.5 to 1.5 (1 is today) | flight (321c) | none |
+| Spending-growth scalar `e` | 0.5 to 1.5 (1 is today) | built and merged (321c) | none |
 
 ## 4. Judgement constants
 Asset pass-through 0.5, capital share 0.4, ramp 20 years, inflow 10 years (`levers.json`): no source. The capital share is now sourced (0.40, see Evidence found). The comparator's tax elasticities and ageing and automation drifts (rows I-C1a to I-C2b, 308c): all judgement, swept.

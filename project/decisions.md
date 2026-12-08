@@ -1009,3 +1009,7 @@ PR 102 merged (the guru resolved three rounds of conflicts with 312c, 315c and 3
 ## 2026-12-08 Agents assigned
 
 All agents available. 313c stays with agent 4, 319c with agent 2, 333c (signed effects) goes to agent 3. Two new briefs, both serving the headline run: 334c (agent 5) the final-run writer for the presentation's data contract, proved on a tiny dry run so 288c does not find a format fault; and 335c (agent 6) why the lowest wealth lines grow 3.2 to 6.2% a year against a threshold index of 1.57% (the 307c finding, unexplained: an artefact check, not a lever). 288c is now gated on 313c, 319c, 333c and 334c; 335c is not a gate, and the guru reports its result with the headline. 316c, 318c and 320c stay parked (author: keep the ambition constrained). Agent 1 (guru prime) has no brief.
+
+## 2026-12-08 OpenAI notes 12 to 15 recorded
+
+Six notes (the ids 12 and 13 are each used twice; indexed as 12a, 12b, 13a, 13b). Recorded, not rulings. Two conflict: the final chart (12b parallel coordinates against 13a a heatmap explorer with a slice selector); the author decides. Fixed: the lever register's stale 'in flight' rows for 315c, 317c and 321c.
