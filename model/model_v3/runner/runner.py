@@ -77,6 +77,7 @@ class Ctx:
     fund: object = None     # fund_switches.setting (216c): None, every fund switch off
     order: object = None    # fund_switches.order (276c): None, the replacement rule's parallel order
     levy: object = None; thr: object = None; gov: object = None   # gov: fund_switches.cost (304c): None, the fund pays its own running cost | levy.setting (284c): None, M1b is I-D7a every year; else {'tau'}, the credited levy | threshold.setting (298c): None, a fixed threshold
+    promise: object = None  # promise(levers) (313c): None, no coverage floor | {'cover', 'fall'}
     years: int = 100        # horizon(levers) (295c): the years level 1 and level 2 draw, 100 to 300
 
 
@@ -101,7 +102,7 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
     bill, income = bd.pack_deciles(pack)
     gdp_g = float(np.mean(rv.gdp_growth(pack, rt.real_series(pack)[0])))
     return Ctx(pack, reg, mp, tuple(tier1), frozenset(manifest_ids), frozenset(once), {i: float(reg[i].central) for i in ids}, rv.taxes(pack, mp['x2']['lines'], mp['parts']), bill, income,
-               one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {}, order=fs.order(levers), levy=lv.setting(levers), thr=ths.setting(levers), gov=fs.cost(levers), years=horizon(levers))
+               one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {}, order=fs.order(levers), levy=lv.setting(levers), thr=ths.setting(levers), gov=fs.cost(levers), promise=promise(levers), years=horizon(levers))
 
 
 def horizon(levers):
@@ -110,6 +111,14 @@ def horizon(levers):
     if isinstance(h, bool) or not isinstance(h, int) or not T <= h <= 300:
         raise RunnerError(f'horizon_years must be a whole number from {T} to 300, not {h!r}')
     return h
+
+
+def promise(levers):
+    """313c: the lever `promise_cover` (c, a number from 0; 0 off) and `promise_fall` (the reference fall, in (0, 1)); None when off, so a run and its record are as before."""
+    c, f = levers.get('promise_cover', 0), levers.get('promise_fall', 0.3)
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) for v in (c, f)) or c < 0 or not 0 < f < 1:
+        raise RunnerError(f'promise_cover is a number from 0 (0 off), promise_fall lies in (0, 1): {c!r}, {f!r}')
+    return dict(cover=float(c), fall=float(f)) if c > 0 else None
 
 
 def reads(ctx):
@@ -217,13 +226,18 @@ def core_run(ctx, theta, spec, g, gdp_g, full=False, tweak=None):
     lam, ar = {**env_of(ctx, theta).lam, **sw.phase_kw(ctx.arm)}, ab.build(ctx.arm, ctx, theta, b, g, gdp_g)
     c, tap = ar.c, (bd.Tap(b, gdp_g, len(b.labels), P, **{k: lam[k] for k in ('n_phase', 'index') if k in lam}) if ar.name != 'legacy' else None)    # 152c: the household arm walks the years once: the ledger's walk (revenue.run_lines) feeds the burden's line flows
     fl = None if tap else bd.line_flows(b, rate, g, gdp_g, c, hook=ar.make(), **lam)
-    if tap or full:
-        run, fl = rv.run_lines(b, rate, g, gdp_g, c, hook=ar.make(), tap=tap, **lam), (tap.flows() if tap else fl)    # (the right side reads the tap after the walk)
+    if tap or full or ctx.promise:
+        run, fl = rv.run_lines(b, rate, g, gdp_g, c, hook=ar.make(), tap=tap, **lam, **({'claim_phi': ctx.promise['fall']} if ctx.promise else {})), (tap.flows() if tap else fl)    # (the right side reads the tap after the walk)
     else:
         net, z = np.einsum('tnp,n->tp', fl['net'], fl['wt']) * fl['adults_k'], np.zeros((T, P))
         run = dict(tax=net, refund=z, death_tax=z, heir=z, death_B=z, death_D=z, payers=z, entries=z, exits=z, fall_through=z, gdp_index=np.cumprod(1.0 + gdp_g, axis=0), adults_k=fl['adults_k'])
+    kw = fs.kw(ctx)
+    if ctx.promise and 'repl' not in kw:
+        raise RunnerError('promise_cover > 0 gates the replacement rule: it needs --fund waterfall with the replacement')
+    if ctx.promise:
+        kw['repl'] = {**kw['repl'], 'cover': ctx.promise['cover']}
     h, ms = int(theta['I-D14e']), theta['I-D8a']
-    r = rv.revenue(run, ctx.gdp0, lv.net(ctx.levy, theta, g, gdp_g), ctx.rec, g, ctx.exp, c, int(theta['I-D14d']), ms, ms, h, ar.safe(T, P), theta['I-D14f'] / 100, eta=(eta := fsw.tax_eta(ctx)), fl=fl, **fs.kw(ctx))
+    r = rv.revenue(run, ctx.gdp0, lv.net(ctx.levy, theta, g, gdp_g), ctx.rec, g, ctx.exp, c, int(theta['I-D14d']), ms, ms, h, ar.safe(T, P), theta['I-D14f'] / 100, eta=(eta := fsw.tax_eta(ctx)), fl=fl, **kw)
     r['P5'] = r['P5'][:, :len(ctx.rec)]                                       # the replacement rule also times the three phase-two taxes (r['repl']); the incidence is of the retired taxes only (216c)
     fill, ok, one = r['fill'], ~r['unfilled'], np.ones(P, int)
     lo = {'transition': one, 'short': fill + 1, 'long': 51 * one}

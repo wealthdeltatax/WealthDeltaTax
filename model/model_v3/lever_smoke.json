@@ -6,5 +6,6 @@
  {"brief": "295c", "name": "horizon 150 years", "args": ["--lever", "horizon_years=150"]},
  {"brief": "301c", "name": "corporate levy tranche, ramp over 10 years", "args": ["--lever", "corporate_levy=tranche", "--lever", "levy_phase=ramp", "--lever", "levy_phase_years=10", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
  {"brief": "304c", "name": "fund cost government grant", "args": ["--lever", "fund_cost=government", "--fund", "waterfall", "--grid-point", "0.04,0.7,1,0.5"]},
- {"brief": "304c", "name": "fund cost government no cooperation", "args": ["--lever", "fund_cost=government", "--lever", "gov_cooperates=false", "--fund", "waterfall", "--grid-point", "0.04,0.7,1,0.5"]}
+ {"brief": "304c", "name": "fund cost government no cooperation", "args": ["--lever", "fund_cost=government", "--lever", "gov_cooperates=false", "--fund", "waterfall", "--grid-point", "0.04,0.7,1,0.5"]},
+ {"brief": "313c", "name": "promise floor cover 1", "args": ["--lever", "promise_cover=1", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]}
 ]

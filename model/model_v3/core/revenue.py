@@ -117,7 +117,7 @@ def _block(book, hook, s, N, fn):
     return r
 
 
-def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, tap, has_cv, death_verify, book_kw, out, A, w, ph):
+def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, tap, has_cv, death_verify, book_kw, out, A, w, ph, claim_phi=0.0):
     """200c: the V phases as one book of V * P * L lines. Per year the step runs once on every line; a death, and the horizon's settlement, run on the dying phase's block alone (`_block`), so no
     other phase sees them. The year's sums are taken per phase (the same row sums) and added in phase order, so every output is bit for bit that of the phase loop."""
     T, P = g.shape
@@ -139,6 +139,7 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
         W0 = book.family_true() + book.pen
         pay = W0 >= wmin * th
         gr = np.tile(np.repeat(g[t - 1], L), V)
+        if claim_phi > 0: out['claim'][t - 1] += agg(K.refund_claim(book, rate_fn, th, W0, claim_phi))
         pt, xv, hv, lv, dv, ass = (np.zeros(N) for _ in range(6))
         for kind, fl in K.step_year(book, rate_fn, il, gr, c, 1.0, 1.0, lam_C, lam_D, False, hook, t, th):
             if tap: tap.add(kind, fl)
@@ -215,12 +216,12 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
         hook.__dict__.update(last.__dict__)
 
 
-def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6, index='gdp_pc', routes=None, death_verify=False, hook=None, tap=None, batch=None, threshold_path=None, **book_kw):
+def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6, index='gdp_pc', routes=None, death_verify=False, hook=None, tap=None, batch=None, threshold_path=None, claim_phi=0.0, **book_kw):
     """The kernel over every path and phase (`batch`, 200c: the phases walk as one book, a phase axis in the line axis, bit for bit the same; None: WDT_PHASE_BATCH=1 or 0, else on up to BATCH_PATHS paths); `tap` (152c, burden.Tap) is fed each flow and each year so the burden's line flows come from this walk. g and gdp_g are (T, P) real returns and GDP-per-head growth; c is the consumption share of
     wealth (read when `hook` is None; otherwise the hook of runner/arm.py carries the year, kernel.step_year); routes overrides the base's V0 by route (a dict of arrays). Returns billions-of-pounds flows (T, P): tax and refund (the year's
     assessments, split by sign per line; assessed is the tax assessed on gains before the routes settle it), death_tax (the assessments a death triggers: Route C verified, Route D auctioned), heir, death_B (a deferred balance
     settled), death_D, and the payer record: payers, entries, exits
-    (thousands of adults), fall_through (refunds to those who left the base), wbase (start-of-year wealth of the lines taxed this year, those at or
+    (thousands of adults), claim (313c, only with `claim_phi` > 0: the refund owed if every line fell by that share at the start of the year, kernel.refund_claim, billions), fall_through (refunds to those who left the base), wbase (start-of-year wealth of the lines taxed this year, those at or
     above W_min after growth) and wtau (the same weighted by the marginal rate at the new wealth). `gdp_index` is GDP over its base-year value and `adults_k` the thousands of adults."""
     g, gdp_g = np.asarray(g, float), np.asarray(gdp_g, float)
     T, P = g.shape
@@ -237,6 +238,7 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
     out = {k: np.zeros((T, P)) for k in keys + (('tax_entrants',) if (threshold_path and threshold_path.get('path', 'fixed') != 'fixed') else ())}
     agg = lambda x, ww=w: (ww[None, :] * x.reshape(P, L)).sum(axis=1) * A
     cnt = lambda m: (base.adults_k[None, :] * m.reshape(P, L)).sum(axis=1) / n_phase
+    if claim_phi > 0: out['claim'] = np.zeros((T, P))
     wmin = base.w_min
     has_cv = (lam_C > 0.0 or death_verify) and 'C' in V0 and np.any(V0['C'] > 0.0)
     if batch is None:
@@ -252,6 +254,7 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
             W0 = book.family_true() + book.pen                                          # the assessed base: units plus the pension balance (zero in the legacy arm)
             pay = W0 >= wmin * th
             gr = np.repeat(g[t - 1], L)
+            if claim_phi > 0: out['claim'][t - 1] += agg(K.refund_claim(book, rate_fn, th, W0, claim_phi))
             pt, xv, hv, lv, dv, ass = (np.zeros(n) for _ in range(6))
             for kind, fl in K.step_year(book, rate_fn, il, gr, c, 1.0, 1.0, lam_C, lam_D, False, hook, t, th):
                 if tap: tap.add(kind, fl)
@@ -314,7 +317,7 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
                     out['pl_' + k][tt] += agg(np.zeros(n) + v)
             prev = pay
     if batch:
-        _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, n_phase, V0, hh, hook, tap, has_cv, death_verify, book_kw, out, A, w, ph_t)
+        _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, n_phase, V0, hh, hook, tap, has_cv, death_verify, book_kw, out, A, w, ph_t, claim_phi)
     led = dict(rc={k: out.pop('rc_' + k) for k in _CLASSES}, rec={k: out.pop('pl_' + k) for k in _REC}, rk=hook.class_paths(T, P)) if hh else None
     return {**out, 'gdp_index': yy, 'adults_k': A, **({'ledger': led} if hh else {})}
 
@@ -447,7 +450,7 @@ def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horiz
         raise ValueError('the replacement rule needs the waterfall fund (waterfall=...): it is that fund\'s step 7')
     if eta and repl is not None:
         raise ValueError('retired_tax_wealth with repl: the replacement rule is not yet fed the wealth-following receipts (a later brief); set one')
-    rpl = None if repl is None else rp.Replacement({**rec, **repl['bases']}, gdp, {'n': wf.check(waterfall)[1], **repl})     # E3 reads the waterfall's n
+    rpl = None if repl is None else rp.Replacement({**rec, **repl['bases']}, gdp, {'n': wf.check(waterfall)[1], **repl}, run.get('claim'))     # E3 reads the waterfall's n
     wcfg = dict(waterfall or {})                                                         # 213c: the waterfall fund on gross receipts and gross refunds, off by default; `hook` is 208c's interface
     if rpl is not None:
         wcfg['hook'] = rpl

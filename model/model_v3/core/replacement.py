@@ -23,7 +23,7 @@ from __future__ import annotations
 
 import numpy as np
 
-DEFAULT = dict(m=None, x=0.05, p=0.75, theta=1.0, extra='E1', phase='sequential', n_one=6, n=0.0, order='parallel', pace='pounds')
+DEFAULT = dict(m=None, x=0.05, p=0.75, theta=1.0, extra='E1', phase='sequential', n_one=6, n=0.0, order='parallel', pace='pounds', cover=0.0)
 CASES = ('E0', 'E1', 'E2', 'E3')
 ORDERS, PACES = ('parallel', 'ascending'), ('pounds', 'share')
 TOL = 1e-9
@@ -49,15 +49,20 @@ def check(spec, names):
         raise ValueError('ascending order: a phase-one tax with multiplier 0 would never be finished and would hold back the order')
     if s['n'] < 0:
         raise ValueError('n (years of replacement demand L must hold) is not negative')
+    if s['cover'] < 0:
+        raise ValueError('cover (313c promise_cover, the refund reserve as a multiple of the liability a step must leave) is not negative; 0 is off')
     return s
 
 
 class Replacement:
     """The rule as a waterfall hook. `b`: {tax: base receipts, percent of GDP}, the phase-one taxes first (`n_one` of them); `gdp`: (T, P) billions."""
 
-    def __init__(self, b, gdp, spec=None):
+    def __init__(self, b, gdp, spec=None, liab=None):
         self.names = list(b)
         self.spec = check(spec, self.names)
+        if self.spec['cover'] > 0 and liab is None:
+            raise ValueError('cover > 0 (313c) needs the liability series run_lines records with claim_phi > 0')
+        self.liab = None if liab is None else np.asarray(liab, float)
         self.pct = np.array([float(v) for v in b.values()])
         self.gdp = np.asarray(gdp, float)
         self.queue = np.argsort(self.pct[:self.spec['n_one']], kind='stable')                       # ascending: the phase-one taxes, smallest base receipts first
@@ -120,6 +125,11 @@ class Replacement:
         self.started, self.start_year = self.started | new, np.where(new, t + 1, self.start_year)
         paused = L < s['p'] * Lt - TOL
         go = self.started & ~paused
+        if s['cover'] > 0:                                                                    # 313c promise_floor: a step opens only if S + L stays at c x Lambda_t after it is paid; else it waits (a pause)
+            full = (step * base).sum(axis=0)
+            res = S + L + residual - full - (np.maximum(surplus - full, 0.0) if self.cap else 0.0)
+            blocked = go & (full > TOL) & (res < s['cover'] * self.liab[t] - TOL)
+            go, paused = go & ~blocked, paused | blocked
         self.phi = np.minimum(self.phi + step * go[None, :], 1.0)
         planned = (step * base).sum(axis=0) * go
         L_after = L - np.maximum(planned - residual, 0.0)
