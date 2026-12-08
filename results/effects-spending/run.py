@@ -19,7 +19,7 @@ ap.add_argument('--out', default='out')
 ap.add_argument('--smoke', action='store_true')
 ARGS = ap.parse_args()
 _argv = sys.argv
-sys.argv = ['x', 'all'] + (['--smoke'] if ARGS.smoke else [])
+sys.argv = ['x'] + (['--smoke'] if ARGS.smoke else [])                          # 311c's driver parses its own arguments at import
 
 
 def _load(name, path):
