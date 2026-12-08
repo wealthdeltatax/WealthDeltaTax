@@ -30,13 +30,13 @@ def contrib():
         lab = r['labels']
         L.extend([f"## Situation {sit} (x {r['x']}, GDP per head {pp(r['gdp_g'])}% a year, class rates: " + ', '.join(f'{k} {pp(v)}%' for k, v in r['class_rates'].items()) + f", income growth {pp(r['income_growth'])}%; max split check {r['check_max_abs']:.1e})", '',
                   '### Growth of the lines and where it comes from (mean over years 1 to 100, percentage points)', '',
-                  '| line | wealth / threshold, year 1 | growth a year: mean path (307c measure) | growth a year: kernel median (307c) | first year above: mean path / kernel median | start-mix returns | drift of mix | debt rule | saving | pension accrual | total (mean of yearly) |',
-                  '|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|'])
+                  '| line | wealth / threshold, year 1 | growth a year: mean path (307c measure) | growth a year: kernel median (307c) | first year above: mean path / kernel median | start-mix returns | drift of mix | debt rule | saving | pension accrual | reinvested yield (255c, a only) | total (mean of yearly) |',
+                  '|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|'])
         for i, lb in enumerate(lab):
             k = r['kernel']
             fy = k['first_year'][i]
             L.append(f"| {lb} | {f2(r['ratio_year1'][i])} | {pp(r['growth_meanpath_307'][i])} | {pp(k['growth'][i])} | {r['first_above_meanpath'][i] or 'never'} / {fy['median'] or 'never'} ({pc(fy['never'])} never) | "
-                     + ' | '.join(pp(r['mean'][p][i]) for p in ('start_mix', 'drift', 'debt_rule', 'saving', 'accrual', 'total')) + ' |')
+                     + ' | '.join(pp(r['mean'][p][i]) for p in ('start_mix', 'drift', 'debt_rule', 'saving', 'accrual')) + f" | {pp(r['mean']['total'][i] - sum(r['mean'][p][i] for p in ('start_mix', 'drift', 'debt_rule', 'saving', 'accrual')))} | {pp(r['mean']['total'][i])} |")
         L.extend(['', f"Kernel: index growth {pp(r['kernel']['index_growth'])}% a year, {r['kernel']['phases']} death phases; the walk above and the kernel agree when the line is untaxed and the path deviation averages out.", '',
                   '### The lowest lines by year (percentage points of opening wealth; the year\'s growth and its parts)', '', '| line | year | total | start-mix returns | drift | debt rule | saving | accrual | property | net financial | physical | pension |', '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|'])
         for i in range(min(6, len(lab))):
