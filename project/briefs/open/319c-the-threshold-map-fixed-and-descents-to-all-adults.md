@@ -1,7 +1,7 @@
 # 319: The threshold map: fixed against descents, to "all adults", read against the visible-majority benchmark
 
 - **Status:** ready
-- **Agent:** 5
+- **Agent:** 2
 - **Needs:** none
 - **Length:** 3
 - **Asks:** none; the author reads the map

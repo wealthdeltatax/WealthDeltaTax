@@ -1,8 +1,8 @@
 # 316: The late claim and a floor on the government grant
 
-- **Status:** parked (author, 2026-12-07: keep the ambition constrained; revive when the headline asks for it)
-- **Agent:** none
-- **Needs:** 313c
+- **Status:** ready
+- **Agent:** 5
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-07
