@@ -10,7 +10,7 @@ FIX = Path(__file__).parent / 'fixtures' / 'pack_ZZZ'
 PINNED = 'f7cbb8948ca28eaede41e157c8c3af4f1b049be2c5288ef310bceab25c24d54d'   # P7: the fixture's pack_sha256
 ROOT = Path(__file__).parents[3]
 GBR = ROOT / 'data' / 'country-packs' / 'GBR'
-GBR_SHA = '5ac89a2db2dacb60d75d4cb37974fd481aaaf23cf59ad2aa8aa881f46ee3d72c'   # the UK pack_sha256, pinned: a rebuilt pack that changes a byte fails here
+GBR_SHA = '9077a83f4cc317437b6eef8db7f8be0f18c43d8fd6725e7b81fd1a6e469ff55a'   # the UK pack_sha256, pinned: a rebuilt pack that changes a byte fails here
 KNOWN_UNORDERED = {'I-T3d', 'I-T3e', 'I-T3g', 'I-T3m', 'I-T3p'}   # register rows with low > central or central > high (finding of 048c, for the author)
 PARTS = {'stamp_all': ['stamp_a', 'stamp_b'], 'income_tax': ['pay_a', 'pay_b']}
 

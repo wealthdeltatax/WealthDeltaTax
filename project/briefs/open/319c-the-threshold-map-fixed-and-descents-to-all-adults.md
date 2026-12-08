@@ -2,7 +2,7 @@
 
 - **Status:** ready
 - **Agent:** 2
-- **Needs:** 312c, 315c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none; the author reads the map
 - **Author/date:** K. Ogata with the guru, 2026-12-07

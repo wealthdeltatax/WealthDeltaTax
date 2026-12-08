@@ -77,6 +77,7 @@ class Ctx:
     fund: object = None     # fund_switches.setting (216c): None, every fund switch off
     order: object = None    # fund_switches.order (276c): None, the replacement rule's parallel order
     levy: object = None; thr: object = None; gov: object = None   # gov: fund_switches.cost (304c): None, the fund pays its own running cost | levy.setting (284c): None, M1b is I-D7a every year; else {'tau'}, the credited levy | threshold.setting (298c): None, a fixed threshold
+    inc: str = 'proportional'   # incidence(levers) (315c): the lever `incidence`, 'proportional' (default) or 'etb'
     years: int = 100        # horizon(levers) (295c): the years level 1 and level 2 draw, 100 to 300
     eff: object = None      # effects.setting(levers) (311c): None, every effect lever 0
 
@@ -102,7 +103,15 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
     bill, income = bd.pack_deciles(pack)
     gdp_g = float(np.mean(rv.gdp_growth(pack, rt.real_series(pack)[0])))
     return Ctx(pack, reg, mp, tuple(tier1), frozenset(manifest_ids), frozenset(once), {i: float(reg[i].central) for i in ids}, rv.taxes(pack, mp['x2']['lines'], mp['parts']), bill, income,
-               one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {}, order=fs.order(levers), levy=lv.setting(levers), thr=ths.setting(levers), gov=fs.cost(levers), years=horizon(levers), eff=ef.setting(levers))
+               one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {}, order=fs.order(levers), levy=lv.setting(levers), thr=ths.setting(levers), gov=fs.cost(levers), inc=incidence_method(levers), years=horizon(levers), eff=ef.setting(levers))
+
+
+def incidence_method(levers):
+    """315c: the lever `incidence`: 'proportional' (default, the model as before) or 'etb' (the pack's published decile shares where it has them)."""
+    m = levers.get('incidence', 'proportional')
+    if m not in bd.METHODS:
+        raise RunnerError(f'incidence must be one of {bd.METHODS}, not {m!r}')
+    return m
 
 
 def horizon(levers):
@@ -253,7 +262,7 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None):
     fill, ok, one = r['fill'], ~r['unfilled'], np.ones(P, int)
     lo = {'transition': one, 'short': fill + 1, 'long': 51 * one}
     hi = {'transition': np.where(ok, fill, T), 'short': fill + h, 'long': T * one}
-    inc = bd.incidence(patched(ctx, theta), list(ctx.rec), ctx.mp['parts'], ctx.mp['payer_taxes'])
+    inc = bd.incidence(patched(ctx, theta), list(ctx.rec), ctx.mp['parts'], ctx.mp['payer_taxes'], ctx.inc)
     return Raw(spec, b, rate, fl, run, r, lo, hi, ok, inc, g, gdp_g, c, h, fsw.stated(ar.label, eta))
 
 

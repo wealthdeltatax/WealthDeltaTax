@@ -12,6 +12,8 @@
   "retirement_order": "parallel",
   "retirement_pace": "pounds",
   "retirement_note": "The order of the replacement rule (core/replacement.py, brief 276c). retirement_order: parallel (every eligible tax steps at once by the same share of its own original receipts) or ascending (the six one at a time, smallest receipts first; phase two parallel). retirement_pace, read only under ascending: pounds (the parallel rule's pounds each year, so the same replaced revenue) or share (only the current tax steps, by x of its own receipts, so the six take longer). The M1e trigger used without the rule is smallest first whatever is set here.",
+  "pace_carry": "off",
+  "pace_carry_note": "Brief 312c, core/replacement.py (`_carried`). off (default): a tax that finishes in a year with less than its step to go leaves the unused part of that year's step unspent, so at pace x a tax takes ceil(100 / x) years and every result is step-shaped in x. on: the unused pounds of that year's step open the next taxes of the six in the order the same year (the share of the next tax is pounds over its receipts, at most its own step), so the total step never exceeds the funded step and the six take 100 n / x years. Read only under retirement_order ascending, and there changes a run only at the share pace (at the pounds pace the parallel rule's pounds are already handed on). The carry never opens phase two: the planned step of phase two opens the year after Phi_six reaches theta, as before.",
   "horizon_years": 100,
   "horizon_note": "Brief 295c: the years a run covers (a whole number, 100 to 300). 100 (default) is today. The last year of a run differs from the same year of a longer run: the household arm settles its liens at the last year, and a death falling in the last year is not taxed (the walk's t < T); the years before it are equal.",
   "corporate_levy": "constant",
@@ -43,6 +45,8 @@
   "effect_ramp_years": 20,
   "effect_inflow_years": 10,
   "effect_note": "Brief 311c, model-specs/effects.md. Economic effect scenarios: every size is an ASSUMED effect, 0 by default (every run is then today's, byte for byte); the model measures the fiscal consequence of a stated size and never estimates the effect. E1 effect_level_pct (percent, -10 to 10) a one-off output level gain in year 1; E2 effect_growth_pts (points a year, -1 to 1) extra growth every year; E3 effect_productivity_pct (-10 to 10) and E4 effect_efficiency_pct (-10 to 10) level gains phased in over effect_ramp_years; B1 effect_base_pts (points a year, -2 to 2) extra real return of households only; effect_inflow_pct (M1, percent of payers' wealth a year, -2 to 2, for effect_inflow_years years, a negative size is flight and avoidance); T1 effect_shock_absorb (0 to 1) the share of a household's negative real return absorbed; S1 effect_spend_share (0 to 0.5) scales the revenue the replacement rule must replace, needs the rule, and effect_debt_pct (percent of GDP a year, 0 to 1, phased in over effect_ramp_years) an extra inflow to the fund in M1b. effect_asset_pass (0 to 1) is the share of an output gain that shows in asset values and effect_capital_share (0 to 1) the profit part of a productivity gain (E3 passes asset_pass times it): named judgement constants, not register rows. A GDP gain is never revenue one for one.",
+  "incidence": "proportional",
+  "incidence_note": "Brief 315c. proportional (default): income tax, NICs and VAT (and every retired tax the pack has no decile split for) are spread over the income deciles in proportion to gross income, as before; etb: income tax, NICs and VAT take the ONS Effects of Taxes and Benefits decile shares (register rows I-H9a to I-H11j). Each tax's total over the deciles is the same either way; only the split moves (M4a, M4b, M16, M17, the household arm's saving).",
   "pack_mappings": {
     "note": "Mappings that core/pack.py leaves to the caller (047c, 048c). x1_pointers and x1_skipped are written by pack/build_gbr.py; parts, groups and x2 are typed here.",
     "x1_pointers": {
@@ -127,6 +131,186 @@
         {
           "variable": "net_financial_share",
           "band": "D10"
+        },
+        "value"
+      ],
+      "I-H10a": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D1",
+          "tax": "nics"
+        },
+        "value"
+      ],
+      "I-H10b": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D2",
+          "tax": "nics"
+        },
+        "value"
+      ],
+      "I-H10c": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D3",
+          "tax": "nics"
+        },
+        "value"
+      ],
+      "I-H10d": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D4",
+          "tax": "nics"
+        },
+        "value"
+      ],
+      "I-H10e": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D5",
+          "tax": "nics"
+        },
+        "value"
+      ],
+      "I-H10f": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D6",
+          "tax": "nics"
+        },
+        "value"
+      ],
+      "I-H10g": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D7",
+          "tax": "nics"
+        },
+        "value"
+      ],
+      "I-H10h": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D8",
+          "tax": "nics"
+        },
+        "value"
+      ],
+      "I-H10i": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D9",
+          "tax": "nics"
+        },
+        "value"
+      ],
+      "I-H10j": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D10",
+          "tax": "nics"
+        },
+        "value"
+      ],
+      "I-H11a": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D1",
+          "tax": "vat"
+        },
+        "value"
+      ],
+      "I-H11b": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D2",
+          "tax": "vat"
+        },
+        "value"
+      ],
+      "I-H11c": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D3",
+          "tax": "vat"
+        },
+        "value"
+      ],
+      "I-H11d": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D4",
+          "tax": "vat"
+        },
+        "value"
+      ],
+      "I-H11e": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D5",
+          "tax": "vat"
+        },
+        "value"
+      ],
+      "I-H11f": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D6",
+          "tax": "vat"
+        },
+        "value"
+      ],
+      "I-H11g": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D7",
+          "tax": "vat"
+        },
+        "value"
+      ],
+      "I-H11h": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D8",
+          "tax": "vat"
+        },
+        "value"
+      ],
+      "I-H11i": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D9",
+          "tax": "vat"
+        },
+        "value"
+      ],
+      "I-H11j": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D10",
+          "tax": "vat"
         },
         "value"
       ],
@@ -316,6 +500,96 @@
           "variable": "gross_income",
           "group": "D10",
           "tax": null
+        },
+        "value"
+      ],
+      "I-H9a": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D1",
+          "tax": "income_tax"
+        },
+        "value"
+      ],
+      "I-H9b": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D2",
+          "tax": "income_tax"
+        },
+        "value"
+      ],
+      "I-H9c": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D3",
+          "tax": "income_tax"
+        },
+        "value"
+      ],
+      "I-H9d": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D4",
+          "tax": "income_tax"
+        },
+        "value"
+      ],
+      "I-H9e": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D5",
+          "tax": "income_tax"
+        },
+        "value"
+      ],
+      "I-H9f": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D6",
+          "tax": "income_tax"
+        },
+        "value"
+      ],
+      "I-H9g": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D7",
+          "tax": "income_tax"
+        },
+        "value"
+      ],
+      "I-H9h": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D8",
+          "tax": "income_tax"
+        },
+        "value"
+      ],
+      "I-H9i": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D9",
+          "tax": "income_tax"
+        },
+        "value"
+      ],
+      "I-H9j": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D10",
+          "tax": "income_tax"
         },
         "value"
       ],

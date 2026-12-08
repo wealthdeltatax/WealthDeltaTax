@@ -287,3 +287,13 @@ def test_a_launch_flag_repeated_each_year_changes_nothing_and_the_payer_share_fo
     assert ent[0]['payer'][:, 0].tolist() == [0.0, 0.0, 0.5, 0.5] and one[0]['payer'][:, 0].tolist() == [0.5] * 4 and ent[1]['payer'].shape == (4, 1)
     assert all(np.allclose(ent[0][k][:2], one[0][k][:2]) for k in ('share', 'half', 'near0', 'net_gbp'))   # a line paying nothing is a payer or not with the same position
     assert np.array_equal(U.at_years(np.arange(1.0, 5.0)[:, None], [3]), [3.0]) and np.isnan(U.at_years(np.ones((4, 1)), [0])).all()
+
+
+def test_m16b_maj50_implies_the_bloc_equals_half_and_with_no_wdt_equals_the_gross_reading():   # 315c
+    for phi, wdt in ((1.0, 0.0), (2.0, 0.0), (2.0, 1000.0), (2.0, 3000.0), (4.0, 1000.0), (0.0, 500.0)):
+        r = _bloc(phi, wdt)
+        assert r['maj50'][0, 0] <= r['share'][0, 0] + 1e-12 and np.array_equal(r['maj50'], r['half'])      # net position at least half the bill implies a position above zero; half already nets the WDT
+        assert r['half_gross'][0, 0] >= r['maj50'][0, 0] - 1e-12                                                 # a payer's WDT can only lower the position
+    assert _bloc(2.0, 0.0)['maj50'][0, 0] == pytest.approx(1.0) == _bloc(2.0, 0.0)['half_gross'][0, 0]           # no WDT paid: the two readings agree
+    r = _bloc(2.0, 1000.0)                                                                                       # saving 2000 = half the 4000 bill: the non-payers are in; a payer left with 1000 is not
+    assert r['maj50'][0, 0] == pytest.approx(0.5) and r['half_gross'][0, 0] == pytest.approx(1.0)
