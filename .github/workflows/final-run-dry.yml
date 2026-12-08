@@ -1,0 +1,24 @@
+# 334c: the final-run writer proved on a tiny dry run (50 paths, 30 years). A study run: it starts by dispatch or a [run] commit on code/334-*; a plain push starts nothing.
+name: final-run-dry study (334c)
+run-name: ${{ inputs.by || 'code' }} 334c final-run-dry study
+on:
+  push:
+    branches: ['code/334-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-334c-${{ github.ref }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 334c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/final-run-dry/run.py --run dry-run --out out
+      out_dir: out
+      artifact: final-run-dry-results
+      timeout: 60
+      print: equality.json point.json fan.csv ribbons.csv cube.csv levers.csv
