@@ -216,16 +216,39 @@ class Raw:
     c: float
     h: int
     arm: dict = None
+    thr: dict = None                                          # 317c: the triggered threshold's levels k (T, P), the conditions that held a step (T, P), the passes and the paths still moving
 
 
 def core_run(ctx, theta, spec, g, gdp_g, full=False, tweak=None):
+    """317c: ctx.thr 'triggered' is a fixed point: pass 0 walks the staircase calendar, each next pass sets every path's levels from the last pass's share of the six replaced and fund over liabilities (ths.levels) and walks again, until no
+    level moves or `max_passes` (raw.thr: k, wait, passes, unsettled). Anything else is one pass, exactly as before."""
+    s = ctx.thr
+    if not s or s.get('path') != 'triggered':
+        return _core_pass(ctx, theta, spec, g, gdp_g, full, tweak)
+    k = None
+    for n in range(1, int(s.get('max_passes', 40)) + 1):
+        raw = _core_pass(ctx, theta, spec, g, gdp_g, full, tweak, {**s, 'k': k})
+        f, rp = raw.r.get('fund'), raw.r.get('repl')
+        if f is None or rp is None:
+            raise ValueError("threshold_path 'triggered' needs the waterfall fund and a replacement rule (--fund waterfall --replacement ...)")
+        due = f['due'] + f['cost_due']
+        k2, wait = ths.levels(s, rp['phi_six'], np.where(due > 1e-9, f['stock'] / np.maximum(due, 1e-9), np.inf))
+        moved = (k2 != (ths.phase_levels(k2.shape[0], s) if k is None else k)).any(axis=0)
+        object.__setattr__(raw, 'thr', dict(k=k2, wait=wait, passes=n, unsettled=moved))        # (Raw is frozen)
+        if not moved.any():
+            return raw
+        k = k2
+    return raw
+
+
+def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None):
     """One schedule (`spec`) on the paths g (T, P): the core modules run once, kept raw, under the arm `ctx.arm`. `full` takes the receipts from revenue.run_lines (the same numbers, a test); `tweak` maps the base."""
     g, gdp_g = np.asarray(g, float), np.asarray(gdp_g, float)
     g, gdp_g, gh = ef.apply(ctx.eff, g, gdp_g)                      # 311c: effect levers (None: nothing); gh the households' own return, the fund and the state's ledger keep g
     T, P = g.shape                                                            # 295c: the run's years are the rows of g (the module's T is the default horizon)
     b = (tweak or (lambda x: x))(shaped(ctx, theta, spec['ratio']))
     rate = sc.rate_function(spec['k_ln'], spec['tau_0'], spec['tau_m'], b.w_min, 'logistic_ln')
-    lam, ar = {**env_of(ctx, theta).lam, **sw.phase_kw(ctx.arm)}, ab.build(ctx.arm, ctx, theta, b, g, gdp_g)
+    lam, ar = {**env_of(ctx, theta).lam, **sw.phase_kw(ctx.arm), **({'threshold_path': thr} if thr else {})}, ab.build(ctx.arm, ctx, theta, b, g, gdp_g)
     c, tap = ar.c, (bd.Tap(b, gdp_g, len(b.labels), P, **{k: lam[k] for k in ('n_phase', 'index') if k in lam}) if ar.name != 'legacy' else None)    # 152c: the household arm walks the years once: the ledger's walk (revenue.run_lines) feeds the burden's line flows
     fl = None if tap else bd.line_flows(b, rate, gh, gdp_g, c, hook=ar.make(), **lam)
     if tap or full:

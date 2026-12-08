@@ -1,0 +1,25 @@
+# 317c: coupled retirement, the threshold steps down only when the retirement milestone is met
+
+Study run 48047826423 (rerun of 48044662255, which failed in every triggered cell on a frozen dataclass), brief 317c, commit 90a74fa7, branch `code/317-coupled-retirement`. Four legs: situation a or b, GDP `constant` or `history` (314c's driver switch). 200 paths by three seeds, 300 years, tranche levy at net 1% of GDP, base pace x of 299c, start £10m to £150,000 on a ladder of 14 steps (log-linear). Tables: `run-48047826423/<leg>/tables.md` (table 1 per cell, a decade table per cell, 310c severity). sha256 of the four `tables.md`: a_constant f7e0a6fa, a_history 20ab334b, b_constant 7c38627e, b_history 962f49f5 (first eight digits).
+
+## What was run
+Cells: the fixed threshold; two decoupled descents (298c, from £10m over 40 and 100 years); the staircase calendar at dwell 5 and 10 (the always-met trigger); the triggered rule, milestone {0.5, 1} x fund floor {0, 1} x dwell {1, 5, 10}. The coupling is a fixed point over whole runs (author ruling 2026-12-08): at most 20 passes; at most 11 were needed in b and 20 in a (the cap) for the half-milestone cells, where 1 to 8% of paths were still moving ("unsettled"); the full-milestone cells settled in every path.
+
+## Answers
+**Does coupling avoid spending ahead of cash?** Yes in situation a, and it is no worse in b. Fund failure and unpaid refunds are the same paths here (the refund promise is broken exactly when the fund fails). In a, constant GDP: fixed 60%, decoupled descents 73%, the staircase calendar 71%; coupled 34 to 45%, political failure 21 to 35% against 68 to 70%. In b: decoupled over 40 years 4% (political 5%), over 100 years 10% (60%); coupled with dwell 1 4 to 6% (5 to 8%); coupled with dwell 5 or 10 5 to 14% (42 to 72%), the same as the staircase calendar of that dwell. Under `history` GDP the picture is the same (a: coupled 34 to 45% against 70 to 72% decoupled; b: dwell 1 5 to 8%). The worst single path is milder when coupled (310c severity maximum, situation a: 26 to 137% of GDP in total against 39 to 161 decoupled), the median is 0.00 in every cell.
+
+**What does it cost in time?** The end threshold (£150,000) is reached later, never earlier, than the calendar it is paced by. Situation a: median year 76 to 89 at dwell 1, 116 to 122 at dwell 5, 176 to 180 at dwell 10 (staircase calendar 71 and 141; decoupled descents 41 and 101). Situation b: 27 to 36 at dwell 1 (decoupled over 40 years: 41), 74 to 75 at dwell 5, 141 at dwell 10. The six's median time to full replacement is longer under coupling in a (80 to 86 years against 41 to 52 decoupled) and equal in b (26 to 30 against 22 to 23).
+
+**Does it stall?** Not within 300 years: the share of paths that never reach the end threshold is 0% in every cell but the milestone-1, dwell-10 cells of situation a (1%, median year 180). But it stalls early: in situation a the first steps wait a median 45 to 74 years for the milestone (condition a) because a £10m threshold has no payers and the six cannot start retiring from the levy alone: the threshold sits at £7.4m from year 5 to year 50 with the six at 3% replaced (m05, f0, d1, a, constant). In b the wait is 2 to 21 years. The dwell is the binding condition from dwell 5 up (57 and 127 years of waits).
+
+**The fund floor did nothing.** Every floor-1 cell equals its floor-0 cell in every figure (passes included). Either the replacement rule already stops cutting when the fund is short, so a milestone met implies a funded year, or the ratio (fund at the end of the year over that year's refund due and cost due) never fell below 1 on a year a step was due. The print holds only the median wait (0); the share of years the floor held a step was not printed.
+
+## Checks
+- Default unchanged: `fixed` is the 298c path (one pass, `raw.thr` None); standard-checks on the pull request (tripwire inputs, legacy and evaluation unchanged; `pack` differs only in the levers.json file hash, baseline updated as in 311c and 304c; the lever smoke for this brief passes).
+- The always-met trigger equals the staircase calendar: tested (`test_threshold_triggered.py`); in the run `cal_d5` and `cal_d10` settle in 1 pass.
+
+## Limits
+- Beyond about year 150 the stock and net WDT medians are not readable (the fund reaches 10^4 to 10^6 % of GDP by year 300 on a 4.7% return against 1.57% GDP growth); read the years to 150. Not changed here.
+- One job failed: `dec_n40`, situation a, `history`, seed 20261118: `I1 fails: the book's family value is not the class total, or its pension is not the pension balance` (a decoupled 298c path under a drawn GDP). That cell is pooled over two seeds. Not rerun; it is a comparator, not a coupled cell.
+- The bloc and burden (303c) were computed for four cells and kept in `runs.jsonl`, which the log does not print; they are not tabulated. A read dispatch of `runs.jsonl` would give them.
+- Dwell 0 of the brief is dwell 1 here; the milestone for leaving level k is `milestone x k / 14`, so the first step needs no retirement.
