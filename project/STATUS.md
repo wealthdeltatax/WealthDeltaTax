@@ -15,7 +15,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent 4 | 313c (The refund promise for the whole life of t…) |  |
 | Agent 5 | 334c (The final-run writer) |  |
 | Agent 6 | 335c (Why the lowest wealth lines grow 3.2 to 6.…) | 288c |
-| OpenAI agent (notes only) | free |  |
+| OpenAI agent (notes only) | 337r (Income and liquid assets of the lowest wea…) |  |
 <!-- agents:end -->
 
 Six agents only. Agents change skill with the brief. Next housekeeping (author, 2026-11-24): the reorganisation, seven briefs (009c, 044c, 160c to 164c), 009c starts now (057c is paused), the 044c inventory after 009c. **Budget rule:** `model/model_v3/runner/arm.py` is at 329 of 330 lines, so new scenario-switch code goes in the new `model/model_v3/runner/switches.py` (budget 200); briefs 135c, 138c, 139c, 147c and 148c say so.
