@@ -1013,3 +1013,7 @@ All agents available. 313c stays with agent 4, 319c with agent 2, 333c (signed e
 ## 2026-12-08 OpenAI notes 12 to 15 recorded
 
 Six notes (the ids 12 and 13 are each used twice; indexed as 12a, 12b, 13a, 13b). Recorded, not rulings. Two conflict: the final chart (12b parallel coordinates against 13a a heatmap explorer with a slice selector); the author decides. Fixed: the lever register's stale 'in flight' rows for 315c, 317c and 321c.
+
+## 2026-12-08 Author rulings: chart, descent, promise, 319c scope, spend levers, fund cap
+
+Chart: heatmap explorer (OpenAI 13a) over `cube.csv`, not parallel coordinates; the point as a marker; P10 to P90 bands. 288c shows fixed plus a defined set of descents (the map stays in 319c). If 313c finds no coverage holds the promise for 300 years, three labelled regimes are reported (strongest feasible rule, explicit government backstop, qualified promise). 319c gains `maj50` durability (stays above 50% for 10, 25, 50 years) and the 317c coupled cells. `pace_carry` default off with one labelled extra row in 288c. e and S1 are separate ribbons, never combined; the cube uses e only. 335c is not a gate. The fund: the author chose to cap it, so brief 336c (`fund_cap`, a multiple of L*, release as faster replacement or as a rebate, default off; the 313c cover floor always wins) is a new gate on 288c; the final chart reads the fund on a log axis and fans to year 150. 336c has no agent yet.

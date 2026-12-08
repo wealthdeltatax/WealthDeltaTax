@@ -19,6 +19,9 @@ The author asks for the threshold map before the headline. Show `fixed` as the r
 4. **Reading:** a map of the first year `maj50` is met and its hold against the fund's fill time, per start, speed, shape and end; where lowering the threshold adds payers fast enough to pull `maj50` below 50% or lose it; whether any end below £150,000 (including all adults) is reached before 300 years and what it costs the six's time and the promise.
 5. State what the map does not say: households not adults, the independence of wealth and income, the 14-line payer step.
 
+## Added scope (author, 2026-12-08)
+Also report `maj50` durability (the share of paths where it passes 50% and stays above for 10, 25 and 50 years, and the year it falls back) for every cell, and include the coupled-retirement cells (`threshold_path: triggered`, 317c: milestone 0.5 and 1, dwell 1 and 5) beside the decoupled descents. Reading only; no new lever.
+
 ## Touches
 `results/threshold-map/` (new: `run.py`, `tables.py`, `report.md`, `tables.md`), its workflow. No model code unless the "all adults" end needs a value the lever refuses (a `w_end` below the poorest line): then one change in `threshold.py`, default unchanged, a test, a smoke entry and the guru checklist rows.
 

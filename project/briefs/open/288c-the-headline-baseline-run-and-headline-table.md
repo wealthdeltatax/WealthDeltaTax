@@ -2,7 +2,7 @@
 
 - **Status:** hold; released by the guru when all six Needs are merged (the author wants as few headline runs as possible and accepts the delay)
 - **Agent:** 6
-- **Needs:** 313c, 319c, 333c, 334c
+- **Needs:** 313c, 319c, 333c, 334c, 336c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-05
@@ -53,3 +53,12 @@ Paper text; the dashboard (282c reads the result later); changing a lever to imp
 
 ## Report back
 Change report as in `AGENTS.md`. A target that is missed is reported with the numbers.
+
+## Author rulings, 2026-12-08 (after the OpenAI notes 12 to 15)
+- Chart: a heatmap explorer over `cube.csv` (two axes and a slice selector, an outcome selector, an optional 3D mode), the hand-picked point as a marker, the P10 to P90 bands beside it.
+- Threshold descent: fixed plus a defined set (for example 40, 100 and 200 years, and one coupled cell); the full map stays in 319c.
+- Promise: if 313c finds no coverage holds the promise in every path for 300 years, report three labelled regimes: the strongest feasible standing rule, an explicit government backstop, a qualified promise; the author frames after seeing them.
+- Pace carry: default off; one extra labelled row with `pace_carry: on`.
+- e (spending elasticity) and S1 (spending share): separate ribbons, never combined; the cube uses e only; a note says they overlap.
+- 335c is not a gate; its result is reported beside the headline.
+- Fund: `fund_cap` (336c) is built and swept; the fund is read on a log axis and the fan charts to year 150, the run goes to 300.
