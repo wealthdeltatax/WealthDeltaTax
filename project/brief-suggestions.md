@@ -344,3 +344,10 @@ Entry format, newest at the bottom:
 - Suggested lane: c
 - Status: open
 
+
+### `effect_note` in levers.json still states the old ranges of T1, S1 and S1d
+- Found by: code / 333c, 2026-12-08
+- Where: `model/model_v3/levers.json` (`effect_note`)
+- Problem: it says 0 to 1, 0 to 0.5 and 0 to 1; since 333c they are -1 to 1, -0.5 to 0.5 and -1 to 1. Editing it changes `levers_sha256`, so the tripwire baseline must be re-pinned (outside 333c's Touches).
+- Suggested lane: c
+- Status: open

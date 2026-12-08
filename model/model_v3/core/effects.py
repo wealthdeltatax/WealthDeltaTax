@@ -5,7 +5,7 @@ Layer L1 (numpy only, no project import). Every lever is an ASSUMED effect, zero
 is 0, and `runner.core_run` then calls nothing here, so a run is byte for byte what it was. Four channels: GDP growth, the market return paths, the households' own return, and two fund lines (`fund_kw`, `levy`).
 A rise in output is not revenue one for one: only the share `effect_asset_pass` of an output gain shows in asset values (E3: times `effect_capital_share`). Level gains: E1 `effect_level_pct` once in year 1; E2 `effect_growth_pts` a
 year, compounding; E3 `effect_productivity_pct` and E4 `effect_efficiency_pct` phased in linearly over `effect_ramp_years`. Households only: B1 `effect_base_pts` a year, M1 `effect_inflow_pct` for `effect_inflow_years` (either sign),
-T1 `effect_shock_absorb` (a share of a household's negative real return absorbed). Fund: S1 `effect_spend_share` (the replaced revenue the fund pays is smaller by this share) and `effect_debt_pct` (an inflow, percent of GDP,
+T1 `effect_shock_absorb` (a share of a household's negative real return absorbed; below 0 the loss is amplified, 333c). Fund: S1 `effect_spend_share` (the replaced revenue the fund pays is smaller by this share; larger below 0) and `effect_debt_pct` (an inflow, percent of GDP, a borrowing cost below 0,
 phased in over `effect_ramp_years`, added to the levy line, so to M1b); 321c: `effect_spend_elast` (default 1) the growth of the replaced revenue as e times GDP's, the exponent
 building in over the ramp (replacement.factor). Years are 1-based; `L(0) = 0`.
 """
@@ -15,7 +15,7 @@ from __future__ import annotations
 import numpy as np
 
 SIZES = {'effect_level_pct': (-10, 10), 'effect_growth_pts': (-1, 1), 'effect_productivity_pct': (-10, 10), 'effect_efficiency_pct': (-10, 10), 'effect_base_pts': (-2, 2), 'effect_inflow_pct': (-2, 2),
-         'effect_shock_absorb': (0, 1), 'effect_spend_share': (0, 0.5), 'effect_debt_pct': (0, 1), 'effect_spend_elast': (0.5, 1.5)}
+         'effect_shock_absorb': (-1, 1), 'effect_spend_share': (-0.5, 0.5), 'effect_debt_pct': (-1, 1), 'effect_spend_elast': (0.5, 1.5)}
 DEFAULT = {'effect_spend_elast': 1}                 # 321c: the one lever whose "off" is 1, not 0
 HOUSEHOLD = ('effect_base_pts', 'effect_inflow_pct', 'effect_shock_absorb')
 NUM = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
@@ -71,6 +71,14 @@ def paths(e, g, gdp_g):
     return _grow(A[1:] / A[:-1], g), _grow(G[1:] / G[:-1], gdp_g)
 
 
+def _absorb(a, x):
+    """T1: x with the share `a` of its negative part absorbed (amplified when a < 0, 333c). An amplified loss of 100% or more is refused, never clipped (returns.py's rule)."""
+    y = x - a * np.minimum(x, 0.0)
+    if a < 0 and (y <= -1.0).any():
+        raise ValueError(f'effect_shock_absorb {a} amplifies a return to {100 * np.min(y):.1f}%, at or below -100%: not clipped')
+    return y
+
+
 def household(e, g):
     """The households' own real return paths (T, P): B1 and M1 compound their extra return, T1 then absorbs its share of a negative return; the fund's return is not this. The household arm reads these paths only with market
     paths on (every `--fund` run, the council's); under fixed class gains (the feasibility map, `--fixed-gains`) its gains are constants and these three levers change nothing there (spec, Zero equals today)."""
@@ -78,7 +86,7 @@ def household(e, g):
         return g
     t = np.arange(1, g.shape[0] + 1)
     h = _grow((1.0 + e['effect_base_pts'] / 100.0) * (1.0 + e['effect_inflow_pct'] / 100.0 * (t <= e['inflow'])), g) if e['effect_base_pts'] or e['effect_inflow_pct'] else g
-    return h - e['effect_shock_absorb'] * np.minimum(h, 0.0) if e['effect_shock_absorb'] else h
+    return _absorb(e['effect_shock_absorb'], h) if e['effect_shock_absorb'] else h
 
 
 def apply(e, g, gdp_g):
@@ -91,7 +99,7 @@ def apply(e, g, gdp_g):
 
 def dampen(e, x):
     """T1 on a class gain (a number or an array) outside the household path, as a driver applies it to a scenario's shock: the negative part reduced by the absorbed share; x as it is when T1 is 0 or e is None."""
-    return x if e is None or not e['effect_shock_absorb'] else np.asarray(x, float) - e['effect_shock_absorb'] * np.minimum(np.asarray(x, float), 0.0)
+    return x if e is None or not e['effect_shock_absorb'] else _absorb(e['effect_shock_absorb'], np.asarray(x, float))
 
 
 def levy(e, net, T):

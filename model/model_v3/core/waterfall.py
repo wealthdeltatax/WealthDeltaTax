@@ -85,12 +85,12 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         pL = np.minimum(L, due - pS)
         S, L, U1 = S - pS, L - pL, due - pS - pL                                          # U1: unpaid after S and L, the fund failure
         s1 = S                                                                            # S after step 1: empty here is the L backstop at work, a flag and not a failure
-        c = rec[t].copy()                                                                 # 2: gross receipts (taxes and levy); a carried refund is paid from them first
+        c, short = np.maximum(rec[t], 0.0), np.maximum(-rec[t], 0.0)                      # 2: gross receipts (taxes and levy); a carried refund is paid from them first; below 0 (333c: a borrowing cost above the receipts) it is a cost of step 3
         pU = np.minimum(c, U1)
         c, U = c - pU, U1 - pU
         cost = o / 10000.0 * (S0t + L0t)                                                  # 3: operating costs: the government's grant first (304c; none under `own`), the rest cash, then L (S is for refunds only)
         grant = 0.0 if gov is None or not gov['cooperates'] else (gov['share'] if t < gov['years'] else gov['floor']) * cost
-        dueo = cost - grant + Uo
+        dueo = cost - grant + short + Uo
         po = np.minimum(c, dueo)
         c, qL = c - po, np.minimum(L, dueo - po)
         L, Uo = L - qL, dueo - po - qL
@@ -153,7 +153,7 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
             evn[k] += m
             evf[k][t] = m
         viol += cap_on & (S + L > C + TOL)
-        for k, v in dict(S=S, L=L, Lt=Lt, cap=C, due=due, paidS=pS, paidL=pL, unpaid=U1, carried_paid=pU, dL_refund=pL, dL_S=tS, dL_repl=rL, dL_plan=pl, cost_paid=po + qL, cost_unpaid=Uo, cost_due=cost, gov_grant=grant, gov_claim=claim, D=D, repl_paid=pay + rL, unmet=unmet,
+        for k, v in dict(S=S, L=L, Lt=Lt, cap=C, due=due, paidS=pS, paidL=pL, unpaid=U1, carried_paid=pU, dL_refund=pL, dL_S=tS, dL_repl=rL, dL_plan=pl, cost_paid=po + qL, cost_unpaid=Uo, cost_due=cost + short, gov_grant=grant, gov_claim=claim, D=D, repl_paid=pay + rL, unmet=unmet,
                          surplus=X + held, release=X, extra_used=used, L_above=np.maximum(L - Lt, 0.0)).items():
             rc[k][t] = v
     out = {**rc, 'stock': rc['S'] + rc['L'], 'A': A, 'S_target': st, 'L_target': rc['Lt'], 'rr': r, 's_fill': s_fill, 'l_fill': l_fill, 'fill': both, 'unfilled': (both == 0) | (both > unfilled_after),
