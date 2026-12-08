@@ -1,5 +1,5 @@
 {
- "count": 58,
+ "count": 59,
  "metrics": [
   {
    "horizon_same_as": null,
@@ -615,6 +615,24 @@
    ],
    "id": "M16",
    "name": "Beneficiary bloc",
+   "section": "Welfare metrics (spoke S6-B)",
+   "status": "active",
+   "unit_tags": [
+    "pct"
+   ],
+   "unit_text": "%",
+   "unit_unmapped": []
+  },
+  {
+   "horizon_same_as": null,
+   "horizon_text": "transition, short, long",
+   "horizons": [
+    "transition",
+    "short",
+    "long"
+   ],
+   "id": "M16b",
+   "name": "Visible majority (`maj50`)",
    "section": "Welfare metrics (spoke S6-B)",
    "status": "active",
    "unit_tags": [

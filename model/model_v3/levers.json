@@ -45,6 +45,8 @@
   "effect_ramp_years": 20,
   "effect_inflow_years": 10,
   "effect_note": "Brief 311c, model-specs/effects.md. Economic effect scenarios: every size is an ASSUMED effect, 0 by default (every run is then today's, byte for byte); the model measures the fiscal consequence of a stated size and never estimates the effect. E1 effect_level_pct (percent, -10 to 10) a one-off output level gain in year 1; E2 effect_growth_pts (points a year, -1 to 1) extra growth every year; E3 effect_productivity_pct (-10 to 10) and E4 effect_efficiency_pct (-10 to 10) level gains phased in over effect_ramp_years; B1 effect_base_pts (points a year, -2 to 2) extra real return of households only; effect_inflow_pct (M1, percent of payers' wealth a year, -2 to 2, for effect_inflow_years years, a negative size is flight and avoidance); T1 effect_shock_absorb (0 to 1) the share of a household's negative real return absorbed; S1 effect_spend_share (0 to 0.5) scales the revenue the replacement rule must replace, needs the rule, and effect_debt_pct (percent of GDP a year, 0 to 1, phased in over effect_ramp_years) an extra inflow to the fund in M1b. effect_asset_pass (0 to 1) is the share of an output gain that shows in asset values and effect_capital_share (0 to 1) the profit part of a productivity gain (E3 passes asset_pass times it): named judgement constants, not register rows. A GDP gain is never revenue one for one.",
+  "incidence": "proportional",
+  "incidence_note": "Brief 315c. proportional (default): income tax, NICs and VAT (and every retired tax the pack has no decile split for) are spread over the income deciles in proportion to gross income, as before; etb: income tax, NICs and VAT take the ONS Effects of Taxes and Benefits decile shares (register rows I-H9a to I-H11j). Each tax's total over the deciles is the same either way; only the split moves (M4a, M4b, M16, M17, the household arm's saving).",
   "pack_mappings": {
     "note": "Mappings that core/pack.py leaves to the caller (047c, 048c). x1_pointers and x1_skipped are written by pack/build_gbr.py; parts, groups and x2 are typed here.",
     "x1_pointers": {
@@ -129,6 +131,186 @@
         {
           "variable": "net_financial_share",
           "band": "D10"
+        },
+        "value"
+      ],
+      "I-H10a": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D1",
+          "tax": "nics"
+        },
+        "value"
+      ],
+      "I-H10b": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D2",
+          "tax": "nics"
+        },
+        "value"
+      ],
+      "I-H10c": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D3",
+          "tax": "nics"
+        },
+        "value"
+      ],
+      "I-H10d": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D4",
+          "tax": "nics"
+        },
+        "value"
+      ],
+      "I-H10e": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D5",
+          "tax": "nics"
+        },
+        "value"
+      ],
+      "I-H10f": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D6",
+          "tax": "nics"
+        },
+        "value"
+      ],
+      "I-H10g": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D7",
+          "tax": "nics"
+        },
+        "value"
+      ],
+      "I-H10h": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D8",
+          "tax": "nics"
+        },
+        "value"
+      ],
+      "I-H10i": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D9",
+          "tax": "nics"
+        },
+        "value"
+      ],
+      "I-H10j": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D10",
+          "tax": "nics"
+        },
+        "value"
+      ],
+      "I-H11a": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D1",
+          "tax": "vat"
+        },
+        "value"
+      ],
+      "I-H11b": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D2",
+          "tax": "vat"
+        },
+        "value"
+      ],
+      "I-H11c": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D3",
+          "tax": "vat"
+        },
+        "value"
+      ],
+      "I-H11d": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D4",
+          "tax": "vat"
+        },
+        "value"
+      ],
+      "I-H11e": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D5",
+          "tax": "vat"
+        },
+        "value"
+      ],
+      "I-H11f": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D6",
+          "tax": "vat"
+        },
+        "value"
+      ],
+      "I-H11g": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D7",
+          "tax": "vat"
+        },
+        "value"
+      ],
+      "I-H11h": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D8",
+          "tax": "vat"
+        },
+        "value"
+      ],
+      "I-H11i": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D9",
+          "tax": "vat"
+        },
+        "value"
+      ],
+      "I-H11j": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D10",
+          "tax": "vat"
         },
         "value"
       ],
@@ -318,6 +500,96 @@
           "variable": "gross_income",
           "group": "D10",
           "tax": null
+        },
+        "value"
+      ],
+      "I-H9a": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D1",
+          "tax": "income_tax"
+        },
+        "value"
+      ],
+      "I-H9b": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D2",
+          "tax": "income_tax"
+        },
+        "value"
+      ],
+      "I-H9c": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D3",
+          "tax": "income_tax"
+        },
+        "value"
+      ],
+      "I-H9d": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D4",
+          "tax": "income_tax"
+        },
+        "value"
+      ],
+      "I-H9e": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D5",
+          "tax": "income_tax"
+        },
+        "value"
+      ],
+      "I-H9f": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D6",
+          "tax": "income_tax"
+        },
+        "value"
+      ],
+      "I-H9g": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D7",
+          "tax": "income_tax"
+        },
+        "value"
+      ],
+      "I-H9h": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D8",
+          "tax": "income_tax"
+        },
+        "value"
+      ],
+      "I-H9i": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D9",
+          "tax": "income_tax"
+        },
+        "value"
+      ],
+      "I-H9j": [
+        "household_incidence",
+        {
+          "variable": "tax_share_decile",
+          "group": "D10",
+          "tax": "income_tax"
         },
         "value"
       ],

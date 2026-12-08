@@ -49,8 +49,8 @@
   {
    "name": "household_incidence.csv",
    "dataset": "household_incidence",
-   "sha256": "33d4fced34ffb905ca26177d3b79e214fdfa0120750119333a13aa43244f0540",
-   "rows": 26,
+   "sha256": "57188a21e0dc7c98b9a9d16ae5626649f4765f73d28a1525378701fc6aa9ad48",
+   "rows": 56,
    "source": "ONS effects of taxes and benefits FYE 2024, Tables 2b, 2c, 16",
    "licence": "ogl-v3",
    "retrieved": "2026-11-17",
