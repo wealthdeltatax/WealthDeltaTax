@@ -130,6 +130,36 @@ def test_d4_incidence_spreads_each_tax_to_its_pack_total_and_shares(pack):
     assert abs(inc[4][9] / inc[4].sum() - s10) < 1e-12
 
 
+# ---- 315c: the lever `incidence` -----------------------------------------------------------------------------------------------------------------------
+NINE = ['iht', 'stamp_duties', 'cgt', 'business_rates', 'council_tax', 'corporation_tax', 'income_tax', 'nics', 'vat']
+SPLIT = ('income_tax', 'nics', 'vat')
+
+
+def test_315c_proportional_is_the_default_and_etb_keeps_each_taxs_total(pack):
+    a, b, c = (bd.incidence(pack, NINE, PARTS, PAYERS, **kw) for kw in ({}, dict(method='proportional'), dict(method='etb')))
+    assert np.array_equal(a, b)                                                                  # the default is today's rule, byte for byte
+    assert np.allclose(c.sum(1), a.sum(1), rtol=1e-12, atol=0)                                   # the sum test: only the split moves, not a tax's pounds
+    for i, k in enumerate(NINE):
+        assert np.array_equal(a[i], c[i]) == (k not in SPLIT)                                    # exactly income tax, NICs and VAT change
+
+
+def test_315c_etb_takes_the_published_shares_and_is_progressive_for_income_tax(pack):
+    inc = bd.incidence(pack, NINE, PARTS, PAYERS, method='etb')
+    for k in SPLIT:
+        sh = {r['group']: r['value'] for r in pk.lookup(pack, 'household_incidence', variable='tax_share_decile', tax=k)}
+        assert len(sh) == 10 and abs(sum(sh.values()) - 100) < 0.2                               # shares as printed to two decimals
+        assert np.allclose(inc[NINE.index(k)] / inc[NINE.index(k)].sum(), np.array([sh[d] for d in bd.DECILES]) / sum(sh.values()), atol=1e-12)
+    gross = bd.incidence(pack, NINE, PARTS, PAYERS)
+    it = NINE.index('income_tax')
+    assert inc[it][9] > gross[it][9] and inc[it][0] < gross[it][0]                               # the top pays more, the bottom less, than proportional to income
+    assert inc[NINE.index('vat')][0] / bd.pack_deciles(pack)[1][0] > inc[NINE.index('vat')][9] / bd.pack_deciles(pack)[1][9]   # VAT falls on the low deciles as a share of income
+
+
+def test_315c_an_unknown_method_is_refused(pack):
+    with pytest.raises(bd.BurdenError):
+        bd.incidence(pack, NINE, PARTS, PAYERS, method='gross')
+
+
 # ---- D5: M8 at the same revenue and the same people -----------------------------------------------------------------------------------------------------
 def test_d5_m8_equals_the_revenue_at_the_same_people():
     w, a, band = np.array([0.1, 2.0, 4.0]), np.array([5.0, 1.0, 1.0]), ('D4-5', 'D6-7', 'D8-9')

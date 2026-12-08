@@ -152,3 +152,11 @@ def test_the_bootstrap_check_and_the_30_year_spread(ctx):
     b = S.robustness(ev, SPEC, rt.streams()['bootstrap_check'], yrs, r, 100, 20)
     p = S.spread30(R.paths(np.random.default_rng(2).standard_normal((100, 400)), 4.742, 8.219, 0.3))
     assert b['M1']['short'].shape == (20,) and p[0] < p[1] < p[2]
+
+
+def test_315c_the_incidence_lever_defaults_to_proportional_and_refuses_a_bad_value():
+    lv = json.loads((ROOT / 'model' / 'model_v3' / 'levers.json').read_text())
+    assert lv['incidence'] == 'proportional' == R.incidence_method(lv) == R.incidence_method({}) and R.incidence_method(dict(lv, incidence='etb')) == 'etb'
+    for bad in ('gross', None, True):
+        with pytest.raises(R.RunnerError):
+            R.incidence_method({'incidence': bad})
