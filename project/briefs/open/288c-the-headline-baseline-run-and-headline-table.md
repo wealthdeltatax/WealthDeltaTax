@@ -2,7 +2,7 @@
 
 - **Status:** hold; released by the guru when all six Needs are merged (the author wants as few headline runs as possible and accepts the delay)
 - **Agent:** 6
-- **Needs:** 313c, 319c, 336c
+- **Needs:** 313c, 319c, 336c, 338c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-05
@@ -62,3 +62,5 @@ Change report as in `AGENTS.md`. A target that is missed is reported with the nu
 - e (spending elasticity) and S1 (spending share): separate ribbons, never combined; the cube uses e only; a note says they overlap.
 - 335c is not a gate; its result is reported beside the headline.
 - Fund: `fund_cap` (336c) is built and swept; the fund is read on a log axis and the fan charts to year 150, the run goes to 300.
+
+- Lines (335c, 2026-12-08): the headline point uses `line_growth: cohort` (lines keep their place); `persons` is shown once as the labelled row 'lines as persons' (the old arm: the lowest lines outgrow the index and `fixed` reaches 100% payers).
