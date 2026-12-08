@@ -11,9 +11,9 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 312c (A smooth pace rule) | 319c |
-| Agent 3 | 311c (Economic effect scenarios, stage one) |  |
+| Agent 3 | free |  |
 | Agent 4 | 313c (The refund promise for the whole life of t…) |  |
-| Agent 5 | 314c (GDP and wage shocks in the draws, drawn jo…) |  |
+| Agent 5 | free |  |
 | Agent 6 | 315c (Decile-specific incidence of income tax, N…) | 288c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
@@ -28,6 +28,8 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-08: 311c merged (PR 95) and retired: only base growth, shock dampening and the spending response move the six or the nine in (a); output, growth, productivity, efficiency and inbound investment do not reach 5 years at their largest size; nothing puts the six within 25 years in 90%.
+- 2026-12-08: 314c merged (PR 98) and retired: GDP noise (a driver switch, no wage draw) moves the council results a few points and does not change the 308c verdict; the WDT's tail is worse when GDP can fall.
 - 2026-12-07: 309c merged (PR 97) and retired: the high start cuts the promise outstanding if the WDT halts by 54 to 84% to year 10 and 27 to 84% to year 50 on the slow descents, but at year 100 every descent owes more than `fixed`; the fund covers the claim on fewer descent paths.
 - 2026-12-07: 310c merged (PR 96) and retired: severity outputs on the failure marks; an opening reserve of 0.25% of year-1 GDP in (a), 0.5 to 2% in (b), holds the refund promise to year 30 (none on the constant levy); refund failures remain after year 30.
 - 2026-12-07: 305c merged (PR 93) and retired: the minimum-wage household with no wealth is better off at the end state in every cell; owner and asset-rich households are worse off mid-horizon in (b) at the fast pace; all better off by year 200.
