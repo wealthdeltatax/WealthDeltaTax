@@ -42,3 +42,21 @@ Making `on` the default, re-running the earlier studies, the phase rule, the cou
 - Driver `results/pace-carry/run.py`, tables `results/pace-carry/tables.py`, workflow `.github/workflows/pace-carry.yml` (a `[run]` head commit starts it). The council hook is one line in `results/council-two/council_two.py` (`carry` key to the spec). Smoke run local, 34 cells, 0 errors.
 - Check (iii), `on` against `off` at an integer 1/x: the first tax of the six starts part replaced (phi 0.9 or 0.95 in the central schedule), so its first year has a remainder even where 1/x is an integer, and a few record fields differ in the smoke (no path's six time did). So the run does not stop on it; it is printed in the tables. `on` equals `off` from a zero start (unit test). The author may want the acceptance line read this way.
 - Run id: started, not read.
+
+### Stage 3 (code): run read
+- Run 47998409418 (success, 20 min), commit f31190d, read with decode_read.py (all four files sha256 OK). 0 errors in 654 runs. Checks: `off` 0 differences, 268c match (236/2, 193/0), `on` = `off` at integer 1/x in the six's time (0 of 1,000 paths at x 10 and 20, 1 at x 25 in a; see the report). Results: `results/pace-carry/report.md`, `tables.md`, `cells.csv`.
+- Verdict: the jumps at 100/5, 100/6, 100/7 are gone; in a the 2-point neighbour rule is not met (largest step political 5.3 to 5.7, fund 2.8 at N 3, on the slope, not at the old points), b meets it. Headline numbers move as in report section 3. Author decides the default.
+
+## Implementation notes (change report)
+Change report
+- Task: brief 312c, a smooth pace rule: carry the remainder to the next tax.
+- Files changed: `model/model_v3/core/replacement.py` (carry, `_carried`, 210 of 250 lines); `model/model_v3/runner/fund_switches.py` (carry key in the order dict, 90 lines); `model/model_v3/levers.json` (`pace_carry`, default off); `model/model_v3/lever_smoke.json` (one entry); `project/restructure/move-tripwire-baseline.json` (levers_sha256 re-pinned); `results/council-two/council_two.py` (the council hook, one switch and the step line; the brief's `model/model_v3/council_two.py` does not exist); `tests/model/model_v3/test_replacement.py` (carry test, 234 of 250 lines); `model-specs/pace.md` (carry section); `results/pace-carry/` (driver, tables, report, outputs); `.github/workflows/pace-carry.yml`; this brief.
+- What is different now: lever `pace_carry` (off|on, default off). Off is the rule as it was; on gives the unused pounds of a year's step to the next tax of the six in the same year. No default changed.
+- New or changed interfaces: `--lever pace_carry=on` (read only under `retirement_order=ascending`, share pace); `carry` key of the replacement spec.
+- Acceptance criteria: off unchanged, 0 differences, 268c match: met. Tripwire: levers_sha256 re-pinned, standard-checks not yet read. On = off where 1/x is an integer: met for the six's time (0 of 1,000 paths at x 10, 20; 1 at x 25), not for every record field, because the first tax starts part replaced; from a zero start equal (unit test). Smooth elsewhere, largest neighbouring steps reported: smooth at the old step points; the 2-point rule is NOT met in situation a (largest step 5.7 political, 2.8 fund at N 3; slope, within noise on 600 paths), met in b. Moved headline numbers listed: met.
+- Deviations from the brief: council hook is in `results/council-two/council_two.py`; carry is in pounds; carry never opens phase two (as the brief says).
+- Risks / follow-ups: the author decides the default and whether the 2-point rule needs a finer grid or more paths; the 22 to 22.5 step in a (both rules) has no cause found.
+- Instruction friction: none.
+- Verification: study run 47998409418 read; unit tests and agent docs check run in stage 1 and 2; standard-checks and timing-check on the pull request: started, not read.
+- Overview sections likely needing an update: the pace section.
+- Commit / branch: code/312-pace-carry.
