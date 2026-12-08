@@ -2,7 +2,7 @@
 Run: python -I results/effects-stage-one/tables.py OUT
 EVERY EFFECT IS ASSUMED, NONE IS ESTIMATED: a row is the fiscal consequence of a stated size. Definitions as 306c: years to replace from the start year (the fill year counts 1) and as a calendar year; never = not complete within
 300 years; the median and P90 count never as infinity. The bloc (M16, `support.bloc`) is read at year 30: the share of households better off (a position above zero) with the six, and the nine, taxes replaced at the run's share,
-independent reading (income and wealth taken as independent), median over paths. 310c's severity marks are not in (310c is not merged). Break-even: be.py (linear interpolation on the grid; never an extrapolation)."""
+independent reading (income and wealth taken as independent), median over paths. 310c's severity marks are merged and are not in this run. Break-even: be.py (linear interpolation on the grid; never an extrapolation)."""
 import sys, os, json, csv, math, collections, importlib.util
 import numpy as np
 
@@ -46,7 +46,7 @@ def stats(rs):
 S = {k: stats(v) for k, v in grp.items()}
 L = ['# 311c tables: economic effect scenarios, stage one', '',
      f"Brief 311c, commit `{M.get('commit', '?')}`, seeds {M.get('seeds', '?')}, {M.get('paths', '?')} paths each (pooled, {3 * M['paths'] if M.get('paths') else '?'} a cell), horizon {M.get('horizon', '?')} years, {len(recs)} runs ({len(bad)} errors), "
-     f"x_used {M.get('x_used', '')}. **Every effect is assumed, none is estimated:** a row is the fiscal consequence of a stated size of an effect the data cannot show. 310c's severity marks are not in (310c is not merged). Constants (levers.json, judgement): {M.get('constants', '')}.", '',
+     f"x_used {M.get('x_used', '')}. **Every effect is assumed, none is estimated:** a row is the fiscal consequence of a stated size of an effect the data cannot show. 310c's severity marks are merged and are not in this run. Constants (levers.json, judgement): {M.get('constants', '')}.", '',
      'Years are from the start year (the fill year is year 1) unless "calendar"; never = not complete within the horizon; the median and the P90 count never as infinity. The bloc is the share of households better off at year 30 (M16, independent reading), median over paths.', '']
 L += ['## 0. Checks before the study', '', '| situation | every lever at 0 against the base cell: differences | political failures (of the first 1,000 paths, 100 years) | fund failures | 268c stored | match |', '|---|---:|---:|---:|---|---|']
 for sit, v in CK.items():
@@ -71,38 +71,44 @@ for lv in ('base', *GRID):
             if k[0] == sit and k[1] == lv:
                 L.append(row(k, d, 'base' if lv == 'base' else f'{k[2]:g}'))
     L.append('')
-# break-evens from the pooled records, the same function as run.py's combination sizing
+# break-evens from the pooled records, the same function as run.py's combination sizing (be.compute)
 BE = {}
 for sit in ('a', 'b'):
     base = grp.get((sit, 'base', None))
     for lv in GRID:
-        for basis, key in (('years', 'y6'), ('calendar', 'c6')):
-            if not base:
-                continue
-            pts = [(0.0, be.median_years([v for r in base for v in r[key]]))]
-            pts += [(float(k[2]), be.median_years([v for r in rs for v in r[key]])) for k, rs in grp.items() if k[0] == sit and k[1] == lv and k[2] > 0]
-            for t in (50, 25):
-                BE[sit, lv, basis, t] = be.breakeven(pts, t)
+        sz = {k[2]: rs for k, rs in grp.items() if k[0] == sit and k[1] == lv and k[2] > 0}
+        if base and sz:
+            BE[sit, lv] = be.compute(base, sz)
 UNIT = {'E1': ' %', 'E2': ' points a year', 'E3': ' %', 'E4': ' %', 'B1': ' points a year', 'M1': ' % a year', 'T1': '', 'S1': '', 'S1d': ' % of GDP a year'}
-L += ['## 2. Break-even sizes: the size at which the median six replace in 50 years and in 25 years', '',
-      'Found on the grid of sizes (section 1) by linear interpolation between the two neighbouring sizes, pooled paths. "not reached in range" means no size in the range reaches the target; nothing is extrapolated beyond the range. '
-      '"bracketed": the median is "never" at the lower size, so the crossing is inside the bracket and is not interpolated. The range of each lever is its grid in section 1 (the module allows more).', '',
-      '| lever | range | situation a: 50 years | situation a: 25 years | situation b: 50 years | situation b: 25 years |', '|---|---|---|---|---|---|']
+ST = {s_: S.get((s_, 'base', None)) for s_ in ('a', 'b')}
+bm = {s_: (ST[s_]['six_med'], ST[s_]['six_cal_med'], pct(ST[s_]['nine_never']), ST[s_]['six_p90']) for s_ in ('a', 'b') if ST[s_]}
+rng = lambda lv: f"{min(x for x in GRID[lv] if x > 0):g} to {max(x for x in GRID[lv] if x > 0):g}"
+cell_ = lambda sit, lv, nm, basis: be.fmt(BE[sit, lv][nm][basis], UNIT[lv]) if (sit, lv) in BE and nm in BE[sit, lv] and basis in BE[sit, lv][nm] else 'n/a'
+L += ['## 2. Break-even sizes (targets set by the author, 2026-12-08)', '',
+      f"The base is far from the old 50 and 25 year targets (the six take a median of {bm['a'][0]} years in (a) and {bm['b'][0]} in (b), from the start year; {bm['a'][1]} and {bm['b'][1]} by calendar year; the nine never finish in {bm['a'][2]} of (a) paths, P90 of the six {bm['a'][3]} and {bm['b'][3]} years), so the targets are what an effect has to buy against the base. "
+      'Each is found on the grid of sizes (section 1) by linear interpolation between the two neighbouring sizes, pooled paths. "not reached in range" means no size on the grid reaches the target; nothing is extrapolated beyond the largest size. '
+      '"at base" means the base already meets it. The range of each lever is its grid in section 1 (the module allows more). Every size is an assumption.', '',
+      "### 2.1 The size that saves 5 and 10 years on the six's median, from the start year", '', '| lever | range | situation a: 5 years | situation a: 10 years | situation b: 5 years | situation b: 10 years |', '|---|---|---|---|---|---|']
 for lv in GRID:
-    sz = [x for x in GRID[lv] if x > 0]
-    L.append(f"| {NAMES[lv]} | {min(sz):g} to {max(sz):g} | " + ' | '.join(be.fmt(BE[sit, lv, 'years', t], UNIT[lv]) if (sit, lv, 'years', t) in BE else 'n/a' for sit in ('a', 'b') for t in (50, 25)) + ' |')
-L += ['', '### The same by calendar year (the median calendar year in which the six are fully replaced reaches 50 and 25)', '', '| lever | situation a: 50 | situation a: 25 | situation b: 50 | situation b: 25 |', '|---|---|---|---|---|']
+    L.append(f"| {NAMES[lv]} | {rng(lv)} | " + ' | '.join(cell_(sit, lv, nm, 'years') for sit in ('a', 'b') for nm in ('save5', 'save10')) + ' |')
+L += ['', '### 2.2 The same by calendar year (the median calendar year in which the six are fully replaced, sooner by 5 and by 10)', '', '| lever | situation a: 5 | situation a: 10 | situation b: 5 | situation b: 10 |', '|---|---|---|---|---|']
 for lv in GRID:
-    L.append(f"| {NAMES[lv]} | " + ' | '.join(be.fmt(BE[sit, lv, 'calendar', t], UNIT[lv]) if (sit, lv, 'calendar', t) in BE else 'n/a' for sit in ('a', 'b') for t in (50, 25)) + ' |')
+    L.append(f"| {NAMES[lv]} | " + ' | '.join(cell_(sit, lv, nm, 'calendar') for sit in ('a', 'b') for nm in ('save5', 'save10')) + ' |')
+L += ['', f"### 2.3 The size at which the nine's never-finish share falls to 10% and to 5% (base: {bm['a'][2]} in (a), {bm['b'][2]} in (b))", '', '| lever | range | situation a: 10% | situation a: 5% | situation b: 10% | situation b: 5% |', '|---|---|---|---|---|---|']
+for lv in GRID:
+    L.append(f"| {NAMES[lv]} | {rng(lv)} | " + ' | '.join(cell_(sit, lv, nm, 'years') for sit in ('a', 'b') for nm in ('never10', 'never5')) + ' |')
+L += ['', '### 2.4 The size at which the six are within 25 years in 90% of paths (P90 of the six at most 25)', '', '| lever | range | situation a | situation b |', '|---|---|---|---|']
+for lv in GRID:
+    L.append(f"| {NAMES[lv]} | {rng(lv)} | " + ' | '.join(cell_(sit, lv, 'p90_25', 'years') for sit in ('a', 'b')) + ' |')
 L += ['', '## 3. Combinations at their break-evens (E4 with B1, E4 with T1)', '',
-      'Each lever at its break-even for the target (years from the start, section 2); a lever whose break-even is not reached in range enters at its largest size and is marked **at maximum**; a combination whose levers are both at base is not run.', '',
+      'Each lever at its break-even for the target (the 5 and 10 years saved, from the start year, section 2.1); a lever whose break-even is not reached in range enters at its largest size and is marked **at maximum**; a combination whose levers are both at base is not run.', '',
       '| sit | combination | target | status of each break-even | six: median / P90 / never | nine: median / P90 / never | fund failure | political failure | bloc at year 30, six / nine (net pounds a household, six) |', '|---|---|---:|---|---|---|---:|---:|---|']
 for k, rs in grp.items():
     if k[1] != 'combo':
         continue
     c, d = rs[0]['cell'], S[k]
     st = '; '.join(f"{lv}: {c['status'][lv]}{' (at maximum)' if c['at_max'][lv] else ''}" for lv in c['pair'])
-    L.append(f"| {k[0]} | {k[2]} | {c['target']} | {st} | {d['six_med']} / {d['six_p90']} / {pct(d['six_never'])} | {d['nine_med']} / {d['nine_p90']} / {pct(d['nine_never'])} | {pct(d['fund'])} | {pct(d['pol'])} | {pct(d['bloc6'])} / {pct(d['bloc9'])} ({d['net6']:,.0f}) |")
+    L.append(f"| {k[0]} | {k[2]} | {be.LABEL[c['target']]} | {st} | {d['six_med']} / {d['six_p90']} / {pct(d['six_never'])} | {d['nine_med']} / {d['nine_p90']} / {pct(d['nine_never'])} | {pct(d['fund'])} | {pct(d['pol'])} | {pct(d['bloc6'])} / {pct(d['bloc9'])} ({d['net6']:,.0f}) |")
 open(f'{OUT}/tables.md', 'w').write('\n'.join(L) + '\n')
 keys = ['six_med', 'six_p90', 'six_never', 'nine_med', 'nine_p90', 'nine_never', 'six_cal_med', 'pol', 'fund', 'bloc6', 'bloc9', 'net6', 'net9']
 with open(f'{OUT}/cells.csv', 'w', newline='') as fh:
@@ -112,7 +118,9 @@ with open(f'{OUT}/cells.csv', 'w', newline='') as fh:
         w.writerow([k[0], k[1], k[2], d['paths']] + [round(d[x], 4) if isinstance(d[x], float) else d[x] for x in keys])
 with open(f'{OUT}/breakeven.csv', 'w', newline='') as fh:
     w = csv.writer(fh)
-    w.writerow(['sit', 'lever', 'basis', 'target', 'status', 'size', 'bracket_lo', 'bracket_hi'])
-    for (sit, lv, basis, t), b in BE.items():
-        w.writerow([sit, lv, basis, t, b['status'], '' if b['size'] is None else round(b['size'], 4), *(b['bracket'] or ('', ''))])
+    w.writerow(['sit', 'lever', 'target', 'basis', 'status', 'size', 'bracket_lo', 'bracket_hi'])
+    for (sit, lv), d in BE.items():
+        for nm, bb in d.items():
+            for basis, b in bb.items():
+                w.writerow([sit, lv, nm, basis, b['status'], '' if b['size'] is None else round(b['size'], 4), *(b['bracket'] or ('', ''))])
 print('\n'.join(L))

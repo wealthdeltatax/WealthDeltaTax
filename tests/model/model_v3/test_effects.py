@@ -105,3 +105,16 @@ def test_E8_every_size_at_zero_gives_todays_output_byte_for_byte(tmp_path):
     assert a.returncode == 0 and b.returncode == 0, (a.stderr[-300:], b.stderr[-300:])
     x, y = (json.loads((tmp_path / d / 'outputs.json').read_text(encoding='utf-8')) for d in 'ab')
     assert y['run'].pop('overrides') and x == y
+
+
+def test_E9_the_book_check_is_relative_to_the_lines_largest_balance_not_its_net_total():   # 311c: E2 1.0, 300 years, situation b, seed 20261125, line 711: net 0.41, pension 6,154, gap 2e-7
+    from types import SimpleNamespace as NS; from model_v3.runner.arm import HouseholdHook as HH
+
+    def call(fam, pension, net=0.406, c=None):
+        self = NS(q=dict(property=1e-6, net_financial=net, physical=1e-9, pension=pension, debt=0.0), PL=172.0, PK=172.0, c=c, _n=lambda q: q['property'] + q['net_financial'] + q['physical'] + q['debt'])
+        HH._check(self, NS(family_true=lambda: net + fam, pen=pension - 172.0))
+    call(2.05e-7, 6153.7)                                           # round-off at the pension's scale: passes
+    with pytest.raises(ValueError, match='I1'):
+        call(2.05e-7, 0.5)                                          # the same gap on a small line: still fails (the absolute floor is not loosened)
+    with pytest.raises(ValueError, match='I1'):
+        call(1e-3, 6153.7)                                          # a real gap on the large line: still fails

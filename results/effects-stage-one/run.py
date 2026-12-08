@@ -1,5 +1,5 @@
 """311c: economic effect scenarios, stage one. ANALYSIS ONLY: nothing under `model/` changes; the levers are `core/effects.py` (model-specs/effects.md), all zero by default.
-EVERY EFFECT HERE IS ASSUMED, NONE IS ESTIMATED: the study measures the fiscal consequence of a stated size and the size at which the median time to replace the six reaches 50 and 25 years (the break-even).
+EVERY EFFECT HERE IS ASSUMED, NONE IS ESTIMATED: the study measures the fiscal consequence of a stated size and the break-even sizes (author 2026-12-08: the size that saves 5 and 10 years on the six's median against the base, the size at which the nine's never-finish share falls to 10% and 5%, and the size at which the six are within 25 years in 90% of paths; be.py).
 Run from the repo root (Actions only):  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/effects-stage-one/run.py --workers 4 --out out    (--smoke: tiny sizes)
 
 Base cell (306c's, which is 268c's): the council (G1 plus the 256c stall hold with the 272c D5 detector, ascending order), household arm, the constant levy 2.82% of GDP, 268c's pace x_used (23.7 a, 49.4 b),
@@ -10,7 +10,7 @@ Stages, in one run:
            the first 1,000 paths; (ii) the neutral check: the base cell against 268c's stored counts (political 236 and 2 fund failures in a; 193 and 0 in b). A difference stops the run.
   grid     every lever on a grid of sizes (below), one at a time, both situations. Per cell and seed: years to replace the six and the nine (from the start year and as a calendar year, never = null), political and
            fund failure, and the bloc (M16, `support.bloc`, six and nine taxes replaced at the run's share, the independent reading) at year 30: the share of households better off and the mean position.
-  combos   E4 with B1 and E4 with T1, each at their break-evens (50 and 25 years, found on the grid by `be.py`, linear interpolation, no extrapolation); where a lever's break-even is not reached in range the
+  combos   E4 with B1 and E4 with T1, each at their break-evens (the 5 and 10 years saved, found on the grid by `be.py`, linear interpolation, no extrapolation); where a lever's break-even is not reached in range the
            combination uses the lever's largest size and is marked `at_max`; no other combination.
 Levers: E1 effect_level_pct 1 2 5 10; E2 effect_growth_pts 0.1 0.25 0.5 1; E3 effect_productivity_pct 1 2 5 10; E4 effect_efficiency_pct 1 2 5 10; B1 effect_base_pts 0.5 1 1.5 2; M1 effect_inflow_pct 0.5 1 2\nbeside its mirror -1 -2 (flight and avoidance, the same size with the sign reversed); T1 effect_shock_absorb 0.25 0.5 0.75 1; S1 effect_spend_share 0.1 0.2 0.3 0.5; S1d effect_debt_pct 0.25 0.5 0.75 1.
 Sizes ascend in the direction that helps. The four constants are levers.json's (asset pass 0.5, capital share 0.4, ramp 20 years, inflow 10 years): judgements, not estimates."""
@@ -49,7 +49,7 @@ ODD = dict(effect_asset_pass=0.9, effect_capital_share=0.1, effect_ramp_years=7,
 GRID = {'E1': ('effect_level_pct', (1, 2, 5, 10)), 'E2': ('effect_growth_pts', (0.1, 0.25, 0.5, 1.0)), 'E3': ('effect_productivity_pct', (1, 2, 5, 10)), 'E4': ('effect_efficiency_pct', (1, 2, 5, 10)),
         'B1': ('effect_base_pts', (0.5, 1.0, 1.5, 2.0)), 'M1': ('effect_inflow_pct', (-2.0, -1.0, 0.5, 1.0, 2.0)), 'T1': ('effect_shock_absorb', (0.25, 0.5, 0.75, 1.0)),
         'S1': ('effect_spend_share', (0.1, 0.2, 0.3, 0.5)), 'S1d': ('effect_debt_pct', (0.25, 0.5, 0.75, 1.0))}
-TARGETS = (50, 25)
+TARGETS = ('save5', 'save10')                                                   # the combinations' targets (author 2026-12-08); be.py holds the others
 COMBOS = (('E4', 'B1'), ('E4', 'T1'))
 
 
@@ -114,7 +114,7 @@ def job(item):
     except Exception as e:                                                       # a cell the council cannot take is recorded, not hidden
         import traceback
         rec = dict(cell=c, seed=seed, error=f'{type(e).__name__}: {str(e)[:300]}', trace=traceback.format_exc()[-600:])
-        print('FAILED', c['sit'], c['lever'], c['val'], repr(e)[:200], flush=True)
+        print('FAILED', c['sit'], c['lever'], c['val'], seed, repr(e)[:200], rec['trace'], flush=True)
     else:
         print('done', c['sit'], c['lever'], c['val'], seed, rec['seconds'], 's', flush=True)
     return rec
@@ -149,22 +149,16 @@ def pooled_median(recs, key='y6'):
 
 
 def breakevens(recs):
-    """{sit: {lever: {target: breakeven dict}}} from the grid records (six, from the start year; and by calendar year c6)."""
-    by = {}
+    """{sit: {lever: {target name: {basis: breakeven dict}}}} from the grid records: be.compute on the pooled base and the pooled cells of each size."""
+    by, out = {}, {}
     for r in recs:
-        if 'error' in r or r['cell']['lever'] in ('base', 'combo'):
-            continue
-        by.setdefault((r['cell']['sit'], r['cell']['lever'], r['cell']['val']), []).append(r)
-    base = {s: [r for r in recs if 'error' not in r and r['cell']['sit'] == s and r['cell']['lever'] == 'base'] for s in ('a', 'b')}
-    out = {}
+        if 'error' not in r and r['cell']['lever'] not in ('base', 'combo'):
+            by.setdefault((r['cell']['sit'], r['cell']['lever']), {}).setdefault(r['cell']['val'], []).extend([r])
     for sit in ('a', 'b'):
+        base = [r for r in recs if 'error' not in r and r['cell']['sit'] == sit and r['cell']['lever'] == 'base']
         for lv in GRID:
-            for basis, key in (('years', 'y6'), ('calendar', 'c6')):
-                pts = [(0.0, pooled_median(base[sit], key))] if base[sit] else []
-                sz = sorted(v for (s, l, v) in by if s == sit and l == lv and v > 0)
-                pts += [(float(v), pooled_median(by[sit, lv, v], key)) for v in sz]
-                for t in TARGETS:
-                    out.setdefault(sit, {}).setdefault(lv, {}).setdefault(basis, {})[str(t)] = be.breakeven(pts, t) if len(pts) > 1 else dict(status='not run', size=None, bracket=None)
+            sz = {v: rs for v, rs in by.get((sit, lv), {}).items() if v > 0}
+            out.setdefault(sit, {})[lv] = be.compute(base, sz) if base and sz else {}
     return out
 
 
@@ -175,7 +169,7 @@ def combo_cells(bes):
             for t in TARGETS:
                 sz, flag = {}, {}
                 for lv in (l1, l2):
-                    b = bes[sit][lv]['years'][str(t)]
+                    b = bes[sit][lv][t]['years']
                     top = max(sizes(lv))
                     sz[lv] = {'interpolated': b['size'], 'at base': 0.0, 'bracketed': b['bracket'][1] if b['bracket'] else top}.get(b['status'], top)
                     flag[lv] = b['status']
@@ -212,20 +206,33 @@ def main():
         cs.context(sd, cs.N_ALL)                                                 # draw before the fork: workers share the pages
     recs = []
     with mp.get_context('fork').Pool(max(1, ARGS.workers)) as pool, open(f'{ARGS.out}/cells.jsonl', 'w') as fh:
-        for rec in pool.imap_unordered(job, [(c, sd) for c in grid_cells() for sd in SEEDS]):
+        items = [(c, sd) for c in grid_cells() for sd in SEEDS]
+        for rec in pool.imap_unordered(job, items):
             recs.append(rec)
             fh.write(json.dumps(rec) + '\n')
             fh.flush()
+        failed = [(r['cell'], r['seed']) for r in recs if 'error' in r]                      # a failed cell is run once more; one still failing stops the run (no cell is pooled over fewer than three seeds)
+        recs = [r for r in recs if 'error' not in r]
+        for rec in pool.imap_unordered(job, failed):
+            recs.append(rec)
+            fh.write(json.dumps(rec) + '\n')
+            fh.flush()
+        if any('error' in r for r in recs):
+            sys.exit(f"311c: cells failed twice: {[(r['cell']['sit'], r['cell']['lever'], r['cell']['val'], r['seed'], r['error'][:80]) for r in recs if 'error' in r]}")
         bes = breakevens(recs)
         json.dump(bes, open(f'{ARGS.out}/breakeven.json', 'w'), indent=1)
         cc = combo_cells(bes)
         print('combos', [(c['sit'], c['val'], c['target']) for c in cc], flush=True)
+        crecs = []
         for rec in pool.imap_unordered(job, [(c, sd) for c in cc for sd in SEEDS]):
+            crecs.append(rec)
             fh.write(json.dumps(rec) + '\n')
             fh.flush()
+        if any('error' in r for r in crecs):
+            sys.exit(f"311c: a combination cell failed: {[(r['cell']['sit'], r['cell']['val'], r['seed'], r['error'][:80]) for r in crecs if 'error' in r]}")
     json.dump(dict(brief='311c', commit=commit(), seeds=list(SEEDS), paths=N_PATHS, horizon=H, grid={k: list(v[1]) for k, v in GRID.items()}, levers={k: v[0] for k, v in GRID.items()}, constants=dict(
         **{k.replace('effect_', ''): LEV[k] for k in ('effect_asset_pass', 'effect_capital_share', 'effect_ramp_years', 'effect_inflow_years')}, note='levers.json defaults; judgement, not estimates'), x_used=XU, combos=len(cc), targets=list(TARGETS), wall_s=round(time.time() - t0),
-        status='every effect is assumed, none is estimated; 310c severity marks are not in (310c is not merged)'), open(f'{ARGS.out}/meta.json', 'w'), indent=1)
+        status='every effect is assumed, none is estimated; the 310c severity marks are merged and are not in this run'), open(f'{ARGS.out}/meta.json', 'w'), indent=1)
 
 
 if __name__ == '__main__':
