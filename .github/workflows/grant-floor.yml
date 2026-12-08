@@ -1,0 +1,26 @@
+# 316c: the late claim and a floor on the government grant (results/grant-floor/). A study run: starts by dispatch or a [run] commit on code/316-*; a plain push starts nothing.
+name: grant-floor study (316c)
+run-name: ${{ inputs.by || 'code' }} 316c grant-floor study
+on:
+  push:
+    branches: ['code/316-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-316c-${{ github.ref }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 316c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/grant-floor/run.py --workers {nproc} --smoke --out out
+      tables: results/grant-floor/tables.py out
+      out_dir: out
+      artifact: grant-floor-results
+      timeout: 180
+      print: tables.md meta.json
+      print_max_kb: 600
