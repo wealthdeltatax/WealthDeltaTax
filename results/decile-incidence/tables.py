@@ -52,7 +52,7 @@ def record():
     w(f"- `proportional` equals the call with no method: {max(c[m]['inc_default_equals_method'] for c in M['checks'].values() for m in METH):.1e}.")
     w(f"- `maj50` equals the stored `half` of M16 (largest absolute difference, any year, path, cell, method): {max(c[m][t]['maj50_minus_half'] for c in M['checks'].values() for m in METH for t in ('six', 'nine')):.1e} (see the note at the maj50 table).")
     w(f"- `maj50` implies the bloc (largest excess of maj50 over the bloc share): {max(c[m][t]['maj50_above_bloc'] for c in M['checks'].values() for m in METH for t in ('six', 'nine')):.1e}.")
-    w(f"- The saving alone (gross) is at least the net reading (largest excess of net over gross): {max(c[m][t]['gross_below_maj50'] for c in M['checks'].values() for m in METH for t in ('six', 'nine')):.1e}.")
+    w(f"- The net reading against the gross one: the largest excess of `maj50` over `gross`, any year, path, cell and method: {max(c[m][t]['gross_below_maj50'] for c in M['checks'].values() for m in METH for t in ('six', 'nine')):.2e} (positive where a payer's WDT net of refunds is negative, a refund year, so the net position exceeds the saving; the two agree when no WDT is paid).")
     w(f"- 305c's own check, the independent reading's mean position against the model's M16 `net_gbp`: largest difference {max(float(Z[k][f'{m}|check_bloc_net_max_abs_diff']) for k in Z for m in METH):.3g} pounds.")
     w()
 
