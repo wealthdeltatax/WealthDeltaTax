@@ -981,3 +981,11 @@ The author asked for a research brief for OpenAI wherever a lever or assumption 
 ## 2026-12-08 Research briefs 322r to 332r done: what the evidence supports
 
 Eleven OpenAI notes ingested (`research/notes/OA-20261208-01..11`), briefs retired. Evidence-backed: capital share 0.40; spending elasticity 1.0; ageing drift 1.8 pp GDP a decade; labour-share drift 0 central (2.5 is adverse); seed precedents 0.2-1.8% of GDP; UK MPC out of wealth 4-6p. Not supported: any payer-specific growth rate (so (a)/(b) stay labelled situations), 1-10% efficiency gains, a fixed debt-service saving from a fund, a spending-share effect, net migration inflow, a descent speed. Descriptive only: broadening 30-100 years. No precedent for guaranteeing mark-to-market household losses; seed, operating support, refund backstop and value guarantee are modelled separately. The notes do not validate `maj50`. Effects stay at zero on the evidence-backed point; the register has the table.
+
+## 2026-12-08 Labour-share drift stays a sweep
+
+History (323r) gives a central drift of 0, but the author predicts more automation (AI and robotics), so I-C2b stays a sweep to a lower labour share (0 to 5 pp a decade). It is a forward-looking author assumption, labelled as such, not a sourced value.
+
+## 2026-12-08 Effects are swept on both signs
+
+The author asked that every effect be swept negative as well as positive, to map the space. E1 to E4, B1 and M1 already accept negatives; brief 333c opens T1, S1 and S1d. 288c is gated on 333c and its ribbons run both sides. Defaults stay 0.

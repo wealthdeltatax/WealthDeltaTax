@@ -39,6 +39,8 @@ Written by the guru 2026-12-08 at the author's request: every lever the model ha
 | Coupled retirement | decoupled | milestone, fund floor, dwell | flight (317c) | |
 
 ## 3. Effects (assumed, all zero)
+All effects are swept on both sides of zero (author ruling 2026-12-08). E1 to E4, B1 and M1 already accept negatives; T1, S1 and S1d need 333c. Negative sides: E1/E3/E4 valuation, compliance and lock-in costs; E2 lower saving or investment; B1 avoidance; M1 flight; T1 moral hazard; S1 demand does not fall; S1d the fund adds borrowing cost.
+
 | Lever | Size tried | Built | Evidence |
 |---|---|---|---|
 | E1 output level, % | 1 to 10 | 311c | none |
@@ -60,7 +62,7 @@ Asset pass-through 0.5, capital share 0.4, ramp 20 years, inflow 10 years (`leve
 |---|---|---|---|---|
 | (a)/(b) payers' wealth growth | none for payers; aggregate anchors 0, 1.1, 2.1% a year | not a CI | 01 | (b) as closer is the author's reading, not sourced |
 | capital share (`effect_capital_share`) | 0.40 | 0.34-0.45 | 02 | sourced |
-| labour-share drift (I-C2b) | 0 pp a decade | adverse 0-1.5; 2.5 adverse, 5 severe | 02 | comparator 2.5 is an adverse case |
+| labour-share drift (I-C2b) | 0 pp a decade (history) | adverse 0-1.5; 2.5 adverse, 5 severe | 02 | author ruling 2026-12-08: stays a sweep to a lower labour share, on the author's prediction of increased automation (AI and robotics); forward-looking, not sourced |
 | spending elasticity (321c `e`) | 1.0 | 0.8-1.0 by category | 03 | 0.5-1.5 stays a sweep |
 | ageing drift (I-C2a) | 1.8 pp GDP a decade | 0.9-2.7 | 03 | OBR July 2026 FRS |
 | debt interest | 3.5% GDP (4.2% by 2031-32) | OBR sensitivities | 03 | |
