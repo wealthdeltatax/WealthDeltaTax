@@ -43,3 +43,20 @@ Behavioural simulation, political durability (stage 3 of the plan), institutiona
 - Targets changed (author, 2026-12-08): `be.py` `compute`, `tables.py`, `run.py`: the size that saves 5 and 10 years on the six's median (years and calendar), the nine's never-finish share down to 10% and 5%, the six within 25 years in 90% of paths; the combinations use the 5 and 10 year sizes. The driver retries a failed cell once and stops the run if one still fails (no cell is pooled over fewer than three seeds).
 - Runs: study run 47997912489 (code 311c effects-stage-one study, commit 68e913a6, 200 paths x 3 seeds, 300 years): started, not read. standard-checks on pull request 95, 47997918867: started, not read. timing-check dispatched on the branch (model code changed: `arm.py`): started, not read.
 - Next (S4 part 2, a new session): `gh run view 47997912489 --log > run.log`, `python -I project/tools/decode_read.py run.log outdir`; check checks.json, `errors` empty and 3 seeds in every cell; write `results/effects-stage-one/tables.md` and `report.md` (break-evens, per-lever results at the break-even or largest size, the two combinations with levers marked at maximum, every effect assumed and none estimated, 310c merged and not in this run, the pace step at x = 100/6 where a break-even depends on x, 312c's smooth-rule lever coming); then the change report, mark pull request 95 ready, push.
+
+## Change report (S4)
+```
+Change report
+- Task: 311c economic effect scenarios, stage one
+- Files changed: model-specs/effects.md; model/model_v3/runner/arm.py (I1 tolerance relative to the line's largest balance); tests/model/model_v3/test_effects.py (E9); results/effects-stage-one/{run.py,be.py,tables.py,tables.md,report.md,cells.csv,breakeven.csv,checks.json,meta.json}; earlier stages: core/effects.py, levers, spec, workflow (see Progress)
+- What is different now: the effects study is run and read; break-evens (5 and 10 years saved, nine never to 10% and 5%, six within 25 years in 90%) per lever and situation, with the two combinations; an I1 round-off at 300 years is fixed.
+- New or changed interfaces: none this stage (arm.py tolerance only)
+- Acceptance criteria: met and measured: checks (0 differences, 268c match, no errors, three seeds a cell) in run 47997912489, 311c, 68e913a6; break-evens with "not reached in range" explicit; per-lever results; both combinations; effects stated as assumed; 310c marks stated as merged and not in the run. Defaults unchanged: 0 differences at 0, standard-checks 47998027754 green on 21ca3fbb.
+- Deviations from the brief: targets changed by the author on 2026-12-08 (first targets met at base); the I1 fix.
+- Risks / follow-ups: break-evens are at x 23.7 (a) and 49.4 (b) only; pace is stepwise (312c adds a smooth rule); no lever reaches the six within 25 years in 90% in a; the effects raise political failure in several rows.
+- Instruction friction: the artifact download is blocked by the proxy (read from the log).
+- Verification: study run 47997912489 read (success, 0 errors); standard-checks 47998027754 success on 21ca3fbb (the push after this note starts another, started, not read); timing-check 47997993691 success. Local: check_agent_docs, build_lane_plan --check, py_compile, the E2 1.0 / 300 year cell.
+- Overview sections likely needing an update: none
+- Commit / branch: code/311-economic-effect-scenarios, PR 95
+```
+READY TO MERGE after the standard-checks on this head is green.
