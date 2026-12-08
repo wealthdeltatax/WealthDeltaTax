@@ -10,7 +10,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 312c (A smooth pace rule) | 319c |
+| Agent 2 | 319c (The threshold map) |  |
 | Agent 3 | 321c (Government spending that does not grow wit…) |  |
 | Agent 4 | 313c (The refund promise for the whole life of t…) |  |
 | Agent 5 | 317c (Coupled retirement) |  |
@@ -28,6 +28,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-08: 312c merged (PR 99) and retired: the carry (`pace_carry: on`, default off) removes the jumps at x = 100/5, 100/6, 100/7 and leaves the real slope of the outcome in x; in (a) neighbouring steps still exceed 2 points (political failure rises 2 to 6 points per half point of pace between x 18 and 24); at the same x the six finish 1 to 5 years sooner and political failure is 3 to 10 points higher, so the move is mostly 'same x, faster'. Default left off for the author.
 - 2026-12-08: 311c merged (PR 95) and retired: only base growth, shock dampening and the spending response move the six or the nine in (a); output, growth, productivity, efficiency and inbound investment do not reach 5 years at their largest size; nothing puts the six within 25 years in 90%.
 - 2026-12-08: 314c merged (PR 98) and retired: GDP noise (a driver switch, no wage draw) moves the council results a few points and does not change the 308c verdict; the WDT's tail is worse when GDP can fall.
 - 2026-12-07: 309c merged (PR 97) and retired: the high start cuts the promise outstanding if the WDT halts by 54 to 84% to year 10 and 27 to 84% to year 50 on the slow descents, but at year 100 every descent owes more than `fixed`; the fund covers the claim on fewer descent paths.

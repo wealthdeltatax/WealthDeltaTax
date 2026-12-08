@@ -1,6 +1,6 @@
 # 312: A smooth pace rule: carry the remainder to the next tax
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2

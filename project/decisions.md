@@ -989,3 +989,7 @@ History (323r) gives a central drift of 0, but the author predicts more automati
 ## 2026-12-08 Effects are swept on both signs
 
 The author asked that every effect be swept negative as well as positive, to map the space. E1 to E4, B1 and M1 already accept negatives; brief 333c opens T1, S1 and S1d. 288c is gated on 333c and its ribbons run both sides. Defaults stay 0.
+
+## 2026-12-08 312c retired: the smooth pace rule
+
+PR 99 merged. `pace_carry: on` hands the unused pounds of a year's step to the next tax of the six. `off` is bit-identical to before. The jumps at 100/5, 100/6, 100/7 are gone (six median 49, 49 across x 16.66 to 16.67; 42, 41 across 19.9 to 20); the old steps in (a) were 55 to 48 years and political failure 2.2 to 5.2% at 100/6, and political 7.7 to 15.8% at 100/5. The 2-point neighbour criterion is not met in (a): the remainder is a steep real slope (2 to 6 points of political failure per half point of pace between x 18 and 24), not a step; (b) meets it. A step at 22 to 22.5 is in `off` too and its cause is not found. At the same x the carry is a faster pace in effect (six 1 to 5 years sooner, political failure +3 to 10 points), so compare at equal six median, not equal x. Default stays `off`: the author has not ruled; both are now available to 288c. Not a forecast.
