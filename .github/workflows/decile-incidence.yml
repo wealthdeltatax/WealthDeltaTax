@@ -1,0 +1,28 @@
+# 315c: decile-specific incidence of income tax, NICs and VAT, and the visible-majority benchmark (results/decile-incidence/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
+# A head commit message with [smoke] as well runs the driver on two cells and 20 paths (a check that it runs; not the study). Read a finished run with .github/workflows/read.yml (291c) or the log (decode_read.py).
+name: decile incidence study (315c)
+run-name: ${{ inputs.by || 'code' }} 315c decile incidence study
+on:
+  push:
+    branches: ['code/315-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-315c-${{ github.ref }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    # A push starts the run only with [run] in the head commit message; a push without it starts nothing.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 315c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/decile-incidence/run.py --workers {nproc} --out out ${{ contains(github.event.head_commit.message, '[smoke]') && '--smoke' || '' }}
+      tables: results/decile-incidence/tables.py out
+      out_dir: out
+      artifact: decile-incidence-results
+      timeout: 240
+      print: tables.md meta.json
+      print_max_kb: 900

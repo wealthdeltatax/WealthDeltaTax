@@ -1,0 +1,89 @@
+# Lever register
+
+Written by the guru 2026-12-08 at the author's request: every lever the model has, what kind it is, its default, the range tried, the brief that built it, and what evidence stands behind it. It is the checklist for the **hand-picked evidence point** of the final presentation (below) and the contract 288c must satisfy so that presentation work can read the run. A lever is a value the model is told to take; an input is a number read from the pack. Nothing here is a forecast.
+
+**Kinds.** *Environment*: the world the system runs in; real data stands behind it (the input register rows are named). *Policy*: a design choice of the council or the legislature; it can be justified and shown, not evidenced. *Effect*: an assumed consequence of the WDT; no data exists; zero is the evidence-backed value and a non-zero value is a labelled sensitivity. *Judgement*: a constant the model needs and no source fixes; stated so it can be argued with.
+
+**Status.** built (merged), flight (a brief is underway), parked (written, not queued), none (not modelled).
+
+## 1. Environment (the world)
+| Lever | Default / cases | Range tried | Built | Evidence |
+|---|---|---|---|---|
+| Situation | (a) wealth growth 1.1% a year, net financial and pension wealth reinvested (s 68.64%); (b) 2.1%, all four classes reinvested | the two cases are the band (author: (b) closer to current UK reinvestment) | 255c, 268c | UK wealth over GDP cases 0, 1.1 and 2.1% a year (note OA-20261202-03 / 236r); the choice between them is the author's reading of the data |
+| Real asset returns | the JST history bootstrap, mean `I-D1a`, SD `I-D1b`, lag-1 `I-D1b2` | fixed by the pack | built | I-D1a to I-D1g; sourced |
+| Crash scenario | none; A1 to A4 (the council's named crashes); stalls ng5, ng10, ng20 | each run on its own | 268c, 308c | named scenarios, judgement on size (I-D1f for the UK break) |
+| GDP | constant 1.57% (default) or `history` (SD 2.68 points, lag-1 0.28, correlation 0.37 with return) | driver switch | 314c | the pack's own moments, one series; no wage series |
+| Wealth stock, distribution | I-D4a to I-D4k (wealth over GDP, share above £150,000, the tail) | fixed by the pack | built | sourced (ONS WAS Round 8, Rich List); the pension valuation break and the Round 9 gap are noted in the register |
+| Income and liquid assets by wealth band | I-D9a to I-D9h | fixed | built | sourced; no joint income-by-wealth table (independence ruled, 305c uses Table 2.6 as an approximation) |
+| Route shares, lien rate | Route B 25% by sale, Route D 17% by auction (I-D13a to e); `r_def` (I-D1m) | scenario ranges | built | I-D13; I-D1m scenario range |
+| Pension and account rates | `r_pension`, `r_financial`, `r_physical`, `pen_in`, `pension_cap`, `PROPERTY_GAIN` (I-D1h to I-D1o) | scenario ranges | built | scenario assumptions, not estimates (the register says so) |
+| Tax shares of GDP and incidence by decile | retired taxes' receipts, decile shares (I-D6, I-H1) | `incidence: proportional` (default) or `etb` | built; `etb` in flight (315c) | sourced; proportional is a fallback for income tax, NICs and VAT |
+
+## 2. Policy (the design)
+| Lever | Default | Range tried | Built | Note |
+|---|---|---|---|---|
+| Rate ceiling `tau_m` | 0.9 | 0.5, 0.7, 0.9; 1.0 to 1.5 (relaxed cap); above 1.0 is the redistribution regime, a separate region | 249c, 294c | ceilings 3.5 to 7.3% of wealth a year |
+| Steepness `k_ln` | 1 | 0.5, 1, 2 | built | |
+| Anchor `tau_0` | 0.04 | fixed | built | |
+| Threshold ratio | 0.5 of median house price per adult (about £150,000) | 0.25, 0.5, 1.0; 75k to 600k | built | I-D4b: the share of adults above it |
+| Threshold path | `fixed` | `descending`: start £1m to £10m, 20 to 200 years, three shapes, end to "all adults" | 298c; map 319c in flight | |
+| Retirement order, scope, horizon | one at a time, six first then three; horizon 100 | horizon 100 to 300 | built | the six first is the author's ruling |
+| Pace `x` | solved by the council (23.7 a, 49.4 b) | 5 to 100 | built | steps at x = 100/n until 312c |
+| Smooth pace rule `pace_carry` | off | off, on | flight (312c) | |
+| Corporate levy | constant 2.82% of GDP (to become `tranche`) | `tranche` N 1, 2, 3; `credited`; phase-in P years | 293c, 301c | author: `tranche` is the default, the constant a labelled comparator; evidence rows I-D7e to I-D7j |
+| Fund reserves | S 3 A, L at least 3 A and n times replaced revenue, pause at p of L | n 1 to 5, p 0.5 to 1, s 1 to 6 months | 213c to 221c | n and p unranked (320c, parked) |
+| Fund running cost `o` | 20 basis points of assets | 5, 20, 55 | 219c | I-D8m: Norway 3.9, NZ Super 26, LGPS 41 to 49, Alaska 55 |
+| Fund cost rule | `own` | `government`: grant share 0 to 1, years 10 or 20, floor 0 to 1, cooperation off | 304c | floor sweep parked (316c) |
+| Opening reserve | 0 | 0.25 to 2% of year-1 GDP | 299c, 310c | holds the refund promise to year 30 only |
+| Refund promise floor `promise_cover` | off | 0.5 to 2 times liability | flight (313c) | the whole-life constraint |
+| Coupled retirement | decoupled | milestone, fund floor, dwell | flight (317c) | |
+
+## 3. Effects (assumed, all zero)
+All effects are swept on both sides of zero (author ruling 2026-12-08). E1 to E4, B1 and M1 already accept negatives; T1, S1 and S1d need 333c. Negative sides: E1/E3/E4 valuation, compliance and lock-in costs; E2 lower saving or investment; B1 avoidance; M1 flight; T1 moral hazard; S1 demand does not fall; S1d the fund adds borrowing cost.
+
+| Lever | Size tried | Built | Evidence |
+|---|---|---|---|
+| E1 output level, % | 1 to 10 | 311c | none |
+| E2 extra growth, points a year | 0.1 to 1 | 311c | none |
+| E3 productivity, % | 1 to 10 | 311c | none |
+| E4 efficiency, % | 1 to 10 | 311c | none |
+| B1 base growth, points a year | 0.5 to 2 | 311c | none |
+| M1 inbound investment, % a year | 0.5 to 2 (and negative: flight) | 311c | none |
+| T1 shock dampening, share | 0.25 to 1 | 311c | none |
+| S1 spending share | 0.1 to 0.5 | 311c | none |
+| S1d debt-service inflow, % of GDP | 0.25 to 1 | 311c | none |
+| Spending-growth scalar `e` | 0.5 to 1.5 (1 is today) | flight (321c) | none |
+
+## 4. Judgement constants
+Asset pass-through 0.5, capital share 0.4, ramp 20 years, inflow 10 years (`levers.json`): no source. The capital share is now sourced (0.40, see Evidence found). The comparator's tax elasticities and ageing and automation drifts (rows I-C1a to I-C2b, 308c): all judgement, swept.
+
+## Evidence found (OpenAI notes OA-20261208-01 to -11, briefs 322r to 332r, ingested 2026-12-08)
+| Lever or input | Evidence-backed value | Range | Note | Reading |
+|---|---|---|---|---|
+| (a)/(b) payers' wealth growth | none for payers; aggregate anchors 0, 1.1, 2.1% a year | not a CI | 01 | (b) as closer is the author's reading, not sourced |
+| capital share (`effect_capital_share`) | 0.40 | 0.34-0.45 | 02 | sourced |
+| labour-share drift (I-C2b) | 0 pp a decade (history) | adverse 0-1.5; 2.5 adverse, 5 severe | 02 | author ruling 2026-12-08: stays a sweep to a lower labour share, on the author's prediction of increased automation (AI and robotics); forward-looking, not sourced |
+| spending elasticity (321c `e`) | 1.0 | 0.8-1.0 by category | 03 | 0.5-1.5 stays a sweep |
+| ageing drift (I-C2a) | 1.8 pp GDP a decade | 0.9-2.7 | 03 | OBR July 2026 FRS |
+| debt interest | 3.5% GDP (4.2% by 2031-32) | OBR sensitivities | 03 | |
+| `effect_debt_pct` (S1d) | 0 | net worth +1pp GDP about 1.9bp (to 3.7bp) | 04 | only through debt retired or a net-worth channel |
+| `effect_spend_share` (S1) | 0 | 0-0.5 is a sweep | 05 | only disability-type claims have causal evidence |
+| E3, E4 efficiency | 0 or small | employer NIC 0.1%, corp tax 0.2-0.3% of output | 06 | 1-10% not supported |
+| M1 net inflow | 0 | +-2% a stress only | 07 | do not double-count I-D5a |
+| T1 shock absorb | mechanism supported: avoided loss = T1 x MPC (4-6p per pound) | design choice | 08 | size is a policy choice |
+| threshold descent speed | none direct | descriptive 30-100 years, anchor 65 | 09 | does not validate maj50 |
+| opening reserve | 0.2-1.8% GDP precedents | within 0.25-2% | 10 | no precedent for a value guarantee; model seed, operating support, backstop separately |
+| wage series | BoE Millennium 1896-2016 (splice to 2019 is a break) | | 11 | not yet downloaded or correlated |
+| joint income-wealth | none published; WAS R8 microdata route (UKDS 7215/6709) | | 11 | I-D9 stays derived |
+
+## The hand-picked point (author's design for the final presentation)
+One point in this space, every coordinate named with its evidence. Coordinates: environment levers from section 1 (each with its register row), policy levers from section 2 (each with its justification, marked as a choice), effects at 0 (the evidence-backed value) unless the author labels a sensitivity. For each coordinate the point file records: lever, value, kind, source row or "choice" or "assumed", and "evidence missing" where it is. The point is the author's pick; the guru drafts the sheet and flags every missing row.
+
+## What 288c must produce for the presentation (the data contract)
+The presentation (one chart, three or four dimensions, an interactive page) reads the final run's outputs; it adds no model run. 288c must therefore write, under `results/final-run/<run>/`:
+1. `point.json`: the hand-picked point, each coordinate with lever, value, kind, source.
+2. `fan.csv`: for the point, by situation and year (1 to 300): the P10, P50 and P90 across all paths of: the share of the six replaced, the share of the nine replaced, the fund (S + L) as % of GDP, the payer share, the net WDT as % of GDP, the bloc, `half`, `maj50`, the unpaid-refund severity (peak and total), and political failure. Quantiles per year, not only medians.
+3. `ribbons.csv`: one-at-a-time sweeps around the point, each policy, environment and effect lever across its range (1,000 paths a cell is enough): lever, value, and for the same metrics the P10, P50 and P90 at years 25, 50, 100 and 300, plus the six's and the nine's median time and never-share.
+4. `cube.csv`: a grid for the 3D view (pace x, end threshold, and the wealth-growth gap, or situation (a), (b) and the effects `B1`/`e` that close it): the six's median time, the nine's never-share, the promise severity, fund failure.
+5. `levers.csv`: this register as data (lever, kind, default, range, brief, evidence), so the page can label a ribbon with where its range comes from.
+All outputs carry run id, brief and commit; none is pooled over fewer than three seeds; the ribbons are labelled "range across the grid, not a probability" (the author's range-design ruling: policy levers are swept, not sampled).

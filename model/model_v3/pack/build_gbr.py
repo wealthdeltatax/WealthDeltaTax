@@ -14,6 +14,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
+import numpy as np
 import openpyxl
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -137,6 +138,26 @@ def receipts():
         add('receipts', ('I-T3' + k,) + (('I-D7b',) if line == 'corporation_tax' else ()), line=line, fiscal_year='2025-26', pct_gdp=txt(round(100 * t[r - 1][c], 2)), basis='forecast')
 
 
+DECILE_TAXES = (('income_tax', [f'I-H9{c}' for c in 'abcdefghij']), ('nics', [f'I-H10{c}' for c in 'abcdefghij']), ('vat', [f'I-H11{c}' for c in 'abcdefghij']))
+
+
+def etb_shares(table, tax):
+    """315c: the share (percent, two decimals) of a tax borne by each of ten income deciles of households, from an ETB table's averages times its household counts. NICs are the employee line plus
+    employers' NICs allocated by wages and salaries (borne by the employee as lower pay; the ONS's own allocation of employers' NI is by consumption); a suppressed cell ('..') counts as zero."""
+    t = sheet(ETB, table)
+    find = lambda lab: next(r for r in t if str(r[1]).startswith(lab) or str(r[0]).startswith(lab))[2:12]
+    num = lambda xs: np.array([x if isinstance(x, (int, float)) else 0.0 for x in xs], float)
+    hh = num(find('Number of households'))
+    if tax == 'nics':
+        emp = num(find('National Insurance')) * hh
+        wag = num(find('Wages and salaries')) * hh
+        er = num(find("Employers' N")) * hh
+        paid = emp + er.sum() * wag / wag.sum()
+    else:
+        paid = num(find({'income_tax': 'Income Tax', 'vat': 'Value Added'}[tax])) * hh
+    return [round(float(x), 2) for x in 100 * paid / paid.sum()]
+
+
 def incidence():
     t = sheet(ETB, 'Table 2b')
     find = lambda lab, tb=t: next(r for r in tb if str(r[1]).startswith(lab) or str(r[0]).startswith(lab))[2:12]
@@ -153,6 +174,9 @@ def incidence():
     stamp = next(r for r in c if str(r[1]).startswith('Stamp Duty'))
     nh = next(r for r in c if str(r[1]).startswith('Number of households'))
     row('tax_share_top_decile', 'D10', 'stamp_property', round(100 * stamp[11] * nh[11] / (stamp[12] * nh[12]), 1), 'pct_of_tax', ('I-D6q',), 'original')
+    for tax, ids in DECILE_TAXES:                                                   # 315c: the decile split of income tax, NICs and VAT (central: Table 2b)
+        for d, i in enumerate(ids):
+            row('tax_share_decile', f'D{d + 1}', tax, etb_shares('Table 2b', tax)[d], 'pct_of_tax', (i,))
     t16 = next(r for r in sheet(ETB, 'Table 16') if str(r[0]).strip() == '2023/24')
     row('share_receiving_net_benefit', 'all', '', t16[1], 'pct_individuals', ('I-H2b',))
 

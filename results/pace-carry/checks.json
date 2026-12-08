@@ -1,0 +1,44 @@
+{
+ "a": {
+  "off_differences": 0,
+  "political": 236,
+  "fund": 2,
+  "stored": [
+   236,
+   2
+  ],
+  "same_as_268c": true,
+  "paths": 1000,
+  "integer_reciprocal": {
+   "10": 5,
+   "20": 11,
+   "25": 14
+  },
+  "int_paths_y6": {
+   "10": 0,
+   "20": 0,
+   "25": 1
+  }
+ },
+ "b": {
+  "off_differences": 0,
+  "political": 193,
+  "fund": 0,
+  "stored": [
+   193,
+   0
+  ],
+  "same_as_268c": true,
+  "paths": 1000,
+  "integer_reciprocal": {
+   "10": 3,
+   "20": 3,
+   "25": 7
+  },
+  "int_paths_y6": {
+   "10": 0,
+   "20": 0,
+   "25": 0
+  }
+ }
+}

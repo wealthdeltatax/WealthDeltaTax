@@ -208,3 +208,27 @@ def test_ascending_at_the_pound_pace_hands_the_parallel_pounds_over_in_the_order
             got = [year(r, t, surplus=3.0 + t % 4) for r in (p, a)]
             assert got[0][0][0] == pytest.approx(got[1][0][0], abs=1e-12) and got[0][1][0] == pytest.approx(got[1][1][0], abs=1e-12)
         assert np.allclose(p.m1d(), a.m1d(), rtol=0, atol=1e-12) and np.allclose(p.phi_group(SIX), a.phi_group(SIX)) and not np.allclose(p.PHI, a.PHI)
+
+
+def carried(x, carry, ordered=True):
+    """One path, E0, the six one at a time (ascending, share); the year's planned pounds are checked against the funded step of the tax open at its start."""
+    h, over = make(x=x, extra='E0', carry=carry, **(dict(order='ascending', pace='share') if ordered else {})), []
+    for t in range(T):
+        i = next((j for j in h.queue if h.phi[j, 0] < 1.0 - 1e-9), None)
+        year(h, t)
+        if i is not None:
+            over.append(h.PLANNED[t, 0] - x * h.pct[i] / 100.0 * 1000.0)
+    return h, max(over)
+
+
+def test_pace_carry_off_is_the_rule_as_it_was_on_an_integer_reciprocal_it_equals_off_and_otherwise_the_six_finish_sooner():           # 312c
+    off, _ = carried(0.3, False)
+    assert rp.check(dict(carry='off'), list(BASE))['carry'] is False and np.array_equal(carried(0.3, 'off')[0].PHI, off.PHI)
+    assert np.array_equal(carried(0.25, True)[0].PHI, carried(0.25, False)[0].PHI)                                                   # 1/x = 4: no remainder, nothing carried
+    on, over = carried(0.3, True)
+    six = list(BASE)[:6]
+    assert 0 < on.time(1.0, six)[0] < off.time(1.0, six)[0] <= 6 * 4 + 1                                                             # off: 6 ceil(1 / 0.3) = 24 steps; on: sooner
+    assert over <= 1e-9                                                                                                                # the total step never exceeds the funded step
+    assert on.PHI[on.time(1.0, six)[0] - 1, 6:, 0].sum() == 0.0                                                                       # the carry stops at the six: phase two opens the year after
+    assert np.array_equal(carried(0.3, True, ordered=False)[0].PHI, carried(0.3, False, ordered=False)[0].PHI)                       # parallel: every tax is open, nothing waits
+

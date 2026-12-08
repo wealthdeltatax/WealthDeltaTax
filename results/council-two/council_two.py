@@ -81,6 +81,8 @@ class Council(rp.Replacement):
         super().__init__(b, gdp, spec)
         Tn, P = self.gdp.shape
         self.cfg = CFG['council'] or {}
+        if self.cfg.get('carry'):                                                              # 312c: the pace carry (core/replacement.py `_carried`); absent: the rule as it was
+            self.spec['carry'] = True
         self.g_prev, self.prev_ratio = np.ones(P), np.full(P, np.nan)
         self.fall, self.rise, self.paused2, self.hard = np.zeros(P, int), np.zeros(P, int), np.zeros(P, bool), np.zeros(P, bool)
         self.G, self.HARD, self.FULL = np.ones((Tn, P)), np.zeros((Tn, P), bool), np.zeros((Tn, P))
@@ -89,7 +91,8 @@ class Council(rp.Replacement):
 
     def demand(self, t):
         base = self._base(t)
-        step = np.minimum(1.0 - self.phi, self.spec['m'][:, None] * self.spec['x']) * self._open(self.phi)
+        el = self._open(self.phi)
+        step = self._carried(np.minimum(1.0 - self.phi, self.spec['m'][:, None] * self.spec['x']) * el, base, el)     # 312c: the model's carry (off: the step as it was)
         self.seen = (base, step)
         self.d, self.delta = (self.phi * base).sum(axis=0), (step * base).sum(axis=0)
         self.full = self.delta.copy()

@@ -22,7 +22,7 @@ OH1c (M12)  escape share of the present value of accrued gains: exempt by law (w
     left at the end of the life, discounted). Realisation is a share of gain-bearing wealth a year (register), capped by the stock.
 M4a, M4b, M4c, DH1c  the retired taxes' incidence by income decile of all households (the non-payers' share is taken as the decile's: no joint income and
     wealth table is held). Where the pack gives a tax's share for the top decile and the bottom five, the other deciles split the rest evenly; a retired
-    tax with no row is spread in proportion to gross income; the taxes in `payer_taxes` fall on payers and give the non-payers nothing.
+    tax with no row is spread in proportion to gross income (315c: or, under the lever `incidence: etb`, by the pack's `tax_share_decile` rows where it has them); the taxes in `payer_taxes` fall on payers and give the non-payers nothing.
 M5  burden of each suggested wealth tax on the same lines at launch; M6 today's liabilities over wealth (a gains-tax row over the payers' wealth is reused for the bands that have none); M8 a reform inside the existing system raising
     the revenue of M1 from the same payers (shares of wealth in its base from the pack); M11 the worker's average rate (a register row).
 """
@@ -37,6 +37,7 @@ from model_v3.core import pack as pk
 G = 30
 BANDS = {'D4-5': 'D4_5', 'D6-7': 'D6_7', 'D8-9': 'D8_9', 'D10': 'D10'}   # pack band -> output band
 DECILES = tuple(f'D{i}' for i in range(1, 11))
+METHODS = ('proportional', 'etb')      # 315c: the lever `incidence`
 CUT_INCOME, CUT_LIQUID = (5, 10, 20), (25, 50, 100)
 REF_DECILE = {'p25': 'D3', 'p50': 'D5', 'p75': 'D8', 'p90': 'D9'}          # a reference worker at that income percentile sits in that decile
 DEATH = ('tax_death_C', 'tax_death', 'tax_heir', 'death_B', 'death_D')
@@ -254,8 +255,11 @@ def m12(base, g, c, reg, pack, rates, G=G, hook=None):
     return out
 
 
-def incidence(pack, order, parts, payer_taxes=()):
-    """The retired taxes' pounds per household a year by income decile of all households: (len(order), 10). See the module note for the rule."""
+def incidence(pack, order, parts, payer_taxes=(), method='proportional'):
+    """The retired taxes' pounds per household a year by income decile of all households: (len(order), 10). See the module note for the rule. `method` (315c): 'proportional' is that rule;
+    'etb' takes, for a tax the pack holds a `tax_share_decile` row set for, those ten published shares in place of gross income; each tax's total across deciles is the same either way."""
+    if method not in METHODS:
+        raise BurdenError(f'incidence method {method!r}: one of {METHODS}')
     gdp, hh = (_cell(pack, 'wealth_distribution', variable=v, band='all')['value'] for v in ('gdp', 'households'))
     inc = np.array([_cell(pack, 'household_incidence', variable='gross_income', group=d, tax=None)['value'] for d in DECILES])
     out = []
@@ -268,7 +272,13 @@ def incidence(pack, order, parts, payer_taxes=()):
         top = [pk.lookup(pack, 'household_incidence', variable='tax_share_top_decile', group='D10', tax=m) for m in ms]
         bot = [pk.lookup(pack, 'household_incidence', variable='tax_share_bottom_five', group='D1-5', tax=m) for m in ms]
         have = [(t[0]['value'], b[0]['value']) for t, b in zip(top, bot) if t and b]
-        if have:
+        dec = {r['group']: r['value'] for r in pk.lookup(pack, 'household_incidence', variable='tax_share_decile', tax=k)} if method == 'etb' else {}
+        if dec:
+            if set(dec) != set(DECILES):
+                raise BurdenError(f'tax_share_decile rows for {k}: {sorted(dec)}, ten deciles expected')
+            v = np.array([dec[d] for d in DECILES], float)
+            sh = v / v.sum()
+        elif have:
             s10, sb = have[0]
             sh = np.r_[np.full(5, sb / 5), np.full(4, (100 - sb - s10) / 4), s10] / 100.0
         else:
@@ -296,10 +306,10 @@ def m4c(m4b, income):
     return {p: m4b[d] / 100.0 * income[DECILES.index(d)] / 12.0 for p, d in REF_DECILE.items()}
 
 
-def dh1c(pack, order, parts, payer_taxes=()):
+def dh1c(pack, order, parts, payer_taxes=(), method='proportional'):
     """DH1c: the non-payers' tax bill by income decile in pounds and as a share of income, and the retired taxes' part (all retired)."""
     bill, income = pack_deciles(pack)
-    ret = incidence(pack, order, parts, payer_taxes).sum(0)
+    ret = incidence(pack, order, parts, payer_taxes, method).sum(0)
     return {'bill_gbp': bill, 'income_gbp': income, 'bill_pct_income': 100 * bill / income, 'retired_gbp': ret, 'retired_pct_income': 100 * ret / income,
             'retired_pct_bill': 100 * ret / bill}
 
