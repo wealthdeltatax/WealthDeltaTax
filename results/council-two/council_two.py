@@ -89,7 +89,8 @@ class Council(rp.Replacement):
 
     def demand(self, t):
         base = self._base(t)
-        step = np.minimum(1.0 - self.phi, self.spec['m'][:, None] * self.spec['x']) * self._open(self.phi)
+        el = self._open(self.phi)
+        step = self._carried(np.minimum(1.0 - self.phi, self.spec['m'][:, None] * self.spec['x']) * el, base, el)     # 312c: the model's carry (off: the step as it was)
         self.seen = (base, step)
         self.d, self.delta = (self.phi * base).sum(axis=0), (step * base).sum(axis=0)
         self.full = self.delta.copy()

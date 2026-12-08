@@ -35,7 +35,7 @@ def design(ctx):
 
 
 def order(levers):   # 276c: the lever file's retirement order; None for 'parallel', the rule's default, so such a run and its record are as before
-    return None if levers['retirement_order'] == 'parallel' else dict(order=levers['retirement_order'], pace=levers['retirement_pace'])
+    return None if levers['retirement_order'] == 'parallel' else dict(order=levers['retirement_order'], pace=levers['retirement_pace'], **({'carry': levers['pace_carry']} if levers.get('pace_carry', 'off') != 'off' else {}))   # 312c: the key only when not off, so an off run and its record are as before
 
 
 def cost(levers):   # 304c: the lever file's running-cost rule; None for 'own', the rule's default, so such a run and its record are as before

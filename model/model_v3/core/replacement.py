@@ -16,6 +16,9 @@ COUNCIL. m_k (default 1) and the phase rule: 'sequential' (the six first; phase 
 ORDER (276c, levers.json `retirement_order` and `retirement_pace`). 'parallel' (default): every eligible tax steps at once, as above. 'ascending': the phase-one taxes are cut one at a time, smallest base receipts
 first; phase two stays parallel. Pace 'pounds': a year's planned and extra cuts are the pounds the parallel rule gives the phase-one taxes, handed over in the order (a tax is finished before the next is touched),
 so D is the parallel rule's. Pace 'share': only the current tax is eligible and steps by m_k x of its own original receipts, so the six take about six times as long at the same x; extra cuts follow.
+CARRY (312c, levers.json `pace_carry`, default off). With one tax stepping at a time, a tax that finishes in a year with less than its step to go leaves the unused pounds of that year's step (m_k x of its receipts, less
+what it took); on, they open the next taxes of the six in the queue the same year (share of the next tax = pounds / its receipts, at most its own step), so the total step never exceeds the funded step and the six take
+100 n / x years, not n ceil(100 / x). The funding checks read the total step. Phase two is never reached by the carry: its planned step opens the year after Phi_six reaches theta, as the rule tests it (the extra cut tests it again).
 This order is the replacement rule's alone: the M1e trigger (`revenue.retire`) is smallest first whatever the lever says. Years are 1-based as elsewhere, 0 means never. Flows are billions of pounds, real, arrays (T, P).
 """
 
@@ -23,7 +26,7 @@ from __future__ import annotations
 
 import numpy as np
 
-DEFAULT = dict(m=None, x=0.05, p=0.75, theta=1.0, extra='E1', phase='sequential', n_one=6, n=0.0, order='parallel', pace='pounds')
+DEFAULT = dict(m=None, x=0.05, p=0.75, theta=1.0, extra='E1', phase='sequential', n_one=6, n=0.0, order='parallel', pace='pounds', carry=False)
 CASES = ('E0', 'E1', 'E2', 'E3')
 ORDERS, PACES = ('parallel', 'ascending'), ('pounds', 'share')
 TOL = 1e-9
@@ -47,6 +50,9 @@ def check(spec, names):
     s['n_one'] = int(s['n_one'])
     if s['order'] == 'ascending' and (s['m'][:s['n_one']] == 0).any():
         raise ValueError('ascending order: a phase-one tax with multiplier 0 would never be finished and would hold back the order')
+    if s['carry'] not in (True, False, 'on', 'off'):
+        raise ValueError(f"carry {s['carry']!r} (on or off)")
+    s['carry'] = s['carry'] in (True, 'on')
     if s['n'] < 0:
         raise ValueError('n (years of replacement demand L must hold) is not negative')
     return s
@@ -97,6 +103,19 @@ class Replacement:
             pounds = pounds - take
         return step
 
+    def _carried(self, step, base, el):
+        """(K, P): `step` with the unused part of a finishing phase-one tax's step opened on the taxes still waiting in the queue (spec `carry`, 312c); `step` itself when off. A tax waits if it is unfinished and not open."""
+        if not self.spec['carry']:
+            return step
+        out, left, mx = step.copy(), np.zeros(step.shape[1]), self.spec['m'][:, None] * self.spec['x']
+        for i in self.queue:
+            wait = (self.phi[i] < 1.0 - TOL) & ~el[i] & (base[i] > TOL) & (left > 0)
+            take = np.where(wait, np.minimum(np.minimum(1.0 - self.phi[i], mx[i]), left / np.where(base[i] > TOL, base[i], 1.0)), 0.0)
+            out[i], left = out[i] + take, left - take * base[i]
+            unused = mx[i] - step[i]
+            left = left + np.where(el[i] & (unused > TOL), unused * base[i], 0.0)
+        return out
+
     def _base(self, t):
         return self.pct[:, None] / 100.0 * self.gdp[t][None, :]
 
@@ -107,6 +126,7 @@ class Replacement:
         step = np.minimum(1.0 - self.phi, m * x) * el
         if self._ordered('pounds'):
             step[:n1] = self._hand_over(x * (m[:n1] * base[:n1]).sum(axis=0) * el[:n1].any(axis=0), base, el)
+        step = self._carried(step, base, el)
         self.seen = (base, step)
         self.d, self.delta = (self.phi * base).sum(axis=0), (step * base).sum(axis=0)
         return self.d, self.delta

@@ -31,3 +31,9 @@ At pace x a tax takes `ceil(1/x)` years and the unused part of its last year is 
 
 ## Out of scope
 Making `on` the default, re-running the earlier studies, the phase rule, the coupled retirement rule.
+
+## Progress (code)
+- S1 done: `pace_carry` lever (levers.json off|on, read under ascending; `fund_switches.order` passes the key only when on), `Replacement._carried` (core/replacement.py 210 of 250 lines), `Council.demand` in `results/council-two/council_two.py` calls it (the brief names `model/model_v3/council_two.py`, which does not exist: the council hook is that results driver, so the model-side code is in `Replacement` and the driver changes one line; off returns the step untouched), a test in `test_replacement.py` (234 of 250), one smoke entry, tripwire `levers_sha256` re-pinned (the levers.json bytes changed; no output changed). Layer L1 (numpy only, no new import); budget rows: `core/replacement.py` 250 (now 210), `test_replacement.py` 250 (now 234), `runner/fund_switches.py` 90 (still 90); tripwire row: `levers_sha256`. Nothing local was run.
+- Choice: the carry is in pounds (the unused pounds of the open tax's step buy a share of the next tax, at most its own step), so the total step never exceeds the funded step as the brief's test says; the six then take less than ceil but not exactly 100 n / x years when the bases differ.
+- Next: S2, `results/pace-carry/` driver (grid x 14 to 24 step 0.5, plus 14.2, 14.3, 16.66, 16.67, 19.9, 20; both situations; tranche N 3 and constant levy; off against on; 200 paths x 3 seeds; horizon 100), workflow, `[run]`.
+
