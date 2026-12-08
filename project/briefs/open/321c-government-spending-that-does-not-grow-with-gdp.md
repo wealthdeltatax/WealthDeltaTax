@@ -41,3 +41,22 @@ Splitting e into interest, welfare, health and pension (no data in the pack), a 
 - Runs, all started, not read: study 48044711875 (code 321c effects-spending study, commit e53ddae7; the first, 48044502638, failed on an argument of the loader, fixed, no numbers); pull request 101 (draft) standard-checks 48044721401; timing-check 48044590559.
 - Next (S4, a new session): `gh run view 48044711875 --log > run.log`; `python -I project/tools/decode_read.py run.log outdir`; check checks.json first (0 differences at e = 1, the 268c match, e = 0.5 live), then write `results/effects-spending/{tables.md,report.md}` (break-evens both signs, the gap, the package against the sum of its parts, the S1/e double count, e assumed and none estimated), the change report, mark the pull request ready, push.
 - Update (2026-12-08, later): `standard-checks` 48045404445 and `timing-check` 48044590559 were red on `test_E5_the_fund_lines`: `fund_kw` added `spend` 0 and `elast` keys to the rule's spec where E5 expects only the keys that are set. Fixed in 7532139c (keys added only when non-default; the spec of every run that has S1 or e set is numerically the same, so no effect on study run 48044711875, not rerun). New: `standard-checks` 48047735088 and `timing-check` 48047726418, started, not read. A study workflow run 48047726861 shows for the same push without `[run]`; it is not the study, do not read it.
+
+## Progress, S4 (code, 2026-12-08)
+- Study run 48044711875 (commit e53ddae7) read with `decode_read.py`: checks all pass; no failed cell; three seeds per cell. Report `results/effects-spending/report.md`, tables `tables.md`.
+- `standard-checks` 48047819519 and `timing-check` 48047726418 green on the branch head.
+
+## Implementation notes
+
+Change report
+- Task: brief 321c, government spending that does not grow with GDP
+- Files changed: `core/replacement.py` (growth factor F and ramp, `elast` keys); `core/effects.py` (lever `effect_spend_elast`, default 1); `levers.json`, `lever_smoke.json` (+ entry), `move-tripwire-baseline.json` (levers_sha256); `model-specs/effects.md` (S1-spend-elasticity); `model-specs/architecture.md` (budget rows); `tests/model/model_v3/test_effects.py` (E10 to E12); `results/effects-spending/*` and `.github/workflows/effects-spending.yml` (study).
+- What is different now: the replaced revenue can grow at e times GDP growth (0.5 to 1.5, ramped in over 20 years); e = 1 is today, 0 differences. The study measures how large e would have to be.
+- New or changed interfaces: lever `effect_spend_elast`; workflow `effects-spending`.
+- Acceptance criteria: e = 1 unchanged (0 differences, tripwire, neutral check against 268c: a 236 / 2, b 193 / 0): met. Break-even e for the nine and the six, both situations, both signs, with run id, brief, commit: met (six: not reached in range in both situations, they are pace-floor bound; nine never to 10% / 5% in a: e 0.85 / 0.764 constant, 0.858 / 0.779 N3; to 40% above 1: 1.27 / 1.25; b: at base below, not reached above). Package row and double count named: met (e at max 0.5; overlap shown in political failure, sum of single effects 59.0 points vs 47.3 joint). Effects stated as assumed: met.
+- Deviations from the brief: e* for the package is 0.5 (at max) because no e saves 5 years on the six.
+- Risks / follow-ups: e is assumed, none estimated; the six are insensitive to e because of the pace floor (312c smooth rule may change that); break-evens depend on x.
+- Instruction friction: none
+- Verification: study 48044711875 read, checks pass; standard-checks 48047819519 and timing-check 48047726418 green; the first study loader failure (48044502638) fixed, no numbers; E5 fix in 7532139c has no effect on the run (no rerun).
+- Overview sections likely needing an update: effects scenarios (spending elasticity result)
+- Commit / branch: code/321-spending-elasticity, PR 101
