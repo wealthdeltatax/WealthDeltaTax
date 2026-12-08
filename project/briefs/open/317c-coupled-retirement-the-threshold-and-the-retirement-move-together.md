@@ -32,5 +32,5 @@ Choosing between them (the council), the council's own capture or interference (
 
 <!-- progress:start -->
 - S1 done (spec, `model-specs/phased-threshold-plan.md`), S2 done (rule in `core/threshold.py`, per-path phase in `core/revenue.py`, fixed-point passes in `runner.core_run`, `levers.json`, `lever_smoke.json`, `tests/model/model_v3/test_threshold_triggered.py`, budgets 95 and 440 in `architecture.md`). Author ruling 2026-12-08: the feedback is a fixed point over whole runs.
-- S3: first run 48044662255 (be8befb) failed in every triggered cell (`raw.thr` set on a frozen Raw; fixed cells ran), and two new tests had wrong expectations (a dwell wait is a legitimate wait; a floor holds the first step too): fixed. Rerun (a failed run) started, not read.
+- S3: first run 48044662255 (be8befb) failed in every triggered cell (`raw.thr` set on a frozen Raw; fixed cells ran), and two new tests had wrong expectations (a dwell wait is a legitimate wait; a floor holds the first step too): fixed. Rerun 48047826423 (90a74fa; a failed run) started, not read; standard-checks 48047833615 not read.
 <!-- progress:end -->
