@@ -31,3 +31,6 @@ The author rules (2026-12-07) that the refund promise holds for the whole life o
 
 ## Out of scope
 Choosing a backstop, changing `o`, the coupled retirement rule (317c), the late-claim floor (316c).
+
+## Progress (code)
+- S1 done: model-specs/promise-floor.md (liability, rule, gate reading, study), kernel.refund_cap and refund_claim, test_promise_floor.py (2 tests), budget row. Next: S2 the lever promise_cover and promise_fall, run_lines claim series, replacement gate, tests (c = 0 byte-equal; gate never opens a forbidden step), smoke entry, tripwire levers_sha256. Resume: branch code/313-refund-promise-whole-life.
