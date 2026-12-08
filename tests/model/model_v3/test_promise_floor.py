@@ -46,7 +46,8 @@ GDP = np.full((5, 2), 1000.0)
 
 def gate(cover, liab, S, L, resid=0.0, t=0):
     """One year of the rule on two paths: a tax with base 10% of GDP (100), step 5% (5): the hook's `after` with S, L as passed after step 6."""
-    r = rp.Replacement({'a': 10.0}, GDP, dict(n_one=1, x=0.05, extra='E0', cover=cover), None if liab is None else np.full((5, 2), float(liab)))
+    r = rp.Replacement({'a': 10.0}, GDP, dict(n_one=1, x=0.05, extra='E0', cover=cover))
+    r.liab = None if liab is None else np.full((5, 2), float(liab))
     r.demand(t)
     r.started = np.ones(2, bool)
     S, L = np.full(2, float(S)), np.full(2, float(L))
@@ -58,9 +59,9 @@ def test_G1_cover_zero_is_todays_rule_and_a_positive_cover_needs_the_series():
     off, p0 = gate(0.0, None, 20, 40)
     assert (p0 == 5.0).all() and np.allclose(off.phi, 0.05) and not off.PAUSED.any()
     with pytest.raises(ValueError, match='liability series'):
-        rp.Replacement({'a': 10.0}, GDP, dict(n_one=1, cover=1.0))
+        gate(1.0, None, 20, 40)
     with pytest.raises(ValueError, match='not negative'):
-        rp.Replacement({'a': 10.0}, GDP, dict(n_one=1, cover=-1.0), np.zeros((5, 2)))
+        rp.Replacement({'a': 10.0}, GDP, dict(n_one=1, cover=-1.0))
 
 
 def test_G2_the_gate_opens_a_step_only_if_the_reserve_after_it_is_at_least_c_times_the_liability():
@@ -73,7 +74,8 @@ def test_G2_the_gate_opens_a_step_only_if_the_reserve_after_it_is_at_least_c_tim
 
 
 def test_G3_a_gated_step_waits_and_is_not_lost():
-    r = rp.Replacement({'a': 10.0}, GDP, dict(n_one=1, x=0.05, extra='E0', cover=1.0), np.array([[100.0] * 2, [10.0] * 2, [10.0] * 2, [10.0] * 2, [10.0] * 2]))
+    r = rp.Replacement({'a': 10.0}, GDP, dict(n_one=1, x=0.05, extra='E0', cover=1.0))
+    r.liab = np.array([[100.0] * 2, [10.0] * 2, [10.0] * 2, [10.0] * 2, [10.0] * 2])
     r.started = np.ones(2, bool)
     S = L = np.full(2, 30.0)
     z = np.zeros(2)

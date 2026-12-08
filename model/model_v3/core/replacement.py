@@ -57,12 +57,10 @@ def check(spec, names):
 class Replacement:
     """The rule as a waterfall hook. `b`: {tax: base receipts, percent of GDP}, the phase-one taxes first (`n_one` of them); `gdp`: (T, P) billions."""
 
-    def __init__(self, b, gdp, spec=None, liab=None):
+    def __init__(self, b, gdp, spec=None):
         self.names = list(b)
         self.spec = check(spec, self.names)
-        if self.spec['cover'] > 0 and liab is None:
-            raise ValueError('cover > 0 (313c) needs the liability series run_lines records with claim_phi > 0')
-        self.liab = None if liab is None else np.asarray(liab, float)
+        self.liab = None          # 313c: (T, P) liability series, set by revenue.revenue when cover > 0
         self.pct = np.array([float(v) for v in b.values()])
         self.gdp = np.asarray(gdp, float)
         self.queue = np.argsort(self.pct[:self.spec['n_one']], kind='stable')                       # ascending: the phase-one taxes, smallest base receipts first
@@ -126,6 +124,8 @@ class Replacement:
         paused = L < s['p'] * Lt - TOL
         go = self.started & ~paused
         if s['cover'] > 0:                                                                    # 313c promise_floor: a step opens only if S + L stays at c x Lambda_t after it is paid; else it waits (a pause)
+            if self.liab is None:
+                raise ValueError('cover > 0 (313c) needs the liability series run_lines records with claim_phi > 0')
             full = (step * base).sum(axis=0)
             res = S + L + residual - full - (np.maximum(surplus - full, 0.0) if self.cap else 0.0)
             blocked = go & (full > TOL) & (res < s['cover'] * self.liab[t] - TOL)
