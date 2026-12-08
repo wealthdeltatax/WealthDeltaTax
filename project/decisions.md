@@ -1021,3 +1021,7 @@ Chart: heatmap explorer (OpenAI 13a) over `cube.csv`, not parallel coordinates; 
 ## 2026-12-08 More author rulings
 
 336c (fund cap) goes to agent 3 after 333c (Needs 333c). Fan charts are labelled 'across 10,000 paths of this case; not a confidence interval; policy and effect ranges are swept, not sampled' (334c writer carries the label). The 'what the model says so far' note is written after 288c as the bridge to the papers, and it includes a limits section drawn from OpenAI notes 14 and 15 and the lever register's evidence gaps.
+
+## 2026-12-08 Hand-picked point draft
+
+The author asked for the full point sheet; `model-specs/hand-picked-point-draft.md` labels every lever (sourced, judgement, choice, zero) with its note and confidence. (a) and (b) are shown as a band. Papers state `maj50` as a conditional design target, not evidence of support. Proposed (to confirm): opening reserve 0.5% of year-1 GDP; the other values are the current defaults.

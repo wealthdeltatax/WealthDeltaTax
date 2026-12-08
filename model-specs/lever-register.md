@@ -29,14 +29,14 @@ Written by the guru 2026-12-08 at the author's request: every lever the model ha
 | Threshold path | `fixed` | `descending`: start £1m to £10m, 20 to 200 years, three shapes, end to "all adults" | 298c; `triggered` coupled retirement merged (317c); map 319c in flight | |
 | Retirement order, scope, horizon | one at a time, six first then three; horizon 100 | horizon 100 to 300 | built | the six first is the author's ruling |
 | Pace `x` | solved by the council (23.7 a, 49.4 b) | 5 to 100 | built | steps at x = 100/n until 312c |
-| Smooth pace rule `pace_carry` | off | off, on | flight (312c) | |
+| Smooth pace rule `pace_carry` | off | off, on | built and merged (312c); 288c shows one labelled row | |
 | Corporate levy | constant 2.82% of GDP (to become `tranche`) | `tranche` N 1, 2, 3; `credited`; phase-in P years | 293c, 301c | author: `tranche` is the default, the constant a labelled comparator; evidence rows I-D7e to I-D7j |
 | Fund reserves | S 3 A, L at least 3 A and n times replaced revenue, pause at p of L | n 1 to 5, p 0.5 to 1, s 1 to 6 months | 213c to 221c | n and p unranked (320c, parked) |
 | Fund running cost `o` | 20 basis points of assets | 5, 20, 55 | 219c | I-D8m: Norway 3.9, NZ Super 26, LGPS 41 to 49, Alaska 55 |
 | Fund cost rule | `own` | `government`: grant share 0 to 1, years 10 or 20, floor 0 to 1, cooperation off | 304c | floor sweep parked (316c) |
 | Opening reserve | 0 | 0.25 to 2% of year-1 GDP | 299c, 310c | holds the refund promise to year 30 only |
-| Refund promise floor `promise_cover` | off | 0.5 to 2 times liability | flight (313c) | the whole-life constraint |
-| Coupled retirement | decoupled | milestone, fund floor, dwell | flight (317c) | |
+| Refund promise floor `promise_cover` | off | 0.5 to 2 times liability | flight (313c) | the whole-life constraint; three regimes if none holds |
+| Coupled retirement | decoupled | milestone, fund floor, dwell | built and merged (317c) | |
 
 ## 3. Effects (assumed, all zero)
 All effects are swept on both sides of zero (author ruling 2026-12-08). E1 to E4, B1 and M1 already accept negatives; T1, S1 and S1d need 333c. Negative sides: E1/E3/E4 valuation, compliance and lock-in costs; E2 lower saving or investment; B1 avoidance; M1 flight; T1 moral hazard; S1 demand does not fall; S1d the fund adds borrowing cost.
