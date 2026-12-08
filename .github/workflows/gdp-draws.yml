@@ -1,0 +1,31 @@
+# 314c: GDP draws in the council cells (results/gdp-draws/). A study run: starts by dispatch or a [run] commit.
+# A push runs the four stages in parallel; a dispatch takes one stage.
+name: gdp-draws study (314c)
+run-name: ${{ inputs.by || 'code' }} 314c gdp-draws ${{ inputs.stage || 'check base cmp_constant cmp_history' }}
+on:
+  push:
+    branches: ['code/314-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      stage: {description: 'check, base, cmp_constant or cmp_history (empty: all four)', default: ''}
+concurrency:
+  group: study-314c-${{ github.ref }}-${{ inputs.stage || 'all' }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    # A push starts the run only with [run] in the head commit message; a push without it starts nothing.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: ${{ fromJSON(inputs.stage && format('["{0}"]', inputs.stage) || '["check","base","cmp_constant","cmp_history"]') }}
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 314c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/gdp-draws/run.py --workers {nproc} --stage ${{ matrix.stage }} --out out
+      tables: results/gdp-draws/tables.py out
+      out_dir: out
+      artifact: ${{ format('gdp-draws-{0}-{1}', matrix.stage, github.run_id) }}
+      print: tables_314c.md check.json meta_base.json meta_cmp.json marks.jsonl checks.jsonl cells.csv
