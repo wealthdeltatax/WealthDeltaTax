@@ -107,7 +107,7 @@ def per_path(raw, env, again):
     run = {} if old else dict(consumption=raw.c, lam_C=env.lam['lam_C'])   # 274c: the household arm's Route C line carries the wealth lines' consumption I-D14c and verification hazard I-D14a; the legacy arm keeps the bare line
     c1, lost = U.declaration_curve(U.declaration_runs(raw.rate, raw.g[:b.G + 1], _row(env, 'I-D14h'), al, **run), al)
     zlo, zhi = U.tolerant_zone(al, c1)
-    cew = U.welfare(raw.rate, raw.g[:b.G], b.V0, b.weights, _row(env, 'I-H5a'), b.w_min, raw.c if old else 0.0, hook=None if old else env.arm(b).make(), **env.lam)[0]   # M13: the household arm's comparators sit on its account (126c)
+    cew = U.welfare(raw.rate, raw.g[:b.G], b.V0, b.weights, _row(env, 'I-H5a'), b.w_min, raw.c if old else 0.0, hook=None if old else env.arm(b).make(), **{k: v for k, v in env.lam.items() if k != 'threshold_path'})[0]   # M13: the household arm's comparators sit on its account (126c)
     pw, hA, hB = b.weights * (b.wealth >= b.w_min), *_assets(env, max(n for _, n in HOLD), P)
     one = lambda v: np.full(P, v)
     return {'decl': {'M7c': {k: c1[i] for i, (k, _) in enumerate(ALPHA)}, 'M7d': {k: lost[i] for i, (k, _) in enumerate(ALPHA)}, 'zone': {'lo': zlo, 'hi': zhi}},
