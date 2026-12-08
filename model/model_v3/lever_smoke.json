@@ -16,5 +16,6 @@
  {"brief": "311c", "name": "S1 spending response 0.2", "args": ["--lever", "effect_spend_share=0.2", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
  {"brief": "311c", "name": "S1 debt service 0.3% of GDP", "args": ["--lever", "effect_debt_pct=0.3", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
  {"brief": "311c", "name": "M1 inbound base 1%", "args": ["--lever", "effect_inflow_pct=1", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
- {"brief": "311c", "name": "M1 outbound base -1%", "args": ["--lever", "effect_inflow_pct=-1", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]}
+ {"brief": "311c", "name": "M1 outbound base -1%", "args": ["--lever", "effect_inflow_pct=-1", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
+ {"brief": "321c", "name": "S1 spending elasticity 0.7", "args": ["--lever", "effect_spend_elast=0.7", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]}
 ]

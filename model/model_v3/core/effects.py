@@ -6,7 +6,8 @@ is 0, and `runner.core_run` then calls nothing here, so a run is byte for byte w
 A rise in output is not revenue one for one: only the share `effect_asset_pass` of an output gain shows in asset values (E3: times `effect_capital_share`). Level gains: E1 `effect_level_pct` once in year 1; E2 `effect_growth_pts` a
 year, compounding; E3 `effect_productivity_pct` and E4 `effect_efficiency_pct` phased in linearly over `effect_ramp_years`. Households only: B1 `effect_base_pts` a year, M1 `effect_inflow_pct` for `effect_inflow_years` (either sign),
 T1 `effect_shock_absorb` (a share of a household's negative real return absorbed). Fund: S1 `effect_spend_share` (the replaced revenue the fund pays is smaller by this share) and `effect_debt_pct` (an inflow, percent of GDP,
-phased in over `effect_ramp_years`, added to the levy line, so to M1b). Years are 1-based; `L(0) = 0`.
+phased in over `effect_ramp_years`, added to the levy line, so to M1b); 321c: `effect_spend_elast` (default 1) the growth of the replaced revenue as e times GDP's, the exponent
+building in over the ramp (replacement.factor). Years are 1-based; `L(0) = 0`.
 """
 
 from __future__ import annotations
@@ -14,18 +15,19 @@ from __future__ import annotations
 import numpy as np
 
 SIZES = {'effect_level_pct': (-10, 10), 'effect_growth_pts': (-1, 1), 'effect_productivity_pct': (-10, 10), 'effect_efficiency_pct': (-10, 10), 'effect_base_pts': (-2, 2), 'effect_inflow_pct': (-2, 2),
-         'effect_shock_absorb': (0, 1), 'effect_spend_share': (0, 0.5), 'effect_debt_pct': (0, 1)}
+         'effect_shock_absorb': (0, 1), 'effect_spend_share': (0, 0.5), 'effect_debt_pct': (0, 1), 'effect_spend_elast': (0.5, 1.5)}
+DEFAULT = {'effect_spend_elast': 1}                 # 321c: the one lever whose "off" is 1, not 0
 HOUSEHOLD = ('effect_base_pts', 'effect_inflow_pct', 'effect_shock_absorb')
 NUM = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
 
 
 def setting(levers):
     """None when every size is 0 (the constants are then not read); else the sizes and the four constants as a dict. ValueError for a size outside its range or a constant outside [0, 1] or not a whole number of years."""
-    e = {k: levers.get(k, 0) for k in SIZES}
+    e = {k: levers.get(k, DEFAULT.get(k, 0)) for k in SIZES}
     bad = [k for k, (lo, hi) in SIZES.items() if not NUM(e[k]) or not lo <= e[k] <= hi]
     if bad:
         raise ValueError(f'effect levers out of range: {[(k, e[k], SIZES[k]) for k in bad]}')
-    if not any(e.values()):
+    if all(e[k] == DEFAULT.get(k, 0) for k in e):
         return None
     c = dict(asset_pass=levers.get('effect_asset_pass', 0.5), capital_share=levers.get('effect_capital_share', 0.4), ramp=levers.get('effect_ramp_years', 20), inflow=levers.get('effect_inflow_years', 10))
     if not all(NUM(c[k]) and 0 <= c[k] <= 1 for k in ('asset_pass', 'capital_share')) or not all(NUM(c[k]) and c[k] == int(c[k]) and c[k] >= 1 for k in ('ramp', 'inflow')):
@@ -102,12 +104,12 @@ def levy(e, net, T):
 
 
 def fund_kw(e, kw):
-    """`fs.kw(ctx)` with S1 handed to the replacement rule (`spend`); S1 needs the rule on."""
-    if e is None or not e['effect_spend_share']:
+    """`fs.kw(ctx)` with S1 and the spending elasticity (321c) handed to the replacement rule (`spend`, `elast`, `elast_ramp`); both need the rule on."""
+    if e is None or not (e['effect_spend_share'] or e['effect_spend_elast'] != 1):
         return kw
     if 'repl' not in kw:
-        raise ValueError('effect_spend_share needs the replacement rule (--fund waterfall --replacement ...): it scales the replaced revenue')
-    return {**kw, 'repl': {**kw['repl'], 'spend': e['effect_spend_share']}}
+        raise ValueError('effect_spend_share and effect_spend_elast need the replacement rule (--fund waterfall --replacement ...): they scale the replaced revenue')
+    return {**kw, 'repl': {**kw['repl'], 'spend': e['effect_spend_share'], 'elast': e['effect_spend_elast'], 'elast_ramp': e['ramp']}}
 
 
 def label(e):
