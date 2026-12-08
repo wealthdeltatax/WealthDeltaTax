@@ -11,9 +11,9 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 312c (A smooth pace rule) | 319c |
-| Agent 3 | free |  |
+| Agent 3 | 321c (Government spending that does not grow wit…) |  |
 | Agent 4 | 313c (The refund promise for the whole life of t…) |  |
-| Agent 5 | free |  |
+| Agent 5 | 317c (Coupled retirement) |  |
 | Agent 6 | 315c (Decile-specific incidence of income tax, N…) | 288c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
