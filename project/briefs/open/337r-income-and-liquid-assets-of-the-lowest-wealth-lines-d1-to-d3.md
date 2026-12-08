@@ -41,11 +41,24 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** derivation (`research/scripts/337r_d1_d3.py`, reproduces 012r D4 to D10 to the pound), note `research/notes/337r-d1-d3-income-and-liquid-assets.md` with six proposed rows I-D9i to I-D9n, the second-source cross-check, breaks and limits.
+- **Next:** 319c stage 1 enters the rows (register, `inputs.json`, checklist files) with the `base.py` change.
+- **Decisions:** the rows are in the note in register format and `inputs.md` carries a pointer, not `I-` rows: a new row changes the generated `inputs.json` and the pinned counts and hash, which the brief puts with the base change.
+- **Gotchas:** D1 net financial wealth is negative (-£5,400 a household), so it is not a liquid balance; the Resolution Foundation share (70%) disagrees with the method (94%) for D1, so the income high bounds are +63%, +42%, +25%.
+- **Resume:** none.
+- **Not run:** `standard-checks` on the pull request (started, not read, once opened); the Resolution Foundation PDF and the ONS xlsx were not opened.
+- **State:** done, branch pushed, pull request pending
+
+Change report
+- Task: 337r income and liquid assets of D1 to D3
+- Files changed: `research/notes/337r-d1-d3-income-and-liquid-assets.md` (derivation and proposed rows); `research/scripts/337r_d1_d3.py` and `research/tables/337r-d1-d3/d1_d3.json` (reproducible calculation and its output); `model-specs/inputs.md` (pointer in D9); `model-specs/lever-register.md` (evidence cell); this brief (progress block)
+- What is different now: income for D1, D2, D3 is £25,500, £31,000, £37,500 a household (low 20,400, 24,800, 30,000; high 41,600, 44,100, 47,100); net financial wealth is -£5,400, £1,200, £4,200 a household (shares -104.9%, 4.2%, 5.8% of total wealth). 319c can name an end below D3 once stage 1 enters the rows
+- New or changed interfaces: none
+- Acceptance criteria: low, central, high for D1 to D3 income and liquid assets with formula, table, cell and date: met (liquid is net financial wealth, the I-D9e to h proxy; a cash-net-of-unsecured-debt split by wealth decile could not be made from the held tables); second-source income cross-check: met in part (one share and one rank correlation from the Resolution Foundation, a different universe; disagrees by 24 points for D1); breaks, limits and what could not be checked listed: met
+- Deviations from the brief: the six rows are proposed in the note and not entered as `I-` rows in `inputs.md` (reason above); a script and a json table added under `research/`
+- Risks / follow-ups: the central income is probably low (second source); the high bound carries that. D1 liquid is negative: stage 1 of 319c needs a floor or a gross balance, the guru's call. A Round 8 correction notice (reported, not read) could move the Table 2.2 and 2.6 values
+- Instruction friction: none
+- Verification: `python3 -I project/tools/check_agent_docs.py` exit 0; `python3 -I project/tools/build_lane_plan.py --check` exit 0; the script's own assertions (workbook quartiles, 012r D4 to D10 reproduced); `standard-checks` on the pull request started, not read
+- Overview sections likely needing an update: none
+- Commit / branch: `research/337-d1-d3-income`
 <!-- progress:end -->

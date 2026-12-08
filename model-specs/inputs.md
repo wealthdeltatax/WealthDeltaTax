@@ -104,7 +104,7 @@ Columns: ID, Input (feeds), Unit, Low, Central, High, How the range was set, Sou
 4. HMRC wealth data: not retrieved; gap.
 
 ### D9: income and liquid assets by wealth band
-Bands are household total-wealth deciles from the Round 8 national distribution (decile bounds in £: D4 to 5 about 104k to 293k, D6 to 7 293k to 567k, D8 to 9 567k to 1,208k, D10 above 1,208k). Deciles 1 to 3 (below about £104k) lie under W_min and are not needed.
+Bands are household total-wealth deciles from the Round 8 national distribution (decile bounds in £: D4 to 5 about 104k to 293k, D6 to 7 293k to 567k, D8 to 9 567k to 1,208k, D10 above 1,208k). Deciles 1 to 3 (below about £104k) lie under W_min and were not needed until 319c's "all adults" end threshold. Proposed rows I-D9i to I-D9n for them (income and net financial wealth, low, central, high) are in `research/notes/337r-d1-d3-income-and-liquid-assets.md`; they enter this table, `data/input-register/inputs.json` and the checklist files with the `base.py` change in 319c.
 
 | ID | Input | Unit | Low | Central | High | How the range was set | Source | Licence and access | Coverage | In repo | Confidence |
 |---|---|---|---|---|---|---|---|---|---|---|---|
