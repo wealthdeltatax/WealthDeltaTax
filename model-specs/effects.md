@@ -34,3 +34,31 @@ Per lever and both situations: the six's and the nine's median time to replace a
 
 ## Not in
 Behaviour simulated, political durability, institutional stress, a coupled retirement rule, and any claim that an effect is real.
+
+
+## S1-spend-elasticity: the spending-growth scalar `effect_spend_elast` (brief 321c)
+**Assumed, not estimated.** 311c's S1 cut the replaced revenue by a fixed share from the first step (a level). The author's hypothesis is different: government spending does not have to grow with GDP, so the replaced revenue `b_k(t)` grows more slowly than GDP. The scalar `e` (`effect_spend_elast`, default **1**, range 0.5 to 1.5) sets the growth of `b_k`: `b_k(t) = b_k(0) (G_t / G_0)^e` with G the GDP index; with e = 1, `b_k` follows GDP one for one (today, 0 differences, bytes unchanged). With constant GDP growth of 1.57%, `b_k` grows at e times that. e below 1 is the hypothesis (spending grows slower than GDP); e above 1 is the opposite sign (the ageing and automation drift of 308c: spending rising faster than GDP).
+
+**Ramp.** The exponent builds in over `effect_ramp_years` (20): in year index t (1-based; year 1 has no growth step) the year's GDP growth ratio is raised to `1 + (e - 1) min(t / Y, 1)`, so the factor on the GDP-following base is `F(t) = prod_(s<=t) (G_s / G_(s-1))^((e - 1) min(s / Y, 1))`, `F(0) = 1`. The claimed health, welfare and pension effects take time; the ramp is a judgement (the same constant as E3, E4 and the debt line).
+
+**Where it enters.** `core/replacement.py` `Replacement`: the base receipts of every replaced tax in year t are `pct_k / 100 x F(t) x GDP_t` (the same factor for every tax, so the shares replaced, the retirement order and the weights `phi_group` do not change); `m1d` and `m1e` (percent of GDP) carry the factor. `core/effects.py` hands `elast` and the ramp to the rule as it hands S1's `spend` (`fund_kw`); it needs the replacement rule on. With e = 1 the factor is not applied (the arrays are the ones of today). It multiplies S1's `(1 - spend)`: the two both lower the replaced revenue, so they overlap (a double count if read as separate sources: S1 is a level from year 1, e a growth path).
+
+**Channels.** The author names three mechanisms. The scalar does not split them. The interest channel (lower borrowing, lower debt service) is carried by `effect_debt_pct`, a level inflow into the fund, not by e: interest is a flow the fund receives, not a part of the replaced revenue. A growth scalar is the right shape for the welfare, health and pension channels: each is a part of spending that grows with the population served and the cost per person, so its share of GDP drifts, and the effect of fewer hardships builds over years; a level cut does not describe a drift. Splitting e into the three needs data the pack does not hold (out of scope).
+
+**Size in units the author can compare.** Today's total public expenditure is 36.82% of GDP (the pack's `public_expenditure` total row, fiscal year 2019, the share the context carries). If total spending took the factor F, with constant GDP growth of 1.57% a year and the 20-year ramp, its share of GDP at year 50 and year 100 would be:
+
+| e | factor, year 50 | spending share, year 50 | factor, year 100 | spending share, year 100 |
+|---|---|---|---|---|
+| 0.5 | 0.729 | 26.9% | 0.494 | 18.2% |
+| 0.6 | 0.777 | 28.6% | 0.569 | 20.9% |
+| 0.7 | 0.828 | 30.5% | 0.655 | 24.1% |
+| 0.8 | 0.881 | 32.5% | 0.754 | 27.8% |
+| 0.9 | 0.939 | 34.6% | 0.869 | 32.0% |
+| 1 | 1.000 | 36.8% | 1.000 | 36.8% |
+| 1.1 | 1.065 | 39.2% | 1.151 | 42.4% |
+| 1.25 | 1.171 | 43.1% | 1.423 | 52.4% |
+| 1.5 | 1.371 | 50.5% | 2.024 | 74.5% |
+
+(The model applies F to the six and the nine taxes' receipts, not to total spending; the table reads e as the drift of the whole of spending, to compare with evidence.)
+
+**Zero equals today.** e = 1 is the default and `setting` returns None when every other lever is 0 as well; a run with e = 1 and another lever on changes only the other lever's effect. Break-evens, the gap (payers' wealth growth against the growth of the replaced revenue) and the package are the study's (`results/effects-spending/`).
