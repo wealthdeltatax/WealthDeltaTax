@@ -1,6 +1,6 @@
 # 315: Decile-specific incidence of income tax, NICs and VAT; and the visible-majority benchmark
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 2
@@ -40,7 +40,7 @@ Behavioural response, the joint income-by-wealth work, rebates for the worse off
 - **Decisions:** all three taxes are in the ETB (no fallback kept); employer NICs by wages and salaries, added to the employee line; suppressed cell = 0; shares to two decimals, divided by their sum; `half` kept byte-equal and `maj50` added beside a gross reading, because the stored `half` already nets the WDT.
 - **Gotchas:** shallow clone makes `build_gbr.py` rewrite `retrieved` dates in `manifest.json` (restored by hand); the merge conflict in the tripwire baseline was resolved by taking main's and re-pinning inputs, pack tree and levers.
 - **Not run:** tests locally (Actions only).
-- **State:** S3 done; standard checks on the PR.
+- **State:** done
 <!-- progress:end -->
 
 ```
