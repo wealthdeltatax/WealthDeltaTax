@@ -1037,3 +1037,7 @@ Opening reserve 0.5% of year-1 GDP; named descents start at £10m; the governmen
 ## 2026-12-08 337r reassigned to agent 2
 
 OpenAI could not complete 337r (no held workbooks or shell; note OA-20261208-16, which supplied published cross-checks and the caveats). Author: agent 2 takes 337r before continuing 319c. 319c's Needs stays 337r (same agent, in order). The `base.py` change is stage 1 of 319c after 337r merges.
+
+## 2026-12-08 333c and 334c retired
+
+PRs 103 and 106 merged on green. 333c (signed effects): the three bounded levers now take negative sizes; `waterfall.py` unchanged; `core/replacement.py` edited outside Touches (spend from -0.5), accepted. Known limitation: a negative S1d can exceed a year's receipts under the `credited` or `tranche` levy; the unchanged waterfall adds the excess to the next year's refunds due, paid from S then L; booking it as a cost broke the fund's budget identity, so it was reverted. A T1 at or below -1 refuses a drawn loss of -100% once amplified (a loss of 50% at T1 -1). Follow-up: `effect_note` in `levers.json` still states the old ranges (a note fix). 334c: the writer and its reader test; the dry run (tiny point) writes all five files and equals a direct run of the same point and seed; per-path scalars enter as running values by year; the fan's bloc, half and maj50 are the six's. 288c's gate is now 313c, 319c and 336c; 334c's skip label for T1, S1 and S1d negative can go.

@@ -11,9 +11,9 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 337r (Income and liquid assets of the lowest wea…) | 319c |
-| Agent 3 | 333c (Signed effects) | 336c |
+| Agent 3 | 336c (Excess release) |  |
 | Agent 4 | 313c (The refund promise for the whole life of t…) |  |
-| Agent 5 | 334c (The final-run writer) |  |
+| Agent 5 | free |  |
 | Agent 6 | 335c (Why the lowest wealth lines grow 3.2 to 6.…) | 288c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
@@ -28,6 +28,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-08: 333c merged (PR 103) and 334c merged (PR 106), retired. 333c: T1, S1 and S1d accept negative sizes (T1 -1 to 1, S1 -0.5 to 0.5, S1d -1 to 1; defaults 0); a T1 that amplifies a loss to -100% or worse is refused; a negative S1d under `credited` or `tranche` can exceed the year's receipts and the excess is added to next year's refunds due (known limitation). 334c: the final-run writer `out/final_run.py` writes `point.json`, `fan.csv`, `ribbons.csv`, `cube.csv`, `levers.csv` to the contract; a tiny dry run in `results/final-run-dry/` equals a direct run (`equality.json`).
 - 2026-12-08: 317c merged (PR 102) and retired: `threshold_path: triggered` (the threshold steps down only when the retirement milestone is met; a fixed point over whole runs, at most 20 passes). In (a) coupling cuts fund failure from 60-73% to 34-45% and political failure from 68-70% to 21-35%, at a cost in time (end threshold median year 76-89 at dwell 1, 116-122 at dwell 5; the six 80-86 years against 41-52 decoupled); in (b) it is no worse. It never stalls within 300 years. The fund-floor condition did nothing.
 - 2026-12-08: 321c merged (PR 101) and retired: lever `effect_spend_elast` e (default 1, range 0.5 to 1.5, assumed, never estimated). The six do not move with e (they are bound by the pace floor); the nine in (a) move a lot: never share 19.5% at e 1, 10% at e 0.85, 5% at e 0.76, 40% at e 1.27; in (b) the nine are already at 0% never at e 1. Spending would have to grow about 15% slower than GDP to halve the nine's tail in (a).
 - 2026-12-08: 315c merged (PR 100) and retired: `incidence: etb` (ONS Effects of Taxes and Benefits shares; default `proportional`) moves little: the bloc 0 to 2 points, the five households' verdicts at the 150,000 base cell not at all (13 of 1,600 comparisons change, all with the nine retired in (b)); the six do not move. `maj50` equals the stored M16 `half` array for array; it first passes 50% of households at year 62 (a) and 37 (b) fixed, but does not hold (96 to 98% of paths that pass fall back).

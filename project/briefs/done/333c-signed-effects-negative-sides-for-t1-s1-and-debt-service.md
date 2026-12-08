@@ -1,6 +1,6 @@
 # 333: Signed effects: let T1, S1 and the debt-service lever go negative
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 1
@@ -43,7 +43,7 @@ None.
 - **Gotchas:** `test_effects.py` is at 149 of 150 lines, so the new tests are in `test_effects_signed.py`.
 - **Resume:** `gh run list --branch code/333-signed-effects`
 - **Not run:** lever smoke and tripwire (skipped after the model suite failed).
-- **State:** NEEDS THE AUTHOR
+- **State:** done
 <!-- progress:end -->
 
 Change report

@@ -1,6 +1,6 @@
 # 334: The final-run writer: write the files the presentation reads, proved on a small dry run
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 3
@@ -46,7 +46,7 @@ None.
 - **Gotchas:** none.
 - **Resume:** nothing left in the brief.
 - **Not run:** `test_final_run.py` and the model suite, `tests/project`, tripwire: on the pull request's `standard-checks`, started, not read. `timing-check` not dispatched: no model code changed.
-- **State:** done, waiting for standard-checks
+- **State:** done
 <!-- progress:end -->
 
 ```
