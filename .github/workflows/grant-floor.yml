@@ -17,7 +17,7 @@ jobs:
     with:
       brief: 316c
       role: ${{ inputs.by || 'code' }}
-      driver: results/grant-floor/run.py --workers {nproc} --smoke --out out
+      driver: results/grant-floor/run.py --workers {nproc} --out out
       tables: results/grant-floor/tables.py out
       out_dir: out
       artifact: grant-floor-results
