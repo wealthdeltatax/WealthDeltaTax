@@ -13,7 +13,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent 2 | 319c (The threshold map) |  |
 | Agent 3 | 336c (Excess release) |  |
 | Agent 4 | 339c (Promise regimes) |  |
-| Agent 5 | 318c (What "worse off" looks like in cash) |  |
+| Agent 5 | free |  |
 | Agent 6 | 338c (Lines that keep their place in the wealth…) | 288c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
