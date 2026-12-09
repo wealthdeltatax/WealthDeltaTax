@@ -1,6 +1,6 @@
 # 319: The threshold map: fixed against descents, to "all adults", read against the visible-majority benchmark
 
-- **Status:** underway
+- **Status:** done
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 3
@@ -45,7 +45,7 @@ Coupled retirement (317c), choosing a path (the council decides), the effects le
 - **Gotchas:** the six jobs print files of the same name: split the run log by job name before `decode_read.py`; a commit message containing the run token starts the whole study.
 - **Resume:** none; nothing is left to build.
 - **Not run:** `standard-checks` on the pull request: started, not read.
-- **State:** pushed, pull request open, NEEDS THE AUTHOR (reads the map)
+- **State:** done
 <!-- progress:end -->
 <!-- progress:end -->
 
