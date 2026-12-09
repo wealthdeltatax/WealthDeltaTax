@@ -1,6 +1,6 @@
 # 316: The late claim and a floor on the government grant
 
-- **Status:** review
+- **Status:** done
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2
@@ -36,7 +36,7 @@ Refunds (313c), the early refund backstop, how a grant is legislated.
 - **Decisions:** promise floor off (313c: no c holds); opening reserve at 310c's `g100`; rules have cooperation on. Variant cost rule not run: needs a lever.
 - **Gotchas:** an earlier full run (48239023819, 48240365253) held 100 years, because the driver did not set the horizon as 313c's main does; fixed, rerun. 310c and 313c `g100`/`g50` use cooperates false (grant 0).
 - **Not run:** model suite and tripwire: no model code touched (standard-checks on the pull request, not read).
-- **State:** done, waiting for the pull request
+- **State:** done
 <!-- progress:end -->
 
 ```

@@ -1,6 +1,6 @@
 # 339: Promise regimes: a government backstop, an early refund cap and the qualified promise
 
-- **Status:** ready
+- **Status:** underway
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3
