@@ -45,10 +45,31 @@ def check(cfg):
     """(design, n, o, cap) with the defaults filled in; ValueError outside the options."""
     cfg = dict(cfg or {})
     cfg.pop('gov', None)                                                              # 304c: the government's part of the running cost is read by waterfall_fund
+    cfg.pop('regime', None)                                                           # 339c: the promise regime (`regime`) is read by waterfall_fund
     x = {k: cfg.pop(k, v) for k, v in EXTRA.items()}
     if x['n'] < 0 or x['o'] < 0:
         raise ValueError(f'waterfall n and o must not be negative: {x}')
     return fd.check(cfg), float(x['n']), float(x['o']), bool(x['cap'])
+
+
+def regime(levers):
+    """339c: the lever `promise_regime`. None for `rule` (default: today's rule, nothing changes). `backstop`: the government pays a refund the fund cannot (after S, then L) up to `promise_ceiling` (b, % of GDP a year, a number above 0 or "unlimited"), a claim on the fund repaid from the
+    surplus above S* + L*. `capped`: the year's refund claim is paid up to q (`promise_q`) times the year's levy receipts (`promise_cap_form` levy) or the share q of it (share, q at most 1); the rest is deferred (`promise_defer` true) or lost (false)."""
+    m = levers.get('promise_regime', 'rule')
+    b, q, form, defer = levers.get('promise_ceiling', 'unlimited'), levers.get('promise_q', 1.0), levers.get('promise_cap_form', 'levy'), levers.get('promise_defer', True)
+    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+    if m not in ('rule', 'backstop', 'capped') or (m == 'backstop' and not (b == 'unlimited' or (num(b) and b > 0))) or (m == 'capped' and not (num(q) and q > 0 and form in ('levy', 'share') and isinstance(defer, bool) and not (form == 'share' and q > 1))):
+        raise ValueError(f'promise_regime is rule, backstop or capped; promise_ceiling a number above 0 or "unlimited"; promise_q above 0 (at most 1 for the share form); promise_cap_form levy or share; promise_defer true or false: {m!r} {b!r} {q!r} {form!r} {defer!r}')
+    return None if m == 'rule' else dict(mode=m, ceil=None if b == 'unlimited' else float(b)) if m == 'backstop' else dict(mode=m, q=float(q), form=form, defer=defer)
+
+
+def attach(kw, rg):
+    """339c: the `fund_switches.kw` arguments with the regime handed to the waterfall; `kw` itself when the regime is off."""
+    if rg is None:
+        return kw
+    if 'waterfall' not in kw:
+        raise ValueError('promise_regime backstop or capped needs the waterfall fund (--fund waterfall)')
+    return {**kw, 'waterfall': {**kw['waterfall'], 'regime': rg}}
 
 
 def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_share=0.0, unfilled_after=90, led=None, swap56=False, A=None, S0=0.0, L0=0.0):
@@ -72,6 +93,12 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     z = lambda: np.zeros((T, P))
     rc = {k: z() for k in ('S', 'L', 'Lt', 'cap', 'due', 'paidS', 'paidL', 'unpaid', 'dL_refund', 'dL_S', 'dL_repl', 'dL_plan', 'carried_paid', 'cost_paid', 'cost_unpaid', 'cost_due', 'gov_grant', 'gov_claim', 'D', 'repl_paid', 'unmet', 'surplus', 'release', 'extra_used', 'L_above')}
     S, L, U, Uo = np.zeros(P) + S0, np.zeros(P) + L0, np.zeros(P), np.zeros(P)
+    rg = (cfg or {}).get('regime')                                                    # 339c: None (rule), or dict(mode backstop | capped, ...) with the year's levy receipts `levy` (T, P) added by revenue.revenue
+    bk, cp = bool(rg) and rg['mode'] == 'backstop', bool(rg) and rg['mode'] == 'capped'
+    if bk and (not cap_on or (rg['ceil'] is not None and gdp is None)):
+        raise ValueError('the backstop is repaid from the surplus above S* + L* (cap true) and a ceiling is a share of GDP (gdp given)')
+    rs = {k: z() for k in ('gov_draw', 'gov_debt', 'gov_repaid', 'claim_paid', 'deferred', 'claim_lost')} if rg else {}   # 339c records, only with a regime
+    Dq, GD = np.zeros(P), np.zeros(P)                                                 # the deferred refund claims, the government's claim on the fund (the backstop's draw not yet repaid)
     ev = {k: np.zeros(P, int) for k in EVENTS}
     evn = {k: np.zeros(P, int) for k in EVENTS}
     evf = {k: np.zeros((T, P), bool) for k in EVENTS}
@@ -80,10 +107,18 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     for t in range(T):
         S, L = S * (1.0 + r[t]), L * (1.0 + r[t])                                         # the year's return revalues the opening balances: not cash, so a loss cannot make the year's cash negative
         S0t, L0t = S, L                                                                   # the running-cost base: assets at the start of the year, after the revaluation, before refunds
-        due = ref[t] + U                                                                  # 1: refunds, gross and first; S, then L
+        refc, lost, gd = ref[t], np.zeros(P), np.zeros(P)                                 # 339c capped: the part of the year's claim (and of the deferred) payable this year
+        if cp:
+            avail = ref[t] + Dq
+            refc = np.minimum(avail, rg['q'] * rg['levy'][t]) if rg['form'] == 'levy' else rg['q'] * ref[t] + Dq
+            Dq, lost = (avail - refc, lost) if rg['defer'] else (np.zeros(P), avail - refc)
+        due = refc + U                                                                    # 1: refunds, gross and first; S, then L
         pS = np.minimum(np.maximum(S, 0.0), due)
         pL = np.minimum(L, due - pS)
         S, L, U1 = S - pS, L - pL, due - pS - pL                                          # U1: unpaid after S and L, the fund failure
+        if bk:                                                                            # 339c backstop: the government pays what S and L cannot, up to its ceiling; a claim on the fund
+            gd = U1 if rg['ceil'] is None else np.minimum(U1, rg['ceil'] / 100.0 * gdp[t])
+            U1, GD = U1 - gd, GD + gd
         s1 = S                                                                            # S after step 1: empty here is the L backstop at work, a flag and not a failure
         c = rec[t].copy()                                                                 # 2: gross receipts (taxes and levy); a carried refund is paid from them first
         pU = np.minimum(c, U1)
@@ -125,7 +160,10 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         else:
             pay, rL, unmet = replace(); refill()
         C = Snt + Lt
-        planned, extra = hook.after(t, c, S, L, np.maximum(0.0, S + L + c - C) if cap_on else c, Snt, Lt)      # 7 is 208c's; the planned draw is cash, then L, recorded apart
+        sur = np.maximum(0.0, S + L + c - C) if cap_on else c
+        if bk:
+            sur = sur - np.minimum(sur, GD)                                           # the surplus the cuts may use is what is left after the government's claim
+        planned, extra = hook.after(t, c, S, L, sur, Snt, Lt)      # 7 is 208c's; the planned draw is cash, then L, recorded apart
         pp = np.minimum(c, planned)
         c, pl = c - pp, np.minimum(L, planned - pp)
         L = L - pl
@@ -139,6 +177,8 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
             L = L + c
         c = np.zeros(P)
         used = np.minimum(extra, X if cap_on else held)
+        rep = np.minimum(GD, np.maximum(X - used, 0.0)) if bk else 0.0                    # 339c: the claim is repaid from the surplus above the cap, ahead of release, never from the refund budget
+        GD = GD - rep
         if not cap_on:
             L = np.maximum(L - used, 0.0)
         live = A[t] > 0
@@ -154,10 +194,12 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
             evf[k][t] = m
         viol += cap_on & (S + L > C + TOL)
         for k, v in dict(S=S, L=L, Lt=Lt, cap=C, due=due, paidS=pS, paidL=pL, unpaid=U1, carried_paid=pU, dL_refund=pL, dL_S=tS, dL_repl=rL, dL_plan=pl, cost_paid=po + qL, cost_unpaid=Uo, cost_due=cost, gov_grant=grant, gov_claim=claim, D=D, repl_paid=pay + rL, unmet=unmet,
-                         surplus=X + held, release=X, extra_used=used, L_above=np.maximum(L - Lt, 0.0)).items():
+                         surplus=X + held, release=X - rep, extra_used=used, L_above=np.maximum(L - Lt, 0.0)).items():
             rc[k][t] = v
+        for k, v in (dict(gov_draw=gd, gov_debt=GD, gov_repaid=rep, claim_paid=refc, deferred=Dq, claim_lost=lost).items() if rg else ()):
+            rs[k][t] = v
     out = {**rc, 'stock': rc['S'] + rc['L'], 'A': A, 'S_target': st, 'L_target': rc['Lt'], 'rr': r, 's_fill': s_fill, 'l_fill': l_fill, 'fill': both, 'unfilled': (both == 0) | (both > unfilled_after),
-           'cap_violations': viol, 'design': d, 'n': n, 'o': o, 'cap_on': cap_on}
+           'cap_violations': viol, 'design': d, 'n': n, 'o': o, 'cap_on': cap_on, **rs}
     out.update({f'{k}_year': v for k, v in ev.items()}, **{f'{k}_n': v for k, v in evn.items()}, **{f'{k}_flag': v for k, v in evf.items()})
     return out
 

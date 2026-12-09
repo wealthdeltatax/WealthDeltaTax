@@ -25,5 +25,9 @@
  {"brief": "333c", "name": "S1 spending response -0.2", "args": ["--lever", "effect_spend_share=-0.2", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
  {"brief": "333c", "name": "S1 borrowing cost -0.3% of GDP", "args": ["--lever", "effect_debt_pct=-0.3", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
  {"brief": "333c", "name": "S1 borrowing cost -1% of GDP, tranche levy", "args": ["--lever", "effect_debt_pct=-1", "--lever", "corporate_levy=tranche", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
- {"brief": "313c", "name": "promise floor cover 1", "args": ["--lever", "promise_cover=1", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]}
+ {"brief": "313c", "name": "promise floor cover 1", "args": ["--lever", "promise_cover=1", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
+ {"brief": "339c", "name": "promise rule k 3, cover 1", "args": ["--lever", "promise_cover=1", "--lever", "promise_k=3", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
+ {"brief": "339c", "name": "promise backstop ceiling 2", "args": ["--lever", "promise_regime=backstop", "--lever", "promise_ceiling=2", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
+ {"brief": "339c", "name": "promise capped levy q 1 deferred", "args": ["--lever", "promise_regime=capped", "--lever", "promise_q=1", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
+ {"brief": "339c", "name": "promise capped share 0.5 lost", "args": ["--lever", "promise_regime=capped", "--lever", "promise_cap_form=share", "--lever", "promise_q=0.5", "--lever", "promise_defer=false", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]}
 ]
