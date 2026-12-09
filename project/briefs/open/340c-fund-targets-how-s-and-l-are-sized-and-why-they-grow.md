@@ -45,11 +45,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** S1: driver `results/fund-targets/run.py`, `tables.py`, caller `.github/workflows/fund-targets.yml`. No model change: `waterfall_fund` already returns S (`S_short` in the view), L, the targets, A, D, the event flags and `dL_S`. A local smoke run (20 paths, 100 years, both situations) wrote and read all series. S2 run pushed with `[run]`.
+- **Next:** read the run (`gh run view <id> --log > run.log`, `python -I project/tools/decode_read.py run.log outdir`); write `results/fund-targets/report.md` with the one-page description of A, S*, L*, cap, release and the waterfall order (line numbers of `core/waterfall.py` and `core/fund_design.py`), the five points, and the change report here; PR via `gh api`.
+- **Decisions:** the author's point as 319c ran it (reserve 0.5%, government grant 20 years, carry on, etb), fixed path, levy N 3, 2, 1 x `persons` and `cohort`, three seeds 20261118 to 20261120 (319c's), 200 paths, 300 years. "S short" is counted after S first filled (the opening years are the fill); the all-years figures are printed beside. The run's own record gives n, o, s, l: n is 3 in the run (the brief's formula L* = max(3 A, n (D + Delta)) has n 3 at this point), o 20.
+- **Gotchas:** the view's `S` is the whole stock (S + L); the short reserve is `S_short`. Payers' wealth is `run['wbase']` (the wealth of the payers at the start of the year, bn); all wealth is `fl['w0']` weighted by `fl['wt']` times adults.
+- **Resume:** branch `code/340c-fund-targets`.
+- **Not run:** the study (started, not read). Nothing else needed: no model code touched.
+- **State:** wip
 <!-- progress:end -->
