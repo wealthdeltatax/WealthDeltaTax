@@ -261,8 +261,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "" },
-    { id: "3", name: "Agent 3", note: "320c (The reserve targets as the council's pace…)" },
+    { id: "2", name: "Agent 2", note: "320c (The reserve targets as the council's pace…)" },
+    { id: "3", name: "Agent 3", note: "" },
     { id: "4", name: "Agent 4", note: "339c (Promise regimes)" },
     { id: "5", name: "Agent 5", note: "288c (The headline baseline run and the headline…)" },
     { id: "6", name: "Agent 6", note: "340c (Fund targets)" },
@@ -275,7 +275,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // plan:start
   var B = [
     { id: "288c", lane: "5", at: 0, len: 2, st: "hold", t: "The headline baseline run and the headline table (the numbers the first paper opens with)", needs: [{ id: "339c" }, { id: "340c" }, { id: "341c" }], why: "One baseline, a map and not a forecast: the grounded case (a pure continuation of today's data, every effect at zero), with situations (a) and (b) as the band ((b) the author's closer match to current UK reinvestment, the central reading; (a) the cautious bound).", files: "results/headline/ (new), results/final-run/ (new run folder…" },
-    { id: "320c", lane: "3", at: 0, len: 2, st: "review", t: "The reserve targets as the council's pace lever", needs: [], why: "The author's question: the reserves grow with GDP, is that necessary, and is their growth rate a lever the council can pull to speed tax replacement?", files: "model-specs/reserve-targets.md (new), results/reserve-target…" },
+    { id: "320c", lane: "2", at: 0, len: 2, st: "under", t: "The reserve targets as the council's pace lever", needs: [], why: "The author's question: the reserves grow with GDP, is that necessary, and is their growth rate a lever the council can pull to speed tax replacement?", files: "model-specs/reserve-targets.md (new), results/reserve-target…" },
     { id: "339c", lane: "4", at: 0, len: 3, st: "under", t: "Promise regimes: a government backstop, an early refund cap and the qualified promise", needs: [], why: "313c found that no coverage floor `promise_cover` c in {0.5 to 2} holds the refund promise in the 54 of 72 cells where today's rule fails: 15% of paths in (a) (peak unpaid refund 2.2 to 6.0% of GDP at the median, up to 65.5% at the worst path, runs up to 25 years) and 0.1% in (b).", files: "model/model_v3/core/waterfall.py, core/kernel.py, core/repla…" },
     { id: "340c", lane: "6", at: 0, len: 2, st: "ready", t: "Fund targets: how S and L are sized, how often S is short, and why L grows to multiples of GDP", needs: [], why: "The author's principle (2026-12-09): S is sized to guarantee refunds and should rarely if ever run dry; L is the leftovers that stabilise government income where possible.", files: "results/fund-targets/ (run, tables, report), a workflow; no…" },
     { id: "341c", lane: "G", at: 0, len: 3, st: "ready", t: "Wealth growth anchored to the evidence rate", needs: [], why: "338c holds the lowest lines to the household arm's own aggregate wealth growth, which is 3.24% a year in (a) and 4.92% in (b) over 100 years, against GDP at 1.57%.", files: "model/model_v3/core/arm.py (or the hook), levers.json, lever…" },

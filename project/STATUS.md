@@ -10,8 +10,8 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | free |  |
-| Agent 3 | 320c (The reserve targets as the council's pace…) |  |
+| Agent 2 | 320c (The reserve targets as the council's pace…) |  |
+| Agent 3 | free |  |
 | Agent 4 | 339c (Promise regimes) |  |
 | Agent 5 | 288c (The headline baseline run and the headline…) |  |
 | Agent 6 | 340c (Fund targets) |  |
