@@ -1,6 +1,6 @@
 # 320: The reserve targets as the council's pace lever
 
-- **Status:** underway (revived by the author 2026-12-09; PR 115)
+- **Status:** done
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2
@@ -39,7 +39,7 @@ The cap's design, a new fund structure, the coupled retirement rule, the effects
 - **Gotchas:** the first standard-checks was red on the brief header (status word, agent) and a stale lane plan: fixed. I ran the new tests, the tripwire and a smoke of the driver by hand before reading AGENTS.md rule 1 (passed).
 - **Resume:** `gh run list --branch code/320-reserve-targets`
 - **Not run:** standard-checks on the final commit, started, not read.
-- **State:** done, waiting for standard-checks
+- **State:** done (merged, retired by the guru 2026-12-09)
 <!-- progress:end -->
 
 ## Change report

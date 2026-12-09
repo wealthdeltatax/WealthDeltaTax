@@ -2,7 +2,7 @@
 
 - **Status:** hold; released by the guru when all six Needs are merged (the author wants as few headline runs as possible and accepts the delay)
 - **Agent:** 5
-- **Needs:** 339c, 340c, 341c
+- **Needs:** 341c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-05

@@ -1,6 +1,6 @@
 # 340: Fund targets: how S and L are sized, how often S is short, and why L grows to multiples of GDP
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 2
@@ -51,7 +51,7 @@ None.
 - **Gotchas:** the view's `S` is the whole stock; `S_short` is S. `meta.json` of the two situations has one name: the log printed one (situation b); both are in the artifacts; the figures are in `tables_a.md` and `tables_b.md`.
 - **Resume:** branch `code/340c-fund-targets`.
 - **Not run:** no model code touched; the tripwire passes locally. The levy's own share of A was not recorded.
-- **State:** done
+- **State:** done (merged, retired by the guru 2026-12-09)
 <!-- progress:end -->
 
 ```

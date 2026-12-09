@@ -1,6 +1,6 @@
 # 339: Promise regimes: a government backstop, an early refund cap and the qualified promise
 
-- **Status:** review (the study is read; the report awaits the author, who frames the choice among the three)
+- **Status:** done
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3
@@ -50,7 +50,7 @@ None.
 - **Gotchas:** runner `_core_pass` passed a fresh `fs.kw(ctx)` to revenue, which dropped 313c's cover from the runner path (the 313c study used its own call); now `kw`. Tests run on Actions only. `levers_sha256` re-pinned (ed832e00).
 - **Resume:** `git log origin/main..HEAD`; read run 48284502754 and the PR's `standard-checks`.
 - **Not run:** every test (Actions only); standard-checks on the PR after the last pushes not read; `tables.py` was run locally on the sha256-verified `runs.jsonl` (read.yml run 48381853531), not on Actions, because the Actions tables step failed (KeyError p90, fixed).
-- **State:** study read (run 48284502754, commit f1056d9, 216 jobs, 0 errors); report, tables, meta.json and the cap-false backstop fix on branch code/339-promise-regimes-study (new PR: PR 109 merged before the study); PR open
+- **State:** done (merged, retired by the guru 2026-12-09)
 <!-- progress:end -->
 
 ### Change report
