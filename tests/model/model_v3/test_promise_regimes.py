@@ -79,10 +79,10 @@ def test_R6_the_multi_year_liability_is_the_forward_sum_and_k_one_is_today():
     assert np.allclose(rp.ahead(L, 2)[:, 0], [3, 6, 12, 8]) and np.allclose(rp.ahead(L, 9)[:, 0], [15, 14, 12, 8])
     gdp = np.full((5, 2), 1000.0)
     with pytest.raises(ValueError, match='cover above 0'):
-        rp.Replacement({'a': 10.0}, gdp, dict(n_one=1, k=3, cover=0.0))
+        rp.Replacement({'a': 10.0}, gdp, dict(n_one=1, ahead=3, cover=0.0))
     with pytest.raises(ValueError, match='whole number'):
-        rp.Replacement({'a': 10.0}, gdp, dict(n_one=1, k=0, cover=1.0))
-    assert rp.Replacement({'a': 10.0}, gdp, dict(n_one=1, k=3, cover=1.0)).spec['k'] == 3 and rp.Replacement({'a': 10.0}, gdp, dict(n_one=1)).spec['k'] == 1
+        rp.Replacement({'a': 10.0}, gdp, dict(n_one=1, ahead=0, cover=1.0))
+    assert rp.Replacement({'a': 10.0}, gdp, dict(n_one=1, ahead=3, cover=1.0)).spec['ahead'] == 3 and rp.Replacement({'a': 10.0}, gdp, dict(n_one=1)).spec['ahead'] == 1
 
 
 def test_R7_the_runner_reads_promise_k():

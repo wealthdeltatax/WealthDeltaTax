@@ -270,7 +270,7 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None):
     if ctx.promise and 'repl' not in kw:
         raise RunnerError('promise_cover > 0 gates the replacement rule: it needs --fund waterfall with the replacement')
     if ctx.promise:
-        kw['repl'] = {**kw['repl'], 'cover': ctx.promise['cover'], 'k': ctx.promise.get('k', 1)}
+        kw['repl'] = {**kw['repl'], 'cover': ctx.promise['cover'], 'ahead': ctx.promise.get('k', 1)}
     kw = wf.attach(kw, ctx.regime)
     h, ms = int(theta['I-D14e']), theta['I-D8a']
     r = rv.revenue(run, ctx.gdp0, ef.levy(ctx.eff, lv.net(ctx.levy, theta, g, gdp_g), T), ctx.rec, g, ctx.exp, c, int(theta['I-D14d']), ms, ms, h, ar.safe(T, P), theta['I-D14f'] / 100, eta=(eta := fsw.tax_eta(ctx)), fl=fl, **ef.fund_kw(ctx.eff, kw))

@@ -451,7 +451,7 @@ def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horiz
     if eta and repl is not None:
         raise ValueError('retired_tax_wealth with repl: the replacement rule is not yet fed the wealth-following receipts (a later brief); set one')
     rpl = None if repl is None else rp.Replacement({**rec, **repl['bases']}, gdp, {'n': wf.check(waterfall)[1], **repl})     # E3 reads the waterfall's n
-    if rpl is not None: rpl.liab = rp.ahead(run.get('claim'), rpl.spec['k'])                                     # 313c: the liability series the coverage gate reads (None unless promise_cover > 0)
+    if rpl is not None: rpl.liab = rp.ahead(run.get('claim'), rpl.spec['ahead'])                                     # 313c: the liability series the coverage gate reads (None unless promise_cover > 0)
     wcfg = dict(waterfall or {})                                                         # 213c: the waterfall fund on gross receipts and gross refunds, off by default; `hook` is 208c's interface
     if 'regime' in wcfg:
         wcfg['regime'] = dict(wcfg['regime'], levy=lev)                                  # 339c: the capped promise reads the year's levy receipts
