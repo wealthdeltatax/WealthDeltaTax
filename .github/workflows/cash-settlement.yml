@@ -17,7 +17,7 @@ jobs:
     with:
       brief: 318c
       role: ${{ inputs.by || 'code' }}
-      driver: results/cash-settlement/run.py --workers {nproc} --smoke --out out
+      driver: results/cash-settlement/run.py --workers {nproc} --out out
       tables: results/cash-settlement/tables.py out
       out_dir: out
       artifact: cash-settlement-results
