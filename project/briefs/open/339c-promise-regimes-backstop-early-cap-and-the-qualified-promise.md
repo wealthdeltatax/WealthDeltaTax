@@ -44,11 +44,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** S1 code: `waterfall.regime/attach` + backstop and capped steps, `replacement.ahead` + `k`, runner lever reads, levers.json, 4 smoke rows, tests/model/model_v3/test_promise_regimes.py, spec model-specs/promise-regimes.md, levers_sha256 re-pinned.
+- **Next:** S2 driver results/promise-regimes/run.py + tables.py + workflow promise-regimes.yml; S3 report, change report.
+- **Decisions:** multi-year rule = forward sum of the walk's claim (foresight, labelled); backstop repaid from surplus above S*+L*; capped has levy and share forms, deferred or lost.
+- **Gotchas:** runner `_core_pass` passed a fresh `fs.kw(ctx)` to revenue, dropping 313c's cover; now `kw`. Tests run on Actions only.
+- **Resume:** `git log origin/main..HEAD`; continue from Next.
+- **Not run:** all tests and the study (Actions only).
+- **State:** S1 in progress
 <!-- progress:end -->

@@ -26,7 +26,7 @@ from __future__ import annotations
 
 import numpy as np
 
-DEFAULT = dict(m=None, x=0.05, p=0.75, theta=1.0, extra='E1', phase='sequential', n_one=6, n=0.0, order='parallel', pace='pounds', carry=False, spend=0.0, elast=1.0, elast_ramp=20, cover=0.0)
+DEFAULT = dict(m=None, x=0.05, p=0.75, theta=1.0, extra='E1', phase='sequential', n_one=6, n=0.0, order='parallel', pace='pounds', carry=False, spend=0.0, elast=1.0, elast_ramp=20, cover=0.0, k=1)
 CASES = ('E0', 'E1', 'E2', 'E3')
 ORDERS, PACES = ('parallel', 'ascending'), ('pounds', 'share')
 TOL = 1e-9
@@ -57,6 +57,8 @@ def check(spec, names):
         raise ValueError('n (years of replacement demand L must hold) is not negative')
     if s['cover'] < 0:
         raise ValueError('cover (313c promise_cover, the refund reserve as a multiple of the liability a step must leave) is not negative; 0 is off')
+    if isinstance(s['k'], bool) or s['k'] != int(s['k']) or s['k'] < 1 or (s['k'] > 1 and s['cover'] <= 0):
+        raise ValueError(f"k (339c, the years of reference falls the reserve covers) is a whole number from 1 and needs cover above 0 when over 1, not {s['k']!r}")
     if not -0.5 <= s['spend'] < 1.0:
         raise ValueError(f"spend (311c, the share of the replaced revenue government spending falls by; below 0 it rises, 333c) lies in [-0.5, 1), not {s['spend']!r}")
     if not 0.0 < s['elast'] <= 2.0 or int(s['elast_ramp']) != s['elast_ramp'] or s['elast_ramp'] < 1:
@@ -70,6 +72,14 @@ def factor(gdp, e, ramp):
         return None
     ex = ((e - 1.0) * np.minimum(np.arange(1, gdp.shape[0]) / float(ramp), 1.0))[:, None]
     return np.vstack([np.ones((1, gdp.shape[1])), np.cumprod((gdp[1:] / gdp[:-1]) ** ex, axis=0)])
+
+
+def ahead(liab, k):
+    """339c: the liability the reserve must cover over the next k years: per year t the sum of `liab` over years t to t + k - 1 (cut at the horizon). The walk's series does not depend on the fund, so it is known ahead (foresight, labelled). `liab` itself at k = 1 (today: bits unchanged) or None."""
+    if liab is None or k == 1:
+        return liab
+    c, i = np.vstack([np.zeros((1, liab.shape[1])), np.cumsum(liab, axis=0)]), np.arange(liab.shape[0])
+    return c[np.minimum(i + int(k), len(i))] - c[i]
 
 
 class Replacement:
