@@ -462,7 +462,7 @@ def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horiz
         fund(wdt + lev, E_pct / 100.0 * gdp, g, ms, ml, a_window, safe, safe_share, unfilled_after, led) if design is None else \
         fd.fund_view(fd.capped_fund(wdt + lev, g, design, -run['refund'], safe, safe_share, unfilled_after, led))      # 207c: the capped fund, off by default; the household ledger is refused there
     S, Sp = f['S'], np.vstack([np.zeros((1, P)), f['S'][:-1]])
-    m1a, m1b, m1c = 100 * wdt / gdp, np.broadcast_to(np.asarray(lv['net'], float), (T, P)).copy(), 100 * (Sp * f['rr'] - (S - Sp)) / gdp
+    m1a, m1b, m1c = 100 * wdt / gdp, np.broadcast_to(np.asarray(lv['net'], float), (T, P)).copy(), 100 * (Sp * f['rr'] - (S - Sp) - f.get('rebate', 0.0)) / gdp      # 336c: a rebate goes back to the payers, so it is not relief
     relief = m1a + m1b + m1c
     if eta:                                                                              # 209c: some retired taxes follow household wealth, read from the walk's line flows `fl`
         rec = follow(rec, eta, fl, gdp0, gdp)

@@ -78,6 +78,7 @@ class Ctx:
     order: object = None    # fund_switches.order (276c): None, the replacement rule's parallel order
     levy: object = None; thr: object = None; gov: object = None   # gov: fund_switches.cost (304c): None, the fund pays its own running cost | levy.setting (284c): None, M1b is I-D7a every year; else {'tau'}, the credited levy | threshold.setting (298c): None, a fixed threshold
     promise: object = None  # promise(levers) (313c): None, no coverage floor | {'cover', 'fall'}
+    fcap: object = None     # waterfall.cap_setting(levers) (336c): None, no fund cap | {'multiple', 'use'}
     inc: str = 'proportional'   # incidence(levers) (315c): the lever `incidence`, 'proportional' (default) or 'etb'
     years: int = 100        # horizon(levers) (295c): the years level 1 and level 2 draw, 100 to 300
     eff: object = None      # effects.setting(levers) (311c): None, every effect lever 0
@@ -105,7 +106,7 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
     bill, income = bd.pack_deciles(pack)
     gdp_g = float(np.mean(rv.gdp_growth(pack, rt.real_series(pack)[0])))
     return Ctx(pack, reg, mp, tuple(tier1), frozenset(manifest_ids), frozenset(once), {i: float(reg[i].central) for i in ids}, rv.taxes(pack, mp['x2']['lines'], mp['parts']), bill, income,
-               one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {}, order=fs.order(levers), levy=lv.setting(levers), thr=ths.setting(levers), gov=fs.cost(levers), promise=promise(levers), inc=incidence_method(levers), years=horizon(levers), eff=ef.setting(levers), regime=wf.regime(levers))
+               one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {}, order=fs.order(levers), levy=lv.setting(levers), thr=ths.setting(levers), gov=fs.cost(levers), promise=promise(levers), inc=incidence_method(levers), years=horizon(levers), eff=ef.setting(levers), fcap=wf.cap_setting(levers), regime=wf.regime(levers))
 
 
 def incidence_method(levers):
@@ -271,6 +272,8 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None):
         raise RunnerError('promise_cover > 0 gates the replacement rule: it needs --fund waterfall with the replacement')
     if ctx.promise:
         kw['repl'] = {**kw['repl'], 'cover': ctx.promise['cover'], 'ahead': ctx.promise.get('k', 1)}
+    if ctx.fcap and ('waterfall' not in kw or ctx.fcap['use'] == 'replace' and 'repl' not in kw):
+        raise RunnerError('fund_cap needs --fund waterfall, and cap_release replace needs the replacement too')
     kw = wf.attach(kw, ctx.regime)
     h, ms = int(theta['I-D14e']), theta['I-D8a']
     r = rv.revenue(run, ctx.gdp0, ef.levy(ctx.eff, lv.net(ctx.levy, theta, g, gdp_g), T), ctx.rec, g, ctx.exp, c, int(theta['I-D14d']), ms, ms, h, ar.safe(T, P), theta['I-D14f'] / 100, eta=(eta := fsw.tax_eta(ctx)), fl=fl, **ef.fund_kw(ctx.eff, kw))
