@@ -39,11 +39,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 (levers `fund_cap`, `cap_release`; release in `core/waterfall.py`, cuts in `core/replacement.py`; spec `model-specs/fund-cap.md`; tests; two smoke rows). S2 driver, tables and workflow written, not started.
-- **Next:** read the PR's `standard-checks`; fix failures; then start the study (`[run]` commit or dispatch `fund-cap.yml`); then S3.
-- **Decisions:** where no tax is left to cut, `replace` returns the rest to payers (recorded as `rebate`) so the cap holds; a rebate is an aggregate, not relief (M1c excludes it).
-- **Gotchas:** nothing has run yet, not even the tests. Files outside Touches: `core/replacement.py`, `core/revenue.py`, `runner/runner.py`, `runner/fund_switches.py`, the tripwire baseline (new `levers_sha256`), `architecture.md` budget row, `.github/workflows/fund-cap.yml`.
+- **Done:** S1 (levers `fund_cap`, `cap_release`; release in `core/waterfall.py`, cuts in `core/replacement.py`; spec `model-specs/fund-cap.md`; tests; two smoke rows). S2 driver, tables and workflow written, not started. Main merged in (313c, 316c, 335c, 339c, 319c): the release also leaves the refunds the capped promise has deferred (`Dq`) and reads the k-ahead cover floor; budget rows raised (runner 465, replacement 260), total set to the sum; tripwire re-pinned to the merged `levers.json` and PASS.
+- **Next:** guru merges PR 108 on green `standard-checks`; then the study (S2, `fund-cap.yml`) and S3.
+- **Decisions:** where no tax is left to cut, `replace` returns the rest to payers (recorded as `rebate`); a rebate is an aggregate, not relief (M1c excludes it). Author agreed 2026-12-09.
+- **Gotchas:** files outside Touches: `core/replacement.py`, `core/revenue.py`, `runner/runner.py`, `runner/fund_switches.py`, the tripwire baseline, `architecture.md`, `.github/workflows/fund-cap.yml`.
 - **Resume:** `gh run list --branch code/336-excess-release`
-- **Not run:** run 48239284867 (1c0d348): 3 of 702 failed (budget total; two runner tests compared the last year, where both runs end alike). Fixed. The new `standard-checks` is started, not read; the study not started.
-- **State:** in progress
+- **Not run:** `standard-checks` on the merge commit, started, not read; the study not started. Local, by the guru's instruction: budget, rules, waterfall, effects, fund-cap and promise-floor tests (75 passed), the tripwire (PASS), and a rough run with the cap off against main (outputs equal except `levers_sha256` and the listed override).
+- **State:** done, waiting for standard-checks
 <!-- progress:end -->

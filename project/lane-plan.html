@@ -261,27 +261,26 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "" },
+    { id: "2", name: "Agent 2", note: "319c (The threshold map)" },
     { id: "3", name: "Agent 3", note: "336c (Excess release)" },
     { id: "4", name: "Agent 4", note: "339c (Promise regimes)" },
-    { id: "5", name: "Agent 5", note: "319c (The threshold map)" },
+    { id: "5", name: "Agent 5", note: "" },
     { id: "6", name: "Agent 6", note: "338c (Lines that keep their place in the wealth…), then 288c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
-    { id: "E", name: "You · decisions", note: "decisions for 288c, 316c, 318c, 319c, 320c, 336c, 338c, 339c" },
-    { id: "G", name: "Held", note: "316c (The late claim and a floor on the governme…), then 318c, 320c" }
+    { id: "E", name: "You · decisions", note: "decisions for 288c, 318c, 319c, 320c, 336c, 338c, 339c" },
+    { id: "G", name: "Held", note: "318c (What \"worse off\" looks like in cash), then 320c" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
     { id: "288c", lane: "6", at: 0, len: 2, st: "hold", t: "The headline baseline run and the headline table (the numbers the first paper opens with)", needs: [{ id: "319c" }, { id: "336c" }, { id: "338c" }, { id: "339c" }], why: "One baseline, a map and not a forecast: the grounded case (a pure continuation of today's data, every effect at zero), with situations (a) and (b) as the band ((b) the author's closer match to current UK reinvestment, the central reading; (a) the cautious bound).", files: "results/headline/ (new), results/final-run/ (new run folder…" },
-    { id: "316c", lane: "G", at: 0, len: 2, st: "hold", t: "The late claim and a floor on the government grant", needs: [], why: "304c's grant ends after Y years (a floor of 0), so the claim on government comes late, when the cost has grown with the fund.", files: "results/grant-floor/ (new: run.py, tables.py, report.md, tab…" },
     { id: "318c", lane: "G", at: 0, len: 2, st: "hold", t: "What \"worse off\" looks like in cash: a bill, a sale or a deferral", needs: [], why: "305c measures a household's net position in pounds a year (saving less WDT) and does not say how the WDT is settled.", files: "results/cash-settlement/ (new: run.py, tables.py, report.md,…" },
-    { id: "319c", lane: "5", at: 0, len: 2, st: "ready", t: "The threshold map: fixed against descents, to \"all adults\", read against the visible-majority benchmark", needs: [], why: "The author asks for the threshold map before the headline.", files: "results/threshold-map/ (new: run.py, tables.py, report.md, t…" },
+    { id: "319c", lane: "2", at: 0, len: 2, st: "under", t: "The threshold map: fixed against descents, to \"all adults\", read against the visible-majority benchmark", needs: [], why: "The author asks for the threshold map before the headline.", files: "results/threshold-map/ (new: run.py, tables.py, report.md, t…" },
     { id: "320c", lane: "G", at: 0, len: 2, st: "hold", t: "The reserve targets as the council's pace lever", needs: [], why: "The author's question: the reserves grow with GDP, is that necessary, and is their growth rate a lever the council can pull to speed tax replacement?", files: "model-specs/reserve-targets.md (new), results/reserve-target…" },
     { id: "336c", lane: "3", at: 0, len: 3, st: "ready", t: "Excess release: a cap on the fund above its target", needs: [], why: "The fund reaches 10^4 to 10^6 % of GDP by year 300 on a 4.7% return against 1.57% GDP growth (317c, 299c), so stock medians are unreadable beyond year 150 and the number is not a design.", files: "model/model_v3/core/fund_design.py or the waterfall file, le…" },
     { id: "338c", lane: "6", at: 0, len: 3, st: "ready", t: "Lines that keep their place in the wealth distribution", needs: [], why: "335c found the lowest wealth lines (D1 to D5) grow 2.2 to 6.3% a year (raw 5.8 to 2.2) against an index at 1.57% because each line is one representative adult who saves 1% of income and pays 5% into a pension every year for 100 years and never leaves the line (a 'person', not a cross-section).", files: "model/model_v3/core/arm.py (or the hook), levers.json, lever…" },
-    { id: "339c", lane: "4", at: 0, len: 3, st: "ready", t: "Promise regimes: a government backstop, an early refund cap and the qualified promise", needs: [], why: "313c found that no coverage floor `promise_cover` c in {0.5 to 2} holds the refund promise in the 54 of 72 cells where today's rule fails: 15% of paths in (a) (peak unpaid refund 2.2 to 6.0% of GDP at the median, up to 65.5% at the worst path, runs up to 25 years) and 0.1% in (b).", files: "model/model_v3/core/waterfall.py, core/kernel.py, core/repla…" }
+    { id: "339c", lane: "4", at: 0, len: 3, st: "under", t: "Promise regimes: a government backstop, an early refund cap and the qualified promise", needs: [], why: "313c found that no coverage floor `promise_cover` c in {0.5 to 2} holds the refund promise in the 54 of 72 cells where today's rule fails: 15% of paths in (a) (peak unpaid refund 2.2 to 6.0% of GDP at the median, up to 65.5% at the worst path, runs up to 25 years) and 0.1% in (b).", files: "model/model_v3/core/waterfall.py, core/kernel.py, core/repla…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -412,7 +411,6 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "branches", "t": "Delete the old remote branches", "tag": "now", "when": "Housekeeping; the guru never deletes remote branches", "why": "Merged and abandoned `brief/*` branches clutter the repository. Only you delete remote branches.", "steps": ["`git fetch --prune origin`", "`git branch -r --merged origin/main` lists the merged ones", "Delete those on GitHub (Branches page) or `git push origin --delete <name>`; keep `inbox/openai` and any branch of a brief that is not yet merged"], "qs": []},
     {"id": "tag", "t": "Tag the legacy models", "tag": "later", "when": "Any time", "why": "Mark the last commit with the legacy models before the clean-up as `legacy-models-2026-11`.", "steps": ["`git tag legacy-models-2026-11 <commit>` then `git push origin legacy-models-2026-11`"], "qs": []},
     {"id": "288c", "t": "288c: The headline baseline run and the headline…", "tag": "decision", "when": "Needed for 288c", "why": "One baseline, a map and not a forecast: the grounded case (a pure continuation of today's data, every effect at zero), with situations (a) and (b) as the band ((b) the author's closer match to current UK reinvestment, the central reading; (a) the cautious bound).", "steps": [], "qs": ["none"], "bar": "288c"},
-    {"id": "316c", "t": "316c: The late claim and a floor on the governme…", "tag": "decision", "when": "Needed for 316c", "why": "304c's grant ends after Y years (a floor of 0), so the claim on government comes late, when the cost has grown with the fund.", "steps": [], "qs": ["none"], "bar": "316c"},
     {"id": "318c", "t": "318c: What \"worse off\" looks like in cash", "tag": "decision", "when": "Needed for 318c", "why": "305c measures a household's net position in pounds a year (saving less WDT) and does not say how the WDT is settled.", "steps": [], "qs": ["none"], "bar": "318c"},
     {"id": "319c", "t": "319c: The threshold map", "tag": "decision", "when": "Needed for 319c", "why": "The author asks for the threshold map before the headline.", "steps": [], "qs": ["none", "the author reads the map"], "bar": "319c"},
     {"id": "320c", "t": "320c: The reserve targets as the council's pace…", "tag": "decision", "when": "Needed for 320c", "why": "The author's question: the reserves grow with GDP, is that necessary, and is their growth rate a lever the council can pull to speed tax replacement?", "steps": [], "qs": ["none"], "bar": "320c"},

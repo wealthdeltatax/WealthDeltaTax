@@ -1,0 +1,87 @@
+{
+ "commit": "745e6d64",
+ "paths": 200,
+ "rows": 300,
+ "seeds": [
+  20261118,
+  20261125,
+  20261201
+ ],
+ "rules": {
+  "ref": {
+   "share": 0.0,
+   "years": 0,
+   "floor": 0.0,
+   "cooperates": false
+  },
+  "f0_Y10": {
+   "share": 1.0,
+   "years": 10,
+   "floor": 0.0,
+   "cooperates": true
+  },
+  "f10_Y10": {
+   "share": 1.0,
+   "years": 10,
+   "floor": 0.1,
+   "cooperates": true
+  },
+  "f25_Y10": {
+   "share": 1.0,
+   "years": 10,
+   "floor": 0.25,
+   "cooperates": true
+  },
+  "f50_Y10": {
+   "share": 1.0,
+   "years": 10,
+   "floor": 0.5,
+   "cooperates": true
+  },
+  "f100_Y10": {
+   "share": 1.0,
+   "years": 10,
+   "floor": 1.0,
+   "cooperates": true
+  },
+  "f0_Y20": {
+   "share": 1.0,
+   "years": 20,
+   "floor": 0.0,
+   "cooperates": true
+  },
+  "f10_Y20": {
+   "share": 1.0,
+   "years": 20,
+   "floor": 0.1,
+   "cooperates": true
+  },
+  "f25_Y20": {
+   "share": 1.0,
+   "years": 20,
+   "floor": 0.25,
+   "cooperates": true
+  },
+  "f50_Y20": {
+   "share": 1.0,
+   "years": 20,
+   "floor": 0.5,
+   "cooperates": true
+  },
+  "f100_Y20": {
+   "share": 1.0,
+   "years": 20,
+   "floor": 1.0,
+   "cooperates": true
+  }
+ },
+ "levies": [
+  "N1",
+  "N2",
+  "N3",
+  "constant"
+ ],
+ "promise_cover": 0,
+ "jobs": 264,
+ "late_from_year": 31
+}

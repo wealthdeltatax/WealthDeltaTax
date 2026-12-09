@@ -47,7 +47,7 @@ depends: [MECH, FISC]
 
 - **D4** (12 rows): I-D4a, I-D4b, I-D4c, I-D4d, I-D4e, I-D4f, I-D4g, I-D4h, I-D4i, I-D4j, I-D4k, I-D4l
 - **D6** (17 rows): I-D6a, I-D6b, I-D6c, I-D6d, I-D6e, I-D6f, I-D6g, I-D6h, I-D6i, I-D6j, I-D6k, I-D6l, I-D6m, I-D6n, I-D6o, I-D6p, I-D6q
-- **D9** (8 rows): I-D9a, I-D9b, I-D9c, I-D9d, I-D9e, I-D9f, I-D9g, I-D9h
+- **D9** (14 rows): I-D9a, I-D9b, I-D9c, I-D9d, I-D9e, I-D9f, I-D9g, I-D9h, I-D9i, I-D9j, I-D9k, I-D9l, I-D9m, I-D9n
 - **D11** (4 rows): I-D11a, I-D11b, I-D11c, I-D11d
 - **H1** (20 rows): I-H1a, I-H1f, I-H1b, I-H1g, I-H1c, I-H1h, I-H1d, I-H1i, I-H1e, I-H1j, I-H1k, I-H1l, I-H1m, I-H1n, I-H1o, I-H1p, I-H1q, I-H1r, I-H1s, I-H1t
 - **H2** (11 rows): I-H2b, I-H2a1, I-H2a2, I-H2a3, I-H2a4, I-H2a5, I-H2a6, I-H2a7, I-H2a8, I-H2a9, I-H2a10

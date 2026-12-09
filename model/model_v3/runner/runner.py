@@ -82,6 +82,7 @@ class Ctx:
     inc: str = 'proportional'   # incidence(levers) (315c): the lever `incidence`, 'proportional' (default) or 'etb'
     years: int = 100        # horizon(levers) (295c): the years level 1 and level 2 draw, 100 to 300
     eff: object = None      # effects.setting(levers) (311c): None, every effect lever 0
+    regime: object = None   # waterfall.regime(levers) (339c): None (rule), or the backstop or the capped promise
 
 
 @dataclass(frozen=True)
@@ -105,7 +106,7 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
     bill, income = bd.pack_deciles(pack)
     gdp_g = float(np.mean(rv.gdp_growth(pack, rt.real_series(pack)[0])))
     return Ctx(pack, reg, mp, tuple(tier1), frozenset(manifest_ids), frozenset(once), {i: float(reg[i].central) for i in ids}, rv.taxes(pack, mp['x2']['lines'], mp['parts']), bill, income,
-               one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {}, order=fs.order(levers), levy=lv.setting(levers), thr=ths.setting(levers), gov=fs.cost(levers), promise=promise(levers), fcap=wf.cap_setting(levers), inc=incidence_method(levers), years=horizon(levers), eff=ef.setting(levers))
+               one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {}, order=fs.order(levers), levy=lv.setting(levers), thr=ths.setting(levers), gov=fs.cost(levers), promise=promise(levers), inc=incidence_method(levers), years=horizon(levers), eff=ef.setting(levers), fcap=wf.cap_setting(levers), regime=wf.regime(levers))
 
 
 def incidence_method(levers):
@@ -125,11 +126,11 @@ def horizon(levers):
 
 
 def promise(levers):
-    """313c: the lever `promise_cover` (c, a number from 0; 0 off) and `promise_fall` (the reference fall, in (0, 1)); None when off, so a run and its record are as before."""
-    c, f = levers.get('promise_cover', 0), levers.get('promise_fall', 0.3)
-    if any(isinstance(v, bool) or not isinstance(v, (int, float)) for v in (c, f)) or c < 0 or not 0 < f < 1:
-        raise RunnerError(f'promise_cover is a number from 0 (0 off), promise_fall lies in (0, 1): {c!r}, {f!r}')
-    return dict(cover=float(c), fall=float(f)) if c > 0 else None
+    """313c: the lever `promise_cover` (c, a number from 0; 0 off) and `promise_fall` (the reference fall, in (0, 1)); 339c: `promise_k`, the years of falls the reserve covers (whole, from 1, over 1 needs c above 0); None when off, so a run and its record are as before."""
+    c, f, k = levers.get('promise_cover', 0), levers.get('promise_fall', 0.3), levers.get('promise_k', 1)
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) for v in (c, f, k)) or c < 0 or not 0 < f < 1 or k < 1 or k != int(k) or (k > 1 and c == 0):
+        raise RunnerError(f'promise_cover is a number from 0 (0 off), promise_fall lies in (0, 1), promise_k a whole number from 1 (over 1 needs promise_cover above 0): {c!r}, {f!r}, {k!r}')
+    return dict(cover=float(c), fall=float(f), **({'k': int(k)} if k > 1 else {})) if c > 0 else None
 
 
 def reads(ctx):
@@ -270,9 +271,10 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None):
     if ctx.promise and 'repl' not in kw:
         raise RunnerError('promise_cover > 0 gates the replacement rule: it needs --fund waterfall with the replacement')
     if ctx.promise:
-        kw['repl'] = {**kw['repl'], 'cover': ctx.promise['cover']}
+        kw['repl'] = {**kw['repl'], 'cover': ctx.promise['cover'], 'ahead': ctx.promise.get('k', 1)}
     if ctx.fcap and ('waterfall' not in kw or ctx.fcap['use'] == 'replace' and 'repl' not in kw):
         raise RunnerError('fund_cap needs --fund waterfall, and cap_release replace needs the replacement too')
+    kw = wf.attach(kw, ctx.regime)
     h, ms = int(theta['I-D14e']), theta['I-D8a']
     r = rv.revenue(run, ctx.gdp0, ef.levy(ctx.eff, lv.net(ctx.levy, theta, g, gdp_g), T), ctx.rec, g, ctx.exp, c, int(theta['I-D14d']), ms, ms, h, ar.safe(T, P), theta['I-D14f'] / 100, eta=(eta := fsw.tax_eta(ctx)), fl=fl, **ef.fund_kw(ctx.eff, kw))
     r['P5'] = r['P5'][:, :len(ctx.rec)]                                       # the replacement rule also times the three phase-two taxes (r['repl']); the incidence is of the retired taxes only (216c)

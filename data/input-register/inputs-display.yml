@@ -38,6 +38,12 @@ inputs:
   I-D9f: {unit: pct, decimals: 1, display_unit: "% of total wealth", scale: 1}
   I-D9g: {unit: pct, decimals: 1, display_unit: "% of total wealth", scale: 1}
   I-D9h: {unit: pct, decimals: 1, display_unit: "% of total wealth", scale: 1}
+  I-D9i: {unit: gbp, decimals: 0, display_unit: "£ a year", scale: 1}
+  I-D9j: {unit: gbp, decimals: 0, display_unit: "£ a year", scale: 1}
+  I-D9k: {unit: gbp, decimals: 0, display_unit: "£ a year", scale: 1}
+  I-D9l: {unit: pct, decimals: 1, display_unit: "% of total wealth", scale: 1}
+  I-D9m: {unit: pct, decimals: 1, display_unit: "% of total wealth", scale: 1}
+  I-D9n: {unit: pct, decimals: 1, display_unit: "% of total wealth", scale: 1}
   I-D1a: {unit: pct_per_year, decimals: 2, display_unit: "% a year", scale: 1}
   I-D1b: {unit: pct_per_year, decimals: 2, display_unit: "% a year", scale: 1}
   I-D1c: {unit: pct, decimals: 0, display_unit: "% of years", scale: 1, note: "no numeric low/central/high in the register; display spec unused until a value exists"}

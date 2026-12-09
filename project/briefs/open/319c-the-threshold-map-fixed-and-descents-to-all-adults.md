@@ -1,7 +1,7 @@
 # 319: The threshold map: fixed against descents, to "all adults", read against the visible-majority benchmark
 
-- **Status:** ready
-- **Agent:** 5
+- **Status:** underway
+- **Agent:** 2
 - **Needs:** none
 - **Length:** 3
 - **Asks:** none; the author reads the map
@@ -36,3 +36,14 @@ Also report `maj50` durability (the share of paths where it passes 50% and stays
 
 ## Out of scope
 Coupled retirement (317c), choosing a path (the council decides), the effects levers, redistribution (`tau_m` above 100%).
+
+## Implementation notes
+<!-- progress:start -->
+- **Done:** S0 (commit 031220c): register rows I-D9i to I-D9n with the generated files and the tripwire hash; `base.py` fills D1 to D3 only at or above W_min (default unchanged; liquid assets floored at zero); `test_base.py` and the row-count pin; `ALL_END_GBP` 1,500 an adult. S1: driver, tables and workflow in `results/threshold-map/` (sub-grid: centre, one-at-a-time moves, eight corners, four triggered cells; levy, carry and incidence variants). Smoke trial of the driver started on the branch (a `[smoke]` commit token, my addition to the workflow). Pull request 110 open.
+- **Next:** read the smoke run (`gh run view 48239865723 --log`; per stage 20 paths, one seed, 100 years, three cells); fix the driver if a cell failed; then one commit with the run token for the full study (six stages, three seeds, 300 years); then S2 (read, report with the map, the durability and the coupled cells, change report).
+- **Decisions:** fund settings are the author's confirmed point (opening reserve 0.5% of year-1 GDP, government pays the running cost for 20 years), not the brief's Y 10; pace `x_solved` (293c, carry off) used with `pace_carry` on; sub-grid, not the 180-descent grid; no lever-smoke entry (`--grid-point` takes lever-grid points only; 0.005 would change every sweep).
+- **Gotchas:** a commit message that contains the run token starts the whole study; the smoke token is `[smoke]`. The tripwire baseline was re-pinned by hand (its script runs the model).
+- **Resume:** start from the Next line.
+- **Not run:** standard-checks on pull request 110 (started, not read: runs 48239855553 and 48239872531); smoke run 48239865723 (started, not read); the full study (not started).
+- **State:** in progress, S1 smoke started
+<!-- progress:end -->
