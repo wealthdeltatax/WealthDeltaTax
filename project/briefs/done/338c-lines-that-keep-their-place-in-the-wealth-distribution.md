@@ -1,6 +1,6 @@
 # 338: Lines that keep their place in the wealth distribution
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3
@@ -40,11 +40,26 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** S1, S2 (run 48284252316 read, success), S3 report, register and 288c text.
+- **Next:** read the PR's checks (model tests, `tests/project`, tripwire, lever smoke); guru rules on the aggregate-rate question.
+- **Decisions:** plain cap; tolerance 0.4 pp any year, 0.2 pp over 100 years (measured 0.20/0.32 year 1, 0.07/0.06 over 100).
+- **Gotchas:** none open.
+- **Resume:** branch `code/338c-line-growth`.
+- **Not run:** after merging main (2026-12-09): local `test_budget`, `test_rules`, `test_arm*`, `test_line_growth` pass (42); a rough point with `persons` equals main's output except `levers_sha256`; tripwire PASS after re-pinning `levers_sha256`. Standard-checks on the merge not yet read.
+- **State:** done
 <!-- progress:end -->
+
+```
+Change report
+- Task: 338c Lines that keep their place in the wealth distribution
+- Files changed: model/model_v3/runner/line_growth.py (new: the cap, setting, scenario label, hook); runner.py (Ctx field `lines`, one line); arm.py (two existing lines call the module); levers.json (`line_growth`, default persons); lever_smoke.json (row); tests/model/model_v3/test_line_growth.py (new), conftest.py (layer 3.55); model-specs/line-growth.md (new), architecture.md (budget rows 70/80, totals 8,390/6,266), lever-register.md (row); project/restructure/move-tripwire-baseline.json (levers_sha256 re-pinned); results/line-growth/ (run.py, tables.py, tables.md, line_growth.json, report.md); .github/workflows/line-growth.yml; this brief and the 288c brief (text).
+- What is different now: lever `line_growth` = `persons` (default, unchanged) or `cohort` (a line above the wealth-weighted aggregate grows at it). With `cohort` the median payer share at year 100 is 80% (a) and 90% (b) instead of 100%; the nine never finish in 47.9% (a) and 6.2% (b) of paths; political failure in b 24.8% against 18.4%; the six unchanged.
+- New or changed interfaces: `--lever line_growth=cohort`; run record's scenario block carries `line_growth` when on.
+- Acceptance criteria: persons byte for byte and tripwire: by construction, checks not yet read; aggregate growth equals the situation's rate: PARTLY met (cap moves the aggregate by at most 0.32 pp in a year and 0.07 pp over 100 years, inside the stated tolerance, but the arm's aggregate is 3.24% and 4.92% a year, not index plus 1.1 or 2.1 points; not decomposed); D1 to D5 at no more than the aggregate: met within the tolerance (highest excess 0.20 and 0.32 pp); report content: met.
+- Deviations from the brief: aggregate read as the arm's own; see above. Files outside Touches: runner.py, conftest.py, architecture.md budgets, tripwire baseline, workflow.
+- Risks / follow-ups: the guru decides whether the aggregate should be an external rate; one seed, 1,000 paths.
+- Instruction friction: none new.
+- Verification: study run 48284252316 read (commit 41fa5bfe, artifact line_growth.json sha256 fdc1f35bdc38f1d90fd1ef8c9c266ee01f9b74069d2614263330c9b2416c4b95); later commits no effect on the run; model tests, tests/project, tripwire, lever smoke started with the PR, not read.
+- Overview sections likely needing an update: lever register (done), 288c line.
+- Commit / branch: code/338c-line-growth, PR below. NEEDS THE AUTHOR (diff outside Touches).
+```

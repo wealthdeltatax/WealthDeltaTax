@@ -54,11 +54,31 @@ def cap_setting(levers):
     return None if c == 'off' else dict(multiple=float(c), use=u)
 
 
+def unit_setting(levers):
+    """320c: the lever `reserve_unit_gdp` ('off' or a share g > 0 of GDP, percent): A = g / 100 x GDP, not the receipts' A. None when off, so a run and its record are as before."""
+    g = levers.get('reserve_unit_gdp', 'off')
+    if g != 'off' and (isinstance(g, bool) or not isinstance(g, (int, float)) or not g > 0):
+        raise ValueError(f'reserve_unit_gdp is off or a percent of GDP above 0: {g!r}')
+    return None if g == 'off' else float(g)
+
+
+def bound_setting(levers):
+    """349c: the lever `l_bound` ('off', 'a3' or a multiple g > 0 of GDP): the l A part of L* taken from A3 (the mean refund), or capped at g x GDP. None when off, so a run and its record are as before."""
+    b = levers.get('l_bound', 'off')
+    if b == 'a3':
+        return b
+    if b != 'off' and (isinstance(b, bool) or not isinstance(b, (int, float)) or not b > 0):
+        raise ValueError(f"l_bound is off, a3 or a multiple of GDP above 0: {b!r}")
+    return None if b == 'off' else float(b)
+
+
 def check(cfg):
     """(design, n, o, cap) with the defaults filled in; ValueError outside the options."""
     cfg = dict(cfg or {})
     cfg.pop('gov', None)                                                              # 304c: the government's part of the running cost is read by waterfall_fund
     cfg.pop('fund_cap', None)                                                         # 336c: cap_setting's dict, read by waterfall_fund
+    cfg.pop('l_bound', None)                                                          # 349c: bound_setting's value, read by waterfall_fund
+    cfg.pop('reserve_gdp', None)                                                      # 320c: unit_setting's share, read by waterfall_fund
     cfg.pop('regime', None)                                                           # 339c: the promise regime (`regime`) is read by waterfall_fund
     x = {k: cfg.pop(k, v) for k, v in EXTRA.items()}
     if x['n'] < 0 or x['o'] < 0:
@@ -102,7 +122,15 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     T, P = rec.shape
     ref = np.maximum(ref, 0.0)
     r = fd.mix_return(r, safe, safe_share)
-    A = fd.reserve_unit(rec - ref, d, ref) if A is None else np.asarray(A, float)
+    ug = (cfg or {}).get('reserve_gdp')                                               # 320c: None (A from the receipts) or the percent of GDP A is tied to
+    if ug is not None and (A is not None or gdp is None):
+        raise ValueError('reserve_unit_gdp needs gdp and no given A')
+    A = (ug / 100.0 * np.asarray(gdp, float) if ug is not None else fd.reserve_unit(rec - ref, d, ref)) if A is None else np.asarray(A, float)
+    lb = (cfg or {}).get('l_bound')                                                   # 349c: None, 'a3' (l A from the mean refund) or g (l A at most g x GDP)
+    if isinstance(lb, float) and gdp is None:
+        raise ValueError('an l_bound in multiples of GDP needs gdp')
+    lA = d['l'] * (fd.rolling(ref, int(d['w'])) if lb == 'a3' else A)
+    lA = np.minimum(lA, lb * np.asarray(gdp, float)) if isinstance(lb, float) else lA
     st = d['s'] * A if d['s_b'] is None else fd.stress_target(ref, d['s_b'])
     hook = NoHook(P) if hook is None else hook
     z = lambda: np.zeros((T, P))
@@ -110,8 +138,8 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     S, L, U, Uo = np.zeros(P) + S0, np.zeros(P) + L0, np.zeros(P), np.zeros(P)
     rg = (cfg or {}).get('regime')                                                    # 339c: None (rule), or dict(mode backstop | capped, ...) with the year's levy receipts `levy` (T, P) added by revenue.revenue
     bk, cp = bool(rg) and rg['mode'] == 'backstop', bool(rg) and rg['mode'] == 'capped'
-    if bk and (not cap_on or (rg['ceil'] is not None and gdp is None)):
-        raise ValueError('the backstop is repaid from the surplus above S* + L* (cap true) and a ceiling is a share of GDP (gdp given)')
+    if bk and rg['ceil'] is not None and gdp is None:
+        raise ValueError('a backstop ceiling is a share of GDP: gdp must be given')
     rs = {k: z() for k in ('gov_draw', 'gov_debt', 'gov_repaid', 'claim_paid', 'deferred', 'claim_lost')} if rg else {}   # 339c records, only with a regime
     Dq, GD = np.zeros(P), np.zeros(P)                                                 # the deferred refund claims, the government's claim on the fund (the backstop's draw not yet repaid)
     ev = {k: np.zeros(P, int) for k in EVENTS}
@@ -156,7 +184,7 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         tS = np.minimum(L, need - dS)
         S, L = S + tS, L - tS
         D, Delta = hook.demand(t)
-        Lt = np.maximum(d['l'] * A[t], n * (D + Delta))
+        Lt = np.maximum(lA[t], n * (D + Delta))
 
         def replace():                                                                    # 5: the revenue of taxes already cut: cash, then L
             nonlocal c, L
@@ -193,10 +221,10 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
             L = L + c
         c = np.zeros(P)
         used = np.minimum(extra, X if cap_on else held)
-        rep = np.minimum(GD, np.maximum(X - used, 0.0)) if bk else 0.0                    # 339c: the claim is repaid from the surplus above the cap, ahead of release, never from the refund budget
+        rep = np.minimum(GD, np.maximum((X if cap_on else np.maximum(S + L - C, 0.0)) - used, 0.0)) if bk else 0.0   # 339c: the claim is repaid from the surplus above S* + L* (cap true: what would be released; cap false: what L holds above the cap), ahead of release, never from the refund budget
         GD = GD - rep
         if not cap_on:
-            L = np.maximum(L - used, 0.0)
+            L = np.maximum(L - used - rep, 0.0)
         if fcap:                                                                          # 336c: L above multiple x L* is released; S at target, nothing still owed, and the 313c cover floor wins
             X_c = np.where((A[t] > 0) & (Lt > 0) & (S >= Snt - TOL), np.maximum(L - fcap['multiple'] * Lt, 0.0), 0.0)
             X_c = np.minimum(X_c, np.maximum(S + L - hook.floor(t) - U - Uo - Dq, 0.0))                 # 339c: and the refund claims the capped promise has deferred (Dq)
@@ -215,7 +243,7 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
             evf[k][t] = m
         viol += cap_on & (S + L > C + TOL)
         for k, v in dict(S=S, L=L, Lt=Lt, cap=C, due=due, paidS=pS, paidL=pL, unpaid=U1, carried_paid=pU, dL_refund=pL, dL_S=tS, dL_repl=rL, dL_plan=pl, cost_paid=po + qL, cost_unpaid=Uo, cost_due=cost, gov_grant=grant, gov_claim=claim, D=D, repl_paid=pay + rL, unmet=unmet,
-                         surplus=X + held, release=X - rep, extra_used=used, L_above=np.maximum(L - Lt, 0.0)).items():
+                         surplus=X + held, release=X - (rep if cap_on else 0.0), extra_used=used, L_above=np.maximum(L - Lt, 0.0)).items():
             rc[k][t] = v
         for k, v in (dict(gov_draw=gd, gov_debt=GD, gov_repaid=rep, claim_paid=refc, deferred=Dq, claim_lost=lost).items() if rg else ()):
             rs[k][t] = v

@@ -61,7 +61,7 @@ def kw(ctx):
         return {}
     if f['mode'] == 'capped':
         return dict(design=design(ctx))
-    w = {**design(ctx), 'n': val(ctx, 'I-D8l'), 'o': val(ctx, 'I-D8m'), **({'gov': ctx.gov} if getattr(ctx, 'gov', None) else {}), **({'fund_cap': ctx.fcap} if getattr(ctx, 'fcap', None) else {})}
+    w = {**design(ctx), 'n': val(ctx, 'I-D8l'), 'o': val(ctx, 'I-D8m'), **({'gov': ctx.gov} if getattr(ctx, 'gov', None) else {}), **({'fund_cap': ctx.fcap} if getattr(ctx, 'fcap', None) else {}), **({'reserve_gdp': ctx.runit} if getattr(ctx, 'runit', None) else {}), **({'l_bound': ctx.lbound} if getattr(ctx, 'lbound', None) else {})}
     return dict(waterfall=w if f['replacement'] else {**w, 'cap': bool(val(ctx, 'I-D8n'))}, **(dict(repl=repl(ctx)) if f['replacement'] else {}))   # with the rule the extra-cut case sets `cap` (revenue.py)
 
 
@@ -77,7 +77,7 @@ def label(ctx, household):
     f = ctx.fund
     if f is None:
         return None
-    out = dict(mode=f['mode'], replacement=f['replacement'], rows={k: v for k, v in f['rows'].items()}, central=False, running_cost_bp=val(ctx, 'I-D8m') if f['mode'] == 'waterfall' else None, **({'fund_cap': ctx.fcap} if getattr(ctx, 'fcap', None) else {}))
+    out = dict(mode=f['mode'], replacement=f['replacement'], rows={k: v for k, v in f['rows'].items()}, central=False, running_cost_bp=val(ctx, 'I-D8m') if f['mode'] == 'waterfall' else None, **({'fund_cap': ctx.fcap} if getattr(ctx, 'fcap', None) else {}), **({'reserve_unit_gdp': ctx.runit} if getattr(ctx, 'runit', None) else {}), **({'l_bound': ctx.lbound} if getattr(ctx, 'lbound', None) else {}))
     if f['mode'] == 'waterfall' and getattr(ctx, 'gov', None):
         out['fund_cost'] = dict(ctx.gov, rule='government')
     if f['replacement'] and ctx.order:
