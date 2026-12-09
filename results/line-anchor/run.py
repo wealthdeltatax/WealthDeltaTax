@@ -43,7 +43,7 @@ def aggregate(w, ad, sl):
     a = ad[sl]
     den = (W0 * a).sum(axis=1)
     safe = np.where(den > 0, den, np.nan)
-    w2 = {p: (w['W0'][:, sl] * a * (w[p][:, sl] if p != 'yield' else -w['check'][:, sl])).sum(axis=1) / safe for p in PARTS}
+    w2 = {p: (w['W0'][:, sl] * a * (w[p][:, sl] if p != 'yield' else w['check'][:, sl])).sum(axis=1) / safe for p in PARTS}
     tot = ((W1 - W0) * a).sum(axis=1) / safe
     n = len(tot)
     cagr = float(((W1[-1] * a).sum() / (W0[0] * a).sum()) ** (1.0 / n) - 1.0)
