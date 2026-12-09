@@ -1,7 +1,7 @@
 # 341: Wealth growth anchored to the evidence rate
 
 - **Status:** ready
-- **Agent:** none
+- **Agent:** 4
 - **Needs:** none
 - **Length:** 3
 - **Asks:** none; the author ruled the external rate (2026-12-09)

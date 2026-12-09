@@ -263,19 +263,19 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "" },
     { id: "3", name: "Agent 3", note: "" },
-    { id: "4", name: "Agent 4", note: "" },
+    { id: "4", name: "Agent 4", note: "341c (Wealth growth anchored to the evidence rat…)" },
     { id: "5", name: "Agent 5", note: "288c (The headline baseline run and the headline…)" },
     { id: "6", name: "Agent 6", note: "" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "decisions for 288c, 341c, 342c, 343c, 344c, 345c, 346c, 347c, 348c, 349c" },
-    { id: "G", name: "Held", note: "341c (Wealth growth anchored to the evidence rat…), then 343c, 344c, 345c, 346c, 347c, 348c, 349c, 342c" }
+    { id: "G", name: "Held", note: "343c (Review the fund and promise code), then 344c, 345c, 346c, 347c, 348c, 349c, 342c" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
     { id: "288c", lane: "5", at: 0, len: 2, st: "hold", t: "The headline baseline run and the headline table (the numbers the first paper opens with)", needs: [{ id: "341c" }], why: "One baseline, a map and not a forecast: the grounded case (a pure continuation of today's data, every effect at zero), with situations (a) and (b) as the band ((b) the author's closer match to current UK reinvestment, the central reading; (a) the cautious bound).", files: "results/headline/ (new), results/final-run/ (new run folder…" },
-    { id: "341c", lane: "G", at: 0, len: 3, st: "ready", t: "Wealth growth anchored to the evidence rate", needs: [], why: "338c holds the lowest lines to the household arm's own aggregate wealth growth, which is 3.24% a year in (a) and 4.92% in (b) over 100 years, against GDP at 1.57%.", files: "model/model_v3/core/arm.py (or the hook), levers.json, lever…" },
+    { id: "341c", lane: "4", at: 0, len: 3, st: "ready", t: "Wealth growth anchored to the evidence rate", needs: [], why: "338c holds the lowest lines to the household arm's own aggregate wealth growth, which is 3.24% a year in (a) and 4.92% in (b) over 100 years, against GDP at 1.57%.", files: "model/model_v3/core/arm.py (or the hook), levers.json, lever…" },
     { id: "342c", lane: "G", at: 0, len: 2, st: "hold", t: "The selected-effects point and the combined run (after 288c)", needs: [{ id: "288c" }], why: "288c is the grounded, effects-zero reference with the sweeps around it.", files: "model-specs/selected-effects-point.md, results/final-run/<ru…" },
     { id: "343c", lane: "G", at: 0, len: 2, st: "hold", t: "Review the fund and promise code", needs: [], why: "A read-only code review of the fund, waterfall, levy and promise-regime code, against their specs and the claims the reports make.", files: "results/code-review/fund-and-promise.md, project/brief-sugge…" },
     { id: "344c", lane: "G", at: 0, len: 2, st: "hold", t: "Review the replacement runner and lever code", needs: [], why: "A read-only review of the replacement, runner, final-run writer and lever code against the lever register: does each registered lever do what the register says, with the stated range and default, and does the final-run writer record every lever in `levers.csv`?", files: "results/code-review/replacement-runner-levers.md, project/br…" },
