@@ -2,7 +2,7 @@
 
 - **Status:** hold; released by the guru when all six Needs are merged (the author wants as few headline runs as possible and accepts the delay)
 - **Agent:** 5
-- **Needs:** 319c, 338c, 339c
+- **Needs:** 319c, 338c, 339c, 340c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-05
@@ -65,3 +65,6 @@ Change report as in `AGENTS.md`. A target that is missed is reported with the nu
 - Fund: `fund_cap` (336c) is built and swept; the fund is read on a log axis and the fan charts to year 150, the run goes to 300.
 
 - Lines (335c, 2026-12-08): the headline point uses `line_growth: cohort` (lines keep their place); `persons` is shown once as the labelled row 'lines as persons' (the old arm: the lowest lines outgrow the index and `fixed` reaches 100% payers).
+
+- Political block (author, 2026-12-09): 50% is a measure, not an indicator of sustainability; a block of 20 to 30% who benefit visibly is already influential. Report the bloc and `maj50` share as P10/P50/P90 fans by year (not only whether 50% is crossed), the first year the share is at least 20, 30, 40 and 50%, the lowest share after the first pass (P10 and median over paths), and the years above 25 and 33%. The writer (334c) carries the fans; add the thresholds to the headline table.
+- Fund (author, 2026-12-09): S is sized to guarantee refunds and should rarely run dry; L is the leftovers. The headline reports how often L tops S up and S is short (340c), and the fund as a multiple of GDP, with the targets as 340c finds them.

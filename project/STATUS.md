@@ -14,7 +14,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent 3 | free |  |
 | Agent 4 | 339c (Promise regimes) |  |
 | Agent 5 | 288c (The headline baseline run and the headline…) |  |
-| Agent 6 | 338c (Lines that keep their place in the wealth…) |  |
+| Agent 6 | 338c (Lines that keep their place in the wealth…) | 340c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
