@@ -1101,3 +1101,7 @@ Author ruled the arm's aggregate wealth growth is anchored to the external evide
 ## 2026-12-09 Guru: 320c, 339c, 340c merged and retired; 349c proposed
 
 Merged on green `standard-checks`: 320c PR 115, 339c PR 119 (PR 117 closed as superseded), 340c PR 118; main checked after the merges (tripwire holds, budget test 3 passed, 40 lever, promise and reserve tests passed). 320c: pace is not a function of n, p, s or A in the council run because the surplus is held (cap flag off) and no step pauses; s (promise) and A tied to GDP matter. 339c: see STATUS; the three promise regimes are labelled, the choice is the author's; the q-times-levy cap is a promise to the fund, the share form a promise to households. 340c: S is not rarely dry in (a) (48% of paths empty at refunds, 22% unpaid); S* is sized on A that holds the levy and gains spikes; L* bounded by n(D+Delta) to year 250, then 3A follows the arm's growth; cohort does not change growth. Discrepancy found: the council runs have the cap flag off (E0), the register central (I-D8n) is 1. 288c's Needs now 341c only; 349c (fund calibration: S on the refunds, L bounded, cap on) written on hold for the author's ruling on whether it gates 288c.
+
+## 2026-12-09 Author: 349c gates 288c; assignments
+
+349c (fund calibration) gates 288c and the headline runs with the cap flag on; 349c to agent 3, ready. 341c on agent 2 (agent 4 out of tokens). 288c Needs 341c, 349c. Secondary briefs 343c to 348c stay held.

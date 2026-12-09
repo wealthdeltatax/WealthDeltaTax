@@ -2,7 +2,7 @@
 
 - **Status:** hold; released by the guru when all six Needs are merged (the author wants as few headline runs as possible and accepts the delay)
 - **Agent:** 5
-- **Needs:** 341c
+- **Needs:** 341c, 349c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-05
@@ -76,3 +76,5 @@ The effects levers are speculative on purpose. The sweeps, on both sides of zero
 
 ## Pre-release audit (guru, after 340c and 341c merge, before the run is dispatched)
 The run is long, so before releasing it the guru reads the merged main against the S0 driver and answers: (1) any lever added, renamed or re-ranged since S0 (register, `levers.json`, the 333c ranges, the stale `effect_note`) that the driver or `levers.csv` misses; (2) the headline point's levers match `model-specs/hand-picked-point-draft.md` after 339c, 340c and 341c (promise regime rows, `line_anchor`, `line_growth`, fund cap row, the old arm row); (3) the fund and the cap readings stay sane at year 300 under the 341c anchor (receipts and fund at a credible multiple of GDP); if not, 288c waits; (4) the writer takes a second point (342c) and the tiny dry run still equals a direct run; (5) the descent set, `maj50` durability and coupled cells are the 319c rows wanted; (6) the run budget and job split are re-estimated and the `[run]` token is used once. Anything found goes into a short brief or a driver fix first. The aim is one run, not a rerun.
+
+- Fund (author, 2026-12-09): 349c (S sized on the refunds, L bounded) gates this run and the headline runs with the cap flag on (register central I-D8n); the setting 349c recommends and the author rules on is the headline's fund, the council's old cap-off case a labelled row.

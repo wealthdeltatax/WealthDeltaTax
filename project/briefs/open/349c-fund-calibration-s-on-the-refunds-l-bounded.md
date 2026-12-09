@@ -1,10 +1,10 @@
 # 349: Fund calibration: S on the refunds, L bounded, the cap on
 
-- **Status:** hold (the author to rule whether it gates 288c; the guru recommends it does)
-- **Agent:** none
+- **Status:** ready
+- **Agent:** 3
 - **Needs:** none
 - **Length:** 2
-- **Asks:** the author: does 349c gate 288c, and is the cap flag on in the headline (the register central I-D8n is 1; the council runs have it off)
+- **Asks:** none; the author ruled 2026-12-09: it gates 288c and the headline runs with the cap flag on
 - **Author/date:** K. Ogata with the guru, 2026-12-09
 - **Depends on:** 340c (done), 336c (done), 341c
 - **Read:** `results/fund-targets/report.md` (section 5, the proposal); `model/model_v3/core/waterfall.py`; `core/fund_design.py`; `model-specs/swf-redesign.md`; `model-specs/fund-cap.md`
@@ -37,7 +37,7 @@ The model tests, `tests/project`, the tripwire, the lever smoke.
 The headline run; changing any default (the author rules after reading).
 
 ## Open questions
-Whether it gates 288c.
+None.
 
 ## Implementation notes
 <!-- progress:start -->
@@ -47,5 +47,5 @@ Whether it gates 288c.
 - **Gotchas:**
 - **Resume:**
 - **Not run:**
-- **State:** hold
+- **State:** ready
 <!-- progress:end -->
