@@ -18,7 +18,7 @@ jobs:
       brief: 288c
       role: ${{ inputs.by || 'code' }}
       driver: results/headline/run.py --mode dry --workers {nproc} --out out
-      tables: results/headline/tables.py out
+      tables: results/headline/dry_tables.py out
       out_dir: out
       artifact: headline-dry-results
       timeout: 90

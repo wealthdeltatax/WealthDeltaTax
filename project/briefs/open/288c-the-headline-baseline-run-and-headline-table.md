@@ -83,7 +83,7 @@ The run is long, so before releasing it the guru reads the merged main against t
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S0. `results/headline/` (run.py, tables.py), `.github/workflows/headline.yml` (the full run: `[run]` or dispatch, with a `chunk` input; not released) and `headline-dry.yml` (the tiny dry run: `[dry]` only). Dry run 48305720709: 86 jobs in 9 s, 50 paths, 30 years, all five contract files written and read back, no cell failed.
+- **Done:** S0. `results/headline/` (run.py, dry_tables.py; 292c's tables.py kept), `.github/workflows/headline.yml` (the full run: `[run]` or dispatch, with a `chunk` input; not released) and `headline-dry.yml` (the tiny dry run: `[dry]` only). Dry run 48305720709: 86 jobs in 9 s, 50 paths, 30 years, all five contract files written and read back, no cell failed.
 - **Next:** wait for 319c, 338c, 339c to merge; then S1: wire `line_growth` (338c) and the 339c regimes, read 294c's solved schedules for the schedule levers, dispatch the 10,000-path run in both chunkings (`--chunk 1000` and `--chunk 5000`).
 - **Decisions:** `--mode` has no default and `full` needs `--confirm-full 288c`. Point 10,000 paths of seed 20261118 in chunks; ribbons and cube 1,000 paths a cell pooled over three seeds. Payer flag of each year as 303c and 317c (not 334c's `payer0`). Unwired levers are skipped cells with a reason in ribbons.csv.
 - **Gotchas:** first dry run failed on a 1-D `payer0` sliced as 3-D; second failed only the effects both-signs check because the dry sweep took two values on one side. Both fixed; the full run is unaffected.
@@ -94,7 +94,7 @@ The run is long, so before releasing it the guru reads the merged main against t
 ```
 Change report
 - Task: 288c S0, set up the headline run (not dispatched)
-- Files changed: results/headline/{run.py,tables.py}; .github/workflows/{headline.yml,headline-dry.yml}; this brief
+- Files changed: results/headline/{run.py,dry_tables.py} (292c tables.py untouched); .github/workflows/{headline.yml,headline-dry.yml}; this brief
 - What is different now: the whole headline run is one command (`run.py --mode full --confirm-full 288c`) writing point.json, fan.csv, ribbons.csv, cube.csv, levers.csv, headline.json and run-info.json; a dry run of the same driver passes on Actions.
 - New or changed interfaces: `headline.yml` (not started by a plain push; `[run]` or dispatch, input `chunk`); `headline-dry.yml` (`[dry]` or dispatch)
 - Acceptance criteria: S0 only: driver, tables, caller and dry run built and read back: met (run 48305720709). The criteria of the full run (byte identity, table and labels, statements, headline status) are not yet applicable.
