@@ -44,11 +44,27 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 code: `waterfall.regime/attach` + backstop and capped steps, `replacement.ahead` + `k`, runner lever reads, levers.json, 4 smoke rows, tests/model/model_v3/test_promise_regimes.py, spec model-specs/promise-regimes.md, levers_sha256 re-pinned.
-- **Next:** S2 driver results/promise-regimes/run.py + tables.py + workflow promise-regimes.yml; S3 report, change report.
-- **Decisions:** multi-year rule = forward sum of the walk's claim (foresight, labelled); backstop repaid from surplus above S*+L*; capped has levy and share forms, deferred or lost.
-- **Gotchas:** runner `_core_pass` passed a fresh `fs.kw(ctx)` to revenue, dropping 313c's cover; now `kw`. Tests run on Actions only.
-- **Resume:** `git log origin/main..HEAD`; continue from Next.
-- **Not run:** all tests and the study (Actions only).
-- **State:** S1 in progress
+- **Done:** S1 code, tests, smoke rows, spec; S2 driver, tables, workflow; study started (run 48239760834, commit c3c27a3, "started, not read"); change report below.
+- **Next:** read the study run (`gh run view 48239760834 --log > run.log`, `python -I project/tools/decode_read.py run.log outdir`), write `results/promise-regimes/report.md` (all three regimes side by side per cell, what each costs the fund, the government and households, which promise each is), then the register row and the 288c description (guru files).
+- **Decisions:** multi-year rule = forward sum of the walk's claim (foresight, labelled); backstop repaid from the surplus above S* + L*, net of it for the cuts; capped has levy and share forms, deferred or lost; backstop and multi-year points are skipped in a (cell, seed) where today's rule holds.
+- **Gotchas:** runner `_core_pass` passed a fresh `fs.kw(ctx)` to revenue, which dropped 313c's cover from the runner path (the 313c study used its own call); now `kw`. Tests run on Actions only. `levers_sha256` re-pinned (ed832e00).
+- **Resume:** `git log origin/main..HEAD`; read run 48239760834 and the PR's `standard-checks`.
+- **Not run:** every test (Actions only); standard-checks on the PR not read; the study not read.
+- **State:** pushed (branch code/339-promise-regimes), PR open
 <!-- progress:end -->
+
+### Change report
+```
+Change report
+- Task: brief 339c: promise regimes (rule with a multi-year floor, backstop, capped promise), S1 to S3 except the report and register row
+- Files changed: model/model_v3/core/waterfall.py (regime, attach, backstop and capped steps, records only with a regime); core/replacement.py (k, ahead); core/revenue.py (liability read through ahead, levy handed to the regime); runner/runner.py (Ctx.regime, promise_k, attach; the revenue call now takes the cover-carrying `kw`); levers.json (promise_k, promise_regime, promise_ceiling, promise_q, promise_cap_form, promise_defer, note); lever_smoke.json (4 rows); tests/model/model_v3/test_promise_regimes.py; model-specs/promise-regimes.md; results/promise-regimes/{run.py,tables.py}; .github/workflows/promise-regimes.yml; project/restructure/move-tripwire-baseline.json (levers_sha256 only)
+- What is different now: three labelled promise regimes exist as levers, off by default; the study measures them on 313c's 72 cells
+- New or changed interfaces: --lever promise_regime=rule|backstop|capped, promise_ceiling, promise_q, promise_cap_form, promise_defer, promise_k; waterfall result keys gov_draw, gov_debt, gov_repaid, claim_paid, deferred, claim_lost (only with a regime)
+- Acceptance criteria: rule k = 1 byte for byte: by construction (ahead returns its input at k = 1, no new key without a regime; test R2), not yet run; tripwire: levers_sha256 re-pinned, not run; backstop unlimited leaves no refund unpaid: test R3, the study reads it per cell, not read; paid + deferred + lost = claim: test R5, not run; three regimes side by side per cell: tables.md section 1, not read
+- Deviations from the brief: project/restructure/move-tripwire-baseline.json edited (a new lever changes levers_sha256; not in Touches); .github/workflows/promise-regimes.yml added (the study workflow); register row (model-specs/lever-register.md) and the 288c description left to the guru (outside Touches); the study runs 12 points per (cell, seed), skipping the multi-year and backstop points where today's rule holds
+- Risks / follow-ups: nothing was run locally (AGENTS Tests); the study may hit its 320 minute guard (seed-major, so whole seeds are kept); the multi-year rule has foresight; a capped refund inside the cap can still fail if S and L cannot pay it; runner.py is at its 460 budget (459)
+- Instruction friction: none
+- Verification: local: check_agent_docs and build_lane_plan --check pass; py_compile of every changed file. Study run 48239760834 (commit c3c27a3): started, not read. standard-checks on the pull request: started by the PR, not read. Not run: model suite, tests/project, tripwire, lever smoke (they are in standard-checks)
+- Overview sections likely needing an update: promise and refund-guarantee sections; the lever list
+- Commit / branch: code/339-promise-regimes
+```
