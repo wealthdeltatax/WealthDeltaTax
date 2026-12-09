@@ -136,8 +136,10 @@ def extract(c, raw, hk, ctx0, th2):
     hw = hw / hw.sum()
     wdt = 1e6 * bd._net(fl, True) * np.tile(base.adults_k / base.households_k, k)[None, :, None] / fl['idx'][:, None, :]
     inc = bd.incidence(R.patched(ctx0, th2), names, ctx0.mp['parts'], ctx0.mp['payer_taxes'], **({} if c['incidence'] == 'proportional' else dict(method=c['incidence'])))
-    P = wdt.shape[2]
-    parts = [su.bloc(hk.PHI[:, :6, a:a + SLICE], inc[:6], base.income_deciles['total_tax'], base.income_deciles['gross_income'], wdt[:, :, a:a + SLICE], hw, fl['payer0'][:, :, a:a + SLICE]) for a in range(0, P, SLICE)]
+    T, P = wdt.shape[0], wdt.shape[2]
+    ph = np.broadcast_to(np.asarray(PD.th.ladder(c['thr'])[raw.thr['k']] if raw.thr else PD.th.phase(T, c['thr']), float).reshape(T, -1), (T, P))      # 317c's phase of each year and path
+    flag = fl['w0'] >= base.w_min * fl['idx'][:, None, :] * ph[:, None, :]                                                                           # 303c's payer flag of each year
+    parts = [su.bloc(hk.PHI[:, :6, a:a + SLICE], inc[:6], base.income_deciles['total_tax'], base.income_deciles['gross_income'], wdt[:, :, a:a + SLICE], hw, flag[:, :, a:a + SLICE]) for a in range(0, P, SLICE)]
     b = {key: np.concatenate([q[key] for q in parts], axis=1) for key in ('share', 'half', 'maj50', 'payer')}
     unpaid, unmet = 100.0 * np.asarray(f['unpaid']) / gdp, 100.0 * np.asarray(f['unmet']) / gdp
     series = dict(six_share=hk.phi_group(names[:6]), nine_share=hk.phi_group(None), fund_pct_gdp=100.0 * np.asarray(f['stock']) / gdp, payer_share=b['payer'], net_wdt_pct_gdp=np.asarray(r['M1a']),
