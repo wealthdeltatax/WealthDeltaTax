@@ -62,11 +62,22 @@ def unit_setting(levers):
     return None if g == 'off' else float(g)
 
 
+def bound_setting(levers):
+    """349c: the lever `l_bound` ('off', 'a3' or a multiple g > 0 of GDP): the l A part of L* taken from A3 (the mean refund), or capped at g x GDP. None when off, so a run and its record are as before."""
+    b = levers.get('l_bound', 'off')
+    if b == 'a3':
+        return b
+    if b != 'off' and (isinstance(b, bool) or not isinstance(b, (int, float)) or not b > 0):
+        raise ValueError(f"l_bound is off, a3 or a multiple of GDP above 0: {b!r}")
+    return None if b == 'off' else float(b)
+
+
 def check(cfg):
     """(design, n, o, cap) with the defaults filled in; ValueError outside the options."""
     cfg = dict(cfg or {})
     cfg.pop('gov', None)                                                              # 304c: the government's part of the running cost is read by waterfall_fund
     cfg.pop('fund_cap', None)                                                         # 336c: cap_setting's dict, read by waterfall_fund
+    cfg.pop('l_bound', None)                                                          # 349c: bound_setting's value, read by waterfall_fund
     cfg.pop('reserve_gdp', None)                                                      # 320c: unit_setting's share, read by waterfall_fund
     cfg.pop('regime', None)                                                           # 339c: the promise regime (`regime`) is read by waterfall_fund
     x = {k: cfg.pop(k, v) for k, v in EXTRA.items()}
@@ -115,6 +126,11 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     if ug is not None and (A is not None or gdp is None):
         raise ValueError('reserve_unit_gdp needs gdp and no given A')
     A = (ug / 100.0 * np.asarray(gdp, float) if ug is not None else fd.reserve_unit(rec - ref, d, ref)) if A is None else np.asarray(A, float)
+    lb = (cfg or {}).get('l_bound')                                                   # 349c: None, 'a3' (l A from the mean refund) or g (l A at most g x GDP)
+    if isinstance(lb, float) and gdp is None:
+        raise ValueError('an l_bound in multiples of GDP needs gdp')
+    lA = d['l'] * (fd.rolling(ref, int(d['w'])) if lb == 'a3' else A)
+    lA = np.minimum(lA, lb * np.asarray(gdp, float)) if isinstance(lb, float) else lA
     st = d['s'] * A if d['s_b'] is None else fd.stress_target(ref, d['s_b'])
     hook = NoHook(P) if hook is None else hook
     z = lambda: np.zeros((T, P))
@@ -168,7 +184,7 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         tS = np.minimum(L, need - dS)
         S, L = S + tS, L - tS
         D, Delta = hook.demand(t)
-        Lt = np.maximum(d['l'] * A[t], n * (D + Delta))
+        Lt = np.maximum(lA[t], n * (D + Delta))
 
         def replace():                                                                    # 5: the revenue of taxes already cut: cash, then L
             nonlocal c, L
