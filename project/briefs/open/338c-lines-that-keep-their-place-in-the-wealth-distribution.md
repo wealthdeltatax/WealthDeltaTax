@@ -40,11 +40,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** S1 (commit 98bba98): lever `line_growth` (`persons` default, `cohort`), `runner/line_growth.py` (layer 3.55), tests, smoke row, spec `model-specs/line-growth.md`, budget rows, tripwire `levers_sha256` re-pinned. S2 driver, tables and workflow pushed with `[run]`.
+- **Next:** read run 48284252316 (`gh run view 48284252316 --log > run.log`, `python -I project/tools/decode_read.py run.log outdir`); S3: `results/line-growth/report.md`, change report here, lever register and 288c brief text, PR via `gh api`; confirm on Actions the model tests, `tests/project`, tripwire and lever smoke.
+- **Decisions:** plain cap (a line above the aggregate grows at the aggregate; nothing added above it); raising the low lines rejected (invents returns). The aggregate after the cap sits a little below the one before it: tolerance stated 0.4 pp in any year, 0.2 pp over 100 years; S2 reports the measured values. 319c is not merged: fixed threshold only.
+- **Gotchas:** files outside Touches: `runner.py` (one field), `tests/model/model_v3/conftest.py` (layer), `architecture.md` budget rows and totals, tripwire baseline, the caller workflow: flag in the change report (NEEDS THE AUTHOR).
+- **Resume:** branch `code/338c-line-growth`.
+- **Not run:** nothing run locally by rule. The study run 48284252316 is started, not read. Model tests, tripwire and lever smoke not yet seen green.
+- **State:** wip
 <!-- progress:end -->
