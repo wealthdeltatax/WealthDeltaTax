@@ -1,7 +1,7 @@
 # 320: The reserve targets as the council's pace lever
 
-- **Status:** in progress (revived by the author 2026-12-09, "do brief 320c"; parked 2026-12-07)
-- **Agent:** code
+- **Status:** underway (revived by the author 2026-12-09, "do brief 320c"; parked 2026-12-07)
+- **Agent:** none
 - **Needs:** 313c
 - **Length:** 2
 - **Asks:** none
