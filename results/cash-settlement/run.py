@@ -183,7 +183,7 @@ def main():
     meta = dict(brief='318c', commit=commit, seed=A.seed, paths=A.paths, horizon=A.horizon, years=list(YEARS), modes=list(MODES), income_cap=INCOME_CAP, end=END, households=hh, cells=cl,
                 income_by_decile=today['income'], r_def_note='lien deferral rate I-D1m, central 2% real (the arm reads it from the run)', incidence='etb')
     cs.context(A.seed, A.paths)
-    jobs = [(n, c, m, hh) for n, c in cl.items() for m in (MODES[:1] if A.smoke else MODES)]
+    jobs = [(n, c, m, hh) for n, c in cl.items() for m in MODES]
     failed, t0 = {}, time.time()
     with mp.get_context('fork').Pool(max(1, min(A.workers, len(jobs))), maxtasksperchild=1) as pool:
         for name, mode, res, err in pool.imap_unordered(job, jobs, chunksize=1):
