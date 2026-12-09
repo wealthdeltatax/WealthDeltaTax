@@ -1,0 +1,51 @@
+{
+ "brief": "336c",
+ "commit": "e61c5b64",
+ "paths": 200,
+ "horizon": 300,
+ "seeds": [
+  20261118,
+  20261125,
+  20261201
+ ],
+ "configs": [
+  [
+   "off",
+   null
+  ],
+  [
+   "replace",
+   2
+  ],
+  [
+   "replace",
+   3
+  ],
+  [
+   "replace",
+   5
+  ],
+  [
+   "replace",
+   10
+  ],
+  [
+   "rebate",
+   2
+  ],
+  [
+   "rebate",
+   3
+  ],
+  [
+   "rebate",
+   5
+  ],
+  [
+   "rebate",
+   10
+  ]
+ ],
+ "jobs": 54,
+ "wall_s": 161
+}
