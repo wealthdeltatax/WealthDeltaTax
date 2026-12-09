@@ -1,7 +1,7 @@
 # 320: The reserve targets as the council's pace lever
 
-- **Status:** underway (revived 2026-12-09; agent 3 built S1 and S2 on PR 115, now conflicted; agent 2 takes it to merge, author 2026-12-09)
-- **Agent:** 2
+- **Status:** review (S1 and S2 done on PR 115; the PR conflicts with main in runner.py and mechanical files; the author keeps it with agent 3)
+- **Agent:** 3
 - **Needs:** none
 - **Length:** 2
 - **Asks:** none
