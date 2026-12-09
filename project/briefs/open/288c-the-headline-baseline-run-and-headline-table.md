@@ -1,9 +1,9 @@
 # 288: The headline baseline run and the headline table (the numbers the first paper opens with)
 
 - **Status:** hold; released by the guru when all six Needs are merged (the author wants as few headline runs as possible and accepts the delay)
-- **Agent:** 6
-- **Needs:** 319c, 338c, 339c
-- **Length:** 2
+- **Agent:** 5
+- **Needs:** 339c, 340c, 341c
+- **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-05
 - **Depends on:** 268c, 277c, 279c (done), 280c, 284c, 285c, 286c, 287c (done), 293c, 294c, 295c, 296c (done: 293c, 296c); and the phased threshold plan (`model-specs/phased-threshold-plan.md`) decides whether it is released before or after that study
@@ -38,7 +38,8 @@ Analysis only: nothing under `model/`. Driver `results/headline/run.py` on the 2
 `results/headline/` (new), `results/final-run/` (new run folder and its README row), `.github/workflows/` (the study and read callers for this driver, from the 268c caller), `project/agents/friction-log.md`. Not `model/`.
 
 ## Stages and session budget
-- S1 (after the author's rulings): driver, tables and caller; dispatch the 10,000-path run in both chunkings; push. Checkpoint: the run ids.
+- **S0 (set up now, author 2026-12-09; the run is not dispatched):** open the branch `code/288-headline`; build the driver, tables and caller on the final-run writer (334c, `out/final_run.py`) so the whole run is one command; the grounded point (the author's confirmed values, `model-specs/hand-picked-point-draft.md`: reserve 0.5%, £10m descent start, government grant 20 years, (b) central and (a) cautious), `line_growth` and `promise_regime` as parameters that read the merged levers when 338c and 339c land (an unset lever is a labelled gap, not a silent default); the ribbons both ways (e and S1 separate), the cube, the fixed plus named descents and one coupled cell, the `pace_carry` row, the `persons` row, the uncapped fund with the cap as a row, the fans to year 150 and the fund on a log axis; the tripwire and a tiny dry run of the whole driver (`results/final-run-dry/` method, 50 paths, 30 years) that writes all five files and reads them back; the workflow, with no `[run]` token and no dispatch. Push the branch with the progress block `State: set up, waiting on 319c, 338c, 339c`. The writer must accept a second point (a set of lever values) and write its point record and fans beside the first, without code changes, for 342c (OpenAI note OA-20261209-03; the selected-effects run after 288c). **Do not dispatch the 10,000-path run and do not put `[run]` in a commit message.** The guru releases the run when every Need is merged.
+- S1 (after the author's rulings and the Needs merged): driver, tables and caller; dispatch the 10,000-path run in both chunkings; push. Checkpoint: the run ids.
 - S2: read both; the byte-identity check; the table, status labels, statements, run record; change report, pull request.
 Stages are the order of work, not session limits (`AGENTS.md`, Sessions and stages): carry on through them, push after each, and end the session only where the next stage needs the output of a run just started. Nobody waits for any run but `rough-run`, and nothing runs by hand.
 
@@ -64,3 +65,14 @@ Change report as in `AGENTS.md`. A target that is missed is reported with the nu
 - Fund: `fund_cap` (336c) is built and swept; the fund is read on a log axis and the fan charts to year 150, the run goes to 300.
 
 - Lines (335c, 2026-12-08): the headline point uses `line_growth: cohort` (lines keep their place); `persons` is shown once as the labelled row 'lines as persons' (the old arm: the lowest lines outgrow the index and `fixed` reaches 100% payers).
+
+- Political block (author, 2026-12-09): 50% is a measure, not an indicator of sustainability; a block of 20 to 30% who benefit visibly is already influential. Report the bloc and `maj50` share as P10/P50/P90 fans by year (not only whether 50% is crossed), the first year the share is at least 20, 30, 40 and 50%, the lowest share after the first pass (P10 and median over paths), and the years above 25 and 33%. The writer (334c) carries the fans; add the thresholds to the headline table.
+- Fund (author, 2026-12-09): S is sized to guarantee refunds and should rarely run dry; L is the leftovers. The headline reports how often L tops S up and S is short (340c), and the fund as a multiple of GDP, with the targets as 340c finds them.
+
+- Wealth growth (author, 2026-12-09): the arm's aggregate wealth growth is anchored to the external evidence rate (341c). The headline point uses `line_anchor: external` and `line_growth: cohort`; the old arm shown once as a labelled row.
+
+## Purpose of the speculative effects (author, 2026-12-09)
+The effects levers are speculative on purpose. The sweeps, on both sides of zero, map what each assumed effect would do to the fiscal result and where it would break even; they are not forecasts and a ribbon's middle is not an estimate. 288c is the grounded reference (effects zero) with those sweeps around it. After the author has read the map, the author argues from the evidence for a likely combined set of effects, and that set is run once, together, against the reference (342c, after 288c). Nothing in 288c estimates an effect or settles which are likely. The capital-allocation channel (OA-20261209-02) is a stage-two mechanism the author accepts; it is not in 288c and is checked against E3 and E4 for double counting before any value is selected.
+
+## Pre-release audit (guru, after 340c and 341c merge, before the run is dispatched)
+The run is long, so before releasing it the guru reads the merged main against the S0 driver and answers: (1) any lever added, renamed or re-ranged since S0 (register, `levers.json`, the 333c ranges, the stale `effect_note`) that the driver or `levers.csv` misses; (2) the headline point's levers match `model-specs/hand-picked-point-draft.md` after 339c, 340c and 341c (promise regime rows, `line_anchor`, `line_growth`, fund cap row, the old arm row); (3) the fund and the cap readings stay sane at year 300 under the 341c anchor (receipts and fund at a credible multiple of GDP); if not, 288c waits; (4) the writer takes a second point (342c) and the tiny dry run still equals a direct run; (5) the descent set, `maj50` durability and coupled cells are the 319c rows wanted; (6) the run budget and job split are re-estimated and the `[run]` token is used once. Anything found goes into a short brief or a driver fix first. The aim is one run, not a rerun.

@@ -1,8 +1,8 @@
 # 320: The reserve targets as the council's pace lever
 
-- **Status:** review (revived by the author 2026-12-09, "do brief 320c"; parked 2026-12-07)
-- **Agent:** none
-- **Needs:** 313c
+- **Status:** underway (revived by the author 2026-12-09; PR 115)
+- **Agent:** 2
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-07

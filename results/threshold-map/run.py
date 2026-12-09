@@ -9,7 +9,7 @@ Settings of every cell unless the group says otherwise (author, 2026-12-08): the
 boundary: the same x runs faster under `on`); `incidence: etb` (315c); `fund_cost: government`, share 1, cooperates, **20 years** (the author's confirmed point of 2026-12-08, not the brief's 10); opening reserve **0.5% of year-1 GDP** (the confirmed point, not 310c's per-situation values).
 End threshold: the model's `ratio` is the end over the median house price per adult (GBP 300,000), `w_start` is the start over the end. The "all adults" end is GBP 1,500 an adult (ratio 0.005): below the mean wealth of the poorest line D1 (about GBP 2,670 an adult),
 so every one of the 14 lines is a payer line from year 1 (a line is a decile mean: a household with no wealth sits below it and pays nothing). It needs income and liquid assets for D1 to D3: the register rows I-D9i to I-D9n (337r) and `base.py` (319c S0); D1's liquid assets are floored at zero.
-Per run: by year in YEARS the threshold (multiple of the end), payers, the six's and the nine's replaced share, net WDT, the fund (S + L, % of GDP) and the bloc (M16), `half` and `maj50` (M16b) as means over paths; per path the failures, the refund promise (310c severity), the year both reserves
+Per run: by year in YEARS the threshold (multiple of the end), payers, the six's and the nine's replaced share, net WDT, the fund (S + L, % of GDP) and the bloc (M16), `half` and `maj50` (M16b) as means over paths, for the six and for the nine taxes retired (the first run, 48258333713, read the six only; the nine is the reading of 315c's headline); per path the failures, the refund promise (310c severity), the year both reserves
 fill, and `maj50`'s durability (first year at 50% of households, whether it stays above for 10, 25 and 50 years, the year it falls back, the share of the horizon above 50%)."""
 import sys, os, json, time, argparse, importlib.util, subprocess, multiprocessing as mp
 from dataclasses import replace
@@ -146,7 +146,7 @@ def durability(m):
 
 
 def support_record(c, raw, hk, ctx, t_):
-    """303c's bloc (M16) and `maj50` (M16b) on the walk's lines with the payer flag of each year, in slices of paths, under the cell's incidence method; the means over paths sampled at YEARS and the per-path durability."""
+    """303c's bloc (M16) and `maj50` (M16b) on the walk's lines with the payer flag of each year, in slices of paths, under the cell's incidence method, for the six and for the nine taxes retired; the means over paths sampled at YEARS and the per-path durability."""
     cs.set_sit(SIT, ctx)
     fl, base = raw.fl, raw.base
     L = len(base.labels)
@@ -159,12 +159,13 @@ def support_record(c, raw, hk, ctx, t_):
     inc = bd.incidence(R.patched(ctx, t_), list(hk.names), ctx.mp['parts'], ctx.mp['payer_taxes'], c['inc'])
     ph = phase_of(raw, c['thr'], T, P)
     flag = fl['w0'] >= base.w_min * fl['idx'][:, None, :] * ph[:, None, :]
-    parts = [su.bloc(hk.PHI[:, :6, a:a + pd.SLICE], inc[:6], bill, income, wdt[:, :, a:a + pd.SLICE], hw, flag[:, :, a:a + pd.SLICE]) for a in range(0, P, pd.SLICE)]
-    bl = {q: np.concatenate([p[q] for p in parts], axis=1) for q in ('share', 'half', 'maj50')}
     iy = [y - 1 for y in YEARS]
-    out = {q: bl[q].mean(axis=1)[iy].tolist() for q in bl}
-    out['dur'] = durability(bl['maj50'])
-    out['maj50_paths_t'] = {str(y): float((bl['maj50'][y - 1] >= 0.5).mean()) for y in YEARS}
+    out = {}
+    for tag, sl in (('six', slice(0, 6)), ('nine', slice(0, len(hk.names)))):                           # 315c's two readings: the six taxes retired first, and all nine
+        parts = [su.bloc(hk.PHI[:, sl, a:a + pd.SLICE], inc[sl], bill, income, wdt[:, :, a:a + pd.SLICE], hw, flag[:, :, a:a + pd.SLICE]) for a in range(0, P, pd.SLICE)]
+        bl = {q: np.concatenate([p[q] for p in parts], axis=1) for q in ('share', 'half', 'maj50')}
+        out[tag] = {q: bl[q].mean(axis=1)[iy].tolist() for q in bl}
+        out[tag]['dur'] = durability(bl['maj50'])
     return out
 
 

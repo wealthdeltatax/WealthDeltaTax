@@ -76,3 +76,5 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Happened: S1 below 0 was refused by `model/model_v3/core/replacement.py`, and `tests/model/model_v3/test_effects.py` stood at 149 of its 150-line budget; neither was named.
 - Cost: an edit outside Touches (so no ready-to-merge) and a second test file.
 - Suggest: when a brief widens a lever's range, grep for the same bound downstream and list the files.
+
+- 2026-12-09 (code, 319c): `decode_read.py` run on a whole log of a multi-job study (six jobs print files of the same name) overwrites each file and prints FAIL for the sha256 of all but the last. Worked around by splitting the log by job name first. A note in `agent-code.md` (Reading a run) or a per-job output folder in the decoder would remove it.
