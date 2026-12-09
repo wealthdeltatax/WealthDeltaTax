@@ -345,6 +345,13 @@ Entry format, newest at the bottom:
 - Status: open
 
 
+### Income and liquid assets for the D1 to D3 lines, so a threshold can reach all adults
+- Found by: code, 319c, 2026-12-08
+- Where: `model/model_v3/core/base.py` (`BANDS`, `IDS['income']`, `_share`; `build_base` raises when a line at or above W_min has nan income or liquid assets); register rows I-D9a to d (D4 and above only); `data/country-packs/GBR/wealth_distribution.csv` (`net_financial_share` has no D1 to D3 band)
+- Problem: any end threshold at or below the D3 line (about GBP 45,000 an adult) raises `BaseError`, so 319c's "all adults" end cannot run. The brief expected a one-line change in `threshold.py`; the refusal is in `base.py` and needs data. `band_composition.csv` gives net financial 0% for D1-3 (liquid = 0); the income of D1-3 has no source. Author ruled (2026-12-08): add D1-3 rows; the research role derives the income by the 012r method from Table 2.6 (`data/rates/totalwealthtables.xlsx`), as a judgement row (low, central, high).
+- Suggested lane: r (the row), then c (`base.py`: band D1-3 in `BANDS` and `IDS`, default unchanged, test, the register checklist in `session-rules.md`, `ALL_END_GBP` in `results/threshold-map/run.py`)
+- Status: 337r merged (rows proposed); 319c stage S0 enters the rows and does the `base.py` change
+
 ### `effect_note` in levers.json still states the old ranges of T1, S1 and S1d
 - Found by: code / 333c, 2026-12-08
 - Where: `model/model_v3/levers.json` (`effect_note`)

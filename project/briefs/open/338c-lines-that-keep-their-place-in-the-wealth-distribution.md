@@ -45,8 +45,8 @@ None.
 - **Decisions:** plain cap; tolerance 0.4 pp any year, 0.2 pp over 100 years (measured 0.20/0.32 year 1, 0.07/0.06 over 100).
 - **Gotchas:** none open.
 - **Resume:** branch `code/338c-line-growth`.
-- **Not run:** nothing local by rule; PR checks not yet read.
-- **State:** done
+- **Not run:** after merging main (2026-12-09): local `test_budget`, `test_rules`, `test_arm*`, `test_line_growth` pass (42); a rough point with `persons` equals main's output except `levers_sha256`; tripwire PASS after re-pinning `levers_sha256`. Standard-checks on the merge not yet read.
+- **State:** done, waiting for standard-checks
 <!-- progress:end -->
 
 ```

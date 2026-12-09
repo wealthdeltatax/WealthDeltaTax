@@ -10,11 +10,11 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 319c (The threshold map) |  |
-| Agent 3 | 336c (Excess release) |  |
+| Agent 2 | free |  |
+| Agent 3 | free |  |
 | Agent 4 | 339c (Promise regimes) |  |
-| Agent 5 | 316c (The late claim and a floor on the governme…) |  |
-| Agent 6 | 338c (Lines that keep their place in the wealth…) | 288c |
+| Agent 5 | 288c (The headline baseline run and the headline…) |  |
+| Agent 6 | 338c (Lines that keep their place in the wealth…) | 340c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
@@ -28,6 +28,9 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-09: 319c merged (PR 114) and retired: the threshold map (21 descents, six and nine, both situations, 200 paths by three seeds, 300 years). `maj50` (nine) is reached in every path of every cell (first year 41 to 89 in (a), 31 to 39 in (b)) but does not last: in `fixed` the median path falls back two years after it first passes; the share of the horizon above 50% is 72% (a) and 78% (b). Only slow descents from £10m hold it (88 / 82 / 52% of paths hold 10 / 25 / 50 more years over 200 years to £600k in (a)). 'All adults' (£1,500) is the earliest in (a) with no unpaid refund, but the six reach `maj50` in year 39 and never in 18% of paths.
+- 2026-12-09: 318c merged (PR 112) and 336c merged (PR 108), retired. 318c: 'worse off' is mostly an ordinary cash bill (half from savings, a quarter by sale, the rest deferred); a liquidity strain only for the pensioner in (b) (15% of income at year 30, 57% at year 60), and never above liquid assets. 336c: `fund_cap` binds on every path (year 8 to 27); `replace` brings the six forward to 5 to 18 years but raises unpaid-refund and political failure; `rebate` slows both; the fund still grows without bound after year 150.
+- 2026-12-09: 316c merged (PR 111) and retired: only a standing grant of the whole running cost removes the late claim (floor 1); floors below 1 cut the share of claiming paths by 2 to 4 points. 339c (code only: the three promise regimes) and 319c (code and the D1 to D3 rows, `base.py`, driver) merged; their studies are not yet read and both briefs stay open.
 - 2026-12-08: 313c, 335c and 337r merged (PRs 104, 105, 107) and retired. 313c: no coverage floor c (0.5 to 2) holds the refund promise where today's rule fails (54 of 72 cells; 15% of paths in (a), 0.1% in (b)); it is a run of falls draining L, not a one-year shortfall. 335c: the lowest lines' fast growth is the arm's construction (persons, not a cross-section). 337r: D1 to D3 income is £25,500, £31,000 and £37,500 a household (central), near the middle of D4 to D10, not low; net financial wealth is negative for D1.
 - 2026-12-08: 333c merged (PR 103) and 334c merged (PR 106), retired. 333c: T1, S1 and S1d accept negative sizes (T1 -1 to 1, S1 -0.5 to 0.5, S1d -1 to 1; defaults 0); a T1 that amplifies a loss to -100% or worse is refused; a negative S1d under `credited` or `tranche` can exceed the year's receipts and the excess is added to next year's refunds due (known limitation). 334c: the final-run writer `out/final_run.py` writes `point.json`, `fan.csv`, `ribbons.csv`, `cube.csv`, `levers.csv` to the contract; a tiny dry run in `results/final-run-dry/` equals a direct run (`equality.json`).
 - 2026-12-08: 317c merged (PR 102) and retired: `threshold_path: triggered` (the threshold steps down only when the retirement milestone is met; a fixed point over whole runs, at most 20 passes). In (a) coupling cuts fund failure from 60-73% to 34-45% and political failure from 68-70% to 21-35%, at a cost in time (end threshold median year 76-89 at dwell 1, 116-122 at dwell 5; the six 80-86 years against 41-52 decoupled); in (b) it is no worse. It never stalls within 300 years. The fund-floor condition did nothing.

@@ -1,6 +1,6 @@
 # 336: Excess release: a cap on the fund above its target
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3
@@ -39,11 +39,27 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** S1 (levers `fund_cap`, `cap_release`; release in `core/waterfall.py`, cuts in `core/replacement.py`; spec `model-specs/fund-cap.md`; tests; two smoke rows). S2 study run 48261180373 (read). S3: `results/fund-cap/report-336c.md` (the folder already holds 207c's `report.md`), `fund-log.png`, `tables.md`, `meta.json`, `runs.jsonl.gz`. Main merged in; budget rows raised (runner 465, replacement 260); tripwire re-pinned, PASS.
+- **Next:** the guru merges PR 108 on green `standard-checks` and retires the brief.
+- **Decisions:** where no tax is left to cut, `replace` returns the rest to payers (recorded as `rebate`); a rebate is an aggregate, not relief (M1c excludes it). Author agreed 2026-12-09.
+- **Gotchas:** files outside Touches: `core/replacement.py`, `core/revenue.py`, `runner/runner.py`, `runner/fund_switches.py`, the tripwire baseline, `architecture.md`, `.github/workflows/fund-cap.yml`. The study windows start at year 50, so the `cap_cut` table is 0.00 (the spend is in years 1 to 20).
+- **Resume:** `gh run list --branch code/336-excess-release`
+- **Not run:** standard-checks on the final commit, started by the push, not read (48261296282 on the merge commit was green). The study is not rerun.
+- **State:** done
 <!-- progress:end -->
+
+## Change report
+```
+Change report
+- Task: brief 336c, a cap on the fund above its target (S1 to S3)
+- Files changed: core/waterfall.py (release), core/replacement.py (cap_cut, floor), core/revenue.py (rebate not relief), runner/runner.py and fund_switches.py (wiring), levers.json, lever_smoke.json, tripwire baseline, model-specs/fund-cap.md, effects.md, architecture.md, tests (test_fund_cap.py), results/fund-cap/ (run.py, tables.py, report-336c.md, fund-log.png, tables.md, meta.json, runs.jsonl.gz), fund-cap.yml
+- What is different now: levers fund_cap (off or a multiple of L*) and cap_release (replace, rebate); default off, the old run byte for byte
+- New or changed interfaces: the two levers; waterfall outputs cap_cut, rebate, cap_bound_year
+- Acceptance criteria: cap off = old run, tripwire PASS: met (local compare with main, outputs equal except levers_sha256). No release below L*, cover floor kept, books balance: met (tests green on Actions, 48261296282). Report shows where it binds, six, nine, burden, severity in both situations: met, report-336c.md
+- Deviations from the brief: files outside Touches (listed in Gotchas), accepted by the author; the report is report-336c.md because 207c's report.md exists
+- Risks / follow-ups: the cap raises unpaid refunds and political failure in both situations and the fund still grows without bound after year 150; cap_cut table needs a window from year 1 (new run)
+- Instruction friction: none new
+- Verification: study 48261180373 read, commit e61c5b64; standard-checks 48261296282 green on the merge commit; final-commit standard-checks started, not read; local: budget, rules, waterfall, effects, fund-cap tests, tripwire PASS
+- Overview sections likely needing an update: the fund design and the study ledger
+- Commit / branch: code/336-excess-release, PR 108
+```

@@ -1,6 +1,6 @@
 # Judgement-row decisions (gate check G3)
 
-Status: **all pending.** One line per register row flagged `(J)` in `model-specs/inputs.md` (108 today, 115 with the seven fund-design rows of brief 207c, 119 with the four waterfall rows of brief 213c, 125 with the six replacement-rule rows of brief 208c, 130 with I-D15a to I-D15e of brief 209c; the guru reconciled the register's prose count of 84 with the 70 flags on 2026-11-17: 17 rows listed in the prose were not flagged and are now flagged, and the three bracketed rows I-H2a8 to I-H2a10 of brief 028r were added; I-D1a, I-D1b and I-D1b2 were added with the level 2 return bands of 036r on 2026-11-18; I-D13a to I-D13e were added with the route mix of 068g on 2026-11-19; I-D4h was added with 069r on 2026-11-19). The gate (`order.md` section 4.1, G3) is true when the set of ids below equals the set of `(J)` rows and every decision cell reads `accepted`, `fixed at <value>` or `replaced by <row id>` with a date. The author decides; the guru records.
+Status: **all pending.** One line per register row flagged `(J)` in `model-specs/inputs.md` (108 today, 115 with the seven fund-design rows of brief 207c, 119 with the four waterfall rows of brief 213c, 125 with the six replacement-rule rows of brief 208c, 130 with I-D15a to I-D15e of brief 209c; the guru reconciled the register's prose count of 84 with the 70 flags on 2026-11-17: 17 rows listed in the prose were not flagged and are now flagged, and the three bracketed rows I-H2a8 to I-H2a10 of brief 028r were added; I-D1a, I-D1b and I-D1b2 were added with the level 2 return bands of 036r on 2026-11-18; I-D13a to I-D13e were added with the route mix of 068g on 2026-11-19; I-D4h was added with 069r on 2026-11-19; I-D9i to I-D9k were added with 337r on 2026-12-09). The gate (`order.md` section 4.1, G3) is true when the set of ids below equals the set of `(J)` rows and every decision cell reads `accepted`, `fixed at <value>` or `replaced by <row id>` with a date. The author decides; the guru records.
 
 | ID | Input | Low | Central | High | Decision | Date |
 |---|---|---|---|---|---|---|
@@ -60,6 +60,9 @@ Status: **all pending.** One line per register row flagged `(J)` in `model-specs
 | I-D9b | Mean gross household income, wealth D6 to 7 | 50,400 | 63,000 | 75,600 | pending |  |
 | I-D9c | Mean gross household income, wealth D8 to 9 | 57,200 | 71,500 | 85,800 | pending |  |
 | I-D9d | Mean gross household income, wealth D10 | 57,100 | 71,400 | 85,700 | pending |  |
+| I-D9i | Mean gross household income, wealth D1 (lowest decile, below about £17,100) | 20,400 | 25,500 | 41,600 | pending |  |
+| I-D9j | Same, wealth D2 (about £17,100 to £45,800) | 24,800 | 31,000 | 44,100 | pending |  |
+| I-D9k | Same, wealth D3 (about £45,800 to £104,300) | 30,000 | 37,500 | 47,100 | pending |  |
 | I-D8d | Reserve unit option (D8; fund design 207c) | 1 | 2 | 3 | pending |  |
 | I-D8e | Window `w` of the reserve unit `A` (D8; fund design 207c) | 3 | 5 | 10 | pending |  |
 | I-D8f | Short reserve multiple `s` (D8; fund design 207c) | 0.5 | 3 | 6 | pending |  |

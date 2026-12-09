@@ -197,14 +197,14 @@ core/levy.py                    80    160
 core/threshold.py               95    120
 core/fund_design.py            250    200
 core/waterfall.py              250    200
-core/replacement.py            250    250
+core/replacement.py            260    250
 core/effects.py                130    150
 core/burden.py                 430    250
 core/support.py                520    300
 core/household.py             120    150
 core/pension_lien.py            80     95
 core/cells.py                  80     60
-runner/runner.py               460    154
+runner/runner.py               465    154
 runner/arm.py                  330    330
 runner/switches.py             200     60
 runner/flow_switches.py        200    150
@@ -229,6 +229,7 @@ tests/model/model_v3/accept.sh         0     30
 tests/model/model_v3/test_converge.py 0     60
 tests/model/model_v3/test_horizon.py  0     60
 tests/model/model_v3/test_promise_floor.py 0 110
+tests/model/model_v3/test_fund_cap.py 0 100
 tests/model/model_v3/test_pack_base.py 0     58
 ```
 
@@ -241,7 +242,7 @@ tests/model/model_v3/test_pack_base.py 0     58
 | `interface.py`, `run.py` and `overrides.py` (`run.py` by 183c: the unsplit run is plan, units and merge, one code path with the split run; `overrides.py` 25 and `test_overrides.py` 45 added by 302c for `--lever`) | 290 | 125 |
 | Rules, budget and smoke tests | 0 | 150 |
 | Acceptance script and convergence test (040g Q1) | 0 | 90 |
-| **Total** | **8,390** | **6,266** |
+| **Total** | **8,405** | **6,366** |
 
 Core plus runner 5,648 (338c: `line_growth.py` 70 and its tests 80, a new module for the `cohort` cap of the `line_growth` lever, layer 3.55, because `arm.py` and `flow_switches.py` are full, and one line in `runner.py` for the context field; 317c: `threshold.py` 95 and `runner.py` 440 for the triggered threshold's ladder, levels and fixed-point passes; 195c: `runner.py` 396 for `short_m1`, the O1e roots' walk cut to the short window, `test_short_m1.py` outside the budget; 193c: `runner.py` 382 for the one-path split of level 1 and its two helpers, `test_support_paths.py` outside the budget; 154c: `runner.py` 368 for level 1 through `pmap`, the cap records of a unit carried back to the caller, and `test_pool.py` 103 for its two tests, raised to 135 by 191c for the test of the spec computed once; 148c: `flow_switches.py` 200 and its tests 150, a new file for the withdrawal, heir-floor and GDP-path switches because `switches.py` is full; 150c: `pool.py` 50 and its tests 75, the ordered process map the sweeps call, layer 3.8; and the totals now include the `switches.py` 200 row the housekeeping commit 472e88e added to the block without the totals, which had left `test_budget` failing on main; 133c: `arm.py` 330 for the cap callback `carry` and the kernel-pension netting; 128c: `arm.py` 310 for per-path market returns; 132c: `pension_lien.py` 80 and `arm.py` 280 for the lien calls and `settle`; 127c: `arm.py` 255 for the class floor; earlier raise: 5,025, raised from 4,995 by 121c: `arm.py` 225 for the withheld table; 126c: `arm.py` 245 for the household untaxed path `free` and the comparators' account `system`) is a ceiling, not a target; `runner/pool.py` was counted only if triggered; 150c triggered it (section 6.5: a full run is days serial). The data tooling `pack/build_gbr.py` has its own budget of 200 lines (067c) and no test beyond a hash check of its output. Output layer 860 (183c: `split.py` 160, tests 170; the split-equals-unsplit proof is `test_split_proof.py`, marker `split`, outside the budget like the smoke test) is 15% of core plus runner; R9 asks for smaller. 183c raised `run.py` from 120 to 215 for `setup`, the four units and `merge`, which replace the body of the former `main` and `run_point`.
 

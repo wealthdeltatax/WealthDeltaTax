@@ -26,7 +26,7 @@ from __future__ import annotations
 
 import numpy as np
 
-DEFAULT = dict(m=None, x=0.05, p=0.75, theta=1.0, extra='E1', phase='sequential', n_one=6, n=0.0, order='parallel', pace='pounds', carry=False, spend=0.0, elast=1.0, elast_ramp=20, cover=0.0)
+DEFAULT = dict(m=None, x=0.05, p=0.75, theta=1.0, extra='E1', phase='sequential', n_one=6, n=0.0, order='parallel', pace='pounds', carry=False, spend=0.0, elast=1.0, elast_ramp=20, cover=0.0, ahead=1)
 CASES = ('E0', 'E1', 'E2', 'E3')
 ORDERS, PACES = ('parallel', 'ascending'), ('pounds', 'share')
 TOL = 1e-9
@@ -57,6 +57,8 @@ def check(spec, names):
         raise ValueError('n (years of replacement demand L must hold) is not negative')
     if s['cover'] < 0:
         raise ValueError('cover (313c promise_cover, the refund reserve as a multiple of the liability a step must leave) is not negative; 0 is off')
+    if isinstance(s['ahead'], bool) or s['ahead'] != int(s['ahead']) or s['ahead'] < 1 or (s['ahead'] > 1 and s['cover'] <= 0):
+        raise ValueError(f"ahead (339c, promise_k: the years of reference falls the reserve covers) is a whole number from 1 and needs cover above 0 when over 1, not {s['ahead']!r}")
     if not -0.5 <= s['spend'] < 1.0:
         raise ValueError(f"spend (311c, the share of the replaced revenue government spending falls by; below 0 it rises, 333c) lies in [-0.5, 1), not {s['spend']!r}")
     if not 0.0 < s['elast'] <= 2.0 or int(s['elast_ramp']) != s['elast_ramp'] or s['elast_ramp'] < 1:
@@ -70,6 +72,14 @@ def factor(gdp, e, ramp):
         return None
     ex = ((e - 1.0) * np.minimum(np.arange(1, gdp.shape[0]) / float(ramp), 1.0))[:, None]
     return np.vstack([np.ones((1, gdp.shape[1])), np.cumprod((gdp[1:] / gdp[:-1]) ** ex, axis=0)])
+
+
+def ahead(liab, k):
+    """339c: the liability the reserve must cover over the next k years: per year t the sum of `liab` over years t to t + k - 1 (cut at the horizon). The walk's series does not depend on the fund, so it is known ahead (foresight, labelled). `liab` itself at k = 1 (today: bits unchanged) or None."""
+    if liab is None or k == 1:
+        return liab
+    c, i = np.vstack([np.zeros((1, liab.shape[1])), np.cumsum(liab, axis=0)]), np.arange(liab.shape[0])
+    return c[np.minimum(i + int(k), len(i))] - c[i]
 
 
 class Replacement:
@@ -148,6 +158,33 @@ class Replacement:
         self.d, self.delta = (self.phi * base).sum(axis=0), (step * base).sum(axis=0)
         return self.d, self.delta
 
+    def _fill(self, rem, base):
+        """The pounds `rem` (P,) turned into cuts, the extra cut's way; changes `phi` and returns the pounds spent."""
+        spent, n1 = np.zeros_like(rem), self.spec['n_one']
+        for _ in range(len(self.names)):                                                      # water-filling: the same share of the original to every eligible tax, a tax at 1 drops out
+            el = self._open(self.phi)
+            w = (base * el).sum(axis=0)
+            if self._ordered('pounds'):                                                       # the phase-one taxes weigh as one block while any is unfinished, as in the parallel rule
+                w1 = base[:n1].sum(axis=0) * el[:n1].any(axis=0)
+                w = w1 + (base[n1:] * el[n1:]).sum(axis=0)
+            dphi = np.where(w > TOL, rem / np.where(w > TOL, w, 1.0), 0.0)
+            inc = np.minimum(1.0 - self.phi, dphi[None, :]) * el
+            if self._ordered('pounds'):
+                inc[:n1] = self._hand_over(dphi * w1, base, el)
+            used = (inc * base).sum(axis=0)
+            self.phi, rem, spent = self.phi + inc, rem - used, spent + used
+        return spent
+
+    def floor(self, t):
+        """336c: what S + L may not fall below by a cap release: 313c's c x Lambda_t, 0 with the floor off."""
+        return self.spec['cover'] * self.liab[t] if self.spec['cover'] > 0 else 0.0
+
+    def cap_cut(self, t, X):
+        """336c, after `after` in the same year: the cap's release X (P,) buys cuts as the extra draw does. Returns (spent, back): `back` is what is left where no tax is open to cut (it goes to the payers); a paused or unstarted path keeps its X."""
+        spent = self._fill(X * (self.STARTED[t] & ~self.PAUSED[t]), self.seen[0])
+        self.PHI[t], self.EXTRA[t] = self.phi, self.EXTRA[t] + spent
+        return spent, np.where(self._open(self.phi).any(axis=0), 0.0, np.maximum(X - spent, 0.0))
+
     def after(self, t, residual, S, L, surplus, St, Lt):
         """Step 7 of the year: the planned and the extra cut draws (P,), pounds. `residual` cash after step 6, `S` and `L` after step 6 and before the planned draw, `surplus` what 213c
         would release (cap) or hold (no cap), `St` and `Lt` the year's targets."""
@@ -172,20 +209,7 @@ class Replacement:
         self.SURPLUS[t] = surplus
         if extra is None:                                                                     # E2: the five-year mean of the surplus, never more than there is
             extra = np.minimum(self.SURPLUS[max(0, t - 4):t + 1].mean(axis=0), room)
-        rem, spent = extra * go, np.zeros_like(extra)
-        n1 = s['n_one']
-        for _ in range(len(self.names)):                                                      # water-filling: the same share of the original to every eligible tax, a tax at 1 drops out
-            el = self._open(self.phi)
-            w = (base * el).sum(axis=0)
-            if self._ordered('pounds'):                                                       # the phase-one taxes weigh as one block while any is unfinished, as in the parallel rule
-                w1 = base[:n1].sum(axis=0) * el[:n1].any(axis=0)
-                w = w1 + (base[n1:] * el[n1:]).sum(axis=0)
-            dphi = np.where(w > TOL, rem / np.where(w > TOL, w, 1.0), 0.0)
-            inc = np.minimum(1.0 - self.phi, dphi[None, :]) * el
-            if self._ordered('pounds'):
-                inc[:n1] = self._hand_over(dphi * w1, base, el)
-            used = (inc * base).sum(axis=0)
-            self.phi, rem, spent = self.phi + inc, rem - used, spent + used
+        spent = self._fill(extra * go, base)
         self.PHI[t], self.PAUSED[t], self.STARTED[t], self.PLANNED[t], self.EXTRA[t] = self.phi, paused, self.started, planned, spent
         return planned, spent
 

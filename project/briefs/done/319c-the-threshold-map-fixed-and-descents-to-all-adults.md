@@ -1,6 +1,6 @@
 # 319: The threshold map: fixed against descents, to "all adults", read against the visible-majority benchmark
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 3
@@ -36,3 +36,31 @@ Also report `maj50` durability (the share of paths where it passes 50% and stays
 
 ## Out of scope
 Coupled retirement (317c), choosing a path (the council decides), the effects levers, redistribution (`tau_m` above 100%).
+
+## Implementation notes
+<!-- progress:start -->
+- **Done:** S0, S1 merged (PR 110). Run 48285820652 (six and nine, commit aeca8ad0, 0 failed jobs) read, every sha256 checked; `results/threshold-map/report.md` and `tables.md` written; change report below; pull request opened.
+- **Next:** the author reads the map; the guru merges once `standard-checks` on the pull request is green and retires the brief.
+- **Decisions:** fund settings are the author's confirmed point (reserve 0.5%, government pays the running cost 20 years); the benchmark is the nine, the six are reported beside it; sub-grid of 21 descents, not 180.
+- **Gotchas:** the six jobs print files of the same name: split the run log by job name before `decode_read.py`; a commit message containing the run token starts the whole study.
+- **Resume:** none; nothing is left to build.
+- **Not run:** `standard-checks` on the pull request: started, not read.
+- **State:** done
+<!-- progress:end -->
+<!-- progress:end -->
+
+### Change report (S2)
+```
+Change report
+- Task: brief 319c S2: read the threshold-map run and write the report
+- Files changed: results/threshold-map/report.md (answer, map per situation, what the map does not say); results/threshold-map/tables.md (the six stage tables as printed); this brief
+- What is different now: the map exists: first year `maj50` (nine and six) and its hold, against the fund fill, for fixed, 20 descents and 4 coupled cells in both situations; "all adults" is named (GBP 1,500 an adult)
+- New or changed interfaces: none
+- Acceptance criteria: fixed and the descents in one table per situation by decade with run id, brief and commit: met (tables.md, run 48285820652, 319c, aeca8ad0); the three readings per cell, first year of maj50 and whether it holds: met; "all adults" named with its value and its relation to D1: met (1,500 against about 2,670)
+- Deviations from the brief: sub-grid of 21 descents, not 180; fund settings the author's confirmed point (government pays 20 years, not Y 10); both the six and the nine are read (the first run, 48258333713, read the six only)
+- Risks / follow-ups: the hold of `maj50` is a per-path event near a crossing (noisy at 600 paths); the by-decade tables carry horizon artifacts at year 300 that are not read
+- Instruction friction: the decoder overwrites same-named files when one run log holds several jobs: one entry added to `project/agents/friction-log.md` (the decoder on a multi-job log)
+- Verification: no code changed in this stage; check_agent_docs passes; run 48285820652 read with every printed sha256 checked (a_core cabd3ab2d384, a_levy 4542000141b7, a_var 47668bf6cadc, b_core 1493b2cad55a, b_levy bdbd91630b0f, b_var 7b46db80654c); standard-checks on the pull request: started, not read
+- Overview sections likely needing an update: the threshold map and the maj50 benchmark; STATUS runs
+- Commit / branch: code/319-s2-report; PR below
+```
