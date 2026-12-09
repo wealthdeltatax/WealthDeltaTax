@@ -1,0 +1,26 @@
+# 318c: what "worse off" looks like in cash (results/cash-settlement/). A study run: starts by dispatch or a [run] commit on code/318-*; a plain push starts nothing.
+name: cash-settlement study (318c)
+run-name: ${{ inputs.by || 'code' }} 318c cash-settlement study
+on:
+  push:
+    branches: ['code/318-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-318c-${{ github.ref }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 318c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/cash-settlement/run.py --workers {nproc} --smoke --out out
+      tables: results/cash-settlement/tables.py out
+      out_dir: out
+      artifact: cash-settlement-results
+      timeout: 180
+      print: tables.md meta.json
+      print_max_kb: 900
