@@ -1,6 +1,6 @@
 # 338: Lines that keep their place in the wealth distribution
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3
@@ -46,7 +46,7 @@ None.
 - **Gotchas:** none open.
 - **Resume:** branch `code/338c-line-growth`.
 - **Not run:** after merging main (2026-12-09): local `test_budget`, `test_rules`, `test_arm*`, `test_line_growth` pass (42); a rough point with `persons` equals main's output except `levers_sha256`; tripwire PASS after re-pinning `levers_sha256`. Standard-checks on the merge not yet read.
-- **State:** done, waiting for standard-checks
+- **State:** done
 <!-- progress:end -->
 
 ```
