@@ -44,6 +44,6 @@ def test_the_runner_bounds_l_and_needs_the_waterfall(ctx):                      
     g = np.full((100, 6), 0.05)
     c = replace(ctx, fund=fs.setting('waterfall', P2, {'I-D8s': 0}))
     base, tied = (R.core_run(replace(c, lbound=x), c.centre, SPEC, g, GD, full=True).r['fund'] for x in (None, 0.5))
-    assert (tied['L_target'] <= np.maximum(base['L_target'], 1e-12) + 1e-9).all() and tied['L_target'].max() < base['L_target'].max()
+    assert (tied['L_target'] <= base['L_target'] + 1e-9).all() and tied['L_target'].sum() < base['L_target'].sum()      # n (D + Delta) is not bounded, so the peak can stay
     with pytest.raises(R.RunnerError, match='l_bound'):
         R.core_run(replace(ctx, lbound=1.0), ctx.centre, SPEC, np.zeros((100, 6)), GD)
