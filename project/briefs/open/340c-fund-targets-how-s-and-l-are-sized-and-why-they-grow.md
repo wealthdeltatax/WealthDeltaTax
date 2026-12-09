@@ -45,11 +45,26 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** S1 and S2: driver, tables, caller, run 48385009320 (success, both situations) read, `results/fund-targets/report.md` with the one-page description and the five points, tables copied.
+- **Next:** the guru reads the report; the follow-up it names (A3 or `s_b` for S*, a bound on the 3 A part of L*, cap flag on) is a new brief if wanted; 341c settles the external growth rate.
+- **Decisions:** the author's point as 319c ran it; fixed path; levy N 3, 2, 1 x `persons`, `cohort`; "S short" counted after S first filled; the run's own record for n (3) and the cap flag (off).
+- **Gotchas:** the view's `S` is the whole stock; `S_short` is S. `meta.json` of the two situations has one name: the log printed one (situation b); both are in the artifacts; the figures are in `tables_a.md` and `tables_b.md`.
+- **Resume:** branch `code/340c-fund-targets`.
+- **Not run:** no model code touched; the tripwire passes locally. The levy's own share of A was not recorded.
+- **State:** done
 <!-- progress:end -->
+
+```
+Change report
+- Task: 340c Fund targets: how S and L are sized, how often S is short, and why L grows to multiples of GDP
+- Files changed: results/fund-targets/ (run.py, tables.py, tables_a.md, tables_b.md, report.md); .github/workflows/fund-targets.yml; this brief. No change under model/.
+- What is different now: nothing in the model. Findings (levy N 3, medians, 600 paths): after S first fills it is below S* in 2.7% (a) and 0.1% (b) of path-years but empty at the refunds in 48% (a) and 5.5% (b) of paths, and a refund goes unpaid in 21.8% (a) and 0% (b) of paths; L tops S up in a sixth of the years in every path. L* is bounded by n (D + Delta) at 94% of GDP until about year 250, then follows A to 1,469% (a) and 16,019% (b); L itself stands 9 to 37 (a) and 5 to 207 (b) times L*. The driver is the arm's aggregate wealth growth (3.5% a, 4.1% b a year against GDP 1.57%): all wealth over GDP 5.7 to 595 (a) and 5,862 (b) at year 300. `cohort` lowers the level 14 to 23% and leaves the growth unchanged.
+- New or changed interfaces: none.
+- Acceptance criteria: the report answers the five points with numbers for both situations and both line modes: met (the proposal in point 5 is not tested: A3 and s_b were not run); no default changes, tripwire holds: met (no model file touched; tripwire PASS locally).
+- Deviations from the brief: "S short" is counted after S first filled, with the all-years figures in the tables; the levy's share of A and the single-year distribution of the gross receipts (P10, P90) were not recorded; seeds 20261118 to 20261120 (319c's).
+- Risks / follow-ups: single-year gross receipts are spiky with a common year pattern across cells (not investigated); a follow-up run of A3 or s_b, a bounded 3 A part and the cap flag on would test the proposal; 341c for the external growth rate.
+- Instruction friction: none new.
+- Verification: run 48385009320 read (commit e1595068; tables_a.md sha256 173327f7292573348562c711d003795b0badfa2918a3625bc713c82e5e26a997, tables_b.md 0ae370b66a78eee86832ec1edce6b7b7a47864705780771ec9099f2c71ffb48c; the log's meta.json checksum differs because the two jobs write one name). Commits after the run: the report and brief only, no effect on the run.
+- Overview sections likely needing an update: none by code.
+- Commit / branch: code/340c-fund-targets, PR below. READY TO MERGE (diff inside Touches).
+```
