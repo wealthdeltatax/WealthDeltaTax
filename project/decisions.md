@@ -1093,3 +1093,7 @@ Author ruled the arm's aggregate wealth growth is anchored to the external evide
 ## 2026-12-09 Author: 320c stays with agent 3; 288c purpose and pre-release audit; capital allocation is stage two
 
 320c: S1 and S2 done on PR 115 (no setting of n, p, s or A moves the pace; no step pauses); stays with agent 3 and the PR needs conflict resolution. Capital allocation (note 02) is a stage-two mechanism: a design note (distinct allocative TFP, capital deepening, ongoing growth zero; E3 and E4 overlap) comes before any value is selected (342c). 288c brief gains the author's purpose for the speculative effects and a guru pre-release audit after 340c and 341c, so the long run is dispatched once.
+
+## 2026-12-09 Guru: secondary briefs 343c to 348c written, all hold
+
+343c and 344c (read-only code reviews: fund and promise; replacement, runner and levers), 345c (triage of the 29 open suggestions), 346c (decisions index, STATUS trim), 347c (results and notes index, readable copies), 348c (papers against the record). No agent, held; released only after 288c is dispatched (author: all focus goes to 288c). The capital-allocation design note is the guru's, not a brief.
