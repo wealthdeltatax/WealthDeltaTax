@@ -40,6 +40,16 @@ if ok:
     for lab, f in (('payer wealth over GDP, median, years 1 / 10 / 50 / 100', 'payer_over_gdp_median'), ('all lines wealth over GDP, median, years 1 / 10 / 50 / 100', 'all_over_gdp_median')):
         o.append(f'| {lab} | ' + ' | '.join(' / '.join('n/a' if v is None else f'{v:.2f}' for v in S[s]['kernel'][f]) for s in ok) + ' |')
     o.append('| payers, share of adults, year 1 | ' + ' | '.join(pc(S[s]['kernel']['payer_adults_share_year1']) for s in ok) + ' |')
+    o += ['', '## Splitting the excess: the same measure (growth of wealth over GDP a year) four ways', '', '| | ' + ' | '.join(ok) + ' |', '|---|' + '---:|' * len(ok)]
+    o.append('| 1. mean-path walk, untaxed, all lines, over the index (log) | ' + ' | '.join(pc(S[s]['agg_log_over_index']) for s in ok) + ' |')
+    o.append('| 2. untaxed, every path on its own returns, mean path of the ratio, all lines | ' + ' | '.join(pc(S[s]['free']['all']['growth_meanpath']) for s in ok) + ' |')
+    o.append('| 3. untaxed, median over paths (the 237c measure), all lines | ' + ' | '.join(pc(S[s]['free']['all']['growth_median_237c']) for s in ok) + ' |')
+    o.append('| 3b. the same, lines D6 and above | ' + ' | '.join(pc(S[s]['free']['d6up']['growth_median_237c']) for s in ok) + ' |')
+    o.append('| 4. taxed kernel run, median (the 237c measure), all lines | ' + ' | '.join(pc(S[s]['kernel']['all_growth_237c']) for s in ok) + ' |')
+    o.append('| 4b. taxed kernel run, median, payer wealth (255c calibrates this) | ' + ' | '.join(pc(S[s]['kernel']['payer_growth_237c']) for s in ok) + ' |')
+    o.append('| anchor | ' + ' | '.join(pc(S[s]['anchor_extra']) for s in ok) + ' |')
+    o.append('| volatility (1 less 3 on the same lines, approximately) | ' + ' | '.join(pc(S[s]['agg_log_over_index'] - S[s]['free']['all']['growth_median_237c']) for s in ok) + ' |')
+    o.append('| tax (3 less 4) | ' + ' | '.join(pc(S[s]['free']['all']['growth_median_237c'] - S[s]['kernel']['all_growth_237c']) for s in ok) + ' |')
     o.append('')
 open(f'{sys.argv[1]}/tables.md', 'w').write('\n'.join(o))
 print('\n'.join(o))

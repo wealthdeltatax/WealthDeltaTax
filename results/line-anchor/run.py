@@ -8,6 +8,7 @@ Per situation (stage `decompose`):
   2. the kernel's own run (200 paths, taxed): the 237c measure of 255c's calibration (median over paths of ln(R10/R1)/90, R the mean payer wealth over GDP in years 1 to 10 and 91 to 100) and the same measure for all lines,
      to say what the situations' definitions fix.
 The anchors: GDP growth per head (the index) plus 1.1% (a) or 2.1% (b) a year, so 2.67% and 3.67% in total.
+  3. the same lines walked untaxed on every path's own market returns (`hook.free`): the 237c measure on the untaxed wealth, all lines and D6 and above; with 1 and 2 it splits the excess into volatility, tax and composition.
 Run (Actions only): NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/line-anchor/run.py --workers N --stage decompose --out DIR   (--smoke: 40 paths)"""
 import sys, os, json, time, argparse, importlib.util, traceback
 
@@ -87,6 +88,25 @@ def kernel_measures(raw, n):
                 payer_adults_share_year1=fl(np.median(np.asarray(raw.run['payers'], float)[0] / float(raw.run['adults_k']))))
 
 
+def free_measures(hook, raw, gr, base):
+    """The untaxed per-path wealth of all lines (`hook.free`: the same household year with no tax, on each path's own market returns) over the path's GDP, the 237c measure (median over paths of ln(R10/R1)/90) and its mean-path
+    form (ln of the mean over paths); with the kernel's taxed measure this splits the walk's excess into volatility (median against mean path) and tax. Also the same for the lines D6 and above (the payers' side)."""
+    ad = np.asarray(base.adults_k, float)
+    fac = np.asarray(hook.free(np.asarray(gr)[:100]), float)                                   # (T, L, P): each line's yearly growth factor of total wealth, untaxed
+    T, L, P = fac.shape
+    W0 = sum(np.asarray(v, float) for v in hook.st['pos'].values())[:, None] * np.ones((1, P))        # (L, P) opening wealth of year 1
+    open_ = np.concatenate([W0[None], W0[None] * np.cumprod(fac, axis=0)[:-1]], axis=0)          # (T, L, P) opening wealth of year t
+    gdp = np.asarray(raw.r['gdp'])[:T]
+    out = {}
+    for name, sl in (('all', slice(0, L)), ('d6up', slice(5, L))):
+        R = (open_[:, sl, :] * ad[sl][None, :, None]).sum(axis=1) / gdp
+        r1, r10 = R[:10].mean(axis=0), R[-10:].mean(axis=0)
+        ok = (r1 > 0) & (r10 > 0)
+        out[name] = dict(growth_median_237c=fl(np.median(np.log(r10[ok] / r1[ok]) / 90.0)), growth_meanpath=fl(np.log(r10[ok].mean() / r1[ok].mean()) / 90.0),
+                         over_gdp_median=[fl(np.median(R[y - 1])) for y in (1, 10, 50, 100)])
+    return out
+
+
 def decompose():
     n = 40 if ARGS.smoke else 200
     out = dict(stage='decompose', brief='341c', commit=T.commit(), seed=SEED, n=n, sits={})
@@ -101,6 +121,8 @@ def decompose():
             rec['labels'], rec['x'] = list(raw.base.labels), T.x_of(sit)
             rec['class_rates'] = {c: float(np.asarray(hook.gn[c]).mean()) for c in CLS}
             rec['kernel'] = kernel_measures(raw, n)
+            rec['free'] = free_measures(hook, raw, m.context(SEED, n)[2], raw.base)
+            rec['agg_log_over_index'] = float(np.log1p(rec['agg_cagr']) - np.log1p(gdp_g))
             out['sits'][sit] = rec
             print('decompose', sit, 'ok', 'agg', rec['agg_cagr'], 'resid', rec['identity_resid_max'], flush=True)
         except Exception:
