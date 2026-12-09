@@ -41,11 +41,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** branch `code/341-line-anchor`. S1 driver, tables and workflow (`results/line-anchor/`, `.github/workflows/line-anchor.yml`, stage `decompose`); the 200-path run 48396081960 read: the untaxed mean-path aggregate is 1.74 (a) and 3.41 (b) points over the index against anchors 1.10 and 2.10, but the taxed kernel measure that 255c calibrated (payer wealth over GDP, 237c) is 1.05 and 2.05, on the anchors. The driver is extended with the untaxed per-path measure to split the excess (volatility, tax, composition); smoke 48396435683 green.
+- **Next:** read the extended S1 run, write `results/line-anchor/report.md` (S1), put the finding to the author before S2 (the lever as ruled anchors the untaxed aggregate to 1.1 and 2.1, which would take the taxed measure below the anchors).
+- **Decisions:** the anchor's base is the index `ctx.gdp_g` plus the anchor, additive (2.67 and 3.67), as the brief states.
+- **Gotchas:** the situations are driver patches (`ct.DELTA`, `set_s` wrapper of `HouseholdHook._year`), not model levers; an `external` anchor in `model/` has to sit between the switch classes and `Cohort`.
+- **Resume:** `git fetch`, check out `code/341-line-anchor`, read the run's tables (`decode_read.py`).
+- **Not run:** S2, S3.
+- **State:** in progress
 <!-- progress:end -->
