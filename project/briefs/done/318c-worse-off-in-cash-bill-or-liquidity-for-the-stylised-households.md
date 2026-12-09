@@ -1,6 +1,6 @@
 # 318: What "worse off" looks like in cash: a bill, a sale or a deferral
 
-- **Status:** review
+- **Status:** done
 - **Agent:** none
 - **Needs:** none
 - **Length:** 2
@@ -38,7 +38,7 @@ Changing the route mix, new routes, the behavioural response of a household that
 - **Decisions:** `etb` incidence; income cap 10% of the nearest line's income (pack value null); recorder wraps `kernel.assess`, `_route_tax`, hook `lien` and `run_lines`, no model code.
 - **Gotchas:** the first smoke ran one mode only; widened to all three before the full run. The cap is the line's, not the household's income (report, Limits).
 - **Not run:** model suite and tripwire: no model code touched (standard-checks on the pull request, not read).
-- **State:** review
+- **State:** done
 <!-- progress:end -->
 
 ```

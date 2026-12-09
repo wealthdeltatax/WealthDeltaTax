@@ -1,6 +1,6 @@
 # 336: Excess release: a cap on the fund above its target
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3
@@ -45,7 +45,7 @@ None.
 - **Gotchas:** files outside Touches: `core/replacement.py`, `core/revenue.py`, `runner/runner.py`, `runner/fund_switches.py`, the tripwire baseline, `architecture.md`, `.github/workflows/fund-cap.yml`. The study windows start at year 50, so the `cap_cut` table is 0.00 (the spend is in years 1 to 20).
 - **Resume:** `gh run list --branch code/336-excess-release`
 - **Not run:** standard-checks on the final commit, started by the push, not read (48261296282 on the merge commit was green). The study is not rerun.
-- **State:** done, waiting for standard-checks
+- **State:** done
 <!-- progress:end -->
 
 ## Change report
