@@ -44,6 +44,6 @@ None.
 - **Decisions:** where no tax is left to cut, `replace` returns the rest to payers (recorded as `rebate`) so the cap holds; a rebate is an aggregate, not relief (M1c excludes it).
 - **Gotchas:** nothing has run yet, not even the tests. Files outside Touches: `core/replacement.py`, `core/revenue.py`, `runner/runner.py`, `runner/fund_switches.py`, the tripwire baseline (new `levers_sha256`), `architecture.md` budget row, `.github/workflows/fund-cap.yml`.
 - **Resume:** `gh run list --branch code/336-excess-release`
-- **Not run:** PR 108 `standard-checks` 48239076349 started, not read (48238995398 was cancelled by the newer push) (tests, lever smoke, tripwire); the study not started.
+- **Not run:** run 48239284867 (1c0d348): 3 of 702 failed (budget total; two runner tests compared the last year, where both runs end alike). Fixed. The new `standard-checks` is started, not read; the study not started.
 - **State:** in progress
 <!-- progress:end -->

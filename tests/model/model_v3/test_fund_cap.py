@@ -79,7 +79,7 @@ def test_the_runner_with_the_surplus_held(ctx, use):
     f = capped['fund']
     moved = f['cap_cut'] + f['rebate']
     hit = moved > 1e-6
-    assert hit.any() and (moved >= 0).all() and (f['L'][hit] >= f['L_target'][hit] - 1e-6).all() and f['stock'][-1].sum() < base['fund']['stock'][-1].sum()
+    assert hit.any() and (moved >= 0).all() and (f['L'][hit] >= f['L_target'][hit] - 1e-6).all() and f['stock'].max() < base['fund']['stock'].max()
     assert (f['unmet'] >= 0).all() and np.isfinite(capped['M1']).all()
     Sp = np.vstack([np.zeros((1, 6)), f['stock'][:-1]])
     assert np.allclose(capped['M1c'], 100 * (Sp * f['rr'] - (f['stock'] - Sp) - f['rebate']) / capped['gdp'])
