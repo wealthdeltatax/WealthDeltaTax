@@ -54,11 +54,20 @@ def cap_setting(levers):
     return None if c == 'off' else dict(multiple=float(c), use=u)
 
 
+def unit_setting(levers):
+    """320c: the lever `reserve_unit_gdp` ('off' or a share g > 0 of GDP, percent): A = g / 100 x GDP, not the receipts' A. None when off, so a run and its record are as before."""
+    g = levers.get('reserve_unit_gdp', 'off')
+    if g != 'off' and (isinstance(g, bool) or not isinstance(g, (int, float)) or not g > 0):
+        raise ValueError(f'reserve_unit_gdp is off or a percent of GDP above 0: {g!r}')
+    return None if g == 'off' else float(g)
+
+
 def check(cfg):
     """(design, n, o, cap) with the defaults filled in; ValueError outside the options."""
     cfg = dict(cfg or {})
     cfg.pop('gov', None)                                                              # 304c: the government's part of the running cost is read by waterfall_fund
     cfg.pop('fund_cap', None)                                                         # 336c: cap_setting's dict, read by waterfall_fund
+    cfg.pop('reserve_gdp', None)                                                      # 320c: unit_setting's share, read by waterfall_fund
     cfg.pop('regime', None)                                                           # 339c: the promise regime (`regime`) is read by waterfall_fund
     x = {k: cfg.pop(k, v) for k, v in EXTRA.items()}
     if x['n'] < 0 or x['o'] < 0:
@@ -102,7 +111,10 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     T, P = rec.shape
     ref = np.maximum(ref, 0.0)
     r = fd.mix_return(r, safe, safe_share)
-    A = fd.reserve_unit(rec - ref, d, ref) if A is None else np.asarray(A, float)
+    ug = (cfg or {}).get('reserve_gdp')                                               # 320c: None (A from the receipts) or the percent of GDP A is tied to
+    if ug is not None and (A is not None or gdp is None):
+        raise ValueError('reserve_unit_gdp needs gdp and no given A')
+    A = (ug / 100.0 * np.asarray(gdp, float) if ug is not None else fd.reserve_unit(rec - ref, d, ref)) if A is None else np.asarray(A, float)
     st = d['s'] * A if d['s_b'] is None else fd.stress_target(ref, d['s_b'])
     hook = NoHook(P) if hook is None else hook
     z = lambda: np.zeros((T, P))

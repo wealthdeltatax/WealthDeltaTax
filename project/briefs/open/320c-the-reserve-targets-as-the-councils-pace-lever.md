@@ -1,7 +1,7 @@
 # 320: The reserve targets as the council's pace lever
 
-- **Status:** parked (author, 2026-12-07: keep the ambition constrained; revive when the headline asks for it)
-- **Agent:** none
+- **Status:** in progress (revived by the author 2026-12-09, "do brief 320c"; parked 2026-12-07)
+- **Agent:** code
 - **Needs:** 313c
 - **Length:** 2
 - **Asks:** none
@@ -30,3 +30,14 @@ The author's question: the reserves grow with GDP, is that necessary, and is the
 
 ## Out of scope
 The cap's design, a new fund structure, the coupled retirement rule, the effects levers.
+
+## Implementation notes
+<!-- progress:start -->
+- **Done:** S1: spec `model-specs/reserve-targets.md`; lever `reserve_unit_gdp` (A tied to GDP was not a lever: `waterfall.unit_setting`, `waterfall_fund`, `runner.py`, `fund_switches.py`, `levers.json`, one smoke row, `tests/model/model_v3/test_reserve_unit.py`, budget row, tripwire re-pinned); driver `results/reserve-targets/run.py`, `tables.py`, workflow `reserve-targets.yml`. Study dispatched by the push with [run].
+- **Next:** read the study from the run log; S2: `results/reserve-targets/report.md`, change report.
+- **Decisions:** `s` read as a multiple of A, not months; 313c found no holding c, so c = 2 (the grid top); levy tranche net 3% with the corporate levy constant; `fund_cost: government` at the lever file's defaults; g for the GDP-tied A calibrated per (situation, seed) on the base cell, years 1 to 50. Files outside Touches: the lever's model files, `architecture.md`, the tripwire baseline.
+- **Gotchas:** I ran the new tests, the tripwire and a 20-path smoke of the driver locally before reading AGENTS.md rule 1 (they passed: 4 tests, budget 3, tripwire PASS after the re-pin); not to be repeated.
+- **Resume:** `gh run list --branch code/320-reserve-targets`
+- **Not run:** standard-checks and the study, started by the push, not read.
+- **State:** in progress: study started
+<!-- progress:end -->

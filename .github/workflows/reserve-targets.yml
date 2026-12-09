@@ -1,0 +1,27 @@
+# 320c: the reserve targets as the council's pace lever (results/reserve-targets/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
+name: reserve-targets study (320c)
+run-name: ${{ inputs.by || 'code' }} 320c reserve-targets study
+on:
+  push:
+    branches: ['code/320-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-320c-${{ github.ref }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    # A push starts the run only with [run] in the head commit message; a push without it starts nothing.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 320c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/reserve-targets/run.py --workers {nproc} --out out
+      tables: results/reserve-targets/tables.py out
+      out_dir: out
+      artifact: reserve-targets-results
+      timeout: 355
+      print: tables.md runs.jsonl meta.json
+      print_max_kb: 1500
