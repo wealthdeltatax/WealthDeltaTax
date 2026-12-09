@@ -57,7 +57,7 @@ def one(job):
     Tn, P = due.shape
     cly, cln = np.asarray(f['gov_claim_year']), np.asarray(f['gov_claim_n'])
     late = (Cl[LATE:] > 1e-12).any(axis=0)
-    peak = np.where(wdt > 0, Cl / np.where(wdt > 0, wdt, 1.0), np.nan).max(axis=0)
+    peak = np.nanmax(np.where(wdt > 0, Cl / np.where(wdt > 0, wdt, 1.0), 0.0), axis=0)
     dec = []
     for d in range(0, Tn, DEC):
         sl = slice(d, min(d + DEC, Tn))
