@@ -1,0 +1,26 @@
+# 313c: the refund promise for the whole life of the system: a standing coverage floor
+
+Study run 48044424884, brief 313c, commit eebc4430 (workflow `promise-floor.yml`), 4,720 s, 0 errors, 0 jobs skipped by the time guard. 268c council, both situations, 1,000 paths by three seeds (20261118, 20261125, 20261201), 300 years, 72 cells (310c's: levy N 1, 2, 3 and the constant 2.82%; paths fixed and the two extreme descending paths of 299c; crashes A1 to A4 on the fixed path; cost rule own, and government at 1 and 0.5 on the calm fixed path), each at the opening reserve 310c found for it. Lever `promise_cover` c in {0, 0.5, 1, 1.5, 2}, reference fall 0.30. Per cell tables with the run id, commit and every severity are in `tables.md`; `cells.csv` has the pooled c per cell. The search ran c = 0, then c = 2, then 0.5, 1, 1.5 upward only if 2 held (nothing held at 2 where 0 failed, so the lower values were never run).
+
+## Answer
+**No c in {0.5, 1, 1.5, 2} holds in any cell where today's rule (c = 0) fails.** Of 72 cells, 18 hold at c = 0 in all three seeds (16 of them in situation b: crashes A1 to A4 at every levy, plus two calm paths) and need no cover; 54 do not hold at any c (36 of 36 in a, 18 of 36 in b). In 216 seed jobs, c = 0 holds in 76; in the other 140 not one holds at c = 2. A failing job at c = 0 has 16,246 failing paths of 140,000 (11.6%) and 16,123 at c = 2 (a cut of 0.8%, at most 3.8% in one job): 15.0% to 14.9% of paths in a, 37 paths in b both times. The tables therefore show no smallest holding c and no cost in years to quote: at the grid's top the rule costs 0.02 years on the six's median, 0.1 on the nine's (largest +3), moves the never-finished share by under 0.02 points, and the paused years by 0 (largest +3).
+
+Situation b is the closer one: its calm cells hold at c = 0 in one or two of the three seeds and fail in the rest, at 0.1% of paths, peak unpaid 0.9 to 6.6% of GDP (median over failing paths). Situation a fails at 15% of paths with a peak of 2.2 to 6.0% of GDP at the median and up to 65.5% at the worst path, runs up to 25 years (310c severity, the residual-failures table of `tables.md`).
+
+## Why no c holds
+The gate cannot raise the reserve, and the reserve does not fall in one year.
+- **The gate only holds back steps.** The fund keeps S at S* and L at L* whatever c is, so S + L never exceeds S* + L*. Where S* + L* is below c times the liability the rule pauses the steps and the fund is no fuller. In the failing years S + L going in is a median 0.21 of the liability (0.09 to 0.39 across cells) and the refund then due 0.31 of it (largest 0.43): it is below the reference fall's refund, not above it.
+- **The failure is a run of years.** A rough local trace (100 paths, seed 20261118, a calm N1 fixed, c = 2; not part of the study run) has the failing paths paying refunds for a median 7 years before the first unpaid one, together a median 0.72 of the liability, from a reserve that began that run at a median 0.86 of it; the year that fails is a median 0.22 of the liability. A one-year liability, however large the cover, is the wrong measure for a run of falls that drains L step by step, and the same 25 paths fail at c = 0 and c = 2.
+- **The steps are mostly already paused.** The replacement is already frozen in these years by the existing pause (L under 0.75 of its target), so a second gate adds 0 paused years in the median.
+
+What would hold is therefore not a larger c. As a measure, not a recommendation, and a separate cell, the last table of `tables.md`: the peak unpaid refund per failing path is the size a stated backstop line, or an early refund cap that removes it, would have to cover: 2.2 to 6.0% of GDP at the median in a (0.9 to 6.6% in b), and a right tail to 65.5% at the maximum. Choosing it is out of scope.
+
+## Checks
+- c = 0 is today's rule. Tests (`tests/model/model_v3/test_promise_floor.py`: the lever stays off at 0; the gate opens a step only if S + L after it is at least c x liability; a gated step waits; the claim bounds the kernel refund and leaves every other flow as it was; the batched and the phase walks record the same series) pass locally; a rough 2-path run with `--lever promise_cover=0` matches a run with no lever in every number. The tripwire (`levers_sha256` re-pinned) and the neutral check are in standard-checks on the pull request.
+- The liability in the run is the kernel's own cash envelope: `kernel.refund_claim` at most the stake and the envelope, so at most 309c's cap.
+
+## Not measured, and follow-ups
+- The reserve as a percent of GDP is stored (`reserve_mean_pct_gdp` in the run's `runs.jsonl`, which is printed in the log but not stored here) but not quoted: over 300 years it is dominated by the late years in which wealth outgrows GDP (values of hundreds of percent), so it does not read as a cost.
+- The lower c (0.5, 1, 1.5) were not run where 2 failed, so the cost of the weaker floors is not in the table; at 2 it is zero.
+- Whether a multi-year liability (the reserve against the sum of the next k years' reference falls) holds is not tested; it is a rule change, not a lever value (a new brief).
+- The coupled retirement rule (317c) and the late-claim floor (316c) are out of scope.

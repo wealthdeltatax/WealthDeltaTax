@@ -1,0 +1,31 @@
+# 335c: why the lowest wealth lines grow faster than the threshold (results/threshold-growth/). A study run: starts by dispatch or a [run] commit.
+# A push runs both stages in parallel; a dispatch takes one stage.
+name: threshold-growth study (335c)
+run-name: ${{ inputs.by || 'code' }} 335c threshold-growth ${{ inputs.stage || 'contrib replace' }}
+on:
+  push:
+    branches: ['code/335c-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      stage: {description: 'contrib or replace (empty: both)', default: ''}
+concurrency:
+  group: study-335c-${{ github.ref }}-${{ inputs.stage || 'all' }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    # A push starts the run only with [run] in the head commit message; a push without it starts nothing.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: ${{ fromJSON(inputs.stage && format('["{0}"]', inputs.stage) || '["contrib","replace"]') }}
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 335c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/threshold-growth/run.py --workers {nproc} --stage ${{ matrix.stage }} --out out
+      tables: results/threshold-growth/tables.py out
+      out_dir: out
+      artifact: ${{ format('threshold-growth-{0}-{1}', matrix.stage, github.run_id) }}
+      print: tables.md contrib.json replace.json meta_contrib.json meta_replace.json

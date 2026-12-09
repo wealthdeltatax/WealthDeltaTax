@@ -65,3 +65,14 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Cost: about 15 minutes, a hand dispatch of `standard-checks` and a possible duplicate study run.
 - Suggest: say in `AGENTS.md` that a run can take up to ten minutes to appear after a push, and not to push a second marked commit.
 - Status: open (one entry)
+
+### 2026-12-08 · 335c · code
+- Instruction: brief 335c, Read line (a results folder named pace-jump), and agent-code.md, First steps 3 (a conventions file under a reference folder at the repo root).
+- Happened: the brief's folder does not exist (307c's study is in the pace-rule-anomalies folder); the conventions file is under project/agents/reference/code/, not the root reference folder.
+- Cost: a few minutes of searching with git ls-files.
+- Suggest: fix the two paths in the brief and in the code guide.
+### 2026-12-08 · 333c · code
+- Instruction: brief 333c, Touches (effects, smoke list, spec, tests) against its first acceptance criterion.
+- Happened: S1 below 0 was refused by `model/model_v3/core/replacement.py`, and `tests/model/model_v3/test_effects.py` stood at 149 of its 150-line budget; neither was named.
+- Cost: an edit outside Touches (so no ready-to-merge) and a second test file.
+- Suggest: when a brief widens a lever's range, grep for the same bound downstream and list the files.

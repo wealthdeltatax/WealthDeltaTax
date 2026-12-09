@@ -1,6 +1,6 @@
 # 337: Income and liquid assets of the lowest wealth lines (D1 to D3), for an "all adults" end threshold
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1
@@ -47,7 +47,7 @@ None.
 - **Gotchas:** D1 net financial wealth is negative (-£5,400 a household), so it is not a liquid balance; the Resolution Foundation share (70%) disagrees with the method (94%) for D1, so the income high bounds are +63%, +42%, +25%.
 - **Resume:** none.
 - **Not run:** `standard-checks` on the pull request (started, not read, once opened); the Resolution Foundation PDF and the ONS xlsx were not opened.
-- **State:** done, branch pushed, pull request pending
+- **State:** done
 
 Change report
 - Task: 337r income and liquid assets of D1 to D3

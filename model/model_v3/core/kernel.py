@@ -238,6 +238,16 @@ def _refund_cash(book, fl, r, rest):
     _credit(book, fl, r, -val)
 
 
+def refund_cap(book):
+    """313c: the cash envelope that caps a refund, per line, as the kernel holds it: the pooled `E_cash` (tax paid in cash less refunds paid, reset at death). `_refund_cash` pays a refund at most this."""
+    return np.maximum(book.E_cash, 0.0)
+
+
+def refund_claim(book, rate_fn, idx, W, phi):
+    """313c: per line, the refund owed if wealth W fell by the share phi at the start of the year: tau(W (1 - phi) / idx) x phi x W (the rate at the fallen wealth, zero below the threshold), capped by `refund_cap`. `idx` is the factor the rate reads in `assess`."""
+    return np.minimum(np.asarray(rate_fn(W * (1.0 - phi) / idx), dtype=float) * phi * W, refund_cap(book))
+
+
 def _cap(book, Lp, hold):
     """A payment Lp (credited pounds) capped at what the line holds on its route; the excess beyond 1e-9 is recorded in unpaid_B, never raised, or, when the hook supplies `book.cap_cb`, handed to it (133c). Returns the payment."""
     pay = np.where(Lp > hold + 1e-9, np.maximum(hold, 0.0), Lp)
