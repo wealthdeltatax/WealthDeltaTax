@@ -16,7 +16,7 @@ dec = lambda y: None if y is None else int((y - 1) // 10 + 1)
 rules = list(M['rules'])
 lab = lambda ru: 'reference: no grant, claim all' if ru == 'ref' else f"floor {int(ru[1:].split('_')[0]) / 100:g}, Y {ru.split('Y')[1]}"
 md = ['# 316c: the late claim and a floor on the government grant', '',
-      f"Study run: brief 316c, commit `{M['commit']}`, 268c council, scenario none, fixed threshold, {M['paths']} paths a seed, seeds {M['seeds']}, {M['rows']} years, promise floor off (313c: no c holds), opening reserve as 310c at the government-funded cost. "
+      f"Study run: brief 316c, commit `{M['commit']}`, 268c council, scenario none, fixed threshold, {M['paths']} paths a seed, seeds {M['seeds']}, {M['rows']} years, years run {sorted({r['years'] for r in R})}, promise floor off (313c: no c holds), opening reserve as 310c at the government-funded cost. "
       f"Rules: g 1 for Y years then the floor times the cost; `reference` is gov_cooperates false. A late claim is a claim in a year after {M['late_from_year'] - 1}. Counts pooled over seeds; medians are means of seed medians.", '',
       '## The lowest floor with no late claim', '', 'The smallest floor in {0, 0.1, 0.25, 0.5, 1} at which no path of any seed claims after year 30; "not reached in range" if none.', '',
       '| situation | levy | Y 10 | Y 20 |', '|---|---|---|---|']

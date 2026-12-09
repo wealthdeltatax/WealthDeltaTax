@@ -65,7 +65,7 @@ def one(job):
         dec.append(dict(years=f'{d + 1} to {min(d + DEC, Tn)}', support_share_of_cost=med(np.where(cost > 0, sup / np.where(cost > 0, cost, 1), np.nan)),
                         support_share_of_take=med(np.where(take > 0, sup / np.where(take > 0, take, 1), np.nan)), cost_share_of_take=med(np.where(take > 0, cost / np.where(take > 0, take, 1), np.nan)),
                         paths_with_claim=int((Cl[sl].sum(0) > 1e-12).sum())))
-    row = dict(**c, seed=seed, brief='316c', commit=PC.commit(), x=x, n=int(P), claim_paths=int((cly > 0).sum()), late_claim_paths=int(late.sum()),
+    row = dict(**c, seed=seed, brief='316c', commit=PC.commit(), x=x, n=int(P), years=int(Tn), claim_paths=int((cly > 0).sum()), late_claim_paths=int(late.sum()),
                first_claim_year_median=med(np.where(cly > 0, cly, np.nan)), claim_years_median=med(np.where(cly > 0, cln, np.nan)), claim_years_max=int(cln.max()),
                peak_claim_share_of_take_median=med(np.where(cly > 0, peak, np.nan)), decades=dec, seconds=round(time.time() - t0, 1),
                max_identity_gap=float(np.abs(G + Cl + np.asarray(f['cost_paid'], float) - due).max()))
@@ -75,6 +75,7 @@ def one(job):
 
 def main():
     os.makedirs(ARGS.out, exist_ok=True)
+    PF.cs.ARGS.horizon = PF.H                           # 295c's long draw, as 313c's main sets it: without it the paths hold 100 years
     jobs = [(c, s) for c in cases() for s in SEEDS]
     if ARGS.workers > 1:
         with mp.get_context('fork').Pool(min(ARGS.workers, len(jobs)), maxtasksperchild=1) as p:
