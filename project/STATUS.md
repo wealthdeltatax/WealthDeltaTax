@@ -10,10 +10,10 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 319c (The threshold map) |  |
+| Agent 2 | free |  |
 | Agent 3 | 336c (Excess release) |  |
 | Agent 4 | 339c (Promise regimes) |  |
-| Agent 5 | free |  |
+| Agent 5 | 319c (The threshold map) |  |
 | Agent 6 | 338c (Lines that keep their place in the wealth…) | 288c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
