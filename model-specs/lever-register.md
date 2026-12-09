@@ -18,6 +18,7 @@ Written by the guru 2026-12-08 at the author's request: every lever the model ha
 | Route shares, lien rate | Route B 25% by sale, Route D 17% by auction (I-D13a to e); `r_def` (I-D1m) | scenario ranges | built | I-D13; I-D1m scenario range |
 | Pension and account rates | `r_pension`, `r_financial`, `r_physical`, `pen_in`, `pension_cap`, `PROPERTY_GAIN` (I-D1h to I-D1o) | scenario ranges | built | scenario assumptions, not estimates (the register says so) |
 | Tax shares of GDP and incidence by decile | retired taxes' receipts, decile shares (I-D6, I-H1) | `incidence: proportional` (default) or `etb` | built and merged (315c); `etb` moves little | sourced; proportional is a fallback for income tax, NICs and VAT |
+| Line growth `line_growth` | `persons` (a line is one person for 100 years) | `persons`, `cohort` (a line cannot outgrow the aggregate) | 338c | scenario, not evidence; `cohort` lowers late payer share (100% to 80% in a, 90% in b at year 100) and slows the nine (`results/line-growth/report.md`) |
 
 ## 2. Policy (the design)
 | Lever | Default | Range tried | Built | Note |

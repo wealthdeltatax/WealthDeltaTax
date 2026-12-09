@@ -63,4 +63,4 @@ Change report as in `AGENTS.md`. A target that is missed is reported with the nu
 - 335c is not a gate; its result is reported beside the headline.
 - Fund: `fund_cap` (336c) is built and swept; the fund is read on a log axis and the fan charts to year 150, the run goes to 300.
 
-- Lines (335c, 2026-12-08): the headline point uses `line_growth: cohort` (lines keep their place); `persons` is shown once as the labelled row 'lines as persons' (the old arm: the lowest lines outgrow the index and `fixed` reaches 100% payers).
+- Lines (335c, 2026-12-08): the headline point uses `line_growth: cohort` (lines keep their place); `persons` is shown once as the labelled row 'lines as persons' (the old arm: the lowest lines outgrow the index and `fixed` reaches 100% payers). 338c measured it (`results/line-growth/report.md`): with `cohort` the median payer share at year 100 is 80% in a and 90% in b; the nine never finish in 47.9% (a) and 6.2% (b) of paths; the six do not change.
