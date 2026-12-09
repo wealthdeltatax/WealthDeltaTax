@@ -44,6 +44,7 @@ IDS = {'adults': 'I-D4h', 'route': dict(zip(ROUTES, ('I-D13a', 'I-D13b', 'I-D13c
 TIERS = ('RL3', 'RL2', 'RL1')
 BANDS = {'D4': 'D4-5', 'D5': 'D4-5', 'D6': 'D6-7', 'D7': 'D6-7', 'D8': 'D8-9', 'D9': 'D8-9', **{k: 'D10' for k in ('D10a', 'D10b') + TIERS}}
 LABELS = tuple(f'D{i}' for i in range(1, 10)) + ('D10a', 'D10b') + TIERS
+LOW = {'D1': ('I-D9i', 'I-D9l'), 'D2': ('I-D9j', 'I-D9m'), 'D3': ('I-D9k', 'I-D9n')}   # 337r: the lines below the survey bands: register rows of income (pounds per household a year) and of net financial wealth (percent of the line's wealth)
 TOP_SHARE = 0.10                                                              # the top 1% is a tenth of D10's households
 
 
@@ -141,6 +142,10 @@ def build_base(pack, register, ratio):
     income = np.array([_reg(register, IDS['income'][b]) / per_hh / 1e6 if b else np.nan for b in band])
     liquid = np.array([_share(pack, 'net_financial_share', b) * w if b else np.nan for b, w in zip(band, wealth)])
     wm = w_min(pack, ratio)
+    for j, label in enumerate(LABELS[:3]):                                                              # 337r: D1 to D3 have a source only for a threshold at or below their wealth (319c, "all adults"); at any other ratio they stay nan, as before
+        if wealth[j] >= wm:
+            income[j] = _reg(register, LOW[label][0]) / per_hh / 1e6
+            liquid[j] = max(_reg(register, LOW[label][1]) / 100 * wealth[j], 0.0)                       # net financial wealth of D1 is net debt: liquid assets are floored at zero
     if (np.isnan(income) | np.isnan(liquid))[wealth >= wm].any():
         raise BaseError('a line at or above W_min has no income or liquid assets: no source gives them')
     hi = lambda v: np.array([_cell(pack, 'household_incidence', variable=v, group=f'D{i}', tax=None) for i in range(1, 11)], float)

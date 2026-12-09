@@ -1,5 +1,6 @@
 # 319c: the threshold map (results/threshold-map/). A study run: starts by dispatch or a [run] commit.
 # A push runs the six stages (situation a or b, group core, levy or var) in parallel; a dispatch takes one stage.
+# A head commit with [smoke] (and not [run]) runs the same six stages at smoke size (20 paths, one seed, 100 years): a check of the driver, not the study.
 name: threshold-map study (319c)
 run-name: ${{ inputs.by || 'code' }} 319c threshold-map ${{ inputs.stage || 'all six stages' }}
 on:
@@ -14,8 +15,8 @@ concurrency:
   cancel-in-progress: false          # a cancel would lose the run
 jobs:
   study:
-    # A push starts the run only with [run] in the head commit message; a push without it starts nothing.
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    # A push starts the run only with [run] (the study) or [smoke] (the check) in the head commit message; a push without either starts nothing.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') || contains(github.event.head_commit.message, '[smoke]')
     strategy:
       fail-fast: false
       matrix:
@@ -24,7 +25,7 @@ jobs:
     with:
       brief: 319c
       role: ${{ inputs.by || 'code' }}
-      driver: results/threshold-map/run.py --workers {nproc} --stage ${{ matrix.stage }} --out out
+      driver: results/threshold-map/run.py --workers {nproc} --stage ${{ matrix.stage }} ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
       tables: results/threshold-map/tables.py out
       out_dir: out
       artifact: ${{ format('threshold-map-{0}-{1}', matrix.stage, github.run_id) }}

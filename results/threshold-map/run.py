@@ -7,8 +7,8 @@ Stages `<situation>_<group>`, situation a or b, group:
 The brief's full grid (3 starts x 4 speeds x 3 shapes x 5 ends) is 180 descents: this is the stated sub-grid (the centre, its one-at-a-time moves and the corners), and the report says so.
 Settings of every cell unless the group says otherwise (author, 2026-12-08): the 268c council, household arm, 200 paths by three seeds, 300 years, GDP as the council's constant draw; `pace_carry: on` (312c) at 293c's stored pace for the levy (`x_solved`, the carry-off
 boundary: the same x runs faster under `on`); `incidence: etb` (315c); `fund_cost: government`, share 1, cooperates, **20 years** (the author's confirmed point of 2026-12-08, not the brief's 10); opening reserve **0.5% of year-1 GDP** (the confirmed point, not 310c's per-situation values).
-End threshold: the model's `ratio` is the end over the median house price per adult (GBP 300,000), `w_start` is the start over the end. The "all adults" end needs the D1 to D3 lines to have income and liquid assets, which the register lacks (`build_base` raises): ALL_END_GBP stays None
-until a research brief adds the row, and the cells that name it are left out (meta.json `all_adults`).
+End threshold: the model's `ratio` is the end over the median house price per adult (GBP 300,000), `w_start` is the start over the end. The "all adults" end is GBP 1,500 an adult (ratio 0.005): below the mean wealth of the poorest line D1 (about GBP 2,670 an adult),
+so every one of the 14 lines is a payer line from year 1 (a line is a decile mean: a household with no wealth sits below it and pays nothing). It needs income and liquid assets for D1 to D3: the register rows I-D9i to I-D9n (337r) and `base.py` (319c S0); D1's liquid assets are floored at zero.
 Per run: by year in YEARS the threshold (multiple of the end), payers, the six's and the nine's replaced share, net WDT, the fund (S + L, % of GDP) and the bloc (M16), `half` and `maj50` (M16b) as means over paths; per path the failures, the refund promise (310c severity), the year both reserves
 fill, and `maj50`'s durability (first year at 50% of households, whether it stays above for 10, 25 and 50 years, the year it falls back, the share of the horizon above 50%)."""
 import sys, os, json, time, argparse, importlib.util, subprocess, multiprocessing as mp
@@ -49,7 +49,7 @@ GOV = fs.cost({**LEV, 'fund_cost': 'government', 'gov_cost_share': 1.0, 'gov_cos
 RESERVE_PCT = 0.5
 XC = {'a': 23.7, 'b': 49.4}                                                      # 268c's x for the constant levy (312c, 321c)
 LEVY_N = {'N3': 3.0, 'N2': 2.0, 'N1': 1.0}
-ALL_END_GBP = None                                                               # the "all adults" end, GBP an adult: None until the D1 to D3 lines have an income row (see the header)
+ALL_END_GBP = 1500.0                                                             # the "all adults" end, GBP an adult: below the poorest line's mean wealth (see the header)
 STARTS = {'1m': 1e6, '2m': 2e6, '10m': 10e6}
 SPEEDS = (20, 50, 100, 200)
 SHAPES = ('log_linear', 'slow_early', 'slow_late')
@@ -220,7 +220,7 @@ def main():
                 fh.write(json.dumps(rec) + '\n')
                 fh.flush()
     json.dump(dict(brief='319c', commit=commit, stage=ARGS.stage, situation=SIT, group=GROUP, horizon=H, paths=N, seeds=list(SEEDS), years=YEARS, hold=list(HOLD), steps=STEPS, reserve_pct=RESERVE_PCT, gov_years=GOV['years'],
-                   cells={k: {q: c[q] for q in ('end', 'end_gbp', 'levy', 'carry', 'inc', 'start', 'n', 'shape', 'trig')} for k, c in CELLS.items()}, all_adults=ALL_END_GBP if ALL_END_GBP else 'left out: no D1 to D3 income row',
+                   cells={k: {q: c[q] for q in ('end', 'end_gbp', 'levy', 'carry', 'inc', 'start', 'n', 'shape', 'trig')} for k, c in CELLS.items()}, all_adults=f'GBP {ALL_END_GBP:,.0f} an adult (ratio {ALL_END_GBP / pd.HOUSE:g}), below D1 mean wealth about GBP 2,670',
                    failed=failed, minutes=round((time.time() - t0) / 60, 1), smoke=ARGS.smoke), open(f'{ARGS.out}/meta.json', 'w'), indent=1)
     print('done', round((time.time() - t0) / 60, 1), 'min', len(failed), 'failed', flush=True)
 

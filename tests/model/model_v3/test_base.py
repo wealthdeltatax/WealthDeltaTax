@@ -82,11 +82,20 @@ def test_b4_income_and_liquid_assets_are_non_negative_and_ordered(env):
     assert (b.liquid[ok] <= b.wealth[ok]).all()
 
 
-def test_b4_a_payer_line_without_income_fails_and_a_non_payer_line_stays_nan(env):
+def test_b4_d1_to_d3_have_a_source_only_at_or_above_w_min(env):
+    """337r: at the default ratio D1 to D3 stay nan (default unchanged); a threshold at or below a line's wealth fills it from the register rows I-D9i to I-D9n, liquid assets floored at zero; a missing row fails."""
     pack, reg, b = env
-    assert np.isnan(b.income[:3]).all() and np.isfinite(b.income[3:]).all()   # below W_min: no source, not filled
-    with pytest.raises(bs.BaseError, match='no source'):
-        bs.build_base(pack, reg, 0.05)
+    assert np.isnan(b.income[:3]).all() and np.isnan(b.liquid[:3]).all() and np.isfinite(b.income[3:]).all()   # below W_min: no source, not filled
+    per_hh = reg['I-D4h'].central
+    c = bs.build_base(pack, reg, 0.04)                                                                           # W_min 12,000 an adult: D2 and D3 are payer lines, D1 is not
+    assert np.isnan(c.income[0]) and np.allclose(c.income[1:3], [reg['I-D9j'].central / per_hh / 1e6, reg['I-D9k'].central / per_hh / 1e6], rtol=1e-12, atol=0)
+    assert np.allclose(c.liquid[1:3], [reg['I-D9m'].central / 100 * c.wealth[1], reg['I-D9n'].central / 100 * c.wealth[2]], rtol=1e-12, atol=0)
+    a = bs.build_base(pack, reg, 0.005)                                                                          # W_min 1,500 an adult: every line pays
+    assert np.isfinite(a.income).all() and np.isfinite(a.liquid).all() and (a.liquid >= 0).all()
+    assert np.isclose(a.income[0], reg['I-D9i'].central / per_hh / 1e6, rtol=1e-12, atol=0) and a.liquid[0] == 0.0   # D1's net financial wealth is net debt: floored
+    assert np.array_equal(a.income[3:], b.income[3:]) and np.array_equal(a.liquid[3:], b.liquid[3:])
+    with pytest.raises(bs.BaseError, match='I-D9j'):
+        bs.build_base(pack, {k: v for k, v in reg.items() if k != 'I-D9j'}, 0.04)
 
 
 def test_b5_two_builds_are_the_same(env):

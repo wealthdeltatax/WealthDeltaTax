@@ -1,5 +1,5 @@
 {
- "count": 369,
+ "count": 375,
  "inputs": [
   {
    "central": 5.94,
@@ -265,6 +265,82 @@
    "input": "Same, wealth D10",
    "judgement": false,
    "low": 17.1,
+   "nulls": {},
+   "sources": [],
+   "unit": "% of total wealth"
+  },
+  {
+   "central": 25500,
+   "coverage": "GB wealth 2020-22, UK income FYE 2024. Outside UK: none",
+   "high": 41600,
+   "id": "I-D9i",
+   "input": "Mean gross household income, wealth D1 (lowest decile, below about £17,100)",
+   "judgement": true,
+   "low": 20400,
+   "nulls": {},
+   "sources": [
+    "S1"
+   ],
+   "unit": "£ per year, FYE 2024 level"
+  },
+  {
+   "central": 31000,
+   "coverage": "As I-D9i",
+   "high": 44100,
+   "id": "I-D9j",
+   "input": "Same, wealth D2 (about £17,100 to £45,800)",
+   "judgement": true,
+   "low": 24800,
+   "nulls": {},
+   "sources": [],
+   "unit": "£ per year"
+  },
+  {
+   "central": 37500,
+   "coverage": "As I-D9i",
+   "high": 47100,
+   "id": "I-D9k",
+   "input": "Same, wealth D3 (about £45,800 to £104,300)",
+   "judgement": true,
+   "low": 30000,
+   "nulls": {},
+   "sources": [],
+   "unit": "£ per year"
+  },
+  {
+   "central": -104.9,
+   "coverage": "GB, three waves. Outside UK: none",
+   "high": -93.4,
+   "id": "I-D9l",
+   "input": "Net financial wealth as share of total wealth, wealth D1 (net debt; liquid assets cannot be read from it)",
+   "judgement": false,
+   "low": -132.0,
+   "nulls": {},
+   "sources": [
+    "S1"
+   ],
+   "unit": "% of total wealth"
+  },
+  {
+   "central": 4.2,
+   "coverage": "As I-D9l",
+   "high": 4.2,
+   "id": "I-D9m",
+   "input": "Same, wealth D2",
+   "judgement": false,
+   "low": 0.5,
+   "nulls": {},
+   "sources": [],
+   "unit": "% of total wealth"
+  },
+  {
+   "central": 5.8,
+   "coverage": "As I-D9l",
+   "high": 5.8,
+   "id": "I-D9n",
+   "input": "Same, wealth D3",
+   "judgement": false,
+   "low": 4.1,
    "nulls": {},
    "sources": [],
    "unit": "% of total wealth"
