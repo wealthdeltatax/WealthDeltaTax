@@ -1,8 +1,8 @@
 # 320: The reserve targets as the council's pace lever
 
-- **Status:** parked (author, 2026-12-07: keep the ambition constrained; revive when the headline asks for it)
-- **Agent:** none
-- **Needs:** 313c
+- **Status:** underway (revived 2026-12-09; agent 3 built S1 and S2 on PR 115, now conflicted; agent 2 takes it to merge, author 2026-12-09)
+- **Agent:** 2
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-07

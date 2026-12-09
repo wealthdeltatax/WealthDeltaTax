@@ -20,6 +20,9 @@ Read-only diagnostic on the merged model with 338c's `line_growth: cohort` and w
 4. **With `persons` and `cohort`:** how much of the growth is the lines' construction (335c).
 5. A plain statement of whether the targets are mis-calibrated, in which direction, and what a calibration that keeps S rarely short and L bounded against GDP would look like (a proposal, not a change). If A should be tied to something that does not explode (GDP, or the stage of replacement), say so and with what evidence.
 
+## Note added 2026-12-09
+341c (not yet built) will anchor the arm's aggregate wealth growth to the external evidence rate. This diagnostic reads the model as it is (`arm`). Record the payers' wealth over GDP and the arm's aggregate growth by decade so 341c can compare. If the explosion in receipts and L* is explained by the arm's aggregate growth, say so, and do not propose a calibration that hides it.
+
 ## Stages
 - S1: the driver and the tables (the quantities above recorded per path and year)
 - S2: the study, the reading, the report with the one-page description, and the change report
