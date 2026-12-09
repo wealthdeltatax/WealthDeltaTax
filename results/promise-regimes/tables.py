@@ -21,9 +21,9 @@ def get(rs, pid):
     ran, off = [], 0
     for r in rs:
         p = next((p for p in r.get('points', []) if p['id'] == pid), None)
-        if p and 'skipped' not in p:
+        if p and 'skipped' not in p and 'error' not in p:
             ran.append(p)
-        elif r.get('points'):
+        elif p and 'skipped' in p and r.get('points'):
             off += r['points'][0]['n']
     return ran, off
 
@@ -37,7 +37,7 @@ def pool(ps, *path):
             x = None if x is None else x.get(k)
         if x:
             v.append(x)
-    return None if not v else dict(median=st.median(x['median'] for x in v), p90=max(x['p90'] for x in v), max=max(x['max'] for x in v))
+    return None if not v else dict(median=st.median(x['median'] for x in v), p90=max(x.get('p90', x['max']) for x in v), max=max(x['max'] for x in v))
 
 
 def f(x, d=1):
@@ -66,7 +66,7 @@ def mean(v):
     return sum(v) / len(v) if v else None
 
 
-out = [f"# 339c: three promise regimes\n", f"run commit {meta['commit']}, brief 339c, paths {meta['paths']} per seed, seeds {meta['seeds']}, {meta['horizon']} years, jobs {meta['jobs']}, skipped {meta.get('skipped', 0)}, wall {meta.get('wall_s')} s. Cells and opening reserves are 313c's (72 cells). Today's rule is `rule`; the multi-year rule reads the next k years' falls ahead (foresight, labelled).\n"]
+out = [f"# 339c: three promise regimes\n", f"run commit {meta['commit']}, brief 339c, paths {meta['paths']} per seed, seeds {meta['seeds']}, {meta['horizon']} years, jobs {meta['jobs']}, skipped {meta.get('skipped', 0)}, points with an error {meta.get('errors', 0)}, wall {meta.get('wall_s')} s. Cells and opening reserves are 313c's (72 cells). Today's rule is `rule`; the multi-year rule reads the next k years' falls ahead (foresight, labelled).\n"]
 csvr = []
 
 out += ["## 1. The three regimes side by side, per cell", "rule = failing paths at today's rule (% of paths); backstop = paths the government draws on (%) with the peak draw (% of GDP, median / max over those paths) at no ceiling; capped = share of refund claims paid (%, median over paths) and years deferred (median / max) at q = 1 x levy receipts, deferred; lost = share of claims lost at q = 1, not deferred.\n",

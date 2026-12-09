@@ -55,8 +55,9 @@ def test_R4_the_backstop_never_exceeds_its_ceiling():
     f = run(LATER, SHOCK, dict(mode='backstop', ceil=10.0))
     assert (f['gov_draw'] <= 10.0 / 100.0 * 100.0 + 1e-9).all() and f['gov_draw'][2, 0] == pytest.approx(10.0)
     assert f['unpaid'][2, 0] == pytest.approx(16.0) and f['refund_unpaid_year'][0] == 3       # 26 short, 10 met: 16 stays a fund failure, as the rule
-    with pytest.raises(ValueError, match='cap true'):
-        run(LATER, SHOCK, dict(mode='backstop', ceil=None), cfg={'cap': False})
+    g = run(LATER, SHOCK, dict(mode='backstop', ceil=None), cfg={'cap': False})           # cap false (the council's cases): the claim is repaid from what L holds above S* + L*
+    assert (g['unpaid'] == 0).all() and g['gov_debt'][-1, 0] == pytest.approx(0.0) and g['gov_repaid'].sum() == pytest.approx(26.0) and (g['release'] == 0).all()
+    assert (g['L'] >= 0).all()
 
 
 @pytest.mark.parametrize('form,q,defer', [('levy', 1.0, True), ('levy', 0.5, False), ('share', 0.5, True), ('share', 0.5, False), ('levy', 2.0, True)])

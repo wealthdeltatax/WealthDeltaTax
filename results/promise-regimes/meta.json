@@ -1,0 +1,108 @@
+{
+ "brief": "339c",
+ "commit": "f1056d9f",
+ "paths": 1000,
+ "horizon": 300,
+ "seeds": [
+  20261118,
+  20261125,
+  20261201
+ ],
+ "points": [
+  {
+   "id": "rule",
+   "lv": {}
+  },
+  {
+   "id": "backstop_unl",
+   "lv": {
+    "promise_regime": "backstop",
+    "promise_ceiling": "unlimited"
+   }
+  },
+  {
+   "id": "capped_levy_q1_defer",
+   "lv": {
+    "promise_regime": "capped",
+    "promise_q": 1,
+    "promise_cap_form": "levy",
+    "promise_defer": true
+   }
+  },
+  {
+   "id": "capped_levy_q1_lost",
+   "lv": {
+    "promise_regime": "capped",
+    "promise_q": 1,
+    "promise_cap_form": "levy",
+    "promise_defer": false
+   }
+  },
+  {
+   "id": "rule_k5",
+   "lv": {
+    "promise_cover": 1,
+    "promise_k": 5
+   }
+  },
+  {
+   "id": "backstop_b2",
+   "lv": {
+    "promise_regime": "backstop",
+    "promise_ceiling": 2
+   }
+  },
+  {
+   "id": "rule_k3",
+   "lv": {
+    "promise_cover": 1,
+    "promise_k": 3
+   }
+  },
+  {
+   "id": "backstop_b1",
+   "lv": {
+    "promise_regime": "backstop",
+    "promise_ceiling": 1
+   }
+  },
+  {
+   "id": "backstop_b5",
+   "lv": {
+    "promise_regime": "backstop",
+    "promise_ceiling": 5
+   }
+  },
+  {
+   "id": "capped_levy_q05_defer",
+   "lv": {
+    "promise_regime": "capped",
+    "promise_q": 0.5,
+    "promise_cap_form": "levy",
+    "promise_defer": true
+   }
+  },
+  {
+   "id": "capped_levy_q2_defer",
+   "lv": {
+    "promise_regime": "capped",
+    "promise_q": 2,
+    "promise_cap_form": "levy",
+    "promise_defer": true
+   }
+  },
+  {
+   "id": "capped_share_q05_defer",
+   "lv": {
+    "promise_regime": "capped",
+    "promise_q": 0.5,
+    "promise_cap_form": "share",
+    "promise_defer": true
+   }
+  }
+ ],
+ "jobs": 216,
+ "skipped": 0,
+ "errors": 0,
+ "wall_s": 11241
+}

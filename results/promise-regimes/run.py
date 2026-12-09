@@ -1,9 +1,9 @@
 """339c S2: three promise regimes on 313c's cells (model-specs/promise-regimes.md). Cases, opening reserves, seeds, 1,000 paths, 300 years: 313c's (results/promise-floor/run.py and 310c's `cases()`, 72 cells; each at the opening reserve 310c found).
-Points per (case, seed), in priority order: `rule` (today's rule: lever off), `backstop_unl` (the government pays any refund S and L cannot), `capped_levy_q1_defer`, `capped_levy_q1_lost`, `rule_k3` and `rule_k5` (the reserve floor c = 1 against the next 3 and 5 years' falls),
-`backstop_b2`, `backstop_b1`, `backstop_b5`, `capped_levy_q05_defer`, `capped_levy_q2_defer`, `capped_share_q05_defer`. Where today's rule holds in a (case, seed) the multi-year rule and the backstop points are not run (nothing unpaid to cover: recorded as skipped).
+Tier 1 points per (case, seed), in priority order: `rule` (today's rule: lever off), `backstop_unl` (the government pays any refund S and L cannot), `capped_levy_q1_defer`, `capped_levy_q1_lost`, `rule_k5` (the reserve floor c = 1 against the next 5 years' falls),
+`backstop_b2`, `rule_k3`; tier 2, the representative cells (fixed path, calm, own cost rule, levy N 1, 2, 3 and the constant) in the first seed only: `backstop_b1`, `backstop_b5`, `capped_levy_q05_defer`, `capped_levy_q2_defer`, `capped_share_q05_defer`. A rule that holds in a cell and seed gets only the capped q = 1 points. Where today's rule holds in a (case, seed) the multi-year rule and the backstop points are not run (nothing unpaid to cover: recorded as skipped).
 Every point goes through the lever parsers (`runner.promise`, `waterfall.regime`). Per point: paths with a refund unpaid (count, 310c severity), the pace cost (years to replace the six and the nine, never shares), the reserve, paused years, political failures, and the regime's own record:
 backstop: paths drawing, peak and cumulative draw (% of GDP, % of GDP-years), years drawing, draw by year, the claim outstanding (peak, at the horizon), repaid; capped: share of claims paid, worst-year share paid, years deferred, peak deferred (% of GDP), lost share.
-Jobs run seed-major; none starts after 320 minutes (recorded as skipped). Writes runs.jsonl and meta.json. Run (Actions only): NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/promise-regimes/run.py --workers N --out DIR   (--smoke: 20 paths, 120 years, two cases, one seed)."""
+Jobs run seed-major; none starts after 325 minutes (recorded as skipped). Writes runs.jsonl and meta.json. Run (Actions only): NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/promise-regimes/run.py --workers N --out DIR   (--smoke: 20 paths, 120 years, two cases, one seed)."""
 import sys, os, json, time, argparse, importlib.util, multiprocessing as mp
 from dataclasses import replace
 
@@ -32,19 +32,20 @@ N_PATHS = 20 if SM else 1000
 H = 120 if SM else 300
 YEARS = (1, 2, 3, 5, 10, 20, 30, 50, 100, 200, 300)
 CAP = dict(promise_regime='capped')
+T1, T2 = 1, 2                                                     # tier 1: every cell and seed; tier 2: the representative cells (fixed path, calm, own cost rule, levy N 1, 2, 3 and the constant) in the first seed only
 POINTS = [
-    dict(id='rule', fam='rule', lv={}),
-    dict(id='backstop_unl', fam='backstop', lv=dict(promise_regime='backstop', promise_ceiling='unlimited')),
-    dict(id='capped_levy_q1_defer', fam='capped', lv=dict(CAP, promise_q=1, promise_cap_form='levy', promise_defer=True)),
-    dict(id='capped_levy_q1_lost', fam='capped', lv=dict(CAP, promise_q=1, promise_cap_form='levy', promise_defer=False)),
-    dict(id='rule_k3', fam='rule_k', lv=dict(promise_cover=1, promise_k=3)),
-    dict(id='rule_k5', fam='rule_k', lv=dict(promise_cover=1, promise_k=5)),
-    dict(id='backstop_b2', fam='backstop', lv=dict(promise_regime='backstop', promise_ceiling=2)),
-    dict(id='backstop_b1', fam='backstop', lv=dict(promise_regime='backstop', promise_ceiling=1)),
-    dict(id='backstop_b5', fam='backstop', lv=dict(promise_regime='backstop', promise_ceiling=5)),
-    dict(id='capped_levy_q05_defer', fam='capped', lv=dict(CAP, promise_q=0.5, promise_cap_form='levy', promise_defer=True)),
-    dict(id='capped_levy_q2_defer', fam='capped', lv=dict(CAP, promise_q=2, promise_cap_form='levy', promise_defer=True)),
-    dict(id='capped_share_q05_defer', fam='capped', lv=dict(CAP, promise_q=0.5, promise_cap_form='share', promise_defer=True)),
+    dict(id='rule', fam='rule', tier=T1, lv={}),
+    dict(id='backstop_unl', fam='backstop', tier=T1, lv=dict(promise_regime='backstop', promise_ceiling='unlimited')),
+    dict(id='capped_levy_q1_defer', fam='capped', tier=T1, lv=dict(CAP, promise_q=1, promise_cap_form='levy', promise_defer=True)),
+    dict(id='capped_levy_q1_lost', fam='capped', tier=T1, lv=dict(CAP, promise_q=1, promise_cap_form='levy', promise_defer=False)),
+    dict(id='rule_k5', fam='rule_k', tier=T1, lv=dict(promise_cover=1, promise_k=5)),
+    dict(id='backstop_b2', fam='backstop', tier=T1, lv=dict(promise_regime='backstop', promise_ceiling=2)),
+    dict(id='rule_k3', fam='rule_k', tier=T1, lv=dict(promise_cover=1, promise_k=3)),
+    dict(id='backstop_b1', fam='backstop', tier=T2, lv=dict(promise_regime='backstop', promise_ceiling=1)),
+    dict(id='backstop_b5', fam='backstop', tier=T2, lv=dict(promise_regime='backstop', promise_ceiling=5)),
+    dict(id='capped_levy_q05_defer', fam='capped', tier=T2, lv=dict(CAP, promise_q=0.5, promise_cap_form='levy', promise_defer=True)),
+    dict(id='capped_levy_q2_defer', fam='capped', tier=T2, lv=dict(CAP, promise_q=2, promise_cap_form='levy', promise_defer=True)),
+    dict(id='capped_share_q05_defer', fam='capped', tier=T2, lv=dict(CAP, promise_q=0.5, promise_cap_form='share', promise_defer=True)),
 ]
 
 
@@ -133,11 +134,21 @@ def one(job):
     t0, pts = time.time(), []
     if DEADLINE[0] and t0 > DEADLINE[0]:
         return dict(**c, seed=seed, brief='339c', skipped='time guard: the job was not started before the deadline', points=[])
+    rep = seed == SEEDS[0] and c['path'] is None and c['adv'] == 'none' and c['rule'] == 'own' and c['levy'] in ('N1', 'N2', 'N3', 'constant')
     for p in POINTS:
-        if pts and pts[0]['holds'] and p['fam'] in ('rule_k', 'backstop'):
+        holds = bool(pts) and pts[0].get('holds')
+        if p['tier'] == T2 and not rep:
+            continue
+        if holds and p['fam'] in ('rule_k', 'backstop'):
             pts.append(dict(id=p['id'], fam=p['fam'], lv=p['lv'], skipped='today\'s rule holds in this cell and seed: nothing unpaid to cover'))
             continue
-        pts.append(point(c, seed, p))
+        if holds and p['tier'] == T1 and p['id'] not in ('capped_levy_q1_defer', 'capped_levy_q1_lost'):
+            continue
+        try:
+            pts.append(point(c, seed, p))
+        except Exception as e:                                        # one failing point must not lose the others: recorded, reported in the log
+            print('ERROR', c['sit'], c['levy'], c['path'], c['adv'], c['rule'], seed, p['id'], repr(e)[:300], flush=True)
+            pts.append(dict(id=p['id'], fam=p['fam'], lv=p['lv'], error=repr(e)[:300]))
     row = dict(**c, seed=seed, brief='339c', commit=PC.commit(), points=pts, seconds=round(time.time() - t0, 1))
     print('done', c['sit'], c['levy'], c['path'], c['adv'], c['rule'], seed, f"{row['seconds']} s", flush=True)
     return row
@@ -153,13 +164,14 @@ def main():
     cases = cases[:2] if SM else cases
     jobs = [(c, s) for s in SEEDS for c in cases]                    # seed-major: a cut run still holds whole seeds
     t0 = time.time()
-    DEADLINE[0] = None if SM else t0 + 320 * 60                      # no job starts after 320 minutes (the workflow timeout is 355)
-    with mp.get_context('fork').Pool(max(1, min(ARGS.workers, len(jobs))), maxtasksperchild=4) as p:
-        rows = p.map(one, jobs, chunksize=1)
-    with open(f'{ARGS.out}/runs.jsonl', 'w') as fh:
-        for r in rows:
+    DEADLINE[0] = None if SM else t0 + 325 * 60                      # no job starts after 325 minutes (a job takes up to 8; the workflow timeout is 355)
+    rows = []
+    with mp.get_context('fork').Pool(max(1, min(ARGS.workers, len(jobs))), maxtasksperchild=4) as p, open(f'{ARGS.out}/runs.jsonl', 'w') as fh:
+        for r in p.imap_unordered(one, jobs, chunksize=1):                # each row is written as it finishes: a crash or the workflow timeout keeps what is done
+            rows.append(r)
             fh.write(json.dumps(r) + '\n')
-    json.dump(dict(brief='339c', commit=PC.commit(), paths=N_PATHS, horizon=H, seeds=SEEDS, points=[dict(id=p['id'], lv=p['lv']) for p in POINTS], jobs=len(jobs), skipped=sum('skipped' in r for r in rows), wall_s=round(time.time() - t0)),
+            fh.flush()
+    json.dump(dict(brief='339c', commit=PC.commit(), paths=N_PATHS, horizon=H, seeds=SEEDS, points=[dict(id=p['id'], lv=p['lv']) for p in POINTS], jobs=len(jobs), skipped=sum('skipped' in r for r in rows), errors=sum('error' in p for r in rows for p in r['points']), wall_s=round(time.time() - t0)),
               open(f'{ARGS.out}/meta.json', 'w'), indent=1)
 
 
