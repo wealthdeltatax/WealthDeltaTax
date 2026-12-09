@@ -148,6 +148,33 @@ class Replacement:
         self.d, self.delta = (self.phi * base).sum(axis=0), (step * base).sum(axis=0)
         return self.d, self.delta
 
+    def _fill(self, rem, base):
+        """The pounds `rem` (P,) turned into cuts, the extra cut's way; changes `phi` and returns the pounds spent."""
+        spent, n1 = np.zeros_like(rem), self.spec['n_one']
+        for _ in range(len(self.names)):                                                      # water-filling: the same share of the original to every eligible tax, a tax at 1 drops out
+            el = self._open(self.phi)
+            w = (base * el).sum(axis=0)
+            if self._ordered('pounds'):                                                       # the phase-one taxes weigh as one block while any is unfinished, as in the parallel rule
+                w1 = base[:n1].sum(axis=0) * el[:n1].any(axis=0)
+                w = w1 + (base[n1:] * el[n1:]).sum(axis=0)
+            dphi = np.where(w > TOL, rem / np.where(w > TOL, w, 1.0), 0.0)
+            inc = np.minimum(1.0 - self.phi, dphi[None, :]) * el
+            if self._ordered('pounds'):
+                inc[:n1] = self._hand_over(dphi * w1, base, el)
+            used = (inc * base).sum(axis=0)
+            self.phi, rem, spent = self.phi + inc, rem - used, spent + used
+        return spent
+
+    def floor(self, t):
+        """336c: what S + L may not fall below by a cap release: 313c's c x Lambda_t, 0 with the floor off."""
+        return self.spec['cover'] * self.liab[t] if self.spec['cover'] > 0 else 0.0
+
+    def cap_cut(self, t, X):
+        """336c, after `after` in the same year: the cap's release X (P,) buys cuts as the extra draw does. Returns (spent, back): `back` is what is left where no tax is open to cut (it goes to the payers); a paused or unstarted path keeps its X."""
+        spent = self._fill(X * (self.STARTED[t] & ~self.PAUSED[t]), self.seen[0])
+        self.PHI[t], self.EXTRA[t] = self.phi, self.EXTRA[t] + spent
+        return spent, np.where(self._open(self.phi).any(axis=0), 0.0, np.maximum(X - spent, 0.0))
+
     def after(self, t, residual, S, L, surplus, St, Lt):
         """Step 7 of the year: the planned and the extra cut draws (P,), pounds. `residual` cash after step 6, `S` and `L` after step 6 and before the planned draw, `surplus` what 213c
         would release (cap) or hold (no cap), `St` and `Lt` the year's targets."""
@@ -172,20 +199,7 @@ class Replacement:
         self.SURPLUS[t] = surplus
         if extra is None:                                                                     # E2: the five-year mean of the surplus, never more than there is
             extra = np.minimum(self.SURPLUS[max(0, t - 4):t + 1].mean(axis=0), room)
-        rem, spent = extra * go, np.zeros_like(extra)
-        n1 = s['n_one']
-        for _ in range(len(self.names)):                                                      # water-filling: the same share of the original to every eligible tax, a tax at 1 drops out
-            el = self._open(self.phi)
-            w = (base * el).sum(axis=0)
-            if self._ordered('pounds'):                                                       # the phase-one taxes weigh as one block while any is unfinished, as in the parallel rule
-                w1 = base[:n1].sum(axis=0) * el[:n1].any(axis=0)
-                w = w1 + (base[n1:] * el[n1:]).sum(axis=0)
-            dphi = np.where(w > TOL, rem / np.where(w > TOL, w, 1.0), 0.0)
-            inc = np.minimum(1.0 - self.phi, dphi[None, :]) * el
-            if self._ordered('pounds'):
-                inc[:n1] = self._hand_over(dphi * w1, base, el)
-            used = (inc * base).sum(axis=0)
-            self.phi, rem, spent = self.phi + inc, rem - used, spent + used
+        spent = self._fill(extra * go, base)
         self.PHI[t], self.PAUSED[t], self.STARTED[t], self.PLANNED[t], self.EXTRA[t] = self.phi, paused, self.started, planned, spent
         return planned, spent
 

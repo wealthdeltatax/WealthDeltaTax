@@ -12,6 +12,7 @@ The year, steps 1 to 6 as the specification orders them (step 7, the cut, is 208
 3 pay the running cost (cash, then L; S is for refunds only; `o` basis points of the fund's assets, below); unpaid is a fund failure, carried; with `gov` (304c, `fund_cost: government`) the government pays its share first (the grant) and claims what cash and L cannot meet, a transfer and not a failure.   4 restore S to S* (S above S* goes to the residual), from cash, then L.
 5 replace D_t, the revenue of taxes already cut: cash, then L; what L cannot meet is a POLITICAL FAILURE (not fund debt).   6 refill L to L* = max(l A, n (D_t + Delta_t)).
 After 6: the surplus is S + L + cash above the cap C = S* + L* (flag `cap`, default true): released, the cash that leaves the fund. With `cap` false it stays in L above target and is reported.
+With `fund_cap` (336c, model-specs/fund-cap.md; off by default), L above a multiple of L* at the end of the year is released: to faster cuts (the hook's `cap_cut`) or back to the payers (`rebate`).
 `swap56` runs 6 before 5 (the guru's placement is 5 before 6, Proposed); it is for the report only.
 One cash simplification, labelled: the year is annual, receipts arrive after refunds, and there is no intra-year timing; the return on the opening S and L accrues before the year's refunds are paid
 (a refund is paid from the balance as revalued) and is never cash, so non-cash value changes are not available to pay anything beyond the balances themselves. The running cost is `o / 10000` times S + L at the start of the year, after the year's return has revalued them and before refunds are paid (219c; the guru's placement, Proposed: the 218r note says average assets, but the closing balance depends on the cost). An empty fund has no new cost; a cost carried unpaid is not charged again. `o` is zero by default, so nothing changes until a caller passes it. Fund units and the council adjusting A are not modelled.
@@ -25,6 +26,7 @@ from model_v3.core import fund_design as fd
 
 EXTRA = dict(n=0.0, o=0.0, cap=True)      # n: years of (D + Delta) in L*; n = 0 is the plain 3 A comparator. o: running cost, basis points of fund assets a year (219c). cap: the cap binds.
 TOL = 1e-9
+USES = ('replace', 'rebate')                # 336c: the lever `cap_release`
 EVENTS = ('s_empty', 'l_backstop', 'l_tops_s', 's_below', 'l_below', 'refund_unpaid', 'cost_unpaid', 'political', 'gov_claim')
 
 
@@ -40,11 +42,23 @@ class NoHook:
     def after(self, t, residual, S, L, surplus, St, Lt):
         return self.z, self.z
 
+    def floor(self, t):
+        return self.z
+
+
+def cap_setting(levers):
+    """336c: the levers `fund_cap` ('off' or a multiple of L*, from 1) and `cap_release`; None when off, so a run and its record are as before."""
+    c, u = levers.get('fund_cap', 'off'), levers.get('cap_release', 'replace')
+    if u not in USES or (c != 'off' and (isinstance(c, bool) or not isinstance(c, (int, float)) or not c >= 1)):
+        raise ValueError(f'fund_cap is off or a number from 1, cap_release one of {USES}: {c!r}, {u!r}')
+    return None if c == 'off' else dict(multiple=float(c), use=u)
+
 
 def check(cfg):
     """(design, n, o, cap) with the defaults filled in; ValueError outside the options."""
     cfg = dict(cfg or {})
     cfg.pop('gov', None)                                                              # 304c: the government's part of the running cost is read by waterfall_fund
+    cfg.pop('fund_cap', None)                                                         # 336c: cap_setting's dict, read by waterfall_fund
     x = {k: cfg.pop(k, v) for k, v in EXTRA.items()}
     if x['n'] < 0 or x['o'] < 0:
         raise ValueError(f'waterfall n and o must not be negative: {x}')
@@ -60,6 +74,7 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         raise ValueError('a ledger was passed: the waterfall holds no fund units and pays refunds in cash; the household run keeps its refunds as their own series (run["refund"]), so revenue.py passes led=None (214c)')
     d, n, o, cap_on = check(cfg)
     gov = (cfg or {}).get('gov')                                                      # 304c: None (fund_cost own: the fund pays its cost) or dict(share, years, floor, cooperates)
+    fcap = (cfg or {}).get('fund_cap')                                                # 336c: None (off) or dict(multiple, use)
     rec, ref = np.asarray(rec, float), np.asarray(ref, float)
     if rec.shape != ref.shape:
         raise ValueError('gross receipts and gross refunds must have one shape (T, P)')
@@ -77,6 +92,7 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     evf = {k: np.zeros((T, P), bool) for k in EVENTS}
     s_fill, l_fill, both = (np.zeros(P, int) for _ in range(3))
     viol = np.zeros(P, int)
+    cuts, back = (z(), z()) if fcap else (None, None)
     for t in range(T):
         S, L = S * (1.0 + r[t]), L * (1.0 + r[t])                                         # the year's return revalues the opening balances: not cash, so a loss cannot make the year's cash negative
         S0t, L0t = S, L                                                                   # the running-cost base: assets at the start of the year, after the revaluation, before refunds
@@ -141,6 +157,11 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         used = np.minimum(extra, X if cap_on else held)
         if not cap_on:
             L = np.maximum(L - used, 0.0)
+        if fcap:                                                                          # 336c: L above multiple x L* is released; S at target, nothing still owed, and the 313c cover floor wins
+            X_c = np.where((A[t] > 0) & (Lt > 0) & (S >= Snt - TOL), np.maximum(L - fcap['multiple'] * Lt, 0.0), 0.0)
+            X_c = np.minimum(X_c, np.maximum(S + L - hook.floor(t) - U - Uo, 0.0))
+            cuts[t], back[t] = hook.cap_cut(t, X_c) if fcap['use'] == 'replace' else (0.0, X_c)
+            L = L - cuts[t] - back[t]
         live = A[t] > 0
         sok, lok = live & (S >= Snt - TOL), live & (L >= Lt - TOL)
         s_fill = np.where((s_fill == 0) & sok, t + 1, s_fill)
@@ -158,6 +179,9 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
             rc[k][t] = v
     out = {**rc, 'stock': rc['S'] + rc['L'], 'A': A, 'S_target': st, 'L_target': rc['Lt'], 'rr': r, 's_fill': s_fill, 'l_fill': l_fill, 'fill': both, 'unfilled': (both == 0) | (both > unfilled_after),
            'cap_violations': viol, 'design': d, 'n': n, 'o': o, 'cap_on': cap_on}
+    if fcap:
+        moved = cuts + back > TOL
+        out.update(cap_cut=cuts, rebate=back, cap_bound_year=np.where(moved.any(axis=0), moved.argmax(axis=0) + 1, 0))
     out.update({f'{k}_year': v for k, v in ev.items()}, **{f'{k}_n': v for k, v in evn.items()}, **{f'{k}_flag': v for k, v in evf.items()})
     return out
 
@@ -166,5 +190,5 @@ def waterfall_view(f):
     """The waterfall result under `fund()`'s keys for `revenue()`: S the whole stock, R what leaves the fund for the budget (release and replacement; costs `o` do not count as relief),
     srr the short target, srr_fill the S fill year, fill the year both reserves fill, ring_year S below target, insolvent_year the first unpaid refund or cost, unmet_year the political failure."""
     first = np.where((f['refund_unpaid_year'] > 0) & ((f['cost_unpaid_year'] == 0) | (f['refund_unpaid_year'] < f['cost_unpaid_year'])), f['refund_unpaid_year'], f['cost_unpaid_year'])
-    return {**f, 'S': f['stock'], 'S_short': f['S'], 'R': f['release'] + f['repl_paid'], 'srr': f['S_target'], 'srr_fill': f['s_fill'], 'ring_year': f['s_below_year'], 'insolvent_year': first,
+    return {**f, 'S': f['stock'], 'S_short': f['S'], 'R': f['release'] + f['repl_paid'] + f.get('cap_cut', 0.0), 'srr': f['S_target'], 'srr_fill': f['s_fill'], 'ring_year': f['s_below_year'], 'insolvent_year': first,
             'unmet_year': f['political_year']}

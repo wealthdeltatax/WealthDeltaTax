@@ -228,6 +228,7 @@ tests/model/model_v3/accept.sh         0     30
 tests/model/model_v3/test_converge.py 0     60
 tests/model/model_v3/test_horizon.py  0     60
 tests/model/model_v3/test_promise_floor.py 0 110
+tests/model/model_v3/test_fund_cap.py 0 100
 tests/model/model_v3/test_pack_base.py 0     58
 ```
 

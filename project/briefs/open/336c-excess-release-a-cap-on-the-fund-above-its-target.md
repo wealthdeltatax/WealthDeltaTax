@@ -39,11 +39,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** S1 (levers `fund_cap`, `cap_release`; release in `core/waterfall.py`, cuts in `core/replacement.py`; spec `model-specs/fund-cap.md`; tests; two smoke rows). S2 driver, tables and workflow written, not started.
+- **Next:** read the PR's `standard-checks`; fix failures; then start the study (`[run]` commit or dispatch `fund-cap.yml`); then S3.
+- **Decisions:** where no tax is left to cut, `replace` returns the rest to payers (recorded as `rebate`) so the cap holds; a rebate is an aggregate, not relief (M1c excludes it).
+- **Gotchas:** nothing has run yet, not even the tests. Files outside Touches: `core/replacement.py`, `core/revenue.py`, `runner/runner.py`, `runner/fund_switches.py`, the tripwire baseline (new `levers_sha256`), `architecture.md` budget row, `.github/workflows/fund-cap.yml`.
+- **Resume:** `gh run list --branch code/336-excess-release`
+- **Not run:** tests, lever smoke, tripwire, the study.
+- **State:** in progress
 <!-- progress:end -->
