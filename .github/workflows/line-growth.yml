@@ -1,0 +1,26 @@
+# 338c: what the line_growth lever does to the council runs (results/line-growth/). A study run: starts by dispatch or a [run] commit.
+# One job: both situations, persons and cohort.
+name: line-growth study (338c)
+run-name: ${{ inputs.by || 'code' }} 338c line-growth
+on:
+  push:
+    branches: ['code/338c-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-338c-${{ github.ref }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    # A push starts the run only with [run] in the head commit message; a push without it starts nothing.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 338c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/line-growth/run.py --workers {nproc} --out out
+      tables: results/line-growth/tables.py out
+      out_dir: out
+      artifact: ${{ format('line-growth-{0}', github.run_id) }}
+      print: tables.md line_growth.json meta.json
