@@ -1,6 +1,6 @@
 # 349: Fund calibration: S on the refunds, L bounded, the cap on
 
-- **Status:** ready
+- **Status:** underway
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2
@@ -41,11 +41,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** S1: lever `l_bound` (off | a3 | multiple of GDP; default off), `waterfall.bound_setting`, wiring, `levers.json`, smoke row, `tests/model/model_v3/test_l_bound.py`, budget rows, spec section 4a in `swf-redesign.md`; driver `results/fund-calibration/run.py`, `tables.py`, workflow `fund-calibration.yml`. S and the cap flag need no new lever: rows I-D8d (A3), I-D8g (s_b), I-D8f (s), I-D8s (E0 or E1), set by the driver.
+- **Next:** read the smoke run, then the study (a and b), S2: report, change report.
+- **Decisions:** 341c is not merged, so the anchor is `arm`; "cap on" is the extra-cut case E1 (the surplus leaves for extra cuts), off is E0 (it stays); s_b in {1, 2, 3}; L* bound g in {1, 2, 3} x GDP or A3; one levy N 3.
+- **Gotchas:** no local runs this time (tripwire hash taken from the CI log).
+- **Resume:** `gh run list --branch code/349-fund-calibration`
+- **Not run:** everything, started by the push, not read.
+- **State:** in progress: smoke started
 <!-- progress:end -->
