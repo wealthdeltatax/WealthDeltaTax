@@ -1,7 +1,7 @@
 """319c tables. Run: python -I results/threshold-map/tables.py DIR. Reads runs.jsonl and meta.json of one stage (a situation and a group of cells); writes DIR/tables.md.
 Pooled over the seeds (200 paths each). Table 1, one row a cell: the end threshold reached (median year of the paths that get there, share that never do), the year both reserves fill (median, never), fund failure, political failure, refund promise broken,
 the six's and the nine's median time to 100% replaced and never-share, and `maj50`: the median first year it reaches 50% of households (of the paths that get there) and the share that never do, the share of paths where it then stays above 50% for 10, 25 and 50 more years,
-the median year it falls back, and the mean share of the horizon above 50%. Table 2 (by decade, medians over paths; the bloc, `half` and `maj50` are means over paths of shares of households): threshold, payers (share, number), six and nine replaced, net WDT and fund (S + L),
+the median year it falls back, and the mean share of the horizon above 50%, for the nine and for the six taxes retired. Table 2 (by decade, medians over paths; the bloc, `half` and `maj50` are means over paths of shares of households): threshold, payers (share, number), six and nine replaced, net WDT and fund (S + L),
 % of GDP. Table 3: severity of the refund promise (310c). A section that raises prints 'This section failed' with the last traceback line."""
 import sys, json, traceback
 import numpy as np
@@ -26,8 +26,8 @@ def cat2(rs, k):
     return np.concatenate([np.asarray(r[k], float) for r in rs], axis=1)
 
 
-def dur(rs, k):
-    return np.concatenate([np.asarray(r['support']['dur'][k], float) for r in rs])
+def dur(rs, k, tag):
+    return np.concatenate([np.asarray(r['support'][tag]['dur'][k], float) for r in rs])
 
 
 def med(a):
@@ -55,20 +55,22 @@ def table1():
         w('Failed: ' + '; '.join(META['failed'][:6]))
     w()
     w('| cell | levy | carry | incidence | end £ | end reached: median year / never | reserves fill: median / never | fund fail | political fail | refund promise broken | six: median / never | nine: median / never '
-      '| maj50 first: median / never | holds 10 / 25 / 50 y | falls back: median year | years above 50% |')
-    w('|---|---|---|---|---:|---|---|---:|---:|---:|---|---|---|---|---:|---:|')
+      '| maj50 (nine) first: median / never | holds 10 / 25 / 50 y | falls back: median year | years above 50% | maj50 (six) first: median / never | holds 10 / 25 / 50 y | falls back: median year | years above 50% |')
+    w('|---|---|---|---|---:|---|---|---:|---:|---:|---|---|---|---|---:|---:|---|---|---:|---:|')
     for name, c in CELLS.items():
         rs = rows(name)
         if not rs:
             continue
-        e, fl, s6, s9, mf = timing(cat(rs, 'end_year')), timing(cat(rs, 'fill')), timing(cat(rs, 'six_years')), timing(cat(rs, 'nine_years')), timing(dur(rs, 'first'))
+        e, fl, s6, s9 = timing(cat(rs, 'end_year')), timing(cat(rs, 'fill')), timing(cat(rs, 'six_years')), timing(cat(rs, 'nine_years'))
         brk = (cat(rs, 'refund_unpaid') > 0) | (cat(rs, 'cost_unpaid') > 0)
-        fb = dur(rs, 'fall')
-        hd = ' / '.join(pct(dur(rs, f'hold{k}')) for k in META['hold'])
+
+        def mj(tag):
+            mf, fb = timing(dur(rs, 'first', tag)), dur(rs, 'fall', tag)
+            return (f"{mf[0]} / {mf[1]} | " + ' / '.join(pct(dur(rs, f'hold{k}', tag)) for k in META['hold']) + f" | {med(fb[fb > 0]) if (fb > 0).any() else 'none'} | {pct(dur(rs, 'above', tag))}")
         w(f"| {name} | {c['levy']} | {'on' if c['carry'] else 'off'} | {c['inc']} | {c['end_gbp']:,.0f} | {e[0]} / {e[1]} | {fl[0]} / {fl[1]} | {pct(cat(rs, 'fund_fail'))} | {pct(1 - cat(rs, 'success'))} | {pct(brk)} | {s6[0]} / {s6[1]} | {s9[0]} / {s9[1]} "
-          f"| {mf[0]} / {mf[1]} | {hd} | {med(fb[fb > 0]) if (fb > 0).any() else 'none'} | {pct(dur(rs, 'above'))} |")
+          f"| {mj('nine')} | {mj('six')} |")
     w()
-    w('`maj50`: at least 50% of households with a net tax cut of at least half their old bill after the WDT (M16b). "Holds" is the share of all paths where it reaches 50% and stays at or above it for that many more years (a window cut at the horizon). The household count is the six taxes retired, under the cell\'s incidence method.')
+    w('`maj50`: at least 50% of households with a net tax cut of at least half their old bill after the WDT (M16b). "Holds" is the share of all paths where it reaches 50% and stays at or above it for that many more years (a window cut at the horizon). Both readings are given: the nine taxes retired (the headline of 315c, the author benchmark) and the six, under the cell\'s incidence method.')
     w()
 
 
@@ -81,13 +83,13 @@ def table2():
         ak = rs[0]['adults_k']
         w(f'## {name}: by year')
         w()
-        w('| year | threshold £ | payers % | payers (thousands) | six replaced | nine replaced | net WDT % GDP | fund % GDP | bloc | half | maj50 |')
-        w('|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|')
+        w('| year | threshold £ | payers % | payers (thousands) | six replaced | nine replaced | net WDT % GDP | fund % GDP | bloc six / nine | half six / nine | maj50 six / nine |')
+        w('|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|')
         th_, pp, s6, s9, nt, st = (cat2(rs, k) for k in ('thr', 'payers_pct', 'six', 'nine', 'net_pct', 'stock_pct'))
-        sp = {q: np.mean([r['support'][q] for r in rs], axis=0) for q in ('share', 'half', 'maj50')}
+        sp = {(g, q): np.mean([r['support'][g][q] for r in rs], axis=0) for g in ('six', 'nine') for q in ('share', 'half', 'maj50')}
         for i, y in enumerate(ys):
             p = med(pp[i])
-            w(f"| {y} | {c['end_gbp'] * med(th_[i]):,.0f} | {p:.1f} | {p / 100 * ak:,.0f} | {med(s6[i]):.2f} | {med(s9[i]):.2f} | {med(nt[i]):.2f} | {med(st[i]):.1f} | {100 * sp['share'][i]:.0f}% | {100 * sp['half'][i]:.0f}% | {100 * sp['maj50'][i]:.0f}% |")
+            w(f"| {y} | {c['end_gbp'] * med(th_[i]):,.0f} | {p:.1f} | {p / 100 * ak:,.0f} | {med(s6[i]):.2f} | {med(s9[i]):.2f} | {med(nt[i]):.2f} | {med(st[i]):.1f} | " + ' | '.join(f"{100 * sp['six', q][i]:.0f}% / {100 * sp['nine', q][i]:.0f}%" for q in ('share', 'half', 'maj50')) + ' |')
         w()
 
 

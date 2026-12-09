@@ -39,12 +39,28 @@ Coupled retirement (317c), choosing a path (the council decides), the effects le
 
 ## Implementation notes
 <!-- progress:start -->
-- **Note (guru, 2026-12-09):** the full study was dispatched by the guru (run 48258333713, workflow_dispatch, six stages, 300 years); the author keeps agent 2 on 319c for continuity (agent 5 has 318c). Read it, write the report, the change report, the register row and the 288c description.
-- **Done:** S0 (commit 031220c): register rows I-D9i to I-D9n with the generated files and the tripwire hash; `base.py` fills D1 to D3 only at or above W_min (default unchanged; liquid assets floored at zero); `test_base.py` and the row-count pin; `ALL_END_GBP` 1,500 an adult. S1: driver, tables and workflow in `results/threshold-map/` (sub-grid: centre, one-at-a-time moves, eight corners, four triggered cells; levy, carry and incidence variants). Smoke trial of the driver started on the branch (a `[smoke]` commit token, my addition to the workflow). Pull request 110 open.
-- **Next:** read the smoke run (`gh run view 48239865723 --log`; per stage 20 paths, one seed, 100 years, three cells); fix the driver if a cell failed; then one commit with the run token for the full study (six stages, three seeds, 300 years); then S2 (read, report with the map, the durability and the coupled cells, change report).
-- **Decisions:** fund settings are the author's confirmed point (opening reserve 0.5% of year-1 GDP, government pays the running cost for 20 years), not the brief's Y 10; pace `x_solved` (293c, carry off) used with `pace_carry` on; sub-grid, not the 180-descent grid; no lever-smoke entry (`--grid-point` takes lever-grid points only; 0.005 would change every sweep).
-- **Gotchas:** a commit message that contains the run token starts the whole study; the smoke token is `[smoke]`. The tripwire baseline was re-pinned by hand (its script runs the model).
-- **Resume:** start from the Next line.
-- **Not run:** standard-checks on pull request 110 (started, not read: runs 48239855553 and 48239872531); smoke run 48239865723 (started, not read); the full study (not started).
-- **State:** in progress, S1 smoke started
+- **Done:** S0, S1 merged (PR 110). Run 48285820652 (six and nine, commit aeca8ad0, 0 failed jobs) read, every sha256 checked; `results/threshold-map/report.md` and `tables.md` written; change report below; pull request opened.
+- **Next:** the author reads the map; the guru merges once `standard-checks` on the pull request is green and retires the brief.
+- **Decisions:** fund settings are the author's confirmed point (reserve 0.5%, government pays the running cost 20 years); the benchmark is the nine, the six are reported beside it; sub-grid of 21 descents, not 180.
+- **Gotchas:** the six jobs print files of the same name: split the run log by job name before `decode_read.py`; a commit message containing the run token starts the whole study.
+- **Resume:** none; nothing is left to build.
+- **Not run:** `standard-checks` on the pull request: started, not read.
+- **State:** pushed, pull request open, NEEDS THE AUTHOR (reads the map)
 <!-- progress:end -->
+<!-- progress:end -->
+
+### Change report (S2)
+```
+Change report
+- Task: brief 319c S2: read the threshold-map run and write the report
+- Files changed: results/threshold-map/report.md (answer, map per situation, what the map does not say); results/threshold-map/tables.md (the six stage tables as printed); this brief
+- What is different now: the map exists: first year `maj50` (nine and six) and its hold, against the fund fill, for fixed, 20 descents and 4 coupled cells in both situations; "all adults" is named (GBP 1,500 an adult)
+- New or changed interfaces: none
+- Acceptance criteria: fixed and the descents in one table per situation by decade with run id, brief and commit: met (tables.md, run 48285820652, 319c, aeca8ad0); the three readings per cell, first year of maj50 and whether it holds: met; "all adults" named with its value and its relation to D1: met (1,500 against about 2,670)
+- Deviations from the brief: sub-grid of 21 descents, not 180; fund settings the author's confirmed point (government pays 20 years, not Y 10); both the six and the nine are read (the first run, 48258333713, read the six only)
+- Risks / follow-ups: the hold of `maj50` is a per-path event near a crossing (noisy at 600 paths); the by-decade tables carry horizon artifacts at year 300 that are not read
+- Instruction friction: the decoder overwrites same-named files when one run log holds several jobs: one entry added to `project/agents/friction-log.md` (the decoder on a multi-job log)
+- Verification: no code changed in this stage; check_agent_docs passes; run 48285820652 read with every printed sha256 checked (a_core cabd3ab2d384, a_levy 4542000141b7, a_var 47668bf6cadc, b_core 1493b2cad55a, b_levy bdbd91630b0f, b_var 7b46db80654c); standard-checks on the pull request: started, not read
+- Overview sections likely needing an update: the threshold map and the maj50 benchmark; STATUS runs
+- Commit / branch: code/319-s2-report; PR below
+```
