@@ -98,7 +98,7 @@ NOT_WIRED = [
     ('fund running cost o, basis points', (5.0, 55.0), 'the council core fixes the fund rows (I-D8m 20); no study driver sets it since 219c'),
     ('route shares and lien rate r_def', ('I-D13 scenario range',), 'the kernel reads them from the pack; no study driver sets them'),
     ('GDP draw', ('history',), '314c sets it in its own driver (the 146r draw); not imported here'),
-    ('refund promise floor promise_cover / promise_regime', (0.5, 1.0, 2.0), '313c, 339c: the regime lever is not merged (339c underway)' if not GAPS['promise_regime'] else 'wired in S1'),
+    ('refund promise floor promise_cover / promise_regime', (0.5, 1.0, 2.0), '313c, 339c: the lever `promise_regime` is merged (339c S1: rule, backstop, capped) but its study is underway and the model reads it from the levers dict, not the ctx the study drivers set; wired in S1 from 339c\'s result'),
     ('line_growth (cohort or persons)', ('persons',), 'the lever is not merged (338c in review)' if not GAPS['line_growth'] else 'wired in S1'),
     ('fund reserves n, p, s', ('unranked',), 'n and p are unranked (320c, parked)')]
 
@@ -217,7 +217,7 @@ def ribbon_jobs():
     jobs = []
     for sit in SITS:
         for sw_ in SWEEPS:
-            vals = sw_['vals'][:2] if DRY else sw_['vals']
+            vals = ((sw_['vals'][0], sw_['vals'][-1]) if len(sw_['vals']) > 1 else sw_['vals']) if DRY else sw_['vals']
             for v in vals:
                 jobs.append((sit, sw_, v))
     return jobs
@@ -284,7 +284,7 @@ def main():
               dict(lever='effects E1 to S1d, e', value=0, kind='effect', source='assumed: zero is the evidence-backed value (e = 1)'), dict(lever='incidence', value='proportional', kind='environment', source='choice; etb moves little (315c)'),
               dict(lever='asset returns', value='JST bootstrap', kind='environment', source='I-D1a to I-D1g'), dict(lever='crash scenario', value='none', kind='environment', source='choice'),
               dict(lever='line_growth', value='cohort' if GAPS['line_growth'] else 'GAP: persons (338c not merged)', kind='judgement', source='evidence missing until 338c merges; the old arm is the labelled row lines as persons'),
-              dict(lever='promise_regime', value='per 339c' if GAPS['promise_regime'] else 'GAP: none (339c not merged)', kind='policy', source='open until 339c merges'),
+              dict(lever='promise_regime', value='rule (the default; backstop and capped not run here)', kind='policy', source='GAP: 339c study underway; the regimes are labelled rows after it merges'),
               dict(lever='horizon, paths', value=f'{H} years, {POINT_N} paths in chunks of {CHUNK}', kind='judgement', source='the brief' if fin else 'dry run: not the 300 years and 10,000 paths of 288c')]
     fr.write_point(out, META, point, final=fin)
     fr.write_fan(out, META, fan, final=fin)
