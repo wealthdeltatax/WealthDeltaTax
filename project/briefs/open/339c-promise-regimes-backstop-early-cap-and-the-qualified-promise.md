@@ -44,7 +44,7 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 code, tests, smoke rows, spec; S2 driver, tables, workflow; study started (run 48239760834, commit c3c27a3, "started, not read"); change report below.
+- **Done:** S1 code, tests, smoke rows, spec; S2 driver, tables, workflow; first study run 48239760834 (commit c3c27a3) failed after 2 h 39 min: the backstop refused the council's `cap` false and `p.map` lost the finished jobs (76 done). Fixed (backstop works with cap false; rows written as they finish; one failing point is recorded, not fatal; tier 1 and tier 2 points sized to 6 h at about 51 s a point per worker). standard-checks 48253799518 and timing-check 48253790915 green on 6d89d5b. Rerun below; change report below.
 - **Next:** read the study run (`gh run view 48239760834 --log > run.log`, `python -I project/tools/decode_read.py run.log outdir`), write `results/promise-regimes/report.md` (all three regimes side by side per cell, what each costs the fund, the government and households, which promise each is), then the register row and the 288c description (guru files).
 - **Decisions:** multi-year rule = forward sum of the walk's claim (foresight, labelled); backstop repaid from the surplus above S* + L*, net of it for the cuts; capped has levy and share forms, deferred or lost; backstop and multi-year points are skipped in a (cell, seed) where today's rule holds.
 - **Gotchas:** runner `_core_pass` passed a fresh `fs.kw(ctx)` to revenue, which dropped 313c's cover from the runner path (the 313c study used its own call); now `kw`. Tests run on Actions only. `levers_sha256` re-pinned (ed832e00).
