@@ -37,7 +37,7 @@ def pool(ps, *path):
             x = None if x is None else x.get(k)
         if x:
             v.append(x)
-    return None if not v else dict(median=st.median(x['median'] for x in v), p90=max(x['p90'] for x in v), max=max(x['max'] for x in v))
+    return None if not v else dict(median=st.median(x['median'] for x in v), p90=max(x.get('p90', x['max']) for x in v), max=max(x['max'] for x in v))
 
 
 def f(x, d=1):
