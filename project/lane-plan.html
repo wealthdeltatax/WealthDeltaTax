@@ -264,8 +264,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "2", name: "Agent 2", note: "319c (The threshold map)" },
     { id: "3", name: "Agent 3", note: "" },
     { id: "4", name: "Agent 4", note: "339c (Promise regimes)" },
-    { id: "5", name: "Agent 5", note: "" },
-    { id: "6", name: "Agent 6", note: "338c (Lines that keep their place in the wealth…), then 288c" },
+    { id: "5", name: "Agent 5", note: "288c (The headline baseline run and the headline…)" },
+    { id: "6", name: "Agent 6", note: "338c (Lines that keep their place in the wealth…)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "decisions for 288c, 319c, 320c, 338c, 339c" },
     { id: "G", name: "Held", note: "320c (The reserve targets as the council's pace…)" }
@@ -274,7 +274,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-    { id: "288c", lane: "6", at: 0, len: 2, st: "hold", t: "The headline baseline run and the headline table (the numbers the first paper opens with)", needs: [{ id: "319c" }, { id: "338c" }, { id: "339c" }], why: "One baseline, a map and not a forecast: the grounded case (a pure continuation of today's data, every effect at zero), with situations (a) and (b) as the band ((b) the author's closer match to current UK reinvestment, the central reading; (a) the cautious bound).", files: "results/headline/ (new), results/final-run/ (new run folder…" },
+    { id: "288c", lane: "5", at: 0, len: 2, st: "hold", t: "The headline baseline run and the headline table (the numbers the first paper opens with)", needs: [{ id: "319c" }, { id: "338c" }, { id: "339c" }], why: "One baseline, a map and not a forecast: the grounded case (a pure continuation of today's data, every effect at zero), with situations (a) and (b) as the band ((b) the author's closer match to current UK reinvestment, the central reading; (a) the cautious bound).", files: "results/headline/ (new), results/final-run/ (new run folder…" },
     { id: "319c", lane: "2", at: 0, len: 2, st: "under", t: "The threshold map: fixed against descents, to \"all adults\", read against the visible-majority benchmark", needs: [], why: "The author asks for the threshold map before the headline.", files: "results/threshold-map/ (new: run.py, tables.py, report.md, t…" },
     { id: "320c", lane: "G", at: 0, len: 2, st: "hold", t: "The reserve targets as the council's pace lever", needs: [], why: "The author's question: the reserves grow with GDP, is that necessary, and is their growth rate a lever the council can pull to speed tax replacement?", files: "model-specs/reserve-targets.md (new), results/reserve-target…" },
     { id: "338c", lane: "6", at: 0, len: 3, st: "ready", t: "Lines that keep their place in the wealth distribution", needs: [], why: "335c found the lowest wealth lines (D1 to D5) grow 2.2 to 6.3% a year (raw 5.8 to 2.2) against an index at 1.57% because each line is one representative adult who saves 1% of income and pays 5% into a pension every year for 100 years and never leaves the line (a 'person', not a cross-section).", files: "model/model_v3/core/arm.py (or the hook), levers.json, lever…" },

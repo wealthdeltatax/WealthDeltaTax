@@ -1,9 +1,9 @@
 # 288: The headline baseline run and the headline table (the numbers the first paper opens with)
 
 - **Status:** hold; released by the guru when all six Needs are merged (the author wants as few headline runs as possible and accepts the delay)
-- **Agent:** 6
+- **Agent:** 5
 - **Needs:** 319c, 338c, 339c
-- **Length:** 2
+- **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-05
 - **Depends on:** 268c, 277c, 279c (done), 280c, 284c, 285c, 286c, 287c (done), 293c, 294c, 295c, 296c (done: 293c, 296c); and the phased threshold plan (`model-specs/phased-threshold-plan.md`) decides whether it is released before or after that study
@@ -38,7 +38,8 @@ Analysis only: nothing under `model/`. Driver `results/headline/run.py` on the 2
 `results/headline/` (new), `results/final-run/` (new run folder and its README row), `.github/workflows/` (the study and read callers for this driver, from the 268c caller), `project/agents/friction-log.md`. Not `model/`.
 
 ## Stages and session budget
-- S1 (after the author's rulings): driver, tables and caller; dispatch the 10,000-path run in both chunkings; push. Checkpoint: the run ids.
+- **S0 (set up now, author 2026-12-09; the run is not dispatched):** open the branch `code/288-headline`; build the driver, tables and caller on the final-run writer (334c, `out/final_run.py`) so the whole run is one command; the grounded point (the author's confirmed values, `model-specs/hand-picked-point-draft.md`: reserve 0.5%, £10m descent start, government grant 20 years, (b) central and (a) cautious), `line_growth` and `promise_regime` as parameters that read the merged levers when 338c and 339c land (an unset lever is a labelled gap, not a silent default); the ribbons both ways (e and S1 separate), the cube, the fixed plus named descents and one coupled cell, the `pace_carry` row, the `persons` row, the uncapped fund with the cap as a row, the fans to year 150 and the fund on a log axis; the tripwire and a tiny dry run of the whole driver (`results/final-run-dry/` method, 50 paths, 30 years) that writes all five files and reads them back; the workflow, with no `[run]` token and no dispatch. Push the branch with the progress block `State: set up, waiting on 319c, 338c, 339c`. **Do not dispatch the 10,000-path run and do not put `[run]` in a commit message.** The guru releases the run when every Need is merged.
+- S1 (after the author's rulings and the Needs merged): driver, tables and caller; dispatch the 10,000-path run in both chunkings; push. Checkpoint: the run ids.
 - S2: read both; the byte-identity check; the table, status labels, statements, run record; change report, pull request.
 Stages are the order of work, not session limits (`AGENTS.md`, Sessions and stages): carry on through them, push after each, and end the session only where the next stage needs the output of a run just started. Nobody waits for any run but `rough-run`, and nothing runs by hand.
 
