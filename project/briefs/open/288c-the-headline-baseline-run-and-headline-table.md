@@ -65,3 +65,27 @@ Change report as in `AGENTS.md`. A target that is missed is reported with the nu
 - Fund: `fund_cap` (336c) is built and swept; the fund is read on a log axis and the fan charts to year 150, the run goes to 300.
 
 - Lines (335c, 2026-12-08): the headline point uses `line_growth: cohort` (lines keep their place); `persons` is shown once as the labelled row 'lines as persons' (the old arm: the lowest lines outgrow the index and `fixed` reaches 100% payers).
+
+## Implementation notes
+<!-- progress:start -->
+- **Done:** S0. `results/headline/` (run.py, tables.py), `.github/workflows/headline.yml` (the full run: `[run]` or dispatch, with a `chunk` input; not released) and `headline-dry.yml` (the tiny dry run: `[dry]` only). Dry run 48305720709: 86 jobs in 9 s, 50 paths, 30 years, all five contract files written and read back, no cell failed.
+- **Next:** wait for 319c, 338c, 339c to merge; then S1: wire `line_growth` (338c) and the 339c regimes, read 294c's solved schedules for the schedule levers, dispatch the 10,000-path run in both chunkings (`--chunk 1000` and `--chunk 5000`).
+- **Decisions:** `--mode` has no default and `full` needs `--confirm-full 288c`. Point 10,000 paths of seed 20261118 in chunks; ribbons and cube 1,000 paths a cell pooled over three seeds. Payer flag of each year as 303c and 317c (not 334c's `payer0`). Unwired levers are skipped cells with a reason in ribbons.csv.
+- **Gotchas:** first dry run failed on a 1-D `payer0` sliced as 3-D; second failed only the effects both-signs check because the dry sweep took two values on one side. Both fixed; the full run is unaffected.
+- **Not run:** the 10,000-path run (not released), the byte-identity check, the model suite and tripwire (no model code touched; standard-checks on the pull request, not read).
+- **State:** set up, waiting on 319c, 338c, 339c
+<!-- progress:end -->
+
+```
+Change report
+- Task: 288c S0, set up the headline run (not dispatched)
+- Files changed: results/headline/{run.py,tables.py}; .github/workflows/{headline.yml,headline-dry.yml}; this brief
+- What is different now: the whole headline run is one command (`run.py --mode full --confirm-full 288c`) writing point.json, fan.csv, ribbons.csv, cube.csv, levers.csv, headline.json and run-info.json; a dry run of the same driver passes on Actions.
+- New or changed interfaces: `headline.yml` (not started by a plain push; `[run]` or dispatch, input `chunk`); `headline-dry.yml` (`[dry]` or dispatch)
+- Acceptance criteria: S0 only: driver, tables, caller and dry run built and read back: met (run 48305720709). The criteria of the full run (byte identity, table and labels, statements, headline status) are not yet applicable.
+- Deviations from the brief: levers not wired in S0 and written as skipped cells: tau_m, k_ln, tau_0 (294c schedule rebuild), fund running cost o, route shares and r_def, GDP draw history, promise regimes (339c study underway), line_growth (338c not merged), fund reserves n, p, s; the coupled cell is 317c's milestone 1, floor 0, dwell 5 (a choice, to be confirmed); transition burden M17 and the net effective rate are not in headline.json yet
+- Risks / follow-ups: wiring of the skipped levers in S1; run time of the full run is unknown (dry is 9 s); memory of a 5,000-path chunk; the point is one seed against the contract's three (ribbons and cube pool three)
+- Instruction friction: none
+- Verification: dry run 48305720709 read (run-info.json, headline.json, tables.md decoded, sha256 checked); the full-run caller skipped on every push (no `[run]`); check_agent_docs run
+- Commit / branch: code/288-headline
+```
