@@ -1,7 +1,7 @@
 # 316: The late claim and a floor on the government grant
 
-- **Status:** parked (author, 2026-12-07: keep the ambition constrained; revive when the headline asks for it)
-- **Agent:** none
+- **Status:** in review (author asked for it 2026-12-08, after 313c merged)
+- **Agent:** code
 - **Needs:** 313c
 - **Length:** 2
 - **Asks:** none
@@ -28,3 +28,27 @@
 
 ## Out of scope
 Refunds (313c), the early refund backstop, how a grant is legislated.
+
+## Implementation notes
+<!-- progress:start -->
+- **Done:** S1, S2. `results/grant-floor/` (run.py, tables.py, report.md, tables.md, meta.json), `.github/workflows/grant-floor.yml`. Study run 48241491316, 300 years, 264 jobs.
+- **Next:** pull request checks, the guru reads the report.
+- **Decisions:** promise floor off (313c: no c holds); opening reserve at 310c's `g100`; rules have cooperation on. Variant cost rule not run: needs a lever.
+- **Gotchas:** an earlier full run (48239023819, 48240365253) held 100 years, because the driver did not set the horizon as 313c's main does; fixed, rerun. 310c and 313c `g100`/`g50` use cooperates false (grant 0).
+- **Not run:** model suite and tripwire: no model code touched (standard-checks on the pull request, not read).
+- **State:** done, waiting for the pull request
+<!-- progress:end -->
+
+```
+Change report
+- Task: 316c, the late claim and a floor on the government grant
+- Files changed: results/grant-floor/{run.py,tables.py,report.md,tables.md,meta.json}; .github/workflows/grant-floor.yml; this brief
+- What is different now: the floor sweep exists: only floor 1 (the whole cost, for ever) removes late claims; floors below 1 cut them by 2 to 4 points.
+- New or changed interfaces: none; no model code
+- Acceptance criteria: table of floor against claim share, first claim decade, support: met (tables.md; run id, brief and commit in its header); lowest floor with no late claims: met (1, or 0 for the constant levy in b); the support share of cost and take by decade is printed for reference, floor 0 and floor 0.5 at Y 20 only
+- Deviations from the brief: promise floor off; the cost-scales-with-fund variant not run (needs a lever); 'claim size' is the peak as a share of the year's take (310c severity applies to unpaid refunds, not claims); peak prints as 0.000 at three decimals; support by decade not printed for floors 0.1, 0.25 and 1
+- Risks / follow-ups: 310c and 313c government cells had a zero grant (cooperates false); decide whether to revisit; a lever for a take- or GDP-scaled cost; floor 1 costs government the whole running cost
+- Instruction friction: none
+- Verification: run 48241491316 read; tables.md sha256 80afb43bdf0f2035401a061c882e01f48afdc9aec7bd393366b02c8c616149e2; largest cost identity gap 1.8e-12 (checks section)
+- Commit / branch: code/316-grant-floor
+```
