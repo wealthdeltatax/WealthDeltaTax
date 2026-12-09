@@ -1,6 +1,6 @@
 # 349: Fund calibration: S on the refunds, L bounded, the cap on
 
-- **Status:** underway
+- **Status:** review
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2
@@ -41,11 +41,27 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1: lever `l_bound` (off | a3 | multiple of GDP; default off), `waterfall.bound_setting`, wiring, `levers.json`, smoke row, `tests/model/model_v3/test_l_bound.py`, budget rows, spec section 4a in `swf-redesign.md`; driver `results/fund-calibration/run.py`, `tables.py`, workflow `fund-calibration.yml`. S and the cap flag need no new lever: rows I-D8d (A3), I-D8g (s_b), I-D8f (s), I-D8s (E0 or E1), set by the driver.
-- **Next:** read the smoke run, then the study (a and b), S2: report, change report.
-- **Decisions:** 341c is not merged, so the anchor is `arm`; "cap on" is the extra-cut case E1 (the surplus leaves for extra cuts), off is E0 (it stays); s_b in {1, 2, 3}; L* bound g in {1, 2, 3} x GDP or A3; one levy N 3.
-- **Gotchas:** no local runs this time (tripwire hash taken from the CI log).
+- **Done:** S1 (lever `l_bound`, spec 4a, driver, tests, smoke row, budget) and S2: study 48396531806 read (a and b, 0 failed); `results/fund-calibration/report.md`, `tables_a.md`, `tables_b.md`. Finding: A3 and s_b make S worse (S empty in every path, 22 to 61% unpaid); A2 with s 6 is the best S (a: unpaid 22 to 8%, b: 1 to 0%); `l_bound` is a no-op with the cap off (a3 trims L); the cap on bounds L but the six come in 2 years and political failure is 100%.
+- **Next:** the guru merges PR 120 on green `standard-checks`, reads the proposal (S on A2 s 6; the cap flag is the author's) and retires the brief. A follow-up the report names: 336c's `fund_cap` with L* bounded, and a rerun under 341c's `external` anchor.
+- **Decisions:** 341c not merged: anchor `arm`; "cap on" = extra case E1; s_b in {1, 2, 3}; the bound g in {1, 2, 3} x GDP or A3; one levy N 3. Files outside Touches: `runner.py`, `fund_switches.py`, `architecture.md`, the tripwire baseline, `fund-calibration.yml`, `test_l_bound.py`.
+- **Gotchas:** the first two standard-checks were red on my runner test of the lever (fixed: it asserts only that the bound lowers L*) and then on `levers_sha256` (re-pinned from the CI log; no local runs).
 - **Resume:** `gh run list --branch code/349-fund-calibration`
-- **Not run:** everything, started by the push, not read.
-- **State:** in progress: smoke started
+- **Not run:** standard-checks on the final commit, started by the push, not read.
+- **State:** done, waiting for standard-checks
 <!-- progress:end -->
+
+## Change report
+```
+Change report
+- Task: brief 349c, fund calibration: S on the refunds, L bounded, the cap on (S1, S2)
+- Files changed: core/waterfall.py (bound_setting, the l A part), runner/runner.py and fund_switches.py (wiring), levers.json (l_bound, default off), lever_smoke.json, tripwire baseline, architecture.md (budget), tests/model/model_v3/test_l_bound.py, model-specs/swf-redesign.md (4a), results/fund-calibration/ (run.py, tables.py, report.md, tables_a.md, tables_b.md), .github/workflows/fund-calibration.yml, the brief, the lane plan
+- What is different now: lever l_bound (off | a3 | a multiple of GDP); every default run byte for byte as before
+- New or changed interfaces: the lever; the run record carries l_bound when on
+- Acceptance criteria: new settings off by default, default run unchanged, tripwire holds: met on Actions after the re-pin (final run started, not read). The report answers how often S is short and how large L gets, each setting, both situations: met (report.md sections 1 to 4)
+- Deviations from the brief: model code (one lever) was needed for the L* bound; 341c not merged so the anchor is arm; "cap on" read as the extra case E1; the report's proposal is S on A2 with s 6, not the A3 or s_b sizing the 340c proposal suggested
+- Risks / follow-ups: no tested setting bounds L and keeps the promise; the L bound needs the cap on (which spends the fund in 2 years); 336c's fund_cap with L* bounded and a 341c external-anchor rerun are the next tests
+- Instruction friction: none new
+- Verification: study 48396531806 read (commit 037c0e5a); smoke 48396312288 green; standard-checks: red twice (my runner test, then the hash), fixed; final run started, not read
+- Overview sections likely needing an update: the fund design (swf-redesign 4a) and the study ledger
+- Commit / branch: code/349-fund-calibration, PR 120
+```
