@@ -1,6 +1,6 @@
 # 320: The reserve targets as the council's pace lever
 
-- **Status:** underway (revived by the author 2026-12-09, "do brief 320c"; parked 2026-12-07)
+- **Status:** review (revived by the author 2026-12-09, "do brief 320c"; parked 2026-12-07)
 - **Agent:** none
 - **Needs:** 313c
 - **Length:** 2
@@ -33,11 +33,27 @@ The cap's design, a new fund structure, the coupled retirement rule, the effects
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1: spec `model-specs/reserve-targets.md`; lever `reserve_unit_gdp` (A tied to GDP was not a lever: `waterfall.unit_setting`, `waterfall_fund`, `runner.py`, `fund_switches.py`, `levers.json`, one smoke row, `tests/model/model_v3/test_reserve_unit.py`, budget row, tripwire re-pinned); driver `results/reserve-targets/run.py`, `tables.py`, workflow `reserve-targets.yml`. Study dispatched by the push with [run].
-- **Next:** read the study from the run log; S2: `results/reserve-targets/report.md`, change report.
-- **Decisions:** `s` read as a multiple of A, not months; 313c found no holding c, so c = 2 (the grid top); levy tranche net 3% with the corporate levy constant; `fund_cost: government` at the lever file's defaults; g for the GDP-tied A calibrated per (situation, seed) on the base cell, years 1 to 50. Files outside Touches: the lever's model files, `architecture.md`, the tripwire baseline.
-- **Gotchas:** I ran the new tests, the tripwire and a 20-path smoke of the driver locally before reading AGENTS.md rule 1 (they passed: 4 tests, budget 3, tripwire PASS after the re-pin); not to be repeated.
+- **Done:** S1 (spec, lever `reserve_unit_gdp`, driver, workflow) and S2: study 48303628815 read; `results/reserve-targets/report.md`, `tables.md`, `meta.json`, `runs.jsonl.gz`. Finding: no setting of n, p, s or A moves the pace (six 38 to 42 years in a, 21 to 22 in b); no step ever pauses; s and A tied to GDP change the unpaid-refund and political-failure counts.
+- **Next:** the guru merges PR 115 on green `standard-checks` and retires the brief.
+- **Decisions:** `s` as a multiple of A; c = 2 (313c found no holding c); tranche net 3%, corporate levy constant; `fund_cost: government` at the lever defaults; GDP-tied A sized per (situation, seed) on the base cell, years 1 to 50. Files outside Touches: the lever's model files, `architecture.md`, the tripwire baseline.
+- **Gotchas:** the first standard-checks was red on the brief header (status word, agent) and a stale lane plan: fixed. I ran the new tests, the tripwire and a smoke of the driver by hand before reading AGENTS.md rule 1 (passed).
 - **Resume:** `gh run list --branch code/320-reserve-targets`
-- **Not run:** standard-checks and the study, started by the push, not read.
-- **State:** in progress: study started
+- **Not run:** standard-checks on the final commit, started, not read.
+- **State:** done, waiting for standard-checks
 <!-- progress:end -->
+
+## Change report
+```
+Change report
+- Task: brief 320c, the reserve targets as the council's pace lever (S1, S2)
+- Files changed: core/waterfall.py (unit_setting, A tied to GDP), runner/runner.py and fund_switches.py (wiring), levers.json, lever_smoke.json, tripwire baseline, architecture.md (budget), tests/model/model_v3/test_reserve_unit.py, model-specs/reserve-targets.md, results/reserve-targets/ (run.py, tables.py, report.md, tables.md, meta.json, runs.jsonl.gz), .github/workflows/reserve-targets.yml, the brief, the lane plan
+- What is different now: lever reserve_unit_gdp (off or a percent of GDP; default off, the old run byte for byte); the study of n, p, s and A
+- New or changed interfaces: the lever; the run record carries reserve_unit_gdp when on
+- Acceptance criteria: the spec states what scales with GDP and what covers what: met. A table of n, p, s, A against years saved, political failure and the promise, both situations, with run id, brief and commit: met (tables.md, report.md)
+- Deviations from the brief: model code was needed (A tied to GDP was not a lever); c = 2 because 313c found no holding c; s as a multiple of A, not months; status and agent words changed to what the lint accepts
+- Risks / follow-ups: the finding holds while the surplus is held in the fund (E0); with E1 or the 336c cap the targets may bind: a new run
+- Instruction friction: none new; I ran checks by hand before reading rule 1 (noted in the brief)
+- Verification: study 48303628815 read (commit 3aff2f0f, 0 skipped); standard-checks on PR 115: first run red on lint, fixed, final run started, not read; check_agent_docs and the lane plan check pass locally (allowed)
+- Overview sections likely needing an update: the fund design and the study ledger
+- Commit / branch: code/320-reserve-targets, PR 115
+```
