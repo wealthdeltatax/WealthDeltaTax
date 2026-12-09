@@ -1,7 +1,7 @@
 # 316: The late claim and a floor on the government grant
 
-- **Status:** in review (author asked for it 2026-12-08, after 313c merged)
-- **Agent:** code
+- **Status:** review (author asked for it 2026-12-08, after 313c merged)
+- **Agent:** none
 - **Needs:** 313c
 - **Length:** 2
 - **Asks:** none
