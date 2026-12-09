@@ -1,7 +1,7 @@
 # 319: The threshold map: fixed against descents, to "all adults", read against the visible-majority benchmark
 
 - **Status:** underway
-- **Agent:** 5
+- **Agent:** 2
 - **Needs:** none
 - **Length:** 3
 - **Asks:** none; the author reads the map
@@ -39,7 +39,7 @@ Coupled retirement (317c), choosing a path (the council decides), the effects le
 
 ## Implementation notes
 <!-- progress:start -->
-- **Handover (guru, 2026-12-09):** agent 2 is out of tokens; agent 5 takes S2. The full study was dispatched by the guru (run 48258333713, workflow_dispatch, six stages, 300 years). Read it, write `results/threshold-map/report.md` (the map, `maj50` durability, the coupled cells), the change report, the register row and the 288c description.
+- **Note (guru, 2026-12-09):** the full study was dispatched by the guru (run 48258333713, workflow_dispatch, six stages, 300 years); the author keeps agent 2 on 319c for continuity (agent 5 has 318c). Read it, write the report, the change report, the register row and the 288c description.
 - **Done:** S0 (commit 031220c): register rows I-D9i to I-D9n with the generated files and the tripwire hash; `base.py` fills D1 to D3 only at or above W_min (default unchanged; liquid assets floored at zero); `test_base.py` and the row-count pin; `ALL_END_GBP` 1,500 an adult. S1: driver, tables and workflow in `results/threshold-map/` (sub-grid: centre, one-at-a-time moves, eight corners, four triggered cells; levy, carry and incidence variants). Smoke trial of the driver started on the branch (a `[smoke]` commit token, my addition to the workflow). Pull request 110 open.
 - **Next:** read the smoke run (`gh run view 48239865723 --log`; per stage 20 paths, one seed, 100 years, three cells); fix the driver if a cell failed; then one commit with the run token for the full study (six stages, three seeds, 300 years); then S2 (read, report with the map, the durability and the coupled cells, change report).
 - **Decisions:** fund settings are the author's confirmed point (opening reserve 0.5% of year-1 GDP, government pays the running cost for 20 years), not the brief's Y 10; pace `x_solved` (293c, carry off) used with `pace_carry` on; sub-grid, not the 180-descent grid; no lever-smoke entry (`--grid-point` takes lever-grid points only; 0.005 would change every sweep).

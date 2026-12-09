@@ -1061,3 +1061,7 @@ PRs 111, 109 and 110 merged on green. **316c** (grant floor, 300 years, 264 jobs
 ## 2026-12-09 319c to agent 5
 
 Agent 2 is out of tokens; agent 5 (free) takes 319c's S2 (read the study, report, change report). The full study run 48258333713 was dispatched by the guru. No new OpenAI notes beyond OA-20261208-17 (already recorded).
+
+## 2026-12-09 Assignments
+
+Agent 2 stays on 319c (continuity; the study was started by the guru). Agent 5 takes 318c (cash against deferral: is the worse-off owner or pensioner facing a bill or a liquidity squeeze), revived from parked.
