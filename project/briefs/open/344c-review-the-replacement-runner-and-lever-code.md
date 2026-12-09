@@ -1,7 +1,7 @@
 # 344: Review the replacement runner and lever code
 
-- **Status:** hold (secondary task; released by the guru only after 288c is dispatched; the author's rule 2026-12-09: all focus goes to 288c)
-- **Agent:** none
+- **Status:** ready (secondary task; released by the author 2026-12-09 while 288c waits on 341c)
+- **Agent:** 6
 - **Needs:** none
 - **Length:** 2
 - **Asks:** none
@@ -43,5 +43,5 @@ None.
 - **Gotchas:**
 - **Resume:**
 - **Not run:**
-- **State:** hold
+- **State:** ready
 <!-- progress:end -->

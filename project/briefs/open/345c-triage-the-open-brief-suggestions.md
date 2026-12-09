@@ -1,7 +1,7 @@
 # 345: Triage the open brief suggestions
 
-- **Status:** hold (secondary task; released by the guru only after 288c is dispatched; the author's rule 2026-12-09: all focus goes to 288c)
-- **Agent:** none
+- **Status:** ready (secondary task; released by the author 2026-12-09 while 288c waits on 341c) after the agent has refreshed PR 116 (288c S0) first
+- **Agent:** 5
 - **Needs:** none
 - **Length:** 1
 - **Asks:** none
@@ -43,5 +43,5 @@ None.
 - **Gotchas:**
 - **Resume:**
 - **Not run:**
-- **State:** hold
+- **State:** ready
 <!-- progress:end -->

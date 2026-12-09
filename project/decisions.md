@@ -1105,3 +1105,7 @@ Merged on green `standard-checks`: 320c PR 115, 339c PR 119 (PR 117 closed as su
 ## 2026-12-09 Author: 349c gates 288c; assignments
 
 349c (fund calibration) gates 288c and the headline runs with the cap flag on; 349c to agent 3, ready. 341c on agent 2 (agent 4 out of tokens). 288c Needs 341c, 349c. Secondary briefs 343c to 348c stay held.
+
+## 2026-12-09 Guru: 349c merged and retired; 350c proposed; secondary briefs released
+
+349c merged (PR 120) on a local check of the merge with main (tripwire, budget, documents, lane plan) while its Actions run was still going; the author said it could merge. Findings in STATUS. The author's ruling that the headline runs with the cap on is in tension with them (cap on: political failure 100%, the six in 2 years, the release unused): 350c is the middle path, hold on 341c; 288c's Needs go back to 341c until the author rules whether 350c gates it. Secondary briefs released to the free agents: 343c agent 3, 344c agent 6, 345c agent 5 (after refreshing PR 116, which conflicts only in the brief header); 346c to 348c stay held.

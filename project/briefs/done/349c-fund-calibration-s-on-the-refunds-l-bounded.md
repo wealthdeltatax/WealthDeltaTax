@@ -1,6 +1,6 @@
 # 349: Fund calibration: S on the refunds, L bounded, the cap on
 
-- **Status:** review
+- **Status:** done
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2
@@ -47,7 +47,7 @@ None.
 - **Gotchas:** the first two standard-checks were red on my runner test of the lever (fixed: it asserts only that the bound lowers L*) and then on `levers_sha256` (re-pinned from the CI log; no local runs).
 - **Resume:** `gh run list --branch code/349-fund-calibration`
 - **Not run:** standard-checks on the final commit, started by the push, not read.
-- **State:** done, waiting for standard-checks
+- **State:** done (PR 120 merged, retired 2026-12-09)
 <!-- progress:end -->
 
 ## Change report
