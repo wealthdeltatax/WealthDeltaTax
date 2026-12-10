@@ -1171,3 +1171,7 @@ The author trusts the earlier judgement: the six (corporation tax, CGT, IHT, sta
 2026-12-10: 354c stays with agent 6 (author); agent 2 not assigned it. Agent 2 is available for other briefs.
 
 2026-12-10: lane plan reorganised: agent 6 354c (gates 288c); agent 3 355c then 350c S2; agent 4 356c (held, out of tokens); agent 2 346c S2 and 353c (secondary, interruptible); agent 5 358c and 288c (kept light); held: 342c, 352c.
+
+## 2026-12-10 Guru: 355c merged and retired
+
+PR 131 merged on green; tripwire and budget hold on main. I-D4a central 6.14 (J); the arm reads the pack, so no headline number moves; sampled runs (tornado, ranges) now centre I-D4a on 6.14, and the old tornado studies are historic. Ledger row N2.

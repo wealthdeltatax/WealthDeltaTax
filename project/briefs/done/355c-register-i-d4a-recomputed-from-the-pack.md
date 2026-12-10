@@ -1,6 +1,6 @@
 # 355: Register I-D4a recomputed from the pack
 
-- **Status:** ready (secondary; small, no model change)
+- **Status:** done
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 1
@@ -42,7 +42,7 @@ None.
 - **Gotchas:** the runner reads I-D4a's central as `ctx.centre` and scales by `theta / centre`; a draw of I-D4a is now centred on 6.14. A default run uses the central itself, so the ratio stays 1; a sampled run moves. CI decides.
 - **Resume:** none.
 - **Not run:** nothing locally except `build_inputs.py` (the register generator, as the brief says) and `check_agent_docs.py`.
-- **State:** review
+- **State:** done (PR 131 merged, retired 2026-12-10)
 <!-- progress:end -->
 
 
