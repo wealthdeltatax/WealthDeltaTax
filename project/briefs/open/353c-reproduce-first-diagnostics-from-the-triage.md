@@ -1,7 +1,7 @@
 # 353: Reproduce-first diagnostics from the triage
 
 - **Status:** ready (secondary, read-only; interruptible)
-- **Agent:** 2
+- **Agent:** 3
 - **Needs:** none
 - **Length:** 2
 - **Asks:** none
@@ -36,11 +36,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** S1 driver `results/triage-diagnostics/run.py` and workflow `triage-diagnostics.yml`: items 1 to 3 run the stated commands on main (items 1 and 2 through the existing study scripts, item 3 a direct M1 against the mean).
+- **Next:** read the run; S2 (items 4 and 5, the report `results/triage-diagnostics/report.md`).
+- **Decisions:** the brief's header says Agent 2; taken on the author's word.
+- **Gotchas:** none yet.
+- **Resume:** read the run's tables.md.
+- **Not run:** items 4 and 5.
+- **State:** underway
 <!-- progress:end -->

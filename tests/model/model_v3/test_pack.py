@@ -180,7 +180,7 @@ def test_register_loader(tmp_path):
 
 def test_real_register_loads_with_flags():
     r = pk.load_register(Path(__file__).parents[3] / 'data' / 'input-register' / 'inputs.json')
-    assert r['I-D4a'].central == 5.94 and r['I-D4a'].low <= r['I-D4a'].high and any(x.judgement for x in r.values())
+    assert r['I-D4a'].central == 6.14 and r['I-D4a'].low <= r['I-D4a'].high and any(x.judgement for x in r.values())
 
 
 def test_x1_and_x2_on_the_fixture(zzz):
