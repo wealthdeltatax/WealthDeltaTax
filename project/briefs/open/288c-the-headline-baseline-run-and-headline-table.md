@@ -2,7 +2,7 @@
 
 - **Status:** hold; released by the guru when 350c, 354c and 356c are merged and the pre-release audit is done (the author wants as few headline runs as possible and accepts the delay)
 - **Agent:** 5
-- **Needs:** none
+- **Needs:** 359c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-05
@@ -82,6 +82,7 @@ The run is long, so before releasing it the guru reads the merged main against t
 - Refund promise (author, 2026-12-09): the refund promise may fail; failures are minimised and measured. Every headline output reports the government borrowing that would cover refund failures (`promise_regime: backstop`, unlimited, 339c): the share of paths and by year, the peak year's borrowing and the total (% of GDP), the peak outstanding claim and whether it is repaid, as P10, median, P90 and worst path, against 3.5% of GDP (debt interest). It is a point record and fan output (`point.json`, `fan.csv` series 'borrowing'), a ribbon output (the borrowing share and peak across each lever) and a cube column. The refund-unpaid share stays as a secondary count. The writer (334c) must be able to carry the series; S0 checks and, if the claim series is not in the writer's contract, adds it to the contract and the dry run.
 
 - Pace x (author, 2026-12-10): x is a swept council parameter, not a picked number; fan, ribbons and cube carry it as an axis (grid 5, 10, 20, 30 at least, 356c map). The point needs one labelled reference x or the same few x; the author rules after the 350c read. The pre-release audit waits until 350c is merged.
+- Author 2026-12-10: the levy is `tranche`, N 1, 2, 3 swept with the constant 2.82% as comparator; x swept; both are council parameters and the point is a labelled reference, not a choice. S1 adds the with-death reading (M5d, a second line on O5 and O8, never shown unlabelled). 359c maps x by N first.
 - Audit started 2026-12-10: `model-specs/288c-pre-release-audit.md` (verdict so far no-go until S1; levy differs across 356c, 350c and the S0 point; S1 contents and five rulings listed there).
 - Audit additions from OpenAI notes OA-20261210-05 and -06 (recorded 2026-12-10, not rulings): (1) freeze a machine-readable point record (value, class, source per coordinate) that reconciles with the register and `hand-picked-point-draft.md`; (2) record a judgement on the year-100 and year-300 wealth/GDP paths, (b) labelled a mechanical extrapolation, author to rule; (3) reconcile the whole flow (levy, refunds, returns, costs, grants, borrowing, reserve, closing stocks), borrowing never shown as revenue; (4) M17 transition burden, net effective rates and the borrowing series present in point, fan, ribbons and cube, read back; (5) corporate levy configuration sign-off; (6) lever coverage against levers.json, register, 333c ranges and the ledger, every fixed coordinate labelled; limits to state: one-seed point vs three-seed sweeps, M5 and M8 in-life only (author to accept for the first run), income-by-wealth approximation, durability proxies, transition burden prominent; the written go/no-go goes in the progress block. No new study.
 

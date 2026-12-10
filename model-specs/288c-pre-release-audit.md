@@ -23,7 +23,13 @@ Flow reconciliation (levy, refunds, returns, costs, grants, borrowing, reserve, 
 - Dry-run acceptance: a per-year flow identity (receipts, refunds, returns, costs, grants, borrowing, reserve release, closing stocks tie), the second point through the writer, read-back of every file, and the dry run equal to a direct run.
 - Run plan: the budget re-estimated with x swept, job split, one `[run]`.
 
-## Rulings wanted (one question to the author)
+## Rulings (author, 2026-12-10)
+1. Levy: tranche, N 1, 2, 3 swept, constant 2.82% a comparator; x swept; reference settings labelled, none chosen. Brief 359c maps x by N and checks the fund proposal at N1 and N2; 288c Needs it.
+2. Fund: the guru takes A2 s 6, cap off (evidence), labelled a choice; the cap stays a swept row.
+3. Year-300 wealth/GDP: pending (the guru recommends a labelled extrapolation, reversion later as a lever).
+4. Death: the with-death reading goes into S1 (M5d, second line on O5 and O8).
+
+## Rulings that were wanted (one question to the author)
 1. The corporate levy at the point (and so whether the x map must be re-run).
 2. The fund setting (A2 s 6, cap off, L unbounded) and cap on or off.
 3. The year-300 wealth/GDP path in (b): labelled extrapolation or mean reversion.
