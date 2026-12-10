@@ -38,11 +38,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** S1 pushed (ae4c8173): lever `incidence_scope` (`six` default, `nine`), `core_run` reads the nine's retirement years from the replacement rule (`r['repl']['names']`), `Raw.order`, `burden.incidence_status` (the data-status labels), `test_incidence_nine.py` (6 tests), lever smoke row, `runner.py` budget 467 to 483 in `architecture.md`, tripwire `levers_sha256` re-pinned once (the evaluation hash did not move: the six's default run is byte for byte as before). S2: driver `results/incidence-nine/run.py`, `tables.py`, workflow `incidence-nine.yml`; the 40-path smoke run (48528349348) read: runs, checks pass, tables fill.
+- **Next:** read the full run (2,000 paths, situations a and b, proportional and etb), write `results/incidence-nine/report.md`, fill the change report, PR.
+- **Decisions:** the scope is a lever, not new output ids: under `nine` M4a to M4c and DH1c cover the nine, so every reader of those outputs follows. `nine` without the replacement rule is refused (the three never retire). Branch is `code/354-incidence-nine` (the study workflow's filter is `code/354-*`).
+- **Gotchas:** FINDING from the smoke run: with all nine retired the median worker's saving reads 107 to 120% of the recorded tax bill (M4a), because the nine's national receipts per household (about 24,900 a year) exceed the pack's household `total_tax` (about 23,100): 108% overall. The three are 19,100 of the 24,900. M4a for the nine therefore passes 100%; the headline needs a ruling on the denominator (rescale the nine's incidence to the household bill, or read against the nine's own pounds). Not decided here.
+- **Resume:** the full run is started by the head commit's [run]; read with `gh run view <id> --log > run.log` and `python -I project/tools/decode_read.py run.log out`.
+- **Not run:** no local study run; tests run locally: new tests, burden, runner, out_burden, rules, budget, fund_switches, arm_switch, out_*, replacement, effects, tests/project, tripwire (PASS after the re-pin). Lever smoke runs on standard-checks.
+- **State:** S2 full run dispatched, waiting for the run
 <!-- progress:end -->
