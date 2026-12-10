@@ -1,6 +1,6 @@
 # 351: Fund checks before the headline run
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 1
@@ -47,7 +47,7 @@ None.
 - **Gotchas:** screening, boundary, headline-cases and l-diagnostics drivers read the flag keys; they are renamed too.
 - **Resume:** read `standard-checks` on PR 125.
 - **Not run:** nothing run locally (AGENTS rule 1).
-- **State:** review
+- **State:** done (merged, retired 2026-12-10)
 <!-- progress:end -->
 
 ## Change report

@@ -1,6 +1,6 @@
 # 347: Index the results and the research notes
 
-- **Status:** review (secondary; released by the author 2026-12-10 while 288c waits)
+- **Status:** done
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2
@@ -43,7 +43,7 @@ None.
 - **Gotchas:** none.
 - **Resume:**
 - **Not run:** no study, no tripwire (nothing under `model/` touched).
-- **State:** review
+- **State:** done (merged, retired 2026-12-10)
 <!-- progress:end -->
 
 ```

@@ -1,6 +1,6 @@
 # 346: Split decisions by topic and trim status
 
-- **Status:** hold (secondary task; released by the guru only after 288c is dispatched; the author's rule 2026-12-09: all focus goes to 288c)
+- **Status:** review (S1 merged, PR 127; S2, the STATUS trim, waits for the guru's word)
 - **Agent:** none
 - **Needs:** none
 - **Length:** 2
