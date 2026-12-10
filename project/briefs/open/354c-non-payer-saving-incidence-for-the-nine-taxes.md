@@ -1,6 +1,6 @@
 # 354: Non-payer saving incidence for the nine taxes
 
-- **Status:** ready (gates 288c; first priority for agent 6, author 2026-12-10)
+- **Status:** underway (agent 6 keeps it, author 2026-12-10; PR 130 conflicts with main, merge main first; the rescale ruling is to build)
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 2
@@ -14,6 +14,9 @@ The household arm's non-payer saving (M4a to M4c) covers the six retired taxes o
 
 ## Design
 Extend the incidence to income tax, NICs and VAT from the decile rows 315c entered (I-H9a to I-H11j; `incidence: proportional` stays the default and `etb` the alternative). Where the data is a fallback (proportional for the three), label it in the output. Default runs for the six are unchanged to the bit; the nine's M4 outputs are new columns or a new `scope` value. Report the median worker's saving as a share of the nine's tax bill and its range across `proportional` and `etb`.
+
+## Ruling on the denominator (author, 2026-12-10)
+Rescale: with all nine retired the median worker's saving read 107 to 120% of the recorded tax bill because the nine's national receipts per household (about 24,900 a year) exceed the pack's household total tax (about 23,100). Scale the nine's incidence so the nine's pounds per household equal the household bill (one factor, about 0.93), state the factor in the output and the report, and add a row to `model-specs/assumptions-ledger.md` when it exists (358c) or to the judgement register. The default (six) run stays byte for byte.
 
 ## Stages
 - S1: the extension, tests, the lever or scope value, the smoke row

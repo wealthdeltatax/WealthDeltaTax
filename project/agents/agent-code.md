@@ -11,6 +11,7 @@ Source, tests and tools under `model/`, `project/tools/`, `tests/` and `results/
 3. Model work: `reference/code/conventions.md` first. The v1 and v2 models are removed (tag `legacy-models-2026-11`). Model v3 is built in stages V3-0 to V3-12 from `model-specs/architecture.md`; build only the stage your brief names, within its line budgets (`tests/model/model_v3/test_budget.py`). A speed-up brief: `reference/code/speedup.md`, measure with `model/studies/run-cost/bench.py`.
 
 ## Rules
+- A rescaling, normalisation, calibration, cap or substitute that a brief adds (a factor that makes one number fit another) gets a row in `model-specs/assumptions-ledger.md` (once 358c has written it) with where, size and whether the output labels it. The report states the factor.
 - Work alone and in sequence: no subagents, forks or parallel agents (`AGENTS.md` Rules for all). One stage at a time, each finished and checked before the next.
 - Follow the brief; its decisions are settled. Make small implementation choices yourself and report them. Keep the diff tight; unrelated problems become follow-ups.
 - Stop and ask when the brief conflicts with the code or is ambiguous on something that matters. Do not quietly redesign.

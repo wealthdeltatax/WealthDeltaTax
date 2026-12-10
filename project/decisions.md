@@ -1147,3 +1147,27 @@ Six-tax grouping confirmed (corporation tax, CGT, IHT, stamp duties, business ra
 ## 2026-12-10 Guru: priority is what 288c needs
 
 288c waits on 341c (agent 2, out of tokens), 350c and 354c. Order: 354c to agent 6 now (346c paused, S1 merged); 350c S1 (driver and dry run) to agent 3 now, S2 after 341c merges so the study runs once under the external anchor; 341c waits for agent 2. Secondary and held: 346c S2, 352c (after 341c and 350c), 353c (agent 4 after 348c), 355c, 342c. Agent 5 stays free for 288c; agent 4 keeps 348c (docs only, no conflict with the gating work).
+
+## 2026-12-10 Guru: 341c and 348c merged and retired; 350c S1 merged; 356c written
+
+Merged on green: 341c (PR 123), 350c S1 (PR 128), 348c (PR 129); main checked (tripwire, budget, documents). 341c: `line_anchor: external` removes the compounding (wealth over GDP at year 300 from 504 to 21 to 36 times (a); (b) 5,019 to 148 to 297 times, still not credible: a bounded ratio needs a mean reversion of wealth to GDP, out of scope, the author may ask); the nine take 6 to 9 years longer in (a) and 33 to 59 in (b); the nine never finish in 44 to 47% of (a) paths; political failure 57 to 60% (a), 83 to 87% (b) at the old x. The b nine is not settled by three seeds (spread 10 to 36 years). 348c: 14 findings, five paper claims contradicted or bounded by the model runs (the mechanism never fails; SRR at year 3; replacement within a decade of LRR fill; growth premium fills the reserve; a working majority gets a stake once the dividend flows), two factual updates (taxed population; a higher start threshold and refund cover), most actions are 'add a limit'; the bridge note is the author's decision. 356c: re-solve x under `external` and `cohort` before 350c S2 and 288c (the 75% political-success rule unchanged); 288c Needs 350c, 354c, 356c; 350c S2 Needs 356c.
+
+## 2026-12-10 Author: the 75% rule is no longer important; 356c becomes a pace map
+
+The pace is not solved to 75% political success (that line was already retired as a pass line, 2026-12-06). 356c is now the pace map under `external`, `cohort` and the backstop: the curve of every outcome by x, borrowing included, both situations and seeds; the author picks the headline x by reading it. The old x stays as a labelled row. 288c and 350c S2 wait on the map.
+
+## 2026-12-10 Author: the nine taxes stand; the leftover is stated
+
+The author trusts the earlier judgement: the six (corporation tax, CGT, IHT, stamp duties, business rates, council tax) double-count with WDT and go first; income tax, NICs and VAT distort labour and follow; behavioural and consumption excises do different jobs and are not added. About 10 points of GDP (total current receipts 41.2% against the nine's 31.46%) stay standing and must be stated clearly in the headline and the papers. No inventory-for-inclusion brief and no tax-set axis now (the guru's proposed `tax_set` lever is parked; reopen after 288c if wanted). 357r (OpenAI) sizes and classifies the remainder so the statement is exact, and flags any line that would double-count with WDT.
+
+## 2026-12-10 Guru: 356c on hold for agent 4; 354c rescale ruling; assumptions ledger (358c); main check flake
+
+356c: agent 4 ran out of tokens with nothing pushed; the author will wait for agent 4 and does not want it redone (hold). 354c (PR 130, conflicts in runner.py, architecture.md and the tripwire baseline): the nine's M4a read 107 to 120% of the recorded bill (national receipts per household about 24,900 against the pack's household total tax about 23,100); author: rescale to the household bill, with a stated factor. The author wants a record of every rescaling: 358c writes `model-specs/assumptions-ledger.md` (agent 5, read-only). Secondary briefs: agent 5 takes 346c S2, 358c and 353c (interruptible, stop when 288c is ready). 355c: the first checks failed the tripwire `inputs` hash; the agent re-pinned it (f5506e11), a new run is going. `standard-checks` on main failed on an apt error (`Unable to locate package poppler-utils`), not on code; rerun started.
+
+## 2026-12-10 Guru: 357r ingested; 354c to agent 2; OpenAI notes 2026-12-10 recorded
+
+357r done (OA-20261210-04 final; -02 and -03 superseded): see the 288c brief for the numbers (nine about 31% of GDP, residual about 9%; ATED the one property-ownership overlap, tiny; dividend and savings tax inside income tax; student loans not a tax). The pack's receipts source, vintage and denominator are unrecorded: a brief suggestion for the pack. OA-20261210-01 (288c readiness) recorded: its one open point, cap on or off in the headline, is the author's after 350c. 354c (PR 130) is still open because it conflicts with main (no checks ran) and the author's rescale ruling is not built; agent 2 takes it (agent 6 released from it).
+
+2026-12-10: 354c stays with agent 6 (author); agent 2 not assigned it. Agent 2 is available for other briefs.
+
+2026-12-10: lane plan reorganised: agent 6 354c (gates 288c); agent 3 355c then 350c S2; agent 4 356c (held, out of tokens); agent 2 346c S2 and 353c (secondary, interruptible); agent 5 358c and 288c (kept light); held: 342c, 352c.

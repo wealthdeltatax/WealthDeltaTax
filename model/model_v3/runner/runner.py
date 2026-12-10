@@ -43,7 +43,7 @@ from model_v3.core import returns as rt
 from model_v3.core import revenue as rv
 from model_v3.core import schedule as sc
 from model_v3.core import support as U
-from model_v3.runner import arm as ab, flow_switches as fsw, fund_switches as fs, line_growth as lg, switches as sw
+from model_v3.runner import arm as ab, flow_switches as fsw, fund_switches as fs, line_anchor as la, line_growth as lg, switches as sw
 from model_v3.runner.groups import GROUPS
 from model_v3.runner.pool import pmap, reps
 
@@ -86,7 +86,8 @@ class Ctx:
     eff: object = None      # effects.setting(levers) (311c): None, every effect lever 0
     regime: object = None   # waterfall.regime(levers) (339c): None (rule), or the backstop or the capped promise
     lines: str = 'persons'  # line_growth.setting(levers) (338c): 'persons' (default, as before) or 'cohort'
-    scope: str = 'six'      # incidence_scope(levers) (354c): the lever `incidence_scope`, 'six' (default, as before) or 'nine' (the three phase-two taxes join the non-payer saving: needs the replacement rule)
+    scope: str = 'six'      # incidence_scope(levers) (354c): the lever `incidence_scope`, 'six' (default, as before) or 'nine' (the three phase-two taxes join the non-payer saving, rescaled to the household bill: needs the replacement rule)
+    anchor: object = None   # line_anchor.setting(levers) (341c): None (the arm as before) or the anchor, a fraction a year over the index
 
 
 @dataclass(frozen=True)
@@ -110,7 +111,7 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
     bill, income = bd.pack_deciles(pack)
     gdp_g = float(np.mean(rv.gdp_growth(pack, rt.real_series(pack)[0])))
     return Ctx(pack, reg, mp, tuple(tier1), frozenset(manifest_ids), frozenset(once), {i: float(reg[i].central) for i in ids}, rv.taxes(pack, mp['x2']['lines'], mp['parts']), bill, income,
-               one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {}, order=fs.order(levers), levy=lv.setting(levers), thr=ths.setting(levers), gov=fs.cost(levers), promise=promise(levers), inc=incidence_method(levers), years=horizon(levers), eff=ef.setting(levers), fcap=wf.cap_setting(levers), runit=wf.unit_setting(levers), lbound=wf.bound_setting(levers), regime=wf.regime(levers), lines=lg.setting(levers), scope=incidence_scope(levers))
+               one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {}, order=fs.order(levers), levy=lv.setting(levers), thr=ths.setting(levers), gov=fs.cost(levers), promise=promise(levers), inc=incidence_method(levers), years=horizon(levers), eff=ef.setting(levers), fcap=wf.cap_setting(levers), runit=wf.unit_setting(levers), lbound=wf.bound_setting(levers), regime=wf.regime(levers), lines=lg.setting(levers), anchor=la.setting(levers), scope=incidence_scope(levers))
 
 
 def incidence_method(levers):
@@ -241,6 +242,7 @@ class Raw:
     h: int
     arm: dict = None
     order: tuple = None                                       # 354c: the taxes the incidence `inc` and r['P5'] cover, in order (the six, or the nine under incidence_scope nine)
+    scale: float = 1.0                                        # 354c: the nine's rescale factor (1.0 under `six`)
     thr: dict = None                                          # 317c: the triggered threshold's levels k (T, P), the conditions that held a step (T, P), the passes and the paths still moving
 
 
@@ -303,7 +305,11 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None):
     lo = {'transition': one, 'short': fill + 1, 'long': 51 * one}
     hi = {'transition': np.where(ok, fill, T), 'short': fill + h, 'long': T * one}
     inc = bd.incidence(patched(ctx, theta), names, ctx.mp['parts'], ctx.mp['payer_taxes'], ctx.inc)
-    return Raw(spec, b, rate, fl, run, r, lo, hi, ok, inc, g, gdp_g, c, h, fsw.stated(ar.label, eta), order=tuple(names))
+    lab, scale = fsw.stated(ar.label, eta), 1.0
+    if ctx.scope == 'nine':                                                   # 354c (N1): one factor so that the nine's pounds equal the household tax bill; stated in the run record
+        scale = float(bd.pack_deciles(patched(ctx, theta))[0].sum() / inc.sum())
+        inc, lab = inc * scale, {**lab, 'incidence': dict(scope='nine', method=ctx.inc, scale=round(scale, 4), rule='the nine taxes\' pounds per household scaled by one factor to equal the household tax bill (national receipts and the pack differ); the shares by decile are unchanged')}
+    return Raw(spec, b, rate, fl, run, r, lo, hi, ok, inc, g, gdp_g, c, h, lab, order=tuple(names), scale=scale)
 
 
 def headlines(raw, ctx, theta):

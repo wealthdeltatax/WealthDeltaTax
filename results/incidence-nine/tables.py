@@ -19,20 +19,15 @@ L += ['', '## Full replacement: the saving when all nine are retired (pounds a m
 for s in SIT:
     L += [f'**{NAME[s]}**', '', '| method | scope | ' + ' | '.join(D) + ' |', '|---|---|' + '---|' * 10]
     for m in METHODS:
-        inc = np.array([M['by_method'][m]['inc_gbp_by_tax_decile'][s][t] for t in M['order']])
-        for scope, rows in (('six', inc[:6]), ('nine', inc)):
+        inc = np.array([M['by_method'][m]['inc_gbp_by_tax_decile'][s][t] for t in M['order']]); sc = M['by_method'][m]['scale']
+        for scope, rows in (('six', inc[:6] / sc), ('nine', inc)):
             sv = rows.sum(0)
             L.append(f'| {m} | {scope} | ' + ' | '.join(f'{v / 12:,.0f}; {100 * v / income[i]:.1f}; {100 * v / bill[i]:.1f}' for i, v in enumerate(sv)) + ' |')
     L.append('')
-L += ['## Reconciliation: the nine taxes\' pounds against the recorded household tax bill (mean pounds per household a year, all deciles)', '', f"Recorded bill (the pack's `total_tax`, the M4a denominator): {bill.mean():,.0f}.", '',
-      '| situation | method | six | the three | nine | nine over the bill |', '|---|---|---|---|---|---|']
-for s in SIT:
-    for m in METHODS:
-        inc = np.array([M['by_method'][m]['inc_gbp_by_tax_decile'][s][t] for t in M['order']])
-        a6, a3 = inc[:6].sum() / 10, inc[6:].sum() / 10
-        L.append(f'| {NAME[s]} | {m} | {a6:,.0f} | {a3:,.0f} | {a6 + a3:,.0f} | {100 * (a6 + a3) / bill.mean():.0f}% |')
-L += ['', 'A share above 100% means the nine\'s national receipts per household exceed the recorded household bill, so the saving read against that bill (M4a) can pass 100%.', '']
-L += ['## The median worker (D5) over the paths: saving as % of the tax bill (M4a), median (P10 to P90), by year read', '']
+sc = M['by_method']['proportional']['scale']
+L += ['## Reconciliation and the one factor (N1)', '', f"Recorded household tax bill (the pack's `total_tax`, the M4a denominator): {bill.mean():,.0f} pounds per household a year, mean of the deciles. The nine's national receipts per household, before the factor: {bill.mean() / sc:,.0f} ({100 / sc:.0f}% of the bill). "
+      f"One factor scales the nine's pounds to the bill: **{sc:.4f}** (the same in both situations and under both methods; the shares by decile are unchanged). The model states it in the run label under `incidence`: `{json.dumps(M['by_method']['proportional']['label'])}`. The six's rows below are the model's `six` figures (no factor).", '']
+L += ['## The median worker (D5) over the paths: saving as % of the tax bill (M4a, the nine with the factor), median (P10 to P90), by year read', '']
 for s in SIT:
     L += [f'**{NAME[s]}**', '', '| method | scope | ' + ' | '.join(f'y{y}' for y in YEARS) + ' |', '|---|---|' + '---|' * len(YEARS)]
     for m in METHODS:

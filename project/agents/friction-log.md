@@ -78,3 +78,7 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Suggest: when a brief widens a lever's range, grep for the same bound downstream and list the files.
 
 - 2026-12-09 (code, 319c): `decode_read.py` run on a whole log of a multi-job study (six jobs print files of the same name) overwrites each file and prints FAIL for the sha256 of all but the last. Worked around by splitting the log by job name first. A note in `agent-code.md` (Reading a run) or a per-job output folder in the decoder would remove it.
+
+- 2026-12-10 (code, 341c): the Touches list named `arm.py`, `levers.json`, `lever_smoke.json`, tests and `line-growth.md`, but a new lever with a new module also needs `runner.py` (the context field), `conftest.py` (layer table), `architecture.md` (budget rows and totals), `lever-register.md`, the tripwire baseline (`levers_sha256`) and a workflow caller. Cost: the pull request cannot be READY TO MERGE. Suggest: the brief template for a lever lists these six files.
+- 2026-12-10 (code, 341c): 255c's reinvestment is a driver patch (`HouseholdHook._year` replaced by a wrapper), so a switch class above it cannot scale the yield it adds; the first anchor read 1.57 points over the index in a, not 1.10 (smoke 48481437442). Cost: one rebuild and a smoke. Suggest: a note in `model-specs/line-anchor.md` (done) and in any brief that scales a household-year quantity: apply it inside `arm.py`'s own `_year`.
+

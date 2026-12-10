@@ -67,6 +67,10 @@ def test_nine_reads_the_nine_years_and_the_three_add_to_the_saving(ctx):
     run = lambda c: R.core_run(c, ctx.centre, SPEC, g, np.full(g.shape, ctx.gdp_g))
     six, nine = run(on), run(replace(on, scope='nine'))
     assert nine.r['P5'].shape[1] == 9 and nine.inc.shape == (9, 10) and nine.order == tuple(on.rec) + P2 and np.array_equal(nine.r['P5'][:, :6], six.r['P5'])
+    bill = bd.pack_deciles(ctx.pack)[0].sum()                                                          # N1: one factor, the nine's pounds equal the household tax bill; the six's run has none
+    raw9 = bd.incidence(ctx.pack, list(nine.order), ctx.mp['parts'], ctx.mp['payer_taxes'], ctx.inc)
+    assert 0.9 < nine.scale < 0.95 and np.isclose(nine.inc.sum(), bill) and np.allclose(nine.inc, raw9 * nine.scale) and np.isclose(nine.scale, bill / raw9.sum())
+    assert nine.arm['incidence']['scale'] == round(nine.scale, 4) and nine.arm['incidence']['scope'] == 'nine' and six.scale == 1.0 and 'incidence' not in six.arm
     y = nine.r['P5'].copy()                                                                           # the fixture's grid does not finish the three in 100 years (columns 6 to 8 are 0): give them years to read the sum
     y[:, 6:] = [3, 5, 7]
     for k in ('transition', 'long'):

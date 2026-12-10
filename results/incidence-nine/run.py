@@ -1,6 +1,6 @@
 """354c: the non-payer saving for the nine taxes. Reads the model's lever `incidence_scope: nine` (runner.core_run: income tax, NICs and VAT join the six in M4a to M4c) on 268c's council case in the two situations
 (a and b; x from `results/council-scenario/solve_<sit>_20261118.json`, scenario none), under `incidence: proportional` (the three spread by gross income: a fallback, not data) and `incidence: etb` (the ONS decile shares,
-I-H9a to I-H11j). 2,000 paths of the seed 20261118 in two chunks of 1,000. Checks: the six's columns of the nine run equal a run with `incidence_scope: six` (the default); the sum test (a tax's pounds over the deciles are the same
+I-H9a to I-H11j). 2,000 paths of the seed 20261118 in two chunks of 1,000. The nine's pounds carry the one factor N1 (the model's `incidence` run label). Checks: the six's columns of the nine run, divided by the factor, equal a run with `incidence_scope: six` (the default); the sum test (a tax's pounds over the deciles are the same
 under both methods); the three are in the saving only from their retirement year. ANALYSIS ONLY: the model change is the lever, nothing here edits `model/`.
 Run from the repo root (Actions only):  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/incidence-nine/run.py --workers 4 --out out    (--smoke: 40 paths)"""
 import sys, json, time, argparse, importlib.util, subprocess, os, multiprocessing as mp
@@ -52,13 +52,13 @@ def job(j):
             per[f'saving_gbp_month_y{y}_{d}'] = m4['saving_gbp'][:, i] / 12.0
         for key, v in bd.m4c(m4['M4b'], income).items():
             per[f'M4c_y{y}_{key}'] = v
-        six = bd.m4(yrs[:, :6], np.full(P, y), raw.inc[:6], bill, income)                  # the six alone, read from the same run
+        six = bd.m4(yrs[:, :6], np.full(P, y), raw.inc[:6] / raw.scale, bill, income)       # the six alone (the model's `six` figures: undo the nine's factor), read from the same run
         per[f'M4a_six_y{y}_overall'], per[f'M4a_six_y{y}_{PROBE}'] = six['M4a']['overall'], six['M4a'][PROBE]
     chk = {}
     if k == 0 and method == 'proportional':                                                # the default scope on the same paths: the six's incidence and years are the nine run's first six
         r6 = core(sit, k, x, method, 'six')
-        chk['six_equals_prefix'] = bool(np.array_equal(r6.inc, raw.inc[:6]) and np.array_equal(np.asarray(r6.r['P5']), yrs[:, :6]) and r6.order == raw.order[:6])
-    meta = dict(order=list(raw.order), inc_gbp_by_tax_decile={n: [float(v) for v in raw.inc[i]] for i, n in enumerate(raw.order)}, income_gbp=[float(v) for v in income], tax_bill_gbp=[float(v) for v in bill],
+        chk['six_equals_prefix'] = bool(np.allclose(r6.inc, raw.inc[:6] / raw.scale, rtol=1e-12, atol=0) and r6.scale == 1.0 and np.array_equal(np.asarray(r6.r['P5']), yrs[:, :6]) and r6.order == raw.order[:6])
+    meta = dict(order=list(raw.order), scale=raw.scale, label=raw.arm['incidence'], inc_gbp_by_tax_decile={n: [float(v) for v in raw.inc[i]] for i, n in enumerate(raw.order)}, income_gbp=[float(v) for v in income], tax_bill_gbp=[float(v) for v in bill],
                 status=bd.incidence_status(cs.context(SEED, cs.N_ALL)[0].pack, list(raw.order), cs.context(SEED, cs.N_ALL)[0].mp['parts'], cs.context(SEED, cs.N_ALL)[0].mp['payer_taxes'], method))
     print('done', sit, method, k, f'{time.time() - t0:.0f} s', flush=True)
     return sit, method, k, {key: np.asarray(v, np.float32) for key, v in per.items()}, meta, chk
@@ -77,7 +77,7 @@ def main():
     commit = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True).stdout.strip()
     sums = {s: {m: {n: sum(v) for n, v in next(r[4] for r in res if r[:2] == (s, m))['inc_gbp_by_tax_decile'].items()} for m in METHODS} for s in cs.SIT}
     meta = dict(commit=commit, seed=SEED, paths=CHUNKS * cs.CHUNK, x=x, order=res[0][4]['order'], income_gbp=res[0][4]['income_gbp'], tax_bill_gbp=res[0][4]['tax_bill_gbp'],
-                by_method={m: dict(status=next(r[4] for r in res if r[1] == m)['status'], inc_gbp_by_tax_decile={s: next(r[4] for r in res if r[:2] == (s, m))['inc_gbp_by_tax_decile'] for s in cs.SIT}) for m in METHODS},
+                by_method={m: dict(scale=next(r[4] for r in res if r[1] == m)['scale'], label=next(r[4] for r in res if r[1] == m)['label'], status=next(r[4] for r in res if r[1] == m)['status'], inc_gbp_by_tax_decile={s: next(r[4] for r in res if r[:2] == (s, m))['inc_gbp_by_tax_decile'] for s in cs.SIT}) for m in METHODS},
                 checks=dict(six_equals_prefix={r[0]: r[5]['six_equals_prefix'] for r in res if r[5]}, sum_test={s: all(abs(sums[s]['proportional'][n] - sums[s]['etb'][n]) <= 1e-6 * max(1.0, abs(sums[s]['etb'][n])) for n in sums[s]['etb']) for s in cs.SIT}))
     json.dump(meta, open(f'{ARGS.out}/meta.json', 'w'), indent=1)
     for s in cs.SIT:

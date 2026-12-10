@@ -1,8 +1,8 @@
 # 353: Reproduce-first diagnostics from the triage
 
-- **Status:** hold (starts when 348c merges; a housekeeping brief)
-- **Agent:** 4
-- **Needs:** 348c
+- **Status:** ready (secondary, read-only; interruptible)
+- **Agent:** 2
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-10
@@ -42,5 +42,5 @@ None.
 - **Gotchas:**
 - **Resume:**
 - **Not run:**
-- **State:** hold
+- **State:** ready
 <!-- progress:end -->

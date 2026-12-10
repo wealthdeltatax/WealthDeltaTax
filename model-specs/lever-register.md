@@ -19,6 +19,7 @@ Written by the guru 2026-12-08 at the author's request: every lever the model ha
 | Pension and account rates | `r_pension`, `r_financial`, `r_physical`, `pen_in`, `pension_cap`, `PROPERTY_GAIN` (I-D1h to I-D1o) | scenario ranges | built | scenario assumptions, not estimates (the register says so) |
 | Tax shares of GDP and incidence by decile | retired taxes' receipts, decile shares (I-D6, I-H1) | `incidence: proportional` (default) or `etb` | built and merged (315c); `etb` moves little | sourced; proportional is a fallback for income tax, NICs and VAT |
 | Line growth `line_growth` | `persons` (a line is one person for 100 years) | `persons`, `cohort` (a line cannot outgrow the aggregate) | 338c | scenario, not evidence; `cohort` lowers late payer share (100% to 80% in a, 90% in b at year 100) and slows the nine (`results/line-growth/report.md`) |
+| Line anchor `line_anchor`, `line_anchor_pct` | `arm` (the aggregate is what the flows and returns make it), 1.1 points over the index | `arm`, `external` with -5 to 10 points a year (a: 1.1, b: 2.1) | 341c | scenario, not evidence; `external` sets the lines' aggregate growth before tax to the index plus the points, by the saving and accrual first, then the class returns (`results/line-anchor/report.md`) |
 
 ## 2. Policy (the design)
 | Lever | Default | Range tried | Built | Note |

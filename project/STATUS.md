@@ -1,6 +1,6 @@
 # Status board
 
-Maintained by the guru. Last updated 2026-12-06 (author rulings on the levy, the cap and the headline; 293c, 294c, 295c briefed; 288c on hold). Plan view: `project/lane-plan.html`. Results dashboard: `results/dashboard/index.html`.
+Maintained by the guru. Last updated 2026-12-10 (current work is in Recently done and the lane plan). Plan view: `project/lane-plan.html`. Results dashboard: `results/dashboard/index.html`.
 
 ## Where the project is
 The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range model: government revenue, taxpayer burden and non-payer savings, reported as ranges across labelled scenario axes, never a central forecast. The v3 build is merged (scaffold, pack, schedule and kernel, base, revenue, burden, support, sweeps, output layer, runner groups). The **household arm** (Scenario B: income, saving and class-return account; 14 payer lines; pension inside the assessed base, never sold in life; pension-secured lien; per-path market returns) is built and merged through 137c; the legacy 3.5% arm is a comparator only. The diagnosis (136c) found the household arm is not low for a reason of its own: the M2 gap is the legacy arm's volatility plus one denominator defect, and the P6 gap is the fund's return. Remaining before the first official run: 135c (per-path loose ends), 138c (M2 on total wealth, fund return as a safe or market axis), 139c (register rows: lien rate 2% real central, pension basis multiplier, housing gain, fund return), then 057c `--final`. OF1 and CK1 stay pending until the feasibility diagnostic (140c) and your ruling (089c). Scenario switches queued: top-tail stock and saving gradient (147c), pension withdrawal, heir floor and per-path GDP (148c); evidence for the last (146r) is in progress. Brief files are named `NNNx-slug.md`; the letter is the skill to open (g guru, w writing, c code, r research, s website/site/web).
@@ -10,10 +10,10 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 341c (Wealth growth anchored to the evidence rat…) |  |
-| Agent 3 | 350c (The middle path) |  |
-| Agent 4 | 348c (Check the papers against the record) | 353c |
-| Agent 5 | 288c (The headline baseline run and the headline…) |  |
+| Agent 2 | 346c (Split decisions by topic and trim status) | 353c |
+| Agent 3 | 355c (Register I-D4a recomputed from the pack) | 350c |
+| Agent 4 | 356c (The pace map under the headline setting) |  |
+| Agent 5 | 358c (Ledger of assumptions and normalisations) | 288c |
 | Agent 6 | 354c (Non-payer saving incidence for the nine ta…) |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
@@ -28,6 +28,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-10: 341c (PR 123), 350c S1 (PR 128) and 348c (PR 129) merged. 341c: `external` anchors the lines to the evidence rate: wealth over GDP at year 300 falls from 504 to 21 to 36 times (a) and from 5,019 to 148 to 297 times (b) (b is still not credible: a mean reversion would be needed); the nine take 6 to 9 years longer in (a) and 33 to 59 in (b); never finish in 44 to 47% of (a) paths; the old pace x is too high under it (political failure 57 to 60% a, 83 to 87% b): 356c re-solves it. 348c: five paper claims contradicted or bounded (the mechanism never fails, SRR at year 3, replacement within a decade of LRR fill, growth premium fills the reserve, a working majority forms once the dividend flows), most actions are 'add a limit'; `results/papers-check/report.md`.
 - 2026-12-10: 351c (PR 125), 347c (PR 126), 346c S1 (PR 127) merged; 344c retired earlier. 351c: the safe return is gross and the running cost `o` is charged once (no double count, no result moves); the fund outflow identity closes once the planned and extra draws are counted, and `waterfall_view`'s `R` omits them (a view gap, not a double count); 339c's `share_paid` is the admitted claim and restated net of the fund failure it is the same to the second decimal in all 40 rows, so no 339c reading changes; `s_empty` renamed `s_zero_after_refunds` (the P10 output id `s_empty` kept; the author decides that rename); bugs B1 to B4 fixed. 347c: indexes of 117 result folders and 62 notes. 346c S1: `decisions-index.md` (367 entries, 11 topics). Rule added to `AGENTS.md`: no subagents, work in sequence.
 - 2026-12-10: 343c (PR 121), 345c (PR 122) merged and retired; 288c S0 merged (PR 116, brief stays open). 343c: four bugs (B1 to B4, none on a default path), claims the code does not support (C3 `share_paid` is the admitted claim, C4 `s_empty` means S zero after the refunds, C5 the R view may miss the planned and extra draws; unconfirmed), the 336c 'target grows with the refund bill' is not supported (C1). 345c: of the open suggestions, 9 dropped as fixed or moot, 2 folded, the rest grouped; 18d (is the safe return gross or net of costs before the `o` charge) is the one that could move every fund result. New: 351c (fund checks, agent 3, gates 288c), 352c and 353c (hold).
 - 2026-12-09: 349c merged (PR 120) and retired: sizing S on the refunds (A3, s_b) makes S worse (empty in every path, 22 to 61% of paths with an unpaid refund); the best S is today's unit with s 6 (a: unpaid 22 to 8%, b: 1 to 0%, pace unchanged; S 24 times GDP at year 300 against 12); `l_bound` does nothing with the cap off; the cap flag on bounds L but empties it, the six come in 2 years, political failure 100%, 95 to 99.8% of the release goes to no one. No setting has S rarely short and L bounded. Next: 350c (fund cap with L* bounded, S on A2 s 6, under 341c; hold).

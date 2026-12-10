@@ -1,8 +1,8 @@
 # 288: The headline baseline run and the headline table (the numbers the first paper opens with)
 
-- **Status:** hold; released by the guru when all six Needs are merged (the author wants as few headline runs as possible and accepts the delay)
+- **Status:** hold; released by the guru when 350c, 354c and 356c are merged and the pre-release audit is done (the author wants as few headline runs as possible and accepts the delay)
 - **Agent:** 5
-- **Needs:** 341c, 350c, 354c
+- **Needs:** 350c, 354c, 356c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-05
@@ -108,3 +108,10 @@ Change report
 - Levers record (344c, 2026-12-10): `levers.csv` is built from the register's tables, not from `levers.json`; 20 keys had no row. The register now has rows for the merged levers (fund cap, reserve and l bound, promise regime, levy phase, retirement order and pace); S1 adds a test that every key of `levers.json` is named in a register row or listed as a constant, and reads `levers.csv` defaults from the run's actual values, not the register's words. `schedule_family` and `threshold_basis` have no reader: leave them out of the record or label them.
 
 - Promise regime (author, 2026-12-10): the headline's main reading is `backstop` unlimited (the government borrowing a failure needs); the fund-only `rule` and the `capped` form are labelled rows. The nine's non-payer saving (354c) gates this run.
+
+- Pace (341c S3): the headline point uses the pace the author picks from the pace map under the headline setting (356c), not a 75% solve. The old x (23.7 and 49.4) stays as a labelled row.
+
+- Scope statement (author, 2026-12-10): the nine taxes stand; the other receipts (behavioural and consumption excises, non-tax receipts) do different jobs and stay. The headline and its table state it plainly: the nine are 31.46% of GDP, about 10 points of GDP remain unreplaced (exact split from 357r). 'Full replacement' means the nine.
+
+- Scope statement, numbers (357r, OA-20261210-04, 2026-12-10): the nine are about 31% of GDP (30.96% on the OBR October 2026 outturn; the pack's 2025-26 forecast says 31.46%); about 9% (9.14% outturn; 9.74% on the pack) of GDP stays standing: consumption and behaviour excises at least 2.2%, environmental receipts 0.6%, non-tax receipts (interest, dividends, operating surplus) 4.1%, the rest labour, financial-sector and sectoral levies and unitemised taxes. ATED (about £0.2bn, 0.007% of GDP) is the one remaining property-ownership tax and is named, not replaced; dividend and savings tax are inside income tax; student-loan repayments are not a tax. The pack's receipts source, vintage and denominator are not recorded: the headline quotes the pack's figures and says so.
+- Fund cap (OA-20261210-01 flagged): the earlier ruling that the headline runs with the cap on stands only until 350c reads; the author rules the headline's cap setting after reading 350c (349c found the cap on fails the promise and empties the fund).
