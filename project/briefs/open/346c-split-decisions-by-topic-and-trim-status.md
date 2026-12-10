@@ -1,7 +1,7 @@
 # 346: Split decisions by topic and trim status
 
 - **Status:** ready (S2 released; secondary, interruptible: stop when 288c is ready to start)
-- **Agent:** 5
+- **Agent:** 2
 - **Needs:** none
 - **Length:** 2
 - **Asks:** none

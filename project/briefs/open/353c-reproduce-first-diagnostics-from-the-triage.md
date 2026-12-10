@@ -1,8 +1,8 @@
 # 353: Reproduce-first diagnostics from the triage
 
 - **Status:** ready (secondary, read-only; interruptible)
-- **Agent:** 5
-- **Needs:** 348c
+- **Agent:** 2
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-10

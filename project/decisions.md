@@ -1167,3 +1167,7 @@ The author trusts the earlier judgement: the six (corporation tax, CGT, IHT, sta
 ## 2026-12-10 Guru: 357r ingested; 354c to agent 2; OpenAI notes 2026-12-10 recorded
 
 357r done (OA-20261210-04 final; -02 and -03 superseded): see the 288c brief for the numbers (nine about 31% of GDP, residual about 9%; ATED the one property-ownership overlap, tiny; dividend and savings tax inside income tax; student loans not a tax). The pack's receipts source, vintage and denominator are unrecorded: a brief suggestion for the pack. OA-20261210-01 (288c readiness) recorded: its one open point, cap on or off in the headline, is the author's after 350c. 354c (PR 130) is still open because it conflicts with main (no checks ran) and the author's rescale ruling is not built; agent 2 takes it (agent 6 released from it).
+
+2026-12-10: 354c stays with agent 6 (author); agent 2 not assigned it. Agent 2 is available for other briefs.
+
+2026-12-10: lane plan reorganised: agent 6 354c (gates 288c); agent 3 355c then 350c S2; agent 4 356c (held, out of tokens); agent 2 346c S2 and 353c (secondary, interruptible); agent 5 358c and 288c (kept light); held: 342c, 352c.

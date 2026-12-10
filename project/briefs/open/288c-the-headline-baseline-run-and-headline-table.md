@@ -1,6 +1,6 @@
 # 288: The headline baseline run and the headline table (the numbers the first paper opens with)
 
-- **Status:** hold; released by the guru when all six Needs are merged (the author wants as few headline runs as possible and accepts the delay)
+- **Status:** hold; released by the guru when 350c, 354c and 356c are merged and the pre-release audit is done (the author wants as few headline runs as possible and accepts the delay)
 - **Agent:** 5
 - **Needs:** 350c, 354c, 356c
 - **Length:** 3

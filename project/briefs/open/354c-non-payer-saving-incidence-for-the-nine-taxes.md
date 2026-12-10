@@ -1,7 +1,7 @@
 # 354: Non-payer saving incidence for the nine taxes
 
-- **Status:** ready (gates 288c). PR 130 conflicts with main (runner.py, architecture.md, the tripwire baseline), so no checks have run; the rescale ruling below is not yet built
-- **Agent:** 2
+- **Status:** underway (agent 6 keeps it, author 2026-12-10; PR 130 conflicts with main, merge main first; the rescale ruling is to build)
+- **Agent:** 6
 - **Needs:** none
 - **Length:** 2
 - **Asks:** none
