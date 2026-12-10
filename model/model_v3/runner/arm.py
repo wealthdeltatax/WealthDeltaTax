@@ -13,7 +13,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from model_v3.core import household as hh, pension_lien as pl
-from model_v3.runner import flow_switches as fsw, line_growth as lg, switches as sw
+from model_v3.runner import flow_switches as fsw, line_anchor as la, line_growth as lg, switches as sw
 
 CLASSES = ('property', 'net_financial', 'physical', 'pension')
 WITHHELD = {}                                                                                       # outputs that read the legacy c and have no base on the account: none since 126c (M3, M12, M13, M15 and M9 are on it)
@@ -177,6 +177,7 @@ class HouseholdHook:
 
     def _year(self, q, inc, sav, acc, gn):
         """The household's year before any tax (convention A): the closing balances and the account of balances `q` with income `inc`, saving ratio `sav`, pension accrual `acc` and the holding gains `gn`."""
+        sav, acc, gn = (sav, acc, gn) if getattr(self, 'scale', None) is None else (sav * self.scale[0], acc * self.scale[0], {k: v * self.scale[1] for k, v in gn.items()})   # 341c: line_anchor's factors, inside any wrapper of the year
         return hh.household_step('arm', q, dict(Y_L=inc * (1.0 + acc), C=(1.0 - sav) * inc, pen_in=acc * inc), dict(g=gn), dict(cpi=0.0, hfce=0.0), 'A', sink='net_financial', source_weights=dict(property=1.0))
 
     def _pay(self, q, T):
@@ -323,8 +324,8 @@ def build(arm, ctx, theta, base, g=None, gdp_g=None):
     st, gain, growth = household_inputs(ctx, base, a['inputs'], a['inputs']['sav'][name], regime)
     label = dict(arm='household', scenario=dict(saving=name, saving_ratio=a['inputs']['sav'][name], regime=regime, class_returns={k: gain[k] for k in CLASSES[:3]}, pension_accrual=ctx.reg['I-D1k'].central / 100,
                  tail_pension_cap=ctx.reg['I-D1l'].central, income_scale=a['inputs']['income_scale']), safe_return='the net financial class return (a stand-in: no register row)', central=False)
-    st, label = lg.scenario(ctx, *fsw.scenario(a, ctx, *sw.scenario(a, ctx, st, label, base), base))                         # 148c: the flow switches (off: unchanged); 139c: the register-read scenario values, stated in the label
+    st, label = la.scenario(ctx, *lg.scenario(ctx, *fsw.scenario(a, ctx, *sw.scenario(a, ctx, st, label, base), base)))                         # 148c: the flow switches (off: unchanged); 139c: the register-read scenario values, stated in the label
     mu = theta['I-D1a'] / 100 if a.get('paths') else None
     label['scenario']['market_paths'] = None if mu is None else 'market-return risk only: net financial and pension deviate with the path\'s market return (loading 1); property, physical, saving, income and GDP growth are scenario constants'
     safe, label = sw.fund(a, (lambda T, P: np.full((T, P), gain['net_financial'])) if mu is None or g is None else (lambda T, P: gain['net_financial'] + np.asarray(g, float)[:T] - mu), label, g)      # fund_return (138c): safe stand-in or the market return
-    return Arm('household', c, lambda: lg.hook(ctx, base, fsw.hook(a, sw.hook(a, HouseholdHook), gdp_g, returns))(st, gain, growth, mu=mu), safe, label)
+    return Arm('household', c, lambda: lg.hook(ctx, base, la.hook(ctx, base, fsw.hook(a, sw.hook(a, HouseholdHook), gdp_g, returns), returns))(st, gain, growth, mu=mu), safe, label)
