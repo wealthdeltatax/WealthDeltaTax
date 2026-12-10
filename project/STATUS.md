@@ -12,8 +12,8 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | free |  |
 | Agent 3 | 355c (Register I-D4a recomputed from the pack) | 350c |
-| Agent 4 | 356c (The pace map under the headline setting) | 353c |
-| Agent 5 | 288c (The headline baseline run and the headline…) |  |
+| Agent 4 | 356c (The pace map under the headline setting) |  |
+| Agent 5 | 346c (Split decisions by topic and trim status) | 353c, then 358c, 288c |
 | Agent 6 | 354c (Non-payer saving incidence for the nine ta…) |  |
 | OpenAI agent (notes only) | 357r (What the nine taxes leave standing) |  |
 <!-- agents:end -->

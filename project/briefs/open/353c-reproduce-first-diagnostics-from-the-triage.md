@@ -1,7 +1,7 @@
 # 353: Reproduce-first diagnostics from the triage
 
-- **Status:** hold (starts when 348c merges; a housekeeping brief)
-- **Agent:** 4
+- **Status:** ready (secondary, read-only; interruptible)
+- **Agent:** 5
 - **Needs:** 348c
 - **Length:** 2
 - **Asks:** none
@@ -42,5 +42,5 @@ None.
 - **Gotchas:**
 - **Resume:**
 - **Not run:**
-- **State:** hold
+- **State:** ready
 <!-- progress:end -->

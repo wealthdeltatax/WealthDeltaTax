@@ -1,6 +1,6 @@
 # 356: The pace map under the headline setting (not a 75% solve)
 
-- **Status:** ready (gates 288c and 350c S2)
+- **Status:** hold (agent 4 is out of tokens; nothing was pushed; the author will wait for agent 4 and does not want the work redone by another agent)
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 2
