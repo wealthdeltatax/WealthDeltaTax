@@ -1,6 +1,6 @@
 # 356: The pace map under the headline setting (not a 75% solve)
 
-- **Status:** ready (gates 288c and 350c S2)
+- **Status:** review (gates 288c and 350c S2)
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 2
