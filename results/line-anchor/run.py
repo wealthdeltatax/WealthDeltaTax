@@ -243,7 +243,7 @@ def study():
     with open(f'{ARGS.out}/runs.jsonl', 'w') as fh:
         for r in rows:
             fh.write(json.dumps(r) + '\n')
-    return dict(jobs=len(jobs), paths=20 if ARGS.smoke else 1000, horizon=H, seeds=seeds, values=VALUES, wall_s=round(time.time() - t0))
+    return dict(jobs=len(jobs), paths=20 if ARGS.smoke else 1000, horizon=H, seeds=seeds, values=VALUES)
 
 
 def main():
