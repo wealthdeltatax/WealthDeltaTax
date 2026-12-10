@@ -35,3 +35,7 @@ Flow reconciliation (levy, refunds, returns, costs, grants, borrowing, reserve, 
 3. The year-300 wealth/GDP path in (b): labelled extrapolation or mean reversion.
 4. In-life-only M5 and M8 for the first run.
 5. The reference x for the point (or the point at the same x values).
+
+## Further rulings (author, 2026-12-11)
+- Scope: the x by N grid gives the headline outcomes in full; lever ribbons run around the labelled reference, x and N their own ribbons. Wire `o` and s; other unwired levers wired from stored solves if cheap, else labelled skipped cells with a ledger row.
+- Added to S1: a tested return route for the outputs (artifact host blocked), the `fund_cap` `replace` verdict (brief 360c, agent 4), x and N on the headline pages, ledger rows in the run metadata.

@@ -2,6 +2,9 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-11: 288c scope, S1 instruction; 360c
+- Author: the x by N grid gives full headline outcomes, lever ribbons run around the labelled reference (x and N their own ribbons); wire `o` and s, other unwired levers wired from stored solves if cheap or labelled skipped. 288c S1 instruction written in the brief (return route for outputs, flow identity, point record, with-death line, borrowing and M17). 360c (agent 4): trace the `fund_cap` `replace` cells, read-only; 288c labels those ribbon rows after its verdict.
+
 ## 2026-12-10 (night): year-300 wealth/GDP and the death line
 - Author follows the guru: the year-300 wealth/GDP path is a labelled mechanical extrapolation (mean reversion later as a swept lever if wanted); the with-death reading (M5d, second line on O5 and O8) goes into 288c S1. 359c runs on agent 3.
 
