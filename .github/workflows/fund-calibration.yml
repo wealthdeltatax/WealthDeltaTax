@@ -1,0 +1,30 @@
+# 349c: the fund calibration: S on the refunds, L bounded, the cap on (results/fund-calibration/). A study run: starts by dispatch or a [run] commit.
+# A push runs the two situations in parallel; a dispatch takes one. A head commit with [smoke] (and not [run]) runs them at smoke size (20 paths, one seed, 100 years): a check of the driver, not the study.
+name: fund-calibration study (349c)
+run-name: ${{ inputs.by || 'code' }} 349c fund-calibration ${{ inputs.stage || 'a and b' }}
+on:
+  push:
+    branches: ['code/349-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      stage: {description: 'a or b (empty: both)', default: ''}
+concurrency:
+  group: study-349c-${{ github.ref }}-${{ inputs.stage || 'all' }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') || contains(github.event.head_commit.message, '[smoke]')
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: ${{ fromJSON(inputs.stage && format('["{0}"]', inputs.stage) || '["a","b"]') }}
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 349c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/fund-calibration/run.py --workers {nproc} --stage ${{ matrix.stage }} ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
+      tables: results/fund-calibration/tables.py out
+      out_dir: out
+      artifact: ${{ format('fund-calibration-{0}-{1}', matrix.stage, github.run_id) }}
+      print: ${{ format('tables_{0}.md meta.json', matrix.stage) }}

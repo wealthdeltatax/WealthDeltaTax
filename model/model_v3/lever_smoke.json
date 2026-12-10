@@ -33,5 +33,6 @@
  {"brief": "336c", "name": "fund cap 2 x L*, replace", "args": ["--lever", "fund_cap=2", "--lever", "cap_release=replace", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
  {"brief": "336c", "name": "fund cap 2 x L*, rebate", "args": ["--lever", "fund_cap=2", "--lever", "cap_release=rebate", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
  {"brief": "320c", "name": "reserve unit tied to GDP, 2 percent", "args": ["--lever", "reserve_unit_gdp=2", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
- {"brief": "338c", "name": "line growth cohort", "args": ["--lever", "line_growth=cohort", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]}
+ {"brief": "338c", "name": "line growth cohort", "args": ["--lever", "line_growth=cohort", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
+ {"brief": "349c", "name": "L target bounded at 1 x GDP", "args": ["--lever", "l_bound=1", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]}
 ]
