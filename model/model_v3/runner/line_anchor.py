@@ -14,8 +14,8 @@ CONVENTIONS (R6)
 ----------------
 The aggregate is taken per path and phase over the lines, weighted by adults and wealth, as 338c's: sum(adults x W1) / sum(adults x W0) - 1, W the total wealth per adult, pension included. It is read at the SCENARIO rates (the
 class gains without the path's market deviation, the debt rule applied), on the year's own opening balances, so the factors are the same for every path with the same balances and the market risk of a path stays: a path's returns
-deviate from the scenario ones and the aggregate on a path deviates with them. The factors come from one extra evaluation of the same year at the scenario rates; the year is then run once with the scaled flows and returns, so
-the account closes as before. The anchor acts after 255c's reinvestment and every other switch (it is inside them) and BEFORE 338c's `cohort` cap, which then caps the lines at the anchored aggregate. A year in which an adverse
+deviate from the scenario ones and the aggregate on a path deviates with them. The factors come from one extra evaluation of the same year at the scenario rates; the year is then run once with the factors, which the innermost year (`arm.py`, `self.scale`) applies to the saving, the accrual
+and every class gain AFTER any wrapper of the year (255c's reinvested yield is added by a wrapper and is scaled with the gains), so the account closes as before. The anchor acts after 255c's reinvestment and every other switch (it is inside them) and BEFORE 338c's `cohort` cap, which then caps the lines at the anchored aggregate. A year in which an adverse
 scenario fixes the class gains (the year's property gain differs from the scenario's) is left as it is. The ledger's class returns and the fund's safe return are not scaled. The anchor is additive: the index (`ctx.gdp_g`) plus
 the points.
 """
@@ -72,7 +72,8 @@ def hook(ctx, base, cls, returns):
             gm = returns(q, self.gn)                                                    # the scenario rates: no market deviation
             if not np.all(np.asarray(gn['property'], float) == np.asarray(gm['property'], float)):
                 return super()._year(q, inc, sav, acc, gn)                              # an adverse scenario fixed the year's gains
-            q1m, am = super()._year(q, inc, sav, acc, gm)
+            self.scale = None
+            q1m, am = super()._year(q, inc, sav, acc, gm)                              # the year at the scenario rates, as it is: its account holds the gains (255c's yield in them) and the flows
             W0 = sum(np.asarray(q[k], float) for k in CLASSES)
             two = W0.ndim == 2
             grp = lambda x: (np.asarray(x, float).T if two else np.asarray(x, float).reshape(-1, L)) * adults
@@ -83,7 +84,10 @@ def hook(ctx, base, cls, returns):
             if (kind == 'below').all():
                 return super()._year(q, inc, sav, acc, gn)
             ex = (lambda v: v[None, :]) if two else (lambda v: np.repeat(v, L))
-            lx, mx = ex(lam), ex(mu)
-            return super()._year(q, inc, np.asarray(sav, float) * lx, np.asarray(acc, float) * lx, {k: np.asarray(v, float) * mx for k, v in gn.items()})
+            self.scale = (ex(lam), ex(mu))                                           # read by the innermost year (arm.py): the flows by lam, every gain, a wrapper's yield included, by mu
+            try:
+                return super()._year(q, inc, sav, acc, gn)
+            finally:
+                self.scale = None
 
     return Anchored

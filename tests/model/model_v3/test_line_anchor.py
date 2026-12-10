@@ -39,6 +39,8 @@ class Year:
         self.gn = {'property': 0.02, 'net_financial': 0.02, 'physical': 0.0, 'pension': 0.0}
 
     def _year(self, q, inc, sav, acc, gn):
+        sc = getattr(self, 'scale', None)                            # as arm.py's innermost year
+        sav, acc, gn = (sav, acc, gn) if sc is None else (sav * sc[0], acc * sc[0], {k: v * sc[1] for k, v in gn.items()})
         W0 = q['net_financial']
         CG, S = np.asarray(gn['net_financial']) * W0, (np.asarray(sav) + np.asarray(acc)) * inc
         q1 = {k: (v + CG + S if k == 'net_financial' else v) for k, v in q.items()}
@@ -114,3 +116,16 @@ def test_on_the_real_lines_the_mean_path_equals_the_anchor_every_year_flows_then
         assert (W[1:] <= Wa[1:] + 1e-9).all() and (W[1:] < Wa[1:]).any()
     W, _, _ = walk(c, anchor=0.20)                                                           # the anchor above the arm: unchanged, every year
     assert np.array_equal(W, Wa)
+
+
+def test_a_wrapper_of_the_year_that_adds_a_yield_to_the_gains_is_scaled_with_them_and_the_anchor_still_holds(grid, monkeypatch):  # noqa: F811
+    """255c's reinvestment is a wrapper of `HouseholdHook._year` that adds a yield to the net financial gain: below the anchor's class, so the anchor must scale it too (the yield here: 2 points of net financial)."""
+    _, c = grid
+    orig = ab.HouseholdHook._year
+    monkeypatch.setattr(ab.HouseholdHook, '_year', lambda self, q, inc, sav, acc, gn: orig(self, q, inc, sav, acc, {**gn, 'net_financial': gn['net_financial'] + 0.02}))
+    Wa, ad, cc = walk(c)
+    agg = lambda W: (W[1:] * ad).sum(axis=1) / (W[:-1] * ad).sum(axis=1) - 1.0
+    assert agg(Wa).min() > cc.gdp_g + 0.002
+    for pts in (0.0, -1.0):
+        W, _, _ = walk(c, anchor=pts / 100.0)
+        assert np.abs(agg(W) - (cc.gdp_g + pts / 100.0)).max() < 1e-9

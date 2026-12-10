@@ -177,6 +177,7 @@ class HouseholdHook:
 
     def _year(self, q, inc, sav, acc, gn):
         """The household's year before any tax (convention A): the closing balances and the account of balances `q` with income `inc`, saving ratio `sav`, pension accrual `acc` and the holding gains `gn`."""
+        sav, acc, gn = (sav, acc, gn) if getattr(self, 'scale', None) is None else (sav * self.scale[0], acc * self.scale[0], {k: v * self.scale[1] for k, v in gn.items()})   # 341c: line_anchor's factors, inside any wrapper of the year
         return hh.household_step('arm', q, dict(Y_L=inc * (1.0 + acc), C=(1.0 - sav) * inc, pen_in=acc * inc), dict(g=gn), dict(cpi=0.0, hfce=0.0), 'A', sink='net_financial', source_weights=dict(property=1.0))
 
     def _pay(self, q, T):

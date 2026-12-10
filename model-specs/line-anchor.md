@@ -13,7 +13,7 @@
 1. If `A + B <= G x N0`, `G = gdp_g + pct / 100`: nothing changes (the anchor is a ceiling; nothing is added).
 2. Else if `A <= G x N0`: the saving and the pension accrual are scaled together by `lam = (G N0 - A) / B`, from 0 to 1.
 3. Else: they are 0 and every class gain (255c's reinvested yield included) is scaled by `mu = G N0 / A`, below 1.
-The year is then run once with the scaled flows and gains, so the account closes as before. The factors are the same for every path with the same balances, so a path's market deviation (scaled by `mu` in case 3) and its tax history stay.
+The year is then run once with the factors, which the innermost household year (`arm.py`, `self.scale`) applies to the saving, the accrual and every class gain after any wrapper of the year: 255c's reinvested yield is added by such a wrapper and is scaled with the gains (an anchor above the wrapper would not reach it: smoke 48481437442 read 1.57 points over the index in situation a, not 1.10). The account closes as before. The factors are the same for every path with the same balances, so a path's market deviation (scaled by `mu` in case 3) and its tax history stay.
 
 **Placement.** Outside every other switch class (so 255c's reinvestment and the flow switches act first) and inside 338c's `cohort` cap, which then caps the lines at the anchored aggregate. A year in which an adverse scenario fixes the class gains (the year's property gain differs from the scenario's) is left as it is. The ledger's class returns and the fund's safe return are not scaled (as 254c and 255c).
 
