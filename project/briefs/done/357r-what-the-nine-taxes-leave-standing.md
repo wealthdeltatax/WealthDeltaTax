@@ -1,6 +1,6 @@
 # 357: What the nine taxes leave standing: the remaining receipts, sized and classified
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 1
@@ -45,5 +45,5 @@ None.
 - **Gotchas:**
 - **Resume:**
 - **Not run:**
-- **State:** ready
+- **State:** done (OA-20261210-04 ingested 2026-12-10)
 <!-- progress:end -->

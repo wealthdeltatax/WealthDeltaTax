@@ -1,6 +1,6 @@
 # Status board
 
-Maintained by the guru. Last updated 2026-12-06 (author rulings on the levy, the cap and the headline; 293c, 294c, 295c briefed; 288c on hold). Plan view: `project/lane-plan.html`. Results dashboard: `results/dashboard/index.html`.
+Maintained by the guru. Last updated 2026-12-10 (current work is in Recently done and the lane plan). Plan view: `project/lane-plan.html`. Results dashboard: `results/dashboard/index.html`.
 
 ## Where the project is
 The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range model: government revenue, taxpayer burden and non-payer savings, reported as ranges across labelled scenario axes, never a central forecast. The v3 build is merged (scaffold, pack, schedule and kernel, base, revenue, burden, support, sweeps, output layer, runner groups). The **household arm** (Scenario B: income, saving and class-return account; 14 payer lines; pension inside the assessed base, never sold in life; pension-secured lien; per-path market returns) is built and merged through 137c; the legacy 3.5% arm is a comparator only. The diagnosis (136c) found the household arm is not low for a reason of its own: the M2 gap is the legacy arm's volatility plus one denominator defect, and the P6 gap is the fund's return. Remaining before the first official run: 135c (per-path loose ends), 138c (M2 on total wealth, fund return as a safe or market axis), 139c (register rows: lien rate 2% real central, pension basis multiplier, housing gain, fund return), then 057c `--final`. OF1 and CK1 stay pending until the feasibility diagnostic (140c) and your ruling (089c). Scenario switches queued: top-tail stock and saving gradient (147c), pension withdrawal, heir floor and per-path GDP (148c); evidence for the last (146r) is in progress. Brief files are named `NNNx-slug.md`; the letter is the skill to open (g guru, w writing, c code, r research, s website/site/web).
@@ -10,12 +10,12 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | free |  |
+| Agent 2 | 354c (Non-payer saving incidence for the nine ta…) |  |
 | Agent 3 | 355c (Register I-D4a recomputed from the pack) | 350c |
 | Agent 4 | 356c (The pace map under the headline setting) |  |
 | Agent 5 | 346c (Split decisions by topic and trim status) | 353c, then 358c, 288c |
-| Agent 6 | 354c (Non-payer saving incidence for the nine ta…) |  |
-| OpenAI agent (notes only) | 357r (What the nine taxes leave standing) |  |
+| Agent 6 | free |  |
+| OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
 Six agents only. Agents change skill with the brief. Next housekeeping (author, 2026-11-24): the reorganisation, seven briefs (009c, 044c, 160c to 164c), 009c starts now (057c is paused), the 044c inventory after 009c. **Budget rule:** `model/model_v3/runner/arm.py` is at 329 of 330 lines, so new scenario-switch code goes in the new `model/model_v3/runner/switches.py` (budget 200); briefs 135c, 138c, 139c, 147c and 148c say so.
