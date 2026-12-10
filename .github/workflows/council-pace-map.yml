@@ -1,0 +1,93 @@
+# 356c: the pace map under the headline setting (results/council-scenario/). Dispatch only. Jobs: `neutral` (the solve with the three levers off, compared with the four committed solve files), `map` (one job per situation, seed
+# and x: 1,000 paths, horizon 300, the headline levers), `tables` (builds pace-map.md and pace_map.csv from the rows and prints them). Input `mode`: smoke (40 paths, two x, one seed: the dry run), full (the map), neutral (the check alone).
+name: council pace map (356c)
+run-name: code 356c pace-map ${{ inputs.mode }}
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'smoke | full | neutral'
+        default: 'smoke'
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: '3.13'
+  NPY_DISABLE_CPU_FEATURES: 'X86_V4'
+  PIP_PINS: 'numpy==2.5.3 pyyaml==6.0.3 pytest==9.1.1 openpyxl==3.1.5 bibtexparser==1.4.3'
+  RUN: results/council-scenario/run.py
+
+jobs:
+  neutral:
+    name: 'neutral ${{ matrix.sit }} ${{ matrix.seed }}'
+    if: inputs.mode == 'neutral' || inputs.mode == 'full'
+    strategy:
+      fail-fast: false
+      matrix:
+        sit: [a, b]
+        seed: [20261118, 20261125]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '${{ env.PYTHON_VERSION }}'}
+      - run: sudo apt-get install -y --no-install-recommends poppler-utils && pip install $PIP_PINS
+      - run: python -I $RUN solve --sit ${{ matrix.sit }} --seed ${{ matrix.seed }} --workers 3 --out out
+      - name: compare with the committed solve file
+        run: |
+          python -I - <<'PY'
+          import json
+          new = json.load(open('out/solve_${{ matrix.sit }}_${{ matrix.seed }}.json'))
+          old = json.load(open('results/council-scenario/solve_${{ matrix.sit }}_${{ matrix.seed }}.json'))
+          same = new == old
+          print('NEUTRAL', '${{ matrix.sit }}', '${{ matrix.seed }}', 'identical' if same else 'DIFFERENT')
+          if not same:
+              print(json.dumps(new)[:600]); print(json.dumps(old)[:600])
+              raise SystemExit(1)
+          PY
+
+  map:
+    name: 'map ${{ matrix.sit }} ${{ matrix.seed }} x ${{ matrix.x }}'
+    if: inputs.mode == 'smoke' || inputs.mode == 'full'
+    strategy:
+      fail-fast: false
+      matrix:
+        sit: [a, b]
+        seed: [20261118, 20261125]
+        x: [5, 10, 15, 20, 25, 30, 40, 60, 100]
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '${{ env.PYTHON_VERSION }}'}
+      - run: sudo apt-get install -y --no-install-recommends poppler-utils && pip install $PIP_PINS
+      - name: 'run (smoke mode: only x 10, seed 20261118, 40 paths)'
+        run: |
+          if [ "${{ inputs.mode }}" = smoke ]; then
+            [ "${{ matrix.x }}" = 10 ] && [ "${{ matrix.seed }}" = 20261118 ] || { echo "skipped in smoke"; exit 0; }
+            S=--smoke
+          fi
+          python -I $RUN map --sit ${{ matrix.sit }} --seed ${{ matrix.seed }} --x ${{ matrix.x }} --anchor external --lines cohort --promise backstop --horizon 300 $S --out out
+      - uses: actions/upload-artifact@v4
+        with: {name: 'part-map-${{ matrix.sit }}-${{ matrix.seed }}-${{ matrix.x }}', path: out, if-no-files-found: ignore}
+
+  tables:
+    name: 'tables'
+    needs: map
+    if: always() && needs.map.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '${{ env.PYTHON_VERSION }}'}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'part-map-*', path: rows, merge-multiple: true}
+      - run: python -I results/council-scenario/pace_map_tables.py rows tables
+      - uses: actions/upload-artifact@v4
+        with: {name: pace-map-tables, path: tables}
