@@ -509,10 +509,10 @@ def main():
     files = ('point.json', 'point_record.json', 'fan.csv', 'ribbons.csv', 'cube.csv', 'levers.csv', 'm17.csv', 'm2_reading.csv', 'flows.csv', 'headline.json')
     got = fr.read(out, ('point.json', 'fan.csv', 'ribbons.csv', 'cube.csv', 'levers.csv'))
     got2 = fr.read(second, ('point.json',))
-    readback = {n: (list(csv.DictReader(open(out / n, encoding='utf-8')))[0].keys() and True) for n in ('m17.csv', 'm2_reading.csv', 'flows.csv')}
+    readback = {n: sum(1 for _ in csv.DictReader(open(out / n, encoding='utf-8'))) for n in ('m17.csv', 'm2_reading.csv', 'flows.csv')}                  # row counts: an empty file is a failure, reported below
     axes_ok = all({'x', 'levy'} <= set(csv.DictReader(open(out / n, encoding='utf-8')).fieldnames) for n in ('fan.csv', 'ribbons.csv', 'cube.csv'))
     ok_direct = all(v < 1e-6 for d in direct.values() for v in d.values()) if DRY else None
-    acceptance = dict(flow_identities_failed=bad_ident, flow_identity_cases=len(idents), second_point_read_back=bool(got2['point.json']['coordinates']), contract_files_read_back=sorted(got), extra_files_read_back=sorted(readback),
+    acceptance = dict(flow_identities_failed=bad_ident, flow_identity_cases=len(idents), second_point_read_back=bool(got2['point.json']['coordinates']), contract_files_read_back=sorted(got), extra_files_rows=readback, identities=idents,
                       axes_x_and_levy_in_fan_ribbons_cube=axes_ok, dry_equals_direct_max_abs_diff=direct if DRY else 'not run in the full mode', dry_equals_direct=ok_direct)
     info = dict(META, mode=ARGS.mode, chunk=CHUNK, workers=ARGS.workers, wall_s=round(time.time() - t0), jobs=len(jobs), rows={n: len(v) for n, v in got.items() if n != 'point.json'}, acceptance=acceptance,
                 gaps={k: not v for k, v in GAPS.items()}, skipped=sorted({r['lever'] for r in rib if r}), sha256={f: hashlib.sha256((out / f).read_bytes()).hexdigest() for f in files},
@@ -525,7 +525,7 @@ def main():
     if failed:
         print('FAILED cells (reported, not hidden):', failed, flush=True)
     print('lost effect signs:', lost, flush=True)
-    bad = lost or bad_ident or not axes_ok or (DRY and not ok_direct)
+    bad = lost or bad_ident or not axes_ok or (DRY and not ok_direct) or not all(readback.values())
     sys.exit(0 if not bad else 1)
 
 
