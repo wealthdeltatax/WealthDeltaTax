@@ -110,3 +110,5 @@ Change report
 - Promise regime (author, 2026-12-10): the headline's main reading is `backstop` unlimited (the government borrowing a failure needs); the fund-only `rule` and the `capped` form are labelled rows. The nine's non-payer saving (354c) gates this run.
 
 - Pace (341c S3): the headline point uses the pace the author picks from the pace map under the headline setting (356c), not a 75% solve. The old x (23.7 and 49.4) stays as a labelled row.
+
+- Scope statement (author, 2026-12-10): the nine taxes stand; the other receipts (behavioural and consumption excises, non-tax receipts) do different jobs and stay. The headline and its table state it plainly: the nine are 31.46% of GDP, about 10 points of GDP remain unreplaced (exact split from 357r). 'Full replacement' means the nine.

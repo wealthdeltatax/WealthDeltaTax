@@ -266,8 +266,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "4", name: "Agent 4", note: "356c (The pace map under the headline setting), then 353c" },
     { id: "5", name: "Agent 5", note: "288c (The headline baseline run and the headline…)" },
     { id: "6", name: "Agent 6", note: "354c (Non-payer saving incidence for the nine ta…)" },
-    { id: "O", name: "OpenAI agent (notes only)", note: "" },
-    { id: "E", name: "You · decisions", note: "decisions for 288c, 342c, 346c, 350c, 352c, 353c, 354c, 355c, 356c" },
+    { id: "O", name: "OpenAI agent (notes only)", note: "357r (What the nine taxes leave standing)" },
+    { id: "E", name: "You · decisions", note: "decisions for 288c, 342c, 346c, 350c, 352c, 353c, 354c, 355c, 356c, 357r" },
     { id: "G", name: "Held", note: "346c (Split decisions by topic and trim status), then 352c, 342c" }
   ];
   // lanes:end
@@ -282,7 +282,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "353c", lane: "4", at: 0, len: 2, st: "hold", t: "Reproduce-first diagnostics from the triage", needs: [], why: "Entries the triage could not reproduce from a read.", files: "results/triage-diagnostics/ (new)." },
     { id: "354c", lane: "6", at: 0, len: 2, st: "ready", t: "Non-payer saving incidence for the nine taxes", needs: [], why: "The household arm's non-payer saving (M4a to M4c) covers the six retired taxes only (`r['P5']` is cut to the six), so with all nine retired the median worker's saving still reads 29.3% of the tax bill, and no 'average person' headline for the nine can be derived.", files: "model/model_v3/runner/runner.py, core/burden.py, levers.json…" },
     { id: "355c", lane: "3", at: 0, len: 2, st: "ready", t: "Register I-D4a recomputed from the pack", needs: [], why: "I-D4a (household wealth to GDP, central 5.94) uses calendar-2021 GDP of 2,284 (OECD via FRED, not held); the pack the household arm reads gives 13,568 / 2,211.48 = 6.14.", files: "model-specs/inputs.md, data/input-register/inputs.json (rege…" },
-    { id: "356c", lane: "4", at: 0, len: 2, st: "ready", t: "The pace map under the headline setting (not a 75% solve)", needs: [], why: "The council's pace x (23.7 in (a), 49.4 in (b)) was the largest x with 75% political success on the arm as it was.", files: "results/council-scenario/run.py (arguments only), a new work…" }
+    { id: "356c", lane: "4", at: 0, len: 2, st: "ready", t: "The pace map under the headline setting (not a 75% solve)", needs: [], why: "The council's pace x (23.7 in (a), 49.4 in (b)) was the largest x with 75% political success on the arm as it was.", files: "results/council-scenario/run.py (arguments only), a new work…" },
+    { id: "357r", lane: "O", at: 0, len: 1, st: "ready", t: "What the nine taxes leave standing: the remaining receipts, sized and classified", needs: [], why: "The model replaces nine taxes: corporation tax, CGT, IHT, stamp duties, business rates and council tax (phase one, the six that tax the same capital and property base as WDT), then income tax, NICs and VAT (phase two, the labour and consumption taxes that distort labour).", files: "A note on inbox/openai. No repo file otherwise." }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -420,7 +421,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "353c", "t": "353c: Reproduce-first diagnostics from the triag…", "tag": "decision", "when": "Needed for 353c", "why": "Entries the triage could not reproduce from a read.", "steps": [], "qs": ["none"], "bar": "353c"},
     {"id": "354c", "t": "354c: Non-payer saving incidence for the nine ta…", "tag": "decision", "when": "Needed for 354c", "why": "The household arm's non-payer saving (M4a to M4c) covers the six retired taxes only (`r['P5']` is cut to the six), so with all nine retired the median worker's saving still reads 29.3% of the tax bill, and no 'average person' headline for the nine can be derived.", "steps": [], "qs": ["none"], "bar": "354c"},
     {"id": "355c", "t": "355c: Register I-D4a recomputed from the pack", "tag": "decision", "when": "Needed for 355c", "why": "I-D4a (household wealth to GDP, central 5.94) uses calendar-2021 GDP of 2,284 (OECD via FRED, not held); the pack the household arm reads gives 13,568 / 2,211.48 = 6.14.", "steps": [], "qs": ["none"], "bar": "355c"},
-    {"id": "356c", "t": "356c: The pace map under the headline setting", "tag": "decision", "when": "Needed for 356c", "why": "The council's pace x (23.7 in (a), 49.4 in (b)) was the largest x with 75% political success on the arm as it was.", "steps": [], "qs": ["none", "the author picks the headline x after reading the map"], "bar": "356c"}
+    {"id": "356c", "t": "356c: The pace map under the headline setting", "tag": "decision", "when": "Needed for 356c", "why": "The council's pace x (23.7 in (a), 49.4 in (b)) was the largest x with 75% political success on the arm as it was.", "steps": [], "qs": ["none", "the author picks the headline x after reading the map"], "bar": "356c"},
+    {"id": "357r", "t": "357r: What the nine taxes leave standing", "tag": "decision", "when": "Needed for 357r", "why": "The model replaces nine taxes: corporation tax, CGT, IHT, stamp duties, business rates and council tax (phase one, the six that tax the same capital and property base as WDT), then income tax, NICs and VAT (phase two, the labour and consumption taxes that distort labour).", "steps": [], "qs": ["none"], "bar": "357r"}
   // todo:end
   ];
   var TODO_BY_ID = {}, TODO_BY_BAR = {};

@@ -1155,3 +1155,7 @@ Merged on green: 341c (PR 123), 350c S1 (PR 128), 348c (PR 129); main checked (t
 ## 2026-12-10 Author: the 75% rule is no longer important; 356c becomes a pace map
 
 The pace is not solved to 75% political success (that line was already retired as a pass line, 2026-12-06). 356c is now the pace map under `external`, `cohort` and the backstop: the curve of every outcome by x, borrowing included, both situations and seeds; the author picks the headline x by reading it. The old x stays as a labelled row. 288c and 350c S2 wait on the map.
+
+## 2026-12-10 Author: the nine taxes stand; the leftover is stated
+
+The author trusts the earlier judgement: the six (corporation tax, CGT, IHT, stamp duties, business rates, council tax) double-count with WDT and go first; income tax, NICs and VAT distort labour and follow; behavioural and consumption excises do different jobs and are not added. About 10 points of GDP (total current receipts 41.2% against the nine's 31.46%) stay standing and must be stated clearly in the headline and the papers. No inventory-for-inclusion brief and no tax-set axis now (the guru's proposed `tax_set` lever is parked; reopen after 288c if wanted). 357r (OpenAI) sizes and classifies the remainder so the statement is exact, and flags any line that would double-count with WDT.
