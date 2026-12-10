@@ -2,6 +2,9 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-10 (night): year-300 wealth/GDP and the death line
+- Author follows the guru: the year-300 wealth/GDP path is a labelled mechanical extrapolation (mean reversion later as a swept lever if wanted); the with-death reading (M5d, second line on O5 and O8) goes into 288c S1. 359c runs on agent 3.
+
 ## 2026-12-10 (night): audit rulings on the levy, x and the fund
 - Author: the corporate levy at the point is `tranche` (the type he chose as most representative); its net rate (N1, N2, N3) is a council parameter and is swept, with the constant 2.82% as comparator. x is a council parameter and is swept; the point's x and N are labelled reference settings, not chosen values: the model shows the space the council works in. Consequence: the 356c pace map (constant 2.82%) and the 350c fund study (N3 only) do not cover the tranche grid; x by N has to be mapped.
 - Fund setting: the guru picks the option the evidence supports (A2 s 6, cap off), labelled a choice; the fund cap stays a swept row. Year-300 wealth/GDP and in-life-only M5 and M8: explained to the author, ruling pending.

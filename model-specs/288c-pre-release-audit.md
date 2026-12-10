@@ -26,7 +26,7 @@ Flow reconciliation (levy, refunds, returns, costs, grants, borrowing, reserve, 
 ## Rulings (author, 2026-12-10)
 1. Levy: tranche, N 1, 2, 3 swept, constant 2.82% a comparator; x swept; reference settings labelled, none chosen. Brief 359c maps x by N and checks the fund proposal at N1 and N2; 288c Needs it.
 2. Fund: the guru takes A2 s 6, cap off (evidence), labelled a choice; the cap stays a swept row.
-3. Year-300 wealth/GDP: pending (the guru recommends a labelled extrapolation, reversion later as a lever).
+3. Year-300 wealth/GDP: a labelled mechanical extrapolation past about year 100; mean reversion later as a swept lever, if wanted (author follows the guru, 2026-12-10).
 4. Death: the with-death reading goes into S1 (M5d, second line on O5 and O8).
 
 ## Rulings that were wanted (one question to the author)

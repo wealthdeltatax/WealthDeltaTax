@@ -1,7 +1,7 @@
 # 359: The pace map and the fund check under the tranche levy (x by N)
 
 - **Status:** ready (gates 288c)
-- **Agent:** 4
+- **Agent:** 3
 - **Needs:** none
 - **Length:** 2
 - **Asks:** none
