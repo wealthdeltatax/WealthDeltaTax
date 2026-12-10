@@ -41,11 +41,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** branch `code/341-line-anchor`. S1 driver, tables and workflow (`results/line-anchor/`, `.github/workflows/line-anchor.yml`, stage `decompose`); the 200-path run 48396081960 read: the untaxed mean-path aggregate is 1.74 (a) and 3.41 (b) points over the index against anchors 1.10 and 2.10, but the taxed kernel measure that 255c calibrated (payer wealth over GDP, 237c) is 1.05 and 2.05, on the anchors. The driver is extended with the untaxed per-path measure to split the excess (volatility, tax, composition); smoke 48396435683 green.
-- **Next:** read the extended S1 run, write `results/line-anchor/report.md` (S1), put the finding to the author before S2 (the lever as ruled anchors the untaxed aggregate to 1.1 and 2.1, which would take the taxed measure below the anchors).
-- **Decisions:** the anchor's base is the index `ctx.gdp_g` plus the anchor, additive (2.67 and 3.67), as the brief states.
-- **Gotchas:** the situations are driver patches (`ct.DELTA`, `set_s` wrapper of `HouseholdHook._year`), not model levers; an `external` anchor in `model/` has to sit between the switch classes and `Cohort`.
+- **Done:** branch `code/341-line-anchor`, draft PR 123. S1 read (run 48396648072, `results/line-anchor/`): untaxed mean-path aggregate over the index 1.70 (a) and 3.31 (b) points (log), against the anchors 1.10 and 2.10; the taxed payer measure 255c calibrated is 1.05 and 2.05; the excess splits into volatility (0.27, 0.16) and tax (0.50, 1.19). S2 built: `runner/line_anchor.py` (levers `line_anchor`, `line_anchor_pct`), one line in `arm.py` (factors applied inside the year, so 255c's yield is scaled), tests, two smoke rows, `model-specs/line-anchor.md`, budget, register row, tripwire `levers_sha256` re-pinned. Anchored smoke 48482931893 reads 1.10 and 2.10 exactly. Standard-checks 48482939178: 731 passed, 2 failed (a docstring naming a tax and a body in `line_anchor.py` line 9), fixed.
+- **Next:** read the study run (stages `anchored` and `study`: 8 cells x 3 seeds, 1,000 paths, 300 years); write `results/line-anchor/report.md`, the change report and the 288c description of the point; mark READY TO MERGE or NEEDS THE AUTHOR.
+- **Decisions:** anchor = index plus points, additive; read at the scenario rates so path risk stays; a ceiling (nothing added where the arm is below); flows first, then every class gain incl. 255c's yield; x not re-solved for the study.
+- **Gotchas:** 255c's reinvestment is a wrapper of `HouseholdHook._year` below any subclass: an anchor above it misses the yield (smoke 48481437442: 1.57 not 1.10); the factors are applied in `arm.py`'s own `_year`.
 - **Resume:** `git fetch`, check out `code/341-line-anchor`, read the run's tables (`decode_read.py`).
-- **Not run:** S2, S3.
-- **State:** in progress
+- **Not run:** the change report.
+- **State:** in progress (study run started, not read)
 <!-- progress:end -->

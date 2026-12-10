@@ -6,7 +6,7 @@ Layer 3.55: numpy only (no project import); `arm.build` calls `scenario` and `ho
     arm       the default: the arm's aggregate wealth growth is whatever the lines' class returns, the 1% saving, the 5% pension accrual and 255c's reinvested yield make it. `hook` returns the class itself and `scenario` the
               state and label it was given: every output is byte for byte as before. 341c S1: before tax that aggregate is 1.74 (a) and 3.41 (b) points a year over the GDP index on the mean path, against the situations' 1.10
               and 2.10, because 255c calibrated them on the taxed payer wealth and the tax takes 0.5 and 1.2 points of it.
-    external  the aggregate growth of the lines, before tax, equals the index plus `line_anchor_pct` points (the evidence rate for wealth with no wealth tax: the OBR and ONS wealth to GDP ratio). It is set in two steps,
+    external  the aggregate growth of the lines, before tax, equals the index plus `line_anchor_pct` points (the evidence rate: the growth of the wealth to GDP ratio with no wealth levy in place). It is set in two steps,
               inside the household year: the saving and the pension accrual are scaled by one factor (0 to 1) until the aggregate equals the anchor; if they at zero still leave it above, they are 0 and every class return
               (255c's reinvested yield included) is scaled by one factor below 1 instead. A year in which the arm is at or below the anchor is left as it is (the anchor is a ceiling, nothing is added).
 
