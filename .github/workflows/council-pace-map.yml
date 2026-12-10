@@ -1,8 +1,10 @@
-# 356c: the pace map under the headline setting (results/council-scenario/). Dispatch only. Jobs: `neutral` (the solve with the three levers off, compared with the four committed solve files), `map` (one job per situation, seed
+# 356c: the pace map under the headline setting (results/council-scenario/). Starts on a push to the brief's branch whose head commit message contains [smoke] (the dry run), [neutral] or [run] (the full map and the neutral check), or by hand once on main. Jobs: `neutral` (the solve with the three levers off, compared with the four committed solve files), `map` (one job per situation, seed
 # and x: 1,000 paths, horizon 300, the headline levers), `tables` (builds pace-map.md and pace_map.csv from the rows and prints them). Input `mode`: smoke (40 paths, two x, one seed: the dry run), full (the map), neutral (the check alone).
 name: council pace map (356c)
-run-name: code 356c pace-map ${{ inputs.mode }}
+run-name: code 356c pace-map ${{ inputs.mode || (contains(github.event.head_commit.message, '[run]') && 'full') || (contains(github.event.head_commit.message, '[neutral]') && 'neutral') || (contains(github.event.head_commit.message, '[smoke]') && 'smoke') || 'idle' }}
 on:
+  push:
+    branches: ['code/356-pace-map']
   workflow_dispatch:
     inputs:
       mode:
@@ -19,9 +21,20 @@ env:
   RUN: results/council-scenario/run.py
 
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.m.outputs.mode }}
+    steps:
+      - id: m
+        env:
+          MODE: ${{ inputs.mode || (contains(github.event.head_commit.message, '[run]') && 'full') || (contains(github.event.head_commit.message, '[neutral]') && 'neutral') || (contains(github.event.head_commit.message, '[smoke]') && 'smoke') || 'idle' }}
+        run: echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+
   neutral:
     name: 'neutral ${{ matrix.sit }} ${{ matrix.seed }}'
-    if: inputs.mode == 'neutral' || inputs.mode == 'full'
+    needs: plan
+    if: needs.plan.outputs.mode == 'neutral' || needs.plan.outputs.mode == 'full'
     strategy:
       fail-fast: false
       matrix:
@@ -51,7 +64,8 @@ jobs:
 
   map:
     name: 'map ${{ matrix.sit }} ${{ matrix.seed }} x ${{ matrix.x }}'
-    if: inputs.mode == 'smoke' || inputs.mode == 'full'
+    needs: plan
+    if: needs.plan.outputs.mode == 'smoke' || needs.plan.outputs.mode == 'full'
     strategy:
       fail-fast: false
       matrix:
@@ -68,7 +82,7 @@ jobs:
       - run: sudo apt-get install -y --no-install-recommends poppler-utils && pip install $PIP_PINS
       - name: 'run (smoke mode: only x 10, seed 20261118, 40 paths)'
         run: |
-          if [ "${{ inputs.mode }}" = smoke ]; then
+          if [ "${{ needs.plan.outputs.mode }}" = smoke ]; then
             [ "${{ matrix.x }}" = 10 ] && [ "${{ matrix.seed }}" = 20261118 ] || { echo "skipped in smoke"; exit 0; }
             S=--smoke
           fi
