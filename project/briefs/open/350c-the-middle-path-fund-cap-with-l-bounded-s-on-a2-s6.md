@@ -1,6 +1,6 @@
 # 350: The middle path: fund cap with L* bounded, S on A2 at s 6
 
-- **Status:** ready (S1 merged; S2, the study, starts when 356c merges, so it runs once under the external anchor and the new x; gates 288c)
+- **Status:** ready (S1 merged; S2, the study, runs now under the external anchor at x = 5, 10, 20 and 30; gates 288c)
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2
@@ -15,7 +15,9 @@
 ## Design
 **Author ruling 2026-12-09: the refund promise may fail; failures are minimised and measured, not forbidden.** Every cell runs with `promise_regime: backstop`, `promise_ceiling: unlimited` (339c's government claim) so a refund the fund cannot pay is paid by government borrowing and the size is read. The measure of a setting is the borrowing it needs, in the share of paths and in size (below), alongside how rarely S is short and how bounded L is; "refund unpaid" is no longer the headline. Per cell and situation: share of paths with any borrowing; share of paths by year (years 10, 25, 50, 100, 150, 300); per path the peak year's borrowing (% of GDP), the total borrowed (sum of % of GDP over years and as a multiple of one GDP), the peak outstanding claim, the years it stays outstanding, whether it is repaid from fund surplus by the horizon; each as P10, median, P90 and the worst path; and against two scales (the register's debt interest 3.5% of GDP a year, and the year's replaced-tax revenue D). A setting that borrows rarely and little beats one that never borrows because it holds a huge fund.
 
-Both situations (the regime above on in every cell), `line_growth: cohort`, fixed path, levy N 3, the author's point, 200 paths by three seeds, 300 years, under `line_anchor: external` (341c): S on A2 at s 6; `fund_cap` at 1, 2, 3 and 5 times L*, release `replace` and `rebate`; `l_bound` 1, 2, 3 x GDP; cap flag off for these cells. Compare with the base and with the cap flag on. Report as 349c (S short, S empty, L tops S up, unpaid, L and S over GDP at years 25 to 300, the six and the nine, political failure) and where the release goes. Say which cell keeps S rarely short, L bounded and the political failure no worse than the base, and give one proposed headline fund setting, labelled the guru's.
+Both situations (the regime above on in every cell), `line_growth: cohort`, fixed path, levy N 3, the author's point (x set by the next paragraph), 200 paths by three seeds, 300 years, under `line_anchor: external` (341c): S on A2 at s 6; `fund_cap` at 1, 2, 3 and 5 times L*, release `replace` and `rebate`; `l_bound` 1, 2, 3 x GDP; cap flag off for these cells. Compare with the base and with the cap flag on. Report as 349c (S short, S empty, L tops S up, unpaid, L and S over GDP at years 25 to 300, the six and the nine, political failure) and where the release goes. Say which cell keeps S rarely short, L bounded and the political failure no worse than the base, and give one proposed headline fund setting, labelled the guru's.
+
+**Pace x (author, 2026-12-10): x is a council parameter, swept, not picked.** Run every cell at x = 5, 10, 20 and 30 (the 356c map, `results/council-scenario/pace-map.md`: at x 5 the nine never finish and political failure is about 0; at 10 it is 5% (a), 0.2% (b); at 20, 47% and 29%; at 30, 73% and 57%). Report each x on its own and then which fund cell is best at each x and whether one setting holds across all four; the proposed headline fund setting must name the x it holds at. That is four times the cells: split the Actions jobs per x and per situation; if the run budget is exceeded, tell the guru before trimming a cell. Where the six or nine do not finish (x 5), say so and read the cells over the years that exist.
 
 ## Order (guru, 2026-12-10)
 S1 needs no 341c: build the driver, the cells and a tiny dry run (50 paths, 30 years) on main as it is. S2, the study, is dispatched only after 341c merges so it runs under `line_anchor: external`; if 341c has not merged by then, wait: the author does not want it run twice.
@@ -47,5 +49,5 @@ None.
 - **Gotchas:** the arm's own wealth anchor until 341c merges, so the dry run says nothing about results.
 - **Resume:** dry run on PR; then wait for 341c.
 - **Not run:** the study.
-- **State:** S1 merged; S2 waits for 356c
+- **State:** S1 merged; S2 released (356c merged), x = 5, 10, 20, 30
 <!-- progress:end -->
