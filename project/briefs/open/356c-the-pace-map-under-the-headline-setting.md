@@ -38,7 +38,7 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 and S2. Run 48626070308 (full map plus neutral check; two jobs re-run after a transient apt failure) read.
+- **Done:** the study was run, on Actions only (run 48626070308: the neutral check, 4 of 4 identical, and the full map, 36 jobs; two jobs re-run after a transient apt failure), and read. The map is in `results/council-scenario/pace-map.md` (table, seed means and spread) and `results/council-scenario/pace_map.csv` (a row per situation, seed and x). Merged with origin/main; the tripwire holds with no re-pin needed.
 - **Next:** the author picks the headline x from `results/council-scenario/pace-map.md`.
 - **Decisions:** map horizon 300 (as 341c); the bloc at year 30 uses the first 30 rows in 100-path slices.
 - **Gotchas:** workflow_dispatch needs the file on main, so the trigger is a push to the branch; `gh run view --log` fails for 37 jobs, so logs are read per job.
