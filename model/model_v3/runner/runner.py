@@ -86,6 +86,7 @@ class Ctx:
     eff: object = None      # effects.setting(levers) (311c): None, every effect lever 0
     regime: object = None   # waterfall.regime(levers) (339c): None (rule), or the backstop or the capped promise
     lines: str = 'persons'  # line_growth.setting(levers) (338c): 'persons' (default, as before) or 'cohort'
+    scope: str = 'six'      # incidence_scope(levers) (354c): the lever `incidence_scope`, 'six' (default, as before) or 'nine' (the three phase-two taxes join the non-payer saving, rescaled to the household bill: needs the replacement rule)
     anchor: object = None   # line_anchor.setting(levers) (341c): None (the arm as before) or the anchor, a fraction a year over the index
 
 
@@ -110,7 +111,7 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
     bill, income = bd.pack_deciles(pack)
     gdp_g = float(np.mean(rv.gdp_growth(pack, rt.real_series(pack)[0])))
     return Ctx(pack, reg, mp, tuple(tier1), frozenset(manifest_ids), frozenset(once), {i: float(reg[i].central) for i in ids}, rv.taxes(pack, mp['x2']['lines'], mp['parts']), bill, income,
-               one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {}, order=fs.order(levers), levy=lv.setting(levers), thr=ths.setting(levers), gov=fs.cost(levers), promise=promise(levers), inc=incidence_method(levers), years=horizon(levers), eff=ef.setting(levers), fcap=wf.cap_setting(levers), runit=wf.unit_setting(levers), lbound=wf.bound_setting(levers), regime=wf.regime(levers), lines=lg.setting(levers), anchor=la.setting(levers))
+               one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {}, order=fs.order(levers), levy=lv.setting(levers), thr=ths.setting(levers), gov=fs.cost(levers), promise=promise(levers), inc=incidence_method(levers), years=horizon(levers), eff=ef.setting(levers), fcap=wf.cap_setting(levers), runit=wf.unit_setting(levers), lbound=wf.bound_setting(levers), regime=wf.regime(levers), lines=lg.setting(levers), anchor=la.setting(levers), scope=incidence_scope(levers))
 
 
 def incidence_method(levers):
@@ -119,6 +120,15 @@ def incidence_method(levers):
     if m not in bd.METHODS:
         raise RunnerError(f'incidence must be one of {bd.METHODS}, not {m!r}')
     return m
+
+
+def incidence_scope(levers):
+    """354c: the lever `incidence_scope`: 'six' (default, the model as before: the non-payer saving M4a to M4c and DH1c cover the six retired taxes) or 'nine' (the three phase-two taxes
+    the replacement rule retires join them; each takes the incidence method's decile shares). `nine` without the replacement rule is refused in `core_run`: the three never retire."""
+    s = levers.get('incidence_scope', 'six')
+    if s not in bd.SCOPES:
+        raise RunnerError(f'incidence_scope must be one of {bd.SCOPES}, not {s!r}')
+    return s
 
 
 def horizon(levers):
@@ -231,6 +241,8 @@ class Raw:
     c: float
     h: int
     arm: dict = None
+    order: tuple = None                                       # 354c: the taxes the incidence `inc` and r['P5'] cover, in order (the six, or the nine under incidence_scope nine)
+    scale: float = 1.0                                        # 354c: the nine's rescale factor (1.0 under `six`)
     thr: dict = None                                          # 317c: the triggered threshold's levels k (T, P), the conditions that held a step (T, P), the passes and the paths still moving
 
 
@@ -283,12 +295,21 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None):
     kw = wf.attach(kw, ctx.regime)
     h, ms = int(theta['I-D14e']), theta['I-D8a']
     r = rv.revenue(run, ctx.gdp0, ef.levy(ctx.eff, lv.net(ctx.levy, theta, g, gdp_g), T), ctx.rec, g, ctx.exp, c, int(theta['I-D14d']), ms, ms, h, ar.safe(T, P), theta['I-D14f'] / 100, eta=(eta := fsw.tax_eta(ctx)), fl=fl, **ef.fund_kw(ctx.eff, kw))
-    r['P5'] = r['P5'][:, :len(ctx.rec)]                                       # the replacement rule also times the three phase-two taxes (r['repl']); the incidence is of the retired taxes only (216c)
+    names = list(ctx.rec)
+    if ctx.scope == 'nine':                                                   # 354c: the nine: the three phase-two taxes' years are in r['P5'] after the six (the replacement rule's order, r['repl']['names'])
+        if 'repl' not in r:
+            raise RunnerError('incidence_scope nine needs the replacement rule: without it the three phase-two taxes never retire')
+        names = list(r['repl']['names'])
+    r['P5'] = r['P5'][:, :len(names)]                                         # the replacement rule also times the three phase-two taxes (r['repl']); the incidence is of the retired taxes only (216c), or of the nine (354c)
     fill, ok, one = r['fill'], ~r['unfilled'], np.ones(P, int)
     lo = {'transition': one, 'short': fill + 1, 'long': 51 * one}
     hi = {'transition': np.where(ok, fill, T), 'short': fill + h, 'long': T * one}
-    inc = bd.incidence(patched(ctx, theta), list(ctx.rec), ctx.mp['parts'], ctx.mp['payer_taxes'], ctx.inc)
-    return Raw(spec, b, rate, fl, run, r, lo, hi, ok, inc, g, gdp_g, c, h, fsw.stated(ar.label, eta))
+    inc = bd.incidence(patched(ctx, theta), names, ctx.mp['parts'], ctx.mp['payer_taxes'], ctx.inc)
+    lab, scale = fsw.stated(ar.label, eta), 1.0
+    if ctx.scope == 'nine':                                                   # 354c (N1): one factor so that the nine's pounds equal the household tax bill; stated in the run record
+        scale = float(bd.pack_deciles(patched(ctx, theta))[0].sum() / inc.sum())
+        inc, lab = inc * scale, {**lab, 'incidence': dict(scope='nine', method=ctx.inc, scale=round(scale, 4), rule='the nine taxes\' pounds per household scaled by one factor to equal the household tax bill (national receipts and the pack differ); the shares by decile are unchanged')}
+    return Raw(spec, b, rate, fl, run, r, lo, hi, ok, inc, g, gdp_g, c, h, lab, order=tuple(names), scale=scale)
 
 
 def headlines(raw, ctx, theta):
