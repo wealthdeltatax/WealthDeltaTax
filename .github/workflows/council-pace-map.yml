@@ -47,7 +47,7 @@ jobs:
         with: {fetch-depth: 0}
       - uses: actions/setup-python@v5
         with: {python-version: '${{ env.PYTHON_VERSION }}'}
-      - run: sudo apt-get install -y --no-install-recommends poppler-utils && pip install $PIP_PINS
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils && pip install $PIP_PINS
       - run: python -I $RUN solve --sit ${{ matrix.sit }} --seed ${{ matrix.seed }} --workers 3 --out out
       - name: compare with the committed solve file
         run: |
@@ -79,7 +79,7 @@ jobs:
         with: {fetch-depth: 0}
       - uses: actions/setup-python@v5
         with: {python-version: '${{ env.PYTHON_VERSION }}'}
-      - run: sudo apt-get install -y --no-install-recommends poppler-utils && pip install $PIP_PINS
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils && pip install $PIP_PINS
       - name: 'run (smoke mode: only x 10, seed 20261118, 40 paths)'
         run: |
           if [ "${{ needs.plan.outputs.mode }}" = smoke ]; then
