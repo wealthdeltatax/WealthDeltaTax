@@ -1,7 +1,7 @@
 # 347: Index the results and the research notes
 
-- **Status:** hold (secondary task; released by the guru only after 288c is dispatched; the author's rule 2026-12-09: all focus goes to 288c)
-- **Agent:** none
+- **Status:** ready (secondary; released by the author 2026-12-10 while 288c waits)
+- **Agent:** 5
 - **Needs:** none
 - **Length:** 2
 - **Asks:** none
@@ -43,5 +43,5 @@ None.
 - **Gotchas:**
 - **Resume:**
 - **Not run:**
-- **State:** hold
+- **State:** ready
 <!-- progress:end -->

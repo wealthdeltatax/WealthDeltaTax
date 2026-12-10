@@ -1,10 +1,10 @@
 # 350: The middle path: fund cap with L* bounded, S on A2 at s 6
 
-- **Status:** hold (Needs 341c; the author to rule whether it gates 288c)
+- **Status:** hold until 341c merges (the author ruled 2026-12-10: it gates 288c)
 - **Agent:** none
 - **Needs:** 341c
 - **Length:** 2
-- **Asks:** the author: does 350c gate 288c
+- **Asks:** none; it gates 288c (author, 2026-12-10)
 - **Author/date:** K. Ogata with the guru, 2026-12-09 (follow-up named by 349c)
 - **Depends on:** 349c (done), 336c (done), 341c
 - **Read:** `results/fund-calibration/report.md` (section 5); `results/fund-cap/report-336c.md`; `model-specs/fund-cap.md`; `model-specs/swf-redesign.md` section 4a
@@ -34,7 +34,7 @@ The tripwire; the model tests if code is touched.
 The headline run; changing a default.
 
 ## Open questions
-Whether it gates 288c.
+None.
 
 ## Implementation notes
 <!-- progress:start -->

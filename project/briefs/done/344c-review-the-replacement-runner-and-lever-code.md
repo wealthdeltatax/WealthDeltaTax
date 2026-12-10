@@ -1,6 +1,6 @@
 # 344: Review the replacement runner and lever code
 
-- **Status:** ready (secondary task; released by the author 2026-12-09 while 288c waits on 341c)
+- **Status:** done
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 2
@@ -43,7 +43,7 @@ None.
 - **Gotchas:** none.
 - **Resume:** branch `code/344c-lever-review`.
 - **Not run:** nothing run; no file under `model/` touched. Behaviour read against the notes for `pace_carry`, `levy_phase` and `fund_cap` only.
-- **State:** done
+- **State:** done (PR 124 merged, retired 2026-12-10)
 <!-- progress:end -->
 
 ```

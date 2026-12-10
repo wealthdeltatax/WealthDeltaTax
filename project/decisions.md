@@ -1117,3 +1117,9 @@ The requirement that the refund never fails is dropped as a hard constraint. Fai
 ## 2026-12-10 Guru: 343c, 345c merged and retired; 288c S0 merged; 351c gates 288c
 
 343c (PR 121), 345c (PR 122) and 288c S0 (PR 116) merged on green standard-checks; tripwire and budget hold on main. 288c's S0 is in; the brief stays open for S1. 343c: B1 to B4 (none on a default path) and claims C1 to C6; 345c: statuses applied to `brief-suggestions.md` (the proposed drops and folds, the kept ones marked briefed 352c or 353c). 351c (agent 3) settles the questions that could change what the fund figures mean before the one run: the safe return gross or net (18d), the fund outflow identity (C5), what the 339c share_paid and the s_empty flag measure (C3, C4), and fixes B1 to B4; 288c's Needs are 341c and 351c. 352c (hygiene) and 353c (reproduce-first diagnostics) held until 288c is dispatched. 344c (agent 6) and 341c (agent 2) not yet pushed.
+
+## 2026-12-10 Guru: 344c merged and retired; 350c gates 288c; register refreshed
+
+344c (PR 124, a read-only review; its branch conflicted only in the suggestions file, resolved by union and pushed) merged and retired: 15 mismatches (M1 to M15), `levers.csv` names only the register's rows (20 keys had none), two keys with no reader. The guru refreshed `lever-register.md`: default retirement order and pace, stale statuses (313c, 319c, 320c, 349c), signed effect ranges, rows for the merged levers; the opening reserve and pace x marked as driver settings. Author: 350c gates 288c, which now needs 341c, 350c and 351c. 288c S1 adds the levers-record test.
+
+2026-12-10: secondary briefs released to the free agents: 348c (papers against the record) to agent 4, 347c (results and notes index) to agent 5. 346c, 352c, 353c stay held. 341c (agent 2, out of tokens, draft PR 123 green) and 351c (agent 3, PR 125 checks running) not merged.
