@@ -41,11 +41,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** S1: `results/fund-middle-path/run.py` (28 cells: 24 middle-path and 4 comparisons, backstop unlimited in every cell, borrowing recorded), `tables.py`, the workflow `fund-middle-path.yml`; no new lever.
+- **Next:** read the dry run; S2 (the study, the report) only after 341c merges.
+- **Decisions:** the cap flag is off in the 24 cells (E0); the four comparisons are the base, A2 s 6 alone, with the cap flag on, and with the cap flag on and l_bound 2.
+- **Gotchas:** the arm's own wealth anchor until 341c merges, so the dry run says nothing about results.
+- **Resume:** dry run on PR; then wait for 341c.
+- **Not run:** the study.
+- **State:** underway
 <!-- progress:end -->
