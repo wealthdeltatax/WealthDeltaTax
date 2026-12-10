@@ -76,3 +76,15 @@ def test_nine_reads_the_nine_years_and_the_three_add_to_the_saving(ctx):
     for k in ('transition', 'long'):
         s, n = (bd.m4(yy, nine.hi[k], nine.inc[:len(yy[0])], ctx.bill, ctx.income)['M4a']['overall'] for yy in (nine.r['P5'][:, :6], y))
         assert (n >= s - 1e-12).all() and (n > s).all() and (nine.r['P5'][:, 6:] == 0).all()
+
+
+def test_the_margin_sweep_reads_the_six_under_nine(ctx):
+    """354c: OF1 retires the six with a margin (`revenue.retire`): under `nine` it pairs those six years with the six's incidence rows without the factor (the smoke row `incidence_scope=nine` failed on a shape mismatch)."""
+    from model_v3.runner import out_sweeps as sw
+    g = paths(ctx)
+    on = replace(ctx, fund=fs.setting(mode='waterfall', replacement=P2))
+    run = lambda c: R.core_run(c, ctx.centre, SPEC, g, np.full(g.shape, ctx.gdp_g))
+    env = type('E', (), {'ctx': ctx})()
+    a, b = (sw.per_path(run(c), env, None)['of1'] for c in (on, replace(on, scope='nine')))
+    for k in a:
+        assert np.array_equal(a[k]['M4a'], b[k]['M4a'], equal_nan=True)
