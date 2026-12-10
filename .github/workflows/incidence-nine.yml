@@ -1,0 +1,28 @@
+# 354c: the non-payer saving for the nine taxes (results/incidence-nine/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
+# A head commit message with [smoke] as well runs the driver on 40 paths (a check that it runs; not the study). Read a finished run with .github/workflows/read.yml (291c) or the log (decode_read.py).
+name: incidence nine study (354c)
+run-name: ${{ inputs.by || 'code' }} 354c incidence nine study
+on:
+  push:
+    branches: ['code/354-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-354c-${{ github.ref }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    # A push starts the run only with [run] in the head commit message; a push without it starts nothing.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 354c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/incidence-nine/run.py --workers {nproc} --out out ${{ contains(github.event.head_commit.message, '[smoke]') && '--smoke' || '' }}
+      tables: results/incidence-nine/tables.py out
+      out_dir: out
+      artifact: incidence-nine-results
+      timeout: 120
+      print: tables.md meta.json
+      print_max_kb: 400
