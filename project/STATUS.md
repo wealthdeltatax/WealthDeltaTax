@@ -11,10 +11,10 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 341c (Wealth growth anchored to the evidence rat…) |  |
-| Agent 3 | free |  |
-| Agent 4 | 348c (Check the papers against the record) |  |
+| Agent 3 | 350c (The middle path) |  |
+| Agent 4 | 348c (Check the papers against the record) | 353c |
 | Agent 5 | 288c (The headline baseline run and the headline…) |  |
-| Agent 6 | free |  |
+| Agent 6 | 346c (Split decisions by topic and trim status) | 352c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 

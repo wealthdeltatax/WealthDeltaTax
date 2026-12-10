@@ -1127,3 +1127,7 @@ The requirement that the refund never fails is dropped as a hard constraint. Fai
 ## 2026-12-10 Author rule: agents do not create subagents; guru: 351c, 347c, 346c S1 merged and retired
 
 Author: no agent starts subagents, forks or parallel agents; tasks run sequentially (agent 4 tried). Added to `AGENTS.md` (Rules for all) and `project/agents/agent-code.md`. 351c (PR 125): the safe return is gross, `o` charged once; no double count; the outflow identity closes and the `R` view omits the planned and extra draws; no 339c reading changes; B1 to B4 fixed; the flag renamed `s_zero_after_refunds`. 347c (PR 126) and 346c S1 (PR 127) merged; 346c stays open for S2 (STATUS trim), waiting on the guru's word. 288c Needs 341c and 350c only. 341c: S2 built, its study run started and not read (agent 2 out of tokens, draft PR 123): the guru or another agent reads it.
+
+## 2026-12-10 Author: assignments
+
+350c agent 3, after 341c (it gates 288c); 288c agent 5 after 350c (agent 5 kept free for it); 348c agent 4; 346c agent 6 (S2 released: STATUS entries dated 2026-12-07 and older to `status-archive.md`); housekeeping briefs: 352c (agent 6, after 341c: the code hygiene) and 353c (agent 4, after 348c: the reproduce-first diagnostics). Agent 2 is out of tokens, so 341c's study is read by whoever picks it up; the author expects it soon.

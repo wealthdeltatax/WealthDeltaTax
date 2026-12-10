@@ -1,7 +1,7 @@
 # 350: The middle path: fund cap with L* bounded, S on A2 at s 6
 
-- **Status:** hold until 341c merges (the author ruled 2026-12-10: it gates 288c)
-- **Agent:** none
+- **Status:** hold (starts when 341c merges; gates 288c)
+- **Agent:** 3
 - **Needs:** 341c
 - **Length:** 2
 - **Asks:** none; it gates 288c (author, 2026-12-10)

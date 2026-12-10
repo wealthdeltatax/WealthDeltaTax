@@ -1,8 +1,8 @@
 # 352: Code hygiene from the triage
 
-- **Status:** hold (secondary; released after 288c is dispatched)
-- **Agent:** none
-- **Needs:** none
+- **Status:** hold (starts when 341c merges; a housekeeping brief)
+- **Agent:** 6
+- **Needs:** 341c
 - **Length:** 1
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-10

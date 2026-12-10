@@ -1,7 +1,7 @@
 # 346: Split decisions by topic and trim status
 
-- **Status:** review (S1 merged, PR 127; S2, the STATUS trim, waits for the guru's word)
-- **Agent:** none
+- **Status:** ready (S2 released: the guru agrees the list)
+- **Agent:** 6
 - **Needs:** none
 - **Length:** 2
 - **Asks:** none
@@ -14,6 +14,9 @@ Make the decision log and the status board quicker to read without losing any en
 
 ## Design
 Add `project/decisions-index.md`: topic headings (pace, fund, promise, effects, levy, data, process and so on), each listing the dated entries with a one-line summary and a line anchor. Leave `decisions.md` itself in its order, unchanged. Propose, in the same file, which STATUS sections are history; with the guru's say, move them to `project/status-archive.md`. Check that `check_agent_docs.py` and the lane-plan build still pass and that links to either file still resolve.
+
+## S2 released (guru, 2026-12-10)
+Move the STATUS 'Recently done' entries dated 2026-12-07 and older, unchanged, to `project/status-archive.md`; keep 2026-12-08 onwards and the open sections in STATUS; add a pointer; refresh 'Last updated'. The agent table block is generated: leave it.
 
 ## Stages
 - S1: the index
@@ -43,5 +46,5 @@ None.
 - **Gotchas:** This brief was on hold until 288c is dispatched (it is not: waiting on 341c and 351c). The author asked for it by name on 2026-12-10, so S1 was done; S2 was not started. Line numbers go stale when entries are added above them.
 - **Resume:** S2 only, on the guru's word; `project/STATUS.md` lines 30 to 291 are the section in question.
 - **Not run:** no model run, nothing under `model/` touched (tripwire not needed). `check_agent_docs.py` and `build_lane_plan.py --check`: both exit 0.
-- **State:** S1 done, S2 waiting for the guru's agreement
+- **State:** S1 done and merged, S2 released
 <!-- progress:end -->
