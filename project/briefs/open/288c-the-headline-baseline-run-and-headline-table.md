@@ -2,7 +2,7 @@
 
 - **Status:** hold; released by the guru when all six Needs are merged (the author wants as few headline runs as possible and accepts the delay)
 - **Agent:** 5
-- **Needs:** 341c
+- **Needs:** 341c, 351c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-05
@@ -84,11 +84,11 @@ The run is long, so before releasing it the guru reads the merged main against t
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** S0. `results/headline/` (run.py, dry_tables.py; 292c's tables.py kept), `.github/workflows/headline.yml` (the full run: `[run]` or dispatch, with a `chunk` input; not released) and `headline-dry.yml` (the tiny dry run: `[dry]` only). Dry run 48305720709: 86 jobs in 9 s, 50 paths, 30 years, all five contract files written and read back, no cell failed.
-- **Next:** wait for 319c, 338c, 339c to merge; then S1: wire `line_growth` (338c) and the 339c regimes, read 294c's solved schedules for the schedule levers, dispatch the 10,000-path run in both chunkings (`--chunk 1000` and `--chunk 5000`).
+- **Next:** S0 merged (PR 116). Wait for 341c and 351c (fund checks) to merge, add 350c if the author rules it gates; then S1: wire `line_growth` (338c) and the 339c regimes, read 294c's solved schedules for the schedule levers, dispatch the 10,000-path run in both chunkings (`--chunk 1000` and `--chunk 5000`).
 - **Decisions:** `--mode` has no default and `full` needs `--confirm-full 288c`. Point 10,000 paths of seed 20261118 in chunks; ribbons and cube 1,000 paths a cell pooled over three seeds. Payer flag of each year as 303c and 317c (not 334c's `payer0`). Unwired levers are skipped cells with a reason in ribbons.csv.
 - **Gotchas:** first dry run failed on a 1-D `payer0` sliced as 3-D; second failed only the effects both-signs check because the dry sweep took two values on one side. Both fixed; the full run is unaffected.
 - **Not run:** the 10,000-path run (not released), the byte-identity check, the model suite and tripwire (no model code touched; standard-checks on the pull request, not read).
-- **State:** set up, waiting on 319c, 338c, 339c
+- **State:** set up (S0 merged), waiting on 341c, 351c; the borrowing measure, `line_anchor` and the 349c fund setting are to be wired in S1
 <!-- progress:end -->
 
 ```

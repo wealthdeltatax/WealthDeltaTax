@@ -1,6 +1,6 @@
 # 345: Triage the open brief suggestions
 
-- **Status:** review (secondary task; released by the author 2026-12-09 while 288c waits on 341c) after the agent has refreshed PR 116 (288c S0) first
+- **Status:** done
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 1
@@ -43,7 +43,7 @@ None.
 - **Gotchas:** while refreshing PR 116 I found 288c S0 had overwritten 292c's `results/headline/tables.py`; restored and my file renamed `dry_tables.py`.
 - **Resume:**
 - **Not run:** any study; the tripwire (no file under `model/` touched).
-- **State:** review
+- **State:** done (merged, retired 2026-12-10)
 <!-- progress:end -->
 
 ```

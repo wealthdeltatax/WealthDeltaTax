@@ -1,6 +1,6 @@
 # 343: Review the fund and promise code
 
-- **Status:** review (secondary task; released by the author 2026-12-09 while 288c waits on 341c)
+- **Status:** done
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2
@@ -43,7 +43,7 @@ None.
 - **Gotchas:** none.
 - **Resume:** `gh run list --branch code/343-fund-review`
 - **Not run:** standard-checks, started by the push, not read.
-- **State:** done, waiting for standard-checks
+- **State:** done (merged, retired 2026-12-10)
 <!-- progress:end -->
 
 ## Change report
