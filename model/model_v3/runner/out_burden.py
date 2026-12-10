@@ -42,7 +42,7 @@ def per_path(raw, env, again):
     deep = lambda k, d: {a: (deep(k, b) if isinstance(b, dict) else gate(k, b)) for a, b in d.items()}
     bill, income = raw.base.income_deciles['total_tax'], raw.base.income_deciles['gross_income']
     ctx, out = env.ctx, {x: {} for x in ('M2d', 'M2b', 'M2c', 'M4b', 'M4c')}
-    d = bd.dh1c(env.pack, list(ctx.rec), ctx.mp['parts'], ctx.mp['payer_taxes'], ctx.inc)['bill_pct_income']
+    d = bd.dh1c(env.pack, list(raw.order or ctx.rec), ctx.mp['parts'], ctx.mp['payer_taxes'], ctx.inc)['bill_pct_income']
     out['DH1c'] = {'overall': 100 * bill.sum() / income.sum(), **dict(zip(bd.DECILES, d))}
     for k in HORIZONS:
         lo, hi, fl = raw.lo[k], raw.hi[k], raw.fl

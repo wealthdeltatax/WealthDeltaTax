@@ -20,6 +20,7 @@
  {"brief": "317c", "name": "threshold triggered, 4 steps", "args": ["--lever", "threshold_path={\"path\": \"triggered\", \"w_start\": 10, \"steps\": 4, \"dwell\": 2, \"milestone\": 1, \"floor\": 0}", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
  {"brief": "321c", "name": "S1 spending elasticity 0.7", "args": ["--lever", "effect_spend_elast=0.7", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
  {"brief": "315c", "name": "incidence etb", "args": ["--lever", "incidence=etb"]},
+ {"brief": "354c", "name": "incidence scope nine, etb", "args": ["--lever", "incidence_scope=nine", "--lever", "incidence=etb", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
  {"brief": "312c", "name": "pace carry on, order ascending, pace share", "args": ["--lever", "retirement_order=ascending", "--lever", "retirement_pace=share", "--lever", "pace_carry=on", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
  {"brief": "333c", "name": "T1 shock amplification -0.5", "args": ["--lever", "effect_shock_absorb=-0.5", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
  {"brief": "333c", "name": "S1 spending response -0.2", "args": ["--lever", "effect_spend_share=-0.2", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},

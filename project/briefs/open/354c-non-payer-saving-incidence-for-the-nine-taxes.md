@@ -41,11 +41,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** S1 and S2 as before, then the guru's rework (2026-12-10): main merged (conflicts in `runner.py` both sides kept, `architecture.md` rows summed: `runner.py` 489, Core plus runner 6,231, Total 8,545; tripwire baseline re-pinned once to `653445b4...`, evaluation unchanged, PASS); the one rescale factor 0.927 under `incidence_scope: nine` (`Raw.scale`, stated in the run label under `incidence`; `six` has none, default run byte for byte as before); ledger row N1 updated (the guru had seeded it: now labelled "yes", factor and sizes stated); `test_incidence_nine.py` checks the factor (nine's pounds equal the bill, label, `six` has none); study rerun 48625130642 (2,000 paths, a and b, both methods) read, checks pass; `results/incidence-nine/report.md` rewritten.
+- **Next:** the guru merges, or rules on the deciles the factor leaves off (below).
+- **Decisions:** one factor for all nine taxes and all deciles, computed from the pack (bill sum over the nine's receipts sum), so it is the same under both methods; no per-tax or per-decile split (the author's instruction).
+- **Gotchas:** the factor fixes the mean, not the deciles: median worker D5 reads 99.1% (etb) and 111.5% (proportional); by decile under proportional 84% to 124%, under etb 95% to 104% (`tables.md`). A decile above 100% is the data's disagreement.
+- **Resume:** nothing.
+- **Not run:** no local study run; lever smoke rows run on standard-checks. Local: new tests, budget, rules, burden, runner, arm_switch (partly, timeouts), doc checks, lane plan, tripwire PASS.
+- **State:** done, waiting for standard-checks
 <!-- progress:end -->

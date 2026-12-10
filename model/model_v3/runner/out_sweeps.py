@@ -29,7 +29,7 @@ def per_path(raw, env, again):
         for hz in ('transition', 'short'):
             hi, gate = raw.hi[hz], (lambda v: np.where(raw.ok, v, np.nan)) if hz == 'short' else (lambda v: v)
             out[m, hz] = dict(p3=(ex * (t <= hi[None, :])).sum(axis=0), M2=gate(bd.m2(raw.fl, raw.lo[hz], hi)['overall']),
-                              M4a=gate(bd.m4(yr, hi, raw.inc, env.ctx.bill, env.ctx.income)['M4a']['overall']))
+                              M4a=gate(bd.m4(yr, hi, raw.inc[:yr.shape[1]] / raw.scale, env.ctx.bill, env.ctx.income)['M4a']['overall']))   # 354c: OF1 times the six only: the six's rows, without the nine's factor
     return {'of1': out}
 
 
