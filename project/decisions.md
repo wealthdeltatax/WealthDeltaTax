@@ -1143,3 +1143,7 @@ Headline main promise reading: `backstop` unlimited (the borrowing), `rule` and 
 ## 2026-12-10 Author: capital allocation
 
 Six-tax grouping confirmed (corporation tax, CGT, IHT, stamp duties, business rates, council tax); two levers `effect_alloc_pct` (A) and `effect_deepen_pct` (K), range -10 to 10 like E1, E3 and E4; built after 288c with 342c. 341c: keep waiting for agent 2 (the guru does not read it).
+
+## 2026-12-10 Guru: priority is what 288c needs
+
+288c waits on 341c (agent 2, out of tokens), 350c and 354c. Order: 354c to agent 6 now (346c paused, S1 merged); 350c S1 (driver and dry run) to agent 3 now, S2 after 341c merges so the study runs once under the external anchor; 341c waits for agent 2. Secondary and held: 346c S2, 352c (after 341c and 350c), 353c (agent 4 after 348c), 355c, 342c. Agent 5 stays free for 288c; agent 4 keeps 348c (docs only, no conflict with the gating work).

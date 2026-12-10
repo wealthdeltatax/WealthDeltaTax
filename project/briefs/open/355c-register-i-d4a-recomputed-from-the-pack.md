@@ -1,6 +1,6 @@
 # 355: Register I-D4a recomputed from the pack
 
-- **Status:** ready
+- **Status:** hold (secondary, does not gate 288c)
 - **Agent:** none
 - **Needs:** none
 - **Length:** 1
@@ -42,5 +42,5 @@ None.
 - **Gotchas:**
 - **Resume:**
 - **Not run:**
-- **State:** ready
+- **State:** hold
 <!-- progress:end -->

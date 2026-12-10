@@ -14,7 +14,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent 3 | 350c (The middle path) |  |
 | Agent 4 | 348c (Check the papers against the record) | 353c |
 | Agent 5 | 288c (The headline baseline run and the headline…) |  |
-| Agent 6 | 346c (Split decisions by topic and trim status) | 352c |
+| Agent 6 | 354c (Non-payer saving incidence for the nine ta…) |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 

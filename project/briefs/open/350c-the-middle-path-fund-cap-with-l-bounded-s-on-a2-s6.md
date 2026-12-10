@@ -1,8 +1,8 @@
 # 350: The middle path: fund cap with L* bounded, S on A2 at s 6
 
-- **Status:** hold (starts when 341c merges; gates 288c)
+- **Status:** ready for S1 now (the driver and a tiny dry run under `arm`); S2, the study, waits for 341c and runs under `external` (gates 288c)
 - **Agent:** 3
-- **Needs:** 341c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none; it gates 288c (author, 2026-12-10)
 - **Author/date:** K. Ogata with the guru, 2026-12-09 (follow-up named by 349c)
@@ -16,6 +16,9 @@
 **Author ruling 2026-12-09: the refund promise may fail; failures are minimised and measured, not forbidden.** Every cell runs with `promise_regime: backstop`, `promise_ceiling: unlimited` (339c's government claim) so a refund the fund cannot pay is paid by government borrowing and the size is read. The measure of a setting is the borrowing it needs, in the share of paths and in size (below), alongside how rarely S is short and how bounded L is; "refund unpaid" is no longer the headline. Per cell and situation: share of paths with any borrowing; share of paths by year (years 10, 25, 50, 100, 150, 300); per path the peak year's borrowing (% of GDP), the total borrowed (sum of % of GDP over years and as a multiple of one GDP), the peak outstanding claim, the years it stays outstanding, whether it is repaid from fund surplus by the horizon; each as P10, median, P90 and the worst path; and against two scales (the register's debt interest 3.5% of GDP a year, and the year's replaced-tax revenue D). A setting that borrows rarely and little beats one that never borrows because it holds a huge fund.
 
 Both situations (the regime above on in every cell), `line_growth: cohort`, fixed path, levy N 3, the author's point, 200 paths by three seeds, 300 years, under `line_anchor: external` (341c): S on A2 at s 6; `fund_cap` at 1, 2, 3 and 5 times L*, release `replace` and `rebate`; `l_bound` 1, 2, 3 x GDP; cap flag off for these cells. Compare with the base and with the cap flag on. Report as 349c (S short, S empty, L tops S up, unpaid, L and S over GDP at years 25 to 300, the six and the nine, political failure) and where the release goes. Say which cell keeps S rarely short, L bounded and the political failure no worse than the base, and give one proposed headline fund setting, labelled the guru's.
+
+## Order (guru, 2026-12-10)
+S1 needs no 341c: build the driver, the cells and a tiny dry run (50 paths, 30 years) on main as it is. S2, the study, is dispatched only after 341c merges so it runs under `line_anchor: external`; if 341c has not merged by then, wait: the author does not want it run twice.
 
 ## Stages
 - S1: the driver (no new levers if the three exist; else levers only, default unchanged)
@@ -44,5 +47,5 @@ None.
 - **Gotchas:**
 - **Resume:**
 - **Not run:**
-- **State:** hold
+- **State:** ready
 <!-- progress:end -->

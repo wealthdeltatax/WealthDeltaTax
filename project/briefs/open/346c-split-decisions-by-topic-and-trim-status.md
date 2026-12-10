@@ -1,7 +1,7 @@
 # 346: Split decisions by topic and trim status
 
-- **Status:** ready (S2 released: the guru agrees the list)
-- **Agent:** 6
+- **Status:** hold (paused so agent 6 takes 354c, which gates 288c; S1 merged, S2 released when agent 6 is free)
+- **Agent:** none
 - **Needs:** none
 - **Length:** 2
 - **Asks:** none
@@ -46,5 +46,5 @@ None.
 - **Gotchas:** This brief was on hold until 288c is dispatched (it is not: waiting on 341c and 351c). The author asked for it by name on 2026-12-10, so S1 was done; S2 was not started. Line numbers go stale when entries are added above them.
 - **Resume:** S2 only, on the guru's word; `project/STATUS.md` lines 30 to 291 are the section in question.
 - **Not run:** no model run, nothing under `model/` touched (tripwire not needed). `check_agent_docs.py` and `build_lane_plan.py --check`: both exit 0.
-- **State:** S1 done and merged, S2 released
+- **State:** S1 done and merged; S2 paused
 <!-- progress:end -->

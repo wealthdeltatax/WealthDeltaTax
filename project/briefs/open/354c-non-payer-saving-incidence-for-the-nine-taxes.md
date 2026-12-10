@@ -1,7 +1,7 @@
 # 354: Non-payer saving incidence for the nine taxes
 
-- **Status:** ready
-- **Agent:** none
+- **Status:** ready (gates 288c; first priority for agent 6, author 2026-12-10)
+- **Agent:** 6
 - **Needs:** none
 - **Length:** 2
 - **Asks:** none
