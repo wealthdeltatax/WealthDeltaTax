@@ -51,7 +51,7 @@ Change report
 - Files changed: `results/papers-check/report.md` (new: answer, 14 findings with two references each, coverage by paper, limits); this brief
 - What is different now: a list of every place the papers state something the model work has since changed or bounded, with a proposed action each; no paper, model file or default changed
 - New or changed interfaces: none
-- Acceptance criteria: each paper covered (33 of 33 in the coverage table, 15 with findings, 18 with a stated reason for none); each listed claim has a paper line and a record file and line (checked by script: every line exists and is non-empty); no paper changed (the diff touches only the report and this brief): met
+- Acceptance criteria: each paper covered (33 of 33 in the coverage table, 16 with findings, 17 with a stated reason for none); each listed claim has a paper line and a record file and line (checked by script: every line exists and is non-empty); no paper changed (the diff touches only the report and this brief): met
 - Deviations from the brief: none. Subagents were not used for the comparison (the author asked for none).
 - Risks / follow-ups: coverage is by topic search with the hit lines read in context, not an end-to-end read of 2.3 MB of papers, so a claim that uses none of the topic words can be missed; F12 is a limit (different objects); the five main findings (F1 to F4, F6) all rest on STATUS lines, so a later STATUS edit moves the line numbers
 - Instruction friction: none
