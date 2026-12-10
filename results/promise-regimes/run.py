@@ -92,13 +92,15 @@ def backstop(f, gdp):
 
 
 def capped(f, gdp):
-    paid, dq, lost = (np.asarray(f[k], float) for k in ('claim_paid', 'deferred', 'claim_lost'))
+    paid, dq, lost = (np.asarray(f[k], float) for k in ('claim_admitted', 'deferred', 'claim_lost'))
     avail = paid + dq + lost                                        # the year's claim plus what was deferred into it, as the cap met it
     tot = paid.sum(axis=0) + dq[-1] + lost.sum(axis=0)              # claims to the horizon (paid + still deferred + lost)
     has = tot > 1e-12
     worst = np.where(avail > 1e-12, paid / np.where(avail > 1e-12, avail, 1.0), np.inf).min(axis=0)
+    net = np.maximum(paid - np.asarray(f['unpaid'], float), 0.0)    # 351c: the claim admitted net of the fund failure on it (refc - U1); `paid` is what the cap admits, not what the fund paid
+    worst_net = np.where(avail > 1e-12, net / np.where(avail > 1e-12, avail, 1.0), np.inf).min(axis=0)
     dy = dq > 1e-12
-    return dict(paths_with_claims=int(has.sum()), share_paid=stat((paid.sum(axis=0) / np.where(has, tot, 1.0))[has]), worst_year_share_paid=stat(worst[has & np.isfinite(worst)]), lost_share=stat((lost.sum(axis=0) / np.where(has, tot, 1.0))[has]),
+    return dict(share_admitted_net_of_failure=stat((net.sum(axis=0) / np.where(has, tot, 1.0))[has]), worst_year_share_net_of_failure=stat(worst_net[has & np.isfinite(worst_net)]), paths_with_claims=int(has.sum()), share_paid=stat((paid.sum(axis=0) / np.where(has, tot, 1.0))[has]), worst_year_share_paid=stat(worst[has & np.isfinite(worst)]), lost_share=stat((lost.sum(axis=0) / np.where(has, tot, 1.0))[has]),
                 paths_deferring=int(dy.any(axis=0).sum()), years_deferred=stat(dy.sum(axis=0)[dy.any(axis=0)]), longest_deferral=stat(longest(dy)[dy.any(axis=0)]), peak_deferred_pct_gdp=stat((100 * dq / gdp).max(axis=0)[dy.any(axis=0)]),
                 paths_partly_unpaid=int(((paid < avail - 1e-9).any(axis=0)).sum()))
 
@@ -121,7 +123,7 @@ def point(c, seed, p):
                reserve_mean_pct_gdp=PF.med(res.mean(axis=0)), paused_years=PF.med((np.asarray(hk.PAUSED) & np.asarray(hk.STARTED)).sum(axis=0)), seed_pct=PF.seed_pct(c), x=x)
     if 'gov_draw' in f:
         out['backstop'] = backstop(f, gdp)
-    if 'claim_paid' in f:
+    if 'claim_admitted' in f:
         out['capped'] = capped(f, gdp)
     return out
 
