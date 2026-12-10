@@ -261,8 +261,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "350c (The middle path)" },
-    { id: "3", name: "Agent 3", note: "353c (Reproduce-first diagnostics from the triag…)" },
+    { id: "2", name: "Agent 2", note: "353c (Reproduce-first diagnostics from the triag…), then 350c" },
+    { id: "3", name: "Agent 3", note: "" },
     { id: "4", name: "Agent 4", note: "356c (The pace map under the headline setting)" },
     { id: "5", name: "Agent 5", note: "288c (The headline baseline run and the headline…)" },
     { id: "6", name: "Agent 6", note: "" },
@@ -278,7 +278,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "342c", lane: "G", at: 0, len: 2, st: "hold", t: "The selected-effects point and the combined run (after 288c)", needs: [{ id: "288c" }], why: "288c is the grounded, effects-zero reference with the sweeps around it.", files: "model-specs/selected-effects-point.md, results/final-run/<ru…" },
     { id: "350c", lane: "2", at: 0, len: 2, st: "hold", t: "The middle path: fund cap with L* bounded, S on A2 at s 6", needs: [{ id: "356c" }], why: "349c found no setting with both S rarely short and L bounded: S on A2 at s 6 is the best S (a: unpaid refunds 22 to 8%, b: 1 to 0%, pace unchanged) but L is then 130 times GDP (a) at year 300 with the cap off; the cap flag on bounds L but empties it, brings the six in in 2 years and puts political failure at 100%, and 95 to 99.8% of the release goes to no one.", files: "results/fund-middle-path/ (new), a workflow; model code only…" },
     { id: "352c", lane: "G", at: 0, len: 2, st: "hold", t: "Code hygiene from the triage", needs: [{ id: "350c" }], why: "The small defects the triage kept: the group B and C items.", files: "model/model_v3/core/, tests/, results/dashboard/, levers.jso…" },
-    { id: "353c", lane: "3", at: 0, len: 2, st: "ready", t: "Reproduce-first diagnostics from the triage", needs: [], why: "Entries the triage could not reproduce from a read.", files: "results/triage-diagnostics/ (new)." },
+    { id: "353c", lane: "2", at: 0, len: 2, st: "ready", t: "Reproduce-first diagnostics from the triage", needs: [], why: "Entries the triage could not reproduce from a read.", files: "results/triage-diagnostics/ (new)." },
     { id: "356c", lane: "4", at: 0, len: 2, st: "review", t: "The pace map under the headline setting (not a 75% solve)", needs: [], why: "The council's pace x (23.7 in (a), 49.4 in (b)) was the largest x with 75% political success on the arm as it was.", files: "results/council-scenario/run.py (arguments only), a new work…" }
   ];
   // plan:end
