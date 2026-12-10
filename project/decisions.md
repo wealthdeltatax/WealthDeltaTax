@@ -1135,3 +1135,7 @@ Author: no agent starts subagents, forks or parallel agents; tasks run sequentia
 ## 2026-12-10 Author rulings: promise regime, s_empty, I-D4a, rename, held notes, nine's incidence, 341c
 
 Headline main promise reading: `backstop` unlimited (the borrowing), `rule` and `capped` labelled rows. `s_empty` output id renamed `s_zero_after_refunds` (in 352c). I-D4a recomputed from the pack, 6.14 (355c; no headline number moves, the arm reads the pack). wdt-web rename dropped. Held OpenAI notes OA-20261130-06 to 08 dropped as superseded. Non-payer saving extended to the nine before 288c: 354c, gates 288c (needs: 341c, 350c, 354c). 341c: wait for agent 2. Capital allocation design note: guru writes now.
+
+## 2026-12-10 Guru: capital allocation design note written
+
+`model-specs/capital-allocation-note.md` (read-only): three effects (allocative level A, capital deepening K, ongoing growth G, stress only); the six-tax mapping; the overlap with E1, E3, E4 and M1 and a disjointness rule at 342c's selection step; proposed levers `effect_alloc_pct`, `effect_deepen_pct` (-5 to 5, no evidence), built after 288c with the selected-effects run. Three questions to the author in the note.
