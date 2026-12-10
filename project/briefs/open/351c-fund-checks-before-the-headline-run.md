@@ -41,11 +41,17 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** items 1 to 4: tests, the report `results/code-review/fund-checks.md`, the two renames, B1 to B4, the 339c restatement (no reading changes).
+- **Next:** the guru merges; the tripwire re-pin if the next `standard-checks` asks for one.
+- **Decisions:** the P10 output line id `s_empty` is kept (output contract); the renames are in the waterfall, its drivers and tests only.
+- **Gotchas:** screening, boundary, headline-cases and l-diagnostics drivers read the flag keys; they are renamed too.
+- **Resume:** read `standard-checks` on PR 125.
+- **Not run:** nothing run locally (AGENTS rule 1).
+- **State:** review
 <!-- progress:end -->
+
+## Change report
+**Done.** Items 1 and 2 have a test and an answer (safe return gross, `o` once; outflow identity holds with the planned and extra draws, which `R` omits). 339c `share_paid` restated net of the fund failure: no reading changes. `s_empty` and `claim_paid` renamed `s_zero_after_refunds` and `claim_admitted`. B1 to B4 fixed with a test each.
+**Outside Touches.** `model-specs/architecture.md` (budget rows), the `fund-checks` workflow and driver, the study drivers and `out_revenue.py` that read the renamed keys, `results/promise-regimes/run.py` (net share).
+**Not decided.** The rename of the output line id `s_empty`; whether `R` should carry the planned and extra draws.
+**Verdict: NEEDS THE AUTHOR** (files outside Touches).

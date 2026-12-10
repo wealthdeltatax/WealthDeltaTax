@@ -57,10 +57,10 @@ def test_case_2_s_below_target_is_refilled_before_l_and_l_tops_it_up_only_for_th
     assert at(h, 'S', 0) == 12 and at(h, 'dL_S', 0) == 6 and at(h, 'L', 0) == 8 and yr(h, 'l_tops_s') == 1 and yr(h, 's_below') == 0 and yr(h, 'l_below') == 1
 
 
-def test_case_3_s_empty_l_pays_refunds_a_flag_then_residual_restores_s_before_l():
+def test_case_3_s_zero_after_refunds_l_pays_refunds_a_flag_then_residual_restores_s_before_l():
     f = run([10, 6], [6, 0], S0=0.0, L0=12.0)
     assert at(f, 'paidL', 0) == 6 and at(f, 'dL_refund', 0) == 6 and at(f, 'unpaid', 0) == 0      # L pays the refunds: a dated flag, not a failure
-    assert yr(f, 's_empty') == 1 and yr(f, 'l_backstop') == 1 and yr(f, 'refund_unpaid') == 0
+    assert yr(f, 's_zero_after_refunds') == 1 and yr(f, 'l_backstop') == 1 and yr(f, 'refund_unpaid') == 0
     assert at(f, 'S', 0) == 12 and at(f, 'L', 0) == 4 and at(f, 'dL_S', 0) == 2                   # cash 10 to S first, L tops the last 2 up
     assert at(f, 'dL_refund', 1) == 0 and at(f, 'S', 1) == 12 and at(f, 'L', 1) == 10             # year 2: no refunds from L; the cash 6 refills L (S is already at target)
 
