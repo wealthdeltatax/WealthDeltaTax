@@ -50,5 +50,5 @@ for k, rs in cells.items():
     L.append(f"| {c['a']} s {c['s']:g} | {c['cap']} | {c['fc'] or 'off'} | {c['use'] or '-'} | {c['lb']} | {f(share(rs, 's_below'))} | {f(share(rs, 's_zero_after_refunds'))} | {f(share(rs, 'l_tops_s'))} | {100 * (ry > 0).mean():.1f} | {100 * nb / P:.1f} | "
              f"{f(by(25))} / {f(by(100))} | {f(bm('peak_year_pct_gdp', 'median'), 2)} / {f(bw('peak_year_pct_gdp'), 2)} | {f(bm('total_gdp_multiple', 'median'), 2)} | {sum(x['repaid_by_horizon'] for x in b)} of {nb} | {' / '.join(Lg)} | "
              f"{yr(rs, 'y6')} | {yr(rs, 'y9')} | {100 * (pol > 0).mean():.1f} | {f(med(rel), 0)} |")
-open(f"{out}/tables_{meta['situation']}_x{meta.get('x') or 'solved'}.md", 'w').write('\n'.join(L) + '\n')
+open(f"{out}/tables_{meta['situation']}_x{meta.get('x') or 'solved'}{'' if meta.get('net', 3.0) == 3.0 else '_N%g' % meta['net']}.md", 'w').write('\n'.join(L) + '\n')
 print('\n'.join(L))

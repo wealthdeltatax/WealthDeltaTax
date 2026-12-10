@@ -40,11 +40,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
-- **Resume:** none.
-- **Not run:** everything.
-- **State:** ready
+- **Done:** S1: part 1 driver `results/council-scenario/pace_map_tranche.py` (356c's `map_row` with the levy set to the tranche, carry on; `--net 0` is the neutral check against the stored 356c row) and its tables script; a `TRANCHE` hook in `run.py` that is off by default; part 2 through 350c's driver with `--net` and `--cells rank` (defaults unchanged); workflows `pace-map-tranche.yml` and `fund-check-tranche.yml`.
+- **Next:** read the dry run; S2: the full map and the fund check, `results/council-scenario/pace-map-tranche.md` and `.csv`, the change report.
+- **Decisions:** `pace_carry` is on in part 1 (350c's setting; 356c's map had it off and did not say so); the neutral check is the constant-levy row at x 10, seed 20261118, both situations, against the stored `pace_map.csv`.
+- **Gotchas:** none yet.
+- **Resume:** dry run.
+- **Not run:** the full map and the fund check.
+- **State:** underway
 <!-- progress:end -->
