@@ -50,4 +50,4 @@ Command: `python -I results/rate-trace/trace.py --paths 200` (235c, unchanged).
 
 ## Not done
 - `f1_household.py check` (stored file missing); the M1a spikes (item 1); the route of item 4; which rows of `growth_by_decade.csv` differ (item 5).
-- Items 1 to 3 at 200 paths for item 3 (it used the `quick` size's 50 tornado paths).
+- Item 3 at more than the 50 tornado paths of the `quick` size.
