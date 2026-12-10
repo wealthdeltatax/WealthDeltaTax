@@ -1139,3 +1139,7 @@ Headline main promise reading: `backstop` unlimited (the borrowing), `rule` and 
 ## 2026-12-10 Guru: capital allocation design note written
 
 `model-specs/capital-allocation-note.md` (read-only): three effects (allocative level A, capital deepening K, ongoing growth G, stress only); the six-tax mapping; the overlap with E1, E3, E4 and M1 and a disjointness rule at 342c's selection step; proposed levers `effect_alloc_pct`, `effect_deepen_pct` (-5 to 5, no evidence), built after 288c with the selected-effects run. Three questions to the author in the note.
+
+## 2026-12-10 Author: capital allocation
+
+Six-tax grouping confirmed (corporation tax, CGT, IHT, stamp duties, business rates, council tax); two levers `effect_alloc_pct` (A) and `effect_deepen_pct` (K), range -10 to 10 like E1, E3 and E4; built after 288c with 342c. 341c: keep waiting for agent 2 (the guru does not read it).

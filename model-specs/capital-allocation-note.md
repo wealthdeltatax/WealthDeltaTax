@@ -30,13 +30,16 @@ The net effect is the change in effective marginal wedges after WDT and the levy
 ## 4. Proposed treatment (for the author)
 1. **Keep E1 to E4 as they are** (a generic sweep, source-agnostic) and add **no new default**. Add the channel as **two labelled levers, `effect_alloc_pct` (A) and `effect_deepen_pct` (K)**, each a ramped level gain (the same `effect_ramp_years` 20), pass-through as E3's rule (asset pass times capital share), K only through the capital stock path (a level on output with a larger capital share), G not a lever (a stress case is E2 run as a labelled row).
 2. **Carve the overlap at the selection step, not in the code:** 342c's selection sheet carries a mechanism column; where A is set non-zero the sheet requires E4 and E3 to exclude the lock-in and transaction part (their selected value is the remainder), or A is left at zero. Never both on for the same gain. A short test that A, E3 and E4 together are refused unless the sheet marks them as disjoint.
-3. **Sign:** swept both ways (annual accrual on illiquid assets and a delayed refund could lower allocation): A and K from -5 to 5 percent as a first range, no evidence; the note's one defensible anchor is that the gain is not 1 to 10% by evidence.
+3. **Sign:** swept both ways (annual accrual on illiquid assets and a delayed refund could lower allocation): A and K from -10 to 10 percent as a first range (the author, 2026-12-10: the same as E1, E3 and E4), no evidence; the note's one defensible anchor is that the gain is not 1 to 10% by evidence.
 4. **Not before 288c reads:** the capital-allocation levers are added in a brief after 288c, with the selected-effects run (342c), not before.
 
 ## 5. What a brief would be (not written; the author decides)
 **Length 1 to 2 (code).** The two levers and their tests and smoke rows, the overlap refusal, a spec section in `effects.md`, a register row each, a sweep on both sides, the break-even against the grounded point. Check the six-tax mapping above against the author's grouping first (the note's list is the retired six of `model-specs/`; remap if different).
 
-## 6. Questions for the author
+## 6. Author's answers (2026-12-10)
+The six-tax grouping is right; two levers, A and K; first range -10 to 10 percent. Built after 288c with the selected-effects run (342c).
+
+## Questions asked
 1. Is the six-tax grouping above right (corporation tax, CGT, IHT, stamp duties, business rates, council tax)?
 2. Two levers A and K, or A only (K left to E3 and M1)?
 3. Is the first range of -5 to 5 percent acceptable as a sweep with no evidence?
