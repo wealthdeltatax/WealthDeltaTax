@@ -37,11 +37,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** hold
+- **Done:** S1. `project/decisions-index.md`: 367 dated entries of `decisions.md` listed once each under 11 topics (pace, fund, promise, levy, headline, effects, data, runs, repo, research, process), each with a one-line summary and its line number (as of `b5da15d8`). Counted by script: 367 entries in the digest, 367 in the index, same set of lines, no repeats. `git diff -- project/decisions.md` is empty. S2 proposal written at the end of the index (which STATUS sections are history).
+- **Next:** the guru agrees or changes the S2 list; then S2: move STATUS "Recently done" lines 46 to 291 (2026-12-07 and older) unchanged to `project/status-archive.md`, add a pointer, refresh "Last updated", rerun the checks.
+- **Decisions:** "Dated entry" means a line that opens with a date, not only the 183 `##` headings: the digest also holds dated `- ` bullets (2026-12-03 to 2026-12-06) and dated paragraphs (2026-11-22 to 2026-12-10), 367 in all. One primary topic per entry. Topics were assigned by keywords in the entry's head, so some placements are arguable; the guru can move a line. Brief header (Status hold, Agent none) left as is.
+- **Gotchas:** This brief was on hold until 288c is dispatched (it is not: waiting on 341c and 351c). The author asked for it by name on 2026-12-10, so S1 was done; S2 was not started. Line numbers go stale when entries are added above them.
+- **Resume:** S2 only, on the guru's word; `project/STATUS.md` lines 30 to 291 are the section in question.
+- **Not run:** no model run, nothing under `model/` touched (tripwire not needed). `check_agent_docs.py` and `build_lane_plan.py --check`: both exit 0.
+- **State:** S1 done, S2 waiting for the guru's agreement
 <!-- progress:end -->
