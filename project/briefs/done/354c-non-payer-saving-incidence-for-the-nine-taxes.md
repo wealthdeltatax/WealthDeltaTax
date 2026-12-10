@@ -1,6 +1,6 @@
 # 354: Non-payer saving incidence for the nine taxes
 
-- **Status:** underway (agent 6 keeps it, author 2026-12-10; PR 130 conflicts with main, merge main first; the rescale ruling is to build)
+- **Status:** done (PR 130 merged 2026-12-10)
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 2
@@ -47,5 +47,5 @@ None.
 - **Gotchas:** the factor fixes the mean, not the deciles: median worker D5 reads 99.1% (etb) and 111.5% (proportional); by decile under proportional 84% to 124%, under etb 95% to 104% (`tables.md`). A decile above 100% is the data's disagreement.
 - **Resume:** nothing.
 - **Not run:** no local study run; lever smoke rows run on standard-checks. Local: new tests, budget, rules, burden, runner, arm_switch (partly, timeouts), doc checks, lane plan, tripwire PASS.
-- **State:** done, waiting for standard-checks
+- **State:** done, merged (PR 130)
 <!-- progress:end -->
