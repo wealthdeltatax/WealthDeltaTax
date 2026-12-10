@@ -31,8 +31,8 @@ def share(rs, ev):
     return 100.0 * sum(sum(r['events'][ev]['years']) for r in rs) / n if n else None
 
 
-L = [f"# 350c: the middle path, situation {meta['situation']} (commit {meta['commit']}, {meta['paths']} paths x {len(meta['seeds'])} seeds, {meta['horizon']} years, regime {meta.get('regime')}, smoke {meta['smoke']})", '',
-     '| S | cap flag | fund_cap | use | l_bound | S short % py | S zero after refunds % py | L tops S % py | refund unpaid % paths | borrowing % paths | borrowing y25 / y100 % paths | peak % GDP med / worst | total GDP multiple med | repaid by horizon | L % GDP y25 / y100 / last | six | nine | political % paths | release to no one (% GDP-years, med) |',
+L = [f"# 350c: the middle path, situation {meta['situation']}, x {meta.get('x') or 'solved'}, anchor {meta.get('anchor')} (commit {meta['commit']}, {meta['paths']} paths x {len(meta['seeds'])} seeds, {meta['horizon']} years, regime {meta.get('regime')}, smoke {meta['smoke']})", '',
+     '| S | cap flag | fund_cap | use | l_bound | S short % py | S zero after refunds % py | L tops S % py | refund unpaid % paths | borrowing % paths | borrowing y25 / y100 % paths | peak % GDP med / worst | total GDP multiple med | repaid by horizon | L % GDP y25 / y100 / last | six | nine | political % paths | rebate + surplus release (% GDP-years, med) |',
      '|---|---|---|---|---|---:|---:|---:|---:|---:|---|---|---:|---|---|---|---|---:|---:|']
 for k, rs in cells.items():
     c = rs[0]['cell']
@@ -50,5 +50,5 @@ for k, rs in cells.items():
     L.append(f"| {c['a']} s {c['s']:g} | {c['cap']} | {c['fc'] or 'off'} | {c['use'] or '-'} | {c['lb']} | {f(share(rs, 's_below'))} | {f(share(rs, 's_zero_after_refunds'))} | {f(share(rs, 'l_tops_s'))} | {100 * (ry > 0).mean():.1f} | {100 * nb / P:.1f} | "
              f"{f(by(25))} / {f(by(100))} | {f(bm('peak_year_pct_gdp', 'median'), 2)} / {f(bw('peak_year_pct_gdp'), 2)} | {f(bm('total_gdp_multiple', 'median'), 2)} | {sum(x['repaid_by_horizon'] for x in b)} of {nb} | {' / '.join(Lg)} | "
              f"{yr(rs, 'y6')} | {yr(rs, 'y9')} | {100 * (pol > 0).mean():.1f} | {f(med(rel), 0)} |")
-open(f"{out}/tables_{meta['situation']}.md", 'w').write('\n'.join(L) + '\n')
+open(f"{out}/tables_{meta['situation']}_x{meta.get('x') or 'solved'}.md", 'w').write('\n'.join(L) + '\n')
 print('\n'.join(L))

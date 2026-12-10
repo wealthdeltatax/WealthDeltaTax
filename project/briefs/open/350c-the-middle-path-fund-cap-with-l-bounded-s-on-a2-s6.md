@@ -43,11 +43,24 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1: `results/fund-middle-path/run.py` (28 cells: 24 middle-path and 4 comparisons, backstop unlimited in every cell, borrowing recorded), `tables.py`, the workflow `fund-middle-path.yml`; no new lever.
-- **Next:** read the dry run; S2 (the study, the report) only after 341c merges.
-- **Decisions:** the cap flag is off in the 24 cells (E0); the four comparisons are the base, A2 s 6 alone, with the cap flag on, and with the cap flag on and l_bound 2.
-- **Gotchas:** the arm's own wealth anchor until 341c merges, so the dry run says nothing about results.
-- **Resume:** dry run on PR; then wait for 341c.
-- **Not run:** the study.
-- **State:** S1 merged; S2 released (356c merged), x = 5, 10, 20, 30
+- **Done:** S1 (merged). S2: study run 48642742131 at 045880d8 (8 jobs, a and b at x 5, 10, 20, 30, `line_anchor: external`, 672 cell runs, 0 failed); read from the job logs; `results/fund-middle-path/report.md` and the eight `tables_*_x*.md`.
+- **Next:** the guru reads the report: no cell keeps S rarely short, L bounded and political failure no worse than the base; proposal (the guru's call): A2 s 6 alone, which does not bound L. Author decision on unbounded L against the replacement stalling.
+- **Decisions:** x is swept (5, 10, 20, 30), not picked; test for "rarely short" S short at most 5% of path-years, "bounded" L at most 300% of GDP at year 100 and the last year, "no worse" political failure at most the base's at the same x (all mine, in the report).
+- **Gotchas:** the artifact host is blocked, so the tables are the printed text of each job's Tables step (not sha-verified); the study's print list named `tables_{a,b}_x5.md` but the files are `x5.0.md`, so only the log copies exist outside the artifacts; seeds pooled, no per-seed spread read; S and L over GDP at years 50, 150, 200 and the borrowing P10 and P90 are in `runs.jsonl` only.
+- **Resume:** nothing to resume; follow-ups in the change report.
+- **Not run:** the headline run; a rerun (the run is not in doubt).
+- **State:** S2 done (read); awaiting the guru
 <!-- progress:end -->
+
+## Change report
+- Task: 350c S2: the middle path under `line_anchor: external`, swept over x = 5, 10, 20, 30
+- Files changed: `results/fund-middle-path/run.py` (`--x`, external anchor), `tables.py` (x in the file name and header; a column label corrected), `.github/workflows/fund-middle-path.yml` (matrix over situation and x), `results/fund-middle-path/report.md` and `tables_{a,b}_x{5,10,20,30}.md` (new); this brief
+- What is different now: the study of the 24 middle-path cells and four comparisons is run for both situations at four x; the report answers the brief's question: no cell meets all three conditions; a proposal labelled the guru's
+- New or changed interfaces: none in `model/`; no lever; the driver takes `--x` (omitted: the S1 solved x and the arm's anchor)
+- Acceptance criteria: a table of the cells for both situations with run id, brief and commit: met (each table file carries run 48642742131, brief 350c, commit 045880d8); a default run unchanged: met (no change under `model/`); the tripwire holds: `standard-checks` on the PR, started, not read
+- Deviations from the brief: the tables hold L over GDP at years 25, 100 and 300 only, not the series at 50, 150 and 200, and no P10 or P90 of the borrowing, because the artifacts could not be downloaded (in `runs.jsonl`); seeds pooled, no per-seed spread read
+- Risks / follow-ups: the `replace` cells behave like the cap flag on whatever c, `l_bound` and x (L 0, political failure 100%) and I did not trace why; the printed column "release to no one" was mislabelled in the run (value is rebate plus surplus release; label fixed in `tables.py`, not rerun); an unbounded L under the proposal is the author's call
+- Instruction friction: the study caller's `print` list must use the name the driver writes (`x5.0` from a float `--x`); a per-job table was readable only from the log
+- Verification: `python3 -I project/tools/check_agent_docs.py` rc 0 and `build_lane_plan.py --check` rc 0 locally; the study's numbers were read from the printed tables and the report's figures checked against them
+- Overview sections likely needing an update: none
+- Commit / branch: code/350-middle-path-study, PR below
