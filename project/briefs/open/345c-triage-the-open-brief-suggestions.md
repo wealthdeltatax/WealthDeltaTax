@@ -1,6 +1,6 @@
 # 345: Triage the open brief suggestions
 
-- **Status:** ready (secondary task; released by the author 2026-12-09 while 288c waits on 341c) after the agent has refreshed PR 116 (288c S0) first
+- **Status:** review (secondary task; released by the author 2026-12-09 while 288c waits on 341c) after the agent has refreshed PR 116 (288c S0) first
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 1
@@ -37,11 +37,25 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
+- **Done:** S1 and S2. `project/suggestions-triage.md`: every open entry (25 entries, 5 side-notes, the template) has a finding, evidence and a proposed status; the keep entries are grouped A to E. `project/brief-suggestions.md` unchanged.
+- **Next:** the guru reads the triage and sets the statuses; 288c S0 is on PR 116 (refreshed against main first, as the brief asked).
+- **Decisions:** the brief counted 29 entries; the file has 25 titled entries, the template and 5 dated side-notes. Nothing reproduced by a study run; evidence is reads and short commands only.
+- **Gotchas:** while refreshing PR 116 I found 288c S0 had overwritten 292c's `results/headline/tables.py`; restored and my file renamed `dry_tables.py`.
 - **Resume:**
-- **Not run:**
-- **State:** ready
+- **Not run:** any study; the tripwire (no file under `model/` touched).
+- **State:** review
 <!-- progress:end -->
+
+```
+Change report
+- Task: 345c, triage the open brief suggestions
+- Files changed: project/suggestions-triage.md (new); this brief
+- What is different now: each open suggestion has a finding and a proposed status; 9 are proposed for drop, 2 for folding, 4 are author decisions, the rest kept in five groups.
+- New or changed interfaces: none
+- Acceptance criteria: all open entries have a finding and a proposed status with evidence: met; the suggestions file unchanged: met (git diff)
+- Deviations from the brief: entry count 25 + 5 side-notes + template, not 29; entries 6, 9, 16, 18c, 18d not reproduced (marked keep, group D)
+- Risks / follow-ups: the drop of 22 and 18 rests on 341c and 334c superseding them; the guru confirms
+- Instruction friction: the brief asks to refresh PR 116 first; main had moved and the 288c brief conflicted: resolved by keeping the guru's text and my notes below it
+- Verification: test_budget (3 passed); capped_fund call on main; greps quoted in the table; check_agent_docs run
+- Commit / branch: code/345-triage
+```
