@@ -2,6 +2,32 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-11: 288c scope, S1 instruction; 360c
+- Author: the x by N grid gives full headline outcomes, lever ribbons run around the labelled reference (x and N their own ribbons); wire `o` and s, other unwired levers wired from stored solves if cheap or labelled skipped. 288c S1 instruction written in the brief (return route for outputs, flow identity, point record, with-death line, borrowing and M17). 360c (agent 4): trace the `fund_cap` `replace` cells, read-only; 288c labels those ribbon rows after its verdict.
+
+## 2026-12-10 (night): year-300 wealth/GDP and the death line
+- Author follows the guru: the year-300 wealth/GDP path is a labelled mechanical extrapolation (mean reversion later as a swept lever if wanted); the with-death reading (M5d, second line on O5 and O8) goes into 288c S1. 359c runs on agent 3.
+
+## 2026-12-10 (night): audit rulings on the levy, x and the fund
+- Author: the corporate levy at the point is `tranche` (the type he chose as most representative); its net rate (N1, N2, N3) is a council parameter and is swept, with the constant 2.82% as comparator. x is a council parameter and is swept; the point's x and N are labelled reference settings, not chosen values: the model shows the space the council works in. Consequence: the 356c pace map (constant 2.82%) and the 350c fund study (N3 only) do not cover the tranche grid; x by N has to be mapped.
+- Fund setting: the guru picks the option the evidence supports (A2 s 6, cap off), labelled a choice; the fund cap stays a swept row. Year-300 wealth/GDP and in-life-only M5 and M8: explained to the author, ruling pending.
+
+## 2026-12-10 (night): 350c merged, the middle path does not work; the audit is next
+- 350c S2 (agent 2, PR 137; 672 cell runs, x 5, 10, 20, 30, a and b, external anchor, backstop unlimited): no cell keeps S rarely short, L bounded and political failure no worse than the base at any x. Every `fund_cap` `replace` cell behaves like the cap flag on (L 0, six in 1 to 9 years, political failure 100%); `rebate` bounds L (c 1: 13% of GDP at year 100 in a) but stops the replacement (six and nine never finish at c 1), political failure 93.5 to 100% (a), 62.5 to 100% (b). `l_bound` changes little. x moves the base far more than any fund setting: base political failure 0, 6, 46, 71% (a), 0, 0.2, 32, 58% (b).
+- Guru proposal: A2 s 6, no cap, no `l_bound`, cap flag off, at every x: failure within 0.7 points of the base or 1 to 6 points below at x 20 and 30, borrowing smaller than the base (a x 30: 14.8% of paths against 35.7%). It does not bound L. Author ruling wanted: accept an unbounded L (14 to 44 times GDP at year 100 at x 5) as a labelled stress, or choose the failing bounded cells. Unexplained: why `replace` cells end with L 0 whatever c (read `fund-cap.md`); seeds are pooled, no spread read.
+
+## 2026-12-10 (late): x is swept; 350c S2 released
+- Author: x is a council parameter, shown as a whole curve, not picked. 350c S2 runs every fund cell at x = 5, 10, 20, 30 under the external anchor and names the x its proposed setting holds at; 288c carries x as an axis and the point needs a labelled reference x (author rules after 350c). The 288c pre-release audit waits until 350c is merged. 350c Needs cleared (356c merged); 288c Needs 350c.
+
+## 2026-12-10: 356c pace map and 353c diagnostics merged
+- 356c (agent 4, PR 135): `results/council-scenario/pace-map.md`, under external anchor, cohort growth, backstop unlimited, horizon 300, two seeds of 1,000 paths. Political failure rises with x: (a) 5% at x10, 23% x15, 47% x20, 66% x25, 73% x30; (b) 7% x15, 29% x20, 49% x25, 57% x30. Under 50% at x about 20.7 (a) and 25.5 (b); under 25% at about 15.5 (a), 19 (b). Six median years: (a) 86.5 at x10, 45 at x20, 35 at x30; (b) 70, 35, 28. The nine never finish in 44% (a) and 7% (b) at x30. Fund failure and unpaid refund are 0 everywhere (backstop); the government draw is in 3.5% (a) and 0.9% (b) of paths at x30, peak about 1.5 to 1.8% of GDP. Old x (23.7 a, 49.4 b) is about 61% and 85% failure. No x chosen: the author picks.
+- 353c (agent 3, PRs 134, 136): items 1, 2, 3, 5 of the 345c triage not reproduced or low value, dropped; item 4 (household arm not neutral to added zero-wealth adults) reproduces, kept, conditional on population work. Statuses applied in `project/brief-suggestions.md`.
+- 288c now waits only on 350c S2 (agent 2, runs once under the map's x).
+
+## 2026-12-10: 354c merged (nine-tax non-payer saving); OpenAI notes 05 and 06 recorded
+- 354c (agent 6, PR 130): `incidence_scope: six|nine`; non-payer saving now covers income tax, NICs and VAT; rescaled to the household bill (one factor 0.927; the nine's receipts £24,924 a household against the pack's £23,106). Median worker D5 saving 99.1% (etb) or 111.5% (proportional); by decile etb 95 to 104%, proportional 84 to 124%. `six` default is byte for byte unchanged; nine retired by year 100 in 55% (a) and 96% (b) of paths. Tripwire re-pinned; 288c no longer needs 354c.
+- OA-20261210-05 and -06 (288c release gate, devil's advocate): keep the three gates (350c, 356c now); added the checks and limits to 288c's pre-release audit; no new study. Author rulings still wanted before release: (b) wealth/GDP at year 300 as labelled extrapolation or mean reversion; in-life-only M5 and M8 for the first run.
+
 ## 2026-12-06 (night): rough-run folded into standard-checks (302c)
 - Finding: `rough-run` (`run.py --size rough`: 20 paths, one grid point, level1 and map) is a manual dispatch the agent waits for; its job takes 27 to 61 seconds, always passed in the five runs read; it runs only default levers, so it does not exercise a brief's new lever; its second dispatch cancels `standard-checks` on the branch, which is why runs read cancelled.
 - 302c (agent 2): the rough run becomes a step of `standard-checks`; `run.py --lever name=value`; a committed `lever_smoke.json` with a 2-path run of each non-default lever. When it merges the guru edits `AGENTS.md` Finishing and Tests (nobody dispatches or waits for `rough-run`), the handover, the brief template and the code guide.
@@ -1113,3 +1139,71 @@ Merged on green `standard-checks`: 320c PR 115, 339c PR 119 (PR 117 closed as su
 ## 2026-12-09 Author: the refund promise may fail; measure the borrowing instead
 
 The requirement that the refund never fails is dropped as a hard constraint. Failures are allowed, minimised, and measured: the government borrowing needed to cover them and the share of scenarios in which it is needed, to gauge the magnitude. Implementation needs no new lever: 339c's `promise_regime: backstop` unlimited already books the claim (`gov_claim`). 350c ranks fund settings by it (share of paths, peak year, total, peak outstanding claim, repaid or not, against debt interest 3.5% of GDP and the replaced revenue D); 288c reports it for the point, the fans, the ribbons and the cube, and S0 checks the writer's contract carries the series. 'Refund unpaid' stays as a secondary count. This changes tier 1 (broken promise as a hard constraint) to a measured magnitude; the 339c finding to read beside it: backstop without a ceiling draws in 26.3% of (a) paths at N1 (peak ~3% of GDP, worst 21.8%), unrepaid at the horizon in 12.6%.
+
+## 2026-12-10 Guru: 343c, 345c merged and retired; 288c S0 merged; 351c gates 288c
+
+343c (PR 121), 345c (PR 122) and 288c S0 (PR 116) merged on green standard-checks; tripwire and budget hold on main. 288c's S0 is in; the brief stays open for S1. 343c: B1 to B4 (none on a default path) and claims C1 to C6; 345c: statuses applied to `brief-suggestions.md` (the proposed drops and folds, the kept ones marked briefed 352c or 353c). 351c (agent 3) settles the questions that could change what the fund figures mean before the one run: the safe return gross or net (18d), the fund outflow identity (C5), what the 339c share_paid and the s_empty flag measure (C3, C4), and fixes B1 to B4; 288c's Needs are 341c and 351c. 352c (hygiene) and 353c (reproduce-first diagnostics) held until 288c is dispatched. 344c (agent 6) and 341c (agent 2) not yet pushed.
+
+## 2026-12-10 Guru: 344c merged and retired; 350c gates 288c; register refreshed
+
+344c (PR 124, a read-only review; its branch conflicted only in the suggestions file, resolved by union and pushed) merged and retired: 15 mismatches (M1 to M15), `levers.csv` names only the register's rows (20 keys had none), two keys with no reader. The guru refreshed `lever-register.md`: default retirement order and pace, stale statuses (313c, 319c, 320c, 349c), signed effect ranges, rows for the merged levers; the opening reserve and pace x marked as driver settings. Author: 350c gates 288c, which now needs 341c, 350c and 351c. 288c S1 adds the levers-record test.
+
+2026-12-10: secondary briefs released to the free agents: 348c (papers against the record) to agent 4, 347c (results and notes index) to agent 5. 346c, 352c, 353c stay held. 341c (agent 2, out of tokens, draft PR 123 green) and 351c (agent 3, PR 125 checks running) not merged.
+
+## 2026-12-10 Author rule: agents do not create subagents; guru: 351c, 347c, 346c S1 merged and retired
+
+Author: no agent starts subagents, forks or parallel agents; tasks run sequentially (agent 4 tried). Added to `AGENTS.md` (Rules for all) and `project/agents/agent-code.md`. 351c (PR 125): the safe return is gross, `o` charged once; no double count; the outflow identity closes and the `R` view omits the planned and extra draws; no 339c reading changes; B1 to B4 fixed; the flag renamed `s_zero_after_refunds`. 347c (PR 126) and 346c S1 (PR 127) merged; 346c stays open for S2 (STATUS trim), waiting on the guru's word. 288c Needs 341c and 350c only. 341c: S2 built, its study run started and not read (agent 2 out of tokens, draft PR 123): the guru or another agent reads it.
+
+## 2026-12-10 Author: assignments
+
+350c agent 3, after 341c (it gates 288c); 288c agent 5 after 350c (agent 5 kept free for it); 348c agent 4; 346c agent 6 (S2 released: STATUS entries dated 2026-12-07 and older to `status-archive.md`); housekeeping briefs: 352c (agent 6, after 341c: the code hygiene) and 353c (agent 4, after 348c: the reproduce-first diagnostics). Agent 2 is out of tokens, so 341c's study is read by whoever picks it up; the author expects it soon.
+
+## 2026-12-10 Author rulings: promise regime, s_empty, I-D4a, rename, held notes, nine's incidence, 341c
+
+Headline main promise reading: `backstop` unlimited (the borrowing), `rule` and `capped` labelled rows. `s_empty` output id renamed `s_zero_after_refunds` (in 352c). I-D4a recomputed from the pack, 6.14 (355c; no headline number moves, the arm reads the pack). wdt-web rename dropped. Held OpenAI notes OA-20261130-06 to 08 dropped as superseded. Non-payer saving extended to the nine before 288c: 354c, gates 288c (needs: 341c, 350c, 354c). 341c: wait for agent 2. Capital allocation design note: guru writes now.
+
+## 2026-12-10 Guru: capital allocation design note written
+
+`model-specs/capital-allocation-note.md` (read-only): three effects (allocative level A, capital deepening K, ongoing growth G, stress only); the six-tax mapping; the overlap with E1, E3, E4 and M1 and a disjointness rule at 342c's selection step; proposed levers `effect_alloc_pct`, `effect_deepen_pct` (-5 to 5, no evidence), built after 288c with the selected-effects run. Three questions to the author in the note.
+
+## 2026-12-10 Author: capital allocation
+
+Six-tax grouping confirmed (corporation tax, CGT, IHT, stamp duties, business rates, council tax); two levers `effect_alloc_pct` (A) and `effect_deepen_pct` (K), range -10 to 10 like E1, E3 and E4; built after 288c with 342c. 341c: keep waiting for agent 2 (the guru does not read it).
+
+## 2026-12-10 Guru: priority is what 288c needs
+
+288c waits on 341c (agent 2, out of tokens), 350c and 354c. Order: 354c to agent 6 now (346c paused, S1 merged); 350c S1 (driver and dry run) to agent 3 now, S2 after 341c merges so the study runs once under the external anchor; 341c waits for agent 2. Secondary and held: 346c S2, 352c (after 341c and 350c), 353c (agent 4 after 348c), 355c, 342c. Agent 5 stays free for 288c; agent 4 keeps 348c (docs only, no conflict with the gating work).
+
+## 2026-12-10 Guru: 341c and 348c merged and retired; 350c S1 merged; 356c written
+
+Merged on green: 341c (PR 123), 350c S1 (PR 128), 348c (PR 129); main checked (tripwire, budget, documents). 341c: `line_anchor: external` removes the compounding (wealth over GDP at year 300 from 504 to 21 to 36 times (a); (b) 5,019 to 148 to 297 times, still not credible: a bounded ratio needs a mean reversion of wealth to GDP, out of scope, the author may ask); the nine take 6 to 9 years longer in (a) and 33 to 59 in (b); the nine never finish in 44 to 47% of (a) paths; political failure 57 to 60% (a), 83 to 87% (b) at the old x. The b nine is not settled by three seeds (spread 10 to 36 years). 348c: 14 findings, five paper claims contradicted or bounded by the model runs (the mechanism never fails; SRR at year 3; replacement within a decade of LRR fill; growth premium fills the reserve; a working majority gets a stake once the dividend flows), two factual updates (taxed population; a higher start threshold and refund cover), most actions are 'add a limit'; the bridge note is the author's decision. 356c: re-solve x under `external` and `cohort` before 350c S2 and 288c (the 75% political-success rule unchanged); 288c Needs 350c, 354c, 356c; 350c S2 Needs 356c.
+
+## 2026-12-10 Author: the 75% rule is no longer important; 356c becomes a pace map
+
+The pace is not solved to 75% political success (that line was already retired as a pass line, 2026-12-06). 356c is now the pace map under `external`, `cohort` and the backstop: the curve of every outcome by x, borrowing included, both situations and seeds; the author picks the headline x by reading it. The old x stays as a labelled row. 288c and 350c S2 wait on the map.
+
+## 2026-12-10 Author: the nine taxes stand; the leftover is stated
+
+The author trusts the earlier judgement: the six (corporation tax, CGT, IHT, stamp duties, business rates, council tax) double-count with WDT and go first; income tax, NICs and VAT distort labour and follow; behavioural and consumption excises do different jobs and are not added. About 10 points of GDP (total current receipts 41.2% against the nine's 31.46%) stay standing and must be stated clearly in the headline and the papers. No inventory-for-inclusion brief and no tax-set axis now (the guru's proposed `tax_set` lever is parked; reopen after 288c if wanted). 357r (OpenAI) sizes and classifies the remainder so the statement is exact, and flags any line that would double-count with WDT.
+
+## 2026-12-10 Guru: 356c on hold for agent 4; 354c rescale ruling; assumptions ledger (358c); main check flake
+
+356c: agent 4 ran out of tokens with nothing pushed; the author will wait for agent 4 and does not want it redone (hold). 354c (PR 130, conflicts in runner.py, architecture.md and the tripwire baseline): the nine's M4a read 107 to 120% of the recorded bill (national receipts per household about 24,900 against the pack's household total tax about 23,100); author: rescale to the household bill, with a stated factor. The author wants a record of every rescaling: 358c writes `model-specs/assumptions-ledger.md` (agent 5, read-only). Secondary briefs: agent 5 takes 346c S2, 358c and 353c (interruptible, stop when 288c is ready). 355c: the first checks failed the tripwire `inputs` hash; the agent re-pinned it (f5506e11), a new run is going. `standard-checks` on main failed on an apt error (`Unable to locate package poppler-utils`), not on code; rerun started.
+
+## 2026-12-10 Guru: 357r ingested; 354c to agent 2; OpenAI notes 2026-12-10 recorded
+
+357r done (OA-20261210-04 final; -02 and -03 superseded): see the 288c brief for the numbers (nine about 31% of GDP, residual about 9%; ATED the one property-ownership overlap, tiny; dividend and savings tax inside income tax; student loans not a tax). The pack's receipts source, vintage and denominator are unrecorded: a brief suggestion for the pack. OA-20261210-01 (288c readiness) recorded: its one open point, cap on or off in the headline, is the author's after 350c. 354c (PR 130) is still open because it conflicts with main (no checks ran) and the author's rescale ruling is not built; agent 2 takes it (agent 6 released from it).
+
+2026-12-10: 354c stays with agent 6 (author); agent 2 not assigned it. Agent 2 is available for other briefs.
+
+2026-12-10: lane plan reorganised: agent 6 354c (gates 288c); agent 3 355c then 350c S2; agent 4 356c (held, out of tokens); agent 2 346c S2 and 353c (secondary, interruptible); agent 5 358c and 288c (kept light); held: 342c, 352c.
+
+## 2026-12-10 Guru: 355c merged and retired
+
+PR 131 merged on green; tripwire and budget hold on main. I-D4a central 6.14 (J); the arm reads the pack, so no headline number moves; sampled runs (tornado, ranges) now centre I-D4a on 6.14, and the old tornado studies are historic. Ledger row N2.
+
+## 2026-12-10 Guru: 346c S2 and 358c merged and retired
+
+PRs 132 and 133 merged on green (132 needed a STATUS union with main, resolved on its branch). STATUS trimmed to 67 lines, older entries in `project/status-archive.md`; decisions index by topic added. 358c: the assumptions ledger, 33 rows; the unlabelled ones are a to-do for the guru (suggestion filed); no model change.
+
+2026-12-10: agent 3 took 353c (PR 134; author's mistake, accepted): 353c stays with agent 3; 350c moves to agent 2 (its S2 still waits for 356c).

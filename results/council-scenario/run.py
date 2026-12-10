@@ -9,12 +9,14 @@ Stages (run from the repo root, NPY_DISABLE_CPU_FEATURES=X86_V4 python -I result
   solve --sit a       the largest x with 75% political success under the council rule, scenario none, 1,000 paths (--seed for the second seed set), with a path bootstrap interval
   full  --sit a --chunk k   1,000 of the 10,000 paths: council, P0, G1, P0par in the scenarios none, A1 to A4 (needs solve_a_<seed>.json in --out)
   side  --sit a       1,000 paths: one lever removed at a time (none and A3), the levy at 0, 2.82 and 4% of GDP
+  map   --sit a --seed S [--x X]   356c: the pace map, one row per x of the grid (or the one --x), 1,000 paths, scenario none, council rule; the row is printed as `ROW {json}` and written to map_<sit>_<seed>_<x>.json. Run it with the three
+                      headline levers (--anchor external --lines cohort --promise backstop) and --horizon 300; the levers are off by default, so every other stage is byte for byte what it was
 Merge and tables: merge.py. --smoke cuts the paths to 40 and the grid, to test the code."""
 import sys, json, time, argparse, importlib.util, os, subprocess, multiprocessing as mp
 
 sys.path.insert(0, 'model')
 ap = argparse.ArgumentParser()
-ap.add_argument('stage', choices=('checks', 'solve', 'full', 'side'))
+ap.add_argument('stage', choices=('checks', 'solve', 'full', 'side', 'map'))
 ap.add_argument('--sit', choices=('a', 'b'), default='a')
 ap.add_argument('--chunk', type=int, default=0)
 ap.add_argument('--seed', type=int, default=20261118)
@@ -22,6 +24,10 @@ ap.add_argument('--workers', type=int, default=1)
 ap.add_argument('--out', default='out')
 ap.add_argument('--smoke', action='store_true')
 ap.add_argument('--horizon', type=int, default=100, help='295c: years of every run, 100 (today) to 300; the first 100 rows of the paths are the 100-year paths')
+ap.add_argument('--anchor', choices=('arm', 'external'), default='arm', help='356c, lever line_anchor (341c): arm = the arm\'s own line growth (default), external = the GDP index plus the situation\'s points')
+ap.add_argument('--lines', choices=('persons', 'cohort'), default='persons', help='356c, lever line_growth (341c): persons (default) or cohort')
+ap.add_argument('--promise', choices=('rule', 'backstop'), default='rule', help='356c, lever promise_regime (339c): rule (default) or the unlimited backstop')
+ap.add_argument('--x', type=float, default=None, help='map stage: one x instead of the grid')
 ARGS = ap.parse_args()
 _argv, sys.argv = sys.argv, ['x']
 
@@ -37,7 +43,9 @@ def _load(name, path):
 st = _load('st', 'results/council-stall/stall.py')                     # one copy only: it loads the 253c driver (council hook) and the 254c reinvestment wrapper, and patches in A3 and A4
 sys.argv = _argv
 import numpy as np
-from model_v3.core import burden as bd
+from dataclasses import replace
+from model_v3.core import burden as bd, support as su, waterfall as wf
+from model_v3.runner import runner as R
 
 ct, C, sw, s4 = st.ct, st.C, st.ct.sw, st.ct.s4
 TOL, T = ct.TOL, ct.T
@@ -128,10 +136,18 @@ def set_sit(sit, ctx):
         ct.DELTA.update({k: SIT[sit]['all'] for k in CLS4})
 
 
+def headline(sit, ctx):
+    """356c: the three levers of the headline setting, set from the command line (341c line_anchor, line_growth; 339c promise_regime). All three at their defaults: ctx comes back unchanged (the committed solves reproduce)."""
+    if (ARGS.anchor, ARGS.lines, ARGS.promise) == ('arm', 'persons', 'rule'):
+        return ctx
+    return replace(ctx, anchor=None if ARGS.anchor == 'arm' else SIT[sit]['target'], lines=ARGS.lines, regime=wf.regime({'promise_regime': ARGS.promise}))
+
+
 def core(sit, a, b, council, x, adv='none', levy=LEVY, seed=20261118, n_draw=None):
     """One run on the paths a to b - 1 of the draw."""
     ctx, th, gr, gd = context(seed, n_draw or N_ALL)
     set_sit(sit, ctx)
+    ctx = headline(sit, ctx)
     raw = ct.core(ctx, {**th, 'I-D7a': levy}, gr[:, a:b], gd[:, a:b], x, rows=ARGS.horizon, council=dict(council), adv=None if adv == 'none' else adv)
     return raw, ct.HOOK[0]
 
@@ -310,6 +326,73 @@ def side():
     save(jobs, f'side_{sit}', dict(sit=sit, paths=[0, N_SIDE], x=x, seed=20261118))
 
 
+# ---- 356c: the pace map ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+YR = 30                                                                  # the payer share and the bloc are read at year 30
+
+
+def _q(v):
+    v = np.asarray(v, float)
+    f = v[np.isfinite(v)]
+    return dict(median=float(np.median(f)), p10=float(np.percentile(f, 10)), p90=float(np.percentile(f, 90))) if f.size else dict(median=None, p10=None, p90=None)
+
+
+def map_row(sit, seed, x):
+    t0 = time.time()
+    raw, hk = core(sit, 0, N_SIDE, COUNCIL, x, 'none', seed=seed)
+    ctx, th = context(seed, N_ALL)[:2]
+    r, f = raw.r, raw.r['fund']
+    rec = sw.per_path(r)
+    gdp, P = np.asarray(r['gdp'], float), np.asarray(f['L']).shape[1]
+    start = hk.start_year
+
+    def years(phi):
+        full = phi >= 1.0 - 1e-9
+        return np.where(full.any(axis=0) & (start > 0), full.argmax(axis=0) + 1 - start + 1, np.nan)
+
+    row = dict(sit=sit, seed=seed, x=float(x), paths=int(P), horizon=int(ARGS.horizon), anchor=ARGS.anchor, lines=ARGS.lines, promise=ARGS.promise)
+    for tag, phi in (('six', hk.phi_group(hk.names[:6])), ('nine', hk.phi_group(None))):
+        y = years(phi)
+        row[f'years_{tag}'] = _q(y)
+        row[f'never_{tag}'] = float(np.mean(~np.isfinite(y)))
+    row['political_failure'] = float((np.asarray(rec['political_n']) > 0).mean())
+    row['fund_failure'] = float((rec['fund_fail'] > 0).mean())
+    row['refund_unpaid'] = float((np.asarray(f['refund_unpaid_year']) > 0).any(axis=0).mean()) if np.asarray(f['refund_unpaid_year']).ndim == 2 else float((np.asarray(f['refund_unpaid_year']) > 0).mean())
+    d, debt = (100 * np.asarray(f[k], float) / gdp for k in ('gov_draw', 'gov_debt'))
+    hit = (np.asarray(f['gov_draw']) > 1e-12).any(axis=0)
+    row['gov_share_paths'] = float(hit.mean())
+    row['gov_peak_year'] = _q((d.argmax(axis=0) + 1)[hit]) if hit.any() else _q([])
+    row['gov_total_pct_gdp'] = _q(d.sum(axis=0)[hit]) if hit.any() else _q([])
+    row['gov_peak_claim_pct_gdp'] = _q(debt.max(axis=0)[hit]) if hit.any() else _q([])
+    row['payer_share_y30'] = _q(np.asarray(raw.run['payers'], float)[YR - 1] / float(raw.run['adults_k']))
+    base, fl = raw.base, raw.fl                                          # the bloc at year 30 (M16, as results/beneficiary-bloc/run.py), the first YR rows only
+    k = len(fl['wt']) // len(base.labels)
+    hw = np.tile(base.households_k, k)
+    hw = hw / hw.sum()
+    pgbp = np.tile(base.adults_k / base.households_k, k)
+    net = bd._net(fl, True)
+    bill, income = base.income_deciles['total_tax'], base.income_deciles['gross_income']
+    inc = bd.incidence(R.patched(ctx, th), list(hk.names), ctx.mp['parts'], ctx.mp['payer_taxes'])
+    p0 = fl['payer0'][:YR] if np.ndim(fl['payer0']) >= 2 else fl['payer0']
+    for tag, sl in (('six', slice(0, 6)), ('nine', slice(0, len(hk.names)))):
+        parts = []
+        for a in range(0, P, 100):
+            w = 1e6 * net[:YR, :, a:a + 100] * pgbp[None, :, None] / fl['idx'][:YR, None, a:a + 100]
+            parts.append(su.bloc(hk.PHI[:YR, sl, a:a + 100], inc[sl], bill, income, w, hw, p0))
+        for key in ('share', 'half'):
+            row[f'bloc_{key}_{tag}_y30'] = _q(np.concatenate([q[key] for q in parts], axis=1)[YR - 1])
+    row['seconds'] = round(time.time() - t0)
+    print('ROW', json.dumps(row), flush=True)
+    return row
+
+
+def map_stage():
+    xs = [ARGS.x] if ARGS.x is not None else list(GRID)
+    context(ARGS.seed, N_ALL)
+    for x in xs:
+        row = map_row(ARGS.sit, ARGS.seed, x)
+        json.dump(row, open(f'{ARGS.out}/map_{ARGS.sit}_{ARGS.seed}_{x:g}.json', 'w'))
+
+
 # ---- checks ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 def checks():
     """1: the composed class gives the stored 272c D5_n10_m8 row (parallel, x 3, 1.1%) and the stored 266c rows (S-asc and par, no council); 2: two chunks equal one run; 3: realised growth of both situations."""
@@ -345,4 +428,4 @@ def checks():
 
 if __name__ == '__main__':
     os.makedirs(ARGS.out, exist_ok=True)
-    {'checks': checks, 'solve': solve, 'full': full, 'side': side}[ARGS.stage]()
+    {'checks': checks, 'solve': solve, 'full': full, 'side': side, 'map': map_stage}[ARGS.stage]()

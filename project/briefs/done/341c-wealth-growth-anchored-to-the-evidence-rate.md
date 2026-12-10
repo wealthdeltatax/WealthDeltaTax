@@ -1,6 +1,6 @@
 # 341: Wealth growth anchored to the evidence rate
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 3
@@ -41,11 +41,22 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** S1, S2 and S3 built, run and read; report `results/line-anchor/report.md`; draft PR 123; `standard-checks` green on 9f83b840 (run 48484568493), main merged since (re-run on the push).
+- **Next:** the author reads the reading in the report (what `external` anchors) and the guru merges; then re-solve x under the two levers (brief suggestion) before 288c.
+- **Resume:** `git fetch`, check out `code/341-line-anchor`.
+- **State:** done (PR 123 merged, retired 2026-12-10)
 <!-- progress:end -->
+
+### Change report (code, 2026-12-10)
+**NEEDS THE AUTHOR.** Two reasons: the diff reaches outside `Touches` (the mechanical ripple of a new lever and module, listed below), and the study changes what the anchor means (below).
+
+**What changed.** `model/model_v3/runner/line_anchor.py` (new, layer 3.55): levers `line_anchor` (`arm` default, `external`) and `line_anchor_pct` (default 1.1, -5 to 10). Under `external` the lines' aggregate growth before tax equals the index plus the points: the saving and accrual are scaled first, then every class gain (255c's yield included) if those at zero leave the arm above; a ceiling. One line in `arm.py` (`_year` reads `self.scale`, so the factors act inside 255c's wrapper), one field in `runner.py`, `levers.json` and `lever_smoke.json` (two rows), `conftest.py` (layer), `architecture.md` (budget), `lever-register.md`, `model-specs/line-anchor.md`, the tripwire's `levers_sha256` re-pinned (no other hash moved), `tests/model/model_v3/test_line_anchor.py`, `results/line-anchor/` and `.github/workflows/line-anchor.yml`.
+
+**Default unchanged.** `arm`: `hook` and `scenario` return what they are given; `arm.py`'s added line is a no-op while `self.scale` is `None`. `standard-checks` (tripwire, budget, rules, 731 passed on the first push, 2 failures from a docstring wording since fixed) green on 9f83b840, run 48484568493.
+
+**Criteria.** (1) Decomposition: `results/line-anchor/report.md`, S1. (2) The lever with `arm` byte for byte and the aggregate equal to the anchor: 1e-9 a year on the real lines in the test, 1.10 and 2.10 in the walk (run 48484562285). (3) Study, arm against external, persons against cohort, both situations, 1,000 paths x 3 seeds, 300 years: the report. (4) The 288c description of the point: the report's last section.
+
+**Runs (read).** S1 48396648072 (first 48396081960); smokes 48396435683, 48481437442 (found the wrapper bug), 48482931893; study and anchored walk 48484562285 (commit 9f83b840).
+
+**For the author.** (a) The situations were calibrated on the taxed payer measure (237c), which reads 1.05 and 2.05 in the kernel; the untaxed arm outgrows the anchors by the tax (0.50, 1.19) and volatility (0.27, 0.16), not by an error. `external` anchors the untaxed aggregate, and the taxed payer growth then reads 0.31 and 1.09; confirm that is the reading. (b) Situation b stays at 148 to 297 times GDP at year 300 at the exact evidence rate: a mean reversion is out of scope. (c) x was not re-solved: brief suggestion, before 288c. (d) The b nine's seed spread is 10 and 36 years: three seeds do not settle it.
+

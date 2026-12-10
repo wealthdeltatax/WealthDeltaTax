@@ -20,6 +20,7 @@
  {"brief": "317c", "name": "threshold triggered, 4 steps", "args": ["--lever", "threshold_path={\"path\": \"triggered\", \"w_start\": 10, \"steps\": 4, \"dwell\": 2, \"milestone\": 1, \"floor\": 0}", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
  {"brief": "321c", "name": "S1 spending elasticity 0.7", "args": ["--lever", "effect_spend_elast=0.7", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
  {"brief": "315c", "name": "incidence etb", "args": ["--lever", "incidence=etb"]},
+ {"brief": "354c", "name": "incidence scope nine, etb", "args": ["--lever", "incidence_scope=nine", "--lever", "incidence=etb", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
  {"brief": "312c", "name": "pace carry on, order ascending, pace share", "args": ["--lever", "retirement_order=ascending", "--lever", "retirement_pace=share", "--lever", "pace_carry=on", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
  {"brief": "333c", "name": "T1 shock amplification -0.5", "args": ["--lever", "effect_shock_absorb=-0.5", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
  {"brief": "333c", "name": "S1 spending response -0.2", "args": ["--lever", "effect_spend_share=-0.2", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
@@ -34,5 +35,7 @@
  {"brief": "336c", "name": "fund cap 2 x L*, rebate", "args": ["--lever", "fund_cap=2", "--lever", "cap_release=rebate", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
  {"brief": "320c", "name": "reserve unit tied to GDP, 2 percent", "args": ["--lever", "reserve_unit_gdp=2", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
  {"brief": "338c", "name": "line growth cohort", "args": ["--lever", "line_growth=cohort", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
- {"brief": "349c", "name": "L target bounded at 1 x GDP", "args": ["--lever", "l_bound=1", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]}
+ {"brief": "349c", "name": "L target bounded at 1 x GDP", "args": ["--lever", "l_bound=1", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
+ {"brief": "341c", "name": "line anchor external, saving and accrual scaled", "args": ["--lever", "line_anchor=external", "--lever", "line_anchor_pct=0", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]},
+ {"brief": "341c", "name": "line anchor external, class returns scaled", "args": ["--lever", "line_anchor=external", "--lever", "line_anchor_pct=-1", "--fund", "waterfall", "--replacement", "income_tax,nics,vat", "--grid-point", "0.04,0.7,1,0.5"]}
 ]

@@ -65,11 +65,11 @@ def series3(raw, gr):
     has = due > TOL
     with np.errstate(divide='ignore', invalid='ignore'):
         cS, cSL = np.where(has, S0 / np.where(has, due, 1.0), np.nan), np.where(has, (S0 + L0) / np.where(has, due, 1.0), np.nan)
-    flags = {n: np.asarray(f[k]).astype(bool) for n, k in (('S_below_flag', 's_below_flag'), ('L_below_flag', 'l_below_flag'), ('S_empty_flag', 's_empty_flag'))}
+    flags = {n: np.asarray(f[k]).astype(bool) for n, k in (('S_below_flag', 's_below_flag'), ('L_below_flag', 'l_below_flag'), ('S_empty_flag', 's_zero_after_refunds_flag'))}
     out = dict(S_target_pct_gdp=pc(St), L_target_pct_gdp=pc(Lt), L_draw_refunds=np.asarray(f['dL_refund']), L_draw_S=np.asarray(f['dL_S']), L_draw_replacement=np.asarray(f['dL_repl']), L_draw_plan=np.asarray(f['dL_plan']),
                S_short_pct_gdp=pc(S), cover_S_fix=cS, cover_SL_fix=cSL, **{k: v.astype(np.float32) for k, v in flags.items()})
     sf, lf = np.asarray(f['s_fill']), np.asarray(f['l_fill'])
-    sc = {'first_S_empty': summ(np.asarray(f['s_empty_year']), True), 'first_L_below': summ(np.asarray(f['l_below_year']), True), 'first_unpaid_refund': summ(np.asarray(r['fund']['insolvent_year']), True),
+    sc = {'first_S_empty': summ(np.asarray(f['s_zero_after_refunds_year']), True), 'first_L_below': summ(np.asarray(f['l_below_year']), True), 'first_unpaid_refund': summ(np.asarray(r['fund']['insolvent_year']), True),
           'first_political': summ(np.asarray(f['unmet_year']), True), 'first_S_empty_after_fill': summ(first(after(flags['S_empty_flag'], sf)), True), 'first_L_below_after_fill': summ(first(after(flags['L_below_flag'], lf)), True),
           'min_S_over_target': summ(min_ratio(S, St, sf), False), 'min_L_over_target': summ(min_ratio(L, Lt, lf), False),
           'longest_below_S': summ(np.where(sf > 0, longest(after(flags['S_below_flag'], sf)), np.nan), False), 'longest_below_L': summ(np.where(lf > 0, longest(after(flags['L_below_flag'], lf)), np.nan), False)}

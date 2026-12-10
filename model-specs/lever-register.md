@@ -19,6 +19,7 @@ Written by the guru 2026-12-08 at the author's request: every lever the model ha
 | Pension and account rates | `r_pension`, `r_financial`, `r_physical`, `pen_in`, `pension_cap`, `PROPERTY_GAIN` (I-D1h to I-D1o) | scenario ranges | built | scenario assumptions, not estimates (the register says so) |
 | Tax shares of GDP and incidence by decile | retired taxes' receipts, decile shares (I-D6, I-H1) | `incidence: proportional` (default) or `etb` | built and merged (315c); `etb` moves little | sourced; proportional is a fallback for income tax, NICs and VAT |
 | Line growth `line_growth` | `persons` (a line is one person for 100 years) | `persons`, `cohort` (a line cannot outgrow the aggregate) | 338c | scenario, not evidence; `cohort` lowers late payer share (100% to 80% in a, 90% in b at year 100) and slows the nine (`results/line-growth/report.md`) |
+| Line anchor `line_anchor`, `line_anchor_pct` | `arm` (the aggregate is what the flows and returns make it), 1.1 points over the index | `arm`, `external` with -5 to 10 points a year (a: 1.1, b: 2.1) | 341c | scenario, not evidence; `external` sets the lines' aggregate growth before tax to the index plus the points, by the saving and accrual first, then the class returns (`results/line-anchor/report.md`) |
 
 ## 2. Policy (the design)
 | Lever | Default | Range tried | Built | Note |
@@ -27,20 +28,23 @@ Written by the guru 2026-12-08 at the author's request: every lever the model ha
 | Steepness `k_ln` | 1 | 0.5, 1, 2 | built | |
 | Anchor `tau_0` | 0.04 | fixed | built | |
 | Threshold ratio | 0.5 of median house price per adult (about £150,000) | 0.25, 0.5, 1.0; 75k to 600k | built | I-D4b: the share of adults above it |
-| Threshold path | `fixed` | `descending`: start £1m to £10m, 20 to 200 years, three shapes, end to "all adults" | 298c; `triggered` coupled retirement merged (317c); map 319c in flight | |
-| Retirement order, scope, horizon | one at a time, six first then three; horizon 100 | horizon 100 to 300 | built | the six first is the author's ruling |
-| Pace `x` | solved by the council (23.7 a, 49.4 b) | 5 to 100 | built | steps at x = 100/n until 312c |
+| Threshold path | `fixed` | `descending`: start £1m to £10m, 20 to 200 years, three shapes, end to "all adults" | 298c; `triggered` coupled retirement merged (317c); map 319c merged (`results/threshold-map/`) | |
+| Retirement order `retirement_order` (and `retirement_pace`), scope, horizon | `levers.json` default `parallel`; the council and headline runs set `ascending` (one at a time, six first then three); `retirement_pace` pounds, read only under `ascending`; horizon 100 | `parallel`, `ascending`; `retirement_pace` pounds or share; horizon 100 to 300 | built | the six first is the author's ruling; `pace_carry` and `retirement_pace` are accepted and ignored under `parallel` (344c M10) |
+| Pace `x` (a driver setting or I-D8o, no key in `levers.json`) | solved by the council (23.7 a, 49.4 b) | 5 to 100 | built | steps at x = 100/n until 312c |
 | Smooth pace rule `pace_carry` | off | off, on | built and merged (312c); 288c shows one labelled row | |
 | Corporate levy | constant 2.82% of GDP (to become `tranche`) | `tranche` N 1, 2, 3; `credited`; phase-in P years | 293c, 301c | author: `tranche` is the default, the constant a labelled comparator; evidence rows I-D7e to I-D7j |
-| Fund reserves | S 3 A, L at least 3 A and n times replaced revenue, pause at p of L | n 1 to 5, p 0.5 to 1, s 1 to 6 months | 213c to 221c | n and p unranked (320c, parked) |
+| Fund reserves | S s A (s 3), L at least l A and n times (D + Delta), pause at p of L; A = mean positive net receipts of 5 years | s 0.5 to 6 (a multiple of A, I-D8f); n 0 to 5 (I-D8l, council n 3); p not ranked; `reserve_unit_gdp` (A tied to GDP) and `l_bound` (L target at most k GDP, or `a3`) | 213c to 221c, 320c, 349c | 320c: no setting of n, p, s or A moves the pace; 349c: A2 at s 6 is the best S (unpaid refunds a 22% to 8%), the L bound does nothing with the cap off |
+| Fund cap `fund_cap`, `cap_release` | off; `cap_release` replace | `fund_cap` off or a multiple of L* from 1; `cap_release` replace, rebate | 336c | the cap on spends the fund early: the six in 2 years, political failure 100% (349c); the register central I-D8n is 1, the council runs have it off |
 | Fund running cost `o` | 20 basis points of assets | 5, 20, 55 | 219c | I-D8m: Norway 3.9, NZ Super 26, LGPS 41 to 49, Alaska 55 |
 | Fund cost rule | `own` | `government`: grant share 0 to 1, years 10 or 20, floor 0 to 1, cooperation off | 304c | floor sweep parked (316c) |
-| Opening reserve | 0 | 0.25 to 2% of year-1 GDP | 299c, 310c | holds the refund promise to year 30 only |
-| Refund promise floor `promise_cover` | off | 0.5 to 2 times liability | flight (313c) | the whole-life constraint; three regimes if none holds |
+| Opening reserve (a driver setting, no key in `levers.json`) | 0 (author's point 0.5%) | 0.25 to 2% of year-1 GDP | 299c, 310c | holds the refund promise to year 30 only |
+| Refund promise floor `promise_cover` (with `promise_fall`, `promise_k`) | off | 0.5 to 2 times liability | built and merged (313c) | no floor holds the promise in 54 of 72 cells |
+| Promise regime `promise_regime` (with `promise_ceiling`, `promise_q`, `promise_cap_form`, `promise_defer`) | `rule` | `rule`, `backstop` (ceiling a number or unlimited), `capped` (q, levy or share form, defer) | 339c | author 2026-12-09: the refund promise may fail; the government borrowing a failure needs is measured with `backstop` unlimited |
+| Corporate levy phase `levy_phase`, `levy_phase_years` | fixed, 0 | `fixed`, `ramp` (years from 0; ramp needs credited or tranche) | 301c | |
 | Coupled retirement | decoupled | milestone, fund floor, dwell | built and merged (317c) | |
 
 ## 3. Effects (assumed, all zero)
-All effects are swept on both sides of zero (author ruling 2026-12-08). E1 to E4, B1 and M1 already accept negatives; T1, S1 and S1d need 333c. Negative sides: E1/E3/E4 valuation, compliance and lock-in costs; E2 lower saving or investment; B1 avoidance; M1 flight; T1 moral hazard; S1 demand does not fall; S1d the fund adds borrowing cost.
+All effects are swept on both sides of zero (author ruling 2026-12-08). E1 to E4, B1 and M1 already accept negatives; T1, S1 and S1d accept both signs since 333c. Negative sides: E1/E3/E4 valuation, compliance and lock-in costs; E2 lower saving or investment; B1 avoidance; M1 flight; T1 moral hazard; S1 demand does not fall; S1d the fund adds borrowing cost.
 
 | Lever | Size tried | Built | Evidence |
 |---|---|---|---|
@@ -50,13 +54,13 @@ All effects are swept on both sides of zero (author ruling 2026-12-08). E1 to E4
 | E4 efficiency, % | 1 to 10 | 311c | none |
 | B1 base growth, points a year | 0.5 to 2 | 311c | none |
 | M1 inbound investment, % a year | 0.5 to 2 (and negative: flight) | 311c | none |
-| T1 shock dampening, share | 0.25 to 1 | 311c | none |
-| S1 spending share | 0.1 to 0.5 | 311c | none |
-| S1d debt-service inflow, % of GDP | 0.25 to 1 | 311c | none |
+| T1 shock dampening, share | -1 to 1 (0.25 to 1 and the negative side) | 311c | none |
+| S1 spending share | -0.5 to 0.5 | 311c | none |
+| S1d debt-service inflow, % of GDP | -1 to 1 | 311c | none |
 | Spending-growth scalar `e` | 0.5 to 1.5 (1 is today) | built and merged (321c) | none |
 
 ## 4. Judgement constants
-Asset pass-through 0.5, capital share 0.4, ramp 20 years, inflow 10 years (`levers.json`): no source. The capital share is now sourced (0.40, see Evidence found). The comparator's tax elasticities and ageing and automation drifts (rows I-C1a to I-C2b, 308c): all judgement, swept.
+Asset pass-through 0.5, capital share 0.4, ramp 20 years, inflow 10 years (`levers.json`: `effect_asset_pass`, `effect_capital_share`, `effect_ramp_years`, `effect_inflow_years`): no source. Also constants set by a driver: `gov_cost_share`, `gov_cost_years`, `gov_cost_floor`, `gov_cooperates`. `schedule_family` and `threshold_basis` have no reader and are to be deleted or read (344c M14). The capital share is now sourced (0.40, see Evidence found). The comparator's tax elasticities and ageing and automation drifts (rows I-C1a to I-C2b, 308c): all judgement, swept.
 
 ## Evidence found (OpenAI notes OA-20261208-01 to -11, briefs 322r to 332r, ingested 2026-12-08)
 | Lever or input | Evidence-backed value | Range | Note | Reading |

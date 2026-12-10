@@ -24,7 +24,7 @@ def pool(rs):
     n = sum(r['n'] for r in rs)
     cat = lambda k: np.concatenate([np.asarray(r[k]) for r in rs])
     out = dict(n=n, seeds=len(rs))
-    for e in ('s_below', 's_empty', 'l_tops_s'):
+    for e in ('s_below', 's_zero_after_refunds', 'l_tops_s'):
         ys, dom = np.concatenate([r['events'][e]['years'] for r in rs]), np.concatenate([r['events'][e]['dom_years'] for r in rs])
         out[e + '_paths'] = 100.0 * float((ys > 0).mean())
         out[e + '_py'] = 100.0 * float(ys.sum() / dom.sum()) if dom.sum() else float('nan')
@@ -50,14 +50,14 @@ H = ('| S sized | L* part | cap | S below S* paths % | years % | S empty paths %
 
 def row(k):
     p, (a, b, c) = P[k], lab(k)
-    return (f"| {a} | {b} | {c} | {f(p['s_below_paths'], 0)} | {f(p['s_below_py'])} | {f(p['s_empty_paths'], 0)} | {f(p['s_empty_py'])} | {f(p['l_tops_s_paths'], 0)} | {f(p['l_tops_s_py'])} | {f(p['unpaid_paths'], 0)} | {f(p['political'], 0)} | "
+    return (f"| {a} | {b} | {c} | {f(p['s_below_paths'], 0)} | {f(p['s_below_py'])} | {f(p['s_zero_after_refunds_paths'], 0)} | {f(p['s_zero_after_refunds_py'])} | {f(p['l_tops_s_paths'], 0)} | {f(p['l_tops_s_py'])} | {f(p['unpaid_paths'], 0)} | {f(p['political'], 0)} | "
             f"{f(p['y6'], 0)} | {f(p['y6_never'], 0)} | {f(p['y9'], 0)} | {f(p['y9_never'], 0)} | " + ' | '.join(f(p[f'S_gdp{y}'], 0) for y in SHOW) + ' | ' + ' | '.join(f(p[f'L_gdp{y}'], 0) for y in SHOW) + ' |')
 
 
 base = ('A2', 3.0, None, 'off', 'off')
 out = [f"# 349c: the fund's calibration, situation {sit}", '', f"commit {meta['commit']}, brief 349c, {meta['paths']} paths per seed, seeds {meta['seeds']}, {meta['horizon']} years, levy N {meta['net']:g}, anchor {meta['anchor']}, `line_growth: cohort`. Base: A2, s 3, L* part as today, cap off. Failed jobs: {len(meta['failed'])}.", '',
        '## The base', '', H, row(base) if base in P else '(missing)', '']
-order = sorted(P, key=lambda k: (P[k]['unpaid_paths'], P[k]['s_empty_py'], P[k][f'L_gdp{SHOW[-1]}']))
+order = sorted(P, key=lambda k: (P[k]['unpaid_paths'], P[k]['s_zero_after_refunds_py'], P[k][f'L_gdp{SHOW[-1]}']))
 out += ['## Ranked: refund unpaid paths first, then years with S empty, then L over GDP at the last year (all cells, the best 20)', '', H] + [row(k) for k in order[:20]] + ['']
 out += ['## S sized (cap off, L* part as today)', '', H] + [row(k) for k in P if k[3] == 'off' and k[4] == 'off'] + ['']
 out += ['## L* part bounded (A2 s 3 and A3 s 3, cap off)', '', H] + [row(k) for k in P if k[4] == 'off' and k[2] is None and k[1] == 3.0] + ['']

@@ -89,10 +89,10 @@ def capped_fund(net, r, design=None, refund=None, safe=None, safe_share=0.0, unf
     ev = {k: np.zeros(P, int) for k in ('breach', 'below')}
     nb, nv = np.zeros(P, int), np.zeros(P, int)
     for t in range(T):
-        live = A[t] > 0
         st[t] = (d['s'] * A[t]) if big is None else big[t]
         lt[t] = d['l'] * A[t]
         c = st[t] + lt[t]
+        live = A[t] > 0 if big is None else c > 0                                          # 351c B1: with s_b the S target does not depend on A
         cap[t] = c if d['delta'] >= 1.0 else np.maximum(cp * (1.0 - d['delta']), c)
         s2 = Sp * (1.0 + r[t]) + net[t]
         spill = np.maximum(s2 - st[t], 0.0)

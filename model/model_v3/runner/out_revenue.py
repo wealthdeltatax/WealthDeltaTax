@@ -82,7 +82,7 @@ def switched(raw, env):
     cprev = np.vstack([np.zeros((1, gdp.shape[1])), f['cost_unpaid'][:-1]])
     new = np.maximum(f['unpaid'] - close, 0.0) + np.maximum(f['cost_unpaid'] - cprev, 0.0)      # the year's new unpaid refunds and costs (a carried amount is not counted again)
     out['P9'] = {k: dict(T=nan(f[y]), never=(f[y] == 0).astype(float)) for k, y in (('S', 's_fill'), ('L', 'l_fill'), ('both', 'fill'))}
-    out['P10'] = dict(closed=((f['refund_unpaid_year'] == 0) & (f['cost_unpaid_year'] == 0)).astype(float), s_empty=(f['s_empty_year'] > 0).astype(float), unpaid=_yearly(new, gdp),
+    out['P10'] = dict(closed=((f['refund_unpaid_year'] == 0) & (f['cost_unpaid_year'] == 0)).astype(float), s_empty=(f['s_zero_after_refunds_year'] > 0).astype(float), unpaid=_yearly(new, gdp),
                       unpaid_year=np.where(f['insolvent_year'] > 0, f['insolvent_year'], 0).astype(float), **_severity(f, gdp, new))
     out['P13'] = dict(draw=_yearly(f['dL_refund'], gdp), below_target=f['l_below_n'].astype(float))
     if env.ctx.fund['replacement']:

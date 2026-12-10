@@ -87,7 +87,7 @@ def job(item):
         yr1 = np.arange(1, T + 1)[:, None]
         sf, lf = np.asarray(f['s_fill']), np.asarray(f['l_fill'])
         after_s, after_l = (sf > 0) & (yr1 > sf), (lf > 0) & (yr1 > lf)                      # the years after S (or L) first reached its target: the opening years' shortfall is the fill, not a shortage
-        for k, mask, name in (('s_below', None, 's_below'), ('l_tops_s', None, 'l_tops_s'), ('s_empty', None, 's_empty'), ('l_backstop', None, 'l_backstop'), ('l_below', None, 'l_below'),
+        for k, mask, name in (('s_below', None, 's_below'), ('l_tops_s', None, 'l_tops_s'), ('s_zero_after_refunds', None, 's_zero_after_refunds'), ('l_backstop', None, 'l_backstop'), ('l_below', None, 'l_below'),
                               ('s_below', after_s, 's_below_after_fill'), ('l_tops_s', after_s, 'l_tops_s_after_fill'), ('l_below', after_l, 'l_below_after_fill')):
             fl_ = np.asarray(f[f'{k}_flag'], bool) & (live if mask is None else live & mask)
             dom = live if mask is None else live & mask

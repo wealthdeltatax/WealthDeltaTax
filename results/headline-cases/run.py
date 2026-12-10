@@ -33,7 +33,7 @@ SEEDS = (20261118, 20261125, 20261202)
 TARGETS = {50: 0.011, 85: 0.021}                                         # the 236r central and high growth of payer wealth over GDP, a year
 XS_EQ = (1, 2, 2.5, 3, 3.5, 4, 5, 10)                                    # the 239c E0 grid points in common with XS
 SW = RV.sw
-KEEP = ('political_n', 'political_year', 'fund_fail', 'refund_unpaid_year', 'cost_unpaid_year', 'insolvent_year', 'l_backstop_n', 's_empty_year', 'fill', 's_fill', 'l_fill', 'paused_years', 'longest_pause', 'start_year',
+KEEP = ('political_n', 'political_year', 'fund_fail', 'refund_unpaid_year', 'cost_unpaid_year', 'insolvent_year', 'l_backstop_n', 's_zero_after_refunds_year', 'fill', 's_fill', 'l_fill', 'paused_years', 'longest_pause', 'start_year',
         'phi_six_end', 'phi_all_end', 'cap_violations', 'unmet', 'unpaid') + tuple(f'T_{g}_{q:g}' for g in SW.GROUPS for q in SW.QS)        # the 239c reduced set (the equality check compares these)
 Y = float(0)
 CTX_BY_SEED = {}

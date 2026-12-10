@@ -111,7 +111,7 @@ def job(item):
         sf = np.asarray(f['s_fill'])
         after_s = (sf > 0) & (yr1 > sf)
         ev = {}
-        for k, name in (('s_below', 's_below'), ('s_empty', 's_empty'), ('l_tops_s', 'l_tops_s'), ('l_backstop', 'l_backstop')):
+        for k, name in (('s_below', 's_below'), ('s_zero_after_refunds', 's_zero_after_refunds'), ('l_tops_s', 'l_tops_s'), ('l_backstop', 'l_backstop')):
             fl_ = np.asarray(f[f'{k}_flag'], bool) & live & after_s
             dom = live & after_s
             ev[name] = dict(paths=int(fl_.any(axis=0).sum()), years=fl_.sum(axis=0).tolist(), share_py=float(fl_[dom].mean()) if dom.any() else None, dom_years=dom.sum(axis=0).tolist())

@@ -1,8 +1,8 @@
 # 288: The headline baseline run and the headline table (the numbers the first paper opens with)
 
-- **Status:** hold; released by the guru when all six Needs are merged (the author wants as few headline runs as possible and accepts the delay)
+- **Status:** hold; released by the guru when 350c, 354c and 356c are merged and the pre-release audit is done (the author wants as few headline runs as possible and accepts the delay)
 - **Agent:** 5
-- **Needs:** 341c
+- **Needs:** 359c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-05
@@ -81,14 +81,22 @@ The run is long, so before releasing it the guru reads the merged main against t
 
 - Refund promise (author, 2026-12-09): the refund promise may fail; failures are minimised and measured. Every headline output reports the government borrowing that would cover refund failures (`promise_regime: backstop`, unlimited, 339c): the share of paths and by year, the peak year's borrowing and the total (% of GDP), the peak outstanding claim and whether it is repaid, as P10, median, P90 and worst path, against 3.5% of GDP (debt interest). It is a point record and fan output (`point.json`, `fan.csv` series 'borrowing'), a ribbon output (the borrowing share and peak across each lever) and a cube column. The refund-unpaid share stays as a secondary count. The writer (334c) must be able to carry the series; S0 checks and, if the claim series is not in the writer's contract, adds it to the contract and the dry run.
 
+- Pace x (author, 2026-12-10): x is a swept council parameter, not a picked number; fan, ribbons and cube carry it as an axis (grid 5, 10, 20, 30 at least, 356c map). The point needs one labelled reference x or the same few x; the author rules after the 350c read. The pre-release audit waits until 350c is merged.
+- Author 2026-12-10: the levy is `tranche`, N 1, 2, 3 swept with the constant 2.82% as comparator; x swept; both are council parameters and the point is a labelled reference, not a choice. S1 adds the with-death reading (M5d, a second line on O5 and O8, never shown unlabelled). 359c maps x by N first.
+- Audit started 2026-12-10: `model-specs/288c-pre-release-audit.md` (verdict so far no-go until S1; levy differs across 356c, 350c and the S0 point; S1 contents and five rulings listed there).
+- Audit additions from OpenAI notes OA-20261210-05 and -06 (recorded 2026-12-10, not rulings): (1) freeze a machine-readable point record (value, class, source per coordinate) that reconciles with the register and `hand-picked-point-draft.md`; (2) record a judgement on the year-100 and year-300 wealth/GDP paths, (b) labelled a mechanical extrapolation, author to rule; (3) reconcile the whole flow (levy, refunds, returns, costs, grants, borrowing, reserve, closing stocks), borrowing never shown as revenue; (4) M17 transition burden, net effective rates and the borrowing series present in point, fan, ribbons and cube, read back; (5) corporate levy configuration sign-off; (6) lever coverage against levers.json, register, 333c ranges and the ledger, every fixed coordinate labelled; limits to state: one-seed point vs three-seed sweeps, M5 and M8 in-life only (author to accept for the first run), income-by-wealth approximation, durability proxies, transition burden prominent; the written go/no-go goes in the progress block. No new study.
+
+## S1 instruction (guru, 2026-12-11; after 359c's numbers are read for the grid values)
+Author rulings 2026-12-10/11: the levy is `tranche`, N 1, 2, 3 swept, constant 2.82% a comparator; x swept (5, 10, 20, 30); both are council parameters, the point is a labelled reference, nothing is chosen. Scope: (1) the x by N grid, both situations, gives the headline outcomes in full; the one-at-a-time lever ribbons run around the labelled reference, with x and N as their own ribbons. (2) Wire `o` and the fund size s; the rest of the unwired levers (tau_m, k_ln, tau_0, route shares and r_def, GDP draw history, n, p) are wired from stored solves if cheap, else written as skipped cells with a reason and a ledger row. (3) Add `line_anchor external`, `line_growth cohort`, `promise_regime backstop` unlimited, `incidence_scope nine`, the fund as A2 s 6 cap off (a labelled choice), `l_bound`, `cap_release`. (4) Carry x and N as axes in fan, ribbons and cube; headline pages per situation get x and N dimensions. (5) Borrowing series, M17 and the with-death reading (M5d, second line on O5 and O8) in point, fan, ribbons and cube. (6) `point_record.json`: value, class, source per coordinate. (7) The run's metadata lists the ledger rows that move numbers. (8) Return route: prove on the dry run that the full outputs reach the repo (artifact host is blocked from agent workspaces): a results branch commit or another tested route. (9) Dry-run acceptance: a per-year flow identity (receipts, refunds, returns, costs, grants, borrowing, reserve release, closing stocks), the second point through the writer, read-back of every file, dry equals a direct run. (10) Run plan: budget with the grid, job split under the 355-minute cap, one `[run]`; report before dispatch. The `fund_cap` `replace` rows wait for 360c's verdict to be labelled.
+
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** S0. `results/headline/` (run.py, dry_tables.py; 292c's tables.py kept), `.github/workflows/headline.yml` (the full run: `[run]` or dispatch, with a `chunk` input; not released) and `headline-dry.yml` (the tiny dry run: `[dry]` only). Dry run 48305720709: 86 jobs in 9 s, 50 paths, 30 years, all five contract files written and read back, no cell failed.
-- **Next:** wait for 319c, 338c, 339c to merge; then S1: wire `line_growth` (338c) and the 339c regimes, read 294c's solved schedules for the schedule levers, dispatch the 10,000-path run in both chunkings (`--chunk 1000` and `--chunk 5000`).
+- **Next:** S0 merged (PR 116). Wait for 341c and 351c (fund checks) to merge, add 350c if the author rules it gates; then S1: wire `line_growth` (338c) and the 339c regimes, read 294c's solved schedules for the schedule levers, dispatch the 10,000-path run in both chunkings (`--chunk 1000` and `--chunk 5000`).
 - **Decisions:** `--mode` has no default and `full` needs `--confirm-full 288c`. Point 10,000 paths of seed 20261118 in chunks; ribbons and cube 1,000 paths a cell pooled over three seeds. Payer flag of each year as 303c and 317c (not 334c's `payer0`). Unwired levers are skipped cells with a reason in ribbons.csv.
 - **Gotchas:** first dry run failed on a 1-D `payer0` sliced as 3-D; second failed only the effects both-signs check because the dry sweep took two values on one side. Both fixed; the full run is unaffected.
 - **Not run:** the 10,000-path run (not released), the byte-identity check, the model suite and tripwire (no model code touched; standard-checks on the pull request, not read).
-- **State:** set up, waiting on 319c, 338c, 339c
+- **State:** set up (S0 merged), waiting on 341c, 351c; the borrowing measure, `line_anchor` and the 349c fund setting are to be wired in S1
 <!-- progress:end -->
 
 ```
@@ -104,3 +112,14 @@ Change report
 - Verification: dry run 48305720709 read (run-info.json, headline.json, tables.md decoded, sha256 checked); the full-run caller skipped on every push (no `[run]`); check_agent_docs run
 - Commit / branch: code/288-headline
 ```
+
+- Levers record (344c, 2026-12-10): `levers.csv` is built from the register's tables, not from `levers.json`; 20 keys had no row. The register now has rows for the merged levers (fund cap, reserve and l bound, promise regime, levy phase, retirement order and pace); S1 adds a test that every key of `levers.json` is named in a register row or listed as a constant, and reads `levers.csv` defaults from the run's actual values, not the register's words. `schedule_family` and `threshold_basis` have no reader: leave them out of the record or label them.
+
+- Promise regime (author, 2026-12-10): the headline's main reading is `backstop` unlimited (the government borrowing a failure needs); the fund-only `rule` and the `capped` form are labelled rows. The nine's non-payer saving (354c) gates this run.
+
+- Pace (341c S3): the headline point uses the pace the author picks from the pace map under the headline setting (356c), not a 75% solve. The old x (23.7 and 49.4) stays as a labelled row.
+
+- Scope statement (author, 2026-12-10): the nine taxes stand; the other receipts (behavioural and consumption excises, non-tax receipts) do different jobs and stay. The headline and its table state it plainly: the nine are 31.46% of GDP, about 10 points of GDP remain unreplaced (exact split from 357r). 'Full replacement' means the nine.
+
+- Scope statement, numbers (357r, OA-20261210-04, 2026-12-10): the nine are about 31% of GDP (30.96% on the OBR October 2026 outturn; the pack's 2025-26 forecast says 31.46%); about 9% (9.14% outturn; 9.74% on the pack) of GDP stays standing: consumption and behaviour excises at least 2.2%, environmental receipts 0.6%, non-tax receipts (interest, dividends, operating surplus) 4.1%, the rest labour, financial-sector and sectoral levies and unitemised taxes. ATED (about £0.2bn, 0.007% of GDP) is the one remaining property-ownership tax and is named, not replaced; dividend and savings tax are inside income tax; student-loan repayments are not a tax. The pack's receipts source, vintage and denominator are not recorded: the headline quotes the pack's figures and says so.
+- Fund cap (OA-20261210-01 flagged): the earlier ruling that the headline runs with the cap on stands only until 350c reads; the author rules the headline's cap setting after reading 350c (349c found the cap on fails the promise and empties the fund).
