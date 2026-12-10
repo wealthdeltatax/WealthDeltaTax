@@ -19,6 +19,7 @@ The small defects the triage kept: the group B and C items.
 4. The dashboard's true commit and run id for the four studies (`results/dashboard/studies.py`).
 5. `levers.json` `effect_note`: the current ranges of T1, S1 and S1d.
 6. Saved household series and the stored 217c points: regenerate on main with equality checks against aggregates, or mark them historic; put the tax-multiplier cap rule (1/tau_m, 1.111) into `agent-code.md`.
+7. Rename the output id `s_empty` to `s_zero_after_refunds` in `outputs.yml`, the fixtures and every reader (author ruling 2026-12-10); a default run's output file changes by that name only; re-pin the tripwire once for all items.
 
 ## Stages
 - S1: items 1, 2, 4, 5 and the tripwire re-pin once

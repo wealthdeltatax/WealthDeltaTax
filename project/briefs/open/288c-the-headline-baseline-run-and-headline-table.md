@@ -2,7 +2,7 @@
 
 - **Status:** hold; released by the guru when all six Needs are merged (the author wants as few headline runs as possible and accepts the delay)
 - **Agent:** 5
-- **Needs:** 341c, 350c
+- **Needs:** 341c, 350c, 354c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-05
@@ -106,3 +106,5 @@ Change report
 ```
 
 - Levers record (344c, 2026-12-10): `levers.csv` is built from the register's tables, not from `levers.json`; 20 keys had no row. The register now has rows for the merged levers (fund cap, reserve and l bound, promise regime, levy phase, retirement order and pace); S1 adds a test that every key of `levers.json` is named in a register row or listed as a constant, and reads `levers.csv` defaults from the run's actual values, not the register's words. `schedule_family` and `threshold_basis` have no reader: leave them out of the record or label them.
+
+- Promise regime (author, 2026-12-10): the headline's main reading is `backstop` unlimited (the government borrowing a failure needs); the fund-only `rule` and the `capped` form are labelled rows. The nine's non-payer saving (354c) gates this run.

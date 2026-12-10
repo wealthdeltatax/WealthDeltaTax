@@ -1131,3 +1131,7 @@ Author: no agent starts subagents, forks or parallel agents; tasks run sequentia
 ## 2026-12-10 Author: assignments
 
 350c agent 3, after 341c (it gates 288c); 288c agent 5 after 350c (agent 5 kept free for it); 348c agent 4; 346c agent 6 (S2 released: STATUS entries dated 2026-12-07 and older to `status-archive.md`); housekeeping briefs: 352c (agent 6, after 341c: the code hygiene) and 353c (agent 4, after 348c: the reproduce-first diagnostics). Agent 2 is out of tokens, so 341c's study is read by whoever picks it up; the author expects it soon.
+
+## 2026-12-10 Author rulings: promise regime, s_empty, I-D4a, rename, held notes, nine's incidence, 341c
+
+Headline main promise reading: `backstop` unlimited (the borrowing), `rule` and `capped` labelled rows. `s_empty` output id renamed `s_zero_after_refunds` (in 352c). I-D4a recomputed from the pack, 6.14 (355c; no headline number moves, the arm reads the pack). wdt-web rename dropped. Held OpenAI notes OA-20261130-06 to 08 dropped as superseded. Non-payer saving extended to the nine before 288c: 354c, gates 288c (needs: 341c, 350c, 354c). 341c: wait for agent 2. Capital allocation design note: guru writes now.

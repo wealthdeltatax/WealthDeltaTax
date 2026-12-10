@@ -45,7 +45,7 @@ Entry format, newest at the bottom:
 - Where: `.claude/skills/wdt-web/`, `project/skills/wdt-web.skill`, the role name `web` in `AGENTS.md`, `project/agents/`, `project/OVERVIEW.md`, and the claude.ai account skill
 - Problem: the lane letter is `s` (site) but the role and skill are called web. Not decided; the author may do it.
 - Suggested lane: g
-- Status: open
+- Status: dropped (author, 2026-12-10: leave as wdt-web)
 
 ### RATES 0.35% burden uses terminal wealth, M2 in metrics.md uses start-of-year wealth
 - Found by: research / brief 012r stage B4, 2026-11-17
@@ -66,7 +66,7 @@ Entry format, newest at the bottom:
 - Where: `model-specs/inputs.md` I-D4a; `data/country-packs/GBR/wealth_distribution.csv` (`wealth_total` all 13,568, `gdp` 2,211.48)
 - Problem: the pack gives 13,568 / 2,211.48 = 6.14; the register central is 5.94 on calendar-2021 GDP of 2,284 (OECD via FRED, not held). The base reads the pack, so the register row and the pack disagree on the same ratio. Decide whether the register row is recomputed from the pack (a `(J)` row, author decides) or the pack GDP is replaced
 - Suggested lane: r
-- Status: open
+- Status: briefed 355c (author: recompute from the pack, 2026-12-10)
 
 ### Pack rebuild needs a full git history
 - Found by: guru review of 067c, 2026-11-19
@@ -328,7 +328,7 @@ Entry format, newest at the bottom:
 - Where: `model/model_v3/runner/runner.py` `core_run` (`r['P5']` cut to the six), `core/burden.py` `incidence`, the pack's `household_incidence.csv`
 - Problem: M4a to M4c cover the six retired taxes only; with all nine retired the median worker's saving still reads 29.3% of the tax bill. The three are 23.35 of the nine's 31.46% of GDP, so no "average person" headline for the nine can be derived.
 - Suggested lane: r (incidence data by decile), then c
-- Status: open; for the author once 288c reads (288c quotes the limit)
+- Status: briefed 354c (author, 2026-12-10: before 288c)
 
 ### A path run alone differs from its batch in the last bits (sum order)
 - Found by: code / 279c, 2026-12-05
