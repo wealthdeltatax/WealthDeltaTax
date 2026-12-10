@@ -1,7 +1,7 @@
-# 350c: the middle path: fund cap, L bounded, S on A2 at s 6, refund promise as a government backstop (results/fund-middle-path/). A study run (S2 only after 341c has merged, so that it runs under `line_anchor: external`; the author does not want it run twice): starts by dispatch or a [run] commit.
-# A push runs the two situations in parallel; a dispatch takes one. A head commit with [smoke] (and not [run]) runs them at smoke size (50 paths, one seed, 30 years, four cells): a check of the driver, not the study.
+# 350c: the middle path: fund cap, L bounded, S on A2 at s 6, refund promise as a government backstop (results/fund-middle-path/). A study run: starts by dispatch or a [run] commit. S2 (341c merged): `line_anchor: external`, pace x swept at 5, 10, 20, 30.
+# A push runs the two situations at each x in parallel (8 jobs); a dispatch takes one situation (stage) and/or one x. A head commit with [smoke] (and not [run]) runs them at smoke size (50 paths, one seed, 30 years, four cells) at x 10 only: a check of the driver, not the study.
 name: fund-middle-path study (350c)
-run-name: ${{ inputs.by || 'code' }} 350c fund-middle-path ${{ inputs.stage || 'a and b' }}
+run-name: ${{ inputs.by || 'code' }} 350c fund-middle-path ${{ inputs.stage || 'a and b' }} x ${{ inputs.x || 'sweep' }}
 on:
   push:
     branches: ['code/350-*']
@@ -9,8 +9,9 @@ on:
     inputs:
       by: {description: 'Role tag shown in the run name', default: 'code'}
       stage: {description: 'a or b (empty: both)', default: ''}
+      x: {description: 'one pace x: 5, 10, 20 or 30 (empty: all four)', default: ''}
 concurrency:
-  group: study-350c-${{ github.ref }}-${{ inputs.stage || 'all' }}
+  group: study-350c-${{ github.ref }}-${{ inputs.stage || 'all' }}-${{ inputs.x || 'all' }}
   cancel-in-progress: false          # a cancel would lose the run
 jobs:
   study:
@@ -19,12 +20,13 @@ jobs:
       fail-fast: false
       matrix:
         stage: ${{ fromJSON(inputs.stage && format('["{0}"]', inputs.stage) || '["a","b"]') }}
+        x: ${{ fromJSON(inputs.x && format('[{0}]', inputs.x) || ((contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '[10]' || '[5,10,20,30]')) }}
     uses: ./.github/workflows/study-reusable.yml
     with:
       brief: 350c
       role: ${{ inputs.by || 'code' }}
-      driver: results/fund-middle-path/run.py --workers {nproc} --stage ${{ matrix.stage }} ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
+      driver: results/fund-middle-path/run.py --workers {nproc} --stage ${{ matrix.stage }} --x ${{ matrix.x }} ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
       tables: results/fund-middle-path/tables.py out
       out_dir: out
-      artifact: ${{ format('fund-middle-path-{0}-{1}', matrix.stage, github.run_id) }}
-      print: ${{ format('tables_{0}.md meta.json', matrix.stage) }}
+      artifact: ${{ format('fund-middle-path-{0}-x{1}-{2}', matrix.stage, matrix.x, github.run_id) }}
+      print: ${{ format('tables_{0}_x{1}.md meta.json', matrix.stage, matrix.x) }}

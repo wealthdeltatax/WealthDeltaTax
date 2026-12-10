@@ -2,7 +2,7 @@
 (339c; the author ruling of 2026-12-09: the refund promise may fail, the failure is measured as the government's borrowing). Settings only: no new lever, defaults unchanged. Built on 349c's driver (`results/fund-calibration/run.py`) and 336c's.
 Run from the repo root (Actions only):  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/fund-middle-path/run.py --stage a --workers 4 --out out    (--smoke: 50 paths, one seed, 30 years, four cells: the S1 dry run)
 Basis as 349c: the 268c council, household arm, `line_growth: cohort`, the fixed threshold, `pace_carry` on, tranche levy N 3, `fund_cost: government` share 1, 20 years, cooperates, opening reserve 0.5% of year-1 GDP, 200 paths by three seeds, 300 years,
-the wealth anchor the arm's own (341c not merged: S2, the study, waits for it and for `line_anchor: external`).
+S2 (the study, 341c merged): `line_anchor: external` (the GDP index plus 1.1% a, 2.1% b) in every cell, and the pace x a council parameter swept at 5, 10, 20 and 30 (`--x`), one job per x and situation. Without `--x` the 268c solved x and the arm's own anchor (the S1 dry run).
 Cells (28): 24 middle-path cells (c in {1, 2, 3, 5} x use {replace, rebate} x l_bound {1, 2, 3} x GDP) and four comparisons: the base (A2 s 3, nothing else), A2 s 6 alone, A2 s 6 with the cap flag on, A2 s 6 with the cap flag on and l_bound 2.
 Per run: 349c's events and series (S below S*, S zero after the refunds, L tops S up, a refund unpaid; S, L and S + L over GDP), the six and the nine, political failure, where the release goes (release, extra, cap cut, rebate), and the government's borrowing."""
 import sys, os, json, time, argparse, importlib.util, subprocess, multiprocessing as mp
@@ -16,8 +16,11 @@ ap.add_argument('--out', default='out')
 ap.add_argument('--smoke', action='store_true')
 ap.add_argument('--horizon', type=int, default=300)
 ap.add_argument('--paths', type=int, default=200)
+ap.add_argument('--x', type=float, default=None, help='350c S2: the pace x of the run (the council parameter swept at 5, 10, 20, 30); omitted: the 268c solved x, as the S1 dry run')
 ARGS = ap.parse_args()
 SIT = ARGS.stage
+TARGET = {'a': 0.011, 'b': 0.021}                 # 341c line_anchor external: the GDP index plus the situation's growth, as results/line-anchor/run.py
+ANCHOR = None if ARGS.x is None else TARGET[SIT]      # S1's dry run (no --x) ran under the arm's own anchor; every S2 run (with --x) is under `external`
 _argv = sys.argv
 sys.argv = ['x', '--workers', '1', '--stage', 'smoke', '--paths', '40']
 _s = importlib.util.spec_from_file_location('pd', 'results/phased-design/run.py')
@@ -90,8 +93,8 @@ def run_cell(cell, seed):
         _Rows.EXTRA = rows
         with pd.seeded(RESERVE_PCT):
             spec = dict(levy='tranche', K=NET / pd.NET_PER_K)
-            x = pd.x_solved(SIT, spec['K'])
-            ctx = replace(ctx0, levy=lt.levy_cfg(spec), gov=GOV, lbound=None if cell['lb'] == 'off' else cell['lb'], regime=BACKSTOP,
+            x = pd.x_solved(SIT, spec['K']) if ARGS.x is None else ARGS.x
+            ctx = replace(ctx0, levy=lt.levy_cfg(spec), gov=GOV, lbound=None if cell['lb'] == 'off' else cell['lb'], regime=BACKSTOP, anchor=ANCHOR,
                        fcap=None if cell['fc'] is None else dict(multiple=float(cell['fc']), use=cell['use']))
             raw = ct.core(ctx, lt.theta_for(spec, t_), gr, gd, x, rows=H, council=dict(cs.COUNCIL, carry=True), adv=None, spec=dict(cs.sw.SPEC, ratio=pd.RATIO(pd.END_GBP)))
         return raw, ct.HOOK[0], x
@@ -165,7 +168,7 @@ def main():
             else:
                 fh.write(json.dumps(rec) + '\n')
                 fh.flush()
-    json.dump(dict(brief='350c', commit=commit, situation=SIT, horizon=H, paths=N, seeds=list(SEEDS), years=YEARS, reserve_pct=RESERVE_PCT, net=NET, anchor='arm (341c not merged)', regime='backstop unlimited', gov_years=GOV['years'], cells=len(CELLS), failed=failed,
+    json.dump(dict(brief='350c', commit=commit, situation=SIT, horizon=H, paths=N, seeds=list(SEEDS), years=YEARS, reserve_pct=RESERVE_PCT, net=NET, anchor='external (341c)' if ANCHOR is not None else 'arm', x=ARGS.x, regime='backstop unlimited', gov_years=GOV['years'], cells=len(CELLS), failed=failed,
                    minutes=round((time.time() - t0) / 60, 1), smoke=ARGS.smoke), open(f'{ARGS.out}/meta.json', 'w'), indent=1)
 
 
