@@ -22,5 +22,5 @@ jobs:
       out_dir: out
       artifact: headline-dry-results
       timeout: 90
-      print: run-info.json headline.json tables.md
+      print: run-info.json headline.json point_record.json tables.md
       print_max_kb: 600

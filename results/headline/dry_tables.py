@@ -21,6 +21,15 @@ for s in ('a', 'b'):
            '### 3. Payers, net WDT and the bloc by decade (mean over paths)', '', '| decade ending | payers | net WDT % GDP | bloc | half | maj50 |', '|---:|---:|---:|---:|---:|---:|']
     md += [f"| {d} | {f(v['payer_share'], 3)} | {f(v['net_wdt_pct_gdp'], 2)} | {f(v['bloc'], 3)} | {f(v['half'], 3)} | {f(v['maj50'], 3)} |" for d, v in h['by_decade'].items()]
     md.append('')
+
+md += ['## 0. The x by levy grid (every case a point run): the six\'s median time (years), never-share of the six and the nine, refund failure, borrowing', '',
+       '| situation | x | levy | six median (P10 to P90) | six never % | nine never % | paths with an unpaid refund % | paths with a borrowing draw % | peak draw, median % GDP | peak claim, median % GDP |', '|---|---:|---|---|---:|---:|---:|---:|---:|---:|']
+for key, g in H['grid'].items():
+    sit_, x_, lev_ = key.split('|')
+    bo = g['borrowing']
+    pk, cl = bo['peak_year_pct_gdp'], bo['peak_claim_pct_gdp']
+    md.append(f"| {sit_} | {x_} | {lev_} | {f(g['six']['median'])} ({f(g['six']['p10'])} to {f(g['six']['p90'])}) | {pc(g['six']['never'])} | {pc(g['nine']['never'])} | {pc(g['refund']['paths_with_unpaid'])} | {pc(bo['paths_with_draw'])} | {f(pk['median'], 3) if pk else 'n/a'} | {f(cl['median'], 3) if cl else 'n/a'} |")
+md += ['', '## 0b. Acceptance checks of the run', '', '```', json.dumps(I['acceptance'], indent=1, default=str), '```', '']
 rows = list(csv.DictReader(open(f'{D}/ribbons.csv', encoding='utf-8')))
 md += ['## 4. One lever at a time: the six\'s median time (years) and never-share, nine\'s never-share', '', '| situation | lever | value | six median (P10 to P90) | six never | nine never |', '|---|---|---|---|---|---|']
 seen = {}
@@ -33,7 +42,7 @@ for (s, lev, val), m in seen.items():
     a, b, c = m['six_median_time'], m['six_never_share'], m['nine_never_share']
     md.append(f"| {s} | {lev} | {val} | {f(a['p50'])} ({f(a['p10'])} to {f(a['p90'])}) | {pc(float(b['p50']))} | {pc(float(c['p50']))} |")
 cube = list(csv.DictReader(open(f'{D}/cube.csv', encoding='utf-8')))
-md += ['', '## 5. The cube', '', '| situation | x | end threshold | gap | six median time | nine never % | promise severity | fund failure % |', '|---|---:|---|---|---:|---:|---:|---:|']
-md += [f"| {c['situation']} | {c['x']} | {c['end_threshold']} | {c['gap']} | {f(c['six_median_time'])} | {pc(float(c['nine_never_share'] or 0))} | {f(c['promise_severity'], 3)} | {pc(float(c['fund_failure'] or 0))} |" for c in cube]
+md += ['', '## 5. The cube', '', '| situation | levy | x | end threshold | gap | six median time | nine never % | promise severity | fund failure % |', '|---|---|---:|---|---|---:|---:|---:|---:|']
+md += [f"| {c['situation']} | {c['levy']} | {c['x']} | {c['end_threshold']} | {c['gap']} | {f(c['six_median_time'])} | {pc(float(c['nine_never_share'] or 0))} | {f(c['promise_severity'], 3)} | {pc(float(c['fund_failure'] or 0))} |" for c in cube]
 open(f'{D}/tables.md', 'w', encoding='utf-8').write('\n'.join(md) + '\n')
 print('\n'.join(md))
