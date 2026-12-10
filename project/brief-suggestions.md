@@ -407,3 +407,10 @@ Entry format, newest at the bottom:
 - Suggested lane: c (read the code against the spec; one small trace)
 - Status: open
 
+
+### `fund_cap` `replace`: price the release with the L* it creates
+- Found by: code / 360c, 2026-12-11
+- Where: `core/waterfall.py:233-236`, `core/replacement.py:158,170,182-186`, `model-specs/fund-cap.md` ("L never falls below L* by a release")
+- Problem: the release X buys a cut whose annual cost is X; the next year L* = n (D + Delta) rises by n X (n 3) while L has fallen by X, so L falls below p L* and is run to 0 by D (a, x 20, c 3, 50 paths: L 74 to 0 in 5 years, political failure 82%). The spec's claim holds only against the pre-cut L*. Not a coding slip; a rule defect. `results/fund-cap-trace/report.md` has the trace and the fix (`X <= (L - c n (D + Delta)) / (1 + c n)`).
+- Suggested lane: g (the rule), then c
+- Status: open
