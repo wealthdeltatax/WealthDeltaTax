@@ -2,6 +2,11 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-10: 356c pace map and 353c diagnostics merged
+- 356c (agent 4, PR 135): `results/council-scenario/pace-map.md`, under external anchor, cohort growth, backstop unlimited, horizon 300, two seeds of 1,000 paths. Political failure rises with x: (a) 5% at x10, 23% x15, 47% x20, 66% x25, 73% x30; (b) 7% x15, 29% x20, 49% x25, 57% x30. Under 50% at x about 20.7 (a) and 25.5 (b); under 25% at about 15.5 (a), 19 (b). Six median years: (a) 86.5 at x10, 45 at x20, 35 at x30; (b) 70, 35, 28. The nine never finish in 44% (a) and 7% (b) at x30. Fund failure and unpaid refund are 0 everywhere (backstop); the government draw is in 3.5% (a) and 0.9% (b) of paths at x30, peak about 1.5 to 1.8% of GDP. Old x (23.7 a, 49.4 b) is about 61% and 85% failure. No x chosen: the author picks.
+- 353c (agent 3, PRs 134, 136): items 1, 2, 3, 5 of the 345c triage not reproduced or low value, dropped; item 4 (household arm not neutral to added zero-wealth adults) reproduces, kept, conditional on population work. Statuses applied in `project/brief-suggestions.md`.
+- 288c now waits only on 350c S2 (agent 2, runs once under the map's x).
+
 ## 2026-12-10: 354c merged (nine-tax non-payer saving); OpenAI notes 05 and 06 recorded
 - 354c (agent 6, PR 130): `incidence_scope: six|nine`; non-payer saving now covers income tax, NICs and VAT; rescaled to the household bill (one factor 0.927; the nine's receipts £24,924 a household against the pack's £23,106). Median worker D5 saving 99.1% (etb) or 111.5% (proportional); by decile etb 95 to 104%, proportional 84 to 124%. `six` default is byte for byte unchanged; nine retired by year 100 in 55% (a) and 96% (b) of paths. Tripwire re-pinned; 288c no longer needs 354c.
 - OA-20261210-05 and -06 (288c release gate, devil's advocate): keep the three gates (350c, 356c now); added the checks and limits to 288c's pre-release audit; no new study. Author rulings still wanted before release: (b) wealth/GDP at year 300 as labelled extrapolation or mean reversion; in-life-only M5 and M8 for the first run.

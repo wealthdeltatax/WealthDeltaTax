@@ -1,6 +1,6 @@
 # 356: The pace map under the headline setting (not a 75% solve)
 
-- **Status:** review (gates 288c and 350c S2)
+- **Status:** done (PR 135 merged 2026-12-10; the author picks the headline x from the map)
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 2
@@ -44,7 +44,7 @@ None.
 - **Gotchas:** workflow_dispatch needs the file on main, so the trigger is a push to the branch; `gh run view --log` fails for 37 jobs, so logs are read per job.
 - **Resume:** none.
 - **Not run:** nothing locally by rule.
-- **State:** review
+- **State:** done, merged
 <!-- progress:end -->
 
 Change report

@@ -1,8 +1,8 @@
 # 350: The middle path: fund cap with L* bounded, S on A2 at s 6
 
-- **Status:** hold (S1 merged; S2, the study, starts when 356c merges, so it runs once under the external anchor and the new x; gates 288c)
+- **Status:** ready (S1 merged; S2, the study, starts when 356c merges, so it runs once under the external anchor and the new x; gates 288c)
 - **Agent:** 2
-- **Needs:** 356c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none; it gates 288c (author, 2026-12-10)
 - **Author/date:** K. Ogata with the guru, 2026-12-09 (follow-up named by 349c)

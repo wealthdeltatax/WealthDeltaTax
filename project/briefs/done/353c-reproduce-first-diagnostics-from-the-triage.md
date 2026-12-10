@@ -1,6 +1,6 @@
 # 353: Reproduce-first diagnostics from the triage
 
-- **Status:** ready (secondary, read-only; interruptible)
+- **Status:** done (PR 134, PR 136 merged 2026-12-10)
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2
@@ -42,7 +42,7 @@ None.
 - **Gotchas:** `f1_household.py check` needs `results/household-arm-run/grid_results.csv`, not in the repo; item 3 uses the `quick` size.
 - **Resume:** none.
 - **Not run:** the checks in the brief ran as `standard-checks` on the PR.
-- **State:** review
+- **State:** done, merged
 <!-- progress:end -->
 
 ## Change report

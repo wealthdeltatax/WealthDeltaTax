@@ -94,7 +94,7 @@ Entry format, newest at the bottom:
 - Where: `model/model_v3/core/revenue.py` (`run_lines`: `n_phase` 6, `G` 30; the fund's payout); read in `results/f1-household/f1-household.md`
 - Problem: under the household arm on a constant 4.74% path, M1a is about 1.0 of GDP in four years of five and 11 to 12 in the fifth (years 10, 15, 20 ...), the fund pays each lump out over two years, and relief runs 7.3, 7.3, 3.8, 3.8 against M1d 4.74. Relief first falls below M1d in year 13 in all 15 (point, schedule) rows and P3 to the end of the short window is 0.29 to 6.90, so F1 at tol 0 cannot reach 75% even with no volatility. Over years 10 to 14 relief sums to 29.85 against 23.70 for M1d. Not tested here: whether more phases or a longer payout window remove it, and whether the legacy arm's year-13 shortfall in 083c has the same cause.
 - Suggested lane: c (diagnose by varying `n_phase` and the payout window on the constant path, no rule change), then g
-- Status: briefed 353c (hold; reproduce first, 345c triage)
+- Status: dropped 2026-12-10 (353c: not reproduced; note: M1a still spikes in single years, untraced)
 
 ### Run fields the acceptance step reads are unknown to the validator
 - Found by: code / 057c, 2026-11-23
@@ -116,8 +116,7 @@ Entry format, newest at the bottom:
 - Where: `household-arm-paths.md` section "Per-path GDP growth"; `model/model_v3/runner/arm.py` (`pre`, `settle`, the lien carry), `flow_switches.py`; reproduce with `run_grid.py --paths 200 --points min_mid --no-legacy --market-paths --gdp-paths indep`
 - Problem: the `ratio 0.25` rerun gives account residual 3.5e-4 at year 99 on one lien-carrying line (2.1e-11 with no GDP path, 2.4e-11 at 1% of the deviation); `median_high` with market paths and `indep` raises I1 (path 89, line 7, year 95, family value 0.00161 against class total 0.00167). Not root-caused. Brief 148c's criterion "I1, the account identity and the ledger ties hold at all five points" is not met for these two runs.
 - Suggested lane: c (diagnosis first; a kernel change is stop-and-report, so the guru decides what follows)
-- Status: briefed 353c (hold; reproduce first)
-
+- Status: dropped 2026-12-10 (353c: not reproduced)
 
 ### From 165c (code, 2026-11-25)
 - Each stage brief: list the hash-pinned files (pack tree, `outputs.yml`, `inputs.md` line 145 as the source of `inputs.json` line 568) as "keep the old text"; the apply tool skips only four lines.
@@ -235,7 +234,7 @@ Entry format, newest at the bottom:
 - Where: `model/model_v3/runner/arm.py` (household hook: per-adult saving and pension accrual by line), `results/population/driver.py`
 - Problem: adding adults to decile 1 with no wealth and no GDP leaves the legacy arm unchanged to 1e-13 but moves the household arm's mean L backstop draw by up to 14% (9.13 to 10.45 GBP bn at +41% adults) and some path-level event years; T, fill year and failure shares do not move. The route (saving and accrual on the added adults) is likely but not traced.
 - Suggested lane: c
-- Status: open
+- Status: kept, conditional on population work (353c: reproduces, +1.3% to +13.5% backstop draw; route untraced)
 
 ### A path with no payer in the window makes a transition cell empty; a final run would refuse
 - Found by: code / 221c part B, 2026-12-02
@@ -399,3 +398,4 @@ Entry format, newest at the bottom:
 
 ### 2026-12-10 · from 358c
 - Which ledger rows deserve a field in the run's `meta` so a reader of a run sees them: N10, N12, N13 first (they change numbers on a sampled run); N11, N20, N29 stay code-only. Sizes to measure: N10, N12, N15, N17, N19, N22, N31. The guru rules on the first; a c brief for the meta fields and a measuring study if the author wants them. Lane: g then c. Status: open
+- 2026-12-10 (353c): item 3 (O1e, M1 constant in the generator mean) dropped: M1 moves with the mean, non-monotone (two sign changes in 0 to 15); item 5 (0.16 pp gap) dropped, a bookkeeping difference.
