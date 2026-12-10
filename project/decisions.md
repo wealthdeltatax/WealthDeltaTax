@@ -2,6 +2,10 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-10 (night): 350c merged, the middle path does not work; the audit is next
+- 350c S2 (agent 2, PR 137; 672 cell runs, x 5, 10, 20, 30, a and b, external anchor, backstop unlimited): no cell keeps S rarely short, L bounded and political failure no worse than the base at any x. Every `fund_cap` `replace` cell behaves like the cap flag on (L 0, six in 1 to 9 years, political failure 100%); `rebate` bounds L (c 1: 13% of GDP at year 100 in a) but stops the replacement (six and nine never finish at c 1), political failure 93.5 to 100% (a), 62.5 to 100% (b). `l_bound` changes little. x moves the base far more than any fund setting: base political failure 0, 6, 46, 71% (a), 0, 0.2, 32, 58% (b).
+- Guru proposal: A2 s 6, no cap, no `l_bound`, cap flag off, at every x: failure within 0.7 points of the base or 1 to 6 points below at x 20 and 30, borrowing smaller than the base (a x 30: 14.8% of paths against 35.7%). It does not bound L. Author ruling wanted: accept an unbounded L (14 to 44 times GDP at year 100 at x 5) as a labelled stress, or choose the failing bounded cells. Unexplained: why `replace` cells end with L 0 whatever c (read `fund-cap.md`); seeds are pooled, no spread read.
+
 ## 2026-12-10 (late): x is swept; 350c S2 released
 - Author: x is a council parameter, shown as a whole curve, not picked. 350c S2 runs every fund cell at x = 5, 10, 20, 30 under the external anchor and names the x its proposed setting holds at; 288c carries x as an axis and the point needs a labelled reference x (author rules after 350c). The 288c pre-release audit waits until 350c is merged. 350c Needs cleared (356c merged); 288c Needs 350c.
 

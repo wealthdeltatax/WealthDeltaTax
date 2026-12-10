@@ -1,6 +1,6 @@
 # 350: The middle path: fund cap with L* bounded, S on A2 at s 6
 
-- **Status:** ready (S1 merged; S2, the study, runs now under the external anchor at x = 5, 10, 20 and 30; gates 288c)
+- **Status:** done (S1 PR 128, S2 PR 137 merged 2026-12-10)
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2
@@ -49,7 +49,7 @@ None.
 - **Gotchas:** the artifact host is blocked, so the tables are the printed text of each job's Tables step (not sha-verified); the study's print list named `tables_{a,b}_x5.md` but the files are `x5.0.md`, so only the log copies exist outside the artifacts; seeds pooled, no per-seed spread read; S and L over GDP at years 50, 150, 200 and the borrowing P10 and P90 are in `runs.jsonl` only.
 - **Resume:** nothing to resume; follow-ups in the change report.
 - **Not run:** the headline run; a rerun (the run is not in doubt).
-- **State:** S2 done (read); awaiting the guru
+- **State:** done, merged
 <!-- progress:end -->
 
 ## Change report

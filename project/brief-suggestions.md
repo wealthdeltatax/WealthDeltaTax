@@ -399,3 +399,11 @@ Entry format, newest at the bottom:
 ### 2026-12-10 · from 358c
 - Which ledger rows deserve a field in the run's `meta` so a reader of a run sees them: N10, N12, N13 first (they change numbers on a sampled run); N11, N20, N29 stay code-only. Sizes to measure: N10, N12, N15, N17, N19, N22, N31. The guru rules on the first; a c brief for the meta fields and a measuring study if the author wants them. Lane: g then c. Status: open
 - 2026-12-10 (353c): item 3 (O1e, M1 constant in the generator mean) dropped: M1 moves with the mean, non-monotone (two sign changes in 0 to 15); item 5 (0.16 pp gap) dropped, a bookkeeping difference.
+
+### `fund_cap` replace cells end with L 0 whatever the multiple
+- Found by: code / 350c, 2026-12-10
+- Where: `core/fund_design.py`, `model-specs/fund-cap.md`
+- Problem: all twelve `replace` cells (c 1, 2, 3, 5) behave like the cap flag on: L 0, political failure 100%; the spec says L never falls below L* by a release, so this may be a defect, not a result. `l_bound` also changes nothing in 26 of 32 groups (a) and 10 of 32 (b), unexplained.
+- Suggested lane: c (read the code against the spec; one small trace)
+- Status: open
+
