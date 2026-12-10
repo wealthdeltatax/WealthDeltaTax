@@ -358,3 +358,31 @@ Entry format, newest at the bottom:
 - Problem: it says 0 to 1, 0 to 0.5 and 0 to 1; since 333c they are -1 to 1, -0.5 to 0.5 and -1 to 1. Editing it changes `levers_sha256`, so the tripwire baseline must be re-pinned (outside 333c's Touches).
 - Suggested lane: c
 - Status: open
+
+### `levers.csv` is the register's tables, not the lever file: 20 lever keys never reach the presentation
+- Found by: code / 344c, 2026-12-10
+- Where: `model/model_v3/out/final_run.py:110` (`register_rows`); `model-specs/lever-register.md` (sections 1 to 3); `tests/model/model_v3/test_final_run.py:80`
+- Problem: `levers.csv` holds only the rows of the register tables. No row exists for `fund_cap` and `cap_release` (336c), `reserve_unit_gdp` (320c), `l_bound` (349c), `promise_regime` with `promise_ceiling`, `promise_q`, `promise_cap_form`, `promise_defer` (339c), `promise_k`, `promise_fall`, `retirement_pace`, `levy_phase` and `levy_phase_years`, or the effect constants. A ribbon for any of them cannot be labelled from the file; the test only checks "at least 30 rows". Two register rows (`Opening reserve`, `Pace x`) name no lever key (they are driver settings). Detail: `results/code-review/replacement-runner-levers.md` sections 2 and 3.
+- Suggested lane: guru (rows for the merged levers, and say which rows are driver settings), then c (a test that every key of `levers.json` is named in a register row or listed as a constant; 288c's data contract says `levers.csv` is the register as data)
+- Status: open
+
+### The register's retirement order default, statuses and ranges are stale
+- Found by: code / 344c, 2026-12-10
+- Where: `model-specs/lever-register.md` lines 30, 31, 35, 39, 43, 53 to 55
+- Problem: line 31 gives the default order as "one at a time, six first then three" but `levers.json` has `parallel` (the council's runs set `ascending` in the driver); line 39 says `promise_cover` is in flight (313c merged); line 30 says the threshold map is in flight (319c merged); line 35 says n and p are unranked and parked (320c, 349c built) and gives n 1 to 5, s 1 to 6 months where the input rows say n 0 to 5 (central 0) and s 0.5 to 6 (a multiple, not months); line 43 and rows 53 to 55 still say T1, S1 and S1d need 333c and show only the positive range. `levers.csv` copies these words (see the entry above).
+- Suggested lane: guru
+- Status: open
+
+### `schedule_family` and `threshold_basis` in levers.json have no reader; `pace_carry` and `retirement_pace` under `parallel` are accepted and ignored
+- Found by: code / 344c, 2026-12-10
+- Where: `model/model_v3/levers.json`; `model/model_v3/runner/runner.py:264` (hard-codes `'logistic_ln'`); `model/model_v3/runner/fund_switches.py:37 to 38`
+- Problem: changing either of the first two keys does nothing, and a run with `pace_carry: on` under `retirement_order: parallel` is accepted with no message and no effect. The notes say "read only under ascending", so these are traps, not defects. `gov_cost_floor` has no test with a floor above 0.
+- Suggested lane: c (a refusal or a label in the run record for the ignored keys; a test for the floor; either delete the two dead keys or read them)
+- Status: open
+
+### runner.py is at its budget: move the three lever readers and the three prerequisite checks out
+- Found by: code / 344c, 2026-12-10
+- Where: `model/model_v3/runner/runner.py:115 to 137` (`incidence_method`, `horizon`, `promise`), `:274 to 281` (prerequisite checks), `:52` (`HORIZONS`, also `runner/out_burden.py:33`), `:112` (`context()`'s 488-character return, edited by every lever brief)
+- Problem: every lever brief adds a `Ctx` field and a keyword in line 112 (a merge conflict in 338c) and counts against the 467-line budget. The other lever readers live in their modules. Moving the three readers and one `wf.needs(ctx, kw)` frees about 25 lines; one `HORIZONS`; a dict of the optional switches would end the conflicts in line 112.
+- Suggested lane: c (a refactor brief with the tripwire as the check; needs the architecture budget rows updated)
+- Status: open
