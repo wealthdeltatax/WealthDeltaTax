@@ -1,6 +1,6 @@
 # 358: Ledger of assumptions and normalisations
 
-- **Status:** ready (secondary; read-only, interruptible)
+- **Status:** done
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2
@@ -43,7 +43,7 @@ None.
 - **Gotchas:** several files with hits (sweeps, out_sweeps, fund_switches, out_revenue, pension_lien, effects) and all study reports were not read; "not measured" means no size found.
 - **Resume:** none.
 - **Not run:** no study; no model code touched.
-- **State:** review
+- **State:** done (PR 133 merged, retired 2026-12-10)
 <!-- progress:end -->
 
 ```

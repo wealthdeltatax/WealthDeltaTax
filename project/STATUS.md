@@ -10,10 +10,10 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 346c (Split decisions by topic and trim status) | 353c |
+| Agent 2 | 353c (Reproduce-first diagnostics from the triag…) |  |
 | Agent 3 | 350c (The middle path) |  |
 | Agent 4 | 356c (The pace map under the headline setting) |  |
-| Agent 5 | 358c (Ledger of assumptions and normalisations) | 288c |
+| Agent 5 | 288c (The headline baseline run and the headline…) |  |
 | Agent 6 | 354c (Non-payer saving incidence for the nine ta…) |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
@@ -28,6 +28,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-10: 346c S2 (PR 132) and 358c (PR 133) merged and retired. 346c: STATUS is 67 lines (the 245 older entries are in `project/status-archive.md`, moved unchanged); `project/decisions-index.md` indexes the decisions by topic. 358c: `model-specs/assumptions-ledger.md`, 33 rows (scalings, substitutions, caps, inputs fixed by drivers); rows no output labels are listed for the guru (N3, N10 to N15, N17 to N21, N26, N31, N33); 7 sizes not measured (N10, N12, N15, N17, N19, N22, N31).
 - 2026-12-10: 355c (PR 131) merged: I-D4a central 6.14 from the pack (a (J) row; 5.94 was on calendar-2021 GDP of 2,284); low 5.80 and high 7.5 unchanged (sources not held); the household arm reads the pack so no headline number moves; a sampled run now centres I-D4a on 6.14. 357r retired (OA-20261210-04): the nine about 31% of GDP, about 9% stays standing.
 
 Entries dated 2026-12-07 and older are in `project/status-archive.md` (245 entries, moved unchanged).

@@ -1175,3 +1175,7 @@ The author trusts the earlier judgement: the six (corporation tax, CGT, IHT, sta
 ## 2026-12-10 Guru: 355c merged and retired
 
 PR 131 merged on green; tripwire and budget hold on main. I-D4a central 6.14 (J); the arm reads the pack, so no headline number moves; sampled runs (tornado, ranges) now centre I-D4a on 6.14, and the old tornado studies are historic. Ledger row N2.
+
+## 2026-12-10 Guru: 346c S2 and 358c merged and retired
+
+PRs 132 and 133 merged on green (132 needed a STATUS union with main, resolved on its branch). STATUS trimmed to 67 lines, older entries in `project/status-archive.md`; decisions index by topic added. 358c: the assumptions ledger, 33 rows; the unlabelled ones are a to-do for the guru (suggestion filed); no model change.

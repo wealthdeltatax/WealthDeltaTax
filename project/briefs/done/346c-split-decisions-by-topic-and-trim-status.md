@@ -1,6 +1,6 @@
 # 346: Split decisions by topic and trim status
 
-- **Status:** ready (S2 released; secondary, interruptible: stop when 288c is ready to start)
+- **Status:** done
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2
@@ -43,5 +43,5 @@ None.
 - **Done:** S1 (merged, PR 127). S2: the 245 "Recently done" entries dated 2026-12-07 and older moved unchanged to `project/status-archive.md` (newest first); STATUS keeps the 17 entries from 2026-12-08 on, the open sections and a pointer; "Last updated" already read 2026-12-10; the agent table block untouched. Every non-blank line of the old STATUS is in STATUS or the archive (checked by script). `check_agent_docs.py` and `build_lane_plan.py --check`: both exit 0. No file under `model/` touched.
 - **Next:** none; the guru may later move the dated items in "Runs started" the same way (not in this brief).
 - **Resume:** nothing to resume.
-- **State:** done (S2 awaiting merge)
+- **State:** done (PR 132 merged, retired 2026-12-10)
 <!-- progress:end -->
