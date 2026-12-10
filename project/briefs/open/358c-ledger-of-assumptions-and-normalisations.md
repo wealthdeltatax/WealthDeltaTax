@@ -37,11 +37,26 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** S1 and S2 read-only: `model-specs/assumptions-ledger.md` now has 33 rows (N1 to N9 kept, N10 to N33 added) in four sections, a search record and a list of what was not searched, and the unlabelled rows as a to-do.
+- **Next:** the guru rules on which unlabelled rows get a `meta` field; a later brief could measure sizes for N10, N12, N15, N17, N19, N22, N31.
+- **Decisions:** none; no normalisation judged right or wrong.
+- **Gotchas:** several files with hits (sweeps, out_sweeps, fund_switches, out_revenue, pension_lien, effects) and all study reports were not read; "not measured" means no size found.
+- **Resume:** none.
+- **Not run:** no study; no model code touched.
+- **State:** review
 <!-- progress:end -->
+
+```
+Change report
+- Task: 358c ledger of assumptions and normalisations
+- Files changed: model-specs/assumptions-ledger.md (completed ledger); this brief (progress block, report)
+- What is different now: 33 rows with file and line, size or "not measured", labelled column, status, introducing brief; search record; unlabelled to-do
+- New or changed interfaces: none
+- Acceptance criteria: every row has a where, a size or "not measured", and a labelled column: met; search terms and files read listed: met; unlabelled rows listed separately: met; unread files and reports listed as not searched
+- Deviations from the brief: none; reports (`results/*/report.md`) were not searched, so sizes there are missing
+- Risks / follow-ups: line numbers drift; sizes mostly "not measured"; the Labelled column reflects source and the decisions log, not a check of every output file
+- Instruction friction: none
+- Verification: `python3 project/tools/check_agent_docs.py` rc 0 with no output; no runs started
+- Overview sections likely needing an update: none
+- Commit / branch: code/358-ledger, PR below
+```
