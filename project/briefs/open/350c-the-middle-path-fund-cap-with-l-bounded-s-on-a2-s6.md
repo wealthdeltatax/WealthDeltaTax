@@ -43,11 +43,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1: `results/fund-middle-path/run.py` (28 cells: 24 middle-path and 4 comparisons, backstop unlimited in every cell, borrowing recorded), `tables.py`, the workflow `fund-middle-path.yml`; no new lever.
-- **Next:** read the dry run; S2 (the study, the report) only after 341c merges.
-- **Decisions:** the cap flag is off in the 24 cells (E0); the four comparisons are the base, A2 s 6 alone, with the cap flag on, and with the cap flag on and l_bound 2.
-- **Gotchas:** the arm's own wealth anchor until 341c merges, so the dry run says nothing about results.
-- **Resume:** dry run on PR; then wait for 341c.
-- **Not run:** the study.
-- **State:** S1 merged; S2 released (356c merged), x = 5, 10, 20, 30
+- **Done:** S1 (merged): driver, 28 cells, workflow, no new lever. S2 driver: `line_anchor: external` in every cell, `--x` (pace x 5, 10, 20, 30), workflow one job per x and situation (8 jobs); smoke at x 10 green (run 48642460026, both situations, anchor external read in the headers). The study started by the `[run]` commit that carries this note: started, not read.
+- **Next:** read the 8 jobs (tables_{a,b}_x{5,10,20,30}.md); write `results/fund-middle-path/report.md` (each x on its own, the best cell per x, whether one setting holds across all four, one proposed headline fund setting naming its x, labelled the guru's) and the change report.
+- **Decisions:** the cap flag is off in the 24 cells (E0); four comparisons (base, A2 s 6 alone, cap flag on, cap flag on and l_bound 2); x is a council parameter swept, not picked; no cell trimmed (run budget not yet known: tell the guru if a job times out).
+- **Gotchas:** per-job output only (the artifact host is blocked): read the printed `tables_*.md`; at x 5 the nine never finish, read the cells over the years that exist.
+- **Resume:** read the study run, then S2's report.
+- **Not run:** the headline run.
+- **State:** S2 study started, not read
 <!-- progress:end -->
