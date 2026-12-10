@@ -2,6 +2,10 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-10 (night): audit rulings on the levy, x and the fund
+- Author: the corporate levy at the point is `tranche` (the type he chose as most representative); its net rate (N1, N2, N3) is a council parameter and is swept, with the constant 2.82% as comparator. x is a council parameter and is swept; the point's x and N are labelled reference settings, not chosen values: the model shows the space the council works in. Consequence: the 356c pace map (constant 2.82%) and the 350c fund study (N3 only) do not cover the tranche grid; x by N has to be mapped.
+- Fund setting: the guru picks the option the evidence supports (A2 s 6, cap off), labelled a choice; the fund cap stays a swept row. Year-300 wealth/GDP and in-life-only M5 and M8: explained to the author, ruling pending.
+
 ## 2026-12-10 (night): 350c merged, the middle path does not work; the audit is next
 - 350c S2 (agent 2, PR 137; 672 cell runs, x 5, 10, 20, 30, a and b, external anchor, backstop unlimited): no cell keeps S rarely short, L bounded and political failure no worse than the base at any x. Every `fund_cap` `replace` cell behaves like the cap flag on (L 0, six in 1 to 9 years, political failure 100%); `rebate` bounds L (c 1: 13% of GDP at year 100 in a) but stops the replacement (six and nine never finish at c 1), political failure 93.5 to 100% (a), 62.5 to 100% (b). `l_bound` changes little. x moves the base far more than any fund setting: base political failure 0, 6, 46, 71% (a), 0, 0.2, 32, 58% (b).
 - Guru proposal: A2 s 6, no cap, no `l_bound`, cap flag off, at every x: failure within 0.7 points of the base or 1 to 6 points below at x 20 and 30, borrowing smaller than the base (a x 30: 14.8% of paths against 35.7%). It does not bound L. Author ruling wanted: accept an unbounded L (14 to 44 times GDP at year 100 at x 5) as a labelled stress, or choose the failing bounded cells. Unexplained: why `replace` cells end with L 0 whatever c (read `fund-cap.md`); seeds are pooled, no spread read.
