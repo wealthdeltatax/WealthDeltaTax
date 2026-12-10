@@ -37,8 +37,10 @@ def setting(levers):
         if ph == 'ramp' and yrs > 0:
             raise ValueError("levy_phase 'ramp' needs corporate_levy 'credited' or 'tranche', not 'constant'")
         return None
+    if v not in ('credited', 'tranche'):                                              # 351c B3: the name is checked before the grid is read
+        raise ValueError(f"corporate_levy must be 'constant', 'credited' or 'tranche', not {v!r}")
     taus = levers['axes']['tau_0']
-    if v not in ('credited', 'tranche') or len(taus) != 1:
+    if len(taus) != 1:
         raise ValueError(f"corporate_levy must be 'constant', 'credited' or 'tranche' with one tau_0 on the grid, not {v!r} with {taus}")
     cfg = dict(tau=float(taus[0])) if v == 'credited' else dict(tau=float(taus[0]), kind='tranche', tau_m=float(max(levers['axes']['tau_m'])))
     return {**cfg, 'phase_years': yrs} if ph == 'ramp' and yrs > 0 else cfg

@@ -36,7 +36,7 @@ def test_R1_the_lever_reads_and_refuses():
 
 def test_R2_no_regime_is_the_fund_as_it_was_with_no_new_key():
     a, b = run([0, 0, 0, 10, 0, 0, 0, 0], SHOCK), run([0, 0, 0, 10, 0, 0, 0, 0], SHOCK, cfg={'regime': None})
-    assert a.keys() == b.keys() and not {'gov_draw', 'claim_paid', 'deferred'} & a.keys()
+    assert a.keys() == b.keys() and not {'gov_draw', 'claim_admitted', 'deferred'} & a.keys()
     assert all(np.array_equal(a[k], b[k]) for k in a if isinstance(a[k], np.ndarray))
     assert a['unpaid'][2, 0] == pytest.approx(26.0)                      # 50 due, S 12 and L 12 pay 24 ... the rest is unpaid: 50 - 24 = 26
 
@@ -64,7 +64,7 @@ def test_R4_the_backstop_never_exceeds_its_ceiling():
 def test_R5_a_cap_never_pays_more_than_the_claim_and_paid_deferred_and_lost_equal_the_claim(form, q, defer):
     ref = [10, 10, 10, 0, 0, 0, 0, 0]
     f = run([0] * T, ref, dict(mode='capped', q=q, form=form, defer=defer, levy=np.full((T, 1), 4.0)))
-    paid, dq, lost = f['claim_paid'][:, 0], f['deferred'][:, 0], f['claim_lost'][:, 0]
+    paid, dq, lost = f['claim_admitted'][:, 0], f['deferred'][:, 0], f['claim_lost'][:, 0]
     claim = np.cumsum(ref)
     assert (paid >= 0).all() and (np.cumsum(paid) <= claim + 1e-9).all()
     assert np.allclose(np.cumsum(paid) + dq + np.cumsum(lost), claim)     # in every year: paid + deferred + lost = claim to date

@@ -1113,3 +1113,37 @@ Merged on green `standard-checks`: 320c PR 115, 339c PR 119 (PR 117 closed as su
 ## 2026-12-09 Author: the refund promise may fail; measure the borrowing instead
 
 The requirement that the refund never fails is dropped as a hard constraint. Failures are allowed, minimised, and measured: the government borrowing needed to cover them and the share of scenarios in which it is needed, to gauge the magnitude. Implementation needs no new lever: 339c's `promise_regime: backstop` unlimited already books the claim (`gov_claim`). 350c ranks fund settings by it (share of paths, peak year, total, peak outstanding claim, repaid or not, against debt interest 3.5% of GDP and the replaced revenue D); 288c reports it for the point, the fans, the ribbons and the cube, and S0 checks the writer's contract carries the series. 'Refund unpaid' stays as a secondary count. This changes tier 1 (broken promise as a hard constraint) to a measured magnitude; the 339c finding to read beside it: backstop without a ceiling draws in 26.3% of (a) paths at N1 (peak ~3% of GDP, worst 21.8%), unrepaid at the horizon in 12.6%.
+
+## 2026-12-10 Guru: 343c, 345c merged and retired; 288c S0 merged; 351c gates 288c
+
+343c (PR 121), 345c (PR 122) and 288c S0 (PR 116) merged on green standard-checks; tripwire and budget hold on main. 288c's S0 is in; the brief stays open for S1. 343c: B1 to B4 (none on a default path) and claims C1 to C6; 345c: statuses applied to `brief-suggestions.md` (the proposed drops and folds, the kept ones marked briefed 352c or 353c). 351c (agent 3) settles the questions that could change what the fund figures mean before the one run: the safe return gross or net (18d), the fund outflow identity (C5), what the 339c share_paid and the s_empty flag measure (C3, C4), and fixes B1 to B4; 288c's Needs are 341c and 351c. 352c (hygiene) and 353c (reproduce-first diagnostics) held until 288c is dispatched. 344c (agent 6) and 341c (agent 2) not yet pushed.
+
+## 2026-12-10 Guru: 344c merged and retired; 350c gates 288c; register refreshed
+
+344c (PR 124, a read-only review; its branch conflicted only in the suggestions file, resolved by union and pushed) merged and retired: 15 mismatches (M1 to M15), `levers.csv` names only the register's rows (20 keys had none), two keys with no reader. The guru refreshed `lever-register.md`: default retirement order and pace, stale statuses (313c, 319c, 320c, 349c), signed effect ranges, rows for the merged levers; the opening reserve and pace x marked as driver settings. Author: 350c gates 288c, which now needs 341c, 350c and 351c. 288c S1 adds the levers-record test.
+
+2026-12-10: secondary briefs released to the free agents: 348c (papers against the record) to agent 4, 347c (results and notes index) to agent 5. 346c, 352c, 353c stay held. 341c (agent 2, out of tokens, draft PR 123 green) and 351c (agent 3, PR 125 checks running) not merged.
+
+## 2026-12-10 Author rule: agents do not create subagents; guru: 351c, 347c, 346c S1 merged and retired
+
+Author: no agent starts subagents, forks or parallel agents; tasks run sequentially (agent 4 tried). Added to `AGENTS.md` (Rules for all) and `project/agents/agent-code.md`. 351c (PR 125): the safe return is gross, `o` charged once; no double count; the outflow identity closes and the `R` view omits the planned and extra draws; no 339c reading changes; B1 to B4 fixed; the flag renamed `s_zero_after_refunds`. 347c (PR 126) and 346c S1 (PR 127) merged; 346c stays open for S2 (STATUS trim), waiting on the guru's word. 288c Needs 341c and 350c only. 341c: S2 built, its study run started and not read (agent 2 out of tokens, draft PR 123): the guru or another agent reads it.
+
+## 2026-12-10 Author: assignments
+
+350c agent 3, after 341c (it gates 288c); 288c agent 5 after 350c (agent 5 kept free for it); 348c agent 4; 346c agent 6 (S2 released: STATUS entries dated 2026-12-07 and older to `status-archive.md`); housekeeping briefs: 352c (agent 6, after 341c: the code hygiene) and 353c (agent 4, after 348c: the reproduce-first diagnostics). Agent 2 is out of tokens, so 341c's study is read by whoever picks it up; the author expects it soon.
+
+## 2026-12-10 Author rulings: promise regime, s_empty, I-D4a, rename, held notes, nine's incidence, 341c
+
+Headline main promise reading: `backstop` unlimited (the borrowing), `rule` and `capped` labelled rows. `s_empty` output id renamed `s_zero_after_refunds` (in 352c). I-D4a recomputed from the pack, 6.14 (355c; no headline number moves, the arm reads the pack). wdt-web rename dropped. Held OpenAI notes OA-20261130-06 to 08 dropped as superseded. Non-payer saving extended to the nine before 288c: 354c, gates 288c (needs: 341c, 350c, 354c). 341c: wait for agent 2. Capital allocation design note: guru writes now.
+
+## 2026-12-10 Guru: capital allocation design note written
+
+`model-specs/capital-allocation-note.md` (read-only): three effects (allocative level A, capital deepening K, ongoing growth G, stress only); the six-tax mapping; the overlap with E1, E3, E4 and M1 and a disjointness rule at 342c's selection step; proposed levers `effect_alloc_pct`, `effect_deepen_pct` (-5 to 5, no evidence), built after 288c with the selected-effects run. Three questions to the author in the note.
+
+## 2026-12-10 Author: capital allocation
+
+Six-tax grouping confirmed (corporation tax, CGT, IHT, stamp duties, business rates, council tax); two levers `effect_alloc_pct` (A) and `effect_deepen_pct` (K), range -10 to 10 like E1, E3 and E4; built after 288c with 342c. 341c: keep waiting for agent 2 (the guru does not read it).
+
+## 2026-12-10 Guru: priority is what 288c needs
+
+288c waits on 341c (agent 2, out of tokens), 350c and 354c. Order: 354c to agent 6 now (346c paused, S1 merged); 350c S1 (driver and dry run) to agent 3 now, S2 after 341c merges so the study runs once under the external anchor; 341c waits for agent 2. Secondary and held: 346c S2, 352c (after 341c and 350c), 353c (agent 4 after 348c), 355c, 342c. Agent 5 stays free for 288c; agent 4 keeps 348c (docs only, no conflict with the gating work).

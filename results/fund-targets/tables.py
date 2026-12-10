@@ -33,7 +33,7 @@ def q3(v):
 def events(rs):
     n = sum(r['n'] for r in rs)
     o = []
-    names = {'s_below_after_fill': 'S below S* at the year end, after S has first filled', 'l_tops_s_after_fill': 'L tops S up, after S has first filled', 's_empty': 'S empty at the refunds (L backstop at work)', 'l_backstop': 'L pays a refund',
+    names = {'s_below_after_fill': 'S below S* at the year end, after S has first filled', 'l_tops_s_after_fill': 'L tops S up, after S has first filled', 's_zero_after_refunds': 'S zero after the refunds (L backstop at work)', 'l_backstop': 'L pays a refund',
              'l_below_after_fill': 'L below L*, after L has first filled', 's_below': 'S below S* at the year end, all years (includes the fill)', 'l_below': 'L below L*, all years (includes the fill)'}
     for k, lab in names.items():
         paths = sum(r['events'][k]['paths'] for r in rs) / n

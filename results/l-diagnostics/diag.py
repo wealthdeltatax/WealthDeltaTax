@@ -223,7 +223,7 @@ def common(raw, cap, x, name, mask=None):
                first_unmet_median=float(np.median(sz['first_unmet_year'][m & (sz['first_unmet_year'] > 0)])) if (m & (sz['first_unmet_year'] > 0)).any() else None,
                unpaid_refund_share=mean(np.asarray(f['refund_unpaid_n']) > 0), unpaid_refund_first_year_median=float(np.median(np.asarray(f['refund_unpaid_year'])[m & (np.asarray(f['refund_unpaid_year']) > 0)])) if (m & (np.asarray(f['refund_unpaid_year']) > 0)).any() else None,
                unpaid_refund_year1_share=mean(np.asarray(f['refund_unpaid_year']) == 1), unpaid_refund_bn_mean=mean(np.asarray(f['unpaid']).sum(axis=0)), cost_unpaid_share=mean(np.asarray(f['cost_unpaid_n']) > 0),
-               L_backstop_share=mean(np.asarray(f['l_backstop_n']) > 0), L_backstop_draw_bn_mean=mean(np.asarray(f['dL_refund']).sum(axis=0)), s_empty_share=mean(np.asarray(f['s_empty_n']) > 0),
+               L_backstop_share=mean(np.asarray(f['l_backstop_n']) > 0), L_backstop_draw_bn_mean=mean(np.asarray(f['dL_refund']).sum(axis=0)), s_empty_share=mean(np.asarray(f['s_zero_after_refunds_n']) > 0),
                M1a_pct_gdp_years_mean=mean(np.asarray(r['M1a']).sum(axis=0)), refunds_due_bn_mean=mean(np.asarray(f['due']).sum(axis=0)),
                L_bn_median={y: float(np.median(L[y - 1][m])) for y in (10, 20, 30, 40, 60, 80, 100)}, L_pct_gdp_median={y: float(np.median((100 * L[y - 1] / gdp[y - 1])[m])) for y in (10, 20, 30, 40, 60, 80, 100)},
                L_pct_gdp_mean={y: float((100 * L[y - 1] / gdp[y - 1])[m].mean()) for y in (30, 60, 100)}, L_draws_bn_mean=draws, L_draws_total_bn_mean=float(sum(draws.values())), bridge_err=err,

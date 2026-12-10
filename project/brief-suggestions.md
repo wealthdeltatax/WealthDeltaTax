@@ -45,7 +45,7 @@ Entry format, newest at the bottom:
 - Where: `.claude/skills/wdt-web/`, `project/skills/wdt-web.skill`, the role name `web` in `AGENTS.md`, `project/agents/`, `project/OVERVIEW.md`, and the claude.ai account skill
 - Problem: the lane letter is `s` (site) but the role and skill are called web. Not decided; the author may do it.
 - Suggested lane: g
-- Status: open
+- Status: dropped (author, 2026-12-10: leave as wdt-web)
 
 ### RATES 0.35% burden uses terminal wealth, M2 in metrics.md uses start-of-year wealth
 - Found by: research / brief 012r stage B4, 2026-11-17
@@ -66,21 +66,21 @@ Entry format, newest at the bottom:
 - Where: `model-specs/inputs.md` I-D4a; `data/country-packs/GBR/wealth_distribution.csv` (`wealth_total` all 13,568, `gdp` 2,211.48)
 - Problem: the pack gives 13,568 / 2,211.48 = 6.14; the register central is 5.94 on calendar-2021 GDP of 2,284 (OECD via FRED, not held). The base reads the pack, so the register row and the pack disagree on the same ratio. Decide whether the register row is recomputed from the pack (a `(J)` row, author decides) or the pack GDP is replaced
 - Suggested lane: r
-- Status: open
+- Status: briefed 355c (author: recompute from the pack, 2026-12-10)
 
 ### Pack rebuild needs a full git history
 - Found by: guru review of 067c, 2026-11-19
 - Where: `model/model_v3/pack/build_gbr.py` `added()`
 - Problem: the manifest `retrieved` dates come from `git log --follow` of each source file (066c). In a shallow clone the builder writes 2026-11-17 for every file and the committed manifest (2026-09-30 and 2026-11-15) is not reproduced, so the byte-identical rebuild check fails there. It passes in a full clone
 - Suggested lane: c
-- Status: open
+- Status: dropped (345c triage, 2026-12-10: every rebuilding workflow checks out with fetch-depth 0)
 
 ### I-D4b central assumes fewer adults per household than I-D4h
 - Found by: guru review of 069r, 2026-11-19
 - Where: `model-specs/inputs.md` I-D4b (central, method of `012r-b1-derivations.md`) and I-D4h
 - Problem: I-D4b's central implies 1.77 adults per household; I-D4h's central, read from Tables 2.9 and 2.11, is 1.93 and counts people 16 and over. The two rows can drive different adult counts in `base.py`. Author to choose whether I-D4b's central is recomputed with 1.93 and whether an 18-and-over count is needed (the author could upload ONS mid-2021 population by age to separate the 16 and 17-year-olds)
 - Suggested lane: r
-- Status: open
+- Status: dropped (fixed: I-D4b and I-D4c use I-D4h 1.93; 345c triage)
 
 ### Fixture fake numbers are positional, so inserting an output shifts pinned test values
 - Found by: guru / 079g, 2026-11-20
@@ -94,14 +94,14 @@ Entry format, newest at the bottom:
 - Where: `model/model_v3/core/revenue.py` (`run_lines`: `n_phase` 6, `G` 30; the fund's payout); read in `results/f1-household/f1-household.md`
 - Problem: under the household arm on a constant 4.74% path, M1a is about 1.0 of GDP in four years of five and 11 to 12 in the fifth (years 10, 15, 20 ...), the fund pays each lump out over two years, and relief runs 7.3, 7.3, 3.8, 3.8 against M1d 4.74. Relief first falls below M1d in year 13 in all 15 (point, schedule) rows and P3 to the end of the short window is 0.29 to 6.90, so F1 at tol 0 cannot reach 75% even with no volatility. Over years 10 to 14 relief sums to 29.85 against 23.70 for M1d. Not tested here: whether more phases or a longer payout window remove it, and whether the legacy arm's year-13 shortfall in 083c has the same cause.
 - Suggested lane: c (diagnose by varying `n_phase` and the payout window on the constant path, no rule change), then g
-- Status: open
+- Status: briefed 353c (hold; reproduce first, 345c triage)
 
 ### Run fields the acceptance step reads are unknown to the validator
 - Found by: code / 057c, 2026-11-23
 - Where: `docs/model-v3/outputs.yml` `run_fields_added`, `pipeline/validate_outputs.py` RUN_FIELDS; `acceptance.md` step 5
 - Problem: `run.py` writes `seed`, `level2_draws`, `level2_paths` and `unfilled_paths` (step 5 asserts on them) and V12 warns `unknown field` for each; also OT1 cells carry the swing as lo to hi (signed effects are not in the file) and 12 OP6 cells have no series (V10 warnings).
 - Suggested lane: g (add the four fields to `run_fields_added`), then c
-- Status: open
+- Status: dropped (the four fields are in RUN_FIELDS; 345c triage)
 
 - 057c: O1e on the household arm: short-window M1 is constant in the generator mean (1.1236 at 0 to 15 percent, all three schedules), so no break-even exists. Check whether the household arm reads `RET['mean']` in M1 before the O1e output is specified for it.
 ### architecture.md budget total is 200 short of its rows (switches.py)
@@ -109,14 +109,14 @@ Entry format, newest at the bottom:
 - Where: `model-specs/architecture.md` line 226 (the `**Total**` row of the line-budget table); `tests/model/model_v3/test_budget.py::test_block_sums_equal_the_stated_totals`
 - Problem: the test fails on a clean `origin/main` (7d60b86): the rows sum to 6,260 lines against a stated total of 6,060. The new `model/model_v3/runner/switches.py` row (budget 200, added in the 2026-11-23 housekeeping commit) was not added to the total. The model_v3 suite shows 1 failed, 349 passed.
 - Suggested lane: g (the table is the guru's; a one-number edit)
-- Status: open
+- Status: dropped (fixed; test_budget passes; 345c triage)
 
 ### Account residual and I1 under `gdp_paths` with market paths
 - Found by: code / 148c, 2026-11-24
 - Where: `household-arm-paths.md` section "Per-path GDP growth"; `model/model_v3/runner/arm.py` (`pre`, `settle`, the lien carry), `flow_switches.py`; reproduce with `run_grid.py --paths 200 --points min_mid --no-legacy --market-paths --gdp-paths indep`
 - Problem: the `ratio 0.25` rerun gives account residual 3.5e-4 at year 99 on one lien-carrying line (2.1e-11 with no GDP path, 2.4e-11 at 1% of the deviation); `median_high` with market paths and `indep` raises I1 (path 89, line 7, year 95, family value 0.00161 against class total 0.00167). Not root-caused. Brief 148c's criterion "I1, the account identity and the ledger ties hold at all five points" is not met for these two runs.
 - Suggested lane: c (diagnosis first; a kernel change is stop-and-report, so the guru decides what follows)
-- Status: open
+- Status: briefed 353c (hold; reproduce first)
 
 
 ### From 165c (code, 2026-11-25)
@@ -143,21 +143,21 @@ Entry format, newest at the bottom:
 - Where: `results/speedup/array-passes-189c.md`; `core/kernel.py` `_div`, `core/household.py` `apply_payment`, `core/burden.py` `m2`
 - Problem: `builtins.sum`'s own time is the numpy adds inside it (a left-to-right replacement gains at most about 3%); fusing `_div` is 22% faster at 20 paths and 11% slower at 1,000; `m2` with fewer masks is 6% faster but not byte-identical. None is worth a commit on its own.
 - Suggested lane: c (152c, the shared year loop, first; then a brief that skips work for lines that cannot pay, which needs the author's view on byte-identity)
-- Status: open
+- Status: dropped (superseded by the shared loop 152c and the batched walk 197c; 345c triage)
 
 ### Year walk: batch the 10 phases into one book
 - Found by: code / 197c, 2026-11-29
 - Where: `core/revenue.py` `run_lines`, `core/kernel.py` `step_year` and `step_death`, `runner/arm.py` hook
 - Problem: every core run walks 10 phases x 100 years = 1,000 `step_year` calls, serially (about 1.3 ms each, call-bound: 10x the lines costs +16% per step at 2 to 20 paths), 94% of the feasibility map (26 s of the map at quick) and the floor of any small run. Batching the phases (one book of 10 x P x L lines, a death step on one phase's slice at a time; no two phases die in the same year) is estimated at 4 to 5x, with a byte-identity proof of its own (197c section 3, idea e).
 - Suggested lane: c
-- Status: open
+- Status: dropped (done: run_lines walks the phases as one book; 345c triage)
 
 ### Fund wiring brief, with two defects to fix first
 - Found by: guru review of 207c, 2026-11-30
 - Where: `core/fund_design.py` `capped_fund`, `tests/model/model_v3/test_fund_design.py`, the runner
 - Problem: (1) with `s_b` set and no refund series (None, or all zero as on the household arm) the short target is silently 0 and the cap is `l A` (A = 2: S target 0, cap 6); refuse it as A3 is refused. The committed household `A2 s_b=1.5` row (cap 20.3 against 40.6% of GDP at year 10, 0 breaches) is that case and says nothing about `s_b`. (2) `test_short_reserve_is_refilled_before_the_long_reserve` has an `or` that lets a wrong order pass in year 4. Then the wiring itself (207c report 7.3, 208c report 6.4): runner, household ledger, refund series. Wait for the reserve rulings (208c Asks).
 - Suggested lane: c
-- Status: open
+- Status: briefed 352c (hold; defect 2 only; defect 1 fixed)
 
 ### Full-run guards left by 212c
 - Found by: 212c, 2026-11-30 (filed by the guru)
@@ -222,7 +222,7 @@ Entry format, newest at the bottom:
 - Where: `results/p-trace/report.md` section 6; `model-specs/swf-redesign.md` section 9 (political failure share)
 - Problem: the political failure share is a binary over 100 years; p 0.5 against 1.0 changes it in 0 to 0.5% of paths while changing the paused years in 22 to 77%. Candidates that do see p: paused years, unmet size (6 to 9% lower at p 1.0, E0), planned cut drawn (E1). A later screen of p or n should name one of them in advance. The pause also began after the six taxes were complete at x = 2% and 5%, so p needs a schedule where phase one is still running when L falls (a smaller or later phase-one step) to be a live lever.
 - Suggested lane: g
-- Status: open
+- Status: folded (320c is done: no pause ever binds; 345c triage)
 ### Rich List total and count do not scale with the economy
 - Found by: code / 227c, 2026-12-02
 - Where: `model/model_v3/core/base.py` `build_base` (register I-D4f, I-D4j read as fixed GBP bn and count)
@@ -249,14 +249,14 @@ Entry format, newest at the bottom:
 - Where: `model/model_v3/core/waterfall.py` line 163 (`waterfall_view` renames `stock` to `S` and the short reserve to `S_short`); `results/screening/sweep.py` `series` (217c `S_pct_gdp`) and `sweep_series2.py` (231c `cover_S`, `cover_SL`)
 - Problem: the same key `S` means the short reserve inside `waterfall_fund` and the whole stock S + L in the run record, which caused three mislabelled screening series (217c `S_pct_gdp` = S + L; 231c `cover_S` = (S + L)/due; `cover_SL` = (S + 2L)/due). Corrected series are in `*_series3.npz` (`S_short_pct_gdp`, `cover_S_fix`, `cover_SL_fix`). The page brief 230c must read the corrected names. A rename of the view key, or a docstring and test naming the difference, would stop a repeat.
 - Suggested lane: g
-- Status: open
+- Status: briefed 352c (hold)
 
 ### Range runs save no median, and M2b has no plain share of income
 - Found by: code / 232c, 2026-12-02
 - Where: `model/model_v3/out/` (the cell summary behind `outputs.json`); `model-specs/outputs.yml` O2b, O2, O1, OW3
 - Problem: in the headline run (`results/household-headline/quick/outputs.json`) 683 of the 1245 p10/mean/p90 cells have `mean: no_central` (and 174 are `no_payer_at_launch`), and no cell holds a median, so the 232c tab shows p10 and p90 only, though the author asked for p10, median and p90. M2b (O2b) holds only the share of payers above a cutoff of 5, 10 or 20 per cent of income, not the burden as a share of income; M15b (OW3) is one value per wealth band for the transition horizon, not a series by year. The tab states each gap and computes nothing.
 - Suggested lane: g
-- Status: open
+- Status: dropped (superseded by the final-run files, 334c; 345c triage)
 
 - 2026-12-02 (235c): the I-D14c register row says `c` is read by `grow_and_consume`, M1a and M2; the household arm never reads it (only the legacy arm does). Correct the row text. Lane: writing or guru; not a code change.
 - 2026-12-02 (235c): "Not traced": the 0.16 pp gap between the decomposed all-line wealth growth (1.41%) and realised (1.573%) in decade 1; why Route D flows appear in the years after the death years. Lane: c, small; wait for 237c.
@@ -285,7 +285,7 @@ Entry format, newest at the bottom:
 - Where: `results/screening/household_series{,2,3,4}.npz` and the equality checks that read them
 - Problem: the unpatched model on main differs from the saved series in 20 of 48 fields at x 5% and at x 1% (at most 7 of 20,000 path-years each: S, L, relief, refunds). Cause: commit aa8458a (241c), merged after the series were saved. At aa8458a~1 the same driver matches 96 of 96 fields exactly. Any brief that expects 0 differences against the saved series will fail on main.
 - Suggested lane: c (regenerate the four series on current main and re-state the equality checks)
-- Status: open
+- Status: folded into the next entry (345c triage)
 
 
 ### The stored 217c household points are one path out of date after 241c
@@ -293,14 +293,14 @@ Entry format, newest at the bottom:
 - Where: `results/screening/household_paths.npz`, `household_2_X_paths.npz` and the matching `*_points.json`; `model/model_v3` since 241c (`aa8458a`)
 - Problem: a run of the unchanged screen path at the 217c point differs from the stored per-path records in four fields (`dL_S`, `dL_repl`, `cost_paid`, `D_over_3A_max`) on one path of 200, at every x tested; every aggregate measure is identical except `D_over_3A_max_median` at x = 5. The commit before 241c reproduces the stored file with 0 differences. Any later study that states "equals 217c, 0 differences" cannot, until the points are regenerated or the check is written against the aggregate measures. Also: a brief that scales the wealth tax rate by a multiplier should cap it at 1/tau_m (1.111 here), not 1.5: above that the top marginal rate exceeds 100% of the gain and I1 fails (249c).
 - Suggested lane: g
-- Status: open
+- Status: briefed 352c (hold; with the saved series)
 
 ### Run the corrected reinvestment cases (s about 71 and 100) at 1,000 paths, three seeds
 - Found by: code / 251c, 2026-12-03
 - Where: `results/double-count/corrected.py` (254c), `results/headline-cases/run.py` (251c driver)
 - Problem: 251c ran the 247c route (which 254c shows double counts) at 1,000 paths; the corrected s of about 71 (1.1%) and about 100 (2.1%) exist only as 254c's 200-path, one-seed reruns (boundary 3.11 to 3.21 and 4.69 to 5.06). The headline cases can only be quoted from those, without an interval. The 251c driver can wrap the corrected hook (about 15 minutes on Actions for two cases, three seeds).
 - Suggested lane: c
-- Status: open
+- Status: dropped (moot after 341c; 345c triage)
 
 ### 2026-12-04 · from 259c
 - Price the state's risk in the welfare comparison: equal expected revenue gives risk-sharing to the taxpayer for free, and at market-price valuation the ranking reverses (results/welfare-check/report.md section 2). Candidate brief: state risk premium or revenue stabilisation cost for the six systems.
@@ -328,21 +328,21 @@ Entry format, newest at the bottom:
 - Where: `model/model_v3/runner/runner.py` `core_run` (`r['P5']` cut to the six), `core/burden.py` `incidence`, the pack's `household_incidence.csv`
 - Problem: M4a to M4c cover the six retired taxes only; with all nine retired the median worker's saving still reads 29.3% of the tax bill. The three are 23.35 of the nine's 31.46% of GDP, so no "average person" headline for the nine can be derived.
 - Suggested lane: r (incidence data by decile), then c
-- Status: open; for the author once 288c reads (288c quotes the limit)
+- Status: briefed 354c (author, 2026-12-10: before 288c)
 
 ### A path run alone differs from its batch in the last bits (sum order)
 - Found by: code / 279c, 2026-12-05
 - Where: `model/model_v3/core/replacement.py` lines 111 (`(self.phi * base).sum(axis=0)`) and 150 (`m1d`); `results/council-two/council_two.py` line 94
 - Problem: numpy sums a (9, 1) array pairwise and a (9, P) array row by row, so L, D and M1d of a one-path run differ from the same path in a batch (largest 4.5e-13); M2 and other full-precision arrays not traced. Shared with the legacy arm, so pins may move.
 - Suggested lane: c (an explicit row-by-row sum, then trace the rest), after 280c
-- Status: open
+- Status: briefed 352c (hold)
 
 ### Dashboard: the true commit and run id for four studies
 - Found by: guru, 282c review, 2026-12-06
 - Where: `results/dashboard/studies.py` META for 271c, 272c, 273c and 278c; the `report.md` of 272c
 - Problem: the commit shown for four studies is 8817031, the first commit in a shallow clone, not the commit that made them; 272c's report has no run id.
 - Suggested lane: c
-- Status: open
+- Status: briefed 352c (hold)
 
 
 ### Income and liquid assets for the D1 to D3 lines, so a threshold can reach all adults
@@ -357,4 +357,37 @@ Entry format, newest at the bottom:
 - Where: `model/model_v3/levers.json` (`effect_note`)
 - Problem: it says 0 to 1, 0 to 0.5 and 0 to 1; since 333c they are -1 to 1, -0.5 to 0.5 and -1 to 1. Editing it changes `levers_sha256`, so the tripwire baseline must be re-pinned (outside 333c's Touches).
 - Suggested lane: c
+- Status: briefed 352c (hold)
+
+### `levers.csv` is the register's tables, not the lever file: 20 lever keys never reach the presentation
+- Found by: code / 344c, 2026-12-10
+- Where: `model/model_v3/out/final_run.py:110` (`register_rows`); `model-specs/lever-register.md` (sections 1 to 3); `tests/model/model_v3/test_final_run.py:80`
+- Problem: `levers.csv` holds only the rows of the register tables. No row exists for `fund_cap` and `cap_release` (336c), `reserve_unit_gdp` (320c), `l_bound` (349c), `promise_regime` with `promise_ceiling`, `promise_q`, `promise_cap_form`, `promise_defer` (339c), `promise_k`, `promise_fall`, `retirement_pace`, `levy_phase` and `levy_phase_years`, or the effect constants. A ribbon for any of them cannot be labelled from the file; the test only checks "at least 30 rows". Two register rows (`Opening reserve`, `Pace x`) name no lever key (they are driver settings). Detail: `results/code-review/replacement-runner-levers.md` sections 2 and 3.
+- Suggested lane: guru (rows for the merged levers, and say which rows are driver settings), then c (a test that every key of `levers.json` is named in a register row or listed as a constant; 288c's data contract says `levers.csv` is the register as data)
 - Status: open
+
+### The register's retirement order default, statuses and ranges are stale
+- Found by: code / 344c, 2026-12-10
+- Where: `model-specs/lever-register.md` lines 30, 31, 35, 39, 43, 53 to 55
+- Problem: line 31 gives the default order as "one at a time, six first then three" but `levers.json` has `parallel` (the council's runs set `ascending` in the driver); line 39 says `promise_cover` is in flight (313c merged); line 30 says the threshold map is in flight (319c merged); line 35 says n and p are unranked and parked (320c, 349c built) and gives n 1 to 5, s 1 to 6 months where the input rows say n 0 to 5 (central 0) and s 0.5 to 6 (a multiple, not months); line 43 and rows 53 to 55 still say T1, S1 and S1d need 333c and show only the positive range. `levers.csv` copies these words (see the entry above).
+- Suggested lane: guru
+- Status: open
+
+### `schedule_family` and `threshold_basis` in levers.json have no reader; `pace_carry` and `retirement_pace` under `parallel` are accepted and ignored
+- Found by: code / 344c, 2026-12-10
+- Where: `model/model_v3/levers.json`; `model/model_v3/runner/runner.py:264` (hard-codes `'logistic_ln'`); `model/model_v3/runner/fund_switches.py:37 to 38`
+- Problem: changing either of the first two keys does nothing, and a run with `pace_carry: on` under `retirement_order: parallel` is accepted with no message and no effect. The notes say "read only under ascending", so these are traps, not defects. `gov_cost_floor` has no test with a floor above 0.
+- Suggested lane: c (a refusal or a label in the run record for the ignored keys; a test for the floor; either delete the two dead keys or read them)
+- Status: open
+
+### runner.py is at its budget: move the three lever readers and the three prerequisite checks out
+- Found by: code / 344c, 2026-12-10
+- Where: `model/model_v3/runner/runner.py:115 to 137` (`incidence_method`, `horizon`, `promise`), `:274 to 281` (prerequisite checks), `:52` (`HORIZONS`, also `runner/out_burden.py:33`), `:112` (`context()`'s 488-character return, edited by every lever brief)
+- Problem: every lever brief adds a `Ctx` field and a keyword in line 112 (a merge conflict in 338c) and counts against the 467-line budget. The other lever readers live in their modules. Moving the three readers and one `wf.needs(ctx, kw)` frees about 25 lines; one `HORIZONS`; a dict of the optional switches would end the conflicts in line 112.
+- Suggested lane: c (a refactor brief with the tripwire as the check; needs the architecture budget rows updated)
+- Status: open
+
+### 2026-12-09 · 343c code review: four bugs in the fund and levy code (code)
+- B1: `live = A > 0` decides the S and L target checks (`waterfall.py:233`, `fund_design.py:92`), but with `s_b` the target does not depend on A: events and fill years are missed in a year of non-positive net receipts. B2: `NoHook` has no `cap_cut`, so `fund_cap` with `replace` and no hook is an AttributeError (`waterfall.py:231`). B3: `levy.setting` reads `axes` before it checks the levy name, so a typo is a KeyError (`levy.py:40`). B4: an int `l_bound` in a direct `cfg` is silently ignored (`waterfall.py:130`).
+- Also: 336c's "the target grows with the refund bills" is not what the code does (C1), and `claim_paid` in 339c's study is the admitted claim, not the paid one (C3). All in `results/code-review/fund-and-promise.md`, with lines and one-line fixes. Not fixed (read-only brief).
+

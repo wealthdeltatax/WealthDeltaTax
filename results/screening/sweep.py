@@ -48,7 +48,7 @@ def setup(arm, n):
 def per_path(r):
     """The per-path event record of one run: (P,) arrays only."""
     f, rp = r['fund'], r['repl']
-    rec = {k: np.asarray(f[k]) for k in ('fill', 's_fill', 'l_fill', 'refund_unpaid_year', 'refund_unpaid_n', 'cost_unpaid_year', 'cost_unpaid_n', 's_empty_year', 's_empty_n', 'l_backstop_year', 'l_backstop_n',
+    rec = {k: np.asarray(f[k]) for k in ('fill', 's_fill', 'l_fill', 'refund_unpaid_year', 'refund_unpaid_n', 'cost_unpaid_year', 'cost_unpaid_n', 's_zero_after_refunds_year', 's_zero_after_refunds_n', 'l_backstop_year', 'l_backstop_n',
                                          'l_below_year', 'l_below_n', 's_below_n', 'political_year', 'political_n', 'cap_violations', 'insolvent_year')}
     rec |= {k: np.asarray(f[k]).sum(axis=0) for k in ('unmet', 'unpaid', 'dL_refund', 'dL_S', 'dL_plan', 'dL_repl', 'cost_paid', 'release', 'extra_used')}
     rec |= {f'T_{g}_{q:g}': np.asarray(rp['T'][(g, q)]) for g in GROUPS for q in QS}
@@ -73,7 +73,7 @@ def agg(rec):
     ff, pol = rec['fund_fail'] > 0, rec['political_n'] > 0
     out |= dict(fund_failure_share=float(ff.mean()), fund_closed_share=float(1 - ff.mean()), closure_75_met=bool(1 - ff.mean() >= 0.75),
                 refund_unpaid_share=float((rec['refund_unpaid_year'] > 0).mean()), cost_unpaid_share=float((rec['cost_unpaid_year'] > 0).mean()),
-                s_empty_share=float((rec['s_empty_year'] > 0).mean()), l_backstop_share=float((rec['l_backstop_n'] > 0).mean()), l_backstop_years_mean=float(rec['l_backstop_n'].mean()),
+                s_empty_share=float((rec['s_zero_after_refunds_year'] > 0).mean()), l_backstop_share=float((rec['l_backstop_n'] > 0).mean()), l_backstop_years_mean=float(rec['l_backstop_n'].mean()),
                 l_backstop_draw_mean=float(rec['dL_refund'].mean()), unpaid_gbp_bn_sum_mean=float(rec['unpaid'].mean()),
                 political_failure_share=float(pol.mean()), political_75_line_met=bool(1 - pol.mean() >= 0.75), political_years_mean=float(rec['political_n'].mean()), political_gbp_bn_sum_mean=float(rec['unmet'].mean()),
                 paused_paths_share=float((rec['paused_years'] > 0).mean()), paused_years_mean=float(rec['paused_years'].mean()), longest_pause_median=float(np.median(rec['longest_pause'])),

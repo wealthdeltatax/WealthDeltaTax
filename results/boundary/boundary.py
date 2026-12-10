@@ -24,7 +24,7 @@ SEEDS = (20261118, 20261125, 20261202)
 XS_E0 = (1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 10)
 XS_E1 = (1, 1.5, 2)
 FULL_POINT, FULL_THIN = (2.5, 0), 10                    # the one point whose per-path series are kept, every FULL_THIN-th path (seed 1 only)
-KEEP = ('political_n', 'political_year', 'fund_fail', 'refund_unpaid_year', 'cost_unpaid_year', 'insolvent_year', 'l_backstop_n', 's_empty_year', 'fill', 's_fill', 'l_fill', 'paused_years', 'longest_pause', 'start_year',
+KEEP = ('political_n', 'political_year', 'fund_fail', 'refund_unpaid_year', 'cost_unpaid_year', 'insolvent_year', 'l_backstop_n', 's_zero_after_refunds_year', 'fill', 's_fill', 'l_fill', 'paused_years', 'longest_pause', 'start_year',
         'phi_six_end', 'phi_all_end', 'cap_violations', 'unmet', 'unpaid') + tuple(f'T_{g}_{q:g}' for g in sw.GROUPS for q in sw.QS)
 ap = argparse.ArgumentParser(); ap.add_argument('--workers', type=int, default=2); ap.add_argument('--paths', type=int, default=1000); ap.add_argument('--out', default='results/boundary'); ap.add_argument('--repro', action='store_true')
 CTX, SEED = None, None
