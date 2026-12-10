@@ -38,11 +38,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** S1 code pushed: `run.py` arguments `--anchor/--lines/--promise` (default off, ctx unchanged), stage `map` (one row per sit, seed, x), `pace_map_tables.py`, workflow `council-pace-map.yml` (push with [smoke], [neutral] or [run] in the head commit message). Smoke dry run on Actions: run 48623802111, started, not read.
+- **Next:** read the smoke run (log, `ROW` line and the tables job); fix any error. Then push a commit with [neutral] and [run] together (neutral check of the four solves, full map 36 jobs), end the chat; S2 reads it and writes `results/council-scenario/pace-map.md`, `pace_map.csv` and the change report.
+- **Decisions:** map horizon 300 (as 341c), so political failure is not strictly comparable with the 100-year solve files; the bloc at year 30 uses the first 30 rows, per 100-path slices.
+- **Gotchas:** workflow_dispatch needs the file on main, so the trigger is a push to this branch.
+- **Resume:** `gh run view 48623802111 --log` then `project/tools/decode_read.py`.
+- **Not run:** everything but the dry run; no study run locally.
+- **State:** in progress
 <!-- progress:end -->
