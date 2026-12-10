@@ -170,33 +170,30 @@ def run_cell(c, seed, a, b):
         object.__setattr__(ctx0, 'lines', 'persons')
 
 
-def flows(f, rec, gdp):
-    """The fund's per-year flows in % of GDP, their means over the paths, and the identities (max absolute residual, % of GDP; 0 is exact). The waterfall records the planned draw's L part only (`dL_plan`), so the closing-stock identity
-    solves for the planned draw and checks that it is not negative and not below its recorded part; the other three are exact: refunds (due = paid by S, by L, by the government, unpaid), the government's claim (debt in = debt before + draw - repaid)
-    and costs (due less grant plus the unpaid before = paid, claimed from the government, unpaid after)."""
+def flows(f, gdp):
+    """The fund's per-year flows in % of GDP, their means over the paths, and the identities (max absolute residual, % of GDP; 0 is exact): refunds (due = paid by S, by L, by the government, unpaid), the government's claim (debt in = debt before + draw -
+    repaid) and costs (due less grant plus the unpaid before = paid, claimed from the government, unpaid after). The closing-stock identity is not checked: the model does not return the year's gross receipts (local to `revenue`) or the planned draw's
+    cash part, so the series `receipts_less_planned_draw_implied` is what closes the stock and is a residual, not a measure; checking it needs a model change (a limit, stated in the report)."""
     g = lambda k: np.asarray(f[k], float)
     pct = lambda v: 100.0 * np.asarray(v, float) / gdp
     z = np.zeros_like(gdp)
-    stock, rr, rec = g('stock'), g('rr'), np.asarray(rec, float)
+    stock, rr = g('stock'), g('rr')
     prev = np.vstack([np.zeros((1, stock.shape[1])), stock[:-1]])
     ret = rr * prev
     draw, rep = (g(k) if k in f else z for k in ('gov_draw', 'gov_repaid'))
     debt = g('gov_debt') if 'gov_debt' in f else z
     dprev = np.vstack([np.zeros((1, stock.shape[1])), debt[:-1]])
-    unp = g('unpaid')
-    refund_resid = g('due') - (g('paidS') + g('paidL') + draw + unp)              # `due` is the claim plus the carried unpaid; `unpaid` is U1 after the backstop (before the carried payment)
+    refund_resid = g('due') - (g('paidS') + g('paidL') + draw + g('unpaid'))              # `due` is the claim plus the carried unpaid; `unpaid` is U1 after the backstop (before the carried payment)
     debt_resid = debt - (dprev + draw - rep)
     up = np.vstack([np.zeros((1, stock.shape[1])), g('cost_unpaid')[:-1]])
     cost_resid = (g('cost_due') - g('gov_grant') + up) - (g('cost_paid') + g('gov_claim') + g('cost_unpaid'))
-    cap_on = bool(f['cap_on'])
-    leave = (g('release') + rep) if cap_on else (g('extra_used') + rep)
+    leave = (g('release') + rep) if bool(f['cap_on']) else (g('extra_used') + rep)
     cutrb = g('cap_cut') + g('rebate') if 'cap_cut' in f else z
-    planned = (ret + rec - (g('paidS') + g('paidL')) - g('carried_paid') - g('cost_paid') - g('repl_paid') - leave - cutrb) - (stock - prev)
-    ident = dict(refund=float(np.abs(pct(refund_resid)).max()), debt=float(np.abs(pct(debt_resid)).max()), cost=float(np.abs(pct(cost_resid)).max()),
-                 planned_negative=float(np.maximum(-pct(planned), 0.0).max()), planned_below_recorded=float(np.maximum(pct(g('dL_plan') - planned), 0.0).max()))
-    names = dict(receipts=rec, returns=ret, refunds_paid_by_fund=g('paidS') + g('paidL'), carried_refunds_paid=g('carried_paid'), refunds_paid_by_government=draw, costs_paid=g('cost_paid'), government_grant=g('gov_grant'),
+    inflow = (stock - prev) - ret + g('paidS') + g('paidL') + g('carried_paid') + g('cost_paid') + g('repl_paid') + leave + cutrb
+    ident = dict(refund=float(np.abs(pct(refund_resid)).max()), debt=float(np.abs(pct(debt_resid)).max()), cost=float(np.abs(pct(cost_resid)).max()))
+    names = dict(returns=ret, refunds_paid_by_fund=g('paidS') + g('paidL'), carried_refunds_paid=g('carried_paid'), refunds_paid_by_government=draw, costs_paid=g('cost_paid'), government_grant=g('gov_grant'),
                  replacement_paid=g('repl_paid'), release=g('release'), cap_cut=g('cap_cut') if 'cap_cut' in f else z, rebate=g('rebate') if 'rebate' in f else z, government_claim_repaid=rep,
-                 planned_draw_implied=planned, closing_stock=stock, government_claim_outstanding=debt)
+                 receipts_less_planned_draw_implied=inflow, closing_stock=stock, government_claim_outstanding=debt)
     return {k: pct(v).mean(axis=1) for k, v in names.items()}, ident
 
 
@@ -233,7 +230,7 @@ def extract(c, raw, hk, ctx0, th2, full=True):
             for band, v in bd.m2(fl, lo, min(hi, T), inlife=inlife).items():
                 m2[(f'{lo}-{min(hi, T)}', reading, band)] = np.asarray(v, float)
     try:
-        fw, ident = flows(f, r['rec'], gdp) if full else (None, None)
+        fw, ident = flows(f, gdp) if full else (None, None)
     except Exception as e:                                                                                                                              # reported in the run record, never hidden
         fw, ident = None, 'flows failed: ' + repr(e)[:200]
     return dict(series={key: np.asarray(v, np.float32 if not DRY else float) for key, v in series.items()}, times=dict(six=done(names[:6]), nine=done(None)), m17=m17, m2=m2, flows=fw, ident=ident, P=P)
