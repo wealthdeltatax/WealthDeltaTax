@@ -38,6 +38,7 @@ G = 30
 BANDS = {'D4-5': 'D4_5', 'D6-7': 'D6_7', 'D8-9': 'D8_9', 'D10': 'D10'}   # pack band -> output band
 DECILES = tuple(f'D{i}' for i in range(1, 11))
 METHODS = ('proportional', 'etb')      # 315c: the lever `incidence`
+SCOPES = ('six', 'nine')               # 354c: the lever `incidence_scope`
 CUT_INCOME, CUT_LIQUID = (5, 10, 20), (25, 50, 100)
 REF_DECILE = {'p25': 'D3', 'p50': 'D5', 'p75': 'D8', 'p90': 'D9'}          # a reference worker at that income percentile sits in that decile
 DEATH = ('tax_death_C', 'tax_death', 'tax_heir', 'death_B', 'death_D')
@@ -285,6 +286,23 @@ def incidence(pack, order, parts, payer_taxes=(), method='proportional'):
             sh = inc / inc.sum()
         out.append(pounds * 10 * sh)
     return np.array(out)
+
+
+def incidence_status(pack, order, parts, payer_taxes=(), method='proportional'):
+    """354c: where each tax's decile shares come from, {tax: label}: 'payers' (falls on payers: nothing for non-payers), 'published decile shares' (etb and a `tax_share_decile` row set), 'published top decile and bottom five'
+    (the pack's two rows), else 'fallback: gross income' (proportional to gross income, no published split used). The label a result carries beside the number."""
+    out = {}
+    for k in order:
+        ms = parts.get(k, [k])
+        if k in payer_taxes:
+            out[k] = 'payers'
+        elif method == 'etb' and pk.lookup(pack, 'household_incidence', variable='tax_share_decile', tax=k):
+            out[k] = 'published decile shares'
+        elif all(pk.lookup(pack, 'household_incidence', variable=v, group=g, tax=m) for m in ms for v, g in (('tax_share_top_decile', 'D10'), ('tax_share_bottom_five', 'D1-5'))):
+            out[k] = 'published top decile and bottom five'
+        else:
+            out[k] = 'fallback: gross income'
+    return out
 
 
 def pack_deciles(pack):
