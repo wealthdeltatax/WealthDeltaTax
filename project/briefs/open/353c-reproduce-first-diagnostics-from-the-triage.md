@@ -1,7 +1,7 @@
 # 353: Reproduce-first diagnostics from the triage
 
 - **Status:** ready (secondary, read-only; interruptible)
-- **Agent:** 2
+- **Agent:** 3
 - **Needs:** none
 - **Length:** 2
 - **Asks:** none
