@@ -14,21 +14,30 @@ import sys, os, json, time, argparse, importlib.util, traceback
 
 sys.path.insert(0, 'model')
 ap = argparse.ArgumentParser()
-ap.add_argument('--stage', default='decompose', choices=('decompose',))
+ap.add_argument('--stage', default='decompose', choices=('decompose', 'anchored', 'study'))
 ap.add_argument('--workers', type=int, default=1)             # accepted for the caller; the stage runs in one process
 ap.add_argument('--out', default='out')
 ap.add_argument('--smoke', action='store_true')
 ARGS = ap.parse_args()
 _argv = sys.argv
-sys.argv = ['x', '--stage', 'replace', '--out', ARGS.out]      # 335c's parser runs at import; its stages sit under __main__ and do not run
-_s = importlib.util.spec_from_file_location('run335', 'results/threshold-growth/run.py')
-T = importlib.util.module_from_spec(_s)
-sys.modules['run335'] = T
-_s.loader.exec_module(T)
-sys.argv = _argv
+if ARGS.stage != 'study':                                     # the two council drivers patch the same hook: one copy per process
+    sys.argv = ['x', '--stage', 'replace', '--out', ARGS.out]      # 335c's parser runs at import; its stages sit under __main__ and do not run
+    _s = importlib.util.spec_from_file_location('run335', 'results/threshold-growth/run.py')
+    T = importlib.util.module_from_spec(_s)
+    sys.modules['run335'] = T
+    _s.loader.exec_module(T)
+    sys.argv = _argv
+    m, SEED, CLS = T.m, T.SEED, T.CLS
+else:
+    sys.argv = ['x', '--workers', '1', '--stage', 'smoke']        # 299c's driver parses its own arguments at import; its stages sit under __main__ and do not run
+    _s = importlib.util.spec_from_file_location('pd299', 'results/phased-design/run.py')
+    PD = importlib.util.module_from_spec(_s)
+    sys.modules['pd299'] = PD
+    _s.loader.exec_module(PD)
+    sys.argv = _argv
 import numpy as np
+from dataclasses import replace
 
-m, SEED, CLS = T.m, T.SEED, T.CLS
 TARGET = {'raw': 0.0, 'a': 0.011, 'b': 0.021}
 PARTS = ('start_mix', 'drift', 'debt_rule', 'saving', 'accrual', 'yield')
 GROUPS = (('D1-D5', 0, 5), ('D6-D9', 5, 9), ('D10a', 9, 10), ('tail', 10, None))
@@ -107,11 +116,20 @@ def free_measures(hook, raw, gr, base):
     return out
 
 
-def decompose():
+def set_anchor(n, value):
+    """The cached context of the run with `anchor` = value (None: the arm as before); the same draws, only the lever differs (as 338c does for `lines`)."""
+    m.context(SEED, n)
+    c = m.CTX[SEED, n]
+    m.CTX[SEED, n] = (replace(c[0], anchor=value),) + tuple(c[1:])
+
+
+def decompose(anchored=False):
+    """S1 (anchored False): the arm as it is, raw, a and b. The same walk under `external` (anchored True; a and b with their anchors): what the anchor takes out of each part, read as the walk's residual."""
     n = 40 if ARGS.smoke else 200
-    out = dict(stage='decompose', brief='341c', commit=T.commit(), seed=SEED, n=n, sits={})
-    for sit in ('raw', 'a', 'b'):
+    out = dict(stage='anchored' if anchored else 'decompose', brief='341c', commit=T.commit(), seed=SEED, n=n, sits={})
+    for sit in (('a', 'b') if anchored else ('raw', 'a', 'b')):
         try:
+            set_anchor(n, TARGET[sit] if anchored else None)
             raw, hk = T.krun(sit, n, T.x_of(sit))
             hook = T.CAP['hook']
             gdp_g = float(m.context(SEED, n)[0].gdp_g)
@@ -124,18 +142,119 @@ def decompose():
             rec['free'] = free_measures(hook, raw, m.context(SEED, n)[2], raw.base)
             rec['agg_log_over_index'] = float(np.log1p(rec['agg_cagr']) - np.log1p(gdp_g))
             out['sits'][sit] = rec
-            print('decompose', sit, 'ok', 'agg', rec['agg_cagr'], 'resid', rec['identity_resid_max'], flush=True)
+            print(out['stage'], sit, 'ok', 'agg', rec['agg_cagr'], 'resid', rec['identity_resid_max'], flush=True)
         except Exception:
             out['sits'][sit] = dict(failed=traceback.format_exc()[-1500:])
-            print('decompose', sit, 'FAILED', traceback.format_exc()[-600:], flush=True)
-    json.dump(out, open(f'{ARGS.out}/decompose.json', 'w'))
+            print(out['stage'], sit, 'FAILED', traceback.format_exc()[-600:], flush=True)
+    set_anchor(n, None)
+    json.dump(out, open(f'{ARGS.out}/decompose{"_anchored" if anchored else ""}.json', 'w'))
+
+
+# ---- S3: the study (299c's base cell as 336c: tranche levy at net 1% of GDP, fixed threshold GBP 150,000, x solved for the arm as it is, cost rule own, no opening reserve, promise floor off) ----
+YEARS = (50, 100, 150, 300)
+VALUES = (('arm', 'persons'), ('arm', 'cohort'), ('external', 'persons'), ('external', 'cohort'))
+
+
+def med(v):
+    v = np.asarray(v, float)
+    v = v[np.isfinite(v)]
+    return float(np.median(v)) if v.size else None
+
+
+def pct3(v):
+    return [float(x) for x in np.percentile(np.asarray(v, float), (10, 50, 90))]
+
+
+def years(phi, start):
+    full = phi >= 1.0 - 1e-9
+    has = full.any(axis=0) & (start > 0)
+    return np.where(has, full.argmax(axis=0) + 1 - start + 1, np.nan)
+
+
+def study_one(job):
+    from model_v3.runner import out_revenue as ov
+    sit, seed, anc, lines = job
+    t0 = time.time()
+    H, N = (120, 20) if ARGS.smoke else (300, 1000)
+    lt, cs = PD.lt, PD.cs
+    ctx, th, gr, gd = cs.context(seed, cs.N_ALL)
+    cs.sw.SEED = seed
+    cs.set_sit(sit, ctx)
+    spec = dict(levy='tranche', K=PD.NET_BASE / PD.NET_PER_K)
+    x = PD.x_solved(sit, spec['K'])
+    ctx = replace(ctx, levy=lt.levy_cfg(spec), fcap=None, anchor=(None if anc == 'arm' else TARGET[sit]), lines=lines)
+    raw = cs.ct.core(ctx, lt.theta_for(spec, th), gr[:H, :N], gd[:H, :N], x, rows=H, council=dict(cs.COUNCIL), spec=dict(cs.sw.SPEC, ratio=PD.RATIO(PD.END_GBP)))
+    hk = cs.ct.HOOK[0]
+    r, f, fl_ = raw.r, raw.r['fund'], raw.fl
+    gdp = np.asarray(r['gdp'], float)
+    zero = np.zeros_like(gdp)
+    back = 100 * np.asarray(f.get('rebate', zero)) / gdp
+    gross = 100.0 * (np.asarray(r['wdt_bn']) - np.asarray(raw.run['refund'])) / gdp
+    wdt, stock = np.asarray(r['M1a']), np.asarray(r['S_gdp'])
+    ry = np.asarray(f['refund_unpaid_year'])
+    close = np.vstack([np.zeros((1, gdp.shape[1])), (f['unpaid'] - f['carried_paid'])[:-1]])
+    cprev = np.vstack([np.zeros((1, gdp.shape[1])), f['cost_unpaid'][:-1]])
+    new = np.maximum(f['unpaid'] - close, 0.0) + np.maximum(f['cost_unpaid'] - cprev, 0.0)
+    sev = ov._severity(f, gdp, new)
+    bad = ry > 0
+    start = np.asarray(hk.start_year)
+    y6, y9 = years(hk.phi_group(hk.names[:6]), start), years(hk.phi_group(None), start)
+    w_pay = np.asarray(raw.run['wbase'], float) / gdp                                              # the payers' wealth over GDP (the base of the tax)
+    w_all = (fl_['wt'][None, :, None] * fl_['w0']).sum(axis=1) * fl_['adults_k'] / gdp             # all lines' wealth over GDP
+    share = np.asarray(raw.run['payers'], float) / float(raw.run['adults_k'])
+
+    def g237(R):
+        r1, r10 = R[:10].mean(axis=0), R[80:90].mean(axis=0) if R.shape[0] < 100 else R[90:100].mean(axis=0)
+        ok = (r1 > 0) & (r10 > 0)
+        return fl(np.median(np.log(r10[ok] / r1[ok]) / (85.0 if R.shape[0] < 100 else 90.0)))
+    window = {str(y): {k: med(v[y - 10:y].mean(axis=0)) for k, v in (('gross', gross), ('wdt', wdt), ('net', wdt - back))} for y in YEARS if y <= H}
+    row = dict(brief='341c', commit=T_commit(), sit=sit, seed=seed, anchor=anc, lines=lines, x=x, n=int(ry.size), horizon=H,
+               wealth_pay={str(y): pct3(w_pay[y - 1]) for y in YEARS if y <= H}, wealth_all={str(y): pct3(w_all[y - 1]) for y in YEARS if y <= H},
+               growth_pay_237c=g237(w_pay), growth_all_237c=g237(w_all), payer_share={str(y): pct3(share[y - 1]) for y in (1, 10, 50, 100, 150, 300) if y <= H},
+               window=window, fund={str(y): pct3(stock[y - 1]) for y in YEARS if y <= H}, y6_median=med(y6), y9_median=med(y9), never6=float(np.isnan(y6).mean()), never9=float(np.isnan(y9).mean()),
+               refund_fail=int(bad.sum()), refund_fail_share=float(bad.mean()), severity={k: ({'median': float(np.median(v[bad])), 'max': float(v[bad].max())} if bad.any() else None) for k, v in sev.items() if k.startswith('refund')},
+               political=int((np.asarray(f['political_n']) > 0).sum()), series=dict(wealth_pay=[float(f'{v:.4g}') for v in np.median(w_pay, axis=1)], wealth_all=[float(f'{v:.4g}') for v in np.median(w_all, axis=1)],
+               gross=[float(f'{v:.4g}') for v in np.median(gross, axis=1)], fund=[float(f'{v:.4g}') for v in np.median(stock, axis=1)]), seconds=round(time.time() - t0, 1))
+    print('done', sit, seed, anc, lines, f"{row['seconds']} s", flush=True)
+    return row
+
+
+def T_commit():
+    import subprocess
+    try:
+        return subprocess.check_output(['git', 'rev-parse', '--short=8', 'HEAD'], text=True).strip()
+    except Exception:
+        return 'unknown'
+
+
+def study():
+    import multiprocessing as mp
+    H = 120 if ARGS.smoke else 300
+    seeds = (20261118,) if ARGS.smoke else (20261118, 20261125, 20261201)
+    cs = PD.cs
+    cs.ARGS.horizon = H
+    cs.CTX.clear()
+    for sd in seeds:
+        cs.context(sd, cs.N_ALL)                                          # drawn before the fork: each worker inherits it
+    jobs = [(sit, sd, a, ln) for sd in seeds for sit in ('a', 'b') for a, ln in VALUES]
+    t0 = time.time()
+    with mp.get_context('fork').Pool(max(1, min(ARGS.workers, len(jobs))), maxtasksperchild=2) as p:
+        rows = p.map(study_one, jobs, chunksize=1)
+    with open(f'{ARGS.out}/runs.jsonl', 'w') as fh:
+        for r in rows:
+            fh.write(json.dumps(r) + '\n')
+    return dict(jobs=len(jobs), paths=20 if ARGS.smoke else 1000, horizon=H, seeds=seeds, values=VALUES, wall_s=round(time.time() - t0))
 
 
 def main():
     os.makedirs(ARGS.out, exist_ok=True)
     t0 = time.time()
-    decompose()
-    json.dump(dict(brief='341c', stage=ARGS.stage, commit=T.commit(), seed=SEED, smoke=ARGS.smoke, council='268c', wall_s=round(time.time() - t0)), open(f'{ARGS.out}/meta.json', 'w'), indent=1)
+    extra = {}
+    if ARGS.stage == 'study':
+        extra = study()
+    else:
+        decompose(anchored=ARGS.stage == 'anchored')
+    json.dump(dict(brief='341c', stage=ARGS.stage, commit=T_commit(), smoke=ARGS.smoke, council='268c' if ARGS.stage != 'study' else '299c', wall_s=round(time.time() - t0), **extra), open(f'{ARGS.out}/meta.json', 'w'), indent=1)
 
 
 if __name__ == '__main__':

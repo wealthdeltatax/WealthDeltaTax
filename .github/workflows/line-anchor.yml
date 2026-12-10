@@ -1,14 +1,14 @@
 # 341c: wealth growth anchored to the evidence rate (results/line-anchor/). A study run: starts by dispatch or a [run] commit.
-# Stage decompose (S1, read-only): where the arm's aggregate growth comes from. A head commit with [smoke] (and not [run]) runs it at smoke size (40 paths): a check of the driver, not the study.
+# Stages: decompose (S1, read-only: where the arm's aggregate growth comes from), anchored (the same walk under external), study (S3: arm against external, persons against cohort, 300 years). A head commit with [smoke] (and not [run]) runs it at smoke size (40 paths): a check of the driver, not the study.
 name: line-anchor study (341c)
-run-name: ${{ inputs.by || 'code' }} 341c line-anchor ${{ inputs.stage || 'decompose' }}
+run-name: ${{ inputs.by || 'code' }} 341c line-anchor ${{ inputs.stage || 'anchored+study' }}
 on:
   push:
     branches: ['code/341-*']
   workflow_dispatch:
     inputs:
       by: {description: 'Role tag shown in the run name', default: 'code'}
-      stage: {description: 'decompose (empty: all stages)', default: ''}
+      stage: {description: 'decompose, anchored or study (empty: anchored and study)', default: ''}
 concurrency:
   group: study-341c-${{ github.ref }}-${{ inputs.stage || 'all' }}
   cancel-in-progress: false          # a cancel would lose the run
@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        stage: ${{ fromJSON(inputs.stage && format('["{0}"]', inputs.stage) || '["decompose"]') }}
+        stage: ${{ fromJSON(inputs.stage && format('["{0}"]', inputs.stage) || '["anchored","study"]') }}
     uses: ./.github/workflows/study-reusable.yml
     with:
       brief: 341c
