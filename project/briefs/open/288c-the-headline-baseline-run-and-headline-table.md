@@ -109,4 +109,4 @@ Change report
 
 - Promise regime (author, 2026-12-10): the headline's main reading is `backstop` unlimited (the government borrowing a failure needs); the fund-only `rule` and the `capped` form are labelled rows. The nine's non-payer saving (354c) gates this run.
 
-- Pace (341c S3): the headline point uses the pace re-solved under `external` and `cohort` (356c), not 23.7 and 49.4. The old x row stays as a labelled row. The author rules the new x after reading 356c.
+- Pace (341c S3): the headline point uses the pace the author picks from the pace map under the headline setting (356c), not a 75% solve. The old x (23.7 and 49.4) stays as a labelled row.
