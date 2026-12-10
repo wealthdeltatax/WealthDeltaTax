@@ -1,6 +1,6 @@
 # 343: Review the fund and promise code
 
-- **Status:** ready (secondary task; released by the author 2026-12-09 while 288c waits on 341c)
+- **Status:** done
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2
@@ -37,11 +37,27 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** S1 and S2: `results/code-review/fund-and-promise.md` (4 bugs, 5 claims, 8 tidy; every function of the three files in the coverage table) and one entry in `project/brief-suggestions.md`. No code changed.
+- **Next:** the guru reads the findings, opens briefs for B1 to B4 and the claim fixes, and merges PR on green.
+- **Decisions:** the findings are by reading, none run; one of them (C5, where planned and extra draws are booked) is a question, not a confirmed bug.
+- **Gotchas:** none.
+- **Resume:** `gh run list --branch code/343-fund-review`
+- **Not run:** standard-checks, started by the push, not read.
+- **State:** done (merged, retired 2026-12-10)
 <!-- progress:end -->
+
+## Change report
+```
+Change report
+- Task: brief 343c, review of the fund, waterfall, levy and promise-regime code
+- Files changed: results/code-review/fund-and-promise.md (new), project/brief-suggestions.md (one entry appended), the brief, the lane plan
+- What is different now: findings only; no model code, default or result changed
+- New or changed interfaces: none
+- Acceptance criteria: every function of the three files covered (section 5): met. Each finding has file, line, severity and a one-line fix; no code changed: met
+- Deviations from the brief: none; the findings are read, not run (the brief forbids runs)
+- Risks / follow-ups: B1 to B4 want a brief; C3 may change a reading of 339c's share paid; C4 touches my own 349c wording; C5 needs one conservation test
+- Instruction friction: none
+- Verification: check_agent_docs.py and build_lane_plan.py --check pass; no file under model/ touched, so no tripwire needed
+- Overview sections likely needing an update: none
+- Commit / branch: code/343-fund-review
+```

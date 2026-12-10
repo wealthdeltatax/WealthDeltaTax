@@ -2,7 +2,7 @@
 
 - **Status:** hold; released by the guru when all six Needs are merged (the author wants as few headline runs as possible and accepts the delay)
 - **Agent:** 5
-- **Needs:** 341c
+- **Needs:** 341c, 351c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-05
@@ -80,3 +80,27 @@ The run is long, so before releasing it the guru reads the merged main against t
 - Fund (author, 2026-12-09): 349c (S sized on the refunds, L bounded) gates this run and the headline runs with the cap flag on (register central I-D8n); the setting 349c recommends and the author rules on is the headline's fund, the council's old cap-off case a labelled row.
 
 - Refund promise (author, 2026-12-09): the refund promise may fail; failures are minimised and measured. Every headline output reports the government borrowing that would cover refund failures (`promise_regime: backstop`, unlimited, 339c): the share of paths and by year, the peak year's borrowing and the total (% of GDP), the peak outstanding claim and whether it is repaid, as P10, median, P90 and worst path, against 3.5% of GDP (debt interest). It is a point record and fan output (`point.json`, `fan.csv` series 'borrowing'), a ribbon output (the borrowing share and peak across each lever) and a cube column. The refund-unpaid share stays as a secondary count. The writer (334c) must be able to carry the series; S0 checks and, if the claim series is not in the writer's contract, adds it to the contract and the dry run.
+
+## Implementation notes
+<!-- progress:start -->
+- **Done:** S0. `results/headline/` (run.py, dry_tables.py; 292c's tables.py kept), `.github/workflows/headline.yml` (the full run: `[run]` or dispatch, with a `chunk` input; not released) and `headline-dry.yml` (the tiny dry run: `[dry]` only). Dry run 48305720709: 86 jobs in 9 s, 50 paths, 30 years, all five contract files written and read back, no cell failed.
+- **Next:** S0 merged (PR 116). Wait for 341c and 351c (fund checks) to merge, add 350c if the author rules it gates; then S1: wire `line_growth` (338c) and the 339c regimes, read 294c's solved schedules for the schedule levers, dispatch the 10,000-path run in both chunkings (`--chunk 1000` and `--chunk 5000`).
+- **Decisions:** `--mode` has no default and `full` needs `--confirm-full 288c`. Point 10,000 paths of seed 20261118 in chunks; ribbons and cube 1,000 paths a cell pooled over three seeds. Payer flag of each year as 303c and 317c (not 334c's `payer0`). Unwired levers are skipped cells with a reason in ribbons.csv.
+- **Gotchas:** first dry run failed on a 1-D `payer0` sliced as 3-D; second failed only the effects both-signs check because the dry sweep took two values on one side. Both fixed; the full run is unaffected.
+- **Not run:** the 10,000-path run (not released), the byte-identity check, the model suite and tripwire (no model code touched; standard-checks on the pull request, not read).
+- **State:** set up (S0 merged), waiting on 341c, 351c; the borrowing measure, `line_anchor` and the 349c fund setting are to be wired in S1
+<!-- progress:end -->
+
+```
+Change report
+- Task: 288c S0, set up the headline run (not dispatched)
+- Files changed: results/headline/{run.py,dry_tables.py} (292c tables.py untouched); .github/workflows/{headline.yml,headline-dry.yml}; this brief
+- What is different now: the whole headline run is one command (`run.py --mode full --confirm-full 288c`) writing point.json, fan.csv, ribbons.csv, cube.csv, levers.csv, headline.json and run-info.json; a dry run of the same driver passes on Actions.
+- New or changed interfaces: `headline.yml` (not started by a plain push; `[run]` or dispatch, input `chunk`); `headline-dry.yml` (`[dry]` or dispatch)
+- Acceptance criteria: S0 only: driver, tables, caller and dry run built and read back: met (run 48305720709). The criteria of the full run (byte identity, table and labels, statements, headline status) are not yet applicable.
+- Deviations from the brief: levers not wired in S0 and written as skipped cells: tau_m, k_ln, tau_0 (294c schedule rebuild), fund running cost o, route shares and r_def, GDP draw history, promise regimes (339c study underway), line_growth (338c not merged), fund reserves n, p, s; the coupled cell is 317c's milestone 1, floor 0, dwell 5 (a choice, to be confirmed); transition burden M17 and the net effective rate are not in headline.json yet
+- Risks / follow-ups: wiring of the skipped levers in S1; run time of the full run is unknown (dry is 9 s); memory of a 5,000-path chunk; the point is one seed against the contract's three (ribbons and cube pool three)
+- Instruction friction: none
+- Verification: dry run 48305720709 read (run-info.json, headline.json, tables.md decoded, sha256 checked); the full-run caller skipped on every push (no `[run]`); check_agent_docs run
+- Commit / branch: code/288-headline
+```
