@@ -1,8 +1,8 @@
 # 350: The middle path: fund cap with L* bounded, S on A2 at s 6
 
-- **Status:** ready for S1 now (the driver and a tiny dry run under `arm`); S2, the study, waits for 341c and runs under `external` (gates 288c)
+- **Status:** hold (S1 merged; S2, the study, starts when 356c merges, so it runs once under the external anchor and the new x; gates 288c)
 - **Agent:** 3
-- **Needs:** none
+- **Needs:** 356c
 - **Length:** 2
 - **Asks:** none; it gates 288c (author, 2026-12-10)
 - **Author/date:** K. Ogata with the guru, 2026-12-09 (follow-up named by 349c)
@@ -47,5 +47,5 @@ None.
 - **Gotchas:** the arm's own wealth anchor until 341c merges, so the dry run says nothing about results.
 - **Resume:** dry run on PR; then wait for 341c.
 - **Not run:** the study.
-- **State:** underway
+- **State:** S1 merged; S2 waits for 356c
 <!-- progress:end -->

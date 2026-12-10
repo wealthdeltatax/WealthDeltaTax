@@ -1,6 +1,6 @@
 # 348: Check the papers against the record
 
-- **Status:** review (secondary; released by the author 2026-12-10 while 288c waits)
+- **Status:** done
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 2
@@ -43,7 +43,7 @@ None.
 - **Gotchas:** the papers' fund and replacement figures come from one historical-sweep source (RATES, 73 start years), the model's from stochastic runs, so a mismatch lists the claim and does not say the arithmetic is wrong.
 - **Resume:** nothing to resume.
 - **Not run:** `standard-checks` on the pull request (started by the push, not read); the tripwire (no file under `model/` touched).
-- **State:** review
+- **State:** done (PR 129 merged, retired 2026-12-10)
 <!-- progress:end -->
 
 Change report

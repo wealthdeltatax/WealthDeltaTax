@@ -1,7 +1,7 @@
 # 355: Register I-D4a recomputed from the pack
 
-- **Status:** hold (secondary, does not gate 288c)
-- **Agent:** none
+- **Status:** ready (secondary; small, no model change)
+- **Agent:** 3
 - **Needs:** none
 - **Length:** 1
 - **Asks:** none
@@ -42,5 +42,5 @@ None.
 - **Gotchas:**
 - **Resume:**
 - **Not run:**
-- **State:** hold
+- **State:** ready
 <!-- progress:end -->

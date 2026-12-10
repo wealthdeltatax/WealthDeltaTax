@@ -1,6 +1,6 @@
 # 341: Wealth growth anchored to the evidence rate
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 3
@@ -44,7 +44,7 @@ None.
 - **Done:** S1, S2 and S3 built, run and read; report `results/line-anchor/report.md`; draft PR 123; `standard-checks` green on 9f83b840 (run 48484568493), main merged since (re-run on the push).
 - **Next:** the author reads the reading in the report (what `external` anchors) and the guru merges; then re-solve x under the two levers (brief suggestion) before 288c.
 - **Resume:** `git fetch`, check out `code/341-line-anchor`.
-- **State:** done, waiting on the author
+- **State:** done (PR 123 merged, retired 2026-12-10)
 <!-- progress:end -->
 
 ### Change report (code, 2026-12-10)
