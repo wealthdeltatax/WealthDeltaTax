@@ -49,4 +49,5 @@ None.
 ## Change report
 **Done.** I-D4a central is 6.14 from the pack, marked (J), with a decision line and the regenerated `inputs.json`; low and high unchanged and said so in the row; `stock-floor-hypothesis.md` line 208 marked as the older 5.94. The old tornado studies still read their own 5.94 and are historic.
 **Check.** The runner scales wealth by `theta['I-D4a'] / centre['I-D4a']`: a sampled run (not the default run) draws around the new central. `standard-checks` is the test of whether any pinned figure moves.
-**Verdict: READY TO MERGE** if `standard-checks` is green.
+**Outside Touches (stale pins, regenerated or re-pinned):** `tests/model/data/fixtures/outputs.fixture.json` (hash of `inputs.json`), `tests/model/model_v3/test_pack.py` (asserted 5.94), the tripwire baseline `inputs.json` hash (77ca2c54 to b0f30198; legacy digest unchanged). `standard-checks` green on the last push.
+**Verdict: NEEDS THE AUTHOR** (the three files above, the re-pin on the author's word).
