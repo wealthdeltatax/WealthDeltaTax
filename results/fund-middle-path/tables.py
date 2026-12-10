@@ -32,7 +32,7 @@ def share(rs, ev):
 
 
 L = [f"# 350c: the middle path, situation {meta['situation']}, x {meta.get('x') or 'solved'}, anchor {meta.get('anchor')} (commit {meta['commit']}, {meta['paths']} paths x {len(meta['seeds'])} seeds, {meta['horizon']} years, regime {meta.get('regime')}, smoke {meta['smoke']})", '',
-     '| S | cap flag | fund_cap | use | l_bound | S short % py | S zero after refunds % py | L tops S % py | refund unpaid % paths | borrowing % paths | borrowing y25 / y100 % paths | peak % GDP med / worst | total GDP multiple med | repaid by horizon | L % GDP y25 / y100 / last | six | nine | political % paths | release to no one (% GDP-years, med) |',
+     '| S | cap flag | fund_cap | use | l_bound | S short % py | S zero after refunds % py | L tops S % py | refund unpaid % paths | borrowing % paths | borrowing y25 / y100 % paths | peak % GDP med / worst | total GDP multiple med | repaid by horizon | L % GDP y25 / y100 / last | six | nine | political % paths | rebate + surplus release (% GDP-years, med) |',
      '|---|---|---|---|---|---:|---:|---:|---:|---:|---|---|---:|---|---|---|---|---:|---:|']
 for k, rs in cells.items():
     c = rs[0]['cell']
