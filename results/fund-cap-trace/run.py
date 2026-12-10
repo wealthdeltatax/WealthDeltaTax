@@ -2,12 +2,14 @@
 The tiny case is 350c's own cell machinery (results/fund-middle-path/run.py `run_cell`): situation a, x 20, 50 paths, 30 years, seed 20261118, S on A2 at s 6, `promise_regime` backstop unlimited, `lines` cohort, `line_anchor` external, `fund_cap` 3 x L* with `replace`, `l_bound` 2 x GDP.
 Three more cells are traced beside it: the same with `rebate` (the other use), the same with no `fund_cap` (the cell 'A2 s 6 alone'), and the same with `l_bound` off (what `l_bound` does).
 Per year, the median over the 50 paths (and the first path), pounds as percent of that year's GDP: L before the release, L*, the cap c L*, the surplus X above it, what X bought (cap_cut), D (the revenue already replaced), the planned step, the pause test L >= p L*.
-Usage (Actions): python -I results/fund-cap-trace/run.py [--out out]."""
+Usage (Actions): python -I results/fund-cap-trace/run.py [--sit a|b] [--out out]. Situation a is the brief's tiny case; b is run beside it to see why `l_bound` binds more there."""
 import sys, os, json, importlib.util, argparse
 ap = argparse.ArgumentParser()
 ap.add_argument('--out', default='out')
-OUT = ap.parse_args().out
-sys.argv = ['x', '--stage', 'a', '--smoke', '--x', '20', '--workers', '1']          # the 350c driver reads its own arguments at import: smoke is 50 paths, 30 years, one seed
+ap.add_argument('--sit', default='a', choices=('a', 'b'))
+A_ = ap.parse_args()
+OUT = A_.out
+sys.argv = ['x', '--stage', A_.sit, '--smoke', '--x', '20', '--workers', '1']          # the 350c driver reads its own arguments at import: smoke is 50 paths, 30 years, one seed
 sys.path.insert(0, 'model')
 _s = importlib.util.spec_from_file_location('mp350', 'results/fund-middle-path/run.py')
 mp350 = importlib.util.module_from_spec(_s)
@@ -55,7 +57,7 @@ def trace(name, cell):
                          phi6=med(phi6[t]), unpaid=float((g('unpaid')[t] > 1e-9).mean()), political=float(np.asarray(f['political_flag'])[t].mean()), paidL=med(pc(g('paidL'))[t]), dL_repl=med(pc(g('dL_repl'))[t]), dL_plan=med(pc(g('dL_plan'))[t])))
     six = np.asarray(hk.time(1.0, hk.names[:spec['n_one']]))
     out = dict(name=name, x=x, n=float(spec['n']), p=float(spec['p']), paths=int(P), horizon=int(T), rows=rows, six_years_median=med(np.where(six > 0, six, np.nan)[np.isfinite(np.where(six > 0, six, np.nan))]) if (six > 0).any() else None, six_done=float((six > 0).mean()),
-               political_failure=float((np.asarray(f['political_year']) > 0).mean()), L_end_year30_median_pct_gdp=med(pc(L)[-1]), cap_bound_year=np.asarray(f['cap_bound_year']).tolist() if 'cap_bound_year' in f else None, start_year=np.asarray(hk.start_year).tolist(),
+               L_star_max_pct_gdp=float(pc(Lt).max()), L_star_max_median_path=med(pc(Lt).max(axis=0)), A_max_pct_gdp=float(pc(g('A')).max()), political_failure=float((np.asarray(f['political_year']) > 0).mean()), L_end_year30_median_pct_gdp=med(pc(L)[-1]), cap_bound_year=np.asarray(f['cap_bound_year']).tolist() if 'cap_bound_year' in f else None, start_year=np.asarray(hk.start_year).tolist(),
                path0=dict(L_pre=pc(Lpre)[:, 0].tolist(), L_star=pc(Lt)[:, 0].tolist(), X=pc(X)[:, 0].tolist(), cut=pc(cuts)[:, 0].tolist(), D=pc(D)[:, 0].tolist(), L_end=pc(L)[:, 0].tolist(), phi6=phi6[:, 0].tolist(), paused=paused[:, 0].tolist(), started=started[:, 0].tolist()))
     return out
 
@@ -66,7 +68,7 @@ def main():
     for name, cell in CELLS.items():
         o = trace(name, cell)
         res.append(o)
-        print(f"\n## {name}: x {o['x']}, n {o['n']:g}, p {o['p']:g}, six finish {100 * o['six_done']:.0f}% of paths (median {o['six_years_median']}), political failure {100 * o['political_failure']:.0f}%, L at year 30 {o['L_end_year30_median_pct_gdp']:.2f}% of GDP; start years (first 10 paths) {o['start_year'][:10]}")
+        print(f"\n## [{A_.sit}] {name}: L* largest over all paths and years {o['L_star_max_pct_gdp']:.0f}% of GDP (median over paths of the path maximum {o['L_star_max_median_path']:.0f}%), reserve unit A largest {o['A_max_pct_gdp']:.2f}% of GDP; x {o['x']}, n {o['n']:g}, p {o['p']:g}, six finish {100 * o['six_done']:.0f}% of paths (median {o['six_years_median']}), political failure {100 * o['political_failure']:.0f}%, L at year 30 {o['L_end_year30_median_pct_gdp']:.2f}% of GDP; start years (first 10 paths) {o['start_year'][:10]}")
         print('year | started | L before release | L* | cap c L* | X | cut | back | L end | D | planned | paused | L/(pL*) | Phi six | unpaid | political | paidL | dL_repl | dL_plan   (median over paths, % of GDP)')
         for q in o['rows']:
             f = lambda v, d=2: '' if v is None or v != v else f'{v:.{d}f}'
@@ -75,7 +77,7 @@ def main():
         print('path 0 by year (L before release, L*, X, cut, D, L end, Phi six, started, paused), % of GDP:')
         for t in range(o['horizon']):
             print(f"  {t + 1}: {p0['L_pre'][t]:.2f} {p0['L_star'][t]:.2f} {p0['X'][t]:.2f} {p0['cut'][t]:.2f} {p0['D'][t]:.2f} {p0['L_end'][t]:.2f} {p0['phi6'][t]:.3f} {int(p0['started'][t])} {int(p0['paused'][t])}")
-    json.dump(res, open(f'{OUT}/trace.json', 'w'))
+    json.dump(res, open(f'{OUT}/trace_{A_.sit}.json', 'w'))
 
 
 if __name__ == '__main__':
