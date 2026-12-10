@@ -1,6 +1,6 @@
 # 355: Register I-D4a recomputed from the pack
 
-- **Status:** ready (secondary; small, no model change)
+- **Status:** done
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 1
@@ -36,11 +36,18 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** I-D4a central 5.94 to 6.14 (13,568 / 2,211.48, the pack's rows `wealth_total` and `gdp`), `(J)` mark, decision line `fixed at 6.14 | 2026-12-10`, register regenerated (375 rows), `stock-floor-hypothesis.md` line 208 marked as the older figure.
+- **Next:** read `standard-checks` on the PR.
+- **Decisions:** low 5.80 and high 7.5 left (sources not held, stated in the row); the figure in line 208 was not recomputed, only marked.
+- **Gotchas:** the runner reads I-D4a's central as `ctx.centre` and scales by `theta / centre`; a draw of I-D4a is now centred on 6.14. A default run uses the central itself, so the ratio stays 1; a sampled run moves. CI decides.
+- **Resume:** none.
+- **Not run:** nothing locally except `build_inputs.py` (the register generator, as the brief says) and `check_agent_docs.py`.
+- **State:** done (PR 131 merged, retired 2026-12-10)
 <!-- progress:end -->
+
+
+## Change report
+**Done.** I-D4a central is 6.14 from the pack, marked (J), with a decision line and the regenerated `inputs.json`; low and high unchanged and said so in the row; `stock-floor-hypothesis.md` line 208 marked as the older 5.94. The old tornado studies still read their own 5.94 and are historic.
+**Check.** The runner scales wealth by `theta['I-D4a'] / centre['I-D4a']`: a sampled run (not the default run) draws around the new central. `standard-checks` is the test of whether any pinned figure moves.
+**Outside Touches (stale pins, regenerated or re-pinned):** `tests/model/data/fixtures/outputs.fixture.json` (hash of `inputs.json`), `tests/model/model_v3/test_pack.py` (asserted 5.94), the tripwire baseline `inputs.json` hash (77ca2c54 to b0f30198; legacy digest unchanged). `standard-checks` green on the last push.
+**Verdict: NEEDS THE AUTHOR** (the three files above, the re-pin on the author's word).

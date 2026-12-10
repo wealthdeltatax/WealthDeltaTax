@@ -1,0 +1,23 @@
+# 353c: reproduce-first diagnostics from the 345c triage (results/triage-diagnostics/). A study run, read-only: starts by dispatch or a push whose head commit message contains [run] (or [smoke] for a tiny check of the driver).
+name: triage-diagnostics study (353c)
+run-name: ${{ inputs.by || 'code' }} 353c triage-diagnostics
+on:
+  push:
+    branches: ['code/353-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-353c-${{ github.ref }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') || contains(github.event.head_commit.message, '[smoke]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 353c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/triage-diagnostics/run.py --out out ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }}
+      out_dir: out
+      artifact: triage-diagnostics-results
+      timeout: 120

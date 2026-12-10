@@ -393,3 +393,9 @@ Entry format, newest at the bottom:
 - **341c, re-solve x under `line_anchor: external` (code, from 341c S3).** The study used the pace solved for the arm as it is; under `external` the base is smaller and political failure rises (a 52% to 57 to 60%, b 30% to 83 to 87%) partly because x is too high. Re-solve x for each situation under `external` with `cohort` (the headline point) before 288c; 350c S2 runs once under the external anchor, so the re-solve belongs just before it. Evidence: `results/line-anchor/report.md`.
 - **341c, a bounded wealth to GDP ratio (guru).** At the exact evidence rate situation b still reaches 148 to 297 times GDP at year 300 (a: 21 to 36). A mean reversion of wealth to GDP is out of 341c's scope; the author may want it designed before the headline is quoted at 300 years.
 
+
+### 2026-12-10 · from 357r
+- The GBR pack's `receipts.csv` states no source URL, vintage or GDP denominator (the nine 31.46%, total current 41.2% are labelled forecast; the OBR October 2026 outturn gives 30.96% and 40.1%). Record the source and vintage in the pack's manifest and decide whether to refresh the lines to the outturn. Lane: r then c. Status: open
+
+### 2026-12-10 · from 358c
+- Which ledger rows deserve a field in the run's `meta` so a reader of a run sees them: N10, N12, N13 first (they change numbers on a sampled run); N11, N20, N29 stay code-only. Sizes to measure: N10, N12, N15, N17, N19, N22, N31. The guru rules on the first; a c brief for the meta fields and a measuring study if the author wants them. Lane: g then c. Status: open

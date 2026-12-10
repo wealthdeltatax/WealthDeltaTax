@@ -2,12 +2,12 @@
  "count": 375,
  "inputs": [
   {
-   "central": 5.94,
+   "central": 6.14,
    "coverage": "GB households (Northern Ireland excluded) 2020-22; GDP is UK. Outside UK: none (R11)",
    "high": 7.5,
    "id": "I-D4a",
    "input": "Household wealth to GDP, total wealth incl. private pensions (ω numerator; M1a, M2)",
-   "judgement": false,
+   "judgement": true,
    "low": 5.8,
    "nulls": {},
    "sources": [

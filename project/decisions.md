@@ -2,6 +2,10 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-10: 354c merged (nine-tax non-payer saving); OpenAI notes 05 and 06 recorded
+- 354c (agent 6, PR 130): `incidence_scope: six|nine`; non-payer saving now covers income tax, NICs and VAT; rescaled to the household bill (one factor 0.927; the nine's receipts £24,924 a household against the pack's £23,106). Median worker D5 saving 99.1% (etb) or 111.5% (proportional); by decile etb 95 to 104%, proportional 84 to 124%. `six` default is byte for byte unchanged; nine retired by year 100 in 55% (a) and 96% (b) of paths. Tripwire re-pinned; 288c no longer needs 354c.
+- OA-20261210-05 and -06 (288c release gate, devil's advocate): keep the three gates (350c, 356c now); added the checks and limits to 288c's pre-release audit; no new study. Author rulings still wanted before release: (b) wealth/GDP at year 300 as labelled extrapolation or mean reversion; in-life-only M5 and M8 for the first run.
+
 ## 2026-12-06 (night): rough-run folded into standard-checks (302c)
 - Finding: `rough-run` (`run.py --size rough`: 20 paths, one grid point, level1 and map) is a manual dispatch the agent waits for; its job takes 27 to 61 seconds, always passed in the five runs read; it runs only default levers, so it does not exercise a brief's new lever; its second dispatch cancels `standard-checks` on the branch, which is why runs read cancelled.
 - 302c (agent 2): the rough run becomes a step of `standard-checks`; `run.py --lever name=value`; a committed `lever_smoke.json` with a 2-path run of each non-default lever. When it merges the guru edits `AGENTS.md` Finishing and Tests (nobody dispatches or waits for `rough-run`), the handover, the brief template and the code guide.
@@ -1155,3 +1159,29 @@ Merged on green: 341c (PR 123), 350c S1 (PR 128), 348c (PR 129); main checked (t
 ## 2026-12-10 Author: the 75% rule is no longer important; 356c becomes a pace map
 
 The pace is not solved to 75% political success (that line was already retired as a pass line, 2026-12-06). 356c is now the pace map under `external`, `cohort` and the backstop: the curve of every outcome by x, borrowing included, both situations and seeds; the author picks the headline x by reading it. The old x stays as a labelled row. 288c and 350c S2 wait on the map.
+
+## 2026-12-10 Author: the nine taxes stand; the leftover is stated
+
+The author trusts the earlier judgement: the six (corporation tax, CGT, IHT, stamp duties, business rates, council tax) double-count with WDT and go first; income tax, NICs and VAT distort labour and follow; behavioural and consumption excises do different jobs and are not added. About 10 points of GDP (total current receipts 41.2% against the nine's 31.46%) stay standing and must be stated clearly in the headline and the papers. No inventory-for-inclusion brief and no tax-set axis now (the guru's proposed `tax_set` lever is parked; reopen after 288c if wanted). 357r (OpenAI) sizes and classifies the remainder so the statement is exact, and flags any line that would double-count with WDT.
+
+## 2026-12-10 Guru: 356c on hold for agent 4; 354c rescale ruling; assumptions ledger (358c); main check flake
+
+356c: agent 4 ran out of tokens with nothing pushed; the author will wait for agent 4 and does not want it redone (hold). 354c (PR 130, conflicts in runner.py, architecture.md and the tripwire baseline): the nine's M4a read 107 to 120% of the recorded bill (national receipts per household about 24,900 against the pack's household total tax about 23,100); author: rescale to the household bill, with a stated factor. The author wants a record of every rescaling: 358c writes `model-specs/assumptions-ledger.md` (agent 5, read-only). Secondary briefs: agent 5 takes 346c S2, 358c and 353c (interruptible, stop when 288c is ready). 355c: the first checks failed the tripwire `inputs` hash; the agent re-pinned it (f5506e11), a new run is going. `standard-checks` on main failed on an apt error (`Unable to locate package poppler-utils`), not on code; rerun started.
+
+## 2026-12-10 Guru: 357r ingested; 354c to agent 2; OpenAI notes 2026-12-10 recorded
+
+357r done (OA-20261210-04 final; -02 and -03 superseded): see the 288c brief for the numbers (nine about 31% of GDP, residual about 9%; ATED the one property-ownership overlap, tiny; dividend and savings tax inside income tax; student loans not a tax). The pack's receipts source, vintage and denominator are unrecorded: a brief suggestion for the pack. OA-20261210-01 (288c readiness) recorded: its one open point, cap on or off in the headline, is the author's after 350c. 354c (PR 130) is still open because it conflicts with main (no checks ran) and the author's rescale ruling is not built; agent 2 takes it (agent 6 released from it).
+
+2026-12-10: 354c stays with agent 6 (author); agent 2 not assigned it. Agent 2 is available for other briefs.
+
+2026-12-10: lane plan reorganised: agent 6 354c (gates 288c); agent 3 355c then 350c S2; agent 4 356c (held, out of tokens); agent 2 346c S2 and 353c (secondary, interruptible); agent 5 358c and 288c (kept light); held: 342c, 352c.
+
+## 2026-12-10 Guru: 355c merged and retired
+
+PR 131 merged on green; tripwire and budget hold on main. I-D4a central 6.14 (J); the arm reads the pack, so no headline number moves; sampled runs (tornado, ranges) now centre I-D4a on 6.14, and the old tornado studies are historic. Ledger row N2.
+
+## 2026-12-10 Guru: 346c S2 and 358c merged and retired
+
+PRs 132 and 133 merged on green (132 needed a STATUS union with main, resolved on its branch). STATUS trimmed to 67 lines, older entries in `project/status-archive.md`; decisions index by topic added. 358c: the assumptions ledger, 33 rows; the unlabelled ones are a to-do for the guru (suggestion filed); no model change.
+
+2026-12-10: agent 3 took 353c (PR 134; author's mistake, accepted): 353c stays with agent 3; 350c moves to agent 2 (its S2 still waits for 356c).
