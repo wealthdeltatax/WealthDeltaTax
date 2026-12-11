@@ -1,0 +1,18 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy
+dry-run,288c,26d53309,b,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",1.0,+,six_share,25,1,1,1,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",1.0,+,nine_share,25,0.318070256741,0.469683700397,0.79986345199,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",1.0,+,fund_pct_gdp,25,38.0793350997,50.5189567647,77.0530834495,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",1.0,+,payer_share,25,0.6,0.6,0.606,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",1.0,+,net_wdt_pct_gdp,25,0.500610156988,2.90359729778,6.47634059863,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",1.0,+,bloc,25,0.775,0.9659,0.992578266549,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",1.0,+,half,25,0,0.23,0.95714,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",1.0,+,maj50,25,0,0.23,0.95714,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",1.0,+,refund_peak,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",1.0,+,refund_total,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",1.0,+,political_failure,25,0,50.5205425305,200.667979348,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",1.0,+,six_median_time,,8,11,15,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",1.0,+,six_never_share,,0.02,0.02,0.02,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",1.0,+,nine_median_time,,8.6,11,25.4,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",1.0,+,nine_never_share,,0.94,0.94,0.94,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",1.0,+,borrowing_share,25,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+dry-run,288c,26d53309,b,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",1.0,+,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",10,N1

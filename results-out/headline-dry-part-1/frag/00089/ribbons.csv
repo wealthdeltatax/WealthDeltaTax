@@ -1,0 +1,18 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy
+dry-run,288c,26d53309,b,promise regime,"capped q 1, levy form, deferred",,six_share,25,0.034290998767,0.0593711467324,0.0675092478422,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,promise regime,"capped q 1, levy form, deferred",,nine_share,25,0.00883979656707,0.0153051493961,0.017403051494,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,promise regime,"capped q 1, levy form, deferred",,fund_pct_gdp,25,159.935702013,265.38350455,430.164417851,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,promise regime,"capped q 1, levy form, deferred",,payer_share,25,0.6,0.6,0.606,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,promise regime,"capped q 1, levy form, deferred",,net_wdt_pct_gdp,25,0.500610156988,2.90359729778,6.47634059863,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,promise regime,"capped q 1, levy form, deferred",,bloc,25,0.27,0.4,0.56748,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,promise regime,"capped q 1, levy form, deferred",,half,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,promise regime,"capped q 1, levy form, deferred",,maj50,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,promise regime,"capped q 1, levy form, deferred",,refund_peak,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,promise regime,"capped q 1, levy form, deferred",,refund_total,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,promise regime,"capped q 1, levy form, deferred",,political_failure,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,promise regime,"capped q 1, levy form, deferred",,six_median_time,,,,,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,promise regime,"capped q 1, levy form, deferred",,six_never_share,,1,1,1,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,promise regime,"capped q 1, levy form, deferred",,nine_median_time,,,,,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,promise regime,"capped q 1, levy form, deferred",,nine_never_share,,1,1,1,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,promise regime,"capped q 1, levy form, deferred",,borrowing_share,25,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+dry-run,288c,26d53309,b,promise regime,"capped q 1, levy form, deferred",,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",10,N1

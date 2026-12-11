@@ -1,0 +1,18 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy
+dry-run,288c,26d53309,a,incidence_scope,six,,six_share,25,0.00832305795314,0.0430949445129,0.0601849568434,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,a,incidence_scope,six,,nine_share,25,0.00214558169104,0.0111093452003,0.0155149396058,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,a,incidence_scope,six,,fund_pct_gdp,25,108.930689837,193.57378422,354.728363066,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,a,incidence_scope,six,,payer_share,25,0.497,0.595,0.6,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,a,incidence_scope,six,,net_wdt_pct_gdp,25,-1.07105642938,1.34143737266,5.46643553006,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,a,incidence_scope,six,,bloc,25,0,0.41,1,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,a,incidence_scope,six,,half,25,0,0,0.00920053750406,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,a,incidence_scope,six,,maj50,25,0,0,0.00920053750406,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,a,incidence_scope,six,,refund_peak,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,a,incidence_scope,six,,refund_total,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,a,incidence_scope,six,,political_failure,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,a,incidence_scope,six,,six_median_time,,,,,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,a,incidence_scope,six,,six_never_share,,1,1,1,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,a,incidence_scope,six,,nine_median_time,,,,,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,a,incidence_scope,six,,nine_never_share,,1,1,1,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,a,incidence_scope,six,,borrowing_share,25,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+dry-run,288c,26d53309,a,incidence_scope,six,,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",10,N1

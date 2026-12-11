@@ -1,0 +1,18 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy
+dry-run,288c,26d53309,b,"opening short reserve, % of year-1 GDP",2.0,+,six_share,25,0.034290998767,0.0593711467324,0.0675092478422,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,"opening short reserve, % of year-1 GDP",2.0,+,nine_share,25,0.00883979656707,0.0153051493961,0.017403051494,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,"opening short reserve, % of year-1 GDP",2.0,+,fund_pct_gdp,25,160.788010907,268.10183171,434.198079574,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,"opening short reserve, % of year-1 GDP",2.0,+,payer_share,25,0.6,0.6,0.606,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,"opening short reserve, % of year-1 GDP",2.0,+,net_wdt_pct_gdp,25,0.500610156988,2.90359729778,6.47634059863,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,"opening short reserve, % of year-1 GDP",2.0,+,bloc,25,0.27,0.4,0.56748,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,"opening short reserve, % of year-1 GDP",2.0,+,half,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,"opening short reserve, % of year-1 GDP",2.0,+,maj50,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,"opening short reserve, % of year-1 GDP",2.0,+,refund_peak,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,"opening short reserve, % of year-1 GDP",2.0,+,refund_total,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,"opening short reserve, % of year-1 GDP",2.0,+,political_failure,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,"opening short reserve, % of year-1 GDP",2.0,+,six_median_time,,,,,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,"opening short reserve, % of year-1 GDP",2.0,+,six_never_share,,1,1,1,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,"opening short reserve, % of year-1 GDP",2.0,+,nine_median_time,,,,,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,"opening short reserve, % of year-1 GDP",2.0,+,nine_never_share,,1,1,1,"range across the grid, not a probability",10,N1
+dry-run,288c,26d53309,b,"opening short reserve, % of year-1 GDP",2.0,+,borrowing_share,25,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+dry-run,288c,26d53309,b,"opening short reserve, % of year-1 GDP",2.0,+,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",10,N1
