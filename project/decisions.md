@@ -2,6 +2,9 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-11 (later): return route, pace_carry, the replace fix
+- Author: 288c outputs return through a narrow results-branch commit step (approved, proved on the dry run); `pace_carry` on for the grid and point with a carry-off row; the `replace` rule fix is brief 361c, held until after the first run (ribbon rows labelled defective meanwhile). After the first run the author wants every assumption read and judged for conservatism (the ledger is the list).
+
 ## 2026-12-11: 359c merged, the x by N map
 - 359c (agent 3, PR 138; `results/council-scenario/pace-map-tranche.md`, tranche N1, N2, N3, x 5, 10, 20, 30, `pace_carry` on, two seeds of 1,000 paths): political failure (a) N1 0.6, 18.1, 69.2, 87.8%; N2 0.2, 10.6, 57.2, 81.3%; N3 0.2, 6.0, 46.7, 73.2% at x 5, 10, 20, 30; (b) N1 0.0, 0.8, 49.0, 78.3%; N2 0.0, 0.5, 38.4, 69.2%; N3 0.0, 0.3, 30.2, 60.0%. A higher N lowers failure at every x; (a) is worse than the constant-levy map at x 10 to 30. The six: median 166 / 87.5 / 45 / 32 years (a), 139 / 70 / 36 / 26 (b), almost the same at every N; the nine never finish at x 5, 17% (a) at x 10 N1. Government draw in 46.5% of (a) paths at x 20 N1 and 68.7% at x 30. Fund ranking: A2 s 6 alone holds over the base at N1, N2 (and N3 from 350c): failure within 0.5 points or lower, same years, borrowing lower (a N1 x 30: 69.3 to 30.3% of paths); cap flag on stalls at every N; L unbounded (x 5: thousands of per cent of GDP, a figure with no meaning at that size). No x or N chosen. Note: the 356c map ran `pace_carry` off, this map on.
 - 288c needs nothing from a brief now: only the S1 leftovers and the go/no-go.
