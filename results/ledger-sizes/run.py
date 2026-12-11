@@ -78,7 +78,7 @@ def job(j):
     if not SEEN or rs[1] <= 0 or rs[3] <= 0:
         raise RuntimeError('the household hook counters did not run: N12 has no size')
     print('done', sit, variant, f'{time.time() - t0:.0f} s', flush=True)
-    return sit, variant, dict(six=agg['six'], nine=agg['nine'], political_failure_share=agg['political_failure_share'], borrowing_paths=agg['borrowing']['paths_with_draw'], payer_share_y30=p30, x=float(x), rs=rs, from_start=from_start, from_start=from_start,
+    return sit, variant, dict(six=agg['six'], nine=agg['nine'], political_failure_share=agg['political_failure_share'], borrowing_paths=agg['borrowing']['paths_with_draw'], payer_share_y30=p30, x=float(x), rs=rs, from_start=from_start,
                               ledger=fr.ledger_meta(vec(th2['I-D4a']) / ctx0.centre['I-D4a'], 1.0 - vec(th2['I-D5a']) / 100.0, rs, raw.arm['scenario']['income_scale']) if variant == 'default' else None)
 
 
