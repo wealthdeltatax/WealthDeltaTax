@@ -14,7 +14,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent 3 | free |  |
 | Agent 4 | free |  |
 | Agent 5 | 288c (The headline baseline run and the headline…) |  |
-| Agent 6 | 366c (Rerun the ledger size study with the horiz…) |  |
+| Agent 6 | free |  |
 | OpenAI agent (notes only) | 363r (Reporting severity, not pass or fail, and…) |  |
 <!-- agents:end -->
 

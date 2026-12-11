@@ -1,6 +1,6 @@
 # 288: The headline baseline run and the headline table (the numbers the first paper opens with)
 
-- **Status:** go (guru go/no-go 2026-12-11 below); S0, S1, S1b merged (PRs 116, 140, 141, 145, 147); the full run is dispatched by agent 5 on the author's word
+- **Status:** ready (guru go/no-go GO 2026-12-11 below); S0, S1, S1b merged (PRs 116, 140, 141, 145, 147); the full run is dispatched by agent 5 on the author's word
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 3

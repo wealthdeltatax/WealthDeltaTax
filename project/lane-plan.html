@@ -265,20 +265,19 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "3", name: "Agent 3", note: "" },
     { id: "4", name: "Agent 4", note: "" },
     { id: "5", name: "Agent 5", note: "288c (The headline baseline run and the headline…)" },
-    { id: "6", name: "Agent 6", note: "366c (Rerun the ledger size study with the horiz…)" },
+    { id: "6", name: "Agent 6", note: "" },
     { id: "O", name: "OpenAI agent (notes only)", note: "363r (Reporting severity, not pass or fail, and…)" },
-    { id: "E", name: "You · decisions", note: "decisions for 288c, 342c, 363r, 364c, 366c" },
+    { id: "E", name: "You · decisions", note: "decisions for 288c, 342c, 363r, 364c" },
     { id: "G", name: "Held", note: "342c (The selected-effects point and the combine…), then 364c" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-    { id: "288c", lane: "5", at: 0, len: 2, st: "hold", t: "The headline baseline run and the headline table (the numbers the first paper opens with)", needs: [], why: "One baseline, a map and not a forecast: the grounded case (a pure continuation of today's data, every effect at zero), with situations (a) and (b) as the band ((b) the author's closer match to current UK reinvestment, the central reading; (a) the cautious bound).", files: "results/headline/ (new), results/final-run/ (new run folder…" },
+    { id: "288c", lane: "5", at: 0, len: 2, st: "ready", t: "The headline baseline run and the headline table (the numbers the first paper opens with)", needs: [], why: "One baseline, a map and not a forecast: the grounded case (a pure continuation of today's data, every effect at zero), with situations (a) and (b) as the band ((b) the author's closer match to current UK reinvestment, the central reading; (a) the cautious bound).", files: "results/headline/ (new), results/final-run/ (new run folder…" },
     { id: "342c", lane: "G", at: 0, len: 2, st: "hold", t: "The selected-effects point and the combined run (after 288c)", needs: [{ id: "288c" }], why: "288c is the grounded, effects-zero reference with the sweeps around it.", files: "model-specs/selected-effects-point.md, results/final-run/<ru…" },
     { id: "363r", lane: "O", at: 0, len: 1, st: "ready", t: "Reporting severity, not pass or fail, and which of our assumptions lean conservative (a second angle)", needs: [], why: "The author is mapping the space the council works in.", files: "A note on inbox/openai. No repo file otherwise." },
-    { id: "364c", lane: "G", at: 0, len: 3, st: "hold", t: "The reactive council: a swept policy response beside the unreactive baseline", needs: [{ id: "288c" }], why: "Today the council does nothing but a fixed pace x on a fixed rate schedule, with the fund's pause rule (a step only if L >= p L*), the stall hold (256c) and `pace_carry`.", files: "model/model_v3/core/replacement.py, core/waterfall.py, core/…" },
-    { id: "366c", lane: "6", at: 0, len: 1, st: "ready", t: "Rerun the ledger size study with the horizon set before the context", needs: [], why: "362c's study imported the headline driver in its dry mode (horizon 30) and reset `HM.H` to 300 after the import.", files: "results/ledger-sizes/, model-specs/assumptions-ledger.md. No…" }
+    { id: "364c", lane: "G", at: 0, len: 3, st: "hold", t: "The reactive council: a swept policy response beside the unreactive baseline", needs: [{ id: "288c" }], why: "Today the council does nothing but a fixed pace x on a fixed rate schedule, with the fund's pause rule (a step only if L >= p L*), the stall hold (256c) and `pace_carry`.", files: "model/model_v3/core/replacement.py, core/waterfall.py, core/…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -411,8 +410,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "288c", "t": "288c: The headline baseline run and the headline…", "tag": "decision", "when": "Needed for 288c", "why": "One baseline, a map and not a forecast: the grounded case (a pure continuation of today's data, every effect at zero), with situations (a) and (b) as the band ((b) the author's closer match to current UK reinvestment, the central reading; (a) the cautious bound).", "steps": [], "qs": ["none"], "bar": "288c"},
     {"id": "342c", "t": "342c: The selected-effects point and the combine…", "tag": "decision", "when": "Needed for 342c", "why": "288c is the grounded, effects-zero reference with the sweeps around it.", "steps": [], "qs": ["none"], "bar": "342c"},
     {"id": "363r", "t": "363r: Reporting severity, not pass or fail, and…", "tag": "decision", "when": "Needed for 363r", "why": "The author is mapping the space the council works in.", "steps": [], "qs": ["none"], "bar": "363r"},
-    {"id": "364c", "t": "364c: The reactive council", "tag": "decision", "when": "Needed for 364c", "why": "Today the council does nothing but a fixed pace x on a fixed rate schedule, with the fund's pause rule (a step only if L >= p L*), the stall hold (256c) and `pace_carry`.", "steps": [], "qs": ["none"], "bar": "364c"},
-    {"id": "366c", "t": "366c: Rerun the ledger size study with the horiz…", "tag": "decision", "when": "Needed for 366c", "why": "362c's study imported the headline driver in its dry mode (horizon 30) and reset `HM.H` to 300 after the import.", "steps": [], "qs": ["none"], "bar": "366c"}
+    {"id": "364c", "t": "364c: The reactive council", "tag": "decision", "when": "Needed for 364c", "why": "Today the council does nothing but a fixed pace x on a fixed rate schedule, with the fund's pause rule (a step only if L >= p L*), the stall hold (256c) and `pace_carry`.", "steps": [], "qs": ["none"], "bar": "364c"}
   // todo:end
   ];
   var TODO_BY_ID = {}, TODO_BY_BAR = {};
