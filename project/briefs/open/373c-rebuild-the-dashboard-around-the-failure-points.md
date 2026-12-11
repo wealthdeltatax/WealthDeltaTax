@@ -51,12 +51,12 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 (the old views, studies, screenshots, studies code and the old glossary deleted) and S2: a new `build.py` (csv and json in, 6 views), page template, glossary (18 terms), test file, headless check, the workflow (builds, diffs, pytest, headless, screenshots artifact). Page 114 KB. The first check run failed only on number formatting (0 against 0.0 in the headless comparison); fixed, second run started, not read.
-- **Next:** read the check run; fix what it finds; the screenshots are its artifact (download is blocked here, so they are not in `results/dashboard/screenshots/` yet). S3 after 288c.
+- **Done:** S1 (the old views, studies, screenshots, studies code and the old glossary deleted) and S2: a new `build.py` (csv and json in, 6 views), page template, glossary (18 terms), test file, headless check, the workflow (builds, diffs, pytest, headless, screenshots artifact). Page 114 KB. The first check run failed only on number formatting (0 against 0.0 in the headless comparison); fixed; the second run 48857791696 is green (build and diff, test file, headless check at desktop and phone, light and dark, both situations) and `standard-checks` 48857802931 is green, both read.
+- **Next:** S3 after 288c. The screenshots are the artifact of run 48857791696; someone with download access may commit them to `results/dashboard/screenshots/`.
 - **Decisions:** view 6 reads the ledger (`assumptions-ledger.md`) and `sizes.json`, not `limitations.md` (PR 149 is not on main); views 2 and 4 use the percentiles and L at years 25, 100 and last because no committed file holds per-year completion or S and L for the tranche cells; the reference point's measured completion shares come from `sizes.json`.
 - **Gotchas:** nothing was run in a browser locally (rule); only `build.py` ran, and `node` parsed the page script.
 - **Resume:** the workflow run.
-- **Not run:** the headless check and the test file (they run on Actions).
+- **Not run:** nothing locally beyond `build.py`; the test file and headless check ran on Actions.
 - **State:** underway
 <!-- progress:end -->
 
@@ -64,7 +64,7 @@ None.
 
 - **What changed:** `results/dashboard/` rebuilt (`build.py`, `index.html`, `glossary.json`, `check_headless.py`, `report.md`; `studies.py`, `studies.js` and 258c/282c screenshots deleted), `tests/project/tools/test_dashboard_build.py` rewritten, `.github/workflows/council-scenario-dashboard.yml` changed (new branch pattern, build, pytest, headless, screenshots artifact). Nothing under `model/`; no number, default or register row changed.
 - **Result:** six views on the 359c, 361c, 366c data; page 114 KB (limit 1 MB); views 3 and the ribbons say "needs 288c".
-- **Checks:** `check_agent_docs.py` and the lane plan check run locally (rc 0); `build.py` rebuilt the page; the dashboard workflow run is started, not read; `standard-checks` on the pull request started, not read.
+- **Checks:** `check_agent_docs.py` and the lane plan check run locally (rc 0); `build.py` rebuilt the page; dashboard check 48857791696 green (the first, 48857080530, failed on 0 against 0.0 in the comparison, fixed); `standard-checks` 48857802931 green; the screenshots are the artifact `dashboard-shots-373c` of 48857791696 (download blocked here).
 - **Deviations:** screenshots are not committed (artifact download is blocked); view 4 shows L at years 25, 100 and last, not yearly S and L; view 2 is drawn through percentiles except at the reference point (both for lack of committed per-year files); no `project/STATUS.md` edit (its link line already points at the page).
 - **Outside Touches:** none beyond the workflow named in Touches.
 - **Verdict:** NEEDS THE AUTHOR (acceptance not yet met: the headless check unread, screenshots not committed, S3 pending).
