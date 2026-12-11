@@ -1,6 +1,6 @@
 # 359: The pace map and the fund check under the tranche levy (x by N)
 
-- **Status:** ready (gates 288c)
+- **Status:** done (PR 138 merged 2026-12-11)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2
@@ -46,7 +46,7 @@ None.
 - **Gotchas:** one map job failed on a transient apt error and was rerun (`--failed`); `pace_map_tranche.csv` is rebuilt from the printed tables (means of the two seeds), the per-seed rows are the `pace-map-tranche-tables` artifact of the run.
 - **Resume:** none.
 - **Not run:** nothing in the brief; N 3 of the fund check is 350c's.
-- **State:** review
+- **State:** done, merged
 <!-- progress:end -->
 
 ## Change report
