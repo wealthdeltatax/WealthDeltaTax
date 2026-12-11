@@ -33,6 +33,18 @@ VARIANTS = ('default', 'N10 wealth scale off', 'N10 payer loss off', 'N22 tail p
 vec = lambda v: np.broadcast_to(np.asarray(v, float), np.shape(v) if np.ndim(v) else (N,))[:N]         # a draw by path, or one value for every path (a row the point does not sample)
 
 
+SEEN = []
+_init = A.HouseholdHook.__init__
+
+
+def _track(self, *a, **k):
+    _init(self, *a, **k)
+    SEEN.append(self)                                                                               # every household hook of the cell: the N12 counters `rs` are summed over them (ct.HOOK[0] is the council's hook, not the household's)
+
+
+A.HouseholdHook.__init__ = _track
+
+
 def apply(variant):
     if variant == 'N10 wealth scale off':
         f = HM.lt.theta_for
@@ -54,7 +66,9 @@ def job(j):
     e = HM.extract(c, raw, hk, ctx0, th2, full=False)
     s, agg = e['series'], HM.aggregates(e['series'], e['times'])
     p30 = float(np.nanmean(s['payer_share'][min(29, H - 1)]))
-    rs = [float(v) for v in getattr(hk, 'rs', (0.0, 0.0, 0.0))]
+    rs = [float(sum(h.rs[i] for h in SEEN)) for i in range(3)]
+    if not SEEN or rs[1] <= 0:
+        raise RuntimeError('the household hook counters did not run: N12 has no size')
     print('done', sit, variant, f'{time.time() - t0:.0f} s', flush=True)
     return sit, variant, dict(six=agg['six'], nine=agg['nine'], political_failure_share=agg['political_failure_share'], borrowing_paths=agg['borrowing']['paths_with_draw'], payer_share_y30=p30, x=float(x), rs=rs,
                               ledger=fr.ledger_meta(vec(th2['I-D4a']) / ctx0.centre['I-D4a'], 1.0 - vec(th2['I-D5a']) / 100.0, rs, raw.arm['scenario']['income_scale']) if variant == 'default' else None)
