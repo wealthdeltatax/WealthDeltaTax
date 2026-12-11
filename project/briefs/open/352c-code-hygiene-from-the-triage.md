@@ -42,11 +42,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** ready
+- **Done:** S1: item 1 (the `or` replaced by exact values, hand-derived), 2 (docstring and test for `S` in `waterfall_view`), 4 (true commits for 271c, 272c, 273c, 278c and the 272c run id 47414333803 in `studies.py`; page rebuilt with `build.py`, which also brings in earlier manifest drift), 5 (`effect_note` ranges), 7 (`s_empty` renamed `s_zero_after_refunds` in `outputs.yml`, `out_revenue.py`, `run.py`, the fixture; the fixture's manifest hash updated); the tripwire re-pinned once (only `levers_sha256` moved; `output_ids` and the four evaluation cases unchanged).
+- **Next:** S2: items 3 and 6.
+- **Decisions:** item 7 done in S1 (it touches the manifest, which the one re-pin covers); the screening measure names `s_empty_share` in study scripts and stored points are not output ids and stay; `results/stall-detector/report.md` is outside Touches, so the run id is in `studies.py` only.
+- **Gotchas:** no test run locally by rule; the new test values were derived by hand.
+- **Resume:** none.
+- **Not run:** the model tests, `tests/project` and the lever smoke (on Actions with the PR).
+- **State:** in progress
 <!-- progress:end -->
