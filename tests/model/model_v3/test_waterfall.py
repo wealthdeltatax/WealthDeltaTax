@@ -179,6 +179,14 @@ def test_fund_view_carries_fund_keys_and_the_failure_years():
     assert int(f['insolvent_year'][0]) == 2 and np.array_equal(f['S'], f['stock'])
 
 
+def test_view_s_is_the_whole_stock_s_short_the_short_reserve():
+    raw = run([20, 20, 20, 20], [0, 0, 0, 0], S0=12.0)             # receipts above the targets: S full at 12, the rest goes to L
+    v = wf.waterfall_view(raw)
+    assert (raw['L'] > 0).any()                                    # so the two meanings differ
+    assert np.allclose(v['S_short'], raw['S']) and np.allclose(v['S'], raw['S'] + raw['L']) and np.allclose(v['S'], raw['stock'])
+    assert (v['S'] > v['S_short']).any() and (v['S_short'] <= raw['S_target'] + 1e-9).all()
+
+
 def test_government_grant_and_claim_304c():
     z, gov = np.zeros((4, 1)), lambda **g: dict(share=1.0, years=2, floor=0.0, cooperates=True) | g
     one = lambda g=None: wf.waterfall_fund(z, z, z, cfg=dict(o=1000.0) | ({} if g is None else dict(gov=g)), A=np.full((4, 1), 4.0), S0=1000.0)   # year 0: no cash, L empty (S releases 988 only after the cost): the fund can pay nothing itself

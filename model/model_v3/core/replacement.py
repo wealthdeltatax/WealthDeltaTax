@@ -32,6 +32,15 @@ ORDERS, PACES = ('parallel', 'ascending'), ('pounds', 'share')
 TOL = 1e-9
 
 
+def rsum(a, axis=0):
+    """Sum over `axis` row by row, numpy's order for a (K, P) batch, so a path alone equals the same path in a batch to the last bit (352c; a batch is unchanged)."""
+    a = np.moveaxis(np.asarray(a), axis, 0)
+    out = a[0] + 0.0
+    for r in a[1:]:
+        out = out + r
+    return out
+
+
 def check(spec, names):
     """The spec with the defaults filled in; ValueError on a value outside the specification's options. `m` becomes a vector over `names`."""
     s = {**DEFAULT, **{k: v for k, v in (spec or {}).items() if k in DEFAULT}}
@@ -108,7 +117,7 @@ class Replacement:
     def _open(self, phi):
         """(K, P): the taxes a cut may reach now: below 1, and phase two only once Phi_six has reached theta (always under 'simultaneous'); ascending at the 'share' pace: of the phase-one taxes only the first unfinished."""
         n1, P = self.spec['n_one'], phi.shape[1]
-        phi6 = (phi[:n1] * self.pct[:n1, None]).sum(axis=0) / self.pct[:n1].sum()
+        phi6 = rsum(phi[:n1] * self.pct[:n1, None]) / self.pct[:n1].sum()
         op = np.ones(P, bool) if self.spec['phase'] == 'simultaneous' else phi6 >= self.spec['theta'] - TOL
         el = (phi < 1.0 - TOL) & np.vstack([np.ones((n1, P), bool), np.tile(op, (len(self.names) - n1, 1))])
         if self._ordered('share'):
@@ -152,10 +161,10 @@ class Replacement:
         m, x, n1, el = self.spec['m'][:, None], self.spec['x'], self.spec['n_one'], self._open(self.phi)
         step = np.minimum(1.0 - self.phi, m * x) * el
         if self._ordered('pounds'):
-            step[:n1] = self._hand_over(x * (m[:n1] * base[:n1]).sum(axis=0) * el[:n1].any(axis=0), base, el)
+            step[:n1] = self._hand_over(x * rsum(m[:n1] * base[:n1]) * el[:n1].any(axis=0), base, el)
         step = self._carried(step, base, el)
         self.seen = (base, step)
-        self.d, self.delta = (self.phi * base).sum(axis=0), (step * base).sum(axis=0)
+        self.d, self.delta = rsum(self.phi * base), rsum(step * base)
         return self.d, self.delta
 
     def _fill(self, rem, base):
@@ -163,15 +172,15 @@ class Replacement:
         spent, n1 = np.zeros_like(rem), self.spec['n_one']
         for _ in range(len(self.names)):                                                      # water-filling: the same share of the original to every eligible tax, a tax at 1 drops out
             el = self._open(self.phi)
-            w = (base * el).sum(axis=0)
+            w = rsum(base * el)
             if self._ordered('pounds'):                                                       # the phase-one taxes weigh as one block while any is unfinished, as in the parallel rule
-                w1 = base[:n1].sum(axis=0) * el[:n1].any(axis=0)
-                w = w1 + (base[n1:] * el[n1:]).sum(axis=0)
+                w1 = rsum(base[:n1]) * el[:n1].any(axis=0)
+                w = w1 + rsum(base[n1:] * el[n1:])
             dphi = np.where(w > TOL, rem / np.where(w > TOL, w, 1.0), 0.0)
             inc = np.minimum(1.0 - self.phi, dphi[None, :]) * el
             if self._ordered('pounds'):
                 inc[:n1] = self._hand_over(dphi * w1, base, el)
-            used = (inc * base).sum(axis=0)
+            used = rsum(inc * base)
             self.phi, rem, spent = self.phi + inc, rem - used, spent + used
         return spent
 
@@ -205,12 +214,12 @@ class Replacement:
         if s['cover'] > 0:                                                                    # 313c promise_floor: a step opens only if S + L stays at c x Lambda_t after it is paid; else it waits (a pause)
             if self.liab is None:
                 raise ValueError('cover > 0 (313c) needs the liability series run_lines records with claim_phi > 0')
-            full = (step * base).sum(axis=0)
+            full = rsum(step * base)
             res = S + L + residual - full - (np.maximum(surplus - full, 0.0) if self.cap else 0.0)
             blocked = go & (full > TOL) & (res < s['cover'] * self.liab[t] - TOL)
             go, paused = go & ~blocked, paused | blocked
         self.phi = np.minimum(self.phi + step * go[None, :], 1.0)
-        planned = (step * base).sum(axis=0) * go
+        planned = rsum(step * base) * go
         L_after = L - np.maximum(planned - residual, 0.0)
         room = np.maximum(surplus - planned, 0.0)
         extra = {'E0': np.zeros_like(room), 'E1': room, 'E3': np.where(L_after >= np.maximum(Lt, s['n'] * (self.d + self.delta + room)) - TOL, room, 0.0)}.get(s['extra'])
@@ -223,7 +232,7 @@ class Replacement:
 
     def m1d(self):
         """The forgone receipts D_t / GDP_t (T, P), percent of GDP."""
-        m = (self.PHI * self.pct[None, :, None]).sum(axis=1)
+        m = rsum(self.PHI * self.pct[None, :, None], axis=1)
         return m if self.F is None else m * self.F
 
     def m1e(self):
@@ -239,7 +248,7 @@ class Replacement:
         """Phi_G(t) (T, P): the base-receipts-weighted share replaced; `group` names taxes, None for all."""
         idx = [i for i, k in enumerate(self.names) if group is None or k in group]
         w = self.pct[idx]
-        return (self.PHI[:, idx, :] * w[None, :, None]).sum(axis=1) / w.sum()
+        return rsum(self.PHI[:, idx, :] * w[None, :, None], axis=1) / w.sum()
 
     def time(self, q, group=None):
         """T_G(q) (P,): first year Phi_G >= q, 0 never within the horizon (the stated marker)."""

@@ -1,5 +1,7 @@
 # 217c: screening sweep of the new fund and replacement rule (stages 1 and 2)
 
+> **Stored files are historic (352c, 2026-12-11).** The points (`*_points.json`, `household_paths.npz`, `household_2_X_paths.npz`) and the series (`household_series{,2,3,4}.npz`) were saved before 241c (commit aa8458a) and are not regenerated. On current main the unpatched model differs from the saved series in 20 of 48 fields at x 5% and at x 1% (at most 7 of 20,000 path-years each: S, L, relief, refunds) and from the stored 217c points in four fields (`dL_S`, `dL_repl`, `cost_paid`, `D_over_3A_max`) on one path of 200 at every x tested; every aggregate measure is identical except `D_over_3A_max_median` at x = 5 (248c, 249c). A study that reads these files compares aggregate measures, not "0 differences" per path or per field; one that needs exact equality regenerates them on Actions first.
+
 **EXPLORATORY. A 200-path directional screen, not tail probabilities and not the first official run. No central x is named, and no rule or measure was changed between any two compared points.**
 
 ## What was run

@@ -21,7 +21,7 @@ NO_SIGN, NO_PAYER, NO_CENTRAL, NOT_RUN_RUN, NO_PAYER_IDS = 'no_sign_change_0_15'
 PARTS, PART_OF = ('level1', 'map', 'tornado', 'o1e'), {'OT1': 'tornado', 'O1e': 'o1e'}   # 178c: map = OF1, CK1 (pending) and the named schedules every part reads; level1 = every other id
 HELD = {'OW1': 'legacy_only'}   # household arm: a labelled marker, never a number (author, 2026-11-23; 121c, 135c)
 PENDING = {'OF1': 'feasibility_rule_pending_140c_089c', 'CK1': 'feasibility_rule_pending_140c_089c'}
-SW, SHARE, NOT_REACHED = ('OP8', 'OP9', 'OP10', 'OP11', 'OP12', 'OP13'), ('P7a', 'never', 'closed', 's_empty', 'met'), 'not_reached'   # 216c: the switched ids (median, P10, P90 over paths; a share line as OR1's P7a), the share lines, the marker of a year never reached
+SW, SHARE, NOT_REACHED = ('OP8', 'OP9', 'OP10', 'OP11', 'OP12', 'OP13'), ('P7a', 'never', 'closed', 's_zero_after_refunds', 'met'), 'not_reached'   # 216c: the switched ids (median, P10, P90 over paths; a share line as OR1's P7a), the share lines, the marker of a year never reached
 FORMS = {'p10_mean_p90': ('p10', 'mean', 'p90'), 'point_and_range': ('lo', 'point', 'hi')}
 def ckey(c):
     return (c.get('schedule'), c['horizon'], c.get('line'), tuple(sorted(c['by'].items())))

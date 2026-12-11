@@ -1,6 +1,6 @@
 {
  "schema": "wdt-outputs/1",
- "run": {"manifest_version": "stage-A17-switch-ids-2026-11-30", "manifest_sha256": "14cf990379829e3b52001f8dbfa7e1aded77caebc0bf17cb987b59c902df6e8b", "country_pack": "UK", "run_date": "2026-01-01", "status": "provisional", "model_version": "fixture", "inputs_sha256": "b0f30198893424280f90fa2c4ce519f3ce3b4fc6dfc3ad36427fed213726cf95", "paths": 0, "base_year": 2025, "fixture": true, "pack_sha256": "56eea9d6c3a1c74993f772679c132a732038ad54d9390dfad1ec4d5437e0bf25", "pack_country": "UK", "levers_sha256": "97cc0e18248aed74f3d146d8ff77877280d3ee8fd3ab3d2e35b8825cd1a7d426", "seed": 20261118, "level2_draws": 200, "level2_paths": 1000, "unfilled_paths": 0, "switches": {"waterfall": true, "replacement": true, "wealth_link": false}},
+ "run": {"manifest_version": "stage-A17-switch-ids-2026-11-30", "manifest_sha256": "bfee13acf368050d793b4966791ab24d527cb77746b4a638e5472b3d28af84c9", "country_pack": "UK", "run_date": "2026-01-01", "status": "provisional", "model_version": "fixture", "inputs_sha256": "b0f30198893424280f90fa2c4ce519f3ce3b4fc6dfc3ad36427fed213726cf95", "paths": 0, "base_year": 2025, "fixture": true, "pack_sha256": "56eea9d6c3a1c74993f772679c132a732038ad54d9390dfad1ec4d5437e0bf25", "pack_country": "UK", "levers_sha256": "97cc0e18248aed74f3d146d8ff77877280d3ee8fd3ab3d2e35b8825cd1a7d426", "seed": 20261118, "level2_draws": 200, "level2_paths": 1000, "unfilled_paths": 0, "switches": {"waterfall": true, "replacement": true, "wealth_link": false}},
  "outputs": {
   "O1": {"summary": "p10_mean_p90", "cells": [
    {"schedule": "S_low", "horizon": "transition", "line": "M1", "by": {}, "p10": 1.7, "mean": 3.4, "p90": 5.1},
@@ -8110,7 +8110,7 @@
   ]},
   "OP10": {"summary": "point_and_range", "cells": [
    {"schedule": "S_low", "horizon": "single", "line": "closed", "by": {}, "point": 3.4, "lo": 1.7, "hi": 5.1},
-   {"schedule": "S_low", "horizon": "single", "line": "s_empty", "by": {}, "point": 2.2, "lo": 1.1, "hi": 3.3},
+   {"schedule": "S_low", "horizon": "single", "line": "s_zero_after_refunds", "by": {}, "point": 3.7, "lo": 1.85, "hi": 5.55},
    {"schedule": "S_low", "horizon": "single", "line": "unpaid", "by": {}, "point": 2.2, "lo": 1.1, "hi": 3.3},
    {"schedule": "S_low", "horizon": "single", "line": "unpaid_year", "by": {}, "point": 1.6, "lo": 0.8, "hi": 2.4},
    {"schedule": "S_low", "horizon": "single", "line": "refund_total", "by": {}, "point": 3.4, "lo": 1.7, "hi": 5.1},
@@ -8121,7 +8121,7 @@
    {"schedule": "S_low", "horizon": "single", "line": "cost_peak", "by": {}, "point": 2.2, "lo": 1.1, "hi": 3.3},
    {"schedule": "S_low", "horizon": "single", "line": "cost_run", "by": {}, "point": 3.1, "lo": 1.55, "hi": 4.65},
    {"schedule": "S_central", "horizon": "single", "line": "closed", "by": {}, "point": 5.2, "lo": 2.6, "hi": 7.8},
-   {"schedule": "S_central", "horizon": "single", "line": "s_empty", "by": {}, "point": 4.9, "lo": 2.45, "hi": 7.35},
+   {"schedule": "S_central", "horizon": "single", "line": "s_zero_after_refunds", "by": {}, "point": 4.6, "lo": 2.3, "hi": 6.9},
    {"schedule": "S_central", "horizon": "single", "line": "unpaid", "by": {}, "point": 3.7, "lo": 1.85, "hi": 5.55},
    {"schedule": "S_central", "horizon": "single", "line": "unpaid_year", "by": {}, "point": 5.5, "lo": 2.75, "hi": 8.25},
    {"schedule": "S_central", "horizon": "single", "line": "refund_total", "by": {}, "point": 4.0, "lo": 2.0, "hi": 6.0},
@@ -8132,7 +8132,7 @@
    {"schedule": "S_central", "horizon": "single", "line": "cost_peak", "by": {}, "point": 4.6, "lo": 2.3, "hi": 6.9},
    {"schedule": "S_central", "horizon": "single", "line": "cost_run", "by": {}, "point": 2.2, "lo": 1.1, "hi": 3.3},
    {"schedule": "S_high", "horizon": "single", "line": "closed", "by": {}, "point": 4.0, "lo": 2.0, "hi": 6.0},
-   {"schedule": "S_high", "horizon": "single", "line": "s_empty", "by": {}, "point": 5.8, "lo": 2.9, "hi": 8.7},
+   {"schedule": "S_high", "horizon": "single", "line": "s_zero_after_refunds", "by": {}, "point": 2.2, "lo": 1.1, "hi": 3.3},
    {"schedule": "S_high", "horizon": "single", "line": "unpaid", "by": {}, "point": 4.0, "lo": 2.0, "hi": 6.0},
    {"schedule": "S_high", "horizon": "single", "line": "unpaid_year", "by": {}, "point": 3.1, "lo": 1.55, "hi": 4.65},
    {"schedule": "S_high", "horizon": "single", "line": "refund_total", "by": {}, "point": 5.8, "lo": 2.9, "hi": 8.7},

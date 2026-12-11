@@ -71,7 +71,10 @@ def test_short_reserve_is_refilled_before_the_long_reserve():
     net = np.array([[1.0], [1.0], [1.0], [1.0], [-1.0], [1.0], [1.0], [1.0]])
     f = fd.capped_fund(net, np.zeros((8, 1)))
     assert (f['L'][:3] == 0).all()                                                   # L stays empty while S is below its target
-    assert f['L'][3, 0] == pytest.approx(0.0) or f['S'][3, 0] <= f['S_target'][3, 0] + 1e-9
+    assert f['S'][3, 0] == pytest.approx(3.0) and f['S_target'][3, 0] == pytest.approx(3.0)   # year 4: S reaches its target (3 A, A 1) ...
+    assert f['L'][3, 0] == pytest.approx(1.0)                                         # ... and only the excess over it (4 - 3) goes to L
+    assert f['S'][4, 0] == pytest.approx(2.0) and f['L'][4, 0] == pytest.approx(1.0)  # year 5, a loss of 1: S falls below its target (2.4) and L is not touched
+    assert f['S'][5, 0] == pytest.approx(2.4) and f['L'][5, 0] == pytest.approx(1.6)  # year 6: S is refilled to its target first, L gets only the rest (0.6)
     assert (f['S'] <= f['S_target'] + 1e-9).all()
 
 
