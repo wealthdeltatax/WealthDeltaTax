@@ -1,8 +1,8 @@
 # 352: Code hygiene from the triage
 
-- **Status:** hold (secondary; after 341c and 350c S2, so it does not conflict with the gating work)
-- **Agent:** none
-- **Needs:** 341c, 350c
+- **Status:** ready (secondary; assigned 2026-12-11)
+- **Agent:** 4
+- **Needs:** none
 - **Length:** 1
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-10
@@ -48,5 +48,5 @@ None.
 - **Gotchas:**
 - **Resume:**
 - **Not run:**
-- **State:** hold
+- **State:** ready
 <!-- progress:end -->
