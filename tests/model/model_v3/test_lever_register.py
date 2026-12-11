@@ -15,7 +15,7 @@ LEVERS = json.loads((ROOT / 'model' / 'model_v3' / 'levers.json').read_text())
 REGISTER = (ROOT / 'model-specs' / 'lever-register.md').read_text(encoding='utf-8')
 DOC = {'schema', 'note', 'pack_mappings'}
 ALIASES = {'horizon_years': 'horizon', 'corporate_levy': 'corporate levy', 'threshold_path': 'threshold path', 'fund_cost': 'fund cost'}
-KNOWN_GAPS = {'incidence_scope': 'the register has no row for the nine taxes in the non-payer saving (354c); the guru adds a row or an alias'}
+KNOWN_GAPS = {}                  # key: reason. `incidence_scope` was the one gap when this test was written (354c); the guru's row for it is on main, so the set is empty
 
 
 def named(key):
