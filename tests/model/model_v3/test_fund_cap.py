@@ -71,7 +71,7 @@ def test_replace_buys_cuts_and_returns_only_what_no_tax_can_take():
     assert spent[0] == pytest.approx(12.0) and back[0] == pytest.approx(88.0) and np.allclose(r.PHI[0], 1.0)
 
 
-@pytest.mark.parametrize('use', ['replace', 'rebate'])
+@pytest.mark.parametrize('use', ['replace', 'rebate', 'replace_safe'])
 def test_the_runner_with_the_surplus_held(ctx, use):
     g = np.full((100, 6), 0.05)
     c = replace(ctx, fund=fs.setting('waterfall', P2, {'I-D8s': 0}))
@@ -85,6 +85,41 @@ def test_the_runner_with_the_surplus_held(ctx, use):
     assert np.allclose(capped['M1c'], 100 * (Sp * f['rr'] - (f['stock'] - Sp) - f['rebate']) / capped['gdp'])
     if use == 'replace':
         assert (capped['repl']['phi_all'] >= base['repl']['phi_all'] - 1e-9).mean() > 0.9
+
+
+class Carry(wf.NoHook):
+    """A hook with a constant replaced revenue D = 5 (and no next step): cap_cut spends the whole release on cuts, safe_room is the 361c formula for n = 2."""
+    def demand(self, t):
+        return np.array([5.0]), np.array([0.0])
+
+    def cap_cut(self, t, X):
+        return X, np.zeros(1)
+
+    def safe_room(self, t, L):
+        return np.maximum((L - 2.0 * 5.0) / 3.0, 0.0)
+
+
+def test_replace_safe_limits_the_release_where_replace_leaves_the_cliff():       # 361c: the 360c cliff, by hand
+    cfg = lambda use: dict(cap=False, n=2.0, fund_cap=CAP(use))
+    go = lambda use: wf.waterfall_fund(one([0.0]), one([0.0]), one([0.0]), cfg=cfg(use), hook=Carry(1), A=one([4.0]), S0=12.0, L0=100.0)
+    f, g = go('replace'), go('replace_safe')
+    assert f['cap_cut'][0, 0] == pytest.approx(95.0 - 24.0) and f['L'][0, 0] == pytest.approx(24.0)      # D 5 is paid first: L 95, released down to 2 x 12
+    assert f['L'][0, 0] < 2.0 * (5.0 + f['cap_cut'][0, 0])                                              # the cliff: next year's L* would be 2 (D + X) = 152
+    assert g['cap_cut'][0, 0] == pytest.approx((95.0 - 10.0) / 3.0) and g['L'][0, 0] == pytest.approx(2.0 * (5.0 + g['cap_cut'][0, 0]))   # limited by the new term, L meets 2 (D + X) exactly
+    assert wf.cap_setting(dict(fund_cap=2, cap_release='replace_safe')) == dict(multiple=2.0, use='replace_safe')
+
+
+def test_safe_room_reads_the_replaced_revenue_after_this_years_cuts():
+    r = rp.Replacement({'a': 10.0, 'b': 5.0}, np.full((3, 1), 100.0), dict(n_one=2, n=2.0))
+    r.demand(0)
+    L = np.array([100.0])
+    assert r.safe_room(0, L)[0] == pytest.approx((100.0 - 2.0 * r.delta[0]) / 3.0)                      # nothing replaced yet
+    r.phi = np.array([[0.1], [0.1]])
+    assert r.safe_room(0, L)[0] == pytest.approx((100.0 - 2.0 * (1.5 + r.delta[0])) / 3.0)
+    assert r.safe_room(0, np.array([1.0]))[0] == 0.0
+    r0 = rp.Replacement({'a': 10.0}, np.full((3, 1), 100.0), dict(n_one=1, n=0.0))
+    r0.demand(0)
+    assert np.isinf(r0.safe_room(0, L)[0]) and np.isinf(wf.NoHook(1).safe_room(0, L)[0])
 
 
 def test_the_cap_needs_the_waterfall(ctx):

@@ -290,8 +290,8 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None):
         kw['repl'] = {**kw['repl'], 'cover': ctx.promise['cover'], 'ahead': ctx.promise.get('k', 1)}
     if (ctx.runit or ctx.lbound) and 'waterfall' not in kw:
         raise RunnerError('reserve_unit_gdp and l_bound need --fund waterfall')
-    if ctx.fcap and ('waterfall' not in kw or ctx.fcap['use'] == 'replace' and 'repl' not in kw):
-        raise RunnerError('fund_cap needs --fund waterfall, and cap_release replace needs the replacement too')
+    if ctx.fcap and ('waterfall' not in kw or ctx.fcap['use'] != 'rebate' and 'repl' not in kw):
+        raise RunnerError('fund_cap needs --fund waterfall, and cap_release replace and replace_safe need the replacement too')
     kw = wf.attach(kw, ctx.regime)
     h, ms = int(theta['I-D14e']), theta['I-D8a']
     r = rv.revenue(run, ctx.gdp0, ef.levy(ctx.eff, lv.net(ctx.levy, theta, g, gdp_g), T), ctx.rec, g, ctx.exp, c, int(theta['I-D14d']), ms, ms, h, ar.safe(T, P), theta['I-D14f'] / 100, eta=(eta := fsw.tax_eta(ctx)), fl=fl, **ef.fund_kw(ctx.eff, kw))

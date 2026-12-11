@@ -1,7 +1,7 @@
 # 361: Fix the `fund_cap` `replace` rule (release that keeps L at n times the new D)
 
-- **Status:** hold (after 288c's first run; the author's ruling 2026-12-11)
-- **Agent:** none
+- **Status:** underway (the author told the code role to start it on 2026-12-11, before 288c's first run; it was on hold after that)
+- **Agent:** 3
 - **Needs:** 288c
 - **Length:** 2
 - **Asks:** none
@@ -41,11 +41,19 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** hold until 288c's first run is read.
-- **Decisions:** none.
-- **Gotchas:** none.
+- **Done:** S1 and S2: the study (run 48743352345, 8 jobs, read), `results/fund-cap-fix/report.md` and `fund_cap_fix.csv`; the change report below.
+- **Next:** the guru reads the report and merges; the author decides what a safe cap would need (a flow limit, not a stock limit).
+- **Decisions:** the formula has `Delta` beside D (the brief's is the case Delta = 0); no term for other uses of L (the release is the year's last step); `l_bound` 2 never binds in these cells.
+- **Gotchas:** the branch got a guru commit (budget total) meanwhile; merged.
 - **Resume:** none.
-- **Not run:** everything.
-- **State:** hold
+- **Not run:** a trace of one `replace_safe` path (the mechanism in the report is read from 360c's trace, not re-measured).
+- **State:** review
 <!-- progress:end -->
+
+## Change report
+
+- **What changed:** `cap_release` value `replace_safe` (default off; `replace` and `rebate` unchanged, default still `replace`): `core/waterfall.py` (the limit and the value), `core/replacement.py` (`safe_room`), `runner.py` (the check); `levers.json` note, `lever_smoke.json` row, spec `fund-cap.md`, register row, budget rows, tests (hand case, `safe_room`, runner), tripwire `levers_sha256` re-pinned by hand; study `results/fund-cap-fix/` (driver, tables, workflow `fund-cap-fix.yml`, report, csv).
+- **Result:** `replace_safe` does not stop the collapse: political failure 100% in all 32 cells, as `replace`; L 0 by year 25 in a. `rebate` still the only bounded L, with 63 to 100% political failure. No cap works; the proposal (A2 s 6 alone) stands. The formula limits the stock one year ahead but the cuts are a permanent flow; a flow limit would be the next idea (not tried).
+- **Checks:** `standard-checks` green on S1; study and dry run green and read; the final `standard-checks` on the report commit started, not read.
+- **Outside Touches:** `.github/workflows/fund-cap-fix.yml` (a workflow, new file); nothing else. The brief was on hold; started on the author's word.
+- **Verdict:** NEEDS THE AUTHOR (the workflow file is outside Touches).
