@@ -39,11 +39,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
-- **Resume:** none.
-- **Not run:** everything.
-- **State:** ready
+- **Done:** S1 model side: `final_run.ledger_meta()` and an optional `meta.ledger` in point.json (N10, N12, N13; absent: byte for byte as before); N12 counters `rs` in the household hook (counted only); `test_ledger_meta.py` (5 tests); budget rows (`arm.py` 339); ledger Labelled column for N10, N12, N13; tripwire PASS, no re-pin. S2: full study read (run 48735690006, 1,000 paths, both situations); `results/ledger-sizes/` (`report.md`, `tables.md`, `sizes.json`); ledger Size column filled for N10, N12, N15, N19, N22 and "not measured" with reason for N17 and N31. Measured: completion years never reached in 300 years in default and every variant (no shift); N10 wealth scale no-op at the point (I-D4a not sampled); N10 payer loss off: payer share +0.9 pt (a), 0 (b), failure -0.1 pt (a); N22 off: failure +0.3 / +1.1 pt, payer share -1.8 / -0.4 pt; N12 0.000% after settlement, 3.33% at opening (mean abs 0.26); N15 not binding at the 0.15 bn threshold; N19 117 of 149 pairs kept.
+- **Next:** guru merges. After 288c PR 141 merges: one line in `results/headline/run.py` passing `fr.ledger_meta(...)` into META (ledger rows already point at `meta.ledger`; a headline dry run shows the fields only after that).
+- **Decisions:** quantities built in the driver (`out/` takes plain numbers, R4); N12 splits settlement from opening rescale; N12, N15, N17, N19, N31 have no switch and no model change was made: counters, static measures or "not measured".
+- **Gotchas:** `results/headline/run.py` NOT edited (288c PR 141 open), so the acceptance item "fields visible in a dry run's point.json" is met through `final_run.ledger_meta` and the study's output (`tables.md`), not yet through the headline's own point.json. The study imports that file as a module; a 288c rename of `HM.cell`, `run_cell`, `extract`, `aggregates`, `H`, `DRY` would break it. Extra files outside Touches: `.github/workflows/ledger-sizes.yml`, `model-specs/architecture.md` (budget rows), `runner/arm.py`, `tests/model/model_v3/test_ledger_meta.py`.
+- **Resume:** done on `code/362-ledger-meta`; no further run needed.
+- **Not run:** no local study run; the model suite beyond the touched tests runs on standard-checks.
+- **State:** done, waiting for standard-checks
 <!-- progress:end -->
