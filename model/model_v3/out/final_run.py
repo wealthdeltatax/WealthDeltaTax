@@ -44,7 +44,22 @@ def _meta(meta: dict, final: bool) -> dict:
         raise FinalRunError(f"run information missing: {', '.join(missing)}")
     if final and int(meta["seeds"]) < 3:
         raise FinalRunError(f"a final run pools at least three seeds, got {meta['seeds']}")
-    return {k: meta[k] for k in (*META, "seeds")}
+    out = {k: meta[k] for k in (*META, "seeds")}
+    if meta.get("ledger") is not None:                                    # 362c: what a run's ledger rows used (`ledger_meta`), in point.json's meta only; a run without it writes the file as before
+        bad = [f"{n}.{k}" for n, d in meta["ledger"].items() for k, v in d.items() if not isinstance(v, (int, float)) or isinstance(v, bool) or not np.isfinite(v)]
+        if bad:
+            raise FinalRunError(f"ledger meta fields not finite numbers: {', '.join(bad)}")
+        out["ledger"] = {n: dict(d) for n, d in meta["ledger"].items()}
+    return out
+
+
+def ledger_meta(wealth_scale, payer_factor, rescale, income_scale) -> dict:
+    """362c: the per-row fields of the assumptions ledger that change numbers on a sampled run (model-specs/assumptions-ledger.md). Plain numbers and arrays in: `wealth_scale` the draw of I-D4a over its centre and `payer_factor`
+    one minus I-D5a (per path; 1 and 1 on a default run) for N10; `rescale` = (fired, line_years, sum of |f - 1| over the fired) from the household hook for N12 (route units rescaled to a line's new value: share of line-years in
+    which one fired, mean |f - 1| of the fired ones); `income_scale` for N13. N11, N20 and N29 stay code only (the guru's ruling)."""
+    ws, pf, (fired, ly, absf) = np.asarray(wealth_scale, float), np.asarray(payer_factor, float), (float(v) for v in rescale)
+    return dict(N10=dict(wealth_scale_mean=float(ws.mean()), wealth_scale_min=float(ws.min()), wealth_scale_max=float(ws.max()), payer_factor_mean=float(pf.mean()), payer_factor_min=float(pf.min()), payer_factor_max=float(pf.max())),
+                N12=dict(share_of_line_years=fired / ly if ly else 0.0, mean_abs_rescale=absf / fired if fired else 0.0), N13=dict(income_scale=float(income_scale)))
 
 
 def num(x, final: bool) -> str:

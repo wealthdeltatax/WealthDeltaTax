@@ -1,0 +1,91 @@
+"""362c S2: the measured sizes of ledger rows N10, N12, N15, N17, N19, N22, N31 (model-specs/assumptions-ledger.md). ANALYSIS ONLY: nothing under `model/` changes; a row is switched off from this driver where the model has an input for it.
+The setting is the headline's (results/headline/run.py, imported in its dry mode with the horizon and the numeric mode reset: 300 years, the grounded case: tranche levy N1, reference pace x 10, household arm, cohort lines, external anchor,
+fund A2 s 6, backstop promise, `incidence_scope: nine`, scenario none), both situations, 1,000 paths of seed 20261118. Variants per situation: default; N10 wealth scale off (I-D4a at its centre: factor 1); N10 payer loss off (I-D5a 0);
+N22 tail pension ceiling off (the cap argument of `arm.line_state` None). Measured as differences against the default: completion year of the six and the nine (median, never share), political failure share, borrowing (paths with a draw),
+payer share at year 30. N12 is not switchable (bookkeeping the identity needs): the default run's counters are its size. N15, N19 and N31 have no input and no counter: the closest bound is computed from the pack or the schedule, or the reason
+is given (tables.py). Run from the repo root (Actions only): NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/ledger-sizes/run.py --workers 4 --out out   (--smoke: 50 paths, 30 years)"""
+import sys, os, json, time, argparse, importlib.util, subprocess, multiprocessing as mp
+from dataclasses import replace
+
+sys.path.insert(0, 'model')
+ap = argparse.ArgumentParser()
+ap.add_argument('--workers', type=int, default=1)
+ap.add_argument('--out', default='out')
+ap.add_argument('--smoke', action='store_true')
+ARGS = ap.parse_args()
+_argv = sys.argv
+sys.argv = ['x', '--mode', 'dry', '--out', ARGS.out]
+_s = importlib.util.spec_from_file_location('hm', 'results/headline/run.py')
+HM = importlib.util.module_from_spec(_s)
+sys.modules['hm'] = HM
+_s.loader.exec_module(HM)
+sys.argv = _argv
+import numpy as np
+from model_v3.core import base as bs, returns as rt
+from model_v3.out import final_run as fr
+from model_v3.runner import arm as A
+
+SEED, N, H = 20261118, (50 if ARGS.smoke else 1000), (30 if ARGS.smoke else 300)
+HM.H, HM.DRY = H, False
+VARIANTS = ('default', 'N10 wealth scale off', 'N10 payer loss off', 'N22 tail pension ceiling off')
+
+
+def apply(variant):
+    if variant == 'N10 wealth scale off':
+        f = HM.lt.theta_for
+        HM.lt.theta_for = lambda spec, th: (lambda t: {**t, 'I-D4a': np.full_like(np.asarray(t['I-D4a'], float), HM.cs.context(SEED, HM.cs.N_ALL)[0].centre['I-D4a'])})(f(spec, th))
+    elif variant == 'N10 payer loss off':
+        f = HM.lt.theta_for
+        HM.lt.theta_for = lambda spec, th: (lambda t: {**t, 'I-D5a': np.zeros_like(np.asarray(t['I-D5a'], float))})(f(spec, th))
+    elif variant == 'N22 tail pension ceiling off':
+        f = A.line_state
+        A.line_state = lambda base, comp, reg, sav, scale=1.0, cap=None: f(base, comp, reg, sav, scale=scale, cap=None)
+
+
+def job(j):
+    sit, variant = j
+    t0 = time.time()
+    apply(variant)
+    c = HM.cell(sit)
+    raw, hk, ctx0, th2, x = HM.run_cell(c, SEED, 0, N)
+    e = HM.extract(c, raw, hk, ctx0, th2, full=False)
+    s, agg = e['series'], HM.aggregates(e['series'], e['times'])
+    p30 = float(np.nanmean(s['payer_share'][min(29, H - 1)]))
+    rs = [float(v) for v in getattr(hk, 'rs', (0.0, 0.0, 0.0))]
+    print('done', sit, variant, f'{time.time() - t0:.0f} s', flush=True)
+    return sit, variant, dict(six=agg['six'], nine=agg['nine'], political_failure_share=agg['political_failure_share'], borrowing_paths=agg['borrowing']['paths_with_draw'], payer_share_y30=p30, x=float(x), rs=rs,
+                              ledger=fr.ledger_meta(np.asarray(th2['I-D4a'], float)[:N] / ctx0.centre['I-D4a'], 1.0 - np.asarray(th2['I-D5a'], float)[:N] / 100.0, rs, raw.arm['scenario']['income_scale']) if variant == 'default' else None)
+
+
+def static_checks():
+    """N15, N19 and N31 from the pack and the schedule, no run: N15 does the floor bind at the headline's threshold; N19 how the return sample is formed; N31 why the schedule has no off position."""
+    ctx = HM.cs.context(SEED, HM.cs.N_ALL)[0]
+    ratio = HM.PD.RATIO(HM.PD.END_GBP)
+    b = bs.build_base(ctx.pack, ctx.reg, ratio)
+    wm = bs.w_min(ctx.pack, ratio)
+    n15 = dict(w_min_gbp=float(wm), d1_to_d3_wealth_gbp=[float(v) for v in b.wealth[:3]], d1_to_d3_at_or_above_w_min=[bool(v >= wm) for v in b.wealth[:3]], liquid_d1_to_d3=[float(v) for v in b.liquid[:3]])
+    rows = ctx.pack.tables['returns']
+    cap, cpi = (np.array([np.nan if r[k] is None else r[k] for r in rows]) for k in ('capital_tr', 'cpi'))
+    yrs = np.array([r['year'] for r in rows])
+    ok = np.isfinite(cap[1:]) & np.isfinite(cpi[1:]) & np.isfinite(cpi[:-1]) & (np.diff(yrs) == 1)
+    r = rt.real_series(ctx.pack)[1]
+    n19 = dict(rows=int(len(rows)), pairs=int(len(rows) - 1), kept=int(ok.sum()), dropped_missing_value=int((~(np.isfinite(cap[1:]) & np.isfinite(cpi[1:]) & np.isfinite(cpi[:-1]))).sum()), dropped_not_consecutive=int((np.diff(yrs) != 1).sum()),
+               first_year=int(yrs[0]), last_year=int(yrs[-1]), sample=rt.sample_stats(r) if hasattr(rt, 'sample_stats') else None)
+    return dict(N15=n15, N19=n19)
+
+
+def main():
+    os.makedirs(ARGS.out, exist_ok=True)
+    jobs = [(s, v) for s in HM.SITS for v in VARIANTS]
+    if ARGS.workers > 1:
+        with mp.get_context('fork').Pool(ARGS.workers, maxtasksperchild=1) as p:
+            res = p.map(job, jobs, chunksize=1)
+    else:
+        res = [job(j) for j in jobs]
+    commit = subprocess.run(['git', 'rev-parse', '--short=8', 'HEAD'], capture_output=True, text=True).stdout.strip()
+    out = dict(commit=commit, seed=SEED, paths=N, horizon=H, cells={f'{s}|{v}': d for s, v, d in res}, static=static_checks())
+    json.dump(out, open(f'{ARGS.out}/sizes.json', 'w'), indent=1, default=float)
+
+
+if __name__ == '__main__':
+    main()
