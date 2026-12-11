@@ -36,11 +36,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
-- **Resume:** none.
-- **Not run:** everything.
-- **State:** ready
+- **Done:** S1: the fix (`HM.cs.ARGS.horizon = 300`, cache cleared) in `results/ledger-sizes/run.py`; the study's first stage reproduces 359c's x 10, N1 row before the variants run; run 48777409346 (commit e217bd6a) read: success; the six and nine medians (88.0, 214.0 a; 70.0, 186.5 b, years from the start), never shares and political failure (16.5 a, 0.7 b) reproduce 359c within the bounds; the draw share does not (1.4 and 0.3 against 6.7 and 2.8) and is reported, not gating. `report.md`, `tables.md`, `sizes.json` and the ledger's Size column for N10, N12, N15, N17, N19, N22, N31 replaced with the measured figures (N17 and N31 not measured, with reasons). The report keeps the explanation of 362c's mismatch.
+- **Next:** guru merges; the guru decides whether the draw share needs the headline's government running-cost rule on the 359c side.
+- **Decisions:** no workflow edit (outside Touches), so the runs were dispatched on the branch and read 362c in their names; the draw share is reported, not gating, since the brief's measures reproduce; the rows' directions are stated as measured effects only.
+- **Gotchas:** earlier runs 48774722885 (calendar years against years from the start: medians 8 to 9 years off) and 48776012631 (a repeated keyword, my edit; syntax now checked with `py_compile`) and 48777014277 (stopped on the draw share) did not produce sizes. The table's medians are calendar years from launch; the reproduction table is in years from the start of replacement.
+- **Resume:** done on `code/366-ledger-sizes-horizon`.
+- **Not run:** no local study run; nothing in `model/` touched, so no model suite or tripwire.
+- **State:** done, waiting for standard-checks
 <!-- progress:end -->

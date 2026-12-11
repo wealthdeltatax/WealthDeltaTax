@@ -1,5 +1,5 @@
 {
- "commit": "8c94af85",
+ "commit": "e217bd6a",
  "seed": 20261118,
  "paths": 1000,
  "horizon": 300,
@@ -7,33 +7,57 @@
   "a|default": {
    "six": {
     "by_year": {
-     "25": 0.0
+     "25": 0.0,
+     "50": 0.0,
+     "75": 0.055,
+     "100": 0.626,
+     "150": 0.984,
+     "200": 0.99,
+     "300": 0.991
     },
-    "median": null,
-    "p10": null,
-    "p90": null,
-    "never": 1.0
+    "median": 96.0,
+    "p10": 78.0,
+    "p90": 117.0,
+    "never": 0.009000000000000008
    },
    "nine": {
     "by_year": {
-     "25": 0.0
+     "25": 0.0,
+     "50": 0.0,
+     "75": 0.0,
+     "100": 0.0,
+     "150": 0.0,
+     "200": 0.124,
+     "300": 0.847
     },
-    "median": null,
-    "p10": null,
-    "p90": null,
-    "never": 1.0
+    "median": 222.0,
+    "p10": 196.0,
+    "p90": 253.0,
+    "never": 0.15300000000000002
    },
-   "political_failure_share": 0.01,
-   "borrowing_paths": 0.0,
+   "political_failure_share": 0.165,
+   "borrowing_paths": 0.014,
    "payer_share_y30": 0.5404000282287598,
    "x": 10.0,
    "rs": [
-    0.0,
-    4200000.0,
-    0.0,
+    65983.0,
+    42000000.0,
+    102209.77673054615,
     140000.0,
     36410.02358139236
    ],
+   "from_start": {
+    "six": {
+     "median": 88.0,
+     "never": 0.009000000000000008
+    },
+    "nine": {
+     "median": 214.0,
+     "never": 0.15300000000000002
+    },
+    "gov_draw_paths": 0.014,
+    "start_year_median": 8.0
+   },
    "ledger": {
     "N10": {
      "wealth_scale_mean": 1.0,
@@ -44,9 +68,83 @@
      "payer_factor_max": 0.88
     },
     "N12": {
-     "share_of_line_years": 0.0,
-     "mean_abs_rescale": 0.0,
-     "opening_share_of_line_years": 0.03333333333333333,
+     "share_of_line_years": 0.0015710238095238095,
+     "mean_abs_rescale": 1.5490319738500242,
+     "opening_share_of_line_years": 0.0033333333333333335,
+     "opening_mean_abs_rescale": 0.2600715970099454
+    },
+    "N13": {
+     "income_scale": 1.3732686993201337
+    }
+   }
+  },
+  "b|default": {
+   "six": {
+    "by_year": {
+     "25": 0.0,
+     "50": 0.0,
+     "75": 0.335,
+     "100": 0.993,
+     "150": 1.0,
+     "200": 1.0,
+     "300": 1.0
+    },
+    "median": 78.0,
+    "p10": 72.0,
+    "p90": 89.0,
+    "never": 0.0
+   },
+   "nine": {
+    "by_year": {
+     "25": 0.0,
+     "50": 0.0,
+     "75": 0.0,
+     "100": 0.0,
+     "150": 0.0,
+     "200": 0.655,
+     "300": 1.0
+    },
+    "median": 194.0,
+    "p10": 179.0,
+    "p90": 215.0,
+    "never": 0.0
+   },
+   "political_failure_share": 0.007,
+   "borrowing_paths": 0.003,
+   "payer_share_y30": 0.6241499781608582,
+   "x": 10.0,
+   "rs": [
+    95340.0,
+    42000000.0,
+    95428.17143052806,
+    140000.0,
+    36410.02358139236
+   ],
+   "from_start": {
+    "six": {
+     "median": 70.0,
+     "never": 0.0
+    },
+    "nine": {
+     "median": 186.5,
+     "never": 0.0
+    },
+    "gov_draw_paths": 0.003,
+    "start_year_median": 8.0
+   },
+   "ledger": {
+    "N10": {
+     "wealth_scale_mean": 1.0,
+     "wealth_scale_min": 1.0,
+     "wealth_scale_max": 1.0,
+     "payer_factor_mean": 0.8800000000000002,
+     "payer_factor_min": 0.88,
+     "payer_factor_max": 0.88
+    },
+    "N12": {
+     "share_of_line_years": 0.00227,
+     "mean_abs_rescale": 1.0009248104733381,
+     "opening_share_of_line_years": 0.0033333333333333335,
      "opening_mean_abs_rescale": 0.2600715970099454
     },
     "N13": {
@@ -57,246 +155,419 @@
   "a|N10 wealth scale off": {
    "six": {
     "by_year": {
-     "25": 0.0
+     "25": 0.0,
+     "50": 0.0,
+     "75": 0.055,
+     "100": 0.626,
+     "150": 0.984,
+     "200": 0.99,
+     "300": 0.991
     },
-    "median": null,
-    "p10": null,
-    "p90": null,
-    "never": 1.0
+    "median": 96.0,
+    "p10": 78.0,
+    "p90": 117.0,
+    "never": 0.009000000000000008
    },
    "nine": {
     "by_year": {
-     "25": 0.0
+     "25": 0.0,
+     "50": 0.0,
+     "75": 0.0,
+     "100": 0.0,
+     "150": 0.0,
+     "200": 0.124,
+     "300": 0.847
     },
-    "median": null,
-    "p10": null,
-    "p90": null,
-    "never": 1.0
+    "median": 222.0,
+    "p10": 196.0,
+    "p90": 253.0,
+    "never": 0.15300000000000002
    },
-   "political_failure_share": 0.01,
-   "borrowing_paths": 0.0,
+   "political_failure_share": 0.165,
+   "borrowing_paths": 0.014,
    "payer_share_y30": 0.5404000282287598,
    "x": 10.0,
    "rs": [
-    0.0,
-    4200000.0,
-    0.0,
+    65983.0,
+    42000000.0,
+    102209.77673054615,
     140000.0,
     36410.02358139236
    ],
+   "from_start": {
+    "six": {
+     "median": 88.0,
+     "never": 0.009000000000000008
+    },
+    "nine": {
+     "median": 214.0,
+     "never": 0.15300000000000002
+    },
+    "gov_draw_paths": 0.014,
+    "start_year_median": 8.0
+   },
    "ledger": null
   },
   "a|N10 payer loss off": {
    "six": {
     "by_year": {
-     "25": 0.0
+     "25": 0.0,
+     "50": 0.0,
+     "75": 0.053,
+     "100": 0.569,
+     "150": 0.989,
+     "200": 0.995,
+     "300": 0.995
     },
-    "median": null,
-    "p10": null,
-    "p90": null,
-    "never": 1.0
+    "median": 97.0,
+    "p10": 79.0,
+    "p90": 122.0,
+    "never": 0.0050000000000000044
    },
    "nine": {
     "by_year": {
-     "25": 0.0
+     "25": 0.0,
+     "50": 0.0,
+     "75": 0.0,
+     "100": 0.0,
+     "150": 0.0,
+     "200": 0.126,
+     "300": 0.909
     },
-    "median": null,
-    "p10": null,
-    "p90": null,
-    "never": 1.0
+    "median": 225.0,
+    "p10": 197.0,
+    "p90": 258.0,
+    "never": 0.09099999999999997
    },
-   "political_failure_share": 0.009,
-   "borrowing_paths": 0.0,
+   "political_failure_share": 0.104,
+   "borrowing_paths": 0.01,
    "payer_share_y30": 0.5497499108314514,
    "x": 10.0,
    "rs": [
-    0.0,
-    4200000.0,
-    0.0,
+    67825.0,
+    42000000.0,
+    69189.69752606058,
     140000.0,
     36292.26214824649
    ],
+   "from_start": {
+    "six": {
+     "median": 90.0,
+     "never": 0.0050000000000000044
+    },
+    "nine": {
+     "median": 217.0,
+     "never": 0.09099999999999997
+    },
+    "gov_draw_paths": 0.01,
+    "start_year_median": 8.0
+   },
    "ledger": null
   },
   "a|N22 tail pension ceiling off": {
    "six": {
     "by_year": {
-     "25": 0.0
+     "25": 0.0,
+     "50": 0.0,
+     "75": 0.073,
+     "100": 0.637,
+     "150": 0.98,
+     "200": 0.985,
+     "300": 0.987
     },
-    "median": null,
-    "p10": null,
-    "p90": null,
-    "never": 1.0
+    "median": 95.0,
+    "p10": 77.60000000000001,
+    "p90": 118.0,
+    "never": 0.013000000000000012
    },
    "nine": {
     "by_year": {
-     "25": 0.0
+     "25": 0.0,
+     "50": 0.0,
+     "75": 0.0,
+     "100": 0.0,
+     "150": 0.0,
+     "200": 0.141,
+     "300": 0.817
     },
-    "median": null,
-    "p10": null,
-    "p90": null,
-    "never": 1.0
+    "median": 220.0,
+    "p10": 194.0,
+    "p90": 251.0,
+    "never": 0.18300000000000005
    },
-   "political_failure_share": 0.013,
-   "borrowing_paths": 0.0,
+   "political_failure_share": 0.198,
+   "borrowing_paths": 0.013,
    "payer_share_y30": 0.5222899913787842,
    "x": 10.0,
    "rs": [
-    11020.0,
-    4200000.0,
-    10578.407770961636,
+    112093.0,
+    42000000.0,
+    206241.76594010415,
     140000.0,
     49987.22245076221
    ],
+   "from_start": {
+    "six": {
+     "median": 87.0,
+     "never": 0.013000000000000012
+    },
+    "nine": {
+     "median": 212.0,
+     "never": 0.18300000000000005
+    },
+    "gov_draw_paths": 0.013,
+    "start_year_median": 8.0
+   },
    "ledger": null
-  },
-  "b|default": {
-   "six": {
-    "by_year": {
-     "25": 0.0
-    },
-    "median": null,
-    "p10": null,
-    "p90": null,
-    "never": 1.0
-   },
-   "nine": {
-    "by_year": {
-     "25": 0.0
-    },
-    "median": null,
-    "p10": null,
-    "p90": null,
-    "never": 1.0
-   },
-   "political_failure_share": 0.001,
-   "borrowing_paths": 0.003,
-   "payer_share_y30": 0.6241499781608582,
-   "x": 10.0,
-   "rs": [
-    0.0,
-    4200000.0,
-    0.0,
-    140000.0,
-    36410.02358139236
-   ],
-   "ledger": {
-    "N10": {
-     "wealth_scale_mean": 1.0,
-     "wealth_scale_min": 1.0,
-     "wealth_scale_max": 1.0,
-     "payer_factor_mean": 0.8800000000000002,
-     "payer_factor_min": 0.88,
-     "payer_factor_max": 0.88
-    },
-    "N12": {
-     "share_of_line_years": 0.0,
-     "mean_abs_rescale": 0.0,
-     "opening_share_of_line_years": 0.03333333333333333,
-     "opening_mean_abs_rescale": 0.2600715970099454
-    },
-    "N13": {
-     "income_scale": 1.3732686993201337
-    }
-   }
   },
   "b|N10 wealth scale off": {
    "six": {
     "by_year": {
-     "25": 0.0
+     "25": 0.0,
+     "50": 0.0,
+     "75": 0.335,
+     "100": 0.993,
+     "150": 1.0,
+     "200": 1.0,
+     "300": 1.0
     },
-    "median": null,
-    "p10": null,
-    "p90": null,
-    "never": 1.0
+    "median": 78.0,
+    "p10": 72.0,
+    "p90": 89.0,
+    "never": 0.0
    },
    "nine": {
     "by_year": {
-     "25": 0.0
+     "25": 0.0,
+     "50": 0.0,
+     "75": 0.0,
+     "100": 0.0,
+     "150": 0.0,
+     "200": 0.655,
+     "300": 1.0
     },
-    "median": null,
-    "p10": null,
-    "p90": null,
-    "never": 1.0
+    "median": 194.0,
+    "p10": 179.0,
+    "p90": 215.0,
+    "never": 0.0
    },
-   "political_failure_share": 0.001,
+   "political_failure_share": 0.007,
    "borrowing_paths": 0.003,
    "payer_share_y30": 0.6241499781608582,
    "x": 10.0,
    "rs": [
-    0.0,
-    4200000.0,
-    0.0,
+    95340.0,
+    42000000.0,
+    95428.17143052806,
     140000.0,
     36410.02358139236
    ],
+   "from_start": {
+    "six": {
+     "median": 70.0,
+     "never": 0.0
+    },
+    "nine": {
+     "median": 186.5,
+     "never": 0.0
+    },
+    "gov_draw_paths": 0.003,
+    "start_year_median": 8.0
+   },
    "ledger": null
   },
   "b|N10 payer loss off": {
    "six": {
     "by_year": {
-     "25": 0.0
+     "25": 0.0,
+     "50": 0.0,
+     "75": 0.296,
+     "100": 0.989,
+     "150": 1.0,
+     "200": 1.0,
+     "300": 1.0
     },
-    "median": null,
-    "p10": null,
-    "p90": null,
-    "never": 1.0
+    "median": 80.0,
+    "p10": 72.0,
+    "p90": 90.0,
+    "never": 0.0
    },
    "nine": {
     "by_year": {
-     "25": 0.0
+     "25": 0.0,
+     "50": 0.0,
+     "75": 0.0,
+     "100": 0.0,
+     "150": 0.0,
+     "200": 0.618,
+     "300": 1.0
     },
-    "median": null,
-    "p10": null,
-    "p90": null,
-    "never": 1.0
+    "median": 196.0,
+    "p10": 180.0,
+    "p90": 217.0,
+    "never": 0.0
    },
-   "political_failure_share": 0.001,
+   "political_failure_share": 0.002,
    "borrowing_paths": 0.004,
    "payer_share_y30": 0.623989999294281,
    "x": 10.0,
    "rs": [
-    0.0,
-    4200000.0,
-    0.0,
+    94802.0,
+    42000000.0,
+    94235.95248194768,
     140000.0,
     36292.26214824649
    ],
+   "from_start": {
+    "six": {
+     "median": 71.0,
+     "never": 0.0
+    },
+    "nine": {
+     "median": 188.0,
+     "never": 0.0
+    },
+    "gov_draw_paths": 0.004,
+    "start_year_median": 8.0
+   },
    "ledger": null
   },
   "b|N22 tail pension ceiling off": {
    "six": {
     "by_year": {
-     "25": 0.0
+     "25": 0.0,
+     "50": 0.0,
+     "75": 0.326,
+     "100": 0.994,
+     "150": 1.0,
+     "200": 1.0,
+     "300": 1.0
     },
-    "median": null,
-    "p10": null,
-    "p90": null,
-    "never": 1.0
+    "median": 79.0,
+    "p10": 71.0,
+    "p90": 89.0,
+    "never": 0.0
    },
    "nine": {
     "by_year": {
-     "25": 0.0
+     "25": 0.0,
+     "50": 0.0,
+     "75": 0.0,
+     "100": 0.0,
+     "150": 0.0,
+     "200": 0.641,
+     "300": 0.999
     },
-    "median": null,
-    "p10": null,
-    "p90": null,
-    "never": 1.0
+    "median": 195.0,
+    "p10": 179.0,
+    "p90": 217.20000000000005,
+    "never": 0.0010000000000000009
    },
-   "political_failure_share": 0.012,
+   "political_failure_share": 0.03,
    "borrowing_paths": 0.001,
    "payer_share_y30": 0.620389997959137,
    "x": 10.0,
    "rs": [
-    8190.0,
-    4200000.0,
-    8094.627764881506,
+    99027.0,
+    42000000.0,
+    98607.6420232574,
     140000.0,
     49987.22245076221
    ],
+   "from_start": {
+    "six": {
+     "median": 71.0,
+     "never": 0.0
+    },
+    "nine": {
+     "median": 188.0,
+     "never": 0.0010000000000000009
+    },
+    "gov_draw_paths": 0.001,
+    "start_year_median": 8.0
+   },
    "ledger": null
   }
  },
+ "repro": {
+  "a": {
+   "six_median": {
+    "got": 88.0,
+    "ref": 87.5,
+    "ok": true,
+    "gating": true
+   },
+   "six_never": {
+    "got": 0.9000000000000008,
+    "ref": 0.9,
+    "ok": true,
+    "gating": true
+   },
+   "nine_median": {
+    "got": 214.0,
+    "ref": 213.0,
+    "ok": true,
+    "gating": true
+   },
+   "nine_never": {
+    "got": 15.300000000000002,
+    "ref": 17.1,
+    "ok": true,
+    "gating": true
+   },
+   "political": {
+    "got": 16.5,
+    "ref": 18.1,
+    "ok": true,
+    "gating": true
+   },
+   "gov_draw": {
+    "got": 1.4000000000000001,
+    "ref": 6.7,
+    "ok": false,
+    "gating": false
+   }
+  },
+  "b": {
+   "six_median": {
+    "got": 70.0,
+    "ref": 70.0,
+    "ok": true,
+    "gating": true
+   },
+   "six_never": {
+    "got": 0.0,
+    "ref": 0.0,
+    "ok": true,
+    "gating": true
+   },
+   "nine_median": {
+    "got": 186.5,
+    "ref": 186.0,
+    "ok": true,
+    "gating": true
+   },
+   "nine_never": {
+    "got": 0.0,
+    "ref": 0.1,
+    "ok": true,
+    "gating": true
+   },
+   "political": {
+    "got": 0.7000000000000001,
+    "ref": 0.8,
+    "ok": true,
+    "gating": true
+   },
+   "gov_draw": {
+    "got": 0.3,
+    "ref": 2.8,
+    "ok": false,
+    "gating": false
+   }
+  }
+ },
+ "repro_ok": true,
  "static": {
   "N15": {
    "w_min_gbp": 0.15,
