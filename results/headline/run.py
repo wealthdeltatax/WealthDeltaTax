@@ -251,7 +251,7 @@ def extract(c, raw, hk, ctx0, th2, full=True):
         fw, ident = flows(f, gdp, r['M1a'], r['M1b'], c['seed_pct']) if full else (None, None)
     except Exception as e:                                                                                                                              # reported in the run record, never hidden
         fw, ident = None, 'flows failed: ' + repr(e)[:200]
-    return dict(series={key: np.asarray(v, np.float32 if not DRY else float) for key, v in series.items()}, times=dict(six=done(names[:6]), nine=done(None)), m17=m17, m2=m2, flows=fw, ident=ident, P=P)
+    return dict(series={key: np.asarray(v, np.float32 if not DRY else float) for key, v in series.items()}, times=dict(six=done(names[:6]), nine=done(None), start=np.asarray(hk.start_year, float)), m17=m17, m2=m2, flows=fw, ident=ident, P=P)
 
 
 def pooled(c, seeds, n, a=0):
@@ -260,9 +260,19 @@ def pooled(c, seeds, n, a=0):
     for sd in seeds:
         raw, hk, ctx0, th2, x = run_cell(c, sd, a, a + n)
         parts.append(extract(c, raw, hk, ctx0, th2, full=False))
-    return dict(series={k: np.concatenate([p['series'][k] for p in parts], axis=1) for k in parts[0]['series']}, times={k: np.concatenate([p['times'][k] for p in parts]) for k in ('six', 'nine')}), x
+    return dict(series={k: np.concatenate([p['series'][k] for p in parts], axis=1) for k in parts[0]['series']}, times={k: np.concatenate([p['times'][k] for p in parts]) for k in ('six', 'nine', 'start')}), x
 
 
+ACCEPTED_LIMITS = [
+    'one seed for the point (10,000 paths), against three seeds for the ribbons and cube cells (author, first run)',
+    'M5 and M8 are read in life, with the with-death reading beside (m2_reading.csv); never shown unlabelled',
+    'the L/GDP explosion is reported plainly as a stress of the rule, not smoothed',
+    '(b) year-300 wealth/GDP is a mechanical extrapolation of the model, not a forecast',
+    'the replace and replace_safe fund_cap ribbon rows read "cap fails at every setting tested (361c)"',
+    'the council is unreactive in this baseline (364c is the reactive council)',
+    'severity covers the 32 grid and point cases; the ribbon and cube cells keep their contract columns',
+    'completion times are calendar years from launch; years from the start of replacement (359c, 366c count) are beside them in headline.json from_start',
+    'the government draw share is for the headline fund (A2 s 6, cap off, a labelled choice); 359c rows are the base fund A2 s 3 (361c: 5.5% base against 0.7% at A2 s 6, x 10, N1, a)']
 GAP_TIERS = ((1e-9, 'above 1e-9, numerical, not material'), (0.01, 'above 0.01% of GDP'), (0.1, 'above 0.1% of GDP'))
 FLAG_YEARS = (30, 50, 100, 300)
 
@@ -313,6 +323,10 @@ def aggregates(s, t):
                          peak_max=float(s['refund_peak'][-1].max()))
     out['political_failure_share'] = float((s['political_failure'][-1] > TOL).mean())
     out['severity'] = severity(s)
+    st = np.asarray(t['start'], float)                                                                                      # the first replacement year of each path (0: never started); 359c and 366c count years from it
+    fs = lambda tt: (lambda y: dict(median=float(np.median(y)) if y.size else None, p10=float(np.percentile(y, 10)) if y.size else None, p90=float(np.percentile(y, 90)) if y.size else None, never=float(1 - y.size / tt.size)))((tt - st + 1)[np.isfinite(tt) & (st > 0)])
+    out['from_start'] = dict(six=fs(t['six']), nine=fs(t['nine']), first_replacement_year_median=float(np.median(st[st > 0])) if (st > 0).any() else None, started_share=float((st > 0).mean()),
+                             note='the headline counts calendar years from launch; 359c and 366c count years from the start of replacement: from_start is that second count')
     d, debt, on = s['borrowing_pct_gdp'], s['borrowing_claim_pct_gdp'], s['borrowing_on']
     hit = on.max(axis=0) > 0
     stat = lambda v: None if not np.asarray(v).size else dict(p10=float(np.percentile(v, 10)), median=float(np.median(v)), p90=float(np.percentile(v, 90)), worst=float(np.max(v)))
@@ -566,7 +580,7 @@ def run_part():
     for (sit, x, lev), items in sorted(byc.items()):
         pts = [v for _, v in sorted(items, key=lambda t: t[0])]
         ser = {kk: np.concatenate([p['series'][kk] for p in pts], axis=1) for kk in pts[0]['series']}
-        times = {kk: np.concatenate([p['times'][kk] for p in pts]) for kk in ('six', 'nine')}
+        times = {kk: np.concatenate([p['times'][kk] for p in pts]) for kk in ('six', 'nine', 'start')}
         key = f'{sit}|{x:g}|{lev}'
         head[key] = aggregates(ser, times)
         cc = head[key]['severity'].pop('completion_curve')                                                                   # the curves go to completion.csv, not into the json
@@ -701,7 +715,7 @@ def finalize(dirs, out):
     lost = [e for e in EFFECT_NAMES if not ({'-', '+'} <= seen.get(e, set()))]
     bad_ident = {k: v for k, v in idents.items() if isinstance(v, str) or any(v[m] > 1e-6 for m in v)}
     json.dump(dict(META, mode=ARGS.mode, horizon=H, x={s_: REF_X for s_ in SITS}, paths=parts[0]['point_n'], grid_paths=grid_n, chunk=parts[0]['chunk'], seeds=list(SEEDS), done_years=list(DONE_YEARS), point=ref, grid=dict(sorted(head.items())),
-                   reference=dict(x=REF_X, levy=REF_LEVY), xs=list(xs), levies=list(levies), failed=failed, effect_levers_without_both_signs=lost), open(out / 'headline.json', 'w'), indent=1, sort_keys=True)
+                   reference=dict(x=REF_X, levy=REF_LEVY), accepted_limits=ACCEPTED_LIMITS, xs=list(xs), levies=list(levies), failed=failed, effect_levers_without_both_signs=lost), open(out / 'headline.json', 'w'), indent=1, sort_keys=True)
     files = ('point.json', 'point_record.json', 'fan.csv', 'ribbons.csv', 'cube.csv', 'levers.csv', 'm17.csv', 'm2_reading.csv', 'flows.csv', 'completion.csv', 'shortfall_fan.csv', 'headline.json')
     got = fr.read(out, ('point.json', 'fan.csv', 'ribbons.csv', 'cube.csv', 'levers.csv'))
     got2 = fr.read(second, ('point.json',))
