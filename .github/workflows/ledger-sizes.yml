@@ -1,0 +1,27 @@
+# 362c S2: the measured sizes of ledger rows N10, N12, N15, N17, N19, N22, N31 (results/ledger-sizes/). A study run: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
+# [smoke] as well runs 50 paths over 30 years (a check that the driver runs; not the study).
+name: ledger sizes study (362c)
+run-name: ${{ inputs.by || 'code' }} 362c ledger sizes study
+on:
+  push:
+    branches: ['code/362-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-362c-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  study:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 362c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/ledger-sizes/run.py --workers {nproc} --out out ${{ contains(github.event.head_commit.message, '[smoke]') && '--smoke' || '' }}
+      tables: results/ledger-sizes/tables.py out
+      out_dir: out
+      artifact: ledger-sizes-results
+      timeout: 180
+      print: tables.md sizes.json
+      print_max_kb: 400
