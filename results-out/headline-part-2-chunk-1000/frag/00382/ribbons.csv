@@ -1,0 +1,57 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,six_share,25,0.00499383499846,0.0316276215017,0.0675092488527,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,six_share,50,0.0675092488527,0.1733045578,0.306720107794,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,six_share,100,0.499815046787,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,six_share,300,1,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,nine_share,25,0.0012873490341,0.00815321039408,0.0174030512571,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,nine_share,50,0.0174030512571,0.0446757785976,0.0790686607361,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,nine_share,100,0.128846153617,0.272631913424,0.383963763714,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,nine_share,300,0.636315941811,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,fund_pct_gdp,25,82.7460426331,170.544624329,368.624902344,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,fund_pct_gdp,50,171.7209198,426.203140259,1164.28527832,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,fund_pct_gdp,100,378.61446228,1562.93096924,6840.7277832,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,fund_pct_gdp,300,28.2732059479,168748.914062,2884133.675,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,payer_share,25,0.40000000596,0.5,0.600000023842,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,payer_share,50,0.40000000596,0.52999997139,0.699999988079,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,payer_share,100,0.319999992847,0.600000023842,0.699999988079,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,payer_share,300,0.40000000596,0.800000011921,0.899999976158,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,net_wdt_pct_gdp,25,-1.84990196228,1.25748860836,5.83056955338,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,net_wdt_pct_gdp,50,-2.04294028282,0.947546362877,6.68613162041,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,net_wdt_pct_gdp,100,-2.2933214426,0.762407869101,6.5644469738,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,net_wdt_pct_gdp,300,0.67758410573,7.8917901516,45.152331543,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,bloc,25,0,0.40000000596,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,bloc,50,0.40000000596,0.628000020981,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,bloc,100,0.686899977922,0.985146284103,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,bloc,300,0.93753824234,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,half,25,0,0,0.0227000543848,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,half,50,0,0,0.0453004017472,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,half,100,0,0,0.26805062294,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,half,300,0.656979990005,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,maj50,25,0,0,0.0227000543848,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,maj50,50,0,0,0.0453004017472,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,maj50,100,0,0,0.26805062294,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,maj50,300,0.656979990005,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,refund_peak,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,refund_peak,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,refund_peak,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,refund_peak,300,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,refund_total,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,refund_total,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,refund_total,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,refund_total,300,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,political_failure,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,political_failure,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,political_failure,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,political_failure,300,0,0,1382.06734619,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,six_median_time,,79,96,120,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,six_never_share,,0.00933333333333,0.00933333333333,0.00933333333333,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,nine_median_time,,197,222,254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,nine_never_share,,0.155333333333,0.155333333333,0.155333333333,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,borrowing_share,25,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,borrowing_share,50,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,borrowing_peak_pct_gdp,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,borrowing_share,100,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,borrowing_peak_pct_gdp,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,borrowing_share,300,0.0116666667163,0.0116666667163,0.0116666667163,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,borrowing_peak_pct_gdp,300,0,0,0,"range across the grid, not a probability",10,N1

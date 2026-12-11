@@ -1,0 +1,57 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy
+headline,288c,26d53309,b,fund cap flag,on,,six_share,25,1,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,six_share,50,1,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,six_share,100,1,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,six_share,300,1,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,nine_share,25,0.290996521711,0.506059467793,0.855903655291,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,nine_share,50,0.342023596168,0.574311256409,0.948743253946,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,nine_share,100,0.469060626626,0.784621119499,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,nine_share,300,0.94998472929,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,fund_pct_gdp,25,32.0084129333,48.4036235809,79.4736793518,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,fund_pct_gdp,50,23.853178978,42.2704238892,88.907723999,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,fund_pct_gdp,100,43.7111534119,76.0659790039,148.175967407,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,fund_pct_gdp,300,5.49988389015,49.7371692657,439.945614624,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,payer_share,25,0.600000023842,0.600000023842,0.699999988079,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,payer_share,50,0.600000023842,0.699999988079,0.699999988079,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,payer_share,100,0.699999988079,0.800000011921,0.800000011921,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,payer_share,300,0.870000004768,0.899999976158,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,net_wdt_pct_gdp,25,-0.213303658366,2.9267001152,7.14408073425,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,net_wdt_pct_gdp,50,-0.521979373693,3.41429853439,10.2368711472,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,net_wdt_pct_gdp,100,-2.48251802921,5.2078025341,16.3004764557,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,net_wdt_pct_gdp,300,0.394892421365,28.932267189,280.392852783,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,bloc,25,0.808000028133,0.960399985313,0.999818688631,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,bloc,50,0.742999970913,0.937599927187,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,bloc,100,0.656903600693,0.906347006559,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,bloc,300,0.865000009537,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,half,25,0,0.416999995708,0.971000015736,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,half,50,0,0.503000020981,0.969199836254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,half,100,0.170900003612,0.620499998331,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,half,300,0.684700000286,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,maj50,25,0,0.416999995708,0.971000015736,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,maj50,50,0,0.503000020981,0.969199836254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,maj50,100,0.170900003612,0.620499998331,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,maj50,300,0.684700000286,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,refund_peak,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,refund_peak,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,refund_peak,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,refund_peak,300,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,refund_total,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,refund_total,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,refund_total,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,refund_total,300,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,political_failure,25,4.74642629623,72.8971443176,220.681143188,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,political_failure,50,73.4182945251,251.16960907,633.134747314,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,political_failure,100,269.581506348,650.545379639,1348.71824951,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,political_failure,300,1659.13544922,4004.28540039,6029.94711914,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,six_median_time,,8,11,17,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,six_never_share,,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,nine_median_time,,53,121.5,191,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,nine_never_share,,0.124666666667,0.124666666667,0.124666666667,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,borrowing_share,25,0.00266666663811,0.00266666663811,0.00266666663811,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,borrowing_share,50,0.00333333341405,0.00333333341405,0.00333333341405,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,borrowing_peak_pct_gdp,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,borrowing_share,100,0.0106666665524,0.0106666665524,0.0106666665524,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,borrowing_peak_pct_gdp,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,borrowing_share,300,0.0670000016689,0.0670000016689,0.0670000016689,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,borrowing_peak_pct_gdp,300,0,0,0,"range across the grid, not a probability",10,N1

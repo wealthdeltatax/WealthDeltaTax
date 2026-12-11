@@ -1,0 +1,57 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,six_share,25,0.0691738575697,0.174969166517,0.212946981192,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,six_share,50,0.754007399082,1,1,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,six_share,100,1,1,1,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,six_share,300,1,1,1,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,nine_share,25,0.0178321674466,0.0451048947871,0.054895106703,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,nine_share,50,0.194373801351,0.332008898258,0.391385883093,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,nine_share,100,0.636315941811,0.955467283726,1,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,nine_share,300,1,1,1,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,fund_pct_gdp,25,130.849017334,239.75894928,455.360818481,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,fund_pct_gdp,50,226.506637573,555.101867676,1414.80877686,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,fund_pct_gdp,100,65.383265686,1122.97576904,7236.10703125,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,fund_pct_gdp,300,118.366344452,47240.5742188,2441952.75,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,payer_share,25,0.600000023842,0.600000023842,0.699999988079,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,payer_share,50,0.600000023842,0.699999988079,0.699999988079,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,payer_share,100,0.699999988079,0.800000011921,0.800000011921,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,payer_share,300,0.870000004768,0.899999976158,1,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,net_wdt_pct_gdp,25,-0.213303658366,2.9267001152,7.14408073425,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,net_wdt_pct_gdp,50,-0.521979373693,3.41429853439,10.2368711472,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,net_wdt_pct_gdp,100,-2.48251802921,5.2078025341,16.3004764557,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,net_wdt_pct_gdp,300,0.394892421365,28.932267189,280.392852783,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,bloc,25,0.345899987221,0.437999993563,0.995519524813,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,bloc,50,0.607899981737,0.815999984741,1,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,bloc,100,0.695893973112,0.933649122715,1,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,bloc,300,0.867999970913,1,1,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,half,25,0,0,5.26014914612e-06,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,half,50,0,0,0.0999103359878,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,half,100,0.414895755053,0.730846643448,1,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,half,300,0.693890011311,1,1,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,maj50,25,0,0,5.26014914612e-06,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,maj50,50,0,0,0.0999103359878,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,maj50,100,0.414895755053,0.730846643448,1,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,maj50,300,0.693890011311,1,1,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,refund_peak,25,0,0,0,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,refund_peak,50,0,0,0,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,refund_peak,100,0,0,0,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,refund_peak,300,0,0,0,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,refund_total,25,0,0,0,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,refund_total,50,0,0,0,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,refund_total,100,0,0,0,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,refund_total,300,0,0,0,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,political_failure,25,0,0,0,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,political_failure,50,0,0,0,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,political_failure,100,0,0,100.793876648,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,political_failure,300,0,0,2113.79711914,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,six_median_time,,41,45,53,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,six_never_share,,0,0,0,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,nine_median_time,,93,103,208,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,nine_never_share,,0.0413333333333,0.0413333333333,0.0413333333333,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,borrowing_share,25,0.00133333331905,0.00133333331905,0.00133333331905,"share of paths with a draw to date; one value, not a range across paths",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,borrowing_share,50,0.00133333331905,0.00133333331905,0.00133333331905,"share of paths with a draw to date; one value, not a range across paths",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,borrowing_peak_pct_gdp,50,0,0,0,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,borrowing_share,100,0.00133333331905,0.00133333331905,0.00133333331905,"share of paths with a draw to date; one value, not a range across paths",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,borrowing_peak_pct_gdp,100,0,0,0,"range across the grid, not a probability",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,borrowing_share,300,0.00366666656919,0.00366666656919,0.00366666656919,"share of paths with a draw to date; one value, not a range across paths",20,N1
+headline,288c,26d53309,b,pace x (council parameter),20.0,+,borrowing_peak_pct_gdp,300,0,0,0,"range across the grid, not a probability",20,N1

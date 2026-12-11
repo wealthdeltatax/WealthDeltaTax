@@ -1,0 +1,57 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,six_share,25,0.0158138107508,0.0520653501153,0.0837854519486,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,six_share,50,0.0919235497713,0.201787918806,0.338532686234,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,six_share,100,0.584053635597,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,six_share,300,1,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,nine_share,25,0.00407660519704,0.0134218055755,0.0215988550335,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,nine_share,50,0.023696757853,0.0520184375346,0.087269552052,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,nine_share,100,0.150561821461,0.294898271561,0.406230121851,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,nine_share,300,0.606627464294,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,fund_pct_gdp,25,86.5799156189,178.938423157,387.662908936,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,fund_pct_gdp,50,178.00405426,444.964370728,1220.95164795,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,fund_pct_gdp,100,372.471417236,1612.19970703,7194.68544922,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,fund_pct_gdp,300,14.6688700676,168951.007812,2916366.375,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,payer_share,25,0.40000000596,0.5,0.600000023842,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,payer_share,50,0.40000000596,0.600000023842,0.699999988079,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,payer_share,100,0.389999985695,0.600000023842,0.699999988079,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,payer_share,300,0.40000000596,0.800000011921,0.899999976158,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,net_wdt_pct_gdp,25,-2.0316848278,1.41112321615,6.45647249222,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,net_wdt_pct_gdp,50,-2.23446099758,1.06417047977,7.27529973984,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,net_wdt_pct_gdp,100,-2.41573770046,0.831295579672,7.00584979057,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,net_wdt_pct_gdp,300,0.746989297867,8.46199321747,48.895929718,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,bloc,25,0,0.419999986887,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,bloc,50,0.407999590039,0.64200001955,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,bloc,100,0.695998722315,0.988843351603,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,bloc,300,0.932800024748,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,half,25,0,0,0.0280000008643,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,half,50,0,0,0.0654004067183,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,half,100,0,0,0.309214770794,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,half,300,0.605900007486,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,maj50,25,0,0,0.0280000008643,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,maj50,50,0,0,0.0654004067183,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,maj50,100,0,0,0.309214770794,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,maj50,300,0.605900007486,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,refund_peak,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,refund_peak,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,refund_peak,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,refund_peak,300,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,refund_total,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,refund_total,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,refund_total,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,refund_total,300,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,political_failure,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,political_failure,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,political_failure,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,political_failure,300,0,0,1498.58574219,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,six_median_time,,76,93,116,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,six_never_share,,0.00766666666667,0.00766666666667,0.00766666666667,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,nine_median_time,,194,219,250,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,nine_never_share,,0.168333333333,0.168333333333,0.168333333333,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,borrowing_share,25,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,borrowing_share,50,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,borrowing_peak_pct_gdp,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,borrowing_share,100,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,borrowing_peak_pct_gdp,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,borrowing_share,300,0.0513333342969,0.0513333342969,0.0513333342969,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,borrowing_peak_pct_gdp,300,0,0,0,"range across the grid, not a probability",10,N1

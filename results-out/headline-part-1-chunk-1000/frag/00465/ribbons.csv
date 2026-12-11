@@ -1,0 +1,57 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,six_share,25,0.0149815045297,0.0512330457568,0.0675092488527,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,six_share,50,0.164642423391,0.274907529354,0.354438960552,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,six_share,100,1,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,six_share,300,1,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,nine_share,25,0.0038620471023,0.0132072474808,0.0174030512571,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,nine_share,50,0.0424427837133,0.0708677694201,0.0913699939847,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,nine_share,100,0.3171646595,0.391385883093,0.450762867928,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,nine_share,300,1,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,fund_pct_gdp,25,121.901985931,222.863647461,421.759216309,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,fund_pct_gdp,50,281.31071167,613.774627686,1440.38272705,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,fund_pct_gdp,100,774.450354004,2612.56860352,9579.32138672,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,fund_pct_gdp,300,30628.0169922,403699.234375,4739930.75,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,payer_share,25,0.5,0.600000023842,0.600000023842,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,payer_share,50,0.600000023842,0.699999988079,0.699999988079,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,payer_share,100,0.699999988079,0.800000011921,0.800000011921,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,payer_share,300,0.889999985695,0.899999976158,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,net_wdt_pct_gdp,25,-0.197541695833,2.54868900776,6.2687251091,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,net_wdt_pct_gdp,50,-0.459007504582,3.02389490604,9.16438646317,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,net_wdt_pct_gdp,100,-2.32310452461,4.84414219856,15.2973418236,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,net_wdt_pct_gdp,300,0.438668647408,33.3064460754,292.198095703,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,bloc,25,0,0.40000000596,0.715999978781,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,bloc,50,0.323000013828,0.439999997616,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,bloc,100,0.509999316931,0.77099993825,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,bloc,300,0.857899981737,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,half,25,0,0,5.37504047315e-06,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,half,50,0,0,6.71880070513e-06,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,half,100,0,0.0299999993294,0.468649697304,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,half,300,0.681999981403,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,maj50,25,0,0,5.37504047315e-06,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,maj50,50,0,0,6.71880070513e-06,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,maj50,100,0,0.0299999993294,0.468649697304,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,maj50,300,0.681999981403,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,refund_peak,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,refund_peak,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,refund_peak,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,refund_peak,300,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,refund_total,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,refund_total,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,refund_total,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,refund_total,300,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,political_failure,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,political_failure,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,political_failure,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,political_failure,300,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,six_median_time,,72,79.5,90,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,six_never_share,,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,nine_median_time,,180,195,217,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,nine_never_share,,0.000333333333333,0.000333333333333,0.000333333333333,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,borrowing_share,25,0.00133333331905,0.00133333331905,0.00133333331905,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,borrowing_share,50,0.00133333331905,0.00133333331905,0.00133333331905,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,borrowing_peak_pct_gdp,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,borrowing_share,100,0.00133333331905,0.00133333331905,0.00133333331905,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,borrowing_peak_pct_gdp,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,borrowing_share,300,0.00133333331905,0.00133333331905,0.00133333331905,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,borrowing_peak_pct_gdp,300,0,0,0,"range across the grid, not a probability",10,N1

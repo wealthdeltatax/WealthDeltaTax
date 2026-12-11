@@ -1,0 +1,57 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,six_share,25,0.00832305755466,0.0349568426609,0.0675092488527,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,six_share,50,0.0739827379584,0.182799011469,0.306720107794,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,six_share,100,0.521393358707,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,six_share,300,1,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,nine_share,25,0.00214558164589,0.00901144277304,0.0174030512571,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,nine_share,50,0.0190718378872,0.0471233315766,0.0790686607361,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,nine_share,100,0.134408771992,0.280054032803,0.383963763714,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,nine_share,300,0.673426568508,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,fund_pct_gdp,25,86.5765350342,178.078292847,383.475372314,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,fund_pct_gdp,50,181.077619934,448.769439697,1226.55235596,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,fund_pct_gdp,100,403.311218262,1674.98083496,7274.12714844,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,fund_pct_gdp,300,32.2755321503,185141.96875,3017979.675,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,payer_share,25,0.40000000596,0.5,0.600000023842,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,payer_share,50,0.40000000596,0.600000023842,0.699999988079,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,payer_share,100,0.389999985695,0.600000023842,0.699999988079,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,payer_share,300,0.40000000596,0.800000011921,0.899999976158,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,net_wdt_pct_gdp,25,-2.0316848278,1.41112321615,6.45647249222,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,net_wdt_pct_gdp,50,-2.23446099758,1.06417047977,7.27529973984,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,net_wdt_pct_gdp,100,-2.41573770046,0.831295579672,7.00584979057,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,net_wdt_pct_gdp,300,0.746989297867,8.46199321747,48.895929718,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,bloc,25,0,0.40000000596,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,bloc,50,0.40000000596,0.610000014305,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,bloc,100,0.68595379591,0.984148621559,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,bloc,300,0.935000002384,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,half,25,0,0,0.0280000008643,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,half,50,0,0,0.0654004067183,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,half,100,0,0,0.279206651449,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,half,300,0.658999979496,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,maj50,25,0,0,0.0280000008643,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,maj50,50,0,0,0.0654004067183,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,maj50,100,0,0,0.279206651449,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,maj50,300,0.658999979496,1,1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,refund_peak,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,refund_peak,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,refund_peak,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,refund_peak,300,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,refund_total,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,refund_total,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,refund_total,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,refund_total,300,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,political_failure,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,political_failure,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,political_failure,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,political_failure,300,0,0,1290.24659424,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,six_median_time,,79,96,119,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,six_never_share,,0.007,0.007,0.007,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,nine_median_time,,197,222,254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,nine_never_share,,0.147333333333,0.147333333333,0.147333333333,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,borrowing_share,25,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,borrowing_share,50,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,borrowing_peak_pct_gdp,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,borrowing_share,100,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,borrowing_peak_pct_gdp,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,borrowing_share,300,0.00999999977648,0.00999999977648,0.00999999977648,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,borrowing_peak_pct_gdp,300,0,0,0,"range across the grid, not a probability",10,N1

@@ -1,0 +1,121 @@
+run,brief,commit,situation,x,end_threshold,gap,six_median_time,nine_never_share,promise_severity,fund_failure,label,levy
+headline,288c,26d53309,a,5.0,300000,a,169,1,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,10.0,300000,a,91,0.254,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,20.0,300000,a,51,0.614,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,30.0,300000,a,38,0.718666666667,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,5.0,300000,a+B1 1.0,153.5,1,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,10.0,300000,a+B1 1.0,83,0.174666666667,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,20.0,300000,a+B1 1.0,47,0.401,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,30.0,300000,a+B1 1.0,36,0.489666666667,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,5.0,300000,a+e 0.8,169,1,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,10.0,300000,a+e 0.8,91,0.121,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,20.0,300000,a+e 0.8,51,0.398333333333,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,30.0,300000,a+e 0.8,39,0.472666666667,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,5.0,75000,a,180,1,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,10.0,75000,a,102,0.0726666666667,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,20.0,75000,a,59,0.304333333333,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,30.0,75000,a,45,0.448,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,5.0,75000,a+B1 1.0,159,1,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,10.0,75000,a+B1 1.0,89,0.0736666666667,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,20.0,75000,a+B1 1.0,52,0.267,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,30.0,75000,a+B1 1.0,40,0.384,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,5.0,75000,a+e 0.8,180,1,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,10.0,75000,a+e 0.8,102,0.033,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,20.0,75000,a+e 0.8,59,0.182666666667,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,30.0,75000,a+e 0.8,45,0.304,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,5.0,fixed,a,175,1,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,10.0,fixed,a,96,0.147333333333,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,20.0,fixed,a,54,0.479333333333,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,30.0,fixed,a,41.5,0.631666666667,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,5.0,fixed,a+B1 1.0,157,1,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,10.0,fixed,a+B1 1.0,86,0.116333333333,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,20.0,fixed,a+B1 1.0,49,0.367666666667,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,30.0,fixed,a+B1 1.0,38,0.489666666667,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,5.0,fixed,a+e 0.8,175,1,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,10.0,fixed,a+e 0.8,96,0.057,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,20.0,fixed,a+e 0.8,54,0.304666666667,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,30.0,fixed,a+e 0.8,42,0.438666666667,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,a,5.0,300000,a,169,1,0,0,"range across the grid, not a probability",N2
+headline,288c,26d53309,a,10.0,300000,a,91,0.142333333333,0,0,"range across the grid, not a probability",N2
+headline,288c,26d53309,a,20.0,300000,a,51,0.479333333333,0,0,"range across the grid, not a probability",N2
+headline,288c,26d53309,a,30.0,300000,a,39,0.609,0,0,"range across the grid, not a probability",N2
+headline,288c,26d53309,a,5.0,75000,a,180,1,0,0,"range across the grid, not a probability",N2
+headline,288c,26d53309,a,10.0,75000,a,102,0.0433333333333,0,0,"range across the grid, not a probability",N2
+headline,288c,26d53309,a,20.0,75000,a,59,0.219666666667,0,0,"range across the grid, not a probability",N2
+headline,288c,26d53309,a,30.0,75000,a,45,0.343,0,0,"range across the grid, not a probability",N2
+headline,288c,26d53309,a,5.0,fixed,a,175,1,0,0,"range across the grid, not a probability",N2
+headline,288c,26d53309,a,10.0,fixed,a,96,0.0763333333333,0,0,"range across the grid, not a probability",N2
+headline,288c,26d53309,a,20.0,fixed,a,54,0.358333333333,0,0,"range across the grid, not a probability",N2
+headline,288c,26d53309,a,30.0,fixed,a,42,0.501333333333,0,0,"range across the grid, not a probability",N2
+headline,288c,26d53309,a,5.0,300000,a,169,1,0,0,"range across the grid, not a probability",N3
+headline,288c,26d53309,a,10.0,300000,a,91,0.0816666666667,0,0,"range across the grid, not a probability",N3
+headline,288c,26d53309,a,20.0,300000,a,51,0.361666666667,0,0,"range across the grid, not a probability",N3
+headline,288c,26d53309,a,30.0,300000,a,39,0.486,0,0,"range across the grid, not a probability",N3
+headline,288c,26d53309,a,5.0,75000,a,180,1,0,0,"range across the grid, not a probability",N3
+headline,288c,26d53309,a,10.0,75000,a,102,0.0323333333333,0,0,"range across the grid, not a probability",N3
+headline,288c,26d53309,a,20.0,75000,a,59,0.153333333333,0,0,"range across the grid, not a probability",N3
+headline,288c,26d53309,a,30.0,75000,a,45,0.252666666667,0,0,"range across the grid, not a probability",N3
+headline,288c,26d53309,a,5.0,fixed,a,175,1,0,0,"range across the grid, not a probability",N3
+headline,288c,26d53309,a,10.0,fixed,a,96,0.046,0,0,"range across the grid, not a probability",N3
+headline,288c,26d53309,a,20.0,fixed,a,54,0.266,0,0,"range across the grid, not a probability",N3
+headline,288c,26d53309,a,30.0,fixed,a,42,0.391333333333,0,0,"range across the grid, not a probability",N3
+headline,288c,26d53309,a,5.0,300000,a,168,1,0,0,"range across the grid, not a probability",constant
+headline,288c,26d53309,a,10.0,300000,a,90,0.0646666666667,0,0,"range across the grid, not a probability",constant
+headline,288c,26d53309,a,20.0,300000,a,50,0.365333333333,0,0,"range across the grid, not a probability",constant
+headline,288c,26d53309,a,30.0,300000,a,38,0.532,0,0,"range across the grid, not a probability",constant
+headline,288c,26d53309,a,5.0,75000,a,180,1,0,0,"range across the grid, not a probability",constant
+headline,288c,26d53309,a,10.0,75000,a,101,0.0286666666667,0,0,"range across the grid, not a probability",constant
+headline,288c,26d53309,a,20.0,75000,a,59,0.141,0,0,"range across the grid, not a probability",constant
+headline,288c,26d53309,a,30.0,75000,a,45,0.244333333333,0,0,"range across the grid, not a probability",constant
+headline,288c,26d53309,a,5.0,fixed,a,174,1,0,0,"range across the grid, not a probability",constant
+headline,288c,26d53309,a,10.0,fixed,a,95,0.0386666666667,0,0,"range across the grid, not a probability",constant
+headline,288c,26d53309,a,20.0,fixed,a,54,0.258333333333,0,0,"range across the grid, not a probability",constant
+headline,288c,26d53309,a,30.0,fixed,a,41,0.406,0,0,"range across the grid, not a probability",constant
+headline,288c,26d53309,b,5.0,300000,b,141,1,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,b,10.0,300000,b,75,0,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,b,20.0,300000,b,43,0,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,b,30.0,300000,b,33,0.003,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,b,5.0,75000,b,156,1,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,b,10.0,75000,b,85,0.00933333333333,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,b,20.0,75000,b,48,0.115666666667,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,b,30.0,75000,b,37,0.226666666667,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,b,5.0,fixed,b,147,1,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,b,10.0,fixed,b,79,0,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,b,20.0,fixed,b,45,0.0413333333333,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,b,30.0,fixed,b,34,0.112666666667,0,0,"range across the grid, not a probability",N1
+headline,288c,26d53309,b,5.0,300000,b,141,1,0,0,"range across the grid, not a probability",N2
+headline,288c,26d53309,b,10.0,300000,b,75,0,0,0,"range across the grid, not a probability",N2
+headline,288c,26d53309,b,20.0,300000,b,43,0,0,0,"range across the grid, not a probability",N2
+headline,288c,26d53309,b,30.0,300000,b,33,0.000666666666667,0,0,"range across the grid, not a probability",N2
+headline,288c,26d53309,b,5.0,75000,b,156,1,0,0,"range across the grid, not a probability",N2
+headline,288c,26d53309,b,10.0,75000,b,85,0.005,0,0,"range across the grid, not a probability",N2
+headline,288c,26d53309,b,20.0,75000,b,48,0.066,0,0,"range across the grid, not a probability",N2
+headline,288c,26d53309,b,30.0,75000,b,37,0.148,0,0,"range across the grid, not a probability",N2
+headline,288c,26d53309,b,5.0,fixed,b,147,1,0,0,"range across the grid, not a probability",N2
+headline,288c,26d53309,b,10.0,fixed,b,79,0,0,0,"range across the grid, not a probability",N2
+headline,288c,26d53309,b,20.0,fixed,b,45,0.0176666666667,0,0,"range across the grid, not a probability",N2
+headline,288c,26d53309,b,30.0,fixed,b,34,0.0636666666667,0,0,"range across the grid, not a probability",N2
+headline,288c,26d53309,b,5.0,300000,b,141,1,0,0,"range across the grid, not a probability",N3
+headline,288c,26d53309,b,10.0,300000,b,75,0,0,0,"range across the grid, not a probability",N3
+headline,288c,26d53309,b,20.0,300000,b,43,0,0,0,"range across the grid, not a probability",N3
+headline,288c,26d53309,b,30.0,300000,b,33,0.000333333333333,0,0,"range across the grid, not a probability",N3
+headline,288c,26d53309,b,5.0,75000,b,156,1,0,0,"range across the grid, not a probability",N3
+headline,288c,26d53309,b,10.0,75000,b,85,0.002,0,0,"range across the grid, not a probability",N3
+headline,288c,26d53309,b,20.0,75000,b,48,0.04,0,0,"range across the grid, not a probability",N3
+headline,288c,26d53309,b,30.0,75000,b,37,0.0973333333333,0,0,"range across the grid, not a probability",N3
+headline,288c,26d53309,b,5.0,fixed,b,147,1,0,0,"range across the grid, not a probability",N3
+headline,288c,26d53309,b,10.0,fixed,b,78,0,0,0,"range across the grid, not a probability",N3
+headline,288c,26d53309,b,20.0,fixed,b,45,0.00666666666667,0,0,"range across the grid, not a probability",N3
+headline,288c,26d53309,b,30.0,fixed,b,34,0.0286666666667,0,0,"range across the grid, not a probability",N3
+headline,288c,26d53309,b,5.0,300000,b,140,1,0,0,"range across the grid, not a probability",constant
+headline,288c,26d53309,b,10.0,300000,b,75,0,0,0,"range across the grid, not a probability",constant
+headline,288c,26d53309,b,20.0,300000,b,42,0,0,0,"range across the grid, not a probability",constant
+headline,288c,26d53309,b,30.0,300000,b,33,0.000333333333333,0,0,"range across the grid, not a probability",constant
+headline,288c,26d53309,b,5.0,75000,b,156,1,0,0,"range across the grid, not a probability",constant
+headline,288c,26d53309,b,10.0,75000,b,84,0.002,0,0,"range across the grid, not a probability",constant
+headline,288c,26d53309,b,20.0,75000,b,48,0.0396666666667,0,0,"range across the grid, not a probability",constant
+headline,288c,26d53309,b,30.0,75000,b,36,0.102333333333,0,0,"range across the grid, not a probability",constant
+headline,288c,26d53309,b,5.0,fixed,b,147,1,0,0,"range across the grid, not a probability",constant
+headline,288c,26d53309,b,10.0,fixed,b,78,0,0,0,"range across the grid, not a probability",constant
+headline,288c,26d53309,b,20.0,fixed,b,44,0.00633333333333,0,0,"range across the grid, not a probability",constant
+headline,288c,26d53309,b,30.0,fixed,b,33,0.039,0,0,"range across the grid, not a probability",constant
