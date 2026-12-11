@@ -196,8 +196,8 @@ core/revenue.py                520    350
 core/levy.py                    82    160
 core/threshold.py               95    120
 core/fund_design.py            250    200
-core/waterfall.py              268    200
-core/replacement.py            260    250
+core/waterfall.py              275    200
+core/replacement.py            270    250
 core/effects.py                130    150
 core/burden.py                 430    250
 core/support.py                520    300

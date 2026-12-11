@@ -1,7 +1,7 @@
 # 361: Fix the `fund_cap` `replace` rule (release that keeps L at n times the new D)
 
-- **Status:** hold (after 288c's first run; the author's ruling 2026-12-11)
-- **Agent:** none
+- **Status:** underway (the author told the code role to start it on 2026-12-11, before 288c's first run; it was on hold after that)
+- **Agent:** 3
 - **Needs:** 288c
 - **Length:** 2
 - **Asks:** none
@@ -41,11 +41,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** hold until 288c's first run is read.
-- **Decisions:** none.
-- **Gotchas:** none.
-- **Resume:** none.
-- **Not run:** everything.
-- **State:** hold
+- **Done:** S1: `cap_release` value `replace_safe` (`core/waterfall.py`: the release is limited by the hook's `safe_room`; `core/replacement.py`: `safe_room`; `runner.py`: the check), spec `fund-cap.md` and register row, `levers.json` note, a smoke row, tests (hand case, `safe_room`, the runner parametrized), budget rows (waterfall 275, replacement 270), tripwire `levers_sha256` re-pinned by hand to the sha256 of the new `levers.json` (no local run).
+- **Next:** read `standard-checks` and the model suite on the PR; S2: the study on Actions (`results/fund-cap-fix/`), the report, the change report.
+- **Decisions:** the formula has `Delta` (the planned step) beside D: `X <= (L - n (D' + Delta)) / (1 + n)`, because next year's L* is `n (D + Delta)`; the brief's `(L - n D) / (1 + n)` is the case Delta = 0. D' is D after this year's planned and extra cuts. No term for other uses of L: the release is the last step of the year.
+- **Gotchas:** none yet.
+- **Resume:** the PR's checks.
+- **Not run:** the study.
+- **State:** underway
 <!-- progress:end -->

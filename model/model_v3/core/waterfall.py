@@ -26,7 +26,7 @@ from model_v3.core import fund_design as fd
 
 EXTRA = dict(n=0.0, o=0.0, cap=True)      # n: years of (D + Delta) in L*; n = 0 is the plain 3 A comparator. o: running cost, basis points of fund assets a year (219c). cap: the cap binds.
 TOL = 1e-9
-USES = ('replace', 'rebate')                # 336c: the lever `cap_release`
+USES = ('replace', 'rebate', 'replace_safe')   # 336c: the lever `cap_release`; 361c: replace_safe
 EVENTS = ('s_zero_after_refunds', 'l_backstop', 'l_tops_s', 's_below', 'l_below', 'refund_unpaid', 'cost_unpaid', 'political', 'gov_claim')
 
 
@@ -47,6 +47,9 @@ class NoHook:
 
     def floor(self, t):
         return self.z
+
+    def safe_room(self, t, L):                                                        # 361c: no replacement, no D to cover: no limit
+        return np.full_like(self.z, np.inf)
 
 
 def cap_setting(levers):
@@ -232,7 +235,9 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         if fcap:                                                                          # 336c: L above multiple x L* is released; S at target, nothing still owed, and the 313c cover floor wins
             X_c = np.where((A[t] > 0) & (Lt > 0) & (S >= Snt - TOL), np.maximum(L - fcap['multiple'] * Lt, 0.0), 0.0)
             X_c = np.minimum(X_c, np.maximum(S + L - hook.floor(t) - U - Uo - Dq, 0.0))                 # 339c: and the refund claims the capped promise has deferred (Dq)
-            cuts[t], back[t] = hook.cap_cut(t, X_c) if fcap['use'] == 'replace' else (0.0, X_c)
+            if fcap['use'] == 'replace_safe':                                              # 361c: and L keeps n times the D the release will add (the hook's `safe_room`)
+                X_c = np.minimum(X_c, hook.safe_room(t, L))
+            cuts[t], back[t] = hook.cap_cut(t, X_c) if fcap['use'] != 'rebate' else (0.0, X_c)
             L = L - cuts[t] - back[t]
         live = A[t] > 0 if d['s_b'] is None else (Snt > 0) | (Lt > 0)                   # 351c B1: with s_b the S target does not depend on A, so a window of non-positive net receipts is still live
         sok, lok = live & (S >= Snt - TOL), live & (L >= Lt - TOL)

@@ -179,6 +179,14 @@ class Replacement:
         """336c: what S + L may not fall below by a cap release: 313c's c x Lambda_t, 0 with the floor off."""
         return self.spec['cover'] * self.liab[t] if self.spec['cover'] > 0 else 0.0
 
+    def safe_room(self, t, L):
+        """361c, `replace_safe`: the largest release X (P,) with L - X >= n (D' + Delta + X), where D' is the replaced revenue after this year's planned and extra cuts (the D the cut X will join next year) and Delta the planned step as `demand` read it: X <= (L - n (D' + Delta)) / (1 + n). 0 when L is already below n (D' + Delta); no limit when n = 0."""
+        n = self.spec['n']
+        if n <= 0:
+            return np.full(L.shape, np.inf)
+        d_after = (self.phi * self.seen[0]).sum(axis=0)
+        return np.maximum((L - n * (d_after + self.delta)) / (1.0 + n), 0.0)
+
     def cap_cut(self, t, X):
         """336c, after `after` in the same year: the cap's release X (P,) buys cuts as the extra draw does. Returns (spent, back): `back` is what is left where no tax is open to cut (it goes to the payers); a paused or unstarted path keeps its X."""
         spent = self._fill(X * (self.STARTED[t] & ~self.PAUSED[t]), self.seen[0])
