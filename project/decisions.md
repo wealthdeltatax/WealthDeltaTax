@@ -2,6 +2,9 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-11: second-angle note to the OpenAI agent (363r)
+- Author wants the model read as a map of the space, not a pass line, and a second angle: brief 363r (OpenAI) on how studies report severity without pass or fail and on the direction of nine assumptions that lean towards failure looking frequent. The guru's own view stands as written in the brief: classifiers (political and fund failure shares, "never finishes", `maj50`) get severity beside them in 288c; invariants stay.
+
 ## 2026-12-11: 361c merged, `replace_safe` does not repair the cap
 - 361c (PR 142; `results/fund-cap-fix/report.md`, run 48743352345; N1 and N3, x 10 and 20, both situations, 200 paths by three seeds): `cap_release: replace_safe` limits the release to X <= (L - n (D' + Delta)) / (1 + n) (Delta, the planned step, beside D). Political failure is 100% in all 32 `replace_safe` cells, as in the 32 `replace` cells; L 0 by year 25; the six finish in 1 to 10 years. The cause is structural, not a coding slip: the release buys cuts that cost X a year for ever, D is paid from L every year, L holds n years of it, and the surplus cannot refill it. `rebate` is the only use that bounds L (a N1 x 20: 14 to 61% of GDP at year 25, 0 to 8 at year 100) but fails 63 to 100% and the nine stall. No cap setting works at any N or x tested; the proposal stays A2 s 6 alone, cap off, L unbounded (a stated limit). What a safe cap would need is a limit on the cut's flow (the pace the surplus can carry), a design question for the author, not a brief.
 - 288c: the `replace` and `replace_safe` ribbon rows read "tested: cap fails at every setting (361c)", no longer "defective rule".
