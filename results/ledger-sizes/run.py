@@ -66,8 +66,8 @@ def job(j):
     e = HM.extract(c, raw, hk, ctx0, th2, full=False)
     s, agg = e['series'], HM.aggregates(e['series'], e['times'])
     p30 = float(np.nanmean(s['payer_share'][min(29, H - 1)]))
-    rs = [float(sum(h.rs[i] for h in SEEN)) for i in range(3)]
-    if not SEEN or rs[1] <= 0:
+    rs = [float(sum(h.rs[i] for h in SEEN)) for i in range(5)]
+    if not SEEN or rs[1] <= 0 or rs[3] <= 0:
         raise RuntimeError('the household hook counters did not run: N12 has no size')
     print('done', sit, variant, f'{time.time() - t0:.0f} s', flush=True)
     return sit, variant, dict(six=agg['six'], nine=agg['nine'], political_failure_share=agg['political_failure_share'], borrowing_paths=agg['borrowing']['paths_with_draw'], payer_share_y30=p30, x=float(x), rs=rs,

@@ -23,10 +23,10 @@ for s in SIT:
         a, b = num(C[f'{s}|{v}']), num(d0)
         L.append(f'| {v} | ' + ' | '.join('n/a' if x is None or y is None else f'{x - y:+.1f}' for x, y in zip(a, b)) + ' |')
     L.append('')
-L += ['## N12: route-unit rescale counters on the default run', '', '| situation | share of line-years with a rescale | mean absolute rescale |', '|---|---|---|']
+L += ['## N12: route-unit rescale counters on the default run', '', '| situation | after a settlement: share of line-years | mean absolute rescale | at a phase opening: share of line-years | mean absolute rescale |', '|---|---|---|---|---|']
 for s in SIT:
     n = C[f'{s}|default']['ledger']['N12']
-    L.append(f"| {NAME[s]} | {100 * n['share_of_line_years']:.3f}% | {n['mean_abs_rescale']:.3g} |")
+    L.append(f"| {NAME[s]} | {100 * n['share_of_line_years']:.3f}% | {n['mean_abs_rescale']:.3g} | {100 * n['opening_share_of_line_years']:.3f}% | {n['opening_mean_abs_rescale']:.3g} |")
 L += ['', '## The meta fields of the default run (point.json `meta.ledger`)', '', '```', json.dumps({s: C[f'{s}|default']['ledger'] for s in SIT}, indent=1), '```', '', '## N15 and N19 from the pack', '', '```', json.dumps(S['static'], indent=1), '```']
 open(f'{OUT}/tables.md', 'w').write('\n'.join(L) + '\n')
 print('\n'.join(L))

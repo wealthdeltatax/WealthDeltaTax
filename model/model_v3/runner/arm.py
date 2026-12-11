@@ -100,7 +100,7 @@ class HouseholdHook:
 
     def __init__(self, state, gain, growth=0.0, c=None, mu=None):
         self.st, self.gn, self.gr, self.c, self.book, self.W_after, self.mu, self.dv, self.gh = state, gain, growth, c, None, None, mu, None, []   # `mu` the market process's mean (fraction): given, net financial and pension deviate with the path's market return (128c)
-        self.rs = [0.0, 0.0, 0.0]                                                                 # 362c (ledger N12): route-unit rescales that fired (|f - 1| > 1e-9), line-years run, sum of |f - 1| over the fired; counted only
+        self.rs = [0.0] * 5                                                                       # 362c (ledger N12), counted only: rescales that fired (|f - 1| > 1e-9) after a settlement, line-years run, sum of |f - 1| over those, then the same two at a phase's opening
         self.household = c is None                                                                # revenue.run_lines settles the horizon, reconciles it in the last year and keeps the ledger (120c)
 
     def _gn(self, g):
@@ -124,16 +124,16 @@ class HouseholdHook:
             if np.any(self._n(self.q) <= 0):
                 raise ValueError('a line has no non-pension wealth, so no route units: the household arm cannot start')
             f = self._n(self.q) / book.family_true()
-            self._rs(f)
+            self._rs(f, 3, 4)
             for x in book.R.values():
                 x.update({k: x[k] * f for k in ('V', 'dd', 'Wp', 'ppu')})
             self.mix = {r: x['V'] / sum(y['V'] for k, y in book.R.items() if k != 'Cv') for r, x in book.R.items() if r != 'Cv'}      # the line's opening route mix, kept for a restart (137c)
             book.pen = book.penp = self.q['pension'].copy()
             book.cap_cb = self.carry                                                                    # the tax a route cannot pay is carried as a lien, not lost to unpaid_B (133c)
 
-    def _rs(self, f):
-        m = np.abs(np.asarray(f, float) - 1.0) > 1e-9
-        self.rs[0], self.rs[2] = self.rs[0] + m.sum(), self.rs[2] + np.abs(np.asarray(f, float) - 1.0)[m].sum()
+    def _rs(self, f, i, j):
+        d = np.abs(np.asarray(f, float) - 1.0)
+        self.rs[i], self.rs[j] = self.rs[i] + (d > 1e-9).sum(), self.rs[j] + d[d > 1e-9].sum()
 
     def pre(self, book, t, g):
         self.rs[1] += book.n
@@ -246,7 +246,7 @@ class HouseholdHook:
             self.rcv[k] = self.rcv[k] + paid[k]                                                    # the state's receipt by class, the draw in the classes' mix
         fam, tot, own = book.family_true(), self._n(self.q) - (self.PL - self.PK), np.repeat(own.reshape(-1, L).any(axis=1), L)                                      # the gate is asked per path (its L lines in a phase), never of the whole call
         f = np.where(own & (fam != 0), tot / np.where(fam != 0, fam, 1.0), 1.0) * ~(due & (np.abs(tot) <= 1e-12))      # a lien settlement that leaves a remainder inside the dead-line floor leaves an exact zero: prices 0 (223c)
-        self._rs(f)
+        self._rs(f, 0, 2)
         for x in book.R.values():
             x.update({k: x[k] * f for k in ('V', 'dd', 'Wp', 'ppu')})
         book.pen, book.penp = (np.where(own, pen1 - self.PK, v) for v in (book.pen, book.penp))     # a path with no lien of its own keeps its prices, pen and penp bit for bit
