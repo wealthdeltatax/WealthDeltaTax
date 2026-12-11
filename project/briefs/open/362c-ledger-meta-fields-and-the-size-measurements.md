@@ -39,11 +39,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
-- **Resume:** none.
-- **Not run:** everything.
-- **State:** ready
+- **Done:** S1 model side: `final_run.ledger_meta()` and an optional `meta.ledger` in point.json (N10 wealth scale and payer factor mean/min/max, N12 rescale shares after a settlement and at a phase's opening, N13 `income_scale`; absent: the file is byte for byte as before); N12 counters `rs` in the household hook (counted only); `test_ledger_meta.py` (5 tests); budget rows (`arm.py` 339); ledger Labelled column for N10, N12, N13; tripwire PASS with no re-pin (no number changed). S2: driver `results/ledger-sizes/run.py` (imports the headline driver in its dry mode, resets the horizon), `tables.py`, workflow `ledger-sizes.yml`; the smoke run read; the full study (1,000 paths, a and b, default and N10 wealth scale off, N10 payer loss off, N22 off) dispatched on 8c94af85.
+- **Next:** read the full run, write `results/ledger-sizes/report.md`, fill the ledger's Size column (N12 from the counters; N15 and N19 from the pack; N17 and N31 not measured with the reason), change report, PR.
+- **Decisions:** the quantities are built in the driver (`out/` takes plain numbers, R4); N12 splits the settlement rescale from the opening one; N12, N15, N17, N19, N31 have no switch (no model change made): bounds or "not measured".
+- **Gotchas:** `results/headline/run.py` NOT edited (288c PR 141 is open): the meta passthrough there waits for its merge (one line: `ledger=fr.ledger_meta(...)` in META and the run's per-path thetas); the study imports that file as a module, so a 288c refactor of its names (`HM.cell`, `run_cell`, `extract`, `aggregates`, `H`, `DRY`) would break the driver. The headline point does not sample I-D4a (factor 1 in every path), so "N10 wealth scale off" is a no-op there (smoke).
+- **Resume:** read run on `code/362-ledger-meta` head 8c94af85.
+- **Not run:** no local study run.
+- **State:** S2 full run dispatched, waiting for the run
 <!-- progress:end -->
