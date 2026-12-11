@@ -2,6 +2,9 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-11 (later): brief 362c
+- Author agreed: a small brief to put the ledger rows N10, N12, N13 into a run's meta fields and a study to measure the sizes of N10, N12, N15, N17, N19, N22, N31, for the post-run review of every assumption (362c, no agent yet).
+
 ## 2026-12-11 (later): return route, pace_carry, the replace fix
 - Author: 288c outputs return through a narrow results-branch commit step (approved, proved on the dry run); `pace_carry` on for the grid and point with a carry-off row; the `replace` rule fix is brief 361c, held until after the first run (ribbon rows labelled defective meanwhile). After the first run the author wants every assumption read and judged for conservatism (the ledger is the list).
 
