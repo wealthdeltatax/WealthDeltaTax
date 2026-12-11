@@ -1,6 +1,6 @@
 # 366: Rerun the ledger size study with the horizon set before the context
 
-- **Status:** ready (secondary; the sizes in the ledger are provisional until it is merged)
+- **Status:** done (PR 148 merged 2026-12-11)
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 1
@@ -42,5 +42,5 @@ None.
 - **Gotchas:** earlier runs 48774722885 (calendar years against years from the start: medians 8 to 9 years off) and 48776012631 (a repeated keyword, my edit; syntax now checked with `py_compile`) and 48777014277 (stopped on the draw share) did not produce sizes. The table's medians are calendar years from launch; the reproduction table is in years from the start of replacement.
 - **Resume:** done on `code/366-ledger-sizes-horizon`.
 - **Not run:** no local study run; nothing in `model/` touched, so no model suite or tripwire.
-- **State:** done, waiting for standard-checks
+- **State:** done, merged
 <!-- progress:end -->

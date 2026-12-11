@@ -2,6 +2,10 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-11: 288c S1b and 366c merged; go for the 288c run
+- 366c (agent 6, PR 148): the ledger sizes rerun at 300 years. Defaults reproduce 359c's x 10, N1 row once the medians are counted in years from the start (88.0, 214.0 a; 70.0, 186.5 b); political failure 16.5% (a), 0.7% (b); the draw share 1.4% and 0.3% (359c's rows are the base fund). The seven sizes in the ledger are replaced (N17 and N31 not measured).
+- 288c S1b (agent 5, PR 147): plan constants measured (55 s a weight; about 71 minutes a part on 4 cores, 5.0 times headroom); `dC_plan` recorded (one model key): the stock identity is exact (largest residual 2.4e-13 % of GDP); severity outputs for the 32 grid and point cases (`headline.json` `severity`, `completion.csv`, `shortfall_fan.csv`, section 2b of `tables.md`); net effective rate by band (M2b) and the completion shares; reproduction run 48774666899. Guru go/no-go written in the 288c brief: GO, with the labelling conditions and accepted limits there.
+
 ## 2026-12-11: gates G36, G44, G46
 - Author: G36 (feasibility as the chooser of S_low, S_central, S_high) stays unless a better rule is found; G44 (stall detector) is in use and stays. G46 (`accept.sh` step 5: unfilled paths at most 5%): the author had no context; guru ruling: it asserts a model result as a pass or fail, keep it for now (it holds on the default run), and turn the 5% into a reported share with a warning in a hygiene brief after 288c.
 
