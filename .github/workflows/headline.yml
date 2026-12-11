@@ -1,5 +1,5 @@
 # 288c: the headline run (10,000 paths, 300 years), split in parts (one Actions job each, under the 355-minute cap) and merged. NOT released: the guru releases it when the author says so. Starts by dispatch or a commit on code/288-* whose message contains [run]; a plain push starts nothing.
-# `parts` is the number of jobs (the plan is `python -I results/headline/run.py --mode dry --plan --parts N`, also printed in the dry run's run-info.json). `chunk` 5000 is the second run of the byte-identity check; it runs 2 workers, not 4 (a 5,000-path chunk holds five times the memory, and the first attempt, run 48784553222, lost all four runners at about 3 minutes).
+# `parts` is the number of jobs (the plan is `python -I results/headline/run.py --mode dry --plan --parts N`, also printed in the dry run's run-info.json). `chunk` 2000 is the second run of the byte-identity check (any chunk other than 1000 runs 2 workers, not 4): 5000 lost every runner at about 3 minutes, with 4 workers (run 48784553222) and with 2 (run 48785866392), a memory limit; 2000 with 2 workers holds what 1000 with 4 does.
 name: headline study (288c)
 run-name: ${{ inputs.by || 'code' }} 288c headline study (chunk ${{ inputs.chunk || '1000' }}, ${{ inputs.parts || '4' }} parts)
 on:
@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       by: {description: 'Role tag shown in the run name', default: 'code'}
-      chunk: {description: 'Paths a chunk of the point run: 1000 (default) or 5000 (the byte-identity comparison)', default: '1000'}
+      chunk: {description: 'Paths a chunk of the point run: 1000 (default) or 2000 (the byte-identity comparison; 5000 does not fit the runner)', default: '1000'}
       parts: {description: 'Number of part jobs (1 to 12)', default: '4'}
       only_part: {description: 'Run only this part (a timing run at full size; the merge is skipped); empty: all parts', default: ''}
       repro: {description: 'true: the reproduction check of 359c (the reference case x 10, N1, 1,000 paths a situation, full mode, about 3 minutes; set parts 1 and only_part 0); empty: the run', default: ''}
@@ -40,7 +40,7 @@ jobs:
     with:
       brief: 288c
       role: ${{ inputs.by || 'code' }}
-      driver: results/headline/run.py --mode full --confirm-full 288c --chunk ${{ inputs.chunk || '1000' }} --parts ${{ inputs.parts || '4' }} --part ${{ matrix.part }} ${{ inputs.repro == 'true' && '--repro' || '' }} --workers ${{ inputs.chunk == '5000' && '2' || '{nproc}' }} --out out
+      driver: results/headline/run.py --mode full --confirm-full 288c --chunk ${{ inputs.chunk || '1000' }} --parts ${{ inputs.parts || '4' }} --part ${{ matrix.part }} ${{ inputs.repro == 'true' && '--repro' || '' }} --workers ${{ inputs.chunk != '1000' && '2' || '{nproc}' }} --out out
       out_dir: out
       artifact: headline-part-${{ matrix.part }}-chunk-${{ inputs.chunk || '1000' }}
       timeout: 355
