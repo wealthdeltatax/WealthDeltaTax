@@ -2,6 +2,9 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-11: gates G36, G44, G46
+- Author: G36 (feasibility as the chooser of S_low, S_central, S_high) stays unless a better rule is found; G44 (stall detector) is in use and stays. G46 (`accept.sh` step 5: unfilled paths at most 5%): the author had no context; guru ruling: it asserts a model result as a pass or fail, keep it for now (it holds on the default run), and turn the 5% into a reported share with a warning in a hygiene brief after 288c.
+
 ## 2026-12-11: 288c go judgement; 366c
 - Guru and author: go without a 75-minute part run. The 362c mismatch is a study bug (the headline driver imported in dry mode sets `cs.ARGS.horizon` 30 at import, so the study ran 30-year paths under 300-year logic); the full-mode driver is unaffected. Kept: a cheap full-size reproduction of 359c's x 10, N1 row (two cells, about 3 minutes), read before dispatch. Author rulings: output-only model change allowed for the severity series and the planned draw's cash part; the stubs (net effective rates by band, per-path completion shares) are built before the first run; reference x 10, N1. 366c (agent 6): rerun the ledger sizes with the horizon set before the context.
 
