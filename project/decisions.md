@@ -2,6 +2,10 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-11: 362c merged; sizes provisional
+- 362c (agent 6, PR 144): `meta.ledger` in the point file (N10 factors, N12 counters, N13 `income_scale`), study `results/ledger-sizes/`; sizes: N10 payer loss off: payer share +0.9 pt (a), failure -0.1; N22 tail ceiling off: failure +0.3 (a), +1.1 (b) pt (the ceiling improves the headline); N15 not binding at the threshold; N19 117 of 149 pairs kept (21% dropped); N12 3.3% of line-years rescaled at a phase opening, 0 after a settlement; N17 and N31 not measured (no switch). The meta passthrough into the headline's point.json is one line in `results/headline/run.py` (agent 5).
+- Caution: the study's default case does not reproduce 359c's reference row (failure 1.0% against 18.1% (a); the six never complete against a median 87.5 years); the study ran the headline driver in dry mode with the horizon reset, and the sizes stay provisional. A reproduction check at full size is now a release condition in the 288c brief. 361c (PR 142) and 352c (PR 143) not merged: checks not green yet.
+
 ## 2026-12-11: 288c split merged; 361c and 352c fail the line budget
 - 288c follow-up (agent 5, PR 141) merged: job split with merge (byte-identical to one process), run plan, stock identity bounded (not proved: the cash part of the planned draw is not recorded), lever-key test, `pace_carry` on, `replace` ribbon rows labelled, narrow results-branch step proved on dry run 48734168125 (orphan branch `results/288c-*`, never `main`). Brief stays open; not dispatched; no `[run]`.
 - PR 142 (361c S1, `replace_safe`, formula limited by `Delta` as well as D) failed `test_budget`: the stated total was 8,545 while the rows sum to 8,562; the guru set the total and pushed to the branch. PR 143 (352c) failed the waterfall file budget (250): it adds lines to `core/waterfall.py`, which 361c also edits (budget 275); 352c to merge main after 361c and fix. 362c S2 full study dispatched, no PR yet.

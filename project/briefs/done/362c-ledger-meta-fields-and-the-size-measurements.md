@@ -1,6 +1,6 @@
 # 362: Ledger meta fields in the run, and the measured sizes
 
-- **Status:** ready (secondary; S1 touches `results/headline/run.py`: start with the analysis side and the ledger, and edit that file only after 288c PR 141 is merged)
+- **Status:** done (PR 144 merged 2026-12-11; sizes provisional, see decisions)
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 2
@@ -45,5 +45,5 @@ None.
 - **Gotchas:** `results/headline/run.py` NOT edited (288c PR 141 open), so the acceptance item "fields visible in a dry run's point.json" is met through `final_run.ledger_meta` and the study's output (`tables.md`), not yet through the headline's own point.json. The study imports that file as a module; a 288c rename of `HM.cell`, `run_cell`, `extract`, `aggregates`, `H`, `DRY` would break it. Extra files outside Touches: `.github/workflows/ledger-sizes.yml`, `model-specs/architecture.md` (budget rows), `runner/arm.py`, `tests/model/model_v3/test_ledger_meta.py`.
 - **Resume:** done on `code/362-ledger-meta`; no further run needed.
 - **Not run:** no local study run; the model suite beyond the touched tests runs on standard-checks.
-- **State:** done, waiting for standard-checks
+- **State:** done, merged
 <!-- progress:end -->
