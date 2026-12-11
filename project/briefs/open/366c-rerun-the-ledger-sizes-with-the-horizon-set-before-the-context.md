@@ -40,7 +40,7 @@ None.
 - **Next:** read the run when the author says; then `report.md` (keep the explanation of the 362c mismatch), the ledger Size column, change report.
 - **Decisions:** no workflow edit (outside Touches): the study is started by `workflow_dispatch` on this branch, so its run name still reads 362c. The reproduction is part of the full run (stage 1 of the driver) and stops it before the variants if it fails; the fund-failure column of 359c is not compared (the headline aggregates give the refund-only share, a different definition).
 - **Gotchas:** the reproduction compares one seed of 1,000 paths with the mean of two seeds; the tolerances are stated in `run.py`.
-- **Resume:** run started, not read (id below).
+- **Resume:** study run 48774722885 on commit bdc0e123 started, not read; read it when the author says.
 - **Not run:** nothing local (Actions only).
 - **State:** S1 pushed, full study dispatched, waiting for the run
 <!-- progress:end -->
