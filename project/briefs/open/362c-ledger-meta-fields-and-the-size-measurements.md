@@ -1,7 +1,7 @@
 # 362: Ledger meta fields in the run, and the measured sizes
 
-- **Status:** ready (secondary; feeds the author's post-run review of every assumption)
-- **Agent:** none
+- **Status:** ready (secondary; S1 touches `results/headline/run.py`: start with the analysis side and the ledger, and edit that file only after 288c PR 141 is merged)
+- **Agent:** 6
 - **Needs:** none
 - **Length:** 2
 - **Asks:** none
