@@ -1,6 +1,6 @@
 # 363: Reporting severity, not pass or fail, and which of our assumptions lean conservative (a second angle)
 
-- **Status:** ready (research note; no repo file changes)
+- **Status:** done (answered by OA-20261211-01)
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 1
@@ -59,5 +59,5 @@ None.
 - **Gotchas:** none.
 - **Resume:** none.
 - **Not run:** everything.
-- **State:** ready
+- **State:** done
 <!-- progress:end -->

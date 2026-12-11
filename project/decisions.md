@@ -2,6 +2,12 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-11 (late): 373c S1 and S2 merged; 367c moved behind 288c; 363r retired
+
+- **373c S1 and S2 merged (PR 150, checks green).** The dashboard is six views, 114 KB, no household-arm or study tab. Brief held for S3 (after 288c). The screenshots are an Actions artifact; they are not committed.
+- **367c moved behind 288c (the author).** S1 (PR 149) is merged; S2 needs the run. Held, no agent.
+- **363r retired:** answered by OA-20261211-01 (recorded 2026-12-11).
+
 ## 2026-12-11 (night): 368c retired; the joint income-wealth and selected-effects notes read; 367c and 373c merged in part
 
 - **368c merged (PR 151) and retired.** `project/reproduce.md`, `project/tools/reproduce_point.py` and `.github/workflows/reproduce.yml`: one headline cell from a clean clone (run 48858717685, about 10 s): six median 86.0 against 87.5, nine 212.0 against 213.0, never shares 1.0% and 17.5% against 0.9% and 17.1%, political failure 19.0% against 18.1%, all inside three standard errors. One operating system and runner only; the headline page on main is still the dry run at x 23.7.

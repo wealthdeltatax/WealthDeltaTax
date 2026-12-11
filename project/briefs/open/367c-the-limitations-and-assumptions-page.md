@@ -1,8 +1,8 @@
 # 367: The limitations and assumptions page that goes with the results
 
-- **Status:** underway (S1 done; S2 after 288c)
-- **Agent:** 3
-- **Needs:** none
+- **Status:** hold; S1 merged (PR 149); S2 after 288c (the author, 2026-12-11)
+- **Agent:** none
+- **Needs:** 288c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-11 (OA-20261211-01 and -02, the author's post-run review)
@@ -44,7 +44,7 @@ None.
 - **Gotchas:** no direction is stated beyond a measured difference; N1, N23 and most rows are "not measured". The 366c sizes are one point, one seed.
 - **Resume:** none.
 - **Not run:** nothing needed; S2 waits for 288c.
-- **State:** underway
+- **State:** hold
 <!-- progress:end -->
 
 ## Change report

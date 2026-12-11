@@ -1,8 +1,8 @@
 # 373: Rebuild the results dashboard around the failure points
 
-- **Status:** underway (S1 and S2 done; S3 after 288c)
-- **Agent:** 4
-- **Needs:** none
+- **Status:** hold; S1 and S2 merged (PR 150); S3 after 288c
+- **Agent:** none
+- **Needs:** 288c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-11 ("more isn't always better, happy to lose unimportant views and condense graphs around the failure points")
@@ -57,7 +57,7 @@ None.
 - **Gotchas:** nothing was run in a browser locally (rule); only `build.py` ran, and `node` parsed the page script.
 - **Resume:** the workflow run.
 - **Not run:** nothing locally beyond `build.py`; the test file and headless check ran on Actions.
-- **State:** underway
+- **State:** hold
 <!-- progress:end -->
 
 ## Change report
