@@ -12,7 +12,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 370c (Pass-or-fail hygiene) | 372c |
 | Agent 3 | 367c (The limitations and assumptions page that…) |  |
-| Agent 4 | free |  |
+| Agent 4 | 373c (Rebuild the results dashboard around the f…) |  |
 | Agent 5 | 288c (The headline baseline run and the headline…) |  |
 | Agent 6 | 368c (A reproduction recipe) |  |
 | OpenAI agent (notes only) | 363r (Reporting severity, not pass or fail, and…) | 369r, 371r |

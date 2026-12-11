@@ -263,12 +263,12 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "370c (Pass-or-fail hygiene), then 372c" },
     { id: "3", name: "Agent 3", note: "367c (The limitations and assumptions page that…)" },
-    { id: "4", name: "Agent 4", note: "" },
+    { id: "4", name: "Agent 4", note: "373c (Rebuild the results dashboard around the f…)" },
     { id: "5", name: "Agent 5", note: "288c (The headline baseline run and the headline…)" },
     { id: "6", name: "Agent 6", note: "368c (A reproduction recipe)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "363r (Reporting severity, not pass or fail, and…), then 369r, 371r" },
-    { id: "E", name: "You · decisions", note: "decisions for 288c, 342c, 363r, 364c, 367c, 368c, 369r, 370c, 371r, 372c" },
-    { id: "G", name: "Held", note: "342c (The selected-effects point and the combine…), then 364c" }
+    { id: "E", name: "You · decisions", note: "decisions for 288c, 342c, 363r, 364c, 367c, 368c, 369r, 370c, 371r, 372c, 373c, 374c" },
+    { id: "G", name: "Held", note: "342c (The selected-effects point and the combine…), then 364c, 374c" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
@@ -283,7 +283,9 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "369r", lane: "O", at: 0, len: 1, st: "ready", t: "The joint income and wealth distribution: what data exists and what the model needs", needs: [], why: "The model approximates income by wealth.", files: "A note on inbox/openai. No repo file otherwise." },
     { id: "370c", lane: "2", at: 0, len: 1, st: "hold", t: "Pass-or-fail hygiene: report, do not fail, where a check asserts a result", needs: [{ id: "288c" }], why: "The author is mapping the space and does not want a check that fails a run for a model result.", files: "tests/model/model_v3/accept.sh, acceptance.md, study scripts…" },
     { id: "371r", lane: "O", at: 0, len: 1, st: "ready", t: "The evidence argument for the selected effects (for 342c)", needs: [], why: "342c runs the author's selected combination of effects once, after 288c.", files: "A note on inbox/openai. No repo file otherwise." },
-    { id: "372c", lane: "2", at: 0, len: 1, st: "hold", t: "The papers bridge note: what the 288c findings change in the papers", needs: [{ id: "288c" }], why: "348c found five claims in the papers that the model contradicts or bounds (the mechanism never fails; SRR at year 3; replacement within a decade of the LRR fill; the growth premium fills the reserve; the working majority gets a stake once the dividend flows).", files: "project/papers-bridge.md (new)." }
+    { id: "372c", lane: "2", at: 0, len: 1, st: "hold", t: "The papers bridge note: what the 288c findings change in the papers", needs: [{ id: "288c" }], why: "348c found five claims in the papers that the model contradicts or bounds (the mechanism never fails; SRR at year 3; replacement within a decade of the LRR fill; the growth premium fills the reserve; the working majority gets a stake once the dividend flows).", files: "project/papers-bridge.md (new)." },
+    { id: "373c", lane: "4", at: 0, len: 3, st: "ready", t: "Rebuild the results dashboard around the failure points", needs: [], why: "The dashboard still shows the household-arm screening (448 points, 200 paths, E0..E3), 26 study tabs and a 12 MB page.", files: "results/dashboard/ (build.py, index.html, glossary.json, rep…" },
+    { id: "374c", lane: "G", at: 0, len: 1, st: "hold", t: "The interactive scenario explorer (levers by outcomes)", needs: [{ id: "288c" }, { id: "373c" }], why: "One explorable chart in three or four dimensions over the levers and the headline outcomes, built on the data contract (`point.json`, `fan.csv`, `ribbons.csv`, `cases.csv`).", files: "results/dashboard/ (a new view), its test." }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -422,7 +424,9 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "369r", "t": "369r: The joint income and wealth distribution", "tag": "decision", "when": "Needed for 369r", "why": "The model approximates income by wealth.", "steps": [], "qs": ["none"], "bar": "369r"},
     {"id": "370c", "t": "370c: Pass-or-fail hygiene", "tag": "decision", "when": "Needed for 370c", "why": "The author is mapping the space and does not want a check that fails a run for a model result.", "steps": [], "qs": ["none"], "bar": "370c"},
     {"id": "371r", "t": "371r: The evidence argument for the selected eff…", "tag": "decision", "when": "Needed for 371r", "why": "342c runs the author's selected combination of effects once, after 288c.", "steps": [], "qs": ["none"], "bar": "371r"},
-    {"id": "372c", "t": "372c: The papers bridge note", "tag": "decision", "when": "Needed for 372c", "why": "348c found five claims in the papers that the model contradicts or bounds (the mechanism never fails; SRR at year 3; replacement within a decade of the LRR fill; the growth premium fills the reserve; the working majority gets a stake once the dividend flows).", "steps": [], "qs": ["none"], "bar": "372c"}
+    {"id": "372c", "t": "372c: The papers bridge note", "tag": "decision", "when": "Needed for 372c", "why": "348c found five claims in the papers that the model contradicts or bounds (the mechanism never fails; SRR at year 3; replacement within a decade of the LRR fill; the growth premium fills the reserve; the working majority gets a stake once the dividend flows).", "steps": [], "qs": ["none"], "bar": "372c"},
+    {"id": "373c", "t": "373c: Rebuild the results dashboard around the f…", "tag": "decision", "when": "Needed for 373c", "why": "The dashboard still shows the household-arm screening (448 points, 200 paths, E0..E3), 26 study tabs and a 12 MB page.", "steps": [], "qs": ["none"], "bar": "373c"},
+    {"id": "374c", "t": "374c: The interactive scenario explorer", "tag": "decision", "when": "Needed for 374c", "why": "One explorable chart in three or four dimensions over the levers and the headline outcomes, built on the data contract (`point.json`, `fan.csv`, `ribbons.csv`, `cases.csv`).", "steps": [], "qs": ["none"], "bar": "374c"}
   // todo:end
   ];
   var TODO_BY_ID = {}, TODO_BY_BAR = {};

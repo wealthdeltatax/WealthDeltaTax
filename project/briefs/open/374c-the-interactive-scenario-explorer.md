@@ -1,0 +1,45 @@
+# 374: The interactive scenario explorer (levers by outcomes)
+
+- **Status:** hold; released by the guru when 288c and 373c S3 are merged and the author has read them
+- **Agent:** none
+- **Needs:** 288c, 373c
+- **Length:** 3
+- **Asks:** none
+- **Author/date:** K. Ogata with the guru, 2026-12-11 ("fixed views for now, plan interactive")
+- **Depends on:** 288c, 373c, 342c (for the effects comparison)
+- **Read:** `project/inbox/from-openai/OA-20261208-12-parallel-coordinates-chart.md`, `OA-20261208-13-288c-interactive-scenario-explorer.md`; `model-specs/lever-register.md`; `project/decisions.md` heading "2026-12-08: the lever register and the presentation data contract"
+
+## Goal
+One explorable chart in three or four dimensions over the levers and the headline outcomes, built on the data contract (`point.json`, `fan.csv`, `ribbons.csv`, `cases.csv`). The reference point is one strong line; each lever's P10 to P90 is a band on its axis; one outcome sets the colour.
+
+## Design
+To settle after 288c: parallel coordinates (OA-20261208-12) against sliders over the swept levers (OA-20261208-13); which outcomes are the axes (political failure, completion year, expected shortfall, peak L); whether a slider may move to a cell the run did not compute (no: only computed cells are selectable, no interpolation). Stages to be written when released.
+
+## Stages
+- S1: to be written when released
+
+## Touches
+`results/dashboard/` (a new view), its test.
+
+## Acceptance criteria
+To be written when released.
+
+## Checks to run
+`python3 project/tools/check_agent_docs.py`
+
+## Out of scope
+Any model change; interpolating between computed cells.
+
+## Open questions
+Parallel coordinates or sliders (settle with the first 288c numbers in hand).
+
+## Implementation notes
+<!-- progress:start -->
+- **Done:** nothing yet.
+- **Next:** none until released.
+- **Decisions:** none.
+- **Gotchas:** none.
+- **Resume:** none.
+- **Not run:** everything.
+- **State:** hold
+<!-- progress:end -->
