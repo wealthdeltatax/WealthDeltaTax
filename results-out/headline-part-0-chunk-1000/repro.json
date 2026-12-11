@@ -1,0 +1,44 @@
+{
+ "359c_row_pace_map_tranche_csv": {
+  "a": "six 87.5 (70-110), never 0.9%; nine 213 (188-244), never 17.1%; political fail 18.1%; gov draw 6.7%",
+  "b": "six 70 (64-80), never 0.0%; nine 186 (172-206), never 0.1%; political fail 0.8%; gov draw 2.8%"
+ },
+ "a": {
+  "gov_draw_paths": 0.014,
+  "horizon": 300,
+  "nine": {
+   "median": 222.0,
+   "never": 0.15300000000000002,
+   "p10": 196.0,
+   "p90": 253.0
+  },
+  "paths": 1000,
+  "paths_with_unpaid_refund": 0.0,
+  "political_failure_share": 0.165,
+  "six": {
+   "median": 96.0,
+   "never": 0.009000000000000008,
+   "p10": 78.0,
+   "p90": 117.0
+  }
+ },
+ "b": {
+  "gov_draw_paths": 0.003,
+  "horizon": 300,
+  "nine": {
+   "median": 194.0,
+   "never": 0.0,
+   "p10": 179.0,
+   "p90": 215.0
+  },
+  "paths": 1000,
+  "paths_with_unpaid_refund": 0.0,
+  "political_failure_share": 0.007,
+  "six": {
+   "median": 78.0,
+   "never": 0.0,
+   "p10": 72.0,
+   "p90": 89.0
+  }
+ }
+}
