@@ -10,6 +10,7 @@ For a reader who has the repository and nothing else. It reproduces one stored r
 | numpy, pyyaml | `numpy==2.5.3 pyyaml==6.0.3` (the cell needs these two and nothing else; the drivers import yaml) | the `pins` input of `study-reusable.yml` |
 | for the tripwire and the model suites | `pytest==9.1.1 openpyxl==3.1.5` on top (the tripwire's pack step imports openpyxl; the workflows also pin `bibtexparser==1.4.3` for the paper tools) | `study-reusable.yml`, `model-checks.yml` (`PIP_PINS`) |
 | numerics flag | `NPY_DISABLE_CPU_FEATURES=X86_V4`, set by the script and by the tripwire if unset | `model/model_v3/numerics.py`; every workflow sets it |
+| system package, tripwire only | `poppler-utils` (`pdftotext`; `sudo apt-get install poppler-utils`); the cell does not need it | the pack step of `project/restructure/move_tripwire.py`; `study-reusable.yml` installs it |
 | git | a shallow clone is enough for the cell; the tripwire's pack step needs the full history (`git fetch --unshallow`) | `project/restructure/move_tripwire.py` |
 | data | all of it is in the repository: `data/input-register/inputs.json`, `data/jst/`, `data/country-packs/`, `data/wid/`, `data/rates/` (nothing is downloaded) | `data/` |
 | time | see "Last test" | |
@@ -74,8 +75,23 @@ Written from the clean-clone test (the workflow `.github/workflows/reproduce.yml
 3. `results/council-scenario/pace-map.md` and `pace_map.csv` give no run id. Entry in `project/brief-suggestions.md`.
 4. `pace_map_tranche.py` says "Actions only": that is the repository's rule for agents (AGENTS.md); an outside reader can run the cell anywhere. Fixed here.
 5. The cell imports yaml and the tripwire's pack step imports openpyxl, but a reader who installs only numpy (the one package the model code names) fails with `No module named 'yaml'` or `'openpyxl'` (run 48856066101, first attempt). Fixed here (the table above and the workflow).
-6. To be completed from the run: see "Last test".
+6. The tripwire's pack step calls `pdftotext` (poppler-utils, an apt package, not a pip one): `FileNotFoundError: 'pdftotext'` on a clean runner (run 48857724259). Fixed here (the table above and the workflow).
+7. Nothing else was missing for the cell: no file, no download, no unpinned data. `numpy` and `pyyaml` are pinned in the workflows, not in a file (entry in `project/brief-suggestions.md`).
 
 ## Last test
 
-To be filled after the run is read.
+**The cell, run 48857724259 (commit 2ccacaa5), a clean shallow checkout and a fresh virtual environment with `numpy==2.5.3 pyyaml==6.0.3` on Python 3.13.18 (GitHub runner, Linux x86-64): reproduced.** About 10 seconds of compute (the job in 27 seconds with the setup), 200 paths, seed 20261118. The log:
+
+```
+measure        this run     stored  difference  tolerance  inside
+six_median         86.0       87.5        -1.5        4.4  yes
+nine_median       212.0      213.0        -1.0        6.1  yes
+six_never          1.0%       0.9%        0.1%       2.1%  yes
+nine_never        17.5%      17.1%        0.4%       8.4%  yes
+political         19.0%      18.1%        0.9%       8.6%  yes
+reproduced: every measure is inside three standard errors
+```
+
+The first attempt (run 48856066101) failed for the missing `yaml`; the cell has not been run with a smaller or larger `--paths`, and not on another operating system or CPU (the numerics flag is set, so the same numbers are expected on x86-64 and not claimed elsewhere).
+
+**The tripwire** (`project/restructure/move_tripwire.py`, a full-history clone): `inputs` 0.0 s and `legacy` 52 to 59 s pass in both attempts; the pack step stopped at the missing `openpyxl` (run 48856066101) and then at the missing `pdftotext` (run 48857724259); the result of the third attempt is below once it is read.

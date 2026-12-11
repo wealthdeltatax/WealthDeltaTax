@@ -61,9 +61,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
-      - name: Fresh environment, only what the recipe lists (numpy, pyyaml, pytest, openpyxl; the first attempt had no openpyxl and stopped in the pack step)
+      - name: Fresh environment, only what the recipe lists (numpy, pyyaml, pytest, openpyxl, and poppler-utils from apt; the first attempt had no openpyxl, the second no pdftotext, both in the pack step)
         run: |
           python -m venv "$RUNNER_TEMP/venv"
+          sudo apt-get install -y --no-install-recommends poppler-utils          # the pack step calls pdftotext (the second attempt, run 48857724259, stopped at FileNotFoundError: 'pdftotext')
           "$RUNNER_TEMP/venv/bin/pip" install "$NUMPY_PIN" "$YAML_PIN" pytest==9.1.1 openpyxl==3.1.5
           "$RUNNER_TEMP/venv/bin/pip" freeze
       - name: The tripwire
