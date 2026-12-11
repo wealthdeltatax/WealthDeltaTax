@@ -1,6 +1,6 @@
 # Reproduce one headline number from the repository alone
 
-For a reader who has the repository and nothing else. It reproduces one stored row of the pace map (359c): the grounded case, situation (a) 1.1% growth, reference pace x 10, N1 tranche levy (1% of GDP), on 200 paths instead of 1,000, and compares the political failure, the six and nine median completion years and the two never-shares with the stored row inside the sampling error. Last tested from a clean clone: see "Last test" at the end.
+For a reader who has the repository and nothing else. It reproduces one stored row of the pace map (359c): the grounded case, situation (a) 1.1% growth, reference pace x 10, N1 tranche levy (1% of GDP), on 200 paths instead of 1,000, and compares the political failure, the six and nine median completion years and the two never-shares with the stored row inside the sampling error. Last tested from a clean clone on 2026-12-11 (runs 48857724259 and 48858717685): reproduced, see "Last test" at the end.
 
 ## What you need
 
@@ -94,4 +94,4 @@ reproduced: every measure is inside three standard errors
 
 The first attempt (run 48856066101) failed for the missing `yaml`; the cell has not been run with a smaller or larger `--paths`, and not on another operating system or CPU (the numerics flag is set, so the same numbers are expected on x86-64 and not claimed elsewhere).
 
-**The tripwire** (`project/restructure/move_tripwire.py`, a full-history clone): `inputs` 0.0 s and `legacy` 52 to 59 s pass in both attempts; the pack step stopped at the missing `openpyxl` (run 48856066101) and then at the missing `pdftotext` (run 48857724259); the result of the third attempt is below once it is read.
+**The tripwire** (`project/restructure/move_tripwire.py`, a full-history clone): `inputs` 0.0 s and `legacy` 52 to 59 s pass in both attempts; the pack step stopped at the missing `openpyxl` (run 48856066101) and then at the missing `pdftotext` (run 48857724259); in run 48858717685 (commit 357adfd5), with `poppler-utils` installed, all four steps passed: `inputs` 0.0 s, `legacy` 51.2 s, `pack` 3.3 s, `evaluation` 16.4 s, `PASS: the tripwire holds` (about 1.5 minutes). The cell of that run gave the same numbers as the second run to the digit (86.0, 212.0, 1.0%, 17.5%, 19.0%), which is what the fixed seed and the numerics flag should give on the same runner type.
