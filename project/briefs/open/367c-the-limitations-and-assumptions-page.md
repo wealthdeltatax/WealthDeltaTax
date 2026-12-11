@@ -1,7 +1,7 @@
 # 367: The limitations and assumptions page that goes with the results
 
 - **Status:** ready (S1 now; S2 after 288c)
-- **Agent:** none
+- **Agent:** 3
 - **Needs:** none
 - **Length:** 2
 - **Asks:** none

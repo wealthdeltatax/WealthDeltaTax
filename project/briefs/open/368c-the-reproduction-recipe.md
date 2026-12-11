@@ -1,7 +1,7 @@
 # 368: A reproduction recipe: one headline number from the repo alone
 
 - **Status:** ready (secondary)
-- **Agent:** none
+- **Agent:** 6
 - **Needs:** none
 - **Length:** 1
 - **Asks:** none

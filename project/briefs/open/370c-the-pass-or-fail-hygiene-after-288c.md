@@ -1,7 +1,7 @@
 # 370: Pass-or-fail hygiene: report, do not fail, where a check asserts a result
 
 - **Status:** hold (after 288c; the author's G46 ruling, 2026-12-11)
-- **Agent:** none
+- **Agent:** 2
 - **Needs:** 288c
 - **Length:** 1
 - **Asks:** none

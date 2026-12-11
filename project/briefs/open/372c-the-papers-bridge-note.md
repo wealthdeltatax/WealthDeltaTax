@@ -1,7 +1,7 @@
 # 372: The papers bridge note: what the 288c findings change in the papers
 
 - **Status:** hold (after 288c and the author's read of it)
-- **Agent:** none
+- **Agent:** 2
 - **Needs:** 288c
 - **Length:** 1
 - **Asks:** none
