@@ -1,6 +1,6 @@
 # 352: Code hygiene from the triage
 
-- **Status:** review (secondary; assigned 2026-12-11)
+- **Status:** done (PR 143 merged 2026-12-11)
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 1
@@ -48,7 +48,7 @@ None.
 - **Gotchas:** the second push failed R9 (line budgets): `waterfall.py` docstring cut to its old two lines, `test_replacement.py` tests merged into one, and the `replacement.py` code budget raised 260 to 270 in `architecture.md` for `rsum` (total row 8,545 to 8,555, equal to the sum of the rows); the first push failed `test_fixture_is_current` (I had edited the generated fixture by hand; fixed by running `make_fixture.py`); no test run locally by rule; the test values were derived by hand and by the order rule; the tripwire holds but does not exercise replacement.
 - **Resume:** none.
 - **Not run:** the model tests, `tests/project`, the lever smoke (on Actions with the PR).
-- **State:** review
+- **State:** done, merged
 <!-- progress:end -->
 
 Change report

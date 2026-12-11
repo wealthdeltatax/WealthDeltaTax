@@ -1,6 +1,6 @@
 # 288: The headline baseline run and the headline table (the numbers the first paper opens with)
 
-- **Status:** hold; released by the guru when 350c, 354c and 356c are merged and the pre-release audit is done (the author wants as few headline runs as possible and accepts the delay)
+- **Status:** hold; S0, S1, the split and the return route are merged (PRs 116, 140, 141, 145); not dispatched; released by the guru after the reproduction check, the severity outputs (S1b) and the go/no-go
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 3

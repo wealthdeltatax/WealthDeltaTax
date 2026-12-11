@@ -12,7 +12,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | free |  |
 | Agent 3 | free |  |
-| Agent 4 | 352c (Code hygiene from the triage) |  |
+| Agent 4 | free |  |
 | Agent 5 | 288c (The headline baseline run and the headline…) |  |
 | Agent 6 | free |  |
 | OpenAI agent (notes only) | 363r (Reporting severity, not pass or fail, and…) |  |
@@ -28,6 +28,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-11: 352c (PR 143), 365c (PR 146) merged and retired; 288c return route, `pace_carry` on, cap label (PR 145) merged, brief open: reproduction check, severity outputs S1b and the go/no-go remain. Gates inventory at `project/gates-inventory.md` (47 gates). OA-20261211-02 recorded.
 - 2026-12-11: 361c (PR 142) merged and retired: `replace_safe` does not repair the cap (political failure 100% in all 32 cells); only `rebate` bounds L and it fails 63 to 100%. Proposal stands: A2 s 6, cap off, L unbounded (stated limit); a safe cap would need a limit on the cut's flow (author design question). 352c (PR 143) next.
 - 2026-12-11: 362c (PR 144) merged and retired: ledger meta fields and seven sizes; sizes provisional until the headline driver reproduces 359c's x 10, N1 row (new release condition on 288c).
 - 2026-12-11: 288c split, run plan, results-branch route (PR 141) merged; brief open, not dispatched. 361c S1 (PR 142) and 352c (PR 143) wait on the line budget; 362c S2 running.

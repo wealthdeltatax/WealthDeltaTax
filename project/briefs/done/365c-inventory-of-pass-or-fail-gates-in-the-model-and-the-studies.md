@@ -1,6 +1,6 @@
 # 365: Inventory of pass or fail gates in the model, the outputs, the studies and the checks
 
-- **Status:** ready (secondary, read-only)
+- **Status:** done (PR 146 merged 2026-12-11)
 - **Agent:** none
 - **Needs:** none
 - **Length:** 1
@@ -43,5 +43,5 @@ None.
 - **Gotchas:** about 150 study folders were searched by pattern (`pass`, `feasib`, `success`, `fail`, `ok`, `TOL`, `75`, thresholds), not read file by file; a one-off gate in a rarely quoted study may be missed, and sibling studies are listed once.
 - **Resume:** done on `code/365-gates-inventory`.
 - **Not run:** nothing needed beyond `check_agent_docs.py` (passed); no study, no model suite (no model code touched).
-- **State:** done, waiting for standard-checks
+- **State:** done, merged
 <!-- progress:end -->
