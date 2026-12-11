@@ -115,6 +115,7 @@ class Scenario(st.Stall):
 st.Stall = Scenario                                                     # patched2 puts `st.Stall` in the model's place for the run
 
 CTX = {}
+TRANCHE = None        # 359c: set by results/council-scenario/pace_map_tranche.py: dict(levy=ctx levy config, theta=function th -> th, net=N, carry=bool); None (the default): the constant levy, every other stage as it was
 
 
 def context(seed, n_draw):
@@ -148,7 +149,9 @@ def core(sit, a, b, council, x, adv='none', levy=LEVY, seed=20261118, n_draw=Non
     ctx, th, gr, gd = context(seed, n_draw or N_ALL)
     set_sit(sit, ctx)
     ctx = headline(sit, ctx)
-    raw = ct.core(ctx, {**th, 'I-D7a': levy}, gr[:, a:b], gd[:, a:b], x, rows=ARGS.horizon, council=dict(council), adv=None if adv == 'none' else adv)
+    if TRANCHE:
+        ctx, th, council = replace(ctx, levy=TRANCHE['levy']), TRANCHE['theta'](th), dict(council, carry=True) if TRANCHE['carry'] else council
+    raw = ct.core(ctx, th if TRANCHE else {**th, 'I-D7a': levy}, gr[:, a:b], gd[:, a:b], x, rows=ARGS.horizon, council=dict(council), adv=None if adv == 'none' else adv)
     return raw, ct.HOOK[0]
 
 
@@ -380,6 +383,8 @@ def map_row(sit, seed, x):
             parts.append(su.bloc(hk.PHI[:YR, sl, a:a + 100], inc[sl], bill, income, w, hw, p0))
         for key in ('share', 'half'):
             row[f'bloc_{key}_{tag}_y30'] = _q(np.concatenate([q[key] for q in parts], axis=1)[YR - 1])
+    if TRANCHE:                                                          # 359c: the levy of the row, the pace carry, and the share of paths where the replacement ever starts
+        row.update(levy='tranche', levy_net=TRANCHE['net'], carry=TRANCHE['carry'], started_share=float((start > 0).mean()))
     row['seconds'] = round(time.time() - t0)
     print('ROW', json.dumps(row), flush=True)
     return row

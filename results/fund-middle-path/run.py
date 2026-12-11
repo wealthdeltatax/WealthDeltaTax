@@ -17,6 +17,8 @@ ap.add_argument('--smoke', action='store_true')
 ap.add_argument('--horizon', type=int, default=300)
 ap.add_argument('--paths', type=int, default=200)
 ap.add_argument('--x', type=float, default=None, help='350c S2: the pace x of the run (the council parameter swept at 5, 10, 20, 30); omitted: the 268c solved x, as the S1 dry run')
+ap.add_argument('--net', type=float, default=3.0, help='359c: the tranche levy N (net, % of GDP); 3, as 350c, by default')
+ap.add_argument('--cells', choices=('all', 'rank'), default='all', help='359c: rank = only the three comparison cells base, A2 s 6 alone, A2 s 6 with the cap flag on')
 ARGS = ap.parse_args()
 SIT = ARGS.stage
 TARGET = {'a': 0.011, 'b': 0.021}                 # 341c line_anchor external: the GDP index plus the situation's growth, as results/line-anchor/run.py
@@ -42,14 +44,16 @@ BORROW_YEARS = (10, 25, 50, 100, 150, 300)
 LEV = json.load(open('model/model_v3/levers.json'))
 GOV = fs.cost({**LEV, 'fund_cost': 'government', 'gov_cost_share': 1.0, 'gov_cost_years': 20, 'gov_cost_floor': 0.0, 'gov_cooperates': True})
 RESERVE_PCT = 0.5
-NET = 3.0
+NET = ARGS.net
 BACKSTOP = wf.regime(dict(promise_regime='backstop', promise_ceiling='unlimited'))
 MID = [dict(a='A2', s=6.0, sb=None, lb=lb, cap='off', fc=c, use=u) for c in (1, 2, 3, 5) for u in ('replace', 'rebate') for lb in (1.0, 2.0, 3.0)]
 COMPARE = [dict(a='A2', s=3.0, sb=None, lb='off', cap='off', fc=None, use=None), dict(a='A2', s=6.0, sb=None, lb='off', cap='off', fc=None, use=None),
            dict(a='A2', s=6.0, sb=None, lb='off', cap='on', fc=None, use=None), dict(a='A2', s=6.0, sb=None, lb=2.0, cap='on', fc=None, use=None)]
 CELLS = COMPARE + MID
+if ARGS.cells == 'rank':
+    CELLS = COMPARE[:3]
 if ARGS.smoke:
-    CELLS = [COMPARE[0], COMPARE[2], MID[0], MID[4]]
+    CELLS = [COMPARE[0], COMPARE[2], MID[0], MID[4]] if ARGS.cells == 'all' else COMPARE[:3]
 ARR = ('gdp_bn', 'payers_pct', 'wbase_gdp', 'wealth_gdp', 'wealth_growth10', 'gdp_growth10', 'gross_gdp', 'rate_on_base', 'A_gdp', 'S_t_gdp', 'L_t_gdp', 'l_part_gdp', 'n_part_gdp', 'delta_in_L_gdp', 'S_gdp', 'L_gdp', 'S_over_t', 'L_over_t', 'stock_gdp')
 
 

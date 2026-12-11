@@ -1,0 +1,96 @@
+# 359c part 1: the pace map under the tranche levy, x by N (results/council-scenario/pace_map_tranche.py). Starts on a push to the brief's branch whose head commit message contains [smoke] (the dry run: one row at 40 paths), [neutral] (the constant-levy check against 356c's stored rows) or [run] (the full map and the neutral check), or by dispatch.
+# Jobs: `neutral` (the driver with --net 0 against the stored pace_map.csv, x 10, situations a and b), `map` (one job per situation, seed, x and N: 1,000 paths, horizon 300, the headline levers, carry on), `tables` (builds pace-map-tranche.md and pace_map_tranche.csv).
+name: council pace map under the tranche levy (359c)
+run-name: code 359c pace-map-tranche ${{ inputs.mode || (contains(github.event.head_commit.message, '[run]') && 'full') || (contains(github.event.head_commit.message, '[neutral]') && 'neutral') || (contains(github.event.head_commit.message, '[smoke]') && 'smoke') || 'idle' }}
+on:
+  push:
+    branches: ['code/359-*']
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'smoke | full | neutral'
+        default: 'smoke'
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: '3.13'
+  NPY_DISABLE_CPU_FEATURES: 'X86_V4'
+  PIP_PINS: 'numpy==2.5.3 pyyaml==6.0.3 pytest==9.1.1 openpyxl==3.1.5 bibtexparser==1.4.3'
+  RUN: results/council-scenario/pace_map_tranche.py
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.m.outputs.mode }}
+    steps:
+      - id: m
+        env:
+          MODE: ${{ inputs.mode || (contains(github.event.head_commit.message, '[run]') && 'full') || (contains(github.event.head_commit.message, '[neutral]') && 'neutral') || (contains(github.event.head_commit.message, '[smoke]') && 'smoke') || 'idle' }}
+        run: echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+
+  neutral:
+    name: 'neutral ${{ matrix.sit }}'
+    needs: plan
+    if: needs.plan.outputs.mode == 'neutral' || needs.plan.outputs.mode == 'full'
+    strategy:
+      fail-fast: false
+      matrix:
+        sit: [a, b]
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '${{ env.PYTHON_VERSION }}'}
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils && pip install $PIP_PINS
+      - run: mkdir -p out && python -I $RUN --sit ${{ matrix.sit }} --seed 20261118 --x 10 --net 0 --out out
+
+  map:
+    name: 'map ${{ matrix.sit }} ${{ matrix.seed }} x ${{ matrix.x }} N ${{ matrix.net }}'
+    needs: plan
+    if: needs.plan.outputs.mode == 'smoke' || needs.plan.outputs.mode == 'full'
+    strategy:
+      fail-fast: false
+      matrix:
+        sit: [a, b]
+        seed: [20261118, 20261125]
+        x: [5, 10, 20, 30]
+        net: [1, 2, 3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: '${{ env.PYTHON_VERSION }}'}
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends poppler-utils && pip install $PIP_PINS
+      - name: 'run (smoke mode: only x 10, N 1, seed 20261118, 40 paths)'
+        run: |
+          if [ "${{ needs.plan.outputs.mode }}" = smoke ]; then
+            [ "${{ matrix.x }}" = 10 ] && [ "${{ matrix.seed }}" = 20261118 ] && [ "${{ matrix.net }}" = 1 ] || { echo "skipped in smoke"; exit 0; }
+            S=--smoke
+          fi
+          mkdir -p out
+          python -I $RUN --sit ${{ matrix.sit }} --seed ${{ matrix.seed }} --x ${{ matrix.x }} --net ${{ matrix.net }} $S --out out
+      - uses: actions/upload-artifact@v4
+        with: {name: 'part-map-${{ matrix.sit }}-${{ matrix.seed }}-${{ matrix.x }}-N${{ matrix.net }}', path: out, if-no-files-found: ignore}
+
+  tables:
+    name: 'tables'
+    needs: map
+    if: always() && needs.map.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '${{ env.PYTHON_VERSION }}'}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'part-map-*', path: rows, merge-multiple: true}
+      - run: python -I results/council-scenario/pace_map_tranche_tables.py rows tables
+      - uses: actions/upload-artifact@v4
+        with: {name: pace-map-tranche-tables, path: tables}
