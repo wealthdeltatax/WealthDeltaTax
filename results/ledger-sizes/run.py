@@ -1,5 +1,5 @@
-"""362c S2: the measured sizes of ledger rows N10, N12, N15, N17, N19, N22, N31 (model-specs/assumptions-ledger.md). ANALYSIS ONLY: nothing under `model/` changes; a row is switched off from this driver where the model has an input for it.
-The setting is the headline's (results/headline/run.py, imported in its dry mode with the horizon and the numeric mode reset: 300 years, the grounded case: tranche levy N1, reference pace x 10, household arm, cohort lines, external anchor,
+"""362c S2, rerun by 366c: the measured sizes of ledger rows N10, N12, N15, N17, N19, N22, N31 (model-specs/assumptions-ledger.md). ANALYSIS ONLY: nothing under `model/` changes; a row is switched off from this driver where the model has an input for it.
+The setting is the headline's (results/headline/run.py, imported in its dry mode with the horizon and the numeric mode reset: 300 years; 366c: the council's own horizon `HM.cs.ARGS.horizon` is reset too and its context cache cleared, 362c reset only `HM.H`, so every cell ran 30-year paths; the grounded case: tranche levy N1, reference pace x 10, household arm, cohort lines, external anchor,
 fund A2 s 6, backstop promise, `incidence_scope: nine`, scenario none), both situations, 1,000 paths of seed 20261118. Variants per situation: default; N10 wealth scale off (I-D4a at its centre: factor 1); N10 payer loss off (I-D5a 0);
 N22 tail pension ceiling off (the cap argument of `arm.line_state` None). Measured as differences against the default: completion year of the six and the nine (median, never share), political failure share, borrowing (paths with a draw),
 payer share at year 30. N12 is not switchable (bookkeeping the identity needs): the default run's counters are its size. N15, N19 and N31 have no input and no counter: the closest bound is computed from the pack or the schedule, or the reason
@@ -27,6 +27,11 @@ from model_v3.runner import arm as A
 
 SEED, N, H = 20261118, (50 if ARGS.smoke else 1000), (30 if ARGS.smoke else 300)
 HM.H, HM.DRY = H, False
+HM.cs.ARGS.horizon = H                                                                              # 366c: the dry import set the council's horizon to 30; its context draws the paths and `core` runs `rows=ARGS.horizon` years
+HM.cs.CTX.clear()                                                                                   # no context built at the dry horizon survives
+REF = {'a': dict(six_median=87.5, six_never=0.9, nine_median=213.0, nine_never=17.1, political=18.1, gov_draw=6.7),    # 359c results/council-scenario/pace_map_tranche.csv, x 10, N 1: the mean of seeds 20261118 and 20261125, 1,000 paths each, 300 years
+       'b': dict(six_median=70.0, six_never=0.0, nine_median=186.0, nine_never=0.1, political=0.8, gov_draw=2.8)}
+TOL_Y, TOL_PT = 5.0, {'a': 3.0, 'b': 1.5}                                                           # years; percentage points (about 2.5 binomial sd of a 1,000-path share at 18% and 5 times that at 0.8%, so the b bound is a fixed floor)
 VARIANTS = ('default', 'N10 wealth scale off', 'N10 payer loss off', 'N22 tail pension ceiling off')
 
 
@@ -74,6 +79,17 @@ def job(j):
                               ledger=fr.ledger_meta(vec(th2['I-D4a']) / ctx0.centre['I-D4a'], 1.0 - vec(th2['I-D5a']) / 100.0, rs, raw.arm['scenario']['income_scale']) if variant == 'default' else None)
 
 
+def repro(cells):
+    """366c: the default cells against 359c's x 10, N 1 row. Medians within TOL_Y years, shares within TOL_PT points (one seed of 1,000 paths against the mean of two). Returns the rows and whether all hold."""
+    rows, ok = {}, True
+    for sit, ref in REF.items():
+        c = cells[f'{sit}|default']
+        got = dict(six_median=c['six']['median'], six_never=100 * c['six']['never'], nine_median=c['nine']['median'], nine_never=100 * c['nine']['never'], political=100 * c['political_failure_share'], gov_draw=100 * c['borrowing_paths'])
+        rows[sit] = {k: dict(got=got[k], ref=ref[k], ok=bool(got[k] is not None and abs(got[k] - ref[k]) <= (TOL_Y if k.endswith('median') else TOL_PT[sit]))) for k in ref}
+        ok = ok and all(v['ok'] for v in rows[sit].values())
+    return rows, ok
+
+
 def static_checks():
     """N15, N19 and N31 from the pack and the schedule, no run: N15 does the floor bind at the headline's threshold; N19 how the return sample is formed; N31 why the schedule has no off position."""
     ctx = HM.cs.context(SEED, HM.cs.N_ALL)[0]
@@ -93,14 +109,17 @@ def static_checks():
 
 def main():
     os.makedirs(ARGS.out, exist_ok=True)
-    jobs = [(s, v) for s in HM.SITS for v in VARIANTS]
-    if ARGS.workers > 1:
-        with mp.get_context('fork').Pool(ARGS.workers, maxtasksperchild=1) as p:
-            res = p.map(job, jobs, chunksize=1)
-    else:
-        res = [job(j) for j in jobs]
+    pool = (lambda jobs: mp.get_context('fork').Pool(ARGS.workers, maxtasksperchild=1).map(job, jobs, chunksize=1)) if ARGS.workers > 1 else (lambda jobs: [job(j) for j in jobs])
     commit = subprocess.run(['git', 'rev-parse', '--short=8', 'HEAD'], capture_output=True, text=True).stdout.strip()
-    out = dict(commit=commit, seed=SEED, paths=N, horizon=H, cells={f'{s}|{v}': d for s, v, d in res}, static=static_checks())
+    res = pool([(s, 'default') for s in HM.SITS])                                                   # stage 1: the reproduction check on the default cells alone
+    cells = {f'{s}|{v}': d for s, v, d in res}
+    rep, ok = repro(cells)
+    print('366c reproduction of 359c x 10, N 1:', json.dumps(rep), flush=True)
+    if not ok and not ARGS.smoke:                                                                   # a smoke run (50 paths, 30 years) is not comparable with 359c
+        json.dump(dict(commit=commit, seed=SEED, paths=N, horizon=H, cells=cells, repro=rep, repro_ok=False), open(f'{ARGS.out}/sizes.json', 'w'), indent=1, default=float)
+        sys.exit('366c: the default does not reproduce 359c x 10, N 1 (see the line above); the variants are not run: tell the guru')
+    res += pool([(s, v) for s in HM.SITS for v in VARIANTS[1:]])
+    out = dict(commit=commit, seed=SEED, paths=N, horizon=H, cells={f'{s}|{v}': d for s, v, d in res}, repro=rep, repro_ok=ok, static=static_checks())
     json.dump(out, open(f'{ARGS.out}/sizes.json', 'w'), indent=1, default=float)
 
 

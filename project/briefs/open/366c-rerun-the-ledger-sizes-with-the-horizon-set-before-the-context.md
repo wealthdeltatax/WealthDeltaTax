@@ -36,11 +36,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
-- **Resume:** none.
-- **Not run:** everything.
-- **State:** ready
+- **Done:** S1 fix in `results/ledger-sizes/run.py`: after the dry import the council's horizon is reset (`HM.cs.ARGS.horizon = 300`, context cache cleared); 362c reset only `HM.H`. The driver now runs the two default cells first, compares them with 359c's x 10, N1 row (medians within 5 years, shares within 3 points a and 1.5 points b) and stops with a message for the guru if they differ; `tables.py` prints the comparison. `results/headline/run.py` and `model/` untouched.
+- **Next:** read the run when the author says; then `report.md` (keep the explanation of the 362c mismatch), the ledger Size column, change report.
+- **Decisions:** no workflow edit (outside Touches): the study is started by `workflow_dispatch` on this branch, so its run name still reads 362c. The reproduction is part of the full run (stage 1 of the driver) and stops it before the variants if it fails; the fund-failure column of 359c is not compared (the headline aggregates give the refund-only share, a different definition).
+- **Gotchas:** the reproduction compares one seed of 1,000 paths with the mean of two seeds; the tolerances are stated in `run.py`.
+- **Resume:** run started, not read (id below).
+- **Not run:** nothing local (Actions only).
+- **State:** S1 pushed, full study dispatched, waiting for the run
 <!-- progress:end -->

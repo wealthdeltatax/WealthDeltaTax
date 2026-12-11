@@ -1,4 +1,4 @@
-"""362c: tables.md from sizes.json (run.py). Usage: python tables.py out"""
+"""362c, rerun by 366c: tables.md from sizes.json (run.py). Usage: python tables.py out"""
 import sys, json
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'out'
 S = json.load(open(f'{OUT}/sizes.json'))
@@ -23,7 +23,11 @@ for s in SIT:
         a, b = num(C[f'{s}|{v}']), num(d0)
         L.append(f'| {v} | ' + ' | '.join('n/a' if x is None or y is None else f'{x - y:+.1f}' for x, y in zip(a, b)) + ' |')
     L.append('')
-L += ['## N12: route-unit rescale counters on the default run', '', '| situation | after a settlement: share of line-years | mean absolute rescale | at a phase opening: share of line-years | mean absolute rescale |', '|---|---|---|---|---|']
+L += ['## 366c: the default against 359c (x 10, N 1; one seed of 1,000 paths against the mean of two seeds)', '', f"Reproduces: {S.get('repro_ok')}. Medians within 5 years, shares within 3 points (a) and 1.5 points (b).", '', '| situation | measure | this run | 359c | within |', '|---|---|---|---|---|']
+for s in SIT:
+    for k, v in S['repro'][s].items():
+        L.append(f"| {NAME[s]} | {k} | {f(v['got'], 1)} | {v['ref']} | {'yes' if v['ok'] else 'NO'} |")
+L += ['', '## N12: route-unit rescale counters on the default run', '', '| situation | after a settlement: share of line-years | mean absolute rescale | at a phase opening: share of line-years | mean absolute rescale |', '|---|---|---|---|---|']
 for s in SIT:
     n = C[f'{s}|default']['ledger']['N12']
     L.append(f"| {NAME[s]} | {100 * n['share_of_line_years']:.3f}% | {n['mean_abs_rescale']:.3g} | {100 * n['opening_share_of_line_years']:.3f}% | {n['opening_mean_abs_rescale']:.3g} |")
