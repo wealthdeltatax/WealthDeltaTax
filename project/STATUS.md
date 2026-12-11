@@ -11,7 +11,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | free |  |
-| Agent 3 | 361c (Fix the fund_cap replace rule) |  |
+| Agent 3 | free |  |
 | Agent 4 | 352c (Code hygiene from the triage) |  |
 | Agent 5 | 288c (The headline baseline run and the headline…) |  |
 | Agent 6 | free |  |
@@ -28,6 +28,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-11: 361c (PR 142) merged and retired: `replace_safe` does not repair the cap (political failure 100% in all 32 cells); only `rebate` bounds L and it fails 63 to 100%. Proposal stands: A2 s 6, cap off, L unbounded (stated limit); a safe cap would need a limit on the cut's flow (author design question). 352c (PR 143) next.
 - 2026-12-11: 362c (PR 144) merged and retired: ledger meta fields and seven sizes; sizes provisional until the headline driver reproduces 359c's x 10, N1 row (new release condition on 288c).
 - 2026-12-11: 288c split, run plan, results-branch route (PR 141) merged; brief open, not dispatched. 361c S1 (PR 142) and 352c (PR 143) wait on the line budget; 362c S2 running.
 - 2026-12-11: 359c (PR 138) merged and retired: x by N map under the tranche levy (political failure at x 20: (a) 69, 57, 47% for N1, N2, N3; (b) 49, 38, 30%); fund proposal A2 s 6 holds at every N. 288c waits only on S1 leftovers and the guru go/no-go.

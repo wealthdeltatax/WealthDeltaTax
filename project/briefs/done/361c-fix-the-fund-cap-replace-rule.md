@@ -1,6 +1,6 @@
 # 361: Fix the `fund_cap` `replace` rule (release that keeps L at n times the new D)
 
-- **Status:** underway (the author told the code role to start it on 2026-12-11, before 288c's first run; it was on hold after that)
+- **Status:** done (PR 142 merged 2026-12-11)
 - **Agent:** 3
 - **Needs:** 288c
 - **Length:** 2
@@ -47,7 +47,7 @@ None.
 - **Gotchas:** the branch got a guru commit (budget total) meanwhile; merged.
 - **Resume:** none.
 - **Not run:** a trace of one `replace_safe` path (the mechanism in the report is read from 360c's trace, not re-measured).
-- **State:** review
+- **State:** done, merged
 <!-- progress:end -->
 
 ## Change report
