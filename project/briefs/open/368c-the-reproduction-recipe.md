@@ -36,11 +36,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
-- **Resume:** none.
-- **Not run:** everything.
-- **State:** ready
+- **Done:** S1 written: `project/tools/reproduce_point.py` (mirrors `pace_map_tranche.py` at 200 paths, compares political failure, six and nine medians from the start of replacement and the never shares with the stored x 10, N1 row, tolerance three standard errors; exit 0 or 1); `.github/workflows/reproduce.yml` (clean checkout, fresh venv with numpy only; second job runs the move tripwire in a fresh venv with numpy, pyyaml, pytest); `project/reproduce.md` (needs, steps, tolerance, checked in against generated, headline-claim table with run ids, missing items); three entries in `project/brief-suggestions.md` (one pin file; per-seed rows of 359c; 356c names no run).
+- **Next:** read the clean-clone run when the author says; fill "Last test" and the missing-items list in `reproduce.md` from its log (runtime, any missing package or file); fix the recipe or add suggestions for each gap; then the change report and the PR.
+- **Decisions:** the script mirrors `pace_map_tranche.py` instead of calling it (that script has only `--smoke`, 40 paths; `results/` is outside Touches); the tolerance is derived from the stored P10 to P90 and the two-seed, 1,000-path mean; the tripwire is a second job so a missing package shows as a failure there.
+- **Gotchas:** no local run (Actions only); the headline claims table lists what is on `main`: the 288c headline run is not stored, the page is a dry run on 268c output.
+- **Resume:** study push run started, not read (id below).
+- **Not run:** the clean-clone test and the tripwire job (started), `check_agent_docs.py` passes.
+- **State:** S1 pushed, clean-clone run started, waiting for the run
 <!-- progress:end -->

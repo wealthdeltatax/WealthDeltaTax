@@ -414,3 +414,24 @@ Entry format, newest at the bottom:
 - Problem: the release X buys a cut whose annual cost is X; the next year L* = n (D + Delta) rises by n X (n 3) while L has fallen by X, so L falls below p L* and is run to 0 by D (a, x 20, c 3, 50 paths: L 74 to 0 in 5 years, political failure 82%). The spec's claim holds only against the pre-cut L*. Not a coding slip; a rule defect. `results/fund-cap-trace/report.md` has the trace and the fix (`X <= (L - c n (D + Delta)) / (1 + c n)`).
 - Suggested lane: g (the rule), then c
 - Status: open
+
+### One pin file for the Python environment
+- Found by: code / 368c, 2026-12-11
+- Where: `.github/workflows/study-reusable.yml` (`pins`), `model-checks.yml` (`PIP_PINS`), `PYTHON_VERSION` in both; nothing in the repository root
+- Problem: the Python version and package pins exist only inside workflow files, so a reader with the repository cannot install the environment without reading YAML; the two workflows carry the same list twice
+- Suggested lane: c
+- Status: open
+
+### Commit the per-seed rows of the 359c pace map
+- Found by: code / 368c, 2026-12-11
+- Where: `results/council-scenario/pace_map_tranche.csv`, `pace-map-tranche.md`
+- Problem: the stored row is the mean of two seeds "rebuilt from the printed tables"; the per-seed rows are the `pace-map-tranche-tables` artifact of run 48660088697, which expires, so the single-seed check of `project/tools/reproduce_point.py` has only the mean (and a spread taken from the P10 to P90 columns) to compare with
+- Suggested lane: c
+- Status: open
+
+### The 356c pace map names no run
+- Found by: code / 368c, 2026-12-11
+- Where: `results/council-scenario/pace-map.md`, `pace_map.csv`
+- Problem: neither file states the Actions run, brief commit or artifact that wrote the numbers (the header gives seeds and paths only), so the headline claim that reads the map cannot be traced to a run id (`project/reproduce.md`, claims table)
+- Suggested lane: c
+- Status: open
