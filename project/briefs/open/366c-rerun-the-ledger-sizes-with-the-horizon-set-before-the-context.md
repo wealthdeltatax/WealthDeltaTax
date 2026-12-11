@@ -40,7 +40,7 @@ None.
 - **Next:** read the rerun when the author says; then `report.md`, ledger Size column, change report.
 - **Decisions:** no workflow edit (outside Touches): dispatched on this branch, run name reads 362c. Fund failure is not compared (different definition).
 - **Gotchas:** one seed of 1,000 paths against the mean of two; the tolerances (5 years, 3 and 1.5 points) are in `run.py`.
-- **Resume:** run 2 started, not read.
+- **Resume:** run 48776012631 (commit 0f8c2522) started, not read; read it when the author says.
 - **Not run:** nothing local.
 - **State:** rerun dispatched, waiting for the run
 <!-- progress:end -->
