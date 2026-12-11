@@ -2,6 +2,9 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-11: predictions for the 288c run
+- `results/headline/predictions.md`: a hypothesis (the pace x decides almost everything; N second; the fund third; L unbounded; the share of failed paths overstates the typical shortfall) and 17 numbered, falsifiable predictions with basis, confidence and the result that would falsify, written before the run was read. The agent marks each held or failed in the run record.
+
 ## 2026-12-11: 288c S1b and 366c merged; go for the 288c run
 - 366c (agent 6, PR 148): the ledger sizes rerun at 300 years. Defaults reproduce 359c's x 10, N1 row once the medians are counted in years from the start (88.0, 214.0 a; 70.0, 186.5 b); political failure 16.5% (a), 0.7% (b); the draw share 1.4% and 0.3% (359c's rows are the base fund). The seven sizes in the ledger are replaced (N17 and N31 not measured).
 - 288c S1b (agent 5, PR 147): plan constants measured (55 s a weight; about 71 minutes a part on 4 cores, 5.0 times headroom); `dC_plan` recorded (one model key): the stock identity is exact (largest residual 2.4e-13 % of GDP); severity outputs for the 32 grid and point cases (`headline.json` `severity`, `completion.csv`, `shortfall_fan.csv`, section 2b of `tables.md`); net effective rate by band (M2b) and the completion shares; reproduction run 48774666899. Guru go/no-go written in the 288c brief: GO, with the labelling conditions and accepted limits there.
