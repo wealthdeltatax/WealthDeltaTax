@@ -1,797 +1,92 @@
 {
- "75% line": {
-  "definition": "The closure test: the fund-closed share must be at least 75%. Drawn on the fund-closed chart only, never on political failure.",
-  "name": "the 75% line",
-  "ref": "model-specs/swf-redesign.md section 11"
- },
- "A": {
-  "definition": "A pound amount a year (real) that sizes the reserves: S* = s A, the cap is (s + l) A. Tied to net receipts.",
-  "name": "reserve unit A",
-  "ref": "model-specs/swf-redesign.md section 2"
- },
- "A1": {
-  "definition": "An adverse scenario: wealth growth is zero in years 30 to 49 (every class gain and the fund's asset return are zero).",
-  "name": "A1, zero-growth stall",
-  "ref": "results/council-two/report.md (253c)"
- },
- "A2": {
-  "definition": "An adverse scenario: a one-off 30% fall in the value of every class and of the fund's assets in year 40.",
-  "name": "A2, valuation fall",
-  "ref": "results/council-two/report.md (253c)"
- },
- "A3": {
-  "definition": "An adverse scenario: wealth growth of 0.5% a year from year 20 to year 59, a 40-year slow stall (256c). Not yet in the data on these tabs.",
-  "name": "A3, slow stall",
-  "ref": "project/briefs/open/256c-a-council-tuned-to-a-long-wealth-stall.md"
- },
- "A4": {
-  "definition": "An adverse scenario: two 20% valuation falls, in years 30 and 60 (256c). Not yet in the data on these tabs.",
-  "name": "A4, two valuation falls",
-  "ref": "project/briefs/open/256c-a-council-tuned-to-a-long-wealth-stall.md"
- },
- "CK1": {
-  "definition": "A test of the model, not an output: a fixed sinusoidal return path by amplitude, read through P1, P3 and P7b.",
-  "name": "Synthetic cyclical stress test (fixed sinusoidal return path, by amplitude)",
-  "ref": "model-specs/outputs.yml CK1; model-specs/metrics.md P1, P3 and P7b"
- },
- "D": {
-  "definition": "Receipts forgone each year from taxes already replaced (M1d). It is a negative part of the net fiscal effect M1.",
-  "name": "replaced revenue D",
-  "ref": "model-specs/metrics.md M1"
- },
- "D5_n10_m8": {
-  "definition": "The stall detector that holds the cuts when 8 of the last 10 yearly five-year wealth-growth readings are below 0.5%. The best detector of 272c: the hold is on in 13% of no-stall path-years.",
-  "name": "D5_n10_m8",
-  "ref": "results/stall-detector/report.md"
- },
- "DH1a": {
-  "definition": "UK top wealth shares: the share held by the top 1 and the top 10 per cent, latest year with its range. A fact from the data, not a model result.",
-  "name": "UK top wealth shares, latest year with its range",
-  "ref": "model-specs/outputs.yml DH1a"
- },
- "DH1b": {
-  "definition": "UK tax receipts by line as a share of GDP. A fact from the data pack, not a model result.",
-  "name": "UK tax receipts by line",
-  "ref": "model-specs/outputs.yml DH1b"
- },
- "DH1c": {
-  "definition": "The tax bill of people who do not pay the tax, by income decile: one value per decile. A fact from the data pack, not a model result.",
-  "name": "Tax bill of non-payers by income decile",
-  "ref": "model-specs/outputs.yml DH1c"
- },
- "E0": {
-  "definition": "Surplus above target stays in L; only the planned cut is made.",
-  "name": "no extra cut (E0)",
-  "ref": "model-specs/swf-redesign.md section 6"
- },
- "E1": {
-  "definition": "All surplus above the cap is turned into a further permanent cut. Shown as a limit case, not central.",
-  "name": "extra cut: all surplus (E1, limit case)",
-  "ref": "model-specs/swf-redesign.md section 5 and 6"
- },
- "E2": {
-  "definition": "The extra cut is the trailing five-year mean of the surplus.",
-  "name": "extra cut: five-year mean (E2)",
-  "ref": "model-specs/swf-redesign.md section 6"
- },
- "E3": {
-  "definition": "The surplus is used for an extra cut only if L would still meet its new target afterwards.",
-  "name": "extra cut: only if L stays at target (E3)",
-  "ref": "model-specs/swf-redesign.md section 6"
- },
- "FR1": {
-  "definition": "Funding-ratio rule FR1: a step is taken when the cover of committed replacement (long reserve plus expected receipts, over 10 years, against committed replacement) is at least 1.2; otherwise held. It behaves like G1.",
-  "name": "FR1, funding ratio over 10 years",
-  "ref": "results/funding-ratio/report.md (263c)"
- },
- "FR2": {
-  "definition": "Funding-ratio rule FR2: as FR1 over 20 years, margin 1.2.",
-  "name": "FR2, funding ratio over 20 years",
-  "ref": "results/funding-ratio/report.md (263c)"
- },
- "FR3": {
-  "definition": "Funding-ratio rule FR3: as FR2 with margin 1.5. With FR4 it reaches zero fund failure at x 3 in A1 and A2, at a cost in the tail.",
-  "name": "FR3, funding ratio with margin 1.5",
-  "ref": "results/funding-ratio/report.md (263c)"
- },
- "FR4": {
-  "definition": "Funding-ratio rule FR4: as FR2 with expected growth cut by one standard deviation of the trailing growth.",
-  "name": "FR4, funding ratio with a growth haircut",
-  "ref": "results/funding-ratio/report.md (263c)"
- },
- "FR5": {
-  "definition": "Funding-ratio rule FR5: FR2 together with the pace governor G1.",
-  "name": "FR5, funding ratio with G1",
-  "ref": "results/funding-ratio/report.md (263c)"
- },
- "G1": {
-  "definition": "A council rule: the step is scaled by g in 0 to 1, with g = 1 only when L over L* is at least 1.5 and the forecast of L three years ahead stays above p times L*; g rises back by 0.25 a year. It only slows or stops.",
-  "name": "G1, pace governor",
-  "ref": "results/council-two/report.md (253c)"
- },
- "G2": {
-  "definition": "A council rule: pause when L over L* has fallen for k years running and is under 1.5, and resume after k years of rising (k of 2 or 3).",
-  "name": "G2, slope rule",
-  "ref": "results/council-two/report.md (253c)"
- },
- "G3": {
-  "definition": "A council rule: when the forecast of L falls below 0.9 L*, the reserve target is raised (n from 3 to 5 and p from 0.75 to 0.9) until L over L* reaches 1.5.",
-  "name": "G3, stronger target",
-  "ref": "results/council-two/report.md (253c)"
- },
- "G4": {
-  "definition": "A council rule: the surplus above three times L* is paid out as extra replacement. It is the limit case E1 in effect: success falls to about zero and the fund fails on 10 to 17% of paths. Not a designed rule.",
-  "name": "G4, release the surplus",
-  "ref": "results/council-two/report.md (253c)"
- },
- "G5": {
-  "definition": "G1 plus the 249c rate rule limited to L over L* above 3: the wealth-tax rate factor mu falls by 2% after three years above 3, with a floor of 0.25. Run at x of 3, 5 and 8 only.",
-  "name": "G5, G1 and a rate rule",
-  "ref": "results/council-two/report.md (253c); results/council-rule/report.md (249c)"
- },
- "GDP index": {
-  "definition": "Real GDP relative to year 1; the same on every point of an arm (one seed).",
-  "name": "GDP index",
-  "ref": "model-specs/metrics.md M1"
- },
  "L": {
-  "definition": "The fund's second line: backs S when S is empty, absorbs the cost of tax cuts already made and lets the planned cut go ahead when revenue is short.",
+  "definition": "The fund second line: backs the short reserve S, absorbs the cost of tax cuts already made and lets the planned cut go ahead when revenue is short. Shown as a percentage of GDP.",
   "name": "long reserve L",
   "ref": "model-specs/swf-redesign.md section 4"
  },
- "L below target": {
-  "definition": "L is below its target L* at year end. L backs S and protects committed replacement, so it is a warning, not a failure.",
-  "name": "L below target",
-  "ref": "model-specs/swf-redesign.md section 3"
- },
- "L draws": {
-  "definition": "What the long reserve pays out in the year, split by use: refunds, topping up the short reserve, committed replacement, and the plan. Median over the paths, real £bn.",
-  "name": "long-reserve draws, by use",
-  "ref": "results/screening/report_series3.md"
- },
- "L*": {
-  "definition": "The target of L: the larger of 3 A and n times (revenue already replaced plus the next planned step).",
-  "name": "long-reserve target L*",
-  "ref": "model-specs/swf-redesign.md section 4"
- },
- "M1": {
-  "definition": "Government revenue, net: M1 = M1a + M1b + M1c - M1d, as a percentage of GDP.",
-  "name": "net fiscal effect M1",
-  "ref": "model-specs/metrics.md M1"
- },
- "M15b": {
-  "definition": "Refunds the short reserve would owe in the first years without the cap, minus refunds with it, in per cent of GDP (transition horizon).",
-  "name": "liquidity timing of the cap (M15b)",
-  "ref": "model-specs/metrics.md M15b"
- },
- "M1a": {
-  "definition": "Individual wealth tax paid minus refunds paid.",
-  "name": "wealth tax, net of refunds (M1a)",
-  "ref": "model-specs/metrics.md M1"
- },
- "M1b": {
-  "definition": "The corporate levy.",
-  "name": "corporate levy (M1b)",
-  "ref": "model-specs/metrics.md M1"
- },
- "M1c": {
-  "definition": "Fund income minus fund retention.",
-  "name": "fund income (M1c)",
-  "ref": "model-specs/metrics.md M1"
- },
- "M1d": {
-  "definition": "The receipts forgone from the taxes already replaced, summed over those taxes. Shown as a negative part; the same series as D.",
-  "name": "replaced receipts (M1d)",
-  "ref": "model-specs/metrics.md M1"
- },
- "M2": {
-  "definition": "Revenue-weighted mean over payers of the net wealth tax of the year divided by the payer's net wealth at the start of the year, in life (death flows left out), in per cent a year.",
-  "name": "taxpayer burden, share of wealth (M2)",
-  "ref": "model-specs/metrics.md M2"
- },
- "M2b": {
-  "definition": "The net wealth tax of the year divided by the payer's income, by wealth band. The run reports the share of payers whose tax exceeds 5, 10 or 20 per cent of income, in per cent of payers.",
-  "name": "taxpayer cash-flow burden, share of income (M2b)",
-  "ref": "model-specs/metrics.md M2b"
- },
- "M7": {
-  "definition": "(Net(alpha) minus Net(1)) over TW(1): the net tax over the horizon at declaration ratio alpha against honest declaration, over the tax wealth change at honest declaration, in percentage points. The file gives a point and a lo to hi range.",
-  "name": "tolerant-zone measure (M7)",
-  "ref": "model-specs/metrics.md M7"
- },
- "M7c": {
-  "definition": "M7 at each declaration ratio on a grid from 0.5 to 5, in percentage points; the point and the lo to hi range as the file gives them.",
-  "name": "declaration curve (M7c)",
-  "ref": "model-specs/metrics.md M7c"
- },
- "M7d": {
-  "definition": "(Refunds at honest declaration minus refunds at declaration ratio alpha) over TW(1): the part of M7c that is refunds forgone because declared wealth is understated, in percentage points.",
-  "name": "lost refund protection (M7d)",
-  "ref": "model-specs/metrics.md M7d"
- },
- "O1": {
-  "definition": "Net revenue the state keeps from the tax, as a share of GDP: the individual tax net of refunds, the corporate levy and fund income, less the receipts of the retired taxes (M1 and its parts).",
-  "name": "Government revenue, net fiscal effect",
-  "ref": "model-specs/outputs.yml O1; model-specs/metrics.md M1"
- },
- "O1a": {
-  "definition": "The individual wealth tax paid, net of the refunds paid in loss years, as a share of GDP (M1a).",
-  "name": "Individual WDT net of refunds",
-  "ref": "model-specs/outputs.yml O1a; model-specs/metrics.md M1a"
- },
- "O1b": {
-  "definition": "The corporate levy, collected in profitable years only, as a share of GDP; kept as its own line (M1b).",
-  "name": "Corporate levy (own line)",
-  "ref": "model-specs/outputs.yml O1b; model-specs/metrics.md M1b"
- },
- "O1c": {
-  "definition": "Fund investment income less the growth the fund keeps in its reserves, as a share of GDP (M1c).",
-  "name": "Fund income net of retention",
-  "ref": "model-specs/outputs.yml O1c; model-specs/metrics.md M1c"
- },
- "O1d": {
-  "definition": "The receipts the state gives up for each retired tax, one line per tax (corporation tax, council tax, business rates, capital gains tax, inheritance tax, stamp duties), as a share of GDP (M1e).",
-  "name": "Receipts of retired taxes, one line per tax",
-  "ref": "model-specs/outputs.yml O1d; model-specs/metrics.md M1e"
- },
- "O1e": {
-  "definition": "The mean real return a year at which net revenue (M1) would be zero; a point with its range (M1f).",
-  "name": "Break-even mean return: the return at which net revenue is zero",
-  "ref": "model-specs/outputs.yml O1e; model-specs/metrics.md M1f"
- },
- "O1f": {
-  "definition": "The share of simulated paths in which net revenue (M1) is below zero in the reported year (M1g).",
-  "name": "Share of paths with negative net revenue",
-  "ref": "model-specs/outputs.yml O1f; model-specs/metrics.md M1g"
- },
- "O2": {
-  "definition": "Burden in life: the tax a payer pays in a year as a share of their wealth, averaged over payers weighted by tax, for each wealth band; death flows are left out (M2).",
-  "name": "Taxpayer burden in life, share of wealth",
-  "ref": "model-specs/outputs.yml O2; model-specs/metrics.md M2"
- },
- "O2b": {
-  "definition": "The share of payers whose tax is above a cutoff share of their income (5, 10 or 20 per cent), by wealth band (M2b).",
-  "name": "Taxpayer cash-flow burden, share of income",
-  "ref": "model-specs/outputs.yml O2b; model-specs/metrics.md M2b"
- },
- "O2c": {
-  "definition": "The share of payers whose tax is above a cutoff share (25, 50 or 100 per cent) of their liquid assets: cash, deposits and listed holdings, by wealth band (M2c).",
-  "name": "Taxpayer cash-flow burden, share of liquid assets",
-  "ref": "model-specs/outputs.yml O2c; model-specs/metrics.md M2c"
- },
- "O2d": {
-  "definition": "The same burden with the settlement at death counted as well as the tax paid in life (M2d).",
-  "name": "Taxpayer burden including settlement at death, share of wealth",
-  "ref": "model-specs/outputs.yml O2d; model-specs/metrics.md M2d"
- },
- "O3": {
-  "definition": "The present value of the tax a payer pays over a lifetime divided by the present value of their gains: a lifetime rate on gains (M3).",
-  "name": "Taxpayer burden, gain-weighted lifetime rate",
-  "ref": "model-specs/outputs.yml O3; model-specs/metrics.md M3"
- },
- "O4a": {
-  "definition": "How much people who do not pay the tax save on their own tax bill, as a share of the bill they pay today, by income decile (M4a).",
-  "name": "Non-payer savings, share of tax bill",
-  "ref": "model-specs/outputs.yml O4a; model-specs/metrics.md M4a"
- },
- "O4b": {
-  "definition": "The same saving as a share of the non-payer's income, by income decile (M4b).",
-  "name": "Non-payer savings, share of income",
-  "ref": "model-specs/outputs.yml O4b; model-specs/metrics.md M4b"
- },
- "O5": {
-  "definition": "The burden under each of five suggested wealth taxes on the same people, and its difference from this tax (M5).",
-  "name": "Burden against suggested wealth taxes",
-  "ref": "model-specs/outputs.yml O5; model-specs/metrics.md M5"
- },
- "O6": {
-  "definition": "The burden of today's capital gains tax and inheritance tax (both retired) on the same payers, set beside this tax, by wealth band (M6).",
-  "name": "Burden against today's income tax, CGT and IHT",
-  "ref": "model-specs/outputs.yml O6; model-specs/metrics.md M6"
- },
- "O7": {
-  "definition": "The tolerant zone: the range of declaration ratios in which the outcome stays within 2 percentage points of honest declaration (M7). The cells hold declaration ratios (honest declaration is 1), although the manifest gives the unit as percentage points.",
-  "name": "Tolerant zone (C.1 over TW(1))",
-  "ref": "model-specs/outputs.yml O7; model-specs/metrics.md M7"
- },
- "O8": {
-  "definition": "The burden and the non-payer saving if the same net revenue is raised by a reform inside the existing system (a property tax or a gains tax), on the same people (M8).",
-  "name": "Reform-in-place benchmark (same revenue, same people)",
-  "ref": "model-specs/outputs.yml O8; model-specs/metrics.md M8"
- },
- "OB1": {
-  "definition": "Payers, entries, exits and the fall-through refund volume, by wealth threshold (B1).",
-  "name": "Payers, entries, exits and fall-through refund volume, by threshold",
-  "ref": "model-specs/outputs.yml OB1; model-specs/metrics.md B1a to B1d"
- },
- "OD1": {
-  "definition": "The declaration curve: the tolerant-zone measure at each declaration ratio (M7c), and the refund protection lost (M7d).",
-  "name": "Declaration curve across alpha (C.1 over TW(1), refund protection lost)",
-  "ref": "model-specs/outputs.yml OD1; model-specs/metrics.md M7c and M7d"
- },
- "OF1": {
-  "definition": "The feasibility map over the schedule family: the closure share, the burden (M2) and the saving (M4a) at each grid schedule (F1).",
-  "name": "Feasibility map over the schedule family (closure share, M2 and M4a at each point)",
-  "ref": "model-specs/outputs.yml OF1; model-specs/metrics.md F1"
- },
- "OH1b": {
-  "definition": "The lifetime rate on gains that payers would pay under today's taxes, by wealth band (M3 under today's system).",
-  "name": "Lifetime rate on gains under today's taxes (M3-today and M3-all-tax) for payers",
-  "ref": "model-specs/outputs.yml OH1b; model-specs/metrics.md M3"
- },
- "OH1b2": {
-  "definition": "The average income tax and employee NICs rate of a median full-time worker, today; set beside OH1b (M11).",
-  "name": "Median worker's average income tax and NICs rate",
-  "ref": "model-specs/outputs.yml OH1b2; model-specs/metrics.md M11"
- },
- "OH1c": {
-  "definition": "The share of lifetime gains that escape tax today, by cause (deferred and uplifted at death, or exempt by law) and wealth band (M12).",
-  "name": "Share of lifetime gains that escape tax today, by cause",
-  "ref": "model-specs/outputs.yml OH1c; model-specs/metrics.md M12"
- },
- "OL1": {
-  "definition": "The non-payer's saving in pounds a month for a reference worker, a view of O4b (M4c).",
-  "name": "Non-payer saving in pounds per month for a reference worker (view of O4b)",
-  "ref": "model-specs/outputs.yml OL1; model-specs/metrics.md M4c"
- },
- "OM1": {
-  "definition": "Net revenue after migration: net revenue (M1) less the income tax, NICs and VAT lost from people who leave (M9).",
-  "name": "Net fiscal effect after migration (M1 less income tax, NICs and VAT lost from leavers)",
-  "ref": "model-specs/outputs.yml OM1; model-specs/metrics.md M9"
- },
- "OP1": {
-  "definition": "The number of years until the short and the long reserve reach their targets (P1).",
-  "name": "Reserve fill years",
-  "ref": "model-specs/outputs.yml OP1; model-specs/metrics.md P1"
- },
- "OP10": {
-  "definition": "Fund failure: the share of paths with no refund or operating cost left unpaid, the share with a year of empty short reserve, and the size and year of what went unpaid (P10). Exists only with the waterfall switch on.",
-  "name": "Fund failure: refunds and operating costs left unpaid",
-  "ref": "model-specs/outputs.yml OP10; model-specs/metrics.md P10"
- },
- "OP11": {
-  "definition": "Political failure: the share of paths with no committed replacement left unmet, the size of the shortfall and the years it lasts (P11). Exists only with the replacement switch on.",
-  "name": "Political failure: committed replacement left unmet",
-  "ref": "model-specs/outputs.yml OP11; model-specs/metrics.md P11"
- },
- "OP12": {
-  "definition": "Paused years: the years in which new cuts pause, and the longest pause (P12). Exists only with the replacement switch on.",
-  "name": "Paused years and the longest pause",
-  "ref": "model-specs/outputs.yml OP12; model-specs/metrics.md P12"
- },
- "OP13": {
-  "definition": "Long reserve backstop draws, and the years the long reserve is below its target (P13). Exists only with the waterfall switch on.",
-  "name": "Long reserve backstop draws and years below target",
-  "ref": "model-specs/outputs.yml OP13; model-specs/metrics.md P13"
- },
- "OP3": {
-  "definition": "Retired-tax receipts that were not replaced, added up over the years, in per cent of GDP; zero if staged retirement always held (P3).",
-  "name": "Cumulative shortfall (proof of staged retirement)",
-  "ref": "model-specs/outputs.yml OP3; model-specs/metrics.md P3"
- },
- "OP4": {
-  "definition": "Long-term net revenue divided by short-term net revenue, a plain ratio (P4).",
-  "name": "Sustainability: long-term over short-term revenue",
-  "ref": "model-specs/outputs.yml OP4; model-specs/metrics.md P4"
- },
- "OP5": {
-  "definition": "The year in which each of the six taxes is retired, one line per tax (P5).",
-  "name": "Year each retired tax is retired",
-  "ref": "model-specs/outputs.yml OP5; model-specs/metrics.md P5"
- },
- "OP6": {
-  "definition": "The fund's assets as a share of GDP at years 10, 25, 50 and 100 (P6).",
-  "name": "Public wealth path (fund assets, % of GDP at years 10, 25, 50, 100)",
-  "ref": "model-specs/outputs.yml OP6; model-specs/metrics.md P6"
- },
- "OP8": {
-  "definition": "Replacement time: the year a share (half, 90 per cent, all) of a tax group has been replaced (P8). Exists only with the replacement switch on.",
-  "name": "Replacement time: year a share of a tax group is replaced",
-  "ref": "model-specs/outputs.yml OP8; model-specs/metrics.md P8"
- },
- "OP9": {
-  "definition": "The fill period of the short reserve, the long reserve and both (P9). Exists only with the waterfall switch on.",
-  "name": "Fill period of the short reserve, the long reserve and both",
-  "ref": "model-specs/outputs.yml OP9; model-specs/metrics.md P9"
- },
- "OR1": {
-  "definition": "Reserve solvency: the share of paths in which the long reserve reaches zero, and its minimum cover (P7).",
-  "name": "Reserve solvency: share of paths where the long reserve reaches zero, and minimum cover",
-  "ref": "model-specs/outputs.yml OR1; model-specs/metrics.md P7a and P7b"
- },
- "OS1": {
-  "definition": "How the results move when the retired property taxes are capitalised into house prices, on against off: net revenue, burden and the payer count (S1).",
-  "name": "Capitalisation of retired property taxes (on against off)",
-  "ref": "model-specs/outputs.yml OS1; model-specs/metrics.md S1"
- },
- "OT1": {
-  "definition": "The tornado: the swing in four headlines (M1, M2, M4a and M3) when one input at a time is moved to its low and high value (T1).",
-  "name": "Tornado: one input at a time, low and high, on M1, M2, M4a and M3",
-  "ref": "model-specs/outputs.yml OT1; model-specs/metrics.md T1"
- },
- "OW1": {
-  "definition": "The welfare cost of four tax systems at equal revenue (this tax, income tax with capital gains tax, a stock wealth tax, a consumption tax), by wealth band (M13).",
-  "name": "Certainty-equivalent welfare of the tax systems at equal revenue (WDT, income tax and CGT, stock wealth tax, consumption tax)",
-  "ref": "model-specs/outputs.yml OW1; model-specs/metrics.md M13"
- },
- "OW2": {
-  "definition": "The welfare cost of capital gains tax locking people into assets, by embedded gain and holding period (M14).",
-  "name": "CGT lock-in welfare cost",
-  "ref": "model-specs/outputs.yml OW2; model-specs/metrics.md M14"
- },
- "OW3": {
-  "definition": "How often the contribution envelope binds for payers (M15a), and the liquidity timing of the cap for the fund (M15b), by wealth band.",
-  "name": "Contribution envelope binding",
-  "ref": "model-specs/outputs.yml OW3; model-specs/metrics.md M15a and M15b"
- },
- "P0": {
-  "definition": "The case with no council: the schedule runs as set and nothing decides on forecasts.",
-  "name": "P0, passive",
-  "ref": "results/council-two/report.md (253c)"
- },
- "P14a": {
-  "definition": "Per path, the number of years in which committed replacement goes unmet; shown as p10, median and p90 over the paths that fail politically.",
-  "name": "P14a, unmet years",
-  "ref": "model-specs/metrics.md P14a"
- },
- "P14b": {
-  "definition": "Per path, the share of committed replacement left unmet over the 100 years; p10, median and p90 over failing paths.",
-  "name": "P14b, unmet share",
-  "ref": "model-specs/metrics.md P14b"
- },
- "P14c": {
-  "definition": "Per path, the sum over years of the unmet replacement as a percent of GDP (percent of GDP-years); p10, median and p90 over failing paths.",
-  "name": "P14c, cumulative shortfall",
-  "ref": "model-specs/metrics.md P14c"
- },
- "P14d": {
-  "definition": "Per path, the first year with unmet replacement and the share of years 71 to 100 unmet; p10, median and p90 over failing paths.",
-  "name": "P14d, timing of the shortfall",
-  "ref": "model-specs/metrics.md P14d"
- },
- "P6": {
-  "definition": "The fund's assets as a share of GDP at years 10, 25, 50 and 100.",
-  "name": "public wealth P6",
-  "ref": "model-specs/metrics.md P6"
- },
- "S": {
-  "definition": "The fund's first line: pays refunds only, is never diverted. Its target S* is a multiple of the reserve unit A.",
-  "name": "short reserve S",
-  "ref": "model-specs/swf-redesign.md section 3"
- },
- "S1": {
-  "definition": "Stall rule S1: the five-year growth of payer wealth over GDP (three-year ends) below 0.5% holds every new step and raises the plan length n from 3 to 4; it resumes after growth above 1% for 3 years running.",
-  "name": "S1, stall detector",
-  "ref": "results/council-stall/stall.py (256c)"
- },
- "S2": {
-  "definition": "Stall rule S2: net receipts over GDP less revenue replaced have fallen for 3 years running and the long reserve is under 1.5 times its target: hold; resume after a rise for 2 years running.",
-  "name": "S2, receipts slope",
-  "ref": "results/council-stall/stall.py (256c)"
- },
- "S3": {
-  "definition": "Stall rule S3: during a stall new cuts stop and phase two stays frozen until 5 years after the stall has cleared, so phase one is released first. The brief's change to the waterfall's draw order is not implemented.",
-  "name": "S3, reserve first",
-  "ref": "results/council-stall/stall.py (256c)"
- },
- "S4": {
-  "definition": "Stall rule S4: G1 together with S1 and S3. The only stall rule run at 1,000 paths.",
-  "name": "S4",
-  "ref": "results/council-stall/stall.py (256c)"
- },
- "S5": {
-  "definition": "Stall rule S5: the step is x times a factor f that halves each year growth is below 0.5% and doubles back each year it is not, never above 1.",
-  "name": "S5, smoothed pace",
-  "ref": "results/council-stall/stall.py (256c)"
- },
- "T(q)": {
-  "definition": "The first year in which the share q of a group of taxes (the six, or all nine), weighted by receipts, has been replaced. Median with p10 to p90 over the paths that reach it.",
-  "name": "replacement time T(q)",
-  "ref": "model-specs/swf-redesign.md section 9; model-specs/metrics.md P8"
- },
- "WFR": {
-  "definition": "Paper 19: it compares the taxpayer's welfare cost of the WDT with other tax systems at equal expected revenue. 259c rebuilt its numbers from first principles in a stand-alone one-asset model.",
-  "name": "WFR, the taxpayer welfare paper",
-  "ref": "results/welfare-check/report.md (259c)"
+ "N": {
+  "definition": "The net rate of the corporate-levy tranche, in per cent of GDP (1, 2 or 3 as run). The tranche size K is N divided by the net rate per unit of K.",
+  "name": "net levy N",
+  "ref": "results/council-scenario/pace-map-tranche.md"
  },
  "all nine": {
-  "definition": "The six taxes plus income tax, NICs and VAT, which are replaced in a second phase once the six are done.",
+  "definition": "The six taxes plus income tax, NICs and VAT, replaced in a second phase once the six are done.",
   "name": "all nine taxes",
   "ref": "model-specs/swf-redesign.md section 6"
  },
- "backstop draw": {
-  "definition": "The amount L pays for refunds that exceed S, as a percentage of GDP.",
-  "name": "L backstop draw",
-  "ref": "model-specs/swf-redesign.md section 3; model-specs/metrics.md P13"
- },
- "below target": {
-  "definition": "Share of paths in which a reserve is below its target in the year (or, for the empty line, at zero). The targets are S* for the short reserve and L* for the long reserve.",
-  "name": "share of paths below target",
-  "ref": "results/screening/report_series3.md"
- },
- "council": {
-  "definition": "The set of rules that slow or stop the yearly replacement of taxes by the wealth tax when the long reserve or wealth growth falls short: the pace governor G1 and the stall hold. A council never speeds up the plan.",
-  "name": "council",
-  "ref": "results/council-two/report.md (253c); results/council-stall/report.md (256c)"
- },
- "cover": {
-  "definition": "The balance at the start of the year divided by that year's gross refunds due: years of this year's refunds the balance would pay. A one-year stress ratio, not a solvency guarantee.",
-  "name": "refund cover",
-  "ref": "results/screening/report.md"
- },
- "cover n": {
-  "definition": "Share of paths with no refund due in the year. Cover is then undefined, so the cover ratio is shown for the remaining paths.",
-  "name": "share of paths with no refund due",
-  "ref": "results/screening/report.md"
- },
- "declaration ratio": {
-  "definition": "Declared wealth over true wealth: 1 is honest declaration, below 1 understates.",
-  "name": "declaration ratio (alpha)",
-  "ref": "model-specs/metrics.md M7"
- },
- "extra cut": {
-  "definition": "A further permanent cut funded by the surplus above the cap, on top of the planned yearly cut x. Cases E0 to E3.",
-  "name": "extra cut",
-  "ref": "model-specs/swf-redesign.md section 6"
- },
- "failed point": {
-  "definition": "A grid point whose run stopped on the I1 identity check (the book's family value is not the class total, or its pension is not the pension balance). The file leaves it out, so it covers fewer points than planned.",
-  "name": "failed point",
-  "ref": "results/final-run/2026-12-02-run4/run-record.md"
- },
- "fill year": {
-  "definition": "The year the reserve (S, L, or both) first reaches its target. No cut is made before both have filled, once.",
-  "name": "fill year",
-  "ref": "model-specs/swf-redesign.md section 4; model-specs/metrics.md P9"
- },
- "fixed gains": {
-  "definition": "Run 3: class gains held at fixed values, the run default at the time, with no per-path market returns; the run 4 record calls it fixed gains.",
-  "name": "fixed gains",
-  "ref": "project/decisions.md; results/final-run/2026-12-02-run4/run-record.md"
- },
- "fund closed": {
-  "definition": "The share of paths with no fund failure. The 75% closure test is met when it is at least 75%.",
-  "name": "fund closed share",
-  "ref": "model-specs/swf-redesign.md section 11"
+ "cap": {
+  "definition": "A multiple c of the fund target above which the surplus is released: to faster cuts (replace, replace_safe) or back to the payers (rebate). Off in the headline.",
+  "name": "fund cap",
+  "ref": "model-specs/fund-cap.md"
  },
  "fund failure": {
-  "definition": "A refund or operating cost is left unpaid after S and L are used. The 75% closure line applies to it. Separate from political failure.",
+  "definition": "Share of paths in which a refund or running cost is left unpaid in some year by the fund, at the tolerance below. Under the unlimited government backstop the refund is paid, so the shortfall shows as borrowing instead.",
   "name": "fund failure",
-  "ref": "model-specs/swf-redesign.md section 3 and 11"
+  "ref": "model-specs/metrics.md P10"
  },
- "grid point": {
-  "definition": "A labelled scenario of the run (median_mid, max_mid, median_low, min_mid, median_high); the file gives ranges across them and no central value.",
-  "name": "grid point",
-  "ref": "results/household-headline/quick/report.md"
- },
- "horizon": {
-  "definition": "The window of years a cell covers: transition, short or long.",
-  "name": "horizon",
-  "ref": "model-specs/metrics.md"
- },
- "household arm": {
-  "definition": "The model arm where households hold the wealth. Approximate: the state's class returns are replaced by the fund's asset return (216c).",
-  "name": "household arm",
-  "ref": "results/screening/report.md"
- },
- "illustrative paths": {
-  "definition": "Thin lines for 25 of the 200 paths on the five full-path points: illustrations, not a tail sample.",
-  "name": "illustrative paths",
-  "ref": "results/screening/report.md"
- },
- "levy": {
-  "definition": "The corporate levy: a charge on companies, as a share of GDP, that pays into the fund. The register holds it at 2.82% of GDP. 270c varied its size, its start and its form.",
-  "name": "corporate levy",
-  "ref": "results/corporate-levy/report.md"
- },
- "limit case": {
-  "definition": "A case shown to mark an extreme, not a recommended or central setting (E1).",
-  "name": "limit case",
-  "ref": "model-specs/swf-redesign.md section 6"
- },
- "market paths": {
-  "definition": "Run 4: every path carries market-return risk, with refunds and fund draws on (the run record's gains label).",
-  "name": "market paths",
-  "ref": "results/final-run/2026-12-02-run4/run-record.md"
- },
- "market return": {
-  "definition": "The yearly return on the market, per path; the same on every point of an arm (one seed).",
-  "name": "market return",
-  "ref": "results/screening/report.md"
- },
- "mean": {
-  "definition": "The average over the grid points of a p10, mean, p90 cell. Where the grid points differ it holds the status no_central instead of a number.",
-  "name": "mean",
-  "ref": "model-specs/outputs.yml (summary p10_mean_p90)"
+ "gov draw": {
+  "definition": "Share of paths in which the government lends to the fund (the unlimited backstop) in some year. Borrowing is measured and never counted as revenue.",
+  "name": "government draw",
+  "ref": "model-specs/metrics.md P13"
  },
  "median": {
-  "definition": "The middle value over the 200 paths.",
+  "definition": "The middle value over the paths that finish (years) or over all paths (shares), as the table states.",
   "name": "median",
-  "ref": "results/screening/report.md"
+  "ref": "results/council-scenario/pace-map-tranche.md"
  },
- "n": {
-  "definition": "Years of already-replaced revenue (plus the next step) that the long reserve is sized to hold: L* = max(3 A, n (D + next step)). n = 0 is the plain 3 A target.",
-  "name": "long-reserve multiple n",
-  "ref": "model-specs/swf-redesign.md section 4"
+ "never finish": {
+  "definition": "Share of paths that have not replaced the taxes by the horizon (year 300). It is not complete by year 300, not never: the horizon cuts the path off.",
+  "name": "never finish",
+  "ref": "results/council-scenario/pace-map-tranche.md"
  },
- "named schedule": {
-  "definition": "One of three rate schedules chosen by rule (S_low, S_central, S_high), each reported over the grid points of the run.",
-  "name": "named schedule",
-  "ref": "model-specs/metrics.md range design"
- },
- "needs 233c": {
-  "definition": "The series for this item (the short reserve on its own, targets, flags, first events, corrected cover) is not in the saved data for this point, so it is not drawn. It switches on when the point holds the 233c series.",
-  "name": "needs the 233c series",
-  "ref": "project/briefs/open/233c (series3)"
- },
- "no central value": {
-  "definition": "The file reports a range over grid points, not one central run, so its mean cell holds the status no_central instead of a number wherever the grid points differ.",
-  "name": "no central value",
-  "ref": "results/household-headline/quick/report.md"
- },
- "no payer at launch": {
-  "definition": "No household of that wealth band pays the tax when it starts, so the burden has no value there.",
-  "name": "no payer at launch",
-  "ref": "model-specs/metrics.md M2"
- },
- "no sign change": {
-  "definition": "The status of the break-even return (O1e) when net revenue does not change sign in the 0 to 15 per cent range searched.",
-  "name": "no sign change",
-  "ref": "model-specs/outputs.yml O1e"
- },
- "o": {
-  "definition": "All recurring running costs of the fund as basis points of its assets a year (20 bp central, tested from 5 to 55).",
-  "name": "running cost o",
-  "ref": "model-specs/swf-redesign.md section 3"
- },
- "p": {
-  "definition": "New cuts pause while the long reserve L is below the fraction p of its target L* at year end. Central 0.75.",
-  "name": "pause level p",
-  "ref": "model-specs/swf-redesign.md section 4"
+ "numerical flag": {
+  "definition": "A flag that trips at 1e-9 counts a rounding-scale gap and a gap of many years alike. Until the severity outputs of 288c it is read as numerical, not as material.",
+  "name": "numerical, not material",
+  "ref": "project/gates-inventory.md"
  },
  "p10": {
-  "definition": "The 10th percentile over the 200 paths: one path in ten is below it.",
+  "definition": "The 10th percentile: one path in ten is below it.",
   "name": "p10",
-  "ref": "results/screening/report.md"
+  "ref": "results/council-scenario/pace-map-tranche.md"
  },
  "p90": {
-  "definition": "The 90th percentile over the 200 paths: one path in ten is above it.",
+  "definition": "The 90th percentile: one path in ten is above it.",
   "name": "p90",
-  "ref": "results/screening/report.md"
- },
- "paid": {
-  "definition": "The part of refunds due that S and L actually paid, in real pounds (billions).",
-  "name": "refunds paid",
-  "ref": "model-specs/swf-redesign.md section 3"
- },
- "paths": {
-  "definition": "Simulated futures (200 per point). Shares are shares of these 200; the sweep is exploratory.",
-  "name": "paths",
-  "ref": "results/screening/report.md"
- },
- "paths left out": {
-  "definition": "Paths a cell could not use (n_left_out in the file); the cell is computed over the paths kept (n_kept).",
-  "name": "paths left out",
-  "ref": "results/household-headline/quick/report.md"
- },
- "paused years": {
-  "definition": "Years in which new cuts pause because L is below the fraction p of its target.",
-  "name": "paused years",
-  "ref": "model-specs/swf-redesign.md section 4; model-specs/metrics.md P12"
- },
- "phase two": {
-  "definition": "The three or so taxes the schedule replaces after the six phase-one taxes. 246c switches it off (six only), slows it (half pace), gates it or doubles its pace.",
-  "name": "phase two",
-  "ref": "results/phase-two/report.md (246c)"
- },
- "phi6": {
-  "definition": "The share of the six phase-one taxes replaced by a given year, as the run delivered it (mean over paths), against the schedule that replaces them at x a year from the fill year. The area ratio is the replaced area over the schedule's own.",
-  "name": "delivered replacement of the six (phi6)",
-  "ref": "results/council-two/report.md (253c)"
- },
- "point and range": {
-  "definition": "A cell with a point value and the lo to hi range around it, as the file gives them (summary point_and_range).",
-  "name": "point and range",
-  "ref": "model-specs/outputs.yml (summary point_and_range)"
+  "ref": "results/council-scenario/pace-map-tranche.md"
  },
  "political failure": {
-  "definition": "Tax already cut is not replaced because L is empty. It is not fund failure: the refund guarantee is still met. No 75% line is drawn on it.",
+  "definition": "Share of paths in which a replacement of a cut tax that was committed goes unmet in some year, after the long reserve L is used up. The refund promise can still be paid (the government borrows). It is a yes or no per path; the size and duration of the gap come with the 288c outputs.",
   "name": "political failure",
-  "ref": "model-specs/swf-redesign.md section 3 and 11"
+  "ref": "model-specs/metrics.md P11"
  },
- "political success": {
-  "definition": "The share of paths with no unmet committed replacement in any year (one minus the political failure share). The 75% line is a screening line, not an acceptable level.",
-  "name": "political success",
-  "ref": "model-specs/swf-redesign.md section 11; results/boundary/report.md"
+ "rebate": {
+  "definition": "The released surplus goes back to the payers in proportion to the WDT they paid. It bounds L.",
+  "name": "rebate",
+  "ref": "model-specs/fund-cap.md"
  },
- "realised growth": {
-  "definition": "The median over paths of the yearly growth of payer wealth over GDP that a run reached, as the study measured it (the log change from the first to the last decade, per year). Every study on these tabs is placed by it, not by the reinvestment share.",
-  "name": "realised growth",
-  "ref": "results/headline-corrected/report.md; results/double-count/report.md (254c)"
+ "replace": {
+  "definition": "The released surplus buys faster tax cuts. The cuts cost a yearly flow that the released stock cannot carry.",
+  "name": "replace",
+  "ref": "results/fund-cap-trace/report.md"
  },
- "reform not defined": {
-  "definition": "The status of an O8 cell where the reform-in-place comparator has no value: no base share, or its target is not met.",
-  "name": "reform not defined",
-  "ref": "model-specs/outputs.yml O8"
- },
- "refunds due": {
-  "definition": "Gross refunds owed in the year, in real pounds (billions), paid first from S, then L.",
-  "name": "refunds due",
-  "ref": "model-specs/swf-redesign.md section 3"
- },
- "reinvestment share": {
-  "definition": "The share of the yield on net financial and pension wealth that the household arm reinvests as extra holding gain (the 247c override). The same s gives much less growth once the overlap with saving is removed: s of 50 and 85 stand for about 0.4 to 0.5% and 1.5 to 1.6% a year.",
-  "name": "reinvestment share s",
-  "ref": "results/reinvest/report.md (247c); results/double-count/report.md (254c)"
- },
- "relief": {
-  "definition": "What is available to retire taxes: R = M1a + M1b + M1c.",
-  "name": "relief",
-  "ref": "model-specs/metrics.md P2"
- },
- "reversals": {
-  "definition": "The number of times, per path, that replacement stops after a step was made while taxes remain open. A rule that slows or stops can cut reversals and still delay completion.",
-  "name": "reversals",
-  "ref": "results/council-two/report.md (253c)"
+ "replace_safe": {
+  "definition": "Replace, with the release limited so the reserve keeps n times the replaced revenue it will carry. It does not remove the collapse.",
+  "name": "replace_safe",
+  "ref": "results/fund-cap-fix/report.md"
  },
  "six": {
   "definition": "Corporation tax, council tax, business rates, capital gains tax, inheritance tax and stamp duties: the taxes replaced first.",
   "name": "the six taxes",
   "ref": "model-specs/metrics.md M1e"
  },
- "stall hold": {
-  "definition": "A council rule that holds every new tax cut while a stall in payer wealth growth is detected (the five-year growth of payer wealth over GDP below 0.5% a year), and resumes after growth is above 1% for three years running. The 5-year detector fires in about every path, which is why completion is late.",
-  "name": "stall hold",
-  "ref": "results/council-stall/report.md (256c, rule S1)"
- },
- "success": {
-  "definition": "The share of paths with no unmet committed replacement in any year (the same as political success). A rule that holds steps has fewer commitments to miss, so read it beside delivered replacement. The 75% line is a screening line.",
-  "name": "success",
-  "ref": "results/council-stall/report.md (256c); results/council-scenario/report.md (268c)"
- },
- "tax mix": {
-  "definition": "Total tax over GDP and its split by head: wealth tax net of refunds, corporate levy, fund income, the nine existing taxes and the rest.",
-  "name": "tax mix",
-  "ref": "results/screening/report.md"
- },
- "theta": {
-  "definition": "The share of the market price of the asset's risk that is charged to the state's receipts when they are valued. At theta 0 receipts are valued at the safe 1%; at theta 1 at full market price.",
-  "name": "theta",
-  "ref": "results/welfare-risk/report.md"
- },
- "tolerant zone": {
-  "definition": "The range of declaration ratios where M7 is under 2 percentage points in absolute value: declaring a little more or less than the truth changes the net tax by less than that.",
-  "name": "tolerant zone",
-  "ref": "model-specs/metrics.md M7"
- },
- "trim": {
-  "definition": "A cut in the tax rate once the six taxes are fully replaced, applied by a rule that scales the rate by a multiplier with a floor of 0.25. 265c tested five trim rules.",
-  "name": "rate trim",
-  "ref": "results/rate-trim/report.md"
- },
- "trough": {
-  "definition": "The lowest value over the 100 years and the year it falls.",
-  "name": "trough",
-  "ref": "results/dashboard/report.md"
- },
- "unpaid": {
-  "definition": "The part of refunds due left unpaid after S and L, in real pounds (billions). Any unpaid refund is a fund failure.",
-  "name": "refunds unpaid",
-  "ref": "model-specs/swf-redesign.md section 3"
- },
- "valve": {
-  "definition": "A re-entry valve: a rule that lets the council restore a replaced tax step when the reserve runs short. 269c tested seven designs (V1 to V3, restoring 25% or 50%).",
-  "name": "re-entry valve",
-  "ref": "results/reentry-valve/report.md"
- },
- "wealth band": {
-  "definition": "A group of payers by net wealth: overall, or the wealth deciles 4 to 5, 6 to 7, 8 to 9 and D10 (the top tenth).",
-  "name": "wealth band",
-  "ref": "model-specs/outputs.yml O2"
+ "unpaid refund": {
+  "definition": "A refund the fund and the backstop did not pay. Zero in every cell of the tranche map because the backstop pays.",
+  "name": "unpaid refund",
+  "ref": "model-specs/metrics.md P10"
  },
  "x": {
-  "definition": "The planned cut of each tax, as a percentage of its original receipts, made every year once the fill period is over.",
-  "name": "yearly cut x",
-  "ref": "model-specs/swf-redesign.md section 1 and 6"
+  "definition": "The planned cut of each tax as a percentage of its original receipts, made every year once replacement starts. A larger x retires the taxes faster.",
+  "name": "pace x",
+  "ref": "model-specs/pace.md"
  }
 }
