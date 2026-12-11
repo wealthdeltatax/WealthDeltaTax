@@ -1,0 +1,195 @@
+{
+ "run": "dry-run",
+ "brief": "288c",
+ "commit": "6440ff65",
+ "seeds": 1,
+ "mode": "dry",
+ "parts": 1,
+ "part_jobs": [
+  132
+ ],
+ "part_wall_s": [
+  16
+ ],
+ "jobs": 132,
+ "rows": {
+  "fan.csv": 3360,
+  "ribbons.csv": 1712,
+  "cube.csv": 16,
+  "levers.csv": 40
+ },
+ "acceptance": {
+  "parts": 1,
+  "cases_expected": 8,
+  "cases_found": 8,
+  "flow_identities_failed": {},
+  "flow_identity_cases": 8,
+  "second_point_read_back": true,
+  "contract_files_read_back": [
+   "cube.csv",
+   "fan.csv",
+   "levers.csv",
+   "point.json",
+   "ribbons.csv"
+  ],
+  "extra_files_rows": {
+   "m17.csv": 480,
+   "m2_reading.csv": 160,
+   "flows.csv": 3840,
+   "completion.csv": 240,
+   "shortfall_fan.csv": 480
+  },
+  "identities": {
+   "a|10|N1": {
+    "cost": 1.0881773523278202e-16,
+    "debt": 0.0,
+    "opening_reserve_vs_seed": 2.7755575615628914e-15,
+    "planned_below_recorded": 9.502462740427264e-14,
+    "planned_negative": 4.3108718034777434e-14,
+    "refund": 0.0,
+    "stock": 1.701314499908211e-13
+   },
+   "a|10|constant": {
+    "cost": 0.0,
+    "debt": 0.0,
+    "opening_reserve_vs_seed": 2.4424906541753444e-15,
+    "planned_below_recorded": 7.8918758352701e-14,
+    "planned_negative": 4.515399389598897e-14,
+    "refund": 0.0,
+    "stock": 2.3926592692955844e-13
+   },
+   "a|30|N1": {
+    "cost": 2.0769611712635284e-16,
+    "debt": 0.0,
+    "opening_reserve_vs_seed": 2.7755575615628914e-15,
+    "planned_below_recorded": 1.1757284407647292e-13,
+    "planned_negative": 8.139566595412094e-14,
+    "refund": 0.0,
+    "stock": 1.43957380761464e-13
+   },
+   "a|30|constant": {
+    "cost": 0.0,
+    "debt": 0.0,
+    "opening_reserve_vs_seed": 2.4424906541753444e-15,
+    "planned_below_recorded": 1.3005489259144094e-13,
+    "planned_negative": 6.978589535445455e-14,
+    "refund": 0.0,
+    "stock": 1.9971277623948824e-13
+   },
+   "b|10|N1": {
+    "cost": 5.112122896358807e-17,
+    "debt": 0.0,
+    "opening_reserve_vs_seed": 1.27675647831893e-15,
+    "planned_below_recorded": 9.502462740427264e-14,
+    "planned_negative": 3.5923931695647856e-14,
+    "refund": 0.0,
+    "stock": 1.3291854727389707e-13
+   },
+   "b|10|constant": {
+    "cost": 0.0,
+    "debt": 0.0,
+    "opening_reserve_vs_seed": 1.9984014443252818e-15,
+    "planned_below_recorded": 1.2482048514968016e-13,
+    "planned_negative": 9.81527596100891e-14,
+    "refund": 0.0,
+    "stock": 1.9500138153714539e-13
+   },
+   "b|30|N1": {
+    "cost": 0.0,
+    "debt": 0.0,
+    "opening_reserve_vs_seed": 1.27675647831893e-15,
+    "planned_below_recorded": 2.2910598725860647e-13,
+    "planned_negative": 5.2348138458714185e-14,
+    "refund": 0.0,
+    "stock": 2.319245143426315e-13
+   },
+   "b|30|constant": {
+    "cost": 0.0,
+    "debt": 0.0,
+    "opening_reserve_vs_seed": 1.9984014443252818e-15,
+    "planned_below_recorded": 1.6790368486263428e-13,
+    "planned_negative": 6.543517307339273e-14,
+    "refund": 0.0,
+    "stock": 2.3556662306421384e-13
+   }
+  },
+  "axes_x_and_levy_in_fan_ribbons_cube": true,
+  "dry_equals_direct_max_abs_diff": {
+   "a": {
+    "borrowing_pct_gdp": 0.0,
+    "fund_pct_gdp": 0.0,
+    "net_wdt_pct_gdp": 0.0,
+    "six_share": 0.0
+   },
+   "b": {
+    "borrowing_pct_gdp": 0.0,
+    "fund_pct_gdp": 0.0,
+    "net_wdt_pct_gdp": 0.0,
+    "six_share": 0.0
+   }
+  },
+  "dry_equals_direct": true
+ },
+ "gaps": {
+  "line_growth": false,
+  "promise_regime": false
+ },
+ "skipped": [
+  "GDP draw",
+  "anchor tau_0",
+  "fund reserves n, p",
+  "rate ceiling tau_m",
+  "route shares and lien rate r_def",
+  "steepness k_ln"
+ ],
+ "sha256": {
+  "point.json": "b81bb68cc18e15f002b3646f88a3c851dd35482bcc3a937000e96707f2151624",
+  "point_record.json": "f9e81c1e331ed82c6197e581f794e3f0c417906ec7395dcdf5c138ceb3d10e66",
+  "fan.csv": "8d868114280bd93dabc21b53a84d2fbb74129031e93dfe16de65f4dc2be3d9a4",
+  "ribbons.csv": "80b585a1c9276340cc302c4da6eaba4fe56d180c18dc3e5b8f2616d2aecf0d40",
+  "cube.csv": "63b687c0edaa319eec718a5742e171fbcb4f29ba381e4a91747e98f75fbdc33f",
+  "levers.csv": "51143e194ec943f6be1617815ae24032895c24cc66e72f2e6d6d7e4ca4d03ff8",
+  "m17.csv": "5fdeb9906ed5a6133c90c829373dce2267823959187022f35548b587d424e213",
+  "m2_reading.csv": "ec5a49c085a1bba70ff79f50477519dddbf6f6724e422d726e41a177c5a31bfa",
+  "flows.csv": "af56f242440fecc4cd902a4680e75d67ee83cf4335302703791a728cf0939ee2",
+  "completion.csv": "72eaa91017edf6bb3d2dae6f2c025fe1fb92f6c02157e912275aff0ce1cf1a65",
+  "shortfall_fan.csv": "8331ed551af2ca7b12b1d79864d7f719837b25fa217a589d6535c31e86bef7ca",
+  "headline.json": "18c107e8ce5e84ff1236a1fd38deeac69fbf0cb7d60925ad5bf1b3afa1f9c2ff"
+ },
+ "plan_of_the_full_run": {
+  "cases": 32,
+  "point_chunks": 320,
+  "ribbon_cells": 166,
+  "cube_cells": 120,
+  "skipped_ribbon_cells": 0,
+  "total_weight": 1232.4,
+  "core_hours": 18.8,
+  "parts": 4,
+  "workers": 4,
+  "part_weights": [
+   309.6,
+   309.6,
+   306.6,
+   306.6
+  ],
+  "part_minutes_estimate": [
+   71.0,
+   71.0,
+   70.3,
+   70.3
+  ],
+  "cap_minutes": 355,
+  "headroom_x": 5.0,
+  "sec_per_weight": 55.0,
+  "point_weight": 1.17,
+  "note": "rates measured on the first 110 jobs of one real part (run 48734429836, a runner lost at 45.6 minutes): about 55 s a weight for a 1,000-path, 300-year cell (ribbon cells, three seeds each, 162 to 172 s four at a time) and about 65 s for a 1,000-path point chunk (weight 1.17); the whole part was never timed; the cores are assumed to scale as they did there (4 jobs at once); set-up about 3 minutes a job"
+ },
+ "ledger_rows_that_move_numbers": {
+  "N1": "the nine rescaled to the household tax bill (incidence_scope nine)",
+  "N4": "line_anchor external",
+  "N5": "line_growth cohort",
+  "N7": "incidence proportional fallback",
+  "N9": "the point choices: opening reserve, descent start, running cost years"
+ },
+ "ledger_note": "N10 on are in assumptions-ledger.md; ids here are the seed rows"
+}

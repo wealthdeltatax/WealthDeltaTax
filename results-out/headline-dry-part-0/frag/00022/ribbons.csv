@@ -1,0 +1,18 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy
+dry-run,288c,6440ff65,a,threshold path,"coupled (milestone 1, floor 0, dwell 5)",,six_share,25,0.00249691738594,0.00832305795314,0.0149815043157,"range across the grid, not a probability",10,N1
+dry-run,288c,6440ff65,a,threshold path,"coupled (milestone 1, floor 0, dwell 5)",,nine_share,25,0.000643674507311,0.00214558169104,0.00386204704387,"range across the grid, not a probability",10,N1
+dry-run,288c,6440ff65,a,threshold path,"coupled (milestone 1, floor 0, dwell 5)",,fund_pct_gdp,25,40.0819548853,71.4983624324,115.967162761,"range across the grid, not a probability",10,N1
+dry-run,288c,6440ff65,a,threshold path,"coupled (milestone 1, floor 0, dwell 5)",,payer_share,25,6.71880072095e-06,6.71880072095e-06,6.71880072095e-06,"range across the grid, not a probability",10,N1
+dry-run,288c,6440ff65,a,threshold path,"coupled (milestone 1, floor 0, dwell 5)",,net_wdt_pct_gdp,25,-0.079575496112,0.0994483104078,0.387404597778,"range across the grid, not a probability",10,N1
+dry-run,288c,6440ff65,a,threshold path,"coupled (milestone 1, floor 0, dwell 5)",,bloc,25,0,0,6.71880072095e-06,"range across the grid, not a probability",10,N1
+dry-run,288c,6440ff65,a,threshold path,"coupled (milestone 1, floor 0, dwell 5)",,half,25,0,0,6.71880072095e-06,"range across the grid, not a probability",10,N1
+dry-run,288c,6440ff65,a,threshold path,"coupled (milestone 1, floor 0, dwell 5)",,maj50,25,0,0,6.71880072095e-06,"range across the grid, not a probability",10,N1
+dry-run,288c,6440ff65,a,threshold path,"coupled (milestone 1, floor 0, dwell 5)",,refund_peak,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,6440ff65,a,threshold path,"coupled (milestone 1, floor 0, dwell 5)",,refund_total,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,6440ff65,a,threshold path,"coupled (milestone 1, floor 0, dwell 5)",,political_failure,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,6440ff65,a,threshold path,"coupled (milestone 1, floor 0, dwell 5)",,six_median_time,,,,,"range across the grid, not a probability",10,N1
+dry-run,288c,6440ff65,a,threshold path,"coupled (milestone 1, floor 0, dwell 5)",,six_never_share,,1,1,1,"range across the grid, not a probability",10,N1
+dry-run,288c,6440ff65,a,threshold path,"coupled (milestone 1, floor 0, dwell 5)",,nine_median_time,,,,,"range across the grid, not a probability",10,N1
+dry-run,288c,6440ff65,a,threshold path,"coupled (milestone 1, floor 0, dwell 5)",,nine_never_share,,1,1,1,"range across the grid, not a probability",10,N1
+dry-run,288c,6440ff65,a,threshold path,"coupled (milestone 1, floor 0, dwell 5)",,borrowing_share,25,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+dry-run,288c,6440ff65,a,threshold path,"coupled (milestone 1, floor 0, dwell 5)",,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",10,N1

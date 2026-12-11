@@ -1,0 +1,18 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy
+dry-run,288c,6440ff65,b,pace x (council parameter),30.0,+,six_share,25,0.212367447596,0.361220715166,0.408939580764,"range across the grid, not a probability",30,N1
+dry-run,288c,6440ff65,b,pace x (council parameter),30.0,+,nine_share,25,0.0547457088366,0.093118245391,0.10541958042,"range across the grid, not a probability",30,N1
+dry-run,288c,6440ff65,b,pace x (council parameter),30.0,+,fund_pct_gdp,25,147.906300441,253.039945129,408.492128382,"range across the grid, not a probability",30,N1
+dry-run,288c,6440ff65,b,pace x (council parameter),30.0,+,payer_share,25,0.6,0.6,0.606,"range across the grid, not a probability",30,N1
+dry-run,288c,6440ff65,b,pace x (council parameter),30.0,+,net_wdt_pct_gdp,25,0.500610156988,2.90359729778,6.47634059863,"range across the grid, not a probability",30,N1
+dry-run,288c,6440ff65,b,pace x (council parameter),30.0,+,bloc,25,0.41,0.5775,0.99,"range across the grid, not a probability",30,N1
+dry-run,288c,6440ff65,b,pace x (council parameter),30.0,+,half,25,0,0,0,"range across the grid, not a probability",30,N1
+dry-run,288c,6440ff65,b,pace x (council parameter),30.0,+,maj50,25,0,0,0,"range across the grid, not a probability",30,N1
+dry-run,288c,6440ff65,b,pace x (council parameter),30.0,+,refund_peak,25,0,0,0,"range across the grid, not a probability",30,N1
+dry-run,288c,6440ff65,b,pace x (council parameter),30.0,+,refund_total,25,0,0,0,"range across the grid, not a probability",30,N1
+dry-run,288c,6440ff65,b,pace x (council parameter),30.0,+,political_failure,25,0,0,0,"range across the grid, not a probability",30,N1
+dry-run,288c,6440ff65,b,pace x (council parameter),30.0,+,six_median_time,,,,,"range across the grid, not a probability",30,N1
+dry-run,288c,6440ff65,b,pace x (council parameter),30.0,+,six_never_share,,1,1,1,"range across the grid, not a probability",30,N1
+dry-run,288c,6440ff65,b,pace x (council parameter),30.0,+,nine_median_time,,,,,"range across the grid, not a probability",30,N1
+dry-run,288c,6440ff65,b,pace x (council parameter),30.0,+,nine_never_share,,1,1,1,"range across the grid, not a probability",30,N1
+dry-run,288c,6440ff65,b,pace x (council parameter),30.0,+,borrowing_share,25,0,0,0,"share of paths with a draw to date; one value, not a range across paths",30,N1
+dry-run,288c,6440ff65,b,pace x (council parameter),30.0,+,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",30,N1

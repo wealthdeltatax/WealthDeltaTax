@@ -1,0 +1,17 @@
+run,brief,commit,situation,x,end_threshold,gap,six_median_time,nine_never_share,promise_severity,fund_failure,label,levy
+dry-run,288c,6440ff65,a,10.0,300000,a,,1,0,0,"range across the grid, not a probability",N1
+dry-run,288c,6440ff65,a,30.0,300000,a,,1,0,0,"range across the grid, not a probability",N1
+dry-run,288c,6440ff65,a,10.0,fixed,a,,1,0,0,"range across the grid, not a probability",N1
+dry-run,288c,6440ff65,a,30.0,fixed,a,,1,0,0,"range across the grid, not a probability",N1
+dry-run,288c,6440ff65,a,10.0,300000,a,,1,0,0,"range across the grid, not a probability",constant
+dry-run,288c,6440ff65,a,30.0,300000,a,,1,0,0,"range across the grid, not a probability",constant
+dry-run,288c,6440ff65,a,10.0,fixed,a,,1,0,0,"range across the grid, not a probability",constant
+dry-run,288c,6440ff65,a,30.0,fixed,a,,1,0,0,"range across the grid, not a probability",constant
+dry-run,288c,6440ff65,b,10.0,300000,b,,1,0,0,"range across the grid, not a probability",N1
+dry-run,288c,6440ff65,b,30.0,300000,b,,1,0,0,"range across the grid, not a probability",N1
+dry-run,288c,6440ff65,b,10.0,fixed,b,,1,0,0,"range across the grid, not a probability",N1
+dry-run,288c,6440ff65,b,30.0,fixed,b,,1,0,0,"range across the grid, not a probability",N1
+dry-run,288c,6440ff65,b,10.0,300000,b,,1,0,0,"range across the grid, not a probability",constant
+dry-run,288c,6440ff65,b,30.0,300000,b,,1,0,0,"range across the grid, not a probability",constant
+dry-run,288c,6440ff65,b,10.0,fixed,b,,1,0,0,"range across the grid, not a probability",constant
+dry-run,288c,6440ff65,b,30.0,fixed,b,,1,0,0,"range across the grid, not a probability",constant

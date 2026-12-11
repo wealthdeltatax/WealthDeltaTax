@@ -1,0 +1,18 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy
+dry-run,288c,6440ff65,b,threshold path,descent 10m over 40 years,,six_share,25,0.035705918619,0.0593711467324,0.0756473489519,"range across the grid, not a probability",10,N1
+dry-run,288c,6440ff65,b,threshold path,descent 10m over 40 years,,nine_share,25,0.00920454545455,0.0153051493961,0.0195009535919,"range across the grid, not a probability",10,N1
+dry-run,288c,6440ff65,b,threshold path,descent 10m over 40 years,,fund_pct_gdp,25,56.796373891,99.1002148524,152.672769792,"range across the grid, not a probability",10,N1
+dry-run,288c,6440ff65,b,threshold path,descent 10m over 40 years,,payer_share,25,0.01,0.1,0.2,"range across the grid, not a probability",10,N1
+dry-run,288c,6440ff65,b,threshold path,descent 10m over 40 years,,net_wdt_pct_gdp,25,0.295961250763,1.18655575605,2.66349801815,"range across the grid, not a probability",10,N1
+dry-run,288c,6440ff65,b,threshold path,descent 10m over 40 years,,bloc,25,0.8,0.9,0.99,"range across the grid, not a probability",10,N1
+dry-run,288c,6440ff65,b,threshold path,descent 10m over 40 years,,half,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,6440ff65,b,threshold path,descent 10m over 40 years,,maj50,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,6440ff65,b,threshold path,descent 10m over 40 years,,refund_peak,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,6440ff65,b,threshold path,descent 10m over 40 years,,refund_total,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,6440ff65,b,threshold path,descent 10m over 40 years,,political_failure,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,6440ff65,b,threshold path,descent 10m over 40 years,,six_median_time,,,,,"range across the grid, not a probability",10,N1
+dry-run,288c,6440ff65,b,threshold path,descent 10m over 40 years,,six_never_share,,1,1,1,"range across the grid, not a probability",10,N1
+dry-run,288c,6440ff65,b,threshold path,descent 10m over 40 years,,nine_median_time,,,,,"range across the grid, not a probability",10,N1
+dry-run,288c,6440ff65,b,threshold path,descent 10m over 40 years,,nine_never_share,,1,1,1,"range across the grid, not a probability",10,N1
+dry-run,288c,6440ff65,b,threshold path,descent 10m over 40 years,,borrowing_share,25,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+dry-run,288c,6440ff65,b,threshold path,descent 10m over 40 years,,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",10,N1
