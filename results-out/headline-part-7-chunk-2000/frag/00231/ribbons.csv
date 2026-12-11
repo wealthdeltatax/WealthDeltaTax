@@ -1,0 +1,57 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,six_share,25,0.0033292232547,0.0316276215017,0.0675092488527,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,six_share,50,0.0430949442089,0.154315665364,0.274907529354,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,six_share,100,0.354438960552,0.835450053215,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,six_share,300,1,1,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,nine_share,25,0.000858232669998,0.00815321039408,0.0174030512571,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,nine_share,50,0.0111093455926,0.0397806726396,0.0708677694201,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,nine_share,100,0.0913699939847,0.215368717909,0.346853137016,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,nine_share,300,0.539828360081,1,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,fund_pct_gdp,25,71.5316452026,153.285423279,353.086407471,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,fund_pct_gdp,50,147.570179749,366.336715698,1046.89195557,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,fund_pct_gdp,100,329.097314453,1307.32128906,5580.54394531,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,fund_pct_gdp,300,7.6380218029,129618.9375,2346384.125,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,payer_share,25,0.40000000596,0.5,0.600000023842,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,payer_share,50,0.300000011921,0.435000002384,0.600000023842,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,payer_share,100,0.20000000298,0.40000000596,0.600000023842,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,payer_share,300,8.94560294284e-08,0.107501678169,0.670000016689,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,net_wdt_pct_gdp,25,-2.31574225426,0.937799632549,4.74342088699,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,net_wdt_pct_gdp,50,-1.57834899426,0.477068439126,3.85991096497,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,net_wdt_pct_gdp,100,-1.07736097574,0.194999419153,2.85775914192,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,net_wdt_pct_gdp,300,2.22096488869e-05,0.452283963561,8.7328453064,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,bloc,25,0,0.40000000596,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,bloc,50,0.40000000596,0.681699991226,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,bloc,100,0.787000000477,0.993897378445,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,bloc,300,1,1,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,half,25,0,0,0.0280000008643,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,half,50,0,0,0.0257404303178,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,half,100,0,0,0.113150670379,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,half,300,0.699999320507,1,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,maj50,25,0,0,0.0280000008643,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,maj50,50,0,0,0.0257404303178,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,maj50,100,0,0,0.113150670379,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,maj50,300,0.699999320507,1,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,refund_peak,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,refund_peak,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,refund_peak,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,refund_peak,300,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,refund_total,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,refund_total,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,refund_total,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,refund_total,300,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,political_failure,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,political_failure,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,political_failure,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,political_failure,300,0,0,1459.62515869,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,six_median_time,,84,104,132,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,six_never_share,,0.0133333333333,0.0133333333333,0.0133333333333,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,nine_median_time,,213,243,278,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,nine_never_share,,0.229333333333,0.229333333333,0.229333333333,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,borrowing_share,25,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,borrowing_share,50,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,borrowing_peak_pct_gdp,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,borrowing_share,100,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,borrowing_peak_pct_gdp,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,borrowing_share,300,0.00466666650027,0.00466666650027,0.00466666650027,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,4b600f38,a,"T1 shock dampening, share",-1.0,-,borrowing_peak_pct_gdp,300,0,0,0,"range across the grid, not a probability",10,N1

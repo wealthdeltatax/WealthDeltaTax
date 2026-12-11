@@ -1,0 +1,57 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,six_share,25,0.0133168930188,0.0430949442089,0.0675092488527,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,six_share,50,0.0837854519486,0.192293465137,0.322626382113,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,six_share,100,0.542971611023,1,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,six_share,300,1,1,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,nine_share,25,0.00343293067999,0.0111093455926,0.0174030512571,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,nine_share,50,0.0215988550335,0.0495708845556,0.0831691026688,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,nine_share,100,0.139971390367,0.287476152182,0.391385883093,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,nine_share,300,0.758409905434,1,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,fund_pct_gdp,25,96.96668396,199.157867432,429.277960205,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,fund_pct_gdp,50,200.447076416,502.99671936,1379.77602539,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,fund_pct_gdp,100,453.537533569,1871.7565918,8147.25551758,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,fund_pct_gdp,300,54.9460109711,218934.117188,3406091.525,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,payer_share,25,0.5,0.600000023842,0.600000023842,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,payer_share,50,0.449999988079,0.600000023842,0.699999988079,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,payer_share,100,0.40000000596,0.600000023842,0.699999988079,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,payer_share,300,0.40000000596,0.800000011921,0.899999976158,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,net_wdt_pct_gdp,25,-2.35992641449,1.65562337637,7.43638830185,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,net_wdt_pct_gdp,50,-2.58706707954,1.23737806082,8.19575681686,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,net_wdt_pct_gdp,100,-2.57849504948,0.906568080187,7.23106064796,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,net_wdt_pct_gdp,300,0.769169133902,8.84755706787,50.609009552,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,bloc,25,0,0.40000000596,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,bloc,50,0.391899722815,0.605500012636,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,bloc,100,0.674998641014,0.981000006199,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,bloc,300,0.935899990797,1,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,half,25,0,0,0.0297999996692,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,half,50,0,0,0.0693201906979,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,half,100,0,0,0.30290184021,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,half,300,0.681999981403,1,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,maj50,25,0,0,0.0297999996692,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,maj50,50,0,0,0.0693201906979,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,maj50,100,0,0,0.30290184021,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,maj50,300,0.681999981403,1,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,refund_peak,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,refund_peak,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,refund_peak,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,refund_peak,300,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,refund_total,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,refund_total,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,refund_total,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,refund_total,300,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,political_failure,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,political_failure,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,political_failure,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,political_failure,300,0,0,1059.82050781,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,six_median_time,,78,94,118,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,six_never_share,,0.005,0.005,0.005,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,nine_median_time,,196,221,254,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,nine_never_share,,0.124,0.124,0.124,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,borrowing_share,25,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,borrowing_share,50,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,borrowing_peak_pct_gdp,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,borrowing_share,100,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,borrowing_peak_pct_gdp,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,borrowing_share,300,0.00933333300054,0.00933333300054,0.00933333300054,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,4b600f38,a,"E3 productivity, %",-10.0,-,borrowing_peak_pct_gdp,300,0,0,0,"range across the grid, not a probability",10,N1

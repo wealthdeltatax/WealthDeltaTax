@@ -1,0 +1,57 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy
+headline,288c,4b600f38,a,crash scenario,A2,,six_share,25,0.00832305755466,0.0349568426609,0.0675092488527,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,six_share,50,0.0512330457568,0.154315665364,0.274907529354,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,six_share,100,0.456658452749,1,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,six_share,300,1,1,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,nine_share,25,0.00214558164589,0.00901144277304,0.0174030512571,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,nine_share,50,0.0132072474808,0.0397806726396,0.0708677694201,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,nine_share,100,0.117720916867,0.257787674665,0.369119524956,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,nine_share,300,0.450762867928,1,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,fund_pct_gdp,25,87.6206863403,180.515800476,388.698583984,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,fund_pct_gdp,50,121.114642334,300.304641724,824.634680176,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,fund_pct_gdp,100,243.110787964,1071.50866699,4841.0175293,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,fund_pct_gdp,300,18.2478733063,90007.9335938,1880296.2375,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,payer_share,25,0.40000000596,0.5,0.600000023842,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,payer_share,50,0.300000011921,0.40000000596,0.600000023842,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,payer_share,100,0.300000011921,0.5,0.699999988079,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,payer_share,300,0.40000000596,0.800000011921,0.899999976158,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,net_wdt_pct_gdp,25,-2.0316848278,1.41112321615,6.45647249222,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,net_wdt_pct_gdp,50,-1.37025619745,0.59675359726,4.58350486755,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,net_wdt_pct_gdp,100,-1.85471140146,0.51726347208,5.68214550018,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,net_wdt_pct_gdp,300,1.05619060993,10.4918837547,57.8085308075,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,bloc,25,0,0.40000000596,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,bloc,50,0.412999987602,0.699999988079,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,bloc,100,0.709999978542,0.990149885416,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,bloc,300,0.90308958292,1,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,half,25,0,0,0.0280000008643,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,half,50,0,0,0.01530067157,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,half,100,0,0,0.208100004494,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,half,300,0.268899929523,0.995999991894,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,maj50,25,0,0,0.0280000008643,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,maj50,50,0,0,0.01530067157,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,maj50,100,0,0,0.208100004494,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,maj50,300,0.268899929523,0.995999991894,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,refund_peak,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,refund_peak,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,refund_peak,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,refund_peak,300,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,refund_total,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,refund_total,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,refund_total,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,refund_total,300,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,political_failure,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,political_failure,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,political_failure,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,political_failure,300,0,0,1617.24591064,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,six_median_time,,82,99,122,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,six_never_share,,0.0153333333333,0.0153333333333,0.0153333333333,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,nine_median_time,,198,224,255,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,nine_never_share,,0.243333333333,0.243333333333,0.243333333333,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,borrowing_share,25,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,borrowing_share,50,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,borrowing_peak_pct_gdp,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,borrowing_share,100,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,borrowing_peak_pct_gdp,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,borrowing_share,300,0.0176666658372,0.0176666658372,0.0176666658372,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,4b600f38,a,crash scenario,A2,,borrowing_peak_pct_gdp,300,0,0,0,"range across the grid, not a probability",10,N1

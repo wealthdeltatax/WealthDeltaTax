@@ -1,0 +1,57 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,six_share,25,0.0316276215017,0.0593711473048,0.0756473466754,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,six_share,50,0.212031446397,0.322626382113,0.354438960552,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,six_share,100,1,1,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,six_share,300,1,1,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,nine_share,25,0.00815321039408,0.0153051493689,0.0195009540766,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,nine_share,50,0.0546590890735,0.0831691026688,0.0913699939847,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,nine_share,100,0.369119524956,0.42849650979,0.465607106686,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,nine_share,300,1,1,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,fund_pct_gdp,25,100.717468262,185.104553223,351.98923645,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,fund_pct_gdp,50,230.624453735,515.794128418,1229.03216553,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,fund_pct_gdp,100,621.230834961,2187.40136719,8424.28378906,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,fund_pct_gdp,300,42516.5925781,379688.203125,4326571.6,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,payer_share,25,0.40000000596,0.40000000596,0.5,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,payer_share,50,0.5,0.600000023842,0.600000023842,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,payer_share,100,0.699999988079,0.699999988079,0.800000011921,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,payer_share,300,0.899999976158,0.899999976158,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,net_wdt_pct_gdp,25,-0.029060319066,2.12665057182,5.20981855392,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,net_wdt_pct_gdp,50,-0.094611248374,2.79872715473,8.29269208908,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,net_wdt_pct_gdp,100,-1.56759334803,6.12837743759,21.223913002,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,net_wdt_pct_gdp,300,1.54206051826,129.736289978,736.652105713,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,bloc,25,0,0.600000023842,0.926099997759,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,bloc,50,0.409999996424,0.51599997282,0.991918700933,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,bloc,100,0.476000010967,0.732699990273,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,bloc,300,0.558889323473,0.989000022411,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,half,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,half,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,half,100,0.0299999993294,0.0605995953083,0.468728232384,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,half,300,0.346469974518,0.947000026703,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,maj50,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,maj50,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,maj50,100,0.0299999993294,0.0605995953083,0.468728232384,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,maj50,300,0.346469974518,0.947000026703,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,refund_peak,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,refund_peak,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,refund_peak,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,refund_peak,300,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,refund_total,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,refund_total,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,refund_total,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,refund_total,300,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,political_failure,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,political_failure,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,political_failure,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,political_failure,300,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,six_median_time,,71,75,83,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,six_never_share,,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,nine_median_time,,175,187,205,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,nine_never_share,,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,borrowing_share,25,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,borrowing_share,50,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,borrowing_peak_pct_gdp,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,borrowing_share,100,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,borrowing_peak_pct_gdp,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,borrowing_share,300,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,4b600f38,b,"end threshold, GBP an adult",300000.0,+,borrowing_peak_pct_gdp,300,0,0,0,"range across the grid, not a probability",10,N1

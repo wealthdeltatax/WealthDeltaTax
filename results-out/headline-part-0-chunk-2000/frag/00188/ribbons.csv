@@ -1,0 +1,57 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,six_share,25,0.00499383499846,0.0299630090594,0.0602034516633,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,six_share,50,0.0536004945636,0.151942044497,0.259001225233,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,six_share,100,0.286726272106,0.561713933945,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,six_share,300,0.602191746235,1,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,nine_share,25,0.0012873490341,0.0077240942046,0.0155197074637,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,nine_share,50,0.0138175458647,0.0391687862575,0.0667673200369,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,nine_share,100,0.0739144951105,0.144802927971,0.29508382678,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,nine_share,300,0.155237603188,0.309742540121,0.536117315292,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,fund_pct_gdp,25,34.8136993408,72.6001625061,145.103997803,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,fund_pct_gdp,50,18.4330797195,47.1394958496,124.511205292,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,fund_pct_gdp,100,9.15322351456,40.323299408,120.788468933,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,fund_pct_gdp,300,5.35326304436,23.4687776566,129.158656311,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,payer_share,25,0.40000000596,0.5,0.600000023842,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,payer_share,50,0.40000000596,0.600000023842,0.699999988079,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,payer_share,100,0.389999985695,0.600000023842,0.699999988079,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,payer_share,300,0.40000000596,0.800000011921,0.899999976158,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,net_wdt_pct_gdp,25,-2.0316848278,1.41112321615,6.45647249222,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,net_wdt_pct_gdp,50,-2.23446099758,1.06417047977,7.27529973984,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,net_wdt_pct_gdp,100,-2.41573770046,0.831295579672,7.00584979057,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,net_wdt_pct_gdp,300,0.746989297867,8.46199321747,48.895929718,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,bloc,25,0,0.40000000596,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,bloc,50,0.360000014305,0.592000007629,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,bloc,100,0.598899304867,0.879996627569,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,bloc,300,0.718499982357,1,1,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,half,25,0,0,0.0280000008643,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,half,50,0,0,0.0654004067183,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,half,100,0,0,0.164403091371,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,half,300,0,0,0.629999995232,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,maj50,25,0,0,0.0280000008643,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,maj50,50,0,0,0.0654004067183,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,maj50,100,0,0,0.164403091371,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,maj50,300,0,0,0.629999995232,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,refund_peak,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,refund_peak,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,refund_peak,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,refund_peak,300,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,refund_total,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,refund_total,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,refund_total,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,refund_total,300,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,political_failure,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,political_failure,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,political_failure,100,0,0,27.9631811142,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,political_failure,300,256.901721191,789.931060791,1615.39160156,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,six_median_time,,87,121,243,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,six_never_share,,0.319333333333,0.319333333333,0.319333333333,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,nine_median_time,,222.8,247.5,274.4,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,nine_never_share,,0.997333333333,0.997333333333,0.997333333333,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,borrowing_share,25,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,borrowing_share,50,0.0010000000475,0.0010000000475,0.0010000000475,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,borrowing_peak_pct_gdp,50,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,borrowing_share,100,0.0183333326131,0.0183333326131,0.0183333326131,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,borrowing_peak_pct_gdp,100,0,0,0,"range across the grid, not a probability",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,borrowing_share,300,0.278333336115,0.278333336115,0.278333336115,"share of paths with a draw to date; one value, not a range across paths",10,N1
+headline,288c,4b600f38,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,borrowing_peak_pct_gdp,300,0,0,0.840641218424,"range across the grid, not a probability",10,N1

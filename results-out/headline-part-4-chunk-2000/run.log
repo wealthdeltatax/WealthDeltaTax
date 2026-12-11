@@ -1,0 +1,42 @@
+288c full part 4 of 12: 38 of 454 jobs (weight 104.1), horizon 300, point 10000 paths in chunks of 2000, grid cases 10000, cells 1000 paths x 3 seeds, commit 4b600f38
+done point 40 126 s
+done point 41 123 s
+done point 42 125 s
+done point 43 128 s
+done point 44 129 s
+done point 80 122 s
+done point 81 122 s
+done point 82 124 s
+done point 83 125 s
+done point 84 122 s
+done point 100 120 s
+done point 101 121 s
+done point 102 132 s
+done point 103 132 s
+done point 104 135 s
+done ribbon 168 124 s
+done ribbon 180 121 s
+done ribbon 192 124 s
+done ribbon 204 119 s
+done ribbon 216 124 s
+done ribbon 228 121 s
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/model/model_v3/core/revenue.py:484: RuntimeWarning: divide by zero encountered in divide
+  'P4_ratio': long_ / short, 'P4_first_negative': np.where(below.any(axis=0), below.argmax(axis=0) + 1, 0),
+done ribbon 240 120 s
+done ribbon 252 117 s
+done ribbon 264 117 s
+done ribbon 276 122 s
+done ribbon 288 121 s
+done ribbon 300 118 s
+done ribbon 312 117 s
+done ribbon 324 117 s
+done cube 354 119 s
+done cube 366 122 s
+done cube 378 120 s
+done cube 390 118 s
+done cube 402 117 s
+done cube 414 119 s
+done cube 426 119 s
+done cube 438 123 s
+done cube 450 120 s
+part 4 written: 3 cases, 14 ribbon cells, 9 cube cells, 4649 s

@@ -1,0 +1,57 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,six_share,25,0.00832305755466,0.0349568426609,0.0675092488527,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,six_share,50,0.0756473466754,0.182799011469,0.306720107794,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,six_share,100,0.521393358707,1,1,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,six_share,300,1,1,1,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,nine_share,25,0.00214558164589,0.00901144277304,0.0174030512571,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,nine_share,50,0.0195009540766,0.0471233315766,0.0790686607361,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,nine_share,100,0.134408771992,0.280054032803,0.391385883093,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,nine_share,300,1,1,1,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,fund_pct_gdp,25,121.251541138,249.142295837,526.870471191,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,fund_pct_gdp,50,270.704006958,651.291687012,1685.63366699,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,fund_pct_gdp,100,739.524621582,2605.03503418,10326.8214844,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,fund_pct_gdp,300,17179.8648438,371357.765625,4888106.6,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,payer_share,25,0.40000000596,0.5,0.600000023842,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,payer_share,50,0.40000000596,0.600000023842,0.699999988079,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,payer_share,100,0.389999985695,0.600000023842,0.699999988079,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,payer_share,300,0.40000000596,0.800000011921,0.899999976158,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,net_wdt_pct_gdp,25,-2.0316848278,1.41112321615,6.45647249222,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,net_wdt_pct_gdp,50,-2.23446099758,1.06417047977,7.27529973984,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,net_wdt_pct_gdp,100,-2.41573770046,0.831295579672,7.00584979057,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,net_wdt_pct_gdp,300,0.746989297867,8.46199321747,48.895929718,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,bloc,25,0,0.40000000596,1,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,bloc,50,0.40000000596,0.611999988556,1,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,bloc,100,0.68595379591,0.984600007534,1,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,bloc,300,0.944999992847,1,1,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,half,25,0,0,0.0280000008643,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,half,50,0,0,0.0654004067183,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,half,100,0,0,0.280100604892,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,half,300,0.806899982691,1,1,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,maj50,25,0,0,0.0280000008643,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,maj50,50,0,0,0.0654004067183,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,maj50,100,0,0,0.280100604892,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,maj50,300,0.806899982691,1,1,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,refund_peak,25,0,0,0,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,refund_peak,50,0,0,0,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,refund_peak,100,0,0,0,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,refund_peak,300,0,0,0,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,refund_total,25,0,0,0,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,refund_total,50,0,0,0,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,refund_total,100,0,0,0,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,refund_total,300,0,0,0,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,political_failure,25,0,0,0,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,political_failure,50,0,0,0,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,political_failure,100,0,0,0,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,political_failure,300,0,0,0,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,six_median_time,,79,96,119,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,six_never_share,,0.000666666666667,0.000666666666667,0.000666666666667,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,nine_median_time,,198,224,258,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,nine_never_share,,0.046,0.046,0.046,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,borrowing_share,25,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,borrowing_share,50,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,borrowing_peak_pct_gdp,50,0,0,0,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,borrowing_share,100,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,borrowing_peak_pct_gdp,100,0,0,0,"range across the grid, not a probability",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,borrowing_share,300,0.00133333331905,0.00133333331905,0.00133333331905,"share of paths with a draw to date; one value, not a range across paths",10,N3
+headline,288c,4b600f38,a,"corporate levy (tranche net % of GDP, or constant 2.82)",N3,,borrowing_peak_pct_gdp,300,0,0,0,"range across the grid, not a probability",10,N3

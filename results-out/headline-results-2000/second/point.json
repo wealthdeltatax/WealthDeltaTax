@@ -1,0 +1,130 @@
+{
+ "coordinates": [
+  {
+   "kind": "environment",
+   "lever": "situation a",
+   "source": "255c, 268c: (a) 1.1% growth, net financial and pension; (b) 2.1%, all four classes; the band, (b) central by the author",
+   "value": "a"
+  },
+  {
+   "kind": "environment",
+   "lever": "situation b",
+   "source": "255c, 268c: (a) 1.1% growth, net financial and pension; (b) 2.1%, all four classes; the band, (b) central by the author",
+   "value": "b"
+  },
+  {
+   "kind": "policy",
+   "lever": "pace x (reference)",
+   "source": "council parameter swept at 5, 10, 20, 30 (author 2026-12-10/11, 359c); the reference is a label, nothing is chosen; the old 268c x (23.7 a, 49.4 b) is a ribbon row",
+   "value": 30.0
+  },
+  {
+   "kind": "policy",
+   "lever": "corporate levy (reference)",
+   "source": "council parameter: N1 to N3 swept, constant 2.82% a comparator (author 2026-12-11); the reference is a label",
+   "value": "tranche, net 1% of GDP (N1)"
+  },
+  {
+   "kind": "policy",
+   "lever": "end threshold, GBP an adult",
+   "source": "choice: 0.5 of median house price per adult, I-D4b",
+   "value": 150000.0
+  },
+  {
+   "kind": "policy",
+   "lever": "threshold path",
+   "source": "choice; descents are ribbon values",
+   "value": "fixed"
+  },
+  {
+   "kind": "policy",
+   "lever": "fund cost rule",
+   "source": "choice (author 2026-12-08, 304c)",
+   "value": "government, grant 1 for 20 years, cooperation on"
+  },
+  {
+   "kind": "policy",
+   "lever": "opening short reserve, % of year-1 GDP",
+   "source": "choice; precedents 0.2 to 1.8% (OA-20261208-10); confirmed 2026-12-08",
+   "value": 0.5
+  },
+  {
+   "kind": "policy",
+   "lever": "fund design",
+   "source": "labelled choice (349c, 350c: the cap flag on fails the promise and empties the fund); register I-D8d, I-D8f, I-D8s",
+   "value": "A2, s 6, cap flag off"
+  },
+  {
+   "kind": "policy",
+   "lever": "fund_cap and l_bound",
+   "source": "choice; swept in ribbons (336c, 349c); the replace rows are labelled \"cap fails at every setting tested (361c)\" (360c; the fix is brief 361c, held until after the first run)",
+   "value": "off"
+  },
+  {
+   "kind": "policy",
+   "lever": "promise_regime",
+   "source": "author 2026-12-10 (339c): the government borrowing a failure needs is reported, never counted as revenue",
+   "value": "backstop, unlimited"
+  },
+  {
+   "kind": "policy",
+   "lever": "pace_carry",
+   "source": "author 2026-12-11, as 350c and 359c; one labelled ribbon row with carry off",
+   "value": "on"
+  },
+  {
+   "kind": "judgement",
+   "lever": "line_growth",
+   "source": "338c: a line keeps its place in the wealth distribution; persons is a ribbon row",
+   "value": "cohort"
+  },
+  {
+   "kind": "judgement",
+   "lever": "line_anchor",
+   "source": "341c: the evidence rate; a scenario, not a forecast; arm is a ribbon row",
+   "value": "external: GDP index plus 1.1 (a) or 2.1 (b) points"
+  },
+  {
+   "kind": "judgement",
+   "lever": "incidence_scope",
+   "source": "354c; ledger N1; six is a ribbon row",
+   "value": "nine, rescaled to the household tax bill (one factor)"
+  },
+  {
+   "kind": "environment",
+   "lever": "incidence",
+   "source": "fallback for income tax, NICs and VAT (315c, ledger N7); etb is a ribbon row",
+   "value": "proportional"
+  },
+  {
+   "kind": "effect",
+   "lever": "effects E1 to S1d, e",
+   "source": "assumed: zero is the evidence-backed value (e = 1)",
+   "value": 0
+  },
+  {
+   "kind": "environment",
+   "lever": "asset returns",
+   "source": "I-D1a to I-D1g",
+   "value": "JST bootstrap"
+  },
+  {
+   "kind": "environment",
+   "lever": "crash scenario",
+   "source": "choice",
+   "value": "none"
+  },
+  {
+   "kind": "judgement",
+   "lever": "horizon, paths",
+   "source": "the brief",
+   "value": "300 years, 10000 paths in chunks of 2000 (grid cases 10000)"
+  }
+ ],
+ "meta": {
+  "brief": "288c",
+  "commit": "4b600f38",
+  "run": "headline-second",
+  "seeds": 3
+ }
+}
