@@ -39,3 +39,10 @@ Setting of the run: tranche levy N1, N2, N3; x 5, 10, 20, 30; both situations; `
 
 ## How it is used
 When the run is read, each row gets "held" or "failed" with the number, in the run record. A failed row stays in this file with its date and a one-line cause; nothing is edited after the run. The rows marked low confidence are expected to fail often: they are where we know least, and that is why they are listed.
+
+## Failed and partly failed rows (2026-12-11, after the run was read; nothing above was edited)
+- P7 failed on level: at x 5, N1, (a) the 1e-9 share of the shortfall flag is 1.46% (predicted near 25%; that 25.8% was 359c's fund-failure flag under the base fund, a different measure); the structure (the 1e-9 tier above the 0.1% tier) held at a factor 2.3.
+- P11 failed: the median worst gap among failing paths is roughly 14 to 21% of GDP (predicted below 0.5%). Cause: unknown; the measure may saturate at the whole retired revenue (31.46% of GDP at x 30); see the run record.
+- P15 not assessed: the ribbons have no failure-share column.
+- P1 (b): 1.22% is outside the stated interval 0.5 to 0.9 and inside the falsifier band 0.3 to 1.3.
+- P17: the byte-identity comparison was not obtained (runner loss at chunk 2000 and 5000).
