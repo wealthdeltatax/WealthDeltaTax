@@ -51,7 +51,7 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 (the old views, studies, screenshots, studies code and the old glossary deleted) and S2: a new `build.py` (csv and json in, 6 views), page template, glossary (18 terms), test file, headless check, the workflow (builds, diffs, pytest, headless, screenshots artifact). Page 114 KB. The check run is started, not read.
+- **Done:** S1 (the old views, studies, screenshots, studies code and the old glossary deleted) and S2: a new `build.py` (csv and json in, 6 views), page template, glossary (18 terms), test file, headless check, the workflow (builds, diffs, pytest, headless, screenshots artifact). Page 114 KB. The first check run failed only on number formatting (0 against 0.0 in the headless comparison); fixed, second run started, not read.
 - **Next:** read the check run; fix what it finds; the screenshots are its artifact (download is blocked here, so they are not in `results/dashboard/screenshots/` yet). S3 after 288c.
 - **Decisions:** view 6 reads the ledger (`assumptions-ledger.md`) and `sizes.json`, not `limitations.md` (PR 149 is not on main); views 2 and 4 use the percentiles and L at years 25, 100 and last because no committed file holds per-year completion or S and L for the tranche cells; the reference point's measured completion shares come from `sizes.json`.
 - **Gotchas:** nothing was run in a browser locally (rule); only `build.py` ran, and `node` parsed the page script.

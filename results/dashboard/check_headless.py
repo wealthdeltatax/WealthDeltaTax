@@ -20,6 +20,14 @@ def check(ok, msg):
         fails.append(msg)
 
 
+def same(a, b):
+    """Equal as text, or as numbers (the page prints 0 where json and python print 0.0)."""
+    try:
+        return a == b or float(a) == float(b)
+    except ValueError:
+        return False
+
+
 def expected(src):
     """The value a data-src names, from the source file itself (not from the page's own data)."""
     p = src.split('|')
@@ -53,7 +61,7 @@ with sync_playwright() as pw:
                     check(not (keys - glos), f'{tag}: every term has an entry' + (f' (missing {sorted(keys - glos)})' if keys - glos else ''))
                     check(all(pg.eval_on_selector_all('[data-g]', 'es=>es.map(e=>!!e.dataset.def)')), f'{tag}: every term carries its definition')
                     pairs = pg.eval_on_selector_all('[data-v]', 'es=>es.map(e=>[e.dataset.src,e.dataset.v])')
-                    bad = [(s, v2) for s, v2 in pairs if expected(s) != v2]
+                    bad = [(s, v2) for s, v2 in pairs if not same(expected(s), v2)]
                     check(not bad, f'{tag}: {len(pairs)} numbers equal their source cell' + (f' (bad {bad[:3]})' if bad else ''))
                     check(not errs, f'{tag}: no console error' + (f' ({errs[:2]})' if errs else ''))
                     if dev == 'phone':
