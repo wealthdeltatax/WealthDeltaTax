@@ -1,0 +1,18 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy
+dry-run,288c,fa2a9d3d,b,"E2 extra growth, points a year",1.0,+,six_share,25,0.0116522811344,0.0512330456227,0.0675092478422,"range across the grid, not a probability",10,N1
+dry-run,288c,fa2a9d3d,b,"E2 extra growth, points a year",1.0,+,nine_share,25,0.00300381436745,0.0132072472982,0.017403051494,"range across the grid, not a probability",10,N1
+dry-run,288c,fa2a9d3d,b,"E2 extra growth, points a year",1.0,+,fund_pct_gdp,25,134.336253794,225.654357994,366.937786254,"range across the grid, not a probability",10,N1
+dry-run,288c,fa2a9d3d,b,"E2 extra growth, points a year",1.0,+,payer_share,25,0.5,0.6,0.6,"range across the grid, not a probability",10,N1
+dry-run,288c,fa2a9d3d,b,"E2 extra growth, points a year",1.0,+,net_wdt_pct_gdp,25,0.376252822537,2.22564417417,4.90860645303,"range across the grid, not a probability",10,N1
+dry-run,288c,fa2a9d3d,b,"E2 extra growth, points a year",1.0,+,bloc,25,0,0.4,0.51,"range across the grid, not a probability",10,N1
+dry-run,288c,fa2a9d3d,b,"E2 extra growth, points a year",1.0,+,half,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,fa2a9d3d,b,"E2 extra growth, points a year",1.0,+,maj50,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,fa2a9d3d,b,"E2 extra growth, points a year",1.0,+,refund_peak,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,fa2a9d3d,b,"E2 extra growth, points a year",1.0,+,refund_total,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,fa2a9d3d,b,"E2 extra growth, points a year",1.0,+,political_failure,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,fa2a9d3d,b,"E2 extra growth, points a year",1.0,+,six_median_time,,,,,"range across the grid, not a probability",10,N1
+dry-run,288c,fa2a9d3d,b,"E2 extra growth, points a year",1.0,+,six_never_share,,1,1,1,"range across the grid, not a probability",10,N1
+dry-run,288c,fa2a9d3d,b,"E2 extra growth, points a year",1.0,+,nine_median_time,,,,,"range across the grid, not a probability",10,N1
+dry-run,288c,fa2a9d3d,b,"E2 extra growth, points a year",1.0,+,nine_never_share,,1,1,1,"range across the grid, not a probability",10,N1
+dry-run,288c,fa2a9d3d,b,"E2 extra growth, points a year",1.0,+,borrowing_share,25,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+dry-run,288c,fa2a9d3d,b,"E2 extra growth, points a year",1.0,+,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",10,N1

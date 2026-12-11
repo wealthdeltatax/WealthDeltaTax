@@ -1,0 +1,18 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy
+dry-run,288c,fa2a9d3d,a,pace_carry,off,,six_share,25,0.00832305795314,0.0414303329223,0.0585203452528,"range across the grid, not a probability",10,N1
+dry-run,288c,fa2a9d3d,a,pace_carry,off,,nine_share,25,0.00214558169104,0.010680228862,0.0150858232676,"range across the grid, not a probability",10,N1
+dry-run,288c,fa2a9d3d,a,pace_carry,off,,fund_pct_gdp,25,108.935781585,193.58728422,354.785314342,"range across the grid, not a probability",10,N1
+dry-run,288c,fa2a9d3d,a,pace_carry,off,,payer_share,25,0.497,0.595,0.6,"range across the grid, not a probability",10,N1
+dry-run,288c,fa2a9d3d,a,pace_carry,off,,net_wdt_pct_gdp,25,-1.07105642938,1.34143737266,5.46643553006,"range across the grid, not a probability",10,N1
+dry-run,288c,fa2a9d3d,a,pace_carry,off,,bloc,25,0,0.41,0.9982,"range across the grid, not a probability",10,N1
+dry-run,288c,fa2a9d3d,a,pace_carry,off,,half,25,0,0,0.00920053750406,"range across the grid, not a probability",10,N1
+dry-run,288c,fa2a9d3d,a,pace_carry,off,,maj50,25,0,0,0.00920053750406,"range across the grid, not a probability",10,N1
+dry-run,288c,fa2a9d3d,a,pace_carry,off,,refund_peak,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,fa2a9d3d,a,pace_carry,off,,refund_total,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,fa2a9d3d,a,pace_carry,off,,political_failure,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,fa2a9d3d,a,pace_carry,off,,six_median_time,,,,,"range across the grid, not a probability",10,N1
+dry-run,288c,fa2a9d3d,a,pace_carry,off,,six_never_share,,1,1,1,"range across the grid, not a probability",10,N1
+dry-run,288c,fa2a9d3d,a,pace_carry,off,,nine_median_time,,,,,"range across the grid, not a probability",10,N1
+dry-run,288c,fa2a9d3d,a,pace_carry,off,,nine_never_share,,1,1,1,"range across the grid, not a probability",10,N1
+dry-run,288c,fa2a9d3d,a,pace_carry,off,,borrowing_share,25,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+dry-run,288c,fa2a9d3d,a,pace_carry,off,,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",10,N1
