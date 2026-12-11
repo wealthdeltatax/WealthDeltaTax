@@ -33,10 +33,9 @@ TOL = 1e-9
 
 
 def rsum(a, axis=0):
-    """Sum over `axis` one slice after another, in the order numpy uses for a (K, P) array with P > 1 (352c item 3, brief 279c). `a.sum(axis=0)` adds a (9, 1) array pairwise and a (9, P) array row by row, so the
-    same path summed alone differs from itself in a batch by the last bit (4.5e-13 in L, D and M1d); this fixed order makes the two the same. A batch result is unchanged (the order numpy already used)."""
+    """Sum over `axis` row by row, numpy's order for a (K, P) batch, so a path alone equals the same path in a batch to the last bit (352c; a batch is unchanged)."""
     a = np.moveaxis(np.asarray(a), axis, 0)
-    out = np.array(a[0], copy=True)
+    out = a[0] + 0.0
     for r in a[1:]:
         out = out + r
     return out

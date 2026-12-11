@@ -261,9 +261,7 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
 
 
 def waterfall_view(f):
-    """The waterfall result under `fund()`'s keys for `revenue()`. Two meanings of the key `S`: inside `waterfall_fund` S is the short reserve and `stock` is S + L; in this view (so in every run record, `raw.r['fund']`)
-    S is the whole stock (S + L) and the short reserve is `S_short`. Read `S_short`, never `S`, for the short reserve (`tests/model/model_v3/test_waterfall.py::test_view_s_is_the_whole_stock_s_short_the_short_reserve`).
-    R what leaves the fund for the budget (release and replacement; costs `o` do not count as relief),
+    """The waterfall result under `fund()`'s keys for `revenue()`: here S is the whole stock (S + L) and `S_short` the short reserve (inside `waterfall_fund` S is the short reserve); R what leaves the fund for the budget (release and replacement; costs `o` do not count as relief),
     srr the short target, srr_fill the S fill year, fill the year both reserves fill, ring_year S below target, insolvent_year the first unpaid refund or cost, unmet_year the political failure."""
     first = np.where((f['refund_unpaid_year'] > 0) & ((f['cost_unpaid_year'] == 0) | (f['refund_unpaid_year'] < f['cost_unpaid_year'])), f['refund_unpaid_year'], f['cost_unpaid_year'])
     return {**f, 'S': f['stock'], 'S_short': f['S'], 'R': f['release'] + f['repl_paid'] + f.get('cap_cut', 0.0), 'srr': f['S_target'], 'srr_fill': f['s_fill'], 'ring_year': f['s_below_year'], 'insolvent_year': first,

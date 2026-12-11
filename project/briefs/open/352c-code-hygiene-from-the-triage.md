@@ -45,7 +45,7 @@ None.
 - **Done:** S1 (items 1, 2, 4, 5, 7 and the one tripwire re-pin) and S2 (items 3 and 6). Item 3: `rsum` in `replacement.py` (row by row, the order numpy already used for a batch) at all eleven K-axis float sums; two tests. Item 6: the stored screening files are marked historic (note in `results/screening/report.md`, not regenerated); the cap rule 1/tau_m in `agent-code.md`.
 - **Next:** the guru merges when `standard-checks` is green.
 - **Decisions:** item 7 in S1; screening measure names `s_empty_share` are not output ids and stay; the 272c run id is in `studies.py` only (the report is outside Touches); `results/council-two/council_two.py:94` has the same pattern and is outside Touches, left.
-- **Gotchas:** the first push failed `test_fixture_is_current` (I had edited the generated fixture by hand; fixed by running `make_fixture.py`); no test run locally by rule; the test values were derived by hand and by the order rule; the tripwire holds but does not exercise replacement.
+- **Gotchas:** the second push failed R9 (line budgets): `waterfall.py` docstring cut to its old two lines, `test_replacement.py` tests merged into one, and the `replacement.py` code budget raised 260 to 270 in `architecture.md` for `rsum` (total row 8,545 to 8,555, equal to the sum of the rows); the first push failed `test_fixture_is_current` (I had edited the generated fixture by hand; fixed by running `make_fixture.py`); no test run locally by rule; the test values were derived by hand and by the order rule; the tripwire holds but does not exercise replacement.
 - **Resume:** none.
 - **Not run:** the model tests, `tests/project`, the lever smoke (on Actions with the PR).
 - **State:** review
