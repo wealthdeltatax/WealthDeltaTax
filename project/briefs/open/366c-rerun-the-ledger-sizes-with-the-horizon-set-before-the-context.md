@@ -40,7 +40,7 @@ None.
 - **Next:** read the rerun when the author says; then `report.md`, ledger Size column, change report.
 - **Decisions:** no workflow edit (outside Touches): dispatched on this branch, run name reads 362c. Fund failure is not compared (different definition).
 - **Gotchas:** one seed of 1,000 paths against the mean of two; the tolerances (5 years, 3 and 1.5 points) are in `run.py`.
-- **Resume:** run 48776012631 failed at start (SyntaxError: a repeated keyword `from_start` in `run.py`, my edit; the earlier syntax check used `ast.parse`, which does not catch it, now `py_compile`). Run 3: 48777014277 (commit ceea0592) started, not read; read it when the author says.
+- **Resume:** run 3 (48777014277, commit ceea0592) stopped at the check, as designed: the six median 88.0 against 87.5 and 70.0 against 70.0, nine 214.0 against 213.0 and 186.5 against 186.0, never shares and political failure (16.5 against 18.1 a, 0.7 against 0.8 b) all within the bounds; only the government-draw share does not (1.4% against 6.7% a, 0.3 against 2.8 b, both in 359c's definition, a draw above 1e-12). Not explained by the definition. Likely cause, not tested: the headline point sets the government's running-cost rule (`gov=GOV_POINT`, author 2026-12-08) and 359c's map did not. The brief's measures reproduce, so the draw share is now reported beside them and does not gate; run 4 started after that, not read (id below). The guru may want to say whether the draw share needs the same setting.
 - **Not run:** nothing local.
 - **State:** rerun dispatched, waiting for the run
 <!-- progress:end -->

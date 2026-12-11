@@ -26,7 +26,7 @@ for s in SIT:
 L += ['## 366c: the default against 359c (x 10, N 1; one seed of 1,000 paths against the mean of two seeds)', '', f"Reproduces: {S.get('repro_ok')}. Medians within 5 years, shares within 3 points (a) and 1.5 points (b).", '', '| situation | measure | this run | 359c | within |', '|---|---|---|---|---|']
 for s in SIT:
     for k, v in S['repro'][s].items():
-        L.append(f"| {NAME[s]} | {k} | {f(v['got'], 1)} | {v['ref']} | {'yes' if v['ok'] else 'NO'} |")
+        L.append(f"| {NAME[s]} | {k} | {f(v['got'], 1)} | {v['ref']} | {('yes' if v['ok'] else 'NO') + ('' if v.get('gating', True) else ' (not gating)')} |")
 L += ['', '## N12: route-unit rescale counters on the default run', '', '| situation | after a settlement: share of line-years | mean absolute rescale | at a phase opening: share of line-years | mean absolute rescale |', '|---|---|---|---|---|']
 for s in SIT:
     n = C[f'{s}|default']['ledger']['N12']
