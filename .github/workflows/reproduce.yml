@@ -1,0 +1,80 @@
+# 368c: the clean-clone test of the reproduction recipe (project/reproduce.md). A clean checkout, a fresh virtual environment with only the listed pins, and the one small cell of project/tools/reproduce_point.py.
+# Starts on a push to the brief's branch whose head commit message contains [run], or by dispatch. A second job runs the move tripwire the recipe names, in the same kind of fresh environment, so a missing package or step shows up as a failure there.
+name: reproduce one number (368c)
+run-name: ${{ inputs.by || 'code' }} 368c reproduce one number
+on:
+  push:
+    branches: ['code/368-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: reproduce-368c-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+env:
+  PYTHON_VERSION: '3.13'
+  NUMPY_PIN: 'numpy==2.5.3'
+  YAML_PIN: 'pyyaml==6.0.3'
+jobs:
+  point:
+    name: one cell from a clean clone
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1                     # a shallow clone: the recipe's cell needs no history
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Fresh environment, numpy and pyyaml only (the first attempt, run 48856066101, had numpy alone and stopped at `No module named yaml`)
+        run: |
+          python -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install "$NUMPY_PIN" "$YAML_PIN"
+          "$RUNNER_TEMP/venv/bin/pip" freeze
+          git rev-parse HEAD
+      - name: The cell (reproduce_point.py)
+        shell: bash
+        run: |
+          mkdir -p out
+          "$RUNNER_TEMP/venv/bin/python" -I project/tools/reproduce_point.py --out out 2>&1 | tee out/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reproduce-point
+          path: out
+          if-no-files-found: warn
+  tripwire:
+    name: the move tripwire from a clean clone
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0                     # the tripwire's pack step reads dates from the git history
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Fresh environment, only what the recipe lists (numpy, pyyaml, pytest, openpyxl, and poppler-utils from apt; the first attempt had no openpyxl, the second no pdftotext, both in the pack step)
+        run: |
+          python -m venv "$RUNNER_TEMP/venv"
+          sudo apt-get install -y --no-install-recommends poppler-utils          # the pack step calls pdftotext (the second attempt, run 48857724259, stopped at FileNotFoundError: 'pdftotext')
+          "$RUNNER_TEMP/venv/bin/pip" install "$NUMPY_PIN" "$YAML_PIN" pytest==9.1.1 openpyxl==3.1.5
+          "$RUNNER_TEMP/venv/bin/pip" freeze
+      - name: The tripwire
+        shell: bash
+        run: |
+          mkdir -p out
+          "$RUNNER_TEMP/venv/bin/python" -I project/restructure/move_tripwire.py 2>&1 | tee out/tripwire.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reproduce-tripwire
+          path: out
+          if-no-files-found: warn

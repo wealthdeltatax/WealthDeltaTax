@@ -36,11 +36,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
-- **Resume:** none.
-- **Not run:** everything.
-- **State:** ready
+- **Done:** S1: `project/reproduce.md`, `project/tools/reproduce_point.py`, `.github/workflows/reproduce.yml` (jobs `point` and `tripwire`), three entries in `project/brief-suggestions.md`. Clean-clone test, run 48858717685 (commit 357adfd5), success in both jobs: the cell (shallow checkout, fresh venv, `numpy==2.5.3 pyyaml==6.0.3`, Python 3.13.18, 200 paths, about 10 s of compute) gives six median 86.0 against 87.5, nine 212.0 against 213.0, never shares 1.0% and 17.5% against 0.9% and 17.1%, political failure 19.0% against 18.1%, all inside three standard errors (tolerances 4.4, 6.1, 2.1, 8.4, 8.6); the tripwire (full clone, numpy, pyyaml, pytest, openpyxl, poppler-utils) PASS in about 1.5 minutes. Gaps found and fixed in the recipe and workflow: the cell needs `pyyaml` (first run 48856066101: `No module named 'yaml'`); the tripwire needs `openpyxl` (same run) and `pdftotext` from apt (run 48857724259). Gaps written as suggestions: no pin file; per-seed rows of 359c not committed; 356c names no run. The claims table (`reproduce.md`) lists each headline claim's stored files and run ids.
+- **Next:** guru merges. The guru may want a brief for the pin file and the per-seed rows.
+- **Decisions:** the script mirrors `pace_map_tranche.py` rather than calling it (`results/` is outside Touches); tolerance three standard errors from the stored P10 to P90 and the two-seed mean; the workflow runs only on `[run]` or dispatch, as the study workflows do.
+- **Gotchas:** the headline page on `main` is a dry run on stored 268c output at x 23.7 (the 288c headline run is not stored), so the claims table points there; one operating system and runner type only; a run of the cell elsewhere is not claimed. `.github/workflows/reproduce.yml` is new: a merge under `.github/` deploys the site (AGENTS.md), the site build is not affected by it.
+- **Resume:** done on `code/368-reproduce`.
+- **Not run:** no local run (Actions only); `check_agent_docs.py` passes.
+- **State:** done, waiting for standard-checks
 <!-- progress:end -->
