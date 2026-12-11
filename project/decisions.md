@@ -2,6 +2,9 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-11 (evening): six briefs for the idle agents
+- 367c the limitations and assumptions page (ready, S2 after 288c); 368c a reproduction recipe tested in a clean clone (ready); 369r the joint income and wealth distribution (OpenAI, ready); 370c pass-or-fail hygiene, the G46 ruling and the neutral-check flags (held, after 288c); 371r the evidence argument for the selected effects, for 342c (OpenAI, ready); 372c the papers bridge note (held, after 288c). The runner-loss troubleshooting stays with the 288c agent.
+
 ## 2026-12-11: predictions for the 288c run
 - `results/headline/predictions.md`: a hypothesis (the pace x decides almost everything; N second; the fund third; L unbounded; the share of failed paths overstates the typical shortfall) and 17 numbered, falsifiable predictions with basis, confidence and the result that would falsify, written before the run was read. The agent marks each held or failed in the run record.
 
