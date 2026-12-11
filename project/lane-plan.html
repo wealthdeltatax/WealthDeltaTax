@@ -263,11 +263,11 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "" },
     { id: "3", name: "Agent 3", note: "359c (The pace map and the fund check under the…)" },
-    { id: "4", name: "Agent 4", note: "360c (Trace the fund_cap replace cells)" },
+    { id: "4", name: "Agent 4", note: "" },
     { id: "5", name: "Agent 5", note: "288c (The headline baseline run and the headline…)" },
     { id: "6", name: "Agent 6", note: "" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
-    { id: "E", name: "You · decisions", note: "decisions for 288c, 342c, 352c, 359c, 360c" },
+    { id: "E", name: "You · decisions", note: "decisions for 288c, 342c, 352c, 359c" },
     { id: "G", name: "Held", note: "352c (Code hygiene from the triage), then 342c" }
   ];
   // lanes:end
@@ -277,8 +277,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "288c", lane: "5", at: 0, len: 2, st: "hold", t: "The headline baseline run and the headline table (the numbers the first paper opens with)", needs: [{ id: "359c" }], why: "One baseline, a map and not a forecast: the grounded case (a pure continuation of today's data, every effect at zero), with situations (a) and (b) as the band ((b) the author's closer match to current UK reinvestment, the central reading; (a) the cautious bound).", files: "results/headline/ (new), results/final-run/ (new run folder…" },
     { id: "342c", lane: "G", at: 0, len: 2, st: "hold", t: "The selected-effects point and the combined run (after 288c)", needs: [{ id: "288c" }], why: "288c is the grounded, effects-zero reference with the sweeps around it.", files: "model-specs/selected-effects-point.md, results/final-run/<ru…" },
     { id: "352c", lane: "G", at: 0, len: 2, st: "hold", t: "Code hygiene from the triage", needs: [], why: "The small defects the triage kept: the group B and C items.", files: "model/model_v3/core/, tests/, results/dashboard/, levers.jso…" },
-    { id: "359c", lane: "3", at: 0, len: 2, st: "ready", t: "The pace map and the fund check under the tranche levy (x by N)", needs: [], why: "The 288c headline levy is `tranche` (author, 2026-12-10), its net rate N 1, 2, 3 (% of GDP) and x are council parameters swept, not chosen; the constant 2.82% is a comparator.", files: "results/council-scenario/run.py or a new study driver under…" },
-    { id: "360c", lane: "4", at: 0, len: 1, st: "review", t: "Trace the fund_cap replace cells (L ends at 0)", needs: [], why: "In 350c every `fund_cap` `replace` cell (c 1, 2, 3, 5) behaved like the cap flag on: L 0, the six in 1 to 9 years, political failure 100%, nothing released to payers; the spec says L never falls below L* by a release.", files: "results/fund-cap-trace/; no model/ file." }
+    { id: "359c", lane: "3", at: 0, len: 2, st: "ready", t: "The pace map and the fund check under the tranche levy (x by N)", needs: [], why: "The 288c headline levy is `tranche` (author, 2026-12-10), its net rate N 1, 2, 3 (% of GDP) and x are council parameters swept, not chosen; the constant 2.82% is a comparator.", files: "results/council-scenario/run.py or a new study driver under…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -411,8 +410,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "288c", "t": "288c: The headline baseline run and the headline…", "tag": "decision", "when": "Needed for 288c", "why": "One baseline, a map and not a forecast: the grounded case (a pure continuation of today's data, every effect at zero), with situations (a) and (b) as the band ((b) the author's closer match to current UK reinvestment, the central reading; (a) the cautious bound).", "steps": [], "qs": ["none"], "bar": "288c"},
     {"id": "342c", "t": "342c: The selected-effects point and the combine…", "tag": "decision", "when": "Needed for 342c", "why": "288c is the grounded, effects-zero reference with the sweeps around it.", "steps": [], "qs": ["none"], "bar": "342c"},
     {"id": "352c", "t": "352c: Code hygiene from the triage", "tag": "decision", "when": "Needed for 352c", "why": "The small defects the triage kept: the group B and C items.", "steps": [], "qs": ["none"], "bar": "352c"},
-    {"id": "359c", "t": "359c: The pace map and the fund check under the…", "tag": "decision", "when": "Needed for 359c", "why": "The 288c headline levy is `tranche` (author, 2026-12-10), its net rate N 1, 2, 3 (% of GDP) and x are council parameters swept, not chosen; the constant 2.82% is a comparator.", "steps": [], "qs": ["none"], "bar": "359c"},
-    {"id": "360c", "t": "360c: Trace the fund_cap replace cells", "tag": "decision", "when": "Needed for 360c", "why": "In 350c every `fund_cap` `replace` cell (c 1, 2, 3, 5) behaved like the cap flag on: L 0, the six in 1 to 9 years, political failure 100%, nothing released to payers; the spec says L never falls below L* by a release.", "steps": [], "qs": ["none"], "bar": "360c"}
+    {"id": "359c", "t": "359c: The pace map and the fund check under the…", "tag": "decision", "when": "Needed for 359c", "why": "The 288c headline levy is `tranche` (author, 2026-12-10), its net rate N 1, 2, 3 (% of GDP) and x are council parameters swept, not chosen; the constant 2.82% is a comparator.", "steps": [], "qs": ["none"], "bar": "359c"}
   // todo:end
   ];
   var TODO_BY_ID = {}, TODO_BY_BAR = {};

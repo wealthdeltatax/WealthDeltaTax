@@ -2,6 +2,10 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-11: 360c and 288c S1 merged
+- 360c (agent 4, PR 139): the `fund_cap` `replace` use is a design defect, not a coding slip. The release X is spent as cuts costing X a year; next year that cost joins D, L* reads n(D+X), L falls below the pause line and D drains it (a, x 20, c 3: six in 5 to 6 years, political failure 82%, L 0; `rebate` L 60% of GDP, failure 2%; no cap L 291% (a), 360% (b)). A fix (limit the release so L stays at or above n(D+X) after the cut) is the author's call; until then 288c labels the `replace` ribbon rows "defective rule, not a result".
+- 288c S1 (agent 5, PR 140): the headline driver at full scope merged (x by levy grid, ribbons around the reference x 10 and N1, `o` and s, settings per the rulings, borrowing, M17, M2 readings), dry run green; not dispatched. Open: the return route for the outputs (a workflow job pushing to a results branch was blocked by an automatic check; the author decides), the run plan and job split, `pace_carry` rule for the grid, stock identity, stubs.
+
 ## 2026-12-11: 288c scope, S1 instruction; 360c
 - Author: the x by N grid gives full headline outcomes, lever ribbons run around the labelled reference (x and N their own ribbons); wire `o` and s, other unwired levers wired from stored solves if cheap or labelled skipped. 288c S1 instruction written in the brief (return route for outputs, flow identity, point record, with-death line, borrowing and M17). 360c (agent 4): trace the `fund_cap` `replace` cells, read-only; 288c labels those ribbon rows after its verdict.
 

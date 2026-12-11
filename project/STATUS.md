@@ -12,7 +12,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | free |  |
 | Agent 3 | 359c (The pace map and the fund check under the…) |  |
-| Agent 4 | 360c (Trace the fund_cap replace cells) |  |
+| Agent 4 | free |  |
 | Agent 5 | 288c (The headline baseline run and the headline…) |  |
 | Agent 6 | free |  |
 | OpenAI agent (notes only) | free |  |
@@ -28,6 +28,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-11: 360c (PR 139) merged and retired: `replace` cap is a design defect. 288c S1 (PR 140) merged, brief open, not dispatched. 359c (agent 3) full runs green, report pending.
 - 2026-12-10: 350c (PRs 128, 137) merged and retired: no middle-path cell works (cap cells 93 to 100% political failure or the replacement stalls); proposal A2 s 6 alone, cap off, held at x 5, 10, 20, 30; L unbounded (author rules). 288c has no brief left to wait on; the guru audit is next.
 - 2026-12-10: 356c (PR 135) and 353c (PRs 134, 136) merged and retired. Pace map in `results/council-scenario/pace-map.md`: political failure under 50% up to x about 20.7 (a), 25.5 (b); the author picks the headline x. 353c: triage items 1, 2, 3, 5 dropped, 4 kept. 350c S2 is next (agent 2); 288c waits on it.
 - 2026-12-10: 354c (PR 130) merged and retired: nine-tax non-payer saving rescaled to the household bill (factor 0.927; median worker D5 99.1% etb, 111.5% proportional); `six` unchanged. OpenAI notes 05 and 06 recorded; their checks are in 288c's audit. 288c now waits on 350c and 356c (PR 135 conflicts, with agent 4).

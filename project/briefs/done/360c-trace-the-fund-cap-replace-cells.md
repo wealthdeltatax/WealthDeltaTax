@@ -1,6 +1,6 @@
 # 360: Trace the `fund_cap` `replace` cells (L ends at 0)
 
-- **Status:** review (secondary, read-only; gates only the labelling of 288c's fund-cap ribbon rows)
+- **Status:** done (PR 139 merged 2026-12-11)
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 1
@@ -42,7 +42,7 @@ None.
 - **Gotchas:** the second run's two matrix jobs shared one artifact name (fixed afterwards); logs were read per job.
 - **Resume:** none.
 - **Not run:** nothing locally by rule; x other than 20 and `rebate` beyond the one cell were not traced.
-- **State:** review
+- **State:** done, merged
 <!-- progress:end -->
 
 Change report
