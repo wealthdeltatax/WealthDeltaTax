@@ -2,6 +2,9 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-11: severity outputs, 364c, 365c
+- Author: the model maps a space; shares of paths that failed are secondary. 288c gets a "Severity outputs" section (first-breach year, maximum gap, expected shortfall, gap-years, cumulative shares at years 30, 50, 100, 300, materiality tiers on the fund-failure flag, completion curves with censoring, a fan of the shortfall) and a stage S1b before dispatch. 364c (held, Needs 288c): the reactive council as a swept policy response (pace, rate, reversal; gain 0 is the unreactive baseline). 365c (ready, read-only): an inventory of pass or fail gates, invariants against classifiers. OA-20261211-01 indexed.
+
 ## 2026-12-11: second-angle note to the OpenAI agent (363r)
 - Author wants the model read as a map of the space, not a pass line, and a second angle: brief 363r (OpenAI) on how studies report severity without pass or fail and on the direction of nine assumptions that lean towards failure looking frequent. The guru's own view stands as written in the brief: classifiers (political and fund failure shares, "never finishes", `maj50`) get severity beside them in 288c; invariants stay.
 
