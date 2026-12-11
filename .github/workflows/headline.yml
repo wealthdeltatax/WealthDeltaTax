@@ -10,6 +10,7 @@ on:
       by: {description: 'Role tag shown in the run name', default: 'code'}
       chunk: {description: 'Paths a chunk of the point run: 1000 (default) or 5000 (the byte-identity comparison)', default: '1000'}
       parts: {description: 'Number of part jobs (1 to 12)', default: '4'}
+      only_part: {description: 'Run only this part (a timing run at full size; the merge is skipped); empty: all parts', default: ''}
 concurrency:
   group: study-288c-${{ github.ref }}-${{ inputs.chunk || '1000' }}
   cancel-in-progress: false
@@ -23,10 +24,11 @@ jobs:
       - id: m
         env:
           PARTS: ${{ inputs.parts || '4' }}
+          ONLY: ${{ inputs.only_part || '' }}
         run: |
           case "$PARTS" in ''|*[!0-9]*) echo "parts must be a number"; exit 1;; esac
           if [ "$PARTS" -lt 1 ] || [ "$PARTS" -gt 12 ]; then echo "parts must be 1 to 12"; exit 1; fi
-          echo "matrix=$(python3 -c 'import json,sys; print(json.dumps(list(range(int(sys.argv[1])))))' "$PARTS")" >> "$GITHUB_OUTPUT"
+          echo "matrix=$(python3 -c 'import json,sys; print(json.dumps([int(sys.argv[2])] if sys.argv[2] else list(range(int(sys.argv[1])))))' "$PARTS" "$ONLY")" >> "$GITHUB_OUTPUT"
   part:
     needs: plan
     strategy:
@@ -42,9 +44,10 @@ jobs:
       artifact: headline-part-${{ matrix.part }}-chunk-${{ inputs.chunk || '1000' }}
       timeout: 355
       print: part.json
+      print_max_kb: 300
   merge:
     needs: part
-    if: needs.part.result == 'success'
+    if: needs.part.result == 'success' && inputs.only_part == ''
     uses: ./.github/workflows/study-reusable.yml
     with:
       brief: 288c
@@ -58,3 +61,31 @@ jobs:
       timeout: 120
       print: run-info.json headline.json point_record.json tables.md
       print_max_kb: 900
+  publish:
+    # Author-approved 2026-12-11 (brief 288c, rulings): a narrow step that commits the run's output files to a results branch only. What it can write: the files of this run's artifacts (headline-*), copied under `results-out/`,
+    # as one commit on a NEW orphan branch named `results/288c-...` (no history of main). It refuses any other branch name, never pushes `main`, touches no workflow or source file; its token is `contents: write` for this job only.
+    needs: [part, merge]
+    if: always() && needs.part.result == 'success' && (needs.merge.result == 'success' || needs.merge.result == 'skipped')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: headline-*
+          path: results-out
+      - name: Commit the output files to the results branch (only)
+        env:
+          BRANCH: results/288c-${{ github.run_id }}-chunk-${{ inputs.chunk || '1000' }}
+        run: |
+          case "$BRANCH" in results/288c-*) ;; *) echo "refusing branch $BRANCH"; exit 1;; esac
+          find results-out -type f -size +90M -print -delete
+          git config user.name 'github-actions'
+          git config user.email 'github-actions@users.noreply.github.com'
+          git checkout -q --orphan "$BRANCH"
+          git rm -rq --cached . || true
+          git add -f results-out
+          git commit -q -m "288c outputs of run ${{ github.run_id }} (commit ${{ github.sha }}); files only"
+          git push -q origin "HEAD:refs/heads/$BRANCH"
+          echo "results branch: $BRANCH" >> "$GITHUB_STEP_SUMMARY"

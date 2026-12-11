@@ -72,3 +72,31 @@ jobs:
           done
           echo "=====COMPARE-END fail=$fail"
           exit $fail
+  publish:
+    # Author-approved 2026-12-11 (brief 288c, rulings): a narrow step that commits the run's output files to a results branch only. What it can write: the files of this run's artifacts (headline-dry-*), copied under `results-out/`,
+    # as one commit on a NEW orphan branch named `results/288c-...` (no history of main). It refuses any other branch name, never pushes `main`, touches no workflow or source file; its token is `contents: write` for this job only.
+    needs: [study, merge]
+    if: always() && needs.study.result == 'success' && needs.merge.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: headline-dry-*
+          path: results-out
+      - name: Commit the output files to the results branch (only)
+        env:
+          BRANCH: results/288c-dry-${{ github.run_id }}
+        run: |
+          case "$BRANCH" in results/288c-*) ;; *) echo "refusing branch $BRANCH"; exit 1;; esac
+          find results-out -type f -size +90M -print -delete
+          git config user.name 'github-actions'
+          git config user.email 'github-actions@users.noreply.github.com'
+          git checkout -q --orphan "$BRANCH"
+          git rm -rq --cached . || true
+          git add -f results-out
+          git commit -q -m "288c outputs of run ${{ github.run_id }} (commit ${{ github.sha }}); files only"
+          git push -q origin "HEAD:refs/heads/$BRANCH"
+          echo "results branch: $BRANCH" >> "$GITHUB_STEP_SUMMARY"

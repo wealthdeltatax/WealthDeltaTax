@@ -3,7 +3,7 @@ The whole run is one command (Actions only, never by hand):
   NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/headline/run.py --mode full --workers N --out DIR [--chunk 1000|5000]     (--mode dry: 50 paths, 30 years, one seed, two values a lever: the S0 proof)
 `--mode` has no default and `full` refuses to start unless `--confirm-full 288c` is given: a mistyped command cannot start the 10,000-path run.
 The point (the grounded case, model-specs/hand-picked-point-draft.md): the 268c council, tranche levy net 1% of GDP (N1), x solved for it (293c), end threshold GBP 150,000 fixed, fund cost rule `government`
-(grant 1 of the running cost for 20 years, cooperation on), opening short reserve 0.5% of year-1 GDP, no promise floor, no fund cap, `pace_carry` off, every effect 0, incidence `proportional`, scenario none.
+(grant 1 of the running cost for 20 years, cooperation on), opening short reserve 0.5% of year-1 GDP, no promise floor, no fund cap, `pace_carry` on (author 2026-12-11, as 350c and 359c; one ribbon row carry off), every effect 0, incidence `proportional`, scenario none.
 Point: 10,000 paths of seed 20261118 in chunks (`--chunk`, 1,000 by default; 5,000 is the byte-identity comparison), 300 years, both situations. Ribbons and cube: 1,000 paths a cell pooled over seeds 20261118, 20261125, 20261201.
 Each lever is swept one at a time on both sides where it has two; a lever whose wiring is not merged or not built in a study driver is written as a skipped cell with its reason (a labelled gap, never a silent default).
 Levers read from the merged model by name: `line_growth` (338c) and `promise_regime` (339c) are looked up in levers.json; when absent the point records the gap.
@@ -87,7 +87,7 @@ def descent(years):
 
 
 COUPLED = dict(path='triggered', w_start=W_HI, steps=14, shape='log_linear', milestone=1.0, floor=0.0, dwell=5, max_passes=6)
-BASE = dict(levy=REF_LEVY, x=REF_X, end=PD.END_GBP, thr=None, gov=GOV_POINT, seed_pct=0.5, promise=None, regime=BACKSTOP, fcap=None, lb=None, fund=FUND, lines='cohort', anchor='external', scope='nine', eff={}, carry=False, adv='none', incidence='proportional')
+BASE = dict(levy=REF_LEVY, x=REF_X, end=PD.END_GBP, thr=None, gov=GOV_POINT, seed_pct=0.5, promise=None, regime=BACKSTOP, fcap=None, lb=None, fund=FUND, lines='cohort', anchor='external', scope='nine', eff={}, carry=True, adv='none', incidence='proportional')
 
 
 def eff_cell(key, v):
@@ -108,8 +108,8 @@ SWEEPS = [
     lv('fund cost rule (government grant, years)', 'policy', 'g100 20 years, cooperation on', ('own', 'g50 20 years, cooperation on', 'g100 10 years, cooperation on'), '304c', 'choice (author 2026-12-08)',
        lambda v: lambda c: dict(c, gov={'own': None, 'g50 20 years, cooperation on': dict(GOV_POINT, share=0.5), 'g100 10 years, cooperation on': dict(GOV_POINT, years=10)}[v]), 'own, g50, g100 10 years'),
     lv('opening short reserve, % of year-1 GDP', 'policy', 0.5, (0.0, 0.25, 1.0, 2.0), '299c, 310c', 'choice; precedents 0.2 to 1.8% (OA-20261208-10)', lambda v: lambda c: dict(c, seed_pct=v), '0 to 2%'),
-    lv('pace_carry', 'policy', 'off', ('on',), '312c', 'choice', lambda v: lambda c: dict(c, carry=True), 'off, on'),
-    lv('fund_cap (multiple of L*, release to faster cuts) [replace: label waits for 360c]', 'policy', 'off', (1.0, 2.0, 3.0, 5.0), '336c, 350c', 'choice; no precedent for a hard cap; the replace rows are unlabelled until 360c reads', lambda v: lambda c: dict(c, fcap=dict(multiple=float(v), use='replace')), 'off, 1 to 5'),
+    lv('pace_carry', 'policy', 'on', ('off',), '312c, 350c', 'choice (author 2026-12-11: on for the grid and the point; the off row is the one comparison)', lambda v: lambda c: dict(c, carry=False), 'on, off'),
+    lv('fund_cap (multiple of L*, release to faster cuts) [defective rule, not a result (360c)]', 'policy', 'off', (1.0, 2.0, 3.0, 5.0), '336c, 350c', 'choice; no precedent for a hard cap; the replace rows are labelled a defective rule, not a result (360c; the fix is brief 361c, held until after the first run) reads', lambda v: lambda c: dict(c, fcap=dict(multiple=float(v), use='replace')), 'off, 1 to 5'),
     lv('fund_cap (multiple of L*, release rebated to payers)', 'policy', 'off', (1.0, 2.0, 3.0, 5.0), '336c, 350c', 'choice (cap_release rebate)', lambda v: lambda c: dict(c, fcap=dict(multiple=float(v), use='rebate')), 'off, 1 to 5'),
     lv('l_bound (L* bound, multiple of GDP)', 'policy', 'off', (1.0, 2.0, 3.0), '349c, 350c', 'choice (349c)', lambda v: lambda c: dict(c, lb=v), 'off, 1 to 3'),
     lv('fund size s (S target, A2)', 'policy', FUND['s'], (3.0,), '349c, 350c', 'choice: s 3 is 349c\'s base; no upper range read', lambda v: lambda c: dict(c, fund=dict(c['fund'], s=v)), '3 and 6'),
@@ -365,9 +365,9 @@ def point_coordinates(fin, grid_n):
         dict(lever='fund cost rule', value='government, grant 1 for 20 years, cooperation on', kind='policy', source='choice (author 2026-12-08, 304c)'),
         dict(lever='opening short reserve, % of year-1 GDP', value=0.5, kind='policy', source='choice; precedents 0.2 to 1.8% (OA-20261208-10); confirmed 2026-12-08'),
         dict(lever='fund design', value='A2, s 6, cap flag off', kind='policy', source='labelled choice (349c, 350c: the cap flag on fails the promise and empties the fund); register I-D8d, I-D8f, I-D8s'),
-        dict(lever='fund_cap and l_bound', value='off', kind='policy', source='choice; swept in ribbons (336c, 349c); the replace rows are unlabelled until 360c'),
+        dict(lever='fund_cap and l_bound', value='off', kind='policy', source='choice; swept in ribbons (336c, 349c); the replace rows are labelled a defective rule, not a result (360c; the fix is brief 361c, held until after the first run)'),
         dict(lever='promise_regime', value='backstop, unlimited', kind='policy', source='author 2026-12-10 (339c): the government borrowing a failure needs is reported, never counted as revenue'),
-        dict(lever='pace_carry', value='off', kind='policy', source='choice (author); one labelled ribbon row'),
+        dict(lever='pace_carry', value='on', kind='policy', source='author 2026-12-11, as 350c and 359c; one labelled ribbon row with carry off'),
         dict(lever='line_growth', value='cohort', kind='judgement', source='338c: a line keeps its place in the wealth distribution; persons is a ribbon row'),
         dict(lever='line_anchor', value='external: GDP index plus 1.1 (a) or 2.1 (b) points', kind='judgement', source='341c: the evidence rate; a scenario, not a forecast; arm is a ribbon row'),
         dict(lever='incidence_scope', value='nine, rescaled to the household tax bill (one factor)', kind='judgement', source='354c; ledger N1; six is a ribbon row'),
