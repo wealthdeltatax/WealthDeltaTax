@@ -11,6 +11,7 @@ on:
       chunk: {description: 'Paths a chunk of the point run: 1000 (default) or 5000 (the byte-identity comparison)', default: '1000'}
       parts: {description: 'Number of part jobs (1 to 12)', default: '4'}
       only_part: {description: 'Run only this part (a timing run at full size; the merge is skipped); empty: all parts', default: ''}
+      repro: {description: 'true: the reproduction check of 359c (the reference case x 10, N1, 1,000 paths a situation, full mode, about 3 minutes; set parts 1 and only_part 0); empty: the run', default: ''}
 concurrency:
   group: study-288c-${{ github.ref }}-${{ inputs.chunk || '1000' }}
   cancel-in-progress: false
@@ -39,11 +40,11 @@ jobs:
     with:
       brief: 288c
       role: ${{ inputs.by || 'code' }}
-      driver: results/headline/run.py --mode full --confirm-full 288c --chunk ${{ inputs.chunk || '1000' }} --parts ${{ inputs.parts || '4' }} --part ${{ matrix.part }} --workers {nproc} --out out
+      driver: results/headline/run.py --mode full --confirm-full 288c --chunk ${{ inputs.chunk || '1000' }} --parts ${{ inputs.parts || '4' }} --part ${{ matrix.part }} ${{ inputs.repro == 'true' && '--repro' || '' }} --workers {nproc} --out out
       out_dir: out
       artifact: headline-part-${{ matrix.part }}-chunk-${{ inputs.chunk || '1000' }}
       timeout: 355
-      print: part.json
+      print: ${{ inputs.repro == 'true' && 'repro.json' || 'part.json' }}
       print_max_kb: 300
   merge:
     needs: part

@@ -24,6 +24,7 @@ ap.add_argument('--out', default='out')
 ap.add_argument('--part', type=int, default=0, help='this process runs the units assigned to this part (0 to parts - 1); the units are whole grid cases and whole ribbon or cube cells')
 ap.add_argument('--parts', type=int, default=1, help='the number of parts the run is split into (one Actions job each; 355-minute cap)')
 ap.add_argument('--merge', default='', help='a folder of part folders (each with part.json): merge them into --out and run the acceptance checks')
+ap.add_argument('--repro', action='store_true', help='the reproduction check of 359c: only the first chunk (1,000 paths) of the reference case (x 10, N1), both situations; prints and writes repro.json; no contract files')
 ap.add_argument('--plan', action='store_true', help='print the full run plan (counts, weights, estimated minutes a part) and stop; no model is run')
 ARGS = ap.parse_args()
 if ARGS.mode == 'full' and ARGS.confirm_full != '288c':
@@ -387,8 +388,8 @@ def wcsv(path, header, rows):
         w.writerows(rows)
 
 
-SEC_PER_WEIGHT = 40.0        # seconds of one core for weight 1 = a 1,000-path, 300-year council cell: 359c's full run took 46 to 68 s a job (24 + 2 jobs, one cell each, about 25 s of set-up); the point run's extras (M17, M2, flows) weigh 1.5
-POINT_WEIGHT = 1.5
+SEC_PER_WEIGHT = 55.0        # seconds of one core for weight 1 = a 1,000-path, 300-year council cell: 359c's full run took 46 to 68 s a job (24 + 2 jobs, one cell each, about 25 s of set-up); the point run's extras (M17, M2, flows) weigh 1.5
+POINT_WEIGHT = 1.17          # a 1,000-path point chunk took about 65 s on Actions (run 48734429836, 80 chunks), which is 43 s a point weight of 1.5 and 1.17 cell weights at 55 s; ribbon cells took 162 to 172 s a 3-seed cell (about 55 s a weight)
 
 
 def settings(dry):
@@ -456,7 +457,7 @@ def plan(parts, workers=4):
     est = [round(l * SEC_PER_WEIGHT / workers / 60, 1) for l in load]
     return dict(cases=len(cases), point_chunks=kinds['point'], ribbon_cells=kinds['ribbon'], cube_cells=kinds['cube'], skipped_ribbon_cells=len(rib), total_weight=round(sum(w.values()), 1), core_hours=round(sum(w.values()) * SEC_PER_WEIGHT / 3600, 1),
                 parts=parts, workers=workers, part_weights=[round(l, 1) for l in load], part_minutes_estimate=est, cap_minutes=355, headroom_x=round(355 / max(est), 1), sec_per_weight=SEC_PER_WEIGHT, point_weight=POINT_WEIGHT,
-                note='an estimate: weight 1 is a 1,000-path, 300-year council cell (359c measured about 40 s); the point cases weigh 1.5 for M17, M2 and the flows (assumed, to be measured); the cores scale perfectly (assumed); set-up about 3 minutes a job')
+                note='rates measured on the first 110 jobs of one real part (run 48734429836, a runner lost at 45.6 minutes): about 55 s a weight for a 1,000-path, 300-year cell (ribbon cells, three seeds each, 162 to 172 s four at a time) and about 65 s for a 1,000-path point chunk (weight 1.17); the whole part was never timed; the cores are assumed to scale as they did there (4 jobs at once); set-up about 3 minutes a job')
 
 
 M17 = (('peak', 'peak_burden_gbp'), ('cum', 'cum_burden_years_of_income'), ('before', 'years_in_burden_before_positive'), ('never_pos', 'never_positive_share'), ('never', 'never_in_burden_share'), ('payers', 'payer_households_share'))
@@ -474,6 +475,24 @@ def run_part():
     RIBMAP.update(ribmap)
     who, load = assign_parts(unit_weights(jobs, S), ARGS.parts)
     mine = [j for j in jobs if who[unit_key(j)] == ARGS.part]
+    if ARGS.repro:
+        mine = [j for j in jobs if j[0] == 'point' and j[2][1] == REF_X and j[2][2] == REF_LEVY and j[2][3] == 0]
+        print(f'288c reproduction check: {len(mine)} jobs, horizon {H}, {CHUNK} paths each', flush=True)
+        res = list(mp.get_context('fork').Pool(ARGS.workers).imap_unordered(job, mine, chunksize=1)) if ARGS.workers > 1 else [job(j) for j in mine]
+        rep = {}
+        for k, i, v, e in res:
+            if e:
+                print('failed', e, flush=True)
+                sys.exit(1)
+            ag = aggregates(v['series'], v['times'])
+            rep[v['sit']] = dict(paths=int(v['series']['six_share'].shape[1]), horizon=int(v['series']['six_share'].shape[0]), six=dict(median=ag['six']['median'], p10=ag['six']['p10'], p90=ag['six']['p90'], never=ag['six']['never']),
+                                 nine=dict(median=ag['nine']['median'], p10=ag['nine']['p10'], p90=ag['nine']['p90'], never=ag['nine']['never']), political_failure_share=ag['political_failure_share'],
+                                 paths_with_unpaid_refund=ag['refund']['paths_with_unpaid'], gov_draw_paths=ag['borrowing']['paths_with_draw'])
+        rep['359c_row_pace_map_tranche_csv'] = {'a': 'six 87.5 (70-110), never 0.9%; nine 213 (188-244), never 17.1%; political fail 18.1%; gov draw 6.7%', 'b': 'six 70 (64-80), never 0.0%; nine 186 (172-206), never 0.1%; political fail 0.8%; gov draw 2.8%'}
+        Path(ARGS.out).mkdir(parents=True, exist_ok=True)
+        (Path(ARGS.out) / 'repro.json').write_text(json.dumps(rep, indent=1, sort_keys=True), encoding='utf-8')
+        print(json.dumps(rep, indent=1, sort_keys=True), flush=True)
+        return
     if ARGS.part == 0:
         for sit in SITS:
             for name, vals, why in NOT_WIRED:
