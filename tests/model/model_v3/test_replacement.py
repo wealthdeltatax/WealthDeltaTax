@@ -27,6 +27,27 @@ def test_default_is_off_and_the_signature_says_so():
     assert inspect.signature(rv.revenue).parameters['repl'].default is None
 
 
+def test_rsum_is_the_row_by_row_order_so_a_path_alone_equals_its_batch_352c():
+    rng = np.random.default_rng(352)
+    a = rng.normal(1.0, 1e3, size=(9, 40))
+    assert np.array_equal(rp.rsum(a), a.sum(axis=0))                                # the order numpy already used for a batch: a batch result does not move
+    for j in (0, 7, 39):
+        assert np.array_equal(rp.rsum(a[:, j:j + 1]), rp.rsum(a)[j:j + 1])          # a path alone is the same path in the batch, to the last bit
+    b = rng.normal(1.0, 1e3, size=(5, 9, 6))
+    assert np.array_equal(rp.rsum(b, axis=1), b.sum(axis=1))
+    assert np.array_equal(rp.rsum(b[:, :, 2:3], axis=1), rp.rsum(b, axis=1)[:, 2:3])
+
+
+def test_m1d_and_phi_group_of_a_path_alone_equal_the_path_in_a_batch_352c():
+    rng = np.random.default_rng(353)
+    batch, alone = make(P=6), make(P=1)
+    batch.PHI = rng.random((T, len(BASE), 6))
+    alone.PHI = batch.PHI[:, :, 2:3].copy()
+    assert np.array_equal(alone.m1d(), batch.m1d()[:, 2:3])
+    assert np.array_equal(alone.phi_group(), batch.phi_group()[:, 2:3])
+    assert np.array_equal(alone.phi_group(['a', 'b', 'c', 'd', 'e', 'f']), batch.phi_group(['a', 'b', 'c', 'd', 'e', 'f'])[:, 2:3])
+
+
 def test_spec_is_checked_and_the_vector_filled():
     for bad in (dict(x=0.0), dict(x=1.5), dict(p=0.0), dict(p=1.5), dict(theta=0.0), dict(phase='x'), dict(extra='E4'), dict(m=dict(zz=1.0)), dict(m=dict(a=-1.0))):
         with pytest.raises(ValueError):

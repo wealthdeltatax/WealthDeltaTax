@@ -1,6 +1,6 @@
 # 352: Code hygiene from the triage
 
-- **Status:** ready (secondary; assigned 2026-12-11)
+- **Status:** review (secondary; assigned 2026-12-11)
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 1
@@ -42,11 +42,24 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1: item 1 (the `or` replaced by exact values, hand-derived), 2 (docstring and test for `S` in `waterfall_view`), 4 (true commits for 271c, 272c, 273c, 278c and the 272c run id 47414333803 in `studies.py`; page rebuilt with `build.py`, which also brings in earlier manifest drift), 5 (`effect_note` ranges), 7 (`s_empty` renamed `s_zero_after_refunds` in `outputs.yml`, `out_revenue.py`, `run.py`, the fixture; the fixture's manifest hash updated); the tripwire re-pinned once (only `levers_sha256` moved; `output_ids` and the four evaluation cases unchanged).
-- **Next:** S2: items 3 and 6.
-- **Decisions:** item 7 done in S1 (it touches the manifest, which the one re-pin covers); the screening measure names `s_empty_share` in study scripts and stored points are not output ids and stay; `results/stall-detector/report.md` is outside Touches, so the run id is in `studies.py` only.
-- **Gotchas:** no test run locally by rule; the new test values were derived by hand.
+- **Done:** S1 (items 1, 2, 4, 5, 7 and the one tripwire re-pin) and S2 (items 3 and 6). Item 3: `rsum` in `replacement.py` (row by row, the order numpy already used for a batch) at all eleven K-axis float sums; two tests. Item 6: the stored screening files are marked historic (note in `results/screening/report.md`, not regenerated); the cap rule 1/tau_m in `agent-code.md`.
+- **Next:** the guru merges when `standard-checks` is green.
+- **Decisions:** item 7 in S1; screening measure names `s_empty_share` are not output ids and stay; the 272c run id is in `studies.py` only (the report is outside Touches); `results/council-two/council_two.py:94` has the same pattern and is outside Touches, left.
+- **Gotchas:** no test run locally by rule; the test values were derived by hand and by the order rule; the tripwire holds but does not exercise replacement.
 - **Resume:** none.
-- **Not run:** the model tests, `tests/project` and the lever smoke (on Actions with the PR).
-- **State:** in progress
+- **Not run:** the model tests, `tests/project`, the lever smoke (on Actions with the PR).
+- **State:** review
 <!-- progress:end -->
+
+Change report
+- Task: 352c, code hygiene from the triage (groups B and C)
+- Files changed: `tests/model/model_v3/test_fund_design.py` (item 1), `model/model_v3/core/waterfall.py` (docstring) and `tests/model/model_v3/test_waterfall.py` (item 2), `results/dashboard/studies.py` and `index.html` (item 4), `model/model_v3/levers.json` (item 5), `model-specs/outputs.yml`, `model/model_v3/runner/out_revenue.py`, `model/model_v3/run.py`, `tests/model/data/fixtures/outputs.fixture.json` (item 7 and the fixture's manifest hash), `model/model_v3/core/replacement.py` and `tests/model/model_v3/test_replacement.py` (item 3), `results/screening/report.md` and `project/agents/agent-code.md` (item 6), `project/restructure/move-tripwire-baseline.json`, this brief.
+- What is different now: (1) the `or` that passed any order is replaced by exact hand-derived values for S and L in years 4 to 6 (target reached, only the excess to L, a loss leaves L alone, S refilled before L). (2) `waterfall_view` documents that `S` is the whole stock there and `S_short` the short reserve; a test pins both. (3) `replacement.py` sums over the tax axis one row after another (`rsum`): a path run alone now equals the same path in a batch to the last bit, and a batch is unchanged (it is the order numpy already used); two tests. (4) the dashboard shows the true commits (271c 469ab47d, 272c 2e42c8ac, 273c fb3e2c61, 278c db4398ad) and the 272c run 47414333803; the page was rebuilt with `build.py` and also picks up the manifest's earlier line changes (OP10 lines) and `has_validation` true for the all-outputs file. (5) `effect_note` states T1 -1 to 1, S1 -0.5 to 0.5, S1d -1 to 1. (6) the stored screening points and series are marked historic with the measured differences, not regenerated; the cap rule is in `agent-code.md`. (7) `s_empty` is `s_zero_after_refunds` in the OP10 lines of `outputs.yml`, the writer, the switched-id list and the fixture; a default run's output file changes by that name only.
+- New or changed interfaces: `replacement.rsum(a, axis=0)`; the OP10 line name.
+- Acceptance criteria: each item has its change and, for code, a test: met (items 1, 2, 3, 7 by tests; 4 to 6 are data and text). Defaults unchanged: met (levers values unchanged, only the note). The tripwire holds: met after one re-pin; only `levers_sha256` moved (the note changed the file's bytes); `output_ids` and the four evaluation cases did not move. The model tests, `tests/project` and the lever smoke: not run locally (Actions).
+- Deviations from the brief: item 6 took the "mark them historic" option, not regeneration (a regeneration is a run on Actions; the note says so); the 272c report was not edited (outside Touches).
+- Risks / follow-ups: the tripwire does not exercise `replacement`, so a pinned replacement value in the suites could move in the last bit if numpy's batch order differs from my row-by-row order for some shape; the suites on Actions decide, and a moved pin is to be named, not retuned. The same pattern at `results/council-two/council_two.py:94` (out of Touches).
+- Instruction friction: none
+- Verification: `python3 -I project/tools/check_agent_docs.py` passes; the tripwire passes after the re-pin; the dashboard page rebuilt (448 points, 149,645 table cells equal their csv).
+- Overview sections likely needing an update: none.
+- Commit / branch: `code/352-code-hygiene`, PR below.
