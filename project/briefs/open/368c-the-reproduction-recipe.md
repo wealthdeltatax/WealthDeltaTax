@@ -40,7 +40,7 @@ None.
 - **Next:** read the clean-clone run when the author says; fill "Last test" and the missing-items list in `reproduce.md` from its log (runtime, any missing package or file); fix the recipe or add suggestions for each gap; then the change report and the PR.
 - **Decisions:** the script mirrors `pace_map_tranche.py` instead of calling it (that script has only `--smoke`, 40 paths; `results/` is outside Touches); the tolerance is derived from the stored P10 to P90 and the two-seed, 1,000-path mean; the tripwire is a second job so a missing package shows as a failure there.
 - **Gotchas:** no local run (Actions only); the headline claims table lists what is on `main`: the 288c headline run is not stored, the page is a dry run on 268c output.
-- **Resume:** run 48856066101 (commit 5ba09b27, workflow `reproduce.yml`: jobs `point` and `tripwire`) started, not read; read it when the author says.
+- **Resume:** run 48856066101 (commit 5ba09b27) failed in both jobs, as the test is for: the cell stopped at `ModuleNotFoundError: No module named 'yaml'` (numpy alone), the tripwire passed `inputs` (0.0 s) and `legacy` (59.3 s) and stopped at `No module named 'openpyxl'` in the pack step. Both fixed in the recipe and the workflow (numpy and pyyaml for the cell; plus pytest and openpyxl for the tripwire). Run 2 started after the fix, not read; id below.
 - **Not run:** the clean-clone test and the tripwire job (started), `check_agent_docs.py` passes.
 - **State:** S1 pushed, clean-clone run started, waiting for the run
 <!-- progress:end -->

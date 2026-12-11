@@ -7,8 +7,8 @@ For a reader who has the repository and nothing else. It reproduces one stored r
 | item | value | where it is stated |
 |---|---|---|
 | Python | 3.13 | `PYTHON_VERSION` in `.github/workflows/study-reusable.yml` and `model-checks.yml` (no file in the repository root states it) |
-| numpy | `numpy==2.5.3` (the cell needs nothing else) | the `pins` input of `study-reusable.yml` |
-| for the tripwire and the model suites | `pyyaml==6.0.3 pytest==9.1.1` (the workflows also pin `openpyxl==3.1.5 bibtexparser==1.4.3`, for the pack builder and the paper tools) | `study-reusable.yml`, `model-checks.yml` (`PIP_PINS`) |
+| numpy, pyyaml | `numpy==2.5.3 pyyaml==6.0.3` (the cell needs these two and nothing else; the drivers import yaml) | the `pins` input of `study-reusable.yml` |
+| for the tripwire and the model suites | `pytest==9.1.1 openpyxl==3.1.5` on top (the tripwire's pack step imports openpyxl; the workflows also pin `bibtexparser==1.4.3` for the paper tools) | `study-reusable.yml`, `model-checks.yml` (`PIP_PINS`) |
 | numerics flag | `NPY_DISABLE_CPU_FEATURES=X86_V4`, set by the script and by the tripwire if unset | `model/model_v3/numerics.py`; every workflow sets it |
 | git | a shallow clone is enough for the cell; the tripwire's pack step needs the full history (`git fetch --unshallow`) | `project/restructure/move_tripwire.py` |
 | data | all of it is in the repository: `data/input-register/inputs.json`, `data/jst/`, `data/country-packs/`, `data/wid/`, `data/rates/` (nothing is downloaded) | `data/` |
@@ -19,7 +19,7 @@ For a reader who has the repository and nothing else. It reproduces one stored r
 ```
 git clone https://github.com/wealthdeltatax/WealthDeltaTax.git
 cd WealthDeltaTax
-python3.13 -m venv .venv && .venv/bin/pip install numpy==2.5.3
+python3.13 -m venv .venv && .venv/bin/pip install numpy==2.5.3 pyyaml==6.0.3
 .venv/bin/python -I project/tools/reproduce_point.py --out reproduce-out
 ```
 
@@ -73,7 +73,8 @@ Written from the clean-clone test (the workflow `.github/workflows/reproduce.yml
 2. The stored row is a mean of two seeds "rebuilt from the printed tables"; the per-seed rows live only in a workflow artifact that expires. Entry in `project/brief-suggestions.md`.
 3. `results/council-scenario/pace-map.md` and `pace_map.csv` give no run id. Entry in `project/brief-suggestions.md`.
 4. `pace_map_tranche.py` says "Actions only": that is the repository's rule for agents (AGENTS.md); an outside reader can run the cell anywhere. Fixed here.
-5. To be completed from the run: see "Last test".
+5. The cell imports yaml and the tripwire's pack step imports openpyxl, but a reader who installs only numpy (the one package the model code names) fails with `No module named 'yaml'` or `'openpyxl'` (run 48856066101, first attempt). Fixed here (the table above and the workflow).
+6. To be completed from the run: see "Last test".
 
 ## Last test
 

@@ -9,7 +9,7 @@ years (counted in years from the start of replacement) and the two never shares 
 sampling error: three standard errors of the difference between this run (--paths paths) and the stored row (the mean of two seeds of 1,000 paths each). Exit 0 if every
 measure is inside it, 1 if not. Writes reproduce_point.json (the row, the stored row, the tolerances, the environment) to --out.
 
-It builds the cell as results/council-scenario/pace_map_tranche.py does (the same import of the drivers and the same settings); only the number of paths differs. Needs numpy;
+It builds the cell as results/council-scenario/pace_map_tranche.py does (the same import of the drivers and the same settings); only the number of paths differs. Needs numpy and pyyaml (the drivers import yaml);
 a full-history clone is not needed. Run from anywhere: it changes to the repository root. The numerics path is fixed by NPY_DISABLE_CPU_FEATURES=X86_V4 (set here if unset;
 169c, model/model_v3/numerics.py)."""
 import os, sys, re, csv, json, math, time, platform, subprocess, argparse, importlib.util

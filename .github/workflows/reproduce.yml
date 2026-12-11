@@ -16,6 +16,7 @@ permissions:
 env:
   PYTHON_VERSION: '3.13'
   NUMPY_PIN: 'numpy==2.5.3'
+  YAML_PIN: 'pyyaml==6.0.3'
 jobs:
   point:
     name: one cell from a clean clone
@@ -30,10 +31,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
-      - name: Fresh environment, nothing but numpy
+      - name: Fresh environment, numpy and pyyaml only (the first attempt, run 48856066101, had numpy alone and stopped at `No module named yaml`)
         run: |
           python -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/pip" install "$NUMPY_PIN"
+          "$RUNNER_TEMP/venv/bin/pip" install "$NUMPY_PIN" "$YAML_PIN"
           "$RUNNER_TEMP/venv/bin/pip" freeze
           git rev-parse HEAD
       - name: The cell (reproduce_point.py)
@@ -60,10 +61,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
-      - name: Fresh environment, only what the recipe lists (numpy, pyyaml, pytest)
+      - name: Fresh environment, only what the recipe lists (numpy, pyyaml, pytest, openpyxl; the first attempt had no openpyxl and stopped in the pack step)
         run: |
           python -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/pip" install "$NUMPY_PIN" pyyaml==6.0.3 pytest==9.1.1
+          "$RUNNER_TEMP/venv/bin/pip" install "$NUMPY_PIN" "$YAML_PIN" pytest==9.1.1 openpyxl==3.1.5
           "$RUNNER_TEMP/venv/bin/pip" freeze
       - name: The tripwire
         shell: bash
