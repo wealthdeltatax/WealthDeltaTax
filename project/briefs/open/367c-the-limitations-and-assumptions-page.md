@@ -1,6 +1,6 @@
 # 367: The limitations and assumptions page that goes with the results
 
-- **Status:** ready (S1 now; S2 after 288c)
+- **Status:** underway (S1 done; S2 after 288c)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2
@@ -38,11 +38,19 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
+- **Done:** S1: `model-specs/limitations.md` (sections 1 to 8: the model and its limits, the 33 ledger rows and seven further assumptions by class with measured sizes or the reason none exists, the long horizon, the unreactive baseline, the classifiers from the gates inventory, other limits, the three-assumptions reading marked as the guru's); a class-mapping sentence in the ledger header; one link line in `project/OVERVIEW.md`.
+- **Next:** S2 after 288c: the run's numbers, the predictions held or failed, the severity read, each with its run id.
+- **Decisions:** the page quotes 366c's payer-loss size (-6.1 pt in (a)) and says that OA-20261211-01 item 5 quotes 362c's superseded -0.1 pt; section 7 says so.
+- **Gotchas:** no direction is stated beyond a measured difference; N1, N23 and most rows are "not measured". The 366c sizes are one point, one seed.
 - **Resume:** none.
-- **Not run:** everything.
-- **State:** ready
+- **Not run:** nothing needed; S2 waits for 288c.
+- **State:** underway
 <!-- progress:end -->
+
+## Change report
+
+- **What changed:** new `model-specs/limitations.md`; one sentence of class labels in the ledger header (no row changed); one link line in `project/OVERVIEW.md` (the brief's Touches names it). No number, model file, test or default changed.
+- **Result:** S1 done; S2 (the run's numbers) waits for 288c.
+- **Checks:** `check_agent_docs.py` and lane plan `--check` run locally (below); nothing else needed.
+- **Instruction friction:** while on 365c in this session I started subagents (they died at the usage limit and produced nothing) against the no-subagents rule of 2026-12-10; the author told me to ignore that work.
+- **Verdict:** READY TO MERGE for S1 (diff inside Touches).
