@@ -2,7 +2,7 @@
 
 Seeded by the guru 2026-12-10; completed by brief 358c (read-only search of the code, the register, the decisions log and the reports; nothing in the model was changed). Every rescaling, normalisation, calibration, cap or substitute that makes one number fit another gets a row; a brief that adds one adds the row (`project/agents/agent-code.md`).
 
-Columns: **Id**; **What** (and why); **Where** (file and line, or register row, or decision); **Size** on a default run, or "not measured"; **Labelled** (is it stated in an output, a report or a setting, and where; "code only" means a comment in the source and no output field); **Status** (sourced, calibrated, judgement, convenience); **From** (introducing brief or decision, "not traced" where the search did not find it). N1 to N9 are the guru's seed rows; N10 on were found by this search. Line numbers are those of main at 18ad92d1 and will drift.
+Columns: **Id**; **What** (and why); **Where** (file and line, or register row, or decision); **Size** on a default run, or "not measured"; **Labelled** (is it stated in an output, a report or a setting, and where; "code only" means a comment in the source and no output field); **Status** (sourced, calibrated, judgement, convenience); **From** (introducing brief or decision, "not traced" where the search did not find it). Class labels (367c): the Status words map to the classes of `model-specs/limitations.md` as sourced = reported evidence, calibrated = derived, judgement = judgement, convenience = convenience, scenario and author's choices = scenario choice; the page gives each row's class. N1 to N9 are the guru's seed rows; N10 on were found by this search. Line numbers are those of main at 18ad92d1 and will drift.
 
 ## A. Scalings to a target
 

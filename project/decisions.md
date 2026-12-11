@@ -2,6 +2,26 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-11 (late): 373c S1 and S2 merged; 367c moved behind 288c; 363r retired
+
+- **373c S1 and S2 merged (PR 150, checks green).** The dashboard is six views, 114 KB, no household-arm or study tab. Brief held for S3 (after 288c). The screenshots are an Actions artifact; they are not committed.
+- **367c moved behind 288c (the author).** S1 (PR 149) is merged; S2 needs the run. Held, no agent.
+- **363r retired:** answered by OA-20261211-01 (recorded 2026-12-11).
+
+## 2026-12-11 (night): 368c retired; the joint income-wealth and selected-effects notes read; 367c and 373c merged in part
+
+- **368c merged (PR 151) and retired.** `project/reproduce.md`, `project/tools/reproduce_point.py` and `.github/workflows/reproduce.yml`: one headline cell from a clean clone (run 48858717685, about 10 s): six median 86.0 against 87.5, nine 212.0 against 213.0, never shares 1.0% and 17.5% against 0.9% and 17.1%, political failure 19.0% against 18.1%, all inside three standard errors. One operating system and runner only; the headline page on main is still the dry run at x 23.7.
+- **367c S1 merged (PR 149); brief stays open for S2 (after 288c).** `model-specs/limitations.md` quotes 366c's payer-loss size and says OA-20261211-01 item 5 quotes the superseded 362c figure.
+- **373c (PR 150) conflicted with main (lane plan only); main merged into the branch and pushed (2509d84b). Brief stays open for S3 (after 288c).** S1 and S2 are on the branch: the old views and studies deleted, six views, page 114 KB. Merge when the new checks are green.
+- **OA-20261211-03 (369r) recorded.** A published GB 2015 joint income-wealth table exists (OECD/Eurostat 2023, 5 by 5 quintiles, from the Wealth and Assets Survey); the top-income and top-wealth quintile overlap holds 7.6% of households, 19.6% of income and 36.8% of wealth. Round 8 microdata can give a 10 by 10 table but response was 41% and accreditation is suspended, so the table needs uncertainty and a Round 7 sensitivity. The I-D9 income rows stay as labelled derived approximations for 288c; the OECD table is the independent check; no central input is replaced silently. It corrects the earlier claim that no published joint table exists. Follow-up (not briefed): extract the OECD table and compare it with I-D9; the microdata table as a separate upgrade (UKDS registration needed).
+- **OA-20261211-04 (371r) recorded.** For 342c the evidence-led reference is zero for E1 to E4, B1, M1, T1, S1, S1d and spending elasticity 1.0; the 0.40 capital share is a transmission coefficient, not a productivity claim. Signed ranges are scenario grids, not confidence intervals. The author chooses whether either illustrative package is worth running; 342c stays held after 288c.
+
+## 2026-12-11 (evening): six briefs for the idle agents
+- 367c the limitations and assumptions page (ready, S2 after 288c); 368c a reproduction recipe tested in a clean clone (ready); 369r the joint income and wealth distribution (OpenAI, ready); 370c pass-or-fail hygiene, the G46 ruling and the neutral-check flags (held, after 288c); 371r the evidence argument for the selected effects, for 342c (OpenAI, ready); 372c the papers bridge note (held, after 288c). The runner-loss troubleshooting stays with the 288c agent.
+
+## 2026-12-11: predictions for the 288c run
+- `results/headline/predictions.md`: a hypothesis (the pace x decides almost everything; N second; the fund third; L unbounded; the share of failed paths overstates the typical shortfall) and 17 numbered, falsifiable predictions with basis, confidence and the result that would falsify, written before the run was read. The agent marks each held or failed in the run record.
+
 ## 2026-12-11: 288c S1b and 366c merged; go for the 288c run
 - 366c (agent 6, PR 148): the ledger sizes rerun at 300 years. Defaults reproduce 359c's x 10, N1 row once the medians are counted in years from the start (88.0, 214.0 a; 70.0, 186.5 b); political failure 16.5% (a), 0.7% (b); the draw share 1.4% and 0.3% (359c's rows are the base fund). The seven sizes in the ledger are replaced (N17 and N31 not measured).
 - 288c S1b (agent 5, PR 147): plan constants measured (55 s a weight; about 71 minutes a part on 4 cores, 5.0 times headroom); `dC_plan` recorded (one model key): the stock identity is exact (largest residual 2.4e-13 % of GDP); severity outputs for the 32 grid and point cases (`headline.json` `severity`, `completion.csv`, `shortfall_fan.csv`, section 2b of `tables.md`); net effective rate by band (M2b) and the completion shares; reproduction run 48774666899. Guru go/no-go written in the 288c brief: GO, with the labelling conditions and accepted limits there.

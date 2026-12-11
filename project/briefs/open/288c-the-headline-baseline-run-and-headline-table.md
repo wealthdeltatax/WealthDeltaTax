@@ -110,6 +110,9 @@ Author rulings: (1) a small model change that only adds an output series is allo
 - **Accepted limits, to appear in the run record:** one seed for the point against three for the grid; M5 and M8 in-life with the with-death reading beside; the L/GDP explosion reported plainly (a stress); (b) year-300 wealth/GDP a mechanical extrapolation; the `replace` and `replace_safe` ribbon rows read "cap fails at every setting tested (361c)"; the unreactive baseline (364c is the reactive council).
 - **To dispatch:** the full run in both chunkings (1,000 and 5,000) for the byte-identity pair, on the author's word, one `[run]`; agent 5 reads nothing by waiting (the author reads it), and S2 follows when the run ends.
 
+## Predictions (guru with the author, 2026-12-11)
+`results/headline/predictions.md` was written before any number of the full run was read. When S2 reads the run, the agent marks each of the 17 rows "held" or "failed" with the number, in the run record, and does not edit the file. P17 (invariants) is checked first.
+
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** S0, S1, the split, the return route and S1b are merged (PRs 116, 140, 141, 145, 147). On `code/288-run` the go conditions are built into the tables: completion times labelled calendar years from launch with years from the start of replacement and the first replacement year beside them (`from_start` in `headline.json`); the draw share labelled with the fund (A2 s 6, cap off) and 359c's base row quoted; the severity scope note; the accepted limits written into `headline.json` (`accepted_limits`) and the tables. Dry run 48784013951 green (study, parts 0 and 1, merge, publish, compare).
