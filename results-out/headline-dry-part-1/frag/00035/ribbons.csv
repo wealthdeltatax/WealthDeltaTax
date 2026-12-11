@@ -1,0 +1,18 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy
+dry-run,288c,380c646d,a,fund cap flag,on,,six_share,25,1,1,1,"range across the grid, not a probability",10,N1
+dry-run,288c,380c646d,a,fund cap flag,on,,nine_share,25,0.282417882377,0.435778494765,0.659182737999,"range across the grid, not a probability",10,N1
+dry-run,288c,380c646d,a,fund cap flag,on,,fund_pct_gdp,25,23.692749367,36.1681752442,71.7522018775,"range across the grid, not a probability",10,N1
+dry-run,288c,380c646d,a,fund cap flag,on,,payer_share,25,0.497,0.595,0.6,"range across the grid, not a probability",10,N1
+dry-run,288c,380c646d,a,fund cap flag,on,,net_wdt_pct_gdp,25,-1.07105642938,1.34143737266,5.46643553006,"range across the grid, not a probability",10,N1
+dry-run,288c,380c646d,a,fund cap flag,on,,bloc,25,0.79048,0.99,1,"range across the grid, not a probability",10,N1
+dry-run,288c,380c646d,a,fund cap flag,on,,half,25,0,0.25325,0.990569617028,"range across the grid, not a probability",10,N1
+dry-run,288c,380c646d,a,fund cap flag,on,,maj50,25,0,0.25325,0.990569617028,"range across the grid, not a probability",10,N1
+dry-run,288c,380c646d,a,fund cap flag,on,,refund_peak,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,380c646d,a,fund cap flag,on,,refund_total,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,380c646d,a,fund cap flag,on,,political_failure,25,8.38183897374,80.6400587357,193.446752982,"range across the grid, not a probability",10,N1
+dry-run,288c,380c646d,a,fund cap flag,on,,six_median_time,,8,11,20,"range across the grid, not a probability",10,N1
+dry-run,288c,380c646d,a,fund cap flag,on,,six_never_share,,0.04,0.04,0.04,"range across the grid, not a probability",10,N1
+dry-run,288c,380c646d,a,fund cap flag,on,,nine_median_time,,11.6,26,28.4,"range across the grid, not a probability",10,N1
+dry-run,288c,380c646d,a,fund cap flag,on,,nine_never_share,,0.94,0.94,0.94,"range across the grid, not a probability",10,N1
+dry-run,288c,380c646d,a,fund cap flag,on,,borrowing_share,25,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+dry-run,288c,380c646d,a,fund cap flag,on,,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",10,N1
