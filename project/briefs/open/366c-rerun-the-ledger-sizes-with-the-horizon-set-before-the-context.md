@@ -36,11 +36,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 fix in `results/ledger-sizes/run.py`: after the dry import the council's horizon is reset (`HM.cs.ARGS.horizon = 300`, context cache cleared); 362c reset only `HM.H`. The driver now runs the two default cells first, compares them with 359c's x 10, N1 row (medians within 5 years, shares within 3 points a and 1.5 points b) and stops with a message for the guru if they differ; `tables.py` prints the comparison. `results/headline/run.py` and `model/` untouched.
-- **Next:** read the run when the author says; then `report.md` (keep the explanation of the 362c mismatch), the ledger Size column, change report.
-- **Decisions:** no workflow edit (outside Touches): the study is started by `workflow_dispatch` on this branch, so its run name still reads 362c. The reproduction is part of the full run (stage 1 of the driver) and stops it before the variants if it fails; the fund-failure column of 359c is not compared (the headline aggregates give the refund-only share, a different definition).
-- **Gotchas:** the reproduction compares one seed of 1,000 paths with the mean of two seeds; the tolerances are stated in `run.py`.
-- **Resume:** study run 48774722885 on commit bdc0e123 started, not read; read it when the author says.
-- **Not run:** nothing local (Actions only).
-- **State:** S1 pushed, full study dispatched, waiting for the run
+- **Done:** S1 fix in `results/ledger-sizes/run.py`: after the dry import the council's horizon is reset (`HM.cs.ARGS.horizon = 300`, cache cleared). First study run 48774722885 (commit bdc0e123) stopped at its own reproduction check: the shares reproduce 359c (a: political failure 16.5% against 18.1%, six never 0.9 against 0.9, nine never 15.3 against 17.1; b: 0.7 against 0.8, 0.0, 0.0 against 0.1) but the medians were 8 to 9 years later (a 96.0 and 222.0 against 87.5 and 213.0; b 78 and 194 against 70 and 186) and the draw share lower (1.4% against 6.7% a; 0.3 against 2.8 b). Cause, checked in the code: 359c counts years from the start of replacement (`years(..., from_start)` in `council-scenario/run.py`), the headline aggregates count calendar years from launch (the offset is the start year); 359c's draw is above 1e-12 in pounds, the headline's above 1e-10 of GDP. A difference in what is measured, not in the model. The driver now computes both 359c definitions beside the headline's and the check uses them.
+- **Next:** read the rerun when the author says; then `report.md`, ledger Size column, change report.
+- **Decisions:** no workflow edit (outside Touches): dispatched on this branch, run name reads 362c. Fund failure is not compared (different definition).
+- **Gotchas:** one seed of 1,000 paths against the mean of two; the tolerances (5 years, 3 and 1.5 points) are in `run.py`.
+- **Resume:** run 2 started, not read.
+- **Not run:** nothing local.
+- **State:** rerun dispatched, waiting for the run
 <!-- progress:end -->

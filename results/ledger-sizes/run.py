@@ -72,10 +72,13 @@ def job(j):
     s, agg = e['series'], HM.aggregates(e['series'], e['times'])
     p30 = float(np.nanmean(s['payer_share'][min(29, H - 1)]))
     rs = [float(sum(h.rs[i] for h in SEEN)) for i in range(5)]
+    st = np.asarray(hk.start_year)                                                                  # 366c: 359c reads years from the start of replacement and a draw above 1e-12 (pounds); the headline's aggregates read calendar years and a draw above 1e-10 of GDP
+    fs = lambda tt: (lambda y: dict(median=float(np.median(y)) if y.size else None, never=float(1 - y.size / tt.size)))((tt - st + 1)[np.isfinite(tt) & (st > 0)])
+    from_start = dict(six=fs(e['times']['six']), nine=fs(e['times']['nine']), gov_draw_paths=float((np.asarray(raw.r['fund']['gov_draw']) > 1e-12).any(axis=0).mean()), start_year_median=float(np.median(st[st > 0])))
     if not SEEN or rs[1] <= 0 or rs[3] <= 0:
         raise RuntimeError('the household hook counters did not run: N12 has no size')
     print('done', sit, variant, f'{time.time() - t0:.0f} s', flush=True)
-    return sit, variant, dict(six=agg['six'], nine=agg['nine'], political_failure_share=agg['political_failure_share'], borrowing_paths=agg['borrowing']['paths_with_draw'], payer_share_y30=p30, x=float(x), rs=rs,
+    return sit, variant, dict(six=agg['six'], nine=agg['nine'], political_failure_share=agg['political_failure_share'], borrowing_paths=agg['borrowing']['paths_with_draw'], payer_share_y30=p30, x=float(x), rs=rs, from_start=from_start, from_start=from_start,
                               ledger=fr.ledger_meta(vec(th2['I-D4a']) / ctx0.centre['I-D4a'], 1.0 - vec(th2['I-D5a']) / 100.0, rs, raw.arm['scenario']['income_scale']) if variant == 'default' else None)
 
 
@@ -84,7 +87,8 @@ def repro(cells):
     rows, ok = {}, True
     for sit, ref in REF.items():
         c = cells[f'{sit}|default']
-        got = dict(six_median=c['six']['median'], six_never=100 * c['six']['never'], nine_median=c['nine']['median'], nine_never=100 * c['nine']['never'], political=100 * c['political_failure_share'], gov_draw=100 * c['borrowing_paths'])
+        fs = c['from_start']                                                                            # 359c's definitions: years from the start of replacement, a draw above 1e-12
+        got = dict(six_median=fs['six']['median'], six_never=100 * fs['six']['never'], nine_median=fs['nine']['median'], nine_never=100 * fs['nine']['never'], political=100 * c['political_failure_share'], gov_draw=100 * fs['gov_draw_paths'])
         rows[sit] = {k: dict(got=got[k], ref=ref[k], ok=bool(got[k] is not None and abs(got[k] - ref[k]) <= (TOL_Y if k.endswith('median') else TOL_PT[sit]))) for k in ref}
         ok = ok and all(v['ok'] for v in rows[sit].values())
     return rows, ok
