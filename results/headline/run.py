@@ -24,6 +24,7 @@ ap.add_argument('--out', default='out')
 ap.add_argument('--part', type=int, default=0, help='this process runs the units assigned to this part (0 to parts - 1); the units are whole grid cases and whole ribbon or cube cells')
 ap.add_argument('--parts', type=int, default=1, help='the number of parts the run is split into (one Actions job each; 355-minute cap)')
 ap.add_argument('--merge', default='', help='a folder of part folders (each with part.json): merge them into --out and run the acceptance checks')
+ap.add_argument('--repro', action='store_true', help='the reproduction check of 359c: only the first chunk (1,000 paths) of the reference case (x 10, N1), both situations; prints and writes repro.json; no contract files')
 ap.add_argument('--plan', action='store_true', help='print the full run plan (counts, weights, estimated minutes a part) and stop; no model is run')
 ARGS = ap.parse_args()
 if ARGS.mode == 'full' and ARGS.confirm_full != '288c':
@@ -185,6 +186,8 @@ def flows(f, gdp, m1a, m1b, seed_pct):
     shift = lambda v: np.vstack([np.zeros((1, v.shape[1])), v[:-1]])
     stock, rr = g('stock'), g('rr')
     prev = shift(stock)
+    prev0 = prev.copy()
+    prev0[0] = seed_pct / 100.0 * gdp[0]                                                        # year 1 opens with the reserve: `seed_pct` % of year-1 GDP (recovered from the solved identity to 1e-15 in 288c S1)
     ret = rr * prev
     draw, rep = (g(k) if k in f else z for k in ('gov_draw', 'gov_repaid'))
     debt = g('gov_debt') if 'gov_debt' in f else z
@@ -198,9 +201,11 @@ def flows(f, gdp, m1a, m1b, seed_pct):
     cutrb = g('cap_cut') + g('rebate') if 'cap_cut' in f else z
     planned = ret + rec - (g('paidS') + g('paidL')) - g('carried_paid') - g('cost_paid') - g('repl_paid') - leave - cutrb - (stock - prev)
     pl = pct(planned)
+    exact = 'dC_plan' in f                                                                   # 288c S1b: the model now records the cash part of the planned draw (`dC_plan`, `pp`), so the stock identity is exact
+    resid = (stock - prev0) - (rr * prev0 + rec - (g('paidS') + g('paidL')) - g('carried_paid') - g('cost_paid') - g('repl_paid') - leave - cutrb - (g('dC_plan') + g('dL_plan'))) if exact else None
     opening = -pl[0] / (1.0 + rr[0])                                                         # year 1 has no closing stock before it: what the identity leaves is the opening reserve and its year-1 return, which must be the run's `seed_pct` % of year-1 GDP
     ident = dict(refund=float(np.abs(pct(refund_resid)).max()), debt=float(np.abs(pct(debt_resid)).max()), cost=float(np.abs(pct(cost_resid)).max()), opening_reserve_vs_seed=float(np.abs(opening - seed_pct).max()),
-                 planned_negative=float(np.maximum(-pl[1:], 0.0).max()), planned_below_recorded=float(np.maximum(pct(g('dL_plan') - planned)[1:], 0.0).max()))
+                 planned_negative=float(np.maximum(-pl[1:], 0.0).max()), **(dict(stock=float(np.abs(pct(resid)).max())) if exact else {}), planned_below_recorded=float(np.maximum(pct(g('dL_plan') - planned)[1:], 0.0).max()))
     names = dict(receipts=rec, returns=ret, refunds_paid_by_fund=g('paidS') + g('paidL'), carried_refunds_paid=g('carried_paid'), refunds_paid_by_government=draw, costs_paid=g('cost_paid'), government_grant=g('gov_grant'),
                  replacement_paid=g('repl_paid'), release=g('release'), cap_cut=g('cap_cut') if 'cap_cut' in f else z, rebate=g('rebate') if 'rebate' in f else z, government_claim_repaid=rep,
                  planned_draw_implied=planned, planned_draw_recorded_L_part=g('dL_plan'), closing_stock=stock, government_claim_outstanding=debt)
@@ -230,7 +235,8 @@ def extract(c, raw, hk, ctx0, th2, full=True):
     draw, debt = 100.0 * np.asarray(f.get('gov_draw', np.zeros_like(gdp))) / gdp, 100.0 * np.asarray(f.get('gov_debt', np.zeros_like(gdp))) / gdp
     series = dict(six_share=hk.phi_group(names[:6]), nine_share=hk.phi_group(None), fund_pct_gdp=100.0 * np.asarray(f['stock']) / gdp, payer_share=b['payer'], net_wdt_pct_gdp=np.asarray(r['M1a']),
                   bloc=b['share'], half=b['half'], maj50=b['maj50'], refund_peak=np.maximum.accumulate(unpaid, axis=0), refund_total=np.cumsum(unpaid, axis=0), political_failure=np.cumsum(unmet, axis=0),
-                  borrowing_pct_gdp=draw, borrowing_claim_pct_gdp=debt, borrowing_on=(draw > 1e-10).astype(float))
+                  borrowing_pct_gdp=draw, borrowing_claim_pct_gdp=debt, borrowing_on=(draw > 1e-10).astype(float),
+                  shortfall_pct_gdp=unmet, shortfall_gbp=np.asarray(f['unmet'], float), unpaid_pct_gdp=unpaid, unpaid_gbp=np.asarray(f['unpaid'], float))      # 288c S1b: the annual shortfall (the replaced revenue not raised) and the unpaid refund stock, per path and year (the model already holds both, as (T, P) arrays; only running scalars were kept)
     done = lambda g: np.where((t := hk.time(1.0, g)) > 0, t, np.nan).astype(float)
     m2 = {}
     for lo, hi in WINDOWS if full else ():
@@ -239,6 +245,8 @@ def extract(c, raw, hk, ctx0, th2, full=True):
         for reading, inlife in (('in life', True), ('with death', False)):
             for band, v in bd.m2(fl, lo, min(hi, T), inlife=inlife).items():
                 m2[(f'{lo}-{min(hi, T)}', reading, band)] = np.asarray(v, float)
+            for band, v in bd.m2b(fl, lo, min(hi, T), inlife=inlife).items():                                                                           # 288c S1b: the net effective rate in % of income by wealth band (M2b mean, cash-flow)
+                m2[(f'{lo}-{min(hi, T)}', reading + ', cash-flow, % of income', band)] = 100.0 * np.asarray(v['mean'], float)
     try:
         fw, ident = flows(f, gdp, r['M1a'], r['M1b'], c['seed_pct']) if full else (None, None)
     except Exception as e:                                                                                                                              # reported in the run record, never hidden
@@ -255,6 +263,44 @@ def pooled(c, seeds, n, a=0):
     return dict(series={k: np.concatenate([p['series'][k] for p in parts], axis=1) for k in parts[0]['series']}, times={k: np.concatenate([p['times'][k] for p in parts]) for k in ('six', 'nine')}), x
 
 
+GAP_TIERS = ((1e-9, 'above 1e-9, numerical, not material'), (0.01, 'above 0.01% of GDP'), (0.1, 'above 0.1% of GDP'))
+FLAG_YEARS = (30, 50, 100, 300)
+
+
+def _spell(pos):
+    """Longest run of consecutive True years, per path (T, P) -> (P,)."""
+    cur, best = np.zeros(pos.shape[1]), np.zeros(pos.shape[1])
+    for row in pos:
+        cur = (cur + 1.0) * row
+        best = np.maximum(best, cur)
+    return best
+
+
+def severity(s):
+    """288c S1b: how bad, not only how often. For the annual shortfall (replaced revenue not raised, % of GDP) and for the unpaid refund stock (% of GDP): the first-breach year (censored at the horizon), the maximum gap (% of GDP and pounds),
+    expected shortfall (mean of the maximum over the worst 5% of paths), gap-years and the longest spell among affected paths, the cumulative gap, the materiality tiers; then the cumulative event shares at years 30, 50, 100 and 300, and the
+    completion curves of the six and the nine (the horizon marks censoring, never `never`)."""
+    T = s['six_share'].shape[0]
+    q = lambda v, ps=(10, 50, 90): None if not np.asarray(v).size else {f'p{p}': float(np.percentile(v, p)) for p in ps}
+    out = {}
+    for name, pct_key, gbp_key in (('shortfall', 'shortfall_pct_gdp', 'shortfall_gbp'), ('unpaid_refund', 'unpaid_pct_gdp', 'unpaid_gbp')):
+        g = np.asarray(s[pct_key], float)
+        pos = g > TOL
+        hit = pos.any(axis=0)
+        first = np.where(hit, pos.argmax(axis=0) + 1, T).astype(float)
+        mx, mxg = g.max(axis=0), np.asarray(s[gbp_key], float).max(axis=0)
+        worst = np.sort(mx)[-max(1, int(np.ceil(0.05 * mx.size))):]
+        yrs, spell = pos.sum(axis=0).astype(float), _spell(pos)
+        out[name] = dict(paths_with_breach=float(hit.mean()), first_breach_year=dict(q(first), censored_at_horizon=float((~hit).mean()), horizon=T), max_pct_gdp=q(mx, (50, 90, 95)), max_gbp=q(mxg, (50, 90, 95)), expected_shortfall_5pct=float(worst.mean()),
+                         gap_years_affected=q(yrs[hit], (50, 90)), longest_spell_affected=q(spell[hit], (50, 90)), cumulative_pct_gdp_years=q(g.sum(axis=0), (50, 90, 95)),
+                         tiers={label: float((mx > lim).mean()) for lim, label in GAP_TIERS})
+    on = np.maximum.accumulate(np.asarray(s['borrowing_on'], float), axis=0)
+    out['event_shares'] = {str(y): dict(unpaid_refund=float((s['refund_peak'][y - 1] > TOL).mean()), political_failure=float((s['political_failure'][y - 1] > TOL).mean()), government_draw=float(on[y - 1].mean()),
+                                        six_not_done=float((s['six_share'][y - 1] < 1.0 - TOL).mean()), nine_not_done=float((s['nine_share'][y - 1] < 1.0 - TOL).mean())) for y in FLAG_YEARS if y <= T}
+    out['completion_curve'] = dict(six=[float((s['six_share'][y] >= 1.0 - TOL).mean()) for y in range(T)], nine=[float((s['nine_share'][y] >= 1.0 - TOL).mean()) for y in range(T)], censored_after_year=T)
+    return out
+
+
 def aggregates(s, t):
     """The per-path aggregates the headline table reads (shares of paths, not quantiles)."""
     T, out = s['six_share'].shape[0], {}
@@ -266,6 +312,7 @@ def aggregates(s, t):
     out['refund'] = dict(paths_with_unpaid=float((s['refund_peak'][-1] > TOL).mean()), total_median=float(np.median(s['refund_total'][-1])), peak_median=float(np.median(s['refund_peak'][-1])),
                          peak_max=float(s['refund_peak'][-1].max()))
     out['political_failure_share'] = float((s['political_failure'][-1] > TOL).mean())
+    out['severity'] = severity(s)
     d, debt, on = s['borrowing_pct_gdp'], s['borrowing_claim_pct_gdp'], s['borrowing_on']
     hit = on.max(axis=0) > 0
     stat = lambda v: None if not np.asarray(v).size else dict(p10=float(np.percentile(v, 10)), median=float(np.median(v)), p90=float(np.percentile(v, 90)), worst=float(np.max(v)))
@@ -387,8 +434,8 @@ def wcsv(path, header, rows):
         w.writerows(rows)
 
 
-SEC_PER_WEIGHT = 40.0        # seconds of one core for weight 1 = a 1,000-path, 300-year council cell: 359c's full run took 46 to 68 s a job (24 + 2 jobs, one cell each, about 25 s of set-up); the point run's extras (M17, M2, flows) weigh 1.5
-POINT_WEIGHT = 1.5
+SEC_PER_WEIGHT = 55.0        # seconds of one core for weight 1 = a 1,000-path, 300-year council cell: 359c's full run took 46 to 68 s a job (24 + 2 jobs, one cell each, about 25 s of set-up); the point run's extras (M17, M2, flows) weigh 1.5
+POINT_WEIGHT = 1.17          # a 1,000-path point chunk took about 65 s on Actions (run 48734429836, 80 chunks), which is 43 s a point weight of 1.5 and 1.17 cell weights at 55 s; ribbon cells took 162 to 172 s a 3-seed cell (about 55 s a weight)
 
 
 def settings(dry):
@@ -456,7 +503,7 @@ def plan(parts, workers=4):
     est = [round(l * SEC_PER_WEIGHT / workers / 60, 1) for l in load]
     return dict(cases=len(cases), point_chunks=kinds['point'], ribbon_cells=kinds['ribbon'], cube_cells=kinds['cube'], skipped_ribbon_cells=len(rib), total_weight=round(sum(w.values()), 1), core_hours=round(sum(w.values()) * SEC_PER_WEIGHT / 3600, 1),
                 parts=parts, workers=workers, part_weights=[round(l, 1) for l in load], part_minutes_estimate=est, cap_minutes=355, headroom_x=round(355 / max(est), 1), sec_per_weight=SEC_PER_WEIGHT, point_weight=POINT_WEIGHT,
-                note='an estimate: weight 1 is a 1,000-path, 300-year council cell (359c measured about 40 s); the point cases weigh 1.5 for M17, M2 and the flows (assumed, to be measured); the cores scale perfectly (assumed); set-up about 3 minutes a job')
+                note='rates measured on the first 110 jobs of one real part (run 48734429836, a runner lost at 45.6 minutes): about 55 s a weight for a 1,000-path, 300-year cell (ribbon cells, three seeds each, 162 to 172 s four at a time) and about 65 s for a 1,000-path point chunk (weight 1.17); the whole part was never timed; the cores are assumed to scale as they did there (4 jobs at once); set-up about 3 minutes a job')
 
 
 M17 = (('peak', 'peak_burden_gbp'), ('cum', 'cum_burden_years_of_income'), ('before', 'years_in_burden_before_positive'), ('never_pos', 'never_positive_share'), ('never', 'never_in_burden_share'), ('payers', 'payer_households_share'))
@@ -474,6 +521,24 @@ def run_part():
     RIBMAP.update(ribmap)
     who, load = assign_parts(unit_weights(jobs, S), ARGS.parts)
     mine = [j for j in jobs if who[unit_key(j)] == ARGS.part]
+    if ARGS.repro:
+        mine = [j for j in jobs if j[0] == 'point' and j[2][1] == REF_X and j[2][2] == REF_LEVY and j[2][3] == 0]
+        print(f'288c reproduction check: {len(mine)} jobs, horizon {H}, {CHUNK} paths each', flush=True)
+        res = list(mp.get_context('fork').Pool(ARGS.workers).imap_unordered(job, mine, chunksize=1)) if ARGS.workers > 1 else [job(j) for j in mine]
+        rep = {}
+        for k, i, v, e in res:
+            if e:
+                print('failed', e, flush=True)
+                sys.exit(1)
+            ag = aggregates(v['series'], v['times'])
+            rep[v['sit']] = dict(paths=int(v['series']['six_share'].shape[1]), horizon=int(v['series']['six_share'].shape[0]), six=dict(median=ag['six']['median'], p10=ag['six']['p10'], p90=ag['six']['p90'], never=ag['six']['never']),
+                                 nine=dict(median=ag['nine']['median'], p10=ag['nine']['p10'], p90=ag['nine']['p90'], never=ag['nine']['never']), political_failure_share=ag['political_failure_share'],
+                                 paths_with_unpaid_refund=ag['refund']['paths_with_unpaid'], gov_draw_paths=ag['borrowing']['paths_with_draw'])
+        rep['359c_row_pace_map_tranche_csv'] = {'a': 'six 87.5 (70-110), never 0.9%; nine 213 (188-244), never 17.1%; political fail 18.1%; gov draw 6.7%', 'b': 'six 70 (64-80), never 0.0%; nine 186 (172-206), never 0.1%; political fail 0.8%; gov draw 2.8%'}
+        Path(ARGS.out).mkdir(parents=True, exist_ok=True)
+        (Path(ARGS.out) / 'repro.json').write_text(json.dumps(rep, indent=1, sort_keys=True), encoding='utf-8')
+        print(json.dumps(rep, indent=1, sort_keys=True), flush=True)
+        return
     if ARGS.part == 0:
         for sit in SITS:
             for name, vals, why in NOT_WIRED:
@@ -497,12 +562,18 @@ def run_part():
         if k == 'point' and v is not None:
             byc.setdefault((v['sit'], v['x'], v['levy']), []).append((v['a'], v))
     fan_rows, head, m17rows, m2rows, flowrows, idents, direct = [], {}, [], [], [], {}, {}
+    comprows, sfrows = [], []
     for (sit, x, lev), items in sorted(byc.items()):
         pts = [v for _, v in sorted(items, key=lambda t: t[0])]
         ser = {kk: np.concatenate([p['series'][kk] for p in pts], axis=1) for kk in pts[0]['series']}
         times = {kk: np.concatenate([p['times'][kk] for p in pts]) for kk in ('six', 'nine')}
         key = f'{sit}|{x:g}|{lev}'
         head[key] = aggregates(ser, times)
+        cc = head[key]['severity'].pop('completion_curve')                                                                   # the curves go to completion.csv, not into the json
+        comprows += [[META['run'], META['brief'], META['commit'], sit, format(x, 'g'), lev, t + 1, fr.num(cc['six'][t], False), fr.num(cc['nine'][t], False), 'censored' if t + 1 == cc['censored_after_year'] else ''] for t in range(len(cc['six']))]
+        for nm_, sk_ in (('shortfall, % of GDP a year', 'shortfall_pct_gdp'), ('unpaid refund stock, % of GDP', 'unpaid_pct_gdp')):
+            qq = np.percentile(ser[sk_], (10, 25, 50, 75, 90, 95), axis=1)
+            sfrows += [[META['run'], META['brief'], META['commit'], sit, format(x, 'g'), lev, t + 1, nm_, *(fr.num(qq[i][t], False) for i in range(6))] for t in range(qq.shape[1])]
         xs_ = format(x, 'g')
         tmp = out / 'tmpfan'
         fr.write_fan(tmp, META, {sit: ser}, final=fin)
@@ -522,7 +593,7 @@ def run_part():
         for kk in pts[0]['m2']:
             v = np.concatenate([p['m2'][kk] for p in pts])
             q = np.nanpercentile(v, (10, 50, 90)) if np.isfinite(v).any() else (np.nan,) * 3
-            m2rows += [[*base_[:3], sit, xs_, lev, kk[0], kk[2], kk[1], *(fr.num(z, False) for z in q), 'M2, percent of wealth a year, across paths; in life and with death are two readings, never shown unlabelled']]
+            m2rows += [[*base_[:3], sit, xs_, lev, kk[0], kk[2], kk[1], *(fr.num(z, False) for z in q), 'net effective rate by wealth band, percent a year, across paths: M2 in % of wealth; the readings marked cash-flow are M2b in % of income; in life and with death are two readings, never shown unlabelled']]
         if all(isinstance(p['flows'], dict) for p in pts):
             w = np.array([p['P'] for p in pts], float)
             for name in pts[0]['flows']:
@@ -541,6 +612,8 @@ def run_part():
     wcsv(out / 'm17.csv', ['run', 'brief', 'commit', 'situation', 'x', 'levy', 'decile', 'metric', 'p10', 'p50', 'p90', 'label'], m17rows)
     wcsv(out / 'm2_reading.csv', ['run', 'brief', 'commit', 'situation', 'x', 'levy', 'window', 'band', 'reading', 'p10', 'p50', 'p90', 'label'], m2rows)
     wcsv(out / 'flows.csv', ['run', 'brief', 'commit', 'situation', 'x', 'levy', 'year', 'flow', 'mean_pct_gdp'], flowrows)
+    wcsv(out / 'completion.csv', ['run', 'brief', 'commit', 'situation', 'x', 'levy', 'year', 'six_done_share', 'nine_done_share', 'mark'], comprows)
+    wcsv(out / 'shortfall_fan.csv', ['run', 'brief', 'commit', 'situation', 'x', 'levy', 'year', 'series', 'p10', 'p25', 'p50', 'p75', 'p90', 'p95'], sfrows)
     json.dump([r[2] for r in res if r[0] == 'cube' and r[2] is not None], open(out / 'cube_cells.json', 'w'))
     json.dump(dict(part=ARGS.part, parts=ARGS.parts, jobs=len(mine), weight=load[ARGS.part], wall_s=round(time.time() - t0), grid=head, identities=idents, direct=direct, failed=failed, skipped=rib, point_n=POINT_N, grid_n=S['grid_n'], chunk=CHUNK,
                    xs=list(S['xs']), levies=list(S['levies'])), open(out / 'part.json', 'w'), indent=1, sort_keys=True, default=str)
@@ -571,10 +644,11 @@ def finalize(dirs, out):
     S = settings(DRY)
     fin = not DRY
     fan, m17, m2, flo, cube, frag = [], [], [], [], [], []
+    comp, sfan = [], []
     hdr = {}
     for d in dirs:
         d = Path(d)
-        for name, bucket, cols in (('fan.csv', fan, (3, -2, -1)), ('m17.csv', m17, (3, 4, 5)), ('m2_reading.csv', m2, (3, 4, 5)), ('flows.csv', flo, (3, 4, 5))):
+        for name, bucket, cols in (('fan.csv', fan, (3, -2, -1)), ('m17.csv', m17, (3, 4, 5)), ('m2_reading.csv', m2, (3, 4, 5)), ('flows.csv', flo, (3, 4, 5)), ('completion.csv', comp, (3, 4, 5)), ('shortfall_fan.csv', sfan, (3, 4, 5))):
             h, body = rows_of(d / name)
             if h and len(h) > 2:
                 hdr[name] = h
@@ -583,7 +657,7 @@ def finalize(dirs, out):
         frag += sorted((d / 'frag').glob('*/ribbons.csv'))
     # a part with no case gives an empty file; the order is the single run's: situation, x, levy, then the writer's own order within a case (a stable sort)
     key = lambda cols: (lambda r: (r[cols[0]], float(r[cols[1]]), r[cols[2]]))
-    held = [(out / 'fan.csv', 'fan.csv', fan, (3, -2, -1)), (out / 'm17.csv', 'm17.csv', m17, (3, 4, 5)), (out / 'm2_reading.csv', 'm2_reading.csv', m2, (3, 4, 5)), (out / 'flows.csv', 'flows.csv', flo, (3, 4, 5))]
+    held = [(out / 'fan.csv', 'fan.csv', fan, (3, -2, -1)), (out / 'm17.csv', 'm17.csv', m17, (3, 4, 5)), (out / 'm2_reading.csv', 'm2_reading.csv', m2, (3, 4, 5)), (out / 'flows.csv', 'flows.csv', flo, (3, 4, 5)), (out / 'completion.csv', 'completion.csv', comp, (3, 4, 5)), (out / 'shortfall_fan.csv', 'shortfall_fan.csv', sfan, (3, 4, 5))]
     for path, name, rows, cols in held:
         rows.sort(key=key(cols))
         wcsv(path, hdr[name], rows)
@@ -628,10 +702,10 @@ def finalize(dirs, out):
     bad_ident = {k: v for k, v in idents.items() if isinstance(v, str) or any(v[m] > 1e-6 for m in v)}
     json.dump(dict(META, mode=ARGS.mode, horizon=H, x={s_: REF_X for s_ in SITS}, paths=parts[0]['point_n'], grid_paths=grid_n, chunk=parts[0]['chunk'], seeds=list(SEEDS), done_years=list(DONE_YEARS), point=ref, grid=dict(sorted(head.items())),
                    reference=dict(x=REF_X, levy=REF_LEVY), xs=list(xs), levies=list(levies), failed=failed, effect_levers_without_both_signs=lost), open(out / 'headline.json', 'w'), indent=1, sort_keys=True)
-    files = ('point.json', 'point_record.json', 'fan.csv', 'ribbons.csv', 'cube.csv', 'levers.csv', 'm17.csv', 'm2_reading.csv', 'flows.csv', 'headline.json')
+    files = ('point.json', 'point_record.json', 'fan.csv', 'ribbons.csv', 'cube.csv', 'levers.csv', 'm17.csv', 'm2_reading.csv', 'flows.csv', 'completion.csv', 'shortfall_fan.csv', 'headline.json')
     got = fr.read(out, ('point.json', 'fan.csv', 'ribbons.csv', 'cube.csv', 'levers.csv'))
     got2 = fr.read(second, ('point.json',))
-    readback = {nm: sum(1 for _ in csv.DictReader(open(out / nm, encoding='utf-8'))) for nm in ('m17.csv', 'm2_reading.csv', 'flows.csv')}
+    readback = {nm: sum(1 for _ in csv.DictReader(open(out / nm, encoding='utf-8'))) for nm in ('m17.csv', 'm2_reading.csv', 'flows.csv', 'completion.csv', 'shortfall_fan.csv')}
     axes_ok = all({'x', 'levy'} <= set(csv.DictReader(open(out / nm, encoding='utf-8')).fieldnames) for nm in ('fan.csv', 'ribbons.csv', 'cube.csv'))
     ok_direct = all(v < 1e-6 for dd in direct.values() for v in dd.values()) if DRY else None
     cases_expected = len(SITS) * len(xs) * len(levies)

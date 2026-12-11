@@ -67,7 +67,7 @@ jobs:
       - name: The run in two parts equals the run in one part, byte for byte
         run: |
           fail=0
-          for f in point.json point_record.json fan.csv ribbons.csv cube.csv levers.csv m17.csv m2_reading.csv flows.csv headline.json second/point.json; do
+          for f in point.json point_record.json fan.csv ribbons.csv cube.csv levers.csv m17.csv m2_reading.csv flows.csv completion.csv shortfall_fan.csv headline.json second/point.json; do
             if cmp -s "single/$f" "split/$f"; then echo "same  $f $(sha256sum single/$f | cut -c1-16)"; else echo "DIFFERENT  $f"; fail=1; fi
           done
           echo "=====COMPARE-END fail=$fail"

@@ -22,6 +22,30 @@ for s in ('a', 'b'):
     md += [f"| {d} | {f(v['payer_share'], 3)} | {f(v['net_wdt_pct_gdp'], 2)} | {f(v['bloc'], 3)} | {f(v['half'], 3)} | {f(v['maj50'], 3)} |" for d, v in h['by_decade'].items()]
     md.append('')
 
+def sev_rows(key, g):
+    out = []
+    for nm, label in (('shortfall', 'annual shortfall (replaced revenue not raised)'), ('unpaid_refund', 'unpaid refund stock')):
+        v = g['severity'][nm]
+        fb, mx, mg, tr = v['first_breach_year'], v['max_pct_gdp'], v['max_gbp'], v['tiers']
+        out.append(f"| {key} | {label} | {pc(v['paths_with_breach'])} | {f(fb['p50'])} ({f(fb['p10'])} to {f(fb['p90'])}), {pc(fb['censored_at_horizon'])}% censored at {fb['horizon']} | {f(mx['p50'], 3)} / {f(mx['p90'], 3)} / {f(mx['p95'], 3)} | {f(mg['p50'], 3)} / {f(mg['p90'], 3)} / {f(mg['p95'], 3)} | "
+                   f"{f(v['expected_shortfall_5pct'], 3)} | {f((v['gap_years_affected'] or {}).get('p50'))} / {f((v['gap_years_affected'] or {}).get('p90'))} | {f((v['longest_spell_affected'] or {}).get('p50'))} / {f((v['longest_spell_affected'] or {}).get('p90'))} | "
+                   f"{f(v['cumulative_pct_gdp_years']['p50'], 3)} / {f(v['cumulative_pct_gdp_years']['p90'], 3)} | {' / '.join(pc(x) for x in tr.values())} |")
+    return out
+
+
+md += ['## 2b. Severity: how bad, beside how often (the point run, then the grid)', '',
+       'Gap in % of GDP unless the column says pounds (the run\'s own GDP path, real pounds a year). Tiers: paths whose maximum is above 1e-9 ("numerical, not material"), above 0.01% of GDP, above 0.1% of GDP. A path with no breach has its first-breach year at the horizon (censored, never "never"). Gap-years and spell: among affected paths only (median / P90). Maximum: median / P90 / P95 across paths. Expected shortfall: mean of the maximum over the worst 5% of paths.', '',
+       '| case | measure | paths with a breach % | first breach year, median (P10 to P90) | maximum gap % GDP (P50 / P90 / P95) | maximum gap, pounds (P50 / P90 / P95) | expected shortfall 5% | gap-years | longest spell | cumulative % GDP-years (P50 / P90) | tiers % (1e-9 / 0.01% / 0.1%) |', '|---|---|---:|---|---|---|---:|---|---|---|---|']
+for s_ in ('a', 'b'):
+    md += sev_rows(f'point, situation {s_}', H['point'][s_])
+for key, g in H['grid'].items():
+    md += sev_rows(key.replace('|', ' / '), g)
+md += ['', 'Cumulative event shares (% of paths) by year 30, 50, 100, 300, the point run:', '', '| situation | year | unpaid refund | political failure | government draw | six not done | nine not done |', '|---|---:|---:|---:|---:|---:|---:|']
+for s_ in ('a', 'b'):
+    for y, e in H['point'][s_]['severity']['event_shares'].items():
+        md.append(f"| {s_} | {y} | {pc(e['unpaid_refund'])} | {pc(e['political_failure'])} | {pc(e['government_draw'])} | {pc(e['six_not_done'])} | {pc(e['nine_not_done'])} |")
+md += ['', 'The completion curves (share of paths with the six and the nine replaced, by year; the horizon is censoring) are in `completion.csv`; the fan of the annual shortfall (P10, P25, median, P75, P90, P95) in `shortfall_fan.csv`.', '']
+
 md += ['## 0. The x by levy grid (every case a point run): the six\'s median time (years), never-share of the six and the nine, refund failure, borrowing', '',
        '| situation | x | levy | six median (P10 to P90) | six never % | nine never % | paths with an unpaid refund % | paths with a borrowing draw % | peak draw, median % GDP | peak claim, median % GDP |', '|---|---:|---|---|---:|---:|---:|---:|---:|---:|']
 for key, g in H['grid'].items():
