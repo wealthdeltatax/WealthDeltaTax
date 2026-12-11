@@ -2,6 +2,10 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-11: 288c split merged; 361c and 352c fail the line budget
+- 288c follow-up (agent 5, PR 141) merged: job split with merge (byte-identical to one process), run plan, stock identity bounded (not proved: the cash part of the planned draw is not recorded), lever-key test, `pace_carry` on, `replace` ribbon rows labelled, narrow results-branch step proved on dry run 48734168125 (orphan branch `results/288c-*`, never `main`). Brief stays open; not dispatched; no `[run]`.
+- PR 142 (361c S1, `replace_safe`, formula limited by `Delta` as well as D) failed `test_budget`: the stated total was 8,545 while the rows sum to 8,562; the guru set the total and pushed to the branch. PR 143 (352c) failed the waterfall file budget (250): it adds lines to `core/waterfall.py`, which 361c also edits (budget 275); 352c to merge main after 361c and fix. 362c S2 full study dispatched, no PR yet.
+
 ## 2026-12-11 (later): brief 362c
 - Author agreed: a small brief to put the ledger rows N10, N12, N13 into a run's meta fields and a study to measure the sizes of N10, N12, N15, N17, N19, N22, N31, for the post-run review of every assumption (362c, no agent yet).
 

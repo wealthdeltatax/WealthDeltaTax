@@ -28,6 +28,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-11: 288c split, run plan, results-branch route (PR 141) merged; brief open, not dispatched. 361c S1 (PR 142) and 352c (PR 143) wait on the line budget; 362c S2 running.
 - 2026-12-11: 359c (PR 138) merged and retired: x by N map under the tranche levy (political failure at x 20: (a) 69, 57, 47% for N1, N2, N3; (b) 49, 38, 30%); fund proposal A2 s 6 holds at every N. 288c waits only on S1 leftovers and the guru go/no-go.
 - 2026-12-11: 360c (PR 139) merged and retired: `replace` cap is a design defect. 288c S1 (PR 140) merged, brief open, not dispatched. 359c (agent 3) full runs green, report pending.
 - 2026-12-10: 350c (PRs 128, 137) merged and retired: no middle-path cell works (cap cells 93 to 100% political failure or the replacement stalls); proposal A2 s 6 alone, cap off, held at x 5, 10, 20, 30; L unbounded (author rules). 288c has no brief left to wait on; the guru audit is next.
