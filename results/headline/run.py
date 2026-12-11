@@ -21,6 +21,10 @@ ap.add_argument('--chunk', type=int, default=1000)
 ap.add_argument('--run', default='')
 ap.add_argument('--grid-paths', type=int, default=0, help='paths of each grid case other than the reference (x 10, N1); 0: the same as the reference')
 ap.add_argument('--out', default='out')
+ap.add_argument('--part', type=int, default=0, help='this process runs the units assigned to this part (0 to parts - 1); the units are whole grid cases and whole ribbon or cube cells')
+ap.add_argument('--parts', type=int, default=1, help='the number of parts the run is split into (one Actions job each; 355-minute cap)')
+ap.add_argument('--merge', default='', help='a folder of part folders (each with part.json): merge them into --out and run the acceptance checks')
+ap.add_argument('--plan', action='store_true', help='print the full run plan (counts, weights, estimated minutes a part) and stop; no model is run')
 ARGS = ap.parse_args()
 if ARGS.mode == 'full' and ARGS.confirm_full != '288c':
     sys.exit('refused: --mode full starts the 10,000-path headline run; pass --confirm-full 288c (the guru releases it when 319c, 338c and 339c are merged)')
@@ -170,30 +174,34 @@ def run_cell(c, seed, a, b):
         object.__setattr__(ctx0, 'lines', 'persons')
 
 
-def flows(f, gdp):
+def flows(f, gdp, m1a, m1b):
     """The fund's per-year flows in % of GDP, their means over the paths, and the identities (max absolute residual, % of GDP; 0 is exact): refunds (due = paid by S, by L, by the government, unpaid), the government's claim (debt in = debt before + draw -
-    repaid) and costs (due less grant plus the unpaid before = paid, claimed from the government, unpaid after). The closing-stock identity is not checked: the model does not return the year's gross receipts (local to `revenue`) or the planned draw's
-    cash part, so the series `receipts_less_planned_draw_implied` is what closes the stock and is a residual, not a measure; checking it needs a model change (a limit, stated in the report)."""
+    repaid) and costs (due less grant plus the unpaid before = paid, claimed from the government, unpaid after). The year's gross receipts are not returned by the model, but are M1a and M1b (net WDT and the levy, % of GDP) plus the gross refund claim
+    (`due` less last year's carried unpaid). The stock identity then closes up to one unknown, the CASH part of the planned draw (`pp` in `waterfall_fund`: only its L part, `dL_plan`, is recorded). It is solved for and bounded, not proved: the
+    implied planned draw must be at least zero and at least its recorded L part, and `planned_draw_implied` is a series of the output. Proving the stock needs the model to record `pp` (one more key; out of scope here, a suggestion)."""
     g = lambda k: np.asarray(f[k], float)
     pct = lambda v: 100.0 * np.asarray(v, float) / gdp
     z = np.zeros_like(gdp)
+    shift = lambda v: np.vstack([np.zeros((1, v.shape[1])), v[:-1]])
     stock, rr = g('stock'), g('rr')
-    prev = np.vstack([np.zeros((1, stock.shape[1])), stock[:-1]])
+    prev = shift(stock)
     ret = rr * prev
     draw, rep = (g(k) if k in f else z for k in ('gov_draw', 'gov_repaid'))
     debt = g('gov_debt') if 'gov_debt' in f else z
-    dprev = np.vstack([np.zeros((1, stock.shape[1])), debt[:-1]])
     refund_resid = g('due') - (g('paidS') + g('paidL') + draw + g('unpaid'))              # `due` is the claim plus the carried unpaid; `unpaid` is U1 after the backstop (before the carried payment)
-    debt_resid = debt - (dprev + draw - rep)
-    up = np.vstack([np.zeros((1, stock.shape[1])), g('cost_unpaid')[:-1]])
-    cost_resid = (g('cost_due') - g('gov_grant') + up) - (g('cost_paid') + g('gov_claim') + g('cost_unpaid'))
+    debt_resid = debt - (shift(debt) + draw - rep)
+    cost_resid = (g('cost_due') - g('gov_grant') + shift(g('cost_unpaid'))) - (g('cost_paid') + g('gov_claim') + g('cost_unpaid'))
+    carried_prev = shift(g('unpaid') - g('carried_paid'))                                   # U after the carried payment, the next year's opening carried unpaid
+    refc = g('due') - carried_prev
+    rec = (np.asarray(m1a, float) + np.asarray(m1b, float)) / 100.0 * gdp + refc
     leave = (g('release') + rep) if bool(f['cap_on']) else (g('extra_used') + rep)
     cutrb = g('cap_cut') + g('rebate') if 'cap_cut' in f else z
-    inflow = (stock - prev) - ret + g('paidS') + g('paidL') + g('carried_paid') + g('cost_paid') + g('repl_paid') + leave + cutrb
-    ident = dict(refund=float(np.abs(pct(refund_resid)).max()), debt=float(np.abs(pct(debt_resid)).max()), cost=float(np.abs(pct(cost_resid)).max()))
-    names = dict(returns=ret, refunds_paid_by_fund=g('paidS') + g('paidL'), carried_refunds_paid=g('carried_paid'), refunds_paid_by_government=draw, costs_paid=g('cost_paid'), government_grant=g('gov_grant'),
+    planned = ret + rec - (g('paidS') + g('paidL')) - g('carried_paid') - g('cost_paid') - g('repl_paid') - leave - cutrb - (stock - prev)
+    ident = dict(refund=float(np.abs(pct(refund_resid)).max()), debt=float(np.abs(pct(debt_resid)).max()), cost=float(np.abs(pct(cost_resid)).max()),
+                 planned_negative=float(np.maximum(-pct(planned), 0.0).max()), planned_below_recorded=float(np.maximum(pct(g('dL_plan') - planned), 0.0).max()))
+    names = dict(receipts=rec, returns=ret, refunds_paid_by_fund=g('paidS') + g('paidL'), carried_refunds_paid=g('carried_paid'), refunds_paid_by_government=draw, costs_paid=g('cost_paid'), government_grant=g('gov_grant'),
                  replacement_paid=g('repl_paid'), release=g('release'), cap_cut=g('cap_cut') if 'cap_cut' in f else z, rebate=g('rebate') if 'rebate' in f else z, government_claim_repaid=rep,
-                 receipts_less_planned_draw_implied=inflow, closing_stock=stock, government_claim_outstanding=debt)
+                 planned_draw_implied=planned, planned_draw_recorded_L_part=g('dL_plan'), closing_stock=stock, government_claim_outstanding=debt)
     return {k: pct(v).mean(axis=1) for k, v in names.items()}, ident
 
 
@@ -230,7 +238,7 @@ def extract(c, raw, hk, ctx0, th2, full=True):
             for band, v in bd.m2(fl, lo, min(hi, T), inlife=inlife).items():
                 m2[(f'{lo}-{min(hi, T)}', reading, band)] = np.asarray(v, float)
     try:
-        fw, ident = flows(f, gdp) if full else (None, None)
+        fw, ident = flows(f, gdp, r['M1a'], r['M1b']) if full else (None, None)
     except Exception as e:                                                                                                                              # reported in the run record, never hidden
         fw, ident = None, 'flows failed: ' + repr(e)[:200]
     return dict(series={key: np.asarray(v, np.float32 if not DRY else float) for key, v in series.items()}, times=dict(six=done(names[:6]), nine=done(None)), m17=m17, m2=m2, flows=fw, ident=ident, P=P)
@@ -335,11 +343,12 @@ def commit():
 META = dict(run=ARGS.run or ('dry-run' if DRY else 'headline'), brief='288c', commit=commit(), seeds=len(SEEDS))
 
 
-def ribbon_jobs():
+def ribbon_jobs(dry=None):
+    dry = DRY if dry is None else dry
     jobs = []
     for sit in SITS:
         for sw_ in SWEEPS:
-            vals = ((sw_['vals'][0], sw_['vals'][-1]) if len(sw_['vals']) > 1 else sw_['vals']) if DRY else sw_['vals']
+            vals = ((sw_['vals'][0], sw_['vals'][-1]) if len(sw_['vals']) > 1 else sw_['vals']) if dry else sw_['vals']
             for v in vals:
                 jobs.append((sit, sw_, v))
     return jobs
@@ -376,46 +385,105 @@ def wcsv(path, header, rows):
         w.writerows(rows)
 
 
-def main():
+SEC_PER_WEIGHT = 40.0        # seconds of one core for weight 1 = a 1,000-path, 300-year council cell: 359c's full run took 46 to 68 s a job (24 + 2 jobs, one cell each, about 25 s of set-up); the point run's extras (M17, M2, flows) weigh 1.5
+POINT_WEIGHT = 1.5
+
+
+def settings(dry):
+    """The size of a run, in one place: the dry run and the full run, and the full run's plan printed by the dry run."""
+    return dict(dry=dry, xs=(10.0, 30.0) if dry else (5.0, 10.0, 20.0, 30.0), levies=('N1', 'constant') if dry else ('N1', 'N2', 'N3', 'constant'), seeds=(20261118,) if dry else (20261118, 20261125, 20261201),
+                point_n=50 if dry else 10_000, chunk=25 if dry else ARGS.chunk, cell_n=50 if dry else 1_000, grid_n=50 if dry else (ARGS.grid_paths or 10_000), ends=(150_000.0, 300_000.0) if dry else (75_000.0, 150_000.0, 300_000.0))
+
+
+def make_jobs(S):
+    """Every job of a run, in a fixed order (the global index never changes with the part), the skipped ribbon cells, and the job index of each ribbon cell."""
+    jobs, ribmap, rib = [], {}, []
+    cases = [(sit, x, lev) for sit in SITS for x in S['xs'] for lev in S['levies']]
+    for sit, x, lev in cases:
+        n_case = S['point_n'] if (x == REF_X and lev == REF_LEVY) else S['grid_n']
+        for a in range(0, n_case, S['chunk']):
+            jobs.append(('point', len(jobs), (sit, x, lev, a, min(S['chunk'], n_case - a))))
+    for sit, sw_, v in ribbon_jobs(S['dry']):
+        c = sw_['fn'](v)(cell(sit))
+        try:
+            ef.setting(c['eff'])                                   # a size outside its range is a skipped cell
+        except ValueError as e:
+            rib.append(dict(situation=sit, lever=sw_['lever'], value=v, skipped=str(e)[:160]))
+            continue
+        ribmap[len(jobs)] = (sit, sw_['lever'], v)
+        jobs.append(('ribbon', len(jobs), (c, sw_['lever'], v)))
+    gaps = [('a', 'a', {}), ('b', 'b', {}), ('a', 'a+B1 1.0', dict(eff={'effect_base_pts': 1.0})), ('a', 'a+e 0.8', dict(eff={'effect_spend_elast': 0.8}))]
+    for lev in S['levies']:
+        for end in S['ends']:
+            for xv in S['xs']:
+                for sit, label, kw in (gaps[:2] if (S['dry'] or lev != REF_LEVY) else gaps):
+                    jobs.append(('cube', len(jobs), (cell(sit, end=end, x=xv, levy=lev, **kw), label, 'fixed' if end == 150_000.0 else f'{end:.0f}')))
+    return jobs, ribmap, rib, cases
+
+
+def unit_key(job):
+    """A grid case is one unit (its chunks are pooled for the quantiles); a ribbon or cube cell is its own."""
+    kind, idx, p = job
+    return ('case', p[0], p[1], p[2]) if kind == 'point' else (kind, idx)
+
+
+def unit_weights(jobs, S):
+    w = {}
+    for job in jobs:
+        kind, idx, p = job
+        w[unit_key(job)] = w.get(unit_key(job), 0.0) + (POINT_WEIGHT * p[4] / 1000.0 if kind == 'point' else len(S['seeds']) * S['cell_n'] / 1000.0)
+    return w
+
+
+def assign_parts(weights, parts):
+    """Longest unit first onto the lightest part (ties by key): the same answer in every process."""
+    load, who = [0.0] * parts, {}
+    for k in sorted(weights, key=lambda k: (-weights[k], str(k))):
+        i = min(range(parts), key=lambda j: (load[j], j))
+        who[k], load[i] = i, load[i] + weights[k]
+    return who, load
+
+
+def plan(parts, workers=4):
+    """The full run's plan: counts, weight, the estimated seconds a part takes on `workers` cores, and the headroom under the 355-minute cap. Estimates; the constants are the two above."""
+    S = settings(False)
+    jobs, ribmap, rib, cases = make_jobs(S)
+    w = unit_weights(jobs, S)
+    who, load = assign_parts(w, parts)
+    kinds = {k: sum(1 for j in jobs if j[0] == k) for k in ('point', 'ribbon', 'cube')}
+    est = [round(l * SEC_PER_WEIGHT / workers / 60, 1) for l in load]
+    return dict(cases=len(cases), point_chunks=kinds['point'], ribbon_cells=kinds['ribbon'], cube_cells=kinds['cube'], skipped_ribbon_cells=len(rib), total_weight=round(sum(w.values()), 1), core_hours=round(sum(w.values()) * SEC_PER_WEIGHT / 3600, 1),
+                parts=parts, workers=workers, part_weights=[round(l, 1) for l in load], part_minutes_estimate=est, cap_minutes=355, headroom_x=round(355 / max(est), 1), sec_per_weight=SEC_PER_WEIGHT, point_weight=POINT_WEIGHT,
+                note='an estimate: weight 1 is a 1,000-path, 300-year council cell (359c measured about 40 s); the point cases weigh 1.5 for M17, M2 and the flows (assumed, to be measured); the cores scale perfectly (assumed); set-up about 3 minutes a job')
+
+
+M17 = (('peak', 'peak_burden_gbp'), ('cum', 'cum_burden_years_of_income'), ('before', 'years_in_burden_before_positive'), ('never_pos', 'never_positive_share'), ('never', 'never_in_burden_share'), ('payers', 'payer_households_share'))
+FANHDR_EXTRA = ['x', 'levy']
+
+
+def run_part():
     t0 = time.time()
     out = Path(ARGS.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / 'frag').mkdir(exist_ok=True)
+    S = settings(DRY)
     fin = not DRY
-    grid_n = POINT_N if DRY else (ARGS.grid_paths or POINT_N)
-    jobs, cases = [], [(sit, x, lev) for sit in SITS for x in XS for lev in LEVIES]
-    for sit, x, lev in cases:
-        n_case = POINT_N if (x == REF_X and lev == REF_LEVY) else grid_n
-        for a in range(0, n_case, CHUNK):
-            jobs.append(('point', len(jobs), (sit, x, lev, a, min(CHUNK, n_case - a))))
-    n_point = len(jobs)
-    rib = []
-    for sit, sw_, v in ribbon_jobs():
-        c = sw_['fn'](v)(cell(sit))
-        try:
-            ef.setting(c['eff'])                                   # a size outside its range (333c not merged: the negative side of T1, S1, S1d) is a skipped cell
-        except ValueError as e:
-            rib.append(dict(situation=sit, lever=sw_['lever'], value=v, skipped=str(e)[:160]))
-            continue
-        RIBMAP[len(jobs)] = (sit, sw_['lever'], v)
-        jobs.append(('ribbon', len(jobs), (c, sw_['lever'], v)))
-        rib.append(None)
-    for sit in SITS:
-        for name, vals, why in NOT_WIRED:
-            rib.append(dict(situation=sit, lever=name, value=vals[0], skipped=why))
-    ends = (150_000.0, 300_000.0) if DRY else (75_000.0, 150_000.0, 300_000.0)
-    gaps = [('a', 'a', {}), ('b', 'b', {}), ('a', 'a+B1 1.0', dict(eff={'effect_base_pts': 1.0})), ('a', 'a+e 0.8', dict(eff={'effect_spend_elast': 0.8}))]
-    for lev in LEVIES:
-        for end in ends:
-            for xv in XS:
-                for sit, label, kw in (gaps[:2] if (DRY or lev != REF_LEVY) else gaps):
-                    jobs.append(('cube', len(jobs), (cell(sit, end=end, x=xv, levy=lev, **kw), label, 'fixed' if end == 150_000.0 else f'{end:.0f}')))
-    print(f'288c {ARGS.mode}: {len(jobs)} jobs ({n_point} point chunks in {len(cases)} grid cases), horizon {H}, point {POINT_N} paths in chunks of {CHUNK}, grid cases {grid_n}, cells {CELL_N} paths x {len(SEEDS)} seeds, commit {META["commit"]}', flush=True)
+    jobs, ribmap, rib, cases = make_jobs(S)
+    RIBMAP.update(ribmap)
+    who, load = assign_parts(unit_weights(jobs, S), ARGS.parts)
+    mine = [j for j in jobs if who[unit_key(j)] == ARGS.part]
+    if ARGS.part == 0:
+        for sit in SITS:
+            for name, vals, why in NOT_WIRED:
+                rib.append(dict(situation=sit, lever=name, value=vals[0], skipped=why))
+    else:
+        rib = []
+    print(f'288c {ARGS.mode} part {ARGS.part} of {ARGS.parts}: {len(mine)} of {len(jobs)} jobs (weight {load[ARGS.part]:.1f}), horizon {H}, point {POINT_N} paths in chunks of {CHUNK}, grid cases {S["grid_n"]}, cells {CELL_N} paths x {len(SEEDS)} seeds, commit {META["commit"]}', flush=True)
     if ARGS.workers > 1:
         with mp.get_context('fork').Pool(ARGS.workers) as pool:
-            res = list(pool.imap_unordered(job, jobs, chunksize=1))
+            res = list(pool.imap_unordered(job, mine, chunksize=1))
     else:
-        res = [job(j) for j in jobs]
+        res = [job(j) for j in mine]
     res.sort(key=lambda r: (r[0], r[1]))
     failed = {f'{k} {i}': e for k, i, v, e in res if e}
     rib += [dict(situation=RIBMAP[i][0], lever=RIBMAP[i][1], value=RIBMAP[i][2], skipped='the model could not build the cell: ' + e[:120]) for k, i, v, e in res if e and k == 'ribbon']
@@ -427,8 +495,6 @@ def main():
         if k == 'point' and v is not None:
             byc.setdefault((v['sit'], v['x'], v['levy']), []).append((v['a'], v))
     fan_rows, head, m17rows, m2rows, flowrows, idents, direct = [], {}, [], [], [], {}, {}
-    lab = lambda **kw: dict(kw)
-    M17 = (('peak', 'peak_burden_gbp'), ('cum', 'cum_burden_years_of_income'), ('before', 'years_in_burden_before_positive'), ('never_pos', 'never_positive_share'), ('never', 'never_in_burden_share'), ('payers', 'payer_households_share'))
     for (sit, x, lev), items in sorted(byc.items()):
         pts = [v for _, v in sorted(items, key=lambda t: t[0])]
         ser = {kk: np.concatenate([p['series'][kk] for p in pts], axis=1) for kk in pts[0]['series']}
@@ -469,27 +535,84 @@ def main():
             d_ = extract(c, raw, hk, ctx0, th2)
             direct[sit] = {kk: float(np.nanmax(np.abs(np.asarray(d_['series'][kk], float) - ser[kk]))) for kk in ('six_share', 'fund_pct_gdp', 'net_wdt_pct_gdp', 'borrowing_pct_gdp')}
         del ser, pts
-    wcsv(out / 'fan.csv', hdr_fan + ['x', 'levy'], fan_rows)
+    wcsv(out / 'fan.csv', (hdr_fan if byc else []) + FANHDR_EXTRA, fan_rows)
     wcsv(out / 'm17.csv', ['run', 'brief', 'commit', 'situation', 'x', 'levy', 'decile', 'metric', 'p10', 'p50', 'p90', 'label'], m17rows)
     wcsv(out / 'm2_reading.csv', ['run', 'brief', 'commit', 'situation', 'x', 'levy', 'window', 'band', 'reading', 'p10', 'p50', 'p90', 'label'], m2rows)
     wcsv(out / 'flows.csv', ['run', 'brief', 'commit', 'situation', 'x', 'levy', 'year', 'flow', 'mean_pct_gdp'], flowrows)
+    json.dump([r[2] for r in res if r[0] == 'cube' and r[2] is not None], open(out / 'cube_cells.json', 'w'))
+    json.dump(dict(part=ARGS.part, parts=ARGS.parts, jobs=len(mine), weight=load[ARGS.part], wall_s=round(time.time() - t0), grid=head, identities=idents, direct=direct, failed=failed, skipped=rib, point_n=POINT_N, grid_n=S['grid_n'], chunk=CHUNK,
+                   xs=list(S['xs']), levies=list(S['levies'])), open(out / 'part.json', 'w'), indent=1, sort_keys=True, default=str)
+    print(f'part {ARGS.part} written: {len(byc)} cases, {len([r for r in res if r[0] == "ribbon"])} ribbon cells, {len([r for r in res if r[0] == "cube"])} cube cells, {time.time() - t0:.0f} s', flush=True)
+    if failed:
+        print('FAILED cells (reported, not hidden):', failed, flush=True)
+    if ARGS.parts == 1:
+        finalize([out], out)
+
+
+def rows_of(path):
+    rows = list(csv.reader(open(path, encoding='utf-8', newline='')))
+    return (rows[0], rows[1:]) if rows else ([], [])
+
+
+def case_key(r, col_s=3, col_x=4, col_l=5):
+    return (r[col_s], float(r[col_x]), r[col_l])
+
+
+def finalize(dirs, out):
+    """Merge the parts (or the one part) into the contract files, read everything back and run the acceptance checks. Rows are concatenated and put in the single run's order, so a run in parts is the same files as a run in one."""
+    out = Path(out)
+    parts = [json.load(open(Path(d) / 'part.json')) for d in dirs]
+    n = parts[0]['parts']
+    if sorted(p['part'] for p in parts) != list(range(n)) or any(p['parts'] != n for p in parts):
+        print('parts missing or mixed: got', sorted(p['part'] for p in parts), 'of', n, flush=True)
+        sys.exit(1)
+    S = settings(DRY)
+    fin = not DRY
+    fan, m17, m2, flo, cube, frag = [], [], [], [], [], []
+    hdr = {}
+    for d in dirs:
+        d = Path(d)
+        for name, bucket, cols in (('fan.csv', fan, (3, -2, -1)), ('m17.csv', m17, (3, 4, 5)), ('m2_reading.csv', m2, (3, 4, 5)), ('flows.csv', flo, (3, 4, 5))):
+            h, body = rows_of(d / name)
+            if h and len(h) > 2:
+                hdr[name] = h
+            bucket += body
+        cube += json.load(open(d / 'cube_cells.json'))
+        frag += sorted((d / 'frag').glob('*/ribbons.csv'))
+    # a part with no case gives an empty file; the order is the single run's: situation, x, levy, then the writer's own order within a case (a stable sort)
+    key = lambda cols: (lambda r: (r[cols[0]], float(r[cols[1]]), r[cols[2]]))
+    held = [(out / 'fan.csv', 'fan.csv', fan, (3, -2, -1)), (out / 'm17.csv', 'm17.csv', m17, (3, 4, 5)), (out / 'm2_reading.csv', 'm2_reading.csv', m2, (3, 4, 5)), (out / 'flows.csv', 'flows.csv', flo, (3, 4, 5))]
+    for path, name, rows, cols in held:
+        rows.sort(key=key(cols))
+        wcsv(path, hdr[name], rows)
+    head = {}
+    idents, direct, failed, rib = {}, {}, {}, []
+    for p in parts:
+        head.update(p['grid'])
+        idents.update(p['identities'])
+        failed.update({f"part {p['part']} {k}": v for k, v in p['failed'].items()})
+        rib += p['skipped']
+        for sit, v in p['direct'].items():
+            direct[sit] = v
+    xs, levies = tuple(parts[0]['xs']), tuple(parts[0]['levies'])
     ref = {s_: head[f'{s_}|{REF_X:g}|{REF_LEVY}'] for s_ in SITS}
+    grid_n = parts[0]['grid_n']
     coords = point_coordinates(fin, grid_n)
     fr.write_point(out, META, coords, final=fin)
-    second = out / 'second'                                                  # the second point through the writer: the other end of the x grid at the reference levy
-    fr.write_point(second, dict(META, run=META['run'] + '-second'), [dict(c, value=(XS[-1] if c['lever'] == 'pace x (reference)' else c['value'])) for c in coords], final=fin)
+    second = out / 'second'
+    fr.write_point(second, dict(META, run=META['run'] + '-second'), [dict(c, value=(xs[-1] if c['lever'] == 'pace x (reference)' else c['value'])) for c in coords], final=fin)
     regtext = Path('model-specs/inputs.md').read_text(encoding='utf-8') + Path('model-specs/lever-register.md').read_text(encoding='utf-8')
     json.dump(dict(META, note='value, class and source per coordinate; register: the register rows named and whether each is in model-specs/inputs.md or lever-register.md; reconciled with model-specs/hand-picked-point-draft.md by the guru at the audit',
                    coordinates=[dict(c, register=list(REGISTER_IDS.get(c['lever'], ())), register_found={i: (i in regtext) for i in REGISTER_IDS.get(c['lever'], ())}) for c in coords]), open(out / 'point_record.json', 'w'), indent=1, sort_keys=True)
     fr.write_levers(out, META, fr.register_rows(Path('model-specs/lever-register.md').read_text(encoding='utf-8')), final=fin)
-    cube = sorted([r[2] for r in res if r[0] == 'cube' and r[2] is not None], key=lambda c: (c['situation'], c['levy'], str(c['end_threshold']), c['gap'], c['x']))
+    cube = sorted(cube, key=lambda c: (c['situation'], c['levy'], str(c['end_threshold']), c['gap'], c['x']))
     fr.write_cube(out, META, cube, final=fin)
-    rows = list(csv.reader(open(out / 'cube.csv', encoding='utf-8', newline='')))
-    wcsv(out / 'cube.csv', rows[0] + ['levy'], [r + [c['levy']] for r, c in zip(rows[1:], cube)])
-    frag = sorted((out / 'frag').glob('*/ribbons.csv'))
+    h, body = rows_of(out / 'cube.csv')
+    wcsv(out / 'cube.csv', h + ['levy'], [r + [c['levy']] for r, c in zip(body, cube)])
+    frag.sort(key=lambda f: f.parent.name)
     (out / 'skip').mkdir(exist_ok=True)
-    if any(r for r in rib if r):
-        fr.write_ribbons(out / 'skip', META, [r for r in rib if r], effects=(), final=fin)
+    if rib:
+        fr.write_ribbons(out / 'skip', META, rib, effects=(), final=fin)
         add_axes(out / 'skip' / 'ribbons.csv', REF_X, REF_LEVY)
         frag.append(out / 'skip' / 'ribbons.csv')
     lines = [ln for f in frag for ln in f.read_text(encoding='utf-8').splitlines(True)[1:]]
@@ -500,30 +623,44 @@ def main():
         cols = next(csv.reader([ln]))
         seen.setdefault(cols[4], set()).add(cols[6])
     lost = [e for e in EFFECT_NAMES if not ({'-', '+'} <= seen.get(e, set()))]
-    bad_ident = {k: v for k, v in idents.items() if isinstance(v, str) or any(v[n] > 1e-6 for n in v)}
-    json.dump(dict(META, mode=ARGS.mode, horizon=H, x={s_: REF_X for s_ in SITS}, paths=POINT_N, grid_paths=grid_n, chunk=CHUNK, seeds=list(SEEDS), done_years=list(DONE_YEARS), point=ref, grid=head, reference=dict(x=REF_X, levy=REF_LEVY), xs=list(XS), levies=list(LEVIES),
-                   failed=failed, effect_levers_without_both_signs=lost), open(out / 'headline.json', 'w'), indent=1, sort_keys=True)
+    bad_ident = {k: v for k, v in idents.items() if isinstance(v, str) or any(v[m] > 1e-6 for m in v)}
+    json.dump(dict(META, mode=ARGS.mode, horizon=H, x={s_: REF_X for s_ in SITS}, paths=parts[0]['point_n'], grid_paths=grid_n, chunk=parts[0]['chunk'], seeds=list(SEEDS), done_years=list(DONE_YEARS), point=ref, grid=dict(sorted(head.items())),
+                   reference=dict(x=REF_X, levy=REF_LEVY), xs=list(xs), levies=list(levies), failed=failed, effect_levers_without_both_signs=lost), open(out / 'headline.json', 'w'), indent=1, sort_keys=True)
     files = ('point.json', 'point_record.json', 'fan.csv', 'ribbons.csv', 'cube.csv', 'levers.csv', 'm17.csv', 'm2_reading.csv', 'flows.csv', 'headline.json')
     got = fr.read(out, ('point.json', 'fan.csv', 'ribbons.csv', 'cube.csv', 'levers.csv'))
     got2 = fr.read(second, ('point.json',))
-    readback = {n: sum(1 for _ in csv.DictReader(open(out / n, encoding='utf-8'))) for n in ('m17.csv', 'm2_reading.csv', 'flows.csv')}                  # row counts: an empty file is a failure, reported below
-    axes_ok = all({'x', 'levy'} <= set(csv.DictReader(open(out / n, encoding='utf-8')).fieldnames) for n in ('fan.csv', 'ribbons.csv', 'cube.csv'))
-    ok_direct = all(v < 1e-6 for d in direct.values() for v in d.values()) if DRY else None
-    acceptance = dict(flow_identities_failed=bad_ident, flow_identity_cases=len(idents), second_point_read_back=bool(got2['point.json']['coordinates']), contract_files_read_back=sorted(got), extra_files_rows=readback, identities=idents,
-                      axes_x_and_levy_in_fan_ribbons_cube=axes_ok, dry_equals_direct_max_abs_diff=direct if DRY else 'not run in the full mode', dry_equals_direct=ok_direct)
-    info = dict(META, mode=ARGS.mode, chunk=CHUNK, workers=ARGS.workers, wall_s=round(time.time() - t0), jobs=len(jobs), rows={n: len(v) for n, v in got.items() if n != 'point.json'}, acceptance=acceptance,
-                gaps={k: not v for k, v in GAPS.items()}, skipped=sorted({r['lever'] for r in rib if r}), sha256={f: hashlib.sha256((out / f).read_bytes()).hexdigest() for f in files},
+    readback = {nm: sum(1 for _ in csv.DictReader(open(out / nm, encoding='utf-8'))) for nm in ('m17.csv', 'm2_reading.csv', 'flows.csv')}
+    axes_ok = all({'x', 'levy'} <= set(csv.DictReader(open(out / nm, encoding='utf-8')).fieldnames) for nm in ('fan.csv', 'ribbons.csv', 'cube.csv'))
+    ok_direct = all(v < 1e-6 for dd in direct.values() for v in dd.values()) if DRY else None
+    cases_expected = len(SITS) * len(xs) * len(levies)
+    acceptance = dict(parts=n, cases_expected=cases_expected, cases_found=len(head), flow_identities_failed=bad_ident, flow_identity_cases=len(idents), second_point_read_back=bool(got2['point.json']['coordinates']), contract_files_read_back=sorted(got),
+                      extra_files_rows=readback, identities=idents, axes_x_and_levy_in_fan_ribbons_cube=axes_ok, dry_equals_direct_max_abs_diff=direct if DRY else 'not run in the full mode', dry_equals_direct=ok_direct)
+    info = dict(META, mode=ARGS.mode, parts=n, part_jobs=[p['jobs'] for p in sorted(parts, key=lambda p: p['part'])], part_wall_s=[p['wall_s'] for p in sorted(parts, key=lambda p: p['part'])], jobs=sum(p['jobs'] for p in parts),
+                rows={nm: len(v) for nm, v in got.items() if nm != 'point.json'}, acceptance=acceptance, gaps={k: not v for k, v in GAPS.items()}, skipped=sorted({r['lever'] for r in rib}), sha256={f: hashlib.sha256((out / f).read_bytes()).hexdigest() for f in files},
+                plan_of_the_full_run=plan(max(n, 4)),
                 ledger_rows_that_move_numbers=dict(N1='the nine rescaled to the household tax bill (incidence_scope nine)', N4='line_anchor external', N5='line_growth cohort', N7='incidence proportional fallback', N9='the point choices: opening reserve, descent start, running cost years'),
-                ledger_note='N10 on are in PR 133 (assumptions-ledger.md); ids here are the seed rows')
+                ledger_note='N10 on are in assumptions-ledger.md; ids here are the seed rows')
     json.dump(info, open(out / 'run-info.json', 'w'), indent=1)
     import shutil
-    shutil.rmtree(out / 'frag'), shutil.rmtree(out / 'skip'), shutil.rmtree(out / 'tmpfan', ignore_errors=True)
-    print(json.dumps({k: info[k] for k in ('mode', 'jobs', 'rows', 'skipped', 'wall_s', 'acceptance')}, default=str), flush=True)
+    for d in dirs:
+        shutil.rmtree(Path(d) / 'frag', ignore_errors=True)
+    shutil.rmtree(out / 'skip'), shutil.rmtree(out / 'tmpfan', ignore_errors=True)
+    print(json.dumps({k: info[k] for k in ('mode', 'parts', 'jobs', 'rows', 'skipped', 'acceptance', 'plan_of_the_full_run')}, default=str), flush=True)
     if failed:
         print('FAILED cells (reported, not hidden):', failed, flush=True)
     print('lost effect signs:', lost, flush=True)
-    bad = lost or bad_ident or not axes_ok or (DRY and not ok_direct) or not all(readback.values())
+    bad = lost or bad_ident or not axes_ok or (DRY and (not ok_direct or set(direct) != set(SITS))) or not all(readback.values()) or len(head) != cases_expected
     sys.exit(0 if not bad else 1)
+
+
+def main():
+    if ARGS.merge:
+        dirs = sorted(str(p.parent) for p in Path(ARGS.merge).glob('*/part.json')) or sorted(str(p.parent) for p in Path(ARGS.merge).glob('part.json'))
+        finalize(dirs, ARGS.out)
+    elif ARGS.plan:
+        print(json.dumps(plan(ARGS.parts if ARGS.parts > 1 else 4), indent=1))
+    else:
+        run_part()
 
 
 if __name__ == '__main__':

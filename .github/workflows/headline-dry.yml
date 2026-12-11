@@ -1,4 +1,4 @@
-# 288c S0: the headline driver proved on a tiny dry run (50 paths, 30 years). Starts by dispatch or a commit on code/288-* whose message contains [dry]; it never starts the full run and a plain push starts nothing.
+# 288c: the headline driver proved on a tiny dry run (50 paths, 30 years): once in one part, and once split in two parts and merged, then the two compared byte for byte. Starts by dispatch or a commit on code/288-* whose message contains [dry]; it never starts the full run and a plain push starts nothing.
 name: headline-dry study (288c)
 run-name: ${{ inputs.by || 'code' }} 288c headline-dry study
 on:
@@ -24,3 +24,51 @@ jobs:
       timeout: 90
       print: run-info.json headline.json point_record.json tables.md
       print_max_kb: 600
+  part:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[dry]')
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 288c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/headline/run.py --mode dry --parts 2 --part ${{ matrix.part }} --workers {nproc} --out out
+      out_dir: out
+      artifact: headline-dry-part-${{ matrix.part }}
+      timeout: 90
+      print: part.json
+  merge:
+    needs: part
+    if: needs.part.result == 'success'
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 288c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/headline/run.py --mode dry --parts 2 --merge parts --out out
+      tables: results/headline/dry_tables.py out
+      out_dir: out
+      artifact: headline-dry-split
+      fetch_pattern: headline-dry-part-*
+      fetch_dir: parts
+      timeout: 90
+      print: run-info.json
+      print_max_kb: 600
+  compare:
+    needs: [study, merge]
+    if: always() && needs.study.result == 'success' && needs.merge.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: headline-dry-results, path: single}
+      - uses: actions/download-artifact@v4
+        with: {name: headline-dry-split, path: split}
+      - name: The run in two parts equals the run in one part, byte for byte
+        run: |
+          fail=0
+          for f in point.json point_record.json fan.csv ribbons.csv cube.csv levers.csv m17.csv m2_reading.csv flows.csv headline.json second/point.json; do
+            if cmp -s "single/$f" "split/$f"; then echo "same  $f $(sha256sum single/$f | cut -c1-16)"; else echo "DIFFERENT  $f"; fail=1; fi
+          done
+          echo "=====COMPARE-END fail=$fail"
+          exit $fail
