@@ -40,7 +40,7 @@ jobs:
     with:
       brief: 288c
       role: ${{ inputs.by || 'code' }}
-      driver: results/headline/run.py --mode full --confirm-full 288c --chunk ${{ inputs.chunk || '1000' }} --parts ${{ inputs.parts || '4' }} --part ${{ matrix.part }} ${{ inputs.repro == 'true' && '--repro' || '' }} --workers ${{ inputs.chunk != '1000' && '2' || '{nproc}' }} --out out
+      driver: results/headline/run.py --mode full --confirm-full 288c --chunk ${{ inputs.chunk || '1000' }} --parts ${{ inputs.parts || '4' }} --part ${{ matrix.part }} ${{ inputs.repro == 'true' && '--repro' || '' }} --workers ${{ inputs.chunk != '1000' && '2' || '-1' }} --out out
       out_dir: out
       artifact: headline-part-${{ matrix.part }}-chunk-${{ inputs.chunk || '1000' }}
       timeout: 355

@@ -27,6 +27,8 @@ ap.add_argument('--merge', default='', help='a folder of part folders (each with
 ap.add_argument('--repro', action='store_true', help='the reproduction check of 359c: only the first chunk (1,000 paths) of the reference case (x 10, N1), both situations; prints and writes repro.json; no contract files')
 ap.add_argument('--plan', action='store_true', help='print the full run plan (counts, weights, estimated minutes a part) and stop; no model is run')
 ARGS = ap.parse_args()
+if ARGS.workers < 0:                                                                                                                 # -1: one core fewer than the machine has, so the runner's own agent is not starved
+    ARGS.workers = max(1, (os.cpu_count() or 2) + ARGS.workers)
 if ARGS.mode == 'full' and ARGS.confirm_full != '288c':
     sys.exit('refused: --mode full starts the 10,000-path headline run; pass --confirm-full 288c (the guru releases it when 319c, 338c and 339c are merged)')
 DRY = ARGS.mode == 'dry'
@@ -538,7 +540,7 @@ def run_part():
     if ARGS.repro:
         mine = [j for j in jobs if j[0] == 'point' and j[2][1] == REF_X and j[2][2] == REF_LEVY and j[2][3] == 0]
         print(f'288c reproduction check: {len(mine)} jobs, horizon {H}, {CHUNK} paths each', flush=True)
-        res = list(mp.get_context('fork').Pool(ARGS.workers).imap_unordered(job, mine, chunksize=1)) if ARGS.workers > 1 else [job(j) for j in mine]
+        res = list(mp.get_context('fork').Pool(ARGS.workers, maxtasksperchild=1).imap_unordered(job, mine, chunksize=1)) if ARGS.workers > 1 else [job(j) for j in mine]
         rep = {}
         for k, i, v, e in res:
             if e:
@@ -561,7 +563,7 @@ def run_part():
         rib = []
     print(f'288c {ARGS.mode} part {ARGS.part} of {ARGS.parts}: {len(mine)} of {len(jobs)} jobs (weight {load[ARGS.part]:.1f}), horizon {H}, point {POINT_N} paths in chunks of {CHUNK}, grid cases {S["grid_n"]}, cells {CELL_N} paths x {len(SEEDS)} seeds, commit {META["commit"]}', flush=True)
     if ARGS.workers > 1:
-        with mp.get_context('fork').Pool(ARGS.workers) as pool:
+        with mp.get_context('fork').Pool(ARGS.workers, maxtasksperchild=1) as pool:
             res = list(pool.imap_unordered(job, mine, chunksize=1))
     else:
         res = [job(j) for j in mine]
