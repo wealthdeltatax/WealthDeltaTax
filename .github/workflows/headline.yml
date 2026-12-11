@@ -1,5 +1,5 @@
 # 288c: the headline run (10,000 paths, 300 years), split in parts (one Actions job each, under the 355-minute cap) and merged. NOT released: the guru releases it when the author says so. Starts by dispatch or a commit on code/288-* whose message contains [run]; a plain push starts nothing.
-# `parts` is the number of jobs (the plan is `python -I results/headline/run.py --mode dry --plan --parts N`, also printed in the dry run's run-info.json). `chunk` 2000 is the second run of the byte-identity check (any chunk other than 1000 runs 2 workers, not 4): 5000 lost every runner at about 3 minutes, with 4 workers (run 48784553222) and with 2 (run 48785866392), a memory limit; 2000 with 2 workers holds what 1000 with 4 does.
+# `parts` is the number of jobs (the plan is `python -I results/headline/run.py --mode dry --plan --parts N`, also printed in the dry run's run-info.json). `chunk` 2000 is the second run of the byte-identity check (any chunk other than 1000 runs 1 worker; use parts 12): 5000 lost every runner at about 3 minutes, with 4 workers (run 48784553222) and with 2 (run 48785866392), a memory limit; 2000 with 2 workers holds what 1000 with 4 does.
 name: headline study (288c)
 run-name: ${{ inputs.by || 'code' }} 288c headline study (chunk ${{ inputs.chunk || '1000' }}, ${{ inputs.parts || '4' }} parts)
 on:
@@ -11,6 +11,7 @@ on:
       chunk: {description: 'Paths a chunk of the point run: 1000 (default) or 2000 (the byte-identity comparison; 5000 does not fit the runner)', default: '1000'}
       parts: {description: 'Number of part jobs (1 to 12)', default: '4'}
       only_part: {description: 'Run only this part (a timing run at full size; the merge is skipped); empty: all parts', default: ''}
+      identity_against: {description: 'Results branch of a run in another chunking (e.g. results/288c-48854526971-chunk-1000): after the merge, every merged file is compared with the same file there, byte for byte but for the commit column; empty: no comparison', default: ''}
       repro: {description: 'true: the reproduction check of 359c (the reference case x 10, N1, 1,000 paths a situation, full mode, about 3 minutes; set parts 1 and only_part 0); empty: the run', default: ''}
 concurrency:
   group: study-288c-${{ github.ref }}-${{ inputs.chunk || '1000' }}
@@ -40,7 +41,7 @@ jobs:
     with:
       brief: 288c
       role: ${{ inputs.by || 'code' }}
-      driver: results/headline/run.py --mode full --confirm-full 288c --chunk ${{ inputs.chunk || '1000' }} --parts ${{ inputs.parts || '4' }} --part ${{ matrix.part }} ${{ inputs.repro == 'true' && '--repro' || '' }} --workers ${{ inputs.chunk != '1000' && '2' || '-1' }} --out out
+      driver: results/headline/run.py --mode full --confirm-full 288c --chunk ${{ inputs.chunk || '1000' }} --parts ${{ inputs.parts || '4' }} --part ${{ matrix.part }} ${{ inputs.repro == 'true' && '--repro' || '' }} --workers ${{ inputs.chunk != '1000' && '1' || '-1' }} --out out
       out_dir: out
       artifact: headline-part-${{ matrix.part }}-chunk-${{ inputs.chunk || '1000' }}
       timeout: 355
@@ -90,3 +91,56 @@ jobs:
           git commit -q -m "288c outputs of run ${{ github.run_id }} (commit ${{ github.sha }}); files only"
           git push -q origin "HEAD:refs/heads/$BRANCH"
           echo "results branch: $BRANCH" >> "$GITHUB_STEP_SUMMARY"
+
+  identity:
+    # 288c byte-identity pair: this run's merged files against the same files of a run in another chunking (read only; the commit column and the chunk key are masked, nothing else).
+    needs: [merge]
+    if: inputs.identity_against != '' && needs.merge.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: headline-results-*
+          path: mine
+      - name: Compare
+        env:
+          AGAINST: ${{ inputs.identity_against }}
+        run: |
+          case "$AGAINST" in results/288c-*) ;; *) echo "refusing $AGAINST"; exit 1;; esac
+          git fetch -q origin "$AGAINST"
+          python3 - <<'PY'
+          import os, json, glob, subprocess, hashlib, csv, io, sys
+          ref = os.environ['AGAINST']
+          mine = glob.glob('mine/headline-results-*')[0]
+          tree = subprocess.run(['git', 'ls-tree', '-r', '--name-only', 'FETCH_HEAD'], capture_output=True, text=True, check=True).stdout.split()
+          theirs = {os.path.basename(t): t for t in tree if '/headline-results-' in t and '/frag/' not in t}
+          def lines(txt, name):
+              if name.endswith('.csv'):
+                  rows = list(csv.reader(io.StringIO(txt)))
+                  head = rows[0]
+                  drop = {i for i, h in enumerate(head) if h == 'commit'}
+                  return [[c for i, c in enumerate(r) if i not in drop] for r in rows]
+              if name == 'headline.json':
+                  d = json.loads(txt)
+                  for k in ('commit', 'chunk'):
+                      d.pop(k, None)
+                  return json.dumps(d, sort_keys=True)
+              return None
+          bad, same, skipped = [], [], []
+          for f in sorted(os.listdir(mine)):
+              if f not in theirs:
+                  skipped.append(f); continue
+              a = open(os.path.join(mine, f), encoding='utf-8').read()
+              b = subprocess.run(['git', 'show', 'FETCH_HEAD:' + theirs[f]], capture_output=True, text=True, check=True).stdout
+              la, lb = lines(a, f), lines(b, f)
+              if la is None:
+                  skipped.append(f + ' (not compared)'); continue
+              (same if la == lb else bad).append(f)
+          print('identical (commit column and chunk key masked):', same)
+          print('DIFFERENT:', bad)
+          print('not compared:', skipped)
+          sys.exit(1 if bad or not same else 0)
+          PY
