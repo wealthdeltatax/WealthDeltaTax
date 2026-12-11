@@ -41,8 +41,8 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1: `cap_release` value `replace_safe` (`core/waterfall.py`: the release is limited by the hook's `safe_room`; `core/replacement.py`: `safe_room`; `runner.py`: the check), spec `fund-cap.md` and register row, `levers.json` note, a smoke row, tests (hand case, `safe_room`, the runner parametrized), budget rows (waterfall 275, replacement 270), tripwire `levers_sha256` re-pinned by hand to the sha256 of the new `levers.json` (no local run).
-- **Next:** read `standard-checks` and the model suite on the PR; S2: the study on Actions (`results/fund-cap-fix/`), the report, the change report.
+- **Done:** S1 (checks green); S2 driver `results/fund-cap-fix/run.py` (350c's driver with the 26 cells: base, A2 s 6 alone, then `replace_safe`, `replace`, `rebate` at c 1, 2, 3, 5 x l_bound off, 2), `tables.py`, workflow `fund-cap-fix.yml` (N 1, 3 x a, b x x 10, 20 = 8 jobs). S1: `cap_release` value `replace_safe` (`core/waterfall.py`: the release is limited by the hook's `safe_room`; `core/replacement.py`: `safe_room`; `runner.py`: the check), spec `fund-cap.md` and register row, `levers.json` note, a smoke row, tests (hand case, `safe_room`, the runner parametrized), budget rows (waterfall 275, replacement 270), tripwire `levers_sha256` re-pinned by hand to the sha256 of the new `levers.json` (no local run).
+- **Next:** read the smoke run; the full study (`[run]`), the report, the change report.
 - **Decisions:** the formula has `Delta` (the planned step) beside D: `X <= (L - n (D' + Delta)) / (1 + n)`, because next year's L* is `n (D + Delta)`; the brief's `(L - n D) / (1 + n)` is the case Delta = 0. D' is D after this year's planned and extra cuts. No term for other uses of L: the release is the last step of the year.
 - **Gotchas:** none yet.
 - **Resume:** the PR's checks.
