@@ -174,7 +174,7 @@ def run_cell(c, seed, a, b):
         object.__setattr__(ctx0, 'lines', 'persons')
 
 
-def flows(f, gdp, m1a, m1b):
+def flows(f, gdp, m1a, m1b, seed_pct):
     """The fund's per-year flows in % of GDP, their means over the paths, and the identities (max absolute residual, % of GDP; 0 is exact): refunds (due = paid by S, by L, by the government, unpaid), the government's claim (debt in = debt before + draw -
     repaid) and costs (due less grant plus the unpaid before = paid, claimed from the government, unpaid after). The year's gross receipts are not returned by the model, but are M1a and M1b (net WDT and the levy, % of GDP) plus the gross refund claim
     (`due` less last year's carried unpaid). The stock identity then closes up to one unknown, the CASH part of the planned draw (`pp` in `waterfall_fund`: only its L part, `dL_plan`, is recorded). It is solved for and bounded, not proved: the
@@ -197,8 +197,10 @@ def flows(f, gdp, m1a, m1b):
     leave = (g('release') + rep) if bool(f['cap_on']) else (g('extra_used') + rep)
     cutrb = g('cap_cut') + g('rebate') if 'cap_cut' in f else z
     planned = ret + rec - (g('paidS') + g('paidL')) - g('carried_paid') - g('cost_paid') - g('repl_paid') - leave - cutrb - (stock - prev)
-    ident = dict(refund=float(np.abs(pct(refund_resid)).max()), debt=float(np.abs(pct(debt_resid)).max()), cost=float(np.abs(pct(cost_resid)).max()),
-                 planned_negative=float(np.maximum(-pct(planned), 0.0).max()), planned_below_recorded=float(np.maximum(pct(g('dL_plan') - planned), 0.0).max()))
+    pl = pct(planned)
+    opening = -pl[0] / (1.0 + rr[0])                                                         # year 1 has no closing stock before it: what the identity leaves is the opening reserve and its year-1 return, which must be the run's `seed_pct` % of year-1 GDP
+    ident = dict(refund=float(np.abs(pct(refund_resid)).max()), debt=float(np.abs(pct(debt_resid)).max()), cost=float(np.abs(pct(cost_resid)).max()), opening_reserve_vs_seed=float(np.abs(opening - seed_pct).max()),
+                 planned_negative=float(np.maximum(-pl[1:], 0.0).max()), planned_below_recorded=float(np.maximum(pct(g('dL_plan') - planned)[1:], 0.0).max()))
     names = dict(receipts=rec, returns=ret, refunds_paid_by_fund=g('paidS') + g('paidL'), carried_refunds_paid=g('carried_paid'), refunds_paid_by_government=draw, costs_paid=g('cost_paid'), government_grant=g('gov_grant'),
                  replacement_paid=g('repl_paid'), release=g('release'), cap_cut=g('cap_cut') if 'cap_cut' in f else z, rebate=g('rebate') if 'rebate' in f else z, government_claim_repaid=rep,
                  planned_draw_implied=planned, planned_draw_recorded_L_part=g('dL_plan'), closing_stock=stock, government_claim_outstanding=debt)
@@ -238,7 +240,7 @@ def extract(c, raw, hk, ctx0, th2, full=True):
             for band, v in bd.m2(fl, lo, min(hi, T), inlife=inlife).items():
                 m2[(f'{lo}-{min(hi, T)}', reading, band)] = np.asarray(v, float)
     try:
-        fw, ident = flows(f, gdp, r['M1a'], r['M1b']) if full else (None, None)
+        fw, ident = flows(f, gdp, r['M1a'], r['M1b'], c['seed_pct']) if full else (None, None)
     except Exception as e:                                                                                                                              # reported in the run record, never hidden
         fw, ident = None, 'flows failed: ' + repr(e)[:200]
     return dict(series={key: np.asarray(v, np.float32 if not DRY else float) for key, v in series.items()}, times=dict(six=done(names[:6]), nine=done(None)), m17=m17, m2=m2, flows=fw, ident=ident, P=P)
