@@ -30,6 +30,9 @@ HM.H, HM.DRY = H, False
 VARIANTS = ('default', 'N10 wealth scale off', 'N10 payer loss off', 'N22 tail pension ceiling off')
 
 
+vec = lambda v: np.broadcast_to(np.asarray(v, float), np.shape(v) if np.ndim(v) else (N,))[:N]         # a draw by path, or one value for every path (a row the point does not sample)
+
+
 def apply(variant):
     if variant == 'N10 wealth scale off':
         f = HM.lt.theta_for
@@ -54,7 +57,7 @@ def job(j):
     rs = [float(v) for v in getattr(hk, 'rs', (0.0, 0.0, 0.0))]
     print('done', sit, variant, f'{time.time() - t0:.0f} s', flush=True)
     return sit, variant, dict(six=agg['six'], nine=agg['nine'], political_failure_share=agg['political_failure_share'], borrowing_paths=agg['borrowing']['paths_with_draw'], payer_share_y30=p30, x=float(x), rs=rs,
-                              ledger=fr.ledger_meta(np.asarray(th2['I-D4a'], float)[:N] / ctx0.centre['I-D4a'], 1.0 - np.asarray(th2['I-D5a'], float)[:N] / 100.0, rs, raw.arm['scenario']['income_scale']) if variant == 'default' else None)
+                              ledger=fr.ledger_meta(vec(th2['I-D4a']) / ctx0.centre['I-D4a'], 1.0 - vec(th2['I-D5a']) / 100.0, rs, raw.arm['scenario']['income_scale']) if variant == 'default' else None)
 
 
 def static_checks():
