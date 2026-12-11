@@ -1,0 +1,18 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy
+dry-run,288c,c0b34227,b,"fund size s (S target, A2)",3.0,+,six_share,25,0.0496054254007,0.0797163995068,0.0837854500617,"range across the grid, not a probability",10,N1
+dry-run,288c,c0b34227,b,"fund size s (S target, A2)",3.0,+,nine_share,25,0.0127876668786,0.0205499046408,0.0215988556898,"range across the grid, not a probability",10,N1
+dry-run,288c,c0b34227,b,"fund size s (S target, A2)",3.0,+,fund_pct_gdp,25,157.662470697,262.662769392,427.819823149,"range across the grid, not a probability",10,N1
+dry-run,288c,c0b34227,b,"fund size s (S target, A2)",3.0,+,payer_share,25,0.6,0.6,0.606,"range across the grid, not a probability",10,N1
+dry-run,288c,c0b34227,b,"fund size s (S target, A2)",3.0,+,net_wdt_pct_gdp,25,0.500610156988,2.90359729778,6.47634059863,"range across the grid, not a probability",10,N1
+dry-run,288c,c0b34227,b,"fund size s (S target, A2)",3.0,+,bloc,25,0.309,0.408,0.65289,"range across the grid, not a probability",10,N1
+dry-run,288c,c0b34227,b,"fund size s (S target, A2)",3.0,+,half,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,c0b34227,b,"fund size s (S target, A2)",3.0,+,maj50,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,c0b34227,b,"fund size s (S target, A2)",3.0,+,refund_peak,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,c0b34227,b,"fund size s (S target, A2)",3.0,+,refund_total,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,c0b34227,b,"fund size s (S target, A2)",3.0,+,political_failure,25,0,0,0,"range across the grid, not a probability",10,N1
+dry-run,288c,c0b34227,b,"fund size s (S target, A2)",3.0,+,six_median_time,,,,,"range across the grid, not a probability",10,N1
+dry-run,288c,c0b34227,b,"fund size s (S target, A2)",3.0,+,six_never_share,,1,1,1,"range across the grid, not a probability",10,N1
+dry-run,288c,c0b34227,b,"fund size s (S target, A2)",3.0,+,nine_median_time,,,,,"range across the grid, not a probability",10,N1
+dry-run,288c,c0b34227,b,"fund size s (S target, A2)",3.0,+,nine_never_share,,1,1,1,"range across the grid, not a probability",10,N1
+dry-run,288c,c0b34227,b,"fund size s (S target, A2)",3.0,+,borrowing_share,25,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1
+dry-run,288c,c0b34227,b,"fund size s (S target, A2)",3.0,+,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",10,N1

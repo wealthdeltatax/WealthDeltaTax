@@ -1,0 +1,185 @@
+{
+ "run": "dry-run",
+ "brief": "288c",
+ "commit": "c0b34227",
+ "seeds": 1,
+ "mode": "dry",
+ "parts": 2,
+ "part_jobs": [
+  66,
+  66
+ ],
+ "part_wall_s": [
+  6,
+  10
+ ],
+ "jobs": 132,
+ "rows": {
+  "fan.csv": 3360,
+  "ribbons.csv": 1712,
+  "cube.csv": 16,
+  "levers.csv": 40
+ },
+ "acceptance": {
+  "parts": 2,
+  "cases_expected": 8,
+  "cases_found": 8,
+  "flow_identities_failed": {},
+  "flow_identity_cases": 8,
+  "second_point_read_back": true,
+  "contract_files_read_back": [
+   "cube.csv",
+   "fan.csv",
+   "levers.csv",
+   "point.json",
+   "ribbons.csv"
+  ],
+  "extra_files_rows": {
+   "m17.csv": 480,
+   "m2_reading.csv": 80,
+   "flows.csv": 3840
+  },
+  "identities": {
+   "a|10|N1": {
+    "cost": 1.0881773523278202e-16,
+    "debt": 0.0,
+    "opening_reserve_vs_seed": 2.7755575615628914e-15,
+    "planned_below_recorded": 9.502462740427264e-14,
+    "planned_negative": 4.3108718034777434e-14,
+    "refund": 0.0
+   },
+   "a|30|N1": {
+    "cost": 2.0769611712635284e-16,
+    "debt": 0.0,
+    "opening_reserve_vs_seed": 2.7755575615628914e-15,
+    "planned_below_recorded": 1.1757284407647292e-13,
+    "planned_negative": 8.139566595412094e-14,
+    "refund": 0.0
+   },
+   "b|10|N1": {
+    "cost": 5.112122896358807e-17,
+    "debt": 0.0,
+    "opening_reserve_vs_seed": 1.27675647831893e-15,
+    "planned_below_recorded": 9.502462740427264e-14,
+    "planned_negative": 3.5923931695647856e-14,
+    "refund": 0.0
+   },
+   "b|30|N1": {
+    "cost": 0.0,
+    "debt": 0.0,
+    "opening_reserve_vs_seed": 1.27675647831893e-15,
+    "planned_below_recorded": 2.2910598725860647e-13,
+    "planned_negative": 5.2348138458714185e-14,
+    "refund": 0.0
+   },
+   "a|10|constant": {
+    "cost": 0.0,
+    "debt": 0.0,
+    "opening_reserve_vs_seed": 2.4424906541753444e-15,
+    "planned_below_recorded": 7.8918758352701e-14,
+    "planned_negative": 4.515399389598897e-14,
+    "refund": 0.0
+   },
+   "a|30|constant": {
+    "cost": 0.0,
+    "debt": 0.0,
+    "opening_reserve_vs_seed": 2.4424906541753444e-15,
+    "planned_below_recorded": 1.3005489259144094e-13,
+    "planned_negative": 6.978589535445455e-14,
+    "refund": 0.0
+   },
+   "b|10|constant": {
+    "cost": 0.0,
+    "debt": 0.0,
+    "opening_reserve_vs_seed": 1.9984014443252818e-15,
+    "planned_below_recorded": 1.2482048514968016e-13,
+    "planned_negative": 9.81527596100891e-14,
+    "refund": 0.0
+   },
+   "b|30|constant": {
+    "cost": 0.0,
+    "debt": 0.0,
+    "opening_reserve_vs_seed": 1.9984014443252818e-15,
+    "planned_below_recorded": 1.6790368486263428e-13,
+    "planned_negative": 6.543517307339273e-14,
+    "refund": 0.0
+   }
+  },
+  "axes_x_and_levy_in_fan_ribbons_cube": true,
+  "dry_equals_direct_max_abs_diff": {
+   "a": {
+    "borrowing_pct_gdp": 0.0,
+    "fund_pct_gdp": 0.0,
+    "net_wdt_pct_gdp": 0.0,
+    "six_share": 0.0
+   },
+   "b": {
+    "borrowing_pct_gdp": 0.0,
+    "fund_pct_gdp": 0.0,
+    "net_wdt_pct_gdp": 0.0,
+    "six_share": 0.0
+   }
+  },
+  "dry_equals_direct": true
+ },
+ "gaps": {
+  "line_growth": false,
+  "promise_regime": false
+ },
+ "skipped": [
+  "GDP draw",
+  "anchor tau_0",
+  "fund reserves n, p",
+  "rate ceiling tau_m",
+  "route shares and lien rate r_def",
+  "steepness k_ln"
+ ],
+ "sha256": {
+  "point.json": "299f682fc7b98500d8681a6aec5063b9c77dc4809b7d20f48885cc8a3d88bebd",
+  "point_record.json": "9f1244c3d00410afe5fc1c10edbab9283bb7f17f66472d9693fad0a616e4a626",
+  "fan.csv": "fd316ed2fb4b6ccf16047ef10660a62641034fdd499acda6bd407fa31d87c8f2",
+  "ribbons.csv": "8a2245142b7bf0215a59f412c4f87c90605fc32d0e74a8664ded56072181d563",
+  "cube.csv": "0f5aac5acd1d0e1a56fe07656aba92d95e7a51bb51310abb8da18e9561739705",
+  "levers.csv": "95af3b9bb4e84c5cbe1c5b04f9d0c729e0bc189c29e8f0bb8847d59432cbd86a",
+  "m17.csv": "8cfbd6cbc83589d783243cdf662a149bfeff33d7311da5f1310520c7d8f645b4",
+  "m2_reading.csv": "a44c4d1422967b7269234d2b49365b15126559eb6d05e6bccbe7f5350321fa33",
+  "flows.csv": "c0611619f4e6d7f9389a7d6dfd218774bd91d40b0275dca6ea198eb43570510c",
+  "headline.json": "c92eff9b8555aa8a65d0c22d6d23da0b82abc091a2f2ea94f2bae9d1c5fc445d"
+ },
+ "plan_of_the_full_run": {
+  "cases": 32,
+  "point_chunks": 320,
+  "ribbon_cells": 166,
+  "cube_cells": 120,
+  "skipped_ribbon_cells": 0,
+  "total_weight": 1232.4,
+  "core_hours": 18.8,
+  "parts": 4,
+  "workers": 4,
+  "part_weights": [
+   309.6,
+   309.6,
+   306.6,
+   306.6
+  ],
+  "part_minutes_estimate": [
+   71.0,
+   71.0,
+   70.3,
+   70.3
+  ],
+  "cap_minutes": 355,
+  "headroom_x": 5.0,
+  "sec_per_weight": 55.0,
+  "point_weight": 1.17,
+  "note": "rates measured on the first 110 jobs of one real part (run 48734429836, a runner lost at 45.6 minutes): about 55 s a weight for a 1,000-path, 300-year cell (ribbon cells, three seeds each, 162 to 172 s four at a time) and about 65 s for a 1,000-path point chunk (weight 1.17); the whole part was never timed; the cores are assumed to scale as they did there (4 jobs at once); set-up about 3 minutes a job"
+ },
+ "ledger_rows_that_move_numbers": {
+  "N1": "the nine rescaled to the household tax bill (incidence_scope nine)",
+  "N4": "line_anchor external",
+  "N5": "line_growth cohort",
+  "N7": "incidence proportional fallback",
+  "N9": "the point choices: opening reserve, descent start, running cost years"
+ },
+ "ledger_note": "N10 on are in assumptions-ledger.md; ids here are the seed rows"
+}
