@@ -1,0 +1,337 @@
+{
+ "commit": "8c94af85",
+ "seed": 20261118,
+ "paths": 1000,
+ "horizon": 300,
+ "cells": {
+  "a|default": {
+   "six": {
+    "by_year": {
+     "25": 0.0
+    },
+    "median": null,
+    "p10": null,
+    "p90": null,
+    "never": 1.0
+   },
+   "nine": {
+    "by_year": {
+     "25": 0.0
+    },
+    "median": null,
+    "p10": null,
+    "p90": null,
+    "never": 1.0
+   },
+   "political_failure_share": 0.01,
+   "borrowing_paths": 0.0,
+   "payer_share_y30": 0.5404000282287598,
+   "x": 10.0,
+   "rs": [
+    0.0,
+    4200000.0,
+    0.0,
+    140000.0,
+    36410.02358139236
+   ],
+   "ledger": {
+    "N10": {
+     "wealth_scale_mean": 1.0,
+     "wealth_scale_min": 1.0,
+     "wealth_scale_max": 1.0,
+     "payer_factor_mean": 0.8800000000000002,
+     "payer_factor_min": 0.88,
+     "payer_factor_max": 0.88
+    },
+    "N12": {
+     "share_of_line_years": 0.0,
+     "mean_abs_rescale": 0.0,
+     "opening_share_of_line_years": 0.03333333333333333,
+     "opening_mean_abs_rescale": 0.2600715970099454
+    },
+    "N13": {
+     "income_scale": 1.3732686993201337
+    }
+   }
+  },
+  "a|N10 wealth scale off": {
+   "six": {
+    "by_year": {
+     "25": 0.0
+    },
+    "median": null,
+    "p10": null,
+    "p90": null,
+    "never": 1.0
+   },
+   "nine": {
+    "by_year": {
+     "25": 0.0
+    },
+    "median": null,
+    "p10": null,
+    "p90": null,
+    "never": 1.0
+   },
+   "political_failure_share": 0.01,
+   "borrowing_paths": 0.0,
+   "payer_share_y30": 0.5404000282287598,
+   "x": 10.0,
+   "rs": [
+    0.0,
+    4200000.0,
+    0.0,
+    140000.0,
+    36410.02358139236
+   ],
+   "ledger": null
+  },
+  "a|N10 payer loss off": {
+   "six": {
+    "by_year": {
+     "25": 0.0
+    },
+    "median": null,
+    "p10": null,
+    "p90": null,
+    "never": 1.0
+   },
+   "nine": {
+    "by_year": {
+     "25": 0.0
+    },
+    "median": null,
+    "p10": null,
+    "p90": null,
+    "never": 1.0
+   },
+   "political_failure_share": 0.009,
+   "borrowing_paths": 0.0,
+   "payer_share_y30": 0.5497499108314514,
+   "x": 10.0,
+   "rs": [
+    0.0,
+    4200000.0,
+    0.0,
+    140000.0,
+    36292.26214824649
+   ],
+   "ledger": null
+  },
+  "a|N22 tail pension ceiling off": {
+   "six": {
+    "by_year": {
+     "25": 0.0
+    },
+    "median": null,
+    "p10": null,
+    "p90": null,
+    "never": 1.0
+   },
+   "nine": {
+    "by_year": {
+     "25": 0.0
+    },
+    "median": null,
+    "p10": null,
+    "p90": null,
+    "never": 1.0
+   },
+   "political_failure_share": 0.013,
+   "borrowing_paths": 0.0,
+   "payer_share_y30": 0.5222899913787842,
+   "x": 10.0,
+   "rs": [
+    11020.0,
+    4200000.0,
+    10578.407770961636,
+    140000.0,
+    49987.22245076221
+   ],
+   "ledger": null
+  },
+  "b|default": {
+   "six": {
+    "by_year": {
+     "25": 0.0
+    },
+    "median": null,
+    "p10": null,
+    "p90": null,
+    "never": 1.0
+   },
+   "nine": {
+    "by_year": {
+     "25": 0.0
+    },
+    "median": null,
+    "p10": null,
+    "p90": null,
+    "never": 1.0
+   },
+   "political_failure_share": 0.001,
+   "borrowing_paths": 0.003,
+   "payer_share_y30": 0.6241499781608582,
+   "x": 10.0,
+   "rs": [
+    0.0,
+    4200000.0,
+    0.0,
+    140000.0,
+    36410.02358139236
+   ],
+   "ledger": {
+    "N10": {
+     "wealth_scale_mean": 1.0,
+     "wealth_scale_min": 1.0,
+     "wealth_scale_max": 1.0,
+     "payer_factor_mean": 0.8800000000000002,
+     "payer_factor_min": 0.88,
+     "payer_factor_max": 0.88
+    },
+    "N12": {
+     "share_of_line_years": 0.0,
+     "mean_abs_rescale": 0.0,
+     "opening_share_of_line_years": 0.03333333333333333,
+     "opening_mean_abs_rescale": 0.2600715970099454
+    },
+    "N13": {
+     "income_scale": 1.3732686993201337
+    }
+   }
+  },
+  "b|N10 wealth scale off": {
+   "six": {
+    "by_year": {
+     "25": 0.0
+    },
+    "median": null,
+    "p10": null,
+    "p90": null,
+    "never": 1.0
+   },
+   "nine": {
+    "by_year": {
+     "25": 0.0
+    },
+    "median": null,
+    "p10": null,
+    "p90": null,
+    "never": 1.0
+   },
+   "political_failure_share": 0.001,
+   "borrowing_paths": 0.003,
+   "payer_share_y30": 0.6241499781608582,
+   "x": 10.0,
+   "rs": [
+    0.0,
+    4200000.0,
+    0.0,
+    140000.0,
+    36410.02358139236
+   ],
+   "ledger": null
+  },
+  "b|N10 payer loss off": {
+   "six": {
+    "by_year": {
+     "25": 0.0
+    },
+    "median": null,
+    "p10": null,
+    "p90": null,
+    "never": 1.0
+   },
+   "nine": {
+    "by_year": {
+     "25": 0.0
+    },
+    "median": null,
+    "p10": null,
+    "p90": null,
+    "never": 1.0
+   },
+   "political_failure_share": 0.001,
+   "borrowing_paths": 0.004,
+   "payer_share_y30": 0.623989999294281,
+   "x": 10.0,
+   "rs": [
+    0.0,
+    4200000.0,
+    0.0,
+    140000.0,
+    36292.26214824649
+   ],
+   "ledger": null
+  },
+  "b|N22 tail pension ceiling off": {
+   "six": {
+    "by_year": {
+     "25": 0.0
+    },
+    "median": null,
+    "p10": null,
+    "p90": null,
+    "never": 1.0
+   },
+   "nine": {
+    "by_year": {
+     "25": 0.0
+    },
+    "median": null,
+    "p10": null,
+    "p90": null,
+    "never": 1.0
+   },
+   "political_failure_share": 0.012,
+   "borrowing_paths": 0.001,
+   "payer_share_y30": 0.620389997959137,
+   "x": 10.0,
+   "rs": [
+    8190.0,
+    4200000.0,
+    8094.627764881506,
+    140000.0,
+    49987.22245076221
+   ],
+   "ledger": null
+  }
+ },
+ "static": {
+  "N15": {
+   "w_min_gbp": 0.15,
+   "d1_to_d3_wealth_gbp": [
+    0.002667769446122966,
+    0.015054842846855257,
+    0.03755302544358256
+   ],
+   "d1_to_d3_at_or_above_w_min": [
+    false,
+    false,
+    false
+   ],
+   "liquid_d1_to_d3": [
+    NaN,
+    NaN,
+    NaN
+   ]
+  },
+  "N19": {
+   "rows": 150,
+   "pairs": 149,
+   "kept": 117,
+   "dropped_missing_value": 32,
+   "dropped_not_consecutive": 0,
+   "first_year": 1870,
+   "last_year": 2019,
+   "sample": {
+    "n": 117,
+    "arithmetic": 4.742325706491746,
+    "geometric": 4.419970612203784,
+    "sd": 8.218826361234534,
+    "lag1": 0.3029605260098919,
+    "n_eff": 62.59101241277629
+   }
+  }
+ }
+}
