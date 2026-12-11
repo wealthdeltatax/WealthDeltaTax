@@ -37,11 +37,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
-- **Resume:** none.
-- **Not run:** everything.
-- **State:** ready
+- **Done:** S1: `project/gates-inventory.md`: a one-page summary at the top and 47 rows (27 invariants, 14 classifiers, 6 rules or checks between), each with where, what, kind, threshold and source, what it hides or why it must hold, what sits beside it, proposed handling. Read-only; no number, test or default changed.
+- **Next:** the guru reads the summary and the ranked classifier list; the author rules on G36 (feasibility rule as a chooser), G44 (stall detector in use?) and G46 (the 5% unfilled bound).
+- **Decisions:** the 288c severity outputs are specified in its brief (main 5a25732e) but not built, so "paired by 288c" means specified; what exists in code is P10, P11, P9, P13. "Quoted" is a raw line count of the phrase in the `.md` files, a rough guide.
+- **Gotchas:** about 150 study folders were searched by pattern (`pass`, `feasib`, `success`, `fail`, `ok`, `TOL`, `75`, thresholds), not read file by file; a one-off gate in a rarely quoted study may be missed, and sibling studies are listed once.
+- **Resume:** done on `code/365-gates-inventory`.
+- **Not run:** nothing needed beyond `check_agent_docs.py` (passed); no study, no model suite (no model code touched).
+- **State:** done, waiting for standard-checks
 <!-- progress:end -->
