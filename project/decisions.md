@@ -2,6 +2,14 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-11 (night): 368c retired; the joint income-wealth and selected-effects notes read; 367c and 373c merged in part
+
+- **368c merged (PR 151) and retired.** `project/reproduce.md`, `project/tools/reproduce_point.py` and `.github/workflows/reproduce.yml`: one headline cell from a clean clone (run 48858717685, about 10 s): six median 86.0 against 87.5, nine 212.0 against 213.0, never shares 1.0% and 17.5% against 0.9% and 17.1%, political failure 19.0% against 18.1%, all inside three standard errors. One operating system and runner only; the headline page on main is still the dry run at x 23.7.
+- **367c S1 merged (PR 149); brief stays open for S2 (after 288c).** `model-specs/limitations.md` quotes 366c's payer-loss size and says OA-20261211-01 item 5 quotes the superseded 362c figure.
+- **373c (PR 150) conflicted with main (lane plan only); main merged into the branch and pushed (2509d84b). Brief stays open for S3 (after 288c).** S1 and S2 are on the branch: the old views and studies deleted, six views, page 114 KB. Merge when the new checks are green.
+- **OA-20261211-03 (369r) recorded.** A published GB 2015 joint income-wealth table exists (OECD/Eurostat 2023, 5 by 5 quintiles, from the Wealth and Assets Survey); the top-income and top-wealth quintile overlap holds 7.6% of households, 19.6% of income and 36.8% of wealth. Round 8 microdata can give a 10 by 10 table but response was 41% and accreditation is suspended, so the table needs uncertainty and a Round 7 sensitivity. The I-D9 income rows stay as labelled derived approximations for 288c; the OECD table is the independent check; no central input is replaced silently. It corrects the earlier claim that no published joint table exists. Follow-up (not briefed): extract the OECD table and compare it with I-D9; the microdata table as a separate upgrade (UKDS registration needed).
+- **OA-20261211-04 (371r) recorded.** For 342c the evidence-led reference is zero for E1 to E4, B1, M1, T1, S1, S1d and spending elasticity 1.0; the 0.40 capital share is a transmission coefficient, not a productivity claim. Signed ranges are scenario grids, not confidence intervals. The author chooses whether either illustrative package is worth running; 342c stays held after 288c.
+
 ## 2026-12-11 (evening): six briefs for the idle agents
 - 367c the limitations and assumptions page (ready, S2 after 288c); 368c a reproduction recipe tested in a clean clone (ready); 369r the joint income and wealth distribution (OpenAI, ready); 370c pass-or-fail hygiene, the G46 ruling and the neutral-check flags (held, after 288c); 371r the evidence argument for the selected effects, for 342c (OpenAI, ready); 372c the papers bridge note (held, after 288c). The runner-loss troubleshooting stays with the 288c agent.
 

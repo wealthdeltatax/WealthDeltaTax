@@ -1,6 +1,6 @@
 # 371: The evidence argument for the selected effects (for 342c)
 
-- **Status:** ready (research note; no repo file changes)
+- **Status:** done (answered by OA-20261211-04)
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 1
@@ -39,5 +39,5 @@ None.
 - **Gotchas:** none.
 - **Resume:** none.
 - **Not run:** everything.
-- **State:** ready
+- **State:** done
 <!-- progress:end -->

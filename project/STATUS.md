@@ -14,8 +14,8 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent 3 | 367c (The limitations and assumptions page that…) |  |
 | Agent 4 | 373c (Rebuild the results dashboard around the f…) |  |
 | Agent 5 | 288c (The headline baseline run and the headline…) |  |
-| Agent 6 | 368c (A reproduction recipe) |  |
-| OpenAI agent (notes only) | 363r (Reporting severity, not pass or fail, and…) | 369r, 371r, 376r, 377r |
+| Agent 6 | free |  |
+| OpenAI agent (notes only) | 363r (Reporting severity, not pass or fail, and…) | 376r, 377r |
 <!-- agents:end -->
 
 Six agents only. Agents change skill with the brief. Next housekeeping (author, 2026-11-24): the reorganisation, seven briefs (009c, 044c, 160c to 164c), 009c starts now (057c is paused), the 044c inventory after 009c. **Budget rule:** `model/model_v3/runner/arm.py` is at 329 of 330 lines, so new scenario-switch code goes in the new `model/model_v3/runner/switches.py` (budget 200); briefs 135c, 138c, 139c, 147c and 148c say so.
@@ -28,6 +28,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-11: 368c (PR 151) merged and retired (a headline cell reproduced from a clean clone, inside three standard errors); 367c S1 (PR 149) merged, brief open for S2; 373c (dashboard rebuilt, six views, 114 KB) on PR 150 awaiting green checks; OA-20261211-03 and -04 read (joint income-wealth evidence; effects reference is zero); 369r and 371r retired.
 - 2026-12-11: 288c S1b (PR 147) and 366c (PR 148) merged; 366c retired. 288c go/no-go written: GO, awaiting the author's word to dispatch the full run (both chunkings, one `[run]`).
 - 2026-12-11: 352c (PR 143), 365c (PR 146) merged and retired; 288c return route, `pace_carry` on, cap label (PR 145) merged, brief open: reproduction check, severity outputs S1b and the go/no-go remain. Gates inventory at `project/gates-inventory.md` (47 gates). OA-20261211-02 recorded.
 - 2026-12-11: 361c (PR 142) merged and retired: `replace_safe` does not repair the cap (political failure 100% in all 32 cells); only `rebate` bounds L and it fails 63 to 100%. Proposal stands: A2 s 6, cap off, L unbounded (stated limit); a safe cap would need a limit on the cut's flow (author design question). 352c (PR 143) next.

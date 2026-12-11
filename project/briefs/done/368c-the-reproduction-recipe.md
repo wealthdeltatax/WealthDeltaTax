@@ -1,6 +1,6 @@
 # 368: A reproduction recipe: one headline number from the repo alone
 
-- **Status:** ready (secondary)
+- **Status:** done (PR 151)
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 1
@@ -42,5 +42,5 @@ None.
 - **Gotchas:** the headline page on `main` is a dry run on stored 268c output at x 23.7 (the 288c headline run is not stored), so the claims table points there; one operating system and runner type only; a run of the cell elsewhere is not claimed. `.github/workflows/reproduce.yml` is new: a merge under `.github/` deploys the site (AGENTS.md), the site build is not affected by it.
 - **Resume:** done on `code/368-reproduce`.
 - **Not run:** no local run (Actions only); `check_agent_docs.py` passes.
-- **State:** done, waiting for standard-checks
+- **State:** done
 <!-- progress:end -->

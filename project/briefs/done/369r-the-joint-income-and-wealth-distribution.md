@@ -1,6 +1,6 @@
 # 369: The joint income and wealth distribution: what data exists and what the model needs
 
-- **Status:** ready (research note; no repo file changes)
+- **Status:** done (answered by OA-20261211-03)
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 1
@@ -38,5 +38,5 @@ None.
 - **Gotchas:** none.
 - **Resume:** none.
 - **Not run:** everything.
-- **State:** ready
+- **State:** done
 <!-- progress:end -->
