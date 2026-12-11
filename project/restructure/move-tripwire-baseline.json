@@ -1,5 +1,5 @@
 {
- "commit": "81158b025c0d4f726325e414e24e2385c6a03174",
+ "commit": "290cc516613c196ad2a618266f7bfc2c7add8b10",
  "note": "taken at the merged 009c state (817dccc) before any move; recapture only on the author's word",
  "spec": {
   "tau_0": 0.04,
@@ -20,7 +20,7 @@
   "pack": {
    "rebuild_is_byte_identical": true,
    "pack_tree_sha256": "3b53a40eb32f80e02f3033c337d8815f381ec85de2a80585a25d0ae81e1dc5cb",
-   "levers_sha256": "20b7e51bbdec961b6e7b550aa7eaabfc0b5882c199d5e327adaff88f890f71f4"
+   "levers_sha256": "773cd27e87817f6437af066d0e9f1e470ff0023257a30da06a3d916d41597712"
   },
   "evaluation": {
    "output_ids": "3d0122004ef7132b5ec5199b467ec21d36d34800b0f6072c04aeb12605bcef9b",

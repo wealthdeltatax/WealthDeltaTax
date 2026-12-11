@@ -14,6 +14,8 @@ on:
       pins: {type: string, default: 'numpy==2.5.3 pyyaml==6.0.3 pytest==9.1.1 openpyxl==3.1.5 bibtexparser==1.4.3'}
       no_effect: {type: string, default: '', description: 'Later changes named as "no effect on the run" (for the job summary)'}
       print: {type: string, default: '', description: 'Space-separated file names in out_dir to print in the log (gzip + base64); tables.md is always printed when present. Read with project/tools/decode_read.py'}
+      fetch_pattern: {type: string, default: '', description: 'Optional (288c): name pattern of artifacts of this run to download before the study, each into fetch_dir/<artifact name>/ (a merge job reads the parts this way)'}
+      fetch_dir: {type: string, default: 'fetched', description: 'Folder the fetched artifacts go to'}
       print_max_kb: {type: number, default: 200, description: 'A listed file larger than this many KB (1 KB = 1024 bytes) is skipped with one line, never cut'}
 
 permissions:
@@ -41,6 +43,11 @@ jobs:
           sudo apt-get install -y --no-install-recommends poppler-utils
           pip install ${{ inputs.pins }}
           python --version; git rev-parse HEAD; nproc
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.fetch_pattern != '' }}
+        with:
+          pattern: ${{ inputs.fetch_pattern }}
+          path: ${{ inputs.fetch_dir }}
       - name: The study
         shell: bash          # sets pipefail: a crashed driver fails the step (291c; friction 280c, 281c)
         run: |
