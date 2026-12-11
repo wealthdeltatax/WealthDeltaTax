@@ -1,0 +1,617 @@
+{
+ "chunk": 25,
+ "direct": {},
+ "failed": {},
+ "grid": {
+  "a|10|constant": {
+   "borrowing": {
+    "note": "borrowing the backstop would need to cover refund failures; never revenue; 3.5% of GDP is the debt interest bill",
+    "paths_peak_above_3_5": 0.0,
+    "paths_with_draw": 0.0,
+    "peak_claim_pct_gdp": null,
+    "peak_year_pct_gdp": null,
+    "repaid_by_horizon_share_of_hit": 0.0,
+    "share_by_year": {
+     "25": 0.0
+    },
+    "total_pct_gdp_years": null
+   },
+   "by_decade": {
+    "10": {
+     "bloc": 0.09724798790615874,
+     "half": 0.004044353188656439,
+     "maj50": 0.004044353188656439,
+     "net_wdt_pct_gdp": 4.416177086189258,
+     "payer_share": 0.5010000000000001
+    },
+    "20": {
+     "bloc": 0.12976000000000004,
+     "half": 0.007395114105853363,
+     "maj50": 0.007395114105853363,
+     "net_wdt_pct_gdp": 4.338619609179208,
+     "payer_share": 0.5275800000000002
+    },
+    "30": {
+     "bloc": 0.4099255955655915,
+     "half": 0.011529884449066982,
+     "maj50": 0.011529884449066982,
+     "net_wdt_pct_gdp": 6.670290795938738,
+     "payer_share": 0.54842
+    }
+   },
+   "nine": {
+    "by_year": {
+     "25": 0.0
+    },
+    "median": null,
+    "never": 1.0,
+    "p10": null,
+    "p90": null
+   },
+   "political_failure_share": 0.0,
+   "refund": {
+    "paths_with_unpaid": 0.0,
+    "peak_max": 0.0,
+    "peak_median": 0.0,
+    "total_median": 0.0
+   },
+   "severity": {
+    "event_shares": {
+     "30": {
+      "government_draw": 0.0,
+      "nine_not_done": 1.0,
+      "political_failure": 0.0,
+      "six_not_done": 1.0,
+      "unpaid_refund": 0.0
+     }
+    },
+    "shortfall": {
+     "cumulative_pct_gdp_years": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "expected_shortfall_5pct": 0.0,
+     "first_breach_year": {
+      "censored_at_horizon": 1.0,
+      "horizon": 30,
+      "p10": 30.0,
+      "p50": 30.0,
+      "p90": 30.0
+     },
+     "gap_years_affected": null,
+     "longest_spell_affected": null,
+     "max_gbp": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "max_pct_gdp": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "paths_with_breach": 0.0,
+     "tiers": {
+      "above 0.01% of GDP": 0.0,
+      "above 0.1% of GDP": 0.0,
+      "above 1e-9, numerical, not material": 0.0
+     }
+    },
+    "unpaid_refund": {
+     "cumulative_pct_gdp_years": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "expected_shortfall_5pct": 0.0,
+     "first_breach_year": {
+      "censored_at_horizon": 1.0,
+      "horizon": 30,
+      "p10": 30.0,
+      "p50": 30.0,
+      "p90": 30.0
+     },
+     "gap_years_affected": null,
+     "longest_spell_affected": null,
+     "max_gbp": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "max_pct_gdp": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "paths_with_breach": 0.0,
+     "tiers": {
+      "above 0.01% of GDP": 0.0,
+      "above 0.1% of GDP": 0.0,
+      "above 1e-9, numerical, not material": 0.0
+     }
+    }
+   },
+   "six": {
+    "by_year": {
+     "25": 0.0
+    },
+    "median": null,
+    "never": 1.0,
+    "p10": null,
+    "p90": null
+   }
+  },
+  "a|30|constant": {
+   "borrowing": {
+    "note": "borrowing the backstop would need to cover refund failures; never revenue; 3.5% of GDP is the debt interest bill",
+    "paths_peak_above_3_5": 0.0,
+    "paths_with_draw": 0.0,
+    "peak_claim_pct_gdp": null,
+    "peak_year_pct_gdp": null,
+    "repaid_by_horizon_share_of_hit": 0.0,
+    "share_by_year": {
+     "25": 0.0
+    },
+    "total_pct_gdp_years": null
+   },
+   "by_decade": {
+    "10": {
+     "bloc": 0.09724798790615874,
+     "half": 0.004044353188656439,
+     "maj50": 0.004044353188656439,
+     "net_wdt_pct_gdp": 4.416177086189258,
+     "payer_share": 0.5010000000000001
+    },
+    "20": {
+     "bloc": 0.3735978,
+     "half": 0.007619913165221262,
+     "maj50": 0.007619913165221262,
+     "net_wdt_pct_gdp": 4.338619609179208,
+     "payer_share": 0.5275800000000002
+    },
+    "30": {
+     "bloc": 0.6458907879299625,
+     "half": 0.0146238654989775,
+     "maj50": 0.0146238654989775,
+     "net_wdt_pct_gdp": 6.670290795938738,
+     "payer_share": 0.54842
+    }
+   },
+   "nine": {
+    "by_year": {
+     "25": 0.0
+    },
+    "median": null,
+    "never": 1.0,
+    "p10": null,
+    "p90": null
+   },
+   "political_failure_share": 0.0,
+   "refund": {
+    "paths_with_unpaid": 0.0,
+    "peak_max": 0.0,
+    "peak_median": 0.0,
+    "total_median": 0.0
+   },
+   "severity": {
+    "event_shares": {
+     "30": {
+      "government_draw": 0.0,
+      "nine_not_done": 1.0,
+      "political_failure": 0.0,
+      "six_not_done": 1.0,
+      "unpaid_refund": 0.0
+     }
+    },
+    "shortfall": {
+     "cumulative_pct_gdp_years": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "expected_shortfall_5pct": 0.0,
+     "first_breach_year": {
+      "censored_at_horizon": 1.0,
+      "horizon": 30,
+      "p10": 30.0,
+      "p50": 30.0,
+      "p90": 30.0
+     },
+     "gap_years_affected": null,
+     "longest_spell_affected": null,
+     "max_gbp": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "max_pct_gdp": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "paths_with_breach": 0.0,
+     "tiers": {
+      "above 0.01% of GDP": 0.0,
+      "above 0.1% of GDP": 0.0,
+      "above 1e-9, numerical, not material": 0.0
+     }
+    },
+    "unpaid_refund": {
+     "cumulative_pct_gdp_years": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "expected_shortfall_5pct": 0.0,
+     "first_breach_year": {
+      "censored_at_horizon": 1.0,
+      "horizon": 30,
+      "p10": 30.0,
+      "p50": 30.0,
+      "p90": 30.0
+     },
+     "gap_years_affected": null,
+     "longest_spell_affected": null,
+     "max_gbp": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "max_pct_gdp": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "paths_with_breach": 0.0,
+     "tiers": {
+      "above 0.01% of GDP": 0.0,
+      "above 0.1% of GDP": 0.0,
+      "above 1e-9, numerical, not material": 0.0
+     }
+    }
+   },
+   "six": {
+    "by_year": {
+     "25": 0.0
+    },
+    "median": null,
+    "never": 1.0,
+    "p10": null,
+    "p90": null
+   }
+  },
+  "b|10|constant": {
+   "borrowing": {
+    "note": "borrowing the backstop would need to cover refund failures; never revenue; 3.5% of GDP is the debt interest bill",
+    "paths_peak_above_3_5": 0.0,
+    "paths_with_draw": 0.0,
+    "peak_claim_pct_gdp": null,
+    "peak_year_pct_gdp": null,
+    "repaid_by_horizon_share_of_hit": 0.0,
+    "share_by_year": {
+     "25": 0.0
+    },
+    "total_pct_gdp_years": null
+   },
+   "by_decade": {
+    "10": {
+     "bloc": 0.05139800000000002,
+     "half": 0.0011439486333095492,
+     "maj50": 0.0011439486333095492,
+     "net_wdt_pct_gdp": 5.7649624079612485,
+     "payer_share": 0.5165400000000002
+    },
+    "20": {
+     "bloc": 0.06563200000000001,
+     "half": 0.002181588139857788,
+     "maj50": 0.002181588139857788,
+     "net_wdt_pct_gdp": 6.175500654802462,
+     "payer_share": 0.5843400000000001
+    },
+    "30": {
+     "bloc": 0.4078113981187358,
+     "half": 0.004533575953489007,
+     "maj50": 0.004533575953489007,
+     "net_wdt_pct_gdp": 9.859112280091484,
+     "payer_share": 0.6105
+    }
+   },
+   "nine": {
+    "by_year": {
+     "25": 0.0
+    },
+    "median": null,
+    "never": 1.0,
+    "p10": null,
+    "p90": null
+   },
+   "political_failure_share": 0.0,
+   "refund": {
+    "paths_with_unpaid": 0.0,
+    "peak_max": 0.0,
+    "peak_median": 0.0,
+    "total_median": 0.0
+   },
+   "severity": {
+    "event_shares": {
+     "30": {
+      "government_draw": 0.0,
+      "nine_not_done": 1.0,
+      "political_failure": 0.0,
+      "six_not_done": 1.0,
+      "unpaid_refund": 0.0
+     }
+    },
+    "shortfall": {
+     "cumulative_pct_gdp_years": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "expected_shortfall_5pct": 0.0,
+     "first_breach_year": {
+      "censored_at_horizon": 1.0,
+      "horizon": 30,
+      "p10": 30.0,
+      "p50": 30.0,
+      "p90": 30.0
+     },
+     "gap_years_affected": null,
+     "longest_spell_affected": null,
+     "max_gbp": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "max_pct_gdp": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "paths_with_breach": 0.0,
+     "tiers": {
+      "above 0.01% of GDP": 0.0,
+      "above 0.1% of GDP": 0.0,
+      "above 1e-9, numerical, not material": 0.0
+     }
+    },
+    "unpaid_refund": {
+     "cumulative_pct_gdp_years": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "expected_shortfall_5pct": 0.0,
+     "first_breach_year": {
+      "censored_at_horizon": 1.0,
+      "horizon": 30,
+      "p10": 30.0,
+      "p50": 30.0,
+      "p90": 30.0
+     },
+     "gap_years_affected": null,
+     "longest_spell_affected": null,
+     "max_gbp": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "max_pct_gdp": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "paths_with_breach": 0.0,
+     "tiers": {
+      "above 0.01% of GDP": 0.0,
+      "above 0.1% of GDP": 0.0,
+      "above 1e-9, numerical, not material": 0.0
+     }
+    }
+   },
+   "six": {
+    "by_year": {
+     "25": 0.0
+    },
+    "median": null,
+    "never": 1.0,
+    "p10": null,
+    "p90": null
+   }
+  },
+  "b|30|constant": {
+   "borrowing": {
+    "note": "borrowing the backstop would need to cover refund failures; never revenue; 3.5% of GDP is the debt interest bill",
+    "paths_peak_above_3_5": 0.0,
+    "paths_with_draw": 0.0,
+    "peak_claim_pct_gdp": null,
+    "peak_year_pct_gdp": null,
+    "repaid_by_horizon_share_of_hit": 0.0,
+    "share_by_year": {
+     "25": 0.0
+    },
+    "total_pct_gdp_years": null
+   },
+   "by_decade": {
+    "10": {
+     "bloc": 0.05139800000000002,
+     "half": 0.0011439486333095492,
+     "maj50": 0.0011439486333095492,
+     "net_wdt_pct_gdp": 5.7649624079612485,
+     "payer_share": 0.5165400000000002
+    },
+    "20": {
+     "bloc": 0.3281099970437277,
+     "half": 0.0023141865273456153,
+     "maj50": 0.0023141865273456153,
+     "net_wdt_pct_gdp": 6.175500654802462,
+     "payer_share": 0.5843400000000001
+    },
+    "30": {
+     "bloc": 0.6233591784998377,
+     "half": 0.006715754681765924,
+     "maj50": 0.006715754681765924,
+     "net_wdt_pct_gdp": 9.859112280091484,
+     "payer_share": 0.6105
+    }
+   },
+   "nine": {
+    "by_year": {
+     "25": 0.0
+    },
+    "median": null,
+    "never": 1.0,
+    "p10": null,
+    "p90": null
+   },
+   "political_failure_share": 0.0,
+   "refund": {
+    "paths_with_unpaid": 0.0,
+    "peak_max": 0.0,
+    "peak_median": 0.0,
+    "total_median": 0.0
+   },
+   "severity": {
+    "event_shares": {
+     "30": {
+      "government_draw": 0.0,
+      "nine_not_done": 1.0,
+      "political_failure": 0.0,
+      "six_not_done": 1.0,
+      "unpaid_refund": 0.0
+     }
+    },
+    "shortfall": {
+     "cumulative_pct_gdp_years": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "expected_shortfall_5pct": 0.0,
+     "first_breach_year": {
+      "censored_at_horizon": 1.0,
+      "horizon": 30,
+      "p10": 30.0,
+      "p50": 30.0,
+      "p90": 30.0
+     },
+     "gap_years_affected": null,
+     "longest_spell_affected": null,
+     "max_gbp": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "max_pct_gdp": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "paths_with_breach": 0.0,
+     "tiers": {
+      "above 0.01% of GDP": 0.0,
+      "above 0.1% of GDP": 0.0,
+      "above 1e-9, numerical, not material": 0.0
+     }
+    },
+    "unpaid_refund": {
+     "cumulative_pct_gdp_years": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "expected_shortfall_5pct": 0.0,
+     "first_breach_year": {
+      "censored_at_horizon": 1.0,
+      "horizon": 30,
+      "p10": 30.0,
+      "p50": 30.0,
+      "p90": 30.0
+     },
+     "gap_years_affected": null,
+     "longest_spell_affected": null,
+     "max_gbp": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "max_pct_gdp": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "paths_with_breach": 0.0,
+     "tiers": {
+      "above 0.01% of GDP": 0.0,
+      "above 0.1% of GDP": 0.0,
+      "above 1e-9, numerical, not material": 0.0
+     }
+    }
+   },
+   "six": {
+    "by_year": {
+     "25": 0.0
+    },
+    "median": null,
+    "never": 1.0,
+    "p10": null,
+    "p90": null
+   }
+  }
+ },
+ "grid_n": 50,
+ "identities": {
+  "a|10|constant": {
+   "cost": 0.0,
+   "debt": 0.0,
+   "opening_reserve_vs_seed": 2.4424906541753444e-15,
+   "planned_below_recorded": 7.8918758352701e-14,
+   "planned_negative": 4.515399389598897e-14,
+   "refund": 0.0,
+   "stock": 2.3926592692955844e-13
+  },
+  "a|30|constant": {
+   "cost": 0.0,
+   "debt": 0.0,
+   "opening_reserve_vs_seed": 2.4424906541753444e-15,
+   "planned_below_recorded": 1.3005489259144094e-13,
+   "planned_negative": 6.978589535445455e-14,
+   "refund": 0.0,
+   "stock": 1.9971277623948824e-13
+  },
+  "b|10|constant": {
+   "cost": 0.0,
+   "debt": 0.0,
+   "opening_reserve_vs_seed": 1.9984014443252818e-15,
+   "planned_below_recorded": 1.2482048514968016e-13,
+   "planned_negative": 9.81527596100891e-14,
+   "refund": 0.0,
+   "stock": 1.9500138153714539e-13
+  },
+  "b|30|constant": {
+   "cost": 0.0,
+   "debt": 0.0,
+   "opening_reserve_vs_seed": 1.9984014443252818e-15,
+   "planned_below_recorded": 1.6790368486263428e-13,
+   "planned_negative": 6.543517307339273e-14,
+   "refund": 0.0,
+   "stock": 2.3556662306421384e-13
+  }
+ },
+ "jobs": 66,
+ "levies": [
+  "N1",
+  "constant"
+ ],
+ "part": 1,
+ "parts": 2,
+ "point_n": 50,
+ "skipped": [],
+ "wall_s": 10,
+ "weight": 3.1339999999999972,
+ "xs": [
+  10.0,
+  30.0
+ ]
+}
