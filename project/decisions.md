@@ -2,6 +2,14 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-12 (afternoon, 5): the exemption threshold: the author's rulings and two new briefs
+
+- **Rulings (author):** (1) sweep the end threshold (£75k, £150k, £300k, £600k) beside x and N; (2) the headline family includes a descent, the fixed threshold being its limiting case; (3) the threshold is a second instrument of the proactive council; (4) coverage pace (how fast the threshold falls) and replacement pace (x) are reported as a joint grid.
+- **385c written (agent 3, ready):** the threshold map redone on run 8's settings as a joint grid (descent length by x, one panel per end threshold, the fixed cell as the limit), a sub-grid at 1,000 paths and one seed with reference points at 10,000; S1 proposes the grid with its cost and the guru approves it before the run; S3 adds the dashboard view after 373c.
+- **386c written (agent 6, held on 364c S2):** the threshold as a second control with the same runway signal and anti-oscillation parts; whether it can be raised again is an S1 question for the author.
+- **Not edited:** 372c, 367c (done), 373c, 342c and 364c are underway and are unchanged; additions are these new briefs.
+- **Why it matters (the guru, 2026-12-12):** run 8 starts with half of households paying from year 1 (the end state), and L's growth begins with the fast early fill; a £10m start would slow it. 319c ran on the older 268c settings, so its numbers are not comparable with run 8.
+
 ## 2026-12-12 (afternoon, 4): 367c retired; OA-20261212-04 and -05 read
 
 - **367c merged (S1 PR 149, S2 PR 159) and retired.** `model-specs/limitations.md` section 8: the run (8.1), the statements with their numbers (8.2), the predictions held and failed (8.3), the severity read with the P11 caveat (8.4), what a failure looks like (8.5), why L grows (8.6), what run 8 does not establish (8.7). 372c (the papers bridge) is unblocked for agent 2.

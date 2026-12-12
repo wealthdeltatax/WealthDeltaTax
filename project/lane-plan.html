@@ -262,12 +262,12 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "372c (The papers bridge note), then 370c" },
-    { id: "3", name: "Agent 3", note: "383c (Why L reaches 1,000% of GDP, and what a fu…)" },
+    { id: "3", name: "Agent 3", note: "385c (The threshold map on the 288c settings), then 383c" },
     { id: "4", name: "Agent 4", note: "373c (Rebuild the results dashboard around the f…)" },
     { id: "5", name: "Agent 5", note: "342c (The selected-effects point and the combine…)" },
-    { id: "6", name: "Agent 6", note: "364c (The proactive council)" },
+    { id: "6", name: "Agent 6", note: "364c (The proactive council), then 386c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
-    { id: "E", name: "You · decisions", note: "decisions for 342c, 364c, 370c, 372c, 373c, 374c, 378c, 379c, 383c" },
+    { id: "E", name: "You · decisions", note: "decisions for 342c, 364c, 370c, 372c, 373c, 374c, 378c, 379c, 383c, 385c, 386c" },
     { id: "G", name: "Held", note: "378c (The same instrument on the current income…), then 374c, 379c" }
   ];
   // lanes:end
@@ -282,7 +282,9 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "374c", lane: "G", at: 0, len: 1, st: "hold", t: "The interactive scenario explorer (levers by outcomes)", needs: [{ id: "373c" }], why: "One explorable chart in three or four dimensions over the levers and the headline outcomes, built on the data contract (`point.json`, `fan.csv`, `ribbons.csv`, `cases.csv`).", files: "results/dashboard/ (a new view), its test." },
     { id: "378c", lane: "G", at: 0, len: 3, st: "hold", t: "The same instrument on the current income tax (does it erode too?)", needs: [], why: "Run the real current system through the same accounting instrument, the same situations and the same swept response ranges as the WDT, so the result is a relative claim: at the same behavioural response, which system's receipts and base erode faster and which stays fundable.", files: "results/current-system-comparator/, the dashboard (373c), pr…" },
     { id: "379c", lane: "G", at: 0, len: 1, st: "hold", t: "The accumulation and price block (does the tax erode its own base?)", needs: [{ id: "342c" }], why: "Replace the fixed wealth growth over GDP with an outcome: households by wealth and income band choose saving and portfolio given the after-tax return, so the map shows whether the tax erodes the delta it taxes, and whether the erosion is real accumulation lost or avoidance.", files: "model/ (new block), model-specs/lever-register.md, tests." },
-    { id: "383c", lane: "3", at: 0, len: 3, st: "hold", t: "Why L reaches 1,000% of GDP, and what a fund of that size means", needs: [{ id: "364c" }], why: "At slow pace the median L is 180% of GDP at year 25, 1,730% at year 100 and 186,520% at year 300 in situation (a) (run 8).", files: "results/fund-size/ (new: report, a script, csv)." }
+    { id: "383c", lane: "3", at: 0, len: 3, st: "hold", t: "Why L reaches 1,000% of GDP, and what a fund of that size means", needs: [{ id: "364c" }], why: "At slow pace the median L is 180% of GDP at year 25, 1,730% at year 100 and 186,520% at year 300 in situation (a) (run 8).", files: "results/fund-size/ (new: report, a script, csv)." },
+    { id: "385c", lane: "3", at: 0, len: 3, st: "ready", t: "The threshold map on the 288c settings: a joint grid of coverage pace and replacement pace", needs: [], why: "The headline map (288c run 8) holds the end threshold fixed at about £150,000 from year 1, so half of households pay from the start: the end state, not the slow careful start the author ruled for (about £10m, lowered over time).", files: "results/threshold-grid/ (new: driver, report, tables), resul…" },
+    { id: "386c", lane: "6", at: 0, len: 3, st: "hold", t: "The threshold as a second control for the proactive council", needs: [{ id: "364c" }], why: "The author wants the threshold as a second instrument of the proactive council (2026-12-12): when the runway is short the council can lower the threshold, adding payers and receipts, instead of or as well as slowing or reversing the replacement of taxes.", files: "model/model_v3/core/threshold.py, core/replacement.py (the c…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -420,7 +422,9 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "374c", "t": "374c: The interactive scenario explorer", "tag": "decision", "when": "Needed for 374c", "why": "One explorable chart in three or four dimensions over the levers and the headline outcomes, built on the data contract (`point.json`, `fan.csv`, `ribbons.csv`, `cases.csv`).", "steps": [], "qs": ["none"], "bar": "374c"},
     {"id": "378c", "t": "378c: The same instrument on the current income…", "tag": "decision", "when": "Needed for 378c", "why": "Run the real current system through the same accounting instrument, the same situations and the same swept response ranges as the WDT, so the result is a relative claim: at the same behavioural response, which system's receipts and base erode faster and which stays fundable.", "steps": [], "qs": ["none"], "bar": "378c"},
     {"id": "379c", "t": "379c: The accumulation and price block", "tag": "decision", "when": "Needed for 379c", "why": "Replace the fixed wealth growth over GDP with an outcome: households by wealth and income band choose saving and portfolio given the after-tax return, so the map shows whether the tax erodes the delta it taxes, and whether the erosion is real accumulation lost or avoidance.", "steps": [], "qs": ["none"], "bar": "379c"},
-    {"id": "383c", "t": "383c: Why L reaches 1,000% of GDP, and what a fu…", "tag": "decision", "when": "Needed for 383c", "why": "At slow pace the median L is 180% of GDP at year 25, 1,730% at year 100 and 186,520% at year 300 in situation (a) (run 8).", "steps": [], "qs": ["none"], "bar": "383c"}
+    {"id": "383c", "t": "383c: Why L reaches 1,000% of GDP, and what a fu…", "tag": "decision", "when": "Needed for 383c", "why": "At slow pace the median L is 180% of GDP at year 25, 1,730% at year 100 and 186,520% at year 300 in situation (a) (run 8).", "steps": [], "qs": ["none"], "bar": "383c"},
+    {"id": "385c", "t": "385c: The threshold map on the 288c settings", "tag": "decision", "when": "Needed for 385c", "why": "The headline map (288c run 8) holds the end threshold fixed at about £150,000 from year 1, so half of households pay from the start: the end state, not the slow careful start the author ruled for (about £10m, lowered over time).", "steps": [], "qs": ["none"], "bar": "385c"},
+    {"id": "386c", "t": "386c: The threshold as a second control for the…", "tag": "decision", "when": "Needed for 386c", "why": "The author wants the threshold as a second instrument of the proactive council (2026-12-12): when the runway is short the council can lower the threshold, adding payers and receipts, instead of or as well as slowing or reversing the replacement of taxes.", "steps": [], "qs": ["none"], "bar": "386c"}
   // todo:end
   ];
   var TODO_BY_ID = {}, TODO_BY_BAR = {};

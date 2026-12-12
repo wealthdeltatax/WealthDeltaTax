@@ -1,0 +1,49 @@
+# 386: The threshold as a second control for the proactive council
+
+- **Status:** hold; after 364c S2 (the signed pace lever) is merged
+- **Agent:** 6
+- **Needs:** 364c
+- **Length:** 3
+- **Asks:** none
+- **Author/date:** K. Ogata with the guru, 2026-12-12 (the exemption-threshold discussion; the author's answers 1 to 4)
+- **Depends on:** 364c (S2 merged); 385c (the threshold grid, read); 382c (the runway signal); 298c and 317c (the threshold path lever)
+- **Read:** `project/briefs/open/364c-*.md` (the design as built); `model/model_v3/core/threshold.py`; `model-specs/phased-threshold-plan.md` (the triggered rule); `results/failure-archetypes/report.md`; `results/threshold-map/report.md`; 385c's report
+
+## Goal
+The author wants the threshold as a second instrument of the proactive council (2026-12-12): when the runway is short the council can lower the threshold, adding payers and receipts, instead of or as well as slowing or reversing the replacement of taxes. The trade is political: a lower threshold widens the payer base; a reversal reinstates a tax. The map shows what each instrument buys and what the two together do.
+
+## Design
+The council's second instrument: a discrete menu of threshold steps (the 317c ladder, down one step at a time) read from the same runway signal as the pace (the runway is the only information, never the situation), with the same anti-oscillation parts (dead band, smoothed runway, a limit of one step a year, a minimum dwell). Whether the threshold can also be raised again is the S1 question: one-way (down only, the 317c trigger), or symmetric with a limit; S1 writes both with a hand case and marks the political asymmetry (a raised threshold removes payers; a reversed tax reinstates one), and the guru brings the choice to the author. Stability now needs the threshold to have stopped moving as well as the pace. Outputs: time to stable and the retired share at stability as in 364c, the threshold level at stability, the payer share, the number of threshold steps, and the split of the council's effort between the two instruments (years reversing, years stepping the threshold). Each result beside the 288c unreactive cell and 364c's pace-only cell for the same case. The levers off are byte for byte 364c.
+
+## Stages
+- S1: the design note with both threshold options and a hand case each; no model change
+- S2: the lever, spec, tests, tripwire re-pin; default byte for byte 364c
+- S3: the study over the 385c grid's reference cells, read, `results/proactive-council-threshold/report.md`
+
+## Touches
+`model/model_v3/core/threshold.py`, `core/replacement.py` (the control), `levers.json`, `model-specs/lever-register.md`, `model-specs/pace.md`, tests, `results/proactive-council-threshold/`, the tripwire baseline.
+
+## Acceptance criteria
+- Every lever off is byte for byte the 364c result; budget and tripwire pass.
+- The control reads only information available that year, never the situation label (a test).
+- The study reports each result beside the unreactive and pace-only cells, with no chosen setting.
+
+## Checks to run
+`python3 project/tools/check_agent_docs.py`; the model tripwire; the budget and lever-register tests; the model suite.
+
+## Out of scope
+Choosing a threshold path or a setting; the cap; behavioural responses to the path.
+
+## Open questions
+Whether the threshold can be raised again (S1, then the author).
+
+## Implementation notes
+<!-- progress:start -->
+- **Done:** nothing yet.
+- **Next:** S1: the design note with both threshold options and a hand case each; no model change
+- **Decisions:** none.
+- **Gotchas:** none.
+- **Resume:** none.
+- **Not run:** everything.
+- **State:** hold
+<!-- progress:end -->
