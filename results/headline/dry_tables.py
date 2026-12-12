@@ -5,14 +5,15 @@ import sys, csv, json
 D = sys.argv[1]
 H = json.load(open(f'{D}/headline.json'))
 I = json.load(open(f'{D}/run-info.json'))
+NB = f"not by year {H['horizon']}"                                                    # 370c: a completion that has not happened by the horizon is "not by year N", not "never" (OA-20261211-01, item 1)
 f = lambda v, d=1: 'n/a' if v is None or v == '' else f'{float(v):.{d}f}'
 pc = lambda v: 'n/a' if v is None else f'{100 * v:.1f}'
-md = [f"# 288c: the headline run: tables", '', f"Run `{H['run']}`, brief {H['brief']}, commit `{H['commit']}`, mode {H['mode']}, {H['paths']} paths in chunks of {H['chunk']}, {H['horizon']} years, point seed {H['seeds'][0]}; ribbons and cube pooled over seeds {H['seeds']}. "
+md = [f"# 288c: the headline run: tables", '', f'Labels (370c): a completion not reached by the horizon is "not by year {H["horizon"]}", not "never"; the failure flags at 1e-9 of GDP are "numerical, not material" (the tiers above 0.01% and 0.1% of GDP are in section 2b).', '', f"Run `{H['run']}`, brief {H['brief']}, commit `{H['commit']}`, mode {H['mode']}, {H['paths']} paths in chunks of {H['chunk']}, {H['horizon']} years, point seed {H['seeds'][0]}; ribbons and cube pooled over seeds {H['seeds']}. "
       f"Gaps (lever not merged): {I['gaps']}. Cells that failed: {H['failed'] or 'none'}. Ribbons are a range across the grid, not a probability.", '']
 for s in ('a', 'b'):
     h = H['point'][s]
     yrs = [y for y in h['six']['by_year']]
-    md += [f'## Situation {s}', '', '### 1. Replaced: share of paths by year (%), and time from the start year (years)', '', '| | ' + ' | '.join(f'by {y}' for y in yrs) + ' | median | P10 | P90 | never % |', '|---|' + '---:|' * (len(yrs) + 4)]
+    md += [f'## Situation {s}', '', '### 1. Replaced: share of paths by year (%), and time from the start year (years)', '', '| | ' + ' | '.join(f'by {y}' for y in yrs) + ' | median | P10 | P90 | ' + NB + ', % |', '|---|' + '---:|' * (len(yrs) + 4)]
     for g, name in (('six', 'the six'), ('nine', 'the nine')):
         x = h[g]
         md.append(f'| {name} | ' + ' | '.join(pc(x['by_year'][y]) for y in yrs) + f" | {f(x['median'])} | {f(x['p10'])} | {f(x['p90'])} | {pc(x['never'])} |")
@@ -20,9 +21,9 @@ for s in ('a', 'b'):
     fs_ = h.get('from_start')
     if fs_:
         md += ['', 'Completion time, two counts: **calendar years from launch** (the table above) and years from the start of replacement (the count of 359c and 366c); first replacement year, median: ' + f(fs_['first_replacement_year_median']) + f"; started {pc(fs_['started_share'])}% of paths.", '',
-               '| | from launch, median | from the start of replacement: median (P10 to P90) | never % |', '|---|---:|---|---:|']
+               '| | from launch, median | from the start of replacement: median (P10 to P90) | ' + NB + ', % |', '|---|---:|---|---:|']
         md += [f"| {nm} | {f(h[g]['median'])} | {f(fs_[g]['median'])} ({f(fs_[g]['p10'])} to {f(fs_[g]['p90'])}) | {pc(fs_[g]['never'])} |" for g, nm in (('six', 'the six'), ('nine', 'the nine'))]
-    md += ['', '### 2. The marks', '', f"Paths with an unpaid refund: {pc(r['paths_with_unpaid'])}%; total to date at the end, median {f(r['total_median'], 3)}% of GDP; peak median {f(r['peak_median'], 3)}, maximum {f(r['peak_max'], 3)}; paths with political failure: {pc(h['political_failure_share'])}%.", '',
+    md += ['', '### 2. The marks', '', f"Paths with an unpaid refund (any year above 1e-9, numerical, not material): {pc(r['paths_with_unpaid'])}%; total to date at the end, median {f(r['total_median'], 3)}% of GDP; peak median {f(r['peak_median'], 3)}, maximum {f(r['peak_max'], 3)}; paths with political failure (any year above 1e-9 of GDP, numerical, not material; the materiality tiers are in section 2b): {pc(h['political_failure_share'])}%.", '',
            '### 3. Payers, net WDT and the bloc by decade (mean over paths)', '', '| decade ending | payers | net WDT % GDP | bloc | half | maj50 |', '|---:|---:|---:|---:|---:|---:|']
     md += [f"| {d} | {f(v['payer_share'], 3)} | {f(v['net_wdt_pct_gdp'], 2)} | {f(v['bloc'], 3)} | {f(v['half'], 3)} | {f(v['maj50'], 3)} |" for d, v in h['by_decade'].items()]
     md.append('')
@@ -45,14 +46,14 @@ for s_ in ('a', 'b'):
     md += sev_rows(f'point, situation {s_}', H['point'][s_])
 for key, g in H['grid'].items():
     md += sev_rows(key.replace('|', ' / '), g)
-md += ['', 'Cumulative event shares (% of paths) by year 30, 50, 100, 300, the point run:', '', '| situation | year | unpaid refund | political failure | government draw | six not done | nine not done |', '|---|---:|---:|---:|---:|---:|---:|']
+md += ['', 'Cumulative event shares (% of paths) by year 30, 50, 100, 300, the point run:', '', '| situation | year | unpaid refund (1e-9, numerical, not material) | political failure (1e-9, numerical, not material) | government draw | six not done | nine not done |', '|---|---:|---:|---:|---:|---:|---:|']
 for s_ in ('a', 'b'):
     for y, e in H['point'][s_]['severity']['event_shares'].items():
         md.append(f"| {s_} | {y} | {pc(e['unpaid_refund'])} | {pc(e['political_failure'])} | {pc(e['government_draw'])} | {pc(e['six_not_done'])} | {pc(e['nine_not_done'])} |")
 md += ['', 'The completion curves (share of paths with the six and the nine replaced, by year; the horizon is censoring) are in `completion.csv`; the fan of the annual shortfall (P10, P25, median, P75, P90, P95) in `shortfall_fan.csv`.', '']
 
-md += ['## 0. The x by levy grid (every case a point run): the six\'s median time (years), never-share of the six and the nine, refund failure, borrowing', '',
-       '| situation | x | levy | six median, calendar years from launch (P10 to P90) | six never % | nine never % | paths with an unpaid refund % | paths with a borrowing draw % | peak draw, median % GDP | peak claim, median % GDP |', '|---|---:|---|---|---:|---:|---:|---:|---:|---:|']
+md += ['## 0. The x by levy grid (every case a point run): the six\'s median time (years), share of the six and the nine not complete by the horizon, refund failure, borrowing', '',
+       '| situation | x | levy | six median, calendar years from launch (P10 to P90) | six ' + NB + ', % | nine ' + NB + ', % | paths with an unpaid refund % (1e-9, numerical, not material) | paths with a borrowing draw % | peak draw, median % GDP | peak claim, median % GDP |', '|---|---:|---|---|---:|---:|---:|---:|---:|---:|']
 for key, g in H['grid'].items():
     sit_, x_, lev_ = key.split('|')
     bo = g['borrowing']
@@ -62,7 +63,7 @@ md += ['', 'Labels. Every completion time above is **calendar years from launch*
        '### Accepted limits (the run record)', ''] + [f'- {x}' for x in H.get('accepted_limits', [])]
 md += ['', '## 0b. Acceptance checks of the run', '', '```', json.dumps(I['acceptance'], indent=1, default=str), '```', '']
 rows = list(csv.DictReader(open(f'{D}/ribbons.csv', encoding='utf-8')))
-md += ['## 4. One lever at a time: the six\'s median time (years) and never-share, nine\'s never-share', '', '| situation | lever | value | six median (P10 to P90) | six never | nine never |', '|---|---|---|---|---|---|']
+md += ['## 4. One lever at a time: the six\'s median time (years) and the share not complete by the horizon, the nine\'s share', '', '| situation | lever | value | six median (P10 to P90) | six ' + NB + ' | nine ' + NB + ' |', '|---|---|---|---|---|---|']
 seen = {}
 for r in rows:
     seen.setdefault((r['situation'], r['lever'], r['value']), {})[r['metric']] = r
@@ -73,7 +74,7 @@ for (s, lev, val), m in seen.items():
     a, b, c = m['six_median_time'], m['six_never_share'], m['nine_never_share']
     md.append(f"| {s} | {lev} | {val} | {f(a['p50'])} ({f(a['p10'])} to {f(a['p90'])}) | {pc(float(b['p50']))} | {pc(float(c['p50']))} |")
 cube = list(csv.DictReader(open(f'{D}/cube.csv', encoding='utf-8')))
-md += ['', '## 5. The cube', '', '| situation | levy | x | end threshold | gap | six median time | nine never % | promise severity | fund failure % |', '|---|---|---:|---|---|---:|---:|---:|---:|']
+md += ['', '## 5. The cube', '', '| situation | levy | x | end threshold | gap | six median time | nine ' + NB + ', % | promise severity | fund failure % (1e-9, numerical, not material) |', '|---|---|---:|---|---|---:|---:|---:|---:|']
 md += [f"| {c['situation']} | {c['levy']} | {c['x']} | {c['end_threshold']} | {c['gap']} | {f(c['six_median_time'])} | {pc(float(c['nine_never_share'] or 0))} | {f(c['promise_severity'], 3)} | {pc(float(c['fund_failure'] or 0))} |" for c in cube]
 open(f'{D}/tables.md', 'w', encoding='utf-8').write('\n'.join(md) + '\n')
 print('\n'.join(md))

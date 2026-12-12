@@ -78,9 +78,9 @@ def test_no_old_view_or_study_tab_remains(built):
     assert not (DASH / "screenshots").exists() or not list((DASH / "screenshots").glob("258c-*"))
 
 
-def test_six_views_and_the_banner(built):
+def test_seven_views_and_the_banner(built):
     text = built.read_text(encoding="utf-8")
-    for v in ("Map", "Completion", "Shortfall", "Fund and borrowing", "Cap and levers", "Assumptions"):
+    for v in ("Map", "Completion", "Shortfall", "Fund and borrowing", "Cap and levers", "Comparator", "Assumptions"):
         assert f"['{v}'," in text
     assert "not a forecast" in text and "No pace x or net levy N is chosen" in text
 
@@ -146,3 +146,11 @@ def test_no_needs_288c_placeholder_remains(built):
     for v in ("Completion", "Shortfall"):
         assert f"['{v}'," in text
     assert "Lever ribbons" in text and "held or failed" in text
+
+
+def test_comparator_view_rows_are_cells_of_the_378c_run(built):
+    d = data_of(built)
+    cells, reach = rows(db.FILES["cmpc"]), rows(db.FILES["cmpr"])
+    assert d["cmpr"] == [dict(r, _i=i) for i, r in enumerate(reach)]
+    assert d["cmpc"] and all(r == dict(cells[r["_i"]], _i=r["_i"]) and r["unit"] == "nine" and r["scen"] == "none" for r in d["cmpc"])
+    assert {r["system"] for r in d["cmpc"]} == {"current", "WDT"}

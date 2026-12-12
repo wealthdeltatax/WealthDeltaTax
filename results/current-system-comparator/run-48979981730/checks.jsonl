@@ -1,0 +1,12 @@
+{"sit": "a", "path": "fixed", "seed": 20261118, "max_abs_cur_minus_pack": 0.0, "max_abs_W_minus_cur_minus_M1": 8.881784197001252e-15, "max_abs_sumPhiB_minus_M1d": 0.0}
+{"sit": "a", "path": "fixed", "seed": 20261119, "max_abs_cur_minus_pack": 0.0, "max_abs_W_minus_cur_minus_M1": 8.881784197001252e-15, "max_abs_sumPhiB_minus_M1d": 0.0}
+{"sit": "a", "path": "fixed", "seed": 20261120, "max_abs_cur_minus_pack": 0.0, "max_abs_W_minus_cur_minus_M1": 8.881784197001252e-15, "max_abs_sumPhiB_minus_M1d": 0.0}
+{"sit": "a", "path": "w10m_n100_log_linear", "seed": 20261118, "max_abs_cur_minus_pack": 0.0, "max_abs_W_minus_cur_minus_M1": 8.881784197001252e-15, "max_abs_sumPhiB_minus_M1d": 0.0}
+{"sit": "a", "path": "w10m_n100_log_linear", "seed": 20261119, "max_abs_cur_minus_pack": 0.0, "max_abs_W_minus_cur_minus_M1": 8.881784197001252e-15, "max_abs_sumPhiB_minus_M1d": 0.0}
+{"sit": "a", "path": "w10m_n100_log_linear", "seed": 20261120, "max_abs_cur_minus_pack": 0.0, "max_abs_W_minus_cur_minus_M1": 8.881784197001252e-15, "max_abs_sumPhiB_minus_M1d": 0.0}
+{"sit": "b", "path": "fixed", "seed": 20261118, "max_abs_cur_minus_pack": 0.0, "max_abs_W_minus_cur_minus_M1": 8.881784197001252e-15, "max_abs_sumPhiB_minus_M1d": 0.0}
+{"sit": "b", "path": "fixed", "seed": 20261119, "max_abs_cur_minus_pack": 0.0, "max_abs_W_minus_cur_minus_M1": 8.881784197001252e-15, "max_abs_sumPhiB_minus_M1d": 0.0}
+{"sit": "b", "path": "fixed", "seed": 20261120, "max_abs_cur_minus_pack": 0.0, "max_abs_W_minus_cur_minus_M1": 1.0658141036401503e-14, "max_abs_sumPhiB_minus_M1d": 0.0}
+{"sit": "b", "path": "w10m_n100_log_linear", "seed": 20261118, "max_abs_cur_minus_pack": 0.0, "max_abs_W_minus_cur_minus_M1": 1.0658141036401503e-14, "max_abs_sumPhiB_minus_M1d": 0.0}
+{"sit": "b", "path": "w10m_n100_log_linear", "seed": 20261119, "max_abs_cur_minus_pack": 0.0, "max_abs_W_minus_cur_minus_M1": 1.0658141036401503e-14, "max_abs_sumPhiB_minus_M1d": 0.0}
+{"sit": "b", "path": "w10m_n100_log_linear", "seed": 20261120, "max_abs_cur_minus_pack": 0.0, "max_abs_W_minus_cur_minus_M1": 1.0658141036401503e-14, "max_abs_sumPhiB_minus_M1d": 0.0}

@@ -1,0 +1,915 @@
+{
+ "brief": "288c",
+ "commit": "046f5158",
+ "effects": {
+  "effect_base_pts": 0.25,
+  "effect_productivity_pct": 0.5,
+  "effect_shock_absorb": 0.25,
+  "effect_spend_share": 0.05
+ },
+ "grid": {
+  "a|10|N1": {
+   "axes": {
+    "breach_threshold_pct_gdp": 0.01,
+    "horizon": 300,
+    "never_breach": 0.867,
+    "note": "shares of all paths; severity and persistence are among breaching paths (the rest never breach); runway is the lowest from year 50; the horizon censors spells that start late",
+    "paths_with_breach": 0.133,
+    "persistence": {
+     "1 to 9": 0.0017,
+     "10 to 49": 0.0145,
+     "100 or more": 0.0692,
+     "50 to 99": 0.0476
+    },
+    "runway": {
+     "10 to 20": 0.0058,
+     "20 to 30": 0.0161,
+     "30 or more": 0.8435,
+     "5 to 10": 0.0013,
+     "under 5": 0.1333
+    },
+    "severity": {
+     "10 to 20": 0.0667,
+     "20 or more": 0.0528,
+     "5 to 10": 0.0128,
+     "under 5": 0.0007
+    }
+   },
+   "borrowing": {
+    "note": "borrowing the backstop would need to cover refund failures; never revenue; 3.5% of GDP is the debt interest bill",
+    "paths_peak_above_3_5": 0.0001,
+    "paths_with_draw": 0.0112,
+    "peak_claim_pct_gdp": {
+     "median": 0.22582191228866577,
+     "p10": 0.029640762135386467,
+     "p90": 1.752725601196289,
+     "worst": 7.086414813995361
+    },
+    "peak_year_pct_gdp": {
+     "median": 0.22254732251167297,
+     "p10": 0.029640762135386467,
+     "p90": 1.5666576623916626,
+     "worst": 4.076399326324463
+    },
+    "repaid_by_horizon_share_of_hit": 0.19642857142857142,
+    "share_by_year": {
+     "100": 0.0,
+     "150": 0.0,
+     "200": 9.999999747378752e-05,
+     "25": 0.0,
+     "300": 0.0003000000142492354,
+     "50": 0.0,
+     "75": 0.0
+    },
+    "total_pct_gdp_years": {
+     "median": 0.227420836687088,
+     "p10": 0.029640762135386467,
+     "p90": 1.7918435335159302,
+     "worst": 7.328161239624023
+    }
+   },
+   "by_decade": {
+    "10": {
+     "bloc": 0.10066302865743637,
+     "half": 0.003066033823415637,
+     "maj50": 0.003066033823415637,
+     "net_wdt_pct_gdp": 4.8389692306518555,
+     "payer_share": 0.5069428086280823
+    },
+    "100": {
+     "bloc": 0.8587911128997803,
+     "half": 0.07069385051727295,
+     "maj50": 0.07069385051727295,
+     "net_wdt_pct_gdp": 3.875382423400879,
+     "payer_share": 0.6356881856918335
+    },
+    "110": {
+     "bloc": 0.8878442049026489,
+     "half": 0.13511085510253906,
+     "maj50": 0.13511085510253906,
+     "net_wdt_pct_gdp": 3.63694429397583,
+     "payer_share": 0.645749568939209
+    },
+    "120": {
+     "bloc": 0.9107420444488525,
+     "half": 0.2500055730342865,
+     "maj50": 0.2500055730342865,
+     "net_wdt_pct_gdp": 3.8785817623138428,
+     "payer_share": 0.655155599117279
+    },
+    "130": {
+     "bloc": 0.9269402623176575,
+     "half": 0.3928668797016144,
+     "maj50": 0.3928668797016144,
+     "net_wdt_pct_gdp": 3.1221933364868164,
+     "payer_share": 0.6652512550354004
+    },
+    "140": {
+     "bloc": 0.9392080307006836,
+     "half": 0.5356818437576294,
+     "maj50": 0.5356818437576294,
+     "net_wdt_pct_gdp": 2.993274688720703,
+     "payer_share": 0.6757228970527649
+    },
+    "150": {
+     "bloc": 0.9493151307106018,
+     "half": 0.6583333611488342,
+     "maj50": 0.6583333611488342,
+     "net_wdt_pct_gdp": 3.3032312393188477,
+     "payer_share": 0.6873065829277039
+    },
+    "160": {
+     "bloc": 0.9574353694915771,
+     "half": 0.749668300151825,
+     "maj50": 0.749668300151825,
+     "net_wdt_pct_gdp": 2.736274480819702,
+     "payer_share": 0.6991817355155945
+    },
+    "170": {
+     "bloc": 0.962871253490448,
+     "half": 0.8104338049888611,
+     "maj50": 0.8104338049888611,
+     "net_wdt_pct_gdp": 2.706085681915283,
+     "payer_share": 0.7114973664283752
+    },
+    "180": {
+     "bloc": 0.9669746160507202,
+     "half": 0.8497008085250854,
+     "maj50": 0.8497008085250854,
+     "net_wdt_pct_gdp": 3.1211788654327393,
+     "payer_share": 0.7235272526741028
+    },
+    "190": {
+     "bloc": 0.970865786075592,
+     "half": 0.8757111430168152,
+     "maj50": 0.8757111430168152,
+     "net_wdt_pct_gdp": 2.6621718406677246,
+     "payer_share": 0.7348024845123291
+    },
+    "20": {
+     "bloc": 0.14721046388149261,
+     "half": 0.006652474869042635,
+     "maj50": 0.006652474869042635,
+     "net_wdt_pct_gdp": 4.829585075378418,
+     "payer_share": 0.5347165465354919
+    },
+    "200": {
+     "bloc": 0.9724246859550476,
+     "half": 0.8891832232475281,
+     "maj50": 0.8891832232475281,
+     "net_wdt_pct_gdp": 2.70636248588562,
+     "payer_share": 0.7468723654747009
+    },
+    "210": {
+     "bloc": 0.9733959436416626,
+     "half": 0.8972696661949158,
+     "maj50": 0.8972696661949158,
+     "net_wdt_pct_gdp": 3.253434419631958,
+     "payer_share": 0.7586617469787598
+    },
+    "220": {
+     "bloc": 0.9738823175430298,
+     "half": 0.9024789333343506,
+     "maj50": 0.9024789333343506,
+     "net_wdt_pct_gdp": 2.916276216506958,
+     "payer_share": 0.7701733708381653
+    },
+    "230": {
+     "bloc": 0.9740790128707886,
+     "half": 0.9055753350257874,
+     "maj50": 0.9055753350257874,
+     "net_wdt_pct_gdp": 3.0121049880981445,
+     "payer_share": 0.781705379486084
+    },
+    "240": {
+     "bloc": 0.9733700156211853,
+     "half": 0.9059973359107971,
+     "maj50": 0.9059973359107971,
+     "net_wdt_pct_gdp": 3.668006658554077,
+     "payer_share": 0.7923972010612488
+    },
+    "250": {
+     "bloc": 0.9724661111831665,
+     "half": 0.9062870144844055,
+     "maj50": 0.9062870144844055,
+     "net_wdt_pct_gdp": 3.3468408584594727,
+     "payer_share": 0.8025354743003845
+    },
+    "260": {
+     "bloc": 0.970958411693573,
+     "half": 0.9052106738090515,
+     "maj50": 0.9052106738090515,
+     "net_wdt_pct_gdp": 3.506812572479248,
+     "payer_share": 0.8113858103752136
+    },
+    "270": {
+     "bloc": 0.9698852896690369,
+     "half": 0.9046071171760559,
+     "maj50": 0.9046071171760559,
+     "net_wdt_pct_gdp": 4.333083629608154,
+     "payer_share": 0.8197331428527832
+    },
+    "280": {
+     "bloc": 0.9681845903396606,
+     "half": 0.90306156873703,
+     "maj50": 0.90306156873703,
+     "net_wdt_pct_gdp": 3.966825008392334,
+     "payer_share": 0.8282015919685364
+    },
+    "290": {
+     "bloc": 0.9670193195343018,
+     "half": 0.9023134112358093,
+     "maj50": 0.9023134112358093,
+     "net_wdt_pct_gdp": 4.140618324279785,
+     "payer_share": 0.83562833070755
+    },
+    "30": {
+     "bloc": 0.40550410747528076,
+     "half": 0.010458402335643768,
+     "maj50": 0.010458402335643768,
+     "net_wdt_pct_gdp": 5.7745561599731445,
+     "payer_share": 0.5546708703041077
+    },
+    "300": {
+     "bloc": 0.9652671813964844,
+     "half": 0.9004936814308167,
+     "maj50": 0.9004936814308167,
+     "net_wdt_pct_gdp": 7.150866985321045,
+     "payer_share": 0.8426283597946167
+    },
+    "40": {
+     "bloc": 0.574338436126709,
+     "half": 0.014359275810420513,
+     "maj50": 0.014359275810420513,
+     "net_wdt_pct_gdp": 4.456788063049316,
+     "payer_share": 0.5698704123497009
+    },
+    "50": {
+     "bloc": 0.6347750425338745,
+     "half": 0.018420077860355377,
+     "maj50": 0.018420077860355377,
+     "net_wdt_pct_gdp": 4.802909851074219,
+     "payer_share": 0.5837202668190002
+    },
+    "60": {
+     "bloc": 0.6789993643760681,
+     "half": 0.023355092853307724,
+     "maj50": 0.023355092853307724,
+     "net_wdt_pct_gdp": 5.7978339195251465,
+     "payer_share": 0.5952658653259277
+    },
+    "70": {
+     "bloc": 0.72613924741745,
+     "half": 0.02884424291551113,
+     "maj50": 0.02884424291551113,
+     "net_wdt_pct_gdp": 4.615405082702637,
+     "payer_share": 0.6066994667053223
+    },
+    "80": {
+     "bloc": 0.778597891330719,
+     "half": 0.03714330494403839,
+     "maj50": 0.03714330494403839,
+     "net_wdt_pct_gdp": 4.494509220123291,
+     "payer_share": 0.6160942912101746
+    },
+    "90": {
+     "bloc": 0.8228127956390381,
+     "half": 0.04714888706803322,
+     "maj50": 0.04714888706803322,
+     "net_wdt_pct_gdp": 4.907453536987305,
+     "payer_share": 0.6254287362098694
+    }
+   },
+   "from_start": {
+    "first_replacement_year_median": 8.0,
+    "nine": {
+     "median": 202.0,
+     "never": 0.11670000000000003,
+     "p10": 180.0,
+     "p90": 230.0
+    },
+    "note": "the headline counts calendar years from launch; 359c and 366c count years from the start of replacement: from_start is that second count",
+    "six": {
+     "median": 82.0,
+     "never": 0.0018000000000000238,
+     "p10": 68.0,
+     "p90": 104.0
+    },
+    "started_share": 1.0
+   },
+   "nine": {
+    "by_year": {
+     "100": 0.0,
+     "150": 0.0,
+     "200": 0.285,
+     "25": 0.0,
+     "300": 0.8833,
+     "50": 0.0,
+     "75": 0.0
+    },
+    "median": 210.0,
+    "never": 0.11670000000000003,
+    "p10": 188.0,
+    "p90": 237.0
+   },
+   "political_failure_share": 0.139,
+   "refund": {
+    "paths_with_unpaid": 0.0,
+    "peak_max": 0.0,
+    "peak_median": 0.0,
+    "total_median": 0.0
+   },
+   "severity": {
+    "event_shares": {
+     "100": {
+      "government_draw": 0.0,
+      "nine_not_done": 1.0,
+      "political_failure": 0.0079,
+      "six_not_done": 0.255,
+      "unpaid_refund": 0.0
+     },
+     "30": {
+      "government_draw": 0.0,
+      "nine_not_done": 1.0,
+      "political_failure": 0.0076,
+      "six_not_done": 1.0,
+      "unpaid_refund": 0.0
+     },
+     "300": {
+      "government_draw": 0.0112,
+      "nine_not_done": 0.1167,
+      "political_failure": 0.139,
+      "six_not_done": 0.0018,
+      "unpaid_refund": 0.0
+     },
+     "50": {
+      "government_draw": 0.0,
+      "nine_not_done": 1.0,
+      "political_failure": 0.0076,
+      "six_not_done": 1.0,
+      "unpaid_refund": 0.0
+     }
+    },
+    "shortfall": {
+     "cumulative_pct_gdp_years": {
+      "p50": 0.0,
+      "p90": 913.6463006004703,
+      "p95": 1572.6021898835897
+     },
+     "expected_shortfall_5pct": 26.155560703277587,
+     "first_breach_year": {
+      "censored_at_horizon": 0.861,
+      "horizon": 300,
+      "p10": 204.0,
+      "p50": 300.0,
+      "p90": 300.0
+     },
+     "gap_years_affected": {
+      "p50": 99.0,
+      "p90": 147.0
+     },
+     "longest_spell_affected": {
+      "p50": 68.0,
+      "p90": 128.0
+     },
+     "max_gbp": {
+      "p50": 0.0,
+      "p90": 26202.543164062507,
+      "p95": 46710.541992187456
+     },
+     "max_pct_gdp": {
+      "p50": 0.0,
+      "p90": 12.893342494964608,
+      "p95": 20.570350646972656
+     },
+     "paths_with_breach": 0.139,
+     "tiers": {
+      "above 0.01% of GDP": 0.133,
+      "above 0.1% of GDP": 0.133,
+      "above 1e-9, numerical, not material": 0.139
+     }
+    },
+    "unpaid_refund": {
+     "cumulative_pct_gdp_years": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "expected_shortfall_5pct": 0.0,
+     "first_breach_year": {
+      "censored_at_horizon": 1.0,
+      "horizon": 300,
+      "p10": 300.0,
+      "p50": 300.0,
+      "p90": 300.0
+     },
+     "gap_years_affected": null,
+     "longest_spell_affected": null,
+     "max_gbp": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "max_pct_gdp": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "paths_with_breach": 0.0,
+     "tiers": {
+      "above 0.01% of GDP": 0.0,
+      "above 0.1% of GDP": 0.0,
+      "above 1e-9, numerical, not material": 0.0
+     }
+    }
+   },
+   "six": {
+    "by_year": {
+     "100": 0.745,
+     "150": 0.9926,
+     "200": 0.9949,
+     "25": 0.0,
+     "300": 0.9982,
+     "50": 0.0,
+     "75": 0.0954
+    },
+    "median": 90.0,
+    "never": 0.0018000000000000238,
+    "p10": 76.0,
+    "p90": 112.0
+   }
+  },
+  "b|10|N1": {
+   "axes": {
+    "breach_threshold_pct_gdp": 0.01,
+    "horizon": 300,
+    "never_breach": 0.9904,
+    "note": "shares of all paths; severity and persistence are among breaching paths (the rest never breach); runway is the lowest from year 50; the horizon censors spells that start late",
+    "paths_with_breach": 0.0096,
+    "persistence": {
+     "1 to 9": 0.0036,
+     "10 to 49": 0.0047,
+     "100 or more": 0.0,
+     "50 to 99": 0.0013
+    },
+    "runway": {
+     "10 to 20": 0.0137,
+     "20 to 30": 0.023,
+     "30 or more": 0.9461,
+     "5 to 10": 0.0045,
+     "under 5": 0.0127
+    },
+    "severity": {
+     "10 to 20": 0.0026,
+     "20 or more": 0.0063,
+     "5 to 10": 0.0002,
+     "under 5": 0.0005
+    }
+   },
+   "borrowing": {
+    "note": "borrowing the backstop would need to cover refund failures; never revenue; 3.5% of GDP is the debt interest bill",
+    "paths_peak_above_3_5": 0.0,
+    "paths_with_draw": 0.0004,
+    "peak_claim_pct_gdp": {
+     "median": 0.1062760129570961,
+     "p10": 0.022396638989448547,
+     "p90": 0.1638210117816925,
+     "worst": 0.1692182421684265
+    },
+    "peak_year_pct_gdp": {
+     "median": 0.1062760129570961,
+     "p10": 0.022396638989448547,
+     "p90": 0.1638210117816925,
+     "worst": 0.1692182421684265
+    },
+    "repaid_by_horizon_share_of_hit": 1.0,
+    "share_by_year": {
+     "100": 0.0,
+     "150": 0.0,
+     "200": 0.0,
+     "25": 0.0,
+     "300": 0.0,
+     "50": 0.0,
+     "75": 0.0
+    },
+    "total_pct_gdp_years": {
+     "median": 0.1062760129570961,
+     "p10": 0.022396638989448547,
+     "p90": 0.1638210117816925,
+     "worst": 0.1692182421684265
+    }
+   },
+   "by_decade": {
+    "10": {
+     "bloc": 0.03617367148399353,
+     "half": 0.0006249800208024681,
+     "maj50": 0.0006249800208024681,
+     "net_wdt_pct_gdp": 6.093494415283203,
+     "payer_share": 0.5236461758613586
+    },
+    "100": {
+     "bloc": 0.7422566413879395,
+     "half": 0.11190518736839294,
+     "maj50": 0.11190518736839294,
+     "net_wdt_pct_gdp": 12.073140144348145,
+     "payer_share": 0.7911208868026733
+    },
+    "110": {
+     "bloc": 0.7741239666938782,
+     "half": 0.2488076239824295,
+     "maj50": 0.2488076239824295,
+     "net_wdt_pct_gdp": 11.953472137451172,
+     "payer_share": 0.8058311939239502
+    },
+    "120": {
+     "bloc": 0.8037624955177307,
+     "half": 0.4152277410030365,
+     "maj50": 0.4152277410030365,
+     "net_wdt_pct_gdp": 13.570610046386719,
+     "payer_share": 0.8171944618225098
+    },
+    "130": {
+     "bloc": 0.829565703868866,
+     "half": 0.5472278594970703,
+     "maj50": 0.5472278594970703,
+     "net_wdt_pct_gdp": 11.074644088745117,
+     "payer_share": 0.8264512419700623
+    },
+    "140": {
+     "bloc": 0.8528476357460022,
+     "half": 0.6504939198493958,
+     "maj50": 0.6504939198493958,
+     "net_wdt_pct_gdp": 10.646559715270996,
+     "payer_share": 0.8353675007820129
+    },
+    "150": {
+     "bloc": 0.8748598694801331,
+     "half": 0.7258723378181458,
+     "maj50": 0.7258723378181458,
+     "net_wdt_pct_gdp": 11.793181419372559,
+     "payer_share": 0.8455286026000977
+    },
+    "160": {
+     "bloc": 0.8943735957145691,
+     "half": 0.7799965739250183,
+     "maj50": 0.7799965739250183,
+     "net_wdt_pct_gdp": 9.242629051208496,
+     "payer_share": 0.8556212782859802
+    },
+    "170": {
+     "bloc": 0.9112915396690369,
+     "half": 0.8215146660804749,
+     "maj50": 0.8215146660804749,
+     "net_wdt_pct_gdp": 8.603421211242676,
+     "payer_share": 0.8655568957328796
+    },
+    "180": {
+     "bloc": 0.9256443977355957,
+     "half": 0.8544215559959412,
+     "maj50": 0.8544215559959412,
+     "net_wdt_pct_gdp": 9.409836769104004,
+     "payer_share": 0.8757450580596924
+    },
+    "190": {
+     "bloc": 0.9382637739181519,
+     "half": 0.8807339668273926,
+     "maj50": 0.8807339668273926,
+     "net_wdt_pct_gdp": 7.156967639923096,
+     "payer_share": 0.8853152990341187
+    },
+    "20": {
+     "bloc": 0.05621552839875221,
+     "half": 0.001420877524651587,
+     "maj50": 0.001420877524651587,
+     "net_wdt_pct_gdp": 6.548381328582764,
+     "payer_share": 0.5854255557060242
+    },
+    "200": {
+     "bloc": 0.9467564225196838,
+     "half": 0.898960292339325,
+     "maj50": 0.898960292339325,
+     "net_wdt_pct_gdp": 6.6470232009887695,
+     "payer_share": 0.8942553400993347
+    },
+    "210": {
+     "bloc": 0.9537405967712402,
+     "half": 0.9126898646354675,
+     "maj50": 0.9126898646354675,
+     "net_wdt_pct_gdp": 7.251887321472168,
+     "payer_share": 0.9030393958091736
+    },
+    "220": {
+     "bloc": 0.9598379731178284,
+     "half": 0.9243365526199341,
+     "maj50": 0.9243365526199341,
+     "net_wdt_pct_gdp": 5.475459575653076,
+     "payer_share": 0.9109839200973511
+    },
+    "230": {
+     "bloc": 0.9649254083633423,
+     "half": 0.9336339235305786,
+     "maj50": 0.9336339235305786,
+     "net_wdt_pct_gdp": 5.024908542633057,
+     "payer_share": 0.9182639122009277
+    },
+    "240": {
+     "bloc": 0.9688111543655396,
+     "half": 0.9408945441246033,
+     "maj50": 0.9408945441246033,
+     "net_wdt_pct_gdp": 5.449283599853516,
+     "payer_share": 0.9246062636375427
+    },
+    "250": {
+     "bloc": 0.9734909534454346,
+     "half": 0.9491444826126099,
+     "maj50": 0.9491444826126099,
+     "net_wdt_pct_gdp": 4.073362350463867,
+     "payer_share": 0.9304624795913696
+    },
+    "260": {
+     "bloc": 0.9761284589767456,
+     "half": 0.9542454481124878,
+     "maj50": 0.9542454481124878,
+     "net_wdt_pct_gdp": 3.757017135620117,
+     "payer_share": 0.9356563091278076
+    },
+    "270": {
+     "bloc": 0.9797536730766296,
+     "half": 0.960732102394104,
+     "maj50": 0.960732102394104,
+     "net_wdt_pct_gdp": 4.127297401428223,
+     "payer_share": 0.9409260749816895
+    },
+    "280": {
+     "bloc": 0.9818717837333679,
+     "half": 0.9647260308265686,
+     "maj50": 0.9647260308265686,
+     "net_wdt_pct_gdp": 3.0998117923736572,
+     "payer_share": 0.9459093809127808
+    },
+    "290": {
+     "bloc": 0.9846340417861938,
+     "half": 0.9694288372993469,
+     "maj50": 0.9694288372993469,
+     "net_wdt_pct_gdp": 2.8384363651275635,
+     "payer_share": 0.950487494468689
+    },
+    "30": {
+     "bloc": 0.38529202342033386,
+     "half": 0.002997093601152301,
+     "maj50": 0.002997093601152301,
+     "net_wdt_pct_gdp": 8.490721702575684,
+     "payer_share": 0.6170872449874878
+    },
+    "300": {
+     "bloc": 0.9864015579223633,
+     "half": 0.9729655981063843,
+     "maj50": 0.9729655981063843,
+     "net_wdt_pct_gdp": 6.0454816818237305,
+     "payer_share": 0.9548506140708923
+    },
+    "40": {
+     "bloc": 0.478557825088501,
+     "half": 0.005503514315932989,
+     "maj50": 0.005503514315932989,
+     "net_wdt_pct_gdp": 7.437258243560791,
+     "payer_share": 0.6519158482551575
+    },
+    "50": {
+     "bloc": 0.4882563352584839,
+     "half": 0.00950642116367817,
+     "maj50": 0.00950642116367817,
+     "net_wdt_pct_gdp": 8.766034126281738,
+     "payer_share": 0.688463568687439
+    },
+    "60": {
+     "bloc": 0.5470467209815979,
+     "half": 0.01609833911061287,
+     "maj50": 0.01609833911061287,
+     "net_wdt_pct_gdp": 11.736350059509277,
+     "payer_share": 0.7159326672554016
+    },
+    "70": {
+     "bloc": 0.6100773215293884,
+     "half": 0.02542346902191639,
+     "maj50": 0.02542346902191639,
+     "net_wdt_pct_gdp": 10.796507835388184,
+     "payer_share": 0.7359054684638977
+    },
+    "80": {
+     "bloc": 0.670884907245636,
+     "half": 0.03949326276779175,
+     "maj50": 0.03949326276779175,
+     "net_wdt_pct_gdp": 11.606880187988281,
+     "payer_share": 0.7547968029975891
+    },
+    "90": {
+     "bloc": 0.7105110883712769,
+     "half": 0.059769049286842346,
+     "maj50": 0.059769049286842346,
+     "net_wdt_pct_gdp": 14.013143539428711,
+     "payer_share": 0.7732404470443726
+    }
+   },
+   "from_start": {
+    "first_replacement_year_median": 8.0,
+    "nine": {
+     "median": 181.0,
+     "never": 0.0018000000000000238,
+     "p10": 168.0,
+     "p90": 200.0
+    },
+    "note": "the headline counts calendar years from launch; 359c and 366c count years from the start of replacement: from_start is that second count",
+    "six": {
+     "median": 69.0,
+     "never": 0.0,
+     "p10": 64.0,
+     "p90": 79.0
+    },
+    "started_share": 1.0
+   },
+   "nine": {
+    "by_year": {
+     "100": 0.0,
+     "150": 0.0,
+     "200": 0.7969,
+     "25": 0.0,
+     "300": 0.9982,
+     "50": 0.0,
+     "75": 0.0
+    },
+    "median": 188.0,
+    "never": 0.0018000000000000238,
+    "p10": 176.0,
+    "p90": 208.0
+   },
+   "political_failure_share": 0.0109,
+   "refund": {
+    "paths_with_unpaid": 0.0,
+    "peak_max": 0.0,
+    "peak_median": 0.0,
+    "total_median": 0.0
+   },
+   "severity": {
+    "event_shares": {
+     "100": {
+      "government_draw": 0.0004,
+      "nine_not_done": 1.0,
+      "political_failure": 0.0013,
+      "six_not_done": 0.0032,
+      "unpaid_refund": 0.0
+     },
+     "30": {
+      "government_draw": 0.0004,
+      "nine_not_done": 1.0,
+      "political_failure": 0.0013,
+      "six_not_done": 1.0,
+      "unpaid_refund": 0.0
+     },
+     "300": {
+      "government_draw": 0.0004,
+      "nine_not_done": 0.0018,
+      "political_failure": 0.0109,
+      "six_not_done": 0.0,
+      "unpaid_refund": 0.0
+     },
+     "50": {
+      "government_draw": 0.0004,
+      "nine_not_done": 1.0,
+      "political_failure": 0.0013,
+      "six_not_done": 1.0,
+      "unpaid_refund": 0.0
+     }
+    },
+    "shortfall": {
+     "cumulative_pct_gdp_years": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "expected_shortfall_5pct": 4.3452250321721655,
+     "first_breach_year": {
+      "censored_at_horizon": 0.9891,
+      "horizon": 300,
+      "p10": 300.0,
+      "p50": 300.0,
+      "p90": 300.0
+     },
+     "gap_years_affected": {
+      "p50": 13.0,
+      "p90": 51.0
+     },
+     "longest_spell_affected": {
+      "p50": 3.0,
+      "p90": 32.400000000000006
+     },
+     "max_gbp": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "max_pct_gdp": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "paths_with_breach": 0.0109,
+     "tiers": {
+      "above 0.01% of GDP": 0.0096,
+      "above 0.1% of GDP": 0.0096,
+      "above 1e-9, numerical, not material": 0.0109
+     }
+    },
+    "unpaid_refund": {
+     "cumulative_pct_gdp_years": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "expected_shortfall_5pct": 0.0,
+     "first_breach_year": {
+      "censored_at_horizon": 1.0,
+      "horizon": 300,
+      "p10": 300.0,
+      "p50": 300.0,
+      "p90": 300.0
+     },
+     "gap_years_affected": null,
+     "longest_spell_affected": null,
+     "max_gbp": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "max_pct_gdp": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "paths_with_breach": 0.0,
+     "tiers": {
+      "above 0.01% of GDP": 0.0,
+      "above 0.1% of GDP": 0.0,
+      "above 1e-9, numerical, not material": 0.0
+     }
+    }
+   },
+   "six": {
+    "by_year": {
+     "100": 0.9968,
+     "150": 1.0,
+     "200": 1.0,
+     "25": 0.0,
+     "300": 1.0,
+     "50": 0.0,
+     "75": 0.4347
+    },
+    "median": 77.0,
+    "never": 0.0,
+    "p10": 71.0,
+    "p90": 87.0
+   }
+  }
+ },
+ "label": "the author's judgement, not a forecast",
+ "rulings": [
+  [
+   "E3 and E1",
+   "keep E3: the level gain is carried by E3 only, E1 is 0",
+   "author",
+   "2026-12-12"
+  ],
+  [
+   "E3 and E4",
+   "keep E3: E4 is 0",
+   "author",
+   "2026-12-12"
+  ],
+  [
+   "E3 and E2",
+   "keep E3: E2 is 0 in both (guru default, the pair stays a mirror)",
+   "guru default",
+   "2026-12-12"
+  ],
+  [
+   "B1 and M1",
+   "keep B1: M1 is 0 (same channel, guru default)",
+   "guru default",
+   "2026-12-12"
+  ],
+  [
+   "S1 and S1d",
+   "keep S1: S1d is 0",
+   "author",
+   "2026-12-12"
+  ],
+  [
+   "S1 and e",
+   "keep S1: e stays 1",
+   "author",
+   "2026-12-12"
+  ]
+ ],
+ "run": "headline",
+ "seeds": 3
+}

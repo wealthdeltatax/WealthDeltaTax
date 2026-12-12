@@ -54,3 +54,5 @@ The implementer asks rather than guesses on these.
 <!-- progress:end -->
 ```
 Then the change report (`change-report.md`) goes under the progress block.
+
+**Touches checklist (friction 341c, 333c).** A brief that adds a lever with a new module also touches `runner.py` (the context field), the layer table in `conftest.py`, the budget rows and totals in `architecture.md`, `lever-register.md`, the tripwire baseline (`levers_sha256`) and a workflow caller. A brief that widens a lever's range greps for the same bound downstream (`replacement.py` refused S1 below 0) and lists the files, tests included (a test file can sit at its budget). A brief that scales a household-year quantity says to do it inside `arm.py`'s own `_year` (a driver patch cannot be scaled from above; `line-anchor.md`).

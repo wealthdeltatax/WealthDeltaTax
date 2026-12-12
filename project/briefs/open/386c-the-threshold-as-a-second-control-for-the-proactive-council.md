@@ -37,6 +37,12 @@ Choosing a threshold path or a setting; the cap; behavioural responses to the pa
 ## Open questions
 Whether the threshold can be raised again (S1, then the author).
 
+## Guru update 2026-12-12 (new information)
+Inputs now available: the three failure axes (severity, persistence, runway from year 50), the 342c bracket, and the 385c grid (three seeds, joint pace x threshold). The threshold path levers are `fixed`, `descending` (298c) and `triggered` (317c). S1 question for the author remains: whether the threshold can be raised again once lowered. Stays held on 364c.
+
+## Author ruling 2026-12-12 (reversible)
+The threshold is a true two-way control: it can be lowered and raised again. S1's question is answered. Design the path lever and the control so a raise is a first-class move (with the same anti-oscillation rules as the pace levels: dead band, smoothed runway, step limit, minimum dwell). Stays held on 364c.
+
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** nothing yet.

@@ -1,8 +1,8 @@
 # 379: The accumulation and price block (does the tax erode its own base?)
 
-- **Status:** hold; released after 342c, 369r and 376r, when the author has read them
+- **Status:** done; 342c's bracket is read (the failure map moves modestly, not in kind, at a small signed range); the author decides whether a larger stress or the block is wanted
 - **Agent:** none
-- **Needs:** 342c, 376r
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-11 (the discussion of a full equilibrium model, self-limiting taxes and real data; held to refine over time)
@@ -33,6 +33,9 @@ A full general-equilibrium or DSGE model; any central value the evidence does no
 ## Open questions
 Whether to build it at all: decided after 342c.
 
+## Guru update 2026-12-12 (new information)
+The gate is answered by 342c (run 48978048272, point x10 N1): situation (a) ever-breach 15.86% with zero effects, 13.30% upside, 17.78% adverse; 100+ years in breach 9.72 / 6.92 / 11.82%; runway under 5 years 15.91 / 13.33 / 17.85%; situation (b) about 1% throughout. Effects move the six-year median by about -5 / +6 years and the nine-year by -12 / +14: second order beside pace. So the stress question is the author's: a larger signed stress only if the author wants the corners beyond this bracket. Report failures on the three axes, not the retired flag.
+
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** nothing yet.
@@ -41,5 +44,8 @@ Whether to build it at all: decided after 342c.
 - **Gotchas:** none.
 - **Resume:** none.
 - **Not run:** everything.
-- **State:** hold
+- **State:** done
 <!-- progress:end -->
+
+## Closed 2026-12-12
+The author ruled the 342c bracket is enough; no larger stress run.

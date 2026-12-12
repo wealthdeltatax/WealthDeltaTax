@@ -29,7 +29,19 @@ ap.add_argument('--ceiling-csv')
 ap.add_argument('--workers', type=int, default=1)
 ap.add_argument('--out', default='out')
 ap.add_argument('--smoke', action='store_true')
+ap.add_argument('--expect-reproduction', action=argparse.BooleanOptionalAction, default=True, help='370c (gates inventory G22): on (the default), a mismatch with a stored number of an earlier brief stops the run, as before; off (--no-expect-reproduction), the difference is printed and the run goes on. In-run identities (a lever at 0 equals the default, and similar) always stop.')
 ARGS = ap.parse_args()
+
+
+def repro_stop(msg):
+    """370c: a stored number of an earlier brief that this run does not reproduce. Stops the run only while --expect-reproduction is on (the default); otherwise prints the difference and returns. Identity checks never call this."""
+    if ARGS.expect_reproduction:
+        sys.exit(msg)
+    print('REPRODUCTION DIFFERENCE (--no-expect-reproduction: the run goes on):', msg, flush=True)
+
+
+if __name__ == '__main__':                                                         # not when another study loads this file
+    print('370c: reproduction of stored numbers is', 'EXPECTED (a difference stops the run)' if ARGS.expect_reproduction else 'NOT EXPECTED (--no-expect-reproduction: a difference is printed and the run goes on)', flush=True)
 _argv, sys.argv = sys.argv, ['x', 'checks'] + (['--smoke'] if ARGS.smoke else [])
 
 
@@ -272,8 +284,11 @@ def checks():
         bad.append('mu_route_equivalence')
     res['commit'], res['stop'] = commit(), bad
     json.dump(res, open(f'{ARGS.out}/checks.json', 'w'), indent=1)
-    if not SM and bad:
-        sys.exit(f'294c early check: {bad} do not reproduce 286c; stop (see checks.json)')
+    inv, rep = [b for b in bad if b == 'mu_route_equivalence'], [b for b in bad if b != 'mu_route_equivalence']   # mu_route_equivalence is an in-run identity (the mu route equals the direct schedule); the others compare with 286c's stored values
+    if not SM and inv:
+        sys.exit(f'294c early check: {inv} fail an in-run identity; stop (see checks.json)')
+    if not SM and rep:
+        repro_stop(f'294c early check: {rep} do not reproduce 286c (see checks.json)')
 
 
 # ---- the grid ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------

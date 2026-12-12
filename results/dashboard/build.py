@@ -1,7 +1,7 @@
 """Build the results dashboard (brief 373c): python -I results/dashboard/build.py [--page results/dashboard/index.html]
 One static page from committed files; no model, no network, the same input gives the same bytes. Every number on the page is a cell of one of these files, copied as the file holds it:
 the pace map under the tranche levy (results/council-scenario/pace_map_tranche.csv, 359c), the fund check (fund_check_tranche.csv, 359c) and the fund cap rows (results/fund-cap-fix/fund_cap_fix.csv, 361c),
-and, from run 8 (288c): the severity of each of the 32 cases (headline.json, `severity.shortfall`, copied), the share of paths completed by year, the shortfall fan and the one-at-a-time lever ribbons (slim copies of its csv in results/dashboard/data/, made by slim.py), and the predictions table (run-record.md);
+and, from run 8 (288c): the severity of each of the 32 cases (headline.json, `severity.shortfall`, copied), the share of paths completed by year, the shortfall fan and the one-at-a-time lever ribbons (slim copies of its csv in results/dashboard/data/, made by slim.py), and the predictions table (run-record.md); and, from the 378c run, the current-system comparator (cells.csv rows of the nine taxes with no shock, and reach.csv);
 and the assumptions (the rows of model-specs/assumptions-ledger.md, with the measured differences and the completion shares at the reference point of results/ledger-sizes/sizes.json, 366c). The builder fails if a term the page uses has no glossary entry."""
 import argparse, csv, json, os, re
 
@@ -10,6 +10,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 FILES = dict(map='results/council-scenario/pace_map_tranche.csv', fund='results/council-scenario/fund_check_tranche.csv', cap='results/fund-cap-fix/fund_cap_fix.csv',
              comp='results/dashboard/data/completion.csv', fan='results/dashboard/data/shortfall_fan.csv', rib='results/dashboard/data/ribbons.csv',
              sev='results/final-run/2026-12-11-run8/headline.json', rec='results/final-run/2026-12-11-run8/run-record.md',
+             cmpc='results/current-system-comparator/run-48979981730/cells.csv', cmpr='results/current-system-comparator/run-48979981730/reach.csv',
              assume='model-specs/assumptions-ledger.md', sizes='results/ledger-sizes/sizes.json', sizes_report='results/ledger-sizes/report.md')
 START, END = '/*DATA:START*/', '/*DATA:END*/'
 SIT = {'a': '1.1% growth, net financial and pension', 'b': '2.1% growth, all four classes'}
@@ -101,7 +102,7 @@ def build(glossary=None):
     sizes_doc = json.load(open(os.path.join(ROOT, FILES['sizes']))); diffs, _ = sizes(sizes_doc)
     run = re.search(r'[Rr]un (\d{9,})', open(os.path.join(ROOT, FILES['sizes_report']), encoding='utf-8').read())
     f = [r for r in f if r['cap'] == 'off']
-    ex = dict(sev=sev_cells(FILES['sev']), pred=predictions(FILES['rec']), rib=read_csv(FILES['rib']),
+    ex = dict(cmpc=[r for r in read_csv(FILES['cmpc']) if r['unit'] == 'nine' and r['scen'] == 'none'], cmpr=read_csv(FILES['cmpr']), sev=sev_cells(FILES['sev']), pred=predictions(FILES['rec']), rib=read_csv(FILES['rib']),
               comp=rows_of(FILES['comp'], ('situation', 'x', 'levy', 'year', 'six_done_share', 'nine_done_share')),
               fan=rows_of(FILES['fan'], ('situation', 'x', 'levy', 'year', 'p10', 'p25', 'p50', 'p75', 'p90', 'p95')))
     return dict(**ex, map=m, fund=f, cap=c, assume=assumptions(FILES['assume']), glossary={k: gl[k] for k in sorted(gl) if k in set(TERMS) | set(gl)}, sit=SIT, ref=REF, banner=BANNER,

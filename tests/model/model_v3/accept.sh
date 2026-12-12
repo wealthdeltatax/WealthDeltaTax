@@ -12,8 +12,10 @@ bad += ['a null cell'] * nul(d['outputs'])
 bad += [f'run.parts is {p!r}: a partial run is refused' for p in [r.get('parts')] if p is not None]
 bad += [f'run.size is {p!r}: a rough run is refused' for p in [r.get('size')] if p is not None]
 bad += [f'run.{k} is {r.get(k)!r}' for k, ok in (('fixture', r.get('fixture') is False), ('seed', r.get('seed') == 20261118), ('paths', r['paths'] >= 1000), ('level2_paths', r.get('level2_paths', 0) >= 50),
-        ('unfilled_paths', r.get('unfilled_paths', 0) <= 0.05 * r['paths']), ('status', r['status'] == 'provisional')) if not ok]
-print('\n'.join(bad) or 'step 5: ok'); sys.exit(1 if bad else 0)
+        ('status', r['status'] == 'provisional')) if not ok]
+uf, REF = r.get('unfilled_paths', 0), 0.05   # 370c: the share of paths whose reserve does not fill by year 90 is a model result, so it is reported against the author's 5% (Q3) and never fails the run
+warn = [f'WARNING (not a failure): unfilled_paths {uf} of {r["paths"]} paths ({100 * uf / max(r["paths"], 1):.1f}%) is above the {100 * REF:.0f}% reference; the short fill window may not be a property of the central design, the author should see it'] if uf > REF * r['paths'] else []
+print('\n'.join((bad or ['step 5: ok']) + warn)); sys.exit(1 if bad else 0)
 PY
 }
 step7() { for p in 'arithmetic' 'refund.{0,40}tau|tau.{0,12}loss' 'envelope.{0,60}reset|reset.{0,30}death'; do   # R6: each convention in a module docstring and in decisions.md
