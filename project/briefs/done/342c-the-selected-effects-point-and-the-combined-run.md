@@ -1,6 +1,6 @@
 # 342: The selected-effects point and the combined run (after 288c)
 
-- **Status:** ready (S2 setup merged, PR 166; dispatch the bracket and write the change report)
+- **Status:** done (PRs 162, 166, 168)
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2
@@ -58,5 +58,5 @@ S2 setup is merged (PR 166). Dispatch `headline-selected.yml` for both sheets no
 - **Resume:** fill the sheet, `python3 project/tools/check_selected_effects.py model-specs/selected-effects-point.md --emit selected.json`, then ask code for S2.
 - **Not run:** S2; no full-size run; no `[run]`.
 - **Ran:** run 48978048272 (dispatch from main, both sheets green, ~12 minutes each; results branch `results/288c-342-48978048272`); outputs and `report.md` in `results/final-run/2026-12-12-selected-bracket/`. Result: the failure map moves modestly and not in kind (situation a ever-breach 15.86% -> 13.30% up, 17.78% adverse; situation b about 1% throughout).
-- **State:** review
+- **State:** done
 <!-- progress:end -->

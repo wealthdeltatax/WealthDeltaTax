@@ -1,8 +1,8 @@
 # 379: The accumulation and price block (does the tax erode its own base?)
 
-- **Status:** hold; released after 342c, 369r and 376r, when the author has read them
+- **Status:** hold; 342c's bracket is read (the failure map moves modestly, not in kind, at a small signed range); the author decides whether a larger stress or the block is wanted
 - **Agent:** none
-- **Needs:** 342c, 376r
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-11 (the discussion of a full equilibrium model, self-limiting taxes and real data; held to refine over time)
