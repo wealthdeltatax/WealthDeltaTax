@@ -3,7 +3,7 @@ name: headline-dry study (288c)
 run-name: ${{ inputs.by || 'code' }} 288c headline-dry study
 on:
   push:
-    branches: ['code/288-*', 'code/380-*', 'code/381-*']
+    branches: ['code/288-*', 'code/380-*']
   workflow_dispatch:
     inputs:
       by: {description: 'Role tag shown in the run name', default: 'code'}
