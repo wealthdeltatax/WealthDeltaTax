@@ -39,11 +39,24 @@ Whether the equity allocation of L is the model's A2 allocation (the agent reads
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 driver `results/fund-size/run.py` (the headline cells, the stock identity per path and decade), `tables.py`, workflow `.github/workflows/fund-size.yml`; the smoke run is started, not read.
-- **Next:** read the smoke run; then the full run (8 jobs: situations a and b x pace 5, 10, 20, 30, levies N1 to N3, 1,000 paths, 300 years); write `results/fund-size/report.md` (S1).
-- **Decisions:** one seed (20261118), 1,000 paths a cell; the decomposition is per path (P10, P50, P90 by L/GDP at year 100) so it adds exactly, with the median over paths beside it (not additive); terms are % of the GDP of the year before the decade.
-- **Gotchas:** none yet.
-- **Resume:** read the run ids in the change report; tests and studies run on Actions only.
-- **Not run:** the full study; S2 (needs 384r) and S3 (needs 364c's study).
-- **State:** underway
+- **Done:** S1: the decomposition of L's growth, `results/fund-size/report.md` (24 cells, 1,000 paths, one seed; run 48951777468, read).
+- **Next:** S2 after 384r (the size against bases and its thresholds); S3 after 364c's study.
+- **Decisions:** the decomposition is per path (P10, P50, P90 by L/GDP at year 100) so it adds exactly, with the median over paths beside it (not additive); terms are % of the GDP of the year before the decade.
+- **Gotchas:** a quote inside a single-quoted string in `tables.py` failed the first full run's tables step (study step green); fixed and rerun.
+- **Resume:** read `results/fund-size/report.md`; runs and tests are Actions only.
+- **Not run:** S2, S3.
+- **State:** review (S1)
 <!-- progress:end -->
+
+## Change report
+- Task: 383c S1, why L reaches 1,000% of GDP (the decomposition of L's growth).
+- Files changed: `results/fund-size/run.py` (driver: the headline cells, the stock identity per path and decade), `tables.py`, `report.md`, `crossings.csv`, `median_L.csv`; `.github/workflows/fund-size.yml` (study caller); this brief.
+- What is different now: L's growth is decomposed. In (a), x 10, N1 the stock fills from receipts to about 130% by year 20, then its own return (median 4.77% a year against GDP growth 1.57%) is 81% of each decade's change by year 40 and above 100% from year 91; no release exists (cap off) and the pause is 0% of path-years in years 11 to 110. Year each path reaches 100, 300 and 1,000% of GDP is tabled for all 24 cells.
+- New or changed interfaces: none (a study driver and its workflow only).
+- Acceptance criteria: each decade's contributions sum to L's change (met: per path, residual at most 7.5e-8 % of GDP over all cells); every share has its base and source (S1 shares are of the run's own GDP, the bases of S2 are not yet in: S2); no threshold chosen without a source from 384r (met: none chosen; 384r not yet done).
+- Deviations from the brief: S1 only (S2 needs 384r, S3 needs 364c's study); the decomposition is of the median statistics and three named paths, not the mean; the workflow file is outside Touches.
+- Risks / follow-ups: one seed, 1,000 paths a cell; the equity allocation of L (the brief's open question) is not read yet and S2 needs it; the first full run's tables step failed on my quote error (fixed).
+- Instruction friction: none.
+- Verification: smoke run 48949329929 (green, read); full run 48951332647 (study green, tables red, read); full run 48951777468 (all 8 jobs green, read); `check_agent_docs.py` and lane plan `--check` rc 0 locally; no local study run. Final `standard-checks` on the report commit: started, not read.
+- Overview sections likely needing an update: none until S2.
+- Commit / branch: `code/383-fund-size`, PR 154.
