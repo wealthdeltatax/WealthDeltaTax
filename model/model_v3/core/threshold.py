@@ -23,7 +23,8 @@ from __future__ import annotations
 
 import numpy as np
 
-PATHS = ('fixed', 'descending', 'triggered')
+PATHS = ('fixed', 'descending', 'triggered', 'controlled')
+CONTROL = dict(w_start=4.0, w_low=0.5, steps=6, start=1.0, r_low=20.0, r_high=40.0, lag=0, ewma=1, dwell=0, up=True, max_passes=60)   # 386c: the council's threshold control (below)
 TOL = 1e-9
 EXPONENT = {'log_linear': 1.0, 'slow_early': 0.5, 'slow_late': 2.0}
 
@@ -40,6 +41,8 @@ def phase(T, s=None):
         return np.ones(T)
     if s['path'] not in PATHS or s.get('shape', 'log_linear') not in EXPONENT:
         raise ValueError(f"threshold_path needs path in {PATHS} and shape in {tuple(EXPONENT)}, got {s!r}")
+    if s['path'] == 'controlled':
+        return ladder_phase_c(T, control(s), s.get('k'))
     if not (s['w_start'] >= 1.0 and (s['path'] == 'triggered' or s['years'] >= 1)):
         raise ValueError('threshold_path needs w_start >= 1 and years >= 1')
     if s['path'] == 'triggered':
@@ -54,6 +57,78 @@ def ladder(s):
     if n < 1 or int(s.get('dwell', 1)) < 1:
         raise ValueError('triggered threshold needs steps >= 1 and dwell >= 1')
     return np.exp(np.log(s['w_start']) * (1.0 - np.arange(n + 1) / n) ** EXPONENT[s.get('shape', 'log_linear')])
+
+
+def control(s):
+    """386c: the 'controlled' path's settings with the defaults filled in; ValueError outside the options. `w_start` the highest multiple of the end threshold (level 0), `w_low` the lowest (level `steps`), `start` the multiple at launch (snapped to the nearest level),
+    `r_low` and `r_high` the runway (years) at or under which the level rises one step (a lower threshold) and at or over which it falls one (up False: never), `lag` and `ewma` the lateness and smoothing of the runway read, `dwell` the years held after a direction change."""
+    if set(s) - set(CONTROL) - {'path', 'shape', 'k', 'raw_runway'}:
+        raise ValueError(f"threshold_path 'controlled' keys are {sorted(CONTROL)}, got {sorted(s)}")
+    c = {**CONTROL, **s}
+    whole = lambda v, lo: isinstance(v, int) and not isinstance(v, bool) and v >= lo
+    if not (whole(c['steps'], 1) and whole(c['lag'], 0) and whole(c['ewma'], 1) and whole(c['dwell'], 0) and whole(c['max_passes'], 1) and isinstance(c['up'], bool)):
+        raise ValueError(f"threshold_path 'controlled': steps, ewma and max_passes at least one, lag and dwell not negative (whole numbers), up true or false: {c!r}")
+    if not (c['w_low'] > 0 and c['w_low'] <= c['start'] <= c['w_start'] and 0 < c['r_low'] < c['r_high']):
+        raise ValueError(f"threshold_path 'controlled': 0 < w_low <= start <= w_start and 0 < r_low < r_high: {c!r}")
+    return c
+
+
+def ladder_c(c):
+    """(steps + 1,) the multiples of the end threshold at each level of the controlled ladder: ln w_i = ln w_low + (ln w_start - ln w_low) (1 - i / steps); level 0 the highest threshold."""
+    n = c['steps']
+    return np.exp(np.log(c['w_low']) + (np.log(c['w_start']) - np.log(c['w_low'])) * (1.0 - np.arange(n + 1) / n))
+
+
+def start_level(c):
+    """The ladder's level nearest `start` (in logs)."""
+    return int(np.abs(np.log(ladder_c(c)) - np.log(c['start'])).argmin())
+
+
+def control_levels(raw, started, c):
+    """386c: the levels k (T, P) the control gives on the observed runway `raw` (T, P: the pace control's unlagged runway) and `started` (T, P: the cuts have begun). The level of year t reads only the series through year t - 1 (the walk comes before the year's waterfall),
+    `lag` years late, smoothed (EWMA of length `ewma`), and only once the cuts have started; before it the level is the start level. A smoothed runway at or under `r_low` lowers the threshold one step (level + 1), at or over `r_high` raises it one (level - 1, if `up`),
+    between them it holds; a move in the direction against the last move is a direction change and the level is then held `dwell` years. Returns (k, pending): `pending` (T, P) the move the rule wanted after the ladder's ends (-1, 0, 1), a year with one is not at rest."""
+    T, P = raw.shape
+    n, a = c['steps'], 2.0 / (c['ewma'] + 1.0)
+    cur, sm, have = np.full(P, start_level(c)), np.zeros(P), np.zeros(P, bool)
+    last_dir, last_change = np.zeros(P, int), np.full(P, -10 ** 6)
+    k, pending = np.zeros((T, P), int), np.zeros((T, P), int)
+    k[0] = cur
+    for t in range(1, T):
+        i = t - 1 - c['lag']
+        live = started[t - 1] & (i >= 0)
+        seen = raw[max(i, 0)]
+        sm = np.where(live & ~have, seen, np.where(live, sm + a * (seen - sm), sm))
+        have = have | live
+        want = np.where(live, np.where(sm <= c['r_low'], 1, np.where(sm >= c['r_high'], -1 if c['up'] else 0, 0)), 0)
+        want = np.where((cur + want < 0) | (cur + want > n), 0, want)
+        pending[t] = want
+        go = np.where((want != 0) & (t - last_change <= c['dwell']), 0, want)
+        flip = (go != 0) & (last_dir != 0) & (go != last_dir)
+        last_change, last_dir = np.where(flip, t, last_change), np.where(go != 0, go, last_dir)
+        cur = cur + go
+        k[t] = cur
+    return k, pending
+
+
+def stable_years(ok, lvl, w=10):
+    """(stable, settled) (P,) 1-based years, 0 right-censored (the rule of council.Control.stable_year): `ok` (T, P) a year at rest, `lvl` (T, P) the joint level (pace and threshold). Stable from T: w consecutive years from T, one level, ok. Settled from T: ok and one level in every year to the horizon, at least w years of it."""
+    T, P = ok.shape
+    run, stable = np.zeros(P, int), np.zeros(P, int)
+    for t in range(T):
+        same = ok[t] & ok[t - 1] & (lvl[t] == lvl[t - 1]) if t > 0 else np.zeros(P, bool)
+        run = np.where(same, run + 1, np.where(ok[t], 1, 0))
+        stable = np.where((stable == 0) & (run >= w), t + 2 - w, stable)
+    bad = ~ok
+    bad[:-1] |= lvl[1:] != lvl[:-1]
+    last = np.where(bad.any(axis=0), T - 1 - bad[::-1].argmax(axis=0), -1)
+    return stable, np.where(last + 2 <= T - w + 1, last + 2, 0)
+
+
+def ladder_phase_c(T, c, k=None):
+    """(T,) the start level's multiple in every year when the setting holds no levels, else (T, P) the ladder at the path's level."""
+    lad = ladder_c(c)
+    return np.full(T, lad[start_level(c)]) if k is None else lad[np.asarray(k)]
 
 
 def ladder_phase(T, s):
