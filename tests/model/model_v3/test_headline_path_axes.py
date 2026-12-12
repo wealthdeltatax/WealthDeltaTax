@@ -65,3 +65,31 @@ def test_no_breach_is_zero_not_never():
     s = dict(shortfall_pct_gdp=np.zeros((300, 3)), political_failure=np.zeros((300, 3)), refund_peak=np.zeros((300, 3)))
     a = ns['path_axes'](s, dict(minrw50=np.full(3, 999.0)))
     assert not a['first_breach_year'].any() and not a['years_in_breach'].any() and not a['longest_spell_years'].any()
+
+
+def _printer():
+    """388c: the printer's own reader of paths.csv (`axes_from_paths` of results/headline/dry_tables.py), loaded the same way."""
+    src = Path(__file__).resolve().parents[3] / 'results' / 'headline' / 'dry_tables.py'
+    tree = ast.parse(src.read_text(encoding='utf-8'))
+    keep = [n for n in tree.body if (isinstance(n, ast.FunctionDef) and n.name == 'axes_from_paths') or (isinstance(n, ast.Assign) and any(getattr(t, 'id', '') in ('AXN', 'BANDS') for t in n.targets))]
+    ns = {'H': {'horizon': 300}}
+    exec(compile(ast.Module(keep, []), str(src), 'exec'), ns)
+    return ns
+
+
+def test_the_printer_reads_paths_csv_to_the_same_shares_as_the_run():
+    run, pr = _load(), _printer()
+    s, t = _case()
+    rows = run['path_rows'](dict(run='r', brief='388c', commit='c'), 'a', 10.0, 'N1', s, t)
+    dicts = [dict(zip(run['PATH_HDR'], r)) for r in rows]                                   # what csv.DictReader gives: the cells as text
+    dicts = [{k: str(v) for k, v in d.items()} for d in dicts]
+    got, want = pr['axes_from_paths'](dicts), run['axes_from_rows'](rows)
+    assert abs(got['paths_with_breach'] - want['paths_with_breach']) < 1e-9
+    for k in ('severity', 'persistence', 'runway'):
+        assert set(got[k]) == set(want[k]) and all(abs(got[k][n] - want[k][n]) < 1e-9 for n in want[k])
+
+
+def test_the_printer_prints_no_axes_and_does_not_fall_back_to_the_old_flag():
+    src = Path(__file__).resolve().parents[3] / 'results' / 'headline' / 'dry_tables.py'
+    text = src.read_text(encoding='utf-8')
+    assert "h.get('axes')" in text and "g.get('axes')" in text and 'no axes in this run' in text and 'h[\'axes\']' not in text

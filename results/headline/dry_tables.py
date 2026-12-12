@@ -18,7 +18,47 @@ def axes_tables(ax):
         out += [f'| {ttl} | ' + ' | '.join(AXN[k]) + ' |', '|---|' + '---:|' * len(AXN[k]), '| share of all paths % | ' + ' | '.join(pc(ax[k][n]) for n in AXN[k]) + ' |', '']
     return out
 
-md = [f"# 288c: the headline run: tables", '', f'Labels (370c): a completion not reached by the horizon is "not by year {H["horizon"]}", not "never"; the failure flags at 1e-9 of GDP are "numerical, not material" (the tiers above 0.01% and 0.1% of GDP are in section 2b).', '', f"Run `{H['run']}`, brief {H['brief']}, commit `{H['commit']}`, mode {H['mode']}, {H['paths']} paths in chunks of {H['chunk']}, {H['horizon']} years, point seed {H['seeds'][0]}; ribbons and cube pooled over seeds {H['seeds']}. "
+
+NOAX = 'No axes for {w}: this run predates the axes (342c) and its files do not hold them. The retired flags are not read in their place; a run from the current branch writes the axes (and `paths.csv` at the reference point).'
+BANDS = dict(severity=((0, 5), (5, 10), (10, 20), (20, 1e9)), persistence=((1, 10), (10, 50), (50, 100), (100, 1e9)), runway=((30, 1e9), (20, 30), (10, 20), (5, 10), (0, 5)))          # the edges of run.py's AX_SEV, AX_PER and AX_RUN
+
+
+def axes_block(ax, where):
+    return [NOAX.format(w=where), ''] if not ax else axes_tables(ax)
+
+
+def axes_from_paths(rows):
+    """388c: the same shares as `axes` of the run, from the per-path rows of paths.csv (one situation): severity and persistence among paths with a breach, the rest never breach."""
+    n = len(rows)
+    mg, yb, rw = [float(r['max_gap_pct_gdp']) for r in rows], [int(float(r['years_in_breach'])) for r in rows], [float(r['lowest_runway_from_year_50']) for r in rows]
+    hit = [y > 0 for y in yb]
+    sh = lambda ok: sum(1 for i in range(n) if ok(i)) / n
+    ax = dict(horizon=H['horizon'], breach_threshold_pct_gdp=0.01, paths_with_breach=sh(lambda i: hit[i]), never_breach=sh(lambda i: not hit[i]))
+    for k, v in (('severity', mg), ('persistence', yb)):
+        ax[k] = {n_: sh(lambda i, lo=lo, hi=hi: hit[i] and lo <= v[i] < hi) for n_, (lo, hi) in zip(AXN[k], BANDS[k])}
+    ax['runway'] = {n_: sh(lambda i, lo=lo, hi=hi: lo <= rw[i] < hi) for n_, (lo, hi) in zip(AXN['runway'], BANDS['runway'])}
+    return ax
+
+
+import os
+PATHS = list(csv.DictReader(open(f'{D}/paths.csv', encoding='utf-8'))) if os.path.exists(f'{D}/paths.csv') else None
+
+
+def paths_block(sit, ax):
+    """The reference point read from paths.csv (every path), checked against the run's own `axes`; says so when the file is absent."""
+    if PATHS is None:
+        return [f'`paths.csv` is not in this folder: the reference point is read from `axes` of `headline.json` only.', '']
+    rows = [r for r in PATHS if r['situation'] == sit]
+    if not rows:
+        return [f'`paths.csv` has no rows for situation {sit}.', '']
+    got = axes_from_paths(rows)
+    same = 'the same as `axes` of `headline.json`' if ax and all(abs(got[k][n] - ax[k][n]) < 1e-9 for k in ('severity', 'persistence', 'runway') for n in AXN[k]) and abs(got['paths_with_breach'] - ax['paths_with_breach']) < 1e-9 else 'NOT the same as `axes` of `headline.json`' if ax else 'not compared (no `axes` in `headline.json`)'
+    yb = sorted(int(float(r['years_in_breach'])) for r in rows if int(float(r['years_in_breach'])) > 0)
+    fb = sorted(int(float(r['first_breach_year'])) for r in rows if int(float(r['years_in_breach'])) > 0)
+    med = lambda v: 'n/a' if not v else f'{v[len(v) // 2]}'
+    return [f'Reference point read from `paths.csv` ({len(rows)} paths, x {rows[0]["x"]}, levy {rows[0]["levy"]}): {same}. Among paths with a breach: median first breach year {med(fb)}, median years in breach {med(yb)}. The columns for the retired flags in `paths.csv` are numerical diagnostics, not read here.', ''] + axes_tables(got) + ['']
+
+md = [f"# 288c: the headline run: tables", '', f'Labels (370c): a completion not reached by the horizon is "not by year {H["horizon"]}", not "never"; the failure flags at 1e-9 of GDP are "numerical, not material" (the tiers above 0.01% and 0.1% of GDP are in section 2c).', '', f"Run `{H['run']}`, brief {H['brief']}, commit `{H['commit']}`, mode {H['mode']}, {H['paths']} paths in chunks of {H['chunk']}, {H['horizon']} years, point seed {H['seeds'][0]}; ribbons and cube pooled over seeds {H['seeds']}. "
       f"Gaps (lever not merged): {I['gaps']}. Cells that failed: {H['failed'] or 'none'}. Ribbons are a range across the grid, not a probability.", '']
 for s in ('a', 'b'):
     h = H['point'][s]
@@ -33,7 +73,7 @@ for s in ('a', 'b'):
         md += ['', 'Completion time, two counts: **calendar years from launch** (the table above) and years from the start of replacement (the count of 359c and 366c); first replacement year, median: ' + f(fs_['first_replacement_year_median']) + f"; started {pc(fs_['started_share'])}% of paths.", '',
                '| | from launch, median | from the start of replacement: median (P10 to P90) | ' + NB + ', % |', '|---|---:|---|---:|']
         md += [f"| {nm} | {f(h[g]['median'])} | {f(fs_[g]['median'])} ({f(fs_[g]['p10'])} to {f(fs_[g]['p90'])}) | {pc(fs_[g]['never'])} |" for g, nm in (('six', 'the six'), ('nine', 'the nine'))]
-    md += ['', '### 2. The three axes of failure', ''] + axes_tables(h['axes']) + ['', '### 2b. The marks: the retired flags are numerical diagnostics (the axes above are the reading)', '', f"Paths with an unpaid refund (any year above 1e-9, numerical, not material): {pc(r['paths_with_unpaid'])}%; total to date at the end, median {f(r['total_median'], 3)}% of GDP; peak median {f(r['peak_median'], 3)}, maximum {f(r['peak_max'], 3)}; paths with political failure (any year above 1e-9 of GDP, numerical, not material; the materiality tiers are in section 2b): {pc(h['political_failure_share'])}%.", '',
+    md += ['', '### 2. The three axes of failure', ''] + axes_block(h.get('axes'), 'situation ' + s) + paths_block(s, h.get('axes')) + ['', '### 2b. The marks: the retired flags are numerical diagnostics (the axes above are the reading)', '', f"Paths with an unpaid refund (any year above 1e-9, numerical, not material): {pc(r['paths_with_unpaid'])}%; total to date at the end, median {f(r['total_median'], 3)}% of GDP; peak median {f(r['peak_median'], 3)}, maximum {f(r['peak_max'], 3)}; paths with political failure (any year above 1e-9 of GDP, numerical, not material; the materiality tiers are in section 2c): {pc(h['political_failure_share'])}%.", '',
            '### 3. Payers, net WDT and the bloc by decade (mean over paths)', '', '| decade ending | payers | net WDT % GDP | bloc | half | maj50 |', '|---:|---:|---:|---:|---:|---:|']
     md += [f"| {d} | {f(v['payer_share'], 3)} | {f(v['net_wdt_pct_gdp'], 2)} | {f(v['bloc'], 3)} | {f(v['half'], 3)} | {f(v['maj50'], 3)} |" for d, v in h['by_decade'].items()]
     md.append('')
@@ -49,7 +89,7 @@ def sev_rows(key, g):
     return out
 
 
-md += ['## 2b. Severity: how bad, beside how often (the point run, then the grid)', '',
+md += ['## 2c. Severity tiers: how bad, beside how often (not the ruled bands; the tiers above 1e-9, 0.01% and 0.1% of GDP; the point run, then the grid)', '',
        'Gap in % of GDP unless the column says pounds (the run\'s own GDP path, real pounds a year). Tiers: paths whose maximum is above 1e-9 ("numerical, not material"), above 0.01% of GDP, above 0.1% of GDP. A path with no breach has its first-breach year at the horizon (censored, never "never"). Gap-years and spell: among affected paths only (median / P90). Maximum: median / P90 / P95 across paths. Expected shortfall: mean of the maximum over the worst 5% of paths.', '',
        '| case | measure | paths with a breach % | first breach year, median (P10 to P90) | maximum gap % GDP (P50 / P90 / P95) | maximum gap, pounds (P50 / P90 / P95) | expected shortfall 5% | gap-years | longest spell | cumulative % GDP-years (P50 / P90) | tiers % (1e-9 / 0.01% / 0.1%) |', '|---|---|---:|---|---|---|---:|---|---|---|---|']
 for s_ in ('a', 'b'):
@@ -75,7 +115,10 @@ md += ['', '## 0a. The three axes of failure, every case (shares of all paths %;
        '| situation | x | levy | breach | sev under 5 | 5 to 10 | 10 to 20 | 20 or more | pers 1 to 9 | 10 to 49 | 50 to 99 | 100 or more | runway 30 or more | 20 to 30 | 10 to 20 | 5 to 10 | under 5 |', '|---|---:|---|' + '---:|' * 14]
 for key, g in H['grid'].items():
     sit_, x_, lev_ = key.split('|')
-    ax = g['axes']
+    ax = g.get('axes')
+    if not ax:
+        md.append(f'| {sit_} | {x_} | {lev_} | no axes in this run |' + ' |' * 14)
+        continue
     md.append(f'| {sit_} | {x_} | {lev_} | {pc(ax["paths_with_breach"])} | ' + ' | '.join(pc(ax[k][n]) for k in ('severity', 'persistence', 'runway') for n in AXN[k]) + ' |')
 md += ['', '## 0b. Acceptance checks of the run', '', '```', json.dumps(I['acceptance'], indent=1, default=str), '```', '']
 rows = list(csv.DictReader(open(f'{D}/ribbons.csv', encoding='utf-8')))
