@@ -1,6 +1,6 @@
 # 383: Why L reaches 1,000% of GDP, and what a fund of that size means
 
-- **Status:** ready (priority set by the author and the guru, 2026-12-12): first for agent 3
+- **Status:** underway (priority set by the author and the guru, 2026-12-12): first for agent 3
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3
@@ -39,11 +39,11 @@ Whether the equity allocation of L is the model's A2 allocation (the agent reads
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1: the decomposition of L's growth (a report)
-- **Decisions:** none.
-- **Gotchas:** none.
-- **Resume:** none.
-- **Not run:** everything.
-- **State:** hold
+- **Done:** S1 driver `results/fund-size/run.py` (the headline cells, the stock identity per path and decade), `tables.py`, workflow `.github/workflows/fund-size.yml`; the smoke run is started, not read.
+- **Next:** read the smoke run; then the full run (8 jobs: situations a and b x pace 5, 10, 20, 30, levies N1 to N3, 1,000 paths, 300 years); write `results/fund-size/report.md` (S1).
+- **Decisions:** one seed (20261118), 1,000 paths a cell; the decomposition is per path (P10, P50, P90 by L/GDP at year 100) so it adds exactly, with the median over paths beside it (not additive); terms are % of the GDP of the year before the decade.
+- **Gotchas:** none yet.
+- **Resume:** read the run ids in the change report; tests and studies run on Actions only.
+- **Not run:** the full study; S2 (needs 384r) and S3 (needs 364c's study).
+- **State:** underway
 <!-- progress:end -->
