@@ -1,6 +1,6 @@
 # 370: Pass-or-fail hygiene: report, do not fail, where a check asserts a result
 
-- **Status:** ready (S1 merged, PR 169; S2: apply the three failure axes, needs a run-output change in the headline driver; agent 2 resumes when it has tokens)
+- **Status:** done
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1
@@ -46,7 +46,7 @@ None.
 - **Gotchas:** an existing `tests/model/model_v3/test_headline_paths.py` (221c) is a different test, so the new one is `test_headline_path_axes.py`. `model-specs/metrics.md` is generated, not hand-edited.
 - **Resume:** none.
 - **Not run:** no headline run and no printer run (the data files are on a results branch; the dry-run folder has no `headline.json`); `py_compile` of the touched files; the new test's logic was checked on synthetic arrays only; the test itself and `standard-checks` ran on Actions: PR 172, run 49003719498, success (read). The headline run and printer are still unrun; the next headline run is their first test.
-- **State:** S1 done; S2 built, for the author
+- **State:** done
 <!-- progress:end -->
 
 ## Change report

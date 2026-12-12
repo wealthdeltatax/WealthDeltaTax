@@ -1,6 +1,6 @@
 # 364: The proactive council: one signed pace control, swept, beside the unreactive baseline
 
-- **Status:** ready (S1 and S2 merged, PR 160; S3: read the study, the timing check, the report)
+- **Status:** done
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3
@@ -72,7 +72,7 @@ S1 and S2 are merged (PR 160). The design note `results/proactive-council/design
 - **Gotchas:** first study run read identical to unreactive (control on a class the run never builds); decode a two-stage log per stage.
 - **Resume:** none.
 - **Not run:** `standard-checks` on the final pull request and a second `timing-check` (council.py changed after the first; trivial), both started, not read.
-- **State:** done, pull request open, checks not read
+- **State:** done
 <!-- progress:end -->
 
 ### Change report

@@ -2,6 +2,9 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-12 (night): 364c, 370c and 387c retired; 383c and 386c released
+PRs 170, 172 and 171 merged. 364c: the proactive council study (no setting chosen): failure falls to at most 1.4% at lag 3 in all 24 cells against up to 82% unreactive; at (a) x 20 and x 30 a third to two thirds of reversing paths have not settled by year 300; dwell of 5 years halves level changes. 370c: the headline run writes `paths.csv` with the three failure axes at the reference point and labels the old flags as diagnostics; its printers are unrun until the next headline run. 387c: `decode_read.py` per job, `timing-check` in its own concurrency group, a numerics line from the shared workflow, a peak-memory line. 383c (S3 addendum) and 386c (threshold as second control, reversible) are ready. 378c stays open: the author asked for a rerun at the real 30.96% series.
+
 ## 2026-12-12 (evening): 370c S1 and 378c S2 merged; both briefs stay open
 PR 169 (370c S1: step 5 warns, `--expect-reproduction`, headline labels) and PR 167 (378c S2: paired run at the real ranges, wealth-reach table, dashboard Comparator view) merged. 370c stays open for S2 (the three failure axes need a per-path years-in-breach and lowest-runway output in the headline run). 378c stays open: the author ruled the real 30.96% series is the headline basis, the merged run is on the old vintage; the report's computed sensitivity says the vintage moves the erosion by under 0.1 pp, so a rerun is for the author to ask for or waive.
 

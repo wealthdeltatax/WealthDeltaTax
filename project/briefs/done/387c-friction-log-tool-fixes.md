@@ -1,6 +1,6 @@
 # 387: Friction-log tool fixes (decode per job, timing-check group, numerics path, memory line)
 
-- **Status:** ready (written 2026-12-12 from the friction log; no agent yet)
+- **Status:** done
 - **Agent:** none
 - **Needs:** none
 - **Length:** 1
@@ -42,5 +42,5 @@ None.
 - **Gotchas:** the memory figure of a forked worker includes what the parent held at the fork (an upper bound for the job).
 - **Resume:** none.
 - **Not run:** no full-size run; no `[run]`.
-- **State:** review
+- **State:** done
 <!-- progress:end -->

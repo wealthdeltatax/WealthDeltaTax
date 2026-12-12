@@ -1,8 +1,8 @@
 # 383: Why L reaches 1,000% of GDP, and what a fund of that size means
 
-- **Status:** hold; S1 and S2 merged (PRs 154, 158); S3 is the response addendum after 364c's study
+- **Status:** ready; S1 and S2 merged (PRs 154, 158); S3 is the response addendum on 364c's merged study (the author released it 2026-12-12)
 - **Agent:** 3
-- **Needs:** 364c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-12 (the 288c read)

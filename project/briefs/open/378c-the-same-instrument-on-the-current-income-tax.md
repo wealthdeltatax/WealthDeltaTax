@@ -1,6 +1,6 @@
 # 378: The same instrument on the current income tax (does it erode too?)
 
-- **Status:** review: S1 to S3 done (PR 167)
+- **Status:** ready; S1 to S3 merged (PR 167); S4: rerun the pair on the real 30.96% series as headline (author ruling 2026-12-12), old 31.46% as the sensitivity, regenerate report and the dashboard Comparator view
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3

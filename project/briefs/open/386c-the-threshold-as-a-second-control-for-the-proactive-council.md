@@ -1,8 +1,8 @@
 # 386: The threshold as a second control for the proactive council
 
-- **Status:** hold; after 364c S2 (the signed pace lever) is merged
+- **Status:** ready; 364c is merged (the author released it 2026-12-12); S1 with the threshold reversible
 - **Agent:** 6
-- **Needs:** 364c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-12 (the exemption-threshold discussion; the author's answers 1 to 4)
