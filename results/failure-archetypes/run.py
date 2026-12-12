@@ -121,7 +121,9 @@ def job(item):
         raw, hk, ctx0, th2, _ = hr.run_cell(c, hr.SEEDS[0], a, a + n)
         ft, chk = features(raw, hk)
     except Exception as e:                                       # a cell the model cannot build is reported with its reason, not hidden
+        import traceback
         print('FAILED', item, repr(e)[:300], flush=True)
+        traceback.print_exc()
         return item, None, repr(e)[:300]
     print('done', kind, sit, x, lev, a, f'{time.time() - t0:.0f} s', flush=True)
     return item, ft, chk
