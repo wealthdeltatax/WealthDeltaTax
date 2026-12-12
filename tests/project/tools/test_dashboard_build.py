@@ -59,7 +59,7 @@ def test_every_number_in_the_data_is_a_cell_of_its_file(built):
     assert "byyear" not in d
     off = sizes["cells"]["a|N10 payer loss off"]; dflt = sizes["cells"]["a|default"]
     row = next(q for q in d["diffs"] if q["label"] == "N10 payer loss off")
-    assert row["d"]["a"][0] == ["political failure, pt", round((off["political_failure_share"] - dflt["political_failure_share"]) * 100, 1)]
+    assert row["d"]["a"][0] == ["political failure flag, pt (numerical diagnostic)", round((off["political_failure_share"] - dflt["political_failure_share"]) * 100, 1)]
 
 
 def test_every_ledger_row_is_on_the_page(built):
@@ -78,9 +78,9 @@ def test_no_old_view_or_study_tab_remains(built):
     assert not (DASH / "screenshots").exists() or not list((DASH / "screenshots").glob("258c-*"))
 
 
-def test_eight_views_and_the_banner(built):
+def test_nine_views_and_the_banner(built):
     text = built.read_text(encoding="utf-8")
-    for v in ("Map", "Completion", "Shortfall", "Fund and borrowing", "Cap and levers", "Comparator", "Threshold", "Assumptions"):
+    for v in ("Map", "Completion", "Shortfall", "Fund and borrowing", "Cap and levers", "Comparator", "Threshold", "Failure axes", "Assumptions"):
         assert f"['{v}'," in text
     assert "not a forecast" in text and "No pace x or net levy N is chosen" in text
 
@@ -163,3 +163,33 @@ def test_threshold_view_rows_are_cells_of_the_385c_grid(built):
     for r in d["thr"]:
         assert {k: v for k, v in r.items() if k != "_i"} == {k: src[r["_i"]][k] for k in db.THRCOLS}      # the cells as the file holds them
     assert [p for p, _ in d["thrpaths"]] == ["fixed", "10m_20y_log_linear", "10m_50y_log_linear", "10m_100y_log_linear", "10m_200y_log_linear"]
+
+
+def test_axes_are_read_as_the_file_holds_them_and_a_case_without_axes_says_so(tmp_path):
+    ax = {"horizon": 300, "paths_with_breach": 0.5, "never_breach": 0.5, "severity": {"under 5": 0.25}, "persistence": {"1 to 9": 0.1}, "runway": {"30 or more": 0.9}}
+    f = tmp_path / "headline.json"
+    f.write_text(json.dumps({"grid": {"a|10|N1": {"axes": ax}, "b|10|N1": {}}}), encoding="utf-8")
+    got = db.axes_cells(str(f))
+    assert got == {"a|10|N1": ax, "b|10|N1": None}                                          # no axes: None, never a fallback to a flag
+    assert "No axes for this case" in db.AXES_NOTE and "not shown in their place" in db.AXES_NOTE
+
+
+def test_the_committed_run_holds_no_axes_so_the_page_says_so(built):
+    d = data_of(built)
+    src = json.loads((ROOT / db.FILES["sev"]).read_text(encoding="utf-8"))["grid"]
+    assert d["axes"] == {k: g.get("axes") for k, g in src.items()} and set(d["axes"]) == set(d["sev"])
+    assert d["axes_note"] == db.AXES_NOTE
+
+
+def test_no_view_reads_an_old_flag_as_a_verdict(built):
+    text = built.read_text(encoding="utf-8")
+    code, data = text[text.index(db.END):], text[:text.index(db.END)]
+    for verdict in ("Political failure is 100%", "the cap fails", "Failure is read as", "Never</span>", "'Never')", "<th>Political %</th>", "<th>Political failure, %</th>"):
+        assert verdict not in code, verdict
+    d = data_of(built)
+    labels = [l for _, l in d["detail"]] + [l for _, l in d["fundmap"]]
+    for l in labels:
+        assert "never finish" not in l
+        if "failure" in l:
+            assert "numerical diagnostic" in l, l                                           # a flag column is only a labelled diagnostic
+    assert all(t in d["glossary"] for t in ("breach", "severity", "persistence", "runway"))

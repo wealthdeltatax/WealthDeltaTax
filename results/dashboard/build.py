@@ -15,15 +15,15 @@ FILES = dict(map='results/council-scenario/pace_map_tranche.csv', fund='results/
 START, END = '/*DATA:START*/', '/*DATA:END*/'
 SIT = {'a': '1.1% growth, net financial and pension', 'b': '2.1% growth, all four classes'}
 REF = dict(x=10, n=1)                                                       # the reference point of 359c and 288c's point
-DETAIL = (('six median (P10-P90)', 'six, median years (p10-p90)'), ('six never %', 'six never finish, % of paths'), ('nine median (P10-P90)', 'nine, median years (p10-p90)'),
-          ('nine never %', 'nine never finish, % of paths'), ('political fail %', 'political failure, % of paths'), ('fund fail %', 'fund failure, % of paths'), ('unpaid refund %', 'unpaid refund, % of paths'),
+DETAIL = (('six median (P10-P90)', 'six, median years (p10-p90)'), ('six never %', 'six not complete by the horizon, % of paths'), ('nine median (P10-P90)', 'nine, median years (p10-p90)'),
+          ('nine never %', 'nine not complete by the horizon, % of paths'), ('political fail %', 'political failure flag, % of paths (numerical diagnostic, 1e-9)'), ('fund fail %', 'fund failure flag, % of paths (numerical diagnostic, 1e-9)'), ('unpaid refund %', 'unpaid refund, % of paths'),
           ('gov draw: paths %', 'government draw, % of paths'), ('peak yr', 'peak claim, year'), ('peak claim % GDP', 'peak claim, % of GDP'), ('total, sum of yearly % GDP', 'total claim, sum of yearly % of GDP'),
           ('payer share y30 %', 'payer share at year 30, %'))
-FUNDMAP = (('fund fail %', 'fund failure, % of paths (flag at the tolerance)'), ('unpaid refund %', 'unpaid refund, % of paths'), ('gov draw: paths %', 'government draw, % of paths'),
+FUNDMAP = (('fund fail %', 'fund failure flag, % of paths (numerical diagnostic, 1e-9)'), ('unpaid refund %', 'unpaid refund, % of paths'), ('gov draw: paths %', 'government draw, % of paths'),
            ('peak yr', 'peak claim, year'), ('peak claim % GDP', 'peak claim, % of GDP'), ('total, sum of yearly % GDP', 'total claim, sum of yearly % of GDP'))
 BANNER = ('A map of the space, not a forecast. It shows where and how the fund and the replacement fail under a council that never reacts, as shares of paths and, from run 8 (288c), as sizes. '
           'Behavioural effects are not estimated (all set to zero). No pace x or net levy N is chosen. Years past about 100 are a mechanical extrapolation.')
-TERMS = ('x', 'N', 'six', 'all nine', 'political failure', 'fund failure', 'unpaid refund', 'never finish', 'gov draw', 'median', 'p10', 'p90', 'L', 'numerical flag', 'cap', 'replace', 'replace_safe', 'rebate')
+TERMS = ('breach', 'severity', 'persistence', 'runway', 'x', 'N', 'six', 'all nine', 'political failure', 'fund failure', 'unpaid refund', 'never finish', 'gov draw', 'median', 'p10', 'p90', 'L', 'numerical flag', 'cap', 'replace', 'replace_safe', 'rebate')
 
 
 def read_csv(rel):
@@ -35,6 +35,16 @@ def sev_cells(rel):
     """The `severity.shortfall` block of every case of the run 8 headline, as the file holds it, keyed 'situation|x|levy'."""
     g = json.load(open(os.path.join(ROOT, rel), encoding='utf-8'))['grid']
     return {k: g[k]['severity']['shortfall'] for k in sorted(g)}
+
+
+def axes_cells(rel):
+    """388c: the `axes` block of every case of the headline file (the three failure axes of 382c, shares of paths), as the file holds it, keyed 'situation|x|levy'; None for a case that has none (a run before 342c)."""
+    g = json.load(open(os.path.join(ROOT, rel), encoding='utf-8'))['grid']
+    return {k: g[k].get('axes') for k in sorted(g)}
+
+
+AXES_NOTE = ('No axes for this case: the committed headline run (run 8, 288c) was made before the axes (342c) and its file does not hold them. The old flags are not shown in their place. '
+             'The run that follows this branch (392c) writes the axes, and this view then reads them from the same file.')
 
 
 def predictions(rel):
@@ -69,8 +79,8 @@ THRCOLS = ('block', 'situation', 'x', 'levy', 'end_gbp', 'path', 'paths', 'breac
 THRMEAS = (('breach_pct', 'paths with any shortfall year, %'), ('sev_S4_20plus_pct', 'largest annual gap 20% of GDP or more, % of paths'), ('per_P4_100plus_pct', '100 or more years in breach, % of paths'),
            ('L100_pct_gdp_median', 'long reserve L at year 100, median, % of GDP'), ('maj50_never_pct', 'households at half the benchmark never reached, % of paths'), ('six_median', 'six, median years'))
 THRPATHS = (('fixed', 'fixed'), ('10m_20y_log_linear', '20 years'), ('10m_50y_log_linear', '50 years'), ('10m_100y_log_linear', '100 years'), ('10m_200y_log_linear', '200 years'))
-MEAS = (('political_failure_share', 'political failure, pt', 100), ('borrowing_paths', 'paths with borrowing, pt', 100), ('payer_share_y30', 'payer share at year 30, pt', 100))
-CELL = (('six', 'median', 'six median year'), ('nine', 'median', 'nine median year'), ('nine', 'never', 'nine never finish, pt'))
+MEAS = (('political_failure_share', 'political failure flag, pt (numerical diagnostic)', 100), ('borrowing_paths', 'paths with borrowing, pt', 100), ('payer_share_y30', 'payer share at year 30, pt', 100))
+CELL = (('six', 'median', 'six median year'), ('nine', 'median', 'nine median year'), ('nine', 'never', 'nine not complete by the horizon, pt'))
 
 
 def sizes(doc):
@@ -106,7 +116,7 @@ def build(glossary=None):
     sizes_doc = json.load(open(os.path.join(ROOT, FILES['sizes']))); diffs, _ = sizes(sizes_doc)
     run = re.search(r'[Rr]un (\d{9,})', open(os.path.join(ROOT, FILES['sizes_report']), encoding='utf-8').read())
     f = [r for r in f if r['cap'] == 'off']
-    ex = dict(cmpc=[r for r in read_csv(FILES['cmpc']) if r['unit'] == 'nine' and r['scen'] == 'none'], cmpr=read_csv(FILES['cmpr']), sev=sev_cells(FILES['sev']), pred=predictions(FILES['rec']), rib=read_csv(FILES['rib']),
+    ex = dict(cmpc=[r for r in read_csv(FILES['cmpc']) if r['unit'] == 'nine' and r['scen'] == 'none'], cmpr=read_csv(FILES['cmpr']), sev=sev_cells(FILES['sev']), axes=axes_cells(FILES['sev']), axes_note=AXES_NOTE, pred=predictions(FILES['rec']), rib=read_csv(FILES['rib']),
               comp=rows_of(FILES['comp'], ('situation', 'x', 'levy', 'year', 'six_done_share', 'nine_done_share')),
               fan=rows_of(FILES['fan'], ('situation', 'x', 'levy', 'year', 'p10', 'p25', 'p50', 'p75', 'p90', 'p95')))
     ex['thr'] = [{k: r[k] for k in THRCOLS + ('_i',)} for r in read_csv(FILES['thr']) if r['block'] in ('A', 'D')]

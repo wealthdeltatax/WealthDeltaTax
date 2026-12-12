@@ -14,6 +14,11 @@
   "name": "all nine taxes",
   "ref": "model-specs/swf-redesign.md section 6"
  },
+ "breach": {
+  "definition": "A year in which the replaced revenue is not raised by more than 0.01% of GDP. A path is in breach when it has at least one such year. Spells that start late are cut off at the horizon (censored).",
+  "name": "breach",
+  "ref": "results/failure-archetypes/report.md"
+ },
  "cap": {
   "definition": "A multiple c of the fund target above which the surplus is released: to faster cuts (replace, replace_safe) or back to the payers (rebate). Off in the headline.",
   "name": "fund cap",
@@ -40,12 +45,12 @@
   "ref": "results/council-scenario/pace-map-tranche.md"
  },
  "never finish": {
-  "definition": "Share of paths that have not replaced the taxes by the horizon (year 300). It is not complete by year 300, not never: the horizon cuts the path off.",
-  "name": "never finish",
+  "definition": "Share of paths that have not replaced the taxes by the horizon (year 300). A completion share, not a failure verdict: the horizon cuts the path off.",
+  "name": "not complete by the horizon",
   "ref": "results/council-scenario/pace-map-tranche.md"
  },
  "numerical flag": {
-  "definition": "A flag that trips at 1e-9 counts a rounding-scale gap and a gap of many years alike. Until the severity outputs of 288c it is read as numerical, not as material.",
+  "definition": "The flags political failure, fund failure and unpaid refund trip at 1e-9 of GDP: they count a rounding-scale gap and a gap of many years alike. They are numerical diagnostics, not verdicts; the three failure axes (breach, severity, persistence, lowest runway) are the reading.",
   "name": "numerical, not material",
   "ref": "project/gates-inventory.md"
  },
@@ -59,8 +64,13 @@
   "name": "p90",
   "ref": "results/council-scenario/pace-map-tranche.md"
  },
+ "persistence": {
+  "definition": "Years in breach on a path. Shown as the share of all paths in four bands: 1 to 9, 10 to 49, 50 to 99, 100 or more. Paths with no breach are in none of them.",
+  "name": "persistence",
+  "ref": "results/failure-archetypes/report.md"
+ },
  "political failure": {
-  "definition": "Share of paths in which a replacement of a cut tax that was committed goes unmet in some year, after the long reserve L is used up. The refund promise can still be paid (the government borrows). It is a yes or no per path; the size and duration of the gap come with the 288c outputs.",
+  "definition": "A numerical diagnostic, not a verdict: the share of paths in which a replacement of a cut tax that was committed goes unmet in some year by more than 1e-9 of GDP, after the long reserve L is used up. The refund promise can still be paid (the government borrows). The size and duration of the gap are the severity and persistence axes.",
   "name": "political failure",
   "ref": "model-specs/metrics.md P11"
  },
@@ -78,6 +88,16 @@
   "definition": "Replace, with the release limited so the reserve keeps n times the replaced revenue it will carry. It does not remove the collapse.",
   "name": "replace_safe",
   "ref": "results/fund-cap-fix/report.md"
+ },
+ "runway": {
+  "definition": "The lowest value from year 50 of the long reserve L over the structural gap, in years. Shown as the share of all paths in five bands: 30 or more, 20 to 30, 10 to 20, 5 to 10, under 5. A path with no structural gap has no runway and is counted in 30 or more.",
+  "name": "lowest runway from year 50",
+  "ref": "results/failure-archetypes/report.md"
+ },
+ "severity": {
+  "definition": "The largest annual gap on a path, in % of GDP. Shown as the share of all paths in four bands: under 5, 5 to 10, 10 to 20, 20 or more. Paths with no breach are in none of them.",
+  "name": "severity",
+  "ref": "results/failure-archetypes/report.md"
  },
  "six": {
   "definition": "Corporation tax, council tax, business rates, capital gains tax, inheritance tax and stamp duties: the taxes replaced first.",
