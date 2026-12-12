@@ -2,6 +2,11 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-12 (rulings for the proactive council and the failure definitions)
+
+- **364c:** reinstatement is pro rata across the retired taxes (an assumption, marked); the information lag is swept at 0, 1 and 3 years; every reactive result is shown beside run 8's unreactive cell for the same case.
+- **382c:** the agent proposes the failure definitions with their evidence; the author rules before 370c applies them.
+
 ## 2026-12-12 (priorities): the proactive council uses a discrete menu; briefs ready in priority order
 
 - **364c control is a discrete, symmetric menu** (the author): five levels {-x_cap, -x_cap/2, 0, +x_cap/2, +x_cap} by default, always including 0; the number of levels (3, 5, 9) is swept; x (5, 10, 20, 30) is x_cap. The share of years at each level, the cap above all, is reported so the cap's role is observable.

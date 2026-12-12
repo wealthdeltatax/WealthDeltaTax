@@ -41,7 +41,7 @@ The unreactive baseline (288c run 8) is a map of the mechanism, not a realistic 
 ## Acceptance criteria
 - Every lever off is byte for byte the unreactive result; budget and tripwire pass.
 - A hand case for the control, each anti-oscillation part and the stable definition; the control reads only information available that year and never the situation label (a test).
-- The study against 288c's baseline cells, with time to stable, retired share at stability, reversal effort and severity, and no chosen setting.
+- The study with each reactive cell beside 288c's unreactive cell for the same case, and the lag swept at 0, 1 and 3 years, with time to stable, retired share at stability, reversal effort and severity, and no chosen setting.
 
 ## Checks to run
 `python3 project/tools/check_agent_docs.py`; the model tripwire; `tests/model/model_v3/test_budget.py`; `tests/model/model_v3/test_lever_register.py`; the model suite.
@@ -50,7 +50,7 @@ The unreactive baseline (288c run 8) is a map of the mechanism, not a realistic 
 Choosing a setting; changing the unreactive baseline; the capital-allocation levers A and K (stage two); the cap (361c: no setting works); observation noise beyond the lag (a later lever if the guru asks).
 
 ## Open questions
-- Whether the nine taxes reverse in the reverse of their cutting order or pro rata (the guru proposes pro rata at S1 and marks it).
+None. Settled by the author, 2026-12-12: reinstatement is pro rata across the retired taxes (marked as an assumption); the information lag is swept at 0, 1 and 3 years; every reactive result is shown beside run 8's unreactive cell for the same case.
 
 ## Implementation notes
 <!-- progress:start -->
