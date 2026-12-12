@@ -2,6 +2,11 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-12 (afternoon, 6): 342c S1 and 372c S1 merged; the author selects a mirror-image bracket for 342c S2
+
+- **342c S1 merged (PR 162) and 372c S1 merged (PR 161).** 342c: the selection sheet, the checker (a missing lever, a value outside the range, a non-zero row without text and an overlap without a ruling all fail) and the second-point mode of the driver; no real number produced. 372c: `project/papers-bridge.md` (14 rows of 348c against run 8, 7 new-finding rows, what the first paper can and must not claim); done for the author to read, brief stays open until he does.
+- **The author's selection (342c S2):** a bracket of the note's Package 1 (bounded upside) and Package 2 (adverse), each beside the zero-effects reference; E3 carries the level gain (E1, E4 0); S1 is kept and e stays 1. The guru's defaults, open to objection: E2 0 in both (so the pair is an exact mirror), B1 kept and M1 0, S1d 0. Values: upside E3 +0.5, B1 +0.25, T1 +0.25, S1 +0.05; adverse the exact negatives. Both are illustrative scenarios, not evidence-led (OA-20261211-04: the evidence-led reference is all zero). The bracket is the first answer to 379c's gate.
+
 ## 2026-12-12 (afternoon, 5): the exemption threshold: the author's rulings and two new briefs
 
 - **Rulings (author):** (1) sweep the end threshold (£75k, £150k, £300k, £600k) beside x and N; (2) the headline family includes a descent, the fixed threshold being its limiting case; (3) the threshold is a second instrument of the proactive council; (4) coverage pace (how fast the threshold falls) and replacement pace (x) are reported as a joint grid.
