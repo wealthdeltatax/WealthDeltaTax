@@ -2,6 +2,12 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-12 (afternoon, 3): 383c S2 merged; 364c released
+
+- **383c S2 merged (PR 158).** `results/fund-size/report.md` section S2 and `bases.csv`. No threshold is set (OA-20261212-01 found none); L is read against GDP, the households' own wealth, receipts, expenditure, an assumed UK listed market (84.1% of GDP, the whole stock in it, a labelled assumption) and the fund's payments as a share of receipts. At the reference (a, x 10, N1): L reaches 100% of GDP at year 15 (2.6 times receipts), 1,000% at year 70 (25 times receipts), is 80% of household wealth at year 50 and 268% at year 100. Norway's reported 385% of GDP and 9.3 times receipts are passed between years 36 and 50; Alaska's reported 125% of GDP between years 15 and 25 (the figures are as reported by OA-20261212-01, not read at source). The payments reach 55% of receipts in 90% of paths at a median year 177 at x 10 and at year 67 at x 30 (a). A faster pace brings the fiscal dependence earlier and a bounded L later; a slower pace the opposite.
+- **Found:** the model has no equity allocation of L (A2 is the reserve-target rule, not an allocation; the fund earns the single all-assets real return, 4.74% mean), so the market-control axis is a labelled assumption. The run's household wealth is 5.65 times GDP at year 1 against the register's 6.14 (not explained; a question for 375c's table). Government debt is not in the model or the pack, so no ratio is given.
+- **383c stays open for S3** (the response addendum after 364c's study; held, Needs 364c). 364c is released to agent 6 with the 382c and 383c findings written into the brief. 367c S2 is released to agent 3.
+
 ## 2026-12-12 (afternoon, 2): 381c retired; 383c S1 merged (the cause of L's growth)
 
 - **381c merged (PR 156) and retired:** five failure-share columns on every ribbon row (`political_failure_share`, `six_not_done_share`, `nine_not_done_share`, `government_draw_share`, `paths`), cumulative to the row's year, with a test and the contract note in `lever-register.md`. P15 (the ranking of the ledger sizes at the reference) can be read from the next full run; the guru reads it then.

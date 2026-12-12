@@ -1,8 +1,8 @@
 # 364: The proactive council: one signed pace control, swept, beside the unreactive baseline
 
-- **Status:** ready (priority set by the author and the guru, 2026-12-12): the main model work for agent 6; S1 reads 382c and 383c as they land
+- **Status:** ready (the main model work for agent 6; 382c and 383c S1 and S2 have landed, read them at S1)
 - **Agent:** 6
-- **Needs:** ~382c, ~383c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-11; rewritten 2026-12-12 after the 288c read (the author's rulings below)
@@ -29,6 +29,12 @@ The unreactive baseline (288c run 8) is a map of the mechanism, not a realistic 
 **Costs and outputs.** The share of years spent reversing, the revenue reinstated, the maximum L over GDP, the maximum gap (the 288c severity outputs, kept for the residual shortfalls the lag allows), direction changes, the completion curves. No gain, band or dwell is chosen.
 
 **Trap.** If the council can always reverse, failure falls to zero by retiring nothing. The failure share is therefore not the result; the result is the frontier of retired share against time to stable and reversal effort, per cell.
+
+## What 382c and 383c found (read at S1)
+- **A warning signal exists.** Runway (L over the structural gap, D minus cash paid) under 30, 20, 10 and 5 years fires before the breach on all 1,432 late-breach paths in (a) at the point, leading by a median of 36, 23, 10 and 4 years; false alarms among never-breach paths are 2.9, 1.0, 0.2 and 0.1%. L against its target leads by only 1 to 2 years and cash against cost fires on every path: use the runway, not those (`results/failure-archetypes/report.md`).
+- **The typical failure is one slow drain:** L peaks around year 100 to 120 and the breach comes about 36 years after the runway passes 30.
+- **L's size is the return compounding:** median return 4.77% against GDP growth 1.57%, so L over GDP grows about 3% a year once large; the pause rule is off in the middle of the run; there is no release because the cap is off (`results/fund-size/report.md`). The upper-runway side of the control therefore has nothing to act on except the pace of the cuts: a faster pace brings L down (x 30: L 30% of GDP at year 100) but also brings the payments to 55% of receipts earlier (year 67 at x 30 against year 177 at x 10, (a)).
+- **The fund's payments as a share of receipts** (`bases.csv`) are the fiscal-dependence measure to report beside L over GDP.
 
 ## Stages
 - S1: the design note for the author and the guru, with the stable definition and the oscillation rule written out and a hand case for each; reads 382c and 383c; no model change

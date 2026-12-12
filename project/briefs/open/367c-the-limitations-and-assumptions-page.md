@@ -1,8 +1,8 @@
 # 367: The limitations and assumptions page that goes with the results
 
-- **Status:** ready (priority set by the author and the guru, 2026-12-12): S2 after 383c S1
+- **Status:** ready (S2: the run 8 numbers, the predictions held and failed, the severity read; the failure definitions and L's growth may be quoted from 382c and 383c)
 - **Agent:** 3
-- **Needs:** ~383c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-11 (OA-20261211-01 and -02, the author's post-run review)
