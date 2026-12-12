@@ -38,13 +38,15 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 items 1 to 4 (item 3 and 4 in the headline printer only) and 5: `accept.sh` step 5 reports `unfilled_paths` against the 5% with a warning and does not fail (test added); `--expect-reproduction` (default on) in the 11 studies that stopped on a stored number; `results/headline/dry_tables.py` labels the 1e-9 flags "numerical, not material" and prints "not by year N" for "never"; three brief suggestions.
-- **Next:** the author reads the change report; the three-axis reporting, the remaining printers and the metric definitions are brief suggestions (no agent yet).
-- **Decisions:** started on the author's word while the brief was on hold; the author's ruling of 2026-12-12 (three axes of 382c) arrived during the work and is NOT applied: the headline run does not carry per-path years in breach or lowest runway (only `results/failure-archetypes/` does), so printing the three axes needs a run-output change outside Touches; see the change report.
-- **Gotchas:** `model-specs/metrics.md` is generated from `data/input-register/metrics.json`, so the label for P10 and P11 was not hand-edited; the brief's `tests/model/model_v3/acceptance.md` is `model-specs/acceptance.md`.
+- **Done:** S1 items 1 to 5 (PR 169, merged): `accept.sh` step 5 warns on `unfilled_paths`; `--expect-reproduction` in 11 studies; headline printer labels. S2 (the author's ruling of 2026-12-12, three axes): the headline run writes `paths.csv` at the reference point (x 10, levy N1, both situations, every path): first breach year, years in breach, longest spell, maximum gap, lowest runway from year 50 (999 = none), with a breach at 0.01% of GDP and censoring at the horizon (300 years), and the old flags beside them as labelled diagnostic columns; `cube.csv` and `ribbons.csv` carry a `diagnostic_label` column; a new acceptance check `paths_csv_matches_headline_axes` re-reads `paths.csv` and compares it with the axes in `headline.json`; `dry_tables.py` prints severity, persistence and runway bands for every case ("0a") and per situation ("2"), and the retired flags as numerical diagnostics ("2b").
+- **Touches changed (the author asked for it, 2026-12-12):** `results/headline/run.py` (a run-output change), `results/headline/dry_tables.py`, and a new `tests/model/model_v3/test_headline_path_axes.py`. The original Touches named none of these. Nothing under `model/`, no threshold and no default changed.
+- **Step in step:** `accept.sh` reads a model run's `outputs.json` and does not read headline files; the tripwire hashes the pack and `levers.json` only. Neither needed a change, and both are unaffected (no `model/` or pack edit).
+- **Next:** the author reads the change report; the next headline run (288c-style) writes `paths.csv`; the legacy printers still print the old flags (brief suggestions).
+- **Decisions:** `paths.csv` is written at the reference point only, to bound its size (20,000 rows at full size); the three-axis shares for every other grid case come from the `axes` already in `headline.json` (342c). The 0.01% breach is the one the ruling names; the severity tiers are 5, 10, 20% of GDP.
+- **Gotchas:** an existing `tests/model/model_v3/test_headline_paths.py` (221c) is a different test, so the new one is `test_headline_path_axes.py`. `model-specs/metrics.md` is generated, not hand-edited.
 - **Resume:** none.
-- **Not run:** no study and no test locally; the new test and `standard-checks` run on Actions (started, not read).
-- **State:** S1 done, for the author
+- **Not run:** no headline run and no printer run (the data files are on a results branch; the dry-run folder has no `headline.json`); `py_compile` of the touched files; the new test's logic was checked on synthetic arrays only; the test itself and `standard-checks` ran on Actions: PR 172, run 49003719498, success (read). The headline run and printer are still unrun; the next headline run is their first test.
+- **State:** S1 done; S2 built, for the author
 <!-- progress:end -->
 
 ## Change report
@@ -62,3 +64,11 @@ None.
 - Verification: `check_agent_docs.py` rc 0 and `build_lane_plan.py --check` rc 0 locally; `bash -n accept.sh` ok; `py_compile` of the 11 drivers, `dry_tables.py` and `test_smoke.py`; `test_smoke.py` (the new test) and `standard-checks` run on Actions: started, not read; the tripwire not needed (nothing under `model/` touched)
 - Overview sections likely needing an update: none
 - Commit / branch: code/370-pass-or-fail-hygiene, PR below
+
+### Change report, S2: the three axes in the headline run and printer (2026-12-12)
+- **What changed:** `results/headline/run.py` writes `paths.csv` (reference point, per path: `first_breach_year`, `years_in_breach`, `longest_spell_years`, `max_gap_pct_gdp`, `lowest_runway_from_year_50`, three diagnostic columns for the retired flags, and a label stating the 0.01% breach, the censoring at the horizon and that the diagnostics are numerical, not material); the merge, the selected-point mode, the file digest and the read-back count `paths.csv`; `cube.csv` and `ribbons.csv` gain a `diagnostic_label` column (the old columns stay, so the contract by name is unchanged); `dry_tables.py` prints the three axes as shares of paths in a tier, in every case and per situation.
+- **Check added:** `paths_csv_matches_headline_axes` (the file's rows equal the run's paths and re-derive the same shares as `headline.json` to 1e-12), part of the run's own acceptance; and `tests/model/model_v3/test_headline_path_axes.py` (a gap of exactly 0.01 is not a breach, no breach is 0 and not "never", the last year is censored, the diagnostics are set at 1e-9, the file reads back to the axes).
+- **Unchanged:** `accept.sh`, the tripwire, `model/`, every default and every threshold. Earlier records (run 8, the predictions) are not rewritten.
+- **Not done:** the older printers and the paper figures still print the old flags (brief suggestions); `paths.csv` exists only at the reference point.
+- **Risks:** the printer and the run were not run; the first headline run after this branch is the first test of both. Authors reading a case outside the reference point get shares only, not per-path rows.
+- **Verdict:** NEEDS THE AUTHOR (the diff is outside the original Touches, by the author's own request; the first run is the first check).
