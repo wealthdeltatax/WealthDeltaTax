@@ -60,11 +60,11 @@ None. Settled by the author, 2026-12-12: reinstatement is pro rata across the re
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** hold until the author has discussed the 288c results; then S1.
-- **Decisions:** none.
-- **Gotchas:** none.
+- **Done:** S1 design note `results/proactive-council/design.md` (control, runway, bands, three anti-oscillation parts, stable and settled definitions with hand cases). S2 code: `core/council.py` (new, budget row), `Replacement.observe` and `_reinstate`, one `hasattr` call in `waterfall_fund`, lever `council_control` (levers.json, register, pace.md, provenance rows, smoke entry), `tests/model/model_v3/test_council.py`, tripwire `levers_sha256` re-pinned (only levers.json changed).
+- **Next:** push; read `standard-checks` when the author says; S3 study driver `results/proactive-council/` on Actions, then report and change report.
+- **Decisions:** reversal pounds = |f| x times the forward step's size (phase-one taxes plus phase-two taxes with phi above 0), spread pro rata to retired receipts, applied the same year before D is paid (the "at once" assumption); with the control on the extra-cut case is E0 and `fund_cap` is refused; stable year needs the cuts started; a second read, settled, is reported beside stable; `r_cap` 200 years.
+- **Gotchas:** no local test runs (rule); every test written blind, read on Actions; `timing-check` to dispatch (model code changed).
 - **Resume:** none.
-- **Not run:** everything.
-- **State:** hold
+- **Not run:** all tests, tripwire, timing-check, study.
+- **State:** S2 pushed, checks not read
 <!-- progress:end -->

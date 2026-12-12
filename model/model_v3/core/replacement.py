@@ -19,6 +19,8 @@ so D is the parallel rule's. Pace 'share': only the current tax is eligible and 
 CARRY (312c, levers.json `pace_carry`, default off). With one tax stepping at a time, a tax that finishes in a year with less than its step to go leaves the unused pounds of that year's step (m_k x of its receipts, less
 what it took); on, they open the next taxes of the six in the queue the same year (share of the next tax = pounds / its receipts, at most its own step), so the total step never exceeds the funded step and the six take
 100 n / x years, not n ceil(100 / x). The funding checks read the total step. Phase two is never reached by the carry: its planned step opens the year after Phi_six reaches theta, as the rule tests it (the extra cut tests it again).
+COUNCIL CONTROL (364c, levers.json `council_control`, default off; `results/proactive-council/design.md`). One signed pace f x (x the cap): the council reads only the year's observation (cash c, L, its own D), a runway R = L / (D - mean of the last k years' cash), lagged and smoothed, maps it to
+one of an odd menu of levels (a dead band, a step limit and a minimum dwell against oscillation); f > 0 scales the planned step, f < 0 reinstates retired taxes pro rata at once (same year, before D is paid). Off: `observe` returns at once and every number is as before.
 This order is the replacement rule's alone: the M1e trigger (`revenue.retire`) is smallest first whatever the lever says. Years are 1-based as elsewhere, 0 means never. Flows are billions of pounds, real, arrays (T, P).
 """
 
@@ -26,7 +28,9 @@ from __future__ import annotations
 
 import numpy as np
 
-DEFAULT = dict(m=None, x=0.05, p=0.75, theta=1.0, extra='E1', phase='sequential', n_one=6, n=0.0, order='parallel', pace='pounds', carry=False, spend=0.0, elast=1.0, elast_ramp=20, cover=0.0, ahead=1)
+from model_v3.core import council as cn
+
+DEFAULT = dict(m=None, x=0.05, p=0.75, theta=1.0, extra='E1', phase='sequential', n_one=6, n=0.0, order='parallel', pace='pounds', carry=False, spend=0.0, elast=1.0, elast_ramp=20, cover=0.0, ahead=1, council=None)
 CASES = ('E0', 'E1', 'E2', 'E3')
 ORDERS, PACES = ('parallel', 'ascending'), ('pounds', 'share')
 TOL = 1e-9
@@ -72,6 +76,9 @@ def check(spec, names):
         raise ValueError(f"spend (311c, the share of the replaced revenue government spending falls by; below 0 it rises, 333c) lies in [-0.5, 1), not {s['spend']!r}")
     if not 0.0 < s['elast'] <= 2.0 or int(s['elast_ramp']) != s['elast_ramp'] or s['elast_ramp'] < 1:
         raise ValueError(f"elast (321c, the elasticity of the replaced revenue to GDP) lies in (0, 2] and elast_ramp is a whole number of years from 1, not {s['elast']!r}, {s['elast_ramp']!r}")
+    s['council'] = cn.check(s['council'])
+    if s['council'] is not None:
+        s['extra'] = 'E0'                                                                    # 364c: the control is the pace: no extra cut adds speed over x (the fund cap is refused in `cap_cut`)
     return s
 
 
@@ -108,6 +115,8 @@ class Replacement:
         self.PHI, self.PAUSED, self.STARTED = np.zeros((T, K, P)), np.zeros((T, P), bool), np.zeros((T, P), bool)
         self.PLANNED, self.EXTRA, self.SURPLUS = np.zeros((T, P)), np.zeros((T, P)), np.zeros((T, P))
         self.seen = None
+        self.ctl = None if self.spec['council'] is None else cn.Control(self.spec['council'], T, P)                           # 364c: the proactive council's control (None: off)
+        self.REINST = np.zeros((T, P))
 
     @property
     def cap(self):
@@ -138,11 +147,11 @@ class Replacement:
             pounds = pounds - take
         return step
 
-    def _carried(self, step, base, el):
+    def _carried(self, step, base, el, x=None):
         """(K, P): `step` with the unused part of a finishing phase-one tax's step opened on the taxes still waiting in the queue (spec `carry`, 312c); `step` itself when off. A tax waits if it is unfinished and not open."""
         if not self.spec['carry']:
             return step
-        out, left, mx = step.copy(), np.zeros(step.shape[1]), self.spec['m'][:, None] * self.spec['x']
+        out, left, mx = step.copy(), np.zeros(step.shape[1]), self.spec['m'][:, None] * (self.spec['x'] if x is None else x)
         for i in self.queue:
             wait = (self.phi[i] < 1.0 - TOL) & ~el[i] & (base[i] > TOL) & (left > 0)
             take = np.where(wait, np.minimum(np.minimum(1.0 - self.phi[i], mx[i]), left / np.where(base[i] > TOL, base[i], 1.0)), 0.0)
@@ -155,14 +164,33 @@ class Replacement:
         base = self.pct[:, None] / 100.0 * self.gdp[t][None, :]
         return base if self.F is None else base * self.F[t][None, :]
 
+    def observe(self, t, c, S, L):
+        """364c, called by the waterfall in year t (0-based) after the short reserve is restored and before the replaced revenue is paid: the council's whole information is the cash `c` (P,) the year's receipts leave, the long reserve `L` (P,) and its
+        own record D. It sets the level of the year (core/council.py). `S` is not read."""
+        if self.ctl is not None:
+            self.ctl.observe(t, c, L, rsum(self.phi * self._base(t)))
+
+    def _reinstate(self, t, base):
+        """364c: at a negative level the retired taxes come back, pro rata to their retired receipts, by |f| x pounds of the forward step's size (capped at D); same year, before D_t is paid."""
+        m, n1 = self.spec['m'][:, None], self.spec['n_one']
+        scope = np.vstack([np.ones((n1, base.shape[1]), bool), self.phi[n1:] > TOL])
+        D = rsum(self.phi * base)
+        Q = np.minimum(np.maximum(-self.ctl.f, 0.0) * self.spec['x'] * rsum(m * base * scope), D)
+        self.phi = self.phi * (1.0 - np.where(D > TOL, Q / np.where(D > TOL, D, 1.0), 0.0))[None, :]
+        self.REINST[t] = Q
+
     def demand(self, t):
         """(D_t, Delta_t): the revenue already replaced, and the cost of the next planned step if it were made (213c's L* target reads it)."""
         base = self._base(t)
+        if self.ctl is not None:
+            self._reinstate(t, base)
         m, x, n1, el = self.spec['m'][:, None], self.spec['x'], self.spec['n_one'], self._open(self.phi)
+        if self.ctl is not None:                                                         # 364c: the planned step at the level's share of the cap (a reversing or holding year plans no cut)
+            x = x * np.maximum(self.ctl.f, 0.0)
         step = np.minimum(1.0 - self.phi, m * x) * el
         if self._ordered('pounds'):
             step[:n1] = self._hand_over(x * rsum(m[:n1] * base[:n1]) * el[:n1].any(axis=0), base, el)
-        step = self._carried(step, base, el)
+        step = self._carried(step, base, el, x)
         self.seen = (base, step)
         self.d, self.delta = rsum(self.phi * base), rsum(step * base)
         return self.d, self.delta
@@ -198,6 +226,8 @@ class Replacement:
 
     def cap_cut(self, t, X):
         """336c, after `after` in the same year: the cap's release X (P,) buys cuts as the extra draw does. Returns (spent, back): `back` is what is left where no tax is open to cut (it goes to the payers); a paused or unstarted path keeps its X."""
+        if self.ctl is not None:
+            raise ValueError('council_control caps the pace at x: it needs fund_cap off (a cap release adds cuts the control cannot cap)')
         spent = self._fill(X * (self.STARTED[t] & ~self.PAUSED[t]), self.seen[0])
         self.PHI[t], self.EXTRA[t] = self.phi, self.EXTRA[t] + spent
         return spent, np.where(self._open(self.phi).any(axis=0), 0.0, np.maximum(X - spent, 0.0))
@@ -262,6 +292,10 @@ class Replacement:
             run = np.where(self.PAUSED[t] & self.STARTED[t], run + 1, 0)
             longest = np.maximum(longest, run)
         return (self.PAUSED & self.STARTED).sum(axis=0), longest
+
+    def council_result(self, w=10):
+        """364c: what the control kept (core/council.py `Control.result`), with the hook's started years and pounds reinstated."""
+        return self.ctl.result(self.STARTED, self.REINST, w)
 
     def result(self, f=None):
         """What `revenue()` keeps under r['repl']: the shares, pause state, planned and extra cuts, the headline outcomes of section 9 (T_G(q), the fill year, pauses after the fill, the political
