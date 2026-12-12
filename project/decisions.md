@@ -2,6 +2,10 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-12 (afternoon, 8): 372c retired; the papers bridge kept for the paper rewrite
+
+- **372c retired (PR 161).** `project/papers-bridge.md` stays in the repo as the working note for the rewrite of the papers: 14 rows of 348c read against run 8, 7 new-finding rows, what the first paper can and must not claim. The author has read it and finds it useful for the rewrite and for not repeating incorrect information. Its numbers are run 8's, provisional; re-read it against later runs (364c, 385c, 342c) before any paper is edited.
+
 ## 2026-12-12 (afternoon, 7): 373c retired (dashboard S3)
 
 - **373c merged (S1, S2 PR 150; S3 PR 163, checks green) and retired.** The dashboard now carries run 8: completion curves from `completion.csv` (32 cases), the shortfall from `headline.json` and `shortfall_fan.csv`, the lever ribbons (P10 to P90, six and nine years, median-year metrics only: no failure-share column in the committed ribbons, so P15 is not on the page), and the predictions held or failed under the map. Slim copies of three run 8 files are in `results/dashboard/data/`; page data 368 KB; 13 tests and the headless check pass. The map is still the 359c pace map (base fund); the run 8 views say they use the 288c headline (fund A2 s 6). The ribbon `replace` rows carry the label "cap fails at every setting tested (361c)".
