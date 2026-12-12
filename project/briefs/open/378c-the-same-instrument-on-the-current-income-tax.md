@@ -1,6 +1,6 @@
 # 378: The same instrument on the current income tax (does it erode too?)
 
-- **Status:** ready; S1 to S3 merged (PR 167); S4: rerun the pair on the real 30.96% series as headline (author ruling 2026-12-12), old 31.46% as the sensitivity, regenerate report and the dashboard Comparator view
+- **Status:** review: S1 to S3 done, rerun on the real series read (PR 167)
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3
@@ -43,14 +43,17 @@ The author rules the real 30.96% series is the headline basis for S2; the old-vi
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 (PR 165) and S2. Run 48979981730 (`--ranges real`) read: decoded from the log, sha256 OK; files in `results/current-system-comparator/run-48979981730/`; report `report-378.md` (the wealth-reach measure, the paired comparison at the real ranges, the real vintage as a computed sensitivity, limits). The first run of this stage (48978219136) failed only in the drift section (fixed).
-- **Done (S3):** the dashboard has a seventh view, Comparator, read from the committed run 48979981730 files (`cells.csv` rows of the nine taxes with no shock, `reach.csv`): receipts and the reach index by year, where either system fails at zero drift, the ageing and erosion grid at R0 or R2; tests and the headless check now expect seven views. The dashboard check is run 49000319339 (the first `[run]` push did not trigger it; the workflow now takes code/378-*): green (rebuild, tests, headless desktop and phone, light and dark). The two `[run]` pushes also re-ran the comparator study (49000267583, 49000319342); their output is not used.
-- **Next:** read the dashboard check; the author may rule on whether to rebase the pack at the next headline refresh.
-- **Decisions:** vintage = the pack's old one (guru ruling, option b); responses from the evidence ranges alone (not the 342c bracket); eta, eps to GDP and the window stay labelled judgement sensitivities; the OBR own-base elasticities are recorded, not wired.
+- **Superseded:** runs 48978219136 and 48979981730 (pack vintage 31.46%, real ranges) are superseded as the headline by the rerun on the real vintage (30.96%, instruction of 2026-12-12 19:22); they stay as the labelled sensitivity (`run-48979981730/`, `report-378.md` until regenerated). `report-378.md` and the dashboard Comparator view now read the rerun (run 49003525254).
+- **Rerun (S2 headline):** `run.py --vintage real --ranges real`: the nine starting receipts from `inputs-real.csv` (30.958% of GDP), the WDT's relief re-sized at the same retirement pace (relief = M1 + sum PHI x B0; the pace x is not re-solved: a stated approximation, because re-solving it needs the pack and the register rebased, which the model files hold at the old vintage); identities checked against the pack values (B0P). Run id: see State.
+- **Done:** S1 (PR 165) and S2. Run 48979981730 (`--ranges real`, pack vintage, now the sensitivity) read: decoded from the log, sha256 OK; files in `results/current-system-comparator/run-48979981730/`; report `report-378.md` (the wealth-reach measure, the paired comparison at the real ranges, the real vintage as a computed sensitivity, limits). The first run of this stage (48978219136) failed only in the drift section (fixed).
+- **Done (S3):** the dashboard has a seventh view, Comparator, read from the committed run 49003525254 files (the real-vintage headline; repointed after the rerun) (`cells.csv` rows of the nine taxes with no shock, `reach.csv`): receipts and the reach index by year, where either system fails at zero drift, the ageing and erosion grid at R0 or R2; tests and the headless check now expect seven views. The dashboard check is run 49000319339 (the first `[run]` push did not trigger it; the workflow now takes code/378-*): green (rebuild, tests, headless desktop and phone, light and dark). The two `[run]` pushes also re-ran the comparator study (49000267583, 49000319342); their output is not used.
+- **Done (rerun):** run 49003525254 read: decoded, sha256 OK on six files, identities 0.0 / 1.4e-14 / 0.0; `run-49003525254/` committed; `report-378.md` and tables regenerated from it as the headline (real 30.958%), with run 48979981730 as the labelled sensitivity; `FILES['cmpc']`/`['cmpr']` repointed, page rebuilt. The vintage moves no conclusion: across 216 nine-tax no-shock cells the median largest gap differs by at most 0.39 pp of GDP and the run share by at most 2.5 points. The dashboard check on the repointed view is started, not read (see State).
+- **Next:** the author may rule on whether to rebase the pack at the next headline refresh.
+- **Decisions:** vintage = the real 30.958% series as headline, the pack's 31.46% as the sensitivity (author instruction 2026-12-12 19:22, superseding the guru's option b); responses from the evidence ranges alone (not the 342c bracket); eta, eps to GDP and the window stay labelled judgement sensitivities; the OBR own-base elasticities are recorded, not wired.
 - **Gotchas:** the R2 current-system receipts reach 43% to 75% of GDP by year 100 because eta 0.5 is applied to income tax and NICs; read R0 for the erosion. At R0 the reach index is 1 over the wealth multiple by construction for both systems.
 - **Resume:** none.
 - **Not run:** the elasticity and window sweeps were not re-read (they are the 308c rows, unchanged by the ranges); no UK realisation or wage response exists in the draws.
-- **State:** S3 done; dashboard check run 49000319339 green
+- **State:** rerun read; report and dashboard repointed to run 49003525254; dashboard check 49006219354 on the repointed view started, not read (the `[run]` push also restarted the comparator study 49006219344, same inputs, started, not read). Awaiting `standard-checks` and the dashboard check.
 <!-- progress:end -->
 
 Change report (S1)
