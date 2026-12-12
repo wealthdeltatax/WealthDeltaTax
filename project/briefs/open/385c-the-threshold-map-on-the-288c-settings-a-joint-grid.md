@@ -45,10 +45,10 @@ Reports and pages use the three axes of 382c (`results/failure-archetypes/report
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 (PR 164, grid approved with three seeds). S2 started: `results/threshold-grid/run.py` (the driver: 228 units, a cell per unit, 288c's own `cell` and `run_cell`, failure on 382c's three axes with the old flags as `diag_` columns), `.github/workflows/threshold-grid.yml` (4 parts; `[smoke]` part 0 at smoke size, `[run]` part 0 at full size as the timing run, `[run-all]` all four). Smoke run 48975967859: started, not read.
+- **Done:** S1 (PR 164, grid approved with three seeds). S2 started: `results/threshold-grid/run.py` (the driver: 228 units, a cell per unit, 288c's own `cell` and `run_cell`, failure on 382c's three axes with the old flags as `diag_` columns), `.github/workflows/threshold-grid.yml` (4 parts; `[smoke]` part 0 at smoke size, `[run]` part 0 at full size as the timing run, `[run-all]` all four). Smoke run 48975967859 (green, read); timing part 48977615666 (part 0, green, read: 57 of 57 units, no failure).
 - **Next:** read the smoke; the timing part (part 0 at full size) before the other three; read the fixed cells against run 8's before any descent; then the report `results/threshold-grid/report.md`. S3 after S2.
 - **Decisions:** parts by weight, longest first (deterministic); a part prints `cells_part<k>.csv`, `decades_part<k>.csv`, `part.json`; the grid is assembled from the logs (artifact download is blocked).
-- **Gotchas:** none yet.
+- **Gotchas:** run 8's grid cases are 10,000 paths on one seed (its log: "grid cases 10000"), not the 3,000 the record says; so 385c's 3,000-path fixed cells are not run 8's paths and are compared within sampling error; the exact check is block E's `fixed` cases (10,000 paths, seed 20261118) against run 8's point (logged in brief-suggestions). The part 0 timing: 57 units, weight 179.7, 4,965 s (83 minutes, plan 55; cap 355).
 - **Resume:** read the run ids in the change report.
 - **Not run:** the timing part, the other parts, the report, S3.
 - **State:** underway (S2)
