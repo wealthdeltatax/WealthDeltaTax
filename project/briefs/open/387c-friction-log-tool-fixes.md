@@ -36,11 +36,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
+- **Done:** S1, all four. (1) `decode_read.py` reads the job name from the first column of `gh run view --log` lines; with files from more than one job each job decodes into `OUTDIR/<job>/` against its own sha256 lines (one job or a zipped log: flat, as before); two new tests, a two-job fixture with equal file names decodes with every sha matching, and a wrong sha still fails. (2) `timing-check` has `concurrency: group: model-checks-timing, cancel-in-progress: false`. (3) `study-reusable.yml` writes `numerics.txt` (pinned or the CPU's own path, cpu model, avx512f, numpy version) into every study's out_dir and prints it first in the log (every study that uses the reusable workflow; no table writer changed). (4) the headline driver's `done` line ends with `peak N MB` (`ru_maxrss`, a fresh process per job); test in `test_decode_read.py`.
+- **Next:** review.
+- **Decisions:** the numerics line is one file written by the shared workflow, not by each study driver, so every study gets it; it is a new file and no committed table changes. Friction entries 280c and 281c set to fixed; 299c/319c were already fixed by the guide workaround and now by the tool.
+- **Gotchas:** the memory figure of a forked worker includes what the parent held at the fork (an upper bound for the job).
 - **Resume:** none.
-- **Not run:** everything.
-- **State:** ready
+- **Not run:** no full-size run; no `[run]`.
+- **State:** review
 <!-- progress:end -->
