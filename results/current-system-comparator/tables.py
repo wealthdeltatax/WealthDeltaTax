@@ -170,7 +170,7 @@ def ranges():
     w()
     w(f"Ranges: **{META.get('ranges', 'judgement')}**. Ageing a = {META['age']} pp of GDP a decade, labour-share erosion d = {META['ero']} % a decade (low, central, high). With `real` the central ageing is the OBR long-run order of magnitude (inputs-real.csv `ageing`) and the erosion is zero or the "
       "ONS labour-share trend over two windows (`erosion`); the ends of ageing are the old judgement sweep. The elasticities to GDP, the window and the wealth response eta are the old judgement rows, kept as sensitivities (inputs-real.csv status column); no response is given a central value the evidence does not support. "
-      "The starting receipts are the pack's old vintage (31.46% for the nine), as run 8 uses (guru ruling, option b); the real vintage is the sensitivity table below.")
+      f"The starting receipts are the **{META.get('vintage', 'pack')}** vintage: " + ("the real series (OBR October 2026 outturn, National Accounts basis; the nine sum to " + f"{META['b0_nine']}% of GDP), with the WDT's relief re-sized to them at the same retirement pace (relief = M1 + sum PHI x B0; the pace is not re-solved). The pack vintage (31.46%) is the sensitivity: run 48979981730." if META.get('vintage') == 'real' else "the pack's old vintage (31.46% for the nine), as run 8 uses; the real series is the sensitivity table below."))
     w()
 
 
@@ -205,9 +205,9 @@ def vintage():
     pack = {k: I('b0_' + k, 'pack_central') for k in taxes}
     real = {k: I('b0_' + k, 'real_central') for k in taxes}
     six = ('iht', 'stamp_duties', 'cgt', 'business_rates', 'council_tax', 'corporation_tax')
-    w('## Sensitivity: the starting receipts on the real series (not run; computed from inputs-real.csv)')
+    w('## The two vintages of the starting receipts (computed from inputs-real.csv)')
     w()
-    w('The run uses the pack vintage. The real series (OBR October 2026 outturn, National Accounts basis) is shown here only as a sensitivity and is not mixed into any run line. Income tax and NICs are the two taxes eroded by a falling labour share.')
+    w('The run uses the ' + META.get('vintage', 'pack') + ' vintage; the other is the sensitivity (a separate run, never mixed into a line). Income tax and NICs are the two taxes eroded by a falling labour share.')
     w()
     w('| | pack vintage (cash basis, forecast) | real series (National Accounts, 2025-26 outturn) | shift |')
     w('|---|---:|---:|---:|')

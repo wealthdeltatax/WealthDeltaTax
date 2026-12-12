@@ -13,6 +13,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--workers', type=int, default=1)
 ap.add_argument('--out', default='out')
 ap.add_argument('--smoke', action='store_true')
+ap.add_argument('--vintage', choices=('pack', 'real'), default='pack')              # real: the nine starting receipts of inputs-real.csv (OBR EFO October 2026, National Accounts); the WDT's relief is re-sized to them at the same pace (378c S2 rerun)
 ap.add_argument('--ranges', choices=('judgement', 'real'), default='judgement')      # real: the ageing and erosion ranges of inputs-real.csv (378c S2); the vintage stays the pack's
 ARGS = ap.parse_args()
 _argv = sys.argv
@@ -41,10 +42,14 @@ ETA = {'cgt': 0.5, 'iht': 0.5, 'stamp_duties': 0.5, 'income_tax': 0.5, 'nics': 0
 WINDOW = (3, 5, 10)                                                              # I-C1g: years over which GDP growth is compared with trend growth (low, central, high)
 AGE, ERO = (0.0, 1.5, 3.0), (0.0, 2.5, 5.0)                                     # I-C2a, I-C2b (low, central, high)
 ERODED = ('income_tax', 'nics')
-if ARGS.ranges == 'real':                                                        # 378c S2 (guru ruling, option b): the real ranges of ageing and erosion; B0 stays the pack's old vintage, the real vintage is a table in tables.py
+B0P = dict(B0)                                                                   # the pack's shares, kept for the identity against the council run
+if 'real' in (ARGS.ranges, ARGS.vintage):
     _R = {r['id']: r for r in csv.DictReader(open('results/current-system-comparator/inputs-real.csv', encoding='utf-8'))}
+if ARGS.ranges == 'real':                                                        # 378c S2: the real ranges of ageing and erosion
     AGE = tuple(float(_R['ageing'][c]) for c in ('real_low', 'real_central', 'real_high'))
     ERO = tuple(float(_R['erosion'][c]) for c in ('real_low', 'real_central', 'real_high'))
+if ARGS.vintage == 'real':                                                       # the headline basis of the 378c rerun; the pack vintage is the sensitivity (run 48978219136 and 48979981730 are the pack-vintage runs)
+    B0 = {k: float(_R['b0_' + k]['real_central']) for k in B0}
 REACH_YEARS = (10, 25, 50, 100)
 
 
@@ -158,6 +163,8 @@ def job(item):
         names = list(hk.names)
         assert names == list(NINE), names
         phi, relief, m1, m1d = np.asarray(hk.PHI, float), np.asarray(r['relief'], float), np.asarray(r['M1'], float), np.asarray(r['M1d'], float)
+        if ARGS.vintage == 'real':                                               # relief = M1 + sum PHI x B0 (identity of spec section 2): the net take M1 stays, the retired receipts it pays for are the real shares; the retirement pace is not re-solved
+            relief = m1 + np.einsum('tkp,k->tp', phi, np.array([B0[k] for k in NINE]))
         P = phi.shape[2]
         marks['n'] += P
         marks['success'] += int((np.asarray(f['political_n']) == 0).sum())
@@ -174,7 +181,7 @@ def job(item):
             cur = sum(b0[k] for k in NINE)
             w = sum((1.0 - phi[:, i, :]) * b0[k] for i, k in enumerate(NINE)) + relief
             checks.append(dict(sit=sit, path=path or 'fixed', seed=seed, max_abs_cur_minus_pack=float(np.abs(cur - sum(B0.values())).max()), max_abs_W_minus_cur_minus_M1=float(np.abs(w - cur - m1).max()),
-                               max_abs_sumPhiB_minus_M1d=float(np.abs(np.einsum('tkp,k->tp', phi, np.array([B0[k] for k in NINE])) - m1d).max())))
+                               max_abs_sumPhiB_minus_M1d=float(np.abs(np.einsum('tkp,k->tp', phi, np.array([B0P[k] for k in NINE])) - m1d).max())))
         for rn, eps, eta, a, d, unit, tag, win in cases(scen):
             b = receipts(raw, gd0, eps, eta, d, win)
             T = relief.shape[0]
@@ -231,7 +238,7 @@ def main():
                 fx.write(json.dumps(x) + '\n')
             for f in (fr, fm, fc, fx):
                 f.flush()
-    json.dump(dict(commit=commit(), minutes=round((time.time() - T0) / 60, 1), seeds=list(SEEDS), paths=N, gap_min=GAP_MIN, jobs=len(jobs), eps=EPS, eta=ETA, window=WINDOW, age=AGE, ero=ERO, ranges=ARGS.ranges), open(f'{ARGS.out}/meta.json', 'w'), indent=1)
+    json.dump(dict(commit=commit(), minutes=round((time.time() - T0) / 60, 1), seeds=list(SEEDS), paths=N, gap_min=GAP_MIN, jobs=len(jobs), eps=EPS, eta=ETA, window=WINDOW, age=AGE, ero=ERO, ranges=ARGS.ranges, vintage=ARGS.vintage, b0_nine=round(sum(B0.values()), 3)), open(f'{ARGS.out}/meta.json', 'w'), indent=1)
     print('done', round((time.time() - T0) / 60, 1), 'min', flush=True)
 
 
