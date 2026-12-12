@@ -1,0 +1,8 @@
+342c selected point: 4 point jobs, effects {'effect_level_pct': 1.0}
+288c dry part 0 of 1: 4 of 132 jobs (weight 6.3), horizon 30, point 50 paths in chunks of 25, grid cases 50, cells 50 paths x 1 seeds, commit b27ae2b2
+done point 1 1 s peak 67 MB
+done point 0 1 s peak 67 MB
+done point 8 1 s peak 68 MB
+done point 9 1 s peak 67 MB
+part 0 written: 2 cases, 0 ribbon cells, 0 cube cells, 2 s
+selected point written: 2 cases, 50 comparison rows
