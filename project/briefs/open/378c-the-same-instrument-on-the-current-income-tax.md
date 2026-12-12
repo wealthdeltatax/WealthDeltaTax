@@ -1,8 +1,8 @@
 # 378: The same instrument on the current income tax (does it erode too?)
 
-- **Status:** hold; released when 288c is merged, 377r is read and the author says
-- **Agent:** none
-- **Needs:** 377r
+- **Status:** ready: S1 now (the real series from 377r, OA-20261212-03); S2 after the 342c bracket is read (assigned to the free agent 4 by the guru, 2026-12-12)
+- **Agent:** 4
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-11 (the discussion of a full equilibrium model, self-limiting taxes and real data; held to refine over time)
@@ -43,5 +43,5 @@ The yardstick: the real current system (settled by the author, 2026-12-11).
 - **Gotchas:** none.
 - **Resume:** none.
 - **Not run:** everything.
-- **State:** hold
+- **State:** ready
 <!-- progress:end -->

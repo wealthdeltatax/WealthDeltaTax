@@ -2,6 +2,21 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-12 (evening, 2): the author's ruling on the failure definitions (382c)
+
+- **Accepted (author):** the three axes of 382c as the new failure definitions: severity (maximum gap), persistence (years in breach) and the lowest runway from year 50, with the proposed cut points, each reported as a share of paths. **The old flags are retired from reports and headline pages** and kept in the csv as labelled diagnostics (the author's choice over keeping them printed); earlier records and the predictions are not rewritten.
+- **Consequences:** the dashboard map (373c view 1, coloured by political failure share) needs a new colouring by a stated tier (a later dashboard change; the guru will brief it with 385c S3); 342c, 364c and 385c now report the three axes (a ruling section added to each brief); 370c is released and applies the ruling to the pass-or-fail tests and gates (agent 2 when it has tokens).
+
+## 2026-12-12 (evening): 385c S1 grid approved with three seeds; 378c assigned to agent 4; 370c waits for the author's 382c ruling
+
+- **385c S1 grid approved (guru):** three seeds (719 weight, 4 parts of about 55 minutes), block B across x, block D's centre descent at all four x, the 382c archetypes and runway tiers for every cell. Agent 3 goes to S2 (a timing part first).
+- **378c assigned to agent 4 (the free agent):** S1 (the real series named by 377r) now; S2 (the paired run) after the 342c bracket is read.
+- **370c (agent 2, out of tokens) has nothing pushed and is blocked on the author's ruling on 382c's proposed failure definitions.**
+
+## 2026-12-12 (afternoon, 8): 372c retired; the papers bridge kept for the paper rewrite
+
+- **372c retired (PR 161).** `project/papers-bridge.md` stays in the repo as the working note for the rewrite of the papers: 14 rows of 348c read against run 8, 7 new-finding rows, what the first paper can and must not claim. The author has read it and finds it useful for the rewrite and for not repeating incorrect information. Its numbers are run 8's, provisional; re-read it against later runs (364c, 385c, 342c) before any paper is edited.
+
 ## 2026-12-12 (afternoon, 7): 373c retired (dashboard S3)
 
 - **373c merged (S1, S2 PR 150; S3 PR 163, checks green) and retired.** The dashboard now carries run 8: completion curves from `completion.csv` (32 cases), the shortfall from `headline.json` and `shortfall_fan.csv`, the lever ribbons (P10 to P90, six and nine years, median-year metrics only: no failure-share column in the committed ribbons, so P15 is not on the page), and the predictions held or failed under the map. Slim copies of three run 8 files are in `results/dashboard/data/`; page data 368 KB; 13 tests and the headless check pass. The map is still the 359c pace map (base fund); the run 8 views say they use the 288c headline (fund A2 s 6). The ribbon `replace` rows carry the label "cap fails at every setting tested (361c)".

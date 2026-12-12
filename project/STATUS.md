@@ -10,9 +10,9 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 372c (The papers bridge note) | 370c |
+| Agent 2 | 370c (Pass-or-fail hygiene) |  |
 | Agent 3 | 385c (The threshold map on the 288c settings) | 383c |
-| Agent 4 | free |  |
+| Agent 4 | 378c (The same instrument on the current income…) |  |
 | Agent 5 | 342c (The selected-effects point and the combine…) |  |
 | Agent 6 | 364c (The proactive council) | 386c |
 | OpenAI agent (notes only) | free |  |
@@ -28,6 +28,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-12: 372c retired: `project/papers-bridge.md` is the note to read before the papers are rewritten.
 - 2026-12-12: 373c (PR 163) merged and retired: the dashboard shows run 8's completion, shortfall and lever ribbons and the predictions held or failed.
 - 2026-12-12: 367c (PR 159) merged and retired (the limitations page carries run 8, the predictions, the severity read, failure and L's growth); OA-20261212-04 and -05 read.
 - 2026-12-12: 383c S2 (PR 158) merged: L against household wealth, receipts and the fund's payments, no threshold; 364c released to agent 6.

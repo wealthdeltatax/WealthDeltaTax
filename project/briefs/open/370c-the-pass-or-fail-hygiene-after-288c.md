@@ -1,6 +1,6 @@
 # 370: Pass-or-fail hygiene: report, do not fail, where a check asserts a result
 
-- **Status:** hold; applies the failure definitions once the author rules on 382c's proposals (`results/failure-archetypes/report.md`)
+- **Status:** ready (the author ruled on 382c's axes, 2026-12-12; agent 2 resumes when it has tokens)
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1
@@ -33,6 +33,9 @@ Any model change; any threshold value.
 ## Open questions
 None.
 
+## Author ruling on failure reporting (2026-12-12)
+370c applies this ruling to the pass-or-fail tests and gates: reports and pages use the three axes of 382c (`results/failure-archetypes/report.md`), not the old flags: **severity** (maximum gap: under 5, 5 to 10, 10 to 20, 20% of GDP or more), **persistence** (years in breach: 1 to 9, 10 to 49, 50 to 99, 100 or more) and **lowest runway from year 50** (30 or more, 20 to 30, 10 to 20, 5 to 10, under 5 years), each as a share of paths, with a breach at 0.01% of GDP. The old flags (political failure, the 1e-9 fund flag, never finish) are retired from reports and headline pages and stay in the csv as labelled numerical diagnostics; earlier records (run 8, the predictions) are not rewritten. A figure that needs one number uses the share of paths in a stated tier, with the tier named. Censoring at 300 years is stated.
+
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** nothing yet.
@@ -41,5 +44,5 @@ None.
 - **Gotchas:** none.
 - **Resume:** none.
 - **Not run:** everything.
-- **State:** hold
+- **State:** ready
 <!-- progress:end -->
