@@ -272,7 +272,7 @@ def core_run(ctx, theta, spec, g, gdp_g, full=False, tweak=None):
 
 def _controlled(ctx, theta, spec, g, gdp_g, full, tweak, c):
     """386c: the council's threshold control is a fixed point like 317c's: pass 0 holds the start level, each next pass sets every path's levels from the last pass's observed runway (ths.control_levels: the level of a year reads the years before it) and walks again, until no
-    level moves or `max_passes` (raw.thr: k, pending, passes, unsettled, started)."""
+    level moves or `max_passes` (raw.thr: k the levels the last pass walked, next the levels the rule gives on its runway, pending, passes, unsettled, started)."""
     k = None
     for n in range(1, c['max_passes'] + 1):
         raw = _core_pass(ctx, theta, spec, g, gdp_g, full, tweak, {**c, 'k': k})
@@ -281,7 +281,7 @@ def _controlled(ctx, theta, spec, g, gdp_g, full, tweak, c):
             raise ValueError("threshold_path 'controlled' needs the waterfall fund and a replacement rule (--fund waterfall --replacement ...)")
         k2, pending = ths.control_levels(rp['runway'], rp['started'], c)
         moved = (k2 != (np.full_like(k2, ths.start_level(c)) if k is None else k)).any(axis=0)
-        object.__setattr__(raw, 'thr', dict(k=k2, pending=pending, passes=n, unsettled=moved, started=rp['started']))
+        object.__setattr__(raw, 'thr', dict(k=np.full_like(k2, ths.start_level(c)) if k is None else k, next=k2, pending=pending, passes=n, unsettled=moved, started=rp['started']))
         if not moved.any():
             return raw
         k = k2

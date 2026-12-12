@@ -53,6 +53,8 @@ def phase(T, s=None):
 
 def ladder(s):
     """(steps + 1,) the triggered rule's phase at each level: ln w_i = ln(w_start) x (1 - i / steps)^e (317c); level `steps` is 1, the end threshold."""
+    if s.get('path') == 'controlled':
+        return ladder_c(control(s))                                            # 386c: the output code reads the multiple of a level through `ladder`, whatever the path
     n = int(s.get('steps', 14))
     if n < 1 or int(s.get('dwell', 1)) < 1:
         raise ValueError('triggered threshold needs steps >= 1 and dwell >= 1')

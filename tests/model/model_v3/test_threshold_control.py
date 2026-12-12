@@ -82,3 +82,8 @@ def test_a_watching_control_leaves_the_replacement_as_it_is():
             h.demand(t)
             h.after(t, np.array([100.0]), np.array([12.0]), np.array([30.0]), np.array([0.0]), np.array([12.0]), np.array([12.0]))
     assert a.spec['extra'] == b.spec['extra'] == 'E1' and np.array_equal(a.PHI, b.PHI) and b.result()['runway'].shape == (6, 1) and 'runway' not in a.result()
+
+
+def test_ladder_reads_the_controlled_multiples_for_the_output_code():
+    s = dict(C, path='controlled')
+    assert np.array_equal(ths.ladder(s), ths.ladder_c(ths.control(s)))
