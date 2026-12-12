@@ -765,11 +765,13 @@ def finalize(dirs, out):
     got = fr.read(out, ('point.json', 'fan.csv', 'ribbons.csv', 'cube.csv', 'levers.csv'))
     got2 = fr.read(second, ('point.json',))
     readback = {nm: sum(1 for _ in csv.DictReader(open(out / nm, encoding='utf-8'))) for nm in ('m17.csv', 'm2_reading.csv', 'flows.csv', 'completion.csv', 'shortfall_fan.csv')}
+    rib_rows = list(csv.DictReader(open(out / 'ribbons.csv', encoding='utf-8')))
+    shares_ok = bool(rib_rows) and all(c in rib_rows[0] for c in SHARE_COLUMNS) and all(all(r[c] != '' for c in SHARE_COLUMNS) for r in rib_rows if r['metric'] != 'skipped') and all(0.0 <= float(r[c]) <= 1.0 for r in rib_rows if r['metric'] != 'skipped' for c in SHARE_COLUMNS[:4])      # 381c
     axes_ok = all({'x', 'levy'} <= set(csv.DictReader(open(out / nm, encoding='utf-8')).fieldnames) for nm in ('fan.csv', 'ribbons.csv', 'cube.csv'))
     ok_direct = all(v < 1e-6 for dd in direct.values() for v in dd.values()) if DRY else None
     cases_expected = len(SITS) * len(xs) * len(levies)
     acceptance = dict(parts=n, cases_expected=cases_expected, cases_found=len(head), flow_identities_failed=bad_ident, flow_identity_cases=len(idents), second_point_read_back=bool(got2['point.json']['coordinates']), contract_files_read_back=sorted(got),
-                      extra_files_rows=readback, identities=idents, axes_x_and_levy_in_fan_ribbons_cube=axes_ok, dry_equals_direct_max_abs_diff=direct if DRY else 'not run in the full mode', dry_equals_direct=ok_direct)
+                      extra_files_rows=readback, identities=idents, axes_x_and_levy_in_fan_ribbons_cube=axes_ok, ribbon_share_columns_read_back=shares_ok, ribbon_rows_read_back=len(rib_rows), dry_equals_direct_max_abs_diff=direct if DRY else 'not run in the full mode', dry_equals_direct=ok_direct)
     info = dict(META, mode=ARGS.mode, parts=n, part_jobs=[p['jobs'] for p in sorted(parts, key=lambda p: p['part'])], part_wall_s=[p['wall_s'] for p in sorted(parts, key=lambda p: p['part'])], jobs=sum(p['jobs'] for p in parts),
                 rows={nm: len(v) for nm, v in got.items() if nm != 'point.json'}, acceptance=acceptance, gaps={k: not v for k, v in GAPS.items()}, skipped=sorted({r['lever'] for r in rib}), sha256={f: hashlib.sha256((out / f).read_bytes()).hexdigest() for f in files},
                 plan_of_the_full_run=plan(max(n, 4)),
@@ -784,7 +786,7 @@ def finalize(dirs, out):
     if failed:
         print('FAILED cells (reported, not hidden):', failed, flush=True)
     print('lost effect signs:', lost, flush=True)
-    bad = lost or bad_ident or not axes_ok or (DRY and (not ok_direct or set(direct) != set(SITS))) or not all(readback.values()) or len(head) != cases_expected
+    bad = lost or bad_ident or not axes_ok or not shares_ok or (DRY and (not ok_direct or set(direct) != set(SITS))) or not all(readback.values()) or len(head) != cases_expected
     sys.exit(0 if not bad else 1)
 
 
