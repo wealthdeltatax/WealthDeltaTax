@@ -468,7 +468,7 @@ POINT_WEIGHT = 1.17          # a 1,000-path point chunk took about 65 s on Actio
 def settings(dry):
     """The size of a run, in one place: the dry run and the full run, and the full run's plan printed by the dry run."""
     return dict(dry=dry, xs=(10.0, 30.0) if dry else (5.0, 10.0, 20.0, 30.0), levies=('N1', 'constant') if dry else ('N1', 'N2', 'N3', 'constant'), seeds=(20261118,) if dry else (20261118, 20261125, 20261201),
-                point_n=50 if dry else 10_000, chunk=25 if dry else ARGS.chunk, cell_n=50 if dry else 1_000, grid_n=50 if dry else (ARGS.grid_paths or 10_000), ends=(150_000.0, 300_000.0) if dry else (75_000.0, 150_000.0, 300_000.0))
+                point_n=50 if dry else 10_000, chunk=CHUNK, cell_n=50 if dry else 1_000, grid_n=50 if dry else (ARGS.grid_paths or 10_000), ends=(150_000.0, 300_000.0) if dry else (75_000.0, 150_000.0, 300_000.0))
 
 
 def make_jobs(S):
