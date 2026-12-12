@@ -11,7 +11,7 @@ PINNED = 'f7cbb8948ca28eaede41e157c8c3af4f1b049be2c5288ef310bceab25c24d54d'   # 
 ROOT = Path(__file__).parents[3]
 GBR = ROOT / 'data' / 'country-packs' / 'GBR'
 GBR_SHA = 'e08593ae315281ee8e29100fe950903abb6763a0ee259595ccd840576685c32b'   # the UK pack_sha256, pinned: a rebuilt pack that changes a byte fails here
-KNOWN_UNORDERED = {'I-T3d', 'I-T3e', 'I-T3g', 'I-T3m', 'I-T3p'}   # register rows with low > central or central > high (finding of 048c, for the author)
+KNOWN_UNORDERED = {'I-T3g', 'I-T3p'}   # register rows with low > central or central > high (finding of 048c, for the author)
 PARTS = {'stamp_all': ['stamp_a', 'stamp_b'], 'income_tax': ['pay_a', 'pay_b']}
 
 
