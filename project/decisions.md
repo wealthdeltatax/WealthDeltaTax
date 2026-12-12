@@ -2,6 +2,9 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-12 (night, 4): 391c ruled; provenance and flow-limited briefs
+The author ruled 391c: fund above the cap is released as faster replacement, and the proactive council's rules still apply on top (a reversal wins over a cap release in the same year, guru default, tested in S1). Briefs written: 394c (the provenance table's generator committed, the 95 sourceless rows tagged, the 39 not-evidenced rows ranked by what they move), 395r (re-read the sources behind the 141 data and 75 literature rows; OpenAI notes), 396c (a flow-limited fund rule, held after 391c is read; a design decision for the author).
+
 ## 2026-12-12 (night, 3): run 9 planned; briefs 388c to 393w
 The next full run (392c, held) covers the rebased pack, the threshold start and lowering-pace axis (385c), the proactive council (364c), the reversible threshold control (386c), the fund-size cap (391c) and the three failure axes. Briefs written: 388c (printers on the three axes, agent 2), 389c (rebase the pack to the real 30.958% series), 390c (why household wealth is 5.65 x GDP, not 6.14), 391c (a fund-size cap as a council rule, caps 0.5 to 5 x GDP, held on the author's ruling of what the excess does), 392c (run 9, held), 393w (paper rewrite, held on run 9). 383c already answered why L grows (return compounding), so 391c tests a limiting rule and does not repeat it. 385c sweeps the open-loop threshold starts and lowering paces; 386c holds the reversible control.
 
