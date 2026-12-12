@@ -46,3 +46,4 @@ When the run is read, each row gets "held" or "failed" with the number, in the r
 - P15 not assessed: the ribbons have no failure-share column.
 - P1 (b): 1.22% is outside the stated interval 0.5 to 0.9 and inside the falsifier band 0.3 to 1.3.
 - P17: the byte-identity comparison was not obtained (runner loss at chunk 2000 and 5000).
+- P11 read by the guru (2026-12-12): the prediction mistook the measure (the gap is the whole cut revenue not funded, no reinstatement in the model); see the run record.

@@ -11,10 +11,10 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 370c (Pass-or-fail hygiene) | 372c |
-| Agent 3 | free |  |
-| Agent 4 | free |  |
-| Agent 5 | 288c (The headline baseline run and the headline…) |  |
-| Agent 6 | free |  |
+| Agent 3 | 367c (The limitations and assumptions page that…) |  |
+| Agent 4 | 373c (Rebuild the results dashboard around the f…) |  |
+| Agent 5 | 342c (The selected-effects point and the combine…) | 380c, then 381c |
+| Agent 6 | 364c (The reactive council) |  |
 | OpenAI agent (notes only) | 376r (Reduced-form closures for the self-limitin…) | 377r |
 <!-- agents:end -->
 
@@ -28,6 +28,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-12: 288c retired (PR 153): the headline run 8 and its byte-identity pair are in `results/final-run/2026-12-11-run8/`; numbers provisional; the author discusses them with the guru before any brief starts. Briefs 380c and 381c written; held briefs assigned.
 - 2026-12-12: 375c (PR 152) merged and retired: a source, range and status for every model input (436 rows).
 - 2026-12-11: 373c S1 and S2 (PR 150) merged (dashboard rebuilt, six views); 363r retired; 367c and 373c held for S2 and S3 after 288c.
 - 2026-12-11: 368c (PR 151) merged and retired (a headline cell reproduced from a clean clone, inside three standard errors); 367c S1 (PR 149) merged, brief open for S2; 373c (dashboard rebuilt, six views, 114 KB) on PR 150 awaiting green checks; OA-20261211-03 and -04 read (joint income-wealth evidence; effects reference is zero); 369r and 371r retired.

@@ -2,7 +2,7 @@
 
 - **Status:** hold; released by the guru when 288c and 373c S3 are merged and the author has read them
 - **Agent:** none
-- **Needs:** 288c, 373c
+- **Needs:** 373c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-11 ("fixed views for now, plan interactive")

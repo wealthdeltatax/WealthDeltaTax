@@ -2,7 +2,7 @@
 
 - **Status:** hold; released when 288c is merged, 377r is read and the author says
 - **Agent:** none
-- **Needs:** 288c, 377r
+- **Needs:** 377r
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-11 (the discussion of a full equilibrium model, self-limiting taxes and real data; held to refine over time)

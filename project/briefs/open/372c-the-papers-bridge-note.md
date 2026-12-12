@@ -1,8 +1,8 @@
 # 372: The papers bridge note: what the 288c findings change in the papers
 
-- **Status:** hold (after 288c and the author's read of it)
+- **Status:** hold; the author discusses the 288c results first (2026-12-12)
 - **Agent:** 2
-- **Needs:** 288c
+- **Needs:** none
 - **Length:** 1
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-11

@@ -1,8 +1,8 @@
 # 377: Real data for the income-tax comparison (research note)
 
-- **Status:** hold; released after 288c and the author's read of it
+- **Status:** hold; the author discusses the 288c results first (2026-12-12)
 - **Agent:** openai
-- **Needs:** 288c
+- **Needs:** none
 - **Length:** 1
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-11 (the discussion of a full equilibrium model, self-limiting taxes and real data; held to refine over time)

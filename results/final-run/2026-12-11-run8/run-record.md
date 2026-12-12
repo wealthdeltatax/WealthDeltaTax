@@ -47,3 +47,8 @@ Surprises from the list: item 5 happened (a median failing gap far above 1% of G
 
 ## Reproduction against 359c (full-mode check, run 48774666899)
 Counted from the start of replacement the point matches 359c: (a) six 87 (70 to 112) against 87.5 (70 to 110); nine 214 against 213; (b) six 71 against 70; nine 187 against 186. The 8-year gap in the earlier check was the counting convention only.
+
+## Guru read of P11 and the byte-identity pair (2026-12-12)
+- **P11:** the prediction mistook the measure. `unmet` is the revenue of taxes already cut (`D`, the revenue already replaced, `replacement.py` `demand`) less what cash and the fund L can pay in the year (`waterfall.py` `replace`), so it scales with how much was retired when the fund ran dry; its ceiling is all the retired revenue (31.46% of GDP at x 30 with the six retired). The cuts are funded from released surplus, so by the code they should stop after a breach, but this was not traced in a run. The model has no reinstatement of the cut taxes, so the gap persists each year: the worst gap over 300 years is the unreactive baseline's consequence, not a graded shortfall. Statement 5 must carry that caveat, and 364c (the reactive council) is where the response is tested.
+- **Identity pair:** the author accepted `flows.csv` to rounding (6 of 153,600 rows, at most 1e-9) for run 8; 380c makes the flow means order-independent for the next run. Labels settled: the chunking invariance and the reproduction of 359c (counted from the start of replacement). Everything else stays provisional.
+- **Runner losses:** `runner-losses.md`.

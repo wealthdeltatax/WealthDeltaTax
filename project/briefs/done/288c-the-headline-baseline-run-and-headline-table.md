@@ -1,6 +1,6 @@
 # 288: The headline baseline run and the headline table (the numbers the first paper opens with)
 
-- **Status:** ready (guru go/no-go GO 2026-12-11 below); S0, S1, S1b merged (PRs 116, 140, 141, 145, 147); the full run is dispatched by agent 5 on the author's word
+- **Status:** done (PRs 116, 140, 141, 145, 147, 153); the numbers are provisional (see the run record)
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 3
@@ -126,7 +126,7 @@ Author rulings: (1) a small model change that only adds an output series is allo
 - **Identity pair result (run 48881889432, all green but the compare):** nine of the ten merged files are byte for byte identical across chunk 1000 and chunk 2000 (fan, ribbons, cube, levers, m17, m2_reading, completion, shortfall_fan, headline.json). `flows.csv` differs in 6 of 153,600 rows in the last printed digit (max 1e-9 on a value near 184, a float summation order of chunk means). Decision for the guru: accept to rounding, or make the flow means order-independent (sum per-path totals with `math.fsum` before dividing) and rerun only the 12-part identity run. The `identity` job fails on `flows.csv` by design (it is strict), so the run shows red for that reason alone.
 - **Next (obsolete, kept for the record):** read both runs when they end (failed part: no merge; a part lost to the runner is rerun by dispatching again), compare the two chunkings' files byte for byte (the pair), then S2 (the report and the headline table pages).
 - **Not run:** the 75-minute part timing (the two full runs now measure it).
-- **State:** review (S2 done; the identity pair and P11 are the guru's)
+- **State:** done
 <!-- progress:end -->
 
 Run plan (printed by `python -I results/headline/run.py --mode dry --plan --parts 4`; an estimate, not a measurement): grid 2 situations x 4 x x 4 levies = 32 cases, 10,000 paths each in chunks of 1,000 = 320 point chunks; 166 ribbon cells (1,000 paths x 3 seeds each; 0 skipped by range); 120 cube cells; total weight 1,338, about 14.9 core-hours. In 4 parts of weight 333 to 342, each on 4 cores: about 57 minutes a part by the estimate, about 70 to 75 by the partial timing run (progress block), against the 355-minute cap (about 4.7 times headroom); plus about 3 minutes of set-up and a merge job of a few minutes. The second run of the byte-identity check (`chunk 5000`) repeats it. `--grid-paths N` cuts the non-reference grid cases to N paths (2,000 would cut the point weight from 480 to 126). Assumptions to replace by a measurement before relying on it: 40 s a weight, the 1.5 point weight, perfect scaling over 4 cores. Nothing is dispatched.

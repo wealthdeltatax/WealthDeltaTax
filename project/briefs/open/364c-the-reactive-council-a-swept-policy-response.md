@@ -1,8 +1,8 @@
 # 364: The reactive council: a swept policy response beside the unreactive baseline
 
-- **Status:** hold (after 288c's first run; the author, 2026-12-11)
-- **Agent:** none
-- **Needs:** 288c
+- **Status:** hold; the author discusses the 288c results first (2026-12-12)
+- **Agent:** 6
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-11

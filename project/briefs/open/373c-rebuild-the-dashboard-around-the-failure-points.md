@@ -1,8 +1,8 @@
 # 373: Rebuild the results dashboard around the failure points
 
-- **Status:** hold; S1 and S2 merged (PR 150); S3 after 288c
-- **Agent:** none
-- **Needs:** 288c
+- **Status:** hold; the author discusses the 288c results first (2026-12-12)
+- **Agent:** 4
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-11 ("more isn't always better, happy to lose unimportant views and condense graphs around the failure points")

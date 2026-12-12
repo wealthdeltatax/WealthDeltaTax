@@ -2,7 +2,7 @@
 
 - **Status:** hold; released after 342c, 369r and 376r, when the author has read them
 - **Agent:** none
-- **Needs:** 342c, 369r, 376r
+- **Needs:** 342c, 376r
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-11 (the discussion of a full equilibrium model, self-limiting taxes and real data; held to refine over time)
