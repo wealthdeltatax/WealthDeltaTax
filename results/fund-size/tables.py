@@ -6,7 +6,7 @@ f1 = lambda v, d=1: '' if v in ('', None) else f'{float(v):,.{d}f}'
 rd = lambda p: list(csv.DictReader(open(p)))
 TERMS = ('return', 'receipts', 'refunds_paid', 'costs_paid', 'replacement_paid', 'release_and_repaid', 'cap_cut_and_rebate', 'planned_draw')
 md = ['# 383c S1: the decomposition of L (one job)', '',
-      'Each decade: the terms are % of the GDP of the year before the decade (year 1: the year-1 GDP); signed (outflows negative); they add to the change in L as % of that GDP; the residual is the identity check. Median-path rows are medians over paths of each term and do not add. Pause = share of path-years the council held the cuts.', '']
+      'Each decade: the terms are % of the GDP of the year before the decade (year 1: the year-1 GDP); signed (outflows negative); they add to the change in L as % of that GDP; the residual is the identity check. Median-path rows are medians over paths of each term and do not add. The change is in the opening GDP; L close is % of that year's own GDP. Pause = share of path-years the council held the cuts.', '']
 for p in sorted(glob.glob(f'{out}/crossings_*.csv')):
     tag = p.split('crossings_')[1][:-4]
     md += [f'## Crossings, {tag}', '', '| N | threshold % of GDP | paths crossing | first year P10 | median | P90 | median path first year |', '|---|---|---|---|---|---|---|']
@@ -22,7 +22,7 @@ for p in sorted(glob.glob(f'{out}/crossings_*.csv')):
             for r in rows:
                 lo = r['L_open_median'] if lab == 'median' else r['L_open']
                 ch = r['change_median'] if lab == 'median' else r['change']
-                lc = r['L_close_median'] if lab == 'median' else r['L_close_pct_of_opening_gdp']
+                lc = r['L_close_median'] if lab == 'median' else r['L_close_pct_gdp']
                 rs = r['max_abs_residual'] if lab == 'median' else r['residual']
                 md.append(f"| {r['decade']} | {f1(lo)} | " + ' | '.join(f1(r[k]) for k in TERMS) + f" | {f1(ch)} | {f1(lc)} | {f1(100 * float(r['paused_share']), 0)}% | {f1(100 * float(r['started_share']), 0)}% | {float(rs):.1e} |")
             md.append('')
