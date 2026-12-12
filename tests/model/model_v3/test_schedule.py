@@ -74,3 +74,31 @@ def test_schedule_imports_numpy_only():
     mods = {a.name.split('.')[0] for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
     mods |= {n.module.split('.')[0] for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)}
     assert mods <= {'numpy', '__future__'}
+
+
+def test_S6_flat_knots_equal_the_logistic_with_tau_m_equal_tau_0_to_the_last_digit():
+    W = np.geomspace(0.1, 1e6, 997)
+    flat = S.knots_function(((1.0, 0.06), (10.0, 0.06), (1000.0, 0.06)), 0.5)
+    lg = S.rate_function(1.0, 0.06, 0.06, 0.5, 'logistic_ln')
+    assert np.array_equal(flat(W), lg(W)) and flat(0.49) == 0.0
+
+
+def test_S7_knots_are_joined_by_straight_lines_in_ln_w_and_flat_beyond_the_last():
+    f = S.knots_function(((1.0, 0.04), (4.0, 0.2), (16.0, 0.6)), 2.0)
+    assert f(2.0) == 0.04 and f(8.0) == pytest.approx(0.2, abs=1e-15) and f(32.0) == pytest.approx(0.6, abs=1e-15) and f(1e9) == 0.6 and f(1.999) == 0.0
+    assert f(4.0) == pytest.approx(0.12, abs=1e-12)                             # W = 4 is halfway in ln between W = 2 and W = 8
+    assert np.all(np.diff(f(np.geomspace(2.0, 1e4, 500))) >= 0.0)
+
+
+def test_S8_knots_sampled_from_the_logistic_follow_it():
+    m = 2.0 ** (np.arange(41) / 2.0)
+    lg = S.rate_function(1.0, 0.04, 0.9, 0.5, 'logistic_ln')
+    f = S.knots_function(tuple((float(q), float(lg(0.5 * q))) for q in m), 0.5)
+    W = np.geomspace(0.5, 0.5 * 2.0 ** 20, 2001)
+    assert np.max(np.abs(f(W) - lg(W))) < 2e-3
+
+
+@pytest.mark.parametrize('knots', [((2.0, 0.1),), ((1.0, 0.1), (1.0, 0.2)), ((1.0, 0.1), (3.0, 0.05)), ((1.0, 0.0), (3.0, 0.2)), ((1.0, 0.1), (3.0, 1.0001))])
+def test_S9_bad_knots_are_refused(knots):
+    with pytest.raises(ValueError):
+        S.knots_function(knots, 0.5)

@@ -1,6 +1,6 @@
 # 397: The control authority of the tax schedule: tau_0, tau_m, k_ln, the curve family and the threshold
 
-- **Status:** ready
+- **Status:** underway; S1 pushed, waits for the guru's approval of the grid
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3
@@ -45,11 +45,11 @@ Rules for the run of work: (1) If the next brief's Needs are not merged yet, sta
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
-- **Resume:** none.
-- **Not run:** everything.
-- **State:** not started
+- **Done:** S1 written: `knots_function` in `core/schedule.py` and the one runner line, tests S6 to S9, the driver `results/schedule-authority/run.py` (172 units: 30 curves as built and 28 matched at M2 1.0 and 1.5, both situations, one seed of 1,000 paths, x 10), the caller `.github/workflows/schedule-authority.yml`, the identity checks (`--identity`, and inside `--smoke`), `results/schedule-authority/grid.md` (wiring, curves, cost about 200 weight, four decisions for the guru).
+- **Next:** read the smoke and the identity run; then STOP for the guru's approval of the grid (grid.md, "For the guru to decide"); S2 only after it.
+- **Decisions:** the stored 294c solves are not needed (the council core takes `spec`); pace x is not re-solved per cell (x 10; the 75% line is an option in grid.md); the curve family is a driver setting, not a lever (levers.json, tripwire, architecture rows untouched).
+- **Gotchas:** nothing was run locally (AGENTS.md); `runner.py` is 491 of 492 lines, so the knots switch replaced the one line.
+- **Resume:** branch `code/397-schedule-authority`; read the smoke and identity runs.
+- **Not run:** the smoke, the identity run, S2.
+- **State:** underway (S1, waits for the guru's approval of the grid)
 <!-- progress:end -->

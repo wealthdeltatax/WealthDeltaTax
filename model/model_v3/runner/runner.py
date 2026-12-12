@@ -274,7 +274,7 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None):
     g, gdp_g, gh = ef.apply(ctx.eff, g, gdp_g)                      # 311c: effect levers (None: nothing); gh the households' own return, the fund and the state's ledger keep g
     T, P = g.shape                                                            # 295c: the run's years are the rows of g (the module's T is the default horizon)
     b = (tweak or (lambda x: x))(shaped(ctx, theta, spec['ratio']))
-    rate = sc.rate_function(spec['k_ln'], spec['tau_0'], spec['tau_m'], b.w_min, 'logistic_ln')
+    rate = sc.knots_function(spec['knots'], b.w_min) if spec.get('knots') else sc.rate_function(spec['k_ln'], spec['tau_0'], spec['tau_m'], b.w_min, 'logistic_ln')      # 397c: a curve by knots
     lam, ar = {**env_of(ctx, theta).lam, **sw.phase_kw(ctx.arm), **({'threshold_path': thr} if thr else {})}, ab.build(ctx.arm, ctx, theta, b, g, gdp_g)
     c, tap = ar.c, (bd.Tap(b, gdp_g, len(b.labels), P, **{k: lam[k] for k in ('n_phase', 'index') if k in lam}) if ar.name != 'legacy' else None)    # 152c: the household arm walks the years once: the ledger's walk (revenue.run_lines) feeds the burden's line flows
     fl = None if tap else bd.line_flows(b, rate, gh, gdp_g, c, hook=ar.make(), **lam)
