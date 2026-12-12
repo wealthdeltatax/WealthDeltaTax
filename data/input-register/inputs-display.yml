@@ -125,8 +125,8 @@ inputs:
   I-M8f: {unit: pct_per_year, decimals: 2, display_unit: "% of land value a year", scale: 1}
   I-M8g: {unit: gbp_bn, decimals: 0, display_unit: "£bn a year (negative is a loss)", scale: 1, note: "negative value is a loss"}
   I-D7a: {unit: pct_gdp, decimals: 2, display_unit: "% of GDP", scale: 1}
-  I-D7b: {unit: pct_gdp, decimals: 2, display_unit: "% of GDP", scale: 1}
-  I-D7c: {unit: ratio, decimals: 2, display_unit: "ratio", scale: 1}
+  I-D7b: {unit: pct_gdp, decimals: 3, display_unit: "% of GDP", scale: 1}
+  I-D7c: {unit: ratio, decimals: 3, display_unit: "ratio", scale: 1}
   I-D7d: {unit: gbp_bn, decimals: 1, display_unit: "£bn", scale: 1}
   I-D7e: {unit: pct_gdp, decimals: 1, display_unit: "% of GDP", scale: 1}
   I-D7f: {unit: pct, decimals: 1, display_unit: "% of the market-cap gain", scale: 1}
@@ -232,20 +232,20 @@ inputs:
   I-T2d: {unit: pct, decimals: 0, display_unit: "% of total", scale: 1}
   I-T2e: {unit: pct_per_year, decimals: 2, display_unit: "% a year", scale: 1}
   I-T2f: {unit: pct, decimals: 1, display_unit: "% of property, interest, dividend and other income", scale: 1}
-  I-T3a: {unit: pct_gdp, decimals: 2, display_unit: "% of GDP", scale: 1}
+  I-T3a: {unit: pct_gdp, decimals: 3, display_unit: "% of GDP", scale: 1}
   I-T3b: {unit: pct_gdp, decimals: 2, display_unit: "% of GDP", scale: 1}
   I-T3c: {unit: pct_gdp, decimals: 2, display_unit: "% of GDP", scale: 1}
-  I-T3d: {unit: pct_gdp, decimals: 2, display_unit: "% of GDP", scale: 1}
-  I-T3e: {unit: pct_gdp, decimals: 2, display_unit: "% of GDP", scale: 1}
-  I-T3f: {unit: pct_gdp, decimals: 2, display_unit: "% of GDP", scale: 1}
+  I-T3d: {unit: pct_gdp, decimals: 3, display_unit: "% of GDP", scale: 1}
+  I-T3e: {unit: pct_gdp, decimals: 3, display_unit: "% of GDP", scale: 1}
+  I-T3f: {unit: pct_gdp, decimals: 3, display_unit: "% of GDP", scale: 1}
   I-T3g: {unit: pct_gdp, decimals: 2, display_unit: "% of GDP", scale: 1}
-  I-T3h: {unit: pct_gdp, decimals: 2, display_unit: "% of GDP", scale: 1}
-  I-T3i: {unit: pct_gdp, decimals: 2, display_unit: "% of GDP", scale: 1}
-  I-T3j: {unit: pct_gdp, decimals: 2, display_unit: "% of GDP", scale: 1}
-  I-T3k: {unit: pct_gdp, decimals: 2, display_unit: "% of GDP", scale: 1}
-  I-T3l: {unit: pct_gdp, decimals: 2, display_unit: "% of GDP", scale: 1}
-  I-T3m: {unit: pct_gdp, decimals: 2, display_unit: "% of GDP", scale: 1}
-  I-T3n: {unit: pct_gdp, decimals: 2, display_unit: "% of GDP", scale: 1}
+  I-T3h: {unit: pct_gdp, decimals: 3, display_unit: "% of GDP", scale: 1}
+  I-T3i: {unit: pct_gdp, decimals: 3, display_unit: "% of GDP", scale: 1}
+  I-T3j: {unit: pct_gdp, decimals: 3, display_unit: "% of GDP", scale: 1}
+  I-T3k: {unit: pct_gdp, decimals: 3, display_unit: "% of GDP", scale: 1}
+  I-T3l: {unit: pct_gdp, decimals: 3, display_unit: "% of GDP", scale: 1}
+  I-T3m: {unit: pct_gdp, decimals: 3, display_unit: "% of GDP", scale: 1}
+  I-T3n: {unit: pct_gdp, decimals: 3, display_unit: "% of GDP", scale: 1}
   I-T3o: {unit: pct_gdp, decimals: 2, display_unit: "% of GDP", scale: 1}
   I-T3p: {unit: pct_gdp, decimals: 2, display_unit: "% of GDP", scale: 1}
   I-T3q: {unit: pct, decimals: 0, display_unit: "%", scale: 1}
