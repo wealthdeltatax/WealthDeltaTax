@@ -66,11 +66,28 @@ S1 and S2 are merged (PR 160). The design note `results/proactive-council/design
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 design note, S2 control and lever, S3 driver (PR 160, merged by the guru 2026-12-12). On branch `code/364-report`: the first study run (48972465381) read identical to the unreactive cells because the control sat on a hook class the headline never builds (it runs `Scenario` over `Stall` over `Council`); fixed (the driver now puts the control on both and fails loudly if the hook is not its own), rerun 48978092450 read: the control acts (grid 96 rows, variants 48, no failed job), `timing-check` 48978021858 green. Read: failure at x 10 N1 (a) 15.8% to 0.3 / 0.5 / 1.4% at lag 0 / 1 / 3; at x 20 60.5% to 0.2 / 0.2 / 0.7%; x 30 82.1% to 0 / 0 / 0.1%; the six retire at the same year as unreactive; the nine finish more often (x 30 (a) never 62% to 53 / 46 / 36%); stable (w 10) is year 8 everywhere (the cuts start and the level is the top one: the trivial stable), settled is the informative read (x 10 N1 year 8, x 20 (a) year 249 to 267, x 30 (a) 275 to 295, (b) x 20 63).
-- **Next:** read the rerun 48981472168 (settled now needs w years to the horizon; phi and level at the settled year added), write `results/proactive-council/report.md` (every reactive cell beside the unreactive cell, three failure axes, time to stable and settled, share of years at each level, what the lag costs, where it does not stabilise), the change report, open the pull request (`standard-checks` runs on it).
-- **Decisions:** author read and accepted the design note's assumptions (runway signal, R_low 10, R_high 30, pro rata reinstatement, stable and settled reads). Code's addition after the first read: settled is right-censored unless the unchanged stretch is at least w years (a change in the last year counted as settled before; hand case and test added). Reversal at once in the same year; extra cuts off and `fund_cap` refused while the control is on.
-- **Gotchas:** the study hook is not `ct.Council`: the headline runs `cs.st.Stall` (Scenario); a driver that changes a class must check `type(hk)`. Decode a two-stage log per stage (`grep "study (grid)"`), else the second stage overwrites the first.
+- **Done:** S1 to S3. Design note, control (`core/council.py`, `Replacement.observe` and `_reinstate`), lever `council_control`, tests, smoke entry, tripwire re-pin (PR 160, merged). Study driver and workflow, study read, `results/proactive-council/report.md`, `tables.md`, `cells_grid.csv`, `cells_variants.csv` (this branch `code/364-report`).
+- **Next:** guru merges when `standard-checks` on the pull request is green; the author reads the report (no setting chosen).
+- **Decisions:** reversal pounds = |f| x times the forward step's size, pro rata to retired receipts, same year; extra cuts off and `fund_cap` refused while on; settled needs w years to the horizon (code's addition, after the first read); the headline's hook is `Scenario` over `Stall` over `Council`, the control is put on top of both and the driver stops if the hook is not its own.
+- **Gotchas:** first study run read identical to unreactive (control on a class the run never builds); decode a two-stage log per stage.
 - **Resume:** none.
-- **Not run:** read of the rerun 48981472168 (started, not read); `standard-checks` on the final pull request (not opened).
-- **State:** rerun started, not read
-<!-- progress:end --><!-- progress:end -->
+- **Not run:** `standard-checks` on the final pull request and a second `timing-check` (council.py changed after the first; trivial), both started, not read.
+- **State:** done, pull request open, checks not read
+<!-- progress:end -->
+
+### Change report
+```
+Change report
+- Task: 364c The proactive council: one signed pace control, swept, beside the unreactive baseline
+- Files changed: model/model_v3/core/council.py (new: the control, band map, runway, stable and settled reads); core/replacement.py (observe, _reinstate, spec key `council`, council_result); core/waterfall.py (one hasattr call to observe); runner/fund_switches.py and runner.py (lever to the spec, refusal without the replacement); levers.json, lever_smoke.json, model-specs (lever-register, pace, architecture budget, parameter-provenance); tests/model/model_v3/test_council.py and conftest layer; results/proactive-council/ (design.md, run.py, tables.py, tables.md, cells_*.csv, meta_*.json, report.md); .github/workflows/proactive-council.yml; tripwire levers_sha256; friction-log entry.
+- What is different now: lever `council_control` (default off, every number as before) turns on a council that acts on its own solvency in both directions; results/proactive-council/report.md shows each reactive cell beside the unreactive cell over 288c's grid.
+- New or changed interfaces: `--lever council_control={...}` (keys levels, r_low, r_high, k, lag, ewma, dead, step, dwell, r_cap); `Replacement.observe(t, c, S, L)` called by the waterfall when the hook has it; workflow proactive-council.yml.
+- Acceptance criteria: every lever off byte for byte the unreactive result (tripwire re-pin of levers_sha256 only; held-at-top test equals the unreactive rule bit for bit): met on PR 160's checks as merged; budget and tripwire pass: PR 160 merged green, the final pull request's run not read; hand case for the control, each anti-oscillation part, the stable definition: test_council.py; test that the control reads only the year's information and never the situation: test_council.py; study with each reactive cell beside the unreactive cell, lag 0/1/3, time to stable and settled, retired share, reversal effort, severity, no chosen setting: met (report.md, tables.md). Partly met: stable (10 years at one level) is the year the cuts start in every cell, so the informative statistic is settled, among paths that reversed.
+- Deviations from the brief: settled is right-censored unless the unchanged stretch is at least w years (added after the first read); the stable and settled reads are reported for the base control at w 10 (w 5 and 20 are in cells.csv); one seed, 1,000 paths a cell, against run 8's three seeds (the unreactive cell is on the same paths; it reads close to run 8's).
+- Risks / follow-ups: (a) at x 20 and x 30 a third to two thirds of reversing paths have not settled by year 300; a read of whether the paces beyond 10 are worth it is the author's. The cells with under 20 reversing paths (b, x 10) have no settled statistics.
+- Instruction friction: one entry (decode_read.py overwrites cells.csv when two stages share a run log).
+- Verification: study 48984589706 (grid and variants, read; no failed job; first study run 48972465381 discarded, hook class wrong; 48978092450 and 48981472168 superseded), timing-check 48978021858 (green; council.py changed after), standard-checks on the pull request: started, not read; python -I project/tools/check_agent_docs.py: passed.
+- Overview sections likely needing an update: the model section (council_control), the results index (proactive-council).
+- Commit / branch: code/364-report; PR: see below.
+```
+
