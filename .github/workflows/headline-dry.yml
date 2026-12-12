@@ -3,7 +3,7 @@ name: headline-dry study (288c)
 run-name: ${{ inputs.by || 'code' }} 288c headline-dry study
 on:
   push:
-    branches: ['code/288-*', 'code/380-*', 'code/381-*']
+    branches: ['code/288-*', 'code/380-*', 'code/381-*', 'code/342-*']
   workflow_dispatch:
     inputs:
       by: {description: 'Role tag shown in the run name', default: 'code'}
@@ -36,6 +36,19 @@ jobs:
       artifact: headline-dry-chunk10
       timeout: 90
       print: run-info.json
+  selected:
+    # 342c: the second-point mode (--selected) on the dry run, with a dummy selection labelled as a test: it writes selected/point.json, selected_head.json and selected_vs_grounded.csv beside the grounded run's headline.json. Not a real selection.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[dry]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 342c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/headline/run.py --mode dry --workers {nproc} --selected results/headline/dry_selected_test.json --grounded results/final-run/2026-12-11-run8/headline.json --out out
+      out_dir: out
+      artifact: headline-dry-selected
+      timeout: 90
+      print: selected/point.json selected_head.json selected_vs_grounded.csv
+      print_max_kb: 200
   part:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[dry]')
     strategy:
