@@ -37,6 +37,9 @@ Any model change; choosing a cap or a limit; the flow-limited cap design (a sepa
 ## Open questions
 Whether the equity allocation of L is the model's A2 allocation (the agent reads the model and says).
 
+## Guru update 2026-12-12 (new information)
+364c's study has started on its branch (agent 6 reads, times and reports in S3). The S3 addendum waits on that report; use the three failure axes and the 342c bracket as the baseline beside every reactive result.
+
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** S1 (merged, PR 154). S2: the size against its bases (household wealth, receipts, expenditure, an assumed UK listed market, the fund's payments as a share of receipts), `results/fund-size/report.md` section S2 and `bases.csv` (run 48955843252, read).

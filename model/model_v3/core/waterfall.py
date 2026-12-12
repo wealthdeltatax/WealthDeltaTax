@@ -190,6 +190,8 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         S, c = S + dS, c - dS
         tS = np.minimum(L, need - dS)
         S, L = S + tS, L - tS
+        if hasattr(hook, 'observe'):                                                      # 364c: the proactive council reads the year's cash, L and its own D before the replaced revenue is paid
+            hook.observe(t, c, S, L)
         D, Delta = hook.demand(t)
         Lt = np.maximum(lA[t], n * (D + Delta))
 

@@ -1,6 +1,6 @@
 # 364: The proactive council: one signed pace control, swept, beside the unreactive baseline
 
-- **Status:** ready (the main model work for agent 6; 382c and 383c S1 and S2 have landed, read them at S1)
+- **Status:** ready (S1 and S2 merged, PR 160; S3: read the study, the timing check, the report)
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3
@@ -58,13 +58,19 @@ Choosing a setting; changing the unreactive baseline; the capital-allocation lev
 ## Open questions
 None. Settled by the author, 2026-12-12: reinstatement is pro rata across the retired taxes (marked as an assumption); the information lag is swept at 0, 1 and 3 years; every reactive result is shown beside run 8's unreactive cell for the same case.
 
+## Author ruling on failure reporting (2026-12-12)
+Reports and pages use the three axes of 382c (`results/failure-archetypes/report.md`), not the old flags: **severity** (maximum gap: under 5, 5 to 10, 10 to 20, 20% of GDP or more), **persistence** (years in breach: 1 to 9, 10 to 49, 50 to 99, 100 or more) and **lowest runway from year 50** (30 or more, 20 to 30, 10 to 20, 5 to 10, under 5 years), each as a share of paths, with a breach at 0.01% of GDP. The old flags (political failure, the 1e-9 fund flag, never finish) are retired from reports and headline pages and stay in the csv as labelled numerical diagnostics; earlier records (run 8, the predictions) are not rewritten. A figure that needs one number uses the share of paths in a stated tier, with the tier named. Censoring at 300 years is stated.
+
+## Guru instructions (2026-12-12, after PR 160 merged)
+S1 and S2 are merged (PR 160). The design note `results/proactive-council/design.md` is read and its assumptions are accepted as written (runway from the last k years of observed receipts, R_low 10 and R_high 30 swept, pro rata reinstatement, the stable and settled reads, the right-censoring at 300 years), with the author's rulings (discrete menu, lag 0, 1, 3, pace-only here and the threshold in 386c). Next, in order: (1) read the study started on the branch (`cells.csv`), standard-checks being green; (2) dispatch `timing-check` (model code changed) and read it; (3) write `results/proactive-council/report.md` and the change report: each reactive cell beside the unreactive 288c cell for the same case, the three failure axes (see the ruling above), time to stable and settled, the retired share at stability, the share of years at each level (the cap above all), reversal effort, direction changes, the maximum L over GDP, and the payments as a share of receipts (383c); (4) say plainly where the council stabilises, where it does not, and what the lag costs. No setting is chosen. The author does not need to say when runs are done: read them when they finish.
+
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** hold until the author has discussed the 288c results; then S1.
-- **Decisions:** none.
-- **Gotchas:** none.
+- **Done:** S1 design note `results/proactive-council/design.md` (control, runway, bands, three anti-oscillation parts, stable and settled definitions with hand cases). S3 driver `results/proactive-council/run.py` and workflow `.github/workflows/proactive-council.yml` (stages grid and variants; the workflow file is the one thing outside Touches, as for 382c). S2 code: `core/council.py` (new, budget row), `Replacement.observe` and `_reinstate`, one `hasattr` call in `waterfall_fund`, lever `council_control` (levers.json, register, pace.md, provenance rows, smoke entry), `tests/model/model_v3/test_council.py`, tripwire `levers_sha256` re-pinned (only levers.json changed).
+- **Next:** the author says when runs are done: read `standard-checks` (PR 160) and the study (`cells.csv`), fix what fails, dispatch `timing-check`, write `results/proactive-council/report.md` and the change report.
+- **Decisions:** reversal pounds = |f| x times the forward step's size (phase-one taxes plus phase-two taxes with phi above 0), spread pro rata to retired receipts, applied the same year before D is paid (the "at once" assumption); with the control on the extra-cut case is E0 and `fund_cap` is refused; stable year needs the cuts started; a second read, settled, is reported beside stable; `r_cap` 200 years.
+- **Gotchas:** no local test runs (rule); every test written blind, read on Actions; `timing-check` to dispatch (model code changed).
 - **Resume:** none.
-- **Not run:** everything.
-- **State:** hold
+- **Not run:** read of every run below. First `standard-checks` (48971095315) and `timing-check` (48970873395) failed on three things, all fixed in the next commit: `runner.py` and `fund_switches.py` over their line budgets (raised by 3 and 4, Total +7), a line in `council.py` that the country-name rule read as an amount ("3, k"), and one of my tests calling `demand` twice. The smoke (48971038881) ran both stages clean, in 30 years nothing but the top level is reached. Started, not read: study `[run]` grid and variants 48972465381 (commit after 9638dff3), `standard-checks` on PR 160 48972468013. Second `standard-checks` (48972525029) failed on one more line: the country-name rule read `30.0, k` in `council.py` as an amount; reordered, pushed (new `standard-checks` run started, not read). `timing-check` not rerun yet (dispatch after checks are green).
+- **State:** study started, not read
 <!-- progress:end -->

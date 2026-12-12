@@ -2,6 +2,42 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-12 (late): friction log triaged; guides edited; 387c written
+The guides now carry what two or more entries asked for: decode a multi-job log per job, the full-size part rule (chunk 1000, three workers, fresh process, checkpoint one part, memory line), run-appearance delay, the conventions path, and a Touches checklist in the brief template. Nine entries moved to the archive; four stay open. The remaining tool gaps (decode per job, timing-check group, numerics path, memory line) are brief 387c. The 211c skills re-upload stays an author to-do.
+
+## 2026-12-12 (night): 342c retired: the bracket's answer to 379c's gate
+
+- **342c merged (S1 PR 162, S2 setup PR 166, S2 run and report PR 168) and retired.** Run 48978048272 (two jobs, about 12 minutes each, results branch `results/288c-342-48978048272`; outputs and `report.md` in `results/final-run/2026-12-12-selected-bracket/`): the mirror bracket (upside E3 +0.5, B1 +0.25, T1 +0.25, S1 +0.05; adverse the exact negatives) at the point x 10, N1, 10,000 paths, the same seed as run 8, beside the zero-effects point, on the three failure axes. Illustrative scenarios, the author's judgement, not a forecast.
+- **Result (situation a):** ever-breach share 15.86% with no effects, 13.30% upside, 17.78% adverse (about -16% and +12% of the failures); the 100-years-or-more persistence tier 9.72% to 6.92% and 11.82%; lowest runway under 5 years 15.91% to 13.33% and 17.85%; six median -5 and +6 years, nine -12 and +14; payer share at year 30 +2.0 and -2.1 points. **Situation b:** about 1% throughout; tier moves are a handful of paths and no direction should be read. **No tier appears or vanishes; the failure is the same slow late drain in every case.** The response is a little stronger upside than adverse.
+- **The guru's reading of 379c's gate.** At this size the effects move the failure map modestly (2 to 3 points of paths in (a)) and not in kind; they are second order beside the pace, which moves (a) failure from 16.5% at x 10 to 64% at x 20. The bracket is small by construction (half a percent of output, a quarter of a point of return, five percent of the bill); it does not show what a large behavioural response does. So the accumulation and price block (379c) is not needed to read the pace and levy map, and it is not ruled out as a stress at a larger signed range. 379c stays on hold for the author's call; its `Needs` are cleared.
+
+## 2026-12-12 (evening, 3): PRs 160, 165 and 166 merged; instructions to the agents; 378c vintage ruled (provisional)
+
+- **Merged (checks green; the briefs stay open):** PR 160 (364c S1 and S2: the design note and the `council_control` lever with its tests, tripwire re-pinned), PR 165 (378c S1: `inputs-real.csv`, 46 rows of comparator inputs beside the real series), PR 166 (342c S2 setup: the bracket sheets, the 382c axes, the selected-points workflow, not run).
+- **Instructions written into the briefs:** 364c (read the study and the timing check, then the report with each reactive cell beside the unreactive one; design assumptions accepted); 342c (dispatch both bracket sheets, then the change report: the first answer to 379c's gate); 378c (below); 385c (PR 164 merges when its timing part is read; then S2 with three seeds).
+- **378c vintage (guru, option b, provisional):** the pair runs on the old receipts vintage (31.46% for the nine, as run 8 and the runs in flight) with the real series (30.96%) as a sensitivity; the pack is not rebased now (a separate decision at the next headline refresh); cash-basis pack and national-accounts OBR series are never mixed in one line.
+- **Nothing retired this time:** each brief has a stage still to run.
+
+## 2026-12-12 (evening, 2): the author's ruling on the failure definitions (382c)
+
+- **Accepted (author):** the three axes of 382c as the new failure definitions: severity (maximum gap), persistence (years in breach) and the lowest runway from year 50, with the proposed cut points, each reported as a share of paths. **The old flags are retired from reports and headline pages** and kept in the csv as labelled diagnostics (the author's choice over keeping them printed); earlier records and the predictions are not rewritten.
+- **Consequences:** the dashboard map (373c view 1, coloured by political failure share) needs a new colouring by a stated tier (a later dashboard change; the guru will brief it with 385c S3); 342c, 364c and 385c now report the three axes (a ruling section added to each brief); 370c is released and applies the ruling to the pass-or-fail tests and gates (agent 2 when it has tokens).
+
+## 2026-12-12 (evening): 385c S1 grid approved with three seeds; 378c assigned to agent 4; 370c waits for the author's 382c ruling
+
+- **385c S1 grid approved (guru):** three seeds (719 weight, 4 parts of about 55 minutes), block B across x, block D's centre descent at all four x, the 382c archetypes and runway tiers for every cell. Agent 3 goes to S2 (a timing part first).
+- **378c assigned to agent 4 (the free agent):** S1 (the real series named by 377r) now; S2 (the paired run) after the 342c bracket is read.
+- **370c (agent 2, out of tokens) has nothing pushed and is blocked on the author's ruling on 382c's proposed failure definitions.**
+
+## 2026-12-12 (afternoon, 8): 372c retired; the papers bridge kept for the paper rewrite
+
+- **372c retired (PR 161).** `project/papers-bridge.md` stays in the repo as the working note for the rewrite of the papers: 14 rows of 348c read against run 8, 7 new-finding rows, what the first paper can and must not claim. The author has read it and finds it useful for the rewrite and for not repeating incorrect information. Its numbers are run 8's, provisional; re-read it against later runs (364c, 385c, 342c) before any paper is edited.
+
+## 2026-12-12 (afternoon, 7): 373c retired (dashboard S3)
+
+- **373c merged (S1, S2 PR 150; S3 PR 163, checks green) and retired.** The dashboard now carries run 8: completion curves from `completion.csv` (32 cases), the shortfall from `headline.json` and `shortfall_fan.csv`, the lever ribbons (P10 to P90, six and nine years, median-year metrics only: no failure-share column in the committed ribbons, so P15 is not on the page), and the predictions held or failed under the map. Slim copies of three run 8 files are in `results/dashboard/data/`; page data 368 KB; 13 tests and the headless check pass. The map is still the 359c pace map (base fund); the run 8 views say they use the 288c headline (fund A2 s 6). The ribbon `replace` rows carry the label "cap fails at every setting tested (361c)".
+- **Not on the page, by design for now:** the 382c failure archetypes and runway tiers (the author has not ruled on the proposed definitions), the 385c joint grid (its view is 385c S3), the 342c bracket. 374c (the interactive explorer) stays on hold for the author.
+
 ## 2026-12-12 (afternoon, 6): 342c S1 and 372c S1 merged; the author selects a mirror-image bracket for 342c S2
 
 - **342c S1 merged (PR 162) and 372c S1 merged (PR 161).** 342c: the selection sheet, the checker (a missing lever, a value outside the range, a non-zero row without text and an overlap without a ruling all fail) and the second-point mode of the driver; no real number produced. 372c: `project/papers-bridge.md` (14 rows of 348c against run 8, 7 new-finding rows, what the first paper can and must not claim); done for the author to read, brief stays open until he does.

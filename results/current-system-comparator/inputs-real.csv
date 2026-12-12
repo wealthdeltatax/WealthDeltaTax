@@ -1,0 +1,47 @@
+id,input,unit,pack_low,pack_central,pack_high,real_low,real_central,real_high,gbp_bn,status,source,vintage,basis,note
+b0_income_tax,starting receipts: income tax,% of GDP,,10.6,,,10.726,,329.3,data,OBR EFO October 2026 Table A.5 over Table A.3 GDP,2025-26 outturn,National Accounts,pack value is a forecast of an old vintage on a cash basis (IFS revenue composition from OBR March 2023)
+b0_nics,starting receipts: National Insurance,% of GDP,,6.53,,,6.658,,204.4,data,OBR EFO October 2026 Table A.5 over Table A.3 GDP,2025-26 outturn,National Accounts,
+b0_vat,starting receipts: VAT,% of GDP,,6.22,,,5.873,,180.3,data,OBR EFO October 2026 Table A.5 over Table A.3 GDP,2025-26 outturn,National Accounts,
+b0_corporation_tax,starting receipts: corporation tax,% of GDP,,3.37,,,3.202,,98.3,data,OBR EFO October 2026 Table A.5 over Table A.3 GDP,2025-26 outturn,National Accounts,
+b0_business_rates,starting receipts: business rates,% of GDP,,1.29,,,1.094,,33.6,data,OBR EFO October 2026 Table A.5 over Table A.3 GDP,2025-26 outturn,National Accounts,
+b0_council_tax,starting receipts: council tax,% of GDP,,1.75,,,1.642,,50.4,data,OBR EFO October 2026 Table A.5 over Table A.3 GDP,2025-26 outturn,National Accounts,
+b0_cgt,starting receipts: capital gains tax,% of GDP,,0.77,,,0.792,,24.3,data,OBR EFO October 2026 Table A.5 over Table A.3 GDP,2025-26 outturn,National Accounts,
+b0_iht,starting receipts: inheritance tax,% of GDP,,0.27,,,0.277,,8.5,data,OBR EFO October 2026 Table A.5 over Table A.3 GDP,2025-26 outturn,National Accounts,
+b0_stamp_duties,starting receipts: stamp duties (property 16.6 plus shares 4.7),% of GDP,,0.66,,,0.694,,21.3,data,OBR EFO October 2026 Table A.5 over Table A.3 GDP,2025-26 outturn,National Accounts,the comparator sums two lines whose bases differ
+gdp,nominal GDP,GBP bn,,,,,3070,,3070,data,OBR EFO October 2026 Table A.3,2025-26,National Accounts,the divisor of the nine shares above
+it_paye,income tax: PAYE,GBP bn,,,,,,,280.5,data,OBR EFO October 2026 Table A.5,2025-26 outturn,National Accounts,PAYE includes employment and pension income; the base income tax reaches is mostly earnings
+it_sa,income tax: self assessment,GBP bn,,,,,,,54.1,data,OBR EFO October 2026 Table A.5,2025-26 outturn,National Accounts,
+it_other,income tax: other adjustments,GBP bn,,,,,,,-5.2,data,OBR EFO October 2026 Table A.5,2025-26 outturn,National Accounts,
+eps_income_tax,GDP response eps: income tax,ratio,1.0,1.2,1.5,,,,,judgement (unsourced),I-C1a,,,keep as a sensitivity; OBR own-base value is in eps_base_it_nics
+eps_nics,GDP response eps: National Insurance,ratio,0.9,1.0,1.1,,,,,judgement (unsourced),I-C1b,,,keep as a sensitivity
+eps_vat,GDP response eps: VAT,ratio,0.9,1.0,1.1,,,,,judgement (unsourced),I-C1c,,,keep as a sensitivity
+eps_corporation_tax,GDP response eps: corporation tax,ratio,1.0,1.5,2.0,,,,,judgement (unsourced),I-C1d,,,keep as a sensitivity
+eps_business_rates,GDP response eps: business rates,ratio,0.0,0.3,0.6,,,,,judgement (unsourced),I-C1e,,,0.3 matches the OBR CGT-to-housing value and not the business-rates base value
+eps_council_tax,GDP response eps: council tax,ratio,0.0,0.2,0.5,,,,,judgement (unsourced),I-C1f,,,no comparable national coefficient found
+eps_base_it_nics,own-base elasticity: income tax and NICs combined to wages and salaries,ratio,,,,,1.2,,,data (not wired),OBR Working Paper No. 3 Table 2.18,2012,,applies to the tax's own base; the comparator applies eps to GDP deviations
+eps_base_vat,own-base elasticity: VAT to consumer expenditure,ratio,,,,,1.0,,,data (not wired),OBR Working Paper No. 3 Table 2.18,2012,,
+eps_base_corporation_tax,own-base elasticity: non-oil non-financial corporation tax to profits,ratio,,,,,1.5,,,data (not wired),OBR Working Paper No. 3 Table 2.18,2012,,
+eps_base_business_rates,own-base elasticity: business rates to output,ratio,,,,,1.0,,,data (not wired),OBR Working Paper No. 3 Table 2.18,2012,,
+eps_base_cgt,own-base elasticity: CGT to housing (low) and equity (high),ratio,,,,0.3,,1.8,,data (not wired),OBR Working Paper No. 3 Table 2.18,2012,,
+eps_base_iht,own-base elasticity: IHT to equity (low) and housing (high),ratio,,,,0.5,,0.8,,data (not wired),OBR Working Paper No. 3 Table 2.18,2012,,
+eps_base_sdlt,own-base elasticity: property transaction tax to transactions (low) and housing (high),ratio,,,,1.0,,1.2,,data (not wired),OBR Working Paper No. 3 Table 2.18,2012,,
+eps_base_stamp_shares,own-base elasticity: stamp duty on shares to equity,ratio,,,,,1.0,,,data (not wired),OBR Working Paper No. 3 Table 2.18,2012,,
+gap_income_tax,output-gap elasticity: income tax,ratio,,,,,0.9,,,data (not wired),OBR Working Paper No. 3 Table 2.19,2012,,a response to the output gap and not to trend growth
+gap_nics,output-gap elasticity: NICs,ratio,,,,,0.9,,,data (not wired),OBR Working Paper No. 3 Table 2.19,2012,,
+gap_vat,output-gap elasticity: VAT,ratio,,,,,1.1,,,data (not wired),OBR Working Paper No. 3 Table 2.19,2012,,
+gap_corporation_tax,output-gap elasticity: non-oil non-financial corporation tax,ratio,,,,,6.3,,,data (not wired),OBR Working Paper No. 3 Table 2.19,2012,,
+gap_business_rates,output-gap elasticity: business rates,ratio,,,,,1.0,,,data (not wired),OBR Working Paper No. 3 Table 2.19,2012,,
+gap_capital_taxes,output-gap elasticity: capital taxes,ratio,,,,,7.1,,,data (not wired),OBR Working Paper No. 3 Table 2.19,2012,,
+window,GDP response window I-C1g,years,3,5,10,,,,,judgement (unsourced),I-C1g,,,a chosen persistence rule and not a measured collection lag; the OBR one-step coefficients are 0.5 in year one and 0.2 in year two
+eta_wealth,wealth response eta (income tax and NICs; also CGT IHT stamp),ratio,0,0.5,1,,,,,judgement (weak evidence),I-D15a to I-D15e,,,old correlations: 14 of 81 tests significant against about 4 by chance (n 21); income tax reaches taxable income flows and not unrealised appreciation; keep as a sensitivity and do not read as the share of wealth growth taxed
+ageing,ageing and spending drift a,pp of GDP per decade,0,1.5,3,0,1.62,3,,data anchor for the central; ends kept from the judgement sweep,OBR Fiscal risks and sustainability July 2026 Table 3.1,2025-26 to 2075-76,,primary spending 40.5 to 48.6% of GDP over 50 years (1.62 a decade); age-related 26.3 to 34.5 (1.64); the path is non-linear
+labour_share_2007,labour share of income,% of GDP-income,,,,,60.6,,,data,ONS FZLN labour share of income whole economy,2007,,
+labour_share_2023,labour share of income,%,,,,,57.1,,,data,ONS FZLN,2023,,
+labour_share_2024,labour share of income,%,,,,,58.0,,,data,ONS FZLN,2024,,
+labour_share_2025,labour share of income,%,,,,,59.0,,,data,ONS FZLN,2025,,fall then recovery
+erosion,labour-share erosion d,% relative decline per decade,0,2.5,5,0,1.48,3.65,,derived from data (two windows of one series; no window preferred),ONS FZLN annual,2007 to 2025 and 2007 to 2023,,1.48 is 2007 to 2025 and 3.65 is 2007 to 2023; the earlier 323r note recommends a central of zero
+realised_gains_2425,realised capital gains,GBP bn,,,,,,,127,data,HMRC Capital Gains Tax statistics 2024-25,2024-25,,up 82% on 2023-24; may not be a normal annual rate
+realised_gains_2324,realised capital gains,GBP bn,,,,,,,69.8,data,HMRC Capital Gains Tax statistics,2023-24,,
+cgt_liabilities_2425,capital gains tax liabilities,GBP bn,,,,,,,24.2,data,HMRC Capital Gains Tax statistics 2024-25,2024-25,,
+unrealised_share,unrealised gains as a share of gain-bearing assets (I-T4e),%,20,35,50,,,,,judgement (no UK stock found),I-T4e,,,the share of annual wealth growth that income tax reaches has no official statistic
+household_net_worth,household sector net worth,GBP tn,,,,,10.8,,,data (official statistics in development),ONS National Balance Sheet preliminary 2026,2025,,annual series 1995 to 2025; no decile breakdown

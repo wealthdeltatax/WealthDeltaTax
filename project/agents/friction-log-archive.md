@@ -470,3 +470,56 @@ Closed entries (fixed or dropped) moved from `project/agents/friction-log.md` by
 - Cost: two pushes and one 11 minute run.
 - Suggest: say in the budget block note that a test named `test_<stem>.py` is counted on its code row's test column, and that a conflicted PR runs nothing until main is merged in.
 - Status: fixed (architecture.md 6: the test column rule; AGENTS.md Git: a conflicted pull request runs nothing)
+
+### 2026-11-30 · 188g retirement · guru
+- Instruction: none: missing (nothing guards `project/decisions.md` against being overwritten).
+- Happened: commit 845f398 cut it from 551 lines to 14; the lane plan check, doc check and project tests all passed on that tree.
+- Cost: history gone from main until restored from git.
+- Suggest: a project test that fails when the decision log loses an existing heading.
+- Status: fixed 292c (the decision-log guard test)
+
+### 2026-11-30 · 212c · code
+- Instruction: `results/final-run/how-to-run.md`, step 7 (`validation.md` copied from the previous record).
+- Happened: the run 2 record's `validation.md` is committed empty (0 bytes); no check notices. Not edited: older records are out of 212c's scope.
+- Cost: a few minutes. Suggest: restore it from the run 2 validator output, or note the gap in that folder. 
+- Status: fixed 292c (the empty file guard)
+
+### 2026-12-07 · 299c · code
+- Instruction: `project/agents/agent-code.md`, Reading a run (decode the log with `decode_read.py`).
+- Happened: a matrix run with several legs prints files of the same name (`tables.md`, `cells.csv`, `meta.json`) into one log; decoding the whole log mixes legs and reports FAIL on sha256. Also the artifact zip cannot be downloaded from a session (blob host blocked), and `cells.csv` over `print_max_kb` is skipped.
+- Cost: about ten minutes to find that each leg must be decoded on its own (`grep -a '^study (leg) ' run.log | cut -f3-`).
+- Suggest: say so in the guide, or make `decode_read.py` split by job name.
+- Status: fixed (agent-code.md Reading a run: decode each job on its own)
+
+### 2026-12-07 · 311c · code
+- Instruction: `AGENTS.md`, Runs (a study starts on a push whose head commit message contains the run marker) and Finishing a brief (`standard-checks` starts by itself on the pull request).
+- Happened: on `code/311-economic-effect-scenarios` (rebased on main, force-pushed with lease, draft pull request 95 opened) no run appeared for about eight minutes after each push and after the pull request opened; `gh run list` was empty, and `effects-stage-one.yml` was not among the registered workflows. A hand dispatch of `model-checks.yml --ref <branch>` started at once (47903387593). Then the study run for the first marked push (407df3b) appeared (47904116146) with the skipped run of the earlier push. So the events were delayed, not lost; I had pushed a second marked commit meanwhile in the belief they were lost, which may queue a duplicate study run.
+- Cost: about 15 minutes, a hand dispatch of `standard-checks` and a possible duplicate study run.
+- Suggest: say in `AGENTS.md` that a run can take up to ten minutes to appear after a push, and not to push a second marked commit.
+- Status: fixed (agent-code.md: a run can take ten minutes to appear)
+
+### 2026-12-08 · 335c · code
+- Instruction: brief 335c, Read line (a results folder named pace-jump), and agent-code.md, First steps 3 (a conventions file under a reference folder at the repo root).
+- Happened: the brief's folder does not exist (307c's study is in the pace-rule-anomalies folder); the conventions file is under project/agents/reference/code/, not the root reference folder.
+- Cost: a few minutes of searching with git ls-files.
+- Suggest: fix the two paths in the brief and in the code guide.
+- Status: fixed (agent-code.md path)
+
+### 2026-12-08 · 333c · code
+- Instruction: brief 333c, Touches (effects, smoke list, spec, tests) against its first acceptance criterion.
+- Happened: S1 below 0 was refused by `model/model_v3/core/replacement.py`, and `tests/model/model_v3/test_effects.py` stood at 149 of its 150-line budget; neither was named.
+- Cost: an edit outside Touches (so no ready-to-merge) and a second test file.
+- Suggest: when a brief widens a lever's range, grep for the same bound downstream and list the files.
+- Status: fixed (brief-template.md Touches checklist)
+
+- 2026-12-09 (code, 319c): `decode_read.py` run on a whole log of a multi-job study (six jobs print files of the same name) overwrites each file and prints FAIL for the sha256 of all but the last. Worked around by splitting the log by job name first. A note in `agent-code.md` (Reading a run) or a per-job output folder in the decoder would remove it.
+- Status: fixed (agent-code.md Reading a run, with 299c)
+
+- 2026-12-10 (code, 341c): the Touches list named `arm.py`, `levers.json`, `lever_smoke.json`, tests and `line-growth.md`, but a new lever with a new module also needs `runner.py` (the context field), `conftest.py` (layer table), `architecture.md` (budget rows and totals), `lever-register.md`, the tripwire baseline (`levers_sha256`) and a workflow caller. Cost: the pull request cannot be READY TO MERGE. Suggest: the brief template for a lever lists these six files.
+- Status: fixed (brief-template.md Touches checklist; line-anchor.md)
+
+- 2026-12-10 (code, 341c): 255c's reinvestment is a driver patch (`HouseholdHook._year` replaced by a wrapper), so a switch class above it cannot scale the yield it adds; the first anchor read 1.57 points over the index in a, not 1.10 (smoke 48481437442). Cost: one rebuild and a smoke. Suggest: a note in `model-specs/line-anchor.md` (done) and in any brief that scales a household-year quantity: apply it inside `arm.py`'s own `_year`.
+- Status: fixed (brief-template.md Touches checklist; line-anchor.md)
+
+- 2026-12-11 (code, 288c): full-size parts on hosted runners died ("shutdown signal" or "lost communication") in 12 of 13 attempts until each job ran in a fresh process with one core spare; chunks of 2,000 and 5,000 paths still lost runners (memory). A part that takes two hours needs a checkpoint, and a per-run memory figure in the plan, before it is dispatched.
+- Status: fixed (agent-code.md: a full-size part)

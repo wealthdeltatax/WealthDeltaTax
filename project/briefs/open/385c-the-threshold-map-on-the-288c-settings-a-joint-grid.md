@@ -37,6 +37,12 @@ Any model change; choosing a path or an end value (council parameters, swept); b
 ## Open questions
 S1 settles the exact grid and cost.
 
+## Guru approval of the grid (2026-12-12)
+The S1 grid (`results/threshold-grid/grid.md`, PR 164) is approved with these four decisions: (1) **three seeds** (20261118, 20261125, 20261201, as run 8's ribbons): 719 weight, 4 parts of about 55 minutes, so a cell's sampling error falls to about 1 to 1.7 points, which the comparison of descents against the fixed cell needs; the 10,000-path points stay on one seed. (2) Block B across x (16 cells per seed). (3) Block D's centre descent at all four x. (4) The 382c archetypes and runway tiers for every cell (a row per cell). Dispatch one part at full size as the timing run before the second (`only_part`), then the rest; read the fixed cells against run 8's before reading any descent. Reading of the end threshold against the levy and x is the point of the map; nothing is chosen.
+
+## Author ruling on failure reporting (2026-12-12)
+Reports and pages use the three axes of 382c (`results/failure-archetypes/report.md`), not the old flags: **severity** (maximum gap: under 5, 5 to 10, 10 to 20, 20% of GDP or more), **persistence** (years in breach: 1 to 9, 10 to 49, 50 to 99, 100 or more) and **lowest runway from year 50** (30 or more, 20 to 30, 10 to 20, 5 to 10, under 5 years), each as a share of paths, with a breach at 0.01% of GDP. The old flags (political failure, the 1e-9 fund flag, never finish) are retired from reports and headline pages and stay in the csv as labelled numerical diagnostics; earlier records (run 8, the predictions) are not rewritten. A figure that needs one number uses the share of paths in a stated tier, with the tier named. Censoring at 300 years is stated.
+
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** nothing yet.

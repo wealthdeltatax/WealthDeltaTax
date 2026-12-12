@@ -1,6 +1,6 @@
 # 370: Pass-or-fail hygiene: report, do not fail, where a check asserts a result
 
-- **Status:** hold; applies the failure definitions once the author rules on 382c's proposals (`results/failure-archetypes/report.md`)
+- **Status:** ready (the author ruled on 382c's axes, 2026-12-12; agent 2 resumes when it has tokens)
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1
@@ -33,11 +33,14 @@ Any model change; any threshold value.
 ## Open questions
 None.
 
+## Author ruling on failure reporting (2026-12-12)
+370c applies this ruling to the pass-or-fail tests and gates: reports and pages use the three axes of 382c (`results/failure-archetypes/report.md`), not the old flags: **severity** (maximum gap: under 5, 5 to 10, 10 to 20, 20% of GDP or more), **persistence** (years in breach: 1 to 9, 10 to 49, 50 to 99, 100 or more) and **lowest runway from year 50** (30 or more, 20 to 30, 10 to 20, 5 to 10, under 5 years), each as a share of paths, with a breach at 0.01% of GDP. The old flags (political failure, the 1e-9 fund flag, never finish) are retired from reports and headline pages and stay in the csv as labelled numerical diagnostics; earlier records (run 8, the predictions) are not rewritten. A figure that needs one number uses the share of paths in a stated tier, with the tier named. Censoring at 300 years is stated.
+
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** S1 items 1 to 4 (item 3 and 4 in the headline printer only) and 5: `accept.sh` step 5 reports `unfilled_paths` against the 5% with a warning and does not fail (test added); `--expect-reproduction` (default on) in the 11 studies that stopped on a stored number; `results/headline/dry_tables.py` labels the 1e-9 flags "numerical, not material" and prints "not by year N" for "never"; three brief suggestions.
-- **Next:** the author reads the change report; the remaining printers and the metric definitions are brief suggestions (no agent yet).
-- **Decisions:** started on the author's word although the brief is on hold for the 382c ruling; items 1 to 4 do not use the failure definitions, which stay unapplied.
+- **Next:** the author reads the change report; the three-axis reporting, the remaining printers and the metric definitions are brief suggestions (no agent yet).
+- **Decisions:** started on the author's word while the brief was on hold; the author's ruling of 2026-12-12 (three axes of 382c) arrived during the work and is NOT applied: the headline run does not carry per-path years in breach or lowest runway (only `results/failure-archetypes/` does), so printing the three axes needs a run-output change outside Touches; see the change report.
 - **Gotchas:** `model-specs/metrics.md` is generated from `data/input-register/metrics.json`, so the label for P10 and P11 was not hand-edited; the brief's `tests/model/model_v3/acceptance.md` is `model-specs/acceptance.md`.
 - **Resume:** none.
 - **Not run:** no study and no test locally; the new test and `standard-checks` run on Actions (started, not read).
@@ -53,6 +56,7 @@ None.
 - New or changed interfaces: one optional command-line flag in 11 study drivers; no model file, default, register row or threshold changed; no stored number changed; the workflows are unchanged (the default is on)
 - Acceptance criteria: the default run of `accept.sh` passes as before and prints the warning rule: met by reading (not run; the new test is the check); no invariant check is weakened: met (every identity in the 11 studies was separated from the stored-number condition and still stops); every flag change is listed: met (above)
 - Deviations from the brief: (a) item 3 covers the headline printer only: the metric rows P10 and P11 are generated from `data/input-register/metrics.json` and compared by `tests/model/data`, so a hand edit of `model-specs/metrics.md` would fail; (b) item 4 covers the headline printer only (about 14 older printers print "never" and `never_share` is also a data key); both are a brief suggestion; (c) `model-specs/acceptance.md` is touched, the brief names `tests/model/model_v3/acceptance.md`, which does not exist; (d) started although the brief is on hold for the 382c ruling, on the author's word; items 1 to 4 do not use the failure definitions
+- The author's ruling of 2026-12-12 (the three axes: severity, persistence, lowest runway; the old flags retired from reports and headline pages): not applied. The headline run writes the maximum gap tiers (above 1e-9, 0.01%, 0.1% of GDP) but not each path's years in breach or lowest runway; those per-path features exist only in `results/failure-archetypes/` (run 48949806128). Printing the three axes on the headline pages needs the headline run to write them (a run-output change, outside this brief's Touches), so it is a brief suggestion. What S1 does is consistent with the ruling: the old flags that still print are labelled "numerical, not material" and "not by year N" replaces "never"
 - Risks / follow-ups: the printer change was not run (the run's data files are on a results branch, not in the repo), so it is checked by compile and by reading the diff; the 11 drivers compile, none was run; the flag header prints only when the file is run directly, not when another study loads it; the three brief suggestions list the remaining printers and the metric source, the bloc and `maj50` shares with no duration, and the 75% success line
 - Instruction friction: the brief's Touches names `acceptance.md` under `tests/model/model_v3/` (it is in `model-specs/`) and does not list the generated-file source of the metric rows
 - Verification: `check_agent_docs.py` rc 0 and `build_lane_plan.py --check` rc 0 locally; `bash -n accept.sh` ok; `py_compile` of the 11 drivers, `dry_tables.py` and `test_smoke.py`; `test_smoke.py` (the new test) and `standard-checks` run on Actions: started, not read; the tripwire not needed (nothing under `model/` touched)

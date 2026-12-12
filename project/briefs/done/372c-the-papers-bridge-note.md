@@ -1,6 +1,6 @@
 # 372: The papers bridge note: what the 288c findings change in the papers
 
-- **Status:** ready (agent 2 starts here while 382c is with agent 4)
+- **Status:** done (PR 161); the author has read the note (2026-12-12) and keeps it for the paper rewrite
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1
@@ -41,7 +41,7 @@ None.
 - **Gotchas:** the brief said hold until 288c is read; the author said to do it, so it was done on run 8 (provisional numbers, labelled). F6 uses run 8's household-share columns, not 348c's earlier read; the two are not reconciled.
 - **Resume:** none.
 - **Not run:** no model run, no study; the Actions check on the PR is started, not read.
-- **State:** done, for the author
+- **State:** done
 <!-- progress:end -->
 
 ## Change report

@@ -10,7 +10,9 @@ PAGE = next((a for a in sys.argv[1:] if not a.startswith('--') and a.endswith('.
 SHOTS = sys.argv[sys.argv.index('--shots') + 1] if '--shots' in sys.argv else None
 sp = importlib.util.spec_from_file_location('dash_build', os.path.join(HERE, 'build.py')); db = importlib.util.module_from_spec(sp); sp.loader.exec_module(db)
 EXPECT = dict(map=db.read_csv(db.FILES['map']), fund=db.read_csv(db.FILES['fund']), cap=db.read_csv(db.FILES['cap']))
-DIFFS, BYYEAR = db.sizes(json.load(open(os.path.join(db.ROOT, db.FILES['sizes']))))
+DIFFS, _ = db.sizes(json.load(open(os.path.join(db.ROOT, db.FILES['sizes']))))
+EXPECT.update(comp=db.read_csv(db.FILES['comp']), fan=db.read_csv(db.FILES['fan']), rib=db.read_csv(db.FILES['rib']))
+SEV, PRED = db.sev_cells(db.FILES['sev']), db.predictions(db.FILES['rec'])
 fails = []
 
 
@@ -31,12 +33,14 @@ def same(a, b):
 def expected(src):
     """The value a data-src names, from the source file itself (not from the page's own data)."""
     p = src.split('|')
-    if p[0] in EXPECT:
+    if p[0] in ('comp', 'fan', 'rib', 'map', 'fund', 'cap'):
         return str(EXPECT[p[0]][int(p[1])][p[2]])
+    if p[0] == 'pred':
+        return PRED[int(p[1])][p[2]]
+    if p[0] == 'sev':                                                           # sev|situation|x|levy|dotted.path
+        return str(__import__('functools').reduce(lambda o, q: o[q], p[4].split('.'), SEV['|'.join(p[1:4])]))
     if p[0] == 'diffs':
         return str(DIFFS[int(p[1])]['d'][p[2]][int(p[3])][1])
-    if p[0] == 'byyear':
-        return str(BYYEAR[p[1]][p[2]][p[3]])
     raise ValueError('unknown source ' + src)
 
 

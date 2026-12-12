@@ -1,8 +1,8 @@
 # 374: The interactive scenario explorer (levers by outcomes)
 
-- **Status:** hold; released by the guru when 288c and 373c S3 are merged and the author has read them
+- **Status:** hold; 288c and 373c are merged; released by the author after reading the dashboard and 364c's study
 - **Agent:** none
-- **Needs:** 373c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-11 ("fixed views for now, plan interactive")
@@ -32,6 +32,9 @@ Any model change; interpolating between computed cells.
 
 ## Open questions
 Parallel coordinates or sliders (settle with the first 288c numbers in hand).
+
+## Guru update 2026-12-12 (new information)
+Since this was held: the three-axis failure reporting is ruled (severity, persistence, lowest runway from year 50; breach 0.01% of GDP; censored at 300 years), so the explorer shows those axes and not the old political-failure flag. Its data sources are now the 288c run 8 tables, the 342c bracket (zero, upside, adverse effects at x10 N1) and, when merged, the 385c threshold grid and the 378c and 364c studies. The map colours by a stated tier, not by political failure (author rule: no labelling the space before we map it; a tier is a stated threshold on one axis). Stay held until 385c S2 and 364c S3 land, so the explorer is built once against the final column set.
 
 ## Implementation notes
 <!-- progress:start -->
