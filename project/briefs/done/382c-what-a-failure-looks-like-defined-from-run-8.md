@@ -1,6 +1,6 @@
 # 382: What a failure looks like: define it from run 8's paths, replacing the binary flag
 
-- **Status:** ready (S1 run done and green, run 48949806128; continued by agent 4 after agent 2 ran out of tokens, 2026-12-12): the analysis, the report and the S2 proposals remain
+- **Status:** done (PR 157); the author's ruling on the proposed definitions is pending (decisions.md)
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 2
@@ -44,7 +44,7 @@ None.
 - **Gotchas:** the artifact host is blocked: files are read from the log with `decode_read.py`; same-named files of two jobs collide, so decode per job. Cash against cost fires on every path (no information); L against its target leads by 1 to 2 years.
 - **Resume:** nothing to resume unless the author rules.
 - **Not run:** the late-drain study at other points than run 8's (grid shares are in the report at 1,000 paths a cell).
-- **State:** S1 and S2 done; PR open
+- **State:** done
 <!-- progress:end -->
 
 Change report

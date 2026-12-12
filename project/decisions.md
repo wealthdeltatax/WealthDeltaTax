@@ -2,6 +2,15 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-12 (afternoon): 382c merged and retired; its proposals await the author's ruling
+
+- **382c merged (PR 157, checks green) and retired** (agent 2 began it, agent 4 finished it). `results/failure-archetypes/`: archetypes, leading indicators and proposed definitions from run 8's point (x 10, N1, 10,000 paths a situation) and the 22 other grid cells at 1,000 paths. Breach = unmet replaced revenue above 0.01% of GDP.
+- **Findings.** (a): 84.1% never breach; 15.9% breach, and nearly all of those (1,432 of 1,586) breach after year 100 and are still in breach at year 300; only 3 paths breach by year 100 and 151 recover. (b): 99.1% never breach; 0.8% breach and recover (median spell 2 years). The typical path to a breach is one slow drain: L peaks around year 100 to 120, then the runway drops under 30 years about 36 years before the first breach, under 20 about 23, under 10 about 10, under 5 about 4. This confirms the guess that late breaches are L draining over about 130 years once the flow of cuts is at its largest. The two worst archetypes (long hole, late drain) are one mechanism split only by the spell length the 300-year horizon allows.
+- **A usable warning exists.** Runway under 30, 20, 10 and 5 years fires before the breach on all 1,432 late-breach paths (lead median 36, 23, 10, 4 years); false alarms among never-breach paths are 2.9, 1.0, 0.2 and 0.1% (a). L against its target leads by only 1 to 2 years, and cash against cost fires on every path, so neither is a warning. This is the signal the proactive council (364c) acts on.
+- **The old flags do not grade a breach.** The 1e-9 fund flag catches every breach path and 0.8% of never-breach paths: a near copy of the breach. "Never finishes" is 12% of 1 to 9 year breaches, 49% of 10 to 49 year ones and 95 to 100% of 50 years and more: it measures duration, not failure.
+- **Proposed definitions (for the author's ruling; none chosen):** three axes: severity (maximum gap under 5, 5 to 10, 10 to 20, 20% of GDP or more), persistence (1 to 9, 10 to 49, 50 to 99, 100 or more years in breach) and runway (lowest runway from year 50: 30 or more, 20 to 30, 10 to 20, 5 to 10, under 5 years). Political failure is not in the features, so it was not compared. Caveat: the 300-year horizon censors every spell that starts late.
+- **Pending:** the author's ruling on the axes and cut points; then 370c applies it (held until then). 373c S3 is released (it can show the archetypes and runway).
+
 ## 2026-12-12 (midday): 380c merged and retired; 382c handed to agent 4; OA-20261212-01 to -03 read
 
 - **380c merged (PR 155, checks green) and retired.** The flow means come from exact integer totals (scaled by 2^-80 of a percent of GDP) added over chunks and divided once, so no chunking can move a digit; unit test, and the dry run in 10-path and 25-path chunks is byte for byte the same in all ten files including `flows.csv`. The next full run's `flows.csv` will differ from run 8's in the last digit of a few rows (run 8's were order-dependent); nothing else changes.
