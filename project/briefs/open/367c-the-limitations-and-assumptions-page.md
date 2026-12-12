@@ -1,6 +1,6 @@
 # 367: The limitations and assumptions page that goes with the results
 
-- **Status:** ready (S2: the run 8 numbers, the predictions held and failed, the severity read; the failure definitions and L's growth may be quoted from 382c and 383c)
+- **Status:** review (S2 done)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2
@@ -38,13 +38,13 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1: `model-specs/limitations.md` (sections 1 to 8: the model and its limits, the 33 ledger rows and seven further assumptions by class with measured sizes or the reason none exists, the long horizon, the unreactive baseline, the classifiers from the gates inventory, other limits, the three-assumptions reading marked as the guru's); a class-mapping sentence in the ledger header; one link line in `project/OVERVIEW.md`.
-- **Next:** S2 after 288c: the run's numbers, the predictions held or failed, the severity read, each with its run id.
-- **Decisions:** the page quotes 366c's payer-loss size (-6.1 pt in (a)) and says that OA-20261211-01 item 5 quotes 362c's superseded -0.1 pt; section 7 says so.
-- **Gotchas:** no direction is stated beyond a measured difference; N1, N23 and most rows are "not measured". The 366c sizes are one point, one seed.
+- **Done:** S1 (merged). S2: section 8 of `model-specs/limitations.md`: the run (8.1), the statements with their numbers (8.2), the predictions held and failed (8.3), the severity read with the P11 caveat (8.4), what a failure looks like from 382c (8.5), why L grows and what its size means from 383c (8.6), what run 8 does not establish (8.7); the sources line extended.
+- **Next:** none.
+- **Decisions:** run 8's numbers are headline and provisional; 359c's figures stay quoted with their settings (8.2 says how they differ); no threshold on size (OA-20261212-01 found none).
+- **Gotchas:** the 382c "L falls 10%" column is quoted by its name, not interpreted.
 - **Resume:** none.
-- **Not run:** nothing needed; S2 waits for 288c.
-- **State:** hold
+- **Not run:** nothing needed.
+- **State:** review
 <!-- progress:end -->
 
 ## Change report
@@ -54,3 +54,10 @@ None.
 - **Checks:** `check_agent_docs.py` and lane plan `--check` run locally (below); nothing else needed.
 - **Instruction friction:** while on 365c in this session I started subagents (they died at the usage limit and produced nothing) against the no-subagents rule of 2026-12-10; the author told me to ignore that work.
 - **Verdict:** READY TO MERGE for S1 (diff inside Touches).
+
+### Change report (S2)
+- **What changed:** section 8 of `model-specs/limitations.md` replaced ("what S2 adds") by the run's numbers; the header sentence and the sources line updated. No other file, number, model file, test or default changed.
+- **Result:** S2 done: every figure carries its source file and run id; the predictions are marked held, failed or not assessed as the run record has them; the 382c and 383c findings are quoted with their reports; no size threshold is stated.
+- **Checks:** `check_agent_docs.py` and lane plan `--check` run locally (rc 0); nothing else needed. `standard-checks` on the PR: started, not read.
+- **Instruction friction:** none.
+- **Verdict:** READY TO MERGE (diff inside Touches).
