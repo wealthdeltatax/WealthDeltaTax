@@ -2,6 +2,11 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-12 (afternoon, 7): 373c retired (dashboard S3)
+
+- **373c merged (S1, S2 PR 150; S3 PR 163, checks green) and retired.** The dashboard now carries run 8: completion curves from `completion.csv` (32 cases), the shortfall from `headline.json` and `shortfall_fan.csv`, the lever ribbons (P10 to P90, six and nine years, median-year metrics only: no failure-share column in the committed ribbons, so P15 is not on the page), and the predictions held or failed under the map. Slim copies of three run 8 files are in `results/dashboard/data/`; page data 368 KB; 13 tests and the headless check pass. The map is still the 359c pace map (base fund); the run 8 views say they use the 288c headline (fund A2 s 6). The ribbon `replace` rows carry the label "cap fails at every setting tested (361c)".
+- **Not on the page, by design for now:** the 382c failure archetypes and runway tiers (the author has not ruled on the proposed definitions), the 385c joint grid (its view is 385c S3), the 342c bracket. 374c (the interactive explorer) stays on hold for the author.
+
 ## 2026-12-12 (afternoon, 6): 342c S1 and 372c S1 merged; the author selects a mirror-image bracket for 342c S2
 
 - **342c S1 merged (PR 162) and 372c S1 merged (PR 161).** 342c: the selection sheet, the checker (a missing lever, a value outside the range, a non-zero row without text and an overlap without a ruling all fail) and the second-point mode of the driver; no real number produced. 372c: `project/papers-bridge.md` (14 rows of 348c against run 8, 7 new-finding rows, what the first paper can and must not claim); done for the author to read, brief stays open until he does.

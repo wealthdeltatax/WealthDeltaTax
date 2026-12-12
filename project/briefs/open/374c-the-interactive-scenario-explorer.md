@@ -1,8 +1,8 @@
 # 374: The interactive scenario explorer (levers by outcomes)
 
-- **Status:** hold; released by the guru when 288c and 373c S3 are merged and the author has read them
+- **Status:** hold; 288c and 373c are merged; released by the author after reading the dashboard and 364c's study
 - **Agent:** none
-- **Needs:** 373c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-11 ("fixed views for now, plan interactive")

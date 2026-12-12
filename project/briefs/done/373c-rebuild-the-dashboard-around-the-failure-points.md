@@ -1,6 +1,6 @@
 # 373: Rebuild the results dashboard around the failure points
 
-- **Status:** ready (priority set by the author and the guru, 2026-12-12): S3, after 382c S2 if its definitions are ruled
+- **Status:** done (PRs 150, 163)
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3
@@ -57,7 +57,7 @@ None.
 - **Gotchas:** ribbon fund_cap `replace` rows complete in 11 to 17 years because the fund drains: shown as the file gives them, with the lever label "cap fails at every setting tested (361c)". Page data is 368 KB.
 - **Resume:** the check run.
 - **Not run:** locally only `build.py`, the docs check, the lane plan check and the tripwire; the test file and headless check run on Actions.
-- **State:** S3 done; check run 48956137222 failed on two tests (fixed: tier labels read from the data, the old-tab test reads the code only); second check failed only on the phone page width of the lever select (fixed with max-width); third check (run 48971065827) green: build is the committed page, 13 tests pass, headless check passes
+- **State:** done
 <!-- progress:end -->
 
 ## Change report
