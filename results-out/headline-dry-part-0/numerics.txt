@@ -1,0 +1,1 @@
+numerics: pinned: NPY_DISABLE_CPU_FEATURES=X86_V4 (the AVX-512 path switched off); cpu: AMD EPYC 9V74 80-Core Processor; avx512f on this cpu: none; numpy 2.5.3
