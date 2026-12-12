@@ -1,6 +1,6 @@
 # Limitations and assumptions
 
-Written 2026-12-11 (brief 367c, S1) for a reader who has not followed the project. It goes with the results and is meant to be as visible as they are. It adds no number of its own: every figure is copied from the file named beside it, and a row with no measured size says "not measured" and why. Direction is stated only as a measured difference on the headline measures; the judgement of whether an assumption makes failure look more or less frequent is the author's, and this page makes none. S2 (after the 288c run) adds the run's numbers, the predictions marked held or failed and the severity read, each with its run id.
+Written 2026-12-11 (brief 367c, S1) for a reader who has not followed the project. It goes with the results and is meant to be as visible as they are. It adds no number of its own: every figure is copied from the file named beside it, and a row with no measured size says "not measured" and why. Direction is stated only as a measured difference on the headline measures; the judgement of whether an assumption makes failure look more or less frequent is the author's, and this page makes none. S2 (section 8, 2026-12-12) adds the run's numbers, the predictions marked held or failed and the severity read, each with its run id.
 
 ## 1. What the model is, and what it is not
 
@@ -117,10 +117,72 @@ A **classifier** turns a continuous outcome into yes or no by a threshold and is
 
 OA-20261211-01 (item 5) says the payer loss moves political failure by -0.1 pt in (a). That figure is 362c's, which 366c found wrong (a horizon error: `ledger-sizes/report.md`, "The 362c mismatch"); the measured figure is -6.1 pt, and the note's description of the payer loss as "effectively neutral" does not stand. The note is an outside reading and is quoted here for the directions it gives, not for that number.
 
-## 8. What S2 adds (after 288c)
+## 8. The run's numbers (S2, brief 367c)
 
-The run's headline table and severity read, the predictions of `results/headline/predictions.md` marked held or failed with their numbers, and every figure above that the run replaces or extends, each with its run id, brief and commit.
+Written 2026-12-12 after the headline run (288c, run 8). Every figure below is copied from the file named with it; none is computed here. **All of run 8's numbers are provisional** (the run record: one seed for the point, a labelled fund choice, an assumed running cost row), except the two labels the author settled on 2026-12-12: the chunking invariance and the reproduction of 359c counted from the start of replacement.
+
+### 8.1 The run
+
+Run [48854526971](https://github.com/wealthdeltatax/WealthDeltaTax/actions/runs/48854526971) (brief 288c, commit `26d53309`, chunk 1000, 4 parts, 2026-12-11), both situations; x 5, 10, 20, 30 by levy N1, N2, N3 (grid cells of 1,000 paths on 3 seeds); the point (x 10, N1) 10,000 paths on seed 20261118; 300 years; `line_anchor` external, `line_growth` cohort, backstop unlimited, `pace_carry` on, `incidence_scope` nine, fund A2 s 6 with the cap flag off (a labelled choice), effects zero. Acceptance: 614 jobs, 32 of 32 cases, flow identities failed in none, `failed` empty. It was compared by the run's read-only identity job with a second run (chunk 2000, one worker, 12 parts, run 48881889432); the author accepted `flows.csv` to rounding (6 of 153,600 rows, at most 1e-9). Source for this subsection: `results/final-run/2026-12-11-run8/run-record.md`, `run-info.json`.
+
+### 8.2 What the run found (the statements for the first paper)
+
+Source: `results/final-run/2026-12-11-run8/run-record.md` (statements 1 to 9) and `tables.md`. Intervals are binomial 95% at the path count unless said; completion times are calendar years from launch.
+
+| # | At the reference (x 10, N1, 10,000 paths) | Situation (a) | Situation (b) |
+|---|---|---|---|
+| 1, 2 | The six retired, median (P10 to P90) | 95 (78 to 120) years | 78 (72 to 89) |
+| 1, 2 | The nine retired, median | 222 (196 to 255) | 195 (180 to 217) |
+| 1, 2 | Paths that never finish the six / the nine in 300 years | 0.7% / 15.1% | 0 / 0.04% |
+| 3 | Political failure (a pause: the replaced revenue not raised in some year) | 16.5% (95% 15.8 to 17.2) | 1.2% (1.0 to 1.4) |
+| 3 | Of which by year 100 | 0.8% | 0.3% |
+| 4 | Failure by x 5, 10, 20, 30 (N1) | 1.5, 16.5, 64.1, 84.0% | 0.3, 1.2, 43.1, 71.1% |
+| 4 | Failure by x 5, 10, 20, 30 (N3) | 0.9, 5.9, 42.2, 67.7% | 0.3, 0.6, 25.0, 53.8% |
+| 7 | Unpaid refunds at the reference | 0 of 10,000 paths | 0 of 10,000 |
+| 7 | A government draw (the backstop) | 1.0% of paths | 0.07% |
+| 9 | Payers at year 30 | 53.5% of households | 61.0% |
+
+Grid cells have 3,000 paths: about 1.5 points of sampling error. The draw shares are for the headline fund (A2 s 6, cap off); 359c's base fund gives 6.7% and 2.8%. Statement 8 (the net effective rate of the first 30 years, overall band, median path: 1.48% of wealth a year in life against 21.5% with death, 14.5 times) is never to be shown unlabelled: `m2_reading.csv` carries the cash-flow reading.
+
+**The page's earlier figures against run 8.** Section 7 quotes 359c's grid (political failure in (a), N1 at x 5, 10, 20, 30 of under 1, 18.1, 69.2 and 87.8%). Run 8 gives 1.5, 16.5, 64.1 and 84.0% for the same cells. The two differ in settings (run 8 retires the nine taxes in the non-payer saving, uses cohort lines and the external anchor, and a different fund); neither replaces the other, and each figure is quoted with its source and settings. The headline numbers of the first paper are run 8's.
+
+### 8.3 The predictions, held and failed
+
+`results/headline/predictions.md` was written before the run was read. Verdicts are the run record's (`run-record.md`, "The predictions"): **held** P1 to P6, P8, P9, P12 to P14 and P16; **held on structure, failed on level** P7 (the shortfall flag at 1e-9 is 1.46% against 0.63% at 0.1% of GDP, a factor 2.3, not several); **held on failure, not exactly on L** P10 (political failure is above 0 in over 90% of `replace` and `replace_safe` paths, with the fund stock at a median 23% (a) and 50% (b) of GDP, not 0); **failed** P11 (see 8.4); **not assessed** P15 (the ribbons then carried no failure-share column; 381c added it); **partly** P17 (flow identities exact; the 1,000 and 5,000 byte comparison replaced by the identity pair of 8.1; `incidence_scope six` default unchanged not tested on this run). Near misses: P1 (b) 1.22% is inside the 0.3 to 1.3% band but outside the stated interval 0.5 to 0.9; P4 x 5 is above the predicted "below 1%" and below its 3% falsifier. Three predictions that held are the page's own cautions: P9 (the fund stock above 1,000% of GDP at year 100: 1,730%), P3 (the draw 0.98%, payer share 53.5% at year 30) and P14 (14.5 times, in life against with death).
+
+### 8.4 Severity: how bad, beside how often
+
+Source: `tables.md`, section 2b (the point run, then the grid); the annual shortfall is the replaced revenue not raised in a year (the model's `unmet`).
+
+- At the reference in (a), 16.5% of paths have a breach (above 0.01% of GDP in 15.9%). The worst annual gap over all paths has P90 14.4% and P95 21.4% of GDP; the expected shortfall (the mean over the worst 5% of paths) is 26.5% of GDP. Among breaching paths the median gap-years is 109 (P90 157) and the longest spell 87 years (P90 145). The first breach is late: P10 of all paths is year 186; 83.5% of paths are censored at 300.
+- In (b) at the reference: 1.2% of paths, expected shortfall 3.5% of GDP, gap-years 5 (P90 14.9), longest spell 2 years (P90 5).
+- Across the grid, a faster pace deepens it: in (a), N1 the maximum gap's P95 is 31.46% of GDP at x 20 and 30, with first breach at a median 131 years (x 20) and 81 years (x 30). No unpaid refund stock appears in any case shown (0.0% of paths).
+- **How to read the gap.** The prediction P11 failed because it mistook the measure. `unmet` is the revenue of taxes already cut less what cash and the fund can pay in the year, so it scales with how much was retired when the fund ran dry; its ceiling is the whole retired revenue (31.46% of GDP at x 30, the six retired), and several P90 and P95 values sit on that ceiling. The model has no reinstatement of the cut taxes, so the gap persists every year after a breach: it is the unreactive baseline's consequence (section 4), not a graded shortfall (`run-record.md`, "Guru read of P11"). Whether a reactive council avoids it is 364c's question.
+
+### 8.5 What a failure looks like
+
+Source: `results/failure-archetypes/report.md` (382c, from run 8's paths at the point). Each threshold there is a proposal with its evidence; none is chosen.
+
+- In (a): 84.1% of paths never breach; 15.9% breach. Almost all breaching paths (1,432 of 1,586) breach after year 100 and are still in breach at year 300; 3 breach by year 100 and 151 recover. In (b): 99.1% never breach, 0.8% breach and recover (median spell 2 years), 6 paths end in breach, none collapse early.
+- The typical path to a breach is one slow drain: L peaks around year 100 to 120 and the report's time for it to fall 10% below the peak is 13 to 16 (its `L_falls_10pct` column, median, (a)); the runway (L over the structural gap) drops under 30 about 36 years before the first breach, under 20 about 23, under 10 about 10 and under 5 about 4.
+- The archetypes in 4 and 5 (the long persistent hole and the late slow drain) share one mechanism; they differ only in how long the spell lasted before the 300-year horizon ended, so the split is a horizon effect (section 3).
+- The old flags do not grade a breach: the fund flag at 1e-9 catches every breach path and is a near copy of the breach; the "never finishes" marker mixes short and long breaches.
+
+### 8.6 Why the stock grows, and what its size means
+
+Source: `results/fund-size/report.md` and `bases.csv` (383c S1 and S2, 24 cells, 1,000 paths, one seed; runs 48951777468 and 48955843252).
+
+- **Why.** In (a), x 10, N1 the median L is 57% of GDP at year 10 and 134% at year 20, filled by the receipts; from year 21 its own return exceeds the receipts, is 81% of each decade's change by years 31 to 40 and above 100% from year 91. The return (median 4.77% a year) against GDP growth (1.57%) gives about 3 points a year of growth of L as a share of GDP. The pause is 0% of path-years in years 11 to 110 and there is no release (the cap is off, a labelled choice), so neither the pause nor an unreleased surplus is the cause. The only outflows are the running cost (0.2% a year of the stock) and the cuts at a fixed pace. Median L at year 100 in (a), N1: 2,159, 1,810, 616 and 30% of GDP at x 5, 10, 20, 30 (run 8's 1,730% at x 10 is 10,000 paths).
+- **What size means.** The evidence note (OA-20261212-01, unverified, not read at source) found no size at which a fund controls its government; there is no threshold on this page. Read against its bases in (a), x 10, N1, L passes the whole of household wealth between years 50 and 70 and is 25 times annual receipts when it reaches 1,000% of GDP (year 70); the fund's payments towards the replaced taxes reach 55% of receipts (Alaska's reported share) at a median year 177 in 90% of paths, with a ceiling of 76.4%. The model has no equity allocation (A2 is a reserve-target rule); the share of a domestic equity market is therefore a labelled assumption in `bases.csv`.
+- **A stress, not a forecast.** The stock reaching 186,520% of GDP at year 300 (run 8, (a)) is reported plainly as a stress of the rule.
+
+### 8.7 What run 8 does not establish
+
+- No number above is a probability of the UK outcome; the ranges are swept, not sampled (section 6). One seed for the point.
+- The council is unreactive (section 4); the severity of 8.4 is that baseline's consequence.
+- Statement 5's caveat (8.4) must travel with it; the 359c, 361c and 366c figures of sections 2 and 7 are one point, one seed.
+- The completion times are from launch; counted from the start of replacement, the point matches 359c (the run record's reproduction check).
 
 ## Sources
 
-`model-specs/assumptions-ledger.md`; `results/ledger-sizes/report.md` (366c, run 48777409346); `results/council-scenario/pace-map-tranche.md` (359c); `results/fund-cap-fix/report.md` and `fund_cap_fix.csv` (361c, run 48743352345); `results/line-anchor/report.md` (341c); `results/line-growth/report.md`; `project/gates-inventory.md` (365c); `model-specs/lever-register.md`; `project/decisions.md`; `project/inbox/from-openai/OA-20261211-01-reporting-severity-and-assumption-direction.md` and `-02-what-the-results-establish-and-next-steps.md`; `results/headline/predictions.md`.
+`model-specs/assumptions-ledger.md`; `results/ledger-sizes/report.md` (366c, run 48777409346); `results/council-scenario/pace-map-tranche.md` (359c); `results/fund-cap-fix/report.md` and `fund_cap_fix.csv` (361c, run 48743352345); `results/line-anchor/report.md` (341c); `results/line-growth/report.md`; `project/gates-inventory.md` (365c); `model-specs/lever-register.md`; `project/decisions.md`; `project/inbox/from-openai/OA-20261211-01-reporting-severity-and-assumption-direction.md` and `-02-what-the-results-establish-and-next-steps.md`; `results/headline/predictions.md`; `results/final-run/2026-12-11-run8/run-record.md`, `tables.md`, `run-info.json` (288c, run 48854526971); `results/failure-archetypes/report.md` (382c); `results/fund-size/report.md` and `bases.csv` (383c, runs 48951777468, 48955843252); `project/inbox/from-openai/OA-20261212-01-fund-influence-and-government-control.md`.
