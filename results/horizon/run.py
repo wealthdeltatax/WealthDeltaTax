@@ -13,7 +13,19 @@ sys.path.insert(0, 'model')
 ap = argparse.ArgumentParser()
 ap.add_argument('--out', default='out')
 ap.add_argument('--workers', type=int, default=1)                  # accepted for the study caller; units run one at a time
+ap.add_argument('--expect-reproduction', action=argparse.BooleanOptionalAction, default=True, help='370c (gates inventory G22): on (the default), a mismatch with a stored number of an earlier brief stops the run, as before; off (--no-expect-reproduction), the difference is printed and the run goes on. In-run identities (a lever at 0 equals the default, and similar) always stop.')
 ARGS = ap.parse_args()
+
+
+def repro_stop(msg):
+    """370c: a stored number of an earlier brief that this run does not reproduce. Stops the run only while --expect-reproduction is on (the default); otherwise prints the difference and returns. Identity checks never call this."""
+    if ARGS.expect_reproduction:
+        sys.exit(msg)
+    print('REPRODUCTION DIFFERENCE (--no-expect-reproduction: the run goes on):', msg, flush=True)
+
+
+if __name__ == '__main__':                                                         # not when another study loads this file
+    print('370c: reproduction of stored numbers is', 'EXPECTED (a difference stops the run)' if ARGS.expect_reproduction else 'NOT EXPECTED (--no-expect-reproduction: a difference is printed and the run goes on)', flush=True)
 _spec = importlib.util.spec_from_file_location('run268', 'results/council-scenario/run.py')
 sys.argv = ['x', 'checks']
 m = importlib.util.module_from_spec(_spec)
@@ -107,9 +119,14 @@ def main():
             r['differences'] = int(1000 - r['political_ok'] != STORED[sit][0]) + int(r['fund_failures'] != STORED[sit][1])
         recs.append(r)
     json.dump(recs, open(f'{ARGS.out}/units.json', 'w'), indent=1)
-    if any(r['status'] != 'ok' or r['differences'] for r in recs):
-        print('STOP: the neutral check failed (units.json); nothing else is run', flush=True)
+    if any(r['status'] != 'ok' for r in recs):                                         # a unit that did not run stops the study whatever the flag says
+        print('STOP: a neutral unit did not run (units.json); nothing else is run', flush=True)
         return
+    if any(r['differences'] for r in recs):                                            # 268c's stored counts
+        if ARGS.expect_reproduction:
+            print('STOP: the neutral check failed (units.json); nothing else is run', flush=True)
+            return
+        print('REPRODUCTION DIFFERENCE (--no-expect-reproduction: the run goes on): the neutral check differs from 268c (units.json)', flush=True)
     jobs = [dict(name=f'study_{sit}_{H}_{adv}', sit=sit, horizon=H, n=200, adv=adv, kind='study') for sit in SITS for H in (100, 300) for adv in m.ADVS]
     jobs = [dict(name=f'ladder_{H}', sit='a', horizon=H, n=50, adv='none', kind='ladder') for H in (101, 110, 130, 160, 200, 250)] + jobs
     jobs += [dict(name=f'scale_{H}_{n}', sit='a', horizon=H, n=n, adv='none', kind='scale') for H, ns in ((300, (50, 100, 400, 1000)), (100, (200, 1000))) for n in ns]

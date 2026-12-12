@@ -20,7 +20,19 @@ ap.add_argument('--workers', type=int, default=1)
 ap.add_argument('--out', default='out')
 ap.add_argument('--stage', default=None)
 ap.add_argument('--budget-min', type=float, default=300.0, help='stop starting new rounds after this many minutes (the job limit is 360)')
+ap.add_argument('--expect-reproduction', action=argparse.BooleanOptionalAction, default=True, help='370c (gates inventory G22): on (the default), a mismatch with a stored number of an earlier brief stops the run, as before; off (--no-expect-reproduction), the difference is printed and the run goes on. In-run identities (a lever at 0 equals the default, and similar) always stop.')
 ARGS = ap.parse_args()
+
+
+def repro_stop(msg):
+    """370c: a stored number of an earlier brief that this run does not reproduce. Stops the run only while --expect-reproduction is on (the default); otherwise prints the difference and returns. Identity checks never call this."""
+    if ARGS.expect_reproduction:
+        sys.exit(msg)
+    print('REPRODUCTION DIFFERENCE (--no-expect-reproduction: the run goes on):', msg, flush=True)
+
+
+if __name__ == '__main__':                                                         # not when another study loads this file
+    print('370c: reproduction of stored numbers is', 'EXPECTED (a difference stops the run)' if ARGS.expect_reproduction else 'NOT EXPECTED (--no-expect-reproduction: a difference is printed and the run goes on)', flush=True)
 T0 = time.time()
 STAGE = ARGS.stage or json.load(open(f'{HERE}/stage.json'))['stage']
 _argv = sys.argv
@@ -183,10 +195,12 @@ def checks():
     out['scaling'] = sc
     json.dump(out, open(f'{ARGS.out}/checks.json', 'w'), indent=1)
     print(json.dumps(out), flush=True)
-    bad = out['differences'] or any(v['n0_vs_credited_s0_paths_differing'] or v['n1_vs_no_levy_paths_differing'] for v in out['special'].values()) or not all(s['net_equals_K_U'] and s['gross_equals_m_tau_prov_U'] for s in sc)
+    bad = any(v['n0_vs_credited_s0_paths_differing'] or v['n1_vs_no_levy_paths_differing'] for v in out['special'].values()) or not all(s['net_equals_K_U'] and s['gross_equals_m_tau_prov_U'] for s in sc)   # in-run identities
     if bad:
-        print('STOP: the neutral check, a special case or the scaling check failed (see checks.json); nothing else is run', flush=True)
+        print('STOP: a special case or the scaling check failed (see checks.json); nothing else is run', flush=True)
         sys.exit(1)
+    if out['differences']:                                                                                    # 268c's stored counts
+        repro_stop('the neutral check differs from 268c (see checks.json)')
 
 
 # ---- the levy per unit of K ------------------------------------------------------------------------------------------------------------------------------------------------------------------

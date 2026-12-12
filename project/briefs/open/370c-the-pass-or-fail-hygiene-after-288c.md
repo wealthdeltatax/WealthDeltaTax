@@ -35,11 +35,26 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** hold until 288c is merged.
-- **Decisions:** none.
-- **Gotchas:** none.
+- **Done:** S1 items 1 to 4 (item 3 and 4 in the headline printer only) and 5: `accept.sh` step 5 reports `unfilled_paths` against the 5% with a warning and does not fail (test added); `--expect-reproduction` (default on) in the 11 studies that stopped on a stored number; `results/headline/dry_tables.py` labels the 1e-9 flags "numerical, not material" and prints "not by year N" for "never"; three brief suggestions.
+- **Next:** the author reads the change report; the remaining printers and the metric definitions are brief suggestions (no agent yet).
+- **Decisions:** started on the author's word although the brief is on hold for the 382c ruling; items 1 to 4 do not use the failure definitions, which stay unapplied.
+- **Gotchas:** `model-specs/metrics.md` is generated from `data/input-register/metrics.json`, so the label for P10 and P11 was not hand-edited; the brief's `tests/model/model_v3/acceptance.md` is `model-specs/acceptance.md`.
 - **Resume:** none.
-- **Not run:** everything.
-- **State:** hold
+- **Not run:** no study and no test locally; the new test and `standard-checks` run on Actions (started, not read).
+- **State:** S1 done, for the author
 <!-- progress:end -->
+
+## Change report
+- Task: 370c S1, pass-or-fail hygiene (items 1 to 5)
+- Files changed: `tests/model/model_v3/accept.sh`, `tests/model/model_v3/test_smoke.py` (one new test), `model-specs/acceptance.md` (step 5 row and Q3), `results/{effective-rate-frontier,effects-spending,effects-stage-one,ledger-sizes,pace-carry,pace-of-replacement,phase-two-pace,relaxed-cap,horizon,corporate-levy-credited,corporate-levy-tranche}/run.py` (the flag), `results/headline/dry_tables.py` (labels), `project/brief-suggestions.md` (3 entries); this brief
+- What is different now: (1) `accept.sh` step 5 prints `WARNING (not a failure): unfilled_paths N of M paths (X%) is above the 5% reference ...` and exits 0 for it; `paths >= 1000`, `level2_paths >= 50`, the seed, `status`, no fixture and no partial or rough run still fail the step. (2) Each of the 11 studies takes `--expect-reproduction` / `--no-expect-reproduction` (default on, so every default run behaves as before); off, a mismatch with a stored number is printed as `REPRODUCTION DIFFERENCE (--no-expect-reproduction: the run goes on)` and the run continues; the mode in force is printed at the start of the log. In-run identities still stop whatever the flag says. (3) and (4) the headline table printer says "numerical, not material" beside the 1e-9 unpaid refund, political failure and fund failure flags and prints "not by year N, %" for the "never %" columns (N from the run's horizon), with a header line that says so
+- The flag list, by study (what the flag covers / what still always stops): `effective-rate-frontier` 286c, neutral_a, neutral_b and credited_a against 268c and 284c / mu_ones_a; `effects-spending` 321c, `same_as_268c` / a lever at 0, e = 1, e = 0.5 dead, `e1_F_is_none`; `effects-stage-one` 311c, `same_as_268c` / a lever at 0; `ledger-sizes` 366c, the default against 359c x 10 N 1; `pace-carry` 312c, `same_as_268c` / `off_differences`; `pace-of-replacement` 306c, the base cell against 268c; `phase-two-pace` 277c, asc-fast against 268c; `relaxed-cap` 294c, the checks against 286c / `mu_route_equivalence`; `horizon` 285c, the neutral counts against 268c / a unit that did not run; `corporate-levy-credited` 285c and `corporate-levy-tranche` 293c, the neutral counts against 268c / the wiring, special-case and scaling identities
+- Not given a flag, kept as invariants or not stored-number stops: `results/welfare-risk-swap/swap.py` (weights sum to 8.11, a data identity), `results/screening/sweep_series4.py` and `results/index-sensitivity/index_sens.py` (in-run identities), `results/headline/run.py --repro` and `results/council-scenario/pace_map_tranche.py --net 0` (they print, they do not stop), G36 and G44 (ruled kept), every model-side check
+- New or changed interfaces: one optional command-line flag in 11 study drivers; no model file, default, register row or threshold changed; no stored number changed; the workflows are unchanged (the default is on)
+- Acceptance criteria: the default run of `accept.sh` passes as before and prints the warning rule: met by reading (not run; the new test is the check); no invariant check is weakened: met (every identity in the 11 studies was separated from the stored-number condition and still stops); every flag change is listed: met (above)
+- Deviations from the brief: (a) item 3 covers the headline printer only: the metric rows P10 and P11 are generated from `data/input-register/metrics.json` and compared by `tests/model/data`, so a hand edit of `model-specs/metrics.md` would fail; (b) item 4 covers the headline printer only (about 14 older printers print "never" and `never_share` is also a data key); both are a brief suggestion; (c) `model-specs/acceptance.md` is touched, the brief names `tests/model/model_v3/acceptance.md`, which does not exist; (d) started although the brief is on hold for the 382c ruling, on the author's word; items 1 to 4 do not use the failure definitions
+- Risks / follow-ups: the printer change was not run (the run's data files are on a results branch, not in the repo), so it is checked by compile and by reading the diff; the 11 drivers compile, none was run; the flag header prints only when the file is run directly, not when another study loads it; the three brief suggestions list the remaining printers and the metric source, the bloc and `maj50` shares with no duration, and the 75% success line
+- Instruction friction: the brief's Touches names `acceptance.md` under `tests/model/model_v3/` (it is in `model-specs/`) and does not list the generated-file source of the metric rows
+- Verification: `check_agent_docs.py` rc 0 and `build_lane_plan.py --check` rc 0 locally; `bash -n accept.sh` ok; `py_compile` of the 11 drivers, `dry_tables.py` and `test_smoke.py`; `test_smoke.py` (the new test) and `standard-checks` run on Actions: started, not read; the tripwire not needed (nothing under `model/` touched)
+- Overview sections likely needing an update: none
+- Commit / branch: code/370-pass-or-fail-hygiene, PR below

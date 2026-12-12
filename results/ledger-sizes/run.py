@@ -12,7 +12,19 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--workers', type=int, default=1)
 ap.add_argument('--out', default='out')
 ap.add_argument('--smoke', action='store_true')
+ap.add_argument('--expect-reproduction', action=argparse.BooleanOptionalAction, default=True, help='370c (gates inventory G22): on (the default), a mismatch with a stored number of an earlier brief stops the run, as before; off (--no-expect-reproduction), the difference is printed and the run goes on. In-run identities (a lever at 0 equals the default, and similar) always stop.')
 ARGS = ap.parse_args()
+
+
+def repro_stop(msg):
+    """370c: a stored number of an earlier brief that this run does not reproduce. Stops the run only while --expect-reproduction is on (the default); otherwise prints the difference and returns. Identity checks never call this."""
+    if ARGS.expect_reproduction:
+        sys.exit(msg)
+    print('REPRODUCTION DIFFERENCE (--no-expect-reproduction: the run goes on):', msg, flush=True)
+
+
+if __name__ == '__main__':                                                         # not when another study loads this file
+    print('370c: reproduction of stored numbers is', 'EXPECTED (a difference stops the run)' if ARGS.expect_reproduction else 'NOT EXPECTED (--no-expect-reproduction: a difference is printed and the run goes on)', flush=True)
 _argv = sys.argv
 sys.argv = ['x', '--mode', 'dry', '--out', ARGS.out]
 _s = importlib.util.spec_from_file_location('hm', 'results/headline/run.py')
@@ -123,7 +135,7 @@ def main():
     print('366c reproduction of 359c x 10, N 1:', json.dumps(rep), flush=True)
     if not ok and not ARGS.smoke:                                                                   # a smoke run (50 paths, 30 years) is not comparable with 359c
         json.dump(dict(commit=commit, seed=SEED, paths=N, horizon=H, cells=cells, repro=rep, repro_ok=False), open(f'{ARGS.out}/sizes.json', 'w'), indent=1, default=float)
-        sys.exit('366c: the default does not reproduce 359c x 10, N 1 (see the line above); the variants are not run: tell the guru')
+        repro_stop('366c: the default does not reproduce 359c x 10, N 1 (see the line above); with the check expected the variants are not run: tell the guru')
     res += pool([(s, v) for s in HM.SITS for v in VARIANTS[1:]])
     out = dict(commit=commit, seed=SEED, paths=N, horizon=H, cells={f'{s}|{v}': d for s, v, d in res}, repro=rep, repro_ok=ok, static=static_checks())
     json.dump(out, open(f'{ARGS.out}/sizes.json', 'w'), indent=1, default=float)
