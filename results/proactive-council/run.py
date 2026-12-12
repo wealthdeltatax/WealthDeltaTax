@@ -108,6 +108,19 @@ def summarize(raw, hk, H):
                 ys = se[ids] - 1
                 r.update(phi_six_at_settled_p50=q(hk.phi_group(names[:6])[ys, ids], 50), phi_nine_at_settled_p50=q(hk.phi_group(None)[ys, ids], 50), settled_from_start_p50=q(se[ids] - start[ids] + 1, 50),
                          settled_level_top_pct=100.0 * float((res['level'][ys, ids] == hk.ctl.h).mean()), settled_level_zero_pct=100.0 * float((res['level'][ys, ids] == 0).mean()), settled_level_neg_pct=100.0 * float((res['level'][ys, ids] < 0).mean()))
+            rev = res['years_reversing'] > 0                                     # the paths that gave back at least once: the others never leave the first level (stable and settled at the start, nothing was tested)
+            neg = (hk.ctl.LEVEL < 0) & hk.STARTED
+            first_rev = np.where(neg.any(axis=0), neg.argmax(axis=0) + 1, 0)
+            r.update(rev_paths=int(rev.sum()), first_reversal_med=q(first_rev[rev], 50) if rev.any() else float('nan'), phi_six_mean_y100=float(hk.phi_group(names[:6])[min(99, T - 1)].mean()), phi_six_mean_y200=float(hk.phi_group(names[:6])[min(199, T - 1)].mean()),
+                     phi_six_mean_end=float(hk.phi_group(names[:6])[-1].mean()), phi_nine_mean_y100=float(hk.phi_group(None)[min(99, T - 1)].mean()), phi_nine_mean_y200=float(hk.phi_group(None)[min(199, T - 1)].mean()), phi_nine_mean_end=float(hk.phi_group(None)[-1].mean()))
+            sr = rev & (se > 0)
+            r.update(rev_settled_by300_pct=100.0 * float(sr.sum() / max(rev.sum(), 1)), rev_settled_med=q(times(np.where(rev, se, 0), H)[rev], 50) if rev.any() else float('nan'),
+                     rev_settled_after_first_med=q((se - first_rev + 1)[sr], 50) if sr.any() else float('nan'))
+            if sr.any():
+                i2 = np.where(sr)[0]
+                y2 = se[i2] - 1
+                r.update(rev_phi_six_at_settled_p50=q(hk.phi_group(names[:6])[y2, i2], 50), rev_phi_six_at_settled_p10=q(hk.phi_group(names[:6])[y2, i2], 10), rev_phi_six_at_settled_p90=q(hk.phi_group(names[:6])[y2, i2], 90),
+                         rev_phi_nine_at_settled_p50=q(hk.phi_group(None)[y2, i2], 50), rev_level_top_pct=100.0 * float((res['level'][y2, i2] == hk.ctl.h).mean()), rev_level_zero_pct=100.0 * float((res['level'][y2, i2] == 0).mean()))
             ya, started = res['years_at'], np.maximum(res['years_at'].sum(axis=0), 1)
             r.update(top_share_pct=100.0 * float((ya[-1] / started).mean()), zero_share_pct=100.0 * float((ya[hk.ctl.h] / started).mean()), neg_share_pct=100.0 * float((res['years_reversing'] / started).mean()),
                      any_reversal_pct=100.0 * float((res['years_reversing'] > 0).mean()), reinstated_gdp_years_pct=float(np.mean((res['reinstated'] / gdp * 100.0).sum(axis=0))), changes_mean=float(res['changes'].mean()),
