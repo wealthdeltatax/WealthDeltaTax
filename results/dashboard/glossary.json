@@ -19,6 +19,11 @@
   "name": "fund cap",
   "ref": "model-specs/fund-cap.md"
  },
+ "censored": {
+  "definition": "A path that has not reached the event (complete, or first breach) by the 300-year horizon. Its year is the horizon, not a measured year.",
+  "name": "censored",
+  "ref": "results/final-run/2026-12-11-run8/run-record.md"
+ },
  "fund failure": {
   "definition": "Share of paths in which a refund or running cost is left unpaid in some year by the fund, at the tolerance below. Under the unlimited government backstop the refund is paid, so the shortfall shows as borrowing instead.",
   "name": "fund failure",
