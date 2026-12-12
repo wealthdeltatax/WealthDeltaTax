@@ -5,7 +5,7 @@ both systems' funding gaps per path, and the per-path metrics pooled over the se
 (the WDT's own marks per job), `checks.jsonl` (the identities of spec section 2), `meta.json`.
 Response cases: R0 fixed shares (eps 1, eta 0); R1 GDP response (eps_k); R2 GDP and asset response (eps_k and the D15 central eta). Eps and the window one at a time (low, high of each I-C1 row) at R2, drift (0, 0), scenario none only.
 Drift grid (ageing a pp of GDP per decade x labour-share fall d % per decade): scenario none; the other scenarios at (0, 0). The six unit at drift (0, 0), R0 to R2. Elasticity and window sweeps at ng10."""
-import sys, os, json, time, argparse, importlib.util, subprocess, multiprocessing as mp
+import sys, os, csv, json, time, argparse, importlib.util, subprocess, multiprocessing as mp
 from dataclasses import replace
 
 sys.path.insert(0, 'model')
@@ -13,6 +13,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--workers', type=int, default=1)
 ap.add_argument('--out', default='out')
 ap.add_argument('--smoke', action='store_true')
+ap.add_argument('--ranges', choices=('judgement', 'real'), default='judgement')      # real: the ageing and erosion ranges of inputs-real.csv (378c S2); the vintage stays the pack's
 ARGS = ap.parse_args()
 _argv = sys.argv
 sys.argv = ['x', '--workers', '1', '--stage', 'smoke', '--paths', '40']        # 299c's parser runs at import; nothing of its stages runs
@@ -40,6 +41,11 @@ ETA = {'cgt': 0.5, 'iht': 0.5, 'stamp_duties': 0.5, 'income_tax': 0.5, 'nics': 0
 WINDOW = (3, 5, 10)                                                              # I-C1g: years over which GDP growth is compared with trend growth (low, central, high)
 AGE, ERO = (0.0, 1.5, 3.0), (0.0, 2.5, 5.0)                                     # I-C2a, I-C2b (low, central, high)
 ERODED = ('income_tax', 'nics')
+if ARGS.ranges == 'real':                                                        # 378c S2 (guru ruling, option b): the real ranges of ageing and erosion; B0 stays the pack's old vintage, the real vintage is a table in tables.py
+    _R = {r['id']: r for r in csv.DictReader(open('results/current-system-comparator/inputs-real.csv', encoding='utf-8'))}
+    AGE = tuple(float(_R['ageing'][c]) for c in ('real_low', 'real_central', 'real_high'))
+    ERO = tuple(float(_R['erosion'][c]) for c in ('real_low', 'real_central', 'real_high'))
+REACH_YEARS = (10, 25, 50, 100)
 
 
 def commit():
@@ -83,6 +89,15 @@ def receipts(raw, gd0, eps, eta, ero, win=WINDOW[1]):
         b = np.broadcast_to(np.asarray(base[k], float), gdp.shape) * dev ** (eps.get(k, 1.0) - 1.0)
         out[k] = b * ((1.0 - ero / 100.0) ** (t / 10.0) if k in ERODED else 1.0)
     return out
+
+
+def wealth_multiple(raw):
+    """w_t / w_1 (T, P): household wealth over GDP relative to year 1, as the revenue module's `follow` builds it (only the ratio is used, so the units of W and GDP cancel)."""
+    gdp = np.asarray(raw.r['gdp'], float)
+    gdp0 = float((gdp[0] / np.asarray(raw.run['gdp_index'])[0])[0])
+    W = np.einsum('tnp,n->tp', raw.fl['w0'], raw.fl['wt']) * raw.fl['adults_k']
+    w = W / np.vstack([np.full((1, gdp.shape[1]), gdp0), gdp[:-1]])
+    return w / w[0]
 
 
 def longest_run(mask):
@@ -134,6 +149,7 @@ def job(item):
     pool = {}
     marks = dict(sit=sit, path=path or 'fixed', scen=scen, seeds=list(SEEDS), n=0, success=0, fund_fail=0, refund_unpaid_y1_5=0, cost_unpaid_y1_5=0, six_years=[], nine_years=[])
     checks = []
+    reach = {}
     for seed in SEEDS:
         pd.ARGS.seed = seed
         c = pd.cell(sit, path, adv=scen if scen.startswith('A') else 'none')
@@ -168,6 +184,10 @@ def job(item):
             cur = sum(b[k] for k in keys)
             rel = relief if unit == 'nine' else relief - sum(phi[:, i, :] * B0[k] for i, k in enumerate(NINE) if i >= 6)   # six: the relief is sized at constant shares, so the retired receipts of taxes 7 to 9 leave it at constant shares
             wdt = sum((1.0 - phi[:, i, :]) * b[k] for i, k in enumerate(NINE) if k in keys) + rel
+            if scen == 'none' and unit == 'nine' and not tag and a == 0.0 and d == 0.0 and rn in ('R0', 'R2'):   # 378c S2: receipts per unit of household wealth (zero drift, no shock)
+                mw = wealth_multiple(raw)
+                for system, rev in (('current', cur), ('WDT', wdt)):
+                    reach.setdefault((system, rn), []).append((rev, (rev / rev[:1]) / mw, mw))
             for system, rev in (('current', cur), ('WDT', wdt)):
                 m = metrics(rev, spend)
                 slot = pool.setdefault((system, unit, rn, a, d, tag), {k: [] for k in m})
@@ -181,7 +201,15 @@ def job(item):
     for k in ('six_years', 'nine_years'):
         v = np.array(marks[k], float)
         marks[k] = dict(done=float(np.isfinite(v).mean()), median=float(np.nanmedian(v)) if np.isfinite(v).any() else None, p90=float(np.nanpercentile(v, 90)) if np.isfinite(v).any() else None)
-    return rows, marks, checks
+    rr = []
+    for (system, rn), v in reach.items():
+        rev, idx, mw = (np.concatenate([x[i] for x in v], axis=1) for i in range(3))
+        for y in REACH_YEARS:
+            if y <= rev.shape[0]:
+                p10, p50, p90 = np.percentile(idx[y - 1], (10, 50, 90))
+                rr.append(dict(sit=sit, path=path or 'fixed', system=system, response=rn, year=y, n=int(idx.shape[1]), receipts_pct_gdp_median=float(np.median(rev[y - 1])), wealth_multiple_median=float(np.median(mw[y - 1])),
+                               index_p10=float(p10), index_p50=float(p50), index_p90=float(p90)))
+    return rows, marks, checks, rr
 
 
 def main():
@@ -191,17 +219,19 @@ def main():
     for sd in SEEDS:
         cs.context(sd, N)
     ctx = mp.get_context('fork')
-    fr, fm, fc = (open(f'{ARGS.out}/{n}.jsonl', 'w') for n in ('rows', 'marks', 'checks'))
+    fr, fm, fc, fx = (open(f'{ARGS.out}/{n}.jsonl', 'w') for n in ('rows', 'marks', 'checks', 'reach'))
     with ctx.Pool(ARGS.workers) as p:
-        for rows, marks, checks in p.imap_unordered(job, jobs, chunksize=1):
+        for rows, marks, checks, rr in p.imap_unordered(job, jobs, chunksize=1):
             for x in rows:
                 fr.write(json.dumps(x) + '\n')
             fm.write(json.dumps(marks) + '\n')
             for x in checks:
                 fc.write(json.dumps(x) + '\n')
-            for f in (fr, fm, fc):
+            for x in rr:
+                fx.write(json.dumps(x) + '\n')
+            for f in (fr, fm, fc, fx):
                 f.flush()
-    json.dump(dict(commit=commit(), minutes=round((time.time() - T0) / 60, 1), seeds=list(SEEDS), paths=N, gap_min=GAP_MIN, jobs=len(jobs), eps=EPS, eta=ETA, window=WINDOW, age=AGE, ero=ERO), open(f'{ARGS.out}/meta.json', 'w'), indent=1)
+    json.dump(dict(commit=commit(), minutes=round((time.time() - T0) / 60, 1), seeds=list(SEEDS), paths=N, gap_min=GAP_MIN, jobs=len(jobs), eps=EPS, eta=ETA, window=WINDOW, age=AGE, ero=ERO, ranges=ARGS.ranges), open(f'{ARGS.out}/meta.json', 'w'), indent=1)
     print('done', round((time.time() - T0) / 60, 1), 'min', flush=True)
 
 

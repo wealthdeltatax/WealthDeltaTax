@@ -1,6 +1,6 @@
 # 378: The same instrument on the current income tax (does it erode too?)
 
-- **Status:** ready (S1 merged, PR 165; S2 on the old vintage with the real series as a sensitivity)
+- **Status:** review: S1 to S3 done (PR 167)
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3
@@ -43,13 +43,14 @@ The author rules the real 30.96% series is the headline basis for S2; the old-vi
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1: `results/current-system-comparator/inputs-real.csv` (46 rows): the comparator's inputs beside the real series from 377r (OA-20261212-03), each with source, vintage, basis and status (data, data not wired, judgement, derived). Nine starting receipts from OBR EFO October 2026 Table A.5 over Table A.3 GDP (nine 30.958% of GDP against 31.46% in the pack; six 7.700 against 8.11; income tax 10.726 against 10.6). Ageing central anchored on OBR FRS July 2026 (1.62 pp a decade); labour-share erosion from ONS FZLN (1.48 and 3.65 a decade over two windows; central zero is the 323r note's); the OBR own-base and output-gap elasticities recorded as data not wired; the 0.5 wealth elasticity, the window and the elasticities to GDP kept as labelled judgements. Realised-gains series from HMRC recorded for S2. Test `tests/project/tools/test_comparator_inputs.py` (pack columns equal `run.py`'s constants; shares equal pounds over GDP; totals; the derived trend).
-- **Next:** the author or guru rules whether the WDT side rebases to the same series before S2 (see Decisions). Then S2: the paired run and tables, with the erosion of the income-tax base measured.
-- **Decisions:** `run.py` is NOT switched to the real inputs in S1. Its WDT side (the council run, the retired-receipts bookkeeping `phi*B0`, the identity checks of spec section 2) reads the country pack, which holds the old vintage; rebasing only the comparator would make the pair inconsistent and trip `max_abs_sumPhiB_minus_M1d`. Options for the ruling: (a) rebase the pack receipts (the pack is data and headline run 8 used the old vintage); (b) run the pair on the old vintage and show the real series as a sensitivity (shift of 0.50 pp of GDP); (c) add a second receipts basis in the pack. No choice made here.
-- **Gotchas:** pack receipts are a cash-basis forecast, OBR Table A.5 is National Accounts: do not mix them in one series. OBR rounds the income-tax lines to 0.1 (PAYE plus SA plus other is 329.4 against 329.3).
-- **Resume:** S2 after the ruling.
-- **Not run:** no study; locally only the docs check (I ran the new stdlib test file once by mistake, which AGENTS.md says to leave to CI: its first run found two test bugs, now fixed and not re-run).
-- **State:** review
+- **Done:** S1 (PR 165) and S2. Run 48979981730 (`--ranges real`) read: decoded from the log, sha256 OK; files in `results/current-system-comparator/run-48979981730/`; report `report-378.md` (the wealth-reach measure, the paired comparison at the real ranges, the real vintage as a computed sensitivity, limits). The first run of this stage (48978219136) failed only in the drift section (fixed).
+- **Done (S3):** the dashboard has a seventh view, Comparator, read from the committed run 48979981730 files (`cells.csv` rows of the nine taxes with no shock, `reach.csv`): receipts and the reach index by year, where either system fails at zero drift, the ageing and erosion grid at R0 or R2; tests and the headless check now expect seven views. The dashboard check is run 49000319339 (the first `[run]` push did not trigger it; the workflow now takes code/378-*): green (rebuild, tests, headless desktop and phone, light and dark). The two `[run]` pushes also re-ran the comparator study (49000267583, 49000319342); their output is not used.
+- **Next:** read the dashboard check; the author may rule on whether to rebase the pack at the next headline refresh.
+- **Decisions:** vintage = the pack's old one (guru ruling, option b); responses from the evidence ranges alone (not the 342c bracket); eta, eps to GDP and the window stay labelled judgement sensitivities; the OBR own-base elasticities are recorded, not wired.
+- **Gotchas:** the R2 current-system receipts reach 43% to 75% of GDP by year 100 because eta 0.5 is applied to income tax and NICs; read R0 for the erosion. At R0 the reach index is 1 over the wealth multiple by construction for both systems.
+- **Resume:** none.
+- **Not run:** the elasticity and window sweeps were not re-read (they are the 308c rows, unchanged by the ranges); no UK realisation or wage response exists in the draws.
+- **State:** S3 done; dashboard check run 49000319339 green
 <!-- progress:end -->
 
 Change report (S1)
@@ -64,3 +65,29 @@ Change report (S1)
 - Verification: `check_agent_docs.py`; the new test is run by `standard-checks`
 - Overview sections likely needing an update: none
 - Commit / branch: `code/378-comparator-real-inputs`
+
+Change report (S2)
+- Task: 378c S2, the paired run at the real ranges and the measured erosion of the base
+- Files changed: `results/current-system-comparator/run.py` (`--ranges real`, `reach.jsonl`), `tables.py` (ranges, reach, vintage sections; drift reads the run's ranges), `report-378.md`, `run-48979981730/` (printed outputs), `.github/workflows/current-system-comparator.yml` (branch `code/378-*`, `--ranges real`, `reach.csv`), this brief
+- What is different now: both systems run on the same draws, situations and ranges; the erosion of the base against wealth is a committed table (`reach.csv`) with its size; the real series is a computed sensitivity
+- New or changed interfaces: `run.py --ranges {judgement,real}` (default unchanged); one new output file
+- Acceptance criteria: every number in `report-378.md` is a cell of a committed csv or the committed `tables.md` (checked by hand against `tables.md` and `reach.csv`; not a test): met; both systems use the same horizon, situations and response ranges (one run, same draws): met; no effect given a central value the evidence does not support: eta, eps and the window are labelled judgement rows and the R2 artefact is named: met; no system chosen: met
+- Deviations from the brief: responses from the evidence ranges alone, not the 342c bracket (said above); the realised-gains series is recorded in `inputs-real.csv` and not used in the run (no realisation response in the draws)
+- Risks / follow-ups: the R2 receipts artefact; the pack vintage (real series computed only); S3 reads `reach.csv` and `cells.csv`
+- Instruction friction: none
+- Verification: the run read (sha256 OK); `check_agent_docs.py` and the lane plan check; report numbers read against `tables.md`; `standard-checks` on the PR
+- Overview sections likely needing an update: none
+- Commit / branch: `code/378-paired-run`
+
+Change report (S3)
+- Task: 378c S3, the dashboard view of the comparator
+- Files changed: `results/dashboard/build.py`, `index.html`, `check_headless.py`, `tests/project/tools/test_dashboard_build.py`, this brief
+- What is different now: a Comparator view (receipts and reach by year, failure cells, the drift grid); every number is a data-v cell of the 378c csv files; seven views
+- New or changed interfaces: none
+- Acceptance criteria: numbers equal their cells (test and headless compare: run 49000319339 green); no result number typed into the page code (checked locally against the map cells); no system chosen in the wording
+- Deviations from the brief: the view does not follow the x and N controls (the comparator is one council cell, 268c base); the dashboard check was started, not read
+- Risks / follow-ups: if the comparator is re-run, change `FILES['cmpc']` and `['cmpr']` to the new run folder
+- Instruction friction: none
+- Verification: `build.py` rebuilt, JS parsed by node, `check_agent_docs.py`; CI and the dashboard check run on Actions
+- Overview sections likely needing an update: none
+- Commit / branch: `code/378-paired-run`
