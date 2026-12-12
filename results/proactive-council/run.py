@@ -41,21 +41,25 @@ _orig_repl = FS.repl
 FS.repl = lambda ctx: {**_orig_repl(ctx), **({'council': dict(CTL[0])} if CTL[0] is not None else {})}
 
 
-class ProCouncil(hr.ct.Council):
-    """The study council hook with the control: a negative level reinstates before D is read, a positive level scales the cap x of the planned step (the headline hook's own `demand` is parallel and has no level)."""
-    def demand(self, t):
-        if self.ctl is None:
-            return super().demand(t)
-        self._reinstate(t, self._base(t))
-        x0 = self.spec['x']
-        self.spec['x'] = x0 * np.maximum(self.ctl.f, 0.0)
-        try:
-            return super().demand(t)
-        finally:
-            self.spec['x'] = x0
+def with_control(base):
+    """The study council hook with the control: a negative level reinstates before D is read, a positive level scales the cap x of the planned step (the headline hook's own `demand` is parallel and has no level). The headline runs the
+    council-scenario class (`Scenario` over `Stall` over `Council`), so the control is put on top of whichever of these the run builds, and `job` checks that the hook it got is one of ours."""
+    class ProCouncil(base):
+        def demand(self, t):
+            if self.ctl is None:
+                return super().demand(t)
+            self._reinstate(t, self._base(t))
+            x0 = self.spec['x']
+            self.spec['x'] = x0 * np.maximum(self.ctl.f, 0.0)
+            try:
+                return super().demand(t)
+            finally:
+                self.spec['x'] = x0
+    return ProCouncil
 
 
-hr.ct.Council = ProCouncil
+hr.ct.Council = with_control(hr.ct.Council)
+hr.cs.st.Stall = with_control(hr.cs.st.Stall)
 
 
 def q(v, p):
@@ -122,6 +126,8 @@ def job(item):
     try:
         CTL[0] = ctl
         raw, hk, _c, _t, _x = hr.run_cell(hr.cell(sit, x=x, levy=lev), hr.SEEDS[0], 0, N)
+        if CTL[0] is not None and (hk.ctl is None or type(hk).__name__ != 'ProCouncil'):
+            raise RuntimeError(f'the run built {type(hk).__mro__[:4]}, not the study hook with the control: the level would not act')
         row = summarize(raw, hk, hr.H)
     except Exception as e:
         import traceback
