@@ -28,6 +28,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-12: PRs 160 (364c design note and `council_control` lever), 165 (378c real-series inputs) and 166 (342c bracket sheets) merged; those briefs stay open for their runs.
 - 2026-12-12: 372c retired: `project/papers-bridge.md` is the note to read before the papers are rewritten.
 - 2026-12-12: 373c (PR 163) merged and retired: the dashboard shows run 8's completion, shortfall and lever ribbons and the predictions held or failed.
 - 2026-12-12: 367c (PR 159) merged and retired (the limitations page carries run 8, the predictions, the severity read, failure and L's growth); OA-20261212-04 and -05 read.

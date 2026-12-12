@@ -2,6 +2,13 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-12 (evening, 3): PRs 160, 165 and 166 merged; instructions to the agents; 378c vintage ruled (provisional)
+
+- **Merged (checks green; the briefs stay open):** PR 160 (364c S1 and S2: the design note and the `council_control` lever with its tests, tripwire re-pinned), PR 165 (378c S1: `inputs-real.csv`, 46 rows of comparator inputs beside the real series), PR 166 (342c S2 setup: the bracket sheets, the 382c axes, the selected-points workflow, not run).
+- **Instructions written into the briefs:** 364c (read the study and the timing check, then the report with each reactive cell beside the unreactive one; design assumptions accepted); 342c (dispatch both bracket sheets, then the change report: the first answer to 379c's gate); 378c (below); 385c (PR 164 merges when its timing part is read; then S2 with three seeds).
+- **378c vintage (guru, option b, provisional):** the pair runs on the old receipts vintage (31.46% for the nine, as run 8 and the runs in flight) with the real series (30.96%) as a sensitivity; the pack is not rebased now (a separate decision at the next headline refresh); cash-basis pack and national-accounts OBR series are never mixed in one line.
+- **Nothing retired this time:** each brief has a stage still to run.
+
 ## 2026-12-12 (evening, 2): the author's ruling on the failure definitions (382c)
 
 - **Accepted (author):** the three axes of 382c as the new failure definitions: severity (maximum gap), persistence (years in breach) and the lowest runway from year 50, with the proposed cut points, each reported as a share of paths. **The old flags are retired from reports and headline pages** and kept in the csv as labelled diagnostics (the author's choice over keeping them printed); earlier records and the predictions are not rewritten.

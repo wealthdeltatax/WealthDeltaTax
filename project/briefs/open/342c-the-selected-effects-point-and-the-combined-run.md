@@ -1,6 +1,6 @@
 # 342: The selected-effects point and the combined run (after 288c)
 
-- **Status:** ready (380c and 381c merged; the columns for P15 arrive with its run)
+- **Status:** ready (S2 setup merged, PR 166; dispatch the bracket and write the change report)
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2
@@ -44,6 +44,9 @@ The author chose the bracket: two selected points, each beside the zero-effects 
 
 ## Author ruling on failure reporting (2026-12-12)
 Reports and pages use the three axes of 382c (`results/failure-archetypes/report.md`), not the old flags: **severity** (maximum gap: under 5, 5 to 10, 10 to 20, 20% of GDP or more), **persistence** (years in breach: 1 to 9, 10 to 49, 50 to 99, 100 or more) and **lowest runway from year 50** (30 or more, 20 to 30, 10 to 20, 5 to 10, under 5 years), each as a share of paths, with a breach at 0.01% of GDP. The old flags (political failure, the 1e-9 fund flag, never finish) are retired from reports and headline pages and stay in the csv as labelled numerical diagnostics; earlier records (run 8, the predictions) are not rewritten. A figure that needs one number uses the share of paths in a stated tier, with the tier named. Censoring at 300 years is stated.
+
+## Guru instructions (2026-12-12)
+S2 setup is merged (PR 166). Dispatch `headline-selected.yml` for both sheets now: the author chose the bracket and asked for S2 (the guru reads that as the word to run; it is about 20 point chunks each, one job each). Then write the change report: the twelve measures and the three failure axes for the upside and the adverse point, each beside the zero-effects point, the P10 to P90 fans, and one line each on how much the failure map moves: this is the first answer to 379c's gate (does the failure map move across a small signed range?). State plainly if it barely moves. Labelled "the author's judgement, not a forecast"; the zero-effects reference is never touched.
 
 ## Implementation notes
 <!-- progress:start -->

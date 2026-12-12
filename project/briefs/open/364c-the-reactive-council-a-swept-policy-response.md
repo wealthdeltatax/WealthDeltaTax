@@ -1,6 +1,6 @@
 # 364: The proactive council: one signed pace control, swept, beside the unreactive baseline
 
-- **Status:** ready (the main model work for agent 6; 382c and 383c S1 and S2 have landed, read them at S1)
+- **Status:** ready (S1 and S2 merged, PR 160; S3: read the study, the timing check, the report)
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3
@@ -60,6 +60,9 @@ None. Settled by the author, 2026-12-12: reinstatement is pro rata across the re
 
 ## Author ruling on failure reporting (2026-12-12)
 Reports and pages use the three axes of 382c (`results/failure-archetypes/report.md`), not the old flags: **severity** (maximum gap: under 5, 5 to 10, 10 to 20, 20% of GDP or more), **persistence** (years in breach: 1 to 9, 10 to 49, 50 to 99, 100 or more) and **lowest runway from year 50** (30 or more, 20 to 30, 10 to 20, 5 to 10, under 5 years), each as a share of paths, with a breach at 0.01% of GDP. The old flags (political failure, the 1e-9 fund flag, never finish) are retired from reports and headline pages and stay in the csv as labelled numerical diagnostics; earlier records (run 8, the predictions) are not rewritten. A figure that needs one number uses the share of paths in a stated tier, with the tier named. Censoring at 300 years is stated.
+
+## Guru instructions (2026-12-12, after PR 160 merged)
+S1 and S2 are merged (PR 160). The design note `results/proactive-council/design.md` is read and its assumptions are accepted as written (runway from the last k years of observed receipts, R_low 10 and R_high 30 swept, pro rata reinstatement, the stable and settled reads, the right-censoring at 300 years), with the author's rulings (discrete menu, lag 0, 1, 3, pace-only here and the threshold in 386c). Next, in order: (1) read the study started on the branch (`cells.csv`), standard-checks being green; (2) dispatch `timing-check` (model code changed) and read it; (3) write `results/proactive-council/report.md` and the change report: each reactive cell beside the unreactive 288c cell for the same case, the three failure axes (see the ruling above), time to stable and settled, the retired share at stability, the share of years at each level (the cap above all), reversal effort, direction changes, the maximum L over GDP, and the payments as a share of receipts (383c); (4) say plainly where the council stabilises, where it does not, and what the lag costs. No setting is chosen. The author does not need to say when runs are done: read them when they finish.
 
 ## Implementation notes
 <!-- progress:start -->

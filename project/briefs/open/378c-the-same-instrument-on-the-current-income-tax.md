@@ -1,6 +1,6 @@
 # 378: The same instrument on the current income tax (does it erode too?)
 
-- **Status:** review: S1 done (PR to follow); S2 after the pack-rebase ruling in the progress block and the 342c bracket (assigned to the free agent 4 by the guru, 2026-12-12)
+- **Status:** ready (S1 merged, PR 165; S2 on the old vintage with the real series as a sensitivity)
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3
@@ -34,6 +34,9 @@ Any effect given a central value the evidence does not support; choosing which s
 
 ## Open questions
 The yardstick: the real current system (settled by the author, 2026-12-11).
+
+## Guru ruling and instructions (2026-12-12, after PR 165 merged)
+S1 is merged (PR 165). **Ruling on the vintage (option b, provisional; the author may overturn):** run the pair on the pack's old vintage (31.46% for the nine, as run 8, 364c, 385c and 342c do) and show the real series of `inputs-real.csv` as a labelled sensitivity (the 0.5 pp of GDP shift), so the pair stays comparable with run 8; no pack change now. Rebasing the pack (option a) or adding a second basis (option c) is a separate decision at the next headline refresh, with a bridge saying how the numbers move. Do not mix the cash-basis pack with OBR national-accounts series in one line. S2: the paired run and tables, the income-tax base erosion measured, using the ranges of OA-20261212-02 for the responses; start after the 342c bracket is read if the responses are taken from it, otherwise on the evidence ranges alone and say which.
 
 ## Implementation notes
 <!-- progress:start -->
