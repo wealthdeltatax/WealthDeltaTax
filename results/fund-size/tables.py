@@ -6,7 +6,7 @@ f1 = lambda v, d=1: '' if v in ('', None) else f'{float(v):,.{d}f}'
 rd = lambda p: list(csv.DictReader(open(p)))
 TERMS = ('return', 'receipts', 'refunds_paid', 'costs_paid', 'replacement_paid', 'release_and_repaid', 'cap_cut_and_rebate', 'planned_draw')
 md = ['# 383c S1: the decomposition of L (one job)', '',
-      'Each decade: the terms are % of the GDP of the year before the decade (year 1: the year-1 GDP); signed (outflows negative); they add to the change in L as % of that GDP; the residual is the identity check. Median-path rows are medians over paths of each term and do not add. The change is in the opening GDP; L close is % of that year's own GDP. Pause = share of path-years the council held the cuts.', '']
+      'Each decade: the terms are % of the GDP of the year before the decade (year 1: the year-1 GDP); signed (outflows negative); they add to the change in L as % of that GDP; the residual is the identity check. Median-path rows are medians over paths of each term and do not add. The change is in the opening GDP; L close is % of its own year GDP. Pause = share of path-years the council held the cuts.', '']
 for p in sorted(glob.glob(f'{out}/crossings_*.csv')):
     tag = p.split('crossings_')[1][:-4]
     md += [f'## Crossings, {tag}', '', '| N | threshold % of GDP | paths crossing | first year P10 | median | P90 | median path first year |', '|---|---|---|---|---|---|---|']
