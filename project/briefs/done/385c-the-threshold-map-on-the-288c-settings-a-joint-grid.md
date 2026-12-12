@@ -1,6 +1,6 @@
 # 385: The threshold map on the 288c settings: a joint grid of coverage pace and replacement pace
 
-- **Status:** review (S3)
+- **Status:** done
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3
@@ -51,7 +51,7 @@ Reports and pages use the three axes of 382c (`results/failure-archetypes/report
 - **Gotchas:** none.
 - **Resume:** read the dashboard check run.
 - **Not run:** nothing locally (build.py only).
-- **State:** review (S3)
+- **State:** done
 <!-- progress:end -->
 
 ## Change report (S1)

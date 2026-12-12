@@ -1,7 +1,7 @@
 # 399: The multi-instrument proactive council: pace, threshold and a rate multiplier managed together
 
 - **Status:** hold; after 397c (the control map) and 386c (the threshold control)
-- **Agent:** none
+- **Agent:** 6
 - **Needs:** 397c, 386c
 - **Length:** 3
 - **Asks:** none
@@ -34,6 +34,9 @@ Choosing a setting; stepped curves; search over rule parameters (400c); behaviou
 
 ## Open questions
 S1 stops for the author's reading before S2.
+
+## Next in this agent's plan (guru, 2026-12-12 night)
+This is the last brief on your list tonight. When it is finished (PR open, checks read, progress block set), poll your runs to the end and read them (the author lifted the no-polling rule for this session), then write what you would do next in the progress block and stop.
 
 ## Implementation notes
 <!-- progress:start -->

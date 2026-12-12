@@ -1,7 +1,7 @@
 # 392: Run 9: the full suite with the council, the threshold paths and the three failure axes
 
 - **Status:** hold; waits for the briefs in Needs and the guru writing the predictions
-- **Agent:** none
+- **Agent:** 4
 - **Needs:** 385c, 386c, 388c, 389c, ~391c, ~397c, ~398c
 - **Length:** 3
 - **Asks:** none
@@ -38,6 +38,9 @@ Choosing a setting; the paper rewrite (393w).
 
 ## Open questions
 Whether 386c and 391c land before the run or go in run 10: the author decides when 385c S2 is read.
+
+## Next in this agent's plan (guru, 2026-12-12 night)
+This is the last brief on your list tonight. When it is finished (PR open, checks read, progress block set), poll your runs to the end and read them (the author lifted the no-polling rule for this session), then write what you would do next in the progress block and stop.
 
 ## Implementation notes
 <!-- progress:start -->

@@ -1,7 +1,7 @@
 # 400: Searching the council rule parameters for policies that survive the shocks
 
 - **Status:** hold; after 399c
-- **Agent:** none
+- **Agent:** 3
 - **Needs:** 399c
 - **Length:** 3
 - **Asks:** none
@@ -33,6 +33,9 @@ Any model change; choosing a rule; the paper.
 
 ## Open questions
 None.
+
+## Next in this agent's plan (guru, 2026-12-12 night)
+This is the last brief on your list tonight. When it is finished (PR open, checks read, progress block set), poll your runs to the end and read them (the author lifted the no-polling rule for this session), then write what you would do next in the progress block and stop.
 
 ## Implementation notes
 <!-- progress:start -->

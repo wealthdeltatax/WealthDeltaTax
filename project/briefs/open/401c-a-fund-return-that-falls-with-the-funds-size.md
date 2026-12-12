@@ -1,7 +1,7 @@
 # 401: A fund return that falls with the fund's size against the asset base
 
 - **Status:** hold; after 395r (the return source re-read) and 398c
-- **Agent:** none
+- **Agent:** 2
 - **Needs:** ~395r, ~398c
 - **Length:** 2
 - **Asks:** none
@@ -33,6 +33,9 @@ An equity allocation of L; choosing M; price impact on the households' own retur
 
 ## Open questions
 None.
+
+## Next in this agent's plan (guru, 2026-12-12 night)
+This is the last brief on your list tonight. When it is finished (PR open, checks read, progress block set), poll your runs to the end and read them (the author lifted the no-polling rule for this session), then write what you would do next in the progress block and stop.
 
 ## Implementation notes
 <!-- progress:start -->
