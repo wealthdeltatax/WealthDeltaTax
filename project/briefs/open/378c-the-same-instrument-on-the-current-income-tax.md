@@ -47,7 +47,7 @@ S1 is merged (PR 165). **Ruling on the vintage (option b, provisional; the autho
 - **Read so far (run 48978219136, decoded, sha256 OK):** identities hold (0.0, 1.1e-14, 0.0). Reach index, situation a fixed, median at year 100: wealth multiple 2.63, current R0 0.38, R2 0.52, WDT R0 0.40, R2 0.43; situation b fixed: multiple 7.30, current R0 0.14, R2 0.28, WDT R2 0.15. At R2 the current system's receipts reach 43 to 75% of GDP at year 100 (the 0.5 asset response applied to income tax and NICs is unbounded): a labelled artefact of the judgement eta, not a result. Vintage sensitivity: nine 31.460 to 30.958, erodable share 54.5% to 56.2%, erosion loss at year 100 at d 3.65: 5.32 to 5.40 pp of GDP. The drift tables at the real ranges did not print (fixed); a rerun is started.
 - **Resume:** read the rerun, then the report; earlier: read the run started by the `[run]` commit; run 48978219136 (study, workflow current-system-comparator): started, not read.
 - **Not run:** nothing locally (only the docs check and a syntax compile of `run.py` and `tables.py`).
-- **State:** S2 run 48978219136 read: the drift section failed (tables.py hard-coded the old ranges), fixed; rerun 48979986654 started, not read
+- **State:** S2 run 48978219136 read: the drift section failed (tables.py hard-coded the old ranges), fixed; rerun 48979981730 started, not read
 <!-- progress:end -->
 
 Change report (S1)
