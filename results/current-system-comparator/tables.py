@@ -102,11 +102,11 @@ def drift():
             for resp in ('R0', 'R2'):
                 w(f'### Situation {sit}, {PN[path]}, response {resp}')
                 w()
-                w('| a \\ d | ' + ' | '.join(f'{d:g}' for d in (0.0, 2.5, 5.0)) + ' |')
+                w('| a \\ d | ' + ' | '.join(f'{d:g}' for d in META['ero']) + ' |')
                 w('|---|---|---|---|')
-                for a in (0.0, 1.5, 3.0):
+                for a in META['age']:
                     cells = []
-                    for d in (0.0, 2.5, 5.0):
+                    for d in META['ero']:
                         c, x = get(sit, path, 'none', 'current', resp, age=a, ero=d), get(sit, path, 'none', 'WDT', resp, age=a, ero=d)
                         cells.append(f"{100 * c['run_gt10']:.0f}% / {100 * x['run_gt10']:.0f}%; {c['gap_max'][1]:.1f} / {x['gap_max'][1]:.1f}")
                     w(f'| {a:g} | ' + ' | '.join(cells) + ' |')
