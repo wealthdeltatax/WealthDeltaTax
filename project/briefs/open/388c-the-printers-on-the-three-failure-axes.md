@@ -50,7 +50,7 @@ Rules for the run of work: (1) If the next brief's Needs are not merged yet, sta
 - **Decisions:** where a case has no axes the view and the printer say so (the brief's design 2); the 359c map and the 361c cap rows keep their flag as a labelled diagnostic because those studies hold no axes; the verdict "the cap fails" is no longer printed on the page.
 - **Gotchas:** I wrote my first `test_headline_paths.py` over an existing 221c file by mistake in 370c and restored it; this brief's tests are in `test_headline_path_axes.py`.
 - **Resume:** none.
-- **Not run:** the headless dashboard check and `tests/project/tools/test_dashboard_build.py` (Actions only; the page was rebuilt by `build.py` and syntax-checked with node; the new assertions' conditions were checked by hand); no model run. `standard-checks` started, not read.
+- **Checks read:** `standard-checks` on PR 176 (run 49031486008): success. The dashboard workflow, dispatched on the branch (run 49033194680): the committed page equals `build.py`'s output, `test_dashboard_build.py` and the headless check (nine views, desktop and phone, light and dark, both situations) all passed. **Not run:** no model run; the paths.csv reader on real data (none exists until run 9).
 - **State:** S1 done, for review
 <!-- progress:end -->
 
@@ -59,4 +59,4 @@ Rules for the run of work: (1) If the next brief's Needs are not merged yet, sta
 - **What the dry run showed:** run 8 holds no axes (the printer broke on it before this change); the printer now says so for each case. On run 49003587075 the three axes print for all 8 cases.
 - **Not done:** the 14 older study printers and the metric rows P10 and P11 (brief suggestion, outside Touches); a Failure axes view with numbers waits for run 9 (392c).
 - **Risks:** the Failure axes view has been tested by hand conditions and `node --check`, not in a browser; `check_headless.py` on Actions is its first real test. The flag still appears (labelled) in the Map and in the Cap rows, because those studies have no axes.
-- **Verdict:** NEEDS THE AUTHOR until `standard-checks` and the headless check are read; READY TO MERGE if both are green and the author accepts that the 359c and 361c views keep a labelled flag.
+- **Verdict:** READY TO MERGE on the criteria (checks green and read; diff inside Touches); the author may still want to rule on the 359c and 361c views keeping a labelled flag, and the Failure axes view shows only "no axes" until run 9 (392c).
