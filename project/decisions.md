@@ -2,6 +2,9 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-12 (night, 6): 385c S1 and S2 merged
+PR 164 merged: the threshold grid, 228 of 228 cells, no failed job; the fixed cases equal run 8's point exactly (16.5% and 1.2% failure, six 95 and 78, nine 222 and 195). No threshold chosen. 385c stays open for S3 (the dashboard view). Rate-instrument discussion: the schedule's form is itself a variable (flat, stepped, logistic); the author wants no steps for now; briefs for the control-authority map and the multi-instrument council wait on the author's two choices.
+
 ## 2026-12-12 (night, 5): 383c retired; briefs assigned
 PR 174 merged: 383c S3 (the response addendum): the proactive council leaves L untouched where nothing failed (pace 5, 10) and raises it where the unreactive fund was drained (pace 30: year-100 median 0% against 190 to 298%); no threshold set. 383c retired. Assigned: 388c then 390c to agent 2; 389c then 394c to agent 4; 385c to agent 3; 391c to agent 5; 386c to agent 6; 395r to the OpenAI agent. Still held: 374c (author release), 392c (run 9), 393w (paper), 396c (after 391c).
 

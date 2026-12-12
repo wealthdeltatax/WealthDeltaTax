@@ -1,6 +1,6 @@
 # 385: The threshold map on the 288c settings: a joint grid of coverage pace and replacement pace
 
-- **Status:** underway (S2: driver and smoke)
+- **Status:** ready; S1 and S2 merged (PR 164); S3 the dashboard view for the joint grid is left
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3
