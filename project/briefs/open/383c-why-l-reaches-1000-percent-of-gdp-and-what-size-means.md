@@ -1,6 +1,6 @@
 # 383: Why L reaches 1,000% of GDP, and what a fund of that size means
 
-- **Status:** ready (S1 merged, PR 154; S2 now, with OA-20261212-01: no universal threshold, measures against several bases; S3 after 364c's study)
+- **Status:** review (S1 merged, PR 154; S2 done, see the change report; S3 after 364c's study)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3
@@ -39,13 +39,13 @@ Whether the equity allocation of L is the model's A2 allocation (the agent reads
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1: the decomposition of L's growth, `results/fund-size/report.md` (24 cells, 1,000 paths, one seed; run 48951777468, read).
-- **Next:** S2: the size against GDP, household wealth, the equity market, receipts, debt and the fund's draw as a share of receipts, with no cut-off (384r, OA-20261212-01, found none); read the model's equity allocation of L; S3 after 364c's study.
-- **Decisions:** the decomposition is per path (P10, P50, P90 by L/GDP at year 100) so it adds exactly, with the median over paths beside it (not additive); terms are % of the GDP of the year before the decade.
-- **Gotchas:** a quote inside a single-quoted string in `tables.py` failed the first full run's tables step (study step green); fixed and rerun.
-- **Resume:** read `results/fund-size/report.md`; runs and tests are Actions only.
-- **Not run:** S2, S3.
-- **State:** underway
+- **Done:** S1 (merged, PR 154). S2: the size against its bases (household wealth, receipts, expenditure, an assumed UK listed market, the fund's payments as a share of receipts), `results/fund-size/report.md` section S2 and `bases.csv` (run 48955843252, read).
+- **Next:** S3 after 364c's study (the response); government debt has no series in the model or the pack.
+- **Decisions:** no threshold set (OA-20261212-01 found none); the equity allocation of L does not exist in the model (A2 is a reserve-target rule), so the listed-market axis is a labelled assumption (84.1% of GDP, whole stock in it, scales with any share).
+- **Gotchas:** the run's household wealth is 5.65 x GDP at year 1 against I-D4a 6.14; not explained.
+- **Resume:** read the S2 section of the report; runs on Actions only.
+- **Not run:** S3.
+- **State:** review (S2)
 <!-- progress:end -->
 
 ## Change report
@@ -60,3 +60,16 @@ Whether the equity allocation of L is the model's A2 allocation (the agent reads
 - Verification: smoke run 48949329929 (green, read); full run 48951332647 (study green, tables red, read); full run 48951777468 (all 8 jobs green, read); `check_agent_docs.py` and lane plan `--check` rc 0 locally; no local study run. Final `standard-checks` on the report commit: started, not read.
 - Overview sections likely needing an update: none until S2.
 - Commit / branch: `code/383-fund-size`, PR 154.
+
+### Change report (S2)
+- Task: 383c S2, the size against its bases.
+- Files changed: `results/fund-size/run.py` (the bases and payments measures), `tables.py`, `report.md` (section S2), `bases.csv` (copied from the run's log tables), `.github/workflows/fund-size.yml` (print list), this brief.
+- What is different now: L is read against household wealth (the run's own path), receipts (41.2% of GDP, pack), expenditure (36.82%), an assumed UK listed market (84.1% of GDP) and the fund's payments as a share of receipts, at each of 10, 30, 100, 300 and 1,000% of GDP and at years 25 to 300, for all 24 cells. In (a), x 10, N1 the stock passes all household wealth between years 50 and 70, and the payments reach 55% of receipts at a median year 177 (90% of paths), with a ceiling of 76.4%.
+- New or changed interfaces: none.
+- Acceptance criteria: every share has its base and source (met; the bases' sources are in the report; the OA figures are as reported, unverified); the allocation assumption is marked (met: the model has none, the listed-market axis is labelled); no threshold chosen (met).
+- Deviations from the brief: no government debt (not in the model or the pack); no separate council spending series (the pack's total expenditure stands in); the workflow file is outside Touches.
+- Risks / follow-ups: the run's household wealth at year 1 is 5.65 x GDP against I-D4a 6.14; the OA note's external figures are unverified.
+- Instruction friction: none.
+- Verification: run 48955843252 (8 jobs green, read); `check_agent_docs.py` and lane plan `--check` below; `standard-checks` on the final commit started, not read.
+- Overview sections likely needing an update: none until S3.
+- Commit / branch: `code/383-fund-size`, a new PR.
