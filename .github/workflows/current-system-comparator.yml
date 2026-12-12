@@ -19,7 +19,7 @@ jobs:
     with:
       brief: 308c
       role: ${{ inputs.by || 'code' }}
-      driver: results/current-system-comparator/run.py --workers {nproc} --out out --ranges real
+      driver: results/current-system-comparator/run.py --workers {nproc} --out out --ranges real --vintage real
       tables: results/current-system-comparator/tables.py out
       out_dir: out
       artifact: current-system-comparator-results

@@ -43,6 +43,11 @@ Inputs now available: the three failure axes (severity, persistence, runway from
 ## Author ruling 2026-12-12 (reversible)
 The threshold is a true two-way control: it can be lowered and raised again. S1's question is answered. Design the path lever and the control so a raise is a first-class move (with the same anti-oscillation rules as the pace levels: dead band, smoothed runway, step limit, minimum dwell). Stays held on 364c.
 
+## Next in this agent's plan (guru, 2026-12-12 night)
+The author is away; the guru merges only when the author asks, so do not wait for a merge. When this brief is finished (its PR open, its checks read, its progress block set to review), start the next brief on the list at once and keep going down the list:
+1. 399c multi-instrument council (`project/briefs/open/399*`)
+Rules for the run of work: (1) If the next brief's Needs are not merged yet, stack: branch from your own open PR's branch, and say so in the PR; if the Need is another agent's, do the part of the next brief that does not need it (its S1 design note or reading), push it, and go to the one after. (2) Stop at any stage that says it stops for the author or the guru (a design note to be accepted, a grid to be approved, a ruling): push it, set the progress block to say what waits and for whom, and move to the next brief. (3) Poll your own runs to the end and read them (the author lifted the no-polling rule for this session for each agent). (4) Update every brief's progress block as you go; if all remaining briefs are blocked, write what blocks each in your last progress block and stop.
+
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** S1 design note `results/proactive-council-threshold/design.md` (two-way control on the 317c ladder, one-way as `raise: false`, hand cases, fixed-point passes, political asymmetry).
