@@ -1,0 +1,14 @@
+axis,tier,paths,share_of_all_pct,old_fund_flag_1e-9_pct,old_never_finishes_pct,old_never_finishes_six_pct
+"severity: maximum gap, % of GDP",S0: under 5%,16,0.16,100,93.75,75
+"severity: maximum gap, % of GDP",S1: 5 to 10%,198,1.98,100,99.49,28.28
+"severity: maximum gap, % of GDP",S2: 10 to 20%,785,7.85,100,99.62,0
+"severity: maximum gap, % of GDP",S3: 20% or more,587,5.87,100,83.99,0
+persistence: years in breach,P1: 1 to 9 years,17,0.17,100,11.76,0
+persistence: years in breach,P2: 10 to 49,122,1.22,100,49.18,0
+persistence: years in breach,P3: 50 to 99,475,4.75,100,95.37,0.8421
+persistence: years in breach,P4: 100 or more,972,9.72,100,100,6.584
+runway: lowest runway reached from year 50,R0: 30 or more,8172,81.72,0.7954,0.2325,0
+runway: lowest runway reached from year 50,R1: 20 to 30,159,1.59,0,0.6289,0
+runway: lowest runway reached from year 50,R2: 10 to 20,66,0.66,0,3.03,0
+runway: lowest runway reached from year 50,R3: 5 to 10,12,0.12,0,8.333,0
+runway: lowest runway reached from year 50,R4: under 5,1591,15.91,99.69,93.46,4.274

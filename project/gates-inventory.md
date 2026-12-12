@@ -97,3 +97,14 @@ Columns: **where**; **what it tests**; **kind**; **threshold and its source**; *
 - The ledger rows N29 (tolerances) and N30 (in-kind cap) are the same gates as G14 and G3; N20 (a refund is at least zero) is a floor in `kernel.py:231`, not a gate.
 - Studies that print a "verdict" in prose (for example the 75% line "fails under a stall in A3", `results/dashboard/studies.py:143`) are G32 read aloud; not listed again.
 - Counting is by search of the patterns named in the brief (`pass`, `feasib`, `success`, `fail`, `ok`, `TOL`, `75`, thresholds in `results/*/*.py`) plus the standard checks and the acceptance script; 150-odd study folders were read by pattern, not file by file, so a one-off gate inside a rarely quoted study may be missed. A study listed once (G22, G32, G35) stands for its siblings.
+
+## Proposed definitions of failure from run 8 (brief 382c, S2; for the author's ruling)
+
+Source: `results/failure-archetypes/report.md` and `tables/`. Point of run 8 (x 10, levy N1, seed 20261118, 10,000 paths, horizon 300). Breach = unmet above 0.01% of GDP (288c). **Nothing is chosen**; each threshold is a proposal read off the paths. The old flags stay as labelled numerical diagnostics.
+
+- **Archetypes (situation a / b):** never breach 84.1% / 99.1%; early collapse (first breach by year 100) 0.03% / 0; breach and recover 1.5% / 0.8%; late slow drain 7.9% / 0.1%; long persistent hole (spell 100 years or more) 6.4% / 0. The last two are one mechanism split by spell length, so the split moves with the horizon.
+- **Severity tier by maximum gap (% of GDP):** under 5, 5 to 10, 10 to 20, 20 or more. Situation a, share of all paths: 0.2%, 2.0%, 7.8%, 5.9%.
+- **Persistence tier by years in breach:** 1 to 9, 10 to 49, 50 to 99, 100 or more. Situation a: 0.2%, 1.2%, 4.8%, 9.7%.
+- **Runway tier by lowest runway reached (from year 50):** 30 or more, 20 to 30, 10 to 20, 5 to 10, under 5 years. Situation a: 81.7%, 1.6%, 0.7%, 0.1%, 15.9%. The runway under 30, 20, 10, 5 fires a median of 36, 23, 10, 4 years before the first breach on all 1,432 late-breach paths, with false alarms on 2.9%, 1.0%, 0.2%, 0.1% of never-breach paths. L against its target leads by 1 to 2 years; cash against cost fires on every path (no information).
+- **What the old markers said:** the fund flag at 1e-9 flags every breach path and 0.8% of never-breach paths in a; "never finishes" ranges from 12% (breaches of 1 to 9 years) to 100% (100 years or more), so it mixes severity and persistence.
+- **For the ruling:** which axes to keep, the cut points, and whether the runway tier is read as a warning or a status. Not applied to any pass-or-fail test (370c).

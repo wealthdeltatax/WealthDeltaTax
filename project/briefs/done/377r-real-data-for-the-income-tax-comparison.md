@@ -1,6 +1,6 @@
 # 377: Real data for the income-tax comparison (research note)
 
-- **Status:** ready (research note; no repo file changes); after 376r
+- **Status:** done (answered by OA-20261212-03)
 - **Agent:** openai
 - **Needs:** ~376r
 - **Length:** 1
@@ -41,5 +41,5 @@ None.
 - **Gotchas:** none.
 - **Resume:** none.
 - **Not run:** everything.
-- **State:** hold
+- **State:** done
 <!-- progress:end -->

@@ -1,8 +1,8 @@
 # 372: The papers bridge note: what the 288c findings change in the papers
 
-- **Status:** ready (priority set by the author and the guru, 2026-12-12): after 370c
+- **Status:** ready (agent 2 starts here while 382c is with agent 4)
 - **Agent:** 2
-- **Needs:** ~370c
+- **Needs:** none
 - **Length:** 1
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-11

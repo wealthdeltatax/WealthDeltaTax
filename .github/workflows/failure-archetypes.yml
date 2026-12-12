@@ -1,0 +1,33 @@
+# 382c: what a failure looks like, from the per-path records of the headline point (results/failure-archetypes/). A study run: starts by dispatch or a [run] commit.
+# Stages: point (the reference x 10, N1, both situations, 10,000 paths: features_point_{a,b}.csv) and grid (the other 22 cells, 1,000 paths: features_grid_{a,b}.csv); the files are printed in the log (gzip + base64) and read with decode_read.py.
+# A head commit with [smoke] (and not [run]) runs both at smoke size (50 paths a chunk, 30 years, two grid cells): a check of the driver, not the study.
+name: failure archetypes (382c)
+run-name: ${{ inputs.by || 'code' }} 382c failure archetypes ${{ inputs.stage || 'point and grid' }}
+on:
+  push:
+    branches: ['code/382-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      stage: {description: 'point or grid (empty: both)', default: ''}
+concurrency:
+  group: study-382c-${{ github.ref }}-${{ inputs.stage || 'all' }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    # A push starts the run only with [run] (the study) or [smoke] (the check) in the head commit message; a push without either starts nothing.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') || contains(github.event.head_commit.message, '[smoke]')
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: ${{ fromJSON(inputs.stage && format('["{0}"]', inputs.stage) || '["point","grid"]') }}
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 382c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/failure-archetypes/run.py --stage ${{ matrix.stage }} --workers -1 ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
+      out_dir: out
+      artifact: ${{ format('failure-archetypes-{0}-{1}', matrix.stage, github.run_id) }}
+      timeout: 355
+      print: ${{ format('features_{0}_a.csv features_{0}_b.csv meta.json', matrix.stage) }}
+      print_max_kb: 3000

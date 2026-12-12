@@ -2,7 +2,7 @@
 
 - **Status:** ready (priority set by the author and the guru, 2026-12-12): after 380c
 - **Agent:** 5
-- **Needs:** 380c
+- **Needs:** none
 - **Length:** 1
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-12 (the 288c run 8 read)
@@ -36,11 +36,8 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1: the columns and a test that they equal the same numbers computed from the path records
-- **Decisions:** none.
-- **Gotchas:** none.
-- **Resume:** none.
-- **Not run:** everything.
-- **State:** hold
+- **Done:** S1: `results/headline/run.py` appends five columns to every `ribbons.csv` row (after `x` and `levy`; the contract columns keep their place): `political_failure_share`, `six_not_done_share`, `nine_not_done_share`, `government_draw_share`, `paths`, cumulative to the row's year (the time rows take the horizon; a skipped cell has blanks), from the cell's path records (`cell_shares`, `add_shares`). The writer `out/final_run.py` is unchanged. The contract note is in `model-specs/lever-register.md` (data contract, item 3). Test `tests/model/model_v3/test_ribbon_shares.py` (the shares equal a path-by-path count at years 1 to 300; the failure share never falls). Stacked on `code/380-fsum` (PR 155: the same driver).
+- **Done (S2):** dry run 48951365119 green (study, parts 0 and 1, chunked, merge, compare, publish): the run's acceptance now reads the columns back from the merged `ribbons.csv` (`ribbon_share_columns_read_back`: present on every row, blanks only on skipped cells, shares within 0 to 1), and the dry run in 10-path against 25-path chunks, and in one against two parts, is byte for byte the same in every file including `ribbons.csv`.
+- **Next:** nothing in this brief; the guru reads P15 when a full run has these columns.
+- **State:** review
 <!-- progress:end -->

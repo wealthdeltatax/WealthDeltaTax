@@ -17,7 +17,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--mode', choices=('dry', 'full'), required=True)
 ap.add_argument('--confirm-full', default='')
 ap.add_argument('--workers', type=int, default=1)
-ap.add_argument('--chunk', type=int, default=1000)
+ap.add_argument('--chunk', type=int, default=None, help='paths a point chunk (default 1000; the dry run 25)')
 ap.add_argument('--run', default='')
 ap.add_argument('--grid-paths', type=int, default=0, help='paths of each grid case other than the reference (x 10, N1); 0: the same as the reference')
 ap.add_argument('--out', default='out')
@@ -74,7 +74,7 @@ WINDOWS = ((1, 30), (31, 100), (101, 300))                           # M2 window
 H = 30 if DRY else 300
 SEEDS = (20261118,) if DRY else (20261118, 20261125, 20261201)
 POINT_N = 50 if DRY else 10_000
-CHUNK = 25 if DRY else ARGS.chunk
+CHUNK = ARGS.chunk or (25 if DRY else 1000)
 CELL_N = 50 if DRY else 1_000
 SLICE = 50
 DONE_YEARS = (25, 50, 75, 100, 150, 200, 300)
@@ -177,6 +177,17 @@ def run_cell(c, seed, a, b):
         object.__setattr__(ctx0, 'lines', 'persons')
 
 
+FLOW_SCALE = 80                                                                                 # a flow is summed as an integer count of 2^-80 (exact for any float64 above 1e-24, far below the 12 printed digits)
+
+
+def exact_totals(a):
+    """380c: per-year totals over the paths of a (T, P) array as exact Python integers (units of 2^-80), so the mean over any chunking of the same paths is the same number: integer addition has no order. ``None`` marks non-finite input."""
+    y = np.ldexp(np.asarray(a, float), FLOW_SCALE)                                               # exact: a multiplication by a power of two
+    if not np.isfinite(y).all():
+        raise ValueError('a flow is not finite')
+    return [sum(map(int, row)) for row in y.tolist()]
+
+
 def flows(f, gdp, m1a, m1b, seed_pct):
     """The fund's per-year flows in % of GDP, their means over the paths, and the identities (max absolute residual, % of GDP; 0 is exact): refunds (due = paid by S, by L, by the government, unpaid), the government's claim (debt in = debt before + draw -
     repaid) and costs (due less grant plus the unpaid before = paid, claimed from the government, unpaid after). The year's gross receipts are not returned by the model, but are M1a and M1b (net WDT and the levy, % of GDP) plus the gross refund claim
@@ -211,7 +222,7 @@ def flows(f, gdp, m1a, m1b, seed_pct):
     names = dict(receipts=rec, returns=ret, refunds_paid_by_fund=g('paidS') + g('paidL'), carried_refunds_paid=g('carried_paid'), refunds_paid_by_government=draw, costs_paid=g('cost_paid'), government_grant=g('gov_grant'),
                  replacement_paid=g('repl_paid'), release=g('release'), cap_cut=g('cap_cut') if 'cap_cut' in f else z, rebate=g('rebate') if 'rebate' in f else z, government_claim_repaid=rep,
                  planned_draw_implied=planned, planned_draw_recorded_L_part=g('dL_plan'), closing_stock=stock, government_claim_outstanding=debt)
-    return {k: pct(v).mean(axis=1) for k, v in names.items()}, ident
+    return {k: exact_totals(pct(v)) for k, v in names.items()}, ident
 
 
 def extract(c, raw, hk, ctx0, th2, full=True):
@@ -359,6 +370,35 @@ def add_axes(path, x, levy, extra=()):
         w.writerows([r + [format(x, 'g'), levy] for r in body])
 
 
+SHARE_COLUMNS = ['political_failure_share', 'six_not_done_share', 'nine_not_done_share', 'government_draw_share', 'paths']
+
+
+def cell_shares(series, year):
+    """381c: the shares of a ribbon cell's paths, cumulative to `year`: political failure (the replaced revenue not raised in some year to date), the six not yet replaced, the nine not yet replaced, a government draw in some year to date; and the path count.
+    From the path records themselves (`political_failure` is a running total, `borrowing_on` a yearly flag), so a ranking of levers by failure is read from the file, not from a study."""
+    i = min(int(year), series['six_share'].shape[0]) - 1
+    return [float((series['political_failure'][i] > TOL).mean()), float((series['six_share'][i] < 1.0 - TOL).mean()), float((series['nine_share'][i] < 1.0 - TOL).mean()),
+            float(np.asarray(series['borrowing_on'], float)[:i + 1].max(axis=0).mean()), int(series['six_share'].shape[1])]
+
+
+def add_shares(path, series=None):
+    """Append the SHARE_COLUMNS to a ribbons.csv fragment, after x and levy (381c). A row with a year gets the shares to that year, a row without one (the time rows) the shares at the horizon; a skipped cell, or no series, gets blanks."""
+    rows = list(csv.reader(open(path, encoding='utf-8', newline='')))
+    hdr, body = rows[0], rows[1:]
+    iy, im = hdr.index('year'), hdr.index('metric')
+    out = []
+    for r in body:
+        if series is None or r[im] == 'skipped':
+            out.append(r + [''] * len(SHARE_COLUMNS))
+        else:
+            v = cell_shares(series, r[iy] if r[iy] else series['six_share'].shape[0])
+            out.append(r + [fr.num(z, False) if k < 4 else str(z) for k, z in enumerate(v)])
+    with open(path, 'w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f, lineterminator='\n')
+        w.writerow(hdr + SHARE_COLUMNS)
+        w.writerows(out)
+
+
 def ribbon_extra(meta, sit, lever, value, series):
     """The borrowing share (paths with a draw to date) and the peak borrowing (% of GDP a year, to date) across a ribbon cell, as ribbons.csv rows, at the contract's years."""
     sg = fr.sign_of(value)
@@ -390,6 +430,7 @@ def job(item):
             d = Path(ARGS.out) / 'frag' / f'{idx:05d}'
             fr.write_ribbons(d, META, [dict(situation=c['sit'], lever=lever, value=value, **cl)])
             add_axes(d / 'ribbons.csv', x, c['levy'], ribbon_extra(META, c['sit'], lever, value, cl['series']))
+            add_shares(d / 'ribbons.csv', cl['series'])
             res = x
         else:
             c, label, end_label = payload
@@ -457,7 +498,7 @@ POINT_WEIGHT = 1.17          # a 1,000-path point chunk took about 65 s on Actio
 def settings(dry):
     """The size of a run, in one place: the dry run and the full run, and the full run's plan printed by the dry run."""
     return dict(dry=dry, xs=(10.0, 30.0) if dry else (5.0, 10.0, 20.0, 30.0), levies=('N1', 'constant') if dry else ('N1', 'N2', 'N3', 'constant'), seeds=(20261118,) if dry else (20261118, 20261125, 20261201),
-                point_n=50 if dry else 10_000, chunk=25 if dry else ARGS.chunk, cell_n=50 if dry else 1_000, grid_n=50 if dry else (ARGS.grid_paths or 10_000), ends=(150_000.0, 300_000.0) if dry else (75_000.0, 150_000.0, 300_000.0))
+                point_n=50 if dry else 10_000, chunk=CHUNK, cell_n=50 if dry else 1_000, grid_n=50 if dry else (ARGS.grid_paths or 10_000), ends=(150_000.0, 300_000.0) if dry else (75_000.0, 150_000.0, 300_000.0))
 
 
 def make_jobs(S):
@@ -611,9 +652,10 @@ def run_part():
             q = np.nanpercentile(v, (10, 50, 90)) if np.isfinite(v).any() else (np.nan,) * 3
             m2rows += [[*base_[:3], sit, xs_, lev, kk[0], kk[2], kk[1], *(fr.num(z, False) for z in q), 'net effective rate by wealth band, percent a year, across paths: M2 in % of wealth; the readings marked cash-flow are M2b in % of income; in life and with death are two readings, never shown unlabelled']]
         if all(isinstance(p['flows'], dict) for p in pts):
-            w = np.array([p['P'] for p in pts], float)
+            n_paths = sum(int(p['P']) for p in pts)
             for name in pts[0]['flows']:
-                vv = sum(wi * p['flows'][name] for wi, p in zip(w, pts)) / w.sum()
+                tot = [sum(p['flows'][name][t] for p in pts) for t in range(len(pts[0]['flows'][name]))]                 # 380c: integer totals, so the chunking cannot move a digit
+                vv = [z / (2 ** FLOW_SCALE * n_paths) for z in tot]                                                     # int over int: correctly rounded
                 flowrows += [[*base_[:3], sit, xs_, lev, t + 1, name, fr.num(vv[t], False)] for t in range(len(vv))]
             idents[key] = {kk: max(p['ident'][kk] for p in pts) for kk in pts[0]['ident']}
         else:
@@ -706,6 +748,7 @@ def finalize(dirs, out):
     if rib:
         fr.write_ribbons(out / 'skip', META, rib, effects=(), final=fin)
         add_axes(out / 'skip' / 'ribbons.csv', REF_X, REF_LEVY)
+        add_shares(out / 'skip' / 'ribbons.csv')
         frag.append(out / 'skip' / 'ribbons.csv')
     lines = [ln for f in frag for ln in f.read_text(encoding='utf-8').splitlines(True)[1:]]
     header = frag[0].read_text(encoding='utf-8').splitlines(True)[0]
@@ -722,11 +765,13 @@ def finalize(dirs, out):
     got = fr.read(out, ('point.json', 'fan.csv', 'ribbons.csv', 'cube.csv', 'levers.csv'))
     got2 = fr.read(second, ('point.json',))
     readback = {nm: sum(1 for _ in csv.DictReader(open(out / nm, encoding='utf-8'))) for nm in ('m17.csv', 'm2_reading.csv', 'flows.csv', 'completion.csv', 'shortfall_fan.csv')}
+    rib_rows = list(csv.DictReader(open(out / 'ribbons.csv', encoding='utf-8')))
+    shares_ok = bool(rib_rows) and all(c in rib_rows[0] for c in SHARE_COLUMNS) and all(all(r[c] != '' for c in SHARE_COLUMNS) for r in rib_rows if r['metric'] != 'skipped') and all(0.0 <= float(r[c]) <= 1.0 for r in rib_rows if r['metric'] != 'skipped' for c in SHARE_COLUMNS[:4])      # 381c
     axes_ok = all({'x', 'levy'} <= set(csv.DictReader(open(out / nm, encoding='utf-8')).fieldnames) for nm in ('fan.csv', 'ribbons.csv', 'cube.csv'))
     ok_direct = all(v < 1e-6 for dd in direct.values() for v in dd.values()) if DRY else None
     cases_expected = len(SITS) * len(xs) * len(levies)
     acceptance = dict(parts=n, cases_expected=cases_expected, cases_found=len(head), flow_identities_failed=bad_ident, flow_identity_cases=len(idents), second_point_read_back=bool(got2['point.json']['coordinates']), contract_files_read_back=sorted(got),
-                      extra_files_rows=readback, identities=idents, axes_x_and_levy_in_fan_ribbons_cube=axes_ok, dry_equals_direct_max_abs_diff=direct if DRY else 'not run in the full mode', dry_equals_direct=ok_direct)
+                      extra_files_rows=readback, identities=idents, axes_x_and_levy_in_fan_ribbons_cube=axes_ok, ribbon_share_columns_read_back=shares_ok, ribbon_rows_read_back=len(rib_rows), dry_equals_direct_max_abs_diff=direct if DRY else 'not run in the full mode', dry_equals_direct=ok_direct)
     info = dict(META, mode=ARGS.mode, parts=n, part_jobs=[p['jobs'] for p in sorted(parts, key=lambda p: p['part'])], part_wall_s=[p['wall_s'] for p in sorted(parts, key=lambda p: p['part'])], jobs=sum(p['jobs'] for p in parts),
                 rows={nm: len(v) for nm, v in got.items() if nm != 'point.json'}, acceptance=acceptance, gaps={k: not v for k, v in GAPS.items()}, skipped=sorted({r['lever'] for r in rib}), sha256={f: hashlib.sha256((out / f).read_bytes()).hexdigest() for f in files},
                 plan_of_the_full_run=plan(max(n, 4)),
@@ -741,7 +786,7 @@ def finalize(dirs, out):
     if failed:
         print('FAILED cells (reported, not hidden):', failed, flush=True)
     print('lost effect signs:', lost, flush=True)
-    bad = lost or bad_ident or not axes_ok or (DRY and (not ok_direct or set(direct) != set(SITS))) or not all(readback.values()) or len(head) != cases_expected
+    bad = lost or bad_ident or not axes_ok or not shares_ok or (DRY and (not ok_direct or set(direct) != set(SITS))) or not all(readback.values()) or len(head) != cases_expected
     sys.exit(0 if not bad else 1)
 
 

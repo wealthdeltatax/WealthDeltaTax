@@ -1,8 +1,8 @@
 # 370: Pass-or-fail hygiene: report, do not fail, where a check asserts a result
 
-- **Status:** ready (priority set by the author and the guru, 2026-12-12): after 382c
+- **Status:** hold; applies the failure definitions once the author rules on 382c's proposals (`results/failure-archetypes/report.md`)
 - **Agent:** 2
-- **Needs:** 382c
+- **Needs:** none
 - **Length:** 1
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-11 (365c, rulings on G36, G44, G46)
