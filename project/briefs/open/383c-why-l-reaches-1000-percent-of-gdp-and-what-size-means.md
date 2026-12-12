@@ -1,6 +1,6 @@
 # 383: Why L reaches 1,000% of GDP, and what a fund of that size means
 
-- **Status:** ready; S1 and S2 merged (PRs 154, 158); S3 is the response addendum on 364c's merged study (the author released it 2026-12-12)
+- **Status:** review (S1 to S3 done)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3
@@ -42,13 +42,13 @@ Whether the equity allocation of L is the model's A2 allocation (the agent reads
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 (merged, PR 154). S2: the size against its bases (household wealth, receipts, expenditure, an assumed UK listed market, the fund's payments as a share of receipts), `results/fund-size/report.md` section S2 and `bases.csv` (run 48955843252, read).
-- **Next:** S3 after 364c's study (the response); government debt has no series in the model or the pack.
-- **Decisions:** no threshold set (OA-20261212-01 found none); the equity allocation of L does not exist in the model (A2 is a reserve-target rule), so the listed-market axis is a labelled assumption (84.1% of GDP, whole stock in it, scales with any share).
-- **Gotchas:** the run's household wealth is 5.65 x GDP at year 1 against I-D4a 6.14; not explained.
-- **Resume:** read the S2 section of the report; runs on Actions only.
-- **Not run:** S3.
-- **State:** review (S2)
+- **Done:** S1 and S2 (merged, PRs 154, 158). S3: the response addendum in `results/fund-size/report.md` (section S3) and `reactive_L.csv`, read from 364c's merged cells (run 48984589706): the response leaves L untouched where nothing failed (x 5, 10) and raises it where the unreactive fund was drained (x 30: year-100 median 0% against 190 to 298%).
+- **Next:** none.
+- **Decisions:** nothing run (S3 reads 364c's committed cells); no threshold set; the payment axis of S2 is not repeated for the reactive council (not in 364c's cells).
+- **Gotchas:** none.
+- **Resume:** none.
+- **Not run:** nothing needed.
+- **State:** review
 <!-- progress:end -->
 
 ## Change report
@@ -76,3 +76,16 @@ Whether the equity allocation of L is the model's A2 allocation (the agent reads
 - Verification: run 48955843252 (8 jobs green, read); `check_agent_docs.py` and lane plan `--check` below; `standard-checks` on the final commit started, not read.
 - Overview sections likely needing an update: none until S3.
 - Commit / branch: `code/383-fund-size`, a new PR.
+
+### Change report (S3)
+- Task: 383c S3, the response addendum.
+- Files changed: `results/fund-size/report.md` (section S3), `reactive_L.csv` (the L columns of 364c's `cells_grid.csv`, unchanged values), this brief.
+- What is different now: the report says whether the response council changes L: it does not where nothing failed (identical to the unit at x 5 and 10) and raises it where the unreactive fund was drained (x 30 (a): 0% against 190, 224, 298% at year 100); L's growth at slow pace is the return compounding and the response is silent on it.
+- Acceptance criteria: unchanged and still met (no threshold chosen; each figure is read from a named file).
+- Deviations from the brief: none; S3 reads 364c's merged cells and runs nothing.
+- Risks / follow-ups: the payment share of receipts is not in 364c's cells; limiting L is the author's cap decision (out of scope).
+- Instruction friction: none.
+- Verification: `check_agent_docs.py` and the lane plan check rc 0 locally; nothing run. `standard-checks`: started, not read.
+- Overview sections likely needing an update: none.
+- Commit / branch: `code/383-fund-size-s3`.
+- Verdict: READY TO MERGE (diff inside Touches).
