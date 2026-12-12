@@ -1,0 +1,6 @@
+archetype,paths,fund_flag_1e-9_pct,breach_1e-4_pct,never_finishes_pct,never_finishes_six_pct
+never breach,8414,0.7725,0,0.2734,0
+early collapse,3,100,100,100,33.33
+breach and recover,151,100,100,97.35,5.298
+late slow drain,791,100,100,87.99,5.183
+long persistent hole,641,100,100,100,2.808

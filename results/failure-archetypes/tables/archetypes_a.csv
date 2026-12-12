@@ -1,0 +1,6 @@
+archetype,paths,share_pct,L_falls_10pct_median,first_breach_median,L_peak_year_median,rw30_median,rw30_share_pct,rw20_median,rw20_share_pct,rw10_median,rw10_share_pct,rw5_median,rw5_share_pct,gap_at_first_breach_median,maxgap_median,maxgap_p90,spell_median,spell_p90
+never breach,8414,84.14,16,,298,165.5,2.876,234,0.9865,295,0.202,299,0.05942,,,,,
+early collapse,3,0.03,15,93,71,73,100,79,100,84,100,90,100,1.904,8.11,8.857,144,195.2
+breach and recover,151,1.51,12,147,121,113,100,124,100,134,100,141,100,4.095,11.61,19.32,46,95
+late slow drain,791,7.91,13,209,121,154,100,179,100,198,100,205,100,7.711,22.12,31.46,67,94
+long persistent hole,641,6.41,13,166,97,130,100,143,100,155,100,162,100,6.476,15.35,21.65,127,160
