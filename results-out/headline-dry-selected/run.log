@@ -1,0 +1,21 @@
+342c selected point: 4 point jobs, effects {'effect_level_pct': 1.0}
+288c dry part 0 of 1: 4 of 132 jobs (weight 6.3), horizon 30, point 50 paths in chunks of 25, grid cases 50, cells 50 paths x 1 seeds, commit c99a663b
+done point 8 1 s
+done point 9 1 s
+done point 1 1 s
+done point 0 1 s
+part 0 written: 2 cases, 0 ribbon cells, 0 cube cells, 2 s
+Traceback (most recent call last):
+  File "/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py", line 896, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py", line 892, in main
+    run_part()
+    ~~~~~~~~^^
+  File "/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py", line 716, in run_part
+    finalize_selected(out, head, fin, S['grid_n'])
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py", line 740, in finalize_selected
+    shutil.move(str(out / nm), str(tree / nm))
+    ^^^^^^
+NameError: name 'shutil' is not defined. Did you forget to import 'shutil'?
