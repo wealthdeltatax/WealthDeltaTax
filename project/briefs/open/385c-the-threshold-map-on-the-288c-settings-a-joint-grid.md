@@ -1,6 +1,6 @@
 # 385: The threshold map on the 288c settings: a joint grid of coverage pace and replacement pace
 
-- **Status:** review (S1 done, the grid awaits the guru's approval)
+- **Status:** underway (S2: driver and smoke)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3
@@ -45,13 +45,13 @@ Reports and pages use the three axes of 382c (`results/failure-archetypes/report
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1: `results/threshold-grid/grid.md`: the grid (224 cells at 1,000 paths in four blocks plus 4 point cases at 10,000), what each cell reports, the cost from run 8's own plan figures (weight 271, 2 parts of about 42 minutes, headroom 8 times; the three-seed option 719 weight, 4 parts of about 55 minutes), the listed exclusions, the reproduction check.
-- **Next:** the guru approves the grid and settles the four decisions at the end of `grid.md` (one or three seeds; block B across x; block D at all x; archetypes for every cell); then S2 (the driver, the workflow, a timing part first, the run, the report); S3 after 373c is merged (it is).
-- **Decisions:** `w_start` = start / end so the start stays in pounds when the end moves; no run in S1.
-- **Gotchas:** none.
-- **Resume:** read `results/threshold-grid/grid.md`.
-- **Not run:** S2, S3.
-- **State:** review (S1, waiting for the guru's approval of the grid)
+- **Done:** S1 (PR 164, grid approved with three seeds). S2 started: `results/threshold-grid/run.py` (the driver: 228 units, a cell per unit, 288c's own `cell` and `run_cell`, failure on 382c's three axes with the old flags as `diag_` columns), `.github/workflows/threshold-grid.yml` (4 parts; `[smoke]` part 0 at smoke size, `[run]` part 0 at full size as the timing run, `[run-all]` all four). Smoke run 48975967859: started, not read.
+- **Next:** read the smoke; the timing part (part 0 at full size) before the other three; read the fixed cells against run 8's before any descent; then the report `results/threshold-grid/report.md`. S3 after S2.
+- **Decisions:** parts by weight, longest first (deterministic); a part prints `cells_part<k>.csv`, `decades_part<k>.csv`, `part.json`; the grid is assembled from the logs (artifact download is blocked).
+- **Gotchas:** none yet.
+- **Resume:** read the run ids in the change report.
+- **Not run:** the timing part, the other parts, the report, S3.
+- **State:** underway (S2)
 <!-- progress:end -->
 
 ## Change report (S1)
