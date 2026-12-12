@@ -45,7 +45,7 @@ None.
 - **Decisions:** `paths.csv` is written at the reference point only, to bound its size (20,000 rows at full size); the three-axis shares for every other grid case come from the `axes` already in `headline.json` (342c). The 0.01% breach is the one the ruling names; the severity tiers are 5, 10, 20% of GDP.
 - **Gotchas:** an existing `tests/model/model_v3/test_headline_paths.py` (221c) is a different test, so the new one is `test_headline_path_axes.py`. `model-specs/metrics.md` is generated, not hand-edited.
 - **Resume:** none.
-- **Not run:** no headline run and no printer run (the data files are on a results branch; the dry-run folder has no `headline.json`); `py_compile` of the touched files; the new test's logic was checked on synthetic arrays only; the test itself and `standard-checks` run on Actions (started, not read).
+- **Not run:** no headline run and no printer run (the data files are on a results branch; the dry-run folder has no `headline.json`); `py_compile` of the touched files; the new test's logic was checked on synthetic arrays only; the test itself and `standard-checks` ran on Actions: PR 172, run 49003719498, success (read). The headline run and printer are still unrun; the next headline run is their first test.
 - **State:** S1 done; S2 built, for the author
 <!-- progress:end -->
 
