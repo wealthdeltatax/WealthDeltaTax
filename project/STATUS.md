@@ -10,12 +10,12 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 382c (What a failure looks like) | 370c, then 372c |
+| Agent 2 | 372c (The papers bridge note) | 370c |
 | Agent 3 | 383c (Why L reaches 1,000% of GDP, and what a fu…) | 367c |
 | Agent 4 | 373c (Rebuild the results dashboard around the f…) |  |
-| Agent 5 | 380c (Make the flow means order-independent) | 381c, then 342c |
+| Agent 5 | 381c (A failure-share column for each ribbon row) | 342c |
 | Agent 6 | 364c (The proactive council) |  |
-| OpenAI agent (notes only) | 384r (When a fund influences, and when it contro…) | 376r, 377r |
+| OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
 Six agents only. Agents change skill with the brief. Next housekeeping (author, 2026-11-24): the reorganisation, seven briefs (009c, 044c, 160c to 164c), 009c starts now (057c is paused), the 044c inventory after 009c. **Budget rule:** `model/model_v3/runner/arm.py` is at 329 of 330 lines, so new scenario-switch code goes in the new `model/model_v3/runner/switches.py` (budget 200); briefs 135c, 138c, 139c, 147c and 148c say so.
@@ -28,6 +28,8 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-12: 382c (PR 157) merged and retired: failure archetypes and a runway warning (leads breaches by decades; 2.9% false alarms at 30 years); proposed definitions await the author's ruling.
+- 2026-12-12: 380c (PR 155) merged and retired; 382c handed to agent 4; OpenAI notes 384r, 376r, 377r answered (OA-20261212-01 to -03) and retired.
 - 2026-12-12: 288c retired (PR 153): the headline run 8 and its byte-identity pair are in `results/final-run/2026-12-11-run8/`; numbers provisional; the author discusses them with the guru before any brief starts. Briefs 380c and 381c written; held briefs assigned.
 - 2026-12-12: 375c (PR 152) merged and retired: a source, range and status for every model input (436 rows).
 - 2026-12-11: 373c S1 and S2 (PR 150) merged (dashboard rebuilt, six views); 363r retired; 367c and 373c held for S2 and S3 after 288c.

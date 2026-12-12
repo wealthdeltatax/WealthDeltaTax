@@ -2,7 +2,7 @@
 
 - **Status:** ready (priority set by the author and the guru, 2026-12-12): S3, after 382c S2 if its definitions are ruled
 - **Agent:** 4
-- **Needs:** ~382c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-11 ("more isn't always better, happy to lose unimportant views and condense graphs around the failure points")

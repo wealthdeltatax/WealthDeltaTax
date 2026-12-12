@@ -1,6 +1,6 @@
 # 380: Make the flow means order-independent (fsum) so the next identity pair is exact
 
-- **Status:** ready (priority set by the author and the guru, 2026-12-12): first for agent 5
+- **Status:** done (PR 155)
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 1
@@ -42,5 +42,5 @@ None.
 - **Decisions:** the scale is 2^-80 of a percent of GDP (exact for any float64 above 1e-24); a non-finite flow now stops the run with an error instead of printing nan.
 - **Gotchas:** the dry caller now also runs on `code/380-*` pushes with `[dry]`.
 - **Not run:** any full-size run (out of scope).
-- **State:** review
+- **State:** done
 <!-- progress:end -->

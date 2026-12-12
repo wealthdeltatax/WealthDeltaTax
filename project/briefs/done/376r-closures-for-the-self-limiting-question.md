@@ -1,6 +1,6 @@
 # 376: Reduced-form closures for the self-limiting question (research note)
 
-- **Status:** ready (research note; no repo file changes); after 384r
+- **Status:** done (answered by OA-20261212-02)
 - **Agent:** openai
 - **Needs:** ~384r
 - **Length:** 2
@@ -41,5 +41,5 @@ None.
 - **Gotchas:** none.
 - **Resume:** none.
 - **Not run:** everything.
-- **State:** hold
+- **State:** done
 <!-- progress:end -->
