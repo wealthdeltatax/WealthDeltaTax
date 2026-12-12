@@ -3,7 +3,7 @@ name: headline-dry study (288c)
 run-name: ${{ inputs.by || 'code' }} 288c headline-dry study
 on:
   push:
-    branches: ['code/288-*']
+    branches: ['code/288-*', 'code/380-*']
   workflow_dispatch:
     inputs:
       by: {description: 'Role tag shown in the run name', default: 'code'}
@@ -24,6 +24,18 @@ jobs:
       timeout: 90
       print: run-info.json headline.json point_record.json tables.md
       print_max_kb: 600
+  chunked:
+    # 380c: the same dry run in another chunking (10 paths a chunk, 5 chunks, against 25 and 2): every merged file must equal the first run's byte for byte, flows.csv included.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[dry]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 288c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/headline/run.py --mode dry --chunk 10 --workers {nproc} --out out
+      out_dir: out
+      artifact: headline-dry-chunk10
+      timeout: 90
+      print: run-info.json
   part:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[dry]')
     strategy:
@@ -56,10 +68,12 @@ jobs:
       print: run-info.json
       print_max_kb: 600
   compare:
-    needs: [study, merge]
-    if: always() && needs.study.result == 'success' && needs.merge.result == 'success'
+    needs: [study, merge, chunked]
+    if: always() && needs.study.result == 'success' && needs.merge.result == 'success' && needs.chunked.result == 'success'
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/download-artifact@v4
+        with: {name: headline-dry-chunk10, path: chunk10}
       - uses: actions/download-artifact@v4
         with: {name: headline-dry-results, path: single}
       - uses: actions/download-artifact@v4
@@ -70,6 +84,18 @@ jobs:
           for f in point.json point_record.json fan.csv ribbons.csv cube.csv levers.csv m17.csv m2_reading.csv flows.csv completion.csv shortfall_fan.csv headline.json second/point.json; do
             if cmp -s "single/$f" "split/$f"; then echo "same  $f $(sha256sum single/$f | cut -c1-16)"; else echo "DIFFERENT  $f"; fail=1; fi
           done
+          echo "--- another chunking (10 paths a chunk against 25), the commit-free files, byte for byte"
+          for f in fan.csv ribbons.csv cube.csv levers.csv m17.csv m2_reading.csv flows.csv completion.csv shortfall_fan.csv; do
+            if cmp -s "single/$f" "chunk10/$f"; then echo "same  $f $(sha256sum single/$f | cut -c1-16)"; else echo "DIFFERENT  $f"; fail=1; fi
+          done
+          python3 - <<'PY' || fail=1
+          import json
+          a, b = (json.load(open(d + '/headline.json')) for d in ('single', 'chunk10'))
+          for d in (a, b):
+              d.pop('chunk', None)
+          print('same  headline.json (chunk key masked)' if a == b else 'DIFFERENT  headline.json')
+          raise SystemExit(0 if a == b else 1)
+          PY
           echo "=====COMPARE-END fail=$fail"
           exit $fail
   publish:
