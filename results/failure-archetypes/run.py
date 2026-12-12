@@ -107,8 +107,8 @@ def features(raw, hk):
             out[f'{k}{int(v * 100) if k != "rw" else int(v)}_{y0}'] = first_year(c & m)
     names = list(hk.names)
     done = lambda grp: np.where((t := hk.time(1.0, grp)) > 0, t, np.nan).astype(float)
-    out['six'] = np.nan_to_num(done(hk.phi_group(names[:6])), nan=0.0)
-    out['nine'] = np.nan_to_num(done(hk.phi_group(None)), nan=0.0)
+    out['six'] = np.nan_to_num(done(names[:6]), nan=0.0)
+    out['nine'] = np.nan_to_num(done(None), nan=0.0)
     out['start'] = np.nan_to_num(np.asarray(hk.start_year, float), nan=0.0)
     return out, dict(L_med_100=float(np.median(Lp[min(99, T - 1)])), un_max=float(un.max()), ident=float(np.abs(g - (rL + unmet)).max() / max(float(gdp.mean()), 1.0)))
 
