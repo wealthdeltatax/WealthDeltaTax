@@ -1,6 +1,6 @@
 # 378: The same instrument on the current income tax (does it erode too?)
 
-- **Status:** ready (S1 merged, PR 165; S2 on the old vintage with the real series as a sensitivity)
+- **Status:** underway (S1 merged, PR 165; S2 run started on the old vintage with the real series as a sensitivity)
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3
@@ -40,13 +40,13 @@ S1 is merged (PR 165). **Ruling on the vintage (option b, provisional; the autho
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1: `results/current-system-comparator/inputs-real.csv` (46 rows): the comparator's inputs beside the real series from 377r (OA-20261212-03), each with source, vintage, basis and status (data, data not wired, judgement, derived). Nine starting receipts from OBR EFO October 2026 Table A.5 over Table A.3 GDP (nine 30.958% of GDP against 31.46% in the pack; six 7.700 against 8.11; income tax 10.726 against 10.6). Ageing central anchored on OBR FRS July 2026 (1.62 pp a decade); labour-share erosion from ONS FZLN (1.48 and 3.65 a decade over two windows; central zero is the 323r note's); the OBR own-base and output-gap elasticities recorded as data not wired; the 0.5 wealth elasticity, the window and the elasticities to GDP kept as labelled judgements. Realised-gains series from HMRC recorded for S2. Test `tests/project/tools/test_comparator_inputs.py` (pack columns equal `run.py`'s constants; shares equal pounds over GDP; totals; the derived trend).
-- **Next:** the author or guru rules whether the WDT side rebases to the same series before S2 (see Decisions). Then S2: the paired run and tables, with the erosion of the income-tax base measured.
-- **Decisions:** `run.py` is NOT switched to the real inputs in S1. Its WDT side (the council run, the retired-receipts bookkeeping `phi*B0`, the identity checks of spec section 2) reads the country pack, which holds the old vintage; rebasing only the comparator would make the pair inconsistent and trip `max_abs_sumPhiB_minus_M1d`. Options for the ruling: (a) rebase the pack receipts (the pack is data and headline run 8 used the old vintage); (b) run the pair on the old vintage and show the real series as a sensitivity (shift of 0.50 pp of GDP); (c) add a second receipts basis in the pack. No choice made here.
-- **Gotchas:** pack receipts are a cash-basis forecast, OBR Table A.5 is National Accounts: do not mix them in one series. OBR rounds the income-tax lines to 0.1 (PAYE plus SA plus other is 329.4 against 329.3).
-- **Resume:** S2 after the ruling.
-- **Not run:** no study; locally only the docs check (I ran the new stdlib test file once by mistake, which AGENTS.md says to leave to CI: its first run found two test bugs, now fixed and not re-run).
-- **State:** review
+- **Done:** S1 merged (PR 165). S2 coded on `code/378-paired-run`: `run.py --ranges real` (ageing 0 / 1.62 / 3 pp a decade, erosion 0 / 1.48 / 3.65 % a decade from `inputs-real.csv`; the pack's old vintage stays, option b); a new measured output `reach.jsonl`: receipts per unit of household wealth, (receipts over year 1) over (wealth over GDP over year 1), at years 10, 25, 50 and 100, both systems, R0 and R2, P10 / median / P90, per situation and path (this is the measured erosion of the income-tax base when wealth outgrows income; gains unrealised are not separated, no realisation response is in the draws); `tables.py` sections `ranges`, `reach`, `vintage` (the real series as a computed sensitivity, nothing run on it); the workflow takes `code/378-*` and passes `--ranges real`. The paired tables themselves are the existing 308c ones (same draws, same shocks, both systems) re-run at the real ranges.
+- **Next:** read the run: `tables.md`, `cells.csv`, `reach.csv`; write `report.md` (the paired comparison at the real ranges, the reach table, the vintage sensitivity), the change report with the acceptance criteria met or not; then S3 (dashboard view, 373c).
+- **Decisions:** responses are taken from the evidence ranges alone (OA-20261212-02, 377r), not from the 342c bracket, so the elasticities to GDP, the window and eta stay the old judgement rows as labelled sensitivities. The old report (308c, run 47897900858) is the judgement-range run and stays in `results/current-system-comparator/report.md` until this run is read.
+- **Gotchas:** the reach index uses only ratios (units of W and GDP cancel). With eta = 0.5 (R2) the index is partly built by that judgement; R0 is the no-response measure.
+- **Resume:** read the run started by the `[run]` commit; run id not yet known: started, not read.
+- **Not run:** nothing locally (only the docs check and a syntax compile of `run.py` and `tables.py`).
+- **State:** S2 run started, not read
 <!-- progress:end -->
 
 Change report (S1)
