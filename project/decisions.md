@@ -2,6 +2,9 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-12 (night, 7): schedule control, funding decomposition, multi-instrument council briefs
+Author: see how much control tau_0, tau_m, k_ln and the threshold give; the curve shape is a variable too (flat, stepped, any), but no steps for now; a proactive council manages the instruments in unpredictable times. Briefs: 397c (the control authority map: wiring the schedule levers, a smooth knot-curve family, matched take; guru defaults: inside the 249c cap, smooth curves only; ready), 398c (what funds the replaced taxes by decade; tests the premise that private wealth growth carries the take; ready), 399c (the multi-instrument council: pace, threshold, schedule multiplier; held on 397c and 386c), 400c (search of the council rule parameters for a Pareto front; held on 399c), 401c (a fund return that falls with fund size; held on 395r and 398c). 392c (run 9) gets the pace axis x 40, 50, 70 (a 20-year line for the six and the nine) and soft needs on 397c and 398c. Finding behind the questions: the headline run skipped tau_0, tau_m and k_ln because the council core takes the pace as given; 265c is an older rate-trim council (household arm, directional); the take's effective rate drifts down (235c); a fund cap below about 8 x GDP cannot carry D alone, so the 391c sweep reads a minimum fund size as well as a ceiling.
+
 ## 2026-12-12 (night, 6): 385c S1 and S2 merged
 PR 164 merged: the threshold grid, 228 of 228 cells, no failed job; the fixed cases equal run 8's point exactly (16.5% and 1.2% failure, six 95 and 78, nine 222 and 195). No threshold chosen. 385c stays open for S3 (the dashboard view). Rate-instrument discussion: the schedule's form is itself a variable (flat, stepped, logistic); the author wants no steps for now; briefs for the control-authority map and the multi-instrument council wait on the author's two choices.
 

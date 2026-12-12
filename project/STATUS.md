@@ -28,6 +28,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-12: briefs 397c (schedule control map), 398c (funding decomposition), 399c, 400c, 401c written; 392c gets the x 40 to 70 axis.
 - 2026-12-12: PR 164 merged (385c S1 and S2); S3 left.
 - 2026-12-12: PR 174 merged; 383c retired; briefs 388c/390c (agent 2), 389c/394c (agent 4), 391c (agent 5), 386c (agent 6) assigned.
 - 2026-12-12: 391c ruled (release by replacement); briefs 394c, 395r (provenance) and 396c (flow-limited fund rule, held) written.

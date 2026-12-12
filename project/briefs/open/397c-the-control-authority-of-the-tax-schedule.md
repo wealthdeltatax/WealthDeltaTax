@@ -1,0 +1,50 @@
+# 397: The control authority of the tax schedule: tau_0, tau_m, k_ln, the curve family and the threshold
+
+- **Status:** ready
+- **Agent:** none
+- **Needs:** none
+- **Length:** 3
+- **Asks:** none
+- **Author/date:** K. Ogata with the guru, 2026-12-12 (after the 364c, 370c, 378c retirements)
+- **Depends on:** 294c (the schedule levers and the stored solves); 259c (`lam`); 286c (the effective-rate frontier); 249c (the 100% cap); 385c (the threshold grid, merged)
+- **Read:** `model/model_v3/core/schedule.py`; `model/model_v3/levers.json` (axes); `model-specs/lever-register.md` (policy section); `results/effective-rate-frontier/report.md`; `results/rate-trace/report.md`; `results/threshold-grid/report.md`; `results/headline/run.py` (the skipped schedule levers, lines about 143 to 145)
+
+## Goal
+The author wants to see how much control the model gives over the take: tau_0 (the rate at the threshold), tau_m (the ceiling), k_ln (the steepness on the log scale), the shape of the curve itself, and the threshold. Run 8 skipped the three schedule levers because the council core takes the pace as given and the schedule rebuilds the tranche rows. This brief wires them and maps what each moves. It is a static map: no council response.
+
+## Decisions (author, 2026-12-12)
+The curve is a variable too (flat, logistic, other shapes), but no steps for now: smooth and continuous curves only. Guru defaults, to be overturned by the author: stay inside the 249c cap (a marginal rate of at most 100% of the gain, tau_m at most 1.0); tau_m above 1.0 (the redistribution regime) is out of this map.
+
+## Design
+(1) **Wiring.** Run the schedule levers in the council core: the stored 294c solves per cell, or a solve of the tranche rows and the pace x per cell, whichever the code allows; S1 says which and checks that the default schedule reproduces run 8's cell exactly. (2) **A curve family by knots.** Add a schedule form given by a rate at each multiple of the threshold, joined by straight lines in ln(W / W_min) (continuous, no steps), so the logistic, a flat rate (tau_m = tau_0) and a ramp are all points in one family; keep the progressivity check (R10) and the 249c cap check at every knot. (3) **Axes.** tau_0 0.04, 0.06, 0.08, 0.12; tau_m 0.5, 0.7, 0.9, 1.0; k_ln 0.5, 1, 2, 4; threshold ratio 0.25, 0.5, 1.0 (and the 385c start paths at the reference only); curve family: logistic_ln, flat at three levels, ramp. A fractional design for the cross, full for each axis alone around the default. (4) **Matched take.** Compare shapes at the same wealth-tax equivalent M2 (1.0 and 1.5% of wealth a year, the range 286c could build) and the same threshold, so a difference is the shape and not the level. (5) **Read.** For each cell: M2, M2 by wealth band, the share of adults paying, the relief as a share of GDP, the median time to replace the six and the nine at the pace x solved for the cell, and the three failure axes at x 10, N1 (unreactive, situations a and b, one seed of 1,000 paths); the cells where the cap check fails are listed, not dropped. The answer is a table of control authority: for each axis, the range of M2, of the relief and of the replacement time it spans, and where it saturates.
+
+## Touches
+`model/model_v3/core/schedule.py` (the knot form), `levers.json`, `model-specs/lever-register.md`, `runner.py`, `conftest.py` layer table, `architecture.md` rows and totals, the tripwire baseline, `results/headline/run.py` or a new driver `results/schedule-authority/`, a caller workflow, tests (the Touches checklist in `brief-template.md`).
+
+## Stages
+- S1: the wiring and the knot form, the identity (default equals run 8's cell), the cost of the grid; the guru approves the grid. Checkpoint: pushed; check: the identity test
+- S2: the run on Actions (one part first, chunk 1000, three workers, a fresh process per job), `results/schedule-authority/report.md`
+
+## Acceptance criteria
+- The default schedule equals run 8's cell to the last digit; a flat curve at tau_0 = tau_m equals the logistic with tau_m = tau_0.
+- Every cell is in the grid or listed with its reason; the cap failures are reported; no setting is chosen.
+
+## Checks to run
+The schedule and identity tests; the tripwire; the Actions run.
+
+## Out of scope
+A council that moves the schedule (399c); stepped curves; tau_m above 1.0; behavioural responses to the curve (bunching, avoidance: the effects levers stay zero here and are named as a limit, especially where a curve is steep).
+
+## Open questions
+The two guru defaults above (the cap, the curve family); S1 asks if the code cannot hold the cell identity.
+
+## Implementation notes
+<!-- progress:start -->
+- **Done:** nothing yet.
+- **Next:** S1.
+- **Decisions:** none.
+- **Gotchas:** none.
+- **Resume:** none.
+- **Not run:** everything.
+- **State:** not started
+<!-- progress:end -->
