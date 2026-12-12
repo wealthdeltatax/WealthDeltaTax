@@ -25,6 +25,8 @@ ap.add_argument('--part', type=int, default=0, help='this process runs the units
 ap.add_argument('--parts', type=int, default=1, help='the number of parts the run is split into (one Actions job each; 355-minute cap)')
 ap.add_argument('--merge', default='', help='a folder of part folders (each with part.json): merge them into --out and run the acceptance checks')
 ap.add_argument('--repro', action='store_true', help='the reproduction check of 359c: only the first chunk (1,000 paths) of the reference case (x 10, N1), both situations; prints and writes repro.json; no contract files')
+ap.add_argument('--selected', default=None, help='342c: a JSON file of selected effect values (project/tools/check_selected_effects.py writes it from the sheet): only the reference point, both situations, with those effects; writes selected/ and selected_vs_grounded.csv')
+ap.add_argument('--grounded', default=None, help='342c: the grounded run`s headline.json to compare the selected point with')
 ap.add_argument('--plan', action='store_true', help='print the full run plan (counts, weights, estimated minutes a part) and stop; no model is run')
 ARGS = ap.parse_args()
 if ARGS.workers < 0:                                                                                                                 # -1: one core fewer than the machine has, so the runner's own agent is not starved
@@ -90,7 +92,8 @@ def descent(years):
 
 
 COUPLED = dict(path='triggered', w_start=W_HI, steps=14, shape='log_linear', milestone=1.0, floor=0.0, dwell=5, max_passes=6)
-BASE = dict(levy=REF_LEVY, x=REF_X, end=PD.END_GBP, thr=None, gov=GOV_POINT, seed_pct=0.5, promise=None, regime=BACKSTOP, fcap=None, lb=None, fund=FUND, lines='cohort', anchor='external', scope='nine', eff={}, carry=True, adv='none', incidence='proportional')
+SELECTED = json.load(open(ARGS.selected, encoding='utf-8')) if ARGS.selected else None
+BASE = dict(levy=REF_LEVY, x=REF_X, end=PD.END_GBP, thr=None, gov=GOV_POINT, seed_pct=0.5, promise=None, regime=BACKSTOP, fcap=None, lb=None, fund=FUND, lines='cohort', anchor='external', scope='nine', eff=dict(SELECTED['effects']) if SELECTED else {}, carry=True, adv='none', incidence='proportional')
 
 
 def eff_cell(key, v):
@@ -578,6 +581,9 @@ def run_part():
     RIBMAP.update(ribmap)
     who, load = assign_parts(unit_weights(jobs, S), ARGS.parts)
     mine = [j for j in jobs if who[unit_key(j)] == ARGS.part]
+    if SELECTED:
+        mine = [j for j in jobs if j[0] == 'point' and j[2][1] == REF_X and j[2][2] == REF_LEVY]
+        print(f'342c selected point: {len(mine)} point jobs, effects {SELECTED["effects"]}', flush=True)
     if ARGS.repro:
         mine = [j for j in jobs if j[0] == 'point' and j[2][1] == REF_X and j[2][2] == REF_LEVY and j[2][3] == 0]
         print(f'288c reproduction check: {len(mine)} jobs, horizon {H}, {CHUNK} paths each', flush=True)
@@ -678,8 +684,44 @@ def run_part():
     print(f'part {ARGS.part} written: {len(byc)} cases, {len([r for r in res if r[0] == "ribbon"])} ribbon cells, {len([r for r in res if r[0] == "cube"])} cube cells, {time.time() - t0:.0f} s', flush=True)
     if failed:
         print('FAILED cells (reported, not hidden):', failed, flush=True)
+    if SELECTED:
+        finalize_selected(out, head, fin, S['grid_n'])
+        return
     if ARGS.parts == 1:
         finalize([out], out)
+
+
+COMPARE = [('six median, calendar years from launch', lambda h: h['six']['median']), ('six median, years from the start of replacement', lambda h: h['from_start']['six']['median']), ('six never finish, share', lambda h: h['six']['never']),
+           ('nine median, calendar years from launch', lambda h: h['nine']['median']), ('nine never finish, share', lambda h: h['nine']['never']), ('political failure share, to the horizon', lambda h: h['political_failure_share']),
+           ('paths with a government draw, share', lambda h: h['borrowing']['paths_with_draw']), ('paths with an unpaid refund, share', lambda h: h['refund']['paths_with_unpaid']),
+           ('shortfall: maximum gap P90, % of GDP', lambda h: h['severity']['shortfall']['max_pct_gdp']['p90']), ('shortfall: expected shortfall of the worst 5%, % of GDP', lambda h: h['severity']['shortfall']['expected_shortfall_5pct']),
+           ('payer share at year 30', lambda h: h['by_decade']['30']['payer_share']), ('bloc at year 30', lambda h: h['by_decade']['30']['bloc'])]
+
+
+def finalize_selected(out, head, fin, grid_n):
+    """342c: the selected-effects point beside the grounded one. Writes selected/point.json (the point's coordinates with the selected effects, each labelled the author's judgement, not a forecast), selected_head.json (the point's aggregates) and
+    selected_vs_grounded.csv (the same measures for the grounded point, the selected one and their difference, per situation). The grounded reference is never replaced: it is read from --grounded."""
+    sel = SELECTED
+    coords = [c for c in point_coordinates(fin, grid_n) if c['lever'] != 'effects E1 to S1d, e']
+    coords += [dict(lever=name, value=sel['effects'].get(key, 1.0 if key == 'effect_spend_elast' else 0.0), kind='effect', source="the author's judgement, not a forecast (selected-effects sheet, 342c): " + sel.get('notes', {}).get(key, 'selected value'))
+               for name, key, _, _ in EFFECTS if key in sel['effects']]
+    fr.write_point(out / 'selected', dict(META, run=META['run'] + '-selected'), coords, final=fin)
+    json.dump(dict(META, label=sel.get('label', "the author's judgement, not a forecast"), effects=sel['effects'], rulings=sel.get('rulings', []), grid=head), open(out / 'selected_head.json', 'w'), indent=1, sort_keys=True, default=str)
+    rows = []
+    if ARGS.grounded:
+        G = json.load(open(ARGS.grounded, encoding='utf-8'))['point']
+        for sit in SITS:
+            h = head.get(f'{sit}|{REF_X:g}|{REF_LEVY}')
+            if h is None:
+                continue
+            for name, fn in COMPARE:
+                try:
+                    g_, s_ = fn(G[sit]), fn(h)
+                except (KeyError, TypeError):
+                    g_, s_ = None, None
+                rows.append([META['run'], META['brief'], META['commit'], sit, name, fr.num(g_, False) if g_ is not None else '', fr.num(s_, False) if s_ is not None else '', fr.num(s_ - g_, False) if g_ is not None and s_ is not None else '', "grounded: effects zero; selected: the author's judgement, not a forecast; one seed, 10,000 paths each"])
+    wcsv(out / 'selected_vs_grounded.csv', ['run', 'brief', 'commit', 'situation', 'measure', 'grounded', 'selected', 'difference', 'label'], rows)
+    print(f'selected point written: {len(head)} cases, {len(rows)} comparison rows', flush=True)
 
 
 def rows_of(path):

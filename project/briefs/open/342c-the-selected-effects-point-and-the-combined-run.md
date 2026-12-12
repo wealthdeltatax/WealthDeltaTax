@@ -35,11 +35,11 @@ Any new lever; a forecast.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:**
-- **Next:**
-- **Decisions:**
-- **Gotchas:**
-- **Resume:**
-- **Not run:**
-- **State:** hold
+- **Done:** S1. `model-specs/selected-effects-point.md`: one row per effect lever (E1, E2, E3, E4, B1, M1, T1, S1, S1d, e) with the range swept, the selected value (all zero, e = 1, so the blank sheet is the reference), mechanism, evidence and note, confidence and overlaps; overlap groups (level E1/E3/E4, growth against level, taxable base B1/M1, fiscal saving S1/S1d/e; capital allocation is read through E3 or E4) and a rulings table. `project/tools/check_selected_effects.py` (+ `--emit selected.json`) fails on a missing lever, a value outside the range swept, a non-zero row without mechanism, note or confidence, and an overlapping non-zero pair without a keep / split / distinct ruling; `tests/model/model_v3/test_selected_effects_sheet.py` (4 pass). Driver `results/headline/run.py --selected FILE --grounded headline.json` runs the 4 point jobs (a, b; x 10, N1... both situations) with the selected effects and writes `selected/point.json`, `selected_head.json` and `selected_vs_grounded.csv` (twelve measures, labelled "the author's judgement, not a forecast"); the grounded point and the zero-effects reference are never touched. Dry run 48971008349 green (job `selected`, dummy file `results/headline/dry_selected_test.json`, labelled TEST ONLY).
+- **Next:** S2, after the author fills the sheet and rules on overlaps: run the checker with `--emit`, then dispatch the full-size selected point (chunk 1000, point only) and write the change report. Fans: the P10 to P90 fans are in `selected/point.json` beside the grounded point's; sweep ribbons only if the author asks.
+- **Decisions:** the second point is a separate output tree (`selected/`) inside the run folder, not a change to `point.json`. The dry comparison (30 years, 50 paths) is a plumbing test only: its "never finish" shares are horizon artefacts and mean nothing.
+- **Gotchas:** the dry csv carries brief 288c and run "dry-run" from the shared head; the real run sets both. No selection exists, so no real number has been produced.
+- **Resume:** fill the sheet, `python3 project/tools/check_selected_effects.py model-specs/selected-effects-point.md --emit selected.json`, then ask code for S2.
+- **Not run:** S2; no full-size run; no `[run]`.
+- **State:** review
 <!-- progress:end -->
