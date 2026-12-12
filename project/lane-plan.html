@@ -262,12 +262,12 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "372c (The papers bridge note), then 370c" },
-    { id: "3", name: "Agent 3", note: "367c (The limitations and assumptions page that…), then 383c" },
+    { id: "3", name: "Agent 3", note: "383c (Why L reaches 1,000% of GDP, and what a fu…)" },
     { id: "4", name: "Agent 4", note: "373c (Rebuild the results dashboard around the f…)" },
     { id: "5", name: "Agent 5", note: "342c (The selected-effects point and the combine…)" },
     { id: "6", name: "Agent 6", note: "364c (The proactive council)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
-    { id: "E", name: "You · decisions", note: "decisions for 342c, 364c, 367c, 370c, 372c, 373c, 374c, 378c, 379c, 383c" },
+    { id: "E", name: "You · decisions", note: "decisions for 342c, 364c, 370c, 372c, 373c, 374c, 378c, 379c, 383c" },
     { id: "G", name: "Held", note: "378c (The same instrument on the current income…), then 374c, 379c" }
   ];
   // lanes:end
@@ -276,7 +276,6 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var B = [
     { id: "342c", lane: "5", at: 0, len: 2, st: "ready", t: "The selected-effects point and the combined run (after 288c)", needs: [], why: "288c is the grounded, effects-zero reference with the sweeps around it.", files: "model-specs/selected-effects-point.md, results/final-run/<ru…" },
     { id: "364c", lane: "6", at: 0, len: 3, st: "ready", t: "The proactive council: one signed pace control, swept, beside the unreactive baseline", needs: [], why: "The unreactive baseline (288c run 8) is a map of the mechanism, not a realistic council: no council keeps a rule set a century ago while its fund drains to zero.", files: "model/model_v3/core/replacement.py, core/waterfall.py, core/…" },
-    { id: "367c", lane: "3", at: 0, len: 2, st: "review", t: "The limitations and assumptions page that goes with the results", needs: [], why: "The results are a map, not a forecast, and the author will judge every assumption for conservatism after the first run.", files: "model-specs/limitations.md (new), model-specs/assumptions-le…" },
     { id: "370c", lane: "2", at: 0, len: 1, st: "hold", t: "Pass-or-fail hygiene: report, do not fail, where a check asserts a result", needs: [], why: "The author is mapping the space and does not want a check that fails a run for a model result.", files: "tests/model/model_v3/accept.sh, acceptance.md, study scripts…" },
     { id: "372c", lane: "2", at: 0, len: 1, st: "ready", t: "The papers bridge note: what the 288c findings change in the papers", needs: [], why: "348c found five claims in the papers that the model contradicts or bounds (the mechanism never fails; SRR at year 3; replacement within a decade of the LRR fill; the growth premium fills the reserve; the working majority gets a stake once the dividend flows).", files: "project/papers-bridge.md (new)." },
     { id: "373c", lane: "4", at: 0, len: 3, st: "ready", t: "Rebuild the results dashboard around the failure points", needs: [], why: "The dashboard still shows the household-arm screening (448 points, 200 paths, E0..E3), 26 study tabs and a 12 MB page.", files: "results/dashboard/ (build.py, index.html, glossary.json, rep…" },
@@ -415,7 +414,6 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "tag", "t": "Tag the legacy models", "tag": "later", "when": "Any time", "why": "Mark the last commit with the legacy models before the clean-up as `legacy-models-2026-11`.", "steps": ["`git tag legacy-models-2026-11 <commit>` then `git push origin legacy-models-2026-11`"], "qs": []},
     {"id": "342c", "t": "342c: The selected-effects point and the combine…", "tag": "decision", "when": "Needed for 342c", "why": "288c is the grounded, effects-zero reference with the sweeps around it.", "steps": [], "qs": ["none"], "bar": "342c"},
     {"id": "364c", "t": "364c: The proactive council", "tag": "decision", "when": "Needed for 364c", "why": "The unreactive baseline (288c run 8) is a map of the mechanism, not a realistic council: no council keeps a rule set a century ago while its fund drains to zero.", "steps": [], "qs": ["none"], "bar": "364c"},
-    {"id": "367c", "t": "367c: The limitations and assumptions page that…", "tag": "decision", "when": "Needed for 367c", "why": "The results are a map, not a forecast, and the author will judge every assumption for conservatism after the first run.", "steps": [], "qs": ["none"], "bar": "367c"},
     {"id": "370c", "t": "370c: Pass-or-fail hygiene", "tag": "decision", "when": "Needed for 370c", "why": "The author is mapping the space and does not want a check that fails a run for a model result.", "steps": [], "qs": ["none"], "bar": "370c"},
     {"id": "372c", "t": "372c: The papers bridge note", "tag": "decision", "when": "Needed for 372c", "why": "348c found five claims in the papers that the model contradicts or bounds (the mechanism never fails; SRR at year 3; replacement within a decade of the LRR fill; the growth premium fills the reserve; the working majority gets a stake once the dividend flows).", "steps": [], "qs": ["none"], "bar": "372c"},
     {"id": "373c", "t": "373c: Rebuild the results dashboard around the f…", "tag": "decision", "when": "Needed for 373c", "why": "The dashboard still shows the household-arm screening (448 points, 200 paths, E0..E3), 26 study tabs and a 12 MB page.", "steps": [], "qs": ["none"], "bar": "373c"},

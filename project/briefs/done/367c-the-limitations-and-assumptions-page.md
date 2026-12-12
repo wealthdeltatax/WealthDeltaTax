@@ -1,6 +1,6 @@
 # 367: The limitations and assumptions page that goes with the results
 
-- **Status:** review (S2 done)
+- **Status:** done (PRs 149, 159)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2
@@ -44,7 +44,7 @@ None.
 - **Gotchas:** the 382c "L falls 10%" column is quoted by its name, not interpreted.
 - **Resume:** none.
 - **Not run:** nothing needed.
-- **State:** review
+- **State:** done
 <!-- progress:end -->
 
 ## Change report
