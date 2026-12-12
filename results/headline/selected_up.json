@@ -1,0 +1,53 @@
+{
+ "effects": {
+  "effect_base_pts": 0.25,
+  "effect_productivity_pct": 0.5,
+  "effect_shock_absorb": 0.25,
+  "effect_spend_share": 0.05
+ },
+ "label": "the author's judgement, not a forecast",
+ "notes": {
+  "effect_base_pts": "OA-20261211-04 section 5, Package 1 (bounded upside, illustrative): scenario value, not evidence-led; no UK payer-specific wealth-growth premium found (OA-20261208-01). Kept in place of M1 (same channel): keep B1",
+  "effect_productivity_pct": "OA-20261211-04 section 5, Package 1 (bounded upside, illustrative): scenario value, not evidence-led; no UK estimate isolates a productivity effect of replacing the six taxes (OBR single-tax costings are not the reverse of abolition). Carries the level gain alone: keep E3",
+  "effect_shock_absorb": "OA-20261211-04 section 5, Package 1 (bounded upside, illustrative): scenario value, not evidence-led; the refund share is a design choice, the wealth-MPC evidence (0.02 to 0.06) is a separate mechanism not modelled here",
+  "effect_spend_share": "OA-20261211-04 section 5, Package 1 (bounded upside, illustrative): scenario value, not evidence-led; no UK aggregate spending response to these tax cuts is established (OA-20261208-05). Kept in place of S1d: keep S1"
+ },
+ "rulings": [
+  [
+   "E3 and E1",
+   "keep E3: the level gain is carried by E3 only, E1 is 0",
+   "author",
+   "2026-12-12"
+  ],
+  [
+   "E3 and E4",
+   "keep E3: E4 is 0",
+   "author",
+   "2026-12-12"
+  ],
+  [
+   "E3 and E2",
+   "keep E3: E2 is 0 in both (guru default, the pair stays a mirror)",
+   "guru default",
+   "2026-12-12"
+  ],
+  [
+   "B1 and M1",
+   "keep B1: M1 is 0 (same channel, guru default)",
+   "guru default",
+   "2026-12-12"
+  ],
+  [
+   "S1 and S1d",
+   "keep S1: S1d is 0",
+   "author",
+   "2026-12-12"
+  ],
+  [
+   "S1 and e",
+   "keep S1: e stays 1",
+   "author",
+   "2026-12-12"
+  ]
+ ]
+}
