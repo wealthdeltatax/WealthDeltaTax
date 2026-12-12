@@ -10,7 +10,8 @@ def smoke(root, out): return subprocess.run([sys.executable, '-I', '-c', RUN, '-
 
 def validate(path, *flags): return subprocess.run([sys.executable, '-I', str(REPO / 'model/tools/validate_outputs.py'), str(path), *flags], capture_output=True, text=True)
 
-def accept(*args): return subprocess.run(['bash', str(REPO / 'tests/model/model_v3/accept.sh'), *args], cwd=REPO, capture_output=True, text=True).returncode
+def accept_run(*args): return subprocess.run(['bash', str(REPO / 'tests/model/model_v3/accept.sh'), *args], cwd=REPO, capture_output=True, text=True)
+def accept(*args): return accept_run(*args).returncode
 
 def tree(tmp):
     """A copy of the tree the run needs, for a seeded breakage."""
@@ -78,6 +79,13 @@ def test_o8_marker_is_accepted_in_o8_only(good, tmp_path):
     assert validate(f).returncode == 0
     d['outputs']['O1']['cells'][0].update(mean='reform_not_defined'); f.write_text(json.dumps(d))
     assert validate(f).returncode != 0                                           # the marker is O8's only
+
+def test_unfilled_paths_is_reported_not_failed(good, tmp_path):                  # 370c (G46): the 5% is a reference for a warning line, never a failing check
+    d = json.loads(good[1].read_text().replace('null', '1.0')); d['run'].update(paths=1000, level2_paths=50, unfilled_paths=0)
+    f = tmp_path / 'u0.json'; f.write_text(json.dumps(d)); r = accept_run('--check', str(f)); assert r.returncode == 0 and 'WARNING' not in r.stdout
+    d['run']['unfilled_paths'] = 51; f = tmp_path / 'u51.json'; f.write_text(json.dumps(d)); r = accept_run('--check', str(f)); assert r.returncode == 0 and 'WARNING' in r.stdout and 'unfilled_paths 51 of 1000' in r.stdout
+    d['run']['unfilled_paths'] = 50; f = tmp_path / 'u50.json'; f.write_text(json.dumps(d)); assert 'WARNING' not in accept_run('--check', str(f)).stdout   # exactly 5% is at, not above, the reference
+    d['run'].update(unfilled_paths=500, seed=1); f = tmp_path / 'u500s.json'; f.write_text(json.dumps(d)); assert accept('--check', str(f)) != 0   # a run-level condition still fails
 
 def test_seeded_breakages_fail_acceptance_steps_5_and_6(good, tmp_path):
     d = json.loads(good[1].read_text().replace('null', '1.0')); d['run'].update(paths=1000, level2_paths=50)   # the smoke file with its nulls filled and made large enough: the baseline for step 5

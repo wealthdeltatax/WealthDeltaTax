@@ -89,6 +89,9 @@ def test_stable_and_settled_by_hand_and_censored():
     c.LEVEL[:, 0], c.BAND[:, 0] = [0, 0, 1, 1, 1, 1, -1, -1, -1], [0, 1, 1, 1, 1, 0, -1, -1, -1]
     st, se = c.stable_year(np.ones((9, 1), bool), w=3)
     assert (st[0], se[0]) == (3, 7)
+    c.BAND[:, 0] = [0, 1, 1, 1, 1, 0, -1, -1, 0]                                           # year 9 not ok: the unchanged stretch is under w years: censored
+    assert c.stable_year(np.ones((9, 1), bool), w=3)[1][0] == 0
+    c.BAND[:, 0] = [0, 1, 1, 1, 1, 0, -1, -1, -1]
     c.LEVEL[:, 0] = [0, 1, 0, 1, 0, 1, 0, 1, 0]
     c.BAND[:, 0] = c.LEVEL[:, 0]
     assert c.stable_year(np.ones((9, 1), bool), w=2)[0][0] == 0 and c.stable_year(np.zeros((9, 1), bool), w=2)[1][0] == 0      # none: right-censored, not "never"

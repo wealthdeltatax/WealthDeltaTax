@@ -41,21 +41,25 @@ _orig_repl = FS.repl
 FS.repl = lambda ctx: {**_orig_repl(ctx), **({'council': dict(CTL[0])} if CTL[0] is not None else {})}
 
 
-class ProCouncil(hr.ct.Council):
-    """The study council hook with the control: a negative level reinstates before D is read, a positive level scales the cap x of the planned step (the headline hook's own `demand` is parallel and has no level)."""
-    def demand(self, t):
-        if self.ctl is None:
-            return super().demand(t)
-        self._reinstate(t, self._base(t))
-        x0 = self.spec['x']
-        self.spec['x'] = x0 * np.maximum(self.ctl.f, 0.0)
-        try:
-            return super().demand(t)
-        finally:
-            self.spec['x'] = x0
+def with_control(base):
+    """The study council hook with the control: a negative level reinstates before D is read, a positive level scales the cap x of the planned step (the headline hook's own `demand` is parallel and has no level). The headline runs the
+    council-scenario class (`Scenario` over `Stall` over `Council`), so the control is put on top of whichever of these the run builds, and `job` checks that the hook it got is one of ours."""
+    class ProCouncil(base):
+        def demand(self, t):
+            if self.ctl is None:
+                return super().demand(t)
+            self._reinstate(t, self._base(t))
+            x0 = self.spec['x']
+            self.spec['x'] = x0 * np.maximum(self.ctl.f, 0.0)
+            try:
+                return super().demand(t)
+            finally:
+                self.spec['x'] = x0
+    return ProCouncil
 
 
-hr.ct.Council = ProCouncil
+hr.ct.Council = with_control(hr.ct.Council)
+hr.cs.st.Stall = with_control(hr.cs.st.Stall)
 
 
 def q(v, p):
@@ -99,6 +103,24 @@ def summarize(raw, hk, H):
                 y = st[idx] - 1
                 r.update(phi_six_at_stable_p50=q(hk.phi_group(names[:6])[y, idx], 50), phi_nine_at_stable_p50=q(hk.phi_group(None)[y, idx], 50), stable_from_start_p50=q(st[idx] - start[idx] + 1, 50),
                          stable_level_top_pct=100.0 * float((res['level'][y, idx] == hk.ctl.h).mean()), stable_level_zero_pct=100.0 * float((res['level'][y, idx] == 0).mean()), stable_level_neg_pct=100.0 * float((res['level'][y, idx] < 0).mean()))
+            ids = np.where(se > 0)[0]
+            if ids.size:
+                ys = se[ids] - 1
+                r.update(phi_six_at_settled_p50=q(hk.phi_group(names[:6])[ys, ids], 50), phi_nine_at_settled_p50=q(hk.phi_group(None)[ys, ids], 50), settled_from_start_p50=q(se[ids] - start[ids] + 1, 50),
+                         settled_level_top_pct=100.0 * float((res['level'][ys, ids] == hk.ctl.h).mean()), settled_level_zero_pct=100.0 * float((res['level'][ys, ids] == 0).mean()), settled_level_neg_pct=100.0 * float((res['level'][ys, ids] < 0).mean()))
+            rev = res['years_reversing'] > 0                                     # the paths that gave back at least once: the others never leave the first level (stable and settled at the start, nothing was tested)
+            neg = (hk.ctl.LEVEL < 0) & hk.STARTED
+            first_rev = np.where(neg.any(axis=0), neg.argmax(axis=0) + 1, 0)
+            r.update(rev_paths=int(rev.sum()), first_reversal_med=q(first_rev[rev], 50) if rev.any() else float('nan'), phi_six_mean_y100=float(hk.phi_group(names[:6])[min(99, T - 1)].mean()), phi_six_mean_y200=float(hk.phi_group(names[:6])[min(199, T - 1)].mean()),
+                     phi_six_mean_end=float(hk.phi_group(names[:6])[-1].mean()), phi_nine_mean_y100=float(hk.phi_group(None)[min(99, T - 1)].mean()), phi_nine_mean_y200=float(hk.phi_group(None)[min(199, T - 1)].mean()), phi_nine_mean_end=float(hk.phi_group(None)[-1].mean()))
+            sr = rev & (se > 0)
+            r.update(rev_settled_by300_pct=100.0 * float(sr.sum() / max(rev.sum(), 1)), rev_settled_med=q(times(np.where(rev, se, 0), H)[rev], 50) if rev.any() else float('nan'),
+                     rev_settled_after_first_med=q((se - first_rev + 1)[sr], 50) if sr.any() else float('nan'))
+            if sr.any():
+                i2 = np.where(sr)[0]
+                y2 = se[i2] - 1
+                r.update(rev_phi_six_at_settled_p50=q(hk.phi_group(names[:6])[y2, i2], 50), rev_phi_six_at_settled_p10=q(hk.phi_group(names[:6])[y2, i2], 10), rev_phi_six_at_settled_p90=q(hk.phi_group(names[:6])[y2, i2], 90),
+                         rev_phi_nine_at_settled_p50=q(hk.phi_group(None)[y2, i2], 50), rev_level_top_pct=100.0 * float((res['level'][y2, i2] == hk.ctl.h).mean()), rev_level_zero_pct=100.0 * float((res['level'][y2, i2] == 0).mean()))
             ya, started = res['years_at'], np.maximum(res['years_at'].sum(axis=0), 1)
             r.update(top_share_pct=100.0 * float((ya[-1] / started).mean()), zero_share_pct=100.0 * float((ya[hk.ctl.h] / started).mean()), neg_share_pct=100.0 * float((res['years_reversing'] / started).mean()),
                      any_reversal_pct=100.0 * float((res['years_reversing'] > 0).mean()), reinstated_gdp_years_pct=float(np.mean((res['reinstated'] / gdp * 100.0).sum(axis=0))), changes_mean=float(res['changes'].mean()),
@@ -122,6 +144,8 @@ def job(item):
     try:
         CTL[0] = ctl
         raw, hk, _c, _t, _x = hr.run_cell(hr.cell(sit, x=x, levy=lev), hr.SEEDS[0], 0, N)
+        if CTL[0] is not None and (hk.ctl is None or type(hk).__name__ != 'ProCouncil'):
+            raise RuntimeError(f'the run built {type(hk).__mro__[:4]}, not the study hook with the control: the level would not act')
         row = summarize(raw, hk, hr.H)
     except Exception as e:
         import traceback

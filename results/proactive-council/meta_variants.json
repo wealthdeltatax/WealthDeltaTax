@@ -1,0 +1,11 @@
+{
+ "breach_pct_gdp": 0.01,
+ "failed": [],
+ "horizon": 300,
+ "jobs": 48,
+ "paths": 1000,
+ "seed": 20261118,
+ "smoke": false,
+ "stage": "variants",
+ "wall_s": 902.7
+}

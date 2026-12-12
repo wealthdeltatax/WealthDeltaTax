@@ -7,7 +7,7 @@ it returns the level of the year. The control reads nothing else: not the growth
 RUNWAY  R_t = L_t / (D_t - mean of the last k years' cash), clipped to `r_cap`; `r_cap` when the gap is not above 1e-9. Read `lag` years late; EWMA of length `ewma` (1: off).
 LEVEL   the signal 2 (R - r_low) / (r_high - r_low) - 1 clipped to [-1, 1], a dead band of half-width `dead` (0: off), rounded half away from zero to j* in -h .. h (h = (levels - 1) / 2); then the step limit `step` (levels a year, None: off)
         and the minimum dwell `dwell` (years held after a direction change, a sign change against the last non-zero level; 0: off). f = j / h scales the cap x: f > 0 the planned step, f < 0 a reinstatement (replacement.py).
-STABLE  `ok` in a year: the cuts have started and the level is its band's level. Stable from T: `w` consecutive years from T, one level, `ok`. Settled from T: `ok` and one level in every year from T to the horizon. 0: right-censored.
+STABLE  `ok` in a year: the cuts have started and the level is its band's level. Stable from T: `w` consecutive years from T, one level, `ok`. Settled from T: `ok` and one level in every year from T to the horizon, at least `w` years of it (else right-censored). 0: right-censored.
 Years are 1-based in outputs, 0-based in `t`. Arrays (T, P).
 """
 
@@ -86,7 +86,7 @@ class Control:
         bad = ~ok
         bad[:-1] |= self.LEVEL[1:] != self.LEVEL[:-1]
         last = np.where(bad.any(axis=0), T - 1 - bad[::-1].argmax(axis=0), -1)
-        return stable, np.where(last < T - 1, last + 2, 0)
+        return stable, np.where(last + 2 <= T - w + 1, last + 2, 0)                          # settled needs w years to the horizon: a level last changed in the final w years is censored, not settled
 
     def result(self, started, reinstated, w=10):
         """What the control kept: the records, the started years at each level (2 h + 1, P) from the lowest, the years reversing, pounds reinstated (`reinstated` (T, P), the hook's), level changes, direction changes, the stable and settled years."""

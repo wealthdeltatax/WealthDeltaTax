@@ -14,7 +14,19 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--workers', type=int, default=1)
 ap.add_argument('--out', default='out')
 ap.add_argument('--smoke', action='store_true')
+ap.add_argument('--expect-reproduction', action=argparse.BooleanOptionalAction, default=True, help='370c (gates inventory G22): on (the default), a mismatch with a stored number of an earlier brief stops the run, as before; off (--no-expect-reproduction), the difference is printed and the run goes on. In-run identities (a lever at 0 equals the default, and similar) always stop.')
 ARGS = ap.parse_args()
+
+
+def repro_stop(msg):
+    """370c: a stored number of an earlier brief that this run does not reproduce. Stops the run only while --expect-reproduction is on (the default); otherwise prints the difference and returns. Identity checks never call this."""
+    if ARGS.expect_reproduction:
+        sys.exit(msg)
+    print('REPRODUCTION DIFFERENCE (--no-expect-reproduction: the run goes on):', msg, flush=True)
+
+
+if __name__ == '__main__':                                                         # not when another study loads this file
+    print('370c: reproduction of stored numbers is', 'EXPECTED (a difference stops the run)' if ARGS.expect_reproduction else 'NOT EXPECTED (--no-expect-reproduction: a difference is printed and the run goes on)', flush=True)
 _argv = sys.argv
 sys.argv = ['x', 'all'] + (['--smoke'] if ARGS.smoke else [])
 
@@ -131,8 +143,10 @@ def main():
     res = p.apply(checks, (ARGS.out,))
     p.close()
     print('checks', res, flush=True)
-    if not SM and not all(v['off_differences'] == 0 and v['same_as_268c'] and True for v in res.values()):
-        sys.exit(f'312c: off differs from the council as it was, or does not reproduce 268c, or on differs from off at an integer 1/x ({res}); stop')
+    if not SM and not all(v['off_differences'] == 0 for v in res.values()):
+        sys.exit(f'312c: off differs from the council as it was ({res}); stop')
+    if not SM and not all(v['same_as_268c'] for v in res.values()):
+        repro_stop(f'312c: off does not reproduce 268c ({res})')
     cs.ARGS.horizon = H
     cs.CTX.clear()
     for sd in SEEDS:

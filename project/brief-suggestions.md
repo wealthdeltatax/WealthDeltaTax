@@ -435,3 +435,31 @@ Entry format, newest at the bottom:
 - Problem: neither file states the Actions run, brief commit or artifact that wrote the numbers (the header gives seeds and paths only), so the headline claim that reads the map cannot be traced to a run id (`project/reproduce.md`, claims table)
 - Suggested lane: c
 - Status: open
+
+### 370c follow-up: the 1e-9 label and "not by year N" in the other printers and in the metric definitions
+- Found by: code / 370c, 2026-12-12
+- Where: `data/input-register/metrics.json` rows P10 and P11 (the source of `model-specs/metrics.md`, which `model/tools/build_metrics.py` generates and `tests/model/data` compares, so a hand edit of the .md fails); the other table printers that print "never": `results/pace-of-replacement/tables.py` (25 lines), `results/effects-stage-one/tables.py` (15), `results/transition-burden/tables.py` (9), `results/threshold-map/tables.py`, `results/threshold-growth/tables.py`, `results/fund-calibration/tables.py`, `results/promise-floor/tables.py`, `results/promise-regimes/tables.py`, `results/line-anchor/tables.py`, `results/fund-cap/tables.py`, `results/effects-spending/tables.py`, `results/ledger-sizes/tables.py`, `results/corporate-levy-tranche/tables.py`, `results/council-scenario/pace_map_tables.py`
+- Problem: 370c relabelled only the headline printer (`results/headline/dry_tables.py`: the 1e-9 flags "numerical, not material", "never %" now "not by year N, %"). The metric definitions (P10, P11) and about 14 older printers still print the 1e-9 flags unlabelled and "never" where the cutoff is the horizon (100 years in the older studies, 300 in the newer); `never_share` is also a data key read by other scripts, so only the printed text should change
+- Suggested lane: c
+- Status: open
+
+### The bloc and `maj50` shares of the headline carry no duration
+- Found by: code / 370c, 2026-12-12
+- Where: `results/final-run/2026-12-11-run8/tables.md` section 3 (payers, net WDT, bloc, half and maj50 by decade, mean over paths); `core/support.py` (`bloc`, `half`, `maj50`)
+- Problem: the headline reader meets `bloc`, `half` and `maj50` as a mean over paths per decade (for example 0.058 at year 100 and 0.556 at year 150 in situation (a), the share of households with a net gain of at least half the old bill); the yes or no of the visible majority has no paired size or duration (how many years a path holds it, how far it falls back), which G38 of the gates inventory names and which `limitations.md` section 6 says the proxies need
+- Suggested lane: c
+- Status: open
+
+### The 75% political success line is still a bare share in the studies a headline reader follows
+- Found by: code / 370c, 2026-12-12
+- Where: `results/council-scenario/run.py:55`, `:252`; `corporate-levy*/run.py` (`LINE = 0.75`) (gates inventory G32)
+- Problem: the older studies that the first paper's figures still lean on report the share of paths clearing a 75% success line, with a Wilson interval but no size of how badly the failing paths fall short; run 8's severity tables pair the share with the gap, these do not
+- Suggested lane: c
+- Status: open
+
+### The headline run does not write the three failure axes the author ruled on
+- Found by: code / 370c, 2026-12-12
+- Where: `results/headline/run.py` (the per-path features), `results/headline/dry_tables.py`; the features exist in `results/failure-archetypes/run.py` (run 48949806128)
+- Problem: the ruling of 2026-12-12 retires the old flags from reports and headline pages in favour of severity (maximum gap), persistence (years in breach) and lowest runway from year 50, each as a share of paths in a tier. The headline run writes only the maximum gap tiers above 1e-9, 0.01% and 0.1% of GDP; it does not write each path's years in breach or lowest runway, so its pages cannot print two of the three axes and the gap tiers are not the ruled ones (5, 10, 20% of GDP)
+- Suggested lane: c
+- Status: partly done by 370c S2 (2026-12-12): the headline run writes `paths.csv` at the reference point and the printer prints the three axes; what remains is the other printers and the severity tiers beside the old 1e-9 and 0.1% tiers
