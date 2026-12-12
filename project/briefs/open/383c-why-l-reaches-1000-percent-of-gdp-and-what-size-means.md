@@ -1,6 +1,10 @@
 # 383: Why L reaches 1,000% of GDP, and what a fund of that size means
 
+<<<<<<< HEAD
 - **Status:** underway (priority set by the author and the guru, 2026-12-12): first for agent 3
+=======
+- **Status:** ready (S1 merged, PR 154; S2 now, with OA-20261212-01: no universal threshold, measures against several bases; S3 after 364c's study)
+>>>>>>> origin/main
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3
@@ -40,12 +44,20 @@ Whether the equity allocation of L is the model's A2 allocation (the agent reads
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** S1: the decomposition of L's growth, `results/fund-size/report.md` (24 cells, 1,000 paths, one seed; run 48951777468, read).
+<<<<<<< HEAD
 - **Next:** S2 after 384r (the size against bases and its thresholds); S3 after 364c's study.
+=======
+- **Next:** S2: the size against GDP, household wealth, the equity market, receipts, debt and the fund's draw as a share of receipts, with no cut-off (384r, OA-20261212-01, found none); read the model's equity allocation of L; S3 after 364c's study.
+>>>>>>> origin/main
 - **Decisions:** the decomposition is per path (P10, P50, P90 by L/GDP at year 100) so it adds exactly, with the median over paths beside it (not additive); terms are % of the GDP of the year before the decade.
 - **Gotchas:** a quote inside a single-quoted string in `tables.py` failed the first full run's tables step (study step green); fixed and rerun.
 - **Resume:** read `results/fund-size/report.md`; runs and tests are Actions only.
 - **Not run:** S2, S3.
+<<<<<<< HEAD
 - **State:** review (S1)
+=======
+- **State:** underway
+>>>>>>> origin/main
 <!-- progress:end -->
 
 ## Change report

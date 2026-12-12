@@ -1,6 +1,6 @@
 # 380: Make the flow means order-independent (fsum) so the next identity pair is exact
 
-- **Status:** ready (priority set by the author and the guru, 2026-12-12): first for agent 5
+- **Status:** done (PR 155)
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 1
@@ -37,11 +37,10 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1: the change and a unit test that two chunkings of the same small input give byte-identical flows
-- **Decisions:** none.
-- **Gotchas:** none.
-- **Resume:** none.
-- **Not run:** everything.
-- **State:** hold
+- **Done:** S1 and S2. `results/headline/run.py`: each chunk now returns per-year flow totals as exact integers (the flow, scaled by 2^80, summed as Python integers: `exact_totals`); the merge adds the integer totals over chunks and divides once, int over int (correctly rounded), so no chunking, chunk order or part split can move a digit. `--chunk` now also works in dry mode (`CHUNK` is the one source). Unit test `tests/model/model_v3/test_headline_flow_totals.py` (chunkings 1000 to 1 path and a reversed order give identical `repr`s; the mean agrees with `math.fsum` to 1e-12; a non-finite flow is refused). Dry run 48949504618 green: the dry run in 10-path chunks (`chunked` job) against 25-path chunks: fan, ribbons, cube, levers, m17, m2_reading, **flows**, completion, shortfall_fan and headline.json (chunk key masked) byte for byte the same; the one-part against two-part comparison still the same for all 13 files.
+- **Next:** nothing in this brief. The next full run uses it: `flows.csv` values will differ from run 8's in the last printed digit in a few rows (run 8's were order-dependent); no other file changes.
+- **Decisions:** the scale is 2^-80 of a percent of GDP (exact for any float64 above 1e-24); a non-finite flow now stops the run with an error instead of printing nan.
+- **Gotchas:** the dry caller now also runs on `code/380-*` pushes with `[dry]`.
+- **Not run:** any full-size run (out of scope).
+- **State:** done
 <!-- progress:end -->
