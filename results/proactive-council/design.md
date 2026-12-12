@@ -31,7 +31,7 @@ Off: no `council_control` key in the lever, every number as before (the spec def
 ## 2. Stable
 
 Per path and year, `ok_t` = the cuts have started and the level equals its band level (`j_t = j*_t`: the runway sits inside the band of the level the council holds). **Stable from year T**: for `w` consecutive years from `T` (default `w` = 10; 5 and 20 read from the same series) the level is one value `c` and `ok` holds. The first such `T` is the stable year; none within the horizon is **right-censored** at the horizon, never "never". Reported with the level `c` (top: still cutting; 0: holding; negative: giving back) and the retired share `phi*` (six and nine) at `T`.
-A stable window can be a quiet stretch of a path that later moves. So a second read, **settled from year T**: `ok` and an unchanged level in every year from `T` to the horizon. The settled year is the stronger statement; both are in the study.
+A stable window can be a quiet stretch of a path that later moves. So a second read, **settled from year T**: `ok` and an unchanged level in every year from `T` to the horizon, with at least `w` years of it (a level that last changed in the final `w` years is right-censored, not settled; added by code after the first study read, which counted a change in the last year as settled). The settled year is the stronger statement; both are in the study.
 Hand case (`w` 3): levels `0 0 1 1 1 1 -1 -1 -1`, bands `0 1 1 1 1 0 -1 -1 -1`, started from year 1: `ok` is `1 0 1 1 1 0 1 1 1`; the run of equal level with `ok` ends year 2 at 1, year 5 at 3: the stable year is 3 (window 3 to 5), the settled year is 7 (years 7 to 9 are `ok` and unchanged; year 6 is not).
 
 ## 3. Records and outputs

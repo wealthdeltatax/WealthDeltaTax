@@ -103,6 +103,11 @@ def summarize(raw, hk, H):
                 y = st[idx] - 1
                 r.update(phi_six_at_stable_p50=q(hk.phi_group(names[:6])[y, idx], 50), phi_nine_at_stable_p50=q(hk.phi_group(None)[y, idx], 50), stable_from_start_p50=q(st[idx] - start[idx] + 1, 50),
                          stable_level_top_pct=100.0 * float((res['level'][y, idx] == hk.ctl.h).mean()), stable_level_zero_pct=100.0 * float((res['level'][y, idx] == 0).mean()), stable_level_neg_pct=100.0 * float((res['level'][y, idx] < 0).mean()))
+            ids = np.where(se > 0)[0]
+            if ids.size:
+                ys = se[ids] - 1
+                r.update(phi_six_at_settled_p50=q(hk.phi_group(names[:6])[ys, ids], 50), phi_nine_at_settled_p50=q(hk.phi_group(None)[ys, ids], 50), settled_from_start_p50=q(se[ids] - start[ids] + 1, 50),
+                         settled_level_top_pct=100.0 * float((res['level'][ys, ids] == hk.ctl.h).mean()), settled_level_zero_pct=100.0 * float((res['level'][ys, ids] == 0).mean()), settled_level_neg_pct=100.0 * float((res['level'][ys, ids] < 0).mean()))
             ya, started = res['years_at'], np.maximum(res['years_at'].sum(axis=0), 1)
             r.update(top_share_pct=100.0 * float((ya[-1] / started).mean()), zero_share_pct=100.0 * float((ya[hk.ctl.h] / started).mean()), neg_share_pct=100.0 * float((res['years_reversing'] / started).mean()),
                      any_reversal_pct=100.0 * float((res['years_reversing'] > 0).mean()), reinstated_gdp_years_pct=float(np.mean((res['reinstated'] / gdp * 100.0).sum(axis=0))), changes_mean=float(res['changes'].mean()),
