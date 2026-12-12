@@ -10,7 +10,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 FILES = dict(map='results/council-scenario/pace_map_tranche.csv', fund='results/council-scenario/fund_check_tranche.csv', cap='results/fund-cap-fix/fund_cap_fix.csv',
              comp='results/dashboard/data/completion.csv', fan='results/dashboard/data/shortfall_fan.csv', rib='results/dashboard/data/ribbons.csv',
              sev='results/final-run/2026-12-11-run8/headline.json', rec='results/final-run/2026-12-11-run8/run-record.md',
-             cmpc='results/current-system-comparator/run-48979981730/cells.csv', cmpr='results/current-system-comparator/run-48979981730/reach.csv',
+             cmpc='results/current-system-comparator/run-49003525254/cells.csv', cmpr='results/current-system-comparator/run-49003525254/reach.csv',
              assume='model-specs/assumptions-ledger.md', sizes='results/ledger-sizes/sizes.json', sizes_report='results/ledger-sizes/report.md')
 START, END = '/*DATA:START*/', '/*DATA:END*/'
 SIT = {'a': '1.1% growth, net financial and pension', 'b': '2.1% growth, all four classes'}
