@@ -57,7 +57,7 @@ def test_a_negative_level_reinstates_pro_rata_at_the_size_of_a_forward_step_and_
     yr(h, 0, 0.0, 0.0)                                                                     # R 0: level -1, f = -1
     assert h.ctl.f[0] == -1.0 and h.REINST[0, 0] == pytest.approx(8.5)                     # x 0.1 times every tax's base, 85
     assert h.phi[:, 0] == pytest.approx(np.full(9, 0.4)) and rp.rsum(h.phi * h._base(0)) == pytest.approx(34.0)
-    assert h.PLANNED[0, 0] == 0.0 and h.demand(1)[0][0] == pytest.approx(34.0)              # D is the smaller one this year already; nothing is planned
+    assert h.PLANNED[0, 0] == 0.0 and h.d[0] == pytest.approx(34.0)                           # D is the smaller one this year already; nothing is planned
     u = make()
     u.phi[:2, 0] = [0.5, 1.0]                                                              # D = 10 + 10 = 20; scope: the six only (phase two has phi 0): Q = 0.1 x 60 = 6
     yr(u, 0, 0.0, 0.0)

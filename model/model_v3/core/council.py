@@ -28,7 +28,7 @@ def check(c):
     c = {**COUNCIL, **c}
     whole = lambda v, lo: isinstance(v, int) and not isinstance(v, bool) and v >= lo
     if not (whole(c['levels'], 3) and c['levels'] % 2 == 1 and whole(c['k'], 1) and whole(c['lag'], 0) and whole(c['ewma'], 1) and whole(c['dwell'], 0) and (c['step'] is None or whole(c['step'], 1))):
-        raise ValueError(f'council_control: levels an odd whole number from 3, k and ewma whole from 1, lag and dwell whole from 0, step None or whole from 1: {c!r}')
+        raise ValueError(f'council_control: levels odd and at least three, k and ewma at least one, lag and dwell not negative, step None or at least one (all whole numbers): {c!r}')
     if not (0 < c['r_low'] < c['r_high'] < c['r_cap'] and 0.0 <= c['dead'] < 1.0):
         raise ValueError(f'council_control: 0 < r_low < r_high < r_cap and dead in [0, 1): {c!r}')
     return c
