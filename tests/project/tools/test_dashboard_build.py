@@ -78,9 +78,9 @@ def test_no_old_view_or_study_tab_remains(built):
     assert not (DASH / "screenshots").exists() or not list((DASH / "screenshots").glob("258c-*"))
 
 
-def test_seven_views_and_the_banner(built):
+def test_eight_views_and_the_banner(built):
     text = built.read_text(encoding="utf-8")
-    for v in ("Map", "Completion", "Shortfall", "Fund and borrowing", "Cap and levers", "Comparator", "Assumptions"):
+    for v in ("Map", "Completion", "Shortfall", "Fund and borrowing", "Cap and levers", "Comparator", "Threshold", "Assumptions"):
         assert f"['{v}'," in text
     assert "not a forecast" in text and "No pace x or net levy N is chosen" in text
 
@@ -154,3 +154,12 @@ def test_comparator_view_rows_are_cells_of_the_378c_run(built):
     assert d["cmpr"] == [dict(r, _i=i) for i, r in enumerate(reach)]
     assert d["cmpc"] and all(r == dict(cells[r["_i"]], _i=r["_i"]) and r["unit"] == "nine" and r["scen"] == "none" for r in d["cmpc"])
     assert {r["system"] for r in d["cmpc"]} == {"current", "WDT"}
+
+
+def test_threshold_view_rows_are_cells_of_the_385c_grid(built):
+    d = data_of(built)
+    src = rows(db.FILES["thr"])
+    assert len(src) == 228 and len(d["thr"]) == 192 and {r["block"] for r in d["thr"]} == {"A", "D"}
+    for r in d["thr"]:
+        assert {k: v for k, v in r.items() if k != "_i"} == {k: src[r["_i"]][k] for k in db.THRCOLS}      # the cells as the file holds them
+    assert [p for p, _ in d["thrpaths"]] == ["fixed", "10m_20y_log_linear", "10m_50y_log_linear", "10m_100y_log_linear", "10m_200y_log_linear"]

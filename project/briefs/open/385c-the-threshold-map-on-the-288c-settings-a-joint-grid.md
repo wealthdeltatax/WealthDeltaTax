@@ -1,6 +1,6 @@
 # 385: The threshold map on the 288c settings: a joint grid of coverage pace and replacement pace
 
-- **Status:** ready; S1 and S2 merged (PR 164); S3 the dashboard view for the joint grid is left
+- **Status:** review (S3)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3
@@ -45,13 +45,13 @@ Reports and pages use the three axes of 382c (`results/failure-archetypes/report
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 (PR 164). S2: driver, workflow, all four parts run (part 0 read earlier; parts 1 to 3 run 49000147667, read: green, 228 of 228 cells, no FAILED); `cells.csv`, `decades.csv`, `report.md` in `results/threshold-grid/`. Block E's fixed cases equal run 8's point exactly (16.5%/1.2% failure, six 95/78, nine 222/195).
-- **Next:** S3 (the dashboard view) after this PR merges.
-- **Decisions:** grid assembled from the logs with `decode_read.py`; report tables generated from `cells.csv`; no threshold chosen.
-- **Gotchas:** run 8's grid cases are 10,000 paths on one seed, not 3,000 (suggestion logged).
-- **Resume:** S3 reads `results/threshold-grid/cells.csv`.
-- **Not run:** S3.
-- **State:** review (S2)
+- **Done:** S1, S2 (merged, PR 164). S3: the Threshold view in the dashboard (`results/dashboard/{build.py,index.html,check_headless.py,report.md}`, `tests/project/tools/test_dashboard_build.py`), rows from `results/threshold-grid/cells.csv`.
+- **Next:** read the dashboard check (started, not read).
+- **Decisions:** blocks A and D only (192 rows); six measures by end threshold and descent length beside fixed; no recommendation.
+- **Gotchas:** none.
+- **Resume:** read the dashboard check run.
+- **Not run:** nothing locally (build.py only).
+- **State:** review (S3)
 <!-- progress:end -->
 
 ## Change report (S1)
@@ -73,3 +73,16 @@ Reports and pages use the three axes of 382c (`results/failure-archetypes/report
 - Overview sections likely needing an update: none.
 - Commit / branch: `code/385-threshold-grid`.
 - Verdict: READY TO MERGE (PR 164, S2).
+
+## Change report (S3)
+- Task: 385c S3, the dashboard view for the threshold grid.
+- Files changed: `results/dashboard/{build.py,index.html,check_headless.py,report.md}`, `tests/project/tools/test_dashboard_build.py`, this brief.
+- What is different now: an eighth view, Threshold, shows the fixed threshold beside the 20, 50, 100 and 200-year descents by end threshold (six measures) and the N2 and N3 cells, for the chosen x and situation; every number carries its source cell.
+- Acceptance criteria: S3 met if the dashboard check is green; the rest as in S2.
+- Deviations from the brief: none (373c is merged).
+- Risks / follow-ups: the view shows N1 for block A and the centre descent only for N2 and N3, as the grid has them.
+- Instruction friction: none.
+- Verification: `build.py` rebuilds the page (536 KB); the test file and the headless check run on Actions: started, not read; docs checks rc 0.
+- Overview sections likely needing an update: none.
+- Commit / branch: `code/385-threshold-dashboard`.
+- Verdict: READY TO MERGE once the dashboard check is green.
