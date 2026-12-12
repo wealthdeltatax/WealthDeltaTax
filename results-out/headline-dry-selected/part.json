@@ -1,0 +1,441 @@
+{
+ "chunk": 25,
+ "direct": {
+  "a": {
+   "borrowing_pct_gdp": 0.0,
+   "fund_pct_gdp": 0.0,
+   "net_wdt_pct_gdp": 0.0,
+   "six_share": 0.0
+  },
+  "b": {
+   "borrowing_pct_gdp": 0.0,
+   "fund_pct_gdp": 0.0,
+   "net_wdt_pct_gdp": 0.0,
+   "six_share": 0.0
+  }
+ },
+ "failed": {},
+ "grid": {
+  "a|10|N1": {
+   "borrowing": {
+    "note": "borrowing the backstop would need to cover refund failures; never revenue; 3.5% of GDP is the debt interest bill",
+    "paths_peak_above_3_5": 0.0,
+    "paths_with_draw": 0.0,
+    "peak_claim_pct_gdp": null,
+    "peak_year_pct_gdp": null,
+    "repaid_by_horizon_share_of_hit": 0.0,
+    "share_by_year": {
+     "25": 0.0
+    },
+    "total_pct_gdp_years": null
+   },
+   "by_decade": {
+    "10": {
+     "bloc": 0.09683198790615874,
+     "half": 0.003990553202477972,
+     "maj50": 0.003990553202477972,
+     "net_wdt_pct_gdp": 4.37630306245631,
+     "payer_share": 0.4992600000000001
+    },
+    "20": {
+     "bloc": 0.13084000000000004,
+     "half": 0.007282514105469431,
+     "maj50": 0.007282514105469431,
+     "net_wdt_pct_gdp": 4.28765708450432,
+     "payer_share": 0.5242800000000002
+    },
+    "30": {
+     "bloc": 0.3695079979843598,
+     "half": 0.011375688177041553,
+     "maj50": 0.011375688177041553,
+     "net_wdt_pct_gdp": 6.595777604602151,
+     "payer_share": 0.5459200000000001
+    }
+   },
+   "from_start": {
+    "first_replacement_year_median": 8.0,
+    "nine": {
+     "median": null,
+     "never": 1.0,
+     "p10": null,
+     "p90": null
+    },
+    "note": "the headline counts calendar years from launch; 359c and 366c count years from the start of replacement: from_start is that second count",
+    "six": {
+     "median": null,
+     "never": 1.0,
+     "p10": null,
+     "p90": null
+    },
+    "started_share": 1.0
+   },
+   "nine": {
+    "by_year": {
+     "25": 0.0
+    },
+    "median": null,
+    "never": 1.0,
+    "p10": null,
+    "p90": null
+   },
+   "political_failure_share": 0.0,
+   "refund": {
+    "paths_with_unpaid": 0.0,
+    "peak_max": 0.0,
+    "peak_median": 0.0,
+    "total_median": 0.0
+   },
+   "severity": {
+    "event_shares": {
+     "30": {
+      "government_draw": 0.0,
+      "nine_not_done": 1.0,
+      "political_failure": 0.0,
+      "six_not_done": 1.0,
+      "unpaid_refund": 0.0
+     }
+    },
+    "shortfall": {
+     "cumulative_pct_gdp_years": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "expected_shortfall_5pct": 0.0,
+     "first_breach_year": {
+      "censored_at_horizon": 1.0,
+      "horizon": 30,
+      "p10": 30.0,
+      "p50": 30.0,
+      "p90": 30.0
+     },
+     "gap_years_affected": null,
+     "longest_spell_affected": null,
+     "max_gbp": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "max_pct_gdp": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "paths_with_breach": 0.0,
+     "tiers": {
+      "above 0.01% of GDP": 0.0,
+      "above 0.1% of GDP": 0.0,
+      "above 1e-9, numerical, not material": 0.0
+     }
+    },
+    "unpaid_refund": {
+     "cumulative_pct_gdp_years": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "expected_shortfall_5pct": 0.0,
+     "first_breach_year": {
+      "censored_at_horizon": 1.0,
+      "horizon": 30,
+      "p10": 30.0,
+      "p50": 30.0,
+      "p90": 30.0
+     },
+     "gap_years_affected": null,
+     "longest_spell_affected": null,
+     "max_gbp": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "max_pct_gdp": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "paths_with_breach": 0.0,
+     "tiers": {
+      "above 0.01% of GDP": 0.0,
+      "above 0.1% of GDP": 0.0,
+      "above 1e-9, numerical, not material": 0.0
+     }
+    }
+   },
+   "six": {
+    "by_year": {
+     "25": 0.0
+    },
+    "median": null,
+    "never": 1.0,
+    "p10": null,
+    "p90": null
+   }
+  },
+  "b|10|N1": {
+   "borrowing": {
+    "note": "borrowing the backstop would need to cover refund failures; never revenue; 3.5% of GDP is the debt interest bill",
+    "paths_peak_above_3_5": 0.0,
+    "paths_with_draw": 0.0,
+    "peak_claim_pct_gdp": null,
+    "peak_year_pct_gdp": null,
+    "repaid_by_horizon_share_of_hit": 0.0,
+    "share_by_year": {
+     "25": 0.0
+    },
+    "total_pct_gdp_years": null
+   },
+   "by_decade": {
+    "10": {
+     "bloc": 0.05071800000000002,
+     "half": 0.0011151487542479623,
+     "maj50": 0.0011151487542479623,
+     "net_wdt_pct_gdp": 5.703771865524332,
+     "payer_share": 0.5147400000000001
+    },
+    "20": {
+     "bloc": 0.06711199999999999,
+     "half": 0.002147388005481774,
+     "maj50": 0.002147388005481774,
+     "net_wdt_pct_gdp": 6.099120031869222,
+     "payer_share": 0.5828
+    },
+    "30": {
+     "bloc": 0.38795719690935165,
+     "half": 0.004468976529770144,
+     "maj50": 0.004468976529770144,
+     "net_wdt_pct_gdp": 9.74191903910221,
+     "payer_share": 0.6088
+    }
+   },
+   "from_start": {
+    "first_replacement_year_median": 8.0,
+    "nine": {
+     "median": null,
+     "never": 1.0,
+     "p10": null,
+     "p90": null
+    },
+    "note": "the headline counts calendar years from launch; 359c and 366c count years from the start of replacement: from_start is that second count",
+    "six": {
+     "median": null,
+     "never": 1.0,
+     "p10": null,
+     "p90": null
+    },
+    "started_share": 1.0
+   },
+   "nine": {
+    "by_year": {
+     "25": 0.0
+    },
+    "median": null,
+    "never": 1.0,
+    "p10": null,
+    "p90": null
+   },
+   "political_failure_share": 0.0,
+   "refund": {
+    "paths_with_unpaid": 0.0,
+    "peak_max": 0.0,
+    "peak_median": 0.0,
+    "total_median": 0.0
+   },
+   "severity": {
+    "event_shares": {
+     "30": {
+      "government_draw": 0.0,
+      "nine_not_done": 1.0,
+      "political_failure": 0.0,
+      "six_not_done": 1.0,
+      "unpaid_refund": 0.0
+     }
+    },
+    "shortfall": {
+     "cumulative_pct_gdp_years": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "expected_shortfall_5pct": 0.0,
+     "first_breach_year": {
+      "censored_at_horizon": 1.0,
+      "horizon": 30,
+      "p10": 30.0,
+      "p50": 30.0,
+      "p90": 30.0
+     },
+     "gap_years_affected": null,
+     "longest_spell_affected": null,
+     "max_gbp": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "max_pct_gdp": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "paths_with_breach": 0.0,
+     "tiers": {
+      "above 0.01% of GDP": 0.0,
+      "above 0.1% of GDP": 0.0,
+      "above 1e-9, numerical, not material": 0.0
+     }
+    },
+    "unpaid_refund": {
+     "cumulative_pct_gdp_years": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "expected_shortfall_5pct": 0.0,
+     "first_breach_year": {
+      "censored_at_horizon": 1.0,
+      "horizon": 30,
+      "p10": 30.0,
+      "p50": 30.0,
+      "p90": 30.0
+     },
+     "gap_years_affected": null,
+     "longest_spell_affected": null,
+     "max_gbp": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "max_pct_gdp": {
+      "p50": 0.0,
+      "p90": 0.0,
+      "p95": 0.0
+     },
+     "paths_with_breach": 0.0,
+     "tiers": {
+      "above 0.01% of GDP": 0.0,
+      "above 0.1% of GDP": 0.0,
+      "above 1e-9, numerical, not material": 0.0
+     }
+    }
+   },
+   "six": {
+    "by_year": {
+     "25": 0.0
+    },
+    "median": null,
+    "never": 1.0,
+    "p10": null,
+    "p90": null
+   }
+  }
+ },
+ "grid_n": 50,
+ "identities": {
+  "a|10|N1": {
+   "cost": 5.644813718370458e-17,
+   "debt": 0.0,
+   "opening_reserve_vs_seed": 9.992007221626409e-16,
+   "planned_below_recorded": 7.426290641740293e-14,
+   "planned_negative": 5.2643768301333e-14,
+   "refund": 0.0,
+   "stock": 1.3818989179099913e-13
+  },
+  "b|10|N1": {
+   "cost": 0.0,
+   "debt": 0.0,
+   "opening_reserve_vs_seed": 1.6653345369377348e-15,
+   "planned_below_recorded": 1.1811552017168214e-13,
+   "planned_negative": 2.7155085471204162e-14,
+   "refund": 0.0,
+   "stock": 1.5548952017439858e-13
+  }
+ },
+ "jobs": 4,
+ "levies": [
+  "N1",
+  "constant"
+ ],
+ "part": 0,
+ "parts": 1,
+ "point_n": 50,
+ "skipped": [
+  {
+   "lever": "rate ceiling tau_m",
+   "situation": "a",
+   "skipped": "schedule levers rebuild the tranche rows and the solved x (294c); the council core takes x as given, so these need the stored 294c solves wired per cell: skipped, ledger row to add",
+   "value": 0.5
+  },
+  {
+   "lever": "steepness k_ln",
+   "situation": "a",
+   "skipped": "schedule lever, as the rate ceiling (294c): skipped, ledger row to add",
+   "value": 0.5
+  },
+  {
+   "lever": "anchor tau_0",
+   "situation": "a",
+   "skipped": "schedule lever, as the rate ceiling (294c): skipped, ledger row to add",
+   "value": 0.08
+  },
+  {
+   "lever": "route shares and lien rate r_def",
+   "situation": "a",
+   "skipped": "the kernel reads them from the pack; no study driver sets them: skipped, ledger row to add",
+   "value": "I-D13 scenario range"
+  },
+  {
+   "lever": "GDP draw",
+   "situation": "a",
+   "skipped": "314c sets it in its own driver (the 146r draw); not imported here: skipped, ledger row to add",
+   "value": "history"
+  },
+  {
+   "lever": "fund reserves n, p",
+   "situation": "a",
+   "skipped": "n and p are unranked (320c, parked): skipped",
+   "value": "unranked"
+  },
+  {
+   "lever": "rate ceiling tau_m",
+   "situation": "b",
+   "skipped": "schedule levers rebuild the tranche rows and the solved x (294c); the council core takes x as given, so these need the stored 294c solves wired per cell: skipped, ledger row to add",
+   "value": 0.5
+  },
+  {
+   "lever": "steepness k_ln",
+   "situation": "b",
+   "skipped": "schedule lever, as the rate ceiling (294c): skipped, ledger row to add",
+   "value": 0.5
+  },
+  {
+   "lever": "anchor tau_0",
+   "situation": "b",
+   "skipped": "schedule lever, as the rate ceiling (294c): skipped, ledger row to add",
+   "value": 0.08
+  },
+  {
+   "lever": "route shares and lien rate r_def",
+   "situation": "b",
+   "skipped": "the kernel reads them from the pack; no study driver sets them: skipped, ledger row to add",
+   "value": "I-D13 scenario range"
+  },
+  {
+   "lever": "GDP draw",
+   "situation": "b",
+   "skipped": "314c sets it in its own driver (the 146r draw); not imported here: skipped, ledger row to add",
+   "value": "history"
+  },
+  {
+   "lever": "fund reserves n, p",
+   "situation": "b",
+   "skipped": "n and p are unranked (320c, parked): skipped",
+   "value": "unranked"
+  }
+ ],
+ "wall_s": 1,
+ "weight": 6.2679999999999865,
+ "xs": [
+  10.0,
+  30.0
+ ]
+}
