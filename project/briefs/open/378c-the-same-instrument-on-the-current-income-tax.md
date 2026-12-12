@@ -1,6 +1,6 @@
 # 378: The same instrument on the current income tax (does it erode too?)
 
-- **Status:** underway (S1 merged, PR 165; S2 run started on the old vintage with the real series as a sensitivity)
+- **Status:** review: S2 done (PR 167); S3 the dashboard view is next
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3
@@ -40,14 +40,13 @@ S1 is merged (PR 165). **Ruling on the vintage (option b, provisional; the autho
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 merged (PR 165). S2 coded on `code/378-paired-run`: `run.py --ranges real` (ageing 0 / 1.62 / 3 pp a decade, erosion 0 / 1.48 / 3.65 % a decade from `inputs-real.csv`; the pack's old vintage stays, option b); a new measured output `reach.jsonl`: receipts per unit of household wealth, (receipts over year 1) over (wealth over GDP over year 1), at years 10, 25, 50 and 100, both systems, R0 and R2, P10 / median / P90, per situation and path (this is the measured erosion of the income-tax base when wealth outgrows income; gains unrealised are not separated, no realisation response is in the draws); `tables.py` sections `ranges`, `reach`, `vintage` (the real series as a computed sensitivity, nothing run on it); the workflow takes `code/378-*` and passes `--ranges real`. The paired tables themselves are the existing 308c ones (same draws, same shocks, both systems) re-run at the real ranges.
-- **Next:** read the run: `tables.md`, `cells.csv`, `reach.csv`; write `report.md` (the paired comparison at the real ranges, the reach table, the vintage sensitivity), the change report with the acceptance criteria met or not; then S3 (dashboard view, 373c).
-- **Decisions:** responses are taken from the evidence ranges alone (OA-20261212-02, 377r), not from the 342c bracket, so the elasticities to GDP, the window and eta stay the old judgement rows as labelled sensitivities. The old report (308c, run 47897900858) is the judgement-range run and stays in `results/current-system-comparator/report.md` until this run is read.
-- **Gotchas:** the reach index uses only ratios (units of W and GDP cancel). With eta = 0.5 (R2) the index is partly built by that judgement; R0 is the no-response measure.
-- **Read so far (run 48978219136, decoded, sha256 OK):** identities hold (0.0, 1.1e-14, 0.0). Reach index, situation a fixed, median at year 100: wealth multiple 2.63, current R0 0.38, R2 0.52, WDT R0 0.40, R2 0.43; situation b fixed: multiple 7.30, current R0 0.14, R2 0.28, WDT R2 0.15. At R2 the current system's receipts reach 43 to 75% of GDP at year 100 (the 0.5 asset response applied to income tax and NICs is unbounded): a labelled artefact of the judgement eta, not a result. Vintage sensitivity: nine 31.460 to 30.958, erodable share 54.5% to 56.2%, erosion loss at year 100 at d 3.65: 5.32 to 5.40 pp of GDP. The drift tables at the real ranges did not print (fixed); a rerun is started.
-- **Resume:** read the rerun, then the report; earlier: read the run started by the `[run]` commit; run 48978219136 (study, workflow current-system-comparator): started, not read.
-- **Not run:** nothing locally (only the docs check and a syntax compile of `run.py` and `tables.py`).
-- **State:** S2 run 48978219136 read: the drift section failed (tables.py hard-coded the old ranges), fixed; rerun 48979981730 started, not read
+- **Done:** S1 (PR 165) and S2. Run 48979981730 (`--ranges real`) read: decoded from the log, sha256 OK; files in `results/current-system-comparator/run-48979981730/`; report `report-378.md` (the wealth-reach measure, the paired comparison at the real ranges, the real vintage as a computed sensitivity, limits). The first run of this stage (48978219136) failed only in the drift section (fixed).
+- **Next:** S3: the dashboard view and the report in the dashboard (373c); the author may rule on whether to rebase the pack at the next headline refresh.
+- **Decisions:** vintage = the pack's old one (guru ruling, option b); responses from the evidence ranges alone (not the 342c bracket); eta, eps to GDP and the window stay labelled judgement sensitivities; the OBR own-base elasticities are recorded, not wired.
+- **Gotchas:** the R2 current-system receipts reach 43% to 75% of GDP by year 100 because eta 0.5 is applied to income tax and NICs; read R0 for the erosion. At R0 the reach index is 1 over the wealth multiple by construction for both systems.
+- **Resume:** none.
+- **Not run:** the elasticity and window sweeps were not re-read (they are the 308c rows, unchanged by the ranges); no UK realisation or wage response exists in the draws.
+- **State:** review
 <!-- progress:end -->
 
 Change report (S1)
@@ -62,3 +61,16 @@ Change report (S1)
 - Verification: `check_agent_docs.py`; the new test is run by `standard-checks`
 - Overview sections likely needing an update: none
 - Commit / branch: `code/378-comparator-real-inputs`
+
+Change report (S2)
+- Task: 378c S2, the paired run at the real ranges and the measured erosion of the base
+- Files changed: `results/current-system-comparator/run.py` (`--ranges real`, `reach.jsonl`), `tables.py` (ranges, reach, vintage sections; drift reads the run's ranges), `report-378.md`, `run-48979981730/` (printed outputs), `.github/workflows/current-system-comparator.yml` (branch `code/378-*`, `--ranges real`, `reach.csv`), this brief
+- What is different now: both systems run on the same draws, situations and ranges; the erosion of the base against wealth is a committed table (`reach.csv`) with its size; the real series is a computed sensitivity
+- New or changed interfaces: `run.py --ranges {judgement,real}` (default unchanged); one new output file
+- Acceptance criteria: every number in `report-378.md` is a cell of a committed csv or the committed `tables.md` (checked by hand against `tables.md` and `reach.csv`; not a test): met; both systems use the same horizon, situations and response ranges (one run, same draws): met; no effect given a central value the evidence does not support: eta, eps and the window are labelled judgement rows and the R2 artefact is named: met; no system chosen: met
+- Deviations from the brief: responses from the evidence ranges alone, not the 342c bracket (said above); the realised-gains series is recorded in `inputs-real.csv` and not used in the run (no realisation response in the draws)
+- Risks / follow-ups: the R2 receipts artefact; the pack vintage (real series computed only); S3 reads `reach.csv` and `cells.csv`
+- Instruction friction: none
+- Verification: the run read (sha256 OK); `check_agent_docs.py` and the lane plan check; report numbers read against `tables.md`; `standard-checks` on the PR
+- Overview sections likely needing an update: none
+- Commit / branch: `code/378-paired-run`
