@@ -1,8 +1,8 @@
 # 376: Reduced-form closures for the self-limiting question (research note)
 
-- **Status:** hold; the author discusses the 288c results first (2026-12-12)
+- **Status:** ready (research note; no repo file changes); after 384r
 - **Agent:** openai
-- **Needs:** none
+- **Needs:** ~384r
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-11 (the discussion of a full equilibrium model, self-limiting taxes and real data; held to refine over time)

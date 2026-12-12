@@ -1,8 +1,8 @@
 # 370: Pass-or-fail hygiene: report, do not fail, where a check asserts a result
 
-- **Status:** hold; the author discusses the 288c results first (2026-12-12)
+- **Status:** ready (priority set by the author and the guru, 2026-12-12): after 382c
 - **Agent:** 2
-- **Needs:** none
+- **Needs:** 382c
 - **Length:** 1
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-11 (365c, rulings on G36, G44, G46)

@@ -1,6 +1,6 @@
 # 380: Make the flow means order-independent (fsum) so the next identity pair is exact
 
-- **Status:** hold; the author discusses the 288c results first (2026-12-12)
+- **Status:** ready (priority set by the author and the guru, 2026-12-12): first for agent 5
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 1

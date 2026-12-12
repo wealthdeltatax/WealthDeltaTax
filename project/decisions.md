@@ -2,6 +2,11 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-12 (priorities): the proactive council uses a discrete menu; briefs ready in priority order
+
+- **364c control is a discrete, symmetric menu** (the author): five levels {-x_cap, -x_cap/2, 0, +x_cap/2, +x_cap} by default, always including 0; the number of levels (3, 5, 9) is swept; x (5, 10, 20, 30) is x_cap. The share of years at each level, the cap above all, is reported so the cap's role is observable.
+- **Priority by agent** (the lane plan orders by `Needs`): agent 2: 382c, then 370c, then 372c; agent 3: 383c, then 367c S2; agent 4: 373c S3 (soft after 382c); agent 5: 380c, 381c, then 342c; agent 6: 364c (S1 reads 382c and 383c as they land); OpenAI: 384r, then 376r, then 377r. 374c, 378c and 379c stay on hold with no agent.
+
 ## 2026-12-12 (discussion): what the 288c severity means; the proactive council; failure redefined; fund size and influence
 
 - **Reading of run 8 (author and guru).** An unreactive failure is a hole of 14 to 31% of GDP that persists for about a century, mostly after year 100; no real council would hold a century-old rule while its fund drains, so run 8 is a map of the mechanism, not a realistic council. Most breaches come late because the six finish at about year 95, when the flow of cuts is largest, and L only buys time against what is left; the median path never drains (L 1,730% of GDP at year 100). Not yet confirmed on failing paths: 382c S1 does it.

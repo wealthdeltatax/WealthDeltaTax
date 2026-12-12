@@ -1,8 +1,8 @@
 # 367: The limitations and assumptions page that goes with the results
 
-- **Status:** hold; the author discusses the 288c results first (2026-12-12)
+- **Status:** ready (priority set by the author and the guru, 2026-12-12): S2 after 383c S1
 - **Agent:** 3
-- **Needs:** none
+- **Needs:** ~383c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-11 (OA-20261211-01 and -02, the author's post-run review)

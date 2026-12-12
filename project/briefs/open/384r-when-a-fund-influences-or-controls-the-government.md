@@ -1,6 +1,6 @@
 # 384: When a fund influences, and when it controls, the government it funds (research note)
 
-- **Status:** hold; the author discusses the 288c results first (2026-12-12)
+- **Status:** ready (research note; no repo file changes); first for OpenAI
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 1

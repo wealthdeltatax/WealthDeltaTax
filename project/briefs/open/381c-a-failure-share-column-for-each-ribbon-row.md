@@ -1,6 +1,6 @@
 # 381: A failure-share column for each ribbon row (so the ledger sizes can be ranked from the contract files)
 
-- **Status:** hold; the author discusses the 288c results first (2026-12-12)
+- **Status:** ready (priority set by the author and the guru, 2026-12-12): after 380c
 - **Agent:** 5
 - **Needs:** 380c
 - **Length:** 1

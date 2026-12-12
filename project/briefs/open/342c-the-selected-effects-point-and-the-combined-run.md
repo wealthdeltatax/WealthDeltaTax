@@ -1,8 +1,8 @@
 # 342: The selected-effects point and the combined run (after 288c)
 
-- **Status:** hold; the author discusses the 288c results first (2026-12-12)
+- **Status:** ready (priority set by the author and the guru, 2026-12-12): after 380c and 381c
 - **Agent:** 5
-- **Needs:** none
+- **Needs:** 380c, 381c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-09 (from OpenAI note OA-20261209-03)

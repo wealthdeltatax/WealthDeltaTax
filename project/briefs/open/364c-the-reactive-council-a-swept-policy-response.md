@@ -1,8 +1,8 @@
 # 364: The proactive council: one signed pace control, swept, beside the unreactive baseline
 
-- **Status:** hold; the author discusses the 288c results first (2026-12-12)
+- **Status:** ready (priority set by the author and the guru, 2026-12-12): the main model work for agent 6; S1 reads 382c and 383c as they land
 - **Agent:** 6
-- **Needs:** none
+- **Needs:** ~382c, ~383c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-11; rewritten 2026-12-12 after the 288c read (the author's rulings below)
@@ -20,11 +20,11 @@ The unreactive baseline (288c run 8) is a map of the mechanism, not a realistic 
 - The council is blind to the economic situation: it does not know whether growth is (a) or (b). It sees only what a real council sees: the fund (S and L), the year's receipts, the revenue of taxes already cut, and its own recent history. Never the path ahead, never the situation label.
 
 ## Design
-**The control.** A runway R_t: the years the fund L covers the structural gap, the revenue of taxes already cut (D) less the receipts available to pay it, estimated from the last k years of observed receipts (k swept, with a lag). The pace is x_t = x_cap times s(R_t), with s rising smoothly from -1 at or below a lower runway R_low, through a dead band where it is 0, to +1 at or above an upper runway R_high. So a short runway slows, then reverses; a long runway, such as the 1,000% of GDP stock at slow pace, speeds the cuts up (383c shows why L grows there). Both ends are council parameters, swept.
+**The control.** A runway R_t: the years the fund L covers the structural gap, the revenue of taxes already cut (D) less the receipts available to pay it, estimated from the last k years of observed receipts (k swept, with a lag). The council picks one level from a discrete, symmetric menu of paces; the default is five levels, {-x_cap, -x_cap/2, 0, +x_cap/2, +x_cap}, always including 0, and the number of levels (3, 5, 9) is itself swept. The runway bands map to levels: at or below R_low the lowest level (full reversal), through a dead band where the level is 0, to the top level at or above R_high, with the bands between for the half levels. So a short runway slows, then reverses; a long runway, such as the 1,000% of GDP stock at slow pace, speeds the cuts up (383c shows why L grows there). The swept council parameter x (5, 10, 20, 30) is x_cap, the largest step either way. The limit is observable: the study reports the share of years at each level, in particular at the cap, so we can see whether the cap steers the result or rarely binds. Real policy moves in announced steps, and each change of level is a counted event.
 
-**Anti-oscillation (all swept, each with an off value).** (1) The dead band between R_low and R_high where x_t is 0. (2) A smoothed runway (an exponentially weighted mean, length swept). (3) A limit on the change of x_t from one year to the next. (4) A minimum dwell: after a direction change, no reversal of direction for d years. The study reports the number of direction changes per path so the rule's effect is measured.
+**Anti-oscillation (all swept, each with an off value).** (1) The dead band between R_low and R_high where x_t is 0. (2) A smoothed runway (an exponentially weighted mean, length swept). (3) A limit on the change of level from one year to the next (at most one step, for example). (4) A minimum dwell: after a direction change, no reversal of direction for d years. The study reports the number of level changes per path and, if the sustainable pace lies between two levels, how often the council flips between them so the rule's effect is measured.
 
-**Stability, defined for the report.** Stable from year T when for w consecutive years the pace is within e of zero and the runway is inside the dead band. Report per case: the median and spread of the time to stable (years from launch and from the start of replacement), the share of paths that are stable by year 100 and by year 300, and the retired share phi* (share of the six's original receipts, and the nine's) at the stable year. Paths not stable by the horizon are right-censored, not "never".
+**Stability, defined for the report.** Stable from year T when for w consecutive years the council sits at one level (0 or any other) and the runway is inside the band that level belongs to. Report per case: the median and spread of the time to stable (years from launch and from the start of replacement), the share of paths that are stable by year 100 and by year 300, and the retired share phi* (share of the six's original receipts, and the nine's) at the stable year. Paths not stable by the horizon are right-censored, not "never".
 
 **Costs and outputs.** The share of years spent reversing, the revenue reinstated, the maximum L over GDP, the maximum gap (the 288c severity outputs, kept for the residual shortfalls the lag allows), direction changes, the completion curves. No gain, band or dwell is chosen.
 

@@ -1,6 +1,6 @@
 # 383: Why L reaches 1,000% of GDP, and what a fund of that size means
 
-- **Status:** hold; the author discusses the 288c results first (2026-12-12)
+- **Status:** ready (priority set by the author and the guru, 2026-12-12): first for agent 3
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3

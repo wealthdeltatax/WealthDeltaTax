@@ -1,6 +1,6 @@
 # 382: What a failure looks like: define it from run 8's paths, replacing the binary flag
 
-- **Status:** hold; the author discusses the 288c results first (2026-12-12)
+- **Status:** ready (priority set by the author and the guru, 2026-12-12): first for agent 2
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2
