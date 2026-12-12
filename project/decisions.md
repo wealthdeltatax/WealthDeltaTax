@@ -2,6 +2,11 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-12 (evening, 2): the author's ruling on the failure definitions (382c)
+
+- **Accepted (author):** the three axes of 382c as the new failure definitions: severity (maximum gap), persistence (years in breach) and the lowest runway from year 50, with the proposed cut points, each reported as a share of paths. **The old flags are retired from reports and headline pages** and kept in the csv as labelled diagnostics (the author's choice over keeping them printed); earlier records and the predictions are not rewritten.
+- **Consequences:** the dashboard map (373c view 1, coloured by political failure share) needs a new colouring by a stated tier (a later dashboard change; the guru will brief it with 385c S3); 342c, 364c and 385c now report the three axes (a ruling section added to each brief); 370c is released and applies the ruling to the pass-or-fail tests and gates (agent 2 when it has tokens).
+
 ## 2026-12-12 (evening): 385c S1 grid approved with three seeds; 378c assigned to agent 4; 370c waits for the author's 382c ruling
 
 - **385c S1 grid approved (guru):** three seeds (719 weight, 4 parts of about 55 minutes), block B across x, block D's centre descent at all four x, the 382c archetypes and runway tiers for every cell. Agent 3 goes to S2 (a timing part first).
