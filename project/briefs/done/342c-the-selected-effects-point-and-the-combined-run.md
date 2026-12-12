@@ -1,6 +1,6 @@
 # 342: The selected-effects point and the combined run (after 288c)
 
-- **Status:** ready (380c and 381c merged; the columns for P15 arrive with its run)
+- **Status:** done (PRs 162, 166, 168)
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2
@@ -45,13 +45,18 @@ The author chose the bracket: two selected points, each beside the zero-effects 
 ## Author ruling on failure reporting (2026-12-12)
 Reports and pages use the three axes of 382c (`results/failure-archetypes/report.md`), not the old flags: **severity** (maximum gap: under 5, 5 to 10, 10 to 20, 20% of GDP or more), **persistence** (years in breach: 1 to 9, 10 to 49, 50 to 99, 100 or more) and **lowest runway from year 50** (30 or more, 20 to 30, 10 to 20, 5 to 10, under 5 years), each as a share of paths, with a breach at 0.01% of GDP. The old flags (political failure, the 1e-9 fund flag, never finish) are retired from reports and headline pages and stay in the csv as labelled numerical diagnostics; earlier records (run 8, the predictions) are not rewritten. A figure that needs one number uses the share of paths in a stated tier, with the tier named. Censoring at 300 years is stated.
 
+## Guru instructions (2026-12-12)
+S2 setup is merged (PR 166). Dispatch `headline-selected.yml` for both sheets now: the author chose the bracket and asked for S2 (the guru reads that as the word to run; it is about 20 point chunks each, one job each). Then write the change report: the twelve measures and the three failure axes for the upside and the adverse point, each beside the zero-effects point, the P10 to P90 fans, and one line each on how much the failure map moves: this is the first answer to 379c's gate (does the failure map move across a small signed range?). State plainly if it barely moves. Labelled "the author's judgement, not a forecast"; the zero-effects reference is never touched.
+
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** S1. `model-specs/selected-effects-point.md`: one row per effect lever (E1, E2, E3, E4, B1, M1, T1, S1, S1d, e) with the range swept, the selected value (all zero, e = 1, so the blank sheet is the reference), mechanism, evidence and note, confidence and overlaps; overlap groups (level E1/E3/E4, growth against level, taxable base B1/M1, fiscal saving S1/S1d/e; capital allocation is read through E3 or E4) and a rulings table. `project/tools/check_selected_effects.py` (+ `--emit selected.json`) fails on a missing lever, a value outside the range swept, a non-zero row without mechanism, note or confidence, and an overlapping non-zero pair without a keep / split / distinct ruling; `tests/model/model_v3/test_selected_effects_sheet.py` (4 pass). Driver `results/headline/run.py --selected FILE --grounded headline.json` runs the 4 point jobs (a, b; x 10, N1... both situations) with the selected effects and writes `selected/point.json`, `selected_head.json` and `selected_vs_grounded.csv` (twelve measures, labelled "the author's judgement, not a forecast"); the grounded point and the zero-effects reference are never touched. Dry run 48971008349 green (job `selected`, dummy file `results/headline/dry_selected_test.json`, labelled TEST ONLY).
-- **Next:** S2 per the author's rulings above (the bracket); the filling and rulings are done in the section 'Author rulings for S2': run the checker with `--emit`, then dispatch the full-size selected point (chunk 1000, point only) and write the change report. Fans: the P10 to P90 fans are in `selected/point.json` beside the grounded point's; sweep ribbons only if the author asks.
+- **Next:** the author's word to dispatch `headline-selected.yml` (sheets up and adverse, about 20 point chunks each, one job each, no merge needed), then the change report (twelve measures + the three axes, the fans, one line each on how the failure map moves: the first answer to 379c's gate).
+- **S2 built (not run):** `model-specs/selected-effects-up.md` and `-adverse.md` (the rulings of 2026-12-12; checker passes both), `results/headline/selected_up.json` and `selected_adverse.json` (emitted), `--tree`, `--grounded-axes`; the driver writes the 382c axes (severity, persistence, lowest runway from year 50, shares of all paths, breach above 0.01% of GDP, censored at the horizon; runway per path is new in `extract`) and the old flags are labelled retired numerical diagnostics; the point's fans and csvs move into the tree beside the grounded run; `.github/workflows/headline-selected.yml` (dispatch only; its publish step writes only `results/288c-342-<run>` branches). Dry run 48975002401 green; `tests/model/model_v3/test_headline_axes.py` hand-checks the tiers.
 - **Decisions:** the second point is a separate output tree (`selected/`) inside the run folder, not a change to `point.json`. The dry comparison (30 years, 50 paths) is a plumbing test only: its "never finish" shares are horizon artefacts and mean nothing.
 - **Gotchas:** the dry csv carries brief 288c and run "dry-run" from the shared head; the real run sets both. No selection exists, so no real number has been produced.
 - **Resume:** fill the sheet, `python3 project/tools/check_selected_effects.py model-specs/selected-effects-point.md --emit selected.json`, then ask code for S2.
 - **Not run:** S2; no full-size run; no `[run]`.
-- **State:** review
+- **Ran:** run 48978048272 (dispatch from main, both sheets green, ~12 minutes each; results branch `results/288c-342-48978048272`); outputs and `report.md` in `results/final-run/2026-12-12-selected-bracket/`. Result: the failure map moves modestly and not in kind (situation a ever-breach 15.86% -> 13.30% up, 17.78% adverse; situation b about 1% throughout).
+- **State:** done
 <!-- progress:end -->

@@ -35,7 +35,10 @@ def design(ctx):
 
 
 def order(levers):   # 276c: the lever file's retirement order; None for 'parallel', the rule's default, so such a run and its record are as before
-    return None if levers['retirement_order'] == 'parallel' else dict(order=levers['retirement_order'], pace=levers['retirement_pace'], **({'carry': levers['pace_carry']} if levers.get('pace_carry', 'off') != 'off' else {}))   # 312c: the key only when not off, so an off run and its record are as before
+    d = {} if levers['retirement_order'] == 'parallel' else dict(order=levers['retirement_order'], pace=levers['retirement_pace'], **({'carry': levers['pace_carry']} if levers.get('pace_carry', 'off') != 'off' else {}))   # 312c: the key only when not off, so an off run and its record are as before
+    if levers.get('council_control', 'off') != 'off':   # 364c: the proactive council's settings (the key only when on); replacement.council_check validates them
+        d['council'] = dict(levers['council_control'])
+    return d or None
 
 
 def cost(levers):   # 304c: the lever file's running-cost rule; None for 'own', the rule's default, so such a run and its record are as before
@@ -82,7 +85,7 @@ def label(ctx, household):
         out['fund_cost'] = dict(ctx.gov, rule='government')
     if f['replacement'] and ctx.order:
         out['retirement_order'] = dict(ctx.order)
-    if f['replacement'] and val(ctx, 'I-D8s') == 1:
+    if f['replacement'] and val(ctx, 'I-D8s') == 1 and not (ctx.order or {}).get('council'):
         out['limit_case'] = 'extra-cut case E1 (all surplus) is a limit case, not a central one (author, 2026-12-01)'
     if household and f['mode'] == 'waterfall':
         out['household'] = ('the waterfall reads the cash lines tax and refund; the state\'s class returns are replaced by the fund\'s asset return (approximate); under fixed class gains the household run has no refund at any '

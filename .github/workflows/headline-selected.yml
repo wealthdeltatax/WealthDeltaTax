@@ -1,0 +1,66 @@
+# 342c S2: the second point of the headline run, with the author's selected effects (the mirror-image bracket, rulings of 2026-12-12): the 4 point cells (situations a and b, 10,000 paths, 300 years, chunks of 1,000) of each sheet, with the sheet's effects, beside the grounded zero-effects point of run 8. Dispatch only; a push starts nothing.
+# Each run reads results/headline/selected_<sheet>.json (made by project/tools/check_selected_effects.py --emit from model-specs/selected-effects-<sheet>.md) and writes <tree>/point.json, selected_head.json and selected_vs_grounded.csv. It never replaces the zero-effects reference.
+name: selected-effects points (342c)
+run-name: ${{ inputs.by || 'code' }} 342c selected points (${{ inputs.sheets || 'up,adverse' }})
+on:
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      sheets: {description: 'Which sheets: up, adverse or up,adverse', default: 'up,adverse'}
+concurrency:
+  group: study-342c-selected-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        env:
+          SHEETS: ${{ inputs.sheets || 'up,adverse' }}
+        run: |
+          python3 -c 'import json,os,sys; s=[x.strip() for x in os.environ["SHEETS"].split(",")]; assert s and all(x in ("up","adverse") for x in s), s; print("matrix="+json.dumps(s))' >> "$GITHUB_OUTPUT"
+  point:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        sheet: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 342c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/headline/run.py --mode full --confirm-full 288c --chunk 1000 --workers -1 --selected results/headline/selected_${{ matrix.sheet }}.json --tree selected_${{ matrix.sheet }} --grounded results/final-run/2026-12-11-run8/headline.json --grounded-axes results/failure-archetypes/tables --out out
+      out_dir: out
+      artifact: headline-selected-${{ matrix.sheet }}
+      timeout: 200
+      print: selected_${{ matrix.sheet }}/selected_vs_grounded.csv selected_${{ matrix.sheet }}/selected_head.json
+      print_max_kb: 900
+  publish:
+    # Same narrow step as headline.yml (author-approved 2026-12-11): files of this run's artifacts as one commit on a NEW orphan branch results/288c-... only; never main.
+    needs: point
+    if: always() && needs.point.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: headline-selected-*
+          path: results-out
+      - name: Commit the output files to the results branch (only)
+        env:
+          BRANCH: results/288c-342-${{ github.run_id }}
+        run: |
+          case "$BRANCH" in results/288c-*) ;; *) echo "refusing branch $BRANCH"; exit 1;; esac
+          find results-out -type f -size +90M -print -delete
+          git config user.name 'github-actions'
+          git config user.email 'github-actions@users.noreply.github.com'
+          git checkout -q --orphan "$BRANCH"
+          git rm -rq --cached . || true
+          git add -f results-out
+          git commit -q -m "342c selected points of run ${{ github.run_id }} (commit ${{ github.sha }}); files only"
+          git push -q origin "HEAD:refs/heads/$BRANCH"
+          echo "results branch: $BRANCH" >> "$GITHUB_STEP_SUMMARY"

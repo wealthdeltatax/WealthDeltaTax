@@ -2,6 +2,43 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-12 (night, 5): 383c retired; briefs assigned
+PR 174 merged: 383c S3 (the response addendum): the proactive council leaves L untouched where nothing failed (pace 5, 10) and raises it where the unreactive fund was drained (pace 30: year-100 median 0% against 190 to 298%); no threshold set. 383c retired. Assigned: 388c then 390c to agent 2; 389c then 394c to agent 4; 385c to agent 3; 391c to agent 5; 386c to agent 6; 395r to the OpenAI agent. Still held: 374c (author release), 392c (run 9), 393w (paper), 396c (after 391c).
+
+## 2026-12-12 (night, 4): 391c ruled; provenance and flow-limited briefs
+The author ruled 391c: fund above the cap is released as faster replacement, and the proactive council's rules still apply on top (a reversal wins over a cap release in the same year, guru default, tested in S1). Briefs written: 394c (the provenance table's generator committed, the 95 sourceless rows tagged, the 39 not-evidenced rows ranked by what they move), 395r (re-read the sources behind the 141 data and 75 literature rows; OpenAI notes), 396c (a flow-limited fund rule, held after 391c is read; a design decision for the author).
+
+## 2026-12-12 (night, 3): run 9 planned; briefs 388c to 393w
+The next full run (392c, held) covers the rebased pack, the threshold start and lowering-pace axis (385c), the proactive council (364c), the reversible threshold control (386c), the fund-size cap (391c) and the three failure axes. Briefs written: 388c (printers on the three axes, agent 2), 389c (rebase the pack to the real 30.958% series), 390c (why household wealth is 5.65 x GDP, not 6.14), 391c (a fund-size cap as a council rule, caps 0.5 to 5 x GDP, held on the author's ruling of what the excess does), 392c (run 9, held), 393w (paper rewrite, held on run 9). 383c already answered why L grows (return compounding), so 391c tests a limiting rule and does not repeat it. 385c sweeps the open-loop threshold starts and lowering paces; 386c holds the reversible control.
+
+## 2026-12-12 (night, 2): 378c retired
+PR 173 merged: the paired comparator rerun on the real 30.958% series (run 49003525254) is the headline; run 48979981730 (old 31.46%) is the labelled sensitivity. The vintage moves no conclusion: across 216 nine-tax no-shock cells the median largest gap differs by at most 0.39 pp of GDP and the run share by at most 2.5 points. The WDT relief is re-sized at the same retirement pace, not re-solved (a stated approximation). The pack vintage rebase is left for the next headline refresh.
+
+## 2026-12-12 (night): 364c, 370c and 387c retired; 383c and 386c released
+PRs 170, 172 and 171 merged. 364c: the proactive council study (no setting chosen): failure falls to at most 1.4% at lag 3 in all 24 cells against up to 82% unreactive; at (a) x 20 and x 30 a third to two thirds of reversing paths have not settled by year 300; dwell of 5 years halves level changes. 370c: the headline run writes `paths.csv` with the three failure axes at the reference point and labels the old flags as diagnostics; its printers are unrun until the next headline run. 387c: `decode_read.py` per job, `timing-check` in its own concurrency group, a numerics line from the shared workflow, a peak-memory line. 383c (S3 addendum) and 386c (threshold as second control, reversible) are ready. 378c stays open: the author asked for a rerun at the real 30.96% series.
+
+## 2026-12-12 (evening): 370c S1 and 378c S2 merged; both briefs stay open
+PR 169 (370c S1: step 5 warns, `--expect-reproduction`, headline labels) and PR 167 (378c S2: paired run at the real ranges, wealth-reach table, dashboard Comparator view) merged. 370c stays open for S2 (the three failure axes need a per-path years-in-breach and lowest-runway output in the headline run). 378c stays open: the author ruled the real 30.96% series is the headline basis, the merged run is on the old vintage; the report's computed sensitivity says the vintage moves the erosion by under 0.1 pp, so a rerun is for the author to ask for or waive.
+
+## 2026-12-12 (evening): four author rulings
+378c S2 headline basis is the real 30.96% series (old 31.46% the sensitivity). 379c retired: the 342c bracket is enough, no larger stress. 386c: the exemption threshold is reversible (lowered and raised again). Dashboard map colour is user-selectable among the three failure axes.
+
+## 2026-12-12 (late): friction log triaged; guides edited; 387c written
+The guides now carry what two or more entries asked for: decode a multi-job log per job, the full-size part rule (chunk 1000, three workers, fresh process, checkpoint one part, memory line), run-appearance delay, the conventions path, and a Touches checklist in the brief template. Nine entries moved to the archive; four stay open. The remaining tool gaps (decode per job, timing-check group, numerics path, memory line) are brief 387c. The 211c skills re-upload stays an author to-do.
+
+## 2026-12-12 (night): 342c retired: the bracket's answer to 379c's gate
+
+- **342c merged (S1 PR 162, S2 setup PR 166, S2 run and report PR 168) and retired.** Run 48978048272 (two jobs, about 12 minutes each, results branch `results/288c-342-48978048272`; outputs and `report.md` in `results/final-run/2026-12-12-selected-bracket/`): the mirror bracket (upside E3 +0.5, B1 +0.25, T1 +0.25, S1 +0.05; adverse the exact negatives) at the point x 10, N1, 10,000 paths, the same seed as run 8, beside the zero-effects point, on the three failure axes. Illustrative scenarios, the author's judgement, not a forecast.
+- **Result (situation a):** ever-breach share 15.86% with no effects, 13.30% upside, 17.78% adverse (about -16% and +12% of the failures); the 100-years-or-more persistence tier 9.72% to 6.92% and 11.82%; lowest runway under 5 years 15.91% to 13.33% and 17.85%; six median -5 and +6 years, nine -12 and +14; payer share at year 30 +2.0 and -2.1 points. **Situation b:** about 1% throughout; tier moves are a handful of paths and no direction should be read. **No tier appears or vanishes; the failure is the same slow late drain in every case.** The response is a little stronger upside than adverse.
+- **The guru's reading of 379c's gate.** At this size the effects move the failure map modestly (2 to 3 points of paths in (a)) and not in kind; they are second order beside the pace, which moves (a) failure from 16.5% at x 10 to 64% at x 20. The bracket is small by construction (half a percent of output, a quarter of a point of return, five percent of the bill); it does not show what a large behavioural response does. So the accumulation and price block (379c) is not needed to read the pace and levy map, and it is not ruled out as a stress at a larger signed range. 379c stays on hold for the author's call; its `Needs` are cleared.
+
+## 2026-12-12 (evening, 3): PRs 160, 165 and 166 merged; instructions to the agents; 378c vintage ruled (provisional)
+
+- **Merged (checks green; the briefs stay open):** PR 160 (364c S1 and S2: the design note and the `council_control` lever with its tests, tripwire re-pinned), PR 165 (378c S1: `inputs-real.csv`, 46 rows of comparator inputs beside the real series), PR 166 (342c S2 setup: the bracket sheets, the 382c axes, the selected-points workflow, not run).
+- **Instructions written into the briefs:** 364c (read the study and the timing check, then the report with each reactive cell beside the unreactive one; design assumptions accepted); 342c (dispatch both bracket sheets, then the change report: the first answer to 379c's gate); 378c (below); 385c (PR 164 merges when its timing part is read; then S2 with three seeds).
+- **378c vintage (guru, option b, provisional):** the pair runs on the old receipts vintage (31.46% for the nine, as run 8 and the runs in flight) with the real series (30.96%) as a sensitivity; the pack is not rebased now (a separate decision at the next headline refresh); cash-basis pack and national-accounts OBR series are never mixed in one line.
+- **Nothing retired this time:** each brief has a stage still to run.
+
 ## 2026-12-12 (evening, 2): the author's ruling on the failure definitions (382c)
 
 - **Accepted (author):** the three axes of 382c as the new failure definitions: severity (maximum gap), persistence (years in breach) and the lowest runway from year 50, with the proposed cut points, each reported as a share of paths. **The old flags are retired from reports and headline pages** and kept in the csv as labelled diagnostics (the author's choice over keeping them printed); earlier records and the predictions are not rewritten.

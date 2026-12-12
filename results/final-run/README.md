@@ -11,6 +11,7 @@
 | `results/final-run/2026-12-05-run6/` | 268c | 47515711843 | `e7954f31` | council scenario (a), 1.1% growth; study run, no outputs.json; **not a baseline** |
 | `results/final-run/2026-12-05-run7/` | 268c | 47515711843 | `e7954f31` | council scenario (b), 2.1% growth; study run, no outputs.json; **not a baseline** |
 | `results/final-run/2026-12-11-run8/` | 288c | 48854526971 | `26d53309` | headline baseline run, chunk 1000 only (the identity pair not obtained); provisional; **not a model `outputs.json` baseline** |
+| `results/final-run/2026-12-12-selected-bracket/` | 342c | 48978048272 | `046f515` | the selected-effects bracket (upside and the adverse mirror) beside the zero-effects point; the author's judgement, not a forecast; two points only (fans, no grid) |
 | `results/final-run/` (the three files `outputs.json`, `run-record.md`, `validation.md`) | 181c | 46155421750 | `2646dab` | superseded |
 | `results/194c-final-run/` | 194c | 46193582590 | `40203d6` | superseded |
 | `results/194c-final-run/base-main-6fbce5a/` (same-code base under the old S_central rule) | 194c | 46197454313 | `6fbce5a` | superseded |

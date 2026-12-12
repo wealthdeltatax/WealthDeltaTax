@@ -18,7 +18,7 @@ Acceptance command: `bash tests/model/model_v3/accept.sh`
 | 2 | `python -I -m pytest tests/model/model_v3/test_converge.py -q -m converge` | the convergence test of section 5 passes |
 | 3 | `python -I -c "import sys; sys.path.insert(0, 'model'); from model_v3 import run; run.main(['--out', TMP])"` (provisional, starting sample sizes or larger) | exits 0 and the file validates |
 | 4 | `python model/tools/validate_outputs.py "$TMP/outputs.json"` | zero errors in provisional mode |
-| 5 | assertions on `$TMP/outputs.json` | every manifest id has an entry (R1); no cell is `null`; `run.fixture` is false; `run.seed` is 20261118; `run.paths` at least 10,000; `run.level2_draws` at least 200; `run.unfilled_paths` at most 5% of paths (Q3); `run.status` is `provisional` |
+| 5 | assertions on `$TMP/outputs.json` | every manifest id has an entry (R1); no cell is `null`; `run.fixture` is false; `run.seed` is 20261118; `run.paths` at least 10,000; `run.level2_draws` at least 200; `run.status` is `provisional`; `run.unfilled_paths` is reported against 5% of paths (Q3) and never fails the step |
 | 6 | run the same step 3 again into `$TMP2` and compare | the two files are byte-identical (R5) |
 | 7 | grep checks of R6 (section 4) | each convention is in its module docstring and in `project/decisions.md` |
 
@@ -103,7 +103,7 @@ Each has a proposed answer; this file assumes it.
 
 **Q2. Convergence thresholds.** Spread limits for C1 measured from seed noise (187c; before it, a guessed 0.15 on every output and statistic, loosened from 0.10 by the author, 2026-11-27), 0.05 on doubling and 0.10 on level 2 (section 5). *Proposed:* as written. Tighter costs run time; looser lets the ranges the papers quote move in the first decimal.
 
-**Q3. Unfilled paths.** Step 5 fails if more than 5% of paths do not fill by year 90 (`architecture.md` 3.4). *Proposed:* 5%. A larger share means the short window is not a property of the central design and the author should see it before a run.
+**Q3. Unfilled paths.** Step 5 prints a warning line, and does not fail, if more than 5% of paths do not fill by year 90 (`architecture.md` 3.4; 370c, from the gates inventory G46: the share is a model result, and a check must not fail a run for a result). The 5% is kept as the reference. A larger share means the short window is not a property of the central design and the author should see it before a run. The run-level conditions (`paths`, `level2_paths`, the seed, `status`, no fixture, no partial or rough run) still fail the step: they are about the run, not the result.
 
 **Q4. Time.** The full run has a 60-minute rule for `pool.py`; acceptance runs the full run twice (steps 3 and 6) and the convergence test, so it may take several times that. *Proposed:* no time cap on `accept.sh` itself; N7 records the measured time and the reference machine is whichever machine runs it, named in the run record.
 

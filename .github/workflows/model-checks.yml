@@ -344,6 +344,10 @@ jobs:
     if: ${{ github.event_name == 'workflow_dispatch' && (inputs.run_timing_check || inputs.run_speed) }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    concurrency:
+      # 387c (friction 280c): its own group, never cancelled; a push to a branch or to main starts no timing-check, and none cancels one.
+      group: model-checks-timing
+      cancel-in-progress: false
     env:
       # Seconds, hosted 4-core runner (brief 177c): the slowest of three runs (EPYC 7763, 1335 s) plus 25%; the median rule alone (975 s plus 25%, 1219 s) would fail that CPU family. Ledger: results/speedup/ledger.md.
       QUICK_BUDGET_S: '1589'

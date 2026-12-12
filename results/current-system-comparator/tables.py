@@ -2,11 +2,13 @@
 Every cell pools three seeds of 200 paths per (situation, path, scenario). Gap = spending less revenue, percent of GDP; a year "has a gap" above 0.1. `largest gap` is the per-path maximum (P10 / median / P90 across paths); `run` is the longest
 run of years with a gap (median / P90); `>3`, `>10` the share of paths with a run longer than 3 and 10 years; `any` the share with any gap year; `vol` the median sd of the annual change of the revenue share (pp). A section that raises
 prints 'This section failed' with the last traceback line."""
-import sys, json, csv, traceback
+import os, sys, json, csv, traceback
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'out'
 L = lambda f: [json.loads(l) for l in open(f'{OUT}/{f}')]
 ROWS, MARKS, CHECKS = L('rows.jsonl'), L('marks.jsonl'), L('checks.jsonl')
+REACH = L('reach.jsonl') if os.path.exists(f'{OUT}/reach.jsonl') else []
+INPUTS = {r['id']: r for r in csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'inputs-real.csv'), encoding='utf-8'))}
 META = json.load(open(f'{OUT}/meta.json'))
 MD = []
 IDX = {}
@@ -100,11 +102,11 @@ def drift():
             for resp in ('R0', 'R2'):
                 w(f'### Situation {sit}, {PN[path]}, response {resp}')
                 w()
-                w('| a \\ d | ' + ' | '.join(f'{d:g}' for d in (0.0, 2.5, 5.0)) + ' |')
+                w('| a \\ d | ' + ' | '.join(f'{d:g}' for d in META['ero']) + ' |')
                 w('|---|---|---|---|')
-                for a in (0.0, 1.5, 3.0):
+                for a in META['age']:
                     cells = []
-                    for d in (0.0, 2.5, 5.0):
+                    for d in META['ero']:
                         c, x = get(sit, path, 'none', 'current', resp, age=a, ero=d), get(sit, path, 'none', 'WDT', resp, age=a, ero=d)
                         cells.append(f"{100 * c['run_gt10']:.0f}% / {100 * x['run_gt10']:.0f}%; {c['gap_max'][1]:.1f} / {x['gap_max'][1]:.1f}")
                     w(f'| {a:g} | ' + ' | '.join(cells) + ' |')
@@ -163,6 +165,71 @@ def marks():
     w()
 
 
+def ranges():
+    w('## The ranges of this run (378c S2)')
+    w()
+    w(f"Ranges: **{META.get('ranges', 'judgement')}**. Ageing a = {META['age']} pp of GDP a decade, labour-share erosion d = {META['ero']} % a decade (low, central, high). With `real` the central ageing is the OBR long-run order of magnitude (inputs-real.csv `ageing`) and the erosion is zero or the "
+      "ONS labour-share trend over two windows (`erosion`); the ends of ageing are the old judgement sweep. The elasticities to GDP, the window and the wealth response eta are the old judgement rows, kept as sensitivities (inputs-real.csv status column); no response is given a central value the evidence does not support. "
+      f"The starting receipts are the **{META.get('vintage', 'pack')}** vintage: " + ("the real series (OBR October 2026 outturn, National Accounts basis; the nine sum to " + f"{META['b0_nine']}% of GDP), with the WDT's relief re-sized to them at the same retirement pace (relief = M1 + sum PHI x B0; the pace is not re-solved). The pack vintage (31.46%) is the sensitivity: run 48979981730." if META.get('vintage') == 'real' else "the pack's old vintage (31.46% for the nine), as run 8 uses; the real series is the sensitivity table below."))
+    w()
+
+
+def reach():
+    w('## Receipts per unit of household wealth (zero drift, no shock): how the base erodes when wealth outgrows income')
+    w()
+    w('Index = (receipts as % of GDP in year t / receipts in year 1) / (household wealth over GDP in year t / year 1). It is 1 when receipts keep pace with wealth, and falls toward 1/(wealth multiple) when receipts follow income and not wealth. Median wealth multiple = household wealth over GDP '
+      'against year 1. R0 = receipts fixed at today\'s shares of GDP (no response); R2 = GDP and asset response at the old judgement central. P10 / median / P90 across the pooled paths. This measures what the instrument holds, it is not an estimate of UK behaviour: '
+      'the 0.5 asset response of R2 is a judgement and the draws carry no wage or realisation response.')
+    w()
+    for sit in ('a', 'b'):
+        for path in PATHS:
+            rows = [r for r in REACH if r['sit'] == sit and r['path'] == path]
+            if not rows:
+                continue
+            w(f'### Situation {sit}, {PN[path]}')
+            w()
+            w('| year | wealth multiple (median) | current R0 | current R2 | WDT R0 | WDT R2 | current receipts % GDP, R2 (median) |')
+            w('|---|---:|---|---|---|---|---:|')
+            for y in sorted({r['year'] for r in rows}):
+                g = {(r['system'], r['response']): r for r in rows if r['year'] == y}
+                f = lambda k: f"{g[k]['index_p10']:.2f} / {g[k]['index_p50']:.2f} / {g[k]['index_p90']:.2f}" if k in g else 'n/a'
+                mult = next(iter(g.values()))['wealth_multiple_median']
+                c2 = g.get(('current', 'R2'))
+                w(f"| {y} | {mult:.2f} | {f(('current', 'R0'))} | {f(('current', 'R2'))} | {f(('WDT', 'R0'))} | {f(('WDT', 'R2'))} | {c2['receipts_pct_gdp_median']:.2f} |" if c2 else f'| {y} | {mult:.2f} | n/a | n/a | n/a | n/a | n/a |')
+            w()
+
+
+def vintage():
+    I = lambda k, c: float(INPUTS[k][c])
+    taxes = ('income_tax', 'nics', 'vat', 'corporation_tax', 'business_rates', 'council_tax', 'cgt', 'iht', 'stamp_duties')
+    pack = {k: I('b0_' + k, 'pack_central') for k in taxes}
+    real = {k: I('b0_' + k, 'real_central') for k in taxes}
+    six = ('iht', 'stamp_duties', 'cgt', 'business_rates', 'council_tax', 'corporation_tax')
+    w('## The two vintages of the starting receipts (computed from inputs-real.csv)')
+    w()
+    w('The run uses the ' + META.get('vintage', 'pack') + ' vintage; the other is the sensitivity (a separate run, never mixed into a line). Income tax and NICs are the two taxes eroded by a falling labour share.')
+    w()
+    w('| | pack vintage (cash basis, forecast) | real series (National Accounts, 2025-26 outturn) | shift |')
+    w('|---|---:|---:|---:|')
+    for nm, ks in (('nine taxes, % of GDP', taxes), ('six taxes of phase 1', six), ('income tax and NICs', ('income_tax', 'nics'))):
+        a, b = sum(pack[k] for k in ks), sum(real[k] for k in ks)
+        w(f'| {nm} | {a:.3f} | {b:.3f} | {b - a:+.3f} |')
+    ea, eb = (pack['income_tax'] + pack['nics']) / sum(pack.values()), (real['income_tax'] + real['nics']) / sum(real.values())
+    w(f'| erodable share of the nine (income tax and NICs) | {100 * ea:.1f}% | {100 * eb:.1f}% | {100 * (eb - ea):+.1f} pp |')
+    nw, gdp = I('household_net_worth', 'real_central'), I('gdp', 'real_central') / 1000.0
+    w(f"| income tax and NICs as a share of household net worth (net worth {nw:.1f} tn, ONS National Balance Sheet 2025, over GDP {gdp:.2f} tn; labelled mix of vintages) | {sum(pack[k] for k in ('income_tax', 'nics')) / (nw / gdp):.2f}% | {sum(real[k] for k in ('income_tax', 'nics')) / (nw / gdp):.2f}% | |")
+    w()
+    w('Receipts lost to erosion after t years, % of GDP, at each vintage (erodable receipts times the fall 1 - (1 - d/100)^(t/10)):')
+    w()
+    w('| d, % a decade | year 50, pack | year 50, real | year 100, pack | year 100, real |')
+    w('|---|---:|---:|---:|---:|')
+    ea_p, ea_r = pack['income_tax'] + pack['nics'], real['income_tax'] + real['nics']
+    for d in META['ero']:
+        f = lambda e, t: e * (1 - (1 - d / 100.0) ** (t / 10.0))
+        w(f'| {d} | {f(ea_p, 50):.2f} | {f(ea_r, 50):.2f} | {f(ea_p, 100):.2f} | {f(ea_r, 100):.2f} |')
+    w()
+
+
 def csv_out():
     keys = list(ROWS[0])
     flat = []
@@ -176,9 +243,14 @@ def csv_out():
         wr = csv.DictWriter(fh, fieldnames=list(flat[0]))
         wr.writeheader()
         wr.writerows(flat)
+    if REACH:
+        with open(f'{OUT}/reach.csv', 'w', newline='') as fh:
+            wr = csv.DictWriter(fh, fieldnames=list(REACH[0]))
+            wr.writeheader()
+            wr.writerows(REACH)
 
 
-for nm, fn in (('record', record), ('headline', headline), ('scenarios', scenarios), ('drift', drift), ('variants', variants), ('six', six), ('marks', marks), ('csv', csv_out)):
+for nm, fn in (('record', record), ('ranges', ranges), ('reach', reach), ('vintage', vintage), ('headline', headline), ('scenarios', scenarios), ('drift', drift), ('variants', variants), ('six', six), ('marks', marks), ('csv', csv_out)):
     section(nm, fn)
 open(f'{OUT}/tables.md', 'w').write('\n'.join(MD) + '\n')
 print('\n'.join(MD))

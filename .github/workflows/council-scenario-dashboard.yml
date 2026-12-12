@@ -3,7 +3,7 @@ name: dashboard check (373c)
 run-name: ${{ inputs.by || 'code' }} 373c dashboard check
 on:
   push:
-    branches: ['code/373-*']
+    branches: ['code/373-*', 'code/378-*']
     paths: ['results/dashboard/**', 'tests/project/tools/test_dashboard_build.py', '.github/workflows/council-scenario-dashboard.yml']
   workflow_dispatch:
     inputs:
