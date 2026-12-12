@@ -10,12 +10,12 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 388c (The headline printers and pages on the thr…) | 390c |
-| Agent 3 | 385c (The threshold map on the 288c settings) |  |
-| Agent 4 | 389c (Rebase the pack to the real income-tax ser…) | 394c |
-| Agent 5 | 391c (A fund-size cap as a council rule) |  |
-| Agent 6 | 386c (The threshold as a second control for the…) |  |
-| OpenAI agent (notes only) | 395r (Re-read the sources behind the data and li…) |  |
+| Agent 2 | 388c (The headline printers and pages on the thr…) | 398c, then 390c, 401c |
+| Agent 3 | 397c (The control authority of the tax schedule) | 400c |
+| Agent 4 | 389c (Rebase the pack to the real income-tax ser…) | 394c, then 392c |
+| Agent 5 | 391c (A fund-size cap as a council rule) | 396c |
+| Agent 6 | 386c (The threshold as a second control for the…) | 399c |
+| OpenAI agent (notes only) | 402r (The ONS Round 8 correction of 3 December 2…) |  |
 <!-- agents:end -->
 
 Six agents only. Agents change skill with the brief. Next housekeeping (author, 2026-11-24): the reorganisation, seven briefs (009c, 044c, 160c to 164c), 009c starts now (057c is paused), the 044c inventory after 009c. **Budget rule:** `model/model_v3/runner/arm.py` is at 329 of 330 lines, so new scenario-switch code goes in the new `model/model_v3/runner/switches.py` (budget 200); briefs 135c, 138c, 139c, 147c and 148c say so.
@@ -28,6 +28,9 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-13: PR 175 merged; 385c and 395r retired; 402r written; each agent's run of next briefs set in its briefs.
+- 2026-12-12: briefs 397c (schedule control map), 398c (funding decomposition), 399c, 400c, 401c written; 392c gets the x 40 to 70 axis.
+- 2026-12-12: PR 164 merged (385c S1 and S2); S3 left.
 - 2026-12-12: PR 174 merged; 383c retired; briefs 388c/390c (agent 2), 389c/394c (agent 4), 391c (agent 5), 386c (agent 6) assigned.
 - 2026-12-12: 391c ruled (release by replacement); briefs 394c, 395r (provenance) and 396c (flow-limited fund rule, held) written.
 - 2026-12-12: briefs 388c to 393w written for run 9 (printers, pack rebase, wealth gap, fund-size cap, run 9, paper rewrite).

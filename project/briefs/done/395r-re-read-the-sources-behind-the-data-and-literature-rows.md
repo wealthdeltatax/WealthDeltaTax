@@ -1,6 +1,6 @@
 # 395: Re-read the sources behind the data and literature rows of the parameter table
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 2
@@ -42,5 +42,5 @@ None.
 - **Gotchas:** none.
 - **Resume:** none.
 - **Not run:** everything.
-- **State:** not started
+- **State:** done
 <!-- progress:end -->

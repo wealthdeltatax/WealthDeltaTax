@@ -9,10 +9,11 @@
 3. **Shortfall**: first breach, largest gap, expected shortfall. Needs 288c (`shortfall_fan.csv`).
 4. **Fund and borrowing**: the fund-failure flag beside the government draw and peak claim; L as % of GDP at years 25, 100 and the last (log scale) for the fund check cells (`fund_check_tranche.csv`, N 1 and 2). Yearly S and L series need 288c.
 5. **Cap and levers**: the `fund_cap` rows of 360c and 361c (`fund_cap_fix.csv`), each use labelled from its own rows ("political failure is 100% at every setting tested: the cap fails"). Lever ribbons need 288c.
-6. **Assumptions**: the 33 ledger rows with their size as the ledger words it, and the measured differences (switched off minus default) of `sizes.json`; no direction beyond a measured difference.
+6. **Threshold** (385c): the fixed exemption threshold beside descents of 20 to 200 years, by end threshold, for the chosen x and situation, from `results/threshold-grid/cells.csv` (six measures, then the other net levies); no threshold is chosen.
+7. **Assumptions**: the 33 ledger rows with their size as the ledger words it, and the measured differences (switched off minus default) of `sizes.json`; no direction beyond a measured difference.
 
 ## What it does not show yet (S3, after 288c)
 View 3, the exact completion curves at the 32 cases (`completion.csv`), the lever ribbons, the predictions held or failed beside the map, and the 288c numbers in view 6. The per-year S and L series of view 4 also wait for `fan.csv`: no committed file holds them for the tranche cells.
 
 ## Checks
-`build.py` rebuilds the committed page (the workflow diffs it); `tests/project/tools/test_dashboard_build.py` (rows equal the csv cells, every ledger row present, no old view name, under 1 MB, glossary check); `check_headless.py` (six views at desktop and phone width, light and dark, both situations: no console error, every term defined, every number equal to its source cell, no sideways scroll). Screenshots are the workflow artifact `dashboard-shots-373c`.
+`build.py` rebuilds the committed page (the workflow diffs it); `tests/project/tools/test_dashboard_build.py` (rows equal the csv cells, every ledger row present, no old view name, under 1 MB, glossary check); `check_headless.py` (eight views at desktop and phone width, light and dark, both situations: no console error, every term defined, every number equal to its source cell, no sideways scroll). Screenshots are the workflow artifact `dashboard-shots-373c`.
