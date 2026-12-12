@@ -1,6 +1,6 @@
 # 370: Pass-or-fail hygiene: report, do not fail, where a check asserts a result
 
-- **Status:** ready (the author ruled on 382c's axes, 2026-12-12; agent 2 resumes when it has tokens)
+- **Status:** ready (S1 merged, PR 169; S2: apply the three failure axes, needs a run-output change in the headline driver; agent 2 resumes when it has tokens)
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1

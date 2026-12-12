@@ -2,6 +2,9 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-12 (evening): 370c S1 and 378c S2 merged; both briefs stay open
+PR 169 (370c S1: step 5 warns, `--expect-reproduction`, headline labels) and PR 167 (378c S2: paired run at the real ranges, wealth-reach table, dashboard Comparator view) merged. 370c stays open for S2 (the three failure axes need a per-path years-in-breach and lowest-runway output in the headline run). 378c stays open: the author ruled the real 30.96% series is the headline basis, the merged run is on the old vintage; the report's computed sensitivity says the vintage moves the erosion by under 0.1 pp, so a rerun is for the author to ask for or waive.
+
 ## 2026-12-12 (evening): four author rulings
 378c S2 headline basis is the real 30.96% series (old 31.46% the sensitivity). 379c retired: the 342c bracket is enough, no larger stress. 386c: the exemption threshold is reversible (lowered and raised again). Dashboard map colour is user-selectable among the three failure axes.
 
