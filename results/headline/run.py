@@ -446,6 +446,13 @@ def ribbon_extra(meta, sit, lever, value, series):
     return rows
 
 
+def peak_mem():
+    """387c: the peak resident memory of this process, MB (Linux ru_maxrss is KB). A job runs in a fresh worker process (maxtasksperchild=1), so this is that job's peak; a forked worker starts from what the parent held, which is counted too.
+    The runner has about 16 GB; the 288c losses were never measured against it."""
+    import resource
+    return f"peak {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024:.0f} MB"
+
+
 def job(item):
     kind, idx, payload = item
     t0 = time.time()
@@ -469,7 +476,7 @@ def job(item):
     except Exception as e:                                       # a cell the model cannot build is reported with its reason, not hidden
         print('FAILED', kind, idx, repr(e)[:300], flush=True)
         return kind, idx, None, repr(e)[:300]
-    print('done', kind, idx, f'{time.time() - t0:.0f} s', flush=True)
+    print('done', kind, idx, f'{time.time() - t0:.0f} s', peak_mem(), flush=True)
     return kind, idx, res, None
 
 

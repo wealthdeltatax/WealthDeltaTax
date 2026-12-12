@@ -8,7 +8,10 @@ The log is the study run's (print step of study-reusable.yml) or a read run's (r
 `=====TABLES-BEGIN=====` ... `=====TABLES-END=====` (tables.md as plain text) and
 `=====FILE-BEGIN <name> =====` ... `=====FILE-END <name> =====` (gzip, base64), plus sha256sum lines.
 Every marked file is written to OUTDIR (tables.md included) after its printed sha256 matches the decoded bytes;
-a mismatch, a bad block or no file at all exits 1 and writes nothing for that file. A file with no printed sha256
+a mismatch, a bad block or no file at all exits 1 and writes nothing for that file.
+A log of several jobs (`gh run view --log` names the job in the first column of each line) is decoded per job: when files come from more than one job,
+each job's files go to OUTDIR/<job name>/ and are checked against that job's own sha256 lines, so equal file names in different jobs no longer collide (brief 387c);
+a log of one job (or a zipped log with no job column) is written flat to OUTDIR as before. A file with no printed sha256
 is written and marked UNVERIFIED. Lines of the form `print: <name> skipped ...` (oversize files) are echoed as notes.
 Only a line that is exactly a marker opens a block, so the script text the log echoes is never mistaken for one.
 Standard library only; reads text, runs no model, study or test.
@@ -32,6 +35,12 @@ NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")        # a plain file name: t
 MAX_BYTES = 64 * 1024 * 1024                              # decompressed size limit per file
 
 
+def job_of(raw: bytes) -> str:
+    """The job name in the first tab column of a `gh run view --log` line ('' when the line has none)."""
+    line = raw.rstrip(b"\r")
+    return line.split(b"\t", 1)[0].decode("utf-8", "replace") if PREFIX.match(line) and b"\t" in line.split(b"Z", 1)[0] else ""
+
+
 def content(raw: bytes) -> bytes:
     line = raw.rstrip(b"\r")
     m = PREFIX.match(line)
@@ -40,35 +49,38 @@ def content(raw: bytes) -> bytes:
 
 
 def parse(log: bytes):
-    """Return (blocks, shas, notes, errors): blocks are (name, kind, payload); kind is 'tables' or 'file'."""
+    """Return (blocks, shas, notes, errors): blocks are (job, name, kind, payload); kind is 'tables' or 'file'; shas are keyed (job, name)."""
     blocks, shas, notes, errors = [], {}, [], []
     cur = None                                            # [name, kind, lines, glued]
+    job = ""
     for raw in log.split(b"\n"):
         line = content(raw)
         if cur is None:
+            job = job_of(raw)
+        if cur is None:
             m = F_BEGIN.match(line)
             if line == T_BEGIN:
-                cur = ["tables.md", "tables", [], b""]
+                cur = ["tables.md", "tables", [], job]
             elif m:
-                cur = [m.group(1).decode("utf-8", "replace"), "file", [], b""]
+                cur = [m.group(1).decode("utf-8", "replace"), "file", [], job]
             else:
                 s = SHA.match(line)
                 if s:
-                    shas[Path(s.group(2).decode("utf-8", "replace")).name] = s.group(1).decode()
+                    shas[(job, Path(s.group(2).decode("utf-8", "replace")).name)] = s.group(1).decode()
                 elif line.startswith(b"print: ") and b" skipped" in line:
                     notes.append(line.decode("utf-8", "replace"))
             continue
-        name, kind, lines, _ = cur
+        name, kind, lines, bjob = cur
         if kind == "tables":
             if T_END in line:                             # a file with no final newline glues the marker to its last line
                 head = line.split(T_END)[0]
-                blocks.append((name, kind, (lines, head)))
+                blocks.append((bjob, name, kind, (lines, head)))
                 cur = None
             else:
                 lines.append(line)
         else:
             if line == b"=====FILE-END " + name.encode() + b" =====":
-                blocks.append((name, kind, b"".join(lines)))
+                blocks.append((bjob, name, kind, b"".join(lines)))
                 cur = None
             elif F_BEGIN.match(line) or line == T_BEGIN:
                 errors.append(f"{name}: block not closed before the next marker")
@@ -111,20 +123,24 @@ def run(log: bytes, outdir: Path) -> int:
     if not blocks and not errors:
         print("FAIL no marked file in the log (was the run read with print: or read.yml?)", file=sys.stderr)
         return 1
-    for name, kind, payload in blocks:
+    jobs = {b[0] for b in blocks}
+    per_job = len(jobs) > 1
+    for job, name, kind, payload in blocks:
+        sub = outdir / re.sub(r"[^A-Za-z0-9._-]+", "_", job).strip("_.") if per_job and job else outdir
+        label = f"{sub.name}/{name}" if sub != outdir else name
         try:
             if not NAME.match(name) or ".." in name:
                 raise ValueError("not a plain file name")
-            sha = shas.get(name)
+            sha = shas.get((job, name))
             data = decode(name, kind, payload, sha)
         except (ValueError, zlib.error) as e:             # binascii.Error is a ValueError
-            print(f"FAIL {name}: {e}", file=sys.stderr)
+            print(f"FAIL {label}: {e}", file=sys.stderr)
             bad += 1
             continue
-        outdir.mkdir(parents=True, exist_ok=True)
-        (outdir / name).write_bytes(data)
+        sub.mkdir(parents=True, exist_ok=True)
+        (sub / name).write_bytes(data)
         status = "OK        " if sha else "UNVERIFIED"
-        print(f"{status} {name}  {len(data)} bytes  sha256 {hashlib.sha256(data).hexdigest()}")
+        print(f"{status} {label}  {len(data)} bytes  sha256 {hashlib.sha256(data).hexdigest()}")
     return 1 if bad else 0
 
 
