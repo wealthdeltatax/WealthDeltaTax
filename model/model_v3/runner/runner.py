@@ -288,6 +288,8 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None):
         raise RunnerError('promise_cover > 0 gates the replacement rule: it needs --fund waterfall with the replacement')
     if ctx.promise:
         kw['repl'] = {**kw['repl'], 'cover': ctx.promise['cover'], 'ahead': ctx.promise.get('k', 1)}
+    if (ctx.order or {}).get('council') is not None and 'repl' not in kw:
+        raise RunnerError('council_control gates the replacement rule: it needs --fund waterfall with the replacement')
     if (ctx.runit or ctx.lbound) and 'waterfall' not in kw:
         raise RunnerError('reserve_unit_gdp and l_bound need --fund waterfall')
     if ctx.fcap and ('waterfall' not in kw or ctx.fcap['use'] != 'rebate' and 'repl' not in kw):

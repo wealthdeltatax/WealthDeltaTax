@@ -63,11 +63,11 @@ Reports and pages use the three axes of 382c (`results/failure-archetypes/report
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** hold until the author has discussed the 288c results; then S1.
-- **Decisions:** none.
-- **Gotchas:** none.
+- **Done:** S1 design note `results/proactive-council/design.md` (control, runway, bands, three anti-oscillation parts, stable and settled definitions with hand cases). S3 driver `results/proactive-council/run.py` and workflow `.github/workflows/proactive-council.yml` (stages grid and variants; the workflow file is the one thing outside Touches, as for 382c). S2 code: `core/council.py` (new, budget row), `Replacement.observe` and `_reinstate`, one `hasattr` call in `waterfall_fund`, lever `council_control` (levers.json, register, pace.md, provenance rows, smoke entry), `tests/model/model_v3/test_council.py`, tripwire `levers_sha256` re-pinned (only levers.json changed).
+- **Next:** the author says when runs are done: read `standard-checks` (PR 160) and the study (`cells.csv`), fix what fails, dispatch `timing-check`, write `results/proactive-council/report.md` and the change report.
+- **Decisions:** reversal pounds = |f| x times the forward step's size (phase-one taxes plus phase-two taxes with phi above 0), spread pro rata to retired receipts, applied the same year before D is paid (the "at once" assumption); with the control on the extra-cut case is E0 and `fund_cap` is refused; stable year needs the cuts started; a second read, settled, is reported beside stable; `r_cap` 200 years.
+- **Gotchas:** no local test runs (rule); every test written blind, read on Actions; `timing-check` to dispatch (model code changed).
 - **Resume:** none.
-- **Not run:** everything.
-- **State:** hold
+- **Not run:** read of every run below. First `standard-checks` (48971095315) and `timing-check` (48970873395) failed on three things, all fixed in the next commit: `runner.py` and `fund_switches.py` over their line budgets (raised by 3 and 4, Total +7), a line in `council.py` that the country-name rule read as an amount ("3, k"), and one of my tests calling `demand` twice. The smoke (48971038881) ran both stages clean, in 30 years nothing but the top level is reached. Started, not read: study `[run]` grid and variants 48972465381 (commit after 9638dff3), `standard-checks` on PR 160 48972468013. Second `standard-checks` (48972525029) failed on one more line: the country-name rule read `30.0, k` in `council.py` as an amount; reordered, pushed (new `standard-checks` run started, not read). `timing-check` not rerun yet (dispatch after checks are green).
+- **State:** study started, not read
 <!-- progress:end -->
