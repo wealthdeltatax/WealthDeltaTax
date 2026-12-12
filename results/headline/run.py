@@ -370,6 +370,35 @@ def add_axes(path, x, levy, extra=()):
         w.writerows([r + [format(x, 'g'), levy] for r in body])
 
 
+SHARE_COLUMNS = ['political_failure_share', 'six_not_done_share', 'nine_not_done_share', 'government_draw_share', 'paths']
+
+
+def cell_shares(series, year):
+    """381c: the shares of a ribbon cell's paths, cumulative to `year`: political failure (the replaced revenue not raised in some year to date), the six not yet replaced, the nine not yet replaced, a government draw in some year to date; and the path count.
+    From the path records themselves (`political_failure` is a running total, `borrowing_on` a yearly flag), so a ranking of levers by failure is read from the file, not from a study."""
+    i = min(int(year), series['six_share'].shape[0]) - 1
+    return [float((series['political_failure'][i] > TOL).mean()), float((series['six_share'][i] < 1.0 - TOL).mean()), float((series['nine_share'][i] < 1.0 - TOL).mean()),
+            float(np.asarray(series['borrowing_on'], float)[:i + 1].max(axis=0).mean()), int(series['six_share'].shape[1])]
+
+
+def add_shares(path, series=None):
+    """Append the SHARE_COLUMNS to a ribbons.csv fragment, after x and levy (381c). A row with a year gets the shares to that year, a row without one (the time rows) the shares at the horizon; a skipped cell, or no series, gets blanks."""
+    rows = list(csv.reader(open(path, encoding='utf-8', newline='')))
+    hdr, body = rows[0], rows[1:]
+    iy, im = hdr.index('year'), hdr.index('metric')
+    out = []
+    for r in body:
+        if series is None or r[im] == 'skipped':
+            out.append(r + [''] * len(SHARE_COLUMNS))
+        else:
+            v = cell_shares(series, r[iy] if r[iy] else series['six_share'].shape[0])
+            out.append(r + [fr.num(z, False) if k < 4 else str(z) for k, z in enumerate(v)])
+    with open(path, 'w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f, lineterminator='\n')
+        w.writerow(hdr + SHARE_COLUMNS)
+        w.writerows(out)
+
+
 def ribbon_extra(meta, sit, lever, value, series):
     """The borrowing share (paths with a draw to date) and the peak borrowing (% of GDP a year, to date) across a ribbon cell, as ribbons.csv rows, at the contract's years."""
     sg = fr.sign_of(value)
@@ -401,6 +430,7 @@ def job(item):
             d = Path(ARGS.out) / 'frag' / f'{idx:05d}'
             fr.write_ribbons(d, META, [dict(situation=c['sit'], lever=lever, value=value, **cl)])
             add_axes(d / 'ribbons.csv', x, c['levy'], ribbon_extra(META, c['sit'], lever, value, cl['series']))
+            add_shares(d / 'ribbons.csv', cl['series'])
             res = x
         else:
             c, label, end_label = payload
@@ -718,6 +748,7 @@ def finalize(dirs, out):
     if rib:
         fr.write_ribbons(out / 'skip', META, rib, effects=(), final=fin)
         add_axes(out / 'skip' / 'ribbons.csv', REF_X, REF_LEVY)
+        add_shares(out / 'skip' / 'ribbons.csv')
         frag.append(out / 'skip' / 'ribbons.csv')
     lines = [ln for f in frag for ln in f.read_text(encoding='utf-8').splitlines(True)[1:]]
     header = frag[0].read_text(encoding='utf-8').splitlines(True)[0]
@@ -734,11 +765,13 @@ def finalize(dirs, out):
     got = fr.read(out, ('point.json', 'fan.csv', 'ribbons.csv', 'cube.csv', 'levers.csv'))
     got2 = fr.read(second, ('point.json',))
     readback = {nm: sum(1 for _ in csv.DictReader(open(out / nm, encoding='utf-8'))) for nm in ('m17.csv', 'm2_reading.csv', 'flows.csv', 'completion.csv', 'shortfall_fan.csv')}
+    rib_rows = list(csv.DictReader(open(out / 'ribbons.csv', encoding='utf-8')))
+    shares_ok = bool(rib_rows) and all(c in rib_rows[0] for c in SHARE_COLUMNS) and all(all(r[c] != '' for c in SHARE_COLUMNS) for r in rib_rows if r['metric'] != 'skipped') and all(0.0 <= float(r[c]) <= 1.0 for r in rib_rows if r['metric'] != 'skipped' for c in SHARE_COLUMNS[:4])      # 381c
     axes_ok = all({'x', 'levy'} <= set(csv.DictReader(open(out / nm, encoding='utf-8')).fieldnames) for nm in ('fan.csv', 'ribbons.csv', 'cube.csv'))
     ok_direct = all(v < 1e-6 for dd in direct.values() for v in dd.values()) if DRY else None
     cases_expected = len(SITS) * len(xs) * len(levies)
     acceptance = dict(parts=n, cases_expected=cases_expected, cases_found=len(head), flow_identities_failed=bad_ident, flow_identity_cases=len(idents), second_point_read_back=bool(got2['point.json']['coordinates']), contract_files_read_back=sorted(got),
-                      extra_files_rows=readback, identities=idents, axes_x_and_levy_in_fan_ribbons_cube=axes_ok, dry_equals_direct_max_abs_diff=direct if DRY else 'not run in the full mode', dry_equals_direct=ok_direct)
+                      extra_files_rows=readback, identities=idents, axes_x_and_levy_in_fan_ribbons_cube=axes_ok, ribbon_share_columns_read_back=shares_ok, ribbon_rows_read_back=len(rib_rows), dry_equals_direct_max_abs_diff=direct if DRY else 'not run in the full mode', dry_equals_direct=ok_direct)
     info = dict(META, mode=ARGS.mode, parts=n, part_jobs=[p['jobs'] for p in sorted(parts, key=lambda p: p['part'])], part_wall_s=[p['wall_s'] for p in sorted(parts, key=lambda p: p['part'])], jobs=sum(p['jobs'] for p in parts),
                 rows={nm: len(v) for nm, v in got.items() if nm != 'point.json'}, acceptance=acceptance, gaps={k: not v for k, v in GAPS.items()}, skipped=sorted({r['lever'] for r in rib}), sha256={f: hashlib.sha256((out / f).read_bytes()).hexdigest() for f in files},
                 plan_of_the_full_run=plan(max(n, 4)),
@@ -753,7 +786,7 @@ def finalize(dirs, out):
     if failed:
         print('FAILED cells (reported, not hidden):', failed, flush=True)
     print('lost effect signs:', lost, flush=True)
-    bad = lost or bad_ident or not axes_ok or (DRY and (not ok_direct or set(direct) != set(SITS))) or not all(readback.values()) or len(head) != cases_expected
+    bad = lost or bad_ident or not axes_ok or not shares_ok or (DRY and (not ok_direct or set(direct) != set(SITS))) or not all(readback.values()) or len(head) != cases_expected
     sys.exit(0 if not bad else 1)
 
 
