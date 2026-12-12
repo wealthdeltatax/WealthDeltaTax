@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import numpy as np
 
-COUNCIL = dict(levels=5, r_low=10.0, r_high=30.0, k=3, lag=0, ewma=1, dead=0.0, step=None, dwell=0, r_cap=200.0)
+COUNCIL = dict(k=3, levels=5, r_low=10.0, r_high=30.0, lag=0, ewma=1, dead=0.0, step=None, dwell=0, r_cap=200.0)
 TOL = 1e-9
 
 
