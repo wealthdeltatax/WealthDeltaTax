@@ -45,5 +45,6 @@ This is the last brief on your list tonight. When it is finished (PR open, check
 - **Gotchas:** the cost in design.md is a formula until the scenario list is fixed; a 14-scenario rule at 300 paths is 4.2 weight, so the search needs about eight parts or a base-case screen.
 - **Resume:** branch `code/400-council-search`; read the 399c report and design first.
 - **Not run:** everything but the reading.
-- **State:** hold (blocked by 399c; design note pushed)
+- **State:** hold (blocked by 399c; design note pushed; `standard-checks` on PR 182, run 49034888668, read: green)
+- **What I would do next:** once 399c merges, read its report and design, fill the TBD(399c) parts of design.md, write the driver on 385c's `path_features`, run the identity, and put the cost table to the guru; if 399c's rule space has more than about eight parameters, run the base-case screen first.
 <!-- progress:end -->
