@@ -8,7 +8,7 @@ Point: 10,000 paths of seed 20261118 in chunks (`--chunk`, 1,000 by default; 5,0
 Each lever is swept one at a time on both sides where it has two; a lever whose wiring is not merged or not built in a study driver is written as a skipped cell with its reason (a labelled gap, never a silent default).
 Levers read from the merged model by name: `line_growth` (338c) and `promise_regime` (339c) are looked up in levers.json; when absent the point records the gap.
 Outputs: point.json fan.csv ribbons.csv cube.csv levers.csv (the contract), headline.json (the per-path aggregates the table reads), run-info.json (chunking, wall time, digests; not compared across chunkings)."""
-import sys, os, re, csv, json, time, hashlib, argparse, importlib.util, subprocess, multiprocessing as mp
+import sys, os, re, csv, json, shutil, time, hashlib, argparse, importlib.util, subprocess, multiprocessing as mp
 from dataclasses import replace
 from pathlib import Path
 
