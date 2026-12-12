@@ -57,7 +57,7 @@ None.
 - **Gotchas:** ribbon fund_cap `replace` rows complete in 11 to 17 years because the fund drains: shown as the file gives them, with the lever label "cap fails at every setting tested (361c)". Page data is 368 KB.
 - **Resume:** the check run.
 - **Not run:** locally only `build.py`, the docs check, the lane plan check and the tripwire; the test file and headless check run on Actions.
-- **State:** S3 check run 48956137222 failed on two tests (fixed: tier labels read from the data, the old-tab test reads the code only); second check failed only on the phone page width of the lever select (fixed with max-width); third check started, not read
+- **State:** S3 done; check run 48956137222 failed on two tests (fixed: tier labels read from the data, the old-tab test reads the code only); second check failed only on the phone page width of the lever select (fixed with max-width); third check (run 48971065827) green: build is the committed page, 13 tests pass, headless check passes
 <!-- progress:end -->
 
 ## Change report
@@ -74,10 +74,10 @@ Change report (S3)
 - Files changed: `results/dashboard/build.py` (reads run 8 severity, completion, fan, ribbons, predictions), `index.html`, `glossary.json` (censored), `check_headless.py` (new sources), `slim.py` and `data/*.csv` (slim copies of run 8 files), `tests/project/tools/test_dashboard_build.py`
 - What is different now: Completion is the run's own cumulative curves; Shortfall shows first breach, largest gap, expected shortfall and the fan; the lever ribbons and the predictions table are on the page; no "needs 288c" text remains
 - New or changed interfaces: none (the page, the workflow and the test keep their shape)
-- Acceptance criteria: every number equals its cell (tests and headless compare, started, not read); no deleted view (test); page 368 KB under the S2 limit of 1 MB; headless both schemes, phone and desktop, every view (started, not read); the page says it is a map, not a forecast (banner unchanged)
+- Acceptance criteria: every number equals its cell (tests and headless compare, started, not read); no deleted view (test); page 368 KB under the S2 limit of 1 MB; headless both schemes, phone and desktop, every view (run 48971065827, green); the page says it is a map, not a forecast (banner unchanged)
 - Deviations from the brief: lever ribbons use median years of completion, not failure share (no share column in the committed ribbons); screenshots not committed (download blocked)
 - Risks / follow-ups: ribbons and completion are slim copies of a results-branch file; if run 8 is re-run, rerun `slim.py`
 - Instruction friction: none
-- Verification: `check_agent_docs.py` rc 0, lane plan check rc 0, tripwire PASS, `build.py` rebuilt, JS parsed by node; dashboard check started by the `[run]` commit, not read
+- Verification: `check_agent_docs.py` rc 0, lane plan check rc 0, tripwire PASS, `build.py` rebuilt, JS parsed by node; dashboard check run 48971065827 green (rebuild, 13 tests, headless desktop and phone, light and dark)
 - Overview sections likely needing an update: none
 - Commit / branch: `code/373-dashboard-s3`
