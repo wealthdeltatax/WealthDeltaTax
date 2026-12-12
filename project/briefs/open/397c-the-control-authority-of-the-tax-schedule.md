@@ -48,7 +48,7 @@ Rules for the run of work: (1) If the next brief's Needs are not merged yet, sta
 - **Done:** S1: `knots_function` (`core/schedule.py`) and the one runner line, tests S6 to S9, driver `results/schedule-authority/run.py` (172 units), caller `.github/workflows/schedule-authority.yml`, `results/schedule-authority/grid.md`. Smoke run 49031876799 (green) and identity run 49032062114 (green; read: default equals 288c's cell, flat knots equal the logistic with tau_m = tau_0, M2 over 60 years equals the full horizon; all true at 1,000 paths). PR 179.
 - **Next:** the guru approves or changes the grid (grid.md, "For the guru to decide": seeds, the 75% line per cell, ramp and flat levels); then S2 (`[run]` part 0 first as the timing run, then `[run-rest]`), `results/schedule-authority/report.md`.
 - **Decisions:** the stored 294c solves are not needed (the council core takes `spec`); pace x is not re-solved per cell (x 10; the 75% line is an option in grid.md); the curve family is a driver setting, not a lever (levers.json, tripwire, architecture rows untouched).
-- **Gotchas:** nothing was run locally (AGENTS.md); `runner.py` is 491 of 492 lines, so the knots switch replaced the one line. `standard-checks` on PR 179: started, not read.
+- **Gotchas:** nothing was run locally (AGENTS.md); `runner.py` is 491 of 492 lines, so the knots switch replaced the one line. `standard-checks` on PR 179 (run 49032346700): read, green.
 - **Resume:** branch `code/397-schedule-authority`; after the approval edit `units()` and `--list` the plan, then push with `[run]`.
 - **Not run:** S2.
 - **State:** review (S1 waits for the guru's approval of the grid)
@@ -62,7 +62,7 @@ Rules for the run of work: (1) If the next brief's Needs are not merged yet, sta
 - Deviations from the brief: the curve family is not a lever (no `levers.json` change), so the tripwire and register are untouched; the pace x is not solved per cell (x 10; the 75% line is an open decision in grid.md).
 - Risks / follow-ups: a matched scale s above the cap is listed, not run; M2 at 200 paths for the solve against 1,000 in the cell differs by sampling (both are written).
 - Instruction friction: none.
-- Verification: smoke 49031876799 and identity 49032062114 read, green; docs checks rc 0; the new unit tests and `standard-checks` on PR 179 started, not read.
+- Verification: smoke 49031876799 and identity 49032062114 read, green; docs checks rc 0; `standard-checks` on PR 179 (run 49032346700, including the new unit tests S6 to S9): read, green.
 - Overview sections likely needing an update: none.
 - Commit / branch: `code/397-schedule-authority`.
-- Verdict: NEEDS THE AUTHOR (the grid awaits the guru's approval; the code is READY TO MERGE if the checks are green).
+- Verdict: NEEDS THE AUTHOR (the grid awaits the guru's approval); the code and checks are green.
