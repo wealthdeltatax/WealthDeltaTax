@@ -51,10 +51,10 @@ Rules for the run of work: (1) If the next brief's Needs are not merged yet, sta
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** S1 design note; S2 the `controlled` threshold path (`core/threshold.py`, runner passes `_controlled`, watch mode in `council.py`/`replacement.py`/`fund_switches.py`), `levers.json`, register, `pace.md`, `lever_smoke.json`, tests, budgets, tripwire re-pin; local rough runs of the lever pass.
-- **Next:** S2 PR checks and timing-check; then S3 the study over the 385c reference cells
+- **Next:** S3: read the study (core and variants, run started by the [run] commit), write report.md and tables.md, change report
 - **Decisions:** two-way per the author's ruling; defaults are assumptions (bands 20/40, ladder 4 to 0.5, 6 steps); `runner.py` is outside the brief's Touches and is needed for the passes.
 - **Gotchas:** the threshold of year t reads runway through year t-1; cost is passes times a run; the study hooks (`results/headline/run.py`) inherit `Replacement`, so `r['repl']['runway']` reaches the passes.
 - **Resume:** none.
-- **Not run:** the model suite, timing-check, the study.
+- **Not run:** the study at full size (started); smoke of the driver passed (50 paths, 30 years).
 - **State:** working
 <!-- progress:end -->
