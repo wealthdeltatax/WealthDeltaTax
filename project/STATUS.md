@@ -10,12 +10,12 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | free |  |
+| Agent 2 | 388c (The headline printers and pages on the thr…) |  |
 | Agent 3 | 383c (Why L reaches 1,000% of GDP, and what a fu…) | 385c |
-| Agent 4 | 378c (The same instrument on the current income…) |  |
+| Agent 4 | free |  |
 | Agent 5 | free |  |
 | Agent 6 | 386c (The threshold as a second control for the…) |  |
-| OpenAI agent (notes only) | free |  |
+| OpenAI agent (notes only) | 395r (Re-read the sources behind the data and li…) |  |
 <!-- agents:end -->
 
 Six agents only. Agents change skill with the brief. Next housekeeping (author, 2026-11-24): the reorganisation, seven briefs (009c, 044c, 160c to 164c), 009c starts now (057c is paused), the 044c inventory after 009c. **Budget rule:** `model/model_v3/runner/arm.py` is at 329 of 330 lines, so new scenario-switch code goes in the new `model/model_v3/runner/switches.py` (budget 200); briefs 135c, 138c, 139c, 147c and 148c say so.
@@ -28,6 +28,9 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-12: 391c ruled (release by replacement); briefs 394c, 395r (provenance) and 396c (flow-limited fund rule, held) written.
+- 2026-12-12: briefs 388c to 393w written for run 9 (printers, pack rebase, wealth gap, fund-size cap, run 9, paper rewrite).
+- 2026-12-12: PR 173 merged; 378c retired (real series headline, old vintage the sensitivity). PR 174 (383c S3) conflict resolved, waiting on checks.
 - 2026-12-12: PRs 170, 172, 171 merged; 364c, 370c, 387c retired; 383c and 386c released; 378c S4 (rerun on the real series).
 - 2026-12-12: PR 169 (370c S1) and PR 167 (378c S2) merged; PR 170 (364c report) conflict resolved, waiting on checks.
 - 2026-12-12: author rulings: 378c real series headline; 379c retired; 386c threshold reversible; map colour selectable.

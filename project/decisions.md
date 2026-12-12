@@ -2,6 +2,15 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-12 (night, 4): 391c ruled; provenance and flow-limited briefs
+The author ruled 391c: fund above the cap is released as faster replacement, and the proactive council's rules still apply on top (a reversal wins over a cap release in the same year, guru default, tested in S1). Briefs written: 394c (the provenance table's generator committed, the 95 sourceless rows tagged, the 39 not-evidenced rows ranked by what they move), 395r (re-read the sources behind the 141 data and 75 literature rows; OpenAI notes), 396c (a flow-limited fund rule, held after 391c is read; a design decision for the author).
+
+## 2026-12-12 (night, 3): run 9 planned; briefs 388c to 393w
+The next full run (392c, held) covers the rebased pack, the threshold start and lowering-pace axis (385c), the proactive council (364c), the reversible threshold control (386c), the fund-size cap (391c) and the three failure axes. Briefs written: 388c (printers on the three axes, agent 2), 389c (rebase the pack to the real 30.958% series), 390c (why household wealth is 5.65 x GDP, not 6.14), 391c (a fund-size cap as a council rule, caps 0.5 to 5 x GDP, held on the author's ruling of what the excess does), 392c (run 9, held), 393w (paper rewrite, held on run 9). 383c already answered why L grows (return compounding), so 391c tests a limiting rule and does not repeat it. 385c sweeps the open-loop threshold starts and lowering paces; 386c holds the reversible control.
+
+## 2026-12-12 (night, 2): 378c retired
+PR 173 merged: the paired comparator rerun on the real 30.958% series (run 49003525254) is the headline; run 48979981730 (old 31.46%) is the labelled sensitivity. The vintage moves no conclusion: across 216 nine-tax no-shock cells the median largest gap differs by at most 0.39 pp of GDP and the run share by at most 2.5 points. The WDT relief is re-sized at the same retirement pace, not re-solved (a stated approximation). The pack vintage rebase is left for the next headline refresh.
+
 ## 2026-12-12 (night): 364c, 370c and 387c retired; 383c and 386c released
 PRs 170, 172 and 171 merged. 364c: the proactive council study (no setting chosen): failure falls to at most 1.4% at lag 3 in all 24 cells against up to 82% unreactive; at (a) x 20 and x 30 a third to two thirds of reversing paths have not settled by year 300; dwell of 5 years halves level changes. 370c: the headline run writes `paths.csv` with the three failure axes at the reference point and labels the old flags as diagnostics; its printers are unrun until the next headline run. 387c: `decode_read.py` per job, `timing-check` in its own concurrency group, a numerics line from the shared workflow, a peak-memory line. 383c (S3 addendum) and 386c (threshold as second control, reversible) are ready. 378c stays open: the author asked for a rerun at the real 30.96% series.
 
