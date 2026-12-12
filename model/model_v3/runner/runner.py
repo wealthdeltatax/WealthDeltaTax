@@ -250,6 +250,8 @@ def core_run(ctx, theta, spec, g, gdp_g, full=False, tweak=None):
     """317c: ctx.thr 'triggered' is a fixed point: pass 0 walks the staircase calendar, each next pass sets every path's levels from the last pass's share of the six replaced and fund over liabilities (ths.levels) and walks again, until no
     level moves or `max_passes` (raw.thr: k, wait, passes, unsettled). Anything else is one pass, exactly as before."""
     s = ctx.thr
+    if s and s.get('path') == 'controlled':
+        return _controlled(ctx, theta, spec, g, gdp_g, full, tweak, ths.control(s))
     if not s or s.get('path') != 'triggered':
         return _core_pass(ctx, theta, spec, g, gdp_g, full, tweak)
     k = None
@@ -262,6 +264,24 @@ def core_run(ctx, theta, spec, g, gdp_g, full=False, tweak=None):
         k2, wait = ths.levels(s, rp['phi_six'], np.where(due > 1e-9, f['stock'] / np.maximum(due, 1e-9), np.inf))
         moved = (k2 != (ths.phase_levels(k2.shape[0], s) if k is None else k)).any(axis=0)
         object.__setattr__(raw, 'thr', dict(k=k2, wait=wait, passes=n, unsettled=moved))        # (Raw is frozen)
+        if not moved.any():
+            return raw
+        k = k2
+    return raw
+
+
+def _controlled(ctx, theta, spec, g, gdp_g, full, tweak, c):
+    """386c: the council's threshold control is a fixed point like 317c's: pass 0 holds the start level, each next pass sets every path's levels from the last pass's observed runway (ths.control_levels: the level of a year reads the years before it) and walks again, until no
+    level moves or `max_passes` (raw.thr: k, pending, passes, unsettled, started)."""
+    k = None
+    for n in range(1, c['max_passes'] + 1):
+        raw = _core_pass(ctx, theta, spec, g, gdp_g, full, tweak, {**c, 'k': k})
+        rp = raw.r.get('repl')
+        if rp is None or 'runway' not in rp:
+            raise ValueError("threshold_path 'controlled' needs the waterfall fund and a replacement rule (--fund waterfall --replacement ...)")
+        k2, pending = ths.control_levels(rp['runway'], rp['started'], c)
+        moved = (k2 != (np.full_like(k2, ths.start_level(c)) if k is None else k)).any(axis=0)
+        object.__setattr__(raw, 'thr', dict(k=k2, pending=pending, passes=n, unsettled=moved, started=rp['started']))
         if not moved.any():
             return raw
         k = k2

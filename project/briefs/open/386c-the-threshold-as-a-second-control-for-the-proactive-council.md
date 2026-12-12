@@ -50,11 +50,11 @@ Rules for the run of work: (1) If the next brief's Needs are not merged yet, sta
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 design note `results/proactive-council-threshold/design.md` (two-way control on the 317c ladder, one-way as `raise: false`, hand cases, fixed-point passes, political asymmetry).
-- **Next:** S2: the lever (`threshold_path` path `controlled`), runner passes, spec, tests, tripwire re-pin
-- **Decisions:** two-way per the author's ruling of 2026-12-12; defaults in the note are assumptions (bands 20/40, ladder 4 to 0.5, n 6).
-- **Gotchas:** the threshold of year t can read only runway through year t-1 (the walk precedes the waterfall); cost is passes times a run.
+- **Done:** S1 design note; S2 the `controlled` threshold path (`core/threshold.py`, runner passes `_controlled`, watch mode in `council.py`/`replacement.py`/`fund_switches.py`), `levers.json`, register, `pace.md`, `lever_smoke.json`, tests, budgets, tripwire re-pin; local rough runs of the lever pass.
+- **Next:** S2 PR checks and timing-check; then S3 the study over the 385c reference cells
+- **Decisions:** two-way per the author's ruling; defaults are assumptions (bands 20/40, ladder 4 to 0.5, 6 steps); `runner.py` is outside the brief's Touches and is needed for the passes.
+- **Gotchas:** the threshold of year t reads runway through year t-1; cost is passes times a run; the study hooks (`results/headline/run.py`) inherit `Replacement`, so `r['repl']['runway']` reaches the passes.
 - **Resume:** none.
-- **Not run:** everything but `check_agent_docs.py`.
+- **Not run:** the model suite, timing-check, the study.
 - **State:** working
 <!-- progress:end -->
