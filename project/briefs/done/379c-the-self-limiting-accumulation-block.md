@@ -1,6 +1,6 @@
 # 379: The accumulation and price block (does the tax erode its own base?)
 
-- **Status:** hold; 342c's bracket is read (the failure map moves modestly, not in kind, at a small signed range); the author decides whether a larger stress or the block is wanted
+- **Status:** done; 342c's bracket is read (the failure map moves modestly, not in kind, at a small signed range); the author decides whether a larger stress or the block is wanted
 - **Agent:** none
 - **Needs:** none
 - **Length:** 3
@@ -44,5 +44,8 @@ The gate is answered by 342c (run 48978048272, point x10 N1): situation (a) ever
 - **Gotchas:** none.
 - **Resume:** none.
 - **Not run:** everything.
-- **State:** hold
+- **State:** done
 <!-- progress:end -->
+
+## Closed 2026-12-12
+The author ruled the 342c bracket is enough; no larger stress run.

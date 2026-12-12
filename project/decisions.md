@@ -2,6 +2,9 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-12 (evening): four author rulings
+378c S2 headline basis is the real 30.96% series (old 31.46% the sensitivity). 379c retired: the 342c bracket is enough, no larger stress. 386c: the exemption threshold is reversible (lowered and raised again). Dashboard map colour is user-selectable among the three failure axes.
+
 ## 2026-12-12 (late): friction log triaged; guides edited; 387c written
 The guides now carry what two or more entries asked for: decode a multi-job log per job, the full-size part rule (chunk 1000, three workers, fresh process, checkpoint one part, memory line), run-appearance delay, the conventions path, and a Touches checklist in the brief template. Nine entries moved to the archive; four stay open. The remaining tool gaps (decode per job, timing-check group, numerics path, memory line) are brief 387c. The 211c skills re-upload stays an author to-do.
 

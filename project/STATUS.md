@@ -28,6 +28,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-12: author rulings: 378c real series headline; 379c retired; 386c threshold reversible; map colour selectable.
 - 2026-12-12: friction log triaged (nine entries archived, guides edited: agent-code, brief-template); 387c written for the remaining tool gaps.
 - 2026-12-12: 342c (PRs 162, 166, 168) merged and retired: a small signed effects bracket moves (a) failure by -2.6 and +1.9 points and not in kind; 379c's gate answered.
 - 2026-12-12: PRs 160 (364c design note and `council_control` lever), 165 (378c real-series inputs) and 166 (342c bracket sheets) merged; those briefs stay open for their runs.

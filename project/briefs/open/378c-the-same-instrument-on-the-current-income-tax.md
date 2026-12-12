@@ -38,6 +38,9 @@ The yardstick: the real current system (settled by the author, 2026-12-11).
 ## Guru ruling and instructions (2026-12-12, after PR 165 merged)
 S1 is merged (PR 165). **Ruling on the vintage (option b, provisional; the author may overturn):** run the pair on the pack's old vintage (31.46% for the nine, as run 8, 364c, 385c and 342c do) and show the real series of `inputs-real.csv` as a labelled sensitivity (the 0.5 pp of GDP shift), so the pair stays comparable with run 8; no pack change now. Rebasing the pack (option a) or adding a second basis (option c) is a separate decision at the next headline refresh, with a bridge saying how the numbers move. Do not mix the cash-basis pack with OBR national-accounts series in one line. S2: the paired run and tables, the income-tax base erosion measured, using the ranges of OA-20261212-02 for the responses; start after the 342c bracket is read if the responses are taken from it, otherwise on the evidence ranges alone and say which.
 
+## Author ruling 2026-12-12 (vintage)
+The author rules the real 30.96% series is the headline basis for S2; the old-vintage 31.46% pair becomes the sensitivity. If S2 is already run the other way, rerun the pair on the real series (or, if the run is the costly part, report both and mark which is headline) and say so in the progress block.
+
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** S1 (PR 165) and S2. Run 48979981730 (`--ranges real`) read: decoded from the log, sha256 OK; files in `results/current-system-comparator/run-48979981730/`; report `report-378.md` (the wealth-reach measure, the paired comparison at the real ranges, the real vintage as a computed sensitivity, limits). The first run of this stage (48978219136) failed only in the drift section (fixed).
