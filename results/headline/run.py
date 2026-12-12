@@ -17,7 +17,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--mode', choices=('dry', 'full'), required=True)
 ap.add_argument('--confirm-full', default='')
 ap.add_argument('--workers', type=int, default=1)
-ap.add_argument('--chunk', type=int, default=1000)
+ap.add_argument('--chunk', type=int, default=None, help='paths a point chunk (default 1000; the dry run 25)')
 ap.add_argument('--run', default='')
 ap.add_argument('--grid-paths', type=int, default=0, help='paths of each grid case other than the reference (x 10, N1); 0: the same as the reference')
 ap.add_argument('--out', default='out')
@@ -74,7 +74,7 @@ WINDOWS = ((1, 30), (31, 100), (101, 300))                           # M2 window
 H = 30 if DRY else 300
 SEEDS = (20261118,) if DRY else (20261118, 20261125, 20261201)
 POINT_N = 50 if DRY else 10_000
-CHUNK = 25 if DRY else ARGS.chunk
+CHUNK = ARGS.chunk or (25 if DRY else 1000)
 CELL_N = 50 if DRY else 1_000
 SLICE = 50
 DONE_YEARS = (25, 50, 75, 100, 150, 200, 300)
@@ -177,6 +177,17 @@ def run_cell(c, seed, a, b):
         object.__setattr__(ctx0, 'lines', 'persons')
 
 
+FLOW_SCALE = 80                                                                                 # a flow is summed as an integer count of 2^-80 (exact for any float64 above 1e-24, far below the 12 printed digits)
+
+
+def exact_totals(a):
+    """380c: per-year totals over the paths of a (T, P) array as exact Python integers (units of 2^-80), so the mean over any chunking of the same paths is the same number: integer addition has no order. ``None`` marks non-finite input."""
+    y = np.ldexp(np.asarray(a, float), FLOW_SCALE)                                               # exact: a multiplication by a power of two
+    if not np.isfinite(y).all():
+        raise ValueError('a flow is not finite')
+    return [sum(map(int, row)) for row in y.tolist()]
+
+
 def flows(f, gdp, m1a, m1b, seed_pct):
     """The fund's per-year flows in % of GDP, their means over the paths, and the identities (max absolute residual, % of GDP; 0 is exact): refunds (due = paid by S, by L, by the government, unpaid), the government's claim (debt in = debt before + draw -
     repaid) and costs (due less grant plus the unpaid before = paid, claimed from the government, unpaid after). The year's gross receipts are not returned by the model, but are M1a and M1b (net WDT and the levy, % of GDP) plus the gross refund claim
@@ -211,7 +222,7 @@ def flows(f, gdp, m1a, m1b, seed_pct):
     names = dict(receipts=rec, returns=ret, refunds_paid_by_fund=g('paidS') + g('paidL'), carried_refunds_paid=g('carried_paid'), refunds_paid_by_government=draw, costs_paid=g('cost_paid'), government_grant=g('gov_grant'),
                  replacement_paid=g('repl_paid'), release=g('release'), cap_cut=g('cap_cut') if 'cap_cut' in f else z, rebate=g('rebate') if 'rebate' in f else z, government_claim_repaid=rep,
                  planned_draw_implied=planned, planned_draw_recorded_L_part=g('dL_plan'), closing_stock=stock, government_claim_outstanding=debt)
-    return {k: pct(v).mean(axis=1) for k, v in names.items()}, ident
+    return {k: exact_totals(pct(v)) for k, v in names.items()}, ident
 
 
 def extract(c, raw, hk, ctx0, th2, full=True):
@@ -457,7 +468,7 @@ POINT_WEIGHT = 1.17          # a 1,000-path point chunk took about 65 s on Actio
 def settings(dry):
     """The size of a run, in one place: the dry run and the full run, and the full run's plan printed by the dry run."""
     return dict(dry=dry, xs=(10.0, 30.0) if dry else (5.0, 10.0, 20.0, 30.0), levies=('N1', 'constant') if dry else ('N1', 'N2', 'N3', 'constant'), seeds=(20261118,) if dry else (20261118, 20261125, 20261201),
-                point_n=50 if dry else 10_000, chunk=25 if dry else ARGS.chunk, cell_n=50 if dry else 1_000, grid_n=50 if dry else (ARGS.grid_paths or 10_000), ends=(150_000.0, 300_000.0) if dry else (75_000.0, 150_000.0, 300_000.0))
+                point_n=50 if dry else 10_000, chunk=CHUNK, cell_n=50 if dry else 1_000, grid_n=50 if dry else (ARGS.grid_paths or 10_000), ends=(150_000.0, 300_000.0) if dry else (75_000.0, 150_000.0, 300_000.0))
 
 
 def make_jobs(S):
@@ -611,9 +622,10 @@ def run_part():
             q = np.nanpercentile(v, (10, 50, 90)) if np.isfinite(v).any() else (np.nan,) * 3
             m2rows += [[*base_[:3], sit, xs_, lev, kk[0], kk[2], kk[1], *(fr.num(z, False) for z in q), 'net effective rate by wealth band, percent a year, across paths: M2 in % of wealth; the readings marked cash-flow are M2b in % of income; in life and with death are two readings, never shown unlabelled']]
         if all(isinstance(p['flows'], dict) for p in pts):
-            w = np.array([p['P'] for p in pts], float)
+            n_paths = sum(int(p['P']) for p in pts)
             for name in pts[0]['flows']:
-                vv = sum(wi * p['flows'][name] for wi, p in zip(w, pts)) / w.sum()
+                tot = [sum(p['flows'][name][t] for p in pts) for t in range(len(pts[0]['flows'][name]))]                 # 380c: integer totals, so the chunking cannot move a digit
+                vv = [z / (2 ** FLOW_SCALE * n_paths) for z in tot]                                                     # int over int: correctly rounded
                 flowrows += [[*base_[:3], sit, xs_, lev, t + 1, name, fr.num(vv[t], False)] for t in range(len(vv))]
             idents[key] = {kk: max(p['ident'][kk] for p in pts) for kk in pts[0]['ident']}
         else:
