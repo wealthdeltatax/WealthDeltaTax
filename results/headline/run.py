@@ -354,6 +354,41 @@ def axes(s, t):
                 note='shares of all paths; severity and persistence are among breaching paths (the rest never breach); runway is the lowest from year 50; the horizon censors spells that start late')
 
 
+PATH_HDR = ['run', 'brief', 'commit', 'situation', 'x', 'levy', 'path', 'first_breach_year', 'years_in_breach', 'longest_spell_years', 'max_gap_pct_gdp', 'lowest_runway_from_year_50',
+            'diag_political_failure_1e9', 'diag_unpaid_refund_1e9', 'diag_six_not_by_horizon', 'diag_nine_not_by_horizon', 'label']
+PATH_LABEL = ('370c, the three axes of 382c, one row a path of the reference point (seed 20261118, paths in the order of the draw): a breach year has the replaced revenue not raised above 0.01% of GDP; first_breach_year 0, years_in_breach 0 and max_gap_pct_gdp at or under 0.01 mean no breach, '
+              'censored at the horizon (300 years); lowest_runway_from_year_50 is in years, 999 no structural gap; the diag_ columns are the retired flags (any year above 1e-9 of GDP, or a completion not reached by the horizon): numerical diagnostics, not material, kept for comparison with earlier runs')
+DIAG_LABEL = ('political_failure_share, fund_failure and nine_never_share are retired flags at 1e-9 of GDP, or completion not reached by the horizon: numerical diagnostics, not material; read severity, persistence and runway (paths.csv, headline.json axes)')
+
+
+def path_axes(s, t):
+    """370c: the per-path values behind `axes` (the same breach rule: unmet replaced revenue above 0.01% of GDP in a year, censored at the horizon): the first breach year (0: none), years in breach, the longest spell, the maximum gap (% of GDP) and the lowest runway from year 50, one value a path."""
+    g = np.asarray(s['shortfall_pct_gdp'], float)
+    br = g > 0.01
+    nb = br.sum(axis=0)
+    return dict(first_breach_year=np.where(nb > 0, br.argmax(axis=0) + 1, 0), years_in_breach=nb, longest_spell_years=_spell(br), max_gap_pct_gdp=g.max(axis=0), lowest_runway_from_year_50=np.asarray(t['minrw50'], float))
+
+
+def path_rows(meta, sit, x, lev, s, t):
+    """370c: the rows of paths.csv for one case: the per-path axes values, then the retired flags as labelled diagnostics."""
+    a = path_axes(s, t)
+    pf, up = np.asarray(s['political_failure'])[-1] > TOL, np.asarray(s['refund_peak'])[-1] > TOL
+    six, nine = ~np.isfinite(np.asarray(t['six'], float)), ~np.isfinite(np.asarray(t['nine'], float))
+    return [[meta['run'], meta['brief'], meta['commit'], sit, format(x, 'g'), lev, i, int(a['first_breach_year'][i]), int(a['years_in_breach'][i]), format(float(a['longest_spell_years'][i]), '.0f'), fr.num(a['max_gap_pct_gdp'][i], False),
+             fr.num(a['lowest_runway_from_year_50'][i], False), int(pf[i]), int(up[i]), int(six[i]), int(nine[i]), PATH_LABEL] for i in range(len(pf))]
+
+
+def axes_from_rows(rows):
+    """370c: the three axes' shares recomputed from the rows of paths.csv (a read-back of the file against `axes` in headline.json)."""
+    i = {n: PATH_HDR.index(n) for n in ('first_breach_year', 'years_in_breach', 'max_gap_pct_gdp', 'lowest_runway_from_year_50')}
+    nb = np.array([float(r[i['years_in_breach']]) for r in rows])
+    mx = np.array([float(r[i['max_gap_pct_gdp']]) for r in rows])
+    rw = np.array([float(r[i['lowest_runway_from_year_50']]) for r in rows])
+    hit = nb > 0
+    share = lambda m: float(m.mean())
+    return dict(paths_with_breach=share(hit), severity={n: share(hit & (mx >= lo) & (mx < hi)) for lo, hi, n in AX_SEV}, persistence={n: share(hit & (nb >= lo) & (nb < hi)) for lo, hi, n in AX_PER}, runway={n: share((rw >= lo) & (rw < hi)) for lo, hi, n in AX_RUN})
+
+
 def aggregates(s, t):
     """The per-path aggregates the headline table reads (shares of paths, not quantiles)."""
     T, out = s['six_share'].shape[0], {}
@@ -653,13 +688,15 @@ def run_part():
         if k == 'point' and v is not None:
             byc.setdefault((v['sit'], v['x'], v['levy']), []).append((v['a'], v))
     fan_rows, head, m17rows, m2rows, flowrows, idents, direct = [], {}, [], [], [], {}, {}
-    comprows, sfrows = [], []
+    comprows, sfrows, pathrows = [], [], []
     for (sit, x, lev), items in sorted(byc.items()):
         pts = [v for _, v in sorted(items, key=lambda t: t[0])]
         ser = {kk: np.concatenate([p['series'][kk] for p in pts], axis=1) for kk in pts[0]['series']}
         times = {kk: np.concatenate([p['times'][kk] for p in pts]) for kk in ('six', 'nine', 'start', 'minrw50')}
         key = f'{sit}|{x:g}|{lev}'
         head[key] = aggregates(ser, times)
+        if x == REF_X and lev == REF_LEVY:                                                                                    # 370c: the per-path axes values of the reference point, both situations
+            pathrows += path_rows(META, sit, x, lev, ser, times)
         cc = head[key]['severity'].pop('completion_curve')                                                                   # the curves go to completion.csv, not into the json
         comprows += [[META['run'], META['brief'], META['commit'], sit, format(x, 'g'), lev, t + 1, fr.num(cc['six'][t], False), fr.num(cc['nine'][t], False), 'censored' if t + 1 == cc['censored_after_year'] else ''] for t in range(len(cc['six']))]
         for nm_, sk_ in (('shortfall, % of GDP a year', 'shortfall_pct_gdp'), ('unpaid refund stock, % of GDP', 'unpaid_pct_gdp')):
@@ -706,6 +743,7 @@ def run_part():
     wcsv(out / 'flows.csv', ['run', 'brief', 'commit', 'situation', 'x', 'levy', 'year', 'flow', 'mean_pct_gdp'], flowrows)
     wcsv(out / 'completion.csv', ['run', 'brief', 'commit', 'situation', 'x', 'levy', 'year', 'six_done_share', 'nine_done_share', 'mark'], comprows)
     wcsv(out / 'shortfall_fan.csv', ['run', 'brief', 'commit', 'situation', 'x', 'levy', 'year', 'series', 'p10', 'p25', 'p50', 'p75', 'p90', 'p95'], sfrows)
+    wcsv(out / 'paths.csv', PATH_HDR, pathrows)
     json.dump([r[2] for r in res if r[0] == 'cube' and r[2] is not None], open(out / 'cube_cells.json', 'w'))
     json.dump(dict(part=ARGS.part, parts=ARGS.parts, jobs=len(mine), weight=load[ARGS.part], wall_s=round(time.time() - t0), grid=head, identities=idents, direct=direct, failed=failed, skipped=rib, point_n=POINT_N, grid_n=S['grid_n'], chunk=CHUNK,
                    xs=list(S['xs']), levies=list(S['levies'])), open(out / 'part.json', 'w'), indent=1, sort_keys=True, default=str)
@@ -735,7 +773,7 @@ def finalize_selected(out, head, fin, grid_n):
                for name, key, _, _ in EFFECTS if key in sel['effects']]
     tree = out / ARGS.tree
     tree.mkdir(parents=True, exist_ok=True)
-    for nm in ('fan.csv', 'shortfall_fan.csv', 'completion.csv', 'm17.csv', 'm2_reading.csv', 'flows.csv', 'part.json'):                                 # the point's P10 to P90 fans and the rest of its files go with the selected point, beside (never over) the grounded run's
+    for nm in ('fan.csv', 'shortfall_fan.csv', 'completion.csv', 'm17.csv', 'm2_reading.csv', 'flows.csv', 'paths.csv', 'part.json'):                                 # the point's P10 to P90 fans and the rest of its files go with the selected point, beside (never over) the grounded run's
         if (out / nm).exists():
             shutil.move(str(out / nm), str(tree / nm))
     shutil.rmtree(out / 'tmpfan', ignore_errors=True)
@@ -794,11 +832,11 @@ def finalize(dirs, out):
     S = settings(DRY)
     fin = not DRY
     fan, m17, m2, flo, cube, frag = [], [], [], [], [], []
-    comp, sfan = [], []
+    comp, sfan, pth = [], [], []
     hdr = {}
     for d in dirs:
         d = Path(d)
-        for name, bucket, cols in (('fan.csv', fan, (3, -2, -1)), ('m17.csv', m17, (3, 4, 5)), ('m2_reading.csv', m2, (3, 4, 5)), ('flows.csv', flo, (3, 4, 5)), ('completion.csv', comp, (3, 4, 5)), ('shortfall_fan.csv', sfan, (3, 4, 5))):
+        for name, bucket, cols in (('fan.csv', fan, (3, -2, -1)), ('m17.csv', m17, (3, 4, 5)), ('m2_reading.csv', m2, (3, 4, 5)), ('flows.csv', flo, (3, 4, 5)), ('completion.csv', comp, (3, 4, 5)), ('shortfall_fan.csv', sfan, (3, 4, 5)), ('paths.csv', pth, (3, 4, 5))):
             h, body = rows_of(d / name)
             if h and len(h) > 2:
                 hdr[name] = h
@@ -807,7 +845,7 @@ def finalize(dirs, out):
         frag += sorted((d / 'frag').glob('*/ribbons.csv'))
     # a part with no case gives an empty file; the order is the single run's: situation, x, levy, then the writer's own order within a case (a stable sort)
     key = lambda cols: (lambda r: (r[cols[0]], float(r[cols[1]]), r[cols[2]]))
-    held = [(out / 'fan.csv', 'fan.csv', fan, (3, -2, -1)), (out / 'm17.csv', 'm17.csv', m17, (3, 4, 5)), (out / 'm2_reading.csv', 'm2_reading.csv', m2, (3, 4, 5)), (out / 'flows.csv', 'flows.csv', flo, (3, 4, 5)), (out / 'completion.csv', 'completion.csv', comp, (3, 4, 5)), (out / 'shortfall_fan.csv', 'shortfall_fan.csv', sfan, (3, 4, 5))]
+    held = [(out / 'fan.csv', 'fan.csv', fan, (3, -2, -1)), (out / 'm17.csv', 'm17.csv', m17, (3, 4, 5)), (out / 'm2_reading.csv', 'm2_reading.csv', m2, (3, 4, 5)), (out / 'flows.csv', 'flows.csv', flo, (3, 4, 5)), (out / 'completion.csv', 'completion.csv', comp, (3, 4, 5)), (out / 'shortfall_fan.csv', 'shortfall_fan.csv', sfan, (3, 4, 5)), (out / 'paths.csv', 'paths.csv', pth, (3, 4, 5))]
     for path, name, rows, cols in held:
         rows.sort(key=key(cols))
         wcsv(path, hdr[name], rows)
@@ -834,7 +872,7 @@ def finalize(dirs, out):
     cube = sorted(cube, key=lambda c: (c['situation'], c['levy'], str(c['end_threshold']), c['gap'], c['x']))
     fr.write_cube(out, META, cube, final=fin)
     h, body = rows_of(out / 'cube.csv')
-    wcsv(out / 'cube.csv', h + ['levy'], [r + [c['levy']] for r, c in zip(body, cube)])
+    wcsv(out / 'cube.csv', h + ['levy', 'diagnostic_label'], [r + [c['levy'], DIAG_LABEL] for r, c in zip(body, cube)])
     frag.sort(key=lambda f: f.parent.name)
     (out / 'skip').mkdir(exist_ok=True)
     if rib:
@@ -845,6 +883,8 @@ def finalize(dirs, out):
     lines = [ln for f in frag for ln in f.read_text(encoding='utf-8').splitlines(True)[1:]]
     header = frag[0].read_text(encoding='utf-8').splitlines(True)[0]
     (out / 'ribbons.csv').write_text(header + ''.join(lines), encoding='utf-8', newline='')
+    rr = list(csv.reader(open(out / 'ribbons.csv', encoding='utf-8', newline='')))
+    wcsv(out / 'ribbons.csv', rr[0] + ['diagnostic_label'], [r + [DIAG_LABEL] for r in rr[1:]])                              # 370c: the retired flag column (political_failure_share) is a labelled diagnostic
     seen = {}
     for ln in lines:
         cols = next(csv.reader([ln]))
@@ -853,17 +893,24 @@ def finalize(dirs, out):
     bad_ident = {k: v for k, v in idents.items() if isinstance(v, str) or any(v[m] > 1e-6 for m in v)}
     json.dump(dict(META, mode=ARGS.mode, horizon=H, x={s_: REF_X for s_ in SITS}, paths=parts[0]['point_n'], grid_paths=grid_n, chunk=parts[0]['chunk'], seeds=list(SEEDS), done_years=list(DONE_YEARS), point=ref, grid=dict(sorted(head.items())),
                    reference=dict(x=REF_X, levy=REF_LEVY), accepted_limits=ACCEPTED_LIMITS, xs=list(xs), levies=list(levies), failed=failed, effect_levers_without_both_signs=lost), open(out / 'headline.json', 'w'), indent=1, sort_keys=True)
-    files = ('point.json', 'point_record.json', 'fan.csv', 'ribbons.csv', 'cube.csv', 'levers.csv', 'm17.csv', 'm2_reading.csv', 'flows.csv', 'completion.csv', 'shortfall_fan.csv', 'headline.json')
+    files = ('point.json', 'point_record.json', 'fan.csv', 'ribbons.csv', 'cube.csv', 'levers.csv', 'm17.csv', 'm2_reading.csv', 'flows.csv', 'completion.csv', 'shortfall_fan.csv', 'paths.csv', 'headline.json')
     got = fr.read(out, ('point.json', 'fan.csv', 'ribbons.csv', 'cube.csv', 'levers.csv'))
     got2 = fr.read(second, ('point.json',))
-    readback = {nm: sum(1 for _ in csv.DictReader(open(out / nm, encoding='utf-8'))) for nm in ('m17.csv', 'm2_reading.csv', 'flows.csv', 'completion.csv', 'shortfall_fan.csv')}
+    readback = {nm: sum(1 for _ in csv.DictReader(open(out / nm, encoding='utf-8'))) for nm in ('m17.csv', 'm2_reading.csv', 'flows.csv', 'completion.csv', 'shortfall_fan.csv', 'paths.csv')}
+    prows = rows_of(out / 'paths.csv')[1]                                                                                    # 370c: paths.csv read back against headline.json's axes, one reference point a situation
+    paths_ok = {}
+    for sit_ in SITS:
+        rs = [r for r in prows if r[3] == sit_]
+        ax_ = ref[sit_]['axes']
+        got_ = axes_from_rows(rs) if rs else None
+        paths_ok[sit_] = bool(rs) and len(rs) == parts[0]['point_n'] and abs(got_['paths_with_breach'] - ax_['paths_with_breach']) < 1e-12 and all(abs(got_[k][n] - ax_[k][n]) < 1e-12 for k in ('severity', 'persistence', 'runway') for n in ax_[k])
     rib_rows = list(csv.DictReader(open(out / 'ribbons.csv', encoding='utf-8')))
     shares_ok = bool(rib_rows) and all(c in rib_rows[0] for c in SHARE_COLUMNS) and all(all(r[c] != '' for c in SHARE_COLUMNS) for r in rib_rows if r['metric'] != 'skipped') and all(0.0 <= float(r[c]) <= 1.0 for r in rib_rows if r['metric'] != 'skipped' for c in SHARE_COLUMNS[:4])      # 381c
     axes_ok = all({'x', 'levy'} <= set(csv.DictReader(open(out / nm, encoding='utf-8')).fieldnames) for nm in ('fan.csv', 'ribbons.csv', 'cube.csv'))
     ok_direct = all(v < 1e-6 for dd in direct.values() for v in dd.values()) if DRY else None
     cases_expected = len(SITS) * len(xs) * len(levies)
     acceptance = dict(parts=n, cases_expected=cases_expected, cases_found=len(head), flow_identities_failed=bad_ident, flow_identity_cases=len(idents), second_point_read_back=bool(got2['point.json']['coordinates']), contract_files_read_back=sorted(got),
-                      extra_files_rows=readback, identities=idents, axes_x_and_levy_in_fan_ribbons_cube=axes_ok, ribbon_share_columns_read_back=shares_ok, ribbon_rows_read_back=len(rib_rows), dry_equals_direct_max_abs_diff=direct if DRY else 'not run in the full mode', dry_equals_direct=ok_direct)
+                      extra_files_rows=readback, identities=idents, axes_x_and_levy_in_fan_ribbons_cube=axes_ok, paths_csv_matches_headline_axes=paths_ok, ribbon_share_columns_read_back=shares_ok, ribbon_rows_read_back=len(rib_rows), dry_equals_direct_max_abs_diff=direct if DRY else 'not run in the full mode', dry_equals_direct=ok_direct)
     info = dict(META, mode=ARGS.mode, parts=n, part_jobs=[p['jobs'] for p in sorted(parts, key=lambda p: p['part'])], part_wall_s=[p['wall_s'] for p in sorted(parts, key=lambda p: p['part'])], jobs=sum(p['jobs'] for p in parts),
                 rows={nm: len(v) for nm, v in got.items() if nm != 'point.json'}, acceptance=acceptance, gaps={k: not v for k, v in GAPS.items()}, skipped=sorted({r['lever'] for r in rib}), sha256={f: hashlib.sha256((out / f).read_bytes()).hexdigest() for f in files},
                 plan_of_the_full_run=plan(max(n, 4)),
@@ -878,7 +925,7 @@ def finalize(dirs, out):
     if failed:
         print('FAILED cells (reported, not hidden):', failed, flush=True)
     print('lost effect signs:', lost, flush=True)
-    bad = lost or bad_ident or not axes_ok or not shares_ok or (DRY and (not ok_direct or set(direct) != set(SITS))) or not all(readback.values()) or len(head) != cases_expected
+    bad = lost or bad_ident or not axes_ok or not shares_ok or not all(paths_ok.values()) or (DRY and (not ok_direct or set(direct) != set(SITS))) or not all(readback.values()) or len(head) != cases_expected
     sys.exit(0 if not bad else 1)
 
 

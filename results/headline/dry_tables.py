@@ -8,6 +8,16 @@ I = json.load(open(f'{D}/run-info.json'))
 NB = f"not by year {H['horizon']}"                                                    # 370c: a completion that has not happened by the horizon is "not by year N", not "never" (OA-20261211-01, item 1)
 f = lambda v, d=1: 'n/a' if v is None or v == '' else f'{float(v):.{d}f}'
 pc = lambda v: 'n/a' if v is None else f'{100 * v:.1f}'
+AXN = {'severity': ('under 5', '5 to 10', '10 to 20', '20 or more'), 'persistence': ('1 to 9', '10 to 49', '50 to 99', '100 or more'), 'runway': ('30 or more', '20 to 30', '10 to 20', '5 to 10', 'under 5')}
+
+
+def axes_tables(ax):
+    """370c: the three axes of failure (author ruling 2026-12-12; 382c), each band a share of all paths: severity (maximum gap, % of GDP) and persistence (years in breach) are among paths with a breach, the rest never breach; the lowest runway from year 50 is over all paths."""
+    out = [f"Breach: the replaced revenue not raised above {ax['breach_threshold_pct_gdp']}% of GDP in a year; censored at {ax['horizon']} years. Paths with a breach {pc(ax['paths_with_breach'])}%; never in breach {pc(ax['never_breach'])}%.", '']
+    for k, ttl in (('severity', 'Severity: maximum gap, % of GDP'), ('persistence', 'Persistence: years in breach'), ('runway', 'Lowest runway from year 50: years (L over the structural gap)')):
+        out += [f'| {ttl} | ' + ' | '.join(AXN[k]) + ' |', '|---|' + '---:|' * len(AXN[k]), '| share of all paths % | ' + ' | '.join(pc(ax[k][n]) for n in AXN[k]) + ' |', '']
+    return out
+
 md = [f"# 288c: the headline run: tables", '', f'Labels (370c): a completion not reached by the horizon is "not by year {H["horizon"]}", not "never"; the failure flags at 1e-9 of GDP are "numerical, not material" (the tiers above 0.01% and 0.1% of GDP are in section 2b).', '', f"Run `{H['run']}`, brief {H['brief']}, commit `{H['commit']}`, mode {H['mode']}, {H['paths']} paths in chunks of {H['chunk']}, {H['horizon']} years, point seed {H['seeds'][0]}; ribbons and cube pooled over seeds {H['seeds']}. "
       f"Gaps (lever not merged): {I['gaps']}. Cells that failed: {H['failed'] or 'none'}. Ribbons are a range across the grid, not a probability.", '']
 for s in ('a', 'b'):
@@ -23,7 +33,7 @@ for s in ('a', 'b'):
         md += ['', 'Completion time, two counts: **calendar years from launch** (the table above) and years from the start of replacement (the count of 359c and 366c); first replacement year, median: ' + f(fs_['first_replacement_year_median']) + f"; started {pc(fs_['started_share'])}% of paths.", '',
                '| | from launch, median | from the start of replacement: median (P10 to P90) | ' + NB + ', % |', '|---|---:|---|---:|']
         md += [f"| {nm} | {f(h[g]['median'])} | {f(fs_[g]['median'])} ({f(fs_[g]['p10'])} to {f(fs_[g]['p90'])}) | {pc(fs_[g]['never'])} |" for g, nm in (('six', 'the six'), ('nine', 'the nine'))]
-    md += ['', '### 2. The marks', '', f"Paths with an unpaid refund (any year above 1e-9, numerical, not material): {pc(r['paths_with_unpaid'])}%; total to date at the end, median {f(r['total_median'], 3)}% of GDP; peak median {f(r['peak_median'], 3)}, maximum {f(r['peak_max'], 3)}; paths with political failure (any year above 1e-9 of GDP, numerical, not material; the materiality tiers are in section 2b): {pc(h['political_failure_share'])}%.", '',
+    md += ['', '### 2. The three axes of failure', ''] + axes_tables(h['axes']) + ['', '### 2b. The marks: the retired flags are numerical diagnostics (the axes above are the reading)', '', f"Paths with an unpaid refund (any year above 1e-9, numerical, not material): {pc(r['paths_with_unpaid'])}%; total to date at the end, median {f(r['total_median'], 3)}% of GDP; peak median {f(r['peak_median'], 3)}, maximum {f(r['peak_max'], 3)}; paths with political failure (any year above 1e-9 of GDP, numerical, not material; the materiality tiers are in section 2b): {pc(h['political_failure_share'])}%.", '',
            '### 3. Payers, net WDT and the bloc by decade (mean over paths)', '', '| decade ending | payers | net WDT % GDP | bloc | half | maj50 |', '|---:|---:|---:|---:|---:|---:|']
     md += [f"| {d} | {f(v['payer_share'], 3)} | {f(v['net_wdt_pct_gdp'], 2)} | {f(v['bloc'], 3)} | {f(v['half'], 3)} | {f(v['maj50'], 3)} |" for d, v in h['by_decade'].items()]
     md.append('')
@@ -61,6 +71,12 @@ for key, g in H['grid'].items():
     md.append(f"| {sit_} | {x_} | {lev_} | {f(g['six']['median'])} ({f(g['six']['p10'])} to {f(g['six']['p90'])}) | {pc(g['six']['never'])} | {pc(g['nine']['never'])} | {pc(g['refund']['paths_with_unpaid'])} | {pc(bo['paths_with_draw'])} | {f(pk['median'], 3) if pk else 'n/a'} | {f(cl['median'], 3) if cl else 'n/a'} |")
 md += ['', 'Labels. Every completion time above is **calendar years from launch**; the years from the start of replacement are in `headline.json` (`from_start`) and in the point tables, with the first replacement year. The borrowing draw share is for the headline fund (A2, s 6, cap flag off, a labelled choice, not a result); the 359c rows (a 6.7%, b 2.8% at x 10, N1) are the base fund A2 s 3, and 361c has 5.5% for the base against 0.7% for A2 s 6 (a). Severity (section 2b) covers the 32 grid and point cases, not the ribbon and cube cells.', '',
        '### Accepted limits (the run record)', ''] + [f'- {x}' for x in H.get('accepted_limits', [])]
+md += ['', '## 0a. The three axes of failure, every case (shares of all paths %; severity and persistence are among paths with a breach; breach above 0.01% of GDP, censored at the horizon)', '',
+       '| situation | x | levy | breach | sev under 5 | 5 to 10 | 10 to 20 | 20 or more | pers 1 to 9 | 10 to 49 | 50 to 99 | 100 or more | runway 30 or more | 20 to 30 | 10 to 20 | 5 to 10 | under 5 |', '|---|---:|---|' + '---:|' * 14]
+for key, g in H['grid'].items():
+    sit_, x_, lev_ = key.split('|')
+    ax = g['axes']
+    md.append(f'| {sit_} | {x_} | {lev_} | {pc(ax["paths_with_breach"])} | ' + ' | '.join(pc(ax[k][n]) for k in ('severity', 'persistence', 'runway') for n in AXN[k]) + ' |')
 md += ['', '## 0b. Acceptance checks of the run', '', '```', json.dumps(I['acceptance'], indent=1, default=str), '```', '']
 rows = list(csv.DictReader(open(f'{D}/ribbons.csv', encoding='utf-8')))
 md += ['## 4. One lever at a time: the six\'s median time (years) and the share not complete by the horizon, the nine\'s share', '', '| situation | lever | value | six median (P10 to P90) | six ' + NB + ' | nine ' + NB + ' |', '|---|---|---|---|---|---|']

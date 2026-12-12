@@ -462,4 +462,4 @@ Entry format, newest at the bottom:
 - Where: `results/headline/run.py` (the per-path features), `results/headline/dry_tables.py`; the features exist in `results/failure-archetypes/run.py` (run 48949806128)
 - Problem: the ruling of 2026-12-12 retires the old flags from reports and headline pages in favour of severity (maximum gap), persistence (years in breach) and lowest runway from year 50, each as a share of paths in a tier. The headline run writes only the maximum gap tiers above 1e-9, 0.01% and 0.1% of GDP; it does not write each path's years in breach or lowest runway, so its pages cannot print two of the three axes and the gap tiers are not the ruled ones (5, 10, 20% of GDP)
 - Suggested lane: c
-- Status: open
+- Status: partly done by 370c S2 (2026-12-12): the headline run writes `paths.csv` at the reference point and the printer prints the three axes; what remains is the other printers and the severity tiers beside the old 1e-9 and 0.1% tiers
