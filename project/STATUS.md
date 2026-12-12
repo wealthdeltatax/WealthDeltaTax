@@ -10,12 +10,12 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 370c (Pass-or-fail hygiene) | 372c |
-| Agent 3 | 367c (The limitations and assumptions page that…) |  |
+| Agent 2 | 370c (Pass-or-fail hygiene) | 372c, then 382c |
+| Agent 3 | 367c (The limitations and assumptions page that…) | 383c |
 | Agent 4 | 373c (Rebuild the results dashboard around the f…) |  |
 | Agent 5 | 342c (The selected-effects point and the combine…) | 380c, then 381c |
-| Agent 6 | 364c (The reactive council) |  |
-| OpenAI agent (notes only) | 376r (Reduced-form closures for the self-limitin…) | 377r |
+| Agent 6 | 364c (The proactive council) |  |
+| OpenAI agent (notes only) | 376r (Reduced-form closures for the self-limitin…) | 377r, 384r |
 <!-- agents:end -->
 
 Six agents only. Agents change skill with the brief. Next housekeeping (author, 2026-11-24): the reorganisation, seven briefs (009c, 044c, 160c to 164c), 009c starts now (057c is paused), the 044c inventory after 009c. **Budget rule:** `model/model_v3/runner/arm.py` is at 329 of 330 lines, so new scenario-switch code goes in the new `model/model_v3/runner/switches.py` (budget 200); briefs 135c, 138c, 139c, 147c and 148c say so.

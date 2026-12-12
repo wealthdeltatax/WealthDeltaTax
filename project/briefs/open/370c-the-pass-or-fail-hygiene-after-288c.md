@@ -6,7 +6,7 @@
 - **Length:** 1
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-11 (365c, rulings on G36, G44, G46)
-- **Depends on:** 365c (done), 288c
+- **Depends on:** 365c (done), 288c; 382c (the failure definitions it applies)
 - **Read:** `project/gates-inventory.md` (the summary, G36, G44, G46, the section on where a result is asserted); `tests/model/model_v3/accept.sh`; `tests/model/model_v3/acceptance.md`; `project/tools/`
 
 ## Goal

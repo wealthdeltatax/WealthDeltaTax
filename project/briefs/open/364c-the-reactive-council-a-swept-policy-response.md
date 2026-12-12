@@ -1,52 +1,61 @@
-# 364: The reactive council: a swept policy response beside the unreactive baseline
+# 364: The proactive council: one signed pace control, swept, beside the unreactive baseline
 
 - **Status:** hold; the author discusses the 288c results first (2026-12-12)
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3
 - **Asks:** none
-- **Author/date:** K. Ogata with the guru, 2026-12-11
-- **Depends on:** 288c (the unreactive baseline), 361c (done), 359c (done); `model-specs/pace.md`; OA-20261211-01
-- **Read:** `model-specs/pace.md`; `model/model_v3/core/replacement.py`, `core/waterfall.py`, `core/threshold.py`; `results/fund-cap-trace/report.md`; `results/fund-cap-fix/report.md`; `project/inbox/from-openai/OA-20261211-01-reporting-severity-and-assumption-direction.md`; `model-specs/lever-register.md`
+- **Author/date:** K. Ogata with the guru, 2026-12-11; rewritten 2026-12-12 after the 288c read (the author's rulings below)
+- **Depends on:** 288c (done), 361c (done), 359c (done); 382c and 383c (read at S1: where failures start, how L grows); `model-specs/pace.md`; OA-20261211-01
+- **Read:** `model-specs/pace.md`; `model/model_v3/core/replacement.py`, `core/waterfall.py`, `core/threshold.py`; `results/final-run/2026-12-11-run8/run-record.md` and `tables.md` section 2b; `results/fund-cap-trace/report.md`; `results/fund-cap-fix/report.md`; `project/inbox/from-openai/OA-20261211-01-reporting-severity-and-assumption-direction.md`; `model-specs/lever-register.md`
 
 ## Goal
-Today the council does nothing but a fixed pace x on a fixed rate schedule, with the fund's pause rule (a step only if L >= p L*), the stall hold (256c) and `pace_carry`. It never re-tunes rates, never slows the pace smoothly, never reinstates a retired tax, never sets a new rate on a bad year. The author (2026-12-11) considers a policy response critical: real councils react, and an unreactive council overstates how often a shortfall persists. 288c is the labelled unreactive baseline. This brief adds a council that reacts, as a swept parameter, so the map shows what a response buys. Nothing is chosen: the gain is a council parameter and zero is the unreactive case.
+The unreactive baseline (288c run 8) is a map of the mechanism, not a realistic council: no council keeps a rule set a century ago while its fund drains to zero. Run 8 shows what an unreactive failure looks like: a path either holds or opens a hole of 14 to 31% of GDP that stays open for about a century, mostly after year 100, with the median path's L at 1,730% of GDP at year 100. This brief adds a council that acts on its own solvency before the breach, in both directions, so the map shows the quantity the author wants: **how long the WDT takes to become stable, and at what share of taxes retired it is stable.**
+
+## Rulings (the author, 2026-12-12)
+- The objective in order: refunds always paid; then the council stays solvent (its own continued existence); then it retires as much as it can.
+- The control is one signed pace x_t, symmetric: it can reinstate a retired tax as fast as it cuts (negative x). The swept council parameter x (5, 10, 20, 30) becomes the cap on speed in either direction.
+- Reinstatement is simple: the reinstated tax's receipts come back at the original rate at once (an assumption, marked).
+- An anti-oscillation rule is part of the design.
+- The council is blind to the economic situation: it does not know whether growth is (a) or (b). It sees only what a real council sees: the fund (S and L), the year's receipts, the revenue of taxes already cut, and its own recent history. Never the path ahead, never the situation label.
 
 ## Design
-Part 1, a reading (analysis, no model change): from 288c's first run and the 359c and 361c reports, where shortfalls start and how long they last (the severity outputs of 288c), so the response is designed against what actually fails: the fund's stock running out under a permanent flow (361c), the lag between a bad run of returns and the next step, and the payer share eroding.
-Part 2, the levers (a model change, off by default, byte for byte when off). A reaction rule with three parts, each its own lever, each swept, each with a gain (0 is off), a lag in years and a bound:
-- **Pace response:** the planned step scales with the fund's ratio L / (p L*) (a smooth ratio in place of the on or off pause), from full at a ratio of 1 or above down to zero at a lower bound; gain sets the slope.
-- **Rate response:** the wealth-tax schedule's ceiling `tau_m` (or the take on payers) is raised, with a lag and a bound, when the relief falls short of the revenue replaced plus the running cost for a stated number of years; unwound when the fund recovers; a political cost is recorded (the rate rise as a share of the base).
-- **Reversal:** a retired tax is reinstated (share phi reduced) when the shortfall persists beyond a stated number of years or amount of GDP; the reinstated revenue and the years are outputs.
-Each rule reads only information the council would have (the fund, the year's receipts, the gap so far), never the path ahead.
-Part 3, the study (Actions): the 288c grid (x 5, 10, 20, 30 by N1, N2, N3, both situations) with each response alone and all three, at three gains each (low, medium, high) and a lag of 1 and 3 years, against the unreactive baseline (288c's cells). Report with the 288c severity outputs (first-breach year, maximum gap, expected shortfall, gap-years, cumulative draw, completion curves), and say what each response costs (rate rise, reinstated revenue, slower completion). Do not choose a gain.
+**The control.** A runway R_t: the years the fund L covers the structural gap, the revenue of taxes already cut (D) less the receipts available to pay it, estimated from the last k years of observed receipts (k swept, with a lag). The pace is x_t = x_cap times s(R_t), with s rising smoothly from -1 at or below a lower runway R_low, through a dead band where it is 0, to +1 at or above an upper runway R_high. So a short runway slows, then reverses; a long runway, such as the 1,000% of GDP stock at slow pace, speeds the cuts up (383c shows why L grows there). Both ends are council parameters, swept.
+
+**Anti-oscillation (all swept, each with an off value).** (1) The dead band between R_low and R_high where x_t is 0. (2) A smoothed runway (an exponentially weighted mean, length swept). (3) A limit on the change of x_t from one year to the next. (4) A minimum dwell: after a direction change, no reversal of direction for d years. The study reports the number of direction changes per path so the rule's effect is measured.
+
+**Stability, defined for the report.** Stable from year T when for w consecutive years the pace is within e of zero and the runway is inside the dead band. Report per case: the median and spread of the time to stable (years from launch and from the start of replacement), the share of paths that are stable by year 100 and by year 300, and the retired share phi* (share of the six's original receipts, and the nine's) at the stable year. Paths not stable by the horizon are right-censored, not "never".
+
+**Costs and outputs.** The share of years spent reversing, the revenue reinstated, the maximum L over GDP, the maximum gap (the 288c severity outputs, kept for the residual shortfalls the lag allows), direction changes, the completion curves. No gain, band or dwell is chosen.
+
+**Trap.** If the council can always reverse, failure falls to zero by retiring nothing. The failure share is therefore not the result; the result is the frontier of retired share against time to stable and reversal effort, per cell.
 
 ## Stages
-- S1: Part 1 (the reading) and the design note for the author, read before any model change
-- S2: the levers, spec, tests, tripwire re-pin; defaults byte for byte
-- S3: the study on Actions, read, `results/reactive-council/report.md`, the change report
+- S1: the design note for the author and the guru, with the stable definition and the oscillation rule written out and a hand case for each; reads 382c and 383c; no model change
+- S2: the lever(s), spec, tests, tripwire re-pin; defaults byte for byte unreactive
+- S3: the study on Actions over the 288c grid (x 5, 10, 20, 30 by N1 to N3, both situations), read, `results/proactive-council/report.md`, the change report
 
 ## Touches
-`model/model_v3/core/replacement.py`, `core/waterfall.py`, `core/threshold.py` (or a new core file, budget in `architecture.md`), `levers.json`, `model-specs/lever-register.md`, `model-specs/pace.md`, `model/model_v3/lever_smoke.json`, tests, `results/reactive-council/`, the tripwire baseline.
+`model/model_v3/core/replacement.py`, `core/waterfall.py`, `core/threshold.py` (or a new core file, budget in `architecture.md`), `levers.json`, `model-specs/lever-register.md`, `model-specs/pace.md`, `model/model_v3/lever_smoke.json`, tests, `results/proactive-council/`, the tripwire baseline.
 
 ## Acceptance criteria
 - Every lever off is byte for byte the unreactive result; budget and tripwire pass.
-- A hand case per response; the response reads only information available that year.
-- The study table against 288c's baseline cells, with severity, cost of the response, and no chosen gain.
+- A hand case for the control, each anti-oscillation part and the stable definition; the control reads only information available that year and never the situation label (a test).
+- The study against 288c's baseline cells, with time to stable, retired share at stability, reversal effort and severity, and no chosen setting.
 
 ## Checks to run
 `python3 project/tools/check_agent_docs.py`; the model tripwire; `tests/model/model_v3/test_budget.py`; `tests/model/model_v3/test_lever_register.py`; the model suite.
 
 ## Out of scope
-Choosing a gain or rule; changing the unreactive baseline; the capital-allocation levers A and K (stage two); the cap (361c: no setting works).
+Choosing a setting; changing the unreactive baseline; the capital-allocation levers A and K (stage two); the cap (361c: no setting works); observation noise beyond the lag (a later lever if the guru asks).
 
 ## Open questions
-- Which of the three responses the author considers politically available (the reversal in particular): the guru asks at S1.
+- Whether the nine taxes reverse in the reverse of their cutting order or pro rata (the guru proposes pro rata at S1 and marks it).
 
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** nothing yet.
-- **Next:** hold until 288c's first run is read.
+- **Next:** hold until the author has discussed the 288c results; then S1.
 - **Decisions:** none.
 - **Gotchas:** none.
 - **Resume:** none.
