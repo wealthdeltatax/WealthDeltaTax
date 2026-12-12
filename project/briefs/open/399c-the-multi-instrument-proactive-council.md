@@ -40,11 +40,11 @@ This is the last brief on your list tonight. When it is finished (PR open, check
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
-- **Resume:** none.
-- **Not run:** everything.
-- **State:** not started
+- **Done:** S1 design note `results/multi-instrument-council/design.md` (three instruments, the rate ladder, the stagger rule for the orderings, the joint fixed point, stable, identities, a hand case).
+- **Next:** waits for the author's reading of S1 (five questions at the end of the note) and for 397c on main (the rate multiplier's buildable range); then S2.
+- **Decisions:** none yet; the stagger rule and the rate menu are code's assumptions, not accepted.
+- **Gotchas:** the walk-side instruments (threshold, rate) read the runway one year late; a joint fixed point of two instruments may need many passes or cycle.
+- **Resume:** S2 on a branch from main once 386c (PR 177) and 397c are merged.
+- **Not run:** everything but `check_agent_docs.py`.
+- **State:** hold (waits for the author and 397c)
 <!-- progress:end -->
