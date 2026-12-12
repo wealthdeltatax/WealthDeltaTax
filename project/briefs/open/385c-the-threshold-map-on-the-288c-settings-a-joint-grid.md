@@ -45,13 +45,13 @@ Reports and pages use the three axes of 382c (`results/failure-archetypes/report
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 (PR 164, grid approved with three seeds). S2 started: `results/threshold-grid/run.py` (the driver: 228 units, a cell per unit, 288c's own `cell` and `run_cell`, failure on 382c's three axes with the old flags as `diag_` columns), `.github/workflows/threshold-grid.yml` (4 parts; `[smoke]` part 0 at smoke size, `[run]` part 0 at full size as the timing run, `[run-all]` all four). Smoke run 48975967859 (green, read); timing part 48977615666 (part 0, green, read: 57 of 57 units, no failure).
-- **Next:** read the smoke; the timing part (part 0 at full size) before the other three; read the fixed cells against run 8's before any descent; then the report `results/threshold-grid/report.md`. S3 after S2.
-- **Decisions:** parts by weight, longest first (deterministic); a part prints `cells_part<k>.csv`, `decades_part<k>.csv`, `part.json`; the grid is assembled from the logs (artifact download is blocked).
-- **Gotchas:** run 8's grid cases are 10,000 paths on one seed (its log: "grid cases 10000"), not the 3,000 the record says; so 385c's 3,000-path fixed cells are not run 8's paths and are compared within sampling error; the exact check is block E's `fixed` cases (10,000 paths, seed 20261118) against run 8's point (logged in brief-suggestions). The part 0 timing: 57 units, weight 179.7, 4,965 s (83 minutes, plan 55; cap 355).
-- **Resume:** read the run ids in the change report.
-- **Not run:** the timing part, the other parts, the report, S3.
-- **State:** underway (S2)
+- **Done:** S1 (PR 164). S2: driver, workflow, all four parts run (part 0 read earlier; parts 1 to 3 run 49000147667, read: green, 228 of 228 cells, no FAILED); `cells.csv`, `decades.csv`, `report.md` in `results/threshold-grid/`. Block E's fixed cases equal run 8's point exactly (16.5%/1.2% failure, six 95/78, nine 222/195).
+- **Next:** S3 (the dashboard view) after this PR merges.
+- **Decisions:** grid assembled from the logs with `decode_read.py`; report tables generated from `cells.csv`; no threshold chosen.
+- **Gotchas:** run 8's grid cases are 10,000 paths on one seed, not 3,000 (suggestion logged).
+- **Resume:** S3 reads `results/threshold-grid/cells.csv`.
+- **Not run:** S3.
+- **State:** review (S2)
 <!-- progress:end -->
 
 ## Change report (S1)
@@ -60,3 +60,16 @@ Reports and pages use the three axes of 382c (`results/failure-archetypes/report
 - **Checks:** `check_agent_docs.py` and lane plan `--check` run locally (below). The tripwire is not needed (no model file touched).
 - **Instruction friction:** none.
 - **Verdict:** READY TO MERGE for S1 (docs only, inside Touches); S2 waits for the guru's approval of the grid.
+
+## Change report (S2)
+- Task: 385c S2, the threshold grid on three seeds.
+- Files changed: `results/threshold-grid/{run.py,cells.csv,decades.csv,report.md}`, `.github/workflows/threshold-grid.yml`, this brief, `project/brief-suggestions.md`.
+- What is different now: the descent grid is run beside `fixed` on the same paths. Of 128 descent cells, 6 breach more than 2 points less than fixed (the 200-year descent to £600,000 in (a) x 10, 20, 30; three in (b)); the rest equal or worse (at (a) x 10, end £150,000: 15.4% fixed against 26.7, 41.5, 40.5, 32.9% for 20, 50, 100, 200 years). No threshold chosen.
+- Acceptance criteria: S2 met (cells, decades, report, reproduction check); S3 open.
+- Deviations from the brief: none; run 8's grid cases turn out to be 10,000 paths, so the reproduction check uses block E at 10,000 paths.
+- Risks / follow-ups: the cause of the descent's worse early years is not tested; the record and `limitations.md` 8.2 still say 3,000 paths for run 8.
+- Instruction friction: none.
+- Verification: runs 48975967859 (smoke), 48977615666 (timing part), 49000147667 (parts 1 to 3) read, green; block E equals run 8; docs checks rc 0 locally.
+- Overview sections likely needing an update: none.
+- Commit / branch: `code/385-threshold-grid`.
+- Verdict: READY TO MERGE (PR 164, S2).
