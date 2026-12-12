@@ -1,7 +1,7 @@
 # 396: A flow-limited fund rule: a cap on what the fund pays out each year, beside the stock cap
 
 - **Status:** hold; after 391c is read (the stock cap comes first); a design decision for the author
-- **Agent:** none
+- **Agent:** 5
 - **Needs:** 391c
 - **Length:** 3
 - **Asks:** After 391c: which flow rule, if any, to build (a share of the fund, a share of GDP, or a smoothed average); whether it replaces or sits beside the council runway signal
@@ -35,6 +35,9 @@ Choosing a rule or level; an equity allocation of L; the threshold control (386c
 
 ## Open questions
 The Asks. S1 stops for the author's reading before S2.
+
+## Next in this agent's plan (guru, 2026-12-12 night)
+This is the last brief on your list tonight. When it is finished (PR open, checks read, progress block set), poll your runs to the end and read them (the author lifted the no-polling rule for this session), then write what you would do next in the progress block and stop.
 
 ## Implementation notes
 <!-- progress:start -->

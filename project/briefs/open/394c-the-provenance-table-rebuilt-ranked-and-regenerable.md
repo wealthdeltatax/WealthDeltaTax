@@ -35,6 +35,14 @@ Re-reading the sources (395r); changing any status or value; new study runs.
 ## Open questions
 None.
 
+## Next in this agent's plan (guru, 2026-12-12 night)
+The author is away; the guru merges only when the author asks, so do not wait for a merge. When this brief is finished (its PR open, its checks read, its progress block set to review), start the next brief on the list at once and keep going down the list:
+1. 392c run 9 (`project/briefs/open/392*`)
+Rules for the run of work: (1) If the next brief's Needs are not merged yet, stack: branch from your own open PR's branch, and say so in the PR; if the Need is another agent's, do the part of the next brief that does not need it (its S1 design note or reading), push it, and go to the one after. (2) Stop at any stage that says it stops for the author or the guru (a design note to be accepted, a grid to be approved, a ruling): push it, set the progress block to say what waits and for whom, and move to the next brief. (3) Poll your own runs to the end and read them (the author lifted the no-polling rule for this session for each agent). (4) Update every brief's progress block as you go; if all remaining briefs are blocked, write what blocks each in your last progress block and stop.
+
+## Guru note on 395r findings
+Findings to use (395r): the summary counts are stale (437 rows, 51 levers, 182 assumptions against 436, 50 and 181; SH11 is in 56 rows, not 51; OA-20261212-14), the SN1 and SN3 text cites an obsolete threshold basis (54.9% and 1.61 against 52.4% and 1.78), and the ST5 values cite a forecast (OA-20261212-10, -12). The generator makes the first fix itself; tag the others.
+
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** nothing yet.

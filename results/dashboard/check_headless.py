@@ -11,7 +11,7 @@ SHOTS = sys.argv[sys.argv.index('--shots') + 1] if '--shots' in sys.argv else No
 sp = importlib.util.spec_from_file_location('dash_build', os.path.join(HERE, 'build.py')); db = importlib.util.module_from_spec(sp); sp.loader.exec_module(db)
 EXPECT = dict(map=db.read_csv(db.FILES['map']), fund=db.read_csv(db.FILES['fund']), cap=db.read_csv(db.FILES['cap']))
 DIFFS, _ = db.sizes(json.load(open(os.path.join(db.ROOT, db.FILES['sizes']))))
-EXPECT.update(comp=db.read_csv(db.FILES['comp']), fan=db.read_csv(db.FILES['fan']), rib=db.read_csv(db.FILES['rib']), cmpc=db.read_csv(db.FILES['cmpc']), cmpr=db.read_csv(db.FILES['cmpr']))
+EXPECT.update(comp=db.read_csv(db.FILES['comp']), fan=db.read_csv(db.FILES['fan']), rib=db.read_csv(db.FILES['rib']), cmpc=db.read_csv(db.FILES['cmpc']), cmpr=db.read_csv(db.FILES['cmpr']), thr=db.read_csv(db.FILES['thr']))
 SEV, PRED = db.sev_cells(db.FILES['sev']), db.predictions(db.FILES['rec'])
 fails = []
 
@@ -33,7 +33,7 @@ def same(a, b):
 def expected(src):
     """The value a data-src names, from the source file itself (not from the page's own data)."""
     p = src.split('|')
-    if p[0] in ('comp', 'fan', 'rib', 'map', 'fund', 'cap', 'cmpc', 'cmpr'):
+    if p[0] in ('comp', 'fan', 'rib', 'map', 'fund', 'cap', 'cmpc', 'cmpr', 'thr'):
         return str(EXPECT[p[0]][int(p[1])][p[2]])
     if p[0] == 'pred':
         return PRED[int(p[1])][p[2]]
@@ -55,7 +55,7 @@ with sync_playwright() as pw:
             pg.goto('file://' + os.path.abspath(PAGE))
             names = pg.eval_on_selector_all('#nav button', 'bs=>bs.map(b=>b.textContent)')
             glos = set(pg.evaluate('Object.keys(DATA.glossary)'))
-            check(len(names) == 7, f'{dev} {scheme}: seven views ({names})')
+            check(len(names) == 8, f'{dev} {scheme}: eight views ({names})')
             for sit in ('a', 'b'):
                 for i, v in enumerate(names):
                     pg.evaluate(f'st.sit="{sit}";st.view={i};render()')
