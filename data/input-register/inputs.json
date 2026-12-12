@@ -1583,7 +1583,9 @@
    "judgement": false,
    "low": 3.202,
    "nulls": {},
-   "sources": [],
+   "sources": [
+    "ST12"
+   ],
    "unit": "% of GDP"
   },
   {
@@ -3176,7 +3178,9 @@
    "judgement": false,
    "low": 10.726,
    "nulls": {},
-   "sources": [],
+   "sources": [
+    "ST12"
+   ],
    "unit": "% of GDP"
   },
   {
@@ -3216,7 +3220,9 @@
    "judgement": false,
    "low": 6.658,
    "nulls": {},
-   "sources": [],
+   "sources": [
+    "ST12"
+   ],
    "unit": "% of GDP"
   },
   {
@@ -3228,7 +3234,9 @@
    "judgement": false,
    "low": 5.873,
    "nulls": {},
-   "sources": [],
+   "sources": [
+    "ST12"
+   ],
    "unit": "% of GDP"
   },
   {
@@ -3240,7 +3248,9 @@
    "judgement": false,
    "low": 3.202,
    "nulls": {},
-   "sources": [],
+   "sources": [
+    "ST12"
+   ],
    "unit": "% of GDP"
   },
   {
@@ -3266,7 +3276,9 @@
    "judgement": false,
    "low": 0.792,
    "nulls": {},
-   "sources": [],
+   "sources": [
+    "ST12"
+   ],
    "unit": "% of GDP"
   },
   {
@@ -3278,7 +3290,9 @@
    "judgement": false,
    "low": 0.277,
    "nulls": {},
-   "sources": [],
+   "sources": [
+    "ST12"
+   ],
    "unit": "% of GDP"
   },
   {
@@ -3290,7 +3304,9 @@
    "judgement": false,
    "low": 0.694,
    "nulls": {},
-   "sources": [],
+   "sources": [
+    "ST12"
+   ],
    "unit": "% of GDP"
   },
   {
@@ -3302,7 +3318,9 @@
    "judgement": false,
    "low": 0.541,
    "nulls": {},
-   "sources": [],
+   "sources": [
+    "ST12"
+   ],
    "unit": "% of GDP"
   },
   {
@@ -3314,7 +3332,9 @@
    "judgement": false,
    "low": 0.153,
    "nulls": {},
-   "sources": [],
+   "sources": [
+    "ST12"
+   ],
    "unit": "% of GDP"
   },
   {
@@ -3326,7 +3346,9 @@
    "judgement": false,
    "low": 1.094,
    "nulls": {},
-   "sources": [],
+   "sources": [
+    "ST12"
+   ],
    "unit": "% of GDP"
   },
   {
@@ -3338,7 +3360,9 @@
    "judgement": false,
    "low": 1.642,
    "nulls": {},
-   "sources": [],
+   "sources": [
+    "ST12"
+   ],
    "unit": "% of GDP"
   },
   {

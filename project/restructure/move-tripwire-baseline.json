@@ -1,5 +1,5 @@
 {
- "commit": "c697370392aea6a2c6966249bb7e8d4ed238b610",
+ "commit": "9603a37a5eca2f2b920ae2246fbdd02890b62d51",
  "note": "taken at the merged 009c state (817dccc) before any move; recapture only on the author's word",
  "spec": {
   "tau_0": 0.04,
@@ -11,7 +11,7 @@
  "seed": 20261118,
  "checks": {
   "inputs": {
-   "inputs.json": "0b9d945943ce2a2a30e692232f6a1f54022cb8bde98663d2dc17e7f30367f5dc",
+   "inputs.json": "36acd126b415cd1032e44e57499339ab25b58954386f71159ddb5d31bdbf6acb",
    "legacy_digest.json": "5ceda016881a23f90a414f34d1534df7cca20bafa41a721fd6bb3aaa752c8523"
   },
   "legacy": {
