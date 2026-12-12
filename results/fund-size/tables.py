@@ -26,5 +26,11 @@ for p in sorted(glob.glob(f'{out}/crossings_*.csv')):
                 rs = r['max_abs_residual'] if lab == 'median' else r['residual']
                 md.append(f"| {r['decade']} | {f1(lo)} | " + ' | '.join(f1(r[k]) for k in TERMS) + f" | {f1(ch)} | {f1(lc)} | {f1(100 * float(r['paused_share']), 0)}% | {f1(100 * float(r['started_share']), 0)}% | {float(rs):.1e} |")
             md.append('')
+for p in sorted(glob.glob(f'{out}/bases_*.csv')):
+    tag = p.split('bases_')[1][:-4]
+    md += [f'## L against its bases, {tag} (median over the paths that reach the level, or over all paths at the year)', '', '| N | row | paths | year | L % GDP | L % household wealth | L x receipts | L x expenditure | L % UK listed market | payments % receipts |', '|---|---|---|---|---|---|---|---|---|---|']
+    for r in rd(p):
+        md.append(f"| {r['levy']} | {r['key']} | {f1(r.get('paths_pct'), 0)}% | {f1(r.get('year_median'), 0)} | {f1(r.get('L_pct_gdp'), 0)} | {f1(r.get('L_pct_wealth'), 1)} | {f1(r.get('L_x_receipts'), 1)} | {f1(r.get('L_x_expenditure'), 1)} | {f1(r.get('L_pct_listed'), 0)} | {f1(r.get('payment_pct_receipts'), 1)} |")
+    md.append('')
 open(f'{out}/tables.md', 'w').write('\n'.join(md) + '\n')
 print('\n'.join(md))

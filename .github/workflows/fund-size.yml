@@ -29,4 +29,4 @@ jobs:
       tables: results/fund-size/tables.py out
       out_dir: out
       artifact: ${{ format('fund-size-{0}-x{1}-{2}', matrix.stage, matrix.x, github.run_id) }}
-      print: tables.md crossings_${{ matrix.stage }}_x${{ matrix.x }}.csv info_${{ matrix.stage }}_x${{ matrix.x }}.json
+      print: tables.md bases_${{ matrix.stage }}_x${{ matrix.x }}.csv crossings_${{ matrix.stage }}_x${{ matrix.x }}.csv info_${{ matrix.stage }}_x${{ matrix.x }}.json

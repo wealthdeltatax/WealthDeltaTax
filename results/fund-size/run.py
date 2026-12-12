@@ -4,7 +4,7 @@ Per path and year the stock identity of `results/headline/run.py` `flows` is clo
 the GDP of the year before the decade (year 1: the year-1 GDP), so the terms add to the decade's change in L as % of that GDP (the residual is written, not hidden). Paths: the P10, P50 and P90 paths by L/GDP at year 100 (exact identity per path), and the median over paths of each term
 (not additive). Crossings: the first year each path, and the median path, reaches 100, 300 and 1,000% of GDP. Pauses: the share of path-years the council's pause rule held the cuts.
 Usage (Actions only):  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/fund-size/run.py --sit a --x 10 --nets N1,N2,N3 --paths 1000 --out out     (--smoke: 50 paths, 30 years, N1)"""
-import sys, os, csv, json, argparse, importlib.util
+import sys, os, csv, json, argparse, importlib.util, io
 ap = argparse.ArgumentParser()
 ap.add_argument('--sit', default='a', choices=('a', 'b'))
 ap.add_argument('--x', type=float, default=10.0)
@@ -25,6 +25,13 @@ import numpy as np
 SEED = 20261118
 DECADE = 10
 THRESH = (100.0, 300.0, 1000.0)
+GBR = 'data/country-packs/GBR/'
+RECEIPTS_PCT_GDP = next(float(r['pct_gdp']) for r in csv.DictReader(open(GBR + 'receipts.csv')) if r['line'] == 'total_current')              # the pack: total current receipts, 2025-26 forecast, % of GDP (a constant share of GDP in these cells: the model carries no path of it)
+SPEND_PCT_GDP = next(float(r['pct_gdp']) for r in csv.DictReader(open(GBR + 'public_expenditure.csv')) if r['function'] == 'total')           # the pack: total public expenditure, 2019 outturn, % of GDP (constant share here, as the receipts)
+LISTED_PCT_GDP = 84.1                                    # UK listed-company market capitalisation, Dec 2024, % of GDP: OECD Corporate Governance Factbook 2025 as reported by OA-20261212-01 (unverified; not read at source); held at a constant share of GDP (an assumption)
+PAYMENT_MARKS = (55.0, 66.0)                             # Alaska POMV draw as % of general-fund revenue, as reported by OA-20261212-01 (two APFC pages that do not reconcile): comparators, not thresholds
+LEVELS = (10.0, 30.0, 100.0, 300.0, 1000.0)
+YEARS = (25, 50, 100, 200, 300)
 TERMS = ('return', 'receipts', 'refunds_paid', 'costs_paid', 'replacement_paid', 'release_and_repaid', 'cap_cut_and_rebate', 'planned_draw')
 SIGN = dict(zip(TERMS, (1, 1, -1, -1, -1, -1, -1, -1)))
 
@@ -91,8 +98,36 @@ def cell_rows(sit, x, levy, P):
         mh = np.nonzero(med_curve >= th)[0]
         cross_rows.append(dict(situation=sit, x=x, levy=levy, threshold_pct_gdp=th, share_of_paths_crossing=float(anyp.mean()), first_year_p10=float(np.percentile(first[anyp], 10)) if anyp.any() else None,
                                first_year_median=float(np.median(first[anyp])) if anyp.any() else None, first_year_p90=float(np.percentile(first[anyp], 90)) if anyp.any() else None, median_path_first_year=int(mh[0] + 1) if len(mh) else None))
+    fl = raw.fl
+    W = np.einsum('tnp,n->tp', fl['w0'], fl['wt']) * fl['adults_k']                       # household wealth (as `revenue.follow`: lines x weights x adults), the run's own path, in the units of the GDP
+    pay = t['replacement_paid']
+    meas = lambda idx, tt: dict(L_pct_gdp=Lp[tt, idx], L_pct_wealth=100.0 * stock[tt, idx] / W[tt, idx], L_x_receipts=Lp[tt, idx] / RECEIPTS_PCT_GDP, L_x_expenditure=Lp[tt, idx] / SPEND_PCT_GDP,
+                                L_pct_listed=Lp[tt, idx] / LISTED_PCT_GDP * 100.0, payment_pct_receipts=100.0 * pay[tt, idx] / gdp[tt, idx] / (RECEIPTS_PCT_GDP / 100.0))
+    brow = []
+    ar = np.arange(Lp.shape[1])
+    for th in LEVELS:
+        hit = Lp >= th
+        anyp = hit.any(axis=0)
+        first = np.where(anyp, hit.argmax(axis=0), 0)
+        if anyp.any():
+            m = meas(ar[anyp], first[anyp])
+            brow.append(dict(situation=sit, x=x, levy=levy, kind='level', key=f'L reaches {th:g}% of GDP', paths_pct=100.0 * anyp.mean(), year_median=float(np.median(first[anyp] + 1)), **{k: float(np.median(v)) for k, v in m.items()}))
+        else:
+            brow.append(dict(situation=sit, x=x, levy=levy, kind='level', key=f'L reaches {th:g}% of GDP', paths_pct=0.0))
+    for y in YEARS:
+        if y <= T:
+            m = meas(ar, np.full(ar.shape, y - 1))
+            brow.append(dict(situation=sit, x=x, levy=levy, kind='year', key=f'year {y}', paths_pct=100.0, year_median=float(y), **{k: float(np.median(v)) for k, v in m.items()}))
+    ratio = 100.0 * pay / gdp / (RECEIPTS_PCT_GDP / 100.0)
+    for mk in PAYMENT_MARKS:
+        hit = ratio >= mk
+        anyp = hit.any(axis=0)
+        first = np.where(anyp, hit.argmax(axis=0), 0)
+        brow.append(dict(situation=sit, x=x, levy=levy, kind='payment', key=f'payments reach {mk:g}% of receipts', paths_pct=100.0 * anyp.mean(), year_median=float(np.median(first[anyp] + 1)) if anyp.any() else None))
+    brow.append(dict(situation=sit, x=x, levy=levy, kind='payment', key='peak payments, % of receipts (median over paths)', paths_pct=100.0, payment_pct_receipts=float(np.median(ratio.max(axis=0)))))
+    wealth_ratio_y1 = float(np.median(W[0] / gdp[0]))
     L_years = {y: float(np.median(Lp[y - 1])) for y in (10, 25, 50, 100, 200, 300) if y <= T}
-    return path_rows, med_rows, cross_rows, dict(situation=sit, x=x, levy=levy, solved_x=float(xs), paths=int(P), horizon=int(T), picks=pick, median_L_pct_gdp=L_years, max_abs_residual_pct_gdp=float(np.abs(100.0 * resid / gdp).max()),
+    return path_rows, med_rows, cross_rows, brow, dict(wealth_to_gdp_year1=wealth_ratio_y1, receipts_pct_gdp=RECEIPTS_PCT_GDP, spend_pct_gdp=SPEND_PCT_GDP, listed_pct_gdp=LISTED_PCT_GDP, situation=sit, x=x, levy=levy, solved_x=float(xs), paths=int(P), horizon=int(T), picks=pick, median_L_pct_gdp=L_years, max_abs_residual_pct_gdp=float(np.abs(100.0 * resid / gdp).max()),
                                                   cap_on=bool(raw.r['fund']['cap_on']), release_max=float(np.abs(np.asarray(raw.r['fund']['release'], float)).max()), return_rate_median=float(np.median(rr)),
                                                   gdp_growth_median=float(np.nanmedian(gg)))
 
@@ -111,15 +146,19 @@ def main():
     if A_.smoke:
         hl.H = 30
     nets = A_.nets.split(',')[:1] if A_.smoke else A_.nets.split(',')
-    pr, mr, cr, info = [], [], [], []
+    pr, mr, cr, br, info = [], [], [], [], []
     for n in nets:
-        a, b, c, d = cell_rows(A_.sit, A_.x, n, P)
-        pr += a; mr += b; cr += c; info.append(d)
+        a, b, c, e, d = cell_rows(A_.sit, A_.x, n, P)
+        pr += a; mr += b; cr += c; br += e; info.append(d)
         print(json.dumps(d), flush=True)
     tag = f'{A_.sit}_x{A_.x:g}'
     wcsv(f'{A_.out}/decade_paths_{tag}.csv', pr)
     wcsv(f'{A_.out}/decade_median_{tag}.csv', mr)
     wcsv(f'{A_.out}/crossings_{tag}.csv', cr)
+    allk = []
+    for q in br:
+        allk += [k for k in q if k not in allk]
+    wcsv(f'{A_.out}/bases_{tag}.csv', [{k: q.get(k) for k in allk} for q in br])
     json.dump(info, open(f'{A_.out}/info_{tag}.json', 'w'), indent=1)
 
 

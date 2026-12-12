@@ -41,10 +41,57 @@ At x 30 in (a), N1 the median curve never reaches 300% (the median L is 273% at 
 - Neither the pause rule nor an unreleased surplus is the cause. The pause is off for the whole middle of the run, and with the cap off there is no release rule to blame. What the rule does not do is spend L: it pays for the cuts at pace x and nothing else. A rule that spends L faster (the upper-runway rule of 364c) acts on the cuts' pace; S3 measures it when that study exists.
 - The growth is exponential at a rate set by (return minus GDP growth), so it is sensitive to the return assumption (the model's median 4.77%, a register row) more than to the pace. The result is a stress of the rule, as run 8 labels it, not a forecast.
 
+## S2: the size against its bases (384r's evidence: no size threshold, three axes)
+
+Run [48955843252](https://github.com/wealthdeltatax/WealthDeltaTax/actions/runs/48955843252) (the same 24 cells; 8 jobs green; the driver now also writes the bases). Full table: `bases.csv` (384 rows: for each cell the year each of 10, 30, 100, 300 and 1,000% of GDP is first passed, years 25 to 300, and the payment marks). **No threshold is set here.** 384r (answered by OA-20261212-01, status unverified, not read at its sources) found no evidence of a size at which a fund controls its government: stock against GDP is a scale measure; the evidence points to (1) stock against GDP and against annual receipts, (2) the fund's annual payments against government receipts and how discretionary they are, (3) domestic market exposure and governance safeguards. The table below reads (1) and (2) and sets (3) as a labelled assumption.
+
+**The bases and where each comes from.**
+- GDP and the fund stock L: the run's own paths (the stock identity of S1).
+- Household wealth: the run's own path (the household arm's lines weighted to the adult population, as `revenue.follow`). At year 1 it is 5.65 times GDP (median over paths), against the register's I-D4a 6.14 central (low 5.80, high 7.5); I did not find why (the arm's lines are not the register's total), so read L against wealth as against the run's own wealth.
+- Government receipts: the pack's total current receipts, 41.2% of GDP (`data/country-packs/GBR/receipts.csv`, 2025-26 forecast), held as a constant share of GDP (the model carries no path of it). Public expenditure: the pack's total, 36.82% of GDP (2019 outturn), constant likewise. **Government debt: not in the model or the pack**, so no ratio is given.
+- The equity market: **an assumption.** The model has no equity allocation: `A2` is the reserve-target rule (a mean of the receipts-based target over five years, `swf-redesign.md`), not an allocation; the fund earns the single all-assets real return of I-D1a (housing, equity, bonds, bills; 4.74% mean), and `safe_share` is not set in these cells. The "UK listed market" column holds L against UK listed-company market capitalisation taken as 84.1% of GDP at all times (OECD Corporate Governance Factbook 2025, December 2024, as reported by OA-20261212-01 and not read at source); it is L as a multiple of that market if the whole of L were in UK listed equities, and scales linearly with any smaller share.
+- Payments: the pounds the fund pays towards the replaced taxes' revenue each year (`repl_paid`, the stock identity's "cuts paid"), as a share of the receipts above. Its upper limit in these cells is the whole retired revenue: 76.4% of receipts (31.46% of GDP, the six and the nine retired, over 41.2%).
+
+**The reference cell (a, x 10, N1; medians over the paths that reach the level, or over all paths at the year).**
+
+| row | paths | year | L % GDP | L % household wealth | L x receipts | L x expenditure | L x UK listed market (assumed) | payments % receipts |
+|---|---|---|---|---|---|---|---|---|
+| L reaches 10% of GDP | 100% | 3 | 14 | 2.6 | 0.3 | 0.4 | 0.17 | 0.0 |
+| 30% | 100% | 6 | 35 | 6.3 | 0.8 | 0.9 | 0.41 | 0.0 |
+| 100% | 100% | 15 | 108 | 19.7 | 2.6 | 2.9 | 1.28 | 0.1 |
+| 300% | 99% | 36 | 317 | 55.7 | 7.7 | 8.6 | 3.77 | 1.3 |
+| 1,000% | 91% | 70 | 1,052 | 157.0 | 25.5 | 28.6 | 12.5 | 7.0 |
+| year 25 | 100% | 25 | 185 | 32.5 | 4.5 | 5.0 | 2.2 | 0.6 |
+| year 50 | 100% | 50 | 452 | 80.2 | 11.0 | 12.3 | 5.4 | 3.4 |
+| year 100 | 100% | 100 | 1,810 | 268.4 | 43.9 | 49.2 | 21.5 | 20.8 |
+| year 200 | 100% | 200 | 16,623 | 1,633 | 403.5 | 451.5 | 198 | 63.9 |
+| year 300 | 100% | 300 | 183,947 | 9,199 | 4,465 | 4,996 | 2,187 | 76.4 |
+
+The 100%, 300% and 1,000% rows' L values are above their label because L is read in the first year it is at or above it (median over paths). N2 and N3 (and every other cell) are in `bases.csv`; at a higher levy the same levels come earlier (L reaches 1,000% of GDP at year 70, 65 and 60 at N1, N2, N3) with the same ratios to the bases at those levels, as the bases are constant shares or grow with GDP.
+
+**Read across the 8 cells (N1; `bases.csv` for the rest).**
+
+| cell | L % household wealth at year 50 / 100 / 300 | payments % receipts at year 100 | payments first reach 55% of receipts: share of paths, median year | peak (median over paths) |
+|---|---|---|---|---|
+| a, x 5 | 84 / 322 / 14,965 | 4.5 | 11%, year 292 | 47.2 |
+| a, x 10 | 80 / 268 / 9,199 | 20.8 | 90%, year 177 | 76.4 |
+| a, x 20 | 67 / 95 / 5.7 | 52.6 | 69%, year 94 | 76.4 |
+| a, x 30 | 49 / 4.8 / 2.2 | 12.8 | 59%, year 67 | 63.9 |
+| b, x 5 | 80 / 263 / 3,901 | 7.0 | 60%, year 286 | 56.2 |
+| b, x 10 | 78 / 222 / 2,669 | 29.9 | 100%, year 152 | 76.4 |
+| b, x 20 | 63 / 88 / 499 | 71.8 | 100%, year 83 | 76.4 |
+| b, x 30 | 44 / 8.6 / 25 | 49.7 | 99%, year 61 | 76.4 |
+
+**What the numbers show (no threshold applied).**
+1. **Against the household's own wealth** the stock passes the whole of household wealth between years 50 and 70 in (a) and (b) at x 10, N1 (80% at year 50, 157% at the 1,000%-of-GDP crossing at year 70; (b): 77% and 104% at year 59), and is 9,199% of it at year 300 in (a). The wealth is the households' own path, not including the fund.
+2. **Against receipts and spending** L is 2.6 times annual receipts when it reaches 100% of GDP and 25 times at 1,000%. Norway's reported 9.3 times (GPFG, OA-20261212-01, 31 December 2025) is passed between years 36 and 50 of the reference cell (7.7 times at year 36, 11.0 at year 50), as is Norway's reported 385% of GDP (317% at year 36, 452% at year 50); Alaska's reported 125% of GDP is passed between years 15 and 25 (108% and 185%).
+3. **Payments are the control channel the evidence points to, and they are large in the late years by design.** At x 10, N1, (a) the payments reach 55% of receipts (Alaska's reported POMV share, one of two APFC statements that do not agree) in 90% of paths, at a median year 177, and 66% in 86%, year 202; the ceiling is 76.4% (the whole retired revenue). At x 20 the same marks come at year 94 and 105 (a). Faster pace therefore brings the fiscal dependence earlier and a bounded L later (x 20, 30 in (a): L at year 300 is 74% and 31% of GDP), slower pace the opposite (x 5: 11% of paths ever reach 55% in 300 years in (a)). A caution: the payments are the replaced taxes' revenue that the proposal promises; their share of receipts is how much of the state the fund finances, not evidence of how much discretion anyone has over them. 384r's second point (legal discretion over the transfers, pause and conditioning) is a design property of the council rule and is not measured here: in these cells the rule pays by formula and pauses only when L is below its floor.
+4. **Against a domestic market** (assumed 84.1% of GDP, whole stock in it) the fund is 1.28 times the UK listed market at 100% of GDP. For comparison with the company reference points OA-20261212-01 section 4 reports (notification from 3%, "significant control" above 25% of shares, mandatory offer at 30% of voting rights; company-law analogies, not state-control thresholds), a fund wholly in UK listed equities holds 3% of the market at L = 2.5%, 25% at L = 21% and 30% at L = 25% of GDP: arithmetic of the assumed market size, the 25% and 30% are reached by year 6 of the reference cell (L is 14% of GDP at year 3, 35% at year 6). Any real allocation is far below "wholly in", and is not in the model: the answer to the brief's open question is that the model has **no allocation**; the equity share of L would be a new assumption.
+
 ## Limits
 
 - One seed, 1,000 paths a cell (the headline point has 10,000). Medians of the cells agree with run 8 where they overlap (year 100, x 10, N1, (a): 1,810 against 1,730).
 - The decomposition is for the median-path statistics and three named paths; it is not a decomposition of the mean (the mean is dominated by the paths with the best returns).
 - `release_and_repaid` is the model's `release` (or `extra_used` when the cap flag is off) plus the government repayment; both are zero in every cell here.
 - The return rate is the fund's `rr` as the model records it (median over all path-years); the GDP growth is the realised path growth. I did not split `rr` into the asset allocation: the equity allocation of L (the brief's open question) is not read here; S2 needs it.
-- **Not done:** S2 (the size against GDP, household wealth, the equity market, receipts, debt and the council's spending, with 384r's thresholds: 384r is open and its evidence is not in the repo) and S3 (after 364c's study). No threshold is chosen here: the 10% and 1,000% in the brief's question are the author's, and this report states none as a finding.
+- **Not done:** government debt (not in the model or the pack); the council's annual spending as a separate series (the model has none; total public expenditure of the pack stands in as a constant share of GDP); S3 (after 364c's study). No threshold is chosen here: the 10% and 1,000% in the brief's question are the author's, and this report states none as a finding. The OA note's figures (Norway, Alaska, OECD market capitalisation, company-law marks) are as reported by it, unverified, and not read at source by me.
