@@ -1,7 +1,7 @@
 # 382: What a failure looks like: define it from run 8's paths, replacing the binary flag
 
-- **Status:** ready (priority set by the author and the guru, 2026-12-12): first for agent 2
-- **Agent:** 2
+- **Status:** ready (S1 run done and green, run 48949806128; continued by agent 4 after agent 2 ran out of tokens, 2026-12-12): the analysis, the report and the S2 proposals remain
+- **Agent:** 4
 - **Needs:** none
 - **Length:** 2
 - **Asks:** none
