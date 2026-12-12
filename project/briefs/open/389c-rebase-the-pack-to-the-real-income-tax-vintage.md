@@ -1,6 +1,6 @@
 # 389: Rebase the pack to the real income-tax series (30.958% of GDP) before run 9
 
-- **Status:** ready
+- **Status:** in progress (S1 pushed)
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3
@@ -46,11 +46,25 @@ Findings to use (395r): the model's ST5 shares cite a February 2023 OBR forecast
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
+- **Done:** S1 (pushed, checks not yet read): `build_gbr.py` reads eleven lines from `inputs-real.csv` (OBR EFO October 2026 outturn, National Accounts basis, three decimals) and the pack is rebuilt; register rows I-T3a, d, e, f, h, i, j, k, l, m, n and I-D7b take the real values (low = central = high, one outturn point) and I-D7c is re-derived; `x2` target 7.701; pack sha, legacy digest and the tripwire re-pinned; docs (`country-pack.md` 3.4, `comparator.md`, `drivers.md`) updated.
+- **Next:** read `standard-checks` on the S1 push; the guru confirms the six's basis (National Accounts 7.701, chosen here; cash 8.110); then S2 (the unreactive check run, `results/pack-rebase/report.md`).
+- **Decisions:** the six of phase 1 is the National Accounts 7.701, the same series as the nine (open question: guru confirms before S2). Author ruling (2026-12-12, this session): the three lines the real series does not give (fuel_duty, total_hmrc, total_current) stay as forecast rows beside the outturn rows, flagged for research. I also left paye and self_assessment at forecast: the real PAYE 280.5 plus self assessment 54.1 is 334.6 against income tax 329.4 (the other adjustments are -5.2), so the pack's parts-of-parent rule could not hold. 'Re-solve the pace x' (design 2): x is a lever (I-D8o) and the relief comes out of the council run on the pack, so there is no separate solve; both follow the new pack in S2's run.
+- **Gotchas:** the pack's receipts now carry two bases for 2025-26; `pack._one` merges them when no basis is asked for and refuses a line present in two bases. The legacy digest moved (the retired-tax receipts feed it) and was recaptured once with `test_legacy_digest.py --capture` under the brief's re-pin instruction; the guru confirms this was the author's word (113c). The household evaluation hashes in the tripwire did not move.
 - **Resume:** none.
-- **Not run:** everything.
-- **State:** not started
+- **Not run:** no study; the test suites (CI only).
+- **State:** S1 pushed; `standard-checks` started, not read.
 <!-- progress:end -->
+
+
+Change report (S1)
+- Task: 389c S1, the pack and register on the real 2025-26 outturn
+- Files changed: `model/model_v3/pack/build_gbr.py` (reads the eleven lines from `inputs-real.csv`; the rest stay forecast); `data/country-packs/GBR/receipts.csv`, `manifest.json`, `NOTICE.md` (rebuilt); `model/model_v3/core/pack.py` (`_one` merges two bases of one year); `model/model_v3/levers.json` (`x2` target 8.11 to 7.701; x1 pointers unchanged); `model-specs/inputs.md` (rows I-T3a, d, e, f, h, i, j, k, l, m, n, I-D7b, I-D7c), `data/input-register/inputs.json` and `inputs-display.yml` (three decimals) regenerated; `tests/model/model_v3/test_pack.py` (pack sha pin, one two-bases test); `tests/model/model_v3/fixtures/legacy_digest.json` and `project/restructure/move-tripwire-baseline.json` (re-pinned); `model-specs/comparator.md`, `country-pack.md`, `drivers.md` (numbers and vintage).
+- What is different now: the nine taxes are 30.958% of GDP (31.46), the six 7.701 (8.11), income tax and NICs 17.384 (17.13); every changed row has the source OBR EFO October 2026 Tables A.3 and A.5, basis National Accounts, 2025-26 outturn. Unchanged, at the March 2023 forecast and flagged for research: paye, self_assessment, fuel_duty, total_hmrc, total_current (and the register rows I-T3b, c, g, o, p). Pack sha256 e08593ae (was 9077a83f).
+- New or changed interfaces: none (a receipts sum without a basis reads both bases of a year).
+- Acceptance criteria: every changed number has a source and a basis: met. Run 8's committed records untouched: met (no file under `results/` changed). The side-by-side report: S2.
+- Deviations from the brief: the legacy digest recaptured (needed by the pack change; see Gotchas); paye and self_assessment also left at forecast.
+- Risks / follow-ups: the mixed bases of one year (DH1b and the retired-tax lines mix outturn and forecast; the five forecast lines are not summed with the outturn ones by any model path I found); research should supply fuel duty, the totals, and PAYE and SA on a basis that satisfies the parts rule. Tests pinning old pack numbers that I did not find will show in CI.
+- Instruction friction: none.
+- Verification: `check_agent_docs.py` clean; tripwire PASS after the re-pin (inputs, legacy, pack, evaluation); `build_inputs.py` and `build_metrics.py` ran (no change to metrics.json); `standard-checks` started, not read.
+- Overview sections likely needing an update: the pack vintage line.
+- Commit / branch: `code/389-rebase-pack`.

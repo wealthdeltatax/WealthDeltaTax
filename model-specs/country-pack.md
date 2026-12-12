@@ -121,9 +121,9 @@ One row per tax line, central forecast year, share of GDP, so the revenue closur
 | `fiscal_year` | text | `2025-26` | no | |
 | `pct_gdp` | float | % of GDP | no | 0 <= x < 100 |
 | `gbp_bn` | float | £ bn nominal | yes | where the source gives it |
-| `basis` | text | `forecast` or `outturn` | no | the held file is a March 2023 forecast |
+| `basis` | text | `forecast` or `outturn` | no | each line carries its own basis (389c): eleven lines are the OBR EFO October 2026 2025-26 outturn, National Accounts basis; five (`paye`, `self_assessment`, `fuel_duty`, `total_hmrc`, `total_current`) stay the March 2023 forecast, not rebased (flagged for research) |
 
-Cross-checks: `paye + self_assessment` <= `income_tax`; `stamp_property + stamp_shares` <= `stamp_duties`; the lines the model sums (M1d) equal 8.11% of GDP within 0.01 (an interim check, X2 below). The stamp-duty sub-rows must not be summed with their parent; this is the double count corrected on 2026-11-17 (`drivers.md` section 1).
+Cross-checks: `paye + self_assessment` <= `income_tax`; `stamp_property + stamp_shares` <= `stamp_duties`; the lines the model sums (M1d) equal 7.701% of GDP within 0.01 (8.11 before 389c) (an interim check, X2 below). The stamp-duty sub-rows must not be summed with their parent; this is the double count corrected on 2026-11-17 (`drivers.md` section 1).
 
 ### 3.5 household_incidence.csv
 Long form, by income group, from the household effects-of-taxes-and-benefits tables.
