@@ -36,11 +36,7 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1: the columns and a test that they equal the same numbers computed from the path records
-- **Decisions:** none.
-- **Gotchas:** none.
-- **Resume:** none.
-- **Not run:** everything.
-- **State:** hold
+- **Done:** S1: `results/headline/run.py` appends five columns to every `ribbons.csv` row (after `x` and `levy`; the contract columns keep their place): `political_failure_share`, `six_not_done_share`, `nine_not_done_share`, `government_draw_share`, `paths`, cumulative to the row's year (the time rows take the horizon; a skipped cell has blanks), from the cell's path records (`cell_shares`, `add_shares`). The writer `out/final_run.py` is unchanged. The contract note is in `model-specs/lever-register.md` (data contract, item 3). Test `tests/model/model_v3/test_ribbon_shares.py` (the shares equal a path-by-path count at years 1 to 300; the failure share never falls). Stacked on `code/380-fsum` (PR 155: the same driver).
+- **Next:** S2 on the dry run: the columns read back from the merged file, both chunkings byte for byte.
+- **State:** review once the dry run is green
 <!-- progress:end -->
