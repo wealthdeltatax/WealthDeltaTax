@@ -2,6 +2,9 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-12 (late): friction log triaged; guides edited; 387c written
+The guides now carry what two or more entries asked for: decode a multi-job log per job, the full-size part rule (chunk 1000, three workers, fresh process, checkpoint one part, memory line), run-appearance delay, the conventions path, and a Touches checklist in the brief template. Nine entries moved to the archive; four stay open. The remaining tool gaps (decode per job, timing-check group, numerics path, memory line) are brief 387c. The 211c skills re-upload stays an author to-do.
+
 ## 2026-12-12 (night): 342c retired: the bracket's answer to 379c's gate
 
 - **342c merged (S1 PR 162, S2 setup PR 166, S2 run and report PR 168) and retired.** Run 48978048272 (two jobs, about 12 minutes each, results branch `results/288c-342-48978048272`; outputs and `report.md` in `results/final-run/2026-12-12-selected-bracket/`): the mirror bracket (upside E3 +0.5, B1 +0.25, T1 +0.25, S1 +0.05; adverse the exact negatives) at the point x 10, N1, 10,000 paths, the same seed as run 8, beside the zero-effects point, on the three failure axes. Illustrative scenarios, the author's judgement, not a forecast.
