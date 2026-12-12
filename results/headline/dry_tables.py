@@ -17,6 +17,11 @@ for s in ('a', 'b'):
         x = h[g]
         md.append(f'| {name} | ' + ' | '.join(pc(x['by_year'][y]) for y in yrs) + f" | {f(x['median'])} | {f(x['p10'])} | {f(x['p90'])} | {pc(x['never'])} |")
     r = h['refund']
+    fs_ = h.get('from_start')
+    if fs_:
+        md += ['', 'Completion time, two counts: **calendar years from launch** (the table above) and years from the start of replacement (the count of 359c and 366c); first replacement year, median: ' + f(fs_['first_replacement_year_median']) + f"; started {pc(fs_['started_share'])}% of paths.", '',
+               '| | from launch, median | from the start of replacement: median (P10 to P90) | never % |', '|---|---:|---|---:|']
+        md += [f"| {nm} | {f(h[g]['median'])} | {f(fs_[g]['median'])} ({f(fs_[g]['p10'])} to {f(fs_[g]['p90'])}) | {pc(fs_[g]['never'])} |" for g, nm in (('six', 'the six'), ('nine', 'the nine'))]
     md += ['', '### 2. The marks', '', f"Paths with an unpaid refund: {pc(r['paths_with_unpaid'])}%; total to date at the end, median {f(r['total_median'], 3)}% of GDP; peak median {f(r['peak_median'], 3)}, maximum {f(r['peak_max'], 3)}; paths with political failure: {pc(h['political_failure_share'])}%.", '',
            '### 3. Payers, net WDT and the bloc by decade (mean over paths)', '', '| decade ending | payers | net WDT % GDP | bloc | half | maj50 |', '|---:|---:|---:|---:|---:|---:|']
     md += [f"| {d} | {f(v['payer_share'], 3)} | {f(v['net_wdt_pct_gdp'], 2)} | {f(v['bloc'], 3)} | {f(v['half'], 3)} | {f(v['maj50'], 3)} |" for d, v in h['by_decade'].items()]
@@ -47,12 +52,14 @@ for s_ in ('a', 'b'):
 md += ['', 'The completion curves (share of paths with the six and the nine replaced, by year; the horizon is censoring) are in `completion.csv`; the fan of the annual shortfall (P10, P25, median, P75, P90, P95) in `shortfall_fan.csv`.', '']
 
 md += ['## 0. The x by levy grid (every case a point run): the six\'s median time (years), never-share of the six and the nine, refund failure, borrowing', '',
-       '| situation | x | levy | six median (P10 to P90) | six never % | nine never % | paths with an unpaid refund % | paths with a borrowing draw % | peak draw, median % GDP | peak claim, median % GDP |', '|---|---:|---|---|---:|---:|---:|---:|---:|---:|']
+       '| situation | x | levy | six median, calendar years from launch (P10 to P90) | six never % | nine never % | paths with an unpaid refund % | paths with a borrowing draw % | peak draw, median % GDP | peak claim, median % GDP |', '|---|---:|---|---|---:|---:|---:|---:|---:|---:|']
 for key, g in H['grid'].items():
     sit_, x_, lev_ = key.split('|')
     bo = g['borrowing']
     pk, cl = bo['peak_year_pct_gdp'], bo['peak_claim_pct_gdp']
     md.append(f"| {sit_} | {x_} | {lev_} | {f(g['six']['median'])} ({f(g['six']['p10'])} to {f(g['six']['p90'])}) | {pc(g['six']['never'])} | {pc(g['nine']['never'])} | {pc(g['refund']['paths_with_unpaid'])} | {pc(bo['paths_with_draw'])} | {f(pk['median'], 3) if pk else 'n/a'} | {f(cl['median'], 3) if cl else 'n/a'} |")
+md += ['', 'Labels. Every completion time above is **calendar years from launch**; the years from the start of replacement are in `headline.json` (`from_start`) and in the point tables, with the first replacement year. The borrowing draw share is for the headline fund (A2, s 6, cap flag off, a labelled choice, not a result); the 359c rows (a 6.7%, b 2.8% at x 10, N1) are the base fund A2 s 3, and 361c has 5.5% for the base against 0.7% for A2 s 6 (a). Severity (section 2b) covers the 32 grid and point cases, not the ribbon and cube cells.', '',
+       '### Accepted limits (the run record)', ''] + [f'- {x}' for x in H.get('accepted_limits', [])]
 md += ['', '## 0b. Acceptance checks of the run', '', '```', json.dumps(I['acceptance'], indent=1, default=str), '```', '']
 rows = list(csv.DictReader(open(f'{D}/ribbons.csv', encoding='utf-8')))
 md += ['## 4. One lever at a time: the six\'s median time (years) and never-share, nine\'s never-share', '', '| situation | lever | value | six median (P10 to P90) | six never | nine never |', '|---|---|---|---|---|---|']

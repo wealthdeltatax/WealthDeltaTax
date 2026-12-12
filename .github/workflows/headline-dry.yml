@@ -34,7 +34,7 @@ jobs:
     with:
       brief: 288c
       role: ${{ inputs.by || 'code' }}
-      driver: results/headline/run.py --mode dry --parts 2 --part ${{ matrix.part }} --workers {nproc} --out out
+      driver: results/headline/run.py --mode dry --parts 2 --part ${{ matrix.part }} --workers -1 --out out
       out_dir: out
       artifact: headline-dry-part-${{ matrix.part }}
       timeout: 90
