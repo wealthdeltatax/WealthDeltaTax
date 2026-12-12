@@ -2,6 +2,15 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-12 (late): friction log triaged; guides edited; 387c written
+The guides now carry what two or more entries asked for: decode a multi-job log per job, the full-size part rule (chunk 1000, three workers, fresh process, checkpoint one part, memory line), run-appearance delay, the conventions path, and a Touches checklist in the brief template. Nine entries moved to the archive; four stay open. The remaining tool gaps (decode per job, timing-check group, numerics path, memory line) are brief 387c. The 211c skills re-upload stays an author to-do.
+
+## 2026-12-12 (night): 342c retired: the bracket's answer to 379c's gate
+
+- **342c merged (S1 PR 162, S2 setup PR 166, S2 run and report PR 168) and retired.** Run 48978048272 (two jobs, about 12 minutes each, results branch `results/288c-342-48978048272`; outputs and `report.md` in `results/final-run/2026-12-12-selected-bracket/`): the mirror bracket (upside E3 +0.5, B1 +0.25, T1 +0.25, S1 +0.05; adverse the exact negatives) at the point x 10, N1, 10,000 paths, the same seed as run 8, beside the zero-effects point, on the three failure axes. Illustrative scenarios, the author's judgement, not a forecast.
+- **Result (situation a):** ever-breach share 15.86% with no effects, 13.30% upside, 17.78% adverse (about -16% and +12% of the failures); the 100-years-or-more persistence tier 9.72% to 6.92% and 11.82%; lowest runway under 5 years 15.91% to 13.33% and 17.85%; six median -5 and +6 years, nine -12 and +14; payer share at year 30 +2.0 and -2.1 points. **Situation b:** about 1% throughout; tier moves are a handful of paths and no direction should be read. **No tier appears or vanishes; the failure is the same slow late drain in every case.** The response is a little stronger upside than adverse.
+- **The guru's reading of 379c's gate.** At this size the effects move the failure map modestly (2 to 3 points of paths in (a)) and not in kind; they are second order beside the pace, which moves (a) failure from 16.5% at x 10 to 64% at x 20. The bracket is small by construction (half a percent of output, a quarter of a point of return, five percent of the bill); it does not show what a large behavioural response does. So the accumulation and price block (379c) is not needed to read the pace and levy map, and it is not ruled out as a stress at a larger signed range. 379c stays on hold for the author's call; its `Needs` are cleared.
+
 ## 2026-12-12 (evening, 3): PRs 160, 165 and 166 merged; instructions to the agents; 378c vintage ruled (provisional)
 
 - **Merged (checks green; the briefs stay open):** PR 160 (364c S1 and S2: the design note and the `council_control` lever with its tests, tripwire re-pinned), PR 165 (378c S1: `inputs-real.csv`, 46 rows of comparator inputs beside the real series), PR 166 (342c S2 setup: the bracket sheets, the 382c axes, the selected-points workflow, not run).
