@@ -2,6 +2,9 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-12 (night, 2): 378c retired
+PR 173 merged: the paired comparator rerun on the real 30.958% series (run 49003525254) is the headline; run 48979981730 (old 31.46%) is the labelled sensitivity. The vintage moves no conclusion: across 216 nine-tax no-shock cells the median largest gap differs by at most 0.39 pp of GDP and the run share by at most 2.5 points. The WDT relief is re-sized at the same retirement pace, not re-solved (a stated approximation). The pack vintage rebase is left for the next headline refresh.
+
 ## 2026-12-12 (night): 364c, 370c and 387c retired; 383c and 386c released
 PRs 170, 172 and 171 merged. 364c: the proactive council study (no setting chosen): failure falls to at most 1.4% at lag 3 in all 24 cells against up to 82% unreactive; at (a) x 20 and x 30 a third to two thirds of reversing paths have not settled by year 300; dwell of 5 years halves level changes. 370c: the headline run writes `paths.csv` with the three failure axes at the reference point and labels the old flags as diagnostics; its printers are unrun until the next headline run. 387c: `decode_read.py` per job, `timing-check` in its own concurrency group, a numerics line from the shared workflow, a peak-memory line. 383c (S3 addendum) and 386c (threshold as second control, reversible) are ready. 378c stays open: the author asked for a rerun at the real 30.96% series.
 
