@@ -1,6 +1,6 @@
 # 385: The threshold map on the 288c settings: a joint grid of coverage pace and replacement pace
 
-- **Status:** ready (the author's answers 1 to 4, 2026-12-12)
+- **Status:** review (S1 done, the grid awaits the guru's approval)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3
@@ -39,11 +39,18 @@ S1 settles the exact grid and cost.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1: the grid, its cost and the check that the fixed cell reproduces run 8's cell (counted from the start of replacement); the guru approves the grid
-- **Decisions:** none.
+- **Done:** S1: `results/threshold-grid/grid.md`: the grid (224 cells at 1,000 paths in four blocks plus 4 point cases at 10,000), what each cell reports, the cost from run 8's own plan figures (weight 271, 2 parts of about 42 minutes, headroom 8 times; the three-seed option 719 weight, 4 parts of about 55 minutes), the listed exclusions, the reproduction check.
+- **Next:** the guru approves the grid and settles the four decisions at the end of `grid.md` (one or three seeds; block B across x; block D at all x; archetypes for every cell); then S2 (the driver, the workflow, a timing part first, the run, the report); S3 after 373c is merged (it is).
+- **Decisions:** `w_start` = start / end so the start stays in pounds when the end moves; no run in S1.
 - **Gotchas:** none.
-- **Resume:** none.
-- **Not run:** everything.
-- **State:** ready
+- **Resume:** read `results/threshold-grid/grid.md`.
+- **Not run:** S2, S3.
+- **State:** review (S1, waiting for the guru's approval of the grid)
 <!-- progress:end -->
+
+## Change report (S1)
+- **What changed:** new `results/threshold-grid/grid.md` (the proposal); this brief. No model file, number, test, workflow or default changed; nothing run.
+- **Result:** S1 done: the grid, its cost and the reproduction check are proposed; the four decisions for the guru are at the end of the page.
+- **Checks:** `check_agent_docs.py` and lane plan `--check` run locally (below). The tripwire is not needed (no model file touched).
+- **Instruction friction:** none.
+- **Verdict:** READY TO MERGE for S1 (docs only, inside Touches); S2 waits for the guru's approval of the grid.
