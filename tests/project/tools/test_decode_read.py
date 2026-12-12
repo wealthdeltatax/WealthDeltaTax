@@ -102,3 +102,43 @@ def test_the_command_line_runs_isolated(tmp_path):
     r = subprocess.run([sys.executable, "-I", str(TOOL), str(FIXTURE), str(tmp_path / "out")], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
     assert (tmp_path / "out" / "small.csv").read_bytes() == CSV
+
+
+def _job_lines(job, name, data):
+    gz = base64.b64encode(gzip.compress(data)).decode()
+    ts = "2026-12-12T10:00:00.0000000Z "
+    return [f"{job}\tprint\t{ts}{hashlib.sha256(data).hexdigest()}  out/{name}",
+            f"{job}\tprint\t{ts}=====FILE-BEGIN {name} =====", f"{job}\tprint\t{ts}{gz}", f"{job}\tprint\t{ts}=====FILE-END {name} ====="]
+
+
+def test_a_two_job_log_decodes_per_job_with_every_sha_matching(tmp_path, capsys):
+    """387c: two jobs print a file of the same name; each is checked against its own sha256 and written to its own folder."""
+    a, b = b"x,1\n", b"x,2\nmore\n"
+    log = tmp_path / "two.log"
+    log.write_text("\n".join(_job_lines("point (up) / study 342c", "sel.csv", a) + _job_lines("point (adverse) / study 342c", "sel.csv", b)), encoding="utf-8")
+    assert decode(log, tmp_path / "out") == 0
+    assert (tmp_path / "out" / "point_up_study_342c" / "sel.csv").read_bytes() == a
+    assert (tmp_path / "out" / "point_adverse_study_342c" / "sel.csv").read_bytes() == b
+    assert capsys.readouterr().out.count("OK ") == 2
+
+
+def test_a_two_job_log_still_fails_on_a_wrong_sha(tmp_path):
+    a, b = b"x,1\n", b"x,2\n"
+    lines = _job_lines("j1", "f.csv", a) + _job_lines("j2", "f.csv", b)
+    lines[4] = lines[4].replace(hashlib.sha256(b).hexdigest(), "0" * 64)
+    log = tmp_path / "two.log"
+    log.write_text("\n".join(lines), encoding="utf-8")
+    assert decode(log, tmp_path / "out") == 1
+    assert (tmp_path / "out" / "j1" / "f.csv").exists() and not (tmp_path / "out" / "j2" / "f.csv").exists()
+
+
+def test_the_headline_driver_prints_a_peak_memory_line():
+    """387c: job() ends with `peak N MB` from ru_maxrss (a fresh process per job, so a per-job peak)."""
+    import ast
+    src = (ROOT / "results" / "headline" / "run.py").read_text(encoding="utf-8")
+    fn = next(n for n in ast.parse(src).body if isinstance(n, ast.FunctionDef) and n.name == "peak_mem")
+    ns = {}
+    exec(compile(ast.Module([fn], []), "run.py", "exec"), ns)
+    line = ns["peak_mem"]()
+    assert line.startswith("peak ") and line.endswith(" MB") and int(line.split()[1]) > 0
+    assert "peak_mem()" in src.split("def job(item):")[1].split("def ", 1)[0]

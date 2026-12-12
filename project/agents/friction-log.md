@@ -28,14 +28,14 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Instruction: brief 281c stage 0 ("to every printed digit") under the pinned numerics path.
 - Happened: 259c's committed files came from the CPU's own AVX-512 path; on the pinned path they differ by up to 5.6e-16 in the csv files and in three residual checks.
 - Cost: a rerun. Suggest: a study records its numerics path beside its committed tables.
-- Status: open (briefed 387c; a study should record its numerics path beside its committed tables)
+- Status: fixed on the 387c branch (study-reusable.yml writes numerics.txt beside the tables and prints it; the PR number goes here at merge)
 
 ### 2026-12-06 · 280c · guru
 - Instruction: `AGENTS.md` Finishing step 1 (dispatch `timing-check` on the branch, read it after the merge).
 - Happened: `timing-check` on `main` for 280c (47616838587) ended cancelled; standard-checks on `main` shares one concurrency group per ref, and each guru or agent push to `main` after the merge starts a new group run. Cause not verified.
 - Cost: no timing result on `main` for the kernel change; covered by `timing-check` 47641150274 on 284c's branch (a commit with 280c's line), so no rerun.
 - Suggest: dispatch it on a quiet `main`, or give `timing-check` its own concurrency group.
-- Status: open (briefed 387c)
+- Status: fixed on the 387c branch (timing-check has its own concurrency group model-checks-timing, never cancelled)
 
 ### 2026-12-07 · 299c · code
 - Instruction: `project/agents/agent-code.md`, Reading a run (decode the log with `decode_read.py`).
