@@ -56,9 +56,7 @@ def test_every_number_in_the_data_is_a_cell_of_its_file(built):
     assert len(d["map"]) == len(rows(db.FILES["map"])) == 24
     assert all(r["cap"] == "off" for r in d["fund"])
     sizes = json.loads((ROOT / db.FILES["sizes"]).read_text())
-    for s in "ab":
-        for g in ("six", "nine"):
-            assert d["byyear"][s][g] == sizes["cells"][s + "|default"][g]["by_year"]
+    assert "byyear" not in d
     off = sizes["cells"]["a|N10 payer loss off"]; dflt = sizes["cells"]["a|default"]
     row = next(q for q in d["diffs"] if q["label"] == "N10 payer loss off")
     assert row["d"]["a"][0] == ["political failure, pt", round((off["political_failure_share"] - dflt["political_failure_share"]) * 100, 1)]
@@ -111,3 +109,39 @@ def test_every_term_the_page_uses_is_in_the_glossary():
     gl = json.loads((DASH / "glossary.json").read_text(encoding="utf-8"))
     db.check_glossary(gl, (DASH / "index.html").read_text(encoding="utf-8"))
     assert all(set(v) == {"name", "definition", "ref"} for v in gl.values())
+
+
+def test_run_8_views_equal_their_files(built):
+    d = data_of(built)
+    hl = json.loads((ROOT / db.FILES["sev"]).read_text())["grid"]
+    assert sorted(d["sev"]) == sorted(hl) and len(hl) == 32
+    for k, v in d["sev"].items():
+        assert v == hl[k]["severity"]["shortfall"]                                         # the block as the file holds it
+    for key, rel in (("rib", db.FILES["rib"]),):
+        src = rows(rel)
+        assert [{k: v for k, v in r.items() if k != "_i"} for r in d[key]] == src
+    cols = dict(comp=("situation", "x", "levy", "year", "six_done_share", "nine_done_share"), fan=("situation", "x", "levy", "year", "p10", "p25", "p50", "p75", "p90", "p95"))
+    for key, rel in (("comp", db.FILES["comp"]), ("fan", db.FILES["fan"])):
+        src = rows(rel)
+        assert len(d[key]) == len(src)
+        for r in d[key]:
+            assert r[:-1] == [src[r[-1]][c] for c in cols[key]]                          # the cells as text, nothing computed
+    pred = db.predictions(db.FILES["rec"])
+    assert len(pred) == 17 and [q["id"] for q in pred] == ["P%d" % i for i in range(1, 18)] and d["pred"] == pred
+    assert {q["verdict"].split(",")[0].split(" ")[0] for q in pred} <= {"held", "failed", "not", "partly"}
+
+
+def test_slim_files_are_rows_of_the_run_8_files():
+    for name in ("completion", "shortfall_fan", "ribbons"):
+        r = rows("results/dashboard/data/%s.csv" % name)
+        assert r and all(x["brief"] == "288c" and x["commit"] == "26d53309" for x in r)
+    assert {(r["x"], r["levy"], r["situation"]) for r in rows("results/dashboard/data/completion.csv")} == {(x, l, s) for x in "5 10 20 30".split() for l in ("N1", "N2", "N3", "constant") for s in "ab"}
+    assert all(r["year"] == "1" or int(r["year"]) % 5 == 0 for r in rows("results/dashboard/data/completion.csv"))
+
+
+def test_no_needs_288c_placeholder_remains(built):
+    text = built.read_text(encoding="utf-8")
+    assert "Needs 288c" not in text and "needs 288c" not in text
+    for v in ("Completion", "Shortfall"):
+        assert f"['{v}'," in text
+    assert "Lever ribbons" in text and "held or failed" in text

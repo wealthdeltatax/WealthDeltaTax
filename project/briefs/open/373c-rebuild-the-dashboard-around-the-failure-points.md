@@ -51,13 +51,13 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 (the old views, studies, screenshots, studies code and the old glossary deleted) and S2: a new `build.py` (csv and json in, 6 views), page template, glossary (18 terms), test file, headless check, the workflow (builds, diffs, pytest, headless, screenshots artifact). Page 114 KB. The first check run failed only on number formatting (0 against 0.0 in the headless comparison); fixed; the second run 48857791696 is green (build and diff, test file, headless check at desktop and phone, light and dark, both situations) and `standard-checks` 48857802931 is green, both read.
-- **Next:** S3 after 288c. The screenshots are the artifact of run 48857791696; someone with download access may commit them to `results/dashboard/screenshots/`.
-- **Decisions:** view 6 reads the ledger (`assumptions-ledger.md`) and `sizes.json`, not `limitations.md` (PR 149 is not on main); views 2 and 4 use the percentiles and L at years 25, 100 and last because no committed file holds per-year completion or S and L for the tranche cells; the reference point's measured completion shares come from `sizes.json`.
-- **Gotchas:** nothing was run in a browser locally (rule); only `build.py` ran, and `node` parsed the page script.
-- **Resume:** the workflow run.
-- **Not run:** nothing locally beyond `build.py`; the test file and headless check ran on Actions.
-- **State:** hold
+- **Done:** S1, S2 (PR 150, merged) and S3 coded on `code/373-dashboard-s3`: Completion from run 8's `completion.csv` (32 cases), Shortfall from `severity.shortfall` of `headline.json` and `shortfall_fan.csv`, lever ribbons (P10 to P90, six and nine years) from `ribbons.csv`, the predictions held or failed under the map (`run-record.md`). Slim copies of three run 8 files are in `results/dashboard/data/` (made by `slim.py` from the results branch `results/288c-48854526971-chunk-1000`). The dashboard check is started by the `[run]` commit: started, not read.
+- **Next:** read the dashboard check; the author or guru rules on the screenshots (artifact download is blocked here).
+- **Decisions:** the map stays the 359c pace map (base fund); the run 8 views say they use the 288c headline (fund A2 s 6); lever ribbons show the median-year metrics only because the committed ribbons have no failure-share column (P15 not assessed); `byyear` (ledger point) dropped from the page; page values shown to three figures with the cell in the hover text.
+- **Gotchas:** ribbon fund_cap `replace` rows complete in 11 to 17 years because the fund drains: shown as the file gives them, with the lever label "cap fails at every setting tested (361c)". Page data is 368 KB.
+- **Resume:** the check run.
+- **Not run:** locally only `build.py`, the docs check, the lane plan check and the tripwire; the test file and headless check run on Actions.
+- **State:** S3 check started, not read
 <!-- progress:end -->
 
 ## Change report
@@ -68,3 +68,16 @@ None.
 - **Deviations:** screenshots are not committed (artifact download is blocked); view 4 shows L at years 25, 100 and last, not yearly S and L; view 2 is drawn through percentiles except at the reference point (both for lack of committed per-year files); no `project/STATUS.md` edit (its link line already points at the page).
 - **Outside Touches:** none beyond the workflow named in Touches.
 - **Verdict:** NEEDS THE AUTHOR (acceptance not yet met: the headless check unread, screenshots not committed, S3 pending).
+
+Change report (S3)
+- Task: 373c S3, dashboard views from run 8
+- Files changed: `results/dashboard/build.py` (reads run 8 severity, completion, fan, ribbons, predictions), `index.html`, `glossary.json` (censored), `check_headless.py` (new sources), `slim.py` and `data/*.csv` (slim copies of run 8 files), `tests/project/tools/test_dashboard_build.py`
+- What is different now: Completion is the run's own cumulative curves; Shortfall shows first breach, largest gap, expected shortfall and the fan; the lever ribbons and the predictions table are on the page; no "needs 288c" text remains
+- New or changed interfaces: none (the page, the workflow and the test keep their shape)
+- Acceptance criteria: every number equals its cell (tests and headless compare, started, not read); no deleted view (test); page 368 KB under the S2 limit of 1 MB; headless both schemes, phone and desktop, every view (started, not read); the page says it is a map, not a forecast (banner unchanged)
+- Deviations from the brief: lever ribbons use median years of completion, not failure share (no share column in the committed ribbons); screenshots not committed (download blocked)
+- Risks / follow-ups: ribbons and completion are slim copies of a results-branch file; if run 8 is re-run, rerun `slim.py`
+- Instruction friction: none
+- Verification: `check_agent_docs.py` rc 0, lane plan check rc 0, tripwire PASS, `build.py` rebuilt, JS parsed by node; dashboard check started by the `[run]` commit, not read
+- Overview sections likely needing an update: none
+- Commit / branch: `code/373-dashboard-s3`

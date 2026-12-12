@@ -1,0 +1,321 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy
+headline,288c,26d53309,a,"end threshold, GBP an adult",75000.0,+,six_median_time,,81,102,130,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"end threshold, GBP an adult",75000.0,+,nine_median_time,,199,229,265.9,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"end threshold, GBP an adult",300000.0,+,six_median_time,,76,91,114,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"end threshold, GBP an adult",300000.0,+,nine_median_time,,192,215,245,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"end threshold, GBP an adult",600000.0,+,six_median_time,,74,90,126,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"end threshold, GBP an adult",600000.0,+,nine_median_time,,189,213,251,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,threshold path,descent 10m over 40 years,,six_median_time,,73,85,106,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,threshold path,descent 10m over 40 years,,nine_median_time,,188,211,239,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,threshold path,descent 10m over 100 years,,six_median_time,,77,90,113,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,threshold path,descent 10m over 100 years,,nine_median_time,,193,217,247,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,threshold path,descent 10m over 200 years,,six_median_time,,88,108,138,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,threshold path,descent 10m over 200 years,,nine_median_time,,205,231,266,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,threshold path,"coupled (milestone 1, floor 0, dwell 5)",,six_median_time,,94,136,188,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,threshold path,"coupled (milestone 1, floor 0, dwell 5)",,nine_median_time,,214,256,291,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)",own,,six_median_time,,79,96,119,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)",own,,nine_median_time,,197,222,254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g50 20 years, cooperation on",,six_median_time,,79,96,119,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g50 20 years, cooperation on",,nine_median_time,,197,222,254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,six_median_time,,79,96,119,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,nine_median_time,,197,222,254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"opening short reserve, % of year-1 GDP",0.0,0,six_median_time,,79,96,119,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"opening short reserve, % of year-1 GDP",0.0,0,nine_median_time,,197,222,254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"opening short reserve, % of year-1 GDP",0.25,+,six_median_time,,79,96,119,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"opening short reserve, % of year-1 GDP",0.25,+,nine_median_time,,197,222,254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"opening short reserve, % of year-1 GDP",1.0,+,six_median_time,,79,96,118.2,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"opening short reserve, % of year-1 GDP",1.0,+,nine_median_time,,197,222,254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"opening short reserve, % of year-1 GDP",2.0,+,six_median_time,,78,96,118,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"opening short reserve, % of year-1 GDP",2.0,+,nine_median_time,,196.5,222,254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,pace_carry,off,,six_median_time,,79,96,119,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,pace_carry,off,,nine_median_time,,197,222,254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",1.0,+,six_median_time,,8,11,44,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",1.0,+,nine_median_time,,11,89,272,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",2.0,+,six_median_time,,10,12,41,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",2.0,+,nine_median_time,,11,59.5,266,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",3.0,+,six_median_time,,11,14,31,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",3.0,+,nine_median_time,,11,17,245,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",5.0,+,six_median_time,,14,17,26,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",5.0,+,nine_median_time,,14,17,197,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund_cap (multiple of L*, release rebated to payers)",1.0,+,six_median_time,,,,,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund_cap (multiple of L*, release rebated to payers)",1.0,+,nine_median_time,,,,,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund_cap (multiple of L*, release rebated to payers)",2.0,+,six_median_time,,130,194,277,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund_cap (multiple of L*, release rebated to payers)",2.0,+,nine_median_time,,,,,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,six_median_time,,87,121,243,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,nine_median_time,,222.8,247.5,274.4,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund_cap (multiple of L*, release rebated to payers)",5.0,+,six_median_time,,79,99,211.8,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund_cap (multiple of L*, release rebated to payers)",5.0,+,nine_median_time,,210.5,257.5,296.9,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"l_bound (L* bound, multiple of GDP)",1.0,+,six_median_time,,79,96,119,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"l_bound (L* bound, multiple of GDP)",1.0,+,nine_median_time,,197,222,254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"l_bound (L* bound, multiple of GDP)",2.0,+,six_median_time,,79,96,119,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"l_bound (L* bound, multiple of GDP)",2.0,+,nine_median_time,,197,222,254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"l_bound (L* bound, multiple of GDP)",3.0,+,six_median_time,,79,96,119,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"l_bound (L* bound, multiple of GDP)",3.0,+,nine_median_time,,197,222,254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,six_median_time,,76,93,116,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund size s (S target, A2)",3.0,+,nine_median_time,,194,219,250,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,fund cap flag,on,,six_median_time,,8,11,41,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,fund cap flag,on,,nine_median_time,,11,89,272,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund running cost o, basis points",5.0,+,six_median_time,,79,96,119,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund running cost o, basis points",5.0,+,nine_median_time,,197,223,256,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund running cost o, basis points",55.0,+,six_median_time,,79,96,118,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"fund running cost o, basis points",55.0,+,nine_median_time,,196,219,250,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,promise regime,rule,,six_median_time,,79,96,119,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,promise regime,rule,,nine_median_time,,197,222,254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,promise regime,"capped q 1, levy form, deferred",,six_median_time,,79,95.5,118,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,promise regime,"capped q 1, levy form, deferred",,nine_median_time,,196,221,253,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,line_growth,persons,,six_median_time,,77,93,115,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,line_growth,persons,,nine_median_time,,193,216.5,247,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,line_anchor,arm,,six_median_time,,74,86,104,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,line_anchor,arm,,nine_median_time,,183,201,223,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,incidence_scope,six,,six_median_time,,79,96,119,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,incidence_scope,six,,nine_median_time,,197,222,254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,crash scenario,A1,,six_median_time,,95,111,134,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,crash scenario,A1,,nine_median_time,,210,234,266,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,crash scenario,A2,,six_median_time,,82,99,122,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,crash scenario,A2,,nine_median_time,,198,224,255,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,crash scenario,A3,,six_median_time,,112,127,149,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,crash scenario,A3,,nine_median_time,,226,250,278,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,crash scenario,A4,,six_median_time,,84,102,126,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,crash scenario,A4,,nine_median_time,,201,226,258,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,incidence of the retired taxes,etb,,six_median_time,,79,96,119,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,incidence of the retired taxes,etb,,nine_median_time,,197,222,254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E1 output level, %",-10.0,-,six_median_time,,79,97,120,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E1 output level, %",-10.0,-,nine_median_time,,197,224,257,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E1 output level, %",-1.0,-,six_median_time,,79,96,119,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E1 output level, %",-1.0,-,nine_median_time,,197,222,254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E1 output level, %",1.0,+,six_median_time,,79,96,119,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E1 output level, %",1.0,+,nine_median_time,,197,222,254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E1 output level, %",10.0,+,six_median_time,,78,94,118,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E1 output level, %",10.0,+,nine_median_time,,195,220,252,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E2 extra growth, points a year",-1.0,-,six_median_time,,74,84,100,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E2 extra growth, points a year",-1.0,-,nine_median_time,,184,204,231,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E2 extra growth, points a year",-0.1,-,six_median_time,,78,95,117,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E2 extra growth, points a year",-0.1,-,nine_median_time,,196,220,253,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E2 extra growth, points a year",0.1,+,six_median_time,,79,97,121,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E2 extra growth, points a year",0.1,+,nine_median_time,,197,224,255.7,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E2 extra growth, points a year",1.0,+,six_median_time,,84,106,135,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E2 extra growth, points a year",1.0,+,nine_median_time,,207,235,268,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E3 productivity, %",-10.0,-,six_median_time,,78,94,118,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E3 productivity, %",-10.0,-,nine_median_time,,196,221,254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E3 productivity, %",-1.0,-,six_median_time,,79,96,118,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E3 productivity, %",-1.0,-,nine_median_time,,197,222,254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E3 productivity, %",1.0,+,six_median_time,,79,96,119,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E3 productivity, %",1.0,+,nine_median_time,,197,222,254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E3 productivity, %",10.0,+,six_median_time,,80,97,120,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E3 productivity, %",10.0,+,nine_median_time,,197,223,254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",-10.0,-,six_median_time,,78,95,118,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",-10.0,-,nine_median_time,,196,222,254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",-1.0,-,six_median_time,,79,96,118,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",-1.0,-,nine_median_time,,197,222,254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",1.0,+,six_median_time,,79,96,119,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",1.0,+,nine_median_time,,197,222,255,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,six_median_time,,79,96,120,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"E4 efficiency, %",10.0,+,nine_median_time,,197,222,254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"B1 base growth, points a year",-2.0,-,six_median_time,,97,126,160,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"B1 base growth, points a year",-2.0,-,nine_median_time,,243,272,295,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"B1 base growth, points a year",-0.5,-,six_median_time,,82,101,129,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"B1 base growth, points a year",-0.5,-,nine_median_time,,206.7,236,272,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"B1 base growth, points a year",0.5,+,six_median_time,,76,90,111,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"B1 base growth, points a year",0.5,+,nine_median_time,,188,209,237,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"B1 base growth, points a year",2.0,+,six_median_time,,72,80,95,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"B1 base growth, points a year",2.0,+,nine_median_time,,176,187,205,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"M1 inbound investment, % a year",-2.0,-,six_median_time,,79,96,119,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"M1 inbound investment, % a year",-2.0,-,nine_median_time,,197,223,255,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"M1 inbound investment, % a year",-0.5,-,six_median_time,,79,96,119,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"M1 inbound investment, % a year",-0.5,-,nine_median_time,,197,222,254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"M1 inbound investment, % a year",0.5,+,six_median_time,,79,96,118,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"M1 inbound investment, % a year",0.5,+,nine_median_time,,196,222,254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"M1 inbound investment, % a year",2.0,+,six_median_time,,78,95,118,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"M1 inbound investment, % a year",2.0,+,nine_median_time,,195,221,254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"T1 shock dampening, share",-1.0,-,six_median_time,,84,104,132,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"T1 shock dampening, share",-1.0,-,nine_median_time,,213,243,278,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"T1 shock dampening, share",-0.25,-,six_median_time,,80,98,123,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"T1 shock dampening, share",-0.25,-,nine_median_time,,202,229,263,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"T1 shock dampening, share",0.25,+,six_median_time,,77,93,115,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"T1 shock dampening, share",0.25,+,nine_median_time,,192,215,244.9,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"T1 shock dampening, share",1.0,+,six_median_time,,73,84,101.1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"T1 shock dampening, share",1.0,+,nine_median_time,,179,193,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,S1 spending share,-0.5,-,six_median_time,,79,96,118,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,S1 spending share,-0.5,-,nine_median_time,,195,218,250,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,S1 spending share,-0.1,-,six_median_time,,79,96,118,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,S1 spending share,-0.1,-,nine_median_time,,197,221,253,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,S1 spending share,0.1,+,six_median_time,,79,96,119,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,S1 spending share,0.1,+,nine_median_time,,197,223,255,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,S1 spending share,0.5,+,six_median_time,,79,96,119,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,S1 spending share,0.5,+,nine_median_time,,198,225,259,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"S1d debt-service inflow, % of GDP",-1.0,-,six_median_time,,79,96,118,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"S1d debt-service inflow, % of GDP",-1.0,-,nine_median_time,,195.1,219,250,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"S1d debt-service inflow, % of GDP",-0.25,-,six_median_time,,79,96,118,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"S1d debt-service inflow, % of GDP",-0.25,-,nine_median_time,,197,221,254,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"S1d debt-service inflow, % of GDP",0.25,+,six_median_time,,79,96,119,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"S1d debt-service inflow, % of GDP",0.25,+,nine_median_time,,197,223,255,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"S1d debt-service inflow, % of GDP",1.0,+,six_median_time,,79,96,119,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,"S1d debt-service inflow, % of GDP",1.0,+,nine_median_time,,197,224,257,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,spending-growth scalar e,0.5,+,six_median_time,,79,96,119,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,spending-growth scalar e,0.5,+,nine_median_time,,198,225,259,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,spending-growth scalar e,0.75,+,six_median_time,,79,96,119,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,spending-growth scalar e,0.75,+,nine_median_time,,198,225,258.3,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,spending-growth scalar e,1.25,+,six_median_time,,79,96,117,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,spending-growth scalar e,1.25,+,nine_median_time,,195,217,246,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,spending-growth scalar e,1.5,+,six_median_time,,78,95,115,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,a,spending-growth scalar e,1.5,+,nine_median_time,,191,211,237,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"end threshold, GBP an adult",75000.0,+,six_median_time,,74,85,100,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"end threshold, GBP an adult",75000.0,+,nine_median_time,,183,203,230,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"end threshold, GBP an adult",300000.0,+,six_median_time,,71,75,83,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"end threshold, GBP an adult",300000.0,+,nine_median_time,,175,187,205,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"end threshold, GBP an adult",600000.0,+,six_median_time,,71,74,81,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"end threshold, GBP an adult",600000.0,+,nine_median_time,,173,182,199,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,threshold path,descent 10m over 40 years,,six_median_time,,71,76,86,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,threshold path,descent 10m over 40 years,,nine_median_time,,178,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,threshold path,descent 10m over 100 years,,six_median_time,,71,77,84,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,threshold path,descent 10m over 100 years,,nine_median_time,,181,201,230,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,threshold path,descent 10m over 200 years,,six_median_time,,79,86,93,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,threshold path,descent 10m over 200 years,,nine_median_time,,186,205,260,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,threshold path,"coupled (milestone 1, floor 0, dwell 5)",,six_median_time,,82,95,107,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,threshold path,"coupled (milestone 1, floor 0, dwell 5)",,nine_median_time,,196,227,272,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"fund cost rule (government grant, years)",own,,six_median_time,,72,79,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"fund cost rule (government grant, years)",own,,nine_median_time,,180,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"fund cost rule (government grant, years)","g50 20 years, cooperation on",,six_median_time,,72,79,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"fund cost rule (government grant, years)","g50 20 years, cooperation on",,nine_median_time,,180,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,six_median_time,,72,79,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"fund cost rule (government grant, years)","g100 10 years, cooperation on",,nine_median_time,,180,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"opening short reserve, % of year-1 GDP",0.0,0,six_median_time,,72,79,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"opening short reserve, % of year-1 GDP",0.0,0,nine_median_time,,180,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"opening short reserve, % of year-1 GDP",0.25,+,six_median_time,,72,79,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"opening short reserve, % of year-1 GDP",0.25,+,nine_median_time,,180,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"opening short reserve, % of year-1 GDP",1.0,+,six_median_time,,72,78,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"opening short reserve, % of year-1 GDP",1.0,+,nine_median_time,,180,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"opening short reserve, % of year-1 GDP",2.0,+,six_median_time,,72,78,88,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"opening short reserve, % of year-1 GDP",2.0,+,nine_median_time,,179,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,pace_carry,off,,six_median_time,,72,79,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,pace_carry,off,,nine_median_time,,180,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",1.0,+,six_median_time,,8,11,18.1,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",1.0,+,nine_median_time,,54.9,121,191,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",2.0,+,six_median_time,,10,11,17,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",2.0,+,nine_median_time,,11,116,197,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",3.0,+,six_median_time,,11,14,20,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",3.0,+,nine_median_time,,14,113,203,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",5.0,+,six_median_time,,14,17,23,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"fund_cap (multiple of L*, release to faster cuts) [cap fails at every setting tested (361c)]",5.0,+,nine_median_time,,16,86,200,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"fund_cap (multiple of L*, release rebated to payers)",1.0,+,six_median_time,,,,,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"fund_cap (multiple of L*, release rebated to payers)",1.0,+,nine_median_time,,,,,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"fund_cap (multiple of L*, release rebated to payers)",2.0,+,six_median_time,,114,146,200,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"fund_cap (multiple of L*, release rebated to payers)",2.0,+,nine_median_time,,,,,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,six_median_time,,74,85,102,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"fund_cap (multiple of L*, release rebated to payers)",3.0,+,nine_median_time,,200,242,283,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"fund_cap (multiple of L*, release rebated to payers)",5.0,+,six_median_time,,72,79,90,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"fund_cap (multiple of L*, release rebated to payers)",5.0,+,nine_median_time,,184,217,268,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"l_bound (L* bound, multiple of GDP)",1.0,+,six_median_time,,72,79,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"l_bound (L* bound, multiple of GDP)",1.0,+,nine_median_time,,180,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"l_bound (L* bound, multiple of GDP)",2.0,+,six_median_time,,72,79,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"l_bound (L* bound, multiple of GDP)",2.0,+,nine_median_time,,180,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"l_bound (L* bound, multiple of GDP)",3.0,+,six_median_time,,72,79,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"l_bound (L* bound, multiple of GDP)",3.0,+,nine_median_time,,180,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"fund size s (S target, A2)",3.0,+,six_median_time,,69,76,86,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"fund size s (S target, A2)",3.0,+,nine_median_time,,177,191,212,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,six_median_time,,8,11,17,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,fund cap flag,on,,nine_median_time,,53,121.5,191,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"fund running cost o, basis points",5.0,+,six_median_time,,72,79,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"fund running cost o, basis points",5.0,+,nine_median_time,,180,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"fund running cost o, basis points",55.0,+,six_median_time,,72,79,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"fund running cost o, basis points",55.0,+,nine_median_time,,180,194,217,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,promise regime,rule,,six_median_time,,72,79,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,promise regime,rule,,nine_median_time,,180,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,promise regime,"capped q 1, levy form, deferred",,six_median_time,,72,78,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,promise regime,"capped q 1, levy form, deferred",,nine_median_time,,179,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,line_growth,persons,,six_median_time,,72,77,86,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,line_growth,persons,,nine_median_time,,178,190,207,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,line_anchor,arm,,six_median_time,,71,75,81,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,line_anchor,arm,,nine_median_time,,175,185,201,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,incidence_scope,six,,six_median_time,,72,79,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,incidence_scope,six,,nine_median_time,,180,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,crash scenario,A1,,six_median_time,,88,96,107,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,crash scenario,A1,,nine_median_time,,196,211,238,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,crash scenario,A2,,six_median_time,,73,81,92,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,crash scenario,A2,,nine_median_time,,182,196,223,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,crash scenario,A3,,six_median_time,,107,115,126,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,crash scenario,A3,,nine_median_time,,214,229,251,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,crash scenario,A4,,six_median_time,,75,83,94,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,crash scenario,A4,,nine_median_time,,183,198,231,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,incidence of the retired taxes,etb,,six_median_time,,72,79,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,incidence of the retired taxes,etb,,nine_median_time,,180,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E1 output level, %",-10.0,-,six_median_time,,72,79,90,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E1 output level, %",-10.0,-,nine_median_time,,180,195,217,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E1 output level, %",-1.0,-,six_median_time,,72,79,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E1 output level, %",-1.0,-,nine_median_time,,180,194,216,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E1 output level, %",1.0,+,six_median_time,,72,78,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E1 output level, %",1.0,+,nine_median_time,,179.9,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E1 output level, %",10.0,+,six_median_time,,72,78,88,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E1 output level, %",10.0,+,nine_median_time,,179,193,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E2 extra growth, points a year",-1.0,-,six_median_time,,71,73,78,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E2 extra growth, points a year",-1.0,-,nine_median_time,,172,180,193,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E2 extra growth, points a year",-0.1,-,six_median_time,,72,78,87,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E2 extra growth, points a year",-0.1,-,nine_median_time,,179,192,213,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E2 extra growth, points a year",0.1,+,six_median_time,,72,80,91,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E2 extra growth, points a year",0.1,+,nine_median_time,,181,196,220,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E2 extra growth, points a year",1.0,+,six_median_time,,76,92,113,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E2 extra growth, points a year",1.0,+,nine_median_time,,189,212,245,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",-10.0,-,six_median_time,,72,78,88,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",-10.0,-,nine_median_time,,179,194,216,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",-1.0,-,six_median_time,,72,78,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",-1.0,-,nine_median_time,,180,194,216,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",1.0,+,six_median_time,,72,79,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",1.0,+,nine_median_time,,180,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,six_median_time,,72,79.5,90,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E3 productivity, %",10.0,+,nine_median_time,,180,195,217,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E4 efficiency, %",-10.0,-,six_median_time,,72,78,88,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E4 efficiency, %",-10.0,-,nine_median_time,,179,194,216,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E4 efficiency, %",-1.0,-,six_median_time,,72,78,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E4 efficiency, %",-1.0,-,nine_median_time,,180,194,216,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E4 efficiency, %",1.0,+,six_median_time,,72,79,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E4 efficiency, %",1.0,+,nine_median_time,,180,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E4 efficiency, %",10.0,+,six_median_time,,72,79,90,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"E4 efficiency, %",10.0,+,nine_median_time,,180,195,216,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"B1 base growth, points a year",-2.0,-,six_median_time,,75,83,93,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"B1 base growth, points a year",-2.0,-,nine_median_time,,181,193,217,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"B1 base growth, points a year",-0.5,-,six_median_time,,72,80,90,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"B1 base growth, points a year",-0.5,-,nine_median_time,,182,198,221,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"B1 base growth, points a year",0.5,+,six_median_time,,72,77,87,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"B1 base growth, points a year",0.5,+,nine_median_time,,176,190,209,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"B1 base growth, points a year",2.0,+,six_median_time,,71,74,82,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"B1 base growth, points a year",2.0,+,nine_median_time,,172,179,190,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"M1 inbound investment, % a year",-2.0,-,six_median_time,,72,78,88,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"M1 inbound investment, % a year",-2.0,-,nine_median_time,,180,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"M1 inbound investment, % a year",-0.5,-,six_median_time,,72,79,88,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"M1 inbound investment, % a year",-0.5,-,nine_median_time,,180,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"M1 inbound investment, % a year",0.5,+,six_median_time,,72,79,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"M1 inbound investment, % a year",0.5,+,nine_median_time,,180,195,216,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"M1 inbound investment, % a year",2.0,+,six_median_time,,72,79,90,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"M1 inbound investment, % a year",2.0,+,nine_median_time,,180,195,217,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"T1 shock dampening, share",-1.0,-,six_median_time,,73,81,91,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"T1 shock dampening, share",-1.0,-,nine_median_time,,181,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"T1 shock dampening, share",-0.25,-,six_median_time,,72,80,90,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"T1 shock dampening, share",-0.25,-,nine_median_time,,181,196,218,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"T1 shock dampening, share",0.25,+,six_median_time,,72,77,87,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"T1 shock dampening, share",0.25,+,nine_median_time,,177,191,211,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"T1 shock dampening, share",1.0,+,six_median_time,,71,73,80,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"T1 shock dampening, share",1.0,+,nine_median_time,,172,177,188,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,S1 spending share,-0.5,-,six_median_time,,72,79,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,S1 spending share,-0.5,-,nine_median_time,,180,195,221,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,S1 spending share,-0.1,-,six_median_time,,72,79,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,S1 spending share,-0.1,-,nine_median_time,,180,194,216,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,S1 spending share,0.1,+,six_median_time,,72,79,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,S1 spending share,0.1,+,nine_median_time,,180,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,S1 spending share,0.5,+,six_median_time,,72,79,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,S1 spending share,0.5,+,nine_median_time,,180,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"S1d debt-service inflow, % of GDP",-1.0,-,six_median_time,,72,78,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"S1d debt-service inflow, % of GDP",-1.0,-,nine_median_time,,180,194,217,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"S1d debt-service inflow, % of GDP",-0.25,-,six_median_time,,72,78,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"S1d debt-service inflow, % of GDP",-0.25,-,nine_median_time,,180,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"S1d debt-service inflow, % of GDP",0.25,+,six_median_time,,72,79,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"S1d debt-service inflow, % of GDP",0.25,+,nine_median_time,,180,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"S1d debt-service inflow, % of GDP",1.0,+,six_median_time,,72,79,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,"S1d debt-service inflow, % of GDP",1.0,+,nine_median_time,,180,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,spending-growth scalar e,0.5,+,six_median_time,,72,79,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,spending-growth scalar e,0.5,+,nine_median_time,,180,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,spending-growth scalar e,0.75,+,six_median_time,,72,79,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,spending-growth scalar e,0.75,+,nine_median_time,,180,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,spending-growth scalar e,1.25,+,six_median_time,,72,79,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,spending-growth scalar e,1.25,+,nine_median_time,,179,194,215,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,spending-growth scalar e,1.5,+,six_median_time,,72,79,89,"range across the grid, not a probability",10,N1
+headline,288c,26d53309,b,spending-growth scalar e,1.5,+,nine_median_time,,178,191,210,"range across the grid, not a probability",10,N1
