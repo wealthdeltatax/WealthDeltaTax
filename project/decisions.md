@@ -2,6 +2,12 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-12 (evening): 385c S1 grid approved with three seeds; 378c assigned to agent 4; 370c waits for the author's 382c ruling
+
+- **385c S1 grid approved (guru):** three seeds (719 weight, 4 parts of about 55 minutes), block B across x, block D's centre descent at all four x, the 382c archetypes and runway tiers for every cell. Agent 3 goes to S2 (a timing part first).
+- **378c assigned to agent 4 (the free agent):** S1 (the real series named by 377r) now; S2 (the paired run) after the 342c bracket is read.
+- **370c (agent 2, out of tokens) has nothing pushed and is blocked on the author's ruling on 382c's proposed failure definitions.**
+
 ## 2026-12-12 (afternoon, 8): 372c retired; the papers bridge kept for the paper rewrite
 
 - **372c retired (PR 161).** `project/papers-bridge.md` stays in the repo as the working note for the rewrite of the papers: 14 rows of 348c read against run 8, 7 new-finding rows, what the first paper can and must not claim. The author has read it and finds it useful for the rewrite and for not repeating incorrect information. Its numbers are run 8's, provisional; re-read it against later runs (364c, 385c, 342c) before any paper is edited.

@@ -12,7 +12,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 370c (Pass-or-fail hygiene) |  |
 | Agent 3 | 385c (The threshold map on the 288c settings) | 383c |
-| Agent 4 | free |  |
+| Agent 4 | 378c (The same instrument on the current income…) |  |
 | Agent 5 | 342c (The selected-effects point and the combine…) |  |
 | Agent 6 | 364c (The proactive council) | 386c |
 | OpenAI agent (notes only) | free |  |
