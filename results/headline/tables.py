@@ -37,11 +37,11 @@ def fmt(r, d=2, share=False):
     if r is None:
         return 'n/a'
     if 'p10' not in r and 'share' not in r:
-        return f'never ({100 * r["never_share"]:.0f}% of paths do not reach it)'
+        return f'not by the horizon ({100 * r["never_share"]:.0f}% of paths do not reach it)'
     if share or 'p10' not in r:
         return f'{100 * r["share"]:.1f}% ({100 * r["share_lo"]:.1f} to {100 * r["share_hi"]:.1f})'
     s = ' / '.join(f'{r[k]:,.{d}f}' for k in ('p10', 'median', 'mean', 'p90'))
-    return s + (f' (never {100 * r["never_share"]:.0f}%)' if r.get('never_share', 0) >= 0.005 else '')
+    return s + (f' (not by the horizon {100 * r["never_share"]:.0f}%)' if r.get('never_share', 0) >= 0.005 else '')
 
 
 def add(s, item, row, value, unit, run, brief, commit, dep=None):
@@ -65,7 +65,7 @@ def build(s, j, L, meta):
         for y in (25, 50, 75, 100):
             add(s, '1 replaced', f'share of paths with the {nm} complete by year {y}', None, 'share of paths', None, None, None, 'the per-path years_six and years_nine (full_<sit>_*.npz of the run; council.json holds percentiles only)')
         r = g(c, 'none', f'years_{nm}')
-        add(s, '1 replaced', f'never-share, the {nm}', f'{100 * r["never_share"]:.1f}%', 'share of paths that never complete', run, bri, com)
+        add(s, '1 replaced', f'share not complete by the horizon, the {nm}', f'{100 * r["never_share"]:.1f}%', 'share of paths not complete by the horizon (a completion share, not a failure verdict)', run, bri, com)
     # 2. Net effective rate
     for m, nm, u in (('median_payer', 'median payer: net WDT in life', '% of start-of-year wealth, decade ending'), ('M2', 'burden, revenue-weighted', '% of wealth, decade ending'), ('M2b', 'cash-flow burden', '% of income, decade ending'),
                      ('receipts_x_income_tax', 'WDT receipts', 'times today\'s income tax receipts, decade mean'), ('replaced_x_income_tax', 'revenue replaced (M1d)', 'times today\'s income tax receipts, decade mean')):
@@ -92,8 +92,9 @@ def build(s, j, L, meta):
     # 5. Scenarios
     for adv in ADVS:
         pf = g(c, adv, 'political_failure')
-        add(s, '5 scenarios', f'political success, scenario {adv}', fmt(dict(share=1 - pf['share'], share_lo=1 - pf['share_hi'], share_hi=1 - pf['share_lo'])), 'share of paths, Wilson 95%', run, bri, com)
-        add(s, '5 scenarios', f'fund failure, scenario {adv}', fmt(g(c, adv, 'fund_failure'), share=True), 'share of paths, Wilson 95%', run, bri, com)
+        add(s, '5 scenarios', f'no political failure flag (numerical diagnostic, 1e-9 of GDP), scenario {adv}', fmt(dict(share=1 - pf['share'], share_lo=1 - pf['share_hi'], share_hi=1 - pf['share_lo'])), 'share of paths, Wilson 95%', run, bri, com)
+        add(s, '5 scenarios', f'fund failure flag (numerical diagnostic, 1e-9 of GDP), scenario {adv}', fmt(g(c, adv, 'fund_failure'), share=True), 'share of paths, Wilson 95%', run, bri, com)
+        add(s, '5 scenarios', f'the three failure axes (severity, persistence, lowest runway from year 50), scenario {adv}', None, 'share of paths in each band', None, None, None, 'a run that writes the axes (342c, 370c); the stored council runs hold the flags only (392c)')
         add(s, '5 scenarios', f'the nine complete, scenario {adv}: years (P10 / median / mean / P90)', fmt(g(c, adv, 'years_nine'), 1), 'years', run, bri, com)
 
 

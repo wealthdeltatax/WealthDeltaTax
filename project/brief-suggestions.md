@@ -447,7 +447,7 @@ Entry format, newest at the bottom:
 - Where: `data/input-register/metrics.json` rows P10 and P11 (the source of `model-specs/metrics.md`, which `model/tools/build_metrics.py` generates and `tests/model/data` compares, so a hand edit of the .md fails); the other table printers that print "never": `results/pace-of-replacement/tables.py` (25 lines), `results/effects-stage-one/tables.py` (15), `results/transition-burden/tables.py` (9), `results/threshold-map/tables.py`, `results/threshold-growth/tables.py`, `results/fund-calibration/tables.py`, `results/promise-floor/tables.py`, `results/promise-regimes/tables.py`, `results/line-anchor/tables.py`, `results/fund-cap/tables.py`, `results/effects-spending/tables.py`, `results/ledger-sizes/tables.py`, `results/corporate-levy-tranche/tables.py`, `results/council-scenario/pace_map_tables.py`
 - Problem: 370c relabelled only the headline printer (`results/headline/dry_tables.py`: the 1e-9 flags "numerical, not material", "never %" now "not by year N, %"). The metric definitions (P10, P11) and about 14 older printers still print the 1e-9 flags unlabelled and "never" where the cutoff is the horizon (100 years in the older studies, 300 in the newer); `never_share` is also a data key read by other scripts, so only the printed text should change
 - Suggested lane: c
-- Status: open
+- Status: partly answered by 388c (2026-12-12): the headline printer, the headline page generator (`results/headline/tables.py`) and the dashboard now label the flags numerical diagnostics and say "not by the horizon"; the 14 older study printers and the P10 and P11 rows of `metrics.json` are outside 388c's Touches and stay open
 
 ### The bloc and `maj50` shares of the headline carry no duration
 - Found by: code / 370c, 2026-12-12
@@ -468,4 +468,4 @@ Entry format, newest at the bottom:
 - Where: `results/headline/run.py` (the per-path features), `results/headline/dry_tables.py`; the features exist in `results/failure-archetypes/run.py` (run 48949806128)
 - Problem: the ruling of 2026-12-12 retires the old flags from reports and headline pages in favour of severity (maximum gap), persistence (years in breach) and lowest runway from year 50, each as a share of paths in a tier. The headline run writes only the maximum gap tiers above 1e-9, 0.01% and 0.1% of GDP; it does not write each path's years in breach or lowest runway, so its pages cannot print two of the three axes and the gap tiers are not the ruled ones (5, 10, 20% of GDP)
 - Suggested lane: c
-- Status: partly done by 370c S2 (2026-12-12): the headline run writes `paths.csv` at the reference point and the printer prints the three axes; what remains is the other printers and the severity tiers beside the old 1e-9 and 0.1% tiers
+- Status: done for the headline run, printer, page generator and dashboard (370c S2, 388c; 2026-12-12); the older study printers are the first entry above

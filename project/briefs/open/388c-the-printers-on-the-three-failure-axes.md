@@ -43,11 +43,20 @@ Rules for the run of work: (1) If the next brief's Needs are not merged yet, sta
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
+- **Done (S1, for review):** (1) `results/headline/dry_tables.py`: a case without `axes` prints "No axes for ..." (run 8 broke it with a KeyError, now fixed) and never reads an old flag in its place; it reads `paths.csv` for the reference point when present (re-derives the bands and says whether they equal the run's `axes`); the section numbering is fixed (the severity tiers are 2c); every old flag is a labelled numerical diagnostic. (2) `results/headline/tables.py` (the headline page generator): "never" is "not by the horizon", the political failure and fund failure rows are labelled numerical diagnostics, and a stub row names the three axes (needs a run that writes them); `layout.md` and the committed `dry-run/` pages regenerated from the stored 268c files (labels only: 43 lines a page). (3) Dashboard: a ninth view, **Failure axes** (severity, persistence, lowest runway; reads `axes` of the headline file, says so when a case has none), `build.py` `axes_cells`, glossary entries (breach, severity, persistence, lowest runway) and the flag terms reworded as diagnostics, the flag columns and the cap verdict ("the cap fails") relabelled, `check_headless.py` (nine views, `axes` source), `report.md`. (4) Tests: `test_headline_path_axes.py` (printer reads `paths.csv` to the run's shares; no fallback to the flag) and `test_dashboard_build.py` (axes loader, no old verdict, nine views).
+- **Dry run:** on the run 8 data files (288c, `results/288c-48854526971-chunk-1000`, 32 cases): runs through; all 32 cases print "no axes", because run 8 predates the axes (342c) and holds none. On the newest dry-run files (run 49003587075, 8 cases, 30-year horizon): all 8 cases print the three axes; paths.csv was absent there. The reader of `paths.csv` was checked on synthetic rows only. Both runs of the printer were local, over stored files (no model).
+- **Touches changed:** none beyond the brief's list, except the generated pages in `results/headline/dry-run/`, `layout.md`, and the dashboard's `glossary.json`, `check_headless.py` and `report.md`, all part of the page generator and the dashboard.
+- **Next:** the author reads the change report; run 9 (392c) writes `axes` and `paths.csv`, and the Failure axes view and the printers then fill; the 14 older study printers are a brief suggestion.
+- **Decisions:** where a case has no axes the view and the printer say so (the brief's design 2); the 359c map and the 361c cap rows keep their flag as a labelled diagnostic because those studies hold no axes; the verdict "the cap fails" is no longer printed on the page.
+- **Gotchas:** I wrote my first `test_headline_paths.py` over an existing 221c file by mistake in 370c and restored it; this brief's tests are in `test_headline_path_axes.py`.
 - **Resume:** none.
-- **Not run:** everything.
-- **State:** not started
+- **Not run:** the headless dashboard check and `tests/project/tools/test_dashboard_build.py` (Actions only; the page was rebuilt by `build.py` and syntax-checked with node; the new assertions' conditions were checked by hand); no model run. `standard-checks` started, not read.
+- **State:** S1 done, for review
 <!-- progress:end -->
+
+## Change report
+- **What changed:** the three headline printers and the dashboard report failure on the three axes and carry the old flags only as labelled numerical diagnostics. Dry printer: no-axes message, `paths.csv` reader, numbering. Page generator: labels and a stub for the axes. Dashboard: a Failure axes view and relabelled columns.
+- **What the dry run showed:** run 8 holds no axes (the printer broke on it before this change); the printer now says so for each case. On run 49003587075 the three axes print for all 8 cases.
+- **Not done:** the 14 older study printers and the metric rows P10 and P11 (brief suggestion, outside Touches); a Failure axes view with numbers waits for run 9 (392c).
+- **Risks:** the Failure axes view has been tested by hand conditions and `node --check`, not in a browser; `check_headless.py` on Actions is its first real test. The flag still appears (labelled) in the Map and in the Cap rows, because those studies have no axes.
+- **Verdict:** NEEDS THE AUTHOR until `standard-checks` and the headless check are read; READY TO MERGE if both are green and the author accepts that the 359c and 361c views keep a labelled flag.
