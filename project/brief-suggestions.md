@@ -436,6 +436,12 @@ Entry format, newest at the bottom:
 - Suggested lane: c
 - Status: open
 
+### Run 8's grid cases are 10,000 paths, not 3,000
+- Found by: code / 385c, 2026-12-12
+- Where: `results/final-run/2026-12-11-run8/run-record.md` (Setting line and statement 4: "grid cells 1,000 paths, 3 seeds", "Grid cells have 3,000 paths: about 1.5 points of sampling error"); `model-specs/limitations.md` section 8.2 (copies the 3,000)
+- Problem: run 8's log says "grid cases 10000, cells 1000 paths x 3 seeds" and the plan has 320 point chunks for 32 cases: the 32 grid cases (x by levy by situation) are 10,000 paths on seed 20261118; the 1,000-path three-seed figure is the ribbon and cube cells. The sampling error of a grid case is about 0.7 to 1 point, not 1.5. 385c's fixed cells (3,000 paths, three seeds) agree with run 8's cases inside that error (for example (a) x 20 N1: 63.6% against 64.1%).
+- Suggested lane: c (record) and a (limitations 8.2)
+- Status: open
 ### 370c follow-up: the 1e-9 label and "not by year N" in the other printers and in the metric definitions
 - Found by: code / 370c, 2026-12-12
 - Where: `data/input-register/metrics.json` rows P10 and P11 (the source of `model-specs/metrics.md`, which `model/tools/build_metrics.py` generates and `tests/model/data` compares, so a hand edit of the .md fails); the other table printers that print "never": `results/pace-of-replacement/tables.py` (25 lines), `results/effects-stage-one/tables.py` (15), `results/transition-burden/tables.py` (9), `results/threshold-map/tables.py`, `results/threshold-growth/tables.py`, `results/fund-calibration/tables.py`, `results/promise-floor/tables.py`, `results/promise-regimes/tables.py`, `results/line-anchor/tables.py`, `results/fund-cap/tables.py`, `results/effects-spending/tables.py`, `results/ledger-sizes/tables.py`, `results/corporate-levy-tranche/tables.py`, `results/council-scenario/pace_map_tables.py`
