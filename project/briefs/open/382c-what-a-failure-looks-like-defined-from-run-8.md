@@ -38,11 +38,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1: the archetypes and the leading indicators (a report with tables)
-- **Decisions:** none.
-- **Gotchas:** none.
-- **Resume:** none.
-- **Not run:** everything.
-- **State:** hold
+- **Done:** S1 driver `results/failure-archetypes/run.py` (imports 288c's `results/headline/run.py`, changes nothing in it) and `.github/workflows/failure-archetypes.yml`; smoke green (run 48949636760, decoded, sha256 verified). The full run is started by the `[run]` commit that carries this note: started, not read.
+- **Next:** decode the printed `features_point_{a,b}.csv` and `features_grid_{a,b}.csv` per job (split the log by job first), commit them under `results/failure-archetypes/data/`, write `analyse.py` (archetypes, leading indicators, proposed definitions) and the report; S2 proposals into `project/gates-inventory.md`.
+- **Decisions:** run 8 kept quantile fans, not per-path records, so the point is re-run (same code, seed 20261118, chunks of 1,000) and per-path features are written from the year-by-year fund series; breach = replaced revenue not raised above 0.01% of GDP (288c's materiality tier; the 1e-9 reading kept as fb9); runway = L at the start of the year / (D - cash paid) in years; the classification rules live in `analyse.py`, so they can change without a re-run; the grid is the other 22 cells at 1,000 paths (constant levy not included).
+- **Gotchas:** the artifact host is blocked: files are read from the log with `decode_read.py`; same-named files of two jobs collide, so split the log per job.
+- **Resume:** read the run, then the analysis.
+- **Not run:** the study (started), the analysis.
+- **State:** S1 run started, not read
 <!-- progress:end -->
