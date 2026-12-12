@@ -13,7 +13,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent 2 | 372c (The papers bridge note) | 370c |
 | Agent 3 | 383c (Why L reaches 1,000% of GDP, and what a fu…) | 367c |
 | Agent 4 | 373c (Rebuild the results dashboard around the f…) |  |
-| Agent 5 | 381c (A failure-share column for each ribbon row) | 342c |
+| Agent 5 | 342c (The selected-effects point and the combine…) |  |
 | Agent 6 | 364c (The proactive council) |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
@@ -28,6 +28,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-12: 381c (PR 156) merged and retired (failure-share columns on ribbons); 383c S1 (PR 154) merged, brief open for S2: L grows by its own return compounding (4.77% against 1.57% growth), not by the rule.
 - 2026-12-12: 382c (PR 157) merged and retired: failure archetypes and a runway warning (leads breaches by decades; 2.9% false alarms at 30 years); proposed definitions await the author's ruling.
 - 2026-12-12: 380c (PR 155) merged and retired; 382c handed to agent 4; OpenAI notes 384r, 376r, 377r answered (OA-20261212-01 to -03) and retired.
 - 2026-12-12: 288c retired (PR 153): the headline run 8 and its byte-identity pair are in `results/final-run/2026-12-11-run8/`; numbers provisional; the author discusses them with the guru before any brief starts. Briefs 380c and 381c written; held briefs assigned.

@@ -264,17 +264,17 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "2", name: "Agent 2", note: "372c (The papers bridge note), then 370c" },
     { id: "3", name: "Agent 3", note: "383c (Why L reaches 1,000% of GDP, and what a fu…), then 367c" },
     { id: "4", name: "Agent 4", note: "373c (Rebuild the results dashboard around the f…)" },
-    { id: "5", name: "Agent 5", note: "381c (A failure-share column for each ribbon row), then 342c" },
+    { id: "5", name: "Agent 5", note: "342c (The selected-effects point and the combine…)" },
     { id: "6", name: "Agent 6", note: "364c (The proactive council)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
-    { id: "E", name: "You · decisions", note: "decisions for 342c, 364c, 367c, 370c, 372c, 373c, 374c, 378c, 379c, 381c, 383c" },
+    { id: "E", name: "You · decisions", note: "decisions for 342c, 364c, 367c, 370c, 372c, 373c, 374c, 378c, 379c, 383c" },
     { id: "G", name: "Held", note: "378c (The same instrument on the current income…), then 374c, 379c" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-    { id: "342c", lane: "5", at: 0, len: 2, st: "ready", t: "The selected-effects point and the combined run (after 288c)", needs: [{ id: "381c" }], why: "288c is the grounded, effects-zero reference with the sweeps around it.", files: "model-specs/selected-effects-point.md, results/final-run/<ru…" },
+    { id: "342c", lane: "5", at: 0, len: 2, st: "ready", t: "The selected-effects point and the combined run (after 288c)", needs: [], why: "288c is the grounded, effects-zero reference with the sweeps around it.", files: "model-specs/selected-effects-point.md, results/final-run/<ru…" },
     { id: "364c", lane: "6", at: 0, len: 3, st: "ready", t: "The proactive council: one signed pace control, swept, beside the unreactive baseline", needs: [{ id: "383c", soft: true }], why: "The unreactive baseline (288c run 8) is a map of the mechanism, not a realistic council: no council keeps a rule set a century ago while its fund drains to zero.", files: "model/model_v3/core/replacement.py, core/waterfall.py, core/…" },
     { id: "367c", lane: "3", at: 0, len: 2, st: "ready", t: "The limitations and assumptions page that goes with the results", needs: [{ id: "383c", soft: true }], why: "The results are a map, not a forecast, and the author will judge every assumption for conservatism after the first run.", files: "model-specs/limitations.md (new), model-specs/assumptions-le…" },
     { id: "370c", lane: "2", at: 0, len: 1, st: "hold", t: "Pass-or-fail hygiene: report, do not fail, where a check asserts a result", needs: [], why: "The author is mapping the space and does not want a check that fails a run for a model result.", files: "tests/model/model_v3/accept.sh, acceptance.md, study scripts…" },
@@ -283,8 +283,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "374c", lane: "G", at: 0, len: 1, st: "hold", t: "The interactive scenario explorer (levers by outcomes)", needs: [{ id: "373c" }], why: "One explorable chart in three or four dimensions over the levers and the headline outcomes, built on the data contract (`point.json`, `fan.csv`, `ribbons.csv`, `cases.csv`).", files: "results/dashboard/ (a new view), its test." },
     { id: "378c", lane: "G", at: 0, len: 3, st: "hold", t: "The same instrument on the current income tax (does it erode too?)", needs: [], why: "Run the real current system through the same accounting instrument, the same situations and the same swept response ranges as the WDT, so the result is a relative claim: at the same behavioural response, which system's receipts and base erode faster and which stays fundable.", files: "results/current-system-comparator/, the dashboard (373c), pr…" },
     { id: "379c", lane: "G", at: 0, len: 1, st: "hold", t: "The accumulation and price block (does the tax erode its own base?)", needs: [{ id: "342c" }], why: "Replace the fixed wealth growth over GDP with an outcome: households by wealth and income band choose saving and portfolio given the after-tax return, so the map shows whether the tax erodes the delta it taxes, and whether the erosion is real accumulation lost or avoidance.", files: "model/ (new block), model-specs/lever-register.md, tests." },
-    { id: "381c", lane: "5", at: 0, len: 2, st: "ready", t: "A failure-share column for each ribbon row (so the ledger sizes can be ranked from the contract files)", needs: [], why: "P15 (the ranking of one-at-a-time moves in political failure at the reference) could not be assessed: the ribbons carry quantiles across paths, not failure shares.", files: "results/headline/run.py, model/model_v3/out/final_run.py, th…" },
-    { id: "383c", lane: "3", at: 0, len: 3, st: "under", t: "Why L reaches 1,000% of GDP, and what a fund of that size means", needs: [], why: "At slow pace the median L is 180% of GDP at year 25, 1,730% at year 100 and 186,520% at year 300 in situation (a) (run 8).", files: "results/fund-size/ (new: report, a script, csv)." }
+    { id: "383c", lane: "3", at: 0, len: 3, st: "ready", t: "Why L reaches 1,000% of GDP, and what a fund of that size means", needs: [], why: "At slow pace the median L is 180% of GDP at year 25, 1,730% at year 100 and 186,520% at year 300 in situation (a) (run 8).", files: "results/fund-size/ (new: report, a script, csv)." }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -423,7 +422,6 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "374c", "t": "374c: The interactive scenario explorer", "tag": "decision", "when": "Needed for 374c", "why": "One explorable chart in three or four dimensions over the levers and the headline outcomes, built on the data contract (`point.json`, `fan.csv`, `ribbons.csv`, `cases.csv`).", "steps": [], "qs": ["none"], "bar": "374c"},
     {"id": "378c", "t": "378c: The same instrument on the current income…", "tag": "decision", "when": "Needed for 378c", "why": "Run the real current system through the same accounting instrument, the same situations and the same swept response ranges as the WDT, so the result is a relative claim: at the same behavioural response, which system's receipts and base erode faster and which stays fundable.", "steps": [], "qs": ["none"], "bar": "378c"},
     {"id": "379c", "t": "379c: The accumulation and price block", "tag": "decision", "when": "Needed for 379c", "why": "Replace the fixed wealth growth over GDP with an outcome: households by wealth and income band choose saving and portfolio given the after-tax return, so the map shows whether the tax erodes the delta it taxes, and whether the erosion is real accumulation lost or avoidance.", "steps": [], "qs": ["none"], "bar": "379c"},
-    {"id": "381c", "t": "381c: A failure-share column for each ribbon row", "tag": "decision", "when": "Needed for 381c", "why": "P15 (the ranking of one-at-a-time moves in political failure at the reference) could not be assessed: the ribbons carry quantiles across paths, not failure shares.", "steps": [], "qs": ["none"], "bar": "381c"},
     {"id": "383c", "t": "383c: Why L reaches 1,000% of GDP, and what a fu…", "tag": "decision", "when": "Needed for 383c", "why": "At slow pace the median L is 180% of GDP at year 25, 1,730% at year 100 and 186,520% at year 300 in situation (a) (run 8).", "steps": [], "qs": ["none"], "bar": "383c"}
   // todo:end
   ];

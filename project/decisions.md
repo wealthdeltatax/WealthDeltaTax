@@ -2,6 +2,12 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-12 (afternoon, 2): 381c retired; 383c S1 merged (the cause of L's growth)
+
+- **381c merged (PR 156) and retired:** five failure-share columns on every ribbon row (`political_failure_share`, `six_not_done_share`, `nine_not_done_share`, `government_draw_share`, `paths`), cumulative to the row's year, with a test and the contract note in `lever-register.md`. P15 (the ranking of the ledger sizes at the reference) can be read from the next full run; the guru reads it then.
+- **383c S1 merged (PR 154); brief stays open for S2 (agent 3).** `results/fund-size/report.md` (24 cells, 1,000 paths, one seed): **L grows because its own return compounds, not because the rule holds the cuts back or fails to release a surplus.** Median return 4.77% a year against GDP growth 1.57%, a gap of 3.2 points, so L over GDP grows about 3% a year once it is large; the receipts fill it first (about 6% of GDP a year in years 1 to 10), the return dominates from the third decade (above 100% of the decade's change from year 91); the outflows (a 0.2% running cost and the cuts at fixed pace) are small against it; the pause is off for years 11 to 110; there is no release (cap off, a labelled choice). Median L at year 100, (a), N1: 2,159, 1,810, 616 and 30% of GDP at x 5, 10, 20, 30; the share of paths reaching 1,000% at some year: 99.8, 91.4, 53.7, 28.7%; a higher N raises L in every year. At x 30 the cuts finish early and L comes down. Consequence: the size is set by the return minus growth, a register row (the fund's return assumption), more than by the pace; the proactive council (364c) can only spend L faster by acting on the cuts' pace. The result is a stress of the rule, as run 8 labels it, not a forecast.
+- **For the author:** whether 4.77% against 1.57% growth is the right gap for a fund that holds its assets as the A2 allocation does is a question for the parameter table (375c) and for the 383c S2 reading of the allocation.
+
 ## 2026-12-12 (afternoon): 382c merged and retired; its proposals await the author's ruling
 
 - **382c merged (PR 157, checks green) and retired** (agent 2 began it, agent 4 finished it). `results/failure-archetypes/`: archetypes, leading indicators and proposed definitions from run 8's point (x 10, N1, 10,000 paths a situation) and the 22 other grid cells at 1,000 paths. Breach = unmet replaced revenue above 0.01% of GDP.
