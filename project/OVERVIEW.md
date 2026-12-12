@@ -16,6 +16,7 @@ model/             model_v3/ (core, runner, out, pack builder, run.py, levers.js
                    scripts per diagnostic), tools/ (build_inputs, build_metrics, validate_outputs, run_suites, check_gate)
 model-specs/       the model's design record: inputs.md, metrics.md, outputs.yml, architecture.md, acceptance.md, country-pack.md ...
                     limitations.md: what the results do and do not establish, the assumptions by class (367c)
+                   parameter-provenance.md (and .csv): a source, date and status for every number the model reads (375c)
 data/              input-register/ (inputs.json, metrics.json), country-packs/GBR/, rates/ (source spreadsheets), jst/, wid/,
                    uk-wealth-tables/, uk-source-workbooks/
 literature/        PDFs, references.bib, internal.json, references.json (generated); readable/ = a Markdown copy of every binary
