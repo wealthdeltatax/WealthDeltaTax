@@ -70,6 +70,7 @@ def test_every_ledger_row_is_on_the_page(built):
 
 def test_no_old_view_or_study_tab_remains(built):
     text = built.read_text(encoding="utf-8")
+    text = text[text.index(db.END):]                                                       # the code; lever names in the data may start with E1 etc.
     for name in DELETED:
         assert name not in text, name
     for gone in ("studies.py", "studies.js"):

@@ -57,7 +57,7 @@ None.
 - **Gotchas:** ribbon fund_cap `replace` rows complete in 11 to 17 years because the fund drains: shown as the file gives them, with the lever label "cap fails at every setting tested (361c)". Page data is 368 KB.
 - **Resume:** the check run.
 - **Not run:** locally only `build.py`, the docs check, the lane plan check and the tripwire; the test file and headless check run on Actions.
-- **State:** S3 check started, not read
+- **State:** S3 check run 48956137222 failed on two tests (fixed: tier labels read from the data, the old-tab test reads the code only); second check started, not read
 <!-- progress:end -->
 
 ## Change report
