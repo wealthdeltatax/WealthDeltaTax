@@ -45,11 +45,11 @@ The threshold is a true two-way control: it can be lowered and raised again. S1'
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1: the design note with both threshold options and a hand case each; no model change
-- **Decisions:** none.
-- **Gotchas:** none.
+- **Done:** S1 design note `results/proactive-council-threshold/design.md` (two-way control on the 317c ladder, one-way as `raise: false`, hand cases, fixed-point passes, political asymmetry).
+- **Next:** S2: the lever (`threshold_path` path `controlled`), runner passes, spec, tests, tripwire re-pin
+- **Decisions:** two-way per the author's ruling of 2026-12-12; defaults in the note are assumptions (bands 20/40, ladder 4 to 0.5, n 6).
+- **Gotchas:** the threshold of year t can read only runway through year t-1 (the walk precedes the waterfall); cost is passes times a run.
 - **Resume:** none.
-- **Not run:** everything.
-- **State:** hold
+- **Not run:** everything but `check_agent_docs.py`.
+- **State:** working
 <!-- progress:end -->
