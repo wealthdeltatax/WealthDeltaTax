@@ -35,11 +35,24 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** hold until 288c is read.
-- **Decisions:** none.
-- **Gotchas:** none.
+- **Done:** S1: `project/papers-bridge.md` (14 rows of 348c read against run 8, 7 new-finding rows, what the first paper can and must not claim, what the author decides).
+- **Next:** the author reads the note and decides (section 5 of the note).
+- **Decisions:** none made; every rewording is a proposal; no paper touched.
+- **Gotchas:** the brief said hold until 288c is read; the author said to do it, so it was done on run 8 (provisional numbers, labelled). F6 uses run 8's household-share columns, not 348c's earlier read; the two are not reconciled.
 - **Resume:** none.
-- **Not run:** everything.
-- **State:** hold
+- **Not run:** no model run, no study; the Actions check on the PR is started, not read.
+- **State:** done, for the author
 <!-- progress:end -->
+
+## Change report
+- Task: 372c the papers bridge note (S1)
+- Files changed: `project/papers-bridge.md` (new); this brief
+- What is different now: one note with a table of 21 rows (F1 to F14 from 348c read against run 8, N1 to N7 for findings after 348c), each with paper:line, the claim, the finding with its source, a verdict (contradicted, bounded or supported), the smallest honest rewording and the limit to state; a paragraph on what the first paper can claim and a list of what it must not; what the results do and do not show; the decisions left to the author
+- New or changed interfaces: none; no paper, model file, default or register row changed
+- Acceptance criteria: every row has a source: met; no paper file changes: met; the note separates what the results show from what they do not: met (section 1)
+- Deviations from the brief: the brief's status was hold until 288c is read; done on the author's instruction after run 8 was recorded (its numbers are provisional and labelled). No paper line in `papers/legacy/` states a cap on L, so row N1 has no paper locus and says so
+- Risks / follow-ups: all run 8 figures are provisional (one seed for the point, a labelled fund choice); F6's household-share reading of run 8 is not reconciled with 348c's earlier read; rows F8, F9, F10, F13 and F14 rest on 348c's sources, not on run 8; I re-read 9 of the 42 cited paper lines, the rest are as 348c recorded them
+- Instruction friction: none
+- Verification: `check_agent_docs.py` rc 0 locally; every number copied from the file named beside it, none recomputed; `standard-checks` on the PR: started, not read
+- Overview sections likely needing an update: none
+- Commit / branch: code/372-papers-bridge, PR below
