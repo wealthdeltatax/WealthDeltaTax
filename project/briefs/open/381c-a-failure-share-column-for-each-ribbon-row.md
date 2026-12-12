@@ -2,7 +2,7 @@
 
 - **Status:** ready (priority set by the author and the guru, 2026-12-12): after 380c
 - **Agent:** 5
-- **Needs:** 380c
+- **Needs:** none
 - **Length:** 1
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-12 (the 288c run 8 read)
