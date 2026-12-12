@@ -521,6 +521,7 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.promise_cover | Refund promise floor `promise_cover` (with `promise_fall`, `promise_k`) | 0 |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund promise floor `promise_cover` (with `promise_fall`,… |
 | levers.promise_fall | Refund promise floor `promise_cover` (with `promise_fall`, `promise_k`) | 0.3 |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund promise floor `promise_cover` (with `promise_fall`,… |
 | levers.fund_cap | Fund cap `fund_cap`, `cap_release` | off |  |  |  | model-specs/lever-register.md |  | assumption | N24 | Fund cap `fund_cap`, `cap_release` |
+| levers.fund_cap_gdp | Fund cap in GDP terms `fund_cap_gdp` (391c) | off |  |  |  | model-specs/lever-register.md |  | assumption | N24 | Fund cap in GDP terms `fund_cap_gdp` (391c) |
 | levers.cap_release | Fund cap `fund_cap`, `cap_release` | replace |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund cap `fund_cap`, `cap_release` |
 | levers.reserve_unit_gdp | Fund reserves | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund reserves |
 | levers.l_bound | Fund reserves | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund reserves |

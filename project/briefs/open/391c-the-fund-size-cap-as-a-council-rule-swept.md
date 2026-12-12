@@ -40,11 +40,11 @@ The Asks: what the excess does. Answered (ruling above).
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
+- **Done:** S1. Lever `fund_cap_gdp` (off, or a multiple g above 0 of GDP; not with `fund_cap`): `waterfall.cap_setting` returns `dict(multiple, use, gdp=True)`; the release is `X = max(L - g x GDP_t, 0)` under the same gates, modes and records as `fund_cap` (the L*-form's dict and records are unchanged). With `council_control` on the GDP form is allowed (`Replacement.cap_cut(t, X, council_ok)`; the L*-form still raises) and the release is an extra source of replacement on top of the council's pace. **Interaction (tested):** a year in which the council's level is a reversal (f below 0) skips the release (`Replacement.reversal(t)`); L keeps the excess and the pounds withheld are the new record `cap_skipped` (T, P; GDP form only). Tests `test_fund_cap_gdp.py` (setting and refusals; the ceiling by hand; a cap above L changes nothing with the council on and off, every shared key equal; a binding cap with the council adds cuts, a skipped year releases nothing and is a reinstatement year, deterministic). Touched: `core/waterfall.py` (budget 275 to 295), `core/replacement.py`, `levers.json`, `lever-register.md`, `parameter-provenance.md`, `fund-cap.md` (a section), `lever_smoke.json` (one entry), `architecture.md` (the waterfall budget and the totals, the new test row), tripwire baseline `levers_sha256` re-pinned (the only difference: legacy, evaluation and the pack tree held).
+- **Next:** S2: the study driver `results/fund-cap-council/run.py` and caller workflow, a dry proof, the run plan to the author, then the Actions run and `results/fund-cap-council/report.md`.
+- **Decisions:** the assumptions ledger row N24 is not edited (the dashboard page reads the ledger and its committed page would need rebuilding); the GDP form is in `lever-register.md` and `fund-cap.md`. The GDP form keeps the L*-form's gates (S at target, live unit, the promise floor, deferred refunds).
+- **Gotchas:** custom hooks that override `cap_cut(t, X)` still work (the new keyword is passed only for the GDP form).
 - **Resume:** none.
-- **Not run:** everything.
-- **State:** not started
+- **Not run:** the study; no full-size run; no `[run]`.
+- **State:** in progress
 <!-- progress:end -->
