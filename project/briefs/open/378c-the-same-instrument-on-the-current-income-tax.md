@@ -53,7 +53,7 @@ The author rules the real 30.96% series is the headline basis for S2; the old-vi
 - **Gotchas:** the R2 current-system receipts reach 43% to 75% of GDP by year 100 because eta 0.5 is applied to income tax and NICs; read R0 for the erosion. At R0 the reach index is 1 over the wealth multiple by construction for both systems.
 - **Resume:** none.
 - **Not run:** the elasticity and window sweeps were not re-read (they are the 308c rows, unchanged by the ranges); no UK realisation or wage response exists in the draws.
-- **State:** rerun read; report and dashboard repointed to run 49003525254; dashboard check on the repointed view started, not read (run id below once pushed). Awaiting `standard-checks` and the dashboard check.
+- **State:** rerun read; report and dashboard repointed to run 49003525254; dashboard check 49006219354 on the repointed view started, not read (the `[run]` push also restarted the comparator study 49006219344, same inputs, started, not read). Awaiting `standard-checks` and the dashboard check.
 <!-- progress:end -->
 
 Change report (S1)
