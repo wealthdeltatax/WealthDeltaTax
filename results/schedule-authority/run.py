@@ -175,7 +175,7 @@ def job(u):
         cat = {k: np.concatenate([f[k] for f in feats]) for k in feats[0]}
         uu = dict(block='S', sit=sit, x=X, levy='N1', end=q['end'], start=None, n=None, shape='', kind='grid', path=q['sid'])
         row = tg.cell_row(uu, c, cat, xs, time.time() - t0)
-        drop = ('block', 'path', 'start_gbp', 'years', 'kind', 'x_solved', 'situation', 'x', 'levy', 'end_gbp')
+        drop = ('block', 'path', 'shape', 'start_gbp', 'years', 'kind', 'x_solved', 'situation', 'x', 'levy', 'end_gbp')
         return u, dict(row0, status='ok', why='', **{k: v for k, v in row.items() if k not in drop}, **extra), [], None
     except Exception as e:
         import traceback
