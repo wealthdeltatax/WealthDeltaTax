@@ -44,7 +44,7 @@ S1 is merged (PR 165). **Ruling on the vintage (option b, provisional; the autho
 - **Next:** read the run: `tables.md`, `cells.csv`, `reach.csv`; write `report.md` (the paired comparison at the real ranges, the reach table, the vintage sensitivity), the change report with the acceptance criteria met or not; then S3 (dashboard view, 373c).
 - **Decisions:** responses are taken from the evidence ranges alone (OA-20261212-02, 377r), not from the 342c bracket, so the elasticities to GDP, the window and eta stay the old judgement rows as labelled sensitivities. The old report (308c, run 47897900858) is the judgement-range run and stays in `results/current-system-comparator/report.md` until this run is read.
 - **Gotchas:** the reach index uses only ratios (units of W and GDP cancel). With eta = 0.5 (R2) the index is partly built by that judgement; R0 is the no-response measure.
-- **Resume:** read the run started by the `[run]` commit; run id not yet known: started, not read.
+- **Resume:** read the run started by the `[run]` commit; run 48978219136 (study, workflow current-system-comparator): started, not read.
 - **Not run:** nothing locally (only the docs check and a syntax compile of `run.py` and `tables.py`).
 - **State:** S2 run started, not read
 <!-- progress:end -->
