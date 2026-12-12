@@ -251,4 +251,4 @@ For a clean comparator upgrade, first rebase `b_k0` and `s0` to the latest OBR o
 
 ## Workflow note
 
-Main was at 8ae44f6 when this note was prepared. The `inbox/openai` branch is substantially divergent (94 commits ahead and 788 behind main at the latest comparison). This note is pushed to `inbox/openai` only. Do not merge the branch wholesale; have Guru copy or selectively apply the note files to main, following the repository workflow.
+Main was at 8ae44f6 when this note was prepared. The `inbox/openai` branch is substantially divergent (97 commits ahead and 788 behind main after these note commits; main remains at 8ae44f6). These notes are pushed to `inbox/openai` only. Do not merge the branch wholesale; have Guru copy or selectively apply the note files to main, following the repository workflow.
