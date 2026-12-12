@@ -1,6 +1,6 @@
 # 383: Why L reaches 1,000% of GDP, and what a fund of that size means
 
-- **Status:** review (S1 to S3 done)
+- **Status:** done
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3
@@ -48,7 +48,7 @@ Whether the equity allocation of L is the model's A2 allocation (the agent reads
 - **Gotchas:** none.
 - **Resume:** none.
 - **Not run:** nothing needed.
-- **State:** review
+- **State:** done (PR 174)
 <!-- progress:end -->
 
 ## Change report

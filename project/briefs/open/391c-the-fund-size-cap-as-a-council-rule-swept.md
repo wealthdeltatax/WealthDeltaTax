@@ -1,7 +1,7 @@
 # 391: A fund-size cap as a council rule: caps of 0.5, 1, 2, 3 and 5 x GDP against uncapped
 
 - **Status:** ready (the author ruled the release, 2026-12-12)
-- **Agent:** none
+- **Agent:** 5
 - **Needs:** none
 - **Length:** 3
 - **Asks:** none

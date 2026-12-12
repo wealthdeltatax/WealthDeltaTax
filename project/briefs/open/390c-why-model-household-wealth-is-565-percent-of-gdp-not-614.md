@@ -1,8 +1,8 @@
 # 390: Why the model starts at household wealth 5.65 x GDP against the register 6.14
 
 - **Status:** ready
-- **Agent:** none
-- **Needs:** none
+- **Agent:** 2
+- **Needs:** ~388c
 - **Length:** 1
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-12 (after the 364c, 370c, 378c retirements)

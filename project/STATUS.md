@@ -10,10 +10,10 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 388c (The headline printers and pages on the thr…) |  |
-| Agent 3 | 383c (Why L reaches 1,000% of GDP, and what a fu…) | 385c |
-| Agent 4 | free |  |
-| Agent 5 | free |  |
+| Agent 2 | 388c (The headline printers and pages on the thr…) | 390c |
+| Agent 3 | 385c (The threshold map on the 288c settings) |  |
+| Agent 4 | 389c (Rebase the pack to the real income-tax ser…) | 394c |
+| Agent 5 | 391c (A fund-size cap as a council rule) |  |
 | Agent 6 | 386c (The threshold as a second control for the…) |  |
 | OpenAI agent (notes only) | 395r (Re-read the sources behind the data and li…) |  |
 <!-- agents:end -->
@@ -28,6 +28,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-12: PR 174 merged; 383c retired; briefs 388c/390c (agent 2), 389c/394c (agent 4), 391c (agent 5), 386c (agent 6) assigned.
 - 2026-12-12: 391c ruled (release by replacement); briefs 394c, 395r (provenance) and 396c (flow-limited fund rule, held) written.
 - 2026-12-12: briefs 388c to 393w written for run 9 (printers, pack rebase, wealth gap, fund-size cap, run 9, paper rewrite).
 - 2026-12-12: PR 173 merged; 378c retired (real series headline, old vintage the sensitivity). PR 174 (383c S3) conflict resolved, waiting on checks.

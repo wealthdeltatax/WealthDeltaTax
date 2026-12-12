@@ -2,6 +2,9 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-12 (night, 5): 383c retired; briefs assigned
+PR 174 merged: 383c S3 (the response addendum): the proactive council leaves L untouched where nothing failed (pace 5, 10) and raises it where the unreactive fund was drained (pace 30: year-100 median 0% against 190 to 298%); no threshold set. 383c retired. Assigned: 388c then 390c to agent 2; 389c then 394c to agent 4; 385c to agent 3; 391c to agent 5; 386c to agent 6; 395r to the OpenAI agent. Still held: 374c (author release), 392c (run 9), 393w (paper), 396c (after 391c).
+
 ## 2026-12-12 (night, 4): 391c ruled; provenance and flow-limited briefs
 The author ruled 391c: fund above the cap is released as faster replacement, and the proactive council's rules still apply on top (a reversal wins over a cap release in the same year, guru default, tested in S1). Briefs written: 394c (the provenance table's generator committed, the 95 sourceless rows tagged, the 39 not-evidenced rows ranked by what they move), 395r (re-read the sources behind the 141 data and 75 literature rows; OpenAI notes), 396c (a flow-limited fund rule, held after 391c is read; a design decision for the author).
 

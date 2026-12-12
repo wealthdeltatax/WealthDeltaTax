@@ -1,8 +1,8 @@
 # 394: The provenance table: a committed generator, the sourceless rows, and the not-evidenced rows ranked by what they move
 
 - **Status:** ready
-- **Agent:** none
-- **Needs:** none
+- **Agent:** 4
+- **Needs:** ~389c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-12 (after the 364c, 370c, 378c retirements)
