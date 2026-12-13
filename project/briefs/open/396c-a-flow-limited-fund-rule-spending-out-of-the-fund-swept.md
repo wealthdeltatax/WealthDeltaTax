@@ -1,8 +1,8 @@
 # 396: A flow-limited fund rule: a cap on what the fund pays out each year, beside the stock cap
 
-- **Status:** underway: S1 merged (PR 185); S2 is PR 190 in checks
+- **Status:** hold; after 391c is read (the stock cap comes first); a design decision for the author
 - **Agent:** 5
-- **Needs:** none
+- **Needs:** 391c
 - **Length:** 3
 - **Asks:** After 391c: which flow rule, if any, to build (a share of the fund, a share of GDP, or a smoothed average); whether it replaces or sits beside the council runway signal
 - **Author/date:** K. Ogata with the guru, 2026-12-12 (after the 364c, 370c, 378c retirements)
@@ -36,18 +36,16 @@ Choosing a rule or level; an equity allocation of L; the threshold control (386c
 ## Open questions
 The Asks. S1 stops for the author's reading before S2.
 
-## Next in this agent's plan (guru, 2026-12-13 afternoon)
-When this brief is at the point where you are waiting for a run, for the author or for the guru, do the next item at once; do not wait idle. Your list from here:
-1. 404c the pack lines still at the old forecast (`project/briefs/open/404c*`; start its S1 once 389c S2 is read; until then read OA-20261213-01 and prepare the table of Table A.5 figures)
-PR 190 (396c S2) is in checks: read it, then wait for the run by the schedule or go on. Rules: stop at any stage that stops for the author or the guru (push it, say what waits); stack on your own open PR's branch if a Need is unmerged; update every progress block as you go; mode is the author's (`AGENTS.md`, Modes), Manual unless named.
+## Next in this agent's plan (guru, 2026-12-12 night)
+This is the last brief on your list tonight. When it is finished (PR open, checks read, progress block set), wait on your runs by the Automated schedule in `AGENTS.md` (Modes) and read them, then write what you would do next in the progress block and stop.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 merged (design note, the author's six rulings in its section 9). S2 pushed: PR #190 (the lever, waterfall hooks, council R1, tests, tripwire; the guru merged main into it and re-pinned). S3 pushed: PR #192 (driver, workflow, probes 49111089137 and 49113092576, matrix 49115515481, the identity check, `results/flow-limited-fund/report.md`, data). Both green at last read. The author's answers are in.
-- **Next:** the guru merges #190, then retargets and merges #192 on green; the author and the guru read the report. No setting is chosen.
-- **Decisions:** the author's six rulings (design note section 9); `gdp` levels 5, 10, 20 % of GDP from the second probe (the author may move them).
-- **Gotchas:** a flow cap makes breach years by construction; in no cell does it take a failing council to a non-failing one (report, "Read this first"). 389c moved the 391c numbers (the 391c driver on main reproduces the new ones).
-- **Resume:** none; nothing left to run for 396c.
-- **Not run:** a 364c re-run on the new pack.
-- **State:** review (S2 and S3 pushed, PRs 190 and 192)
+- **Done:** S1 accepted (rulings in design note section 9). S2 on branch `code/396-flow` (391c is merged; main merged in): `core/flow_rule.py`, waterfall hooks (replacement and planned draws, carry), council R1 (`flow_aware`), runner plumbing, levers `flow_cap`, `flow_cap_level`, `flow_cap_k` (register, provenance md and csv, smoke), `test_flow_rule.py` (identity with the rule off or a ceiling above every draw, with the council and the stock cap; forms by hand; carry; refunds never limited; R1), budget rows, tripwire re-pinned (levers_sha256 only), pace.md section.
+- **Next:** S3 on branch `code/396-study`: the driver, tables and workflow are written (`results/flow-limited-fund/`, `.github/workflows/flow-limited-fund.yml`). Order: a smoke run, then the probe (uncapped draw as a share of GDP, six cells) to set the three `gdp` levels, then the matrix (6 cells x up to 64 settings), then the report (reads every cell against the unreactive baseline and the stock cap; names the interaction with the council; chooses no setting; checks the flow-off rows against 364c and 391c).
+- **Decisions:** the author's six rulings (design note section 9).
+- **Gotchas:** A flow cap creates breach years by construction. A pound unpaid for k years counts k times in `unmet` sums.
+- **Resume:** Mode: Automated. Read the PR's checks; then S3 when the author or guru gives the word.
+- **Not run:** the probe and the matrix.
+- **State:** in progress (S3: driver written, smoke next)
 <!-- progress:end -->
