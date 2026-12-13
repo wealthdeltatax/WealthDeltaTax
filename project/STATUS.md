@@ -10,11 +10,11 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 401c (A fund return that falls with the fund's s…) | 403c |
-| Agent 3 | 397c (The control authority of the tax schedule) | 400c |
-| Agent 4 | 389c (Rebase the pack to the real income-tax ser…) | 394c, then 392c |
-| Agent 5 | 391c (A fund-size cap as a council rule) | 396c |
-| Agent 6 | 399c (The multi-instrument proactive council) |  |
+| Agent 2 | 403c (The older study printers and the metrics r…) | 374c |
+| Agent 3 | 406w (The findings digest) | 400c |
+| Agent 4 | 389c (Rebase the pack to the real income-tax ser…) | 392c |
+| Agent 5 | 396c (A flow-limited fund rule) | 404c |
+| Agent 6 | 399c (The multi-instrument proactive council) | 405c |
 | OpenAI agent (notes only) | 402r (The ONS Round 8 correction of 3 December 2…) |  |
 <!-- agents:end -->
 
@@ -28,6 +28,10 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-13: 394c (provenance table regenerable, sourceless rows tagged, not-evidenced rows ranked; PR 193) merged and retired.
+- 2026-12-13: 393w cancelled by the author (old papers not updated); 390c base ruled: post-loss.
+- 2026-12-13: 397c (control authority of the schedule, PRs 179, 186) and 401c (size-dependent return, PR 191) merged and retired; 189 (392c run 9 grid proposal) merged, grid awaits the guru's read.
+- 2026-12-13: PRs 180, 185, 187 merged; 391c retired (caps below 5 x GDP break the council); OpenAI notes 01 to 06 indexed.
 - 2026-12-13: Automated mode added to AGENTS.md; PR 178 merged (389c S1); 403c written; 401c ready for agent 2.
 - 2026-12-13: PRs 176, 181, 177, 179, 182, 184 merged; 388c, 390c, 386c, 398c retired; 397c grid approved (three seeds); 178 and 180 conflict-fixing.
 - 2026-12-13: PR 175 merged; 385c and 395r retired; 402r written; each agent's run of next briefs set in its briefs.

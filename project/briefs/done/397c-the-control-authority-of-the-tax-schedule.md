@@ -1,6 +1,6 @@
 # 397: The control authority of the tax schedule: tau_0, tau_m, k_ln, the curve family and the threshold
 
-- **Status:** ready; S1 merged (PR 179); the guru approved the grid, so S2 may start
+- **Status:** done; S1 PR 179, S2 PR 186 merged 2026-12-13
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3
@@ -48,13 +48,13 @@ Approved as in `results/schedule-authority/grid.md`, with the three choices it a
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1: `knots_function` (`core/schedule.py`) and the one runner line, tests S6 to S9, driver `results/schedule-authority/run.py` (172 units), caller `.github/workflows/schedule-authority.yml`, `results/schedule-authority/grid.md`. Smoke run 49031876799 (green) and identity run 49032062114 (green; read: default equals 288c's cell, flat knots equal the logistic with tau_m = tau_0, M2 over 60 years equals the full horizon; all true at 1,000 paths). PR 179.
-- **Next:** the guru approves or changes the grid (grid.md, "For the guru to decide": seeds, the 75% line per cell, ramp and flat levels); then S2 (`[run]` part 0 first as the timing run, then `[run-rest]`), `results/schedule-authority/report.md`.
-- **Decisions:** the stored 294c solves are not needed (the council core takes `spec`); pace x is not re-solved per cell (x 10; the 75% line is an option in grid.md); the curve family is a driver setting, not a lever (levers.json, tripwire, architecture rows untouched).
-- **Gotchas:** nothing was run locally (AGENTS.md); `runner.py` is 491 of 492 lines, so the knots switch replaced the one line. `standard-checks` on PR 179 (run 49032346700): read, green.
-- **Resume:** branch `code/397-schedule-authority`; after the approval edit `units()` and `--list` the plan, then push with `[run]`.
-- **Not run:** S2.
-- **State:** review (S1 waits for the guru's approval of the grid)
+- **Done:** S1 merged (PR 179). S2: all parts run and read (part 0 run 49089673046; parts 1 to 4 run 49103537959), 183 of 184 units in `results/schedule-authority/cells.csv`; `results/schedule-authority/report.md` written (control-authority table, as built, matched at M2 1.0 and 1.5, the cross, the pace line). Two units not in the tables, listed in the report: matched b default M2 1 (secant not converged), as built b flat 0.1 (the model's closure tolerance, suggestion logged). Parts 1 to 3 reran after the author's ruling (2026-12-13) that tau_m above 1 is explored: no cap check, a top rate above 1 is the curve at top 1.0 times mu, cells labelled `regime`; part 4 added tau_m 1.2 and 1.5.
+- **Next:** the guru reads the report and merges PR 186; then 400c waits on 399c.
+- **Decisions:** `regime` redistribution where the top effective rate is above 1.0; the pace line on 200 paths of the first seed; no threshold, rate or curve chosen.
+- **Gotchas:** the smoke at 30 years cannot show a failure that needs 300 rows (the mu array had 100); a pooled share near 15% has a standard error of 0.65 points, so differences under 1.5 are not read.
+- **Resume:** Mode: Manual. Branch `code/397-schedule-authority-s2`.
+- **Not run:** nothing planned remains except the two units above.
+- **State:** done
 <!-- progress:end -->
 
 ## Change report (S1)
@@ -69,3 +69,16 @@ Approved as in `results/schedule-authority/grid.md`, with the three choices it a
 - Overview sections likely needing an update: none.
 - Commit / branch: `code/397-schedule-authority`.
 - Verdict: NEEDS THE AUTHOR (the grid awaits the guru's approval); the code and checks are green.
+
+## Change report (S2)
+- Task: 397c S2, the control authority of the tax schedule.
+- Files changed: `results/schedule-authority/{run.py,cells.csv,report.md}`, `.github/workflows/schedule-authority.yml` (part 4), `project/brief-suggestions.md`, this brief.
+- What is different now: a report of what the schedule levers (tau_0, tau_m, k_ln, the threshold, the curve family) move, as built and at matched M2 1.0 and 1.5, with 382c's three failure axes in every cell. In (a) the failure share spans 1% to 28% as built and, at one M2, 8% to 35% across curves; in (b) it stays under 2%.
+- Acceptance criteria: met for the cells run (183 of 184, three seeds each); two units are listed with their reasons.
+- Deviations from the brief: the author ruled tau_m above 1 is explored (the cap check was removed from the driver; the model's `rate_function` still refuses tau_m above 1, so the mu route is used as in 294c), and part 4 adds tau_m 1.2 and 1.5; the pace line is on 200 paths.
+- Risks / follow-ups: the closure tolerance (suggestion logged); `standard-checks` on the last commits: see below.
+- Instruction friction: none.
+- Verification: parts read from the run logs with `decode_read.py`; smoke identities true (four, including the mu route); no cell has an odd rate call.
+- Overview sections likely needing an update: none.
+- Commit / branch: `code/397-schedule-authority-s2`.
+- Verdict: READY TO MERGE.

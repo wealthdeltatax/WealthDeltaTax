@@ -1,6 +1,6 @@
 # 394: The provenance table: a committed generator, the sourceless rows, and the not-evidenced rows ranked by what they move
 
-- **Status:** ready
+- **Status:** done; S1 PR 187, S2 PR 193 merged 2026-12-13
 - **Agent:** 4
 - **Needs:** ~389c
 - **Length:** 2
@@ -45,11 +45,11 @@ Findings to use (395r): the summary counts are stale (437 rows, 51 levers, 182 a
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
+- **Done:** S1 merged (PR 187). S2: a derived `tag` column on the 95 sourceless rows (66 J with the register's stated reason, 12 register rows: 5 refer to I-D9e or I-D9l, 2 computed in the register, 4 repo note only, I-D8c refers to I-D8b; 16 levers with no register row; 1 pack file not in the manifest); a curated `question` column (8 one-line research questions, for the 395r note); the ranking of the 39 not-evidenced rows in `model-specs/parameter-provenance-ranking.csv`, rendered by the generator into the md: 19 ranked from existing reads (311c, 295c, 285c, 293c, 385c, 349c, 354c, run 8 section 4), 7 read as not moving the axes, 13 unranked with the cheapest run (largest: 311c's four constants about 8 weight each, the I-D9 group about 12 household-arm cells). The generator fails if a not-evidenced row is missing from the ranking csv. Two tests added. No run made. The summary counts now come from the generator (51 levers, 182 assumption: OA-20261212-14).
+- **Next:** guru reads the ranking; 395r takes the research questions.
+- **Decisions:** the ranking is an order from reads on different bases (311c pre-389c pack, run 8 on 31.46%), not a value; effect levers are read at 311c's largest size; fund_cap_gdp is marked "large" (cap on 100% against 16.5%, different bases) rather than given one number.
+- **Gotchas:** SN1/SN3 source text cites an obsolete threshold basis and ST5 cites a forecast (guru note): left as the register records them, no status change.
 - **Resume:** none.
-- **Not run:** everything.
-- **State:** not started
+- **Not run:** no study run (none ruled); the tests run on Actions.
+- **State:** done
 <!-- progress:end -->
