@@ -2,6 +2,10 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-13 (389c and 403c retired)
+- **389c:** the rebased pack (OBR EFO October 2026 outturn, National Accounts basis: nine taxes 30.958% of GDP, six of phase 1 7.701%) moves the 32-case grid little: political failure falls in 27 of 32 cases and rises in none (mean 0.9 points, at most 2.0); the six's median is unchanged and the nine's moves at most 1 year (`results/pack-rebase/report.md`, run 49103799839). Five pack lines stay at the March 2023 forecast (404c). Run 9 starts from this pack.
+- **403c:** the older study printers print "no axes" and label old failure columns as diagnostics.
+
 ## 2026-12-13 (394c retired)
 - The provenance table is regenerable and tagged: 95 sourceless rows carry a reason, 8 research questions go to 402r, and the 39 not-evidenced rows are ranked in `model-specs/parameter-provenance-ranking.csv` (an order from reads on different bases, not a value). The four 401c `return_size_*` levers are listed unranked. The generator fails if the ranking csv drifts from the table.
 

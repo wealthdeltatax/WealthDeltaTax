@@ -1,6 +1,6 @@
 # 403: The older study printers and the metrics rows on the three failure axes
 
-- **Status:** ready
+- **Status:** done; PR 196 merged 2026-12-13
 - **Agent:** 2
 - **Needs:** ~401c
 - **Length:** 2
@@ -44,7 +44,7 @@ This is the last brief on your list now. When it is finished (PR open, checks re
 - **Gotchas:** `metrics.md` is the source and `metrics.json` the generated file (the brief says the reverse). The drivers' own log lines (`council-scenario/run.py`, `corporate-levy*/run.py`) and the solving on the 75% line are not changed: they are the studies' definition of x, and a study is not rerun.
 - **Resume:** none.
 - **Not run:** the printers on their data, except `ledger-sizes` (its committed `sizes.json`, run locally: output has the note and the labelled column); the others read run output that is not committed. The tests run on Actions.
-- **State:** in progress (PR open; checks to read)
+- **State:** done
 <!-- progress:end -->
 
 ## Change report
