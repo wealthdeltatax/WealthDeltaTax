@@ -40,7 +40,7 @@ Rule from the ruling: from 397c's control-authority table keep the cells that mo
 
 Seven shapes x x 10 and 20 x 2 situations = **28 cells, 84 weight** (under 150). Two readings of the ruling to confirm: (1) k_ln applies only to the logistic, so the "flat-0.1 curve" is one cell at the default threshold, not crossed with the threshold; (2) I read "as-built" as 397c's `asbuilt` kind (the curve as written, no matched M2). If the guru wants flat-0.1 crossed with the two thresholds (2 more shapes, 24 weight) or the matched kind, say so.
 
-## What S2 still has to do before dispatch
+## What S2 had still to do before dispatch (done on branch code/392-arms: arms wired, `suite` input, dry smoke 49165817570)
 1. **Wire the arms to run.** `ARMS_WIRED` is False and `job()` raises for kind `arm`; the run refuses (`--suite run9 --mode full`). Each arm reuses its study's driver as a call (364c `results/proactive-council/run.py` `with_control`, 386c `THR` and the pace control, 385c's descent, 391c `fund_cap_gdp`, 397c `run_chunk`), written into the run's `frag` records and the merge. The wiring is code I can write and check on Actions without a part (`--smoke` of the arms), so it need not wait for the predictions.
 2. **The workflow** `headline.yml` takes a `suite` input and passes `--suite` and `--confirm-full 392c`.
 3. **The merge and run record** read the arm cells (an `arms.csv`, one row a cell) beside the grid; the run record has a section for each prediction.

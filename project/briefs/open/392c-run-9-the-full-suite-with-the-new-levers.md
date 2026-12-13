@@ -52,12 +52,13 @@ Total about 2,400 weight, four parts of about 600 (about 3.75 hours each, under 
 
 ## Implementation notes
 <!-- progress:start -->
-- **Mode:** Manual (the author's instruction, 2026-12-13): no dispatch; stop here.
-- **Done:** S1 merged (PR 189). S2, the part that needs no run: `SEC_PER_WEIGHT` set to 90 (the measured rate; the default plan now estimates run 8's parts at 116 minutes against the real 107 to 126) with `tests/model/model_v3/test_headline_plan.py`; `run.py --suite run9` builds the job list (7 paces x 4 levies x 2 situations = 56 cases, 166 ribbons, 210 cube cells, 138 arm cells: council lags 0, 1, 3 with the unreactive pair, the threshold as second control, the two 385c descents, the 391c release at caps 2 and 5, the 397c kept cells): total weight 2,197, four parts of about 550, about 206 minutes a part (cap 355). The 397c cell list (7 shapes x x 10, 20 x 2 situations = 28 cells, 84 weight) and what remains are in `results/headline/run9-s2-plan.md`. The default suite is run 8's plan unchanged. The run refuses (`ARMS_WIRED` False).
-- **Next:** the guru reads the 397c cell list; 389c S2 merged and read; the predictions committed; then I wire the arms (job() for kind `arm`, the `suite` input in `headline.yml`, the merge's `arms.csv`), smoke them, dispatch part 0 and read it, then the rest.
-- **Decisions:** 399c arm out (PR 194 not merged; Needs `~399c` can drop); ribbons keep run 8's four paces (the pace axis is in the grid and cube); the flat-0.1 curve is one cell at the default threshold (to confirm).
-- **Gotchas:** `headline.yml` has a concurrency group: dispatch once with `parts 4`, never part by part; real wall time is 22.5 s a weight.
-- **Resume:** wire the arms after the guru's reading.
-- **Not run:** everything (no part, no smoke on Actions of the arms).
-- **State:** S2 plan pushed; waits for the guru
+- **Mode:** Manual (the author, 2026-12-13): one part first, then stop.
+- **Done:** S1 merged (PR 189); the no-run part of S2 merged (PR 199: `SEC_PER_WEIGHT` 90, plan test, job list, `results/headline/run9-s2-plan.md` with the 397c cell list). Arms wired (branch `code/392-arms`): `results/headline/arms9.py` runs the 138 arm cells (council lags 0, 1, 3 and the unreactive pair; the threshold as second control; the two 385c descents; the 391c release at caps 2 and 5; the 397c kept cells) as one row a seed in `arms.csv`, measured as 364c measured (`summarize`, read from its source); `headline.yml` takes `suite` (run9 starts the same value for every part and the merge, `--confirm-full 392c`); `headline-dry-run9.yml` (a `[dry]` push on `code/392-*`): run 49165817570 green, all 68 arm cells of the dry size ran, no failed cell, 68 of 68 rows found. The grid is run 8's on the 404c pack, at 7 paces.
+- **Run:** part 0 of run 9 dispatched: run id in the State line, **started, not read**. Parts 1 to 3 wait for part 0 to be read.
+- **Next:** read part 0 (the checkpoint: wall time against the 206-minute estimate, peak memory of an arm job, arm rows, no failed cell), then dispatch once with `parts 4` (not part by part: the concurrency group cancels the middle one), read, write the run 9 report against `results/headline/run9-predictions.md`.
+- **Decisions:** 399c arm out (the guru's S2 record of 399c is on main; not in this run); ribbons keep run 8's four paces; the flat-0.1 curve is one cell at the default threshold; arm cells are per-seed rows (shares are exact when the three rows are averaged; a median is one seed's).
+- **Gotchas:** prediction 13 (year-50 runway) needs a measure `summarize` does not write: not in the arm rows; read from the run's own series or add it before the full run. A new workflow file cannot be dispatched before it is on main: it starts on a `[dry]` push.
+- **Resume:** read part 0; then the full run.
+- **Not run:** parts 1 to 3.
+- **State:** S2 wired; part 0 started, not read
 <!-- progress:end -->
