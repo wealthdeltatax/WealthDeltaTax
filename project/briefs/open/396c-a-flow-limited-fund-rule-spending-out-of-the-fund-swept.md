@@ -43,11 +43,11 @@ PR 190 (396c S2) is in checks: read it, then wait for the run by the schedule or
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 accepted (rulings in design note section 9). S2 on branch `code/396-flow` (391c is merged; main merged in): `core/flow_rule.py`, waterfall hooks (replacement and planned draws, carry), council R1 (`flow_aware`), runner plumbing, levers `flow_cap`, `flow_cap_level`, `flow_cap_k` (register, provenance md and csv, smoke), `test_flow_rule.py` (identity with the rule off or a ceiling above every draw, with the council and the stock cap; forms by hand; carry; refunds never limited; R1), budget rows, tripwire re-pinned (levers_sha256 only), pace.md section.
-- **Next:** S3: a one-part Actions read of the uncapped draw as a share of GDP to set the `gdp` levels (author's ruling 1), then the driver, workflow and matrix. Needs the guru's reading of 391c (merge of #180) first; S3 not started.
-- **Decisions:** the author's six rulings (design note section 9).
-- **Gotchas:** A flow cap creates breach years by construction. A pound unpaid for k years counts k times in `unmet` sums.
-- **Resume:** Mode: Automated. Read the PR's checks; then S3 when the author or guru gives the word.
-- **Not run:** S3 (no study, no one-part read).
-- **State:** review (S2)
+- **Done:** S1 merged (design note, the author's six rulings in its section 9). S2 pushed: PR #190 (the lever, waterfall hooks, council R1, tests, tripwire; the guru merged main into it and re-pinned). S3 pushed: PR #192 (driver, workflow, probes 49111089137 and 49113092576, matrix 49115515481, the identity check, `results/flow-limited-fund/report.md`, data). Both green at last read. The author's answers are in.
+- **Next:** the guru merges #190, then retargets and merges #192 on green; the author and the guru read the report. No setting is chosen.
+- **Decisions:** the author's six rulings (design note section 9); `gdp` levels 5, 10, 20 % of GDP from the second probe (the author may move them).
+- **Gotchas:** a flow cap makes breach years by construction; in no cell does it take a failing council to a non-failing one (report, "Read this first"). 389c moved the 391c numbers (the 391c driver on main reproduces the new ones).
+- **Resume:** none; nothing left to run for 396c.
+- **Not run:** a 364c re-run on the new pack.
+- **State:** review (S2 and S3 pushed, PRs 190 and 192)
 <!-- progress:end -->

@@ -2,6 +2,9 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-13 (394c retired)
+- The provenance table is regenerable and tagged: 95 sourceless rows carry a reason, 8 research questions go to 402r, and the 39 not-evidenced rows are ranked in `model-specs/parameter-provenance-ranking.csv` (an order from reads on different bases, not a value). The four 401c `return_size_*` levers are listed unranked. The generator fails if the ranking csv drifts from the table.
+
 ## 2026-12-13 (393w cancelled; 390c base ruled)
 - **393w cancelled** (author): the old papers are not being updated; the run 9 results are read from the reports, not written back into the papers. 392c no longer waits on or feeds it.
 - **390c base ruled** (author): L is divided by the post-loss base (5.65), not the survey total.

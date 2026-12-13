@@ -223,7 +223,7 @@ def stage2():
     FROWS.extend(rows)
     L.extend(['# 293c stage 2: the 1,000-path cells nearest each boundary (three seeds pooled, 3,000 paths per cell)', '',
               'Success = no political failure; Wilson 95% on the pooled paths. Years from the schedule start; nine median is among the paths that finish within 100 years, "never" the share that does not. x* is the 75% crossing between the x run (linear), where bracketed.', '',
-              '| case | sit | x | success (95%) | fund failure | six never | nine never | six median yr | nine median yr | nine p75, all paths |', '|---|---|---:|---|---:|---:|---:|---:|---:|---:|'])
+              '| case | sit | x | success at the 75% line, a screening share (95%) | fund failure (diagnostic) | six never | nine never | six median yr | nine median yr | nine p75, all paths |', '|---|---|---:|---|---:|---:|---:|---:|---:|---:|'])
     for r in rows:
         L.append(f"| {r['label']} | {r['sit']} | {r['x']:g} | {pc(r['success'])} ({pc(r['success_lo'])} to {pc(r['success_hi'])}) | {pc(r['fund_failure'])} | {pc(r['six_never'])} | {pc(r['nine_never'])} | {f2(r['years_six_median'], 0)} | {f2(r['years_nine_median'], 0)} | {f2(r['years_nine_p75_all'], 0)} |")
     L.extend(['', '## The 75% boundary at 1,000 paths by three seeds', '', '| case | K | x* a (stage 1) | x* a (stage 2) | x* b (stage 1) | x* b (stage 2) | status a / b |', '|---|---|---|---|---|---|---|'])
@@ -245,6 +245,9 @@ def stage2():
 section('stage 1', stage1)
 section('stage 2', stage2)
 section('sweep', sweep)
+NO_AXES = "**Failure axes: no axes in this study.** It kept the per-path flags of failure (a political-failure or fund-failure year at 1e-9 of GDP), not each path's maximum gap, years in breach or lowest runway, so the three axes of 382c (severity, persistence, lowest runway from year 50) cannot be printed from its data; the headline run's pages carry them (`results/headline/`). The failure columns below are numerical diagnostics, not material verdicts, and are never a fallback for the axes; \"never\" means not by the horizon. The success share at the 75% line is a screening share, not a verdict, and its size of shortfall is not kept (no axes)."
+L.insert(1, '')
+L.insert(2, NO_AXES)
 open(f'{out}/tables.md', 'w').write('\n'.join(L) + '\n')
 if FROWS:
     with open(f'{out}/final.csv', 'w', newline='') as fh:
