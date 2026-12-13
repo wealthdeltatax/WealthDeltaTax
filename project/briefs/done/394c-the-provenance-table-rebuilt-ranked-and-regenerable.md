@@ -1,6 +1,6 @@
 # 394: The provenance table: a committed generator, the sourceless rows, and the not-evidenced rows ranked by what they move
 
-- **Status:** underway: S1 merged (PR 187); S2 next
+- **Status:** done; S1 PR 187, S2 PR 193 merged 2026-12-13
 - **Agent:** 4
 - **Needs:** ~389c
 - **Length:** 2
@@ -51,5 +51,5 @@ Findings to use (395r): the summary counts are stale (437 rows, 51 levers, 182 a
 - **Gotchas:** SN1/SN3 source text cites an obsolete threshold basis and ST5 cites a forecast (guru note): left as the register records them, no status change.
 - **Resume:** none.
 - **Not run:** no study run (none ruled); the tests run on Actions.
-- **State:** S2 pushed, awaiting checks
+- **State:** done
 <!-- progress:end -->
