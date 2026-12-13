@@ -26,7 +26,8 @@ OUT_CSV, OUT_MD = MS / 'parameter-provenance.csv', MS / 'parameter-provenance.md
 CURATED, TEMPLATE = MS / 'parameter-provenance-curated.csv', ROOT / 'project' / 'tools' / 'parameter_provenance_template.md'
 PACK = ROOT / 'data' / 'country-packs' / 'GBR'
 INPUTS = ROOT / 'data' / 'input-register' / 'inputs.json'
-COLS = 'parameter kind description value unit low high sources source_text date_read status ledger lever_row note'.split()
+COLS = 'parameter kind description value unit low high sources source_text date_read status ledger lever_row note tag question'.split()
+RANKING = MS / 'parameter-provenance-ranking.csv'
 NOT_VALUES = ('schema', 'note', 'pack_mappings')
 SRC_FILES = ['inputs.md', 'inputs-added/hh.md', 'inputs-added/hh2.md', 'inputs-added/tax.md', 'inputs-added/wealth.md']
 J_NOTE, NOVAL_NOTE = 'register marks it (J); sources are what it rests on', 'no single central value (a text or list row)'
@@ -67,12 +68,44 @@ def source_date(code, src):
     return '' if len(c) > 1 and c[1] == 'held file' else (d or '')
 
 
+def register_cells():
+    """{id: the register row's cells after the id (input, unit, low, central, high, how, source, licence, coverage, in repo, confidence)}: first occurrence wins."""
+    cells = {}
+    for f in SRC_FILES:
+        for line in open(MS / f, encoding='utf8'):
+            m = re.match(r'\| (I-[A-Z]+\d+[a-z0-9]*) \| (.*)\|\s*$', line)
+            if m and m.group(1) not in cells:
+                cells[m.group(1)] = [c.strip() for c in m.group(2).split(' | ')]
+    return cells
+
+
+def sentence(t, n=110):
+    t = re.sub(r'^(\*\*)?\(J\)\s*', '', t.replace('`', '')).replace('**', '').strip()
+    t = re.split(r'(?<=[.;:])\s', t, maxsplit=1)[0].rstrip('.;:')
+    return t if len(t) <= n else t[:n - 1].rstrip() + '…'
+
+
+def tag_register(r, cells):
+    """The tag of a register row that cites no source id (394c): why it has none."""
+    how, source = cells[5], cells[6]
+    ref = re.match(r'As (I-[A-Z]+\d+[a-z]?)', source) or re.match(r'\**\(J\)\**\s*As (I-[A-Z]+\d+[a-z]?)', how)
+    if r['judgement']:
+        return f'J, as {ref[1]}' if ref and how.replace('**(J)**', '').strip().startswith('As ') else 'J: ' + sentence(how)
+    if ref:
+        return f'refers to {ref[1]} (its sources)'
+    if source.startswith(('this note', 'My calculation')) or how.startswith('My calculation') or 'my calculation' in how[:60].lower():
+        return 'computed in the register, no outside source'
+    if re.search(r'`?(papers|research|project|model-specs)/', source):
+        return 'repo document or note only, no source id'
+    return 'genuinely unsourced'
+
+
 def curated():
     return {r['parameter']: r for r in csv.DictReader(open(CURATED, encoding='utf8'))}
 
 
 def build_rows():
-    cur, src = curated(), source_tables()
+    cur, src, rc = curated(), source_tables(), register_cells()
     rows = []
     for r in json.load(open(INPUTS, encoding='utf8'))['inputs']:
         c = cur.get(r['id'], {})
@@ -86,7 +119,8 @@ def build_rows():
         note = c.get('note') or (J_NOTE if r['judgement'] and ids else NOVAL_NOTE if r['central'] is None else '')
         rows.append(dict(parameter=r['id'], kind='register', description=r['input'], value=fmt(r['central']), unit=r['unit'], low=fmt(r['low']), high=fmt(r['high']),
                          sources=';'.join(ids), source_text=' | '.join(source_text(s, src) for s in ids),
-                         date_read=max([source_date(s, src) for s in ids] or ['']), status=status, ledger=c.get('ledger', ''), lever_row=c.get('lever_row', ''), note=note))
+                         date_read=max([source_date(s, src) for s in ids] or ['']), status=status, ledger=c.get('ledger', ''), lever_row=c.get('lever_row', ''), note=note,
+                         tag='' if ids else tag_register(r, rc[r['id']]), question=c.get('question', '')))
     lv = json.load(open(ROOT / 'model' / 'model_v3' / 'levers.json', encoding='utf8'))
     values = {}
     for k, v in lv.items():
@@ -105,7 +139,9 @@ def build_rows():
         c = cur.get(p, {})
         rows.append(dict(parameter=p, kind='lever', description=c.get('description', ''), value=values[p], unit='', low='', high='', sources=c.get('sources', ''),
                          source_text=c.get('source_text', ''), date_read=c.get('date_read', ''), status=c.get('status') or 'not evidenced',
-                         ledger=c.get('ledger', ''), lever_row=c.get('lever_row', ''), note=c.get('note') or 'no row in lever-register.md names it'))
+                         ledger=c.get('ledger', ''), lever_row=c.get('lever_row', ''), note=c.get('note') or 'no row in lever-register.md names it',
+                         tag='' if c.get('sources') else 'lever with no register row' if not c.get('note') or 'no row' in c['note'] else 'lever, judgement constant (lever-register 4)',
+                         question=c.get('question', '')))
     man = {d['name']: d for d in json.load(open(PACK / 'manifest.json', encoding='utf8'))['files']}
     for p in sorted(PACK.rglob('*')):
         if not (p.is_file() and p.suffix in ('.csv', '.json') and p.name != 'manifest.json'):
@@ -116,10 +152,10 @@ def build_rows():
             n = d['rows']
             rows.append(dict(parameter=f'pack.GBR.{rel}', kind='pack', description=f"dataset `{d['dataset']}`, {n} rows, licence {d['licence']}, vintage {d['vintage']}", value=str(n), unit='rows', low='', high='',
                              sources='data/country-packs/GBR/manifest.json', source_text=d['source'], date_read=d['retrieved'], status='data', ledger='', lever_row='',
-                             note='pack values are as published; the manifest names the source'))
+                             note='pack values are as published; the manifest names the source', tag='', question=''))
         else:
             rows.append(dict(parameter=f'pack.GBR.{rel}', kind='pack', description='file in the pack not listed in manifest.json', value='', unit='', low='', high='', sources='',
-                             source_text='', date_read='', status='not evidenced', ledger='', lever_row='', note='not named in the manifest'))
+                             source_text='', date_read='', status='not evidenced', ledger='', lever_row='', note='not named in the manifest', tag='pack file the manifest does not name', question=''))
     return rows
 
 
@@ -159,9 +195,41 @@ def to_md(rows):
         body.append('| ' + ' | '.join([r['parameter'], what, r['value'], cut(r['unit'], 40), r['low'], r['high'], r['sources'].replace(';', ', '), r['date_read'], r['status'],
                                        r['ledger'].replace(';', ', '), cut(r['lever_row'], 60)]) + ' |')
     t = TEMPLATE.read_text(encoding='utf8')
-    for k, v in (('{{N_REG}}', n['register']), ('{{N_LEV}}', n['lever']), ('{{N_PACK}}', n['pack']), ('{{COUNTS}}', counts), ('{{SOURCES}}', '\n'.join(srows)), ('{{ROWS}}', '\n'.join(body))):
+    for k, v in (('{{N_REG}}', n['register']), ('{{N_LEV}}', n['lever']), ('{{N_PACK}}', n['pack']), ('{{COUNTS}}', counts), ('{{SOURCES}}', '\n'.join(srows)), ('{{ROWS}}', '\n'.join(body)), ('{{RANKING}}', ranking_md(rows)), ('{{SOURCELESS}}', sourceless_md(rows))):
         t = t.replace(k, str(v))
     return t
+
+
+def md_cell(t):
+    return t.replace('|', '/').replace('\n', ' ')
+
+
+def ranking_md(rows):
+    """The ranking section (394c): the not-evidenced rows in the ranking csv, ranked by the move of political failure where a read gives it; a not-evidenced row missing from the csv is an error."""
+    rk = {r['parameter']: r for r in csv.DictReader(open(RANKING, encoding='utf8'))}
+    ne = [r['parameter'] for r in rows if r['status'] == 'not evidenced']
+    missing = [p for p in ne if p not in rk]
+    extra = [p for p in rk if p not in ne]
+    if missing or extra:
+        raise SystemExit(f'ranking csv out of step with the table: missing {missing}, not not-evidenced any more {extra}')
+    num = lambda r: abs(float(r['move_pp'])) if re.fullmatch(r'-?[\d.]+', r['move_pp']) else None
+    tiers = [('ranked', lambda r: (0, -(num(r) or 0), r['parameter'])), ('no movement', lambda r: (1, 0, r['parameter'])), ('unranked', lambda r: (2, 0, r['parameter']))]
+    out = [f"{len(ne)} not-evidenced rows: {sum(rk[p]['tier'] == 'ranked' for p in ne)} ranked from an existing read, {sum(rk[p]['tier'] == 'no movement' for p in ne)} read as not moving the axes, {sum(rk[p]['tier'] == 'unranked' for p in ne)} unranked with the cheapest run that would rank them."]
+    for t, key in tiers:
+        rs = sorted((rk[p] for p in ne if rk[p]['tier'] == t), key=key)
+        if t == 'unranked':
+            out += ['', '### Unranked', '', '| Row | Why no read covers it | Cheapest run that would rank it |', '|---|---|---|'] + [f"| {r['parameter']} | {md_cell(r['measure'])} | {md_cell(r['cheapest_run'])} |" for r in rs]
+        else:
+            out += ['', f'### {t.capitalize()}' + (' (largest move of political failure first; moves not in percentage points come after the ones that are)' if t == 'ranked' else ''), '', '| Row | Move (points) | What the read shows | Read |', '|---|---|---|---|'] + [f"| {r['parameter']} | {r['move_pp']} | {md_cell(r['measure'])} | {md_cell(r['read'])} |" for r in rs]
+    return '\n'.join(out)
+
+
+def sourceless_md(rows):
+    rs = [r for r in rows if not r['sources'] and r['kind'] != 'pack' or r['kind'] == 'pack' and not r['sources']]
+    out = [f'{len(rs)} rows cite no source. Each has a tag from the register\'s own text: **J** (judgement, with the register\'s stated reason), **refers to** (the row cites another row\'s sources), **computed in the register**, **repo document or note only** (no source id), a **lever with no register row**, or a **pack file the manifest does not name**. A row that rests on a repo note and could take a source id has a one-line research question.', '',
+           '| Row | Kind | Status | Tag | Research question |', '|---|---|---|---|---|']
+    out += [f"| {r['parameter']} | {r['kind']} | {r['status']} | {md_cell(r['tag'])} | {md_cell(r['question'])} |" for r in rs]
+    return '\n'.join(out)
 
 
 def main(argv):

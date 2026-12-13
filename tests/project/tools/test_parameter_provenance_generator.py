@@ -33,3 +33,20 @@ def test_a_lever_missing_from_the_curated_csv_appears_as_not_evidenced(monkeypat
     monkeypatch.setattr(bpp, 'CURATED', f)
     r = next(x for x in bpp.build_rows() if x['parameter'] == 'levers.council_control')
     assert r['status'] == 'not evidenced' and r['value'] == 'off'
+
+
+def test_every_sourceless_row_has_a_tag_and_every_not_evidenced_row_is_ranked_or_listed():
+    rows = bpp.build_rows()
+    assert not [r['parameter'] for r in rows if not r['sources'] and r['kind'] != 'pack' and not r['tag']]
+    bpp.ranking_md(rows)    # raises if the ranking csv and the not-evidenced rows differ
+
+
+def test_a_new_not_evidenced_row_fails_until_it_is_ranked(monkeypatch):
+    rows = bpp.build_rows()
+    rows.append(dict(rows[0], parameter='levers.new_lever', status='not evidenced'))
+    try:
+        bpp.ranking_md(rows)
+    except SystemExit as e:
+        assert 'levers.new_lever' in str(e)
+    else:
+        raise AssertionError('an unranked not-evidenced row was accepted')
