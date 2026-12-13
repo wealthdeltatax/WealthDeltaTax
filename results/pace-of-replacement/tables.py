@@ -75,7 +75,7 @@ L = ['# 306c tables', '', f"Commit {M.get('commit', '?')}, seeds {M.get('seeds',
 if bad:
     L += ['## Errors', ''] + [f"- {r['cell']['sit']} {r['cell']['lever']} {r['cell']['val']} seed {r['seed']}: {r['error']}" for r in bad] + ['']
 cols = ('six_med', 'six_p90', 'six_never', 'nine_med', 'nine_p90', 'nine_never', 'pol', 'fund')
-hdr = '| sit | lever | setting | six: median / P90 / never | nine: median / P90 / never | political failure | fund failure | six within 25 y | six by calendar year 25 |'
+hdr = '| sit | lever | setting | six: median / P90 / never | nine: median / P90 / never | political failure (diagnostic) | fund failure (diagnostic) | six within 25 y | six by calendar year 25 |'
 sep = '|---|---|---|---|---|---:|---:|---:|---:|'
 
 
@@ -153,7 +153,7 @@ for sit in ('a', 'b'):
         L.append(f"| {sit} | {lv} | {k[2]} | {v:.0f} | {b0 - v:.0f} | {per} |")
 L += ['', '## 6. The question: all six replaced in under 25 years in 90% of paths', '',
       'Share of paths that finish the six within 25 years of the start year, and by calendar year 25, in every cell; the nine likewise; cells at 90% or more are marked. The closest cells first.', '',
-      '| sit | cell | six within 25 y | six by calendar 25 | nine within 25 y | political failure | fund failure | six median / P90 |', '|---|---|---:|---:|---:|---:|---:|---|']
+      '| sit | cell | six within 25 y | six by calendar 25 | nine within 25 y | political failure (diagnostic) | fund failure (diagnostic) | six median / P90 |', '|---|---|---:|---:|---:|---:|---:|---|']
 for sit in ('a', 'b'):
     cells_ = sorted(((k, d) for k, d in S.items() if k[0] == sit), key=lambda kd: -kd[1]['six25'])[:12]
     for k, d in cells_:
@@ -163,6 +163,9 @@ for sit in ('a', 'b'):
     for k, d in S.items():
         if k[0] == sit and k[1] == 'combo':
             L.append(row(k, d))
+NO_AXES = "**Failure axes: no axes in this study.** It kept the per-path flags of failure (a political-failure or fund-failure year at 1e-9 of GDP), not each path's maximum gap, years in breach or lowest runway, so the three axes of 382c (severity, persistence, lowest runway from year 50) cannot be printed from its data; the headline run's pages carry them (`results/headline/`). The failure columns below are numerical diagnostics, not material verdicts, and are never a fallback for the axes; \"never\" means not by the horizon."
+L.insert(1, '')
+L.insert(2, NO_AXES)
 open(f'{OUT}/tables.md', 'w').write('\n'.join(L) + '\n')
 keys = ['six_med', 'six_p90', 'six_never', 'nine_med', 'nine_p90', 'nine_never', 'pol', 'fund', 'six25', 'six25cal', 'nine25', 'nine25cal'] + [f'six_by{Y}' for Y in (25, 30, 40, 50, 100, 200, 300)] + [f'nine_by{Y}' for Y in (25, 30, 40, 50, 100, 200, 300)]
 with open(f'{OUT}/cells.csv', 'w', newline='') as fh:
