@@ -1575,25 +1575,27 @@
    "unit": "% of GDP"
   },
   {
-   "central": 3.37,
-   "coverage": "UK, one year",
-   "high": 3.37,
+   "central": 3.202,
+   "coverage": "UK, one year, 2025-26 outturn, National Accounts basis",
+   "high": 3.202,
    "id": "I-D7b",
-   "input": "Corporation tax receipts retired by WDT, 2025-26 (M1e)",
+   "input": "Corporation tax receipts retired by WDT, 2025-26 outturn (M1e)",
    "judgement": false,
-   "low": 3.37,
+   "low": 3.202,
    "nulls": {},
-   "sources": [],
+   "sources": [
+    "ST12"
+   ],
    "unit": "% of GDP"
   },
   {
-   "central": 0.84,
+   "central": 0.881,
    "coverage": "UK",
-   "high": 0.85,
+   "high": 0.899,
    "id": "I-D7c",
    "input": "Levy yield as a share of corporation tax retired (M1b against M1e)",
    "judgement": false,
-   "low": 0.82,
+   "low": 0.865,
    "nulls": {},
    "sources": [],
    "unit": "ratio"
@@ -3168,16 +3170,16 @@
    "unit": "% of property, interest, dividend and other income"
   },
   {
-   "central": 10.6,
-   "coverage": "UK, cash basis, forecast vintage: OBR EFO March 2023 for post-2022 years",
-   "high": 10.71,
+   "central": 10.726,
+   "coverage": "UK, 2025-26 outturn, National Accounts basis",
+   "high": 10.726,
    "id": "I-T3a",
-   "input": "Receipts, Income tax (gross of tax credits), central 2025-26 (014g 10; reads the sheet cell behind M1e)",
+   "input": "Receipts, Income tax (gross of tax credits), 2025-26 outturn (389c; 014g 10 before)",
    "judgement": false,
-   "low": 10.54,
+   "low": 10.726,
    "nulls": {},
    "sources": [
-    "ST5"
+    "ST12"
    ],
    "unit": "% of GDP"
   },
@@ -3210,44 +3212,44 @@
    "unit": "% of GDP"
   },
   {
-   "central": 6.53,
-   "coverage": "UK, cash basis, forecast vintage: OBR EFO March 2023 for post-2022 years",
-   "high": 6.52,
+   "central": 6.658,
+   "coverage": "UK, 2025-26 outturn, National Accounts basis",
+   "high": 6.658,
    "id": "I-T3d",
-   "input": "Receipts, National insurance contributions, central 2025-26 (014g 10; reads the sheet cell behind M1e)",
+   "input": "Receipts, National insurance contributions, 2025-26 outturn (389c; 014g 10 before)",
    "judgement": false,
-   "low": 6.55,
+   "low": 6.658,
    "nulls": {},
    "sources": [
-    "ST5"
+    "ST12"
    ],
    "unit": "% of GDP"
   },
   {
-   "central": 6.22,
-   "coverage": "UK, cash basis, forecast vintage: OBR EFO March 2023 for post-2022 years",
-   "high": 6.16,
+   "central": 5.873,
+   "coverage": "UK, 2025-26 outturn, National Accounts basis",
+   "high": 5.873,
    "id": "I-T3e",
-   "input": "Receipts, Value added tax, central 2025-26 (014g 10; reads the sheet cell behind M1e)",
+   "input": "Receipts, Value added tax, 2025-26 outturn (389c; 014g 10 before)",
    "judgement": false,
-   "low": 6.26,
+   "low": 5.873,
    "nulls": {},
    "sources": [
-    "ST5"
+    "ST12"
    ],
    "unit": "% of GDP"
   },
   {
-   "central": 3.37,
-   "coverage": "UK, cash basis, forecast vintage: OBR EFO March 2023 for post-2022 years",
-   "high": 3.55,
+   "central": 3.202,
+   "coverage": "UK, 2025-26 outturn, National Accounts basis",
+   "high": 3.202,
    "id": "I-T3f",
-   "input": "Receipts, Corporation tax, central 2025-26 (014g 10; reads the sheet cell behind M1e)",
+   "input": "Receipts, Corporation tax, 2025-26 outturn (389c; 014g 10 before)",
    "judgement": false,
-   "low": 3.24,
+   "low": 3.202,
    "nulls": {},
    "sources": [
-    "ST5"
+    "ST12"
    ],
    "unit": "% of GDP"
   },
@@ -3266,100 +3268,100 @@
    "unit": "% of GDP"
   },
   {
-   "central": 0.77,
-   "coverage": "UK, cash basis, forecast vintage: OBR EFO March 2023 for post-2022 years",
-   "high": 0.82,
+   "central": 0.792,
+   "coverage": "UK, 2025-26 outturn, National Accounts basis",
+   "high": 0.792,
    "id": "I-T3h",
-   "input": "Receipts, Capital gains tax, central 2025-26 (014g 10; reads the sheet cell behind M1e)",
+   "input": "Receipts, Capital gains tax, 2025-26 outturn (389c; 014g 10 before)",
    "judgement": false,
-   "low": 0.73,
+   "low": 0.792,
    "nulls": {},
    "sources": [
-    "ST5"
+    "ST12"
    ],
    "unit": "% of GDP"
   },
   {
-   "central": 0.27,
-   "coverage": "UK, cash basis, forecast vintage: OBR EFO March 2023 for post-2022 years",
-   "high": 0.27,
+   "central": 0.277,
+   "coverage": "UK, 2025-26 outturn, National Accounts basis",
+   "high": 0.277,
    "id": "I-T3i",
-   "input": "Receipts, Inheritance tax, central 2025-26 (014g 10; reads the sheet cell behind M1e)",
+   "input": "Receipts, Inheritance tax, 2025-26 outturn (389c; 014g 10 before)",
    "judgement": false,
-   "low": 0.27,
+   "low": 0.277,
    "nulls": {},
    "sources": [
-    "ST5"
+    "ST12"
    ],
    "unit": "% of GDP"
   },
   {
-   "central": 0.66,
-   "coverage": "UK, cash basis, forecast vintage: OBR EFO March 2023 for post-2022 years",
-   "high": 0.73,
+   "central": 0.694,
+   "coverage": "UK, 2025-26 outturn, National Accounts basis",
+   "high": 0.694,
    "id": "I-T3j",
-   "input": "Receipts, Stamp duties (all), central 2025-26 (014g 10; reads the sheet cell behind M1e)",
+   "input": "Receipts, Stamp duties (all), 2025-26 outturn (389c; 014g 10 before)",
    "judgement": false,
-   "low": 0.59,
+   "low": 0.694,
    "nulls": {},
    "sources": [
-    "ST5"
+    "ST12"
    ],
    "unit": "% of GDP"
   },
   {
-   "central": 0.5,
-   "coverage": "UK, cash basis, forecast vintage: OBR EFO March 2023 for post-2022 years",
-   "high": 0.57,
+   "central": 0.541,
+   "coverage": "UK, 2025-26 outturn, National Accounts basis",
+   "high": 0.541,
    "id": "I-T3k",
-   "input": "Receipts, of which property transactions, central 2025-26 (014g 10; reads the sheet cell behind M1e)",
+   "input": "Receipts, of which property transactions, 2025-26 outturn (389c; 014g 10 before)",
    "judgement": false,
-   "low": 0.43,
+   "low": 0.541,
    "nulls": {},
    "sources": [
-    "ST5"
+    "ST12"
    ],
    "unit": "% of GDP"
   },
   {
-   "central": 0.16,
-   "coverage": "UK, cash basis, forecast vintage: OBR EFO March 2023 for post-2022 years",
-   "high": 0.16,
+   "central": 0.153,
+   "coverage": "UK, 2025-26 outturn, National Accounts basis",
+   "high": 0.153,
    "id": "I-T3l",
-   "input": "Receipts, of which stamp taxes on shares, central 2025-26 (014g 10; reads the sheet cell behind M1e)",
+   "input": "Receipts, of which stamp taxes on shares, 2025-26 outturn (389c; 014g 10 before)",
    "judgement": false,
-   "low": 0.16,
+   "low": 0.153,
    "nulls": {},
    "sources": [
-    "ST5"
+    "ST12"
    ],
    "unit": "% of GDP"
   },
   {
-   "central": 1.29,
-   "coverage": "UK, cash basis, forecast vintage: OBR EFO March 2023 for post-2022 years",
-   "high": 1.26,
+   "central": 1.094,
+   "coverage": "UK, 2025-26 outturn, National Accounts basis",
+   "high": 1.094,
    "id": "I-T3m",
-   "input": "Receipts, Business rates, central 2025-26 (014g 10; reads the sheet cell behind M1e)",
+   "input": "Receipts, Business rates, 2025-26 outturn (389c; 014g 10 before)",
    "judgement": false,
-   "low": 1.33,
+   "low": 1.094,
    "nulls": {},
    "sources": [
-    "ST5"
+    "ST12"
    ],
    "unit": "% of GDP"
   },
   {
-   "central": 1.75,
-   "coverage": "UK, cash basis, forecast vintage: OBR EFO March 2023 for post-2022 years",
-   "high": 1.78,
+   "central": 1.642,
+   "coverage": "UK, 2025-26 outturn, National Accounts basis",
+   "high": 1.642,
    "id": "I-T3n",
-   "input": "Receipts, Council tax, central 2025-26 (014g 10; reads the sheet cell behind M1e)",
+   "input": "Receipts, Council tax, 2025-26 outturn (389c; 014g 10 before)",
    "judgement": false,
-   "low": 1.72,
+   "low": 1.642,
    "nulls": {},
    "sources": [
-    "ST5"
+    "ST12"
    ],
    "unit": "% of GDP"
   },

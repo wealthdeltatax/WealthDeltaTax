@@ -129,13 +129,29 @@ def tail():
     ROWS['wealth_tail'].sort(key=lambda r: (r[0], int(r[1])))
 
 
+REAL = 'results/current-system-comparator/inputs-real.csv'   # 389c: OBR EFO October 2026, Table A.5 over Table A.3 GDP (378c, 377r), 2025-26 outturn, National Accounts basis
+OUTTURN = {'income_tax': 'b0_income_tax', 'nics': 'b0_nics', 'vat': 'b0_vat', 'corporation_tax': 'b0_corporation_tax', 'business_rates': 'b0_business_rates', 'council_tax': 'b0_council_tax',
+           'cgt': 'b0_cgt', 'iht': 'b0_iht', 'stamp_duties': 'b0_stamp_duties'}
+OUTTURN_GBP = {'stamp_property': 16.6, 'stamp_shares': 4.7}   # the two parts of stamp duties (GBP bn, 21.3 in all; inputs-real.csv b0_stamp_duties label)
+
+
 def receipts():
+    """389c: a line the real series gives is read from it (basis outturn, three decimals); the rest stay at the March 2023 forecast (basis forecast) and are not rebased:
+    paye and self_assessment (the real PAYE plus self assessment exceeds income tax by the -5.2 bn other adjustments, so the parts-of-parent rule could not hold), fuel_duty, total_hmrc, total_current (no real figure held)."""
     t = sheet(REVENUE, '% GDP (cash)')
     c = t[2].index('2025-26')
+    real = {r['id']: r for r in csv.DictReader(open(ROOT / REAL, newline='', encoding='utf-8'))}
+    gdp = float(real['gdp']['real_central'])
+    value = {k: float(real[i]['real_central']) for k, i in OUTTURN.items()}
+    value.update({k: 100 * g / gdp for k, g in OUTTURN_GBP.items()})
     lines = zip('income_tax paye self_assessment nics vat corporation_tax fuel_duty cgt iht stamp_duties stamp_property stamp_shares business_rates council_tax total_hmrc total_current'.split(),
                 [4, 6, 7, 8, 9, 10, 19, 20, 21, 22, 24, 25, 52, 53, 50, 57], 'abcdefghijklmnop')
     for line, r, k in lines:
-        add('receipts', ('I-T3' + k,) + (('I-D7b',) if line == 'corporation_tax' else ()), line=line, fiscal_year='2025-26', pct_gdp=txt(round(100 * t[r - 1][c], 2)), basis='forecast')
+        ids = ('I-T3' + k,) + (('I-D7b',) if line == 'corporation_tax' else ())
+        if line in value:
+            add('receipts', ids, line=line, fiscal_year='2025-26', pct_gdp=txt(round(value[line], 3)), basis='outturn')
+        else:
+            add('receipts', ids, line=line, fiscal_year='2025-26', pct_gdp=txt(round(100 * t[r - 1][c], 2)), basis='forecast')
 
 
 DECILE_TAXES = (('income_tax', [f'I-H9{c}' for c in 'abcdefghij']), ('nics', [f'I-H10{c}' for c in 'abcdefghij']), ('vat', [f'I-H11{c}' for c in 'abcdefghij']))
@@ -188,7 +204,7 @@ def write(name, rows):
 
 BUILT = '2026-11-21'
 NOTES = 'Pack values are as published; the model expresses them in 2025-26 prices (base_year, stage C1).'
-FROM = {'returns': ['model_v2/jst_r6.json'], 'public_expenditure': ['model_v2/jst_r6.json'], 'wealth_distribution': [WEALTH, REVENUE, HOUSING], 'wealth_tail': ['model_v2/wid_out/wid_long.csv'], 'receipts': [REVENUE],
+FROM = {'returns': ['model_v2/jst_r6.json'], 'public_expenditure': ['model_v2/jst_r6.json'], 'wealth_distribution': [WEALTH, REVENUE, HOUSING], 'wealth_tail': ['model_v2/wid_out/wid_long.csv'], 'receipts': [REVENUE, REAL],
         'household_incidence': [ETB], 'cell_weights': [CELLS], 'band_composition': [COMP], 'decile_composition': [DECILES]}   # dataset -> the repo file it is read from; a dataset with no source file carries the build date
 
 
@@ -209,7 +225,7 @@ def main():
     for f in (returns, wealth, tail, receipts, incidence, cells):
         f()
     src = {'returns': ('JST Macrohistory R6, model_v2/jst_r6.json (series incl. rgdpmad, real GDP per head)', 'cite-only', 'JST R6'), 'wealth_distribution': ('ONS WAS Round 8, totalwealthtables.xlsx Tables 2.1, 2.2; ONS Housing affordability 2025 (median price); IFS Revenue composition, Total revenues (GDP)', 'cite-only', 'WAS Round 8'),
-           'wealth_tail': ('WID.world, model_v2/wid_out/wid_long.csv', 'cite-only', 'WID 2026-10-16'), 'receipts': ('IFS Revenue composition spreadsheet, % GDP (cash)', 'cite-only', 'EFO March 2023'),
+           'wealth_tail': ('WID.world, model_v2/wid_out/wid_long.csv', 'cite-only', 'WID 2026-10-16'), 'receipts': ('OBR EFO October 2026 Table A.5 over Table A.3 GDP, 2025-26 outturn, National Accounts basis (via results/current-system-comparator/inputs-real.csv): 11 lines; IFS Revenue composition spreadsheet, % GDP (cash), forecast: paye, self_assessment, fuel_duty, total_hmrc, total_current', 'cite-only', 'OBR EFO October 2026 (outturn); EFO March 2023 (five lines, forecast)'),
            'household_incidence': ('ONS effects of taxes and benefits FYE 2024, Tables 2b, 2c, 16', 'ogl-v3', 'ETB FYE 2024'), 'tax_rules': ('none held', 'unverified', 'none'),
            'public_expenditure': ('JST Macrohistory R6, model_v2/jst_r6.json (expenditure over gdp, 2019)', 'cite-only', 'JST R6'),
            'cell_weights': ('ONS WAS Round 8 economic status by wealth band, via 102r and 104r cell_weights.csv (persons 16+, a person-based proxy)', 'cite-only', 'WAS Round 8'),
@@ -240,6 +256,9 @@ def main():
                                    'band_composition holds the shares of band net wealth, April 2020 to March 2022, one decimal as printed (they sum to 100 within 0.5); there is no debt row because the survey nets debt inside property and net financial wealth.\n\n'
                                    'decile_composition.csv (brief 115c, pack_version 3) is read from the held derived file `docs/model-v3/kernel-wiring/decile_composition.csv` (112r): the shares of each decile\'s net wealth by class, WAS Round 8 Table 2.2, April 2020 to March 2022, two decimals as held, '
                                    'negative shares included (D1 holds net debt in property and net financial wealth: property -4.72, net financial -104.92, physical 169.46, pension 40.18). Each decile sums to 100 within rounding. '
+                                   'receipts.csv (brief 389c, pack_version 3 unchanged) holds each line once, with its own basis. Eleven lines (income_tax, nics, vat, corporation_tax, business_rates, council_tax, cgt, iht, stamp_duties, stamp_property, stamp_shares) are the 2025-26 OUTTURN of the OBR Economic and fiscal outlook October 2026, Table A.5 receipts over Table A.3 nominal GDP (GBP 3,070bn), National Accounts basis, read from `results/current-system-comparator/inputs-real.csv` (378c, from note OA-20261212-03), three decimals; stamp_property and stamp_shares are 16.6 and 4.7 GBP bn over GDP. The nine taxes sum to 30.958% of GDP (31.46 before) and the six of phase 1 to 7.701 (8.11 before). '
+                                   'Five lines are NOT rebased and stay at the March 2023 forecast (IFS Revenue composition, % GDP cash): paye and self_assessment (the real PAYE 280.5 plus self assessment 54.1 exceeds income tax 329.4 by the other adjustments, -5.2, so the parts-of-parent rule could not hold), fuel_duty, total_hmrc and total_current (no real figure is held): flagged for research. '
+                                   'The six are the National Accounts figures, not the cash series (8.110): the guru confirms before S2.\n\n'
                                    'D10b and the Rich List tiers take the D10 mix: an assumption, stated in the `basis` of the D10 rows (the survey misses business wealth).\n', encoding='utf-8')
     p = ROOT / 'model' / 'model_v3' / 'levers.json'
     text, lev = p.read_text(encoding='utf-8'), json.loads(p.read_text(encoding='utf-8'))

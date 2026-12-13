@@ -293,6 +293,9 @@ def _by_line(pack, fiscal_year=None, basis=None):
 
 def _one(pack, fiscal_year, basis):
     sets = _by_line(pack, fiscal_year, basis)
+    if len(sets) > 1 and basis is None and len({k[0] for k in sets}) == 1:   # 389c: one year whose lines carry their own basis (outturn, forecast): merged; a line in two bases is refused below
+        merged = {k: v for s in sets.values() for k, v in s.items()}
+        sets = {0: merged} if len(merged) == sum(map(len, sets.values())) else {}
     if len(sets) != 1:
         raise PackError(f'receipts: {len(sets)} (fiscal_year, basis) sets match; say which')
     return next(iter(sets.values()))

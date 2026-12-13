@@ -1,5 +1,5 @@
 {
- "commit": "290cc516613c196ad2a618266f7bfc2c7add8b10",
+ "commit": "95246ce9a82fdb05cb3b5bde9fab17596de58427",
  "note": "taken at the merged 009c state (817dccc) before any move; recapture only on the author's word",
  "spec": {
   "tau_0": 0.04,
@@ -11,16 +11,16 @@
  "seed": 20261118,
  "checks": {
   "inputs": {
-   "inputs.json": "b0f30198893424280f90fa2c4ce519f3ce3b4fc6dfc3ad36427fed213726cf95",
-   "legacy_digest.json": "9bdce7d620fa5428198ed097d2063fd29a5654600d7de64dab8babfb8863de03"
+   "inputs.json": "36acd126b415cd1032e44e57499339ab25b58954386f71159ddb5d31bdbf6acb",
+   "legacy_digest.json": "5ceda016881a23f90a414f34d1534df7cca20bafa41a721fd6bb3aaa752c8523"
   },
   "legacy": {
    "digest_equals_fixture": true
   },
   "pack": {
    "rebuild_is_byte_identical": true,
-   "pack_tree_sha256": "3b53a40eb32f80e02f3033c337d8815f381ec85de2a80585a25d0ae81e1dc5cb",
-   "levers_sha256": "512a4b1bf769c4328a226093515faaa74f9f6633b88368e10927f4ca5a71cf06"
+   "pack_tree_sha256": "0a39cc68fc4ac7b0fa63dc5c22e1378f07e22b5e2bffad21d3f41e054bc00656",
+   "levers_sha256": "920f0d17dc032c6cbae7d34e7b89f3e71fb6f202a2b65734286fa4c13bd45907"
   },
   "evaluation": {
    "output_ids": "3d0122004ef7132b5ec5199b467ec21d36d34800b0f6072c04aeb12605bcef9b",
