@@ -39,11 +39,21 @@ After S1, 400c S1 (finish the search design once 399c S2 has merged), then S2 of
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
+- **Done:** S1: `results/findings-digest.md` (blocks 1 to 3, 5 to 7, 9; 4 and 8 are stubs), linked from `results/INDEX.md`; one STATUS line.
+- **Next:** S2: block 4 after 399c; block 8 after 389c, 404c, 405c, 402r; run 9 as its own section after the guru reads 392c.
+- **Decisions:** breach share is read from the three-axes reports; no retired flag is quoted.
+- **Gotchas:** the number check matches tokens in the named file, not their meaning; it does not check the wording of a claim.
 - **Resume:** none.
-- **Not run:** everything.
-- **State:** ready
+- **Not run:** no study, no test suite; `standard-checks` on the pull request is started, not read.
+- **State:** S1 pushed on `write/406-findings-digest`.
 <!-- progress:end -->
+
+### Change report (S1)
+- Task: 406w S1, the findings digest.
+- Files changed: `results/findings-digest.md` (new); `results/INDEX.md` (link); `project/STATUS.md` (one line); this brief; `project/brief-suggestions.md` (one entry).
+- New or changed interfaces: none.
+- Acceptance: every number is in its named file (327 checked, 0 not found, token match by a local script not committed, as it is outside Touches). No claim rests on a retired flag. a and b are in separate rows or columns. Basis stated beside each headline.
+- Deviations: two statements of the brief's Design are worded as the reports have them: in (b) the take rises to about year 200 and then falls (398c); caps break the unreactive council at every size tested, and with the proactive council 5 x GDP stays near the uncapped failure rate only at x 20 (391c).
+- Risks / follow-ups: the 378c comparison with the current system is not one of the nine blocks, so only its vintage and receipts are used. Later studies' reports do not state their pack vintage.
+- Instruction friction: none.
+- Verification: `check_agent_docs.py` and `build_lane_plan.py --check` passed; number check passed.
