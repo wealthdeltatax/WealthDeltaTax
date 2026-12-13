@@ -47,7 +47,7 @@ Rules: stop at any stage that stops for the author or the guru (push it, say wha
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** S1 note (accepted, restored from the old branch, with the author's answers); S2: `rate_control` lever, `revenue._scaled`, the joint fixed point in `runner._controlled`, `council.staggered` for the ordering sweep, tests (`test_multi_instrument.py`), `lever_smoke.json`, register, `pace.md`, budgets, tripwire re-pin, provenance regenerated.
-- **Next:** read the PR checks and timing-check; S3 waits for the 397c report (the multiplier's range).
+- **Next:** S2 checks read: standard-checks success and timing-check (run 49111828693) success on PR 194. S3 (study driver and report) waits for the 397c report; the guru moves the rate default then.
 - **Decisions:** the ladder is anchored at 1 (three levels each side); the order sequences after the first are an assumption (design.md, Built).
 - **Gotchas:** the walk-side instruments read the runway one year late; a cell costs its passes times a run.
 - **Resume:** S3: a study driver beside `results/proactive-council-threshold/run.py` (orderings via `council.staggered`).
