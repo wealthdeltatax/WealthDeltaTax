@@ -2,6 +2,10 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-13 (405c retired, 399c S2 merged)
+- **405c:** the exact cell map of the ONS Round 8 workbook and its comparer are merged (PR 201); the corrected workbook is still unpublished, so `compare.py` waits for it. The map disagrees with OA notes 03 and 04 in places (listed in the map); the guru's reading of those goes to 402r.
+- **399c S2 merged (PR 194):** the rate multiplier is a lever (`rate_control`) and the council's third instrument; S3 (the study) now has its need met, because 397c is done. The rate default is the guru's to move after the 397c report (the report says which settings move the breach share).
+
 ## 2026-12-13 (389c and 403c retired)
 - **389c:** the rebased pack (OBR EFO October 2026 outturn, National Accounts basis: nine taxes 30.958% of GDP, six of phase 1 7.701%) moves the 32-case grid little: political failure falls in 27 of 32 cases and rises in none (mean 0.9 points, at most 2.0); the six's median is unchanged and the nine's moves at most 1 year (`results/pack-rebase/report.md`, run 49103799839). Five pack lines stay at the March 2023 forecast (404c). Run 9 starts from this pack.
 - **403c:** the older study printers print "no axes" and label old failure columns as diagnostics.
