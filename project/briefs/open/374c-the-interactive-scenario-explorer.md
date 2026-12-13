@@ -1,7 +1,7 @@
 # 374: The interactive scenario explorer (levers by outcomes)
 
-- **Status:** hold; 288c and 373c are merged; released by the author after reading the dashboard and 364c's study
-- **Agent:** none
+- **Status:** ready; released by the author 2026-12-13
+- **Agent:** 2
 - **Needs:** none
 - **Length:** 3
 - **Asks:** none
@@ -16,13 +16,15 @@ One explorable chart in three or four dimensions over the levers and the headlin
 To settle after 288c: parallel coordinates (OA-20261208-12) against sliders over the swept levers (OA-20261208-13); which outcomes are the axes (political failure, completion year, expected shortfall, peak L); whether a slider may move to a cell the run did not compute (no: only computed cells are selectable, no interpolation). Stages to be written when released.
 
 ## Stages
-- S1: to be written when released
+- S1: the design note: the data contract from the merged studies (288c run 8, 342c, 385c, 397c when its report is read, 391c, 364c), the view (parallel coordinates against sliders, with the outcomes on the three failure axes, the colour user-selectable among them with a legend of the stated bands, no default privileged), which cells a slider may reach (only computed cells, no interpolation), and a mock on real data. Checkpoint: pushed; the author reads it and rules before S2
+- S2: the view in `results/dashboard/` and its test; the headless check
+- S3: the author's review pass: what to cut or add
 
 ## Touches
 `results/dashboard/` (a new view), its test.
 
 ## Acceptance criteria
-To be written when released.
+The view opens on the committed data; moves only to computed cells; the three axes and their bands are legible; the colour switch works; the headless dashboard check passes; no number is computed in the page.
 
 ## Checks to run
 `python3 project/tools/check_agent_docs.py`
@@ -38,6 +40,9 @@ Since this was held: the three-axis failure reporting is ruled (severity, persis
 
 ## Author ruling 2026-12-12 (map)
 The map colour is user-selectable between the three failure axes (severity, persistence, runway tier), with a visible legend of the stated bands. No default tier is privileged in wording.
+
+## Next in this agent's plan (guru, 2026-12-13 afternoon)
+Take this after 403c (`project/briefs/open/403c*`). S1 stops for the author. If agent 2 has no tokens, agent 6 takes it after 405c: say so in the progress block.
 
 ## Implementation notes
 <!-- progress:start -->
