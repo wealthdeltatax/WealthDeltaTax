@@ -77,3 +77,12 @@ New records: `flow_capped` (the year the rule bound), `flow_unmet` (the part ref
 4. **Stock-cap values to cross with:** `none` and 5 x GDP, or others from the 391c reading?
 5. **Is the release inside the flow ceiling** (section 4)? The alternative is that the release is exempt (the stock cap pays out whatever it frees, the flow ceiling limits only the council's own replacement and the planned cut).
 6. **Replace or sit beside the runway signal** (the brief's Ask): here it sits beside it, and R1 is the only place the two meet. A rule that replaces the signal (the council turned off, the flow cap the only control) is the unreactive column and is in every grid cell.
+
+## 9. The author's rulings (2026-12-13) and what they change
+
+1. **`gdp` levels are set from the data.** A one-part Actions read of the uncapped unreactive and proactive cells (the draw toward replacement as a share of GDP: P50, P90, P99 of the path-year maxima) comes first; the three `gdp` levels are then chosen from it and written into the driver before the matrix. The `share` and `smooth` levels stay 2, 4, 6%.
+2. **The unmet part is carried into next year** (a deferral, not a loss). It changes section 3: a carried amount `U_c` is added to the next year's replacement target (`D + U_c`), paid by the same order (cash, then L, inside that year's room). It is **not** added to D itself (D, the council's record of revenue already replaced, is unchanged; adding the carry to D would count the same pound twice). A year's gap on the failure axes is still the year's unmet part (carry paid late does not erase the earlier breach year). Records: `flow_unmet` (the year's refused part) and `flow_carry` (the balance carried at the year's end).
+3. **R0 and R1** both run (section 5).
+4. **Stock cap values:** none and 5 x GDP, as suggested.
+5. **The release is exempt from the flow ceiling** (the option that does not count a pound twice: a pound above the stock ceiling is released by the stock cap's own rule and is not also charged to the flow room). The ceiling limits the replacement draw and the planned draw only. Section 1 and 4 read accordingly.
+6. The flow rule sits beside the runway signal.
