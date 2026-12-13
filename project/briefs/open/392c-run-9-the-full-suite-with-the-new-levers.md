@@ -34,7 +34,7 @@ No lost part; byte-identity of a repeated part as in run 8; the run record reads
 The Actions run and the identity pair.
 
 ## Out of scope
-Choosing a setting; the paper rewrite (393w).
+Choosing a setting.
 
 ## Open questions
 Whether 386c and 391c land before the run or go in run 10: the author decides when 385c S2 is read.

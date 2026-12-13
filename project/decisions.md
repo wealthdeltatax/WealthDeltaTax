@@ -2,6 +2,10 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-13 (393w cancelled; 390c base ruled)
+- **393w cancelled** (author): the old papers are not being updated; the run 9 results are read from the reports, not written back into the papers. 392c no longer waits on or feeds it.
+- **390c base ruled** (author): L is divided by the post-loss base (5.65), not the survey total.
+
 ## 2026-12-13 (397c and 401c retired)
 - **397c:** the control authority of the schedule is read (`results/schedule-authority/report.md`): `k_ln` and the threshold move the breach share most, `tau_m` least; situation b is at about 1.6% or less in every cell. No threshold, rate or curve is chosen; the report is the map for 392c's grid and 400c's search. Steps stay out for now (author).
 - **401c:** a fund return that falls with size is a stress, not a forecast (`results/return-size/report.md`). The fixed-return cells reproduce 398c; in a at the 3.10% floor and M of 5.65 or more the unreactive breach share (19 to 21%) is close to the fixed return's 15.8%; at M 0.84 or 1.68 it is 42 to 85%. The proactive council keeps the gap small by reinstating retired taxes. M is not chosen. Four new levers (`return_size_*`) carry provenance rows, not evidenced, unranked.
