@@ -34,8 +34,10 @@ An equity allocation of L; choosing M; price impact on the households' own retur
 ## Open questions
 None.
 
-## Next in this agent's plan (guru, 2026-12-13)
-When this brief is finished (its PR open, its checks read, its progress block set to review), start 403c (`project/briefs/open/403c*`, the older study printers on the three axes) at once. Rules: stop at any stage that stops for the author or the guru, push it and say what waits; update the progress block as you go; mode is the author's (`AGENTS.md`, Modes), Manual unless named.
+## Next in this agent's plan (guru, 2026-12-13 afternoon)
+When this brief is at the point where you are waiting for a run or for the author or the guru, do the next item at once; do not wait idle. Your list from here:
+1. 403c the older study printers on the three axes (`project/briefs/open/403c*`)
+Rules: stop at any stage that stops for the author or the guru (push it, say what waits); stack on your own open PR's branch if a Need is unmerged; update every progress block as you go; mode is the author's (`AGENTS.md`, Modes), Manual unless named.
 
 ## Implementation notes
 <!-- progress:start -->

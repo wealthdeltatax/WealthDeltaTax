@@ -35,11 +35,12 @@ Rebasing household wealth (390c), any lever or default change, rewriting earlier
 ## Open questions
 Which real figure is the base for the six of phase 1 if the National Accounts and cash series differ (378c: 7.701 against 8.110): S1 names the choice and the guru confirms before S2.
 
-## Next in this agent's plan (guru, 2026-12-12 night)
-The author is away; the guru merges only when the author asks, so do not wait for a merge. When this brief is finished (its PR open, its checks read, its progress block set to review), start the next brief on the list at once and keep going down the list:
-1. 394c provenance table (`project/briefs/open/394*`)
-2. 392c run 9 (`project/briefs/open/392*`)
-Rules for the run of work: (1) If the next brief's Needs are not merged yet, stack: branch from your own open PR's branch, and say so in the PR; if the Need is another agent's, do the part of the next brief that does not need it (its S1 design note or reading), push it, and go to the one after. (2) Stop at any stage that says it stops for the author or the guru (a design note to be accepted, a grid to be approved, a ruling): push it, set the progress block to say what waits and for whom, and move to the next brief. (3) Mode: Automated (`AGENTS.md`, Modes): wait on your own runs by that schedule (1, 5, 15, 30 minutes, then hourly), read them, and go on. (4) Update every brief's progress block as you go; if all remaining briefs are blocked, write what blocks each in your last progress block and stop.
+## Next in this agent's plan (guru, 2026-12-13 afternoon)
+When this brief is at the point where you are waiting for a run, for the author or for the guru, do the next item at once; do not wait idle. Your list from here:
+1. Fix PR 189 (392c S1): `standard-checks` failed and the PR conflicts with main; merge main into its branch and read the failure
+2. 394c S2 (the sourceless list and the ranking)
+3. 392c S1 revision after the author's reading of the grid
+Read OA-20261213-01 first: PAYE, self assessment, fuel duties and the two totals are still old-vintage forecasts in the pack; brief 404c (agent 5) takes them after your S2. Rules: stop at any stage that stops for the author or the guru (push it, say what waits); stack on your own open PR's branch if a Need is unmerged; update every progress block as you go; mode is the author's (`AGENTS.md`, Modes), Manual unless named.
 
 ## Guru note on 395r findings
 Findings to use (395r): the model's ST5 shares cite a February 2023 OBR forecast, not an outturn, and NICs, VAT and corporation tax do not match its 2025-26 column (OA-20261212-10). 402r S1 finds the latest outturn; use it for the rebase and read the pack's six against it.

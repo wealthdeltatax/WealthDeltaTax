@@ -33,6 +33,9 @@ Rerunning a study, rewriting a record, any model change.
 ## Open questions
 None.
 
+## Next in this agent's plan (guru, 2026-12-13 afternoon)
+This is the last brief on your list now. When it is finished (PR open, checks read, progress block set to review), write what you would do next in the progress block. Mode is the author's (`AGENTS.md`, Modes), Manual unless named.
+
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** nothing yet.

@@ -1,7 +1,7 @@
 # 393: Rewrite the papers on the run 9 results
 
-- **Status:** hold; waits for run 9
-- **Agent:** none
+- **Status:** ready for S1 only (the claim list); S2 waits for run 9
+- **Agent:** 3
 - **Needs:** 392c
 - **Length:** 3
 - **Asks:** none
@@ -33,6 +33,9 @@ New runs.
 
 ## Open questions
 None.
+
+## Guru update 2026-12-13 (afternoon)
+S1 (the claim list) does not need run 9: list every claim in the papers that the three failure axes, the proactive council, the threshold paths, the fund-size result (391c: caps below 5 x GDP break the council), the real income-tax vintage (378c) and the funding decomposition (398c: the fund's return, not the take, carries the replacement in situation a) change, each with the source file, from `project/papers-bridge.md`. Push it and stop for the author; S2 waits for run 9.
 
 ## Implementation notes
 <!-- progress:start -->

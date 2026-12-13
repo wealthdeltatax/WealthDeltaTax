@@ -36,8 +36,10 @@ Choosing a rule or level; an equity allocation of L; the threshold control (386c
 ## Open questions
 The Asks. S1 stops for the author's reading before S2.
 
-## Next in this agent's plan (guru, 2026-12-12 night)
-This is the last brief on your list tonight. When it is finished (PR open, checks read, progress block set), wait on your runs by the Automated schedule in `AGENTS.md` (Modes) and read them, then write what you would do next in the progress block and stop.
+## Next in this agent's plan (guru, 2026-12-13 afternoon)
+When this brief is at the point where you are waiting for a run, for the author or for the guru, do the next item at once; do not wait idle. Your list from here:
+1. 404c the pack lines still at the old forecast (`project/briefs/open/404c*`; start its S1 once 389c S2 is read; until then read OA-20261213-01 and prepare the table of Table A.5 figures)
+PR 190 (396c S2) is in checks: read it, then wait for the run by the schedule or go on. Rules: stop at any stage that stops for the author or the guru (push it, say what waits); stack on your own open PR's branch if a Need is unmerged; update every progress block as you go; mode is the author's (`AGENTS.md`, Modes), Manual unless named.
 
 ## Implementation notes
 <!-- progress:start -->
