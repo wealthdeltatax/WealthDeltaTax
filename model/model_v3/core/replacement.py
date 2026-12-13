@@ -164,11 +164,11 @@ class Replacement:
         base = self.pct[:, None] / 100.0 * self.gdp[t][None, :]
         return base if self.F is None else base * self.F[t][None, :]
 
-    def observe(self, t, c, S, L):
+    def observe(self, t, c, S, L, flow=None):
         """364c, called by the waterfall in year t (0-based) after the short reserve is restored and before the replaced revenue is paid: the council's whole information is the cash `c` (P,) the year's receipts leave, the long reserve `L` (P,) and its
         own record D. It sets the level of the year (core/council.py). `S` is not read."""
         if self.ctl is not None:
-            self.ctl.observe(t, c, L, rsum(self.phi * self._base(t)))
+            self.ctl.observe(t, c, L, rsum(self.phi * self._base(t)), flow)
 
     def _reinstate(self, t, base):
         """364c: at a negative level the retired taxes come back, pro rata to their retired receipts, by |f| x pounds of the forward step's size (capped at D); same year, before D_t is paid."""

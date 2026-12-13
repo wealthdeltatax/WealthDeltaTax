@@ -41,11 +41,11 @@ This is the last brief on your list tonight. When it is finished (PR open, check
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1: the design note `results/flow-limited-fund/design.md` (three forms, what the rule limits, capped-year gap, stock-cap and council interaction (R0, R1), cells, S2 plan, six questions). Nothing run, no model change.
-- **Next:** the author reads the note and answers its section 8 (six questions); then S2. standard-checks green on PR #185 (and on #180's last push). What I would do next: after the author's answers, S2 in order: provenance CSV row and lever, `flow_rule.py`, the identity and hand tests, tripwire re-pin; then a one-part run before the matrix.
-- **Decisions:** none by the author yet; assumptions in the note are marked.
-- **Gotchas:** a flow cap creates breach years by construction (the unmet part counts as a gap); the report must say so first.
-- **Resume:** Mode: Automated. Waiting for the author's reading; S2 and S3 not started.
-- **Not run:** everything (S2, S3).
-- **State:** review (S1 waiting for the author)
+- **Done:** S1 accepted (rulings in design note section 9). S2 on branch `code/396-flow` (stacked on `code/391-cap`, since 391c is unmerged): `core/flow_rule.py`, waterfall hooks (replacement and planned draws, carry), council R1 (`flow_aware`), runner plumbing, levers `flow_cap`, `flow_cap_level`, `flow_cap_k` (register, provenance md and csv, smoke), `test_flow_rule.py` (identity with the rule off or a ceiling above every draw, with the council and the stock cap; forms by hand; carry; refunds never limited; R1), budget rows, tripwire re-pinned (levers_sha256 only), pace.md section.
+- **Next:** S3: a one-part Actions read of the uncapped draw as a share of GDP to set the `gdp` levels (author's ruling 1), then the driver, workflow and matrix. Needs the guru's reading of 391c (merge of #180) first; S3 not started.
+- **Decisions:** the author's six rulings (design note section 9).
+- **Gotchas:** the PR is stacked on #180's branch: merge #180 first, then retarget. A flow cap creates breach years by construction. A pound unpaid for k years counts k times in `unmet` sums.
+- **Resume:** Mode: Automated. Read the PR's checks; then S3 when the author or guru gives the word.
+- **Not run:** S3 (no study, no one-part read).
+- **State:** review (S2)
 <!-- progress:end -->

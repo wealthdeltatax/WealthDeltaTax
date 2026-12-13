@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from model_v3.core import fund_design as fd
+from model_v3.core import flow_rule as fr, fund_design as fd
 
 EXTRA = dict(n=0.0, o=0.0, cap=True)      # n: years of (D + Delta) in L*; n = 0 is the plain 3 A comparator. o: running cost, basis points of fund assets a year (219c). cap: the cap binds.
 TOL = 1e-9
@@ -91,6 +91,7 @@ def check(cfg):
     cfg = dict(cfg or {})
     cfg.pop('gov', None)                                                              # 304c: the government's part of the running cost is read by waterfall_fund
     cfg.pop('fund_cap', None)                                                         # 336c: cap_setting's dict (391c: and its GDP form), read by waterfall_fund
+    cfg.pop('flow_cap', None)                                                         # 396c: flow_rule.setting's dict, read by waterfall_fund
     cfg.pop('l_bound', None)                                                          # 349c: bound_setting's value, read by waterfall_fund
     cfg.pop('reserve_gdp', None)                                                      # 320c: unit_setting's share, read by waterfall_fund
     cfg.pop('regime', None)                                                           # 339c: the promise regime (`regime`) is read by waterfall_fund
@@ -129,6 +130,7 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         raise ValueError('a ledger was passed: the waterfall holds no fund units and pays refunds in cash; the household run keeps its refunds as their own series (run["refund"]), so revenue.py passes led=None (214c)')
     d, n, o, cap_on = check(cfg)
     gov = (cfg or {}).get('gov')                                                      # 304c: None (fund_cost own: the fund pays its cost) or dict(share, years, floor, cooperates)
+    flow = (cfg or {}).get('flow_cap')                                                # 396c: None (off) or flow_rule.setting's dict
     fcap = (cfg or {}).get('fund_cap')                                                # 336c: None (off) or dict(multiple, use)
     rec, ref = np.asarray(rec, float), np.asarray(ref, float)
     if rec.shape != ref.shape:
@@ -165,6 +167,7 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     cuts, back = (z(), z()) if fcap else (None, None)
     if fcap and fcap.get('gdp') and gdp is None:
         raise ValueError('fund_cap_gdp needs gdp')
+    Uc, fl = 0.0, ({k: z() for k in ('flow_unmet', 'flow_carry', 'flow_room')} if flow else None)   # 396c: the refused part carried to next year's target; the year's records
     skipped = z() if fcap and fcap.get('gdp') else None                               # 391c: the release a council reversal withheld (pounds, per year)
     for t in range(T):
         S, L = S * (1.0 + r[t]), L * (1.0 + r[t])                                         # the year's return revalues the opening balances: not cash, so a loss cannot make the year's cash negative
@@ -201,18 +204,25 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         S, c = S + dS, c - dS
         tS = np.minimum(L, need - dS)
         S, L = S + tS, L - tS
+        Fl = fr.ceiling(flow, t, L, None if gdp is None else gdp[t], rc['L'][:t]) if flow else None                # 396c: the year's flow ceiling, known before the council observes
         if hasattr(hook, 'observe'):                                                      # 364c: the proactive council reads the year's cash, L and its own D before the replaced revenue is paid
-            hook.observe(t, c, S, L)
+            hook.observe(t, c, S, L) if Fl is None else hook.observe(t, c, S, L, flow=Fl)
         D, Delta = hook.demand(t)
         Lt = np.maximum(lA[t], n * (D + Delta))
 
+        refused = 0.0
+
         def replace():                                                                    # 5: the revenue of taxes already cut: cash, then L
             nonlocal c, L
-            pay = np.minimum(c, D)
+            nonlocal refused
+            tgt = D + Uc                                                                  # 396c: the carried refused part joins the target (not D: the council's record is unchanged)
+            pay = np.minimum(c, tgt)
             c = c - pay
-            rL = np.minimum(L, D - pay)
+            want = np.minimum(L, tgt - pay)
+            rL = want if Fl is None else np.minimum(want, Fl)                             # 396c: the flow ceiling limits what L pays
+            refused = want - rL
             L = L - rL
-            return pay, rL, D - pay - rL
+            return pay, rL, tgt - pay - rL
 
         def refill():                                                                     # 6: L to its target from the residual
             nonlocal c, L
@@ -229,7 +239,12 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
             sur = sur - np.minimum(sur, GD)                                           # the surplus the cuts may use is what is left after the government's claim
         planned, extra = hook.after(t, c, S, L, sur, Snt, Lt)      # 7 is 208c's; the planned draw is cash, then L, recorded apart
         pp = np.minimum(c, planned)
-        c, pl = c - pp, np.minimum(L, planned - pp)
+        c = c - pp
+        pl = np.minimum(L, planned - pp)
+        if Fl is not None:                                                                # 396c: the planned draw takes what room the replacement left; the refused part is carried
+            pl = np.minimum(pl, np.maximum(Fl - rL, 0.0))
+            Uc = refused + (np.minimum(L, planned - pp) - pl)
+            fl['flow_unmet'][t], fl['flow_carry'][t], fl['flow_room'][t] = Uc, Uc, Fl
         L = L - pl
         if cap_on:
             X = np.maximum(0.0, S + L + c - C)
@@ -280,6 +295,8 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         out.update(cap_cut=cuts, rebate=back, cap_bound_year=np.where(moved.any(axis=0), moved.argmax(axis=0) + 1, 0))
         if skipped is not None:
             out['cap_skipped'] = skipped                                                  # 391c: pounds a reversal withheld, (T, P); present only with the GDP form
+    if fl is not None:
+        out.update(fl)                                                                    # 396c: the year's refused part, the balance carried, the ceiling (T, P); present only with the rule
     out.update({f'{k}_year': v for k, v in ev.items()}, **{f'{k}_n': v for k, v in evn.items()}, **{f'{k}_flag': v for k, v in evf.items()})
     return out
 
