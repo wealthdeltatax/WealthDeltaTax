@@ -1,7 +1,8 @@
 """build_lane_plan.py -- the lane plan and the STATUS agent table, generated from the open briefs' header lines (brief 184c).
 
   python -I project/tools/build_lane_plan.py            rewrite the generated parts
-  python -I project/tools/build_lane_plan.py --check    exit 1 and print a diff if they differ from what the headers say
+  python -I project/tools/build_lane_plan.py --check    on a branch: the headers parse and the generator renders (exit 0); the committed files are not compared (brief 407c: a branch never commits them)
+  python -I project/tools/build_lane_plan.py --stale    exit 1 and print a diff if the committed files differ from what the headers say (the post-merge workflow runs this after it regenerates)
 Exit 2 on a malformed header, naming the file and line.
 
 Header lines of a brief in project/briefs/open/ (before its first `## `):
@@ -316,18 +317,21 @@ def render(root: Path, briefs):
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[2])
-    ap.add_argument('--check', action='store_true')
+    ap.add_argument('--check', action='store_true', help='parse the headers and render; do not compare the committed files')
+    ap.add_argument('--stale', action='store_true', help='compare the committed files with what the headers say; exit 1 on a difference')
     a = ap.parse_args(argv)
     briefs, _, errors = load(a.root)
     if errors:
         print('\n'.join(errors), file=sys.stderr)
         return 2
     want, bad = render(a.root, briefs), 0
+    if a.check and not a.stale:
+        return 0                                                                    # parsed and rendered: that is all a branch has to show (407c)
     for rel, text in want.items():
         cur = (a.root / rel).read_text(encoding='utf-8')
         if cur == text:
             continue
-        if a.check:
+        if a.stale:
             bad = 1
             sys.stdout.writelines(difflib.unified_diff(cur.splitlines(True), text.splitlines(True), rel, rel + ' (from the headers)'))
         else:

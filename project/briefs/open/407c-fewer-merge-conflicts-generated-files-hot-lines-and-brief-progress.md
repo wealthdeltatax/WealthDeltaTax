@@ -1,6 +1,6 @@
 # 407: Fewer merge conflicts: generated files out of branches, one item to a line, progress out of the brief
 
-- **Status:** ready
+- **Status:** review; S1 pushed, stops for the guru at the tripwire proposal
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 3
@@ -40,11 +40,14 @@ After S3: 374c S2 when the author has ruled on the explorer design (PR 203).
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
-- **Resume:** none.
-- **Not run:** everything.
-- **State:** ready
+- **Done:** S1 (a), (b) and the rule. (a) `build_lane_plan.py --check` now parses the headers and renders (exit 0) and no longer compares the committed lane plan and agent table; `--stale` is the old comparison and `lane-plan.yml` runs it after it regenerates. (b) `tests/model/data/test_parameter_provenance.py` reads the generator's rows, not the committed csv and md; `test_parameter_provenance_generator.py` checks that the generator runs clean and that no lever of `levers.json` lacks a row (a ranking or curated-csv drift still fails); a new `provenance.yml` regenerates `parameter-provenance.csv` and `.md` on main after a merge (same pattern as `lane-plan.yml`). `.gitattributes` marks the lane plan, the provenance csv and md and the tripwire baseline `linguist-generated`; `AGENTS.md` (Git) says a branch never commits them.
+- **Next:** the guru rules on the tripwire proposal below (S1 (c)); then S2 (one item to a line), then S3 when the guru names a quiet moment.
+- **Decisions:** none yet. **S1 (c), the tripwire proposal (not built; for the guru).** What conflicts: `project/restructure/move-tripwire-baseline.json` pins four file hashes on single lines (`checks.pack.levers_sha256`, `checks.pack.pack_tree_sha256`, `checks.inputs.inputs.json`, `checks.inputs.legacy_digest.json`) and the numbers of the 20-path evaluation. In the last 13 changes of the baseline on main, `pack.levers_sha256` changed in 12, `inputs.json` in 3, `pack_tree_sha256` in 2, `legacy_digest.json` in 2, and **the `evaluation` hashes (the numbers) in none**. So every conflict was a file hash, almost always the one `levers_sha256` line that every lever brief re-pins. Options. (1) **Recommended: stop pinning the file hashes and keep the numbers.** Drop `levers_sha256` and `pack_tree_sha256` (the check `rebuild_is_byte_identical` already shows `build_gbr.py` reproduces the committed pack and `levers.json` byte for byte, so a stray edit of either fails there) and keep `inputs.json` and `legacy_digest.json` only if the guru wants them; keep the `legacy` check and the whole `evaluation` section. A lever, input or pack brief then never touches the baseline; only a deliberate change of the numbers re-pins it, on the author's word as now. Risk: a hand edit of `levers.json` or the pack that the builder also produces (so the rebuild matches) and that moves no 20-path number goes unseen by the tripwire; the 20-path numbers and the lever tests still see a change that matters. (2) Per-file pins in separate small files under `project/restructure/tripwire/` (one hash per file): two branches that change different files merge clean, but two lever briefs still conflict on the levers pin, which is the usual case. (3) Regenerate the baseline on main after a merge (the lane-plan pattern) and let a branch compare against the merge result: no conflicts, but the baseline then follows main and no longer alarms on an unintended change. I would build option (1); it needs the author's word because it changes what the tripwire pins.
+- **Gotchas:** the 375c test (`tests/model/data/test_parameter_provenance.py`) used to fail on a branch that added a lever until the table was re-appended; it now reads generated rows, so the "no value has drifted from its file" test is true by construction and the generator itself is what checks the files. `provenance.yml` needs the Actions app as a bypass actor on main (the lane-plan workflow already relies on it).
+- **Resume:** branch `code/407-generated-files`; S2 and S3 as in the stages.
+- **Not run:** pytest and `standard-checks` (Actions); the two-branch merge test of the acceptance criteria (S2 and S3 first); `provenance.yml` on main. Locally: `check_agent_docs.py` and `build_lane_plan.py --check` (exit 0).
+- **State:** review (S1 stops for the guru at the tripwire proposal)
 <!-- progress:end -->
+
+## Change report
+- S1 only. Changed `project/tools/build_lane_plan.py` (`--check` no longer compares; new `--stale`), `.github/workflows/lane-plan.yml` (runs `--stale`), new `.github/workflows/provenance.yml`, `tests/project/tools/test_build_lane_plan.py`, `tests/project/tools/test_parameter_provenance_generator.py`, `tests/model/data/test_parameter_provenance.py`, `.gitattributes`, `AGENTS.md` (one bullet). No change to any model file, default, tripwire content or study. The committed lane plan and provenance table are untouched; main's workflows keep them current. NEEDS THE GURU: the tripwire proposal, and the new workflow's push right.

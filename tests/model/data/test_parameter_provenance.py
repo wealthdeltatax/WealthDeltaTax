@@ -1,17 +1,21 @@
-"""Parameter provenance table (brief 375c): every numeric input in the model's parameter files has a row in
-model-specs/parameter-provenance.csv and .md, no row is left over, no value has drifted from its file, a row that
-claims a source names it, and the four statuses are the only ones used. The test reads files only; it runs no model."""
+"""Parameter provenance table (brief 375c; 407c): every numeric input in the model's parameter files has a row in the table the
+generator (project/tools/build_parameter_provenance.py) makes from them, no row is left over, no value has drifted from its file, a row that
+claims a source names it, and the four statuses are the only ones used. Since 407c a branch does not commit the table (a workflow on main
+regenerates model-specs/parameter-provenance.csv and .md after a merge), so the test reads the generator's output, not the committed files.
+The test reads files only; it runs no model."""
 
 from __future__ import annotations
 
-import csv
+import importlib.util
 import json
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-CSV = ROOT / "model-specs" / "parameter-provenance.csv"
-MD = ROOT / "model-specs" / "parameter-provenance.md"
+_spec = importlib.util.spec_from_file_location("bpp", ROOT / "project" / "tools" / "build_parameter_provenance.py")
+bpp = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(bpp)
+_ROWS = bpp.build_rows()
 INPUTS = ROOT / "data" / "input-register" / "inputs.json"
 LEVERS = ROOT / "model" / "model_v3" / "levers.json"
 PACK = ROOT / "data" / "country-packs" / "GBR"
@@ -50,7 +54,7 @@ def expected():
 
 
 def rows():
-    return list(csv.DictReader(open(CSV, encoding="utf8")))
+    return [{k: ("" if v is None else str(v)) for k, v in r.items()} for r in _ROWS]       # as the csv holds them: text
 
 
 def missing(exp, have):
@@ -94,9 +98,9 @@ def test_a_row_that_claims_data_or_literature_names_its_source():
 
 
 def test_every_row_is_in_the_markdown_table():
-    md = MD.read_text(encoding="utf8")
+    md = bpp.to_md(_ROWS)
     absent = [r["parameter"] for r in rows() if f"| {r['parameter']} |" not in md]
-    assert absent == [], f"rows missing from parameter-provenance.md: {absent[:5]}"
+    assert absent == [], f"rows missing from the generated markdown table: {absent[:5]}"
 
 
 def test_no_duplicate_rows():

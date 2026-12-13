@@ -10,10 +10,16 @@ bpp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bpp)
 
 
-def test_the_committed_table_equals_the_generator_output():
+def test_the_generator_runs_clean_and_every_lever_has_a_row():
+    """Since 407c a branch does not commit the table (a workflow on main regenerates it): the test is that the generator runs against the inputs, the ranking
+    and the curated csv without error, and that no lever of levers.json lacks a row. A ranking or curated-csv drift is a content error and still fails."""
     rows = bpp.build_rows()
-    assert bpp.OUT_CSV.read_text(encoding='utf8') == bpp.to_csv(rows), 'model-specs/parameter-provenance.csv is stale: run python3 -I project/tools/build_parameter_provenance.py'
-    assert bpp.OUT_MD.read_text(encoding='utf8') == bpp.to_md(rows), 'model-specs/parameter-provenance.md is stale: run python3 -I project/tools/build_parameter_provenance.py'
+    assert bpp.to_csv(rows) and bpp.to_md(rows)
+    levers = json.loads((bpp.ROOT / 'model' / 'model_v3' / 'levers.json').read_text(encoding='utf8'))
+    have = {r['parameter'] for r in rows}
+    skip = ('schema', 'note', 'pack_mappings', 'axes', 'threshold_path')
+    gone = [f'levers.{k}' for k in levers if k not in skip and not k.endswith('_note') and f'levers.{k}' not in have]
+    assert gone == [], f'levers with no row in the generated table: {gone}'
 
 
 def test_deleting_a_source_from_a_register_row_changes_the_output(tmp_path, monkeypatch):

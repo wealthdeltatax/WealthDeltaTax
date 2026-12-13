@@ -31,7 +31,7 @@ jobs:
       - name: Regenerate, check, commit
         run: |
           python -I project/tools/build_lane_plan.py
-          python -I project/tools/build_lane_plan.py --check
+          python -I project/tools/build_lane_plan.py --stale
           if git diff --quiet; then echo "lane plan already current"; exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
