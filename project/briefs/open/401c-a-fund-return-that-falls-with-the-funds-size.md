@@ -1,8 +1,8 @@
 # 401: A fund return that falls with the fund's size against the asset base
 
-- **Status:** hold; after 395r (the return source re-read) and 398c
+- **Status:** ready; 395r and 398c are done and merged
 - **Agent:** 2
-- **Needs:** ~395r, ~398c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-12 (after the 364c, 370c, 378c retirements)
@@ -34,8 +34,8 @@ An equity allocation of L; choosing M; price impact on the households' own retur
 ## Open questions
 None.
 
-## Next in this agent's plan (guru, 2026-12-12 night)
-This is the last brief on your list tonight. When it is finished (PR open, checks read, progress block set), poll your runs to the end and read them (the author lifted the no-polling rule for this session), then write what you would do next in the progress block and stop.
+## Next in this agent's plan (guru, 2026-12-13)
+When this brief is finished (its PR open, its checks read, its progress block set to review), start 403c (`project/briefs/open/403c*`, the older study printers on the three axes) at once. Rules: stop at any stage that stops for the author or the guru, push it and say what waits; update the progress block as you go; mode is the author's (`AGENTS.md`, Modes), Manual unless named.
 
 ## Implementation notes
 <!-- progress:start -->

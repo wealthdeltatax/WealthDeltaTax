@@ -261,13 +261,13 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "401c (A fund return that falls with the fund's s…)" },
+    { id: "2", name: "Agent 2", note: "401c (A fund return that falls with the fund's s…), then 403c" },
     { id: "3", name: "Agent 3", note: "397c (The control authority of the tax schedule), then 400c" },
     { id: "4", name: "Agent 4", note: "389c (Rebase the pack to the real income-tax ser…), then 394c, 392c" },
     { id: "5", name: "Agent 5", note: "391c (A fund-size cap as a council rule), then 396c" },
     { id: "6", name: "Agent 6", note: "399c (The multi-instrument proactive council)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "402r (The ONS Round 8 correction of 3 December 2…)" },
-    { id: "E", name: "You · decisions", note: "decisions for 374c, 389c, 391c, 392c, 393w, 394c, 396c, 397c, 399c, 400c, 401c, 402r" },
+    { id: "E", name: "You · decisions", note: "decisions for 374c, 389c, 391c, 392c, 393w, 394c, 396c, 397c, 399c, 400c, 401c, 402r, 403c" },
     { id: "G", name: "Held", note: "374c (The interactive scenario explorer), then 393w" }
   ];
   // lanes:end
@@ -284,8 +284,9 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "397c", lane: "3", at: 0, len: 2, st: "ready", t: "The control authority of the tax schedule: tau_0, tau_m, k_ln, the curve family and the threshold", needs: [], why: "The author wants to see how much control the model gives over the take: tau_0 (the rate at the threshold), tau_m (the ceiling), k_ln (the steepness on the log scale), the shape of the curve itself, and the threshold.", files: "model/model_v3/core/schedule.py (the knot form), levers.json…" },
     { id: "399c", lane: "6", at: 0, len: 3, st: "hold", t: "The multi-instrument proactive council: pace, threshold and a rate multiplier managed together", needs: [{ id: "397c" }], why: "The author's view: the WDT only works with a proactive council that monitors conditions and guides it through unpredictable, unforecastable times; a balancing game.", files: "model/model_v3/core/council.py and the instrument hooks, lev…" },
     { id: "400c", lane: "3", at: 0, len: 2, st: "hold", t: "Searching the council rule parameters for policies that survive the shocks", needs: [{ id: "399c" }], why: "Rules set by hand (bands, gains, lag, menu size, dwell, instrument order) only show the points the author thought of.", files: "results/council-search/ (new: driver, report, tables, caller…" },
-    { id: "401c", lane: "2", at: 0, len: 2, st: "hold", t: "A fund return that falls with the fund's size against the asset base", needs: [], why: "The model gives the fund the household-wealth return (4.74% real, mean) at any size.", files: "model/model_v3/core/ (the return hook), levers.json, lever-r…" },
-    { id: "402r", lane: "O", at: 0, len: 2, st: "ready", t: "The ONS Round 8 correction of 3 December 2026 and the open source questions from 395r", needs: [], why: "395r left four open questions the numbers depend on.", files: "Notes under project/inbox/ on inbox/openai only." }
+    { id: "401c", lane: "2", at: 0, len: 2, st: "ready", t: "A fund return that falls with the fund's size against the asset base", needs: [], why: "The model gives the fund the household-wealth return (4.74% real, mean) at any size.", files: "model/model_v3/core/ (the return hook), levers.json, lever-r…" },
+    { id: "402r", lane: "O", at: 0, len: 3, st: "ready", t: "The ONS Round 8 correction of 3 December 2026 and the open source questions from 395r", needs: [], why: "395r left four open questions the numbers depend on.", files: "Notes under project/inbox/ on inbox/openai only." },
+    { id: "403c", lane: "2", at: 0, len: 1, st: "ready", t: "The older study printers and the metrics rows on the three failure axes", needs: [], why: "388c moved the headline run, printer, page generator and dashboard to the three failure axes; the older studies that the first paper's figures still lean on, and the P10 and P11 rows of `metrics.json`, still report the old political-failure flag and the bare 75% success share.", files: "The listed printers and their tests, model-specs/metrics.jso…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -426,7 +427,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "399c", "t": "399c: The multi-instrument proactive council", "tag": "decision", "when": "Needed for 399c", "why": "The author's view: the WDT only works with a proactive council that monitors conditions and guides it through unpredictable, unforecastable times; a balancing game.", "steps": [], "qs": ["none"], "bar": "399c"},
     {"id": "400c", "t": "400c: Searching the council rule parameters for…", "tag": "decision", "when": "Needed for 400c", "why": "Rules set by hand (bands, gains, lag, menu size, dwell, instrument order) only show the points the author thought of.", "steps": [], "qs": ["none"], "bar": "400c"},
     {"id": "401c", "t": "401c: A fund return that falls with the fund's s…", "tag": "decision", "when": "Needed for 401c", "why": "The model gives the fund the household-wealth return (4.74% real, mean) at any size.", "steps": [], "qs": ["none"], "bar": "401c"},
-    {"id": "402r", "t": "402r: The ONS Round 8 correction of 3 December 2…", "tag": "decision", "when": "Needed for 402r", "why": "395r left four open questions the numbers depend on.", "steps": [], "qs": ["none"], "bar": "402r"}
+    {"id": "402r", "t": "402r: The ONS Round 8 correction of 3 December 2…", "tag": "decision", "when": "Needed for 402r", "why": "395r left four open questions the numbers depend on.", "steps": [], "qs": ["none"], "bar": "402r"},
+    {"id": "403c", "t": "403c: The older study printers and the metrics r…", "tag": "decision", "when": "Needed for 403c", "why": "388c moved the headline run, printer, page generator and dashboard to the three failure axes; the older studies that the first paper's figures still lean on, and the P10 and P11 rows of `metrics.json`, still report the old political-failure flag and the bare 75% success share.", "steps": [], "qs": ["none"], "bar": "403c"}
   // todo:end
   ];
   var TODO_BY_ID = {}, TODO_BY_BAR = {};
