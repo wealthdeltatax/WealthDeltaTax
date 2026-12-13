@@ -2,7 +2,7 @@
 levers set the way 397c sets them (results/schedule-authority/run.py, imported), the proactive council put on the study hook the way 364c does, and the fund cap release of 391c. Design, cost and guard: results/council-search/design.md.
 No rule is chosen: every row is a scenario.
 
-A RULE is a point of PARAMS (a table: the 399c rate multiplier is one more row when it is merged). A rule is scored on 14 cells, situations a and b x {no shock, crash A1 to A4, the 342c effects bracket up and adverse}, levy N1.
+A RULE is a point of PARAMS (a table: `rate_control` is 399c's rate multiplier, set on the run's context as the lever file would set it). A rule is scored on 14 cells, situations a and b x {no shock, crash A1 to A4, the 342c effects bracket up and adverse}, levy N1.
 
 Stages (Actions only: NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/council-search/run.py --stage S --workers 3 --out out):
   identity  the driver's cells equal the direct construction array by array (1,000 paths), committed 364c and 391c numbers beside them; then the reference rule scored on all 14 cells at 300 paths with each cell's wall time (the cost)
@@ -11,6 +11,7 @@ Stages (Actions only: NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/council-
   fresh     the rules of --rules (a csv of rules, as scores.csv writes them) re-scored on the fresh seeds 20261125 and 20261201 at 1,000 paths
 --parts / --part split the rules; --list prints the plan and runs no model; --smoke is 50 paths, 30 years."""
 import sys, os, csv, json, time, argparse, subprocess, tempfile, importlib.util, multiprocessing as mp
+from dataclasses import replace
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--stage', required=True, choices=('identity', 'screen', 'design', 'fresh'))
@@ -65,12 +66,14 @@ PARAMS = [
     dict(name='dwell', role='screen', kind='cat', vals=(0, 5), screen=(5,)),
     dict(name='step', role='screen', kind='cat', vals=('off', 1), screen=(1,)),
     dict(name='dead', role='screen', kind='float', lo=0.0, hi=0.5, screen=(0.3,)),
+    dict(name='rate_control', role='screen', kind='cat', vals=('off', 'cap', '1.5'), screen=('cap', '1.5')),            # 399c: the rate multiplier from 0.75 up to `cap` (levers.json's default, 1 / the top rate) or 1.5 (the menu of the 399c S1 note); bands 20-40, six steps
 ]
 BY_NAME = {p['name']: p for p in PARAMS}
 CORE = [p['name'] for p in PARAMS if p['role'] == 'core']
 # the reference of the screen: run 8's schedule and threshold, 364c's base council at lag 1, x 34 (the guru: about 34 or more for the six in about 20 years on the plain schedule)
-DEFAULT = dict(council='on', x=34.0, end=150_000.0, k_ln=1.0, lag=1, path='fixed', tau_0=0.04, tau_m=0.9, family='logistic_ln', cap='off', levels=5, bands='10-30', ewma=1, dwell=0, step='off', dead=0.0)
+DEFAULT = dict(council='on', x=34.0, end=150_000.0, k_ln=1.0, lag=1, path='fixed', tau_0=0.04, tau_m=0.9, family='logistic_ln', cap='off', levels=5, bands='10-30', ewma=1, dwell=0, step='off', dead=0.0, rate_control='off')
 THR_CONTROLLED = dict(path='controlled', w_start=4.0, w_low=0.5, steps=6, start=1.0, r_low=20.0, r_high=40.0, lag=0, ewma=1, dwell=0, up=True, max_passes=40)       # 386c's ladder
+RATES = {'off': None, '1': dict(m_lo=1.0, m_hi=1.0), 'cap': dict(m_lo=0.75, m_hi='cap'), '1.5': dict(m_lo=0.75, m_hi=1.5)}       # 399c; '1' (the multiplier fixed at 1) is for the identity only
 
 
 def rule_id(r):
@@ -124,6 +127,17 @@ def with_control(base):
 hr.ct.Council = with_control(hr.ct.Council)
 hr.cs.st.Stall = with_control(hr.cs.st.Stall)
 
+# 288c's run_cell passes no rate control: it is put on the context of the core run (399c's field `rate`, which `runner.context` fills from the lever file); this wraps 397c's wrapper of the same function
+RATE = [None]
+_core1 = hr.cs.ct.core
+
+
+def _core_rate(ctx, *a, **k):
+    return _core1(ctx if RATE[0] is None else replace(ctx, rate=dict(RATE[0])), *a, **k)
+
+
+hr.cs.ct.core = _core_rate
+
 
 def thr_of(path, end):
     if path == 'fixed':
@@ -135,6 +149,8 @@ def thr_of(path, end):
 
 def cell_of(r, sit, scen):
     """The rule's cell in one scenario; sets the schedule (397c's `set_sched`) as a side effect."""
+    if r['rate_control'] != 'off' and r['path'].startswith('desc'):
+        raise ValueError('rate_control with a descending threshold: runner._controlled walks a fixed threshold, so the descent would be dropped')
     _, adv, eff = SCEN_BY[scen]
     q = sa.shape('rule', r['family'], tau_0=float(r['tau_0']), tau_m=float(r['tau_m']), k_ln=float(r['k_ln']), end=float(r['end']), level=0.2 if r['family'] == 'flat' else None)
     sa.set_sched(q)
@@ -144,19 +160,21 @@ def cell_of(r, sit, scen):
     return c
 
 
-def run_built(c, ctl, seed, n):
-    if ctl is None and c['thr'] is not None and c['thr'].get('path') == 'controlled':
-        ctl = dict(watch=True)                                   # 386c: the threshold control reads the runway; a watching control leaves the pace as it is
-    CTL[0] = ctl
+def run_built(c, ctl, seed, n, rate=None):
+    if ctl is None and (rate is not None or (c['thr'] is not None and c['thr'].get('path') == 'controlled')):
+        ctl = dict(watch=True)                                   # 386c, 399c: the threshold and rate controls read the runway; a watching control leaves the pace as it is
+    CTL[0], RATE[0] = ctl, rate
     try:
         raw, hk, ctx0, th2, _ = hr.run_cell(c, seed, 0, n)
         if ctl is not None and (hk.ctl is None or type(hk).__name__ != 'ProCouncil'):
             raise RuntimeError(f'the run built {type(hk).__mro__[:4]}, not the study hook with the control')
         if c['thr'] is not None and c['thr'].get('path') == 'controlled' and raw.thr is None:
             raise RuntimeError('the controlled threshold did not run')
+        if rate is not None and (raw.thr is None or 'rate_k' not in raw.thr):
+            raise RuntimeError('the rate control did not run')
         return raw, hk, ctx0, th2
     finally:
-        CTL[0] = None
+        CTL[0], RATE[0] = None, None
 
 
 def censored(t, start=None):
@@ -169,7 +187,11 @@ def censored(t, start=None):
 
 
 def metrics(c, raw, hk, ctx0, th2):
+    walk = raw.thr
+    if walk is not None and 'k' not in walk:                     # the rate control alone leaves a record without threshold levels, which 288c's `extract` cannot read: the threshold was fixed
+        object.__setattr__(raw, 'thr', None)
     ex = hr.extract(c, raw, hk, ctx0, th2, full=False)
+    object.__setattr__(raw, 'thr', walk)
     f = tg.path_features(raw, hk, ex)
     names = list(hk.names)
     six = np.asarray(hk.phi_group(names[:6]), float)
@@ -180,7 +202,8 @@ def metrics(c, raw, hk, ctx0, th2):
                 run5_pct=100.0 * float((f['minrw50'] < 5.0).mean()), maxgap_p90=float(np.percentile(f['maxgap'], 90)), six_median=censored(f['six']), six_from_start_median=censored(f['six'], f['start']),
                 six_never_pct=100.0 * float(np.isnan(f['six']).mean()), six_share_y100_pct=100.0 * float(six[min(99, T - 1)].mean()), nine_median=censored(f['nine']),
                 changes_mean=float(np.mean(res['changes'])) if res else 0.0, dir_changes_mean=float(np.mean(res['direction_changes'])) if res else 0.0,
-                take_vol_pp=float(np.std(np.diff(m1a, axis=0), axis=0).mean()), L100_pct_gdp_median=float(np.median(f['L100'])))
+                take_vol_pp=float(np.std(np.diff(m1a, axis=0), axis=0).mean()), L100_pct_gdp_median=float(np.median(f['L100'])),
+                passes=int(walk['passes']) if walk else 1, unsettled_pct=100.0 * float(walk['unsettled'].mean()) if walk else 0.0)
 
 
 def job(item):
@@ -188,7 +211,7 @@ def job(item):
     t0 = time.time()
     try:
         c = cell_of(r, sit, scen)
-        raw, hk, ctx0, th2 = run_built(c, control_of(r), seed, n)
+        raw, hk, ctx0, th2 = run_built(c, control_of(r), seed, n, RATES[r['rate_control']])
         m = metrics(c, raw, hk, ctx0, th2)
     except Exception as e:                                       # a cell the model cannot build is written with its reason: the rule then has no score (dominated, not dropped)
         import traceback
@@ -243,6 +266,8 @@ def design_rules():
                 r[n] = float(p['lo'] * (p['hi'] / p['lo']) ** v)
             else:
                 r[n] = float(p['lo'] + (p['hi'] - p['lo']) * v)
+        if r['rate_control'] != 'off' and r['path'].startswith('desc'):
+            r['path'] = 'fixed'                                  # the model walks a fixed threshold under the rate control (cell_of refuses the pair)
         rules.append(r)
     refs = [dict(DEFAULT, x=x, council=c) for x in (10.0, 20.0, 34.0, 50.0, 70.0) for c in ('off', 'on')]          # the unreactive baseline and the pace-only council, on the same plot
     return refs + rules
@@ -259,7 +284,7 @@ def plan():
     rules = screen_rules() if ARGS.stage == 'screen' else design_rules() if ARGS.stage == 'design' else fresh_rules()
     seeds, n = (FRESH_SEEDS, FRESH_N) if ARGS.stage == 'fresh' else ((SEARCH_SEED,), SEARCH_N)
     allr = list({rule_id(r): r for r in rules}.items())
-    weight = lambda r: 14.0 if r['path'] == 'controlled' else 1.0          # 386c: a controlled-threshold cell takes about 14 passes
+    weight = lambda r: 14.0 if r['path'] == 'controlled' or r['rate_control'] != 'off' else 1.0          # 386c: a fixed-point cell takes about 14 passes
     load, mine = [0.0] * ARGS.parts, [[] for _ in range(ARGS.parts)]
     for rid, r in sorted(allr, key=lambda t: (-weight(t[1]), t[0])):
         i = min(range(ARGS.parts), key=lambda j: (load[j], j))
@@ -313,11 +338,12 @@ def identity():
     cases = [('unreactive_equals_run_8_cell', dict(base, council='off'), None, {}),
              ('pace_rule_equals_364c_cell', base, pace, {}),
              ('descending_threshold_equals_direct_cell', dict(base, council='off', path='desc200'), None, dict(thr=hr.descent(200))),
-             ('cap_rule_equals_391c_cell', dict(base, cap=5.0), pace, dict(fcap=cap5))]
+             ('cap_rule_equals_391c_cell', dict(base, cap=5.0), pace, dict(fcap=cap5)),
+             ('rate_fixed_at_1_equals_pace_cell', dict(base, rate_control='1'), pace, {})]
     out, beside = {}, {}
     for name, r, ctl, kw in cases:
         a = snapshot(direct(ctl, **kw))
-        built = run_built(cell_of(r, 'a', 'none'), control_of(r), SEARCH_SEED, IDENT_N)
+        built = run_built(cell_of(r, 'a', 'none'), control_of(r), SEARCH_SEED, IDENT_N, RATES[r['rate_control']])
         b = snapshot(built)
         out[name] = sorted(a) == sorted(b) and all(np.array_equal(a[k], b[k], equal_nan=True) for k in a)
         m = metrics(cell_of(r, 'a', 'none'), *built)
@@ -339,12 +365,14 @@ def main():
     os.makedirs(ARGS.out, exist_ok=True)
     if ARGS.stage == 'identity':
         if ARGS.list:
-            print(json.dumps(dict(identity_cells=8, paths=IDENT_N, reference_cells=len(CELLS), paths_reference=SEARCH_N, controlled_cells=1)))
+            print(json.dumps(dict(identity_cells=10, paths=IDENT_N, reference_cells=len(CELLS), paths_reference=SEARCH_N, controlled_cells=1, rate_cells=1)))
             return
         ident, beside = identity()
         jobs = [(rule_id(DEFAULT), DEFAULT, s, sc, SEARCH_SEED, SEARCH_N) for s, sc in (CELLS[:1] if SMOKE else CELLS)]
         ctrl = dict(DEFAULT, path='controlled')
         jobs.append((rule_id(ctrl), ctrl, 'a', 'none', SEARCH_SEED, SEARCH_N))
+        rated = dict(DEFAULT, rate_control='cap')
+        jobs.append((rule_id(rated), rated, 'a', 'none', SEARCH_SEED, SEARCH_N))
         rows = pool(jobs)
         meta = dict(stage='identity', identity=ident, beside=beside)
     else:

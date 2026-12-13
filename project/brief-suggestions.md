@@ -483,3 +483,5 @@ Entry format, newest at the bottom:
 
 ## 2026-12-13 (code, 406w S1): the results index has no row for 21 study folders
 `results/INDEX.md` stops short of the newer studies (for example `fund-size`, `proactive-council`, `fund-cap-council`, `return-size`, `schedule-authority`, `threshold-grid`, `funding-decomposition`, `failure-archetypes`, `wealth-reconcile`); its rows are not generated. Suggested: add the rows, or generate the table. Suggested lane: code.
+
+- 2026-12-13 (code, 400c): `runner._controlled` walks `{path: fixed}` whenever `rate_control` is on and the threshold path is not `controlled`, so a descending or triggered `threshold_path` is silently dropped; refuse the pair or keep the path (`model/model_v3/runner/runner.py`).
