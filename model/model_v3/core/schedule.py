@@ -14,6 +14,10 @@ and tau(W) = 0 below W_min in both forms. tau(W_min) = tau_0 and tau rises to ta
 model v2 (`(tau_m - tau_0) / tau_0`); the ladder branch of v2 is not ported. RATES section 4 prints a different
 form: a writing item, not a code question.
 
+KNOTS (397c): a curve given by its rate at multiples of the threshold, joined by straight lines in ln(W / W_min): continuous, no steps. `knots_function(((1, r_0), (m_1, r_1), ...), W_min)`
+(first multiple 1, then strictly increasing; rates in (0, 1], never falling: R10 and the 249c cap) is the rate on W >= W_min, 0 below, and the last rate beyond the last multiple. Equal rates are a flat
+curve, which equals the logistic with tau_m = tau_0 to the last digit.
+
 CONVENTIONS (R6)
 ----------------
 Arithmetic basis: tau is a rate on pounds, applied to a change in declared wealth by the kernel. Refund =
@@ -75,3 +79,15 @@ def rate_function(k, tau_0, tau_m, W_min, form='logistic'):
         raise ValueError(
             f'schedule is not progressive: the marginal rate falls (k={k}, tau_0={tau_0}, tau_m={tau_m}, form={form})')
     return lambda W: tau(W, k, tau_0, tau_m, W_min, form)
+
+
+def knots_function(knots, W_min):
+    """The callable rate_fn(W) -> tau of a curve given by knots ((multiple of W_min, rate), ...): linear in ln(W / W_min) between knots, flat beyond the last, 0 below W_min.
+    Raises ValueError on a first multiple other than 1, multiples not strictly increasing, a rate not in (0, 1] (the 249c cap), a falling rate (R10) or W_min <= 0."""
+    m, r = (np.array([k[i] for k in knots], dtype=float) for i in (0, 1))
+    if not W_min > 0.0 or len(m) < 1 or m[0] != 1.0 or np.any(np.diff(m) <= 0.0):
+        raise ValueError(f'knots need W_min > 0, a first multiple of 1 and strictly increasing multiples, got W_min {W_min!r}, multiples {m.tolist()}')
+    if np.any(r <= 0.0) or np.any(r > 1.0) or np.any(np.diff(r) < -_MONO_TOL):
+        raise ValueError(f'knot rates must lie in (0, 1] and never fall (R10, the 249c cap), got {r.tolist()}')
+    lm = np.log(m)
+    return lambda W: np.where(np.asarray(W, dtype=float) >= W_min, np.interp(np.log(np.maximum(np.asarray(W, dtype=float), W_min) / W_min), lm, r), 0.0)
