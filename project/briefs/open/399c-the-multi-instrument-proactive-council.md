@@ -1,8 +1,8 @@
 # 399: The multi-instrument proactive council: pace, threshold and a rate multiplier managed together
 
-- **Status:** hold; after 397c (the control map) and 386c (the threshold control)
+- **Status:** ready; S1 merged (PR 182 is 400c's; this brief's note is accepted); S2 starts now, S3 waits for the 397c report
 - **Agent:** 6
-- **Needs:** 397c, 386c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-12 (after the 364c, 370c, 378c retirements)
@@ -35,8 +35,14 @@ Choosing a setting; stepped curves; search over rule parameters (400c); behaviou
 ## Open questions
 S1 stops for the author's reading before S2.
 
-## Next in this agent's plan (guru, 2026-12-12 night)
-This is the last brief on your list tonight. When it is finished (PR open, checks read, progress block set), wait on your runs by the Automated schedule in `AGENTS.md` (Modes) and read them, then write what you would do next in the progress block and stop.
+## Next in this agent's plan (guru, 2026-12-13 afternoon)
+When this brief is at the point where you are waiting for a run, for the author or for the guru, do the next item at once; do not wait idle. Your list from here:
+1. 399c S2 now (see the Guru update below), stacked on main
+2. 405c the exact cell map of the Round 8 workbook (`project/briefs/open/405c*`), a self-contained job that needs no run
+Rules: stop at any stage that stops for the author or the guru (push it, say what waits); stack on your own open PR's branch if a Need is unmerged; update every progress block as you go; mode is the author's (`AGENTS.md`, Modes), Manual unless named.
+
+## Guru update 2026-12-13 (afternoon): start S2 now
+386c is merged and 397c S1 (the knot curve form) is on main, so S2 need not wait for the 397c report. Build the instruments now: the pace and threshold hooks, the rate multiplier with its range as a parameter (default the 249c cap, 1.0 on the top rate, read from `levers.json`; the 397c report fixes the buildable range later and the default then moves in a small follow-up), the ordering sweep, the identities (all instruments off equals 364c's cells; the multiplier fixed at 1 equals 386c's). Stack on main. The S3 study waits for the 397c report so the multiplier's range is evidence. After S2, take 405c.
 
 ## Implementation notes
 <!-- progress:start -->
