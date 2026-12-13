@@ -39,11 +39,11 @@ This is the last brief on your list tonight. When it is finished (PR open, check
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
-- **Resume:** none.
-- **Not run:** everything.
-- **State:** not started
+- **Done:** S1 pushed (PR 188, stacked on 184): the lever `return_size_effect` (+ `return_size_base`, `_floor`, `_q`), off by default, in `core/waterfall.py` with the wiring in `runner.py`, `fund_switches.py`, `levers.json`, `lever_smoke.json`, the register, the architecture budgets, the four provenance rows and the tripwire re-pin; tests in `test_return_size.py`. `standard-checks` green (run 49103935702, read; the first run 49103631176 failed on the provenance table, fixed). S2 driver, tables and workflow pushed; the smoke run 49103931661 read (three cells, the lever acts).
+- **Next:** read the study run, write `results/return-size/report.md` and the change report.
+- **Decisions:** the return earned is r_eff on the opening fund S + L over GDP; the drawn return's spread falls with the fund as well as its mean (stated in the lever note). M swept 0.84, 1.68, 5.65, 11.3 (x GDP); r_floor 1.46% (bills and safe assets, S10) and 3.10% (midway to I-D1a 4.74%); q 1 and 2. Proactive council = 364c's `base_lag1`. One seed, 1,000 paths.
+- **Gotchas:** a new lever needs a provenance row (375c's test) and a `levers_sha256` re-pin; `waterfall.py` budget raised 275 to 295.
+- **Resume:** the study run is "started, not read" (below).
+- **Not run:** the study's other seeds; any M choice.
+- **State:** in progress (study started)
 <!-- progress:end -->
