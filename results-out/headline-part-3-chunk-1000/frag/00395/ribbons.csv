@@ -1,0 +1,57 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy,political_failure_share,six_not_done_share,nine_not_done_share,government_draw_share,paths
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,six_share,25,0.00899233855307,0.0377678237855,0.0738150924444,"range across the grid, not a probability",10,N1,0.00533333333333,1,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,six_share,50,0.0810284391046,0.199876636267,0.315965473652,"range across the grid, not a probability",10,N1,0.00533333333333,1,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,six_share,100,0.522042572498,1,1,"range across the grid, not a probability",10,N1,0.0106666666667,0.387,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,six_share,300,1,1,1,"range across the grid, not a probability",10,N1,0.300333333333,0.0243333333333,0.283,0.0373333333333,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,nine_share,25,0.00223690154962,0.00939498655498,0.0183619745076,"range across the grid, not a probability",10,N1,0.00533333333333,1,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,nine_share,50,0.0201563406736,0.0497205890715,0.0785984247923,"range across the grid, not a probability",10,N1,0.00533333333333,1,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,nine_share,100,0.129861429334,0.271293699741,0.37646779418,"range across the grid, not a probability",10,N1,0.0106666666667,0.387,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,nine_share,300,0.387548628449,1,1,"range across the grid, not a probability",10,N1,0.300333333333,0.0243333333333,0.283,0.0373333333333,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,fund_pct_gdp,25,86.9913017273,179.048332214,387.605477905,"range across the grid, not a probability",10,N1,0.00533333333333,1,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,fund_pct_gdp,50,174.83311615,435.407150269,1206.80377197,"range across the grid, not a probability",10,N1,0.00533333333333,1,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,fund_pct_gdp,100,291.709817505,1471.71398926,6864.7840332,"range across the grid, not a probability",10,N1,0.0106666666667,0.387,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,fund_pct_gdp,300,15.3010422707,101107.75,2446837.1,"range across the grid, not a probability",10,N1,0.300333333333,0.0243333333333,0.283,0.0373333333333,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,payer_share,25,0.40000000596,0.5,0.600000023842,"range across the grid, not a probability",10,N1,0.00533333333333,1,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,payer_share,50,0.40000000596,0.600000023842,0.699999988079,"range across the grid, not a probability",10,N1,0.00533333333333,1,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,payer_share,100,0.389999985695,0.600000023842,0.699999988079,"range across the grid, not a probability",10,N1,0.0106666666667,0.387,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,payer_share,300,0.40000000596,0.800000011921,0.899999976158,"range across the grid, not a probability",10,N1,0.300333333333,0.0243333333333,0.283,0.0373333333333,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,net_wdt_pct_gdp,25,-2.0316848278,1.41112321615,6.45647249222,"range across the grid, not a probability",10,N1,0.00533333333333,1,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,net_wdt_pct_gdp,50,-2.23446099758,1.06417047977,7.27529973984,"range across the grid, not a probability",10,N1,0.00533333333333,1,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,net_wdt_pct_gdp,100,-2.41573770046,0.831295579672,7.00584979057,"range across the grid, not a probability",10,N1,0.0106666666667,0.387,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,net_wdt_pct_gdp,300,0.746989297867,8.46199321747,48.895929718,"range across the grid, not a probability",10,N1,0.300333333333,0.0243333333333,0.283,0.0373333333333,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,bloc,25,0,0.40000000596,1,"range across the grid, not a probability",10,N1,0.00533333333333,1,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,bloc,50,0.40000000596,0.615999996662,1,"range across the grid, not a probability",10,N1,0.00533333333333,1,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,bloc,100,0.67889328599,0.981348901987,1,"range across the grid, not a probability",10,N1,0.0106666666667,0.387,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,bloc,300,0.912090015411,1,1,"range across the grid, not a probability",10,N1,0.300333333333,0.0243333333333,0.283,0.0373333333333,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,half,25,0,0,0.0280000008643,"range across the grid, not a probability",10,N1,0.00533333333333,1,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,half,50,0,0,0.0654004067183,"range across the grid, not a probability",10,N1,0.00533333333333,1,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,half,100,0,0,0.257006704807,"range across the grid, not a probability",10,N1,0.0106666666667,0.387,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,half,300,0.100000081956,0.994000017643,1,"range across the grid, not a probability",10,N1,0.300333333333,0.0243333333333,0.283,0.0373333333333,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,maj50,25,0,0,0.0280000008643,"range across the grid, not a probability",10,N1,0.00533333333333,1,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,maj50,50,0,0,0.0654004067183,"range across the grid, not a probability",10,N1,0.00533333333333,1,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,maj50,100,0,0,0.257006704807,"range across the grid, not a probability",10,N1,0.0106666666667,0.387,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,maj50,300,0.100000081956,0.994000017643,1,"range across the grid, not a probability",10,N1,0.300333333333,0.0243333333333,0.283,0.0373333333333,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,refund_peak,25,0,0,0,"range across the grid, not a probability",10,N1,0.00533333333333,1,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,refund_peak,50,0,0,0,"range across the grid, not a probability",10,N1,0.00533333333333,1,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,refund_peak,100,0,0,0,"range across the grid, not a probability",10,N1,0.0106666666667,0.387,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,refund_peak,300,0,0,0,"range across the grid, not a probability",10,N1,0.300333333333,0.0243333333333,0.283,0.0373333333333,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,refund_total,25,0,0,0,"range across the grid, not a probability",10,N1,0.00533333333333,1,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,refund_total,50,0,0,0,"range across the grid, not a probability",10,N1,0.00533333333333,1,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,refund_total,100,0,0,0,"range across the grid, not a probability",10,N1,0.0106666666667,0.387,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,refund_total,300,0,0,0,"range across the grid, not a probability",10,N1,0.300333333333,0.0243333333333,0.283,0.0373333333333,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,political_failure,25,0,0,0,"range across the grid, not a probability",10,N1,0.00533333333333,1,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,political_failure,50,0,0,0,"range across the grid, not a probability",10,N1,0.00533333333333,1,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,political_failure,100,0,0,0,"range across the grid, not a probability",10,N1,0.0106666666667,0.387,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,political_failure,300,0,0,2684.09128418,"range across the grid, not a probability",10,N1,0.300333333333,0.0243333333333,0.283,0.0373333333333,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,six_median_time,,79,96,118,"range across the grid, not a probability",10,N1,0.300333333333,0.0243333333333,0.283,0.0373333333333,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,six_never_share,,0.0243333333333,0.0243333333333,0.0243333333333,"range across the grid, not a probability",10,N1,0.300333333333,0.0243333333333,0.283,0.0373333333333,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,nine_median_time,,195,219,250,"range across the grid, not a probability",10,N1,0.300333333333,0.0243333333333,0.283,0.0373333333333,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,nine_never_share,,0.283,0.283,0.283,"range across the grid, not a probability",10,N1,0.300333333333,0.0243333333333,0.283,0.0373333333333,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,borrowing_share,25,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.00533333333333,1,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",10,N1,0.00533333333333,1,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,borrowing_share,50,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.00533333333333,1,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,borrowing_peak_pct_gdp,50,0,0,0,"range across the grid, not a probability",10,N1,0.00533333333333,1,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,borrowing_share,100,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.0106666666667,0.387,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,borrowing_peak_pct_gdp,100,0,0,0,"range across the grid, not a probability",10,N1,0.0106666666667,0.387,1,0,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,borrowing_share,300,0.0373333320022,0.0373333320022,0.0373333320022,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.300333333333,0.0243333333333,0.283,0.0373333333333,3000
+headline,288c,b13a4e25,a,S1 spending share,-0.5,-,borrowing_peak_pct_gdp,300,0,0,0,"range across the grid, not a probability",10,N1,0.300333333333,0.0243333333333,0.283,0.0373333333333,3000

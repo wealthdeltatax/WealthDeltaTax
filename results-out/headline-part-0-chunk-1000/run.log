@@ -1,0 +1,456 @@
+288c full part 0 of 4: 154 of 614 jobs (weight 315.6), horizon 300, point 10000 paths in chunks of 1000, grid cases 10000, cells 1000 paths x 3 seeds, commit b13a4e25
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 2 56 s peak 4144 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 1 91 s peak 4143 MB
+done point 0 91 s peak 4144 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 3 68 s peak 4159 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 4 59 s peak 4239 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 5 80 s peak 4235 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 6 88 s peak 4224 MB
+done point 7 76 s peak 4314 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 8 74 s peak 4281 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 9 67 s peak 4292 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 40 81 s peak 4334 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 41 80 s peak 4342 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 42 76 s peak 4401 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 43 91 s peak 4398 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 44 91 s peak 4457 MB
+done point 45 65 s peak 4462 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 46 66 s peak 4463 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 47 91 s peak 4517 MB
+done point 48 94 s peak 4484 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 49 63 s peak 4533 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 80 67 s peak 4550 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 81 87 s peak 4563 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 82 90 s peak 4635 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 83 66 s peak 4617 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 84 75 s peak 4670 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 85 91 s peak 4699 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 86 85 s peak 4681 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 87 87 s peak 4721 MB
+done point 88 66 s peak 4722 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 89 89 s peak 4739 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 120 79 s peak 4750 MB
+done point 121 75 s peak 4788 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 122 83 s peak 4838 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 124 65 s peak 4905 MB
+done point 123 88 s peak 4812 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 125 75 s peak 4901 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 126 79 s peak 4878 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 127 89 s peak 4956 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 128 71 s peak 4929 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 129 92 s peak 4948 MB
+done point 160 72 s peak 4991 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 161 85 s peak 4997 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 162 74 s peak 5040 MB
+done point 163 74 s peak 5084 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 164 92 s peak 5063 MB
+done point 165 66 s peak 5095 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 166 87 s peak 5148 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 168 66 s peak 5155 MB
+done point 167 84 s peak 5128 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 169 79 s peak 5198 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 201 65 s peak 5202 MB
+done point 200 85 s peak 5196 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 202 78 s peak 5276 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 203 77 s peak 5287 MB
+done point 204 73 s peak 5272 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 205 75 s peak 5329 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 206 69 s peak 5349 MB
+done point 207 75 s peak 5338 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 208 68 s peak 5391 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 209 90 s peak 5414 MB
+done point 240 87 s peak 5422 MB
+done point 241 66 s peak 5446 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 244 63 s peak 5512 MB
+done point 243 81 s peak 5515 MB
+done point 242 91 s peak 5493 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 246 60 s peak 5579 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 245 92 s peak 5548 MB
+done point 247 84 s peak 5577 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 248 67 s peak 5610 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 249 88 s peak 5631 MB
+done point 280 89 s peak 5618 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 281 66 s peak 5664 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 282 89 s peak 5710 MB
+done point 283 84 s peak 5713 MB
+done point 284 72 s peak 5703 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 286 62 s peak 5779 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 285 88 s peak 5759 MB
+done point 287 84 s peak 5768 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 288 77 s peak 5821 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done point 289 80 s peak 5844 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done ribbon 320 162 s peak 5151 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done ribbon 324 167 s peak 5173 MB
+done ribbon 328 190 s peak 5196 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done ribbon 332 140 s peak 5232 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done ribbon 336 170 s peak 5196 MB
+done ribbon 340 151 s peak 5196 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done ribbon 344 196 s peak 5223 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done ribbon 348 171 s peak 5212 MB
+done ribbon 352 179 s peak 5200 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done ribbon 356 153 s peak 5196 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done ribbon 360 158 s peak 5196 MB
+done ribbon 364 163 s peak 5189 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done ribbon 368 160 s peak 5221 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done ribbon 372 154 s peak 5226 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done ribbon 376 195 s peak 5222 MB
+done ribbon 380 183 s peak 5225 MB
+done ribbon 384 145 s peak 5198 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done ribbon 388 192 s peak 5198 MB
+done ribbon 396 140 s peak 5216 MB
+done ribbon 392 181 s peak 5197 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/model/model_v3/core/revenue.py:484: RuntimeWarning: divide by zero encountered in divide
+  'P4_ratio': long_ / short, 'P4_first_negative': np.where(below.any(axis=0), below.argmax(axis=0) + 1, 0),
+done ribbon 400 168 s peak 5198 MB
+done ribbon 404 173 s peak 5233 MB
+done ribbon 408 168 s peak 5196 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done ribbon 412 137 s peak 5196 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done ribbon 416 180 s peak 5216 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done ribbon 424 142 s peak 5196 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done ribbon 428 158 s peak 5196 MB
+done ribbon 432 179 s peak 5225 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done ribbon 436 160 s peak 5225 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done ribbon 440 133 s peak 5196 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done ribbon 444 160 s peak 5189 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done ribbon 448 173 s peak 5196 MB
+done ribbon 452 149 s peak 5190 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done ribbon 420 849 s peak 6950 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done ribbon 456 170 s peak 5225 MB
+done ribbon 460 159 s peak 5225 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done ribbon 464 148 s peak 5227 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done ribbon 468 174 s peak 5228 MB
+done ribbon 472 142 s peak 5200 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done ribbon 476 166 s peak 5197 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done ribbon 480 158 s peak 5200 MB
+done ribbon 484 149 s peak 5216 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done ribbon 488 151 s peak 5216 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done cube 494 169 s peak 5194 MB
+done ribbon 492 178 s peak 5233 MB
+done cube 498 147 s peak 5194 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done cube 502 149 s peak 5194 MB
+done cube 506 159 s peak 5194 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done cube 510 171 s peak 5196 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done cube 514 161 s peak 5196 MB
+done cube 518 153 s peak 5196 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done cube 522 178 s peak 5196 MB
+done cube 526 144 s peak 5196 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done cube 530 162 s peak 5196 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done cube 534 163 s peak 5196 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done cube 538 168 s peak 5196 MB
+done cube 542 147 s peak 5194 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done cube 546 182 s peak 5194 MB
+done cube 550 154 s peak 5196 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done cube 554 172 s peak 5196 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done cube 562 130 s peak 5196 MB
+done cube 558 175 s peak 5196 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done cube 566 186 s peak 5194 MB
+done cube 570 136 s peak 5194 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done cube 574 194 s peak 5196 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done cube 578 191 s peak 5196 MB
+done cube 582 132 s peak 5196 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done cube 586 186 s peak 5196 MB
+done cube 590 160 s peak 5210 MB
+done cube 594 166 s peak 5210 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done cube 598 145 s peak 5212 MB
+done cube 606 166 s peak 5207 MB
+/home/runner/work/WealthDeltaTax/WealthDeltaTax/results/headline/run.py:262: RuntimeWarning: overflow encountered in divide
+  rw_ = np.minimum(np.where(100.0 * gap_ / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap_, 1e-300), 999.0), 999.0)
+done cube 602 173 s peak 5212 MB
+done cube 610 142 s peak 5207 MB
+part 0 written: 8 cases, 44 ribbon cells, 30 cube cells, 6395 s

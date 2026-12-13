@@ -1,0 +1,57 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy,political_failure_share,six_not_done_share,nine_not_done_share,government_draw_share,paths
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,six_share,25,0.00899233855307,0.0377678237855,0.0738150924444,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,six_share,50,0.0810284391046,0.199876636267,0.315965473652,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,six_share,100,0.522042572498,1,1,"range across the grid, not a probability",10,N1,0.007,0.385,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,six_share,300,1,1,1,"range across the grid, not a probability",10,N1,0.0476666666667,0.000333333333333,0.042,0.002,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,nine_share,25,0.00223690154962,0.00939498655498,0.0183619745076,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,nine_share,50,0.0201563406736,0.0497205890715,0.0785984247923,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,nine_share,100,0.129861429334,0.271293699741,0.37646779418,"range across the grid, not a probability",10,N1,0.007,0.385,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,nine_share,300,1,1,1,"range across the grid, not a probability",10,N1,0.0476666666667,0.000333333333333,0.042,0.002,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,fund_pct_gdp,25,87.6371109009,180.544021606,388.727072144,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,fund_pct_gdp,50,183.324996948,455.014526367,1244.33061523,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,fund_pct_gdp,100,458.662173462,1783.92755127,7523.53657227,"range across the grid, not a probability",10,N1,0.007,0.385,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,fund_pct_gdp,300,13057.3511719,262590.3125,3445204.3,"range across the grid, not a probability",10,N1,0.0476666666667,0.000333333333333,0.042,0.002,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,payer_share,25,0.40000000596,0.5,0.600000023842,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,payer_share,50,0.40000000596,0.600000023842,0.699999988079,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,payer_share,100,0.389999985695,0.600000023842,0.699999988079,"range across the grid, not a probability",10,N1,0.007,0.385,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,payer_share,300,0.40000000596,0.800000011921,0.899999976158,"range across the grid, not a probability",10,N1,0.0476666666667,0.000333333333333,0.042,0.002,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,net_wdt_pct_gdp,25,-2.0316848278,1.41112321615,6.45647249222,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,net_wdt_pct_gdp,50,-2.23446099758,1.06417047977,7.27529973984,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,net_wdt_pct_gdp,100,-2.41573770046,0.831295579672,7.00584979057,"range across the grid, not a probability",10,N1,0.007,0.385,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,net_wdt_pct_gdp,300,0.746989297867,8.46199321747,48.895929718,"range across the grid, not a probability",10,N1,0.0476666666667,0.000333333333333,0.042,0.002,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,bloc,25,0,0.40000000596,1,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,bloc,50,0.40000000596,0.615999996662,1,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,bloc,100,0.678993284702,0.981448829174,1,"range across the grid, not a probability",10,N1,0.007,0.385,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,bloc,300,0.94400011301,1,1,"range across the grid, not a probability",10,N1,0.0476666666667,0.000333333333333,0.042,0.002,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,half,25,0,0,0.0280000008643,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,half,50,0,0,0.0654004067183,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,half,100,0,0,0.257006704807,"range across the grid, not a probability",10,N1,0.007,0.385,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,half,300,0.809174519777,1,1,"range across the grid, not a probability",10,N1,0.0476666666667,0.000333333333333,0.042,0.002,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,maj50,25,0,0,0.0280000008643,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,maj50,50,0,0,0.0654004067183,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,maj50,100,0,0,0.257006704807,"range across the grid, not a probability",10,N1,0.007,0.385,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,maj50,300,0.809174519777,1,1,"range across the grid, not a probability",10,N1,0.0476666666667,0.000333333333333,0.042,0.002,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,refund_peak,25,0,0,0,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,refund_peak,50,0,0,0,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,refund_peak,100,0,0,0,"range across the grid, not a probability",10,N1,0.007,0.385,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,refund_peak,300,0,0,0,"range across the grid, not a probability",10,N1,0.0476666666667,0.000333333333333,0.042,0.002,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,refund_total,25,0,0,0,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,refund_total,50,0,0,0,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,refund_total,100,0,0,0,"range across the grid, not a probability",10,N1,0.007,0.385,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,refund_total,300,0,0,0,"range across the grid, not a probability",10,N1,0.0476666666667,0.000333333333333,0.042,0.002,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,political_failure,25,0,0,0,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,political_failure,50,0,0,0,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,political_failure,100,0,0,0,"range across the grid, not a probability",10,N1,0.007,0.385,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,political_failure,300,0,0,0,"range across the grid, not a probability",10,N1,0.0476666666667,0.000333333333333,0.042,0.002,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,six_median_time,,79,96,119,"range across the grid, not a probability",10,N1,0.0476666666667,0.000333333333333,0.042,0.002,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,six_never_share,,0.000333333333333,0.000333333333333,0.000333333333333,"range across the grid, not a probability",10,N1,0.0476666666667,0.000333333333333,0.042,0.002,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,nine_median_time,,198,225,258,"range across the grid, not a probability",10,N1,0.0476666666667,0.000333333333333,0.042,0.002,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,nine_never_share,,0.042,0.042,0.042,"range across the grid, not a probability",10,N1,0.0476666666667,0.000333333333333,0.042,0.002,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,borrowing_share,25,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.007,1,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,borrowing_share,50,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.007,1,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,borrowing_peak_pct_gdp,50,0,0,0,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,borrowing_share,100,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.007,0.385,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,borrowing_peak_pct_gdp,100,0,0,0,"range across the grid, not a probability",10,N1,0.007,0.385,1,0,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,borrowing_share,300,0.00200000009499,0.00200000009499,0.00200000009499,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.0476666666667,0.000333333333333,0.042,0.002,3000
+headline,288c,b13a4e25,a,spending-growth scalar e,0.75,+,borrowing_peak_pct_gdp,300,0,0,0,"range across the grid, not a probability",10,N1,0.0476666666667,0.000333333333333,0.042,0.002,3000
