@@ -13,7 +13,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent 2 | 374c (The interactive scenario explorer) |  |
 | Agent 3 | 406w (The findings digest) | 400c |
 | Agent 4 | 392c (Run 9) |  |
-| Agent 5 | 396c (A flow-limited fund rule) | 404c |
+| Agent 5 | 404c (The pack lines still at the old forecast) | 396c |
 | Agent 6 | 399c (The multi-instrument proactive council) | 405c |
 | OpenAI agent (notes only) | 402r (The ONS Round 8 correction of 3 December 2…) |  |
 <!-- agents:end -->
