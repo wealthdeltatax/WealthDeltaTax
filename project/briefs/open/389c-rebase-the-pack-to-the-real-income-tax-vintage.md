@@ -1,6 +1,6 @@
 # 389: Rebase the pack to the real income-tax series (30.958% of GDP) before run 9
 
-- **Status:** underway: S1 pushed
+- **Status:** underway: S2 pushed
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3
@@ -49,13 +49,13 @@ Findings to use (395r): the model's ST5 shares cite a February 2023 OBR forecast
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 (pushed, checks not yet read): `build_gbr.py` reads eleven lines from `inputs-real.csv` (OBR EFO October 2026 outturn, National Accounts basis, three decimals) and the pack is rebuilt; register rows I-T3a, d, e, f, h, i, j, k, l, m, n and I-D7b take the real values (low = central = high, one outturn point) and I-D7c is re-derived; `x2` target 7.701; pack sha, legacy digest and the tripwire re-pinned; docs (`country-pack.md` 3.4, `comparator.md`, `drivers.md`) updated.
-- **Next:** read `standard-checks` on the S1 push; the guru confirms the six's basis (National Accounts 7.701, chosen here; cash 8.110); then S2 (the unreactive check run, `results/pack-rebase/report.md`).
-- **Decisions:** the six of phase 1 is the National Accounts 7.701, the same series as the nine (open question: guru confirms before S2). Author ruling (2026-12-12, this session): the three lines the real series does not give (fuel_duty, total_hmrc, total_current) stay as forecast rows beside the outturn rows, flagged for research. I also left paye and self_assessment at forecast: the real PAYE 280.5 plus self assessment 54.1 is 334.6 against income tax 329.4 (the other adjustments are -5.2), so the pack's parts-of-parent rule could not hold. 'Re-solve the pace x' (design 2): x is a lever (I-D8o) and the relief comes out of the council run on the pack, so there is no separate solve; both follow the new pack in S2's run.
-- **Gotchas:** the pack's receipts now carry two bases for 2025-26; `pack._one` merges them when no basis is asked for and refuses a line present in two bases. The legacy digest moved (the retired-tax receipts feed it) and was recaptured once with `test_legacy_digest.py --capture` under the brief's re-pin instruction; the guru confirms this was the author's word (113c). The household evaluation hashes in the tripwire did not move. The tripwire baseline was written twice (the second time after adding source id ST12 to the register, which changed only the inputs.json hash); the first `standard-checks` run (49031957389) failed on the stale provenance table and the stale outputs fixture, both regenerated.
+- **Done:** S1 merged (PR 178). S2: the full 4-part run on the rebased pack, run 49103799839 (green, merge green, 32 of 32 cases, flow identities exact), part 0 first as the checkpoint (49089376567, read before the rest; the repeated part 0 equals it in every field but the wall time). `results/pack-rebase/report.md` (run 8 against the new run on the three failure axes, side by side old and new vintage, mixed-base lines, the OA-20261213-01 and OA-20261212-10 sensitivity labelled, not a pack change); `results/pack-rebase/run/` (the new run's files); `compare.py`, `table.md`. Reading: political failure falls in 27 of 32 cases and rises in none (reference a 16.5 to 15.8%, b 1.2 to 1.0%; at most 2.0 points); six median unchanged, nine median at most 1 year; nothing reverses a run 8 reading.
+- **Next:** guru reads the report and merges; run 9 (392c) starts from this pack.
+- **Decisions:** new run files in `results/pack-rebase/run/`, run 8's records untouched; the relief and pace x follow the pack (x is a lever, not re-solved); no effect of the forecast lines is claimed (not re-run).
+- **Gotchas:** `headline.yml` has a concurrency group: dispatching parts one by one cancels the middle one and no merge runs; dispatch once with `parts 4`. Real wall time is 22.5 s a weight (plan says 13.75).
 - **Resume:** none.
-- **Not run:** no study; the test suites (CI only).
-- **State:** S1 pushed (PR 178); `standard-checks` green on run 49034808846 (after two red runs, 49031957389 and 49032454692, fixed). Awaiting the guru: confirm the six basis and the two edited tests; then S2.
+- **Not run:** the chunk-2000 identity pair; the dashboard Comparator view.
+- **State:** S2 pushed, awaiting checks and the guru
 <!-- progress:end -->
 
 
@@ -71,3 +71,16 @@ Change report (S1)
 - Verification: `check_agent_docs.py` clean; tripwire PASS after the re-pin (inputs, legacy, pack, evaluation); `build_inputs.py` and `build_metrics.py` ran (no change to metrics.json); `standard-checks` started, not read.
 - Overview sections likely needing an update: the pack vintage line.
 - Commit / branch: `code/389-rebase-pack`.
+
+Change report (S2)
+- Task: 389c S2, the unreactive 288c grid rerun on the rebased pack, `results/pack-rebase/report.md`
+- Files changed: `results/pack-rebase/report.md`, `compare.py`, `table.md`, `run/` (headline.json, point.json, run-info.json, tables.md, levers.csv, cube.csv, point_record.json of run 49103799839); this brief; lane plan.
+- What is different now: run 8's grid has a rebased counterpart: political failure down in 27 of 32 cases (none up, at most 2.0 points; reference a 15.8%, b 1.0%), six median unchanged, nine median at most 1 year, no run 8 reading reversed.
+- New or changed interfaces: none.
+- Acceptance criteria: failure axes against run 8 side by side, old and new vintage for the six, the nine, the relief and the pace x: met (the relief and x are not re-solved: they follow the pack, said in the report). Mixed-base lines listed: met. OA-20261213-01 and OA-20261212-10 carried as a labelled sensitivity, not a pack change: met (no effect on an axis claimed). Run 8 records untouched: met.
+- Deviations from the brief: none; one part first as the checkpoint, then a full 4-part run (the one-by-one dispatches were cancelled by the concurrency group and read nothing).
+- Risks / follow-ups: the five forecast lines remain (research flag in `project/brief-suggestions.md`); the chunk-2000 identity pair was not run.
+- Instruction friction: none new.
+- Verification: runs 49089376567 (part 0) and 49103799839 (full): green, read. `check_agent_docs.py` clean. Confirmed by the guru (2026-12-13): six basis National Accounts 7.701; the legacy digest recapture and the two edited tests (`test_fund_cap[replace]`, `test_runner` tornado). `standard-checks` on this push: started, not read. Artifact sha256 of point.json e1649914631c61f9.
+- Overview sections likely needing an update: the pack vintage line; the headline numbers of run 8 now have a rebased reading.
+- Commit / branch: `code/389-s2`, PR below.
