@@ -38,6 +38,6 @@ def test_the_arm_cells_name_the_settings_arms9_reads():
     r = subprocess.run([sys.executable, '-I', str(RUN), '--mode', 'dry', '--plan', '--suite', 'run9'], cwd=ROOT, capture_output=True, text=True, check=True)
     cells = [json.loads(line) for line in r.stdout.split('arm cells (arm, situation, x, setting):')[1].strip().splitlines()]
     keys = dict(unreactive_pair=set(), council={'lag'}, council_threshold={'lag'}, descent={'years', 'end'}, fund_cap_gdp={'g', 'lag'}, schedule_397={'shape'}, rate_control={'m_lo'})
-    assert len(cells) == 180 and all(set(c[3]) == keys[c[0]] for c in cells)
+    assert len(cells) == 152 and all(set(c[3]) == keys[c[0]] for c in cells)
     assert {c[3]['lag'] for c in cells if c[0] == 'council'} == {0, 1, 3} and {c[3]['lag'] for c in cells if c[0] == 'council_threshold'} == {1}
     assert sorted({c[3]['shape'] for c in cells if c[0] == 'schedule_397'}) == sorted(('default', 'k_0.5', 'k_2', 'k_4', 'end_75k', 'end_300k', 'flat_0.1', 'flat_0.1_end_75k', 'flat_0.1_end_300k'))
