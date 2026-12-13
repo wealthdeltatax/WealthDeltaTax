@@ -917,8 +917,16 @@
       "stamp_duties": [
         "stamp_property",
         "stamp_shares"
+      ],
+      "income_tax": [
+        "paye",
+        "self_assessment"
       ]
     },
+    "parts_tol": {
+      "income_tax": 0.175
+    },
+    "parts_tol_note": "404c: PAYE plus self assessment exceeds income tax by the EFO Table A.5 other income-tax adjustments (-5.2 GBP bn, -0.169 points of GDP, repayments and minor items) plus rounding (0.005); the tolerance is that gap and applies to income tax only",
     "wealth_eta": {
       "cgt": "I-D15a",
       "iht": "I-D15b",

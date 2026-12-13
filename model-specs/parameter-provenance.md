@@ -271,7 +271,6 @@ Codes used by the rows below. Citation, date and licence as the register records
 | ST2 | gov.uk, Income Tax rates and Personal Allowances, https://www.gov.uk/income-tax-rates | 2026-11-17 | Open Government Licence v3.0 |
 | ST3 | gov.uk, Capital Gains Tax rates and allowances, https://www.gov.uk/capital-gains-tax/rates | 2026-11-17 | Open Government Licence v3.0 |
 | ST4 | ONS, Employee earnings in the UK: 2026 (ASHE), released 22 Oct 2026 | 2026-11-17 | Open Government Licence v3.0 |
-| ST5 | IFS/OBR, Revenue composition spreadsheet (held copy; OBR EFO March 2023 forecasts) | - | IFS and OBR data; cite only |
 | ST6 | HMRC, Capital Gains Tax statistics commentary, 2024 to 2025 (holding periods 2023-24) | 2026-11-17 | Open Government Licence v3.0 |
 | ST7 | Advani, Lonsdale, Summers (2024), CAGE Policy Briefing 40, Warwick, https://warwick.ac.uk/fac/soc/economics/research/centres/cage/manage/publications/bn40.2024.pdf (pp. 5, 10, 13, 18) | 2026-11-17 | Free to read; cite only |
 | ST8 | HMRC, Annual savings statistics commentary, September 2026 | 2026-11-17 | Open Government Licence v3.0 |
@@ -520,12 +519,12 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | I-T2e | Income tax on investment income in wealth decile 10 as % of its net financial wealth (014… | 2.36 | % a year | 1.68 | 3.42 | ST9, ST10, ST1 | 2026-11-17 | assumption |  |  |
 | I-T2f | Concentration of dividends in very high incomes (014g 5, nearest evidence) | 76.2 | % of property, interest, dividend and o… | 76.2 | 76.2 | ST9 | 2026-11-17 | literature |  |  |
 | I-T3a | Receipts, Income tax (gross of tax credits), 2025-26 outturn (389c; 014g 10 before) | 10.726 | % of GDP | 10.726 | 10.726 | ST12 | 2026-12-12 | data |  |  |
-| I-T3b | Receipts, of which pay as you earn, central 2025-26 (014g 10; reads the sheet cell behind… | 8.83 | % of GDP | 8.83 | 8.88 | ST5 |  | data |  |  |
-| I-T3c | Receipts, of which self assessment, central 2025-26 (014g 10; reads the sheet cell behind… | 1.97 | % of GDP | 1.91 | 2.04 | ST5 |  | data |  |  |
+| I-T3b | Receipts, of which pay as you earn, 2025-26 outturn (404c; 8.83 the March 2023 cash forec… | 9.137 | % of GDP | 9.137 | 9.137 | ST12 | 2026-12-12 | data |  |  |
+| I-T3c | Receipts, of which self assessment, 2025-26 outturn (404c; 1.97 the March 2023 cash forec… | 1.762 | % of GDP | 1.762 | 1.762 | ST12 | 2026-12-12 | data |  |  |
 | I-T3d | Receipts, National insurance contributions, 2025-26 outturn (389c; 014g 10 before) | 6.658 | % of GDP | 6.658 | 6.658 | ST12 | 2026-12-12 | data |  |  |
 | I-T3e | Receipts, Value added tax, 2025-26 outturn (389c; 014g 10 before) | 5.873 | % of GDP | 5.873 | 5.873 | ST12 | 2026-12-12 | data |  |  |
 | I-T3f | Receipts, Corporation tax, 2025-26 outturn (389c; 014g 10 before) | 3.202 | % of GDP | 3.202 | 3.202 | ST12 | 2026-12-12 | data |  |  |
-| I-T3g | Receipts, Fuel duties, central 2025-26 (014g 10; reads the sheet cell behind M1e) | 0.95 | % of GDP | 1 | 0.91 | ST5 |  | data |  |  |
+| I-T3g | Receipts, Fuel duties, 2025-26 outturn (404c; 0.95 the March 2023 cash forecast before) | 0.801 | % of GDP | 0.801 | 0.801 | ST12 | 2026-12-12 | data |  |  |
 | I-T3h | Receipts, Capital gains tax, 2025-26 outturn (389c; 014g 10 before) | 0.792 | % of GDP | 0.792 | 0.792 | ST12 | 2026-12-12 | data |  |  |
 | I-T3i | Receipts, Inheritance tax, 2025-26 outturn (389c; 014g 10 before) | 0.277 | % of GDP | 0.277 | 0.277 | ST12 | 2026-12-12 | data |  |  |
 | I-T3j | Receipts, Stamp duties (all), 2025-26 outturn (389c; 014g 10 before) | 0.694 | % of GDP | 0.694 | 0.694 | ST12 | 2026-12-12 | data |  |  |
@@ -533,8 +532,8 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | I-T3l | Receipts, of which stamp taxes on shares, 2025-26 outturn (389c; 014g 10 before) | 0.153 | % of GDP | 0.153 | 0.153 | ST12 | 2026-12-12 | data |  |  |
 | I-T3m | Receipts, Business rates, 2025-26 outturn (389c; 014g 10 before) | 1.094 | % of GDP | 1.094 | 1.094 | ST12 | 2026-12-12 | data |  |  |
 | I-T3n | Receipts, Council tax, 2025-26 outturn (389c; 014g 10 before) | 1.642 | % of GDP | 1.642 | 1.642 | ST12 | 2026-12-12 | data |  |  |
-| I-T3o | Receipts, Total HMRC receipts, central 2025-26 (014g 10; reads the sheet cell behind M1e) | 31.61 | % of GDP | 31.54 | 31.9 | ST5 |  | data |  |  |
-| I-T3p | Receipts, Total current receipts, central 2025-26 (014g 10; reads the sheet cell behind M… | 41.2 | % of GDP | 41.36 | 41.54 | ST5 |  | data |  |  |
+| I-T3o | Receipts, Total HMRC receipts in the pack's own terms: income tax, NICs, VAT, corporation… | 29.023 | % of GDP | 29.023 | 29.023 | ST12 | 2026-12-12 | data |  |  |
+| I-T3p | Receipts, Total current receipts in the pack's own terms: total HMRC plus business rates… | 31.759 | % of GDP | 31.759 | 31.759 | ST12 | 2026-12-12 | data |  |  |
 | I-T3q | VAT standard rate, 2026-27 (M9, OM1: VAT lost when payers leave) | 20 | % | 20 | 20 | ST11 | 2026-11-20 | literature |  |  |
 | I-T4a | Gain-bearing wealth (net property plus net financial) in wealth D4-5, April 2020 to March… | 460 | £ bn | 460 | 460 | ST10 |  | data |  |  |
 | I-T4b | Gain-bearing wealth (net property plus net financial) in wealth D6-7, April 2020 to March… | 1251 | £ bn | 1251 | 1251 | ST10 |  | data |  |  |
@@ -732,7 +731,7 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | pack.GBR.decile_composition.csv | dataset `decile_composition`, 40 rows, licence cite-only, vintage WAS Round 8 | 40 | rows |  |  | data/country-packs/GBR/manifest.json | 2026-11-22 | data |  |  |
 | pack.GBR.household_incidence.csv | dataset `household_incidence`, 56 rows, licence ogl-v3, vintage ETB FYE 2024 | 56 | rows |  |  | data/country-packs/GBR/manifest.json | 2026-11-17 | data |  |  |
 | pack.GBR.public_expenditure.csv | dataset `public_expenditure`, 1 rows, licence cite-only, vintage JST R6 | 1 | rows |  |  | data/country-packs/GBR/manifest.json | 2026-09-30 | data |  |  |
-| pack.GBR.receipts.csv | dataset `receipts`, 16 rows, licence cite-only, vintage OBR EFO October 2026 (outturn); E… | 16 | rows |  |  | data/country-packs/GBR/manifest.json | 2026-11-15 | data |  |  |
+| pack.GBR.receipts.csv | dataset `receipts`, 16 rows, licence cite-only, vintage OBR EFO October 2026 (outturn); E… | 16 | rows |  |  | data/country-packs/GBR/manifest.json | 2026-12-12 | data |  |  |
 | pack.GBR.returns.csv | dataset `returns`, 150 rows, licence cite-only, vintage JST R6 | 150 | rows |  |  | data/country-packs/GBR/manifest.json | 2026-09-30 | data |  |  |
 | pack.GBR.source/jst_r6.json | file in the pack not listed in manifest.json |  |  |  |  |  |  | not evidenced |  |  |
 | pack.GBR.tax_rules.csv | dataset `tax_rules`, 0 rows, licence unverified, vintage none | 0 | rows |  |  | data/country-packs/GBR/manifest.json | 2026-11-21 | data |  |  |

@@ -121,9 +121,11 @@ One row per tax line, central forecast year, share of GDP, so the revenue closur
 | `fiscal_year` | text | `2025-26` | no | |
 | `pct_gdp` | float | % of GDP | no | 0 <= x < 100 |
 | `gbp_bn` | float | £ bn nominal | yes | where the source gives it |
-| `basis` | text | `forecast` or `outturn` | no | each line carries its own basis (389c): eleven lines are the OBR EFO October 2026 2025-26 outturn, National Accounts basis; five (`paye`, `self_assessment`, `fuel_duty`, `total_hmrc`, `total_current`) stay the March 2023 forecast, not rebased (flagged for research) |
+| `basis` | text | `forecast` or `outturn` | no | each line carries its own basis. Since 404c every 2025-26 line is the OBR EFO October 2026 outturn, National Accounts basis (Table A.5 receipts over Table A.3 GDP, 3,070 bn; 389c did eleven lines, 404c adds `paye`, `self_assessment`, `fuel_duty` and the two totals). No 2025-26 line is a forecast. The table does not say whether income tax is gross or net of tax credits; the pack does not either |
 
-Cross-checks: `paye + self_assessment` <= `income_tax`; `stamp_property + stamp_shares` <= `stamp_duties`; the lines the model sums (M1d) equal 7.701% of GDP within 0.01 (8.11 before 389c) (an interim check, X2 below). The stamp-duty sub-rows must not be summed with their parent; this is the double count corrected on 2026-11-17 (`drivers.md` section 1).
+The table's other income-tax adjustments (-5.2 bn, -0.169 points: repayments and minor items; not a missing receipt) are not a pack line: `paye + self_assessment` exceeds `income_tax` by them (10.899 against 10.726), and the parts rule carries that as a stated tolerance for income tax only (`parts_tol` in `levers.json`, 0.175 = the adjustment plus the table's rounding). **The two totals are the pack's own sums, not the EFO's aggregates:** `total_hmrc` = `income_tax + nics + vat + corporation_tax + fuel_duty + cgt + iht + stamp_duties` (29.023); `total_current` = `total_hmrc + business_rates + council_tax` (31.759). The EFO's National Accounts taxes (1,105 bn) and current receipts (1,231 bn, which include interest, dividends and operating surplus) have other contents, so neither pack total is read as a forecast error against them (OA-20261213-01).
+
+Cross-checks: `paye + self_assessment` <= `income_tax` to `parts_tol` (0.175 for income tax, 1e-9 elsewhere); `stamp_property + stamp_shares` <= `stamp_duties`; the lines the model sums (M1d) equal 7.701% of GDP within 0.01 (8.11 before 389c) (an interim check, X2 below). The stamp-duty sub-rows must not be summed with their parent; this is the double count corrected on 2026-11-17 (`drivers.md` section 1).
 
 ### 3.5 household_incidence.csv
 Long form, by income group, from the household effects-of-taxes-and-benefits tables.
