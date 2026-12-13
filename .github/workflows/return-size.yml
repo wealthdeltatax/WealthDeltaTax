@@ -1,0 +1,32 @@
+# 401c S2: the fund return that falls with the fund's size (results/return-size/). A study run: starts by dispatch or a [run] commit; [smoke] (and not [run]) runs one job at smoke size (50 paths, 30 years, three cells).
+# A push runs situations a and b x the unreactive and the proactive council (4 jobs; 17 cells each, 1,000 paths, 300 years); a dispatch takes one of each.
+name: return size (401c)
+run-name: ${{ inputs.by || 'code' }} 401c return size ${{ inputs.stage || 'a and b' }} ${{ inputs.council || 'both councils' }}
+on:
+  push:
+    branches: ['code/401-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      stage: {description: 'a or b (empty: both)', default: ''}
+      council: {description: 'unreactive or proactive (empty: both)', default: ''}
+concurrency:
+  group: study-401c-${{ github.ref }}-${{ inputs.stage || 'all' }}-${{ inputs.council || 'all' }}
+  cancel-in-progress: false
+jobs:
+  study:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') || contains(github.event.head_commit.message, '[smoke]')
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: ${{ fromJSON(inputs.stage && format('["{0}"]', inputs.stage) || (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]') && '["a"]' || '["a","b"]')) }}
+        council: ${{ fromJSON(inputs.council && format('["{0}"]', inputs.council) || (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]') && '["unreactive"]' || '["unreactive","proactive"]')) }}
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 401c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/return-size/run.py --workers {nproc} --sit ${{ matrix.stage }} --council ${{ matrix.council }} ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
+      tables: results/return-size/tables.py out
+      out_dir: out
+      artifact: ${{ format('return-size-{0}-{1}-{2}', matrix.stage, matrix.council, github.run_id) }}
+      print: tables.md summary_${{ matrix.stage }}_${{ matrix.council }}.json
