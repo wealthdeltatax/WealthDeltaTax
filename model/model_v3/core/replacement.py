@@ -77,7 +77,7 @@ def check(spec, names):
     if not 0.0 < s['elast'] <= 2.0 or int(s['elast_ramp']) != s['elast_ramp'] or s['elast_ramp'] < 1:
         raise ValueError(f"elast (321c, the elasticity of the replaced revenue to GDP) lies in (0, 2] and elast_ramp is a whole number of years from 1, not {s['elast']!r}, {s['elast_ramp']!r}")
     s['council'] = cn.check(s['council'])
-    if s['council'] is not None:
+    if s['council'] is not None and not s['council']['watch']:
         s['extra'] = 'E0'                                                                    # 364c: the control is the pace: no extra cut adds speed over x (the fund cap is refused in `cap_cut`)
     return s
 
@@ -226,7 +226,7 @@ class Replacement:
 
     def cap_cut(self, t, X):
         """336c, after `after` in the same year: the cap's release X (P,) buys cuts as the extra draw does. Returns (spent, back): `back` is what is left where no tax is open to cut (it goes to the payers); a paused or unstarted path keeps its X."""
-        if self.ctl is not None:
+        if self.ctl is not None and not self.ctl.c['watch']:
             raise ValueError('council_control caps the pace at x: it needs fund_cap off (a cap release adds cuts the control cannot cap)')
         spent = self._fill(X * (self.STARTED[t] & ~self.PAUSED[t]), self.seen[0])
         self.PHI[t], self.EXTRA[t] = self.phi, self.EXTRA[t] + spent
@@ -305,6 +305,8 @@ class Replacement:
         out = {'names': self.names, 'phi': self.PHI, 'paused': self.PAUSED, 'started': self.STARTED, 'start_year': self.start_year, 'planned': self.PLANNED, 'extra': self.EXTRA,
                'paused_years': paused_years, 'longest_pause': longest, 'phi_six': self.phi_group(six), 'phi_all': self.phi_group(),
                'T': {(g, q): self.time(q, grp) for g, grp in (('six', six), ('all', None)) for q in (0.5, 0.9, 1.0)} | {(k, q): self.time(q, [k]) for k in self.names for q in (0.5, 0.9, 1.0)}}
+        if self.ctl is not None:                                                             # 386c: the runway the control observed (unlagged, unsmoothed), for the threshold control's next pass
+            out['runway'] = self.ctl.raw
         if f is not None:
             out.update(political_size=f['unmet'], political_years=f['political_n'], political_year=f['political_year'], fill_both=f['fill'])
         return out
