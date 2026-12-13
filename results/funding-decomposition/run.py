@@ -25,6 +25,7 @@ import numpy as np
 
 SEED = 20261118
 DECADE = 10
+D_MIN = 0.05                                                   # % of GDP: a share of D is read only where the decade's mean D is at least this (before it the shares divide by about nothing; written as n/m)
 BREACH = 0.01                                                  # % of GDP: the 288c materiality tier the three axes use
 YEARS = (50, 100, 200)
 WINDOWS = ((1, 10), (11, 50), (51, 100), (101, 200), (201, 300))
@@ -75,8 +76,9 @@ def measures(s, gl, lo, hi):
     sl = slice(lo - 1, hi)
     m = {k: s[k][sl].mean(axis=0) for k in ('M1a', 'M1b', 'M1c', 'M1d', 'M1', 'ret_pct', 'cost_pct', 'payers_pct')}
     d = dsum(s['M1d'] * s['gdp'], lo, hi)
+    big = m['M1d'] >= D_MIN
     with np.errstate(all='ignore'):
-        sh = lambda v: np.where(d > 1e-12, dsum(v, lo, hi) / d, np.nan)
+        sh = lambda v: np.where(big, dsum(v, lo, hi) / d, np.nan)
         m.update(sh_take=sh(s['M1a'] * s['gdp']), sh_levy=sh(s['M1b'] * s['gdp']), sh_fund=sh(s['M1c'] * s['gdp']), sh_gap=sh(-s['M1'] * s['gdp']), sh_return=sh(s['ret_pct'] * s['gdp']),
                  F1=dsum(s['wbase'], lo, hi) / dsum(s['gdp'], lo, hi), F2=dsum(s['wgain'], lo, hi) / dsum(s['gain'], lo, hi), net_rate=dsum(s['wdt_bn'], lo, hi) / dsum(s['gain'], lo, hi),
                  gain_over_wealth=dsum(s['gain'], lo, hi) / dsum(s['wbase'], lo, hi))
@@ -129,9 +131,11 @@ def cell(sit, x, levy, P):
         rm = s['rr'][Y - 10:Y].mean(axis=0)
         with np.errstate(all='ignore'):
             star = np.where(rm - gg > 1e-9, (m['M1d'] - m['M1a'] - m['M1b']) / (rm - gg), np.nan)
+            star2 = np.where(rm - gg > 1e-9, (m['M1d'] - m['M1a']) / (rm - gg), np.nan)                   # the take alone, the levy counted with the fund
         act = Lp[Y - 1]
         ok = np.isfinite(star)
-        row = dict(year=Y, identity_defined_share=float(ok.mean()), L_actual_median=pct(act, 50), L_identity_median=pct(star, 50), share_L_at_or_above_identity=float((act[ok] >= star[ok]).mean()) if ok.any() else None)
+        row = dict(year=Y, identity_defined_share=float(ok.mean()), L_actual_median=pct(act, 50), L_identity_median=pct(star, 50), share_L_at_or_above_identity=float((act[ok] >= star[ok]).mean()) if ok.any() else None,
+                   L_identity_take_only_median=pct(star2, 50), share_L_at_or_above_identity_take_only=float((act[np.isfinite(star2)] >= star2[np.isfinite(star2)]).mean()) if np.isfinite(star2).any() else None)
         for lab, sel in (('breach', br), ('no_breach', ~br)):
             q = ok & sel
             row[f'{lab}_paths'] = int(sel.sum())

@@ -3,7 +3,7 @@ import sys, csv, glob, json
 
 out = sys.argv[1]
 f1 = lambda v, d=1: '' if v in ('', None) else f'{float(v):,.{d}f}'
-pc = lambda v, d=0: '' if v in ('', None) else f'{100 * float(v):,.{d}f}%'
+pc = lambda v, d=0: 'n/m' if v in ('', None, 'nan') else f'{100 * float(v):,.{d}f}%'
 rd = lambda p: list(csv.DictReader(open(p)))
 md = ['# 398c S1: what funds the replaced taxes (one job)', '',
       'Per decade: mean annual M-series as % of GDP (M1a take net of refunds, M1b corporate levy, M1c fund income net of retention, M1d the replaced revenue D, M1 = M1a + M1b + M1c - M1d), the fund return and the running cost; the share of D each source carries (decade sums, GDP weighted); '
@@ -28,9 +28,9 @@ for p in sorted(glob.glob(f'{out}/summary_*.json')):
     md += [f'### {tag}: test 1, the take against private wealth (median over paths, by window)', '', '| window | take M1a % GDP | payer wealth / GDP (F1) | avg rate on gains (F2) | gain / wealth (F3) | net rate on gains | adults paying % | levy M1b | D |', '|---|---|---|---|---|---|---|---|---|']
     for r in S['test1_take_by_window']:
         md.append(f"| {r['window']} | {f1(r['M1a'], 2)} | {f1(r['F1'], 3)} | {f1(r['F2'], 4)} | {f1(r['gain_over_wealth'], 4)} | {f1(r['net_rate'], 5)} | {f1(r['payers_pct'], 1)} | {f1(r['M1b'], 2)} | {f1(r['M1d'], 2)} |")
-    md += ['', f'### {tag}: test 2, the steady-state identity L/GDP = (D - take) / (r - g), take = M1a + M1b, ten years ending at the year', '', '| year | identity defined | L actual median | L identity median | paths with L at or above | breach paths: share below the identity (median L / identity) | no-breach paths: share below (median L / identity) |', '|---|---|---|---|---|---|---|']
+    md += ['', f'### {tag}: test 2, the steady-state identity L/GDP = (D - take) / (r - g), take = M1a + M1b, ten years ending at the year', '', '| year | identity defined | L actual median | L identity median | paths with L at or above (the identity with the take M1a alone: median, share) | breach paths: share below the identity (median L / identity) | no-breach paths: share below (median L / identity) |', '|---|---|---|---|---|---|---|']
     for r in S['test2_identity']:
-        md.append(f"| {r['year']} | {pc(r['identity_defined_share'])} | {f1(r['L_actual_median'], 0)} | {f1(r['L_identity_median'], 0)} | {pc(r['share_L_at_or_above_identity'])} | {r['breach_paths']} paths: {pc(r['breach_share_L_below_identity'])} ({f1(r['breach_L_actual_median'], 0)} / {f1(r['breach_L_identity_median'], 0)}) | {r['no_breach_paths']} paths: {pc(r['no_breach_share_L_below_identity'])} ({f1(r['no_breach_L_actual_median'], 0)} / {f1(r['no_breach_L_identity_median'], 0)}) |")
+        md.append(f"| {r['year']} | {pc(r['identity_defined_share'])} | {f1(r['L_actual_median'], 0)} | {f1(r['L_identity_median'], 0)} | {pc(r['share_L_at_or_above_identity'])} (take only: {f1(r['L_identity_take_only_median'], 0)}, {pc(r['share_L_at_or_above_identity_take_only'])}) | {r['breach_paths']} paths: {pc(r['breach_share_L_below_identity'])} ({f1(r['breach_L_actual_median'], 0)} / {f1(r['breach_L_identity_median'], 0)}) | {r['no_breach_paths']} paths: {pc(r['no_breach_share_L_below_identity'])} ({f1(r['no_breach_L_actual_median'], 0)} / {f1(r['no_breach_L_identity_median'], 0)}) |")
     md += ['', f'### {tag}: test 3, the share of D the fund return carries (five years ending at the year)', '', '| year | return share of D P10 | median | P90 | fund net (M1c) share | take share | levy share | D % GDP |', '|---|---|---|---|---|---|---|---|']
     for r in S['test3_return_share_of_D']:
         md.append(f"| {r['year']} | {pc(r['sh_return_p10'])} | {pc(r['sh_return_median'])} | {pc(r['sh_return_p90'])} | {pc(r['sh_fund_net_median'])} | {pc(r['sh_take_median'])} | {pc(r['sh_levy_median'])} | {f1(r['D_pct_gdp_median'], 2)} |")
