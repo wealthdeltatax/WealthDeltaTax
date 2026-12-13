@@ -28,6 +28,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-13: 406w S1: the findings digest is at `results/findings-digest.md` (blocks 4, 8 and run 9 wait on S2).
 - 2026-12-13: 389c (pack rebased to the real vintage; S2 grid read) and 403c (older printers) merged and retired; 392c S1 grid approved.
 - 2026-12-13: 394c (provenance table regenerable, sourceless rows tagged, not-evidenced rows ranked; PR 193) merged and retired.
 - 2026-12-13: 393w cancelled by the author (old papers not updated); 390c base ruled: post-loss.
