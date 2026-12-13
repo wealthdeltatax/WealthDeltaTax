@@ -41,10 +41,10 @@ This is the last brief on your list tonight. When it is finished (PR open, check
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** S1 design note `results/multi-instrument-council/design.md` (three instruments, the rate ladder, the stagger rule for the orderings, the joint fixed point, stable, identities, a hand case).
-- **Next:** waits for the author's reading of S1 (five questions at the end of the note) and for 397c on main (the rate multiplier's buildable range); then S2.
-- **Decisions:** none yet; the stagger rule and the rate menu are code's assumptions, not accepted.
+- **Next:** S2, once 397c is on main (the rate multiplier's buildable range) and 386c (PR 177) is merged.
+- **Decisions:** author accepted all five S1 assumptions on 2026-12-13 (rate 0.75 to 1.5; stagger 10 years; first in, first out; keep the one-year lag; sensitivities on reference cells only).
 - **Gotchas:** the walk-side instruments (threshold, rate) read the runway one year late; a joint fixed point of two instruments may need many passes or cycle.
 - **Resume:** S2 on a branch from main once 386c (PR 177) and 397c are merged.
 - **Not run:** everything but `check_agent_docs.py`.
-- **State:** hold (waits for the author and 397c)
+- **State:** hold (waits for 397c and 386c on main)
 <!-- progress:end -->

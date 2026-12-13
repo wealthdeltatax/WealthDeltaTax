@@ -47,3 +47,6 @@ Year 3 is the first year the pace holds and the rate rises: the pace reads 18 in
 3. De-escalation: first-in-first-out (same band), or last-in-first-out as the sensitivity?
 4. The one-year lag of the walk-side instruments is kept (the walk comes before the waterfall), against building an in-year read, which needs the walk to be re-entered inside the waterfall (a rebuild of `revenue.py`, out of this brief). Accept the lag?
 5. Stall shocks and the 342c bracket as labelled sensitivities on the reference cells only: accept?
+
+## Author's answers (2026-12-13)
+1. Rate menu 0.75 to 1.5, six geometric steps: accepted (narrowed in S2 if 397c shows less is buildable). 2. Stagger of 10 years of runway: accepted. 3. First in, first out: accepted (last in, first out not swept). 4. The one-year lag of the walk-side instruments: kept. 5. Stall shocks and the 342c bracket as sensitivities on the reference cells only: accepted.
