@@ -54,7 +54,7 @@ _core0 = ct.core
 
 
 def _core(*a, spec=None, **k):
-    mu = np.full((ct.T, a[2].shape[1]), MU[0]) if MU[0] != 1.0 else None          # a[2] is the growth array (T, P)
+    mu = np.full(a[2].shape, MU[0]) if MU[0] != 1.0 else None          # a[2] is the growth array (rows, P): the horizon of the cell, not council_two's T of 100
     return _core0(*a, **k, mu=mu, spec=dict(spec or hr.cs.sw.SPEC, **SCHED))
 
 
