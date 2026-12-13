@@ -1,8 +1,8 @@
 # 392: Run 9: the full suite with the council, the threshold paths and the three failure axes
 
-- **Status:** underway; grid approved; 389c S2 read; the guru's predictions are committed (`results/headline/run9-predictions.md`): part 0 may be dispatched
+- **Status:** underway; grid, 397c cell list and predictions all approved/committed: wire the arms, smoke them, dispatch part 0
 - **Agent:** 4
-- **Needs:** ~399c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-12 (after the 364c, 370c, 378c retirements)
@@ -49,6 +49,12 @@ This is the last brief on your list tonight. When it is finished (PR open, check
 3. **A third arm, only if PR 194 has merged before part 0 is dispatched:** the 399c rate multiplier as a labelled arm at its report's reference setting, N1, both situations, x 10 and 20 and 30, at most 100 weight. If not merged, it is run 10 and the Needs `~399c` is dropped.
 Total about 2,400 weight, four parts of about 600 (about 3.75 hours each, under the 5.9 cap). One part first as the checkpoint, read, then the others.
 **Before part 0 is dispatched:** 389c S2 merged and read by the guru (the run starts from the rebased pack), and the guru's run 9 predictions section committed (each names its measure and axis). Build the job list and the plan test now; do not dispatch. The 20-year line is drawn from the output, as proposed.
+
+## Guru reading of the S2 plan (2026-12-13, night)
+The plan is approved: four parts of about 550 weight, the arms as listed, `SEC_PER_WEIGHT` 90. The 397c cell list is approved with both readings confirmed (k_ln on the logistic only; `asbuilt` kind). Two changes:
+1. **Cross the flat-0.1 curve with the two thresholds** (75,000 and 300,000): two more shapes, 24 weight (the author wants the whole space; steps stay out).
+2. **Add the 399c arm now**: PR 194 is merged (`rate_control`). N1, both situations, x 10, 20, 30, the rate multiplier at the reference setting in 399c's S2 note (if none is named, the middle of its range, written in the plan), at most 100 weight, labelled `rate_control`, with its unreactive pair already in `unreactive_pair`. The Needs is dropped.
+Wire the arms, run `--smoke` on Actions, then dispatch part 0 (`--confirm-full 392c`); the predictions are committed (`results/headline/run9-predictions.md`) and 389c S2 is read. Read part 0, then dispatch the other three together. Write each run id as "started, not read".
 
 ## Implementation notes
 <!-- progress:start -->

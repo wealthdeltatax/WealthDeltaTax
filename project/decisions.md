@@ -2,6 +2,9 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-13 (run 9 plan approved)
+- 392c S2 plan approved (`results/headline/run9-s2-plan.md`): 2,197 weight in four parts of about 550 (about 3.4 hours each), plus the flat-0.1 curve crossed with the two thresholds (24) and the 399c `rate_control` arm (at most 100). Predictions: `results/headline/run9-predictions.md`. Part 0 is dispatched first and read.
+
 ## 2026-12-13 (396c retired: a flow ceiling does not help)
 - **396c:** a flow ceiling on the long reserve's draw does not take a failing council to a non-failing one in any cell (`results/flow-limited-fund/report.md`, run 49115515481, situations a and b, x 10, 20, 30, N1, 1,000 paths). It creates breach years by construction; with the proactive council every ceiling tested adds breach years (a x20: 0 to 1% without a ceiling, 60 to 77% with `share` 2 to 6%), and the 5 x GDP stock cap is not rescued by it. Reading the ceiling (R1) lowers severity and persistence but not ever-breach. `share` and `smooth` are the same rule in this model. The lever (`flow_cap`) stays in the model, off by default; no ceiling is chosen. It does not go into run 9.
 
