@@ -32,6 +32,7 @@ hr, np = tg.hr, tg.np
 from model_v3.core import burden as bd
 
 SMOKE = ARGS.smoke
+REDO = ('matched|b|k_0.5|M2_1',)
 SEED = 20261118
 SEEDS = (SEED,) if SMOKE else (20261118, 20261119, 20261120)           # a cell pools three seeds of 1,000 paths (the guru, 2026-12-13); the solves use the first seed, 200 paths
 XGRID = (5.0, 10.0, 20.0, 30.0, 40.0, 60.0)                            # the pace line: the largest x here with the breach share at most 25% (success at least 75%, 294c's line), on 200 paths of the first seed
@@ -135,6 +136,7 @@ def run_chunk(q, s, sit, a, b, seed=SEED, H=None, x=X):
 def solve_s(q, sit, target):
     """The scale s with M2 = target by secant on 200 paths over SOLVE_H years; M2 is nearly linear in s. Returns (s, M2 at s, evaluations) or (None, last M2, n) if not converged."""
     ev = {}
+    smax = CAP / max(eff_rates(q, 1.0))                                  # the largest scale whose rates stay at most 1.0 (the 249c cap); a trial above it would be refused by the curve
 
     def f(s):
         if s not in ev:
@@ -146,7 +148,10 @@ def solve_s(q, sit, target):
     m0 = f(s0)
     s1 = target / m0 if m0 > 0 else 2.0
     for _ in range(8):
+        s1 = min(s1, smax)
         m1 = f(s1)
+        if s1 >= smax and m1 < target * (1.0 - TOL_M2):                  # even at the cap the take is short of the target: the cell is a cap failure
+            return 'cap', m1, len(ev)
         if abs(m1 - target) <= TOL_M2 * target:
             return s1, m1, len(ev)
         if abs(m1 - m0) < 1e-12:
@@ -181,6 +186,8 @@ def job(u):
         s, m2s, ne, why = 1.0, None, 0, ''
         if u['kind'] == 'matched':
             s, m2s, ne = solve_s(q, sit, u['target'])
+            if s == 'cap':
+                return u, dict(row0, status='cap_fails', scale='', max_rate=1.0, cap_ok=0, solve_M2=m2s, solve_evals=ne, why=f'M2 {u["target"]:g} not reachable with every rate at most 1.0 (249c): M2 at the cap {m2s:.4f}'), [], None
             if s is None:
                 return u, dict(row0, status='not_converged', scale='', cap_ok='', solve_M2=m2s, solve_evals=ne, why='secant did not reach the target in 8 steps'), [], None
         top = max(eff_rates(q, s))
@@ -261,7 +268,7 @@ def main():
     if ARGS.identity:
         json.dump(dict(identity=ident, wall_s=round(time.time() - t0, 1)), open(f'{out}/identity.json', 'w'), indent=1, sort_keys=True)
         sys.exit(0 if all(ident.values()) else 1)
-    us = mine[ARGS.part]
+    us = [u for u in mine[ARGS.part] if u['key'] not in REDO] + ([u for u in allu if u['key'] in REDO] if ARGS.part == 3 else [])      # REDO: units that failed in part 0 (run 49089673046) on a trial scale above the cap; part 3 runs them
     if SMOKE:
         pick = lambda f: next(u for u in us + allu if f(u))
         us = [pick(lambda u: u['kind'] == 'asbuilt' and u['q']['sid'] == 'default'), pick(lambda u: u['kind'] == 'matched' and u['q']['family'] == 'flat' and u['sit'] == 'a'), pick(lambda u: u['kind'] == 'asbuilt' and u['q']['family'] == 'ramp')]
