@@ -1,6 +1,6 @@
 # 398: What funds the replaced taxes, by decade: the take, the corporate levy and the fund return
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1
@@ -46,7 +46,7 @@ Rules for the run of work: (1) If the next brief's Needs are not merged yet, sta
 - **Gotchas:** the sources identity is true by construction; the stock identity is the real check. Artifact download is blocked, so figures are from the logs. One seed.
 - **Resume:** none.
 - **Not run:** other seeds, the proactive council, any setting but run 8's.
-- **State:** review (NEEDS THE AUTHOR to read the answer on the premise; diff inside Touches)
+- **State:** done
 <!-- progress:end -->
 
 ## Change report

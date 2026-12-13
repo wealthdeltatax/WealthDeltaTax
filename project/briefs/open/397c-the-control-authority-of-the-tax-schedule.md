@@ -1,6 +1,6 @@
 # 397: The control authority of the tax schedule: tau_0, tau_m, k_ln, the curve family and the threshold
 
-- **Status:** review (S1; the grid waits for the guru's approval)
+- **Status:** ready; S1 merged (PR 179); the guru approved the grid, so S2 may start
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3
@@ -42,6 +42,9 @@ The two guru defaults above (the cap, the curve family); S1 asks if the code can
 The author is away; the guru merges only when the author asks, so do not wait for a merge. When this brief is finished (its PR open, its checks read, its progress block set to review), start the next brief on the list at once and keep going down the list:
 1. 400c council search (`project/briefs/open/400*`)
 Rules for the run of work: (1) If the next brief's Needs are not merged yet, stack: branch from your own open PR's branch, and say so in the PR; if the Need is another agent's, do the part of the next brief that does not need it (its S1 design note or reading), push it, and go to the one after. (2) Stop at any stage that says it stops for the author or the guru (a design note to be accepted, a grid to be approved, a ruling): push it, set the progress block to say what waits and for whom, and move to the next brief. (3) Poll your own runs to the end and read them (the author lifted the no-polling rule for this session for each agent). (4) Update every brief's progress block as you go; if all remaining briefs are blocked, write what blocks each in your last progress block and stop.
+
+## Guru approval of the grid (2026-12-13)
+Approved as in `results/schedule-authority/grid.md`, with the three choices it asks for: (1) three seeds a cell (20261118 to 20261120, 1,000 paths each), the same footing as 385c: about 4.6 hours in four parts of about 70 minutes, `[run]` part 0 first as the timing run, one part read before the next is dispatched; (2) the pace line (the 75% line) for the 12 axis cells, the default, the flat, the ramp and the matched version of each, both situations, the other cells at x 10 only; (3) the ramp top at 1,000 times the threshold and the flat levels 0.1, 0.2 and 0.3 as proposed. The 249c cap and the smooth curve family stand. Report the three failure axes in every cell. After the S2 report is merged-ready, go to 400c as in your plan.
 
 ## Implementation notes
 <!-- progress:start -->
