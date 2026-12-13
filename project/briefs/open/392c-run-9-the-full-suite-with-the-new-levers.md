@@ -1,8 +1,8 @@
 # 392: Run 9: the full suite with the council, the threshold paths and the three failure axes
 
-- **Status:** review; S1 the grid proposal is PR 189 (stops for the guru's approval); S2 waits for the briefs in Needs
+- **Status:** underway; grid approved by the guru 2026-12-13 (see the ruling); S2 waits for 389c S2 to merge and be read, and for the predictions
 - **Agent:** 4
-- **Needs:** 385c, 386c, 388c, 389c, ~391c, ~397c, ~398c
+- **Needs:** 389c, ~399c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-12 (after the 364c, 370c, 378c retirements)
@@ -41,6 +41,14 @@ Whether 386c and 391c land before the run or go in run 10: the author decides wh
 
 ## Next in this agent's plan (guru, 2026-12-12 night)
 This is the last brief on your list tonight. When it is finished (PR open, checks read, progress block set), wait on your runs by the Automated schedule in `AGENTS.md` (Modes) and read them, then write what you would do next in the progress block and stop.
+
+## Guru ruling on the grid proposal (2026-12-13)
+`results/headline/run9-grid-proposal.md` is approved with three changes. 391c, 397c and 399c have moved since it was written: 391c and 397c are merged, 399c S2 is PR 194.
+1. **Full proposal (2,077 weight), not the lean option.** The author wants the whole space; the new paces x 40, 50, 70 run at all four levies. Council arm at **N1 only** (364c's collapse held across N1 to N3). Set `SEC_PER_WEIGHT` to 90 with the plan test (the real rate is 22.5 s a weight).
+2. **Two labelled arms from merged work, added to the run:** (a) the 391c release (`replace` faster once a fund cap binds) under the proactive council, N1, both situations, x 10, 20 and 30, caps of 2 x and 5 x GDP beside the uncapped cell, 3 seeds x 1,000 paths (about 36 weight); (b) the 397c kept axes: from its control-authority table keep the cells that moved the breach share most (`k_ln` and the threshold; `tau_m` is not worth a cell) on the flat-0.1 and as-built curves, N1, both situations, x 10 and 20, at most 150 weight; list the cells in the S2 plan for me to read before dispatch. **No steps** (author).
+3. **A third arm, only if PR 194 has merged before part 0 is dispatched:** the 399c rate multiplier as a labelled arm at its report's reference setting, N1, both situations, x 10 and 20 and 30, at most 100 weight. If not merged, it is run 10 and the Needs `~399c` is dropped.
+Total about 2,400 weight, four parts of about 600 (about 3.75 hours each, under the 5.9 cap). One part first as the checkpoint, read, then the others.
+**Before part 0 is dispatched:** 389c S2 merged and read by the guru (the run starts from the rebased pack), and the guru's run 9 predictions section committed (each names its measure and axis). Build the job list and the plan test now; do not dispatch. The 20-year line is drawn from the output, as proposed.
 
 ## Implementation notes
 <!-- progress:start -->
