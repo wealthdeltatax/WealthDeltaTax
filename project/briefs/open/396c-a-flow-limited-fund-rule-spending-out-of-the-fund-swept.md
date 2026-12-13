@@ -42,7 +42,7 @@ This is the last brief on your list tonight. When it is finished (PR open, check
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** S1 accepted (rulings in design note section 9). S2 on branch `code/396-flow` (391c is merged; main merged in): `core/flow_rule.py`, waterfall hooks (replacement and planned draws, carry), council R1 (`flow_aware`), runner plumbing, levers `flow_cap`, `flow_cap_level`, `flow_cap_k` (register, provenance md and csv, smoke), `test_flow_rule.py` (identity with the rule off or a ceiling above every draw, with the council and the stock cap; forms by hand; carry; refunds never limited; R1), budget rows, tripwire re-pinned (levers_sha256 only), pace.md section.
-- **Next:** the first probe (49111089137) showed the draw is bimodal: path-max and started-year P90 are 30.958% of GDP (the full replaced revenue) in every cell, the mean of started years 6 to 16%; the placeholder gdp levels (0.5 to 2%) would bind in nearly every started year. A second probe with the spread (quantiles, path medians, year bands) sets the levels; then the matrix, then the report.
+- **Next:** the second probe (49113092576) shows the draw is zero for ~30 years, then 10 to 25% of GDP late (started-year P50 0 to 16, P75 8 to 30). gdp levels set at 5, 10 and 20% of GDP (about the started-year P40, P50 and P70 of the proactive cells). Matrix dispatched with these; then the report.
 - **Decisions:** the author's six rulings (design note section 9).
 - **Gotchas:** A flow cap creates breach years by construction. A pound unpaid for k years counts k times in `unmet` sums.
 - **Resume:** Mode: Automated. Read the PR's checks; then S3 when the author or guru gives the word.
