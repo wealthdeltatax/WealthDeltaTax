@@ -52,6 +52,7 @@ Take this after 403c (`project/briefs/open/403c*`). S1 stops for the author. If 
 - **Gotchas:** the stored bands close to 1e-3, not 1e-6 (six-digit storage). The mock opens each outcome axis on its worst tier, which is a choice (question 1). It does not yet mark the reference cell.
 - **Resume:** branch `code/374-explorer-design`; if agent 2 has no tokens for S2, agent 6 takes it after 405c.
 - **Not run:** the test (Actions only; its logic ran as a plain script and passed), the headless dashboard check, phone width, Firefox and Safari.
+- **Checks:** `standard-checks` green on PR 203 (run 151244027396, read; it includes `test_explorer_mock.py`).
 - **State:** review (S1 stops for the author)
 <!-- progress:end -->
 
