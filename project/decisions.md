@@ -2,6 +2,9 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-13 (396c retired: a flow ceiling does not help)
+- **396c:** a flow ceiling on the long reserve's draw does not take a failing council to a non-failing one in any cell (`results/flow-limited-fund/report.md`, run 49115515481, situations a and b, x 10, 20, 30, N1, 1,000 paths). It creates breach years by construction; with the proactive council every ceiling tested adds breach years (a x20: 0 to 1% without a ceiling, 60 to 77% with `share` 2 to 6%), and the 5 x GDP stock cap is not rescued by it. Reading the ceiling (R1) lowers severity and persistence but not ever-breach. `share` and `smooth` are the same rule in this model. The lever (`flow_cap`) stays in the model, off by default; no ceiling is chosen. It does not go into run 9.
+
 ## 2026-12-13 (405c retired, 399c S2 merged)
 - **405c:** the exact cell map of the ONS Round 8 workbook and its comparer are merged (PR 201); the corrected workbook is still unpublished, so `compare.py` waits for it. The map disagrees with OA notes 03 and 04 in places (listed in the map); the guru's reading of those goes to 402r.
 - **399c S2 merged (PR 194):** the rate multiplier is a lever (`rate_control`) and the council's third instrument; S3 (the study) now has its need met, because 397c is done. The rate default is the guru's to move after the 397c report (the report says which settings move the breach share).

@@ -1,6 +1,6 @@
 # 396: A flow-limited fund rule: a cap on what the fund pays out each year, beside the stock cap
 
-- **Status:** hold; after 391c is read (the stock cap comes first); a design decision for the author
+- **Status:** done; S1 PR 185, S2 PR 190, S3 PR 202 merged 2026-12-13
 - **Agent:** 5
 - **Needs:** 391c
 - **Length:** 3
@@ -47,5 +47,5 @@ This is the last brief on your list tonight. When it is finished (PR open, check
 - **Gotchas:** 389c (pack rebase) merged between the 391c data and this run, so the 391c report's numbers moved (a x10 unreactive 15.1, not 15.8; proactive with 5 x GDP 72.1, not 69.5); the 391c driver on main reproduces the new numbers. `share` and `smooth` give the same tiers. Retirement shares rise under the ceiling with R0 because the council is blind to it (cuts on an unpaying fund).
 - **Resume:** Mode: Automated. Nothing left to run for 396c.
 - **Not run:** nothing planned; a 364c re-run on the new pack was not done.
-- **State:** review (S3)
+- **State:** done
 <!-- progress:end -->
