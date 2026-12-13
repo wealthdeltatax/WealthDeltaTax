@@ -1,6 +1,6 @@
 # 391: A fund-size cap as a council rule: caps of 0.5, 1, 2, 3 and 5 x GDP against uncapped
 
-- **Status:** ready (the author ruled the release, 2026-12-12)
+- **Status:** done
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 3
@@ -52,5 +52,5 @@ Rules for the run of work: (1) If the next brief's Needs are not merged yet, sta
 - **Gotchas:** custom hooks that override `cap_cut(t, X)` still work (the new keyword is passed only for the GDP form).
 - **Resume:** none.
 - **Not run:** other levies and paces (x 5, 30; N2, N3); no `[run]`; no headline-size run.
-- **State:** review
+- **State:** done (PR 180)
 <!-- progress:end -->

@@ -1,6 +1,7 @@
 # Parameter provenance: a source, a date and a status for every number the model reads
 
 Brief 375c (K. Ogata with the guru, 2026-12-11), stages S1 to S3. A critic's "here is the right number" should be a one-line change: this table says, for each numeric input, what the value is, where the repo says it comes from, when, how wide the evidence is and what kind of evidence it is. **No value is changed by this table, and no model run was made.**
+**Generated (394c):** `python3 -I project/tools/build_parameter_provenance.py` rewrites this file and the csv from the register, `levers.json`, the pack manifest and the source tables of `model-specs/inputs.md`; the hand-kept columns (evidence kind, ledger and lever-register links, notes, the lever rows) are in `parameter-provenance-curated.csv`; a test fails when the committed files differ from the output.
 The sibling `parameter-provenance.csv` has the same rows with the full source text and a note column. A test (`tests/model/data/test_parameter_provenance.py`) fails if a parameter in a parameter file has no row, if a row has no parameter, if a value drifted from its file, or if a status is not one of the four.
 
 ## What this table is, and is not
@@ -11,7 +12,7 @@ The sibling `parameter-provenance.csv` has the same rows with the full source te
 
 Parameter files covered (the brief named `WDT_Params.toml`, which no longer exists; these are what the model reads now):
 1. `data/input-register/inputs.json`: the input register, one row per input (375).
-2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (50); the `*_note` fields and `pack_mappings` are text and mappings, not values.
+2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (51); the `*_note` fields and `pack_mappings` are text and mappings, not values.
 3. `data/country-packs/GBR/`: the country pack's data files, one row per file, with the manifest's source, date and licence (11 files). The numbers inside the CSVs are published data; they are not listed one by one.
 **Not covered:** numbers fixed in code (tolerances, phase counts, the `N_PHASE` 10, solver bounds) are in `model-specs/assumptions-ledger.md` where they scale or normalise something, and are otherwise not inventoried; `results/headline/` holds a driver, no parameter file; `model-specs/hand-picked-point-draft.md` is a draft of a point, not an input file.
 
@@ -31,9 +32,9 @@ Because "assumption" takes every (J) row, a (J) row that rests on a dataset (for
 | Kind | Rows | data | literature | assumption | not evidenced |
 |---|---|---|---|---|---|
 | register inputs | 375 | 132 | 75 | 156 | 12 |
-| levers | 50 | 0 | 0 | 25 | 25 |
+| levers | 51 | 0 | 0 | 26 | 25 |
 | pack files | 11 | 10 | 0 | 0 | 1 |
-| all | 436 | 142 | 75 | 181 | 38 |
+| all | 437 | 142 | 75 | 182 | 38 |
 
 Of the 375 register inputs, 78 cite no source: 66 are marked (J) (judgement, "assumption") and 12 are "not evidenced". 21 register rows have no single central value (text or list rows); their value cell is empty.
 
@@ -232,7 +233,7 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | I-M8f | Land value tax, revenue-neutral rate on land value, replacing council tax and stamp duty… | 1.28 | % of land value per year | 1.1 | 1.7 | S40 |  | literature |  |  |
 | I-M8g | Land value tax replacing business rates, static revenue change (M8) | -4 | £bn per year (negative is a loss) | -10 | -4 | S31 |  | literature |  |  |
 | I-D7a | Corporate levy yield, v2 (M1b) | 2.82 | % of GDP | 2.77 | 2.88 |  |  | assumption |  |  |
-| I-D7b | Corporation tax receipts retired by WDT, 2025-26 outturn (M1e) | 3.202 | % of GDP | 3.202 | 3.202 | ST12 |  | data |  |  |
+| I-D7b | Corporation tax receipts retired by WDT, 2025-26 outturn (M1e) | 3.202 | % of GDP | 3.202 | 3.202 | ST12 | 2026-12-12 | data |  |  |
 | I-D7c | Levy yield as a share of corporation tax retired (M1b against M1e) | 0.881 | ratio | 0.865 | 0.899 |  |  | not evidenced |  |  |
 | I-D7d | Corporation tax receipts, 2025-26 (cross-check on I-D7b) | 100.4 | £bn | 96.6 | 101.1 | S43 |  | literature |  |  |
 | I-D7e | Market capitalisation of UK-incorporated LSE-listed companies over GDP, start of path (co… | 84.1 | % of GDP | 63.6 | 175.3 |  |  | not evidenced | N14 | Corporate levy |
@@ -348,20 +349,20 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | I-T2d | Share of taxable investment income received by wealth decile 10 (014g 5) | 70 | % of total | 56 | 90 | ST10, ST8, ST9 | 2026-11-17 | assumption |  |  |
 | I-T2e | Income tax on investment income in wealth decile 10 as % of its net financial wealth (014… | 2.36 | % a year | 1.68 | 3.42 | ST9, ST10, ST1 | 2026-11-17 | assumption |  |  |
 | I-T2f | Concentration of dividends in very high incomes (014g 5, nearest evidence) | 76.2 | % of property, interest, dividend and o… | 76.2 | 76.2 | ST9 | 2026-11-17 | literature |  |  |
-| I-T3a | Receipts, Income tax (gross of tax credits), 2025-26 outturn (389c; 014g 10 before) | 10.726 | % of GDP | 10.726 | 10.726 | ST12 |  | data |  |  |
+| I-T3a | Receipts, Income tax (gross of tax credits), 2025-26 outturn (389c; 014g 10 before) | 10.726 | % of GDP | 10.726 | 10.726 | ST12 | 2026-12-12 | data |  |  |
 | I-T3b | Receipts, of which pay as you earn, central 2025-26 (014g 10; reads the sheet cell behind… | 8.83 | % of GDP | 8.83 | 8.88 | ST5 |  | data |  |  |
 | I-T3c | Receipts, of which self assessment, central 2025-26 (014g 10; reads the sheet cell behind… | 1.97 | % of GDP | 1.91 | 2.04 | ST5 |  | data |  |  |
-| I-T3d | Receipts, National insurance contributions, 2025-26 outturn (389c; 014g 10 before) | 6.658 | % of GDP | 6.658 | 6.658 | ST12 |  | data |  |  |
-| I-T3e | Receipts, Value added tax, 2025-26 outturn (389c; 014g 10 before) | 5.873 | % of GDP | 5.873 | 5.873 | ST12 |  | data |  |  |
-| I-T3f | Receipts, Corporation tax, 2025-26 outturn (389c; 014g 10 before) | 3.202 | % of GDP | 3.202 | 3.202 | ST12 |  | data |  |  |
+| I-T3d | Receipts, National insurance contributions, 2025-26 outturn (389c; 014g 10 before) | 6.658 | % of GDP | 6.658 | 6.658 | ST12 | 2026-12-12 | data |  |  |
+| I-T3e | Receipts, Value added tax, 2025-26 outturn (389c; 014g 10 before) | 5.873 | % of GDP | 5.873 | 5.873 | ST12 | 2026-12-12 | data |  |  |
+| I-T3f | Receipts, Corporation tax, 2025-26 outturn (389c; 014g 10 before) | 3.202 | % of GDP | 3.202 | 3.202 | ST12 | 2026-12-12 | data |  |  |
 | I-T3g | Receipts, Fuel duties, central 2025-26 (014g 10; reads the sheet cell behind M1e) | 0.95 | % of GDP | 1 | 0.91 | ST5 |  | data |  |  |
-| I-T3h | Receipts, Capital gains tax, 2025-26 outturn (389c; 014g 10 before) | 0.792 | % of GDP | 0.792 | 0.792 | ST12 |  | data |  |  |
-| I-T3i | Receipts, Inheritance tax, 2025-26 outturn (389c; 014g 10 before) | 0.277 | % of GDP | 0.277 | 0.277 | ST12 |  | data |  |  |
-| I-T3j | Receipts, Stamp duties (all), 2025-26 outturn (389c; 014g 10 before) | 0.694 | % of GDP | 0.694 | 0.694 | ST12 |  | data |  |  |
-| I-T3k | Receipts, of which property transactions, 2025-26 outturn (389c; 014g 10 before) | 0.541 | % of GDP | 0.541 | 0.541 | ST12 |  | data |  |  |
-| I-T3l | Receipts, of which stamp taxes on shares, 2025-26 outturn (389c; 014g 10 before) | 0.153 | % of GDP | 0.153 | 0.153 | ST12 |  | data |  |  |
-| I-T3m | Receipts, Business rates, 2025-26 outturn (389c; 014g 10 before) | 1.094 | % of GDP | 1.094 | 1.094 | ST12 |  | data |  |  |
-| I-T3n | Receipts, Council tax, 2025-26 outturn (389c; 014g 10 before) | 1.642 | % of GDP | 1.642 | 1.642 | ST12 |  | data |  |  |
+| I-T3h | Receipts, Capital gains tax, 2025-26 outturn (389c; 014g 10 before) | 0.792 | % of GDP | 0.792 | 0.792 | ST12 | 2026-12-12 | data |  |  |
+| I-T3i | Receipts, Inheritance tax, 2025-26 outturn (389c; 014g 10 before) | 0.277 | % of GDP | 0.277 | 0.277 | ST12 | 2026-12-12 | data |  |  |
+| I-T3j | Receipts, Stamp duties (all), 2025-26 outturn (389c; 014g 10 before) | 0.694 | % of GDP | 0.694 | 0.694 | ST12 | 2026-12-12 | data |  |  |
+| I-T3k | Receipts, of which property transactions, 2025-26 outturn (389c; 014g 10 before) | 0.541 | % of GDP | 0.541 | 0.541 | ST12 | 2026-12-12 | data |  |  |
+| I-T3l | Receipts, of which stamp taxes on shares, 2025-26 outturn (389c; 014g 10 before) | 0.153 | % of GDP | 0.153 | 0.153 | ST12 | 2026-12-12 | data |  |  |
+| I-T3m | Receipts, Business rates, 2025-26 outturn (389c; 014g 10 before) | 1.094 | % of GDP | 1.094 | 1.094 | ST12 | 2026-12-12 | data |  |  |
+| I-T3n | Receipts, Council tax, 2025-26 outturn (389c; 014g 10 before) | 1.642 | % of GDP | 1.642 | 1.642 | ST12 | 2026-12-12 | data |  |  |
 | I-T3o | Receipts, Total HMRC receipts, central 2025-26 (014g 10; reads the sheet cell behind M1e) | 31.61 | % of GDP | 31.54 | 31.9 | ST5 |  | data |  |  |
 | I-T3p | Receipts, Total current receipts, central 2025-26 (014g 10; reads the sheet cell behind M… | 41.2 | % of GDP | 41.36 | 41.54 | ST5 |  | data |  |  |
 | I-T3q | VAT standard rate, 2026-27 (M9, OM1: VAT lost when payers leave) | 20 | % | 20 | 20 | ST11 | 2026-11-20 | literature |  |  |
@@ -529,7 +530,7 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.cap_release | Fund cap `fund_cap`, `cap_release` | replace |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund cap `fund_cap`, `cap_release` |
 | levers.reserve_unit_gdp | Fund reserves | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund reserves |
 | levers.l_bound | Fund reserves | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund reserves |
-| levers.council_control | Proactive council `council_control` | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Proactive council `council_control`… |
+| levers.council_control | Proactive council control | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Proactive council `council_control` |
 | levers.promise_k | Refund promise floor `promise_cover` (with `promise_fall`, `promise_k`) | 1 |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund promise floor `promise_cover` (with `promise_fall`,… |
 | levers.promise_regime | Promise regime `promise_regime` (with `promise_ceiling`, `promise_q`, `promise_cap_form`,… | rule |  |  |  | model-specs/lever-register.md |  | assumption |  | Promise regime `promise_regime` (with `promise_ceiling`, `p… |
 | levers.promise_ceiling | Promise regime `promise_regime` (with `promise_ceiling`, `promise_q`, `promise_cap_form`,… | unlimited |  |  |  | model-specs/lever-register.md |  | assumption |  | Promise regime `promise_regime` (with `promise_ceiling`, `p… |
@@ -560,7 +561,7 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | pack.GBR.decile_composition.csv | dataset `decile_composition`, 40 rows, licence cite-only, vintage WAS Round 8 | 40 | rows |  |  | data/country-packs/GBR/manifest.json | 2026-11-22 | data |  |  |
 | pack.GBR.household_incidence.csv | dataset `household_incidence`, 56 rows, licence ogl-v3, vintage ETB FYE 2024 | 56 | rows |  |  | data/country-packs/GBR/manifest.json | 2026-11-17 | data |  |  |
 | pack.GBR.public_expenditure.csv | dataset `public_expenditure`, 1 rows, licence cite-only, vintage JST R6 | 1 | rows |  |  | data/country-packs/GBR/manifest.json | 2026-09-30 | data |  |  |
-| pack.GBR.receipts.csv | dataset `receipts`, 16 rows, licence cite-only, vintage EFO March 2023 | 16 | rows |  |  | data/country-packs/GBR/manifest.json | 2026-11-15 | data |  |  |
+| pack.GBR.receipts.csv | dataset `receipts`, 16 rows, licence cite-only, vintage OBR EFO October 2026 (outturn); E… | 16 | rows |  |  | data/country-packs/GBR/manifest.json | 2026-11-15 | data |  |  |
 | pack.GBR.returns.csv | dataset `returns`, 150 rows, licence cite-only, vintage JST R6 | 150 | rows |  |  | data/country-packs/GBR/manifest.json | 2026-09-30 | data |  |  |
 | pack.GBR.source/jst_r6.json | file in the pack not listed in manifest.json |  |  |  |  |  |  | not evidenced |  |  |
 | pack.GBR.tax_rules.csv | dataset `tax_rules`, 0 rows, licence unverified, vintage none | 0 | rows |  |  | data/country-packs/GBR/manifest.json | 2026-11-21 | data |  |  |
