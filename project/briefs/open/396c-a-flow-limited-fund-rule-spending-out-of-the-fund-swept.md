@@ -1,8 +1,8 @@
 # 396: A flow-limited fund rule: a cap on what the fund pays out each year, beside the stock cap
 
-- **Status:** hold; after 391c is read (the stock cap comes first); a design decision for the author
+- **Status:** underway: S1 merged (PR 185); S2 is PR 190 in checks
 - **Agent:** 5
-- **Needs:** 391c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** After 391c: which flow rule, if any, to build (a share of the fund, a share of GDP, or a smoothed average); whether it replaces or sits beside the council runway signal
 - **Author/date:** K. Ogata with the guru, 2026-12-12 (after the 364c, 370c, 378c retirements)

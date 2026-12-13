@@ -1,6 +1,6 @@
 # 394: The provenance table: a committed generator, the sourceless rows, and the not-evidenced rows ranked by what they move
 
-- **Status:** underway: S1 pushed
+- **Status:** underway: S1 merged (PR 187); S2 next
 - **Agent:** 4
 - **Needs:** ~389c
 - **Length:** 2

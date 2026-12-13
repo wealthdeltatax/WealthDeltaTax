@@ -1,6 +1,6 @@
 # 401: A fund return that falls with the fund's size against the asset base
 
-- **Status:** ready; 395r and 398c are done and merged
+- **Status:** review; the change is PR 191 on main's base (PR 188 landed on the wrong branch); checks running
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2

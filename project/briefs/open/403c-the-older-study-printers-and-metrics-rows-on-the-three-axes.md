@@ -2,7 +2,7 @@
 
 - **Status:** ready
 - **Agent:** 2
-- **Needs:** none
+- **Needs:** ~401c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-12 (after the 364c, 370c, 378c retirements)

@@ -1,8 +1,8 @@
 # 399: The multi-instrument proactive council: pace, threshold and a rate multiplier managed together
 
-- **Status:** ready for S1 and S2 (S2 starts now); S3 waits for the 397c report
+- **Status:** ready; S1 merged (PR 182 is 400c's; this brief's note is accepted); S2 starts now, S3 waits for the 397c report
 - **Agent:** 6
-- **Needs:** ~397c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-12 (after the 364c, 370c, 378c retirements)
