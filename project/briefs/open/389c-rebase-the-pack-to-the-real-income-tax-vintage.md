@@ -52,7 +52,7 @@ Findings to use (395r): the model's ST5 shares cite a February 2023 OBR forecast
 - **Gotchas:** the pack's receipts now carry two bases for 2025-26; `pack._one` merges them when no basis is asked for and refuses a line present in two bases. The legacy digest moved (the retired-tax receipts feed it) and was recaptured once with `test_legacy_digest.py --capture` under the brief's re-pin instruction; the guru confirms this was the author's word (113c). The household evaluation hashes in the tripwire did not move. The tripwire baseline was written twice (the second time after adding source id ST12 to the register, which changed only the inputs.json hash); the first `standard-checks` run (49031957389) failed on the stale provenance table and the stale outputs fixture, both regenerated.
 - **Resume:** none.
 - **Not run:** no study; the test suites (CI only).
-- **State:** S1 pushed; `standard-checks` started, not read.
+- **State:** S1 pushed (PR 178); `standard-checks` green on run 49034808846 (after two red runs, 49031957389 and 49032454692, fixed). Awaiting the guru: confirm the six basis and the two edited tests; then S2.
 <!-- progress:end -->
 
 
