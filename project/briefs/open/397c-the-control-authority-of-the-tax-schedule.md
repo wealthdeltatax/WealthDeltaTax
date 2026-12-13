@@ -1,6 +1,6 @@
 # 397: The control authority of the tax schedule: tau_0, tau_m, k_ln, the curve family and the threshold
 
-- **Status:** ready; S1 merged (PR 179); the guru approved the grid, so S2 may start
+- **Status:** underway; S1 merged (PR 179); S2 started
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3
@@ -48,13 +48,13 @@ Approved as in `results/schedule-authority/grid.md`, with the three choices it a
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1: `knots_function` (`core/schedule.py`) and the one runner line, tests S6 to S9, driver `results/schedule-authority/run.py` (172 units), caller `.github/workflows/schedule-authority.yml`, `results/schedule-authority/grid.md`. Smoke run 49031876799 (green) and identity run 49032062114 (green; read: default equals 288c's cell, flat knots equal the logistic with tau_m = tau_0, M2 over 60 years equals the full horizon; all true at 1,000 paths). PR 179.
-- **Next:** the guru approves or changes the grid (grid.md, "For the guru to decide": seeds, the 75% line per cell, ramp and flat levels); then S2 (`[run]` part 0 first as the timing run, then `[run-rest]`), `results/schedule-authority/report.md`.
-- **Decisions:** the stored 294c solves are not needed (the council core takes `spec`); pace x is not re-solved per cell (x 10; the 75% line is an option in grid.md); the curve family is a driver setting, not a lever (levers.json, tripwire, architecture rows untouched).
-- **Gotchas:** nothing was run locally (AGENTS.md); `runner.py` is 491 of 492 lines, so the knots switch replaced the one line. `standard-checks` on PR 179 (run 49032346700): read, green.
-- **Resume:** branch `code/397-schedule-authority`; after the approval edit `units()` and `--list` the plan, then push with `[run]`.
-- **Not run:** S2.
-- **State:** review (S1 waits for the guru's approval of the grid)
+- **Done:** S1 merged (PR 179). S2 driver changed to the guru's rulings: three seeds (20261118 to 20261120, 1,000 paths each, pooled), the 75% pace line for the default, the axis cells, the flat 0.2, the ramp and the matched version of each (both situations), x 10 for the rest; the three failure axes in every cell. Plan weights: about 610 in all (about 4.2 hours at three workers, four parts of about an hour).
+- **Next:** read the smoke (`[smoke]` push, started, not read); then `[run]` part 0 as the timing run; read it; then dispatch parts 1 to 3 one at a time (`[run-rest]` is for when the guru allows), assemble `cells.csv`, write `results/schedule-authority/report.md` (control-authority table: per axis the range of M2, relief and replacement time, where it saturates; the three failure axes; the cap failures listed), change report.
+- **Decisions:** the pace line is read on 200 paths of the first seed (success = breach share at most 25%).
+- **Gotchas:** nothing is run locally; part 0's timing decides whether four parts fit the 355-minute cap.
+- **Resume:** Mode: Manual. Branch `code/397-schedule-authority-s2`.
+- **Not run:** the smoke and every S2 part.
+- **State:** underway (S2)
 <!-- progress:end -->
 
 ## Change report (S1)

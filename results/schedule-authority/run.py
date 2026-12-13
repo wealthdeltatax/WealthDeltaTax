@@ -1,6 +1,6 @@
 """397c: the control authority of the tax schedule. READ-ONLY on 288c's driver: every cell is 288c's own `cell()` and `run_cell()` (results/headline/run.py, through 385c's driver, imported, not changed), with the schedule of the
 household arm changed through the `spec` the council core already takes (`council_two.core(..., spec=)`), so the schedule levers need no stored solve: the pace x is an input of a cell and the schedule enters the receipts M1a, the refunds and the payers.
-The settings are run 8's (288c): situations a and b, the unreactive council, the tranche levy N1, fund A2 s 6 cap off, horizon 300, every effect 0; one seed (20261118) of 1,000 paths a cell; x 10 (the reference).
+The settings are run 8's (288c): situations a and b, the unreactive council, the tranche levy N1, fund A2 s 6 cap off, horizon 300, every effect 0; three seeds (20261118 to 20261120) of 1,000 paths a cell, pooled; x 10 (the reference), and for the curves the guru named (the default, the axis cells, the flat 0.2, the ramp, and the matched version of each) 294c's 75% line: the largest x of 5, 10, 20, 30, 40, 60 with at most 25% of 200 paths breaching.
 A curve is one of: `logistic_ln` (tau_0, tau_m, k_ln, as run 8), or a curve by KNOTS (core/schedule.py `knots_function`: a rate at each multiple of the threshold, straight lines in ln(W / W_min), no steps): flat (one rate), ramp (tau_0 at the threshold rising
 in ln W to tau_m at 1,000 times the threshold). The threshold is the end threshold of 385c (ratio = pounds / 300,000: 75k 0.25, 150k 0.5, 300k 1.0), fixed.
 Units: kind `asbuilt` (the curve as written) and kind `matched` (the same curve scaled by s, tau_0 and tau_m x s, or every knot rate x s, so that the wealth-tax equivalent M2 is the target 1.0 or 1.5 % of wealth a year: s solved by secant on 200 paths over 60 years
@@ -33,6 +33,9 @@ from model_v3.core import burden as bd
 
 SMOKE = ARGS.smoke
 SEED = 20261118
+SEEDS = (SEED,) if SMOKE else (20261118, 20261119, 20261120)           # a cell pools three seeds of 1,000 paths (the guru, 2026-12-13); the solves use the first seed, 200 paths
+XGRID = (5.0, 10.0, 20.0, 30.0, 40.0, 60.0)                            # the pace line: the largest x here with the breach share at most 25% (success at least 75%, 294c's line), on 200 paths of the first seed
+LINE_SUCCESS = 0.75
 CELL_N = 50 if SMOKE else 1000
 SOLVE_N, SOLVE_H = (50 if SMOKE else 200), (30 if SMOKE else 60)
 X = 10.0
@@ -41,7 +44,7 @@ TARGETS = (1.0, 1.5)                                                   # M2, % o
 TOL_M2 = 1e-3                                                          # relative
 RAMP_TOP = 1000.0                                                      # multiples of the threshold at which the ramp reaches tau_m
 TAU0, TAUM, K_LN, END = 0.04, 0.9, 1.0, 150_000                        # the default: run 8's schedule (levers.json axes; `council_two`'s 217c schedule)
-tg.SEEDS3 = (SEED,)                                                    # cell_row writes `seeds` from it
+tg.SEEDS3 = SEEDS                                                    # cell_row writes `seeds` from it
 CAP = 1.0 + 1e-12
 SCHED = {}                                                             # the schedule the next cores run with (set per unit, in the process that runs it)
 _core0 = hr.cs.ct.core
@@ -83,18 +86,19 @@ def eff_rates(q, s=1.0):
     return [s * r for _, r in q['knots']] if q['knots'] else [s * q['tau_m']]
 
 
-def unit(q, sit, kind, target=None):
+def unit(q, sit, kind, target=None, line=False):
     flat_matched = q['family'] == 'flat'
     key = f"{kind}|{sit}|{q['sid']}" + (f'|M2_{target:g}' if target else '')
-    return dict(sit=sit, q=q, kind=kind, target=target, key=key, weight=1.25 if kind == 'matched' else 1.0, flat_matched=flat_matched)
+    return dict(sit=sit, q=q, kind=kind, target=target, line=line, key=key, weight=(0.25 if kind == 'matched' else 0.0) + len(SEEDS) + (0.8 if line else 0.0), flat_matched=flat_matched)
 
 
 def units():
     u, sh = [], shapes()
+    on = lambda q: q['sid'] in ('default', 'ramp', 'flat_0.2') or q['sid'].split('_')[0] in ('tau0', 'taum', 'k', 'end')       # the pace line: the default, the axis cells, the flat, the ramp, and the matched version of each (the guru, 2026-12-13)
     for sit in 'ab':
-        u += [unit(q, sit, 'asbuilt') for q in sh]
+        u += [unit(q, sit, 'asbuilt', line=on(q)) for q in sh]
         matched = [q for q in sh if q['family'] != 'flat'] + [next(q for q in sh if q['sid'] == 'flat_0.2')]          # the flat curves are one shape after scaling: one of them is matched
-        u += [unit(q, sit, 'matched', t) for q in matched for t in TARGETS]
+        u += [unit(q, sit, 'matched', t, line=on(q)) for q in matched for t in TARGETS]
     return u
 
 
@@ -107,19 +111,22 @@ def set_sched(q, s=1.0):
         SCHED.pop('knots', None)
 
 
+def m2_paths(raw):
+    """M2 (overall and by band) of the paths that are ok, as arrays."""
+    return {k: np.asarray(v)[np.asarray(raw.ok, dtype=bool)] for k, v in bd.m2(raw.fl, raw.lo['short'], raw.hi['short']).items()}
+
+
 def m2_of(raw):
-    m2 = bd.m2(raw.fl, raw.lo['short'], raw.hi['short'])
-    gate = lambda v: float(np.nanmean(np.where(raw.ok, v, np.nan)))
-    return {k: gate(v) for k, v in m2.items()}
+    return {k: float(np.mean(v)) for k, v in m2_paths(raw).items()}
 
 
-def run_chunk(q, s, sit, a, b, seed=SEED, H=None):
+def run_chunk(q, s, sit, a, b, seed=SEED, H=None, x=X):
     set_sched(q, s)
     old = hr.H
     if H:
         hr.H = H
     try:
-        c = hr.cell(sit, x=X, levy='N1', end=float(q['end']), thr=None)
+        c = hr.cell(sit, x=x, levy='N1', end=float(q['end']), thr=None)
         return (c,) + hr.run_cell(c, seed, a, b)
     finally:
         hr.H = old
@@ -149,6 +156,23 @@ def solve_s(q, sit, target):
     return None, m1, len(ev)
 
 
+def pace_line(q, s, sit):
+    """294c's 75% line for this curve: the largest x of XGRID whose breach share is at most 25% (200 paths, first seed, full horizon); the six and nine medians and the failure at that x. x_line 0 if even the smallest fails."""
+    best, last = None, None
+    for xv in XGRID:
+        c, raw, hk, ctx0, th2, xs = run_chunk(q, s, sit, 0, SOLVE_N, x=xv)
+        ex = hr.extract(c, raw, hk, ctx0, th2, full=False)
+        feats = tg.path_features(raw, hk, ex)
+        r = tg.cell_row(dict(block='S', sit=sit, x=xv, levy='N1', end=q['end'], start=None, n=None, shape='', kind='point', path=q['sid']), c, feats, xs, 0.0)
+        del raw, hk, ex
+        last = r
+        if r['breach_pct'] / 100.0 > 1.0 - LINE_SUCCESS:
+            break
+        best = (xv, r)
+    xv, r = best if best else (0.0, last)
+    return dict(x_line=xv, line_breach_pct=r['breach_pct'], line_six_median=r.get('six_median', ''), line_nine_median=r.get('nine_median', ''), line_S4_pct=r.get('sev_S4_20plus_pct', ''), line_P4_pct=r.get('per_P4_100plus_pct', ''), line_R4_pct=r.get('run_R4_under5_pct', ''))
+
+
 def job(u):
     t0 = time.time()
     q, sit = u['q'], u['sit']
@@ -163,20 +187,25 @@ def job(u):
         row0.update(scale=s, max_rate=top, cap_ok=int(top <= CAP), solve_M2=m2s if m2s is not None else '', solve_evals=ne)
         if top > CAP:                                                    # the 249c cap fails: listed with its reason, not run
             return u, dict(row0, status='cap_fails', why=f'effective marginal rate {top:.4f} above 1.0 (249c)'), [], None
-        c, raw, hk, ctx0, th2, xs = run_chunk(q, s, sit, 0, CELL_N)
-        ex = hr.extract(c, raw, hk, ctx0, th2, full=False)
-        feats = [tg.path_features(raw, hk, ex)]
-        m2 = m2_of(raw)
-        r = raw.r
-        T = np.asarray(r['relief']).shape[0]
-        at = lambda a, y: float(np.median(np.asarray(a)[min(y, T) - 1]))
-        extra = dict(M2=m2['overall'], **{f'M2_{k}': v for k, v in m2.items() if k != 'overall'}, **{f'relief_y{y}_pct_gdp_median': at(r['relief'], y) for y in (10, 30, 100)}, **{f'retired_y{y}_pct_gdp_median': at(r['M1d'], y) for y in (30, 100)},
-                     **{f'M1a_y{y}_pct_gdp_median': at(r['M1a'], y) for y in (10, 30)})
+        feats, m2l, rel = [], [], {}
+        for sd in SEEDS:                                                 # three seeds of 1,000 paths, pooled; one at a time to keep the memory of one chunk
+            c, raw, hk, ctx0, th2, xs = run_chunk(q, s, sit, 0, CELL_N, seed=sd)
+            ex = hr.extract(c, raw, hk, ctx0, th2, full=False)
+            feats.append(tg.path_features(raw, hk, ex))
+            m2l.append(m2_paths(raw))
+            T = np.asarray(raw.r['relief']).shape[0]
+            for nm, ys in (('relief', (10, 30, 100)), ('M1d', (30, 100)), ('M1a', (10, 30))):
+                for y in ys:
+                    rel.setdefault((nm, y), []).append(np.asarray(raw.r[nm])[min(y, T) - 1])
+            del raw, hk, ex
+        m2 = {k: float(np.mean(np.concatenate([d[k] for d in m2l]))) for k in m2l[0]}
+        extra = dict(M2=m2['overall'], **{f'M2_{k}': v for k, v in m2.items() if k != 'overall'}, **{f'{"retired" if nm == "M1d" else nm}_y{y}_pct_gdp_median'.replace('relief_y', 'relief_y'): float(np.median(np.concatenate(v))) for (nm, y), v in rel.items()})
         cat = {k: np.concatenate([f[k] for f in feats]) for k in feats[0]}
         uu = dict(block='S', sit=sit, x=X, levy='N1', end=q['end'], start=None, n=None, shape='', kind='grid', path=q['sid'])
         row = tg.cell_row(uu, c, cat, xs, time.time() - t0)
         drop = ('block', 'path', 'shape', 'start_gbp', 'years', 'kind', 'x_solved', 'situation', 'x', 'levy', 'end_gbp')
-        return u, dict(row0, status='ok', why='', **{k: v for k, v in row.items() if k not in drop}, **extra), [], None
+        line = pace_line(q, s, sit) if u['line'] else {}
+        return u, dict(row0, status='ok', why='', **{k: v for k, v in row.items() if k not in drop}, **extra, **line), [], None
     except Exception as e:
         import traceback
         print('FAILED', u['key'], repr(e)[:300], flush=True)
