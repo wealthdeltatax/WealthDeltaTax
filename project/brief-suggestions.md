@@ -480,3 +480,6 @@ Entry format, newest at the bottom:
 
 ## 2026-12-13 (code, 397c S2): the household account closure tolerance fails on a flat 0.1 rate
 `model/model_v3/core/household.py` line 88 raises 'the account does not close' when the gap exceeds 1e-9 relative to the balance. In 397c's as-built flat 0.1 cell in situation b (run 49103537959, part 2) one path of the 3,000 had a gap of 1.3e-9 at a large balance, so the whole cell is missing. Suggested: a guru decision whether to loosen the relative tolerance (295c did it once) or to write the failing path out instead of stopping the cell. Not changed here (outside 397c's Touches). Suggested lane: code.
+
+## 2026-12-13 (code, 406w S1): the results index has no row for 21 study folders
+`results/INDEX.md` stops short of the newer studies (for example `fund-size`, `proactive-council`, `fund-cap-council`, `return-size`, `schedule-authority`, `threshold-grid`, `funding-decomposition`, `failure-archetypes`, `wealth-reconcile`); its rows are not generated. Suggested: add the rows, or generate the table. Suggested lane: code.

@@ -1,6 +1,6 @@
 # 405: The exact cell map of the Round 8 wealth workbook and a before-and-after comparer
 
-- **Status:** ready
+- **Status:** review
 - **Agent:** 6
 - **Needs:** ~399c
 - **Length:** 1
@@ -35,11 +35,17 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
+- **Done:** `results/round8-correction/compare.py`, `map.md` and `tests/project/test_round8_compare.py`. 58 rows mapped to exact cells; every derived and interpolated row reproduces the register within rounding except I-D4c (90.86 against 91.5). Comparer on the held workbook against itself: 0 of 58 move; on a copy with Table 2.2 D10 total +1 percent the edit is found.
+- **Next:** the guru reads map.md (the disagreements with OA-03 and -04, and the exposure scale); when ONS publishes the corrected workbook, run `compare.py` on it.
+- **Decisions:** the period column is found by its row-3 header; rows with only a denominator in the workbook are reported as `denominator`; the decile bounds and the I-D4e add-on are constants named in the script, not workbook cells.
+- **Gotchas:** I-D9a to d come from Table 2.6 through a fitted model (OA-03 said no cell); I-D4c's threshold fit is not in the held files; Table 2.6's column is I.
 - **Resume:** none.
-- **Not run:** everything.
-- **State:** not started
+- **Not run:** nothing on Actions (reading and arithmetic only); no model file touched.
+- **State:** done
 <!-- progress:end -->
+
+## Change report
+- **What changed:** new folder `results/round8-correction/` (`compare.py`, `map.md`) and `tests/project/test_round8_compare.py`; this brief. No model file, register row or lever.
+- **Result:** every exposed row has its cells in `map.md`, kind marked reported, derived, interpolated, denominator, modelled or none. The held workbook reproduces I-D4a, I-D9e to n, I-W5a and e, I-W6a to g, I-W5b, I-T4 and I-T6 within rounding. 0.1 percent in total wealth moves I-D4a by 0.0061 x GDP, the 5.65 base by 0.0057, and every fund-over-base read by minus 0.1 percent of itself.
+- **Not done:** the correction's size is not guessed; I-D4c is only reproduced to 0.7 points; the Table 2.6 income rows report the largest cell change, not a recomputed income.
+- **Risks:** the decile bounds and I-D4e are constants outside the workbook; a corrected workbook that restructures sheets would need the row numbers re-read.
