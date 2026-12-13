@@ -23,7 +23,7 @@ def setting(levers):
     num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
     if f not in FORMS or not (num(lv) and lv > 0) or not (isinstance(k, int) and not isinstance(k, bool) and k >= 1):
         raise ValueError(f'flow_cap is off or one of {FORMS}; flow_cap_level a percent above 0; flow_cap_k a whole number from 1: {f!r}, {lv!r}, {k!r}')
-    return dict(form=f, level=float(lv) / 100.0, k=int(k))
+    return dict(form=f, k=int(k), level=float(lv) / 100.0)
 
 
 def ceiling(fl, t, L, gdp_t, hist):
