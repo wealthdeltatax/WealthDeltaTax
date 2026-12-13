@@ -46,6 +46,7 @@ After S3: 374c S2 when the author has ruled on the explorer design (PR 203).
 - **Gotchas:** the 375c test (`tests/model/data/test_parameter_provenance.py`) used to fail on a branch that added a lever until the table was re-appended; it now reads generated rows, so the "no value has drifted from its file" test is true by construction and the generator itself is what checks the files. `provenance.yml` needs the Actions app as a bypass actor on main (the lane-plan workflow already relies on it).
 - **Resume:** branch `code/407-generated-files`; S2 and S3 as in the stages.
 - **Not run:** pytest and `standard-checks` (Actions); the two-branch merge test of the acceptance criteria (S2 and S3 first); `provenance.yml` on main. Locally: `check_agent_docs.py` and `build_lane_plan.py --check` (exit 0).
+- **Checks:** `standard-checks` green on PR 208 (run 151257412531, read). It runs the changed lane-plan, provenance-generator and 375c tests.
 - **State:** review (S1 stops for the guru at the tripwire proposal)
 <!-- progress:end -->
 
