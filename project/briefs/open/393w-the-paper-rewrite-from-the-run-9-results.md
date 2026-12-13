@@ -2,7 +2,7 @@
 
 - **Status:** ready for S1 only (the claim list); S2 waits for run 9
 - **Agent:** 3
-- **Needs:** 392c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-12 (after the 364c, 370c, 378c retirements)

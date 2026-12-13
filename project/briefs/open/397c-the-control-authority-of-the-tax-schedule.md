@@ -1,6 +1,6 @@
 # 397: The control authority of the tax schedule: tau_0, tau_m, k_ln, the curve family and the threshold
 
-- **Status:** ready; S1 merged (PR 179); the guru approved the grid, so S2 may start
+- **Status:** underway: S1 merged (PR 179); S2 is PR 186, parts 1, 3, 4 green and part 2 to rerun (agent 3)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3

@@ -1,6 +1,6 @@
 # 389: Rebase the pack to the real income-tax series (30.958% of GDP) before run 9
 
-- **Status:** underway: S1 pushed
+- **Status:** underway: S1 merged (PR 178); S2 the check run is going (run 49103799839)
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3

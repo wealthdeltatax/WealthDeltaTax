@@ -1,6 +1,6 @@
 # 392: Run 9: the full suite with the council, the threshold paths and the three failure axes
 
-- **Status:** hold; waits for the briefs in Needs and the guru writing the predictions
+- **Status:** review; S1 the grid proposal is PR 189 (stops for the guru's approval); S2 waits for the briefs in Needs
 - **Agent:** 4
 - **Needs:** 385c, 386c, 388c, 389c, ~391c, ~397c, ~398c
 - **Length:** 3

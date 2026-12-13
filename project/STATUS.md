@@ -10,11 +10,11 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 401c (A fund return that falls with the fund's s…) | 403c |
+| Agent 2 | 401c (A fund return that falls with the fund's s…) | 403c, then 374c |
 | Agent 3 | 397c (The control authority of the tax schedule) | 393w, then 400c |
 | Agent 4 | 389c (Rebase the pack to the real income-tax ser…) | 394c, then 392c |
-| Agent 5 | 404c (The pack lines still at the old forecast) | 396c |
-| Agent 6 | 405c (The exact cell map of the Round 8 wealth w…) | 399c |
+| Agent 5 | 396c (A flow-limited fund rule) | 404c |
+| Agent 6 | 399c (The multi-instrument proactive council) | 405c |
 | OpenAI agent (notes only) | 402r (The ONS Round 8 correction of 3 December 2…) |  |
 <!-- agents:end -->
 
