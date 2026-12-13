@@ -13,6 +13,7 @@ EXPECT = dict(map=db.read_csv(db.FILES['map']), fund=db.read_csv(db.FILES['fund'
 DIFFS, _ = db.sizes(json.load(open(os.path.join(db.ROOT, db.FILES['sizes']))))
 EXPECT.update(comp=db.read_csv(db.FILES['comp']), fan=db.read_csv(db.FILES['fan']), rib=db.read_csv(db.FILES['rib']), cmpc=db.read_csv(db.FILES['cmpc']), cmpr=db.read_csv(db.FILES['cmpr']), thr=db.read_csv(db.FILES['thr']))
 SEV, PRED = db.sev_cells(db.FILES['sev']), db.predictions(db.FILES['rec'])
+AXES = db.axes_cells(db.FILES['sev'])
 fails = []
 
 
@@ -39,6 +40,8 @@ def expected(src):
         return PRED[int(p[1])][p[2]]
     if p[0] == 'sev':                                                           # sev|situation|x|levy|dotted.path
         return str(__import__('functools').reduce(lambda o, q: o[q], p[4].split('.'), SEV['|'.join(p[1:4])]))
+    if p[0] == 'axes':                                                          # axes|situation|x|levy|measure.band (388c)
+        return str(AXES['|'.join(p[1:4])][p[4].split('.')[0]][p[4].split('.', 1)[1]])
     if p[0] == 'diffs':
         return str(DIFFS[int(p[1])]['d'][p[2]][int(p[3])][1])
     raise ValueError('unknown source ' + src)
@@ -55,7 +58,7 @@ with sync_playwright() as pw:
             pg.goto('file://' + os.path.abspath(PAGE))
             names = pg.eval_on_selector_all('#nav button', 'bs=>bs.map(b=>b.textContent)')
             glos = set(pg.evaluate('Object.keys(DATA.glossary)'))
-            check(len(names) == 8, f'{dev} {scheme}: eight views ({names})')
+            check(len(names) == 9, f'{dev} {scheme}: nine views ({names})')
             for sit in ('a', 'b'):
                 for i, v in enumerate(names):
                     pg.evaluate(f'st.sit="{sit}";st.view={i};render()')

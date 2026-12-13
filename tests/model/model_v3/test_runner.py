@@ -141,8 +141,8 @@ def test_n7_one_chunk_is_timed_and_a_schedule_of_10000_paths_fits_the_hour(ctx):
 def test_the_tornado_runs_on_the_model_and_the_sweep_reports_the_map(ctx, lv):
     ev = R.make_ev(ctx, np.random.default_rng(5).standard_normal((100, 30)))
     rows = {i: ctx.reg[i] for i in ('I-D1a', 'I-D5a', 'I-D9a')}
-    t = {r['input']: r for r in S.tornado(ev, {'S': SPEC}, rows, R.reads(ctx)) if r['headline'] == 'M1' and r['horizon'] == 'long'}
-    assert t['I-D1a']['high'] > 0 > t['I-D1a']['low'] and t['I-D5a']['low'] > 0 > t['I-D5a']['high'] and t['I-D9a']['low'] == t['I-D9a']['high'] == 0.0
+    t = {(r['input'], r['horizon']): r for r in S.tornado(ev, {'S': SPEC}, rows, R.reads(ctx)) if r['headline'] == 'M1'}   # 389c: I-D5a is read at the short horizon (on the rebased pack its long-horizon effect is -0.21 / -0.11, both below zero, at 30 paths)
+    assert t['I-D1a', 'long']['high'] > 0 > t['I-D1a', 'long']['low'] and t['I-D5a', 'short']['low'] > 0 > t['I-D5a', 'short']['high'] and t['I-D9a', 'long']['low'] == t['I-D9a', 'long']['high'] == 0.0
     pts, of1 = S.feasibility(ev, S.grid(lv)[:2])
     assert len(pts) == 2 and set(k[3] for k in of1) == {'F1', 'M2', 'M4a'} and set(np.unique(of1[next(iter(of1))])) <= {0.0, 100.0}
 

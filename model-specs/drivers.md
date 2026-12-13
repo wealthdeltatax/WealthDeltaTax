@@ -12,7 +12,7 @@ M1a ≈ ε · g · ω - refunds
 - **ε** = wealth-weighted effective rate on gains, set by the schedule (family: logistic in ln W, v2's `logistic_ln_ref` runs 4% to 90%).
 - **refunds** = refunds paid in loss years.
 
-The other lines: M1b = corporate levy (v2 post-fill about 2.8% of GDP, against corporation tax 3.37); M1c = fund income minus retention (v2 about -0.6); M1d = retired receipts (8.11% of GDP at 2025-26, seven lines; the 8.27 of earlier drafts counted the stamp-duty row and its shares sub-row twice, corrected 2026-11-17 by the tier 1 tornado, `tornado.md`). Closure: M1a + M1b + M1c covers M1d, staged by the trigger in `metrics.md` (M1e).
+The other lines: M1b = corporate levy (v2 post-fill about 2.8% of GDP, against corporation tax 3.37); M1c = fund income minus retention (v2 about -0.6); M1d = retired receipts (7.701% of GDP at 2025-26 outturn since 389c; 8.11 at the March 2023 forecast, seven lines; the 8.27 of earlier drafts counted the stamp-duty row and its shares sub-row twice, corrected 2026-11-17 by the tier 1 tornado, `tornado.md`). Closure: M1a + M1b + M1c covers M1d, staged by the trigger in `metrics.md` (M1e).
 
 **Correction.** In the 2026-11-16 chat review I gave an illustrative 3% of GDP at a 20% effective rate. That figure was my guess, not sourced from the repo, and it does not fit v2: post-fill WDT is 7.34% of GDP for `logistic_ln_ref` (`synthesis.md` section 10). Either v2's wealth-to-GDP ratio, its gain rate or its effective rate is higher than my guess. Backing out which one is the first job of 012r's tier 1 (section 4).
 
@@ -26,7 +26,7 @@ Kind: **lever** = the author chooses it (swept, not sampled); **exo** = the worl
 | D3 | Threshold W_min | ω, number of payers, M2b | all | lever | half the median house price (decided); v2 about £113k; sensitivity at the full median in the v2 parameter file |
 | D4 | Wealth-to-GDP ratio and the tail | ω | M1a, M2 | exo, level 2 | WAS 2016-18 plus Rich List in v2; latest wave not held; no single ratio recorded in the repo |
 | D5 | Behavioural response (avoidance, migration, valuation understatement) | shrinks ω, shifts declared alpha | M1a, M7 | exo, level 2 | Norway leakage in the Project Map only; no range yet |
-| D6 | Retired receipts and who pays them | M1d, M4 | M1, M4a, M4b | exo, level 2 | totals from IFS (8.11%); incidence by income decile not held (`synthesis.md` section 9, 3a) |
+| D6 | Retired receipts and who pays them | M1d, M4 | M1, M4a, M4b | exo, level 2 | totals from the OBR outturn (7.701%; IFS forecast 8.11% before 389c); incidence by income decile not held (`synthesis.md` section 9, 3a) |
 | D7 | Corporate levy base | M1b | M1 | exo, level 2 | v2 2.77% to 2.88% of GDP; its own line. M1b reads I-D7a as a constant share of GDP; v2's per-window derivation from the equity price return is not ported (071g) |
 | D8 | Reserve rule (3 times trailing mean refund) | fill years, when retirement can start | P1, P3, P5 | lever (set by the papers) | v2 medians 3 and 7 years |
 | D9 | Income by wealth, liquid assets | M2b, M2c, M4b | burden and savings by band | exo, level 2 | v2 placeholders only (`income_by_wealth`) |

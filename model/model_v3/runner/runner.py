@@ -250,6 +250,8 @@ def core_run(ctx, theta, spec, g, gdp_g, full=False, tweak=None):
     """317c: ctx.thr 'triggered' is a fixed point: pass 0 walks the staircase calendar, each next pass sets every path's levels from the last pass's share of the six replaced and fund over liabilities (ths.levels) and walks again, until no
     level moves or `max_passes` (raw.thr: k, wait, passes, unsettled). Anything else is one pass, exactly as before."""
     s = ctx.thr
+    if s and s.get('path') == 'controlled':
+        return _controlled(ctx, theta, spec, g, gdp_g, full, tweak, ths.control(s))
     if not s or s.get('path') != 'triggered':
         return _core_pass(ctx, theta, spec, g, gdp_g, full, tweak)
     k = None
@@ -268,13 +270,31 @@ def core_run(ctx, theta, spec, g, gdp_g, full=False, tweak=None):
     return raw
 
 
+def _controlled(ctx, theta, spec, g, gdp_g, full, tweak, c):
+    """386c: the council's threshold control is a fixed point like 317c's: pass 0 holds the start level, each next pass sets every path's levels from the last pass's observed runway (ths.control_levels: the level of a year reads the years before it) and walks again, until no
+    level moves or `max_passes` (raw.thr: k the levels the last pass walked, next the levels the rule gives on its runway, pending, passes, unsettled, started)."""
+    k = None
+    for n in range(1, c['max_passes'] + 1):
+        raw = _core_pass(ctx, theta, spec, g, gdp_g, full, tweak, {**c, 'k': k})
+        rp = raw.r.get('repl')
+        if rp is None or 'runway' not in rp:
+            raise ValueError("threshold_path 'controlled' needs the waterfall fund and a replacement rule (--fund waterfall --replacement ...)")
+        k2, pending = ths.control_levels(rp['runway'], rp['started'], c)
+        moved = (k2 != (np.full_like(k2, ths.start_level(c)) if k is None else k)).any(axis=0)
+        object.__setattr__(raw, 'thr', dict(k=np.full_like(k2, ths.start_level(c)) if k is None else k, next=k2, pending=pending, passes=n, unsettled=moved, started=rp['started']))
+        if not moved.any():
+            return raw
+        k = k2
+    return raw
+
+
 def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None):
     """One schedule (`spec`) on the paths g (T, P): the core modules run once, kept raw, under the arm `ctx.arm`. `full` takes the receipts from revenue.run_lines (the same numbers, a test); `tweak` maps the base."""
     g, gdp_g = np.asarray(g, float), np.asarray(gdp_g, float)
     g, gdp_g, gh = ef.apply(ctx.eff, g, gdp_g)                      # 311c: effect levers (None: nothing); gh the households' own return, the fund and the state's ledger keep g
     T, P = g.shape                                                            # 295c: the run's years are the rows of g (the module's T is the default horizon)
     b = (tweak or (lambda x: x))(shaped(ctx, theta, spec['ratio']))
-    rate = sc.rate_function(spec['k_ln'], spec['tau_0'], spec['tau_m'], b.w_min, 'logistic_ln')
+    rate = sc.knots_function(spec['knots'], b.w_min) if spec.get('knots') else sc.rate_function(spec['k_ln'], spec['tau_0'], spec['tau_m'], b.w_min, 'logistic_ln')      # 397c: a curve by knots
     lam, ar = {**env_of(ctx, theta).lam, **sw.phase_kw(ctx.arm), **({'threshold_path': thr} if thr else {})}, ab.build(ctx.arm, ctx, theta, b, g, gdp_g)
     c, tap = ar.c, (bd.Tap(b, gdp_g, len(b.labels), P, **{k: lam[k] for k in ('n_phase', 'index') if k in lam}) if ar.name != 'legacy' else None)    # 152c: the household arm walks the years once: the ledger's walk (revenue.run_lines) feeds the burden's line flows
     fl = None if tap else bd.line_flows(b, rate, gh, gdp_g, c, hook=ar.make(), **lam)

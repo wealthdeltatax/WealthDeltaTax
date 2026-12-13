@@ -30,12 +30,12 @@ Because "assumption" takes every (J) row, a (J) row that rests on a dataset (for
 
 | Kind | Rows | data | literature | assumption | not evidenced |
 |---|---|---|---|---|---|
-| register inputs | 375 | 131 | 75 | 156 | 13 |
+| register inputs | 375 | 132 | 75 | 156 | 12 |
 | levers | 50 | 0 | 0 | 25 | 25 |
 | pack files | 11 | 10 | 0 | 0 | 1 |
-| all | 436 | 141 | 75 | 181 | 39 |
+| all | 436 | 142 | 75 | 181 | 38 |
 
-Of the 375 register inputs, 79 cite no source: 66 are marked (J) (judgement, "assumption") and 13 are "not evidenced". 21 register rows have no single central value (text or list rows); their value cell is empty.
+Of the 375 register inputs, 78 cite no source: 66 are marked (J) (judgement, "assumption") and 12 are "not evidenced". 21 register rows have no single central value (text or list rows); their value cell is empty.
 
 ## Sources (from the register's source tables)
 
@@ -107,6 +107,7 @@ Codes used by the rows below. Citation, date and licence as the register records
 | ST9 | HMRC, Personal Incomes Statistics 2023 to 2024: commentary | 2026-11-17 | Open Government Licence v3.0 |
 | ST10 | ONS, Wealth and Assets Survey Round 8, Table 2.2 (held `data/rates/totalwealthtables.xlsx`) | - | Open Government Licence v3.0 |
 | ST11 | gov.uk, VAT rates, https://www.gov.uk/vat-rates | 2026-11-20 | Open Government Licence v3.0 |
+| ST12 | OBR, Economic and fiscal outlook October 2026, Tables A.3 (GDP) and A.5 (receipts), read through `results/current-system-comparator/inputs-real.csv` (378c, note OA-20261212-03), not opened directly in this repo | 2026-12-12 | Open Government Licence v3.0 |
 | SW1 | Fagereng, Guiso, Malacrino, Pistaferri (2020), Heterogeneity and persistence in returns to wealth, Econometrica 88(1) 115-170; Stanford PDF https://web.stanford.edu/%7Epista/FGMP.pdf (pp. 118-119, 132, 139, 141, 146-147, 153-156, 160-165; the last 43,000 char… | 2026-11-17 | Cite only; licence not seen |
 | SW2 | Fagereng, Holm, Moll, Natvik (2019), Saving behavior across the wealth distribution: the importance of capital gains, NBER WP 26588, https://www.nber.org/papers/w26588.pdf (pp. 2, 23-25, 32; Section 5 onward not read) | 2026-11-17 | Cite only; licence not seen |
 | SW3 | Advani, Bangham, Leslie (2021), The UK's wealth distribution and characteristics of high-wealth households, CAGE WP 576 (the register's S5), https://warwick.ac.uk/fac/soc/economics/research/centres/cage/manage/publications/wp576.2021.pdf (pp. 5, 18-19, 22, 26… | 2026-11-17 | Cite only; licence not seen |
@@ -231,8 +232,8 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | I-M8f | Land value tax, revenue-neutral rate on land value, replacing council tax and stamp duty… | 1.28 | % of land value per year | 1.1 | 1.7 | S40 |  | literature |  |  |
 | I-M8g | Land value tax replacing business rates, static revenue change (M8) | -4 | £bn per year (negative is a loss) | -10 | -4 | S31 |  | literature |  |  |
 | I-D7a | Corporate levy yield, v2 (M1b) | 2.82 | % of GDP | 2.77 | 2.88 |  |  | assumption |  |  |
-| I-D7b | Corporation tax receipts retired by WDT, 2025-26 (M1e) | 3.37 | % of GDP | 3.37 | 3.37 |  |  | not evidenced |  |  |
-| I-D7c | Levy yield as a share of corporation tax retired (M1b against M1e) | 0.84 | ratio | 0.82 | 0.85 |  |  | not evidenced |  |  |
+| I-D7b | Corporation tax receipts retired by WDT, 2025-26 outturn (M1e) | 3.202 | % of GDP | 3.202 | 3.202 | ST12 |  | data |  |  |
+| I-D7c | Levy yield as a share of corporation tax retired (M1b against M1e) | 0.881 | ratio | 0.865 | 0.899 |  |  | not evidenced |  |  |
 | I-D7d | Corporation tax receipts, 2025-26 (cross-check on I-D7b) | 100.4 | £bn | 96.6 | 101.1 | S43 |  | literature |  |  |
 | I-D7e | Market capitalisation of UK-incorporated LSE-listed companies over GDP, start of path (co… | 84.1 | % of GDP | 63.6 | 175.3 |  |  | not evidenced | N14 | Corporate levy |
 | I-D7f | Share of the listed companies' market-cap gain that is held inside the UK household base,… | 30 | share of listed equity | 11.6 | 41.2 |  |  | assumption |  | Corporate levy |
@@ -347,20 +348,20 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | I-T2d | Share of taxable investment income received by wealth decile 10 (014g 5) | 70 | % of total | 56 | 90 | ST10, ST8, ST9 | 2026-11-17 | assumption |  |  |
 | I-T2e | Income tax on investment income in wealth decile 10 as % of its net financial wealth (014… | 2.36 | % a year | 1.68 | 3.42 | ST9, ST10, ST1 | 2026-11-17 | assumption |  |  |
 | I-T2f | Concentration of dividends in very high incomes (014g 5, nearest evidence) | 76.2 | % of property, interest, dividend and o… | 76.2 | 76.2 | ST9 | 2026-11-17 | literature |  |  |
-| I-T3a | Receipts, Income tax (gross of tax credits), central 2025-26 (014g 10; reads the sheet ce… | 10.6 | % of GDP | 10.54 | 10.71 | ST5 |  | data |  |  |
+| I-T3a | Receipts, Income tax (gross of tax credits), 2025-26 outturn (389c; 014g 10 before) | 10.726 | % of GDP | 10.726 | 10.726 | ST12 |  | data |  |  |
 | I-T3b | Receipts, of which pay as you earn, central 2025-26 (014g 10; reads the sheet cell behind… | 8.83 | % of GDP | 8.83 | 8.88 | ST5 |  | data |  |  |
 | I-T3c | Receipts, of which self assessment, central 2025-26 (014g 10; reads the sheet cell behind… | 1.97 | % of GDP | 1.91 | 2.04 | ST5 |  | data |  |  |
-| I-T3d | Receipts, National insurance contributions, central 2025-26 (014g 10; reads the sheet cel… | 6.53 | % of GDP | 6.55 | 6.52 | ST5 |  | data |  |  |
-| I-T3e | Receipts, Value added tax, central 2025-26 (014g 10; reads the sheet cell behind M1e) | 6.22 | % of GDP | 6.26 | 6.16 | ST5 |  | data |  |  |
-| I-T3f | Receipts, Corporation tax, central 2025-26 (014g 10; reads the sheet cell behind M1e) | 3.37 | % of GDP | 3.24 | 3.55 | ST5 |  | data |  |  |
+| I-T3d | Receipts, National insurance contributions, 2025-26 outturn (389c; 014g 10 before) | 6.658 | % of GDP | 6.658 | 6.658 | ST12 |  | data |  |  |
+| I-T3e | Receipts, Value added tax, 2025-26 outturn (389c; 014g 10 before) | 5.873 | % of GDP | 5.873 | 5.873 | ST12 |  | data |  |  |
+| I-T3f | Receipts, Corporation tax, 2025-26 outturn (389c; 014g 10 before) | 3.202 | % of GDP | 3.202 | 3.202 | ST12 |  | data |  |  |
 | I-T3g | Receipts, Fuel duties, central 2025-26 (014g 10; reads the sheet cell behind M1e) | 0.95 | % of GDP | 1 | 0.91 | ST5 |  | data |  |  |
-| I-T3h | Receipts, Capital gains tax, central 2025-26 (014g 10; reads the sheet cell behind M1e) | 0.77 | % of GDP | 0.73 | 0.82 | ST5 |  | data |  |  |
-| I-T3i | Receipts, Inheritance tax, central 2025-26 (014g 10; reads the sheet cell behind M1e) | 0.27 | % of GDP | 0.27 | 0.27 | ST5 |  | data |  |  |
-| I-T3j | Receipts, Stamp duties (all), central 2025-26 (014g 10; reads the sheet cell behind M1e) | 0.66 | % of GDP | 0.59 | 0.73 | ST5 |  | data |  |  |
-| I-T3k | Receipts, of which property transactions, central 2025-26 (014g 10; reads the sheet cell… | 0.5 | % of GDP | 0.43 | 0.57 | ST5 |  | data |  |  |
-| I-T3l | Receipts, of which stamp taxes on shares, central 2025-26 (014g 10; reads the sheet cell… | 0.16 | % of GDP | 0.16 | 0.16 | ST5 |  | data |  |  |
-| I-T3m | Receipts, Business rates, central 2025-26 (014g 10; reads the sheet cell behind M1e) | 1.29 | % of GDP | 1.33 | 1.26 | ST5 |  | data |  |  |
-| I-T3n | Receipts, Council tax, central 2025-26 (014g 10; reads the sheet cell behind M1e) | 1.75 | % of GDP | 1.72 | 1.78 | ST5 |  | data |  |  |
+| I-T3h | Receipts, Capital gains tax, 2025-26 outturn (389c; 014g 10 before) | 0.792 | % of GDP | 0.792 | 0.792 | ST12 |  | data |  |  |
+| I-T3i | Receipts, Inheritance tax, 2025-26 outturn (389c; 014g 10 before) | 0.277 | % of GDP | 0.277 | 0.277 | ST12 |  | data |  |  |
+| I-T3j | Receipts, Stamp duties (all), 2025-26 outturn (389c; 014g 10 before) | 0.694 | % of GDP | 0.694 | 0.694 | ST12 |  | data |  |  |
+| I-T3k | Receipts, of which property transactions, 2025-26 outturn (389c; 014g 10 before) | 0.541 | % of GDP | 0.541 | 0.541 | ST12 |  | data |  |  |
+| I-T3l | Receipts, of which stamp taxes on shares, 2025-26 outturn (389c; 014g 10 before) | 0.153 | % of GDP | 0.153 | 0.153 | ST12 |  | data |  |  |
+| I-T3m | Receipts, Business rates, 2025-26 outturn (389c; 014g 10 before) | 1.094 | % of GDP | 1.094 | 1.094 | ST12 |  | data |  |  |
+| I-T3n | Receipts, Council tax, 2025-26 outturn (389c; 014g 10 before) | 1.642 | % of GDP | 1.642 | 1.642 | ST12 |  | data |  |  |
 | I-T3o | Receipts, Total HMRC receipts, central 2025-26 (014g 10; reads the sheet cell behind M1e) | 31.61 | % of GDP | 31.54 | 31.9 | ST5 |  | data |  |  |
 | I-T3p | Receipts, Total current receipts, central 2025-26 (014g 10; reads the sheet cell behind M… | 41.2 | % of GDP | 41.36 | 41.54 | ST5 |  | data |  |  |
 | I-T3q | VAT standard rate, 2026-27 (M9, OM1: VAT lost when payers leave) | 20 | % | 20 | 20 | ST11 | 2026-11-20 | literature |  |  |

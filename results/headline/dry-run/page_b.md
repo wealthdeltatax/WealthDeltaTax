@@ -13,7 +13,7 @@ Council run 47515711843 (brief 268c, commit e7954f31, 10000 paths, x 49.4, seed 
 | share of paths with the six complete by year 50 | STUB: needs the per-path years_six and years_nine (full_<sit>_*.npz of the run; council.json holds percentiles only) | share of paths |  |  |  | open |
 | share of paths with the six complete by year 75 | STUB: needs the per-path years_six and years_nine (full_<sit>_*.npz of the run; council.json holds percentiles only) | share of paths |  |  |  | open |
 | share of paths with the six complete by year 100 | STUB: needs the per-path years_six and years_nine (full_<sit>_*.npz of the run; council.json holds percentiles only) | share of paths |  |  |  | open |
-| never-share, the six | 0.0% | share of paths that never complete | 47515711843 | 268c | e7954f31 | provisional |
+| share not complete by the horizon, the six | 0.0% | share of paths not complete by the horizon (a completion share, not a failure verdict) | 47515711843 | 268c | e7954f31 | provisional |
 | share of the nine replaced, year 30 (P10 / median / mean / P90) | 0.331 / 0.404 / 0.376 / 0.404 | fraction of the receipts | 47515711843 | 268c | e7954f31 | provisional |
 | share of the nine replaced, year 50 (P10 / median / mean / P90) | 0.844 / 1.000 / 0.960 / 1.000 | fraction of the receipts | 47515711843 | 268c | e7954f31 | provisional |
 | share of the nine replaced, year 100 (P10 / median / mean / P90) | 1.000 / 1.000 / 0.996 / 1.000 | fraction of the receipts | 47515711843 | 268c | e7954f31 | provisional |
@@ -21,7 +21,7 @@ Council run 47515711843 (brief 268c, commit e7954f31, 10000 paths, x 49.4, seed 
 | share of paths with the nine complete by year 50 | STUB: needs the per-path years_six and years_nine (full_<sit>_*.npz of the run; council.json holds percentiles only) | share of paths |  |  |  | open |
 | share of paths with the nine complete by year 75 | STUB: needs the per-path years_six and years_nine (full_<sit>_*.npz of the run; council.json holds percentiles only) | share of paths |  |  |  | open |
 | share of paths with the nine complete by year 100 | STUB: needs the per-path years_six and years_nine (full_<sit>_*.npz of the run; council.json holds percentiles only) | share of paths |  |  |  | open |
-| never-share, the nine | 4.0% | share of paths that never complete | 47515711843 | 268c | e7954f31 | provisional |
+| share not complete by the horizon, the nine | 4.0% | share of paths not complete by the horizon (a completion share, not a failure verdict) | 47515711843 | 268c | e7954f31 | provisional |
 
 ## 2 net effective rate
 
@@ -52,8 +52,8 @@ Council run 47515711843 (brief 268c, commit e7954f31, 10000 paths, x 49.4, seed 
 | row | value | unit | run | brief | commit | status |
 |---|---|---|---|---|---|---|
 | the six, years from the start (P10 / median / mean / P90; paths that reach it) | 20.0 / 21.0 / 21.4 / 22.0 | years | 47515711843 | 268c | e7954f31 | provisional |
-| the nine, years from the start (P10 / median / mean / P90; paths that reach it) | 41.0 / 42.0 / 47.1 / 63.0 (never 4%) | years | 47515711843 | 268c | e7954f31 | provisional |
-| the nine, calendar year of the run (P10 / median / mean / P90; paths that reach it) | 47.0 / 48.0 / 52.4 / 68.0 (never 4%) | years | 47515711843 | 268c | e7954f31 | provisional |
+| the nine, years from the start (P10 / median / mean / P90; paths that reach it) | 41.0 / 42.0 / 47.1 / 63.0 (not by the horizon 4%) | years | 47515711843 | 268c | e7954f31 | provisional |
+| the nine, calendar year of the run (P10 / median / mean / P90; paths that reach it) | 47.0 / 48.0 / 52.4 / 68.0 (not by the horizon 4%) | years | 47515711843 | 268c | e7954f31 | provisional |
 
 ## 4 derived
 
@@ -87,18 +87,23 @@ Council run 47515711843 (brief 268c, commit e7954f31, 10000 paths, x 49.4, seed 
 
 | row | value | unit | run | brief | commit | status |
 |---|---|---|---|---|---|---|
-| political success, scenario none | 79.7% (78.9 to 80.5) | share of paths, Wilson 95% | 47515711843 | 268c | e7954f31 | provisional |
-| fund failure, scenario none | 0.0% (0.0 to 0.0) | share of paths, Wilson 95% | 47515711843 | 268c | e7954f31 | provisional |
-| the nine complete, scenario none: years (P10 / median / mean / P90) | 41.0 / 42.0 / 47.1 / 63.0 (never 4%) | years | 47515711843 | 268c | e7954f31 | provisional |
-| political success, scenario A1 | 18.5% (17.7 to 19.2) | share of paths, Wilson 95% | 47515711843 | 268c | e7954f31 | provisional |
-| fund failure, scenario A1 | 2.1% (1.9 to 2.4) | share of paths, Wilson 95% | 47515711843 | 268c | e7954f31 | provisional |
-| the nine complete, scenario A1: years (P10 / median / mean / P90) | 55.0 / 64.0 / 70.4 / 91.0 (never 60%) | years | 47515711843 | 268c | e7954f31 | provisional |
-| political success, scenario A2 | 47.1% (46.1 to 48.1) | share of paths, Wilson 95% | 47515711843 | 268c | e7954f31 | provisional |
-| fund failure, scenario A2 | 0.4% (0.3 to 0.5) | share of paths, Wilson 95% | 47515711843 | 268c | e7954f31 | provisional |
-| the nine complete, scenario A2: years (P10 / median / mean / P90) | 42.0 / 43.0 / 51.8 / 86.0 (never 22%) | years | 47515711843 | 268c | e7954f31 | provisional |
-| political success, scenario A3 | 17.6% (16.9 to 18.4) | share of paths, Wilson 95% | 47515711843 | 268c | e7954f31 | provisional |
-| fund failure, scenario A3 | 1.1% (0.9 to 1.3) | share of paths, Wilson 95% | 47515711843 | 268c | e7954f31 | provisional |
-| the nine complete, scenario A3: years (P10 / median / mean / P90) | 75.0 / 83.0 / 83.8 / 93.0 (never 85%) | years | 47515711843 | 268c | e7954f31 | provisional |
-| political success, scenario A4 | 45.4% (44.4 to 46.4) | share of paths, Wilson 95% | 47515711843 | 268c | e7954f31 | provisional |
-| fund failure, scenario A4 | 4.1% (3.8 to 4.5) | share of paths, Wilson 95% | 47515711843 | 268c | e7954f31 | provisional |
-| the nine complete, scenario A4: years (P10 / median / mean / P90) | 42.0 / 43.0 / 49.0 / 78.0 (never 23%) | years | 47515711843 | 268c | e7954f31 | provisional |
+| no political failure flag (numerical diagnostic, 1e-9 of GDP), scenario none | 79.7% (78.9 to 80.5) | share of paths, Wilson 95% | 47515711843 | 268c | e7954f31 | provisional |
+| fund failure flag (numerical diagnostic, 1e-9 of GDP), scenario none | 0.0% (0.0 to 0.0) | share of paths, Wilson 95% | 47515711843 | 268c | e7954f31 | provisional |
+| the three failure axes (severity, persistence, lowest runway from year 50), scenario none | STUB: needs a run that writes the axes (342c, 370c); the stored council runs hold the flags only (392c) | share of paths in each band |  |  |  | open |
+| the nine complete, scenario none: years (P10 / median / mean / P90) | 41.0 / 42.0 / 47.1 / 63.0 (not by the horizon 4%) | years | 47515711843 | 268c | e7954f31 | provisional |
+| no political failure flag (numerical diagnostic, 1e-9 of GDP), scenario A1 | 18.5% (17.7 to 19.2) | share of paths, Wilson 95% | 47515711843 | 268c | e7954f31 | provisional |
+| fund failure flag (numerical diagnostic, 1e-9 of GDP), scenario A1 | 2.1% (1.9 to 2.4) | share of paths, Wilson 95% | 47515711843 | 268c | e7954f31 | provisional |
+| the three failure axes (severity, persistence, lowest runway from year 50), scenario A1 | STUB: needs a run that writes the axes (342c, 370c); the stored council runs hold the flags only (392c) | share of paths in each band |  |  |  | open |
+| the nine complete, scenario A1: years (P10 / median / mean / P90) | 55.0 / 64.0 / 70.4 / 91.0 (not by the horizon 60%) | years | 47515711843 | 268c | e7954f31 | provisional |
+| no political failure flag (numerical diagnostic, 1e-9 of GDP), scenario A2 | 47.1% (46.1 to 48.1) | share of paths, Wilson 95% | 47515711843 | 268c | e7954f31 | provisional |
+| fund failure flag (numerical diagnostic, 1e-9 of GDP), scenario A2 | 0.4% (0.3 to 0.5) | share of paths, Wilson 95% | 47515711843 | 268c | e7954f31 | provisional |
+| the three failure axes (severity, persistence, lowest runway from year 50), scenario A2 | STUB: needs a run that writes the axes (342c, 370c); the stored council runs hold the flags only (392c) | share of paths in each band |  |  |  | open |
+| the nine complete, scenario A2: years (P10 / median / mean / P90) | 42.0 / 43.0 / 51.8 / 86.0 (not by the horizon 22%) | years | 47515711843 | 268c | e7954f31 | provisional |
+| no political failure flag (numerical diagnostic, 1e-9 of GDP), scenario A3 | 17.6% (16.9 to 18.4) | share of paths, Wilson 95% | 47515711843 | 268c | e7954f31 | provisional |
+| fund failure flag (numerical diagnostic, 1e-9 of GDP), scenario A3 | 1.1% (0.9 to 1.3) | share of paths, Wilson 95% | 47515711843 | 268c | e7954f31 | provisional |
+| the three failure axes (severity, persistence, lowest runway from year 50), scenario A3 | STUB: needs a run that writes the axes (342c, 370c); the stored council runs hold the flags only (392c) | share of paths in each band |  |  |  | open |
+| the nine complete, scenario A3: years (P10 / median / mean / P90) | 75.0 / 83.0 / 83.8 / 93.0 (not by the horizon 85%) | years | 47515711843 | 268c | e7954f31 | provisional |
+| no political failure flag (numerical diagnostic, 1e-9 of GDP), scenario A4 | 45.4% (44.4 to 46.4) | share of paths, Wilson 95% | 47515711843 | 268c | e7954f31 | provisional |
+| fund failure flag (numerical diagnostic, 1e-9 of GDP), scenario A4 | 4.1% (3.8 to 4.5) | share of paths, Wilson 95% | 47515711843 | 268c | e7954f31 | provisional |
+| the three failure axes (severity, persistence, lowest runway from year 50), scenario A4 | STUB: needs a run that writes the axes (342c, 370c); the stored council runs hold the flags only (392c) | share of paths in each band |  |  |  | open |
+| the nine complete, scenario A4: years (P10 / median / mean / P90) | 42.0 / 43.0 / 49.0 / 78.0 (not by the horizon 23%) | years | 47515711843 | 268c | e7954f31 | provisional |

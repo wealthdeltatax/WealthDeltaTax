@@ -1,6 +1,6 @@
 # 386: The threshold as a second control for the proactive council
 
-- **Status:** ready; 364c is merged (the author released it 2026-12-12); S1 with the threshold reversible
+- **Status:** done
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3
@@ -50,11 +50,25 @@ Rules for the run of work: (1) If the next brief's Needs are not merged yet, sta
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1: the design note with both threshold options and a hand case each; no model change
-- **Decisions:** none.
-- **Gotchas:** none.
+- **Done:** S1 design note; S2 the `controlled` threshold path and its tests; S3 study run 49032217481 (core 24 cells, variants 32 cells, green), read, `results/proactive-council-threshold/report.md`, `tables.md`.
+- **Next:** the guru reviews and merges PR 177.
+- **Decisions:** two-way per the author's ruling; the ladder (GBP 600,000 to 75,000, six steps, start 150,000) and the bands (20, 40) are assumptions, no setting is chosen.
+- **Gotchas:** the control raises early (the runway is long) and gives payers away; the one-way cell is the unreactive cell; a threshold cell costs its passes (3 to 28) times a run.
 - **Resume:** none.
-- **Not run:** everything.
-- **State:** hold
+- **Not run:** more seeds (one seed of 1,000 paths a cell), other raise rules or signals.
+- **State:** done
 <!-- progress:end -->
+
+Change report
+- Task: 386c the threshold as a second control for the proactive council
+- Files changed: `results/proactive-council-threshold/` (design.md, run.py, tables.py, tables.md, report.md, cells_core.csv, cells_variants.csv, meta_core.json, meta_variants.json); `model/model_v3/core/threshold.py` (the `controlled` path: ladder, levels, stable years), `core/council.py` (`watch`), `core/replacement.py` (watch, runway in the result), `runner/runner.py` (`_controlled` fixed point), `runner/fund_switches.py` (a watching control for threshold-only runs), `levers.json` (note), `lever_smoke.json`, `model-specs/lever-register.md`, `pace.md`, `architecture.md` (budgets), `project/restructure/move-tripwire-baseline.json` (`levers_sha256`), `tests/model/model_v3/test_threshold_control.py`, `.github/workflows/proactive-council-threshold.yml`.
+- What is different now: `threshold_path` accepts path `controlled`: a two-way control on a ladder of threshold multiples that reads the council's runway of earlier years; lever off (default) is the 364c model unchanged. Study: the control beside the unreactive and pace-only cells on three failure axes.
+- New or changed interfaces: lever `threshold_path` path `controlled` with keys w_start, w_low, steps, start, r_low, r_high, lag, ewma, dwell, up, max_passes; `council_control` accepts `watch` (internal, set by the runner for threshold-only runs).
+- Acceptance criteria: levers off byte for byte 364c: met (no code path changes when the path is not `controlled`; standard-checks green on the PR); budget and tripwire pass: met (budget rows raised: threshold 95 to 170, runner 492 to 511, fund_switches 94 to 96; `levers_sha256` re-pinned); a test that the control reads only earlier years and never the situation: met (`test_a_level_reads_only_the_runway_of_earlier_years_never_the_situation`); study reports each result beside the unreactive and pace-only cells, no chosen setting: met (report.md). Stability includes the threshold at rest: met (`threshold.stable_years`).
+- Deviations from the brief: `runner/runner.py` and `runner/fund_switches.py` changed (needed for the passes and the watching control, outside Touches); the pace-only and threshold-only cells use the study hook of 364c on 1,000 paths of one seed, not 385c's three seeds.
+- Risks / follow-ups: the ladder and bands are assumptions; the raise rule reads a long runway as slack and gives payers away early; a signal other than the runway, or a ladder that starts at the top and only lowers, is untested; three seeds not run.
+- Instruction friction: none new (each push cancels the PR's running standard-checks, as before).
+- Verification: local: `check_agent_docs.py`, model tests of the new test file, council, threshold, budget, rules, lever-register (pass), two local rough runs of the lever; PR 177 standard-checks green (49032223006), timing-check green (49031593239); study run 49032217481 read (core cells.csv sha256 d0a36bc24e8d885b372b6f5b6609d023cdd5ceca604fda32ab2bb4eda8948ddf, variants 1841dd1989f497014622741bc280cf44bf6d38f4b029fc50862ec462a049d54b); later commits: no effect on the run.
+- Overview sections likely needing an update: the council and threshold sections (a reactive threshold alone does not stabilise; raise-first behaviour).
+- Commit / branch: code/386-council-threshold, PR 177.
+

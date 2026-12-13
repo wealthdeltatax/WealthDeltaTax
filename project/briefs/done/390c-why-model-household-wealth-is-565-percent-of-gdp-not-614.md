@@ -1,6 +1,6 @@
 # 390: Why the model starts at household wealth 5.65 x GDP against the register 6.14
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** 2
 - **Needs:** ~388c
 - **Length:** 1
@@ -44,11 +44,18 @@ Finding to use: ONS posted a correction notice on 3 December 2026 affecting Roun
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
+- **Done (S1, for review):** `results/wealth-reconcile/` (`reconcile.py`, `reconcile.csv`, `lines.csv`, `report.md`). The gap of 0.49 x GDP is four named steps: register rounding -0.005; the missing-wealth tail add-on I-D4e +0.307 (a definition choice, right for the base); the launch loss I-D5a 12% on the payer lines -0.701 (a modelling choice; the label to fix); year-1 GDP carrying one year of growth -0.089 (a label). They sum to -0.4875 against -0.49 (within 0.003), and the payers' 5.059 equals the stored 5.06. No bug; I-D4a's level never enters the run (only its ratio over its centre).
+- **Next:** the author reads the report: whether the launch loss belongs in the denominator of "L against household wealth", and the label change in fund-size and fund-targets (proposed, not made). 402r reads the ONS correction (3 Dec 2026): the report says where it enters the chain.
+- **Decisions:** reconciled on the held (pre-correction) workbook first, as the guru asked; the script is plain arithmetic on committed files (no model code, no run); the wave-midpoint GDP 2,284bn is shown as a side note, not part of the chain.
+- **Gotchas:** the two stored inputs not in a file are named in the script: the 2,284bn (102r) and the run's year-1 5.65 and 1.57% (fund-targets).
 - **Resume:** none.
-- **Not run:** everything.
-- **State:** not started
+- **Not run:** no model run and no probe of W[0] and gdp[0] on Actions (not needed unless the chain is doubted); `standard-checks` on PR 181 read: success.
+- **State:** done
 <!-- progress:end -->
+
+## Change report
+- **What changed:** a new folder `results/wealth-reconcile/` only: the script, its two csv files and the report. No model file, register row or pack file changed.
+- **Result:** 6.14 (register) to 5.65 (run) is -0.005 (rounding) +0.307 (missing wealth) -0.701 (launch loss on payers) -0.089 (year-1 GDP): -0.4875 against -0.49. Not a bug.
+- **Not done:** a probe on Actions of W[0], gdp[0] and the lines before and after the loss (the cheapest further check); the label changes (proposed: a follow-up brief).
+- **Risks:** two inputs are read from reports, not files (the 1.57% growth, the 5.65); the chain matches them within 0.003 and the payer split matches too.
+- **Verdict:** READY TO MERGE (`standard-checks` green and read, the diff is inside Touches).

@@ -1,6 +1,6 @@
 # 397: The control authority of the tax schedule: tau_0, tau_m, k_ln, the curve family and the threshold
 
-- **Status:** ready
+- **Status:** ready; S1 merged (PR 179); the guru approved the grid, so S2 may start
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3
@@ -43,13 +43,29 @@ The author is away; the guru merges only when the author asks, so do not wait fo
 1. 400c council search (`project/briefs/open/400*`)
 Rules for the run of work: (1) If the next brief's Needs are not merged yet, stack: branch from your own open PR's branch, and say so in the PR; if the Need is another agent's, do the part of the next brief that does not need it (its S1 design note or reading), push it, and go to the one after. (2) Stop at any stage that says it stops for the author or the guru (a design note to be accepted, a grid to be approved, a ruling): push it, set the progress block to say what waits and for whom, and move to the next brief. (3) Poll your own runs to the end and read them (the author lifted the no-polling rule for this session for each agent). (4) Update every brief's progress block as you go; if all remaining briefs are blocked, write what blocks each in your last progress block and stop.
 
+## Guru approval of the grid (2026-12-13)
+Approved as in `results/schedule-authority/grid.md`, with the three choices it asks for: (1) three seeds a cell (20261118 to 20261120, 1,000 paths each), the same footing as 385c: about 4.6 hours in four parts of about 70 minutes, `[run]` part 0 first as the timing run, one part read before the next is dispatched; (2) the pace line (the 75% line) for the 12 axis cells, the default, the flat, the ramp and the matched version of each, both situations, the other cells at x 10 only; (3) the ramp top at 1,000 times the threshold and the flat levels 0.1, 0.2 and 0.3 as proposed. The 249c cap and the smooth curve family stand. Report the three failure axes in every cell. After the S2 report is merged-ready, go to 400c as in your plan.
+
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
-- **Resume:** none.
-- **Not run:** everything.
-- **State:** not started
+- **Done:** S1: `knots_function` (`core/schedule.py`) and the one runner line, tests S6 to S9, driver `results/schedule-authority/run.py` (172 units), caller `.github/workflows/schedule-authority.yml`, `results/schedule-authority/grid.md`. Smoke run 49031876799 (green) and identity run 49032062114 (green; read: default equals 288c's cell, flat knots equal the logistic with tau_m = tau_0, M2 over 60 years equals the full horizon; all true at 1,000 paths). PR 179.
+- **Next:** the guru approves or changes the grid (grid.md, "For the guru to decide": seeds, the 75% line per cell, ramp and flat levels); then S2 (`[run]` part 0 first as the timing run, then `[run-rest]`), `results/schedule-authority/report.md`.
+- **Decisions:** the stored 294c solves are not needed (the council core takes `spec`); pace x is not re-solved per cell (x 10; the 75% line is an option in grid.md); the curve family is a driver setting, not a lever (levers.json, tripwire, architecture rows untouched).
+- **Gotchas:** nothing was run locally (AGENTS.md); `runner.py` is 491 of 492 lines, so the knots switch replaced the one line. `standard-checks` on PR 179 (run 49032346700): read, green.
+- **Resume:** branch `code/397-schedule-authority`; after the approval edit `units()` and `--list` the plan, then push with `[run]`.
+- **Not run:** S2.
+- **State:** review (S1 waits for the guru's approval of the grid)
 <!-- progress:end -->
+
+## Change report (S1)
+- Task: 397c S1, the wiring, the knot form, the identities and the grid.
+- Files changed: `model/model_v3/core/schedule.py` (`knots_function`), `model/model_v3/runner/runner.py` (one line), `tests/model/model_v3/test_schedule.py` (S6 to S9), `results/schedule-authority/{run.py,grid.md}`, `.github/workflows/schedule-authority.yml`, this brief.
+- What is different now: a schedule curve can be given by knots (continuous, no steps); the study driver sets tau_0, tau_m, k_ln, the threshold and the curve in a cell and scales a curve to a target M2; the grid (30 curves, 172 units, about 200 weight) is written for approval. No result is read.
+- Acceptance criteria: the default schedule equals 288c's cell and a flat knot curve equals the logistic with tau_m = tau_0 (identity run 49032062114, true at 1,000 paths; unit test S6 for the arrays); the cap failures and every cell are written by the driver (S2 reads them).
+- Deviations from the brief: the curve family is not a lever (no `levers.json` change), so the tripwire and register are untouched; the pace x is not solved per cell (x 10; the 75% line is an open decision in grid.md).
+- Risks / follow-ups: a matched scale s above the cap is listed, not run; M2 at 200 paths for the solve against 1,000 in the cell differs by sampling (both are written).
+- Instruction friction: none.
+- Verification: smoke 49031876799 and identity 49032062114 read, green; docs checks rc 0; `standard-checks` on PR 179 (run 49032346700, including the new unit tests S6 to S9): read, green.
+- Overview sections likely needing an update: none.
+- Commit / branch: `code/397-schedule-authority`.
+- Verdict: NEEDS THE AUTHOR (the grid awaits the guru's approval); the code and checks are green.
