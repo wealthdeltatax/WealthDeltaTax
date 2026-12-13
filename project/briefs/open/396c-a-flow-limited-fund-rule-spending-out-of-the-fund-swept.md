@@ -43,11 +43,11 @@ PR 190 (396c S2) is in checks: read it, then wait for the run by the schedule or
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1: the design note `results/flow-limited-fund/design.md` (three forms, what the rule limits, capped-year gap, stock-cap and council interaction (R0, R1), cells, S2 plan, six questions). Nothing run, no model change.
-- **Next:** the author reads the note and answers its section 8 (six questions); then S2. standard-checks green on PR #185 (and on #180's last push). What I would do next: after the author's answers, S2 in order: provenance CSV row and lever, `flow_rule.py`, the identity and hand tests, tripwire re-pin; then a one-part run before the matrix.
-- **Decisions:** none by the author yet; assumptions in the note are marked.
-- **Gotchas:** a flow cap creates breach years by construction (the unmet part counts as a gap); the report must say so first.
-- **Resume:** Mode: Automated. Waiting for the author's reading; S2 and S3 not started.
-- **Not run:** everything (S2, S3).
-- **State:** review (S1 waiting for the author)
+- **Done:** S1 merged (design note, the author's six rulings in its section 9). S2 pushed: PR #190 (the lever, waterfall hooks, council R1, tests, tripwire; the guru merged main into it and re-pinned). S3 pushed: PR #192 (driver, workflow, probes 49111089137 and 49113092576, matrix 49115515481, the identity check, `results/flow-limited-fund/report.md`, data). Both green at last read. The author's answers are in.
+- **Next:** the guru merges #190, then retargets and merges #192 on green; the author and the guru read the report. No setting is chosen.
+- **Decisions:** the author's six rulings (design note section 9); `gdp` levels 5, 10, 20 % of GDP from the second probe (the author may move them).
+- **Gotchas:** a flow cap makes breach years by construction; in no cell does it take a failing council to a non-failing one (report, "Read this first"). 389c moved the 391c numbers (the 391c driver on main reproduces the new ones).
+- **Resume:** none; nothing left to run for 396c.
+- **Not run:** a 364c re-run on the new pack.
+- **State:** review (S2 and S3 pushed, PRs 190 and 192)
 <!-- progress:end -->
