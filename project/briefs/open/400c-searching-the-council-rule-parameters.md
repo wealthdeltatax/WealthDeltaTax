@@ -42,12 +42,24 @@ This is the last brief on your list tonight. When it is finished (PR open, check
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** the part of S1 that does not need 399c: `results/council-search/design.md` (method, scoring, fresh-seed guard, the identity, the cost as a formula; optimizer availability: `scipy` 1.18.1 present, `cma` 4.6.0 pip-installable).
-- **Next:** blocked by 399c (not written or merged: it waits for 397c and 386c, agent 6). When 399c exists: fill the TBD(399c) parts (parameters, ranges, shock set), write the driver and caller (`results/council-search/`), run the identity, put the cost table in design.md, ask the guru to approve S1; then S2.
-- **Decisions:** the search design is a note only; nothing is built or run.
-- **Gotchas:** the cost in design.md is a formula until the scenario list is fixed; a 14-scenario rule at 300 paths is 4.2 weight, so the search needs about eight parts or a base-case screen.
-- **Resume:** branch `code/400-council-search`; read the 399c report and design first.
-- **Not run:** everything but the reading.
-- **State:** hold (blocked by 399c; design note pushed; `standard-checks` on PR 182, run 49034888668, read: green)
-- **What I would do next:** once 399c merges, read its report and design, fill the TBD(399c) parts of design.md, write the driver on 385c's `path_features`, run the identity, and put the cost table to the guru; if 399c's rule space has more than about eight parameters, run the base-case screen first.
+- **Done:** S1 on the levers on `main`: `results/council-search/run.py`, caller `.github/workflows/council-search.yml`, `design.md` (parameter table, 14 cells a rule, two objectives, cost table, questions). PR 204.
+- **Next:** read identity run 49165490206; replace the cost estimates with its wall times; guru answers design.md "For the guru" and approves; then S2 (screen, design, refinement, fresh seeds). Add 399c's multiplier as a `PARAMS` row once PR 194 merges.
+- **Decisions:** reference rule x 34, end 150k, k_ln 1.0, lag 1; core four x, end, k_ln, lag, the rest screened; years to six written from launch and from the start of replacement.
+- **Gotchas:** a push to `code/400-*` with a bracketed identity or smoke marker in the head commit message starts a run; screen, design and fresh are dispatches, so need the caller on `main`. Committed 364c and 391c numbers predate the 389c rebase: printed beside, not tested.
+- **Resume:** branch `code/400-search-driver`; `python project/tools/decode_read.py` reads the printed files.
+- **Not run:** the driver has not run anywhere before 49165490206 (checked for syntax only); no search stage; refinement not written.
+- **State:** hold (S1 pushed, waiting for the guru's approval); identity run 49165490206 started, not read.
 <!-- progress:end -->
+
+### Change report: 400c S1 (2026-12-13)
+- Task: 400c S1, on the levers on `main` without waiting for 399c.
+- Files changed: `results/council-search/run.py` (new, the driver); `.github/workflows/council-search.yml` (new, caller); `results/council-search/design.md` (rewritten); this brief (notes).
+- What is different now: the rule search has a driver with identity, screen, design and fresh stages, and a design with its cost for approval. No search has run.
+- New or changed interfaces: `run.py --stage identity|screen|design|fresh [--sobol-m --extra --rules --parts --part --workers --out --smoke --list]`; workflow "council search (400c)".
+- Acceptance criteria: fresh-seed front beside search front: not met (S2). Pace-only council and unreactive baseline on the same plot: not met (in the design rules; no plot yet). No rule chosen: met. Identity that a rule at the default equals its cell: written, run started, not read. Cost table in design.md: met, as estimates.
+- Deviations from the brief: started before 399c (the guru's instruction); no report, tables or plot yet; local refinement not written until the method is picked.
+- Risks / follow-ups: the identity run is the driver's first execution and may fail on an attribute or shape; the cost table is an estimate until its wall times are read; full plan about 27 job-hours.
+- Instruction friction: none.
+- Verification: `check_agent_docs.py` exit 0; `build_lane_plan.py --check` exit 0; `ast.parse` of the driver and YAML load of the caller, ok. Study run 49165490206 (commit c8de0d8b), started, not read; no artifact sha256 yet.
+- Overview sections likely needing an update: none.
+- Commit / branch: c8de0d8b, `code/400-search-driver`, PR 204.
