@@ -10,10 +10,10 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 374c (The interactive scenario explorer) |  |
-| Agent 3 | 406w (The findings digest) | 400c |
+| Agent 2 | 374c (The interactive scenario explorer) | 407c |
+| Agent 3 | 400c (Searching the council rule parameters for…) | 406w |
 | Agent 4 | 392c (Run 9) |  |
-| Agent 5 | 396c (A flow-limited fund rule) | 404c |
+| Agent 5 | 404c (The pack lines still at the old forecast) |  |
 | Agent 6 | 399c (The multi-instrument proactive council) |  |
 | OpenAI agent (notes only) | 402r (The ONS Round 8 correction of 3 December 2…) |  |
 <!-- agents:end -->
@@ -28,6 +28,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-13: 396c (the flow-limited fund rule) merged and retired: a ceiling does not help; 404c S1 (pack lines on the October outturn) merged.
 - 2026-12-13: 405c (Round 8 cell map), 399c S2 (rate multiplier, PR 194), 404c S1 (pending PR 200), 396c S3 (pending PR 202) and 406w S1 (PR 197) merged or pushed.
 - 2026-12-13: 406w S1: the findings digest is at `results/findings-digest.md` (blocks 4, 8 and run 9 wait on S2).
 - 2026-12-13: 389c (pack rebased to the real vintage; S2 grid read) and 403c (older printers) merged and retired; 392c S1 grid approved.
