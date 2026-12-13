@@ -10,7 +10,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 374c (The interactive scenario explorer) |  |
+| Agent 2 | 374c (The interactive scenario explorer) | 407c |
 | Agent 3 | 400c (Searching the council rule parameters for…) | 406w |
 | Agent 4 | 392c (Run 9) |  |
 | Agent 5 | 404c (The pack lines still at the old forecast) |  |
