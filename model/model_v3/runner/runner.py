@@ -76,7 +76,7 @@ class Ctx:
     arm: object = 'legacy'  # 'legacy' or 'household' (arm.build: a dict names the scenario): read by core_run
     fund: object = None     # fund_switches.setting (216c): None, every fund switch off
     order: object = None    # fund_switches.order (276c): None, the replacement rule's parallel order
-    levy: object = None; thr: object = None; gov: object = None   # gov: fund_switches.cost (304c): None, the fund pays its own running cost | levy.setting (284c): None, M1b is I-D7a every year; else {'tau'}, the credited levy | threshold.setting (298c): None, a fixed threshold
+    levy: object = None; thr: object = None; rate: object = None; gov: object = None   # gov: fund_switches.cost (304c): None, the fund pays its own running cost | levy.setting (284c): None, M1b is I-D7a every year; else {'tau'}, the credited levy | threshold.setting (298c): None, a fixed threshold
     promise: object = None  # promise(levers) (313c): None, no coverage floor | {'cover', 'fall'}
     rsize: object = None    # waterfall.return_size_setting(levers) (401c): None | dict(base, floor, q)
     lbound: object = None   # waterfall.bound_setting(levers) (349c): None | 'a3' | the multiple of GDP the l A part of L* is capped at
@@ -113,7 +113,7 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
     bill, income = bd.pack_deciles(pack)
     gdp_g = float(np.mean(rv.gdp_growth(pack, rt.real_series(pack)[0])))
     return Ctx(pack, reg, mp, tuple(tier1), frozenset(manifest_ids), frozenset(once), {i: float(reg[i].central) for i in ids}, rv.taxes(pack, mp['x2']['lines'], mp['parts']), bill, income,
-               one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {}, order=fs.order(levers), levy=lv.setting(levers), thr=ths.setting(levers), gov=fs.cost(levers), promise=promise(levers), inc=incidence_method(levers), years=horizon(levers), eff=ef.setting(levers), fcap=wf.cap_setting(levers), fflow=fr.setting(levers), runit=wf.unit_setting(levers), lbound=wf.bound_setting(levers), rsize=wf.return_size_setting(levers), regime=wf.regime(levers), lines=lg.setting(levers), anchor=la.setting(levers), scope=incidence_scope(levers))
+               one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {}, order=fs.order(levers), levy=lv.setting(levers), thr=ths.setting(levers), rate=ths.rate_setting(levers), gov=fs.cost(levers), promise=promise(levers), inc=incidence_method(levers), years=horizon(levers), eff=ef.setting(levers), fcap=wf.cap_setting(levers), fflow=fr.setting(levers), runit=wf.unit_setting(levers), lbound=wf.bound_setting(levers), rsize=wf.return_size_setting(levers), regime=wf.regime(levers), lines=lg.setting(levers), anchor=la.setting(levers), scope=incidence_scope(levers))
 
 
 def incidence_method(levers):
@@ -252,8 +252,8 @@ def core_run(ctx, theta, spec, g, gdp_g, full=False, tweak=None):
     """317c: ctx.thr 'triggered' is a fixed point: pass 0 walks the staircase calendar, each next pass sets every path's levels from the last pass's share of the six replaced and fund over liabilities (ths.levels) and walks again, until no
     level moves or `max_passes` (raw.thr: k, wait, passes, unsettled). Anything else is one pass, exactly as before."""
     s = ctx.thr
-    if s and s.get('path') == 'controlled':
-        return _controlled(ctx, theta, spec, g, gdp_g, full, tweak, ths.control(s))
+    if ctx.rate or (s and s.get('path') == 'controlled'):
+        return _controlled(ctx, theta, spec, g, gdp_g, full, tweak, s)
     if not s or s.get('path') != 'triggered':
         return _core_pass(ctx, theta, spec, g, gdp_g, full, tweak)
     k = None
@@ -272,21 +272,37 @@ def core_run(ctx, theta, spec, g, gdp_g, full=False, tweak=None):
     return raw
 
 
-def _controlled(ctx, theta, spec, g, gdp_g, full, tweak, c):
-    """386c: the council's threshold control is a fixed point like 317c's: pass 0 holds the start level, each next pass sets every path's levels from the last pass's observed runway (ths.control_levels: the level of a year reads the years before it) and walks again, until no
-    level moves or `max_passes` (raw.thr: k the levels the last pass walked, next the levels the rule gives on its runway, pending, passes, unsettled, started)."""
-    k = None
-    for n in range(1, c['max_passes'] + 1):
-        raw = _core_pass(ctx, theta, spec, g, gdp_g, full, tweak, {**c, 'k': k})
+def _controlled(ctx, theta, spec, g, gdp_g, full, tweak, s):
+    """386c, 399c: the council's walk-side instruments, the threshold (`s`, path controlled) and the rate multiplier (ctx.rate), are a fixed point like 317c's: pass 0 holds the start levels, each next pass sets every path's levels from the last pass's observed runway
+    (ths.control_levels: the level of a year reads the years before it) and walks again, until no level of either instrument moves or the largest `max_passes` (raw.thr: k the threshold's levels the last pass walked, next the levels the rule gives, pending, passes, unsettled, started; rate_k, rate_next, rate_pending the rate's)."""
+    ct = ths.control(s) if s and s.get('path') == 'controlled' else None
+    top = spec['knots'][-1][1] if spec.get('knots') else spec['tau_m']
+    cr = ths.rate_control(ctx.rate, top) if ctx.rate else None
+    lad = ths.rate_ladder(cr) if cr else None
+    k = kr = None
+    for n in range(1, max(c['max_passes'] for c in (ct, cr) if c) + 1):
+        thr = {**(ct or {'path': 'fixed'}), **({'k': k} if ct else {}), **({'mu': lad[kr]} if cr and kr is not None else {})}
+        raw = _core_pass(ctx, theta, spec, g, gdp_g, full, tweak, thr)
         rp = raw.r.get('repl')
         if rp is None or 'runway' not in rp:
-            raise ValueError("threshold_path 'controlled' needs the waterfall fund and a replacement rule (--fund waterfall --replacement ...)")
-        k2, pending = ths.control_levels(rp['runway'], rp['started'], c)
-        moved = (k2 != (np.full_like(k2, ths.start_level(c)) if k is None else k)).any(axis=0)
-        object.__setattr__(raw, 'thr', dict(k=np.full_like(k2, ths.start_level(c)) if k is None else k, next=k2, pending=pending, passes=n, unsettled=moved, started=rp['started']))
+            raise ValueError("threshold_path 'controlled' and rate_control need the waterfall fund and a replacement rule (--fund waterfall --replacement ...)")
+        out, moved = {}, np.zeros(rp['started'].shape[1], bool)
+        if ct:
+            k2, pend = ths.control_levels(rp['runway'], rp['started'], ct)
+            used = np.full_like(k2, ths.start_level(ct)) if k is None else k
+            mv = (k2 != used).any(axis=0)
+            out.update(k=used, next=k2, pending=pend, passes=n, unsettled=mv, started=rp['started'])
+            moved, k = moved | mv, k2
+        if cr:
+            r2, rpend = ths.control_levels(rp['runway'], rp['started'], cr, ths.rate_start(cr))
+            used = np.full_like(r2, ths.rate_start(cr)) if kr is None else kr
+            mv = (r2 != used).any(axis=0)
+            out.update(rate_k=used, rate_next=r2, rate_pending=rpend, passes=n, rate_unsettled=mv, started=rp['started'])
+            moved, kr = moved | mv, r2
+        out['unsettled'] = moved
+        object.__setattr__(raw, 'thr', out)
         if not moved.any():
             return raw
-        k = k2
     return raw
 
 
@@ -298,6 +314,8 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None):
     b = (tweak or (lambda x: x))(shaped(ctx, theta, spec['ratio']))
     rate = sc.knots_function(spec['knots'], b.w_min) if spec.get('knots') else sc.rate_function(spec['k_ln'], spec['tau_0'], spec['tau_m'], b.w_min, 'logistic_ln')      # 397c: a curve by knots
     lam, ar = {**env_of(ctx, theta).lam, **sw.phase_kw(ctx.arm), **({'threshold_path': thr} if thr else {})}, ab.build(ctx.arm, ctx, theta, b, g, gdp_g)
+    if thr and thr.get('mu') is not None and ar.name == 'legacy':
+        raise RunnerError('rate_control needs the household arm: the legacy arm walks the years without the council')
     c, tap = ar.c, (bd.Tap(b, gdp_g, len(b.labels), P, **{k: lam[k] for k in ('n_phase', 'index') if k in lam}) if ar.name != 'legacy' else None)    # 152c: the household arm walks the years once: the ledger's walk (revenue.run_lines) feeds the burden's line flows
     fl = None if tap else bd.line_flows(b, rate, gh, gdp_g, c, hook=ar.make(), **lam)
     if tap or full or ctx.promise:

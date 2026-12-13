@@ -105,3 +105,23 @@ class Control:
         return dict(level=self.LEVEL, band=self.BAND, runway=self.RUN, raw_runway=self.raw, reinstated=reinstated, levels=lv, years_at=np.array([(started & (self.LEVEL == v)).sum(axis=0) for v in lv]),
                     years_reversing=(started & (self.LEVEL < 0)).sum(axis=0), reinstated_total=reinstated.sum(axis=0), changes=(started[1:] & (self.LEVEL[1:] != self.LEVEL[:-1])).sum(axis=0), direction_changes=dirs,
                     stable_year=stable, settled_year=settled, w=w)
+
+
+ORDERS = {'rate_first': ('rate', 'pace', 'threshold'), 'threshold_first': ('threshold', 'pace', 'rate'), 'pace_first': ('pace', 'threshold', 'rate'), 'together': None}   # 399c: which instrument acts at the earliest warning; the rest follow in the order shown
+
+
+def staggered(order, pace, threshold, rate, s=10.0):
+    """399c: the three instruments' settings (copies) with their bands (`r_low`, `r_high`) moved up by `s (2 - k)` years of runway for the instrument k-th in `order` (0 first): the first acts at the earliest warning, the last at the lowest runway; 'together' moves none.
+    The instruments' own defaults are the bands before the move; a setting that is None (off) stays None. The same bands serve the way down (first in, first out)."""
+    if order not in ORDERS:
+        raise ValueError(f'order is one of {sorted(ORDERS)}, got {order!r}')
+    rank = {} if ORDERS[order] is None else {n: s * (2 - k) for k, n in enumerate(ORDERS[order])}
+    out = {}
+    for n, c, d in (('pace', pace, COUNCIL), ('threshold', threshold, None), ('rate', rate, None)):
+        if c is None:
+            out[n] = None
+            continue
+        c = dict(c)
+        lo, hi = c.get('r_low', d['r_low'] if d else 20.0), c.get('r_high', d['r_high'] if d else 40.0)
+        out[n] = {**c, 'r_low': lo + rank.get(n, 0.0), 'r_high': hi + rank.get(n, 0.0)}
+    return out
