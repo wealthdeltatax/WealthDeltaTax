@@ -1,6 +1,6 @@
 # 397: The control authority of the tax schedule: tau_0, tau_m, k_ln, the curve family and the threshold
 
-- **Status:** review (S2; PR 186)
+- **Status:** review; S1 merged (PR 179); S2 is PR 186 (report and change report written)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3

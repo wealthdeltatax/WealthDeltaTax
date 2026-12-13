@@ -1,6 +1,6 @@
 # 394: The provenance table: a committed generator, the sourceless rows, and the not-evidenced rows ranked by what they move
 
-- **Status:** ready
+- **Status:** underway: S1 merged (PR 187); S2 next
 - **Agent:** 4
 - **Needs:** ~389c
 - **Length:** 2
@@ -45,11 +45,11 @@ Findings to use (395r): the summary counts are stale (437 rows, 51 levers, 182 a
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
+- **Done:** S1 (pushed, checks not yet read): `project/tools/build_parameter_provenance.py` regenerates `model-specs/parameter-provenance.csv` and `.md` (`--check` prints what differs); register-row columns, the pack rows, the counts and the source table are derived on every run; the hand-kept columns (evidence kind data or literature, ledger and lever-register links, notes, the 51 lever rows apart from their value) are in `model-specs/parameter-provenance-curated.csv`, the prose in `project/tools/parameter_provenance_template.md`. `tests/project/tools/test_parameter_provenance_generator.py`: the committed files equal the output; a source deleted from a register row changes the output; a lever missing from the curated csv appears as not evidenced.
+- **Next:** read `standard-checks`; S2 (the sourceless list and the ranking section).
+- **Decisions:** the generator is built from the table, not from the lost 375c script: it reproduces the committed table except for three differences, all corrections: the 389c rows (source text and date now come from the register's source row ST12, not hand-typed), the levers count (51, the md said 50: 391c's `fund_cap_gdp`) and `pack.GBR.receipts.csv` (the manifest's vintage), plus `levers.council_control` (its What cell was hand-edited in the md, the csv had the other text).
+- **Gotchas:** a (J) row is "assumption" by rule; a non-(J) row with sources is data or literature by the curated `evidence` column (the kind of evidence is a judgement that no file records); a non-(J) row without sources is "not evidenced". A new register source code needs its table row in `inputs.md` or `inputs-added/`.
 - **Resume:** none.
-- **Not run:** everything.
-- **State:** not started
+- **Not run:** the test (CI only).
+- **State:** S1 pushed; `standard-checks` not yet read.
 <!-- progress:end -->

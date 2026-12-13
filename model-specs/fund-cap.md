@@ -21,3 +21,9 @@ With the waterfall's cap flag on (extra-cut case E1, the register central, or I-
 
 ## Study
 `results/fund-cap/run.py`: c in {off, 2, 3, 5, 10}, both uses, situations a and b, 200 paths by three seeds, 300 years, the 268c council on the 299c base cell (tranche levy, net 1% of GDP, fixed threshold, no opening reserve, promise floor off).
+
+## The GDP form and the council (391c)
+`fund_cap_gdp` = g (a multiple of GDP above 0; not together with `fund_cap`): `X = max(L - g x GDP_t, 0)`, same gates (S at its target, a live reserve unit, the promise floor, the deferred refunds), same release modes; the study sweeps `replace` only (author ruling 2026-12-12).
+With `council_control` on the GDP form is allowed (the L* form stays refused): the council's rules apply as in 364c (it reads cash, L and its own D; the pace, lag, bands and anti-oscillation parts are unchanged) and the cap release is an extra source of replacement on top of the council's pace, not a replacement for it.
+**Interaction in one year (guru default, tested):** a year in which the council's level is a reversal (f below 0; the retired taxes come back pro rata) skips the cap release: the reversal wins, L keeps the excess, and the withheld pounds are recorded as `cap_skipped` (T, P; present only with the GDP form). A holding year (f = 0) and a forward year release as usual.
+A cap above L changes nothing: every key shared with the cap-off run is equal (test `test_fund_cap_gdp.py`).
