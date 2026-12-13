@@ -1,6 +1,6 @@
 # 374: The interactive scenario explorer (levers by outcomes)
 
-- **Status:** ready; released by the author 2026-12-13
+- **Status:** review; S1 (design note and mock) stops for the author
 - **Agent:** 2
 - **Needs:** ~403c
 - **Length:** 3
@@ -46,11 +46,15 @@ Take this after 403c (`project/briefs/open/403c*`). S1 stops for the author. If 
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** none until released.
-- **Decisions:** none.
-- **Gotchas:** none.
-- **Resume:** none.
-- **Not run:** everything.
-- **State:** hold
+- **Done:** S1, the design note `results/dashboard/explorer-design.md` and a mock on real data (`results/dashboard/explorer_mock.py` builds `explorer-mock.html` from `results/threshold-grid/cells.csv`, 228 computed cells). Parallel coordinates with stepped selectors that reach only computed cells, the three failure axes on the outcome side, a colour switch (none, severity, persistence, runway) with a stated legend, no tier the default colour, no number computed in the page. New test `tests/project/tools/test_explorer_mock.py`.
+- **Next:** the author reads the note and rules on its six open questions (opening tier per axis, the colour bins, the descent axis, P10 to P90 per lever, one page or two, the old Map view). Then S2: the view in `results/dashboard/`, its test, the headless check.
+- **Decisions:** the 385c grid is the data source (the only merged grid with the three axes as stored shares); the 397c schedule study has the axes on other levers (a second page); run 8's cube, the proactive council, the fund-cap council and the 401c tables lack the axes or a csv. Selectors replace sliders so no uncomputed cell is reachable.
+- **Gotchas:** the stored bands close to 1e-3, not 1e-6 (six-digit storage). The mock opens each outcome axis on its worst tier, which is a choice (question 1). It does not yet mark the reference cell.
+- **Resume:** branch `code/374-explorer-design`; if agent 2 has no tokens for S2, agent 6 takes it after 405c.
+- **Not run:** the test (Actions only; its logic ran as a plain script and passed), the headless dashboard check, phone width, Firefox and Safari.
+- **Checks:** `standard-checks` green on PR 203 (run 151244027396, read; it includes `test_explorer_mock.py`).
+- **State:** review (S1 stops for the author)
 <!-- progress:end -->
+
+## Change report
+- Added `results/dashboard/explorer-design.md`, `results/dashboard/explorer_mock.py`, `results/dashboard/explorer-mock.html`, `tests/project/tools/test_explorer_mock.py`. No change to `build.py`, `index.html`, the model, any default or any study. Inside the brief's Touches (`results/dashboard/`, its test). No run started. READY: no, NEEDS THE AUTHOR (S1 stops for the author's ruling).
