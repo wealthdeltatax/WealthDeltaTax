@@ -1,6 +1,6 @@
 # 392: Run 9: the full suite with the council, the threshold paths and the three failure axes
 
-- **Status:** underway; grid approved; 389c S2 merged and read (guru, 2026-12-13); part 0 waits only for the guru's run 9 predictions
+- **Status:** underway; grid approved; 389c S2 read; the guru's predictions are committed (`results/headline/run9-predictions.md`): part 0 may be dispatched
 - **Agent:** 4
 - **Needs:** ~399c
 - **Length:** 3
