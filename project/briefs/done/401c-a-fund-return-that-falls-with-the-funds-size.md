@@ -1,6 +1,6 @@
 # 401: A fund return that falls with the fund's size against the asset base
 
-- **Status:** review; the change is PR 191 on main's base (PR 188 landed on the wrong branch); checks running
+- **Status:** done; PR 191 merged 2026-12-13 (PR 188 landed on a stacked base and was re-landed)
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2
@@ -48,7 +48,7 @@ Rules: stop at any stage that stops for the author or the guru (push it, say wha
 - **Gotchas:** a new lever needs a provenance row (375c's test) and a `levers_sha256` re-pin; `waterfall.py` budget 275 to 295. Artifact download is blocked: figures are from the logs.
 - **Resume:** none.
 - **Not run:** other seeds, other levies and paces, 10,000 paths, other M, floor, q, other proactive settings.
-- **State:** review (NEEDS THE AUTHOR: reads the answer; the diff goes beyond the brief's Touches by `lever_smoke.json`, `fund_switches.py`, the provenance table; stacked on PR 184)
+- **State:** done
 <!-- progress:end -->
 
 ## Change report
