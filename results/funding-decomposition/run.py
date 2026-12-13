@@ -30,6 +30,8 @@ BREACH = 0.01                                                  # % of GDP: the 2
 YEARS = (50, 100, 200)
 WINDOWS = ((1, 10), (11, 50), (51, 100), (101, 200), (201, 300))
 RES_TOL = 1e-6                                                 # % of GDP: the acceptance bound on the sources' identity
+TERMS = ('return', 'receipts', 'refunds_paid', 'costs_paid', 'replacement_paid', 'release_and_repaid', 'cap_cut_and_rebate', 'planned_draw')          # 383c's stock identity, results/fund-size/run.py `terms`
+SIGN = dict(zip(TERMS, (1, 1, -1, -1, -1, -1, -1, -1)))
 CHUNK = 50
 
 
@@ -64,6 +66,15 @@ def series(raw, seed_pct):
     s['gain'] = gain
     s['recon_err'] = float(np.abs(wg - s['wgain']).max() / max(np.abs(s['wgain']).max(), 1e-30)) if hasattr(raw, 'rate') else None          # the rebuilt rate x gain against the run's own wgain (rate-trace asserts 1e-9)
     s['resid_sources'] = np.abs(s['M1a'] + s['M1b'] + s['M1c'] - s['M1d'] - s['M1'])
+    zero = np.zeros_like(gdp)
+    draw, rep_ = (g(k) if k in f else zero for k in ('gov_draw', 'gov_repaid'))
+    carried_prev = shift(g('unpaid') - g('carried_paid'))
+    leave = (g('release') + rep_) if bool(f['cap_on']) else (g('extra_used') + rep_)
+    t = dict(**{'return': rr * prev0}, receipts=(s['M1a'] + s['M1b']) / 100.0 * gdp + (g('due') - carried_prev), refunds_paid=g('paidS') + g('paidL') + g('carried_paid'), costs_paid=g('cost_paid'), replacement_paid=g('repl_paid'),
+             release_and_repaid=leave, cap_cut_and_rebate=(g('cap_cut') + g('rebate')) if 'cap_cut' in f else zero, planned_draw=g('dC_plan') + g('dL_plan'))
+    s['resid_383c'] = 100.0 * np.abs((stock - prev0) - sum(SIGN[k] * t[k] for k in TERMS)) / gdp                                  # the 383c stock identity closed in pounds, as % of the year's GDP
+    Sp = shift(stock)                                                                                                        # revenue.py's own Sp (no seed in year 1): M1c = 100 (Sp rr - (S - Sp) - rebate) / gdp
+    s['resid_m1c'] = np.abs(s['M1c'] - 100.0 * (Sp * rr - (stock - Sp) - (g('rebate') if 'rebate' in f else zero)) / gdp)
     return s
 
 
@@ -80,7 +91,7 @@ def measures(s, gl, lo, hi):
     with np.errstate(all='ignore'):
         sh = lambda v: np.where(big, dsum(v, lo, hi) / d, np.nan)
         m.update(sh_take=sh(s['M1a'] * s['gdp']), sh_levy=sh(s['M1b'] * s['gdp']), sh_fund=sh(s['M1c'] * s['gdp']), sh_gap=sh(-s['M1'] * s['gdp']), sh_return=sh(s['ret_pct'] * s['gdp']),
-                 F1=dsum(s['wbase'], lo, hi) / dsum(s['gdp'], lo, hi), F2=dsum(s['wgain'], lo, hi) / dsum(s['gain'], lo, hi), net_rate=dsum(s['wdt_bn'], lo, hi) / dsum(s['gain'], lo, hi),
+                 F1=dsum(s['wbase'], lo, hi) / dsum(s['gdp'], lo, hi), F2=dsum(s['wgain'], lo, hi) / dsum(s['gain'], lo, hi), net_rate=dsum(s['wdt_bn'], lo, hi) / dsum(s['gain'], lo, hi), F4=dsum(s['wdt_bn'], lo, hi) / dsum(s['wgain'], lo, hi),
                  gain_over_wealth=dsum(s['gain'], lo, hi) / dsum(s['wbase'], lo, hi))
     return m
 
@@ -114,13 +125,14 @@ def cell(sit, x, levy, P):
                             share_sum_check=float(m['sh_take'][p] + m['sh_levy'][p] + m['sh_fund'][p] + m['sh_gap'][p] - 1.0) if np.isfinite(m['sh_take'][p]) else None))
     br = (s['unmet_pct'] > BREACH).any(axis=0)
     out = dict(situation=sit, x=x, levy=levy, paths=int(Pn), horizon=int(T), solved_x=float(xs), picks=pick, paths_with_breach_share=float(br.mean()),
-               max_abs_resid_sources_pct_gdp=float(s['resid_sources'].max()), gain_reconstruction_rel_err=s['recon_err'], sources_identity_ok=bool(s['resid_sources'].max() < RES_TOL))
+               max_abs_resid_sources_pct_gdp=float(s['resid_sources'].max()), gain_reconstruction_rel_err=s['recon_err'], sources_identity_ok=bool(s['resid_sources'].max() < RES_TOL), max_abs_resid_383c_pct_gdp=float(s['resid_383c'].max()), max_abs_resid_m1c_pct_gdp=float(s['resid_m1c'].max()),
+               stock_identity_ok=bool(max(s['resid_383c'].max(), s['resid_m1c'].max()) < RES_TOL))
     t1 = []                                                                                    # test 1: the take against private wealth, by window
     for (a, b) in WINDOWS:
         if a > T:
             continue
         m = measures(s, None, a, min(b, T))
-        t1.append(dict(window=f'{a}-{min(b, T)}', **{k: pct(m[k], 50) for k in ('M1a', 'F1', 'F2', 'net_rate', 'gain_over_wealth', 'payers_pct', 'M1b', 'M1d')}))
+        t1.append(dict(window=f'{a}-{min(b, T)}', **{k: pct(m[k], 50) for k in ('M1a', 'F1', 'F2', 'F4', 'net_rate', 'gain_over_wealth', 'payers_pct', 'M1b', 'M1d')}))
     out['test1_take_by_window'] = t1
     t2 = []                                                                                    # test 2: L/GDP* = (D - take) / (r - g), take = M1a + M1b, on the ten years ending at Y
     for Y in (100, 200):
