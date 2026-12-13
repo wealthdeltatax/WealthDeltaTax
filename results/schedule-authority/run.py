@@ -46,7 +46,7 @@ TOL_M2 = 1e-3                                                          # relativ
 RAMP_TOP = 1000.0                                                      # multiples of the threshold at which the ramp reaches tau_m
 TAU0, TAUM, K_LN, END = 0.04, 0.9, 1.0, 150_000                        # the default: run 8's schedule (levers.json axes; `council_two`'s 217c schedule)
 tg.SEEDS3 = SEEDS                                                    # cell_row writes `seeds` from it
-CAP = 1.0 + 1e-12
+CAP = 1.0
 SCHED = {}                                                             # the schedule the next cores run with (set per unit, in the process that runs it)
 _core0 = hr.cs.ct.core
 
@@ -136,7 +136,7 @@ def run_chunk(q, s, sit, a, b, seed=SEED, H=None, x=X):
 def solve_s(q, sit, target):
     """The scale s with M2 = target by secant on 200 paths over SOLVE_H years; M2 is nearly linear in s. Returns (s, M2 at s, evaluations) or (None, last M2, n) if not converged."""
     ev = {}
-    smax = CAP / max(eff_rates(q, 1.0))                                  # the largest scale whose rates stay at most 1.0 (the 249c cap); a trial above it would be refused by the curve
+    smax = (1.0 - 1e-9) * CAP / max(eff_rates(q, 1.0))                                  # the largest scale whose rates stay at most 1.0 (the 249c cap); a trial above it would be refused by the curve
 
     def f(s):
         if s not in ev:
