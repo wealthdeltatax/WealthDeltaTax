@@ -32,7 +32,7 @@ def test_the_release_is_what_is_above_g_times_gdp_by_hand():
 
 
 def test_a_cap_above_L_changes_nothing_with_the_council_on_and_off():
-    for hook in (lambda: make(), lambda: rp.Replacement(BASE, GDP, dict(x=0.1, extra='E0', n_one=6))):
+    for hook in (lambda: make(), lambda: rp.Replacement(BASE, GDP, dict(x=0.1, extra='E0', n_one=6)), lambda: rp.Replacement(BASE, GDP, dict(x=0.1, extra='E0', n_one=6, council=dict(watch=True)))):
         a, b = go(None, hook()), go(1e9, hook())
         assert all(np.array_equal(a[k], b[k]) for k in a if isinstance(a[k], np.ndarray) and a[k].dtype != object)
         assert b['cap_cut'].sum() == 0 and b['cap_skipped'].sum() == 0 and b['cap_bound_year'][0] == 0
