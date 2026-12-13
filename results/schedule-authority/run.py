@@ -4,14 +4,14 @@ The settings are run 8's (288c): situations a and b, the unreactive council, the
 A curve is one of: `logistic_ln` (tau_0, tau_m, k_ln, as run 8), or a curve by KNOTS (core/schedule.py `knots_function`: a rate at each multiple of the threshold, straight lines in ln(W / W_min), no steps): flat (one rate), ramp (tau_0 at the threshold rising
 in ln W to tau_m at 1,000 times the threshold). The threshold is the end threshold of 385c (ratio = pounds / 300,000: 75k 0.25, 150k 0.5, 300k 1.0), fixed.
 Units: kind `asbuilt` (the curve as written) and kind `matched` (the same curve scaled by s, tau_0 and tau_m x s, or every knot rate x s, so that the wealth-tax equivalent M2 is the target 1.0 or 1.5 % of wealth a year: s solved by secant on 200 paths over 60 years
-(M2 reads the short window only and the household arm does not depend on the council: the smoke checks that 60 years give the same M2 as the full horizon)). The 249c cap (a marginal rate of at most 100% of the gain, so every effective rate at most 1.0) is checked at every
-knot; a cell that fails is written with `cap_ok` 0, its largest rate and the reason, and is not run (above 1.0 is the redistribution regime, out of this map).
+(M2 reads the short window only and the household arm does not depend on the council: the smoke checks that 60 years give the same M2 as the full horizon)). A top effective rate above 1.0 (more than the whole gain) is run, as 294c did: the curve is built at a top rate of 1.0 and the excess is the constant multiplier `mu` (`council_two.core`'s `mu`), and the cell is
+labelled `regime` redistribution (top rate above 1.0) or gains (the author, 2026-12-13: tau_m above 1 is explored).
 Per cell: M2 (overall and by wealth band, as `burden.m2`), the share of households paying, relief (M1a + M1b + M1c, % of GDP) and the retired taxes M1d, the median time to replace the six and the nine, and 382c's three failure axes (385c's `path_features`).
 Usage (Actions only): NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/schedule-authority/run.py --parts 4 --part 0 --workers 3 --out out [--smoke | --identity] [--list]"""
 import sys, os, csv, json, time, argparse, importlib.util, multiprocessing as mp
 ap = argparse.ArgumentParser()
 ap.add_argument('--parts', type=int, default=4)
-ap.add_argument('--part', type=int, default=0)
+ap.add_argument('--part', type=int, default=0, help='0 to 3 the planned parts, 4 the tau_m axis beyond 1')
 ap.add_argument('--workers', type=int, default=1)
 ap.add_argument('--out', default='out')
 ap.add_argument('--smoke', action='store_true', help='the identity checks, then 3 units of the part, 50 paths, 30 years, one seed: a check of the driver, not the study')
@@ -30,6 +30,8 @@ _s.loader.exec_module(tg)
 sys.argv = _argv
 hr, np = tg.hr, tg.np
 from model_v3.core import burden as bd
+from model_v3.core import schedule as sc
+ct = hr.cs.ct
 
 SMOKE = ARGS.smoke
 REDO = ('matched|b|k_0.5|M2_1',)
@@ -46,16 +48,37 @@ TOL_M2 = 1e-3                                                          # relativ
 RAMP_TOP = 1000.0                                                      # multiples of the threshold at which the ramp reaches tau_m
 TAU0, TAUM, K_LN, END = 0.04, 0.9, 1.0, 150_000                        # the default: run 8's schedule (levers.json axes; `council_two`'s 217c schedule)
 tg.SEEDS3 = SEEDS                                                    # cell_row writes `seeds` from it
-CAP = 1.0
 SCHED = {}                                                             # the schedule the next cores run with (set per unit, in the process that runs it)
-_core0 = hr.cs.ct.core
+MU = [1.0]                                                             # the constant multiplier of the next cores (the excess of a top rate above 1.0), 1.0: none
+_core0 = ct.core
 
 
 def _core(*a, spec=None, **k):
-    return _core0(*a, **k, spec=dict(spec or hr.cs.sw.SPEC, **SCHED))
+    mu = np.full((ct.T, a[2].shape[1]), MU[0]) if MU[0] != 1.0 else None          # a[2] is the growth array (T, P)
+    return _core0(*a, **k, mu=mu, spec=dict(spec or hr.cs.sw.SPEC, **SCHED))
 
 
-hr.cs.ct.core = _core
+ct.core = _core
+_kf0 = sc.knots_function
+
+
+def _kf(knots, W_min):
+    """knots_function with the multiplier mu applied as `council_two` applies it to the logistic."""
+    base = _kf0(knots, W_min)
+
+    def f(W):
+        v = np.asarray(base(W), float)
+        if ct.CFG['mu'] is None:
+            return v
+        n, P = (v.shape[0] if v.ndim else 0), ct.CFG['mu'].shape[1]
+        if n == 0 or n % P:
+            ct.ODD[0] += 1
+            return v
+        return v * np.repeat(ct.CFG['mu'][ct.YEAR[0] - 1], n // P)
+    return f
+
+
+sc.knots_function = _kf
 
 
 def shape(sid, family, tau_0=TAU0, tau_m=TAUM, k_ln=K_LN, end=END, level=None):
@@ -93,23 +116,29 @@ def unit(q, sit, kind, target=None, line=False):
     return dict(sit=sit, q=q, kind=kind, target=target, line=line, key=key, weight=(0.25 if kind == 'matched' else 0.0) + len(SEEDS) + (0.8 if line else 0.0), flat_matched=flat_matched)
 
 
-def units():
-    u, sh = [], shapes()
+def extra_shapes():
+    """Added after the first parts were planned (the author, 2026-12-13: tau_m above 1 is explored): the tau_m axis beyond 1; run as part 4."""
+    return [shape(f'taum_{v:g}', 'logistic_ln', tau_m=v) for v in (1.2, 1.5)]
+
+
+def units(extra=False):
+    u, sh = [], (extra_shapes() if extra else shapes())
     on = lambda q: q['sid'] in ('default', 'ramp', 'flat_0.2') or q['sid'].split('_')[0] in ('tau0', 'taum', 'k', 'end')       # the pace line: the default, the axis cells, the flat, the ramp, and the matched version of each (the guru, 2026-12-13)
     for sit in 'ab':
         u += [unit(q, sit, 'asbuilt', line=on(q)) for q in sh]
-        matched = [q for q in sh if q['family'] != 'flat'] + [next(q for q in sh if q['sid'] == 'flat_0.2')]          # the flat curves are one shape after scaling: one of them is matched
+        matched = [q for q in sh if q['family'] != 'flat'] + ([] if extra else [next(q for q in sh if q['sid'] == 'flat_0.2')])          # the flat curves are one shape after scaling: one of them is matched
         u += [unit(q, sit, 'matched', t, line=on(q)) for q in matched for t in TARGETS]
     return u
 
 
 def set_sched(q, s=1.0):
+    """The curve times s. A top rate above 1.0 is the curve at a top rate of 1.0 (every rate divided by M) and mu = M, as 294c built tau_m above 1."""
+    M = max(1.0, max(eff_rates(q, s)))
+    MU[0] = M
     SCHED.clear()
-    SCHED.update(tau_0=q['tau_0'] * s, tau_m=q['tau_m'] * s, k_ln=q['k_ln'], ratio=hr.PD.RATIO(q['end']))
+    SCHED.update(tau_0=q['tau_0'] * s / M, tau_m=q['tau_m'] * s / M, k_ln=q['k_ln'], ratio=hr.PD.RATIO(q['end']))
     if q['knots']:
-        SCHED['knots'] = tuple((m, r * s) for m, r in q['knots'])
-    else:
-        SCHED.pop('knots', None)
+        SCHED['knots'] = tuple((m, r * s / M) for m, r in q['knots'])
 
 
 def m2_paths(raw):
@@ -136,7 +165,6 @@ def run_chunk(q, s, sit, a, b, seed=SEED, H=None, x=X):
 def solve_s(q, sit, target):
     """The scale s with M2 = target by secant on 200 paths over SOLVE_H years; M2 is nearly linear in s. Returns (s, M2 at s, evaluations) or (None, last M2, n) if not converged."""
     ev = {}
-    smax = (1.0 - 1e-9) * CAP / max(eff_rates(q, 1.0))                                  # the largest scale whose rates stay at most 1.0 (the 249c cap); a trial above it would be refused by the curve
 
     def f(s):
         if s not in ev:
@@ -148,10 +176,7 @@ def solve_s(q, sit, target):
     m0 = f(s0)
     s1 = target / m0 if m0 > 0 else 2.0
     for _ in range(8):
-        s1 = min(s1, smax)
         m1 = f(s1)
-        if s1 >= smax and m1 < target * (1.0 - TOL_M2):                  # even at the cap the take is short of the target: the cell is a cap failure
-            return 'cap', m1, len(ev)
         if abs(m1 - target) <= TOL_M2 * target:
             return s1, m1, len(ev)
         if abs(m1 - m0) < 1e-12:
@@ -186,14 +211,11 @@ def job(u):
         s, m2s, ne, why = 1.0, None, 0, ''
         if u['kind'] == 'matched':
             s, m2s, ne = solve_s(q, sit, u['target'])
-            if s == 'cap':
-                return u, dict(row0, status='cap_fails', scale='', max_rate=1.0, cap_ok=0, solve_M2=m2s, solve_evals=ne, why=f'M2 {u["target"]:g} not reachable with every rate at most 1.0 (249c): M2 at the cap {m2s:.4f}'), [], None
             if s is None:
                 return u, dict(row0, status='not_converged', scale='', cap_ok='', solve_M2=m2s, solve_evals=ne, why='secant did not reach the target in 8 steps'), [], None
         top = max(eff_rates(q, s))
-        row0.update(scale=s, max_rate=top, cap_ok=int(top <= CAP), solve_M2=m2s if m2s is not None else '', solve_evals=ne)
-        if top > CAP:                                                    # the 249c cap fails: listed with its reason, not run
-            return u, dict(row0, status='cap_fails', why=f'effective marginal rate {top:.4f} above 1.0 (249c)'), [], None
+        row0.update(scale=s, max_rate=top, regime='redistribution' if top > 1.0 else 'gains', solve_M2=m2s if m2s is not None else '', solve_evals=ne)
+        odd0 = ct.ODD[0]
         feats, m2l, rel = [], [], {}
         for sd in SEEDS:                                                 # three seeds of 1,000 paths, pooled; one at a time to keep the memory of one chunk
             c, raw, hk, ctx0, th2, xs = run_chunk(q, s, sit, 0, CELL_N, seed=sd)
@@ -212,6 +234,7 @@ def job(u):
         row = tg.cell_row(uu, c, cat, xs, time.time() - t0)
         drop = ('block', 'path', 'shape', 'start_gbp', 'years', 'kind', 'x_solved', 'situation', 'x', 'levy', 'end_gbp')
         line = pace_line(q, s, sit) if u['line'] else {}
+        row0['odd_rate_calls'] = ct.ODD[0] - odd0
         return u, dict(row0, status='ok', why='', **{k: v for k, v in row.items() if k not in drop}, **extra, **line), [], None
     except Exception as e:
         import traceback
@@ -243,6 +266,13 @@ def identity():
     cc, rawc, _, _, _, _ = run_chunk(lg, 1.0, 'a', 0, n, H=SOLVE_H)
     mb = m2_of(rawc)['overall']
     out['m2_short_horizon_equals_full'] = bool(abs(ma - mb) <= 1e-12 * max(abs(ma), 1.0))
+    lg6 = dict(shape('lg6', 'logistic_ln', tau_0=0.2, tau_m=0.2), knots=None)
+    fl6 = shape('fl6', 'flat', level=0.2)
+    cd, rawd, _, _, _, _ = run_chunk(lg6, 6.0, 'a', 0, n)                                    # a flat 1.2: the mu route, once through the logistic and once through the knots
+    ce, rawe, _, _, _, _ = run_chunk(fl6, 6.0, 'a', 0, n)
+    pd_, pe = ({k: np.asarray(v) for k, v in hr.cs.sw.per_path(r.r).items()} for r in (rawd, rawe))
+    out['mu_route_flat_knots_equal_logistic_above_1'] = MU[0] == 1.2 and all(np.array_equal(pd_[k], pe[k]) for k in pd_) and np.array_equal(np.asarray(rawd.r['M1a']), np.asarray(rawe.r['M1a'])) and ct.ODD[0] == 0
+    del rawd, rawe
     print('identity', json.dumps(dict(out, M2_full=ma, M2_short=mb, base_spec={k: (v if isinstance(v, (int, float, str)) else str(v)) for k, v in hr.cs.sw.SPEC.items()}), sort_keys=True), flush=True)
     return out
 
@@ -259,6 +289,7 @@ def main():
     t0 = time.time()
     allu = units()
     mine, load = tg.assign(allu, ARGS.parts)
+    mine = mine + [units(extra=True)]                                    # part 4: the tau_m axis beyond 1, added after the four parts were planned
     if ARGS.list:
         print(json.dumps(dict(units=len(allu), weight=round(sum(u['weight'] for u in allu), 1), shapes=len(shapes()), parts=ARGS.parts, part_weights=[round(v, 1) for v in load], part_units=[len(m) for m in mine]), indent=1))
         return
@@ -271,7 +302,7 @@ def main():
     us = [u for u in mine[ARGS.part] if u['key'] not in REDO] + ([u for u in allu if u['key'] in REDO] if ARGS.part == 3 else [])      # REDO: units that failed in part 0 (run 49089673046) on a trial scale above the cap; part 3 runs them
     if SMOKE:
         pick = lambda f: next(u for u in us + allu if f(u))
-        us = [pick(lambda u: u['kind'] == 'asbuilt' and u['q']['sid'] == 'default'), pick(lambda u: u['kind'] == 'matched' and u['q']['family'] == 'flat' and u['sit'] == 'a'), pick(lambda u: u['kind'] == 'asbuilt' and u['q']['family'] == 'ramp')]
+        us = [pick(lambda u: u['kind'] == 'asbuilt' and u['q']['sid'] == 'default'), pick(lambda u: u['kind'] == 'matched' and u['q']['family'] == 'flat' and u['sit'] == 'a'), pick(lambda u: u['kind'] == 'asbuilt' and u['q']['family'] == 'ramp'), next(u for u in units(extra=True) if u['kind'] == 'matched' and u['sit'] == 'a' and u['q']['sid'] == 'taum_1.5' and u['target'] == 1.5)]    # the last one: a top rate above 1.0, the mu route
     print(f"397c part {ARGS.part} of {ARGS.parts}: {len(us)} units, weight {sum(u['weight'] for u in us):.1f}, horizon {hr.H}, seed {SEED}, workers {ARGS.workers}", flush=True)
     res = list(mp.get_context('fork').Pool(ARGS.workers, maxtasksperchild=1).imap_unordered(job, us, chunksize=1)) if ARGS.workers > 1 else [job(u) for u in us]
     ok = sorted([(u['key'], r) for u, r, d, e in res if r is not None], key=lambda t: t[0])
