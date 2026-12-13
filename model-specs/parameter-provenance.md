@@ -31,9 +31,9 @@ Because "assumption" takes every (J) row, a (J) row that rests on a dataset (for
 | Kind | Rows | data | literature | assumption | not evidenced |
 |---|---|---|---|---|---|
 | register inputs | 375 | 131 | 75 | 156 | 13 |
-| levers | 50 | 0 | 0 | 25 | 25 |
+| levers | 54 | 0 | 0 | 29 | 25 |
 | pack files | 11 | 10 | 0 | 0 | 1 |
-| all | 436 | 141 | 75 | 181 | 39 |
+| all | 440 | 141 | 75 | 185 | 39 |
 
 Of the 375 register inputs, 79 cite no source: 66 are marked (J) (judgement, "assumption") and 13 are "not evidenced". 21 register rows have no single central value (text or list rows); their value cell is empty.
 
@@ -524,6 +524,10 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.cap_release | Fund cap `fund_cap`, `cap_release` | replace |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund cap `fund_cap`, `cap_release` |
 | levers.reserve_unit_gdp | Fund reserves | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund reserves |
 | levers.l_bound | Fund reserves | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund reserves |
+| levers.return_size_effect | Fund reserves | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund reserves |
+| levers.return_size_base | Fund reserves | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund reserves |
+| levers.return_size_floor | Fund reserves | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund reserves |
+| levers.return_size_q | Fund reserves | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund reserves |
 | levers.council_control | Proactive council `council_control` | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Proactive council `council_control`… |
 | levers.promise_k | Refund promise floor `promise_cover` (with `promise_fall`, `promise_k`) | 1 |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund promise floor `promise_cover` (with `promise_fall`,… |
 | levers.promise_regime | Promise regime `promise_regime` (with `promise_ceiling`, `promise_q`, `promise_cap_form`,… | rule |  |  |  | model-specs/lever-register.md |  | assumption |  | Promise regime `promise_regime` (with `promise_ceiling`, `p… |

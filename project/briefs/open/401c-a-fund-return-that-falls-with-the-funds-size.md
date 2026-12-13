@@ -39,11 +39,19 @@ This is the last brief on your list tonight. When it is finished (PR open, check
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
+- **Done:** S1 (PR 188, stacked on 184; `standard-checks` green, run 49103935702). S2: study run 49106169073 (four jobs, 17 cells each, 0 failures, read from the logs), `results/return-size/report.md` and `tables.md`. The fixed-return cells equal 398c's (a 15.8%, 1,810%; b 0.6%, 3,140%).
+- **Next:** the author reads the report; then retarget PR 188 to main once PR 184 is merged. `standard-checks` on the final commit green (run 49107346199, read).
+- **What I would do next (code):** (1) retarget 188 after 184 merges and re-run `standard-checks`; (2) a second seed, or the 10,000-path point, for the two cells where the unreactive breach share sits near the fixed return (a, floor 3.10%, M 5.65 and 11.3) and the b cells at the safe floor with M 11.3, since one seed is all this reads; (3) if the author wants a spread-free form, a variant of the lever that scales only the mean and leaves the draw's spread alone; (4) find out why a lower return gives fewer breaches in a at M 11.3, floor 3.10% (13 to 16% against 15.8%): not tested here; (5) print the three axes for these cells in the dashboard (388c) once the author picks cells to show.
+- **Decisions:** M swept 0.84, 1.68, 5.65, 11.3 x GDP (none chosen); r_floor 1.46% and 3.10%; q 1 and 2; the proactive council is 364c's `base_lag1`. The drawn return's spread falls with the fund too (lever note).
+- **Gotchas:** a new lever needs a provenance row (375c's test) and a `levers_sha256` re-pin; `waterfall.py` budget 275 to 295. Artifact download is blocked: figures are from the logs.
 - **Resume:** none.
-- **Not run:** everything.
-- **State:** not started
+- **Not run:** other seeds, other levies and paces, 10,000 paths, other M, floor, q, other proactive settings.
+- **State:** review (NEEDS THE AUTHOR: reads the answer; the diff goes beyond the brief's Touches by `lever_smoke.json`, `fund_switches.py`, the provenance table; stacked on PR 184)
 <!-- progress:end -->
+
+## Change report
+- **Files:** `core/waterfall.py` (the setting and the return step), `runner/runner.py` (context field and the waterfall check), `runner/fund_switches.py` (two lines), `levers.json`, `lever_smoke.json`, `lever-register.md`, `architecture.md` (budget and totals), `move-tripwire-baseline.json` (`levers_sha256`), `parameter-provenance.csv` and `.md` (four rows), `tests/model/model_v3/test_return_size.py`; `results/return-size/` (driver, tables, report, tables.md) and its workflow.
+- **Default:** off; every number as before (a very large M equals off within 1e-9; the fixed-return cells reproduce 398c's).
+- **Runs:** smoke 49103931661 (read), study 49106169073 (read), `standard-checks` 49103935702 (read; the first, 49103631176, failed on the provenance table and is fixed).
+- **Answer:** the failure pattern and L's size depend strongly on the fixed return; see the report.
+- **Not run:** see the report's last section.
