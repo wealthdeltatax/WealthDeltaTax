@@ -1,6 +1,6 @@
 # 393: Rewrite the papers on the run 9 results
 
-- **Status:** ready for S1 only (the claim list); S2 waits for run 9
+- **Status:** done (cancelled by the author 2026-12-13: the old papers are not being updated)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3
@@ -45,5 +45,5 @@ S1 (the claim list) does not need run 9: list every claim in the papers that the
 - **Gotchas:** none.
 - **Resume:** none.
 - **Not run:** everything.
-- **State:** not started
+- **State:** done (cancelled)
 <!-- progress:end -->

@@ -42,7 +42,7 @@ for sit in ('a', 'b'):
     if not xs:
         continue
     md += [f'## Situation {LABEL[sit]}', '',
-           '| x | six median (P10-P90) | spread | six never % | nine median (P10-P90) | spread | nine never % | political fail % | fund fail % | unpaid refund % | gov draw: paths % | peak yr | total, sum of yearly % GDP | peak claim % GDP | payer share y30 % | bloc six y30 | bloc nine y30 |',
+           '| x | six median (P10-P90) | spread | six never % | nine median (P10-P90) | spread | nine never % | political fail % (diagnostic) | fund fail % (diagnostic) | unpaid refund % | gov draw: paths % | peak yr | total, sum of yearly % GDP | peak claim % GDP | payer share y30 % | bloc six y30 | bloc nine y30 |',
            '|' + '---|' * 17]
     pf = {}
     for x in xs:
@@ -78,6 +78,9 @@ md += ['## Reading notes', '',
        '- Fund failure and unpaid refund are 0 in every row: under the unlimited backstop the government pays what the fund cannot. The cost is the gov-draw columns: share of paths that need it, the median peak year, the sum of the yearly draws in % of GDP (not a stock) and the median peak outstanding claim, over the paths that draw.',
        '- The payer share at year 30 is read in steps of 0.1 (the model counts payers by wealth decile) and does not move with x; the bloc is the M16 share at year 30, which is 0 where no tax is replaced by then.',
        '- Horizon 300 years (as 341c); the committed 100-year solves are not comparable row for row. The old x is not a grid point; the value shown is interpolated.', '']
+NO_AXES = "**Failure axes: no axes in this study.** It kept the per-path flags of failure (a political-failure or fund-failure year at 1e-9 of GDP), not each path's maximum gap, years in breach or lowest runway, so the three axes of 382c cannot be printed from its data; the headline run's pages carry them (`results/headline/`). The failure columns below and the largest x under 50, 33 and 25% are numerical diagnostics, not material verdicts, and never a fallback for the axes; \"never\" means not by the horizon."
+md.insert(1, '')
+md.insert(2, NO_AXES)
 open(f'{out}/pace-map.md', 'w').write('\n'.join(md) + '\n')
 print('\n'.join(md))
 print('CSV', len(flat_rows), 'rows')

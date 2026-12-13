@@ -54,7 +54,7 @@ for sit, v in CK.items():
 L += ['', 'The levers at 0 are also checked byte for byte through the command line by `tests/model/model_v3/test_effects.py` E8 (run on the pull request).', '']
 if bad:
     L += ['## Errors', ''] + [f"- {r['cell']['sit']} {r['cell']['lever']} {r['cell']['val']} seed {r['seed']}: {r['error']}" for r in bad] + ['']
-hdr = '| sit | size | six: median / P90 / never | nine: median / P90 / never | fund failure | political failure | bloc at year 30, six / nine (net pounds a household, six) |'
+hdr = '| sit | size | six: median / P90 / never | nine: median / P90 / never | fund failure (diagnostic) | political failure (diagnostic) | bloc at year 30, six / nine (net pounds a household, six) |'
 sep = '|---|---:|---|---|---:|---:|---|'
 
 
@@ -102,13 +102,16 @@ for lv in GRID:
     L.append(f"| {NAMES[lv]} | {rng(lv)} | " + ' | '.join(cell_(sit, lv, 'p90_25', 'years') for sit in ('a', 'b')) + ' |')
 L += ['', '## 3. Combinations at their break-evens (E4 with B1, E4 with T1)', '',
       'Each lever at its break-even for the target (the 5 and 10 years saved, from the start year, section 2.1); a lever whose break-even is not reached in range enters at its largest size and is marked **at maximum**; a combination whose levers are both at base is not run.', '',
-      '| sit | combination | target | status of each break-even | six: median / P90 / never | nine: median / P90 / never | fund failure | political failure | bloc at year 30, six / nine (net pounds a household, six) |', '|---|---|---:|---|---|---|---:|---:|---|']
+      '| sit | combination | target | status of each break-even | six: median / P90 / never | nine: median / P90 / never | fund failure (diagnostic) | political failure (diagnostic) | bloc at year 30, six / nine (net pounds a household, six) |', '|---|---|---:|---|---|---|---:|---:|---|']
 for k, rs in grp.items():
     if k[1] != 'combo':
         continue
     c, d = rs[0]['cell'], S[k]
     st = '; '.join(f"{lv}: {c['status'][lv]}{' (at maximum)' if c['at_max'][lv] else ''}" for lv in c['pair'])
     L.append(f"| {k[0]} | {k[2]} | {be.LABEL[c['target']]} | {st} | {d['six_med']} / {d['six_p90']} / {pct(d['six_never'])} | {d['nine_med']} / {d['nine_p90']} / {pct(d['nine_never'])} | {pct(d['fund'])} | {pct(d['pol'])} | {pct(d['bloc6'])} / {pct(d['bloc9'])} ({d['net6']:,.0f}) |")
+NO_AXES = "**Failure axes: no axes in this study.** It kept the per-path flags of failure (a political-failure or fund-failure year at 1e-9 of GDP), not each path's maximum gap, years in breach or lowest runway, so the three axes of 382c (severity, persistence, lowest runway from year 50) cannot be printed from its data; the headline run's pages carry them (`results/headline/`). The failure columns below are numerical diagnostics, not material verdicts, and are never a fallback for the axes; \"never\" means not by the horizon."
+L.insert(1, '')
+L.insert(2, NO_AXES)
 open(f'{OUT}/tables.md', 'w').write('\n'.join(L) + '\n')
 keys = ['six_med', 'six_p90', 'six_never', 'nine_med', 'nine_p90', 'nine_never', 'six_cal_med', 'pol', 'fund', 'bloc6', 'bloc9', 'net6', 'net9']
 with open(f'{OUT}/cells.csv', 'w', newline='') as fh:

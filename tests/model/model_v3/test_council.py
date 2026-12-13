@@ -99,7 +99,7 @@ def test_stable_and_settled_by_hand_and_censored():
 
 def test_the_control_reads_only_the_year_and_what_came_before():
     sig = lambda f: list(inspect.signature(f).parameters)
-    assert sig(rp.Replacement.observe) == ['self', 't', 'c', 'S', 'L'] and sig(cn.Control.observe) == ['self', 't', 'cash', 'L', 'D']
+    assert sig(rp.Replacement.observe) == ['self', 't', 'c', 'S', 'L', 'flow'] and sig(cn.Control.observe) == ['self', 't', 'cash', 'L', 'D', 'flow']   # 396c: flow is the year's flow ceiling, known before the council observes
     a, b = make(half=0.5, k=3, lag=1), make(half=0.5, k=3, lag=1)
     for t, (c, L) in enumerate([(40.0, 80.0), (38.0, 60.0), (30.0, 50.0), (35.0, 45.0)]):
         yr(a, t, c, L), yr(b, t, c, L)

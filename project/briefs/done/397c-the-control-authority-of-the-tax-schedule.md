@@ -1,6 +1,6 @@
 # 397: The control authority of the tax schedule: tau_0, tau_m, k_ln, the curve family and the threshold
 
-- **Status:** review; S1 merged (PR 179); S2 is PR 186 (report and change report written)
+- **Status:** done; S1 PR 179, S2 PR 186 merged 2026-12-13
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3
@@ -54,7 +54,7 @@ Approved as in `results/schedule-authority/grid.md`, with the three choices it a
 - **Gotchas:** the smoke at 30 years cannot show a failure that needs 300 rows (the mu array had 100); a pooled share near 15% has a standard error of 0.65 points, so differences under 1.5 are not read.
 - **Resume:** Mode: Manual. Branch `code/397-schedule-authority-s2`.
 - **Not run:** nothing planned remains except the two units above.
-- **State:** review (S2)
+- **State:** done
 <!-- progress:end -->
 
 ## Change report (S1)
