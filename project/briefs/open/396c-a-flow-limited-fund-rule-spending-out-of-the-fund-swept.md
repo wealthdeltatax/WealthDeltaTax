@@ -42,10 +42,10 @@ This is the last brief on your list tonight. When it is finished (PR open, check
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** S1 accepted (rulings in design note section 9). S2 on branch `code/396-flow` (391c is merged; main merged in): `core/flow_rule.py`, waterfall hooks (replacement and planned draws, carry), council R1 (`flow_aware`), runner plumbing, levers `flow_cap`, `flow_cap_level`, `flow_cap_k` (register, provenance md and csv, smoke), `test_flow_rule.py` (identity with the rule off or a ceiling above every draw, with the council and the stock cap; forms by hand; carry; refunds never limited; R1), budget rows, tripwire re-pinned (levers_sha256 only), pace.md section.
-- **Next:** S3: a one-part Actions read of the uncapped draw as a share of GDP to set the `gdp` levels (author's ruling 1), then the driver, workflow and matrix. Needs the guru's reading of 391c (merge of #180) first; S3 not started.
+- **Next:** S3 on branch `code/396-study`: the driver, tables and workflow are written (`results/flow-limited-fund/`, `.github/workflows/flow-limited-fund.yml`). Order: a smoke run, then the probe (uncapped draw as a share of GDP, six cells) to set the three `gdp` levels, then the matrix (6 cells x up to 64 settings), then the report (reads every cell against the unreactive baseline and the stock cap; names the interaction with the council; chooses no setting; checks the flow-off rows against 364c and 391c).
 - **Decisions:** the author's six rulings (design note section 9).
 - **Gotchas:** A flow cap creates breach years by construction. A pound unpaid for k years counts k times in `unmet` sums.
 - **Resume:** Mode: Automated. Read the PR's checks; then S3 when the author or guru gives the word.
-- **Not run:** S3 (no study, no one-part read).
-- **State:** review (S2)
+- **Not run:** the probe and the matrix.
+- **State:** in progress (S3: driver written, smoke next)
 <!-- progress:end -->
