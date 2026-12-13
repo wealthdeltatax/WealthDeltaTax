@@ -1,0 +1,40 @@
+{
+ "brief": "396c",
+ "caps": [
+  null,
+  5.0
+ ],
+ "control": {
+  "dead": 0.0,
+  "dwell": 0,
+  "ewma": 1,
+  "k": 3,
+  "lag": 1,
+  "levels": 5,
+  "r_high": 30.0,
+  "r_low": 10.0,
+  "step": null
+ },
+ "failed": [],
+ "flows": [
+  "off",
+  "share2",
+  "share4",
+  "share6",
+  "smooth5_2",
+  "smooth5_4",
+  "smooth5_6",
+  "smooth3_4"
+ ],
+ "gdp_levels": [],
+ "horizon": 300,
+ "jobs": 2,
+ "paths": 1000,
+ "probe": true,
+ "release": "replace",
+ "seed": 20261118,
+ "sit": "b",
+ "smoke": false,
+ "wall_s": 56.4,
+ "x": 20.0
+}
