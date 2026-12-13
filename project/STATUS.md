@@ -12,7 +12,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 401c (A fund return that falls with the fund's s…) | 403c |
 | Agent 3 | 397c (The control authority of the tax schedule) | 400c |
-| Agent 4 | 389c (Rebase the pack to the real income-tax ser…) | 394c, then 392c |
+| Agent 4 | 389c (Rebase the pack to the real income-tax ser…) | 392c, then 394c |
 | Agent 5 | 396c (A flow-limited fund rule) |  |
 | Agent 6 | 399c (The multi-instrument proactive council) |  |
 | OpenAI agent (notes only) | 402r (The ONS Round 8 correction of 3 December 2…) |  |
