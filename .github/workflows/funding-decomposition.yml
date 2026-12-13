@@ -1,0 +1,32 @@
+# 398c S1: what funds the replaced taxes, by decade (results/funding-decomposition/). A study run: starts by dispatch or a [run] commit; [smoke] (and not [run]) runs one job at smoke size (50 paths, 30 years).
+# A push runs situations a and b x pace x 5, 10, 30 (6 jobs; levy N1, 1,000 paths, 300 years); a dispatch takes one of each.
+name: funding decomposition (398c)
+run-name: ${{ inputs.by || 'code' }} 398c funding decomposition ${{ inputs.stage || 'a and b' }} x ${{ inputs.x || '5, 10, 30' }}
+on:
+  push:
+    branches: ['code/398-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      stage: {description: 'a or b (empty: both)', default: ''}
+      x: {description: 'one pace x: 5, 10 or 30 (empty: all three)', default: ''}
+concurrency:
+  group: study-398c-${{ github.ref }}-${{ inputs.stage || 'all' }}-${{ inputs.x || 'all' }}
+  cancel-in-progress: false
+jobs:
+  study:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') || contains(github.event.head_commit.message, '[smoke]')
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: ${{ fromJSON(inputs.stage && format('["{0}"]', inputs.stage) || (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]') && '["a"]' || '["a","b"]')) }}
+        x: ${{ fromJSON(inputs.x && format('[{0}]', inputs.x) || (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]') && '[10]' || '[5,10,30]')) }}
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 398c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/funding-decomposition/run.py --workers {nproc} --sit ${{ matrix.stage }} --x ${{ matrix.x }} ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
+      tables: results/funding-decomposition/tables.py out
+      out_dir: out
+      artifact: ${{ format('funding-decomposition-{0}-x{1}-{2}', matrix.stage, matrix.x, github.run_id) }}
+      print: tables.md summary_${{ matrix.stage }}_x${{ matrix.x }}.json decade_median_${{ matrix.stage }}_x${{ matrix.x }}.csv decade_paths_${{ matrix.stage }}_x${{ matrix.x }}.csv

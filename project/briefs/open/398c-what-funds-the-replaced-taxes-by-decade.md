@@ -40,11 +40,17 @@ Rules for the run of work: (1) If the next brief's Needs are not merged yet, sta
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
+- **Done:** S1: driver, workflow and report (`results/funding-decomposition/`). Two Actions runs, both six jobs (a and b at x 5, 10, 30), 0 failures, read: 49077266609 (first) and 49077627515 (rerun adding the 383c stock identity and F4; numbers unchanged). Sources identity residual 0 (by construction); stock identity residual at most 4.7e-08 % of GDP; M1c re-derives with residual 0. The three tests are answered with numbers.
+- **Next:** the author reads `report.md`.
+- **Decisions:** x 10 is the reference; x 5 and x 30 read alongside. The D_MIN mask (0.05% of GDP) marks shares n/m where D is tiny.
+- **Gotchas:** the sources identity is true by construction; the stock identity is the real check. Artifact download is blocked, so figures are from the logs. One seed.
 - **Resume:** none.
-- **Not run:** everything.
-- **State:** not started
+- **Not run:** other seeds, the proactive council, any setting but run 8's.
+- **State:** review (NEEDS THE AUTHOR to read the answer on the premise; diff inside Touches)
 <!-- progress:end -->
+
+## Change report
+- **Files:** `results/funding-decomposition/run.py`, `tables.py`, `report.md`; `.github/workflows/funding-decomposition.yml`. No model file, default or number changed.
+- **Runs:** 49077125023 (smoke, read), 49077266609 and 49077627515 (full, read). The rerun is cited because the first run lacked the stock-identity check; the numbers did not change.
+- **Answer:** the take falls with wealth in a and rises then falls in b; the fund's net income carries D from about year 61-70 (a) and 81-90 (b), on a fixed 4.74% return at L of 1,800-3,100% of GDP, which 401c tests.
+- **Not run:** see the report's last section.
