@@ -57,12 +57,13 @@ Take this after 403c (`project/briefs/open/403c*`). S1 stops for the author. If 
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** S1 (PR 203, merged). S2: the grid explorer `results/dashboard/explorer.html`, built by `results/dashboard/explorer.py` from the committed `results/threshold-grid/cells.csv` (228 cells), to the author's ruling: every outcome axis opens on "any breach" (`breach_pct`), four colour bins (under 1%, 1 to under 10%, 10 to under 50%, 50% and over), the descent split into three axes (start, years, shape; fixed cells show "fixed (none)"), a study switch (the grid; the 397c schedule study is shown disabled for S3), the reference cell (x 10, N1, the fixed £150,000 threshold) always a strong line (the 10,000-path points dashed), run size as a selector, no colour at the start. `tests/project/tools/test_explorer.py` (page embeds exactly the committed rows and bands, opening, bins, axes, reference, offered values). `check_headless.py` checks the explorer at desktop and phone width in light and dark (`--only-explorer` runs it alone). The mock and its test are removed.
-- **Next:** read the dashboard check on Actions (started by a `[run]` commit); the author reads PR. S3: the 397c schedule study as a column set behind the switch; the 342c fan panel later; replace the old Map view when the explorer is complete.
+- **Next:** the author reads PR 207. S3: the 397c schedule study as a column set behind the switch; the 342c fan panel later; replace the old Map view when the explorer is complete.
 - **Decisions:** the explorer is its own page beside `index.html` (the old Map view stays, ruling 6); `build.py`, `index.html` and `slim.py` are untouched (`slim.py` copies run 8 files only; the explorer reads `cells.csv` directly); readout numbers carry `data-src` so the headless check ties each to its cell of `cells.csv`.
 - **Gotchas:** the workflow `council-scenario-dashboard.yml` is outside the brief's Touches; it got the `code/374-*` branch, the explorer rebuild step and the new test file (needed to run the check). The chart scrolls sideways inside its card at phone width; the page itself does not.
 - **Resume:** branch `code/374-explorer-s2`; if agent 2 has no tokens for S3, agent 6 takes it after 405c.
 - **Not run:** the full dashboard check, `pytest` (Actions only). Locally: the new explorer block of the headless check alone (all checks passed at the point of writing), the test logic as a plain script, `py_compile`.
-- **State:** in progress (PR open; the dashboard check to read)
+- **Checks:** dashboard check run 49168448746 green and read (112 explorer checks ok, 0 failed; `explorer.html` rebuilt with no diff; 25 tests passed); `standard-checks` run 49168452326 green.
+- **State:** review (S2 on PR 207 for the author; S3 next)
 <!-- progress:end -->
 
 ## Change report
