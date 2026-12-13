@@ -49,11 +49,11 @@ Approved as in `results/schedule-authority/grid.md`, with the three choices it a
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** S1 merged (PR 179). S2 driver changed to the guru's rulings: three seeds (20261118 to 20261120, 1,000 paths each, pooled), the 75% pace line for the default, the axis cells, the flat 0.2, the ramp and the matched version of each (both situations), x 10 for the rest; the three failure axes in every cell. Plan weights: about 610 in all (about 4.2 hours at three workers, four parts of about an hour).
-- **Next:** read the smoke (`[smoke]` push, started, not read); then `[run]` part 0 as the timing run; read it; then dispatch parts 1 to 3 one at a time (`[run-rest]` is for when the guru allows), assemble `cells.csv`, write `results/schedule-authority/report.md` (control-authority table: per axis the range of M2, relief and replacement time, where it saturates; the three failure axes; the cap failures listed), change report.
+- **Next:** smoke 49089378083 read (green, identities true, the new columns present); `[run]` part 0 (timing run) pushed, started, not read: read it; then dispatch parts 1 to 3 one at a time (`[run-rest]` is for when the guru allows), assemble `cells.csv`, write `results/schedule-authority/report.md` (control-authority table: per axis the range of M2, relief and replacement time, where it saturates; the three failure axes; the cap failures listed), change report.
 - **Decisions:** the pace line is read on 200 paths of the first seed (success = breach share at most 25%).
 - **Gotchas:** nothing is run locally; part 0's timing decides whether four parts fit the 355-minute cap.
 - **Resume:** Mode: Manual. Branch `code/397-schedule-authority-s2`.
-- **Not run:** the smoke and every S2 part.
+- **Not run:** every S2 part.
 - **State:** underway (S2)
 <!-- progress:end -->
 
