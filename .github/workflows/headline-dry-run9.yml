@@ -1,7 +1,9 @@
-# 392c: the run 9 suite proved on a tiny dry run (50 paths, 30 years, x 10 and 30): every arm cell (council, threshold control, descents, 391c cap, 397c schedule) runs once and arms.csv is read back. By dispatch only; it never starts on a push.
+# 392c: the run 9 suite proved on a tiny dry run (50 paths, 30 years, x 10 and 30): every arm cell (council, threshold control, descents, 391c cap, 397c schedule) runs once and arms.csv is read back. Starts by dispatch or a commit on code/392-* whose message contains [dry]; it never starts otherwise.
 name: headline-dry-run9 study (392c)
 run-name: ${{ inputs.by || 'code' }} 392c headline-dry-run9 study
 on:
+  push:
+    branches: ['code/392-*']
   workflow_dispatch:
     inputs:
       by: {description: 'Role tag shown in the run name', default: 'code'}
@@ -10,6 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   study:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[dry]')
     uses: ./.github/workflows/study-reusable.yml
     with:
       brief: 392c
