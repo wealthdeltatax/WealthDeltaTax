@@ -28,6 +28,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 - Read: 292c chunking 47634615195 and 47636104326; 284c calibration 47632726190 (read 47634414731) and size 47642065675 (read 47642407794); 282c dashboard check 47638542209; 291c `read.yml` check 47637336808.
 
 ## Recently done
+- 2026-12-13: 406w S1: the findings digest is at `results/findings-digest.md` (blocks 4, 8 and run 9 wait on S2).
 - 2026-12-13: 393w cancelled by the author (old papers not updated); 390c base ruled: post-loss.
 - 2026-12-13: 397c (control authority of the schedule, PRs 179, 186) and 401c (size-dependent return, PR 191) merged and retired; 189 (392c run 9 grid proposal) merged, grid awaits the guru's read.
 - 2026-12-13: PRs 180, 185, 187 merged; 391c retired (caps below 5 x GDP break the council); OpenAI notes 01 to 06 indexed.
