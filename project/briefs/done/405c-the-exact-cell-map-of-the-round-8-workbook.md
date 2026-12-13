@@ -1,6 +1,6 @@
 # 405: The exact cell map of the Round 8 wealth workbook and a before-and-after comparer
 
-- **Status:** review
+- **Status:** done; PR 201 merged 2026-12-13
 - **Agent:** 6
 - **Needs:** ~399c
 - **Length:** 1

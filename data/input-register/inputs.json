@@ -3184,30 +3184,30 @@
    "unit": "% of GDP"
   },
   {
-   "central": 8.83,
-   "coverage": "UK, cash basis, forecast vintage: OBR EFO March 2023 for post-2022 years",
-   "high": 8.88,
+   "central": 9.137,
+   "coverage": "UK, 2025-26 outturn, National Accounts basis",
+   "high": 9.137,
    "id": "I-T3b",
-   "input": "Receipts, of which pay as you earn, central 2025-26 (014g 10; reads the sheet cell behind M1e)",
+   "input": "Receipts, of which pay as you earn, 2025-26 outturn (404c; 8.83 the March 2023 cash forecast before)",
    "judgement": false,
-   "low": 8.83,
+   "low": 9.137,
    "nulls": {},
    "sources": [
-    "ST5"
+    "ST12"
    ],
    "unit": "% of GDP"
   },
   {
-   "central": 1.97,
-   "coverage": "UK, cash basis, forecast vintage: OBR EFO March 2023 for post-2022 years",
-   "high": 2.04,
+   "central": 1.762,
+   "coverage": "UK, 2025-26 outturn, National Accounts basis",
+   "high": 1.762,
    "id": "I-T3c",
-   "input": "Receipts, of which self assessment, central 2025-26 (014g 10; reads the sheet cell behind M1e)",
+   "input": "Receipts, of which self assessment, 2025-26 outturn (404c; 1.97 the March 2023 cash forecast before)",
    "judgement": false,
-   "low": 1.91,
+   "low": 1.762,
    "nulls": {},
    "sources": [
-    "ST5"
+    "ST12"
    ],
    "unit": "% of GDP"
   },
@@ -3254,16 +3254,16 @@
    "unit": "% of GDP"
   },
   {
-   "central": 0.95,
-   "coverage": "UK, cash basis, forecast vintage: OBR EFO March 2023 for post-2022 years",
-   "high": 0.91,
+   "central": 0.801,
+   "coverage": "UK, 2025-26 outturn, National Accounts basis",
+   "high": 0.801,
    "id": "I-T3g",
-   "input": "Receipts, Fuel duties, central 2025-26 (014g 10; reads the sheet cell behind M1e)",
+   "input": "Receipts, Fuel duties, 2025-26 outturn (404c; 0.95 the March 2023 cash forecast before)",
    "judgement": false,
-   "low": 1.0,
+   "low": 0.801,
    "nulls": {},
    "sources": [
-    "ST5"
+    "ST12"
    ],
    "unit": "% of GDP"
   },
@@ -3366,30 +3366,30 @@
    "unit": "% of GDP"
   },
   {
-   "central": 31.61,
-   "coverage": "UK, cash basis, forecast vintage: OBR EFO March 2023 for post-2022 years",
-   "high": 31.9,
+   "central": 29.023,
+   "coverage": "UK, 2025-26 outturn, National Accounts basis",
+   "high": 29.023,
    "id": "I-T3o",
-   "input": "Receipts, Total HMRC receipts, central 2025-26 (014g 10; reads the sheet cell behind M1e)",
+   "input": "Receipts, Total HMRC receipts in the pack's own terms: income tax, NICs, VAT, corporation tax, fuel duties, CGT, IHT and stamp duties, 2025-26 outturn (404c; 31.61 the March 2023 cash forecast of a different total before)",
    "judgement": false,
-   "low": 31.54,
+   "low": 29.023,
    "nulls": {},
    "sources": [
-    "ST5"
+    "ST12"
    ],
    "unit": "% of GDP"
   },
   {
-   "central": 41.2,
-   "coverage": "UK, cash basis, forecast vintage: OBR EFO March 2023 for post-2022 years",
-   "high": 41.54,
+   "central": 31.759,
+   "coverage": "UK, 2025-26 outturn, National Accounts basis",
+   "high": 31.759,
    "id": "I-T3p",
-   "input": "Receipts, Total current receipts, central 2025-26 (014g 10; reads the sheet cell behind M1e)",
+   "input": "Receipts, Total current receipts in the pack's own terms: total HMRC plus business rates and council tax, 2025-26 outturn (404c; 41.20 the March 2023 cash forecast of a different total before)",
    "judgement": false,
-   "low": 41.36,
+   "low": 31.759,
    "nulls": {},
    "sources": [
-    "ST5"
+    "ST12"
    ],
    "unit": "% of GDP"
   },

@@ -1,5 +1,5 @@
 {
- "commit": "c697370392aea6a2c6966249bb7e8d4ed238b610",
+ "commit": "9583416a7dc087b2bcda63dfa0ae263a73a634fb",
  "call": "python tests/model/model_v3/test_legacy_digest.py --print (compute(): R.level1(ctx, SPECS, rt.streams(seed)['level1_paths'], n=20, chunk=10) for seed in (7, 11))",
  "seeds": [
   7,
@@ -36,23 +36,23 @@
  },
  "digest": {
   "7": {
-   "samples": "3cf3aacd66b9bc72aa069bfddb31d4b5d6e3f86a1d121ab2a076e4220d0207f4",
+   "samples": "9dc724dc0ac1fc1400891814e771cdae9d792679aa6d4712a7b4ce07516af831",
    "groups": {
     "runner": "58d9401383b5fa56c14481c26bbfb7df2c4ef6ec642d6b890cc5e887787a6f27",
     "revenue": "591cda557117621663abe9a94bdbd0d4db51d715c11919c9b4ce462ef92f417d",
     "burden": "8da50c71d6a29fd0f0c5bfc4908c030889c36bb053743b0db14b14387c84f34e",
     "support": "dbf68afe430af7f9678bec7c90ddc78730bbc8a7f5d56d8724616d5b8d5a5e88",
-    "sweeps": "5b7c67dfb779582d2852cbad2923997c5abbb0836f8888f5a1a819e6a63d7f73"
+    "sweeps": "af3e9e1e7ec263a4b26478b87c94958c03621c369d84e4ec2c819ccf9541d7f1"
    }
   },
   "11": {
-   "samples": "891fbbe083bb8f78db1611c5ebf07ea6c1eb7b8b37171d93c99a14c0b845839e",
+   "samples": "ff961fafd591fcdb07e38dc785acecd634b4e0f16862665df56e158fc839b5d6",
    "groups": {
     "runner": "a7b7c142288dfacc8156f04f5c50d11d84bbe7b2945dac30660ac87723cea2f4",
     "revenue": "4aa3bf870e1df9732962c62ae66ab00ad8e84a6e6ba2efa5d6d87d9ec50737dd",
     "burden": "d0dec5750f5b74ab5c4d33dd5262650bb26281f8768bdc600bb6f1d58b128b7e",
     "support": "0d5da0663f5d1e352ffbc2a60b9fee73ddc9bc7bba9c6e7b692460df6dbcfdc9",
-    "sweeps": "5b7c67dfb779582d2852cbad2923997c5abbb0836f8888f5a1a819e6a63d7f73"
+    "sweeps": "af3e9e1e7ec263a4b26478b87c94958c03621c369d84e4ec2c819ccf9541d7f1"
    }
   }
  }

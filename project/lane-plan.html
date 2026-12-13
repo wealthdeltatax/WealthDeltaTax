@@ -265,9 +265,9 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "3", name: "Agent 3", note: "406w (The findings digest), then 400c" },
     { id: "4", name: "Agent 4", note: "392c (Run 9)" },
     { id: "5", name: "Agent 5", note: "404c (The pack lines still at the old forecast), then 396c" },
-    { id: "6", name: "Agent 6", note: "399c (The multi-instrument proactive council), then 405c" },
+    { id: "6", name: "Agent 6", note: "399c (The multi-instrument proactive council)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "402r (The ONS Round 8 correction of 3 December 2…)" },
-    { id: "E", name: "You · decisions", note: "decisions for 374c, 392c, 396c, 399c, 400c, 402r, 404c, 405c, 406w" },
+    { id: "E", name: "You · decisions", note: "decisions for 374c, 392c, 396c, 399c, 400c, 402r, 404c, 406w" },
     { id: "G", name: "Held", note: "" }
   ];
   // lanes:end
@@ -281,7 +281,6 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "400c", lane: "3", at: 0, len: 2, st: "ready", t: "Searching the council rule parameters for policies that survive the shocks", needs: [{ id: "399c", soft: true }], why: "Rules set by hand (bands, gains, lag, menu size, dwell, instrument order) only show the points the author thought of.", files: "results/council-search/ (new: driver, report, tables, caller…" },
     { id: "402r", lane: "O", at: 0, len: 3, st: "ready", t: "The ONS Round 8 correction of 3 December 2026 and the open source questions from 395r", needs: [], why: "395r left four open questions the numbers depend on.", files: "Notes under project/inbox/ on inbox/openai only." },
     { id: "404c", lane: "5", at: 0, len: 2, st: "ready", t: "The pack lines still at the old forecast: PAYE, self assessment, fuel duties and the two totals", needs: [], why: "389c rebased six lines to the October 2026 outturn (National Accounts basis).", files: "data/country-packs/GBR/receipts.csv, build_gbr.py, the regis…" },
-    { id: "405c", lane: "6", at: 0, len: 1, st: "review", t: "The exact cell map of the Round 8 wealth workbook and a before-and-after comparer", needs: [{ id: "399c", soft: true }], why: "ONS posted a correction on 3 December 2026 to Round 7 and 8 wealth data (pension classification, a retirement-age cap).", files: "results/round8-correction/ (new: script, map, report, test u…" },
     { id: "406w", lane: "3", at: 0, len: 2, st: "ready", t: "The findings digest: what the model says so far, from the reports on main", needs: [], why: "One document, `results/findings-digest.md`, that says what the model currently shows, in the order the author asks the questions, each finding with its number, its basis (situation, pace, levy, council, paths, base) and the report it comes from.", files: "results/findings-digest.md; a link from results/INDEX.md; pr…" }
   ];
   // plan:end
@@ -419,7 +418,6 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "400c", "t": "400c: Searching the council rule parameters for…", "tag": "decision", "when": "Needed for 400c", "why": "Rules set by hand (bands, gains, lag, menu size, dwell, instrument order) only show the points the author thought of.", "steps": [], "qs": ["none"], "bar": "400c"},
     {"id": "402r", "t": "402r: The ONS Round 8 correction of 3 December 2…", "tag": "decision", "when": "Needed for 402r", "why": "395r left four open questions the numbers depend on.", "steps": [], "qs": ["none"], "bar": "402r"},
     {"id": "404c", "t": "404c: The pack lines still at the old forecast", "tag": "decision", "when": "Needed for 404c", "why": "389c rebased six lines to the October 2026 outturn (National Accounts basis).", "steps": [], "qs": ["none"], "bar": "404c"},
-    {"id": "405c", "t": "405c: The exact cell map of the Round 8 wealth w…", "tag": "decision", "when": "Needed for 405c", "why": "ONS posted a correction on 3 December 2026 to Round 7 and 8 wealth data (pension classification, a retirement-age cap).", "steps": [], "qs": ["none"], "bar": "405c"},
     {"id": "406w", "t": "406w: The findings digest", "tag": "decision", "when": "Needed for 406w", "why": "One document, `results/findings-digest.md`, that says what the model currently shows, in the order the author asks the questions, each finding with its number, its basis (situation, pace, levy, council, paths, base) and the report it comes from.", "steps": [], "qs": ["none"], "bar": "406w"}
   // todo:end
   ];
