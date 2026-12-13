@@ -39,7 +39,7 @@ Every instrument but the pace off: the cells equal 364c's. The rate multiplier f
 | 4 | 9 | -1 | 18 | 2 (1.50) | 4 |
 | 5 | 35 | 1 | 9 | 2 (top) | 5 |
 | 6 | 45 | 1 | 35 | 2 | 5 |
-Year 3 is the first year the pace holds and the rate rises: the pace reads 18 in the year, the rate only sees 28 from year 2; by year 4 the walk instruments have caught up with the pace's reversal one year after it. Under *together* (`s` = 0) the three bands are the defaults above; under *rate first* the rate acts at 40 (so in year 2 it already reads 50 and rises at the 30..50 band...) -- S2 tabulates every ordering the same way as a test.
+Year 3 is the first year the pace holds and the rate rises: the pace reads 18 in the year, the rate only sees 28 from year 2; by year 4 the walk instruments have caught up with the pace's reversal one year after it. This table is the *together* ordering with the default bands; under the other three orderings the bands move by the stagger rule of section 4 (for *rate first* the rate band is 40 and 60, so the rate rises at once in year 2 on the 50 it reads, and the threshold and pace follow at their later bands). S2 tabulates every ordering the same way as a test.
 
 **Questions for the author (S1 stops for them):**
 1. The rate multiplier's menu: 0.75 to 1.5 in six geometric steps, launch 1, clipped at the 249c cap; to be tied to 397c's buildable range. Accept, or give the range?
