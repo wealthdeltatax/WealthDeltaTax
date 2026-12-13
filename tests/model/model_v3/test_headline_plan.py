@@ -1,4 +1,4 @@
-"""392c S2: the plan of the headline run. SEC_PER_WEIGHT is the measured rate (90 s of one core a weight: 22.5 s of wall on four workers, run 8's parts and 389c's part 0), the default suite is run 8's plan unchanged, and the run9 suite adds x 40, 50 and 70 at all four levies and the labelled arms of the guru's ruling (2026-12-13), under the 355-minute cap, and refuses to run while the arms are not wired."""
+"""392c S2: the plan of the headline run. SEC_PER_WEIGHT is the measured rate (90 s of one core a weight: 22.5 s of wall on four workers, run 8's parts and 389c's part 0), the default suite is run 8's plan unchanged, and the run9 suite adds x 40, 50 and 70 at all four levies and the labelled arms of the guru's ruling (2026-12-13), under the 355-minute cap, with its arms wired to arms9.py (the dry smoke is headline-dry-run9.yml)."""
 import json
 import subprocess
 import sys
@@ -31,9 +31,13 @@ def test_run9_adds_the_pace_axis_and_the_arms_within_the_cap():
     assert p['arm_cells_by_arm'] == {'unreactive_pair': 14, 'council': 42, 'council_threshold': 14, 'descent': 28, 'fund_cap_gdp': 12, 'schedule_397': 28}
     assert 2100 < p['total_weight'] < 2400                        # the guru's ruling: about 2,400 with the 399c arm, which is not in
     assert max(p['part_minutes_estimate']) < p['cap_minutes'] and p['headroom_x'] > 1.4
-    assert p['arms_wired'] is False
+    assert p['arms_wired'] is True
 
 
-def test_run9_full_refuses_while_the_arms_are_not_wired():
-    r = subprocess.run([sys.executable, '-I', str(RUN), '--mode', 'full', '--confirm-full', '392c', '--suite', 'run9', '--parts', '4', '--part', '0'], cwd=ROOT, capture_output=True, text=True)
-    assert r.returncode != 0 and 'not wired' in (r.stderr + r.stdout)
+def test_the_arm_cells_name_the_settings_arms9_reads():
+    r = subprocess.run([sys.executable, '-I', str(RUN), '--mode', 'dry', '--plan', '--suite', 'run9'], cwd=ROOT, capture_output=True, text=True, check=True)
+    cells = [json.loads(line) for line in r.stdout.split('arm cells (arm, situation, x, setting):')[1].strip().splitlines()]
+    keys = dict(unreactive_pair=set(), council={'lag'}, council_threshold={'lag'}, descent={'years', 'end'}, fund_cap_gdp={'g', 'lag'}, schedule_397={'shape'})
+    assert len(cells) == 138 and all(set(c[3]) == keys[c[0]] for c in cells)
+    assert {c[3]['lag'] for c in cells if c[0] == 'council'} == {0, 1, 3} and {c[3]['lag'] for c in cells if c[0] == 'council_threshold'} == {1}
+    assert sorted({c[3]['shape'] for c in cells if c[0] == 'schedule_397'}) == sorted(('default', 'k_0.5', 'k_2', 'k_4', 'end_75k', 'end_300k', 'flat_0.1'))
