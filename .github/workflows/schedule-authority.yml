@@ -1,0 +1,55 @@
+# 397c: the control authority of the tax schedule (results/schedule-authority/). 4 parts; the weights and the cost are in results/schedule-authority/grid.md.
+# Starts: a push with [smoke] runs part 0 at smoke size (the identity checks at 100 paths, then 3 units at 50 paths, 30 years); [identity] runs the identity checks at the size of the study (1,000 paths);
+# [run] runs part 0 at full size (the timing run); [run-all] runs all four parts; [run-rest] parts 1 to 3; a dispatch runs all four, or only_part. S1 stops for the guru's approval of the grid before any full part.
+name: schedule authority (397c)
+run-name: ${{ inputs.by || 'code' }} 397c schedule authority ${{ inputs.only_part != '' && format('part {0}', inputs.only_part) || 'all parts' }}
+on:
+  push:
+    branches: ['code/397-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      only_part: {description: 'Run only this part (0 to 3); empty: all four', default: ''}
+concurrency:
+  group: study-397c-${{ github.ref }}-${{ inputs.only_part || 'all' }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') || contains(github.event.head_commit.message, '[run-all]') || contains(github.event.head_commit.message, '[run-rest]') || contains(github.event.head_commit.message, '[smoke]') || contains(github.event.head_commit.message, '[identity]')
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      flag: ${{ steps.m.outputs.flag }}
+      printed: ${{ steps.m.outputs.printed }}
+    steps:
+      - id: m
+        env:
+          EVENT: ${{ github.event_name }}
+          ONLY: ${{ inputs.only_part || '' }}
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          flag=""
+          printed=""
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            case "$ONLY" in [0-3]) m="[$ONLY]";; '') m="[0,1,2,3]";; *) echo "only_part must be 0 to 3"; exit 1;; esac
+          else
+            case "$MSG" in *"[run-all]"*) m="[0,1,2,3]";; *"[run-rest]"*) m="[1,2,3]";; *"[run]"*) m="[0]";; *"[identity]"*) m="[0]"; flag="--identity";; *) m="[0]"; flag="--smoke";; esac
+          fi
+          echo "matrix=$m" >> "$GITHUB_OUTPUT"
+          echo "flag=$flag" >> "$GITHUB_OUTPUT"
+  part:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 397c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/schedule-authority/run.py --parts 4 --part ${{ matrix.part }} --workers 3 ${{ needs.plan.outputs.flag }} --out out
+      out_dir: out
+      artifact: ${{ format('schedule-authority-part-{0}-{1}', matrix.part, github.run_id) }}
+      timeout: 355
+      print: ${{ format('cells_part{0}.csv part.json identity.json', matrix.part) }}
+      print_max_kb: 400

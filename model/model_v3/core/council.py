@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import numpy as np
 
-COUNCIL = dict(k=3, levels=5, r_low=10.0, r_high=30.0, lag=0, ewma=1, dead=0.0, step=None, dwell=0, r_cap=200.0)
+COUNCIL = dict(k=3, levels=5, r_low=10.0, r_high=30.0, lag=0, ewma=1, dead=0.0, step=None, dwell=0, r_cap=200.0, watch=False)
 TOL = 1e-9
 
 
@@ -29,6 +29,8 @@ def check(c):
     whole = lambda v, lo: isinstance(v, int) and not isinstance(v, bool) and v >= lo
     if not (whole(c['levels'], 3) and c['levels'] % 2 == 1 and whole(c['k'], 1) and whole(c['lag'], 0) and whole(c['ewma'], 1) and whole(c['dwell'], 0) and (c['step'] is None or whole(c['step'], 1))):
         raise ValueError(f'council_control: levels odd and at least three, k and ewma at least one, lag and dwell not negative, step None or at least one (all whole numbers): {c!r}')
+    if not isinstance(c['watch'], bool):
+        raise ValueError(f'council_control: watch is true or false: {c!r}')
     if not (0 < c['r_low'] < c['r_high'] < c['r_cap'] and 0.0 <= c['dead'] < 1.0):
         raise ValueError(f'council_control: 0 < r_low < r_high < r_cap and dead in [0, 1): {c!r}')
     return c
@@ -65,8 +67,10 @@ class Control:
         seen = self.raw[t - c['lag']] if t >= c['lag'] else np.full_like(D, c['r_cap'])
         self.sm = seen if self.sm is None or c['ewma'] == 1 else self.sm + 2.0 / (c['ewma'] + 1.0) * (seen - self.sm)
         js, prev = band(self.sm, c), self.lvl
-        j = js if t == 0 or c['step'] is None else np.clip(js, prev - c['step'], prev + c['step'])
-        if t > 0 and c['dwell'] > 0:
+        if c['watch']:                                                                         # 386c: the runway is read, the pace is not changed (the level stays at the top: f = 1, the planned step as it is)
+            js = np.full(D.shape, self.h)
+        j = js if t == 0 or c['step'] is None or c['watch'] else np.clip(js, prev - c['step'], prev + c['step'])
+        if t > 0 and c['dwell'] > 0 and not c['watch']:
             j = np.where(t - self.last_change <= c['dwell'], prev, j)
         sg = np.sign(j)
         flip = (sg != 0) & (self.last_dir != 0) & (sg != self.last_dir)
