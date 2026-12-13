@@ -1,6 +1,6 @@
 # 392: Run 9: the full suite with the council, the threshold paths and the three failure axes
 
-- **Status:** underway; grid approved by the guru 2026-12-13 (see the ruling); S2 waits for 389c S2 to merge and be read, and for the predictions
+- **Status:** underway; grid approved by the guru 2026-12-13 (see the ruling); S2 job list built, waits for 389c S2 to merge and be read, and for the predictions
 - **Agent:** 4
 - **Needs:** 389c, ~399c
 - **Length:** 3
@@ -52,11 +52,12 @@ Total about 2,400 weight, four parts of about 600 (about 3.75 hours each, under 
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1: the grid proposal `results/headline/run9-grid-proposal.md` (pushed): full 2,077 weight (about 3.2 h a part on four, cap 5.9 h), lean 1,704; real rate 22.5 s a weight against the plan's 13.75.
-- **Next:** waits for the guru's approval of the grid and the author's choice of what lands (391c, 397c proposed for run 10); then S2.
-- **Decisions:** council arm at N1 only; other 385c descents dropped (kept: 200-year to £600,000 and 50-year to £300,000); 20-year line drawn from the output, not run.
-- **Gotchas:** `--plan` underestimates wall time by 1.64 (set `SEC_PER_WEIGHT` to 90 in S2); no workflow concurrency for parts: dispatching three parts at once cancels the middle one (the group keeps one pending).
-- **Resume:** S2 after approval.
-- **Not run:** everything (no run started).
-- **State:** S1 pushed, waits for the author/guru approval
+- **Mode:** Manual (the author's instruction, 2026-12-13): no dispatch; stop here.
+- **Done:** S1 merged (PR 189). S2, the part that needs no run: `SEC_PER_WEIGHT` set to 90 (the measured rate; the default plan now estimates run 8's parts at 116 minutes against the real 107 to 126) with `tests/model/model_v3/test_headline_plan.py`; `run.py --suite run9` builds the job list (7 paces x 4 levies x 2 situations = 56 cases, 166 ribbons, 210 cube cells, 138 arm cells: council lags 0, 1, 3 with the unreactive pair, the threshold as second control, the two 385c descents, the 391c release at caps 2 and 5, the 397c kept cells): total weight 2,197, four parts of about 550, about 206 minutes a part (cap 355). The 397c cell list (7 shapes x x 10, 20 x 2 situations = 28 cells, 84 weight) and what remains are in `results/headline/run9-s2-plan.md`. The default suite is run 8's plan unchanged. The run refuses (`ARMS_WIRED` False).
+- **Next:** the guru reads the 397c cell list; 389c S2 merged and read; the predictions committed; then I wire the arms (job() for kind `arm`, the `suite` input in `headline.yml`, the merge's `arms.csv`), smoke them, dispatch part 0 and read it, then the rest.
+- **Decisions:** 399c arm out (PR 194 not merged; Needs `~399c` can drop); ribbons keep run 8's four paces (the pace axis is in the grid and cube); the flat-0.1 curve is one cell at the default threshold (to confirm).
+- **Gotchas:** `headline.yml` has a concurrency group: dispatch once with `parts 4`, never part by part; real wall time is 22.5 s a weight.
+- **Resume:** wire the arms after the guru's reading.
+- **Not run:** everything (no part, no smoke on Actions of the arms).
+- **State:** S2 plan pushed; waits for the guru
 <!-- progress:end -->
