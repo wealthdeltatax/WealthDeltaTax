@@ -128,7 +128,7 @@ def final():
     # 1. per case: success at the three x nearest the boundary
     L.extend(['## 1. Each case at the three x nearest its boundary (scenario none)', '', 'The boundary x is the linear crossing of the 75% line over the three x (3,000 paths each); x* of stage 1 (five seeds of 200 paths) is beside it.', ''])
     for sit in ('a', 'b'):
-        L.extend([f'### Situation {sit}', '', '| case | x* (stage 1) | boundary x (stage 2) | x | success (95% interval) | fund failure | six: years p10 / median / mean / p90; never | nine: median; never |', '|---|---|---|---|---|---|---|---|'])
+        L.extend([f'### Situation {sit}', '', '| case | x* (stage 1) | boundary x (stage 2) | x | success at the 75% line, a screening share (95% interval) | fund failure (diagnostic) | six: years p10 / median / mean / p90; never | nine: median; never |', '|---|---|---|---|---|---|---|---|'])
         for case in label:
             cells = sorted(((float(k[3]), k) for k in S if k[0] == 'near' and k[1] == case and k[2] == sit))
             if not cells:
@@ -168,7 +168,7 @@ def final():
     L.extend(['## 3. Verdict table: 268c\'s headline rows under the credited levy', '', 'The constant row is 268c\'s own pace (x 23.7 and 49.4; first 3,000 paths of its draws, so within sampling of the 10,000-path rows of 268c). The credited rows are at each case\'s own boundary x (stage 1 `x used`), the pace it supports; the last column is each case at 268c\'s pace. '
               'Success under A1 to A4 is shown with the levy\'s return shocked with the scenario, and (in brackets) unshocked as in 268c: 268c\'s scenarios stall or crash the households\' growth and the fund\'s return only.', ''])
     for sit in ('a', 'b'):
-        L.extend([f'### Situation {sit}', '', '| case | x | success (95% interval) | fund failure | six: median (p10 to p90); never | nine: median; never | A1 | A2 | A3 | A4 | success at 268c\'s pace |', '|---|---|---|---|---|---|---|---|---|---|---|'])
+        L.extend([f'### Situation {sit}', '', '| case | x | success at the 75% line, a screening share (95% interval) | fund failure (diagnostic) | six: median (p10 to p90); never | nine: median; never | A1 | A2 | A3 | A4 | success at 268c\'s pace |', '|---|---|---|---|---|---|---|---|---|---|---|'])
         for case in ('constant', 'corner_low', 'central', 'corner_high'):
             ks = [k for k in S if k[0] == 'verdict' and k[1] == case and k[2] == sit and k[4] == 'none']
             if not ks:
@@ -219,6 +219,9 @@ def final():
 
 section('stage 1', stage1)
 section('stage 2', final)
+NO_AXES = "**Failure axes: no axes in this study.** It kept the per-path flags of failure (a political-failure or fund-failure year at 1e-9 of GDP), not each path's maximum gap, years in breach or lowest runway, so the three axes of 382c (severity, persistence, lowest runway from year 50) cannot be printed from its data; the headline run's pages carry them (`results/headline/`). The failure columns below are numerical diagnostics, not material verdicts, and are never a fallback for the axes; \"never\" means not by the horizon. The success share at the 75% line is a screening share, not a verdict, and its size of shortfall is not kept (no axes)."
+L.insert(1, '')
+L.insert(2, NO_AXES)
 open(f'{out}/tables.md', 'w').write('\n'.join(L) + '\n')
 if ROWS:
     keys = list(dict.fromkeys(k for r in ROWS for k in r))

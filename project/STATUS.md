@@ -12,7 +12,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 403c (The older study printers and the metrics r…) | 374c |
 | Agent 3 | 406w (The findings digest) | 400c |
-| Agent 4 | 389c (Rebase the pack to the real income-tax ser…) | 394c, then 392c |
+| Agent 4 | 389c (Rebase the pack to the real income-tax ser…) | 392c |
 | Agent 5 | 396c (A flow-limited fund rule) | 404c |
 | Agent 6 | 399c (The multi-instrument proactive council) | 405c |
 | OpenAI agent (notes only) | 402r (The ONS Round 8 correction of 3 December 2…) |  |
@@ -29,6 +29,7 @@ Six agents only. Agents change skill with the brief. Next housekeeping (author, 
 
 ## Recently done
 - 2026-12-13: 406w S1: the findings digest is at `results/findings-digest.md` (blocks 4, 8 and run 9 wait on S2).
+- 2026-12-13: 394c (provenance table regenerable, sourceless rows tagged, not-evidenced rows ranked; PR 193) merged and retired.
 - 2026-12-13: 393w cancelled by the author (old papers not updated); 390c base ruled: post-loss.
 - 2026-12-13: 397c (control authority of the schedule, PRs 179, 186) and 401c (size-dependent return, PR 191) merged and retired; 189 (392c run 9 grid proposal) merged, grid awaits the guru's read.
 - 2026-12-13: PRs 180, 185, 187 merged; 391c retired (caps below 5 x GDP break the council); OpenAI notes 01 to 06 indexed.

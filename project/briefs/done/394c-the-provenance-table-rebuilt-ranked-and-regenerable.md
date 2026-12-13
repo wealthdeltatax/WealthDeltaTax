@@ -1,6 +1,6 @@
 # 394: The provenance table: a committed generator, the sourceless rows, and the not-evidenced rows ranked by what they move
 
-- **Status:** underway: S1 merged (PR 187); S2 next
+- **Status:** done; S1 PR 187, S2 PR 193 merged 2026-12-13
 - **Agent:** 4
 - **Needs:** ~389c
 - **Length:** 2
@@ -45,11 +45,11 @@ Findings to use (395r): the summary counts are stale (437 rows, 51 levers, 182 a
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 (pushed, checks not yet read): `project/tools/build_parameter_provenance.py` regenerates `model-specs/parameter-provenance.csv` and `.md` (`--check` prints what differs); register-row columns, the pack rows, the counts and the source table are derived on every run; the hand-kept columns (evidence kind data or literature, ledger and lever-register links, notes, the 51 lever rows apart from their value) are in `model-specs/parameter-provenance-curated.csv`, the prose in `project/tools/parameter_provenance_template.md`. `tests/project/tools/test_parameter_provenance_generator.py`: the committed files equal the output; a source deleted from a register row changes the output; a lever missing from the curated csv appears as not evidenced.
-- **Next:** read `standard-checks`; S2 (the sourceless list and the ranking section).
-- **Decisions:** the generator is built from the table, not from the lost 375c script: it reproduces the committed table except for three differences, all corrections: the 389c rows (source text and date now come from the register's source row ST12, not hand-typed), the levers count (51, the md said 50: 391c's `fund_cap_gdp`) and `pack.GBR.receipts.csv` (the manifest's vintage), plus `levers.council_control` (its What cell was hand-edited in the md, the csv had the other text).
-- **Gotchas:** a (J) row is "assumption" by rule; a non-(J) row with sources is data or literature by the curated `evidence` column (the kind of evidence is a judgement that no file records); a non-(J) row without sources is "not evidenced". A new register source code needs its table row in `inputs.md` or `inputs-added/`.
+- **Done:** S1 merged (PR 187). S2: a derived `tag` column on the 95 sourceless rows (66 J with the register's stated reason, 12 register rows: 5 refer to I-D9e or I-D9l, 2 computed in the register, 4 repo note only, I-D8c refers to I-D8b; 16 levers with no register row; 1 pack file not in the manifest); a curated `question` column (8 one-line research questions, for the 395r note); the ranking of the 39 not-evidenced rows in `model-specs/parameter-provenance-ranking.csv`, rendered by the generator into the md: 19 ranked from existing reads (311c, 295c, 285c, 293c, 385c, 349c, 354c, run 8 section 4), 7 read as not moving the axes, 13 unranked with the cheapest run (largest: 311c's four constants about 8 weight each, the I-D9 group about 12 household-arm cells). The generator fails if a not-evidenced row is missing from the ranking csv. Two tests added. No run made. The summary counts now come from the generator (51 levers, 182 assumption: OA-20261212-14).
+- **Next:** guru reads the ranking; 395r takes the research questions.
+- **Decisions:** the ranking is an order from reads on different bases (311c pre-389c pack, run 8 on 31.46%), not a value; effect levers are read at 311c's largest size; fund_cap_gdp is marked "large" (cap on 100% against 16.5%, different bases) rather than given one number.
+- **Gotchas:** SN1/SN3 source text cites an obsolete threshold basis and ST5 cites a forecast (guru note): left as the register records them, no status change.
 - **Resume:** none.
-- **Not run:** the test (CI only).
-- **State:** S1 pushed; `standard-checks` not yet read.
+- **Not run:** no study run (none ruled); the tests run on Actions.
+- **State:** done
 <!-- progress:end -->
