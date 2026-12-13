@@ -48,6 +48,6 @@ See `project/OVERVIEW.md` section 6. Priority list carried over from `project/to
 - **Explorer design (374c S1, PR 203):** read the design note and the mock; parallel coordinates or sliders.
 - **Run 9:** the plan and predictions are approved; part 0 goes when agent 4 has wired the arms (nothing for you unless you want to change the grid).
 - **ONS Round 8 corrected workbook:** unpublished; `compare.py` (405c) runs on it when it appears; OpenAI watches the page (402r). Optional: attach the November 2026 OBR databank workbook.
-- **Old PRs and branches:** PR 183 (399c draft, superseded by merged 194), PRs 3 and 4 (old drafts), PR 2, and the old branches `docs/scaffold-audit` and `chore/markitdown-pdf-reader`: say "close" and I will, or do it yourself. `project/housekeeping/` has the scripts.
+- **Old PRs and branches:** PRs 183, 3 and 4 closed (author, 2026-12-13). Still open: PR 2; old branches `docs/scaffold-audit` and `chore/markitdown-pdf-reader`: close or delete as you wish. `project/housekeeping/` has the scripts.
 - **Register mismatches:** I-D4a wealth to GDP 5.94 against the pack's 6.14; I-D4b implies 1.77 adults per household against I-D4h's 1.93. Both in `project/brief-suggestions.md`.
 - **Parked:** the stock-wealth floor hypothesis waits (`model-specs/stock-floor-hypothesis.md` section 13). Optional: rename the web role and skill to `wdt-site`.
