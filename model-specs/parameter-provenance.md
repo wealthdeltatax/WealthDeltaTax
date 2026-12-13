@@ -12,7 +12,7 @@ The sibling `parameter-provenance.csv` has the same rows with the full source te
 
 Parameter files covered (the brief named `WDT_Params.toml`, which no longer exists; these are what the model reads now):
 1. `data/input-register/inputs.json`: the input register, one row per input (375).
-2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (52); the `*_note` fields and `pack_mappings` are text and mappings, not values.
+2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (56); the `*_note` fields and `pack_mappings` are text and mappings, not values.
 3. `data/country-packs/GBR/`: the country pack's data files, one row per file, with the manifest's source, date and licence (11 files). The numbers inside the CSVs are published data; they are not listed one by one.
 **Not covered:** numbers fixed in code (tolerances, phase counts, the `N_PHASE` 10, solver bounds) are in `model-specs/assumptions-ledger.md` where they scale or normalise something, and are otherwise not inventoried; `results/headline/` holds a driver, no parameter file; `model-specs/hand-picked-point-draft.md` is a draft of a point, not an input file.
 
@@ -32,15 +32,15 @@ Because "assumption" takes every (J) row, a (J) row that rests on a dataset (for
 | Kind | Rows | data | literature | assumption | not evidenced |
 |---|---|---|---|---|---|
 | register inputs | 375 | 132 | 75 | 156 | 12 |
-| levers | 52 | 0 | 0 | 26 | 26 |
+| levers | 56 | 0 | 0 | 26 | 30 |
 | pack files | 11 | 10 | 0 | 0 | 1 |
-| all | 438 | 142 | 75 | 182 | 39 |
+| all | 442 | 142 | 75 | 182 | 43 |
 
 Of the 375 register inputs, 78 cite no source: 66 are marked (J) (judgement, "assumption") and 12 are "not evidenced". 21 register rows have no single central value (text or list rows); their value cell is empty.
 
 ## The rows with no source (394c)
 
-95 rows cite no source. Each has a tag from the register's own text: **J** (judgement, with the register's stated reason), **refers to** (the row cites another row's sources), **computed in the register**, **repo document or note only** (no source id), a **lever with no register row**, or a **pack file the manifest does not name**. A row that rests on a repo note and could take a source id has a one-line research question.
+99 rows cite no source. Each has a tag from the register's own text: **J** (judgement, with the register's stated reason), **refers to** (the row cites another row's sources), **computed in the register**, **repo document or note only** (no source id), a **lever with no register row**, or a **pack file the manifest does not name**. A row that rests on a repo note and could take a source id has a one-line research question.
 
 | Row | Kind | Status | Tag | Research question |
 |---|---|---|---|---|
@@ -138,13 +138,17 @@ Of the 375 register inputs, 78 cite no source: 66 are marked (J) (judgement, "as
 | levers.incidence | lever | not evidenced | lever with no register row |  |
 | levers.incidence_scope | lever | not evidenced | lever with no register row |  |
 | levers.fund_cap_gdp | lever | not evidenced | lever with no register row |  |
+| levers.return_size_base | lever | not evidenced | lever with no register row |  |
+| levers.return_size_effect | lever | not evidenced | lever with no register row |  |
+| levers.return_size_floor | lever | not evidenced | lever with no register row |  |
+| levers.return_size_q | lever | not evidenced | lever with no register row |  |
 | pack.GBR.source/jst_r6.json | pack | not evidenced | pack file the manifest does not name |  |
 
 ## Ranking of the not-evidenced rows (394c)
 
 Ranked by how far the failure axes move across the row's own range, **from the reads that already exist**; no run was made for this section. A ranking within one read is an order, not a value: the reads sit on different bases (311c on the pre-389c pack at the old pace, run 8 on the 31.46% pack, 385c on 3,000 paths), and the rerun of run 8 on the rebased pack (389c) moves its numbers by about a point. Effect levers have no range of their own (assumed, default 0), so their move is read at the largest size 311c ran. The summary counts above are regenerated with the table; OA-20261212-14 found the old hand-kept counts stale.
 
-39 not-evidenced rows: 19 ranked from an existing read, 7 read as not moving the axes, 13 unranked with the cheapest run that would rank them.
+43 not-evidenced rows: 19 ranked from an existing read, 7 read as not moving the axes, 17 unranked with the cheapest run that would rank them.
 
 ### Ranked (largest move of political failure first; moves not in percentage points come after the ones that are)
 
@@ -196,6 +200,10 @@ Ranked by how far the failure axes move across the row's own range, **from the r
 | levers.effect_capital_share | 311c held it at 0.4; no read varies it | the same cells at 0.2 and 0.6: about 8 weight |
 | levers.effect_inflow_years | 311c held it at 10 years; no read varies it | M1 2 in a and b at 5 and 20 years: 4 cells, about 4 weight |
 | levers.effect_ramp_years | 311c held it at 20 years; no read varies it | the same cells at 10 and 40 years: about 8 weight |
+| levers.return_size_base | 401c varied it as a stress (a size-dependent return): a breach share 15.8% at the fixed return to 19-85% by M and q at the safe floor; no single pp quoted | results/return-size/report.md |
+| levers.return_size_effect | 401c varied it as a stress (a size-dependent return): a breach share 15.8% at the fixed return to 19-85% by M and q at the safe floor; no single pp quoted | results/return-size/report.md |
+| levers.return_size_floor | 401c varied it as a stress (a size-dependent return): a breach share 15.8% at the fixed return to 19-85% by M and q at the safe floor; no single pp quoted | results/return-size/report.md |
+| levers.return_size_q | 401c varied it as a stress (a size-dependent return): a breach share 15.8% at the fixed return to 19-85% by M and q at the safe floor; no single pp quoted | results/return-size/report.md |
 | levers.schedule_family | no read varies the schedule shape; 397c maps the control authority of the schedule (its S2 is the read) | 397c S2 (no new run here) |
 | levers.threshold_basis | no read varies the basis of the threshold (median house price per adult) | a threshold rescale of the base cell by the ratio of the alternative basis: 2 cells (a, b) of 3,000 paths, about 6 weight |
 | pack.GBR.source/jst_r6.json | a file in the pack the manifest does not name; whether the model reads it is not known here | no run: search the loader code and the pack tests for the file name |
@@ -715,6 +723,10 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.line_anchor | Line anchor `line_anchor`, `line_anchor_pct` | arm |  |  |  | model-specs/lever-register.md |  | assumption | N4 | Line anchor `line_anchor`, `line_anchor_pct` |
 | levers.line_anchor_pct | Line anchor `line_anchor`, `line_anchor_pct` | 1.1 |  |  |  | model-specs/lever-register.md |  | assumption |  | Line anchor `line_anchor`, `line_anchor_pct` |
 | levers.fund_cap_gdp |  | off |  |  |  |  |  | not evidenced |  |  |
+| levers.return_size_base |  | off |  |  |  |  |  | not evidenced |  |  |
+| levers.return_size_effect |  | off |  |  |  |  |  | not evidenced |  |  |
+| levers.return_size_floor |  | off |  |  |  |  |  | not evidenced |  |  |
+| levers.return_size_q |  | off |  |  |  |  |  | not evidenced |  |  |
 | pack.GBR.band_composition.csv | dataset `band_composition`, 20 rows, licence cite-only, vintage WAS Round 8 | 20 | rows |  |  | data/country-packs/GBR/manifest.json | 2026-11-21 | data |  |  |
 | pack.GBR.cell_weights.csv | dataset `cell_weights`, 10 rows, licence cite-only, vintage WAS Round 8 | 10 | rows |  |  | data/country-packs/GBR/manifest.json | 2026-11-21 | data |  |  |
 | pack.GBR.decile_composition.csv | dataset `decile_composition`, 40 rows, licence cite-only, vintage WAS Round 8 | 40 | rows |  |  | data/country-packs/GBR/manifest.json | 2026-11-22 | data |  |  |

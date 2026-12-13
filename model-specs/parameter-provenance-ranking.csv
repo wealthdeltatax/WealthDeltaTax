@@ -38,3 +38,7 @@ I-D9m,unranked,,"as I-D9f; unstable across the ONS rounds (£127 to £1,200 per 
 I-D9n,unranked,,as I-D9f,,as I-D9f (the same cells)
 I-D1g,unranked,,"sets the width of a sampling interval, not a path; no read",,no run: read the code that consumes it
 pack.GBR.source/jst_r6.json,unranked,,a file in the pack the manifest does not name; whether the model reads it is not known here,,no run: search the loader code and the pack tests for the file name
+levers.return_size_base,unranked,,"401c varied it as a stress (a size-dependent return): a breach share 15.8% at the fixed return to 19-85% by M and q at the safe floor; no single pp quoted",,results/return-size/report.md
+levers.return_size_effect,unranked,,"401c varied it as a stress (a size-dependent return): a breach share 15.8% at the fixed return to 19-85% by M and q at the safe floor; no single pp quoted",,results/return-size/report.md
+levers.return_size_floor,unranked,,"401c varied it as a stress (a size-dependent return): a breach share 15.8% at the fixed return to 19-85% by M and q at the safe floor; no single pp quoted",,results/return-size/report.md
+levers.return_size_q,unranked,,"401c varied it as a stress (a size-dependent return): a breach share 15.8% at the fixed return to 19-85% by M and q at the safe floor; no single pp quoted",,results/return-size/report.md
