@@ -427,6 +427,10 @@ levers.line_anchor,lever,"Line anchor `line_anchor`, `line_anchor_pct`",arm,,,,m
 levers.line_anchor_pct,lever,"Line anchor `line_anchor`, `line_anchor_pct`",1.1,,,,model-specs/lever-register.md,"lever-register: scenario, not evidence; `external` sets the lines' aggregate growth before tax to the index plus the points, by the saving and accrual first, then the class returns (`results/line-anchor/report.md`)",,assumption,,"Line anchor `line_anchor`, `line_anchor_pct`",environment lever (lever-register section 1)
 levers.fund_cap_gdp,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it
 levers.rate_control,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it
+levers.return_size_base,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it
+levers.return_size_effect,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it
+levers.return_size_floor,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it
+levers.return_size_q,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it
 pack.GBR.band_composition.csv,pack,"dataset `band_composition`, 20 rows, licence cite-only, vintage WAS Round 8",20,rows,,,data/country-packs/GBR/manifest.json,"ONS WAS Round 8, totalwealthtables.xlsx Table 2.2, via 102r band_composition_by_pack_band.csv",2026-11-21,data,,,pack values are as published; the manifest names the source
 pack.GBR.cell_weights.csv,pack,"dataset `cell_weights`, 10 rows, licence cite-only, vintage WAS Round 8",10,rows,,,data/country-packs/GBR/manifest.json,"ONS WAS Round 8 economic status by wealth band, via 102r and 104r cell_weights.csv (persons 16+, a person-based proxy)",2026-11-21,data,,,pack values are as published; the manifest names the source
 pack.GBR.decile_composition.csv,pack,"dataset `decile_composition`, 40 rows, licence cite-only, vintage WAS Round 8",40,rows,,,data/country-packs/GBR/manifest.json,"ONS WAS Round 8, totalwealthtables.xlsx Table 2.2, via docs/model-v3/kernel-wiring/decile_composition.csv (112r)",2026-11-22,data,,,pack values are as published; the manifest names the source

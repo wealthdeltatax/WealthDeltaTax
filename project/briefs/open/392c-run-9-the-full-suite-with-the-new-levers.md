@@ -44,11 +44,11 @@ This is the last brief on your list tonight. When it is finished (PR open, check
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
-- **Resume:** none.
-- **Not run:** everything.
-- **State:** not started
+- **Done:** S1: the grid proposal `results/headline/run9-grid-proposal.md` (pushed): full 2,077 weight (about 3.2 h a part on four, cap 5.9 h), lean 1,704; real rate 22.5 s a weight against the plan's 13.75.
+- **Next:** waits for the guru's approval of the grid and the author's choice of what lands (391c, 397c proposed for run 10); then S2.
+- **Decisions:** council arm at N1 only; other 385c descents dropped (kept: 200-year to £600,000 and 50-year to £300,000); 20-year line drawn from the output, not run.
+- **Gotchas:** `--plan` underestimates wall time by 1.64 (set `SEC_PER_WEIGHT` to 90 in S2); no workflow concurrency for parts: dispatching three parts at once cancels the middle one (the group keeps one pending).
+- **Resume:** S2 after approval.
+- **Not run:** everything (no run started).
+- **State:** S1 pushed, waits for the author/guru approval
 <!-- progress:end -->

@@ -477,3 +477,6 @@ Entry format, newest at the bottom:
 - Suggested lane: r
 - Status: open
 - Status: done for the headline run, printer, page generator and dashboard (370c S2, 388c; 2026-12-12); the older study printers are the first entry above
+
+## 2026-12-13 (code, 397c S2): the household account closure tolerance fails on a flat 0.1 rate
+`model/model_v3/core/household.py` line 88 raises 'the account does not close' when the gap exceeds 1e-9 relative to the balance. In 397c's as-built flat 0.1 cell in situation b (run 49103537959, part 2) one path of the 3,000 had a gap of 1.3e-9 at a large balance, so the whole cell is missing. Suggested: a guru decision whether to loosen the relative tolerance (295c did it once) or to write the failing path out instead of stopping the cell. Not changed here (outside 397c's Touches). Suggested lane: code.
