@@ -49,7 +49,7 @@ Finding to use: ONS posted a correction notice on 3 December 2026 affecting Roun
 - **Decisions:** reconciled on the held (pre-correction) workbook first, as the guru asked; the script is plain arithmetic on committed files (no model code, no run); the wave-midpoint GDP 2,284bn is shown as a side note, not part of the chain.
 - **Gotchas:** the two stored inputs not in a file are named in the script: the 2,284bn (102r) and the run's year-1 5.65 and 1.57% (fund-targets).
 - **Resume:** none.
-- **Not run:** no model run and no probe of W[0] and gdp[0] on Actions (not needed unless the chain is doubted); `standard-checks` started, not read.
+- **Not run:** no model run and no probe of W[0] and gdp[0] on Actions (not needed unless the chain is doubted); `standard-checks` on PR 181 read: success.
 - **State:** S1 done, for review
 <!-- progress:end -->
 
@@ -58,4 +58,4 @@ Finding to use: ONS posted a correction notice on 3 December 2026 affecting Roun
 - **Result:** 6.14 (register) to 5.65 (run) is -0.005 (rounding) +0.307 (missing wealth) -0.701 (launch loss on payers) -0.089 (year-1 GDP): -0.4875 against -0.49. Not a bug.
 - **Not done:** a probe on Actions of W[0], gdp[0] and the lines before and after the loss (the cheapest further check); the label changes (proposed: a follow-up brief).
 - **Risks:** two inputs are read from reports, not files (the 1.57% growth, the 5.65); the chain matches them within 0.003 and the payer split matches too.
-- **Verdict:** READY TO MERGE once `standard-checks` is green and read (the diff is inside Touches).
+- **Verdict:** READY TO MERGE (`standard-checks` green and read, the diff is inside Touches).
