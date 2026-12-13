@@ -1,6 +1,6 @@
 # 397: The control authority of the tax schedule: tau_0, tau_m, k_ln, the curve family and the threshold
 
-- **Status:** underway; S1 merged (PR 179); S2 started
+- **Status:** review (S2; PR 186)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3
@@ -48,13 +48,13 @@ Approved as in `results/schedule-authority/grid.md`, with the three choices it a
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 merged (PR 179). S2 driver changed to the guru's rulings: three seeds (20261118 to 20261120, 1,000 paths each, pooled), the 75% pace line for the default, the axis cells, the flat 0.2, the ramp and the matched version of each (both situations), x 10 for the rest; the three failure axes in every cell. Plan weights: about 610 in all (about 4.2 hours at three workers, four parts of about an hour).
-- **Next:** smoke 49089378083 read (green, identities true, the new columns present); part 0 (run 49089673046) read: green, 42 of 43 units, wall 2,936 s (49 min, weight 152.8: four parts fit the cap), one unit failed (matched b k_0.5 M2 1.0: the secant tried a scale whose tau_m is above 1; fixed: the trial is held at the cap and an unreachable target is a listed cap failure; the unit is redone in part 3). part 1 (run 49094716024) was red: matched cells whose scale sat a hair above the cap (tau_m 1.000000000001) were refused; the cap and the held trial scale are now exact (rates at most 1.0, trial at one part in a billion under it). The author then ruled (2026-12-13) that tau_m above 1 is explored and every cell with a top effective rate above 1 is labelled redistribution: the cap check is gone, a top rate above 1.0 is built as the curve at top rate 1.0 times mu (294c's route, also for knots), the cells carry `regime`, and part 4 adds the tau_m axis at 1.2 and 1.5 (as built and matched, with the pace line). The parallel run 49098610257 was cancelled; smoke read (green, four identities true including the mu route for knots); parts 1 to 4 in parallel (run 49099568923) failed in parts 3 and 4 on the high-rate cells (`IndexError`: the multiplier array had council_two's 100 rows, the cells run 300; the smoke at 30 years could not show it) and was cancelled; fixed (the array takes the growth array's shape); parts 1 to 4 pushed again (`[run-rest]`, started, not read); part 0 is kept; then then dispatch parts 1 to 3 one at a time (`[run-rest]` is for when the guru allows), assemble `cells.csv`, write `results/schedule-authority/report.md` (control-authority table: per axis the range of M2, relief and replacement time, where it saturates; the three failure axes; the cap failures listed), change report.
-- **Decisions:** the pace line is read on 200 paths of the first seed (success = breach share at most 25%).
-- **Gotchas:** nothing is run locally; part 0's timing decides whether four parts fit the 355-minute cap.
+- **Done:** S1 merged (PR 179). S2: all parts run and read (part 0 run 49089673046; parts 1 to 4 run 49103537959), 183 of 184 units in `results/schedule-authority/cells.csv`; `results/schedule-authority/report.md` written (control-authority table, as built, matched at M2 1.0 and 1.5, the cross, the pace line). Two units not in the tables, listed in the report: matched b default M2 1 (secant not converged), as built b flat 0.1 (the model's closure tolerance, suggestion logged). Parts 1 to 3 reran after the author's ruling (2026-12-13) that tau_m above 1 is explored: no cap check, a top rate above 1 is the curve at top 1.0 times mu, cells labelled `regime`; part 4 added tau_m 1.2 and 1.5.
+- **Next:** the guru reads the report and merges PR 186; then 400c waits on 399c.
+- **Decisions:** `regime` redistribution where the top effective rate is above 1.0; the pace line on 200 paths of the first seed; no threshold, rate or curve chosen.
+- **Gotchas:** the smoke at 30 years cannot show a failure that needs 300 rows (the mu array had 100); a pooled share near 15% has a standard error of 0.65 points, so differences under 1.5 are not read.
 - **Resume:** Mode: Manual. Branch `code/397-schedule-authority-s2`.
-- **Not run:** every S2 part.
-- **State:** underway (S2)
+- **Not run:** nothing planned remains except the two units above.
+- **State:** review (S2)
 <!-- progress:end -->
 
 ## Change report (S1)
@@ -69,3 +69,16 @@ Approved as in `results/schedule-authority/grid.md`, with the three choices it a
 - Overview sections likely needing an update: none.
 - Commit / branch: `code/397-schedule-authority`.
 - Verdict: NEEDS THE AUTHOR (the grid awaits the guru's approval); the code and checks are green.
+
+## Change report (S2)
+- Task: 397c S2, the control authority of the tax schedule.
+- Files changed: `results/schedule-authority/{run.py,cells.csv,report.md}`, `.github/workflows/schedule-authority.yml` (part 4), `project/brief-suggestions.md`, this brief.
+- What is different now: a report of what the schedule levers (tau_0, tau_m, k_ln, the threshold, the curve family) move, as built and at matched M2 1.0 and 1.5, with 382c's three failure axes in every cell. In (a) the failure share spans 1% to 28% as built and, at one M2, 8% to 35% across curves; in (b) it stays under 2%.
+- Acceptance criteria: met for the cells run (183 of 184, three seeds each); two units are listed with their reasons.
+- Deviations from the brief: the author ruled tau_m above 1 is explored (the cap check was removed from the driver; the model's `rate_function` still refuses tau_m above 1, so the mu route is used as in 294c), and part 4 adds tau_m 1.2 and 1.5; the pace line is on 200 paths.
+- Risks / follow-ups: the closure tolerance (suggestion logged); `standard-checks` on the last commits: see below.
+- Instruction friction: none.
+- Verification: parts read from the run logs with `decode_read.py`; smoke identities true (four, including the mu route); no cell has an odd rate call.
+- Overview sections likely needing an update: none.
+- Commit / branch: `code/397-schedule-authority-s2`.
+- Verdict: READY TO MERGE.
