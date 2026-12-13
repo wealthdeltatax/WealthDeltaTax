@@ -31,6 +31,16 @@ Because "assumption" takes every (J) row, a (J) row that rests on a dataset (for
 
 {{COUNTS}}
 
+## The rows with no source (394c)
+
+{{SOURCELESS}}
+
+## Ranking of the not-evidenced rows (394c)
+
+Ranked by how far the failure axes move across the row's own range, **from the reads that already exist**; no run was made for this section. A ranking within one read is an order, not a value: the reads sit on different bases (311c on the pre-389c pack at the old pace, run 8 on the 31.46% pack, 385c on 3,000 paths), and the rerun of run 8 on the rebased pack (389c) moves its numbers by about a point. Effect levers have no range of their own (assumed, default 0), so their move is read at the largest size 311c ran. The summary counts above are regenerated with the table; OA-20261212-14 found the old hand-kept counts stale.
+
+{{RANKING}}
+
 ## Sources (from the register's source tables)
 
 Codes used by the rows below. Citation, date and licence as the register records them; "-" where it records none. URLs are the register's; they were not re-fetched for this table.
