@@ -41,11 +41,11 @@ This is the last brief on your list tonight. When it is finished (PR open, check
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 accepted (rulings in design note section 9). S2 on branch `code/396-flow` (391c is merged; main merged in): `core/flow_rule.py`, waterfall hooks (replacement and planned draws, carry), council R1 (`flow_aware`), runner plumbing, levers `flow_cap`, `flow_cap_level`, `flow_cap_k` (register, provenance md and csv, smoke), `test_flow_rule.py` (identity with the rule off or a ceiling above every draw, with the council and the stock cap; forms by hand; carry; refunds never limited; R1), budget rows, tripwire re-pinned (levers_sha256 only), pace.md section.
-- **Next:** the second probe (49113092576) shows the draw is zero for ~30 years, then 10 to 25% of GDP late (started-year P50 0 to 16, P75 8 to 30). gdp levels set at 5, 10 and 20% of GDP (about the started-year P40, P50 and P70 of the proactive cells). Matrix dispatched with these; then the report.
-- **Decisions:** the author's six rulings (design note section 9).
-- **Gotchas:** A flow cap creates breach years by construction. A pound unpaid for k years counts k times in `unmet` sums.
-- **Resume:** Mode: Automated. Read the PR's checks; then S3 when the author or guru gives the word.
-- **Not run:** the probe and the matrix.
-- **State:** in progress (S3: driver written, smoke next)
+- **Done:** S1 (design note, rulings in section 9), S2 (PR #190: the lever, waterfall hooks, council R1, tests, tripwire), S3 (this PR #192): driver, workflow, two probes (49111089137, 49113092576), the matrix 49115515481 (six jobs, green), identity check (the flow-off rows equal 391c's driver re-run on main, run 49119743029, every column), report `results/flow-limited-fund/report.md`, data in `results/flow-limited-fund/data/`.
+- **Next:** the author and the guru read the report. Read this first: a flow ceiling makes breach years by construction; in no cell does it take a failing council to a non-failing one; with the proactive council every ceiling adds breach years, and R1 (reading the ceiling) lowers severity and persistence but not ever-breach. No setting chosen.
+- **Decisions:** the author's six rulings (design note section 9); gdp levels 5, 10, 20 % of GDP set from the second probe (author may move them).
+- **Gotchas:** 389c (pack rebase) merged between the 391c data and this run, so the 391c report's numbers moved (a x10 unreactive 15.1, not 15.8; proactive with 5 x GDP 72.1, not 69.5); the 391c driver on main reproduces the new numbers. `share` and `smooth` give the same tiers. Retirement shares rise under the ceiling with R0 because the council is blind to it (cuts on an unpaying fund).
+- **Resume:** Mode: Automated. Nothing left to run for 396c.
+- **Not run:** nothing planned; a 364c re-run on the new pack was not done.
+- **State:** review (S3)
 <!-- progress:end -->
