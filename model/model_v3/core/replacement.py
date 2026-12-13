@@ -224,9 +224,14 @@ class Replacement:
         d_after = (self.phi * self.seen[0]).sum(axis=0)
         return np.maximum((L - n * (d_after + self.delta)) / (1.0 + n), 0.0)
 
-    def cap_cut(self, t, X):
-        """336c, after `after` in the same year: the cap's release X (P,) buys cuts as the extra draw does. Returns (spent, back): `back` is what is left where no tax is open to cut (it goes to the payers); a paused or unstarted path keeps its X."""
-        if self.ctl is not None and not self.ctl.c['watch']:
+    def reversal(self, t):
+        """391c: (P,) True where the council's level of year t is a reversal (f < 0): the cap release of that year is skipped (the reversal wins)."""
+        return self.ctl.f < -TOL if self.ctl is not None else np.zeros(self.STARTED.shape[1], bool)
+
+    def cap_cut(self, t, X, council_ok=False):
+        """336c, after `after` in the same year: the cap's release X (P,) buys cuts as the extra draw does. Returns (spent, back): `back` is what is left where no tax is open to cut (it goes to the payers); a paused or unstarted path keeps its X.
+        391c: with the council on, the GDP-denominated cap (`council_ok`) adds its cuts on top of the council's pace (an extra source of replacement; the council's rules still apply); the L*-form stays refused."""
+        if self.ctl is not None and not council_ok and not self.ctl.c['watch']:
             raise ValueError('council_control caps the pace at x: it needs fund_cap off (a cap release adds cuts the control cannot cap)')
         spent = self._fill(X * (self.STARTED[t] & ~self.PAUSED[t]), self.seen[0])
         self.PHI[t], self.EXTRA[t] = self.phi, self.EXTRA[t] + spent

@@ -45,11 +45,12 @@ Rules for the run of work: (1) If the next brief's Needs are not merged yet, sta
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
+- **Done:** S1. Lever `fund_cap_gdp` (off, or a multiple g above 0 of GDP; not with `fund_cap`): `waterfall.cap_setting` returns `dict(multiple, use, gdp=True)`; the release is `X = max(L - g x GDP_t, 0)` under the same gates, modes and records as `fund_cap` (the L*-form's dict and records are unchanged). With `council_control` on the GDP form is allowed (`Replacement.cap_cut(t, X, council_ok)`; the L*-form still raises) and the release is an extra source of replacement on top of the council's pace. **Interaction (tested):** a year in which the council's level is a reversal (f below 0) skips the release (`Replacement.reversal(t)`); L keeps the excess and the pounds withheld are the new record `cap_skipped` (T, P; GDP form only). Tests `test_fund_cap_gdp.py` (setting and refusals; the ceiling by hand; a cap above L changes nothing with the council on and off, every shared key equal; a binding cap with the council adds cuts, a skipped year releases nothing and is a reinstatement year, deterministic). Touched: `core/waterfall.py` (budget 275 to 295), `core/replacement.py`, `levers.json`, `lever-register.md`, `parameter-provenance.md`, `fund-cap.md` (a section), `lever_smoke.json` (one entry), `architecture.md` (the waterfall budget and the totals, the new test row), tripwire baseline `levers_sha256` re-pinned (the only difference: legacy, evaluation and the pack tree held).
+- **S2 done:** driver `results/fund-cap-council/run.py`, `tables.py`, `.github/workflows/fund-cap-council.yml`; smoke run 49015908654 green, one part first (49031351377, 257 s, peak 2.4 GB a job), then all four cells (a and b, x 10 and 20; levy N1; 1,000 paths; 12 settings each) in run 49031873345, green, decoded per job with the new `decode_read.py`; data and the report in `results/fund-cap-council/` (`report.md`, `data/`). The uncapped rows equal 364c's cells in all eight comparisons. Result: every cap breaks the unreactive council (99.7 to 100% of paths breach, L spent); the proactive council keeps L near the cap but breaches in 43 to 100% of paths at caps up to 2 x GDP; only 5 x GDP at x 20 stays near the uncapped failure rate (2.7% against 0.2%) and gives back about a third of the retirement at year 100.
+- **Next:** review.
+- **Decisions:** the assumptions ledger row N24 is not edited (the dashboard page reads the ledger and its committed page would need rebuilding); the GDP form is in `lever-register.md` and `fund-cap.md`. The GDP form keeps the L*-form's gates (S at target, live unit, the promise floor, deferred refunds).
+- **Gotchas:** custom hooks that override `cap_cut(t, X)` still work (the new keyword is passed only for the GDP form).
 - **Resume:** none.
-- **Not run:** everything.
-- **State:** not started
+- **Not run:** other levies and paces (x 5, 30; N2, N3); no `[run]`; no headline-size run.
+- **State:** review
 <!-- progress:end -->
