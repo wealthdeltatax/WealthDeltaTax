@@ -25,6 +25,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-13 (night): 374c S1 explorer design merged (PR 203) and ruled by the author (parallel coordinates, computed cells only); S2 starts.
 - 2026-12-13 (night): 400c S1 design approved (PR 204; budget staged, `rate_control` added, from-launch headline, all 14 cells kept); 392c S2 plan approved (2,197 weight in four parts, plus the flat-0.1 x thresholds cells and the 399c arm) and the run 9 predictions committed (`results/headline/run9-predictions.md`); PR 205 (392c arms) and PR 206 (404c S2) open.
 - 2026-12-13 (night): 407c written (fewer merge conflicts: generated files out of branches, one item to a line, progress out of the brief); `AGENTS.md` gains the no-stacked-PRs and merge-early rules; friction log triaged (ten entries fixed, archived).
 - 2026-12-13: 396c (the flow-limited fund rule) merged and retired: a ceiling does not help; 404c S1 (pack lines on the October outturn) merged.
@@ -45,7 +46,6 @@ Entries dated 2026-12-12 and older are in `project/status-archive.md`.
 See `project/OVERVIEW.md` section 6. Priority list carried over from `project/todo.md`: citation button, CLOSE updates, PDF title page, WFR refactor, WP Appendix B forward links, internal bibliography to Zenodo v2.
 
 ## Waiting on the author
-- **Explorer design (374c S1, PR 203):** read the design note and the mock; parallel coordinates or sliders.
 - **Run 9:** the plan and predictions are approved; part 0 goes when agent 4 has wired the arms (nothing for you unless you want to change the grid).
 - **ONS Round 8 corrected workbook:** unpublished; `compare.py` (405c) runs on it when it appears; OpenAI watches the page (402r). Optional: attach the November 2026 OBR databank workbook.
 - **Old PRs and branches:** PRs 183, 3 and 4 closed (author, 2026-12-13). Still open: PR 2; old branches `docs/scaffold-audit` and `chore/markitdown-pdf-reader`: close or delete as you wish. `project/housekeeping/` has the scripts.

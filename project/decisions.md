@@ -2,6 +2,9 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-13 (374c explorer design ruled)
+- **374c S1 (PR 203):** the explorer is parallel coordinates over the computed cells only, no interpolation; outcome axes open on "any breach", four colour bins, descent split into start, years and shape, no P10 to P90 per lever, one page with a study switch (grid first, 397c schedule study in S3), old Map view kept until the explorer is complete (author).
+
 ## 2026-12-13 (run 9 plan approved)
 - 392c S2 plan approved (`results/headline/run9-s2-plan.md`): 2,197 weight in four parts of about 550 (about 3.4 hours each), plus the flat-0.1 curve crossed with the two thresholds (24) and the 399c `rate_control` arm (at most 100). Predictions: `results/headline/run9-predictions.md`. Part 0 is dispatched first and read.
 

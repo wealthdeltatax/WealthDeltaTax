@@ -1,6 +1,10 @@
 # 374: The interactive scenario explorer (levers by outcomes)
 
+<<<<<<< Updated upstream
 - **Status:** review; S1 (design note and mock) stops for the author
+=======
+- **Status:** underway; S1 design ruled by the author 2026-12-13 (see the ruling); S2 starts
+>>>>>>> Stashed changes
 - **Agent:** 2
 - **Needs:** ~403c
 - **Length:** 3
@@ -40,6 +44,16 @@ Since this was held: the three-axis failure reporting is ruled (severity, persis
 
 ## Author ruling 2026-12-12 (map)
 The map colour is user-selectable between the three failure axes (severity, persistence, runway tier), with a visible legend of the stated bands. No default tier is privileged in wording.
+
+## Author ruling on the S1 design note (2026-12-13, night)
+The author accepted the design (`results/dashboard/explorer-design.md`, PR 203): parallel coordinates over the computed cells, selectors that offer only computed values, no interpolation. Answers to its six questions:
+1. **Opening tier:** each outcome axis opens on "any breach" (`breach_pct`, the sum of the severity bands), so no tier is privileged; the viewer chooses a tier.
+2. **Colour bins:** four (under 1%, 1 to under 10%, 10 to under 50%, 50% and over), one single-hue ramp with steps in lightness.
+3. **Descent:** split into three axes (start, years, shape), the unused ones greyed when the threshold is fixed; order by start, then years, then shape.
+4. **P10 to P90 per lever:** dropped from this view; the 342c fan is a separate panel in a later stage.
+5. **One page with a study switch.** S2 builds the grid (385c) in `results/dashboard/`; S3 adds the 397c schedule study as a column set behind the switch. Always draw the reference cell as a strong line (OA-20261208-12).
+6. **The old Map view:** keep both until the explorer is complete, then replace the Map view.
+S2: the page reads the committed `cells.csv` through `slim.py`, a test that the page embeds exactly the committed rows and the stated bands and that no lever value outside the computed set is selectable, `check_headless.py` gets the view, a phone-width check. No new run. **Mode:** Manual. Run 9 or the 401c csv, when they land, are added as column sets, not new views.
 
 ## Next in this agent's plan (guru, 2026-12-13 afternoon)
 Take this after 403c (`project/briefs/open/403c*`). S1 stops for the author. If agent 2 has no tokens, agent 6 takes it after 405c: say so in the progress block.
