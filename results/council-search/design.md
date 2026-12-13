@@ -31,7 +31,7 @@ Per cell: the share of paths that breach (unmet replaced revenue above 0.01% of 
 A rule's score is the mean over its 14 cells and the worst cell. The report draws the front of (breach share, severity, years to replace six), both ways, and lists the settings that replace the six in about 20 years with a breach share under 5% in a and in b (no shock). No rule is chosen.
 
 ## Method and stages
-1. `screen`: one parameter at a time around the reference, on all 14 cells (34 rules, the unreactive reference among them, and the two rate-control rules), 300 paths of seed 20261118.
+1. `screen`: one parameter at a time around the reference, on all 14 cells (35 rules: the reference, the unreactive reference and 33 one-parameter changes), 300 paths of seed 20261118.
 2. `design`: 2^m scrambled Sobol rules (`scipy` 1.18.1, seeded) over the core four and what the screen keeps, plus the unreactive baseline and the pace-only council at x 10, 20, 34, 50, 70.
 3. Local refinement of the non-dominated set (not yet written; after the guru picks: random restarts, numpy only, is the default; CMA-ES on scalarised scores, `cma` 4.6.0, the option).
 4. `fresh`: the front re-scored on 1,000 paths of each of the seeds 20261125 and 20261201, which no rule was selected on. Search front and fresh front on one plot, with the share of search-front points still non-dominated.
@@ -41,7 +41,7 @@ One weight is 1,000 paths for 300 years: about 90 CPU-seconds (389c: 22.5 s of w
 
 | stage | rules | weight | CPU-hours | job-hours (3 workers) |
 |---|---|---|---|---|
-| screen (2 parts) | 33 plain + 3 fixed-point | about 320 | 8 | 2.7 |
+| screen (2 parts) | 32 plain + 3 fixed-point | about 320 | 8 | 2.7 |
 | design, m = 8 | 256 + 10 reference | about 1,120 | 28 | 9 (3 parts of 3 h) |
 | refinement | 200 | about 840 | 21 | 7 |
 | fresh front | 40 | about 1,120 | 28 | 9 |
@@ -49,7 +49,7 @@ One weight is 1,000 paths for 300 years: about 90 CPU-seconds (389c: 22.5 s of w
 
 Lean option: m = 7, 100 refinement rules, a front of 25: about 1,850 weight, 46 CPU-hours, 15 job-hours.
 
-**Measured** (run 49165490206, commit c8de0d8b, 3 workers, the reference rule at 300 paths): a plain cell takes 15 to 25 s of one worker's wall, a controlled-threshold cell 292 s. So a plain rule is about 90 s of job wall and a fixed-point rule about 14 times that; the screen is about 2 job-hours. The table above stands as the upper figure.
+**Measured** (run 49165490206, commit c8de0d8b, 3 workers, the reference rule at 300 paths): a plain cell takes 15 to 25 s of one worker's wall, a controlled-threshold cell 292 s. So a plain rule is about 90 s of job wall and a fixed-point rule about 14 times that; the screen is about 2 job-hours. The table above stands as the upper figure. Identity run 49167189811 (commit 2fbbbbaa): all five hold; its rate-control cell took 153 s.
 
 ## The guard and the check
 - Selection never sees the fresh seeds.
