@@ -1,8 +1,8 @@
 # 400: Searching the council rule parameters for policies that survive the shocks
 
-- **Status:** hold; after 399c
+- **Status:** ready; S1 starts on the merged levers (pace, threshold, schedule), the 399c instrument joins when PR 194 merges
 - **Agent:** 3
-- **Needs:** 399c
+- **Needs:** ~399c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-12 (after the 364c, 370c, 378c retirements)
@@ -33,6 +33,9 @@ Any model change; choosing a rule; the paper.
 
 ## Open questions
 None.
+
+## Guru update 2026-12-13 (evening)
+Do not wait for 399c. S1 now: fill the design for the levers on main (pace x, the threshold path and level from 385c and 386c, the schedule levers `tau_0`, `tau_m`, `k_ln`, `schedule_family` from 397c, the proactive council's lag and the fund cap release of 391c), write the driver on 385c's `path_features`, run the identity, and put the cost table to the guru. The 399c rate multiplier is added as one more parameter when PR 194 has merged (the driver takes the parameter list from a table, so it is a row). Read `results/schedule-authority/report.md` first: `k_ln` and the threshold move the breach share most, `tau_m` least, so start the search with those two plus x and the council lag, and add the rest only if a screen says they matter. **Add a second objective:** the years until the six first-retired taxes are replaced (the author wants about 20; x of about 34 or more is needed on the plain schedule, `results/headline/run9-grid-proposal.md` section 4). Report the front of (breach share, severity, years to replace six) on fresh seeds, and say which settings reach 20 years with a breach share under 5% in a and b. No steps. No policy is chosen.
 
 ## Next in this agent's plan (guru, 2026-12-12 night)
 This is the last brief on your list tonight. When it is finished (PR open, checks read, progress block set), wait on your runs by the Automated schedule in `AGENTS.md` (Modes) and read them, then write what you would do next in the progress block and stop.
