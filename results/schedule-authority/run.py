@@ -271,7 +271,7 @@ def identity():
     cd, rawd, _, _, _, _ = run_chunk(lg6, 6.0, 'a', 0, n)                                    # a flat 1.2: the mu route, once through the logistic and once through the knots
     ce, rawe, _, _, _, _ = run_chunk(fl6, 6.0, 'a', 0, n)
     pd_, pe = ({k: np.asarray(v) for k, v in hr.cs.sw.per_path(r.r).items()} for r in (rawd, rawe))
-    out['mu_route_flat_knots_equal_logistic_above_1'] = MU[0] == 1.2 and all(np.array_equal(pd_[k], pe[k]) for k in pd_) and np.array_equal(np.asarray(rawd.r['M1a']), np.asarray(rawe.r['M1a'])) and ct.ODD[0] == 0
+    out['mu_route_flat_knots_equal_logistic_above_1'] = abs(MU[0] - 1.2) < 1e-12 and all(np.array_equal(pd_[k], pe[k]) for k in pd_) and np.array_equal(np.asarray(rawd.r['M1a']), np.asarray(rawe.r['M1a'])) and ct.ODD[0] == 0
     del rawd, rawe
     print('identity', json.dumps(dict(out, M2_full=ma, M2_short=mb, base_spec={k: (v if isinstance(v, (int, float, str)) else str(v)) for k, v in hr.cs.sw.SPEC.items()}), sort_keys=True), flush=True)
     return out
