@@ -1,12 +1,8 @@
 # 374: The interactive scenario explorer (levers by outcomes)
 
-<<<<<<< Updated upstream
-- **Status:** review; S1 (design note and mock) stops for the author
-=======
 - **Status:** underway; S1 design ruled by the author 2026-12-13 (see the ruling); S2 starts
->>>>>>> Stashed changes
 - **Agent:** 2
-- **Needs:** ~403c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-11 ("fixed views for now, plan interactive")
