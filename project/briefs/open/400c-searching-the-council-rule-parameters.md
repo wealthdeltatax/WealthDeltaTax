@@ -51,13 +51,13 @@ This is the last brief on your list tonight. When it is finished (PR open, check
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 on the levers on `main`: `results/council-search/run.py`, caller `.github/workflows/council-search.yml`, `design.md` (parameter table, 14 cells a rule, two objectives, cost table, questions). PR 204.
-- **Next:** read identity run 49165490206; replace the cost estimates with its wall times; guru answers design.md "For the guru" and approves; then S2 (screen, design, refinement, fresh seeds). Add 399c's multiplier as a `PARAMS` row once PR 194 merges.
-- **Decisions:** reference rule x 34, end 150k, k_ln 1.0, lag 1; core four x, end, k_ln, lag, the rest screened; years to six written from launch and from the start of replacement.
-- **Gotchas:** a push to `code/400-*` with a bracketed identity or smoke marker in the head commit message starts a run; screen, design and fresh are dispatches, so need the caller on `main`. Committed 364c and 391c numbers predate the 389c rebase: printed beside, not tested.
-- **Resume:** branch `code/400-search-driver`; `python project/tools/decode_read.py` reads the printed files.
-- **Not run:** the driver has not run anywhere before 49165490206 (checked for syntax only); no search stage; refinement not written.
-- **State:** hold (S1 pushed, waiting for the guru's approval); identity run 49165490206 started, not read.
+- **Done:** S1 (approved). S2 so far: `rate_control` row added; identity run 49167189811 (commit 2fbbbbaa) read: all five identities hold, no failed cell. Screen started.
+- **Next:** read screen run 49169249689 (2 parts; `scores.csv`, `cells.csv`); say which screen parameters matter; size the design and refinement from that and put it to the guru; then `design` (dispatch, needs the caller on `main`: PR 204), refinement (not written), `fresh`, report.
+- **Decisions:** `rate_control` values off, cap, 1.5 (lever defaults otherwise); a rule never combines the rate control with a descending threshold.
+- **Gotchas:** `runner._controlled` drops a descending threshold under the rate control (in `brief-suggestions.md`). Reference rule at 300 paths: no breach without a shock in a or b, six in about 30 and 23 years from the start of replacement, so the screen may show little difference on breach near the reference.
+- **Resume:** Mode: Automated (the author); branch `code/400-search-driver`; `python project/tools/decode_read.py` reads the printed files.
+- **Not run:** design, refinement, fresh seeds.
+- **State:** hold; screen run 49169249689 started, not read (commit eddaa7e4); PR 204 open, not merged.
 <!-- progress:end -->
 
 ### Change report: 400c S1 (2026-12-13)
@@ -72,3 +72,16 @@ This is the last brief on your list tonight. When it is finished (PR open, check
 - Verification: `check_agent_docs.py` exit 0; `build_lane_plan.py --check` exit 0; `ast.parse` of the driver and YAML load of the caller, ok. Study run 49165490206 (commit c8de0d8b), started, not read; no artifact sha256 yet.
 - Overview sections likely needing an update: none.
 - Commit / branch: c8de0d8b, `code/400-search-driver`, PR 204.
+
+### Change report: 400c S2, identity and screen start (2026-12-13)
+- Task: add the `rate_control` row; S2 identity run, then the screen.
+- Files changed: `results/council-search/run.py` (the row, the rate context wrapper, a fifth identity, passes and unsettled columns); `.github/workflows/council-search.yml` (`[screen]` push marker, 2 parts); `results/council-search/design.md` (row, measured cell times, the guru's answers); `project/brief-suggestions.md` (one entry); this brief.
+- What is different now: rules can turn on 399c's rate multiplier; the screen is running.
+- New or changed interfaces: `PARAMS` row `rate_control`; push marker `[screen]`.
+- Acceptance criteria: identity that a rule at the default equals its cell: met (run 49167189811, five of five, array by array). Fresh-seed front, pace-only and unreactive on one plot: not met yet (S2 continues). No rule chosen: met.
+- Deviations from the brief: S2 runs on the branch before PR 204 merges (the screen starts by push marker); `main` was merged into the branch.
+- Risks / follow-ups: rate-control and controlled-threshold cells cost about 7 to 14 plain cells; the rate control cannot be searched together with the descents.
+- Instruction friction: none.
+- Verification: `check_agent_docs.py` exit 0, `build_lane_plan.py --check` exit 0 (before the identity commit); identity runs 49165490206 (c8de0d8b) and 49167189811 (2fbbbbaa) read, success; `standard-checks` 49167194226 success; screen 49169249689 and `standard-checks` 49169256152 started, not read.
+- Overview sections likely needing an update: none.
+- Commit / branch: eddaa7e4, `code/400-search-driver`, PR 204.
