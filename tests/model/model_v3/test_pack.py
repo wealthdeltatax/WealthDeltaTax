@@ -10,8 +10,8 @@ FIX = Path(__file__).parent / 'fixtures' / 'pack_ZZZ'
 PINNED = 'f7cbb8948ca28eaede41e157c8c3af4f1b049be2c5288ef310bceab25c24d54d'   # P7: the fixture's pack_sha256
 ROOT = Path(__file__).parents[3]
 GBR = ROOT / 'data' / 'country-packs' / 'GBR'
-GBR_SHA = 'e08593ae315281ee8e29100fe950903abb6763a0ee259595ccd840576685c32b'   # the UK pack_sha256, pinned: a rebuilt pack that changes a byte fails here
-KNOWN_UNORDERED = {'I-T3g', 'I-T3p'}   # register rows with low > central or central > high (finding of 048c, for the author)
+GBR_SHA = '8d17a43364403a5d80a445beffd0d3fdb9667204e9db5e880fbfe23e67e8d000'   # the UK pack_sha256, pinned: a rebuilt pack that changes a byte fails here (404c)
+KNOWN_UNORDERED = set()   # register rows with low > central or central > high: none since 404c (I-T3g and I-T3p, the two of 048c, are single outturn points now)
 PARTS = {'stamp_all': ['stamp_a', 'stamp_b'], 'income_tax': ['pay_a', 'pay_b']}
 
 
@@ -226,7 +226,7 @@ def test_p8_the_uk_pack_agrees_with_the_register_and_the_retirement_target():
     p, reg = pk.load_pack(GBR), pk.load_register(ROOT / 'data' / 'input-register' / 'inputs.json')
     assert pk.check_x1(p, reg, mp['x1_pointers']) == len(mp['x1_pointers']) > 0
     assert set(mp['x1_skipped']) <= set(reg) and not set(mp['x1_skipped']) & set(mp['x1_pointers'])
-    pk.check_parts(p, mp['parts'])
+    pk.check_parts(p, mp['parts'], mp['parts_tol'])
     x = mp['x2']
     assert abs(pk.check_x2(p, x['lines'], x['target'], x['tolerance'], mp['parts']) - x['target']) <= x['tolerance']
 
@@ -277,3 +277,21 @@ def test_the_uk_pack_carries_the_decile_mixes_and_they_reproduce_the_band_rows()
     for x in c:
         ds = {y['decile'] for y in d if y['band'] == x['band']}
         assert abs(sum(w[k] * y['value'] for k in ds for y in d if y['decile'] == k and y['class'] == x['class']) / sum(w[k] for k in ds) - x['value']) < 0.06, x
+
+
+def test_p11_no_2025_26_line_is_a_forecast_and_income_tax_parts_hold_with_the_stated_tolerance():
+    """404c: every receipts line is the October 2026 outturn; paye + self_assessment exceeds income_tax by the table's other adjustments (a stated tolerance for income_tax only); the totals are the pack's own sums."""
+    p = pk.load_pack(GBR)
+    rows = {r['line']: r for r in p.tables['receipts']}
+    assert {r['basis'] for r in rows.values()} == {'outturn'} and len(rows) == 16
+    v = {k: float(r['pct_gdp']) for k, r in rows.items()}
+    assert v['paye'] == pytest.approx(100 * 280.5 / 3070, abs=5e-4) and v['self_assessment'] == pytest.approx(100 * 54.1 / 3070, abs=5e-4) and v['fuel_duty'] == pytest.approx(100 * 24.6 / 3070, abs=5e-4)
+    gap = v['paye'] + v['self_assessment'] - v['income_tax']
+    assert gap == pytest.approx(100 * 5.2 / 3070, abs=5e-3)                  # the table's other adjustments, -5.2 bn over GDP
+    hmrc = sum(v[k] for k in ('income_tax', 'nics', 'vat', 'corporation_tax', 'fuel_duty', 'cgt', 'iht', 'stamp_duties'))
+    assert v['total_hmrc'] == pytest.approx(hmrc, abs=1e-9) and v['total_current'] == pytest.approx(hmrc + v['business_rates'] + v['council_tax'], abs=1e-9)
+    mp = json.loads((ROOT / 'model' / 'model_v3' / 'levers.json').read_text())['pack_mappings']
+    assert mp['parts_tol'] == {'income_tax': 0.175}
+    pk.check_parts(p, mp['parts'], mp['parts_tol'])
+    with pytest.raises(pk.PackError):
+        pk.check_parts(p, mp['parts'])                                       # without the stated tolerance the rule refuses the gap

@@ -1,8 +1,8 @@
 # 396: A flow-limited fund rule: a cap on what the fund pays out each year, beside the stock cap
 
-- **Status:** underway: S1 merged (PR 185); S2 is PR 190 in checks
+- **Status:** done; S1 PR 185, S2 PR 190, S3 PR 202 merged 2026-12-13
 - **Agent:** 5
-- **Needs:** none
+- **Needs:** 391c
 - **Length:** 3
 - **Asks:** After 391c: which flow rule, if any, to build (a share of the fund, a share of GDP, or a smoothed average); whether it replaces or sits beside the council runway signal
 - **Author/date:** K. Ogata with the guru, 2026-12-12 (after the 364c, 370c, 378c retirements)
@@ -36,18 +36,16 @@ Choosing a rule or level; an equity allocation of L; the threshold control (386c
 ## Open questions
 The Asks. S1 stops for the author's reading before S2.
 
-## Next in this agent's plan (guru, 2026-12-13 afternoon)
-When this brief is at the point where you are waiting for a run, for the author or for the guru, do the next item at once; do not wait idle. Your list from here:
-1. 404c the pack lines still at the old forecast (`project/briefs/open/404c*`; start its S1 once 389c S2 is read; until then read OA-20261213-01 and prepare the table of Table A.5 figures)
-PR 190 (396c S2) is in checks: read it, then wait for the run by the schedule or go on. Rules: stop at any stage that stops for the author or the guru (push it, say what waits); stack on your own open PR's branch if a Need is unmerged; update every progress block as you go; mode is the author's (`AGENTS.md`, Modes), Manual unless named.
+## Next in this agent's plan (guru, 2026-12-12 night)
+This is the last brief on your list tonight. When it is finished (PR open, checks read, progress block set), wait on your runs by the Automated schedule in `AGENTS.md` (Modes) and read them, then write what you would do next in the progress block and stop.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1: the design note `results/flow-limited-fund/design.md` (three forms, what the rule limits, capped-year gap, stock-cap and council interaction (R0, R1), cells, S2 plan, six questions). Nothing run, no model change.
-- **Next:** the author reads the note and answers its section 8 (six questions); then S2. standard-checks green on PR #185 (and on #180's last push). What I would do next: after the author's answers, S2 in order: provenance CSV row and lever, `flow_rule.py`, the identity and hand tests, tripwire re-pin; then a one-part run before the matrix.
-- **Decisions:** none by the author yet; assumptions in the note are marked.
-- **Gotchas:** a flow cap creates breach years by construction (the unmet part counts as a gap); the report must say so first.
-- **Resume:** Mode: Automated. Waiting for the author's reading; S2 and S3 not started.
-- **Not run:** everything (S2, S3).
-- **State:** review (S1 waiting for the author)
+- **Done:** S1 (design note, rulings in section 9), S2 (PR #190: the lever, waterfall hooks, council R1, tests, tripwire), S3 (this PR #192): driver, workflow, two probes (49111089137, 49113092576), the matrix 49115515481 (six jobs, green), identity check (the flow-off rows equal 391c's driver re-run on main, run 49119743029, every column), report `results/flow-limited-fund/report.md`, data in `results/flow-limited-fund/data/`.
+- **Next:** the author and the guru read the report. Read this first: a flow ceiling makes breach years by construction; in no cell does it take a failing council to a non-failing one; with the proactive council every ceiling adds breach years, and R1 (reading the ceiling) lowers severity and persistence but not ever-breach. No setting chosen.
+- **Decisions:** the author's six rulings (design note section 9); gdp levels 5, 10, 20 % of GDP set from the second probe (author may move them).
+- **Gotchas:** 389c (pack rebase) merged between the 391c data and this run, so the 391c report's numbers moved (a x10 unreactive 15.1, not 15.8; proactive with 5 x GDP 72.1, not 69.5); the 391c driver on main reproduces the new numbers. `share` and `smooth` give the same tiers. Retirement shares rise under the ceiling with R0 because the council is blind to it (cuts on an unpaying fund).
+- **Resume:** Mode: Automated. Nothing left to run for 396c.
+- **Not run:** nothing planned; a 364c re-run on the new pack was not done.
+- **State:** done
 <!-- progress:end -->

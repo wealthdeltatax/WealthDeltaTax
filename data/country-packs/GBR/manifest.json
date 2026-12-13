@@ -39,11 +39,11 @@
   {
    "name": "receipts.csv",
    "dataset": "receipts",
-   "sha256": "83a07a4f16dc6fab6b04036f490e0d8bd38929590c89e14b01bb10d22c505a75",
+   "sha256": "534e91f41e5022d5c450e056f0f4be0bb9b7205a03a3ba30563b8b2cfcd75a33",
    "rows": 16,
    "source": "OBR EFO October 2026 Table A.5 over Table A.3 GDP, 2025-26 outturn, National Accounts basis (via results/current-system-comparator/inputs-real.csv): 11 lines; IFS Revenue composition spreadsheet, % GDP (cash), forecast: paye, self_assessment, fuel_duty, total_hmrc, total_current",
    "licence": "cite-only",
-   "retrieved": "2026-11-15",
+   "retrieved": "2026-12-12",
    "vintage": "OBR EFO October 2026 (outturn); EFO March 2023 (five lines, forecast)"
   },
   {

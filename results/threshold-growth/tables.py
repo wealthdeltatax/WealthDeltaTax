@@ -55,7 +55,7 @@ def replace():
         return
     L.extend([f"## Replaced rates (replace stage: commit {c['commit']}, seed {c['seed']}, {c['n']} paths)", '',
               'D1-D5 / D1-D10a: the lines whose yearly growth is capped at the rate by a shift of the mean-path excess (a driver patch; the model run is the first row of each situation). Payer share = share of adults paying, median over paths.', '',
-              '| case | rate | lines | payers y1 | y20 | y50 | y70 | y100 | mean y100 | paths all paying y100 | nine never fully replaced | nine median year | six never | six median year | fund failure | political failure | lowest-lines growth, mean path (D1 / D3 / D5) |',
+              '| case | rate | lines | payers y1 | y20 | y50 | y70 | y100 | mean y100 | paths all paying y100 | nine never fully replaced | nine median year | six never | six median year | fund failure (diagnostic) | political failure (diagnostic) | lowest-lines growth, mean path (D1 / D3 / D5) |',
               '|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|'])
     for key, r in c['cases'].items():
         if 'failed' in r:
@@ -70,5 +70,8 @@ def replace():
 
 section('contrib', contrib)
 section('replace', replace)
+NO_AXES = "**Failure axes: no axes in this study.** It kept the per-path flags of failure (a political-failure or fund-failure year at 1e-9 of GDP), not each path's maximum gap, years in breach or lowest runway, so the three axes of 382c (severity, persistence, lowest runway from year 50) cannot be printed from its data; the headline run's pages carry them (`results/headline/`). The failure columns below are numerical diagnostics, not material verdicts, and are never a fallback for the axes; \"never\" means not by the horizon."
+L.insert(1, '')
+L.insert(2, NO_AXES)
 open(f'{D}/tables.md', 'w').write('\n'.join(L) + '\n')
 print('\n'.join(L))

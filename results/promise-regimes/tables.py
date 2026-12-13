@@ -117,7 +117,7 @@ for k in KEYS:
     out.append(f"| {' | '.join(k)} | {' | '.join(cellv)} |")
 
 out += ["", "## 5. Capped: what a household sees", "Share of refund claims paid (%, median over paths with a claim; claims paid + deferred + lost to the horizon), worst-year share of the year's claim paid (median over paths), paths with a part of a claim unpaid that year (%), years deferred and longest deferral (median / max over paths that defer), peak deferred % of GDP, share lost (%).\n",
-        f"{LEAD} cap | share paid % | worst year % | paths cut % | years deferred | longest | peak deferred % GDP | lost % | fund failure % |", SEP + "---|---:|---:|---:|---|---|---|---:|---:|"]
+        f"{LEAD} cap | share paid % | worst year % | paths cut % | years deferred | longest | peak deferred % GDP | lost % | fund failure % (diagnostic) |", SEP + "---|---:|---:|---:|---|---|---|---:|---:|"]
 NAMES = (('capped_levy_q05_defer', 'q 0.5 levy, deferred'), ('capped_levy_q1_defer', 'q 1 levy, deferred'), ('capped_levy_q2_defer', 'q 2 levy, deferred'), ('capped_levy_q1_lost', 'q 1 levy, lost'), ('capped_share_q05_defer', 'share 0.5, deferred'))
 pc = lambda s: None if s is None else dict(median=100 * s['median'], p90=100 * s['p90'], max=100 * s['max'])
 for k in KEYS:
@@ -143,6 +143,9 @@ for k in KEYS:
         rp = pool(ps, 'backstop', 'repaid_cum_pct_gdp_years') if pid.startswith('backstop') else None
         out.append(f"| {' | '.join(k)} | {pid} | {f(m('y6_median'))} | {f(m('y9_median'))} | {f(100 * m('never6'))} | {f(100 * m('never9'))} | {f(m('reserve_mean_pct_gdp'))} | {mm(rp)} |")
 
+NO_AXES = "**Failure axes: no axes in this study.** It kept the per-path flags of failure (a political-failure or fund-failure year at 1e-9 of GDP), not each path's maximum gap, years in breach or lowest runway, so the three axes of 382c (severity, persistence, lowest runway from year 50) cannot be printed from its data; the headline run's pages carry them (`results/headline/`). The failure columns below are numerical diagnostics, not material verdicts, and are never a fallback for the axes; \"never\" means not by the horizon."
+out.insert(1, '')
+out.insert(2, NO_AXES)
 open(f'{OUT}/tables.md', 'w').write('\n'.join(out) + '\n')
 with open(f'{OUT}/cells.csv', 'w', newline='') as fh:
     w = csv.DictWriter(fh, fieldnames=list(csvr[0]))

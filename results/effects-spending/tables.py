@@ -46,7 +46,7 @@ def stats(rs):
             f"{100 * sum(col(rs, 'bloc30_six')) / n:.1f}%" if all(z is not None for z in col(rs, 'bloc30_six')) else '-', *[nmed(col(rs, f'gap{t}')) for t in (25, 50, 100)]]
 
 
-HEAD = '| six median / P90 | six never | nine median | nine never | fund failure | political failure | bloc, six, yr 30 | gap yr 25 | gap yr 50 | gap yr 100 |'
+HEAD = '| six median / P90 | six never | nine median | nine never | fund failure (diagnostic) | political failure (diagnostic) | bloc, six, yr 30 | gap yr 25 | gap yr 50 | gap yr 100 |'
 L = [f"# 321c: spending that does not grow with GDP\n\nrun commit {meta['commit']}, brief 321c, {meta['paths']} paths x {SEEDS} seeds (every cell pooled over three seeds, {SEEDS * meta['paths']} paths), {meta['horizon']} years, `fund_cost: government` ({meta['gov']}). **e is assumed, none is estimated.** The gap is payers' wealth growth minus the replaced revenue's growth, points a year, median over paths: positive means payers' wealth outgrows the revenue to replace. The 310c severity marks are merged and are not in this run.\n",
      '## 0. Checks', '', '| situation | every 311c lever at 0 | e = 1 | e = 1 leaves the base untouched (F None) | e = 0.5 changes M1d (live) | base reproduces 268c (political, fund) | stored |', '|---|---|---|---|---|---|---|']
 for s in ('a', 'b'):
@@ -79,5 +79,8 @@ for sit in ('a', 'b'):
             es = rs[0]['cell']
             tag = ' (at max)' if es.get('at_max') else ''
             L.append(f"| {sit} | {lv} | {es.get('e_star', e):g}{tag} | {pkg}: {part} " + '| ' + ' | '.join(stats(rs)) + ' |')
+NO_AXES = "**Failure axes: no axes in this study.** It kept the per-path flags of failure (a political-failure or fund-failure year at 1e-9 of GDP), not each path's maximum gap, years in breach or lowest runway, so the three axes of 382c (severity, persistence, lowest runway from year 50) cannot be printed from its data; the headline run's pages carry them (`results/headline/`). The failure columns below are numerical diagnostics, not material verdicts, and are never a fallback for the axes; \"never\" means not by the horizon."
+L.insert(1, '')
+L.insert(2, NO_AXES)
 open(f'{d}/tables.md', 'w').write('\n'.join(L) + '\n')
 print('\n'.join(L))

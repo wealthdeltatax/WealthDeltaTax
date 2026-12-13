@@ -12,7 +12,7 @@ The sibling `parameter-provenance.csv` has the same rows with the full source te
 
 Parameter files covered (the brief named `WDT_Params.toml`, which no longer exists; these are what the model reads now):
 1. `data/input-register/inputs.json`: the input register, one row per input (375).
-2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (56); the `*_note` fields and `pack_mappings` are text and mappings, not values.
+2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (60); the `*_note` fields and `pack_mappings` are text and mappings, not values.
 3. `data/country-packs/GBR/`: the country pack's data files, one row per file, with the manifest's source, date and licence (11 files). The numbers inside the CSVs are published data; they are not listed one by one.
 **Not covered:** numbers fixed in code (tolerances, phase counts, the `N_PHASE` 10, solver bounds) are in `model-specs/assumptions-ledger.md` where they scale or normalise something, and are otherwise not inventoried; `results/headline/` holds a driver, no parameter file; `model-specs/hand-picked-point-draft.md` is a draft of a point, not an input file.
 
@@ -32,15 +32,15 @@ Because "assumption" takes every (J) row, a (J) row that rests on a dataset (for
 | Kind | Rows | data | literature | assumption | not evidenced |
 |---|---|---|---|---|---|
 | register inputs | 375 | 132 | 75 | 156 | 12 |
-| levers | 56 | 0 | 0 | 26 | 30 |
+| levers | 60 | 0 | 0 | 29 | 31 |
 | pack files | 11 | 10 | 0 | 0 | 1 |
-| all | 442 | 142 | 75 | 182 | 43 |
+| all | 446 | 142 | 75 | 185 | 44 |
 
 Of the 375 register inputs, 78 cite no source: 66 are marked (J) (judgement, "assumption") and 12 are "not evidenced". 21 register rows have no single central value (text or list rows); their value cell is empty.
 
 ## The rows with no source (394c)
 
-99 rows cite no source. Each has a tag from the register's own text: **J** (judgement, with the register's stated reason), **refers to** (the row cites another row's sources), **computed in the register**, **repo document or note only** (no source id), a **lever with no register row**, or a **pack file the manifest does not name**. A row that rests on a repo note and could take a source id has a one-line research question.
+100 rows cite no source. Each has a tag from the register's own text: **J** (judgement, with the register's stated reason), **refers to** (the row cites another row's sources), **computed in the register**, **repo document or note only** (no source id), a **lever with no register row**, or a **pack file the manifest does not name**. A row that rests on a repo note and could take a source id has a one-line research question.
 
 | Row | Kind | Status | Tag | Research question |
 |---|---|---|---|---|
@@ -138,6 +138,7 @@ Of the 375 register inputs, 78 cite no source: 66 are marked (J) (judgement, "as
 | levers.incidence | lever | not evidenced | lever with no register row |  |
 | levers.incidence_scope | lever | not evidenced | lever with no register row |  |
 | levers.fund_cap_gdp | lever | not evidenced | lever with no register row |  |
+| levers.rate_control | lever | not evidenced | lever with no register row |  |
 | levers.return_size_base | lever | not evidenced | lever with no register row |  |
 | levers.return_size_effect | lever | not evidenced | lever with no register row |  |
 | levers.return_size_floor | lever | not evidenced | lever with no register row |  |
@@ -148,7 +149,7 @@ Of the 375 register inputs, 78 cite no source: 66 are marked (J) (judgement, "as
 
 Ranked by how far the failure axes move across the row's own range, **from the reads that already exist**; no run was made for this section. A ranking within one read is an order, not a value: the reads sit on different bases (311c on the pre-389c pack at the old pace, run 8 on the 31.46% pack, 385c on 3,000 paths), and the rerun of run 8 on the rebased pack (389c) moves its numbers by about a point. Effect levers have no range of their own (assumed, default 0), so their move is read at the largest size 311c ran. The summary counts above are regenerated with the table; OA-20261212-14 found the old hand-kept counts stale.
 
-43 not-evidenced rows: 19 ranked from an existing read, 7 read as not moving the axes, 17 unranked with the cheapest run that would rank them.
+44 not-evidenced rows: 19 ranked from an existing read, 7 read as not moving the axes, 18 unranked with the cheapest run that would rank them.
 
 ### Ranked (largest move of political failure first; moves not in percentage points come after the ones that are)
 
@@ -200,6 +201,7 @@ Ranked by how far the failure axes move across the row's own range, **from the r
 | levers.effect_capital_share | 311c held it at 0.4; no read varies it | the same cells at 0.2 and 0.6: about 8 weight |
 | levers.effect_inflow_years | 311c held it at 10 years; no read varies it | M1 2 in a and b at 5 and 20 years: 4 cells, about 4 weight |
 | levers.effect_ramp_years | 311c held it at 20 years; no read varies it | the same cells at 10 and 40 years: about 8 weight |
+| levers.rate_control | 399c built it; its study (results/multi-instrument-council) reads the council with the rate multiplier as a scenario, not a move of one lever; no single pp quoted | results/multi-instrument-council/report.md |
 | levers.return_size_base | 401c varied it as a stress (a size-dependent return): a breach share 15.8% at the fixed return to 19-85% by M and q at the safe floor; no single pp quoted | results/return-size/report.md |
 | levers.return_size_effect | 401c varied it as a stress (a size-dependent return): a breach share 15.8% at the fixed return to 19-85% by M and q at the safe floor; no single pp quoted | results/return-size/report.md |
 | levers.return_size_floor | 401c varied it as a stress (a size-dependent return): a breach share 15.8% at the fixed return to 19-85% by M and q at the safe floor; no single pp quoted | results/return-size/report.md |
@@ -271,7 +273,6 @@ Codes used by the rows below. Citation, date and licence as the register records
 | ST2 | gov.uk, Income Tax rates and Personal Allowances, https://www.gov.uk/income-tax-rates | 2026-11-17 | Open Government Licence v3.0 |
 | ST3 | gov.uk, Capital Gains Tax rates and allowances, https://www.gov.uk/capital-gains-tax/rates | 2026-11-17 | Open Government Licence v3.0 |
 | ST4 | ONS, Employee earnings in the UK: 2026 (ASHE), released 22 Oct 2026 | 2026-11-17 | Open Government Licence v3.0 |
-| ST5 | IFS/OBR, Revenue composition spreadsheet (held copy; OBR EFO March 2023 forecasts) | - | IFS and OBR data; cite only |
 | ST6 | HMRC, Capital Gains Tax statistics commentary, 2024 to 2025 (holding periods 2023-24) | 2026-11-17 | Open Government Licence v3.0 |
 | ST7 | Advani, Lonsdale, Summers (2024), CAGE Policy Briefing 40, Warwick, https://warwick.ac.uk/fac/soc/economics/research/centres/cage/manage/publications/bn40.2024.pdf (pp. 5, 10, 13, 18) | 2026-11-17 | Free to read; cite only |
 | ST8 | HMRC, Annual savings statistics commentary, September 2026 | 2026-11-17 | Open Government Licence v3.0 |
@@ -520,12 +521,12 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | I-T2e | Income tax on investment income in wealth decile 10 as % of its net financial wealth (014… | 2.36 | % a year | 1.68 | 3.42 | ST9, ST10, ST1 | 2026-11-17 | assumption |  |  |
 | I-T2f | Concentration of dividends in very high incomes (014g 5, nearest evidence) | 76.2 | % of property, interest, dividend and o… | 76.2 | 76.2 | ST9 | 2026-11-17 | literature |  |  |
 | I-T3a | Receipts, Income tax (gross of tax credits), 2025-26 outturn (389c; 014g 10 before) | 10.726 | % of GDP | 10.726 | 10.726 | ST12 | 2026-12-12 | data |  |  |
-| I-T3b | Receipts, of which pay as you earn, central 2025-26 (014g 10; reads the sheet cell behind… | 8.83 | % of GDP | 8.83 | 8.88 | ST5 |  | data |  |  |
-| I-T3c | Receipts, of which self assessment, central 2025-26 (014g 10; reads the sheet cell behind… | 1.97 | % of GDP | 1.91 | 2.04 | ST5 |  | data |  |  |
+| I-T3b | Receipts, of which pay as you earn, 2025-26 outturn (404c; 8.83 the March 2023 cash forec… | 9.137 | % of GDP | 9.137 | 9.137 | ST12 | 2026-12-12 | data |  |  |
+| I-T3c | Receipts, of which self assessment, 2025-26 outturn (404c; 1.97 the March 2023 cash forec… | 1.762 | % of GDP | 1.762 | 1.762 | ST12 | 2026-12-12 | data |  |  |
 | I-T3d | Receipts, National insurance contributions, 2025-26 outturn (389c; 014g 10 before) | 6.658 | % of GDP | 6.658 | 6.658 | ST12 | 2026-12-12 | data |  |  |
 | I-T3e | Receipts, Value added tax, 2025-26 outturn (389c; 014g 10 before) | 5.873 | % of GDP | 5.873 | 5.873 | ST12 | 2026-12-12 | data |  |  |
 | I-T3f | Receipts, Corporation tax, 2025-26 outturn (389c; 014g 10 before) | 3.202 | % of GDP | 3.202 | 3.202 | ST12 | 2026-12-12 | data |  |  |
-| I-T3g | Receipts, Fuel duties, central 2025-26 (014g 10; reads the sheet cell behind M1e) | 0.95 | % of GDP | 1 | 0.91 | ST5 |  | data |  |  |
+| I-T3g | Receipts, Fuel duties, 2025-26 outturn (404c; 0.95 the March 2023 cash forecast before) | 0.801 | % of GDP | 0.801 | 0.801 | ST12 | 2026-12-12 | data |  |  |
 | I-T3h | Receipts, Capital gains tax, 2025-26 outturn (389c; 014g 10 before) | 0.792 | % of GDP | 0.792 | 0.792 | ST12 | 2026-12-12 | data |  |  |
 | I-T3i | Receipts, Inheritance tax, 2025-26 outturn (389c; 014g 10 before) | 0.277 | % of GDP | 0.277 | 0.277 | ST12 | 2026-12-12 | data |  |  |
 | I-T3j | Receipts, Stamp duties (all), 2025-26 outturn (389c; 014g 10 before) | 0.694 | % of GDP | 0.694 | 0.694 | ST12 | 2026-12-12 | data |  |  |
@@ -533,8 +534,8 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | I-T3l | Receipts, of which stamp taxes on shares, 2025-26 outturn (389c; 014g 10 before) | 0.153 | % of GDP | 0.153 | 0.153 | ST12 | 2026-12-12 | data |  |  |
 | I-T3m | Receipts, Business rates, 2025-26 outturn (389c; 014g 10 before) | 1.094 | % of GDP | 1.094 | 1.094 | ST12 | 2026-12-12 | data |  |  |
 | I-T3n | Receipts, Council tax, 2025-26 outturn (389c; 014g 10 before) | 1.642 | % of GDP | 1.642 | 1.642 | ST12 | 2026-12-12 | data |  |  |
-| I-T3o | Receipts, Total HMRC receipts, central 2025-26 (014g 10; reads the sheet cell behind M1e) | 31.61 | % of GDP | 31.54 | 31.9 | ST5 |  | data |  |  |
-| I-T3p | Receipts, Total current receipts, central 2025-26 (014g 10; reads the sheet cell behind M… | 41.2 | % of GDP | 41.36 | 41.54 | ST5 |  | data |  |  |
+| I-T3o | Receipts, Total HMRC receipts in the pack's own terms: income tax, NICs, VAT, corporation… | 29.023 | % of GDP | 29.023 | 29.023 | ST12 | 2026-12-12 | data |  |  |
+| I-T3p | Receipts, Total current receipts in the pack's own terms: total HMRC plus business rates… | 31.759 | % of GDP | 31.759 | 31.759 | ST12 | 2026-12-12 | data |  |  |
 | I-T3q | VAT standard rate, 2026-27 (M9, OM1: VAT lost when payers leave) | 20 | % | 20 | 20 | ST11 | 2026-11-20 | literature |  |  |
 | I-T4a | Gain-bearing wealth (net property plus net financial) in wealth D4-5, April 2020 to March… | 460 | £ bn | 460 | 460 | ST10 |  | data |  |  |
 | I-T4b | Gain-bearing wealth (net property plus net financial) in wealth D6-7, April 2020 to March… | 1251 | £ bn | 1251 | 1251 | ST10 |  | data |  |  |
@@ -722,7 +723,11 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.line_growth | Line growth `line_growth` | persons |  |  |  | model-specs/lever-register.md |  | assumption |  | Line growth `line_growth` |
 | levers.line_anchor | Line anchor `line_anchor`, `line_anchor_pct` | arm |  |  |  | model-specs/lever-register.md |  | assumption | N4 | Line anchor `line_anchor`, `line_anchor_pct` |
 | levers.line_anchor_pct | Line anchor `line_anchor`, `line_anchor_pct` | 1.1 |  |  |  | model-specs/lever-register.md |  | assumption |  | Line anchor `line_anchor`, `line_anchor_pct` |
+| levers.flow_cap | Flow ceiling `flow_cap`, `flow_cap_level`, `flow_cap_k` (396c) | off |  |  |  | model-specs/lever-register.md |  | assumption | N24 | Flow ceiling `flow_cap`, `flow_cap_level`, `flow_cap_k` (39… |
+| levers.flow_cap_level | Flow ceiling `flow_cap`, `flow_cap_level`, `flow_cap_k` (396c) | off |  |  |  | model-specs/lever-register.md |  | assumption | N24 | Flow ceiling `flow_cap`, `flow_cap_level`, `flow_cap_k` (39… |
+| levers.flow_cap_k | Flow ceiling `flow_cap`, `flow_cap_level`, `flow_cap_k` (396c) | 5 |  |  |  | model-specs/lever-register.md |  | assumption | N24 | Flow ceiling `flow_cap`, `flow_cap_level`, `flow_cap_k` (39… |
 | levers.fund_cap_gdp |  | off |  |  |  |  |  | not evidenced |  |  |
+| levers.rate_control |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.return_size_base |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.return_size_effect |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.return_size_floor |  | off |  |  |  |  |  | not evidenced |  |  |
@@ -732,7 +737,7 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | pack.GBR.decile_composition.csv | dataset `decile_composition`, 40 rows, licence cite-only, vintage WAS Round 8 | 40 | rows |  |  | data/country-packs/GBR/manifest.json | 2026-11-22 | data |  |  |
 | pack.GBR.household_incidence.csv | dataset `household_incidence`, 56 rows, licence ogl-v3, vintage ETB FYE 2024 | 56 | rows |  |  | data/country-packs/GBR/manifest.json | 2026-11-17 | data |  |  |
 | pack.GBR.public_expenditure.csv | dataset `public_expenditure`, 1 rows, licence cite-only, vintage JST R6 | 1 | rows |  |  | data/country-packs/GBR/manifest.json | 2026-09-30 | data |  |  |
-| pack.GBR.receipts.csv | dataset `receipts`, 16 rows, licence cite-only, vintage OBR EFO October 2026 (outturn); E… | 16 | rows |  |  | data/country-packs/GBR/manifest.json | 2026-11-15 | data |  |  |
+| pack.GBR.receipts.csv | dataset `receipts`, 16 rows, licence cite-only, vintage OBR EFO October 2026 (outturn); E… | 16 | rows |  |  | data/country-packs/GBR/manifest.json | 2026-12-12 | data |  |  |
 | pack.GBR.returns.csv | dataset `returns`, 150 rows, licence cite-only, vintage JST R6 | 150 | rows |  |  | data/country-packs/GBR/manifest.json | 2026-09-30 | data |  |  |
 | pack.GBR.source/jst_r6.json | file in the pack not listed in manifest.json |  |  |  |  |  |  | not evidenced |  |  |
 | pack.GBR.tax_rules.csv | dataset `tax_rules`, 0 rows, licence unverified, vintage none | 0 | rows |  |  | data/country-packs/GBR/manifest.json | 2026-11-21 | data |  |  |
