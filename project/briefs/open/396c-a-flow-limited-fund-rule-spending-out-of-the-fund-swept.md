@@ -41,11 +41,11 @@ This is the last brief on your list tonight. When it is finished (PR open, check
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
-- **Resume:** none.
-- **Not run:** everything.
-- **State:** not started
+- **Done:** S1: the design note `results/flow-limited-fund/design.md` (three forms, what the rule limits, capped-year gap, stock-cap and council interaction (R0, R1), cells, S2 plan, six questions). Nothing run, no model change.
+- **Next:** the author reads the note and answers its section 8 (six questions); then S2.
+- **Decisions:** none by the author yet; assumptions in the note are marked.
+- **Gotchas:** a flow cap creates breach years by construction (the unmet part counts as a gap); the report must say so first.
+- **Resume:** Mode: Automated. Waiting for the author's reading; S2 and S3 not started.
+- **Not run:** everything (S2, S3).
+- **State:** review (S1 waiting for the author)
 <!-- progress:end -->
