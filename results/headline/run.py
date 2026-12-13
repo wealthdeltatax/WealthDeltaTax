@@ -179,6 +179,7 @@ def run_cell(c, seed, a, b):
         ctx = replace(ctx0, gov=c['gov'], promise=c['promise'], regime=c['regime'], fcap=c['fcap'], lbound=c['lb'], anchor=ANCHOR[c['sit']] if c['anchor'] == 'external' else None, scope=c['scope'],
                       inc=c['incidence'], eff=ef.setting(c['eff']), **({} if const else dict(levy=lt.levy_cfg(spec))))
         object.__setattr__(ctx, 'thr', c['thr'])
+        object.__setattr__(ctx, 'rate', c.get('rate'))                                                  # 399c's rate control: None is the default, off (the run 8 cells are unchanged)
         th2 = lt.theta_for(spec, th)
         council = dict(cs.COUNCIL, **({'carry': True} if c['carry'] else {}))
         with PD.seeded(c['seed_pct']):
@@ -580,10 +581,11 @@ POINT_WEIGHT = 1.17          # a 1,000-path point chunk took about 65 s on Actio
 
 XS_RUN9 = (5.0, 10.0, 20.0, 30.0, 40.0, 50.0, 70.0)    # 392c: the pace axis of run 9 (the guru, 2026-12-13: x 40, 50 and 70 at all four levies)
 ARMS_WIRED = True                                        # the arm jobs run through results/headline/arms9.py (392c S2)
-SHAPES_397 = ('default', 'k_0.5', 'k_2', 'k_4', 'end_75k', 'end_300k', 'flat_0.1')                      # 397c's control-authority table: k_ln and the threshold moved the breach share most; tau_m is not kept; the curves are the as-built logistic and the flat 0.1 (the guru's ruling 2026-12-13, no steps)
+RATE_REF = dict(m_lo=0.75, m_hi='cap', steps=6, r_low=20.0, r_high=40.0, lag=0, ewma=1, dwell=0, up=True)      # 399c's lever at its defaults, the middle of its range (399c's S2 note names no reference setting)
+SHAPES_397 = ('default', 'k_0.5', 'k_2', 'k_4', 'end_75k', 'end_300k', 'flat_0.1', 'flat_0.1_end_75k', 'flat_0.1_end_300k')                      # 397c's control-authority table: k_ln and the threshold moved the breach share most; tau_m is not kept; the curves are the as-built logistic and the flat 0.1 (the guru's ruling 2026-12-13, no steps)
 
 
-ARM_KEYS = dict(unreactive_pair=(), council=('lag',), council_threshold=('lag',), descent=('years', 'end'), fund_cap_gdp=('g', 'lag'), schedule_397=('shape',))     # the setting keys of an arm, as they come back in its rows
+ARM_KEYS = dict(unreactive_pair=(), council=('lag',), council_threshold=('lag',), descent=('years', 'end'), fund_cap_gdp=('g', 'lag'), schedule_397=('shape',), rate_control=('m_lo',))     # the setting keys of an arm, as they come back in its rows
 
 
 def arms9(S):
@@ -597,6 +599,7 @@ def arms9(S):
             out += [('descent', sit, x, dict(years=y, end=e)) for y, e in ((200, 600_000.0), (50, 300_000.0))]
         out += [('fund_cap_gdp', sit, x, dict(g=g, lag=1)) for x in (10.0, 20.0, 30.0) for g in (2.0, 5.0)]
         out += [('schedule_397', sit, x, dict(shape=sid)) for x in (10.0, 20.0) for sid in SHAPES_397]
+        out += [('rate_control', sit, x, dict(m_lo=RATE_REF['m_lo'])) for x in (10.0, 20.0, 30.0)]
     return out
 
 

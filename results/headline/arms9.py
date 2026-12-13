@@ -85,9 +85,13 @@ def cell_rows(hr, arm, sit, x, setting, seeds, n):
             c = hr.cell(sit, x=x, levy='N1', end=150_000.0, thr=dict(THR_CTL))
         elif arm == 'descent':
             c = hr.cell(sit, x=x, levy='N1', end=setting['end'], thr=dict(path='descending', w_start=HI / setting['end'], years=setting['years'], shape='log_linear'))
+        elif arm == 'rate_control':
+            ctl = dict(BASE_CTL, lag=1)
+            c = dict(hr.cell(sit, x=x, levy='N1'), rate=dict(hr.RATE_REF))
         elif arm == 'schedule_397':
             sa = _schedule_driver(hr.DRY)
-            q = next(s for s in sa.shapes() if s['sid'] == setting['shape'])
+            sid = setting['shape']
+            q = next((s for s in sa.shapes() if s['sid'] == sid), None) or sa.shape(sid, 'flat', level=0.1, end={'75k': 75_000, '300k': 300_000}[sid.rsplit('_', 1)[1]])      # flat 0.1 crossed with the threshold (the guru, 2026-12-13)
             run = lambda: sa.run_chunk(q, 1.0, sit, 0, n, seed=seed, x=x)
         else:
             raise ValueError(f'unknown arm {arm}')
