@@ -1,0 +1,57 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy,political_failure_share,six_not_done_share,nine_not_done_share,government_draw_share,paths
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,six_share,25,0.00899233855307,0.0377678237855,0.0738150924444,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,six_share,50,0.0810284391046,0.199876636267,0.315965473652,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,six_share,100,0.522042572498,1,1,"range across the grid, not a probability",10,N1,0.008,0.385333333333,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,six_share,300,1,1,1,"range across the grid, not a probability",10,N1,0.264,0.0113333333333,0.238333333333,0.0243333333333,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,nine_share,25,0.00223690154962,0.00939498655498,0.0183619745076,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,nine_share,50,0.0201563406736,0.0497205890715,0.0785984247923,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,nine_share,100,0.129861429334,0.271293699741,0.37646779418,"range across the grid, not a probability",10,N1,0.008,0.385333333333,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,nine_share,300,0.489154338837,1,1,"range across the grid, not a probability",10,N1,0.264,0.0113333333333,0.238333333333,0.0243333333333,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,fund_pct_gdp,25,86.2252891541,177.510375977,382.35065918,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,fund_pct_gdp,50,167.357388306,413.014755249,1130.1598999,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,fund_pct_gdp,100,303.232723999,1297.12310791,5707.62099609,"range across the grid, not a probability",10,N1,0.008,0.385333333333,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,fund_pct_gdp,300,16.8385326385,52761.8964844,1102483.3375,"range across the grid, not a probability",10,N1,0.264,0.0113333333333,0.238333333333,0.0243333333333,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,payer_share,25,0.40000000596,0.5,0.600000023842,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,payer_share,50,0.40000000596,0.600000023842,0.699999988079,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,payer_share,100,0.389999985695,0.600000023842,0.699999988079,"range across the grid, not a probability",10,N1,0.008,0.385333333333,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,payer_share,300,0.40000000596,0.800000011921,0.899999976158,"range across the grid, not a probability",10,N1,0.264,0.0113333333333,0.238333333333,0.0243333333333,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,net_wdt_pct_gdp,25,-2.0316848278,1.41112321615,6.45647249222,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,net_wdt_pct_gdp,50,-2.23446099758,1.06417047977,7.27529973984,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,net_wdt_pct_gdp,100,-2.41573770046,0.831295579672,7.00584979057,"range across the grid, not a probability",10,N1,0.008,0.385333333333,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,net_wdt_pct_gdp,300,0.746989297867,8.46199321747,48.895929718,"range across the grid, not a probability",10,N1,0.264,0.0113333333333,0.238333333333,0.0243333333333,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,bloc,25,0,0.40000000596,1,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,bloc,50,0.40000000596,0.615999996662,1,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,bloc,100,0.6769993186,0.981000006199,1,"range across the grid, not a probability",10,N1,0.008,0.385333333333,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,bloc,300,0.92199999094,1,1,"range across the grid, not a probability",10,N1,0.264,0.0113333333333,0.238333333333,0.0243333333333,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,half,25,0,0,0.0280000008643,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,half,50,0,0,0.0654004067183,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,half,100,0,0,0.253736466169,"range across the grid, not a probability",10,N1,0.008,0.385333333333,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,half,300,0.359899103642,1,1,"range across the grid, not a probability",10,N1,0.264,0.0113333333333,0.238333333333,0.0243333333333,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,maj50,25,0,0,0.0280000008643,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,maj50,50,0,0,0.0654004067183,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,maj50,100,0,0,0.253736466169,"range across the grid, not a probability",10,N1,0.008,0.385333333333,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,maj50,300,0.359899103642,1,1,"range across the grid, not a probability",10,N1,0.264,0.0113333333333,0.238333333333,0.0243333333333,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,refund_peak,25,0,0,0,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,refund_peak,50,0,0,0,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,refund_peak,100,0,0,0,"range across the grid, not a probability",10,N1,0.008,0.385333333333,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,refund_peak,300,0,0,0,"range across the grid, not a probability",10,N1,0.264,0.0113333333333,0.238333333333,0.0243333333333,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,refund_total,25,0,0,0,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,refund_total,50,0,0,0,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,refund_total,100,0,0,0,"range across the grid, not a probability",10,N1,0.008,0.385333333333,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,refund_total,300,0,0,0,"range across the grid, not a probability",10,N1,0.264,0.0113333333333,0.238333333333,0.0243333333333,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,political_failure,25,0,0,0,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,political_failure,50,0,0,0,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,political_failure,100,0,0,0,"range across the grid, not a probability",10,N1,0.008,0.385333333333,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,political_failure,300,0,0,1643.54174805,"range across the grid, not a probability",10,N1,0.264,0.0113333333333,0.238333333333,0.0243333333333,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,six_median_time,,79,96,118,"range across the grid, not a probability",10,N1,0.264,0.0113333333333,0.238333333333,0.0243333333333,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,six_never_share,,0.0113333333333,0.0113333333333,0.0113333333333,"range across the grid, not a probability",10,N1,0.264,0.0113333333333,0.238333333333,0.0243333333333,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,nine_median_time,,196,220,250,"range across the grid, not a probability",10,N1,0.264,0.0113333333333,0.238333333333,0.0243333333333,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,nine_never_share,,0.238333333333,0.238333333333,0.238333333333,"range across the grid, not a probability",10,N1,0.264,0.0113333333333,0.238333333333,0.0243333333333,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,borrowing_share,25,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.007,1,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,borrowing_share,50,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.007,1,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,borrowing_peak_pct_gdp,50,0,0,0,"range across the grid, not a probability",10,N1,0.007,1,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,borrowing_share,100,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.008,0.385333333333,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,borrowing_peak_pct_gdp,100,0,0,0,"range across the grid, not a probability",10,N1,0.008,0.385333333333,1,0,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,borrowing_share,300,0.0243333335966,0.0243333335966,0.0243333335966,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.264,0.0113333333333,0.238333333333,0.0243333333333,3000
+headline,288c,ac87510f,a,"fund running cost o, basis points",55.0,+,borrowing_peak_pct_gdp,300,0,0,0,"range across the grid, not a probability",10,N1,0.264,0.0113333333333,0.238333333333,0.0243333333333,3000

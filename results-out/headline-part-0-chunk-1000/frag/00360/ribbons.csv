@@ -1,0 +1,57 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy,political_failure_share,six_not_done_share,nine_not_done_share,government_draw_share,paths
+headline,288c,ac87510f,a,line_anchor,arm,,six_share,25,0.0107908062637,0.0422737300396,0.0738150924444,"range across the grid, not a probability",10,N1,0.00733333333333,1,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,six_share,50,0.118874169886,0.230729773641,0.344377338886,"range across the grid, not a probability",10,N1,0.00733333333333,1,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,six_share,100,0.87706142664,1,1,"range across the grid, not a probability",10,N1,0.00866666666667,0.144,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,six_share,300,1,1,1,"range across the grid, not a probability",10,N1,0.148333333333,0.001,0.115666666667,0.0316666666667,3000
+headline,288c,ac87510f,a,line_anchor,arm,,nine_share,25,0.00268428190611,0.0105158602819,0.0183619745076,"range across the grid, not a probability",10,N1,0.00733333333333,1,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,nine_share,50,0.0295707080513,0.0573955029249,0.0856660604477,"range across the grid, not a probability",10,N1,0.00733333333333,1,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,nine_share,100,0.218174621463,0.338905602694,0.4290548563,"range across the grid, not a probability",10,N1,0.00866666666667,0.144,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,nine_share,300,0.879801034927,1,1,"range across the grid, not a probability",10,N1,0.148333333333,0.001,0.115666666667,0.0316666666667,3000
+headline,288c,ac87510f,a,line_anchor,arm,,fund_pct_gdp,25,90.6847419739,188.737472534,414.137542725,"range across the grid, not a probability",10,N1,0.00733333333333,1,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,fund_pct_gdp,50,190.826283264,492.680953979,1423.03183594,"range across the grid, not a probability",10,N1,0.00733333333333,1,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,fund_pct_gdp,100,421.135778809,1990.70117188,8744.38349609,"range across the grid, not a probability",10,N1,0.00866666666667,0.144,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,fund_pct_gdp,300,450.726629639,251436.164062,3988036,"range across the grid, not a probability",10,N1,0.148333333333,0.001,0.115666666667,0.0316666666667,3000
+headline,288c,ac87510f,a,line_anchor,arm,,payer_share,25,0.5,0.600000023842,0.699999988079,"range across the grid, not a probability",10,N1,0.00733333333333,1,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,payer_share,50,0.5,0.639999985695,0.800000011921,"range across the grid, not a probability",10,N1,0.00733333333333,1,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,payer_share,100,0.600000023842,0.800000011921,0.899999976158,"range across the grid, not a probability",10,N1,0.00866666666667,0.144,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,payer_share,300,0.899999976158,1,1,"range across the grid, not a probability",10,N1,0.148333333333,0.001,0.115666666667,0.0316666666667,3000
+headline,288c,ac87510f,a,line_anchor,arm,,net_wdt_pct_gdp,25,-2.1073133707,1.79104888439,8.13653306961,"range across the grid, not a probability",10,N1,0.00733333333333,1,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,net_wdt_pct_gdp,50,-3.1075001955,1.87077492476,12.9787077904,"range across the grid, not a probability",10,N1,0.00733333333333,1,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,net_wdt_pct_gdp,100,-4.16083817482,1.98098665476,12.8189088821,"range across the grid, not a probability",10,N1,0.00866666666667,0.144,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,net_wdt_pct_gdp,300,123.493733978,1641.34924316,20105.0929687,"range across the grid, not a probability",10,N1,0.148333333333,0.001,0.115666666667,0.0316666666667,3000
+headline,288c,ac87510f,a,line_anchor,arm,,bloc,25,0,0.40000000596,1,"range across the grid, not a probability",10,N1,0.00733333333333,1,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,bloc,50,0.300000011921,0.5,1,"range across the grid, not a probability",10,N1,0.00733333333333,1,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,bloc,100,0.504208922386,0.918845385313,1,"range across the grid, not a probability",10,N1,0.00866666666667,0.144,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,bloc,300,0.967000001669,1,1,"range across the grid, not a probability",10,N1,0.148333333333,0.001,0.115666666667,0.0316666666667,3000
+headline,288c,ac87510f,a,line_anchor,arm,,half,25,0,0,0.0280000008643,"range across the grid, not a probability",10,N1,0.00733333333333,1,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,half,50,0,0,0.100160041451,"range across the grid, not a probability",10,N1,0.00733333333333,1,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,half,100,0,0.0200999323279,0.444105985761,"range across the grid, not a probability",10,N1,0.00866666666667,0.144,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,half,300,0.907899993658,1,1,"range across the grid, not a probability",10,N1,0.148333333333,0.001,0.115666666667,0.0316666666667,3000
+headline,288c,ac87510f,a,line_anchor,arm,,maj50,25,0,0,0.0280000008643,"range across the grid, not a probability",10,N1,0.00733333333333,1,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,maj50,50,0,0,0.100160041451,"range across the grid, not a probability",10,N1,0.00733333333333,1,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,maj50,100,0,0.0200999323279,0.444105985761,"range across the grid, not a probability",10,N1,0.00866666666667,0.144,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,maj50,300,0.907899993658,1,1,"range across the grid, not a probability",10,N1,0.148333333333,0.001,0.115666666667,0.0316666666667,3000
+headline,288c,ac87510f,a,line_anchor,arm,,refund_peak,25,0,0,0,"range across the grid, not a probability",10,N1,0.00733333333333,1,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,refund_peak,50,0,0,0,"range across the grid, not a probability",10,N1,0.00733333333333,1,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,refund_peak,100,0,0,0,"range across the grid, not a probability",10,N1,0.00866666666667,0.144,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,refund_peak,300,0,0,0,"range across the grid, not a probability",10,N1,0.148333333333,0.001,0.115666666667,0.0316666666667,3000
+headline,288c,ac87510f,a,line_anchor,arm,,refund_total,25,0,0,0,"range across the grid, not a probability",10,N1,0.00733333333333,1,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,refund_total,50,0,0,0,"range across the grid, not a probability",10,N1,0.00733333333333,1,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,refund_total,100,0,0,0,"range across the grid, not a probability",10,N1,0.00866666666667,0.144,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,refund_total,300,0,0,0,"range across the grid, not a probability",10,N1,0.148333333333,0.001,0.115666666667,0.0316666666667,3000
+headline,288c,ac87510f,a,line_anchor,arm,,political_failure,25,0,0,0,"range across the grid, not a probability",10,N1,0.00733333333333,1,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,political_failure,50,0,0,0,"range across the grid, not a probability",10,N1,0.00733333333333,1,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,political_failure,100,0,0,0,"range across the grid, not a probability",10,N1,0.00866666666667,0.144,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,political_failure,300,0,0,860.179644775,"range across the grid, not a probability",10,N1,0.148333333333,0.001,0.115666666667,0.0316666666667,3000
+headline,288c,ac87510f,a,line_anchor,arm,,six_median_time,,74,86,104,"range across the grid, not a probability",10,N1,0.148333333333,0.001,0.115666666667,0.0316666666667,3000
+headline,288c,ac87510f,a,line_anchor,arm,,six_never_share,,0.001,0.001,0.001,"range across the grid, not a probability",10,N1,0.148333333333,0.001,0.115666666667,0.0316666666667,3000
+headline,288c,ac87510f,a,line_anchor,arm,,nine_median_time,,183,201,223,"range across the grid, not a probability",10,N1,0.148333333333,0.001,0.115666666667,0.0316666666667,3000
+headline,288c,ac87510f,a,line_anchor,arm,,nine_never_share,,0.115666666667,0.115666666667,0.115666666667,"range across the grid, not a probability",10,N1,0.148333333333,0.001,0.115666666667,0.0316666666667,3000
+headline,288c,ac87510f,a,line_anchor,arm,,borrowing_share,25,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.00733333333333,1,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",10,N1,0.00733333333333,1,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,borrowing_share,50,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.00733333333333,1,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,borrowing_peak_pct_gdp,50,0,0,0,"range across the grid, not a probability",10,N1,0.00733333333333,1,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,borrowing_share,100,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.00866666666667,0.144,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,borrowing_peak_pct_gdp,100,0,0,0,"range across the grid, not a probability",10,N1,0.00866666666667,0.144,1,0,3000
+headline,288c,ac87510f,a,line_anchor,arm,,borrowing_share,300,0.0316666662693,0.0316666662693,0.0316666662693,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.148333333333,0.001,0.115666666667,0.0316666666667,3000
+headline,288c,ac87510f,a,line_anchor,arm,,borrowing_peak_pct_gdp,300,0,0,0,"range across the grid, not a probability",10,N1,0.148333333333,0.001,0.115666666667,0.0316666666667,3000
