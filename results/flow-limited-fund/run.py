@@ -103,6 +103,13 @@ def summarize(c, raw, hk, ctx0, th2):
     dm = np.where(started, draw, 0.0).max(axis=0)
     r.update(draw_max_p50_pct=100.0 * q(dm, 50), draw_max_p90_pct=100.0 * q(dm, 90), draw_max_p99_pct=100.0 * q(dm, 99), draw_started_mean_pct=100.0 * float(draw[started].mean()) if started.any() else float('nan'),
              draw_started_p90_pct=100.0 * q(draw[started], 90) if started.any() else float('nan'), unmet_started_year_share_pct=100.0 * float(((np.asarray(f['unmet'], float) / gdp > 1e-9) & started).sum() / max(started.sum(), 1)))
+    if started.any():                                                                                                 # the draw's spread (the probe's reason): pooled started-year quantiles, per-path medians, and the mean by year band
+        r.update({f'draw_started_p{k}_pct': 100.0 * q(draw[started], k) for k in (10, 25, 50, 75)})
+        pm = np.array([np.median(draw[started[:, j], j]) if started[:, j].any() else np.nan for j in range(P)])
+        r.update({f'draw_pathmed_p{k}_pct': 100.0 * float(np.nanpercentile(pm, k)) for k in (10, 50, 90)})
+        for a0, b0 in ((1, 10), (11, 30), (31, 60), (61, 100), (101, 200), (201, 300)):
+            m = started[a0 - 1:b0]
+            r[f'draw_y{a0}_{b0}_mean_pct'] = 100.0 * float(draw[a0 - 1:b0][m].mean()) if m.any() else float('nan')
     if 'flow_unmet' in f:
         fu, fc = np.asarray(f['flow_unmet'], float) / gdp, np.asarray(f['flow_carry'], float) / gdp
         r.update(flow_paths_pct=100.0 * float((fu > 1e-9).any(axis=0).mean()), flow_year_share_pct=100.0 * float(((fu > 1e-9) & started).sum() / max(started.sum(), 1)), flow_first_year_p50=q((fu > 1e-9).argmax(axis=0)[(fu > 1e-9).any(axis=0)] + 1, 50),
