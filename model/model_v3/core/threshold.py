@@ -37,7 +37,7 @@ def setting(levers):
 
 def phase(T, s=None):
     """(T,) the factor on the end threshold in years 1 to T: ones for None or 'fixed'."""
-    if not s or s.get('path', 'fixed') == 'fixed':
+    if not s or s.get('path', 'fixed') == 'fixed':                             # (a rate-multiplier carrier, 399c, has the path 'fixed' and the key `mu`)
         return np.ones(T)
     if s['path'] not in PATHS or s.get('shape', 'log_linear') not in EXPONENT:
         raise ValueError(f"threshold_path needs path in {PATHS} and shape in {tuple(EXPONENT)}, got {s!r}")
@@ -64,7 +64,7 @@ def ladder(s):
 def control(s):
     """386c: the 'controlled' path's settings with the defaults filled in; ValueError outside the options. `w_start` the highest multiple of the end threshold (level 0), `w_low` the lowest (level `steps`), `start` the multiple at launch (snapped to the nearest level),
     `r_low` and `r_high` the runway (years) at or under which the level rises one step (a lower threshold) and at or over which it falls one (up False: never), `lag` and `ewma` the lateness and smoothing of the runway read, `dwell` the years held after a direction change."""
-    if set(s) - set(CONTROL) - {'path', 'shape', 'k', 'raw_runway'}:
+    if set(s) - set(CONTROL) - {'path', 'shape', 'k', 'raw_runway', 'mu'}:
         raise ValueError(f"threshold_path 'controlled' keys are {sorted(CONTROL)}, got {sorted(s)}")
     c = {**CONTROL, **s}
     whole = lambda v, lo: isinstance(v, int) and not isinstance(v, bool) and v >= lo
@@ -86,13 +86,13 @@ def start_level(c):
     return int(np.abs(np.log(ladder_c(c)) - np.log(c['start'])).argmin())
 
 
-def control_levels(raw, started, c):
+def control_levels(raw, started, c, k0=None):
     """386c: the levels k (T, P) the control gives on the observed runway `raw` (T, P: the pace control's unlagged runway) and `started` (T, P: the cuts have begun). The level of year t reads only the series through year t - 1 (the walk comes before the year's waterfall),
     `lag` years late, smoothed (EWMA of length `ewma`), and only once the cuts have started; before it the level is the start level. A smoothed runway at or under `r_low` lowers the threshold one step (level + 1), at or over `r_high` raises it one (level - 1, if `up`),
-    between them it holds; a move in the direction against the last move is a direction change and the level is then held `dwell` years. Returns (k, pending): `pending` (T, P) the move the rule wanted after the ladder's ends (-1, 0, 1), a year with one is not at rest."""
+    between them it holds (`k0`: the level at launch, the start level when None); a move in the direction against the last move is a direction change and the level is then held `dwell` years. Returns (k, pending): `pending` (T, P) the move the rule wanted after the ladder's ends (-1, 0, 1), a year with one is not at rest."""
     T, P = raw.shape
     n, a = c['steps'], 2.0 / (c['ewma'] + 1.0)
-    cur, sm, have = np.full(P, start_level(c)), np.zeros(P), np.zeros(P, bool)
+    cur, sm, have = np.full(P, start_level(c) if k0 is None else k0), np.zeros(P), np.zeros(P, bool)
     last_dir, last_change = np.zeros(P, int), np.full(P, -10 ** 6)
     k, pending = np.zeros((T, P), int), np.zeros((T, P), int)
     k[0] = cur
@@ -125,6 +125,46 @@ def stable_years(ok, lvl, w=10):
     bad[:-1] |= lvl[1:] != lvl[:-1]
     last = np.where(bad.any(axis=0), T - 1 - bad[::-1].argmax(axis=0), -1)
     return stable, np.where(last + 2 <= T - w + 1, last + 2, 0)
+
+
+RATE = dict(m_lo=0.75, m_hi='cap', steps=6, r_low=20.0, r_high=40.0, lag=0, ewma=1, dwell=0, up=True, max_passes=60)   # 399c: the council's rate multiplier (below)
+
+
+def rate_setting(levers):
+    """The lever file's rate control: None for 'off' (a run is as before), else the dict."""
+    s = levers.get('rate_control', 'off')
+    return None if s == 'off' else dict(s)
+
+
+def rate_control(s, top=1.0):
+    """399c: the rate control's settings with the defaults filled in. The multiplier m scales the schedule's rate (kept at or under 1, the 249c cap): `m_lo` the lowest (level 0), `m_hi` the highest (level `steps`; 'cap': 1 / the top rate `top`, so that the top rate reaches 1.0), launch at exactly 1 (steps // 2 levels below it, the rest above);
+    the other keys are the threshold control's (`r_low` and `r_high` the runway at or under which the level rises, a higher rate, and at or over which it falls; `up` false: never falls). ValueError outside the options."""
+    if set(s) - set(RATE):
+        raise ValueError(f"rate_control keys are {sorted(RATE)}, got {sorted(s)}")
+    c = {**RATE, **s}
+    c['m_hi'] = 1.0 / top if c['m_hi'] == 'cap' else c['m_hi']
+    whole = lambda v, lo: isinstance(v, int) and not isinstance(v, bool) and v >= lo
+    if not (whole(c['steps'], 2) and whole(c['lag'], 0) and whole(c['ewma'], 1) and whole(c['dwell'], 0) and whole(c['max_passes'], 1) and isinstance(c['up'], bool)):
+        raise ValueError(f"rate_control: steps at least two, ewma and max_passes at least one, lag and dwell not negative (whole numbers), up true or false: {c!r}")
+    if not (0 < c['m_lo'] <= 1.0 <= c['m_hi'] and 0 < c['r_low'] < c['r_high']):
+        raise ValueError(f"rate_control: 0 < m_lo <= 1 <= m_hi and 0 < r_low < r_high: {c!r}")
+    return c
+
+
+def rate_ladder(c):
+    """(steps + 1,) the multiples at each level: geometric from m_lo up to exactly 1 at level `rate_start`, then up to m_hi."""
+    n_dn = c['steps'] // 2
+    return np.concatenate([np.geomspace(c['m_lo'], 1.0, n_dn + 1)[:-1], np.geomspace(1.0, c['m_hi'], c['steps'] - n_dn + 1)])
+
+
+def rate_start(c):
+    """The level at launch: the one whose multiple is 1."""
+    return c['steps'] // 2
+
+
+def mult(s):
+    """(T, P) the rate multiplier a pass carries (399c), or None."""
+    return None if not s or s.get('mu') is None else np.asarray(s['mu'], float)
 
 
 def ladder_phase_c(T, c, k=None):

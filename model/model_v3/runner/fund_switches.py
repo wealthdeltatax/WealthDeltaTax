@@ -38,7 +38,7 @@ def order(levers):   # 276c: the lever file's retirement order; None for 'parall
     d = {} if levers['retirement_order'] == 'parallel' else dict(order=levers['retirement_order'], pace=levers['retirement_pace'], **({'carry': levers['pace_carry']} if levers.get('pace_carry', 'off') != 'off' else {}))   # 312c: the key only when not off, so an off run and its record are as before
     if levers.get('council_control', 'off') != 'off':   # 364c: the proactive council's settings (the key only when on); replacement.council_check validates them
         d['council'] = dict(levers['council_control'])
-    elif (levers.get('threshold_path') or {}).get('path') == 'controlled':   # 386c: the threshold control reads the runway: a watching control reads it and leaves the pace as it is
+    elif (levers.get('threshold_path') or {}).get('path') == 'controlled' or levers.get('rate_control', 'off') != 'off':   # 386c: the threshold control reads the runway: a watching control reads it and leaves the pace as it is
         d['council'] = dict(watch=True)
     return d or None
 
