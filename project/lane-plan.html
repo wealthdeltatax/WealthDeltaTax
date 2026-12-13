@@ -262,12 +262,12 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "403c (The older study printers and the metrics r…), then 374c" },
-    { id: "3", name: "Agent 3", note: "400c (Searching the council rule parameters for…)" },
+    { id: "3", name: "Agent 3", note: "406w (The findings digest), then 400c" },
     { id: "4", name: "Agent 4", note: "389c (Rebase the pack to the real income-tax ser…), then 394c, 392c" },
     { id: "5", name: "Agent 5", note: "396c (A flow-limited fund rule), then 404c" },
     { id: "6", name: "Agent 6", note: "399c (The multi-instrument proactive council), then 405c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "402r (The ONS Round 8 correction of 3 December 2…)" },
-    { id: "E", name: "You · decisions", note: "decisions for 374c, 389c, 392c, 394c, 396c, 399c, 400c, 402r, 403c, 404c, 405c" },
+    { id: "E", name: "You · decisions", note: "decisions for 374c, 389c, 392c, 394c, 396c, 399c, 400c, 402r, 403c, 404c, 405c, 406w" },
     { id: "G", name: "Held", note: "" }
   ];
   // lanes:end
@@ -284,7 +284,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "402r", lane: "O", at: 0, len: 3, st: "ready", t: "The ONS Round 8 correction of 3 December 2026 and the open source questions from 395r", needs: [], why: "395r left four open questions the numbers depend on.", files: "Notes under project/inbox/ on inbox/openai only." },
     { id: "403c", lane: "2", at: 0, len: 1, st: "ready", t: "The older study printers and the metrics rows on the three failure axes", needs: [], why: "388c moved the headline run, printer, page generator and dashboard to the three failure axes; the older studies that the first paper's figures still lean on, and the P10 and P11 rows of `metrics.json`, still report the old political-failure flag and the bare 75% success share.", files: "The listed printers and their tests, model-specs/metrics.jso…" },
     { id: "404c", lane: "5", at: 0, len: 2, st: "ready", t: "The pack lines still at the old forecast: PAYE, self assessment, fuel duties and the two totals", needs: [{ id: "389c", soft: true }], why: "389c rebased six lines to the October 2026 outturn (National Accounts basis).", files: "data/country-packs/GBR/receipts.csv, build_gbr.py, the regis…" },
-    { id: "405c", lane: "6", at: 0, len: 1, st: "ready", t: "The exact cell map of the Round 8 wealth workbook and a before-and-after comparer", needs: [{ id: "399c", soft: true }], why: "ONS posted a correction on 3 December 2026 to Round 7 and 8 wealth data (pension classification, a retirement-age cap).", files: "results/round8-correction/ (new: script, map, report, test u…" }
+    { id: "405c", lane: "6", at: 0, len: 1, st: "ready", t: "The exact cell map of the Round 8 wealth workbook and a before-and-after comparer", needs: [{ id: "399c", soft: true }], why: "ONS posted a correction on 3 December 2026 to Round 7 and 8 wealth data (pension classification, a retirement-age cap).", files: "results/round8-correction/ (new: script, map, report, test u…" },
+    { id: "406w", lane: "3", at: 0, len: 2, st: "ready", t: "The findings digest: what the model says so far, from the reports on main", needs: [], why: "One document, `results/findings-digest.md`, that says what the model currently shows, in the order the author asks the questions, each finding with its number, its basis (situation, pace, levy, council, paths, base) and the report it comes from.", files: "results/findings-digest.md; a link from results/INDEX.md; pr…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -424,7 +425,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "402r", "t": "402r: The ONS Round 8 correction of 3 December 2…", "tag": "decision", "when": "Needed for 402r", "why": "395r left four open questions the numbers depend on.", "steps": [], "qs": ["none"], "bar": "402r"},
     {"id": "403c", "t": "403c: The older study printers and the metrics r…", "tag": "decision", "when": "Needed for 403c", "why": "388c moved the headline run, printer, page generator and dashboard to the three failure axes; the older studies that the first paper's figures still lean on, and the P10 and P11 rows of `metrics.json`, still report the old political-failure flag and the bare 75% success share.", "steps": [], "qs": ["none"], "bar": "403c"},
     {"id": "404c", "t": "404c: The pack lines still at the old forecast", "tag": "decision", "when": "Needed for 404c", "why": "389c rebased six lines to the October 2026 outturn (National Accounts basis).", "steps": [], "qs": ["none"], "bar": "404c"},
-    {"id": "405c", "t": "405c: The exact cell map of the Round 8 wealth w…", "tag": "decision", "when": "Needed for 405c", "why": "ONS posted a correction on 3 December 2026 to Round 7 and 8 wealth data (pension classification, a retirement-age cap).", "steps": [], "qs": ["none"], "bar": "405c"}
+    {"id": "405c", "t": "405c: The exact cell map of the Round 8 wealth w…", "tag": "decision", "when": "Needed for 405c", "why": "ONS posted a correction on 3 December 2026 to Round 7 and 8 wealth data (pension classification, a retirement-age cap).", "steps": [], "qs": ["none"], "bar": "405c"},
+    {"id": "406w", "t": "406w: The findings digest", "tag": "decision", "when": "Needed for 406w", "why": "One document, `results/findings-digest.md`, that says what the model currently shows, in the order the author asks the questions, each finding with its number, its basis (situation, pace, levy, council, paths, base) and the report it comes from.", "steps": [], "qs": ["none"], "bar": "406w"}
   // todo:end
   ];
   var TODO_BY_ID = {}, TODO_BY_BAR = {};

@@ -11,7 +11,7 @@ The audit is done (`research/model-audit/synthesis.md`). Model v3 is a range mod
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 403c (The older study printers and the metrics r…) | 374c |
-| Agent 3 | 400c (Searching the council rule parameters for…) |  |
+| Agent 3 | 406w (The findings digest) | 400c |
 | Agent 4 | 389c (Rebase the pack to the real income-tax ser…) | 394c, then 392c |
 | Agent 5 | 396c (A flow-limited fund rule) | 404c |
 | Agent 6 | 399c (The multi-instrument proactive council) | 405c |
