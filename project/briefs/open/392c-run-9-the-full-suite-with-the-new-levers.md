@@ -1,8 +1,8 @@
 # 392: Run 9: the full suite with the council, the threshold paths and the three failure axes
 
-- **Status:** underway; grid approved by the guru 2026-12-13 (see the ruling); S2 job list built, waits for 389c S2 to merge and be read, and for the predictions
+- **Status:** underway; grid approved; 389c S2 merged and read (guru, 2026-12-13); part 0 waits only for the guru's run 9 predictions
 - **Agent:** 4
-- **Needs:** 389c, ~399c
+- **Needs:** ~399c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-12 (after the 364c, 370c, 378c retirements)

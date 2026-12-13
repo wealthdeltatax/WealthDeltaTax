@@ -1,6 +1,6 @@
 # 389: Rebase the pack to the real income-tax series (30.958% of GDP) before run 9
 
-- **Status:** underway: S2 pushed
+- **Status:** done; S1 PR 178, S2 PR 195 merged 2026-12-13
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3
@@ -56,7 +56,7 @@ Findings to use (395r): the model's ST5 shares cite a February 2023 OBR forecast
 - **Gotchas:** `headline.yml` has a concurrency group: dispatching parts one by one cancels the middle one and no merge runs; dispatch once with `parts 4`. Real wall time is 22.5 s a weight (plan says 13.75).
 - **Resume:** none.
 - **Not run:** the chunk-2000 identity pair; the dashboard Comparator view.
-- **State:** S2 pushed, awaiting checks and the guru
+- **State:** done
 <!-- progress:end -->
 
 
