@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import numpy as np
 
-COUNCIL = dict(k=3, levels=5, r_low=10.0, r_high=30.0, lag=0, ewma=1, dead=0.0, step=None, dwell=0, r_cap=200.0, watch=False)
+COUNCIL = dict(k=3, levels=5, r_low=10.0, r_high=30.0, lag=0, ewma=1, dead=0.0, step=None, dwell=0, r_cap=200.0, watch=False, flow_aware=False)
 TOL = 1e-9
 
 
@@ -29,8 +29,8 @@ def check(c):
     whole = lambda v, lo: isinstance(v, int) and not isinstance(v, bool) and v >= lo
     if not (whole(c['levels'], 3) and c['levels'] % 2 == 1 and whole(c['k'], 1) and whole(c['lag'], 0) and whole(c['ewma'], 1) and whole(c['dwell'], 0) and (c['step'] is None or whole(c['step'], 1))):
         raise ValueError(f'council_control: levels odd and at least three, k and ewma at least one, lag and dwell not negative, step None or at least one (all whole numbers): {c!r}')
-    if not isinstance(c['watch'], bool):
-        raise ValueError(f'council_control: watch is true or false: {c!r}')
+    if not isinstance(c['watch'], bool) or not isinstance(c['flow_aware'], bool):
+        raise ValueError(f'council_control: watch and flow_aware are true or false: {c!r}')
     if not (0 < c['r_low'] < c['r_high'] < c['r_cap'] and 0.0 <= c['dead'] < 1.0):
         raise ValueError(f'council_control: 0 < r_low < r_high < r_cap and dead in [0, 1): {c!r}')
     return c
@@ -54,7 +54,7 @@ class Control:
         self.LEVEL, self.BAND, self.RUN = np.zeros((T, P), int), np.zeros((T, P), int), np.zeros((T, P))
         self.last_dir, self.last_change = np.zeros(P, int), np.full(P, -10 ** 6)
 
-    def observe(self, t, cash, L, D):
+    def observe(self, t, cash, L, D, flow=None):
         """The level of year t from the year's cash (P,), the long reserve L (P,) and the council's own D (P,); sets `f` (P,), the share of the cap."""
         c = self.c
         self.cash[t] = cash
@@ -64,6 +64,8 @@ class Control:
             tot = tot + r                                                                 # row by row: a path alone equals the same path in a batch (352c)
         gap = D - tot / (t + 1 - lo)
         self.raw[t] = np.where(gap > TOL, np.minimum(L / np.where(gap > TOL, gap, 1.0), c['r_cap']), c['r_cap'])
+        if flow is not None and c['flow_aware']:                                               # 396c R1: the runway scaled by the share of the gap the year's flow ceiling can fund
+            self.raw[t] = np.where(gap > TOL, self.raw[t] * np.minimum(1.0, flow / np.where(gap > TOL, gap, 1.0)), self.raw[t])
         seen = self.raw[t - c['lag']] if t >= c['lag'] else np.full_like(D, c['r_cap'])
         self.sm = seen if self.sm is None or c['ewma'] == 1 else self.sm + 2.0 / (c['ewma'] + 1.0) * (seen - self.sm)
         js, prev = band(self.sm, c), self.lvl
@@ -103,3 +105,23 @@ class Control:
         return dict(level=self.LEVEL, band=self.BAND, runway=self.RUN, raw_runway=self.raw, reinstated=reinstated, levels=lv, years_at=np.array([(started & (self.LEVEL == v)).sum(axis=0) for v in lv]),
                     years_reversing=(started & (self.LEVEL < 0)).sum(axis=0), reinstated_total=reinstated.sum(axis=0), changes=(started[1:] & (self.LEVEL[1:] != self.LEVEL[:-1])).sum(axis=0), direction_changes=dirs,
                     stable_year=stable, settled_year=settled, w=w)
+
+
+ORDERS = {'rate_first': ('rate', 'pace', 'threshold'), 'threshold_first': ('threshold', 'pace', 'rate'), 'pace_first': ('pace', 'threshold', 'rate'), 'together': None}   # 399c: which instrument acts at the earliest warning; the rest follow in the order shown
+
+
+def staggered(order, pace, threshold, rate, s=10.0):
+    """399c: the three instruments' settings (copies) with their bands (`r_low`, `r_high`) moved up by `s (2 - k)` years of runway for the instrument k-th in `order` (0 first): the first acts at the earliest warning, the last at the lowest runway; 'together' moves none.
+    The instruments' own defaults are the bands before the move; a setting that is None (off) stays None. The same bands serve the way down (first in, first out)."""
+    if order not in ORDERS:
+        raise ValueError(f'order is one of {sorted(ORDERS)}, got {order!r}')
+    rank = {} if ORDERS[order] is None else {n: s * (2 - k) for k, n in enumerate(ORDERS[order])}
+    out = {}
+    for n, c, d in (('pace', pace, COUNCIL), ('threshold', threshold, None), ('rate', rate, None)):
+        if c is None:
+            out[n] = None
+            continue
+        c = dict(c)
+        lo, hi = c.get('r_low', d['r_low'] if d else 20.0), c.get('r_high', d['r_high'] if d else 40.0)
+        out[n] = {**c, 'r_low': lo + rank.get(n, 0.0), 'r_high': hi + rank.get(n, 0.0)}
+    return out

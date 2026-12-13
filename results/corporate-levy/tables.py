@@ -91,7 +91,7 @@ for k, v in D['checks'].items():
 w('')
 for c in (1, 2):
     w(f'## Growth {GROWTH[c]}: the cases\n')
-    w('| case | boundary x, 200 paths | boundary x, 1,000 paths (95%) | success x 5, 200 paths | fund failure x 5 | realised growth, x 5 (% a year) | six complete (share), x 5 | years to complete six, x 5: p10 / median / mean / p90 | corp tax retired year (median) | levy over gross receipts M1a + M1b, decade 10 / 30 / 60 (median) |')
+    w('| case | boundary x, 200 paths | boundary x, 1,000 paths (95%) | success x 5, 200 paths (screening share) | fund failure x 5 | realised growth, x 5 (% a year) | six complete (share), x 5 | years to complete six, x 5: p10 / median / mean / p90 | corp tax retired year (median) | levy over gross receipts M1a + M1b, decade 10 / 30 / 60 (median) |')
     w('|---|--:|--:|--:|--:|--:|--:|---|--:|---|')
     for (f, L, e, b) in case_list():
         b1, _ = boundary(f, L, e, b, c, P1)
@@ -156,6 +156,9 @@ w('3. **The incidence that cancels a higher levy.** Boundary at levy 4.2 by shar
     f'growth {GROWTH[c]}: reference {fmt(bx("a", 2.82, 1.0, 0.0, c))}, ' + ', '.join(f'b {bb:g}: {fmt(bx("a", 4.2, 1.0, bb, c))}' for bb in bs) + (lambda pts: (f' -> cancels at b = {interp_root([p[0] for p in pts], [p[1] for p in pts], bx("a", 2.82, 1.0, 0.0, c)):.2f}' if len(pts) > 1 and not isinstance(bx("a", 2.82, 1.0, 0.0, c), str) and interp_root([p[0] for p in pts], [p[1] for p in pts], bx("a", 2.82, 1.0, 0.0, c)) is not None else ' -> not reached within b 0 to 1'))(
         [(bb, bx('a', 4.2, 1.0, bb, c)) for bb in bs if not isinstance(bx('a', 4.2, 1.0, bb, c), str)]) for c in (1, 2)) + '.')
 w('')
+NO_AXES = "**Failure axes: no axes in this study.** It kept the per-path flags of failure (a political-failure or fund-failure year at 1e-9 of GDP), not each path's maximum gap, years in breach or lowest runway, so the three axes of 382c (severity, persistence, lowest runway from year 50) cannot be printed from its data; the headline run's pages carry them (`results/headline/`). The failure columns below are numerical diagnostics, not material verdicts, and are never a fallback for the axes; \"never\" means not by the horizon. The success share at the 75% line is a screening share, not a verdict, and its size of shortfall is not kept (no axes)."
+lines.insert(1, '')
+lines.insert(2, NO_AXES)
 open(f'{OUT}/tables.md', 'w').write('\n'.join(lines))
 with open(f'{OUT}/cases.csv', 'w', newline='') as fh:
     if rows:

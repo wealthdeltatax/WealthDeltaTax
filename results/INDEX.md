@@ -2,6 +2,8 @@
 
 One row per folder of `results/`. **Brief**: the brief that made it. **Run id or commit**: the study run id and the commit the report itself states; where the report states neither, `added in <commit>` is the commit that first added the folder (no run id recorded). **Finding**: one line in the report's own terms, not recomputed; read the report before quoting a number. **Register rows**: `I-` rows the report names (up to six). **Status**: `current`, or `superseded by <brief>` / `provisional` with the reason in the report. Written by brief 347c on 2026-12-10; the rows are not regenerated automatically.
 
+Present state of the findings, in one page: [findings-digest.md](findings-digest.md) (brief 406w).
+
 | Folder | Brief | Run id or commit | Finding | Register rows | Status |
 |---|---|---|---|---|---|
 | [057c-evidence](057c-evidence/README.md) | 057c | `4c91a86` | Dated evidence from the paused 057c build (tree at 4c91a86); the manifest hash no longer matches, so regenerate before relying on any figure. | — | current |

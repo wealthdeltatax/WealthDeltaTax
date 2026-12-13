@@ -45,7 +45,7 @@ def pool(rs):
 
 
 P = {k: pool(v) for k, v in cells.items()}
-H = ('| S sized | L* part | cap | S below S* paths % | years % | S empty paths % | years % | L tops S paths % | years % | refund unpaid paths % | political % | six | never % | nine | never % | ' + ' | '.join(f'S/GDP {y}' for y in SHOW) + ' | ' + ' | '.join(f'L/GDP {y}' for y in SHOW) + ' |\n|---|---|---|' + '---:|' * (14 + 2 * len(SHOW)))
+H = ('| S sized | L* part | cap | S below S* paths % | years % | S empty paths % | years % | L tops S paths % | years % | refund unpaid paths % | political failure % (diagnostic) | six | never % | nine | never % | ' + ' | '.join(f'S/GDP {y}' for y in SHOW) + ' | ' + ' | '.join(f'L/GDP {y}' for y in SHOW) + ' |\n|---|---|---|' + '---:|' * (14 + 2 * len(SHOW)))
 
 
 def row(k):
@@ -67,5 +67,8 @@ for k in P:
     if k[1] == 3.0 and k[2] is None or k[2] == 2.0:
         a, b, c = lab(k)
         out.append(f"| {a} | {b} | {c} | {f(P[k]['release_gdp_sum'], 0)} | {f(P[k]['extra_used_gdp_sum'], 0)} | {f(P[k]['paidL_gdp_sum'], 0)} |")
+NO_AXES = "**Failure axes: no axes in this study.** It kept the per-path flags of failure (a political-failure or fund-failure year at 1e-9 of GDP), not each path's maximum gap, years in breach or lowest runway, so the three axes of 382c (severity, persistence, lowest runway from year 50) cannot be printed from its data; the headline run's pages carry them (`results/headline/`). The failure columns below are numerical diagnostics, not material verdicts, and are never a fallback for the axes; \"never\" means not by the horizon."
+out.insert(1, '')
+out.insert(2, NO_AXES)
 open(f"{D}/tables_{sit}.md", 'w').write('\n'.join(out) + '\n')
 print('\n'.join(out[:40]))

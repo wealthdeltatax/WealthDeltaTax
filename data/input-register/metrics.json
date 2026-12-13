@@ -1,5 +1,5 @@
 {
- "count": 59,
+ "count": 62,
  "metrics": [
   {
    "horizon_same_as": null,
@@ -486,6 +486,42 @@
    "horizons": null,
    "id": "P14d",
    "name": "Timing of the shortfall",
+   "section": "Path metrics (needed to produce M1 and M4)",
+   "status": "active",
+   "unit_tags": [],
+   "unit_text": null,
+   "unit_unmapped": []
+  },
+  {
+   "horizon_same_as": null,
+   "horizon_text": null,
+   "horizons": null,
+   "id": "P15",
+   "name": "Failure severity",
+   "section": "Path metrics (needed to produce M1 and M4)",
+   "status": "active",
+   "unit_tags": [],
+   "unit_text": null,
+   "unit_unmapped": []
+  },
+  {
+   "horizon_same_as": null,
+   "horizon_text": null,
+   "horizons": null,
+   "id": "P16",
+   "name": "Failure persistence",
+   "section": "Path metrics (needed to produce M1 and M4)",
+   "status": "active",
+   "unit_tags": [],
+   "unit_text": null,
+   "unit_unmapped": []
+  },
+  {
+   "horizon_same_as": null,
+   "horizon_text": null,
+   "horizons": null,
+   "id": "P17",
+   "name": "Lowest runway from year 50",
    "section": "Path metrics (needed to produce M1 and M4)",
    "status": "active",
    "unit_tags": [],

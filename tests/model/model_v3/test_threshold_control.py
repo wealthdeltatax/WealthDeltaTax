@@ -54,7 +54,7 @@ def test_a_level_reads_only_the_runway_of_earlier_years_never_the_situation():
     a, b = RUN.copy(), RUN.copy()
     b[4:] = [[1.0], [99.0], [1.0], [1.0]]                                                   # the futures differ from year 5 on: the levels of years 1 to 5 may not
     assert np.array_equal(lv(a)[0][:5], lv(b)[0][:5])
-    assert list(inspect.signature(ths.control_levels).parameters) == ['raw', 'started', 'c']
+    assert list(inspect.signature(ths.control_levels).parameters) == ['raw', 'started', 'c', 'k0']
     src = inspect.getsource(ths.control_levels).lower()
     assert not any(w in src for w in ('situation', 'label', 'growth', 'gdp', 'wealth'))
 

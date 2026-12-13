@@ -85,6 +85,9 @@ for s in SITS:
         md.append(f'| {t} largest yearly aggregate | ' + ' | '.join(f'{v:.3f}' for v in d[f'worst_{t}'].mean(0)) + ' |')
         md.append(f'| {t} mean peak x payers | ' + ' | '.join(f'{np.nanmean(d[f"rebate_{t}"][:, i]):.3f}' if np.isfinite(d[f'rebate_{t}'][:, i]).any() else 'n/a' for i in range(10)) + ' |')
     md += ['']
+NO_AXES = "**Failure axes: no axes.** This is a burden study, not a failure study: it reports no political-failure or fund-failure flags, and \"never\" means not by the horizon."
+md.insert(1, '')
+md.insert(2, NO_AXES)
 open(f'{D}/tables.md', 'w').write('\n'.join(md) + '\n')
 for name, head, rows in (('burden_by_year', ['situation', 'scenario', 'set', 'measure', 'year', 'p10', 'mean', 'p90'], yr_rows),
                          ('burden_summary', ['situation', 'scenario', 'set'] + [f'{k}_{c}' for k in ('peak_gbp', 'peak_pct_income', 'peak_year', 'cum_years_income', 'years_before_positive', 'never_positive_pct', 'never_in_burden_pct', 'rebate_pct_gdp', 'worst_decile_pct_gdp') for c in ('p10', 'mean', 'p90')], sm_rows),

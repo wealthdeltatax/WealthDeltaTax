@@ -1,6 +1,6 @@
 # 399: The multi-instrument proactive council: pace, threshold and a rate multiplier managed together
 
-- **Status:** ready; S1 merged (PR 182 is 400c's; this brief's note is accepted); S2 starts now, S3 waits for the 397c report
+- **Status:** review; S1 merged (PR 182 is 400c's; this brief's note is accepted); S2 starts now, S3 waits for the 397c report
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3
@@ -46,11 +46,11 @@ Rules: stop at any stage that stops for the author or the guru (push it, say wha
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
-- **Resume:** none.
-- **Not run:** everything.
-- **State:** not started
+- **Done:** S1 note (accepted, restored from the old branch, with the author's answers); S2: `rate_control` lever, `revenue._scaled`, the joint fixed point in `runner._controlled`, `council.staggered` for the ordering sweep, tests (`test_multi_instrument.py`), `lever_smoke.json`, register, `pace.md`, budgets, tripwire re-pin, provenance regenerated.
+- **Next:** S2 checks read: standard-checks success and timing-check (run 49111828693) success on PR 194. S3 (study driver and report) waits for the 397c report; the guru moves the rate default then.
+- **Decisions:** the ladder is anchored at 1 (three levels each side); the order sequences after the first are an assumption (design.md, Built).
+- **Gotchas:** the walk-side instruments read the runway one year late; a cell costs its passes times a run.
+- **Resume:** S3: a study driver beside `results/proactive-council-threshold/run.py` (orderings via `council.staggered`).
+- **Not run:** the model suite on Actions, timing-check, the study.
+- **State:** working
 <!-- progress:end -->

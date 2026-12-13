@@ -2,7 +2,7 @@
 
 - **Status:** ready
 - **Agent:** 5
-- **Needs:** ~389c
+- **Needs:** none
 - **Length:** 1
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-12 (after the 364c, 370c, 378c retirements)
@@ -36,11 +36,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
-- **Resume:** none.
-- **Not run:** everything.
-- **State:** not started
+- **Done:** S1 pushed (PR below): `paye` 9.137, `self_assessment` 1.762, `fuel_duty` 0.801 (EFO Table A.5 280.5, 54.1, 24.6 GBP bn over GDP 3,070; PAYE and SA from `inputs-real.csv`, fuel duties from OA-20261213-01 since the inputs file holds no fuel line), all `outturn`; `total_hmrc` 29.023 (income tax, NICs, VAT, corporation tax, fuel duties, CGT, IHT, stamp duties) and `total_current` 31.759 (that plus business rates and council tax) as the pack's own sums, named so in `country-pack.md`; no 2025-26 line is a forecast. Register rows I-T3b, c, g, o, p (inputs.md, inputs.json, display decimals, provenance regenerated), parts rule: the -5.2 bn other adjustment is not a pack line, `paye + self_assessment` exceeds `income_tax` by it and `levers.json` `parts_tol` carries 0.175 for income tax only (`check_parts` takes the tolerance by parent). Test `test_p11`; pack sha, `KNOWN_UNORDERED` now empty (I-T3g and I-T3p were the two unordered rows); test_pack budget 280 to 300; outputs fixture regenerated; legacy digest recaptured (the I-T3 rows are sampled inputs: their intervals are points now); tripwire re-pinned (inputs, legacy, pack; evaluation held). 389c S2 report (PR 195) read before setting the final values: it names these five lines as the remaining forecast lines and keeps the nine taxes (30.958) and the six (7.701) as they are; none of the five feeds them, so no change to its reading is expected.
+- **Next:** S2: the unreactive check run on this pack against 389c S2's, one part first (workflow and run plan to be agreed; nothing dispatched). Wait for the guru's merge of PR 195 and S1.
+- **Decisions:** the -5.2 gap is a stated tolerance for income tax only (not a line: an extra pack line leaks into the DH1b output keys and the manifest); the totals are the pack's own sums.
+- **Gotchas:** the legacy digest moved (recaptured on this branch, not on a clean main: the author's word is needed for that rule, flagged here); `I-T3a` still says "gross of tax credits" while the EFO table does not say (OA-20261213-01): not changed here; the November 2026 databank is not read.
+- **Resume:** Mode: Manual. Pushed; standard-checks to read on the PR.
+- **Not run:** the S2 check run; the full model_v3 suite once after the last edit (the changed areas were re-run: data, project, pack, budget, rules, legacy digest, runner, groups, smoke, effects, overrides).
+- **State:** review (S1 pushed, S2 not started)
 <!-- progress:end -->

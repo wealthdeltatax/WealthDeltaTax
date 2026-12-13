@@ -301,11 +301,11 @@ def _one(pack, fiscal_year, basis):
     return next(iter(sets.values()))
 
 
-def check_parts(pack, parts):
-    """Each parent line (key of `parts`) is at least the sum of its listed parts, in every fiscal year and basis."""
+def check_parts(pack, parts, tol=None):
+    """Each parent line (key of `parts`) is at least the sum of its listed parts, in every fiscal year and basis, to the parent's tolerance in `tol` (default 1e-9; a parent whose source has other items says so in the pack notes)."""
     for key, lines in _by_line(pack).items():
         for parent, kids in parts.items():
-            if parent in lines and sum(lines[k] for k in kids) > lines[parent] + 1e-9:
+            if parent in lines and sum(lines[k] for k in kids) > lines[parent] + (tol or {}).get(parent, 1e-9):
                 raise PackError(f'receipts {key}: parts of {parent} sum to more than {parent}')
 
 
