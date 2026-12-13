@@ -29,13 +29,16 @@ ap.add_argument('--selected', default=None, help='342c: a JSON file of selected 
 ap.add_argument('--tree', default='selected', help='342c: the output folder of the second point (selected_up, selected_adverse)')
 ap.add_argument('--grounded-axes', default=None, help='342c: the folder of the 382c tables (definitions_a.csv, definitions_b.csv) holding the grounded tier shares')
 ap.add_argument('--grounded', default=None, help='342c: the grounded run`s headline.json to compare the selected point with')
+ap.add_argument('--suite', default='288c', choices=('288c', 'run9'), help='288c: run 8\'s grid and ribbons and cube (default; every other driver that imports this file gets it); run9 (392c): the pace axis to x 70 and the labelled arms (council, threshold, descents, 391c, 397c); the arms are not wired to run yet (ARMS_WIRED)')
 ap.add_argument('--plan', action='store_true', help='print the full run plan (counts, weights, estimated minutes a part) and stop; no model is run')
 ARGS = ap.parse_args()
 if ARGS.workers < 0:                                                                                                                 # -1: one core fewer than the machine has, so the runner's own agent is not starved
     ARGS.workers = max(1, (os.cpu_count() or 2) + ARGS.workers)
-if ARGS.mode == 'full' and ARGS.confirm_full != '288c':
+if ARGS.mode == 'full' and ARGS.confirm_full != ('392c' if ARGS.suite == 'run9' else '288c'):
     sys.exit('refused: --mode full starts the 10,000-path headline run; pass --confirm-full 288c (the guru releases it when 319c, 338c and 339c are merged)')
 DRY = ARGS.mode == 'dry'
+if ARGS.suite == 'run9' and ARGS.mode == 'full' and not ARGS.plan and not ARGS.merge:
+    sys.exit('refused: the arms of the run9 suite are listed and weighed but not wired to run; the S2 wiring follows the guru reading the cell list (392c)')
 _argv = sys.argv
 sys.argv = ['x', '--workers', '1']                       # 310c's driver parses its own arguments at import; its stages sit under __main__ and do not run
 _s = importlib.util.spec_from_file_location('pc310', 'results/promise-constraint/run.py')
@@ -505,6 +508,8 @@ def job(item):
             add_axes(d / 'ribbons.csv', x, c['levy'], ribbon_extra(META, c['sit'], lever, value, cl['series']))
             add_shares(d / 'ribbons.csv', cl['series'])
             res = x
+        elif kind == 'arm':
+            raise NotImplementedError('arm jobs are listed and weighed, not wired to run (ARMS_WIRED)')
         else:
             c, label, end_label = payload
             res = cube_row(c, label, end_label)
@@ -564,13 +569,34 @@ def wcsv(path, header, rows):
         w.writerows(rows)
 
 
-SEC_PER_WEIGHT = 55.0        # seconds of one core for weight 1 = a 1,000-path, 300-year council cell: 359c's full run took 46 to 68 s a job (24 + 2 jobs, one cell each, about 25 s of set-up); the point run's extras (M17, M2, flows) weigh 1.5
+SEC_PER_WEIGHT = 90.0        # seconds of one core for weight 1 = a 1,000-path, 300-year council cell, as MEASURED on the whole run: run 8's parts took 6,400 to 7,550 s for weight about 308 on four workers and the 389c part 0 took 7,113 s for 315.6, which is 22.5 s a weight of wall and 90 s of one core (392c S1); the first estimate, 55 s from 359c's cells (46 to 68 s a job, about 25 s of set-up), was 1.64 times too fast
 POINT_WEIGHT = 1.17          # a 1,000-path point chunk took about 65 s on Actions (run 48734429836, 80 chunks), which is 43 s a point weight of 1.5 and 1.17 cell weights at 55 s; ribbon cells took 162 to 172 s a 3-seed cell (about 55 s a weight)
+
+
+XS_RUN9 = (5.0, 10.0, 20.0, 30.0, 40.0, 50.0, 70.0)    # 392c: the pace axis of run 9 (the guru, 2026-12-13: x 40, 50 and 70 at all four levies)
+ARMS_WIRED = False                                       # the arm jobs below are listed and weighed, not yet run: the run refuses until the S2 wiring (after the guru reads the cell list)
+BASE_CTL = dict(levels=5, r_low=10.0, r_high=30.0, k=3, lag=0, ewma=1, dead=0.0, step=None, dwell=0)           # 364c's base control (results/proactive-council/run.py)
+THR_CTL = dict(path='controlled', w_start=4.0, w_low=0.5, steps=6, start=1.0, r_low=20.0, r_high=40.0, lag=0, ewma=1, dwell=0, up=True, max_passes=40)   # 386c's base threshold control (results/proactive-council-threshold/run.py)
+SHAPES_397 = ('default', 'k_0.5', 'k_2', 'k_4', 'end_75k', 'end_300k', 'flat_0.1')                      # 397c's control-authority table: k_ln and the threshold moved the breach share most; tau_m is not kept; the curves are the as-built logistic and the flat 0.1 (the guru's ruling 2026-12-13, no steps)
+
+
+def arms9(S):
+    """The labelled arms of run 9 (392c, guru's ruling 2026-12-13), N1 only, 3 seeds x 1,000 paths a cell (weight 3). One tuple (arm, sit, x, setting) a cell, in a fixed order. Council: lags 0, 1, 3 of the proactive control (364c) over every x of the grid, beside the unreactive cell on the same paths; the threshold as a second control with the pace control (386c, lag 0, the base design) and the two descents kept from 385c (200 years to 600,000 and 50 years to 300,000, unreactive); the 391c release (fund_cap_gdp g of 2 and 5 under the base control at lag 1; the uncapped cell is the council lag 1 cell); the 397c kept cells (run 8's unreactive council with the schedule of 397c's shape id)."""
+    xs, out = S['xs'], []
+    for sit in SITS:
+        for x in xs:
+            out.append(('unreactive_pair', sit, x, {}))
+            out += [('council', sit, x, dict(lag=lag)) for lag in (0, 1, 3)]
+            out.append(('council_threshold', sit, x, dict(lag=0)))
+            out += [('descent', sit, x, dict(years=y, end=e)) for y, e in ((200, 600_000.0), (50, 300_000.0))]
+        out += [('fund_cap_gdp', sit, x, dict(g=g, lag=1)) for x in (10.0, 20.0, 30.0) for g in (2.0, 5.0)]
+        out += [('schedule_397', sit, x, dict(shape=sid)) for x in (10.0, 20.0) for sid in SHAPES_397]
+    return out
 
 
 def settings(dry):
     """The size of a run, in one place: the dry run and the full run, and the full run's plan printed by the dry run."""
-    return dict(dry=dry, xs=(10.0, 30.0) if dry else (5.0, 10.0, 20.0, 30.0), levies=('N1', 'constant') if dry else ('N1', 'N2', 'N3', 'constant'), seeds=(20261118,) if dry else (20261118, 20261125, 20261201),
+    return dict(dry=dry, suite=ARGS.suite, xs=(10.0, 30.0) if dry else XS_RUN9 if ARGS.suite == 'run9' else (5.0, 10.0, 20.0, 30.0), levies=('N1', 'constant') if dry else ('N1', 'N2', 'N3', 'constant'), seeds=(20261118,) if dry else (20261118, 20261125, 20261201),
                 point_n=50 if dry else 10_000, chunk=CHUNK, cell_n=50 if dry else 1_000, grid_n=50 if dry else (ARGS.grid_paths or 10_000), ends=(150_000.0, 300_000.0) if dry else (75_000.0, 150_000.0, 300_000.0))
 
 
@@ -597,6 +623,8 @@ def make_jobs(S):
             for xv in S['xs']:
                 for sit, label, kw in (gaps[:2] if (S['dry'] or lev != REF_LEVY) else gaps):
                     jobs.append(('cube', len(jobs), (cell(sit, end=end, x=xv, levy=lev, **kw), label, 'fixed' if end == 150_000.0 else f'{end:.0f}')))
+    if S.get('suite') == 'run9':
+        jobs += [('arm', len(jobs) + i, a) for i, a in enumerate(arms9(S))]
     return jobs, ribmap, rib, cases
 
 
@@ -623,15 +651,19 @@ def assign_parts(weights, parts):
     return who, load
 
 
-def plan(parts, workers=4):
+def plan(parts, workers=4, suite='288c'):
     """The full run's plan: counts, weight, the estimated seconds a part takes on `workers` cores, and the headroom under the 355-minute cap. Estimates; the constants are the two above."""
     S = settings(False)
     jobs, ribmap, rib, cases = make_jobs(S)
     w = unit_weights(jobs, S)
     who, load = assign_parts(w, parts)
-    kinds = {k: sum(1 for j in jobs if j[0] == k) for k in ('point', 'ribbon', 'cube')}
+    kinds = {k: sum(1 for j in jobs if j[0] == k) for k in ('point', 'ribbon', 'cube', 'arm')}
+    arms = {}
+    for j in jobs:
+        if j[0] == 'arm':
+            arms[j[2][0]] = arms.get(j[2][0], 0) + 1
     est = [round(l * SEC_PER_WEIGHT / workers / 60, 1) for l in load]
-    return dict(cases=len(cases), point_chunks=kinds['point'], ribbon_cells=kinds['ribbon'], cube_cells=kinds['cube'], skipped_ribbon_cells=len(rib), total_weight=round(sum(w.values()), 1), core_hours=round(sum(w.values()) * SEC_PER_WEIGHT / 3600, 1),
+    return dict(suite=S['suite'], arms_wired=ARMS_WIRED, arm_cells=kinds['arm'], arm_cells_by_arm=arms, cases=len(cases), point_chunks=kinds['point'], ribbon_cells=kinds['ribbon'], cube_cells=kinds['cube'], skipped_ribbon_cells=len(rib), total_weight=round(sum(w.values()), 1), core_hours=round(sum(w.values()) * SEC_PER_WEIGHT / 3600, 1),
                 parts=parts, workers=workers, part_weights=[round(l, 1) for l in load], part_minutes_estimate=est, cap_minutes=355, headroom_x=round(355 / max(est), 1), sec_per_weight=SEC_PER_WEIGHT, point_weight=POINT_WEIGHT,
                 note='rates measured on the first 110 jobs of one real part (run 48734429836, a runner lost at 45.6 minutes): about 55 s a weight for a 1,000-path, 300-year cell (ribbon cells, three seeds each, 162 to 172 s four at a time) and about 65 s for a 1,000-path point chunk (weight 1.17); the whole part was never timed; the cores are assumed to scale as they did there (4 jobs at once); set-up about 3 minutes a job')
 
@@ -942,6 +974,9 @@ def main():
         finalize(dirs, ARGS.out)
     elif ARGS.plan:
         print(json.dumps(plan(ARGS.parts if ARGS.parts > 1 else 4), indent=1))
+        if ARGS.suite == 'run9':
+            print('arm cells (arm, situation, x, setting):')
+            [print(json.dumps(j[2])) for j in make_jobs(settings(False))[0] if j[0] == 'arm']
     else:
         run_part()
 

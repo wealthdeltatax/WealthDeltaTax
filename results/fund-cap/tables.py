@@ -37,11 +37,14 @@ out += table('The fund, % of GDP (median path), and L over L* in the last year',
              lambda rs: [f(mean([r['fund'][y][1] for r in rs])) for y in YEARS] + [f(mean([r['L_over_target_end'] for r in rs]), 2)])
 for key, name in (('net', 'Net WDT (after refunds and rebate)'), ('wdt', 'WDT before the rebate'), ('rebate', 'Rebate'), ('cap_cut', 'Cap release spent on cuts')):
     out += table(f'{name}, % of GDP, mean of the ten years to', [f'year {y}' for y in YEARS], lambda rs, key=key: [f(mean([r['window'][y][key] for r in rs]), 2) for y in YEARS])
-out += table('Unpaid refunds and political failure', ['paths with unpaid refunds', 'paths with political failure'] ,
+out += table('Unpaid refunds and political failure', ['paths with unpaid refunds', 'paths with political failure (diagnostic)'] ,
              lambda rs: [str(sum(r['refund_fail'] for r in rs)), str(sum(r['political'] for r in rs))])
 names = sorted({k for r in rows for k, v in r['severity'].items() if v})
 if names:
     out += table('Severity of unpaid refunds (median over failing paths / worst), 310c marks', names,
                  lambda rs: [(lambda m: '-' if not m else f"{f(mean([x['median'] for x in m]), 2)} / {f(max(x['max'] for x in m), 2)}")([r['severity'][n] for r in rs if r['severity'].get(n)]) for n in names])
+NO_AXES = "**Failure axes: no axes in this study.** It kept the per-path flags of failure (a political-failure or fund-failure year at 1e-9 of GDP), not each path's maximum gap, years in breach or lowest runway, so the three axes of 382c (severity, persistence, lowest runway from year 50) cannot be printed from its data; the headline run's pages carry them (`results/headline/`). The failure columns below are numerical diagnostics, not material verdicts, and are never a fallback for the axes; \"never\" means not by the horizon."
+out.insert(1, '')
+out.insert(2, NO_AXES)
 open(f'{OUT}/tables.md', 'w').write('\n'.join(out) + '\n')
 print('\n'.join(out))

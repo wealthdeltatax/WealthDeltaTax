@@ -36,7 +36,7 @@ from dataclasses import dataclass, replace
 
 import numpy as np
 
-from model_v3.core import base as bs, effects as ef, kernel as K, levy as lv, threshold as ths, waterfall as wf
+from model_v3.core import base as bs, effects as ef, kernel as K, flow_rule as fr, levy as lv, threshold as ths, waterfall as wf
 from model_v3.core import burden as bd
 from model_v3.core import pack as pk
 from model_v3.core import returns as rt
@@ -81,6 +81,7 @@ class Ctx:
     rsize: object = None    # waterfall.return_size_setting(levers) (401c): None | dict(base, floor, q)
     lbound: object = None   # waterfall.bound_setting(levers) (349c): None | 'a3' | the multiple of GDP the l A part of L* is capped at
     runit: object = None    # waterfall.unit_setting(levers) (320c): None, A from the receipts | the percent of GDP A is tied to
+    fflow: object = None    # flow_rule.setting(levers) (396c): None, no flow ceiling | {'form', 'level', 'k'}
     fcap: object = None     # waterfall.cap_setting(levers) (336c): None, no fund cap | {'multiple', 'use'}
     inc: str = 'proportional'   # incidence(levers) (315c): the lever `incidence`, 'proportional' (default) or 'etb'
     years: int = 100        # horizon(levers) (295c): the years level 1 and level 2 draw, 100 to 300
@@ -112,7 +113,7 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
     bill, income = bd.pack_deciles(pack)
     gdp_g = float(np.mean(rv.gdp_growth(pack, rt.real_series(pack)[0])))
     return Ctx(pack, reg, mp, tuple(tier1), frozenset(manifest_ids), frozenset(once), {i: float(reg[i].central) for i in ids}, rv.taxes(pack, mp['x2']['lines'], mp['parts']), bill, income,
-               one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {}, order=fs.order(levers), levy=lv.setting(levers), thr=ths.setting(levers), gov=fs.cost(levers), promise=promise(levers), inc=incidence_method(levers), years=horizon(levers), eff=ef.setting(levers), fcap=wf.cap_setting(levers), runit=wf.unit_setting(levers), lbound=wf.bound_setting(levers), rsize=wf.return_size_setting(levers), regime=wf.regime(levers), lines=lg.setting(levers), anchor=la.setting(levers), scope=incidence_scope(levers))
+               one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {}, order=fs.order(levers), levy=lv.setting(levers), thr=ths.setting(levers), gov=fs.cost(levers), promise=promise(levers), inc=incidence_method(levers), years=horizon(levers), eff=ef.setting(levers), fcap=wf.cap_setting(levers), fflow=fr.setting(levers), runit=wf.unit_setting(levers), lbound=wf.bound_setting(levers), rsize=wf.return_size_setting(levers), regime=wf.regime(levers), lines=lg.setting(levers), anchor=la.setting(levers), scope=incidence_scope(levers))
 
 
 def incidence_method(levers):
@@ -315,6 +316,8 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None):
         raise RunnerError('reserve_unit_gdp, l_bound and return_size_effect need --fund waterfall')
     if ctx.fcap and ('waterfall' not in kw or ctx.fcap['use'] != 'rebate' and 'repl' not in kw):
         raise RunnerError('fund_cap needs --fund waterfall, and cap_release replace and replace_safe need the replacement too')
+    if ctx.fflow and ('waterfall' not in kw or 'repl' not in kw):
+        raise RunnerError('flow_cap needs --fund waterfall with the replacement')
     kw = wf.attach(kw, ctx.regime)
     h, ms = int(theta['I-D14e']), theta['I-D8a']
     r = rv.revenue(run, ctx.gdp0, ef.levy(ctx.eff, lv.net(ctx.levy, theta, g, gdp_g), T), ctx.rec, g, ctx.exp, c, int(theta['I-D14d']), ms, ms, h, ar.safe(T, P), theta['I-D14f'] / 100, eta=(eta := fsw.tax_eta(ctx)), fl=fl, **ef.fund_kw(ctx.eff, kw))
