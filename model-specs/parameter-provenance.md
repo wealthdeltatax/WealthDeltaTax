@@ -12,7 +12,7 @@ The sibling `parameter-provenance.csv` has the same rows with the full source te
 
 Parameter files covered (the brief named `WDT_Params.toml`, which no longer exists; these are what the model reads now):
 1. `data/input-register/inputs.json`: the input register, one row per input (375).
-2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (51); the `*_note` fields and `pack_mappings` are text and mappings, not values.
+2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (55); the `*_note` fields and `pack_mappings` are text and mappings, not values.
 3. `data/country-packs/GBR/`: the country pack's data files, one row per file, with the manifest's source, date and licence (11 files). The numbers inside the CSVs are published data; they are not listed one by one.
 **Not covered:** numbers fixed in code (tolerances, phase counts, the `N_PHASE` 10, solver bounds) are in `model-specs/assumptions-ledger.md` where they scale or normalise something, and are otherwise not inventoried; `results/headline/` holds a driver, no parameter file; `model-specs/hand-picked-point-draft.md` is a draft of a point, not an input file.
 
@@ -32,9 +32,9 @@ Because "assumption" takes every (J) row, a (J) row that rests on a dataset (for
 | Kind | Rows | data | literature | assumption | not evidenced |
 |---|---|---|---|---|---|
 | register inputs | 375 | 132 | 75 | 156 | 12 |
-| levers | 51 | 0 | 0 | 26 | 25 |
+| levers | 55 | 0 | 0 | 29 | 26 |
 | pack files | 11 | 10 | 0 | 0 | 1 |
-| all | 437 | 142 | 75 | 182 | 38 |
+| all | 441 | 142 | 75 | 185 | 39 |
 
 Of the 375 register inputs, 78 cite no source: 66 are marked (J) (judgement, "assumption") and 12 are "not evidenced". 21 register rows have no single central value (text or list rows); their value cell is empty.
 
@@ -523,10 +523,6 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.promise_cover | Refund promise floor `promise_cover` (with `promise_fall`, `promise_k`) | 0 |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund promise floor `promise_cover` (with `promise_fall`,… |
 | levers.promise_fall | Refund promise floor `promise_cover` (with `promise_fall`, `promise_k`) | 0.3 |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund promise floor `promise_cover` (with `promise_fall`,… |
 | levers.fund_cap | Fund cap `fund_cap`, `cap_release` | off |  |  |  | model-specs/lever-register.md |  | assumption | N24 | Fund cap `fund_cap`, `cap_release` |
-| levers.fund_cap_gdp | Fund cap in GDP terms `fund_cap_gdp` (391c) | off |  |  |  | model-specs/lever-register.md |  | assumption | N24 | Fund cap in GDP terms `fund_cap_gdp` (391c) |
-| levers.flow_cap | Flow ceiling `flow_cap`, `flow_cap_level`, `flow_cap_k` (396c) | off |  |  |  | model-specs/lever-register.md |  | assumption | N24 | Flow ceiling `flow_cap`, `flow_cap_level`, `flow_cap_k` (396c) |
-| levers.flow_cap_level | Flow ceiling `flow_cap`, `flow_cap_level`, `flow_cap_k` (396c) | off |  |  |  | model-specs/lever-register.md |  | assumption | N24 | Flow ceiling `flow_cap`, `flow_cap_level`, `flow_cap_k` (396c) |
-| levers.flow_cap_k | Flow ceiling `flow_cap`, `flow_cap_level`, `flow_cap_k` (396c) | 5 |  |  |  | model-specs/lever-register.md |  | assumption | N24 | Flow ceiling `flow_cap`, `flow_cap_level`, `flow_cap_k` (396c) |
 | levers.cap_release | Fund cap `fund_cap`, `cap_release` | replace |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund cap `fund_cap`, `cap_release` |
 | levers.reserve_unit_gdp | Fund reserves | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund reserves |
 | levers.l_bound | Fund reserves | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund reserves |
@@ -556,6 +552,10 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.line_growth | Line growth `line_growth` | persons |  |  |  | model-specs/lever-register.md |  | assumption |  | Line growth `line_growth` |
 | levers.line_anchor | Line anchor `line_anchor`, `line_anchor_pct` | arm |  |  |  | model-specs/lever-register.md |  | assumption | N4 | Line anchor `line_anchor`, `line_anchor_pct` |
 | levers.line_anchor_pct | Line anchor `line_anchor`, `line_anchor_pct` | 1.1 |  |  |  | model-specs/lever-register.md |  | assumption |  | Line anchor `line_anchor`, `line_anchor_pct` |
+| levers.flow_cap | Flow ceiling `flow_cap`, `flow_cap_level`, `flow_cap_k` (396c) | off |  |  |  | model-specs/lever-register.md |  | assumption | N24 | Flow ceiling `flow_cap`, `flow_cap_level`, `flow_cap_k` (39… |
+| levers.flow_cap_level | Flow ceiling `flow_cap`, `flow_cap_level`, `flow_cap_k` (396c) | off |  |  |  | model-specs/lever-register.md |  | assumption | N24 | Flow ceiling `flow_cap`, `flow_cap_level`, `flow_cap_k` (39… |
+| levers.flow_cap_k | Flow ceiling `flow_cap`, `flow_cap_level`, `flow_cap_k` (396c) | 5 |  |  |  | model-specs/lever-register.md |  | assumption | N24 | Flow ceiling `flow_cap`, `flow_cap_level`, `flow_cap_k` (39… |
+| levers.fund_cap_gdp |  | off |  |  |  |  |  | not evidenced |  |  |
 | pack.GBR.band_composition.csv | dataset `band_composition`, 20 rows, licence cite-only, vintage WAS Round 8 | 20 | rows |  |  | data/country-packs/GBR/manifest.json | 2026-11-21 | data |  |  |
 | pack.GBR.cell_weights.csv | dataset `cell_weights`, 10 rows, licence cite-only, vintage WAS Round 8 | 10 | rows |  |  | data/country-packs/GBR/manifest.json | 2026-11-21 | data |  |  |
 | pack.GBR.decile_composition.csv | dataset `decile_composition`, 40 rows, licence cite-only, vintage WAS Round 8 | 40 | rows |  |  | data/country-packs/GBR/manifest.json | 2026-11-22 | data |  |  |
