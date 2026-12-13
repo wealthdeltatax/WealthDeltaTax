@@ -1,6 +1,6 @@
 # 390: Why the model starts at household wealth 5.65 x GDP against the register 6.14
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** 2
 - **Needs:** ~388c
 - **Length:** 1
@@ -50,7 +50,7 @@ Finding to use: ONS posted a correction notice on 3 December 2026 affecting Roun
 - **Gotchas:** the two stored inputs not in a file are named in the script: the 2,284bn (102r) and the run's year-1 5.65 and 1.57% (fund-targets).
 - **Resume:** none.
 - **Not run:** no model run and no probe of W[0] and gdp[0] on Actions (not needed unless the chain is doubted); `standard-checks` on PR 181 read: success.
-- **State:** S1 done, for review
+- **State:** done
 <!-- progress:end -->
 
 ## Change report

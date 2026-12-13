@@ -1,6 +1,6 @@
 # 388: The headline printers and pages on the three failure axes
 
-- **Status:** ready
+- **Status:** done
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1
@@ -51,7 +51,7 @@ Rules for the run of work: (1) If the next brief's Needs are not merged yet, sta
 - **Gotchas:** I wrote my first `test_headline_paths.py` over an existing 221c file by mistake in 370c and restored it; this brief's tests are in `test_headline_path_axes.py`.
 - **Resume:** none.
 - **Checks read:** `standard-checks` on PR 176 (run 49031486008): success. The dashboard workflow, dispatched on the branch (run 49033194680): the committed page equals `build.py`'s output, `test_dashboard_build.py` and the headless check (nine views, desktop and phone, light and dark, both situations) all passed. **Not run:** no model run; the paths.csv reader on real data (none exists until run 9).
-- **State:** S1 done, for review
+- **State:** done
 <!-- progress:end -->
 
 ## Change report

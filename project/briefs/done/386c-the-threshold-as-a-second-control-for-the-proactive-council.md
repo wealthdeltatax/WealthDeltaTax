@@ -1,6 +1,6 @@
 # 386: The threshold as a second control for the proactive council
 
-- **Status:** ready; 364c is merged (the author released it 2026-12-12); S1 with the threshold reversible
+- **Status:** done
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3
@@ -56,7 +56,7 @@ Rules for the run of work: (1) If the next brief's Needs are not merged yet, sta
 - **Gotchas:** the control raises early (the runway is long) and gives payers away; the one-way cell is the unreactive cell; a threshold cell costs its passes (3 to 28) times a run.
 - **Resume:** none.
 - **Not run:** more seeds (one seed of 1,000 paths a cell), other raise rules or signals.
-- **State:** review
+- **State:** done
 <!-- progress:end -->
 
 Change report
