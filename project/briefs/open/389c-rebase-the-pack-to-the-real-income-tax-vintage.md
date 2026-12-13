@@ -44,6 +44,9 @@ Rules for the run of work: (1) If the next brief's Needs are not merged yet, sta
 ## Guru note on 395r findings
 Findings to use (395r): the model's ST5 shares cite a February 2023 OBR forecast, not an outturn, and NICs, VAT and corporation tax do not match its 2025-26 column (OA-20261212-10). 402r S1 finds the latest outturn; use it for the rebase and read the pack's six against it.
 
+## Guru rulings 2026-12-13 (S1 read)
+(1) The six's basis is National Accounts, 7.701 (as chosen in S1; the cash 8.110 is named beside it in the report). (2) The legacy digest recapture and the two edited tests are confirmed: the retired-tax receipts feed the digest, and the brief's re-pin instruction covers them; say so in the change report. (3) The pack's mixed bases for 2025-26 stand for now (fuel duty, total receipts, PAYE and self assessment keep the March 2023 forecast, labelled `basis forecast`): the real series has no fuel duty or total, and its PAYE plus self assessment exceeds income tax by the -5.2 bn adjustments. Say so in the report and list the lines. The OpenAI agent's notes OA-20261212-10 and -18 (402r) compare the nine shares with the October 2026 outturn from rounded published figures; read them before S2 and carry their differences as a labelled sensitivity, not a pack change. (4) Go to S2 (the unreactive check run, one part first), then 394c.
+
 ## Implementation notes
 <!-- progress:start -->
 - **Done:** S1 (pushed, checks not yet read): `build_gbr.py` reads eleven lines from `inputs-real.csv` (OBR EFO October 2026 outturn, National Accounts basis, three decimals) and the pack is rebuilt; register rows I-T3a, d, e, f, h, i, j, k, l, m, n and I-D7b take the real values (low = central = high, one outturn point) and I-D7c is re-derived; `x2` target 7.701; pack sha, legacy digest and the tripwire re-pinned; docs (`country-pack.md` 3.4, `comparator.md`, `drivers.md`) updated.
