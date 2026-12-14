@@ -14,7 +14,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 3 | 400c (Searching the council rule parameters for…) |  |
 | Agent 4 | free |  |
 | Agent 5 | 407c (Fewer merge conflicts) |  |
-| Agent 6 | 399c (The multi-instrument proactive council) |  |
+| Agent 6 | free |  |
 | OpenAI agent (notes only) | 402r (The ONS Round 8 correction of 3 December 2…) |  |
 <!-- agents:end -->
 
@@ -25,6 +25,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-14: PR 216 merged; 399c retired (rate default ruled, no benefit claimed beyond the pace). PR 215 (`. ` workflow names) awaits green.
 - 2026-12-14: next phase written as eight held briefs (408c to 415c) staged after 407c; plan in `project/next-phase.md`; nothing started.
 - 2026-12-14: 374c (the explorer) closed by the author.
 - 2026-12-14: PRs 210 (399c S3 study), 214 (407c S2: one item to a line, tripwire drops the levers and pack hashes) and 209 (400c design stage) merged; PR 215 (`! ` workflow names) open.

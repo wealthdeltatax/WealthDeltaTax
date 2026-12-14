@@ -2,6 +2,10 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-14 399c retired: the multi-instrument council, rate default ruled
+
+Merged (PRs 182, 194, 210, 216). The rate multiplier's default is the ruled one: `m_lo` 1.0, `m_hi` the cap, only rises, `rate_control` off in `levers.json`; `{"m_lo": 0.75}` reaches the old range. Stall scenarios A1 to A4 and the 342c bracket (run 49251818324, 42 cells, one seed, 500 paths): the shocks do not change the order, and the ruled rate adds nothing the pace does not; no benefit claimed. The run 9 report's rate arm is labelled as run on the old default. Not run: a second seed; the rate alone at the ruled range.
+
 ## 2026-12-14 Next phase held: eight briefs staged after 407c
 
 Decision (author, with the guru): write the next phase as held briefs, all with `Needs` 407c (which waits for every open brief): 408c second reading of run 9; 409c what limits the nine and a two-phase council; 410c required taxes that fall as a share of GDP, swept 1 to 10% over x years by channel; 411c the corporate levy retirement coupling and company burden; 412c a temporary levy top-up as a council instrument; 413c the fund return and asset base; 414w digest refresh; 415c run 10, provisional. No rush; run 10 will grow. Plan in `project/next-phase.md`. Why: required-tax reductions and the corporate levy are the author's two new hypotheses; the identity L/GDP ≈ (D − take)/(r − g) ties the first to the fund return.

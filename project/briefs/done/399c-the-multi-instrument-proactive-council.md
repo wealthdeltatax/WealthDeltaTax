@@ -1,6 +1,6 @@
 # 399: The multi-instrument proactive council: pace, threshold and a rate multiplier managed together
 
-- **Status:** review; S1, S2 and the S3 study merged (PRs 182, 194, 210); the ruled default and sensitivities in one PR to main: READY TO MERGE
+- **Status:** done; S1 to S3 merged (PRs 182, 194, 210, 216); retired 2026-12-14
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3
@@ -58,5 +58,5 @@ No new work after this list. (1) Read the run; add the sensitivities (stall shoc
 - **Gotchas:** PR 210 was squash-merged, so the follow-up was re-applied on a fresh branch from main (the stacked branch `code/399-ruled` is superseded). The move tripwire baseline on main no longer pins a levers hash. Artifact download is blocked: results come from `decode_read.py` on the run log.
 - **Resume:** none.
 - **Not run:** a second seed; the rate alone at the ruled range as its own cell; standard-checks on this branch until the PR opens.
-- **State:** done
+- **State:** done (merged)
 <!-- progress:end -->
