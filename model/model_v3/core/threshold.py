@@ -127,7 +127,7 @@ def stable_years(ok, lvl, w=10):
     return stable, np.where(last + 2 <= T - w + 1, last + 2, 0)
 
 
-RATE = dict(m_lo=0.75, m_hi='cap', steps=6, r_low=20.0, r_high=40.0, lag=0, ewma=1, dwell=0, up=True, max_passes=60)   # 399c: the council's rate multiplier (below)
+RATE = dict(m_lo=1.0, m_hi='cap', steps=6, r_low=20.0, r_high=40.0, lag=0, ewma=1, dwell=0, up=True, max_passes=60)   # 399c: the council's rate multiplier (below); m_lo 1.0 since the guru's ruling of 2026-12-14: the rate only rises (m_lo 0.75 is the old range)
 
 
 def rate_setting(levers):

@@ -1,6 +1,6 @@
 # 399: The multi-instrument proactive council: pace, threshold and a rate multiplier managed together
 
-- **Status:** underway; S3 study read, rate default ruled (guru 2026-12-14); the default change, the two sensitivities and the finish remain
+- **Status:** review; S1, S2 and the S3 study merged (PRs 182, 194, 210); the ruled default and sensitivities in one PR to main: READY TO MERGE
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3
@@ -52,11 +52,11 @@ No new work after this list. (1) Read the run; add the sensitivities (stall shoc
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 note; S2 merged (PR 194); S3: study driver `results/multi-instrument-council/run.py`, workflow `multi-instrument-council.yml`, `tables.py`, `report.md`, `tables.md`, cells. Core (72 cells, run 49146161506) and variants (40 cells, run 49222183254) green; smoke 49146045118 green. Identity cell (pace + threshold + rate at 1) equals 386c's both in every shared column, all six cells.
-- **Next:** **the guru rules on the rate default** (report.md, last section): keep 0.75 to the cap; move the low end to 1.0 (rate only rises; best of the variants); or drop the rate from the council. The change is a one-line default and a small follow-up. The stall-shock and 342c-bracket sensitivities wait for a chosen setting.
-- **Decisions:** no setting chosen. The study's rate sits at the default; ranges ran as variants. Orderings use `council.staggered` (the first instrument acts 20 years of runway earlier), so the order result is confounded with the pace's band.
-- **Gotchas:** the artifact download is blocked by the proxy: results come from `decode_read.py` on the run log. `headline.extract` reads `raw.thr` as the threshold's levels, so a cell with a fixed threshold hides the rate record from it (run.py).
-- **Resume:** none until the ruling.
-- **Not run:** the stall shocks and the 342c bracket; a second seed; the model suite on this branch (no model file changed).
-- **State:** hold
+- **Done:** all of the Finish list. One PR to main (`code/399-finish`, titled "399c S3: the ruled rate default and sensitivities"): the ruled default (`RATE` m_lo 1.0, `m_hi` the cap, only rises; `{"m_lo": 0.75}` reaches the old range; `rate_control` still off in `levers.json`; lever note, register row, `pace.md`, design.md; `lever_smoke.json` keeps the old range as its own entry; provenance regenerated, 446 rows); the driver's `ruled` stage and the rate passed through the cell (main's headline `run_cell` sets `ctx.rate` from the cell since 392c); the "Ruled" section of `report.md` with the stall scenarios A1 to A4 and the 342c bracket (run 49251818324, 42 cells, one seed, 500 paths; reading: the shocks do not change the order, the ruled rate adds nothing the pace does not, no benefit claimed); `cells_ruled.csv`, `meta_ruled.json`. The run9-report.md line labelling the rate arm as the old default (0.75 to the cap, not rerun) was already on main (bullet at line 33): no edit needed. Local: 47 model tests pass, check_agent_docs and lane plan clean; timing-check on the earlier branch with the same model change (49251822890) green.
+- **Next:** the guru merges and retires the brief. Nothing else is mine.
+- **Decisions:** ruled stage cells = unreactive, pace, all three together with the ruled rate (no stagger), x 10, scenarios none, A1 to A4, 342c up and adverse. The old-range study cells (core, variants) stay as run.
+- **Gotchas:** PR 210 was squash-merged, so the follow-up was re-applied on a fresh branch from main (the stacked branch `code/399-ruled` is superseded). The move tripwire baseline on main no longer pins a levers hash. Artifact download is blocked: results come from `decode_read.py` on the run log.
+- **Resume:** none.
+- **Not run:** a second seed; the rate alone at the ruled range as its own cell; standard-checks on this branch until the PR opens.
+- **State:** done
 <!-- progress:end -->

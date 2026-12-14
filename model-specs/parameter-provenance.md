@@ -123,20 +123,20 @@ Of the 375 register inputs, 78 cite no source: 66 are marked (J) (judgement, "as
 | I-C2a | register | assumption | J: throughout, a judgement, not an estimate |  |
 | I-C2b | register | assumption | J: throughout, a judgement, not an estimate |  |
 | levers.axes.threshold_ratio | lever | not evidenced | lever with no register row |  |
-| levers.horizon_years | lever | not evidenced | lever with no register row | Does any register row or paper fix 100 years as the political horizon (the council's 75% line is a 100-year line, 295c)? |
 | levers.corporate_levy | lever | not evidenced | lever with no register row |  |
-| levers.threshold_path.path | lever | not evidenced | lever with no register row |  |
-| levers.fund_cost | lever | not evidenced | lever with no register row |  |
-| levers.effect_level_pct | lever | not evidenced | lever with no register row |  |
-| levers.effect_growth_pts | lever | not evidenced | lever with no register row |  |
-| levers.effect_productivity_pct | lever | not evidenced | lever with no register row |  |
-| levers.effect_efficiency_pct | lever | not evidenced | lever with no register row |  |
 | levers.effect_base_pts | lever | not evidenced | lever with no register row |  |
+| levers.effect_efficiency_pct | lever | not evidenced | lever with no register row |  |
+| levers.effect_growth_pts | lever | not evidenced | lever with no register row |  |
 | levers.effect_inflow_pct | lever | not evidenced | lever with no register row |  |
+| levers.effect_level_pct | lever | not evidenced | lever with no register row |  |
+| levers.effect_productivity_pct | lever | not evidenced | lever with no register row |  |
 | levers.effect_shock_absorb | lever | not evidenced | lever with no register row |  |
 | levers.effect_spend_elast | lever | not evidenced | lever with no register row |  |
+| levers.fund_cost | lever | not evidenced | lever with no register row |  |
+| levers.horizon_years | lever | not evidenced | lever with no register row | Does any register row or paper fix 100 years as the political horizon (the council's 75% line is a 100-year line, 295c)? |
 | levers.incidence | lever | not evidenced | lever with no register row |  |
 | levers.incidence_scope | lever | not evidenced | lever with no register row |  |
+| levers.threshold_path.path | lever | not evidenced | lever with no register row |  |
 | levers.fund_cap_gdp | lever | not evidenced | lever with no register row |  |
 | levers.rate_control | lever | not evidenced | lever with no register row |  |
 | levers.return_size_base | lever | not evidenced | lever with no register row |  |
@@ -672,60 +672,60 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | I-H2a8 | Share of households in income decile 8 with total wealth below W_min = £150,000, the non-… | 29.8 | % of households in the decile | 0 | 32.8 | SN1, SN3 | 2026-11-17 | assumption |  |  |
 | I-H2a9 | Share of households in income decile 9 with total wealth below W_min = £150,000, the non-… | 22.6 | % of households in the decile | 0 | 25.7 | SN1, SN3 | 2026-11-17 | assumption |  |  |
 | I-H2a10 | Share of households in income decile 10 (highest) with total wealth below W_min = £150,00… | 11.7 | % of households in the decile | 0 | 25 | SN1, SN3 | 2026-11-17 | assumption |  |  |
-| levers.schedule_family | prose in 4. Judgement constants | logistic_ln |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
-| levers.axes.tau_m |  | [0.5, 0.7, 0.9] |  |  |  | model-specs/lever-register.md |  | assumption |  | Rate ceiling `tau_m` |
 | levers.axes.k_ln |  | [0.5, 1, 2] |  |  |  | model-specs/lever-register.md |  | assumption |  | Steepness `k_ln` |
 | levers.axes.tau_0 |  | [0.04] |  |  |  | model-specs/lever-register.md |  | assumption |  | Anchor `tau_0` |
+| levers.axes.tau_m |  | [0.5, 0.7, 0.9] |  |  |  | model-specs/lever-register.md |  | assumption |  | Rate ceiling `tau_m` |
 | levers.axes.threshold_ratio |  | [0.25, 0.5, 1.0] |  |  |  |  |  | not evidenced |  |  |
-| levers.threshold_basis | prose in 4. Judgement constants | median house price per adult |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
-| levers.retirement_order | Retirement order `retirement_order` (and `retirement_pace`), scope, horizon | parallel |  |  |  | model-specs/lever-register.md |  | assumption |  | Retirement order `retirement_order` (and `retirement_pace`)… |
-| levers.retirement_pace | Retirement order `retirement_order` (and `retirement_pace`), scope, horizon | pounds |  |  |  | model-specs/lever-register.md |  | assumption |  | Retirement order `retirement_order` (and `retirement_pace`)… |
-| levers.pace_carry | Retirement order `retirement_order` (and `retirement_pace`), scope, horizon | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Retirement order `retirement_order` (and `retirement_pace`)… |
-| levers.horizon_years |  | 100 |  |  |  |  |  | not evidenced |  |  |
+| levers.cap_release | Fund cap `fund_cap`, `cap_release` | replace |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund cap `fund_cap`, `cap_release` |
 | levers.corporate_levy |  | constant |  |  |  |  |  | not evidenced |  |  |
-| levers.levy_phase | Corporate levy phase `levy_phase`, `levy_phase_years` | fixed |  |  |  | model-specs/lever-register.md |  | assumption |  | Corporate levy phase `levy_phase`, `levy_phase_years` |
-| levers.levy_phase_years | Corporate levy phase `levy_phase`, `levy_phase_years` | 0 |  |  |  | model-specs/lever-register.md |  | assumption |  | Corporate levy phase `levy_phase`, `levy_phase_years` |
-| levers.threshold_path.path |  | fixed |  |  |  |  |  | not evidenced |  |  |
+| levers.council_control | Proactive council control | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Proactive council `council_control` |
+| levers.effect_asset_pass | prose in 4. Judgement constants | 0.5 |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
+| levers.effect_base_pts |  | 0 |  |  |  |  |  | not evidenced |  |  |
+| levers.effect_capital_share | prose in 4. Judgement constants | 0.4 |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
+| levers.effect_debt_pct | `effect_debt_pct` (S1d) | 0 |  |  |  | model-specs/lever-register.md |  | assumption |  | `effect_debt_pct` (S1d) |
+| levers.effect_efficiency_pct |  | 0 |  |  |  |  |  | not evidenced |  |  |
+| levers.effect_growth_pts |  | 0 |  |  |  |  |  | not evidenced |  |  |
+| levers.effect_inflow_pct |  | 0 |  |  |  |  |  | not evidenced |  |  |
+| levers.effect_inflow_years | prose in 4. Judgement constants | 10 |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
+| levers.effect_level_pct |  | 0 |  |  |  |  |  | not evidenced |  |  |
+| levers.effect_productivity_pct |  | 0 |  |  |  |  |  | not evidenced |  |  |
+| levers.effect_ramp_years | prose in 4. Judgement constants | 20 |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
+| levers.effect_shock_absorb |  | 0 |  |  |  |  |  | not evidenced |  |  |
+| levers.effect_spend_elast |  | 1 |  |  |  |  |  | not evidenced |  |  |
+| levers.effect_spend_share | `effect_spend_share` (S1) | 0 |  |  |  | model-specs/lever-register.md |  | assumption |  | `effect_spend_share` (S1) |
+| levers.flow_cap | Flow ceiling `flow_cap`, `flow_cap_level`, `flow_cap_k` (396c) | off |  |  |  | model-specs/lever-register.md |  | assumption | N24 | Flow ceiling `flow_cap`, `flow_cap_level`, `flow_cap_k` (39… |
+| levers.flow_cap_k | Flow ceiling `flow_cap`, `flow_cap_level`, `flow_cap_k` (396c) | 5 |  |  |  | model-specs/lever-register.md |  | assumption | N24 | Flow ceiling `flow_cap`, `flow_cap_level`, `flow_cap_k` (39… |
+| levers.flow_cap_level | Flow ceiling `flow_cap`, `flow_cap_level`, `flow_cap_k` (396c) | off |  |  |  | model-specs/lever-register.md |  | assumption | N24 | Flow ceiling `flow_cap`, `flow_cap_level`, `flow_cap_k` (39… |
+| levers.fund_cap | Fund cap `fund_cap`, `cap_release` | off |  |  |  | model-specs/lever-register.md |  | assumption | N24 | Fund cap `fund_cap`, `cap_release` |
 | levers.fund_cost |  | own |  |  |  |  |  | not evidenced |  |  |
+| levers.gov_cooperates | prose in 4. Judgement constants | True |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
+| levers.gov_cost_floor | prose in 4. Judgement constants | 0 |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
 | levers.gov_cost_share | prose in 4. Judgement constants | 1 |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
 | levers.gov_cost_years | prose in 4. Judgement constants | 10 |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
-| levers.gov_cost_floor | prose in 4. Judgement constants | 0 |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
-| levers.gov_cooperates | prose in 4. Judgement constants | True |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
-| levers.promise_cover | Refund promise floor `promise_cover` (with `promise_fall`, `promise_k`) | 0 |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund promise floor `promise_cover` (with `promise_fall`,… |
-| levers.promise_fall | Refund promise floor `promise_cover` (with `promise_fall`, `promise_k`) | 0.3 |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund promise floor `promise_cover` (with `promise_fall`,… |
-| levers.fund_cap | Fund cap `fund_cap`, `cap_release` | off |  |  |  | model-specs/lever-register.md |  | assumption | N24 | Fund cap `fund_cap`, `cap_release` |
-| levers.cap_release | Fund cap `fund_cap`, `cap_release` | replace |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund cap `fund_cap`, `cap_release` |
-| levers.reserve_unit_gdp | Fund reserves | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund reserves |
-| levers.l_bound | Fund reserves | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund reserves |
-| levers.council_control | Proactive council control | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Proactive council `council_control` |
-| levers.promise_k | Refund promise floor `promise_cover` (with `promise_fall`, `promise_k`) | 1 |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund promise floor `promise_cover` (with `promise_fall`,… |
-| levers.promise_regime | Promise regime `promise_regime` (with `promise_ceiling`, `promise_q`, `promise_cap_form`,… | rule |  |  |  | model-specs/lever-register.md |  | assumption |  | Promise regime `promise_regime` (with `promise_ceiling`, `p… |
-| levers.promise_ceiling | Promise regime `promise_regime` (with `promise_ceiling`, `promise_q`, `promise_cap_form`,… | unlimited |  |  |  | model-specs/lever-register.md |  | assumption |  | Promise regime `promise_regime` (with `promise_ceiling`, `p… |
-| levers.promise_q | Promise regime `promise_regime` (with `promise_ceiling`, `promise_q`, `promise_cap_form`,… | 1 |  |  |  | model-specs/lever-register.md |  | assumption |  | Promise regime `promise_regime` (with `promise_ceiling`, `p… |
-| levers.promise_cap_form | Promise regime `promise_regime` (with `promise_ceiling`, `promise_q`, `promise_cap_form`,… | levy |  |  |  | model-specs/lever-register.md |  | assumption |  | Promise regime `promise_regime` (with `promise_ceiling`, `p… |
-| levers.promise_defer | Promise regime `promise_regime` (with `promise_ceiling`, `promise_q`, `promise_cap_form`,… | True |  |  |  | model-specs/lever-register.md |  | assumption |  | Promise regime `promise_regime` (with `promise_ceiling`, `p… |
-| levers.effect_level_pct |  | 0 |  |  |  |  |  | not evidenced |  |  |
-| levers.effect_growth_pts |  | 0 |  |  |  |  |  | not evidenced |  |  |
-| levers.effect_productivity_pct |  | 0 |  |  |  |  |  | not evidenced |  |  |
-| levers.effect_efficiency_pct |  | 0 |  |  |  |  |  | not evidenced |  |  |
-| levers.effect_base_pts |  | 0 |  |  |  |  |  | not evidenced |  |  |
-| levers.effect_inflow_pct |  | 0 |  |  |  |  |  | not evidenced |  |  |
-| levers.effect_shock_absorb |  | 0 |  |  |  |  |  | not evidenced |  |  |
-| levers.effect_spend_share | `effect_spend_share` (S1) | 0 |  |  |  | model-specs/lever-register.md |  | assumption |  | `effect_spend_share` (S1) |
-| levers.effect_debt_pct | `effect_debt_pct` (S1d) | 0 |  |  |  | model-specs/lever-register.md |  | assumption |  | `effect_debt_pct` (S1d) |
-| levers.effect_spend_elast |  | 1 |  |  |  |  |  | not evidenced |  |  |
-| levers.effect_asset_pass | prose in 4. Judgement constants | 0.5 |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
-| levers.effect_capital_share | prose in 4. Judgement constants | 0.4 |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
-| levers.effect_ramp_years | prose in 4. Judgement constants | 20 |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
-| levers.effect_inflow_years | prose in 4. Judgement constants | 10 |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
+| levers.horizon_years |  | 100 |  |  |  |  |  | not evidenced |  |  |
 | levers.incidence |  | proportional |  |  |  |  |  | not evidenced | N1 |  |
 | levers.incidence_scope |  | six |  |  |  |  |  | not evidenced |  |  |
-| levers.line_growth | Line growth `line_growth` | persons |  |  |  | model-specs/lever-register.md |  | assumption |  | Line growth `line_growth` |
+| levers.l_bound | Fund reserves | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund reserves |
+| levers.levy_phase | Corporate levy phase `levy_phase`, `levy_phase_years` | fixed |  |  |  | model-specs/lever-register.md |  | assumption |  | Corporate levy phase `levy_phase`, `levy_phase_years` |
+| levers.levy_phase_years | Corporate levy phase `levy_phase`, `levy_phase_years` | 0 |  |  |  | model-specs/lever-register.md |  | assumption |  | Corporate levy phase `levy_phase`, `levy_phase_years` |
 | levers.line_anchor | Line anchor `line_anchor`, `line_anchor_pct` | arm |  |  |  | model-specs/lever-register.md |  | assumption | N4 | Line anchor `line_anchor`, `line_anchor_pct` |
 | levers.line_anchor_pct | Line anchor `line_anchor`, `line_anchor_pct` | 1.1 |  |  |  | model-specs/lever-register.md |  | assumption |  | Line anchor `line_anchor`, `line_anchor_pct` |
-| levers.flow_cap | Flow ceiling `flow_cap`, `flow_cap_level`, `flow_cap_k` (396c) | off |  |  |  | model-specs/lever-register.md |  | assumption | N24 | Flow ceiling `flow_cap`, `flow_cap_level`, `flow_cap_k` (39… |
-| levers.flow_cap_level | Flow ceiling `flow_cap`, `flow_cap_level`, `flow_cap_k` (396c) | off |  |  |  | model-specs/lever-register.md |  | assumption | N24 | Flow ceiling `flow_cap`, `flow_cap_level`, `flow_cap_k` (39… |
-| levers.flow_cap_k | Flow ceiling `flow_cap`, `flow_cap_level`, `flow_cap_k` (396c) | 5 |  |  |  | model-specs/lever-register.md |  | assumption | N24 | Flow ceiling `flow_cap`, `flow_cap_level`, `flow_cap_k` (39… |
+| levers.line_growth | Line growth `line_growth` | persons |  |  |  | model-specs/lever-register.md |  | assumption |  | Line growth `line_growth` |
+| levers.pace_carry | Retirement order `retirement_order` (and `retirement_pace`), scope, horizon | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Retirement order `retirement_order` (and `retirement_pace`)… |
+| levers.promise_cap_form | Promise regime `promise_regime` (with `promise_ceiling`, `promise_q`, `promise_cap_form`,… | levy |  |  |  | model-specs/lever-register.md |  | assumption |  | Promise regime `promise_regime` (with `promise_ceiling`, `p… |
+| levers.promise_ceiling | Promise regime `promise_regime` (with `promise_ceiling`, `promise_q`, `promise_cap_form`,… | unlimited |  |  |  | model-specs/lever-register.md |  | assumption |  | Promise regime `promise_regime` (with `promise_ceiling`, `p… |
+| levers.promise_cover | Refund promise floor `promise_cover` (with `promise_fall`, `promise_k`) | 0 |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund promise floor `promise_cover` (with `promise_fall`,… |
+| levers.promise_defer | Promise regime `promise_regime` (with `promise_ceiling`, `promise_q`, `promise_cap_form`,… | True |  |  |  | model-specs/lever-register.md |  | assumption |  | Promise regime `promise_regime` (with `promise_ceiling`, `p… |
+| levers.promise_fall | Refund promise floor `promise_cover` (with `promise_fall`, `promise_k`) | 0.3 |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund promise floor `promise_cover` (with `promise_fall`,… |
+| levers.promise_k | Refund promise floor `promise_cover` (with `promise_fall`, `promise_k`) | 1 |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund promise floor `promise_cover` (with `promise_fall`,… |
+| levers.promise_q | Promise regime `promise_regime` (with `promise_ceiling`, `promise_q`, `promise_cap_form`,… | 1 |  |  |  | model-specs/lever-register.md |  | assumption |  | Promise regime `promise_regime` (with `promise_ceiling`, `p… |
+| levers.promise_regime | Promise regime `promise_regime` (with `promise_ceiling`, `promise_q`, `promise_cap_form`,… | rule |  |  |  | model-specs/lever-register.md |  | assumption |  | Promise regime `promise_regime` (with `promise_ceiling`, `p… |
+| levers.reserve_unit_gdp | Fund reserves | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund reserves |
+| levers.retirement_order | Retirement order `retirement_order` (and `retirement_pace`), scope, horizon | parallel |  |  |  | model-specs/lever-register.md |  | assumption |  | Retirement order `retirement_order` (and `retirement_pace`)… |
+| levers.retirement_pace | Retirement order `retirement_order` (and `retirement_pace`), scope, horizon | pounds |  |  |  | model-specs/lever-register.md |  | assumption |  | Retirement order `retirement_order` (and `retirement_pace`)… |
+| levers.schedule_family | prose in 4. Judgement constants | logistic_ln |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
+| levers.threshold_basis | prose in 4. Judgement constants | median house price per adult |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
+| levers.threshold_path.path |  | fixed |  |  |  |  |  | not evidenced |  |  |
 | levers.fund_cap_gdp |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.rate_control |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.return_size_base |  | off |  |  |  |  |  | not evidenced |  |  |
