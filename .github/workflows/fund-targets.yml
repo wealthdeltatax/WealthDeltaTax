@@ -1,7 +1,7 @@
 # 340c: how the fund's targets are sized and why L* grows (results/fund-targets/). A study run: starts by dispatch or a [run] commit.
 # A push runs the two situations in parallel; a dispatch takes one. A head commit with [smoke] (and not [run]) runs them at smoke size (20 paths, one seed, 100 years): a check of the driver, not the study.
-name: fund-targets study (340c)
-run-name: ${{ inputs.by || 'code' }} 340c fund-targets ${{ inputs.stage || 'a and b' }}
+name: 340c fund-targets study
+run-name: 340c ${{ inputs.by || 'code' }} fund-targets ${{ inputs.stage || 'a and b' }}
 on:
   push:
     branches: ['code/340c-*']

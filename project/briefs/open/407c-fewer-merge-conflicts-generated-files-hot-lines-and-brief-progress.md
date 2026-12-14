@@ -1,7 +1,7 @@
 # 407: Fewer merge conflicts: generated files out of branches, one item to a line, progress out of the brief
 
 - **Status:** review; S1 pushed, stops for the guru at the tripwire proposal
-- **Agent:** 2
+- **Agent:** 5
 - **Needs:** none
 - **Length:** 3
 - **Asks:** none
@@ -36,7 +36,10 @@ Changing any model result, the tripwire's contents, or the failure definitions; 
 S1(c): the tripwire proposal needs the guru's choice. S3 waits for a quiet moment, which the guru names.
 
 ## Next in this agent's plan
-After S3: 374c S2 when the author has ruled on the explorer design (PR 203).
+After S3, nothing: the author wants the open briefs finished before new ones start. Agent 5 takes over from agent 2 (2026-12-14): S1 is merged (PR 208); do the tripwire part of S1 as the author rules, then S2, then S3 when the guru names the quiet moment. Agent 2 keeps 374c.
+
+## Author ruling on the tripwire (2026-12-14)
+The author agreed to option 1: **stop pinning the file hashes and keep the numbers.** Drop `checks.pack.levers_sha256` and `checks.pack.pack_tree_sha256` from `project/restructure/move-tripwire-baseline.json` and from the tripwire's check; keep `inputs.json` and `legacy_digest.json` pins only if the rebuild check does not already cover them (say which in the report); keep the `legacy` check and the whole `evaluation` section. The rebuild check (`rebuild_is_byte_identical`) stays and is what catches a stray edit of `levers.json` or the pack. A lever, input or pack brief then never touches the baseline; only a deliberate change of the 20-path numbers re-pins it, on the author's word as now. Write the change, update `AGENTS.md` and the code guide where they tell a brief to re-pin on a lever, and then S2.
 
 ## Implementation notes
 <!-- progress:start -->

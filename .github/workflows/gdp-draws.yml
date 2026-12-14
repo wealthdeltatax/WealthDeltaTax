@@ -1,7 +1,7 @@
 # 314c: GDP draws in the council cells (results/gdp-draws/). A study run: starts by dispatch or a [run] commit.
 # A push runs the four stages in parallel; a dispatch takes one stage.
-name: gdp-draws study (314c)
-run-name: ${{ inputs.by || 'code' }} 314c gdp-draws ${{ inputs.stage || 'check base cmp_constant cmp_history' }}
+name: 314c gdp-draws study
+run-name: 314c ${{ inputs.by || 'code' }} gdp-draws ${{ inputs.stage || 'check base cmp_constant cmp_history' }}
 on:
   push:
     branches: ['code/314-*']

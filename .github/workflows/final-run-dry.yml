@@ -1,6 +1,6 @@
 # 334c: the final-run writer proved on a tiny dry run (50 paths, 30 years). A study run: it starts by dispatch or a [run] commit on code/334-*; a plain push starts nothing.
-name: final-run-dry study (334c)
-run-name: ${{ inputs.by || 'code' }} 334c final-run-dry study
+name: 334c final-run-dry study
+run-name: 334c ${{ inputs.by || 'code' }} final-run-dry study
 on:
   push:
     branches: ['code/334-*']

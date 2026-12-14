@@ -10,10 +10,10 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 374c (The interactive scenario explorer) | 407c |
+| Agent 2 | 374c (The interactive scenario explorer) |  |
 | Agent 3 | 400c (Searching the council rule parameters for…) | 406w |
 | Agent 4 | 392c (Run 9) |  |
-| Agent 5 | free |  |
+| Agent 5 | 407c (Fewer merge conflicts) |  |
 | Agent 6 | 399c (The multi-instrument proactive council) |  |
 | OpenAI agent (notes only) | 402r (The ONS Round 8 correction of 3 December 2…) |  |
 <!-- agents:end -->
@@ -47,6 +47,7 @@ Entries dated 2026-12-12 and older are in `project/status-archive.md`.
 See `project/OVERVIEW.md` section 6. Priority list carried over from `project/todo.md`: citation button, CLOSE updates, PDF title page, WFR refactor, WP Appendix B forward links, internal bibliography to Zenodo v2.
 
 ## Waiting on the author
+- **Run 10:** the author expects a run 10 to explore further (pace to x 100); no brief until the open ones are finished.
 - **Run 9:** the plan and predictions are approved; part 0 goes when agent 4 has wired the arms (nothing for you unless you want to change the grid).
 - **ONS Round 8 corrected workbook:** unpublished; `compare.py` (405c) runs on it when it appears; OpenAI watches the page (402r). Optional: attach the November 2026 OBR databank workbook.
 - **Old PRs and branches:** PRs 183, 3 and 4 closed (author, 2026-12-13). Still open: PR 2; old branches `docs/scaffold-audit` and `chore/markitdown-pdf-reader`: close or delete as you wish. `project/housekeeping/` has the scripts.

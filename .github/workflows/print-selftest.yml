@@ -1,8 +1,8 @@
 # 291c: self-test of the print step of study-reusable.yml. Starts by hand or on a push to the brief's branch whose head commit message contains [run]; about one minute, no model.
 # Writes tables.md, a small csv and a file just over 200 KB (skipped with one line). With fail=true its driver exits 1: the run must end failure and still upload run.log.
 # A new workflow cannot be dispatched from a branch (it must be on main first), so before the merge the failing case starts by a push whose head commit message contains both [run] and the word fail in square brackets.
-name: print selftest (291c)
-run-name: ${{ inputs.by || 'code' }} 291c print selftest
+name: 291c print selftest
+run-name: 291c ${{ inputs.by || 'code' }} print selftest
 on:
   push:
     branches: ['code/291-*']

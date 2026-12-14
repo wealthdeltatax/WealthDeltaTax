@@ -1,6 +1,6 @@
 # 310c: the refund promise as a constraint (results/promise-constraint/). A study run: starts by dispatch or a [run] commit.
-name: promise-constraint study (310c)
-run-name: ${{ inputs.by || 'code' }} 310c promise-constraint study
+name: 310c promise-constraint study
+run-name: 310c ${{ inputs.by || 'code' }} promise-constraint study
 on:
   push:
     branches: ['code/310-*']

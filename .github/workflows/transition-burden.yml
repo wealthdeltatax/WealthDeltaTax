@@ -1,6 +1,6 @@
 # 300c: the transition burden of 268c's council case (results/transition-burden/). A study run: starts by dispatch or a [run] commit.
-name: transition-burden study (300c)
-run-name: ${{ inputs.by || 'code' }} 300c transition-burden study
+name: 300c transition-burden study
+run-name: 300c ${{ inputs.by || 'code' }} transition-burden study
 on:
   push:
     branches: ['code/300-*']

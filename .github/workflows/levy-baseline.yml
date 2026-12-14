@@ -1,7 +1,7 @@
 # 301c: the corporate levy in the baseline (results/levy-baseline/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run] (S1) or [run2] (S3, the map), or by dispatch.
 # Read a finished run with .github/workflows/read.yml (291c); no read workflow is written for this brief.
-name: levy-baseline study (301c)
-run-name: ${{ inputs.by || 'code' }} 301c levy-baseline study
+name: 301c levy-baseline study
+run-name: 301c ${{ inputs.by || 'code' }} levy-baseline study
 on:
   push:
     branches: ['code/301-*']

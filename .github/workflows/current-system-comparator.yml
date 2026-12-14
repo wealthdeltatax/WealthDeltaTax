@@ -1,7 +1,7 @@
 # 308c: the current tax system under the same draws and shocks (results/current-system-comparator/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
 # Read a finished run with .github/workflows/read.yml (291c); no read workflow is written for this brief.
-name: current-system comparator study (308c)
-run-name: ${{ inputs.by || 'code' }} 308c current-system comparator study
+name: 308c current-system comparator study
+run-name: 308c ${{ inputs.by || 'code' }} current-system comparator study
 on:
   push:
     branches: ['code/308-*', 'code/378-*']

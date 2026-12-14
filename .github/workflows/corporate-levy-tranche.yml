@@ -1,7 +1,7 @@
 # 293c: the corporate levy by holder tranche on 268c's council (results/corporate-levy-tranche/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
 # Which stage runs is read from results/corporate-levy-tranche/stage.json. Read a finished run with .github/workflows/read.yml (291c); no read workflow is written for this brief.
-name: corporate-levy-tranche study (293c)
-run-name: ${{ inputs.by || 'code' }} 293c corporate-levy-tranche study
+name: 293c corporate-levy-tranche study
+run-name: 293c ${{ inputs.by || 'code' }} corporate-levy-tranche study
 on:
   push:
     branches: ['code/293-*']

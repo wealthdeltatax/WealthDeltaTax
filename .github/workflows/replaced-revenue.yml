@@ -1,6 +1,6 @@
 # 287c: the lines of the replaced revenue (results/replaced-revenue/). A study run: starts by dispatch or a [run] commit.
-name: replaced-revenue study (287c)
-run-name: ${{ inputs.by || 'code' }} 287c replaced-revenue study
+name: 287c replaced-revenue study
+run-name: 287c ${{ inputs.by || 'code' }} replaced-revenue study
 on:
   push:
     branches: ['code/287-*']

@@ -1,6 +1,6 @@
 # 305c: the end state for stylised households (results/stylised-households/). A study run: starts by dispatch or a [run] commit; a plain push starts nothing.
-name: stylised-households study (305c)
-run-name: ${{ inputs.by || 'code' }} 305c stylised-households
+name: 305c stylised-households study
+run-name: 305c ${{ inputs.by || 'code' }} stylised-households
 on:
   push:
     branches: ['code/305-*']

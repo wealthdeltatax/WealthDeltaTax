@@ -29,7 +29,8 @@ ap.add_argument('--selected', default=None, help='342c: a JSON file of selected 
 ap.add_argument('--tree', default='selected', help='342c: the output folder of the second point (selected_up, selected_adverse)')
 ap.add_argument('--grounded-axes', default=None, help='342c: the folder of the 382c tables (definitions_a.csv, definitions_b.csv) holding the grounded tier shares')
 ap.add_argument('--grounded', default=None, help='342c: the grounded run`s headline.json to compare the selected point with')
-ap.add_argument('--suite', default='288c', choices=('288c', 'run9'), help='288c: run 8\'s grid and ribbons and cube (default; every other driver that imports this file gets it); run9 (392c): the pace axis to x 70 and the labelled arms (council, threshold, descents, 391c, 397c); the arms are not wired to run yet (ARMS_WIRED)')
+ap.add_argument('--suite', default='288c', choices=('288c', 'run9'), help='288c: run 8\'s grid and ribbons and cube (default; every other driver that imports this file gets it); run9 (392c): the pace axis to x 70 and the labelled arms (council, threshold, descents, 391c, 397c); the arms run through results/headline/arms9.py')
+ap.add_argument('--arm-cells', default='', help='392c rerun of named arm cells only (suite run9): `arm:sit:shape` (shape is the 397c shape id; leave empty after the second colon for every cell of the arm), several separated by commas; runs those arm jobs as one part, writes arm_rows.json and part.json, no merge')
 ap.add_argument('--plan', action='store_true', help='print the full run plan (counts, weights, estimated minutes a part) and stop; no model is run')
 ARGS = ap.parse_args()
 if ARGS.workers < 0:                                                                                                                 # -1: one core fewer than the machine has, so the runner's own agent is not starved
@@ -37,8 +38,6 @@ if ARGS.workers < 0:                                                            
 if ARGS.mode == 'full' and ARGS.confirm_full != ('392c' if ARGS.suite == 'run9' else '288c'):
     sys.exit('refused: --mode full starts the 10,000-path headline run; pass --confirm-full 288c (the guru releases it when 319c, 338c and 339c are merged)')
 DRY = ARGS.mode == 'dry'
-if ARGS.suite == 'run9' and ARGS.mode == 'full' and not ARGS.plan and not ARGS.merge:
-    sys.exit('refused: the arms of the run9 suite are listed and weighed but not wired to run; the S2 wiring follows the guru reading the cell list (392c)')
 _argv = sys.argv
 sys.argv = ['x', '--workers', '1']                       # 310c's driver parses its own arguments at import; its stages sit under __main__ and do not run
 _s = importlib.util.spec_from_file_location('pc310', 'results/promise-constraint/run.py')
@@ -53,6 +52,12 @@ from model_v3.runner import runner as R
 
 PD, lt, cs = PC.PD, PC.lt, PC.cs
 ct = cs.ct
+if ARGS.suite == 'run9':
+    _a = importlib.util.spec_from_file_location('arms9', 'results/headline/arms9.py')
+    AR = importlib.util.module_from_spec(_a)
+    sys.modules['arms9'] = AR
+    _a.loader.exec_module(AR)
+    AR.install(sys.modules[__name__])                        # the proactive council's control on the council classes: inert in a cell without it
 
 
 class _Rows:
@@ -175,6 +180,7 @@ def run_cell(c, seed, a, b):
         ctx = replace(ctx0, gov=c['gov'], promise=c['promise'], regime=c['regime'], fcap=c['fcap'], lbound=c['lb'], anchor=ANCHOR[c['sit']] if c['anchor'] == 'external' else None, scope=c['scope'],
                       inc=c['incidence'], eff=ef.setting(c['eff']), **({} if const else dict(levy=lt.levy_cfg(spec))))
         object.__setattr__(ctx, 'thr', c['thr'])
+        object.__setattr__(ctx, 'rate', c.get('rate'))                                                  # 399c's rate control: None is the default, off (the run 8 cells are unchanged)
         th2 = lt.theta_for(spec, th)
         council = dict(cs.COUNCIL, **({'carry': True} if c['carry'] else {}))
         with PD.seeded(c['seed_pct']):
@@ -509,7 +515,8 @@ def job(item):
             add_shares(d / 'ribbons.csv', cl['series'])
             res = x
         elif kind == 'arm':
-            raise NotImplementedError('arm jobs are listed and weighed, not wired to run (ARMS_WIRED)')
+            arm, sit, x, setting = payload
+            res = AR.cell_rows(sys.modules[__name__], arm, sit, x, setting, SEEDS, CELL_N)
         else:
             c, label, end_label = payload
             res = cube_row(c, label, end_label)
@@ -574,23 +581,26 @@ POINT_WEIGHT = 1.17          # a 1,000-path point chunk took about 65 s on Actio
 
 
 XS_RUN9 = (5.0, 10.0, 20.0, 30.0, 40.0, 50.0, 70.0)    # 392c: the pace axis of run 9 (the guru, 2026-12-13: x 40, 50 and 70 at all four levies)
-ARMS_WIRED = False                                       # the arm jobs below are listed and weighed, not yet run: the run refuses until the S2 wiring (after the guru reads the cell list)
-BASE_CTL = dict(levels=5, r_low=10.0, r_high=30.0, k=3, lag=0, ewma=1, dead=0.0, step=None, dwell=0)           # 364c's base control (results/proactive-council/run.py)
-THR_CTL = dict(path='controlled', w_start=4.0, w_low=0.5, steps=6, start=1.0, r_low=20.0, r_high=40.0, lag=0, ewma=1, dwell=0, up=True, max_passes=40)   # 386c's base threshold control (results/proactive-council-threshold/run.py)
-SHAPES_397 = ('default', 'k_0.5', 'k_2', 'k_4', 'end_75k', 'end_300k', 'flat_0.1')                      # 397c's control-authority table: k_ln and the threshold moved the breach share most; tau_m is not kept; the curves are the as-built logistic and the flat 0.1 (the guru's ruling 2026-12-13, no steps)
+ARMS_WIRED = True                                        # the arm jobs run through results/headline/arms9.py (392c S2)
+RATE_REF = dict(m_lo=0.75, m_hi='cap', steps=6, r_low=20.0, r_high=40.0, lag=0, ewma=1, dwell=0, up=True)      # 399c's lever at its defaults, the middle of its range (399c's S2 note names no reference setting)
+SHAPES_397 = ('default', 'k_0.5', 'k_2', 'k_4', 'end_75k', 'end_300k', 'flat_0.1', 'flat_0.1_end_75k', 'flat_0.1_end_300k')                      # 397c's control-authority table: k_ln and the threshold moved the breach share most; tau_m is not kept; the curves are the as-built logistic and the flat 0.1 (the guru's ruling 2026-12-13, no steps)
+
+
+ARM_KEYS = dict(unreactive_pair=(), council=('lag',), council_threshold=('lag',), descent=('years', 'end'), fund_cap_gdp=('g', 'lag'), schedule_397=('shape',), rate_control=('m_lo',))     # the setting keys of an arm, as they come back in its rows
 
 
 def arms9(S):
-    """The labelled arms of run 9 (392c, guru's ruling 2026-12-13), N1 only, 3 seeds x 1,000 paths a cell (weight 3). One tuple (arm, sit, x, setting) a cell, in a fixed order. Council: lags 0, 1, 3 of the proactive control (364c) over every x of the grid, beside the unreactive cell on the same paths; the threshold as a second control with the pace control (386c, lag 0, the base design) and the two descents kept from 385c (200 years to 600,000 and 50 years to 300,000, unreactive); the 391c release (fund_cap_gdp g of 2 and 5 under the base control at lag 1; the uncapped cell is the council lag 1 cell); the 397c kept cells (run 8's unreactive council with the schedule of 397c's shape id)."""
+    """The labelled arms of run 9 (392c, guru's ruling 2026-12-13), N1 only, 3 seeds x 1,000 paths a cell (weight 3). One tuple (arm, sit, x, setting) a cell, in a fixed order. Council: lags 0, 1, 3 of the proactive control (364c) over every x of the grid, beside the unreactive cell on the same paths; the threshold as a second control with the pace control (386c's base design, pace control at lag 1) and the two descents kept from 385c (200 years to 600,000 and 50 years to 300,000, unreactive); the 391c release (fund_cap_gdp g of 2 and 5 under the base control at lag 1; the uncapped cell is the council lag 1 cell); the 397c kept cells (run 8's unreactive council with the schedule of 397c's shape id)."""
     xs, out = S['xs'], []
     for sit in SITS:
         for x in xs:
             out.append(('unreactive_pair', sit, x, {}))
             out += [('council', sit, x, dict(lag=lag)) for lag in (0, 1, 3)]
-            out.append(('council_threshold', sit, x, dict(lag=0)))
+            out.append(('council_threshold', sit, x, dict(lag=1)))
             out += [('descent', sit, x, dict(years=y, end=e)) for y, e in ((200, 600_000.0), (50, 300_000.0))]
         out += [('fund_cap_gdp', sit, x, dict(g=g, lag=1)) for x in (10.0, 20.0, 30.0) for g in (2.0, 5.0)]
         out += [('schedule_397', sit, x, dict(shape=sid)) for x in (10.0, 20.0) for sid in SHAPES_397]
+        out += [('rate_control', sit, x, dict(m_lo=RATE_REF['m_lo'])) for x in (10.0, 20.0, 30.0)]
     return out
 
 
@@ -683,7 +693,14 @@ def run_part():
     RIBMAP.update(ribmap)
     who, load = assign_parts(unit_weights(jobs, S), ARGS.parts)
     mine = [j for j in jobs if who[unit_key(j)] == ARGS.part]
-    if SELECTED:
+    if ARGS.arm_cells:
+        want = [tuple(w.split(':')) for w in ARGS.arm_cells.split(',')]
+        mine = [j for j in jobs if j[0] == 'arm' and any(j[2][0] == a and j[2][1] == sit and (not sh or j[2][3].get('shape') == sh) for a, sit, sh in want)]
+        if not mine:
+            raise SystemExit(f'--arm-cells {ARGS.arm_cells}: no arm job matches')
+        load = {ARGS.part: 3.0 * len(mine)}
+        print(f'392c arm rerun: {len(mine)} arm cells {[j[2][:3] + (j[2][3],) for j in mine]}', flush=True)
+    elif SELECTED:
         mine = [j for j in jobs if j[0] == 'point' and j[2][1] == REF_X and j[2][2] == REF_LEVY]
         print(f'342c selected point: {len(mine)} point jobs, effects {SELECTED["effects"]}', flush=True)
     if ARGS.repro:
@@ -784,6 +801,7 @@ def run_part():
     wcsv(out / 'shortfall_fan.csv', ['run', 'brief', 'commit', 'situation', 'x', 'levy', 'year', 'series', 'p10', 'p25', 'p50', 'p75', 'p90', 'p95'], sfrows)
     wcsv(out / 'paths.csv', PATH_HDR, pathrows)
     json.dump([r[2] for r in res if r[0] == 'cube' and r[2] is not None], open(out / 'cube_cells.json', 'w'))
+    json.dump([row for r in res if r[0] == 'arm' and r[2] is not None for row in r[2]], open(out / 'arm_rows.json', 'w'), default=str)
     json.dump(dict(part=ARGS.part, parts=ARGS.parts, jobs=len(mine), weight=load[ARGS.part], wall_s=round(time.time() - t0), grid=head, identities=idents, direct=direct, failed=failed, skipped=rib, point_n=POINT_N, grid_n=S['grid_n'], chunk=CHUNK,
                    xs=list(S['xs']), levies=list(S['levies'])), open(out / 'part.json', 'w'), indent=1, sort_keys=True, default=str)
     print(f'part {ARGS.part} written: {len(byc)} cases, {len([r for r in res if r[0] == "ribbon"])} ribbon cells, {len([r for r in res if r[0] == "cube"])} cube cells, {time.time() - t0:.0f} s', flush=True)
@@ -791,6 +809,8 @@ def run_part():
         print('FAILED cells (reported, not hidden):', failed, flush=True)
     if SELECTED:
         finalize_selected(out, head, fin, S['grid_n'])
+        return
+    if ARGS.arm_cells:
         return
     if ARGS.parts == 1:
         finalize([out], out)
@@ -872,6 +892,7 @@ def finalize(dirs, out):
     fin = not DRY
     fan, m17, m2, flo, cube, frag = [], [], [], [], [], []
     comp, sfan, pth = [], [], []
+    arm_rows = []
     hdr = {}
     for d in dirs:
         d = Path(d)
@@ -881,6 +902,7 @@ def finalize(dirs, out):
                 hdr[name] = h
             bucket += body
         cube += json.load(open(d / 'cube_cells.json'))
+        arm_rows += json.load(open(d / 'arm_rows.json')) if (d / 'arm_rows.json').exists() else []
         frag += sorted((d / 'frag').glob('*/ribbons.csv'))
     # a part with no case gives an empty file; the order is the single run's: situation, x, levy, then the writer's own order within a case (a stable sort)
     key = lambda cols: (lambda r: (r[cols[0]], float(r[cols[1]]), r[cols[2]]))
@@ -888,6 +910,11 @@ def finalize(dirs, out):
     for path, name, rows, cols in held:
         rows.sort(key=key(cols))
         wcsv(path, hdr[name], rows)
+    if S.get('suite') == 'run9':                                                                                              # 392c: one row a seed of each arm cell, in the plan's order
+        order = {(a[0], a[1], a[2], json.dumps(a[3], sort_keys=True)): i for i, a in enumerate(arms9(S))}
+        arm_rows.sort(key=lambda r: (order[(r['arm'], r['sit'], r['x'], json.dumps({k: r[k] for k in ARM_KEYS[r['arm']]}, sort_keys=True))], r['seed']))
+        cols = ['arm', 'sit', 'x', 'levy', 'seed'] + sorted({k for r in arm_rows for k in r} - {'arm', 'sit', 'x', 'levy', 'seed'})
+        wcsv(out / 'arms.csv', cols, [[r.get(c, '') for c in cols] for r in arm_rows])
     head = {}
     idents, direct, failed, rib = {}, {}, {}, []
     for p in parts:
@@ -932,7 +959,7 @@ def finalize(dirs, out):
     bad_ident = {k: v for k, v in idents.items() if isinstance(v, str) or any(v[m] > 1e-6 for m in v)}
     json.dump(dict(META, mode=ARGS.mode, horizon=H, x={s_: REF_X for s_ in SITS}, paths=parts[0]['point_n'], grid_paths=grid_n, chunk=parts[0]['chunk'], seeds=list(SEEDS), done_years=list(DONE_YEARS), point=ref, grid=dict(sorted(head.items())),
                    reference=dict(x=REF_X, levy=REF_LEVY), accepted_limits=ACCEPTED_LIMITS, xs=list(xs), levies=list(levies), failed=failed, effect_levers_without_both_signs=lost), open(out / 'headline.json', 'w'), indent=1, sort_keys=True)
-    files = ('point.json', 'point_record.json', 'fan.csv', 'ribbons.csv', 'cube.csv', 'levers.csv', 'm17.csv', 'm2_reading.csv', 'flows.csv', 'completion.csv', 'shortfall_fan.csv', 'paths.csv', 'headline.json')
+    files = (('arms.csv',) if S.get('suite') == 'run9' else ()) + ('point.json', 'point_record.json', 'fan.csv', 'ribbons.csv', 'cube.csv', 'levers.csv', 'm17.csv', 'm2_reading.csv', 'flows.csv', 'completion.csv', 'shortfall_fan.csv', 'paths.csv', 'headline.json')
     got = fr.read(out, ('point.json', 'fan.csv', 'ribbons.csv', 'cube.csv', 'levers.csv'))
     got2 = fr.read(second, ('point.json',))
     readback = {nm: sum(1 for _ in csv.DictReader(open(out / nm, encoding='utf-8'))) for nm in ('m17.csv', 'm2_reading.csv', 'flows.csv', 'completion.csv', 'shortfall_fan.csv', 'paths.csv')}
@@ -948,7 +975,7 @@ def finalize(dirs, out):
     axes_ok = all({'x', 'levy'} <= set(csv.DictReader(open(out / nm, encoding='utf-8')).fieldnames) for nm in ('fan.csv', 'ribbons.csv', 'cube.csv'))
     ok_direct = all(v < 1e-6 for dd in direct.values() for v in dd.values()) if DRY else None
     cases_expected = len(SITS) * len(xs) * len(levies)
-    acceptance = dict(parts=n, cases_expected=cases_expected, cases_found=len(head), flow_identities_failed=bad_ident, flow_identity_cases=len(idents), second_point_read_back=bool(got2['point.json']['coordinates']), contract_files_read_back=sorted(got),
+    acceptance = dict(parts=n, cases_expected=cases_expected, cases_found=len(head), **({'arm_rows_expected': len(SEEDS) * len(arms9(S)), 'arm_rows_found': len(arm_rows)} if S.get('suite') == 'run9' else {}), flow_identities_failed=bad_ident, flow_identity_cases=len(idents), second_point_read_back=bool(got2['point.json']['coordinates']), contract_files_read_back=sorted(got),
                       extra_files_rows=readback, identities=idents, axes_x_and_levy_in_fan_ribbons_cube=axes_ok, paths_csv_matches_headline_axes=paths_ok, ribbon_share_columns_read_back=shares_ok, ribbon_rows_read_back=len(rib_rows), dry_equals_direct_max_abs_diff=direct if DRY else 'not run in the full mode', dry_equals_direct=ok_direct)
     info = dict(META, mode=ARGS.mode, parts=n, part_jobs=[p['jobs'] for p in sorted(parts, key=lambda p: p['part'])], part_wall_s=[p['wall_s'] for p in sorted(parts, key=lambda p: p['part'])], jobs=sum(p['jobs'] for p in parts),
                 rows={nm: len(v) for nm, v in got.items() if nm != 'point.json'}, acceptance=acceptance, gaps={k: not v for k, v in GAPS.items()}, skipped=sorted({r['lever'] for r in rib}), sha256={f: hashlib.sha256((out / f).read_bytes()).hexdigest() for f in files},

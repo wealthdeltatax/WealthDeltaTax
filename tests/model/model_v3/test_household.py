@@ -99,3 +99,18 @@ def test_apply_payment_adds_the_lien_to_debt_and_caps_a_payment_above_non_pensio
     q1, _, unpaid = hh.apply_payment(q, 5.0)                                                  # above the 3.0 held: capped, reported, not raised, pension untouched
     assert q1['financial'][0] == 0.0 and unpaid[0] == 2.0 and q1['pension'][0] == 20.0
     assert hh.apply_payment(q, 3.0 + 1e-13)[2][0] == 0.0                                      # within 1e-12 of the holding is not a shortfall
+
+
+def test_the_closure_check_tolerates_rounding_at_1e_8_relative_and_still_raises_at_1e_6(monkeypatch):   # 392c
+    real = hh.apply_payment
+
+    def off_by(rel):
+        def f(q, T, w):
+            q, share, unpaid = real(q, T, w)
+            return dict(q, cash=q['cash'] + rel * 54.0), share, unpaid                              # dNW is 54 in the worked household: the gap is rel of it
+        return f
+    monkeypatch.setattr(hh, 'apply_payment', off_by(5e-9))
+    STEP('A')                                                                                      # under 1e-8 relative: rounding, passes
+    monkeypatch.setattr(hh, 'apply_payment', off_by(1e-6))
+    with pytest.raises(ValueError, match='does not close'):
+        STEP('A')

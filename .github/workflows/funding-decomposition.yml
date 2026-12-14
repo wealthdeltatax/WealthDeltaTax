@@ -1,7 +1,7 @@
 # 398c S1: what funds the replaced taxes, by decade (results/funding-decomposition/). A study run: starts by dispatch or a [run] commit; [smoke] (and not [run]) runs one job at smoke size (50 paths, 30 years).
 # A push runs situations a and b x pace x 5, 10, 30 (6 jobs; levy N1, 1,000 paths, 300 years); a dispatch takes one of each.
-name: funding decomposition (398c)
-run-name: ${{ inputs.by || 'code' }} 398c funding decomposition ${{ inputs.stage || 'a and b' }} x ${{ inputs.x || '5, 10, 30' }}
+name: 398c funding decomposition
+run-name: 398c ${{ inputs.by || 'code' }} funding decomposition ${{ inputs.stage || 'a and b' }} x ${{ inputs.x || '5, 10, 30' }}
 on:
   push:
     branches: ['code/398-*']

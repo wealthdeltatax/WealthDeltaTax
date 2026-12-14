@@ -1,7 +1,7 @@
 # 315c: decile-specific incidence of income tax, NICs and VAT, and the visible-majority benchmark (results/decile-incidence/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
 # A head commit message with [smoke] as well runs the driver on two cells and 20 paths (a check that it runs; not the study). Read a finished run with .github/workflows/read.yml (291c) or the log (decode_read.py).
-name: decile incidence study (315c)
-run-name: ${{ inputs.by || 'code' }} 315c decile incidence study
+name: 315c decile incidence study
+run-name: 315c ${{ inputs.by || 'code' }} decile incidence study
 on:
   push:
     branches: ['code/315-*']

@@ -1,6 +1,6 @@
 # 296c: the beneficiary bloc of 268c's council case (results/beneficiary-bloc/). A study run: starts by dispatch or a [run] commit.
-name: beneficiary-bloc study (296c)
-run-name: ${{ inputs.by || 'code' }} 296c beneficiary-bloc study
+name: 296c beneficiary-bloc study
+run-name: 296c ${{ inputs.by || 'code' }} beneficiary-bloc study
 on:
   push:
     branches: ['code/296-*']

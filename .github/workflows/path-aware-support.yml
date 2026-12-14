@@ -1,6 +1,6 @@
 # 303c: the bloc (M16) and the transition burden (M17) along a descending threshold (results/path-aware-support/). A study run: starts by dispatch or a [run] commit.
-name: path-aware-support study (303c)
-run-name: ${{ inputs.by || 'code' }} 303c path-aware-support study
+name: 303c path-aware-support study
+run-name: 303c ${{ inputs.by || 'code' }} path-aware-support study
 on:
   push:
     branches: ['code/303-*']

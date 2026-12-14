@@ -1,8 +1,8 @@
 # 269c: a re-entry valve (results/reentry-valve/valve.py, importing the 256c driver): V1 (last retired tax), V2 (cheapest first), V3 (phase two, VAT first) at r 0.25 and 0.5 on the passive rule, and G1 alone and with V1, at the corrected reinvestment shares (1.1% and 2.1%),
 # scenarios none and A1 to A4; stage 1 at 200 paths (x 3, 4 and 5, 6), stage 2 at 1,000 paths (x 4 and 6). A study run, not a check: it starts on a push to the brief's branch that changes the driver or the tables, or by hand; never on a pull request or on main.
 # About 20 to 60 minutes on a hosted 4-core runner. The outputs are uploaded as one artifact.
-name: reentry-valve study (269c)
-run-name: ${{ inputs.by || 'code' }} 269c reentry-valve study
+name: 269c reentry-valve study
+run-name: 269c ${{ inputs.by || 'code' }} reentry-valve study
 # 275c: a push starts this run only when the head commit message contains [run]; a push without it starts nothing. Otherwise start it by hand (workflow_dispatch). One study run per brief: AGENTS.md, Runs.
 on:
   push:

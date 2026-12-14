@@ -1,6 +1,6 @@
 # 374c S1: the interactive explorer, a design note
 
-> **S2 update (2026-12-13):** the author accepted this design and ruled on its six questions (see the brief). The mock became the page `explorer.html`, built by `explorer.py`; the mock files named below no longer exist. The text below is the S1 note as it was ruled on.
+> **S2 update (2026-12-13):** the author accepted this design and ruled on its six questions (see the brief). The mock became the page `explorer.html`, built by `explorer.py`; the mock files named below no longer exist. S3 added the 397c schedule study behind the study switch (182 computed cells and one that did not converge, listed and not drawn; its own lever columns: scored as built or matched to M2, curve, anchor, ceiling, steepness, end threshold). The text below is the S1 note as it was ruled on.
 
 Nothing is chosen for the author. The mock (`explorer-mock.html`, built by `explorer_mock.py`) is the design on real data; this note says what it shows, where the data comes from, and what is left to rule. S1 stops here for the author.
 

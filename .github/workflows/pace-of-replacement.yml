@@ -1,6 +1,6 @@
 # 306c: what sets the pace of replacement (results/pace-of-replacement/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
-name: pace-of-replacement study (306c)
-run-name: ${{ inputs.by || 'code' }} 306c pace-of-replacement study
+name: 306c pace-of-replacement study
+run-name: 306c ${{ inputs.by || 'code' }} pace-of-replacement study
 on:
   push:
     branches: ['code/306-*']

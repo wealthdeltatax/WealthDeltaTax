@@ -1,7 +1,7 @@
 # 391c S2: a fund-size cap (0.5, 1, 2, 3, 5 x GDP) in the council's rule, beside the uncapped and the unreactive cells (results/fund-cap-council/). A study run: starts by dispatch or a [run] commit; [smoke] (and not [run]) runs one job at smoke size (50 paths, 30 years).
 # A job is one situation and one pace x: 12 settings (unreactive and proactive x six caps), levy N1, 1,000 paths, 300 years. A dispatch takes the situations and paces it names.
-name: fund-cap-council study (391c)
-run-name: ${{ inputs.by || 'code' }} 391c fund-cap-council ${{ inputs.stage || 'a and b' }} x ${{ inputs.x || '10, 20' }}
+name: 391c fund-cap-council study
+run-name: 391c ${{ inputs.by || 'code' }} fund-cap-council ${{ inputs.stage || 'a and b' }} x ${{ inputs.x || '10, 20' }}
 on:
   push:
     branches: ['code/391-*']

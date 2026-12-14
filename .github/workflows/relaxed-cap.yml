@@ -1,8 +1,8 @@
 # 294c: relax the burden cap (results/relaxed-cap/). A study run: a push to the brief's branch whose head commit message contains [run], or by hand.
 # Stage 1: the early check against 286c (stops the run on a miss), then the reshaped-schedule grid (tau_m x tau_0 x ratio x k_ln, plus the probe) at 200 paths, both situations, then the tables.
 # Stage 2 (a push whose head commit message contains [run2]): the ceiling search, the break probe and the target solves at 200 paths, then the pace at the solved schedules at 1,000 paths by three seeds (the 294c S2 run).
-name: relaxed-cap study (294c)
-run-name: ${{ inputs.by || 'code' }} 294c relaxed-cap study
+name: 294c relaxed-cap study
+run-name: 294c ${{ inputs.by || 'code' }} relaxed-cap study
 on:
   push:
     branches: ['code/294-*']

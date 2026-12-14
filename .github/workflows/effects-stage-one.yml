@@ -1,6 +1,6 @@
 # 311c: economic effect scenarios, stage one (results/effects-stage-one/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
-name: effects-stage-one study (311c)
-run-name: ${{ inputs.by || 'code' }} 311c effects-stage-one study
+name: 311c effects-stage-one study
+run-name: 311c ${{ inputs.by || 'code' }} effects-stage-one study
 on:
   push:
     branches: ['code/311-*']

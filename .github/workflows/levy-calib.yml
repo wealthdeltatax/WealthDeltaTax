@@ -1,6 +1,6 @@
 # 284c S0: the calibration read of v2's corporate levy (results/corporate-levy/calib_284c.py). Template: project/github/study-caller.yml.template.
-name: levy-calib study (284c)
-run-name: ${{ inputs.by || 'code' }} 284c levy-calib study
+name: 284c levy-calib study
+run-name: 284c ${{ inputs.by || 'code' }} levy-calib study
 on:
   workflow_dispatch:
     inputs:

@@ -1,8 +1,8 @@
 # 251c: the two headline cases (50% and 85% of the yield reinvested, s = 0 as the reference) at 1,000 paths and three seeds (results/headline-cases/run.py). A study run, not a check: it starts on a push to the brief's branch
 # that changes the driver or the tables, or by hand; never on a pull request or on main. About 117 points of about 8 s on one core (about 15 to 25 minutes on a hosted 4-core runner), plus the growth solve and the rate trace.
 # The outputs are uploaded as one artifact (the per-path files are large and are not committed).
-name: headline-cases study (251c)
-run-name: ${{ inputs.by || 'code' }} 251c headline-cases study
+name: 251c headline-cases study
+run-name: 251c ${{ inputs.by || 'code' }} headline-cases study
 # 275c: a push starts this run only when the head commit message contains [run]; a push without it starts nothing. Otherwise start it by hand (workflow_dispatch). One study run per brief: AGENTS.md, Runs.
 on:
   push:

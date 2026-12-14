@@ -1,7 +1,7 @@
 # 295c: the 268c council over 100 and 300 years and what a 300-year run costs (results/horizon/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
 # Read a finished run with .github/workflows/read.yml (291c).
-name: horizon study (295c)
-run-name: ${{ inputs.by || 'code' }} 295c horizon study
+name: 295c horizon study
+run-name: 295c ${{ inputs.by || 'code' }} horizon study
 on:
   push:
     branches: ['code/295-*']
