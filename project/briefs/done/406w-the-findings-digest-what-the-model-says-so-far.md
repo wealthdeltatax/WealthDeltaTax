@@ -1,6 +1,6 @@
 # 406: The findings digest: what the model says so far, from the reports on main
 
-- **Status:** ready
+- **Status:** done; S1 PR 197 merged 2026-12-13; S2 not done: closed by the author (2026-12-14) to finish open briefs first; the digest is as of 2026-12-13 (before run 9) and is brought up to date by the run 10 brief
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2
@@ -45,7 +45,7 @@ After S1, 400c S1 (finish the search design once 399c S2 has merged), then S2 of
 - **Gotchas:** the number check matches tokens in the named file, not their meaning; it does not check the wording of a claim.
 - **Resume:** none.
 - **Not run:** no study, no test suite; `standard-checks` on the pull request is started, not read.
-- **State:** S1 pushed on `write/406-findings-digest`.
+- **State:** done (S2 deferred)
 <!-- progress:end -->
 
 ### Change report (S1)

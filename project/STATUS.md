@@ -11,7 +11,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 374c (The interactive scenario explorer) |  |
-| Agent 3 | 400c (Searching the council rule parameters for…) | 406w |
+| Agent 3 | 400c (Searching the council rule parameters for…) |  |
 | Agent 4 | free |  |
 | Agent 5 | 407c (Fewer merge conflicts) |  |
 | Agent 6 | 399c (The multi-instrument proactive council) |  |
@@ -25,6 +25,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-14: 406w closed with S1 (digest as of 2026-12-13; S2 deferred to the run 10 brief).
 - 2026-12-14: 392c retired (run 9 read, 456 of 456 arm rows after the tolerance rerun; the council ends the breach to x 70); PRs 211 (374c S3), 213 (392c) and 212 (naming) merged.
 - 2026-12-14: PRs 204, 206, 207, 208 merged; 404c retired (axes identical on the new pack lines); run 9 ran green (run 49184342133, report on PR 205), council ends the breach in all 14 cells; household closure tolerance ruled (1e-8).
 - 2026-12-13 (night): 374c S1 explorer design merged (PR 203) and ruled by the author (parallel coordinates, computed cells only); S2 starts.
