@@ -1,8 +1,8 @@
 # 260c: how long until all nine taxes are replaced, and the relaxed schedule sweep (results/nine-taxes/run.py): stage A the 217c schedule at 1,000 paths and three seeds, stage B the schedule sweep at 200 paths, stage C the inverse winners at 1,000 paths,
 # stage D the feasibility map and the named schedules under the M2 cap at 2 to 8. A study run, not a check: it starts on a push to the brief's branch that changes the driver or the tables, or by hand; never on a pull request or on main.
 # About 40 to 70 minutes on a hosted 4-core runner. The outputs are uploaded as one artifact (the per-path file is large and is not committed).
-name: nine-taxes study (260c)
-run-name: ${{ inputs.by || 'code' }} 260c nine-taxes study
+name: 260c nine-taxes study
+run-name: 260c ${{ inputs.by || 'code' }} nine-taxes study
 # 275c: a push starts this run only when the head commit message contains [run]; a push without it starts nothing. Otherwise start it by hand (workflow_dispatch). One study run per brief: AGENTS.md, Runs.
 on:
   push:

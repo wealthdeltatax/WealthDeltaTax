@@ -1,7 +1,7 @@
 # 341c: wealth growth anchored to the evidence rate (results/line-anchor/). A study run: starts by dispatch or a [run] commit.
 # Stages: decompose (S1, read-only: where the arm's aggregate growth comes from), anchored (the same walk under external), study (S3: arm against external, persons against cohort, 300 years). A head commit with [smoke] (and not [run]) runs it at smoke size (40 paths): a check of the driver, not the study.
-name: line-anchor study (341c)
-run-name: ${{ inputs.by || 'code' }} 341c line-anchor ${{ inputs.stage || 'anchored+study' }}
+name: 341c line-anchor study
+run-name: 341c ${{ inputs.by || 'code' }} line-anchor ${{ inputs.stage || 'anchored+study' }}
 on:
   push:
     branches: ['code/341-*']

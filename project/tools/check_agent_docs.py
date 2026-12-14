@@ -32,7 +32,7 @@ import build_lane_plan  # noqa: E402  (brief 184c: the open briefs' header lines
 
 SCAN = ("AGENTS.md", "project/START_HERE.md", "project/agents/*.md", ".claude/skills/*/SKILL.md")
 ROLES = "guru|code|research|web|write|author|openai"
-RUN_NAME = re.compile(r"^run-name:\s*(?:\$\{\{\s*inputs\.by\s*\|\|\s*'(?:%s)'\s*\}\}|(?:%s))\s" % (ROLES, ROLES), re.M)
+RUN_NAME = re.compile(r"^run-name:\s*(?:(?:\d{3}[a-z]|\$\{\{\s*inputs\.brief\s*\}\})\s+)?(?:\$\{\{\s*inputs\.by\s*\|\|\s*'(?:%s)'\s*\}\}|(?:%s))\s" % (ROLES, ROLES), re.M)   # 2026-12-14: the brief number may come first
 EXTS = (".md", ".py", ".toml", ".json", ".yml", ".yaml", ".html", ".bib", ".skill", ".qmd")
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 TICK = re.compile(r"`([^`\s]+)`")

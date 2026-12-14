@@ -1,7 +1,7 @@
 # 299c: the phased design (results/phased-design/). A study run: starts by dispatch or a [run] commit. A push runs the stages named in the matrix default below in parallel; a dispatch takes one stage (smoke, core, crash, oat, seed, support)
 # and the paths; --part k/n splits a stage across jobs.
-name: phased-design study (299c)
-run-name: ${{ inputs.by || 'code' }} 299c phased-design ${{ inputs.stage || 'core crash oat seed support' }}
+name: 299c phased-design study
+run-name: 299c ${{ inputs.by || 'code' }} phased-design ${{ inputs.stage || 'core crash oat seed support' }}
 on:
   push:
     branches: ['code/299-*']

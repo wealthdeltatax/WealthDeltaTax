@@ -2,7 +2,7 @@
 #   gh workflow run read.yml --ref main -f run_id=ID -f artifact=NAME -f files="a.csv b.csv" -f brief=NNNc
 # then `gh run view <read run id> --log > read.log` and `python -I project/tools/decode_read.py read.log OUTDIR`.
 name: read a run
-run-name: ${{ inputs.by || 'code' }} ${{ inputs.brief }} read
+run-name: ${{ inputs.brief }} ${{ inputs.by || 'code' }} read
 on:
   workflow_dispatch:
     inputs:

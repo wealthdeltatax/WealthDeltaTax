@@ -1,7 +1,7 @@
 # 338c: what the line_growth lever does to the council runs (results/line-growth/). A study run: starts by dispatch or a [run] commit.
 # One job: both situations, persons and cohort.
-name: line-growth study (338c)
-run-name: ${{ inputs.by || 'code' }} 338c line-growth
+name: 338c line-growth study
+run-name: 338c ${{ inputs.by || 'code' }} line-growth
 on:
   push:
     branches: ['code/338c-*']

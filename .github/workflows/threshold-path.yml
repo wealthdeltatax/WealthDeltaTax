@@ -1,6 +1,6 @@
 # 298c: a threshold that descends over time (results/threshold-path/). A study run: starts by dispatch or a [run] commit.
-name: threshold-path study (298c)
-run-name: ${{ inputs.by || 'code' }} 298c threshold-path study
+name: 298c threshold-path study
+run-name: 298c ${{ inputs.by || 'code' }} threshold-path study
 on:
   push:
     branches: ['code/298-*']

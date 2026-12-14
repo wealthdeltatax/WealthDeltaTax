@@ -1,8 +1,8 @@
 # 262c: settle the pension-secured lien in cash each year (results/settlement/run.py): stage A the lien measured and the f = 1 counterfactual (200 paths), stage B the boundary at f of 0 and 1 (1,000 paths, three seeds, the 251c x grid),
 # stage C the middle designs only if the f = 1 boundary clears the f = 0 interval. A study run, not a check: it starts on a push to the brief's branch that changes the driver or the tables, or by hand; never on a pull request or on main.
 # About 20 to 40 minutes on a hosted 4-core runner. The outputs are uploaded as one artifact (the per-path file is large and is not committed).
-name: settlement study (262c)
-run-name: ${{ inputs.by || 'code' }} 262c settlement study
+name: 262c settlement study
+run-name: 262c ${{ inputs.by || 'code' }} settlement study
 # 275c: a push starts this run only when the head commit message contains [run]; a push without it starts nothing. Otherwise start it by hand (workflow_dispatch). One study run per brief: AGENTS.md, Runs.
 on:
   push:

@@ -1,6 +1,6 @@
 # 281c: the WFR extension study (results/welfare-extension/ext.py). Copy of project/github/study-caller.yml.template.
-name: welfare-extension study (281c)
-run-name: ${{ inputs.by || 'code' }} 281c welfare-extension study
+name: 281c welfare-extension study
+run-name: 281c ${{ inputs.by || 'code' }} welfare-extension study
 on:
   push:
     branches: ['code/281-*']

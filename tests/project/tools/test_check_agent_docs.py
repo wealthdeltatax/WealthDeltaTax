@@ -89,7 +89,7 @@ def test_a_binary_research_file_without_a_reading_copy_is_a_warning_not_an_error
 
 
 def test_rule5_workflow_run_name_needs_a_role_tag(tmp_path):
-    ok = "name: x\nrun-name: ${{ inputs.by || 'code' }} 275c x study\non: push\n"
+    ok = "name: x\nrun-name: 275c ${{ inputs.by || 'code' }} x study\non: push\n"
     ok2 = "name: d\nrun-name: web deploy site\non: push\n"
     reusable = "name: r\non:\n  workflow_call:\n"
     bad = "name: b\nrun-name: build it\non: push\n"

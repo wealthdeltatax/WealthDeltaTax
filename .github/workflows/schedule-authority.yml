@@ -1,8 +1,8 @@
 # 397c: the control authority of the tax schedule (results/schedule-authority/). 4 parts; the weights and the cost are in results/schedule-authority/grid.md.
 # Starts: a push with [smoke] runs part 0 at smoke size (the identity checks at 100 paths, then 3 units at 50 paths, 30 years); [identity] runs the identity checks at the size of the study (1,000 paths);
 # [run] runs part 0 at full size (the timing run); [run-all] runs all four parts; [run-rest] parts 1 to 4 (4 is the tau_m axis beyond 1, added 2026-12-13); a dispatch runs all four, or only_part. S1 stops for the guru's approval of the grid before any full part.
-name: schedule authority (397c)
-run-name: ${{ inputs.by || 'code' }} 397c schedule authority ${{ inputs.only_part != '' && format('part {0}', inputs.only_part) || 'all parts' }}
+name: 397c schedule authority
+run-name: 397c ${{ inputs.by || 'code' }} schedule authority ${{ inputs.only_part != '' && format('part {0}', inputs.only_part) || 'all parts' }}
 on:
   push:
     branches: ['code/397-*']

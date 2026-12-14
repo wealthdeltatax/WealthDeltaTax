@@ -1,7 +1,7 @@
 # 257c: the robustness set for the corrected headline cases and the council (results/robustness/rob.py, rob_council.py): items 1, 2, 3, 5 and 6 as parallel jobs, then the tables. Item 4 (the four-field difference) was run in the session and is committed.
 # A study run, not a check: it starts on a push to the brief's branch that changes a driver, or by hand; never on a pull request or on main. Each job is about 10 to 30 minutes on a hosted 4-core runner. The outputs are uploaded as artifacts (one per item, and the tables).
-name: robustness study (257c)
-run-name: ${{ inputs.by || 'code' }} 257c robustness study
+name: 257c robustness study
+run-name: 257c ${{ inputs.by || 'code' }} robustness study
 # 275c: a push starts this run only when the head commit message contains [run]; a push without it starts nothing. Otherwise start it by hand (workflow_dispatch). One study run per brief: AGENTS.md, Runs.
 on:
   push:

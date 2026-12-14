@@ -1,6 +1,6 @@
 # 312c: a smooth pace rule, the remainder carried (results/pace-carry/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
-name: pace-carry study (312c)
-run-name: ${{ inputs.by || 'code' }} 312c pace-carry study
+name: 312c pace-carry study
+run-name: 312c ${{ inputs.by || 'code' }} pace-carry study
 on:
   push:
     branches: ['code/312-*']

@@ -1,7 +1,7 @@
 # 383c S1: why the fund stock L grows (results/fund-size/). A study run: starts by dispatch or a [run] commit; [smoke] (and not [run]) runs one job at smoke size (50 paths, 30 years, N1).
 # A push runs situations a and b x pace x 5, 10, 20, 30 (8 jobs; levies N1 to N3 in each, 1,000 paths, 300 years); a dispatch takes one of each.
-name: fund-size study (383c)
-run-name: ${{ inputs.by || 'code' }} 383c fund-size ${{ inputs.stage || 'a and b' }} x ${{ inputs.x || '5, 10, 20, 30' }}
+name: 383c fund-size study
+run-name: 383c ${{ inputs.by || 'code' }} fund-size ${{ inputs.stage || 'a and b' }} x ${{ inputs.x || '5, 10, 20, 30' }}
 on:
   push:
     branches: ['code/383-*']

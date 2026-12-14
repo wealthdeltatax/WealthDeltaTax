@@ -1,6 +1,6 @@
 # 287c: read the study run (the agent's network cannot reach the artifact store). Starts when this file changes on the branch.
-name: replaced-revenue read (287c)
-run-name: ${{ inputs.by || 'code' }} 287c replaced-revenue read
+name: 287c replaced-revenue read
+run-name: 287c ${{ inputs.by || 'code' }} replaced-revenue read
 on:
   push:
     branches: ['code/287-*']

@@ -1,7 +1,7 @@
 # 307c: the pace-rule jump and two 298c anomalies (results/pace-rule-anomalies/). A study run: starts by dispatch or a [run] commit.
 # A push runs the four stages in parallel; a dispatch takes one stage.
-name: pace-rule-anomalies study (307c)
-run-name: ${{ inputs.by || 'code' }} 307c pace-rule-anomalies ${{ inputs.stage || 'jump trace payers n60' }}
+name: 307c pace-rule-anomalies study
+run-name: 307c ${{ inputs.by || 'code' }} pace-rule-anomalies ${{ inputs.stage || 'jump trace payers n60' }}
 on:
   push:
     branches: ['code/307-*']

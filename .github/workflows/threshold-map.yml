@@ -1,8 +1,8 @@
 # 319c: the threshold map (results/threshold-map/). A study run: starts by dispatch or a [run] commit.
 # A push runs the six stages (situation a or b, group core, levy or var) in parallel; a dispatch takes one stage.
 # A head commit with [smoke] (and not [run]) runs the same six stages at smoke size (20 paths, one seed, 100 years): a check of the driver, not the study.
-name: threshold-map study (319c)
-run-name: ${{ inputs.by || 'code' }} 319c threshold-map ${{ inputs.stage || 'all six stages' }}
+name: 319c threshold-map study
+run-name: 319c ${{ inputs.by || 'code' }} threshold-map ${{ inputs.stage || 'all six stages' }}
 on:
   push:
     branches: ['code/319-*']

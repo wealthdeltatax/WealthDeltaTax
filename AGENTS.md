@@ -19,7 +19,8 @@ By path; where a task crosses a line, name one change owner and the other role a
 ## Names (275c: one scheme, role first)
 - **Branch** `<role>/<brief>-<slug>`, e.g. `code/275-naming`; from now on only. Older `brief/NNN-slug` branches keep their name; nothing merged is renamed.
 - **Commit subject** `<role>(<brief>): <what>`, e.g. `code(275c): add run-name`; outside a brief `<role>(fix): <what>`. Stage specific files; one logical change per commit.
-- **Run name** (`run-name:` on every workflow) `<role> <brief> <what> [<detail>]`, about 40 characters: `code 260c nine-taxes study`, `code standard-checks`, `guru final-run 6`. A push-triggered run has the fixed prefix in its file; a dispatch takes the input `by` (default `code`). `check_agent_docs.py` fails on a workflow without one.
+- **Run name** (`run-name:` on every workflow) `<brief> <role> <what> [<detail>]` (the brief number first, so runs and workflows group by brief; 2026-12-14), about 40 characters: `260c code nine-taxes study`, `code standard-checks`, `guru final-run 6`. A push-triggered run has the fixed prefix in its file; a dispatch takes the input `by` (default `code`). `check_agent_docs.py` fails on a workflow without one.
+- **Workflow name** (`name:`) starts with the brief number: `404c pack lines study`, not `pack lines study (404c)`; the Actions list then groups by brief. **Pull request title** `<brief> <stage>: <what>`, e.g. `392c S2: run 9 arms and report`; the pull request number is GitHub's. (author, 2026-12-14)
 - **Results** under `results/`: a lower-case slug; final runs `results/final-run/<date>-run<N>`. A run record names who pushed it.
 
 ## Modes: Manual and Automated (author, 2026-12-13)

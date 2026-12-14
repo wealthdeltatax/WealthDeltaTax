@@ -1,8 +1,8 @@
 # 255c: the headline boundary at the corrected reinvestment shares: four cases (net financial and pension, and all four classes, each at 1.1% and 2.1% a year of payer wealth over GDP) and the reference, 1,000 paths, three seeds (results/headline-corrected/run.py).
 # A study run, not a check: it starts on a push to the brief's branch that changes the driver, the shared module or the tables, or by hand; never on a pull request or on main. About 195 points of about 8 s on one core (about 20 to 40 minutes on a hosted 4-core runner), plus the calibration and the rate trace.
 # The outputs are uploaded as one artifact (the per-path files are large and are not committed).
-name: headline-corrected study (255c)
-run-name: ${{ inputs.by || 'code' }} 255c headline-corrected study
+name: 255c headline-corrected study
+run-name: 255c ${{ inputs.by || 'code' }} headline-corrected study
 # 275c: a push starts this run only when the head commit message contains [run]; a push without it starts nothing. Otherwise start it by hand (workflow_dispatch). One study run per brief: AGENTS.md, Runs.
 on:
   push:

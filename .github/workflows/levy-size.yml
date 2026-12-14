@@ -1,6 +1,6 @@
 # 284c S3: the size of the credited levy (results/corporate-levy/size_284c.py). Template: project/github/study-caller.yml.template.
-name: levy-size study (284c)
-run-name: ${{ inputs.by || 'code' }} 284c levy-size study
+name: 284c levy-size study
+run-name: 284c ${{ inputs.by || 'code' }} levy-size study
 on:
   push:
     branches: ['code/284-*']

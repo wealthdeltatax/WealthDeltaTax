@@ -1,6 +1,6 @@
 # 277c: reads the phase-two-pace study run's artifact (the agent's network cannot reach the artifact store). Starts when this file changes on the branch.
-name: phase-two-pace read (277c)
-run-name: ${{ inputs.by || 'code' }} 277c phase-two-pace read
+name: 277c phase-two-pace read
+run-name: 277c ${{ inputs.by || 'code' }} phase-two-pace read
 on:
   push:
     branches: ['code/277-*']

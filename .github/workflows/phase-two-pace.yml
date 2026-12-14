@@ -1,7 +1,7 @@
 # 277c: one-at-a-time retirement with phase two at the parallel pace (results/phase-two-pace/). A study run: a push to the brief's branch whose head commit message contains [run], or by hand.
 # One job: the early check (268c's probe rows; the run stops on a miss), then n 1 to 10 x three cases x five scenarios x two situations on 1,000 paths, then the tables. Expected under 1 hour.
-name: phase-two-pace study (277c)
-run-name: ${{ inputs.by || 'code' }} 277c phase-two-pace study
+name: 277c phase-two-pace study
+run-name: 277c ${{ inputs.by || 'code' }} phase-two-pace study
 on:
   push:
     branches: ['code/277-*']

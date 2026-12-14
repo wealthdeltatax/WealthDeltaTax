@@ -1,6 +1,6 @@
 # 351c: the 339c share_paid restated net of the fund failure (results/fund-checks/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
-name: fund-checks study (351c)
-run-name: ${{ inputs.by || 'code' }} 351c fund-checks study
+name: 351c fund-checks study
+run-name: 351c ${{ inputs.by || 'code' }} fund-checks study
 on:
   push:
     branches: ['code/351-*']

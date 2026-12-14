@@ -1,7 +1,7 @@
 # 359c part 1: the pace map under the tranche levy, x by N (results/council-scenario/pace_map_tranche.py). Starts on a push to the brief's branch whose head commit message contains [smoke] (the dry run: one row at 40 paths), [neutral] (the constant-levy check against 356c's stored rows) or [run] (the full map and the neutral check), or by dispatch.
 # Jobs: `neutral` (the driver with --net 0 against the stored pace_map.csv, x 10, situations a and b), `map` (one job per situation, seed, x and N: 1,000 paths, horizon 300, the headline levers, carry on), `tables` (builds pace-map-tranche.md and pace_map_tranche.csv).
-name: council pace map under the tranche levy (359c)
-run-name: code 359c pace-map-tranche ${{ inputs.mode || (contains(github.event.head_commit.message, '[run]') && 'full') || (contains(github.event.head_commit.message, '[neutral]') && 'neutral') || (contains(github.event.head_commit.message, '[smoke]') && 'smoke') || 'idle' }}
+name: 359c council pace map under the tranche levy
+run-name: 359c code pace-map-tranche ${{ inputs.mode || (contains(github.event.head_commit.message, '[run]') && 'full') || (contains(github.event.head_commit.message, '[neutral]') && 'neutral') || (contains(github.event.head_commit.message, '[smoke]') && 'smoke') || 'idle' }}
 on:
   push:
     branches: ['code/359-*']

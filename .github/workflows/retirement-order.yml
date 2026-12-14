@@ -1,7 +1,7 @@
 # 266c: does the order of retirement matter (results/retirement-order/ro.py, importing the 256c and 253c drivers): the model's parallel rule, five one-at-a-time orders, five pound-matched orders and two phase-two orders at both growths, 200 paths, 1,000 paths for the extreme orders, and the break-even growth runs.
 # A study run, not a check: it starts on a push to the brief's branch that changes the driver or the tables, or by hand; never on a pull request or on main. About 30 to 60 minutes on a hosted 4-core runner (the jobs are saved as they end). The outputs are uploaded as one artifact.
-name: retirement-order study (266c)
-run-name: ${{ inputs.by || 'code' }} 266c retirement-order study
+name: 266c retirement-order study
+run-name: 266c ${{ inputs.by || 'code' }} retirement-order study
 # 275c: a push starts this run only when the head commit message contains [run]; a push without it starts nothing. Otherwise start it by hand (workflow_dispatch). One study run per brief: AGENTS.md, Runs.
 on:
   push:

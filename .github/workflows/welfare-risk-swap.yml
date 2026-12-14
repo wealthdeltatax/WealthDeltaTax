@@ -1,6 +1,6 @@
 # Copy to .github/workflows/<slug>.yml. Replace 290c, welfare-risk-swap, the paths and the artifact name. One study run per brief (AGENTS.md, Runs).
-name: welfare-risk-swap study (290c)
-run-name: ${{ inputs.by || 'code' }} 290c welfare-risk-swap study
+name: 290c welfare-risk-swap study
+run-name: 290c ${{ inputs.by || 'code' }} welfare-risk-swap study
 on:
   push:
     branches: ['code/290-*']
