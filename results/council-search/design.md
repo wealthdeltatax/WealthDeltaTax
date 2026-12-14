@@ -53,6 +53,8 @@ Lean option: m = 7, 100 refinement rules, a front of 25: about 1,850 weight, 46 
 
 **The design stage** (after the screen, `screen.md`): x, end, k_ln, lag, cap, bands, ewma, path, tau_0; 256 Sobol rules and the 10 reference points, 3 parts. At the measured cell times about 7 job-hours; the screen took 2.1.
 
+**The refinement** (after the design, `design-read.md`): the non-dominated set has 3 points, so CMA-ES by the guru's ruling; 320 rules in 4 parts, about 8 job-hours (design 6.8 measured).
+
 ## The guard and the check
 - Selection never sees the fresh seeds.
 - Identity (stage `identity`, 1,000 paths, situation a, array by array on the per-path record, M1a, the fund's L and unmet): the reference schedule written out, unreactive, equals run 8's cell; the pace rule equals the 364c construction; a descending-threshold rule equals the direct 385c cell; a cap rule equals the 391c construction; the rate multiplier fixed at 1 equals the pace rule. The committed 364c and 391c numbers are printed beside, not tested: main's pack was rebased (389c) after those runs.
