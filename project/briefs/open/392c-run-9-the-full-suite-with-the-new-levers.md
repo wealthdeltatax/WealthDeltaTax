@@ -71,4 +71,5 @@ Loosen `model/model_v3/core/household.py` line 87 from 1e-9 to **1e-8 relative**
 - **Resume:** read the report; the two unscored predictions; the tolerance decision.
 - **Not run:** parts 1 to 3.
 - **State:** part 0 (run 49167219872) read; the full run (4 parts, merged) = run 49184342133 (suite run9, branch code/392-arms): read; report `results/headline/run9-report.md`
+- **S3 (2026-12-14, Manual):** tolerance loosened to 1e-8 relative with its test (`tests/model/model_v3/test_household.py`); the two missing cells rerun on Actions as run 49251464422 (`--arm-cells`, 112 s, no failed cell): b x 10 2.67%, b x 20 71.6%; report updated: 456 of 456 arm rows, prediction 14 scored (hit for a), 13 scored from the unreactive grid only (the arm rows lack the runway), the `rate_control` arm labelled as run on the old default (0.75 to the cap). PR from `code/392-s3`; standard-checks to read.
 <!-- progress:end -->
