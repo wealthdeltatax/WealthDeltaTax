@@ -78,7 +78,7 @@ CORE = [p['name'] for p in PARAMS if p['role'] == 'core']
 # the reference of the screen: run 8's schedule and threshold, 364c's base council at lag 1, x 34 (the guru: about 34 or more for the six in about 20 years on the plain schedule)
 DEFAULT = dict(council='on', x=34.0, end=150_000.0, k_ln=1.0, lag=1, path='fixed', tau_0=0.04, tau_m=0.9, family='logistic_ln', cap='off', levels=5, bands='10-30', ewma=1, dwell=0, step='off', dead=0.0, rate_control='off')
 THR_CONTROLLED = dict(path='controlled', w_start=4.0, w_low=0.5, steps=6, start=1.0, r_low=20.0, r_high=40.0, lag=0, ewma=1, dwell=0, up=True, max_passes=40)       # 386c's ladder
-RATES = {'off': None, '1': dict(m_lo=1.0, m_hi=1.0), 'cap': dict(m_lo=0.75, m_hi='cap'), '1.5': dict(m_lo=0.75, m_hi=1.5)}       # 399c; '1' (the multiplier fixed at 1) is for the identity only
+RATES = {'off': None, '1': dict(m_lo=1.0, m_hi=1.0), 'cap': dict(m_lo=1.0, m_hi='cap'), '1.5': dict(m_lo=1.0, m_hi=1.5)}       # 399c, ruled 2026-12-13: the multiplier only rises (the screen, run before the ruling, had 0.75); '1' (the multiplier fixed at 1) is for the identity only
 
 
 def rule_id(r):
@@ -207,7 +207,7 @@ def metrics(c, raw, hk, ctx0, th2):
                 run5_pct=100.0 * float((f['minrw50'] < 5.0).mean()), maxgap_p90=float(np.percentile(f['maxgap'], 90)), six_median=censored(f['six']), six_from_start_median=censored(f['six'], f['start']),
                 six_never_pct=100.0 * float(np.isnan(f['six']).mean()), six_share_y100_pct=100.0 * float(six[min(99, T - 1)].mean()), nine_median=censored(f['nine']),
                 changes_mean=float(np.mean(res['changes'])) if res else 0.0, dir_changes_mean=float(np.mean(res['direction_changes'])) if res else 0.0,
-                take_vol_pp=float(np.std(np.diff(m1a, axis=0), axis=0).mean()), L100_pct_gdp_median=float(np.median(f['L100'])),
+                take_vol_pp=float(np.std(np.diff(m1a, axis=0), axis=0).mean()), nine_never_pct=100.0 * float(np.isnan(f['nine']).mean()), payers_y100_pct=100.0 * float(np.nanmean(f['payer100'])), payers_y30_pct=100.0 * float(np.nanmean(f['payer30'])), L100_pct_gdp_median=float(np.median(f['L100'])),
                 passes=int(walk['passes']) if walk else 1, unsettled_pct=100.0 * float(walk['unsettled'].mean()) if walk else 0.0)
 
 
@@ -228,8 +228,8 @@ def job(item):
 
 
 # the score of a rule: the mean over its cells and the worst cell (the larger value, except the retired share where worse is smaller)
-SCORED = ('breach_pct', 'sev20_pct', 'persist100_pct', 'run5_pct', 'maxgap_p90', 'six_median', 'six_from_start_median', 'six_never_pct', 'six_share_y100_pct', 'nine_median', 'changes_mean', 'dir_changes_mean', 'take_vol_pp')
-LOWER_IS_WORSE = ('six_share_y100_pct',)
+SCORED = ('breach_pct', 'sev20_pct', 'persist100_pct', 'run5_pct', 'maxgap_p90', 'six_median', 'six_from_start_median', 'six_never_pct', 'six_share_y100_pct', 'nine_median', 'changes_mean', 'dir_changes_mean', 'take_vol_pp', 'nine_never_pct', 'payers_y100_pct', 'payers_y30_pct')
+LOWER_IS_WORSE = ('six_share_y100_pct', 'payers_y100_pct', 'payers_y30_pct')
 
 
 def scores(rows):
@@ -284,18 +284,22 @@ def fresh_rules():
         return [{k: parse(k, row[k]) for k in DEFAULT} for row in csv.DictReader(fh)]
 
 
+def paths_of(seed):
+    return SEARCH_N if seed == SEARCH_SEED else FRESH_N
+
+
 def plan():
     """[(rule_id, rule, seed, paths)] of this part; a rule's cells stay in one part."""
     rules = screen_rules() if ARGS.stage == 'screen' else design_rules() if ARGS.stage == 'design' else fresh_rules()
-    seeds, n = (FRESH_SEEDS, FRESH_N) if ARGS.stage == 'fresh' else ((SEARCH_SEED,), SEARCH_N)
+    seeds = (SEARCH_SEED,) + FRESH_SEEDS if ARGS.stage == 'fresh' else (SEARCH_SEED,)           # fresh: the search seed again beside the two fresh ones, so both fronts carry the same measures
     allr = list({rule_id(r): r for r in rules}.items())
     weight = lambda r: 14.0 if r['path'] == 'controlled' or r['rate_control'] != 'off' else 1.0          # 386c: a fixed-point cell takes about 14 passes
     load, mine = [0.0] * ARGS.parts, [[] for _ in range(ARGS.parts)]
     for rid, r in sorted(allr, key=lambda t: (-weight(t[1]), t[0])):
         i = min(range(ARGS.parts), key=lambda j: (load[j], j))
         mine[i].append((rid, r))
-        load[i] += weight(r) * len(CELLS) * n * len(seeds) / 1000.0
-    return mine, load, seeds, n, len(allr)
+        load[i] += weight(r) * len(CELLS) * sum(paths_of(sd) for sd in seeds) / 1000.0
+    return mine, load, seeds, len(allr)
 
 
 def wcsv(path, rows):
@@ -460,13 +464,13 @@ def main():
         rows, meta = refine()
         ident = None
     else:
-        mine, load, seeds, n, total = plan()
+        mine, load, seeds, total = plan()
         if ARGS.list:
-            print(json.dumps(dict(stage=ARGS.stage, rules=total, cells_per_rule=len(CELLS), seeds=list(seeds), paths=n, parts=ARGS.parts, part_rules=[len(m) for m in mine], part_weights=[round(v, 1) for v in load]), indent=1))
+            print(json.dumps(dict(stage=ARGS.stage, rules=total, cells_per_rule=len(CELLS), seeds=list(seeds), paths=[paths_of(sd) for sd in seeds], parts=ARGS.parts, part_rules=[len(m) for m in mine], part_weights=[round(v, 1) for v in load]), indent=1))
             return
         us = mine[ARGS.part][:2] if SMOKE else mine[ARGS.part]
-        jobs = [(rid, r, s, sc, sd, n) for rid, r in us for sd in seeds for s, sc in CELLS]
-        print(f'400c {ARGS.stage} part {ARGS.part} of {ARGS.parts}: {len(us)} rules, {len(jobs)} cells, {n} paths, horizon {hr.H}, workers {ARGS.workers}', flush=True)
+        jobs = [(rid, r, s, sc, sd, paths_of(sd)) for rid, r in us for sd in seeds for s, sc in CELLS]
+        print(f'400c {ARGS.stage} part {ARGS.part} of {ARGS.parts}: {len(us)} rules, {len(jobs)} cells, seeds {seeds}, horizon {hr.H}, workers {ARGS.workers}', flush=True)
         rows = pool(jobs)
         ident, meta = None, dict(stage=ARGS.stage, part=ARGS.part, parts=ARGS.parts)
     order = {(s, sc): i for i, (s, sc) in enumerate(CELLS)}
