@@ -1,0 +1,14 @@
+{
+ "brief": "333c",
+ "name": "T1 shock amplification -0.5",
+ "args": [
+  "--lever",
+  "effect_shock_absorb=-0.5",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

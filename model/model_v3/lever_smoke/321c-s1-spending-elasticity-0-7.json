@@ -1,0 +1,14 @@
+{
+ "brief": "321c",
+ "name": "S1 spending elasticity 0.7",
+ "args": [
+  "--lever",
+  "effect_spend_elast=0.7",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

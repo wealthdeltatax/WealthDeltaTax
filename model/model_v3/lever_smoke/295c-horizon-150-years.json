@@ -1,0 +1,8 @@
+{
+ "brief": "295c",
+ "name": "horizon 150 years",
+ "args": [
+  "--lever",
+  "horizon_years=150"
+ ]
+}

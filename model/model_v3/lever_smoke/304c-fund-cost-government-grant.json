@@ -1,0 +1,12 @@
+{
+ "brief": "304c",
+ "name": "fund cost government grant",
+ "args": [
+  "--lever",
+  "fund_cost=government",
+  "--fund",
+  "waterfall",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

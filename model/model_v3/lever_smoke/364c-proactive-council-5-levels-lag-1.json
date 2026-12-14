@@ -1,0 +1,14 @@
+{
+ "brief": "364c",
+ "name": "proactive council, 5 levels, lag 1",
+ "args": [
+  "--lever",
+  "council_control={\"levels\": 5, \"lag\": 1, \"dead\": 0.2, \"step\": 1, \"dwell\": 2, \"ewma\": 3}",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

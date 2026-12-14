@@ -1,0 +1,8 @@
+{
+ "brief": "311c",
+ "name": "E2 extra growth 0.5 point",
+ "args": [
+  "--lever",
+  "effect_growth_pts=0.5"
+ ]
+}

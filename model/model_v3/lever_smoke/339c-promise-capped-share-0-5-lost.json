@@ -1,0 +1,20 @@
+{
+ "brief": "339c",
+ "name": "promise capped share 0.5 lost",
+ "args": [
+  "--lever",
+  "promise_regime=capped",
+  "--lever",
+  "promise_cap_form=share",
+  "--lever",
+  "promise_q=0.5",
+  "--lever",
+  "promise_defer=false",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

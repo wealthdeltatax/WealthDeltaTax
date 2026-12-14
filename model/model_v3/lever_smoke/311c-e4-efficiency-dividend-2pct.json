@@ -1,0 +1,8 @@
+{
+ "brief": "311c",
+ "name": "E4 efficiency dividend 2%",
+ "args": [
+  "--lever",
+  "effect_efficiency_pct=2"
+ ]
+}

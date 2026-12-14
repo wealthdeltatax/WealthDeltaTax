@@ -1,5 +1,5 @@
 """Brief 399c: the council's third instrument, the rate multiplier (core/threshold.py `rate_control`, `rate_ladder`, `rate_start`; core/revenue.py `_scaled`), the ordering sweep (core/council.py `staggered`) and the identities
-(results/multi-instrument-council/design.md). The run-level identity (m_lo = m_hi = 1 equals the run without the control) is `lever_smoke.json`'s pair and was compared on the outputs; here the pieces."""
+(results/multi-instrument-council/design.md). The run-level identity (m_lo = m_hi = 1 equals the run without the control) is `lever_smoke/`'s pair and was compared on the outputs; here the pieces."""
 import numpy as np
 import pytest
 

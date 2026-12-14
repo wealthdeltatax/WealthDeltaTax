@@ -55,3 +55,28 @@ def test_the_budget_rows_are_sorted_and_no_total_is_stated():
 def test_the_curated_provenance_rows_are_sorted_by_parameter():
     keys = [l.split(',')[0] for l in read('model-specs/parameter-provenance-curated.csv').strip().split('\n')[1:]]
     assert keys == sorted(keys)
+
+
+def test_the_layer_table_holds_one_module_a_line_sorted():
+    block = read('tests/model/model_v3/conftest.py').split('\nLAYER = {')[1].split('\n}\n')[0].split('\n')[1:]
+    rows = [re.fullmatch(r"    '([\w/]+)': [\d.]+,", r) for r in block]
+    assert all(rows), 'one module to a line'
+    names = [m.group(1) for m in rows]
+    assert names == sorted(names)
+
+
+def test_the_lever_register_tables_are_sorted_by_lever_name():
+    sections = [s for s in read('model-specs/lever-register.md').split('\n## ') if s[:3] in ('1. ', '2. ', '3. ')]
+    assert len(sections) == 3
+    for s in sections:
+        rows = [l for l in s.split('\n') if l.startswith('|')][2:]
+        names = [r.split('|')[1].replace('`', '').strip().lower() for r in rows]
+        assert names == sorted(names), 'a new row goes at its place by name, not at the end'
+
+
+def test_each_lever_smoke_entry_is_its_own_file_named_for_its_brief():
+    assert not (ROOT / 'model/model_v3/lever_smoke.json').exists(), 'the list is the folder lever_smoke/ (407c)'
+    files = sorted((ROOT / 'model/model_v3/lever_smoke').iterdir())
+    entries = [json.loads(p.read_text(encoding='utf-8')) for p in files]
+    assert files and all(p.suffix == '.json' and set(e) == {'brief', 'name', 'args'} and p.name.startswith(e['brief'] + '-') for p, e in zip(files, entries))
+    assert len({e['name'] for e in entries}) == len(entries), 'two entries have one name'

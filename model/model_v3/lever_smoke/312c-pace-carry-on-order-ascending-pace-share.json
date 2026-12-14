@@ -1,0 +1,18 @@
+{
+ "brief": "312c",
+ "name": "pace carry on, order ascending, pace share",
+ "args": [
+  "--lever",
+  "retirement_order=ascending",
+  "--lever",
+  "retirement_pace=share",
+  "--lever",
+  "pace_carry=on",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

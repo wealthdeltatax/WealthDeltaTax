@@ -130,6 +130,7 @@ def test_n6_the_stress_path_closes_up_to_a_stated_amplitude(ctx):
     print('CK1 P3 by amplitude', {a: round(v['P3'], 2) for a, v in res.items()}, 'zero up to', top)
 
 
+@pytest.mark.equality
 @pytest.mark.slow
 def test_n7_one_chunk_is_timed_and_a_schedule_of_10000_paths_fits_the_hour(ctx):
     (_, meta), sec = R.timed(R.level1, ctx, {'S': SPEC}, rt.streams()['level1_paths'], n=R.CHUNK)

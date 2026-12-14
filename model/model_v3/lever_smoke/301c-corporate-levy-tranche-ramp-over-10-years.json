@@ -1,0 +1,18 @@
+{
+ "brief": "301c",
+ "name": "corporate levy tranche, ramp over 10 years",
+ "args": [
+  "--lever",
+  "corporate_levy=tranche",
+  "--lever",
+  "levy_phase=ramp",
+  "--lever",
+  "levy_phase_years=10",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

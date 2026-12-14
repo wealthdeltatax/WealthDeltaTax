@@ -9,7 +9,7 @@ It finds each file at its old or its new place, so the same script runs before a
 (CANDIDATES); a stage that moves a file adds nothing here unless it invents a third place.
 Checks, on one process, about two minutes:
   inputs       sha256 of the bytes of the input register (the gate hashes it) and of the legacy digest fixture
-  legacy       tests/.../test_legacy_digest.py::test_the_legacy_digest_equals_the_fixture passes
+  legacy       the model suite still carries test_legacy_digest.py::test_the_legacy_digest_equals_the_fixture, unmarked (407c: the suite runs it; not run a second time here)
   pack         build_gbr.py re-run in place gives the committed pack and levers.json byte for byte (files are restored if not).
                Their hashes are not pinned (407c, the author's ruling), so a lever or pack brief does not touch the baseline
   evaluation   a household evaluation at 20 paths for saving median and min, fund safe and market, schedule tau_0 .04, tau_m .5, k_ln .5, ratio 1:
@@ -18,9 +18,9 @@ It does not replace the suites; it is the quick alarm that a move changed a path
 A run that includes `pack` needs a full-history clone (build_gbr.py reads dates from git history): in a shallow clone it stops at once with
 "needs a full-history clone: `git fetch --unshallow origin`" (brief 211c). `--only` without pack still runs.
 """
-import argparse, hashlib, json, os, subprocess, sys, time
+import argparse, hashlib, json, os, re, subprocess, sys, time
 from pathlib import Path
-os.environ.setdefault('NPY_DISABLE_CPU_FEATURES', 'X86_V4')   # 169c: the child processes (the digest test, the pack builder) run on the one numerics path; see model/model_v3/numerics.py
+os.environ.setdefault('NPY_DISABLE_CPU_FEATURES', 'X86_V4')   # 169c: the child processes (the pack builder) run on the one numerics path; see model/model_v3/numerics.py
 
 ROOT = Path(subprocess.run(['git', 'rev-parse', '--show-toplevel'], capture_output=True, text=True).stdout.strip() or '.')
 CANDIDATES = {
@@ -62,11 +62,9 @@ def c_inputs():
 
 
 def c_legacy():
-    t = find('digest_test')
-    r = subprocess.run([sys.executable, '-m', 'pytest', '-q', '-x', '-p', 'no:cacheprovider', f'{t}::test_the_legacy_digest_equals_the_fixture'], cwd=ROOT, capture_output=True, text=True)
-    if r.returncode:
-        print(r.stdout[-1500:])
-    return {'digest_equals_fixture': r.returncode == 0}
+    """407c: the digest itself is computed once, by the model suite; this only checks that the suite still carries that test unmarked (not skipped, not moved out of the default run)."""
+    fn = re.search(r'^((?:@.*\n)*)def test_the_legacy_digest_equals_the_fixture\(', find('digest_test').read_text(encoding='utf-8'), re.M)
+    return {'model_suite_carries_the_fixture_test': bool(fn) and fn.group(1) == ''}
 
 
 def c_pack():
