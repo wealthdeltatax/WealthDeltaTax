@@ -492,3 +492,10 @@ Entry format, newest at the bottom:
 - Problem: S2 did not cover them, so two lever briefs can still conflict there.
 - Suggested lane: c
 - Status: open
+
+### The layer table and the lever register conflict when two lever briefs add a module
+- Found by: code / 407c merge test, 2026-12-14 (PRs 217, 218)
+- Where: `tests/model/model_v3/conftest.py` `LAYER` (many modules to a line); `model-specs/lever-register.md` (rows appended to a table); also `lever_smoke.json` (the entry above)
+- Problem: all three conflicted in the two-lever test; 407c's S2 did not cover them.
+- Suggested lane: c
+- Status: open

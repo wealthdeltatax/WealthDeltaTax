@@ -1,6 +1,6 @@
 # 407: Fewer merge conflicts: generated files out of branches, one item to a line, progress out of the brief
 
-- **Status:** review; the tripwire ruling and S2 pushed; S3 waits for the guru's quiet moment
+- **Status:** review; S1 and S2 merged; the merge test holds for the brief's four places and fails for three others; S3 waits for the guru
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 3
@@ -43,13 +43,14 @@ The author agreed to option 1: **stop pinning the file hashes and keep the numbe
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 (PR 208); the author's tripwire ruling (option 1); S2 (a) to (d), with `tests/project/tools/test_one_item_a_line.py`.
-- **Next:** S3, when the guru names the quiet moment; then the two-PR merge test of the acceptance criteria, progress edits included.
-- **Decisions:** `inputs.json` and `legacy_digest.json` stay pinned (the rebuild check covers neither). Lists are sorted, not only one a line: git still conflicts when two branches append at one place.
-- **Gotchas:** two new names that sort next to each other still conflict; so do two raises of one file's budget row. `runner.py` is 566 of 575 lines.
-- **Resume:** branch `code/407-hot-lines`.
-- **Not run:** the two-PR test on Actions (after S3).
-- **State:** S2 pushed (`a9e3ae51` and the report commit).
+- **Done:** S1 (PR 208), the tripwire ruling and S2 (PR 214), both merged. Merge test of 2026-12-14 on throwaway draft PRs 217 (lever `fund_floor`) and 218 (lever `shock_buffer`, with 217's commit merged in), each a new module and lever, both closed unmerged.
+- **Result, clean:** `runner.py`, `levers.json`, curated provenance csv, `architecture.md` budget rows; no generated file or tripwire baseline touched.
+- **Result, conflicts (by hand, keeping both):** `tests/model/model_v3/conftest.py` (`LAYER`, one line for many modules), `model-specs/lever-register.md` and `lever_smoke.json` (appended). So two real lever PRs do not yet merge untouched: the guru rules whether to widen S2 (`brief-suggestions.md`).
+- **Checks, started not read:** `standard-checks` 49268312268 (217, A alone), 49268313994 (218, both levers).
+- **Next:** read the two runs; delete `code/407-merge-test-a` and `-b`; S3 when the guru names the quiet moment.
+- **Not tested:** progress edits (S3); merging the levers into `main` itself (they must not reach it).
+- **Resume:** Mode: Manual. `gh run view <id> --json conclusion`.
+- **State:** waiting.
 <!-- progress:end -->
 
 ## Change report
@@ -68,3 +69,11 @@ The author agreed to option 1: **stop pinning the file hashes and keep the numbe
 - Verification: `check_agent_docs.py` and `build_lane_plan.py --check` exit 0; edited Python and JSON parse; `levers.json` loads equal to before; no tests run locally. `standard-checks` and `timing-check`: started, not read (ids in the pull request).
 - Overview sections likely needing an update: none.
 - Commit / branch: `a9e3ae51` and the report commit, `code/407-hot-lines`.
+
+## Change report (merge test, 2026-12-14)
+- Task: 407c, the acceptance test for S1 and S2. Files changed: this brief and `brief-suggestions.md`.
+- Acceptance: two lever branches merge with no conflict and green checks: **not met** (three files conflict, listed in the progress block); the four places the brief names merge clean. Green checks: not read. Tripwire with no re-pin: the baseline was not touched; its result is in the unread runs.
+- Deviations: PRs 217 and 218 were drafts, closed without merging, so the fake levers never reach `main`; "in turn" is A's commit merged into B's branch.
+- Instruction friction: none.
+- Verification: the conflict list is from `git merge`; runs 49268312268 and 49268313994 started, not read; `check_agent_docs.py` and `build_lane_plan.py --check` run locally.
+- Overview sections likely needing an update: none.
