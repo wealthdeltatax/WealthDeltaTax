@@ -40,8 +40,8 @@ A new module needs a row in `LAYER`: an import to or from a module without one f
 - **No country in code (R11, `country_errors`).** The patterns of `model-specs/country-pack.md` find nothing
   outside comments; `pack/build_gbr.py` is excepted. A country is a pack under `data/country-packs/`.
 - **Line budgets (R9, `budget_errors`, `test_budget.py`).** The `budgets` block of architecture 6.1 caps each
-  listed file and its `test_<name>.py`; `out/` stays smaller than core plus runner; the block's sums equal
-  the stated totals. Raise a budget only by editing that section, with the reason, if the brief allows it.
+  listed file and its `test_<name>.py`; `out/` stays smaller than core plus runner; no total is stated,
+  the rows are sorted by file. Raise a budget only by editing its row, if the brief allows it; the reason goes in the change report.
 - **One numerics path (`numerics.py`).** Import it before numpy; it raises if numpy came first without
   `NPY_DISABLE_CPU_FEATURES` set (value `X86_V4`; see `agent-code.md`).
 

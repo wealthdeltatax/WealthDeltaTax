@@ -36,14 +36,25 @@ from dataclasses import dataclass, replace
 
 import numpy as np
 
-from model_v3.core import base as bs, effects as ef, kernel as K, flow_rule as fr, levy as lv, threshold as ths, waterfall as wf
+from model_v3.core import base as bs
 from model_v3.core import burden as bd
+from model_v3.core import effects as ef
+from model_v3.core import flow_rule as fr
+from model_v3.core import kernel as K
+from model_v3.core import levy as lv
 from model_v3.core import pack as pk
 from model_v3.core import returns as rt
 from model_v3.core import revenue as rv
 from model_v3.core import schedule as sc
 from model_v3.core import support as U
-from model_v3.runner import arm as ab, flow_switches as fsw, fund_switches as fs, line_anchor as la, line_growth as lg, switches as sw
+from model_v3.core import threshold as ths
+from model_v3.core import waterfall as wf
+from model_v3.runner import arm as ab
+from model_v3.runner import flow_switches as fsw
+from model_v3.runner import fund_switches as fs
+from model_v3.runner import line_anchor as la
+from model_v3.runner import line_growth as lg
+from model_v3.runner import switches as sw
 from model_v3.runner.groups import GROUPS
 from model_v3.runner.pool import pmap, reps
 
@@ -73,23 +84,26 @@ class Ctx:
     exp: float
     gdp_g: float
     cache: dict
-    arm: object = 'legacy'  # 'legacy' or 'household' (arm.build: a dict names the scenario): read by core_run
-    fund: object = None     # fund_switches.setting (216c): None, every fund switch off
-    order: object = None    # fund_switches.order (276c): None, the replacement rule's parallel order
-    levy: object = None; thr: object = None; rate: object = None; gov: object = None   # gov: fund_switches.cost (304c): None, the fund pays its own running cost | levy.setting (284c): None, M1b is I-D7a every year; else {'tau'}, the credited levy | threshold.setting (298c): None, a fixed threshold
-    promise: object = None  # promise(levers) (313c): None, no coverage floor | {'cover', 'fall'}
-    rsize: object = None    # waterfall.return_size_setting(levers) (401c): None | dict(base, floor, q)
-    lbound: object = None   # waterfall.bound_setting(levers) (349c): None | 'a3' | the multiple of GDP the l A part of L* is capped at
-    runit: object = None    # waterfall.unit_setting(levers) (320c): None, A from the receipts | the percent of GDP A is tied to
-    fflow: object = None    # flow_rule.setting(levers) (396c): None, no flow ceiling | {'form', 'level', 'k'}
-    fcap: object = None     # waterfall.cap_setting(levers) (336c): None, no fund cap | {'multiple', 'use'}
-    inc: str = 'proportional'   # incidence(levers) (315c): the lever `incidence`, 'proportional' (default) or 'etb'
-    years: int = 100        # horizon(levers) (295c): the years level 1 and level 2 draw, 100 to 300
-    eff: object = None      # effects.setting(levers) (311c): None, every effect lever 0
-    regime: object = None   # waterfall.regime(levers) (339c): None (rule), or the backstop or the capped promise
-    lines: str = 'persons'  # line_growth.setting(levers) (338c): 'persons' (default, as before) or 'cohort'
-    scope: str = 'six'      # incidence_scope(levers) (354c): the lever `incidence_scope`, 'six' (default, as before) or 'nine' (the three phase-two taxes join the non-payer saving, rescaled to the household bill: needs the replacement rule)
-    anchor: object = None   # line_anchor.setting(levers) (341c): None (the arm as before) or the anchor, a fraction a year over the index
+    anchor: object = None               # line_anchor.setting(levers) (341c): None (the arm as before) or the anchor, a fraction a year over the index
+    arm: object = 'legacy'              # 'legacy' or 'household' (arm.build: a dict names the scenario): read by core_run
+    eff: object = None                  # effects.setting(levers) (311c): None, every effect lever 0
+    fcap: object = None                 # waterfall.cap_setting(levers) (336c): None, no fund cap | {'multiple', 'use'}
+    fflow: object = None                # flow_rule.setting(levers) (396c): None, no flow ceiling | {'form', 'level', 'k'}
+    fund: object = None                 # fund_switches.setting (216c): None, every fund switch off
+    gov: object = None                  # fund_switches.cost (304c): None, the fund pays its own running cost
+    inc: str = 'proportional'           # incidence(levers) (315c): the lever `incidence`, 'proportional' (default) or 'etb'
+    lbound: object = None               # waterfall.bound_setting(levers) (349c): None | 'a3' | the multiple of GDP the l A part of L* is capped at
+    levy: object = None                 # levy.setting (284c): None, M1b is I-D7a every year; else {'tau'}, the credited levy
+    lines: str = 'persons'              # line_growth.setting(levers) (338c): 'persons' (default, as before) or 'cohort'
+    order: object = None                # fund_switches.order (276c): None, the replacement rule's parallel order
+    promise: object = None              # promise(levers) (313c): None, no coverage floor | {'cover', 'fall'}
+    rate: object = None                 # threshold.rate_setting(levers) (399c): the lever `rate_control`
+    regime: object = None               # waterfall.regime(levers) (339c): None (rule), or the backstop or the capped promise
+    rsize: object = None                # waterfall.return_size_setting(levers) (401c): None | dict(base, floor, q)
+    runit: object = None                # waterfall.unit_setting(levers) (320c): None, A from the receipts | the percent of GDP A is tied to
+    scope: str = 'six'                  # incidence_scope(levers) (354c): the lever `incidence_scope`, 'six' (default, as before) or 'nine' (the three phase-two taxes join the non-payer saving, rescaled to the household bill: needs the replacement rule)
+    thr: object = None                  # threshold.setting (298c): None, a fixed threshold
+    years: int = 100                    # horizon(levers) (295c): the years level 1 and level 2 draw, 100 to 300
 
 
 @dataclass(frozen=True)
@@ -113,7 +127,26 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
     bill, income = bd.pack_deciles(pack)
     gdp_g = float(np.mean(rv.gdp_growth(pack, rt.real_series(pack)[0])))
     return Ctx(pack, reg, mp, tuple(tier1), frozenset(manifest_ids), frozenset(once), {i: float(reg[i].central) for i in ids}, rv.taxes(pack, mp['x2']['lines'], mp['parts']), bill, income,
-               one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {}, order=fs.order(levers), levy=lv.setting(levers), thr=ths.setting(levers), rate=ths.rate_setting(levers), gov=fs.cost(levers), promise=promise(levers), inc=incidence_method(levers), years=horizon(levers), eff=ef.setting(levers), fcap=wf.cap_setting(levers), fflow=fr.setting(levers), runit=wf.unit_setting(levers), lbound=wf.bound_setting(levers), rsize=wf.return_size_setting(levers), regime=wf.regime(levers), lines=lg.setting(levers), anchor=la.setting(levers), scope=incidence_scope(levers))
+               one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {},
+               anchor=la.setting(levers),
+               eff=ef.setting(levers),
+               fcap=wf.cap_setting(levers),
+               fflow=fr.setting(levers),
+               gov=fs.cost(levers),
+               inc=incidence_method(levers),
+               lbound=wf.bound_setting(levers),
+               levy=lv.setting(levers),
+               lines=lg.setting(levers),
+               order=fs.order(levers),
+               promise=promise(levers),
+               rate=ths.rate_setting(levers),
+               regime=wf.regime(levers),
+               rsize=wf.return_size_setting(levers),
+               runit=wf.unit_setting(levers),
+               scope=incidence_scope(levers),
+               thr=ths.setting(levers),
+               years=horizon(levers),
+               )
 
 
 def incidence_method(levers):
@@ -213,7 +246,7 @@ class Env:
     lam: dict
     seq: object
     key: tuple
-    arm: object = None                                                                      # base -> the run's `arm.Arm` (the layer-3.5 groups cannot import arm.py), 126c
+    arm: object = None                  # base -> the run's `arm.Arm` (the layer-3.5 groups cannot import arm.py), 126c
 
     def rng(self, name):
         h = int.from_bytes(hashlib.sha256(name.encode()).digest()[:4], 'big')
@@ -243,9 +276,9 @@ class Raw:
     c: float
     h: int
     arm: dict = None
-    order: tuple = None                                       # 354c: the taxes the incidence `inc` and r['P5'] cover, in order (the six, or the nine under incidence_scope nine)
-    scale: float = 1.0                                        # 354c: the nine's rescale factor (1.0 under `six`)
-    thr: dict = None                                          # 317c: the triggered threshold's levels k (T, P), the conditions that held a step (T, P), the passes and the paths still moving
+    order: tuple = None                 # 354c: the taxes the incidence `inc` and r['P5'] cover, in order (the six, or the nine under incidence_scope nine)
+    scale: float = 1.0                  # 354c: the nine's rescale factor (1.0 under `six`)
+    thr: dict = None                    # 317c: the triggered threshold's levels k (T, P), the conditions that held a step (T, P), the passes and the paths still moving
 
 
 def core_run(ctx, theta, spec, g, gdp_g, full=False, tweak=None):
