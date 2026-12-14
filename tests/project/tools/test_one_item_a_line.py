@@ -1,0 +1,57 @@
+"""Brief 407c: the lists that many branches add to hold one item to a line, sorted, so two added rows land in different places and merge without a conflict.
+A failure here means a new row was appended instead of put at its sorted place. Text checks only: no model import."""
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+read = lambda p: (ROOT / p).read_text(encoding='utf-8')
+RUNNER, LEVERS = 'model/model_v3/runner/runner.py', 'model/model_v3/levers.json'
+
+
+def test_the_runner_imports_one_module_a_line_sorted():
+    lines = re.findall(r'^from (model_v3\.\w+) import (.+)$', read(RUNNER), re.M)
+    assert [n for _, n in lines if ',' in n] == [], 'one module to an import line'
+    keys = [(pkg, n.split()[0]) for pkg, n in lines]
+    assert keys == sorted(keys)
+
+
+def test_the_context_has_one_setting_a_row_sorted():
+    text = read(RUNNER)
+    fields = text.split('class Ctx:')[1].split('\n\n\n@dataclass')[0]
+    optional = [l for l in fields.split('\n') if ' = ' in l.split('#')[0]]
+    assert [l for l in optional if ';' in l.split('#')[0]] == [], 'one field to a line'
+    names = [l.split(':')[0].strip() for l in optional]
+    assert names == sorted(names)
+    rows = text.split('gdp_g, {},\n', 1)[1].split('\n               )\n')[0].split('\n')
+    bad = [r for r in rows if not re.fullmatch(r' {15}\w+=[\w.]+\(levers\),', r)]
+    assert bad == [], f'one `field=setting(levers),` to a line: {bad}'
+    keys = [r.strip().split('=')[0] for r in rows]
+    assert keys == sorted(keys)
+
+
+def test_each_lever_starts_its_own_line_in_name_order_with_its_note_beside_it():
+    text = read(LEVERS)
+    body = text.split(',\n  "pack_mappings"')[0]
+    keys = re.findall(r'^  "([^"]+)":', body, re.M)
+    assert keys + ['pack_mappings'] == list(json.loads(text)), 'each top-level key starts its own line'
+    assert keys[:2] == ['schema', 'note']
+    levers = [k for k in keys[2:] if not k.endswith('_note')]
+    assert levers == sorted(levers), 'a new lever goes at its place by name, not at the end'
+    for i, k in enumerate(keys):
+        if i > 1 and k.endswith('_note'):    # after its lever, or after the last lever of its family
+            base = k[:-5]
+            assert keys[i - 1] == base if base in levers else keys[i - 1].startswith(base + '_'), k
+
+
+def test_the_budget_rows_are_sorted_and_no_total_is_stated():
+    doc = read('model-specs/architecture.md')
+    rows = doc.split('```budgets\n')[1].split('```')[0].strip().split('\n')[1:]
+    names = [re.match(r'(.*?)\s+\d+\s+\d+$', r).group(1) for r in rows]
+    assert names == sorted(names)
+    assert '**Total**' not in doc
+
+
+def test_the_curated_provenance_rows_are_sorted_by_parameter():
+    keys = [l.split(',')[0] for l in read('model-specs/parameter-provenance-curated.csv').strip().split('\n')[1:]]
+    assert keys == sorted(keys)
