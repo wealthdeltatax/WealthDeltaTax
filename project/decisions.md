@@ -2,6 +2,10 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-14 (392c retired: run 9 read)
+- **Run 9** (run 49184342133, `results/headline/run9-report.md`, 56 of 56 grid cases and 456 of 456 arm rows after the rerun at the 1e-8 closure tolerance): the proactive council (lag 1) ends the breach in every one of 14 cells to x 70 in a and b (a 0.03%, from x 20); the unreactive council breaches in 62 to 98% (a) and 41 to 96% (b) from x 20. No cell reaches a six median of 20 years (fastest a 25.3, b 22.0 at x 70). The nine under the council are slow (a 178 at x 20, 270 at x 30). The schedule curve and `k_ln` move breach far more than predicted (flat 0.1 is the largest upward move: b x 20 +28 points; `k_4` the largest downward: a x 20 -35). In b the 50-year descent beats the 200-year (predicted the reverse); the constant levy beats N3 at every new pace. Predictions: 12 hit, 3 missed, 5 missed in the council's favour, 8 and 10 half or full misses; 13 scored on the unreactive grid only; 14: the fund's return exceeds the take in a at every x (years 21 to 300).
+- **Run 9's `rate_control` arm** ran on the old rate default (0.75 to the cap); labelled, not rerun (399c ruling). **Run 10** (author): to x 100, no brief yet.
+
 ## 2026-12-14 (tripwire, naming, run 10)
 - **Tripwire (407c):** option 1 (author): the file hashes of `levers.json` and the pack are no longer pinned; the 20-path numbers and the rebuild check stay. 407c moves to agent 5.
 - **Naming (PR 212):** brief number first in workflow names, run names and PR titles; workflows with no brief start with `! `.

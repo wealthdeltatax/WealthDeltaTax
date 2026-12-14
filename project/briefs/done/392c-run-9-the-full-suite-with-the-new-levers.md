@@ -1,6 +1,6 @@
 # 392: Run 9: the full suite with the council, the threshold paths and the three failure axes
 
-- **Status:** underway; grid, 397c cell list and predictions all approved/committed: wire the arms, smoke them, dispatch part 0
+- **Status:** done; S1 PR 189, S2 PRs 199, 205 and 213 merged 2026-12-14
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3
@@ -70,6 +70,6 @@ Loosen `model/model_v3/core/household.py` line 87 from 1e-9 to **1e-8 relative**
 - **Gotchas:** prediction 13 (year-50 runway) needs a measure `summarize` does not write: not in the arm rows; read from the run's own series or add it before the full run. A new workflow file cannot be dispatched before it is on main: it starts on a `[dry]` push.
 - **Resume:** read the report; the two unscored predictions; the tolerance decision.
 - **Not run:** parts 1 to 3.
-- **State:** part 0 (run 49167219872) read; the full run (4 parts, merged) = run 49184342133 (suite run9, branch code/392-arms): read; report `results/headline/run9-report.md`
+- **State:** done
 - **S3 (2026-12-14, Manual):** tolerance loosened to 1e-8 relative with its test (`tests/model/model_v3/test_household.py`); the two missing cells rerun on Actions as run 49251464422 (`--arm-cells`, 112 s, no failed cell): b x 10 2.67%, b x 20 71.6%; report updated: 456 of 456 arm rows, prediction 14 scored (hit for a), 13 scored from the unreactive grid only (the arm rows lack the runway), the `rate_control` arm labelled as run on the old default (0.75 to the cap). PR from `code/392-s3`; standard-checks to read.
 <!-- progress:end -->
