@@ -1,4 +1,4 @@
-"""build_lane_plan.py: header parsing, errors, idempotence, --check and retiring a brief, on temp trees (brief 184c)."""
+"""build_lane_plan.py: header parsing, errors, idempotence, --check (parse and render, no comparison: 407c), --stale (the comparison) and retiring a brief, on temp trees (brief 184c)."""
 import importlib.util
 import json
 from pathlib import Path
@@ -104,8 +104,9 @@ def test_first_brief_of_each_agent_leads_its_lane_and_a_held_one_waits(tmp_path)
 
 def test_idempotent_and_check_exit_codes(tmp_path):
     root = tree(tmp_path, {"150c-a.md": brief("150c"), "151c-b.md": brief("151c", agent="3", needs="150c")})
-    assert run(root, "--check") == 1                      # the markers are empty: stale
-    assert run(root) == 0 and run(root, "--check") == 0
+    assert run(root, "--stale") == 1                      # the markers are empty: stale
+    assert run(root, "--check") == 0                      # a branch need not commit the generated files (407c)
+    assert run(root) == 0 and run(root, "--stale") == 0
     first = {p: (root / p).read_bytes() for p in ("project/lane-plan.html", "project/STATUS.md")}
     assert run(root) == 0
     assert first == {p: (root / p).read_bytes() for p in first}   # run twice, identical bytes
@@ -119,12 +120,12 @@ def test_header_edit_without_rebuild_is_red_and_changes_only_generated_parts(tmp
     run(root)
     f = root / "project/briefs/open/150c-a.md"
     f.write_text(f.read_text().replace("**Agent:** 2", "**Agent:** 3"), encoding="utf-8")
-    assert run(root, "--check") == 1
+    assert run(root, "--stale") == 1 and run(root, "--check") == 0
     before = (root / "project/lane-plan.html").read_text()
     run(root)
     after = (root / "project/lane-plan.html").read_text()
     assert before != after and before.replace('lane: "2"', 'lane: "3"').split("// lanes:start")[0] == after.split("// lanes:start")[0]
-    assert run(root, "--check") == 0
+    assert run(root, "--stale") == 0
 
 
 def test_a_retired_brief_leaves_the_plan_and_a_new_one_joins(tmp_path):
@@ -186,3 +187,18 @@ def test_asks_lines_feed_the_author_lane_note(tmp_path):
     page = "\n".join(blp.lanes_array(briefs, fixed).splitlines())
     todo = blp.todo_array(briefs, fixed)
     assert errors == [] and "decisions for 150c" in page and "pick absolute or relative" in todo and "151c" not in todo
+
+
+def test_check_still_fails_on_a_malformed_header_and_on_missing_markers(tmp_path):
+    root = tree(tmp_path, {"150c-a.md": brief("150c")})
+    f = root / "project/briefs/open/150c-a.md"
+    f.write_text(f.read_text().replace("**Agent:** 2", "**Agent:** nobody"), encoding="utf-8")
+    assert run(root, "--check") == 2                      # a content error, not a merge artefact
+    f.write_text(f.read_text().replace("**Agent:** nobody", "**Agent:** 2"), encoding="utf-8")
+    page = root / "project/lane-plan.html"
+    page.write_text(page.read_text().replace("// plan:start", "// plan-gone"), encoding="utf-8")
+    try:
+        code = run(root, "--check")
+    except SystemExit as e:
+        code = e.code if isinstance(e.code, int) else 1
+    assert code != 0

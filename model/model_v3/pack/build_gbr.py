@@ -132,26 +132,29 @@ def tail():
 REAL = 'results/current-system-comparator/inputs-real.csv'   # 389c: OBR EFO October 2026, Table A.5 over Table A.3 GDP (378c, 377r), 2025-26 outturn, National Accounts basis
 OUTTURN = {'income_tax': 'b0_income_tax', 'nics': 'b0_nics', 'vat': 'b0_vat', 'corporation_tax': 'b0_corporation_tax', 'business_rates': 'b0_business_rates', 'council_tax': 'b0_council_tax',
            'cgt': 'b0_cgt', 'iht': 'b0_iht', 'stamp_duties': 'b0_stamp_duties'}
-OUTTURN_GBP = {'stamp_property': 16.6, 'stamp_shares': 4.7}   # the two parts of stamp duties (GBP bn, 21.3 in all; inputs-real.csv b0_stamp_duties label)
+OUTTURN_GBP = {'stamp_property': 16.6, 'stamp_shares': 4.7,   # the two parts of stamp duties (GBP bn, 21.3 in all; inputs-real.csv b0_stamp_duties label)
+               'fuel_duty': 24.6}                              # 404c: EFO October 2026 Table A.5 fuel duties, GBP bn (OA-20261213-01; inputs-real.csv holds no fuel line)
+OUTTURN_REAL_GBP = {'paye': 'it_paye', 'self_assessment': 'it_sa'}   # 404c: GBP bn rows of inputs-real.csv (EFO Table A.5, income tax components)
+TOTAL_HMRC = ('income_tax', 'nics', 'vat', 'corporation_tax', 'fuel_duty', 'cgt', 'iht', 'stamp_duties')
 
 
 def receipts():
-    """389c: a line the real series gives is read from it (basis outturn, three decimals); the rest stay at the March 2023 forecast (basis forecast) and are not rebased:
-    paye and self_assessment (the real PAYE plus self assessment exceeds income tax by the -5.2 bn other adjustments, so the parts-of-parent rule could not hold), fuel_duty, total_hmrc, total_current (no real figure held)."""
-    t = sheet(REVENUE, '% GDP (cash)')
-    c = t[2].index('2025-26')
+    """404c: every 2025-26 line is the OBR EFO October 2026 outturn, National Accounts basis (Table A.5 over Table A.3 GDP, 3,070 bn), three decimals; none is a forecast.
+    389c rebased eleven lines; 404c adds paye, self_assessment and fuel_duty (GBP bn over GDP). The table's other income-tax adjustments (-5.2 bn, it_other in inputs-real.csv) are not a pack line: paye + self_assessment exceeds income_tax by them, and levers.json `parts_tol` says so for income_tax.
+    total_hmrc and total_current are the pack's own sums, not the EFO aggregates (the EFO's 1,105 bn National Accounts taxes and 1,231 bn current receipts have other contents; OA-20261213-01):
+    total_hmrc = income_tax + nics + vat + corporation_tax + fuel_duty + cgt + iht + stamp_duties (the eight HMRC heads the pack holds); total_current = total_hmrc + business_rates + council_tax."""
     real = {r['id']: r for r in csv.DictReader(open(ROOT / REAL, newline='', encoding='utf-8'))}
     gdp = float(real['gdp']['real_central'])
     value = {k: float(real[i]['real_central']) for k, i in OUTTURN.items()}
+    value.update({k: 100 * float(real[i]['gbp_bn']) / gdp for k, i in OUTTURN_REAL_GBP.items()})
     value.update({k: 100 * g / gdp for k, g in OUTTURN_GBP.items()})
-    lines = zip('income_tax paye self_assessment nics vat corporation_tax fuel_duty cgt iht stamp_duties stamp_property stamp_shares business_rates council_tax total_hmrc total_current'.split(),
-                [4, 6, 7, 8, 9, 10, 19, 20, 21, 22, 24, 25, 52, 53, 50, 57], 'abcdefghijklmnop')
-    for line, r, k in lines:
+    value = {k: round(v, 3) for k, v in value.items()}                     # each line to three decimals first: the totals are sums of the printed lines
+    value['total_hmrc'] = round(sum(value[k] for k in TOTAL_HMRC), 3)
+    value['total_current'] = round(value['total_hmrc'] + value['business_rates'] + value['council_tax'], 3)
+    lines = zip('income_tax paye self_assessment nics vat corporation_tax fuel_duty cgt iht stamp_duties stamp_property stamp_shares business_rates council_tax total_hmrc total_current'.split(), 'abcdefghijklmnop')
+    for line, k in lines:
         ids = ('I-T3' + k,) + (('I-D7b',) if line == 'corporation_tax' else ())
-        if line in value:
-            add('receipts', ids, line=line, fiscal_year='2025-26', pct_gdp=txt(round(value[line], 3)), basis='outturn')
-        else:
-            add('receipts', ids, line=line, fiscal_year='2025-26', pct_gdp=txt(round(100 * t[r - 1][c], 2)), basis='forecast')
+        add('receipts', ids, line=line, fiscal_year='2025-26', pct_gdp=txt(value[line]), basis='outturn')
 
 
 DECILE_TAXES = (('income_tax', [f'I-H9{c}' for c in 'abcdefghij']), ('nics', [f'I-H10{c}' for c in 'abcdefghij']), ('vat', [f'I-H11{c}' for c in 'abcdefghij']))
@@ -204,7 +207,7 @@ def write(name, rows):
 
 BUILT = '2026-11-21'
 NOTES = 'Pack values are as published; the model expresses them in 2025-26 prices (base_year, stage C1).'
-FROM = {'returns': ['model_v2/jst_r6.json'], 'public_expenditure': ['model_v2/jst_r6.json'], 'wealth_distribution': [WEALTH, REVENUE, HOUSING], 'wealth_tail': ['model_v2/wid_out/wid_long.csv'], 'receipts': [REVENUE, REAL],
+FROM = {'returns': ['model_v2/jst_r6.json'], 'public_expenditure': ['model_v2/jst_r6.json'], 'wealth_distribution': [WEALTH, REVENUE, HOUSING], 'wealth_tail': ['model_v2/wid_out/wid_long.csv'], 'receipts': [REAL],
         'household_incidence': [ETB], 'cell_weights': [CELLS], 'band_composition': [COMP], 'decile_composition': [DECILES]}   # dataset -> the repo file it is read from; a dataset with no source file carries the build date
 
 
@@ -257,8 +260,7 @@ def main():
                                    'decile_composition.csv (brief 115c, pack_version 3) is read from the held derived file `docs/model-v3/kernel-wiring/decile_composition.csv` (112r): the shares of each decile\'s net wealth by class, WAS Round 8 Table 2.2, April 2020 to March 2022, two decimals as held, '
                                    'negative shares included (D1 holds net debt in property and net financial wealth: property -4.72, net financial -104.92, physical 169.46, pension 40.18). Each decile sums to 100 within rounding. '
                                    'receipts.csv (brief 389c, pack_version 3 unchanged) holds each line once, with its own basis. Eleven lines (income_tax, nics, vat, corporation_tax, business_rates, council_tax, cgt, iht, stamp_duties, stamp_property, stamp_shares) are the 2025-26 OUTTURN of the OBR Economic and fiscal outlook October 2026, Table A.5 receipts over Table A.3 nominal GDP (GBP 3,070bn), National Accounts basis, read from `results/current-system-comparator/inputs-real.csv` (378c, from note OA-20261212-03), three decimals; stamp_property and stamp_shares are 16.6 and 4.7 GBP bn over GDP. The nine taxes sum to 30.958% of GDP (31.46 before) and the six of phase 1 to 7.701 (8.11 before). '
-                                   'Five lines are NOT rebased and stay at the March 2023 forecast (IFS Revenue composition, % GDP cash): paye and self_assessment (the real PAYE 280.5 plus self assessment 54.1 exceeds income tax 329.4 by the other adjustments, -5.2, so the parts-of-parent rule could not hold), fuel_duty, total_hmrc and total_current (no real figure is held): flagged for research. '
-                                   'The six are the National Accounts figures, not the cash series (8.110): the guru confirms before S2.\n\n'
+                                   '404c: the five lines 389c left at the March 2023 forecast are now the same outturn: paye 280.5, self_assessment 54.1 and fuel_duty 24.6 GBP bn over GDP, The table\'s other income-tax adjustments (-5.2 GBP bn, -0.169 points) are not a pack line: paye + self_assessment exceeds income_tax by them (0.173), and the parts rule carries that as a stated tolerance for income_tax only (0.175). total_hmrc and total_current are the pack\'s own sums (the eight HMRC heads income_tax, nics, vat, corporation_tax, fuel_duty, cgt, iht, stamp_duties; and that plus business_rates and council_tax), not the EFO aggregates (1,105 and 1,231 GBP bn, which have other contents). No 2025-26 line is a forecast.\n\n'
                                    'D10b and the Rich List tiers take the D10 mix: an assumption, stated in the `basis` of the D10 rows (the survey misses business wealth).\n', encoding='utf-8')
     p = ROOT / 'model' / 'model_v3' / 'levers.json'
     text, lev = p.read_text(encoding='utf-8'), json.loads(p.read_text(encoding='utf-8'))

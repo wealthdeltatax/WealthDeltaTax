@@ -1,0 +1,49 @@
+# 407c: after a merge to main that changes a parameter file, the provenance generator's input or the curated or ranking csv, regenerate model-specs/parameter-provenance.csv and .md (branches no longer commit them).
+# Same pattern as lane-plan.yml: a push by GITHUB_TOKEN starts no other workflow, and the push is allowed by the main ruleset (project/github/main-ruleset.json lists the GitHub Actions app as a bypass actor).
+# The generator fails on a ranking or curated-csv drift; that is a content error and stops this job (the branch's standard-checks runs the generator tests and would have caught it).
+name: provenance (post-merge)
+run-name: guru provenance regenerate
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/input-register/**'
+      - 'model/model_v3/levers.json'
+      - 'data/country-packs/**'
+      - 'model-specs/parameter-provenance-curated.csv'
+      - 'model-specs/parameter-provenance-ranking.csv'
+      - 'model-specs/inputs.md'
+      - 'model-specs/inputs-added/**'
+      - 'project/tools/build_parameter_provenance.py'
+      - 'project/tools/parameter_provenance_template.md'
+  workflow_dispatch:
+
+concurrency:
+  group: provenance
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  regenerate:
+    name: regenerate the parameter provenance table
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Regenerate, check, commit
+        run: |
+          python -I project/tools/build_parameter_provenance.py
+          python -I project/tools/build_parameter_provenance.py --check
+          if git diff --quiet; then echo "provenance table already current"; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add model-specs/parameter-provenance.csv model-specs/parameter-provenance.md
+          git commit -m 'docs(407c): regenerate the parameter provenance table'
+          git push origin HEAD:main

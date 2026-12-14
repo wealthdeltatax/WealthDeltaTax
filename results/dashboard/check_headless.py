@@ -1,13 +1,16 @@
 """Headless check of the dashboard (brief 373c): python -I results/dashboard/check_headless.py [PAGE] [--shots DIR]
 Opens the page in Chromium (Playwright), at desktop and phone width, in light and dark, visits every view (and both situations) and fails on a console or page error, a term without a glossary entry,
 a number on the page (an element with data-v) that is not the cell of its source file, a view without content, or a page wider than the phone screen. Runs on Actions only (AGENTS.md).
-With --shots it saves a screenshot of each view. Prints one line per check and exits 1 on a failure."""
+With --shots it saves a screenshot of each view. Prints one line per check and exits 1 on a failure.
+The grid explorer (brief 374c S2, explorer.html, or --explorer PAGE; --only-explorer skips the index page) is checked the same way at desktop and phone width in light and dark: no console error, every cell drawn, the opening on "any breach" with no colour, every lever button enabled exactly when some remaining computed cell carries its value (computed here from cells.csv) and a disabled one does nothing, the colour switch and its legend of four stated bins, the reference cell drawn strong, each number of the readout equal to its cell of cells.csv, and no sideways scroll of the page."""
 import csv, importlib.util, json, os, re, sys
 from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAGE = next((a for a in sys.argv[1:] if not a.startswith('--') and a.endswith('.html')), os.path.join(HERE, 'index.html'))
 SHOTS = sys.argv[sys.argv.index('--shots') + 1] if '--shots' in sys.argv else None
+EXPLORER = sys.argv[sys.argv.index('--explorer') + 1] if '--explorer' in sys.argv else os.path.join(HERE, 'explorer.html')
+ONLY_EXPLORER = '--only-explorer' in sys.argv
 sp = importlib.util.spec_from_file_location('dash_build', os.path.join(HERE, 'build.py')); db = importlib.util.module_from_spec(sp); sp.loader.exec_module(db)
 EXPECT = dict(map=db.read_csv(db.FILES['map']), fund=db.read_csv(db.FILES['fund']), cap=db.read_csv(db.FILES['cap']))
 DIFFS, _ = db.sizes(json.load(open(os.path.join(db.ROOT, db.FILES['sizes']))))
@@ -47,40 +50,114 @@ def expected(src):
     raise ValueError('unknown source ' + src)
 
 
-with sync_playwright() as pw:
-    b = pw.chromium.launch()
-    for width, dev in ((1300, 'desktop'), (390, 'phone')):
-        for scheme in ('light', 'dark'):
-            pg = b.new_page(viewport={'width': width, 'height': 900}, color_scheme=scheme)
-            errs = []
-            pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
-            pg.on('pageerror', lambda e: errs.append(str(e)))
-            pg.goto('file://' + os.path.abspath(PAGE))
-            names = pg.eval_on_selector_all('#nav button', 'bs=>bs.map(b=>b.textContent)')
-            glos = set(pg.evaluate('Object.keys(DATA.glossary)'))
-            check(len(names) == 9, f'{dev} {scheme}: nine views ({names})')
-            for sit in ('a', 'b'):
-                for i, v in enumerate(names):
-                    pg.evaluate(f'st.sit="{sit}";st.view={i};render()')
-                    tag = f'{dev} {scheme} ({sit}) {v}'
-                    check(len(pg.inner_text('#view').strip()) > 40, f'{tag}: the view has content')
-                    keys = set(pg.eval_on_selector_all('[data-g]', 'es=>es.map(e=>e.dataset.g)'))
-                    check(not (keys - glos), f'{tag}: every term has an entry' + (f' (missing {sorted(keys - glos)})' if keys - glos else ''))
-                    check(all(pg.eval_on_selector_all('[data-g]', 'es=>es.map(e=>!!e.dataset.def)')), f'{tag}: every term carries its definition')
-                    pairs = pg.eval_on_selector_all('[data-v]', 'es=>es.map(e=>[e.dataset.src,e.dataset.v])')
-                    bad = [(s, v2) for s, v2 in pairs if not same(expected(s), v2)]
-                    check(not bad, f'{tag}: {len(pairs)} numbers equal their source cell' + (f' (bad {bad[:3]})' if bad else ''))
-                    check(not errs, f'{tag}: no console error' + (f' ({errs[:2]})' if errs else ''))
-                    if dev == 'phone':
-                        check(pg.evaluate('document.documentElement.scrollWidth<=window.innerWidth+1'), f'{tag}: no sideways scroll of the page')
-                    if SHOTS and sit == 'a':
-                        os.makedirs(SHOTS, exist_ok=True)
-                        pg.screenshot(path=os.path.join(SHOTS, f'373c-{dev}-{scheme}-{re.sub("[^a-z]+", "-", v.lower())}.png'), full_page=False)
-            pg.click('#glb')
-            check(pg.is_visible('#gl') and pg.inner_text('#gl').count('\n') > 3, f'{dev} {scheme}: the glossary panel opens')
-            pg.keyboard.press('Escape')
-            check(not pg.is_visible('#gl'), f'{dev} {scheme}: Escape closes the glossary')
-            pg.close()
-    b.close()
+def index_page():
+  with sync_playwright() as pw:
+      b = pw.chromium.launch()
+      for width, dev in ((1300, 'desktop'), (390, 'phone')):
+          for scheme in ('light', 'dark'):
+              pg = b.new_page(viewport={'width': width, 'height': 900}, color_scheme=scheme)
+              errs = []
+              pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
+              pg.on('pageerror', lambda e: errs.append(str(e)))
+              pg.goto('file://' + os.path.abspath(PAGE))
+              names = pg.eval_on_selector_all('#nav button', 'bs=>bs.map(b=>b.textContent)')
+              glos = set(pg.evaluate('Object.keys(DATA.glossary)'))
+              check(len(names) == 9, f'{dev} {scheme}: nine views ({names})')
+              for sit in ('a', 'b'):
+                  for i, v in enumerate(names):
+                      pg.evaluate(f'st.sit="{sit}";st.view={i};render()')
+                      tag = f'{dev} {scheme} ({sit}) {v}'
+                      check(len(pg.inner_text('#view').strip()) > 40, f'{tag}: the view has content')
+                      keys = set(pg.eval_on_selector_all('[data-g]', 'es=>es.map(e=>e.dataset.g)'))
+                      check(not (keys - glos), f'{tag}: every term has an entry' + (f' (missing {sorted(keys - glos)})' if keys - glos else ''))
+                      check(all(pg.eval_on_selector_all('[data-g]', 'es=>es.map(e=>!!e.dataset.def)')), f'{tag}: every term carries its definition')
+                      pairs = pg.eval_on_selector_all('[data-v]', 'es=>es.map(e=>[e.dataset.src,e.dataset.v])')
+                      bad = [(s, v2) for s, v2 in pairs if not same(expected(s), v2)]
+                      check(not bad, f'{tag}: {len(pairs)} numbers equal their source cell' + (f' (bad {bad[:3]})' if bad else ''))
+                      check(not errs, f'{tag}: no console error' + (f' ({errs[:2]})' if errs else ''))
+                      if dev == 'phone':
+                          check(pg.evaluate('document.documentElement.scrollWidth<=window.innerWidth+1'), f'{tag}: no sideways scroll of the page')
+                      if SHOTS and sit == 'a':
+                          os.makedirs(SHOTS, exist_ok=True)
+                          pg.screenshot(path=os.path.join(SHOTS, f'373c-{dev}-{scheme}-{re.sub("[^a-z]+", "-", v.lower())}.png'), full_page=False)
+              pg.click('#glb')
+              check(pg.is_visible('#gl') and pg.inner_text('#gl').count('\n') > 3, f'{dev} {scheme}: the glossary panel opens')
+              pg.keyboard.press('Escape')
+              check(not pg.is_visible('#gl'), f'{dev} {scheme}: Escape closes the glossary')
+              pg.close()
+      b.close()
+
+
+def explorer():
+    """The grid explorer (374c S2), checked against cells.csv itself."""
+    rows = db.read_csv(db.FILES['thr'])
+    LEV = ('situation', 'x', 'levy', 'end_gbp', 'start_gbp', 'years', 'shape', 'kind')
+    vals = {k: sorted({r[k] for r in rows}) for k in LEV}
+
+    def enabled(f, k):
+        return {v for v in vals[k] if any(r[k] == v and all(f.get(q) in (None, r[q]) for q in LEV if q != k) for r in rows)}
+
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        for width, dev in ((1300, 'desktop'), (390, 'phone')):
+            for scheme in ('light', 'dark'):
+                pg = b.new_page(viewport={'width': width, 'height': 900}, color_scheme=scheme)
+                errs = []
+                pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
+                pg.on('pageerror', lambda e: errs.append(str(e)))
+                pg.goto('file://' + os.path.abspath(EXPLORER))
+                tag = f'explorer {dev} {scheme}'
+                check(pg.evaluate('document.querySelectorAll("#lines path").length') == len(rows) == 228, f'{tag}: all {len(rows)} computed cells are drawn')
+                check(pg.eval_on_selector_all('#tiers select', 'ss=>ss.map(s=>s.value)') == ['breach_pct'] * 3, f'{tag}: every outcome axis opens on any breach')
+                check(pg.eval_on_selector_all('#colorbtns button[aria-pressed=true]', 'bs=>bs.map(b=>b.textContent)') == ['no colour'], f'{tag}: no colour at the start')
+                check(pg.evaluate('document.querySelectorAll("#refs path").length') == 4, f'{tag}: the reference cell is drawn strong (two situations, grid and point)')
+                check(pg.eval_on_selector_all('#pc text', 'ts=>ts.map(t=>t.textContent)').count('descent start') + pg.eval_on_selector_all('#pc text', 'ts=>ts.map(t=>t.textContent)').count('descent years') + pg.eval_on_selector_all('#pc text', 'ts=>ts.map(t=>t.textContent)').count('descent shape') == 3, f'{tag}: the descent is three axes')
+                # reachability: after each choice, a lever button is enabled exactly when some remaining computed cell carries its value
+                f = {}
+                for k, v in (('x', '5'), ('levy', 'N2'), ('situation', 'b'), ('end_gbp', '150000'), ('start_gbp', '10000000')):
+                    if v not in enabled(f, k):
+                        check(False, f'{tag}: {k}={v} is not reachable after {f}'); continue
+                    pg.evaluate(f'(()=>{{const i=VALS["{k}"].indexOf("{v}");document.querySelector(\'button[data-k="{k}"][data-i="\'+i+\'"]\').click()}})()')
+                    f[k] = v
+                    bad = []
+                    for q in LEV:
+                        want = enabled(f, q)
+                        got = set(pg.evaluate(f'VALS["{q}"].filter((v,i)=>!document.querySelector(\'button[data-k="{q}"][data-i="\'+i+\'"]\').disabled)'))
+                        if got != want:
+                            bad.append((q, sorted(got ^ want)))
+                    n = sum(all(f.get(q) in (None, r[q]) for q in LEV) for r in rows)
+                    check(not bad, f'{tag}: after {f} every lever button is enabled exactly when a computed cell carries its value' + (f' (bad {bad[:2]})' if bad else ''))
+                    check(pg.inner_text('#count').startswith(f'{n} of 228'), f'{tag}: after {f} the count is {n} of 228')
+                    check(len(pg.eval_on_selector_all('#lines path', 'ps=>ps.map(p=>p.dataset.i)')) == n, f'{tag}: after {f} {n} cells are drawn')
+                # a disabled value does nothing
+                dis = pg.evaluate('(()=>{const b=[...document.querySelectorAll("#levers button:disabled")][0];if(!b)return null;const before=document.getElementById("count").textContent;b.click();return before===document.getElementById("count").textContent})()')
+                check(dis is None or dis is True, f'{tag}: a disabled value does nothing')
+                # the colour switch and the legend of four stated bins
+                for a in ('severity', 'persistence', 'runway'):
+                    pg.click(f'#colorbtns button[data-c="{a}"]')
+                    check(pg.evaluate('document.querySelectorAll("#legend .sw").length') == 4 and a in pg.inner_text('#legend').lower(), f'{tag}: colour by {a} shows a legend of four stated bins')
+                pg.click('#colorbtns button[data-c="none"]')
+                check('No colour selected' in pg.inner_text('#legend'), f'{tag}: the colour can be switched off')
+                # the readout: each number equals its cell of cells.csv
+                pg.evaluate('(()=>{for(const [k] of [...LEV,...FIL])S.f[k]=null;S.pin=null;draw();S.pin=5;draw()})()')
+                pairs = pg.eval_on_selector_all('#ro [data-v]', 'es=>es.map(e=>[e.dataset.src,e.dataset.v])')
+                bad = [(s2, v2) for s2, v2 in pairs if not same(str(EXPECT['thr'][int(s2.split('|')[1])][s2.split('|')[2]]), v2)]
+                check(len(pairs) > 25 and not bad, f'{tag}: {len(pairs)} readout numbers equal their source cell' + (f' (bad {bad[:3]})' if bad else ''))
+                check(not errs, f'{tag}: no console error' + (f' ({errs[:2]})' if errs else ''))
+                check(pg.evaluate('document.documentElement.scrollWidth<=window.innerWidth+1'), f'{tag}: no sideways scroll of the page')
+                if SHOTS:
+                    os.makedirs(SHOTS, exist_ok=True)
+                    pg.screenshot(path=os.path.join(SHOTS, f'374c-explorer-{dev}-{scheme}.png'), full_page=(dev == 'phone'))
+                pg.close()
+        b.close()
+
+
+if not ONLY_EXPLORER:
+    index_page()
+if os.path.exists(EXPLORER):
+    explorer()
+else:
+    check(False, f'the explorer page {EXPLORER} exists')
+
 print('FAILED' if fails else 'all checks passed')
 sys.exit(1 if fails else 0)

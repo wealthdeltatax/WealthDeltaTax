@@ -1,8 +1,8 @@
 # 396: A flow-limited fund rule: a cap on what the fund pays out each year, beside the stock cap
 
-- **Status:** underway: S1 merged (PR 185); S2 is PR 190 in checks
+- **Status:** done; S1 PR 185, S2 PR 190, S3 PR 202 merged 2026-12-13
 - **Agent:** 5
-- **Needs:** none
+- **Needs:** 391c
 - **Length:** 3
 - **Asks:** After 391c: which flow rule, if any, to build (a share of the fund, a share of GDP, or a smoothed average); whether it replaces or sits beside the council runway signal
 - **Author/date:** K. Ogata with the guru, 2026-12-12 (after the 364c, 370c, 378c retirements)
@@ -36,18 +36,16 @@ Choosing a rule or level; an equity allocation of L; the threshold control (386c
 ## Open questions
 The Asks. S1 stops for the author's reading before S2.
 
-## Next in this agent's plan (guru, 2026-12-13 afternoon)
-When this brief is at the point where you are waiting for a run, for the author or for the guru, do the next item at once; do not wait idle. Your list from here:
-1. 404c the pack lines still at the old forecast (`project/briefs/open/404c*`; start its S1 once 389c S2 is read; until then read OA-20261213-01 and prepare the table of Table A.5 figures)
-PR 190 (396c S2) is in checks: read it, then wait for the run by the schedule or go on. Rules: stop at any stage that stops for the author or the guru (push it, say what waits); stack on your own open PR's branch if a Need is unmerged; update every progress block as you go; mode is the author's (`AGENTS.md`, Modes), Manual unless named.
+## Next in this agent's plan (guru, 2026-12-12 night)
+This is the last brief on your list tonight. When it is finished (PR open, checks read, progress block set), wait on your runs by the Automated schedule in `AGENTS.md` (Modes) and read them, then write what you would do next in the progress block and stop.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 merged (design note, the author's six rulings in its section 9). S2 pushed: PR #190 (the lever, waterfall hooks, council R1, tests, tripwire; the guru merged main into it and re-pinned). S3 pushed: PR #192 (driver, workflow, probes 49111089137 and 49113092576, matrix 49115515481, the identity check, `results/flow-limited-fund/report.md`, data). Both green at last read. The author's answers are in.
-- **Next:** the guru merges #190, then retargets and merges #192 on green; the author and the guru read the report. No setting is chosen.
-- **Decisions:** the author's six rulings (design note section 9); `gdp` levels 5, 10, 20 % of GDP from the second probe (the author may move them).
-- **Gotchas:** a flow cap makes breach years by construction; in no cell does it take a failing council to a non-failing one (report, "Read this first"). 389c moved the 391c numbers (the 391c driver on main reproduces the new ones).
-- **Resume:** none; nothing left to run for 396c.
-- **Not run:** a 364c re-run on the new pack.
-- **State:** review (S2 and S3 pushed, PRs 190 and 192)
+- **Done:** S1 (design note, rulings in section 9), S2 (PR #190: the lever, waterfall hooks, council R1, tests, tripwire), S3 (this PR #192): driver, workflow, two probes (49111089137, 49113092576), the matrix 49115515481 (six jobs, green), identity check (the flow-off rows equal 391c's driver re-run on main, run 49119743029, every column), report `results/flow-limited-fund/report.md`, data in `results/flow-limited-fund/data/`.
+- **Next:** the author and the guru read the report. Read this first: a flow ceiling makes breach years by construction; in no cell does it take a failing council to a non-failing one; with the proactive council every ceiling adds breach years, and R1 (reading the ceiling) lowers severity and persistence but not ever-breach. No setting chosen.
+- **Decisions:** the author's six rulings (design note section 9); gdp levels 5, 10, 20 % of GDP set from the second probe (author may move them).
+- **Gotchas:** 389c (pack rebase) merged between the 391c data and this run, so the 391c report's numbers moved (a x10 unreactive 15.1, not 15.8; proactive with 5 x GDP 72.1, not 69.5); the 391c driver on main reproduces the new numbers. `share` and `smooth` give the same tiers. Retirement shares rise under the ceiling with R0 because the council is blind to it (cuts on an unpaying fund).
+- **Resume:** Mode: Automated. Nothing left to run for 396c.
+- **Not run:** nothing planned; a 364c re-run on the new pack was not done.
+- **State:** done
 <!-- progress:end -->

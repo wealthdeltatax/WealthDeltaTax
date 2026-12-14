@@ -1,8 +1,8 @@
 # 392: Run 9: the full suite with the council, the threshold paths and the three failure axes
 
-- **Status:** underway; grid approved; 389c S2 merged and read (guru, 2026-12-13); part 0 waits only for the guru's run 9 predictions
+- **Status:** underway; grid, 397c cell list and predictions all approved/committed: wire the arms, smoke them, dispatch part 0
 - **Agent:** 4
-- **Needs:** ~399c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-12 (after the 364c, 370c, 378c retirements)
@@ -50,14 +50,25 @@ This is the last brief on your list tonight. When it is finished (PR open, check
 Total about 2,400 weight, four parts of about 600 (about 3.75 hours each, under the 5.9 cap). One part first as the checkpoint, read, then the others.
 **Before part 0 is dispatched:** 389c S2 merged and read by the guru (the run starts from the rebased pack), and the guru's run 9 predictions section committed (each names its measure and axis). Build the job list and the plan test now; do not dispatch. The 20-year line is drawn from the output, as proposed.
 
+## Guru reading of the S2 plan (2026-12-13, night)
+The plan is approved: four parts of about 550 weight, the arms as listed, `SEC_PER_WEIGHT` 90. The 397c cell list is approved with both readings confirmed (k_ln on the logistic only; `asbuilt` kind). Two changes:
+1. **Cross the flat-0.1 curve with the two thresholds** (75,000 and 300,000): two more shapes, 24 weight (the author wants the whole space; steps stay out).
+2. **Add the 399c arm now**: PR 194 is merged (`rate_control`). N1, both situations, x 10, 20, 30, the rate multiplier at the reference setting in 399c's S2 note (if none is named, the middle of its range, written in the plan), at most 100 weight, labelled `rate_control`, with its unreactive pair already in `unreactive_pair`. The Needs is dropped.
+Wire the arms, run `--smoke` on Actions, then dispatch part 0 (`--confirm-full 392c`); the predictions are committed (`results/headline/run9-predictions.md`) and 389c S2 is read. Read part 0, then dispatch the other three together. Write each run id as "started, not read".
+
+## Guru ruling on the household closure tolerance (2026-12-14)
+Loosen `model/model_v3/core/household.py` line 87 from 1e-9 to **1e-8 relative** to the balance (295c did the same step once; the failing gap is 1.3e-9 to 7e-9 at a large balance, rounding, not a leak). Keep the check and add a test that a gap of 1e-6 relative still raises. Writing the path out is refused: it would hide the cell. The change moves no number (it only stops an assertion), so the tripwire holds and run 9's other cells stand; rerun **only** the two missing cells (`schedule_397`, situation b, `flat_0.1_end_300k`, x 10 and x 20) on Actions as a small arm run and add them to the 397c table of the run 9 report. The two unscored predictions: add the year-50 runway to the arm rows' `summarize` output only if it is a small change, otherwise score 13 from the unreactive grid as the report already does and say the arm rows are the gap; read `flows.csv` for prediction 14.
+
 ## Implementation notes
 <!-- progress:start -->
-- **Mode:** Manual (the author's instruction, 2026-12-13): no dispatch; stop here.
-- **Done:** S1 merged (PR 189). S2, the part that needs no run: `SEC_PER_WEIGHT` set to 90 (the measured rate; the default plan now estimates run 8's parts at 116 minutes against the real 107 to 126) with `tests/model/model_v3/test_headline_plan.py`; `run.py --suite run9` builds the job list (7 paces x 4 levies x 2 situations = 56 cases, 166 ribbons, 210 cube cells, 138 arm cells: council lags 0, 1, 3 with the unreactive pair, the threshold as second control, the two 385c descents, the 391c release at caps 2 and 5, the 397c kept cells): total weight 2,197, four parts of about 550, about 206 minutes a part (cap 355). The 397c cell list (7 shapes x x 10, 20 x 2 situations = 28 cells, 84 weight) and what remains are in `results/headline/run9-s2-plan.md`. The default suite is run 8's plan unchanged. The run refuses (`ARMS_WIRED` False).
-- **Next:** the guru reads the 397c cell list; 389c S2 merged and read; the predictions committed; then I wire the arms (job() for kind `arm`, the `suite` input in `headline.yml`, the merge's `arms.csv`), smoke them, dispatch part 0 and read it, then the rest.
-- **Decisions:** 399c arm out (PR 194 not merged; Needs `~399c` can drop); ribbons keep run 8's four paces (the pace axis is in the grid and cube); the flat-0.1 curve is one cell at the default threshold (to confirm).
-- **Gotchas:** `headline.yml` has a concurrency group: dispatch once with `parts 4`, never part by part; real wall time is 22.5 s a weight.
-- **Resume:** wire the arms after the guru's reading.
-- **Not run:** everything (no part, no smoke on Actions of the arms).
-- **State:** S2 plan pushed; waits for the guru
+- **Mode:** Automated (the author, 2026-12-13 23:51): wait for part 0, read it, then dispatch the other three together.
+- **Done:** S1 merged (PR 189); the no-run part of S2 merged (PR 199: `SEC_PER_WEIGHT` 90, plan test, job list, `results/headline/run9-s2-plan.md` with the 397c cell list). Arms wired (branch `code/392-arms`): `results/headline/arms9.py` runs the 152 arm cells (council lags 0, 1, 3 and the unreactive pair; the threshold as second control; the two 385c descents; the 391c release at caps 2 and 5; the 397c kept cells, 9 shapes with the two flat-0.1 x threshold crossings; the 399c `rate_control` arm, 6 cells at the lever's defaults) as one row a seed in `arms.csv`, measured as 364c measured (`summarize`, read from its source); `headline.yml` takes `suite` (run9 starts the same value for every part and the merge, `--confirm-full 392c`); `headline-dry-run9.yml` (a `[dry]` push on `code/392-*`): run 49165817570 green, all 68 arm cells of the dry size ran, no failed cell, 68 of 68 rows found. The grid is run 8's on the 404c pack, at 7 paces.
+- **Run:** part 0 of run 9 (the final plan with the guru's two changes: total weight 2,239, four parts of 559.8): run 49167219872, **read** (green, results branch `results/288c-49167219872-chunk-1000`; wall 159 min against the 210 estimate; peak memory 7.6 GB on the big jobs, 4.9 GB an arm job; 111 of 114 arm rows, one failed cell, below). The `[dry]` smoke 49166982026 was green (82 of 82 arm rows, no failed cell). Run 49166410395 (an earlier part 0, before the changes) was cancelled. **Full run:** run 49184342133 (parts 4, one merged run), **read** (green, 56 of 56 cases, flow identities exact, 450 of 456 arm rows; parts 4.2, 2.4, 5.1, 4.1 h; report `results/headline/run9-report.md`, 14 predictions scored, 13 and 14 not scored). It is dispatched whole, not as three `only_part` runs, because the concurrency group (one pending run a ref) cancels the middle one and `only_part` skips the merge; part 0 is therefore run again inside it.
+- **Part 0 finding:** one failed cell of 38: `schedule_397`, situation b, x 20, `flat_0.1_end_300k` (arm job 1092): 'the account does not close', gap ~7e-9 at a large balance (household.py line 88, tolerance 1e-9 relative). It is the open finding in `project/brief-suggestions.md` (397c S2, flat 0.1 in situation b): a guru decision on loosening the tolerance or writing the failing path out. Not changed here (outside Touches; changing it mid-run would differ between runs). The flat-0.1 cells in situation b will likely fail the same way in the full run; they are reported as failed cells, not hidden.
+- **Next:** the guru reads `results/headline/run9-report.md`; decides the `household.py` tolerance (the two failed `flat_0.1_end_300k` situation b cells, brief-suggestions 397c S2); prediction 13 needs the year-50 runway in the arm rows and 14 needs `flows.csv` read (both not scored).
+- **Decisions:** 399c arm in (PR 194 merged): reference setting = the lever's defaults, written in the plan (399c's S2 note names none); the flat-0.1 curve is crossed with the two thresholds (guru); ribbons keep run 8's four paces; arm cells are per-seed rows (shares are exact when the three rows are averaged; a median is one seed's).
+- **Gotchas:** prediction 13 (year-50 runway) needs a measure `summarize` does not write: not in the arm rows; read from the run's own series or add it before the full run. A new workflow file cannot be dispatched before it is on main: it starts on a `[dry]` push.
+- **Resume:** read the report; the two unscored predictions; the tolerance decision.
+- **Not run:** parts 1 to 3.
+- **State:** part 0 (run 49167219872) read; the full run (4 parts, merged) = run 49184342133 (suite run9, branch code/392-arms): read; report `results/headline/run9-report.md`
 <!-- progress:end -->

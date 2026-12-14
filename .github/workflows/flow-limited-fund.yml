@@ -1,0 +1,36 @@
+# 396c S3: a flow ceiling on the long reserve's draw toward the replaced taxes (results/flow-limited-fund/; design.md with the author's rulings). A study run: starts by dispatch, or a [smoke] commit (one job at smoke size: 50 paths, 30 years; no [run] token starts the full study here).
+# A job is one situation and one pace x: up to 64 settings (control x stock cap x flow rule), levy N1, 1,000 paths, 300 years. `probe` runs the two uncapped controls only (the draw as a share of GDP, which sets the gdp levels); `gdp_levels` (three percents) is needed outside probe.
+name: flow-limited-fund study (396c)
+run-name: ${{ inputs.by || 'code' }} 396c flow-limited-fund ${{ inputs.probe == 'true' && 'probe' || '' }} ${{ inputs.stage || 'a and b' }} x ${{ inputs.x || '10, 20, 30' }}
+on:
+  push:
+    branches: ['code/396-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      stage: {description: 'a or b (empty: both)', default: ''}
+      x: {description: 'one pace x: 10, 20 or 30 (empty: all three)', default: ''}
+      probe: {description: 'true: the uncapped read of the draw as a share of GDP only', default: 'false'}
+      gdp_levels: {description: 'three percents of GDP for the gdp form, e.g. 1,2,4 (not needed for probe)', default: ''}
+concurrency:
+  group: study-396c-${{ github.ref }}-${{ inputs.stage || 'all' }}-${{ inputs.x || 'all' }}-${{ inputs.probe }}
+  cancel-in-progress: false
+jobs:
+  study:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[smoke]')
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: ${{ fromJSON(inputs.stage && format('["{0}"]', inputs.stage) || (github.event_name == 'push' && '["a"]' || '["a","b"]')) }}
+        x: ${{ fromJSON(inputs.x && format('[{0}]', inputs.x) || (github.event_name == 'push' && '[10]' || '[10,20,30]')) }}
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 396c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/flow-limited-fund/run.py --workers 3 --sit ${{ matrix.stage }} --x ${{ matrix.x }} ${{ github.event_name == 'push' && '--smoke --gdp-levels 1,2,4' || (inputs.probe == 'true' && '--probe' || format('--gdp-levels {0}', inputs.gdp_levels)) }} --out out
+      tables: results/flow-limited-fund/tables.py out
+      out_dir: out
+      artifact: ${{ format('flow-limited-fund-{0}-x{1}-{2}', matrix.stage, matrix.x, github.run_id) }}
+      timeout: 120
+      print: tables.md cells_${{ matrix.stage }}_x${{ matrix.x }}${{ inputs.probe == 'true' && '_probe' || '' }}.csv meta_${{ matrix.stage }}_x${{ matrix.x }}${{ inputs.probe == 'true' && '_probe' || '' }}.json
+      print_max_kb: 400

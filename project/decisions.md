@@ -2,6 +2,19 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-14 (404c retired, PRs 204, 206, 207, 208 merged)
+- **404c:** the five pack lines on the October outturn leave every failure axis byte-identical on the two reference cases (part 0, run 49166583600, against 389c's 49089376567); the by-decade bloc, half and maj50 shares move by at most 0.4 points and the decile burdens by at most 0.3%. The move is not attributed to the lines or to later commits (a split run is not worth the cost; the author did not ask). The failure results do not depend on the lines. The full 32-case grid is not rerun.
+- **Merged:** 204 (400c S1, driver and screen), 207 (374c S2, the grid explorer `results/dashboard/explorer.html`), 208 (407c S1: lane plan and provenance regenerate on main, branches no longer commit them; the tripwire pins still wait for the author's word).
+
+## 2026-12-13 (374c explorer design ruled)
+- **374c S1 (PR 203):** the explorer is parallel coordinates over the computed cells only, no interpolation; outcome axes open on "any breach", four colour bins, descent split into start, years and shape, no P10 to P90 per lever, one page with a study switch (grid first, 397c schedule study in S3), old Map view kept until the explorer is complete (author).
+
+## 2026-12-13 (run 9 plan approved)
+- 392c S2 plan approved (`results/headline/run9-s2-plan.md`): 2,197 weight in four parts of about 550 (about 3.4 hours each), plus the flat-0.1 curve crossed with the two thresholds (24) and the 399c `rate_control` arm (at most 100). Predictions: `results/headline/run9-predictions.md`. Part 0 is dispatched first and read.
+
+## 2026-12-13 (396c retired: a flow ceiling does not help)
+- **396c:** a flow ceiling on the long reserve's draw does not take a failing council to a non-failing one in any cell (`results/flow-limited-fund/report.md`, run 49115515481, situations a and b, x 10, 20, 30, N1, 1,000 paths). It creates breach years by construction; with the proactive council every ceiling tested adds breach years (a x20: 0 to 1% without a ceiling, 60 to 77% with `share` 2 to 6%), and the 5 x GDP stock cap is not rescued by it. Reading the ceiling (R1) lowers severity and persistence but not ever-breach. `share` and `smooth` are the same rule in this model. The lever (`flow_cap`) stays in the model, off by default; no ceiling is chosen. It does not go into run 9.
+
 ## 2026-12-13 (405c retired, 399c S2 merged)
 - **405c:** the exact cell map of the ONS Round 8 workbook and its comparer are merged (PR 201); the corrected workbook is still unpublished, so `compare.py` waits for it. The map disagrees with OA notes 03 and 04 in places (listed in the map); the guru's reading of those goes to 402r.
 - **399c S2 merged (PR 194):** the rate multiplier is a lever (`rate_control`) and the council's third instrument; S3 (the study) now has its need met, because 397c is done. The rate default is the guru's to move after the 397c report (the report says which settings move the breach share).

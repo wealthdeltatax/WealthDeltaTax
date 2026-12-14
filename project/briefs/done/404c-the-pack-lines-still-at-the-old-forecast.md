@@ -1,6 +1,6 @@
 # 404: The pack lines still at the old forecast: PAYE, self assessment, fuel duties and the two totals
 
-- **Status:** ready
+- **Status:** done; S1 PR 200, S2 PR 206 merged 2026-12-14
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 1
@@ -36,11 +36,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** S1.
-- **Decisions:** none.
-- **Gotchas:** none.
-- **Resume:** none.
-- **Not run:** everything.
-- **State:** not started
+- **Done:** S1 merged (PR 200). S2: part 0 only (the one part first), run **49166583600** (branch `code/404-s2` at `ac87510f`, `headline.yml`, `parts 4`, `only_part 0`), green and read 2026-12-14 against 389c's part 0 (49089376567) from the two results branches, commit column masked. Failure axes **identical** (`paths.csv`, completion, flows, M2, shortfall, cube cells, and every grid field of `part.json` but `by_decade`). **Moved a little:** `by_decade` bloc/half/maj50 shares (at most 0.004, one fan year 0.03) and `m17.csv` decile burdens (at most 0.3%). `results/pack-rebase/report-404c.md` has the table of what is equal and what moved. My earlier "to the digit" expectation was wrong for those two layers.
+- **Next:** the guru: whether the bloc and burden moves are the five lines or the model commits since `b13a4e25` (not attributed). A split needs a part 0 run with only one of the two changed: needs the author's word. The full 32-case grid only on the author's word.
+- **Decisions:** none new; no full run dispatched.
+- **Gotchas:** an equal failure-axis result is clean; the bloc and burden moves are not attributable from this run (main moved: 391c, 401c, 396c, 399c, 392c wiring).
+- **Resume:** Mode: Automatic. Read; PR 206 holds the report.
+- **Not run:** the attribution run; the 32-case grid.
+- **State:** done
 <!-- progress:end -->

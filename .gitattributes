@@ -1,1 +1,6 @@
 project/agents/friction-log.md merge=union
+# 407c: files a workflow regenerates on main; a branch never commits them (AGENTS.md, Git)
+project/lane-plan.html linguist-generated=true
+model-specs/parameter-provenance.csv linguist-generated=true
+model-specs/parameter-provenance.md linguist-generated=true
+project/restructure/move-tripwire-baseline.json linguist-generated=true
