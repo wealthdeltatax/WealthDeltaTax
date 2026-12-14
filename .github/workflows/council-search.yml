@@ -1,8 +1,8 @@
 # 400c: the search of the council rule parameters (results/council-search/). Design and cost: results/council-search/design.md.
-# Starts: a push to code/400-* whose head commit message has [identity] (the identity at 1,000 paths, then the reference rule on all 14 cells with wall times), [screen] (the one-at-a-time screen in 2 parts), [design] (the Sobol design in 3 parts, over what the screen kept: results/council-search/screen.md) or [smoke] (the identity at 50 paths, 30 years);
+# Starts: a push to code/400-* whose head commit message has [identity] (the identity at 1,000 paths, then the reference rule on all 14 cells with wall times), [screen] (the one-at-a-time screen in 2 parts), [design] (the Sobol design in 3 parts, over what the screen kept: results/council-search/screen.md), [refine] (CMA-ES, 4 parts, one objective each) or [smoke] (the identity at 50 paths, 30 years);
 # fresh, and a design with other settings, are dispatches (dispatch needs this file on main).
 name: council search (400c)
-run-name: ${{ inputs.by || 'code' }} 400c council search ${{ inputs.stage || (contains(github.event.head_commit.message, '[screen]') && 'screen' || contains(github.event.head_commit.message, '[design]') && 'design' || 'identity') }}
+run-name: ${{ inputs.by || 'code' }} 400c council search ${{ inputs.stage || (contains(github.event.head_commit.message, '[screen]') && 'screen' || contains(github.event.head_commit.message, '[design]') && 'design' || contains(github.event.head_commit.message, '[refine]') && 'refine' || 'identity') }}
 on:
   push:
     branches: ['code/400-*']
@@ -19,7 +19,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   plan:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[identity]') || contains(github.event.head_commit.message, '[screen]') || contains(github.event.head_commit.message, '[design]') || contains(github.event.head_commit.message, '[smoke]')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[identity]') || contains(github.event.head_commit.message, '[screen]') || contains(github.event.head_commit.message, '[design]') || contains(github.event.head_commit.message, '[refine]') || contains(github.event.head_commit.message, '[smoke]')
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
@@ -44,7 +44,7 @@ jobs:
             if [ -n "$RULES" ]; then case "$RULES" in *[!A-Za-z0-9_./-]*) echo "rules: a repo path only"; exit 1;; *) args="$args --rules $RULES";; esac; fi
           else
             PARTS=1
-            case "$MSG" in *"[design]"*) PARTS=3; args="--stage design --parts 3 --sobol-m 8 --extra cap,bands,ewma,path,tau_0";; *"[screen]"*) PARTS=2; args="--stage screen --parts 2";; *"[identity]"*) args="--stage identity";; *) args="--stage identity --smoke";; esac
+            case "$MSG" in *"[refine]"*) PARTS=4; args="--stage refine --parts 4 --gens 8";; *"[design]"*) PARTS=3; args="--stage design --parts 3 --sobol-m 8 --extra cap,bands,ewma,path,tau_0";; *"[screen]"*) PARTS=2; args="--stage screen --parts 2";; *"[identity]"*) args="--stage identity";; *) args="--stage identity --smoke";; esac
           fi
           echo "matrix=[$(seq -s, 0 $((PARTS - 1)))]" >> "$GITHUB_OUTPUT"
           echo "args=$args" >> "$GITHUB_OUTPUT"
@@ -62,6 +62,6 @@ jobs:
       out_dir: out
       artifact: ${{ format('council-search-part-{0}-{1}', matrix.part, github.run_id) }}
       timeout: 355
-      pins: numpy==2.5.3 pyyaml==6.0.3 pytest==9.1.1 openpyxl==3.1.5 bibtexparser==1.4.3 scipy==1.18.1
+      pins: numpy==2.5.3 pyyaml==6.0.3 pytest==9.1.1 openpyxl==3.1.5 bibtexparser==1.4.3 scipy==1.18.1 cma==4.6.0
       print: meta.json scores.csv cells.csv
       print_max_kb: 1500

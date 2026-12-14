@@ -8,13 +8,16 @@ Stages (Actions only: NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/council-
   identity  the driver's cells equal the direct construction array by array (1,000 paths), committed 364c and 391c numbers beside them; then the reference rule scored on all 14 cells at 300 paths with each cell's wall time (the cost)
   screen    one parameter at a time around the reference rule (the parameters beyond the core four)
   design    2^m scrambled Sobol rules over the core parameters and those named by --extra
+  refine    CMA-ES (cma 4.6.0) from the best design rule of each of four scalarised objectives (--parts 4, one objective a part), --gens generations of 10 rules
   fresh     the rules of --rules (a csv of rules, as scores.csv writes them) re-scored on the fresh seeds 20261125 and 20261201 at 1,000 paths
 --parts / --part split the rules; --list prints the plan and runs no model; --smoke is 50 paths, 30 years."""
 import sys, os, csv, json, time, argparse, subprocess, tempfile, importlib.util, multiprocessing as mp
 from dataclasses import replace
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--stage', required=True, choices=('identity', 'screen', 'design', 'fresh'))
+ap.add_argument('--stage', required=True, choices=('identity', 'screen', 'design', 'refine', 'fresh'))
+ap.add_argument('--gens', type=int, default=0, help='refine: generations of 10 rules (required)')
+ap.add_argument('--hours', type=float, default=4.5, help='refine: start no new generation after this')
 ap.add_argument('--sobol-m', type=int, default=0, help='design: 2^m rules (required)')
 ap.add_argument('--extra', default='', help='design: parameters beyond the core four, comma separated (those the screen keeps)')
 ap.add_argument('--rules', default='', help='fresh: the csv of rules to re-score')
@@ -27,6 +30,8 @@ ap.add_argument('--list', action='store_true', help='print the plan (rules, cell
 ARGS = ap.parse_args()
 if ARGS.stage == 'design' and ARGS.sobol_m < 1:
     ap.error('--stage design needs --sobol-m (no default: it sets the size of the run)')
+if ARGS.stage == 'refine' and (ARGS.gens < 1 or ARGS.parts != 4):
+    ap.error('--stage refine needs --gens and --parts 4')
 if ARGS.stage == 'fresh' and not ARGS.rules:
     ap.error('--stage fresh needs --rules')
 sys.path.insert(0, 'model')
@@ -304,7 +309,8 @@ def wcsv(path, rows):
 def pool(jobs):
     if ARGS.workers <= 1:
         return [job(j) for j in jobs]
-    return list(mp.get_context('fork').Pool(ARGS.workers, maxtasksperchild=1).imap_unordered(job, jobs, chunksize=1))
+    with mp.get_context('fork').Pool(ARGS.workers, maxtasksperchild=1) as p:
+        return list(p.imap_unordered(job, jobs, chunksize=1))
 
 
 # ---- identity -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -360,6 +366,78 @@ def identity():
     return out, beside
 
 
+# ---- refinement (the guru's ruling: CMA-ES, as the design's non-dominated set had fewer than 10 points) -------------------------------------------------------------------------------------------------------------------
+# (name, the cells a situation is read from, breach limit %). a and b are never pooled: each figure is taken per situation and the worse situation counts.
+OBJECTIVES = [('noshock_no_breach', 'none', 0.5), ('noshock_breach_under_5', 'none', 4.9), ('mean_breach_under_20', 'mean', 20.0), ('worst_cell_breach_under_5', 'worst', 5.0)]
+BANDS_V, LAG_V = ('5-15', '10-30', '15-45'), (0, 1, 3)
+DIMS = 8
+
+
+def decode(u):
+    """A point of [0,1]^8 as a rule, inside the approved ranges; everything else is the reference."""
+    u = [min(max(float(v), 0.0), 1.0) for v in u]
+    cap = 1.0 + 5.0 * u[4]
+    return dict(DEFAULT, x=round(10.0 + 60.0 * u[0], 1), end=float(round(75_000.0 * 8.0 ** u[1], -2)), k_ln=round(0.5 * 8.0 ** u[2], 3), tau_0=round(0.04 + 0.08 * u[3], 4),
+                cap='off' if cap > 5.0 else round(cap, 2), path='fixed' if u[5] < 0.25 else f'desc{int(round(20 + (u[5] - 0.25) / 0.75 * 180))}',
+                lag=LAG_V[min(int(u[6] * 3), 2)], bands=BANDS_V[min(int(u[7] * 3), 2)])
+
+
+def encode(r):
+    n = None if r['path'] == 'fixed' else int(r['path'][4:])
+    return [(float(r['x']) - 10) / 60, np.log(float(r['end']) / 75_000) / np.log(8), np.log(float(r['k_ln']) / 0.5) / np.log(8), (float(r['tau_0']) - 0.04) / 0.08,
+            0.95 if r['cap'] == 'off' else (float(r['cap']) - 1) / 5, 0.12 if n is None else 0.25 + 0.75 * (n - 20) / 180, (LAG_V.index(int(r['lag'])) + 0.5) / 3, (BANDS_V.index(r['bands']) + 0.5) / 3]
+
+
+def objective(cells, kind, limit):
+    """Lower is better: years to replace six, plus severity, plus 2 years a point of breach over the limit (the worse of a and b). A rule with a failed cell is last."""
+    if any(c['status'] != 'ok' for c in cells):
+        return 1e4
+    B, Y, S = [], [], []
+    for sit in hr.SITS:
+        cs_ = [c for c in cells if c['situation'] == sit and (kind != 'none' or c['scenario'] == 'none')]
+        agg = max if kind == 'worst' else (lambda v: sum(v) / len(v))
+        for out, key in ((B, 'breach_pct'), (Y, 'six_median'), (S, 'sev20_pct')):
+            out.append(agg([float(c[key]) for c in cs_]))
+    tie = sum(float(c['six_median']) for c in cells) / len(cells)
+    return max(Y) + 0.5 * max(S) + 2.0 * max(0.0, max(B) - limit) + 0.05 * max(B) + 0.01 * tie
+
+
+def start_point(kind, limit):
+    with open('results/council-search/data/design_cells.csv', newline='') as fh:
+        by = {}
+        for row in csv.DictReader(fh):
+            by.setdefault(tuple(row[k] for k in DEFAULT), []).append(row)
+    best = min((k for k, v in by.items() if k[0] == 'on' and len(v) == len(CELLS) and k[list(DEFAULT).index('rate_control')] == 'off'), key=lambda k: (objective(by[k], kind, limit), k))
+    r = dict(zip(DEFAULT, best))
+    return r, objective(by[best], kind, limit)
+
+
+def refine():
+    import cma
+    name, kind, limit = OBJECTIVES[ARGS.part]
+    start, f0 = start_point(kind, limit)
+    print(f'refine {name}: starts from {start} with objective {f0:.2f}', flush=True)
+    es = cma.CMAEvolutionStrategy(np.clip(encode(start), 0.02, 0.98), 0.2, dict(bounds=[0, 1], seed=SEARCH_SEED + ARGS.part, popsize=4 if SMOKE else 10, verbose=-9))
+    cells = CELLS[:1] + CELLS[7:8] if SMOKE else CELLS
+    seen, rows, history, t0 = {}, [], [], time.time()
+    for gen in range(ARGS.gens):
+        if time.time() - t0 > ARGS.hours * 3600:
+            break
+        X = es.ask()
+        rules = [decode(u) for u in X]
+        new = {rule_id(r): r for r in rules if rule_id(r) not in seen}
+        got = pool([(rid, r, s, sc, SEARCH_SEED, SEARCH_N) for rid, r in new.items() for s, sc in cells])
+        rows += got
+        for rid in new:
+            seen[rid] = objective([g for g in got if g['rule'] == rid], kind, limit)
+        f = [seen[rule_id(r)] for r in rules]
+        es.tell(X, f)
+        history.append(dict(generation=gen, best=min(f), best_so_far=min(seen.values()), best_rule=min(seen, key=seen.get)))
+        print('generation', gen, json.dumps(history[-1]), flush=True)
+        wcsv(f'{ARGS.out}/cells.csv', rows)                       # a lost job keeps what it has read
+    return rows, dict(stage='refine', part=ARGS.part, objective=name, start=start, start_value=f0, history=history)
+
+
 def main():
     t0 = time.time()
     os.makedirs(ARGS.out, exist_ok=True)
@@ -375,6 +453,12 @@ def main():
         jobs.append((rule_id(rated), rated, 'a', 'none', SEARCH_SEED, SEARCH_N))
         rows = pool(jobs)
         meta = dict(stage='identity', identity=ident, beside=beside)
+    elif ARGS.stage == 'refine':
+        if ARGS.list:
+            print(json.dumps(dict(stage='refine', objectives=OBJECTIVES, parts=4, generations=ARGS.gens, rules_per_generation=10, cells_per_rule=len(CELLS))))
+            return
+        rows, meta = refine()
+        ident = None
     else:
         mine, load, seeds, n, total = plan()
         if ARGS.list:
