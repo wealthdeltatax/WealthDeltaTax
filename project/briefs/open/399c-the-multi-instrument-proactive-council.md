@@ -1,6 +1,6 @@
 # 399: The multi-instrument proactive council: pace, threshold and a rate multiplier managed together
 
-- **Status:** underway; S3 study read, rate default ruled (guru 2026-12-14); the default change, the two sensitivities and the finish remain
+- **Status:** review; S3 study (PR 210) and the ruled follow-up (branch `code/399-ruled`, PR opens after 210 merges) done
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3
@@ -49,11 +49,11 @@ Rules: stop at any stage that stops for the author or the guru (push it, say wha
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 note (accepted, restored from the old branch, with the author's answers); S2: `rate_control` lever, `revenue._scaled`, the joint fixed point in `runner._controlled`, `council.staggered` for the ordering sweep, tests (`test_multi_instrument.py`), `lever_smoke.json`, register, `pace.md`, budgets, tripwire re-pin, provenance regenerated.
-- **Next:** S2 checks read: standard-checks success and timing-check (run 49111828693) success on PR 194. S3 (study driver and report) waits for the 397c report; the guru moves the rate default then.
-- **Decisions:** the ladder is anchored at 1 (three levels each side); the order sequences after the first are an assumption (design.md, Built).
-- **Gotchas:** the walk-side instruments read the runway one year late; a cell costs its passes times a run.
-- **Resume:** S3: a study driver beside `results/proactive-council-threshold/run.py` (orderings via `council.staggered`).
-- **Not run:** the model suite on Actions, timing-check, the study.
-- **State:** working
+- **Done:** S1 note; S2 merged (PR 194); S3 study (PR 210, core 72 + variants 40 cells, not touched by this follow-up). Follow-up on branch `code/399-ruled` (stacked on PR 210's branch, pushed, no PR yet): the ruled default (`RATE` m_lo 1.0, `m_hi` the cap, only rises; `{"m_lo": 0.75}` reaches the old range; `levers.json` rate_control still off; note, register row, `pace.md`, design.md, tripwire re-pin, a smoke entry for the old range); the study driver's `ruled` stage (42 cells, run 49251818324 green) and the "Ruled" section of `report.md`. timing-check (49251822890) green. Local: 48 model tests pass, check_agent_docs pass.
+- **Next:** the guru merges PR 210; then open the follow-up PR from `code/399-ruled` (rebase on main if the merge makes it needed), read its standard-checks. The 392c run 9 report must label its `rate_control` arm as the old default 0.75 to the cap (the guru's ruling; not mine to edit).
+- **Decisions:** ruled stage cells = unreactive, pace, all three together with the ruled rate (no stagger), reference x 10, 500 paths, scenarios none, A1 to A4, 342c up and adverse. The stall scenarios are the `adv` cell field; the bracket is `results/headline/selected_up.json` and `selected_adverse.json`.
+- **Gotchas:** main's headline `run_cell` (392c) sets `ctx.rate` from the cell, so PR 210's driver as merged no longer switches the rate on (its results were produced before); the follow-up passes `rate=` in the cell. Artifact download is blocked: results come from `decode_read.py` on the run log.
+- **Resume:** open the PR after 210 merges.
+- **Not run:** a second seed; the standard-checks on the follow-up branch (no PR yet); the rate alone at the ruled range as its own cell.
+- **State:** review
 <!-- progress:end -->

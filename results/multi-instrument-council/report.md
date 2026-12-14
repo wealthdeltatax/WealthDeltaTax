@@ -21,3 +21,23 @@ One seed. The stall shocks and the 342c bracket sensitivities (S1's answers) wer
 
 ## The ruling the guru has to make
 Evidence for the default of the rate's range (currently 0.75 to the cap, six steps): the lowering side costs retirement and gives no failure protection; the rate on top of the pace adds nothing measurable. The options the data bear on: (1) keep the default as built; (2) move the low end to 1.0 (the rate only rises, range 1 to the cap, or keep the one-way flag), the best of the variants; (3) drop the rate from the council. 397c's report bounds the buildable range above 1.0 (the cap); the evidence here does not argue for going above it. Whichever is chosen, the change is a one-line default and a small follow-up, as the brief says.
+
+## Ruled (2026-12-14): the rate only rises
+The guru took option 2. The default range of `rate_control` is now **1.0 to the 249c cap** (`m_lo` 1.0, six steps, launch at exactly 1: no lowering side); the old 0.75 to the cap is the setting `{"m_lo": 0.75}` (a `lever_smoke.json` entry keeps it run). The rate stays off in every default scenario (`levers.json`: `rate_control` off), and this study claims no benefit from it. Run 9's `rate_control` arm used the old default; it is not rerun.
+
+**The two sensitivities, on the ruled setting** (`cells_ruled.csv`, run 49251818324): situations a and b at x 10, 500 paths of seed 20261118, the unreactive, the pace alone (364c), and all three with the ruled rate (together, no stagger), under the 256c stall scenarios A1 to A4 and the 342c selected-effects bracket (`selected_up`, `selected_adverse`). Breach share, percent of paths:
+
+| scenario | a: unreactive | a: pace | a: all three | b: unreactive | b: pace | b: all three |
+|---|---:|---:|---:|---:|---:|---:|
+| none | 15.8 | 0.8 | 1.2 | 0.2 | 0.0 | 0.0 |
+| A1 growth 0 | 23.2 | 0.8 | 1.4 | 7.8 | 0.8 | 0.4 |
+| A2 fall 30% | 24.6 | 1.2 | 1.0 | 6.8 | 0.4 | 0.0 |
+| A3 slow growth | 26.2 | 0.6 | 2.2 | 11.2 | 1.4 | 0.2 |
+| A4 two falls | 26.0 | 1.2 | 1.0 | 8.0 | 0.8 | 0.2 |
+| 342c up | 11.6 | 1.6 | 1.6 | 0.2 | 0.0 | 0.0 |
+| 342c adverse | 16.8 | 0.4 | 0.6 | 1.0 | 0.0 | 0.0 |
+
+- The shocks do not change the reading. In a the council (pace alone or all three) holds breach to 0.4 to 2.2 percent against 11.6 to 26.2 unreactive; in b the shocks lift the unreactive to 7 to 11 percent and either council holds it under 1.5. No 20-plus severity path with the pace on, bar 0.2 percent in b under A1.
+- The ruled rate adds nothing the pace does not: in a all three is level with the pace alone to within a point and a half (A3 2.2 against 0.6 is the largest gap, 11 paths of 500) and worse on "never reaches nine" (21.8 against 15.2 with no shock; 33.2 against 25.4 in A3), because the threshold control in the combination gives payers away (finding 6). In b all three is a little better than the pace under shocks (A3 0.2 against 1.4), at 500 paths and one seed: the size of noise, and the threshold is also in that cell, so it is not the rate's doing. The rate was above 1 in about 5 to 11 years in a and 0 to 1.5 in b (mean per path) (`rate_years_above1_mean`).
+- The 342c bracket moves the levels (a unreactive 11.6 up, 16.8 adverse) and not the order of the cells.
+- Not claimed: that the rate helps, or that all three beat the pace. One seed, 500 paths; no second seed; the rate alone with the ruled range was not run as its own cell.
