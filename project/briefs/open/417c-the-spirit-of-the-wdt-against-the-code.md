@@ -43,6 +43,4 @@ Changing code, specs or the author's statement; the papers; political and practi
 none
 
 ## Implementation notes
-<!-- progress:start -->
-- **Done:** none. **Next:** wait for the Needs line to clear and the author's word, then the guru sets Status to ready and names the agent. **State:** not started.
-<!-- progress:end -->
+Progress and change reports: `project/progress/417c.md` (the agent's file, 407c).

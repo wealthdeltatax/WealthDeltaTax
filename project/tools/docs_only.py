@@ -18,7 +18,7 @@ import subprocess
 import sys
 import urllib.request
 
-DOC_PREFIXES = ('project/briefs/', 'project/inbox/', 'project/agents/', 'research/notes/')
+DOC_PREFIXES = ('project/briefs/', 'project/progress/', 'project/inbox/', 'project/agents/', 'research/notes/')
 DOC_FILES = ('project/STATUS.md', 'project/decisions.md', 'project/lane-plan.html', 'project/lane-plan-lanes.json', 'project/brief-suggestions.md')
 
 WORKFLOW_FILE = 'model-checks.yml'

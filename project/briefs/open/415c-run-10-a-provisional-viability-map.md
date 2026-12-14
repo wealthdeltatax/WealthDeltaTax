@@ -39,6 +39,4 @@ Papers; political and practical implementation.
 Which axes to add (the author).
 
 ## Implementation notes
-<!-- progress:start -->
-- **Done:** none. **Next:** wait for the Needs line to clear, then the guru sets Status to ready and names the agent. **State:** not started.
-<!-- progress:end -->
+Progress and change reports: `project/progress/415c.md` (the agent's file, 407c).

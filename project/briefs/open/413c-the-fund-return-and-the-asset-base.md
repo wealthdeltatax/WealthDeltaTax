@@ -37,6 +37,4 @@ Forecasting returns.
 Whether the research lane (OpenAI) should source asset-base sizes first; the guru will ask the author at S1.
 
 ## Implementation notes
-<!-- progress:start -->
-- **Done:** none. **Next:** wait for the Needs line to clear, then the guru sets Status to ready and names the agent. **State:** not started.
-<!-- progress:end -->
+Progress and change reports: `project/progress/413c.md` (the agent's file, 407c).

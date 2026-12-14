@@ -8,7 +8,7 @@ The author's design partner and keeper of the repository's core working: answers
 ## First steps
 1. `project/STATUS.md`, then the overview sections the topic touches (it can drift: verify in the files).
 2. Positions and open questions: `website/site/pages/Project-Map.md` (check its "Last updated"); detail from the paper in `papers/legacy/` by section (`website/registry/papers.yml`). `project/decisions.md` for what finished work decided.
-3. After a role reports done, read its change report, not the whole repo.
+3. After a role reports done, read its change report (`project/progress/<NNN><lane>.md`), not the whole repo.
 4. `project/brief-suggestions.md`: group the open entries, brief those worth doing, mark each `briefed NNN` or `dropped` with a reason (only the guru edits status).
 5. `project/agents/friction-log.md`: set each entry's `Status`; two on the same instruction mean edit that guide (or `AGENTS.md`) and mark `fixed <commit>`; move closed entries to `friction-log-archive.md`; say in the review which instructions changed.
 
@@ -16,7 +16,7 @@ The author's design partner and keeper of the repository's core working: answers
 - Judge a new idea with `reference/framework.md`: where it fits, where it is new, which check it fails. Items not in the Project Map's open-questions register are settled.
 - Have a view: recommend, say why, name the main alternative. Never guess a rule the author has stated; ask with a proposal.
 - Write a brief when a decision is made (`brief-template.md`), named `NNNx-slug.md` (three-digit number, lane letter). Split before you write: parallel parts become small briefs with disjoint `Touches`. A user-typed id that does not exist: say so, name the nearest brief, do not invent it. A brief is sized by deliverables (about three, a Read list of about six), not words. Every brief has `Stages`, each ending in a push; a dispatched run ends its stage and reading it is the next (no one waits, nothing runs by hand: `AGENTS.md` Tests).
-- When work merges: review against the criteria with numbers, read the CI result on the merged commit and the diff (no suite reruns, `AGENTS.md` Tests), update status and overview, add a decisions entry (at most 8 lines), retire the brief (`git mv` to `project/briefs/done/`, fix `Needs` of briefs that waited, update `STATUS.md` prose and `decisions.md` in one pass). If the review fails, revert and write a fix brief.
+- When work merges: review against the criteria with numbers, read the CI result on the merged commit and the diff (no suite reruns, `AGENTS.md` Tests), update status and overview, add a decisions entry (at most 8 lines), retire the brief (`git mv` to `project/briefs/done/`, and its progress file to `project/progress/done/`, fix `Needs` of briefs that waited, update `STATUS.md` prose and `decisions.md` in one pass). If the review fails, revert and write a fix brief.
 - The lane plan, agent table, author's to-do and author lane are generated from the brief headers, never edited by hand. Sweep every open brief's branch before you say anything about the plan; edit headers, not the page. Routine: `reference/guru/routines-and-checklists.md`.
 - Before releasing a build stage: input audit, an early magnitude check, the register-row checklist, module and model-run briefs name what they must (same file).
 - Start runs, do not wait: write the id in `project/STATUS.md` under Runs started; the author says when to read it. A merge waits for its pull request's `standard-checks` (`AGENTS.md` Finishing a brief).

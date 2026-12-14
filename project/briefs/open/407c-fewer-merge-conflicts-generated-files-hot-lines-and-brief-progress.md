@@ -47,29 +47,4 @@ The author agreed to option 1: **stop pinning the file hashes and keep the numbe
 The author asked for the test proposals to be added to this brief and agreed with them: S2b (the hot files), S4 (a to g) and the local check before pushing. **The quiet moment for S3 is now:** no branch is open on a brief (400c merged on 2026-12-14; agents 2, 3, 4 and 6 have none), and the author has started no new briefs. Order: S3 first, then S2b, then S4. S4 changes the author's own rule (`AGENTS.md` Tests rule 1, 2026-12-01, "run none locally") at the author's request; the rest of the Tests section stays.
 
 ## Implementation notes
-<!-- progress:start -->
-- **Done:** S1 (PR 208); the author's tripwire ruling (option 1); S2 (a) to (d), with `tests/project/tools/test_one_item_a_line.py`.
-- **Next:** S3, when the guru names the quiet moment; then the two-PR merge test of the acceptance criteria, progress edits included.
-- **Decisions:** `inputs.json` and `legacy_digest.json` stay pinned (the rebuild check covers neither). Lists are sorted, not only one a line: git still conflicts when two branches append at one place.
-- **Gotchas:** two new names that sort next to each other still conflict; so do two raises of one file's budget row. `runner.py` is 566 of 575 lines.
-- **Resume:** branch `code/407-hot-lines`.
-- **Not run:** the two-PR test on Actions (after S3).
-- **State:** S2 pushed (`a9e3ae51` and the report commit).
-<!-- progress:end -->
-
-## Change report
-- S1 only. Changed `project/tools/build_lane_plan.py` (`--check` no longer compares; new `--stale`), `.github/workflows/lane-plan.yml` (runs `--stale`), new `.github/workflows/provenance.yml`, `tests/project/tools/test_build_lane_plan.py`, `tests/project/tools/test_parameter_provenance_generator.py`, `tests/model/data/test_parameter_provenance.py`, `.gitattributes`, `AGENTS.md` (one bullet). No change to any model file, default, tripwire content or study. The committed lane plan and provenance table are untouched; main's workflows keep them current. NEEDS THE GURU: the tripwire proposal, and the new workflow's push right.
-
-## Change report (S2 and the tripwire ruling, 2026-12-14)
-- Task: 407c, the tripwire ruling and S2.
-- Files changed: `project/restructure/move_tripwire.py` and its baseline (two pins dropped); `runner/runner.py` (imports, context fields and context call one a line, sorted); `levers.json` (levers by name, each note beside its lever; same content); `parameter-provenance-curated.csv` (sorted; same rows); `architecture.md` (budget rows sorted, totals table removed, `runner.py` budget 535 to 575); `conftest.py` and `test_budget.py` (the totals test removed); new `tests/project/tools/test_one_item_a_line.py`; `AGENTS.md`, the brief template, the code conventions and session rules, the guru checklists (re-pin and totals wording); `brief-suggestions.md`.
-- What is different now: a lever or pack brief does not touch the tripwire baseline; a new lever goes at its place by name.
-- New or changed interfaces: none. `conftest.budgets()` returns the rows only.
-- Acceptance criteria: tripwire holds with no re-pin of a number: not measured here (`standard-checks`, not read). Two-branch merge: partly met. Two local throwaway branches, each adding a lever (import, context field and row, `levers.json` entry, curated row, budget row), merged in turn with no conflict (git only; no checks, no PR, no progress edit). The full test waits for S3. `standard-checks` content: unchanged (one test removed, one file of five tests added to `tests/project`).
-- Tripwire pins: kept `inputs.json` and `legacy_digest.json`. The rebuild check (`build_gbr.py`) covers neither. So an input brief still re-pins the `inputs.json` line, against the ruling's sentence that an input brief never touches the baseline: the guru or author may drop it too. The `legacy` check already fails on an edited fixture, so its pin could also go.
-- Deviations from the brief: budgets: the totals were deleted (not generated); the raise history is frozen in place and new reasons go in the change report. `levers.json`: "one object per block" read as one top-level key a line with its note beside it; the schema is unchanged. When two levers are invalid at once, which one the error names may differ (settings are now read in name order).
-- Risks / follow-ups: `lever_smoke.json` and the ranking csv are still appended lists (in `brief-suggestions.md`).
-- Instruction friction: none.
-- Verification: `check_agent_docs.py` and `build_lane_plan.py --check` exit 0; edited Python and JSON parse; `levers.json` loads equal to before; no tests run locally. `standard-checks` and `timing-check`: started, not read (ids in the pull request).
-- Overview sections likely needing an update: none.
-- Commit / branch: `a9e3ae51` and the report commit, `code/407-hot-lines`.
+Progress and change reports: `project/progress/407c.md` (the agent's file, 407c).

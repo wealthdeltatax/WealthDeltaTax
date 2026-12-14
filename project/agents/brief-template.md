@@ -48,11 +48,16 @@ Only the checks that prove this brief: name the test files and quick checks; no 
 The implementer asks rather than guesses on these.
 
 ## Implementation notes
+Progress and change reports: `project/progress/<NNN><lane>.md` (the agent's file, 407c).
+```
+The agent creates that file at its first stage (`handover.md`); the progress block and the change reports (`change-report.md`) go there, not in the brief.
+
+The progress block:
+```
 <!-- progress:start -->
 - **Done:** / **Next:** / **Decisions:** / **Gotchas:** / **Not run:** / **State:** (pushed commit)
 - **Resume:** exact branch name and `git fetch origin <branch>:refs/remotes/origin/<branch>`, last block pushed, first action
 <!-- progress:end -->
 ```
-Then the change report (`change-report.md`) goes under the progress block.
 
 **Touches checklist (friction 341c, 333c).** A brief that adds a lever with a new module also touches `runner.py` (the context field), the layer table in `conftest.py`, the budget rows in `architecture.md`, `lever-register.md` and a workflow caller (407c: a lever does not touch the tripwire baseline). A brief that widens a lever's range greps for the same bound downstream (`replacement.py` refused S1 below 0) and lists the files, tests included (a test file can sit at its budget). A brief that scales a household-year quantity says to do it inside `arm.py`'s own `_year` (a driver patch cannot be scaled from above; `line-anchor.md`).
