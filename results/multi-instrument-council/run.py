@@ -11,7 +11,7 @@ import sys, os, json, time, argparse, importlib.util, multiprocessing as mp
 from pathlib import Path
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--stage', required=True, choices=('core', 'variants'))
+ap.add_argument('--stage', required=True, choices=('core', 'variants', 'ruled'))
 ap.add_argument('--workers', type=int, default=1)
 ap.add_argument('--out', default='out')
 ap.add_argument('--smoke', action='store_true', help='50 paths, 30 years, two cells: a check of the driver, not the study')
@@ -35,12 +35,12 @@ if SMOKE:
     hr.H = 30
 SEED = hr.SEEDS[0]
 tg.SEEDS3 = (SEED,)                                               # one seed: cell_row reads it
-N = 50 if SMOKE else 1_000
+N = 50 if SMOKE else (500 if ARGS.stage == 'ruled' else 1_000)
 END = 150_000.0
 PACE = dict(levels=5, r_low=10.0, r_high=30.0, k=3, lag=1, ewma=1, dead=0.0, step=None, dwell=0)          # 364c's base control at lag 1
 WATCH = dict(watch=True)                                          # the pace as the unreactive rule; the runway is read
 THR = dict(path='controlled', w_start=4.0, w_low=0.5, steps=6, start=1.0, r_low=20.0, r_high=40.0, lag=0, ewma=1, dwell=0, up=True, max_passes=40)
-RATE = dict(m_lo=0.75, m_hi='cap', steps=6, r_low=20.0, r_high=40.0, lag=0, ewma=1, dwell=0, up=True, max_passes=60)          # 399c's defaults (core/threshold.py RATE)
+RATE = dict(m_lo=0.75, m_hi='cap', steps=6, r_low=20.0, r_high=40.0, lag=0, ewma=1, dwell=0, up=True, max_passes=60)          # 399c's defaults AS BUILT, the old range 0.75 to the cap: the study ran this; the ruled default is m_lo 1.0 (the `range_1_cap` variant; run `--stage ruled`)
 IDENT = dict(RATE, m_lo=1.0, m_hi=1.0, steps=2)                  # the multiplier at 1 on every level: the identity cell
 RT = [None]
 CTL = [None]
@@ -80,6 +80,17 @@ def times(T, H):
     return np.where(np.asarray(T) > 0, T, H + 1).astype(float)
 
 
+RULED = dict(RATE, m_lo=1.0)                                    # the guru's ruling of 2026-12-14: the rate only rises (1.0 to the cap); the default of core/threshold.py RATE
+
+
+def scenarios():
+    """The ruled stage's labelled sensitivities, on the reference cells: the 256c stall scenarios A1 to A4 (`adv`) and the 342c selected-effects bracket (results/headline/selected_up.json and selected_adverse.json)."""
+    out = [('none', {})] + [(a, dict(adv=a)) for a in ('A1', 'A2', 'A3', 'A4')]
+    for k in ('up', 'adverse'):
+        out.append((f'selected_{k}', dict(eff=dict(json.load(open(f'results/headline/selected_{k}.json', encoding='utf-8'))['effects']))))
+    return out
+
+
 def three(order='together', pace=PACE, thr=THR, rate=RATE):
     """(thr, pace, rate) with the bands staggered as the order says (council.staggered)."""
     o = cn.staggered(order, pace, thr, rate)
@@ -88,6 +99,9 @@ def three(order='together', pace=PACE, thr=THR, rate=RATE):
 
 def settings(stage):
     """[(label, thr or None, pace control or None, rate or None)]."""
+    if stage == 'ruled':
+        t, p, r = three('together', rate=RULED)
+        return [('unreactive', None, None, None), ('pace', None, PACE, None), ('all_ruled', t, p, r)]
     if stage == 'core':
         v = [('unreactive', None, None, None), ('pace', None, PACE, None), ('threshold', THR, WATCH, None), ('both', THR, PACE, None), ('rate', None, WATCH, RATE), ('pace_rate', None, PACE, RATE), ('thr_rate', THR, WATCH, RATE),
              ('both_rate1', THR, PACE, IDENT)]
@@ -172,11 +186,11 @@ def control_row(raw, hk, ex, H, thr_on=False):
 
 
 def job(item):
-    sit, x, label, thr, pace, rate = item
+    sit, x, label, thr, pace, rate, sc = item
     t0 = time.time()
     try:
         CTL[0], RT[0] = pace, rate
-        c = hr.cell(sit, x=x, levy='N1', end=END, thr=thr)
+        c = hr.cell(sit, x=x, levy='N1', end=END, thr=thr, rate=rate, **sc[1])                # main's headline run_cell sets ctx.rate from the cell (392c); the set_sit wrapper below is kept for the old driver code path
         raw, hk, ctx0, th2, xs = hr.run_cell(c, SEED, 0, N)
         if CTL[0] is not None and (hk.ctl is None or type(hk).__name__ != 'ProCouncil'):
             raise RuntimeError(f'the run built {type(hk).__mro__[:4]}, not the study hook with the control: the control would not act')
@@ -200,7 +214,7 @@ def job(item):
         u = dict(block='S', sit=sit, x=x, levy='N1', end=int(END), start=None, n=None, shape='log_linear', kind='grid', path=label)
         row = tg.cell_row(u, c, cat, xs, time.time() - t0)
         row.update(control_row(raw, hk, ex, hr.H, thr is not None))
-        row.update(setting=label, pace_control='on' if pace and not pace.get('watch') else 'off', threshold_control='on' if thr else 'off', rate_control='on' if rate else 'off')
+        row.update(scenario=sc[0], setting=label, pace_control='on' if pace and not pace.get('watch') else 'off', threshold_control='on' if thr else 'off', rate_control='on' if rate else 'off')
     except Exception as e:
         import traceback
         print('FAILED', item[:3], repr(e)[:300], flush=True)
@@ -221,24 +235,25 @@ def fmt(v):
 
 def main():
     t0 = time.time()
-    xs = (10.0, 20.0, 30.0) if ARGS.stage == 'core' else (10.0, 20.0)
+    xs = (10.0, 20.0, 30.0) if ARGS.stage == 'core' else ((10.0,) if ARGS.stage == 'ruled' else (10.0, 20.0))
     cells = [(s, x) for s in hr.SITS for x in xs]
     if SMOKE:
         cells = cells[:1]
-    jobs = [(s, x, lab, thr, pace, rate) for s, x in cells for lab, thr, pace, rate in settings(ARGS.stage)]
+    scs = scenarios() if ARGS.stage == 'ruled' else [('none', {})]
+    jobs = [(s, x, lab, thr, pace, rate, sc) for s, x in cells for lab, thr, pace, rate in settings(ARGS.stage) for sc in (scs[:2] if SMOKE else scs)]
     print(f'399c {ARGS.stage}: {len(jobs)} jobs, {N} paths, horizon {hr.H}, workers {ARGS.workers}', flush=True)
     res = list(mp.get_context('fork').Pool(ARGS.workers, maxtasksperchild=1).imap_unordered(job, jobs, chunksize=1)) if ARGS.workers > 1 else [job(j) for j in jobs]
     ok = [r for _, r, e in res if r is not None]
     failed = [dict(job=list(i[:3]), why=e) for i, r, e in res if r is None]
-    head = ['situation', 'x', 'setting', 'pace_control', 'threshold_control', 'rate_control']
+    head = ['situation', 'x', 'scenario', 'setting', 'pace_control', 'threshold_control', 'rate_control']
     cols = head + [k for k in (ok[0] if ok else {}) if k not in head] + sorted({k for r in ok for k in r} - set(head) - set(ok[0] if ok else {}))
-    ok.sort(key=lambda r: (r['situation'], r['x'], r['setting']))
+    ok.sort(key=lambda r: (r['situation'], r['x'], r.get('scenario', ''), r['setting']))
     os.makedirs(ARGS.out, exist_ok=True)
     with open(Path(ARGS.out) / 'cells.csv', 'w', newline='\n') as fh:
         fh.write(','.join(cols) + '\n')
         for r in ok:
             fh.write(','.join(fmt(r.get(c)) for c in cols) + '\n')
-    meta = dict(stage=ARGS.stage, smoke=SMOKE, horizon=hr.H, seed=SEED, paths=N, jobs=len(jobs), failed=failed, breach_pct_gdp=tg.BREACH, ladder=THR, rate=RATE, pace=PACE, wall_s=round(time.time() - t0, 1))
+    meta = dict(stage=ARGS.stage, smoke=SMOKE, horizon=hr.H, seed=SEED, paths=N, jobs=len(jobs), failed=failed, breach_pct_gdp=tg.BREACH, ladder=THR, rate=RULED if ARGS.stage == 'ruled' else RATE, pace=PACE, wall_s=round(time.time() - t0, 1))
     (Path(ARGS.out) / 'meta.json').write_text(json.dumps(meta, indent=1, sort_keys=True), encoding='utf-8')
     print(json.dumps(meta, indent=1, sort_keys=True), flush=True)
     if failed:
