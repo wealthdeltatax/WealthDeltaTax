@@ -15,7 +15,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 4 | free |  |
 | Agent 5 | 407c (Fewer merge conflicts) |  |
 | Agent 6 | free |  |
-| OpenAI agent (notes only) | 402r (The ONS Round 8 correction of 3 December 2…) |  |
+| OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
 Six agents only. Agents change skill with the brief. Modes: Manual (default) or Automated, named in the session prompt (`AGENTS.md`).
@@ -25,6 +25,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-14: 402r retired; OpenAI notes OA-20261214-01 to 10 copied and indexed (sources for I-D7e and I-D7j; no evidence for the reserve multiple, schedule family, horizon or threshold basis; `schedule_family` and `threshold_basis` are read by no code).
 - 2026-12-14: PR 216 merged; 399c retired (rate default ruled, no benefit claimed beyond the pace). PR 215 (`. ` workflow names) awaits green.
 - 2026-12-14: next phase written as eight held briefs (408c to 415c) staged after 407c; plan in `project/next-phase.md`; nothing started.
 - 2026-12-14: 374c (the explorer) closed by the author.

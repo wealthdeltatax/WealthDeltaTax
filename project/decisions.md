@@ -2,6 +2,10 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-14 402r retired: the open source questions answered
+
+Read OA-20261214-01 to 10 (the OpenAI agent's final set; earlier answers are OA-20261213-08 to 15). Findings: I-D7e source is the ONS Ownership of UK shares 2024 dataset, Table 13 (2.54tn); I-D7j is ONS series DEYF (53.7% 2014, 58.8% 2024); the reserve multiple of three, the schedule family, the 100-year horizon and the house-price-per-adult threshold are design choices or conventions with no external evidence (to be labelled as such); I-D1g's formula is right but 117 and 0.30 are not reproduced from the JST returns (needs a code trace, not briefed); the ONS Round 8 corrected workbook is still not published (edition list unchanged 24 January 2025). Two notes disagree with earlier ones (the long-reserve fill time: low confidence here, the earlier note found the long reserve alone, median 7); the earlier, more specific answer stands. Checked in the repo: `schedule_family` and `threshold_basis` appear only in `levers.json` and no code reads them, so they are dead metadata (344c M14 said delete or read). The 394c table says 100 sourceless rows and its tag breakdown sums to 95; not reconciled. Nothing in the provenance table changed.
+
 ## 2026-12-14 399c retired: the multi-instrument council, rate default ruled
 
 Merged (PRs 182, 194, 210, 216). The rate multiplier's default is the ruled one: `m_lo` 1.0, `m_hi` the cap, only rises, `rate_control` off in `levers.json`; `{"m_lo": 0.75}` reaches the old range. Stall scenarios A1 to A4 and the 342c bracket (run 49251818324, 42 cells, one seed, 500 paths): the shocks do not change the order, and the ruled rate adds nothing the pace does not; no benefit claimed. The run 9 report's rate arm is labelled as run on the old default. Not run: a second seed; the rate alone at the ruled range.

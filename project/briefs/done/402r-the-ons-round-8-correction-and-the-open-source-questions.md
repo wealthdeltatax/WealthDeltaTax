@@ -1,6 +1,6 @@
 # 402: The ONS Round 8 correction of 3 December 2026 and the open source questions from 395r
 
-- **Status:** ready
+- **Status:** done; delivered by the OpenAI agent as OA-20261213-07 to 16 and OA-20261214-01 to 10; retired 2026-12-14
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 2
@@ -54,5 +54,5 @@ S1 is accepted: the notes are copied and indexed. What they settle: the ONS corr
 - **Gotchas:** none.
 - **Resume:** none.
 - **Not run:** everything.
-- **State:** not started
+- **State:** done (the guru read and indexed the notes; the ONS corrected workbook is still not published, the standing watch is a one-line check for whoever next runs 405c)
 <!-- progress:end -->

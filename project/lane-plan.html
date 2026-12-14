@@ -266,8 +266,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "4", name: "Agent 4", note: "" },
     { id: "5", name: "Agent 5", note: "407c (Fewer merge conflicts)" },
     { id: "6", name: "Agent 6", note: "" },
-    { id: "O", name: "OpenAI agent (notes only)", note: "402r (The ONS Round 8 correction of 3 December 2…)" },
-    { id: "E", name: "You · decisions", note: "decisions for 400c, 402r, 407c, 408c, 409c, 410c, 411c, 412c, 413c, 414w, 415c" },
+    { id: "O", name: "OpenAI agent (notes only)", note: "" },
+    { id: "E", name: "You · decisions", note: "decisions for 400c, 407c, 408c, 409c, 410c, 411c, 412c, 413c, 414w, 415c" },
     { id: "G", name: "Held", note: "408c (A second reading of run 9), then 409c, 410c, 414w, 411c, 412c, 413c, 415c" }
   ];
   // lanes:end
@@ -275,7 +275,6 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // plan:start
   var B = [
     { id: "400c", lane: "3", at: 0, len: 2, st: "ready", t: "Searching the council rule parameters for policies that survive the shocks", needs: [], why: "Rules set by hand (bands, gains, lag, menu size, dwell, instrument order) only show the points the author thought of.", files: "results/council-search/ (new: driver, report, tables, caller…" },
-    { id: "402r", lane: "O", at: 0, len: 3, st: "ready", t: "The ONS Round 8 correction of 3 December 2026 and the open source questions from 395r", needs: [], why: "395r left four open questions the numbers depend on.", files: "Notes under project/inbox/ on inbox/openai only." },
     { id: "407c", lane: "5", at: 0, len: 3, st: "review", t: "Fewer merge conflicts: generated files out of branches, one item to a line, progress out of the brief", needs: [], why: "Two open pull requests that add independent work should merge without a human resolving anything.", files: "" },
     { id: "408c", lane: "G", at: 0, len: 1, st: "hold", t: "A second reading of run 9: what the data already says", needs: [{ id: "400c" }, { id: "407c" }], why: "The author thinks run 9 is not fully explored.", files: "results/headline-second-reading/ (new): scripts, report.md.…" },
     { id: "409c", lane: "G", at: 0, len: 3, st: "hold", t: "What limits the nine: the early-years decomposition and a two-phase council", needs: [{ id: "408c" }, { id: "407c" }], why: "Under the proactive council the breach ends but the nine is slow (a 178 years at x 20, 270 at x 30; b about 100).", files: "results/limits-of-the-nine/ (new); the council rule in model…" },
@@ -415,7 +414,6 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "branches", "t": "Delete the old remote branches", "tag": "now", "when": "Housekeeping; the guru never deletes remote branches", "why": "Merged and abandoned `brief/*` branches clutter the repository. Only you delete remote branches.", "steps": ["`git fetch --prune origin`", "`git branch -r --merged origin/main` lists the merged ones", "Delete those on GitHub (Branches page) or `git push origin --delete <name>`; keep `inbox/openai` and any branch of a brief that is not yet merged"], "qs": []},
     {"id": "tag", "t": "Tag the legacy models", "tag": "later", "when": "Any time", "why": "Mark the last commit with the legacy models before the clean-up as `legacy-models-2026-11`.", "steps": ["`git tag legacy-models-2026-11 <commit>` then `git push origin legacy-models-2026-11`"], "qs": []},
     {"id": "400c", "t": "400c: Searching the council rule parameters for…", "tag": "decision", "when": "Needed for 400c", "why": "Rules set by hand (bands, gains, lag, menu size, dwell, instrument order) only show the points the author thought of.", "steps": [], "qs": ["none"], "bar": "400c"},
-    {"id": "402r", "t": "402r: The ONS Round 8 correction of 3 December 2…", "tag": "decision", "when": "Needed for 402r", "why": "395r left four open questions the numbers depend on.", "steps": [], "qs": ["none"], "bar": "402r"},
     {"id": "407c", "t": "407c: Fewer merge conflicts", "tag": "decision", "when": "Needed for 407c", "why": "Two open pull requests that add independent work should merge without a human resolving anything.", "steps": [], "qs": ["none"], "bar": "407c"},
     {"id": "408c", "t": "408c: A second reading of run 9", "tag": "decision", "when": "Needed for 408c", "why": "The author thinks run 9 is not fully explored.", "steps": [], "qs": ["none"], "bar": "408c"},
     {"id": "409c", "t": "409c: What limits the nine", "tag": "decision", "when": "Needed for 409c", "why": "Under the proactive council the breach ends but the nine is slow (a 178 years at x 20, 270 at x 30; b about 100).", "steps": [], "qs": ["none"], "bar": "409c"},
