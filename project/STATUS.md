@@ -13,7 +13,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 2 | free |  |
 | Agent 3 | free |  |
 | Agent 4 | free |  |
-| Agent 5 | 407c (Fewer merge conflicts) |  |
+| Agent 5 | free |  |
 | Agent 6 | free |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
@@ -25,6 +25,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-14: PR 227 merged; 407c retired (hot files, path gate, equality tests out of the default run, local check before pushing).
 - 2026-12-14: PR 221 merged (407c S3): progress blocks and change reports moved to `project/progress/`; 407c continues with S2b and S4.
 - 2026-12-14: PR 220 merged; 400c retired (the fastest rules under the 5% limit replace the six in 11 to 12 years but only a third stays replaced at year 100; no cap or schedule setting holds it; run 10 should measure whether replacement holds).
 - 2026-12-14: PR 215 merged: workflows that belong to no brief start with `. ` (a full stop) so they sort first; `! ` did not work.

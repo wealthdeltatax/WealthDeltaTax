@@ -2,7 +2,7 @@
 
 - **Status:** unassigned; Staged (author, 2026-12-14): the author wants every open brief finished and 407c done before any of this starts. Staged after 407c. Nothing here is released until the guru says so.
 - **Agent:** none
-- **Needs:** 408c, 407c
+- **Needs:** 408c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-14

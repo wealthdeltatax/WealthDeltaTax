@@ -1,6 +1,6 @@
 # 407: Fewer merge conflicts: generated files out of branches, one item to a line, progress out of the brief
 
-- **Status:** review; the tripwire ruling and S2 pushed; S3 waits for the guru's quiet moment
+- **Status:** done; S1 to S4 merged (PRs 208, 214, 221, 227); retired 2026-12-14
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 5

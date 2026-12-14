@@ -2,7 +2,7 @@
 
 - **Status:** unassigned; Staged (author, 2026-12-14): to be run late, right before the author is ready to start writing papers. Not before the model briefs 408c to 415c are done. Designed and ready; no agent named until the author says so.
 - **Agent:** none
-- **Needs:** 415c, 416r
+- **Needs:** 416r
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-14
