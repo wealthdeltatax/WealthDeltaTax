@@ -1,0 +1,8 @@
+{
+ "brief": "407c",
+ "name": "merge test fund_floor",
+ "args": [
+  "--lever",
+  "fund_floor=on"
+ ]
+}

@@ -30,6 +30,7 @@ LAYER = {   # architecture.md 5.1; one module a line, sorted (407c)
     'out/split': 5,
     'out/writer': 5,
     'runner/arm': 3.6,
+    'runner/floor_rule': 3.55,
     'runner/flow_switches': 3.55,
     'runner/fund_switches': 3.55,
     'runner/groups': 3.7,
