@@ -1,8 +1,8 @@
 # 374: The interactive scenario explorer (levers by outcomes)
 
-- **Status:** ready; released by the author 2026-12-13
+- **Status:** underway; S1 design ruled by the author 2026-12-13 (see the ruling); S2 starts
 - **Agent:** 2
-- **Needs:** ~403c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-11 ("fixed views for now, plan interactive")
@@ -41,16 +41,30 @@ Since this was held: the three-axis failure reporting is ruled (severity, persis
 ## Author ruling 2026-12-12 (map)
 The map colour is user-selectable between the three failure axes (severity, persistence, runway tier), with a visible legend of the stated bands. No default tier is privileged in wording.
 
+## Author ruling on the S1 design note (2026-12-13, night)
+The author accepted the design (`results/dashboard/explorer-design.md`, PR 203): parallel coordinates over the computed cells, selectors that offer only computed values, no interpolation. Answers to its six questions:
+1. **Opening tier:** each outcome axis opens on "any breach" (`breach_pct`, the sum of the severity bands), so no tier is privileged; the viewer chooses a tier.
+2. **Colour bins:** four (under 1%, 1 to under 10%, 10 to under 50%, 50% and over), one single-hue ramp with steps in lightness.
+3. **Descent:** split into three axes (start, years, shape), the unused ones greyed when the threshold is fixed; order by start, then years, then shape.
+4. **P10 to P90 per lever:** dropped from this view; the 342c fan is a separate panel in a later stage.
+5. **One page with a study switch.** S2 builds the grid (385c) in `results/dashboard/`; S3 adds the 397c schedule study as a column set behind the switch. Always draw the reference cell as a strong line (OA-20261208-12).
+6. **The old Map view:** keep both until the explorer is complete, then replace the Map view.
+S2: the page reads the committed `cells.csv` through `slim.py`, a test that the page embeds exactly the committed rows and the stated bands and that no lever value outside the computed set is selectable, `check_headless.py` gets the view, a phone-width check. No new run. **Mode:** Manual. Run 9 or the 401c csv, when they land, are added as column sets, not new views.
+
 ## Next in this agent's plan (guru, 2026-12-13 afternoon)
 Take this after 403c (`project/briefs/open/403c*`). S1 stops for the author. If agent 2 has no tokens, agent 6 takes it after 405c: say so in the progress block.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** nothing yet.
-- **Next:** none until released.
-- **Decisions:** none.
-- **Gotchas:** none.
-- **Resume:** none.
-- **Not run:** everything.
-- **State:** hold
+- **Done:** S1, the design note `results/dashboard/explorer-design.md` and a mock on real data (`results/dashboard/explorer_mock.py` builds `explorer-mock.html` from `results/threshold-grid/cells.csv`, 228 computed cells). Parallel coordinates with stepped selectors that reach only computed cells, the three failure axes on the outcome side, a colour switch (none, severity, persistence, runway) with a stated legend, no tier the default colour, no number computed in the page. New test `tests/project/tools/test_explorer_mock.py`.
+- **Next:** the author reads the note and rules on its six open questions (opening tier per axis, the colour bins, the descent axis, P10 to P90 per lever, one page or two, the old Map view). Then S2: the view in `results/dashboard/`, its test, the headless check.
+- **Decisions:** the 385c grid is the data source (the only merged grid with the three axes as stored shares); the 397c schedule study has the axes on other levers (a second page); run 8's cube, the proactive council, the fund-cap council and the 401c tables lack the axes or a csv. Selectors replace sliders so no uncomputed cell is reachable.
+- **Gotchas:** the stored bands close to 1e-3, not 1e-6 (six-digit storage). The mock opens each outcome axis on its worst tier, which is a choice (question 1). It does not yet mark the reference cell.
+- **Resume:** branch `code/374-explorer-design`; if agent 2 has no tokens for S2, agent 6 takes it after 405c.
+- **Not run:** the test (Actions only; its logic ran as a plain script and passed), the headless dashboard check, phone width, Firefox and Safari.
+- **Checks:** `standard-checks` green on PR 203 (run 151244027396, read; it includes `test_explorer_mock.py`).
+- **State:** review (S1 stops for the author)
 <!-- progress:end -->
+
+## Change report
+- Added `results/dashboard/explorer-design.md`, `results/dashboard/explorer_mock.py`, `results/dashboard/explorer-mock.html`, `tests/project/tools/test_explorer_mock.py`. No change to `build.py`, `index.html`, the model, any default or any study. Inside the brief's Touches (`results/dashboard/`, its test). No run started. READY: no, NEEDS THE AUTHOR (S1 stops for the author's ruling).

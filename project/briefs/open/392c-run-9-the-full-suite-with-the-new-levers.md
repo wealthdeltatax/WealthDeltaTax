@@ -56,6 +56,9 @@ The plan is approved: four parts of about 550 weight, the arms as listed, `SEC_P
 2. **Add the 399c arm now**: PR 194 is merged (`rate_control`). N1, both situations, x 10, 20, 30, the rate multiplier at the reference setting in 399c's S2 note (if none is named, the middle of its range, written in the plan), at most 100 weight, labelled `rate_control`, with its unreactive pair already in `unreactive_pair`. The Needs is dropped.
 Wire the arms, run `--smoke` on Actions, then dispatch part 0 (`--confirm-full 392c`); the predictions are committed (`results/headline/run9-predictions.md`) and 389c S2 is read. Read part 0, then dispatch the other three together. Write each run id as "started, not read".
 
+## Guru ruling on the household closure tolerance (2026-12-14)
+Loosen `model/model_v3/core/household.py` line 87 from 1e-9 to **1e-8 relative** to the balance (295c did the same step once; the failing gap is 1.3e-9 to 7e-9 at a large balance, rounding, not a leak). Keep the check and add a test that a gap of 1e-6 relative still raises. Writing the path out is refused: it would hide the cell. The change moves no number (it only stops an assertion), so the tripwire holds and run 9's other cells stand; rerun **only** the two missing cells (`schedule_397`, situation b, `flat_0.1_end_300k`, x 10 and x 20) on Actions as a small arm run and add them to the 397c table of the run 9 report. The two unscored predictions: add the year-50 runway to the arm rows' `summarize` output only if it is a small change, otherwise score 13 from the unreactive grid as the report already does and say the arm rows are the gap; read `flows.csv` for prediction 14.
+
 ## Implementation notes
 <!-- progress:start -->
 - **Mode:** Manual (the author's instruction, 2026-12-13): no dispatch; stop here.
