@@ -50,6 +50,7 @@ from model_v3.core import support as U
 from model_v3.core import threshold as ths
 from model_v3.core import waterfall as wf
 from model_v3.runner import arm as ab
+from model_v3.runner import floor_rule as x_floor_rule
 from model_v3.runner import flow_switches as fsw
 from model_v3.runner import fund_switches as fs
 from model_v3.runner import line_anchor as la
@@ -90,6 +91,7 @@ class Ctx:
     fcap: object = None                 # waterfall.cap_setting(levers) (336c): None, no fund cap | {'multiple', 'use'}
     fflow: object = None                # flow_rule.setting(levers) (396c): None, no flow ceiling | {'form', 'level', 'k'}
     fund: object = None                 # fund_switches.setting (216c): None, every fund switch off
+    fund_floor: object = None           # floor_rule.setting (407c merge test)
     gov: object = None                  # fund_switches.cost (304c): None, the fund pays its own running cost
     inc: str = 'proportional'           # incidence(levers) (315c): the lever `incidence`, 'proportional' (default) or 'etb'
     lbound: object = None               # waterfall.bound_setting(levers) (349c): None | 'a3' | the multiple of GDP the l A part of L* is capped at
@@ -132,6 +134,7 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
                eff=ef.setting(levers),
                fcap=wf.cap_setting(levers),
                fflow=fr.setting(levers),
+               fund_floor=x_floor_rule.setting(levers),
                gov=fs.cost(levers),
                inc=incidence_method(levers),
                lbound=wf.bound_setting(levers),
