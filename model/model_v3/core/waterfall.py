@@ -107,6 +107,7 @@ def check(cfg):
     cfg.pop('l_bound', None)                                                          # 349c: bound_setting's value, read by waterfall_fund
     cfg.pop('return_size', None)                                                      # 401c: return_size_setting's dict, read by waterfall_fund
     cfg.pop('reserve_gdp', None)                                                      # 320c: unit_setting's share, read by waterfall_fund
+    cfg.pop('couple', None)                                                          # 411c: the coupled levy's arrays, read by waterfall_fund
     cfg.pop('regime', None)                                                           # 339c: the promise regime (`regime`) is read by waterfall_fund
     x = {k: cfg.pop(k, v) for k, v in EXTRA.items()}
     if x['n'] < 0 or x['o'] < 0:
@@ -154,6 +155,9 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     ug = (cfg or {}).get('reserve_gdp')                                               # 320c: None (A from the receipts) or the percent of GDP A is tied to
     if ug is not None and (A is not None or gdp is None):
         raise ValueError('reserve_unit_gdp needs gdp and no given A')
+    cpl = (cfg or {}).get('couple')                                                   # 411c: None, or the levy still to be scaled: dict(lines, full, levy, scale), the last two filled here
+    own_A = cpl is not None and A is None and ug is None
+    rec = rec if cpl is None else rec.copy()
     A = (ug / 100.0 * np.asarray(gdp, float) if ug is not None else fd.reserve_unit(rec - ref, d, ref)) if A is None else np.asarray(A, float)
     lb = (cfg or {}).get('l_bound')                                                   # 349c: None, 'a3' (l A from the mean refund) or g (l A at most g x GDP)
     lb = float(lb) if isinstance(lb, (int, float)) and not isinstance(lb, bool) else lb   # 351c B4: an int set directly in cfg counts as its float
@@ -187,6 +191,15 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     skipped = z() if fcap and fcap.get('gdp') else None                               # 391c: the release a council reversal withheld (pounds, per year)
     re = z() if rsz else None
     for t in range(T):
+        if cpl is not None:                                                               # 411c: the year's levy, scaled by the share retired in the years before; A, S* and l A follow the receipts
+            cpl['scale'][t] = hook.retired(cpl['lines'])
+            cpl['levy'][t] = cpl['scale'][t] * cpl['full'][t]
+            rec[t] = rec[t] + cpl['levy'][t]
+            if own_A and d['a'] != 'A3':
+                A[t] = fd.reserve_unit((rec - ref)[:t + 1], d, ref[:t + 1])[-1]
+                st[t] = d['s'] * A[t] if d['s_b'] is None else st[t]
+                if lb != 'a3':
+                    lA[t] = d['l'] * A[t] if not isinstance(lb, float) else np.minimum(d['l'] * A[t], lb * np.asarray(gdp, float)[t])
         if rsz:                                                                           # 401c: the return falls with the opening fund against M x GDP (smooth, no step); `r` keeps the drawn return, `re` the one earned
             re[t] = rsz['floor'] + (r[t] - rsz['floor']) / (1.0 + (np.maximum(S + L, 0.0) / (rsz['base'] * np.asarray(gdp, float)[t])) ** rsz['q'])
         S, L = S * (1.0 + (re[t] if rsz else r[t])), L * (1.0 + (re[t] if rsz else r[t]))   # the year's return revalues the opening balances: not cash, so a loss cannot make the year's cash negative
