@@ -47,6 +47,7 @@ Entries dated 2026-12-12 and older are in `project/status-archive.md`.
 See `project/OVERVIEW.md` section 6. Priority list carried over from `project/todo.md`: citation button, CLOSE updates, PDF title page, WFR refactor, WP Appendix B forward links, internal bibliography to Zenodo v2.
 
 ## Waiting on the author
+- **Run 10:** the author expects a run 10 to explore further (pace to x 100); no brief until the open ones are finished.
 - **Run 9:** the plan and predictions are approved; part 0 goes when agent 4 has wired the arms (nothing for you unless you want to change the grid).
 - **ONS Round 8 corrected workbook:** unpublished; `compare.py` (405c) runs on it when it appears; OpenAI watches the page (402r). Optional: attach the November 2026 OBR databank workbook.
 - **Old PRs and branches:** PRs 183, 3 and 4 closed (author, 2026-12-13). Still open: PR 2; old branches `docs/scaffold-audit` and `chore/markitdown-pdf-reader`: close or delete as you wish. `project/housekeeping/` has the scripts.

@@ -2,6 +2,11 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-14 (tripwire, naming, run 10)
+- **Tripwire (407c):** option 1 (author): the file hashes of `levers.json` and the pack are no longer pinned; the 20-path numbers and the rebuild check stay. 407c moves to agent 5.
+- **Naming (PR 212):** brief number first in workflow names, run names and PR titles; workflows with no brief start with `! `.
+- **Run 10 (author):** run 9 is informative and shows room to explore further: the next run goes to **x 100**, with the levers found useful; 392c is not redone for this. No brief yet: the author wants the open briefs finished first.
+
 ## 2026-12-14 (399c rate default ruled)
 - **399c S3 (PR 210):** the pace does the work and the rate adds nothing on top; the rate alone breaches more than the unreactive (its lowering side gives revenue away, as 386c's threshold did). Ruled: the rate default is **1.0 to the cap** (it only rises); not part of any default scenario; run 9's `rate_control` arm (old default 0.75 to cap) is labelled, not rerun.
 
