@@ -25,6 +25,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-14: PR 215 merged: workflows that belong to no brief start with `. ` (a full stop) so they sort first; `! ` did not work.
 - 2026-12-14: audit briefs 416r, 417c, 418c written and held, to run before the papers (`project/next-phase.md`).
 - 2026-12-14: 402r retired; OpenAI notes OA-20261214-01 to 10 copied and indexed (sources for I-D7e and I-D7j; no evidence for the reserve multiple, schedule family, horizon or threshold basis; `schedule_family` and `threshold_basis` are read by no code).
 - 2026-12-14: PR 216 merged; 399c retired (rate default ruled, no benefit claimed beyond the pace). PR 215 (`. ` workflow names) awaits green.
