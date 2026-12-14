@@ -1,7 +1,7 @@
 # 408: A second reading of run 9: what the data already says
 
-- **Status:** unassigned; Staged (author, 2026-12-14): the author wants every open brief finished and 407c done before any of this starts. Staged after 407c. Nothing here is released until the guru says so.
-- **Agent:** none
+- **Status:** ready; assigned to agent 2 (author, 2026-12-14), Automated mode; waits only on its Needs line
+- **Agent:** 2
 - **Needs:** none
 - **Length:** 1
 - **Asks:** none

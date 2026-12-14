@@ -1,7 +1,7 @@
 # 412: A temporary levy top-up as a council instrument
 
-- **Status:** unassigned; Staged (author, 2026-12-14): the author wants every open brief finished and 407c done before any of this starts. Staged after 407c. Nothing here is released until the guru says so.
-- **Agent:** none
+- **Status:** ready; assigned to agent 4 (author, 2026-12-14), Automated mode; waits only on its Needs line
+- **Agent:** 4
 - **Needs:** 411c
 - **Length:** 2
 - **Asks:** none

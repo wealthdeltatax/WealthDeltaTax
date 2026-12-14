@@ -1,7 +1,7 @@
 # 410: Required taxes that fall as a share of GDP: a swept reduction by channel
 
-- **Status:** unassigned; Staged (author, 2026-12-14): the author wants every open brief finished and 407c done before any of this starts. Staged after 407c. Nothing here is released until the guru says so.
-- **Agent:** none
+- **Status:** ready; assigned to agent 3 (author, 2026-12-14), Automated mode; waits only on its Needs line
+- **Agent:** 3
 - **Needs:** none
 - **Length:** 3
 - **Asks:** none

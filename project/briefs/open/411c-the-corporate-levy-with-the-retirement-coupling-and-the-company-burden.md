@@ -1,7 +1,7 @@
 # 411: The corporate levy with the retirement coupling, and what it costs a company
 
-- **Status:** unassigned; Staged (author, 2026-12-14): the author wants every open brief finished and 407c done before any of this starts. Staged after 407c. Nothing here is released until the guru says so.
-- **Agent:** none
+- **Status:** ready; assigned to agent 4 (author, 2026-12-14), Automated mode; waits only on its Needs line
+- **Agent:** 4
 - **Needs:** none
 - **Length:** 3
 - **Asks:** none

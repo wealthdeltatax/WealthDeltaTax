@@ -2,6 +2,10 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-14 (night): the next-phase briefs assigned, Automated mode
+
+Assigned (author): agent 2 408c then 409c; agent 3 410c; agent 4 411c then 412c; agent 6 413c; agent 5 414w (waits for 408c to 413c; agent 5 is out of tokens and starts when it refreshes). 415c stays `hold` (provisional); 416r, 417c and 418c stay `unassigned` until the author is ready to write papers. Needs lines relaxed so 408c, 410c, 411c and 413c run in parallel (parallel lever briefs are the first real test of 407c's merge rules). All start in Automated mode.
+
 ## 2026-12-14 (night): PR 227 merged; 407c retired
 
 Agent 5 ran out of tokens after S4; the guru opened PR 227 from `code/407-test-gate` (S2b and S4 on top of S3) and merged it on a green `standard-checks`. S2b: layer table, lever register sorted, one smoke file a lever; the two-lever merge test redone (closed drafts 222, 223) with no conflict. S4: a path gate (a documents-only change took 48 s and a results-only 42 s, every heavy step skipped), a tripwire gate, 14 byte-equality tests marked `equality` and out of the default run, lever smoke only for changed levers (smoke 233 s to 10 s, model suite 652 s to 376 s on a one-lever change), the local check before pushing (`AGENTS.md` Tests rule 1, the code guide), the merge routine and the neutral and smoke rule for levers. Note: PR 227's own check was a gate skip on a proof from an earlier full pass; main's run after the merge is the full check. The progress file moved to `project/progress/done/`. The staged briefs' `Needs` lines no longer name 407c, and the chain is relaxed so 408c, 410c, 411c and 413c can run in parallel.
