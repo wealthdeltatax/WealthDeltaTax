@@ -1,7 +1,7 @@
 # 350c: the middle path: fund cap, L bounded, S on A2 at s 6, refund promise as a government backstop (results/fund-middle-path/). A study run: starts by dispatch or a [run] commit. S2 (341c merged): `line_anchor: external`, pace x swept at 5, 10, 20, 30.
 # A push runs the two situations at each x in parallel (8 jobs); a dispatch takes one situation (stage) and/or one x. A head commit with [smoke] (and not [run]) runs them at smoke size (50 paths, one seed, 30 years, four cells) at x 10 only: a check of the driver, not the study.
-name: fund-middle-path study (350c)
-run-name: ${{ inputs.by || 'code' }} 350c fund-middle-path ${{ inputs.stage || 'a and b' }} x ${{ inputs.x || 'sweep' }}
+name: 350c fund-middle-path study
+run-name: 350c ${{ inputs.by || 'code' }} fund-middle-path ${{ inputs.stage || 'a and b' }} x ${{ inputs.x || 'sweep' }}
 on:
   push:
     branches: ['code/350-*']

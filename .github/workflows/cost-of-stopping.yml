@@ -1,6 +1,6 @@
 # 309c: the cost of stopping (results/cost-of-stopping/). A study run: starts by dispatch or a [run] commit. A push runs smoke (40 paths) and core (200 paths) in parallel; a dispatch takes one stage.
-name: cost-of-stopping study (309c)
-run-name: ${{ inputs.by || 'code' }} 309c cost-of-stopping ${{ inputs.stage || 'smoke core' }}
+name: 309c cost-of-stopping study
+run-name: 309c ${{ inputs.by || 'code' }} cost-of-stopping ${{ inputs.stage || 'smoke core' }}
 on:
   push:
     branches: ['code/309-*']

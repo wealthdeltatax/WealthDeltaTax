@@ -1,6 +1,6 @@
 # 288c: the headline driver proved on a tiny dry run (50 paths, 30 years): once in one part, and once split in two parts and merged, then the two compared byte for byte. Starts by dispatch or a commit on code/288-* whose message contains [dry]; it never starts the full run and a plain push starts nothing.
-name: headline-dry study (288c)
-run-name: ${{ inputs.by || 'code' }} 288c headline-dry study
+name: 288c headline-dry study
+run-name: 288c ${{ inputs.by || 'code' }} headline-dry study
 on:
   push:
     branches: ['code/288-*', 'code/380-*', 'code/381-*', 'code/342-*', 'code/387-*']

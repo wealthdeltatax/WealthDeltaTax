@@ -1,7 +1,7 @@
 # 285c: the credited corporate levy on 268c's council (results/corporate-levy-credited/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
 # Which stage runs is read from results/corporate-levy-credited/stage.json. Read a finished run with .github/workflows/read.yml (291c); no read workflow is written for this brief.
-name: corporate-levy-credited study (285c)
-run-name: ${{ inputs.by || 'code' }} 285c corporate-levy-credited study
+name: 285c corporate-levy-credited study
+run-name: 285c ${{ inputs.by || 'code' }} corporate-levy-credited study
 on:
   push:
     branches: ['code/285-*']

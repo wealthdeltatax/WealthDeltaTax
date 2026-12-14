@@ -1,6 +1,6 @@
 # 373c, 374c S2: check the dashboard and the grid explorer: the committed pages are the ones build.py and explorer.py make, the test files pass and the headless check passes (desktop and phone, light and dark, every view). Starts on a [run] push to the brief's branch, or by hand.
-name: dashboard check (373c)
-run-name: ${{ inputs.by || 'code' }} 373c dashboard check
+name: 373c dashboard check
+run-name: 373c ${{ inputs.by || 'code' }} dashboard check
 on:
   push:
     branches: ['code/373-*', 'code/374-*', 'code/378-*']

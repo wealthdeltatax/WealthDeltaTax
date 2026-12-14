@@ -1,6 +1,6 @@
 # 268c: read the study run (the agent's network cannot reach the artifact store). Starts when this file changes on the branch.
-name: council-scenario read (268c)
-run-name: ${{ inputs.by || 'code' }} 268c council-scenario read
+name: 268c council-scenario read
+run-name: 268c ${{ inputs.by || 'code' }} council-scenario read
 on:
   push:
     branches: ['code/268-council-scenario']

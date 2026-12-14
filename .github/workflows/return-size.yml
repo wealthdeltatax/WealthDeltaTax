@@ -1,7 +1,7 @@
 # 401c S2: the fund return that falls with the fund's size (results/return-size/). A study run: starts by dispatch or a [run] commit; [smoke] (and not [run]) runs one job at smoke size (50 paths, 30 years, three cells).
 # A push runs situations a and b x the unreactive and the proactive council (4 jobs; 17 cells each, 1,000 paths, 300 years); a dispatch takes one of each.
-name: return size (401c)
-run-name: ${{ inputs.by || 'code' }} 401c return size ${{ inputs.stage || 'a and b' }} ${{ inputs.council || 'both councils' }}
+name: 401c return size
+run-name: 401c ${{ inputs.by || 'code' }} return size ${{ inputs.stage || 'a and b' }} ${{ inputs.council || 'both councils' }}
 on:
   push:
     branches: ['code/401-*']

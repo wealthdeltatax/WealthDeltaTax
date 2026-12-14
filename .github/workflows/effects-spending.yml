@@ -1,6 +1,6 @@
 # 321c: government spending that does not grow with GDP (results/effects-spending/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
-name: effects-spending study (321c)
-run-name: ${{ inputs.by || 'code' }} 321c effects-spending study
+name: 321c effects-spending study
+run-name: 321c ${{ inputs.by || 'code' }} effects-spending study
 on:
   push:
     branches: ['code/321-*']

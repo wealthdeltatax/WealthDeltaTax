@@ -1,7 +1,7 @@
 # 368c: the clean-clone test of the reproduction recipe (project/reproduce.md). A clean checkout, a fresh virtual environment with only the listed pins, and the one small cell of project/tools/reproduce_point.py.
 # Starts on a push to the brief's branch whose head commit message contains [run], or by dispatch. A second job runs the move tripwire the recipe names, in the same kind of fresh environment, so a missing package or step shows up as a failure there.
-name: reproduce one number (368c)
-run-name: ${{ inputs.by || 'code' }} 368c reproduce one number
+name: 368c reproduce one number
+run-name: 368c ${{ inputs.by || 'code' }} reproduce one number
 on:
   push:
     branches: ['code/368-*']

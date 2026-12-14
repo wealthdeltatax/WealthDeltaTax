@@ -1,7 +1,7 @@
 # 317c: coupled retirement, the triggered threshold (results/coupled-retirement/). A study run: starts by dispatch or a [run] commit.
 # A push runs the four stages (situation a or b, GDP constant or history) in parallel; a dispatch takes one stage.
-name: coupled-retirement study (317c)
-run-name: ${{ inputs.by || 'code' }} 317c coupled-retirement ${{ inputs.stage || 'a_constant a_history b_constant b_history' }}
+name: 317c coupled-retirement study
+run-name: 317c ${{ inputs.by || 'code' }} coupled-retirement ${{ inputs.stage || 'a_constant a_history b_constant b_history' }}
 on:
   push:
     branches: ['code/317-*']

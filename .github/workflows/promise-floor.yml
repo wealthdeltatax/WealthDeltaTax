@@ -1,6 +1,6 @@
 # 313c: the refund promise for the whole life of the system (results/promise-floor/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
-name: promise-floor study (313c)
-run-name: ${{ inputs.by || 'code' }} 313c promise-floor study
+name: 313c promise-floor study
+run-name: 313c ${{ inputs.by || 'code' }} promise-floor study
 on:
   push:
     branches: ['code/313-*']

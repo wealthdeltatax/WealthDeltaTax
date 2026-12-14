@@ -1,7 +1,7 @@
 # 268c: the combined council scenario (results/council-scenario/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by hand.
 # Jobs: the equality checks; the pace solve (two situations, two seeds); the full run (10,000 paths in ten chunks of 1,000, the model's own chunk size, per situation); the side runs (levers, levy); the merge, which writes the tables. Expected under 1 hour.
-name: council-scenario study (268c)
-run-name: ${{ inputs.by || 'code' }} 268c council-scenario study
+name: 268c council-scenario study
+run-name: 268c ${{ inputs.by || 'code' }} council-scenario study
 on:
   push:
     branches: ['code/268-council-scenario']

@@ -1,6 +1,6 @@
 # 336c: a cap on the fund above its target (results/fund-cap/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
-name: fund-cap study (336c)
-run-name: ${{ inputs.by || 'code' }} 336c fund-cap study
+name: 336c fund-cap study
+run-name: 336c ${{ inputs.by || 'code' }} fund-cap study
 on:
   push:
     branches: ['code/336-*']

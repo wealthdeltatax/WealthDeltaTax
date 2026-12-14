@@ -1,6 +1,6 @@
 # 280c S1: the trace of line 10 under the ruled tolerance (results/batch-dependence/trace_280c.py). Template: project/github/study-caller.yml.template.
-name: dust-trace study (280c)
-run-name: ${{ inputs.by || 'code' }} 280c dust-trace study
+name: 280c dust-trace study
+run-name: 280c ${{ inputs.by || 'code' }} dust-trace study
 on:
   push:
     branches: ['code/280-*']

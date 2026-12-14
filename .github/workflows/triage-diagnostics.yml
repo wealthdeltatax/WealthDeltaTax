@@ -1,6 +1,6 @@
 # 353c: reproduce-first diagnostics from the 345c triage (results/triage-diagnostics/). A study run, read-only: starts by dispatch or a push whose head commit message contains [run] (or [smoke] for a tiny check of the driver).
-name: triage-diagnostics study (353c)
-run-name: ${{ inputs.by || 'code' }} 353c triage-diagnostics
+name: 353c triage-diagnostics study
+run-name: 353c ${{ inputs.by || 'code' }} triage-diagnostics
 on:
   push:
     branches: ['code/353-*']

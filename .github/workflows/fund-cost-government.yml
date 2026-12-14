@@ -1,6 +1,6 @@
 # 304c: government funds the fund's running cost (results/fund-cost-government/). A study run: starts by dispatch or a [run] commit.
-name: fund-cost-government study (304c)
-run-name: ${{ inputs.by || 'code' }} 304c fund-cost-government study
+name: 304c fund-cost-government study
+run-name: 304c ${{ inputs.by || 'code' }} fund-cost-government study
 on:
   push:
     branches: ['code/304-*']

@@ -1,7 +1,7 @@
 # 354c: the non-payer saving for the nine taxes (results/incidence-nine/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
 # A head commit message with [smoke] as well runs the driver on 40 paths (a check that it runs; not the study). Read a finished run with .github/workflows/read.yml (291c) or the log (decode_read.py).
-name: incidence nine study (354c)
-run-name: ${{ inputs.by || 'code' }} 354c incidence nine study
+name: 354c incidence nine study
+run-name: 354c ${{ inputs.by || 'code' }} incidence nine study
 on:
   push:
     branches: ['code/354-*']

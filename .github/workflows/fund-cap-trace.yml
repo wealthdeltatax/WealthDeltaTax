@@ -1,6 +1,6 @@
 # 360c: the fund_cap replace trace (results/fund-cap-trace/). Analysis only, tiny size (50 paths, 30 years). Starts on a push to the brief's branch whose head commit message contains [run].
-name: fund-cap-trace (360c)
-run-name: code 360c fund-cap-trace
+name: 360c fund-cap-trace
+run-name: 360c code fund-cap-trace
 on:
   push:
     branches: ['code/360-*']

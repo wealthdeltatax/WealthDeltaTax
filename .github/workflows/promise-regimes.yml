@@ -1,6 +1,6 @@
 # 339c: the three promise regimes (results/promise-regimes/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
-name: promise-regimes study (339c)
-run-name: ${{ inputs.by || 'code' }} 339c promise-regimes study
+name: 339c promise-regimes study
+run-name: 339c ${{ inputs.by || 'code' }} promise-regimes study
 on:
   push:
     branches: ['code/339-*']

@@ -1,7 +1,7 @@
 # 342c S2: the second point of the headline run, with the author's selected effects (the mirror-image bracket, rulings of 2026-12-12): the 4 point cells (situations a and b, 10,000 paths, 300 years, chunks of 1,000) of each sheet, with the sheet's effects, beside the grounded zero-effects point of run 8. Dispatch only; a push starts nothing.
 # Each run reads results/headline/selected_<sheet>.json (made by project/tools/check_selected_effects.py --emit from model-specs/selected-effects-<sheet>.md) and writes <tree>/point.json, selected_head.json and selected_vs_grounded.csv. It never replaces the zero-effects reference.
-name: selected-effects points (342c)
-run-name: ${{ inputs.by || 'code' }} 342c selected points (${{ inputs.sheets || 'up,adverse' }})
+name: 342c selected-effects points
+run-name: 342c ${{ inputs.by || 'code' }} selected points (${{ inputs.sheets || 'up,adverse' }})
 on:
   workflow_dispatch:
     inputs:

@@ -1,7 +1,7 @@
 # 361c S2: the fund cap with the release `replace_safe` against `replace` and `rebate` (results/fund-cap-fix/). A study run: starts by dispatch or a [run] commit; [smoke] (and not [run]) runs one job at smoke size (50 paths, one seed, 30 years, three cells).
 # A push runs net N 1 and 3 x situations a and b x pace x 10 and 20 (8 jobs); a dispatch takes one of each.
-name: fund-cap-fix study (361c)
-run-name: ${{ inputs.by || 'code' }} 361c fund-cap-fix N ${{ inputs.net || '1 and 3' }} ${{ inputs.stage || 'a and b' }} x ${{ inputs.x || '10 and 20' }}
+name: 361c fund-cap-fix study
+run-name: 361c ${{ inputs.by || 'code' }} fund-cap-fix N ${{ inputs.net || '1 and 3' }} ${{ inputs.stage || 'a and b' }} x ${{ inputs.x || '10 and 20' }}
 on:
   push:
     branches: ['code/361-*']

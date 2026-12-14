@@ -1,17 +1,41 @@
-"""The grid explorer of the results dashboard (brief 374c S2): python -I results/dashboard/explorer.py [--page results/dashboard/explorer.html]
-One static page from one committed file, results/threshold-grid/cells.csv (385c: 228 computed cells, 224 at three seeds of 1,000 paths and four reference points at one seed of 10,000). No model, no network, the same input gives the same bytes.
-Each cell is a line across seven lever axes (situation, pace x, levy, end threshold, and the descent split into its start, years and shape) and three outcome axes, the three failure axes of 382c (severity, persistence, lowest runway from year 50). An outcome axis shows the share of paths in one tier of its failure axis, or in any breach (the author's opening, 2026-12-13); one axis colours the lines, with a legend of the stated bands and four stated share bins.
-The page computes no outcome: it reads a column, draws it, filters cells by lever value, and bins a share only to choose a colour. Only computed cells are reachable: a lever value that no remaining cell carries is disabled; there is no interpolation. The study switch has the grid now; the 397c schedule study joins it as a column set in S3."""
+"""The explorer of the results dashboard (brief 374c S2, S3): python -I results/dashboard/explorer.py [--page results/dashboard/explorer.html]
+One static page from two committed files behind a study switch: the grid of 385c (results/threshold-grid/cells.csv, 228 computed cells) and the schedule study of 397c (results/schedule-authority/cells.csv, 182 computed cells and one that did not converge, listed and not drawn). No model, no network, the same input gives the same bytes.
+Each cell is a line across the study's lever axes and three outcome axes, the three failure axes of 382c (severity, persistence, lowest runway from year 50); an outcome axis shows the share of paths in one tier of its failure axis, or in any breach (the author's opening, 2026-12-13); one axis colours the lines, with a legend of the stated bands and four stated share bins.
+The page computes no outcome: it reads a column, draws it, filters cells by lever value, and bins a share only to choose a colour. Only computed cells are reachable: a lever value that no remaining cell carries is disabled; there is no interpolation. The two studies have different levers, so each has its own column set; the outcome columns have the same names in both files."""
 import argparse, csv, json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-SRC = 'results/threshold-grid/cells.csv'
-LEVERS = (('situation', 'situation'), ('x', 'pace x'), ('levy', 'levy'), ('end_gbp', 'end threshold, GBP an adult'), ('start_gbp', 'descent start, GBP'), ('years', 'descent years'), ('shape', 'descent shape'))
-FILTERS = (('kind', 'run size'),)                                                                   # a selector with no axis: the four 10,000-path points repeat the lever values of four grid cells
+SRC = 'results/threshold-grid/cells.csv'                                                            # the first study's file (the tests and the checks name it)
 ANY = ('breach_pct', 'any breach')                                                                  # the opening tier of every outcome axis (author ruling 2026-12-13): no tier privileged
-STUDIES = (('grid', 'Threshold grid (385c)', True), ('schedule', 'Schedule authority (397c), S3', False))
-REFERENCE = dict(x='10', levy='N1', end_gbp='150000', path='fixed')                                 # drawn as a strong line (OA-20261208-12)
+OUT_COLS = ('breach_pct', 'still_in_breach_at_horizon_pct', 'max_gap_p90_all', 'six_median', 'six_never_pct', 'nine_median', 'nine_never_pct', 'L100_pct_gdp_median', 'maj50_first_year_median', 'seeds', 'paths')
+OUT_LAB = {'breach_pct': 'paths in breach, %', 'still_in_breach_at_horizon_pct': 'still in breach at the horizon, %', 'max_gap_p90_all': 'largest shortfall, P90 over all paths, % of GDP', 'six_median': 'six taxes replaced, median year',
+           'six_never_pct': 'six not replaced by the horizon, % of paths', 'nine_median': 'nine taxes replaced, median year', 'nine_never_pct': 'nine not replaced by the horizon, % of paths',
+           'L100_pct_gdp_median': 'fund over GDP at year 100, median, %', 'maj50_first_year_median': 'majority of households ahead, first year, median', 'seeds': 'seeds', 'paths': 'paths'}
+STUDIES = (
+    dict(id='grid', name='Threshold grid (385c)', src=SRC, key='thr', on=True,
+         levers=(('situation', 'situation'), ('x', 'pace x'), ('levy', 'levy'), ('end_gbp', 'end threshold, GBP an adult'), ('start_gbp', 'descent start, GBP'), ('years', 'descent years'), ('shape', 'descent shape')),
+         filters=(('kind', 'run size'),), extra=('path', 'block'), where=None,                          # the four 10,000-path points repeat the lever values of four grid cells: run size is a selector with no axis
+         reference=dict(x='10', levy='N1', end_gbp='150000', path='fixed'), dashed=['kind', 'point'],    # drawn as a strong line (OA-20261208-12)
+         readout=(('block', 'study block'),) + tuple((k, OUT_LAB[k]) for k in OUT_COLS), blank='fixed (none)',
+         kinds={'grid': '3 seeds × 1,000 paths', 'point': '1 seed × 10,000 paths'},
+         refnote='The strong line is the reference cell (x 10, N1, the fixed £150,000 threshold); a dashed one is its 10,000-path point.',
+         note='A map of computed cells, not a forecast and not a probability. Every cell is a run of the headline model at the settings shown (385c); nothing between cells is estimated. '
+              'The outcome axes show the share of paths in one chosen tier of a failure axis; the tiers are stated thresholds, not verdicts, and no tier is the default colour.'),
+    dict(id='schedule', name='Schedule authority (397c)', src='results/schedule-authority/cells.csv', key='sch', on=True,
+         levers=(('situation', 'situation'), ('kind', 'scored as'), ('target_M2', 'matched to M2'), ('family', 'curve'), ('tau_0', 'anchor tau 0, the rate at the threshold'), ('tau_m', 'ceiling tau m, the top rate'), ('k_ln', 'steepness k'),
+                 ('end_gbp', 'end threshold, GBP an adult')),
+         filters=(), extra=('status',), where=('status', 'ok'),                                          # the one cell that did not converge has no run: listed, not drawn
+         reference=dict(kind='asbuilt', family='logistic_ln', tau_0='0.04', tau_m='0.9', k_ln='1', end_gbp='150000'), dashed=None,
+         readout=(('shape', 'cell name'), ('scale', 'scale of the curve (1 as built)'), ('max_rate', 'top effective rate')) + tuple((k, OUT_LAB[k]) for k in OUT_COLS), blank='as built (none)',
+         kinds={'asbuilt': 'as built', 'matched': 'matched to M2'},
+         refnote='The strong line is the default curve as built (anchor 0.04, ceiling 0.9, steepness 1, the £150,000 threshold). Pace x is 10 in every cell; the council never reacts; the cell name and the curve scale are in the readout.',
+         note='A map of computed cells, not a forecast and not a probability. Every cell is the headline model at run 8 settings with the tax schedule of the cell (397c); "as built" is the curve as written, "matched" the same curve scaled so its wealth-tax equivalent is the stated M2. '
+              'Flat and ramp curves carry the logistic columns as stored (the report defines each curve). The outcome axes are the same failure axes as the grid.'),
+)
+STUDY_ORDER = tuple(d['id'] for d in STUDIES)
+SRC_OF = {d['id']: d['src'] for d in STUDIES}
+BINS = ((0, 1), (1, 10), (10, 50), (50, 100.0001))                                                  # for the colour only; stated in the legend
 TIERS = {
     'severity': ('Severity: the largest shortfall of the replaced revenue, % of GDP, among the paths in breach',
                  (('sev_S1_under5_pct', 'under 5%'), ('sev_S2_5to10_pct', '5 to 10%'), ('sev_S3_10to20_pct', '10 to 20%'), ('sev_S4_20plus_pct', '20% and over'))),
@@ -20,22 +44,22 @@ TIERS = {
     'runway': ('Lowest runway from year 50: years the long reserve covers the structural gap, the lowest over the path',
                (('run_R0_30plus_pct', '30 years or more'), ('run_R1_20to30_pct', '20 to 30 years'), ('run_R2_10to20_pct', '10 to 20 years'), ('run_R3_5to10_pct', '5 to 10 years'), ('run_R4_under5_pct', 'under 5 years'))),
 }
-READOUT = (('breach_pct', 'paths in breach, %'), ('still_in_breach_at_horizon_pct', 'still in breach at the horizon, %'), ('max_gap_p90_all', 'largest shortfall, P90 over all paths, % of GDP'), ('six_median', 'six taxes replaced, median year'), ('six_never_pct', 'six not replaced by the horizon, % of paths'),
-           ('nine_median', 'nine taxes replaced, median year'), ('nine_never_pct', 'nine not replaced by the horizon, % of paths'), ('L100_pct_gdp_median', 'fund over GDP at year 100, median, %'), ('maj50_first_year_median', 'majority of households ahead, first year, median'),
-           ('seeds', 'seeds'), ('paths', 'paths'), ('kind', 'kind of cell'), ('block', 'study block'))
-BINS = ((0, 1), (1, 10), (10, 50), (50, 100.0001))                                  # for the colour only; stated in the legend
-NOTE = ("A map of computed cells, not a forecast and not a probability. Every cell is a run of the headline model at the settings shown (385c); nothing between cells is estimated. "
-        'The outcome axes show the share of paths in one chosen tier of a failure axis; the tiers are stated thresholds, not verdicts, and no tier is the default colour.')
-
-
-def load():
-    with open(os.path.join(ROOT, SRC), newline='', encoding='utf-8') as fh:
+def load(study):
+    with open(os.path.join(ROOT, study['src']), newline='', encoding='utf-8') as fh:
         rows = list(csv.DictReader(fh))
-    keep = [k for k, _ in LEVERS] + [k for k, _ in FILTERS] + ['path', ANY[0]] + [k for _, (_, bands) in TIERS.items() for k, _ in bands] + [k for k, _ in READOUT]
-    return [{k: r[k] for k in dict.fromkeys(keep)} for r in rows]
+    keep = [k for k, _ in study['levers']] + [k for k, _ in study['filters']] + list(study['extra']) + [ANY[0]] + [k for _, (_, bands) in TIERS.items() for k, _ in bands] + [k for k, _ in study['readout']]
+    out, listed = [], []
+    for i, r in enumerate(rows):
+        row = {k: r[k] for k in dict.fromkeys(keep)}
+        row['_i'] = str(i)                                                                          # the row of the study's csv, so a printed number names its source cell
+        if study['where'] and r[study['where'][0]] != study['where'][1]:
+            listed.append({k: row[k] for k in ('_i',) + tuple(k for k, _ in study['levers'])} | {'why': r.get('why', ''), 'status': r[study['where'][0]]})
+        else:
+            out.append(row)
+    return out, listed
 
 
-TEMPLATE = r'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grid explorer</title>
+TEMPLATE = r'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Explorer</title>
 <style>
 :root{--bg:#fff;--fg:#1b1f24;--mut:#59636e;--line:#d0d7de;--card:#f6f8fa;--acc:#0b5cad;--ref:#111;--c0:#dbe7f3;--c1:#8fb7dd;--c2:#3f83c4;--c3:#0a2f5c;--none:#8a94a0}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1116;--fg:#e6edf3;--mut:#9aa4af;--line:#30363d;--card:#161b22;--acc:#6cb6ff;--ref:#fff;--c0:#27384b;--c1:#3b6a98;--c2:#6fa6d8;--c3:#d4e9fb;--none:#7a8591}}
@@ -52,7 +76,7 @@ button[aria-pressed=true]{background:var(--acc);color:var(--bg);border-color:var
 table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:3px 6px;text-align:right}th:first-child,td:first-child{text-align:left}
 @media (max-width:640px){body{padding:12px}}
 </style></head><body>
-<h1>Grid explorer</h1>
+<h1>Explorer</h1>
 <p class="note" id="note"></p>
 <div class="card"><div class="row"><b>Study</b><span id="studies"></span></div></div>
 <div class="card" id="levers"></div>
@@ -62,22 +86,28 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px
 <details class="card"><summary>The matching cells as a table</summary><div id="tbl" class="scroll"></div></details>
 <script>
 const D=/*DATA:START*/null/*DATA:END*/;
-const LEV=D.levers,FIL=D.filters,TIERS=D.tiers,BINS=D.bins,ANY=D.any,REF=D.reference;
+const TIERS=D.tiers,BINS=D.bins,ANY=D.any;
+let K=D.order[0],ST,LEV,FIL,SEL,VALS,AX;
 const S={f:{},tier:{},color:'none',pin:null,hover:null};
 Object.keys(TIERS).forEach(a=>{S.tier[a]=ANY[0]});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const num=v=>parseFloat(v);
-const SEL=[...LEV,...FIL];
-const VALS={};SEL.forEach(([k])=>{const v=[...new Set(D.cells.map(c=>c[k]))];v.sort((a,b)=>a===''?-1:b===''?1:(isNaN(num(a))||isNaN(num(b)))?(a<b?-1:a>b?1:0):num(a)-num(b));VALS[k]=v});
-const LAB=(k,v)=>v===''?'fixed (none)':k==='end_gbp'||k==='start_gbp'?'£'+Number(v).toLocaleString('en-GB'):k==='x'?'x '+v:k==='years'?v+' years':k==='kind'?(v==='grid'?'3 seeds × 1,000 paths':'1 seed × 10,000 paths'):v;
+function setStudy(k){
+  K=k;ST=D.studies[k];LEV=ST.levers;FIL=ST.filters;SEL=[...LEV,...FIL];S.f={};S.pin=null;S.hover=null;VALS={};
+  SEL.forEach(([q])=>{const v=[...new Set(ST.cells.map(c=>c[q]))];v.sort((a,b)=>a===''?-1:b===''?1:(isNaN(num(a))||isNaN(num(b)))?(a<b?-1:a>b?1:0):num(a)-num(b));VALS[q]=v});
+  AX=[...LEV.map(([q,n])=>({k:q,n,t:'lev'})),...Object.keys(TIERS).map(a=>({k:a,n:a,t:'out'}))];
+  document.getElementById('note').textContent=ST.note;
+}
+const LAB=(k,v)=>v===''?ST.blank:k==='end_gbp'||k==='start_gbp'?'£'+Number(v).toLocaleString('en-GB'):k==='x'?'x '+v:k==='years'?v+' years':k==='target_M2'?'M2 '+v:k==='kind'?(ST.kinds[v]||v):v;
 const match=(c,skip)=>SEL.every(([k])=>k===skip||S.f[k]==null||c[k]===S.f[k]);
-const isRef=c=>Object.keys(REF).every(k=>c[k]===REF[k]);
-function studies(){document.getElementById('studies').innerHTML=D.studies.map(([id,n,on])=>`<button data-s="${id}" aria-pressed="${id==='grid'}" ${on?'':'disabled'}>${esc(n)}</button>`).join(' ')}
+const isRef=c=>Object.keys(ST.reference).every(k=>c[k]===ST.reference[k]);
+function studies(){const el=document.getElementById('studies');el.innerHTML=D.order.map(id=>`<button data-s="${id}" aria-pressed="${id===K}">${esc(D.studies[id].name)} · ${D.studies[id].cells.length} computed cells</button>`).join(' ');
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.s!==K){setStudy(b.dataset.s);draw()}})}
 function levers(){
   const el=document.getElementById('levers');let h='<b>Levers</b> (only computed cells can be reached; a value no remaining cell carries is disabled)';
   SEL.forEach(([k,name])=>{h+=`<div class="row"><b>${esc(name)}</b><span>`;
     h+=`<button data-k="${k}" data-i="-1" aria-pressed="${S.f[k]==null}">any</button> `;
-    VALS[k].forEach((v,i)=>{const ok=D.cells.some(c=>match(c,k)&&c[k]===v);h+=`<button data-k="${k}" data-i="${i}" aria-pressed="${S.f[k]===v}" ${ok?'':'disabled'}>${esc(LAB(k,v))}</button> `});h+='</span></div>'});
+    VALS[k].forEach((v,i)=>{const ok=ST.cells.some(c=>match(c,k)&&c[k]===v);h+=`<button data-k="${k}" data-i="${i}" aria-pressed="${S.f[k]===v}" ${ok?'':'disabled'}>${esc(LAB(k,v))}</button> `});h+='</span></div>'});
   el.innerHTML=h;el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,i=+b.dataset.i,v=i<0?null:VALS[k][i];S.f[k]=(v==null||S.f[k]===v)?null:v;S.pin=null;draw()});
 }
 function controls(){
@@ -95,7 +125,7 @@ function legend(){
   if(S.color==='none'){el.innerHTML='<span>No colour selected. Choose an axis above; the line colour then shows the share of paths in the tier chosen for that axis.</span>';return}
   el.innerHTML=`<span><b>${esc(TIERS[S.color].title)}</b>; colour = share of paths in the tier “${esc(tierLabel(S.color))}”:</span>`+BINS.map((b,i)=>`<span><span class="sw" style="background:var(--c${i})"></span>${esc(binLab(b,i))}</span>`).join('');
 }
-const W=1100,H=440,T=60,B=40,AX=[...LEV.map(([k,n])=>({k,n,t:'lev'})),...Object.keys(TIERS).map(a=>({k:a,n:a,t:'out'}))];
+const W=1100,H=440,T=60,B=40;
 const xp=i=>70+i*(W-140)/(AX.length-1);
 function yv(a,c){if(a.t==='lev'){const v=VALS[a.k],i=v.indexOf(c[a.k]);return v.length===1?(T+H-B)/2:T+(H-T-B)*(1-i/(v.length-1))}return T+(H-T-B)*(1-num(c[S.tier[a.k]])/100)}
 function pc(){
@@ -103,42 +133,41 @@ function pc(){
   AX.forEach((a,i)=>{const x=xp(i);s+=`<line class="ax" x1="${x}" x2="${x}" y1="${T}" y2="${H-B}"/><text x="${x}" y="${T-34}" text-anchor="middle">${esc(a.t==='lev'?a.n.split(',')[0]:a.n+' tier')}</text>`;
     if(a.t==='lev')VALS[a.k].forEach((v,j,arr)=>{const y=arr.length===1?(T+H-B)/2:T+(H-T-B)*(1-j/(arr.length-1));s+=`<text class="${v===''?'na':'mut'}" x="${x}" y="${y+4}" text-anchor="${i===0?'end':'start'}" dx="${i===0?-6:6}">${esc(LAB(a.k,v))}</text>`});
     else{s+=`<text class="mut" x="${x}" y="${T-20}" text-anchor="middle">${esc(tierLabel(a.k))}</text><text class="mut" x="${x+6}" y="${T+4}">100%</text><text class="mut" x="${x+6}" y="${H-B+4}">0%</text>`}});
-  const ms=D.cells.filter(c=>match(c)),other=D.cells.filter(c=>!match(c));
+  const ms=ST.cells.filter(c=>match(c)),other=ST.cells.filter(c=>!match(c));
   const path=c=>AX.map((a,i)=>(i?'L':'M')+xp(i).toFixed(1)+' '+yv(a,c).toFixed(1)).join(' ');
   s+='<g fill="none">'+other.map(c=>`<path d="${path(c)}" stroke="var(--line)" stroke-width="1" opacity=".5"/>`).join('')+'</g>';
-  s+='<g fill="none" id="lines">'+ms.map(c=>{const id=D.cells.indexOf(c),on=S.pin===id||S.hover===id;return `<path data-i="${id}" d="${path(c)}" stroke="${on?'var(--ref)':col(c)}" stroke-width="${on?3.2:1.6}" opacity="${on?1:.6}"/>`}).join('')+'</g>';
-  s+='<g fill="none" id="refs">'+ms.filter(isRef).map(c=>`<path data-ref="1" d="${path(c)}" stroke="var(--ref)" stroke-width="3" ${c.kind==='point'?'stroke-dasharray="7 4"':''} pointer-events="none"/>`).join('')+'</g>';
+  s+='<g fill="none" id="lines">'+ms.map(c=>{const id=ST.cells.indexOf(c),on=S.pin===id||S.hover===id;return `<path data-i="${id}" d="${path(c)}" stroke="${on?'var(--ref)':col(c)}" stroke-width="${on?3.2:1.6}" opacity="${on?1:.6}"/>`}).join('')+'</g>';
+  s+='<g fill="none" id="refs">'+ms.filter(isRef).map(c=>`<path data-ref="1" d="${path(c)}" stroke="var(--ref)" stroke-width="3" ${ST.dashed&&c[ST.dashed[0]]===ST.dashed[1]?'stroke-dasharray="7 4"':''} pointer-events="none"/>`).join('')+'</g>';
   svg.innerHTML=s;
   svg.querySelectorAll('#lines path').forEach(p=>{p.style.cursor='pointer';p.onmouseenter=()=>{S.hover=+p.dataset.i;ro()};p.onmouseleave=()=>{S.hover=null;ro()};p.onclick=()=>{S.pin=+p.dataset.i;draw()}});
-  document.getElementById('count').textContent=`${ms.length} of ${D.cells.length} computed cells match; the other cells are drawn faint. The strong line is the reference cell (x 10, N1, the fixed £150,000 threshold); a dashed one is its 10,000-path point. Lever axes list only the values the grid computed; an outcome axis is a share of paths, 0 to 100%.`;
+  document.getElementById('count').textContent=`${ms.length} of ${ST.cells.length} computed cells match; the other cells are drawn faint. ${ST.refnote} Lever axes list only the values this study computed; an outcome axis is a share of paths, 0 to 100%.`+(ST.listed.length?` Not drawn: ${ST.listed.length} cell${ST.listed.length>1?'s':''} that did not converge, listed under the table.`:'');
   return ms;
 }
 function ro(){
-  const ms=D.cells.filter(c=>match(c)),i=S.hover!=null?S.hover:(S.pin!=null?S.pin:(ms.length===1?D.cells.indexOf(ms[0]):null));
+  const ms=ST.cells.filter(c=>match(c)),i=S.hover!=null?S.hover:(S.pin!=null?S.pin:(ms.length===1?ST.cells.indexOf(ms[0]):null));
   const el=document.getElementById('ro');if(i==null){el.textContent='Hover or click a line; when a single cell remains it is pinned.';return}
-  const c=D.cells[i],cell=(k,txt)=>`<dd data-src="thr|${c._i}|${k}" data-v="${esc(c[k])}">${esc(txt==null?c[k]:txt)}</dd>`;
+  const c=ST.cells[i],cell=(k,txt)=>`<dd data-src="${ST.key}|${c._i}|${k}" data-v="${esc(c[k])}">${esc(txt==null?c[k]:txt)}</dd>`;
   let h='<dl>';SEL.forEach(([k,n])=>h+=`<dt>${esc(n)}</dt>${cell(k,LAB(k,c[k]))}`);
-  Object.keys(TIERS).forEach(a=>{h+=`<dt>${esc(TIERS[a].title)}</dt><dd>${TIERS[a].bands.map(([k,l])=>esc(l)+': <span data-src="thr|'+c._i+'|'+k+'" data-v="'+esc(c[k])+'">'+esc(c[k])+'</span>%').join('; ')}</dd>`});
-  D.readout.forEach(([k,n])=>h+=`<dt>${esc(n)}</dt>${cell(k)}`);el.innerHTML=h+'</dl>';
+  Object.keys(TIERS).forEach(a=>{h+=`<dt>${esc(TIERS[a].title)}</dt><dd>${TIERS[a].bands.map(([k,l])=>esc(l)+': <span data-src="'+ST.key+'|'+c._i+'|'+k+'" data-v="'+esc(c[k])+'">'+esc(c[k])+'</span>%').join('; ')}</dd>`});
+  ST.readout.forEach(([k,n])=>h+=`<dt>${esc(n)}</dt>${cell(k)}`);el.innerHTML=h+'</dl>';
 }
 function table(ms){
   const cols=SEL.map(([k,n])=>[k,n]).concat(Object.keys(TIERS).map(a=>[S.tier[a],a+': '+tierLabel(a)]));
-  document.getElementById('tbl').innerHTML='<table><thead><tr>'+cols.map(c=>`<th>${esc(c[1])}</th>`).join('')+'</tr></thead><tbody>'+ms.slice(0,60).map(c=>'<tr>'+cols.map(([k],j)=>`<td>${esc(j<SEL.length?LAB(k,c[k]):c[k]+'%')}</td>`).join('')+'</tr>').join('')+'</tbody></table>'+(ms.length>60?`<p class="note">${ms.length-60} more cells match; narrow the levers to list them.</p>`:'');
+  document.getElementById('tbl').innerHTML='<table><thead><tr>'+cols.map(c=>`<th>${esc(c[1])}</th>`).join('')+'</tr></thead><tbody>'+ms.slice(0,60).map(c=>'<tr>'+cols.map(([k],j)=>`<td>${esc(j<SEL.length?LAB(k,c[k]):c[k]+'%')}</td>`).join('')+'</tr>').join('')+'</tbody></table>'+(ms.length>60?`<p class="note">${ms.length-60} more cells match; narrow the levers to list them.</p>`:'')+(ST.listed.length?`<p class="note" id="listed">Not computed: ${ST.listed.map(l=>esc(LEV.map(([k])=>LAB(k,l[k])).join(', ')+' ('+l.status+'; '+l.why+')')).join('; ')}</p>`:'');
 }
-function draw(){levers();controls();legend();const ms=pc();ro();table(ms)}
-document.getElementById('note').textContent=D.note;
-studies();draw();
+function draw(){studies();levers();controls();legend();const ms=pc();ro();table(ms)}
+setStudy(K);draw();
 </script></body></html>
 '''
 
 
 def build(page=None):
-    rows = load()
-    for i, r in enumerate(rows):
-        r['_i'] = str(i)                                                                            # the row of cells.csv, so a printed number names its source cell
-    data = dict(note=NOTE, levers=[[k, n] for k, n in LEVERS], filters=[[k, n] for k, n in FILTERS], any=list(ANY), reference=REFERENCE, studies=[list(x) for x in STUDIES],
-                cells=rows, bins=[list(b) for b in BINS], readout=[list(r) for r in READOUT if r[0] not in {k for k, _ in LEVERS} | {'kind'}],
-                tiers={a: dict(title=t, bands=[list(b) for b in bands]) for a, (t, bands) in TIERS.items()})
+    studies = {}
+    for st in STUDIES:
+        cells, listed = load(st)
+        studies[st['id']] = dict(name=st['name'], key=st['key'], levers=[list(x) for x in st['levers']], filters=[list(x) for x in st['filters']], reference=st['reference'], dashed=st['dashed'], blank=st['blank'], kinds=st['kinds'],
+                                 refnote=st['refnote'], note=st['note'], cells=cells, listed=listed, readout=[list(r) for r in st['readout'] if r[0] not in {k for k, _ in st['levers']} | {k for k, _ in st['filters']}])
+    data = dict(order=list(STUDY_ORDER), studies=studies, any=list(ANY), bins=[list(b) for b in BINS], tiers={a: dict(title=t, bands=[list(b) for b in bands]) for a, (t, bands) in TIERS.items()})
     html = TEMPLATE.replace('/*DATA:START*/null/*DATA:END*/', json.dumps(data, sort_keys=True, ensure_ascii=True, separators=(',', ':')))
     if page:
         os.makedirs(os.path.dirname(os.path.abspath(page)), exist_ok=True)
@@ -152,4 +181,4 @@ if __name__ == '__main__':
     ap.add_argument('--page', default=os.path.join(HERE, 'explorer.html'))
     A = ap.parse_args()
     h = build(A.page)
-    print(f'{A.page}: {len(h):,} bytes, {len(load())} cells from {SRC}')
+    print(f'{A.page}: {len(h):,} bytes, ' + ', '.join(f'{len(load(st)[0])} cells from {st["src"]}' for st in STUDIES))

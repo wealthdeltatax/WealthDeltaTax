@@ -1,6 +1,6 @@
 # 280c: prints the files of the dust-trace study run (project/github/read-caller.yml.template).
-name: dust-trace read (280c)
-run-name: ${{ inputs.by || 'code' }} 280c dust-trace read
+name: 280c dust-trace read
+run-name: 280c ${{ inputs.by || 'code' }} dust-trace read
 on:
   push:
     branches: ['code/280-*']

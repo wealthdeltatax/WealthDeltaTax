@@ -1,6 +1,6 @@
 # 318c: what "worse off" looks like in cash (results/cash-settlement/). A study run: starts by dispatch or a [run] commit on code/318-*; a plain push starts nothing.
-name: cash-settlement study (318c)
-run-name: ${{ inputs.by || 'code' }} 318c cash-settlement study
+name: 318c cash-settlement study
+run-name: 318c ${{ inputs.by || 'code' }} cash-settlement study
 on:
   push:
     branches: ['code/318-*']

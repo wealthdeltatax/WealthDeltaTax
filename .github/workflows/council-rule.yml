@@ -1,7 +1,7 @@
 # 249c: the council-rule study (results/council-rule/council.py): 13 cases at x of 1, 2, 3, 5 and 10, household arm, 200 paths. A study run, not a check: it starts on a push to the brief's branch or by hand,
 # never on a pull request or on main. About 15 to 30 minutes on a hosted 4-core runner (the rate rule replays the walk year by year: about 150 s a run on one core). The outputs are uploaded as one artifact.
-name: council-rule study (249c)
-run-name: ${{ inputs.by || 'code' }} 249c council-rule study
+name: 249c council-rule study
+run-name: 249c ${{ inputs.by || 'code' }} council-rule study
 # 275c: a push starts this run only when the head commit message contains [run]; a push without it starts nothing. Otherwise start it by hand (workflow_dispatch). One study run per brief: AGENTS.md, Runs.
 on:
   push:

@@ -1,7 +1,7 @@
 # 349c: the fund calibration: S on the refunds, L bounded, the cap on (results/fund-calibration/). A study run: starts by dispatch or a [run] commit.
 # A push runs the two situations in parallel; a dispatch takes one. A head commit with [smoke] (and not [run]) runs them at smoke size (20 paths, one seed, 100 years): a check of the driver, not the study.
-name: fund-calibration study (349c)
-run-name: ${{ inputs.by || 'code' }} 349c fund-calibration ${{ inputs.stage || 'a and b' }}
+name: 349c fund-calibration study
+run-name: 349c ${{ inputs.by || 'code' }} fund-calibration ${{ inputs.stage || 'a and b' }}
 on:
   push:
     branches: ['code/349-*']

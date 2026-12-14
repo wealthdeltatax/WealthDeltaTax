@@ -1,6 +1,6 @@
 # 320c: the reserve targets as the council's pace lever (results/reserve-targets/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
-name: reserve-targets study (320c)
-run-name: ${{ inputs.by || 'code' }} 320c reserve-targets study
+name: 320c reserve-targets study
+run-name: 320c ${{ inputs.by || 'code' }} reserve-targets study
 on:
   push:
     branches: ['code/320-*']
