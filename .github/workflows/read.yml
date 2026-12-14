@@ -1,7 +1,7 @@
 # 291c: read any finished run without writing a workflow. Dispatch only (the file must be on main), nothing is committed:
 #   gh workflow run read.yml --ref main -f run_id=ID -f artifact=NAME -f files="a.csv b.csv" -f brief=NNNc
 # then `gh run view <read run id> --log > read.log` and `python -I project/tools/decode_read.py read.log OUTDIR`.
-name: read a run
+name: '. read a run'
 run-name: ${{ inputs.brief }} ${{ inputs.by || 'code' }} read
 on:
   workflow_dispatch:

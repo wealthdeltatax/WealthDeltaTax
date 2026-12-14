@@ -1,4 +1,4 @@
-name: Model checks
+name: '. Model checks'
 run-name: ${{ inputs.by || 'code' }} ${{ inputs.run_full && 'full-run' || inputs.run_rough && 'rough-run' || inputs.run_timing_check && 'timing-check' || inputs.run_smoke && 'smoke' || inputs.run_convergence_test && 'convergence-test' || inputs.run_acceptance && 'acceptance-run' || inputs.run_seed_noise && 'seed-noise' || inputs.run_split_matches_unsplit && 'split-matches-unsplit' || inputs.run_split_equivalence && 'split-equivalence' || inputs.read_run_id && 'read-merged' || 'standard-checks' }}
 
 # 168c. The standard-checks job (called `fast` before 245c; it takes 10 to 17 minutes) runs on every push to main, on pull requests and by hand (222c: it skips the heavy steps only after a proven full pass, see docs_only.py). The long jobs run only by hand

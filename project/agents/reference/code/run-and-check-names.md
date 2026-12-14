@@ -12,7 +12,7 @@ One table for every size, job and input (brief 245c); the inventory with the evi
 | `quick` | | 1,000 paths, 50 tornado paths, no O1e draws, 5 points | 13 to 19 min on one core; 6 to 10 min in the `timing-check` job (4 vCPU, two runs) | `timing-check`, `acceptance-run` | no |
 | `full` | `final` | 10,000 paths, 1,000 tornado paths, 200 O1e draws, 5 points: the full-size run. `--final` is the release flag and stays refused | about 11 min wall as the split `full-run` (212c) | the author | no |
 
-**Jobs** (Actions, "Model checks"; the input is what `gh workflow run model-checks.yml --ref <branch> -f <input>=true` takes):
+**Jobs** (Actions, ". Model checks"; the input is what `gh workflow run model-checks.yml --ref <branch> -f <input>=true` takes):
 
 | job | was | what it runs | time | who starts it (input; old input) | gates a merge |
 |---|---|---|---|---|---|

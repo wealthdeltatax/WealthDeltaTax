@@ -1,7 +1,7 @@
 # 275c: after a merge to main that changes a brief, regenerate the lane plan and the STATUS agent table (briefs no longer commit them) and run the check on the result.
 # A push by GITHUB_TOKEN starts no other workflow (GitHub Docs, "Triggering a workflow"), so this commit does not start standard-checks or deploy; neither is needed for these two files.
 # The push must be allowed by the main ruleset: project/github/main-ruleset.json lists the GitHub Actions app as a bypass actor.
-name: lane-plan (post-merge)
+name: '. lane-plan (post-merge)'
 run-name: guru lane-plan regenerate
 on:
   push:

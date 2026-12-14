@@ -1,4 +1,4 @@
-name: Deploy WDT site
+name: '. Deploy WDT site'
 run-name: web deploy site
 
 on:
