@@ -48,6 +48,7 @@ Written by the guru 2026-12-08 at the author's request: every lever the model ha
 | Promise regime `promise_regime` (with `promise_ceiling`, `promise_q`, `promise_cap_form`, `promise_defer`) | `rule` | `rule`, `backstop` (ceiling a number or unlimited), `capped` (q, levy or share form, defer) | 339c | author 2026-12-09: the refund promise may fail; the government borrowing a failure needs is measured with `backstop` unlimited |
 | Corporate levy phase `levy_phase`, `levy_phase_years` | fixed, 0 | `fixed`, `ramp` (years from 0; ramp needs credited or tranche) | 301c | |
 | Coupled retirement | decoupled | milestone, fund floor, dwell | built and merged (317c) | |
+| Throwaway `fund_floor` | off | off, on | 407c merge test | none |
 
 ## 3. Effects (assumed, all zero)
 All effects are swept on both sides of zero (author ruling 2026-12-08). E1 to E4, B1 and M1 already accept negatives; T1, S1 and S1d accept both signs since 333c. Negative sides: E1/E3/E4 valuation, compliance and lock-in costs; E2 lower saving or investment; B1 avoidance; M1 flight; T1 moral hazard; S1 demand does not fall; S1d the fund adds borrowing cost.
