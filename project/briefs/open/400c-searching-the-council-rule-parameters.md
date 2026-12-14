@@ -54,13 +54,13 @@ Run 9 (`results/headline/run9-report.md`) changed what the search is about: the 
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 (approved, PR 204). S2: identity (49167189811), screen (49169249689, `screen.md`), design (49222128091, `design-read.md`, `data/design_cells.csv`), no failed cell. The non-dominated set is 3 rules in each situation, so the refinement is CMA-ES; it is running.
-- **Next:** read refinement run 49250883347 (4 parts); new non-dominated set; commit its rules as a csv; `fresh` (dispatch) on the front and the reference points; report and the front plot.
-- **Decisions:** CMA-ES per the guru's rule, 4 objectives x 8 generations x 10 rules; a and b never pooled (the worse one counts); ewma fixed at 1 in the refinement.
-- **Gotchas:** the best zero-breach rule is the reference point x 70 (pace-only): 25 and 22 years, on the upper bound of x. Ask the guru whether to widen x. Fresh needs a rules csv with every DEFAULT column.
-- **Resume:** Mode: Automated (the author); `python project/tools/decode_read.py` reads the printed files.
-- **Not run:** fresh seeds.
-- **State:** hold; refinement run 49250883347 started, not read (commit 0b9299ab).
+- **Done:** finish list steps 1 and 2: design and refinement read (run 49250883347, 320 rules, no failed cell; `data/refine_cells.csv`). On the search seed 240 of 586 rules keep every cell at or under 5% breach; the fastest replaces the six in 12 (a) and 11 (b) years (cap about 1x GDP, k_ln near 4). Step 3 started: 36 rules (`data/fresh_rules.csv`, `select.py`) re-scored with never-nine and payers.
+- **Next:** read fresh run 49291726348 (4 parts); compare its search-seed rows with `data/*_cells.csv` (main's headline driver changed for run 9); front on (years, never nine, payers) under the 5% limit; report with the plot and the S1 answers table (the ruling lists five); which parameters run 10 should vary (x and k_ln sit on their upper bounds); State done.
+- **Decisions:** the limit is read on the worst of the 14 cells, the 7-cell mean written beside; refinement ran on the earlier breach-and-years scores (the finish list landed after), with CMA-ES since the set had 3 points; rate_control not searched, its ladder now starts at 1.0.
+- **Gotchas:** never-nine and payers exist only for the fresh run's 36 rules, so that front is over them, not all 586.
+- **Resume:** Mode: Automated; branch `code/400-finish`; `python project/tools/decode_read.py` reads the printed files.
+- **Not run:** the report and plot.
+- **State:** hold; fresh run 49291726348 started, not read (commit c3f9fbfb).
 <!-- progress:end -->
 
 ### Change report: 400c S1 (2026-12-13)
