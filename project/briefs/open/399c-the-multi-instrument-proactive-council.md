@@ -1,6 +1,6 @@
 # 399: The multi-instrument proactive council: pace, threshold and a rate multiplier managed together
 
-- **Status:** hold; S1 and S2 merged (PR 194); S3 study and report done (PR open), stops for the guru's ruling on the rate default
+- **Status:** underway; S3 study read, rate default ruled (guru 2026-12-14); the default change, the two sensitivities and the finish remain
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3
@@ -44,13 +44,16 @@ Rules: stop at any stage that stops for the author or the guru (push it, say wha
 ## Guru update 2026-12-13 (afternoon): start S2 now
 386c is merged and 397c S1 (the knot curve form) is on main, so S2 need not wait for the 397c report. Build the instruments now: the pace and threshold hooks, the rate multiplier with its range as a parameter (default the 249c cap, 1.0 on the top rate, read from `levers.json`; the 397c report fixes the buildable range later and the default then moves in a small follow-up), the ordering sweep, the identities (all instruments off equals 364c's cells; the multiplier fixed at 1 equals 386c's). Stack on main. The S3 study waits for the 397c report so the multiplier's range is evidence. After S2, take 405c.
 
+## Guru ruling on the rate default (2026-12-14)
+**Option 2: the rate only rises.** The default range becomes **1.0 to the 249c cap** (no lowering side; six steps, launching at exactly 1). The evidence (report, findings 2 and 3): the lowering side gives revenue away, costs retirement and buys no failure protection; the rate adds nothing measurable on top of the pace; a rate that only rises is the least bad of the variants. The rate stays in the council as an available instrument (it is the author's lever) but is off in any default scenario, and no study claims it helps. The change is the one-line default and the labelled flag; the old 0.75 to cap range stays reachable as a lever setting. Run 9's `rate_control` arm used the old default (0.75 to the cap): label it so in the run 9 report; do not rerun it. Then: run the two sensitivities the S1 answers asked for (the stall shocks and the 342c bracket) on the chosen setting, one seed, a small run; update `report.md` with a short "ruled" section; finish. Mode: Manual.
+
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 note; S2 merged (PR 194); S3: study driver `results/multi-instrument-council/run.py`, workflow `multi-instrument-council.yml`, `tables.py`, `report.md`, `tables.md`, cells. Core (72 cells, run 49146161506) and variants (40 cells, run 49222183254) green; smoke 49146045118 green. Identity cell (pace + threshold + rate at 1) equals 386c's both in every shared column, all six cells.
-- **Next:** **the guru rules on the rate default** (report.md, last section): keep 0.75 to the cap; move the low end to 1.0 (rate only rises; best of the variants); or drop the rate from the council. The change is a one-line default and a small follow-up. The stall-shock and 342c-bracket sensitivities wait for a chosen setting.
-- **Decisions:** no setting chosen. The study's rate sits at the default; ranges ran as variants. Orderings use `council.staggered` (the first instrument acts 20 years of runway earlier), so the order result is confounded with the pace's band.
-- **Gotchas:** the artifact download is blocked by the proxy: results come from `decode_read.py` on the run log. `headline.extract` reads `raw.thr` as the threshold's levels, so a cell with a fixed threshold hides the rate record from it (run.py).
-- **Resume:** none until the ruling.
-- **Not run:** the stall shocks and the 342c bracket; a second seed; the model suite on this branch (no model file changed).
-- **State:** hold
+- **Done:** S1 note (accepted, restored from the old branch, with the author's answers); S2: `rate_control` lever, `revenue._scaled`, the joint fixed point in `runner._controlled`, `council.staggered` for the ordering sweep, tests (`test_multi_instrument.py`), `lever_smoke.json`, register, `pace.md`, budgets, tripwire re-pin, provenance regenerated.
+- **Next:** S2 checks read: standard-checks success and timing-check (run 49111828693) success on PR 194. S3 (study driver and report) waits for the 397c report; the guru moves the rate default then.
+- **Decisions:** the ladder is anchored at 1 (three levels each side); the order sequences after the first are an assumption (design.md, Built).
+- **Gotchas:** the walk-side instruments read the runway one year late; a cell costs its passes times a run.
+- **Resume:** S3: a study driver beside `results/proactive-council-threshold/run.py` (orderings via `council.staggered`).
+- **Not run:** the model suite on Actions, timing-check, the study.
+- **State:** working
 <!-- progress:end -->

@@ -2,6 +2,9 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-14 (399c rate default ruled)
+- **399c S3 (PR 210):** the pace does the work and the rate adds nothing on top; the rate alone breaches more than the unreactive (its lowering side gives revenue away, as 386c's threshold did). Ruled: the rate default is **1.0 to the cap** (it only rises); not part of any default scenario; run 9's `rate_control` arm (old default 0.75 to cap) is labelled, not rerun.
+
 ## 2026-12-14 (404c retired, PRs 204, 206, 207, 208 merged)
 - **404c:** the five pack lines on the October outturn leave every failure axis byte-identical on the two reference cases (part 0, run 49166583600, against 389c's 49089376567); the by-decade bloc, half and maj50 shares move by at most 0.4 points and the decile burdens by at most 0.3%. The move is not attributed to the lines or to later commits (a split run is not worth the cost; the author did not ask). The failure results do not depend on the lines. The full 32-case grid is not rerun.
 - **Merged:** 204 (400c S1, driver and screen), 207 (374c S2, the grid explorer `results/dashboard/explorer.html`), 208 (407c S1: lane plan and provenance regenerate on main, branches no longer commit them; the tripwire pins still wait for the author's word).
