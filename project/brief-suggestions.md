@@ -492,3 +492,11 @@ Entry format, newest at the bottom:
 - Problem: S2 did not cover them, so two lever briefs can still conflict there.
 - Suggested lane: c
 - Status: open
+
+### `replacement.check()` does not range-check `n_one`
+- Found by: OpenAI note OA-20261214-12, checked by the guru 2026-12-14
+- Where: `model/model_v3/core/replacement.py` line 63 (`s['n_one'] = int(s['n_one'])`); `tests/model/model_v3/test_replacement.py`
+- Problem: `n_one` 1.5 becomes 1; 0 raises an `IndexError` later; more than the number of taxes leaves phase two empty. The default is 6, so no run is affected.
+- Suggested lane: c
+- Status: open
+
