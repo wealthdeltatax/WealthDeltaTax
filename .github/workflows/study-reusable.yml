@@ -1,5 +1,5 @@
 # 275c: the one study workflow. A per-brief caller (template: project/github/study-caller.yml.template) passes the brief, role, driver and tables commands. Not started by itself.
-name: study (reusable)
+name: '! study (reusable)'
 on:
   workflow_call:
     inputs:

@@ -1,7 +1,7 @@
 # 407c: after a merge to main that changes a parameter file, the provenance generator's input or the curated or ranking csv, regenerate model-specs/parameter-provenance.csv and .md (branches no longer commit them).
 # Same pattern as lane-plan.yml: a push by GITHUB_TOKEN starts no other workflow, and the push is allowed by the main ruleset (project/github/main-ruleset.json lists the GitHub Actions app as a bypass actor).
 # The generator fails on a ranking or curated-csv drift; that is a content error and stops this job (the branch's standard-checks runs the generator tests and would have caught it).
-name: provenance (post-merge)
+name: '! provenance (post-merge)'
 run-name: guru provenance regenerate
 on:
   push:
