@@ -1,0 +1,8 @@
+{
+ "brief": "407c",
+ "name": "merge test shock_buffer",
+ "args": [
+  "--lever",
+  "shock_buffer=on"
+ ]
+}

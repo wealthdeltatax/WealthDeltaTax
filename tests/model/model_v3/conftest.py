@@ -41,6 +41,7 @@ LAYER = {   # architecture.md 5.1; one module a line, sorted (407c)
     'runner/out_sweeps': 3.5,
     'runner/pool': 3.8,
     'runner/runner': 4,
+    'runner/shock_buffer': 3.55,
     'runner/sweeps': 4,
     'runner/switches': 3.55,
 }
