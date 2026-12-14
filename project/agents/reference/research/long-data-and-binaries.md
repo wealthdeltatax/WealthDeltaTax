@@ -1,7 +1,7 @@
 # Research: long data briefs, and reading binaries (moved from agent-research.md, 275c)
 
 ## Long data briefs: stay inside the session
-- **Skeleton first.** Block 0: create the research note with every section marked pending, update the brief's progress block, push the branch. Do this before opening any source.
+- **Skeleton first.** Block 0: create the research note with every section marked pending, update the progress block (`project/progress/<NNN><lane>.md`), push the branch. Do this before opening any source.
 - **One block, one push.** A block is one source group or one variable group. After it: run its script, append rows, fill the matching note section, update the progress block (Done, Next, Resume), commit, push. Never hold finished work unpushed.
 - **Keep output out of context.** Scripts write CSVs and print one summary line (rows, checks, failures). Do not cat, head or print large files; read a slice with Read offset and limit, or query it with a one-line script.
 - **Reuse, do not re-derive.** Start from the committed phase 1 data and notes; extract from a binary only when no derived file holds the figure.

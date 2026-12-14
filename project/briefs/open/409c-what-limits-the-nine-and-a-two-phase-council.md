@@ -37,6 +37,4 @@ Effects, the corporate levy and the spending side (their own briefs).
 none
 
 ## Implementation notes
-<!-- progress:start -->
-- **Done:** none. **Next:** wait for the Needs line to clear, then the guru sets Status to ready and names the agent. **State:** not started.
-<!-- progress:end -->
+Progress and change reports: `project/progress/409c.md` (the agent's file, 407c).

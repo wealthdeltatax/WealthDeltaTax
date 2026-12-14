@@ -27,7 +27,7 @@ Source, tests and tools under `model/`, `project/tools/`, `tests/` and `results/
 - Tag pushes fail from a session (HTTP 403): the author pushes tags. `gh workflow run --ref <branch>` needs the workflow file on `main` already (404 otherwise).
 - A brief or study that scales the wealth tax rate by a multiplier caps it at 1/tau_m (1.111 when tau_m is 0.9), not 1.5: above that the top marginal rate exceeds 100% of the gain and I1 fails (249c).
 - A default that would start a full run (an empty `--parts`, a missing size) is guarded by an explicit refusal in the code, not only by a test.
-- Long builds stay inside the session: block 0 pushes the progress block and a skeleton; each later block is one deliverable with its tests, a progress update (Done, Next, Resume), a commit and a push; after three blocks write the note and stop. More in `reference/code/session-rules.md`.
+- Long builds stay inside the session: block 0 pushes the progress block (`project/progress/<NNN><lane>.md`) and a skeleton; each later block is one deliverable with its tests, a progress update (Done, Next, Resume), a commit and a push; after three blocks write the note and stop. More in `reference/code/session-rules.md`.
 - Sizes, jobs and inputs of `model-checks.yml`: `reference/code/run-and-check-names.md`. Bugs: reproduce first, find the root cause, fix minimally, check neighbours. Commit per `AGENTS.md`; do not edit the overview.
 
 ## Study runs (author, 2026-12-05)

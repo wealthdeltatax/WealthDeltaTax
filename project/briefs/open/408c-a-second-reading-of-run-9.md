@@ -40,6 +40,4 @@ New model runs; changes to the failure definitions; the papers.
 none
 
 ## Implementation notes
-<!-- progress:start -->
-- **Done:** none. **Next:** wait for the Needs line to clear, then the guru sets Status to ready and names the agent. **State:** not started.
-<!-- progress:end -->
+Progress and change reports: `project/progress/408c.md` (the agent's file, 407c).

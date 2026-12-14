@@ -43,6 +43,4 @@ Forecasting any of these effects; the political side.
 Relative-to-D reading of "1 to 10%" (guru default); the paydown share range.
 
 ## Implementation notes
-<!-- progress:start -->
-- **Done:** none. **Next:** wait for the Needs line to clear, then the guru sets Status to ready and names the agent. **State:** not started.
-<!-- progress:end -->
+Progress and change reports: `project/progress/410c.md` (the agent's file, 407c).

@@ -15,6 +15,7 @@ By path; where a task crosses a line, name one change owner and the other role a
 | `papers/legacy/` | write | substantive argument changes need the author |
 | `literature/`, `research/` | research | author-controlled fields need confirmation |
 | `project/` (overview, status, briefs, agents, skills), `model-specs/` | guru | does not override the rows above |
+| `project/progress/` | the brief's agent | progress block and change reports, one file a brief (407c); the guru reads and does not edit |
 
 ## Names (275c: one scheme, role first)
 - **Branch** `<role>/<brief>-<slug>`, e.g. `code/275-naming`; from now on only. Older `brief/NNN-slug` branches keep their name; nothing merged is renamed.
@@ -62,7 +63,7 @@ Every stage ends with a commit and a push (`<role>(<brief>): wip stage N done`),
 
 ## Tests (author, 2026-12-01 and 12-03)
 1. Every test runs on GitHub Actions; run none locally. Only `python -I project/tools/check_agent_docs.py` and `python -I project/tools/build_lane_plan.py --check` (seconds) may run locally, and so may `results/dashboard/build.py` (it reads committed csv and runs no model; author, 2026-12-06). Every other run, your own study driver included, runs on Actions (dispatch or a `[run]` commit), never by hand (author, 2026-12-05).
-2. Retest only on a relevant change: a rebase or pull that brings in only documents (`project/briefs/`, `project/STATUS.md`, `project/decisions.md`, `project/lane-plan.html`, `project/lane-plan-lanes.json`, `project/brief-suggestions.md`, `project/agents/`, `project/inbox/`, `research/notes/`) needs those two checks and `tests/project`; any other path means the tests for it (`git diff --stat <last-tested> origin/main`; unsure: relevant).
+2. Retest only on a relevant change: a rebase or pull that brings in only documents (`project/briefs/`, `project/progress/`, `project/STATUS.md`, `project/decisions.md`, `project/lane-plan.html`, `project/lane-plan-lanes.json`, `project/brief-suggestions.md`, `project/agents/`, `project/inbox/`, `research/notes/`) needs those two checks and `tests/project`; any other path means the tests for it (`git diff --stat <last-tested> origin/main`; unsure: relevant).
 3. Write every run id in the report as "started, not read" (the pull request's `standard-checks` too, until read); never write "passed" before the result exists. No reruns after the merge without a reason in the review.
 4. The big runs (`convergence-test`, `smoke`, `acceptance-run`, `full-run`, split runs, anything over about 10 minutes) run only when the author asks or the brief says why. In Manual mode nobody waits or polls for any run (Automated waits by the schedule in Modes): after a dispatch, push and go on to a stage that does not need the output, or end the chat (Sessions and stages above); reading the run is the next stage. The guru writes ids in `project/STATUS.md` (Runs started).
 

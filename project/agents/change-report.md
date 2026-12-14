@@ -15,6 +15,6 @@ Change report
 - Overview sections likely needing an update: <or "none">
 - Commit / branch: <hash, branch, PR>
 ```
-If the work came from a brief, paste the report into the brief's "Implementation notes" and commit it with the work. Keep the final message to the author short: what changed, which criteria are met or not, what needs their decision.
+If the work came from a brief, add the report to the brief's progress file (`project/progress/<NNN><lane>.md`, under the progress block) and commit it with the work. Keep the final message to the author short: what changed, which criteria are met or not, what needs their decision.
 
 When a brief's branch has merged, say "brief NNN merged, ready to retire" in the report; the guru writes the decisions entry and archives the brief.
