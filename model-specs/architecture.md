@@ -226,6 +226,7 @@ runner/out_support.py          150     80
 runner/out_sweeps.py           150     80
 runner/pool.py                  50    135
 runner/runner.py               575    154
+runner/shock_buffer.py         50     40
 runner/sweeps.py               280    100
 runner/switches.py             200     60
 tests/model/model_v3/accept.sh         0     30

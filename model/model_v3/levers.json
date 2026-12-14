@@ -84,6 +84,8 @@
   "return_size_floor": "off",
   "return_size_q": "off",
   "schedule_family": "logistic_ln",
+  "shock_buffer": "off",
+  "shock_buffer_note": "407c merge test, never merged. off (default) or on; read by nothing.",
   "threshold_basis": "median house price per adult",
   "threshold_path": {
     "path": "fixed",

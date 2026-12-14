@@ -54,6 +54,7 @@ from model_v3.runner import flow_switches as fsw
 from model_v3.runner import fund_switches as fs
 from model_v3.runner import line_anchor as la
 from model_v3.runner import line_growth as lg
+from model_v3.runner import shock_buffer as x_shock_buffer
 from model_v3.runner import switches as sw
 from model_v3.runner.groups import GROUPS
 from model_v3.runner.pool import pmap, reps
@@ -102,6 +103,7 @@ class Ctx:
     rsize: object = None                # waterfall.return_size_setting(levers) (401c): None | dict(base, floor, q)
     runit: object = None                # waterfall.unit_setting(levers) (320c): None, A from the receipts | the percent of GDP A is tied to
     scope: str = 'six'                  # incidence_scope(levers) (354c): the lever `incidence_scope`, 'six' (default, as before) or 'nine' (the three phase-two taxes join the non-payer saving, rescaled to the household bill: needs the replacement rule)
+    shock_buffer: object = None         # shock_buffer.setting (407c merge test)
     thr: object = None                  # threshold.setting (298c): None, a fixed threshold
     years: int = 100                    # horizon(levers) (295c): the years level 1 and level 2 draw, 100 to 300
 
@@ -144,6 +146,7 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
                rsize=wf.return_size_setting(levers),
                runit=wf.unit_setting(levers),
                scope=incidence_scope(levers),
+               shock_buffer=x_shock_buffer.setting(levers),
                thr=ths.setting(levers),
                years=horizon(levers),
                )
