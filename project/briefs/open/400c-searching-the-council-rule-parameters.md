@@ -51,12 +51,37 @@ This is the last brief on your list tonight. When it is finished (PR open, check
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** the part of S1 that does not need 399c: `results/council-search/design.md` (method, scoring, fresh-seed guard, the identity, the cost as a formula; optimizer availability: `scipy` 1.18.1 present, `cma` 4.6.0 pip-installable).
-- **Next:** blocked by 399c (not written or merged: it waits for 397c and 386c, agent 6). When 399c exists: fill the TBD(399c) parts (parameters, ranges, shock set), write the driver and caller (`results/council-search/`), run the identity, put the cost table in design.md, ask the guru to approve S1; then S2.
-- **Decisions:** the search design is a note only; nothing is built or run.
-- **Gotchas:** the cost in design.md is a formula until the scenario list is fixed; a 14-scenario rule at 300 paths is 4.2 weight, so the search needs about eight parts or a base-case screen.
-- **Resume:** branch `code/400-council-search`; read the 399c report and design first.
-- **Not run:** everything but the reading.
-- **State:** hold (blocked by 399c; design note pushed; `standard-checks` on PR 182, run 49034888668, read: green)
-- **What I would do next:** once 399c merges, read its report and design, fill the TBD(399c) parts of design.md, write the driver on 385c's `path_features`, run the identity, and put the cost table to the guru; if 399c's rule space has more than about eight parameters, run the base-case screen first.
+- **Done:** S1 (approved). S2 so far: `rate_control` row added; identity run 49167189811 (commit 2fbbbbaa) read: all five identities hold, no failed cell. Screen started.
+- **Next:** read screen run 49169249689 (2 parts; `scores.csv`, `cells.csv`); say which screen parameters matter; size the design and refinement from that and put it to the guru; then `design` (dispatch, needs the caller on `main`: PR 204), refinement (not written), `fresh`, report.
+- **Decisions:** `rate_control` values off, cap, 1.5 (lever defaults otherwise); a rule never combines the rate control with a descending threshold.
+- **Gotchas:** `runner._controlled` drops a descending threshold under the rate control (in `brief-suggestions.md`). Reference rule at 300 paths: no breach without a shock in a or b, six in about 30 and 23 years from the start of replacement, so the screen may show little difference on breach near the reference.
+- **Resume:** Mode: Automated (the author); branch `code/400-search-driver`; `python project/tools/decode_read.py` reads the printed files.
+- **Not run:** design, refinement, fresh seeds.
+- **State:** hold; screen run 49169249689 started, not read (commit eddaa7e4); PR 204 open, not merged.
 <!-- progress:end -->
+
+### Change report: 400c S1 (2026-12-13)
+- Task: 400c S1, on the levers on `main` without waiting for 399c.
+- Files changed: `results/council-search/run.py` (new, the driver); `.github/workflows/council-search.yml` (new, caller); `results/council-search/design.md` (rewritten); this brief (notes).
+- What is different now: the rule search has a driver with identity, screen, design and fresh stages, and a design with its cost for approval. No search has run.
+- New or changed interfaces: `run.py --stage identity|screen|design|fresh [--sobol-m --extra --rules --parts --part --workers --out --smoke --list]`; workflow "council search (400c)".
+- Acceptance criteria: fresh-seed front beside search front: not met (S2). Pace-only council and unreactive baseline on the same plot: not met (in the design rules; no plot yet). No rule chosen: met. Identity that a rule at the default equals its cell: written, run started, not read. Cost table in design.md: met, as estimates.
+- Deviations from the brief: started before 399c (the guru's instruction); no report, tables or plot yet; local refinement not written until the method is picked.
+- Risks / follow-ups: the identity run is the driver's first execution and may fail on an attribute or shape; the cost table is an estimate until its wall times are read; full plan about 27 job-hours.
+- Instruction friction: none.
+- Verification: `check_agent_docs.py` exit 0; `build_lane_plan.py --check` exit 0; `ast.parse` of the driver and YAML load of the caller, ok. Study run 49165490206 (commit c8de0d8b), started, not read; no artifact sha256 yet.
+- Overview sections likely needing an update: none.
+- Commit / branch: c8de0d8b, `code/400-search-driver`, PR 204.
+
+### Change report: 400c S2, identity and screen start (2026-12-13)
+- Task: add the `rate_control` row; S2 identity run, then the screen.
+- Files changed: `results/council-search/run.py` (the row, the rate context wrapper, a fifth identity, passes and unsettled columns); `.github/workflows/council-search.yml` (`[screen]` push marker, 2 parts); `results/council-search/design.md` (row, measured cell times, the guru's answers); `project/brief-suggestions.md` (one entry); this brief.
+- What is different now: rules can turn on 399c's rate multiplier; the screen is running.
+- New or changed interfaces: `PARAMS` row `rate_control`; push marker `[screen]`.
+- Acceptance criteria: identity that a rule at the default equals its cell: met (run 49167189811, five of five, array by array). Fresh-seed front, pace-only and unreactive on one plot: not met yet (S2 continues). No rule chosen: met.
+- Deviations from the brief: S2 runs on the branch before PR 204 merges (the screen starts by push marker); `main` was merged into the branch.
+- Risks / follow-ups: rate-control and controlled-threshold cells cost about 7 to 14 plain cells; the rate control cannot be searched together with the descents.
+- Instruction friction: none.
+- Verification: `check_agent_docs.py` exit 0, `build_lane_plan.py --check` exit 0 (before the identity commit); identity runs 49165490206 (c8de0d8b) and 49167189811 (2fbbbbaa) read, success; `standard-checks` 49167194226 success; screen 49169249689 and `standard-checks` 49169256152 started, not read.
+- Overview sections likely needing an update: none.
+- Commit / branch: eddaa7e4, `code/400-search-driver`, PR 204.
