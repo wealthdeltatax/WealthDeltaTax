@@ -1,0 +1,57 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy,political_failure_share,six_not_done_share,nine_not_done_share,government_draw_share,paths
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,six_share,25,0.00269770156592,0.0197831448168,0.0648032724857,"range across the grid, not a probability",10,N1,0.0193333333333,1,1,0,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,six_share,50,0.0828269049525,0.179307878017,0.287553578615,"range across the grid, not a probability",10,N1,0.0193333333333,1,1,0,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,six_share,100,0.625788867474,1,1,"range across the grid, not a probability",10,N1,0.0436666666667,0.262,1,0.000666666666667,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,six_share,300,1,1,1,"range across the grid, not a probability",10,N1,0.406666666667,0.017,0.368,0.0696666666667,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,nine_share,25,0.000671070476528,0.00492118345574,0.0161202270538,"range across the grid, not a probability",10,N1,0.0193333333333,1,1,0,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,nine_share,50,0.0206037219614,0.0446039810777,0.0715307816863,"range across the grid, not a probability",10,N1,0.0193333333333,1,1,0,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,nine_share,100,0.155668973923,0.30134344101,0.399005115032,"range across the grid, not a probability",10,N1,0.0436666666667,0.262,1,0.000666666666667,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,nine_share,300,0.383980244398,1,1,"range across the grid, not a probability",10,N1,0.406666666667,0.017,0.368,0.0696666666667,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,fund_pct_gdp,25,33.8590042114,66.2161102295,130.027662659,"range across the grid, not a probability",10,N1,0.0193333333333,1,1,0,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,fund_pct_gdp,50,67.1378463745,160.736984253,404.674563599,"range across the grid, not a probability",10,N1,0.0193333333333,1,1,0,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,fund_pct_gdp,100,90.1751800537,583.052734375,3009.39333496,"range across the grid, not a probability",10,N1,0.0436666666667,0.262,1,0.000666666666667,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,fund_pct_gdp,300,14.960875988,29654.0996094,1130221.8875,"range across the grid, not a probability",10,N1,0.406666666667,0.017,0.368,0.0696666666667,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,payer_share,25,6.71880070513e-06,0.00999999977648,0.00999999977648,"range across the grid, not a probability",10,N1,0.0193333333333,1,1,0,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,payer_share,50,0.00999999977648,0.00999999977648,0.151000005007,"range across the grid, not a probability",10,N1,0.0193333333333,1,1,0,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,payer_share,100,0.40000000596,0.600000023842,0.699999988079,"range across the grid, not a probability",10,N1,0.0436666666667,0.262,1,0.000666666666667,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,payer_share,300,0.519999980927,0.800000011921,0.899999976158,"range across the grid, not a probability",10,N1,0.406666666667,0.017,0.368,0.0696666666667,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,net_wdt_pct_gdp,25,-0.250273382664,0.189886592329,0.847593414783,"range across the grid, not a probability",10,N1,0.0193333333333,1,1,0,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,net_wdt_pct_gdp,50,-0.514904993773,0.267815247178,2.1615899086,"range across the grid, not a probability",10,N1,0.0193333333333,1,1,0,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,net_wdt_pct_gdp,100,-6.48018908501,2.18756306171,22.2687654495,"range across the grid, not a probability",10,N1,0.0436666666667,0.262,1,0.000666666666667,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,net_wdt_pct_gdp,300,1.40553433895,10.9717211723,52.7543827057,"range across the grid, not a probability",10,N1,0.406666666667,0.017,0.368,0.0696666666667,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,bloc,25,0,0,0.990000009537,"range across the grid, not a probability",10,N1,0.0193333333333,1,1,0,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,bloc,50,0.899999976158,0.990000009537,1,"range across the grid, not a probability",10,N1,0.0193333333333,1,1,0,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,bloc,100,0.533899980783,0.86289998889,1,"range across the grid, not a probability",10,N1,0.0436666666667,0.262,1,0.000666666666667,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,bloc,300,0.872900021076,1,1,"range across the grid, not a probability",10,N1,0.406666666667,0.017,0.368,0.0696666666667,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,half,25,0,0,0.00470356084406,"range across the grid, not a probability",10,N1,0.0193333333333,1,1,0,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,half,50,0,0,0.00999999977648,"range across the grid, not a probability",10,N1,0.0193333333333,1,1,0,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,half,100,0,0,0.393320009112,"range across the grid, not a probability",10,N1,0.0436666666667,0.262,1,0.000666666666667,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,half,300,0.0708993986249,0.976000010967,1,"range across the grid, not a probability",10,N1,0.406666666667,0.017,0.368,0.0696666666667,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,maj50,25,0,0,0.00470356084406,"range across the grid, not a probability",10,N1,0.0193333333333,1,1,0,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,maj50,50,0,0,0.00999999977648,"range across the grid, not a probability",10,N1,0.0193333333333,1,1,0,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,maj50,100,0,0,0.393320009112,"range across the grid, not a probability",10,N1,0.0436666666667,0.262,1,0.000666666666667,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,maj50,300,0.0708993986249,0.976000010967,1,"range across the grid, not a probability",10,N1,0.406666666667,0.017,0.368,0.0696666666667,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,refund_peak,25,0,0,0,"range across the grid, not a probability",10,N1,0.0193333333333,1,1,0,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,refund_peak,50,0,0,0,"range across the grid, not a probability",10,N1,0.0193333333333,1,1,0,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,refund_peak,100,0,0,0,"range across the grid, not a probability",10,N1,0.0436666666667,0.262,1,0.000666666666667,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,refund_peak,300,0,0,0,"range across the grid, not a probability",10,N1,0.406666666667,0.017,0.368,0.0696666666667,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,refund_total,25,0,0,0,"range across the grid, not a probability",10,N1,0.0193333333333,1,1,0,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,refund_total,50,0,0,0,"range across the grid, not a probability",10,N1,0.0193333333333,1,1,0,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,refund_total,100,0,0,0,"range across the grid, not a probability",10,N1,0.0436666666667,0.262,1,0.000666666666667,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,refund_total,300,0,0,0,"range across the grid, not a probability",10,N1,0.406666666667,0.017,0.368,0.0696666666667,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,political_failure,25,0,0,0,"range across the grid, not a probability",10,N1,0.0193333333333,1,1,0,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,political_failure,50,0,0,0,"range across the grid, not a probability",10,N1,0.0193333333333,1,1,0,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,political_failure,100,0,0,0,"range across the grid, not a probability",10,N1,0.0436666666667,0.262,1,0.000666666666667,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,political_failure,300,0,0,1710.34060059,"range across the grid, not a probability",10,N1,0.406666666667,0.017,0.368,0.0696666666667,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,six_median_time,,77,90,113,"range across the grid, not a probability",10,N1,0.406666666667,0.017,0.368,0.0696666666667,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,six_never_share,,0.017,0.017,0.017,"range across the grid, not a probability",10,N1,0.406666666667,0.017,0.368,0.0696666666667,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,nine_median_time,,193,217,247,"range across the grid, not a probability",10,N1,0.406666666667,0.017,0.368,0.0696666666667,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,nine_never_share,,0.368,0.368,0.368,"range across the grid, not a probability",10,N1,0.406666666667,0.017,0.368,0.0696666666667,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,borrowing_share,25,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.0193333333333,1,1,0,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",10,N1,0.0193333333333,1,1,0,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,borrowing_share,50,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.0193333333333,1,1,0,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,borrowing_peak_pct_gdp,50,0,0,0,"range across the grid, not a probability",10,N1,0.0193333333333,1,1,0,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,borrowing_share,100,0.000666666659527,0.000666666659527,0.000666666659527,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.0436666666667,0.262,1,0.000666666666667,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,borrowing_peak_pct_gdp,100,0,0,0,"range across the grid, not a probability",10,N1,0.0436666666667,0.262,1,0.000666666666667,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,borrowing_share,300,0.0696666687727,0.0696666687727,0.0696666687727,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.406666666667,0.017,0.368,0.0696666666667,3000
+headline,288c,fae72ed4,a,threshold path,descent 10m over 100 years,,borrowing_peak_pct_gdp,300,0,0,0,"range across the grid, not a probability",10,N1,0.406666666667,0.017,0.368,0.0696666666667,3000

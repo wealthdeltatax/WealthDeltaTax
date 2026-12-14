@@ -1,0 +1,57 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy,political_failure_share,six_not_done_share,nine_not_done_share,government_draw_share,paths
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,six_share,25,0.00899233855307,0.0377678237855,0.0738150924444,"range across the grid, not a probability",10,N1,0.00666666666667,1,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,six_share,50,0.0828269049525,0.199876636267,0.315965473652,"range across the grid, not a probability",10,N1,0.00666666666667,1,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,six_share,100,0.54156601429,1,1,"range across the grid, not a probability",10,N1,0.007,0.375333333333,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,six_share,300,1,1,1,"range across the grid, not a probability",10,N1,0.149,0.00533333333333,0.135,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,nine_share,25,0.00223690154962,0.00939498655498,0.0183619745076,"range across the grid, not a probability",10,N1,0.00666666666667,1,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,nine_share,50,0.0206037219614,0.0497205890715,0.0785984247923,"range across the grid, not a probability",10,N1,0.00666666666667,1,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,nine_share,100,0.134718000889,0.271293699741,0.383980244398,"range across the grid, not a probability",10,N1,0.007,0.375333333333,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,nine_share,300,0.752089619637,1,1,"range across the grid, not a probability",10,N1,0.149,0.00533333333333,0.135,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,fund_pct_gdp,25,90.7808303833,184.793212891,394.090322876,"range across the grid, not a probability",10,N1,0.00666666666667,1,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,fund_pct_gdp,50,186.132421875,464.461868286,1269.65354004,"range across the grid, not a probability",10,N1,0.00666666666667,1,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,fund_pct_gdp,100,420.300964355,1735.39459229,7530.17739258,"range across the grid, not a probability",10,N1,0.007,0.375333333333,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,fund_pct_gdp,300,40.8165607452,199292.328125,3185183.025,"range across the grid, not a probability",10,N1,0.149,0.00533333333333,0.135,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,payer_share,25,0.40000000596,0.5,0.600000023842,"range across the grid, not a probability",10,N1,0.00666666666667,1,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,payer_share,50,0.40000000596,0.600000023842,0.699999988079,"range across the grid, not a probability",10,N1,0.00666666666667,1,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,payer_share,100,0.389999985695,0.600000023842,0.699999988079,"range across the grid, not a probability",10,N1,0.007,0.375333333333,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,payer_share,300,0.40000000596,0.800000011921,0.899999976158,"range across the grid, not a probability",10,N1,0.149,0.00533333333333,0.135,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,net_wdt_pct_gdp,25,-2.0316848278,1.41112321615,6.45647249222,"range across the grid, not a probability",10,N1,0.00666666666667,1,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,net_wdt_pct_gdp,50,-2.23446099758,1.06417047977,7.27529973984,"range across the grid, not a probability",10,N1,0.00666666666667,1,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,net_wdt_pct_gdp,100,-2.41573770046,0.831295579672,7.00584979057,"range across the grid, not a probability",10,N1,0.007,0.375333333333,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,net_wdt_pct_gdp,300,0.746989297867,8.46199321747,48.895929718,"range across the grid, not a probability",10,N1,0.149,0.00533333333333,0.135,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,bloc,25,0,0.40000000596,1,"range across the grid, not a probability",10,N1,0.00666666666667,1,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,bloc,50,0.40000000596,0.620000004768,1,"range across the grid, not a probability",10,N1,0.00666666666667,1,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,bloc,100,0.676999986172,0.981849730015,1,"range across the grid, not a probability",10,N1,0.007,0.375333333333,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,bloc,300,0.935899990797,1,1,"range across the grid, not a probability",10,N1,0.149,0.00533333333333,0.135,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,half,25,0,0,0.0280000008643,"range across the grid, not a probability",10,N1,0.00666666666667,1,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,half,50,0,0,0.0654004067183,"range across the grid, not a probability",10,N1,0.00666666666667,1,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,half,100,0,0,0.255000606179,"range across the grid, not a probability",10,N1,0.007,0.375333333333,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,half,300,0.677929514647,1,1,"range across the grid, not a probability",10,N1,0.149,0.00533333333333,0.135,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,maj50,25,0,0,0.0280000008643,"range across the grid, not a probability",10,N1,0.00666666666667,1,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,maj50,50,0,0,0.0654004067183,"range across the grid, not a probability",10,N1,0.00666666666667,1,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,maj50,100,0,0,0.255000606179,"range across the grid, not a probability",10,N1,0.007,0.375333333333,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,maj50,300,0.677929514647,1,1,"range across the grid, not a probability",10,N1,0.149,0.00533333333333,0.135,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,refund_peak,25,0,0,0,"range across the grid, not a probability",10,N1,0.00666666666667,1,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,refund_peak,50,0,0,0,"range across the grid, not a probability",10,N1,0.00666666666667,1,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,refund_peak,100,0,0,0,"range across the grid, not a probability",10,N1,0.007,0.375333333333,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,refund_peak,300,0,0,0,"range across the grid, not a probability",10,N1,0.149,0.00533333333333,0.135,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,refund_total,25,0,0,0,"range across the grid, not a probability",10,N1,0.00666666666667,1,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,refund_total,50,0,0,0,"range across the grid, not a probability",10,N1,0.00666666666667,1,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,refund_total,100,0,0,0,"range across the grid, not a probability",10,N1,0.007,0.375333333333,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,refund_total,300,0,0,0,"range across the grid, not a probability",10,N1,0.149,0.00533333333333,0.135,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,political_failure,25,0,0,0,"range across the grid, not a probability",10,N1,0.00666666666667,1,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,political_failure,50,0,0,0,"range across the grid, not a probability",10,N1,0.00666666666667,1,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,political_failure,100,0,0,0,"range across the grid, not a probability",10,N1,0.007,0.375333333333,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,political_failure,300,0,0,1149.31320801,"range across the grid, not a probability",10,N1,0.149,0.00533333333333,0.135,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,six_median_time,,79,96,118,"range across the grid, not a probability",10,N1,0.149,0.00533333333333,0.135,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,six_never_share,,0.00533333333333,0.00533333333333,0.00533333333333,"range across the grid, not a probability",10,N1,0.149,0.00533333333333,0.135,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,nine_median_time,,197,222,254,"range across the grid, not a probability",10,N1,0.149,0.00533333333333,0.135,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,nine_never_share,,0.135,0.135,0.135,"range across the grid, not a probability",10,N1,0.149,0.00533333333333,0.135,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,borrowing_share,25,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.00666666666667,1,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",10,N1,0.00666666666667,1,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,borrowing_share,50,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.00666666666667,1,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,borrowing_peak_pct_gdp,50,0,0,0,"range across the grid, not a probability",10,N1,0.00666666666667,1,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,borrowing_share,100,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.007,0.375333333333,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,borrowing_peak_pct_gdp,100,0,0,0,"range across the grid, not a probability",10,N1,0.007,0.375333333333,1,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,borrowing_share,300,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.149,0.00533333333333,0.135,0,3000
+headline,288c,fae72ed4,a,promise regime,"capped q 1, levy form, deferred",,borrowing_peak_pct_gdp,300,0,0,0,"range across the grid, not a probability",10,N1,0.149,0.00533333333333,0.135,0,3000

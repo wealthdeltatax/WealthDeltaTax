@@ -1,0 +1,57 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy,political_failure_share,six_not_done_share,nine_not_done_share,government_draw_share,paths
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,six_share,25,0.00899233855307,0.0377678237855,0.0738150924444,"range across the grid, not a probability",10,N1,0.00433333333333,1,1,0,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,six_share,50,0.0819276720285,0.199876636267,0.315965473652,"range across the grid, not a probability",10,N1,0.00433333333333,1,1,0,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,six_share,100,0.522042572498,1,1,"range across the grid, not a probability",10,N1,0.012,0.385,1,0.00266666666667,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,six_share,300,1,1,1,"range across the grid, not a probability",10,N1,0.252666666667,0.022,0.236333333333,0.214,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,nine_share,25,0.00223690154962,0.00939498655498,0.0183619745076,"range across the grid, not a probability",10,N1,0.00433333333333,1,1,0,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,nine_share,50,0.0203800313175,0.0497205890715,0.0785984247923,"range across the grid, not a probability",10,N1,0.00433333333333,1,1,0,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,nine_share,100,0.129861429334,0.271293699741,0.37646779418,"range across the grid, not a probability",10,N1,0.012,0.385,1,0.00266666666667,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,nine_share,300,0.444079726934,1,1,"range across the grid, not a probability",10,N1,0.252666666667,0.022,0.236333333333,0.214,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,fund_pct_gdp,25,71.6733123779,160.207633972,362.688729858,"range across the grid, not a probability",10,N1,0.00433333333333,1,1,0,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,fund_pct_gdp,50,135.809526062,379.078262329,1116.16414795,"range across the grid, not a probability",10,N1,0.00433333333333,1,1,0,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,fund_pct_gdp,100,234.466671753,1303.51208496,6431.1875,"range across the grid, not a probability",10,N1,0.012,0.385,1,0.00266666666667,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,fund_pct_gdp,300,15.3826682091,113286.195312,2462882.75,"range across the grid, not a probability",10,N1,0.252666666667,0.022,0.236333333333,0.214,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,payer_share,25,0.40000000596,0.5,0.600000023842,"range across the grid, not a probability",10,N1,0.00433333333333,1,1,0,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,payer_share,50,0.40000000596,0.600000023842,0.699999988079,"range across the grid, not a probability",10,N1,0.00433333333333,1,1,0,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,payer_share,100,0.389999985695,0.600000023842,0.699999988079,"range across the grid, not a probability",10,N1,0.012,0.385,1,0.00266666666667,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,payer_share,300,0.40000000596,0.800000011921,0.899999976158,"range across the grid, not a probability",10,N1,0.252666666667,0.022,0.236333333333,0.214,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,net_wdt_pct_gdp,25,-2.0316848278,1.41112321615,6.45647249222,"range across the grid, not a probability",10,N1,0.00433333333333,1,1,0,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,net_wdt_pct_gdp,50,-2.23446099758,1.06417047977,7.27529973984,"range across the grid, not a probability",10,N1,0.00433333333333,1,1,0,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,net_wdt_pct_gdp,100,-2.41573770046,0.831295579672,7.00584979057,"range across the grid, not a probability",10,N1,0.012,0.385,1,0.00266666666667,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,net_wdt_pct_gdp,300,0.746989297867,8.46199321747,48.895929718,"range across the grid, not a probability",10,N1,0.252666666667,0.022,0.236333333333,0.214,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,bloc,25,0,0.40000000596,1,"range across the grid, not a probability",10,N1,0.00433333333333,1,1,0,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,bloc,50,0.40000000596,0.615999996662,1,"range across the grid, not a probability",10,N1,0.00433333333333,1,1,0,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,bloc,100,0.677533960342,0.981145709753,1,"range across the grid, not a probability",10,N1,0.012,0.385,1,0.00266666666667,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,bloc,300,0.916000008583,1,1,"range across the grid, not a probability",10,N1,0.252666666667,0.022,0.236333333333,0.214,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,half,25,0,0,0.0280000008643,"range across the grid, not a probability",10,N1,0.00433333333333,1,1,0,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,half,50,0,0,0.0654004067183,"range across the grid, not a probability",10,N1,0.00433333333333,1,1,0,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,half,100,0,0,0.254916042089,"range across the grid, not a probability",10,N1,0.012,0.385,1,0.00266666666667,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,half,300,0.239639860392,0.999999672174,1,"range across the grid, not a probability",10,N1,0.252666666667,0.022,0.236333333333,0.214,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,maj50,25,0,0,0.0280000008643,"range across the grid, not a probability",10,N1,0.00433333333333,1,1,0,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,maj50,50,0,0,0.0654004067183,"range across the grid, not a probability",10,N1,0.00433333333333,1,1,0,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,maj50,100,0,0,0.254916042089,"range across the grid, not a probability",10,N1,0.012,0.385,1,0.00266666666667,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,maj50,300,0.239639860392,0.999999672174,1,"range across the grid, not a probability",10,N1,0.252666666667,0.022,0.236333333333,0.214,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,refund_peak,25,0,0,0,"range across the grid, not a probability",10,N1,0.00433333333333,1,1,0,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,refund_peak,50,0,0,0,"range across the grid, not a probability",10,N1,0.00433333333333,1,1,0,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,refund_peak,100,0,0,0,"range across the grid, not a probability",10,N1,0.012,0.385,1,0.00266666666667,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,refund_peak,300,0,0,0,"range across the grid, not a probability",10,N1,0.252666666667,0.022,0.236333333333,0.214,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,refund_total,25,0,0,0,"range across the grid, not a probability",10,N1,0.00433333333333,1,1,0,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,refund_total,50,0,0,0,"range across the grid, not a probability",10,N1,0.00433333333333,1,1,0,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,refund_total,100,0,0,0,"range across the grid, not a probability",10,N1,0.012,0.385,1,0.00266666666667,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,refund_total,300,0,0,0,"range across the grid, not a probability",10,N1,0.252666666667,0.022,0.236333333333,0.214,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,political_failure,25,0,0,0,"range across the grid, not a probability",10,N1,0.00433333333333,1,1,0,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,political_failure,50,0,0,0,"range across the grid, not a probability",10,N1,0.00433333333333,1,1,0,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,political_failure,100,0,0,0,"range across the grid, not a probability",10,N1,0.012,0.385,1,0.00266666666667,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,political_failure,300,0,0,1637.04537354,"range across the grid, not a probability",10,N1,0.252666666667,0.022,0.236333333333,0.214,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,six_median_time,,79,96,118,"range across the grid, not a probability",10,N1,0.252666666667,0.022,0.236333333333,0.214,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,six_never_share,,0.022,0.022,0.022,"range across the grid, not a probability",10,N1,0.252666666667,0.022,0.236333333333,0.214,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,nine_median_time,,196,220,251,"range across the grid, not a probability",10,N1,0.252666666667,0.022,0.236333333333,0.214,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,nine_never_share,,0.236333333333,0.236333333333,0.236333333333,"range across the grid, not a probability",10,N1,0.252666666667,0.022,0.236333333333,0.214,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,borrowing_share,25,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.00433333333333,1,1,0,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",10,N1,0.00433333333333,1,1,0,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,borrowing_share,50,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.00433333333333,1,1,0,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,borrowing_peak_pct_gdp,50,0,0,0,"range across the grid, not a probability",10,N1,0.00433333333333,1,1,0,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,borrowing_share,100,0.00266666663811,0.00266666663811,0.00266666663811,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.012,0.385,1,0.00266666666667,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,borrowing_peak_pct_gdp,100,0,0,0,"range across the grid, not a probability",10,N1,0.012,0.385,1,0.00266666666667,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,borrowing_share,300,0.21400000155,0.21400000155,0.21400000155,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.252666666667,0.022,0.236333333333,0.214,3000
+headline,288c,fae72ed4,a,"S1d debt-service inflow, % of GDP",-1.0,-,borrowing_peak_pct_gdp,300,0,0,1.24478274584,"range across the grid, not a probability",10,N1,0.252666666667,0.022,0.236333333333,0.214,3000

@@ -1,0 +1,57 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy,political_failure_share,six_not_done_share,nine_not_done_share,government_draw_share,paths
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,six_share,25,0.0341708883643,0.0648032724857,0.0738150924444,"range across the grid, not a probability",10,N1,0.002,1,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,six_share,50,0.199876636267,0.301759511232,0.358583301306,"range across the grid, not a probability",10,N1,0.002,1,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,six_share,100,1,1,1,"range across the grid, not a probability",10,N1,0.002,0.011,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,six_share,300,1,1,1,"range across the grid, not a probability",10,N1,0.009,0,0.001,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,nine_share,25,0.008500225842,0.0161202270538,0.0183619745076,"range across the grid, not a probability",10,N1,0.002,1,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,nine_share,50,0.0497205890715,0.0750646069646,0.089199885726,"range across the grid, not a probability",10,N1,0.002,1,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,nine_share,100,0.308855861425,0.387736454606,0.45159214735,"range across the grid, not a probability",10,N1,0.002,0.011,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,nine_share,300,1,1,1,"range across the grid, not a probability",10,N1,0.009,0,0.001,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,fund_pct_gdp,25,145.263087463,268.562454224,514.735858154,"range across the grid, not a probability",10,N1,0.002,1,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,fund_pct_gdp,50,328.772387695,734.76373291,1756.35107422,"range across the grid, not a probability",10,N1,0.002,1,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,fund_pct_gdp,100,963.834979248,3174.56640625,11572.3341797,"range across the grid, not a probability",10,N1,0.002,0.011,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,fund_pct_gdp,300,42966.6558594,502475.046875,5880573.7,"range across the grid, not a probability",10,N1,0.009,0,0.001,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,payer_share,25,0.600000023842,0.600000023842,0.699999988079,"range across the grid, not a probability",10,N1,0.002,1,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,payer_share,50,0.600000023842,0.699999988079,0.699999988079,"range across the grid, not a probability",10,N1,0.002,1,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,payer_share,100,0.699999988079,0.800000011921,0.800000011921,"range across the grid, not a probability",10,N1,0.002,0.011,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,payer_share,300,0.829999983311,0.899999976158,1,"range across the grid, not a probability",10,N1,0.009,0,0.001,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,net_wdt_pct_gdp,25,-0.545632177591,3.18893384933,8.31387462616,"range across the grid, not a probability",10,N1,0.002,1,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,net_wdt_pct_gdp,50,-1.0094905138,3.6699514389,11.7719835281,"range across the grid, not a probability",10,N1,0.002,1,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,net_wdt_pct_gdp,100,-2.9432138443,5.12984466553,15.9277178764,"range across the grid, not a probability",10,N1,0.002,0.011,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,net_wdt_pct_gdp,300,0.292571091652,19.9915809631,230.648577881,"range across the grid, not a probability",10,N1,0.009,0,0.001,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,bloc,25,0,0.40000000596,1,"range across the grid, not a probability",10,N1,0.002,1,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,bloc,50,0.310000002384,0.423999994993,1,"range across the grid, not a probability",10,N1,0.002,1,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,bloc,100,0.49200001359,0.754993259907,1,"range across the grid, not a probability",10,N1,0.002,0.011,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,bloc,300,0.894899982214,1,1,"range across the grid, not a probability",10,N1,0.009,0,0.001,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,half,25,0,0,0.00324454188813,"range across the grid, not a probability",10,N1,0.002,1,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,half,50,0,0,0.0216442726552,"range across the grid, not a probability",10,N1,0.002,1,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,half,100,0,0.0299999993294,0.482159969211,"range across the grid, not a probability",10,N1,0.002,0.011,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,half,300,0.755999982357,1,1,"range across the grid, not a probability",10,N1,0.009,0,0.001,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,maj50,25,0,0,0.00324454188813,"range across the grid, not a probability",10,N1,0.002,1,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,maj50,50,0,0,0.0216442726552,"range across the grid, not a probability",10,N1,0.002,1,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,maj50,100,0,0.0299999993294,0.482159969211,"range across the grid, not a probability",10,N1,0.002,0.011,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,maj50,300,0.755999982357,1,1,"range across the grid, not a probability",10,N1,0.009,0,0.001,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,refund_peak,25,0,0,0,"range across the grid, not a probability",10,N1,0.002,1,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,refund_peak,50,0,0,0,"range across the grid, not a probability",10,N1,0.002,1,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,refund_peak,100,0,0,0,"range across the grid, not a probability",10,N1,0.002,0.011,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,refund_peak,300,0,0,0,"range across the grid, not a probability",10,N1,0.009,0,0.001,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,refund_total,25,0,0,0,"range across the grid, not a probability",10,N1,0.002,1,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,refund_total,50,0,0,0,"range across the grid, not a probability",10,N1,0.002,1,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,refund_total,100,0,0,0,"range across the grid, not a probability",10,N1,0.002,0.011,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,refund_total,300,0,0,0,"range across the grid, not a probability",10,N1,0.009,0,0.001,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,political_failure,25,0,0,0,"range across the grid, not a probability",10,N1,0.002,1,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,political_failure,50,0,0,0,"range across the grid, not a probability",10,N1,0.002,1,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,political_failure,100,0,0,0,"range across the grid, not a probability",10,N1,0.002,0.011,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,political_failure,300,0,0,0,"range across the grid, not a probability",10,N1,0.009,0,0.001,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,six_median_time,,72,79,90,"range across the grid, not a probability",10,N1,0.009,0,0.001,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,six_never_share,,0,0,0,"range across the grid, not a probability",10,N1,0.009,0,0.001,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,nine_median_time,,180,195,217,"range across the grid, not a probability",10,N1,0.009,0,0.001,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,nine_never_share,,0.001,0.001,0.001,"range across the grid, not a probability",10,N1,0.009,0,0.001,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,borrowing_share,25,0.00300000002608,0.00300000002608,0.00300000002608,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.002,1,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",10,N1,0.002,1,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,borrowing_share,50,0.00300000002608,0.00300000002608,0.00300000002608,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.002,1,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,borrowing_peak_pct_gdp,50,0,0,0,"range across the grid, not a probability",10,N1,0.002,1,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,borrowing_share,100,0.00300000002608,0.00300000002608,0.00300000002608,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.002,0.011,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,borrowing_peak_pct_gdp,100,0,0,0,"range across the grid, not a probability",10,N1,0.002,0.011,1,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,borrowing_share,300,0.00300000002608,0.00300000002608,0.00300000002608,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.009,0,0.001,0.003,3000
+headline,288c,fae72ed4,b,"M1 inbound investment, % a year",2.0,+,borrowing_peak_pct_gdp,300,0,0,0,"range across the grid, not a probability",10,N1,0.009,0,0.001,0.003,3000

@@ -1,0 +1,57 @@
+run,brief,commit,situation,lever,value,sign,metric,year,p10,p50,p90,label,x,levy,political_failure_share,six_not_done_share,nine_not_done_share,government_draw_share,paths
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,six_share,25,0.0125892739743,0.0467796400189,0.0738150924444,"range across the grid, not a probability",10,N1,0.004,1,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,six_share,50,0.148454740644,0.244935721159,0.344377338886,"range across the grid, not a probability",10,N1,0.004,1,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,six_share,100,1,1,1,"range across the grid, not a probability",10,N1,0.004,0.0183333333333,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,six_share,300,1,1,1,"range across the grid, not a probability",10,N1,0.008,0,0,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,nine_share,25,0.0031316622626,0.0116367340088,0.0183619745076,"range across the grid, not a probability",10,N1,0.004,1,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,nine_share,50,0.036929063499,0.0609293244779,0.0856660604477,"range across the grid, not a probability",10,N1,0.004,1,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,nine_share,100,0.293830990791,0.361442923546,0.421542406082,"range across the grid, not a probability",10,N1,0.004,0.0183333333333,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,nine_share,300,1,1,1,"range across the grid, not a probability",10,N1,0.008,0,0,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,fund_pct_gdp,25,119.271809387,211.218688965,390.319827271,"range across the grid, not a probability",10,N1,0.004,1,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,fund_pct_gdp,50,273.526785278,566.80380249,1261.43271484,"range across the grid, not a probability",10,N1,0.004,1,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,fund_pct_gdp,100,791.684381104,2422.18786621,8086.74243164,"range across the grid, not a probability",10,N1,0.004,0.0183333333333,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,fund_pct_gdp,300,44176.3015625,393770.34375,4284062.25,"range across the grid, not a probability",10,N1,0.008,0,0,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,payer_share,25,0.5,0.600000023842,0.600000023842,"range across the grid, not a probability",10,N1,0.004,1,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,payer_share,50,0.600000023842,0.600000023842,0.699999988079,"range across the grid, not a probability",10,N1,0.004,1,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,payer_share,100,0.699999988079,0.699999988079,0.700999987125,"range across the grid, not a probability",10,N1,0.004,0.0183333333333,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,payer_share,300,0.899999976158,0.899999976158,0.899999976158,"range across the grid, not a probability",10,N1,0.008,0,0,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,net_wdt_pct_gdp,25,-0.0553968798369,2.00506174564,4.442436409,"range across the grid, not a probability",10,N1,0.004,1,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,net_wdt_pct_gdp,50,0.460392859578,2.15686261654,4.50393285751,"range across the grid, not a probability",10,N1,0.004,1,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,net_wdt_pct_gdp,100,1.63442469835,3.88211262226,6.23477463722,"range across the grid, not a probability",10,N1,0.004,0.0183333333333,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,net_wdt_pct_gdp,300,315.290615845,615.92578125,695.752172852,"range across the grid, not a probability",10,N1,0.008,0,0,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,bloc,25,0,0.40000000596,0.651000022888,"range across the grid, not a probability",10,N1,0.004,1,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,bloc,50,0.402999997139,0.469000011683,0.820999979973,"range across the grid, not a probability",10,N1,0.004,1,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,bloc,100,0.681899982691,0.822149813175,0.989627242088,"range across the grid, not a probability",10,N1,0.004,0.0183333333333,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,bloc,300,0.764200264215,0.799800038338,0.964099985361,"range across the grid, not a probability",10,N1,0.008,0,0,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,half,25,0,0,0,"range across the grid, not a probability",10,N1,0.004,1,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,half,50,0,0,0,"range across the grid, not a probability",10,N1,0.004,1,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,half,100,0,0,0.0599999986589,"range across the grid, not a probability",10,N1,0.004,0.0183333333333,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,half,300,0.44839143455,0.500150948763,0.832189917564,"range across the grid, not a probability",10,N1,0.008,0,0,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,maj50,25,0,0,0,"range across the grid, not a probability",10,N1,0.004,1,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,maj50,50,0,0,0,"range across the grid, not a probability",10,N1,0.004,1,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,maj50,100,0,0,0.0599999986589,"range across the grid, not a probability",10,N1,0.004,0.0183333333333,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,maj50,300,0.44839143455,0.500150948763,0.832189917564,"range across the grid, not a probability",10,N1,0.008,0,0,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,refund_peak,25,0,0,0,"range across the grid, not a probability",10,N1,0.004,1,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,refund_peak,50,0,0,0,"range across the grid, not a probability",10,N1,0.004,1,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,refund_peak,100,0,0,0,"range across the grid, not a probability",10,N1,0.004,0.0183333333333,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,refund_peak,300,0,0,0,"range across the grid, not a probability",10,N1,0.008,0,0,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,refund_total,25,0,0,0,"range across the grid, not a probability",10,N1,0.004,1,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,refund_total,50,0,0,0,"range across the grid, not a probability",10,N1,0.004,1,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,refund_total,100,0,0,0,"range across the grid, not a probability",10,N1,0.004,0.0183333333333,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,refund_total,300,0,0,0,"range across the grid, not a probability",10,N1,0.008,0,0,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,political_failure,25,0,0,0,"range across the grid, not a probability",10,N1,0.004,1,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,political_failure,50,0,0,0,"range across the grid, not a probability",10,N1,0.004,1,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,political_failure,100,0,0,0,"range across the grid, not a probability",10,N1,0.004,0.0183333333333,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,political_failure,300,0,0,0,"range across the grid, not a probability",10,N1,0.008,0,0,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,six_median_time,,75,83,93,"range across the grid, not a probability",10,N1,0.008,0,0,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,six_never_share,,0,0,0,"range across the grid, not a probability",10,N1,0.008,0,0,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,nine_median_time,,181,193,217,"range across the grid, not a probability",10,N1,0.008,0,0,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,nine_never_share,,0,0,0,"range across the grid, not a probability",10,N1,0.008,0,0,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,borrowing_share,25,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.004,1,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,borrowing_peak_pct_gdp,25,0,0,0,"range across the grid, not a probability",10,N1,0.004,1,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,borrowing_share,50,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.004,1,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,borrowing_peak_pct_gdp,50,0,0,0,"range across the grid, not a probability",10,N1,0.004,1,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,borrowing_share,100,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.004,0.0183333333333,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,borrowing_peak_pct_gdp,100,0,0,0,"range across the grid, not a probability",10,N1,0.004,0.0183333333333,1,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,borrowing_share,300,0,0,0,"share of paths with a draw to date; one value, not a range across paths",10,N1,0.008,0,0,0,3000
+headline,288c,fae72ed4,b,"B1 base growth, points a year",-2.0,-,borrowing_peak_pct_gdp,300,0,0,0,"range across the grid, not a probability",10,N1,0.008,0,0,0,3000
