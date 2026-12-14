@@ -9,9 +9,11 @@ from model_v3.core import threshold as ths
 
 
 def test_the_ladder_launches_at_exactly_one_and_the_default_top_is_the_cap():
-    c = ths.rate_control({}, top=0.7)
+    c = ths.rate_control(dict(m_lo=0.75), top=0.7)                                             # the old range, still a setting
     lad = ths.rate_ladder(c)
     assert len(lad) == 7 and lad[ths.rate_start(c)] == 1.0 and lad[0] == 0.75 and np.isclose(lad[-1], 1 / 0.7) and np.all(np.diff(lad) > 0)
+    d = ths.rate_ladder(ths.rate_control({}, top=0.7))                                          # the ruled default: 1.0 to the cap, the rate only rises
+    assert d.min() == 1.0 and np.isclose(d[-1], 1 / 0.7) and (np.diff(d) >= 0).all() and (d[:ths.rate_start(c) + 1] == 1.0).all()
     assert np.isclose(0.7 * lad[-1], 1.0)                                                       # the top rate reaches 1.0 and no more
     assert ths.rate_control(dict(m_hi=1.2), top=0.7)['m_hi'] == 1.2
     assert (ths.rate_ladder(ths.rate_control(dict(m_lo=1.0, m_hi=1.0, steps=2))) == 1.0).all()   # the identity setting
@@ -25,7 +27,7 @@ def test_a_bad_rate_control_is_refused(bad):
 
 def test_rate_levels_hand_case():
     """Three levels (0.75, 1, m_hi), launch at level 1; runway seen in years 1 to 6: 50, 28, 18, 9, 35, 45, bands 30 and 45, read a year late."""
-    c = ths.rate_control(dict(steps=2, r_low=30.0, r_high=45.0), top=0.7)
+    c = ths.rate_control(dict(m_lo=0.75, steps=2, r_low=30.0, r_high=45.0), top=0.7)
     raw, up = np.array([50, 28, 18, 9, 35, 45], float)[:, None], np.ones((6, 1), bool)
     k, pend = ths.control_levels(raw, up, c, ths.rate_start(c))
     assert k[:, 0].tolist() == [1, 0, 1, 2, 2, 2]

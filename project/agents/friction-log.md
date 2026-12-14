@@ -18,3 +18,9 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 
 ## Entries
 
+### 2026-12-14 · 399c S3 follow-up · code
+- Instruction: agent-code.md, stacking ("Stack on main" for a follow-up of a branch that is in review)
+- Happened: the follow-up branch was stacked on PR 210's branch; the guru squash-merged 210, so merging main back gave add/add conflicts in six files. Separately, main's headline `run_cell` (392c) began setting `ctx.rate` from the cell, which silently switched the rate off in the study driver (the run failed with "raw.thr is empty" only at smoke size).
+- Cost: about half an hour: re-applying the follow-up on a fresh branch from main; one failed smoke run.
+- Suggest: say in the guide that a follow-up of a squash-merged PR is rebuilt from main with the diff applied, not merged; and that a driver that sets a context field is smoke-run after every merge of main.
+
