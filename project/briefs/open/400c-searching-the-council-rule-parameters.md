@@ -54,13 +54,13 @@ Run 9 (`results/headline/run9-report.md`) changed what the search is about: the 
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** finish list steps 1 and 2: design and refinement read (run 49250883347, 320 rules, no failed cell; `data/refine_cells.csv`). On the search seed 240 of 586 rules keep every cell at or under 5% breach; the fastest replaces the six in 12 (a) and 11 (b) years (cap about 1x GDP, k_ln near 4). Step 3 started: 36 rules (`data/fresh_rules.csv`, `select.py`) re-scored with never-nine and payers.
-- **Next:** read fresh run 49291726348 (4 parts); compare its search-seed rows with `data/*_cells.csv` (main's headline driver changed for run 9); front on (years, never nine, payers) under the 5% limit; report with the plot and the S1 answers table (the ruling lists five); which parameters run 10 should vary (x and k_ln sit on their upper bounds); State done.
-- **Decisions:** the limit is read on the worst of the 14 cells, the 7-cell mean written beside; refinement ran on the earlier breach-and-years scores (the finish list landed after), with CMA-ES since the set had 3 points; rate_control not searched, its ladder now starts at 1.0.
-- **Gotchas:** never-nine and payers exist only for the fresh run's 36 rules, so that front is over them, not all 586.
-- **Resume:** Mode: Automated; branch `code/400-finish`; `python project/tools/decode_read.py` reads the printed files.
-- **Not run:** the report and plot.
-- **State:** hold; fresh run 49291726348 started, not read (commit c3f9fbfb).
+- **Done:** all five finish-list steps. Report `results/council-search/report.md` (plot `front.png`, tables `report-tables.md`), fresh run 49291726348, report run 49367500906. Headline: under the 5% limit the fastest rules replace the six in 12 (a) and 11 (b) years, but at year 100 only about a third stays replaced.
+- **Next:** guru reads and merges PR 220. For run 10, see the report: vary x, k_ln, cap, end threshold, tau_0, bands; make "replacement holds" an objective.
+- **Decisions:** 5% read on the worst of 14 cells; a and b never pooled; `rate_control` not searched past the screen.
+- **Gotchas:** "years to six" is the first year all six are gone, not a lasting replacement.
+- **Resume:** nothing to resume.
+- **Not run:** no search of `rate_control` at 1.0 to the cap; the 19-to-20-year rules with cap 2.4 to 2.7 are on the search seed only.
+- **State:** done; READY TO MERGE (PR 220).
 <!-- progress:end -->
 
 ### Change report: 400c S1 (2026-12-13)
@@ -114,3 +114,16 @@ Run 9 (`results/headline/run9-report.md`) changed what the search is about: the 
 - Verification: design run 49222128091 read, success, decoded files match their printed sha256; `check_agent_docs.py` and `build_lane_plan.py --check` exit 0; refinement 49250883347 started, not read (all four parts still running 10 minutes in).
 - Overview sections likely needing an update: none.
 - Commit / branch: 0b9299ab, `code/400-design-note`, PR 209.
+
+### Change report: 400c S2, refinement, fresh seeds and report (2026-12-14)
+- Task: finish list of 2026-12-14, steps 1 to 5.
+- Files changed: `results/council-search/` (`report.md`, `report.py`, `report-tables.md`, `front.png`, `select.py`, `run.py`, `data/refine_cells.csv`, `data/fresh_rules.csv`, `data/fresh_cells.csv`); `.github/workflows/council-search.yml`; this brief.
+- What is different now: the council search is reported; no rule is chosen.
+- New or changed interfaces: `run.py` writes `nine_never_pct`, `payers_y100_pct`, `payers_y30_pct`; push markers `[fresh]`, `[report]`.
+- Acceptance criteria: fresh-seed front beside search front: met (`front.png`). Pace-only council and unreactive baseline on the same plot: met. No rule chosen: met. Identity that a rule at the default equals its cell: met (run 49167189811).
+- Deviations from the brief: refinement ran on the pre-finish-list objectives, with CMA-ES; never-nine and payers on 36 rules only; `rate_control` not searched; the ruling lists five answers, not six; `select.py` was first run locally (it reads committed csv only) and the report run reproduces its output.
+- Risks / follow-ups: x and k_ln bind; replacement does not hold under the fast rules, and the cause given in the report is not tested.
+- Instruction friction: none.
+- Verification: refinement 49250883347, fresh 49291726348 and report 49367500906 read, success, decoded files match their printed sha256; fresh search-seed cells equal the earlier values on all 504 cells; `check_agent_docs.py` and `build_lane_plan.py --check` exit 0.
+- Overview sections likely needing an update: the council's speed and whether replacement holds.
+- Commit / branch: `code/400-finish`, PR 220.
