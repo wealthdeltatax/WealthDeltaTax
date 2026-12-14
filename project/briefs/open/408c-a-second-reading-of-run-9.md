@@ -1,6 +1,6 @@
 # 408: A second reading of run 9: what the data already says
 
-- **Status:** hold; Held (author, 2026-12-14): the author wants every open brief finished and 407c done before any of this starts. Staged after 407c. Nothing here is released until the guru says so.
+- **Status:** unassigned; Staged (author, 2026-12-14): the author wants every open brief finished and 407c done before any of this starts. Staged after 407c. Nothing here is released until the guru says so.
 - **Agent:** none
 - **Needs:** 399c, 400c, 407c
 - **Length:** 1

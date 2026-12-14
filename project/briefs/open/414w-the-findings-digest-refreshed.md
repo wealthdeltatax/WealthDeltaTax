@@ -1,6 +1,6 @@
 # 414: The findings digest refreshed after 399c, 400c and the second reading
 
-- **Status:** hold; Held (author, 2026-12-14): the author wants every open brief finished and 407c done before any of this starts. Staged after 407c. Nothing here is released until the guru says so.
+- **Status:** unassigned; Staged (author, 2026-12-14): the author wants every open brief finished and 407c done before any of this starts. Staged after 407c. Nothing here is released until the guru says so.
 - **Agent:** none
 - **Needs:** 408c, 407c
 - **Length:** 1

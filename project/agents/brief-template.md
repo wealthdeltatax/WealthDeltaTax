@@ -9,7 +9,7 @@ The header lines are read by `project/tools/build_lane_plan.py`, which generates
 ```markdown
 # NNN: <Title>
 
-- **Status:** underway | review | ready | author | hold  (first word; the rest is free text)
+- **Status:** underway | review | ready | unassigned | author | hold  (first word; the rest is free text; unassigned = ready to go, maybe waiting on Needs, no agent yet; hold = needs more information or refinement)
 - **Agent:** 2 to 6, author, openai (notes under project/inbox), or none
 - **Needs:** <ids of open briefs, ~ before a soft file-order need, e.g. 151c, ~176c; none>
 - **Length:** <sessions; default 1>

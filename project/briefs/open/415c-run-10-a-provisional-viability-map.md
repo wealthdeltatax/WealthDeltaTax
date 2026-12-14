@@ -1,6 +1,6 @@
 # 415: Run 10 (provisional): a viability map
 
-- **Status:** hold; Held (author, 2026-12-14): the author wants every open brief finished and 407c done before any of this starts. Staged after 407c. Nothing here is released until the guru says so. Provisional: the author expects more to be added before it is released.
+- **Status:** hold; Held until refined (author, 2026-12-14): the author wants every open brief finished and 407c done before any of this starts. Staged after 407c. Nothing here is released until the guru says so. Provisional: the author expects more to be added before it is released.
 - **Agent:** none
 - **Needs:** 408c, 409c, 410c, 411c, 412c, 413c, 414w, 407c
 - **Length:** 3

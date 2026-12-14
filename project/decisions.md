@@ -2,6 +2,10 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-14 Lane plan: `unassigned` split from `hold`
+
+Decision (author): `unassigned` = designed and ready to go (it may wait on its Needs) but no agent named; `hold` = cannot go ahead until more information or refinement. `build_lane_plan.py` accepts the new first word; the page has a legend entry and style for both (unassigned dashed, hold dotted and dimmer); sort order ready, unassigned, author, hold. 408c to 414w and 416r to 418c are now unassigned; 415c (run 10, provisional, the author will add to it) stays hold. Template and guru routine updated.
+
 ## 2026-12-14 Audit briefs held: source confirmation, spirit against code, briefs against code
 
 Decision (author): three held briefs, run late, right before the papers: 416r source confirmation (claim ledger, stored snapshots, verbatim quote and number matching, a different agent checks, planted-error canaries, unreachable and not-checked shown as such); 417c the author's plain-English statement of the WDT, taken before the agent reads any code, then compared with the code; 418c every brief's instructions and reported results against the code, with the supersession chain, split into parallel parts. 417c and 418c run independently. No source of truth: the code, the author's English and the briefs are all open to question and the author judges each difference. The agents fix nothing.

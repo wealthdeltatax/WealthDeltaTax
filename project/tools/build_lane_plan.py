@@ -6,7 +6,8 @@
 Exit 2 on a malformed header, naming the file and line.
 
 Header lines of a brief in project/briefs/open/ (before its first `## `):
-  - **Status:** underway | review | ready | author | hold   (draft and parked read as hold; the rest of the line is free text)
+  - **Status:** underway | review | ready | unassigned | author | hold   (draft and parked read as hold; the rest of the line is free text).
+    unassigned = designed and ready to go, maybe waiting on its Needs, but no agent named yet; hold = cannot go ahead until more information or refinement
   - **Agent:** 1 (the guru) to 6, author, openai (the OpenAI agent), or none
   - **Needs:** 151c, 154c, ~176c   (ids of open briefs or rows; ~ = soft, same files so keep in order; ids of briefs in done/ count as met; none when empty)
   - **Length:** sessions (default 1); used only when the brief has no `## Stages` section: otherwise the bar is the highest S<n> in that section
@@ -23,8 +24,8 @@ import re
 import sys
 from pathlib import Path
 
-STATUS_WORDS = {'underway': 'under', 'review': 'review', 'ready': 'ready', 'author': 'author', 'hold': 'hold', 'draft': 'hold', 'parked': 'hold'}
-RANK = {'under': 0, 'review': 1, 'ready': 2, 'author': 3, 'hold': 4}    # the page's pack() order inside a lane
+STATUS_WORDS = {'underway': 'under', 'review': 'review', 'ready': 'ready', 'unassigned': 'unassigned', 'author': 'author', 'hold': 'hold', 'draft': 'hold', 'parked': 'hold'}
+RANK = {'under': 0, 'review': 1, 'ready': 2, 'unassigned': 3, 'author': 4, 'hold': 5}    # the page's pack() order inside a lane
 AGENTS = {'1', '2', '3', '4', '5', '6'}
 OTHERS = {'author', 'none', 'openai'}   # openai: the OpenAI agent (notes only, no repo access beyond a branch); lane O
 ID = r'\d+[a-z]'
@@ -122,7 +123,7 @@ def parse_brief(path: Path, root: Path):
         return [], errors
     st = status_of(seen['Status'])
     if st is None:
-        errors.append(f'{rel}:{line_of["Status"]} unknown status word in "{seen["Status"][:40]}" (use underway, review, ready, author, hold)')
+        errors.append(f'{rel}:{line_of["Status"]} unknown status word in "{seen["Status"][:40]}" (use underway, review, ready, unassigned, author, hold)')
     agent = seen['Agent'].strip().lower()
     if agent not in AGENTS | OTHERS:
         errors.append(f'{rel}:{line_of["Agent"]} agent "{seen["Agent"]}" is not 1 to 6, author, openai or none')

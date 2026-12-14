@@ -71,6 +71,7 @@ h1 { font-size: 22px; font-weight: 600; margin: 0; letter-spacing: -0.01em; text
 .bar.under { background-image: repeating-linear-gradient(135deg, rgba(0,0,0,.16) 0 5px, transparent 5px 10px); }
 .bar.author { border-style: dashed; }
 .bar.review { box-shadow: inset 0 -5px 0 var(--accent); }
+.bar.unassigned { opacity: .8; border-style: dashed; }
 .bar.hold { opacity: .55; border-style: dotted; }
 .bar .tag { font-family: var(--font-mono); font-size: 9.5px; padding: 0 4px; border-radius: 3px; background: var(--fg); color: var(--bg); line-height: 1.5; }
 .chart.focus .bar:not(.on) { opacity: var(--dim); }
@@ -193,6 +194,8 @@ dialog input:checked + span { color: var(--muted); text-decoration: line-through
     <span><i class="sw under"></i> underway</span>
     <span><i class="sw review"></i> in review (pushed, waiting for checks and merge)</span>
     <span><i class="sw"></i> ready</span>
+    <span><i class="sw unassigned"></i> unassigned (ready to go, no agent yet)</span>
+    <span><i class="sw hold"></i> held (needs more information first)</span>
     <span><i class="sw author"></i> needs your time (rough placeholders)</span>
     <span><i class="badge-key">moved</i> changed lane since the first plan</span>
     <span><i class="line-key"></i> must finish first</span>
@@ -276,17 +279,17 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var B = [
     { id: "400c", lane: "3", at: 0, len: 2, st: "ready", t: "Searching the council rule parameters for policies that survive the shocks", needs: [], why: "Rules set by hand (bands, gains, lag, menu size, dwell, instrument order) only show the points the author thought of.", files: "results/council-search/ (new: driver, report, tables, caller…" },
     { id: "407c", lane: "5", at: 0, len: 3, st: "review", t: "Fewer merge conflicts: generated files out of branches, one item to a line, progress out of the brief", needs: [], why: "Two open pull requests that add independent work should merge without a human resolving anything.", files: "" },
-    { id: "408c", lane: "G", at: 0, len: 1, st: "hold", t: "A second reading of run 9: what the data already says", needs: [{ id: "400c" }, { id: "407c" }], why: "The author thinks run 9 is not fully explored.", files: "results/headline-second-reading/ (new): scripts, report.md.…" },
-    { id: "409c", lane: "G", at: 0, len: 3, st: "hold", t: "What limits the nine: the early-years decomposition and a two-phase council", needs: [{ id: "408c" }, { id: "407c" }], why: "Under the proactive council the breach ends but the nine is slow (a 178 years at x 20, 270 at x 30; b about 100).", files: "results/limits-of-the-nine/ (new); the council rule in model…" },
-    { id: "410c", lane: "G", at: 0, len: 3, st: "hold", t: "Required taxes that fall as a share of GDP: a swept reduction by channel", needs: [{ id: "408c" }, { id: "407c" }], why: "Replacement happens if revenue grows faster than the taxes replaced, or the taxes required grow slower than revenue.", files: "results/required-tax-sweep/ (new); model/model_v3 for the en…" },
-    { id: "411c", lane: "G", at: 0, len: 3, st: "hold", t: "The corporate levy with the retirement coupling, and what it costs a company", needs: [{ id: "410c" }, { id: "407c" }], why: "The corporate levy is a council partner and a useful early income stream.", files: "model/model_v3/core/levy.py and the waterfall coupling (the…" },
-    { id: "412c", lane: "G", at: 0, len: 2, st: "hold", t: "A temporary levy top-up as a council instrument", needs: [{ id: "411c" }, { id: "407c" }], why: "Another lever for the reactive council: for a small, temporary shortfall, raise the levy on foreign and unattributed holders for a while instead of relying on government loans or backstops.", files: "The council rule and levy.py (the 407c Touches checklist: ru…" },
-    { id: "413c", lane: "G", at: 0, len: 3, st: "hold", t: "The fund return and the asset base", needs: [{ id: "412c" }, { id: "407c" }], why: "The fixed 4.74% real return on a fund of about 18 times GDP (a) or 31 times (b) by year 100 is the model's weakest assumption (401c: breaches of 0.8 to 17% at the 1.46% floor).", files: "model-specs/returns-method.md; model/model_v3 returns lever…" },
-    { id: "414w", lane: "G", at: 0, len: 1, st: "hold", t: "The findings digest refreshed after 399c, 400c and the second reading", needs: [{ id: "408c" }, { id: "407c" }], why: "Bring the digest of what the model says up to date after the instruments and the search finish, so the author reads one page and not the runs.", files: "results/findings-digest.md." },
+    { id: "408c", lane: "G", at: 0, len: 1, st: "unassigned", t: "A second reading of run 9: what the data already says", needs: [{ id: "400c" }, { id: "407c" }], why: "The author thinks run 9 is not fully explored.", files: "results/headline-second-reading/ (new): scripts, report.md.…" },
+    { id: "409c", lane: "G", at: 0, len: 3, st: "unassigned", t: "What limits the nine: the early-years decomposition and a two-phase council", needs: [{ id: "408c" }, { id: "407c" }], why: "Under the proactive council the breach ends but the nine is slow (a 178 years at x 20, 270 at x 30; b about 100).", files: "results/limits-of-the-nine/ (new); the council rule in model…" },
+    { id: "410c", lane: "G", at: 0, len: 3, st: "unassigned", t: "Required taxes that fall as a share of GDP: a swept reduction by channel", needs: [{ id: "408c" }, { id: "407c" }], why: "Replacement happens if revenue grows faster than the taxes replaced, or the taxes required grow slower than revenue.", files: "results/required-tax-sweep/ (new); model/model_v3 for the en…" },
+    { id: "411c", lane: "G", at: 0, len: 3, st: "unassigned", t: "The corporate levy with the retirement coupling, and what it costs a company", needs: [{ id: "410c" }, { id: "407c" }], why: "The corporate levy is a council partner and a useful early income stream.", files: "model/model_v3/core/levy.py and the waterfall coupling (the…" },
+    { id: "412c", lane: "G", at: 0, len: 2, st: "unassigned", t: "A temporary levy top-up as a council instrument", needs: [{ id: "411c" }, { id: "407c" }], why: "Another lever for the reactive council: for a small, temporary shortfall, raise the levy on foreign and unattributed holders for a while instead of relying on government loans or backstops.", files: "The council rule and levy.py (the 407c Touches checklist: ru…" },
+    { id: "413c", lane: "G", at: 0, len: 3, st: "unassigned", t: "The fund return and the asset base", needs: [{ id: "412c" }, { id: "407c" }], why: "The fixed 4.74% real return on a fund of about 18 times GDP (a) or 31 times (b) by year 100 is the model's weakest assumption (401c: breaches of 0.8 to 17% at the 1.46% floor).", files: "model-specs/returns-method.md; model/model_v3 returns lever…" },
+    { id: "414w", lane: "G", at: 0, len: 1, st: "unassigned", t: "The findings digest refreshed after 399c, 400c and the second reading", needs: [{ id: "408c" }, { id: "407c" }], why: "Bring the digest of what the model says up to date after the instruments and the search finish, so the author reads one page and not the runs.", files: "results/findings-digest.md." },
     { id: "415c", lane: "G", at: 0, len: 2, st: "hold", t: "Run 10 (provisional): a viability map", needs: [{ id: "408c" }, { id: "409c" }, { id: "410c" }, { id: "411c" }, { id: "412c" }, { id: "413c" }, { id: "414w" }, { id: "407c" }], why: "One full run of the viability map, on the levers and findings of the briefs before it.", files: "results/headline/ pattern (new results/run10/); a workflow c…" },
-    { id: "416r", lane: "G", at: 0, len: 4, st: "hold", t: "Source confirmation: every cited fact checked against its source, and failures made obvious", needs: [{ id: "415c" }], why: "AI agents hallucinate facts and sometimes cite sources they did not read.", files: "research/source-check/ (new: ledger, scripts, snapshots, rep…" },
-    { id: "417c", lane: "G", at: 0, len: 4, st: "hold", t: "The spirit of the WDT in the author's plain English, compared with the code", needs: [{ id: "415c" }, { id: "416r" }], why: "Find where the code does not do what the author means.", files: "project/audit/spirit/ (new: statement, claims, comparison, f…" },
-    { id: "418c", lane: "G", at: 0, len: 3, st: "hold", t: "What each brief instructed and reported done, against the code as it stands", needs: [{ id: "415c" }, { id: "416r" }], why: "Over 390 briefs have changed the model, each written by one agent and built by another.", files: "project/audit/briefs/ (new: chain, one findings file per par…" }
+    { id: "416r", lane: "G", at: 0, len: 4, st: "unassigned", t: "Source confirmation: every cited fact checked against its source, and failures made obvious", needs: [{ id: "415c" }], why: "AI agents hallucinate facts and sometimes cite sources they did not read.", files: "research/source-check/ (new: ledger, scripts, snapshots, rep…" },
+    { id: "417c", lane: "G", at: 0, len: 4, st: "unassigned", t: "The spirit of the WDT in the author's plain English, compared with the code", needs: [{ id: "415c" }, { id: "416r" }], why: "Find where the code does not do what the author means.", files: "project/audit/spirit/ (new: statement, claims, comparison, f…" },
+    { id: "418c", lane: "G", at: 0, len: 3, st: "unassigned", t: "What each brief instructed and reported done, against the code as it stands", needs: [{ id: "415c" }, { id: "416r" }], why: "Over 390 briefs have changed the model, each written by one agent and built by another.", files: "project/audit/briefs/ (new: chain, one findings file per par…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -297,7 +300,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   (function pack() {
     // The hand-set `at` in the data is ignored: every brief starts at session 1 and is pushed back only by what it needs and by the brief before it in its lane.
     // Order inside a lane: underway, in review, ready, needs the author, held; then by length of its dependency chain; then by id.
-    var RANK = { under: 0, review: 1, ready: 2, author: 3, hold: 4 };
+    var RANK = { under: 0, review: 1, ready: 2, unassigned: 3, author: 4, hold: 5 };
     function depth(b, seen) { seen = seen || {}; if (seen[b.id]) return 0; seen[b.id] = 1; var m = 0; (b.needs || []).forEach(function (n) { var d = byId[n.id]; if (d && d.st !== 'built') m = Math.max(m, 1 + depth(d, seen)); }); return m; }
     B.forEach(function (b) { b.at = 0; b.at0 = RANK[b.st] * 100 + depth(b); });
     // A brief never sorts before a brief of its own lane that it needs (else the two wait for each other and drift to session 80).
@@ -335,7 +338,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   B.forEach(function (b) {
     var track = lanesEl.querySelector('.lane[data-lane="' + b.lane + '"] .track');
     var el = document.createElement('button'); el.type = 'button';
-    el.className = 'bar' + (b.st === 'under' ? ' under' : '') + (b.st === 'review' ? ' review' : '') + (b.st === 'author' ? ' author' : '') + (b.st === 'hold' ? ' hold' : '');
+    el.className = 'bar' + (b.st === 'under' ? ' under' : '') + (b.st === 'review' ? ' review' : '') + (b.st === 'author' ? ' author' : '') + (b.st === 'unassigned' ? ' unassigned' : '') + (b.st === 'hold' ? ' hold' : '');
     el.style.setProperty('--h', b.h);
     el.style.left = 'calc(var(--slot) * ' + b.at + ' + 3px)';
     el.style.width = 'calc(var(--slot) * ' + b.len + ' - 6px)';
@@ -383,7 +386,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
 
   var detail = document.getElementById('detail');
   var LANE_NAME = { '1': 'Agent 1 (guru prime)', '2': 'Agent 2', '3': 'Agent 3', '4': 'Agent 4', '5': 'Agent 5', '6': 'Agent 6', E: 'You, decisions', G: 'Held' };
-  var ST = { under: 'underway', review: 'in review (branch pushed, waiting for merge)', ready: 'ready to start', author: 'needs your time (decision)', hold: 'held until its dependency is done' };
+  var ST = { under: 'underway', review: 'in review (branch pushed, waiting for merge)', ready: 'ready to start', author: 'needs your time (decision)', unassigned: 'unassigned: ready to go, no agent named yet', hold: 'held: needs more information or refinement before it can go ahead' };
   function show(id) {
     var b = id && byId[id];
     if (!b) {
