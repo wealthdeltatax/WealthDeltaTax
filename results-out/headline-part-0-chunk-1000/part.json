@@ -1,0 +1,103 @@
+{
+ "chunk": 1000,
+ "direct": {},
+ "failed": {},
+ "grid": {},
+ "grid_n": 10000,
+ "identities": {},
+ "jobs": 2,
+ "levies": [
+  "N1",
+  "N2",
+  "N3",
+  "constant"
+ ],
+ "part": 0,
+ "parts": 1,
+ "point_n": 10000,
+ "skipped": [
+  {
+   "lever": "rate ceiling tau_m",
+   "situation": "a",
+   "skipped": "schedule levers rebuild the tranche rows and the solved x (294c); the council core takes x as given, so these need the stored 294c solves wired per cell: skipped, ledger row to add",
+   "value": 0.5
+  },
+  {
+   "lever": "steepness k_ln",
+   "situation": "a",
+   "skipped": "schedule lever, as the rate ceiling (294c): skipped, ledger row to add",
+   "value": 0.5
+  },
+  {
+   "lever": "anchor tau_0",
+   "situation": "a",
+   "skipped": "schedule lever, as the rate ceiling (294c): skipped, ledger row to add",
+   "value": 0.08
+  },
+  {
+   "lever": "route shares and lien rate r_def",
+   "situation": "a",
+   "skipped": "the kernel reads them from the pack; no study driver sets them: skipped, ledger row to add",
+   "value": "I-D13 scenario range"
+  },
+  {
+   "lever": "GDP draw",
+   "situation": "a",
+   "skipped": "314c sets it in its own driver (the 146r draw); not imported here: skipped, ledger row to add",
+   "value": "history"
+  },
+  {
+   "lever": "fund reserves n, p",
+   "situation": "a",
+   "skipped": "n and p are unranked (320c, parked): skipped",
+   "value": "unranked"
+  },
+  {
+   "lever": "rate ceiling tau_m",
+   "situation": "b",
+   "skipped": "schedule levers rebuild the tranche rows and the solved x (294c); the council core takes x as given, so these need the stored 294c solves wired per cell: skipped, ledger row to add",
+   "value": 0.5
+  },
+  {
+   "lever": "steepness k_ln",
+   "situation": "b",
+   "skipped": "schedule lever, as the rate ceiling (294c): skipped, ledger row to add",
+   "value": 0.5
+  },
+  {
+   "lever": "anchor tau_0",
+   "situation": "b",
+   "skipped": "schedule lever, as the rate ceiling (294c): skipped, ledger row to add",
+   "value": 0.08
+  },
+  {
+   "lever": "route shares and lien rate r_def",
+   "situation": "b",
+   "skipped": "the kernel reads them from the pack; no study driver sets them: skipped, ledger row to add",
+   "value": "I-D13 scenario range"
+  },
+  {
+   "lever": "GDP draw",
+   "situation": "b",
+   "skipped": "314c sets it in its own driver (the 146r draw); not imported here: skipped, ledger row to add",
+   "value": "history"
+  },
+  {
+   "lever": "fund reserves n, p",
+   "situation": "b",
+   "skipped": "n and p are unranked (320c, parked): skipped",
+   "value": "unranked"
+  }
+ ],
+ "wall_s": 112,
+ "weight": 6.0,
+ "xs": [
+  5.0,
+  10.0,
+  20.0,
+  30.0,
+  40.0,
+  50.0,
+  70.0
+ ]
+}

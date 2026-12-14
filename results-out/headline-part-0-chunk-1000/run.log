@@ -1,0 +1,5 @@
+392c arm rerun: 2 arm cells [('schedule_397', 'b', 10.0, {'shape': 'flat_0.1_end_300k'}), ('schedule_397', 'b', 20.0, {'shape': 'flat_0.1_end_300k'})]
+288c full part 0 of 1: 2 of 1096 jobs (weight 6.0), horizon 300, point 10000 paths in chunks of 1000, grid cases 10000, cells 1000 paths x 3 seeds, commit 71f48830
+done arm 1083 110 s peak 1855 MB
+done arm 1092 112 s peak 1857 MB
+part 0 written: 0 cases, 0 ribbon cells, 0 cube cells, 112 s
