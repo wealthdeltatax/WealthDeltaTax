@@ -265,7 +265,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "" },
-    { id: "3", name: "Agent 3", note: "400c (Searching the council rule parameters for…)" },
+    { id: "3", name: "Agent 3", note: "" },
     { id: "4", name: "Agent 4", note: "" },
     { id: "5", name: "Agent 5", note: "407c (Fewer merge conflicts)" },
     { id: "6", name: "Agent 6", note: "" },
@@ -277,9 +277,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-    { id: "400c", lane: "3", at: 0, len: 2, st: "ready", t: "Searching the council rule parameters for policies that survive the shocks", needs: [], why: "Rules set by hand (bands, gains, lag, menu size, dwell, instrument order) only show the points the author thought of.", files: "results/council-search/ (new: driver, report, tables, caller…" },
     { id: "407c", lane: "5", at: 0, len: 3, st: "review", t: "Fewer merge conflicts: generated files out of branches, one item to a line, progress out of the brief", needs: [], why: "Two open pull requests that add independent work should merge without a human resolving anything.", files: "" },
-    { id: "408c", lane: "G", at: 0, len: 1, st: "unassigned", t: "A second reading of run 9: what the data already says", needs: [{ id: "400c" }, { id: "407c" }], why: "The author thinks run 9 is not fully explored.", files: "results/headline-second-reading/ (new): scripts, report.md.…" },
+    { id: "408c", lane: "G", at: 0, len: 1, st: "unassigned", t: "A second reading of run 9: what the data already says", needs: [{ id: "407c" }], why: "The author thinks run 9 is not fully explored.", files: "results/headline-second-reading/ (new): scripts, report.md.…" },
     { id: "409c", lane: "G", at: 0, len: 3, st: "unassigned", t: "What limits the nine: the early-years decomposition and a two-phase council", needs: [{ id: "408c" }, { id: "407c" }], why: "Under the proactive council the breach ends but the nine is slow (a 178 years at x 20, 270 at x 30; b about 100).", files: "results/limits-of-the-nine/ (new); the council rule in model…" },
     { id: "410c", lane: "G", at: 0, len: 3, st: "unassigned", t: "Required taxes that fall as a share of GDP: a swept reduction by channel", needs: [{ id: "408c" }, { id: "407c" }], why: "Replacement happens if revenue grows faster than the taxes replaced, or the taxes required grow slower than revenue.", files: "results/required-tax-sweep/ (new); model/model_v3 for the en…" },
     { id: "411c", lane: "G", at: 0, len: 3, st: "unassigned", t: "The corporate levy with the retirement coupling, and what it costs a company", needs: [{ id: "410c" }, { id: "407c" }], why: "The corporate levy is a council partner and a useful early income stream.", files: "model/model_v3/core/levy.py and the waterfall coupling (the…" },

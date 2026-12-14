@@ -1,6 +1,6 @@
 # 400: Searching the council rule parameters for policies that survive the shocks
 
-- **Status:** ready; S1 starts on the merged levers (pace, threshold, schedule), the 399c instrument joins when PR 194 merges
+- **Status:** done; S1 to S3 merged (PRs 182, 204, 220); retired 2026-12-14
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3
@@ -60,7 +60,7 @@ Run 9 (`results/headline/run9-report.md`) changed what the search is about: the 
 - **Gotchas:** "years to six" is the first year all six are gone, not a lasting replacement.
 - **Resume:** nothing to resume.
 - **Not run:** no search of `rate_control` at 1.0 to the cap; the 19-to-20-year rules with cap 2.4 to 2.7 are on the search seed only.
-- **State:** done; READY TO MERGE (PR 220).
+- **State:** done (merged)
 <!-- progress:end -->
 
 ### Change report: 400c S1 (2026-12-13)
