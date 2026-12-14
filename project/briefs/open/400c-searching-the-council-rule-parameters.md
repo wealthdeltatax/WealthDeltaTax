@@ -54,13 +54,13 @@ Run 9 (`results/headline/run9-report.md`) changed what the search is about: the 
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 (approved). S2 so far: `rate_control` row added; identity run 49167189811 (commit 2fbbbbaa) read: all five identities hold, no failed cell. Screen started.
-- **Next:** read screen run 49169249689 (2 parts; `scores.csv`, `cells.csv`); say which screen parameters matter; size the design and refinement from that and put it to the guru; then `design` (dispatch, needs the caller on `main`: PR 204), refinement (not written), `fresh`, report.
-- **Decisions:** `rate_control` values off, cap, 1.5 (lever defaults otherwise); a rule never combines the rate control with a descending threshold.
-- **Gotchas:** `runner._controlled` drops a descending threshold under the rate control (in `brief-suggestions.md`). Reference rule at 300 paths: no breach without a shock in a or b, six in about 30 and 23 years from the start of replacement, so the screen may show little difference on breach near the reference.
-- **Resume:** Mode: Automated (the author); branch `code/400-search-driver`; `python project/tools/decode_read.py` reads the printed files.
-- **Not run:** design, refinement, fresh seeds.
-- **State:** hold; screen run 49169249689 started, not read (commit eddaa7e4); PR 204 open, not merged.
+- **Done:** S1 (approved, PR 204). S2: identity (49167189811), screen (49169249689, `screen.md`), design (49222128091, `design-read.md`, `data/design_cells.csv`), no failed cell. The non-dominated set is 3 rules in each situation, so the refinement is CMA-ES; it is running.
+- **Next:** read refinement run 49250883347 (4 parts); new non-dominated set; commit its rules as a csv; `fresh` (dispatch) on the front and the reference points; report and the front plot.
+- **Decisions:** CMA-ES per the guru's rule, 4 objectives x 8 generations x 10 rules; a and b never pooled (the worse one counts); ewma fixed at 1 in the refinement.
+- **Gotchas:** the best zero-breach rule is the reference point x 70 (pace-only): 25 and 22 years, on the upper bound of x. Ask the guru whether to widen x. Fresh needs a rules csv with every DEFAULT column.
+- **Resume:** Mode: Automated (the author); `python project/tools/decode_read.py` reads the printed files.
+- **Not run:** fresh seeds.
+- **State:** hold; refinement run 49250883347 started, not read (commit 0b9299ab).
 <!-- progress:end -->
 
 ### Change report: 400c S1 (2026-12-13)
@@ -88,3 +88,29 @@ Run 9 (`results/headline/run9-report.md`) changed what the search is about: the 
 - Verification: `check_agent_docs.py` exit 0, `build_lane_plan.py --check` exit 0 (before the identity commit); identity runs 49165490206 (c8de0d8b) and 49167189811 (2fbbbbaa) read, success; `standard-checks` 49167194226 success; screen 49169249689 and `standard-checks` 49169256152 started, not read.
 - Overview sections likely needing an update: none.
 - Commit / branch: eddaa7e4, `code/400-search-driver`, PR 204.
+
+### Change report: 400c S2, screen read and design start (2026-12-14)
+- Task: read the screen, start the design stage.
+- Files changed: `results/council-search/screen.md` and `data/screen_scores.csv`, `data/screen_cells.csv` (new); `.github/workflows/council-search.yml` (`[design]` push marker, 3 parts, larger print limit); `design.md` (the design stage); this brief.
+- What is different now: the screen is read; five screen parameters are kept; the design stage is running.
+- New or changed interfaces: push marker `[design]`.
+- Acceptance criteria: identity met (run 49167189811). Pace-only council and unreactive baseline: in the design's reference points; no plot yet. Fresh-seed front: not met yet. No rule chosen: met.
+- Deviations from the brief: none.
+- Risks / follow-ups: the design samples 80% of rules with a cap and 80% with a descending threshold, so many will be dominated; the take's volatility does not depend on the council settings.
+- Instruction friction: none.
+- Verification: screen run 49169249689 read, success, decoded files match their printed sha256; `check_agent_docs.py` and `build_lane_plan.py --check` exit 0 before the commit; design 49222128091 and `standard-checks` 49222134711 started, not read.
+- Overview sections likely needing an update: none.
+- Commit / branch: 759183a8 (on `main` with PR 204); this note on `code/400-search-driver`.
+
+### Change report: 400c S2, design read and refinement start (2026-12-14)
+- Task: read the design stage, start the refinement.
+- Files changed: `results/council-search/design-read.md`, `data/design_cells.csv` (new); `run.py` (`--stage refine`); `council-search.yml` (`[refine]` marker, `cma` pin); `design.md`; this brief.
+- What is different now: the design is read and the CMA-ES refinement is running.
+- New or changed interfaces: `run.py --stage refine --parts 4 --gens N [--hours H]`.
+- Acceptance criteria: identity met. Pace-only and unreactive reference points scored; no plot yet. Fresh-seed front: not met yet. No rule chosen: met.
+- Deviations from the brief: none.
+- Risks / follow-ups: the zero-breach end of the front sits on the x bound (70), so the range may be binding.
+- Instruction friction: none.
+- Verification: design run 49222128091 read, success, decoded files match their printed sha256; `check_agent_docs.py` and `build_lane_plan.py --check` exit 0; refinement 49250883347 started, not read (all four parts still running 10 minutes in).
+- Overview sections likely needing an update: none.
+- Commit / branch: 0b9299ab, `code/400-design-note`, PR 209.

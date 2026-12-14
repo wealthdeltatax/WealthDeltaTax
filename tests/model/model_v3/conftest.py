@@ -81,14 +81,13 @@ def country_errors(root):
 def budgets():
     doc = (REPO / 'model-specs/architecture.md').read_text(encoding='utf-8')
     rows = re.findall(r'^(\S.*?)\s+(\d+)\s+(\d+)$', doc.split('```budgets')[1].split('```')[0], re.M)
-    tot = re.search(r'\*\*Total\*\* \| \*\*([\d,]+)\*\* \| \*\*([\d,]+)\*\*', doc).groups()
-    return [(f, int(c), int(t)) for f, c, t in rows], tuple(int(x.replace(',', '')) for x in tot)
+    return [(f, int(c), int(t)) for f, c, t in rows]
 
 nlines = lambda p: len(Path(p).read_text(encoding='utf-8').splitlines()) if Path(p).exists() else 0
 
 def budget_errors(root, tests):
     root, tests, pairs = Path(root), Path(tests), []
-    for f, code, tst in budgets()[0]:
+    for f, code, tst in budgets():
         stem = Path(f).stem
         if f.startswith('rules'):
             pairs.append((f, sum(nlines(tests / n) for n in ('test_rules.py', 'test_budget.py', 'conftest.py')), tst))

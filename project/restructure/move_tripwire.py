@@ -10,7 +10,8 @@ It finds each file at its old or its new place, so the same script runs before a
 Checks, on one process, about two minutes:
   inputs       sha256 of the bytes of the input register (the gate hashes it) and of the legacy digest fixture
   legacy       tests/.../test_legacy_digest.py::test_the_legacy_digest_equals_the_fixture passes
-  pack         build_gbr.py re-run in place gives the committed pack and levers.json byte for byte (files are restored if not)
+  pack         build_gbr.py re-run in place gives the committed pack and levers.json byte for byte (files are restored if not).
+               Their hashes are not pinned (407c, the author's ruling), so a lever or pack brief does not touch the baseline
   evaluation   a household evaluation at 20 paths for saving median and min, fund safe and market, schedule tau_0 .04, tau_m .5, k_ln .5, ratio 1:
                sha256 of M1a, M2, revenue P6 and the list of output ids (the manifest), per case
 It does not replace the suites; it is the quick alarm that a move changed a path-dependent number.
@@ -83,7 +84,7 @@ def c_pack():
             if not p.exists() or p.read_bytes() != b:
                 p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(b)
         print(r.stdout[-800:], r.stderr[-800:])
-    return {'rebuild_is_byte_identical': after == before and r.returncode == 0, 'pack_tree_sha256': before[0], 'levers_sha256': before[1]}
+    return {'rebuild_is_byte_identical': after == before and r.returncode == 0}   # 407c: no pinned hash of the pack or levers.json
 
 
 def c_evaluation():

@@ -52,11 +52,11 @@ No new work after this list. (1) Read the run; add the sensitivities (stall shoc
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 note (accepted, restored from the old branch, with the author's answers); S2: `rate_control` lever, `revenue._scaled`, the joint fixed point in `runner._controlled`, `council.staggered` for the ordering sweep, tests (`test_multi_instrument.py`), `lever_smoke.json`, register, `pace.md`, budgets, tripwire re-pin, provenance regenerated.
-- **Next:** S2 checks read: standard-checks success and timing-check (run 49111828693) success on PR 194. S3 (study driver and report) waits for the 397c report; the guru moves the rate default then.
-- **Decisions:** the ladder is anchored at 1 (three levels each side); the order sequences after the first are an assumption (design.md, Built).
-- **Gotchas:** the walk-side instruments read the runway one year late; a cell costs its passes times a run.
-- **Resume:** S3: a study driver beside `results/proactive-council-threshold/run.py` (orderings via `council.staggered`).
-- **Not run:** the model suite on Actions, timing-check, the study.
-- **State:** working
+- **Done:** S1 note; S2 merged (PR 194); S3: study driver `results/multi-instrument-council/run.py`, workflow `multi-instrument-council.yml`, `tables.py`, `report.md`, `tables.md`, cells. Core (72 cells, run 49146161506) and variants (40 cells, run 49222183254) green; smoke 49146045118 green. Identity cell (pace + threshold + rate at 1) equals 386c's both in every shared column, all six cells.
+- **Next:** **the guru rules on the rate default** (report.md, last section): keep 0.75 to the cap; move the low end to 1.0 (rate only rises; best of the variants); or drop the rate from the council. The change is a one-line default and a small follow-up. The stall-shock and 342c-bracket sensitivities wait for a chosen setting.
+- **Decisions:** no setting chosen. The study's rate sits at the default; ranges ran as variants. Orderings use `council.staggered` (the first instrument acts 20 years of runway earlier), so the order result is confounded with the pace's band.
+- **Gotchas:** the artifact download is blocked by the proxy: results come from `decode_read.py` on the run log. `headline.extract` reads `raw.thr` as the threshold's levels, so a cell with a fixed threshold hides the rate record from it (run.py).
+- **Resume:** none until the ruling.
+- **Not run:** the stall shocks and the 342c bracket; a second seed; the model suite on this branch (no model file changed).
+- **State:** hold
 <!-- progress:end -->
