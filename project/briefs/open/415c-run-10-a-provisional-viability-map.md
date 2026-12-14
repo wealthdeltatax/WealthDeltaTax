@@ -1,0 +1,44 @@
+# 415: Run 10 (provisional): a viability map
+
+- **Status:** hold; Held (author, 2026-12-14): the author wants every open brief finished and 407c done before any of this starts. Staged after 407c. Nothing here is released until the guru says so. Provisional: the author expects more to be added before it is released.
+- **Agent:** none
+- **Needs:** 408c, 409c, 410c, 411c, 412c, 413c, 414w, 407c
+- **Length:** 3
+- **Asks:** none
+- **Author/date:** K. Ogata with the guru, 2026-12-14
+- **Depends on:** 392c; 399c; 400c; 408c to 413c
+- **Read:** The reports of 408c to 413c; `results/headline/run9-report.md`; `project/next-phase.md`
+
+## Goal
+One full run of the viability map, on the levers and findings of the briefs before it. Provisional: axes and arms are the list below, and the author will add more before release. No rush (author, 2026-12-14).
+
+## Design (provisional)
+- Pace x to 100.
+- Continuous wealth-growth axis 0.5 to 3% and fund-return axis 2.5 to 5.5%, with the size-dependent return (413c) as an option.
+- Proactive council (lag 1); rate only rises (399c); the 400c front schedule; levy size and threshold.
+- The 409c two-phase council, the 410c required-tax reduction (assumed, with a zero arm), the 411c corporate burden arm and the 412c top-up as arms.
+- Report breach, years to six, years to nine and payers, for each, with the predictions written before dispatch (the 392c pattern: predictions file, `[dry]`, then `[run]`, tolerance 1e-8 relative).
+
+## Touches
+`results/headline/` pattern (new `results/run10/`); a workflow caller named `415c run 10 viability map`.
+
+## Stages and session budget
+- S1: the design and predictions, ruled by the author. Checkpoint: pushed.
+- S2: `[dry]`, then `[run]`. Checkpoint: report pushed.
+
+## Acceptance criteria
+Every arm has its prediction scored in the report; the map names where the model's conclusions hold and where they fail.
+
+## Checks to run
+`standard-checks`; the dry run; the full run on Actions.
+
+## Out of scope
+Papers; political and practical implementation.
+
+## Open questions
+Which axes to add (the author).
+
+## Implementation notes
+<!-- progress:start -->
+- **Done:** none. **Next:** wait for the Needs line to clear, then the guru sets Status to ready and names the agent. **State:** not started.
+<!-- progress:end -->

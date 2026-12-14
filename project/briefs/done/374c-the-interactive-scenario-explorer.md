@@ -1,6 +1,6 @@
 # 374: The interactive scenario explorer (levers by outcomes)
 
-- **Status:** underway; S1 design ruled by the author 2026-12-13 (see the ruling); S2 starts
+- **Status:** done; S1 PR 203, S2 PR 207, S3 PR 211 merged; closed by the author 2026-12-14 (the 342c fan panel and replacing the old Map view are not done: later, with run 10)
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 3
@@ -62,7 +62,7 @@ Take this after 403c (`project/briefs/open/403c*`). S1 stops for the author. If 
 - **Gotchas:** the unconverged cell has no run, so it is listed and not selectable (only computed cells are reachable). The chart scrolls sideways inside its card at phone width; the page does not.
 - **Resume:** branch `code/374-explorer-s3`; if more is wanted (the fan panel, the old view), name it in a new brief.
 - **Not run:** the dashboard check and `pytest` on Actions are started by the `[run]` commit, not read. Locally: the explorer block of the headless check alone for both studies (all checks passed, desktop and phone, light and dark), the test logic as a plain script, `py_compile`.
-- **State:** review (S3 pushed; checks started, not read)
+- **State:** done
 <!-- progress:end -->
 
 ## Change report
