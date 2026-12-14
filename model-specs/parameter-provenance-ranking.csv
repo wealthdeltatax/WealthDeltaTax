@@ -43,3 +43,6 @@ levers.return_size_effect,unranked,,"401c varied it as a stress (a size-dependen
 levers.return_size_floor,unranked,,"401c varied it as a stress (a size-dependent return): a breach share 15.8% at the fixed return to 19-85% by M and q at the safe floor; no single pp quoted",,results/return-size/report.md
 levers.return_size_q,unranked,,"401c varied it as a stress (a size-dependent return): a breach share 15.8% at the fixed return to 19-85% by M and q at the safe floor; no single pp quoted",,results/return-size/report.md
 levers.rate_control,unranked,,"399c built it; its study (results/multi-instrument-council) reads the council with the rate multiplier as a scenario, not a move of one lever; no single pp quoted",,results/multi-instrument-council/report.md
+levers.fund_base_elasticity,unranked,,"413c: a scenario value for the fund's share of an external asset base, off by default; to be swept in 413c S3",,model-specs/returns-method.md
+levers.fund_base_gdp,unranked,,"413c: a scenario value for the fund's share of an external asset base, off by default; to be swept in 413c S3",,model-specs/returns-method.md
+levers.fund_base_growth,unranked,,"413c: a scenario value for the fund's share of an external asset base, off by default; to be swept in 413c S3",,model-specs/returns-method.md

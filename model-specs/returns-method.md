@@ -237,7 +237,7 @@ with r0 the return of a small fund (4.74%) and r0 - g_b its income yield. It nee
 - The argument gives no case for a return **above** r0 from size, and none for a narrower spread of annual returns. A market portfolio stays risky. The lever should therefore subtract the fall in the mean from each year's drawn return and leave the spread (401c's form scales the spread too).
 
 ### 12.4 The lever S2 should build
-`fund_share_effect` (off by default), an alternative to `return_size_effect`, not on top of it (both would count size twice):
+Built as a third value of `return_size_effect`, `share` (off by default), so it cannot be stacked on the 401c form (both would count size twice):
 - `fund_base_gdp`: B0, the base at the run's start in UK GDPs (40, 81, 145 above);
 - `fund_base_growth`: g_b, real, % a year;
 - `fund_base_elasticity`: z above 0;

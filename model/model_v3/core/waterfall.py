@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from model_v3.core import flow_rule as fr, fund_design as fd
+from model_v3.core import asset_base as ab, flow_rule as fr, fund_design as fd
 
 EXTRA = dict(n=0.0, o=0.0, cap=True)      # n: years of (D + Delta) in L*; n = 0 is the plain 3 A comparator. o: running cost, basis points of fund assets a year (219c). cap: the cap binds.
 TOL = 1e-9
@@ -87,11 +87,11 @@ def bound_setting(levers):
 
 
 def return_size_setting(levers):
-    """401c: the lever `return_size_effect` ('off' or 'on') with `return_size_base` M (a multiple of GDP above 0), `return_size_floor` r_floor (a real return) and `return_size_q` (above 0): the year's return is r_floor + (r - r_floor) / (1 + (K / (M GDP))^q) on the opening fund K = S + L. None when off, so a run and its record are as before."""
-    if (e := levers.get('return_size_effect', 'off')) not in ('off', 'on'):
-        raise ValueError(f'return_size_effect is off or on: {e!r}')
-    if e == 'off':
-        return None
+    """401c: the lever `return_size_effect` ('off', 'on' or 'share'). on: `return_size_base` M (a multiple of GDP above 0), `return_size_floor` r_floor (a real return) and `return_size_q` (above 0): the year's return is r_floor + (r - r_floor) / (1 + (K / (M GDP))^q) on the opening fund K = S + L. 413c share: core/asset_base.py. None when off, so a run and its record are as before."""
+    if (e := levers.get('return_size_effect', 'off')) not in ('off', 'on', 'share'):
+        raise ValueError(f'return_size_effect is off, on or share: {e!r}')
+    if e != 'on':
+        return None if e == 'off' else ab.setting(levers)
     m, f, q = (levers.get(k) for k in ('return_size_base', 'return_size_floor', 'return_size_q'))
     if any(isinstance(v, bool) or not isinstance(v, (int, float)) for v in (m, f, q)) or not (m > 0 and q > 0):
         raise ValueError(f'return_size_effect on needs return_size_base and return_size_q above 0 and a number return_size_floor: {m!r}, {f!r}, {q!r}')
@@ -159,7 +159,7 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     lb = float(lb) if isinstance(lb, (int, float)) and not isinstance(lb, bool) else lb   # 351c B4: an int set directly in cfg counts as its float
     if isinstance(lb, float) and gdp is None:
         raise ValueError('an l_bound in multiples of GDP needs gdp')
-    rsz = (cfg or {}).get('return_size')                                              # 401c: None (off) or dict(base, floor, q)
+    rsz = (cfg or {}).get('return_size')                                              # 401c: None (off), dict(base, floor, q) or (413c) dict(base, growth, z, r0)
     if rsz and gdp is None:
         raise ValueError('return_size_effect needs gdp')
     lA = d['l'] * (fd.rolling(ref, int(d['w'])) if lb == 'a3' else A)
@@ -186,8 +186,11 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     Uc, fl = 0.0, ({k: z() for k in ('flow_unmet', 'flow_carry', 'flow_room')} if flow else None)   # 396c: the refused part carried to next year's target; the year's records
     skipped = z() if fcap and fcap.get('gdp') else None                               # 391c: the release a council reversal withheld (pounds, per year)
     re = z() if rsz else None
+    share = z() if rsz and 'z' in rsz else None                                      # 413c: the fund over the external asset base
     for t in range(T):
-        if rsz:                                                                           # 401c: the return falls with the opening fund against M x GDP (smooth, no step); `r` keeps the drawn return, `re` the one earned
+        if share is not None:                                                             # 413c: the mean falls with the opening fund's share of the asset base
+            re[t], share[t] = ab.step(rsz, r[t], S + L, np.asarray(gdp, float)[0], t)
+        elif rsz:                                                                         # 401c: the return falls with the opening fund against M x GDP (smooth, no step); `r` keeps the drawn return, `re` the one earned
             re[t] = rsz['floor'] + (r[t] - rsz['floor']) / (1.0 + (np.maximum(S + L, 0.0) / (rsz['base'] * np.asarray(gdp, float)[t])) ** rsz['q'])
         S, L = S * (1.0 + (re[t] if rsz else r[t])), L * (1.0 + (re[t] if rsz else r[t]))   # the year's return revalues the opening balances: not cash, so a loss cannot make the year's cash negative
         S0t, L0t = S, L                                                                   # the running-cost base: assets at the start of the year, after the revaluation, before refunds
@@ -314,6 +317,8 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         out.update(cap_cut=cuts, rebate=back, cap_bound_year=np.where(moved.any(axis=0), moved.argmax(axis=0) + 1, 0))
         if skipped is not None:
             out['cap_skipped'] = skipped                                                  # 391c: pounds a reversal withheld, (T, P); present only with the GDP form
+    if share is not None:
+        out['fund_share'] = share
     if fl is not None:
         out.update(fl)                                                                    # 396c: the year's refused part, the balance carried, the ceiling (T, P); present only with the rule
     out.update({f'{k}_year': v for k, v in ev.items()}, **{f'{k}_n': v for k, v in evn.items()}, **{f'{k}_flag': v for k, v in evf.items()})
