@@ -2,6 +2,9 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-14 (374c closed)
+- **374c** (the interactive scenario explorer) closed by the author: `results/dashboard/explorer.html` (parallel coordinates over the computed 385c cells, with the 397c schedule study behind the study switch) is the delivered S1 to S3. Not done: the 342c fan panel and replacing the old Map view; both wait for the run 10 data.
+
 ## 2026-12-14 (406w closed)
 - **406w** (findings digest) closed with S1 only: `results/findings-digest.md` is the state as of 2026-12-13 and does not yet include run 9, 399c, 400c or 404c. S2 moves to the run 10 brief (the author's rule: finish the open briefs, start none). Anyone reading the digest should read `results/headline/run9-report.md` beside it.
 

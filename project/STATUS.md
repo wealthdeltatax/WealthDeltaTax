@@ -10,7 +10,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 374c (The interactive scenario explorer) |  |
+| Agent 2 | free |  |
 | Agent 3 | 400c (Searching the council rule parameters for…) |  |
 | Agent 4 | free |  |
 | Agent 5 | 407c (Fewer merge conflicts) |  |
@@ -25,6 +25,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-14: 374c (the explorer) closed by the author.
 - 2026-12-14: PRs 210 (399c S3 study), 214 (407c S2: one item to a line, tripwire drops the levers and pack hashes) and 209 (400c design stage) merged; PR 215 (`! ` workflow names) open.
 - 2026-12-14: 406w closed with S1 (digest as of 2026-12-13; S2 deferred to the run 10 brief).
 - 2026-12-14: 392c retired (run 9 read, 456 of 456 arm rows after the tolerance rerun; the council ends the breach to x 70); PRs 211 (374c S3), 213 (392c) and 212 (naming) merged.
