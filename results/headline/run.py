@@ -30,6 +30,7 @@ ap.add_argument('--tree', default='selected', help='342c: the output folder of t
 ap.add_argument('--grounded-axes', default=None, help='342c: the folder of the 382c tables (definitions_a.csv, definitions_b.csv) holding the grounded tier shares')
 ap.add_argument('--grounded', default=None, help='342c: the grounded run`s headline.json to compare the selected point with')
 ap.add_argument('--suite', default='288c', choices=('288c', 'run9'), help='288c: run 8\'s grid and ribbons and cube (default; every other driver that imports this file gets it); run9 (392c): the pace axis to x 70 and the labelled arms (council, threshold, descents, 391c, 397c); the arms run through results/headline/arms9.py')
+ap.add_argument('--arm-cells', default='', help='392c rerun of named arm cells only (suite run9): `arm:sit:shape` (shape is the 397c shape id; leave empty after the second colon for every cell of the arm), several separated by commas; runs those arm jobs as one part, writes arm_rows.json and part.json, no merge')
 ap.add_argument('--plan', action='store_true', help='print the full run plan (counts, weights, estimated minutes a part) and stop; no model is run')
 ARGS = ap.parse_args()
 if ARGS.workers < 0:                                                                                                                 # -1: one core fewer than the machine has, so the runner's own agent is not starved
@@ -692,7 +693,14 @@ def run_part():
     RIBMAP.update(ribmap)
     who, load = assign_parts(unit_weights(jobs, S), ARGS.parts)
     mine = [j for j in jobs if who[unit_key(j)] == ARGS.part]
-    if SELECTED:
+    if ARGS.arm_cells:
+        want = [tuple(w.split(':')) for w in ARGS.arm_cells.split(',')]
+        mine = [j for j in jobs if j[0] == 'arm' and any(j[2][0] == a and j[2][1] == sit and (not sh or j[2][3].get('shape') == sh) for a, sit, sh in want)]
+        if not mine:
+            raise SystemExit(f'--arm-cells {ARGS.arm_cells}: no arm job matches')
+        load = {ARGS.part: 3.0 * len(mine)}
+        print(f'392c arm rerun: {len(mine)} arm cells {[j[2][:3] + (j[2][3],) for j in mine]}', flush=True)
+    elif SELECTED:
         mine = [j for j in jobs if j[0] == 'point' and j[2][1] == REF_X and j[2][2] == REF_LEVY]
         print(f'342c selected point: {len(mine)} point jobs, effects {SELECTED["effects"]}', flush=True)
     if ARGS.repro:
@@ -801,6 +809,8 @@ def run_part():
         print('FAILED cells (reported, not hidden):', failed, flush=True)
     if SELECTED:
         finalize_selected(out, head, fin, S['grid_n'])
+        return
+    if ARGS.arm_cells:
         return
     if ARGS.parts == 1:
         finalize([out], out)
