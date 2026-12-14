@@ -58,3 +58,15 @@ Year 3 is the first year the pace holds and the rate rises: the pace reads 18 in
 - The ordering sweep is `council.staggered(order, pace, threshold, rate, s)`: orders `rate_first` (rate, pace, threshold), `threshold_first` (threshold, pace, rate), `pace_first` (pace, threshold, rate), `together`; the rest follow in the order shown (the note named the first only: an assumption).
 - Identities: no rate control and no controlled threshold: no code path changes (364c's cells); `m_lo` = `m_hi` = 1: the same numbers as the run without the control (compared on a 2-path run, council levels 3); threshold control without the rate control: 386c's cells (its tests pass unchanged).
 - Not built: the study driver (S3, waits for the 397c report).
+
+
+## S3: the study (driver `run.py`, workflow `multi-instrument-council.yml`)
+Reference cells as 386c: situations a and b, x 10, 20, 30 (variants 10, 20), levy N1, end threshold GBP 150,000, the first 1,000 paths of seed 20261118, horizon 300, fund and effects as run 8. The driver imports 288c's and 385c's code and changes nothing in the model; the rate setting rides the run context (`ctx.rate`) by wrapping `set_sit`; a cell whose threshold stays fixed hides the rate's record from `headline.extract`, which reads `raw.thr` as the threshold's levels.
+
+**Core** (twelve settings): unreactive (288c); pace only (364c, lag 1); threshold only; both (386c): the baselines. The rate alone (the pace is the unreactive rule, a watching control reads the runway); the rate with the pace; with the threshold; all three together (no stagger) and staggered by 10 years of runway in the three orders rate first, threshold first, pace first (`council.staggered`; the sequence after the first is the assumption of S2); and the identity cell: both plus a rate at multiplier 1 on every level, which must equal `both` in every shared column.
+
+**Variants** (all three together, one change at a time): the rate's range (0.75 to 1 only; 1 to the cap only; 0.5 to the cap), steps 2 and 12, lag 3, dwell 5, one-way, the pace at 3 and 9 levels.
+
+**The rate's range is the evidence, not a choice.** 397c's report (results/schedule-authority) shows that a top rate above 1.0 changes little at a given take and that the take itself moves failure little in situation (b); the variants run the three ranges it bounds and the report reads what each buys. The default (0.75 to the cap, six steps) stays as built until the guru rules.
+
+Read per cell: the three failure axes, the retired share, the six and the nine, the use of each instrument (steps each way, direction changes, years at the ends, the rate's multiplier at years 50, 100 and the end), passes and unsettled paths, stable and settled. No setting is chosen.
