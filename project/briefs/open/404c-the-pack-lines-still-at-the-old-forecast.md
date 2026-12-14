@@ -36,11 +36,11 @@ None.
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 merged (PR 200). S2 dispatched: part 0 only (the one part first, as 389c did), branch `code/404-s2` at `ac87510f`, workflow `headline.yml` with `parts 4`, `only_part 0`: run **49166583600, started, not read**. `results/pack-rebase/report-404c.md` holds the plan and what to compare (389c part 0, run 49089376567, and its grid); result not read.
-- **Next:** read run 49166583600 (part.json: both reference cases) against 389c's part 0 and `results/pack-rebase/run/headline.json`; fill the result in `report-404c.md`. Expect the axes equal, since the five lines feed neither the nine taxes nor the six. The rest of the grid only on the author's word.
-- **Decisions:** part 0 only (the brief says one part first and the five lines do not reach the failure axes); no full run dispatched.
-- **Gotchas:** main moved since 389c S2's commit (391c, 401c, 396c, 399c, 392c; defaults unchanged), so an equal result is clean and a difference needs the commit list before it is put to the pack. Part 0 gives the two reference cases, not the 32.
-- **Resume:** Mode: Automatic. Run in progress, not waited on.
-- **Not run:** nothing read; the full grid.
-- **State:** review (S1 merged; S2 run started, not read)
+- **Done:** S1 merged (PR 200). S2: part 0 only (the one part first), run **49166583600** (branch `code/404-s2` at `ac87510f`, `headline.yml`, `parts 4`, `only_part 0`), green and read 2026-12-14 against 389c's part 0 (49089376567) from the two results branches, commit column masked. Failure axes **identical** (`paths.csv`, completion, flows, M2, shortfall, cube cells, and every grid field of `part.json` but `by_decade`). **Moved a little:** `by_decade` bloc/half/maj50 shares (at most 0.004, one fan year 0.03) and `m17.csv` decile burdens (at most 0.3%). `results/pack-rebase/report-404c.md` has the table of what is equal and what moved. My earlier "to the digit" expectation was wrong for those two layers.
+- **Next:** the guru: whether the bloc and burden moves are the five lines or the model commits since `b13a4e25` (not attributed). A split needs a part 0 run with only one of the two changed: needs the author's word. The full 32-case grid only on the author's word.
+- **Decisions:** none new; no full run dispatched.
+- **Gotchas:** an equal failure-axis result is clean; the bloc and burden moves are not attributable from this run (main moved: 391c, 401c, 396c, 399c, 392c wiring).
+- **Resume:** Mode: Automatic. Read; PR 206 holds the report.
+- **Not run:** the attribution run; the 32-case grid.
+- **State:** review (S2 read; PR 206 open)
 <!-- progress:end -->
