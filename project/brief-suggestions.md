@@ -485,3 +485,10 @@ Entry format, newest at the bottom:
 `results/INDEX.md` stops short of the newer studies (for example `fund-size`, `proactive-council`, `fund-cap-council`, `return-size`, `schedule-authority`, `threshold-grid`, `funding-decomposition`, `failure-archetypes`, `wealth-reconcile`); its rows are not generated. Suggested: add the rows, or generate the table. Suggested lane: code.
 
 - 2026-12-13 (code, 400c): `runner._controlled` walks `{path: fixed}` whenever `rate_control` is on and the threshold path is not `controlled`, so a descending or triggered `threshold_path` is silently dropped; refuse the pair or keep the path (`model/model_v3/runner/runner.py`).
+
+### Two more lists still conflict when two lever briefs append to them
+- Found by: code / 407c S2, 2026-12-14
+- Where: `model/model_v3/lever_smoke.json` (every non-default lever appends an entry); `model-specs/parameter-provenance-ranking.csv` (ordered by rank)
+- Problem: S2 did not cover them, so two lever briefs can still conflict there.
+- Suggested lane: c
+- Status: open
