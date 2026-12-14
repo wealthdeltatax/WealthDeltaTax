@@ -62,3 +62,32 @@ Behaviour simulated, political durability, institutional stress, a coupled retir
 (The model applies F to the six and the nine taxes' receipts, not to total spending; the table reads e as the drift of the whole of spending, to compare with evidence.)
 
 **Zero equals today.** e = 1 is the default and `setting` returns None when every other lever is 0 as well; a run with e = 1 and another lever on changes only the other lever's effect. Break-evens, the gap (payers' wealth growth against the growth of the replaced revenue) and the package are the study's (`results/effects-spending/`).
+
+
+## Required-tax sweep (brief 410c): the channel rules
+Written before the code (S1). **Every size is assumed; none is estimated.** D is the required tax: the replaced revenue the fund must pay, `D_t = sum_k phi_k b_k(t)` over the nine taxes. R is a share of the required-tax path (relative to D, not GDP points: the guru's reading; the author may rule otherwise). At today's receipts the nine are 30.96% of GDP, so R 1% of D is about 0.31% of GDP.
+
+**Ramp.** `b_k(t)` is multiplied by `1 - c R min(t / N, 1)`, t the model year from 1, then held. R in 0, 1, 2, 5, 10%; N in 10, 20, 30. The factor is the same for all nine taxes, so shares replaced, order and weights do not change. It is applied by the study driver on the factor `replacement.factor` returns (no lever); S1 is 0 and e is 1 in every cell (321c: they are not stacked on a channel).
+
+**The channels and their weight c.** The pack holds public spending as one total (no split by function), so R cannot be turned into each channel's own budget: under the relative-to-D reading a channel's R **is** R of D, and the channels differ only by the rules below.
+| Channel | c | Rule |
+|---|---|---|
+| (a) interest, exogenous | 1 | plain |
+| (b) health and social care | 1 | plain: **the same run as (a) exogenous**, reported once |
+| (c) pensions and NI | 1 - w_NI = 0.785 | the net rule below |
+| all three | 2.785 | the three savings added: at R 10% this is 27.85% of D |
+
+**Net rule for pensions and NI (written before any code).** Compulsory NI is one of the nine: it is revenue the fund already replaces in full, so a smaller pension bill is not counted again against NI's own receipts. The saving is R of the required tax **excluding** NI: `R (D - b_NI)`, with w_NI = 6.658 / 30.958 = 21.5% of the nine's base (the pack's receipts), spread pro rata over the nine as one factor. NI is counted once, as revenue replaced.
+
+**Endogenous interest (the new lever, off by default).** `debt_paydown_share` q (0, or up to 0.5): each year the fund's liquidity retires debt `P_t = min(q (S_t + L_t), B GDP_t)` (opening reserves; B, the debt stock, 85.2% of GDP, JST R6 GBR `debtgdp` 2019). The interest saved, `i P_t`, is cash into the fund's year with the receipts, i = 1.75% real (JST R6 GBR government bond total return less CPI, geometric mean 1871 to 2020). i and B are constants in `levers.json`, not swept. P is recomputed each year: there is no separate debt account. The saving enters the fund rather than lowering D (the 311c debt line's route), so it also counts in years before any tax is cut. `debt_paydown_fund` says what the retired money does in the fund:
+- `moved` (default): the money has left the fund's earning assets. The share `P / (S + L)` of the reserves earns no return; its only income is `i P`. The fund gains only where i is above its own return.
+- `held`: the reserves earn the fund's return as before **and** the interest saved arrives. The same pound is used twice: an upper bound, never a result on its own.
+This lever is not stacked with the exogenous channel (a): they are two readings of one saving. `effect_debt_pct` is 0 in every cell.
+
+**Other arms (each alone, on the reference cells).**
+- Collection and administration: D lower by 0.5% or 1% in every year (assumed, bounded). Being proportional to D it follows the taxes replaced: one constant factor on `b_k`.
+- `line_growth: cohort` (338c): the revenue side of the same hypothesis, with R 0 and 5%.
+- Capital-share drift: `effect_capital_share` acts only through E3, so the arm is `effect_productivity_pct` 5 with the share 0.34, 0.40 and 0.45. Without E3 the constant changes nothing.
+- Size-dependent fund return (401c): off and on (its smoke entry's base 2 x GDP, floor 1%, q 1) across the R grid at N 20.
+
+**Cells.** The 321c base: the constant levy 2.82% of GDP, x 23.7 (a) and 49.4 (b), `fund_cost: government`, 200 paths x 3 seeds, 300 years; the unreactive 268c council and the proactive council (364c, `council_control`, 5 levels, lag 1). Breach share means political failure, fund failure, each reported, and either.
