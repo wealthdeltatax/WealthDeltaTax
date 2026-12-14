@@ -24,3 +24,9 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Cost: about half an hour: re-applying the follow-up on a fresh branch from main; one failed smoke run.
 - Suggest: say in the guide that a follow-up of a squash-merged PR is rebuilt from main with the diff applied, not merged; and that a driver that sets a context field is smoke-run after every merge of main.
 
+
+### 2026-12-14 · 413c S2 · code
+- Instruction: agent-code.md (a new substitution adds a ledger row) with `tests/project/tools/test_dashboard_build.py`
+- Happened: adding row N34 failed `standard-checks` on PR 228: the test pins the ledger at 33 rows and the committed dashboard page embeds the ledger. Pin moved to 34 and the page rebuilt.
+- Cost: one red check; two parallel briefs that each add a row will conflict on the pin and the page.
+- Suggest: drop the fixed count (the line already compares the ids with the ledger).
