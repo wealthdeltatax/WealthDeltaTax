@@ -2,6 +2,10 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-14 Audit briefs held: source confirmation, spirit against code, briefs against code
+
+Decision (author): three held briefs, run late, right before the papers: 416r source confirmation (claim ledger, stored snapshots, verbatim quote and number matching, a different agent checks, planted-error canaries, unreachable and not-checked shown as such); 417c the author's plain-English statement of the WDT, taken before the agent reads any code, then compared with the code; 418c every brief's instructions and reported results against the code, with the supersession chain, split into parallel parts. 417c and 418c run independently. No source of truth: the code, the author's English and the briefs are all open to question and the author judges each difference. The agents fix nothing.
+
 ## 2026-12-14 402r retired: the open source questions answered
 
 Read OA-20261214-01 to 10 (the OpenAI agent's final set; earlier answers are OA-20261213-08 to 15). Findings: I-D7e source is the ONS Ownership of UK shares 2024 dataset, Table 13 (2.54tn); I-D7j is ONS series DEYF (53.7% 2014, 58.8% 2024); the reserve multiple of three, the schedule family, the 100-year horizon and the house-price-per-adult threshold are design choices or conventions with no external evidence (to be labelled as such); I-D1g's formula is right but 117 and 0.30 are not reproduced from the JST returns (needs a code trace, not briefed); the ONS Round 8 corrected workbook is still not published (edition list unchanged 24 January 2025). Two notes disagree with earlier ones (the long-reserve fill time: low confidence here, the earlier note found the long reserve alone, median 7); the earlier, more specific answer stands. Checked in the repo: `schedule_family` and `threshold_basis` appear only in `levers.json` and no code reads them, so they are dead metadata (344c M14 said delete or read). The 394c table says 100 sourceless rows and its tag breakdown sums to 95; not reconciled. Nothing in the provenance table changed.

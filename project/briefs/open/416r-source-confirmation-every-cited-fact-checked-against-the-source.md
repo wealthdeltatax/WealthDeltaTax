@@ -1,0 +1,51 @@
+# 416: Source confirmation: every cited fact checked against its source, and failures made obvious
+
+- **Status:** hold; Held (author, 2026-12-14): to be run late, right before the author is ready to start writing papers. Not before the model briefs 408c to 415c are done. Nothing here is released until the author says so.
+- **Agent:** none
+- **Needs:** 415c
+- **Length:** 4
+- **Asks:** none
+- **Author/date:** K. Ogata with the guru, 2026-12-14
+- **Depends on:** 395r; 394c; 402r
+- **Read:** `model-specs/parameter-provenance.md` and the curated and sourceless csv; `model-specs/source-map.md`; `literature/` (the bib and internal.json) and `project/agents/agent-research.md`; `project/inbox/index.md`; the guru's `reference/guru/` notes on checking numbers
+
+## Goal
+AI agents hallucinate facts and sometimes cite sources they did not read. Before the papers are written, check that every fact the project rests on is really in the source it cites, and make any failure, and any check that could not be done, clear and obvious. Also leave rules and tools that make the same failures hard to repeat.
+
+## Decisions (author, 2026-12-14)
+No source of truth is assumed in advance. The checker reports what it finds; the author judges each mismatch.
+
+## Design
+**1. The claim ledger.** One row per checkable claim, in `research/source-check/ledger.csv`: id, where the claim is made (file and line), the claim (number, quote or statement), the cited source (URL, document, page, table or cell), who made it (agent, date), and the check: `verified-quote`, `verified-number`, `mismatch`, `source-unreachable`, `source-paywalled`, `source-not-found`, `not-checked`. No row may be blank on the check column; "not checked" is a status, not an absence.
+**2. What is in scope.** The register inputs with a source id (375 rows) and the provenance table (446 rows); the bibliography and `internal.json`; every number in the model specs and the findings digest that cites an outside source; the OpenAI notes' conclusions (`OA-*`); every figure in a `decisions.md` entry or a report that cites a stored file (trace it to the file); the papers' citations (read-only: the old papers are not updated, so only report).
+**3. The mechanical checks (no judgement).** (a) The source is fetched by a tool, never recalled, and a snapshot with its date and hash is stored (small, under `research/source-check/snapshots/`; large files by hash and URL only). (b) A quoted string must occur verbatim in the snapshot; a number must occur in the snapshot with the same units and year, and the check records the surrounding text. (c) A dead or blocked source is marked `source-unreachable`, never `verified`. (d) A claim that cites a page the checker did not open is `not-checked`.
+**4. Independent verification.** The checking agent is not the agent that made the claim and does not see the claim's author's reasoning, only the claim and the source. A second agent, blind to the first's result, re-checks a random 10% sample; disagreements are listed.
+**5. Canaries.** Before the real run, plant 20 known wrong citations (a wrong number, a wrong year, a quote that is not in the source, a real URL for the wrong claim, a fabricated reference) in a scratch copy and measure how many the process catches. The catch rate is reported; the process is changed until it catches all 20, or the report says it does not.
+**6. Making failure obvious.** The report starts with the counts by status and the list of every `mismatch`, `source-unreachable` and `not-checked` claim, ordered by how much the model depends on the claim (the 394c ranking). The provenance table gets a column with the check status. STATUS shows the counts.
+**7. Rules to stop it recurring (proposals the guru reviews, then writes).** A claim in a note or brief carries a quote and a locator (page, table, cell) before it carries a conclusion; a number without a stored source is labelled recalled; "could not check" is stated in the same place as the claim; the checker's tooling is a script that fails the build for a register row whose source id has no ledger row after this brief.
+
+## Touches
+`research/source-check/` (new: ledger, scripts, snapshots, report); `model-specs/parameter-provenance*.csv` (a status column, via the generator); `project/agents/agent-research.md` (the proposed rules, after the guru reads them); a check script under `project/tools/`.
+
+## Stages and session budget
+- S1: the ledger schema, the extraction of claims from the files in scope, the canary set. Checkpoint: pushed with row counts; check: every claim in the sampled files has a row.
+- S2: the mechanical checks and the canary run. Checkpoint: pushed; the canary catch rate reported.
+- S3: the real run over the ranked claims, highest dependence first. Checkpoint: ledger and report pushed in parts, each part by rank.
+- S4: the blind sample re-check, the proposed rules, and the report. Checkpoint: pushed.
+
+## Acceptance criteria
+Every in-scope claim has a status. The canary catch rate is stated. The report lists every mismatch with the claim, the source text and the agent that made the claim. No claim is marked `verified` without a stored snapshot and a matching string or number.
+
+## Checks to run
+`standard-checks`; the canary run; the sample re-check agreement rate.
+
+## Out of scope
+Deciding which side is right when a claim and its source disagree (the author); rewriting the papers; new research for sources that do not exist (listed, not invented).
+
+## Open questions
+Whether to store snapshots in the repo or by hash only for licensed data (the guru will ask at S1).
+
+## Implementation notes
+<!-- progress:start -->
+- **Done:** none. **Next:** wait for the Needs line to clear and the author's word, then the guru sets Status to ready and names the agent. **State:** not started.
+<!-- progress:end -->

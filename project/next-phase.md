@@ -24,3 +24,11 @@ Status: plan, held. Staged after 407c, which itself waits for every open brief (
 ## The two ideas from 2026-12-14
 - Spending side (410c): the identity L/GDP ≈ (D − take)/(r − g) means a lower required tax D and a higher r − g are the same lever. 321c found the six are pace-floor bound, so expect only the nine's tail and the breach tails to move.
 - Corporate levy (411c, 412c): the levy is a pass-through for native holders, so the burden depends on corporation tax being retired alongside it. As a shortfall instrument it pays nothing in loss years, which are probably the shortfall years.
+
+## Audit before the papers (author, 2026-12-14; held, run late)
+Right before the author is ready to write papers. No source of truth: the author judges each inconsistency.
+| Brief | What |
+|---|---|
+| 416r | Source confirmation: a claim ledger, fetched snapshots, quote and number matching, blind re-check, planted-error canaries, failures made obvious |
+| 417c | The author explains the WDT in plain English (agent reads no code first), then the spirit is compared with the code |
+| 418c | What each brief instructed and reported done, against the code at main, with the supersession chain; runs in parallel with 417c |
