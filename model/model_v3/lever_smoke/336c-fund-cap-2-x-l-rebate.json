@@ -1,0 +1,16 @@
+{
+ "brief": "336c",
+ "name": "fund cap 2 x L*, rebate",
+ "args": [
+  "--lever",
+  "fund_cap=2",
+  "--lever",
+  "cap_release=rebate",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

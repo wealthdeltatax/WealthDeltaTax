@@ -1,0 +1,14 @@
+{
+ "brief": "311c",
+ "name": "S1 spending response 0.2",
+ "args": [
+  "--lever",
+  "effect_spend_share=0.2",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

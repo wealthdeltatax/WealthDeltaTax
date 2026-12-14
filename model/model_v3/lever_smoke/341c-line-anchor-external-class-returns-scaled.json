@@ -1,0 +1,16 @@
+{
+ "brief": "341c",
+ "name": "line anchor external, class returns scaled",
+ "args": [
+  "--lever",
+  "line_anchor=external",
+  "--lever",
+  "line_anchor_pct=-1",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

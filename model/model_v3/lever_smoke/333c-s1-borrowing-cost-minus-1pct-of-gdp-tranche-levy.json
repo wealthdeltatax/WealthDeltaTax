@@ -1,0 +1,16 @@
+{
+ "brief": "333c",
+ "name": "S1 borrowing cost -1% of GDP, tranche levy",
+ "args": [
+  "--lever",
+  "effect_debt_pct=-1",
+  "--lever",
+  "corporate_levy=tranche",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "brief": "311c",
+ "name": "E3 productivity 5%",
+ "args": [
+  "--lever",
+  "effect_productivity_pct=5"
+ ]
+}

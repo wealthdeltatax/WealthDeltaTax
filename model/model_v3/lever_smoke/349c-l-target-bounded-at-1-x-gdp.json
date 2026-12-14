@@ -1,0 +1,14 @@
+{
+ "brief": "349c",
+ "name": "L target bounded at 1 x GDP",
+ "args": [
+  "--lever",
+  "l_bound=1",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

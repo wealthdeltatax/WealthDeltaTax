@@ -1,0 +1,16 @@
+{
+ "brief": "396c",
+ "name": "flow cap share 4%",
+ "args": [
+  "--lever",
+  "flow_cap=share",
+  "--lever",
+  "flow_cap_level=4",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "brief": "311c",
+ "name": "E1 output level boost 5%",
+ "args": [
+  "--lever",
+  "effect_level_pct=5"
+ ]
+}

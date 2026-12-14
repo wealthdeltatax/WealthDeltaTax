@@ -1,0 +1,14 @@
+{
+ "brief": "317c",
+ "name": "threshold triggered, 4 steps",
+ "args": [
+  "--lever",
+  "threshold_path={\"path\": \"triggered\", \"w_start\": 10, \"steps\": 4, \"dwell\": 2, \"milestone\": 1, \"floor\": 0}",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

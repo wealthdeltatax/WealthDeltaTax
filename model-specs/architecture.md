@@ -212,7 +212,7 @@ out/final_run.py               260    160
 out/split.py                   160    170
 out/writer.py                  220    120
 overrides.py                    25     45
-rules and budget tests           0    151
+rules and budget tests           0    200
 run.py                         240     80
 runner/arm.py                  339    330
 runner/flow_switches.py        200    150

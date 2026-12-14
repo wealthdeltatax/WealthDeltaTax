@@ -1,0 +1,18 @@
+{
+ "brief": "399c",
+ "name": "rate multiplier with the threshold control and the pace",
+ "args": [
+  "--lever",
+  "rate_control={\"max_passes\": 8, \"dwell\": 2}",
+  "--lever",
+  "threshold_path={\"path\": \"controlled\", \"max_passes\": 8}",
+  "--lever",
+  "council_control={\"levels\": 3, \"lag\": 1}",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

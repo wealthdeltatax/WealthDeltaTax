@@ -1,0 +1,18 @@
+{
+ "brief": "399c",
+ "name": "rate multiplier at the old range 0.75 to the cap (the ruled default is 1.0)",
+ "args": [
+  "--lever",
+  "rate_control={\"m_lo\": 0.75, \"max_passes\": 8, \"dwell\": 2}",
+  "--lever",
+  "threshold_path={\"path\": \"controlled\", \"max_passes\": 8}",
+  "--lever",
+  "council_control={\"levels\": 3, \"lag\": 1}",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

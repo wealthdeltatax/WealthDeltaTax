@@ -1,0 +1,16 @@
+{
+ "brief": "391c",
+ "name": "fund cap 2 x GDP, replace",
+ "args": [
+  "--lever",
+  "fund_cap_gdp=2",
+  "--lever",
+  "cap_release=replace",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

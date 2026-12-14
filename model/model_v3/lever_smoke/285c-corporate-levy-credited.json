@@ -1,0 +1,14 @@
+{
+ "brief": "285c",
+ "name": "corporate levy credited",
+ "args": [
+  "--lever",
+  "corporate_levy=credited",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

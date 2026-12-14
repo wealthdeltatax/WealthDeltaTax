@@ -199,13 +199,15 @@ jobs:
           test -s rough-out/outputs.json
           python -I -c "import json, sys; sys.path.insert(0, 'results/speedup/190c-rough'); import rough_study as r; v = r.values(json.load(open('rough-out/outputs.json'))); print('\n'.join(f'| {k} | {x} |' for k, x in v.items()))" | { echo '### Rough run: for refining the model by eye, not for acceptance'; echo '| value (S_central, central point) | number |'; echo '|---|---|'; cat; } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: 'Lever smoke (302c): one rough run per entry of model/model_v3/lever_smoke.json'
+      - name: 'Lever smoke (302c): one rough run per entry of model/model_v3/lever_smoke/'
         if: ${{ env.DOCS_ONLY != 'true' }}
         run: |
           python -I - <<'PY'
           import json, subprocess, sys, time
           from pathlib import Path
-          entries = json.loads(Path('model/model_v3/lever_smoke.json').read_text(encoding='utf-8'))
+          sys.path.insert(0, 'model/tools')
+          from lever_smoke import load
+          entries = load()
           call = "import sys; sys.path.insert(0, 'model'); from model_v3 import run; run.main(sys.argv[1:])"
           rows, bad = [], 0
           for i, e in enumerate(entries):
