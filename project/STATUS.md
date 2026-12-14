@@ -25,6 +25,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-14: next phase written as eight held briefs (408c to 415c) staged after 407c; plan in `project/next-phase.md`; nothing started.
 - 2026-12-14: 374c (the explorer) closed by the author.
 - 2026-12-14: PRs 210 (399c S3 study), 214 (407c S2: one item to a line, tripwire drops the levers and pack hashes) and 209 (400c design stage) merged; PR 215 (`! ` workflow names) open.
 - 2026-12-14: 406w closed with S1 (digest as of 2026-12-13; S2 deferred to the run 10 brief).
