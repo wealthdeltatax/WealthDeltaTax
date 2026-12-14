@@ -1,6 +1,6 @@
 # 404: The pack lines still at the old forecast: PAYE, self assessment, fuel duties and the two totals
 
-- **Status:** ready
+- **Status:** done; S1 PR 200, S2 PR 206 merged 2026-12-14
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 1
@@ -42,5 +42,5 @@ None.
 - **Gotchas:** an equal failure-axis result is clean; the bloc and burden moves are not attributable from this run (main moved: 391c, 401c, 396c, 399c, 392c wiring).
 - **Resume:** Mode: Automatic. Read; PR 206 holds the report.
 - **Not run:** the attribution run; the 32-case grid.
-- **State:** review (S2 read; PR 206 open)
+- **State:** done
 <!-- progress:end -->

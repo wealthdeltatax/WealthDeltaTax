@@ -13,7 +13,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 2 | 374c (The interactive scenario explorer) | 407c |
 | Agent 3 | 400c (Searching the council rule parameters for…) | 406w |
 | Agent 4 | 392c (Run 9) |  |
-| Agent 5 | 404c (The pack lines still at the old forecast) |  |
+| Agent 5 | free |  |
 | Agent 6 | 399c (The multi-instrument proactive council) |  |
 | OpenAI agent (notes only) | 402r (The ONS Round 8 correction of 3 December 2…) |  |
 <!-- agents:end -->
@@ -25,6 +25,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-14: PRs 204, 206, 207, 208 merged; 404c retired (axes identical on the new pack lines); run 9 ran green (run 49184342133, report on PR 205), council ends the breach in all 14 cells; household closure tolerance ruled (1e-8).
 - 2026-12-13 (night): 374c S1 explorer design merged (PR 203) and ruled by the author (parallel coordinates, computed cells only); S2 starts.
 - 2026-12-13 (night): 400c S1 design approved (PR 204; budget staged, `rate_control` added, from-launch headline, all 14 cells kept); 392c S2 plan approved (2,197 weight in four parts, plus the flat-0.1 x thresholds cells and the 399c arm) and the run 9 predictions committed (`results/headline/run9-predictions.md`); PR 205 (392c arms) and PR 206 (404c S2) open.
 - 2026-12-13 (night): 407c written (fewer merge conflicts: generated files out of branches, one item to a line, progress out of the brief); `AGENTS.md` gains the no-stacked-PRs and merge-early rules; friction log triaged (ten entries fixed, archived).
