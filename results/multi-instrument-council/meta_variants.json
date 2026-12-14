@@ -1,0 +1,48 @@
+{
+ "breach_pct_gdp": 0.01,
+ "failed": [],
+ "horizon": 300,
+ "jobs": 40,
+ "ladder": {
+  "dwell": 0,
+  "ewma": 1,
+  "lag": 0,
+  "max_passes": 40,
+  "path": "controlled",
+  "r_high": 40.0,
+  "r_low": 20.0,
+  "start": 1.0,
+  "steps": 6,
+  "up": true,
+  "w_low": 0.5,
+  "w_start": 4.0
+ },
+ "pace": {
+  "dead": 0.0,
+  "dwell": 0,
+  "ewma": 1,
+  "k": 3,
+  "lag": 1,
+  "levels": 5,
+  "r_high": 30.0,
+  "r_low": 10.0,
+  "step": null
+ },
+ "paths": 1000,
+ "rate": {
+  "dwell": 0,
+  "ewma": 1,
+  "lag": 0,
+  "m_hi": "cap",
+  "m_lo": 0.75,
+  "max_passes": 60,
+  "r_high": 40.0,
+  "r_low": 20.0,
+  "steps": 6,
+  "up": true
+ },
+ "seed": 20261118,
+ "smoke": false,
+ "stage": "variants",
+ "wall_s": 9318.6
+}
