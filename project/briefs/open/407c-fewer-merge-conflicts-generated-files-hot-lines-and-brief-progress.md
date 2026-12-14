@@ -1,7 +1,7 @@
 # 407: Fewer merge conflicts: generated files out of branches, one item to a line, progress out of the brief
 
 - **Status:** review; S1 pushed, stops for the guru at the tripwire proposal
-- **Agent:** 2
+- **Agent:** 5
 - **Needs:** none
 - **Length:** 3
 - **Asks:** none
@@ -36,7 +36,7 @@ Changing any model result, the tripwire's contents, or the failure definitions; 
 S1(c): the tripwire proposal needs the guru's choice. S3 waits for a quiet moment, which the guru names.
 
 ## Next in this agent's plan
-After S3: 374c S2 when the author has ruled on the explorer design (PR 203).
+After S3, nothing: the author wants the open briefs finished before new ones start. Agent 5 takes over from agent 2 (2026-12-14): S1 is merged (PR 208); do the tripwire part of S1 as the author rules, then S2, then S3 when the guru names the quiet moment. Agent 2 keeps 374c.
 
 ## Implementation notes
 <!-- progress:start -->

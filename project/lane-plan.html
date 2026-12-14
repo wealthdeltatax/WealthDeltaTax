@@ -261,10 +261,10 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "374c (The interactive scenario explorer), then 407c" },
+    { id: "2", name: "Agent 2", note: "374c (The interactive scenario explorer)" },
     { id: "3", name: "Agent 3", note: "400c (Searching the council rule parameters for…), then 406w" },
     { id: "4", name: "Agent 4", note: "392c (Run 9)" },
-    { id: "5", name: "Agent 5", note: "" },
+    { id: "5", name: "Agent 5", note: "407c (Fewer merge conflicts)" },
     { id: "6", name: "Agent 6", note: "399c (The multi-instrument proactive council)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "402r (The ONS Round 8 correction of 3 December 2…)" },
     { id: "E", name: "You · decisions", note: "decisions for 374c, 392c, 399c, 400c, 402r, 406w, 407c" },
@@ -280,7 +280,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "400c", lane: "3", at: 0, len: 2, st: "ready", t: "Searching the council rule parameters for policies that survive the shocks", needs: [], why: "Rules set by hand (bands, gains, lag, menu size, dwell, instrument order) only show the points the author thought of.", files: "results/council-search/ (new: driver, report, tables, caller…" },
     { id: "402r", lane: "O", at: 0, len: 3, st: "ready", t: "The ONS Round 8 correction of 3 December 2026 and the open source questions from 395r", needs: [], why: "395r left four open questions the numbers depend on.", files: "Notes under project/inbox/ on inbox/openai only." },
     { id: "406w", lane: "3", at: 0, len: 2, st: "ready", t: "The findings digest: what the model says so far, from the reports on main", needs: [], why: "One document, `results/findings-digest.md`, that says what the model currently shows, in the order the author asks the questions, each finding with its number, its basis (situation, pace, levy, council, paths, base) and the report it comes from.", files: "results/findings-digest.md; a link from results/INDEX.md; pr…" },
-    { id: "407c", lane: "2", at: 0, len: 3, st: "review", t: "Fewer merge conflicts: generated files out of branches, one item to a line, progress out of the brief", needs: [], why: "Two open pull requests that add independent work should merge without a human resolving anything.", files: "" }
+    { id: "407c", lane: "5", at: 0, len: 3, st: "review", t: "Fewer merge conflicts: generated files out of branches, one item to a line, progress out of the brief", needs: [], why: "Two open pull requests that add independent work should merge without a human resolving anything.", files: "" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });

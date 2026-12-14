@@ -10,10 +10,10 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 374c (The interactive scenario explorer) | 407c |
+| Agent 2 | 374c (The interactive scenario explorer) |  |
 | Agent 3 | 400c (Searching the council rule parameters for…) | 406w |
 | Agent 4 | 392c (Run 9) |  |
-| Agent 5 | free |  |
+| Agent 5 | 407c (Fewer merge conflicts) |  |
 | Agent 6 | 399c (The multi-instrument proactive council) |  |
 | OpenAI agent (notes only) | 402r (The ONS Round 8 correction of 3 December 2…) |  |
 <!-- agents:end -->
