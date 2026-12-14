@@ -51,13 +51,13 @@ This is the last brief on your list tonight. When it is finished (PR open, check
 
 ## Implementation notes
 <!-- progress:start -->
-- **Done:** S1 (approved). S2 so far: `rate_control` row added; identity run 49167189811 (commit 2fbbbbaa) read: all five identities hold, no failed cell. Screen started.
-- **Next:** read screen run 49169249689 (2 parts; `scores.csv`, `cells.csv`); say which screen parameters matter; size the design and refinement from that and put it to the guru; then `design` (dispatch, needs the caller on `main`: PR 204), refinement (not written), `fresh`, report.
-- **Decisions:** `rate_control` values off, cap, 1.5 (lever defaults otherwise); a rule never combines the rate control with a descending threshold.
-- **Gotchas:** `runner._controlled` drops a descending threshold under the rate control (in `brief-suggestions.md`). Reference rule at 300 paths: no breach without a shock in a or b, six in about 30 and 23 years from the start of replacement, so the screen may show little difference on breach near the reference.
-- **Resume:** Mode: Automated (the author); branch `code/400-search-driver`; `python project/tools/decode_read.py` reads the printed files.
-- **Not run:** design, refinement, fresh seeds.
-- **State:** hold; screen run 49169249689 started, not read (commit eddaa7e4); PR 204 open, not merged.
+- **Done:** S1 (approved, merged in PR 204). S2: `rate_control` row; identity run 49167189811, five of five; screen run 49169249689 read, no failed cell (`results/council-search/screen.md`, `data/screen_*.csv`): cap, bands, ewma, path and tau_0 matter; step, rate_control, family, tau_m, levels, dwell, dead do not at the reference. Design stage started.
+- **Next:** read design run 49222128091 (3 parts, `scores.csv`, `cells.csv`); non-dominated set on (breach share, severity, years to six from launch); size the refinement (random restarts, about 200 rules; CMA-ES only if the set has fewer than 10 points; not written yet); then `fresh`, the report and the plot.
+- **Decisions:** design is 256 Sobol rules plus 10 reference points over x, end, k_ln, lag, cap, bands, ewma, path, tau_0; `rate_control` left out (10 times the cost, little to respond to at the reference), to be tried on the front's rules.
+- **Gotchas:** a one-at-a-time screen at a rule that breaches nowhere shows harm, hardly any benefit. No screened rule reaches 20 years with breach under 5% (x 50: 28 and 24 years).
+- **Resume:** Mode: Automated (the author); `python project/tools/decode_read.py` reads the printed files.
+- **Not run:** refinement, fresh seeds.
+- **State:** hold; design run 49222128091 started, not read (commit 759183a8).
 <!-- progress:end -->
 
 ### Change report: 400c S1 (2026-12-13)
@@ -85,3 +85,16 @@ This is the last brief on your list tonight. When it is finished (PR open, check
 - Verification: `check_agent_docs.py` exit 0, `build_lane_plan.py --check` exit 0 (before the identity commit); identity runs 49165490206 (c8de0d8b) and 49167189811 (2fbbbbaa) read, success; `standard-checks` 49167194226 success; screen 49169249689 and `standard-checks` 49169256152 started, not read.
 - Overview sections likely needing an update: none.
 - Commit / branch: eddaa7e4, `code/400-search-driver`, PR 204.
+
+### Change report: 400c S2, screen read and design start (2026-12-14)
+- Task: read the screen, start the design stage.
+- Files changed: `results/council-search/screen.md` and `data/screen_scores.csv`, `data/screen_cells.csv` (new); `.github/workflows/council-search.yml` (`[design]` push marker, 3 parts, larger print limit); `design.md` (the design stage); this brief.
+- What is different now: the screen is read; five screen parameters are kept; the design stage is running.
+- New or changed interfaces: push marker `[design]`.
+- Acceptance criteria: identity met (run 49167189811). Pace-only council and unreactive baseline: in the design's reference points; no plot yet. Fresh-seed front: not met yet. No rule chosen: met.
+- Deviations from the brief: none.
+- Risks / follow-ups: the design samples 80% of rules with a cap and 80% with a descending threshold, so many will be dominated; the take's volatility does not depend on the council settings.
+- Instruction friction: none.
+- Verification: screen run 49169249689 read, success, decoded files match their printed sha256; `check_agent_docs.py` and `build_lane_plan.py --check` exit 0 before the commit; design 49222128091 and `standard-checks` 49222134711 started, not read.
+- Overview sections likely needing an update: none.
+- Commit / branch: 759183a8 (on `main` with PR 204); this note on `code/400-search-driver`.
