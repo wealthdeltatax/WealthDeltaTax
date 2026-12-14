@@ -30,6 +30,10 @@ def test_the_list_equals_agents_md_tests_rule_1():
     (['project/briefs/x.md', 'tests/project/tools/test_docs_only.py'], 'all'),
     (['.github/workflows/model-checks.yml'], 'all'),
     (['website/notes/pages/FUND.md'], 'all'),
+    (['results/INDEX.md', 'results/dashboard/build.py', 'project/STATUS.md'], 'docs'),        # 407c: results nothing heavy loads
+    (['results/headline/run.py'], 'all'),
+    (['results/cell-baseline/inputs_used.json'], 'all'),
+    (['results/../model/x.py'], 'all'),
     (['project/tools/docs_only.py'], 'all'),                                                 # project/tools is code, not a document
     (['project/briefs/../model/x.py'], 'all'),
     (['project/lane-plan-lanes.json'], 'docs'),                                              # 222c: records no suite reads
@@ -211,3 +215,60 @@ def test_the_old_job_name_still_proves_a_pass():
     old = [dict(j, name=do.OLD_JOB_NAMES[0]) for j in passed_jobs()]
     assert do.full_pass(old, 'push') and do.full_pass(passed_jobs(), 'push')
     assert not do.full_pass([dict(j, name='some other job') for j in passed_jobs()], 'push')
+
+
+# ---- 407c S4: the path gate, what a heavy run includes, and the lever smoke's entries
+
+
+def test_the_results_folders_that_are_loaded_are_all_listed():
+    """Derived from the model, the model tests and the workflow, following scripts that load scripts."""
+    ref = re.compile(r"results/([\w-]+)/[\w./-]*?\.(?:py|json|csv|toml|yml)\b|['\"]results['\"]\s*/\s*['\"]([\w-]+)['\"]|results/([\w-]+)/[\w-]+['\"]")
+    todo = [*ROOT.glob('tests/model/**/*.py'), *ROOT.glob('model/model_v3/**/*.py'), *ROOT.glob('model/tools/*.py'), ROOT / '.github/workflows/model-checks.yml']
+    seen, found = set(), set()
+    while todo:
+        f = todo.pop()
+        if f in seen:
+            continue
+        seen.add(f)
+        text = f.read_text(encoding='utf-8')
+        found |= {d for m in ref.finditer(text) for d in m.groups() if d and (ROOT / 'results' / d).is_dir()}
+        todo += [p for m in re.finditer(r'results/([\w-]+(?:/[\w-]+)*\.py)', text) if (p := ROOT / 'results' / m.group(1)).is_file()]
+        if f.relative_to(ROOT).parts[0] == 'results':
+            todo += [p for m in re.finditer(r"['\"]([\w-]+\.py)['\"]", text) if (p := f.parent / m.group(1)).is_file()]
+    assert found - set(do.RESULTS_READ) == set(), 'add the folder to RESULTS_READ'
+
+
+def test_a_heavy_run_takes_its_tripwire_equality_and_smoke_settings_from_the_change():
+    world = {'a' * 40: ['website/x.md']}
+    line, s = do.gate('pull_request', [run('a' * 40, 7)], REPO, world.get, lambda i: passed_jobs())
+    assert line.startswith('all ') and s == {'TRIPWIRE': 'false', 'EQUALITY': 'false', 'SMOKE_BASE': 'a' * 40}
+    line, s = do.gate('push', [run('a' * 40, 7)], REPO, lambda sha: [CODE, 'model/model_v3/runner/pool.py'], lambda i: passed_jobs())
+    assert s == {'TRIPWIRE': 'true', 'EQUALITY': 'true'}                                     # main: no SMOKE_BASE, every entry
+    assert do.gate('pull_request', [], REPO, world.get, None)[1] == {}                       # no proof: nothing is switched off
+
+
+def test_the_proof_nearest_to_head_is_taken_over_a_newer_one():
+    runs = [run('b' * 40, 9), run('a' * 40, 5)]
+    v = verdict(runs, {'b' * 40: [CODE, 'data/x.csv'], 'a' * 40: [DOC]})
+    assert v.startswith('docs ') and 'runs/5' in v
+
+
+def smoke():
+    spec = importlib.util.spec_from_file_location('lever_smoke', ROOT / 'model' / 'tools' / 'lever_smoke.py')
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m
+
+
+def test_the_lever_smoke_runs_what_the_change_touches(tmp_path):
+    ls = smoke()
+    for brief, lever in (('1', 'fund_cap'), ('2', 'flow_cap')):
+        (tmp_path / f'{brief}-x.json').write_text('{"brief": "%s", "name": "%s", "args": ["--lever", "%s=on"]}' % (brief, lever, lever))
+    pick = lambda paths, old, new: [e['name'] for e in ls.select(paths, old, new, lambda p: ls.needs_all(p, do.results_read), folder=tmp_path)]
+    both, base = ['fund_cap', 'flow_cap'], {'fund_cap': 'off', 'flow_cap': 'off', 'pack_mappings': {}}
+    assert pick([ls.LEVERS], base, dict(base, flow_cap='share')) == ['flow_cap']
+    assert pick([ls.SMOKE + '1-x.json'], base, base) == ['fund_cap']
+    assert pick(['website/x.md'], base, base) == []
+    assert pick(['model/model_v3/runner/runner.py'], base, base) == both
+    assert pick([ls.LEVERS], base, dict(base, pack_mappings={'a': 1})) == both               # no entry names it
+    assert pick([ls.LEVERS], base, dict(base, horizon_years=150)) == both                    # a lever no entry names
+    assert pick([ls.LEVERS], base, dict(base, note='x')) == []

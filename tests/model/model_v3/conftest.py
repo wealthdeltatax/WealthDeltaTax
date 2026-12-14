@@ -45,7 +45,9 @@ LAYER = {   # architecture.md 5.1; one module a line, sorted (407c)
     'runner/switches': 3.55,
 }
 
-pytest_configure = lambda config: config.addinivalue_line('markers', 'slow: one of the 13 slowest tests (reproducibility and unchanged-result checks); `-m "not slow"` is the wider check of agent-code.md Running tests; the fast CI job still runs them (220c)')
+pytest_configure = lambda config: [config.addinivalue_line('markers', m) for m in (
+    'slow: one of the slowest tests (reproducibility and unchanged-result checks); `-m "not slow"` is the wider check of agent-code.md Running tests (220c)',
+    'equality: byte-for-byte guards of the speed-up work and one timing test; `standard-checks` runs them on a manual run or when the runner or core changed (407c)')]
 files = lambda root: sorted(Path(root).rglob('*.py'))
 key = lambda root, p: p.relative_to(root).with_suffix('').as_posix()
 

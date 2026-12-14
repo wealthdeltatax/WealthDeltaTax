@@ -3,7 +3,8 @@
     python -I project/tools/docs_only.py            (in CI: reads GITHUB_REPOSITORY, GITHUB_TOKEN, GITHUB_EVENT_NAME)
 
 Prints one line, `docs ...` or `all ...`. `docs`: an earlier commit passed a full run of `standard-checks` (called `fast` before 245c) (the suites, the model suite and the tripwire all ran
-and passed) and differs from HEAD only in documents of the list below, or not at all; the line names that run. `all`: everything runs, because no such
+and passed) and differs from HEAD only in documents of the list below or in results files that nothing heavy loads (407c), or not at all; the line names that run. On `all` with such a run,
+`$GITHUB_ENV` also gets TRIPWIRE and EQUALITY (`true`/`false`) and, on a pull request, SMOKE_BASE (the proven commit, from which the lever smoke picks its entries); a missing setting means run it. `all`: everything runs, because no such
 run was found, the run is manual, or anything failed (the API, a diff, a missing token). Always exits 0; the caller reads the first word.
 
 A run counts as a pass only if it concluded `success`, came from this repository (never a fork), and its `standard-checks` job (or `fast`, its old name) has the three heavy steps in
@@ -20,6 +21,13 @@ import urllib.request
 
 DOC_PREFIXES = ('project/briefs/', 'project/progress/', 'project/inbox/', 'project/agents/', 'research/notes/')
 DOC_FILES = ('project/STATUS.md', 'project/decisions.md', 'project/lane-plan.html', 'project/lane-plan-lanes.json', 'project/brief-suggestions.md')
+# 407c S4: a change under results/ is as light as a document unless it is in a folder that the model, the model tests or the workflow load, directly or through another script (a test derives the set and compares)
+RESULTS_READ = ('beneficiary-bloc', 'cell-baseline', 'corporate-levy-credited', 'corporate-levy-tranche', 'council-scenario', 'council-stall', 'council-two', 'current-system-comparator',
+                'fund-cap-council', 'headline', 'headline-corrected', 'household-vs-legacy', 'kernel-wiring', 'phased-design', 'proactive-council', 'proactive-council-threshold',
+                'promise-constraint', 'rate-trace', 'reinvest', 'retirement-order', 'schedule-authority', 'screening', 'speedup', 'threshold-grid', 'tolerant-zone')
+# 407c S4 (b), (c): what brings the tripwire, and the byte-equality tests (marker `equality`), back into a run
+TRIPWIRE_PATHS = ('model/', 'data/', 'model-specs/', 'tests/model/', 'project/restructure/', '.github/workflows/model-checks.yml')
+EQUALITY_PATHS = ('model/model_v3/runner/', 'model/model_v3/core/', 'model/model_v3/numerics.py', 'tests/model/model_v3/', '.github/workflows/model-checks.yml')
 
 WORKFLOW_FILE = 'model-checks.yml'
 JOB_NAME = 'standard-checks (suites, checks, tripwire)'                                      # the job and its heavy steps: a test checks them against the workflow
@@ -34,15 +42,30 @@ def is_doc(path):
     return '..' not in path.split('/') and (path.startswith(DOC_PREFIXES) or path in DOC_FILES)
 
 
+def results_read(path):
+    parts = path.split('/')
+    return len(parts) > 2 and parts[0] == 'results' and parts[1] in RESULTS_READ
+
+
+def is_light(path):
+    """A path that no heavy step reads: a document, or a results file outside the folders that are loaded."""
+    return is_doc(path) or (path.startswith('results/') and '..' not in path.split('/') and not results_read(path))
+
+
+def flags(paths):
+    """Which of the conditional heavy parts a heavy run needs, given what changed since the proven pass."""
+    return {'TRIPWIRE': any(p.startswith(TRIPWIRE_PATHS) or results_read(p) for p in paths), 'EQUALITY': any(p.startswith(EQUALITY_PATHS) for p in paths)}
+
+
 def decide(paths):
     """('docs' | 'all', reason) for a list of changed paths. An empty list is 'all' here; `find_proof` treats an empty difference from a proven pass as a skip."""
     paths = [p for p in paths if p]
     if not paths:
         return 'all', 'no changed path found: everything runs'
-    other = [p for p in paths if not is_doc(p)]
+    other = [p for p in paths if not is_light(p)]
     if other:
-        return 'all', f'{len(other)} of {len(paths)} changed paths are not documents (first: {other[0]})'
-    return 'docs', f'all {len(paths)} changed paths are documents'
+        return 'all', f'{len(other)} of {len(paths)} changed paths are neither documents nor unread results (first: {other[0]})'
+    return 'docs', f'all {len(paths)} changed paths are documents or unread results'
 
 
 def full_pass(jobs, event='push'):
@@ -64,36 +87,46 @@ def counts(run, repo):
 
 
 def find_proof(runs, repo, diff, jobs, limit=JOB_QUERIES):
-    """The newest run (of `runs`, newest first) that proves its commit and differs from HEAD only in documents, as (run, paths); else None.
+    """The run (of `runs`, newest first) that proves its commit and is closest to HEAD, as (run, paths); else None. Closest: the fewest changed paths that are not light, then the newest.
     diff(sha) -> changed paths between sha and HEAD, or None if the diff fails; jobs(run_id) -> the job list of the run."""
-    asked = 0
-    for run in runs:
-        if not counts(run, repo):
-            continue
-        paths = diff(run['head_sha'])
-        if paths is None or (paths and decide(paths)[0] != 'docs'):
-            continue                                                                         # an empty difference stays: nothing changed since a pass
-        asked += 1
-        if asked > limit:
-            return None
+    near = []
+    for i, run in enumerate(runs):
+        if counts(run, repo):
+            paths = diff(run['head_sha'])                                                    # an empty difference stays: nothing changed since a pass
+            if paths is not None:
+                near.append((sum(not is_light(p) for p in paths), i, run, paths))
+    for _, _, run, paths in sorted(near, key=lambda x: x[:2])[:limit]:
         if full_pass(jobs(run['id']), run['event']):
             return run, paths
     return None
 
 
-def verdict(event, runs, repo, diff, jobs):
-    """The one-line verdict. Any exception means everything runs."""
+def gate(event, runs, repo, diff, jobs):
+    """(the one-line verdict, the settings of a heavy run). Empty settings: run every part. Any exception means everything runs."""
     if event == 'workflow_dispatch':
-        return 'all manual run: everything runs'
+        return 'all manual run: everything runs', {}
     try:
         found = find_proof(runs, repo, diff, jobs)
     except Exception as e:                                                                   # fail closed: an error never skips a test
-        return f'all error while looking for a passing run ({type(e).__name__}): everything runs'
+        return f'all error while looking for a passing run ({type(e).__name__}): everything runs', {}
     if found is None:
-        return 'all no earlier commit with a full passing run differs from this one only in documents: everything runs'
+        return 'all no earlier commit with a full passing run: everything runs', {}
     run, paths = found
-    what = 'no changed path' if not paths else f'{len(paths)} changed paths, all documents'
-    return f'docs proven by the full run {run["html_url"]} (commit {run["head_sha"][:10]}, {run["event"]}): {what}'
+    proof = f'the full run {run["html_url"]} (commit {run["head_sha"][:10]}, {run["event"]})'
+    if all(is_light(p) for p in paths):
+        what = 'no changed path' if not paths else f'{len(paths)} changed paths, all documents or unread results'
+        return f'docs proven by {proof}: {what}', {}
+    on = flags(paths)
+    settings = {k: 'true' if v else 'false' for k, v in on.items()}
+    if event == 'pull_request':
+        settings['SMOKE_BASE'] = run['head_sha']                                             # 407c (d): the lever smoke runs the entries this change touches; main runs all
+    return (f'all changes since {proof} need the heavy steps (tripwire {settings["TRIPWIRE"]}, byte-equality tests {settings["EQUALITY"]}, '
+            f'lever smoke {"the touched entries" if "SMOKE_BASE" in settings else "every entry"})'), settings
+
+
+def verdict(event, runs, repo, diff, jobs):
+    """The verdict line of `gate`."""
+    return gate(event, runs, repo, diff, jobs)[0]
 
 
 def changed(base, repo='.'):
@@ -126,7 +159,11 @@ def main(argv, env=None):
     except Exception as e:
         print(f'all could not read the run history ({type(e).__name__}): everything runs')
         return 0
-    print(verdict(event, runs, repo, changed, lambda run_id: api(f'/repos/{repo}/actions/runs/{run_id}/jobs?per_page=100', token, root)['jobs']))
+    line, settings = gate(event, runs, repo, changed, lambda run_id: api(f'/repos/{repo}/actions/runs/{run_id}/jobs?per_page=100', token, root)['jobs'])
+    print(line)
+    if env.get('GITHUB_ENV') and settings:
+        with open(env['GITHUB_ENV'], 'a', encoding='utf-8') as f:
+            f.writelines(f'{k}={v}\n' for k, v in settings.items())
     return 0
 
 

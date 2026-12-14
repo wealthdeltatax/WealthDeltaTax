@@ -54,6 +54,7 @@ def test_a_unit_that_raises_raises_in_the_caller():
             pool.pmap(f, range(4), w)
 
 
+@pytest.mark.equality
 def test_roots_tornado_and_map_are_byte_identical_serial_and_parallel():
     rows, sp = {'a': ROW(0, 5, 10), 'b': ROW(0, 5, 10), 'c': ROW(0, 5, 10)}, {'S_low': SPEC, 'S_high': dict(SPEC, tau_m=0.5)}
     draws = {'z': np.array([1.0, 2.0, 3.0, 4.0]), 'a': np.array([0.5, 1.0, 1.5, 2.0])}
@@ -65,6 +66,7 @@ def test_roots_tornado_and_map_are_byte_identical_serial_and_parallel():
     assert all(len(r[1]) == 4 for r in be(2).values()) and any(np.isfinite(r[0]) for r in be(2).values())
 
 
+@pytest.mark.equality
 def test_the_model_tornado_is_byte_identical_serial_and_parallel():
     lv, out = json.loads((ROOT / 'model' / 'model_v3' / 'levers.json').read_text()), yaml.safe_load((ROOT / 'model-specs' / 'outputs.yml').read_text())
     tier1 = next(o for o in out['outputs'] if o['id'] == 'OT1')['by']['input']
@@ -74,6 +76,7 @@ def test_the_model_tornado_is_byte_identical_serial_and_parallel():
     assert same(one, two) and any(r['low'] != 0.0 for r in one)
 
 
+@pytest.mark.equality
 @pytest.mark.slow
 def test_level_1_is_byte_identical_for_workers_1_2_and_3():
     """Brief 154c: the chunks' paths are drawn in order and the evaluations go through pmap: the Samples and the info do not depend on the worker count."""

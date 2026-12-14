@@ -12,6 +12,7 @@ from test_pool import raw
 from test_runner import ctx, lv, out, tier1  # noqa: F401  (the fixtures)
 
 
+@pytest.mark.equality
 @pytest.mark.parametrize('spec', SPECS)
 def test_the_household_flows_from_the_shared_walk_equal_the_burdens_own_walk_byte_for_byte(ctx, spec):
     cp, seen = replace(ctx, arm=dict(arm='household', inputs=INP, saving='median', regime='mid')), []
@@ -27,6 +28,7 @@ def test_the_household_flows_from_the_shared_walk_equal_the_burdens_own_walk_byt
     assert raw(rw.fl) == raw(own)
 
 
+@pytest.mark.equality
 @pytest.mark.slow
 def test_the_shared_walk_stays_within_the_tolerance_rule_on_the_whole_lever_grid(ctx):
     """152c tolerance rule (author, 2026-11-28): the shared walk runs with the public ledger, which the burden's own walk never had, so for steep schedules (k_ln 2, ratio 0.25) the flows differ

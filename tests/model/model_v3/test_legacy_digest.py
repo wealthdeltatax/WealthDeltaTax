@@ -35,7 +35,6 @@ def compute(seeds=SEEDS):
     return res
 
 
-@pytest.mark.slow
 def test_the_legacy_digest_equals_the_fixture():
     t0 = time.perf_counter()
     got = compute()
@@ -43,6 +42,7 @@ def test_the_legacy_digest_equals_the_fixture():
     assert got == json.loads(FIX.read_text())['digest'], 'the legacy digest moved: a change to kernel, revenue, burden or support altered the legacy arm; that is a legacy change and needs the author (113c)'
 
 
+@pytest.mark.equality
 @pytest.mark.slow
 def test_the_digest_is_byte_equal_in_the_same_process_and_in_a_fresh_one():
     a = compute((7,))

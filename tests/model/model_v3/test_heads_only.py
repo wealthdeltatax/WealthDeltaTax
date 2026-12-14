@@ -15,6 +15,7 @@ HEADS = {'M1', 'M1a', 'M1b', 'M1c', 'M1d', 'M2', 'M4a', 'M3', 'neg', 'P3h', 'P1'
 EPS = np.random.default_rng(151).standard_normal((R.T, 12))
 
 
+@pytest.mark.equality
 @pytest.mark.parametrize('arm', ['legacy', 'household'])
 @pytest.mark.slow
 def test_headline_only_equals_the_headline_keys_of_the_full_evaluator_byte_for_byte(ctx, arm):
@@ -34,6 +35,7 @@ def test_the_default_evaluator_is_unchanged(ctx):
     assert R.make_ev(ctx, EPS)(SPECS[0]).keys() > HEADS
 
 
+@pytest.mark.equality
 @pytest.mark.parametrize('arm', ['legacy', 'household'])
 def test_the_sweeps_group_only_equals_the_full_evaluators_of1_and_headlines_byte_for_byte(ctx, arm):
     """186c: the feasibility map runs `only=('sweeps',)`; its OF1 result and the headlines are those of the full evaluator (the groups draw from their own named streams)."""

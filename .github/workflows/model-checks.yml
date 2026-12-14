@@ -123,7 +123,8 @@ jobs:
 
       - name: 'Change detection (222c): may the heavy steps be skipped?'
         env:
-          # Skip only if an earlier commit passed a full run of this job and differs from this one only in documents (or not at all). Any error, no such run, or a manual run: everything runs.
+          # Skip only if an earlier commit passed a full run of this job and differs from this one only in documents and unread results (or not at all). Any error, no such run, or a manual run: everything runs.
+          # A heavy run takes TRIPWIRE, EQUALITY and SMOKE_BASE from the tool (407c); an unset one means run everything.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           out=$(python -I project/tools/docs_only.py)
@@ -134,7 +135,7 @@ jobs:
             echo "### Change detection (222c)"
             echo "- event: ${{ github.event_name }}, commit: \`$(git rev-parse HEAD)\`"
             echo "- verdict: $out"
-            if [ "$verdict" = docs ]; then echo "- **Skipped:** the suites loop, the model suite and the tripwire; the run named above passed them on a commit that differs only in documents. The document checks and tests/project run."
+            if [ "$verdict" = docs ]; then echo "- **Skipped:** the suites loop, the model suite and the tripwire; the run named above passed them on a commit that differs only in documents or unread results. The document checks and tests/project run."
             else echo "- Everything runs."; fi
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -162,7 +163,7 @@ jobs:
           print('AVX512 path (the fixtures):', got == ('0915e809eb9f7187', '655f3ea1be57d472', '88a3c4863ed8d314'))
           PY
 
-      - name: 'Project tests only (documents-only change, 220c)'
+      - name: 'Project tests only (documents or unread results, 220c)'
         if: ${{ env.DOCS_ONLY == 'true' }}
         run: |
           echo '+ python -m pytest tests/project -q'
@@ -188,8 +189,10 @@ jobs:
       - name: Model suite, without convergence and smoke
         if: ${{ env.DOCS_ONLY != 'true' }}
         run: |
-          echo '+ python -m pytest tests/model/model_v3 -q -m "not converge and not split" --ignore=tests/model/model_v3/test_smoke.py'
-          python -m pytest tests/model/model_v3 -q -m "not converge and not split" --ignore=tests/model/model_v3/test_smoke.py -p no:cacheprovider
+          M="not converge and not split"
+          [ "$EQUALITY" = false ] && M="$M and not equality"   # 407c: byte-equality tests only when the runner or core changed, and on a manual run
+          echo "+ python -m pytest tests/model/model_v3 -q -m \"$M\" --ignore=tests/model/model_v3/test_smoke.py"
+          python -m pytest tests/model/model_v3 -q -m "$M" --ignore=tests/model/model_v3/test_smoke.py -p no:cacheprovider
 
       - name: 'Quick end-to-end check (302c): the rough run, the same as the rough-run job'
         if: ${{ env.DOCS_ONLY != 'true' }}
@@ -206,8 +209,19 @@ jobs:
           import json, subprocess, sys, time
           from pathlib import Path
           sys.path.insert(0, 'model/tools')
-          from lever_smoke import load
-          entries = load()
+          import os
+          import lever_smoke as ls
+          base = os.environ.get('SMOKE_BASE', '')
+          if base:                                              # 407c: a pull request runs the entries its change touches
+              sys.path.insert(0, 'project/tools')
+              import docs_only as do
+              paths = do.changed(base)
+              old = json.loads(subprocess.check_output(['git', 'show', f'{base}:{ls.LEVERS}'], text=True))
+              new = json.loads(Path(ls.LEVERS).read_text(encoding='utf-8'))
+              entries = ls.load() if paths is None else ls.select(paths, old, new, lambda p: ls.needs_all(p, do.results_read))
+          else:
+              entries = ls.load()
+          print(f'lever smoke: {len(entries)} of {len(ls.load())} entries')
           call = "import sys; sys.path.insert(0, 'model'); from model_v3 import run; run.main(sys.argv[1:])"
           rows, bad = [], 0
           for i, e in enumerate(entries):
@@ -234,7 +248,7 @@ jobs:
           python -I project/tools/check_agent_docs.py
 
       - name: Tripwire
-        if: ${{ env.DOCS_ONLY != 'true' }}
+        if: ${{ env.DOCS_ONLY != 'true' && env.TRIPWIRE != 'false' }}
         run: |
           echo '+ python -I project/restructure/move_tripwire.py'
           python -I project/restructure/move_tripwire.py

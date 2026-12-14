@@ -15,7 +15,7 @@
    "legacy_digest.json": "f2a18c437c998ab386147e7c29ef768a4fbf798381e542023843d2c9017e1626"
   },
   "legacy": {
-   "digest_equals_fixture": true
+   "model_suite_carries_the_fixture_test": true
   },
   "pack": {
    "rebuild_is_byte_identical": true
