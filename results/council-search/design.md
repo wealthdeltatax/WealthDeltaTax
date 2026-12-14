@@ -51,6 +51,8 @@ Lean option: m = 7, 100 refinement rules, a front of 25: about 1,850 weight, 46 
 
 **Measured** (run 49165490206, commit c8de0d8b, 3 workers, the reference rule at 300 paths): a plain cell takes 15 to 25 s of one worker's wall, a controlled-threshold cell 292 s. So a plain rule is about 90 s of job wall and a fixed-point rule about 14 times that; the screen is about 2 job-hours. The table above stands as the upper figure. Identity run 49167189811 (commit 2fbbbbaa): all five hold; its rate-control cell took 153 s.
 
+**The design stage** (after the screen, `screen.md`): x, end, k_ln, lag, cap, bands, ewma, path, tau_0; 256 Sobol rules and the 10 reference points, 3 parts. At the measured cell times about 7 job-hours; the screen took 2.1.
+
 ## The guard and the check
 - Selection never sees the fresh seeds.
 - Identity (stage `identity`, 1,000 paths, situation a, array by array on the per-path record, M1a, the fund's L and unmet): the reference schedule written out, unreactive, equals run 8's cell; the pace rule equals the 364c construction; a descending-threshold rule equals the direct 385c cell; a cap rule equals the 391c construction; the rate multiplier fixed at 1 equals the pace rule. The committed 364c and 391c numbers are printed beside, not tested: main's pack was rebased (389c) after those runs.
