@@ -13,7 +13,7 @@ The header lines are read by `project/tools/build_lane_plan.py`, which generates
 - **Agent:** 2 to 6, author, openai (notes under project/inbox), or none
 - **Needs:** <ids of open briefs, ~ before a soft file-order need, e.g. 151c, ~176c; none>
 - **Length:** <sessions; default 1>
-- **Asks:** <optional: decisions needed from the author, separated by semicolons; delete when answered>
+- **Asks:** <optional: decisions needed from the author, separated by semicolons; "none" or empty shows no card; delete when answered>
 - **Author/date:** <author> with the guru, <YYYY-MM-DD>
 - **Depends on:** <brief numbers, or none>
 - **Read:** <exact files and overview sections; nothing else need be opened>

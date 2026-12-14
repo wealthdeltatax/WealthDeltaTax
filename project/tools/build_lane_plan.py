@@ -53,6 +53,12 @@ def parse_needs(text: str):
     return out
 
 
+def clean_asks(text: str) -> str:
+    """An Asks line that says there is nothing (none, n/a, a dash, no open questions) is empty: the page shows no decision card for it."""
+    t = text.strip()
+    return '' if re.fullmatch(r'(none|n/a|no|nothing|-+|—|no open questions(\s*[-—:]\s*none)?)\.?', t, re.I) else t
+
+
 def status_of(text: str):
     m = re.match(r'(\w+)', text.strip())
     return STATUS_WORDS.get(m.group(1).lower()) if m else None
@@ -139,7 +145,7 @@ def parse_brief(path: Path, root: Path):
     stages = stage_count(lines)
     if stages:
         length = stages    # the bar is the number of stages the brief lists (author, 2026-12-07); `Length:` is the fallback
-    out = [Brief(bid, rel, line_of['Status'], title, goal, touches, agent, needs or [], length, st, asks=seen.get('Asks', '').strip())]
+    out = [Brief(bid, rel, line_of['Status'], title, goal, touches, agent, needs or [], length, st, asks=clean_asks(seen.get('Asks', '')))]
     for n, val in rows:
         f = [x.strip() for x in val.split('|')]
         m = len(f) == 6 and re.fullmatch(ID, f[0]) and re.fullmatch(r'agent (\d|author|openai|none)', f[1]) and re.fullmatch(r'needs (.*)', f[3]) and re.fullmatch(r'length ([1-9]\d*)', f[4])
