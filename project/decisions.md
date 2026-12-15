@@ -2,6 +2,10 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-15 (base drift traced; PR 230 closed)
+- **Base drift:** the neutral check (horizon study, 1,000 paths, scenario none) gives 236 and 2 (a), 193 and 0 (b) through 53bd7e86 (398c) and 212 and 2, 184 and 0 from 5100f443 (389c, PR 178) on, unchanged on main. The move is the intended pack rebase to the real income-tax series (389c: political failure falls in 27 of 32 cases, mean 0.9 points); the stored 268c counts are the pre-389c base. Studies that still check 236/193 need the new counts or `--no-expect-reproduction`. Not explained: 413c's fixed-return cell (15.1%) against 401c's (15.8%), both after 389c; the neutral counts are the same, so the cause lies in a later change to the fund or breach reading (suspects: 392c closure tolerance 1e-8, 404c pack lines). Untested.
+- PR 230 closed (superseded by PR 232). Briefs 419c (why an assumed productivity gain lowers the fund) and 420c (waterfall loop to per-module hooks) written, unassigned. 410c keeps both interest treatments (`moved`, `held` as an upper bound) and results relative to D. OpenAI note OA-20261214-14 (external expertise, design boundaries) parked until papers.
+
 ## 2026-12-15: the hot lines left after 407c, fixed (guru PR)
 
 The four lever merges of 2026-12-15 still conflicted in the ranking csv (every row appended at the tail), the one long `w = {...}` line of `fund_switches.py`, the shared `waterfall.py` budget row and the waterfall loop. Fixed: the unranked rows of `parameter-provenance-ranking.csv` are sorted (a test), the waterfall settings are one line each sorted by key (a test; the 45 smoke entries with a fund give byte-identical outputs before and after), and the budget rule (the larger number on conflict; the guru checks the sum on main) is in `conventions.md`. Not fixed: the waterfall loop itself (a suggestion: lever hooks into their own modules).

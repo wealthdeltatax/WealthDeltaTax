@@ -25,6 +25,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-15 base drift traced to 389c (PR 178, intended pack rebase: neutral counts 236/193 to 212/184); PR 230 closed; briefs 419c and 420c written (unassigned).
 - 2026-12-15 hot lines after 407c (PR 233): ranking csv unranked rows sorted; `fund_switches.py` waterfall settings one to a line sorted by key (45 fund smoke entries byte-identical); budget rule in conventions.md.
 - 2026-12-15: PRs 229, 228, 231, 232 merged; 410c, 411c, 412c, 413c retired (corporate coupling costs the fund; required-tax cuts move the nine's tail and the breach, never the six; the levy top-up trims borrowing only; the conclusions break below about a 4% fund return). Open: the base moved since 321c (not traced); PR 230 superseded.
 - 2026-12-14: briefs assigned: 408c and 409c (agent 2), 410c (3), 411c and 412c (4), 413c (6), 414w (5, when it refreshes); all Automated.
