@@ -50,14 +50,14 @@ def checks(run, built) -> list[str]:
 
 
 def main() -> int:
-    if len(sys.argv) != 2:
+    if len(sys.argv) != 3:
         sys.exit(__doc__)
-    run = Run9(sys.argv[1])
+    run = Run9(sys.argv[1], sys.argv[2])
     out = HERE / 'tables'
     out.mkdir(exist_ok=True)
     built = [(title, mod.build(run)) for title, mod in SECTIONS]
     md = [f'# Tables: a second reading of run 9 (brief 408c)', '',
-          f'Every table is made by `run_all.py` from the stored files of run {RUN_ID} (brief {BRIEF}, commit {COMMIT}), checked against `INPUTS.sha256`; the source of each is under it. '
+          f'Every table is made by `run_all.py` from the stored files of run {RUN_ID} (brief {BRIEF}, commit {COMMIT}) joined with the six rows of its rerun (run 49251464422, commit 0bfdb0ad; 456 rows), checked against `INPUTS.sha256`; the source of each is under it. '
           'Nothing here is a new model run. Situations a and b are never pooled.', '']
     for title, tbs in built:
         md += [f'## {title}', '']

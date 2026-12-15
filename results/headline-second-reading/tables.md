@@ -1,6 +1,6 @@
 # Tables: a second reading of run 9 (brief 408c)
 
-Every table is made by `run_all.py` from the stored files of run 49184342133 (brief 392c, commit fae72ed4), checked against `INPUTS.sha256`; the source of each is under it. Nothing here is a new model run. Situations a and b are never pooled.
+Every table is made by `run_all.py` from the stored files of run 49184342133 (brief 392c, commit fae72ed4) joined with the six rows of its rerun (run 49251464422, commit 0bfdb0ad; 456 rows), checked against `INPUTS.sha256`; the source of each is under it. Nothing here is a new model run. Situations a and b are never pooled.
 
 ## Q1. The council's remaining slowness, and when failure starts
 
@@ -169,6 +169,7 @@ Source: arms.csv, arm `council` lag 1; columns fail_pct, paths, first_breach_med
 | b | 10 | end_300k | 0.5 | 2134 | 123 | 75 | 186 | 0.0 | -0.1 |
 | b | 10 | flat_0.1 | 3.0 | 1642 | 142 | 75 | 182 | 0.0 | +2.4 |
 | b | 10 | flat_0.1_end_75k | 3.0 | 1681 | 144 | 75 | 182 | 0.0 | +2.4 |
+| b | 10 | flat_0.1_end_300k | 2.7 | 1511 | 134 | 75 | 181 | 0.0 | +2.1 |
 | b | 20 | default | 40.7 | 1120 | 105 | 45 | 103 | 3.3 | +0.0 |
 | b | 20 | k_4 | 15.6 | 3466 | 151 | 60 | 120 | 6.4 | -25.1 |
 | b | 20 | k_2 | 24.3 | 2508 | 136 | 51 | 113 | 10.8 | -16.4 |
@@ -177,6 +178,7 @@ Source: arms.csv, arm `council` lag 1; columns fail_pct, paths, first_breach_med
 | b | 20 | end_300k | 52.7 | 316 | 87 | 43 | 105 | 0.0 | +12.0 |
 | b | 20 | flat_0.1 | 69.1 | 36 | 84 | 43 | 163 | 0.0 | +28.3 |
 | b | 20 | flat_0.1_end_75k | 68.2 | 39 | 84 | 43 | 164 | 0.0 | +27.5 |
+| b | 20 | flat_0.1_end_300k | 71.6 | 32 | 81 | 43 | 162 | 0.0 | +30.8 |
 
 Source: arms.csv, arm `schedule_397`; columns fail_pct, L100_p50, first_breach_med, six_p50, nine_p50, nine_never_pct; mean of the three seeds. Prediction 10 (guru, 2026-12-13): flat 0.1 against as built moves breach under 3 points in b and 3 to 10 in a.
 
@@ -193,7 +195,7 @@ Source: arms.csv, arm `schedule_397`; columns fail_pct, L100_p50, first_breach_m
 | a | 70 | 19.6 | 1.8 | 0.0504 | 514 | 6 | 21 | 68 | 3: p50 below l* | 97.7 | - |
 | b | 5 | 2.9 | 10.0 | 0.0508 | - | 1196 | 3677 | 12620 | take covers D | 0.3 | - |
 | b | 10 | 12.2 | 10.0 | 0.0509 | 62 | 866 | 3085 | 11544 | 1: p10 above l* | 1.0 | 2.6 |
-| b | 20 | 29.3 | 10.0 | 0.0510 | 547 | 65 | 1249 | 8046 | 2: l* between p10 and p50 | 41.0 | 53.4 |
+| b | 20 | 29.3 | 10.0 | 0.0510 | 547 | 65 | 1249 | 8046 | 2: l* between p10 and p50 | 41.0 | 55.9 |
 | b | 30 | 31.0 | 10.0 | 0.0511 | 592 | 51 | 126 | 4886 | 3: p50 below l* | 69.4 | - |
 | b | 40 | 28.4 | 10.0 | 0.0508 | 524 | 48 | 93 | 2541 | 3: p50 below l* | 83.7 | - |
 | b | 50 | 25.9 | 10.0 | 0.0505 | 455 | 46 | 86 | 891 | 3: p50 below l* | 91.0 | - |
@@ -201,7 +203,7 @@ Source: arms.csv, arm `schedule_397`; columns fail_pct, L100_p50, first_breach_m
 
 Source: fan.csv (metrics fund_pct_gdp p10/p50/p90, nine_share p50, net_wdt_pct_gdp p50), flows.csv (returns, closing_stock; r = sum of returns over sum of the previous stock in the same GDP units), headline.json grid (political_failure_share), arms.csv arm `schedule_397` (spread = highest minus lowest breach over the nine shapes). l* = (D - take) / (r - g), D = nine_share p50 x 30.958, g = 1.5704%; fund and l* in % of GDP. A median-path identity from medians of separate series: it places the fund against l*, it does not predict a path. "take covers D": D does not exceed the take, l* is not defined.
 
-**Breach against the median year-100 fund over l*, the 34 shape cells (nine shapes where run in a situation and pace)**
+**Breach against the median year-100 fund over l*, the 36 shape cells (nine shapes where run in a situation and pace)**
 
 | sit | x | shape | breach % | median L y100 | l* (default) | L100 / l* | M2, 397c (x 10) |
 |---|---|---|---|---|---|---|---|
@@ -210,6 +212,7 @@ Source: fan.csv (metrics fund_pct_gdp p10/p50/p90, nine_share p50, net_wdt_pct_g
 | a | 20 | flat_0.1_end_75k | 82.1 | 0 | 572 | 0.00 | - |
 | a | 20 | k_0.5 | 80.8 | 0 | 572 | 0.00 | - |
 | a | 20 | end_300k | 77.1 | 7 | 572 | 0.01 | - |
+| b | 20 | flat_0.1_end_300k | 71.6 | 32 | 547 | 0.06 | - |
 | b | 20 | flat_0.1 | 69.1 | 36 | 547 | 0.07 | - |
 | b | 20 | flat_0.1_end_75k | 68.2 | 39 | 547 | 0.07 | - |
 | b | 20 | k_0.5 | 60.4 | 94 | 547 | 0.17 | - |
@@ -231,6 +234,7 @@ Source: fan.csv (metrics fund_pct_gdp p10/p50/p90, nine_share p50, net_wdt_pct_g
 | a | 10 | end_75k | 5.9 | 2242 | 192 | 11.71 | 1.70 |
 | a | 10 | k_2 | 6.8 | 2429 | 192 | 12.68 | 2.23 |
 | a | 10 | k_4 | 3.7 | 3017 | 192 | 15.75 | 3.08 |
+| b | 10 | flat_0.1_end_300k | 2.7 | 1511 | 62 | 24.40 | - |
 | b | 10 | flat_0.1 | 3.0 | 1642 | 62 | 26.51 | - |
 | b | 10 | flat_0.1_end_75k | 3.0 | 1681 | 62 | 27.14 | - |
 | b | 10 | k_0.5 | 1.3 | 1838 | 62 | 29.68 | 0.92 |
@@ -240,7 +244,7 @@ Source: fan.csv (metrics fund_pct_gdp p10/p50/p90, nine_share p50, net_wdt_pct_g
 | b | 10 | k_2 | 1.4 | 3911 | 62 | 63.15 | 2.03 |
 | b | 10 | k_4 | 1.6 | 4438 | 62 | 71.65 | 2.74 |
 
-Source: arms.csv arm `schedule_397` (fail_pct, L100_p50); l* of the default schedule from q2_regimes; M2 from results/schedule-authority/cells.csv (397c, run 8 settings, x 10, as built; a dash where 397c did not run the shape). Spearman rank correlation of breach with L100 / l*: -0.984 (34 cells). l* uses the default schedule's take; a shape changes the take, so the ratio is a placement, not an exact test.
+Source: arms.csv arm `schedule_397` (fail_pct, L100_p50); l* of the default schedule from q2_regimes; M2 from results/schedule-authority/cells.csv (397c, run 8 settings, x 10, as built; a dash where 397c did not run the shape). Spearman rank correlation of breach with L100 / l*: -0.985 (36 cells). l* uses the default schedule's take; a shape changes the take, so the ratio is a placement, not an exact test.
 
 **Where the paths sit at the reference point (x 10, N1, unreactive, default schedule, 10,000 paths a situation): the lowest runway from year 50**
 

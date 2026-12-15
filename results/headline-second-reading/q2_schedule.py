@@ -4,7 +4,7 @@ Reading, in three steps, every number from the stored run 9 files:
   1. the response itself (arm `schedule_397`), by pace;
   2. the self-carrying fund l* = (D - take) / (r - g) of the median path (the identity the guru's question names), against the stored fund distribution of
      the default schedule: where the distribution sits against l* sorts the 14 default cells into three regimes, and the shapes move breach most in the middle one;
-  3. across the 34 shape cells, breach as a function of the median year-100 fund over l*.
+  3. across the shape cells, breach as a function of the median year-100 fund over l*.
 The shape cells store no fan (only L100 and Lmax medians) and no per-path outcome, so the paths where a shape acts are read at the reference point (`paths.csv`) only.
 """
 from __future__ import annotations
@@ -95,10 +95,10 @@ def curve(run) -> tuple[Table, float]:
     rho = float(m['L100 / l*'].rank().corr(m.fail_pct.rank()))
     m = m.rename(columns={'fail_pct': 'breach %', 'L100_p50': 'median L y100'})
     f = {'x': '.0f', 'breach %': '.1f', 'median L y100': '.0f', 'l* (default)': '.0f', 'L100 / l*': '.2f', 'M2, 397c (x 10)': '.2f'}
-    t = Table('q2_curve', 'Breach against the median year-100 fund over l*, the 34 shape cells (nine shapes where run in a situation and pace)',
+    t = Table('q2_curve', f'Breach against the median year-100 fund over l*, the {len(m)} shape cells (nine shapes where run in a situation and pace)',
               'arms.csv arm `schedule_397` (fail_pct, L100_p50); l* of the default schedule from q2_regimes; M2 from results/schedule-authority/cells.csv (397c, run 8 settings, x 10, as built; '
               'a dash where 397c did not run the shape)', m, f,
-              f'Spearman rank correlation of breach with L100 / l*: {rho:.3f} (34 cells). l* uses the default schedule\'s take; a shape changes the take, so the ratio is a placement, not an exact test.')
+              f'Spearman rank correlation of breach with L100 / l*: {rho:.3f} ({len(m)} cells). l* uses the default schedule\'s take; a shape changes the take, so the ratio is a placement, not an exact test.')
     return t, rho
 
 
