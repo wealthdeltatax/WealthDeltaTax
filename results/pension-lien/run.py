@@ -79,14 +79,15 @@ def run(c):
     allq, pgl = rt['ALL_assessed'], rt.get('PGL_carried', 0.0)
     led = (run_d.get('ledger') or {}).get('rec', {})
     lien = {f'lien_{k}': float(np.mean(np.asarray(v, float)[LO - 1:HI])) for k, v in led.items() if k != 'bal'}
-    bal = np.asarray(led['bal'], float) if 'bal' in led else None
+    bal = np.asarray(led['bal'], float).reshape(T, -1).mean(axis=1) if 'bal' in led else None              # the balance by year, billions (the mean over paths)
+    gm = gdp.mean(axis=1)
     unmet = 100.0 * np.asarray(fund['unmet'], float) / gdp
     br = (unmet > BREACH).any(axis=0)
     st = np.asarray(fund['stock'], float)
     gbn = float(gdp[LO - 1:HI].mean())
     row = dict(cell=c['name'], effect='none' if not c['eff'] else 'p10', index=c['ix'], switch='on' if c['pg'] else 'off', paths=P, years=T, assessed_bn=allq, charged_routes_bn=routes, pgl_carried_bn=pgl, charged_to_nothing_bn=allq - routes - pgl,
                unalloc_nounits_bn=rt.get('UNALLOC_nounits', float('nan')), route_excess_bn=rt.get('ROUTE_excess', 0.0), receipts_bn=f['receipts'], assessed_net_bn=f['assessed_net'], payers_k=f['payers'], payers_pct_adults=100.0 * f['payers'] / float(np.asarray(run_d['adults_k'], float).sum()),
-               lien_bal_y100_pct_gdp=float(100.0 * bal[y - 1] / gdp[y - 1]) if bal is not None else float('nan'), lien_bal_91_100_pct_gdp=float(100.0 * (bal[LO - 1:HI] / gdp[LO - 1:HI]).mean()) if bal is not None else float('nan'), gdp_bn=gbn,
+               lien_bal_y100_pct_gdp=float(100.0 * bal[y - 1] / gm[y - 1]) if bal is not None else float('nan'), lien_bal_91_100_pct_gdp=float(100.0 * (bal[LO - 1:HI] / gm[LO - 1:HI]).mean()) if bal is not None else float('nan'), gdp_bn=gbn,
                breach_pct=100.0 * br.mean(), severity_pct_gdp=float(unmet.max(axis=0)[br].mean()) if br.any() else 0.0, fund_y100_pct_gdp=float((100.0 * st[y - 1] / gdp[y - 1]).mean()), **lien)
     row['wall_s'] = round(time.time() - t0, 1)
     print('done', c['name'], f"{row['wall_s']} s breach {row['breach_pct']:.1f} assessed {allq:.1f} to nothing {row['charged_to_nothing_bn']:.1f}", flush=True)
