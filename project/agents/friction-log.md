@@ -30,3 +30,8 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Happened: `results/headline/` holds the report, predictions and scripts only; the stored run 9 files (`arms.csv`, `flows.csv`, `paths.csv`, `headline.json`, ...) are on branch `results/288c-49184342133-chunk-1000`, not on main. Found by searching `results/` and then the run's results branch.
 - Cost: about 15 minutes of searching; a shallow fetch of the branch and `git archive` of one folder was the way in.
 - Suggest: a brief that reads a run's outputs names the results branch and folder in `Read:`; the code guide could say once that run outputs live on `results/<brief>-<run id>-...` branches.
+### 2026-12-14 · 413c S2 · code
+- Instruction: agent-code.md (a new substitution adds a ledger row) with `tests/project/tools/test_dashboard_build.py`
+- Happened: adding row N34 failed `standard-checks` on PR 228: the test pins the ledger at 33 rows and the committed dashboard page embeds the ledger. Pin moved to 34 and the page rebuilt.
+- Cost: one red check; two parallel briefs that each add a row will conflict on the pin and the page.
+- Suggest: drop the fixed count (the line already compares the ids with the ledger).

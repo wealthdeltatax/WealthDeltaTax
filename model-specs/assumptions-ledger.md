@@ -56,6 +56,7 @@ Columns: **Id**; **What** (and why); **Where** (file and line, or register row, 
 | N9 | Opening reserve 0.5% of year-1 GDP, descent start £10m, government running cost for 20 years: the hand-picked point's choices | `model-specs/hand-picked-point-draft.md` | n/a | the point record | author's choices | 288c |
 | N32 | The headline driver fixes the opening reserve, pace x, n, p, the seeds and the two situations; the council drivers fix a pace, a design and a reserve as given | `results/headline/run.py`; `results/*/run.py` | n/a | run meta | judgement (author's choices) | 288c, 268c, 299c, 293c, 310c, 313c |
 | N33 | Level 1 draws are centred on the register's central for every id the run reads or draws; a default run reads the central itself | `runner/runner.py:68`, `:347`, `:423` | n/a | run meta | convenience | not traced |
+| N34 | The fund's mean return lowered by its share s of an external asset base: the fall is (r0 - g) x (1 - (1 - min(s, 1))^(1/z)); one base, one elasticity for all assets, the spread of the draw unchanged, the gain on earlier purchases not counted; a share above 1 is held at a fall of r0 - g and recorded | `core/asset_base.py`, `core/waterfall.py` (`return_size_effect: share`, off by default) | 0 on a default run | yes: the run label under `return_size` (base, growth, z) and the `fund_share` record | judgement (scenario) | 413c |
 
 ## Search record
 

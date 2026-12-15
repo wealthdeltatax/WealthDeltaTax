@@ -96,6 +96,7 @@ class Ctx:
     levy: object = None                 # levy.setting (284c): None, M1b is I-D7a every year; else {'tau'}, the credited levy
     lines: str = 'persons'              # line_growth.setting(levers) (338c): 'persons' (default, as before) or 'cohort'
     order: object = None                # fund_switches.order (276c): None, the replacement rule's parallel order
+    paydown: object = None              # waterfall.paydown_setting(levers) (410c): None | dict(q, how, rate, stock)
     promise: object = None              # promise(levers) (313c): None, no coverage floor | {'cover', 'fall'}
     rate: object = None                 # threshold.rate_setting(levers) (399c): the lever `rate_control`
     regime: object = None               # waterfall.regime(levers) (339c): None (rule), or the backstop or the capped promise
@@ -138,6 +139,7 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
                levy=lv.setting(levers),
                lines=lg.setting(levers),
                order=fs.order(levers),
+               paydown=wf.paydown_setting(levers),
                promise=promise(levers),
                rate=ths.rate_setting(levers),
                regime=wf.regime(levers),
@@ -363,8 +365,8 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None):
         kw['repl'] = {**kw['repl'], 'cover': ctx.promise['cover'], 'ahead': ctx.promise.get('k', 1)}
     if (ctx.order or {}).get('council') is not None and 'repl' not in kw:
         raise RunnerError('council_control gates the replacement rule: it needs --fund waterfall with the replacement')
-    if (ctx.runit or ctx.lbound or ctx.rsize) and 'waterfall' not in kw:
-        raise RunnerError('reserve_unit_gdp, l_bound and return_size_effect need --fund waterfall')
+    if (ctx.runit or ctx.lbound or ctx.rsize or ctx.paydown) and 'waterfall' not in kw:
+        raise RunnerError('reserve_unit_gdp, l_bound, return_size_effect and debt_paydown_share need --fund waterfall')
     if ctx.fcap and ('waterfall' not in kw or ctx.fcap['use'] != 'rebate' and 'repl' not in kw):
         raise RunnerError('fund_cap needs --fund waterfall, and cap_release replace and replace_safe need the replacement too')
     if ctx.fflow and ('waterfall' not in kw or 'repl' not in kw):

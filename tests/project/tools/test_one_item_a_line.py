@@ -80,3 +80,22 @@ def test_each_lever_smoke_entry_is_its_own_file_named_for_its_brief():
     entries = [json.loads(p.read_text(encoding='utf-8')) for p in files]
     assert files and all(p.suffix == '.json' and set(e) == {'brief', 'name', 'args'} and p.name.startswith(e['brief'] + '-') for p, e in zip(files, entries))
     assert len({e['name'] for e in entries}) == len(entries), 'two entries have one name'
+
+
+def test_the_unranked_rows_of_the_ranking_are_sorted():
+    rows = [l for l in read('model-specs/parameter-provenance-ranking.csv').split('\n')[1:] if l]
+    block, blocks = [], []
+    for l in rows:
+        if l.split(',')[1] == 'unranked':
+            block.append(l.split(',')[0])
+        elif block:
+            blocks.append(block); block = []
+    blocks.append(block)
+    assert all(b == sorted(b) for b in blocks), 'a new unranked row goes at its sorted place in its block'
+
+
+def test_the_waterfall_settings_are_one_to_a_line_sorted_by_key():
+    text = read('model/model_v3/runner/fund_switches.py')
+    body = text.split('    w = {\n')[1].split('\n    }\n')[0].split('\n')
+    keys = [re.search(r"\{?'(\w+)'", l.split('#')[0]).group(1) for l in body if "'" in l.split('#')[0]]
+    assert keys == sorted(keys), 'one setting a line, sorted by key'

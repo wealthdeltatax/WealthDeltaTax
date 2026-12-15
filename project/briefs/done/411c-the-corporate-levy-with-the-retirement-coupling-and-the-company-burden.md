@@ -1,6 +1,6 @@
 # 411: The corporate levy with the retirement coupling, and what it costs a company
 
-- **Status:** ready; assigned to agent 4 (author, 2026-12-14), Automated mode; waits only on its Needs line
+- **Status:** done; merged (PR 229); retired 2026-12-15
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3

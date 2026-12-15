@@ -493,10 +493,31 @@ Entry format, newest at the bottom:
 - Suggested lane: c
 - Status: open
 
+### The 268c stored counts no longer reproduce on main
+- Found by: code / 410c S3, 2026-12-15
+- Where: the base cell of `results/effects-stage-one/run.py` `checks` (political 236 / 193, fund 2 / 0 stored)
+- Problem: main now gives political 212 and fund 2 in a, 184 and 0 in b (1,000 paths, horizon 100, own cost, constant levy), identical on `main` and on the 410c branch, so changes between 321c and 407c moved the base. A study that gates on `same_as_268c` stops unless run with `--no-expect-reproduction`.
+- Suggested lane: c (re-pin on the author's word)
+- Status: open
+
 ### `replacement.check()` does not range-check `n_one`
 - Found by: OpenAI note OA-20261214-12, checked by the guru 2026-12-14
 - Where: `model/model_v3/core/replacement.py` line 63 (`s['n_one'] = int(s['n_one'])`); `tests/model/model_v3/test_replacement.py`
 - Problem: `n_one` 1.5 becomes 1; 0 raises an `IndexError` later; more than the number of taxes leaves phase two empty. The default is 6, so no run is affected.
+- Suggested lane: c
+- Status: open
+
+### The base moved between 321c and 407c; and a productivity gain lowers the fund
+- Found by: 410c (the base) and 411c (the productivity effect), 2026-12-15
+- Problem 1: main no longer reproduces 268c's stored counts (a political 212, fund 2 against 236 and 2; b 184 against 193; 413c's fixed-return cell also differs from 401c's, 15.1 against 15.8%). Something between 321c and 407c moved the base; 404c's five pack lines are one candidate, not tested. Needs a bisect over the merged PRs to name the change, and a ruling on whether each is intended.
+- Problem 2: in 411c an assumed productivity gain (2, 5, 10%) raises the breach and lowers the fund at year 100; not traced. A trace of one path would say whether it is a real channel (GDP growth lifts the replaced taxes as well) or a defect.
+- Suggested lane: c
+- Status: open
+
+### `core/waterfall.py` takes every lever's hook in one loop
+- Found by: the four parallel lever merges of 2026-12-15 (410c, 411c, 412c, 413c)
+- Problem: each lever adds a block at the same point in the year loop and raises the same budget row, so parallel lever PRs conflict in the file and fit only one at a time (376 lines against 375 on `main`). Rows and lines are now sorted and one to a line; the loop is not.
+- Suggested: move lever hooks into their own modules, called from the loop by a sorted list, so a lever adds a module and one line. Behaviour identical; byte-equality tests as the proof.
 - Suggested lane: c
 - Status: open
 

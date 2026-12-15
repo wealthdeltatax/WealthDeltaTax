@@ -53,8 +53,30 @@ O1b stays the net M1b. Memo series (not manifest ids): gross levy, credit, gross
 The levy is meant to be scaled and phased with corporation tax and business rates (author, 2026-12-06), so full revenue is not expected from day 1. Two levers, read by `levy.setting`; both leave a `constant` levy alone.
 - `levy_phase: fixed` (default): no phase; every line is today's, bit for bit.
 - `levy_phase: ramp` with `levy_phase_years` P (a whole number, 0 or more, default 0): every line of the levy (net, gross, credit) is multiplied by `min(t / P, 1)`, t the year of the run counted from 1 (the year after introduction), so year 1 is 1/P and year P and after are full. P = 0 is `fixed`: the scale is 1 and the lines are not touched. The phase scales the levy lines only, so gross cash and credit scale with the net receipt (`K x U_t` becomes `s_t K U_t`); the council still sees the levy only through the net receipt. `ramp` with `constant` is refused (the constant has no lines to scale).
-- `levy_phase: with_retirement` (the scale is the share retired of the corporation tax and business rates lines) is **not built**. The levy is assembled as one (T, P) array before the run (`lv.net` into `revenue.revenue`) while the share retired is a result of the run, which depends on the fund and so on the levy; the scale would have to be read year by year from the replacement state inside the waterfall, a new coupling and not a change to `levy.py`. `setting` refuses it with this reason. 301c's report names it as the next step if the author wants it.
+- `levy_phase: with_retirement` (built by 411c, section below): the scale is the share retired of the corporation tax and business rates lines. 301c refused it because the levy was assembled as one (T, P) array before the run.
 - No refund and no carry-forward in a loss year for the levy (author, 2026-12-06): the tranche rule's zero in a loss year stands, with or without a phase.
+
+## Coupled to retirement (`levy_phase: with_retirement`, brief 411c)
+Written before the code. Off by default: `fixed` and `ramp` take the same lines as before, bit for bit.
+
+**Scale.** Per path and year t, with `phi_k` the share of tax k's original receipts that the replacement rule has already retired at the start of year t (cuts made in years 1 to t - 1) and `b_k` its base receipts (percent of GDP, the pack):
+`s_t = (phi_CT b_CT + phi_BR b_BR) / (b_CT + b_BR)`, CT `corporation_tax`, BR `business_rates`. Both are fixed shares of GDP, so the weights do not move with the path. Net, gross and credit of year t are each multiplied by `s_t`, so `K x U_t` becomes `s_t K U_t`. Year 1 is 0.
+
+**The new coupling.** The receipts of year t depend on cuts of earlier years, which depend on the fund, so on earlier levy. It is causal: no fixed point and no passes.
+- `levy.py`: `setting` returns `couple`, the lever `levy_phase_lines` (the two taxes above), in place of refusing; `lines` are unscaled; `replacement.retired(names)` returns the scale of a year.
+- `revenue.py`: hands the waterfall the full levy in pounds apart from the other receipts, and afterwards multiplies the levy lines (net, gross, credit) by the recorded scale, so M1b and the memo lines are what was collected.
+- `waterfall.py`: at the top of each year reads `phi` from the replacement hook, adds `s_t x levy_t` to the year's gross receipts and, because the reserve unit A is a trailing function of net receipts, sets A_t, S*_t and the `l A` part of L* from the receipts up to year t. The capped promise (339c) reads the scaled levy.
+- Read before the year's council reinstatement: a tax brought back in year t lowers the scale from year t + 1.
+
+**Needs** the waterfall fund with the replacement rule, both lines in its base, and `corporate_levy` `credited` or `tranche`. Refused otherwise, and refused with `effect_debt_pct` (that inflow is carried in the levy line and would be scaled with it).
+
+## Temporary top-up (`levy_top_up`, brief 412c)
+Written before the code; off by default (bit for bit as before).
+
+**Trigger.** The shortfall of year t - 1, percent of GDP: replaced revenue not raised, plus refunds unpaid, plus the government's draw (the backstop or loan). Above `trigger` in year t - 1, the level rises one step in year t; after more than `dwell` years without one it returns to 0 at once.
+**Rate.** `tau_h(k) = max(tau_h, min(tau_h + k x step, ceiling))`, the same for `tau_f` when `tau_f` is true; `ceiling <= tau_m`. The extra receipt is `s_t f (a (tau_f(k) - tau_f) + (1 - a)(tau_h(k) - tau_h)) U_t`, through K alone; `s_t` is the coupling's or the ramp's scale. A loss year pays nothing. Gross and net rise by it; the native credit does not.
+**Where.** Inside the waterfall's year loop (411c's mechanism): causal, no passes. The council's other instruments are unchanged.
+**Not modelled, named as unknown:** domicile moves and holder behaviour.
 
 ## Known simplifications (author, 2026-12-06: incidental, kept as a note)
 Not modelled, judged to change timing and not the size of the result: whether a loss year refunds or carries forward the levy (ruled by the author: no refund and no carry-forward, symmetry does not apply to the levy; it pays nothing in a loss year); the lag between a company's provisional payment and the holder's reclaim at WDT assessment; the company choosing `tau_prov` year by year (it is the fixed blend); unlisted companies and unattributed native holders (100% native attribution assumed). The money is in `tau_f` and `tau_h` on foreign and unidentified ownership, not in how a net-zero native holder settles.

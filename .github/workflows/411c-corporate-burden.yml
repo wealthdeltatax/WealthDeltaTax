@@ -1,0 +1,24 @@
+# 411c: the company's bill under the corporate levy with the retirement coupling, and the assumed productivity effect. Read it with read.yml or project/tools/decode_read.py.
+name: 411c corporate burden study
+run-name: 411c ${{ inputs.by || 'code' }} corporate-burden study
+on:
+  push:
+    branches: ['code/411-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-411c-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  study:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 411c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/corporate-burden/run.py --workers {nproc} --out out
+      tables: results/corporate-burden/tables.py out
+      out_dir: out
+      artifact: 411c-results
+      print: cells.csv decades.csv meta.json

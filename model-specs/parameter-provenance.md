@@ -12,7 +12,7 @@ The sibling `parameter-provenance.csv` has the same rows with the full source te
 
 Parameter files covered (the brief named `WDT_Params.toml`, which no longer exists; these are what the model reads now):
 1. `data/input-register/inputs.json`: the input register, one row per input (375).
-2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (60); the `*_note` fields and `pack_mappings` are text and mappings, not values.
+2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (69); the `*_note` fields and `pack_mappings` are text and mappings, not values.
 3. `data/country-packs/GBR/`: the country pack's data files, one row per file, with the manifest's source, date and licence (11 files). The numbers inside the CSVs are published data; they are not listed one by one.
 **Not covered:** numbers fixed in code (tolerances, phase counts, the `N_PHASE` 10, solver bounds) are in `model-specs/assumptions-ledger.md` where they scale or normalise something, and are otherwise not inventoried; `results/headline/` holds a driver, no parameter file; `model-specs/hand-picked-point-draft.md` is a draft of a point, not an input file.
 
@@ -32,15 +32,15 @@ Because "assumption" takes every (J) row, a (J) row that rests on a dataset (for
 | Kind | Rows | data | literature | assumption | not evidenced |
 |---|---|---|---|---|---|
 | register inputs | 375 | 132 | 75 | 156 | 12 |
-| levers | 60 | 0 | 0 | 29 | 31 |
+| levers | 69 | 0 | 0 | 29 | 40 |
 | pack files | 11 | 10 | 0 | 0 | 1 |
-| all | 446 | 142 | 75 | 185 | 44 |
+| all | 455 | 142 | 75 | 185 | 53 |
 
 Of the 375 register inputs, 78 cite no source: 66 are marked (J) (judgement, "assumption") and 12 are "not evidenced". 21 register rows have no single central value (text or list rows); their value cell is empty.
 
 ## The rows with no source (394c)
 
-100 rows cite no source. Each has a tag from the register's own text: **J** (judgement, with the register's stated reason), **refers to** (the row cites another row's sources), **computed in the register**, **repo document or note only** (no source id), a **lever with no register row**, or a **pack file the manifest does not name**. A row that rests on a repo note and could take a source id has a one-line research question.
+109 rows cite no source. Each has a tag from the register's own text: **J** (judgement, with the register's stated reason), **refers to** (the row cites another row's sources), **computed in the register**, **repo document or note only** (no source id), a **lever with no register row**, or a **pack file the manifest does not name**. A row that rests on a repo note and could take a source id has a one-line research question.
 
 | Row | Kind | Status | Tag | Research question |
 |---|---|---|---|---|
@@ -137,7 +137,16 @@ Of the 375 register inputs, 78 cite no source: 66 are marked (J) (judgement, "as
 | levers.incidence | lever | not evidenced | lever with no register row |  |
 | levers.incidence_scope | lever | not evidenced | lever with no register row |  |
 | levers.threshold_path.path | lever | not evidenced | lever with no register row |  |
+| levers.debt_paydown_fund | lever | not evidenced | lever with no register row |  |
+| levers.debt_paydown_share | lever | not evidenced | lever with no register row |  |
+| levers.debt_real_rate_pct | lever | not evidenced | lever with no register row |  |
+| levers.debt_stock_gdp_pct | lever | not evidenced | lever with no register row |  |
+| levers.fund_base_elasticity | lever | not evidenced | lever with no register row |  |
+| levers.fund_base_gdp | lever | not evidenced | lever with no register row |  |
+| levers.fund_base_growth | lever | not evidenced | lever with no register row |  |
 | levers.fund_cap_gdp | lever | not evidenced | lever with no register row |  |
+| levers.levy_phase_lines | lever | not evidenced | lever with no register row |  |
+| levers.levy_top_up | lever | not evidenced | lever with no register row |  |
 | levers.rate_control | lever | not evidenced | lever with no register row |  |
 | levers.return_size_base | lever | not evidenced | lever with no register row |  |
 | levers.return_size_effect | lever | not evidenced | lever with no register row |  |
@@ -149,7 +158,7 @@ Of the 375 register inputs, 78 cite no source: 66 are marked (J) (judgement, "as
 
 Ranked by how far the failure axes move across the row's own range, **from the reads that already exist**; no run was made for this section. A ranking within one read is an order, not a value: the reads sit on different bases (311c on the pre-389c pack at the old pace, run 8 on the 31.46% pack, 385c on 3,000 paths), and the rerun of run 8 on the rebased pack (389c) moves its numbers by about a point. Effect levers have no range of their own (assumed, default 0), so their move is read at the largest size 311c ran. The summary counts above are regenerated with the table; OA-20261212-14 found the old hand-kept counts stale.
 
-44 not-evidenced rows: 19 ranked from an existing read, 7 read as not moving the axes, 18 unranked with the cheapest run that would rank them.
+53 not-evidenced rows: 20 ranked from an existing read, 8 read as not moving the axes, 25 unranked with the cheapest run that would rank them.
 
 ### Ranked (largest move of political failure first; moves not in percentage points come after the ones that are)
 
@@ -160,6 +169,7 @@ Ranked by how far the failure axes move across the row's own range, **from the r
 | levers.horizon_years | 23.0 | 100 against 300 years, a: political failure 25.5 to 48.5%, fund failure 0 to 11%; six unchanged (295c, 268c council, constant levy) | results/horizon/report.md |
 | levers.effect_shock_absorb | -19.8 | T1 1.0: political failure a 50.3 to 30.5%, six median 40 to 34, fund failure 8.8 to 0.0%. 311c basis (x 23.7 a, 49.4 b; pre-389c pack): a base political failure 50.3%; the row has no range of its own (assumed, default 0), so the move is at the largest size 311c ran | results/effects-stage-one/report.md |
 | levers.effect_growth_pts | 15.7 | E2 1.0: political failure a 50.3 to 66.0% (worse), six median 40 to 45, b 25.7 to 74.0%. 311c basis (x 23.7 a, 49.4 b; pre-389c pack): a base political failure 50.3%; the row has no range of its own (assumed, default 0), so the move is at the largest size 311c ran | results/effects-stage-one/report.md |
+| levers.debt_paydown_share | -11.0 | 410c, held reading, share 0.5: political failure a 48.8 to 37.8%, nine never 17.7 to 12.8%; the moved reading raises it to 67.2% (the sign depends on the fund's return); b 23.0 to 16.2% held, 33.7% moved; six unchanged; assumed, default 0 | results/required-tax-sweep/report.md |
 | levers.effect_level_pct | 4.9 | E1 10: political failure a 50.3 to 55.2% (worse), six median 40 to 39. 311c basis (x 23.7 a, 49.4 b; pre-389c pack): a base political failure 50.3%; the row has no range of its own (assumed, default 0), so the move is at the largest size 311c ran | results/effects-stage-one/report.md |
 | levers.effect_inflow_pct | -4.0 | M1 2.0: political failure a 50.3 to 46.3%, six median 40 to 38. 311c basis (x 23.7 a, 49.4 b; pre-389c pack): a base political failure 50.3%; the row has no range of its own (assumed, default 0), so the move is at the largest size 311c ran | results/effects-stage-one/report.md |
 | levers.effect_productivity_pct | 3.5 | E3 10: political failure a 50.3 to 53.8% (worse), six median 40 to 41. 311c basis (x 23.7 a, 49.4 b; pre-389c pack): a base political failure 50.3%; the row has no range of its own (assumed, default 0), so the move is at the largest size 311c ran | results/effects-stage-one/report.md |
@@ -186,6 +196,7 @@ Ranked by how far the failure axes move across the row's own range, **from the r
 | levers.gov_cooperates | 0 | as levers.fund_cost (cooperation on in both grant rows) | run 8 tables.md section 4 |
 | levers.gov_cost_share | 0 | as levers.fund_cost: no movement on the six median or the nine never share; only a floor of 1 removes the late claim (316c) | run 8 tables.md section 4; results/grant-floor/report.md |
 | levers.gov_cost_years | 0 | as levers.fund_cost (10 and 20 years read) | run 8 tables.md section 4 |
+| levers.levy_top_up | 0 | default step 0.22 ceiling 0.9 against off, a: breach 22.7% both, severity at 20% or more 6.1 both, borrowing -20.6% from 0.03% of GDP summed (412c run 49480785313) | results/levy-top-up/report.md |
 
 ### Unranked
 
@@ -197,10 +208,17 @@ Ranked by how far the failure axes move across the row's own range, **from the r
 | I-D9h | as I-D9f; the top decile is the weakest figure (I-D9d) | as I-D9f (the same cells) |
 | I-D9m | as I-D9f; unstable across the ONS rounds (£127 to £1,200 per household) | as I-D9f (the same cells) |
 | I-D9n | as I-D9f | as I-D9f (the same cells) |
+| levers.debt_paydown_fund | 410c: moved or held, both reported in the same study, not ranked | results/required-tax-sweep/report.md |
+| levers.debt_real_rate_pct | 410c: JST R6 GBR bond return less CPI, 1.75% fixed, not swept | results/required-tax-sweep/report.md |
+| levers.debt_stock_gdp_pct | 410c: JST R6 GBR debtgdp 2019, 85.2% fixed, not swept | results/required-tax-sweep/report.md |
 | levers.effect_asset_pass | 311c held it at 0.5; no read varies it | 311c cells E1 10 and B1 2 at 0.25 and 0.75, a and b: 8 cells of 600 paths, about 8 weight |
 | levers.effect_capital_share | 311c held it at 0.4; no read varies it | the same cells at 0.2 and 0.6: about 8 weight |
 | levers.effect_inflow_years | 311c held it at 10 years; no read varies it | M1 2 in a and b at 5 and 20 years: 4 cells, about 4 weight |
 | levers.effect_ramp_years | 311c held it at 20 years; no read varies it | the same cells at 10 and 40 years: about 8 weight |
+| levers.fund_base_elasticity | 413c: a scenario value for the fund's share of an external asset base, off by default; to be swept in 413c S3 | model-specs/returns-method.md |
+| levers.fund_base_gdp | 413c: a scenario value for the fund's share of an external asset base, off by default; to be swept in 413c S3 | model-specs/returns-method.md |
+| levers.fund_base_growth | 413c: a scenario value for the fund's share of an external asset base, off by default; to be swept in 413c S3 | model-specs/returns-method.md |
+| levers.levy_phase_lines | 411c held it at corporation tax and business rates; no read varies it | 411c cells with the lines set to corporation tax alone and to business rates alone, a and b: 4 cells of 1000 paths, about 4 weight |
 | levers.rate_control | 399c built it; its study (results/multi-instrument-council) reads the council with the rate multiplier as a scenario, not a move of one lever; no single pp quoted | results/multi-instrument-council/report.md |
 | levers.return_size_base | 401c varied it as a stress (a size-dependent return): a breach share 15.8% at the fixed return to 19-85% by M and q at the safe floor; no single pp quoted | results/return-size/report.md |
 | levers.return_size_effect | 401c varied it as a stress (a size-dependent return): a breach share 15.8% at the fixed return to 19-85% by M and q at the safe floor; no single pp quoted | results/return-size/report.md |
@@ -726,7 +744,16 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.schedule_family | prose in 4. Judgement constants | logistic_ln |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
 | levers.threshold_basis | prose in 4. Judgement constants | median house price per adult |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
 | levers.threshold_path.path |  | fixed |  |  |  |  |  | not evidenced |  |  |
+| levers.debt_paydown_fund |  | moved |  |  |  |  |  | not evidenced |  |  |
+| levers.debt_paydown_share |  | 0 |  |  |  |  |  | not evidenced |  |  |
+| levers.debt_real_rate_pct |  | 1.75 |  |  |  |  |  | not evidenced |  |  |
+| levers.debt_stock_gdp_pct |  | 85.2 |  |  |  |  |  | not evidenced |  |  |
+| levers.fund_base_elasticity |  | off |  |  |  |  |  | not evidenced |  |  |
+| levers.fund_base_gdp |  | off |  |  |  |  |  | not evidenced |  |  |
+| levers.fund_base_growth |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.fund_cap_gdp |  | off |  |  |  |  |  | not evidenced |  |  |
+| levers.levy_phase_lines |  | ["corporation_tax", "business_rates"] |  |  |  |  |  | not evidenced |  |  |
+| levers.levy_top_up |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.rate_control |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.return_size_base |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.return_size_effect |  | off |  |  |  |  |  | not evidenced |  |  |

@@ -11,10 +11,10 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 408c (A second reading of run 9) | 409c |
-| Agent 3 | 410c (Required taxes that fall as a share of GDP) |  |
-| Agent 4 | 411c (The corporate levy with the retirement cou…) | 412c |
+| Agent 3 | free |  |
+| Agent 4 | free |  |
 | Agent 5 | 414w (The findings digest refreshed after 399c,…) |  |
-| Agent 6 | 413c (The fund return and the asset base) |  |
+| Agent 6 | free |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
@@ -25,6 +25,8 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-15 hot lines after 407c (PR 233): ranking csv unranked rows sorted; `fund_switches.py` waterfall settings one to a line sorted by key (45 fund smoke entries byte-identical); budget rule in conventions.md.
+- 2026-12-15: PRs 229, 228, 231, 232 merged; 410c, 411c, 412c, 413c retired (corporate coupling costs the fund; required-tax cuts move the nine's tail and the breach, never the six; the levy top-up trims borrowing only; the conclusions break below about a 4% fund return). Open: the base moved since 321c (not traced); PR 230 superseded.
 - 2026-12-14: briefs assigned: 408c and 409c (agent 2), 410c (3), 411c and 412c (4), 413c (6), 414w (5, when it refreshes); all Automated.
 - 2026-12-14: PR 227 merged; 407c retired (hot files, path gate, equality tests out of the default run, local check before pushing).
 - 2026-12-14: PR 221 merged (407c S3): progress blocks and change reports moved to `project/progress/`; 407c continues with S2b and S4.

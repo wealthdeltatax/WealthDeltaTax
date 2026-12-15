@@ -187,6 +187,7 @@ The budgets of section 6.1 are machine-readable in the fenced block there. A tes
 
 ```budgets
 file                          code  tests
+core/asset_base.py              35     60
 core/base.py                   380    220
 core/burden.py                 430    250
 core/cells.py                  80     60
@@ -196,16 +197,16 @@ core/flow_rule.py              45    110
 core/fund_design.py            250    200
 core/household.py             120    150
 core/kernel.py                 660    450
-core/levy.py                    82    160
+core/levy.py                    140    160
 core/pack.py                   360    300
 core/pension_lien.py            80     95
-core/replacement.py            320    250
+core/replacement.py            325    250
 core/returns.py                260    220
-core/revenue.py                520    350
+core/revenue.py                525    350
 core/schedule.py               170    120
 core/support.py                520    300
 core/threshold.py               210   120
-core/waterfall.py              330    200
+core/waterfall.py              380    200
 interface.py                    50      0
 out/assemble.py                480    180
 out/final_run.py               260    160
@@ -216,7 +217,7 @@ rules and budget tests           0    200
 run.py                         240     80
 runner/arm.py                  339    330
 runner/flow_switches.py        200    150
-runner/fund_switches.py         96     78
+runner/fund_switches.py         110     78
 runner/groups.py                40     60
 runner/line_anchor.py           95    135
 runner/line_growth.py           70     80
@@ -230,6 +231,7 @@ runner/sweeps.py               280    100
 runner/switches.py             200     60
 tests/model/model_v3/accept.sh         0     30
 tests/model/model_v3/test_converge.py 0     60
+tests/model/model_v3/test_debt_paydown.py 0 70
 tests/model/model_v3/test_fund_cap.py 0 100
 tests/model/model_v3/test_fund_cap_gdp.py 0 60
 tests/model/model_v3/test_fund_checks.py 0 80
