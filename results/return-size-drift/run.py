@@ -4,7 +4,7 @@ The list: --refs (comma-separated), or by default the base (401c's merge, 8a6aba
 Run on Actions only (through .github/workflows/423c-drift-bisect.yml):  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/return-size-drift/run.py --out out     (--smoke: 50 paths, 30 years, the base and the head only)"""
 import sys, os, re, json, time, argparse, subprocess, tempfile, shutil
 ap = argparse.ArgumentParser()
-ap.add_argument('--base', default='180d1f0', help='scan 2 (guru ruling): the tree of 401c\'s run 49106169073; scan 1 was 8a6abaab (the 401c merge) to 49ba20d')
+ap.add_argument('--base', default='180d1f0b5843bb7cd8cf0ea715258d4e885daa35', help='scan 2 (guru ruling): the tree of 401c\'s run 49106169073; scan 1 was 8a6abaab (the 401c merge) to 49ba20d')
 ap.add_argument('--head', default='8a6abaab', help='scan 2: the 401c merge commit; scan 1: 49ba20d (main, the model is that of a531ad9)')
 ap.add_argument('--refs', default='', help='comma-separated commits; empty: base, the candidates, head')
 ap.add_argument('--cells', default='401:a,401:b,413:a', help='variant:situation, comma-separated')
@@ -30,7 +30,7 @@ def full(ref):
         raise ValueError(f'refused ref {ref!r}')
     try:
         return git('rev-parse', '--verify', ref + '^{commit}')
-    except RuntimeError:                                         # a commit of a deleted branch (401c's run tree 180d1f0): GitHub still serves it by sha
+    except RuntimeError:                                         # a commit of a deleted branch (401c's run tree 180d1f0): GitHub serves it by its full 40-character sha only
         git('fetch', '--no-tags', 'origin', ref)
         return git('rev-parse', '--verify', ref + '^{commit}')
 

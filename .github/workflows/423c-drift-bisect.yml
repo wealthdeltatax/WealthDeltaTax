@@ -9,7 +9,7 @@ on:
     inputs:
       by: {description: 'Role tag shown in the run name', default: 'code'}
       refs: {description: 'Comma-separated commits to run (empty: the whole scan)', default: ''}
-      base: {description: 'First commit of the scan (scan 2: 401c run tree; scan 1: 8a6abaab)', default: '180d1f0'}
+      base: {description: 'First commit of the scan (scan 2: 401c run tree; scan 1: 8a6abaab)', default: '180d1f0b5843bb7cd8cf0ea715258d4e885daa35'}
       head: {description: 'Last commit of the scan (scan 2: 401c merge; scan 1: 49ba20d)', default: '8a6abaab'}
 concurrency:
   group: study-423c-${{ github.ref }}-${{ inputs.refs || 'scan' }}
@@ -21,7 +21,7 @@ jobs:
     with:
       brief: 423c
       role: ${{ inputs.by || 'code' }}
-      driver: results/return-size-drift/run.py --base ${{ inputs.base || '180d1f0' }} --head ${{ inputs.head || '8a6abaab' }} --refs=${{ inputs.refs }} --out out
+      driver: results/return-size-drift/run.py --base ${{ inputs.base || '180d1f0b5843bb7cd8cf0ea715258d4e885daa35' }} --head ${{ inputs.head || '8a6abaab' }} --refs=${{ inputs.refs }} --out out
       tables: results/return-size-drift/tables.py out
       out_dir: out
       artifact: ${{ format('drift-bisect-{0}', github.run_id) }}
