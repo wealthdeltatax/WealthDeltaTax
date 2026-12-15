@@ -1,0 +1,166 @@
+"""421c: why the WDT receipts barely follow the asset index (brief 421c; follows 419c, results/productivity-trace/). READ-ONLY on the model: the 419c cells (288c's `cell()` and `run_cell()`, situation a, levy coupled to retirement, holder settings central, x 10, N1,
+end threshold GBP 150k, 1,000 paths, seed 20261118): none, p10 (productivity 10%, capital share 0.4, asset pass 0.5), p10_full_pass (capital share 1, asset pass 1), and the payment threshold held in pounds (`none_flat`, `p10_flat`).
+It keeps what revenue.run_lines returns (payers, wbase, wtau, wgain, tax, refund, the death lines) and the burden Tap's per-line record (start-of-year wealth, the delta assessed, the net), and writes, over years 91 to 100:
+factors.csv (the receipts as seven factors, chain.py), bands.csv (by wealth band: payers, wealth, wealth above the threshold, the delta taxed, receipts), years.csv (the same totals year by year), lines.csv (the largest lines by receipts in none, in every cell).
+Early check (419c): the receipts ratios must be 1.033 (p10), 1.029 (p10_full_pass) and 0.993 (p10_flat over none_flat), else the run stops after writing its files.
+Actions only (but --smoke: 20 paths, 150 years): NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/receipts-trace/run.py --workers N --out out [--smoke]   (by hand: PYTHONPATH=model, no -I)"""
+import sys, os, csv, json, time, argparse, importlib.util
+sys.path.insert(0, 'results/receipts-trace')
+ap = argparse.ArgumentParser()
+ap.add_argument('--workers', type=int, default=1)
+ap.add_argument('--out', default='out')
+ap.add_argument('--smoke', action='store_true', help='20 paths, 150 years: a check of the driver, not the study')
+ARGS = ap.parse_args()
+sys.path.insert(0, 'model')
+_argv = sys.argv
+sys.argv = ['x', '--mode', 'full', '--confirm-full', '288c', '--workers', '1', '--out', '/tmp/_hr_unused']          # 288c's driver parses its own arguments at import; its main() does not run
+_s = importlib.util.spec_from_file_location('hr', 'results/headline/run.py')
+hr = importlib.util.module_from_spec(_s)
+sys.modules['hr'] = hr
+_s.loader.exec_module(hr)
+sys.argv = _argv
+import numpy as np
+import chain as ch
+
+if ARGS.smoke:
+    hr.H = 150
+    hr.cs.ARGS.horizon = 150
+N = 20 if ARGS.smoke else 1000
+SEED = hr.SEEDS[0]
+LO, HI = 91, 100
+YEARS = (1, 5, 10, 15, 20, 25, 30, 40, 50, 60, 70, 80, 90, 100)
+NLINES = 8
+ROWS = (15.0, 2.0, 50.0, 41.2)                                                       # holder settings central: tau_f %, tau_h / tau_f, attributed %, native %
+_theta, _cfg = hr.lt.theta_for, hr.lt.levy_cfg
+
+
+def theta_for(spec, th):
+    out = _theta(spec, th)
+    out.update(zip(('I-D7g', 'I-D7h', 'I-D7i', 'I-D7j'), ROWS))
+    return out
+
+
+FLAT, CAP = dict(on=False), []
+_rv = sys.modules['model_v3.core.revenue']
+_run_lines = _rv.run_lines
+
+
+def _tapped(*a, **k):
+    out = _run_lines(*a, **({**k, 'index': 'flat'} if FLAT['on'] else k))            # the payment threshold held in pounds: run_lines scales it by the GDP index unless `index` is not 'gdp_pc' (419c's test)
+    CAP.append((out, k.get('tap'), a[0]))
+    return out
+
+
+_rv.run_lines = _tapped
+hr.lt.theta_for, hr.lt.levy_cfg = theta_for, lambda spec: {**_cfg(spec), 'couple': ('corporation_tax', 'business_rates')}
+P10 = dict(effect_productivity_pct=10.0, effect_capital_share=0.4, effect_asset_pass=0.5)
+CELLS = [dict(name='none', eff={}), dict(name='p10', eff=P10), dict(name='p10_full_pass', eff=dict(effect_productivity_pct=10.0, effect_capital_share=1.0, effect_asset_pass=1.0)),
+         dict(name='none_flat', eff={}, flat=True), dict(name='p10_flat', eff=P10, flat=True)]
+BASE = {'p10': 'none', 'p10_full_pass': 'none', 'p10_flat': 'none_flat'}
+EXPECT = {'p10': 1.033, 'p10_full_pass': 1.029, 'p10_flat': 0.993}
+
+
+def line_sums(tap, base, yy, flat, years):
+    """Per group of lines, the mean over `years` (1-based) and paths of: payers (thousands of adults, W0 at or above the threshold), their wealth, their wealth above the threshold, the delta taxed on them, and the whole net (billions of pounds)."""
+    k, L = tap.k, len(base.labels)
+    A = base.adults_k.sum()
+    om, cn = np.tile(base.weights / k, k) * A, np.tile(base.adults_k / k, k)
+    band = np.array(list(base.band) * k)
+    groups = {'overall': np.ones(len(band), bool), **{str(b): band == b for b in sorted(set(band))}}
+    acc = {g: dict(payers=0.0, wealth=0.0, headroom=0.0, delta=0.0, receipts=0.0) for g in groups}
+    for y in years:
+        th = base.w_min * (np.ones(yy.shape[1]) if flat else yy[y - 1])            # (P,): the threshold, million pounds a person
+        w0, dl, net = tap.w0[y - 1], tap.dl[y - 1], tap.net[y - 1]                 # (k L, P)
+        pay = w0 >= th[None, :]
+        for g, m in groups.items():
+            a = acc[g]
+            a['payers'] += float((cn[m, None] * pay[m]).sum(axis=0).mean())
+            a['wealth'] += float((om[m, None] * w0[m] * pay[m]).sum(axis=0).mean())
+            a['headroom'] += float((om[m, None] * (w0[m] - th[None, :]) * pay[m]).sum(axis=0).mean())
+            a['delta'] += float((om[m, None] * dl[m] * pay[m]).sum(axis=0).mean())
+            a['receipts'] += float((om[m, None] * net[m]).sum(axis=0).mean())
+    for a in acc.values():
+        for key in a:
+            a[key] /= len(years)
+    return acc
+
+
+def line_means(tap, base, yy, flat, years):
+    """Per base line (collapsed over the phases and paths), the mean per adult over `years` of: wealth, wealth above the threshold (zero where under it), the delta assessed and the net, million pounds."""
+    k, L = tap.k, len(base.labels)
+    out = {key: np.zeros(L) for key in ('wealth', 'headroom', 'delta', 'receipts')}
+    for y in years:
+        th = base.w_min * (np.ones(yy.shape[1]) if flat else yy[y - 1])
+        for key, x in (('wealth', tap.w0[y - 1]), ('headroom', np.maximum(tap.w0[y - 1] - th[None, :], 0.0)), ('delta', tap.dl[y - 1]), ('receipts', tap.net[y - 1])):
+            out[key] += x.reshape(k, L, -1).mean(axis=(0, 2))
+    return {key: v / len(years) for key, v in out.items()}
+
+
+def run(c):
+    t0 = time.time()
+    FLAT['on'], CAP[:] = bool(c.get('flat')), []
+    raw, hk, ctx0, th2, x = hr.run_cell(hr.cell('a', eff=c['eff']), SEED, 0, N)
+    run_d, tap, base = CAP[-1]
+    assert tap is not None, 'the legacy arm has no Tap: the cell must run the household arm'
+    yy = np.asarray(run_d['gdp_index'], float)
+    r = raw.r
+    f = ch.chain(run_d, LO, HI, r['wdt_bn'])
+    led = (run_d.get('ledger') or {}).get('rec', {})
+    lien = {f'lien_{k}': float(np.mean(np.asarray(v, float)[LO - 1:HI])) for k, v in led.items()}          # the pension-secured lien, billions a year (132c): accrued, the cap's excess, settled
+    yrs = tuple(range(LO, HI + 1))
+    b = line_sums(tap, base, yy, bool(c.get('flat')), yrs)
+    gdp = np.asarray(r['gdp'], float)
+    pounds_wdt = float((np.asarray(r['M1a'], float) / 100.0 * gdp)[LO - 1:HI].mean())            # 419c's receipts line, in pounds
+    errs = dict(product=abs(ch.product(f) / f['receipts'] - 1.0), run_vs_pounds=abs(f['receipts'] / pounds_wdt - 1.0), tap_vs_run=abs(b['overall']['receipts'] / f['assessed'] - 1.0),
+                payers_tap_vs_run=abs(b['overall']['payers'] / f['payers'] - 1.0))
+    ybyy = {y: line_sums(tap, base, yy, bool(c.get('flat')), (y,))['overall'] for y in YEARS if y <= tap.w0.shape[0]}
+    lm = line_means(tap, base, yy, bool(c.get('flat')), yrs)
+    print('done', c['name'], f"{time.time() - t0:.0f} s receipts {f['receipts']:.4f}", {k: f'{v:.1e}' for k, v in errs.items()}, flush=True)
+    return dict(f={**f, **lien}, b=b, y=ybyy, lm=lm, errs=errs, labels=list(base.labels), band=list(base.band), pounds=pounds_wdt)
+
+
+def write(path, rows):
+    with open(path, 'w', newline='') as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+        w.writeheader()
+        for r in rows:
+            w.writerow({k: (f'{v:.10g}' if isinstance(v, (float, np.floating)) else v) for k, v in r.items()})
+
+
+def per_payer(a):
+    n = a['payers'] if a['payers'] else float('nan')
+    return dict(wealth_per_payer=a['wealth'] / n, headroom_per_payer=a['headroom'] / n, delta_per_payer=a['delta'] / n, receipts_per_payer=a['receipts'] / n)
+
+
+def main():
+    os.makedirs(ARGS.out, exist_ok=True)
+    t0 = time.time()
+    res = {c['name']: run(c) for c in CELLS}
+    write(f'{ARGS.out}/factors.csv', [dict(cell=n, **{k: v for k, v in r['f'].items()}) for n, r in res.items()])
+    write(f'{ARGS.out}/bands.csv', [dict(cell=n, band=g, **a, **per_payer(a)) for n, r in res.items() for g, a in r['b'].items()])
+    write(f'{ARGS.out}/years.csv', [dict(cell=n, year=y, **{k: a[k] for k in ('payers', 'wealth', 'delta', 'receipts')}, wealth_per_payer=per_payer(a)['wealth_per_payer'], delta_per_payer=per_payer(a)['delta_per_payer']) for n, r in res.items() for y, a in r['y'].items()])
+    top = np.argsort(-res['none']['lm']['receipts'])[:NLINES]                                    # the same lines in every cell: the largest by receipts per adult in none
+    lines = []
+    for n, r in res.items():
+        b = BASE.get(n, n if n.startswith('none') else None)
+        for i in top:
+            row = dict(line=r['labels'][i], band=r['band'][i], cell=n, **{k: float(r['lm'][k][i]) for k in ('wealth', 'headroom', 'delta', 'receipts')})
+            for k in ('wealth', 'delta', 'receipts'):
+                row[f'{k}_ratio'] = float(r['lm'][k][i] / res[b]['lm'][k][i]) if b and res[b]['lm'][k][i] else float('nan')
+            lines.append(row)
+    write(f'{ARGS.out}/lines.csv', lines)
+    early = {n: round(res[n]['f']['receipts'] / res[b]['f']['receipts'], 4) for n, b in BASE.items()}
+    prod = max(abs(ch.product(ch.ratios(res[n]['f'], res[b]['f'])) / (res[n]['f']['receipts'] / res[b]['f']['receipts']) - 1.0) for n, b in BASE.items())
+    json.dump(dict(cells=len(res), paths=N, seed=SEED, lo=LO, hi=HI, wall_s=round(time.time() - t0), early=early, max_product_err=max(max(r['errs']['product'] for r in res.values()), prod),
+                   max_tap_err=max(max(r['errs']['tap_vs_run'], r['errs']['payers_tap_vs_run']) for r in res.values()), max_pounds_err=max(r['errs']['run_vs_pounds'] for r in res.values())), open(f'{ARGS.out}/meta.json', 'w'), indent=1)
+    m = json.load(open(f'{ARGS.out}/meta.json'))
+    if not ARGS.smoke:
+        bad = {n: v for n, v in early.items() if abs(v - EXPECT[n]) > 0.0006}
+        if bad:
+            sys.exit(f'EARLY CHECK FAILED: receipts ratios {bad} against 419c {EXPECT}')
+    if m['max_product_err'] > 1e-8 or m['max_tap_err'] > 1e-8 or m['max_pounds_err'] > 1e-8:
+        sys.exit(f'FAIL: the factors do not multiply back to the receipts, or the tap does not match run_lines: {m}')
+
+
+if __name__ == '__main__':
+    main()
