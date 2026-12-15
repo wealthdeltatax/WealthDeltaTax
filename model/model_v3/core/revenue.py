@@ -462,6 +462,11 @@ def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horiz
     rpl = None if repl is None else rp.Replacement({**rec, **repl['bases']}, gdp, {'n': wf.check(waterfall)[1], **repl})     # E3 reads the waterfall's n
     if rpl is not None: rpl.liab = rp.ahead(run.get('claim'), rpl.spec['ahead'])                                     # 313c: the liability series the coverage gate reads (None unless promise_cover > 0)
     wcfg = dict(waterfall or {})                                                         # 213c: the waterfall fund on gross receipts and gross refunds, off by default; `hook` is 208c's interface
+    if 'couple' in lv:                                                                   # 411c: levy_phase with_retirement: the waterfall adds the levy year by year, scaled by the share retired
+        if rpl is None or not set(lv['couple']) <= set(rpl.names):
+            raise ValueError(f"levy_phase with_retirement needs the replacement rule with {lv['couple']} in its base (--fund waterfall --replacement ...)")
+        cpl = wcfg['couple'] = dict(lines=lv['couple'], full=lev, levy=np.zeros((T, P)), scale=np.zeros((T, P)))
+        lev = cpl['levy']
     if 'regime' in wcfg:
         wcfg['regime'] = dict(wcfg['regime'], levy=lev)                                  # 339c: the capped promise reads the year's levy receipts
     if rpl is not None:
@@ -470,6 +475,8 @@ def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horiz
     f = wf.waterfall_view(wf.waterfall_fund(wdt + lev - run['refund'], -run['refund'], g, gdp, wcfg, wcfg.pop('hook', None), safe, safe_share, unfilled_after, None)) if waterfall is not None else \
         fund(wdt + lev, E_pct / 100.0 * gdp, g, ms, ml, a_window, safe, safe_share, unfilled_after, led) if design is None else \
         fd.fund_view(fd.capped_fund(wdt + lev, g, design, -run['refund'], safe, safe_share, unfilled_after, led))      # 207c: the capped fund, off by default; the household ledger is refused there
+    if 'couple' in lv:                                                                   # 411c: the levy lines as collected
+        lv = {**lv, **{k: lv[k] * cpl['scale'] for k in ('net', 'gross', 'credit') if k in lv}, 'scale': cpl['scale']}
     S, Sp = f['S'], np.vstack([np.zeros((1, P)), f['S'][:-1]])
     m1a, m1b, m1c = 100 * wdt / gdp, np.broadcast_to(np.asarray(lv['net'], float), (T, P)).copy(), 100 * (Sp * f['rr'] - (S - Sp) - f.get('rebate', 0.0)) / gdp      # 336c: a rebate goes back to the payers, so it is not relief
     relief = m1a + m1b + m1c
@@ -499,6 +506,7 @@ def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horiz
     if rpl is not None:                                                                  # 208c: the shares give M1d and M1e; P3 is the political failure, the revenue of a cut tax L could not replace (percent of GDP, summed over the years)
         out['M1e'], out['P3'], out['repl'] = rpl.m1e(), (100 * f['unmet'] / gdp).sum(axis=0), rpl.result(f)
     out.update({} if 'gross' not in lv else dict(levy_gross=lv['gross'], levy_credit=lv['credit']))    # 284c memo lines (percent of GDP): the companies' cost and the credit; M1b is the net
+    out.update({} if 'scale' not in lv else dict(levy_scale=lv['scale']))           # 411c: the share of corporation tax and business rates retired
     return out
 
 

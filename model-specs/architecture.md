@@ -187,6 +187,7 @@ The budgets of section 6.1 are machine-readable in the fenced block there. A tes
 
 ```budgets
 file                          code  tests
+core/asset_base.py              35     60
 core/base.py                   380    220
 core/burden.py                 430    250
 core/cells.py                  80     60
@@ -196,16 +197,16 @@ core/flow_rule.py              45    110
 core/fund_design.py            250    200
 core/household.py             120    150
 core/kernel.py                 660    450
-core/levy.py                    82    160
+core/levy.py                    90    160
 core/pack.py                   360    300
 core/pension_lien.py            80     95
-core/replacement.py            320    250
+core/replacement.py            325    250
 core/returns.py                260    220
-core/revenue.py                520    350
+core/revenue.py                525    350
 core/schedule.py               170    120
 core/support.py                520    300
 core/threshold.py               210   120
-core/waterfall.py              355    200
+core/waterfall.py              375    200
 interface.py                    50      0
 out/assemble.py                480    180
 out/final_run.py               260    160

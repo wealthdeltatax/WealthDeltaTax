@@ -182,3 +182,71 @@ Generator: the recommended AR(1) (mean 4.742%, phi 0.2975, marginal SD 8.219%). 
 
 ## 11. Not tested
 Longer UK history; asset-class generators; GARCH or other state-dependent volatility; the interaction of return paths with policy levers and the transition horizon; any non-UK evidence; the effect of mortgage gearing and business wealth on payers' returns; a break test with a known date and a non-stationary alternative; rerunning the tornado.
+
+## 12. The asset base and the fund's share of it (brief 413c S1, 2026-12-14; argument only, no code, nothing chosen)
+
+The fund earns a fixed 4.74% at any size. This section says how large it gets against what it could own, and why its return should then fall. The asset sizes below were read from the web for this argument; none is a register row.
+
+### 12.1 How large the fund is
+Fund (S + L) at the fixed return, 401c's reference (x 10, N1, median; `results/return-size/report.md`): 18.1 times UK GDP (a) and 31.4 (b) at year 100; 1,839 and 4,456 times at year 300.
+
+| Asset base, 2025 | US$ tn | x world GDP | x UK GDP |
+|---|---|---|---|
+| Listed equity | 157.8 | 1.33 | 40 |
+| Listed equity and bonds | 318.5 | 2.69 | 81 |
+| Household wealth, 23 economies (includes housing, about half, and private holdings) | 570 | 4.81 | 145 |
+
+- Sources: SIFMA Capital Markets Fact Book 2026 key findings (equity, fixed income outstanding, 2025); McKinsey Global Institute, global balance sheet 2026 (household wealth, economies with about 70% of world GDP, so a lower bound for the world); IMF WEO October 2026 table A1 (world GDP US$118.5tn in 2025, 128.0 in 2026). UK GDP US$4.26tn in 2026 is from a secondary page (Wikipedia), so the UK share, 3.33%, is weak.
+- UK only: the listed market is about 0.84 of GDP (I-D7e) and household wealth 5.65 at the run's start. The fund passes both long before year 100, so **it cannot be a domestic fund**: it holds the world.
+- The model's own economy is not a usable base. Its household wealth outgrows GDP without bound (14.9 and 41.3 times GDP at year 100, 595 and 5,862 at year 300, a different setting: `results/fund-targets/report.md` section 3; the 341c finding). The base has to be external, with its own stated growth.
+
+### 12.2 What share it must own
+The base in UK GDPs grows by the gap between its real growth g_b and the model's UK growth of 1.57%: B(t) = B0 x ((1 + g_b) / 1.0157)^t. The share is s = fund / B(t).
+
+| Year, base | g_b 1.57% (UK keeps its share): a / b | g_b 2.5%: a / b | g_b 3.0%: a / b |
+|---|---|---|---|
+| 100, listed equity | 45% / 79% | 18% / 32% | 11% / 19% |
+| 100, equity and bonds | 22% / 39% | 9% / 16% | 6% / 10% |
+| 100, household wealth | 13% / 22% | 5% / 9% | 3% / 5% |
+| 300, listed equity | 4,595% / 11,135% | 298% / 723% | 69% / 168% |
+| 300, equity and bonds | 2,277% / 5,517% | 148% / 358% | 34% / 83% |
+| 300, household wealth | 1,272% / 3,083% | 83% / 200% | 19% / 46% |
+
+- For scale, Norway's fund holds 1.5% of the world's listed companies (`project/inbox/from-openai/OA-20261212-01`).
+- **A share above 100% is not a low return but an impossible path.** At year 300 the fixed-return fund does not exist under most of these bases.
+- The result turns on g_b more than on the base chosen. A UK fund measured against a world that outgrows the UK by 1.4 points a year looks small for a century.
+- The shares are of medians from one seed, and the fund figures and the bases are not on the same price or exchange-rate basis. Read the orders of magnitude.
+
+### 12.3 Why the return falls
+**By holding.** A fund that keeps a bounded share cannot grow faster than what it owns. Its growth is the return less what is paid out, plus what is paid in, so in the long run r - (net payments out / fund) <= g_b. At r = 4.74% and g_b = 2.5% the fund must pay out at least 2.2% of itself a year, net. At 18 times UK GDP that is about 40% of UK GDP a year. Otherwise r - g_b > 0 carries the share to 100%, where the fund is the market and earns the market's income plus its growth.
+
+**By its own price.** To move from the others to the fund, a share s of the supply must be bid away from them. With a long-run price elasticity of their demand z, the price is P = (1 - s)^(-1/z) times what it was, and the income yield on new purchases is that much lower:
+
+    r(s) = g_b + (r0 - g_b) x (1 - s)^(1/z)
+
+with r0 the return of a small fund (4.74%) and r0 - g_b its income yield. It needs no chosen floor: as s goes to 1 the return goes to g_b, the base's growth.
+
+| r(s), %, at g_b 2.5 | s 1.5% | 5% | 10% | 20% | 30% | 50% | 80% |
+|---|---|---|---|---|---|---|---|
+| z 0.2 | 4.58 | 4.23 | 3.82 | 3.23 | 2.88 | 2.57 | 2.50 |
+| z 1 | 4.71 | 4.63 | 4.52 | 4.29 | 4.07 | 3.62 | 2.95 |
+| z 5 | 4.73 | 4.72 | 4.69 | 4.64 | 4.59 | 4.45 | 4.12 |
+
+- z is not known for this horizon. Gabaix and Koijen (NBER w28967) estimate that US$1 put into the US stock market raises its value by about US$5, an elasticity near 0.2, over quarters. Over decades supply and other holders respond, so 0.2 is the strong end. Sweep it.
+- Simplifications: the fund's earlier purchases gain from the price rise (not counted, so the average earned return falls less than the table); one elasticity for all assets; issuance stays inside g_b; the fund's buying does not change g_b.
+- The argument gives no case for a return **above** r0 from size, and none for a narrower spread of annual returns. A market portfolio stays risky. The lever should therefore subtract the fall in the mean from each year's drawn return and leave the spread (401c's form scales the spread too).
+
+### 12.4 The lever S2 should build
+Built as a third value of `return_size_effect`, `share` (off by default), so it cannot be stacked on the 401c form (both would count size twice):
+- `fund_base_gdp`: B0, the base at the run's start in UK GDPs (40, 81, 145 above);
+- `fund_base_growth`: g_b, real, % a year;
+- `fund_base_elasticity`: z above 0;
+- s = opening fund / B(t), and the year's return is r_drawn - (r0 - g_b) x (1 - (1 - min(s, 1))^(1/z)), with the fall taken as 0 when g_b >= r0;
+- the run records s by year and the share of paths that reach s >= 1. Those paths are reported as outside the model, not as failures.
+
+The brief's "fund size at which the model's conclusions fail" is then two readings: the share at which the breach, six and nine move, and the year at which s passes a stated limit.
+
+### 12.5 Open for the guru and author
+1. Whether the research lane sources the base sizes, the UK share of world GDP and z before the sweep. The lever takes them as parameters, so S2 does not wait. Recommended: yes, as rows, before the report is quoted.
+2. S3's "wealth-growth axis 0.5 to 3%": the existing continuous handle is `line_anchor = external` with `line_anchor_pct` (points a year over the GDP index). It is not byte-equal to situations a and b. S3 takes it unless the guru names another.
+3. The brief's Read list names a 408c report that does not exist yet. Nothing above uses it.

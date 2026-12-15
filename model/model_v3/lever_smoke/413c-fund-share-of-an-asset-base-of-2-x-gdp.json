@@ -1,0 +1,20 @@
+{
+ "brief": "413c",
+ "name": "fund share of an asset base of 2 x GDP",
+ "args": [
+  "--lever",
+  "return_size_effect=share",
+  "--lever",
+  "fund_base_gdp=2",
+  "--lever",
+  "fund_base_growth=0.02",
+  "--lever",
+  "fund_base_elasticity=1",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

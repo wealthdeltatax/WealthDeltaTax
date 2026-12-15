@@ -1,0 +1,16 @@
+{
+ "brief": "411c",
+ "name": "corporate levy tranche with retirement",
+ "args": [
+  "--lever",
+  "corporate_levy=tranche",
+  "--lever",
+  "levy_phase=with_retirement",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

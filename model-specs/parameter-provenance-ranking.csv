@@ -47,3 +47,7 @@ levers.rate_control,unranked,,"399c built it; its study (results/multi-instrumen
 levers.debt_paydown_fund,unranked,,"410c: moved or held, both reported in the same study, not ranked",,results/required-tax-sweep/report.md
 levers.debt_real_rate_pct,unranked,,"410c: JST R6 GBR bond return less CPI, 1.75% fixed, not swept",,results/required-tax-sweep/report.md
 levers.debt_stock_gdp_pct,unranked,,"410c: JST R6 GBR debtgdp 2019, 85.2% fixed, not swept",,results/required-tax-sweep/report.md
+levers.fund_base_elasticity,unranked,,"413c: a scenario value for the fund's share of an external asset base, off by default; to be swept in 413c S3",,model-specs/returns-method.md
+levers.fund_base_gdp,unranked,,"413c: a scenario value for the fund's share of an external asset base, off by default; to be swept in 413c S3",,model-specs/returns-method.md
+levers.fund_base_growth,unranked,,"413c: a scenario value for the fund's share of an external asset base, off by default; to be swept in 413c S3",,model-specs/returns-method.md
+levers.levy_phase_lines,unranked,,411c held it at corporation tax and business rates; no read varies it,,"411c cells with the lines set to corporation tax alone and to business rates alone, a and b: 4 cells of 1000 paths, about 4 weight"

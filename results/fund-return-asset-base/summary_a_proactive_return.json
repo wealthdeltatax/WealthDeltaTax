@@ -1,0 +1,1797 @@
+{
+ "situation": "a",
+ "council": "proactive",
+ "block": "return",
+ "seed": 20261118,
+ "x": 10.0,
+ "levy": "N1",
+ "control": {
+  "levels": 5,
+  "r_low": 10.0,
+  "r_high": 30.0,
+  "k": 3,
+  "lag": 1,
+  "ewma": 1,
+  "dead": 0.0,
+  "step": null,
+  "dwell": 0
+ },
+ "cells": [
+  {
+   "label": "R 2.5%, W 0.5",
+   "R": 2.5,
+   "W": 0.5,
+   "situation": "a",
+   "council": "proactive",
+   "paths": 1000,
+   "horizon": 300,
+   "seconds": 37,
+   "axes": {
+    "horizon": 300,
+    "breach_threshold_pct_gdp": 0.01,
+    "paths_with_breach": 0.07,
+    "never_breach": 0.93,
+    "severity": {
+     "under 5": 0.019,
+     "5 to 10": 0.025,
+     "10 to 20": 0.026,
+     "20 or more": 0.0
+    },
+    "persistence": {
+     "1 to 9": 0.044,
+     "10 to 49": 0.026,
+     "50 to 99": 0.0,
+     "100 or more": 0.0
+    },
+    "runway": {
+     "30 or more": 0.041,
+     "20 to 30": 0.006,
+     "10 to 20": 0.196,
+     "5 to 10": 0.643,
+     "under 5": 0.114
+    },
+    "note": "shares of all paths; severity and persistence are among breaching paths (the rest never breach); runway is the lowest from year 50; the horizon censors spells that start late"
+   },
+   "done": {
+    "six": {
+     "median_year": 118.0,
+     "never": 0.246
+    },
+    "nine": {
+     "median_year": null,
+     "never": 0.917
+    }
+   },
+   "share": null,
+   "fund_pct_gdp": {
+    "50": [
+     88.32874827550593,
+     207.14329990926456,
+     538.5155228793758
+    ],
+    "100": [
+     64.72699856690755,
+     276.1359961565463,
+     1120.191179415391
+    ],
+    "200": [
+     22.420821460164117,
+     59.965680336480176,
+     771.3844550341864
+    ],
+    "300": [
+     21.1948291728949,
+     56.361342232155195,
+     253.49925641121254
+    ]
+   },
+   "earned_return_median": {
+    "10": 0.024775212425425967,
+    "100": 0.027749714042952945,
+    "300": 0.024586684388575537
+   }
+  },
+  {
+   "label": "R 2.5%, W 1.1",
+   "R": 2.5,
+   "W": 1.1,
+   "situation": "a",
+   "council": "proactive",
+   "paths": 1000,
+   "horizon": 300,
+   "seconds": 36,
+   "axes": {
+    "horizon": 300,
+    "breach_threshold_pct_gdp": 0.01,
+    "paths_with_breach": 0.131,
+    "never_breach": 0.869,
+    "severity": {
+     "under 5": 0.046,
+     "5 to 10": 0.04,
+     "10 to 20": 0.045,
+     "20 or more": 0.0
+    },
+    "persistence": {
+     "1 to 9": 0.088,
+     "10 to 49": 0.043,
+     "50 to 99": 0.0,
+     "100 or more": 0.0
+    },
+    "runway": {
+     "30 or more": 0.059,
+     "20 to 30": 0.007,
+     "10 to 20": 0.059,
+     "5 to 10": 0.643,
+     "under 5": 0.232
+    },
+    "note": "shares of all paths; severity and persistence are among breaching paths (the rest never breach); runway is the lowest from year 50; the horizon censors spells that start late"
+   },
+   "done": {
+    "six": {
+     "median_year": 98.0,
+     "never": 0.097
+    },
+    "nine": {
+     "median_year": null,
+     "never": 0.868
+    }
+   },
+   "share": null,
+   "fund_pct_gdp": {
+    "50": [
+     96.67575330205315,
+     235.52219633290986,
+     658.9323180114638
+    ],
+    "100": [
+     53.61435614192808,
+     314.05328913969015,
+     1516.1227954706926
+    ],
+    "200": [
+     24.531596623460604,
+     87.10070328858936,
+     1688.7953311213578
+    ],
+    "300": [
+     25.739362298817028,
+     86.30528029330554,
+     1156.9898708208102
+    ]
+   },
+   "earned_return_median": {
+    "10": 0.024775212425425967,
+    "100": 0.027749714042952945,
+    "300": 0.024586684388575537
+   }
+  },
+  {
+   "label": "R 2.5%, W 2.1",
+   "R": 2.5,
+   "W": 2.1,
+   "situation": "a",
+   "council": "proactive",
+   "paths": 1000,
+   "horizon": 300,
+   "seconds": 37,
+   "axes": {
+    "horizon": 300,
+    "breach_threshold_pct_gdp": 0.01,
+    "paths_with_breach": 0.218,
+    "never_breach": 0.782,
+    "severity": {
+     "under 5": 0.079,
+     "5 to 10": 0.063,
+     "10 to 20": 0.074,
+     "20 or more": 0.002
+    },
+    "persistence": {
+     "1 to 9": 0.134,
+     "10 to 49": 0.084,
+     "50 to 99": 0.0,
+     "100 or more": 0.0
+    },
+    "runway": {
+     "30 or more": 0.079,
+     "20 to 30": 0.007,
+     "10 to 20": 0.025,
+     "5 to 10": 0.5,
+     "under 5": 0.389
+    },
+    "note": "shares of all paths; severity and persistence are among breaching paths (the rest never breach); runway is the lowest from year 50; the horizon censors spells that start late"
+   },
+   "done": {
+    "six": {
+     "median_year": 87.0,
+     "never": 0.009
+    },
+    "nine": {
+     "median_year": null,
+     "never": 0.809
+    }
+   },
+   "share": null,
+   "fund_pct_gdp": {
+    "50": [
+     99.15051756188333,
+     262.3080880599928,
+     806.2217515090281
+    ],
+    "100": [
+     64.96580931014675,
+     441.0759641687678,
+     2027.3349582300216
+    ],
+    "200": [
+     26.22745404509698,
+     134.9127856643857,
+     2695.6858732696637
+    ],
+    "300": [
+     27.075090413676207,
+     90.07676040547611,
+     1529.2829184254722
+    ]
+   },
+   "earned_return_median": {
+    "10": 0.024775212425425967,
+    "100": 0.027749714042952945,
+    "300": 0.024586684388575537
+   }
+  },
+  {
+   "label": "R 2.5%, W 3",
+   "R": 2.5,
+   "W": 3.0,
+   "situation": "a",
+   "council": "proactive",
+   "paths": 1000,
+   "horizon": 300,
+   "seconds": 36,
+   "axes": {
+    "horizon": 300,
+    "breach_threshold_pct_gdp": 0.01,
+    "paths_with_breach": 0.218,
+    "never_breach": 0.782,
+    "severity": {
+     "under 5": 0.066,
+     "5 to 10": 0.066,
+     "10 to 20": 0.07,
+     "20 or more": 0.016
+    },
+    "persistence": {
+     "1 to 9": 0.211,
+     "10 to 49": 0.007,
+     "50 to 99": 0.0,
+     "100 or more": 0.0
+    },
+    "runway": {
+     "30 or more": 0.149,
+     "20 to 30": 0.023,
+     "10 to 20": 0.06,
+     "5 to 10": 0.341,
+     "under 5": 0.427
+    },
+    "note": "shares of all paths; severity and persistence are among breaching paths (the rest never breach); runway is the lowest from year 50; the horizon censors spells that start late"
+   },
+   "done": {
+    "six": {
+     "median_year": 87.0,
+     "never": 0.005
+    },
+    "nine": {
+     "median_year": null,
+     "never": 0.678
+    }
+   },
+   "share": null,
+   "fund_pct_gdp": {
+    "50": [
+     99.15051756188333,
+     262.3080880599928,
+     808.0001410387869
+    ],
+    "100": [
+     65.26097066104359,
+     447.06986986193476,
+     2076.3661619048394
+    ],
+    "200": [
+     61.446887108241036,
+     265.12691978940757,
+     4835.758056533284
+    ],
+    "300": [
+     317.01159345109096,
+     3131.014614877694,
+     52993.0773739834
+    ]
+   },
+   "earned_return_median": {
+    "10": 0.024775212425425967,
+    "100": 0.027749714042952945,
+    "300": 0.024586684388575537
+   }
+  },
+  {
+   "label": "R 3%, W 0.5",
+   "R": 3.0,
+   "W": 0.5,
+   "situation": "a",
+   "council": "proactive",
+   "paths": 1000,
+   "horizon": 300,
+   "seconds": 37,
+   "axes": {
+    "horizon": 300,
+    "breach_threshold_pct_gdp": 0.01,
+    "paths_with_breach": 0.073,
+    "never_breach": 0.927,
+    "severity": {
+     "under 5": 0.016,
+     "5 to 10": 0.027,
+     "10 to 20": 0.03,
+     "20 or more": 0.0
+    },
+    "persistence": {
+     "1 to 9": 0.04,
+     "10 to 49": 0.033,
+     "50 to 99": 0.0,
+     "100 or more": 0.0
+    },
+    "runway": {
+     "30 or more": 0.138,
+     "20 to 30": 0.015,
+     "10 to 20": 0.259,
+     "5 to 10": 0.483,
+     "under 5": 0.105
+    },
+    "note": "shares of all paths; severity and persistence are among breaching paths (the rest never breach); runway is the lowest from year 50; the horizon censors spells that start late"
+   },
+   "done": {
+    "six": {
+     "median_year": 114.0,
+     "never": 0.149
+    },
+    "nine": {
+     "median_year": null,
+     "never": 0.811
+    }
+   },
+   "share": null,
+   "fund_pct_gdp": {
+    "50": [
+     101.52233567384366,
+     238.357566048282,
+     626.480845504252
+    ],
+    "100": [
+     101.60378147304485,
+     416.0038194195195,
+     1625.4978227005033
+    ],
+    "200": [
+     27.491929598864143,
+     89.15280280641548,
+     4472.90949471033
+    ],
+    "300": [
+     24.991037097888587,
+     72.47423177498514,
+     5648.476102214223
+    ]
+   },
+   "earned_return_median": {
+    "10": 0.029775212425425968,
+    "100": 0.032749714042952946,
+    "300": 0.02958668438857554
+   }
+  },
+  {
+   "label": "R 3%, W 1.1",
+   "R": 3.0,
+   "W": 1.1,
+   "situation": "a",
+   "council": "proactive",
+   "paths": 1000,
+   "horizon": 300,
+   "seconds": 37,
+   "axes": {
+    "horizon": 300,
+    "breach_threshold_pct_gdp": 0.01,
+    "paths_with_breach": 0.121,
+    "never_breach": 0.879,
+    "severity": {
+     "under 5": 0.041,
+     "5 to 10": 0.044,
+     "10 to 20": 0.036,
+     "20 or more": 0.0
+    },
+    "persistence": {
+     "1 to 9": 0.084,
+     "10 to 49": 0.037,
+     "50 to 99": 0.0,
+     "100 or more": 0.0
+    },
+    "runway": {
+     "30 or more": 0.145,
+     "20 to 30": 0.01,
+     "10 to 20": 0.1,
+     "5 to 10": 0.536,
+     "under 5": 0.209
+    },
+    "note": "shares of all paths; severity and persistence are among breaching paths (the rest never breach); runway is the lowest from year 50; the horizon censors spells that start late"
+   },
+   "done": {
+    "six": {
+     "median_year": 97.0,
+     "never": 0.063
+    },
+    "nine": {
+     "median_year": null,
+     "never": 0.767
+    }
+   },
+   "share": null,
+   "fund_pct_gdp": {
+    "50": [
+     109.4850589846967,
+     269.6009290988187,
+     759.5050281032642
+    ],
+    "100": [
+     80.46547793306198,
+     473.4107163680259,
+     2145.590342224617
+    ],
+    "200": [
+     30.4192044868163,
+     130.219568918231,
+     6146.6752532919045
+    ],
+    "300": [
+     29.11684460158296,
+     118.76158419660217,
+     10543.129228620124
+    ]
+   },
+   "earned_return_median": {
+    "10": 0.029775212425425968,
+    "100": 0.032749714042952946,
+    "300": 0.02958668438857554
+   }
+  },
+  {
+   "label": "R 3%, W 2.1",
+   "R": 3.0,
+   "W": 2.1,
+   "situation": "a",
+   "council": "proactive",
+   "paths": 1000,
+   "horizon": 300,
+   "seconds": 37,
+   "axes": {
+    "horizon": 300,
+    "breach_threshold_pct_gdp": 0.01,
+    "paths_with_breach": 0.183,
+    "never_breach": 0.817,
+    "severity": {
+     "under 5": 0.051,
+     "5 to 10": 0.067,
+     "10 to 20": 0.065,
+     "20 or more": 0.0
+    },
+    "persistence": {
+     "1 to 9": 0.116,
+     "10 to 49": 0.067,
+     "50 to 99": 0.0,
+     "100 or more": 0.0
+    },
+    "runway": {
+     "30 or more": 0.182,
+     "20 to 30": 0.019,
+     "10 to 20": 0.042,
+     "5 to 10": 0.459,
+     "under 5": 0.298
+    },
+    "note": "shares of all paths; severity and persistence are among breaching paths (the rest never breach); runway is the lowest from year 50; the horizon censors spells that start late"
+   },
+   "done": {
+    "six": {
+     "median_year": 87.0,
+     "never": 0.005
+    },
+    "nine": {
+     "median_year": null,
+     "never": 0.673
+    }
+   },
+   "share": null,
+   "fund_pct_gdp": {
+    "50": [
+     114.03905598728855,
+     299.11197704973466,
+     915.6786233936532
+    ],
+    "100": [
+     85.01654077874392,
+     627.8600210590778,
+     2820.6005537023266
+    ],
+    "200": [
+     38.915366899881946,
+     269.8292567362772,
+     8725.339688434606
+    ],
+    "300": [
+     31.064575090153905,
+     142.07276062209473,
+     17433.803638426143
+    ]
+   },
+   "earned_return_median": {
+    "10": 0.029775212425425968,
+    "100": 0.032749714042952946,
+    "300": 0.02958668438857554
+   }
+  },
+  {
+   "label": "R 3%, W 3",
+   "R": 3.0,
+   "W": 3.0,
+   "situation": "a",
+   "council": "proactive",
+   "paths": 1000,
+   "horizon": 300,
+   "seconds": 37,
+   "axes": {
+    "horizon": 300,
+    "breach_threshold_pct_gdp": 0.01,
+    "paths_with_breach": 0.159,
+    "never_breach": 0.841,
+    "severity": {
+     "under 5": 0.044,
+     "5 to 10": 0.047,
+     "10 to 20": 0.054,
+     "20 or more": 0.014
+    },
+    "persistence": {
+     "1 to 9": 0.149,
+     "10 to 49": 0.01,
+     "50 to 99": 0.0,
+     "100 or more": 0.0
+    },
+    "runway": {
+     "30 or more": 0.253,
+     "20 to 30": 0.039,
+     "10 to 20": 0.05,
+     "5 to 10": 0.338,
+     "under 5": 0.32
+    },
+    "note": "shares of all paths; severity and persistence are among breaching paths (the rest never breach); runway is the lowest from year 50; the horizon censors spells that start late"
+   },
+   "done": {
+    "six": {
+     "median_year": 87.0,
+     "never": 0.004
+    },
+    "nine": {
+     "median_year": null,
+     "never": 0.576
+    }
+   },
+   "share": null,
+   "fund_pct_gdp": {
+    "50": [
+     114.03905598728855,
+     299.11197704973466,
+     918.3244535185687
+    ],
+    "100": [
+     85.33569800490575,
+     638.1556427337594,
+     2861.6463145950597
+    ],
+    "200": [
+     65.81613358390467,
+     403.0761527037524,
+     11545.317293197579
+    ],
+    "300": [
+     333.0144714278858,
+     3535.004087673281,
+     79243.94345191932
+    ]
+   },
+   "earned_return_median": {
+    "10": 0.029775212425425968,
+    "100": 0.032749714042952946,
+    "300": 0.02958668438857554
+   }
+  },
+  {
+   "label": "R 3.5%, W 0.5",
+   "R": 3.5,
+   "W": 0.5,
+   "situation": "a",
+   "council": "proactive",
+   "paths": 1000,
+   "horizon": 300,
+   "seconds": 37,
+   "axes": {
+    "horizon": 300,
+    "breach_threshold_pct_gdp": 0.01,
+    "paths_with_breach": 0.051,
+    "never_breach": 0.949,
+    "severity": {
+     "under 5": 0.011,
+     "5 to 10": 0.021,
+     "10 to 20": 0.018,
+     "20 or more": 0.001
+    },
+    "persistence": {
+     "1 to 9": 0.029,
+     "10 to 49": 0.022,
+     "50 to 99": 0.0,
+     "100 or more": 0.0
+    },
+    "runway": {
+     "30 or more": 0.319,
+     "20 to 30": 0.019,
+     "10 to 20": 0.286,
+     "5 to 10": 0.298,
+     "under 5": 0.078
+    },
+    "note": "shares of all paths; severity and persistence are among breaching paths (the rest never breach); runway is the lowest from year 50; the horizon censors spells that start late"
+   },
+   "done": {
+    "six": {
+     "median_year": 112.0,
+     "never": 0.081
+    },
+    "nine": {
+     "median_year": null,
+     "never": 0.63
+    }
+   },
+   "share": null,
+   "fund_pct_gdp": {
+    "50": [
+     116.66152701119489,
+     276.8555984898969,
+     735.939677759388
+    ],
+    "100": [
+     158.56131100878542,
+     612.9861969760675,
+     2384.5456227100985
+    ],
+    "200": [
+     37.82907620436217,
+     432.7778995724459,
+     13829.038172637784
+    ],
+    "300": [
+     29.93734493846825,
+     129.93556179257106,
+     52798.359831371716
+    ]
+   },
+   "earned_return_median": {
+    "10": 0.03477521242542597,
+    "100": 0.03774971404295295,
+    "300": 0.03458668438857554
+   }
+  },
+  {
+   "label": "R 3.5%, W 1.1",
+   "R": 3.5,
+   "W": 1.1,
+   "situation": "a",
+   "council": "proactive",
+   "paths": 1000,
+   "horizon": 300,
+   "seconds": 37,
+   "axes": {
+    "horizon": 300,
+    "breach_threshold_pct_gdp": 0.01,
+    "paths_with_breach": 0.074,
+    "never_breach": 0.926,
+    "severity": {
+     "under 5": 0.014,
+     "5 to 10": 0.025,
+     "10 to 20": 0.035,
+     "20 or more": 0.0
+    },
+    "persistence": {
+     "1 to 9": 0.037,
+     "10 to 49": 0.037,
+     "50 to 99": 0.0,
+     "100 or more": 0.0
+    },
+    "runway": {
+     "30 or more": 0.322,
+     "20 to 30": 0.021,
+     "10 to 20": 0.133,
+     "5 to 10": 0.41,
+     "under 5": 0.114
+    },
+    "note": "shares of all paths; severity and persistence are among breaching paths (the rest never breach); runway is the lowest from year 50; the horizon censors spells that start late"
+   },
+   "done": {
+    "six": {
+     "median_year": 97.0,
+     "never": 0.037
+    },
+    "nine": {
+     "median_year": null,
+     "never": 0.592
+    }
+   },
+   "share": null,
+   "fund_pct_gdp": {
+    "50": [
+     124.49046764681687,
+     312.0111467400705,
+     888.714632549169
+    ],
+    "100": [
+     130.60573034125179,
+     699.0401607348463,
+     3103.576991237621
+    ],
+    "200": [
+     41.51631471351666,
+     429.08693779496775,
+     17949.528422774136
+    ],
+    "300": [
+     36.34536426713089,
+     275.6375047948925,
+     71254.31023926681
+    ]
+   },
+   "earned_return_median": {
+    "10": 0.03477521242542597,
+    "100": 0.03774971404295295,
+    "300": 0.03458668438857554
+   }
+  },
+  {
+   "label": "R 3.5%, W 2.1",
+   "R": 3.5,
+   "W": 2.1,
+   "situation": "a",
+   "council": "proactive",
+   "paths": 1000,
+   "horizon": 300,
+   "seconds": 37,
+   "axes": {
+    "horizon": 300,
+    "breach_threshold_pct_gdp": 0.01,
+    "paths_with_breach": 0.134,
+    "never_breach": 0.866,
+    "severity": {
+     "under 5": 0.044,
+     "5 to 10": 0.048,
+     "10 to 20": 0.042,
+     "20 or more": 0.0
+    },
+    "persistence": {
+     "1 to 9": 0.088,
+     "10 to 49": 0.046,
+     "50 to 99": 0.0,
+     "100 or more": 0.0
+    },
+    "runway": {
+     "30 or more": 0.358,
+     "20 to 30": 0.031,
+     "10 to 20": 0.053,
+     "5 to 10": 0.351,
+     "under 5": 0.207
+    },
+    "note": "shares of all paths; severity and persistence are among breaching paths (the rest never breach); runway is the lowest from year 50; the horizon censors spells that start late"
+   },
+   "done": {
+    "six": {
+     "median_year": 86.0,
+     "never": 0.002
+    },
+    "nine": {
+     "median_year": 289.0,
+     "never": 0.492
+    }
+   },
+   "share": null,
+   "fund_pct_gdp": {
+    "50": [
+     129.7909989379165,
+     341.7860065070376,
+     1050.6093647997525
+    ],
+    "100": [
+     120.47878889729,
+     891.3592346567748,
+     3954.377561747494
+    ],
+    "200": [
+     67.09858264367448,
+     1023.1431468072349,
+     23322.060065775528
+    ],
+    "300": [
+     44.509887046966114,
+     667.8098601868226,
+     102115.6477679697
+    ]
+   },
+   "earned_return_median": {
+    "10": 0.03477521242542597,
+    "100": 0.03774971404295295,
+    "300": 0.03458668438857554
+   }
+  },
+  {
+   "label": "R 3.5%, W 3",
+   "R": 3.5,
+   "W": 3.0,
+   "situation": "a",
+   "council": "proactive",
+   "paths": 1000,
+   "horizon": 300,
+   "seconds": 36,
+   "axes": {
+    "horizon": 300,
+    "breach_threshold_pct_gdp": 0.01,
+    "paths_with_breach": 0.115,
+    "never_breach": 0.885,
+    "severity": {
+     "under 5": 0.031,
+     "5 to 10": 0.041,
+     "10 to 20": 0.038,
+     "20 or more": 0.005
+    },
+    "persistence": {
+     "1 to 9": 0.107,
+     "10 to 49": 0.008,
+     "50 to 99": 0.0,
+     "100 or more": 0.0
+    },
+    "runway": {
+     "30 or more": 0.405,
+     "20 to 30": 0.034,
+     "10 to 20": 0.058,
+     "5 to 10": 0.287,
+     "under 5": 0.216
+    },
+    "note": "shares of all paths; severity and persistence are among breaching paths (the rest never breach); runway is the lowest from year 50; the horizon censors spells that start late"
+   },
+   "done": {
+    "six": {
+     "median_year": 86.0,
+     "never": 0.002
+    },
+    "nine": {
+     "median_year": 224.0,
+     "never": 0.43
+    }
+   },
+   "share": null,
+   "fund_pct_gdp": {
+    "50": [
+     129.7909989379165,
+     341.7860065070376,
+     1052.4020033518286
+    ],
+    "100": [
+     120.47926341630078,
+     900.4589929048358,
+     3993.274600286685
+    ],
+    "200": [
+     84.54406049161659,
+     1286.4543635802231,
+     26370.858466843612
+    ],
+    "300": [
+     337.73404796193273,
+     5511.849278025315,
+     182744.30932169218
+    ]
+   },
+   "earned_return_median": {
+    "10": 0.03477521242542597,
+    "100": 0.03774971404295295,
+    "300": 0.03458668438857554
+   }
+  },
+  {
+   "label": "R 4%, W 0.5",
+   "R": 4.0,
+   "W": 0.5,
+   "situation": "a",
+   "council": "proactive",
+   "paths": 1000,
+   "horizon": 300,
+   "seconds": 37,
+   "axes": {
+    "horizon": 300,
+    "breach_threshold_pct_gdp": 0.01,
+    "paths_with_breach": 0.022,
+    "never_breach": 0.978,
+    "severity": {
+     "under 5": 0.006,
+     "5 to 10": 0.012,
+     "10 to 20": 0.004,
+     "20 or more": 0.0
+    },
+    "persistence": {
+     "1 to 9": 0.015,
+     "10 to 49": 0.007,
+     "50 to 99": 0.0,
+     "100 or more": 0.0
+    },
+    "runway": {
+     "30 or more": 0.601,
+     "20 to 30": 0.017,
+     "10 to 20": 0.222,
+     "5 to 10": 0.119,
+     "under 5": 0.041
+    },
+    "note": "shares of all paths; severity and persistence are among breaching paths (the rest never breach); runway is the lowest from year 50; the horizon censors spells that start late"
+   },
+   "done": {
+    "six": {
+     "median_year": 112.0,
+     "never": 0.044
+    },
+    "nine": {
+     "median_year": 270.5,
+     "never": 0.382
+    }
+   },
+   "share": null,
+   "fund_pct_gdp": {
+    "50": [
+     134.75337362530092,
+     320.530362753841,
+     862.5728682698071
+    ],
+    "100": [
+     240.3020859577946,
+     904.4628808536236,
+     3549.184870281324
+    ],
+    "200": [
+     63.06978570772285,
+     2887.955358886351,
+     37355.3990673486
+    ],
+    "300": [
+     46.29969594426308,
+     9265.697930712096,
+     287511.324211223
+    ]
+   },
+   "earned_return_median": {
+    "10": 0.03977521242542596,
+    "100": 0.04274971404295294,
+    "300": 0.03958668438857554
+   }
+  },
+  {
+   "label": "R 4%, W 1.1",
+   "R": 4.0,
+   "W": 1.1,
+   "situation": "a",
+   "council": "proactive",
+   "paths": 1000,
+   "horizon": 300,
+   "seconds": 37,
+   "axes": {
+    "horizon": 300,
+    "breach_threshold_pct_gdp": 0.01,
+    "paths_with_breach": 0.038,
+    "never_breach": 0.962,
+    "severity": {
+     "under 5": 0.01,
+     "5 to 10": 0.014,
+     "10 to 20": 0.014,
+     "20 or more": 0.0
+    },
+    "persistence": {
+     "1 to 9": 0.023,
+     "10 to 49": 0.015,
+     "50 to 99": 0.0,
+     "100 or more": 0.0
+    },
+    "runway": {
+     "30 or more": 0.543,
+     "20 to 30": 0.021,
+     "10 to 20": 0.138,
+     "5 to 10": 0.235,
+     "under 5": 0.063
+    },
+    "note": "shares of all paths; severity and persistence are among breaching paths (the rest never breach); runway is the lowest from year 50; the horizon censors spells that start late"
+   },
+   "done": {
+    "six": {
+     "median_year": 96.0,
+     "never": 0.019
+    },
+    "nine": {
+     "median_year": 236.0,
+     "never": 0.389
+    }
+   },
+   "share": null,
+   "fund_pct_gdp": {
+    "50": [
+     144.3545502700329,
+     360.40915179834644,
+     1031.7746034679183
+    ],
+    "100": [
+     211.54490332041846,
+     1019.1442916486769,
+     4491.491171242617
+    ],
+    "200": [
+     71.90668416623038,
+     2828.429260355023,
+     47092.75485026541
+    ],
+    "300": [
+     60.76071369332,
+     7760.1114845984575,
+     353818.0324442852
+    ]
+   },
+   "earned_return_median": {
+    "10": 0.03977521242542596,
+    "100": 0.04274971404295294,
+    "300": 0.03958668438857554
+   }
+  },
+  {
+   "label": "R 4%, W 2.1",
+   "R": 4.0,
+   "W": 2.1,
+   "situation": "a",
+   "council": "proactive",
+   "paths": 1000,
+   "horizon": 300,
+   "seconds": 37,
+   "axes": {
+    "horizon": 300,
+    "breach_threshold_pct_gdp": 0.01,
+    "paths_with_breach": 0.058,
+    "never_breach": 0.942,
+    "severity": {
+     "under 5": 0.012,
+     "5 to 10": 0.021,
+     "10 to 20": 0.025,
+     "20 or more": 0.0
+    },
+    "persistence": {
+     "1 to 9": 0.034,
+     "10 to 49": 0.024,
+     "50 to 99": 0.0,
+     "100 or more": 0.0
+    },
+    "runway": {
+     "30 or more": 0.561,
+     "20 to 30": 0.029,
+     "10 to 20": 0.072,
+     "5 to 10": 0.239,
+     "under 5": 0.099
+    },
+    "note": "shares of all paths; severity and persistence are among breaching paths (the rest never breach); runway is the lowest from year 50; the horizon censors spells that start late"
+   },
+   "done": {
+    "six": {
+     "median_year": 86.0,
+     "never": 0.002
+    },
+    "nine": {
+     "median_year": 209.0,
+     "never": 0.307
+    }
+   },
+   "share": null,
+   "fund_pct_gdp": {
+    "50": [
+     151.39698874655576,
+     393.20791887515225,
+     1208.882680083154
+    ],
+    "100": [
+     202.93629234156683,
+     1253.570128667634,
+     5445.03197560136
+    ],
+    "200": [
+     118.03267115412895,
+     3686.289183056898,
+     57513.69927509609
+    ],
+    "300": [
+     84.19829258246105,
+     12805.903359977743,
+     458674.3068340551
+    ]
+   },
+   "earned_return_median": {
+    "10": 0.03977521242542596,
+    "100": 0.04274971404295294,
+    "300": 0.03958668438857554
+   }
+  },
+  {
+   "label": "R 4%, W 3",
+   "R": 4.0,
+   "W": 3.0,
+   "situation": "a",
+   "council": "proactive",
+   "paths": 1000,
+   "horizon": 300,
+   "seconds": 37,
+   "axes": {
+    "horizon": 300,
+    "breach_threshold_pct_gdp": 0.01,
+    "paths_with_breach": 0.054,
+    "never_breach": 0.946,
+    "severity": {
+     "under 5": 0.018,
+     "5 to 10": 0.013,
+     "10 to 20": 0.022,
+     "20 or more": 0.001
+    },
+    "persistence": {
+     "1 to 9": 0.047,
+     "10 to 49": 0.007,
+     "50 to 99": 0.0,
+     "100 or more": 0.0
+    },
+    "runway": {
+     "30 or more": 0.582,
+     "20 to 30": 0.039,
+     "10 to 20": 0.084,
+     "5 to 10": 0.191,
+     "under 5": 0.104
+    },
+    "note": "shares of all paths; severity and persistence are among breaching paths (the rest never breach); runway is the lowest from year 50; the horizon censors spells that start late"
+   },
+   "done": {
+    "six": {
+     "median_year": 86.0,
+     "never": 0.002
+    },
+    "nine": {
+     "median_year": 207.0,
+     "never": 0.272
+    }
+   },
+   "share": null,
+   "fund_pct_gdp": {
+    "50": [
+     151.39698874655576,
+     393.20791887515225,
+     1211.3406209794666
+    ],
+    "100": [
+     202.9861530718574,
+     1263.218384765406,
+     5532.526525505538
+    ],
+    "200": [
+     140.40998663877434,
+     4153.3381921917535,
+     62883.06843684194
+    ],
+    "300": [
+     470.27931083258653,
+     20171.05375876899,
+     561964.8514036682
+    ]
+   },
+   "earned_return_median": {
+    "10": 0.03977521242542596,
+    "100": 0.04274971404295294,
+    "300": 0.03958668438857554
+   }
+  },
+  {
+   "label": "R 4.74%, W 0.5",
+   "R": 4.74,
+   "W": 0.5,
+   "situation": "a",
+   "council": "proactive",
+   "paths": 1000,
+   "horizon": 300,
+   "seconds": 37,
+   "axes": {
+    "horizon": 300,
+    "breach_threshold_pct_gdp": 0.01,
+    "paths_with_breach": 0.005,
+    "never_breach": 0.995,
+    "severity": {
+     "under 5": 0.002,
+     "5 to 10": 0.002,
+     "10 to 20": 0.001,
+     "20 or more": 0.0
+    },
+    "persistence": {
+     "1 to 9": 0.003,
+     "10 to 49": 0.002,
+     "50 to 99": 0.0,
+     "100 or more": 0.0
+    },
+    "runway": {
+     "30 or more": 0.897,
+     "20 to 30": 0.008,
+     "10 to 20": 0.072,
+     "5 to 10": 0.016,
+     "under 5": 0.007
+    },
+    "note": "shares of all paths; severity and persistence are among breaching paths (the rest never breach); runway is the lowest from year 50; the horizon censors spells that start late"
+   },
+   "done": {
+    "six": {
+     "median_year": 112.0,
+     "never": 0.007
+    },
+    "nine": {
+     "median_year": 259.0,
+     "never": 0.162
+    }
+   },
+   "share": null,
+   "fund_pct_gdp": {
+    "50": [
+     168.9235162095154,
+     401.3166721230274,
+     1087.7205706723828
+    ],
+    "100": [
+     438.8690399288861,
+     1621.467877850746,
+     6332.483141861719
+    ],
+    "200": [
+     1065.3339122626983,
+     16333.701710009193,
+     150050.63209360285
+    ],
+    "300": [
+     2416.514214330088,
+     183846.4618736838,
+     2639437.410285772
+    ]
+   },
+   "earned_return_median": {
+    "10": 0.047175212425425966,
+    "100": 0.050149714042952945,
+    "300": 0.04698668438857554
+   }
+  },
+  {
+   "label": "R 4.74%, W 1.1",
+   "R": 4.74,
+   "W": 1.1,
+   "situation": "a",
+   "council": "proactive",
+   "paths": 1000,
+   "horizon": 300,
+   "seconds": 37,
+   "axes": {
+    "horizon": 300,
+    "breach_threshold_pct_gdp": 0.01,
+    "paths_with_breach": 0.008,
+    "never_breach": 0.992,
+    "severity": {
+     "under 5": 0.002,
+     "5 to 10": 0.002,
+     "10 to 20": 0.004,
+     "20 or more": 0.0
+    },
+    "persistence": {
+     "1 to 9": 0.005,
+     "10 to 49": 0.003,
+     "50 to 99": 0.0,
+     "100 or more": 0.0
+    },
+    "runway": {
+     "30 or more": 0.829,
+     "20 to 30": 0.014,
+     "10 to 20": 0.087,
+     "5 to 10": 0.059,
+     "under 5": 0.011
+    },
+    "note": "shares of all paths; severity and persistence are among breaching paths (the rest never breach); runway is the lowest from year 50; the horizon censors spells that start late"
+   },
+   "done": {
+    "six": {
+     "median_year": 96.0,
+     "never": 0.008
+    },
+    "nine": {
+     "median_year": 226.0,
+     "never": 0.147
+    }
+   },
+   "share": null,
+   "fund_pct_gdp": {
+    "50": [
+     180.13317555083992,
+     450.8316664781011,
+     1293.8262803290227
+    ],
+    "100": [
+     411.5786969113562,
+     1819.5277678114364,
+     7756.663005477671
+    ],
+    "200": [
+     411.6667908948127,
+     16976.366915742045,
+     177392.61500434394
+    ],
+    "300": [
+     360.7839052535442,
+     190712.3803729953,
+     3078316.6671645693
+    ]
+   },
+   "earned_return_median": {
+    "10": 0.047175212425425966,
+    "100": 0.050149714042952945,
+    "300": 0.04698668438857554
+   }
+  },
+  {
+   "label": "R 4.74%, W 2.1",
+   "R": 4.74,
+   "W": 2.1,
+   "situation": "a",
+   "council": "proactive",
+   "paths": 1000,
+   "horizon": 300,
+   "seconds": 37,
+   "axes": {
+    "horizon": 300,
+    "breach_threshold_pct_gdp": 0.01,
+    "paths_with_breach": 0.014,
+    "never_breach": 0.986,
+    "severity": {
+     "under 5": 0.005,
+     "5 to 10": 0.004,
+     "10 to 20": 0.004,
+     "20 or more": 0.001
+    },
+    "persistence": {
+     "1 to 9": 0.01,
+     "10 to 49": 0.004,
+     "50 to 99": 0.0,
+     "100 or more": 0.0
+    },
+    "runway": {
+     "30 or more": 0.82,
+     "20 to 30": 0.029,
+     "10 to 20": 0.047,
+     "5 to 10": 0.078,
+     "under 5": 0.026
+    },
+    "note": "shares of all paths; severity and persistence are among breaching paths (the rest never breach); runway is the lowest from year 50; the horizon censors spells that start late"
+   },
+   "done": {
+    "six": {
+     "median_year": 86.0,
+     "never": 0.001
+    },
+    "nine": {
+     "median_year": 204.5,
+     "never": 0.112
+    }
+   },
+   "share": null,
+   "fund_pct_gdp": {
+    "50": [
+     188.54196412499078,
+     488.50726107829314,
+     1488.1739207665132
+    ],
+    "100": [
+     418.1577002310777,
+     2162.694001766954,
+     9301.406113935567
+    ],
+    "200": [
+     644.9251188596278,
+     20570.780279978724,
+     216437.21780531196
+    ],
+    "300": [
+     1270.4039897558378,
+     231073.94647646137,
+     3801668.10535269
+    ]
+   },
+   "earned_return_median": {
+    "10": 0.047175212425425966,
+    "100": 0.050149714042952945,
+    "300": 0.04698668438857554
+   }
+  },
+  {
+   "label": "R 4.74%, W 3",
+   "R": 4.74,
+   "W": 3.0,
+   "situation": "a",
+   "council": "proactive",
+   "paths": 1000,
+   "horizon": 300,
+   "seconds": 37,
+   "axes": {
+    "horizon": 300,
+    "breach_threshold_pct_gdp": 0.01,
+    "paths_with_breach": 0.017,
+    "never_breach": 0.983,
+    "severity": {
+     "under 5": 0.009,
+     "5 to 10": 0.004,
+     "10 to 20": 0.003,
+     "20 or more": 0.001
+    },
+    "persistence": {
+     "1 to 9": 0.015,
+     "10 to 49": 0.002,
+     "50 to 99": 0.0,
+     "100 or more": 0.0
+    },
+    "runway": {
+     "30 or more": 0.825,
+     "20 to 30": 0.026,
+     "10 to 20": 0.05,
+     "5 to 10": 0.068,
+     "under 5": 0.031
+    },
+    "note": "shares of all paths; severity and persistence are among breaching paths (the rest never breach); runway is the lowest from year 50; the horizon censors spells that start late"
+   },
+   "done": {
+    "six": {
+     "median_year": 85.0,
+     "never": 0.001
+    },
+    "nine": {
+     "median_year": 203.0,
+     "never": 0.106
+    }
+   },
+   "share": null,
+   "fund_pct_gdp": {
+    "50": [
+     188.54196412499078,
+     488.50726107829314,
+     1490.7026536910687
+    ],
+    "100": [
+     418.2061859051866,
+     2172.3863535902137,
+     9346.734596557078
+    ],
+    "200": [
+     685.9147390648229,
+     20962.279569748738,
+     224517.726823819
+    ],
+    "300": [
+     2321.3085146023,
+     243959.358245909,
+     4003168.9305232153
+    ]
+   },
+   "earned_return_median": {
+    "10": 0.047175212425425966,
+    "100": 0.050149714042952945,
+    "300": 0.04698668438857554
+   }
+  },
+  {
+   "label": "R 5.5%, W 0.5",
+   "R": 5.5,
+   "W": 0.5,
+   "situation": "a",
+   "council": "proactive",
+   "paths": 1000,
+   "horizon": 300,
+   "seconds": 37,
+   "axes": {
+    "horizon": 300,
+    "breach_threshold_pct_gdp": 0.01,
+    "paths_with_breach": 0.0,
+    "never_breach": 1.0,
+    "severity": {
+     "under 5": 0.0,
+     "5 to 10": 0.0,
+     "10 to 20": 0.0,
+     "20 or more": 0.0
+    },
+    "persistence": {
+     "1 to 9": 0.0,
+     "10 to 49": 0.0,
+     "50 to 99": 0.0,
+     "100 or more": 0.0
+    },
+    "runway": {
+     "30 or more": 0.991,
+     "20 to 30": 0.003,
+     "10 to 20": 0.006,
+     "5 to 10": 0.0,
+     "under 5": 0.0
+    },
+    "note": "shares of all paths; severity and persistence are among breaching paths (the rest never breach); runway is the lowest from year 50; the horizon censors spells that start late"
+   },
+   "done": {
+    "six": {
+     "median_year": 111.0,
+     "never": 0.001
+    },
+    "nine": {
+     "median_year": 258.0,
+     "never": 0.102
+    }
+   },
+   "share": null,
+   "fund_pct_gdp": {
+    "50": [
+     213.42997178477844,
+     505.5364752380043,
+     1395.9272350449692
+    ],
+    "100": [
+     789.384020253936,
+     2966.46518998172,
+     11517.986216570744
+    ],
+    "200": [
+     9999.144477118578,
+     72515.33839886368,
+     601856.2037870858
+    ],
+    "300": [
+     161793.3765878082,
+     1826421.614168151,
+     22148604.757358316
+    ]
+   },
+   "earned_return_median": {
+    "10": 0.05477521242542596,
+    "100": 0.05774971404295294,
+    "300": 0.054586684388575536
+   }
+  },
+  {
+   "label": "R 5.5%, W 1.1",
+   "R": 5.5,
+   "W": 1.1,
+   "situation": "a",
+   "council": "proactive",
+   "paths": 1000,
+   "horizon": 300,
+   "seconds": 37,
+   "axes": {
+    "horizon": 300,
+    "breach_threshold_pct_gdp": 0.01,
+    "paths_with_breach": 0.001,
+    "never_breach": 0.999,
+    "severity": {
+     "under 5": 0.0,
+     "5 to 10": 0.0,
+     "10 to 20": 0.001,
+     "20 or more": 0.0
+    },
+    "persistence": {
+     "1 to 9": 0.0,
+     "10 to 49": 0.001,
+     "50 to 99": 0.0,
+     "100 or more": 0.0
+    },
+    "runway": {
+     "30 or more": 0.965,
+     "20 to 30": 0.005,
+     "10 to 20": 0.016,
+     "5 to 10": 0.013,
+     "under 5": 0.001
+    },
+    "note": "shares of all paths; severity and persistence are among breaching paths (the rest never breach); runway is the lowest from year 50; the horizon censors spells that start late"
+   },
+   "done": {
+    "six": {
+     "median_year": 95.0,
+     "never": 0.0
+    },
+    "nine": {
+     "median_year": 225.0,
+     "never": 0.031
+    }
+   },
+   "share": null,
+   "fund_pct_gdp": {
+    "50": [
+     230.30242095808094,
+     567.3377539439402,
+     1635.4624946624042
+    ],
+    "100": [
+     792.9951228777363,
+     3289.3150828291,
+     13717.899455247752
+    ],
+    "200": [
+     8939.052541778334,
+     78614.91594076424,
+     692563.0500929657
+    ],
+    "300": [
+     122550.05551179854,
+     1985539.0862988706,
+     25678667.71322758
+    ]
+   },
+   "earned_return_median": {
+    "10": 0.05477521242542596,
+    "100": 0.05774971404295294,
+    "300": 0.054586684388575536
+   }
+  },
+  {
+   "label": "R 5.5%, W 2.1",
+   "R": 5.5,
+   "W": 2.1,
+   "situation": "a",
+   "council": "proactive",
+   "paths": 1000,
+   "horizon": 300,
+   "seconds": 36,
+   "axes": {
+    "horizon": 300,
+    "breach_threshold_pct_gdp": 0.01,
+    "paths_with_breach": 0.003,
+    "never_breach": 0.997,
+    "severity": {
+     "under 5": 0.0,
+     "5 to 10": 0.001,
+     "10 to 20": 0.001,
+     "20 or more": 0.001
+    },
+    "persistence": {
+     "1 to 9": 0.001,
+     "10 to 49": 0.002,
+     "50 to 99": 0.0,
+     "100 or more": 0.0
+    },
+    "runway": {
+     "30 or more": 0.95,
+     "20 to 30": 0.009,
+     "10 to 20": 0.025,
+     "5 to 10": 0.011,
+     "under 5": 0.005
+    },
+    "note": "shares of all paths; severity and persistence are among breaching paths (the rest never breach); runway is the lowest from year 50; the horizon censors spells that start late"
+   },
+   "done": {
+    "six": {
+     "median_year": 85.0,
+     "never": 0.0
+    },
+    "nine": {
+     "median_year": 204.0,
+     "never": 0.029
+    }
+   },
+   "share": null,
+   "fund_pct_gdp": {
+    "50": [
+     238.0612118084571,
+     614.8833362099567,
+     1838.0448892211227
+    ],
+    "100": [
+     815.2130849418104,
+     3743.5486097067896,
+     16057.743651306295
+    ],
+    "200": [
+     8889.203861198806,
+     90050.63928934642,
+     815986.5442943748
+    ],
+    "300": [
+     111036.02774377877,
+     2281554.967539546,
+     29822270.50418699
+    ]
+   },
+   "earned_return_median": {
+    "10": 0.05477521242542596,
+    "100": 0.05774971404295294,
+    "300": 0.054586684388575536
+   }
+  },
+  {
+   "label": "R 5.5%, W 3",
+   "R": 5.5,
+   "W": 3.0,
+   "situation": "a",
+   "council": "proactive",
+   "paths": 1000,
+   "horizon": 300,
+   "seconds": 35,
+   "axes": {
+    "horizon": 300,
+    "breach_threshold_pct_gdp": 0.01,
+    "paths_with_breach": 0.004,
+    "never_breach": 0.996,
+    "severity": {
+     "under 5": 0.0,
+     "5 to 10": 0.002,
+     "10 to 20": 0.001,
+     "20 or more": 0.001
+    },
+    "persistence": {
+     "1 to 9": 0.002,
+     "10 to 49": 0.002,
+     "50 to 99": 0.0,
+     "100 or more": 0.0
+    },
+    "runway": {
+     "30 or more": 0.95,
+     "20 to 30": 0.008,
+     "10 to 20": 0.025,
+     "5 to 10": 0.012,
+     "under 5": 0.005
+    },
+    "note": "shares of all paths; severity and persistence are among breaching paths (the rest never breach); runway is the lowest from year 50; the horizon censors spells that start late"
+   },
+   "done": {
+    "six": {
+     "median_year": 85.0,
+     "never": 0.0
+    },
+    "nine": {
+     "median_year": 202.0,
+     "never": 0.027
+    }
+   },
+   "share": null,
+   "fund_pct_gdp": {
+    "50": [
+     238.0612118084571,
+     614.8833362099567,
+     1840.5386506617426
+    ],
+    "100": [
+     815.2130849418104,
+     3754.792163876241,
+     16170.393629376682
+    ],
+    "200": [
+     8964.343561404032,
+     91058.09412538564,
+     828305.7206877318
+    ],
+    "300": [
+     112337.58228259685,
+     2317289.470660965,
+     30246962.910537317
+    ]
+   },
+   "earned_return_median": {
+    "10": 0.05477521242542596,
+    "100": 0.05774971404295294,
+    "300": 0.054586684388575536
+   }
+  }
+ ]
+}
