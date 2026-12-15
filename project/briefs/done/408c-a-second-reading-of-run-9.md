@@ -1,6 +1,6 @@
 # 408: A second reading of run 9: what the data already says
 
-- **Status:** ready; assigned to agent 2 (author, 2026-12-14), Automated mode; waits only on its Needs line
+- **Status:** done; PR 234 merged and retired 2026-12-15
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1

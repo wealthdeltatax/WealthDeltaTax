@@ -264,28 +264,27 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "408c (A second reading of run 9), then 409c" },
-    { id: "3", name: "Agent 3", note: "" },
-    { id: "4", name: "Agent 4", note: "" },
+    { id: "2", name: "Agent 2", note: "" },
+    { id: "3", name: "Agent 3", note: "409c (What limits the nine)" },
+    { id: "4", name: "Agent 4", note: "419c (Why an assumed productivity gain lowers th…)" },
     { id: "5", name: "Agent 5", note: "414w (The findings digest refreshed after 399c,…)" },
-    { id: "6", name: "Agent 6", note: "" },
+    { id: "6", name: "Agent 6", note: "420c (Split the waterfall loop into per-module h…)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "" },
-    { id: "G", name: "Held", note: "419c (Why an assumed productivity gain lowers th…), then 420c, 415c, 416r, 417c, 418c" }
+    { id: "G", name: "Held", note: "415c (Run 10), then 416r, 417c, 418c" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-    { id: "408c", lane: "2", at: 0, len: 1, st: "ready", t: "A second reading of run 9: what the data already says", needs: [], why: "The author thinks run 9 is not fully explored.", files: "results/headline-second-reading/ (new): scripts, report.md.…" },
-    { id: "409c", lane: "2", at: 0, len: 3, st: "ready", t: "What limits the nine: the early-years decomposition and a two-phase council", needs: [{ id: "408c" }], why: "Under the proactive council the breach ends but the nine is slow (a 178 years at x 20, 270 at x 30; b about 100).", files: "results/limits-of-the-nine/ (new); the council rule in model…" },
-    { id: "414w", lane: "5", at: 0, len: 1, st: "ready", t: "The findings digest refreshed after 399c, 400c and the second reading", needs: [{ id: "408c" }, { id: "409c" }], why: "Bring the digest of what the model says up to date after the instruments and the search finish, so the author reads one page and not the runs.", files: "results/findings-digest.md." },
-    { id: "415c", lane: "G", at: 0, len: 2, st: "hold", t: "Run 10 (provisional): a viability map", needs: [{ id: "408c" }, { id: "409c" }, { id: "414w" }], why: "One full run of the viability map, on the levers and findings of the briefs before it.", files: "results/headline/ pattern (new results/run10/); a workflow c…" },
+    { id: "409c", lane: "3", at: 0, len: 3, st: "ready", t: "What limits the nine: the early-years decomposition and a two-phase council", needs: [], why: "Under the proactive council the breach ends but the nine is slow (a 178 years at x 20, 270 at x 30; b about 100).", files: "results/limits-of-the-nine/ (new); the council rule in model…" },
+    { id: "414w", lane: "5", at: 0, len: 1, st: "ready", t: "The findings digest refreshed after 399c, 400c and the second reading", needs: [{ id: "409c" }], why: "Bring the digest of what the model says up to date after the instruments and the search finish, so the author reads one page and not the runs.", files: "results/findings-digest.md." },
+    { id: "415c", lane: "G", at: 0, len: 2, st: "hold", t: "Run 10 (provisional): a viability map", needs: [{ id: "409c" }, { id: "414w" }], why: "One full run of the viability map, on the levers and findings of the briefs before it.", files: "results/headline/ pattern (new results/run10/); a workflow c…" },
     { id: "416r", lane: "G", at: 0, len: 4, st: "unassigned", t: "Source confirmation: every cited fact checked against its source, and failures made obvious", needs: [{ id: "415c" }], why: "AI agents hallucinate facts and sometimes cite sources they did not read.", files: "research/source-check/ (new: ledger, scripts, snapshots, rep…" },
     { id: "417c", lane: "G", at: 0, len: 4, st: "unassigned", t: "The spirit of the WDT in the author's plain English, compared with the code", needs: [{ id: "416r" }], why: "Find where the code does not do what the author means.", files: "project/audit/spirit/ (new: statement, claims, comparison, f…" },
     { id: "418c", lane: "G", at: 0, len: 3, st: "unassigned", t: "What each brief instructed and reported done, against the code as it stands", needs: [{ id: "416r" }], why: "Over 390 briefs have changed the model, each written by one agent and built by another.", files: "project/audit/briefs/ (new: chain, one findings file per par…" },
-    { id: "419c", lane: "G", at: 0, len: 1, st: "unassigned", t: "Why an assumed productivity gain lowers the fund", needs: [], why: "411c found that an assumed productivity gain (levy case in a: breach 22.7% none, 23.7% at 2%, 25.7% at 10%) lowers the fund at year 100 and does not help the failure axes.", files: "A new results/productivity-trace/ driver and report.md; its…" },
-    { id: "420c", lane: "G", at: 0, len: 2, st: "unassigned", t: "Split the waterfall loop into per-module hooks", needs: [], why: "Every lever that touches the year loop adds lines to `core/waterfall.py` (four PRs merged together took it past its budget, 376 against 375).", files: "model/model_v3/core/waterfall.py and the lever modules (core…" }
+    { id: "419c", lane: "4", at: 0, len: 1, st: "ready", t: "Why an assumed productivity gain lowers the fund", needs: [], why: "411c found that an assumed productivity gain (levy case in a: breach 22.7% none, 23.7% at 2%, 25.7% at 10%) lowers the fund at year 100 and does not help the failure axes.", files: "A new results/productivity-trace/ driver and report.md; its…" },
+    { id: "420c", lane: "6", at: 0, len: 2, st: "ready", t: "Split the waterfall loop into per-module hooks", needs: [], why: "Every lever that touches the year loop adds lines to `core/waterfall.py` (four PRs merged together took it past its budget, 376 against 375).", files: "model/model_v3/core/waterfall.py and the lever modules (core…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });

@@ -1,7 +1,7 @@
 # 420: Split the waterfall loop into per-module hooks
 
-- **Status:** unassigned (ready to go; no agent yet)
-- **Agent:** none
+- **Status:** ready; assigned to agent 6 (author, 2026-12-15), Automated mode; waits only on its Needs line
+- **Agent:** 6
 - **Needs:** none
 - **Length:** 1
 - **Asks:** none

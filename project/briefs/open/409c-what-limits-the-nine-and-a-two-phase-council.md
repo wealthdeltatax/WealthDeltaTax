@@ -1,8 +1,8 @@
 # 409: What limits the nine: the early-years decomposition and a two-phase council
 
-- **Status:** ready; assigned to agent 2 (author, 2026-12-14), Automated mode; waits only on its Needs line
-- **Agent:** 2
-- **Needs:** 408c
+- **Status:** ready; assigned to agent 3 (author, 2026-12-15), Automated mode; waits only on its Needs line
+- **Agent:** 3
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-14
