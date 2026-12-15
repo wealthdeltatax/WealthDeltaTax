@@ -493,4 +493,9 @@ Entry format, newest at the bottom:
 - Suggested lane: c
 - Status: open
 
-- (code, 410c, 2026-12-15) The 268c stored counts (political 236 / 193) no longer reproduce on main: 312c to 407c changed the base cell, now political 212 and fund 2 in a, 184 and 0 in b (1,000 paths, horizon 100, own cost, constant levy; identical on `main` and on the 410c branch, so not caused by it). Every study that gates on `same_as_268c` needs `--no-expect-reproduction` until the stored counts are re-pinned. Suggest a brief to re-pin them with the author's word.
+### The 268c stored counts no longer reproduce on main
+- Found by: code / 410c S3, 2026-12-15
+- Where: the base cell of `results/effects-stage-one/run.py` `checks` (political 236 / 193, fund 2 / 0 stored)
+- Problem: main now gives political 212 and fund 2 in a, 184 and 0 in b (1,000 paths, horizon 100, own cost, constant levy), identical on `main` and on the 410c branch, so changes between 321c and 407c moved the base. A study that gates on `same_as_268c` stops unless run with `--no-expect-reproduction`.
+- Suggested lane: c (re-pin on the author's word)
+- Status: open
