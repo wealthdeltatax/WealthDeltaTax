@@ -3,7 +3,7 @@ import csv, json, sys
 
 out = sys.argv[1]
 rd = lambda n: list(csv.DictReader(open(f'{out}/{n}.csv')))
-fac, bands, years, lines = rd('factors'), rd('bands'), rd('years'), rd('lines')
+fac, bands, years, lines, routes = rd('factors'), rd('bands'), rd('years'), rd('lines'), rd('routes')
 meta = json.load(open(f'{out}/meta.json'))
 f = lambda v, d=3: f'{float(v):.{d}f}'
 BASE = {'p10': 'none', 'p10_full_pass': 'none', 'p10_flat': 'none_flat'}
@@ -39,4 +39,18 @@ for m in ('payers', 'wealth_per_payer', 'delta_per_payer', 'receipts'):
     L += table(f'By year, {m}: ratio to the base cell', ['year'] + list(BASE), rows)
 L += table('The fixed lines (the largest by receipts in none, window mean): wealth per adult, million GBP, then taxed delta and receipts per adult, then ratio to base', ['line', 'band', 'cell', 'wealth', 'headroom', 'delta', 'receipts', 'wealth ratio', 'delta ratio', 'receipts ratio'],
            [[r['line'], r['band'], r['cell'], f(r['wealth'], 4), f(r['headroom'], 4), f(r['delta'], 5), f(r['receipts'], 5), f(r['wealth_ratio'], 4), f(r['delta_ratio'], 4), f(r['receipts_ratio'], 4)] for r in lines])
+rv = {(r['cell'], r['key']): float(r['value']) for r in routes}
+rk = sorted({k.split('_', 1)[0] if not k.startswith('d_') else 'd_' + k.split('_')[1] for _, k in rv})
+rts = sorted({k[2:].split('_')[0] if k.startswith('d_') else k.split('_')[0] for _, k in rv})
+for pre in ('', 'd_'):
+    rows = []
+    for r_ in rts:
+        a = {c: rv.get((c, f'{pre}{r_}_assessed'), 0.0) for c in cells}
+        p_ = {c: rv.get((c, f'{pre}{r_}_paid'), 0.0) for c in cells}
+        if not any(a.values()):
+            continue
+        rows.append([r_, 'assessed'] + [f(a[c], 2) for c in cells] + [f(a[c] / a[BASE[c]], 4) for c in BASE])
+        rows.append([r_, 'paid'] + [f(p_[c], 2) for c in cells] + [f(p_[c] / p_[BASE[c]], 4) if p_[BASE[c]] else 'nan' for c in BASE])
+        rows.append([r_, 'paid / assessed'] + [f(p_[c] / a[c], 4) if a[c] else 'nan' for c in cells] + [f((p_[c] / a[c]) / (p_[BASE[c]] / a[BASE[c]]), 4) if a[c] and a[BASE[c]] and p_[BASE[c]] else 'nan' for c in BASE])
+    L += table(('By route, in life (the year\'s assessment)' if not pre else 'By route, at a death') + ': billions a year, window mean; the last columns are the ratio to the base cell', ['route', 'what'] + list(cells) + [f'{c} ratio' for c in BASE], rows)
 open(f'{out}/tables.md', 'w').write('\n'.join(L) + '\n')

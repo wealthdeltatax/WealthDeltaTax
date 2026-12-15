@@ -1,7 +1,7 @@
 """421c: why the WDT receipts barely follow the asset index (brief 421c; follows 419c, results/productivity-trace/). READ-ONLY on the model: the 419c cells (288c's `cell()` and `run_cell()`, situation a, levy coupled to retirement, holder settings central, x 10, N1,
 end threshold GBP 150k, 1,000 paths, seed 20261118): none, p10 (productivity 10%, capital share 0.4, asset pass 0.5), p10_full_pass (capital share 1, asset pass 1), and the payment threshold held in pounds (`none_flat`, `p10_flat`).
 It keeps what revenue.run_lines returns (payers, wbase, wtau, wgain, tax, refund, the death lines) and the burden Tap's per-line record (start-of-year wealth, the delta assessed, the net), and writes, over years 91 to 100:
-factors.csv (the receipts as nine factors, chain.py), bands.csv (by wealth band: payers, wealth, wealth above the threshold, the delta taxed, receipts), years.csv (the same totals year by year), lines.csv (the largest lines by receipts in none, in every cell).
+factors.csv (the receipts as nine factors, chain.py), bands.csv (by wealth band: payers, wealth, wealth above the threshold, the delta taxed, receipts), years.csv (the same totals year by year), lines.csv (the largest lines by receipts in none, in every cell), routes.csv (by route of the kernel: the tax assessed, paid, deferred, refunds assessed and made; in life and at a death).
 Early check (419c): the receipts ratios must be 1.033 (p10), 1.029 (p10_full_pass) and 0.993 (p10_flat over none_flat), else the run stops after writing its files.
 Actions only (but --smoke: 20 paths, 150 years): NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/receipts-trace/run.py --workers N --out out [--smoke]   (by hand: PYTHONPATH=model, no -I)"""
 import sys, os, csv, json, time, argparse, importlib.util
@@ -52,6 +52,55 @@ def _tapped(*a, **k):
 
 
 _rv.run_lines = _tapped
+_bd, _K = sys.modules['model_v3.core.burden'], sys.modules['model_v3.core.kernel']
+_Tap, _route_tax, _step_death = _bd.Tap, _K._route_tax, _K.step_death
+DEATH, PEND = [False], {}
+
+
+def _agg(x, tap):
+    """(P,) billions: a per-line array of one call, weighted by the lines' share of adults over the phases the call holds."""
+    k, L = tap.k, len(tap.base.labels)
+    x = np.asarray(x, float) + np.zeros(tap.P * L * (1 if x.shape[0] == tap.P * L else k))
+    kk = x.shape[0] // (tap.P * L)
+    w = np.tile(tap.base.weights / k, kk) * tap.base.adults_k.sum()
+    return (w[None, :] * x.reshape(kk, tap.P, L).transpose(0, 2, 1).reshape(kk * L, tap.P).T).sum(axis=1) if kk == 1 or True else None
+
+
+def _spy_route(book, fl, r, Lr):
+    c0, i0 = np.asarray(fl.credited.get(r, 0.0), float) * np.ones(book.n), fl.income.copy()
+    _route_tax(book, fl, r, Lr)
+    d = np.asarray(fl.credited.get(r, 0.0), float) * np.ones(book.n) - c0 + (fl.income - i0)     # credited pounds paid (+) or refunded (-) by route r this call; income mode adds the income paid
+    tap = SPY[-1]
+    pre = 'd_' if DEATH[0] else ''
+    for key, v in ((f'{pre}{r}_assessed', np.maximum(Lr, 0.0)), (f'{pre}{r}_paid', np.maximum(d, 0.0)), (f'{pre}{r}_refund_assessed', np.maximum(-Lr, 0.0)), (f'{pre}{r}_refunded', np.maximum(-d, 0.0))):
+        PEND[key] = PEND.get(key, 0.0) + _agg(v, tap)
+
+
+def _spy_death(*a, **k):
+    DEATH[0] = True
+    try:
+        return _step_death(*a, **k)
+    finally:
+        DEATH[0] = False
+
+
+SPY = []
+
+
+class Spy(_Tap):
+    def __init__(self, *a, **k):
+        super().__init__(*a, **k)
+        self.routes = {}
+        SPY.append(self)
+
+    def year(self, i, t, w0, tax):
+        super().year(i, t, w0, tax)
+        for key, v in PEND.items():
+            self.routes.setdefault(key, np.zeros((self.w0.shape[0], self.P)))[t - 1] += v
+        PEND.clear()
+
+
+_bd.Tap, _K._route_tax, _K.step_death = Spy, _spy_route, _spy_death
 hr.lt.theta_for, hr.lt.levy_cfg = theta_for, lambda spec: {**_cfg(spec), 'couple': ('corporation_tax', 'business_rates')}
 P10 = dict(effect_productivity_pct=10.0, effect_capital_share=0.4, effect_asset_pass=0.5)
 CELLS = [dict(name='none', eff={}), dict(name='p10', eff=P10), dict(name='p10_full_pass', eff=dict(effect_productivity_pct=10.0, effect_capital_share=1.0, effect_asset_pass=1.0)),
@@ -100,7 +149,7 @@ def line_means(tap, base, yy, flat, years):
 
 def run(c):
     t0 = time.time()
-    FLAT['on'], CAP[:] = bool(c.get('flat')), []
+    FLAT['on'], CAP[:], SPY[:] = bool(c.get('flat')), [], []
     raw, hk, ctx0, th2, x = hr.run_cell(hr.cell('a', eff=c['eff']), SEED, 0, N)
     run_d, tap, base = CAP[-1]
     assert tap is not None, 'the legacy arm has no Tap: the cell must run the household arm'
@@ -117,8 +166,9 @@ def run(c):
                 payers_tap_vs_run=abs(b['overall']['payers'] / f['payers'] - 1.0))
     ybyy = {y: line_sums(tap, base, yy, bool(c.get('flat')), (y,))['overall'] for y in YEARS if y <= tap.w0.shape[0]}
     lm = line_means(tap, base, yy, bool(c.get('flat')), yrs)
+    rt = {k: float(v[LO - 1:HI].mean()) for k, v in tap.routes.items()}                   # route by route, mean over years 91 to 100 and paths, billions: assessed, paid, refund assessed, refunded (d_: at a death)
     print('done', c['name'], f"{time.time() - t0:.0f} s receipts {f['receipts']:.4f}", {k: f'{v:.1e}' for k, v in errs.items()}, flush=True)
-    return dict(f={**f, **lien}, b=b, y=ybyy, lm=lm, errs=errs, labels=list(base.labels), band=list(base.band), pounds=pounds_wdt)
+    return dict(f={**f, **lien}, b=b, y=ybyy, lm=lm, errs=errs, labels=list(base.labels), band=list(base.band), pounds=pounds_wdt, rt=rt)
 
 
 def write(path, rows):
@@ -141,6 +191,8 @@ def main():
     write(f'{ARGS.out}/factors.csv', [dict(cell=n, **{k: v for k, v in r['f'].items()}) for n, r in res.items()])
     write(f'{ARGS.out}/bands.csv', [dict(cell=n, band=g, **a, **per_payer(a)) for n, r in res.items() for g, a in r['b'].items()])
     write(f'{ARGS.out}/years.csv', [dict(cell=n, year=y, **{k: a[k] for k in ('payers', 'wealth', 'delta', 'receipts')}, wealth_per_payer=per_payer(a)['wealth_per_payer'], delta_per_payer=per_payer(a)['delta_per_payer']) for n, r in res.items() for y, a in r['y'].items()])
+    keys = sorted({k for r in res.values() for k in r['rt']})
+    write(f'{ARGS.out}/routes.csv', [dict(cell=n, key=k, value=r['rt'].get(k, 0.0)) for n, r in res.items() for k in keys])
     top = np.argsort(-res['none']['lm']['receipts'])[:NLINES]                                    # the same lines in every cell: the largest by receipts per adult in none
     lines = []
     for n, r in res.items():
