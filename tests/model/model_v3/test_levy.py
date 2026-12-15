@@ -149,8 +149,8 @@ def test_P2_ramp_hand_case_min_t_over_P_on_every_line():
 
 
 def test_P3_refusals():
-    with pytest.raises(ValueError, match='not built'):
-        lv.setting(_lv(levy_phase='with_retirement'))
+    with pytest.raises(ValueError, match='effect_debt_pct'):
+        lv.setting(_lv(levy_phase='with_retirement', effect_debt_pct=0.3))
     with pytest.raises(ValueError):
         lv.setting({'corporate_levy': 'constant', 'axes': AXP, 'levy_phase': 'ramp', 'levy_phase_years': 10})
     for bad in ({'levy_phase': 'slow'}, {'levy_phase': 'ramp', 'levy_phase_years': -1}, {'levy_phase': 'ramp', 'levy_phase_years': 2.5}):

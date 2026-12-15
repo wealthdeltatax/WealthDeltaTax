@@ -46,3 +46,4 @@ levers.rate_control,unranked,,"399c built it; its study (results/multi-instrumen
 levers.fund_base_elasticity,unranked,,"413c: a scenario value for the fund's share of an external asset base, off by default; to be swept in 413c S3",,model-specs/returns-method.md
 levers.fund_base_gdp,unranked,,"413c: a scenario value for the fund's share of an external asset base, off by default; to be swept in 413c S3",,model-specs/returns-method.md
 levers.fund_base_growth,unranked,,"413c: a scenario value for the fund's share of an external asset base, off by default; to be swept in 413c S3",,model-specs/returns-method.md
+levers.levy_phase_lines,unranked,,411c held it at corporation tax and business rates; no read varies it,,"411c cells with the lines set to corporation tax alone and to business rates alone, a and b: 4 cells of 1000 paths, about 4 weight"

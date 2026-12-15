@@ -429,6 +429,7 @@ levers.schedule_family,lever,prose in 4. Judgement constants,logistic_ln,,,,mode
 levers.threshold_basis,lever,prose in 4. Judgement constants,median house price per adult,,,,model-specs/lever-register.md,lever-register: ,,not evidenced,,prose in 4. Judgement constants,lever-register 4. Judgement constants,,"Which series defines the median house price per adult behind the threshold, and from which source id?"
 levers.threshold_path.path,lever,,fixed,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
 levers.fund_cap_gdp,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
+levers.levy_phase_lines,lever,,"[""corporation_tax"", ""business_rates""]",,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
 levers.rate_control,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
 levers.return_size_base,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
 levers.return_size_effect,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,

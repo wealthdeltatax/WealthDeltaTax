@@ -285,6 +285,11 @@ class Replacement:
         w = self.pct[idx]
         return rsum(self.PHI[:, idx, :] * w[None, :, None], axis=1) / w.sum()
 
+    def retired(self, names):
+        """411c: (P,) the share of the original receipts of `names` retired as `phi` stands (base-receipts weights)."""
+        idx = [self.names.index(k) for k in names]
+        return rsum(self.phi[idx] * self.pct[idx, None]) / self.pct[idx].sum()
+
     def time(self, q, group=None):
         """T_G(q) (P,): first year Phi_G >= q, 0 never within the horizon (the stated marker)."""
         hit = self.phi_group(group) >= q - TOL
