@@ -1,0 +1,15 @@
+sit,x,breach %,first year 5% of paths in breach at once,first year 25% in breach at once,first year 50% in breach at once,"first breach year, p10 of all paths","first breach year, median of all paths"
+a,5,1.43,,,,,
+a,10,15.83,160,,,193,
+a,20,62.81,78,100,144,84,136
+a,30,83,57,69,84,60,83
+a,40,91.39,45,55,66,48,64
+a,50,95.36,38,45,54,40,52
+a,70,97.73,33,39,45,35,45
+b,5,0.34,,,,,
+b,10,0.99,,,,,
+b,20,41.03,82,,,89,
+b,30,69.41,57,72,,61,90
+b,40,83.65,46,55,67,48,65
+b,50,91.04,39,45,54,41,52
+b,70,94.86,34,40,45,36,45

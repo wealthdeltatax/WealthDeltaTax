@@ -116,3 +116,18 @@ def decade_of(year: float) -> str:
     y = int(round(year))
     lo = ((y - 1) // 10) * 10 + 1
     return f'{lo}-{lo + 9}'
+
+
+class Table:
+    """One output table: a name (the csv file), a title, the stored files and columns it comes from, and a note."""
+
+    def __init__(self, name, title, source, df, fmt=None, note='', index=False):
+        self.name, self.title, self.source, self.df, self.fmt, self.note, self.index = name, title, source, df, fmt or {}, note, index
+
+    def md(self) -> str:
+        parts = [f'**{self.title}**', '', md_table(self.df, self.fmt, self.index)]
+        parts += ['', f'Source: {self.source}.' + (f' {self.note}' if self.note else '')]
+        return '\n'.join(parts)
+
+    def write_csv(self, outdir: Path) -> None:
+        (self.df.reset_index() if self.index else self.df).to_csv(outdir / f'{self.name}.csv', index=False, float_format='%.6g')

@@ -24,3 +24,9 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Cost: about half an hour: re-applying the follow-up on a fresh branch from main; one failed smoke run.
 - Suggest: say in the guide that a follow-up of a squash-merged PR is rebuilt from main with the diff applied, not merged; and that a driver that sets a context field is smoke-run after every merge of main.
 
+
+### 2026-12-15 · 408c · code
+- Instruction: brief 408c `Read:` line ("the run 9 cell outputs under `results/headline/`")
+- Happened: `results/headline/` holds the report, predictions and scripts only; the stored run 9 files (`arms.csv`, `flows.csv`, `paths.csv`, `headline.json`, ...) are on branch `results/288c-49184342133-chunk-1000`, not on main. Found by searching `results/` and then the run's results branch.
+- Cost: about 15 minutes of searching; a shallow fetch of the branch and `git archive` of one folder was the way in.
+- Suggest: a brief that reads a run's outputs names the results branch and folder in `Read:`; the code guide could say once that run outputs live on `results/<brief>-<run id>-...` branches.
