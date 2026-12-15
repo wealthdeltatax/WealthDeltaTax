@@ -18,6 +18,7 @@ One full run of the viability map, on the levers and findings of the briefs befo
 - Proactive council (lag 1); rate only rises (399c); the 400c front schedule; levy size and threshold.
 - The 409c two-phase council, the 410c required-tax reduction (assumed, with a zero arm), the 411c corporate burden arm and the 412c top-up as arms.
 - Three seeds for every arm (author, 2026-12-15); the per-path council and shape outputs stored, so "which paths" can be answered (408c; author, 2026-12-15); the arms on the post-389c base (212 and 184 at the neutral cell), not the 268c counts.
+- Axes ruled by the author (2026-12-15): add all of these as labelled arms: the threshold indexation switch (GDP per head, as now, against asset values; both shown, labelled: which one is a council decision, not the model's), the 410c required-tax cut R (zero, 5, 10), the 411c corporate coupling, the 413c size-dependent return (z 0.2, 1, 5). The 409c two-phase arm is added when its sweep is read.
 - Report breach, years to six, years to nine and payers, for each, with the predictions written before dispatch (the 392c pattern: predictions file, `[dry]`, then `[run]`, tolerance 1e-8 relative).
 
 ## Touches
@@ -37,7 +38,7 @@ Every arm has its prediction scored in the report; the map names where the model
 Papers; political and practical implementation.
 
 ## Open questions
-Which axes to add (the author).
+None open on axes (ruled 2026-12-15); the threshold indexation switch needs a lever if none exists (check `threshold.py` first).
 
 ## Implementation notes
 Progress and change reports: `project/progress/415c.md` (the agent's file, 407c).
