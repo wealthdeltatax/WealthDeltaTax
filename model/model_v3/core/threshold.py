@@ -25,14 +25,24 @@ import numpy as np
 
 PATHS = ('fixed', 'descending', 'triggered', 'controlled')
 CONTROL = dict(w_start=4.0, w_low=0.5, steps=6, start=1.0, r_low=20.0, r_high=40.0, lag=0, ewma=1, dwell=0, up=True, max_passes=60)   # 386c: the council's threshold control (below)
+INDEXES = ('gdp_pc', 'asset', 'none')                                             # 424c: what W_min(t) moves with; the income allowance keeps GDP per head under 'asset'
 TOL = 1e-9
 EXPONENT = {'log_linear': 1.0, 'slow_early': 0.5, 'slow_late': 2.0}
 
 
 def setting(levers):
-    """The lever file's threshold path: None for 'fixed' (a run and its record are as before), else the dict."""
+    """The lever file's threshold path: None for 'fixed' with the default index (a run and its record are as before), else the dict (424c: 'fixed' with another `index` is a carrier of the index alone)."""
     s = levers.get('threshold_path') or {}
-    return None if s.get('path', 'fixed') == 'fixed' else dict(s)
+    index(s, 'gdp_pc')
+    return None if s.get('path', 'fixed') == 'fixed' and s.get('index', 'gdp_pc') == 'gdp_pc' else dict(s)
+
+
+def index(s, default='gdp_pc'):
+    """424c: the threshold's index in a `threshold_path` dict: 'gdp_pc' (W_min moves with GDP per head, the default), 'asset' (with the lines' mean wealth per adult at the start of the year, read from the walk; the household arm) or 'none' (held in pounds, the allowance too)."""
+    v = (s or {}).get('index', default)
+    if v not in INDEXES:
+        raise ValueError(f"threshold_path index must be one of {INDEXES}, not {v!r}")
+    return v
 
 
 def phase(T, s=None):
@@ -64,7 +74,7 @@ def ladder(s):
 def control(s):
     """386c: the 'controlled' path's settings with the defaults filled in; ValueError outside the options. `w_start` the highest multiple of the end threshold (level 0), `w_low` the lowest (level `steps`), `start` the multiple at launch (snapped to the nearest level),
     `r_low` and `r_high` the runway (years) at or under which the level rises one step (a lower threshold) and at or over which it falls one (up False: never), `lag` and `ewma` the lateness and smoothing of the runway read, `dwell` the years held after a direction change."""
-    if set(s) - set(CONTROL) - {'path', 'shape', 'k', 'raw_runway', 'mu'}:
+    if set(s) - set(CONTROL) - {'path', 'shape', 'k', 'raw_runway', 'mu', 'index'}:
         raise ValueError(f"threshold_path 'controlled' keys are {sorted(CONTROL)}, got {sorted(s)}")
     c = {**CONTROL, **s}
     whole = lambda v, lo: isinstance(v, int) and not isinstance(v, bool) and v >= lo

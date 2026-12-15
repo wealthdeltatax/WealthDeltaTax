@@ -1,0 +1,14 @@
+{
+ "brief": "424c",
+ "name": "threshold index asset, under the controlled path",
+ "args": [
+  "--lever",
+  "threshold_path={\"path\": \"controlled\", \"index\": \"asset\", \"steps\": 4, \"r_low\": 20, \"r_high\": 40, \"dwell\": 2, \"ewma\": 3, \"max_passes\": 8}",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

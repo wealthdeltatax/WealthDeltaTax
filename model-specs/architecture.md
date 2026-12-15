@@ -202,10 +202,10 @@ core/pack.py                   360    300
 core/pension_lien.py            80     95
 core/replacement.py            350    250
 core/returns.py                260    220
-core/revenue.py                525    350
+core/revenue.py                550    350
 core/schedule.py               170    120
 core/support.py                520    300
-core/threshold.py               210   120
+core/threshold.py               225   120
 core/waterfall.py              330    200
 interface.py                    50      0
 out/assemble.py                480    180
