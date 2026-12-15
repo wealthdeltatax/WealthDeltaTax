@@ -12,9 +12,9 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | free |  |
 | Agent 3 | 409c (What limits the nine) |  |
-| Agent 4 | 419c (Why an assumed productivity gain lowers th…) |  |
+| Agent 4 | free |  |
 | Agent 5 | 414w (The findings digest refreshed after 399c,…) |  |
-| Agent 6 | 420c (Split the waterfall loop into per-module h…) |  |
+| Agent 6 | free |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
@@ -25,6 +25,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-15 419c (PR 236, productivity trace) and 420c (PR 235, waterfall hooks) retired. Agents 4 and 6 free.
 - 2026-12-15 408c retired after PR 234 (second reading of run 9). 409c to agent 3, 419c to agent 4, 420c to agent 6.
 - 2026-12-15 base drift traced to 389c (PR 178, intended pack rebase: neutral counts 236/193 to 212/184); PR 230 closed; briefs 419c and 420c written (unassigned).
 - 2026-12-15 hot lines after 407c (PR 233): ranking csv unranked rows sorted; `fund_switches.py` waterfall settings one to a line sorted by key (45 fund smoke entries byte-identical); budget rule in conventions.md.

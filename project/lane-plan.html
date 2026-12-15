@@ -266,9 +266,9 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "" },
     { id: "3", name: "Agent 3", note: "409c (What limits the nine)" },
-    { id: "4", name: "Agent 4", note: "419c (Why an assumed productivity gain lowers th…)" },
+    { id: "4", name: "Agent 4", note: "" },
     { id: "5", name: "Agent 5", note: "414w (The findings digest refreshed after 399c,…)" },
-    { id: "6", name: "Agent 6", note: "420c (Split the waterfall loop into per-module h…)" },
+    { id: "6", name: "Agent 6", note: "" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "" },
     { id: "G", name: "Held", note: "415c (Run 10), then 416r, 417c, 418c" }
@@ -282,9 +282,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "415c", lane: "G", at: 0, len: 2, st: "hold", t: "Run 10 (provisional): a viability map", needs: [{ id: "409c" }, { id: "414w" }], why: "One full run of the viability map, on the levers and findings of the briefs before it.", files: "results/headline/ pattern (new results/run10/); a workflow c…" },
     { id: "416r", lane: "G", at: 0, len: 4, st: "unassigned", t: "Source confirmation: every cited fact checked against its source, and failures made obvious", needs: [{ id: "415c" }], why: "AI agents hallucinate facts and sometimes cite sources they did not read.", files: "research/source-check/ (new: ledger, scripts, snapshots, rep…" },
     { id: "417c", lane: "G", at: 0, len: 4, st: "unassigned", t: "The spirit of the WDT in the author's plain English, compared with the code", needs: [{ id: "416r" }], why: "Find where the code does not do what the author means.", files: "project/audit/spirit/ (new: statement, claims, comparison, f…" },
-    { id: "418c", lane: "G", at: 0, len: 3, st: "unassigned", t: "What each brief instructed and reported done, against the code as it stands", needs: [{ id: "416r" }], why: "Over 390 briefs have changed the model, each written by one agent and built by another.", files: "project/audit/briefs/ (new: chain, one findings file per par…" },
-    { id: "419c", lane: "4", at: 0, len: 1, st: "ready", t: "Why an assumed productivity gain lowers the fund", needs: [], why: "411c found that an assumed productivity gain (levy case in a: breach 22.7% none, 23.7% at 2%, 25.7% at 10%) lowers the fund at year 100 and does not help the failure axes.", files: "A new results/productivity-trace/ driver and report.md; its…" },
-    { id: "420c", lane: "6", at: 0, len: 2, st: "ready", t: "Split the waterfall loop into per-module hooks", needs: [], why: "Every lever that touches the year loop adds lines to `core/waterfall.py` (four PRs merged together took it past its budget, 376 against 375).", files: "model/model_v3/core/waterfall.py and the lever modules (core…" }
+    { id: "418c", lane: "G", at: 0, len: 3, st: "unassigned", t: "What each brief instructed and reported done, against the code as it stands", needs: [{ id: "416r" }], why: "Over 390 briefs have changed the model, each written by one agent and built by another.", files: "project/audit/briefs/ (new: chain, one findings file per par…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
