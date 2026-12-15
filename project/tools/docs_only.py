@@ -24,7 +24,7 @@ DOC_FILES = ('project/STATUS.md', 'project/decisions.md', 'project/lane-plan.htm
 # 407c S4: a change under results/ is as light as a document unless it is in a folder that the model, the model tests or the workflow load, directly or through another script (a test derives the set and compares)
 RESULTS_READ = ('beneficiary-bloc', 'cell-baseline', 'corporate-levy-credited', 'corporate-levy-tranche', 'council-scenario', 'council-stall', 'council-two', 'current-system-comparator', 'productivity-trace',
                 'fund-cap-council', 'headline', 'headline-corrected', 'household-vs-legacy', 'kernel-wiring', 'phased-design', 'proactive-council', 'proactive-council-threshold',
-                'promise-constraint', 'rate-trace', 'reinvest', 'retirement-order', 'schedule-authority', 'screening', 'speedup', 'threshold-grid', 'tolerant-zone')
+                'promise-constraint', 'rate-trace', 'receipts-trace', 'reinvest', 'retirement-order', 'schedule-authority', 'screening', 'speedup', 'threshold-grid', 'tolerant-zone')
 # 407c S4 (b), (c): what brings the tripwire, and the byte-equality tests (marker `equality`), back into a run
 TRIPWIRE_PATHS = ('model/', 'data/', 'model-specs/', 'tests/model/', 'project/restructure/', '.github/workflows/model-checks.yml')
 EQUALITY_PATHS = ('model/model_v3/runner/', 'model/model_v3/core/', 'model/model_v3/numerics.py', 'tests/model/model_v3/', '.github/workflows/model-checks.yml')
