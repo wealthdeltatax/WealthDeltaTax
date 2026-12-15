@@ -499,3 +499,11 @@ Entry format, newest at the bottom:
 - Problem: main now gives political 212 and fund 2 in a, 184 and 0 in b (1,000 paths, horizon 100, own cost, constant levy), identical on `main` and on the 410c branch, so changes between 321c and 407c moved the base. A study that gates on `same_as_268c` stops unless run with `--no-expect-reproduction`.
 - Suggested lane: c (re-pin on the author's word)
 - Status: open
+
+### `replacement.check()` does not range-check `n_one`
+- Found by: OpenAI note OA-20261214-12, checked by the guru 2026-12-14
+- Where: `model/model_v3/core/replacement.py` line 63 (`s['n_one'] = int(s['n_one'])`); `tests/model/model_v3/test_replacement.py`
+- Problem: `n_one` 1.5 becomes 1; 0 raises an `IndexError` later; more than the number of taxes leaves phase two empty. The default is 6, so no run is affected.
+- Suggested lane: c
+- Status: open
+
