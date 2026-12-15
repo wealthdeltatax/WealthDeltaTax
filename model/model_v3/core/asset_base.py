@@ -22,7 +22,7 @@ def step(s, r, K, gdp1, t):
 
 
 def hook(rsz, r, gdp, T, P):
-    """420c: the year-opening hook for `return_size` (401c's formula, or 413c's share when `rsz` has `z`): (t, y) -> dict(earned); None when off. `y` is the year's state (y.S, y.L, y.earned); `.out` is the hook's records (`rr`, and `fund_share` for the share form)."""
+    """420c: the year-opening hook for `return_size` (401c's formula, or 413c's share when `rsz` has `z`): (t, y) -> dict(earned); None when off. `y` is the year's state (y.S, y.L, y.earned); `.out()` is the hook's records (`rr`, and `fund_share` for the share form)."""
     if not rsz:
         return None
     re, share = np.zeros((T, P)), (np.zeros((T, P)) if 'z' in rsz else None)
@@ -33,5 +33,17 @@ def hook(rsz, r, gdp, T, P):
         else:
             re[t] = rsz['floor'] + (r[t] - rsz['floor']) / (1.0 + (np.maximum(y.S + y.L, 0.0) / (rsz['base'] * np.asarray(gdp, float)[t])) ** rsz['q'])
         return dict(earned=re[t])
-    year.name, year.at, year.out = 'return_size', 'open', dict(rr=re, **({} if share is None else dict(fund_share=share)))
+    year.name, year.at, year.out = 'return_size', 'open', lambda: dict(rr=re, **({} if share is None else dict(fund_share=share)))
     return year
+
+
+def return_size_setting(levers):
+    """401c: the lever `return_size_effect` ('off', 'on' or 'share'). on: `return_size_base` M (a multiple of GDP above 0), `return_size_floor` r_floor (a real return) and `return_size_q` (above 0): the year's return is r_floor + (r - r_floor) / (1 + (K / (M GDP))^q) on the opening fund K = S + L. 413c share: core/asset_base.py. None when off, so a run and its record are as before."""
+    if (e := levers.get('return_size_effect', 'off')) not in ('off', 'on', 'share'):
+        raise ValueError(f'return_size_effect is off, on or share: {e!r}')
+    if e != 'on':
+        return None if e == 'off' else setting(levers)
+    m, f, q = (levers.get(k) for k in ('return_size_base', 'return_size_floor', 'return_size_q'))
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) for v in (m, f, q)) or not (m > 0 and q > 0):
+        raise ValueError(f'return_size_effect on needs return_size_base and return_size_q above 0 and a number return_size_floor: {m!r}, {f!r}, {q!r}')
+    return dict(base=float(m), floor=float(f), q=float(q))

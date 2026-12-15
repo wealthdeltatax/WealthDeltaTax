@@ -124,3 +124,33 @@ def fund_kw(e, kw):
 def label(e):
     """The run record's statement (None when off): every size is an assumption, never an estimate."""
     return None if e is None else {**e, 'status': 'assumed, not estimated: the model measures the fiscal consequence of each size'}
+
+
+def paydown_hook(pdn, gdp, T, P):
+    """420c, 410c: the year-opening hook for the debt paydown: (t, y) -> dict(earned, saved) on the opening fund y.S + y.L; None when off. `.out()` is the records `debt_retired`, `interest_saved`."""
+    if not pdn:
+        return None
+    pd = {k: np.zeros((T, P)) for k in ('debt_retired', 'interest_saved')}
+
+    def year(t, y):
+        K = np.maximum(y.S + y.L, 0.0)
+        Pd = np.minimum(pdn['q'] * K, pdn['stock'] / 100.0 * np.asarray(gdp, float)[t])
+        saved, earned = pdn['rate'] / 100.0 * Pd, y.earned
+        if pdn['how'] == 'moved':
+            earned = earned * (1.0 - Pd / np.where(K > 1e-9, K, 1.0))
+        pd['debt_retired'][t], pd['interest_saved'][t] = Pd, saved
+        return dict(earned=earned, saved=saved)
+    year.name, year.at, year.out = 'paydown', 'open', lambda: pd
+    return year
+
+
+def paydown_setting(levers):
+    """410c: the levers `debt_paydown_share` q (0, off, to 0.5) and `debt_paydown_fund` (model-specs/effects.md). None when q is 0: the constants are then not read."""
+    q = levers.get('debt_paydown_share', 0)
+    if q == 0 and not isinstance(q, bool):
+        return None
+    how, i, b = levers.get('debt_paydown_fund', 'moved'), levers.get('debt_real_rate_pct'), levers.get('debt_stock_gdp_pct')
+    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+    if not (num(q) and 0 < q <= 0.5 and how in ('moved', 'held') and num(i) and i >= 0 and num(b) and b > 0):
+        raise ValueError(f'debt_paydown_share lies in [0, 0.5], debt_paydown_fund is moved or held, debt_real_rate_pct at least 0, debt_stock_gdp_pct above 0: {q!r} {how!r} {i!r} {b!r}')
+    return dict(q=float(q), how=how, rate=float(i), stock=float(b))
