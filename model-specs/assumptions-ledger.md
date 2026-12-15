@@ -30,7 +30,6 @@ Columns: **Id**; **What** (and why); **Where** (file and line, or register row, 
 | N19 | The return sample drops years with a missing capital return or CPI, and years that are not consecutive | `core/returns.py:35` to `:38` | measured 366c (static): of 149 consecutive pairs 117 kept, 32 dropped for a missing value, 0 for non-consecutive; kept sample arithmetic mean 4.74%, geometric 4.42%, sd 8.22%; no switch, so no run difference (closest bound: the dropped years are 21% of pairs) | no | convenience | not traced |
 | N20 | A refund is at least zero: a negative stake is not a charge (both arms) | `core/kernel.py:231` to `:232` | not measured | code only | convenience | 223c, 224c |
 | N21 | Corporate levy by tranche: native attributed holders pay and reclaim (net 0, 100% native attribution assumed, "conservative"); foreign attributed pay `tau_f` | `core/levy.py`; decisions log line 164 | not measured | decisions log only | judgement | 293c |
-| N34 | Debt paydown: debt stock held at a fixed share of GDP and one real debt rate, recomputed each year (no separate debt account); `held` counts the retired money twice | `core/waterfall.py` (`paydown_setting`); `levers.json` | off by default; 1.75% real, 85.2% of GDP | yes: levers, the run record | assumed (JST R6 values) | 410c |
 
 ## C. Caps, floors and tolerances
 
