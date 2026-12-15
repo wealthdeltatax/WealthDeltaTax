@@ -1,6 +1,6 @@
 # 413: The fund return and the asset base
 
-- **Status:** ready; assigned to agent 6 (author, 2026-12-14), Automated mode; waits only on its Needs line
+- **Status:** done; S1 to S3 merged (PR 228); retired 2026-12-15
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3

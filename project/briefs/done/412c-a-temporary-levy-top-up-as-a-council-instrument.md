@@ -1,6 +1,6 @@
 # 412: A temporary levy top-up as a council instrument
 
-- **Status:** ready; assigned to agent 4 (author, 2026-12-14), Automated mode; waits only on its Needs line
+- **Status:** done; merged (PR 232, rebuilt from PR 230); retired 2026-12-15
 - **Agent:** 4
 - **Needs:** 411c
 - **Length:** 2

@@ -507,3 +507,10 @@ Entry format, newest at the bottom:
 - Suggested lane: c
 - Status: open
 
+### The base moved between 321c and 407c; and a productivity gain lowers the fund
+- Found by: 410c (the base) and 411c (the productivity effect), 2026-12-15
+- Problem 1: main no longer reproduces 268c's stored counts (a political 212, fund 2 against 236 and 2; b 184 against 193; 413c's fixed-return cell also differs from 401c's, 15.1 against 15.8%). Something between 321c and 407c moved the base; 404c's five pack lines are one candidate, not tested. Needs a bisect over the merged PRs to name the change, and a ruling on whether each is intended.
+- Problem 2: in 411c an assumed productivity gain (2, 5, 10%) raises the breach and lowers the fund at year 100; not traced. A trace of one path would say whether it is a real channel (GDP growth lifts the replaced taxes as well) or a defect.
+- Suggested lane: c
+- Status: open
+
