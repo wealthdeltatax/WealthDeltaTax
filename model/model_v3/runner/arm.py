@@ -98,6 +98,8 @@ class HouseholdHook:
     the book's paths), `gain` the scenario holding gain by class, `growth` income growth a year. `c` given: the legacy rule on the classes (every class grows at g, a share c is consumed) while the book runs
     the legacy path, bit for bit as LegacyHook. A new book (each phase) restarts from the opening balances: its route values are rescaled to the non-pension total N and `pen` set, so every line holds units."""
 
+    pg_lien = False                                                                                  # 425c: the lever pension_gain_lien (switches.pgl sets it): the kernel carries the gain tax of a unit-free line as a lien
+
     def __init__(self, state, gain, growth=0.0, c=None, mu=None):
         self.st, self.gn, self.gr, self.c, self.book, self.W_after, self.mu, self.dv, self.gh = state, gain, growth, c, None, None, mu, None, []   # `mu` the market process's mean (fraction): given, net financial and pension deviate with the path's market return (128c)
         self.rs = [0.0] * 5                                                                       # 362c (ledger N12), counted only: rescales that fired (|f - 1| > 1e-9) after a settlement, line-years run, sum of |f - 1| over those, then the same two at a phase's opening
@@ -129,6 +131,7 @@ class HouseholdHook:
                 x.update({k: x[k] * f for k in ('V', 'dd', 'Wp', 'ppu')})
             self.mix = {r: x['V'] / sum(y['V'] for k, y in book.R.items() if k != 'Cv') for r, x in book.R.items() if r != 'Cv'}      # the line's opening route mix, kept for a restart (137c)
             book.pen = book.penp = self.q['pension'].copy()
+            book.pg_lien = self.pg_lien
             book.cap_cb = self.carry                                                                    # the tax a route cannot pay is carried as a lien, not lost to unpaid_B (133c)
 
     def _rs(self, f, i, j):
@@ -325,6 +328,8 @@ def build(arm, ctx, theta, base, g=None, gdp_g=None):
     The household arm is scenario-labelled and never called central; its safe asset earns the net financial class return, a stand-in (no register row), stated in the label."""
     a, c = {'arm': arm} if isinstance(arm, str) else dict(arm), theta['I-D14c'] / 100
     if a['arm'] == 'legacy':
+        if getattr(ctx, 'pglien', None):
+            raise ValueError('pension_gain_lien needs the household arm')
         return Arm('legacy', c, lambda: LegacyHook(c), lambda T, P: None, dict(arm='legacy'))
     if a['arm'] != 'household':
         raise ValueError(f"arm must be 'legacy' or 'household', not {a['arm']!r}")
@@ -336,4 +341,4 @@ def build(arm, ctx, theta, base, g=None, gdp_g=None):
     mu = theta['I-D1a'] / 100 if a.get('paths') else None
     label['scenario']['market_paths'] = None if mu is None else 'market-return risk only: net financial and pension deviate with the path\'s market return (loading 1); property, physical, saving, income and GDP growth are scenario constants'
     safe, label = sw.fund(a, (lambda T, P: np.full((T, P), gain['net_financial'])) if mu is None or g is None else (lambda T, P: gain['net_financial'] + np.asarray(g, float)[:T] - mu), label, g)      # fund_return (138c): safe stand-in or the market return
-    return Arm('household', c, lambda: lg.hook(ctx, base, la.hook(ctx, base, fsw.hook(a, sw.hook(a, HouseholdHook), gdp_g, returns), returns))(st, gain, growth, mu=mu), safe, label)
+    return Arm('household', c, lambda: lg.hook(ctx, base, la.hook(ctx, base, fsw.hook(a, sw.pgl(ctx, sw.hook(a, HouseholdHook)), gdp_g, returns), returns))(st, gain, growth, mu=mu), safe, label)

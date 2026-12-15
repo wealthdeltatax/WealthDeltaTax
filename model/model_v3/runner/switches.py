@@ -16,6 +16,24 @@ FUND = ('safe', 'market')
 MARKET_LABEL = "the path's market return, like the legacy arm (a labelled scenario value: the fund_return axis, the high case)"
 
 
+def pension_gain_lien(levers):
+    """425c, the lever `pension_gain_lien`: None for `off` (default: every number as before, byte for byte), True for `on`: the gain tax of a line with no units on any route (421c: charged to nothing) is carried as a lien on the pension, settled at death up to the pension (N18, 138c). Household arm only."""
+    v = levers.get('pension_gain_lien', 'off')
+    if v not in ('off', 'on'):
+        raise ValueError(f"pension_gain_lien must be 'off' or 'on', not {v!r}")
+    return True if v == 'on' else None
+
+
+def pgl(ctx, cls):
+    """`cls` itself when the lever is off; else a subclass whose book hands the tax no route can carry to the lien callback (kernel.assess)."""
+    if getattr(ctx, 'pglien', None) is None:
+        return cls
+
+    class PensionGainLien(cls):
+        pg_lien = True
+    return PensionGainLien
+
+
 def fund_return(a):
     """The fund_return of an arm dict, checked."""
     v = a.get('fund_return', 'safe')
