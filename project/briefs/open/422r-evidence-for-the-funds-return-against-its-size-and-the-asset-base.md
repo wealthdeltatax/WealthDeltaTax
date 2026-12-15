@@ -1,7 +1,7 @@
 # 422: Evidence for how a very large fund's return falls with its size, and the size of the asset base
 
-- **Status:** unassigned (ready to go; no agent yet)
-- **Agent:** none
+- **Status:** ready; assigned to agent 6 (author, 2026-12-15), Automated mode; the OpenAI agent delivered a first answer (OA-20261215-01); the brief is now to check and complete it
+- **Agent:** 6
 - **Needs:** none
 - **Length:** 1
 - **Asks:** none
@@ -14,6 +14,9 @@
 
 ## Decisions (author, 2026-12-15)
 Research brief; the research lane.
+
+## Guru ruling (2026-12-15)
+The OpenAI agent completed this research first (`project/inbox/from-openai/OA-20261215-01-fund-return-size-and-asset-base-evidence.md`). Do not redo it. Check it: open each cited source and confirm the number and quote (ONS 10.8tn and 13.3tn, SIFMA 157.8tn and 160.7tn, MSCI 13.5tn, the GPFG's 1.5% of listed companies, the Dyck and Pomorski and Chen et al. results), mark each confirmed, corrected or not found; recover 413c's B0 definitions (40, 81, 145 UK GDPs: the guru's reading is that 40 is about global equity and 81 equity plus bonds at a UK GDP of about £2.9tn, 145 unknown; confirm or replace); add what it could not check where a source exists (market impact and capacity by asset class); and give the model a list of what each B0 would mean. The brief's two tables stay the output.
 
 ## Design
 Two blocks, each a table with source, vintage, value, how read, and a grade (measured, derived, assumed):

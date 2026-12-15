@@ -10,11 +10,11 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | free |  |
+| Agent 2 | 421c (Why the WDT receipts barely follow the ass…) |  |
 | Agent 3 | 409c (What limits the nine) |  |
-| Agent 4 | free |  |
-| Agent 5 | 414w (The findings digest refreshed after 399c,…) |  |
-| Agent 6 | free |  |
+| Agent 4 | 424c (The payment threshold indexed to asset val…) |  |
+| Agent 5 | 423c (Where the fixed-return cell moved between…) | 414w |
+| Agent 6 | 422r (Evidence for how a very large fund's retur…) |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
@@ -25,6 +25,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-15 brief 424c written (threshold indexed to asset values); 421c to agent 2, 423c to agent 5, 422r to agent 6, 424c to agent 4.
 - 2026-12-15 briefs 421c, 422r, 423c written (unassigned); run 10 (415c) takes three seeds and per-path outputs.
 - 2026-12-15 419c (PR 236, productivity trace) and 420c (PR 235, waterfall hooks) retired. Agents 4 and 6 free.
 - 2026-12-15 408c retired after PR 234 (second reading of run 9). 409c to agent 3, 419c to agent 4, 420c to agent 6.
