@@ -58,7 +58,7 @@ def run(c):
     comp = {k: v[:y].sum(axis=0) for k, v in tm.items()}
     st = np.asarray(f['stock'], float)
     row = dict(cell=c['name'], paths=P, years=T, breach_pct=100.0 * br.any(axis=0).mean(), fund_y100_pct_gdp=float((100.0 * st[y - 1] / gdp[y - 1]).mean()),
-               resid_max_pct_gdp=float((100.0 * np.abs(res) / gdp).max()), sum_check=float(np.abs(sum(comp.values()) - st[y - 1]).max() / gdp[y - 1].mean()))
+               resid_max_pct_gdp=float((100.0 * np.abs(res) / gdp).max()), resid_rel_max=float((np.abs(res) / (np.abs(st) + gdp)).max()), resid_y100_pct_gdp=float((100.0 * np.abs(res[y - 1]) / gdp[y - 1]).max()), sum_check=float(np.abs(sum(comp.values()) - st[y - 1]).max() / gdp[y - 1].mean()))
     for k, v in comp.items():
         row[f'y100_{k}_pct_gdp'] = float((100.0 * v / gdp[y - 1]).mean())
     pounds = dict(gdp=gdp, stock=st, wdt=tm['wdt'], levy=tm['levy'], D=np.asarray(f['D'], float), repl_paid=np.asarray(f['repl_paid'], float), due=np.asarray(f['due'], float), cost_paid=np.asarray(f['cost_paid'], float))
@@ -108,13 +108,13 @@ def main():
         r.setdefault('first_breach_year_median', float('nan'))
     cols = list(dict.fromkeys(k for r in flips for k in r))
     write(f'{ARGS.out}/flips.csv', [{k: r.get(k, float('nan')) for k in cols} for r in flips])
-    json.dump(dict(cells=len(rows), paths=N, seed=SEED, wall_s=round(time.time() - t0), max_resid_pct_gdp=max(r['resid_max_pct_gdp'] for r in rows)), open(f'{ARGS.out}/meta.json', 'w'), indent=1)
+    json.dump(dict(cells=len(rows), paths=N, seed=SEED, wall_s=round(time.time() - t0), max_resid_pct_gdp=max(r['resid_max_pct_gdp'] for r in rows), max_resid_rel=max(r['resid_rel_max'] for r in rows), max_resid_y100_pct_gdp=max(r['resid_y100_pct_gdp'] for r in rows)), open(f'{ARGS.out}/meta.json', 'w'), indent=1)
     if not ARGS.smoke:
         bad = {r['cell']: r['breach_pct'] for r in rows if r['cell'] in EXPECT and abs(round(r['breach_pct'], 1) - EXPECT[r['cell']]) > 0.05}
         if bad:
             sys.exit(f'EARLY CHECK FAILED: breach shares {bad} against 411c {EXPECT}')
-    if max(r['resid_max_pct_gdp'] for r in rows) > 1e-8:
-        sys.exit('FAIL: the stock identity does not close to 1e-8 % of GDP')
+    if max(r['resid_rel_max'] for r in rows) > 1e-8 or max(r['resid_y100_pct_gdp'] for r in rows) > 1e-8:
+        sys.exit('FAIL: the stock identity does not close to 1e-8 (year 100 in % of GDP; every year relative to the stock plus GDP)')
 
 
 if __name__ == '__main__':

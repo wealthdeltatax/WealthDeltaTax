@@ -14,7 +14,7 @@ def table(title, head, rows):
     return [f'\n## {title}\n', '| ' + ' | '.join(head) + ' |', '|' + '---|' * len(head)] + ['| ' + ' | '.join(r) + ' |' for r in rows]
 
 
-L = [f'# 419c productivity trace: {meta["cells"]} cells, {meta["paths"]} paths, seed {meta["seed"]}', f'max identity residual (% of GDP): {meta["max_resid_pct_gdp"]}',
+L = [f'# 419c productivity trace: {meta["cells"]} cells, {meta["paths"]} paths, seed {meta["seed"]}', f'max identity residual: year 100 {meta["max_resid_y100_pct_gdp"]} % of GDP; any year {meta["max_resid_pct_gdp"]} % of GDP, {meta["max_resid_rel"]} relative to stock plus GDP (float rounding on a stock of thousands of % of GDP)',
      'cells: none; p10 = productivity 10%, capital share 0.4, asset pass 0.5 (411c); p10_full_pass = productivity 10%, capital share 1, asset pass 1']
 L += table('Breach and the year-100 fund', ['cell', 'breach %', 'fund y100 % GDP', 'sum of terms less stock / GDP'], [[n, f(cells[n]['breach_pct'], 1), f(cells[n]['fund_y100_pct_gdp'], 1), cells[n]['sum_check']] for n in names])
 rows = [[t] + [f(cells[n][f'y100_{t}_pct_gdp'], 1) for n in names] + [f(float(cells[n][f'y100_{t}_pct_gdp']) - float(cells['none'][f'y100_{t}_pct_gdp']), 1) for n in names[1:]] for t in TERMS]
