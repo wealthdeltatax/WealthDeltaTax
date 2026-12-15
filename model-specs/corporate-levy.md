@@ -70,6 +70,14 @@ Written before the code. Off by default: `fixed` and `ramp` take the same lines 
 
 **Needs** the waterfall fund with the replacement rule, both lines in its base, and `corporate_levy` `credited` or `tranche`. Refused otherwise, and refused with `effect_debt_pct` (that inflow is carried in the levy line and would be scaled with it).
 
+## Temporary top-up (`levy_top_up`, brief 412c)
+Written before the code; off by default (bit for bit as before).
+
+**Trigger.** The shortfall of year t - 1, percent of GDP: replaced revenue not raised, plus refunds unpaid, plus the government's draw (the backstop or loan). Above `trigger` in year t - 1, the level rises one step in year t; after more than `dwell` years without one it returns to 0 at once.
+**Rate.** `tau_h(k) = max(tau_h, min(tau_h + k x step, ceiling))`, the same for `tau_f` when `tau_f` is true; `ceiling <= tau_m`. The extra receipt is `s_t f (a (tau_f(k) - tau_f) + (1 - a)(tau_h(k) - tau_h)) U_t`, through K alone; `s_t` is the coupling's or the ramp's scale. A loss year pays nothing. Gross and net rise by it; the native credit does not.
+**Where.** Inside the waterfall's year loop (411c's mechanism): causal, no passes. The council's other instruments are unchanged.
+**Not modelled, named as unknown:** domicile moves and holder behaviour.
+
 ## Known simplifications (author, 2026-12-06: incidental, kept as a note)
 Not modelled, judged to change timing and not the size of the result: whether a loss year refunds or carries forward the levy (ruled by the author: no refund and no carry-forward, symmetry does not apply to the levy; it pays nothing in a loss year); the lag between a company's provisional payment and the holder's reclaim at WDT assessment; the company choosing `tau_prov` year by year (it is the fixed blend); unlisted companies and unattributed native holders (100% native attribution assumed). The money is in `tau_f` and `tau_h` on foreign and unidentified ownership, not in how a net-zero native holder settles.
 

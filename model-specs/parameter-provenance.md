@@ -12,7 +12,7 @@ The sibling `parameter-provenance.csv` has the same rows with the full source te
 
 Parameter files covered (the brief named `WDT_Params.toml`, which no longer exists; these are what the model reads now):
 1. `data/input-register/inputs.json`: the input register, one row per input (375).
-2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (64); the `*_note` fields and `pack_mappings` are text and mappings, not values.
+2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (65); the `*_note` fields and `pack_mappings` are text and mappings, not values.
 3. `data/country-packs/GBR/`: the country pack's data files, one row per file, with the manifest's source, date and licence (11 files). The numbers inside the CSVs are published data; they are not listed one by one.
 **Not covered:** numbers fixed in code (tolerances, phase counts, the `N_PHASE` 10, solver bounds) are in `model-specs/assumptions-ledger.md` where they scale or normalise something, and are otherwise not inventoried; `results/headline/` holds a driver, no parameter file; `model-specs/hand-picked-point-draft.md` is a draft of a point, not an input file.
 
@@ -32,15 +32,15 @@ Because "assumption" takes every (J) row, a (J) row that rests on a dataset (for
 | Kind | Rows | data | literature | assumption | not evidenced |
 |---|---|---|---|---|---|
 | register inputs | 375 | 132 | 75 | 156 | 12 |
-| levers | 64 | 0 | 0 | 29 | 35 |
+| levers | 65 | 0 | 0 | 29 | 36 |
 | pack files | 11 | 10 | 0 | 0 | 1 |
-| all | 450 | 142 | 75 | 185 | 48 |
+| all | 451 | 142 | 75 | 185 | 49 |
 
 Of the 375 register inputs, 78 cite no source: 66 are marked (J) (judgement, "assumption") and 12 are "not evidenced". 21 register rows have no single central value (text or list rows); their value cell is empty.
 
 ## The rows with no source (394c)
 
-104 rows cite no source. Each has a tag from the register's own text: **J** (judgement, with the register's stated reason), **refers to** (the row cites another row's sources), **computed in the register**, **repo document or note only** (no source id), a **lever with no register row**, or a **pack file the manifest does not name**. A row that rests on a repo note and could take a source id has a one-line research question.
+105 rows cite no source. Each has a tag from the register's own text: **J** (judgement, with the register's stated reason), **refers to** (the row cites another row's sources), **computed in the register**, **repo document or note only** (no source id), a **lever with no register row**, or a **pack file the manifest does not name**. A row that rests on a repo note and could take a source id has a one-line research question.
 
 | Row | Kind | Status | Tag | Research question |
 |---|---|---|---|---|
@@ -142,6 +142,7 @@ Of the 375 register inputs, 78 cite no source: 66 are marked (J) (judgement, "as
 | levers.fund_base_growth | lever | not evidenced | lever with no register row |  |
 | levers.fund_cap_gdp | lever | not evidenced | lever with no register row |  |
 | levers.levy_phase_lines | lever | not evidenced | lever with no register row |  |
+| levers.levy_top_up | lever | not evidenced | lever with no register row |  |
 | levers.rate_control | lever | not evidenced | lever with no register row |  |
 | levers.return_size_base | lever | not evidenced | lever with no register row |  |
 | levers.return_size_effect | lever | not evidenced | lever with no register row |  |
@@ -153,7 +154,7 @@ Of the 375 register inputs, 78 cite no source: 66 are marked (J) (judgement, "as
 
 Ranked by how far the failure axes move across the row's own range, **from the reads that already exist**; no run was made for this section. A ranking within one read is an order, not a value: the reads sit on different bases (311c on the pre-389c pack at the old pace, run 8 on the 31.46% pack, 385c on 3,000 paths), and the rerun of run 8 on the rebased pack (389c) moves its numbers by about a point. Effect levers have no range of their own (assumed, default 0), so their move is read at the largest size 311c ran. The summary counts above are regenerated with the table; OA-20261212-14 found the old hand-kept counts stale.
 
-48 not-evidenced rows: 19 ranked from an existing read, 7 read as not moving the axes, 22 unranked with the cheapest run that would rank them.
+49 not-evidenced rows: 19 ranked from an existing read, 8 read as not moving the axes, 22 unranked with the cheapest run that would rank them.
 
 ### Ranked (largest move of political failure first; moves not in percentage points come after the ones that are)
 
@@ -190,6 +191,7 @@ Ranked by how far the failure axes move across the row's own range, **from the r
 | levers.gov_cooperates | 0 | as levers.fund_cost (cooperation on in both grant rows) | run 8 tables.md section 4 |
 | levers.gov_cost_share | 0 | as levers.fund_cost: no movement on the six median or the nine never share; only a floor of 1 removes the late claim (316c) | run 8 tables.md section 4; results/grant-floor/report.md |
 | levers.gov_cost_years | 0 | as levers.fund_cost (10 and 20 years read) | run 8 tables.md section 4 |
+| levers.levy_top_up | 0 | default step 0.22 ceiling 0.9 against off, a: breach 22.7% both, severity at 20% or more 6.1 both, borrowing -20.6% from 0.03% of GDP summed (412c run 49480785313) | results/levy-top-up/report.md |
 
 ### Unranked
 
@@ -739,6 +741,7 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.fund_base_growth |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.fund_cap_gdp |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.levy_phase_lines |  | ["corporation_tax", "business_rates"] |  |  |  |  |  | not evidenced |  |  |
+| levers.levy_top_up |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.rate_control |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.return_size_base |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.return_size_effect |  | off |  |  |  |  |  | not evidenced |  |  |

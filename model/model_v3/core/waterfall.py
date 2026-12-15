@@ -168,7 +168,7 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     ug = (cfg or {}).get('reserve_gdp')                                               # 320c: None (A from the receipts) or the percent of GDP A is tied to
     if ug is not None and (A is not None or gdp is None):
         raise ValueError('reserve_unit_gdp needs gdp and no given A')
-    cpl = (cfg or {}).get('couple')                                                   # 411c: None, or the levy still to be scaled: dict(lines, full, levy, scale), the last two filled here
+    cpl = (cfg or {}).get('couple')                                                   # 411c, 412c: None, or the levy set year by year: dict(lines, topup, full, levy, scale, extra), the last three filled here
     own_A = cpl is not None and A is None and ug is None
     rec = rec if cpl is None else rec.copy()
     A = (ug / 100.0 * np.asarray(gdp, float) if ug is not None else fd.reserve_unit(rec - ref, d, ref)) if A is None else np.asarray(A, float)
@@ -210,8 +210,12 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     share = z() if rsz and 'z' in rsz else None                                      # 413c: the fund over the external asset base
     for t in range(T):
         if cpl is not None:                                                               # 411c: the year's levy, scaled by the share retired in the years before; A, S* and l A follow the receipts
-            cpl['scale'][t] = hook.retired(cpl['lines'])
+            cpl['scale'][t] = hook.retired(cpl['lines']) if cpl['lines'] else 1.0
             cpl['levy'][t] = cpl['scale'][t] * cpl['full'][t]
+            if cpl.get('topup') is not None:                                              # 412c: on last year's shortfall (not raised, unpaid, or borrowed), percent of GDP
+                short = np.zeros(P) if t == 0 else 100.0 * (rc['unmet'][t - 1] + rc['unpaid'][t - 1] + (rs['gov_draw'][t - 1] if rs else 0.0)) / np.asarray(gdp, float)[t - 1]
+                cpl['extra'][t] = cpl['scale'][t] * cpl['topup'].year(t, short)
+                cpl['levy'][t] += cpl['extra'][t] / 100.0 * np.asarray(gdp, float)[t]
             rec[t] = rec[t] + cpl['levy'][t]
             if own_A and d['a'] != 'A3':
                 A[t] = fd.reserve_unit((rec - ref)[:t + 1], d, ref[:t + 1])[-1]

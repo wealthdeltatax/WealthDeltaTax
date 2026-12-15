@@ -1,0 +1,16 @@
+{
+ "brief": "412c",
+ "name": "corporate levy top-up",
+ "args": [
+  "--lever",
+  "corporate_levy=tranche",
+  "--lever",
+  "levy_top_up={\"step\": 0.2, \"dwell\": 1, \"tau_f\": true}",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}
