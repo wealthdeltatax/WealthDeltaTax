@@ -48,6 +48,7 @@ Written by the guru 2026-12-08 at the author's request: every lever the model ha
 | Smooth pace rule `pace_carry` | off | off, on | built and merged (312c); 288c shows one labelled row | |
 | Steepness `k_ln` | 1 | 0.5, 1, 2 | built | |
 | Threshold control (`threshold_path` `controlled`) | off (`fixed`) | a ladder of `steps` multiples of the end threshold from `w_start` to `w_low`; `start`; runway bands `r_low` and `r_high`; `lag`, `ewma`, `dwell`; `up` false is one-way | 386c | scenario, not a chosen setting: a two-way control (author, 2026-12-12) that reads the runway of earlier years only; solved as a fixed point (`results/proactive-council-threshold/design.md`) |
+| Threshold index (`threshold_path` `index`) | `gdp_pc` | `gdp_pc` (W_min moves with GDP per head), `asset` (with the lines' mean wealth per adult at the start of the year over its year-1 value; the income allowance keeps GDP per head), `none` (held in pounds, the allowance too); under every path | 424c | labelled switch, neither chosen (author, 2026-12-15): which index is right is the council's decision; household arm only; `results/threshold-index/report.md` |
 | Threshold path | `fixed` | `descending`: start £1m to £10m, 20 to 200 years, three shapes, end to "all adults" | 298c; `triggered` coupled retirement merged (317c); map 319c merged (`results/threshold-map/`) | |
 | Threshold ratio | 0.5 of median house price per adult (about £150,000) | 0.25, 0.5, 1.0; 75k to 600k | built | I-D4b: the share of adults above it |
 

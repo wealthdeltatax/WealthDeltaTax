@@ -107,6 +107,15 @@ def _scaled(rate_fn, mu):
     return rate_fn if mu is None else (lambda W: np.minimum(np.asarray(rate_fn(W), float) * mu, 1.0))
 
 
+def _threshold(il, W0, w, V, P, L, a1, asset):
+    """424c: the index factor of the year's payment threshold: `il` (the GDP index) as it is, or with `asset` the mean wealth per adult of each phase and path at the start of the year over its value in year 1 (`a1` keeps year 1), read before the year's tax."""
+    if not asset:
+        return il
+    a = (w[None, None, :] * W0.reshape(V, P, L)).sum(axis=2)
+    a1.setdefault('a', a)
+    return np.repeat((a / a1['a']).reshape(V * P), L)
+
+
 def _block(book, hook, s, N, fn):
     """Run fn(sub_book, sub_hook) on the lines `s` alone (a death or the horizon of one phase) and write the result back: the other phases are not touched."""
     sb, sh = _sub(book, s, N, ('cap_cb',)), None if hook is None else _sub(hook, s, N, ('gh', 'st'))
@@ -122,7 +131,7 @@ def _block(book, hook, s, N, fn):
     return r
 
 
-def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, tap, has_cv, death_verify, book_kw, out, A, w, ph, claim_phi=0.0, mm=None):
+def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, tap, has_cv, death_verify, book_kw, out, A, w, ph, claim_phi=0.0, mm=None, asset=False):
     """200c: the V phases as one book of V * P * L lines. Per year the step runs once on every line; a death, and the horizon's settlement, run on the dying phase's block alone (`_block`), so no
     other phase sees them. The year's sums are taken per phase (the same row sums) and added in phase order, so every output is bit for bit that of the phase loop."""
     T, P = g.shape
@@ -137,13 +146,14 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
     book.ledger = {k: np.zeros(N) for k in _CLASSES} if hh else None
     if tap: tap.batched()
     prev = np.ones(N, bool) & (np.tile(np.tile(base.wealth, P), V) >= wmin * TH.row(ph, 0, L, V))
+    a1 = {}
     phs = [int(np.ceil((i + 1) * G / V)) for i in range(V)]
     for t in range(1, T + 1):
         il = np.tile(np.repeat(idx[t - 1], L), V)
-        th = il * TH.row(ph, t - 1, L, V)                                   # the threshold's factor: the index x the path's phase (298c; ones when fixed)
+        W0 = book.family_true() + book.pen
+        th = _threshold(il, W0, w, V, P, L, a1, asset) * TH.row(ph, t - 1, L, V)   # the threshold's factor: the index x the path's phase (298c; ones when fixed)
         mu = None if mm is None else TH.row(mm, t - 1, L, V)                # 399c: the rate multiplier of the year (None: off)
         rf = _scaled(rate_fn, mu)
-        W0 = book.family_true() + book.pen
         pay = W0 >= wmin * th
         gr = np.tile(np.repeat(g[t - 1], L), V)
         if claim_phi > 0: out['claim'][t - 1] += agg(K.refund_claim(book, rf, th, W0, claim_phi))
@@ -237,7 +247,9 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
     A = base.adults_k.sum()                       # thousands of adults x millions of pounds per adult = billions of pounds
     w = base.weights / n_phase
     yy = np.cumprod(1.0 + gdp_g, axis=0)
-    idx = yy if index == 'gdp_pc' else np.ones_like(yy)
+    ix = TH.index(threshold_path, None) if threshold_path and 'index' in threshold_path else index      # 424c: the lever's `index` wins over the argument
+    asset = ix == 'asset'                                                               # the threshold follows the lines' wealth; the income allowance keeps GDP per head
+    idx = yy if ix in ('gdp_pc', 'asset') else np.ones_like(yy)
     V0 = {r: np.tile(v, P) for r, v in (routes or base.V0).items()}
     hh = hook is not None and hook.household                                           # the household arm keeps the public ledger (120c)
     keys = ('assessed', 'tax', 'refund', 'death_tax', 'heir', 'death_B', 'death_D', 'payers', 'entries', 'exits', 'fall_through', 'wbase', 'wtau') + (('wgain',) if hook is not None else ()) + (tuple('rc_' + k for k in _CLASSES) + tuple('pl_' + k for k in _REC) if hh else ())
@@ -256,11 +268,12 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
         book = K.Book(n, V0, alpha0={'C': 1.0, 'D': 1.0}, has_cv=has_cv, **book_kw)
         book.ledger = {k: np.zeros(n) for k in _CLASSES} if hh else None                 # per line, the state's stake by class: state_true and the refund cap read it
         prev = np.ones(n, bool) & (np.tile(base.wealth, P) >= wmin * TH.row(ph_t, 0, L))
+        a1 = {}
         for t in range(1, T + 1):
             il = np.repeat(idx[t - 1], L)
-            th = il * TH.row(ph_t, t - 1, L)
-            rf = _scaled(rate_fn, None if mm is None else TH.row(mm, t - 1, L))
             W0 = book.family_true() + book.pen                                          # the assessed base: units plus the pension balance (zero in the legacy arm)
+            th = _threshold(il, W0, w, 1, P, L, a1, asset) * TH.row(ph_t, t - 1, L)
+            rf = _scaled(rate_fn, None if mm is None else TH.row(mm, t - 1, L))
             pay = W0 >= wmin * th
             gr = np.repeat(g[t - 1], L)
             if claim_phi > 0: out['claim'][t - 1] += agg(K.refund_claim(book, rf, th, W0, claim_phi))
@@ -326,7 +339,7 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
                     out['pl_' + k][tt] += agg(np.zeros(n) + v)
             prev = pay
     if batch:
-        _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, n_phase, V0, hh, hook, tap, has_cv, death_verify, book_kw, out, A, w, ph_t, claim_phi, mm)
+        _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, n_phase, V0, hh, hook, tap, has_cv, death_verify, book_kw, out, A, w, ph_t, claim_phi, mm, asset)
     led = dict(rc={k: out.pop('rc_' + k) for k in _CLASSES}, rec={k: out.pop('pl_' + k) for k in _REC}, rk=hook.class_paths(T, P)) if hh else None
     return {**out, 'gdp_index': yy, 'adults_k': A, **({'ledger': led} if hh else {})}
 

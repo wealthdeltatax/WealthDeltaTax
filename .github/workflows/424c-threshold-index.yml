@@ -1,0 +1,24 @@
+# 424c: the payment threshold indexed to GDP, to asset values or held. Read it with read.yml or project/tools/decode_read.py.
+name: 424c threshold index study
+run-name: 424c ${{ inputs.by || 'code' }} threshold-index study
+on:
+  push:
+    branches: ['code/424-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-424c-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  study:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 424c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/threshold-index/run.py --workers {nproc} --out out
+      tables: results/threshold-index/tables.py out
+      out_dir: out
+      artifact: 424c-results
+      print: cells.csv meta.json
