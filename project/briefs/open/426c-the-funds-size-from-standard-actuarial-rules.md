@@ -1,8 +1,8 @@
 # 426: The fund's size from standard actuarial and solvency rules
 
-- **Status:** unassigned (ready to go; no agent yet)
-- **Agent:** none
-- **Needs:** 425c
+- **Status:** ready; assigned to agent 6 (author, 2026-12-15), Automated mode; waits only on its Needs line
+- **Agent:** 6
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-15
@@ -26,7 +26,7 @@ Constrain the fund by standard actuarial and solvency practice, reasonably, not 
 ## Stages and session budget
 - S1: the decomposition against (a) to (d). Checkpoint: report pushed; check: the parts sum to the fund where they should.
 - S2: the lever and its neutral test. Checkpoint: pushed; check: its smoke entry and test, the tripwire.
-- S3: the sweep. Checkpoint: report pushed; the run on Actions (`[dry]` then `[run]`).
+- S3: the sweep. Starts only after 425c is merged (guru ruling: S1 and S2 need not wait; the sweep must run on the lien-fixed model, switch on). Checkpoint: report pushed; the run on Actions (`[dry]` then `[run]`).
 Stages are the order of work, not session limits; each stage ends with a push.
 
 ## Inputs and early check (build stages)
