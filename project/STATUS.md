@@ -25,6 +25,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-15 briefs 425c (pension lien gap) and 426c (fund size from actuarial rules) written, unassigned; `project/parked-levers.md` added; 415c needs both.
 - 2026-12-15 423c retired (PR 240): the 401c/413c drift is 389c, intended.
 - 2026-12-15 409c (PR 237), 424c (PR 238), 421c (PR 239) retired. 421c found a fault candidate (the tax on unit-free pension lines is charged to no route): for the author.
 - 2026-12-15 brief 424c written (threshold indexed to asset values); 421c to agent 2, 423c to agent 5, 422r to agent 6, 424c to agent 4.
