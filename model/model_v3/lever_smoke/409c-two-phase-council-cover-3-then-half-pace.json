@@ -1,0 +1,14 @@
+{
+ "brief": "409c",
+ "name": "two-phase council, cover 3 years then half the pace",
+ "args": [
+  "--lever",
+  "council_control={\"levels\": 5, \"lag\": 1, \"phase2_f\": 0.5, \"phase2_cover\": 3.0}",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

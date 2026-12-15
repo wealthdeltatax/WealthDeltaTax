@@ -191,7 +191,7 @@ core/asset_base.py              35     60
 core/base.py                   380    220
 core/burden.py                 430    250
 core/cells.py                  80     60
-core/council.py                130    230
+core/council.py                145    230
 core/effects.py                130    150
 core/flow_rule.py              45    110
 core/fund_design.py            250    200
@@ -231,6 +231,7 @@ runner/sweeps.py               280    100
 runner/switches.py             200     60
 tests/model/model_v3/accept.sh         0     30
 tests/model/model_v3/test_converge.py 0     60
+tests/model/model_v3/test_council_phases.py 0 60
 tests/model/model_v3/test_debt_paydown.py 0 70
 tests/model/model_v3/test_fund_cap.py 0 100
 tests/model/model_v3/test_fund_cap_gdp.py 0 60
