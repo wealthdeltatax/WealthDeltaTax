@@ -514,3 +514,10 @@ Entry format, newest at the bottom:
 - Suggested lane: c
 - Status: open
 
+### `core/waterfall.py` takes every lever's hook in one loop
+- Found by: the four parallel lever merges of 2026-12-15 (410c, 411c, 412c, 413c)
+- Problem: each lever adds a block at the same point in the year loop and raises the same budget row, so parallel lever PRs conflict in the file and fit only one at a time (376 lines against 375 on `main`). Rows and lines are now sorted and one to a line; the loop is not.
+- Suggested: move lever hooks into their own modules, called from the loop by a sorted list, so a lever adds a module and one line. Behaviour identical; byte-equality tests as the proof.
+- Suggested lane: c
+- Status: open
+
