@@ -1,0 +1,38 @@
+# 425c pension lien: the 419c cells with the switch off and on (results/pension-lien/). A study run, not a check: [dry] in the head commit message of a push to the branch runs the smoke size, [run] the study, or dispatch.
+name: 425c pension lien
+run-name: 425c ${{ inputs.by || 'code' }} pension lien ${{ (inputs.smoke || contains(github.event.head_commit.message, '[dry]')) && 'dry' || 'study' }}
+on:
+  push:
+    branches: ['code/425-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      smoke: {description: 'Smoke size (the dry run)', type: boolean, default: false}
+concurrency:
+  group: study-425c-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  dry:
+    if: (github.event_name == 'workflow_dispatch' && inputs.smoke) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[dry]'))
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 425c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/pension-lien/run.py --smoke --workers {nproc} --out out
+      tables: results/pension-lien/tables.py out
+      out_dir: out
+      artifact: 425c-dry
+      timeout: 60
+      print: cells.csv meta.json
+  study:
+    if: (github.event_name == 'workflow_dispatch' && !inputs.smoke) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[run]'))
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 425c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/pension-lien/run.py --workers 3 --out out
+      tables: results/pension-lien/tables.py out
+      out_dir: out
+      artifact: 425c-results
+      timeout: 355
+      print: cells.csv meta.json
