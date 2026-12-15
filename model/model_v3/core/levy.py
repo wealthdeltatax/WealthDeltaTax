@@ -23,6 +23,7 @@ with_retirement (411c): the lines are unscaled here and `net` marks them; the sc
 import numpy as np
 
 MC = ('anchored', 'compound')
+TOP_UP = dict(trigger=0.0, step=0.1, ceiling=0.9, dwell=0, tau_f=False)          # 412c: the defaults of a `levy_top_up` dict
 PHASES = ('fixed', 'ramp', 'with_retirement')
 
 
@@ -34,6 +35,7 @@ def setting(levers):
         raise ValueError(f"levy_phase must be one of {PHASES} and levy_phase_years a whole number of 0 or more, not {ph!r} and {yrs!r}")
     if ph == 'with_retirement' and levers.get('effect_debt_pct', 0):
         raise ValueError("levy_phase 'with_retirement' with effect_debt_pct: that inflow is carried in the levy line and would be scaled with it")
+    top = top_up(levers, v)
     if v == 'constant':
         if ph == 'with_retirement' or ph == 'ramp' and yrs > 0:
             raise ValueError(f"levy_phase {ph!r} needs corporate_levy 'credited' or 'tranche', not 'constant'")
@@ -44,9 +46,49 @@ def setting(levers):
     if len(taus) != 1:
         raise ValueError(f"corporate_levy must be 'constant', 'credited' or 'tranche' with one tau_0 on the grid, not {v!r} with {taus}")
     cfg = dict(tau=float(taus[0])) if v == 'credited' else dict(tau=float(taus[0]), kind='tranche', tau_m=float(max(levers['axes']['tau_m'])))
+    cfg = cfg if top is None else {**cfg, 'topup': top}
     if ph == 'with_retirement':
         return {**cfg, 'couple': tuple(levers['levy_phase_lines'])}          # 411c: the taxes whose retired share scales the levy
     return {**cfg, 'phase_years': yrs} if ph == 'ramp' and yrs > 0 else cfg
+
+
+def top_up(levers, levy):
+    """412c: None for `levy_top_up: off` (default), else its dict with the defaults; ValueError outside the options."""
+    s = levers.get('levy_top_up', 'off')
+    if s == 'off':
+        return None
+    if not isinstance(s, dict) or set(s) - set(TOP_UP) or levy != 'tranche':
+        raise ValueError(f"levy_top_up is off or a dict with keys among {sorted(TOP_UP)} and needs corporate_levy 'tranche', not {s!r} with {levy!r}")
+    c = {**TOP_UP, **s}
+    num = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool)
+    ceil_max = float(max(levers['axes']['tau_m']))
+    if not (num(c['trigger']) and c['trigger'] >= 0 and num(c['step']) and c['step'] > 0 and num(c['ceiling']) and 0 < c['ceiling'] <= ceil_max
+            and isinstance(c['dwell'], int) and not isinstance(c['dwell'], bool) and c['dwell'] >= 0 and isinstance(c['tau_f'], bool)):
+        raise ValueError(f"levy_top_up: trigger 0 or more (% of GDP), step above 0, ceiling above 0 and at most tau_m {ceil_max}, dwell a whole number of 0 or more, tau_f true or false: {c!r}")
+    return c
+
+
+class TopUp:
+    """412c: the council's temporary top-up of tau_h (and, with `tau_f`, of tau_f) after a shortfall; the waterfall calls `year` once a year, in order. `unit` (T, P) is the percent of GDP collected per unit of rate."""
+
+    def __init__(self, c, unit, theta):
+        self.c, self.unit = c, unit
+        self.f, self.a, self.tf = 1.0 - theta['I-D7j'] / 100.0, theta['I-D7i'] / 100.0, theta['I-D7g'] / 100.0
+        self.th = self.tf * theta['I-D7h']
+        low = min(self.th, self.tf) if c['tau_f'] else self.th
+        self.k_max = max(int(np.ceil((c['ceiling'] - low) / c['step'] - 1e-9)), 0)
+        self.k, self.quiet = np.zeros(unit.shape[1], int), np.zeros(unit.shape[1], int)
+        self.LEVEL = np.zeros(unit.shape, int)
+
+    def year(self, t, short):
+        """(P,) the extra net receipt of year t (percent of GDP); `short` (P,) the shortfall of year t - 1 (percent of GDP). One step up in a year after a shortfall above the trigger; back to the base after more than `dwell` quiet years."""
+        c = self.c
+        trig = short > c['trigger']
+        self.quiet = np.where(trig, 0, self.quiet + 1)
+        self.k = np.where(self.quiet > c['dwell'], 0, np.where(trig, np.minimum(self.k + 1, self.k_max), self.k))
+        self.LEVEL[t] = self.k
+        up = lambda rate: np.maximum(np.minimum(rate + self.k * c['step'], c['ceiling']), rate) - rate
+        return self.unit[t] * self.f * (self.a * (up(self.tf) if c['tau_f'] else 0.0) + (1.0 - self.a) * up(self.th))
 
 
 def tranche(cfg, theta, amt):
@@ -61,8 +103,8 @@ def tranche(cfg, theta, amt):
     return dict(net=net, gross=net + credit, credit=credit)
 
 
-def lines(cfg, theta, g, gdp_g):
-    """{'net', 'gross', 'credit'}: three (T, P) arrays, percent of GDP."""
+def lines(cfg, theta, g, gdp_g, unit=False):
+    """{'net', 'gross', 'credit'}: three (T, P) arrays, percent of GDP; `unit` adds 'unit', the percent of GDP per unit of rate (412c)."""
     g = np.asarray(g, float)
     gg = np.broadcast_to(np.asarray(gdp_g, float).reshape(g.shape[0], -1), g.shape)
     mode = cfg.get('mc', 'anchored')
@@ -76,6 +118,8 @@ def lines(cfg, theta, g, gdp_g):
     else:
         s, gross = theta['I-D7f'] / 100.0, amt(cfg['tau'])
         out = dict(net=(1.0 - s) * gross, gross=gross, credit=s * gross)
+    if unit:
+        out['unit'] = amt(1.0)
     P = cfg.get('phase_years', 0)
     return out if not P else {k: v * np.minimum(np.arange(1, g.shape[0] + 1) / P, 1.0)[:, None] for k, v in out.items()}
 
@@ -84,4 +128,7 @@ def net(cfg, theta, g, gdp_g):
     """What `revenue.revenue` reads as `levy`: the register's constant I-D7a when cfg is None, else `lines`."""
     if cfg is None:
         return theta['I-D7a']
-    return {**lines(cfg, theta, g, gdp_g), **({'couple': cfg['couple']} if cfg.get('couple') else {})}          # 411c: the scale is applied inside the fund's year loop
+    out = lines(cfg, theta, g, gdp_g, unit='topup' in cfg)
+    if 'topup' in cfg:
+        out['topup'] = TopUp(cfg['topup'], out.pop('unit'), theta)
+    return {**out, **({'couple': cfg['couple']} if cfg.get('couple') else {})}          # 411c, 412c: both are applied inside the fund's year loop

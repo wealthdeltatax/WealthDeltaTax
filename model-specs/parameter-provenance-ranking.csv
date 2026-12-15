@@ -47,3 +47,4 @@ levers.fund_base_elasticity,unranked,,"413c: a scenario value for the fund's sha
 levers.fund_base_gdp,unranked,,"413c: a scenario value for the fund's share of an external asset base, off by default; to be swept in 413c S3",,model-specs/returns-method.md
 levers.fund_base_growth,unranked,,"413c: a scenario value for the fund's share of an external asset base, off by default; to be swept in 413c S3",,model-specs/returns-method.md
 levers.levy_phase_lines,unranked,,411c held it at corporation tax and business rates; no read varies it,,"411c cells with the lines set to corporation tax alone and to business rates alone, a and b: 4 cells of 1000 paths, about 4 weight"
+levers.levy_top_up,no movement,0,"default step 0.22 ceiling 0.9 against off, a: breach 22.7% both, severity at 20% or more 6.1 both, borrowing -20.6% from 0.03% of GDP summed (412c run 49480785313)",results/levy-top-up/report.md,
