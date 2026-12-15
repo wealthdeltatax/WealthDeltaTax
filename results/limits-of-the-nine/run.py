@@ -71,6 +71,7 @@ def cell(job):
     Lp = 100.0 * s['stock'] / s['gdp']
     rows, phi_prev = [], None
     chk = dict(D=0.0, take=0.0, levy=0.0, fund=0.0)
+    dev = 0.0
     tot = {k: 0.0 for k in chk}
     for (a, b) in fd.decades(T):
         sl = slice(a - 1, b)
@@ -81,6 +82,8 @@ def cell(job):
         rev = np.where(ys > 0, (started[sl] & (lv[sl] < 0)).sum(axis=0) / np.maximum(ys, 1), np.nan)
         fm = np.where(ys > 0, (np.maximum(lv[sl], 0) / h * started[sl]).sum(axis=0) / np.maximum(ys, 1), np.nan)
         med = lambda v: fd.pct(v, 50)
+        tot_sh = m['sh_take'] + m['sh_levy'] + m['sh_fund'] + m['sh_gap'] - 1.0                         # per path (the medians of the parts do not add to one)
+        dev = max(dev, float(np.nanmax(np.abs(tot_sh))) if np.isfinite(tot_sh).any() else 0.0)
         phi_med = med(phi[b - 1])
         rows.append(dict(situation=sit, x=x, decade=f'{a}-{b}', paths=int(Pn), started_share=float((ys > 0).mean()), D_pct_gdp=med(m['M1d']), sh_take=med(m['sh_take']), sh_levy=med(m['sh_levy']), sh_fund=med(m['sh_fund']), sh_return=med(m['sh_return']),
                          sh_gap=med(m['sh_gap']), L_close_pct_gdp=med(Lp[b - 1]), level_f_mean=med(fm), top_share=med(top), throttled_share=med(thr), reversing_share=med(rev), phi_nine_close=phi_med, phi_nine_close_p10=fd.pct(phi[b - 1], 10),
@@ -91,10 +94,9 @@ def cell(job):
             chk[k] += float(fd.dsum(v * g, a, b).sum())
     for k, v in (('D', s['M1d']), ('take', s['M1a']), ('levy', s['M1b']), ('fund', s['M1c'])):
         tot[k] = float((v * s['gdp'])[:T].sum())
-    sh = [r for r in rows if r['sh_take'] is not None and r['sh_gap'] is not None]
     info = dict(situation=sit, x=x, paths=int(Pn), horizon=int(T), decade_sums_rel_err=max(abs(chk[k] - tot[k]) / max(abs(tot[k]), 1e-30) for k in chk), sources_identity_ok=bool(s['resid_sources'].max() < fd.RES_TOL),
                 stock_identity_ok=bool(max(s['resid_383c'].max(), s['resid_m1c'].max()) < fd.RES_TOL), years_at_ok=bool(int(started.sum()) == int(sum(((started & (lv == v)).sum()) for v in range(-h, h + 1)))),
-                share_sum_max_dev=max([abs(r['sh_take'] + r['sh_levy'] + r['sh_fund'] + r['sh_gap'] - 1.0) for r in sh] or [0.0]), breach_share=float((s['unmet_pct'] > fd.BREACH).any(axis=0).mean()))
+                share_sum_max_dev=dev, breach_share=float((s['unmet_pct'] > fd.BREACH).any(axis=0).mean()))
     return rows, info
 
 
@@ -117,6 +119,7 @@ def main():
     ok = all(i['decade_sums_rel_err'] < 1e-9 and i['sources_identity_ok'] and i['stock_identity_ok'] and i['years_at_ok'] and i['share_sum_max_dev'] < 1e-6 for i in infos)
     json.dump(dict(cells=infos, all_checks_ok=ok, smoke=A_.smoke), open(f'{A_.out}/summary.json', 'w'), indent=1)
     json.dump(dict(all_checks_ok=ok), open(f'{A_.out}/checks.json', 'w'))
+    json.dump(dict(brief='409c', stage='S1', smoke=A_.smoke, horizon=hl.H, paths=P, seed=SEED, control=BASE, cells=len(jobs), thresholds=dict(top_pace=TOP_PACE, top_runway=TOP_RUN)), open(f'{A_.out}/meta.json', 'w'), indent=1, sort_keys=True)
     print(json.dumps(dict(all_checks_ok=ok, cells=len(infos))), flush=True)
 
 
