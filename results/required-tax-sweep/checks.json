@@ -1,0 +1,30 @@
+{
+ "a": {
+  "zero_differences": 0,
+  "political": 212,
+  "fund": 2,
+  "stored": [
+   236,
+   2
+  ],
+  "same_as_268c": false,
+  "paths": 1000,
+  "neutral_differences": 0,
+  "r10_differs": true,
+  "paydown_differs": true
+ },
+ "b": {
+  "zero_differences": 0,
+  "political": 184,
+  "fund": 0,
+  "stored": [
+   193,
+   0
+  ],
+  "same_as_268c": false,
+  "paths": 1000,
+  "neutral_differences": 0,
+  "r10_differs": true,
+  "paydown_differs": true
+ }
+}

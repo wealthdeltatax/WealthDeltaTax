@@ -98,6 +98,18 @@ def return_size_setting(levers):
     return dict(base=float(m), floor=float(f), q=float(q))
 
 
+def paydown_setting(levers):
+    """410c: the levers `debt_paydown_share` q (0, off, to 0.5) and `debt_paydown_fund` (model-specs/effects.md). None when q is 0: the constants are then not read."""
+    q = levers.get('debt_paydown_share', 0)
+    if q == 0 and not isinstance(q, bool):
+        return None
+    how, i, b = levers.get('debt_paydown_fund', 'moved'), levers.get('debt_real_rate_pct'), levers.get('debt_stock_gdp_pct')
+    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+    if not (num(q) and 0 < q <= 0.5 and how in ('moved', 'held') and num(i) and i >= 0 and num(b) and b > 0):
+        raise ValueError(f'debt_paydown_share lies in [0, 0.5], debt_paydown_fund is moved or held, debt_real_rate_pct at least 0, debt_stock_gdp_pct above 0: {q!r} {how!r} {i!r} {b!r}')
+    return dict(q=float(q), how=how, rate=float(i), stock=float(b))
+
+
 def check(cfg):
     """(design, n, o, cap) with the defaults filled in; ValueError outside the options."""
     cfg = dict(cfg or {})
@@ -109,6 +121,7 @@ def check(cfg):
     cfg.pop('reserve_gdp', None)                                                      # 320c: unit_setting's share, read by waterfall_fund
     cfg.pop('couple', None)                                                          # 411c: the coupled levy's arrays, read by waterfall_fund
     cfg.pop('regime', None)                                                           # 339c: the promise regime (`regime`) is read by waterfall_fund
+    cfg.pop('paydown', None)                                                          # 410c: paydown_setting's dict, read by waterfall_fund
     x = {k: cfg.pop(k, v) for k, v in EXTRA.items()}
     if x['n'] < 0 or x['o'] < 0:
         raise ValueError(f'waterfall n and o must not be negative: {x}')
@@ -166,6 +179,9 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     rsz = (cfg or {}).get('return_size')                                              # 401c: None (off), dict(base, floor, q) or (413c) dict(base, growth, z, r0)
     if rsz and gdp is None:
         raise ValueError('return_size_effect needs gdp')
+    pdn = (cfg or {}).get('paydown')                                                  # 410c: None (off) or dict(q, how, rate, stock)
+    if pdn and gdp is None:
+        raise ValueError('debt_paydown_share needs gdp')
     lA = d['l'] * (fd.rolling(ref, int(d['w'])) if lb == 'a3' else A)
     lA = np.minimum(lA, lb * np.asarray(gdp, float)) if isinstance(lb, float) else lA
     st = d['s'] * A if d['s_b'] is None else fd.stress_target(ref, d['s_b'])
@@ -189,6 +205,7 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         raise ValueError('fund_cap_gdp needs gdp')
     Uc, fl = 0.0, ({k: z() for k in ('flow_unmet', 'flow_carry', 'flow_room')} if flow else None)   # 396c: the refused part carried to next year's target; the year's records
     skipped = z() if fcap and fcap.get('gdp') else None                               # 391c: the release a council reversal withheld (pounds, per year)
+    pd = {k: z() for k in ('debt_retired', 'interest_saved')} if pdn else {}          # 410c records, only with the lever on
     re = z() if rsz else None
     share = z() if rsz and 'z' in rsz else None                                      # 413c: the fund over the external asset base
     for t in range(T):
@@ -205,7 +222,15 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
             re[t], share[t] = ab.step(rsz, r[t], S + L, np.asarray(gdp, float)[0], t)
         elif rsz:                                                                         # 401c: the return falls with the opening fund against M x GDP (smooth, no step); `r` keeps the drawn return, `re` the one earned
             re[t] = rsz['floor'] + (r[t] - rsz['floor']) / (1.0 + (np.maximum(S + L, 0.0) / (rsz['base'] * np.asarray(gdp, float)[t])) ** rsz['q'])
-        S, L = S * (1.0 + (re[t] if rsz else r[t])), L * (1.0 + (re[t] if rsz else r[t]))   # the year's return revalues the opening balances: not cash, so a loss cannot make the year's cash negative
+        earned, saved = re[t] if rsz else r[t], 0.0
+        if pdn:                                                                           # 410c: the opening reserves retire debt; the interest saved is cash of the year. `moved`: the retired share earns no return
+            K = np.maximum(S + L, 0.0)
+            Pd = np.minimum(pdn['q'] * K, pdn['stock'] / 100.0 * np.asarray(gdp, float)[t])
+            saved = pdn['rate'] / 100.0 * Pd
+            if pdn['how'] == 'moved':
+                earned = earned * (1.0 - Pd / np.where(K > TOL, K, 1.0))
+            pd['debt_retired'][t], pd['interest_saved'][t] = Pd, saved
+        S, L = S * (1.0 + earned), L * (1.0 + earned)                                     # the year's return revalues the opening balances: not cash, so a loss cannot make the year's cash negative
         S0t, L0t = S, L                                                                   # the running-cost base: assets at the start of the year, after the revaluation, before refunds
         refc, lost, gd = ref[t], np.zeros(P), np.zeros(P)                                 # 339c capped: the part of the year's claim (and of the deferred) payable this year
         if cp:
@@ -220,7 +245,7 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
             gd = U1 if rg['ceil'] is None else np.minimum(U1, rg['ceil'] / 100.0 * gdp[t])
             U1, GD = U1 - gd, GD + gd
         s1 = S                                                                            # S after step 1: empty here is the L backstop at work, a flag and not a failure
-        c = rec[t].copy()                                                                 # 2: gross receipts (taxes and levy); a carried refund is paid from them first
+        c = rec[t] + saved                                                                # 2: gross receipts (taxes and levy), and 410c's interest saved; a carried refund is paid from them first
         pU = np.minimum(c, U1)
         c, U = c - pU, U1 - pU
         cost = o / 10000.0 * (S0t + L0t)                                                  # 3: operating costs: the government's grant first (304c; none under `own`), the rest cash, then L (S is for refunds only)
@@ -330,6 +355,7 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         out.update(cap_cut=cuts, rebate=back, cap_bound_year=np.where(moved.any(axis=0), moved.argmax(axis=0) + 1, 0))
         if skipped is not None:
             out['cap_skipped'] = skipped                                                  # 391c: pounds a reversal withheld, (T, P); present only with the GDP form
+    out.update(pd)
     if share is not None:
         out['fund_share'] = share
     if fl is not None:

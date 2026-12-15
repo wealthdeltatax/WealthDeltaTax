@@ -1,0 +1,53 @@
+{
+ "brief": "410c",
+ "commit": "f9c3d5ce",
+ "seeds": [
+  20261118,
+  20261125,
+  20261201
+ ],
+ "paths": 200,
+ "horizon": 300,
+ "R": [
+  0,
+  1,
+  2,
+  5,
+  10
+ ],
+ "N": [
+  10,
+  20,
+  30
+ ],
+ "channels": {
+  "single": 1.0,
+  "pension": 0.7849344272885845,
+  "all": 2.7849344272885848
+ },
+ "w_ni": 0.21506557271141546,
+ "gov": {
+  "share": 1.0,
+  "years": 10,
+  "floor": 0.0,
+  "cooperates": true
+ },
+ "cells": 110,
+ "x_used": {
+  "a": 23.7,
+  "b": 49.4
+ },
+ "ctl": {
+  "levels": 5,
+  "r_low": 10.0,
+  "r_high": 30.0,
+  "k": 3,
+  "lag": 1,
+  "ewma": 1,
+  "dead": 0.0,
+  "step": null,
+  "dwell": 0
+ },
+ "wall_s": 1243,
+ "status": "every size is assumed, none is estimated; failures marked failed twice stop the run"
+}

@@ -1,0 +1,39 @@
+# 410c: required taxes that fall as a share of GDP (results/required-tax-sweep/). A study run, not a check: [dry] in the head commit message of a push to the branch runs the smoke size; [run] runs the study; or dispatch.
+name: 410c required-tax sweep study
+run-name: 410c ${{ inputs.by || 'code' }} required-tax sweep ${{ (inputs.smoke || contains(github.event.head_commit.message, '[dry]')) && 'dry' || 'study' }}
+on:
+  push:
+    branches: ['code/410-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      smoke: {description: 'Smoke size (the dry run)', type: boolean, default: false}
+concurrency:
+  group: study-410c-${{ github.ref }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  dry:
+    if: (github.event_name == 'workflow_dispatch' && inputs.smoke) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[dry]'))
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 410c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/required-tax-sweep/run.py --smoke --workers {nproc} --out out
+      tables: results/required-tax-sweep/tables.py out
+      out_dir: out
+      artifact: required-tax-sweep-dry
+      timeout: 60
+      print: checks.json meta.json
+  study:
+    if: (github.event_name == 'workflow_dispatch' && !inputs.smoke) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[run]'))
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 410c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/required-tax-sweep/run.py --no-expect-reproduction --workers {nproc} --out out
+      tables: results/required-tax-sweep/tables.py out
+      out_dir: out
+      artifact: required-tax-sweep-results
+      timeout: 350
+      print: tables.md checks.json meta.json
+      print_max_kb: 900

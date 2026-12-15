@@ -493,6 +493,13 @@ Entry format, newest at the bottom:
 - Suggested lane: c
 - Status: open
 
+### The 268c stored counts no longer reproduce on main
+- Found by: code / 410c S3, 2026-12-15
+- Where: the base cell of `results/effects-stage-one/run.py` `checks` (political 236 / 193, fund 2 / 0 stored)
+- Problem: main now gives political 212 and fund 2 in a, 184 and 0 in b (1,000 paths, horizon 100, own cost, constant levy), identical on `main` and on the 410c branch, so changes between 321c and 407c moved the base. A study that gates on `same_as_268c` stops unless run with `--no-expect-reproduction`.
+- Suggested lane: c (re-pin on the author's word)
+- Status: open
+
 ### `replacement.check()` does not range-check `n_one`
 - Found by: OpenAI note OA-20261214-12, checked by the guru 2026-12-14
 - Where: `model/model_v3/core/replacement.py` line 63 (`s['n_one'] = int(s['n_one'])`); `tests/model/model_v3/test_replacement.py`
