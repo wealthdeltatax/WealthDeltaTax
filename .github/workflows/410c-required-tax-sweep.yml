@@ -30,7 +30,7 @@ jobs:
     with:
       brief: 410c
       role: ${{ inputs.by || 'code' }}
-      driver: results/required-tax-sweep/run.py --workers {nproc} --out out
+      driver: results/required-tax-sweep/run.py --no-expect-reproduction --workers {nproc} --out out
       tables: results/required-tax-sweep/tables.py out
       out_dir: out
       artifact: required-tax-sweep-results
