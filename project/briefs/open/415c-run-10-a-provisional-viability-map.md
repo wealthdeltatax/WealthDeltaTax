@@ -17,6 +17,7 @@ One full run of the viability map, on the levers and findings of the briefs befo
 - Continuous wealth-growth axis 0.5 to 3% and fund-return axis 2.5 to 5.5%, with the size-dependent return (413c) as an option.
 - Proactive council (lag 1); rate only rises (399c); the 400c front schedule; levy size and threshold.
 - The 409c two-phase council, the 410c required-tax reduction (assumed, with a zero arm), the 411c corporate burden arm and the 412c top-up as arms.
+- Three seeds for every arm (author, 2026-12-15); the per-path council and shape outputs stored, so "which paths" can be answered (408c; author, 2026-12-15); the arms on the post-389c base (212 and 184 at the neutral cell), not the 268c counts.
 - Report breach, years to six, years to nine and payers, for each, with the predictions written before dispatch (the 392c pattern: predictions file, `[dry]`, then `[run]`, tolerance 1e-8 relative).
 
 ## Touches

@@ -25,6 +25,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-15 briefs 421c, 422r, 423c written (unassigned); run 10 (415c) takes three seeds and per-path outputs.
 - 2026-12-15 419c (PR 236, productivity trace) and 420c (PR 235, waterfall hooks) retired. Agents 4 and 6 free.
 - 2026-12-15 408c retired after PR 234 (second reading of run 9). 409c to agent 3, 419c to agent 4, 420c to agent 6.
 - 2026-12-15 base drift traced to 389c (PR 178, intended pack rebase: neutral counts 236/193 to 212/184); PR 230 closed; briefs 419c and 420c written (unassigned).
