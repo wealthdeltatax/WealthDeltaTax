@@ -17,25 +17,26 @@ issuance are not modelled. `g` is the pack's real capital return, not an equity 
 TRANCHE (293c): native share n (I-D7j) is attributed and credited at tau_0; the foreign rest f = 1 - n pays tau_f (I-D7g) on the attributed share a (I-D7i) and tau_h = ratio (I-D7h) x tau_f on the
 unattributed, tau_h <= tau_m. net = f (a tau_f + (1 - a) tau_h) U, credit = n tau_0 U, gross = credit + net (tau_prov = gross / U is an output), U = 100*m*max(g, 0) / (1 + gdp_g).
 
-PHASE (301c, spec Phase-in): `levy_phase` fixed (default) or ramp with `levy_phase_years` P: net, gross and credit times min(t / P, 1), t = 1 in year 1; fixed and P 0 change nothing. with_retirement is refused (a result of the run).
+PHASE (301c, spec Phase-in): `levy_phase` fixed (default) or ramp with `levy_phase_years` P: net, gross and credit times min(t / P, 1), t = 1 in year 1; fixed and P 0 change nothing.
+with_retirement (411c): the lines are unscaled here and `net` marks them; the scale (the share retired of the lever `levy_phase_lines`' taxes) is read year by year inside the waterfall (spec, Coupled to retirement).
 """
 import numpy as np
 
 MC = ('anchored', 'compound')
-PHASES = ('fixed', 'ramp')
+PHASES = ('fixed', 'ramp', 'with_retirement')
 
 
 def setting(levers):
     """None for `constant`; {'tau': tau_0} for `credited`; ValueError otherwise or when the tau_0 grid has more than one point."""
     v = levers.get('corporate_levy', 'constant')
     ph, yrs = levers.get('levy_phase', 'fixed'), levers.get('levy_phase_years', 0)
-    if ph == 'with_retirement':
-        raise ValueError("levy_phase 'with_retirement' is not built: the share retired is a result of the run (model-specs/corporate-levy.md, Phase-in)")
     if ph not in PHASES or isinstance(yrs, bool) or not isinstance(yrs, int) or yrs < 0:
         raise ValueError(f"levy_phase must be one of {PHASES} and levy_phase_years a whole number of 0 or more, not {ph!r} and {yrs!r}")
+    if ph == 'with_retirement' and levers.get('effect_debt_pct', 0):
+        raise ValueError("levy_phase 'with_retirement' with effect_debt_pct: that inflow is carried in the levy line and would be scaled with it")
     if v == 'constant':
-        if ph == 'ramp' and yrs > 0:
-            raise ValueError("levy_phase 'ramp' needs corporate_levy 'credited' or 'tranche', not 'constant'")
+        if ph == 'with_retirement' or ph == 'ramp' and yrs > 0:
+            raise ValueError(f"levy_phase {ph!r} needs corporate_levy 'credited' or 'tranche', not 'constant'")
         return None
     if v not in ('credited', 'tranche'):                                              # 351c B3: the name is checked before the grid is read
         raise ValueError(f"corporate_levy must be 'constant', 'credited' or 'tranche', not {v!r}")
@@ -43,6 +44,8 @@ def setting(levers):
     if len(taus) != 1:
         raise ValueError(f"corporate_levy must be 'constant', 'credited' or 'tranche' with one tau_0 on the grid, not {v!r} with {taus}")
     cfg = dict(tau=float(taus[0])) if v == 'credited' else dict(tau=float(taus[0]), kind='tranche', tau_m=float(max(levers['axes']['tau_m'])))
+    if ph == 'with_retirement':
+        return {**cfg, 'couple': tuple(levers['levy_phase_lines'])}          # 411c: the taxes whose retired share scales the levy
     return {**cfg, 'phase_years': yrs} if ph == 'ramp' and yrs > 0 else cfg
 
 
@@ -79,4 +82,6 @@ def lines(cfg, theta, g, gdp_g):
 
 def net(cfg, theta, g, gdp_g):
     """What `revenue.revenue` reads as `levy`: the register's constant I-D7a when cfg is None, else `lines`."""
-    return theta['I-D7a'] if cfg is None else lines(cfg, theta, g, gdp_g)
+    if cfg is None:
+        return theta['I-D7a']
+    return {**lines(cfg, theta, g, gdp_g), **({'couple': cfg['couple']} if cfg.get('couple') else {})}          # 411c: the scale is applied inside the fund's year loop
