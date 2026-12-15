@@ -15,6 +15,9 @@
 ## Decisions (author, 2026-12-15)
 A brief to test it.
 
+## Guru ruling (2026-12-15, after the early check failed)
+Go ahead with scan 2 (`--base 180d1f0 --head 8a6abaab`; 180d1f0 must give 15.8% and 0.6%, then name the first commit that gives 15.1%). The guru's expectation: 389c (`5100f443`, the pack rebased to the real income-tax series), the same intended change that moved the neutral counts from 236 and 193 to 212 and 184. Then the second run and the report. The stop rule of this brief is lifted for scan 2 only.
+
 ## Design
 Run the 401c fixed-return cell (the same settings, seed and 1,000 paths) on `git`-checked-out merge commits of main from 8a6abaab (401c's merge) to main. Bisect on the first-parent commits that touch `model/` or `data/` (suspects, in order: 404c's pack lines cad6680f, 392c's closure tolerance 1e-8 da6a2aed, 399c fa9ff534 and 396c 259c1eb9, then the 407c commits). Each run is the one cell, a few minutes; use a workflow that checks out a given ref, not the shell, if the shell cannot run it. Name the first commit where the breach moves from 15.8% and the size of the move on each failure axis. Say whether the commit's own message and brief account for it. Also check 413c's cell on that commit's parent and itself.
 
