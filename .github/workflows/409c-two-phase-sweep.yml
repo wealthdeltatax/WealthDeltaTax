@@ -1,0 +1,43 @@
+# 409c S3: the two-phase council against the single-phase council on 400c's 14 cells (results/limits-of-the-nine/sweep.py). A study run, not a check: [sweep-dry] in the head commit message of a push to the branch runs the smoke size (one part); [sweep] runs the 4 parts; or dispatch.
+name: 409c two-phase sweep
+run-name: 409c ${{ inputs.by || 'code' }} two-phase sweep ${{ (inputs.smoke || contains(github.event.head_commit.message, '[sweep-dry]')) && 'dry' || 'study' }}
+on:
+  push:
+    branches: ['code/409-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      smoke: {description: 'Smoke size (the dry run)', type: boolean, default: false}
+concurrency:
+  group: study-409c-sweep-${{ github.ref }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  dry:
+    if: (github.event_name == 'workflow_dispatch' && inputs.smoke) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[sweep-dry]'))
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 409c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/limits-of-the-nine/sweep.py --smoke --parts 4 --part 0 --workers {nproc} --out out
+      out_dir: out
+      artifact: two-phase-sweep-dry
+      timeout: 60
+      print: meta.json scores.csv
+      print_max_kb: 300
+  part:
+    if: (github.event_name == 'workflow_dispatch' && !inputs.smoke) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[sweep]'))
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 409c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/limits-of-the-nine/sweep.py --parts 4 --part ${{ matrix.part }} --workers 3 --out out
+      out_dir: out
+      artifact: ${{ format('two-phase-sweep-part-{0}-{1}', matrix.part, github.run_id) }}
+      timeout: 355
+      pins: numpy==2.5.3 pyyaml==6.0.3 pytest==9.1.1 openpyxl==3.1.5 bibtexparser==1.4.3 scipy==1.18.1
+      print: meta.json scores.csv cells.csv
+      print_max_kb: 1500

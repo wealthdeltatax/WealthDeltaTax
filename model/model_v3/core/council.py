@@ -8,6 +8,7 @@ RUNWAY  R_t = L_t / (D_t - mean of the last k years' cash), clipped to `r_cap`; 
 LEVEL   the signal 2 (R - r_low) / (r_high - r_low) - 1 clipped to [-1, 1], a dead band of half-width `dead` (0: off), rounded half away from zero to j* in -h .. h (h = (levels - 1) / 2); then the step limit `step` (levels a year, None: off)
         and the minimum dwell `dwell` (years held after a direction change, a sign change against the last non-zero level; 0: off). f = j / h scales the cap x: f > 0 the planned step, f < 0 a reinstatement (replacement.py).
 STABLE  `ok` in a year: the cuts have started and the level is its band's level. Stable from T: `w` consecutive years from T, one level, `ok`. Settled from T: `ok` and one level in every year from T to the horizon, at least `w` years of it (else right-censored). 0: right-censored.
+TWO PHASES (409c; `phase2_f` None: off, every number as before) from the year `phase2_year` (1-based) or from the first year the long reserve covers at least `phase2_cover` years of the revenue replaced (L >= cover x D, D above zero; the control reads no GDP, the 364c pin; one only), for good on that path, a positive f is capped at `phase2_f` (a share of 1, the cap x): a fast phase to the fund's size, then a slower one to hold it. A reversal (f < 0) is not capped.
 Years are 1-based in outputs, 0-based in `t`. Arrays (T, P).
 """
 
@@ -15,7 +16,7 @@ from __future__ import annotations
 
 import numpy as np
 
-COUNCIL = dict(k=3, levels=5, r_low=10.0, r_high=30.0, lag=0, ewma=1, dead=0.0, step=None, dwell=0, r_cap=200.0, watch=False, flow_aware=False)
+COUNCIL = dict(k=3, levels=5, r_low=10.0, r_high=30.0, lag=0, ewma=1, dead=0.0, step=None, dwell=0, r_cap=200.0, watch=False, flow_aware=False, phase2_f=None, phase2_year=None, phase2_cover=None)
 TOL = 1e-9
 
 
@@ -31,6 +32,12 @@ def check(c):
         raise ValueError(f'council_control: levels odd and at least three, k and ewma at least one, lag and dwell not negative, step None or at least one (all whole numbers): {c!r}')
     if not isinstance(c['watch'], bool) or not isinstance(c['flow_aware'], bool):
         raise ValueError(f'council_control: watch and flow_aware are true or false: {c!r}')
+    if c['phase2_f'] is None:
+        if c['phase2_year'] is not None or c['phase2_cover'] is not None:
+            raise ValueError(f'council_control: phase2_year and phase2_cover need phase2_f: {c!r}')
+    elif not (isinstance(c['phase2_f'], (int, float)) and not isinstance(c['phase2_f'], bool) and 0.0 <= c['phase2_f'] <= 1.0 and (c['phase2_year'] is None) != (c['phase2_cover'] is None)
+              and (c['phase2_year'] is None or whole(c['phase2_year'], 1)) and (c['phase2_cover'] is None or (isinstance(c['phase2_cover'], (int, float)) and not isinstance(c['phase2_cover'], bool) and c['phase2_cover'] > 0))):
+        raise ValueError(f'council_control: phase2_f in [0, 1] with exactly one of phase2_year (a whole year, at least 1) and phase2_cover (years of D above 0): {c!r}')
     if not (0 < c['r_low'] < c['r_high'] < c['r_cap'] and 0.0 <= c['dead'] < 1.0):
         raise ValueError(f'council_control: 0 < r_low < r_high < r_cap and dead in [0, 1): {c!r}')
     return c
@@ -53,6 +60,7 @@ class Control:
         self.cash, self.raw = np.zeros((T, P)), np.zeros((T, P))
         self.LEVEL, self.BAND, self.RUN = np.zeros((T, P), int), np.zeros((T, P), int), np.zeros((T, P))
         self.last_dir, self.last_change = np.zeros(P, int), np.full(P, -10 ** 6)
+        self.p2 = np.zeros(P, bool)                                                          # 409c: the paths in the second phase (stays set)
 
     def observe(self, t, cash, L, D, flow=None):
         """The level of year t from the year's cash (P,), the long reserve L (P,) and the council's own D (P,); sets `f` (P,), the share of the cap."""
@@ -78,6 +86,9 @@ class Control:
         flip = (sg != 0) & (self.last_dir != 0) & (sg != self.last_dir)
         self.last_change, self.last_dir = np.where(flip, t, self.last_change), np.where(sg != 0, sg, self.last_dir)
         self.lvl, self.f = j, j / float(self.h)
+        if c['phase2_f'] is not None:                                                          # 409c: the second phase caps a positive f (a reversal is not capped)
+            self.p2 = self.p2 | ((t + 1 >= c['phase2_year']) if c['phase2_year'] is not None else ((D > TOL) & (L >= c['phase2_cover'] * D)))
+            self.f = np.where(self.p2, np.minimum(self.f, c['phase2_f']), self.f)
         self.LEVEL[t], self.BAND[t], self.RUN[t] = j, js, self.sm
 
     def stable_year(self, started, w=10):
