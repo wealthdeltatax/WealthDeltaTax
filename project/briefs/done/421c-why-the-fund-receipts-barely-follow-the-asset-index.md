@@ -1,6 +1,6 @@
 # 421: Why the WDT receipts barely follow the asset index
 
-- **Status:** ready; assigned to agent 2 (author, 2026-12-15), Automated mode; waits only on its Needs line
+- **Status:** done; PR 239 merged and retired 2026-12-15
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1

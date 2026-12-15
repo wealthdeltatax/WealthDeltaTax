@@ -1,6 +1,6 @@
 # 424: The payment threshold indexed to asset values (a labelled switch)
 
-- **Status:** ready; assigned to agent 4 (author, 2026-12-15), Automated mode; waits only on its Needs line
+- **Status:** done; PR 238 merged and retired 2026-12-15
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 1
