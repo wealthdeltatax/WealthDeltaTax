@@ -1,0 +1,39 @@
+# 409c: what limits the nine under the proactive council (results/limits-of-the-nine/). A study run, not a check: [dry] in the head commit message of a push to the branch runs the smoke size; [run] runs the study; or dispatch.
+name: 409c limits of the nine study
+run-name: 409c ${{ inputs.by || 'code' }} limits of the nine ${{ (inputs.smoke || contains(github.event.head_commit.message, '[dry]')) && 'dry' || 'study' }}
+on:
+  push:
+    branches: ['code/409-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      smoke: {description: 'Smoke size (the dry run)', type: boolean, default: false}
+concurrency:
+  group: study-409c-${{ github.ref }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  dry:
+    if: (github.event_name == 'workflow_dispatch' && inputs.smoke) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[dry]'))
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 409c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/limits-of-the-nine/run.py --smoke --workers {nproc} --out out
+      tables: results/limits-of-the-nine/tables.py out
+      out_dir: out
+      artifact: limits-of-the-nine-dry
+      timeout: 60
+      print: checks.json meta.json
+  study:
+    if: (github.event_name == 'workflow_dispatch' && !inputs.smoke) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[run]'))
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 409c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/limits-of-the-nine/run.py --workers {nproc} --out out
+      tables: results/limits-of-the-nine/tables.py out
+      out_dir: out
+      artifact: limits-of-the-nine-results
+      timeout: 350
+      print: tables.md checks.json meta.json
+      print_max_kb: 900
