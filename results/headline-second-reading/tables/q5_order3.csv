@@ -1,0 +1,15 @@
+sit,x,N1,N2,N3,constant,N1>N2>N3,full order N1>N2>N3>constant,constant above N3
+a,5,1.43,0.99,0.9,0.02,True,True,False
+a,10,15.83,9.15,5.48,3.97,True,True,False
+a,20,62.81,50.98,40.61,40.85,True,False,True
+a,30,83,75.02,66.24,68.31,True,False,True
+a,40,91.39,86.44,80.16,82.59,True,False,True
+a,50,95.36,92.03,88.12,90.21,True,False,True
+a,70,97.73,95.58,92.6,94.65,True,False,True
+b,5,0.34,0.34,0.34,0,False,False,False
+b,10,0.99,0.67,0.52,0.12,True,True,False
+b,20,41.03,31.14,23.32,22.28,True,True,False
+b,30,69.41,60.36,52.09,52.75,True,False,True
+b,40,83.65,76.6,68.97,71.14,True,False,True
+b,50,91.04,86.55,80.69,83.47,True,False,True
+b,70,94.86,91.78,87.61,90.17,True,False,True

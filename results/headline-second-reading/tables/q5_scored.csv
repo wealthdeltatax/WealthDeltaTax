@@ -1,0 +1,45 @@
+prediction,sit,x,measure,range,result,verdict
+1,a,40,unreactive breach %,90 to 95,91.39,hit
+2,a,40,six median year,31 to 35,34,hit
+1,a,50,unreactive breach %,95 to 99,95.36,hit
+2,a,50,six median year,26 to 29,28,hit
+1,a,70,unreactive breach %,99 to 100,97.73,under
+2,a,70,six median year,19 to 22,25,over
+1,b,40,unreactive breach %,80 to 88,83.65,hit
+2,b,40,six median year,26 to 30,28,hit
+1,b,50,unreactive breach %,90 to 96,91.04,hit
+2,b,50,six median year,22 to 25,24,hit
+1,b,70,unreactive breach %,98 to 100,94.86,under
+2,b,70,six median year,16 to 19,22,over
+4,a,5,council lag 1 breach %,0 to 1,0.0333333,hit
+4,a,10,council lag 1 breach %,0 to 1,0.733333,hit
+4,a,20,council lag 1 breach %,0 to 1,0.166667,hit
+4,a,30,council lag 1 breach %,0 to 1,0.0333333,hit
+5,a,40,council lag 1 breach %,1 to 4,0.0333333,under
+5,a,50,council lag 1 breach %,3 to 10,0.0333333,under
+5,a,70,council lag 1 breach %,8 to 25,0.0333333,under
+4,b,5,council lag 1 breach %,0 to 1,0,hit
+4,b,10,council lag 1 breach %,0 to 1,0.0333333,hit
+4,b,20,council lag 1 breach %,0 to 1,0.533333,hit
+4,b,30,council lag 1 breach %,0 to 1,0.133333,hit
+5,b,40,council lag 1 breach %,0 to 1,0.0333333,hit
+5,b,50,council lag 1 breach %,0 to 2,0,hit
+5,b,70,council lag 1 breach %,1 to 5,0,under
+7,a,5,"council + threshold minus council alone, points",-1 to 1,-0.0333333,hit
+7,a,10,"council + threshold minus council alone, points",-1 to 1,0.533333,hit
+7,a,20,"council + threshold minus council alone, points",-1 to 1,0.466667,hit
+7,a,30,"council + threshold minus council alone, points",-1 to 1,-0.0333333,hit
+7,b,5,"council + threshold minus council alone, points",-1 to 1,0,hit
+7,b,10,"council + threshold minus council alone, points",-1 to 1,0.0333333,hit
+7,b,20,"council + threshold minus council alone, points",-1 to 1,-0.3,hit
+7,b,30,"council + threshold minus council alone, points",-1 to 1,0.133333,hit
+9,a,10,"council, cap 2 x GDP, breach %",40 to 100,96,hit
+9,a,20,"council, cap 2 x GDP, breach %",40 to 100,47.8333,hit
+9,a,30,"council, cap 2 x GDP, breach %",40 to 100,8.5,under
+9,b,10,"council, cap 2 x GDP, breach %",10 to 80,98.5333,over
+9,b,20,"council, cap 2 x GDP, breach %",10 to 80,65.4,hit
+9,b,30,"council, cap 2 x GDP, breach %",10 to 80,24.1333,hit
+10,a,10,"flat 0.1 minus as built, points",3 to 10,13.0667,over
+10,a,20,"flat 0.1 minus as built, points",3 to 10,22,over
+10,b,10,"flat 0.1 minus as built, points",under 3,2.43333,hit
+10,b,20,"flat 0.1 minus as built, points",under 3,28.3333,over
