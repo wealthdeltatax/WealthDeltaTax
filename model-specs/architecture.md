@@ -217,7 +217,7 @@ rules and budget tests           0    200
 run.py                         240     80
 runner/arm.py                  339    330
 runner/flow_switches.py        200    150
-runner/fund_switches.py         96     78
+runner/fund_switches.py         110     78
 runner/groups.py                40     60
 runner/line_anchor.py           95    135
 runner/line_growth.py           70     80
