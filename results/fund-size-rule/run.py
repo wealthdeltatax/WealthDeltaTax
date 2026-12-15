@@ -63,7 +63,7 @@ def cell(job):
     ref = g('due') - shift(g('unpaid') - g('carried_paid'))                                    # the year's refund claims (due holds the carried unpaid too)
     unpaid, cost, planned, D = g('unpaid'), g('cost_due'), g('dC_plan') + g('dL_plan'), g('D')
     take = np.maximum((np.asarray(r['M1a'], float) + np.asarray(r['M1b'], float)) / 100.0 * gdp - ref, 0.0)     # the year's receipts net of the refund claims
-    chk = float(np.abs(g('S') + g('L') - stock).max() / max(np.abs(stock).max(), 1e-30))
+    chk = float(np.abs(g('S_short') + g('L') - stock).max() / max(np.abs(stock).max(), 1e-30))
     rows, dev = [], 0.0
     for n in NS:
         for h in HS:
