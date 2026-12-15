@@ -53,8 +53,8 @@ def _tapped(*a, **k):
 
 _rv.run_lines = _tapped
 _bd, _K = sys.modules['model_v3.core.burden'], sys.modules['model_v3.core.kernel']
-_Tap, _route_tax, _step_death = _bd.Tap, _K._route_tax, _K.step_death
-DEATH, PEND = [False], {}
+_Tap, _route_tax, _step_death, _assess = _bd.Tap, _K._route_tax, _K.step_death, _K.assess
+DEATH, PEND, ACC = [False], {}, [0.0]
 
 
 def _agg(x, tap):
@@ -72,8 +72,30 @@ def _spy_route(book, fl, r, Lr):
     d = np.asarray(fl.credited.get(r, 0.0), float) * np.ones(book.n) - c0 + (fl.income - i0)     # credited pounds paid (+) or refunded (-) by route r this call; income mode adds the income paid
     tap = SPY[-1]
     pre = 'd_' if DEATH[0] else ''
+    ACC[0] = ACC[0] + np.maximum(Lr, 0.0)
     for key, v in ((f'{pre}{r}_assessed', np.maximum(Lr, 0.0)), (f'{pre}{r}_paid', np.maximum(d, 0.0)), (f'{pre}{r}_refund_assessed', np.maximum(-Lr, 0.0)), (f'{pre}{r}_refunded', np.maximum(-d, 0.0))):
         PEND[key] = PEND.get(key, 0.0) + _agg(v, tap)
+
+
+def _spy_assess(book, *a, **k):
+    ACC[0] = 0.0
+    fl = _assess(book, *a, **k)
+    tap, pre = SPY[-1], 'd_' if DEATH[0] else ''
+    L = np.asarray(fl.L, float)
+    un = np.maximum(L, 0.0) - ACC[0]                                                                          # assessed (gain) tax that no route was charged: tot <= 0 in kernel.assess, with no pension move to fall back on
+    band = np.tile(np.array(list(tap.base.band)), book.n // len(tap.base.labels))
+    pen = (np.asarray(book.pen) != 0.0) | (np.asarray(book.penp) != 0.0)
+    nou = sum(np.asarray(book.R[r]['f'], float) for r in book.routes) == 0.0                                    # the line holds no units on any route: only its pension is left
+    for key, m in (('nounits', nou), ('units', ~nou)):
+        PEND[f'{pre}UNALLOC_{key}'] = PEND.get(f'{pre}UNALLOC_{key}', 0.0) + _agg(np.where(m, un, 0.0), tap)
+        PEND[f'{pre}ASSESSED_{key}'] = PEND.get(f'{pre}ASSESSED_{key}', 0.0) + _agg(np.where(m, np.maximum(L, 0.0), 0.0), tap)
+    PEND[f'{pre}ADULTS_nounits'] = PEND.get(f'{pre}ADULTS_nounits', 0.0) + _agg(nou.astype(float), tap)           # thousands of adults on such lines at the assessment
+    PEND[f'{pre}ADULTS_all'] = PEND.get(f'{pre}ADULTS_all', 0.0) + _agg(np.ones(book.n), tap)
+    for key, m in (('nopen', ~pen), ('pen', pen), *[(str(b), band == b) for b in sorted(set(tap.base.band))]):
+        PEND[f'{pre}UNALLOC_{key}'] = PEND.get(f'{pre}UNALLOC_{key}', 0.0) + _agg(np.where(m, un, 0.0), tap)
+    PEND[f'{pre}ALL_assessed'] = PEND.get(f'{pre}ALL_assessed', 0.0) + _agg(np.maximum(L, 0.0), tap)             # the whole assessment the kernel makes (rate x delta, gains), before it is split over the routes
+    PEND[f'{pre}ALL_refund_assessed'] = PEND.get(f'{pre}ALL_refund_assessed', 0.0) + _agg(np.maximum(-L, 0.0), tap)
+    return fl
 
 
 def _spy_death(*a, **k):
@@ -100,7 +122,7 @@ class Spy(_Tap):
         PEND.clear()
 
 
-_bd.Tap, _K._route_tax, _K.step_death = Spy, _spy_route, _spy_death
+_bd.Tap, _K._route_tax, _K.step_death, _K.assess = Spy, _spy_route, _spy_death, _spy_assess
 hr.lt.theta_for, hr.lt.levy_cfg = theta_for, lambda spec: {**_cfg(spec), 'couple': ('corporation_tax', 'business_rates')}
 P10 = dict(effect_productivity_pct=10.0, effect_capital_share=0.4, effect_asset_pass=0.5)
 CELLS = [dict(name='none', eff={}), dict(name='p10', eff=P10), dict(name='p10_full_pass', eff=dict(effect_productivity_pct=10.0, effect_capital_share=1.0, effect_asset_pass=1.0)),

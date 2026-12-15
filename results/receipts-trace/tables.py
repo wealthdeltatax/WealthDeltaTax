@@ -40,8 +40,19 @@ for m in ('payers', 'wealth_per_payer', 'delta_per_payer', 'receipts'):
 L += table('The fixed lines (the largest by receipts in none, window mean): wealth per adult, million GBP, then taxed delta and receipts per adult, then ratio to base', ['line', 'band', 'cell', 'wealth', 'headroom', 'delta', 'receipts', 'wealth ratio', 'delta ratio', 'receipts ratio'],
            [[r['line'], r['band'], r['cell'], f(r['wealth'], 4), f(r['headroom'], 4), f(r['delta'], 5), f(r['receipts'], 5), f(r['wealth_ratio'], 4), f(r['delta_ratio'], 4), f(r['receipts_ratio'], 4)] for r in lines])
 rv = {(r['cell'], r['key']): float(r['value']) for r in routes}
+g = lambda c, k: rv.get((c, k), 0.0)
+U = []
+for lab, fn in (('assessed by the kernel (all lines), billions a year', lambda c: g(c, 'ALL_assessed')), ('charged to a route', lambda c: sum(g(c, f'{r}_assessed') for r in ('A', 'B', 'C', 'D', 'Cv'))),
+                ('charged to no route (assessed less charged)', lambda c: g(c, 'ALL_assessed') - sum(g(c, f'{r}_assessed') for r in ('A', 'B', 'C', 'D', 'Cv'))),
+                ('  of it, on lines with no units on any route', lambda c: g(c, 'UNALLOC_nounits')), ('  of it, on lines with units', lambda c: g(c, 'UNALLOC_units')),
+                ('  of it, on lines with a pension', lambda c: g(c, 'UNALLOC_pen')), ('  by band D8-9', lambda c: g(c, 'UNALLOC_D8-9')), ('  by band D10', lambda c: g(c, 'UNALLOC_D10')),
+                ('assessed on lines with no units (charged or not)', lambda c: g(c, 'ASSESSED_nounits')), ('adults on lines with no units, thousands', lambda c: g(c, 'ADULTS_nounits')),
+                ('adults, thousands', lambda c: g(c, 'ADULTS_all')), ('paid in the year (routes A, B, C, Cv)', lambda c: sum(g(c, f'{r}_paid') for r in ('A', 'B', 'C', 'Cv')))):
+    x = {c: fn(c) for c in cells}
+    U.append([lab] + [f(x[c], 2) for c in cells] + [f(x[c] / x[BASE[c]], 4) if x[BASE[c]] else 'nan' for c in BASE])
+L += table('Where the assessed gain tax goes, in life, window mean; the last columns are the ratio to the base cell', ['quantity'] + list(cells) + [f'{c} ratio' for c in BASE], U)
 rk = sorted({k.split('_', 1)[0] if not k.startswith('d_') else 'd_' + k.split('_')[1] for _, k in rv})
-rts = sorted({k[2:].split('_')[0] if k.startswith('d_') else k.split('_')[0] for _, k in rv})
+rts = sorted({k[2:].split('_')[0] if k.startswith('d_') else k.split('_')[0] for _, k in rv} & {'A', 'B', 'C', 'D', 'Cv'})
 for pre in ('', 'd_'):
     rows = []
     for r_ in rts:
