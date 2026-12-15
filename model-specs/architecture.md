@@ -195,6 +195,7 @@ core/council.py                145    230
 core/effects.py                160    150
 core/flow_rule.py              45    110
 core/fund_design.py            250    200
+core/fund_size.py               75     90
 core/household.py             120    150
 core/kernel.py                 660    450
 core/levy.py                    160    160

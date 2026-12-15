@@ -1,0 +1,39 @@
+# 426c: the fund's size from actuarial and solvency rules (results/fund-size-rule/). A study run, not a check: [dry] in the head commit message of a push to the branch runs the smoke size; [run] runs S1 (the decomposition); or dispatch.
+name: 426c fund size rule
+run-name: 426c ${{ inputs.by || 'code' }} fund size rule ${{ (inputs.smoke || contains(github.event.head_commit.message, '[dry]')) && 'dry' || 'S1' }}
+on:
+  push:
+    branches: ['code/426-*', 'code/426c-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      smoke: {description: 'Smoke size (the dry run)', type: boolean, default: false}
+concurrency:
+  group: study-426c-${{ github.ref }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  dry:
+    if: (github.event_name == 'workflow_dispatch' && inputs.smoke) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[dry]'))
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 426c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/fund-size-rule/run.py --smoke --workers {nproc} --out out
+      tables: results/fund-size-rule/tables.py out
+      out_dir: out
+      artifact: fund-size-rule-dry
+      timeout: 60
+      print: summary.json meta.json
+  s1:
+    if: (github.event_name == 'workflow_dispatch' && !inputs.smoke) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[run]'))
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 426c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/fund-size-rule/run.py --workers {nproc} --out out
+      tables: results/fund-size-rule/tables.py out
+      out_dir: out
+      artifact: fund-size-rule-s1
+      timeout: 350
+      print: tables.md summary.json meta.json terms.csv
+      print_max_kb: 900
