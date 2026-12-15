@@ -196,7 +196,7 @@ core/flow_rule.py              45    110
 core/fund_design.py            250    200
 core/household.py             120    150
 core/kernel.py                 660    450
-core/levy.py                    90    160
+core/levy.py                    140    160
 core/pack.py                   360    300
 core/pension_lien.py            80     95
 core/replacement.py            325    250
