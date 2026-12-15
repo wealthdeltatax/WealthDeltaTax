@@ -46,7 +46,7 @@ Situation b: breach 0.6% to 0.5% (path 495 leaves, none enters); fund median at 
 All from the job logs (`gh run download` is blocked from a session). Seed 20261118, 1,000 paths, 300 years.
 - Scan 1: run 49545450900, commit `c853c00`, 20 commits from `8a6abaab` to `49ba20d` (model as of `a531ad9`), 60 cells, none failed: `tables-scan1.md`. No commit moves the cell.
 - Scan 2: run 49631470742, commit `d7de625`, `180d1f0`, the five merges and `8a6abaab`, 21 cells, none failed: `tables-scan2.md`, `summary-scan2.json`. The first two tables were written with a caption that called the severity and persistence rows "among breaching paths"; they are shares of all paths, as above (fixed in `tables.py`).
-- Second run, to reproduce the first moving commit: run 49634548946, commit `b46058b`, the scan 2 list again: started, not read.
+- Second run, to reproduce the first moving commit: run 49634548946, commit `b46058b`, the scan 2 list again, 21 cells, none failed. Every cell equals scan 2 (breach set, the three axes and the fund percentiles): `5100f443` gives 15.1% (a) and 0.5% (b) again, its parent `f4e920d3` 15.8% and 0.6%.
 - An earlier scan 2 attempt, run 49626387723, failed before any cell (a fetch by short sha was refused); it produced no number.
 
 ## Not done
