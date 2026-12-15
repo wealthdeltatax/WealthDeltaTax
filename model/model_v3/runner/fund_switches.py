@@ -66,7 +66,7 @@ def kw(ctx):
         return {}
     if f['mode'] == 'capped':
         return dict(design=design(ctx))
-    w = {**design(ctx), 'n': val(ctx, 'I-D8l'), 'o': val(ctx, 'I-D8m'), **({'gov': ctx.gov} if getattr(ctx, 'gov', None) else {}), **({'fund_cap': ctx.fcap} if getattr(ctx, 'fcap', None) else {}), **({'flow_cap': ctx.fflow} if getattr(ctx, 'fflow', None) else {}), **({'reserve_gdp': ctx.runit} if getattr(ctx, 'runit', None) else {}), **({'l_bound': ctx.lbound} if getattr(ctx, 'lbound', None) else {}), **({'return_size': ctx.rsize} if getattr(ctx, 'rsize', None) else {})}
+    w = {**design(ctx), 'n': val(ctx, 'I-D8l'), 'o': val(ctx, 'I-D8m'), **({'gov': ctx.gov} if getattr(ctx, 'gov', None) else {}), **({'fund_cap': ctx.fcap} if getattr(ctx, 'fcap', None) else {}), **({'flow_cap': ctx.fflow} if getattr(ctx, 'fflow', None) else {}), **({'reserve_gdp': ctx.runit} if getattr(ctx, 'runit', None) else {}), **({'l_bound': ctx.lbound} if getattr(ctx, 'lbound', None) else {}), **({'return_size': ctx.rsize} if getattr(ctx, 'rsize', None) else {}), **({'paydown': ctx.paydown} if getattr(ctx, 'paydown', None) else {})}
     return dict(waterfall=w if f['replacement'] else {**w, 'cap': bool(val(ctx, 'I-D8n'))}, **(dict(repl=repl(ctx)) if f['replacement'] else {}))   # with the rule the extra-cut case sets `cap` (revenue.py)
 
 

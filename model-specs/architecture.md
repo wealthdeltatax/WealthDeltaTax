@@ -205,7 +205,7 @@ core/revenue.py                520    350
 core/schedule.py               170    120
 core/support.py                520    300
 core/threshold.py               210   120
-core/waterfall.py              330    200
+core/waterfall.py              355    200
 interface.py                    50      0
 out/assemble.py                480    180
 out/final_run.py               260    160
@@ -230,6 +230,7 @@ runner/sweeps.py               280    100
 runner/switches.py             200     60
 tests/model/model_v3/accept.sh         0     30
 tests/model/model_v3/test_converge.py 0     60
+tests/model/model_v3/test_debt_paydown.py 0 70
 tests/model/model_v3/test_fund_cap.py 0 100
 tests/model/model_v3/test_fund_cap_gdp.py 0 60
 tests/model/model_v3/test_fund_checks.py 0 80
