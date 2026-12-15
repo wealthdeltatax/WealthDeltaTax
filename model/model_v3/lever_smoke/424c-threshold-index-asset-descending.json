@@ -1,0 +1,14 @@
+{
+ "brief": "424c",
+ "name": "threshold index asset, under the descending path",
+ "args": [
+  "--lever",
+  "threshold_path={\"path\": \"descending\", \"index\": \"asset\", \"w_start\": 20, \"years\": 20, \"shape\": \"log_linear\"}",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}
