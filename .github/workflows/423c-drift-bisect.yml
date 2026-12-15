@@ -1,0 +1,28 @@
+# 423c: where the fixed-return cell moved between 401c and 413c (results/return-size-drift/). A study run: starts by dispatch or a [run] commit; a plain push starts nothing.
+# One job: the cell is checked out commit by commit (git worktree) and run in each tree; about 40 s a cell, 3 cells a commit. `refs` (comma-separated commits) replaces the default list (the base, every first-parent commit touching model/ data/ results/headline/, the head).
+name: 423c drift bisect
+run-name: 423c ${{ inputs.by || 'code' }} drift bisect ${{ inputs.refs || 'scan' }}
+on:
+  push:
+    branches: ['code/423c-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      refs: {description: 'Comma-separated commits to run (empty: the whole scan)', default: ''}
+      base: {description: 'First commit of the scan (401c merge)', default: '8a6abaab'}
+      head: {description: 'Last commit of the scan', default: '49ba20d'}
+concurrency:
+  group: study-423c-${{ github.ref }}-${{ inputs.refs || 'scan' }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 423c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/return-size-drift/run.py --base ${{ inputs.base || '8a6abaab' }} --head ${{ inputs.head || '49ba20d' }} --refs=${{ inputs.refs }} --out out
+      tables: results/return-size-drift/tables.py out
+      out_dir: out
+      artifact: ${{ format('drift-bisect-{0}', github.run_id) }}
+      print: summary.json
