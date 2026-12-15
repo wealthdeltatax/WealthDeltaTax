@@ -18,5 +18,30 @@ for fn in sorted(glob.glob(f'{d}/summary_*.json')):
                  f'{n0(fp.get("100", [None] * 3)[1])} | {n0(fp.get("300", [None] * 3)[1])} | {"n/m" if er.get("100") is None else f"{100 * er['100']:.2f}%"} | '
                  + (f'{pc(sh["median"].get("100"))} | {pc(sh["median"].get("300"))} | ' + ' / '.join(pc(v['paths']) for v in sh['passed'].values()) + f' | {pc(sh["first_breach_share"])} |' if sh else '| | | |'))
     L.append('')
+# The break-point map: each cell's breach share and the nine's never share, unreactive | proactive, with the fund's share of the base at year 100 (proactive, median).
+C = {}
+for fn in glob.glob(f'{d}/summary_*.json'):
+    S = json.load(open(fn))
+    for c in S['cells']:
+        C[(S['situation'], S['council'], S['block'], c['label'])] = c
+M = []
+if all(any(key[:3] == (s, k, b) for key in C) for s in 'ab' for k in ('unreactive', 'proactive') for b in ('return', 'base')):
+    cell = lambda s, b, l: [C[(s, k, b, l)] for k in ('unreactive', 'proactive')]
+    two = lambda cs, f: ' / '.join(f'{100 * f(c):.1f}' for c in cs)
+    breach, never = (lambda c: c['axes']['paths_with_breach']), (lambda c: c['done']['nine']['never'])
+    M = ['# The map', '', 'Every entry is unreactive / proactive, % of paths. Wealth growth at the situation\'s own value (a 1.1, b 2.1) unless stated.', '',
+         '## Against the fund\'s mean return', '', '| R | a breach | a nine never | b breach | b nine never |', '|---|---|---|---|---|']
+    for r in ('2.5', '3', '3.5', '4', '4.74', '5.5'):
+        a, b = cell('a', 'return', f'R {r}%, W 1.1'), cell('b', 'return', f'R {r}%, W 2.1')
+        M.append(f'| {r}% | {two(a, breach)} | {two(a, never)} | {two(b, breach)} | {two(b, never)} |')
+    M += ['', '## Against the asset base', '', '| B0 (UK GDPs), g | z | share of base yr 100, a / b | a breach | a nine never | b breach | b nine never |', '|---|---|---|---|---|---|---|']
+    labels = [c['label'] for c in json.load(open(f'{d}/summary_a_proactive_base.json'))['cells']]
+    for l in labels:
+        a, b = cell('a', 'base', l), cell('b', 'base', l)
+        sh = ' / '.join(f'{100 * c[1]["share"]["median"]["100"]:.1f}%' if c[1]['share'] else 'n/a' for c in (a, b))
+        name, z = (l.rsplit(', z ', 1) + ['-'])[:2] if ', z ' in l else (l, '-')
+        M.append(f'| {name} | {z} | {sh} | {two(a, breach)} | {two(a, never)} | {two(b, breach)} | {two(b, never)} |')
+    open(f'{d}/map.md', 'w').write('\n'.join(M) + '\n')
+    print('\n'.join(M))
 open(f'{d}/tables.md', 'w').write('\n'.join(L) + '\n')
 print('\n'.join(L))
