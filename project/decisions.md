@@ -2,6 +2,10 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-14 (night): OpenAI notes OA-20261214-11 to 15 read and indexed
+
+OA-12 checked: run 9's canonical `arms.csv` has 450 rows and the six rerun rows sit in a separate artifact (the report says so), so a second reading must join them; 408c now starts by building the complete 456-row file. `replacement.check()` does not range-check `n_one` (default 6; no run affected): a brief suggestion. OA-11 (actuarial frameworks) and OA-13 (sovereign balance sheet) added to the Read lines of 413c and 410c; they suggest valuing the refund promise, a capital buffer and the keep-retired commitment separately, and testing the fund and the consolidated public sector together. OA-14 (separate the mandate from specialist design, with external expertise) is for the author to judge against the model-only scope. OA-15 (a structured open-questions section for papers) kept for the papers.
+
 ## 2026-12-14 (night): the next-phase briefs assigned, Automated mode
 
 Assigned (author): agent 2 408c then 409c; agent 3 410c; agent 4 411c then 412c; agent 6 413c; agent 5 414w (waits for 408c to 413c; agent 5 is out of tokens and starts when it refreshes). 415c stays `hold` (provisional); 416r, 417c and 418c stay `unassigned` until the author is ready to write papers. Needs lines relaxed so 408c, 410c, 411c and 413c run in parallel (parallel lever briefs are the first real test of 407c's merge rules). All start in Automated mode.

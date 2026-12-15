@@ -7,7 +7,7 @@
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-14
 - **Depends on:** 321c; 311c; 342c; 401c
-- **Read:** `model-specs/effects.md`; `results/effects-spending/report.md` (the 321c findings); the effects levers in `model/model_v3/levers.json` (`effect_spend_share`, `effect_spend_elast`, `effect_debt_pct`, `effect_ramp_years`); research notes OA-20261208-01 to 11 in `project/inbox/from-openai/`; `reference/guru/brief-splitting.md`
+- **Read:** `model-specs/effects.md`; `results/effects-spending/report.md` (the 321c findings); the effects levers in `model/model_v3/levers.json` (`effect_spend_share`, `effect_spend_elast`, `effect_debt_pct`, `effect_ramp_years`); research notes OA-20261208-01 to 11 in `project/inbox/from-openai/`; `reference/guru/brief-splitting.md`; OA-20261214-13 (sovereign balance sheet) in `project/inbox/from-openai/`
 
 ## Goal
 Replacement happens if revenue grows faster than the taxes replaced, or the taxes required grow slower than revenue. Runs so far raise revenue. The author predicts government tax requirements fall as a share of GDP: less borrowing and interest through the fund's liquidity; lower health and social care costs from income security and lower living costs; lower pensions from lower compulsory NI and less need. There is no data on how, so sweep it and show what it adds.

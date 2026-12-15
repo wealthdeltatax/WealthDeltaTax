@@ -39,5 +39,8 @@ New model runs; changes to the failure definitions; the papers.
 ## Open questions
 none
 
+## Guru ruling (2026-12-14): build the complete run 9 table first
+The canonical run 9 `arms.csv` (`results/288c-49184342133-chunk-1000`, `results-out/headline-results-1000/arms.csv`) has 450 data rows; the six rows of the two rerun cells (`schedule_397:b:x10` and `x20`, `flat_0.1_end_300k`, three seeds each) are in `results/288c-49251464422-chunk-1000`, `arm_rows.json` (OpenAI note OA-20261214-12, checked by the guru). Before question 1, join them on the full key (arm, situation, x, levy, seed, shape), assert 456 rows and 456 unique keys, and write the joined file under `results/headline-second-reading/` with its source commits named. Do not change the run artifact. Read the report's own statement that 456 of 456 holds across the two files.
+
 ## Implementation notes
 Progress and change reports: `project/progress/408c.md` (the agent's file, 407c).
