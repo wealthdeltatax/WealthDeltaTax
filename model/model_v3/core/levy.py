@@ -132,3 +132,28 @@ def net(cfg, theta, g, gdp_g):
     if 'topup' in cfg:
         out['topup'] = TopUp(cfg['topup'], out.pop('unit'), theta)
     return {**out, **({'couple': cfg['couple']} if cfg.get('couple') else {})}          # 411c, 412c: both are applied inside the fund's year loop
+
+
+def couple_hook(cpl, own_A, d, lb, unit, P):
+    """420c, 411c/412c: the year-opening hook for the coupled levy: the year's levy joins y.rec, and with `own_A` the reserve unit A, S* and l A follow the receipts (`unit` is fund_design.reserve_unit). Changes arrays in place; None when off.
+    `y` holds rec, ref, A, st, lA (arrays by year), rc, rs (the records so far), gdp and `council` (the waterfall's hook)."""
+    if cpl is None:
+        return None
+
+    def year(t, y):
+        gdp = None if y.gdp is None else np.asarray(y.gdp, float)
+        cpl['scale'][t] = y.council.retired(cpl['lines']) if cpl['lines'] else 1.0
+        cpl['levy'][t] = cpl['scale'][t] * cpl['full'][t]
+        if cpl.get('topup') is not None:                                              # 412c: on last year's shortfall (not raised, unpaid, or borrowed), percent of GDP
+            short = np.zeros(P) if t == 0 else 100.0 * (y.rc['unmet'][t - 1] + y.rc['unpaid'][t - 1] + (y.rs['gov_draw'][t - 1] if y.rs else 0.0)) / gdp[t - 1]
+            cpl['extra'][t] = cpl['scale'][t] * cpl['topup'].year(t, short)
+            cpl['levy'][t] += cpl['extra'][t] / 100.0 * gdp[t]
+        y.rec[t] = y.rec[t] + cpl['levy'][t]
+        if own_A and d['a'] != 'A3':
+            y.A[t] = unit((y.rec - y.ref)[:t + 1], d, y.ref[:t + 1])[-1]
+            y.st[t] = d['s'] * y.A[t] if d['s_b'] is None else y.st[t]
+            if lb != 'a3':
+                y.lA[t] = d['l'] * y.A[t] if not isinstance(lb, float) else np.minimum(d['l'] * y.A[t], lb * gdp[t])
+        return {}
+    year.name, year.at, year.out = 'couple', 'open', lambda: {}
+    return year

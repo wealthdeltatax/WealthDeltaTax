@@ -320,3 +320,31 @@ class Replacement:
         if f is not None:
             out.update(political_size=f['unmet'], political_years=f['political_n'], political_year=f['political_year'], fill_both=f['fill'])
         return out
+
+
+
+def cap_hook(fcap, T, P):
+    """420c, 336c/361c/391c: the release hook for the fund cap: (t, y) -> dict(L), L above the cap released; None when off. `y` holds S, L, Snt, Lt, U, Uo, Dq, A, gdp and `council`. `.out()` is the records cap_cut, rebate, cap_bound_year (and cap_skipped with the GDP form)."""
+    if not fcap:
+        return None
+    cuts, back = np.zeros((T, P)), np.zeros((T, P))
+    skipped = np.zeros((T, P)) if fcap.get('gdp') else None                          # 391c: the release a council reversal withheld (pounds, per year)
+
+    def year(t, y):
+        hook = y.council
+        ceil = fcap['multiple'] * (np.asarray(y.gdp, float)[t] if fcap.get('gdp') else y.Lt)             # 336c: c x L*; 391c: g x GDP of the year
+        X_c = np.where((y.A[t] > 0) & (y.Lt > 0) & (y.S >= y.Snt - TOL), np.maximum(y.L - ceil, 0.0), 0.0)
+        X_c = np.minimum(X_c, np.maximum(y.S + y.L - hook.floor(t) - y.U - y.Uo - y.Dq, 0.0))         # 339c: and the refund claims the capped promise has deferred (Dq)
+        if fcap['use'] == 'replace_safe':                                              # 361c: and L keeps n times the D the release will add (the hook's `safe_room`)
+            X_c = np.minimum(X_c, hook.safe_room(t, y.L))
+        if skipped is not None:                                                       # 391c: in a council reversal year the reversal wins: the release is skipped (L keeps it)
+            rv = hook.reversal(t) & (X_c > TOL)
+            skipped[t], X_c = np.where(rv, X_c, 0.0), np.where(rv, 0.0, X_c)
+        cuts[t], back[t] = (hook.cap_cut(t, X_c, council_ok=True) if fcap.get('gdp') else hook.cap_cut(t, X_c)) if fcap['use'] != 'rebate' else (0.0, X_c)
+        return dict(L=y.L - cuts[t] - back[t])
+
+    def out():
+        moved = cuts + back > TOL
+        return dict(cap_cut=cuts, rebate=back, cap_bound_year=np.where(moved.any(axis=0), moved.argmax(axis=0) + 1, 0), **({} if skipped is None else dict(cap_skipped=skipped)))
+    year.name, year.at, year.out = 'fund_cap', 'release', out
+    return year
