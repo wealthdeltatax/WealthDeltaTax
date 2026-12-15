@@ -35,3 +35,8 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Happened: adding row N34 failed `standard-checks` on PR 228: the test pins the ledger at 33 rows and the committed dashboard page embeds the ledger. Pin moved to 34 and the page rebuilt.
 - Cost: one red check; two parallel briefs that each add a row will conflict on the pin and the page.
 - Suggest: drop the fixed count (the line already compares the ids with the ledger).
+### 2026-12-15 · 423c · code
+- Instruction: agent-code.md / the study workflows ("read the run"): an artifact is read with `gh run download`.
+- Happened: `gh run download 49545450900` fails from a session with 403 (agent proxy: `productionresultssa7.blob.core.windows.net` not allowed). The job log carries `tables.md` and the printed files (`print:`), so the run was read from `gh run view <id> --log`.
+- Cost: one failed call; nothing lost because the driver prints its tables.
+- Suggest: say in the code guide that a session reads a run from its log (tables and `print:` files), not from `gh run download`; a driver prints every file it needs.
