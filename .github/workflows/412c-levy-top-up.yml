@@ -1,0 +1,24 @@
+# 412c: the council top-up of tau_h and tau_f after a shortfall. Read it with read.yml or project/tools/decode_read.py.
+name: 412c levy top-up study
+run-name: 412c ${{ inputs.by || 'code' }} levy-top-up study
+on:
+  push:
+    branches: ['code/412-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-412c-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  study:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 412c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/levy-top-up/run.py --workers {nproc} --out out
+      tables: results/levy-top-up/tables.py out
+      out_dir: out
+      artifact: 412c-results
+      print: cells.csv meta.json
