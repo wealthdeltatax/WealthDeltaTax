@@ -1,6 +1,6 @@
 # 420: Split the waterfall loop into per-module hooks
 
-- **Status:** ready; assigned to agent 6 (author, 2026-12-15), Automated mode; waits only on its Needs line
+- **Status:** done; PR 235 merged and retired 2026-12-15
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 1

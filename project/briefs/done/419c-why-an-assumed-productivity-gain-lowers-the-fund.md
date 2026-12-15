@@ -1,6 +1,6 @@
 # 419: Why an assumed productivity gain lowers the fund
 
-- **Status:** ready; assigned to agent 4 (author, 2026-12-15), Automated mode; waits only on its Needs line
+- **Status:** done; PR 236 merged and retired 2026-12-15
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 1

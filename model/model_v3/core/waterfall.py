@@ -21,12 +21,16 @@ One cash simplification, labelled: the year is annual, receipts arrive after ref
 from __future__ import annotations
 
 import numpy as np
+from types import SimpleNamespace
 
-from model_v3.core import asset_base as ab, flow_rule as fr, fund_design as fd
+from model_v3.core.asset_base import return_size_setting   # 420c: the settings moved with their hooks; re-exported for the callers
+from model_v3.core.effects import paydown_setting
+from model_v3.core import asset_base as ab, effects as eff, flow_rule as fr, fund_design as fd, levy as lv, replacement as rp
 
 EXTRA = dict(n=0.0, o=0.0, cap=True)      # n: years of (D + Delta) in L*; n = 0 is the plain 3 A comparator. o: running cost, basis points of fund assets a year (219c). cap: the cap binds.
 TOL = 1e-9
 USES = ('replace', 'rebate', 'replace_safe')   # 336c: the lever `cap_release`; 361c: replace_safe
+ORDER = ('couple', 'return_size', 'paydown', 'fund_cap')   # 420c: the hooks' order, the model's: the first three open the year (levy, return, paydown), the last releases L above the cap; a new lever adds its line in `year_hooks` and here
 EVENTS = ('s_zero_after_refunds', 'l_backstop', 'l_tops_s', 's_below', 'l_below', 'refund_unpaid', 'cost_unpaid', 'political', 'gov_claim')
 
 
@@ -86,30 +90,6 @@ def bound_setting(levers):
     return None if b == 'off' else float(b)
 
 
-def return_size_setting(levers):
-    """401c: the lever `return_size_effect` ('off', 'on' or 'share'). on: `return_size_base` M (a multiple of GDP above 0), `return_size_floor` r_floor (a real return) and `return_size_q` (above 0): the year's return is r_floor + (r - r_floor) / (1 + (K / (M GDP))^q) on the opening fund K = S + L. 413c share: core/asset_base.py. None when off, so a run and its record are as before."""
-    if (e := levers.get('return_size_effect', 'off')) not in ('off', 'on', 'share'):
-        raise ValueError(f'return_size_effect is off, on or share: {e!r}')
-    if e != 'on':
-        return None if e == 'off' else ab.setting(levers)
-    m, f, q = (levers.get(k) for k in ('return_size_base', 'return_size_floor', 'return_size_q'))
-    if any(isinstance(v, bool) or not isinstance(v, (int, float)) for v in (m, f, q)) or not (m > 0 and q > 0):
-        raise ValueError(f'return_size_effect on needs return_size_base and return_size_q above 0 and a number return_size_floor: {m!r}, {f!r}, {q!r}')
-    return dict(base=float(m), floor=float(f), q=float(q))
-
-
-def paydown_setting(levers):
-    """410c: the levers `debt_paydown_share` q (0, off, to 0.5) and `debt_paydown_fund` (model-specs/effects.md). None when q is 0: the constants are then not read."""
-    q = levers.get('debt_paydown_share', 0)
-    if q == 0 and not isinstance(q, bool):
-        return None
-    how, i, b = levers.get('debt_paydown_fund', 'moved'), levers.get('debt_real_rate_pct'), levers.get('debt_stock_gdp_pct')
-    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
-    if not (num(q) and 0 < q <= 0.5 and how in ('moved', 'held') and num(i) and i >= 0 and num(b) and b > 0):
-        raise ValueError(f'debt_paydown_share lies in [0, 0.5], debt_paydown_fund is moved or held, debt_real_rate_pct at least 0, debt_stock_gdp_pct above 0: {q!r} {how!r} {i!r} {b!r}')
-    return dict(q=float(q), how=how, rate=float(i), stock=float(b))
-
-
 def check(cfg):
     """(design, n, o, cap) with the defaults filled in; ValueError outside the options."""
     cfg = dict(cfg or {})
@@ -146,6 +126,17 @@ def attach(kw, rg):
     if 'waterfall' not in kw:
         raise ValueError('promise_regime backstop or capped needs the waterfall fund (--fund waterfall)')
     return {**kw, 'waterfall': {**kw['waterfall'], 'regime': rg}}
+
+
+def year_hooks(cpl, own_A, d, lb, rsz, pdn, fcap, r, gdp, T, P):
+    """420c: the lever hooks in ORDER, each `(t, y) -> dict` of what it changes in the year's state `y` (none for a lever that is off); `.at` is 'open' or 'release'."""
+    return [h for h in (lv.couple_hook(cpl, own_A, d, lb, fd.reserve_unit, P), ab.hook(rsz, r, gdp, T, P), eff.paydown_hook(pdn, gdp, T, P), rp.cap_hook(fcap, T, P)) if h]
+
+
+def run_hooks(hooks, at, t, y):
+    for h in hooks:
+        if h.at == at:
+            vars(y).update(h(t, y))
 
 
 def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_share=0.0, unfilled_after=90, led=None, swap56=False, A=None, S0=0.0, L0=0.0):
@@ -200,40 +191,15 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     evf = {k: np.zeros((T, P), bool) for k in EVENTS}
     s_fill, l_fill, both = (np.zeros(P, int) for _ in range(3))
     viol = np.zeros(P, int)
-    cuts, back = (z(), z()) if fcap else (None, None)
     if fcap and fcap.get('gdp') and gdp is None:
         raise ValueError('fund_cap_gdp needs gdp')
     Uc, fl = 0.0, ({k: z() for k in ('flow_unmet', 'flow_carry', 'flow_room')} if flow else None)   # 396c: the refused part carried to next year's target; the year's records
-    skipped = z() if fcap and fcap.get('gdp') else None                               # 391c: the release a council reversal withheld (pounds, per year)
-    pd = {k: z() for k in ('debt_retired', 'interest_saved')} if pdn else {}          # 410c records, only with the lever on
-    re = z() if rsz else None
-    share = z() if rsz and 'z' in rsz else None                                      # 413c: the fund over the external asset base
+    y = SimpleNamespace(rec=rec, ref=ref, A=A, st=st, lA=lA, rc=rc, rs=rs, gdp=gdp, council=hook)                  # 420c: the year's state the hooks read and change
+    hooks = year_hooks(cpl, own_A, d, lb, rsz, pdn, fcap, r, gdp, T, P)
     for t in range(T):
-        if cpl is not None:                                                               # 411c: the year's levy, scaled by the share retired in the years before; A, S* and l A follow the receipts
-            cpl['scale'][t] = hook.retired(cpl['lines']) if cpl['lines'] else 1.0
-            cpl['levy'][t] = cpl['scale'][t] * cpl['full'][t]
-            if cpl.get('topup') is not None:                                              # 412c: on last year's shortfall (not raised, unpaid, or borrowed), percent of GDP
-                short = np.zeros(P) if t == 0 else 100.0 * (rc['unmet'][t - 1] + rc['unpaid'][t - 1] + (rs['gov_draw'][t - 1] if rs else 0.0)) / np.asarray(gdp, float)[t - 1]
-                cpl['extra'][t] = cpl['scale'][t] * cpl['topup'].year(t, short)
-                cpl['levy'][t] += cpl['extra'][t] / 100.0 * np.asarray(gdp, float)[t]
-            rec[t] = rec[t] + cpl['levy'][t]
-            if own_A and d['a'] != 'A3':
-                A[t] = fd.reserve_unit((rec - ref)[:t + 1], d, ref[:t + 1])[-1]
-                st[t] = d['s'] * A[t] if d['s_b'] is None else st[t]
-                if lb != 'a3':
-                    lA[t] = d['l'] * A[t] if not isinstance(lb, float) else np.minimum(d['l'] * A[t], lb * np.asarray(gdp, float)[t])
-        if share is not None:                                                             # 413c: the mean falls with the opening fund's share of the asset base
-            re[t], share[t] = ab.step(rsz, r[t], S + L, np.asarray(gdp, float)[0], t)
-        elif rsz:                                                                         # 401c: the return falls with the opening fund against M x GDP (smooth, no step); `r` keeps the drawn return, `re` the one earned
-            re[t] = rsz['floor'] + (r[t] - rsz['floor']) / (1.0 + (np.maximum(S + L, 0.0) / (rsz['base'] * np.asarray(gdp, float)[t])) ** rsz['q'])
-        earned, saved = re[t] if rsz else r[t], 0.0
-        if pdn:                                                                           # 410c: the opening reserves retire debt; the interest saved is cash of the year. `moved`: the retired share earns no return
-            K = np.maximum(S + L, 0.0)
-            Pd = np.minimum(pdn['q'] * K, pdn['stock'] / 100.0 * np.asarray(gdp, float)[t])
-            saved = pdn['rate'] / 100.0 * Pd
-            if pdn['how'] == 'moved':
-                earned = earned * (1.0 - Pd / np.where(K > TOL, K, 1.0))
-            pd['debt_retired'][t], pd['interest_saved'][t] = Pd, saved
+        y.S, y.L, y.earned, y.saved = S, L, r[t], 0.0
+        run_hooks(hooks, 'open', t, y)                                                    # 411c/412c the levy, 401c/413c the return, 410c the paydown: the opening fund retires debt, the interest saved is cash of the year
+        earned, saved = y.earned, y.saved
         S, L = S * (1.0 + earned), L * (1.0 + earned)                                     # the year's return revalues the opening balances: not cash, so a loss cannot make the year's cash negative
         S0t, L0t = S, L                                                                   # the running-cost base: assets at the start of the year, after the revaluation, before refunds
         refc, lost, gd = ref[t], np.zeros(P), np.zeros(P)                                 # 339c capped: the part of the year's claim (and of the deferred) payable this year
@@ -324,17 +290,9 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         GD = GD - rep
         if not cap_on:
             L = np.maximum(L - used - rep, 0.0)
-        if fcap:                                                                          # 336c: L above multiple x L* is released; S at target, nothing still owed, and the 313c cover floor wins
-            ceil = fcap['multiple'] * (np.asarray(gdp, float)[t] if fcap.get('gdp') else Lt)             # 336c: c x L*; 391c: g x GDP of the year
-            X_c = np.where((A[t] > 0) & (Lt > 0) & (S >= Snt - TOL), np.maximum(L - ceil, 0.0), 0.0)
-            X_c = np.minimum(X_c, np.maximum(S + L - hook.floor(t) - U - Uo - Dq, 0.0))                 # 339c: and the refund claims the capped promise has deferred (Dq)
-            if fcap['use'] == 'replace_safe':                                              # 361c: and L keeps n times the D the release will add (the hook's `safe_room`)
-                X_c = np.minimum(X_c, hook.safe_room(t, L))
-            if skipped is not None:                                                       # 391c: in a council reversal year the reversal wins: the release is skipped (L keeps it)
-                rv = hook.reversal(t) & (X_c > TOL)
-                skipped[t], X_c = np.where(rv, X_c, 0.0), np.where(rv, 0.0, X_c)
-            cuts[t], back[t] = (hook.cap_cut(t, X_c, council_ok=True) if fcap.get('gdp') else hook.cap_cut(t, X_c)) if fcap['use'] != 'rebate' else (0.0, X_c)
-            L = L - cuts[t] - back[t]
+        vars(y).update(S=S, L=L, Snt=Snt, Lt=Lt, U=U, Uo=Uo, Dq=Dq)
+        run_hooks(hooks, 'release', t, y)                                                 # 336c, 361c, 391c: L above the cap is released
+        L = y.L
         live = A[t] > 0 if d['s_b'] is None else (Snt > 0) | (Lt > 0)                   # 351c B1: with s_b the S target does not depend on A, so a window of non-positive net receipts is still live
         sok, lok = live & (S >= Snt - TOL), live & (L >= Lt - TOL)
         s_fill = np.where((s_fill == 0) & sok, t + 1, s_fill)
@@ -352,16 +310,10 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
             rc[k][t] = v
         for k, v in (dict(gov_draw=gd, gov_debt=GD, gov_repaid=rep, claim_admitted=refc, deferred=Dq, claim_lost=lost).items() if rg else ()):
             rs[k][t] = v
-    out = {**rc, 'stock': rc['S'] + rc['L'], 'A': A, 'S_target': st, 'L_target': rc['Lt'], 'rr': re if rsz else r, 's_fill': s_fill, 'l_fill': l_fill, 'fill': both, 'unfilled': (both == 0) | (both > unfilled_after),
+    out = {**rc, 'stock': rc['S'] + rc['L'], 'A': A, 'S_target': st, 'L_target': rc['Lt'], 'rr': r, 's_fill': s_fill, 'l_fill': l_fill, 'fill': both, 'unfilled': (both == 0) | (both > unfilled_after),
            'cap_violations': viol, 'design': d, 'n': n, 'o': o, 'cap_on': cap_on, **rs}
-    if fcap:
-        moved = cuts + back > TOL
-        out.update(cap_cut=cuts, rebate=back, cap_bound_year=np.where(moved.any(axis=0), moved.argmax(axis=0) + 1, 0))
-        if skipped is not None:
-            out['cap_skipped'] = skipped                                                  # 391c: pounds a reversal withheld, (T, P); present only with the GDP form
-    out.update(pd)
-    if share is not None:
-        out['fund_share'] = share
+    for h in hooks:
+        out.update(h.out())
     if fl is not None:
         out.update(fl)                                                                    # 396c: the year's refused part, the balance carried, the ceiling (T, P); present only with the rule
     out.update({f'{k}_year': v for k, v in ev.items()}, **{f'{k}_n': v for k, v in evn.items()}, **{f'{k}_flag': v for k, v in evf.items()})
