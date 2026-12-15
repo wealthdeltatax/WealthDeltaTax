@@ -2,6 +2,10 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-15: the hot lines left after 407c, fixed (guru PR)
+
+The four lever merges of 2026-12-15 still conflicted in the ranking csv (every row appended at the tail), the one long `w = {...}` line of `fund_switches.py`, the shared `waterfall.py` budget row and the waterfall loop. Fixed: the unranked rows of `parameter-provenance-ranking.csv` are sorted (a test), the waterfall settings are one line each sorted by key (a test; the 45 smoke entries with a fund give byte-identical outputs before and after), and the budget rule (the larger number on conflict; the guru checks the sum on main) is in `conventions.md`. Not fixed: the waterfall loop itself (a suggestion: lever hooks into their own modules).
+
 ## 2026-12-15: PRs 229, 228, 231, 232 merged; 410c, 411c, 412c, 413c retired
 
 Merged one at a time on a green `standard-checks` (the conflicts between them were mechanical: budget rows, ranking csv, the waterfall loop and `fund_switches.py`, resolved as unions; PR 232 is PR 230 rebuilt on main because 230 was stacked on 229, which `AGENTS.md` forbids; 230 is still open and superseded).

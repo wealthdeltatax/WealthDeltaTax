@@ -42,6 +42,7 @@ A new module needs a row in `LAYER`: an import to or from a module without one f
 - **Line budgets (R9, `budget_errors`, `test_budget.py`).** The `budgets` block of architecture 6.1 caps each
   listed file and its `test_<name>.py`; `out/` stays smaller than core plus runner; no total is stated,
   the rows are sorted by file. Raise a budget only by editing its row, if the brief allows it; the reason goes in the change report.
+  When two lever pull requests raise the same row, the merge keeps the larger number and the guru checks the sum on `main`'s run (each fits alone; the file may not fit together). A new row of `parameter-provenance-ranking.csv` goes at its sorted place in its tier's block, and a new waterfall setting in `fund_switches.py` is one line at its sorted place (tests in `test_one_item_a_line.py`).
 - **One numerics path (`numerics.py`).** Import it before numpy; it raises if numpy came first without
   `NPY_DISABLE_CPU_FEATURES` set (value `X86_V4`; see `agent-code.md`).
 
