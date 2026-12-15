@@ -69,7 +69,7 @@ else:
         rr = [get(x, '401', sit) for x in (base, par, first)]
         if any(r is None or r.get('returncode') for r in rr):
             continue
-        out += [f'Situation {sit} (401), the three failure axes, shares of all paths (severity and persistence among breaching paths):', '', f'| axis | bucket | {base[:8]} | {par[:8]} | {first[:8]} |', '|---|---|---|---|---|']
+        out += [f'Situation {sit} (401), the three failure axes, shares of all paths (the severity and the persistence buckets each add up to the breach share):', '', f'| axis | bucket | {base[:8]} | {par[:8]} | {first[:8]} |', '|---|---|---|---|---|']
         out.append(f"| breach | paths with breach | {f1(rr[0]['axes']['paths_with_breach'])} | {f1(rr[1]['axes']['paths_with_breach'])} | {f1(rr[2]['axes']['paths_with_breach'])} |")
         for axn in ('severity', 'persistence', 'runway'):
             for k in rr[0]['axes'][axn]:
