@@ -1,6 +1,6 @@
 # 423: Where the fixed-return cell moved between 401c and 413c
 
-- **Status:** ready; assigned to agent 5 (author, 2026-12-15), Automated mode; waits only on its Needs line
+- **Status:** done; PR 240 merged and retired 2026-12-15
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 1
