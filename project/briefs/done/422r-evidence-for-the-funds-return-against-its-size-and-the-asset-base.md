@@ -1,7 +1,7 @@
 # 422: Evidence for how a very large fund's return falls with its size, and the size of the asset base
 
-- **Status:** ready; assigned to agent 6 (author, 2026-12-15), Automated mode; the OpenAI agent delivered a first answer (OA-20261215-01); the brief is now to check and complete it
-- **Agent:** 6
+- **Status:** closed 2026-12-15 (author): the OpenAI note OA-20261215-01 is taken as the answer; its source verification and the recovery of 413c's B0 definitions are folded into 416r
+- **Agent:** none
 - **Needs:** none
 - **Length:** 1
 - **Asks:** none

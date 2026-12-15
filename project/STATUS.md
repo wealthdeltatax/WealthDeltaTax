@@ -14,7 +14,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 3 | free |  |
 | Agent 4 | free |  |
 | Agent 5 | 414w (The findings digest refreshed after 399c,…) |  |
-| Agent 6 | 422r (Evidence for how a very large fund's retur…) |  |
+| Agent 6 | free |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 

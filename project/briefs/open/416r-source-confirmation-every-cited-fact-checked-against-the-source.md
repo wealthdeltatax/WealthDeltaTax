@@ -15,6 +15,9 @@ AI agents hallucinate facts and sometimes cite sources they did not read. Before
 ## Decisions (author, 2026-12-14)
 No source of truth is assumed in advance. The checker reports what it finds; the author judges each mismatch.
 
+## Added 2026-12-15 (author, with 422r closed)
+Verify the sources of the OpenAI note `project/inbox/from-openai/OA-20261215-01-fund-return-size-and-asset-base-evidence.md` (ONS 10.8tn and 13.3tn, SIFMA 157.8tn and 160.7tn, MSCI 13.5tn, the GPFG's 1.5% of listed companies, Dyck and Pomorski, Chen et al., the Dutch pension cost study, the crowding study) and recover what 413c's B0 of 40, 81 and 145 UK GDPs mean (the guru's reading: 40 about global equity, 81 equity plus bonds at a UK GDP of about GBP 2.9tn; 145 unknown).
+
 ## Design
 **1. The claim ledger.** One row per checkable claim, in `research/source-check/ledger.csv`: id, where the claim is made (file and line), the claim (number, quote or statement), the cited source (URL, document, page, table or cell), who made it (agent, date), and the check: `verified-quote`, `verified-number`, `mismatch`, `source-unreachable`, `source-paywalled`, `source-not-found`, `not-checked`. No row may be blank on the check column; "not checked" is a status, not an absence.
 **2. What is in scope.** The register inputs with a source id (375 rows) and the provenance table (446 rows); the bibliography and `internal.json`; every number in the model specs and the findings digest that cites an outside source; the OpenAI notes' conclusions (`OA-*`); every figure in a `decisions.md` entry or a report that cites a stored file (trace it to the file); the papers' citations (read-only: the old papers are not updated, so only report).

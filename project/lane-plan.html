@@ -268,7 +268,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "3", name: "Agent 3", note: "" },
     { id: "4", name: "Agent 4", note: "" },
     { id: "5", name: "Agent 5", note: "414w (The findings digest refreshed after 399c,…)" },
-    { id: "6", name: "Agent 6", note: "422r (Evidence for how a very large fund's retur…)" },
+    { id: "6", name: "Agent 6", note: "" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "" },
     { id: "G", name: "Held", note: "415c (Run 10), then 416r, 417c, 418c" }
@@ -278,11 +278,10 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // plan:start
   var B = [
     { id: "414w", lane: "5", at: 0, len: 1, st: "ready", t: "The findings digest refreshed after 399c, 400c and the second reading", needs: [], why: "Bring the digest of what the model says up to date after the instruments and the search finish, so the author reads one page and not the runs.", files: "results/findings-digest.md." },
-    { id: "415c", lane: "G", at: 0, len: 2, st: "hold", t: "Run 10 (provisional): a viability map", needs: [{ id: "414w" }, { id: "422r" }], why: "One full run of the viability map, on the levers and findings of the briefs before it.", files: "results/headline/ pattern (new results/run10/); a workflow c…" },
+    { id: "415c", lane: "G", at: 0, len: 2, st: "hold", t: "Run 10 (provisional): a viability map", needs: [{ id: "414w" }], why: "One full run of the viability map, on the levers and findings of the briefs before it.", files: "results/headline/ pattern (new results/run10/); a workflow c…" },
     { id: "416r", lane: "G", at: 0, len: 4, st: "unassigned", t: "Source confirmation: every cited fact checked against its source, and failures made obvious", needs: [{ id: "415c" }], why: "AI agents hallucinate facts and sometimes cite sources they did not read.", files: "research/source-check/ (new: ledger, scripts, snapshots, rep…" },
     { id: "417c", lane: "G", at: 0, len: 4, st: "unassigned", t: "The spirit of the WDT in the author's plain English, compared with the code", needs: [{ id: "416r" }], why: "Find where the code does not do what the author means.", files: "project/audit/spirit/ (new: statement, claims, comparison, f…" },
-    { id: "418c", lane: "G", at: 0, len: 3, st: "unassigned", t: "What each brief instructed and reported done, against the code as it stands", needs: [{ id: "416r" }], why: "Over 390 briefs have changed the model, each written by one agent and built by another.", files: "project/audit/briefs/ (new: chain, one findings file per par…" },
-    { id: "422r", lane: "6", at: 0, len: 2, st: "ready", t: "Evidence for how a very large fund's return falls with its size, and the size of the asset base", needs: [], why: "413c found the conclusions break below about 4% fund return, and that how large a fund the asset base tolerates depends on the elasticity z of the return to the fund's share of the base (z 5: about 20% of the base in a at year 100; z 0.2: under 3%).", files: "A new results/fund-return-evidence/ (the two tables and a sh…" }
+    { id: "418c", lane: "G", at: 0, len: 3, st: "unassigned", t: "What each brief instructed and reported done, against the code as it stands", needs: [{ id: "416r" }], why: "Over 390 briefs have changed the model, each written by one agent and built by another.", files: "project/audit/briefs/ (new: chain, one findings file per par…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
