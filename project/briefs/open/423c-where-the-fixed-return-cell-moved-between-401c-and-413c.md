@@ -1,7 +1,7 @@
 # 423: Where the fixed-return cell moved between 401c and 413c
 
-- **Status:** unassigned (ready to go; no agent yet)
-- **Agent:** none
+- **Status:** ready; assigned to agent 5 (author, 2026-12-15), Automated mode; waits only on its Needs line
+- **Agent:** 5
 - **Needs:** none
 - **Length:** 1
 - **Asks:** none

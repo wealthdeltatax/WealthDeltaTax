@@ -264,14 +264,14 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "" },
+    { id: "2", name: "Agent 2", note: "421c (Why the WDT receipts barely follow the ass…)" },
     { id: "3", name: "Agent 3", note: "409c (What limits the nine)" },
-    { id: "4", name: "Agent 4", note: "" },
-    { id: "5", name: "Agent 5", note: "414w (The findings digest refreshed after 399c,…)" },
-    { id: "6", name: "Agent 6", note: "" },
+    { id: "4", name: "Agent 4", note: "424c (The payment threshold indexed to asset val…)" },
+    { id: "5", name: "Agent 5", note: "423c (Where the fixed-return cell moved between…), then 414w" },
+    { id: "6", name: "Agent 6", note: "422r (Evidence for how a very large fund's retur…)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "" },
-    { id: "G", name: "Held", note: "421c (Why the WDT receipts barely follow the ass…), then 422r, 423c, 415c, 416r, 417c, 418c" }
+    { id: "G", name: "Held", note: "415c (Run 10), then 416r, 417c, 418c" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
@@ -279,13 +279,14 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var B = [
     { id: "409c", lane: "3", at: 0, len: 3, st: "ready", t: "What limits the nine: the early-years decomposition and a two-phase council", needs: [], why: "Under the proactive council the breach ends but the nine is slow (a 178 years at x 20, 270 at x 30; b about 100).", files: "results/limits-of-the-nine/ (new); the council rule in model…" },
     { id: "414w", lane: "5", at: 0, len: 1, st: "ready", t: "The findings digest refreshed after 399c, 400c and the second reading", needs: [{ id: "409c" }], why: "Bring the digest of what the model says up to date after the instruments and the search finish, so the author reads one page and not the runs.", files: "results/findings-digest.md." },
-    { id: "415c", lane: "G", at: 0, len: 2, st: "hold", t: "Run 10 (provisional): a viability map", needs: [{ id: "409c" }, { id: "414w" }], why: "One full run of the viability map, on the levers and findings of the briefs before it.", files: "results/headline/ pattern (new results/run10/); a workflow c…" },
+    { id: "415c", lane: "G", at: 0, len: 2, st: "hold", t: "Run 10 (provisional): a viability map", needs: [{ id: "409c" }, { id: "414w" }, { id: "421c" }, { id: "422r" }, { id: "423c" }, { id: "424c" }], why: "One full run of the viability map, on the levers and findings of the briefs before it.", files: "results/headline/ pattern (new results/run10/); a workflow c…" },
     { id: "416r", lane: "G", at: 0, len: 4, st: "unassigned", t: "Source confirmation: every cited fact checked against its source, and failures made obvious", needs: [{ id: "415c" }], why: "AI agents hallucinate facts and sometimes cite sources they did not read.", files: "research/source-check/ (new: ledger, scripts, snapshots, rep…" },
     { id: "417c", lane: "G", at: 0, len: 4, st: "unassigned", t: "The spirit of the WDT in the author's plain English, compared with the code", needs: [{ id: "416r" }], why: "Find where the code does not do what the author means.", files: "project/audit/spirit/ (new: statement, claims, comparison, f…" },
     { id: "418c", lane: "G", at: 0, len: 3, st: "unassigned", t: "What each brief instructed and reported done, against the code as it stands", needs: [{ id: "416r" }], why: "Over 390 briefs have changed the model, each written by one agent and built by another.", files: "project/audit/briefs/ (new: chain, one findings file per par…" },
-    { id: "421c", lane: "G", at: 0, len: 1, st: "unassigned", t: "Why the WDT receipts barely follow the asset index", needs: [], why: "419c found that with the payment threshold held in pounds and asset values 2% higher (x 1.02), WDT receipts in pounds change by x 0.993, and by only x 1.029 when asset values rise as much as GDP (full pass, +10%).", files: "A new results/receipts-trace/ driver and report.md; the call…" },
-    { id: "422r", lane: "G", at: 0, len: 2, st: "unassigned", t: "Evidence for how a very large fund's return falls with its size, and the size of the asset base", needs: [], why: "413c found the conclusions break below about 4% fund return, and that how large a fund the asset base tolerates depends on the elasticity z of the return to the fund's share of the base (z 5: about 20% of the base in a at year 100; z 0.2: under 3%).", files: "A new results/fund-return-evidence/ (the two tables and a sh…" },
-    { id: "423c", lane: "G", at: 0, len: 1, st: "unassigned", t: "Where the fixed-return cell moved between 401c and 413c", needs: [], why: "413c's fixed-return cell gives an unreactive breach share of 15.1% in a, 401c's gave 15.8% (it reproduced 398c).", files: "results/return-size-drift/ (the bisect table and a short rep…" }
+    { id: "421c", lane: "2", at: 0, len: 1, st: "ready", t: "Why the WDT receipts barely follow the asset index", needs: [], why: "419c found that with the payment threshold held in pounds and asset values 2% higher (x 1.02), WDT receipts in pounds change by x 0.993, and by only x 1.029 when asset values rise as much as GDP (full pass, +10%).", files: "A new results/receipts-trace/ driver and report.md; the call…" },
+    { id: "422r", lane: "6", at: 0, len: 2, st: "ready", t: "Evidence for how a very large fund's return falls with its size, and the size of the asset base", needs: [], why: "413c found the conclusions break below about 4% fund return, and that how large a fund the asset base tolerates depends on the elasticity z of the return to the fund's share of the base (z 5: about 20% of the base in a at year 100; z 0.2: under 3%).", files: "A new results/fund-return-evidence/ (the two tables and a sh…" },
+    { id: "423c", lane: "5", at: 0, len: 1, st: "ready", t: "Where the fixed-return cell moved between 401c and 413c", needs: [], why: "413c's fixed-return cell gives an unreactive breach share of 15.1% in a, 401c's gave 15.8% (it reproduced 398c).", files: "results/return-size-drift/ (the bisect table and a short rep…" },
+    { id: "424c", lane: "4", at: 0, len: 2, st: "ready", t: "The payment threshold indexed to asset values (a labelled switch)", needs: [], why: "Today the payment threshold W_min(t) moves with GDP per head (`index='gdp_pc'`; the other value is `none`).", files: "core/revenue.py (the index choice), core/threshold.py, the t…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
