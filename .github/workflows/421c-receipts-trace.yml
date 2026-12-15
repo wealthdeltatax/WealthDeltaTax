@@ -1,0 +1,24 @@
+# 421c: why the WDT receipts barely follow the asset index. Read it with read.yml or project/tools/decode_read.py.
+name: 421c receipts trace
+run-name: 421c ${{ inputs.by || 'code' }} receipts trace
+on:
+  push:
+    branches: ['code/421-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-421c-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  study:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 421c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/receipts-trace/run.py --workers {nproc} --out out
+      tables: results/receipts-trace/tables.py out
+      out_dir: out
+      artifact: 421c-results
+      print: factors.csv meta.json
