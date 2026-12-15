@@ -1,7 +1,7 @@
 """421c: why the WDT receipts barely follow the asset index (brief 421c; follows 419c, results/productivity-trace/). READ-ONLY on the model: the 419c cells (288c's `cell()` and `run_cell()`, situation a, levy coupled to retirement, holder settings central, x 10, N1,
 end threshold GBP 150k, 1,000 paths, seed 20261118): none, p10 (productivity 10%, capital share 0.4, asset pass 0.5), p10_full_pass (capital share 1, asset pass 1), and the payment threshold held in pounds (`none_flat`, `p10_flat`).
 It keeps what revenue.run_lines returns (payers, wbase, wtau, wgain, tax, refund, the death lines) and the burden Tap's per-line record (start-of-year wealth, the delta assessed, the net), and writes, over years 91 to 100:
-factors.csv (the receipts as seven factors, chain.py), bands.csv (by wealth band: payers, wealth, wealth above the threshold, the delta taxed, receipts), years.csv (the same totals year by year), lines.csv (the largest lines by receipts in none, in every cell).
+factors.csv (the receipts as nine factors, chain.py), bands.csv (by wealth band: payers, wealth, wealth above the threshold, the delta taxed, receipts), years.csv (the same totals year by year), lines.csv (the largest lines by receipts in none, in every cell).
 Early check (419c): the receipts ratios must be 1.033 (p10), 1.029 (p10_full_pass) and 0.993 (p10_flat over none_flat), else the run stops after writing its files.
 Actions only (but --smoke: 20 paths, 150 years): NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/receipts-trace/run.py --workers N --out out [--smoke]   (by hand: PYTHONPATH=model, no -I)"""
 import sys, os, csv, json, time, argparse, importlib.util
@@ -67,7 +67,7 @@ def line_sums(tap, base, yy, flat, years):
     om, cn = np.tile(base.weights / k, k) * A, np.tile(base.adults_k / k, k)
     band = np.array(list(base.band) * k)
     groups = {'overall': np.ones(len(band), bool), **{str(b): band == b for b in sorted(set(band))}}
-    acc = {g: dict(payers=0.0, wealth=0.0, headroom=0.0, delta=0.0, receipts=0.0) for g in groups}
+    acc = {g: dict(payers=0.0, wealth=0.0, headroom=0.0, delta=0.0, gains=0.0, losses=0.0, receipts=0.0) for g in groups}
     for y in years:
         th = base.w_min * (np.ones(yy.shape[1]) if flat else yy[y - 1])            # (P,): the threshold, million pounds a person
         w0, dl, net = tap.w0[y - 1], tap.dl[y - 1], tap.net[y - 1]                 # (k L, P)
@@ -78,6 +78,8 @@ def line_sums(tap, base, yy, flat, years):
             a['wealth'] += float((om[m, None] * w0[m] * pay[m]).sum(axis=0).mean())
             a['headroom'] += float((om[m, None] * (w0[m] - th[None, :]) * pay[m]).sum(axis=0).mean())
             a['delta'] += float((om[m, None] * dl[m] * pay[m]).sum(axis=0).mean())
+            a['gains'] += float((om[m, None] * np.maximum(dl[m], 0.0) * pay[m]).sum(axis=0).mean())
+            a['losses'] += float((om[m, None] * np.minimum(dl[m], 0.0) * pay[m]).sum(axis=0).mean())
             a['receipts'] += float((om[m, None] * net[m]).sum(axis=0).mean())
     for a in acc.values():
         for key in a:
@@ -111,7 +113,7 @@ def run(c):
     b = line_sums(tap, base, yy, bool(c.get('flat')), yrs)
     gdp = np.asarray(r['gdp'], float)
     pounds_wdt = float((np.asarray(r['M1a'], float) / 100.0 * gdp)[LO - 1:HI].mean())            # 419c's receipts line, in pounds
-    errs = dict(product=abs(ch.product(f) / f['receipts'] - 1.0), run_vs_pounds=abs(f['receipts'] / pounds_wdt - 1.0), tap_vs_run=abs(b['overall']['receipts'] / f['assessed'] - 1.0),
+    errs = dict(product=abs(ch.product(f) / f['receipts'] - 1.0), run_vs_pounds=abs(f['receipts'] / pounds_wdt - 1.0), tap_vs_run=abs(b['overall']['receipts'] / f['assessed_net'] - 1.0),
                 payers_tap_vs_run=abs(b['overall']['payers'] / f['payers'] - 1.0))
     ybyy = {y: line_sums(tap, base, yy, bool(c.get('flat')), (y,))['overall'] for y in YEARS if y <= tap.w0.shape[0]}
     lm = line_means(tap, base, yy, bool(c.get('flat')), yrs)

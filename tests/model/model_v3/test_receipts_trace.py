@@ -11,7 +11,7 @@ import chain as ch
 def run(T=12, P=4, seed=3):
     rng = np.random.default_rng(seed)
     u = lambda lo, hi: rng.uniform(lo, hi, (T, P))
-    r = dict(payers=u(1e3, 3e3), wbase=u(1e3, 9e3), wtau=u(1e2, 9e2), wgain=u(1.0, 9.0), tax=u(5, 9), refund=-u(0, 2), death_tax=u(0, 1), heir=u(0, 1), death_B=u(0, 1), death_D=u(0, 1))
+    r = dict(payers=u(1e3, 3e3), wbase=u(1e3, 9e3), wtau=u(1e2, 9e2), wgain=u(1.0, 9.0), assessed=u(8, 12), tax=u(5, 9), refund=-u(0, 2), death_tax=u(0, 1), heir=u(0, 1), death_B=u(0, 1), death_D=u(0, 1))
     return r, u(10, 20)
 
 

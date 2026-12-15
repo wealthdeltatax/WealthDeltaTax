@@ -18,10 +18,10 @@ L = [f'# 421c receipts trace: {meta["cells"]} cells, {meta["paths"]} paths, seed
 cells = {r['cell']: r for r in fac}
 keys = [k for k in fac[0] if k != 'cell']
 L += table('Factors of the receipts, window mean (units: N thousand adults, wealth per payer million GBP, the rest pure numbers, receipts billion GBP)', ['factor'] + list(cells), [[k] + [f(cells[c][k], 5) for c in cells] for k in keys])
-R = [[k] + [f(float(cells[c][k]) / float(cells[BASE[c]][k]), 4) for c in BASE] for k in keys if not k.startswith('lien_')]
+R = [[k] + [f(float(cells[c][k]) / float(cells[BASE[c]][k]), 4) for c in BASE] for k in keys if not k.startswith('lien_') and float(cells['none'][k]) and float(cells['none_flat'][k])]
 L += table('Ratio to the base cell (p10 and p10_full_pass over none; p10_flat over none_flat); the factor ratios multiply to the receipts ratio', ['factor'] + list(BASE), R)
 b0 = sorted({r['band'] for r in bands})
-for m in ('payers', 'wealth', 'headroom', 'delta', 'receipts', 'wealth_per_payer', 'headroom_per_payer', 'delta_per_payer', 'receipts_per_payer'):
+for m in ('payers', 'wealth', 'headroom', 'delta', 'gains', 'losses', 'receipts', 'wealth_per_payer', 'headroom_per_payer', 'delta_per_payer', 'receipts_per_payer'):
     rows = []
     for b in b0:
         row = [b]
