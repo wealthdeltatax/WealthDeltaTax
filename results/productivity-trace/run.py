@@ -1,5 +1,5 @@
 """419c: why an assumed productivity gain lowers the fund (brief 419c; model-specs/effects.md). READ-ONLY on the model: 288c's `cell()` and `run_cell()` (results/headline/run.py), imported as 411c does, in situation a with the
-levy coupled to retirement (411c, holder settings central), productivity none against 10% (E3, capital share 0.4, asset pass 0.5, the 411c cells), and 10% with capital share 1 and asset pass 1 (the output gain shows fully in asset values).
+levy coupled to retirement (411c, holder settings central), productivity none against 10% (E3, capital share 0.4, asset pass 0.5, the 411c cells), and 10% with capital share 1 and asset pass 1 (the output gain shows fully in asset values); and the same none and 10% with the payment threshold held in pounds (`none_flat`, `p10_flat`: revenue.run_lines scales the threshold by the GDP index, a design property this pair tests, not a setting).
 Early check: the breach shares of the first two cells must be 22.7 and 25.7 (411c's), else the run stops. Per cell: the year-100 fund and its terms (decompose.py, exact), the ratios of each line, the stock-flow ratio, the breach flips.
 Actions only (but --smoke: 20 paths, 150 years): NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/productivity-trace/run.py --workers N --out out [--smoke]"""
 import sys, os, csv, json, time, argparse, importlib.util
@@ -37,15 +37,21 @@ def theta_for(spec, th):
     return out
 
 
+FLAT = dict(on=False)
+_rv = sys.modules['model_v3.core.revenue']
+_run_lines = _rv.run_lines
+_rv.run_lines = lambda *a, **k: _run_lines(*a, **({**k, 'index': 'flat'} if FLAT['on'] else k))   # the payment threshold held in pounds: revenue.run_lines scales it by the GDP index unless `index` is not 'gdp_pc'
 hr.lt.theta_for, hr.lt.levy_cfg = theta_for, lambda spec: {**_cfg(spec), 'couple': (CT, BR)}
 CELLS = [dict(name='none', eff={}), dict(name='p10', eff=dict(effect_productivity_pct=10.0, effect_capital_share=0.4, effect_asset_pass=0.5)),
-         dict(name='p10_full_pass', eff=dict(effect_productivity_pct=10.0, effect_capital_share=1.0, effect_asset_pass=1.0))]
+         dict(name='p10_full_pass', eff=dict(effect_productivity_pct=10.0, effect_capital_share=1.0, effect_asset_pass=1.0)),
+         dict(name='none_flat', eff={}, flat=True), dict(name='p10_flat', eff=dict(effect_productivity_pct=10.0, effect_capital_share=0.4, effect_asset_pass=0.5), flat=True)]
 RATIOS = ('gdp', 'stock', 'wdt', 'levy', 'D', 'repl_paid', 'due', 'cost_paid')
 EXPECT = {'none': 22.7, 'p10': 25.7}
 
 
 def run(c):
     t0 = time.time()
+    FLAT['on'] = bool(c.get('flat'))
     raw, hk, ctx0, th2, x = hr.run_cell(hr.cell('a', eff=c['eff']), SEED, 0, N)
     r, f = raw.r, raw.r['fund']
     gdp = np.asarray(r['gdp'], float)
