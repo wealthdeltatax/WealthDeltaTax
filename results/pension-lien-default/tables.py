@@ -100,10 +100,11 @@ for ix in ('gdp_pc', 'none'):
         pk_open, pl_open = led('PK')[LO - 2:HI - 1].mean(axis=0), led('bal')[LO - 2:HI - 1].mean(axis=0)                      # the year-end before each year read: what the assessment nets (years LO-1 to HI-1)
         pl100 = led('bal')[HI - 1]
         cum = {k: led(k)[:HI].sum(axis=0) for k in ('new', 'accr', 'settled', 'wo', 'setp', 'setc')}
+        dr_mean = np.cumsum(led('setp'), axis=0)[LO - 1:HI].mean(axis=0)                                                      # the pension drawn at settlement, cumulated to each year of the band and averaged: the same timing as the gap
         car = ser(on, 'CARRIED|all')[:HI].sum(axis=0)
         L += ['### 6. Reconciliation: the wealth gap against the ledger and the tax carried, by wealth line (all lines)', '',
-              f'Billions of pounds. Gap = wealth read by assess, on minus off, mean of years {LO} to {HI}. Netted at the open = the kernel part PK of the lien at the close of the year before, mean of years {LO - 1} to {HI - 1} (what the assessment nets from the pension). Ledger = PL. Cumulated to year {HI}: carried = the pension taken off by `carry`; new, accrued, settled (of which drawn from the pension), written off are the ledger flows. Check = new + accrued - settled - written off - balance at year {HI} (must be 0). Remainder = gap + netted at the open (zero if the gap were only the netting); after draws = remainder + the pension drawn at settlement, cumulated (undiscounted).', '',
-              '| line | gap | netted at the open (PK) | ledger PL at the open | PL at year %d | carried since year 1 | ledger new | accrued | settled | of which drawn from the pension | written off | check | remainder | remainder after draws |' % HI, '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|']
+              f'Billions of pounds. Gap = wealth read by assess, on minus off, mean of years {LO} to {HI}. Netted at the open = the kernel part PK of the lien at the close of the year before, mean of years {LO - 1} to {HI - 1} (what the assessment nets from the pension). Ledger = PL. Cumulated to year {HI}: carried = the pension taken off by `carry`; new, accrued, settled (of which drawn from the pension), written off are the ledger flows. Check = new + accrued - settled - written off - balance at year {HI} (must be 0). Remainder = gap + netted at the open (zero if the gap were only the netting); after draws = remainder + the pension drawn at settlement, cumulated to each year of the band and averaged (the same timing as the gap; undiscounted, so a lower bound on the effect of the draws on a growing pension).', '',
+              '| line | gap | netted at the open (PK) | ledger PL at the open | PL at year %d | carried since year 1 | ledger new | accrued | settled | of which drawn from the pension | written off | check | remainder | remainder after draws (timing of the gap) |' % HI, '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|']
         S = np.zeros(14)
         rows = []
         for i, lab in enumerate(T[off]['labels']):
@@ -111,7 +112,7 @@ for ix in ('gdp_pc', 'none'):
                 continue
             chk = cum['new'][i] + cum['accr'][i] - cum['settled'][i] - cum['wo'][i] - pl100[i]
             rem = gap[i] + pk_open[i]
-            rows.append((lab, gap[i], pk_open[i], pl_open[i], pl100[i], car[i], cum['new'][i], cum['accr'][i], cum['settled'][i], cum['setp'][i], cum['wo'][i], chk, rem, rem + cum['setp'][i]))
+            rows.append((lab, gap[i], pk_open[i], pl_open[i], pl100[i], car[i], cum['new'][i], cum['accr'][i], cum['settled'][i], cum['setp'][i], cum['wo'][i], chk, rem, rem + dr_mean[i]))
         tots = [sum(r[j] for r in rows) for j in range(1, 14)]
         for r in rows + [('all lines',) + tuple(tots)]:
             L.append(f'| {r[0]} | ' + ' | '.join(f1(x) for x in r[1:]) + ' |')
