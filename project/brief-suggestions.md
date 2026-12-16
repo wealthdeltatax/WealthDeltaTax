@@ -520,4 +520,5 @@ Entry format, newest at the bottom:
 - Suggested: move lever hooks into their own modules, called from the loop by a sorted list, so a lever adds a module and one line. Behaviour identical; byte-equality tests as the proof.
 - Suggested lane: c
 - Status: open
+- **The dashboard build test pins the ledger row count (413c friction, 2026-12-14).** `tests/project/tools/test_dashboard_build.py` fixes the count at 34 and the committed dashboard page embeds the ledger, so two parallel briefs that each add an assumptions-ledger row conflict on the pin and the page. The test already compares the ids with the ledger: drop the fixed count and generate the page after a merge as for the lane plan.
 

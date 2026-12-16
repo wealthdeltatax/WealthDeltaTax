@@ -32,3 +32,14 @@ Right before the author is ready to write papers. No source of truth: the author
 | 416r | Source confirmation: a claim ledger, fetched snapshots, quote and number matching, blind re-check, planted-error canaries, failures made obvious |
 | 417c | The author explains the WDT in plain English (agent reads no code first), then the spirit is compared with the code |
 | 418c | What each brief instructed and reported done, against the code at main, with the supersession chain; runs in parallel with 417c |
+
+## Before run 10: the sanity checks (author, 2026-12-16; proposed, not yet briefed)
+Run 9 was preceded by a base check (389c rebase, 390c household wealth base, 394c provenance, 395r source re-read, predictions written first). The same kind of pass before run 10, run late and read by the author:
+1. **The base reproduces itself.** The neutral cell gives 212 and 184 (post-389c); a stored run 9 cell reproduces on main; every report names the tree it ran on (423c).
+2. **Every parameter has a source or a reason** (416r: the claim ledger, snapshots, quote and number matching, canaries); the fund-size sources (OA-20261215-01) and 413c's B0 definitions included.
+3. **The spirit against the code** (417c) and **each brief's instructions against the code** (418c), the author judging every difference.
+4. **Fund size and lien settled:** 426c merged and its rule chosen as an arm; 425c's switch ruled on (default or not); the threshold index three-way switch in.
+5. **Tests and pins fresh:** all lever smoke entries, the tripwire, budgets, the byte-equality tests, the 20-path numbers (re-pinned only on the author's word); dead metadata (`schedule_family`, `threshold_basis`) removed; the `n_one` range check in `replacement.check()`.
+6. **Predictions committed first**, each naming its measure and axis (392c); three seeds; per-path council and shape outputs stored; the plan sized by an S1 and approved by the guru; one part dispatched and read before the others.
+7. **Housekeeping:** stale branches removed (the author, by hand), STATUS, lane plan and decisions current, friction log triaged.
+

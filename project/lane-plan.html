@@ -282,7 +282,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "416r", lane: "G", at: 0, len: 4, st: "unassigned", t: "Source confirmation: every cited fact checked against its source, and failures made obvious", needs: [{ id: "415c" }], why: "AI agents hallucinate facts and sometimes cite sources they did not read.", files: "research/source-check/ (new: ledger, scripts, snapshots, rep…" },
     { id: "417c", lane: "G", at: 0, len: 4, st: "unassigned", t: "The spirit of the WDT in the author's plain English, compared with the code", needs: [{ id: "416r" }], why: "Find where the code does not do what the author means.", files: "project/audit/spirit/ (new: statement, claims, comparison, f…" },
     { id: "418c", lane: "G", at: 0, len: 3, st: "unassigned", t: "What each brief instructed and reported done, against the code as it stands", needs: [{ id: "416r" }], why: "Over 390 briefs have changed the model, each written by one agent and built by another.", files: "project/audit/briefs/ (new: chain, one findings file per par…" },
-    { id: "426c", lane: "6", at: 0, len: 3, st: "ready", t: "The fund's size from standard actuarial and solvency rules", needs: [], why: "The fund reaches 18 to 31 times GDP in the tested configuration.", files: "results/fund-size-rule/ (new), the rule in core/ (a hook in…" }
+    { id: "426c", lane: "6", at: 0, len: 3, st: "under", t: "The fund's size from standard actuarial and solvency rules", needs: [], why: "The fund reaches 18 to 31 times GDP in the tested configuration.", files: "results/fund-size-rule/ (new), the rule in core/ (a hook in…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });

@@ -25,6 +25,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-16 housekeeping: friction log triaged and the code guide updated; branch audit (113 deletable, listed for the author); pre-run-10 checks outlined in `next-phase.md`.
 - 2026-12-16 425c retired (PR 241): the pension lien switch, off by default; receipts x1.4 with it on, fund and breach barely move.
 - 2026-12-15 briefs 425c (pension lien gap) and 426c (fund size from actuarial rules) written, unassigned; `project/parked-levers.md` added; 415c needs both.
 - 2026-12-15 423c retired (PR 240): the 401c/413c drift is 389c, intended.

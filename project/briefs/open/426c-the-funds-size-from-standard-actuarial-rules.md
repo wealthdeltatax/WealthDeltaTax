@@ -1,6 +1,6 @@
 # 426: The fund's size from standard actuarial and solvency rules
 
-- **Status:** ready; assigned to agent 6 (author, 2026-12-15), Automated mode; waits only on its Needs line
+- **Status:** underway; agent 6, Automated mode; PR 242 (S1, S2) open; S3 waits for 425c (merged 2026-12-16, so it may start)
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3
