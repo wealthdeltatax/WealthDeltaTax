@@ -5,7 +5,7 @@ import pathlib
 import numpy as np
 import pytest
 
-SPEC = importlib.util.spec_from_file_location('ldw_majority_run', pathlib.Path(__file__).parents[3] / 'results' / 'ldw-majority' / 'run.py')
+SPEC = importlib.util.spec_from_file_location('ldw_majority_run', pathlib.Path(__file__).parents[2] / 'results' / 'ldw-majority' / 'run.py')
 M = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(M)
 
