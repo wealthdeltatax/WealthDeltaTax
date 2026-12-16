@@ -1,0 +1,1223 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1192" height="1174" viewBox="0 0 1192 1174" font-family="sans-serif" font-size="11">
+<rect width="1192" height="1174" fill="#fff"/>
+<text x="10" y="20" font-size="15">Cheapest system for the taxpayer across the price of market risk (theta) and the regime hazard (h, the same for every system)</text>
+<text x="10" y="38">Colour and first label: cheapest system. Number: rank of the flat WDT (1 = cheapest; - = it cannot raise the revenue). 429c, run 49755706624, commit d2b123d8.</text>
+<text x="10" y="70" font-size="12" font-weight="bold">Situation a, model level (0.476% of wealth): 259c comparators</text>
+<text x="83.0" y="102" text-anchor="middle">0</text>
+<text x="129.0" y="102" text-anchor="middle">0.1</text>
+<text x="175.0" y="102" text-anchor="middle">0.2</text>
+<text x="221.0" y="102" text-anchor="middle">0.3</text>
+<text x="267.0" y="102" text-anchor="middle">0.4</text>
+<text x="313.0" y="102" text-anchor="middle">0.5</text>
+<text x="359.0" y="102" text-anchor="middle">0.6</text>
+<text x="405.0" y="102" text-anchor="middle">0.7</text>
+<text x="451.0" y="102" text-anchor="middle">0.8</text>
+<text x="497.0" y="102" text-anchor="middle">0.9</text>
+<text x="543.0" y="102" text-anchor="middle">1</text>
+<text x="54" y="127" text-anchor="end">h 0%</text>
+<rect x="60" y="110" width="45" height="25" fill="#2e7d4f"/>
+<text x="83.0" y="121" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="83.0" y="132" text-anchor="middle" fill="#fff">4</text>
+<rect x="106" y="110" width="45" height="25" fill="#2e7d4f"/>
+<text x="129.0" y="121" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="129.0" y="132" text-anchor="middle" fill="#fff">4</text>
+<rect x="152" y="110" width="45" height="25" fill="#2e7d4f"/>
+<text x="175.0" y="121" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="175.0" y="132" text-anchor="middle" fill="#fff">5</text>
+<rect x="198" y="110" width="45" height="25" fill="#2e7d4f"/>
+<text x="221.0" y="121" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="221.0" y="132" text-anchor="middle" fill="#fff">6</text>
+<rect x="244" y="110" width="45" height="25" fill="#2e7d4f"/>
+<text x="267.0" y="121" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="267.0" y="132" text-anchor="middle" fill="#fff">6</text>
+<rect x="290" y="110" width="45" height="25" fill="#2e7d4f"/>
+<text x="313.0" y="121" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="313.0" y="132" text-anchor="middle" fill="#fff">6</text>
+<rect x="336" y="110" width="45" height="25" fill="#c9a227"/>
+<text x="359.0" y="121" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="359.0" y="132" text-anchor="middle" fill="#111">9</text>
+<rect x="382" y="110" width="45" height="25" fill="#c9a227"/>
+<text x="405.0" y="121" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="405.0" y="132" text-anchor="middle" fill="#111">9</text>
+<rect x="428" y="110" width="45" height="25" fill="#c9a227"/>
+<text x="451.0" y="121" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="451.0" y="132" text-anchor="middle" fill="#111">9</text>
+<rect x="474" y="110" width="45" height="25" fill="#c9a227"/>
+<text x="497.0" y="121" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="497.0" y="132" text-anchor="middle" fill="#111">9</text>
+<rect x="520" y="110" width="45" height="25" fill="#8a8a8a"/>
+<text x="543.0" y="121" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="543.0" y="132" text-anchor="middle" fill="#111">9</text>
+<text x="54" y="153" text-anchor="end">h 0.5%</text>
+<rect x="60" y="136" width="45" height="25" fill="#2e7d4f"/>
+<text x="83.0" y="147" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="83.0" y="158" text-anchor="middle" fill="#fff">4</text>
+<rect x="106" y="136" width="45" height="25" fill="#2e7d4f"/>
+<text x="129.0" y="147" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="129.0" y="158" text-anchor="middle" fill="#fff">4</text>
+<rect x="152" y="136" width="45" height="25" fill="#2e7d4f"/>
+<text x="175.0" y="147" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="175.0" y="158" text-anchor="middle" fill="#fff">5</text>
+<rect x="198" y="136" width="45" height="25" fill="#2e7d4f"/>
+<text x="221.0" y="147" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="221.0" y="158" text-anchor="middle" fill="#fff">6</text>
+<rect x="244" y="136" width="45" height="25" fill="#2e7d4f"/>
+<text x="267.0" y="147" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="267.0" y="158" text-anchor="middle" fill="#fff">6</text>
+<rect x="290" y="136" width="45" height="25" fill="#2e7d4f"/>
+<text x="313.0" y="147" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="313.0" y="158" text-anchor="middle" fill="#fff">7</text>
+<rect x="336" y="136" width="45" height="25" fill="#c9a227"/>
+<text x="359.0" y="147" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="359.0" y="158" text-anchor="middle" fill="#111">9</text>
+<rect x="382" y="136" width="45" height="25" fill="#c9a227"/>
+<text x="405.0" y="147" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="405.0" y="158" text-anchor="middle" fill="#111">9</text>
+<rect x="428" y="136" width="45" height="25" fill="#c9a227"/>
+<text x="451.0" y="147" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="451.0" y="158" text-anchor="middle" fill="#111">9</text>
+<rect x="474" y="136" width="45" height="25" fill="#c9a227"/>
+<text x="497.0" y="147" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="497.0" y="158" text-anchor="middle" fill="#111">9</text>
+<rect x="520" y="136" width="45" height="25" fill="#8a8a8a"/>
+<text x="543.0" y="147" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="543.0" y="158" text-anchor="middle" fill="#111">9</text>
+<text x="54" y="179" text-anchor="end">h 1%</text>
+<rect x="60" y="162" width="45" height="25" fill="#2e7d4f"/>
+<text x="83.0" y="173" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="83.0" y="184" text-anchor="middle" fill="#fff">4</text>
+<rect x="106" y="162" width="45" height="25" fill="#2e7d4f"/>
+<text x="129.0" y="173" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="129.0" y="184" text-anchor="middle" fill="#fff">4</text>
+<rect x="152" y="162" width="45" height="25" fill="#2e7d4f"/>
+<text x="175.0" y="173" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="175.0" y="184" text-anchor="middle" fill="#fff">5</text>
+<rect x="198" y="162" width="45" height="25" fill="#2e7d4f"/>
+<text x="221.0" y="173" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="221.0" y="184" text-anchor="middle" fill="#fff">6</text>
+<rect x="244" y="162" width="45" height="25" fill="#2e7d4f"/>
+<text x="267.0" y="173" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="267.0" y="184" text-anchor="middle" fill="#fff">6</text>
+<rect x="290" y="162" width="45" height="25" fill="#2e7d4f"/>
+<text x="313.0" y="173" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="313.0" y="184" text-anchor="middle" fill="#fff">8</text>
+<rect x="336" y="162" width="45" height="25" fill="#c9a227"/>
+<text x="359.0" y="173" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="359.0" y="184" text-anchor="middle" fill="#111">9</text>
+<rect x="382" y="162" width="45" height="25" fill="#c9a227"/>
+<text x="405.0" y="173" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="405.0" y="184" text-anchor="middle" fill="#111">9</text>
+<rect x="428" y="162" width="45" height="25" fill="#c9a227"/>
+<text x="451.0" y="173" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="451.0" y="184" text-anchor="middle" fill="#111">9</text>
+<rect x="474" y="162" width="45" height="25" fill="#8a8a8a"/>
+<text x="497.0" y="173" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="497.0" y="184" text-anchor="middle" fill="#111">9</text>
+<rect x="520" y="162" width="45" height="25" fill="#8a8a8a"/>
+<text x="543.0" y="173" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="543.0" y="184" text-anchor="middle" fill="#111">8</text>
+<text x="54" y="205" text-anchor="end">h 2%</text>
+<rect x="60" y="188" width="45" height="25" fill="#2e7d4f"/>
+<text x="83.0" y="199" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="83.0" y="210" text-anchor="middle" fill="#fff">4</text>
+<rect x="106" y="188" width="45" height="25" fill="#2e7d4f"/>
+<text x="129.0" y="199" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="129.0" y="210" text-anchor="middle" fill="#fff">4</text>
+<rect x="152" y="188" width="45" height="25" fill="#2e7d4f"/>
+<text x="175.0" y="199" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="175.0" y="210" text-anchor="middle" fill="#fff">4</text>
+<rect x="198" y="188" width="45" height="25" fill="#2e7d4f"/>
+<text x="221.0" y="199" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="221.0" y="210" text-anchor="middle" fill="#fff">5</text>
+<rect x="244" y="188" width="45" height="25" fill="#2e7d4f"/>
+<text x="267.0" y="199" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="267.0" y="210" text-anchor="middle" fill="#fff">6</text>
+<rect x="290" y="188" width="45" height="25" fill="#c9a227"/>
+<text x="313.0" y="199" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="313.0" y="210" text-anchor="middle" fill="#111">9</text>
+<rect x="336" y="188" width="45" height="25" fill="#c9a227"/>
+<text x="359.0" y="199" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="359.0" y="210" text-anchor="middle" fill="#111">9</text>
+<rect x="382" y="188" width="45" height="25" fill="#8a8a8a"/>
+<text x="405.0" y="199" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="405.0" y="210" text-anchor="middle" fill="#111">9</text>
+<rect x="428" y="188" width="45" height="25" fill="#8a8a8a"/>
+<text x="451.0" y="199" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="451.0" y="210" text-anchor="middle" fill="#111">9</text>
+<rect x="474" y="188" width="45" height="25" fill="#8a8a8a"/>
+<text x="497.0" y="199" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="497.0" y="210" text-anchor="middle" fill="#111">6</text>
+<rect x="520" y="188" width="45" height="25" fill="#8a8a8a"/>
+<text x="543.0" y="199" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="543.0" y="210" text-anchor="middle" fill="#111">-</text>
+<text x="54" y="231" text-anchor="end">h 3.5%</text>
+<rect x="60" y="214" width="45" height="25" fill="#2e7d4f"/>
+<text x="83.0" y="225" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="83.0" y="236" text-anchor="middle" fill="#fff">4</text>
+<rect x="106" y="214" width="45" height="25" fill="#2e7d4f"/>
+<text x="129.0" y="225" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="129.0" y="236" text-anchor="middle" fill="#fff">4</text>
+<rect x="152" y="214" width="45" height="25" fill="#2e7d4f"/>
+<text x="175.0" y="225" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="175.0" y="236" text-anchor="middle" fill="#fff">4</text>
+<rect x="198" y="214" width="45" height="25" fill="#62a87c"/>
+<text x="221.0" y="225" text-anchor="middle" font-size="8" fill="#111">CGT3</text><text x="221.0" y="236" text-anchor="middle" fill="#111">3</text>
+<rect x="244" y="214" width="45" height="25" fill="#9ac9a8"/>
+<text x="267.0" y="225" text-anchor="middle" font-size="8" fill="#111">CGT10</text><text x="267.0" y="236" text-anchor="middle" fill="#111">3</text>
+<rect x="290" y="214" width="45" height="25" fill="#b0662c"/>
+<text x="313.0" y="225" text-anchor="middle" font-size="8" fill="#111">Inc</text><text x="313.0" y="236" text-anchor="middle" fill="#111">6</text>
+<rect x="336" y="214" width="45" height="25" fill="#8a8a8a"/>
+<text x="359.0" y="225" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="359.0" y="236" text-anchor="middle" fill="#111">7</text>
+<rect x="382" y="214" width="45" height="25" fill="#8a8a8a"/>
+<text x="405.0" y="225" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="405.0" y="236" text-anchor="middle" fill="#111">6</text>
+<rect x="428" y="214" width="45" height="25" fill="#8a8a8a"/>
+<text x="451.0" y="225" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="451.0" y="236" text-anchor="middle" fill="#111">6</text>
+<rect x="474" y="214" width="45" height="25" fill="#8a8a8a"/>
+<text x="497.0" y="225" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="497.0" y="236" text-anchor="middle" fill="#111">-</text>
+<rect x="520" y="214" width="45" height="25" fill="#8a8a8a"/>
+<text x="543.0" y="225" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="543.0" y="236" text-anchor="middle" fill="#111">-</text>
+<text x="54" y="257" text-anchor="end">h 5%</text>
+<rect x="60" y="240" width="45" height="25" fill="#0b3d63"/>
+<text x="83.0" y="251" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="83.0" y="262" text-anchor="middle" fill="#fff">2</text>
+<rect x="106" y="240" width="45" height="25" fill="#0b3d63"/>
+<text x="129.0" y="251" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="129.0" y="262" text-anchor="middle" fill="#fff">2</text>
+<rect x="152" y="240" width="45" height="25" fill="#0b3d63"/>
+<text x="175.0" y="251" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="175.0" y="262" text-anchor="middle" fill="#fff">2</text>
+<rect x="198" y="240" width="45" height="25" fill="#1b6ca8"/>
+<text x="221.0" y="251" text-anchor="middle" font-size="8" fill="#fff">WDT</text><text x="221.0" y="262" text-anchor="middle" fill="#fff">1</text>
+<rect x="244" y="240" width="45" height="25" fill="#d99a5b"/>
+<text x="267.0" y="251" text-anchor="middle" font-size="8" fill="#111">Inc CF</text><text x="267.0" y="262" text-anchor="middle" fill="#111">4</text>
+<rect x="290" y="240" width="45" height="25" fill="#b0662c"/>
+<text x="313.0" y="251" text-anchor="middle" font-size="8" fill="#111">Inc</text><text x="313.0" y="262" text-anchor="middle" fill="#111">5</text>
+<rect x="336" y="240" width="45" height="25" fill="#8a8a8a"/>
+<text x="359.0" y="251" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="359.0" y="262" text-anchor="middle" fill="#111">5</text>
+<rect x="382" y="240" width="45" height="25" fill="#8a8a8a"/>
+<text x="405.0" y="251" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="405.0" y="262" text-anchor="middle" fill="#111">5</text>
+<rect x="428" y="240" width="45" height="25" fill="#8a8a8a"/>
+<text x="451.0" y="251" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="451.0" y="262" text-anchor="middle" fill="#111">-</text>
+<rect x="474" y="240" width="45" height="25" fill="#8a8a8a"/>
+<text x="497.0" y="251" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="497.0" y="262" text-anchor="middle" fill="#111">-</text>
+<rect x="520" y="240" width="45" height="25" fill="#8a8a8a"/>
+<text x="543.0" y="251" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="543.0" y="262" text-anchor="middle" fill="#111">-</text>
+<text x="313.0" y="280" text-anchor="middle">theta, share of the market price of risk</text>
+<text x="606" y="70" font-size="12" font-weight="bold">Situation a, model level (0.476% of wealth): CGT with death uplift</text>
+<text x="679.0" y="102" text-anchor="middle">0</text>
+<text x="725.0" y="102" text-anchor="middle">0.1</text>
+<text x="771.0" y="102" text-anchor="middle">0.2</text>
+<text x="817.0" y="102" text-anchor="middle">0.3</text>
+<text x="863.0" y="102" text-anchor="middle">0.4</text>
+<text x="909.0" y="102" text-anchor="middle">0.5</text>
+<text x="955.0" y="102" text-anchor="middle">0.6</text>
+<text x="1001.0" y="102" text-anchor="middle">0.7</text>
+<text x="1047.0" y="102" text-anchor="middle">0.8</text>
+<text x="1093.0" y="102" text-anchor="middle">0.9</text>
+<text x="1139.0" y="102" text-anchor="middle">1</text>
+<text x="650" y="127" text-anchor="end">h 0%</text>
+<rect x="656" y="110" width="45" height="25" fill="#0b3d63"/>
+<text x="679.0" y="121" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="679.0" y="132" text-anchor="middle" fill="#fff">2</text>
+<rect x="702" y="110" width="45" height="25" fill="#0b3d63"/>
+<text x="725.0" y="121" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="725.0" y="132" text-anchor="middle" fill="#fff">2</text>
+<rect x="748" y="110" width="45" height="25" fill="#0b3d63"/>
+<text x="771.0" y="121" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="771.0" y="132" text-anchor="middle" fill="#fff">2</text>
+<rect x="794" y="110" width="45" height="25" fill="#0b3d63"/>
+<text x="817.0" y="121" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="817.0" y="132" text-anchor="middle" fill="#fff">3</text>
+<rect x="840" y="110" width="45" height="25" fill="#c9a227"/>
+<text x="863.0" y="121" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="863.0" y="132" text-anchor="middle" fill="#111">4</text>
+<rect x="886" y="110" width="45" height="25" fill="#c9a227"/>
+<text x="909.0" y="121" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="909.0" y="132" text-anchor="middle" fill="#111">4</text>
+<rect x="932" y="110" width="45" height="25" fill="#c9a227"/>
+<text x="955.0" y="121" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="955.0" y="132" text-anchor="middle" fill="#111">7</text>
+<rect x="978" y="110" width="45" height="25" fill="#c9a227"/>
+<text x="1001.0" y="121" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="1001.0" y="132" text-anchor="middle" fill="#111">7</text>
+<rect x="1024" y="110" width="45" height="25" fill="#c9a227"/>
+<text x="1047.0" y="121" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="1047.0" y="132" text-anchor="middle" fill="#111">7</text>
+<rect x="1070" y="110" width="45" height="25" fill="#c9a227"/>
+<text x="1093.0" y="121" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="1093.0" y="132" text-anchor="middle" fill="#111">7</text>
+<rect x="1116" y="110" width="45" height="25" fill="#8a8a8a"/>
+<text x="1139.0" y="121" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1139.0" y="132" text-anchor="middle" fill="#111">6</text>
+<text x="650" y="153" text-anchor="end">h 0.5%</text>
+<rect x="656" y="136" width="45" height="25" fill="#0b3d63"/>
+<text x="679.0" y="147" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="679.0" y="158" text-anchor="middle" fill="#fff">2</text>
+<rect x="702" y="136" width="45" height="25" fill="#0b3d63"/>
+<text x="725.0" y="147" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="725.0" y="158" text-anchor="middle" fill="#fff">2</text>
+<rect x="748" y="136" width="45" height="25" fill="#0b3d63"/>
+<text x="771.0" y="147" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="771.0" y="158" text-anchor="middle" fill="#fff">2</text>
+<rect x="794" y="136" width="45" height="25" fill="#0b3d63"/>
+<text x="817.0" y="147" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="817.0" y="158" text-anchor="middle" fill="#fff">3</text>
+<rect x="840" y="136" width="45" height="25" fill="#c9a227"/>
+<text x="863.0" y="147" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="863.0" y="158" text-anchor="middle" fill="#111">3</text>
+<rect x="886" y="136" width="45" height="25" fill="#c9a227"/>
+<text x="909.0" y="147" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="909.0" y="158" text-anchor="middle" fill="#111">5</text>
+<rect x="932" y="136" width="45" height="25" fill="#c9a227"/>
+<text x="955.0" y="147" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="955.0" y="158" text-anchor="middle" fill="#111">7</text>
+<rect x="978" y="136" width="45" height="25" fill="#c9a227"/>
+<text x="1001.0" y="147" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="1001.0" y="158" text-anchor="middle" fill="#111">7</text>
+<rect x="1024" y="136" width="45" height="25" fill="#c9a227"/>
+<text x="1047.0" y="147" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="1047.0" y="158" text-anchor="middle" fill="#111">7</text>
+<rect x="1070" y="136" width="45" height="25" fill="#c9a227"/>
+<text x="1093.0" y="147" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="1093.0" y="158" text-anchor="middle" fill="#111">7</text>
+<rect x="1116" y="136" width="45" height="25" fill="#8a8a8a"/>
+<text x="1139.0" y="147" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1139.0" y="158" text-anchor="middle" fill="#111">6</text>
+<text x="650" y="179" text-anchor="end">h 1%</text>
+<rect x="656" y="162" width="45" height="25" fill="#0b3d63"/>
+<text x="679.0" y="173" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="679.0" y="184" text-anchor="middle" fill="#fff">2</text>
+<rect x="702" y="162" width="45" height="25" fill="#0b3d63"/>
+<text x="725.0" y="173" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="725.0" y="184" text-anchor="middle" fill="#fff">2</text>
+<rect x="748" y="162" width="45" height="25" fill="#0b3d63"/>
+<text x="771.0" y="173" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="771.0" y="184" text-anchor="middle" fill="#fff">2</text>
+<rect x="794" y="162" width="45" height="25" fill="#0b3d63"/>
+<text x="817.0" y="173" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="817.0" y="184" text-anchor="middle" fill="#fff">3</text>
+<rect x="840" y="162" width="45" height="25" fill="#c9a227"/>
+<text x="863.0" y="173" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="863.0" y="184" text-anchor="middle" fill="#111">3</text>
+<rect x="886" y="162" width="45" height="25" fill="#c9a227"/>
+<text x="909.0" y="173" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="909.0" y="184" text-anchor="middle" fill="#111">6</text>
+<rect x="932" y="162" width="45" height="25" fill="#c9a227"/>
+<text x="955.0" y="173" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="955.0" y="184" text-anchor="middle" fill="#111">7</text>
+<rect x="978" y="162" width="45" height="25" fill="#c9a227"/>
+<text x="1001.0" y="173" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="1001.0" y="184" text-anchor="middle" fill="#111">7</text>
+<rect x="1024" y="162" width="45" height="25" fill="#c9a227"/>
+<text x="1047.0" y="173" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="1047.0" y="184" text-anchor="middle" fill="#111">7</text>
+<rect x="1070" y="162" width="45" height="25" fill="#8a8a8a"/>
+<text x="1093.0" y="173" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1093.0" y="184" text-anchor="middle" fill="#111">6</text>
+<rect x="1116" y="162" width="45" height="25" fill="#8a8a8a"/>
+<text x="1139.0" y="173" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1139.0" y="184" text-anchor="middle" fill="#111">6</text>
+<text x="650" y="205" text-anchor="end">h 2%</text>
+<rect x="656" y="188" width="45" height="25" fill="#0b3d63"/>
+<text x="679.0" y="199" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="679.0" y="210" text-anchor="middle" fill="#fff">2</text>
+<rect x="702" y="188" width="45" height="25" fill="#0b3d63"/>
+<text x="725.0" y="199" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="725.0" y="210" text-anchor="middle" fill="#fff">2</text>
+<rect x="748" y="188" width="45" height="25" fill="#0b3d63"/>
+<text x="771.0" y="199" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="771.0" y="210" text-anchor="middle" fill="#fff">2</text>
+<rect x="794" y="188" width="45" height="25" fill="#0b3d63"/>
+<text x="817.0" y="199" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="817.0" y="210" text-anchor="middle" fill="#fff">2</text>
+<rect x="840" y="188" width="45" height="25" fill="#c9a227"/>
+<text x="863.0" y="199" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="863.0" y="210" text-anchor="middle" fill="#111">3</text>
+<rect x="886" y="188" width="45" height="25" fill="#c9a227"/>
+<text x="909.0" y="199" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="909.0" y="210" text-anchor="middle" fill="#111">7</text>
+<rect x="932" y="188" width="45" height="25" fill="#c9a227"/>
+<text x="955.0" y="199" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="955.0" y="210" text-anchor="middle" fill="#111">7</text>
+<rect x="978" y="188" width="45" height="25" fill="#8a8a8a"/>
+<text x="1001.0" y="199" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1001.0" y="210" text-anchor="middle" fill="#111">6</text>
+<rect x="1024" y="188" width="45" height="25" fill="#8a8a8a"/>
+<text x="1047.0" y="199" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1047.0" y="210" text-anchor="middle" fill="#111">6</text>
+<rect x="1070" y="188" width="45" height="25" fill="#8a8a8a"/>
+<text x="1093.0" y="199" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1093.0" y="210" text-anchor="middle" fill="#111">6</text>
+<rect x="1116" y="188" width="45" height="25" fill="#8a8a8a"/>
+<text x="1139.0" y="199" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1139.0" y="210" text-anchor="middle" fill="#111">-</text>
+<text x="650" y="231" text-anchor="end">h 3.5%</text>
+<rect x="656" y="214" width="45" height="25" fill="#0b3d63"/>
+<text x="679.0" y="225" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="679.0" y="236" text-anchor="middle" fill="#fff">2</text>
+<rect x="702" y="214" width="45" height="25" fill="#0b3d63"/>
+<text x="725.0" y="225" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="725.0" y="236" text-anchor="middle" fill="#fff">2</text>
+<rect x="748" y="214" width="45" height="25" fill="#0b3d63"/>
+<text x="771.0" y="225" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="771.0" y="236" text-anchor="middle" fill="#fff">2</text>
+<rect x="794" y="214" width="45" height="25" fill="#0b3d63"/>
+<text x="817.0" y="225" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="817.0" y="236" text-anchor="middle" fill="#fff">2</text>
+<rect x="840" y="214" width="45" height="25" fill="#ab87c9"/>
+<text x="863.0" y="225" text-anchor="middle" font-size="8" fill="#111">Up10</text><text x="863.0" y="236" text-anchor="middle" fill="#111">2</text>
+<rect x="886" y="214" width="45" height="25" fill="#b0662c"/>
+<text x="909.0" y="225" text-anchor="middle" font-size="8" fill="#111">Inc</text><text x="909.0" y="236" text-anchor="middle" fill="#111">5</text>
+<rect x="932" y="214" width="45" height="25" fill="#8a8a8a"/>
+<text x="955.0" y="225" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="955.0" y="236" text-anchor="middle" fill="#111">6</text>
+<rect x="978" y="214" width="45" height="25" fill="#8a8a8a"/>
+<text x="1001.0" y="225" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1001.0" y="236" text-anchor="middle" fill="#111">6</text>
+<rect x="1024" y="214" width="45" height="25" fill="#8a8a8a"/>
+<text x="1047.0" y="225" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1047.0" y="236" text-anchor="middle" fill="#111">6</text>
+<rect x="1070" y="214" width="45" height="25" fill="#8a8a8a"/>
+<text x="1093.0" y="225" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1093.0" y="236" text-anchor="middle" fill="#111">-</text>
+<rect x="1116" y="214" width="45" height="25" fill="#8a8a8a"/>
+<text x="1139.0" y="225" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1139.0" y="236" text-anchor="middle" fill="#111">-</text>
+<text x="650" y="257" text-anchor="end">h 5%</text>
+<rect x="656" y="240" width="45" height="25" fill="#0b3d63"/>
+<text x="679.0" y="251" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="679.0" y="262" text-anchor="middle" fill="#fff">2</text>
+<rect x="702" y="240" width="45" height="25" fill="#0b3d63"/>
+<text x="725.0" y="251" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="725.0" y="262" text-anchor="middle" fill="#fff">2</text>
+<rect x="748" y="240" width="45" height="25" fill="#0b3d63"/>
+<text x="771.0" y="251" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="771.0" y="262" text-anchor="middle" fill="#fff">2</text>
+<rect x="794" y="240" width="45" height="25" fill="#1b6ca8"/>
+<text x="817.0" y="251" text-anchor="middle" font-size="8" fill="#fff">WDT</text><text x="817.0" y="262" text-anchor="middle" fill="#fff">1</text>
+<rect x="840" y="240" width="45" height="25" fill="#d99a5b"/>
+<text x="863.0" y="251" text-anchor="middle" font-size="8" fill="#111">Inc CF</text><text x="863.0" y="262" text-anchor="middle" fill="#111">4</text>
+<rect x="886" y="240" width="45" height="25" fill="#b0662c"/>
+<text x="909.0" y="251" text-anchor="middle" font-size="8" fill="#111">Inc</text><text x="909.0" y="262" text-anchor="middle" fill="#111">5</text>
+<rect x="932" y="240" width="45" height="25" fill="#8a8a8a"/>
+<text x="955.0" y="251" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="955.0" y="262" text-anchor="middle" fill="#111">5</text>
+<rect x="978" y="240" width="45" height="25" fill="#8a8a8a"/>
+<text x="1001.0" y="251" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1001.0" y="262" text-anchor="middle" fill="#111">5</text>
+<rect x="1024" y="240" width="45" height="25" fill="#8a8a8a"/>
+<text x="1047.0" y="251" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1047.0" y="262" text-anchor="middle" fill="#111">-</text>
+<rect x="1070" y="240" width="45" height="25" fill="#8a8a8a"/>
+<text x="1093.0" y="251" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1093.0" y="262" text-anchor="middle" fill="#111">-</text>
+<rect x="1116" y="240" width="45" height="25" fill="#8a8a8a"/>
+<text x="1139.0" y="251" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1139.0" y="262" text-anchor="middle" fill="#111">-</text>
+<text x="909.0" y="280" text-anchor="middle">theta, share of the market price of risk</text>
+<text x="10" y="336" font-size="12" font-weight="bold">Situation a, council level (0.764% of wealth): 259c comparators</text>
+<text x="83.0" y="368" text-anchor="middle">0</text>
+<text x="129.0" y="368" text-anchor="middle">0.1</text>
+<text x="175.0" y="368" text-anchor="middle">0.2</text>
+<text x="221.0" y="368" text-anchor="middle">0.3</text>
+<text x="267.0" y="368" text-anchor="middle">0.4</text>
+<text x="313.0" y="368" text-anchor="middle">0.5</text>
+<text x="359.0" y="368" text-anchor="middle">0.6</text>
+<text x="405.0" y="368" text-anchor="middle">0.7</text>
+<text x="451.0" y="368" text-anchor="middle">0.8</text>
+<text x="497.0" y="368" text-anchor="middle">0.9</text>
+<text x="543.0" y="368" text-anchor="middle">1</text>
+<text x="54" y="393" text-anchor="end">h 0%</text>
+<rect x="60" y="376" width="45" height="25" fill="#2e7d4f"/>
+<text x="83.0" y="387" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="83.0" y="398" text-anchor="middle" fill="#fff">5</text>
+<rect x="106" y="376" width="45" height="25" fill="#2e7d4f"/>
+<text x="129.0" y="387" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="129.0" y="398" text-anchor="middle" fill="#fff">6</text>
+<rect x="152" y="376" width="45" height="25" fill="#2e7d4f"/>
+<text x="175.0" y="387" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="175.0" y="398" text-anchor="middle" fill="#fff">6</text>
+<rect x="198" y="376" width="45" height="25" fill="#2e7d4f"/>
+<text x="221.0" y="387" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="221.0" y="398" text-anchor="middle" fill="#fff">6</text>
+<rect x="244" y="376" width="45" height="25" fill="#2e7d4f"/>
+<text x="267.0" y="387" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="267.0" y="398" text-anchor="middle" fill="#fff">6</text>
+<rect x="290" y="376" width="45" height="25" fill="#c9a227"/>
+<text x="313.0" y="387" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="313.0" y="398" text-anchor="middle" fill="#111">9</text>
+<rect x="336" y="376" width="45" height="25" fill="#c9a227"/>
+<text x="359.0" y="387" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="359.0" y="398" text-anchor="middle" fill="#111">9</text>
+<rect x="382" y="376" width="45" height="25" fill="#c9a227"/>
+<text x="405.0" y="387" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="405.0" y="398" text-anchor="middle" fill="#111">9</text>
+<rect x="428" y="376" width="45" height="25" fill="#c9a227"/>
+<text x="451.0" y="387" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="451.0" y="398" text-anchor="middle" fill="#111">8</text>
+<rect x="474" y="376" width="45" height="25" fill="#c9a227"/>
+<text x="497.0" y="387" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="497.0" y="398" text-anchor="middle" fill="#111">-</text>
+<rect x="520" y="376" width="45" height="25" fill="#8a8a8a"/>
+<text x="543.0" y="387" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="543.0" y="398" text-anchor="middle" fill="#111">-</text>
+<text x="54" y="419" text-anchor="end">h 0.5%</text>
+<rect x="60" y="402" width="45" height="25" fill="#2e7d4f"/>
+<text x="83.0" y="413" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="83.0" y="424" text-anchor="middle" fill="#fff">5</text>
+<rect x="106" y="402" width="45" height="25" fill="#2e7d4f"/>
+<text x="129.0" y="413" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="129.0" y="424" text-anchor="middle" fill="#fff">6</text>
+<rect x="152" y="402" width="45" height="25" fill="#2e7d4f"/>
+<text x="175.0" y="413" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="175.0" y="424" text-anchor="middle" fill="#fff">6</text>
+<rect x="198" y="402" width="45" height="25" fill="#2e7d4f"/>
+<text x="221.0" y="413" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="221.0" y="424" text-anchor="middle" fill="#fff">6</text>
+<rect x="244" y="402" width="45" height="25" fill="#2e7d4f"/>
+<text x="267.0" y="413" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="267.0" y="424" text-anchor="middle" fill="#fff">7</text>
+<rect x="290" y="402" width="45" height="25" fill="#c9a227"/>
+<text x="313.0" y="413" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="313.0" y="424" text-anchor="middle" fill="#111">9</text>
+<rect x="336" y="402" width="45" height="25" fill="#c9a227"/>
+<text x="359.0" y="413" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="359.0" y="424" text-anchor="middle" fill="#111">9</text>
+<rect x="382" y="402" width="45" height="25" fill="#c9a227"/>
+<text x="405.0" y="413" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="405.0" y="424" text-anchor="middle" fill="#111">8</text>
+<rect x="428" y="402" width="45" height="25" fill="#c9a227"/>
+<text x="451.0" y="413" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="451.0" y="424" text-anchor="middle" fill="#111">7</text>
+<rect x="474" y="402" width="45" height="25" fill="#8a8a8a"/>
+<text x="497.0" y="413" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="497.0" y="424" text-anchor="middle" fill="#111">-</text>
+<rect x="520" y="402" width="45" height="25" fill="#8a8a8a"/>
+<text x="543.0" y="413" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="543.0" y="424" text-anchor="middle" fill="#111">-</text>
+<text x="54" y="445" text-anchor="end">h 1%</text>
+<rect x="60" y="428" width="45" height="25" fill="#2e7d4f"/>
+<text x="83.0" y="439" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="83.0" y="450" text-anchor="middle" fill="#fff">5</text>
+<rect x="106" y="428" width="45" height="25" fill="#2e7d4f"/>
+<text x="129.0" y="439" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="129.0" y="450" text-anchor="middle" fill="#fff">6</text>
+<rect x="152" y="428" width="45" height="25" fill="#2e7d4f"/>
+<text x="175.0" y="439" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="175.0" y="450" text-anchor="middle" fill="#fff">6</text>
+<rect x="198" y="428" width="45" height="25" fill="#2e7d4f"/>
+<text x="221.0" y="439" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="221.0" y="450" text-anchor="middle" fill="#fff">6</text>
+<rect x="244" y="428" width="45" height="25" fill="#2e7d4f"/>
+<text x="267.0" y="439" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="267.0" y="450" text-anchor="middle" fill="#fff">8</text>
+<rect x="290" y="428" width="45" height="25" fill="#c9a227"/>
+<text x="313.0" y="439" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="313.0" y="450" text-anchor="middle" fill="#111">9</text>
+<rect x="336" y="428" width="45" height="25" fill="#c9a227"/>
+<text x="359.0" y="439" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="359.0" y="450" text-anchor="middle" fill="#111">9</text>
+<rect x="382" y="428" width="45" height="25" fill="#c9a227"/>
+<text x="405.0" y="439" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="405.0" y="450" text-anchor="middle" fill="#111">7</text>
+<rect x="428" y="428" width="45" height="25" fill="#8a8a8a"/>
+<text x="451.0" y="439" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="451.0" y="450" text-anchor="middle" fill="#111">6</text>
+<rect x="474" y="428" width="45" height="25" fill="#8a8a8a"/>
+<text x="497.0" y="439" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="497.0" y="450" text-anchor="middle" fill="#111">-</text>
+<rect x="520" y="428" width="45" height="25" fill="#8a8a8a"/>
+<text x="543.0" y="439" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="543.0" y="450" text-anchor="middle" fill="#111">-</text>
+<text x="54" y="471" text-anchor="end">h 2%</text>
+<rect x="60" y="454" width="45" height="25" fill="#2e7d4f"/>
+<text x="83.0" y="465" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="83.0" y="476" text-anchor="middle" fill="#fff">5</text>
+<rect x="106" y="454" width="45" height="25" fill="#2e7d4f"/>
+<text x="129.0" y="465" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="129.0" y="476" text-anchor="middle" fill="#fff">5</text>
+<rect x="152" y="454" width="45" height="25" fill="#2e7d4f"/>
+<text x="175.0" y="465" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="175.0" y="476" text-anchor="middle" fill="#fff">6</text>
+<rect x="198" y="454" width="45" height="25" fill="#2e7d4f"/>
+<text x="221.0" y="465" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="221.0" y="476" text-anchor="middle" fill="#fff">6</text>
+<rect x="244" y="454" width="45" height="25" fill="#c9a227"/>
+<text x="267.0" y="465" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="267.0" y="476" text-anchor="middle" fill="#111">9</text>
+<rect x="290" y="454" width="45" height="25" fill="#c9a227"/>
+<text x="313.0" y="465" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="313.0" y="476" text-anchor="middle" fill="#111">7</text>
+<rect x="336" y="454" width="45" height="25" fill="#8a8a8a"/>
+<text x="359.0" y="465" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="359.0" y="476" text-anchor="middle" fill="#111">6</text>
+<rect x="382" y="454" width="45" height="25" fill="#8a8a8a"/>
+<text x="405.0" y="465" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="405.0" y="476" text-anchor="middle" fill="#111">6</text>
+<rect x="428" y="454" width="45" height="25" fill="#8a8a8a"/>
+<text x="451.0" y="465" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="451.0" y="476" text-anchor="middle" fill="#111">-</text>
+<rect x="474" y="454" width="45" height="25" fill="#8a8a8a"/>
+<text x="497.0" y="465" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="497.0" y="476" text-anchor="middle" fill="#111">-</text>
+<rect x="520" y="454" width="45" height="25" fill="#8a8a8a"/>
+<text x="543.0" y="465" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="543.0" y="476" text-anchor="middle" fill="#111">-</text>
+<text x="54" y="497" text-anchor="end">h 3.5%</text>
+<rect x="60" y="480" width="45" height="25" fill="#2e7d4f"/>
+<text x="83.0" y="491" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="83.0" y="502" text-anchor="middle" fill="#fff">5</text>
+<rect x="106" y="480" width="45" height="25" fill="#62a87c"/>
+<text x="129.0" y="491" text-anchor="middle" font-size="8" fill="#111">CGT3</text><text x="129.0" y="502" text-anchor="middle" fill="#111">5</text>
+<rect x="152" y="480" width="45" height="25" fill="#0b3d63"/>
+<text x="175.0" y="491" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="175.0" y="502" text-anchor="middle" fill="#fff">2</text>
+<rect x="198" y="480" width="45" height="25" fill="#d99a5b"/>
+<text x="221.0" y="491" text-anchor="middle" font-size="8" fill="#111">Inc CF</text><text x="221.0" y="502" text-anchor="middle" fill="#111">4</text>
+<rect x="244" y="480" width="45" height="25" fill="#b0662c"/>
+<text x="267.0" y="491" text-anchor="middle" font-size="8" fill="#111">Inc</text><text x="267.0" y="502" text-anchor="middle" fill="#111">5</text>
+<rect x="290" y="480" width="45" height="25" fill="#8a8a8a"/>
+<text x="313.0" y="491" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="313.0" y="502" text-anchor="middle" fill="#111">5</text>
+<rect x="336" y="480" width="45" height="25" fill="#8a8a8a"/>
+<text x="359.0" y="491" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="359.0" y="502" text-anchor="middle" fill="#111">-</text>
+<rect x="382" y="480" width="45" height="25" fill="#8a8a8a"/>
+<text x="405.0" y="491" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="405.0" y="502" text-anchor="middle" fill="#111">-</text>
+<rect x="428" y="480" width="45" height="25" fill="#8a8a8a"/>
+<text x="451.0" y="491" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="451.0" y="502" text-anchor="middle" fill="#111">-</text>
+<rect x="474" y="480" width="45" height="25" fill="#8a8a8a"/>
+<text x="497.0" y="491" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="497.0" y="502" text-anchor="middle" fill="#111">-</text>
+<rect x="520" y="480" width="45" height="25" fill="#8a8a8a"/>
+<text x="543.0" y="491" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="543.0" y="502" text-anchor="middle" fill="#111">-</text>
+<text x="54" y="523" text-anchor="end">h 5%</text>
+<rect x="60" y="506" width="45" height="25" fill="#0b3d63"/>
+<text x="83.0" y="517" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="83.0" y="528" text-anchor="middle" fill="#fff">2</text>
+<rect x="106" y="506" width="45" height="25" fill="#0b3d63"/>
+<text x="129.0" y="517" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="129.0" y="528" text-anchor="middle" fill="#fff">2</text>
+<rect x="152" y="506" width="45" height="25" fill="#d99a5b"/>
+<text x="175.0" y="517" text-anchor="middle" font-size="8" fill="#111">Inc CF</text><text x="175.0" y="528" text-anchor="middle" fill="#111">3</text>
+<rect x="198" y="506" width="45" height="25" fill="#b0662c"/>
+<text x="221.0" y="517" text-anchor="middle" font-size="8" fill="#111">Inc</text><text x="221.0" y="528" text-anchor="middle" fill="#111">4</text>
+<rect x="244" y="506" width="45" height="25" fill="#b0662c"/>
+<text x="267.0" y="517" text-anchor="middle" font-size="8" fill="#111">Inc</text><text x="267.0" y="528" text-anchor="middle" fill="#111">-</text>
+<rect x="290" y="506" width="45" height="25" fill="#8a8a8a"/>
+<text x="313.0" y="517" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="313.0" y="528" text-anchor="middle" fill="#111">-</text>
+<rect x="336" y="506" width="45" height="25" fill="#8a8a8a"/>
+<text x="359.0" y="517" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="359.0" y="528" text-anchor="middle" fill="#111">-</text>
+<rect x="382" y="506" width="45" height="25" fill="#8a8a8a"/>
+<text x="405.0" y="517" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="405.0" y="528" text-anchor="middle" fill="#111">-</text>
+<rect x="428" y="506" width="45" height="25" fill="#8a8a8a"/>
+<text x="451.0" y="517" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="451.0" y="528" text-anchor="middle" fill="#111">-</text>
+<rect x="474" y="506" width="45" height="25" fill="#8a8a8a"/>
+<text x="497.0" y="517" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="497.0" y="528" text-anchor="middle" fill="#111">-</text>
+<rect x="520" y="506" width="45" height="25" fill="#8a8a8a"/>
+<text x="543.0" y="517" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="543.0" y="528" text-anchor="middle" fill="#111">-</text>
+<text x="313.0" y="546" text-anchor="middle">theta, share of the market price of risk</text>
+<text x="606" y="336" font-size="12" font-weight="bold">Situation a, council level (0.764% of wealth): CGT with death uplift</text>
+<text x="679.0" y="368" text-anchor="middle">0</text>
+<text x="725.0" y="368" text-anchor="middle">0.1</text>
+<text x="771.0" y="368" text-anchor="middle">0.2</text>
+<text x="817.0" y="368" text-anchor="middle">0.3</text>
+<text x="863.0" y="368" text-anchor="middle">0.4</text>
+<text x="909.0" y="368" text-anchor="middle">0.5</text>
+<text x="955.0" y="368" text-anchor="middle">0.6</text>
+<text x="1001.0" y="368" text-anchor="middle">0.7</text>
+<text x="1047.0" y="368" text-anchor="middle">0.8</text>
+<text x="1093.0" y="368" text-anchor="middle">0.9</text>
+<text x="1139.0" y="368" text-anchor="middle">1</text>
+<text x="650" y="393" text-anchor="end">h 0%</text>
+<rect x="656" y="376" width="45" height="25" fill="#0b3d63"/>
+<text x="679.0" y="387" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="679.0" y="398" text-anchor="middle" fill="#fff">2</text>
+<rect x="702" y="376" width="45" height="25" fill="#0b3d63"/>
+<text x="725.0" y="387" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="725.0" y="398" text-anchor="middle" fill="#fff">3</text>
+<rect x="748" y="376" width="45" height="25" fill="#c9a227"/>
+<text x="771.0" y="387" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="771.0" y="398" text-anchor="middle" fill="#111">3</text>
+<rect x="794" y="376" width="45" height="25" fill="#c9a227"/>
+<text x="817.0" y="387" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="817.0" y="398" text-anchor="middle" fill="#111">4</text>
+<rect x="840" y="376" width="45" height="25" fill="#c9a227"/>
+<text x="863.0" y="387" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="863.0" y="398" text-anchor="middle" fill="#111">4</text>
+<rect x="886" y="376" width="45" height="25" fill="#c9a227"/>
+<text x="909.0" y="387" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="909.0" y="398" text-anchor="middle" fill="#111">7</text>
+<rect x="932" y="376" width="45" height="25" fill="#c9a227"/>
+<text x="955.0" y="387" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="955.0" y="398" text-anchor="middle" fill="#111">6</text>
+<rect x="978" y="376" width="45" height="25" fill="#c9a227"/>
+<text x="1001.0" y="387" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="1001.0" y="398" text-anchor="middle" fill="#111">6</text>
+<rect x="1024" y="376" width="45" height="25" fill="#c9a227"/>
+<text x="1047.0" y="387" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="1047.0" y="398" text-anchor="middle" fill="#111">6</text>
+<rect x="1070" y="376" width="45" height="25" fill="#c9a227"/>
+<text x="1093.0" y="387" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="1093.0" y="398" text-anchor="middle" fill="#111">-</text>
+<rect x="1116" y="376" width="45" height="25" fill="#8a8a8a"/>
+<text x="1139.0" y="387" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1139.0" y="398" text-anchor="middle" fill="#111">-</text>
+<text x="650" y="419" text-anchor="end">h 0.5%</text>
+<rect x="656" y="402" width="45" height="25" fill="#0b3d63"/>
+<text x="679.0" y="413" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="679.0" y="424" text-anchor="middle" fill="#fff">2</text>
+<rect x="702" y="402" width="45" height="25" fill="#0b3d63"/>
+<text x="725.0" y="413" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="725.0" y="424" text-anchor="middle" fill="#fff">3</text>
+<rect x="748" y="402" width="45" height="25" fill="#c9a227"/>
+<text x="771.0" y="413" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="771.0" y="424" text-anchor="middle" fill="#111">3</text>
+<rect x="794" y="402" width="45" height="25" fill="#c9a227"/>
+<text x="817.0" y="413" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="817.0" y="424" text-anchor="middle" fill="#111">4</text>
+<rect x="840" y="402" width="45" height="25" fill="#c9a227"/>
+<text x="863.0" y="413" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="863.0" y="424" text-anchor="middle" fill="#111">5</text>
+<rect x="886" y="402" width="45" height="25" fill="#c9a227"/>
+<text x="909.0" y="413" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="909.0" y="424" text-anchor="middle" fill="#111">6</text>
+<rect x="932" y="402" width="45" height="25" fill="#c9a227"/>
+<text x="955.0" y="413" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="955.0" y="424" text-anchor="middle" fill="#111">6</text>
+<rect x="978" y="402" width="45" height="25" fill="#c9a227"/>
+<text x="1001.0" y="413" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="1001.0" y="424" text-anchor="middle" fill="#111">6</text>
+<rect x="1024" y="402" width="45" height="25" fill="#c9a227"/>
+<text x="1047.0" y="413" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="1047.0" y="424" text-anchor="middle" fill="#111">6</text>
+<rect x="1070" y="402" width="45" height="25" fill="#8a8a8a"/>
+<text x="1093.0" y="413" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1093.0" y="424" text-anchor="middle" fill="#111">-</text>
+<rect x="1116" y="402" width="45" height="25" fill="#8a8a8a"/>
+<text x="1139.0" y="413" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1139.0" y="424" text-anchor="middle" fill="#111">-</text>
+<text x="650" y="445" text-anchor="end">h 1%</text>
+<rect x="656" y="428" width="45" height="25" fill="#0b3d63"/>
+<text x="679.0" y="439" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="679.0" y="450" text-anchor="middle" fill="#fff">2</text>
+<rect x="702" y="428" width="45" height="25" fill="#0b3d63"/>
+<text x="725.0" y="439" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="725.0" y="450" text-anchor="middle" fill="#fff">3</text>
+<rect x="748" y="428" width="45" height="25" fill="#c9a227"/>
+<text x="771.0" y="439" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="771.0" y="450" text-anchor="middle" fill="#111">3</text>
+<rect x="794" y="428" width="45" height="25" fill="#c9a227"/>
+<text x="817.0" y="439" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="817.0" y="450" text-anchor="middle" fill="#111">4</text>
+<rect x="840" y="428" width="45" height="25" fill="#c9a227"/>
+<text x="863.0" y="439" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="863.0" y="450" text-anchor="middle" fill="#111">5</text>
+<rect x="886" y="428" width="45" height="25" fill="#c9a227"/>
+<text x="909.0" y="439" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="909.0" y="450" text-anchor="middle" fill="#111">6</text>
+<rect x="932" y="428" width="45" height="25" fill="#c9a227"/>
+<text x="955.0" y="439" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="955.0" y="450" text-anchor="middle" fill="#111">6</text>
+<rect x="978" y="428" width="45" height="25" fill="#c9a227"/>
+<text x="1001.0" y="439" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="1001.0" y="450" text-anchor="middle" fill="#111">6</text>
+<rect x="1024" y="428" width="45" height="25" fill="#8a8a8a"/>
+<text x="1047.0" y="439" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1047.0" y="450" text-anchor="middle" fill="#111">6</text>
+<rect x="1070" y="428" width="45" height="25" fill="#8a8a8a"/>
+<text x="1093.0" y="439" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1093.0" y="450" text-anchor="middle" fill="#111">-</text>
+<rect x="1116" y="428" width="45" height="25" fill="#8a8a8a"/>
+<text x="1139.0" y="439" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1139.0" y="450" text-anchor="middle" fill="#111">-</text>
+<text x="650" y="471" text-anchor="end">h 2%</text>
+<rect x="656" y="454" width="45" height="25" fill="#0b3d63"/>
+<text x="679.0" y="465" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="679.0" y="476" text-anchor="middle" fill="#fff">2</text>
+<rect x="702" y="454" width="45" height="25" fill="#0b3d63"/>
+<text x="725.0" y="465" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="725.0" y="476" text-anchor="middle" fill="#fff">2</text>
+<rect x="748" y="454" width="45" height="25" fill="#c9a227"/>
+<text x="771.0" y="465" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="771.0" y="476" text-anchor="middle" fill="#111">3</text>
+<rect x="794" y="454" width="45" height="25" fill="#c9a227"/>
+<text x="817.0" y="465" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="817.0" y="476" text-anchor="middle" fill="#111">3</text>
+<rect x="840" y="454" width="45" height="25" fill="#c9a227"/>
+<text x="863.0" y="465" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="863.0" y="476" text-anchor="middle" fill="#111">6</text>
+<rect x="886" y="454" width="45" height="25" fill="#c9a227"/>
+<text x="909.0" y="465" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="909.0" y="476" text-anchor="middle" fill="#111">6</text>
+<rect x="932" y="454" width="45" height="25" fill="#8a8a8a"/>
+<text x="955.0" y="465" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="955.0" y="476" text-anchor="middle" fill="#111">6</text>
+<rect x="978" y="454" width="45" height="25" fill="#8a8a8a"/>
+<text x="1001.0" y="465" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1001.0" y="476" text-anchor="middle" fill="#111">6</text>
+<rect x="1024" y="454" width="45" height="25" fill="#8a8a8a"/>
+<text x="1047.0" y="465" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1047.0" y="476" text-anchor="middle" fill="#111">-</text>
+<rect x="1070" y="454" width="45" height="25" fill="#8a8a8a"/>
+<text x="1093.0" y="465" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1093.0" y="476" text-anchor="middle" fill="#111">-</text>
+<rect x="1116" y="454" width="45" height="25" fill="#8a8a8a"/>
+<text x="1139.0" y="465" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1139.0" y="476" text-anchor="middle" fill="#111">-</text>
+<text x="650" y="497" text-anchor="end">h 3.5%</text>
+<rect x="656" y="480" width="45" height="25" fill="#0b3d63"/>
+<text x="679.0" y="491" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="679.0" y="502" text-anchor="middle" fill="#fff">2</text>
+<rect x="702" y="480" width="45" height="25" fill="#0b3d63"/>
+<text x="725.0" y="491" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="725.0" y="502" text-anchor="middle" fill="#fff">2</text>
+<rect x="748" y="480" width="45" height="25" fill="#0b3d63"/>
+<text x="771.0" y="491" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="771.0" y="502" text-anchor="middle" fill="#fff">2</text>
+<rect x="794" y="480" width="45" height="25" fill="#d99a5b"/>
+<text x="817.0" y="491" text-anchor="middle" font-size="8" fill="#111">Inc CF</text><text x="817.0" y="502" text-anchor="middle" fill="#111">4</text>
+<rect x="840" y="480" width="45" height="25" fill="#b0662c"/>
+<text x="863.0" y="491" text-anchor="middle" font-size="8" fill="#111">Inc</text><text x="863.0" y="502" text-anchor="middle" fill="#111">5</text>
+<rect x="886" y="480" width="45" height="25" fill="#8a8a8a"/>
+<text x="909.0" y="491" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="909.0" y="502" text-anchor="middle" fill="#111">5</text>
+<rect x="932" y="480" width="45" height="25" fill="#8a8a8a"/>
+<text x="955.0" y="491" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="955.0" y="502" text-anchor="middle" fill="#111">-</text>
+<rect x="978" y="480" width="45" height="25" fill="#8a8a8a"/>
+<text x="1001.0" y="491" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1001.0" y="502" text-anchor="middle" fill="#111">-</text>
+<rect x="1024" y="480" width="45" height="25" fill="#8a8a8a"/>
+<text x="1047.0" y="491" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1047.0" y="502" text-anchor="middle" fill="#111">-</text>
+<rect x="1070" y="480" width="45" height="25" fill="#8a8a8a"/>
+<text x="1093.0" y="491" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1093.0" y="502" text-anchor="middle" fill="#111">-</text>
+<rect x="1116" y="480" width="45" height="25" fill="#8a8a8a"/>
+<text x="1139.0" y="491" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1139.0" y="502" text-anchor="middle" fill="#111">-</text>
+<text x="650" y="523" text-anchor="end">h 5%</text>
+<rect x="656" y="506" width="45" height="25" fill="#0b3d63"/>
+<text x="679.0" y="517" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="679.0" y="528" text-anchor="middle" fill="#fff">2</text>
+<rect x="702" y="506" width="45" height="25" fill="#0b3d63"/>
+<text x="725.0" y="517" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="725.0" y="528" text-anchor="middle" fill="#fff">2</text>
+<rect x="748" y="506" width="45" height="25" fill="#d99a5b"/>
+<text x="771.0" y="517" text-anchor="middle" font-size="8" fill="#111">Inc CF</text><text x="771.0" y="528" text-anchor="middle" fill="#111">3</text>
+<rect x="794" y="506" width="45" height="25" fill="#b0662c"/>
+<text x="817.0" y="517" text-anchor="middle" font-size="8" fill="#111">Inc</text><text x="817.0" y="528" text-anchor="middle" fill="#111">4</text>
+<rect x="840" y="506" width="45" height="25" fill="#b0662c"/>
+<text x="863.0" y="517" text-anchor="middle" font-size="8" fill="#111">Inc</text><text x="863.0" y="528" text-anchor="middle" fill="#111">-</text>
+<rect x="886" y="506" width="45" height="25" fill="#8a8a8a"/>
+<text x="909.0" y="517" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="909.0" y="528" text-anchor="middle" fill="#111">-</text>
+<rect x="932" y="506" width="45" height="25" fill="#8a8a8a"/>
+<text x="955.0" y="517" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="955.0" y="528" text-anchor="middle" fill="#111">-</text>
+<rect x="978" y="506" width="45" height="25" fill="#8a8a8a"/>
+<text x="1001.0" y="517" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1001.0" y="528" text-anchor="middle" fill="#111">-</text>
+<rect x="1024" y="506" width="45" height="25" fill="#8a8a8a"/>
+<text x="1047.0" y="517" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1047.0" y="528" text-anchor="middle" fill="#111">-</text>
+<rect x="1070" y="506" width="45" height="25" fill="#8a8a8a"/>
+<text x="1093.0" y="517" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1093.0" y="528" text-anchor="middle" fill="#111">-</text>
+<rect x="1116" y="506" width="45" height="25" fill="#8a8a8a"/>
+<text x="1139.0" y="517" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1139.0" y="528" text-anchor="middle" fill="#111">-</text>
+<text x="909.0" y="546" text-anchor="middle">theta, share of the market price of risk</text>
+<text x="10" y="602" font-size="12" font-weight="bold">Situation b, model level (0.476% of wealth): 259c comparators</text>
+<text x="83.0" y="634" text-anchor="middle">0</text>
+<text x="129.0" y="634" text-anchor="middle">0.1</text>
+<text x="175.0" y="634" text-anchor="middle">0.2</text>
+<text x="221.0" y="634" text-anchor="middle">0.3</text>
+<text x="267.0" y="634" text-anchor="middle">0.4</text>
+<text x="313.0" y="634" text-anchor="middle">0.5</text>
+<text x="359.0" y="634" text-anchor="middle">0.6</text>
+<text x="405.0" y="634" text-anchor="middle">0.7</text>
+<text x="451.0" y="634" text-anchor="middle">0.8</text>
+<text x="497.0" y="634" text-anchor="middle">0.9</text>
+<text x="543.0" y="634" text-anchor="middle">1</text>
+<text x="54" y="659" text-anchor="end">h 0%</text>
+<rect x="60" y="642" width="45" height="25" fill="#2e7d4f"/>
+<text x="83.0" y="653" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="83.0" y="664" text-anchor="middle" fill="#fff">6</text>
+<rect x="106" y="642" width="45" height="25" fill="#2e7d4f"/>
+<text x="129.0" y="653" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="129.0" y="664" text-anchor="middle" fill="#fff">6</text>
+<rect x="152" y="642" width="45" height="25" fill="#2e7d4f"/>
+<text x="175.0" y="653" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="175.0" y="664" text-anchor="middle" fill="#fff">6</text>
+<rect x="198" y="642" width="45" height="25" fill="#2e7d4f"/>
+<text x="221.0" y="653" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="221.0" y="664" text-anchor="middle" fill="#fff">6</text>
+<rect x="244" y="642" width="45" height="25" fill="#c9a227"/>
+<text x="267.0" y="653" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="267.0" y="664" text-anchor="middle" fill="#111">9</text>
+<rect x="290" y="642" width="45" height="25" fill="#c9a227"/>
+<text x="313.0" y="653" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="313.0" y="664" text-anchor="middle" fill="#111">9</text>
+<rect x="336" y="642" width="45" height="25" fill="#c9a227"/>
+<text x="359.0" y="653" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="359.0" y="664" text-anchor="middle" fill="#111">9</text>
+<rect x="382" y="642" width="45" height="25" fill="#c9a227"/>
+<text x="405.0" y="653" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="405.0" y="664" text-anchor="middle" fill="#111">9</text>
+<rect x="428" y="642" width="45" height="25" fill="#c9a227"/>
+<text x="451.0" y="653" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="451.0" y="664" text-anchor="middle" fill="#111">9</text>
+<rect x="474" y="642" width="45" height="25" fill="#c9a227"/>
+<text x="497.0" y="653" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="497.0" y="664" text-anchor="middle" fill="#111">9</text>
+<rect x="520" y="642" width="45" height="25" fill="#8a8a8a"/>
+<text x="543.0" y="653" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="543.0" y="664" text-anchor="middle" fill="#111">9</text>
+<text x="54" y="685" text-anchor="end">h 0.5%</text>
+<rect x="60" y="668" width="45" height="25" fill="#2e7d4f"/>
+<text x="83.0" y="679" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="83.0" y="690" text-anchor="middle" fill="#fff">6</text>
+<rect x="106" y="668" width="45" height="25" fill="#2e7d4f"/>
+<text x="129.0" y="679" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="129.0" y="690" text-anchor="middle" fill="#fff">6</text>
+<rect x="152" y="668" width="45" height="25" fill="#2e7d4f"/>
+<text x="175.0" y="679" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="175.0" y="690" text-anchor="middle" fill="#fff">6</text>
+<rect x="198" y="668" width="45" height="25" fill="#2e7d4f"/>
+<text x="221.0" y="679" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="221.0" y="690" text-anchor="middle" fill="#fff">6</text>
+<rect x="244" y="668" width="45" height="25" fill="#c9a227"/>
+<text x="267.0" y="679" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="267.0" y="690" text-anchor="middle" fill="#111">8</text>
+<rect x="290" y="668" width="45" height="25" fill="#c9a227"/>
+<text x="313.0" y="679" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="313.0" y="690" text-anchor="middle" fill="#111">9</text>
+<rect x="336" y="668" width="45" height="25" fill="#c9a227"/>
+<text x="359.0" y="679" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="359.0" y="690" text-anchor="middle" fill="#111">9</text>
+<rect x="382" y="668" width="45" height="25" fill="#c9a227"/>
+<text x="405.0" y="679" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="405.0" y="690" text-anchor="middle" fill="#111">9</text>
+<rect x="428" y="668" width="45" height="25" fill="#c9a227"/>
+<text x="451.0" y="679" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="451.0" y="690" text-anchor="middle" fill="#111">9</text>
+<rect x="474" y="668" width="45" height="25" fill="#c9a227"/>
+<text x="497.0" y="679" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="497.0" y="690" text-anchor="middle" fill="#111">9</text>
+<rect x="520" y="668" width="45" height="25" fill="#8a8a8a"/>
+<text x="543.0" y="679" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="543.0" y="690" text-anchor="middle" fill="#111">7</text>
+<text x="54" y="711" text-anchor="end">h 1%</text>
+<rect x="60" y="694" width="45" height="25" fill="#2e7d4f"/>
+<text x="83.0" y="705" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="83.0" y="716" text-anchor="middle" fill="#fff">6</text>
+<rect x="106" y="694" width="45" height="25" fill="#2e7d4f"/>
+<text x="129.0" y="705" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="129.0" y="716" text-anchor="middle" fill="#fff">6</text>
+<rect x="152" y="694" width="45" height="25" fill="#2e7d4f"/>
+<text x="175.0" y="705" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="175.0" y="716" text-anchor="middle" fill="#fff">6</text>
+<rect x="198" y="694" width="45" height="25" fill="#2e7d4f"/>
+<text x="221.0" y="705" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="221.0" y="716" text-anchor="middle" fill="#fff">6</text>
+<rect x="244" y="694" width="45" height="25" fill="#c9a227"/>
+<text x="267.0" y="705" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="267.0" y="716" text-anchor="middle" fill="#111">8</text>
+<rect x="290" y="694" width="45" height="25" fill="#c9a227"/>
+<text x="313.0" y="705" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="313.0" y="716" text-anchor="middle" fill="#111">9</text>
+<rect x="336" y="694" width="45" height="25" fill="#c9a227"/>
+<text x="359.0" y="705" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="359.0" y="716" text-anchor="middle" fill="#111">9</text>
+<rect x="382" y="694" width="45" height="25" fill="#c9a227"/>
+<text x="405.0" y="705" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="405.0" y="716" text-anchor="middle" fill="#111">9</text>
+<rect x="428" y="694" width="45" height="25" fill="#c9a227"/>
+<text x="451.0" y="705" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="451.0" y="716" text-anchor="middle" fill="#111">9</text>
+<rect x="474" y="694" width="45" height="25" fill="#8a8a8a"/>
+<text x="497.0" y="705" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="497.0" y="716" text-anchor="middle" fill="#111">9</text>
+<rect x="520" y="694" width="45" height="25" fill="#8a8a8a"/>
+<text x="543.0" y="705" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="543.0" y="716" text-anchor="middle" fill="#111">-</text>
+<text x="54" y="737" text-anchor="end">h 2%</text>
+<rect x="60" y="720" width="45" height="25" fill="#2e7d4f"/>
+<text x="83.0" y="731" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="83.0" y="742" text-anchor="middle" fill="#fff">6</text>
+<rect x="106" y="720" width="45" height="25" fill="#2e7d4f"/>
+<text x="129.0" y="731" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="129.0" y="742" text-anchor="middle" fill="#fff">6</text>
+<rect x="152" y="720" width="45" height="25" fill="#2e7d4f"/>
+<text x="175.0" y="731" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="175.0" y="742" text-anchor="middle" fill="#fff">6</text>
+<rect x="198" y="720" width="45" height="25" fill="#2e7d4f"/>
+<text x="221.0" y="731" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="221.0" y="742" text-anchor="middle" fill="#fff">6</text>
+<rect x="244" y="720" width="45" height="25" fill="#c9a227"/>
+<text x="267.0" y="731" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="267.0" y="742" text-anchor="middle" fill="#111">9</text>
+<rect x="290" y="720" width="45" height="25" fill="#c9a227"/>
+<text x="313.0" y="731" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="313.0" y="742" text-anchor="middle" fill="#111">9</text>
+<rect x="336" y="720" width="45" height="25" fill="#c9a227"/>
+<text x="359.0" y="731" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="359.0" y="742" text-anchor="middle" fill="#111">9</text>
+<rect x="382" y="720" width="45" height="25" fill="#c9a227"/>
+<text x="405.0" y="731" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="405.0" y="742" text-anchor="middle" fill="#111">9</text>
+<rect x="428" y="720" width="45" height="25" fill="#8a8a8a"/>
+<text x="451.0" y="731" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="451.0" y="742" text-anchor="middle" fill="#111">8</text>
+<rect x="474" y="720" width="45" height="25" fill="#8a8a8a"/>
+<text x="497.0" y="731" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="497.0" y="742" text-anchor="middle" fill="#111">6</text>
+<rect x="520" y="720" width="45" height="25" fill="#8a8a8a"/>
+<text x="543.0" y="731" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="543.0" y="742" text-anchor="middle" fill="#111">-</text>
+<text x="54" y="763" text-anchor="end">h 3.5%</text>
+<rect x="60" y="746" width="45" height="25" fill="#2e7d4f"/>
+<text x="83.0" y="757" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="83.0" y="768" text-anchor="middle" fill="#fff">6</text>
+<rect x="106" y="746" width="45" height="25" fill="#2e7d4f"/>
+<text x="129.0" y="757" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="129.0" y="768" text-anchor="middle" fill="#fff">6</text>
+<rect x="152" y="746" width="45" height="25" fill="#2e7d4f"/>
+<text x="175.0" y="757" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="175.0" y="768" text-anchor="middle" fill="#fff">6</text>
+<rect x="198" y="746" width="45" height="25" fill="#2e7d4f"/>
+<text x="221.0" y="757" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="221.0" y="768" text-anchor="middle" fill="#fff">6</text>
+<rect x="244" y="746" width="45" height="25" fill="#c9a227"/>
+<text x="267.0" y="757" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="267.0" y="768" text-anchor="middle" fill="#111">9</text>
+<rect x="290" y="746" width="45" height="25" fill="#c9a227"/>
+<text x="313.0" y="757" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="313.0" y="768" text-anchor="middle" fill="#111">9</text>
+<rect x="336" y="746" width="45" height="25" fill="#8a8a8a"/>
+<text x="359.0" y="757" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="359.0" y="768" text-anchor="middle" fill="#111">7</text>
+<rect x="382" y="746" width="45" height="25" fill="#8a8a8a"/>
+<text x="405.0" y="757" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="405.0" y="768" text-anchor="middle" fill="#111">6</text>
+<rect x="428" y="746" width="45" height="25" fill="#8a8a8a"/>
+<text x="451.0" y="757" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="451.0" y="768" text-anchor="middle" fill="#111">6</text>
+<rect x="474" y="746" width="45" height="25" fill="#8a8a8a"/>
+<text x="497.0" y="757" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="497.0" y="768" text-anchor="middle" fill="#111">-</text>
+<rect x="520" y="746" width="45" height="25" fill="#8a8a8a"/>
+<text x="543.0" y="757" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="543.0" y="768" text-anchor="middle" fill="#111">-</text>
+<text x="54" y="789" text-anchor="end">h 5%</text>
+<rect x="60" y="772" width="45" height="25" fill="#2e7d4f"/>
+<text x="83.0" y="783" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="83.0" y="794" text-anchor="middle" fill="#fff">5</text>
+<rect x="106" y="772" width="45" height="25" fill="#62a87c"/>
+<text x="129.0" y="783" text-anchor="middle" font-size="8" fill="#111">CGT3</text><text x="129.0" y="794" text-anchor="middle" fill="#111">5</text>
+<rect x="152" y="772" width="45" height="25" fill="#62a87c"/>
+<text x="175.0" y="783" text-anchor="middle" font-size="8" fill="#111">CGT3</text><text x="175.0" y="794" text-anchor="middle" fill="#111">4</text>
+<rect x="198" y="772" width="45" height="25" fill="#9ac9a8"/>
+<text x="221.0" y="783" text-anchor="middle" font-size="8" fill="#111">CGT10</text><text x="221.0" y="794" text-anchor="middle" fill="#111">6</text>
+<rect x="244" y="772" width="45" height="25" fill="#8a8a8a"/>
+<text x="267.0" y="783" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="267.0" y="794" text-anchor="middle" fill="#111">6</text>
+<rect x="290" y="772" width="45" height="25" fill="#8a8a8a"/>
+<text x="313.0" y="783" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="313.0" y="794" text-anchor="middle" fill="#111">5</text>
+<rect x="336" y="772" width="45" height="25" fill="#8a8a8a"/>
+<text x="359.0" y="783" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="359.0" y="794" text-anchor="middle" fill="#111">5</text>
+<rect x="382" y="772" width="45" height="25" fill="#8a8a8a"/>
+<text x="405.0" y="783" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="405.0" y="794" text-anchor="middle" fill="#111">5</text>
+<rect x="428" y="772" width="45" height="25" fill="#8a8a8a"/>
+<text x="451.0" y="783" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="451.0" y="794" text-anchor="middle" fill="#111">-</text>
+<rect x="474" y="772" width="45" height="25" fill="#8a8a8a"/>
+<text x="497.0" y="783" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="497.0" y="794" text-anchor="middle" fill="#111">-</text>
+<rect x="520" y="772" width="45" height="25" fill="#8a8a8a"/>
+<text x="543.0" y="783" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="543.0" y="794" text-anchor="middle" fill="#111">-</text>
+<text x="313.0" y="812" text-anchor="middle">theta, share of the market price of risk</text>
+<text x="606" y="602" font-size="12" font-weight="bold">Situation b, model level (0.476% of wealth): CGT with death uplift</text>
+<text x="679.0" y="634" text-anchor="middle">0</text>
+<text x="725.0" y="634" text-anchor="middle">0.1</text>
+<text x="771.0" y="634" text-anchor="middle">0.2</text>
+<text x="817.0" y="634" text-anchor="middle">0.3</text>
+<text x="863.0" y="634" text-anchor="middle">0.4</text>
+<text x="909.0" y="634" text-anchor="middle">0.5</text>
+<text x="955.0" y="634" text-anchor="middle">0.6</text>
+<text x="1001.0" y="634" text-anchor="middle">0.7</text>
+<text x="1047.0" y="634" text-anchor="middle">0.8</text>
+<text x="1093.0" y="634" text-anchor="middle">0.9</text>
+<text x="1139.0" y="634" text-anchor="middle">1</text>
+<text x="650" y="659" text-anchor="end">h 0%</text>
+<rect x="656" y="642" width="45" height="25" fill="#0b3d63"/>
+<text x="679.0" y="653" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="679.0" y="664" text-anchor="middle" fill="#fff">4</text>
+<rect x="702" y="642" width="45" height="25" fill="#c9a227"/>
+<text x="725.0" y="653" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="725.0" y="664" text-anchor="middle" fill="#111">4</text>
+<rect x="748" y="642" width="45" height="25" fill="#c9a227"/>
+<text x="771.0" y="653" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="771.0" y="664" text-anchor="middle" fill="#111">5</text>
+<rect x="794" y="642" width="45" height="25" fill="#c9a227"/>
+<text x="817.0" y="653" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="817.0" y="664" text-anchor="middle" fill="#111">5</text>
+<rect x="840" y="642" width="45" height="25" fill="#c9a227"/>
+<text x="863.0" y="653" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="863.0" y="664" text-anchor="middle" fill="#111">8</text>
+<rect x="886" y="642" width="45" height="25" fill="#c9a227"/>
+<text x="909.0" y="653" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="909.0" y="664" text-anchor="middle" fill="#111">8</text>
+<rect x="932" y="642" width="45" height="25" fill="#c9a227"/>
+<text x="955.0" y="653" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="955.0" y="664" text-anchor="middle" fill="#111">7</text>
+<rect x="978" y="642" width="45" height="25" fill="#c9a227"/>
+<text x="1001.0" y="653" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="1001.0" y="664" text-anchor="middle" fill="#111">7</text>
+<rect x="1024" y="642" width="45" height="25" fill="#c9a227"/>
+<text x="1047.0" y="653" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="1047.0" y="664" text-anchor="middle" fill="#111">7</text>
+<rect x="1070" y="642" width="45" height="25" fill="#c9a227"/>
+<text x="1093.0" y="653" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="1093.0" y="664" text-anchor="middle" fill="#111">6</text>
+<rect x="1116" y="642" width="45" height="25" fill="#8a8a8a"/>
+<text x="1139.0" y="653" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1139.0" y="664" text-anchor="middle" fill="#111">6</text>
+<text x="650" y="685" text-anchor="end">h 0.5%</text>
+<rect x="656" y="668" width="45" height="25" fill="#0b3d63"/>
+<text x="679.0" y="679" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="679.0" y="690" text-anchor="middle" fill="#fff">4</text>
+<rect x="702" y="668" width="45" height="25" fill="#c9a227"/>
+<text x="725.0" y="679" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="725.0" y="690" text-anchor="middle" fill="#111">4</text>
+<rect x="748" y="668" width="45" height="25" fill="#c9a227"/>
+<text x="771.0" y="679" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="771.0" y="690" text-anchor="middle" fill="#111">5</text>
+<rect x="794" y="668" width="45" height="25" fill="#c9a227"/>
+<text x="817.0" y="679" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="817.0" y="690" text-anchor="middle" fill="#111">5</text>
+<rect x="840" y="668" width="45" height="25" fill="#c9a227"/>
+<text x="863.0" y="679" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="863.0" y="690" text-anchor="middle" fill="#111">7</text>
+<rect x="886" y="668" width="45" height="25" fill="#c9a227"/>
+<text x="909.0" y="679" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="909.0" y="690" text-anchor="middle" fill="#111">7</text>
+<rect x="932" y="668" width="45" height="25" fill="#c9a227"/>
+<text x="955.0" y="679" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="955.0" y="690" text-anchor="middle" fill="#111">7</text>
+<rect x="978" y="668" width="45" height="25" fill="#c9a227"/>
+<text x="1001.0" y="679" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="1001.0" y="690" text-anchor="middle" fill="#111">7</text>
+<rect x="1024" y="668" width="45" height="25" fill="#c9a227"/>
+<text x="1047.0" y="679" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="1047.0" y="690" text-anchor="middle" fill="#111">7</text>
+<rect x="1070" y="668" width="45" height="25" fill="#c9a227"/>
+<text x="1093.0" y="679" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="1093.0" y="690" text-anchor="middle" fill="#111">6</text>
+<rect x="1116" y="668" width="45" height="25" fill="#8a8a8a"/>
+<text x="1139.0" y="679" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1139.0" y="690" text-anchor="middle" fill="#111">6</text>
+<text x="650" y="711" text-anchor="end">h 1%</text>
+<rect x="656" y="694" width="45" height="25" fill="#0b3d63"/>
+<text x="679.0" y="705" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="679.0" y="716" text-anchor="middle" fill="#fff">4</text>
+<rect x="702" y="694" width="45" height="25" fill="#c9a227"/>
+<text x="725.0" y="705" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="725.0" y="716" text-anchor="middle" fill="#111">4</text>
+<rect x="748" y="694" width="45" height="25" fill="#c9a227"/>
+<text x="771.0" y="705" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="771.0" y="716" text-anchor="middle" fill="#111">5</text>
+<rect x="794" y="694" width="45" height="25" fill="#c9a227"/>
+<text x="817.0" y="705" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="817.0" y="716" text-anchor="middle" fill="#111">5</text>
+<rect x="840" y="694" width="45" height="25" fill="#c9a227"/>
+<text x="863.0" y="705" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="863.0" y="716" text-anchor="middle" fill="#111">6</text>
+<rect x="886" y="694" width="45" height="25" fill="#c9a227"/>
+<text x="909.0" y="705" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="909.0" y="716" text-anchor="middle" fill="#111">7</text>
+<rect x="932" y="694" width="45" height="25" fill="#c9a227"/>
+<text x="955.0" y="705" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="955.0" y="716" text-anchor="middle" fill="#111">7</text>
+<rect x="978" y="694" width="45" height="25" fill="#c9a227"/>
+<text x="1001.0" y="705" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="1001.0" y="716" text-anchor="middle" fill="#111">7</text>
+<rect x="1024" y="694" width="45" height="25" fill="#c9a227"/>
+<text x="1047.0" y="705" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="1047.0" y="716" text-anchor="middle" fill="#111">6</text>
+<rect x="1070" y="694" width="45" height="25" fill="#8a8a8a"/>
+<text x="1093.0" y="705" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1093.0" y="716" text-anchor="middle" fill="#111">6</text>
+<rect x="1116" y="694" width="45" height="25" fill="#8a8a8a"/>
+<text x="1139.0" y="705" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1139.0" y="716" text-anchor="middle" fill="#111">-</text>
+<text x="650" y="737" text-anchor="end">h 2%</text>
+<rect x="656" y="720" width="45" height="25" fill="#0b3d63"/>
+<text x="679.0" y="731" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="679.0" y="742" text-anchor="middle" fill="#fff">4</text>
+<rect x="702" y="720" width="45" height="25" fill="#c9a227"/>
+<text x="725.0" y="731" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="725.0" y="742" text-anchor="middle" fill="#111">4</text>
+<rect x="748" y="720" width="45" height="25" fill="#c9a227"/>
+<text x="771.0" y="731" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="771.0" y="742" text-anchor="middle" fill="#111">5</text>
+<rect x="794" y="720" width="45" height="25" fill="#c9a227"/>
+<text x="817.0" y="731" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="817.0" y="742" text-anchor="middle" fill="#111">4</text>
+<rect x="840" y="720" width="45" height="25" fill="#c9a227"/>
+<text x="863.0" y="731" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="863.0" y="742" text-anchor="middle" fill="#111">7</text>
+<rect x="886" y="720" width="45" height="25" fill="#c9a227"/>
+<text x="909.0" y="731" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="909.0" y="742" text-anchor="middle" fill="#111">7</text>
+<rect x="932" y="720" width="45" height="25" fill="#c9a227"/>
+<text x="955.0" y="731" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="955.0" y="742" text-anchor="middle" fill="#111">7</text>
+<rect x="978" y="720" width="45" height="25" fill="#c9a227"/>
+<text x="1001.0" y="731" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="1001.0" y="742" text-anchor="middle" fill="#111">6</text>
+<rect x="1024" y="720" width="45" height="25" fill="#8a8a8a"/>
+<text x="1047.0" y="731" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1047.0" y="742" text-anchor="middle" fill="#111">6</text>
+<rect x="1070" y="720" width="45" height="25" fill="#8a8a8a"/>
+<text x="1093.0" y="731" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1093.0" y="742" text-anchor="middle" fill="#111">6</text>
+<rect x="1116" y="720" width="45" height="25" fill="#8a8a8a"/>
+<text x="1139.0" y="731" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1139.0" y="742" text-anchor="middle" fill="#111">-</text>
+<text x="650" y="763" text-anchor="end">h 3.5%</text>
+<rect x="656" y="746" width="45" height="25" fill="#0b3d63"/>
+<text x="679.0" y="757" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="679.0" y="768" text-anchor="middle" fill="#fff">3</text>
+<rect x="702" y="746" width="45" height="25" fill="#c9a227"/>
+<text x="725.0" y="757" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="725.0" y="768" text-anchor="middle" fill="#111">3</text>
+<rect x="748" y="746" width="45" height="25" fill="#c9a227"/>
+<text x="771.0" y="757" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="771.0" y="768" text-anchor="middle" fill="#111">4</text>
+<rect x="794" y="746" width="45" height="25" fill="#c9a227"/>
+<text x="817.0" y="757" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="817.0" y="768" text-anchor="middle" fill="#111">4</text>
+<rect x="840" y="746" width="45" height="25" fill="#c9a227"/>
+<text x="863.0" y="757" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="863.0" y="768" text-anchor="middle" fill="#111">7</text>
+<rect x="886" y="746" width="45" height="25" fill="#c9a227"/>
+<text x="909.0" y="757" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="909.0" y="768" text-anchor="middle" fill="#111">6</text>
+<rect x="932" y="746" width="45" height="25" fill="#8a8a8a"/>
+<text x="955.0" y="757" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="955.0" y="768" text-anchor="middle" fill="#111">6</text>
+<rect x="978" y="746" width="45" height="25" fill="#8a8a8a"/>
+<text x="1001.0" y="757" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1001.0" y="768" text-anchor="middle" fill="#111">6</text>
+<rect x="1024" y="746" width="45" height="25" fill="#8a8a8a"/>
+<text x="1047.0" y="757" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1047.0" y="768" text-anchor="middle" fill="#111">6</text>
+<rect x="1070" y="746" width="45" height="25" fill="#8a8a8a"/>
+<text x="1093.0" y="757" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1093.0" y="768" text-anchor="middle" fill="#111">-</text>
+<rect x="1116" y="746" width="45" height="25" fill="#8a8a8a"/>
+<text x="1139.0" y="757" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1139.0" y="768" text-anchor="middle" fill="#111">-</text>
+<text x="650" y="789" text-anchor="end">h 5%</text>
+<rect x="656" y="772" width="45" height="25" fill="#0b3d63"/>
+<text x="679.0" y="783" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="679.0" y="794" text-anchor="middle" fill="#fff">2</text>
+<rect x="702" y="772" width="45" height="25" fill="#0b3d63"/>
+<text x="725.0" y="783" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="725.0" y="794" text-anchor="middle" fill="#fff">2</text>
+<rect x="748" y="772" width="45" height="25" fill="#0b3d63"/>
+<text x="771.0" y="783" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="771.0" y="794" text-anchor="middle" fill="#fff">3</text>
+<rect x="794" y="772" width="45" height="25" fill="#b0662c"/>
+<text x="817.0" y="783" text-anchor="middle" font-size="8" fill="#111">Inc</text><text x="817.0" y="794" text-anchor="middle" fill="#111">4</text>
+<rect x="840" y="772" width="45" height="25" fill="#8a8a8a"/>
+<text x="863.0" y="783" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="863.0" y="794" text-anchor="middle" fill="#111">5</text>
+<rect x="886" y="772" width="45" height="25" fill="#8a8a8a"/>
+<text x="909.0" y="783" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="909.0" y="794" text-anchor="middle" fill="#111">5</text>
+<rect x="932" y="772" width="45" height="25" fill="#8a8a8a"/>
+<text x="955.0" y="783" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="955.0" y="794" text-anchor="middle" fill="#111">5</text>
+<rect x="978" y="772" width="45" height="25" fill="#8a8a8a"/>
+<text x="1001.0" y="783" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1001.0" y="794" text-anchor="middle" fill="#111">5</text>
+<rect x="1024" y="772" width="45" height="25" fill="#8a8a8a"/>
+<text x="1047.0" y="783" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1047.0" y="794" text-anchor="middle" fill="#111">-</text>
+<rect x="1070" y="772" width="45" height="25" fill="#8a8a8a"/>
+<text x="1093.0" y="783" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1093.0" y="794" text-anchor="middle" fill="#111">-</text>
+<rect x="1116" y="772" width="45" height="25" fill="#8a8a8a"/>
+<text x="1139.0" y="783" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1139.0" y="794" text-anchor="middle" fill="#111">-</text>
+<text x="909.0" y="812" text-anchor="middle">theta, share of the market price of risk</text>
+<text x="10" y="868" font-size="12" font-weight="bold">Situation b, council level (1.194% of wealth): 259c comparators</text>
+<text x="83.0" y="900" text-anchor="middle">0</text>
+<text x="129.0" y="900" text-anchor="middle">0.1</text>
+<text x="175.0" y="900" text-anchor="middle">0.2</text>
+<text x="221.0" y="900" text-anchor="middle">0.3</text>
+<text x="267.0" y="900" text-anchor="middle">0.4</text>
+<text x="313.0" y="900" text-anchor="middle">0.5</text>
+<text x="359.0" y="900" text-anchor="middle">0.6</text>
+<text x="405.0" y="900" text-anchor="middle">0.7</text>
+<text x="451.0" y="900" text-anchor="middle">0.8</text>
+<text x="497.0" y="900" text-anchor="middle">0.9</text>
+<text x="543.0" y="900" text-anchor="middle">1</text>
+<text x="54" y="925" text-anchor="end">h 0%</text>
+<rect x="60" y="908" width="45" height="25" fill="#2e7d4f"/>
+<text x="83.0" y="919" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="83.0" y="930" text-anchor="middle" fill="#fff">6</text>
+<rect x="106" y="908" width="45" height="25" fill="#2e7d4f"/>
+<text x="129.0" y="919" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="129.0" y="930" text-anchor="middle" fill="#fff">6</text>
+<rect x="152" y="908" width="45" height="25" fill="#2e7d4f"/>
+<text x="175.0" y="919" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="175.0" y="930" text-anchor="middle" fill="#fff">6</text>
+<rect x="198" y="908" width="45" height="25" fill="#c9a227"/>
+<text x="221.0" y="919" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="221.0" y="930" text-anchor="middle" fill="#111">8</text>
+<rect x="244" y="908" width="45" height="25" fill="#c9a227"/>
+<text x="267.0" y="919" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="267.0" y="930" text-anchor="middle" fill="#111">9</text>
+<rect x="290" y="908" width="45" height="25" fill="#c9a227"/>
+<text x="313.0" y="919" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="313.0" y="930" text-anchor="middle" fill="#111">8</text>
+<rect x="336" y="908" width="45" height="25" fill="#c9a227"/>
+<text x="359.0" y="919" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="359.0" y="930" text-anchor="middle" fill="#111">7</text>
+<rect x="382" y="908" width="45" height="25" fill="#c9a227"/>
+<text x="405.0" y="919" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="405.0" y="930" text-anchor="middle" fill="#111">-</text>
+<rect x="428" y="908" width="45" height="25" fill="#c9a227"/>
+<text x="451.0" y="919" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="451.0" y="930" text-anchor="middle" fill="#111">-</text>
+<rect x="474" y="908" width="45" height="25" fill="#c9a227"/>
+<text x="497.0" y="919" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="497.0" y="930" text-anchor="middle" fill="#111">-</text>
+<rect x="520" y="908" width="45" height="25" fill="#8a8a8a"/>
+<text x="543.0" y="919" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="543.0" y="930" text-anchor="middle" fill="#111">-</text>
+<text x="54" y="951" text-anchor="end">h 0.5%</text>
+<rect x="60" y="934" width="45" height="25" fill="#2e7d4f"/>
+<text x="83.0" y="945" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="83.0" y="956" text-anchor="middle" fill="#fff">6</text>
+<rect x="106" y="934" width="45" height="25" fill="#2e7d4f"/>
+<text x="129.0" y="945" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="129.0" y="956" text-anchor="middle" fill="#fff">6</text>
+<rect x="152" y="934" width="45" height="25" fill="#2e7d4f"/>
+<text x="175.0" y="945" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="175.0" y="956" text-anchor="middle" fill="#fff">6</text>
+<rect x="198" y="934" width="45" height="25" fill="#c9a227"/>
+<text x="221.0" y="945" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="221.0" y="956" text-anchor="middle" fill="#111">8</text>
+<rect x="244" y="934" width="45" height="25" fill="#c9a227"/>
+<text x="267.0" y="945" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="267.0" y="956" text-anchor="middle" fill="#111">8</text>
+<rect x="290" y="934" width="45" height="25" fill="#c9a227"/>
+<text x="313.0" y="945" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="313.0" y="956" text-anchor="middle" fill="#111">8</text>
+<rect x="336" y="934" width="45" height="25" fill="#c9a227"/>
+<text x="359.0" y="945" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="359.0" y="956" text-anchor="middle" fill="#111">-</text>
+<rect x="382" y="934" width="45" height="25" fill="#c9a227"/>
+<text x="405.0" y="945" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="405.0" y="956" text-anchor="middle" fill="#111">-</text>
+<rect x="428" y="934" width="45" height="25" fill="#c9a227"/>
+<text x="451.0" y="945" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="451.0" y="956" text-anchor="middle" fill="#111">-</text>
+<rect x="474" y="934" width="45" height="25" fill="#8a8a8a"/>
+<text x="497.0" y="945" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="497.0" y="956" text-anchor="middle" fill="#111">-</text>
+<rect x="520" y="934" width="45" height="25" fill="#8a8a8a"/>
+<text x="543.0" y="945" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="543.0" y="956" text-anchor="middle" fill="#111">-</text>
+<text x="54" y="977" text-anchor="end">h 1%</text>
+<rect x="60" y="960" width="45" height="25" fill="#2e7d4f"/>
+<text x="83.0" y="971" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="83.0" y="982" text-anchor="middle" fill="#fff">6</text>
+<rect x="106" y="960" width="45" height="25" fill="#2e7d4f"/>
+<text x="129.0" y="971" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="129.0" y="982" text-anchor="middle" fill="#fff">6</text>
+<rect x="152" y="960" width="45" height="25" fill="#2e7d4f"/>
+<text x="175.0" y="971" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="175.0" y="982" text-anchor="middle" fill="#fff">6</text>
+<rect x="198" y="960" width="45" height="25" fill="#c9a227"/>
+<text x="221.0" y="971" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="221.0" y="982" text-anchor="middle" fill="#111">8</text>
+<rect x="244" y="960" width="45" height="25" fill="#c9a227"/>
+<text x="267.0" y="971" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="267.0" y="982" text-anchor="middle" fill="#111">8</text>
+<rect x="290" y="960" width="45" height="25" fill="#c9a227"/>
+<text x="313.0" y="971" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="313.0" y="982" text-anchor="middle" fill="#111">7</text>
+<rect x="336" y="960" width="45" height="25" fill="#c9a227"/>
+<text x="359.0" y="971" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="359.0" y="982" text-anchor="middle" fill="#111">-</text>
+<rect x="382" y="960" width="45" height="25" fill="#c9a227"/>
+<text x="405.0" y="971" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="405.0" y="982" text-anchor="middle" fill="#111">-</text>
+<rect x="428" y="960" width="45" height="25" fill="#8a8a8a"/>
+<text x="451.0" y="971" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="451.0" y="982" text-anchor="middle" fill="#111">-</text>
+<rect x="474" y="960" width="45" height="25" fill="#8a8a8a"/>
+<text x="497.0" y="971" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="497.0" y="982" text-anchor="middle" fill="#111">-</text>
+<rect x="520" y="960" width="45" height="25" fill="#8a8a8a"/>
+<text x="543.0" y="971" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="543.0" y="982" text-anchor="middle" fill="#111">-</text>
+<text x="54" y="1003" text-anchor="end">h 2%</text>
+<rect x="60" y="986" width="45" height="25" fill="#2e7d4f"/>
+<text x="83.0" y="997" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="83.0" y="1008" text-anchor="middle" fill="#fff">6</text>
+<rect x="106" y="986" width="45" height="25" fill="#2e7d4f"/>
+<text x="129.0" y="997" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="129.0" y="1008" text-anchor="middle" fill="#fff">6</text>
+<rect x="152" y="986" width="45" height="25" fill="#2e7d4f"/>
+<text x="175.0" y="997" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="175.0" y="1008" text-anchor="middle" fill="#fff">6</text>
+<rect x="198" y="986" width="45" height="25" fill="#c9a227"/>
+<text x="221.0" y="997" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="221.0" y="1008" text-anchor="middle" fill="#111">7</text>
+<rect x="244" y="986" width="45" height="25" fill="#c9a227"/>
+<text x="267.0" y="997" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="267.0" y="1008" text-anchor="middle" fill="#111">-</text>
+<rect x="290" y="986" width="45" height="25" fill="#c9a227"/>
+<text x="313.0" y="997" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="313.0" y="1008" text-anchor="middle" fill="#111">-</text>
+<rect x="336" y="986" width="45" height="25" fill="#8a8a8a"/>
+<text x="359.0" y="997" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="359.0" y="1008" text-anchor="middle" fill="#111">-</text>
+<rect x="382" y="986" width="45" height="25" fill="#8a8a8a"/>
+<text x="405.0" y="997" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="405.0" y="1008" text-anchor="middle" fill="#111">-</text>
+<rect x="428" y="986" width="45" height="25" fill="#8a8a8a"/>
+<text x="451.0" y="997" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="451.0" y="1008" text-anchor="middle" fill="#111">-</text>
+<rect x="474" y="986" width="45" height="25" fill="#8a8a8a"/>
+<text x="497.0" y="997" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="497.0" y="1008" text-anchor="middle" fill="#111">-</text>
+<rect x="520" y="986" width="45" height="25" fill="#8a8a8a"/>
+<text x="543.0" y="997" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="543.0" y="1008" text-anchor="middle" fill="#111">-</text>
+<text x="54" y="1029" text-anchor="end">h 3.5%</text>
+<rect x="60" y="1012" width="45" height="25" fill="#2e7d4f"/>
+<text x="83.0" y="1023" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="83.0" y="1034" text-anchor="middle" fill="#fff">4</text>
+<rect x="106" y="1012" width="45" height="25" fill="#2e7d4f"/>
+<text x="129.0" y="1023" text-anchor="middle" font-size="8" fill="#fff">CGT0</text><text x="129.0" y="1034" text-anchor="middle" fill="#fff">4</text>
+<rect x="152" y="1012" width="45" height="25" fill="#c9a227"/>
+<text x="175.0" y="1023" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="175.0" y="1034" text-anchor="middle" fill="#111">6</text>
+<rect x="198" y="1012" width="45" height="25" fill="#8a8a8a"/>
+<text x="221.0" y="1023" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="221.0" y="1034" text-anchor="middle" fill="#111">-</text>
+<rect x="244" y="1012" width="45" height="25" fill="#8a8a8a"/>
+<text x="267.0" y="1023" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="267.0" y="1034" text-anchor="middle" fill="#111">-</text>
+<rect x="290" y="1012" width="45" height="25" fill="#8a8a8a"/>
+<text x="313.0" y="1023" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="313.0" y="1034" text-anchor="middle" fill="#111">-</text>
+<rect x="336" y="1012" width="45" height="25" fill="#8a8a8a"/>
+<text x="359.0" y="1023" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="359.0" y="1034" text-anchor="middle" fill="#111">-</text>
+<rect x="382" y="1012" width="45" height="25" fill="#8a8a8a"/>
+<text x="405.0" y="1023" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="405.0" y="1034" text-anchor="middle" fill="#111">-</text>
+<rect x="428" y="1012" width="45" height="25" fill="#8a8a8a"/>
+<text x="451.0" y="1023" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="451.0" y="1034" text-anchor="middle" fill="#111">-</text>
+<rect x="474" y="1012" width="45" height="25" fill="#8a8a8a"/>
+<text x="497.0" y="1023" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="497.0" y="1034" text-anchor="middle" fill="#111">-</text>
+<rect x="520" y="1012" width="45" height="25" fill="#8a8a8a"/>
+<text x="543.0" y="1023" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="543.0" y="1034" text-anchor="middle" fill="#111">-</text>
+<text x="54" y="1055" text-anchor="end">h 5%</text>
+<rect x="60" y="1038" width="45" height="25" fill="#0b3d63"/>
+<text x="83.0" y="1049" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="83.0" y="1060" text-anchor="middle" fill="#fff">2</text>
+<rect x="106" y="1038" width="45" height="25" fill="#b0662c"/>
+<text x="129.0" y="1049" text-anchor="middle" font-size="8" fill="#111">Inc</text><text x="129.0" y="1060" text-anchor="middle" fill="#111">-</text>
+<rect x="152" y="1038" width="45" height="25" fill="#8a8a8a"/>
+<text x="175.0" y="1049" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="175.0" y="1060" text-anchor="middle" fill="#111">-</text>
+<rect x="198" y="1038" width="45" height="25" fill="#8a8a8a"/>
+<text x="221.0" y="1049" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="221.0" y="1060" text-anchor="middle" fill="#111">-</text>
+<rect x="244" y="1038" width="45" height="25" fill="#8a8a8a"/>
+<text x="267.0" y="1049" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="267.0" y="1060" text-anchor="middle" fill="#111">-</text>
+<rect x="290" y="1038" width="45" height="25" fill="#8a8a8a"/>
+<text x="313.0" y="1049" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="313.0" y="1060" text-anchor="middle" fill="#111">-</text>
+<rect x="336" y="1038" width="45" height="25" fill="#8a8a8a"/>
+<text x="359.0" y="1049" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="359.0" y="1060" text-anchor="middle" fill="#111">-</text>
+<rect x="382" y="1038" width="45" height="25" fill="#8a8a8a"/>
+<text x="405.0" y="1049" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="405.0" y="1060" text-anchor="middle" fill="#111">-</text>
+<rect x="428" y="1038" width="45" height="25" fill="#8a8a8a"/>
+<text x="451.0" y="1049" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="451.0" y="1060" text-anchor="middle" fill="#111">-</text>
+<rect x="474" y="1038" width="45" height="25" fill="#8a8a8a"/>
+<text x="497.0" y="1049" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="497.0" y="1060" text-anchor="middle" fill="#111">-</text>
+<rect x="520" y="1038" width="45" height="25" fill="#8a8a8a"/>
+<text x="543.0" y="1049" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="543.0" y="1060" text-anchor="middle" fill="#111">-</text>
+<text x="313.0" y="1078" text-anchor="middle">theta, share of the market price of risk</text>
+<text x="606" y="868" font-size="12" font-weight="bold">Situation b, council level (1.194% of wealth): CGT with death uplift</text>
+<text x="679.0" y="900" text-anchor="middle">0</text>
+<text x="725.0" y="900" text-anchor="middle">0.1</text>
+<text x="771.0" y="900" text-anchor="middle">0.2</text>
+<text x="817.0" y="900" text-anchor="middle">0.3</text>
+<text x="863.0" y="900" text-anchor="middle">0.4</text>
+<text x="909.0" y="900" text-anchor="middle">0.5</text>
+<text x="955.0" y="900" text-anchor="middle">0.6</text>
+<text x="1001.0" y="900" text-anchor="middle">0.7</text>
+<text x="1047.0" y="900" text-anchor="middle">0.8</text>
+<text x="1093.0" y="900" text-anchor="middle">0.9</text>
+<text x="1139.0" y="900" text-anchor="middle">1</text>
+<text x="650" y="925" text-anchor="end">h 0%</text>
+<rect x="656" y="908" width="45" height="25" fill="#c9a227"/>
+<text x="679.0" y="919" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="679.0" y="930" text-anchor="middle" fill="#111">4</text>
+<rect x="702" y="908" width="45" height="25" fill="#c9a227"/>
+<text x="725.0" y="919" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="725.0" y="930" text-anchor="middle" fill="#111">4</text>
+<rect x="748" y="908" width="45" height="25" fill="#c9a227"/>
+<text x="771.0" y="919" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="771.0" y="930" text-anchor="middle" fill="#111">4</text>
+<rect x="794" y="908" width="45" height="25" fill="#c9a227"/>
+<text x="817.0" y="919" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="817.0" y="930" text-anchor="middle" fill="#111">5</text>
+<rect x="840" y="908" width="45" height="25" fill="#c9a227"/>
+<text x="863.0" y="919" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="863.0" y="930" text-anchor="middle" fill="#111">6</text>
+<rect x="886" y="908" width="45" height="25" fill="#c9a227"/>
+<text x="909.0" y="919" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="909.0" y="930" text-anchor="middle" fill="#111">6</text>
+<rect x="932" y="908" width="45" height="25" fill="#c9a227"/>
+<text x="955.0" y="919" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="955.0" y="930" text-anchor="middle" fill="#111">6</text>
+<rect x="978" y="908" width="45" height="25" fill="#c9a227"/>
+<text x="1001.0" y="919" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="1001.0" y="930" text-anchor="middle" fill="#111">-</text>
+<rect x="1024" y="908" width="45" height="25" fill="#c9a227"/>
+<text x="1047.0" y="919" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="1047.0" y="930" text-anchor="middle" fill="#111">-</text>
+<rect x="1070" y="908" width="45" height="25" fill="#c9a227"/>
+<text x="1093.0" y="919" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="1093.0" y="930" text-anchor="middle" fill="#111">-</text>
+<rect x="1116" y="908" width="45" height="25" fill="#8a8a8a"/>
+<text x="1139.0" y="919" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1139.0" y="930" text-anchor="middle" fill="#111">-</text>
+<text x="650" y="951" text-anchor="end">h 0.5%</text>
+<rect x="656" y="934" width="45" height="25" fill="#c9a227"/>
+<text x="679.0" y="945" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="679.0" y="956" text-anchor="middle" fill="#111">4</text>
+<rect x="702" y="934" width="45" height="25" fill="#c9a227"/>
+<text x="725.0" y="945" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="725.0" y="956" text-anchor="middle" fill="#111">4</text>
+<rect x="748" y="934" width="45" height="25" fill="#c9a227"/>
+<text x="771.0" y="945" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="771.0" y="956" text-anchor="middle" fill="#111">3</text>
+<rect x="794" y="934" width="45" height="25" fill="#c9a227"/>
+<text x="817.0" y="945" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="817.0" y="956" text-anchor="middle" fill="#111">5</text>
+<rect x="840" y="934" width="45" height="25" fill="#c9a227"/>
+<text x="863.0" y="945" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="863.0" y="956" text-anchor="middle" fill="#111">6</text>
+<rect x="886" y="934" width="45" height="25" fill="#c9a227"/>
+<text x="909.0" y="945" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="909.0" y="956" text-anchor="middle" fill="#111">6</text>
+<rect x="932" y="934" width="45" height="25" fill="#c9a227"/>
+<text x="955.0" y="945" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="955.0" y="956" text-anchor="middle" fill="#111">-</text>
+<rect x="978" y="934" width="45" height="25" fill="#c9a227"/>
+<text x="1001.0" y="945" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="1001.0" y="956" text-anchor="middle" fill="#111">-</text>
+<rect x="1024" y="934" width="45" height="25" fill="#c9a227"/>
+<text x="1047.0" y="945" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="1047.0" y="956" text-anchor="middle" fill="#111">-</text>
+<rect x="1070" y="934" width="45" height="25" fill="#8a8a8a"/>
+<text x="1093.0" y="945" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1093.0" y="956" text-anchor="middle" fill="#111">-</text>
+<rect x="1116" y="934" width="45" height="25" fill="#8a8a8a"/>
+<text x="1139.0" y="945" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1139.0" y="956" text-anchor="middle" fill="#111">-</text>
+<text x="650" y="977" text-anchor="end">h 1%</text>
+<rect x="656" y="960" width="45" height="25" fill="#c9a227"/>
+<text x="679.0" y="971" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="679.0" y="982" text-anchor="middle" fill="#111">4</text>
+<rect x="702" y="960" width="45" height="25" fill="#c9a227"/>
+<text x="725.0" y="971" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="725.0" y="982" text-anchor="middle" fill="#111">3</text>
+<rect x="748" y="960" width="45" height="25" fill="#c9a227"/>
+<text x="771.0" y="971" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="771.0" y="982" text-anchor="middle" fill="#111">3</text>
+<rect x="794" y="960" width="45" height="25" fill="#c9a227"/>
+<text x="817.0" y="971" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="817.0" y="982" text-anchor="middle" fill="#111">5</text>
+<rect x="840" y="960" width="45" height="25" fill="#c9a227"/>
+<text x="863.0" y="971" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="863.0" y="982" text-anchor="middle" fill="#111">6</text>
+<rect x="886" y="960" width="45" height="25" fill="#c9a227"/>
+<text x="909.0" y="971" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="909.0" y="982" text-anchor="middle" fill="#111">6</text>
+<rect x="932" y="960" width="45" height="25" fill="#c9a227"/>
+<text x="955.0" y="971" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="955.0" y="982" text-anchor="middle" fill="#111">-</text>
+<rect x="978" y="960" width="45" height="25" fill="#c9a227"/>
+<text x="1001.0" y="971" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="1001.0" y="982" text-anchor="middle" fill="#111">-</text>
+<rect x="1024" y="960" width="45" height="25" fill="#8a8a8a"/>
+<text x="1047.0" y="971" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1047.0" y="982" text-anchor="middle" fill="#111">-</text>
+<rect x="1070" y="960" width="45" height="25" fill="#8a8a8a"/>
+<text x="1093.0" y="971" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1093.0" y="982" text-anchor="middle" fill="#111">-</text>
+<rect x="1116" y="960" width="45" height="25" fill="#8a8a8a"/>
+<text x="1139.0" y="971" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1139.0" y="982" text-anchor="middle" fill="#111">-</text>
+<text x="650" y="1003" text-anchor="end">h 2%</text>
+<rect x="656" y="986" width="45" height="25" fill="#c9a227"/>
+<text x="679.0" y="997" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="679.0" y="1008" text-anchor="middle" fill="#111">3</text>
+<rect x="702" y="986" width="45" height="25" fill="#c9a227"/>
+<text x="725.0" y="997" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="725.0" y="1008" text-anchor="middle" fill="#111">3</text>
+<rect x="748" y="986" width="45" height="25" fill="#c9a227"/>
+<text x="771.0" y="997" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="771.0" y="1008" text-anchor="middle" fill="#111">4</text>
+<rect x="794" y="986" width="45" height="25" fill="#c9a227"/>
+<text x="817.0" y="997" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="817.0" y="1008" text-anchor="middle" fill="#111">6</text>
+<rect x="840" y="986" width="45" height="25" fill="#c9a227"/>
+<text x="863.0" y="997" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="863.0" y="1008" text-anchor="middle" fill="#111">-</text>
+<rect x="886" y="986" width="45" height="25" fill="#c9a227"/>
+<text x="909.0" y="997" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="909.0" y="1008" text-anchor="middle" fill="#111">-</text>
+<rect x="932" y="986" width="45" height="25" fill="#8a8a8a"/>
+<text x="955.0" y="997" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="955.0" y="1008" text-anchor="middle" fill="#111">-</text>
+<rect x="978" y="986" width="45" height="25" fill="#8a8a8a"/>
+<text x="1001.0" y="997" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1001.0" y="1008" text-anchor="middle" fill="#111">-</text>
+<rect x="1024" y="986" width="45" height="25" fill="#8a8a8a"/>
+<text x="1047.0" y="997" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1047.0" y="1008" text-anchor="middle" fill="#111">-</text>
+<rect x="1070" y="986" width="45" height="25" fill="#8a8a8a"/>
+<text x="1093.0" y="997" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1093.0" y="1008" text-anchor="middle" fill="#111">-</text>
+<rect x="1116" y="986" width="45" height="25" fill="#8a8a8a"/>
+<text x="1139.0" y="997" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1139.0" y="1008" text-anchor="middle" fill="#111">-</text>
+<text x="650" y="1029" text-anchor="end">h 3.5%</text>
+<rect x="656" y="1012" width="45" height="25" fill="#c9a227"/>
+<text x="679.0" y="1023" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="679.0" y="1034" text-anchor="middle" fill="#111">3</text>
+<rect x="702" y="1012" width="45" height="25" fill="#c9a227"/>
+<text x="725.0" y="1023" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="725.0" y="1034" text-anchor="middle" fill="#111">3</text>
+<rect x="748" y="1012" width="45" height="25" fill="#c9a227"/>
+<text x="771.0" y="1023" text-anchor="middle" font-size="8" fill="#111">Cons</text><text x="771.0" y="1034" text-anchor="middle" fill="#111">6</text>
+<rect x="794" y="1012" width="45" height="25" fill="#8a8a8a"/>
+<text x="817.0" y="1023" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="817.0" y="1034" text-anchor="middle" fill="#111">-</text>
+<rect x="840" y="1012" width="45" height="25" fill="#8a8a8a"/>
+<text x="863.0" y="1023" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="863.0" y="1034" text-anchor="middle" fill="#111">-</text>
+<rect x="886" y="1012" width="45" height="25" fill="#8a8a8a"/>
+<text x="909.0" y="1023" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="909.0" y="1034" text-anchor="middle" fill="#111">-</text>
+<rect x="932" y="1012" width="45" height="25" fill="#8a8a8a"/>
+<text x="955.0" y="1023" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="955.0" y="1034" text-anchor="middle" fill="#111">-</text>
+<rect x="978" y="1012" width="45" height="25" fill="#8a8a8a"/>
+<text x="1001.0" y="1023" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1001.0" y="1034" text-anchor="middle" fill="#111">-</text>
+<rect x="1024" y="1012" width="45" height="25" fill="#8a8a8a"/>
+<text x="1047.0" y="1023" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1047.0" y="1034" text-anchor="middle" fill="#111">-</text>
+<rect x="1070" y="1012" width="45" height="25" fill="#8a8a8a"/>
+<text x="1093.0" y="1023" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1093.0" y="1034" text-anchor="middle" fill="#111">-</text>
+<rect x="1116" y="1012" width="45" height="25" fill="#8a8a8a"/>
+<text x="1139.0" y="1023" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1139.0" y="1034" text-anchor="middle" fill="#111">-</text>
+<text x="650" y="1055" text-anchor="end">h 5%</text>
+<rect x="656" y="1038" width="45" height="25" fill="#0b3d63"/>
+<text x="679.0" y="1049" text-anchor="middle" font-size="8" fill="#fff">WDT prog</text><text x="679.0" y="1060" text-anchor="middle" fill="#fff">2</text>
+<rect x="702" y="1038" width="45" height="25" fill="#b0662c"/>
+<text x="725.0" y="1049" text-anchor="middle" font-size="8" fill="#111">Inc</text><text x="725.0" y="1060" text-anchor="middle" fill="#111">-</text>
+<rect x="748" y="1038" width="45" height="25" fill="#8a8a8a"/>
+<text x="771.0" y="1049" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="771.0" y="1060" text-anchor="middle" fill="#111">-</text>
+<rect x="794" y="1038" width="45" height="25" fill="#8a8a8a"/>
+<text x="817.0" y="1049" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="817.0" y="1060" text-anchor="middle" fill="#111">-</text>
+<rect x="840" y="1038" width="45" height="25" fill="#8a8a8a"/>
+<text x="863.0" y="1049" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="863.0" y="1060" text-anchor="middle" fill="#111">-</text>
+<rect x="886" y="1038" width="45" height="25" fill="#8a8a8a"/>
+<text x="909.0" y="1049" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="909.0" y="1060" text-anchor="middle" fill="#111">-</text>
+<rect x="932" y="1038" width="45" height="25" fill="#8a8a8a"/>
+<text x="955.0" y="1049" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="955.0" y="1060" text-anchor="middle" fill="#111">-</text>
+<rect x="978" y="1038" width="45" height="25" fill="#8a8a8a"/>
+<text x="1001.0" y="1049" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1001.0" y="1060" text-anchor="middle" fill="#111">-</text>
+<rect x="1024" y="1038" width="45" height="25" fill="#8a8a8a"/>
+<text x="1047.0" y="1049" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1047.0" y="1060" text-anchor="middle" fill="#111">-</text>
+<rect x="1070" y="1038" width="45" height="25" fill="#8a8a8a"/>
+<text x="1093.0" y="1049" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1093.0" y="1060" text-anchor="middle" fill="#111">-</text>
+<rect x="1116" y="1038" width="45" height="25" fill="#8a8a8a"/>
+<text x="1139.0" y="1049" text-anchor="middle" font-size="8" fill="#111">Stock</text><text x="1139.0" y="1060" text-anchor="middle" fill="#111">-</text>
+<text x="909.0" y="1078" text-anchor="middle">theta, share of the market price of risk</text>
+<rect x="10" y="1124" width="12" height="12" fill="#1b6ca8"/><text x="26" y="1134">Flat WDT</text>
+<rect x="92" y="1124" width="12" height="12" fill="#0b3d63"/><text x="108" y="1134">Progressive WDT</text>
+<rect x="216" y="1124" width="12" height="12" fill="#b0662c"/><text x="232" y="1134">Income tax, no loss offset</text>
+<rect x="406" y="1124" width="12" height="12" fill="#d99a5b"/><text x="422" y="1134">Income tax, losses carried forward</text>
+<rect x="644" y="1124" width="12" height="12" fill="#2e7d4f"/><text x="660" y="1134">CGT, all taxed at year 30</text>
+<rect x="828" y="1124" width="12" height="12" fill="#62a87c"/><text x="844" y="1134">CGT, 3% realised a year, rest at year 30</text>
+<rect x="10" y="1142" width="12" height="12" fill="#9ac9a8"/><text x="26" y="1152">CGT, 10% realised a year, rest at year 30</text>
+<rect x="290" y="1142" width="12" height="12" fill="#ab87c9"/><text x="306" y="1152">CGT, 10% realised, rest forgiven (death uplift)</text>
+<rect x="606" y="1142" width="12" height="12" fill="#8a8a8a"/><text x="622" y="1152">Stock wealth tax</text>
+<rect x="736" y="1142" width="12" height="12" fill="#c9a227"/><text x="752" y="1152">Consumption tax</text>
+</svg>
