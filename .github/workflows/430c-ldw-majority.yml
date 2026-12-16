@@ -1,0 +1,28 @@
+# 430c: the majority block in the steady state, threshold all adults (results/ldw-majority/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
+# A head commit message with [smoke] as well runs the driver on 20 paths and four targets (a check that it runs; not the study). Read a finished run with .github/workflows/read.yml (291c) or the log (decode_read.py).
+name: 430c ldw majority study
+run-name: 430c ${{ inputs.by || 'code' }} ldw majority study
+on:
+  push:
+    branches: ['code/430-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-430c-${{ github.ref }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    # A push starts the run only with [run] in the head commit message; a push without it starts nothing.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 430c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/ldw-majority/run.py --workers {nproc} --out out ${{ contains(github.event.head_commit.message, '[smoke]') && '--smoke' || '' }}
+      tables: results/ldw-majority/tables.py out
+      out_dir: out
+      artifact: ldw-majority-results
+      timeout: 120
+      print: tables.md results.json
+      print_max_kb: 400

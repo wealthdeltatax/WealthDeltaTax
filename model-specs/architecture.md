@@ -196,6 +196,7 @@ core/declare.py                 60     80
 core/effects.py                160    150
 core/flow_rule.py              45    110
 core/fund_design.py            250    200
+core/fund_size.py               75     90
 core/household.py             120    150
 core/kernel.py                 660    450
 core/levy.py                    160    160
@@ -207,7 +208,7 @@ core/revenue.py                565    350
 core/schedule.py               170    120
 core/support.py                520    300
 core/threshold.py               225   120
-core/waterfall.py              330    200
+core/waterfall.py              335    200
 interface.py                    50      0
 out/assemble.py                480    180
 out/final_run.py               260    160

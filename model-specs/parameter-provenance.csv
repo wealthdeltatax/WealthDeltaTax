@@ -428,6 +428,7 @@ levers.retirement_pace,lever,"Retirement order `retirement_order` (and `retireme
 levers.schedule_family,lever,prose in 4. Judgement constants,logistic_ln,,,,model-specs/lever-register.md,lever-register: ,,not evidenced,,prose in 4. Judgement constants,lever-register 4. Judgement constants,,"Is the logistic-in-log schedule shape fixed by any evidence, or only by 397c's map of control authority?"
 levers.threshold_basis,lever,prose in 4. Judgement constants,median house price per adult,,,,model-specs/lever-register.md,lever-register: ,,not evidenced,,prose in 4. Judgement constants,lever-register 4. Judgement constants,,"Which series defines the median house price per adult behind the threshold, and from which source id?"
 levers.threshold_path.path,lever,,fixed,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
+levers.commit_share,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
 levers.debt_paydown_fund,lever,,moved,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
 levers.debt_paydown_share,lever,,0,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
 levers.debt_real_rate_pct,lever,,1.75,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
@@ -436,6 +437,9 @@ levers.fund_base_elasticity,lever,,off,,,,,,,not evidenced,,,no row in lever-reg
 levers.fund_base_gdp,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
 levers.fund_base_growth,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
 levers.fund_cap_gdp,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
+levers.fund_size_confidence,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
+levers.fund_size_horizon,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
+levers.fund_size_rule,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
 levers.levy_phase_lines,lever,,"[""corporation_tax"", ""business_rates""]",,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
 levers.levy_top_up,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
 levers.pension_gain_lien,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,

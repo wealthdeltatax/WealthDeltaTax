@@ -264,29 +264,28 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "430c (LDW)" },
+    { id: "2", name: "Agent 2", note: "" },
     { id: "3", name: "Agent 3", note: "428c (The tolerant zone and the government's rev…)" },
-    { id: "4", name: "Agent 4", note: "429c (The taxpayer welfare comparison)" },
-    { id: "5", name: "Agent 5", note: "414w (The findings digest refreshed after 399c,…)" },
+    { id: "4", name: "Agent 4", note: "" },
+    { id: "5", name: "Agent 5", note: "431c (The refund and replacement architecture)" },
     { id: "6", name: "Agent 6", note: "426c (The fund's size from standard actuarial an…)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "" },
-    { id: "G", name: "Held", note: "427c (The base and the pins before run 10), then 415c, 416r, 417c, 418c" }
+    { id: "G", name: "Held", note: "427c (The base and the pins before run 10), then 415c, 416r, 417c, 418c, 432c" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-    { id: "414w", lane: "5", at: 0, len: 1, st: "ready", t: "The findings digest refreshed after 399c, 400c and the second reading", needs: [], why: "Bring the digest of what the model says up to date after the instruments and the search finish, so the author reads one page and not the runs.", files: "results/findings-digest.md." },
-    { id: "415c", lane: "G", at: 0, len: 2, st: "hold", t: "Run 10 (provisional): a viability map", needs: [{ id: "414w" }, { id: "426c" }, { id: "427c" }], why: "One full run of the viability map, on the levers and findings of the briefs before it.", files: "results/headline/ pattern (new results/run10/); a workflow c…" },
+    { id: "415c", lane: "G", at: 0, len: 2, st: "hold", t: "Run 10 (provisional): a viability map", needs: [{ id: "426c" }, { id: "427c" }, { id: "431c" }], why: "One full run of the viability map, on the levers and findings of the briefs before it.", files: "results/headline/ pattern (new results/run10/); a workflow c…" },
     { id: "416r", lane: "G", at: 0, len: 4, st: "unassigned", t: "Source confirmation: every cited fact checked against its source, and failures made obvious", needs: [{ id: "415c" }], why: "AI agents hallucinate facts and sometimes cite sources they did not read.", files: "research/source-check/ (new: ledger, scripts, snapshots, rep…" },
     { id: "417c", lane: "G", at: 0, len: 4, st: "unassigned", t: "The spirit of the WDT in the author's plain English, compared with the code", needs: [{ id: "416r" }], why: "Find where the code does not do what the author means.", files: "project/audit/spirit/ (new: statement, claims, comparison, f…" },
     { id: "418c", lane: "G", at: 0, len: 3, st: "unassigned", t: "What each brief instructed and reported done, against the code as it stands", needs: [{ id: "416r" }], why: "Over 390 briefs have changed the model, each written by one agent and built by another.", files: "project/audit/briefs/ (new: chain, one findings file per par…" },
     { id: "426c", lane: "6", at: 0, len: 3, st: "under", t: "The fund's size from standard actuarial and solvency rules", needs: [], why: "The fund reaches 18 to 31 times GDP in the tested configuration.", files: "results/fund-size-rule/ (new), the rule in core/ (a hook in…" },
-    { id: "427c", lane: "G", at: 0, len: 3, st: "hold", t: "The base and the pins before run 10", needs: [{ id: "414w" }, { id: "426c" }], why: "The checks that make run 10 trustworthy, run on main as it stands once every other brief is done: the base reproduces itself, the pins and tests are fresh, and the dead code and unchecked inputs found along the way are removed.", files: "results/pre-run-10/ (new); model/model_v3/levers.json, lever…" },
-    { id: "428c", lane: "3", at: 0, len: 4, st: "ready", t: "The tolerant zone and the government's revenue: thorough, discounted, population-wide", needs: [], why: "The headline the author wants for the valuation paper: **the government needs no enforcement, and the taxpayer's loss follows the size of the misdeclaration**; honesty is the cheapest option for the taxpayer and a mild mistake either way costs little (about 10% valuation uncertainty is a tolerant zone); and the government's revenue is close to the honest revenue whatever the taxpayer declares (at a declaration of 0.1 it is close to 1.0).", files: "results/declaration-thorough/ (new: driver, report, csv, wor…" },
-    { id: "429c", lane: "4", at: 0, len: 3, st: "ready", t: "The taxpayer welfare comparison (WFR), checked and made fair across systems", needs: [], why: "The WFR is the paper's headline for how the WDT compares with other tax systems at equal revenue.", files: "results/welfare-fair/ (new: driver importing wfr.py, risk.py…" },
-    { id: "430c", lane: "2", at: 0, len: 3, st: "ready", t: "LDW: the majority block, who pay less tax than before", needs: [], why: "The LDW headline is now the **majority block**: the people who, net of the WDT's taxes, pay less tax than they did before.", files: "results/ldw-majority/ (new: driver, report, csv, workflow 43…" }
+    { id: "427c", lane: "G", at: 0, len: 3, st: "hold", t: "The base and the pins before run 10", needs: [{ id: "426c" }, { id: "431c" }], why: "The checks that make run 10 trustworthy, run on main as it stands once every other brief is done: the base reproduces itself, the pins and tests are fresh, and the dead code and unchecked inputs found along the way are removed.", files: "results/pre-run-10/ (new); model/model_v3/levers.json, lever…" },
+    { id: "428c", lane: "3", at: 0, len: 4, st: "under", t: "The tolerant zone and the government's revenue: thorough, discounted, population-wide", needs: [], why: "The headline the author wants for the valuation paper: **the government needs no enforcement, and the taxpayer's loss follows the size of the misdeclaration**; honesty is the cheapest option for the taxpayer and a mild mistake either way costs little (about 10% valuation uncertainty is a tolerant zone); and the government's revenue is close to the honest revenue whatever the taxpayer declares (at a declaration of 0.1 it is close to 1.0).", files: "results/declaration-thorough/ (new: driver, report, csv, wor…" },
+    { id: "431c", lane: "5", at: 0, len: 4, st: "ready", t: "The refund and replacement architecture: who bears each risk", needs: [], why: "The fund reaches 18 to 31 times GDP when it alone must pay every refund and carry every retired tax forever; the author finds that implausible.", files: "results/architecture/ (new: driver, report, csv, workflow 43…" },
+    { id: "432c", lane: "G", at: 0, len: 1, st: "hold", t: "The majority block on the calibrated fund and the final schedule shape", needs: [{ id: "415c" }, { id: "426c" }, { id: "431c" }], why: "430c measured the majority block (households paying less net of the WDT, all adults liable, the nine retired, the fund in balance) on a grid: 85 to 100% of households, the share set by the fund (break-even fund 287 to 889% of GDP).", files: "results/ldw-majority/ (a new run directory or a rerun; no mo…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });

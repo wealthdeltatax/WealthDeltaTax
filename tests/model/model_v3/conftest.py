@@ -15,6 +15,7 @@ LAYER = {   # architecture.md 5.1; one module a line, sorted (407c)
     'core/effects': 1,
     'core/flow_rule': 0.5,
     'core/fund_design': 1,
+    'core/fund_size': 1,
     'core/household': 1,
     'core/kernel': 1,
     'core/levy': 1,
