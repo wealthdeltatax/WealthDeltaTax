@@ -7,9 +7,9 @@ from model_v3.core import fund_size as fz, waterfall as wf
 
 def test_setting_off_is_none_and_bad_values_are_refused():
     assert fz.setting({}) is None and fz.setting(dict(fund_size_rule='off', commit_share=7)) is None
-    assert fz.setting(dict(fund_size_rule='on')) == dict(n=20.0, h=1, share=0.5)
-    for bad in (dict(fund_size_rule='yes'), dict(fund_size_rule='on', fund_size_confidence=1), dict(fund_size_rule='on', fund_size_horizon=0), dict(fund_size_rule='on', fund_size_horizon=1.5),
-                dict(fund_size_rule='on', commit_share=1.2), dict(fund_size_rule='on', commit_share=True)):
+    assert fz.setting(dict(fund_size_rule='on', commit_basis='full')) == dict(n=20.0, h=1, share=0.5, basis='full')
+    for bad in (dict(fund_size_rule='yes'), dict(fund_size_rule='on'), dict(fund_size_rule='on', commit_basis='both'), dict(fund_size_rule='on', commit_basis='full', fund_size_confidence=1), dict(fund_size_rule='on', commit_basis='full', fund_size_horizon=0),
+                dict(fund_size_rule='on', commit_basis='full', fund_size_horizon=1.5), dict(fund_size_rule='on', commit_basis='full', commit_share=1.2), dict(fund_size_rule='on', commit_basis='full', commit_share=True)):
         with pytest.raises(ValueError, match='fund_size'):
             fz.setting(bad)
 
@@ -38,7 +38,7 @@ def test_the_terms_add_to_the_target_and_each_term_is_what_it_says():
 
 
 one = lambda v: np.array(v, float)[:, None]
-SIZE = dict(n=20.0, h=1, share=0.0)
+SIZE = dict(n=20.0, h=1, share=0.0, basis='as_built')
 
 
 def go(fund_cap=None, T=6, rec=30.0, ref=20.0, r=0.1, S0=50.0, L0=400.0):
@@ -48,11 +48,11 @@ def go(fund_cap=None, T=6, rec=30.0, ref=20.0, r=0.1, S0=50.0, L0=400.0):
 
 def test_cap_setting_takes_the_rule_and_refuses_a_second_cap():
     assert wf.cap_setting({}) is None
-    assert wf.cap_setting(dict(fund_size_rule='on', fund_size_horizon=3)) == dict(multiple=1.0, use='replace', size=dict(n=20.0, h=3, share=0.5))
-    assert wf.cap_setting(dict(fund_size_rule='on', cap_release='rebate'))['use'] == 'rebate'
+    assert wf.cap_setting(dict(fund_size_rule='on', commit_basis='full', fund_size_horizon=3)) == dict(multiple=1.0, use='replace', size=dict(n=20.0, h=3, share=0.5, basis='full'))
+    assert wf.cap_setting(dict(fund_size_rule='on', commit_basis='full', cap_release='rebate'))['use'] == 'rebate'
     for second in (dict(fund_cap=2), dict(fund_cap_gdp=3)):
         with pytest.raises(ValueError, match='forms of one cap'):
-            wf.cap_setting(dict(fund_size_rule='on', **second))
+            wf.cap_setting(dict(fund_size_rule='on', commit_basis='full', **second))
 
 
 def test_the_rule_releases_what_is_above_the_target_and_off_changes_nothing():
@@ -62,5 +62,22 @@ def test_the_rule_releases_what_is_above_the_target_and_off_changes_nothing():
     assert (f['rebate'] > 0).any() and f['L'][-1, 0] < base['L'][-1, 0] / 2 and f['size_T'][-1, 0] > 0
     assert np.allclose(f['size_a'] + f['size_b'] + f['size_c'] + f['size_d'], f['size_T'])
     assert (f['L'][:, 0] <= np.maximum(f['size_T'][:, 0] - f['S'][:, 0], f['L_target'][:, 0]) + 1e-9).all()      # L is held at T less S or its own target L*, whichever is more (S, the short reserve, keeps its own target)
-    tight = go(dict(multiple=1.0, use='rebate', size=dict(n=200.0, h=5, share=1.0)))
+    tight = go(dict(multiple=1.0, use='rebate', size=dict(n=200.0, h=5, share=1.0, basis='as_built')))
     assert tight['rebate'].sum() <= f['rebate'].sum()                                          # more capital, a higher target, less released
+
+
+class Plan:
+    """A stand-in council hook: a planned step of 6 and a full schedule of 500 (pounds)."""
+    delta = 6.0
+    full_demand = staticmethod(lambda t: np.array([500.0]))
+
+
+def test_the_bases_differ_as_stated():
+    def ceil(basis, council):
+        h = fz.hook(dict(size=dict(n=20.0, h=1, share=1.0, basis=basis)), *draws(4, 1), T=4, P=1)
+        y = type('Y', (), dict(U=np.zeros(1), Uo=np.zeros(1), cost=np.ones(1), planned=np.zeros(1), D=np.array([10.0]), rec=np.zeros((4, 1)), S=np.zeros(1), Lt=np.zeros(1), council=council))()
+        return float(h(0, y)['ceil'][0])
+    none = type('N', (), {})()
+    asb, inc, full = ceil('as_built', none), ceil('incremental', Plan()), ceil('full', Plan())
+    assert ceil('incremental', none) == asb and inc > asb and full > inc                      # the guard adds the next step's commitment; the full base counts the whole schedule from launch
+    assert ceil('full', none) == asb                                                           # no council: no schedule, D stands

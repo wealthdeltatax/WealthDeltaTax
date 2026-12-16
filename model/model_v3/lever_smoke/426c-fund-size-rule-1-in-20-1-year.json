@@ -10,6 +10,8 @@
   "fund_size_horizon=1",
   "--lever",
   "commit_share=0.5",
+  "--lever",
+  "commit_basis=full",
   "--fund",
   "waterfall",
   "--replacement",

@@ -32,6 +32,7 @@ I-D9g,unranked,,as I-D9f,,as I-D9f (the same cells)
 I-D9h,unranked,,as I-D9f; the top decile is the weakest figure (I-D9d),,as I-D9f (the same cells)
 I-D9m,unranked,,"as I-D9f; unstable across the ONS rounds (£127 to £1,200 per household)",,as I-D9f (the same cells)
 I-D9n,unranked,,as I-D9f,,as I-D9f (the same cells)
+levers.commit_basis,unranked,,"426c: a scenario value for the fund-size rule (full, incremental or as_built), off by default; to be swept in 426c S3",,model-specs/fund-size-rule.md
 levers.commit_share,unranked,,"426c: a scenario value for the fund-size rule, off by default; to be swept in 426c S3",,model-specs/fund-size-rule.md
 levers.debt_paydown_fund,unranked,,"410c: moved or held, both reported in the same study, not ranked",,results/required-tax-sweep/report.md
 levers.debt_real_rate_pct,unranked,,"410c: JST R6 GBR bond return less CPI, 1.75% fixed, not swept",,results/required-tax-sweep/report.md
