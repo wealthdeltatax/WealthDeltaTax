@@ -10,9 +10,9 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 430c (LDW) |  |
+| Agent 2 | free |  |
 | Agent 3 | 428c (The tolerant zone and the government's rev…) |  |
-| Agent 4 | 429c (The taxpayer welfare comparison) |  |
+| Agent 4 | free |  |
 | Agent 5 | 431c (The refund and replacement architecture) |  |
 | Agent 6 | 426c (The fund's size from standard actuarial an…) |  |
 | OpenAI agent (notes only) | free |  |

@@ -1,6 +1,6 @@
 # 430: LDW: the majority block, who pay less tax than before
 
-- **Status:** ready; assigned to agent 2 (author, 2026-12-16); waits only on its Needs line
+- **Status:** done; PR 245 merged and retired 2026-12-16
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2

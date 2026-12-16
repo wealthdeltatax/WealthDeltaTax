@@ -1,6 +1,6 @@
 # 429: The taxpayer welfare comparison (WFR), checked and made fair across systems
 
-- **Status:** ready; assigned to agent 4 (author, 2026-12-16); waits only on its Needs line
+- **Status:** done; PR 244 merged and retired 2026-12-16
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3
