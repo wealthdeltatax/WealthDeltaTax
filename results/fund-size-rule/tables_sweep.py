@@ -6,6 +6,7 @@ rows = list(csv.DictReader(open(f'{d}/runs.csv')))
 g = defaultdict(list)
 for r in rows:
     g[(r['situation'], int(r['x']), r['rule'], r.get('basis', ''), r['n'], r['h'], r['share'])].append(r)
+DEC = [b for b in range(1, 11) if f'dec{b}_ge_a' in rows[0]]                      # a smoke run has fewer decades
 num = lambda v: float(v) if v not in ('', 'None') else float('nan')
 mean = lambda rs, k: sum(num(r[k]) for r in rs) / len(rs)
 key = lambda k: (k[0], k[1], k[2] != 'off', k[3], num(k[4]) if k[4] else 0, num(k[5]) if k[5] else 0, num(k[6]) if k[6] else 0)
@@ -14,7 +15,7 @@ L = ['# 426c S3: the fund-size rule on the 14 council cells, the unconstrained c
      '## Outcomes', '', '| sit | x | arm | seeds | fund P50 | fund P90 | breach | six median | nine median | six never | nine never | binding by decade (1..10) |', '|---|---|---|---|---|---|---|---|---|---|---|---|']
 for k in sorted(g, key=key):
     rs = g[k]
-    bind = ' '.join(Counter(r.get(f'dec{b}_binding', '') for r in rs).most_common(1)[0][0] or '-' for b in range(1, 11)) if k[2] == 'on' else ''
+    bind = ' '.join(Counter(r.get(f'dec{b}_binding', '') for r in rs).most_common(1)[0][0] or '-' for b in DEC) if k[2] == 'on' else ''
     L.append(f'| {k[0]} | {k[1]} | {arm(k)} | {len(rs)} | {mean(rs, "fund_y100_p50"):,.0f} | {mean(rs, "fund_y100_p90"):,.0f} | {100 * mean(rs, "breach"):.1f}% | {mean(rs, "six_median"):.0f} | {mean(rs, "nine_median"):.0f} | {100 * mean(rs, "six_never"):.1f}% | {100 * mean(rs, "nine_never"):.1f}% | {bind} |')
 L += ['', '## Diagnostics: which promise fails', '', 'Political shortfall = the replacement not raised (ever = share of paths, annual = share of path-years above the breach line, cum = mean cumulative gap, % of GDP-years). Unpaid refunds and unpaid costs after S and L: paths = share of paths with any, peak = the median path\'s peak, cum = mean cumulative (% of GDP-years). L backstop = mean years L backstops S.', '',
       '| sit | x | arm | political ever | annual | cum | refund unpaid paths | peak | cum | cost unpaid paths | peak | cum | L backstop years |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|']
@@ -25,6 +26,6 @@ L += ['', '## The fund against the accrued provisions (a) and the refund-and-str
       '| sit | x | arm | fund >= a, decades 1..10 | fund >= T0, decades 1..10 |', '|---|---|---|---|---|']
 for k in sorted(g, key=key):
     rs = g[k]
-    L.append(f'| {k[0]} | {k[1]} | {arm(k)} | {" ".join(f"{100 * mean(rs, f"dec{b}_ge_a"):.0f}" for b in range(1, 11))} | {" ".join(f"{100 * mean(rs, f"dec{b}_ge_T0"):.0f}" for b in range(1, 11))} |')
+    L.append(f'| {k[0]} | {k[1]} | {arm(k)} | {" ".join(f"{100 * mean(rs, f"dec{b}_ge_a"):.0f}" for b in DEC)} | {" ".join(f"{100 * mean(rs, f"dec{b}_ge_T0"):.0f}" for b in DEC)} |')
 open(f'{d}/tables_sweep.md', 'w').write('\n'.join(L) + '\n')
 print('\n'.join(L))
