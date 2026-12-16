@@ -97,6 +97,7 @@ class Ctx:
     lines: str = 'persons'              # line_growth.setting(levers) (338c): 'persons' (default, as before) or 'cohort'
     order: object = None                # fund_switches.order (276c): None, the replacement rule's parallel order
     paydown: object = None              # waterfall.paydown_setting(levers) (410c): None | dict(q, how, rate, stock)
+    pglien: object = None               # switches.pension_gain_lien(levers) (425c): None (off) | True: the gain tax of a unit-free line is a lien
     promise: object = None              # promise(levers) (313c): None, no coverage floor | {'cover', 'fall'}
     rate: object = None                 # threshold.rate_setting(levers) (399c): the lever `rate_control`
     regime: object = None               # waterfall.regime(levers) (339c): None (rule), or the backstop or the capped promise
@@ -140,6 +141,7 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
                lines=lg.setting(levers),
                order=fs.order(levers),
                paydown=wf.paydown_setting(levers),
+               pglien=sw.pension_gain_lien(levers),
                promise=promise(levers),
                rate=ths.rate_setting(levers),
                regime=wf.regime(levers),

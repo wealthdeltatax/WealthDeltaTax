@@ -265,7 +265,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "" },
-    { id: "3", name: "Agent 3", note: "425c (The pension-gain tax of a unit-free line,…)" },
+    { id: "3", name: "Agent 3", note: "" },
     { id: "4", name: "Agent 4", note: "" },
     { id: "5", name: "Agent 5", note: "414w (The findings digest refreshed after 399c,…)" },
     { id: "6", name: "Agent 6", note: "426c (The fund's size from standard actuarial an…)" },
@@ -278,11 +278,10 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // plan:start
   var B = [
     { id: "414w", lane: "5", at: 0, len: 1, st: "ready", t: "The findings digest refreshed after 399c, 400c and the second reading", needs: [], why: "Bring the digest of what the model says up to date after the instruments and the search finish, so the author reads one page and not the runs.", files: "results/findings-digest.md." },
-    { id: "415c", lane: "G", at: 0, len: 2, st: "hold", t: "Run 10 (provisional): a viability map", needs: [{ id: "414w" }, { id: "425c" }, { id: "426c" }], why: "One full run of the viability map, on the levers and findings of the briefs before it.", files: "results/headline/ pattern (new results/run10/); a workflow c…" },
+    { id: "415c", lane: "G", at: 0, len: 2, st: "hold", t: "Run 10 (provisional): a viability map", needs: [{ id: "414w" }, { id: "426c" }], why: "One full run of the viability map, on the levers and findings of the briefs before it.", files: "results/headline/ pattern (new results/run10/); a workflow c…" },
     { id: "416r", lane: "G", at: 0, len: 4, st: "unassigned", t: "Source confirmation: every cited fact checked against its source, and failures made obvious", needs: [{ id: "415c" }], why: "AI agents hallucinate facts and sometimes cite sources they did not read.", files: "research/source-check/ (new: ledger, scripts, snapshots, rep…" },
     { id: "417c", lane: "G", at: 0, len: 4, st: "unassigned", t: "The spirit of the WDT in the author's plain English, compared with the code", needs: [{ id: "416r" }], why: "Find where the code does not do what the author means.", files: "project/audit/spirit/ (new: statement, claims, comparison, f…" },
     { id: "418c", lane: "G", at: 0, len: 3, st: "unassigned", t: "What each brief instructed and reported done, against the code as it stands", needs: [{ id: "416r" }], why: "Over 390 briefs have changed the model, each written by one agent and built by another.", files: "project/audit/briefs/ (new: chain, one findings file per par…" },
-    { id: "425c", lane: "3", at: 0, len: 3, st: "ready", t: "The pension-gain tax of a unit-free line, collected as a lien", needs: [], why: "421c found that the WDT assessed on the gain of a pension held by a line with no units on any route is charged to nothing: it is not paid, not carried as a lien, not written off.", files: "core/kernel.py (the assess path), core/household.py if the l…" },
     { id: "426c", lane: "6", at: 0, len: 3, st: "ready", t: "The fund's size from standard actuarial and solvency rules", needs: [], why: "The fund reaches 18 to 31 times GDP in the tested configuration.", files: "results/fund-size-rule/ (new), the rule in core/ (a hook in…" }
   ];
   // plan:end

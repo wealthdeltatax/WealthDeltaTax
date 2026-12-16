@@ -175,6 +175,7 @@ class Book:
         self.ledger = None                 # household arm (120c): per line, the state's stake by class, kept by revenue.run_lines; None (the legacy arm) leaves the stake as units
         self.pen, self.penp = z(), z()     # the pension: a class balance in the assessed base, never a unit (it is not sold), and its value at the last assessment
         self.vD = z()                      # share of Route D already auctioned at the true price (hazard lam_D)
+        self.pg_lien = False               # 425c: the household arm's pension_gain_lien switch (set by the hook): assess hands the tax no route can carry to cap_cb
         self.cap_cb = None                 # household arm (133c): a callback (book, excess) that carries the tax a route cannot pay as a lien; None (the default) records it in unpaid_B
 
     # ── readouts ─────────────────────────────────────────────
@@ -359,6 +360,10 @@ def assess(book, rate_fn, idx, Wn=None, Wp=None):
         Lr = L * _div(w[r], tot)
         if np.any(Lr != 0.0):
             _route_tax(book, fl, r, Lr)
+    if book.pg_lien and book.cap_cb is not None:    # 425c: a line with no units on any route (tot 0 even after the fallback) is assessed a gain tax no route carries: it was charged to nothing; now it is a lien, as a route's excess is (_cap)
+        un = np.where((tot <= 0.0) & (L > 0.0), L, 0.0)
+        if np.any(un):
+            book.cap_cb(book, un)
     book.LBp = book.LB.copy()
     book.state_cash = book.state_cash + fl.income
     return fl
