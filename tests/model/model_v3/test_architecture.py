@@ -14,10 +14,10 @@ def draws():
     return 0.05 * GDP * g.uniform(0.5, 1.5, (T, P)), 0.02 * GDP * g.uniform(0.0, 3.0, (T, P)), g.normal(0.045, 0.12, (T, P))
 
 
-def run(arch=None, regime=None, rec=None, ref=None, r=None, council=True):
+def run(arch=None, regime=None, rec=None, ref=None, r=None, council=True, cls=rp.Replacement):
     a, b, c = draws()
     rec, ref, r = (a if rec is None else rec), (b if ref is None else ref), (c if r is None else r)
-    hook = rp.Replacement(dict(income_tax=9.0, nics=6.0, vat=7.0), GDP, dict(n_one=3, **(dict(council=dict(levels=5, lag=1)) if council else {})))
+    hook = cls(dict(income_tax=9.0, nics=6.0, vat=7.0), GDP, dict(n_one=3, **(dict(council=dict(levels=5, lag=1)) if council else {})))
     cfg = dict(cap=False, n=3, **({'arch': arch} if arch else {}), **({'regime': regime} if regime else {}))
     return wf.waterfall_fund(rec, ref, r, GDP, cfg, hook), hook
 
@@ -73,3 +73,24 @@ def test_the_gate_blocks_steps_over_the_envelope_and_brings_them_back():
     assert (np.diff(h1.PHI, axis=0).max(axis=1)[on['gate_shut'][1:]] <= 1e-12).all()       # no cut in a shut year
     tight, h2 = run(dict(gate=dict(gate, completion=True)), rec=rec, ref=ref, r=r, council=False)
     assert h2.PHI.sum() <= h1.PHI.sum()
+
+
+class StudyHook(rp.Replacement):
+    """As the study drivers' hook: its own `demand`, which never calls the model's, and the two-argument `_reinstate` of their council wrapper."""
+
+    def demand(self, t):
+        base = self._base(t)
+        if self.ctl is not None:
+            self._reinstate(t, base)
+        step = np.minimum(1.0 - self.phi, self.spec['x']) * self._open(self.phi)
+        self.seen = (base, step)
+        self.d, self.delta = (self.phi * base).sum(axis=0), (step * base).sum(axis=0)
+        return self.d, self.delta
+
+
+def test_the_gate_acts_on_a_hook_with_its_own_demand():
+    rec, zero = np.full((T, P), 0.0), np.zeros((T, P))
+    rec[:12] = 0.3 * GDP[:12]
+    on, h = run(dict(gate=dict(tol=1.0, keep=0.25, years=3, completion=False, ret=0.0474)), rec=rec, ref=zero, r=zero, cls=StudyHook)
+    assert on['gate_shut'].any() and on['gate_over'].max() >= 3 and h.REINST.sum() > 0
+    assert (np.diff(h.PHI, axis=0).max(axis=1)[on['gate_shut'][1:]] <= 1e-12).all()

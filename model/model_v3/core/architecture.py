@@ -94,6 +94,10 @@ class Waterfall:
         E = np.maximum(sum(self.take) / len(self.take) + (1.0 - self.gate['keep']) * self.spread * assets, 0.0)
         self.rec['gate_envelope'][t], hook.gate = E, (E, self.gate)
 
+    def judge(self, t, hook):
+        if self.gate and hasattr(hook, 'judge'):
+            hook.judge(t)
+
     def close(self, t, hook, planned):
         self.planned = planned
         if self.gate:

@@ -248,6 +248,8 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
             K = ax.floor(t, U + Uo, cost)
             ax.open_gate(t, hook, rec[t] - ref[t] - (cost - grant), S + L)
         D, Delta = hook.demand(t)
+        if ax:
+            ax.judge(t, hook)
         Lt = np.maximum(lA[t], n * (D + Delta))
 
         refused = 0.0

@@ -171,8 +171,12 @@ class Replacement:
         if self.ctl is not None:
             self.ctl.observe(t, c, L, rsum(self.phi * self._base(t)), flow)
 
-    def _reinstate(self, t, base, size):
-        """364c: at a negative level the retired taxes come back, pro rata to their retired receipts, by `size` (|f| of a negative level; 1 for the 431c gate) x pounds of the forward step's size (capped at D); same year, before D_t is paid."""
+    def _reinstate(self, t, base, size=None):
+        """364c: at a negative level the retired taxes come back, pro rata to their retired receipts, by |f| (431c: at least 1 where the gate's shortfall has persisted) x pounds of the forward step's size (capped at D); same year, before D_t is paid."""
+        if size is None:
+            size = 0.0 if self.ctl is None else np.maximum(-self.ctl.f, 0.0)
+        if self.gate:                                                                        # 431c: a persistent shortfall brings one step a year back
+            size = np.maximum(size, 1.0 * (self.over >= self.gate[1]['years']))
         m, n1 = self.spec['m'][:, None], self.spec['n_one']
         scope = np.vstack([np.ones((n1, base.shape[1]), bool), self.phi[n1:] > TOL])
         D = rsum(self.phi * base)
@@ -184,10 +188,7 @@ class Replacement:
         """(D_t, Delta_t): the revenue already replaced, and the cost of the next planned step if it were made (213c's L* target reads it)."""
         base = self._base(t)
         if self.ctl is not None or self.gate:
-            back = 0.0 if self.ctl is None else np.maximum(-self.ctl.f, 0.0)
-            if self.gate:                                                                    # 431c: a persistent shortfall brings one step a year back
-                back = np.maximum(back, 1.0 * (self.over >= self.gate[1]['years']))
-            self._reinstate(t, base, back)
+            self._reinstate(t, base)
         m, x, n1, el = self.spec['m'][:, None], self.spec['x'], self.spec['n_one'], self._open(self.phi)
         if self.ctl is not None:                                                         # 364c: the planned step at the level's share of the cap (a reversing or holding year plans no cut)
             x = x * np.maximum(self.ctl.f, 0.0)
@@ -197,11 +198,13 @@ class Replacement:
         step = self._carried(step, base, el, x)
         self.seen = (base, step)
         self.d, self.delta = rsum(self.phi * base), rsum(step * base)
-        if self.gate:
-            E, s = self.gate                                                                 # 431c: (envelope (P,), setting); `shut`: no step may open; `over`: years in a row D has been above E
-            self.shut = (rsum(base) if s['completion'] else self.d + self.delta) > s['tol'] * E + TOL
-            self.over = np.where(self.d > E + TOL, self.over + 1, 0)
         return self.d, self.delta
+
+    def judge(self, t):
+        """431c, called by the waterfall after `demand` (a study hook may replace `demand`): `shut`, no step may open; `over`, years in a row D has been above the envelope."""
+        E, s = self.gate
+        self.shut = (rsum(self.seen[0]) if s['completion'] else self.d + self.delta) > s['tol'] * E + TOL
+        self.over = np.where(self.d > E + TOL, self.over + 1, 0)
 
     def _fill(self, rem, base):
         """The pounds `rem` (P,) turned into cuts, the extra cut's way; changes `phi` and returns the pounds spent."""
