@@ -6,6 +6,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[3]; sys.path.insert(0, str(REPO / 'model')); from model_v3 import numerics  # noqa: F401  (169c: before any numpy import)
 MODEL, TESTS = REPO / 'model' / 'model_v3', REPO / 'tests' / 'model' / 'model_v3'
 LAYER = {   # architecture.md 5.1; one module a line, sorted (407c)
+    'core/architecture': 1.25,
     'core/asset_base': 1,
     'core/base': 1,
     'core/burden': 3,
