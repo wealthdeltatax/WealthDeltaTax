@@ -82,6 +82,27 @@ The gap in wealth read by assess is what the lien nets from the pension: `carry`
 - Refunds assessed (the negative part of the assessment), all lines: 204.6 off, 192.4 on; unit-free 84.2 off, 71.9 on. A basis that was not netted would show a refund on the lien in the on cell.
 - Lines holding units on a route: assessed 405.1 off, 405.2 on (their tax is not touched by the switch).
 
+### 6. Reconciliation: the wealth gap against the ledger and the tax carried, by wealth line (all lines)
+
+Billions of pounds. Gap = wealth read by assess, on minus off, mean of years 91 to 100. Netted at the open = the kernel part PK of the lien at the close of the year before, mean of years 90 to 99 (what the assessment nets from the pension). Ledger = PL. Cumulated to year 100: carried = the pension taken off by `carry`; new, accrued, settled (of which drawn from the pension), written off are the ledger flows. Check = new + accrued - settled - written off - balance at year 100 (must be 0). Remainder = gap + netted at the open (zero if the gap were only the netting); after draws = remainder + the pension drawn at settlement, cumulated to each year of the band and averaged (the same timing as the gap; undiscounted, so a lower bound on the effect of the draws on a growing pension).
+
+| line | gap | netted at the open (PK) | ledger PL at the open | PL at year 100 | carried since year 1 | ledger new | accrued | settled | of which drawn from the pension | written off | check | remainder | remainder after draws (timing of the gap) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| D2 | 0.1 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.1 | 0.1 |
+| D3 | 0.3 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.3 | 0.3 |
+| D4 | 0.1 | 0.5 | 0.5 | 1.2 | 1.2 | 1.2 | 0.1 | 0.1 | 0.1 | 0.0 | 0.0 | 0.6 | 0.6 |
+| D5 | -17.6 | 15.8 | 15.8 | 27.6 | 28.7 | 28.7 | 5.0 | 6.1 | 6.1 | 0.0 | -0.0 | -1.7 | 1.9 |
+| D6 | -20.0 | 18.4 | 18.4 | 31.3 | 32.4 | 32.4 | 5.7 | 6.8 | 6.8 | 0.0 | -0.0 | -1.6 | 2.3 |
+| D7 | -89.6 | 65.2 | 65.2 | 96.4 | 115.3 | 115.3 | 23.1 | 41.9 | 41.9 | 0.0 | 0.0 | -24.4 | 1.8 |
+| D8 | -347.2 | 238.2 | 238.2 | 332.8 | 410.6 | 410.6 | 84.5 | 162.2 | 162.2 | 0.0 | 0.0 | -109.0 | -3.9 |
+| D9 | -1,321.1 | 867.9 | 867.9 | 1,157.8 | 1,471.5 | 1,471.5 | 316.0 | 629.7 | 629.6 | 0.0 | -0.0 | -453.2 | -33.6 |
+| D10a | -1,621.9 | 1,054.7 | 1,054.7 | 1,387.3 | 1,786.0 | 1,786.0 | 389.2 | 787.9 | 787.8 | 0.0 | 0.0 | -567.2 | -36.2 |
+| D10b | -690.2 | 462.3 | 462.3 | 586.9 | 759.9 | 759.9 | 170.2 | 343.2 | 343.2 | 0.0 | 0.0 | -227.9 | -2.0 |
+| RL3 | -0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| all lines | -4,107.1 | 2,723.0 | 2,723.0 | 3,621.3 | 4,605.4 | 4,605.4 | 993.8 | 1,977.8 | 1,977.7 | 0.0 | 0.0 | -1,384.1 | -68.6 |
+
+Reading: the gap should track the lien netted at the open (the code carries the real pension whole and takes PK off it, PL and PK at the same deferral rate). What is left is the remainder; the last column removes the part of it that is the pension drawn at settlement (the state collects up to the pension, so the pension is smaller for good in the on cell while PK is cleared).
+
 ## threshold held in pounds: assessed 1,278.2 off, 1,012.7 on (-20.8%)
 
 ### 1. Where the drop is (all lines, the lines with no units on any route, the rest)
@@ -161,4 +182,26 @@ The gap in wealth read by assess is what the lien nets from the pension: `carry`
 - Tax assessed less carried, unit-free lines, on: 0.0 (zero means every pound assessed on a unit-free line is carried once to the lien).
 - Refunds assessed (the negative part of the assessment), all lines: 410.7 off, 362.9 on; unit-free 257.6 off, 209.5 on. A basis that was not netted would show a refund on the lien in the on cell.
 - Lines holding units on a route: assessed 467.7 off, 468.8 on (their tax is not touched by the switch).
+
+### 6. Reconciliation: the wealth gap against the ledger and the tax carried, by wealth line (all lines)
+
+Billions of pounds. Gap = wealth read by assess, on minus off, mean of years 91 to 100. Netted at the open = the kernel part PK of the lien at the close of the year before, mean of years 90 to 99 (what the assessment nets from the pension). Ledger = PL. Cumulated to year 100: carried = the pension taken off by `carry`; new, accrued, settled (of which drawn from the pension), written off are the ledger flows. Check = new + accrued - settled - written off - balance at year 100 (must be 0). Remainder = gap + netted at the open (zero if the gap were only the netting); after draws = remainder + the pension drawn at settlement, cumulated to each year of the band and averaged (the same timing as the gap; undiscounted, so a lower bound on the effect of the draws on a growing pension).
+
+| line | gap | netted at the open (PK) | ledger PL at the open | PL at year 100 | carried since year 1 | ledger new | accrued | settled | of which drawn from the pension | written off | check | remainder | remainder after draws (timing of the gap) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| D1 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| D2 | 0.4 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.4 | 0.4 |
+| D3 | 0.4 | 0.9 | 0.9 | 2.0 | 2.0 | 2.0 | 0.2 | 0.2 | 0.2 | 0.0 | 0.0 | 1.3 | 1.4 |
+| D4 | -13.5 | 14.4 | 14.4 | 25.0 | 25.1 | 25.1 | 4.3 | 4.4 | 4.4 | 0.0 | -0.0 | 0.9 | 3.3 |
+| D5 | -121.5 | 95.6 | 95.6 | 143.7 | 162.6 | 162.6 | 31.8 | 50.7 | 50.7 | 0.0 | -0.0 | -25.9 | 5.8 |
+| D6 | -133.8 | 104.7 | 104.7 | 157.2 | 178.1 | 178.1 | 35.2 | 56.1 | 56.1 | 0.0 | 0.0 | -29.0 | 6.4 |
+| D7 | -413.3 | 298.2 | 298.2 | 431.8 | 511.9 | 511.9 | 102.0 | 182.1 | 182.1 | 0.0 | -0.0 | -115.1 | 3.5 |
+| D8 | -1,360.0 | 928.4 | 928.4 | 1,243.8 | 1,542.9 | 1,542.9 | 329.7 | 628.8 | 628.8 | 0.0 | -0.0 | -431.6 | -19.4 |
+| D9 | -3,942.1 | 2,293.5 | 2,293.5 | 2,794.9 | 3,969.8 | 3,969.8 | 918.7 | 2,093.6 | 2,093.3 | 0.0 | -0.0 | -1,648.6 | -194.9 |
+| D10a | -4,631.6 | 2,652.1 | 2,652.1 | 3,201.3 | 4,618.8 | 4,618.8 | 1,083.0 | 2,500.5 | 2,500.2 | 0.0 | -0.0 | -1,979.5 | -228.8 |
+| D10b | -1,611.3 | 900.6 | 900.6 | 1,035.7 | 1,566.3 | 1,566.3 | 379.6 | 910.1 | 910.0 | 0.1 | 0.0 | -710.7 | -71.5 |
+| RL3 | -0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | -0.0 | 0.0 | 0.0 |
+| all lines | -12,226.2 | 7,288.5 | 7,288.5 | 9,035.5 | 12,577.6 | 12,577.6 | 2,884.5 | 6,426.5 | 6,425.7 | 0.1 | -0.0 | -4,937.7 | -493.8 |
+
+Reading: the gap should track the lien netted at the open (the code carries the real pension whole and takes PK off it, PL and PK at the same deferral rate). What is left is the remainder; the last column removes the part of it that is the pension drawn at settlement (the state collects up to the pension, so the pension is smaller for good in the on cell while PK is cleared).
 
