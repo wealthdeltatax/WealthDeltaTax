@@ -1,0 +1,20 @@
+{
+ "brief": "426c",
+ "name": "fund size rule 1-in-20, 1 year, commit 0.5",
+ "args": [
+  "--lever",
+  "fund_size_rule=on",
+  "--lever",
+  "fund_size_confidence=20",
+  "--lever",
+  "fund_size_horizon=1",
+  "--lever",
+  "commit_share=0.5",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

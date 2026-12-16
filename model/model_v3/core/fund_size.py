@@ -19,7 +19,8 @@ def setting(levers):
         raise ValueError(f'fund_size_rule is off or on: {v!r}')
     if v == 'off':
         return None
-    n, h, s = levers.get('fund_size_confidence', 20), levers.get('fund_size_horizon', 1), levers.get('commit_share', 0.5)
+    got = lambda k, d: d if levers.get(k, 'off') == 'off' else levers[k]                 # levers.json holds 'off' for a value not set
+    n, h, s = got('fund_size_confidence', 20), got('fund_size_horizon', 1), got('commit_share', 0.5)
     num = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool)
     if not (num(n) and n > 1 and isinstance(h, int) and not isinstance(h, bool) and h >= 1 and num(s) and 0 <= s <= 1):
         raise ValueError(f'fund_size_confidence is above 1, fund_size_horizon a whole number from 1, commit_share in [0, 1]: {n!r}, {h!r}, {s!r}')
@@ -51,3 +52,22 @@ def terms(ref, unpaid, cost, planned, D, take, gdp, lam, shock, rg, share):
     d = np.maximum(D - take, 0.0) / rg
     T = (a + b + shock * gdp + share * d) / (1.0 - lam)
     return dict(a=a, b=b, c=T - a - b - share * d, d=d, T=T)
+
+
+def hook(fcap, r, ref, gdp, T, P):
+    """420c form, release phase before the fund cap: (t, y) -> dict(ceil), the L the year may keep (T less S, never below L*), which `replacement.cap_hook` releases above. None unless `fcap` carries `size` (cap_setting). `y` holds rec, S, U, Uo, cost, planned, D
+    (the year's costs, planned draw and replaced revenue); the year's refund claims are `ref` and the stress comes from the paths' own `r`, `ref`, `gdp`. `.out()` records a, b, c, d (share x d) and T, (T, P), pounds."""
+    if not fcap or not fcap.get('size'):
+        return None
+    s, G = fcap['size'], np.asarray(gdp, float)
+    lam, shock, rg = stress(r, ref, G, s['n'], s['h'])
+    rec = {k: np.zeros((T, P)) for k in ('size_a', 'size_b', 'size_c', 'size_d', 'size_T')}
+
+    def year(t, y):
+        tm = terms(ref[t], y.U + y.Uo, y.cost, y.planned, y.D, np.maximum(y.rec[t] - ref[t], 0.0), G[t], lam[t], shock[t], rg[t], s['share'])
+        for k, v in zip(rec, (tm['a'], tm['b'], tm['c'], s['share'] * tm['d'], tm['T'])):
+            rec[k][t] = v
+        return dict(ceil=np.maximum(tm['T'] - y.S, y.Lt))                                    # never below L*, as fund_cap (a multiple from 1)
+    year.name, year.at, year.out = 'fund_size', 'release', lambda: rec
+    return year
+

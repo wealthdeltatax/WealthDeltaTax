@@ -332,7 +332,7 @@ def cap_hook(fcap, T, P):
 
     def year(t, y):
         hook = y.council
-        ceil = fcap['multiple'] * (np.asarray(y.gdp, float)[t] if fcap.get('gdp') else y.Lt)             # 336c: c x L*; 391c: g x GDP of the year
+        ceil = y.ceil if fcap.get('size') else fcap['multiple'] * (np.asarray(y.gdp, float)[t] if fcap.get('gdp') else y.Lt)   # 336c: c x L*; 391c: g x GDP of the year; 426c: T less S (fund_size)
         X_c = np.where((y.A[t] > 0) & (y.Lt > 0) & (y.S >= y.Snt - TOL), np.maximum(y.L - ceil, 0.0), 0.0)
         X_c = np.minimum(X_c, np.maximum(y.S + y.L - hook.floor(t) - y.U - y.Uo - y.Dq, 0.0))         # 339c: and the refund claims the capped promise has deferred (Dq)
         if fcap['use'] == 'replace_safe':                                              # 361c: and L keeps n times the D the release will add (the hook's `safe_room`)

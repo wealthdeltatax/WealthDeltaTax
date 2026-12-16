@@ -1,5 +1,6 @@
 """426c S1: where the fund's 18 to 31 times GDP comes from, against the four actuarial terms of core/fund_size.py. Analysis only: no model file, default or register row changes.
 The cells are run 9's council cells (392c, as results/limits-of-the-nine/run.py): the proactive council (364c base control, lag 1), 288c headline cell, tranche levy N1, seed 20261118, the situations a and b at the paces x 5, 10, 20, 30, 40, 50, 70 (14 cells). No fund_cap is set (read from the cell: `fcap` is None).
+Beside them the unreactive council at x 10 (401c's fixed-return cell, `council` unreactive): the brief's early check, a fund of 18 (a) and 31 (b) times GDP at year 100 (401c / 398c: 1,810% and 3,140%).
 The run is 105 years (the stress windows of years up to 100 look 5 years on). For years 20, 50 and 100 and, on every path, each term as % of the year's GDP, from the run's own records (refund claims = due less the carried unpaid, costs due, planned draw, D, receipts M1a + M1b, the earned return, GDP):
 a accrued refund provisions, b 12-month liquidity, d the replacement commitment (full, share 1), the stress parts (the refund shock and lam) for confidence 1-in-6, 20, 100, 200 and horizon 1, 5 years, and the target T for commit_share 0, 0.5, 1. Checks: a + b + c + share x d = T on every path; the fund S + L = stock.
 Usage (Actions only):  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/fund-size-rule/run.py --workers 4 --out out     (--smoke: 50 paths, 25 years, x 10 and 30, year 20 only)"""
@@ -45,14 +46,14 @@ pc = lambda v, q: float(np.percentile(np.asarray(v, float), q))
 
 
 def cell(job):
-    sit, x, P = job
+    sit, x, P, council = job
     c = hl.cell(sit, levy='N1', x=x)
-    arms9.CTL[0] = dict(BASE)
+    arms9.CTL[0] = dict(BASE) if council == 'proactive' else None
     try:
         raw, hk, ctx0, th2, xs = hl.run_cell(c, SEED, 0, P)
     finally:
         arms9.CTL[0] = None
-    if hk.ctl is None or type(hk).__name__ != 'ProCouncil':
+    if council == 'proactive' and (hk.ctl is None or type(hk).__name__ != 'ProCouncil'):
         raise RuntimeError(f'the run built {type(hk).__mro__[:4]}, not the study hook with the control')
     if c['fcap'] is not None:
         raise RuntimeError('a fund_cap is on in the cell')
@@ -70,9 +71,10 @@ def cell(job):
             lam, shock, rg = fz.stress(rr, ref, gdp, n, h)
             for y in YEARS:
                 i = y - 1
-                row = dict(situation=sit, x=x, n=n, h=h, year=y, paths=int(gdp.shape[1]), lam=float(lam[i]), shock_pct_gdp=100.0 * float(shock[i]), rg=float(rg[i]))
+                row = dict(council=council, situation=sit, x=x, n=n, h=h, year=y, paths=int(gdp.shape[1]), lam=float(lam[i]), shock_pct_gdp=100.0 * float(shock[i]), rg=float(rg[i]))
                 fund = 100.0 * stock[i] / gdp[i]
-                row.update(fund_p50=pc(fund, 50), fund_p90=pc(fund, 90))
+                floor = 100.0 * (g('S_target')[i] + g('L_target')[i]) / gdp[i]                           # S* + L*: what the fund keeps whatever the rule says
+                row.update(fund_p50=pc(fund, 50), fund_p90=pc(fund, 90), fund_mean=float(fund.mean()), floor_p50=pc(floor, 50))
                 for sh in SHARES:
                     tm = fz.terms(ref[i], unpaid[i], cost[i], planned[i], D[i], take[i], gdp[i], lam[i], shock[i], rg[i], sh)
                     dev = max(dev, float(np.abs(tm['a'] + tm['b'] + tm['c'] + sh * tm['d'] - tm['T']).max() / max(np.abs(tm['T']).max(), 1e-30)))
@@ -82,14 +84,14 @@ def cell(job):
                     row.update({f'T{sh:g}_p50': pc(pct(tm['T']), 50), f'T{sh:g}_p90': pc(pct(tm['T']), 90), f'c{sh:g}_p50': pc(pct(tm['c']), 50), f'over{sh:g}_p50': pc(stock[i] / np.maximum(tm['T'], 1e-300), 50), f'above{sh:g}': float((stock[i] > tm['T']).mean())})
                 row.update(above_a=float((stock[i] > ref[i] * fz.SETTLE + unpaid[i]).mean()), above_ab=float((stock[i] > tm['a'] + tm['b']).mean()), above_d=float((stock[i] > tm['d']).mean()))
                 rows.append(row)
-    info = dict(situation=sit, x=x, paths=int(gdp.shape[1]), horizon=int(gdp.shape[0]), fund_cap_on=False, stock_vs_S_plus_L_rel_err=chk, parts_sum_max_rel_dev=dev, breach_share=float((100.0 * g('unmet') / gdp > fd.BREACH).any(axis=0).mean()))
+    info = dict(council=council, situation=sit, x=x, paths=int(gdp.shape[1]), horizon=int(gdp.shape[0]), fund_cap_on=False, stock_vs_S_plus_L_rel_err=chk, parts_sum_max_rel_dev=dev, breach_share=float((100.0 * g('unmet') / gdp > fd.BREACH).any(axis=0).mean()))
     return rows, info
 
 
 def main():
     os.makedirs(A_.out, exist_ok=True)
     P = 50 if A_.smoke else A_.paths
-    jobs = [(sit, x, P) for sit in SITS for x in ((10, 30) if A_.smoke else XS)]
+    jobs = [(sit, x, P, 'proactive') for sit in SITS for x in ((10, 30) if A_.smoke else XS)] + [(sit, 10, P, 'unreactive') for sit in SITS]
     if A_.workers > 1:
         with Pool(min(A_.workers, len(jobs))) as pool:
             res = pool.map(cell, jobs, chunksize=1)
