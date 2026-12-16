@@ -1,0 +1,182 @@
+{
+ "cells": [
+  {
+   "council": "proactive",
+   "situation": "a",
+   "x": 5,
+   "paths": 1000,
+   "horizon": 105,
+   "fund_cap_on": false,
+   "stock_vs_S_plus_L_rel_err": 0.0,
+   "parts_sum_max_rel_dev": 1.7979702947949365e-16,
+   "breach_share": 0.0
+  },
+  {
+   "council": "proactive",
+   "situation": "a",
+   "x": 10,
+   "paths": 1000,
+   "horizon": 105,
+   "fund_cap_on": false,
+   "stock_vs_S_plus_L_rel_err": 0.0,
+   "parts_sum_max_rel_dev": 1.9576358541335478e-16,
+   "breach_share": 0.0
+  },
+  {
+   "council": "proactive",
+   "situation": "a",
+   "x": 20,
+   "paths": 1000,
+   "horizon": 105,
+   "fund_cap_on": false,
+   "stock_vs_S_plus_L_rel_err": 0.0,
+   "parts_sum_max_rel_dev": 2.108937039860045e-16,
+   "breach_share": 0.001
+  },
+  {
+   "council": "proactive",
+   "situation": "a",
+   "x": 30,
+   "paths": 1000,
+   "horizon": 105,
+   "fund_cap_on": false,
+   "stock_vs_S_plus_L_rel_err": 0.0,
+   "parts_sum_max_rel_dev": 2.159051916928557e-16,
+   "breach_share": 0.0
+  },
+  {
+   "council": "proactive",
+   "situation": "a",
+   "x": 40,
+   "paths": 1000,
+   "horizon": 105,
+   "fund_cap_on": false,
+   "stock_vs_S_plus_L_rel_err": 0.0,
+   "parts_sum_max_rel_dev": 2.169856683586921e-16,
+   "breach_share": 0.0
+  },
+  {
+   "council": "proactive",
+   "situation": "a",
+   "x": 50,
+   "paths": 1000,
+   "horizon": 105,
+   "fund_cap_on": false,
+   "stock_vs_S_plus_L_rel_err": 0.0,
+   "parts_sum_max_rel_dev": 2.0897769262381566e-16,
+   "breach_share": 0.0
+  },
+  {
+   "council": "proactive",
+   "situation": "a",
+   "x": 70,
+   "paths": 1000,
+   "horizon": 105,
+   "fund_cap_on": false,
+   "stock_vs_S_plus_L_rel_err": 0.0,
+   "parts_sum_max_rel_dev": 2.1606819403712652e-16,
+   "breach_share": 0.0
+  },
+  {
+   "council": "proactive",
+   "situation": "b",
+   "x": 5,
+   "paths": 1000,
+   "horizon": 105,
+   "fund_cap_on": false,
+   "stock_vs_S_plus_L_rel_err": 0.0,
+   "parts_sum_max_rel_dev": 2.1782786912436156e-16,
+   "breach_share": 0.0
+  },
+  {
+   "council": "proactive",
+   "situation": "b",
+   "x": 10,
+   "paths": 1000,
+   "horizon": 105,
+   "fund_cap_on": false,
+   "stock_vs_S_plus_L_rel_err": 0.0,
+   "parts_sum_max_rel_dev": 2.0604593290088985e-16,
+   "breach_share": 0.0
+  },
+  {
+   "council": "proactive",
+   "situation": "b",
+   "x": 20,
+   "paths": 1000,
+   "horizon": 105,
+   "fund_cap_on": false,
+   "stock_vs_S_plus_L_rel_err": 0.0,
+   "parts_sum_max_rel_dev": 2.1678749060751098e-16,
+   "breach_share": 0.0
+  },
+  {
+   "council": "proactive",
+   "situation": "b",
+   "x": 30,
+   "paths": 1000,
+   "horizon": 105,
+   "fund_cap_on": false,
+   "stock_vs_S_plus_L_rel_err": 0.0,
+   "parts_sum_max_rel_dev": 2.162845324671806e-16,
+   "breach_share": 0.001
+  },
+  {
+   "council": "proactive",
+   "situation": "b",
+   "x": 40,
+   "paths": 1000,
+   "horizon": 105,
+   "fund_cap_on": false,
+   "stock_vs_S_plus_L_rel_err": 0.0,
+   "parts_sum_max_rel_dev": 2.1583840673965959e-16,
+   "breach_share": 0.0
+  },
+  {
+   "council": "proactive",
+   "situation": "b",
+   "x": 50,
+   "paths": 1000,
+   "horizon": 105,
+   "fund_cap_on": false,
+   "stock_vs_S_plus_L_rel_err": 0.0,
+   "parts_sum_max_rel_dev": 2.1973334458501483e-16,
+   "breach_share": 0.0
+  },
+  {
+   "council": "proactive",
+   "situation": "b",
+   "x": 70,
+   "paths": 1000,
+   "horizon": 105,
+   "fund_cap_on": false,
+   "stock_vs_S_plus_L_rel_err": 0.0,
+   "parts_sum_max_rel_dev": 2.035190402100598e-16,
+   "breach_share": 0.0
+  },
+  {
+   "council": "unreactive",
+   "situation": "a",
+   "x": 10,
+   "paths": 1000,
+   "horizon": 105,
+   "fund_cap_on": false,
+   "stock_vs_S_plus_L_rel_err": 0.0,
+   "parts_sum_max_rel_dev": 1.9576358541335478e-16,
+   "breach_share": 0.001
+  },
+  {
+   "council": "unreactive",
+   "situation": "b",
+   "x": 10,
+   "paths": 1000,
+   "horizon": 105,
+   "fund_cap_on": false,
+   "stock_vs_S_plus_L_rel_err": 0.0,
+   "parts_sum_max_rel_dev": 2.0604593290088985e-16,
+   "breach_share": 0.0
+  }
+ ],
+ "all_checks_ok": true,
+ "smoke": false
+}
