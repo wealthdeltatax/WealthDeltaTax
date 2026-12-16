@@ -84,7 +84,7 @@ for sh in M['shapes']:
 L += ['Break-even fund size (% of GDP) at which the fund alone carries the nine (WDT nothing): ' + ', '.join(f'{r}%: {100 * NINE / r:,.0f}' for r in RETURNS) + '.', '']
 
 L += ['## 4. Detail: who is in the block, council_logistic shape, by WDT receipts', '']
-cs = sorted([c for c in CELLS if c['shape'] == 'council_logistic'], key=lambda c: -c['receipts'])
+cs = sorted({round(c['receipts'], 6): c for c in CELLS if c['shape'] == 'council_logistic'}.values(), key=lambda c: -c['receipts'])      # targets above the cap land on one cell
 L += ['Block share by income decile (households; median over paths):', '', '| WDT receipts, % GDP | ' + ' | '.join(f'D{d}' for d in range(1, 11)) + ' |', '|---|' + '---|' * 10]
 for c in cs:
     L.append(f'| {p(c["receipts"], 2)} | ' + ' | '.join(pct(x, 0) for x in c['by_decile']['median']) + ' |')
