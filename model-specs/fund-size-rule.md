@@ -14,6 +14,12 @@ For year t on a path, in pounds (core/fund_size.py):
 
 T = (a + b + shock + `commit_share` x d) / (1 - lam), so a + b + c + `commit_share` x d = T. The levers: `fund_size_rule` (off by default), `fund_size_confidence` n (1-in-n, above 1; 20), `fund_size_horizon` h (whole years; 1), `commit_share` (0 to 1; 0.5). The constants are not levers (426c: no new inputs).
 
+## The commitment base (S3, amended 2026-12-16)
+The first S3 (`results/fund-size-rule/report_s3.md`) read d from the revenue replaced so far: zero at launch, so T was the stress capital alone and the rule released the early surplus. `commit_basis` (required with the rule on, no default; each is a labelled arm):
+- `full`: d of the whole planned schedule from launch: every tax at its original size (the council's `full_demand`), net of the year's net receipts. Without a council there is no schedule and D stands.
+- `incremental`: d of the revenue replaced so far, as built, with a release that cannot spend what the next steps need: the ceiling is T + `commit_share` x (the next planned step's revenue) / (r - g), less S, never below L*.
+- `as_built`: the first reading, no guard, kept to explain the first S3.
+
 ## The release
 The hook (`fund_size`, in `year_hooks` before `fund_cap`) sets the year's ceiling for L at T less S, never below L* (the fund's own target, as `fund_cap` takes a multiple from 1). `fund_cap`'s release then takes L above it with the same gates (S at target, the cover floor, deferred refunds) and the same use (`cap_release`: replace by default, rebate). S, the short reserve, keeps its own target, so the fund is T only where T exceeds S + L*; below that the fund is S + L*. The rule is a form of the cap: not with `fund_cap` or `fund_cap_gdp`. With a council it acts as the GDP form does (391c): the release is an extra source of replacement, and in a council reversal year it is skipped (`cap_skipped`).
 
