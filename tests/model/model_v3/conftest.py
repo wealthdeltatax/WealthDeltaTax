@@ -11,6 +11,7 @@ LAYER = {   # architecture.md 5.1; one module a line, sorted (407c)
     'core/burden': 3,
     'core/cells': 2,
     'core/council': 0.5,
+    'core/declare': 1,
     'core/effects': 1,
     'core/flow_rule': 0.5,
     'core/fund_design': 1,

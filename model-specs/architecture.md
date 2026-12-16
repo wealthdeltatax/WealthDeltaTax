@@ -192,6 +192,7 @@ core/base.py                   380    220
 core/burden.py                 430    250
 core/cells.py                  80     60
 core/council.py                145    230
+core/declare.py                 60     80
 core/effects.py                160    150
 core/flow_rule.py              45    110
 core/fund_design.py            250    200
@@ -202,7 +203,7 @@ core/pack.py                   360    300
 core/pension_lien.py            80     95
 core/replacement.py            350    250
 core/returns.py                260    220
-core/revenue.py                550    350
+core/revenue.py                565    350
 core/schedule.py               170    120
 core/support.py                520    300
 core/threshold.py               225   120
@@ -226,7 +227,7 @@ runner/out_revenue.py          150     80
 runner/out_support.py          150     80
 runner/out_sweeps.py           150     80
 runner/pool.py                  50    135
-runner/runner.py               575    160
+runner/runner.py               590    160
 runner/sweeps.py               280    100
 runner/switches.py             215     60
 tests/model/model_v3/accept.sh         0     30

@@ -17,6 +17,8 @@
   "debt_paydown_share": 0,
   "debt_real_rate_pct": 1.75,
   "debt_stock_gdp_pct": 85.2,
+  "declaration": "off",
+  "declaration_note": "Brief 428c, core/declare.py (`setting`), core/revenue.py. Household arm only. off (default: everyone declares true values, every number as before, byte for byte) or {\"alpha\": ratio or list of K ratios of declared to true value, \"share\": K shares of adults (a number or a list by line, summing to 1; not needed when K is 1), \"open\": \"alpha\" (default: the opening basis is declared at alpha and grandfathered) or \"honest\", \"years\": the years whose wealth by type is kept}. The ratio applies to Routes C and D for life and passes to heirs; nothing is detected or penalised. A study scenario, not a forecast of behaviour.",
   "effect_asset_pass": 0.5,
   "effect_base_pts": 0,
   "effect_capital_share": 0.4,

@@ -129,10 +129,11 @@ def _flows(base, ix, n_phase, net, w0, dl, dth):
 
 class Tap:
     """152c: what `line_flows` keeps, recorded from the walk of `revenue.run_lines` (the household arm walks the years once). `add(kind, fl)` for each flow, `year(i, t, W0, tax)` at the year's end, `flows()` is `line_flows`' dict."""
-    def __init__(self, base, gdp_g, L, P, n_phase=6, index='gdp_pc'):
+    def __init__(self, base, gdp_g, L, P, n_phase=6, index='gdp_pc', weights=None):
         yy = np.cumprod(1.0 + np.asarray(gdp_g, float), axis=0)
         self.base, self.ix, self.L, self.P, self.k, self.n = base, yy if index == 'gdp_pc' else np.ones_like(yy), L, P, n_phase, P * L
         self.net, self.w0, self.dl, self.dth = (np.zeros((len(yy), L * n_phase, P)) for _ in range(4))
+        self.wt = weights                                                                   # 428c: (blocks, L) when declaration types are blocks too (n_phase then counts blocks)
         self.dd, self.dx = np.zeros(self.n), np.zeros(self.n)
 
     def batched(self):
@@ -151,7 +152,9 @@ class Tap:
         self.w0[t - 1, sl], self.net[t - 1, sl], self.dl[t - 1, sl], self.dth[t - 1, sl] = tl(w0), tl(tax + self.dx), tl(self.dd), tl(self.dx)
         self.dd, self.dx = np.zeros(self.n), np.zeros(self.n)
 
-    def flows(self): return _flows(self.base, self.ix, self.k, self.net, self.w0, self.dl, self.dth)
+    def flows(self):
+        f = _flows(self.base, self.ix, self.k, self.net, self.w0, self.dl, self.dth)
+        return f if self.wt is None else {**f, 'wt': self.wt.ravel()}
 
 
 def _net(fl, inlife):

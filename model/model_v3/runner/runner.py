@@ -38,6 +38,7 @@ import numpy as np
 
 from model_v3.core import base as bs
 from model_v3.core import burden as bd
+from model_v3.core import declare as dc
 from model_v3.core import effects as ef
 from model_v3.core import flow_rule as fr
 from model_v3.core import kernel as K
@@ -86,6 +87,7 @@ class Ctx:
     cache: dict
     anchor: object = None               # line_anchor.setting(levers) (341c): None (the arm as before) or the anchor, a fraction a year over the index
     arm: object = 'legacy'              # 'legacy' or 'household' (arm.build: a dict names the scenario): read by core_run
+    declare: object = None              # declare.setting(levers) (428c): None (everyone declares true values) or the declaration types
     eff: object = None                  # effects.setting(levers) (311c): None, every effect lever 0
     fcap: object = None                 # waterfall.cap_setting(levers) (336c): None, no fund cap | {'multiple', 'use'}
     fflow: object = None                # flow_rule.setting(levers) (396c): None, no flow ceiling | {'form', 'level', 'k'}
@@ -131,6 +133,7 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
     return Ctx(pack, reg, mp, tuple(tier1), frozenset(manifest_ids), frozenset(once), {i: float(reg[i].central) for i in ids}, rv.taxes(pack, mp['x2']['lines'], mp['parts']), bill, income,
                one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {},
                anchor=la.setting(levers),
+               declare=dc.setting(levers),
                eff=ef.setting(levers),
                fcap=wf.cap_setting(levers),
                fflow=fr.setting(levers),
@@ -343,6 +346,13 @@ def _controlled(ctx, theta, spec, g, gdp_g, full, tweak, s):
     return raw
 
 
+def _tap_declare(ctx, base, lam):
+    """428c: the burden's blocks when declaration types are blocks of the walk beside the death phases (nothing when the lever is off)."""
+    if not ctx.declare: return {}
+    n = lam.get('n_phase', 6)
+    return dict(n_phase=n * len(ctx.declare['alpha']), weights=dc.weights(ctx.declare, base.weights, n))
+
+
 def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None):
     """One schedule (`spec`) on the paths g (T, P): the core modules run once, kept raw, under the arm `ctx.arm`. `full` takes the receipts from revenue.run_lines (the same numbers, a test); `tweak` maps the base."""
     g, gdp_g = np.asarray(g, float), np.asarray(gdp_g, float)
@@ -353,10 +363,12 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None):
     lam, ar = {**env_of(ctx, theta).lam, **sw.phase_kw(ctx.arm), **({'threshold_path': thr} if thr else {})}, ab.build(ctx.arm, ctx, theta, b, g, gdp_g)
     if thr and thr.get('mu') is not None and ar.name == 'legacy':
         raise RunnerError('rate_control needs the household arm: the legacy arm walks the years without the council')
-    c, tap = ar.c, (bd.Tap(b, gdp_g, len(b.labels), P, **{k: lam[k] for k in ('n_phase', 'index') if k in lam}) if ar.name != 'legacy' else None)    # 152c: the household arm walks the years once: the ledger's walk (revenue.run_lines) feeds the burden's line flows
+    c, tap = ar.c, (bd.Tap(b, gdp_g, len(b.labels), P, **{**{k: lam[k] for k in ('n_phase', 'index') if k in lam}, **_tap_declare(ctx, b, lam)}) if ar.name != 'legacy' else None)    # 152c: the household arm walks the years once: the ledger's walk (revenue.run_lines) feeds the burden's line flows
     fl = None if tap else bd.line_flows(b, rate, gh, gdp_g, c, hook=ar.make(), **lam)
+    if ctx.declare and not tap:
+        raise RunnerError('declaration needs the household arm')
     if tap or full or ctx.promise:
-        run, fl = rv.run_lines(b, rate, gh, gdp_g, c, hook=ar.make(), tap=tap, **lam, **({'claim_phi': ctx.promise['fall']} if ctx.promise else {})), (tap.flows() if tap else fl)    # (the right side reads the tap after the walk)
+        run, fl = rv.run_lines(b, rate, gh, gdp_g, c, hook=ar.make(), tap=tap, declare=ctx.declare, **lam, **({'claim_phi': ctx.promise['fall']} if ctx.promise else {})), (tap.flows() if tap else fl)    # (the right side reads the tap after the walk)
     else:
         net, z = np.einsum('tnp,n->tp', fl['net'], fl['wt']) * fl['adults_k'], np.zeros((T, P))
         run = dict(tax=net, refund=z, death_tax=z, heir=z, death_B=z, death_D=z, payers=z, entries=z, exits=z, fall_through=z, gdp_index=np.cumprod(1.0 + gdp_g, axis=0), adults_k=fl['adults_k'])
@@ -387,6 +399,8 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None):
     hi = {'transition': np.where(ok, fill, T), 'short': fill + h, 'long': T * one}
     inc = bd.incidence(patched(ctx, theta), names, ctx.mp['parts'], ctx.mp['payer_taxes'], ctx.inc)
     lab, scale = fsw.stated(ar.label, eta), 1.0
+    if ctx.declare:
+        lab = {**lab, 'declaration': dc.label(ctx.declare)}
     if ctx.scope == 'nine':                                                   # 354c (N1): one factor so that the nine's pounds equal the household tax bill; stated in the run record
         scale = float(bd.pack_deciles(patched(ctx, theta))[0].sum() / inc.sum())
         inc, lab = inc * scale, {**lab, 'incidence': dict(scope='nine', method=ctx.inc, scale=round(scale, 4), rule='the nine taxes\' pounds per household scaled by one factor to equal the household tax bill (national receipts and the pack differ); the shares by decile are unchanged')}
