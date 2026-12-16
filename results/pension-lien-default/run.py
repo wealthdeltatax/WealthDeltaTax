@@ -66,7 +66,29 @@ def _year(self, i, t, w0, tax):
     PEND2.clear()
 
 
-K.assess, rc.Spy.year = _assess, _year
+CUR = [0]
+_year2 = _year
+
+
+def _yearT(self, i, t, w0, tax):
+    CUR[0] = t                                                                                                             # the ledger is read right after the tap's year call, for the same year
+    _year2(self, i, t, w0, tax)
+
+
+_HH = importlib.import_module('model_v3.runner.arm').HouseholdHook
+_lien_prev = _HH.lien
+
+
+def _lien(self):
+    d = _lien_prev(self)
+    tap = rc.SPY[-1]
+    for k, v in dict(d, PK=self.PK, setp=self.set_p, setc=self.set_c).items():                                                                              # the public ledger by line (132c) and the kernel's part PK: balance, new, accrued, settled, written off
+        b = byline(np.zeros_like(np.asarray(self.PL, float)) + v, tap)
+        TR.setdefault('LED_' + k, np.zeros((tap.w0.shape[0], len(b))))[CUR[0] - 1] += b
+    return d
+
+
+K.assess, rc.Spy.year, _HH.lien = _assess, _yearT, _lien
 CELLS = [c for c in pl.CELLS if c['eff'] == {} and c['ix'] in ('gdp_pc', 'none')]                                       # productivity none; the two threshold indexes; off and on
 
 

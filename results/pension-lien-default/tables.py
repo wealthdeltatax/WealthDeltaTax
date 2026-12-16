@@ -93,5 +93,28 @@ for ix in ('gdp_pc', 'none'):
     L += ['### 5. No double count, no lost line', '', f'- Tax assessed less carried, unit-free lines, on: {f1(g["no units (unit-free)"]["ASSESSED"][1] - g["no units (unit-free)"]["CARRIED"][1])} (zero means every pound assessed on a unit-free line is carried once to the lien).',
           f'- Refunds assessed (the negative part of the assessment), all lines: {f1(g["all lines"]["REFUND"][0])} off, {f1(g["all lines"]["REFUND"][1])} on; unit-free {f1(g["no units (unit-free)"]["REFUND"][0])} off, {f1(g["no units (unit-free)"]["REFUND"][1])} on. A basis that was not netted would show a refund on the lien in the on cell.',
           f'- Lines holding units on a route: assessed {f1(g["units on a route"]["ASSESSED"][0])} off, {f1(g["units on a route"]["ASSESSED"][1])} on (their tax is not touched by the switch).', '']
+    # 6. the reconciliation (433c amendment): the wealth gap against the ledger and the tax carried, by line
+    if 'LED_bal' in T[on]['series']:
+        led = lambda k: ser(on, 'LED_' + k)                                                                                   # (years, lines) closing ledger values of the on cell
+        gap = band(on, 'WNEW|all') - band(off, 'WNEW|all')                                                                    # years LO..HI, all lines (the unit-free group's gap is the same up to the lines that hold units on a route)
+        pk_open, pl_open = led('PK')[LO - 2:HI - 1].mean(axis=0), led('bal')[LO - 2:HI - 1].mean(axis=0)                      # the year-end before each year read: what the assessment nets (years LO-1 to HI-1)
+        pl100 = led('bal')[HI - 1]
+        cum = {k: led(k)[:HI].sum(axis=0) for k in ('new', 'accr', 'settled', 'wo', 'setp', 'setc')}
+        car = ser(on, 'CARRIED|all')[:HI].sum(axis=0)
+        L += ['### 6. Reconciliation: the wealth gap against the ledger and the tax carried, by wealth line (all lines)', '',
+              f'Billions of pounds. Gap = wealth read by assess, on minus off, mean of years {LO} to {HI}. Netted at the open = the kernel part PK of the lien at the close of the year before, mean of years {LO - 1} to {HI - 1} (what the assessment nets from the pension). Ledger = PL. Cumulated to year {HI}: carried = the pension taken off by `carry`; new, accrued, settled (of which drawn from the pension), written off are the ledger flows. Check = new + accrued - settled - written off - balance at year {HI} (must be 0). Remainder = gap + netted at the open (zero if the gap were only the netting); after draws = remainder + the pension drawn at settlement, cumulated (undiscounted).', '',
+              '| line | gap | netted at the open (PK) | ledger PL at the open | PL at year %d | carried since year 1 | ledger new | accrued | settled | of which drawn from the pension | written off | check | remainder | remainder after draws |' % HI, '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|']
+        S = np.zeros(14)
+        rows = []
+        for i, lab in enumerate(T[off]['labels']):
+            if abs(pk_open[i]) < 5e-3 and abs(gap[i]) < 5e-3 and abs(cum['new'][i]) < 5e-3:
+                continue
+            chk = cum['new'][i] + cum['accr'][i] - cum['settled'][i] - cum['wo'][i] - pl100[i]
+            rem = gap[i] + pk_open[i]
+            rows.append((lab, gap[i], pk_open[i], pl_open[i], pl100[i], car[i], cum['new'][i], cum['accr'][i], cum['settled'][i], cum['setp'][i], cum['wo'][i], chk, rem, rem + cum['setp'][i]))
+        tots = [sum(r[j] for r in rows) for j in range(1, 14)]
+        for r in rows + [('all lines',) + tuple(tots)]:
+            L.append(f'| {r[0]} | ' + ' | '.join(f1(x) for x in r[1:]) + ' |')
+        L += ['', 'Reading: the gap should track the lien netted at the open (the code carries the real pension whole and takes PK off it, PL and PK at the same deferral rate). What is left is the remainder; the last column removes the part of it that is the pension drawn at settlement (the state collects up to the pension, so the pension is smaller for good in the on cell while PK is cleared).', '']
 (OUT / 'tables.md').write_text('\n'.join(L) + '\n')
 print(f'wrote {OUT / "tables.md"}')
