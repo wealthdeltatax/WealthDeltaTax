@@ -32,6 +32,7 @@ I-D9g,unranked,,as I-D9f,,as I-D9f (the same cells)
 I-D9h,unranked,,as I-D9f; the top decile is the weakest figure (I-D9d),,as I-D9f (the same cells)
 I-D9m,unranked,,"as I-D9f; unstable across the ONS rounds (£127 to £1,200 per household)",,as I-D9f (the same cells)
 I-D9n,unranked,,as I-D9f,,as I-D9f (the same cells)
+levers.commit_share,unranked,,"426c: a scenario value for the fund-size rule, off by default; to be swept in 426c S3",,model-specs/fund-size-rule.md
 levers.debt_paydown_fund,unranked,,"410c: moved or held, both reported in the same study, not ranked",,results/required-tax-sweep/report.md
 levers.debt_real_rate_pct,unranked,,"410c: JST R6 GBR bond return less CPI, 1.75% fixed, not swept",,results/required-tax-sweep/report.md
 levers.debt_stock_gdp_pct,unranked,,"410c: JST R6 GBR debtgdp 2019, 85.2% fixed, not swept",,results/required-tax-sweep/report.md
@@ -42,6 +43,9 @@ levers.effect_ramp_years,unranked,,311c held it at 20 years; no read varies it,,
 levers.fund_base_elasticity,unranked,,"413c: a scenario value for the fund's share of an external asset base, off by default; to be swept in 413c S3",,model-specs/returns-method.md
 levers.fund_base_gdp,unranked,,"413c: a scenario value for the fund's share of an external asset base, off by default; to be swept in 413c S3",,model-specs/returns-method.md
 levers.fund_base_growth,unranked,,"413c: a scenario value for the fund's share of an external asset base, off by default; to be swept in 413c S3",,model-specs/returns-method.md
+levers.fund_size_confidence,unranked,,"426c: a scenario value for the fund-size rule, off by default; to be swept in 426c S3",,model-specs/fund-size-rule.md
+levers.fund_size_horizon,unranked,,"426c: a scenario value for the fund-size rule, off by default; to be swept in 426c S3",,model-specs/fund-size-rule.md
+levers.fund_size_rule,unranked,,"426c: a scenario value for the fund-size rule, off by default; to be swept in 426c S3",,model-specs/fund-size-rule.md
 levers.levy_phase_lines,unranked,,411c held it at corporation tax and business rates; no read varies it,,"411c cells with the lines set to corporation tax alone and to business rates alone, a and b: 4 cells of 1000 paths, about 4 weight"
 levers.pension_gain_lien,unranked,,"425c: a labelled switch, off by default until the author rules; its effect on the fund and the failure axes is measured in results/pension-lien/ (not yet a ranked move); not evidenced",,"425c S3 cells: results/pension-lien/"
 levers.rate_control,unranked,,"399c built it; its study (results/multi-instrument-council) reads the council with the rate multiplier as a scenario, not a move of one lever; no single pp quoted",,results/multi-instrument-council/report.md
