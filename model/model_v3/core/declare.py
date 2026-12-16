@@ -4,12 +4,14 @@ off (default): everyone declares at the true value, every number as before. A di
   share  K shares of each line's adults, one per type, each a number (every line) or a list by line; sum to 1 on every line. Not needed when K is 1
   open   'alpha' (default: the opening basis is declared at alpha and grandfathered untaxed) or 'honest' (the opening basis is the true value, alpha from year 1)
   years  the years whose closing wealth by type is kept (default 30, 60, 100, 300; those inside the run)
+  persist 'all' (default: every generation declares at alpha) or 'first' (the holder at entry only; honest from the year after the first death)
+With the lever on, each line's wealth after its first death's settlement and the net tax it paid up to then are kept too.
 A type is carried as its own blocks of the walk, beside the death phases, so lines do not see each other's declaration and a mix is the weighted sum of the uniform runs.
-The ratio is fixed for life and passes to the heir: a strategy, not a choice. Nothing is detected or penalised."""
+The ratio is fixed for life and, unless persist is 'first', passes to the heir: a strategy, not a choice. Nothing is detected or penalised."""
 import numpy as np
 
 YEARS = (30, 60, 100, 300)
-KEYS = ('alpha', 'share', 'open', 'years')
+KEYS = ('alpha', 'share', 'open', 'years', 'persist')
 
 
 def setting(levers):
@@ -31,7 +33,10 @@ def setting(levers):
     years = tuple(v.get('years', YEARS))
     if not all(isinstance(y, int) and y >= 1 for y in years):
         raise ValueError(f'declaration years must be whole numbers from 1: {years!r}')
-    return dict(alpha=alpha, share=share, open=how, years=years)
+    persist = v.get('persist', 'all')
+    if persist not in ('all', 'first'):
+        raise ValueError(f"declaration persist must be 'all' or 'first', not {persist!r}")
+    return dict(alpha=alpha, share=share, open=how, years=years, persist=persist)
 
 
 def blocks(d, n_phase, L):
@@ -50,4 +55,4 @@ def weights(d, base_weights, n_phase):
 
 
 def label(d):
-    return dict(alpha=[float(a) for a in d['alpha']], open=d['open'], note="428c: a fixed declaration ratio on Routes C and D for life and heirs; no detection, penalty or response")
+    return dict(alpha=[float(a) for a in d['alpha']], open=d['open'], persist=d['persist'], note="428c: a fixed declaration ratio on Routes C and D for life (heirs by persist); no detection, penalty or response")

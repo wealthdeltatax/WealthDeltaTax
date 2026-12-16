@@ -77,3 +77,13 @@ def test_the_lever_needs_the_household_arm(env):
     g, gg = paths(env, P=1)
     with pytest.raises(ValueError):
         rv.run_lines(env['b'], env['rate'], g, gg, env['c'], declare=setting(0.9))
+
+
+@pytest.mark.parametrize('batch', [False, True])
+def test_the_first_death_is_recorded_and_persist_first_is_honest_after_it(env, batch):
+    one, low = walk(env, setting(1.0), batch), walk(env, setting(0.5), batch)
+    once = walk(env, setting(0.5, persist='first'), batch)
+    assert np.isfinite(low['death_wealth']).all() and np.allclose(once['death_wealth'], low['death_wealth']) and np.allclose(once['death_paid'], low['death_paid'])
+    assert not same(once, low) and all(np.allclose(once[k][:15], low[k][:15]) for k in KEYS)     # first death in year 15 (two phases)
+    with pytest.raises(ValueError):
+        setting(1.0, persist='some')

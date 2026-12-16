@@ -204,7 +204,7 @@ core/pack.py                   360    300
 core/pension_lien.py            80     95
 core/replacement.py            350    250
 core/returns.py                260    220
-core/revenue.py                565    350
+core/revenue.py                580    350
 core/schedule.py               170    120
 core/support.py                520    300
 core/threshold.py               225   120
