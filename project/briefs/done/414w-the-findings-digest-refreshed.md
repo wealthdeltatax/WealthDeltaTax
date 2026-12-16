@@ -1,6 +1,6 @@
 # 414: The findings digest refreshed after 399c, 400c and the second reading
 
-- **Status:** ready; assigned to agent 5 (author, 2026-12-14), Automated mode; waits only on its Needs line
+- **Status:** done; PR 243 merged and retired 2026-12-16
 - **Agent:** 5
 - **Needs:** 408c, 409c, 410c, 411c, 412c, 413c
 - **Length:** 1

@@ -328,11 +328,11 @@ def cap_hook(fcap, T, P):
     if not fcap:
         return None
     cuts, back = np.zeros((T, P)), np.zeros((T, P))
-    skipped = np.zeros((T, P)) if fcap.get('gdp') else None                          # 391c: the release a council reversal withheld (pounds, per year)
+    skipped = np.zeros((T, P)) if (gd := fcap.get('gdp') or fcap.get('size')) else None     # 391c: the release a council reversal withheld; the size rule acts as the GDP form does with a council
 
     def year(t, y):
         hook = y.council
-        ceil = fcap['multiple'] * (np.asarray(y.gdp, float)[t] if fcap.get('gdp') else y.Lt)             # 336c: c x L*; 391c: g x GDP of the year
+        ceil = y.ceil if fcap.get('size') else fcap['multiple'] * (np.asarray(y.gdp, float)[t] if fcap.get('gdp') else y.Lt)   # 336c: c x L*; 391c: g x GDP of the year; 426c: T less S (fund_size)
         X_c = np.where((y.A[t] > 0) & (y.Lt > 0) & (y.S >= y.Snt - TOL), np.maximum(y.L - ceil, 0.0), 0.0)
         X_c = np.minimum(X_c, np.maximum(y.S + y.L - hook.floor(t) - y.U - y.Uo - y.Dq, 0.0))         # 339c: and the refund claims the capped promise has deferred (Dq)
         if fcap['use'] == 'replace_safe':                                              # 361c: and L keeps n times the D the release will add (the hook's `safe_room`)
@@ -340,7 +340,7 @@ def cap_hook(fcap, T, P):
         if skipped is not None:                                                       # 391c: in a council reversal year the reversal wins: the release is skipped (L keeps it)
             rv = hook.reversal(t) & (X_c > TOL)
             skipped[t], X_c = np.where(rv, X_c, 0.0), np.where(rv, 0.0, X_c)
-        cuts[t], back[t] = (hook.cap_cut(t, X_c, council_ok=True) if fcap.get('gdp') else hook.cap_cut(t, X_c)) if fcap['use'] != 'rebate' else (0.0, X_c)
+        cuts[t], back[t] = (hook.cap_cut(t, X_c, council_ok=True) if gd else hook.cap_cut(t, X_c)) if fcap['use'] != 'rebate' else (0.0, X_c)
         return dict(L=y.L - cuts[t] - back[t])
 
     def out():
