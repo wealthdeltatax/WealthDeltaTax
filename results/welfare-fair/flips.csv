@@ -1,0 +1,109 @@
+cell,wdt_variant,rival,along_theta_h0,along_h_theta0,wdt_cheaper_on_grid
+a-model,flat,inc0,"WDT cheaper, flips at 0.495",WDT cheaper throughout,48% of 60
+a-model,flat,incCF,"WDT cheaper, flips at 0.504",WDT cheaper throughout,50% of 60
+a-model,flat,cgt0,WDT dearer throughout,"WDT dearer, flips at 4.21%",13% of 52
+a-model,flat,cgt3,WDT dearer throughout,"WDT dearer, flips at 4.56%",6% of 49
+a-model,flat,cgt10,"WDT cheaper, flips at 0.124",WDT cheaper throughout,32% of 53
+a-model,flat,up3,"WDT cheaper, flips at 0.362","WDT cheaper throughout (to 2%, then out of reach)",92% of 13
+a-model,flat,up10,"WDT cheaper, flips at 0.421",WDT cheaper throughout,60% of 43
+a-model,flat,stock,"WDT cheaper, flips at 0.515",WDT cheaper throughout,55% of 60
+a-model,flat,cons,"WDT cheaper, flips at 0.29",WDT cheaper throughout,45% of 60
+a-model,flat_env,inc0,"WDT cheaper, flips at 0.474",WDT cheaper throughout,45% of 66
+a-model,flat_env,incCF,"WDT cheaper, flips at 0.416",WDT cheaper throughout,41% of 66
+a-model,flat_env,cgt0,"WDT dearer, flips at 0.926",WDT dearer throughout,25% of 52
+a-model,flat_env,cgt3,"WDT dearer, flips at 0.922",WDT dearer throughout,16% of 49
+a-model,flat_env,cgt10,WDT dearer throughout,WDT dearer throughout,2% of 53
+a-model,flat_env,up3,"WDT dearer throughout (to 0.4, then out of reach)","WDT dearer throughout (to 2%, then out of reach)",0% of 13
+a-model,flat_env,up10,"WDT dearer throughout (to 0.9, then out of reach)",WDT dearer throughout,0% of 43
+a-model,flat_env,stock,"WDT cheaper, flips at 0.514",WDT cheaper throughout,50% of 66
+a-model,flat_env,cons,"WDT cheaper, flips at 0.117",WDT cheaper throughout,45% of 66
+a-model,prog,inc0,"WDT cheaper, flips at 0.488",WDT cheaper throughout,48% of 60
+a-model,prog,incCF,"WDT cheaper, flips at 0.49",WDT cheaper throughout,47% of 60
+a-model,prog,cgt0,WDT dearer throughout,"WDT dearer, flips at 3.56%",12% of 52
+a-model,prog,cgt3,"WDT cheaper, flips at 0.152",WDT cheaper throughout,27% of 49
+a-model,prog,cgt10,"WDT cheaper, flips at 0.352",WDT cheaper throughout,45% of 53
+a-model,prog,up3,"WDT cheaper throughout (to 0.4, then out of reach)","WDT cheaper throughout (to 2%, then out of reach)",100% of 13
+a-model,prog,up10,"WDT cheaper, flips at 0.443",WDT cheaper throughout,60% of 43
+a-model,prog,stock,"WDT cheaper, flips at 0.507",WDT cheaper throughout,52% of 60
+a-model,prog,cons,"WDT cheaper, flips at 0.347",WDT cheaper throughout,48% of 60
+a-council,flat,inc0,"WDT cheaper, flips at 0.39",WDT cheaper throughout,49% of 45
+a-council,flat,incCF,"WDT cheaper, flips at 0.41",WDT cheaper throughout,49% of 45
+a-council,flat,cgt0,"WDT dearer throughout (to 0.8, then out of reach)","WDT dearer throughout (to 3.5%, then out of reach)",6% of 36
+a-council,flat,cgt3,"WDT dearer throughout (to 0.8, then out of reach)","WDT dearer throughout (to 3.5%, then out of reach)",0% of 31
+a-council,flat,cgt10,"WDT dearer throughout (to 0.7, then out of reach)","WDT dearer throughout (to 3.5%, then out of reach)",0% of 29
+a-council,flat,up3,"WDT cheaper throughout (to 0, then out of reach)","WDT cheaper throughout (to 0%, then out of reach)",100% of 1
+a-council,flat,up10,"WDT cheaper, flips at 0.27","WDT cheaper throughout (to 2%, then out of reach)",65% of 17
+a-council,flat,stock,"WDT cheaper, flips at 0.419",WDT cheaper throughout,60% of 45
+a-council,flat,cons,"WDT cheaper, flips at 0.0252",WDT cheaper throughout,33% of 45
+a-council,flat_env,inc0,"WDT cheaper, flips at 0.366",WDT cheaper throughout,40% of 57
+a-council,flat_env,incCF,"WDT cheaper, flips at 0.308",WDT cheaper throughout,32% of 57
+a-council,flat_env,cgt0,"WDT dearer, flips at 0.861","WDT dearer throughout (to 3.5%, then out of reach)",14% of 37
+a-council,flat_env,cgt3,"WDT dearer throughout (to 0.8, then out of reach)","WDT dearer throughout (to 3.5%, then out of reach)",0% of 31
+a-council,flat_env,cgt10,"WDT dearer throughout (to 0.7, then out of reach)","WDT dearer throughout (to 3.5%, then out of reach)",0% of 29
+a-council,flat_env,up3,"WDT dearer throughout (to 0, then out of reach)","WDT dearer throughout (to 0%, then out of reach)",0% of 1
+a-council,flat_env,up10,"WDT dearer throughout (to 0.5, then out of reach)","WDT dearer throughout (to 2%, then out of reach)",0% of 17
+a-council,flat_env,stock,"WDT cheaper, flips at 0.416",WDT cheaper throughout,47% of 57
+a-council,flat_env,cons,WDT dearer throughout,"WDT dearer, flips at 2.31%",22% of 55
+a-council,prog,inc0,"WDT cheaper, flips at 0.389",WDT cheaper throughout,48% of 46
+a-council,prog,incCF,"WDT cheaper, flips at 0.399",WDT cheaper throughout,46% of 46
+a-council,prog,cgt0,"WDT dearer throughout (to 0.8, then out of reach)","WDT dearer throughout (to 3.5%, then out of reach)",6% of 36
+a-council,prog,cgt3,"WDT dearer throughout (to 0.8, then out of reach)","WDT dearer throughout (to 3.5%, then out of reach)",0% of 31
+a-council,prog,cgt10,"WDT cheaper, flips at 0.18","WDT cheaper throughout (to 3.5%, then out of reach)",34% of 29
+a-council,prog,up3,"WDT cheaper throughout (to 0, then out of reach)","WDT cheaper throughout (to 0%, then out of reach)",100% of 1
+a-council,prog,up10,"WDT cheaper, flips at 0.332","WDT cheaper throughout (to 2%, then out of reach)",82% of 17
+a-council,prog,stock,"WDT cheaper, flips at 0.413",WDT cheaper throughout,54% of 46
+a-council,prog,cons,"WDT cheaper, flips at 0.171",WDT cheaper throughout,40% of 45
+b-model,flat,inc0,"WDT cheaper, flips at 0.35",WDT cheaper throughout,39% of 59
+b-model,flat,incCF,"WDT cheaper, flips at 0.4",WDT cheaper throughout,39% of 59
+b-model,flat,cgt0,WDT dearer throughout,WDT dearer throughout,6% of 52
+b-model,flat,cgt3,WDT dearer throughout,WDT dearer throughout,0% of 49
+b-model,flat,cgt10,WDT dearer throughout,WDT dearer throughout,0% of 52
+b-model,flat,up3,"WDT dearer throughout (to 0.5, then out of reach)","WDT dearer throughout (to 2%, then out of reach)",0% of 18
+b-model,flat,up10,"WDT cheaper, flips at 0.129",WDT cheaper throughout,29% of 41
+b-model,flat,stock,"WDT cheaper, flips at 0.366",WDT cheaper throughout,41% of 59
+b-model,flat,cons,WDT dearer throughout,"WDT dearer, flips at 4.35%",14% of 59
+b-model,flat_env,inc0,"WDT cheaper, flips at 0.328",WDT cheaper throughout,34% of 65
+b-model,flat_env,incCF,"WDT cheaper, flips at 0.331",WDT cheaper throughout,34% of 65
+b-model,flat_env,cgt0,"WDT dearer, flips at 0.948",WDT dearer throughout,17% of 53
+b-model,flat_env,cgt3,"WDT dearer, flips at 0.932",WDT dearer throughout,6% of 49
+b-model,flat_env,cgt10,WDT dearer throughout,WDT dearer throughout,0% of 52
+b-model,flat_env,up3,"WDT dearer throughout (to 0.5, then out of reach)","WDT dearer throughout (to 2%, then out of reach)",0% of 18
+b-model,flat_env,up10,"WDT dearer throughout (to 0.8, then out of reach)",WDT dearer throughout,0% of 41
+b-model,flat_env,stock,"WDT cheaper, flips at 0.356",WDT cheaper throughout,37% of 65
+b-model,flat_env,cons,WDT dearer throughout,"WDT dearer, flips at 4.94%",15% of 65
+b-model,prog,inc0,"WDT cheaper, flips at 0.372",WDT cheaper throughout,39% of 59
+b-model,prog,incCF,"WDT cheaper, flips at 0.403",WDT cheaper throughout,41% of 59
+b-model,prog,cgt0,WDT dearer throughout,WDT dearer throughout,6% of 52
+b-model,prog,cgt3,WDT dearer throughout,WDT dearer throughout,0% of 49
+b-model,prog,cgt10,"WDT cheaper, flips at 0.172",WDT cheaper throughout,23% of 52
+b-model,prog,up3,"WDT cheaper, flips at 0.294","WDT cheaper throughout (to 2%, then out of reach)",67% of 18
+b-model,prog,up10,"WDT cheaper, flips at 0.327",WDT cheaper throughout,51% of 41
+b-model,prog,stock,"WDT cheaper, flips at 0.377",WDT cheaper throughout,41% of 59
+b-model,prog,cons,"WDT cheaper, flips at 0.0913",WDT cheaper throughout,22% of 59
+b-council,flat,inc0,"WDT cheaper, flips at 0.224",WDT cheaper throughout,52% of 27
+b-council,flat,incCF,"WDT cheaper, flips at 0.318",WDT cheaper throughout,63% of 27
+b-council,flat,cgt0,"WDT dearer throughout (to 0.6, then out of reach)","WDT dearer throughout (to 3.5%, then out of reach)",0% of 25
+b-council,flat,cgt3,"WDT dearer throughout (to 0.5, then out of reach)","WDT dearer throughout (to 2%, then out of reach)",0% of 20
+b-council,flat,cgt10,"WDT dearer throughout (to 0.4, then out of reach)","WDT dearer throughout (to 2%, then out of reach)",0% of 15
+b-council,flat,up3,out of reach,out of reach,none reachable
+b-council,flat,up10,"WDT dearer throughout (to 0.2, then out of reach)","WDT dearer throughout (to 1%, then out of reach)",0% of 6
+b-council,flat,stock,"WDT cheaper, flips at 0.253",WDT cheaper throughout,56% of 27
+b-council,flat,cons,"WDT dearer throughout (to 0.6, then out of reach)","WDT dearer, flips at 3.73%",4% of 27
+b-council,flat_env,inc0,"WDT cheaper, flips at 0.197",WDT cheaper throughout,39% of 28
+b-council,flat_env,incCF,"WDT cheaper, flips at 0.19",WDT cheaper throughout,39% of 28
+b-council,flat_env,cgt0,"WDT dearer throughout (to 0.6, then out of reach)","WDT dearer throughout (to 3.5%, then out of reach)",0% of 26
+b-council,flat_env,cgt3,"WDT dearer throughout (to 0.5, then out of reach)","WDT dearer throughout (to 2%, then out of reach)",0% of 20
+b-council,flat_env,cgt10,"WDT dearer throughout (to 0.4, then out of reach)","WDT dearer throughout (to 2%, then out of reach)",0% of 15
+b-council,flat_env,up3,out of reach,out of reach,none reachable
+b-council,flat_env,up10,"WDT dearer throughout (to 0.2, then out of reach)","WDT dearer throughout (to 1%, then out of reach)",0% of 6
+b-council,flat_env,stock,"WDT cheaper, flips at 0.242",WDT cheaper throughout,54% of 28
+b-council,flat_env,cons,"WDT dearer throughout (to 0.6, then out of reach)","WDT dearer, flips at 3.75%",4% of 28
+b-council,prog,inc0,"WDT cheaper, flips at 0.266",WDT cheaper throughout,50% of 28
+b-council,prog,incCF,"WDT cheaper, flips at 0.326",WDT cheaper throughout,61% of 28
+b-council,prog,cgt0,"WDT dearer throughout (to 0.6, then out of reach)","WDT dearer throughout (to 3.5%, then out of reach)",0% of 26
+b-council,prog,cgt3,"WDT dearer throughout (to 0.5, then out of reach)","WDT dearer throughout (to 2%, then out of reach)",0% of 20
+b-council,prog,cgt10,"WDT dearer throughout (to 0.4, then out of reach)","WDT dearer throughout (to 2%, then out of reach)",0% of 15
+b-council,prog,up3,out of reach,out of reach,none reachable
+b-council,prog,up10,"WDT cheaper throughout (to 0.2, then out of reach)","WDT cheaper throughout (to 1%, then out of reach)",100% of 6
+b-council,prog,stock,"WDT cheaper, flips at 0.274",WDT cheaper throughout,54% of 28
+b-council,prog,cons,"WDT dearer throughout (to 0.6, then out of reach)","WDT dearer, flips at 3.69%",4% of 28

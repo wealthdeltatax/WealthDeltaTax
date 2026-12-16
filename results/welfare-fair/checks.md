@@ -1,4 +1,4 @@
-# 429c S1 checks (commit 9a589b0e; g11, the model level, gamma 2, 20,000 paths, seed 101)
+# 429c S1 checks (commit d2b123d8; g11, the model level, gamma 2, 20,000 paths, seed 101)
 
 ## Stored cells against the re-derivation
 

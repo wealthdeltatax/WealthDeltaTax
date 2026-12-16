@@ -1,6 +1,6 @@
 # 429c S1: the WFR checked (findings for the guru)
 
-Figures here are stored figures of 259c (`results/welfare-check/`, commit in its files), 271c and 281c (run 47549474117), or `checks.md` (by hand, 429c, on main 9a589b0e; the study run writes it again under its own run id). Situation a: g11 (1.1% growth), model level 0.476% of wealth a year, theta 0, unless stated. CEW in bp; negative is worse for the taxpayer.
+Figures here are stored figures of 259c (`results/welfare-check/`, commit in its files), 271c and 281c (run 47549474117), or `checks.md` (run 49755706624, 429c, commit d2b123d8). Situation a: g11 (1.1% growth), model level 0.476% of wealth a year, theta 0, unless stated. CEW in bp; negative is worse for the taxpayer.
 
 ## Verdict
 The stored cells are right as computations. Two things in the method need the guru or the author before the WFR stands as a headline, and one assumption should be said on the page.
@@ -32,6 +32,7 @@ The stored cells are right as computations. Two things in the method need the gu
 | gamma 2 | gamma 1 favours CGT deferral, gamma 4 the WDT | flat against CGT deferral: -241, -133, +84 at gamma 1, 2, 4 |
 | horizon 30 | longer favours CGT over the WDT, and the WDT over the stock tax | flat against CGT deferral at 10, 30, 50 years: +16, -133, -436 |
 | safe rate 1% for receipts | a higher rate favours the WDT (late tax needs a higher rate) | at the asset's mean: flat -880, CGT deferral -1013, consumption -1376 |
+| receipts valued at the fund's return, not 1% (429c run) | WDT | at 4.74%, a, model: flat WDT -887, year-30 capital gains -1308, consumption -1745 |
 | revenue level 0.476% | a low level favours the WDT against consumption | flat against consumption flips at 1.15% of wealth a year |
 | no portfolio choice | CGT (lock-in not costed); effect on the WDT unknown | not measured |
 | no interim consumption | CGT deferral (nothing forces a sale but phi) | not measured |

@@ -62,14 +62,27 @@ def says(c, xs, unit, scale):
     return f'{who} throughout' + ('' if last == xs[-1] else f' (to {scale * last:g}{unit}, then out of reach)')
 
 
+def legend(used, width, y):
+    """The colour key, wrapped to the chart's width; returns (elements, the y of the last row)."""
+    o, x = [], 10
+    for s in [s for s in COLOUR if s in used]:
+        text = LABEL.get(s, 'none reachable')
+        step = 34 + 6 * len(text)
+        if x + step > width:
+            x, y = 10, y + 18
+        o.append(f'<rect x="{x}" y="{y - 10}" width="12" height="12" fill="{COLOUR[s]}"/><text x="{x + 16}" y="{y}">{text}</text>')
+        x += step
+    return o, y
+
+
 def svg(J):
     cells, thetas, hs = J['cells'], J['thetas'], J['hs']
     cw, ch, left, top = 46, 26, 60, 70
     pw, ph = left + cw * len(thetas) + 30, top + ch * len(hs) + 40
-    W, H = 2 * pw, len(cells) * ph + 90
+    W, H = 2 * pw, len(cells) * ph + 110
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="sans-serif" font-size="11">', f'<rect width="{W}" height="{H}" fill="#fff"/>',
          f'<text x="10" y="20" font-size="15">Cheapest system for the taxpayer across the price of market risk (theta) and the regime hazard (h, the same for every system)</text>',
-         f'<text x="10" y="38">Colour and first label: cheapest system. Number: rank of the flat WDT (1 = cheapest). 429c, run {J["run_id"]}, commit {J["commit"]}.</text>']
+         f'<text x="10" y="38">Colour and first label: cheapest system. Number: rank of the flat WDT (1 = cheapest; - = it cannot raise the revenue). 429c, run {J["run_id"]}, commit {J["commit"]}.</text>']
     used = []
     for i, c in enumerate(cells):
         g = grid(c)
@@ -91,10 +104,7 @@ def svg(J):
                     ink = '#111' if best in ('flat_env', 'incCF', 'cgt10', 'up10', 'cons', 'none', 'cgt3', 'inc0', 'stock') else '#fff'
                     o.append(f'<text x="{x + cw / 2}" y="{y + 11}" text-anchor="middle" font-size="8" fill="{ink}">{SHORT[best]}</text><text x="{x + cw / 2}" y="{y + 22}" text-anchor="middle" fill="{ink}">{rank}</text>')
             o.append(f'<text x="{x0 + left + cw * len(thetas) / 2}" y="{y0 + top + ch * len(hs) + 14}" text-anchor="middle">theta, share of the market price of risk</text>')
-    x, y = 10, H - 20
-    for s in [s for s in COLOUR if s in used]:
-        o.append(f'<rect x="{x}" y="{y - 10}" width="12" height="12" fill="{COLOUR[s]}"/><text x="{x + 16}" y="{y}">{LABEL.get(s, "none reachable")}</text>')
-        x += 30 + 6 * len(LABEL.get(s, 'none reachable'))
+    o += legend(used, W, H - 40)[0]
     return '\n'.join(o) + '\n</svg>\n'
 
 
