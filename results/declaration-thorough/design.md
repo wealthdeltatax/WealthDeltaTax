@@ -1,5 +1,7 @@
 # 428c S1: what is measurable, and the design
 
+**Revised after the author's rulings of 2026-12-16 (section 6). Sections 2 to 4 are superseded: they rest on a single line with assumptions the main model no longer uses (section 7). Section 8 is the current design.**
+
 Read of the code at `main` `9a589b0e`, plus a small probe (`probe.py`, `probe.txt`). The probe is not a study: one Route C line, V0 £20m, 217c, no extra growth, 1,000 paths, seed 20261118. **Nothing under `model/` changed. S2 waits for the guru (section 5).**
 
 Early check (brief, Inputs): `zone.py --paths 1000` on this tree gives V20 g0 217c `asis` median zone 0.929 to 1.069 and net tax over honest at alpha 0.5 of 0.927. Both reproduce 267c.
@@ -18,7 +20,7 @@ Facts that bear on the claims:
 - **Death does not verify Route C in a run.** The kernel can (`death_verify`), the runner does not pass it. Death does auction Route D.
 - **No sale year on the household arm.** The horizon settles D and B only, so a C declaration is never trued up except by the 5% hazard.
 - **Revenue on the household arm is true value** (`revenue._value`), not credited pounds.
-- **The household arm is close to deterministic.** Without `paths: true` every path has the same class returns, so a certainty equivalent there is degenerate.
+- **The household arm carries market risk by default** (`paths: true`, 221c): net financial and pension deviate with the path's return; property and physical do not. (This corrects the first version of this note.)
 - **The 425c pension lien and consumption** already reach the household arm. They do not reach a single line (no pension).
 - Situations a and b are growth of payer wealth over GDP of 1.1% and 2.1%.
 
@@ -68,3 +70,44 @@ Entering honestly and misdeclaring from year 1 (asis / both): family terminal we
 | D4 | The S3 switch as in section 4 | yes / S3 on single lines only | yes |
 
 (v) "No enforcement needed" cannot be shown by this model under any choice above: alpha is a fixed strategy and nobody responds. The report can say only what a fixed misdeclaration costs and what it does to receipts.
+
+## 6. Author's rulings, 2026-12-16
+
+- **D1:** (a). Report terminal wealth and certainty equivalent; give claim (iii) its verdict as measured.
+- **D2:** show both openings. The initial declaration is a compromise to start the system; over generations its error is reduced and spread.
+- **D3:** true value received is the headline; credited pounds and the state's holding beside it.
+- **D4:** yes, the switch, off by default.
+- 3.5% consumption is superseded in the main model: check it and all other assumptions; the study is likely to be rebuilt on the current model.
+
+## 7. Assumption audit: the S1 line against the current base
+
+"Current base" is the headline driver `results/headline/run.py` (run 9; run 10 starts from it).
+
+| Assumption | 267c and the probe | Current base |
+|---|---|---|
+| Consumption | 0, or 3.5% of net worth a year (I-D14c) | Household accounts: saving ratio out of income (register median 1.0%) and yields consumed. 3.5% abandoned as central (2026-11-20); the household arm does not read it |
+| Growth of a holding | One risky return, 4.74% mean, 8.22% sd (I-D1a, I-D1b) | By class (net financial and pension 5.2% with the yield consumed, property 1.65%, physical 0); market risk on net financial and pension only; `line_growth: cohort`; `line_anchor: external` (GDP index plus 1.1% a, 2.1% b) |
+| Horizon | 30 years and a sale at true value | 300 years, death every 30 by phase, heir taxed on the receipt at declared value, no sale |
+| Who is modelled | One holding, £20m, £5m or £1m | The pack's lines (389c rebase) |
+| Routes | 100% Route C (shares as sensitivities) | A 50, B 25, C 8, D 17% (framing judgements) |
+| Verification | None, or 5% on C | 5% on C and 5% on D; D auctioned at death; **C not verified at death** (the runner does not pass `death_verify`) |
+| Schedule and threshold | 217c, £150,000 | Same point; index GDP per head (424c gives `asset` and `none`) |
+| Pension gain lien (425c) | No pension | Switch off by default; run 10 plans it on in every arm |
+| Council, levy, fund | None | Proactive council, tranche levy, fund with backstop; rate only rises (399c) |
+
+**Still in the current model's outputs:** O7 and OD1 (`runner/out_support.py`) run the single line with `consumption=raw.c`, which is I-D14c, 3.5% (274c, ruled 2026-12-05). Logged in `project/brief-suggestions.md`; not changed here.
+
+**The base is still moving:** 426c (fund size) and 427c (base and pins) are open and run 10 (415c) is held.
+
+**On the generations point.** In the kernel a death resets the basis and taxes the heir on the declared receipt, so the free opening base lasts only until the first death. The wash-out the author describes is in the model; a 30-year line without deaths cannot show it. A persistent strategy (the heir declares at the same alpha) does not wash out.
+
+## 8. Current design (replaces section 4)
+
+- **The line's verdicts are withdrawn.** `probe.txt` stays as a record. 267c is kept only as a reproduction.
+- **S2: the switch.** `declare = (alpha_open[K], alpha[K], weights[K, L])` in `revenue.run_lines`, K types per line as extra blocks of the walk, off by default. Neutral test, smoke file, register and provenance rows, budget row. Measure the cost per type on the rough run.
+- **S3: runs on the current base** (the headline driver's cell, so it inherits run 10's settings), situations a and b, three seeds. First everyone at one alpha, both openings (opening at alpha, or honest); then shares (10, 25, 50, 100%) and spreads (sd 0.1, 0.2, 0.4).
+  - Government: true value received over honest (headline), credited pounds, the state's holding, fund, breach, the nine's timing.
+  - Taxpayer, by line: terminal wealth and CE at gamma 1, 2, 4 across paths, at years 30, 60, 100 and 300, to show the opening error washing out.
+  - Zone on each measure.
+- **S4:** schedule, route shares, threshold index, lien, verification hazard, and verification of C at death on and off. No consumption sensitivity at 3.5%.
+- **Expected, not measured:** only C and D (25% of value) can be misdeclared here, so effects on receipts should be much smaller than on the all-C line.
