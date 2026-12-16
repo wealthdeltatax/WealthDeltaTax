@@ -10,10 +10,10 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | free |  |
-| Agent 3 | free |  |
-| Agent 4 | free |  |
-| Agent 5 | 414w (The findings digest refreshed after 399c,…) |  |
+| Agent 2 | 430c (LDW) |  |
+| Agent 3 | 428c (The tolerant zone and the government's rev…) |  |
+| Agent 4 | 429c (The taxpayer welfare comparison) |  |
+| Agent 5 | 431c (The refund and replacement architecture) |  |
 | Agent 6 | 426c (The fund's size from standard actuarial an…) |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
@@ -25,6 +25,9 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-16: 414w retired (PR 243, findings digest refreshed). 426c S1+S2 merged (PR 242: fund-size rule; S3 sweep with agent 6 continues).
+- 2026-12-16 briefs 428c (tolerant zone, thorough), 429c (WFR fair), 430c (LDW majority block) written, unassigned.
+- 2026-12-16 housekeeping: friction log triaged and the code guide updated; branch audit (113 deletable, listed for the author); pre-run-10 checks outlined in `next-phase.md`.
 - 2026-12-16 425c retired (PR 241): the pension lien switch, off by default; receipts x1.4 with it on, fund and breach barely move.
 - 2026-12-15 briefs 425c (pension lien gap) and 426c (fund size from actuarial rules) written, unassigned; `project/parked-levers.md` added; 415c needs both.
 - 2026-12-15 423c retired (PR 240): the 401c/413c drift is 389c, intended.
