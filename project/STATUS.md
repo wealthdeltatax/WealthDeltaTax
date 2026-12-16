@@ -11,7 +11,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | free |  |
-| Agent 3 | 425c (The pension-gain tax of a unit-free line,…) |  |
+| Agent 3 | free |  |
 | Agent 4 | free |  |
 | Agent 5 | 414w (The findings digest refreshed after 399c,…) |  |
 | Agent 6 | 426c (The fund's size from standard actuarial an…) |  |
@@ -25,6 +25,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-16 425c retired (PR 241): the pension lien switch, off by default; receipts x1.4 with it on, fund and breach barely move.
 - 2026-12-15 briefs 425c (pension lien gap) and 426c (fund size from actuarial rules) written, unassigned; `project/parked-levers.md` added; 415c needs both.
 - 2026-12-15 423c retired (PR 240): the 401c/413c drift is 389c, intended.
 - 2026-12-15 409c (PR 237), 424c (PR 238), 421c (PR 239) retired. 421c found a fault candidate (the tax on unit-free pension lines is charged to no route): for the author.

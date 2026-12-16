@@ -1,6 +1,6 @@
 # 425: The pension-gain tax of a unit-free line, collected as a lien
 
-- **Status:** ready; assigned to agent 3 (author, 2026-12-15), Automated mode; waits only on its Needs line
+- **Status:** done; PR 241 merged and retired 2026-12-16 (switch off by default; the author rules on the default)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2
