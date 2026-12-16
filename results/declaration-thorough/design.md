@@ -16,7 +16,7 @@ Early check (brief, Inputs): `zone.py --paths 1000` on this tree gives V20 g0 21
 | `burden.line_flows`, `burden.Tap` | burden by line; the household arm uses the Tap on the revenue walk | alpha fixed at 1 |
 
 Facts that bear on the claims:
-- **Who can misdeclare.** Only Routes C and D: 25% of value at the register's shares. A and B are true by rule.
+- **Who can misdeclare.** Only Routes C and D: 25% at the register's shares (in the household arm, of non-pension wealth). A and B are true by rule.
 - **Death does not verify Route C in a run.** The kernel can (`death_verify`), the runner does not pass it. Death does auction Route D.
 - **No sale year on the household arm.** The horizon settles D and B only, so a C declaration is never trued up except by the 5% hazard.
 - **Revenue on the household arm is true value** (`revenue._value`), not credited pounds.
@@ -110,4 +110,4 @@ Entering honestly and misdeclaring from year 1 (asis / both): family terminal we
   - Taxpayer, by line: terminal wealth and CE at gamma 1, 2, 4 across paths, at years 30, 60, 100 and 300, to show the opening error washing out.
   - Zone on each measure.
 - **S4:** schedule, route shares, threshold index, lien, verification hazard, and verification of C at death on and off. No consumption sensitivity at 3.5%.
-- **Expected, not measured:** only C and D (25% of value) can be misdeclared here, so effects on receipts should be much smaller than on the all-C line.
+- **Expected, not measured:** only C and D (25% of non-pension wealth) can be misdeclared here, so effects on receipts should be much smaller than on the all-C line.

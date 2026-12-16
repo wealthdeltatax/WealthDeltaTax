@@ -529,3 +529,10 @@ Entry format, newest at the bottom:
 - Problem: 3.5% of net worth was abandoned as the central assumption (decisions, 2026-11-20) and the household arm does not read it, but 274c (ruled 2026-12-05) puts it on the single declaration line, so the published tolerant zone (O7) and declaration curve (OD1) rest on it. The line also has one 4.74% return, one route and 30 years; 428c's design (section 8) measures on the current base instead. Needs a ruling: keep, change or retire O7 and OD1.
 - Suggested lane: g
 - Status: open
+
+### The register's route split is not anchored on UK composition
+- Found by: code / 428c, 2026-12-16
+- Where: register I-D13a to d (50/25/8/17, judgements), `core/base.py`
+- Problem: the split puts 58% of wealth on fungible routes (A and C). UK composition of non-pension wealth gives 22% (ONS WAS 2020-22) to 33% (Wealth Tax Commission paper 1, with business wealth). The rough sweep (`results/declaration-thorough/sweep.md`) shows the mix moves tax in years 1-30 more than misdeclaration does. Needs a ruling: keep the split, re-base it, or show it as a range.
+- Suggested lane: g
+- Status: open
