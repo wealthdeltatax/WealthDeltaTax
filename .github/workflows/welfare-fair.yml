@@ -3,7 +3,7 @@ name: 429c welfare fair study
 run-name: 429c ${{ inputs.by || 'code' }} welfare fair study
 on:
   push:
-    branches: ['code/429-*']
+    branches: ['code/429*']
   workflow_dispatch:
     inputs:
       by: {description: 'Role tag shown in the run name', default: 'code'}
