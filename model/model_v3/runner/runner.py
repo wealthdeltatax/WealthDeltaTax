@@ -85,8 +85,8 @@ class Ctx:
     exp: float
     gdp_g: float
     cache: dict
-    arch: object = None                 # architecture.setting(levers) (431c): None (off) | the ring-fence, the gate, the backstop's recovery rule
     anchor: object = None               # line_anchor.setting(levers) (341c): None (the arm as before) or the anchor, a fraction a year over the index
+    arch: object = None                 # architecture.setting(levers) (431c): None (off) | the ring-fence, the gate, the backstop's recovery rule
     arm: object = 'legacy'              # 'legacy' or 'household' (arm.build: a dict names the scenario): read by core_run
     eff: object = None                  # effects.setting(levers) (311c): None, every effect lever 0
     fcap: object = None                 # waterfall.cap_setting(levers) (336c): None, no fund cap | {'multiple', 'use'}
