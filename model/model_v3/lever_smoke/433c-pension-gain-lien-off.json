@@ -1,9 +1,9 @@
 {
- "brief": "425c",
- "name": "pension gain lien on",
+ "brief": "433c",
+ "name": "pension gain lien off (the labelled arm, 421c world)",
  "args": [
   "--lever",
-  "pension_gain_lien=on",
+  "pension_gain_lien=off",
   "--fund",
   "waterfall",
   "--replacement",
