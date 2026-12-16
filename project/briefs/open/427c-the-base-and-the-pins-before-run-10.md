@@ -2,11 +2,11 @@
 
 - **Status:** hold; Held until the briefs before run 10 are finished (author, 2026-12-16), then run once, before run 10 starts; the audit briefs 416r, 417c and 418c stay after run 10, before the papers
 - **Agent:** none
-- **Needs:** 414w, 426c, 431c
+- **Needs:** 426c, 431c, 433c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-16
-- **Depends on:** 426c
+- **Depends on:** OA-20261216-03; 426c
 - **Read:** `project/next-phase.md` ("Before run 10: the sanity checks"); `results/pack-rebase/report.md` (389c); `results/return-size-drift/report.md` (423c); `project/decisions.md` (base drift entries); `model-specs/parameter-provenance-ranking.csv`; `project/brief-suggestions.md`
 
 ## Goal
@@ -21,7 +21,8 @@ Yes to the pass; run it after all briefs are finished and before run 10.
 3. **Dead code and unchecked inputs.** Remove `schedule_family` and `threshold_basis` from `levers.json` (read by no code) with their register rows; add the range check on `n_one` in `replacement.check()`; read `project/brief-suggestions.md` and list every entry that bears on a run 10 number (a list for the author, not a change).
 4. **Switches and defaults stated.** A one-page table of every switch that run 10 reads: its default, whether the run sets it, and the brief that added it (425c `pension_gain_lien`, 424c threshold `index`, 426c `fund_size_rule`, 409c two-phase control, 413c `return_size`), so the author can see what a run 10 cell means.
 5. **Run 10 plan sized.** The cost and memory of the planned grid (a dry run on Actions at one part's size), the cases to drop or merge, and the storage of per-path council and shape outputs (408c); the guru approves the grid.
-6. **Report** `results/pre-run-10/report.md`: each item, pass or fail, what failed and what was done.
+6. **The CGT basis identity and a trace of the kernel (author, 2026-12-16; OpenAI OA-20261216-03, a known defect from 429c S1).** (a) A small deterministic test, with the realised share phi in {0, 0.25, 0.5, 1}, that reconciles opening basis, proceeds, tax paid, reinvested net proceeds and closing basis, for the rule the model uses (cash reinvested in the same holding: closing basis = (1 - phi) B + phi Wg - T, not (1 - phi) B + phi (Wg - T)). Put it beside the welfare scripts' `uplift` (`results/welfare-extension/ext.py`; the known fault is reported, not fixed: the old papers are not updated) and show both forms. (b) **Trace the main model**: find every place `model/model_v3` updates a cost basis after a partial realisation or a sale (the kernel's gain and basis handling; the lien and the household arm), write the identity each one implements and state whether it matches the reinvested-net-proceeds convention or another stated one. Report pass or fail per place; if one fails, stop and report to the guru before any change (a fix moves run 10's numbers and needs the author). No fix in this brief.
+7. **Report** `results/pre-run-10/report.md`: each item, pass or fail, what failed and what was done.
 
 ## Touches
 `results/pre-run-10/` (new); `model/model_v3/levers.json`, `lever-register.md` and `core/replacement.py` for item 3; their tests. No change to a default.
