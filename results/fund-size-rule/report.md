@@ -33,7 +33,7 @@ The unreactive cell reproduces 401c's 18 and 31 times GDP (1,810% and 3,140%). T
 ## Which one the unconstrained fund exceeds, and by how much
 - It exceeds **a, b and the stress capital at share 0 in every cell and decade**: the median fund is 29 to 143 times the 1-in-20, one-year T at share 0 (years 50 and 100, x 20 to x 70, both situations).
 - With the commitment at half (`commit_share` 0.5) and 1-in-20, 1 year: the median fund is 1.8 to 8.1 times T at x 20 to x 70 in years 50 to 100 and 79 to 99% of paths hold more than T; at x 5 it is 36 to 147 times (the council has not drawn).
-- At the most demanding setting shown (1-in-200, 5 years) the median fund is 1.1 to 3.7 times T at share 0.5 (0.6 to 2.5 at share 1) in the x 20 to x 70 cells in years 50 to 100, with 55 to 96% of paths above T at share 0.5 and 30 to 85% at share 1: the rule would still release on most paths at share 0.5, and on well under half of the x 40 to x 70 paths at share 1 in the tail.
+- At the most demanding setting shown (1-in-200, 5 years) the median fund is 1.1 to 3.7 times T at share 0.5 (0.6 to 2.5 at share 1) in the x 20 to x 70 cells in years 50 to 100, with 55 to 96% of paths above T at share 0.5 and 30 to 85% at share 1: the rule would still release on most paths at share 0.5,.
 - By decade the binding term is **c (the stress capital) in the first decades** (a and b are under 3% of GDP; d is 0 until the council replaces), and **d (the commitment) from about year 50** whenever `commit_share` is above 0.2 or so. a and b never bind.
 - The fund also keeps S* + L* (32 to 158% of GDP): the rule releases L only above L*, so T below that is not reachable.
 

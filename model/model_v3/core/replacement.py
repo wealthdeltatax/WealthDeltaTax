@@ -328,7 +328,7 @@ def cap_hook(fcap, T, P):
     if not fcap:
         return None
     cuts, back = np.zeros((T, P)), np.zeros((T, P))
-    skipped = np.zeros((T, P)) if fcap.get('gdp') else None                          # 391c: the release a council reversal withheld (pounds, per year)
+    skipped = np.zeros((T, P)) if (gd := fcap.get('gdp') or fcap.get('size')) else None     # 391c: the release a council reversal withheld; the size rule acts as the GDP form does with a council
 
     def year(t, y):
         hook = y.council
@@ -340,7 +340,7 @@ def cap_hook(fcap, T, P):
         if skipped is not None:                                                       # 391c: in a council reversal year the reversal wins: the release is skipped (L keeps it)
             rv = hook.reversal(t) & (X_c > TOL)
             skipped[t], X_c = np.where(rv, X_c, 0.0), np.where(rv, 0.0, X_c)
-        cuts[t], back[t] = (hook.cap_cut(t, X_c, council_ok=True) if fcap.get('gdp') else hook.cap_cut(t, X_c)) if fcap['use'] != 'rebate' else (0.0, X_c)
+        cuts[t], back[t] = (hook.cap_cut(t, X_c, council_ok=True) if gd else hook.cap_cut(t, X_c)) if fcap['use'] != 'rebate' else (0.0, X_c)
         return dict(L=y.L - cuts[t] - back[t])
 
     def out():
