@@ -1,7 +1,7 @@
 # 428: The tolerant zone and the government's revenue: thorough, discounted, population-wide
 
-- **Status:** unassigned (ready to go; no agent yet)
-- **Agent:** none
+- **Status:** ready; assigned to agent 3 (author, 2026-12-16); waits only on its Needs line
+- **Agent:** 3
 - **Needs:** none
 - **Length:** 3
 - **Asks:** none

@@ -1,7 +1,7 @@
 # 430: LDW: the majority block, who pay less tax than before
 
-- **Status:** unassigned (ready to go; no agent yet)
-- **Agent:** none
+- **Status:** ready; assigned to agent 2 (author, 2026-12-16); waits only on its Needs line
+- **Agent:** 2
 - **Needs:** none
 - **Length:** 2
 - **Asks:** none

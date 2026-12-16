@@ -1,7 +1,7 @@
 # 429: The taxpayer welfare comparison (WFR), checked and made fair across systems
 
-- **Status:** unassigned (ready to go; no agent yet)
-- **Agent:** none
+- **Status:** ready; assigned to agent 4 (author, 2026-12-16); waits only on its Needs line
+- **Agent:** 4
 - **Needs:** none
 - **Length:** 3
 - **Asks:** none
