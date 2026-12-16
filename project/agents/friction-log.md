@@ -19,3 +19,8 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 ## Entries
 
 (Triaged 2026-12-16: the four open entries are fixed or moved; new entries go below.)
+
+### 2026-12-16 · 429c · code
+- Instruction: `project/github/study-caller.yml.template` (branches `code/NNN-*`) and `AGENTS.md` Names
+- Happened: branch named `code/429c-welfare-fair`; the pattern `code/429-*` did not match it, so the `[run]` push started nothing, with no message.
+- Cost: about 8 minutes and a second marked commit. Suggest: template says `code/NNN*`.

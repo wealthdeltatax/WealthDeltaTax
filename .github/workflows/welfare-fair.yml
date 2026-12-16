@@ -1,0 +1,26 @@
+# 429c: the WFR under equal robustness (results/welfare-fair/run.py). Copy of project/github/study-caller.yml.template.
+name: 429c welfare fair study
+run-name: 429c ${{ inputs.by || 'code' }} welfare fair study
+on:
+  push:
+    branches: ['code/429*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-429c-${{ github.ref }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    # A push starts the run only with [run] in the head commit message; a push without it starts nothing.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 429c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/welfare-fair/run.py --workers {nproc} --out out
+      tables: results/welfare-fair/tables.py out
+      out_dir: out
+      artifact: welfare-fair-results
+      pins: 'numpy==2.5.3 pyyaml==6.0.3 pytest==9.1.1 openpyxl==3.1.5 bibtexparser==1.4.3'
+      print: checks.md flips.csv chart.svg
