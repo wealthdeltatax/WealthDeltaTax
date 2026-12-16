@@ -216,7 +216,7 @@ out/writer.py                  220    120
 overrides.py                    25     45
 rules and budget tests           0    200
 run.py                         240     80
-runner/arm.py                  345    330
+runner/arm.py                  350    330
 runner/flow_switches.py        200    150
 runner/fund_switches.py         110     78
 runner/groups.py                40     60
@@ -229,7 +229,7 @@ runner/out_sweeps.py           150     80
 runner/pool.py                  50    135
 runner/runner.py               575    160
 runner/sweeps.py               280    100
-runner/switches.py             215     60
+runner/switches.py             225     60
 tests/model/model_v3/accept.sh         0     30
 tests/model/model_v3/test_converge.py 0     60
 tests/model/model_v3/test_council_phases.py 0 60
