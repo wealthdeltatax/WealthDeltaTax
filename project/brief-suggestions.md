@@ -505,7 +505,7 @@ Entry format, newest at the bottom:
 - Where: `model/model_v3/core/replacement.py` line 63 (`s['n_one'] = int(s['n_one'])`); `tests/model/model_v3/test_replacement.py`
 - Problem: `n_one` 1.5 becomes 1; 0 raises an `IndexError` later; more than the number of taxes leaves phase two empty. The default is 6, so no run is affected.
 - Suggested lane: c
-- Status: open
+- Status: done in 427c S2 (a whole number from 1 to the number of taxes)
 
 ### The base moved between 321c and 407c; and a productivity gain lowers the fund
 - Found by: 410c (the base) and 411c (the productivity effect), 2026-12-15

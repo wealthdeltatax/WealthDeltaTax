@@ -60,6 +60,8 @@ def check(spec, names):
     s['m'] = np.array([float(m.get(k, 1.0)) for k in names])
     if (s['m'] < 0).any():
         raise ValueError('council multipliers are not negative')
+    if int(s['n_one']) != s['n_one'] or not 1 <= s['n_one'] <= len(names):
+        raise ValueError(f"n_one (the taxes of phase one, the first of the base) is a whole number from 1 to {len(names)}, not {s['n_one']!r}")
     s['n_one'] = int(s['n_one'])
     if s['order'] == 'ascending' and (s['m'][:s['n_one']] == 0).any():
         raise ValueError('ascending order: a phase-one tax with multiplier 0 would never be finished and would hold back the order')

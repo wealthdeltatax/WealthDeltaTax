@@ -200,6 +200,10 @@ def test_the_order_is_off_by_default_and_the_option_is_checked():
         with pytest.raises(ValueError):
             rp.check(dict(bad, n_one=6), list(BASE))
     assert rp.check(dict(order='ascending', n_one=6, m=dict(g=0.0)), list(BASE))['m'][6] == 0.0     # a phase-two tax may be kept out
+    assert [rp.check(dict(n_one=v), list(BASE))['n_one'] for v in (1, len(BASE), 6.0)] == [1, len(BASE), 6]        # 427c: a whole number from 1 to the number of taxes
+    for bad in (0, -1, len(BASE) + 1, 2.5):
+        with pytest.raises(ValueError, match='n_one'):
+            rp.check(dict(n_one=bad), list(BASE))
 
 
 def test_ascending_at_the_share_pace_steps_one_tax_at_a_time_and_the_extra_cut_follows():
