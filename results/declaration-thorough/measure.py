@@ -90,10 +90,10 @@ def rates(T):
     return {k: np.cumprod(1.0 / (1.0 + v)) for k, v in dict(safe=np.full(T, 0.024), fund=np.full(T, 0.0474), social=social).items()}
 
 
-def records(raw):
-    """What one run keeps: per (phase, path, line) wealth at death net of inheritance tax, tax paid to then and year-30 wealth; receipts by (year, path)."""
+def records(raw, k=0):
+    """What one run keeps (the taxpayer arrays of declaration type k; 0 is the only one in this study): per (phase, path, line) wealth at death net of inheritance tax, tax paid to then and year-30 wealth; receipts by (year, path)."""
     run, rp = raw.run, raw.r['repl']
-    E, paid = run['death_wealth'][0], run['death_paid'][0]                                             # (phases, paths, lines)
+    E, paid = run['death_wealth'][k], run['death_paid'][k]                                             # (phases, paths, lines)
     n = E.shape[0]
     died = [int(np.ceil((i + 1) * 30 / n)) for i in range(n)]
     phi = np.asarray(rp['phi'])[:, rp['names'].index('iht'), :]                                        # (T, P)
@@ -104,7 +104,7 @@ def records(raw):
     R_ = sum(run[k] for k in TAXES)
     gdp = raw.r['gdp']
     f = raw.r['fund']
-    return dict(net=net[:, :, pay], paid=paid[:, :, pay], y30=run['type_wealth'][30][0][:, :, pay], w=np.asarray(b.adults_k)[pay], rich=np.array([str(x).startswith('RL') for x in b.labels])[pay],
+    return dict(net=net[:, :, pay], paid=paid[:, :, pay], y30=run['type_wealth'][30][k][:, :, pay], w=np.asarray(b.adults_k)[pay], rich=np.array([str(x).startswith('RL') for x in b.labels])[pay],
                 R=R_, assessed=run['assessed'], gdp=gdp, stock=f['stock'],
                 nine=np.where((rp['phi_all'] >= 1 - 1e-9).any(axis=0), (rp['phi_all'] >= 1 - 1e-9).argmax(axis=0) + 1, len(rp['phi_all']) + 1),
                 borrow=(f['gov_debt'].max(axis=0) > 1e-6), unpaid=(f['unpaid'].max(axis=0) > 1e-6))

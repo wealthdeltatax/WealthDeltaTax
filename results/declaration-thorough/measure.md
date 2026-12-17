@@ -18,10 +18,16 @@ Tree: branch `code/428c-declaration-thorough`. Local run, **no Actions run**. 20
 | (b) inside the zone, little effect on wealth and revenue | **Holds, with a narrow zone for the richest** | rich within 5%: α about 0.92 to 1.08 (grandfathered); deciles within 1%: the whole grid grandfathered, up to about α 3 with the opening value honest. Receipts over 30 years within about 1.5% across α 0.9 to 1.1 |
 | (i) revenue close to honest at any declaration | **Holds for long-run present value, not for timing** | safe rate, 300 years: 0.96 to 1.012. First 30 years: 0.94 to 1.20. Everything self-declared: 30 years 0.49 to 2.13 |
 | (ii) loss grows with the misdeclaration | **Holds for understating** | rich: about −3% at α 0.95, −13% at 0.8, −32% at 0.5, −57% at 0.1 (grandfathered) |
-| (iii) no taxpayer gains by understating | **Fails as worded; holds on average** | mean final wealth is below honest at every α under 1, but some cases end richer: up to 18% of decile cases (grandfathered) and 76% with the opening value honest, where the gains are too small to lift the mean; almost no rich case except near α 1 |
+| (iii) no taxpayer gains by understating, on average | **Holds for taxpayers as a whole, with one exception by household type** | averaged over all paying households, 155 of 156 understating cells are below honest and one is 0.001% above. Line by line (`claim3.csv`, every generation at α), the decile just above the £150,000 threshold (D6) ends up to 0.24% ahead on the UK mix and 0.85% with everything self-declared; the Rich List always loses |
 | (iii) where overstating is not penalised, the state is better off | **Not robust** | safe rate, 300 years, grandfathered: 1.000 to 1.012. Over 30 years and at the fund rate the state gets less |
 | (iv) a 10% error costs little | **Deciles yes; the rich, no more than in proportion** | deciles within 0.1%; rich 0.935 (α 0.9) and 1.061 (α 1.1), grandfathered |
 | (v) no enforcement needed | **A logical conclusion from the incentive, not a simulated outcome**, and the incentive supports it for understating only | nobody responds in the model; α is a fixed strategy |
+
+## Author's rulings, 2026-12-16
+
+- The gain from an overstated opening value is accepted: a political matter, bounded by the first generation.
+- Claim (iii) may read "on average" if the evidence backs it clearly (see its row for the exception).
+- What leakage is acceptable is for the governing council; the study maps it and takes no view.
 
 ## Is overstating's gain an artefact?
 
