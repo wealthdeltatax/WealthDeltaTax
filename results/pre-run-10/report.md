@@ -69,5 +69,8 @@ Basis: `results/pre-run-10/cost.json` (run 50052714465, commit 742f3a2c, 25 cell
 ## The state of main
 `origin/main` at 3fe627fe (the three later 415c edits only). 428c and 434c were not merged at the last check; if either merges before run 10, rerun `switches.md`.
 
-## ready for run 10: yes, from 427c's side, with three conditions
-Items 1 and 2 pass with no difference (the base reproduces to 1e-9, pins fresh); items 3 and 4 are done; the kernel's basis handling passes (item 6; the welfare scripts' fault is real and kept out of the model); the plan fits the limits 2.3 times under with 1.7 GB a worker. The conditions are not 427c's to meet: (1) the guru approves the grid (counts are mine, rows above); (2) the household arm's cost and the gate cells' cost are timed in run 10's own `[dry]`; (3) rerun the switch table if 428c or 434c merge first.
+## ready for run 10: yes, with three conditions
+Items 1 and 2 pass with no difference (the base reproduces to 1e-9, pins fresh); items 3 and 4 are done; the kernel's basis handling passes (item 6; the welfare scripts' fault is real and kept out of the model; `ext.uplift` and `burden.m12` stay flagged, not fixed here); the plan fits the limits 2.3 times under with 1.7 GB a worker. The three conditions:
+1. **The grid is approved** (the author, 2026-12-17): exactly as `plan.md` counts it, 2,730 cell-seeds, about 10 hours of wall over four parts, none of the optional cuts applied.
+2. **The household arm and the 431c gate cells are not timed.** Run 10's own `[dry]` (415c S2) must time them at one part's size before the full run.
+3. **Rerun `results/pre-run-10/switches.md` if 428c or 434c merges first.** It is not rerun now.
