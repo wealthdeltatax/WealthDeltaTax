@@ -1,0 +1,39 @@
+{
+ "cells": 72,
+ "early": {
+  "a breach": 15.1,
+  "a neutral": [
+   212,
+   2
+  ],
+  "b breach": 0.5,
+  "b neutral": [
+   184,
+   0
+  ]
+ },
+ "early_ok": true,
+ "early_wanted": {
+  "a breach": 15.1,
+  "a neutral": [
+   212,
+   2
+  ],
+  "b breach": 0.5,
+  "b neutral": [
+   184,
+   0
+  ]
+ },
+ "failed": [],
+ "horizon": 300,
+ "neutral": 6,
+ "paths": 1000,
+ "seeds": [
+  20261118,
+  20261125,
+  20261201
+ ],
+ "smoke": false,
+ "wall_s": 1072.2
+}
