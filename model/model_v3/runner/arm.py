@@ -98,6 +98,7 @@ class HouseholdHook:
     the book's paths), `gain` the scenario holding gain by class, `growth` income growth a year. `c` given: the legacy rule on the classes (every class grows at g, a share c is consumed) while the book runs
     the legacy path, bit for bit as LegacyHook. A new book (each phase) restarts from the opening balances: its route values are rescaled to the non-pension total N and `pen` set, so every line holds units."""
 
+    ln_gross = False                                                                                 # 433c: the labelled arm lien_netting gross (switches.pgl sets it): the gain tax of a unit-free line is a lien that the assessment does not net from the pension; net (default) is as built in 425c
     pg_lien = False                                                                                  # 425c: the lever pension_gain_lien (switches.pgl sets it): the kernel carries the gain tax of a unit-free line as a lien
 
     def __init__(self, state, gain, growth=0.0, c=None, mu=None):
@@ -119,6 +120,7 @@ class HouseholdHook:
     def _start(self, book):
         t = lambda v: np.tile(np.asarray(v, float), book.n // len(self.st['income']))
         self.gh = []
+        self.PG = np.zeros(book.n)                                                                       # 433c: the part of PK that is a unit-free line's gain tax under lien_netting gross (collected, accrued and settled with PL and PK, but not netted from the kernel's pension); 0 under net
         self.PL, self.PK = np.zeros(book.n), np.zeros(book.n)                                           # the pension-secured lien per line (132c) and its part the kernel's cap left unpaid (133c, netted from the kernel's pension, not its units)
         self.q, self.book, self.rcv = {**{k: t(v) for k, v in self.st['pos'].items()}, 'debt': np.zeros(book.n)}, book, {k: np.zeros(book.n) for k in CLASSES[:3]}
         self.inc, self.sav, self.acc = t(self.st['income']), t(self.st['sav']), t(self.st['acc'])
@@ -151,6 +153,7 @@ class HouseholdHook:
         self.gh.append(self.dv)
         self.q1, self.acct = self._year(self.q, inc, self.sav, self.acc, gn)
         PL0, PK0, self.PL, self.PK = self.PL, self.PK, pl.accrue(self.PL, book.r_def), pl.accrue(self.PK, book.r_def)    # the lien accrues at the kernel's deferral rate (132c); U = PL - PK is the part netted from the units
+        self.PG = pl.accrue(self.PG, book.r_def)                                                   # 433c: the gross-arm part accrues with PK (zero under net)
         self.nw0, self.T, self.unpaid, self.new, self.accr, self.set_c, self.set_p = sum(self.q[k] for k in CLASSES) - PL0, 0.0, 0 * PL0, 0.0, self.PL - PL0, 0.0, 0.0
         N1, N0, self.ex = self._n(self.q1), N0 - (PL0 - PK0), 0 * PL0
         dead = np.abs(N0) <= 1e-7                                                                  # the class floor (127c): a line whose units are all 0 cannot carry any flow (units grow multiplicatively), so it stays at 0; a line with negative wealth keeps its units. 241c: 'all 0' is within the cap's own tolerance (1e-7, as _check): a cap leaves dust of 1e-12 to 1e-7, whose noise the year's saving reinflates (1e8 fold) or whose sign it cannot cross
@@ -163,7 +166,7 @@ class HouseholdHook:
         book.unpaid_B = book.unpaid_B + np.abs(self.fl)                                             # recorded as the model's shortfall alarm (shortfall_lines counts it)
         N0 = np.where(dead, 1.0, N0)
         g_n = sum(np.asarray(gn[k]) * self.q[k] for k in CLASSES[:3]) / N0
-        book.pen, self.W_after = self.q1['pension'] - self.PK, sum(self.q1[k] for k in CLASSES) - self.PL
+        book.pen, self.W_after = self.q1['pension'] - (self.PK - self.PG), sum(self.q1[k] for k in CLASSES) - self.PL
         return g_n, (self._n(self.q1) - (self.PL - self.PK)) / (N0 * (1.0 + g_n)) - 1.0                                     # growth then the flow reach the household's closing non-pension total exactly (I1)
 
     def _restart(self, book, want):
@@ -220,11 +223,15 @@ class HouseholdHook:
 
     def carry(self, book, ex):
         """The kernel's cap callback (133c): the tax a route could not pay (`ex`, per line) is carried as a lien on the pension. It is netted from the kernel's pension, which the kernel reads at once and takes as the new basis at the end of the assessment; the units do not move."""
+        if self.ln_gross:                                                                           # 433c lien_netting gross: the gain tax of a line with no units on any route (425c's group) is collected and accrued as a lien but not netted from the pension, so the next assessment reads the gross pension; a route's cap excess is netted as before
+            g = np.where(sum(np.asarray(book.R[r]['f'], float) for r in book.routes) == 0.0, ex, 0.0)
+            self.PL, self.PK, self.PG, self.new, self.ex, book.pen = self.PL + ex, self.PK + ex, self.PG + g, self.new + ex, self.ex + ex, book.pen - (ex - g)
+            return
         self.PL, self.PK, self.new, self.ex, book.pen = self.PL + ex, self.PK + ex, self.new + ex, self.ex + ex, book.pen - ex
 
     def _check(self, book):
         N = self._n(self.q) - (0.0 if self.c is not None else self.PL - self.PK)                  # the family value is net of the lien's unit part
-        if np.any(np.abs(book.family_true() - N) > np.maximum(1e-7, 1e-9 * np.maximum(np.abs(N), sum(np.abs(v) for v in self.q.values())))) or (self.c is None and np.any(np.abs(book.pen - (self.q['pension'] - self.PK)) > np.maximum(1e-12, 1e-9 * np.abs(self.q['pension'])))):   # 295c: relative at a large balance (a rounding of 1.8e-12 on 7,814 stopped year 199)
+        if np.any(np.abs(book.family_true() - N) > np.maximum(1e-7, 1e-9 * np.maximum(np.abs(N), sum(np.abs(v) for v in self.q.values())))) or (self.c is None and np.any(np.abs(book.pen - (self.q['pension'] - (self.PK - self.PG))) > np.maximum(1e-12, 1e-9 * np.abs(self.q['pension'])))):   # 295c: relative at a large balance (a rounding of 1.8e-12 on 7,814 stopped year 199)
             raise ValueError("I1 fails: the book's family value is not the class total, or its pension is not the pension balance")
 
     def reconcile(self, book):
@@ -243,7 +250,7 @@ class HouseholdHook:
         q3, due, own, L = {k: self.q[k] for k in CLASSES[:3]}, np.broadcast_to(self.PL, book.n) > 0, np.broadcast_to(self.PL != 0, book.n), len(self.st['income'])      # own: below, by path (279c)
         q1, pen1, paid, d, rest = pl.settle(q3, self.PL, self.q['pension'], getattr(self, 'keep', 0.0))
         self.set_c, self.set_p = self.set_c + (self.PL - rest - d), self.set_p + d
-        self.wo, self.PK = self.wo + rest, 0.0 * rest                                              # limited recourse (138c): the state collects up to the pension; what it cannot cover is written off in the ledger (a labelled cost), not left as unpaid_B
+        self.wo, self.PK, self.PG = self.wo + rest, 0.0 * rest, 0.0 * rest                                              # limited recourse (138c): the state collects up to the pension; what it cannot cover is written off in the ledger (a labelled cost), not left as unpaid_B
         self.q, self.PL = {**self.q, **q1, 'pension': pen1}, 0.0 * rest
         for k in CLASSES[:3]:
             self.rcv[k] = self.rcv[k] + paid[k]                                                    # the state's receipt by class, the draw in the classes' mix
@@ -252,7 +259,7 @@ class HouseholdHook:
         self._rs(f, 0, 2)
         for x in book.R.values():
             x.update({k: x[k] * f for k in ('V', 'dd', 'Wp', 'ppu')})
-        book.pen, book.penp = (np.where(own, pen1 - self.PK, v) for v in (book.pen, book.penp))     # a path with no lien of its own keeps its prices, pen and penp bit for bit
+        book.pen, book.penp = (np.where(own, pen1 - (self.PK - self.PG), v) for v in (book.pen, book.penp))     # a path with no lien of its own keeps its prices, pen and penp bit for bit
         self._check(book)
 
     def post(self, book, fl):
@@ -328,8 +335,6 @@ def build(arm, ctx, theta, base, g=None, gdp_g=None):
     The household arm is scenario-labelled and never called central; its safe asset earns the net financial class return, a stand-in (no register row), stated in the label."""
     a, c = {'arm': arm} if isinstance(arm, str) else dict(arm), theta['I-D14c'] / 100
     if a['arm'] == 'legacy':
-        if getattr(ctx, 'pglien', None):
-            raise ValueError('pension_gain_lien needs the household arm')
         return Arm('legacy', c, lambda: LegacyHook(c), lambda T, P: None, dict(arm='legacy'))
     if a['arm'] != 'household':
         raise ValueError(f"arm must be 'legacy' or 'household', not {a['arm']!r}")

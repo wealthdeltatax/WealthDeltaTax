@@ -1,0 +1,14 @@
+{
+ "cells": 4,
+ "paths": 1000,
+ "seed": 20261118,
+ "smoke": false,
+ "wall_s": 81,
+ "lo": 91,
+ "hi": 100,
+ "early": {
+  "assessed": 699.1,
+  "uncharged": 294.0,
+  "breach": 22.7
+ }
+}
