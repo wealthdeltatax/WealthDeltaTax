@@ -9,6 +9,7 @@ import argparse
 import importlib.util
 import json
 import multiprocessing as mp
+import resource
 import sys
 from pathlib import Path
 
@@ -23,7 +24,7 @@ import numpy as np
 
 PARTS = [(sit, x) for sit in 'ab' for x in (10, 20, 40, 70)]
 SHARES, ALPHAS, SDS = (0.1, 0.25, 0.5, 1.0), (0.1, 0.5, 0.8, 1.25, 2.0), (0.1, 0.2, 0.4)
-PATHS, CHUNK = 333, 111                                     # paths a seed (999 pooled, as the headline's 1,000 a cell) and a chunk (memory grows with the declaration types)
+PATHS, CHUNK = 333, 111                                     # paths a seed (999 pooled, as the headline's 1,000 a cell) and a chunk of one or two declaration types; more types take smaller chunks (memory)
 RATES, HORIZONS = ('safe', 'fund', 'social'), (30, 300)
 HONEST = dict(arm='honest', kind='honest', mix='business', alpha=1.0, share=1.0, sd=0.0, who='all', opening='honest')
 
@@ -76,6 +77,8 @@ def one(M, sit, x, seed, arm, labels):
     object.__setattr__(ctx0, 'declare', dec)
     M.STATE.update(mix=arm['mix'])
     try:
+        if len(dec['alpha']) > 2:                                                               # memory grows with types times paths: the first study run lost two runners with four 7-type arms at once
+            chunk = max(2, chunk * 2 // len(dec['alpha']))
         for a in range(0, paths, chunk):
             raw, hk, c0, th2, _ = H.run_cell(cell, seed, a, min(a + chunk, paths))
             rec = M.records(raw)
@@ -123,7 +126,7 @@ def job(j):
     line = (omega * r).sum(axis=0) / np.where(own, omega.sum(axis=0), 1.0)
     mean = lambda lines: float((line[lines & own] * w[lines & own]).sum() / w[lines & own].sum()) if (lines & own).any() else float('nan')
     tax = dict(wealth_deciles=mean(~rich), wealth_rich=mean(rich), best_line=float(line[own].max()))
-    print('done', sit, x, seed, arm['arm'], flush=True)
+    print('done', sit, x, seed, arm['arm'], f'peak {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6:.2f} GB', flush=True)
     return seed, arm, gov, tax
 
 
@@ -147,7 +150,7 @@ def run():
             gov, net = one(M, sit, x, seed, arm, labels)[:2]
             HON[seed, mix] = (labels, net)
             keep(seed, arm, gov, dict(wealth_deciles=1.0, wealth_rich=1.0, best_line=1.0))
-    with mp.get_context('fork').Pool(ARGS.workers) as pool:                                   # forked after the honest runs, so every worker holds them
+    with mp.get_context('fork').Pool(ARGS.workers, maxtasksperchild=1) as pool:               # forked after the honest runs, so every worker holds them; a fresh one an arm, so memory is given back
         for got in pool.imap(job, [(s, a) for s in seeds for a in todo]):
             keep(*got)
     out = Path(ARGS.out)
