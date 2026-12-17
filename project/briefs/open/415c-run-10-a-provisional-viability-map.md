@@ -1,8 +1,8 @@
 # 415: Run 10 (provisional): a viability map
 
-- **Status:** hold; assigned to agent 6 (author, 2026-12-17); Held until refined (author, 2026-12-14): the author wants every open brief finished and 407c done before any of this starts. Staged after 407c. Nothing here is released until the guru says so. Provisional: the author expects more to be added before it is released.
+- **Status:** ready; agent 6 (author, 2026-12-17); 427c merged (PR 249). Conditions from 427c: (1) the grid is approved as `results/pre-run-10/plan.md` counts it (2,730 cell-seeds, about 10 h over four parts, no cuts); (2) S2's `[dry]` must time the household arm and the 431c gate cells at one part's size; (3) rerun `results/pre-run-10/switches.md` if 434c merges first. Provisional: the author expects more to be added.
 - **Agent:** 6
-- **Needs:** 408c, 409c, 410c, 411c, 412c, 413c, 414w, 421c, 423c, 424c, 425c, 426c, 427c, 431c, 433c
+- **Needs:** 408c, 409c, 410c, 411c, 412c, 413c, 414w, 421c, 423c, 424c, 425c, 426c, 431c, 433c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-14

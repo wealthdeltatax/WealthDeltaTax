@@ -14,7 +14,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 3 | 437w (The feasibility statement) |  |
 | Agent 4 | 434c (The majority block rebuilt on the househol…) | 432c |
 | Agent 5 | 436c (The fund's size and the rule that limits i…) |  |
-| Agent 6 | 427c (The base and the pins before run 10) | 415c, then 438c |
+| Agent 6 | 415c (Run 10) | 438c |
 | OpenAI agent (notes only) | 439r (The coverage gaps) |  |
 <!-- agents:end -->
 
@@ -25,6 +25,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 427c (PR 249, 2026-12-17): base and pins verified for run 10; grid approved (2,730 cell-seeds, about 10 h); CGT basis identity test passes.
 - 428c (PR 250, 2026-12-17): declaration study final report: understating self-defeating, revenue near honest, overstating comes mainly from the grandfathered opening value; claim (v) holds for understating only.
 - 2026-12-17: 433c retired (PR 248): the pension-gain lien is on by default; `lien_netting` net or gross is a council arm; receipts +32%, breach moves at most 2 points.
 - 2026-12-17: 431c retired (PR 246: three fund architectures compared; the gate, not the architecture, decides; the fund stays 4 to 16 x GDP at year 100). 433c S2 and S3 in draft PR 248.

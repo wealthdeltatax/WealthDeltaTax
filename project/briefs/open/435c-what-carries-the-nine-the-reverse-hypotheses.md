@@ -2,7 +2,7 @@
 
 - **Status:** hold; assigned to agent 2 (author, 2026-12-17); waits for 427c (the base and the pins), then a free agent
 - **Agent:** 2
-- **Needs:** 427c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-17
