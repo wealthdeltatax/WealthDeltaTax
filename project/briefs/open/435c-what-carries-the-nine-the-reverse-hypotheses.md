@@ -1,0 +1,52 @@
+# 435: What carries the nine: the two reverse hypotheses
+
+- **Status:** hold; waits for 427c (the base and the pins), then a free agent
+- **Agent:** none
+- **Needs:** 427c
+- **Length:** 2
+- **Asks:** none
+- **Author/date:** K. Ogata with the guru, 2026-12-17
+- **Depends on:** 410c; 415c (the grid's driver pattern); 430c; 434c; 431c
+- **Read:** `results/headline/run.py` and `arms9.py` (the run 9 driver); `model-specs/endowment-identity` is not a file: the identity is in `results/fund-size/report.md` and 431c's report (section 4); `results/ldw-majority/report.md` (the gains base, 430c); `model-specs/limitations.md`; `project/parked-levers.md` (410c)
+
+## Goal
+Two questions the author asked on 2026-12-17, each the reverse of a feasibility claim:
+1. **How much growth in private wealth, in proportion to GDP, is needed for the WDT to be viable without the fund's return?** The endowment identity gives a first bound: wealth growth >= D / (rate x wealth / GDP). Guru's rough figures (wealth about 3.7 times GDP, from earlier work, not verified here): the six need about 2.3% a year of real wealth growth at a 90% rate and 4.2% at 50%; the nine about 9.3% and 17%. Expected reading, to be tested: the six are covered by the take at plausible growth; the nine are not at any plausible growth, so the nine need the fund's return.
+2. **How much slower than GDP must the spending that the nine fund grow for the nine to be sustainable on WDT revenue alone?** The 410c required-tax cut R is the same lever. Guru's rough figures: the WDT's take at the legacy arm's cap is 13.8 to 15.4% of GDP against the nine's 31.13%, so R is about 51 to 56% at the cap and about 75% at a mid rate; halving the nine's share over 50 years is about 1.4% a year slower than GDP, over 100 years about 0.7%.
+Both ask how much of the nine the WDT can carry. The model measures; it does not judge whether a growth or a spending path is achievable (political and practical).
+
+## Decisions (author, 2026-12-17)
+Test both as labelled counterfactuals. The wealth-growth axis is extended to about 6%; a fund-free cell has the fund return equal to GDP growth (r - g = 0); R is extended to 0, 5, 10, 25, 50 and 75%. Model focus only.
+
+## Design
+1. **S1: the definitions and the check (read only).** (a) The identity as the model computes it: D, the take, wealth over GDP, the rate, in the model's own terms and where each is read; say how the guru's rough figures differ. (b) Confirm that R applies cleanly to the nine on the household arm (410c's study was on the six; 412c parked R on the six). (c) Where wealth growth is a lever (the situations a and b are 1.1 and 2.1 points over GDP; 415c's continuous axis 0.5 to 3%) and what extending it to 6% needs. (d) The cells and the cost. Stop for the guru's approval before S2.
+2. **S2: the cells.** Wealth growth over GDP 0.5 to 6% (about 8 values) by fund return 2.5, 3.5, 4.74, 5.5% (and the fund-free cell r = GDP growth); R at 0, 5, 10, 25, 50, 75%; paces x 10, 34, 70; the proactive council (lag 1); the pension lien at its default (on); three seeds, 1,000 paths. A coarse pass first (two seeds, 500 paths), then refined where the boundary lies.
+3. **S3: the run** (Actions; `[dry]` then `[run]`), predictions written first (the 392c pattern).
+4. **S4: the report.** For each cell: breach, years to six and nine, the share of D the take covers, and the fund as a multiple of GDP; the required growth from the identity beside the growth the cell has; the **viable boundary** on the growth by return grid (the growth needed at each return); for R, whether the WDT alone is sustainable, the share of D covered, and the implied annual spending-growth gap over 50 and 100 years, (1 - R) = (1 - s) to the power of the years. Say whether the six are self-funding at plausible growth and whether the nine are not, and cite a source for the growth considered plausible (long-run real returns and household wealth growth; do not use memory).
+
+## Touches
+`results/carries-the-nine/` (new: driver, report, tables, workflow `435c carries the nine`); no model change unless S1 finds R needs one (then stop and ask).
+
+## Stages and session budget
+- S1: definitions and check. Checkpoint: pushed; the guru approves before S2.
+- S2 and S3: the cells and the run. Checkpoint: pushed.
+- S4: the report. Checkpoint: pushed.
+Stages are the order of work, not session limits; each stage ends with a push.
+
+## Inputs and early check (build stages)
+The state of `main` after 427c. Early check: 427c's lien-on base cell reproduces with R 0 and the standard growth and return; stop and ask on any difference.
+
+## Acceptance criteria
+The viable boundary on growth by return is found or its absence explained; the identity's required growth is reported beside every cell; R to 75% is reported with the implied growth gap; the guru's rough figures are replaced by the model's own; every external figure is cited; no policy is chosen.
+
+## Checks to run
+The driver's test, `check_agent_docs.py`, `build_lane_plan.py --check`, `test_budget.py` on the pull request; the run on Actions.
+
+## Out of scope
+Judging whether a spending path or a growth rate is achievable; changing a default; the fund rule (436c); political and practical implementation.
+
+## Open questions
+None.
+
+## Implementation notes
+Progress and change reports: `project/progress/435c.md`.
