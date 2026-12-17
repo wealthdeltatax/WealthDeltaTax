@@ -12,7 +12,7 @@ The sibling `parameter-provenance.csv` has the same rows with the full source te
 
 Parameter files covered (the brief named `WDT_Params.toml`, which no longer exists; these are what the model reads now):
 1. `data/input-register/inputs.json`: the input register, one row per input (375).
-2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (87); the `*_note` fields and `pack_mappings` are text and mappings, not values.
+2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (88); the `*_note` fields and `pack_mappings` are text and mappings, not values.
 3. `data/country-packs/GBR/`: the country pack's data files, one row per file, with the manifest's source, date and licence (11 files). The numbers inside the CSVs are published data; they are not listed one by one.
 **Not covered:** numbers fixed in code (tolerances, phase counts, the `N_PHASE` 10, solver bounds) are in `model-specs/assumptions-ledger.md` where they scale or normalise something, and are otherwise not inventoried; `results/headline/` holds a driver, no parameter file; `model-specs/hand-picked-point-draft.md` is a draft of a point, not an input file.
 
@@ -32,15 +32,15 @@ Because "assumption" takes every (J) row, a (J) row that rests on a dataset (for
 | Kind | Rows | data | literature | assumption | not evidenced |
 |---|---|---|---|---|---|
 | register inputs | 375 | 132 | 75 | 156 | 12 |
-| levers | 87 | 0 | 0 | 29 | 58 |
+| levers | 88 | 0 | 0 | 29 | 59 |
 | pack files | 11 | 10 | 0 | 0 | 1 |
-| all | 473 | 142 | 75 | 185 | 71 |
+| all | 474 | 142 | 75 | 185 | 72 |
 
 Of the 375 register inputs, 78 cite no source: 66 are marked (J) (judgement, "assumption") and 12 are "not evidenced". 21 register rows have no single central value (text or list rows); their value cell is empty.
 
 ## The rows with no source (394c)
 
-127 rows cite no source. Each has a tag from the register's own text: **J** (judgement, with the register's stated reason), **refers to** (the row cites another row's sources), **computed in the register**, **repo document or note only** (no source id), a **lever with no register row**, or a **pack file the manifest does not name**. A row that rests on a repo note and could take a source id has a one-line research question.
+128 rows cite no source. Each has a tag from the register's own text: **J** (judgement, with the register's stated reason), **refers to** (the row cites another row's sources), **computed in the register**, **repo document or note only** (no source id), a **lever with no register row**, or a **pack file the manifest does not name**. A row that rests on a repo note and could take a source id has a one-line research question.
 
 | Row | Kind | Status | Tag | Research question |
 |---|---|---|---|---|
@@ -157,6 +157,7 @@ Of the 375 register inputs, 78 cite no source: 66 are marked (J) (judgement, "as
 | levers.gate_years | lever | not evidenced | lever with no register row |  |
 | levers.levy_phase_lines | lever | not evidenced | lever with no register row |  |
 | levers.levy_top_up | lever | not evidenced | lever with no register row |  |
+| levers.lien_netting | lever | not evidenced | lever with no register row |  |
 | levers.pension_gain_lien | lever | not evidenced | lever with no register row |  |
 | levers.rate_control | lever | not evidenced | lever with no register row |  |
 | levers.repay_rate_pct | lever | not evidenced | lever with no register row |  |
@@ -176,7 +177,7 @@ Of the 375 register inputs, 78 cite no source: 66 are marked (J) (judgement, "as
 
 Ranked by how far the failure axes move across the row's own range, **from the reads that already exist**; no run was made for this section. A ranking within one read is an order, not a value: the reads sit on different bases (311c on the pre-389c pack at the old pace, run 8 on the 31.46% pack, 385c on 3,000 paths), and the rerun of run 8 on the rebased pack (389c) moves its numbers by about a point. Effect levers have no range of their own (assumed, default 0), so their move is read at the largest size 311c ran. The summary counts above are regenerated with the table; OA-20261212-14 found the old hand-kept counts stale.
 
-71 not-evidenced rows: 20 ranked from an existing read, 8 read as not moving the axes, 43 unranked with the cheapest run that would rank them.
+72 not-evidenced rows: 20 ranked from an existing read, 8 read as not moving the axes, 44 unranked with the cheapest run that would rank them.
 
 ### Ranked (largest move of political failure first; moves not in percentage points come after the ones that are)
 
@@ -247,7 +248,8 @@ Ranked by how far the failure axes move across the row's own range, **from the r
 | levers.gate_tolerance | 431c: a labelled architecture switch, off by default; to be run in 431c S3 | model-specs/refund-architecture.md |
 | levers.gate_years | 431c: a labelled architecture switch, off by default; to be run in 431c S3 | model-specs/refund-architecture.md |
 | levers.levy_phase_lines | 411c held it at corporation tax and business rates; no read varies it | 411c cells with the lines set to corporation tax alone and to business rates alone, a and b: 4 cells of 1000 paths, about 4 weight |
-| levers.pension_gain_lien | 425c: a labelled switch, off by default until the author rules; its effect on the fund and the failure axes is measured in results/pension-lien/ (not yet a ranked move); not evidenced | 425c S3 cells: results/pension-lien/ |
+| levers.lien_netting | 433c: a labelled arm, net by default (a council decision, author 2026-12-16); gross collects the lien but the assessment reads the gross pension (an upper bound on receipts); reported for both settings in results/pension-lien-default/; not evidenced | 433c: results/pension-lien-default/ |
+| levers.pension_gain_lien | 425c, 433c: a labelled switch, on by default since 433c (author ruling 2026-12-16; off is 421c's world); the lien is netted from the pension, so the assessed tax of a unit-free line falls (results/pension-lien-default/); not evidenced | 425c S3 cells: results/pension-lien/; 433c: results/pension-lien-default/ |
 | levers.rate_control | 399c built it; its study (results/multi-instrument-council) reads the council with the rate multiplier as a scenario, not a move of one lever; no single pp quoted | results/multi-instrument-council/report.md |
 | levers.repay_rate_pct | 431c: a labelled architecture switch, off by default; to be run in 431c S3 | model-specs/refund-architecture.md |
 | levers.repay_share | 431c: a labelled architecture switch, off by default; to be run in 431c S3 | model-specs/refund-architecture.md |
@@ -800,7 +802,8 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.gate_years |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.levy_phase_lines |  | ["corporation_tax", "business_rates"] |  |  |  |  |  | not evidenced |  |  |
 | levers.levy_top_up |  | off |  |  |  |  |  | not evidenced |  |  |
-| levers.pension_gain_lien |  | off |  |  |  |  |  | not evidenced |  |  |
+| levers.lien_netting |  | net |  |  |  |  |  | not evidenced |  |  |
+| levers.pension_gain_lien |  | on |  |  |  |  |  | not evidenced |  |  |
 | levers.rate_control |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.repay_rate_pct |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.repay_share |  | off |  |  |  |  |  | not evidenced |  |  |

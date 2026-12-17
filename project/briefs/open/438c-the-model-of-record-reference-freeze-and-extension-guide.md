@@ -1,0 +1,51 @@
+# 438: The model of record: reference, freeze and extension guide
+
+- **Status:** hold; assigned to agent 6 (author, 2026-12-17); waits for the audits (416r, 417c, 418c) after 437w
+- **Agent:** 6
+- **Needs:** 437w, 416r, 417c, 418c
+- **Length:** 3
+- **Asks:** none
+- **Author/date:** K. Ogata with the guru, 2026-12-17
+- **Depends on:** 437w; 416r; 417c; 418c; 427c
+- **Read:** `model-specs/architecture.md`, `lever-register.md`, `limitations.md`, `assumptions-ledger.md`, `parameter-provenance.md`; `results/pre-run-10/report.md` (427c, its switch table); `project/agents/agent-code.md`; the audits' reports
+
+## Goal
+The author wants a fully comprehensive model so future work can be built on it. This brief makes the model a **model of record**: one reference a new agent or paper can build on without re-deriving anything, frozen at a tagged state with reproducible reference runs. Most of the pieces exist scattered (architecture, lever register, limitations, ledger, provenance, the switch table of 427c); this brief gathers them, closes what the audits found, and freezes. Coverage gaps are a separate brief (439r and its rulings), not this.
+
+## Decisions (author, 2026-12-17)
+Comprehensive means both a reference and coverage; this is the reference part. It follows the audits and the feasibility statement.
+
+## Design
+1. **The model book** (`model-specs/model-book.md`): what the model is (the household arm, the council, the fund and its rules, the replacement, the pack); a table of every lever with its default, range, evidence kind, the brief that added it and where it is read; the situations and what they stand for; the output records and what each field means; the assumptions and the limits (from the ledger and `limitations.md`); where each result lives and on which base. Short pages with links, not a copy of the specs.
+2. **The reference runs and pins**: a small stored set of reference cells (the neutral cell, the headline cell, the lien-on base, one cell of each rule) with their expected outputs and tolerances, a one-command check that reproduces them (`project/tools/` or the workflow), and the pins refreshed on `main`.
+3. **The audit findings closed**: every finding of 416r, 417c, 418c either fixed (code, doc or ledger), or listed with a reason and an owner. Dead code and unread keys removed.
+4. **The extension guide**: how to add a lever (the 407c checklist), a run, a study, and a result record; the naming, budgets, smoke and tripwire rules; the traps found along the way (`agent-code.md` and the friction archive, summarised).
+5. **The freeze**: tag the state of `main` (`model-of-record-1` or the author's name), record the tag, the pack vintage and the reference run ids in `project/STATUS.md` and the book; say how a later change updates the record.
+
+## Touches
+`model-specs/model-book.md` (new); `project/tools/` and a workflow for the reference check; `lever-register.md`, `limitations.md`, `architecture.md` as the audits require; `project/STATUS.md`; a git tag (by the guru, after the pull request merges).
+
+## Stages and session budget
+- S1: the model book (drafted from the existing files). Checkpoint: pushed.
+- S2: the audit findings closed and the dead code removed. Checkpoint: pull request green.
+- S3: the reference runs, the check and the extension guide. Checkpoint: pull request green.
+- S4: the freeze (the guru tags). Checkpoint: tag recorded.
+Stages are the order of work, not session limits; each stage ends with a push.
+
+## Inputs and early check (build stages)
+The state of `main` after the audits. Early check: 427c's base reproduces; stop and ask on any difference.
+
+## Acceptance criteria
+A new agent can find any lever's default, meaning and evidence in the book without reading the code; the reference check reproduces the stored cells within tolerance in one command; every audit finding is closed or owned; the tag and its pack vintage are recorded; no default or result changes unless the author says so.
+
+## Checks to run
+The full `standard-checks`; the reference check; `check_agent_docs.py`; `build_lane_plan.py --check`.
+
+## Out of scope
+New model coverage (439r); changing a default or a result; papers; political and practical implementation.
+
+## Open questions
+The name of the tag (the author).
+
+## Implementation notes
+Progress and change reports: `project/progress/438c.md`.

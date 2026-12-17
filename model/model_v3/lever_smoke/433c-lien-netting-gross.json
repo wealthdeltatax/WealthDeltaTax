@@ -1,0 +1,14 @@
+{
+ "brief": "433c",
+ "name": "lien netting gross (pension gain lien on, the default)",
+ "args": [
+  "--lever",
+  "lien_netting=gross",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}
