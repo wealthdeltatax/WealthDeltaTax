@@ -1,0 +1,54 @@
+# 431c S3: the refund and replacement arms (results/architecture/). A study run, not a check: [dry] in the head commit message of a push to the branch runs the smoke size only; [run] runs it and then, if it passes, the four parts and the merge. Or dispatch.
+name: 431c architecture
+run-name: 431c ${{ inputs.by || 'code' }} architecture ${{ (inputs.smoke || contains(github.event.head_commit.message, '[dry]')) && 'dry' || 'run' }}
+on:
+  push:
+    branches: ['code/431-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      smoke: {description: 'Smoke size only (the dry run)', type: boolean, default: false}
+concurrency:
+  group: study-431c-${{ github.ref }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  dry:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[dry]') || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 431c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/architecture/run.py --smoke --workers {nproc} --out out
+      tables: results/architecture/tables.py out
+      out_dir: out
+      artifact: architecture-dry
+      timeout: 60
+      print: runs.csv
+  part:
+    needs: dry
+    if: (github.event_name == 'workflow_dispatch' && !inputs.smoke) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[run]'))
+    strategy:
+      fail-fast: false
+      matrix: {part: [0, 1, 2, 3]}
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 431c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/architecture/run.py --parts 4 --part ${{ matrix.part }} --workers {nproc} --out out
+      out_dir: out
+      artifact: architecture-part-${{ matrix.part }}
+      timeout: 180
+  merge:
+    needs: part
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 431c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/architecture/run.py --merge fetched --out out
+      tables: results/architecture/tables.py out
+      out_dir: out
+      artifact: architecture-results
+      fetch_pattern: architecture-part-*
+      timeout: 30
+      print: meta.json runs.csv
+      print_max_kb: 4000
