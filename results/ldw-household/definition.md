@@ -75,22 +75,24 @@ The rate is `min(scale x shape(W), cap)`, with W wealth per adult over the index
 ## 3. Wealth and income
 
 ### 3.1 What ONS publishes
-Joint tables exist. I could not open the spreadsheets: this session's network does not allow the ONS host, and the fetch tool could not read the files.
+Joint tables exist at quintile level. **The author attached ONS ad hoc 15140 (2026-12-17), after S1 was first written**: it is in `data/uk-wealth-tables/434c/`.
 
 | Source | Content | Released | Read |
 |---|---|---|---|
-| [ONS ad hoc 15140](https://cy.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/incomeandwealth/adhocs/15140analysisofhouseholdswithlowincomeandhighwealthwithbreakdownsbycharacteristicapril2018tomarch2020greatbritain) | households by net equivalised income quintile and total wealth quintile, GB, April 2018 to March 2020 | 13 October 2022 | page description only |
+| [ONS ad hoc 15140](https://cy.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/incomeandwealth/adhocs/15140analysisofhouseholdswithlowincomeandhighwealthwithbreakdownsbycharacteristicapril2018tomarch2020greatbritain) | households by net equivalised income quintile and total wealth quintile, GB, April 2018 to March 2020, 5 x 5 counts | 13 October 2022 | **in the repo** |
 | [ONS ad hoc 12301](https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/incomeandwealth/adhocs/12301householdwealthbyquintileandbyhouseholdgrossincomequintilegreatbritainapril2016tomarch2018) | wealth quintile by gross income quintile, GB, April 2016 to March 2018 | 1 October 2020 | page description only |
-| [Wealth in Great Britain 2012 to 2014, chapter 7](https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/incomeandwealth/compendium/wealthingreatbritainwave4/2012to2014/chapter7extendedanalyseswealthingreatbritain2012to2014), Figure 7.5 | **50% of top income quintile households were in the top wealth quintile; 42% of bottom income quintile households were in the bottom wealth quintile** (GB, July 2012 to June 2014, equivalised income) | 18 December 2015 | text figures, through the fetch tool |
+| [Wealth in Great Britain 2012 to 2014, chapter 7](https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/incomeandwealth/compendium/wealthingreatbritainwave4/2012to2014/chapter7extendedanalyseswealthingreatbritain2012to2014), Figure 7.5 | 50% of top income quintile households in the top wealth quintile; 42% of bottom in bottom | 18 December 2015 | text figures |
 
-What they cannot give: quintiles, not the deciles and 14 lines used here; nothing inside the top wealth quintile; Great Britain, not the UK; survey data that under-covers the very top. `lever-register.md` says no joint table is published; that is not right for quintiles, and I have not changed it.
+From 15140's Table 1a: **48.9% of top income quintile households are in the top wealth quintile** and 39.6% of bottom income quintile households in the bottom one; 5.1% of bottom income households are in the top wealth quintile and 3.3% of top income households in the bottom one.
 
-**The author can improve this:** attaching the 15140 spreadsheet (`wgadhoc2022.xlsx`) would let S2 use the published 5 x 5 table as a further arm.
+What it cannot give: the deciles and 14 lines used here; anything inside a quintile, and so nothing about the top of wealth; Northern Ireland; the very top, which the survey under-covers.
 
 ### 3.2 The arm
 - **Independence (rank correlation 0)** is 430c's case and stays the reference.
 - **Correlated:** households are re-weighted across (wealth line, income decile) cells by a Gaussian copula. Marginals are unchanged, so the nine's total saving is unchanged.
-- Under this copula (my assumption, computed, not fitted to data) the share of top income quintile households in the top wealth quintile is 34% at 0.3, 45% at 0.5, 51% at 0.6 and 76% at 0.9, against 20% under independence. The 2012 to 2014 figures (50% and 42%) sit near 0.5 to 0.6. So I add 0.5 to the brief's list. The copula is symmetric and cannot give both figures at once.
+- Under this copula (my assumption) the share of top income quintile households in the top wealth quintile is 34% at 0.3, 45% at 0.5, 51% at 0.6 and 76% at 0.9, against 20% under independence. The copula is symmetric, so it cannot give both tails of the data (48.9% top, 39.6% bottom).
+- A least-squares fit of the copula to 15140's 25 cells gives rank correlation **0.49** (largest cell error 1.0 point of all households). 0.5 is the listed value nearest the data.
+- **The published table as an arm** (G4): its 25 cells are the joint weights of (wealth quintile, income quintile). Within a cell, wealth lines and income deciles are taken as independent (an assumption: the table says nothing inside a quintile). The lines and deciles are cut at the quintile boundaries by household weight, so both marginals are unchanged.
 - **A limit to state:** in the walk a wealth line's income (I-D9, by wealth band) sets its saving, which is part of the taxed change. The re-weighting moves which decile's saving a line's households receive, not their income or their bill. A consistent version would walk 14 x 10 cells with each decile's income. Not proposed.
 
 ## 4. What will not reproduce 430c
