@@ -1,6 +1,6 @@
 # 427c pre-run-10 report
 
-Tree: `origin/main` at c2eafec7 (433c merged, lien on by default), plus only the files of this branch (`results/pre-run-10/`, one workflow, the progress file); no model file changed. Stage S1 (items 1 and 2, read only) done; S2 (items 3 and 4) below; S3 not yet done.
+Tree: `origin/main` at c2eafec7 (433c merged, lien on by default), plus only the files of this branch (`results/pre-run-10/`, one workflow, the progress file); no model file changed. Stage S1 (items 1 and 2, read only) done; S2 (items 3 and 4), S3 (items 5 and 6) below.
 
 ## S1 item 1: the base reproduces itself: PASS
 - **Neutral counts and the 423c cells, lien off** (run 50037842650, the 433c S4 driver re-run on main): a breach 15.1%, a neutral 212 and 2, b breach 0.5%, b neutral 184 and 0; wanted the same; `early_ok` true, no failed job.
@@ -31,3 +31,43 @@ Tree: `origin/main` at c2eafec7 (433c merged, lien on by default), plus only the
 
 ## S2 item 4: the switch table: DONE
 `results/pre-run-10/switches.md`: every switch run 10 reads, its default, what run 9's BASE set, the brief that added it and what a cell means. It does not yet include 428c's declaration switch or 434c (neither merged); the run 10 setting of each stays with 415c.
+
+## Item 6: the CGT basis identity and a trace of the kernel (OA-20261216-03)
+I did not do this item in S1 and S2 (I missed it in the brief; the user's later messages did not name it). Done in S3.
+
+**(a) The identity, tested** (`results/pre-run-10/basis_identity.py`, `tests/project/test_basis_identity.py`, 12 tests, deterministic). For the rule the model's comparators use (cash reinvested in the same holding): sold phi Wg of value and phi B of basis, tax T = par x phi x max(Wg - B, 0), reinvested phi Wg - T, closing basis (1 - phi) B + phi Wg - T, closing value Wg - T. It reconciles for phi in {0, 0.25, 0.5, 1} (opening basis less basis sold plus net proceeds reinvested; and the gain left after tax is exactly the unsold share of the gain, (1 - phi) (Wg - B)).
+The welfare scripts' `uplift` (`results/welfare-extension/ext.py`, line 42) writes (1 - phi) B + phi (Wg - T): the same at phi 0 and 1 and higher by (1 - phi) T between, so it taxes less later. In one step (B 60, Wg 100, par 0.2): closing basis 68.0 against 69.5 at phi 0.25 and 76.0 against 78.0 at phi 0.5. Over 50 years and 2,000 paths (one illustrative draw, mean 4%, sd 12%, par 0.2) the welfare form collects 8.2% less tax at phi 0.25 (0.8665 against 0.9434) and 5.0% less at phi 0.5, and leaves terminal wealth 3.7% and 3.3% higher; at phi 0 and 1 the two agree. **The fault is real and reported, not fixed** (the old papers are not updated); `basis_identity.txt` holds the printed table. The test fails if the welfare form were corrected, so it names the fault as a standing fact.
+
+**(b) The trace of `model/model_v3`**: every place that updates a basis after a sale or a partial realisation. The kernel has no partial realisation: the WDT taxes the change in declared wealth since the last assessment and rebases the whole holding every year, so phi is 1 by construction (both forms of the identity agree at phi 1). Pass means "matches the reinvested-net-proceeds convention, or another convention the code states and keeps".
+
+| place | identity it implements | result |
+|---|---|---|
+| `kernel.rebase` after `assess` (routes A, B sale, C in kind) | Wp = f x dd: the declared value of the units kept after the tax is paid in units; closing basis = Wg - T | pass, tested (A, B sale, C) |
+| B in `lien` mode | units kept, the tax added to the deferred balance LB; the base is the declared value net of LB (`LBp`), so closing basis = Wg - T | pass, tested |
+| B in `income` mode | the tax paid from external income, no unit sold: closing basis = Wg (the tax comes from outside the holding) | pass under that stated convention, tested |
+| `verify_C` (C to Cv) | basis moves pro rata with the units (lam x Wp), no sale, no tax; with `verify_down = reset` the write-down credit for the price excess is denied (`adj`) | pass: pro rata, and a stated rule that is not the reinvestment rule |
+| `step_year` Route D reset, `settle_D`, `step_death` (death auction, heir) | after a sale the base is rebased to f x dd; the heir is taxed from a zero base and rebased after the tax (no carry-over of the dead holder's basis) | pass by reading the code; not separately tested |
+| `arm.py` 133 and 261 (the household arm's opening and lien-settlement price rescale) | V, dd, Wp and ppu all times the factor f: a pro-rata sale whose proceeds pay the liability, so the unsold basis is (1 - phi) B and its value (1 - phi) Wg | pass under that convention (proceeds paid out, none reinvested); not tested |
+| `assess` with `pg_lien` and the pension (`pen`, `penp`; 425c, 433c) | the pension gain is in W_new and W_prev; `penp` = `pen` after settlement; the lien is a deferred balance, not a basis | pass (a liability, not a sale) |
+| `support.lockin` (M14) | switching realises the whole embedded gain (phi 1): x = 1 - rate x emb is both what is reinvested and its new basis | pass, tested against the identity at phi 1 |
+| `support.system_run` comparator `income_tax_gains` (M13) | the tax is rate x the year's gain, the next wealth is grown less tax: a holding rebased every year (phi 1) | pass (phi 1) |
+| `burden.m12` (OH1c) | the unrealised stock U: U + gain less a realised share of wealth capped by U; there is no tax in the free path and no reinvestment, and the realisation is a share of wealth taken from gains first, not a pro-rata share of the gain | not the reinvested-net-proceeds rule, but its own stated one ("a share of gain-bearing wealth, capped by the stock"); no failure; flagged for the author: if the intended rule is pro rata, M12's deferral uplift reads high |
+
+No place fails. Nothing in the main model has the welfare scripts' fault. The one flag is `burden.m12`'s realisation convention, a modelling choice and not a basis defect.
+
+## Item 5: the run 10 plan sized
+Basis: `results/pre-run-10/cost.json` (run 50052714465, commit 742f3a2c, 25 cells, 1,000 paths, 300 years, one seed, the lien on, four cells at a time on a 4-core runner), `plan.py` and `plan.md`. 415c has changed three times while this brief ran (the growth axis to 6% with a fund-free cell, the GDP-form fund cap as an arm, R to 75%); the plan counts the text as of `main` 3fe627fe.
+
+- **Cost.** A cell-seed takes 51 to 54 s (four at a time, so 13 s of wall each) in every cell kind except one: the proactive council, the two-phase council (409c), the fund cap, the threshold descent and the unreactive point cell are all 51 to 54 s. **The lien costs nothing measurable** (53.6 s on, 53.7 s off, same cell). The one exception: **the controlled threshold (386c) takes 359 to 1,180 s** a cell-seed (median 827) and 3.5 to 4.5 GB; 415c names the threshold index (424c), not the controlled threshold, so it is not in the count.
+- **Memory.** 1.7 GB a worker (peak resident, an upper bound: the forked worker carries the parent); four workers about 7 GB, against 16 GB on the runner (the size is the standard runner's; not checked here). A controlled threshold, if added, needs two workers a part.
+- **The grid as I count it** (`plan.md`, 15 rows; each row is cells x seeds x paths and can be changed): **2,730 cell-seeds, 10.0 hours of wall over four parts**, about 2.5 hours a part, against the 350-minute limit (**2.3 times under**) and 43% of the four parts' 23.3 hours of capacity. Run 9 was 2,239 weight and about 3.5 hours a part; run 10 is larger but each cell is cheaper.
+- **The big rows**: the run 9 style grid cases (800 cell-seeds at 10,000 paths, 29%), the growth by return 2-D grid (504, 18%), the 431c gate arm (324, 12%).
+- **Cases to drop or merge** (none is needed for the limits; these are the options if the guru adds more): (1) thin the growth by return grid to a coarse pass (two seeds, 500 paths, 168 cell-seed equivalents) and refine near the boundary, as the two-phase sweep does: saves 336; (2) the R = 0 arm is the reference arm: counted twice, saves 30 (kept so the arm stands alone); (3) the fund cap on five paces instead of ten: saves 90; (4) the gate's `step` and `completion` commitments and the three architectures are one arm already (431c found them nearly equal); (5) the grid cases' 10,000 paths at the paces beyond x 70 could fall to 3,000: saves 160.
+- **What is not measured**: the 431c gate and ring-fence cells are priced as a council cell (they add a step to the year loop, not a new loop; 431c recorded no wall time); the household arm, which 415c asks R to be checked on, is slower than the legacy cells I timed and is not measured here. Both are the first thing run 10's own `[dry]` (415c S2) must time at one part's size; I could not run that part-sized dry run here because run 10's driver does not exist yet (415c S1 writes it).
+- **Storage of the per-path council record (408c)**: the council level array is 300 years by 1,000 paths; as int8 and compressed it is 1 to 35 kB a cell-seed (0 to 22 level changes a path, measured on the two-phase cells), and 300 kB uncompressed. With the final schedule's parameters (about 16 kB a cell-seed at four float32 a path) a cell-seed needs under 60 kB; **2,730 cell-seeds are under 0.2 GB, 0.05 GB typical**: store it per cell-seed in one compressed file a part, not per path. The schedule parameters and the non-council cells (no level array) were not measured; the estimate is from the array sizes.
+
+## The state of main
+`origin/main` at 3fe627fe (the three later 415c edits only). 428c and 434c were not merged at the last check; if either merges before run 10, rerun `switches.md`.
+
+## ready for run 10: yes, from 427c's side, with three conditions
+Items 1 and 2 pass with no difference (the base reproduces to 1e-9, pins fresh); items 3 and 4 are done; the kernel's basis handling passes (item 6; the welfare scripts' fault is real and kept out of the model); the plan fits the limits 2.3 times under with 1.7 GB a worker. The conditions are not 427c's to meet: (1) the guru approves the grid (counts are mine, rows above); (2) the household arm's cost and the gate cells' cost are timed in run 10's own `[dry]`; (3) rerun the switch table if 428c or 434c merge first.
