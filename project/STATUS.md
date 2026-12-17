@@ -25,6 +25,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-17: 433c retired (PR 248): the pension-gain lien is on by default; `lien_netting` net or gross is a council arm; receipts +32%, breach moves at most 2 points.
 - 2026-12-17: 431c retired (PR 246: three fund architectures compared; the gate, not the architecture, decides; the fund stays 4 to 16 x GDP at year 100). 433c S2 and S3 in draft PR 248.
 - 2026-12-16: 426c retired (PRs 242, 247: the fund-size rule fails the replacement promise at every commitment basis; architecture is 431c). PRs 244 and 245 (429c, 430c) retired earlier today; 433c, 431c and 428c underway.
 - 2026-12-16: 414w retired (PR 243, findings digest refreshed). 426c S1+S2 merged (PR 242: fund-size rule; S3 sweep with agent 6 continues).
