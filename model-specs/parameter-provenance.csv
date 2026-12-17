@@ -434,6 +434,7 @@ levers.debt_paydown_fund,lever,,moved,,,,,,,not evidenced,,,no row in lever-regi
 levers.debt_paydown_share,lever,,0,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
 levers.debt_real_rate_pct,lever,,1.75,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
 levers.debt_stock_gdp_pct,lever,,85.2,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
+levers.declaration,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
 levers.fund_base_elasticity,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
 levers.fund_base_gdp,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
 levers.fund_base_growth,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
