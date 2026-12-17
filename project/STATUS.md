@@ -14,7 +14,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 3 | 428c (The tolerant zone and the government's rev…) |  |
 | Agent 4 | 434c (The majority block rebuilt on the househol…) |  |
 | Agent 5 | free |  |
-| Agent 6 | free |  |
+| Agent 6 | 427c (The base and the pins before run 10) |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
