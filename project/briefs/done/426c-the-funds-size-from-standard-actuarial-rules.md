@@ -1,6 +1,6 @@
 # 426: The fund's size from standard actuarial and solvency rules
 
-- **Status:** underway; agent 6, Automated mode; PR 242 (S1, S2) open; S3 waits for 425c (merged 2026-12-16, so it may start)
+- **Status:** done; PRs 242 and 247 merged and retired 2026-12-16 (S1, S2, S3 and the amended S3; the architecture question is 431c)
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3

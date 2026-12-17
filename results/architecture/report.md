@@ -99,5 +99,5 @@ Tolerance (14 cells): 0.75 delays the six to 51 years at x 34 and 41 at x 70, fr
 - The return is 4.74% on average at any fund size. 413c's share effect is off; with it the large funds would earn less.
 - The arms share their refund claims. If real claims were far larger or more bunched than the model's, the architectures could separate; this study cannot show it.
 - The ring-fence's stress is read from the run's own paths (foresight). The gate is a test rule, not an actuarial valuation. Backstop credibility is not tested.
-- The 426c reference is the rule on `main`; its amended basis was not merged when this ran.
+- The 426c reference is the rule as built (`commit_basis=as_built`); 426c's other two bases, merged after this run, fail the replacement promise too (its report).
 - The `current` setting is not the arms minus the gate only: it has a backstop and no ring-fence. C differs from it by the gate and by having no backstop.

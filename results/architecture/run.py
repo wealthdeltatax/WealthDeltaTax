@@ -23,7 +23,7 @@ ARMS = dict(A=dict(ringfence='on', sustain_gate='on'),
             B=dict(ringfence='on', sustain_gate='on', promise_regime='backstop', repay_share=0.5, repay_rate_pct=1.75),
             B0=dict(ringfence='on', sustain_gate='on', promise_regime='backstop', repay_share=0.0),
             C=dict(sustain_gate='on'))
-RULE426 = dict(fund_size_rule='on', fund_size_confidence=20, fund_size_horizon=1, commit_share=0.5)
+RULE426 = dict(fund_size_rule='on', fund_size_confidence=20, fund_size_horizon=1, commit_share=0.5, commit_basis='as_built')
 
 
 def settings():

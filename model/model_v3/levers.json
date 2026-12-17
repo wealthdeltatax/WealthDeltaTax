@@ -8,6 +8,7 @@
     "threshold_ratio": [0.25, 0.5, 1.0]
   },
   "cap_release": "replace",
+  "commit_basis": "off",
   "commit_share": "off",
   "corporate_levy": "constant",
   "corporate_levy_note": "Brief 284c, model-specs/corporate-levy.md. constant (default): M1b is I-D7a % of GDP in every year of every path, as before. credited: M1b is the part of tau_0 times the positive market-cap gain that is held outside the UK household base (I-D7e, I-D7f), nothing in a loss year; the part inside is a credit against the households' own WDT. tranche (293c): M1b is the foreign holders' final charges, f (a tau_f + (1 - a) tau_h) times the positive market-cap gain, with the native share n credited at tau_0 (I-D7g to I-D7j, I-D7e; model-specs/corporate-levy.md). Switching the default waits for the author's reading of 285c and 293c.",
@@ -52,7 +53,7 @@
   "fund_size_confidence": "off",
   "fund_size_horizon": "off",
   "fund_size_rule": "off",
-  "fund_size_rule_note": "Brief 426c, model-specs/fund-size-rule.md, core/fund_size.py. fund_size_rule off (default: every number as before) or on: L is held at the target T less S, and L above it is released the way fund_cap releases it (cap_release; replace by default, rebate shown), with the same gates. T = (a + b + shock + commit_share x d) / (1 - lam): a accrued refund provisions, b 12-month liquidity, the joint-stress capital (the 1-in-n refund-claims shock and the 1-in-n fund loss lam over the horizon, from the paths' own draws) and d the replacement commitment valued as a perpetuity. fund_size_confidence n (a 1-in-n event, above 1; 20 when not set), fund_size_horizon whole years from 1 (1), commit_share 0 to 1 (0.5). Not together with fund_cap or fund_cap_gdp.",
+  "fund_size_rule_note": "Brief 426c, model-specs/fund-size-rule.md, core/fund_size.py. fund_size_rule off (default: every number as before) or on: L is held at the target T less S, and L above it is released the way fund_cap releases it (cap_release; replace by default, rebate shown), with the same gates. T = (a + b + shock + commit_share x d) / (1 - lam): a accrued refund provisions, b 12-month liquidity, the joint-stress capital (the 1-in-n refund-claims shock and the 1-in-n fund loss lam over the horizon, from the paths' own draws) and d the replacement commitment valued as a perpetuity. fund_size_confidence n (a 1-in-n event, above 1; 20 when not set), fund_size_horizon whole years from 1 (1), commit_share 0 to 1 (0.5). Not together with fund_cap or fund_cap_gdp. commit_basis (required when the rule is on, no default; both are arms): full counts the replacement commitment of the whole planned schedule from launch (d of every tax at its original size); incremental counts the revenue replaced so far and keeps the next planned step's commitment out of the release; as_built is the first reading (the revenue replaced so far, no guard), kept to explain the first S3.",
   "gate_commitment": "off",
   "gate_commitment_note": "431c: what sustain_gate tests: 'off' is 'step' (D + Delta a year) or 'completion' (every planned tax at full size)",
   "gate_retention": "off",

@@ -136,6 +136,10 @@ class Replacement:
                 el[i], taken = el[i] & ~taken, taken | el[i]
         return el
 
+    def full_demand(self, t):
+        """426c: (P,) the revenue replaced once the whole planned schedule is done: every tax at its original size."""
+        return rsum(self._base(t))
+
     def _ordered(self, pace):
         return self.spec['order'] == 'ascending' and self.spec['pace'] == pace
 

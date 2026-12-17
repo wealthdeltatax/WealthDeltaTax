@@ -196,13 +196,13 @@ core/council.py                145    230
 core/effects.py                160    150
 core/flow_rule.py              45    110
 core/fund_design.py            250    200
-core/fund_size.py               75     90
+core/fund_size.py               90     90
 core/household.py             120    150
 core/kernel.py                 660    450
 core/levy.py                    160    160
 core/pack.py                   360    300
 core/pension_lien.py            80     95
-core/replacement.py            365    250
+core/replacement.py            370    250
 core/returns.py                260    220
 core/revenue.py                550    350
 core/schedule.py               170    120

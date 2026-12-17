@@ -3,7 +3,7 @@ import numpy as np
 
 from model_v3.core import waterfall as wf
 
-ON = dict(cpl=dict(), own_A=True, d={}, lb=None, rsz=dict(base=1.0, floor=0.0, q=1.0), pdn=dict(q=0.1, how='held', rate=2.0, stock=80.0), fcap=dict(multiple=1.0, use='replace', size=dict(n=20.0, h=1, share=0.5)))
+ON = dict(cpl=dict(), own_A=True, d={}, lb=None, rsz=dict(base=1.0, floor=0.0, q=1.0), pdn=dict(q=0.1, how='held', rate=2.0, stock=80.0), fcap=dict(multiple=1.0, use='replace', size=dict(n=20.0, h=1, share=0.5, basis='full')))
 ARR = dict(r=np.full((3, 4), 0.02), ref=np.ones((3, 4)), gdp=np.full((3, 4), 100.0))
 
 

@@ -10,21 +10,25 @@ The constants are not levers (426c: no new inputs); each is a simplification, st
 import numpy as np
 
 SETTLE, BUFFER, LAM_MAX, RG_MIN = 0.5, 0.25, 0.9, 0.01
+BASES = ('full', 'incremental', 'as_built')
 
 
 def setting(levers):
-    """None for `fund_size_rule` off; dict(n, h, share) for on: `fund_size_confidence` n (a 1-in-n event, above 1), `fund_size_horizon` h (whole years from 1), `commit_share` in [0, 1]. ValueError otherwise."""
+    """None for `fund_size_rule` off; dict(n, h, share, basis) for on: `fund_size_confidence` n (a 1-in-n event, above 1), `fund_size_horizon` h (whole years from 1), `commit_share` in [0, 1], `commit_basis` (426c S3, no default): `full` the commitment d of the whole planned schedule from launch, `incremental` d of the revenue replaced so far with a release that keeps the next step's commitment free, `as_built` the first reading (d of the revenue replaced so far, no guard; kept to explain the first S3). ValueError otherwise."""
     v = levers.get('fund_size_rule', 'off')
     if v not in ('off', 'on'):
         raise ValueError(f'fund_size_rule is off or on: {v!r}')
     if v == 'off':
         return None
     got = lambda k, d: d if levers.get(k, 'off') == 'off' else levers[k]                 # levers.json holds 'off' for a value not set
+    basis = levers.get('commit_basis', 'off')
+    if basis not in BASES:
+        raise ValueError(f'fund_size_rule needs commit_basis, one of {BASES} (no default; both bases are arms): {basis!r}')
     n, h, s = got('fund_size_confidence', 20), got('fund_size_horizon', 1), got('commit_share', 0.5)
     num = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool)
     if not (num(n) and n > 1 and isinstance(h, int) and not isinstance(h, bool) and h >= 1 and num(s) and 0 <= s <= 1):
         raise ValueError(f'fund_size_confidence is above 1, fund_size_horizon a whole number from 1, commit_share in [0, 1]: {n!r}, {h!r}, {s!r}')
-    return dict(n=float(n), h=int(h), share=float(s))
+    return dict(n=float(n), h=int(h), share=float(s), basis=basis)
 
 
 def stress(r, ref, gdp, n, h):
@@ -64,10 +68,12 @@ def hook(fcap, r, ref, gdp, T, P):
     rec = {k: np.zeros((T, P)) for k in ('size_a', 'size_b', 'size_c', 'size_d', 'size_T')}
 
     def year(t, y):
-        tm = terms(ref[t], y.U + y.Uo, y.cost, y.planned, y.D, np.maximum(y.rec[t] - ref[t], 0.0), G[t], lam[t], shock[t], rg[t], s['share'])
+        full = getattr(y.council, 'full_demand', None)                                       # `full`: the revenue replaced when the whole schedule is done (no council: D)
+        tm = terms(ref[t], y.U + y.Uo, y.cost, y.planned, full(t) if full and s['basis'] == 'full' else y.D, np.maximum(y.rec[t] - ref[t], 0.0), G[t], lam[t], shock[t], rg[t], s['share'])
         for k, v in zip(rec, (tm['a'], tm['b'], tm['c'], s['share'] * tm['d'], tm['T'])):
             rec[k][t] = v
-        return dict(ceil=np.maximum(tm['T'] - y.S, y.Lt))                                    # never below L*, as fund_cap (a multiple from 1)
+        keep = s['share'] * np.maximum(getattr(y.council, 'delta', 0.0), 0.0) / rg[t] if s['basis'] == 'incremental' else 0.0     # `incremental`: the next step's commitment stays in the fund
+        return dict(ceil=np.maximum(tm['T'] + keep - y.S, y.Lt))                             # never below L*, as fund_cap (a multiple from 1)
     year.name, year.at, year.out = 'fund_size', 'release', lambda: rec
     return year
 
