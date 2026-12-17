@@ -121,4 +121,46 @@ The full cross is 900 schedule-by-target cells a situation (proportional 4 caps 
 
 S4 adds, per line, the implied rate (net bill over net gain across the window, flagged above 100%), the WDT as a share of start-of-year wealth, and the collected gains base (receipts at cap 1.0 at the peak scale) against 430c's 17 to 20% of GDP.
 
-**Status: S1 pushed; waiting for the guru's approval before S2.**
+## 6. S2: the driver and the early checks (2026-12-17)
+
+`run.py` walks the lines of the headline point cell again under its own rate, with `pension_gain_lien` on, the heir at min(rate, 1.0) and the guru's rulings G1 to G8 as written. Nothing under `model/` or `results/headline/` changed.
+
+**How it does what sections 1 and 2 define**
+- **Bill:** the cash the state receives from the line (the yearly assessments, the death assessments, the lien settled), which is the ledger's `M1a`. In life is what the yearly assessment collects; the rest is at deaths. Per year over years 1 to 30, over the GDP-per-head index.
+- **The walk:** the headline cell is run once per situation and seed with every adult in scope; the driver keeps what `revenue.run_lines` was called with and walks it again. The reinvestment wrapper reads a global yield share during the walk (`headline-corrected/corr.py` `MODE`, set per situation), so the driver restores it for every walk.
+- **Solver:** 17 scales from 0.02 to 200 (15 up to the cap for the proportional shape), two more around the best, then interpolation in log scale with one confirming walk and at most one correction, on seed 1. Every seed is then walked at the solved scale.
+- **Wealth and income:** the ONS table is raked to exact quintile margins before use.
+- **Choices the rulings did not cover:** `low_logistic` keeps 430c's `tau_m` 0.7 (G5 moved the council shape only); the cell with both caps lifted is the council shape at cap 2.0, at the largest target it reaches; `proportional` incidence has its own rescale to the household bill; the path reading is made once per schedule and solved scale.
+
+**Early checks** (`run.py --checks`, 200 paths, seed 20261118; all pass)
+
+| Check | Result |
+|---|---|
+| Walking the captured lines again, under the captured rate, lien off | bit-identical |
+| The driver's receipts against the ledger's `M1a` | equal (12.13% of GDP, all adults) |
+| Heir wrapper at cap 0.9 | bit-identical with and without |
+| Heir wrapper above cap 1 (scale 20, cap 5, council shape) | acts: 12.98% of GDP with both lifted, 11.84% with the heir held |
+| Line flows at x 10 and x 34 | bit-identical |
+| Path reading against the steady walk, first 30 years | bit-identical |
+| Final wealth at first death against 428c's `measure.csv` (register, alpha 1.0), a and b | equal to 6 decimals |
+| The headline cell before and after the driver's patches | bit-identical |
+| Block arithmetic against 430c's `blocks` | equal |
+
+The lien lever changes receipts by under 0.001 points in the cell tried (11.840358 on, 11.840362 off).
+
+**First numbers (200 paths, three seeds, not the study run)**
+
+At 7.68% of GDP, against 430c's council cell (block 94.5% of households, others pay £52,750):
+
+| Shape | a: block | a: others pay | b: block | b: others pay |
+|---|---|---|---|---|
+| council, `tau_m` 0.9 | 93.4 | £44,209 | 95.3 | £62,719 |
+| council, `tau_m` 0.7 | 93.4 | £43,847 | 94.3 | £52,614 |
+| proportional | 93.4 | £20,938 | 93.4 | £20,969 |
+| low logistic | 93.4 | £22,435 | 93.4 | £22,022 |
+
+**Receipts have a peak well below the nine's 31.13% of GDP.** Among the schedules tried it is about 11 to 13% in situation a and 14 to 16% in b, so the targets 20, 25 and 31.13 are not reached, and 15.4 only in b by some shapes. These are means over 30 years on a wealth base the tax itself reduces, from the eight main-grid schedules tried (one target each) and the 430c cells; the study run covers all of them.
+
+**Cost:** one walk (200 paths, 31 years) takes 1.25 s on this 2-core machine. I estimate the full run at about 160 core-minutes, most of it the path reading (not measured as a whole). No cell needs dropping.
+
+**Status: S2 pushed; S3 (the Actions run) not started.**
