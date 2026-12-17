@@ -36,6 +36,7 @@ from dataclasses import dataclass, replace
 
 import numpy as np
 
+from model_v3.core import architecture as ar_sw
 from model_v3.core import base as bs
 from model_v3.core import burden as bd
 from model_v3.core import effects as ef
@@ -85,6 +86,7 @@ class Ctx:
     gdp_g: float
     cache: dict
     anchor: object = None               # line_anchor.setting(levers) (341c): None (the arm as before) or the anchor, a fraction a year over the index
+    arch: object = None                 # architecture.setting(levers) (431c): None (off) | the ring-fence, the gate, the backstop's recovery rule
     arm: object = 'legacy'              # 'legacy' or 'household' (arm.build: a dict names the scenario): read by core_run
     eff: object = None                  # effects.setting(levers) (311c): None, every effect lever 0
     fcap: object = None                 # waterfall.cap_setting(levers) (336c): None, no fund cap | {'multiple', 'use'}
@@ -132,6 +134,7 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
     return Ctx(pack, reg, mp, tuple(tier1), frozenset(manifest_ids), frozenset(once), {i: float(reg[i].central) for i in ids}, rv.taxes(pack, mp['x2']['lines'], mp['parts']), bill, income,
                one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {},
                anchor=la.setting(levers),
+               arch=ar_sw.setting(levers),
                eff=ef.setting(levers),
                fcap=wf.cap_setting(levers),
                fflow=fr.setting(levers),
@@ -375,6 +378,8 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None):
         raise RunnerError('fund_cap needs --fund waterfall, and cap_release replace and replace_safe need the replacement too')
     if ctx.fflow and ('waterfall' not in kw or 'repl' not in kw):
         raise RunnerError('flow_cap needs --fund waterfall with the replacement')
+    if ctx.arch and ('waterfall' not in kw or ('gate' in ctx.arch and 'repl' not in kw)):
+        raise RunnerError('ringfence and repay_* need --fund waterfall, sustain_gate the replacement too')
     kw = wf.attach(kw, ctx.regime)
     h, ms = int(theta['I-D14e']), theta['I-D8a']
     r = rv.revenue(run, ctx.gdp0, ef.levy(ctx.eff, lv.net(ctx.levy, theta, g, gdp_g), T), ctx.rec, g, ctx.exp, c, int(theta['I-D14d']), ms, ms, h, ar.safe(T, P), theta['I-D14f'] / 100, eta=(eta := fsw.tax_eta(ctx)), fl=fl, **ef.fund_kw(ctx.eff, kw))

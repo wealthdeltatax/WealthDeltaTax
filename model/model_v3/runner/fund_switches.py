@@ -68,6 +68,7 @@ def kw(ctx):
         return dict(design=design(ctx))
     w = {
         **design(ctx),                                                                    # one setting a line, sorted by key (407c): a lever adds its line at its own place
+        **({'arch': ctx.arch} if getattr(ctx, 'arch', None) else {}),
         **({'flow_cap': ctx.fflow} if getattr(ctx, 'fflow', None) else {}),
         **({'fund_cap': ctx.fcap} if getattr(ctx, 'fcap', None) else {}),
         **({'gov': ctx.gov} if getattr(ctx, 'gov', None) else {}),

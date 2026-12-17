@@ -1,15 +1,18 @@
 # 432: The majority block on the calibrated fund and the final schedule shape
 
-- **Status:** hold; waits for run 10 (the final schedule shape) and for 426c and 431c (the fund size)
+- **Status:** hold; waits for run 10 (the final schedule and council reactions) and for 434c (the household-arm machinery)
 - **Agent:** none
-- **Needs:** 415c, 426c, 431c
+- **Needs:** 415c, 434c
 - **Length:** 1
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-16
-- **Depends on:** 430c; 426c; 431c; 415c
+- **Depends on:** 430c; 434c; 426c; 431c; 415c
 - **Read:** `results/ldw-majority/report.md`, `tables.md`, `run.py`, `definition.md` (430c); `results/fund-size-rule/report_s3.md` (426c); the 431c report; run 10's report (415c)
 
-## Goal
+## Goal (amended 2026-12-17)
+**This is now the final LDW on the household arm, not a rerun of 430c.** 434c builds the block on the household arm with the rate cap lifted and labelled; this brief reruns it once with what run 10 gives (the final most appropriate schedule shape and the council's reactions) and the fund size calibrated from 426c and 431c (the 431c report: a 4 to 16 times GDP year-100 median, the gate not the architecture decides). It also states what in the 430c numbers is no longer comparable (the legacy arm; independence of wealth and income) and gives the paper-facing headline only when the author chooses one. The original text follows.
+
+## Goal (original)
 430c measured the majority block (households paying less net of the WDT, all adults liable, the nine retired, the fund in balance) on a grid: 85 to 100% of households, the share set by the fund (break-even fund 287 to 889% of GDP). It did not fix a fund size or a schedule shape. Rerun it at the two inputs the author names: **the final most appropriate schedule shape once run 10 has run** (author, 2026-12-16) and **the fund size calibrated to the most appropriate** from 426c and 431c (author: "426c is needed to answer this"). One headline number with its range, not a grid.
 
 ## Decisions (author, 2026-12-16)

@@ -1,6 +1,6 @@
 # 431: The refund and replacement architecture: who bears each risk
 
-- **Status:** ready; assigned to agent 5 (author, 2026-12-16); waits only on its Needs line
+- **Status:** done; PR 246 merged and retired 2026-12-17
 - **Agent:** 5
 - **Needs:** 425c
 - **Length:** 3
