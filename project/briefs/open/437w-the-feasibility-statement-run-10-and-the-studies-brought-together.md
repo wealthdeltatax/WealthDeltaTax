@@ -1,13 +1,13 @@
 # 437: The feasibility statement: run 10 and the studies brought together
 
-- **Status:** hold; waits for 415c, 435c, 436c, 428c and 432c
-- **Agent:** none
+- **Status:** hold; assigned to agent 3 (author, 2026-12-17); waits for 415c, 435c, 436c, 428c and 432c
+- **Agent:** 3
 - **Needs:** 415c, 435c, 436c, 428c, 432c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-17
 - **Depends on:** 415c; 435c; 436c; 428c; 432c; 434c; 414w
-- **Read:** the reports of those briefs; `results/findings-digest.md` (414w); `project/decisions.md`; `model-specs/limitations.md`; `model-specs/assumptions-ledger.md`
+- **Read:** `project/inbox/from-openai/OA-20261217-01` to `-06`; the reports of those briefs; `results/findings-digest.md` (414w); `project/decisions.md`; `model-specs/limitations.md`; `model-specs/assumptions-ledger.md`
 
 ## Goal
 Bring the results together as one statement the papers and the audits can rest on. The author's expectation is a relatively forgiving region within which the WDT is viable, bounded by replacement time; this brief says whether the evidence supports it, where it holds and where it breaks, and under what conditions on growth, return and the fund's rule. It also states what carries the nine, how large the fund must be, the tolerant zone and the majority block, from the studies that exist. Writing only: **no model code and no new run**; every number is copied from a report that exists.
@@ -19,8 +19,9 @@ The last brief of the run 10 set; it also refreshes the findings digest (the sec
 1. **The feasibility statement** (one page): the viable region (run 10's map, 415c); what bounds it (time to six and nine); the conditions on growth and return (415c, 435c); which of the nine the WDT carries and which the fund carries (435c); the fund's size under each rule (436c); the tolerant zone and the incentive result (428c); the majority block (432c, 434c).
 2. **A claims ledger**: one line per claim: the claim, its number, the study and run id, the base it was on (pack vintage, lien default, seeds), a confidence (measured, derived, assumed), and the file. The audits (416r, 417c, 418c) take it as their start.
 3. **A consistency pass**: put the headline numbers side by side on their bases; list every pair that disagrees and say why (a different pack, lien setting, seed count); where two should agree and do not, stop and report to the guru.
-4. **What the model cannot say**: the assumptions the statement rests on (the fixed return, the legacy-arm parts, no behavioural response), taken from `limitations.md` and the ledger, with the council decisions that remain.
-5. **The digest**: refresh `results/findings-digest.md` to the present state, in its own format.
+4. **The scale paragraph**: the fund against observed sovereign funds and against the horizon identity (OA-20261217-05 and -06; flag each external figure for 416r), and the return evidence for the fund-return axis (regulated infrastructure 3 to 6% real, unlisted 4 to 8%; envelopes, not forecasts).
+5. **What the model cannot say**: the assumptions the statement rests on (the fixed return, the legacy-arm parts, no behavioural response), taken from `limitations.md` and the ledger, with the council decisions that remain.
+6. **The digest**: refresh `results/findings-digest.md` to the present state, in its own format.
 
 ## Touches
 `results/feasibility/` (new: `statement.md`, `claims-ledger.csv`, `consistency.md`); `results/findings-digest.md`; no code.

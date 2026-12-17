@@ -10,11 +10,11 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | free |  |
-| Agent 3 | 428c (The tolerant zone and the government's rev…) |  |
-| Agent 4 | 434c (The majority block rebuilt on the househol…) |  |
-| Agent 5 | free |  |
-| Agent 6 | 427c (The base and the pins before run 10) |  |
+| Agent 2 | 439r (The coverage gaps) | 435c |
+| Agent 3 | 428c (The tolerant zone and the government's rev…) | 437w |
+| Agent 4 | 434c (The majority block rebuilt on the househol…) | 432c |
+| Agent 5 | 436c (The fund's size and the rule that limits i…) |  |
+| Agent 6 | 427c (The base and the pins before run 10) | 415c, then 438c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 

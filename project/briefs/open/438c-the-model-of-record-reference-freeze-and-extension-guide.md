@@ -1,7 +1,7 @@
 # 438: The model of record: reference, freeze and extension guide
 
-- **Status:** hold; waits for the audits (416r, 417c, 418c) after 437w
-- **Agent:** none
+- **Status:** hold; assigned to agent 6 (author, 2026-12-17); waits for the audits (416r, 417c, 418c) after 437w
+- **Agent:** 6
 - **Needs:** 437w, 416r, 417c, 418c
 - **Length:** 3
 - **Asks:** none

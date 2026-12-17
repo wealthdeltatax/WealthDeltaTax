@@ -1,7 +1,7 @@
 # 439: The coverage gaps: what the model does not yet measure
 
-- **Status:** unassigned; ready (Needs none)
-- **Agent:** none
+- **Status:** ready; assigned to agent 2 (author, 2026-12-17); Needs none; start now
+- **Agent:** 2
 - **Needs:** none
 - **Length:** 1
 - **Asks:** the author's rulings on the list (one answer per item)

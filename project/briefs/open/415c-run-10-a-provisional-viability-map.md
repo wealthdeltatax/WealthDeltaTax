@@ -1,7 +1,7 @@
 # 415: Run 10 (provisional): a viability map
 
-- **Status:** hold; Held until refined (author, 2026-12-14): the author wants every open brief finished and 407c done before any of this starts. Staged after 407c. Nothing here is released until the guru says so. Provisional: the author expects more to be added before it is released.
-- **Agent:** none
+- **Status:** hold; assigned to agent 6 (author, 2026-12-17); Held until refined (author, 2026-12-14): the author wants every open brief finished and 407c done before any of this starts. Staged after 407c. Nothing here is released until the guru says so. Provisional: the author expects more to be added before it is released.
+- **Agent:** 6
 - **Needs:** 408c, 409c, 410c, 411c, 412c, 413c, 414w, 421c, 423c, 424c, 425c, 426c, 427c, 431c, 433c
 - **Length:** 3
 - **Asks:** none
@@ -31,6 +31,17 @@ The fund's size and the rule that limits it (the GDP-form cap, 431c's gate, 426c
 - **Tolerant zone** (428c S2, provisional): understating is self-defeating for the richest; the zone is narrow for them and wide for the deciles; this is a separate population run (428c S3), not a run 10 axis.
 - **The majority block** (430c, 434c): 430c is a legacy-arm cross-section; the block is rebuilt on the household arm in 434c and finally in 432c after run 10, from run 10's schedule and council reactions. Run 10 must therefore **store the final schedule's parameters and the council's reactions per cell** so 432c can read them.
 - **A reading of base counts:** with the lien on, the neutral counts and the 423c cells are the lien-off numbers (212/2 a, 184/0 b; 15.1%, 0.5%); the lien-on reference is 433c S4 (`results/pension-lien-default/base-tables.md`); 427c reproduces both.
+
+## Report contract (OpenAI OA-20261217-01, -04; author 2026-12-17)
+The report is a map of conditional viability, not a search for a preferred setting; no value is presented as the model's choice. It must contain:
+1. **Viability as a vector, never one pass or fail:** the six replaced and kept; the nine replaced and kept; time to each milestone and the share of paths that never reach it; refund performance (unpaid or backstopped claims); the fund as a multiple of GDP and of the asset base; revenue coverage and the residual; who pays (payer and non-payer shares). A cell may pass one and fail another; say which.
+2. **Boundaries and regions**, not only cells: where each outcome changes from sustained to unsustained, across the axes of this brief; show an irregular or non-monotonic boundary as it is; **a region outside the simulated grid is unknown, not failed or passed.**
+3. **Interactions visible:** compare with the other axes held constant; do not read a general effect from a comparison where several levers moved.
+4. **Uncertainty:** seed-to-seed spread and path distributions (quantiles and tails), sampling uncertainty on the breach and completion shares; stochastic uncertainty kept apart from sensitivity to an assumed parameter.
+5. **Every axis labelled** as an empirical input, a model assumption, an institutional rule, or a counterfactual; a viable region is not a forecast and its points are not equally likely.
+6. **The combined-funding condition** reported per path and window: T_t + p_t F_t >= D_t, with T the net WDT flow genuinely available (the reconciled flow ledger, after refunds and refund liabilities, reserve and stress-capital additions, costs, backstop repayments and amounts already allocated by the waterfall, nothing subtracted twice) and p the sustainable distribution rate (give the rule used: constant share of GDP, p = r - g; or constant real value, p = r); T_t/GDP and its parts, p_t F_t/GDP, D_t/GDP, the break-even F_t = max(D_t - T_t, 0)/p_t beside the actual fund. **The legacy arm's 13.8 to 15.4% take is an upper bound on T, not a spendable flow; it is not used as T.**
+7. **Horizons:** the fund, the nine and the six reported at years **100, 200 and 300**, so a reader sees the cut-offs.
+8. **A claim table** for the findings: claim, metric, conditions and range, result range, counterexamples and failure region, source report and table, limits; every tested scenario kept, the unattractive ones too.
 
 ## Touches
 `results/headline/` pattern (new `results/run10/`); a workflow caller named `415c run 10 viability map`.

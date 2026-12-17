@@ -1,7 +1,7 @@
 # 435: What carries the nine: the two reverse hypotheses
 
-- **Status:** hold; waits for 427c (the base and the pins), then a free agent
-- **Agent:** none
+- **Status:** hold; assigned to agent 2 (author, 2026-12-17); waits for 427c (the base and the pins), then a free agent
+- **Agent:** 2
 - **Needs:** 427c
 - **Length:** 2
 - **Asks:** none
@@ -13,7 +13,7 @@
 Two questions the author asked on 2026-12-17, each the reverse of a feasibility claim:
 1. **How much growth in private wealth, in proportion to GDP, is needed for the WDT to be viable without the fund's return?** The endowment identity gives a first bound: wealth growth >= D / (rate x wealth / GDP). Guru's rough figures (wealth about 3.7 times GDP, from earlier work, not verified here): the six need about 2.3% a year of real wealth growth at a 90% rate and 4.2% at 50%; the nine about 9.3% and 17%. Expected reading, to be tested: the six are covered by the take at plausible growth; the nine are not at any plausible growth, so the nine need the fund's return.
 2. **How much slower than GDP must the spending that the nine fund grow for the nine to be sustainable on WDT revenue alone?** The 410c required-tax cut R is the same lever. Guru's rough figures: the WDT's take at the legacy arm's cap is 13.8 to 15.4% of GDP against the nine's 31.13%, so R is about 51 to 56% at the cap and about 75% at a mid rate; halving the nine's share over 50 years is about 1.4% a year slower than GDP, over 100 years about 0.7%.
-Both ask how much of the nine the WDT can carry. The model measures; it does not judge whether a growth or a spending path is achievable (political and practical).
+**Correction (OA-20261217-04):** the guru's R figures use the legacy arm's 13.8 to 15.4% cap take as if it were the WDT's sustainable take; it is an upper bound on the spendable take, so those R values are lower bounds. The household arm's time-varying net T replaces them. Both ask how much of the nine the WDT can carry. The model measures; it does not judge whether a growth or a spending path is achievable (political and practical).
 
 ## Decisions (author, 2026-12-17)
 Test both as labelled counterfactuals. The wealth-growth axis is extended to about 6%; a fund-free cell has the fund return equal to GDP growth (r - g = 0); R is extended to 0, 5, 10, 25, 50 and 75%. Model focus only.
@@ -23,6 +23,17 @@ Test both as labelled counterfactuals. The wealth-growth axis is extended to abo
 2. **S2: the cells.** Wealth growth over GDP 0.5 to 6% (about 8 values) by fund return 2.5, 3.5, 4.74, 5.5% (and the fund-free cell r = GDP growth); R at 0, 5, 10, 25, 50, 75%; paces x 10, 34, 70; the proactive council (lag 1); the pension lien at its default (on); three seeds, 1,000 paths. A coarse pass first (two seeds, 500 paths), then refined where the boundary lies.
 3. **S3: the run** (Actions; `[dry]` then `[run]`), predictions written first (the 392c pattern).
 4. **S4: the report.** For each cell: breach, years to six and nine, the share of D the take covers, and the fund as a multiple of GDP; the required growth from the identity beside the growth the cell has; the **viable boundary** on the growth by return grid (the growth needed at each return); for R, whether the WDT alone is sustainable, the share of D covered, and the implied annual spending-growth gap over 50 and 100 years, (1 - R) = (1 - s) to the power of the years. Say whether the six are self-funding at plausible growth and whether the nine are not, and cite a source for the growth considered plausible (long-run real returns and household wealth growth; do not use memory).
+
+## Report contract (OpenAI OA-20261217-01, -04; author 2026-12-17)
+The report is a map of conditional viability, not a search for a preferred setting; no value is presented as the model's choice. It must contain:
+1. **Viability as a vector, never one pass or fail:** the six replaced and kept; the nine replaced and kept; time to each milestone and the share of paths that never reach it; refund performance (unpaid or backstopped claims); the fund as a multiple of GDP and of the asset base; revenue coverage and the residual; who pays (payer and non-payer shares). A cell may pass one and fail another; say which.
+2. **Boundaries and regions**, not only cells: where each outcome changes from sustained to unsustained, across the growth by return grid and the R axis; show an irregular or non-monotonic boundary as it is; **a region outside the simulated grid is unknown, not failed or passed.**
+3. **Interactions visible:** compare with the other axes held constant; do not read a general effect from a comparison where several levers moved.
+4. **Uncertainty:** seed-to-seed spread and path distributions (quantiles and tails), sampling uncertainty on the breach and completion shares; stochastic uncertainty kept apart from sensitivity to an assumed parameter.
+5. **Every axis labelled** as an empirical input, a model assumption, an institutional rule, or a counterfactual; a viable region is not a forecast and its points are not equally likely.
+6. **The combined-funding condition** reported per path and window: T_t + p_t F_t >= D_t, with T the net WDT flow genuinely available (the reconciled flow ledger, after refunds and refund liabilities, reserve and stress-capital additions, costs, backstop repayments and amounts already allocated by the waterfall, nothing subtracted twice) and p the sustainable distribution rate (give the rule used: constant share of GDP, p = r - g; or constant real value, p = r); T_t/GDP and its parts, p_t F_t/GDP, D_t/GDP, the break-even F_t = max(D_t - T_t, 0)/p_t beside the actual fund. **The legacy arm's 13.8 to 15.4% take is an upper bound on T, not a spendable flow; it is not used as T.**
+7. **Horizons:** the fund, the nine and the six reported at years **100, 200 and 300**, so a reader sees the cut-offs.
+8. **A claim table** for the findings: claim, metric, conditions and range, result range, counterexamples and failure region, source report and table, limits; every tested scenario kept, the unattractive ones too.
 
 ## Touches
 `results/carries-the-nine/` (new: driver, report, tables, workflow `435c carries the nine`); no model change unless S1 finds R needs one (then stop and ask).

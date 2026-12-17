@@ -1,7 +1,7 @@
 # 432: The majority block on the calibrated fund and the final schedule shape
 
-- **Status:** hold; waits for run 10 (the final schedule and council reactions) and for 434c (the household-arm machinery)
-- **Agent:** none
+- **Status:** hold; assigned to agent 4 (author, 2026-12-17); waits for run 10 (the final schedule and council reactions) and for 434c (the household-arm machinery)
+- **Agent:** 4
 - **Needs:** 415c, 434c
 - **Length:** 1
 - **Asks:** none

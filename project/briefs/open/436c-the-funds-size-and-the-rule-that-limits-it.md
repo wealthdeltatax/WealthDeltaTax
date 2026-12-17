@@ -1,7 +1,7 @@
 # 436: The fund's size and the rule that limits it
 
-- **Status:** hold; waits for 427c (the base and the pins), then a free agent
-- **Agent:** none
+- **Status:** hold; assigned to agent 5 (author, 2026-12-17); waits for 427c (the base and the pins), then a free agent
+- **Agent:** 5
 - **Needs:** 427c
 - **Length:** 3
 - **Asks:** none
@@ -25,6 +25,19 @@ Run the rules side by side and against the endowment identity. The fund is repor
    - **cap with gate** at one cell, to show the interaction.
 3. **S3: the run** (Actions; `[dry]` then `[run]`), predictions written first.
 4. **S4: the report.** Per arm and cell: the fund at years 50, 100 and 300 as a multiple of GDP and of the asset base (listed equity about 40 times GDP, 413c), against the endowment identity; breach; years to six and nine; the share of paths that never finish the nine; years the gate is shut; reversals; the cap's release and what it buys (years saved); unpaid refunds and the Treasury claim. Say which settings bring the fund within a stated multiple of the identity without breaching, and which stall the nine.
+
+## Report contract (OpenAI OA-20261217-01, -04; author 2026-12-17)
+The report is a map of conditional viability, not a search for a preferred setting; no value is presented as the model's choice. It must contain:
+1. **Viability as a vector, never one pass or fail:** the six replaced and kept; the nine replaced and kept; time to each milestone and the share of paths that never reach it; refund performance (unpaid or backstopped claims); the fund as a multiple of GDP and of the asset base; revenue coverage and the residual; who pays (payer and non-payer shares). A cell may pass one and fail another; say which.
+2. **Boundaries and regions**, not only cells: where each outcome changes from sustained to unsustained, across the fund rules and their settings; show an irregular or non-monotonic boundary as it is; **a region outside the simulated grid is unknown, not failed or passed.**
+3. **Interactions visible:** compare with the other axes held constant; do not read a general effect from a comparison where several levers moved.
+4. **Uncertainty:** seed-to-seed spread and path distributions (quantiles and tails), sampling uncertainty on the breach and completion shares; stochastic uncertainty kept apart from sensitivity to an assumed parameter.
+5. **Every axis labelled** as an empirical input, a model assumption, an institutional rule, or a counterfactual; a viable region is not a forecast and its points are not equally likely.
+6. **The combined-funding condition** reported per path and window: T_t + p_t F_t >= D_t, with T the net WDT flow genuinely available (the reconciled flow ledger, after refunds and refund liabilities, reserve and stress-capital additions, costs, backstop repayments and amounts already allocated by the waterfall, nothing subtracted twice) and p the sustainable distribution rate (give the rule used: constant share of GDP, p = r - g; or constant real value, p = r); T_t/GDP and its parts, p_t F_t/GDP, D_t/GDP, the break-even F_t = max(D_t - T_t, 0)/p_t beside the actual fund. **The legacy arm's 13.8 to 15.4% take is an upper bound on T, not a spendable flow; it is not used as T.**
+7. **Horizons:** the fund, the nine and the six reported at years **100, 200 and 300**, so a reader sees the cut-offs.
+8. **A claim table** for the findings: claim, metric, conditions and range, result range, counterexamples and failure region, source report and table, limits; every tested scenario kept, the unattractive ones too.
+
+**Scale context (OA-20261217-05, -06):** report the fund also against the observed sovereign funds (Norway's GPFG about 3.8 times GDP at the end of 2025, Kuwait about 6.4; the 2012 WTO snapshot 0.75 to 2.09; cite and check the sources) and against the identity that a fund of 1,000 times GDP over 300 years needs only about 0.77 points of net return above growth (the size comes from the horizon and a small margin, not an extreme return). Context only; it does not show a fund of any size is feasible.
 
 ## Touches
 `results/fund-rules/` (new: driver, report, tables, workflow `436c fund rules`); no model change.
