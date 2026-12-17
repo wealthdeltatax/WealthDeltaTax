@@ -28,3 +28,12 @@ def test_shares_sum_to_one_on_every_line_and_the_misdeclarer_is_last():
 def test_a_band_misdeclares_on_its_own_lines_only():
     arm = next(a for a in P.arms(0, False) if a['kind'] == 'band' and a['who'] == 'rich')
     assert P.declaration(arm, LABELS)['share'][-1] == [0.0, 0.0, 1.0]
+
+
+def test_s4_variants_are_named_once_and_cover_the_brief():
+    s = importlib.util.spec_from_file_location('sensitivity428', Path(__file__).resolve().parents[2] / 'results/declaration-thorough/sensitivity.py')
+    S = importlib.util.module_from_spec(s)
+    s.loader.exec_module(S)
+    assert len(set(S.VARIANTS)) == len(S.VARIANTS) and S.VARIANTS[0] == 'base'
+    assert {'lien_off', 'weaker', 'stronger', 'self8', 'self25', 'index_asset', 'index_none', 'verify_off', 'death_verify'} <= set(S.VARIANTS)
+    assert {sit for sit, _ in S.PARTS} == {'a', 'b'}
