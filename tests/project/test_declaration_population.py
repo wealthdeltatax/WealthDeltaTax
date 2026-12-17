@@ -35,5 +35,5 @@ def test_s4_variants_are_named_once_and_cover_the_brief():
     S = importlib.util.module_from_spec(s)
     s.loader.exec_module(S)
     assert len(set(S.VARIANTS)) == len(S.VARIANTS) and S.VARIANTS[0] == 'base'
-    assert {'lien_off', 'weaker', 'stronger', 'self8', 'self25', 'index_asset', 'index_none', 'verify_off', 'death_verify'} <= set(S.VARIANTS)
+    assert {'weaker', 'stronger', 'self8', 'self25', 'index_asset', 'index_none', 'verify_off', 'death_verify'} <= set(S.VARIANTS)
     assert {sit for sit, _ in S.PARTS} == {'a', 'b'}

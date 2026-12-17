@@ -2,7 +2,7 @@
 three seeds. ANALYSIS ONLY, no change under model/. Actions (workflow `428c declaration thorough`), or locally the smallest case:
   python -I results/declaration-thorough/sensitivity.py --part 0 --smoke --workers 2 --out DIR
   python -I results/declaration-thorough/sensitivity.py --merge FOLDER --out DIR               (writes sensitivity.csv and tables.md)
-VARIANTS: base (main's defaults: pension lien on, index GDP per head, the 217c schedule, verification 5% on C and D); lien_off; weaker and stronger (267c's schedules); self8 and self25 (C and D together 8% and 25% of
+Run twice: --lien on (main's default) and --lien off (S3's base). VARIANTS: base (main's defaults: index GDP per head, the 217c schedule, verification 5% on C and D); weaker and stronger (267c's schedules); self8 and self25 (C and D together 8% and 25% of
 non-pension wealth, both scaled from the UK mix's 32%); index_asset and index_none; verify_off (no verification hazard); death_verify (Route C also verified at death).
 Not run: consumption (3.5% of net worth is superseded and the household arm does not read it)."""
 import argparse
@@ -15,6 +15,7 @@ from pathlib import Path
 ap = argparse.ArgumentParser()
 ap.add_argument('--part', type=int, default=0)
 ap.add_argument('--smoke', action='store_true')
+ap.add_argument('--lien', choices=('on', 'off'), default='on')              # the whole sweep once with main's pension-gain lien and once without it (S3's base)
 ap.add_argument('--workers', type=int, default=4)
 ap.add_argument('--merge', default='')
 ap.add_argument('--out', default='out')
@@ -23,7 +24,7 @@ import numpy as np
 
 PARTS = [(sit, x) for sit in 'ab' for x in (10, 40)]
 ALPHAS = (0.1, 0.5, 0.9, 1.1, 1.25, 2.0)
-VARIANTS = ('base', 'lien_off', 'weaker', 'stronger', 'self8', 'self25', 'index_asset', 'index_none', 'verify_off', 'death_verify')
+VARIANTS = ('base', 'weaker', 'stronger', 'self8', 'self25', 'index_asset', 'index_none', 'verify_off', 'death_verify')
 SCHEDULES = dict(weaker=dict(k_ln=0.5, tau_m=0.5), stronger=dict(k_ln=2.0, tau_m=0.9))
 SELF = dict(self8=0.08, self25=0.25)
 EXTRA = {}                                                  # what the walk wrapper adds to revenue.run_lines for the variant in hand
@@ -55,7 +56,7 @@ def one(P, M, variant, sit, x, seed, alpha, labels, zero=False):
     EXTRA.clear()
     if variant in SCHEDULES:
         H.cs.sw.SPEC = dict(spec, **SCHEDULES[variant])
-    if variant == 'lien_off':
+    if ARGS.lien == 'off':
         object.__setattr__(ctx0, 'pglien', None)
     if variant.startswith('index_'):
         P.H_cell = lambda M_, s, x_: M_.H.cell(s, x=float(x_), thr=dict(path='fixed', index=variant[6:]))
@@ -105,7 +106,7 @@ def run():
     for s in seeds:
         M.H.cs.context(s, M.H.cs.N_ALL)                                        # built before the fork
     LABELS.extend(M.R.shaped(ctx0, th, M.H.PD.RATIO(M.H.PD.END_GBP)).labels)
-    todo = [(s, v) for s in seeds for v in (('base', 'lien_off', 'weaker', 'self8', 'index_asset', 'death_verify') if ARGS.smoke else VARIANTS)]
+    todo = [(s, v) for s in seeds for v in (('base', 'weaker', 'self8', 'index_asset', 'death_verify') if ARGS.smoke else VARIANTS)]
     rows, arrays = [], {}
     with mp.get_context('fork').Pool(ARGS.workers, maxtasksperchild=1) as pool:
         for got in pool.imap(job, todo):
@@ -115,7 +116,7 @@ def run():
                 arrays.update({f'{key}|{k}': v for k, v in gov.items()})
     out = Path(ARGS.out)
     out.mkdir(parents=True, exist_ok=True)
-    (out / 'part.json').write_text(json.dumps(dict(part=ARGS.part, smoke=ARGS.smoke, rows=rows), indent=0))
+    (out / 'part.json').write_text(json.dumps(dict(part=ARGS.part, lien=ARGS.lien, smoke=ARGS.smoke, rows=rows), indent=0))
     np.savez_compressed(out / 'part.npz', **arrays)
 
 
@@ -171,10 +172,12 @@ def merge():
     rows, metas = [], []
     for p in sorted(q.parent for q in Path(ARGS.merge).glob('**/part.json')):
         r, m = pool_part(p)
-        rows += r
+        rows += [dict(x, lien=m['lien']) for x in r]
         metas.append(m)
     if not rows or (not any(m['smoke'] for m in metas) and sorted(m['part'] for m in metas) != list(range(len(PARTS)))):
         sys.exit(f'parts missing: found {sorted(m["part"] for m in metas)}')
+    if len({m['lien'] for m in metas}) != 1:
+        sys.exit('parts of both lien settings in one folder: merge one setting at a time')
     rows.sort(key=lambda r: (r['sit'], r['x'], r['variant'], r['alpha']))
     out = Path(ARGS.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -182,7 +185,7 @@ def merge():
         wr = csv.DictWriter(fh, list(rows[0]))
         wr.writeheader()
         wr.writerows([{k: round(v, 6) if isinstance(v, float) else v for k, v in r.items()} for r in rows])
-    (out / 'tables.md').write_text(tables(rows) + '\n')
+    (out / 'tables.md').write_text(tables(rows).replace('under each variant', f'under each variant, pension-gain lien {metas[0]["lien"]}', 1) + '\n')
 
 
 if __name__ == '__main__':
