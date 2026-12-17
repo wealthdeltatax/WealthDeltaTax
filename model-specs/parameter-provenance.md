@@ -262,9 +262,7 @@ Ranked by how far the failure axes move across the row's own range, **from the r
 | levers.ringfence | 431c: a labelled architecture switch, off by default; to be run in 431c S3 | model-specs/refund-architecture.md |
 | levers.ringfence_confidence | 431c: a labelled architecture switch, off by default; to be run in 431c S3 | model-specs/refund-architecture.md |
 | levers.ringfence_horizon | 431c: a labelled architecture switch, off by default; to be run in 431c S3 | model-specs/refund-architecture.md |
-| levers.schedule_family | no read varies the schedule shape; 397c maps the control authority of the schedule (its S2 is the read) | 397c S2 (no new run here) |
 | levers.sustain_gate | 431c: a labelled architecture switch, off by default; to be run in 431c S3 | model-specs/refund-architecture.md |
-| levers.threshold_basis | no read varies the basis of the threshold (median house price per adult) | a threshold rescale of the base cell by the ratio of the alternative basis: 2 cells (a, b) of 3,000 paths, about 6 weight |
 | levers.threshold_path.index | 424c: the labelled switch gdp_pc/asset/none; no read varies it outside results/threshold-index | 424c comparison cells of results/threshold-index: a and the 419c cells, none and p10, three indexes: 6 cells of 1000 paths, about 6 weight |
 | pack.GBR.source/jst_r6.json | a file in the pack the manifest does not name; whether the model reads it is not known here | no run: search the loader code and the pack tests for the file name |
 
@@ -781,8 +779,6 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.reserve_unit_gdp | Fund reserves | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund reserves |
 | levers.retirement_order | Retirement order `retirement_order` (and `retirement_pace`), scope, horizon | parallel |  |  |  | model-specs/lever-register.md |  | assumption |  | Retirement order `retirement_order` (and `retirement_pace`)… |
 | levers.retirement_pace | Retirement order `retirement_order` (and `retirement_pace`), scope, horizon | pounds |  |  |  | model-specs/lever-register.md |  | assumption |  | Retirement order `retirement_order` (and `retirement_pace`)… |
-| levers.schedule_family | prose in 4. Judgement constants | logistic_ln |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
-| levers.threshold_basis | prose in 4. Judgement constants | median house price per adult |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
 | levers.threshold_path.path |  | fixed |  |  |  |  |  | not evidenced |  |  |
 | levers.commit_basis |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.commit_share |  | off |  |  |  |  |  | not evidenced |  |  |

@@ -1,0 +1,37 @@
+# 427c S1 to S3: the checks before run 10. S1 item 1: one stored run 9 arm cell reproduced on main with the lien off (results/pre-run-10/repro_run9.py). A study run, not a check: it starts on a push to the brief's branch only when the head commit message has [dry] (20 paths: the driver runs) or [run] (S1: 3 cells, 1,000 paths, 300 years, one seed) or [cost] (S3: the cost and memory of a cell by kind, 25 cells at 1,000 paths, 4 at a time), or by hand.
+name: 427c pre-run-10 checks
+run-name: 427c ${{ inputs.by || 'code' }} pre-run-10 checks
+on:
+  push:
+    branches: ['code/427c-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-427c-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  s1:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') || contains(github.event.head_commit.message, '[dry]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 427c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/pre-run-10/repro_run9.py --stored results/pre-run-10/stored_run9_rows.json --out out ${{ contains(github.event.head_commit.message, '[dry]') && '--smoke' || '' }}
+      out_dir: out
+      artifact: pre-run-10-s1
+      timeout: 350
+      print: repro_run9.json
+      print_max_kb: 200
+  s3cost:
+    if: contains(github.event.head_commit.message, '[cost]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 427c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/pre-run-10/cost.py --workers {nproc} --out out
+      out_dir: out
+      artifact: pre-run-10-s3cost
+      timeout: 120
+      print: cost.json
+      print_max_kb: 200

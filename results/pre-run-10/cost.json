@@ -1,0 +1,266 @@
+{
+ "workers": 4,
+ "paths": 1000,
+ "seed": 20261118,
+ "total_wall_s": 1392,
+ "cpu_count": 4,
+ "jobs": [
+  {
+   "kind": "council lag 1",
+   "sit": "a",
+   "x": 10.0,
+   "lien": true,
+   "wall_s": 53.6,
+   "peak_mb": 1734,
+   "err": null
+  },
+  {
+   "kind": "council lag 1",
+   "sit": "a",
+   "x": 10.0,
+   "lien": false,
+   "wall_s": 53.7,
+   "peak_mb": 1732,
+   "err": null
+  },
+  {
+   "kind": "council lag 1",
+   "sit": "a",
+   "x": 34.0,
+   "lien": true,
+   "wall_s": 53.7,
+   "peak_mb": 1739,
+   "err": null
+  },
+  {
+   "kind": "council lag 1",
+   "sit": "b",
+   "x": 10.0,
+   "lien": true,
+   "wall_s": 51.5,
+   "peak_mb": 1737,
+   "err": null
+  },
+  {
+   "kind": "council lag 1",
+   "sit": "b",
+   "x": 34.0,
+   "lien": true,
+   "wall_s": 51.7,
+   "peak_mb": 1737,
+   "err": null
+  },
+  {
+   "kind": "council lag 1, two phases (409c)",
+   "sit": "a",
+   "x": 10.0,
+   "lien": true,
+   "wall_s": 53.0,
+   "peak_mb": 1734,
+   "err": null,
+   "level_shape": [
+    300,
+    1000
+   ],
+   "level_dtype": "int64",
+   "level_raw_mb": 2.4,
+   "level_int8_zip_mb": 0.001,
+   "changes_per_path": 0.1
+  },
+  {
+   "kind": "council lag 1, two phases (409c)",
+   "sit": "a",
+   "x": 34.0,
+   "lien": true,
+   "wall_s": 52.6,
+   "peak_mb": 1734,
+   "err": null,
+   "level_shape": [
+    300,
+    1000
+   ],
+   "level_dtype": "int64",
+   "level_raw_mb": 2.4,
+   "level_int8_zip_mb": 0.035,
+   "changes_per_path": 22.3
+  },
+  {
+   "kind": "council lag 1, two phases (409c)",
+   "sit": "b",
+   "x": 10.0,
+   "lien": true,
+   "wall_s": 51.1,
+   "peak_mb": 1734,
+   "err": null,
+   "level_shape": [
+    300,
+    1000
+   ],
+   "level_dtype": "int64",
+   "level_raw_mb": 2.4,
+   "level_int8_zip_mb": 0.001,
+   "changes_per_path": 0.0
+  },
+  {
+   "kind": "council lag 1, two phases (409c)",
+   "sit": "b",
+   "x": 34.0,
+   "lien": true,
+   "wall_s": 51.8,
+   "peak_mb": 1734,
+   "err": null,
+   "level_shape": [
+    300,
+    1000
+   ],
+   "level_dtype": "int64",
+   "level_raw_mb": 2.4,
+   "level_int8_zip_mb": 0.015,
+   "changes_per_path": 8.5
+  },
+  {
+   "kind": "fund cap 2 x GDP (391c)",
+   "sit": "a",
+   "x": 10.0,
+   "lien": true,
+   "wall_s": 53.9,
+   "peak_mb": 1743,
+   "err": null
+  },
+  {
+   "kind": "fund cap 2 x GDP (391c)",
+   "sit": "a",
+   "x": 34.0,
+   "lien": true,
+   "wall_s": 54.0,
+   "peak_mb": 1743,
+   "err": null
+  },
+  {
+   "kind": "fund cap 2 x GDP (391c)",
+   "sit": "b",
+   "x": 10.0,
+   "lien": true,
+   "wall_s": 52.1,
+   "peak_mb": 1743,
+   "err": null
+  },
+  {
+   "kind": "fund cap 2 x GDP (391c)",
+   "sit": "b",
+   "x": 34.0,
+   "lien": true,
+   "wall_s": 52.2,
+   "peak_mb": 1743,
+   "err": null
+  },
+  {
+   "kind": "point, unreactive",
+   "sit": "a",
+   "x": 10.0,
+   "lien": true,
+   "wall_s": 53.0,
+   "peak_mb": 1707,
+   "err": null
+  },
+  {
+   "kind": "point, unreactive",
+   "sit": "a",
+   "x": 34.0,
+   "lien": true,
+   "wall_s": 53.2,
+   "peak_mb": 1707,
+   "err": null
+  },
+  {
+   "kind": "point, unreactive",
+   "sit": "b",
+   "x": 10.0,
+   "lien": true,
+   "wall_s": 51.7,
+   "peak_mb": 1705,
+   "err": null
+  },
+  {
+   "kind": "point, unreactive",
+   "sit": "b",
+   "x": 34.0,
+   "lien": true,
+   "wall_s": 51.5,
+   "peak_mb": 1705,
+   "err": null
+  },
+  {
+   "kind": "threshold as second control (386c)",
+   "sit": "a",
+   "x": 10.0,
+   "lien": true,
+   "wall_s": 766.2,
+   "peak_mb": 3994,
+   "err": null
+  },
+  {
+   "kind": "threshold as second control (386c)",
+   "sit": "a",
+   "x": 34.0,
+   "lien": true,
+   "wall_s": 1180.2,
+   "peak_mb": 4519,
+   "err": null
+  },
+  {
+   "kind": "threshold as second control (386c)",
+   "sit": "b",
+   "x": 10.0,
+   "lien": true,
+   "wall_s": 359.1,
+   "peak_mb": 3538,
+   "err": null
+  },
+  {
+   "kind": "threshold as second control (386c)",
+   "sit": "b",
+   "x": 34.0,
+   "lien": true,
+   "wall_s": 827.4,
+   "peak_mb": 4026,
+   "err": null
+  },
+  {
+   "kind": "threshold descent (385c)",
+   "sit": "a",
+   "x": 10.0,
+   "lien": true,
+   "wall_s": 52.8,
+   "peak_mb": 1713,
+   "err": null
+  },
+  {
+   "kind": "threshold descent (385c)",
+   "sit": "a",
+   "x": 34.0,
+   "lien": true,
+   "wall_s": 52.8,
+   "peak_mb": 1713,
+   "err": null
+  },
+  {
+   "kind": "threshold descent (385c)",
+   "sit": "b",
+   "x": 10.0,
+   "lien": true,
+   "wall_s": 50.3,
+   "peak_mb": 1711,
+   "err": null
+  },
+  {
+   "kind": "threshold descent (385c)",
+   "sit": "b",
+   "x": 34.0,
+   "lien": true,
+   "wall_s": 50.9,
+   "peak_mb": 1711,
+   "err": null
+  }
+ ]
+}

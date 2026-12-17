@@ -75,7 +75,7 @@ All effects are swept on both sides of zero (author ruling 2026-12-08). E1 to E4
 | T1 shock dampening, share | -1 to 1 (0.25 to 1 and the negative side) | 311c | none |
 
 ## 4. Judgement constants
-Asset pass-through 0.5, capital share 0.4, ramp 20 years, inflow 10 years (`levers.json`: `effect_asset_pass`, `effect_capital_share`, `effect_ramp_years`, `effect_inflow_years`): no source. Also constants set by a driver: `gov_cost_share`, `gov_cost_years`, `gov_cost_floor`, `gov_cooperates`. `schedule_family` and `threshold_basis` have no reader and are to be deleted or read (344c M14). The capital share is now sourced (0.40, see Evidence found). The comparator's tax elasticities and ageing and automation drifts (rows I-C1a to I-C2b, 308c): all judgement, swept.
+Asset pass-through 0.5, capital share 0.4, ramp 20 years, inflow 10 years (`levers.json`: `effect_asset_pass`, `effect_capital_share`, `effect_ramp_years`, `effect_inflow_years`): no source. Also constants set by a driver: `gov_cost_share`, `gov_cost_years`, `gov_cost_floor`, `gov_cooperates`. `schedule_family` and `threshold_basis` had no reader and were deleted from `levers.json` (344c M14; 427c). The capital share is now sourced (0.40, see Evidence found). The comparator's tax elasticities and ageing and automation drifts (rows I-C1a to I-C2b, 308c): all judgement, swept.
 
 ## Evidence found (OpenAI notes OA-20261208-01 to -11, briefs 322r to 332r, ingested 2026-12-08)
 | Lever or input | Evidence-backed value | Range | Note | Reading |

@@ -1,0 +1,10 @@
+one step, B 60, Wg 100, par 0.2 (a gain of 40):
+  phi 0.0: T 0.000, closing basis 60.000 (closed form 60.000), welfare form 60.000, gain left 40.000 (should be 40.000)
+  phi 0.25: T 2.000, closing basis 68.000 (closed form 68.000), welfare form 69.500, gain left 30.000 (should be 30.000)
+  phi 0.5: T 4.000, closing basis 76.000 (closed form 76.000), welfare form 78.000, gain left 20.000 (should be 20.000)
+  phi 1.0: T 8.000, closing basis 92.000 (closed form 92.000), welfare form 92.000, gain left 0.000 (should be 0.000)
+50 years, 2,000 paths, par 0.2: mean total tax, identity against ext.uplift
+  phi 0.0: tax 0.0000 against 0.0000 (+0.0%), terminal wealth 6.8363 against 6.8363
+  phi 0.25: tax 0.9434 against 0.8665 (-8.2%), terminal wealth 4.7000 against 4.8754
+  phi 0.5: tax 1.1104 against 1.0547 (-5.0%), terminal wealth 4.2360 against 4.3744
+  phi 1.0: tax 1.3802 against 1.3802 (+0.0%), terminal wealth 3.4813 against 3.4813
