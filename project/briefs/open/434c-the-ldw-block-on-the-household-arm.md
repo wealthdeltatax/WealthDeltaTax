@@ -1,6 +1,6 @@
 # 434: The majority block rebuilt on the household arm, with the rate cap lifted
 
-- **Status:** ready; assigned to agent 4 (author, 2026-12-17), Manual mode; S1 may start now
+- **Status:** underway; agent 4, Manual; S1 done and approved by the guru 2026-12-17 (rulings G1 to G8 below); S2 may start
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3
@@ -17,6 +17,19 @@
 - Run above 100% of the year's gain, labelled (a rate above 100% takes capital, not only the gain); report and flag that region.
 - Sweep tau_0 and k (the author: yes); the threshold is every adult (430c); unit: the household, then the adult.
 - Model focus only; spouse transfers and defined-benefit schemes stay out of scope; old papers are not updated.
+
+## Guru's rulings on S1 (G1 to G8, 2026-12-17; S2 may start)
+`results/ldw-household/definition.md` (branch `code/434c-ldw-household`) is approved as proposed, with these points.
+- **G1** approved: the bill is in life net of refunds plus the death assessments (the heir's tax included) plus the lien settled, per year over 30 years (a convention; say so), with in-life alone beside it.
+- **G2** approved: steady state (all nine retired) primary; the council path (x 10 and 34) beside it; S2 first checks that the line flows do not depend on x before using one walk for both.
+- **G3** approved, labelled: lift the cap on life assessments only; the heir assessment held at min(rate, 1.0). Confirm the wrapper is neutral at cap 0.9. **Add one cell with both lifted**, labelled, so the effect of the choice is visible.
+- **G4** approved: rank correlation 0, 0.3, 0.5, 0.6, 0.9 (a Gaussian copula; marginals unchanged); the copula is symmetric and cannot match both ONS figures (50% and 42%) at once: say so. If the author attaches ONS ad hoc 15140 (`wgadhoc2022.xlsx`), add its published 5 x 5 table as a further arm; do not wait for it.
+- **G5** approved: `etb` incidence as 430c, `proportional` beside it; the council shape at its own `tau_m` 0.9, and 430c's 0.7 shape run at the 7.68% cell to separate the shape from the arm.
+- **G6** approved: the driver sets `pension_gain_lien` on (433c is not merged); the early check (the headline cell unchanged) runs with it off, as the stored headline was made.
+- **G7** decided: **copy the death-wealth capture into the driver** (do not wait for 428c), and check it against `results/declaration-thorough/measure.md` at one cell (a line's final wealth over the current system must agree); swap to the merged version when 428c lands.
+- **G8** approved: the reduced sweep (the main grid 108 cells a situation; the tau_0 x k table 96 cells; the correlation arm by re-weighting stored line bills; three seeds, 200 paths, situations a and b); time one walk before `[dry]`.
+- **The solver** (section 2.2): approved. At rates near or above 100% the tax removes capital and receipts can peak and fall, so evaluate a grid of scales, report the largest receipts reached, take the smallest scale that hits each target (interpolate, confirm with one walk), and report a target above the peak as unreachable with the peak. Whether 31.13% of GDP is reachable on this arm is a result of the study.
+- The guru corrected `lever-register.md` and `limitations.md`: joint income-by-wealth tables are published by quintile only (ONS ad hoc 12301 and 15140).
 
 ## Design
 1. **S1: definition and inventory (read only).** (a) The block's definition on the household arm: a household is in the block if its WDT bill (in life, net of refunds, with the death settlement and the lien at the default on) is below its share of the nine retired taxes; keep 430c's definition and say what changes. Also report 428c's measure (final wealth under the WDT against the current system, same death date) beside it. (b) What the household arm gives per wealth line (tax by year, refunds, settlement, lien) and how a target for the WDT's receipts (% of GDP) is solved on it (430c's bisection on the scale). (c) **Wealth and income**: how a wealth line is paired with an income decile. Find a published ONS joint table of household wealth by income (the Wealth and Assets Survey), cited with its date and what it can and cannot give; if none is usable, say so. The paper's independence is one case; add a correlation arm (rank correlation 0, 0.3, 0.6, 0.9 between wealth and income) as a labelled sweep. (d) What would not reproduce 430c on this arm and why. Stop for the guru's approval before S2.

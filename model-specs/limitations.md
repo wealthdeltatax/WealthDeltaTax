@@ -65,7 +65,7 @@ Classes (one per row): **reported evidence** (a sourced number from a dataset or
 | Whole-life refunds, including heirs; the promise may fail and the government's backstop is unlimited | scenario choice (design commitment) | `promise_regime` backstop, ceiling unlimited | `lever-register.md` (339c) | the backstop turns an unpaid refund into government borrowing; unpaid refund is 0 in every cell of the tranche map | a paid refund is not a self-financing one (borrowing share of paths: `pace-map-tranche.md`) |
 | Return distribution: the JST history bootstrap, 1870 to 2019 | reported evidence | arithmetic mean 4.74%, geometric 4.42%, sd 8.22% after N19's filter | register I-D1a to I-D1g; `ledger-sizes/report.md` | not measured: no alternative sample was run | not measured; a bootstrap cannot produce events outside the sample (OA-20261211-01, item 7) |
 | Six death phases: receipts and refunds are lumped into six phases of a 30-year generation | judgement (modelling choice) | six phases | `project/decisions.md` (149c: phase count explains the lumps, 11.1 / 6.7 / 4.6 / 1.0 points of GDP swing at 6 / 10 / 15 / 30 phases) | measured on the static M1a swing in 149c; not on the headline | not measured on the headline measures (OA-20261211-01, item 8, assigns no numeric bias) |
-| Joint income by wealth: independence within a band, an approximation (the register notes no published joint table) | derived (approximation) | I-D9a to I-D9h | `lever-register.md` section 1; OA-20261211-02, item 6 | not measured | not measured |
+| Joint income by wealth: independence within a band, an approximation (the register notes only quintile-by-quintile joint tables are published, ONS ad hoc 12301 and 15140; 434c sweeps a copula) | derived (approximation) | I-D9a to I-D9h | `lever-register.md` section 1; OA-20261211-02, item 6 | not measured | not measured |
 | The nine taxes' incidence by decile, proportional by default | convenience (fallback) | see N7 | `lever-register.md` | see N7 | see N7 |
 
 ### 2.3 Unmeasured, and rows that cannot be switched off
@@ -103,7 +103,7 @@ A **classifier** turns a continuous outcome into yes or no by a threshold and is
 
 - **One seed for the point, three for the grid.** The headline point is 10,000 paths on one seed; the grid cells and the ribbons are 1,000 paths on three seeds. Sampling error is stated per table; no cell is a probability.
 - **M5 and M8 in life.** The headline reads the tax burden and the comparison with the retired taxes in life (the net WDT of the year without the settlement at death). The with-death reading (M2d) is separate and is larger (the 117-window static read: 22.2% a year with death against 2.8% in life, `project/decisions.md`).
-- **Income by wealth is an approximation** (independence within a band; no joint published table: `lever-register.md`), so the retirement's gain to a household by income decile is approximate.
+- **Income by wealth is an approximation** (independence within a band; joint tables are published by quintile only: `lever-register.md`; 434c sweeps the correlation), so the retirement's gain to a household by income decile is approximate.
 - **The bloc and `maj50` are proxies.** They are modelled net positions of income deciles, not a measured voting coalition (OA-20261211-02, item 6). The threshold-descent speed evidence does not validate `maj50` (`lever-register.md`, row 09).
 - **The ranges are not probabilities.** The swept levers are swept, not sampled: a ribbon is the range across the grid.
 
