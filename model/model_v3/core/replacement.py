@@ -60,7 +60,7 @@ def check(spec, names):
     s['m'] = np.array([float(m.get(k, 1.0)) for k in names])
     if (s['m'] < 0).any():
         raise ValueError('council multipliers are not negative')
-    if int(s['n_one']) != s['n_one'] or not 1 <= s['n_one'] <= len(names):
+    if int(s['n_one']) != s['n_one'] or not 1 <= s['n_one'] <= (len(names) if 'n_one' in (spec or {}) else s['n_one']):                  # 427c: the default 6 stands on a smaller base (as it always did); a value given is checked against it
         raise ValueError(f"n_one (the taxes of phase one, the first of the base) is a whole number from 1 to {len(names)}, not {s['n_one']!r}")
     s['n_one'] = int(s['n_one'])
     if s['order'] == 'ascending' and (s['m'][:s['n_one']] == 0).any():
