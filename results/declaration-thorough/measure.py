@@ -98,6 +98,8 @@ def records(raw, k=0):
     died = [int(np.ceil((i + 1) * 30 / n)) for i in range(n)]
     phi = np.asarray(rp['phi'])[:, rp['names'].index('iht'), :]                                        # (T, P)
     keep = np.stack([1.0 - phi[y - 1] for y in died])                                                  # inheritance tax still in force at each phase's death
+    if STATE['zero']:                                                                                  # the current system keeps inheritance tax in full: the replacement rule retires taxes on its
+        keep = np.ones_like(keep)                                                                      # calendar even when the WDT raises nothing (428c S4's first run read a part-retired one)
     net = E - keep[:, :, None] * iht(E)
     b = raw.base
     pay = b.wealth >= b.w_min
