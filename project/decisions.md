@@ -4,6 +4,8 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 
 ## 2026-12-17
 
+- **415c: the fund cap added to run 10 as an arm (author, 2026-12-17):** the fund's size has been limited by rule in 336c and 391c (the cap, `fund_cap` and `fund_cap_gdp`, with `replace` or `rebate`), 360c and 361c (cap cover floor, `replace_safe`), 426c (actuarial rule: failed) and 431c (the gate, retention 0 to 0.5: fund 4.5 to 8.4 times GDP). The GDP-form cap at 3, 5 and 10 times GDP with `replace` is added to every pace of run 10, beside the gate arms and the uncapped fund, with the fund reported against GDP and the asset base. Which rule is a council decision.
+
 - **415c (run 10) updated with the findings since 2026-12-14 (guru, author, 2026-12-17):** 426c's fund-size arm replaced by 431c's gate arms (tolerance, retention, commitment; architectures run as one gated arm unless 427c separates them); the lien on by default with `lien_netting` net or gross as an arm; the design stores the final schedule and council reactions per cell for the 432c rebuild of the block; to be updated again when 428c and 427c are done. Still on hold.
 
 - **427c assigned to agent 6 (author, 2026-12-17):** its Needs (426c, 431c, 433c) are done; item 1 now reproduces both the lien-off base (212/2, 184/0) and 433c S4's lien-on base; item 4's switch table gains `lien_netting`, `commit_basis` and the 431c switches. Agent 6's mode is unchanged.
