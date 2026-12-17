@@ -17,20 +17,30 @@ MARKET_LABEL = "the path's market return, like the legacy arm (a labelled scenar
 
 
 def pension_gain_lien(levers):
-    """425c, the lever `pension_gain_lien`: None for `off` (default: every number as before, byte for byte), True for `on`: the gain tax of a line with no units on any route (421c: charged to nothing) is carried as a lien on the pension, settled at death up to the pension (N18, 138c). Household arm only."""
-    v = levers.get('pension_gain_lien', 'off')
+    """425c, the lever `pension_gain_lien`; on by default since 433c (author, 2026-12-16): True for `on` (the default): the gain tax of a line with no units on any route (421c: charged to nothing) is carried as a lien on the pension, settled at death up to the pension (N18, 138c); None for `off`, the labelled arm that reproduces 421c's world (charged to nothing). Household arm only: the legacy arm keeps no ledger and ignores it, bit for bit."""
+    v = levers.get('pension_gain_lien', 'on')
     if v not in ('off', 'on'):
         raise ValueError(f"pension_gain_lien must be 'off' or 'on', not {v!r}")
     return True if v == 'on' else None
 
 
+def lien_netting(levers):
+    """433c, the lever `lien_netting` (a council decision; default `net`, as 425c built it): None for `net`, 'gross' for `gross`: the pension-gain lien is collected, accrued and settled exactly as under net, but the assessment reads the gross pension, so the line's base and its rate do not see the lien. Read only with `pension_gain_lien` on."""
+    v = levers.get('lien_netting', 'net')
+    if v not in ('net', 'gross'):
+        raise ValueError(f"lien_netting must be 'net' or 'gross', not {v!r}")
+    return 'gross' if v == 'gross' else None
+
+
 def pgl(ctx, cls):
-    """`cls` itself when the lever is off; else a subclass whose book hands the tax no route can carry to the lien callback (kernel.assess)."""
+    """`cls` itself when the lever is off; else a subclass whose book hands the tax no route can carry to the lien callback (kernel.assess); under `lien_netting` gross the hook also keeps that lien out of the kernel's pension."""
     if getattr(ctx, 'pglien', None) is None:
         return cls
+    gross = getattr(ctx, 'lnet', None) == 'gross'
 
     class PensionGainLien(cls):
         pg_lien = True
+        ln_gross = gross
     return PensionGainLien
 
 

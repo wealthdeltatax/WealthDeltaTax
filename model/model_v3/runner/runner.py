@@ -36,6 +36,7 @@ from dataclasses import dataclass, replace
 
 import numpy as np
 
+from model_v3.core import architecture as ar_sw
 from model_v3.core import base as bs
 from model_v3.core import burden as bd
 from model_v3.core import declare as dc
@@ -86,6 +87,7 @@ class Ctx:
     gdp_g: float
     cache: dict
     anchor: object = None               # line_anchor.setting(levers) (341c): None (the arm as before) or the anchor, a fraction a year over the index
+    arch: object = None                 # architecture.setting(levers) (431c): None (off) | the ring-fence, the gate, the backstop's recovery rule
     arm: object = 'legacy'              # 'legacy' or 'household' (arm.build: a dict names the scenario): read by core_run
     declare: object = None              # declare.setting(levers) (428c): None (everyone declares true values) or the declaration types
     eff: object = None                  # effects.setting(levers) (311c): None, every effect lever 0
@@ -97,9 +99,10 @@ class Ctx:
     lbound: object = None               # waterfall.bound_setting(levers) (349c): None | 'a3' | the multiple of GDP the l A part of L* is capped at
     levy: object = None                 # levy.setting (284c): None, M1b is I-D7a every year; else {'tau'}, the credited levy
     lines: str = 'persons'              # line_growth.setting(levers) (338c): 'persons' (default, as before) or 'cohort'
+    lnet: object = None                 # switches.lien_netting(levers) (433c): None (net, default) | 'gross': the assessment reads the gross pension
     order: object = None                # fund_switches.order (276c): None, the replacement rule's parallel order
     paydown: object = None              # waterfall.paydown_setting(levers) (410c): None | dict(q, how, rate, stock)
-    pglien: object = None               # switches.pension_gain_lien(levers) (425c): None (off) | True: the gain tax of a unit-free line is a lien
+    pglien: object = None               # switches.pension_gain_lien(levers) (425c; on by default, 433c): None (off) | True: the gain tax of a unit-free line is a lien
     promise: object = None              # promise(levers) (313c): None, no coverage floor | {'cover', 'fall'}
     rate: object = None                 # threshold.rate_setting(levers) (399c): the lever `rate_control`
     regime: object = None               # waterfall.regime(levers) (339c): None (rule), or the backstop or the capped promise
@@ -133,6 +136,7 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
     return Ctx(pack, reg, mp, tuple(tier1), frozenset(manifest_ids), frozenset(once), {i: float(reg[i].central) for i in ids}, rv.taxes(pack, mp['x2']['lines'], mp['parts']), bill, income,
                one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {},
                anchor=la.setting(levers),
+               arch=ar_sw.setting(levers),
                declare=dc.setting(levers),
                eff=ef.setting(levers),
                fcap=wf.cap_setting(levers),
@@ -142,6 +146,7 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
                lbound=wf.bound_setting(levers),
                levy=lv.setting(levers),
                lines=lg.setting(levers),
+               lnet=sw.lien_netting(levers),
                order=fs.order(levers),
                paydown=wf.paydown_setting(levers),
                pglien=sw.pension_gain_lien(levers),
@@ -385,6 +390,8 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None):
         raise RunnerError('fund_cap needs --fund waterfall, and cap_release replace and replace_safe need the replacement too')
     if ctx.fflow and ('waterfall' not in kw or 'repl' not in kw):
         raise RunnerError('flow_cap needs --fund waterfall with the replacement')
+    if ctx.arch and ('waterfall' not in kw or ('gate' in ctx.arch and 'repl' not in kw)):
+        raise RunnerError('ringfence and repay_* need --fund waterfall, sustain_gate the replacement too')
     kw = wf.attach(kw, ctx.regime)
     h, ms = int(theta['I-D14e']), theta['I-D8a']
     r = rv.revenue(run, ctx.gdp0, ef.levy(ctx.eff, lv.net(ctx.levy, theta, g, gdp_g), T), ctx.rec, g, ctx.exp, c, int(theta['I-D14d']), ms, ms, h, ar.safe(T, P), theta['I-D14f'] / 100, eta=(eta := fsw.tax_eta(ctx)), fl=fl, **ef.fund_kw(ctx.eff, kw))

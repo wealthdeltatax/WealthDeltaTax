@@ -1,0 +1,24 @@
+{
+ "brief": "431c",
+ "name": "ring-fenced buffer and replacement gate with a part-repaid backstop",
+ "args": [
+  "--lever",
+  "council_control={\"levels\": 5, \"lag\": 1}",
+  "--lever",
+  "promise_regime=backstop",
+  "--lever",
+  "repay_share=0.5",
+  "--lever",
+  "repay_rate_pct=1.75",
+  "--lever",
+  "ringfence=on",
+  "--lever",
+  "sustain_gate=on",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

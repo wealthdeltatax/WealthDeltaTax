@@ -1,4 +1,4 @@
-"""Brief 425c: the tax assessed on the pension gain of a line with no units on any route (421c: charged to nothing) is carried as a lien when `pension_gain_lien` is on (kernel.assess hands it to cap_cb); off, every number is as before."""
+"""Brief 425c: the tax assessed on the pension gain of a line with no units on any route (421c: charged to nothing) is carried as a lien when `pension_gain_lien` is on (kernel.assess hands it to cap_cb); off, every number is as before. Brief 433c: on is the default; `lien_netting` net (default) nets the lien from the pension, gross collects it the same way but leaves the assessment the gross pension."""
 import numpy as np
 
 from model_v3.core import kernel as K
@@ -53,8 +53,8 @@ ST = dict(pos=POS, income=np.array([0.0]), sav=np.array([0.0]), acc=np.array([0.
 GAIN = dict(property=0.0, net_financial=0.0, physical=0.0, pension=0.2)
 
 
-def household(pg, years=2, r_def=0.0):
-    ctx = type('C', (), {'pglien': True if pg else None})()
+def household(pg, years=2, r_def=0.0, gross=False):
+    ctx = type('C', (), {'pglien': True if pg else None, 'lnet': 'gross' if gross else None})()
     h = sw.pgl(ctx, arm.HouseholdHook)(ST, GAIN, 0.0)
     book = K.Book(1, {'A': np.array([0.05])}, r_def=r_def)
     for t in range(1, years + 1):
@@ -64,7 +64,7 @@ def household(pg, years=2, r_def=0.0):
 
 def test_the_lever_off_is_the_hook_itself_and_on_sets_the_book_flag():
     ctx = type('C', (), {'pglien': None})()
-    assert sw.pgl(ctx, arm.HouseholdHook) is arm.HouseholdHook and sw.pension_gain_lien({}) is None and sw.pension_gain_lien({'pension_gain_lien': 'on'}) is True
+    assert sw.pgl(ctx, arm.HouseholdHook) is arm.HouseholdHook and sw.pension_gain_lien({'pension_gain_lien': 'off'}) is None and sw.pension_gain_lien({}) is True and sw.pension_gain_lien({'pension_gain_lien': 'on'}) is True
     assert household(True, 1)[1].pg_lien is True and household(False, 1)[1].pg_lien is False
 
 
@@ -79,3 +79,36 @@ def test_a_unit_free_line_in_a_household_run_is_charged_to_nothing_off_and_to_th
     on.settle(b1)                                                                               # the horizon: the pension is drawn, nothing is left over a pension of 6+
     assert on.PL[0] == 0 and np.isclose(on.set_c[0] + on.set_p[0] + on.wo[0], bal, atol=1e-9)               # all of it is settled or written off
     assert abs(on.account()['residual'][0]) < 1e-9
+
+
+def test_433c_on_is_the_default_and_net_the_default_netting():
+    assert sw.pension_gain_lien({}) is True and sw.pension_gain_lien({'pension_gain_lien': 'off'}) is None
+    assert sw.lien_netting({}) is None and sw.lien_netting({'lien_netting': 'net'}) is None and sw.lien_netting({'lien_netting': 'gross'}) == 'gross'
+    try:
+        sw.lien_netting({'lien_netting': 'both'})
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('lien_netting must be net or gross')
+    ctx = type('C', (), {'pglien': True, 'lnet': None})()
+    assert sw.pgl(ctx, arm.HouseholdHook).ln_gross is False and arm.HouseholdHook.ln_gross is False
+
+
+def test_net_and_gross_collect_the_same_lien_but_only_net_lowers_the_pension_the_assessment_reads():
+    net, bn = household(True, 3)
+    gross, bg = household(True, 3, gross=True)
+    assert np.isclose(net.PL[0], gross.PL[0]) or gross.PL[0] > net.PL[0]                     # year 3's gain is assessed on a larger pension under gross, so gross collects at least as much
+    assert np.all(net.PG == 0.0) and 0.0 < gross.PG[0] <= gross.PK[0] + 1e-12                  # the gross arm's part of PK is the tax of the years the line held no units; a route's cap excess is netted as before
+    assert gross.PL[0] >= net.PL[0] and bg.pen[0] > bn.pen[0]                                 # gross: the kernel's pension is not reduced by the gain lien
+    assert np.isclose(bg.pen[0], gross.q['pension'][0] - (gross.PK[0] - gross.PG[0]))        # ... it is the pension less the cap's part only
+    assert np.isclose(bn.pen[0], net.q['pension'][0] - net.PK[0])
+    for h in (net, gross):
+        assert abs(h.account()['residual'][0]) < 1e-9 and np.isclose(h.lien()['bal'][0], h.PL[0])
+
+
+def test_gross_settles_in_full_and_the_ties_hold():
+    h, b = household(True, 3, gross=True)
+    bal = h.PL[0]
+    h.settle(b)
+    assert h.PL[0] == 0 and h.PG[0] == 0 and h.PK[0] == 0 and np.isclose(h.set_c[0] + h.set_p[0] + h.wo[0], bal, atol=1e-9)
+    assert abs(h.account()['residual'][0]) < 1e-9

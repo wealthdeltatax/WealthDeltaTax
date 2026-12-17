@@ -117,6 +117,7 @@ class Replacement:
         self.seen = None
         self.ctl = None if self.spec['council'] is None else cn.Control(self.spec['council'], T, P)                           # 364c: the proactive council's control (None: off)
         self.REINST = np.zeros((T, P))
+        self.gate, self.shut, self.over = None, np.zeros(P, bool), np.zeros(P, int)          # 431c: the waterfall sets `gate` (envelope, setting) each year
 
     @property
     def cap(self):
@@ -174,19 +175,23 @@ class Replacement:
         if self.ctl is not None:
             self.ctl.observe(t, c, L, rsum(self.phi * self._base(t)), flow)
 
-    def _reinstate(self, t, base):
-        """364c: at a negative level the retired taxes come back, pro rata to their retired receipts, by |f| x pounds of the forward step's size (capped at D); same year, before D_t is paid."""
+    def _reinstate(self, t, base, size=None):
+        """364c: at a negative level the retired taxes come back, pro rata to their retired receipts, by |f| (431c: at least 1 where the gate's shortfall has persisted) x pounds of the forward step's size (capped at D); same year, before D_t is paid."""
+        if size is None:
+            size = 0.0 if self.ctl is None else np.maximum(-self.ctl.f, 0.0)
+        if self.gate:                                                                        # 431c: a persistent shortfall brings one step a year back
+            size = np.maximum(size, 1.0 * (self.over >= self.gate[1]['years']))
         m, n1 = self.spec['m'][:, None], self.spec['n_one']
         scope = np.vstack([np.ones((n1, base.shape[1]), bool), self.phi[n1:] > TOL])
         D = rsum(self.phi * base)
-        Q = np.minimum(np.maximum(-self.ctl.f, 0.0) * self.spec['x'] * rsum(m * base * scope), D)
+        Q = np.minimum(size * self.spec['x'] * rsum(m * base * scope), D)
         self.phi = self.phi * (1.0 - np.where(D > TOL, Q / np.where(D > TOL, D, 1.0), 0.0))[None, :]
         self.REINST[t] = Q
 
     def demand(self, t):
         """(D_t, Delta_t): the revenue already replaced, and the cost of the next planned step if it were made (213c's L* target reads it)."""
         base = self._base(t)
-        if self.ctl is not None:
+        if self.ctl is not None or self.gate:
             self._reinstate(t, base)
         m, x, n1, el = self.spec['m'][:, None], self.spec['x'], self.spec['n_one'], self._open(self.phi)
         if self.ctl is not None:                                                         # 364c: the planned step at the level's share of the cap (a reversing or holding year plans no cut)
@@ -198,6 +203,12 @@ class Replacement:
         self.seen = (base, step)
         self.d, self.delta = rsum(self.phi * base), rsum(step * base)
         return self.d, self.delta
+
+    def judge(self, t):
+        """431c, called by the waterfall after `demand` (a study hook may replace `demand`): `shut`, no step may open; `over`, years in a row D has been above the envelope."""
+        E, s = self.gate
+        self.shut = (rsum(self.seen[0]) if s['completion'] else self.d + self.delta) > s['tol'] * E + TOL
+        self.over = np.where(self.d > E + TOL, self.over + 1, 0)
 
     def _fill(self, rem, base):
         """The pounds `rem` (P,) turned into cuts, the extra cut's way; changes `phi` and returns the pounds spent."""
@@ -250,6 +261,8 @@ class Replacement:
         self.started, self.start_year = self.started | new, np.where(new, t + 1, self.start_year)
         paused = L < s['p'] * Lt - TOL
         go = self.started & ~paused
+        if self.gate:                                                                        # 431c: no step over the sustainable envelope
+            go, paused = go & ~self.shut, paused | (go & self.shut)
         if s['cover'] > 0:                                                                    # 313c promise_floor: a step opens only if S + L stays at c x Lambda_t after it is paid; else it waits (a pause)
             if self.liab is None:
                 raise ValueError('cover > 0 (313c) needs the liability series run_lines records with claim_phi > 0')

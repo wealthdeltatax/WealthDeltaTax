@@ -1,0 +1,188 @@
+{
+ "brief": "431c",
+ "stage": "S3",
+ "runs": 2034,
+ "paths": 500,
+ "years": 300,
+ "paces": [
+  10,
+  34,
+  70
+ ],
+ "seeds": [
+  20261118,
+  20261125,
+  20261201
+ ],
+ "settings": {
+  "current": {},
+  "rule426": {},
+  "A_t100": {
+   "ringfence": "on",
+   "sustain_gate": "on",
+   "gate_tolerance": 1.0
+  },
+  "A_t90": {
+   "ringfence": "on",
+   "sustain_gate": "on",
+   "gate_tolerance": 0.9
+  },
+  "A_t75": {
+   "ringfence": "on",
+   "sustain_gate": "on",
+   "gate_tolerance": 0.75
+  },
+  "B_t100": {
+   "ringfence": "on",
+   "sustain_gate": "on",
+   "promise_regime": "backstop",
+   "repay_share": 0.5,
+   "repay_rate_pct": 1.75,
+   "gate_tolerance": 1.0
+  },
+  "B_t90": {
+   "ringfence": "on",
+   "sustain_gate": "on",
+   "promise_regime": "backstop",
+   "repay_share": 0.5,
+   "repay_rate_pct": 1.75,
+   "gate_tolerance": 0.9
+  },
+  "B_t75": {
+   "ringfence": "on",
+   "sustain_gate": "on",
+   "promise_regime": "backstop",
+   "repay_share": 0.5,
+   "repay_rate_pct": 1.75,
+   "gate_tolerance": 0.75
+  },
+  "B0_t100": {
+   "ringfence": "on",
+   "sustain_gate": "on",
+   "promise_regime": "backstop",
+   "repay_share": 0.0,
+   "gate_tolerance": 1.0
+  },
+  "B0_t90": {
+   "ringfence": "on",
+   "sustain_gate": "on",
+   "promise_regime": "backstop",
+   "repay_share": 0.0,
+   "gate_tolerance": 0.9
+  },
+  "B0_t75": {
+   "ringfence": "on",
+   "sustain_gate": "on",
+   "promise_regime": "backstop",
+   "repay_share": 0.0,
+   "gate_tolerance": 0.75
+  },
+  "C_t100": {
+   "sustain_gate": "on",
+   "gate_tolerance": 1.0
+  },
+  "C_t90": {
+   "sustain_gate": "on",
+   "gate_tolerance": 0.9
+  },
+  "C_t75": {
+   "sustain_gate": "on",
+   "gate_tolerance": 0.75
+  },
+  "A_m0": {
+   "ringfence": "on",
+   "sustain_gate": "on",
+   "gate_retention": 0.0
+  },
+  "A_m50": {
+   "ringfence": "on",
+   "sustain_gate": "on",
+   "gate_retention": 0.5
+  },
+  "B_m0": {
+   "ringfence": "on",
+   "sustain_gate": "on",
+   "promise_regime": "backstop",
+   "repay_share": 0.5,
+   "repay_rate_pct": 1.75,
+   "gate_retention": 0.0
+  },
+  "B_m50": {
+   "ringfence": "on",
+   "sustain_gate": "on",
+   "promise_regime": "backstop",
+   "repay_share": 0.5,
+   "repay_rate_pct": 1.75,
+   "gate_retention": 0.5
+  },
+  "B0_m0": {
+   "ringfence": "on",
+   "sustain_gate": "on",
+   "promise_regime": "backstop",
+   "repay_share": 0.0,
+   "gate_retention": 0.0
+  },
+  "B0_m50": {
+   "ringfence": "on",
+   "sustain_gate": "on",
+   "promise_regime": "backstop",
+   "repay_share": 0.0,
+   "gate_retention": 0.5
+  },
+  "C_m0": {
+   "sustain_gate": "on",
+   "gate_retention": 0.0
+  },
+  "C_m50": {
+   "sustain_gate": "on",
+   "gate_retention": 0.5
+  },
+  "A_K200": {
+   "ringfence": "on",
+   "sustain_gate": "on",
+   "ringfence_confidence": 200,
+   "ringfence_horizon": 5
+  },
+  "B_K200": {
+   "ringfence": "on",
+   "sustain_gate": "on",
+   "promise_regime": "backstop",
+   "repay_share": 0.5,
+   "repay_rate_pct": 1.75,
+   "ringfence_confidence": 200,
+   "ringfence_horizon": 5
+  },
+  "B0_K200": {
+   "ringfence": "on",
+   "sustain_gate": "on",
+   "promise_regime": "backstop",
+   "repay_share": 0.0,
+   "ringfence_confidence": 200,
+   "ringfence_horizon": 5
+  },
+  "A_completion": {
+   "ringfence": "on",
+   "sustain_gate": "on",
+   "gate_commitment": "completion"
+  },
+  "B_completion": {
+   "ringfence": "on",
+   "sustain_gate": "on",
+   "promise_regime": "backstop",
+   "repay_share": 0.5,
+   "repay_rate_pct": 1.75,
+   "gate_commitment": "completion"
+  },
+  "B0_completion": {
+   "ringfence": "on",
+   "sustain_gate": "on",
+   "promise_regime": "backstop",
+   "repay_share": 0.0,
+   "gate_commitment": "completion"
+  },
+  "C_completion": {
+   "sustain_gate": "on",
+   "gate_commitment": "completion"
+  }
+ }
+}

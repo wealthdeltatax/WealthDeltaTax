@@ -1,6 +1,6 @@
 # 433: The pension-gain lien on by default
 
-- **Status:** underway; agent on `code/433-lien-default`, Manual; S1 done and approved by the guru and the author 2026-12-16; amended 2026-12-16 (netting arm, reconciliation); S2 may start
+- **Status:** done; PR 248 merged and retired 2026-12-17
 - **Agent:** none
 - **Needs:** none
 - **Length:** 2

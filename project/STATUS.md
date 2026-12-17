@@ -12,9 +12,9 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | free |  |
 | Agent 3 | 428c (The tolerant zone and the government's rev…) |  |
-| Agent 4 | free |  |
-| Agent 5 | 431c (The refund and replacement architecture) |  |
-| Agent 6 | free |  |
+| Agent 4 | 434c (The majority block rebuilt on the househol…) |  |
+| Agent 5 | free |  |
+| Agent 6 | 427c (The base and the pins before run 10) |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
@@ -25,6 +25,8 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-17: 433c retired (PR 248): the pension-gain lien is on by default; `lien_netting` net or gross is a council arm; receipts +32%, breach moves at most 2 points.
+- 2026-12-17: 431c retired (PR 246: three fund architectures compared; the gate, not the architecture, decides; the fund stays 4 to 16 x GDP at year 100). 433c S2 and S3 in draft PR 248.
 - 2026-12-16: 426c retired (PRs 242, 247: the fund-size rule fails the replacement promise at every commitment basis; architecture is 431c). PRs 244 and 245 (429c, 430c) retired earlier today; 433c, 431c and 428c underway.
 - 2026-12-16: 414w retired (PR 243, findings digest refreshed). 426c S1+S2 merged (PR 242: fund-size rule; S3 sweep with agent 6 continues).
 - 2026-12-16 briefs 428c (tolerant zone, thorough), 429c (WFR fair), 430c (LDW majority block) written, unassigned.
