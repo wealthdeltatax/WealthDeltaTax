@@ -1,6 +1,6 @@
 # 428: The tolerant zone and the government's revenue: thorough, discounted, population-wide
 
-- **Status:** underway; agent 3, Manual mode; S1 and the declaration switch done on `code/428c-declaration-thorough`; amended by the author 2026-12-16 (see Amendment); S2 may start
+- **Status:** done; PR 250 merged and retired 2026-12-17
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3

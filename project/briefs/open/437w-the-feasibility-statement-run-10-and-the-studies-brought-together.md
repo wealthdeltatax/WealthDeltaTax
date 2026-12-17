@@ -2,7 +2,7 @@
 
 - **Status:** hold; assigned to agent 3 (author, 2026-12-17); waits for 415c, 435c, 436c, 428c and 432c
 - **Agent:** 3
-- **Needs:** 415c, 435c, 436c, 428c, 432c
+- **Needs:** 415c, 435c, 436c, 432c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-17

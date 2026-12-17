@@ -3,6 +3,7 @@
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
 ## 2026-12-17
+- **428c retired; PR 250 merged on green `standard-checks` (tip 30c95d5a).** Final report: extreme understating is self-defeating (Rich List final wealth 0.43 at α 0.1, 0.68 at 0.5); revenue within 0.95 to 1.012 of honest over 300 years; overstating's gain comes mainly from the grandfathered opening value (author's wording of claim iii); no enforcement is a logical conclusion for understating only. 437w no longer needs 428c. OpenAI delivered 439r as OA-20261217-07 (copied, indexed under discussion; ten author questions open).
 
 - **OpenAI notes OA-20261217-01 to -06 ruled (author, 2026-12-17: agree with the guru's views):** a report contract (viability as a vector, boundaries with unknown regions, interactions, uncertainty, labelled axes, a claim table) and the combined-funding condition T_t + p_t F_t >= D_t (T net, time-varying, household arm; the legacy 13.8 to 15.4% is an upper bound, not T) added to 415c, 435c and 436c; the fund, the nine and the six also reported at years 100, 200 and 300; sovereign-fund scale and return-envelope context (OA-05, -06) go to 436c and 437w, figures flagged for 416r. 435c's R figures are lower bounds. **Assigned:** 439r and 435c agent 2; 436c agent 5; 415c and 438c agent 6; 432c agent 4; 437w agent 3; 416r to 418c unassigned (late). Modes unchanged.
 

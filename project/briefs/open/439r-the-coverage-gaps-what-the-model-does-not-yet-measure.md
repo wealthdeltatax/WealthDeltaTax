@@ -1,7 +1,7 @@
 # 439: The coverage gaps: what the model does not yet measure
 
-- **Status:** ready; assigned to agent 2 (author, 2026-12-17); Needs none; start now
-- **Agent:** 2
+- **Status:** author; OpenAI delivered the inventory as OA-20261217-07 (2026-12-17); waiting on the author's ten rulings, then the guru writes project/coverage-gaps.md
+- **Agent:** openai
 - **Needs:** none
 - **Length:** 1
 - **Asks:** the author's rulings on the list (one answer per item)
