@@ -1,0 +1,61 @@
+# 428c S4: the sensitivities of the declaration study (results/declaration-thorough/sensitivity.py), four parts (situation x pace), once with the pension-gain lien on and once off, then a merge for each. S3 (population.py) ran from this file at f698162d (run 50033796981). A study run, not a check: [dry] in the head commit message of a push to the branch
+# runs the smoke size, [run] the study, or dispatch.
+name: 428c declaration thorough
+run-name: 428c ${{ inputs.by || 'code' }} declaration ${{ (inputs.smoke || contains(github.event.head_commit.message, '[dry]')) && 'dry' || 'study' }}
+on:
+  push:
+    branches: ['code/428c-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      smoke: {description: 'Smoke size (the dry run)', type: boolean, default: false}
+concurrency:
+  group: study-428c-${{ github.ref }}-${{ (contains(github.event.head_commit.message, '[run]') || contains(github.event.head_commit.message, '[dry]') || github.event_name == 'workflow_dispatch') && 'study' || github.run_id }}   # an untagged push never takes a queued study's place
+  cancel-in-progress: false
+jobs:
+  gate:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[dry]') || contains(github.event.head_commit.message, '[run]')
+    runs-on: ubuntu-latest
+    outputs:
+      flag: ${{ steps.f.outputs.flag }}
+      tag: ${{ steps.f.outputs.tag }}
+    steps:
+      - id: f
+        run: |
+          if [ "${{ (inputs.smoke || contains(github.event.head_commit.message, '[dry]')) && 'dry' || 'study' }}" = dry ]; then
+            echo "flag=--smoke" >> "$GITHUB_OUTPUT"; echo "tag=428c-dry" >> "$GITHUB_OUTPUT"
+          else
+            echo "flag=" >> "$GITHUB_OUTPUT"; echo "tag=428c" >> "$GITHUB_OUTPUT"
+          fi
+  part:
+    needs: gate
+    strategy:
+      fail-fast: false
+      matrix:
+        lien: ['on', 'off']
+        part: [0, 1, 2, 3]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 428c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/declaration-thorough/sensitivity.py --part ${{ matrix.part }} --lien ${{ matrix.lien }} ${{ needs.gate.outputs.flag }} --workers {nproc} --out out
+      out_dir: out
+      artifact: ${{ needs.gate.outputs.tag }}-${{ matrix.lien }}-part-${{ matrix.part }}
+      timeout: 355
+  merge:
+    needs: [gate, part]
+    strategy:
+      fail-fast: false
+      matrix:
+        lien: ['on', 'off']
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 428c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/declaration-thorough/sensitivity.py --merge fetched --out out
+      fetch_pattern: ${{ needs.gate.outputs.tag }}-${{ matrix.lien }}-part-*
+      out_dir: out
+      artifact: ${{ needs.gate.outputs.tag }}-${{ matrix.lien }}-results
+      timeout: 30
+      print: sensitivity.csv
+      print_max_kb: 600

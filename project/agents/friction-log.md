@@ -24,3 +24,8 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Instruction: `project/github/study-caller.yml.template` (branches `code/NNN-*`) and `AGENTS.md` Names
 - Happened: branch named `code/429c-welfare-fair`; the pattern `code/429-*` did not match it, so the `[run]` push started nothing, with no message.
 - Cost: about 8 minutes and a second marked commit. Suggest: template says `code/NNN*`.
+
+## 2026-12-17, code / 428c: a queued study run is replaced by any later push
+- The workflow's concurrency group (the study-caller pattern: one group a ref) keeps one pending run, so a push with no `[run]` tag, such as the commit that records a run id, would replace a queued study run with a run that skips every job.
+- Worked around by holding the run-id commit until the study run had started. Suggested: put the tag in the group name, or filter untagged pushes before the group.
+

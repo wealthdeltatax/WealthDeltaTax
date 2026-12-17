@@ -1,0 +1,14 @@
+{
+ "brief": "428c",
+ "name": "declaration",
+ "args": [
+  "--lever",
+  "declaration={\"alpha\": [1.0, 0.8, 1.25], \"share\": [0.5, 0.25, 0.25]}",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}
