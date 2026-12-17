@@ -1,6 +1,6 @@
 # 428c: does the Wealth Delta Tax need valuation enforcement? Final report
 
-Runs: S2 (`measure.md`, local, commit 81082898, one seed, pension-gain lien off); S3 (`population.md`, run 50033796981, commit f698162d, lien off); S4 (run 50049749778, commit 0d911d3c, lien on and off). Headline household arm, unreactive council, 999 paths a cell in S3 and S4. Discount rates and external figures are cited in `measure.md`. A declaration ratio α is declared value over true value.
+Runs: S2 (`measure.md`, local, commit 81082898, one seed, pension-gain lien off); S3 (`population.md`, run 50033796981, commit f698162d, lien off); S4 (runs 50049749778, commit 0d911d3c, and 50056935011, commit e4f2458f; lien on and off; the second corrects the current-system columns only). Branch `code/428c-declaration-thorough`. Headline household arm, unreactive council, 999 paths a cell in S3 and S4. Discount rates and external figures are cited in `measure.md`. A declaration ratio α is declared value over true value.
 
 ## Verdicts
 
@@ -47,7 +47,29 @@ Over every α and both paces, breach moves by -3.0 to +2.7 points and the share 
 
 ## Against the current system
 
-S2 (lien off, honest declaration): the paying deciles end with 0.96 of their final wealth under the current system, the Rich List with 0.32 (a) and 0.28 (b). The S4 columns for this comparison were wrong in run 50049749778 (inheritance tax partly retired in the current-system run) and are being rerun.
+Final wealth at first death under the WDT over the same household's final wealth under the current system (same paths and death date). S4, x = 10, lien on; lien off gives the same figures to three places.
+
+| base variant | deciles, a | deciles, b | Rich List, a | Rich List, b |
+|---|---|---|---|---|
+| α 0.1 | 0.958 | 0.957 | 0.14 | 0.12 |
+| α 0.5 | 0.961 | 0.959 | 0.22 | 0.19 |
+| α 1 (honest) | 0.965 | 0.962 | 0.32 | 0.28 |
+| α 2 | 0.967 | 0.966 | 0.41 | 0.39 |
+
+- At x = 40 honest declaration gives deciles 0.973 and 0.971, Rich List 0.36 and 0.30.
+- At honest declaration, x = 10: the weaker schedule leaves the deciles at 1.00 and the Rich List at 0.75 (a) and 0.70 (b); the stronger one 0.89 and 0.86, and 0.32 and 0.27.
+- How much of the Rich List is self-declared matters most: at 8% it ends with 0.15 and 0.13 of current-system wealth, against 0.32 and 0.28 on the base mix.
+- The deciles' 3 to 4% shortfall barely depends on α. The misdeclaration effect is small beside the Rich List's change of system.
+- The comparator keeps inheritance tax and omits every other returned tax, so it understates WDT-world wealth a little.
+
+## The zone, and other measures (S2, `measure.md`)
+
+- **Tolerant zone** (UK mix): the Rich List stays within 1% of honest for α 0.98 to 1.01, within 5% for 0.92 to 1.08 (opening value grandfathered). The paying deciles stay within 1% over the whole grid, 0.1 to 5, grandfathered, and up to about 3 with an honest opening value. Curves and both mixes: tables B and C.
+- **Certainty equivalent** (γ = 4, all paying households): moves with final wealth, 0.99 at α 0.1 and 1.00 at α 2.
+- **Discounting:** receipts are read at 2.40% (safe), 4.74% (fund) and the Green Book social rate; tables C and D.
+- **Overstating:** the Rich List's gain comes largely from an overstated opening value (+13% at α 1.25 grandfathered, +1.4% with the opening value honest).
+- **Haircut on all receipts, 0 to 20%:** present value falls one for one and the nine's median year does not move; in situation a the share not there by year 300 rises from 14% to 18%. For scale, today's tax gap is 6.4%, which is non-compliance, not lawful avoidance.
+- **Persistence:** persistent and one-shot declaration differ only for the government, and little at the safe rate.
 
 ## What this cannot show
 
