@@ -1,6 +1,6 @@
 # 435: What carries the nine: the two reverse hypotheses
 
-- **Status:** hold; assigned to agent 2 (author, 2026-12-17); waits for 427c (the base and the pins), then a free agent
+- **Status:** ready; assigned to agent 2 (author, 2026-12-17); 427c merged (PR 249), start now
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2
