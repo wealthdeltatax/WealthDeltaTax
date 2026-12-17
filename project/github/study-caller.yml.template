@@ -4,12 +4,13 @@ name: SLUG study (NNNc)
 run-name: ${{ inputs.by || 'code' }} NNNc SLUG study
 on:
   push:
-    branches: ['code/NNN-*']
+    branches: ['code/NNN*']
   workflow_dispatch:
     inputs:
       by: {description: 'Role tag shown in the run name', default: 'code'}
 concurrency:
-  group: study-NNNc-${{ github.ref }}
+  # the tag is in the group name: an untagged push (the commit that records a run id) falls in another group and cannot replace a queued study run
+  group: study-NNNc-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') }}
   cancel-in-progress: false          # a cancel would lose the run
 jobs:
   study:

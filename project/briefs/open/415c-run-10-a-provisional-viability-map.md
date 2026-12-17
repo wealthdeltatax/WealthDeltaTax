@@ -64,3 +64,5 @@ None open on axes (ruled 2026-12-15); the threshold indexation switch needs a le
 
 ## Implementation notes
 Progress and change reports: `project/progress/415c.md` (the agent's file, 407c).
+
+- **Workflow (guru, 2026-12-17):** write run 10's caller from the updated `project/github/study-caller.yml.template` (branch pattern `code/NNN*`; the tag is in the concurrency group, so the commit that records a run id cannot replace a queued study run).
