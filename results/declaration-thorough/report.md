@@ -10,9 +10,25 @@ Runs: S2 (`measure.md`, local, commit 81082898, one seed, pension-gain lien off)
 | (i) Revenue is close to honest at any declaration | **Holds over the full horizon; wider early** | 300 years, safe rate, every variant: 0.950 to 1.012. First 30 years: 0.94 to 1.11. Everything self-declared (S3): 0.68 to 1.38 in the first 30 years |
 | (ii) The taxpayer's loss grows with the misdeclaration | **Holds for understating, in every variant** | Rich List at 0.1 / 0.5 / 0.9, base: 0.43 / 0.68 / 0.94. Weaker schedule: 0.87 / 0.93 / 0.99. Deciles lose at most 1.6% |
 | (iii) No taxpayer gains by understating, on average | **Holds for taxpayers as a whole** | Decile and Rich List averages are below honest in every S4 cell. Single household types gain at most 0.44% (S4), 0.86% all self-declared (S3) |
-| (iii) Where overstating is not penalised, the state is better off | **Not supported as worded** | 300 years at the safe rate: better in 102 of 108 cells, by at most 1.2%. First 30 years: worse in 104 of 108, by up to 6%. Without verification, situation b: 5% worse over 300 years |
+| (iii) Overstating, where it is not penalised | **Reworded (author, 2026-12-17): it comes mainly from the grandfathered opening value, where it defers receipts; the state ends slightly ahead only over the long run at the safe rate** | S4, 300 years: ahead in 102 of 108 cells, by at most 1.2%. First 30 years: behind in 104 of 108, by up to 6%. Without verification, situation b: 5% worse over 300 years. See below |
 | (iv) A mild error costs little either way | **Holds for the state and the deciles, not for the richest** | At α 0.9 and 1.1: state within 0.3% (300 years) and 1.5% (30 years); deciles within 0.23%; Rich List loses 1.3 to 6.7% at 0.9 and gains 1.4 to 6.8% at 1.1 |
 | (v) No enforcement is needed | **A logical conclusion for understating only** | It follows from the incentive. Nothing here simulates a response. Overstating pays the taxpayer and is not deterred (the author accepts this, 2026-12-16) |
+
+## Overstating comes mainly through the opening value
+
+S3 population arms with any share of adults overstating (α above 1), UK mix, 999 paths a cell, three seeds, lien off. Each range is over 64 cells.
+
+| against all-honest | overstated from the grandfathered opening value | honest opening value, overstated afterwards |
+|---|---|---|
+| Rich List final wealth | +12 to +41% | -1.5 to +1.7% |
+| Paying deciles' final wealth | +0.1 to +0.5% | -0.5 to -0.1% |
+| PV of receipts, first 30 years | -5.1 to -0.2% | +0.1 to +3.5% |
+| PV of receipts, 300 years | 0 to +1.0% | -0.6 to +0.1% |
+
+- **The taxpayer's gain and the state's early shortfall both come from the opening value.** An overstated opening value is an untaxed basis; the true price at death then shows a loss, which is refunded. With an honest opening value the Rich List's gain all but goes and the state collects more in the first 30 years.
+- With everything self-declared a gain of about 10% remains for the Rich List at α 1.5 to 2 (S2, one seed); its source is not isolated.
+
+**A political hypothesis, not a model result (author, 2026-12-17):** the initial grandfathering entries would be public and novel, so they would draw traditional scrutiny and valuation. The model has none of this. It accepts any opening value, so it likely overstates what an overstater could get away with; by how much is not measured.
 
 ## Lien on (the current model)
 
@@ -77,6 +93,6 @@ Final wealth at first death under the WDT over the same household's final wealth
 - Not run: consumption (the 3.5% figure is superseded); S4 at x 20 and 70; schedule variants with re-solved levy rows.
 - The 300-year present value at 2.40% is weighted to far years.
 
-## Open for the author
+## Run 10
 
-Whether declaration becomes a stress arm of run 10.
+Declaration is a separate population run, not a run 10 axis (415c).
