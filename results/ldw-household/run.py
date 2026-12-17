@@ -207,6 +207,20 @@ def situation(mode):
 
 
 @contextmanager
+def lien_off(seed, off):
+    """`off`: the headline run's context with `pension_gain_lien` off (as the stored headline and 428c's measure were made; `main` has it on since 433c)."""
+    cs = load().cs
+    ctx0 = cs.context(seed, cs.N_ALL)[0]
+    old = ctx0.pglien
+    if off:
+        object.__setattr__(ctx0, 'pglien', None)
+    try:
+        yield
+    finally:
+        object.__setattr__(ctx0, 'pglien', old)
+
+
+@contextmanager
 def heir_cap(level):
     """The heir's assessment (the whole estate as a gain from zero, kernel.step_death) at min(rate, level); every other assessment unchanged. `level` None: no clamp."""
     from model_v3.core import kernel as K
@@ -256,8 +270,8 @@ def recorder(cls, log):
     return Recorder
 
 
-def capture(sit, seed, paths, end=ALL_END, incidence='etb'):
-    """One headline cell run once (31 years), keeping what its walk was called with, so the driver can walk the same lines again under its own rate."""
+def capture(sit, seed, paths, end=ALL_END, incidence='etb', off=False):
+    """One headline cell run once (31 years), keeping what its walk was called with, so the driver can walk the same lines again under its own rate. `off`: run it with the pension-gain lien off (the early checks)."""
     H = load()
     from model_v3.runner import runner as R
     seen = dict(walks=0)
@@ -274,7 +288,8 @@ def capture(sit, seed, paths, end=ALL_END, incidence='etb'):
     R.ab.build, R.rv.run_lines = keep_build, keep_walk
     old, H.H = H.H, YEARS + 1
     try:
-        raw = H.run_cell(H.cell(sit, end=end, incidence=incidence), seed, 0, paths)[0]
+        with lien_off(seed, off):
+            raw = H.run_cell(H.cell(sit, end=end, incidence=incidence), seed, 0, paths)[0]
     finally:
         R.ab.build, R.rv.run_lines, H.H = build, walk_, old
     if seen['walks'] != 1 or raw.thr is not None:
@@ -514,7 +529,11 @@ def setups(sits, seeds, paths):
 
 def schedule_job(job):
     t = time.time()
-    r = run_schedule(job, *SETUPS[job['sit']])
+    try:
+        r = run_schedule(job, *SETUPS[job['sit']])
+    except Exception as e:                                                              # one schedule must not lose the run: recorded, and the driver exits non-zero
+        print(f"FAILED {job}: {e!r}", flush=True)
+        return [], [], dict(error=repr(e), **{k: job[k] for k in ('set', 'sit', 'shape', 'cap', 'tau_0', 'k')})
     print(f"{job['set']} {job['sit']} {job['shape']} cap {job['cap']} tau_0 {job['tau_0']} k {job['k']}: {len(r[0])} cells, {time.time() - t:.0f}s", flush=True)
     return r
 
@@ -522,7 +541,11 @@ def schedule_job(job):
 def path_job(cell):
     t = time.time()
     S, HH = SETUPS[cell['sit']]
-    runs = [path_reading(s, HH, cell, s.seed, s.P) for s in S]
+    try:
+        runs = [path_reading(s, HH, cell, s.seed, s.P) for s in S]
+    except Exception as e:
+        print(f"FAILED path {cell}: {e!r}", flush=True)
+        return dict(error=repr(e))
     print(f"path {cell['sit']} {cell['shape']} cap {cell['cap']} target {cell['target']}: {time.time() - t:.0f}s", flush=True)
     return path_windows(runs)
 
@@ -545,11 +568,12 @@ def checks(paths, seed):
     def headline(x=10.0):
         old, H.H = H.H, YEARS + 1
         try:
-            return H.run_cell(H.cell('a', x=x), seed, 0, paths)[0]
+            with lien_off(seed, True):                                                  # G6: the headline check runs with the lien off
+                return H.run_cell(H.cell('a', x=x), seed, 0, paths)[0]
         finally:
             H.H = old
     before = headline()
-    S = {sit: capture(sit, seed, paths) for sit in SITS}
+    S = {sit: capture(sit, seed, paths, off=True) for sit in SITS}
     s = S['a']
     HH = household(s)
     w_low = float(HH.wealth.min())
@@ -583,7 +607,7 @@ def checks(paths, seed):
     say('saving_is_the_runs_own_incidence', np.allclose(sav, np.asarray(s.raw.inc).sum(0), rtol=1e-12), mine=[round(float(v)) for v in sav])
 
     for sit in SITS:
-        c = capture(sit, seed, paths, end=H.PD.END_GBP, incidence='proportional')
+        c = capture(sit, seed, paths, end=H.PD.END_GBP, incidence='proportional', off=True)
         w1 = walk(c, c.rate, lien=False, death_wealth=True)
         w0 = walk(c, lambda W: 0.0 * np.asarray(W, float), lien=False, death_wealth=True)
         phi = np.asarray(c.raw.r['repl']['phi'])[:, list(c.raw.r['repl']['names']).index('iht'), :]
@@ -681,7 +705,10 @@ def main(args):
     json.dump(res, open(out / 'results.json', 'w'), separators=(',', ':'))
     np.savez_compressed(out / 'bills.npz', bills=np.stack(bills), cells=np.array([f"{c['set']}|{c['sit']}|{c['shape']}|{c['cap']}|{c['tau_0']}|{c['k']}|{c['target']}" for c in cells]))
     (out / 'tables.md').write_text(tables(res))
-    print(f'{len(cells)} cells, done in {time.time() - t0:.0f}s', flush=True)
+    errors = [r[2] for r in done if 'error' in r[2]] + [c['path'] for c in cells if 'error' in c.get('path', {})]
+    print(f'{len(cells)} cells, {len(errors)} errors, done in {time.time() - t0:.0f}s', flush=True)
+    if errors:
+        sys.exit(1)
 
 
 if __name__ == '__main__':
