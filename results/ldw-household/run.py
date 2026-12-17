@@ -13,16 +13,17 @@ Run from the repo root.
 import argparse
 import importlib.util
 import json
+import math
 import multiprocessing as mp
 import os
 import sys
 import time
 from contextlib import contextmanager
 from pathlib import Path
+from statistics import NormalDist
 from types import SimpleNamespace
 
 import numpy as np
-from scipy.stats import norm
 
 YEARS, PHASES, PATHS = 30, 10, 200                  # the bill's window: one death generation; the arm's death phases
 ALL_END = 1500.0                                    # threshold ratio 0.005: every adult (430c)
@@ -44,6 +45,22 @@ H = None                                            # results/headline/run.py, l
 
 
 # ───────────── weights and the block ─────────────
+
+_erfc = np.vectorize(math.erfc, otypes=[float])     # the standard normal from the standard library: the runners' pins have no scipy
+
+
+def normal_cdf(x):
+    return 0.5 * _erfc(-np.asarray(x, float) / math.sqrt(2.0))
+
+
+def normal_pdf(x):
+    return np.exp(-0.5 * np.asarray(x, float) ** 2) / math.sqrt(2.0 * math.pi)
+
+
+def normal_ppf(p):
+    """The standard normal quantile of each p; -inf at 0 and below, inf at 1 and above."""
+    inv = NormalDist().inv_cdf
+    return np.array([-np.inf if q <= 0.0 else np.inf if q >= 1.0 else inv(float(q)) for q in np.ravel(p)])
 
 def rake(table, margin=None, it=200):
     """`table` scaled (iterative proportional fitting) so that every row and column sums to 1 / n: the published quintile table with exact quintile margins."""
@@ -67,15 +84,15 @@ def joint_copula(pw, rho, nodes=80):
     r = 2.0 * np.sin(np.pi * rho / 6.0)
     s = np.sqrt(1.0 - r * r)
     upper = np.append(np.cumsum(pw[::-1])[::-1], 0.0)                                   # share at or above each line's lower edge, summed from the top: exact for the tiny Rich List tiers
-    edge = np.clip(norm.isf(upper / upper[0]), -8.5, 8.5)
-    dec = np.clip(norm.ppf(np.linspace(0.0, 1.0, 11)), -40.0, 40.0)
+    edge = np.clip(-normal_ppf(upper / upper[0]), -8.5, 8.5)
+    dec = np.clip(normal_ppf(np.linspace(0.0, 1.0, 11)), -40.0, 40.0)
     x, w = np.polynomial.legendre.leggauss(nodes)
     J = np.zeros((10, len(pw)))
     for i in range(len(pw)):
         lo, hi = edge[i], edge[i + 1]
         z = 0.5 * (hi - lo) * x + 0.5 * (hi + lo)
-        dens = 0.5 * (hi - lo) * w * norm.pdf(z)
-        cdf = norm.cdf((dec[:, None] - r * z[None, :]) / s)
+        dens = 0.5 * (hi - lo) * w * normal_pdf(z)
+        cdf = normal_cdf((dec[:, None] - r * z[None, :]) / s)
         J[:, i] = np.maximum(np.diff(cdf, axis=0) @ dens, 0.0)
     return J * (pw / np.maximum(J.sum(axis=0), 1e-300))[None, :]                       # each line keeps its household share exactly
 
