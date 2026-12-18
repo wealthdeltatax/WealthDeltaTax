@@ -3,6 +3,7 @@
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
 ## 2026-12-18
+- **440c S1 approved (rulings G1 to G5 in the brief):** base = proactive council lag 1, lien on (the tolerant zone keeps 428c's unreactive council); x 10 and 34; the block at the 8% target only; the zone on all five named mixes; fund and breach beside the four headlines; plan under about 3 hours or tell the guru.
 - **440c assigned to agent 3 (author), Manual mode; start now.** 437w stays on hold for agent 3 until its Needs clear.
 - **Coverage rulings (author).** The ten answers to OA-20261217-07 are in 439r's brief; `project/coverage-gaps.md` written; 439r on hold with OpenAI for a second look. **440c** briefed: the route split as a range (the author always wants a range; the register's split is not moved). **Run 11** (after 416r to 418c) takes the refreshed GBR receipts pack and the 268c re-pin; run 10 stands as accurate enough to move on.
 - **436c retired (PR 254). 434c re-staged (author):** Needs 415c; S5 after run 10 measures the chamber questions (time to majority, benefit size, the DR pool, the TP bond grid) on the calibrated schedule; the brief stays open. 439r not retired: the ten rulings and `project/coverage-gaps.md` are still to do.
