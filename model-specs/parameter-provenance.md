@@ -12,7 +12,7 @@ The sibling `parameter-provenance.csv` has the same rows with the full source te
 
 Parameter files covered (the brief named `WDT_Params.toml`, which no longer exists; these are what the model reads now):
 1. `data/input-register/inputs.json`: the input register, one row per input (375).
-2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (89); the `*_note` fields and `pack_mappings` are text and mappings, not values.
+2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (87); the `*_note` fields and `pack_mappings` are text and mappings, not values.
 3. `data/country-packs/GBR/`: the country pack's data files, one row per file, with the manifest's source, date and licence (11 files). The numbers inside the CSVs are published data; they are not listed one by one.
 **Not covered:** numbers fixed in code (tolerances, phase counts, the `N_PHASE` 10, solver bounds) are in `model-specs/assumptions-ledger.md` where they scale or normalise something, and are otherwise not inventoried; `results/headline/` holds a driver, no parameter file; `model-specs/hand-picked-point-draft.md` is a draft of a point, not an input file.
 
@@ -32,9 +32,9 @@ Because "assumption" takes every (J) row, a (J) row that rests on a dataset (for
 | Kind | Rows | data | literature | assumption | not evidenced |
 |---|---|---|---|---|---|
 | register inputs | 375 | 132 | 75 | 156 | 12 |
-| levers | 89 | 0 | 0 | 29 | 60 |
+| levers | 87 | 0 | 0 | 29 | 58 |
 | pack files | 11 | 10 | 0 | 0 | 1 |
-| all | 475 | 142 | 75 | 185 | 73 |
+| all | 473 | 142 | 75 | 185 | 71 |
 
 Of the 375 register inputs, 78 cite no source: 66 are marked (J) (judgement, "assumption") and 12 are "not evidenced". 21 register rows have no single central value (text or list rows); their value cell is empty.
 
@@ -178,7 +178,7 @@ Of the 375 register inputs, 78 cite no source: 66 are marked (J) (judgement, "as
 
 Ranked by how far the failure axes move across the row's own range, **from the reads that already exist**; no run was made for this section. A ranking within one read is an order, not a value: the reads sit on different bases (311c on the pre-389c pack at the old pace, run 8 on the 31.46% pack, 385c on 3,000 paths), and the rerun of run 8 on the rebased pack (389c) moves its numbers by about a point. Effect levers have no range of their own (assumed, default 0), so their move is read at the largest size 311c ran. The summary counts above are regenerated with the table; OA-20261212-14 found the old hand-kept counts stale.
 
-73 not-evidenced rows: 20 ranked from an existing read, 8 read as not moving the axes, 45 unranked with the cheapest run that would rank them.
+71 not-evidenced rows: 20 ranked from an existing read, 8 read as not moving the axes, 43 unranked with the cheapest run that would rank them.
 
 ### Ranked (largest move of political failure first; moves not in percentage points come after the ones that are)
 

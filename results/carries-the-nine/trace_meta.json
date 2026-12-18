@@ -1,0 +1,15 @@
+{
+ "cells": 60,
+ "failed": [],
+ "horizon": 300,
+ "neutral_bad": {},
+ "neutral_ok": true,
+ "paths": 200,
+ "seeds": [
+  20261118,
+  20261125,
+  20261201
+ ],
+ "smoke": false,
+ "wall_s": 247.4
+}

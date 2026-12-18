@@ -6,6 +6,8 @@ Layer 3.55: numpy only (no project import); `arm.build` calls `scenario` and `ho
     arm       the default: the arm's aggregate wealth growth is whatever the lines' class returns, the 1% saving, the 5% pension accrual and 255c's reinvested yield make it. `hook` returns the class itself and `scenario` the
               state and label it was given: every output is byte for byte as before. 341c S1: before tax that aggregate is 1.74 (a) and 3.41 (b) points a year over the GDP index on the mean path, against the situations' 1.10
               and 2.10, because 255c calibrated them on the taxed payer wealth and the tax takes 0.5 and 1.2 points of it.
+    raise     435c, a labelled counterfactual (the author, 2026-12-17): as `external`, and a year in which the arm is below the anchor is lifted to it: the class gains (255c's yield included) are scaled by
+              mu = (G N0 - B) / A above 1, the saving and accrual kept. It invents wealth growth, to find the growth the WDT needs; never a central case, never evidence.
     external  the aggregate growth of the lines, before tax, equals the index plus `line_anchor_pct` points (the evidence rate: the growth of the wealth to GDP ratio with no wealth levy in place). It is set in two steps,
               inside the household year: the saving and the pension accrual are scaled by one factor (0 to 1) until the aggregate equals the anchor; if they at zero still leave it above, they are 0 and every class return
               (255c's reinvested yield included) is scaled by one factor below 1 instead. A year in which the arm is at or below the anchor is left as it is (the anchor is a ceiling, nothing is added).
@@ -21,7 +23,7 @@ the points.
 """
 import numpy as np
 
-SETTINGS = ('arm', 'external')
+SETTINGS = ('arm', 'external', 'raise')
 CLASSES = ('property', 'net_financial', 'physical', 'pension')
 LOW, HIGH = -5.0, 10.0                                   # the admissible points over the index (percent a year)
 RULE = ('the aggregate growth of the lines before tax equals the GDP index plus the anchor: the saving and the pension accrual are scaled together until it does; if they at zero leave it above, every class return is '
@@ -36,9 +38,14 @@ def setting(levers):
     return None if v == 'arm' else float(p) / 100.0
 
 
-def factors(N0, A, B, G):
+def up(levers):
+    """435c: true under `raise` (the anchor also lifts a year in which the arm is below it, by the class returns); false otherwise."""
+    return levers.get('line_anchor', 'arm') == 'raise'
+
+
+def factors(N0, A, B, G, raise_=False):
     """(lam, mu, kind) of one group: N0 the opening wealth, A the year's holding gains, B the saving and the accrual, all adults-weighted sums; G the anchor's growth. kind: 'below' (A + B at or below G x N0: 1, 1), 'flows'
-    (lam = (G N0 - A) / B from 0 to 1, mu 1) or 'returns' (lam 0, mu = G N0 / A below 1)."""
+    (lam = (G N0 - A) / B from 0 to 1, mu 1) or 'returns' (lam 0, mu = G N0 / A below 1). 435c, `raise_`: a group below the anchor (A + B < G x N0, A > 0) is 'raise': lam 1, mu = (G N0 - B) / A above 1."""
     N0, A, B = (np.asarray(x, float) for x in (N0, A, B))
     tgt = G * N0
     below = (N0 <= 0) | (A + B <= tgt + 1e-12 * np.abs(N0))
@@ -47,15 +54,19 @@ def factors(N0, A, B, G):
     lam = np.where(below, 1.0, np.where(flows, lam0, 0.0))
     mu = np.where(below | flows | (A <= 0), 1.0, tgt / np.where(A > 0, A, 1.0))
     kind = np.where(below, 'below', np.where(flows, 'flows', 'returns'))
+    if raise_:
+        lift = (N0 > 0) & (A > 0) & (A + B < tgt - 1e-12 * np.abs(N0))
+        mu = np.where(lift, (tgt - B) / np.where(A > 0, A, 1.0), mu)
+        kind = np.where(lift, 'raise', kind)
     return lam, mu, kind
 
 
 def scenario(ctx, st, label):
-    """(state, label) with the setting stated in the run record when it is `external` (a switch is stated only when on)."""
+    """(state, label) with the setting stated in the run record when it is `external` or `raise` (a switch is stated only when on)."""
     a = getattr(ctx, 'anchor', None)
     if a is None:
         return st, label
-    return st, {**label, 'scenario': {**label['scenario'], 'line_anchor': dict(setting='external', pct=round(100.0 * a, 6), index_pct=round(100.0 * float(ctx.gdp_g), 6), rule=RULE)}}
+    return st, {**label, 'scenario': {**label['scenario'], 'line_anchor': dict(setting='raise' if getattr(ctx, 'anchor_up', False) else 'external', pct=round(100.0 * a, 6), index_pct=round(100.0 * float(ctx.gdp_g), 6), rule=RULE)}}
 
 
 def hook(ctx, base, cls, returns):
@@ -65,7 +76,7 @@ def hook(ctx, base, cls, returns):
     if a is None:
         return cls
     adults = np.asarray(base.adults_k, float)
-    L, G = len(adults), float(ctx.gdp_g) + float(a)
+    L, G, upw = len(adults), float(ctx.gdp_g) + float(a), bool(getattr(ctx, 'anchor_up', False))
 
     class Anchored(cls):
         def _year(self, q, inc, sav, acc, gn):
@@ -78,8 +89,8 @@ def hook(ctx, base, cls, returns):
             two = W0.ndim == 2
             grp = lambda x: (np.asarray(x, float).T if two else np.asarray(x, float).reshape(-1, L)) * adults
             N0, A, B = grp(W0).sum(axis=1), grp(am['CG']).sum(axis=1), grp(am['S']).sum(axis=1)
-            lam, mu, kind = factors(N0, A, B, G)
-            self.anchor_kinds = {k: int((kind == k).sum()) for k in ('below', 'flows', 'returns')}
+            lam, mu, kind = factors(N0, A, B, G, upw)
+            self.anchor_kinds = {k: int((kind == k).sum()) for k in ('below', 'flows', 'returns') + (('raise',) if upw else ())}
             self.anchor_last = dict(lam=lam, mu=mu)
             if (kind == 'below').all():
                 return super()._year(q, inc, sav, acc, gn)

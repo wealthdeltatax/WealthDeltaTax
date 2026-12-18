@@ -10,11 +10,11 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 435c (What carries the nine) | 418c |
-| Agent 3 | 437w (The feasibility statement) | 417c |
-| Agent 4 | 443c (The beneficiary envelope, part 1) | 444c, then 434c |
+| Agent 2 | 418c (What each brief instructed and reported do…) |  |
+| Agent 3 | 437w (The feasibility statement) | 444c, then 417c, 434c |
+| Agent 4 | 443c (The beneficiary envelope, part 1) |  |
 | Agent 5 | 441c (The death-phase timing sensitivity) | 416r |
-| Agent 6 | 442c (Run 11) | 438c |
+| Agent 6 | 445c (Governing Council chambers) | 442c, then 438c |
 | OpenAI agent (notes only) | 439r (The coverage gaps) |  |
 <!-- agents:end -->
 
@@ -25,6 +25,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 435c (PR 252, 2026-12-18): what carries the nine: the fund carries it and its return decides; fund-free the WDT alone needs growth about 1 to 1.5 points over GDP by year 300; the breach that rises with growth is a late-horizon event (years 101 to 300), at most 1.2% by year 100.
 - 415c (PR 251, 2026-12-18): run 10, a provisional viability map: breach at most 1% under the proactive council at the default; the nine fail to complete in 22 to 39% of a paths without breach; pace above 100 not defined; two-phase council gives no faster six.
 - 440c (PR 255, 2026-12-18): the route split as a range: headlines move modestly across UK-anchored mixes (tax years 1 to 30 4.1 to 5.1% a; the nine's year 22 years at x 34; fund about 15%); breach under 0.1%; block 93 to 94%; register split unchanged.
 - 432c (2026-12-18): retired without a run, absorbed into 434c S5a.
