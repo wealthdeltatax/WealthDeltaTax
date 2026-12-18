@@ -505,7 +505,7 @@ Entry format, newest at the bottom:
 - Where: `model/model_v3/core/replacement.py` line 63 (`s['n_one'] = int(s['n_one'])`); `tests/model/model_v3/test_replacement.py`
 - Problem: `n_one` 1.5 becomes 1; 0 raises an `IndexError` later; more than the number of taxes leaves phase two empty. The default is 6, so no run is affected.
 - Suggested lane: c
-- Status: open
+- Status: done in 427c S2 (a whole number from 1 to the number of taxes)
 
 ### The base moved between 321c and 407c; and a productivity gain lowers the fund
 - Found by: 410c (the base) and 411c (the productivity effect), 2026-12-15
@@ -522,6 +522,19 @@ Entry format, newest at the bottom:
 - Status: open
 - **The dashboard build test pins the ledger row count (413c friction, 2026-12-14).** `tests/project/tools/test_dashboard_build.py` fixes the count at 34 and the committed dashboard page embeds the ledger, so two parallel briefs that each add an assumptions-ledger row conflict on the pin and the page. The test already compares the ids with the ledger: drop the fixed count and generate the page after a merge as for the lane plan.
 
+
+### O7 and OD1 still run on the abandoned 3.5% consumption
+- Found by: code / 428c, 2026-12-16
+- Where: `model/model_v3/runner/out_support.py` (`consumption=raw.c`, I-D14c), register I-D14c, `model-specs/metrics.md` M7
+- Problem: 3.5% of net worth was abandoned as the central assumption (decisions, 2026-11-20) and the household arm does not read it, but 274c (ruled 2026-12-05) puts it on the single declaration line, so the published tolerant zone (O7) and declaration curve (OD1) rest on it. The line also has one 4.74% return, one route and 30 years; 428c's design (section 8) measures on the current base instead. Needs a ruling: keep, change or retire O7 and OD1.
+- Suggested lane: g
+- Status: open
+
+### The register's route split is not anchored on UK composition
+- Found by: code / 428c, 2026-12-16
+- Where: register I-D13a to d (50/25/8/17, judgements), `core/base.py`
+- Problem: the split puts 58% of wealth on fungible routes (A and C). UK composition of non-pension wealth gives 22% (ONS WAS 2020-22) to 33% (Wealth Tax Commission paper 1, with business wealth). The rough sweep (`results/declaration-thorough/sweep.md`) shows the mix moves tax in years 1-30 more than misdeclaration does. Needs a ruling: keep the split, re-base it, or show it as a range.
+- Suggested lane: g
 
 ### Valuation paper: the incentive result and the launch-scrutiny argument (author, 2026-12-16)
 - Found by: the 428c S2 report (`results/declaration-thorough/measure.md` on `code/428c-declaration-thorough`) and the author's reading of it

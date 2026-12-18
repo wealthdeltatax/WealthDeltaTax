@@ -29,3 +29,4 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Instruction: `AGENTS.md`, Runs (checks before push); the default `pins` of the reusable study workflow
 - Happened: the driver imported scipy, present in the session's environment but not in the runner's pins; run 50135602933 failed on import.
 - Cost: one failed run and a restart. Suggest: run the smallest case in a venv with the workflow's pins before a `[run]` commit.
+(Triaged 2026-12-17: both entries fixed in the template and moved to the archive; new entries go below.)

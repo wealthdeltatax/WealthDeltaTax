@@ -425,8 +425,6 @@ levers.promise_regime,lever,"Promise regime `promise_regime` (with `promise_ceil
 levers.reserve_unit_gdp,lever,Fund reserves,off,,,,model-specs/lever-register.md,"lever-register: 320c: no setting of n, p, s or A moves the pace; 349c: A2 at s 6 is the best S (unpaid refunds a 22% to 8%), the L bound does nothing with the cap off",,assumption,,Fund reserves,"policy lever (a design choice, lever-register section 2)",,
 levers.retirement_order,lever,"Retirement order `retirement_order` (and `retirement_pace`), scope, horizon",parallel,,,,model-specs/lever-register.md,lever-register: the six first is the author's ruling; `pace_carry` and `retirement_pace` are accepted and ignored under `parallel` (344c M10),,assumption,,"Retirement order `retirement_order` (and `retirement_pace`), scope, horizon","policy lever (a design choice, lever-register section 2)",,
 levers.retirement_pace,lever,"Retirement order `retirement_order` (and `retirement_pace`), scope, horizon",pounds,,,,model-specs/lever-register.md,lever-register: the six first is the author's ruling; `pace_carry` and `retirement_pace` are accepted and ignored under `parallel` (344c M10),,assumption,,"Retirement order `retirement_order` (and `retirement_pace`), scope, horizon","policy lever (a design choice, lever-register section 2)",,
-levers.schedule_family,lever,prose in 4. Judgement constants,logistic_ln,,,,model-specs/lever-register.md,lever-register: ,,not evidenced,,prose in 4. Judgement constants,lever-register 4. Judgement constants,,"Is the logistic-in-log schedule shape fixed by any evidence, or only by 397c's map of control authority?"
-levers.threshold_basis,lever,prose in 4. Judgement constants,median house price per adult,,,,model-specs/lever-register.md,lever-register: ,,not evidenced,,prose in 4. Judgement constants,lever-register 4. Judgement constants,,"Which series defines the median house price per adult behind the threshold, and from which source id?"
 levers.threshold_path.path,lever,,fixed,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
 levers.commit_basis,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
 levers.commit_share,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
@@ -434,6 +432,7 @@ levers.debt_paydown_fund,lever,,moved,,,,,,,not evidenced,,,no row in lever-regi
 levers.debt_paydown_share,lever,,0,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
 levers.debt_real_rate_pct,lever,,1.75,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
 levers.debt_stock_gdp_pct,lever,,85.2,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
+levers.declaration,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
 levers.fund_base_elasticity,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
 levers.fund_base_gdp,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,
 levers.fund_base_growth,lever,,off,,,,,,,not evidenced,,,no row in lever-register.md names it,lever with no register row,

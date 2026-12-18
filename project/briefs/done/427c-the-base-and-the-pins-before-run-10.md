@@ -1,6 +1,6 @@
 # 427: The base and the pins before run 10
 
-- **Status:** ready; assigned to agent 6 (author, 2026-12-17); the briefs before run 10 that it waits on (426c, 431c, 433c) are done; run once, before run 10 starts; the audit briefs 416r, 417c and 418c stay after run 10, before the papers
+- **Status:** done; PR 249 merged and retired 2026-12-17
 - **Agent:** 6
 - **Needs:** 426c, 431c, 433c
 - **Length:** 2

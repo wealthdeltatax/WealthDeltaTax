@@ -1,8 +1,8 @@
 # 436: The fund's size and the rule that limits it
 
-- **Status:** hold; assigned to agent 5 (author, 2026-12-17); waits for 427c (the base and the pins), then a free agent
+- **Status:** ready; assigned to agent 5 (author, 2026-12-17); 427c merged (PR 249), start now
 - **Agent:** 5
-- **Needs:** 427c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-17
