@@ -1,8 +1,8 @@
 # 432: The majority block on the calibrated fund and the final schedule shape
 
-- **Status:** hold; assigned to agent 4 (author, 2026-12-17); waits for run 10 (the final schedule and council reactions) and for 434c (the household-arm machinery)
+- **Status:** hold; assigned to agent 4 (author, 2026-12-17); waits for run 10 (the final schedule and council reactions); 434c is parked (its machinery is on main once its PR merges), not retired
 - **Agent:** 4
-- **Needs:** 415c, 434c
+- **Needs:** 415c
 - **Length:** 1
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-16

@@ -2,6 +2,9 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-18
+- **434c parked, not retired (author).** The household-arm block results are provisional until the receipts and fund-return mix is calibrated (run 10, then 432c's rerun). The PR lands the machinery and report; the brief stays open on hold. 432c now Needs only 415c.
+
 ## 2026-12-17
 - **427c retired; PR 249 merged on green `standard-checks` (tip 49b20afb).** The base reproduces itself (lien off and on, to 1e-9), pins fresh, dead code and unchecked inputs removed, switch table written, CGT basis identity and kernel trace pass (no place fails; `ext.uplift` in the welfare scripts is a real fault kept out of the model; `burden.m12` flagged). Run 10 plan: 2,730 cell-seeds, about 10 h, 2.3 times under the limit, **grid approved as counted, no cuts**. Conditions carried to 415c: time the household arm and gate cells in `[dry]`; rerun the switch table if 434c merges first. 415c, 435c and 436c no longer Need 427c.
 - **428c retired; PR 250 merged on green `standard-checks` (tip 30c95d5a).** Final report: extreme understating is self-defeating (Rich List final wealth 0.43 at α 0.1, 0.68 at 0.5); revenue within 0.95 to 1.012 of honest over 300 years; overstating's gain comes mainly from the grandfathered opening value (author's wording of claim iii); no enforcement is a logical conclusion for understating only. 437w no longer needs 428c. OpenAI delivered 439r as OA-20261217-07 (copied, indexed under discussion; ten author questions open).
