@@ -303,11 +303,16 @@ def main():
     write(rows, out / f'{ARGS.kind}.csv')
 
 
+def expected_rows(kind, x70=False):
+    """Rows a kind writes: a job a row, except a zone job, which writes all-honest and each alpha (the current-system run is a comparator column, not a row)."""
+    return len(jobs(kind, x70)) * {'honest': 1, 'zone': 1 + len(ALPHAS), 'block': 1}[kind]
+
+
 def merge(src, out):
     meta = dict(brief='440c', paths_honest=1000, paths_block=200, seeds=SEEDS, xs=XS, alphas=ALPHAS, mixes={k: dict(zip(('f', 'sC', 'sD'), v), shares=shares(k)) for k, v in ALL.items()}, labels=LABELS, x70=ARGS.x70)
     for kind in ('honest', 'zone', 'block'):
         rows = [r for f in sorted(glob.glob(f'{src}/*/{kind}.csv')) for r in csv.DictReader(open(f, newline=''))]
-        want = len(jobs(kind, ARGS.x70)) * {'honest': 1, 'zone': 2 + len(ALPHAS), 'block': 1}[kind]
+        want = expected_rows(kind, ARGS.x70)
         if len(rows) != want:
             sys.exit(f'merge {kind}: {len(rows)} rows, {want} expected')
         write(rows, out / f'{kind}.csv')

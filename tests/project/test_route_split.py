@@ -48,3 +48,7 @@ def test_parts_cover_every_job_once():
 def test_the_plan_with_x70_stays_under_the_limit():
     core = sum(r[3] for r in RS.plan(True))
     assert core / RS.CORES / 60 < RS.LIMIT_H
+
+
+def test_the_merge_expects_the_rows_the_parts_write():
+    assert RS.expected_rows('zone') == 60 * 5 and RS.expected_rows('block') == 10 and RS.expected_rows('honest', True) == 180
