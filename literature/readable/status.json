@@ -400,6 +400,14 @@
   "bytes": 1666235,
   "cut": []
  },
+ "data/uk-wealth-tables/434c/wgadhoc2022.xlsx": {
+  "status": "ok",
+  "reason": "",
+  "route": "markitdown",
+  "words": 1273,
+  "bytes": 5815,
+  "cut": []
+ },
  "literature/1-s2.0-S0014292125001266-main.pdf": {
   "status": "ok",
   "reason": "",

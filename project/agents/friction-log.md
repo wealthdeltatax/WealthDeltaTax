@@ -18,4 +18,15 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 
 ## Entries
 
+(Triaged 2026-12-16: the four open entries are fixed or moved; new entries go below.)
+
+### 2026-12-16 · 429c · code
+- Instruction: `project/github/study-caller.yml.template` (branches `code/NNN-*`) and `AGENTS.md` Names
+- Happened: branch named `code/429c-welfare-fair`; the pattern `code/429-*` did not match it, so the `[run]` push started nothing, with no message.
+- Cost: about 8 minutes and a second marked commit. Suggest: template says `code/NNN*`.
+
+### 2026-12-17 · 434c · code
+- Instruction: `AGENTS.md`, Runs (checks before push); the default `pins` of the reusable study workflow
+- Happened: the driver imported scipy, present in the session's environment but not in the runner's pins; run 50135602933 failed on import.
+- Cost: one failed run and a restart. Suggest: run the smallest case in a venv with the workflow's pins before a `[run]` commit.
 (Triaged 2026-12-17: both entries fixed in the template and moved to the archive; new entries go below.)

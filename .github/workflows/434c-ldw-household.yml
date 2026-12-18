@@ -1,0 +1,36 @@
+# 434c: the majority block on the household arm (results/ldw-household/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run] or [dry], or by dispatch.
+# [dry]: the driver's smallest case only (20 paths, one seed, a few cells). [run] (and dispatch): the dry case first, then the study if it passes. Read a finished run with .github/workflows/read.yml (291c) or the log.
+name: 434c ldw household
+run-name: 434c ${{ inputs.by || 'code' }} ldw household
+on:
+  push:
+    branches: ['code/434*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-434c-${{ github.ref }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  dry:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') || contains(github.event.head_commit.message, '[dry]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 434c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/ldw-household/run.py --workers {nproc} --out out --smoke
+      out_dir: out
+      artifact: ldw-household-dry
+      timeout: 30
+  study:
+    needs: dry
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 434c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/ldw-household/run.py --workers {nproc} --out out
+      out_dir: out
+      artifact: ldw-household-results
+      timeout: 300
+      print_max_kb: 400
