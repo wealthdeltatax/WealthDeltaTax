@@ -1,0 +1,26 @@
+# 435c S5 step 2: the trace of the breach that rises with growth (results/carries-the-nine/trace.py). A study run: it starts on a push to the brief's branch only when the head commit message has [s5dry] (one cell at full size: the size and the timing) or [s5] (the trace: 36 cell runs and the neutrality check), or by hand.
+name: 435c trace
+run-name: 435c ${{ inputs.by || 'code' }} trace
+on:
+  push:
+    branches: ['code/435-*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-435c-trace-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  study:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[s5]') || contains(github.event.head_commit.message, '[s5dry]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 435c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/carries-the-nine/trace.py --workers {nproc} --out out ${{ contains(github.event.head_commit.message, '[s5dry]') && '--one' || '' }}
+      tables: results/carries-the-nine/trace_tables.py out
+      out_dir: out
+      artifact: carries-the-nine-trace
+      timeout: 120
+      print: trace_tables.md trace_cells.csv meta.json
+      print_max_kb: 400
