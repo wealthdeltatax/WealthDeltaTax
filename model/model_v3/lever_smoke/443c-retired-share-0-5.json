@@ -1,0 +1,14 @@
+{
+ "brief": "443c",
+ "name": "retired share rho 0.5 for the last three taxes (cap on phi)",
+ "args": [
+  "--lever",
+  "retired_share=0.5",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

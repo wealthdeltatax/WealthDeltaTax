@@ -40,6 +40,8 @@ def order(levers):   # 276c: the lever file's retirement order; None for 'parall
         d['council'] = dict(levers['council_control'])
     elif (levers.get('threshold_path') or {}).get('path') == 'controlled' or levers.get('rate_control', 'off') != 'off':   # 386c: the threshold control reads the runway: a watching control reads it and leaves the pace as it is
         d['council'] = dict(watch=True)
+    if levers.get('retired_share', 'off') != 'off':   # 443c: the cap on phi for the taxes after the first six (the key only when set)
+        d['retired_share'] = levers['retired_share']
     return d or None
 
 

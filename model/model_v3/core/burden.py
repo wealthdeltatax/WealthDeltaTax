@@ -30,6 +30,7 @@ M5  burden of each suggested wealth tax on the same lines at launch; M6 today's 
 from __future__ import annotations
 
 import numpy as np
+from statistics import NormalDist
 
 from model_v3.core import kernel as K
 from model_v3.core import pack as pk
@@ -391,3 +392,36 @@ def m8(wealth, adults_k, band, w_min, revenue_bn, shares):
 def m11(reg):
     """M11, the worker's average income tax and employee contribution rate at median full-time earnings, percent (a register row)."""
     return _reg(reg, IDS['worker'])
+
+
+# ─────────────────────────────────────────────────────────────
+# 443c: a threshold raise as the way a retired share reaches the deciles (the scalar `incidence` is the other)
+# ─────────────────────────────────────────────────────────────
+
+def band_tax(y, edges, rates):
+    """443c: the tax on income y (any shape) of a schedule of marginal bands: `rates[i]` applies to income from `edges[i]` to `edges[i + 1]` (the last band is open), nothing below `edges[0]`. No tax is named: the caller passes its own schedule."""
+    y, e = np.asarray(y, float), list(edges) + [np.inf]
+    return sum(r * np.clip(y - e[i], 0.0, e[i + 1] - e[i]) for i, r in enumerate(rates))
+
+
+def threshold_curve(inc_k, mean, sigma, edges, rates, move, n=400, steps=400):
+    """443c: what raising the schedule's first threshold by D retires, by income decile, for one tax. Individual income inside decile d is LOGNORMAL with mean `mean[d]` (pounds an adult a year) and log standard deviation `sigma`, a LABELLED SHAPE, not an estimate: the model
+    holds decile means only, and `sigma` has no default (it is swept; a single value is never presented as the data). `move[i]` is 1 if edge i rises with the raise (an income tax allowance moves every edge: the bands sit on taxable income) and 0 if it stays (an employee's
+    primary threshold moves only the first). The tax of every income is taken from the same schedule before and after, by n quantile midpoints of the lognormal. Returns the table over D: `delta` (S,), `s` (S, 10) the share of decile d's tax retired, `phi` (S,) the share of the
+    tax's original receipts retired, weighted by `inc_k` (10,) the published pounds of the tax by decile, so a scalar phi and a raise retire the same pounds in total. The table stops where a move would pass the next fixed edge (a refusal beyond it) and where the tax is retired
+    (a raise that retires more than the tax does not exist)."""
+    inc_k, mean = np.asarray(inc_k, float), np.asarray(mean, float)
+    if not sigma > 0 or (mean <= 0).any() or (inc_k < 0).any() or inc_k.sum() <= 0 or len(edges) != len(rates) or len(move) != len(edges) or move[0] != 1:
+        raise BurdenError('threshold_curve: sigma above 0, positive decile means, a tax with receipts, one rate and one move flag an edge, the first edge moving')
+    z = np.array([NormalDist().inv_cdf((i + 0.5) / n) for i in range(n)])
+    y = np.exp(np.log(mean)[:, None] - sigma ** 2 / 2 + sigma * z[None, :])                       # (10, n): the mean of each decile is `mean`
+    dmax = min([1e9] + [(edges[i + 1] - edges[i]) * (1 - 1e-9) for i in range(len(edges) - 1) if move[i] and not move[i + 1]])
+    delta = np.concatenate([[0.0], np.geomspace(1.0, dmax, steps)])
+    mv = np.array(move, float)
+    base = band_tax(y, edges, rates).mean(axis=1)                                                # (10,)
+    after = np.stack([band_tax(y, np.array(edges) + d * mv, rates).mean(axis=1) for d in delta])  # (S, 10)
+    s = (base[None, :] - after) / base[None, :]
+    phi = (s * inc_k[None, :]).sum(axis=1) / inc_k.sum()
+    keep = int(np.argmax(phi >= 1 - 1e-12)) + 1 if (phi >= 1 - 1e-12).any() else len(delta)
+    return dict(delta=delta[:keep], s=s[:keep], phi=phi[:keep], inc=inc_k)
+
