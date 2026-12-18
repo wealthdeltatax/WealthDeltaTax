@@ -1,6 +1,6 @@
 # 441: The death-phase timing sensitivity: how many phases does the headline need
 
-- **Status:** underway; S1 approved by the guru 2026-12-18 (rulings below); S2 may start; agent 5
+- **Status:** done; PR 259 merged and retired 2026-12-18
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2

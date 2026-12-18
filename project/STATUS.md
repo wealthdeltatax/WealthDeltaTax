@@ -21,10 +21,12 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 Six agents only. Agents change skill with the brief. Modes: Manual (default) or Automated, named in the session prompt (`AGENTS.md`).
 
 ## Runs started (not waited for; author reads them)
+- 2026-12-18: 445c S2 full run 50392023404 (dispatched on `code/445c-chambers`, tip ab339b6d, PR 257), started, not read. Its dry, run 50378726860, read: 78,212 rows, the four checks at 0 or 1e-15 in all four rows, 4 s. The push-triggered dry (50378456153) failed on a GitHub checkout 503 and a missing numpy, not on the driver.
 - 2026-12-13: none dispatched and unread by the guru. Next: 392c part 0 (agent 4, after PR 205 merges and the arms are smoked), 400c identity and screen (agent 3, after PR 204), 404c S2 check part (agent 5, PR 206).
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 441c (PR 259, 2026-12-18): the death-phase count on the headline (run 50377739171, 6, 10, 15, 30 phases): the 10-phase cell reproduces run 10 to the digit; levels are stable at 10, 15 and 30 (6 is the outlier on breach: 1.3 against 0.7%); the year-by-year M1a swing in years 5 to 30 is a phase-count artefact (sd 6.5 points of GDP at 10 phases, 0.16 at 30), so quote means or windows; mean M1a falls 0.14 to 0.21 points from 10 to 30. No model change.
 - 435c (PR 252, 2026-12-18): what carries the nine: the fund carries it and its return decides; fund-free the WDT alone needs growth about 1 to 1.5 points over GDP by year 300; the breach that rises with growth is a late-horizon event (years 101 to 300), at most 1.2% by year 100.
 - 415c (PR 251, 2026-12-18): run 10, a provisional viability map: breach at most 1% under the proactive council at the default; the nine fail to complete in 22 to 39% of a paths without breach; pace above 100 not defined; two-phase council gives no faster six.
 - 440c (PR 255, 2026-12-18): the route split as a range: headlines move modestly across UK-anchored mixes (tax years 1 to 30 4.1 to 5.1% a; the nine's year 22 years at x 34; fund about 15%); breach under 0.1%; block 93 to 94%; register split unchanged.
