@@ -265,8 +265,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "418c (What each brief instructed and reported do…)" },
-    { id: "3", name: "Agent 3", note: "437w (The feasibility statement), then 444c, 417c, 434c" },
-    { id: "4", name: "Agent 4", note: "443c (The beneficiary envelope, part 1)" },
+    { id: "3", name: "Agent 3", note: "437w (The feasibility statement), then 434c, 417c" },
+    { id: "4", name: "Agent 4", note: "443c (The beneficiary envelope, part 1), then 444c" },
     { id: "5", name: "Agent 5", note: "416r (Source confirmation)" },
     { id: "6", name: "Agent 6", note: "445c (Governing Council chambers), then 442c, 438c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "439r (The coverage gaps)" },
@@ -286,7 +286,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "439r", lane: "O", at: 0, len: 1, st: "review", t: "The coverage gaps: what the model does not yet measure", needs: [], why: "The author wants a fully comprehensive model.", files: "project/coverage-gaps.md (new); no code." },
     { id: "442c", lane: "6", at: 0, len: 4, st: "hold", t: "Run 11 (provisional): the confirmation run", needs: [{ id: "416r" }, { id: "417c" }, { id: "418c" }], why: "Run 10 maps conditional viability on the inputs as they stand.", files: "results/run11/ (new: driver, report, tables, workflow 442c r…" },
     { id: "443c", lane: "4", at: 0, len: 3, st: "under", t: "The beneficiary envelope, part 1: the definition and the model update", needs: [], why: "Run 10 and 435c show a funding envelope almost everywhere: the WDT, the fund and a spending reduction can fund a retired share of the nine across paces, growth and fund returns.", files: "model/model_v3 (the household arm, the block output), result…" },
-    { id: "444c", lane: "3", at: 0, len: 3, st: "hold", t: "The beneficiary envelope, part 2: the sweep and the report", needs: [{ id: "443c" }], why: "Map the space the author described: how much of the last three taxes the WDT can retire (rho) at what rate, while the funding is feasible, and how large and how durable the beneficiary block is across that space.", files: "results/beneficiary-envelope/ (driver, report, tables; workf…" },
+    { id: "444c", lane: "4", at: 0, len: 3, st: "ready", t: "The beneficiary envelope, part 2: the sweep and the report", needs: [], why: "Map the space the author described: how much of the last three taxes the WDT can retire (rho) at what rate, while the funding is feasible, and how large and how durable the beneficiary block is across that space.", files: "results/beneficiary-envelope/ (driver, report, tables; workf…" },
     { id: "445c", lane: "6", at: 0, len: 3, st: "under", t: "Governing Council chambers: the DR pool and the TP bond", needs: [], why: "Measure what the model can say about two Governing Council chambers from the household arm: who sits in the DR pool and how much of it benefits, and who the TP bond lets in and what it costs them.", files: "results/chambers/ (driver, report, tables; workflow 445c cha…" }
   ];
   // plan:end
