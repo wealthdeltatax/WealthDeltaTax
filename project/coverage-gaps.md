@@ -27,7 +27,7 @@ The author wants a range wherever the evidence gives no single value.
 | 268c stored counts do not reproduce | run 11, as a re-pin |
 | CGT basis identity after partial realisation | 427c (merged): no place fails |
 | Declaration, scrutiny | 428c (merged); described as an assumption |
-| Death-phase timing sensitivity | not yet briefed: before the papers |
+| Death-phase timing sensitivity | briefed as 441c (on hold: Needs 415c; unassigned); before the papers |
 | Joint income-wealth distribution | labelled range (ruling 3) |
 | Return tails | labelled bootstrap plus tail stress (ruling 6) |
 | Macro and behaviour; reactive council; implementation | later stage or out of scope (rulings 4, 5, 8) |
@@ -81,41 +81,41 @@ One line per row N1 to N34 of `model-specs/assumptions-ledger.md` (N34 is in the
 
 | Row | Assumption | Kind | Effect | Gap theme |
 |---|---|---|---|---|
-| N1 | The nine's incidence scaled so the nine's pounds per household equal the household ta | judgement (author ruling 202 | Stated (see ledger) | The nine's incidence, receipts and income scale |
-| N2 | I-D4a centre 6.14 from the pack (the register had 5.94 on calendar-2021 GDP 2,284) | judgement: pack GDP basis | Stated (see ledger) | The nine's incidence, receipts and income scale |
-| N3 | The household arm reads the pack's GDP and wealth, not the register's I-D4a | pack over register | Stated (see ledger) | The nine's incidence, receipts and income scale |
-| N4 | `line_anchor: external`: the lines' aggregate growth scaled to the index plus 1.1 (a) | scenario | Stated (see ledger) | Household growth, anchors and the situations a and b |
-| N5 | `line_growth: cohort`: a line cannot outgrow the aggregate (one factor on the class b | scenario | Stated (see ledger) | Household growth, anchors and the situations a and b |
-| N6 | Situations (a) and (b) calibrated to the payers' wealth growth over GDP on the taxed | calibrated | Stated (see ledger) | Household growth, anchors and the situations a and b |
-| N7 | Proportional incidence as a fallback for income tax, NICs and VAT | fallback | Stated (see ledger) | The nine's incidence, receipts and income scale |
-| N8 | Pace x solved to 75% political success on the arm as it was (23.7 a, 49.4 b); to be r | retired as a pass line (auth | Stated (see ledger) | Household growth, anchors and the situations a and b |
-| N9 | Opening reserve 0.5% of year-1 GDP, descent start £10m, government running cost for 2 | author's choices | Stated (see ledger) | Fund return, scale and rules; return history |
+| N1 | The nine's incidence scaled so the nine's pounds per household equal the household ta | judgement (author ruling 202 | Estimated (ledger states a size) | The nine's incidence, receipts and income scale |
+| N2 | I-D4a centre 6.14 from the pack (the register had 5.94 on calendar-2021 GDP 2,284) | judgement: pack GDP basis | Unknown (default or n/a: no size stated) | The nine's incidence, receipts and income scale |
+| N3 | The household arm reads the pack's GDP and wealth, not the register's I-D4a | pack over register | Estimated (ledger states a size) | The nine's incidence, receipts and income scale |
+| N4 | `line_anchor: external`: the lines' aggregate growth scaled to the index plus 1.1 (a) | scenario | Estimated (ledger states a size) | Household growth, anchors and the situations a and b |
+| N5 | `line_growth: cohort`: a line cannot outgrow the aggregate (one factor on the class b | scenario | Estimated (ledger states a size) | Household growth, anchors and the situations a and b |
+| N6 | Situations (a) and (b) calibrated to the payers' wealth growth over GDP on the taxed | calibrated | Estimated (ledger states a size) | Household growth, anchors and the situations a and b |
+| N7 | Proportional incidence as a fallback for income tax, NICs and VAT | fallback | Estimated (ledger states a size) | The nine's incidence, receipts and income scale |
+| N8 | Pace x solved to 75% political success on the arm as it was (23.7 a, 49.4 b); to be r | retired as a pass line (auth | Unknown (default or n/a: no size stated) | Household growth, anchors and the situations a and b |
+| N9 | Opening reserve 0.5% of year-1 GDP, descent start £10m, government running cost for 2 | author's choices | Unknown (default or n/a: no size stated) | Fund return, scale and rules; return history |
 | N10 | Wealth scale: every line's wealth scaled by the I-D4a draw over its centre, and the p | calibrated to a sampled inpu | Measured | Household growth, anchors and the situations a and b |
-| N11 | The pack's `decile_composition` shares are printed rounded, so they are normalised to | convenience | Stated (see ledger) | Death, pension, settlement and timing mechanics |
+| N11 | The pack's `decile_composition` shares are printed rounded, so they are normalised to | convenience | Estimated (ledger states a size) | Death, pension, settlement and timing mechanics |
 | N12 | When a settlement or draw changes a line's value, the route units are rescaled to the | convenience (bookkeeping) | Measured | Death, pension, settlement and timing mechanics |
-| N13 | Household arm input `income_scale` multiplies the lines' income (the band means) | judgement | Stated (see ledger) | The nine's incidence, receipts and income scale |
-| N14 | Market cap over GDP held at m0 (I-D7e) in every year (`anchored`); `compound` is the | convenience (a simplificatio | Not measured | Fund return, scale and rules; return history |
+| N13 | Household arm input `income_scale` multiplies the lines' income (the band means) | judgement | Unknown (default or n/a: no size stated) | The nine's incidence, receipts and income scale |
+| N14 | Market cap over GDP held at m0 (I-D7e) in every year (`anchored`); `compound` is the | convenience (a simplificatio | Unknown | Fund return, scale and rules; return history |
 | N15 | Net financial wealth of D1 is net debt: liquid assets are floored at zero in the base | convenience | Measured | Household growth, anchors and the situations a and b |
-| N16 | A line whose units are all zero cannot carry a flow: a class floor ( | not measured here (the arm r | Stated (see ledger) | Death, pension, settlement and timing mechanics |
-| N17 | A refund on a line with no positive non-pension balance goes to net financial | judgement, author accepted | Not measured | Death, pension, settlement and timing mechanics |
-| N18 | Pension lien: tax a route could not pay is carried as a lien on the pension and writt | judgement (author ruling 202 | Not measured | Death, pension, settlement and timing mechanics |
+| N16 | A line whose units are all zero cannot carry a flow: a class floor ( | not measured here (the arm r | Unknown (default or n/a: no size stated) | Death, pension, settlement and timing mechanics |
+| N17 | A refund on a line with no positive non-pension balance goes to net financial | judgement, author accepted | Unknown | Death, pension, settlement and timing mechanics |
+| N18 | Pension lien: tax a route could not pay is carried as a lien on the pension and writt | judgement (author ruling 202 | Unknown | Death, pension, settlement and timing mechanics |
 | N19 | The return sample drops years with a missing capital return or CPI, and years that ar | convenience | Measured | Fund return, scale and rules; return history |
-| N20 | A refund is at least zero: a negative stake is not a charge (both arms) | convenience | Not measured | Death, pension, settlement and timing mechanics |
-| N21 | Corporate levy by tranche: native attributed holders pay and reclaim (net 0, 100% nat | judgement | Not measured | Corporate levy incidence |
+| N20 | A refund is at least zero: a negative stake is not a charge (both arms) | convenience | Unknown | Death, pension, settlement and timing mechanics |
+| N21 | Corporate levy by tranche: native attributed holders pay and reclaim (net 0, 100% nat | judgement | Unknown | Corporate levy incidence |
 | N22 | Tail pension ceiling (D10a, D10b, RL3, RL2, RL1) at the D10 mean pension per adult (I | judgement | Measured | Household growth, anchors and the situations a and b |
-| N23 | Fund cap `C = S* + L*` (flag `cap`, default true): surplus above it is released; with | judgement | Not measured | Fund return, scale and rules; return history |
-| N24 | `fund_cap` (a multiple of L*, release to faster cuts or rebate), off by default | scenario | Stated (see ledger) | Fund return, scale and rules; return history |
-| N25 | Promise floor: a step opens only if S + L stays at c times Lambda_t after it is paid; | scenario | Stated (see ledger) | Fund return, scale and rules; return history |
-| N26 | Fund target `Lt = max(lA, n (D + Delta))`; reserve lower bound by `lb` times GDP | judgement | Not measured | Fund return, scale and rules; return history |
-| N27 | Threshold ladder: `steps` 14, `dwell` 1, `milestone` 1.0 | judgement | Stated (see ledger) | Fund return, scale and rules; return history |
-| N28 | Saving shapes: size 0.07 a scenario value; percentile midpoints of the 14 lines; a fl | judgement | Stated (see ledger) | Household growth, anchors and the situations a and b |
-| N29 | Numeric tolerances: `ZERO_TOL` 1e-9, `DUST_REL` 1e-12, `TOL` 1e-9 (waterfall, replace | convenience | Stated (see ledger) | Numerics, drivers and draws: no material headline effect identified |
-| N30 | In-kind payment cap: a route paid in kind is capped at the units held; the excess bey | convenience | Stated (see ledger) | Death, pension, settlement and timing mechanics |
-| N31 | Green levy base clipped between the register's threshold and its high value | convenience | Not measured | The nine's incidence, receipts and income scale |
-| N32 | The headline driver fixes the opening reserve, pace x, n, p, the seeds and the two si | judgement (author's choices) | Stated (see ledger) | Numerics, drivers and draws: no material headline effect identified |
-| N33 | Level 1 draws are centred on the register's central for every id the run reads or dra | convenience | Stated (see ledger) | Numerics, drivers and draws: no material headline effect identified |
-| N34 | The fund's mean return lowered by its share s of an external asset base: the fall is | judgement (scenario) | Stated (see ledger) | Fund return, scale and rules; return history |
+| N23 | Fund cap `C = S* + L*` (flag `cap`, default true): surplus above it is released; with | judgement | Unknown | Fund return, scale and rules; return history |
+| N24 | `fund_cap` (a multiple of L*, release to faster cuts or rebate), off by default | scenario | Unknown (default or n/a: no size stated) | Fund return, scale and rules; return history |
+| N25 | Promise floor: a step opens only if S + L stays at c times Lambda_t after it is paid; | scenario | Unknown (default or n/a: no size stated) | Fund return, scale and rules; return history |
+| N26 | Fund target `Lt = max(lA, n (D + Delta))`; reserve lower bound by `lb` times GDP | judgement | Unknown | Fund return, scale and rules; return history |
+| N27 | Threshold ladder: `steps` 14, `dwell` 1, `milestone` 1.0 | judgement | Unknown (default or n/a: no size stated) | Fund return, scale and rules; return history |
+| N28 | Saving shapes: size 0.07 a scenario value; percentile midpoints of the 14 lines; a fl | judgement | Estimated (ledger states a size) | Household growth, anchors and the situations a and b |
+| N29 | Numeric tolerances: `ZERO_TOL` 1e-9, `DUST_REL` 1e-12, `TOL` 1e-9 (waterfall, replace | convenience | Estimated (ledger states a size) | Numerics, drivers and draws: no material headline effect identified |
+| N30 | In-kind payment cap: a route paid in kind is capped at the units held; the excess bey | convenience | Unknown (default or n/a: no size stated) | Death, pension, settlement and timing mechanics |
+| N31 | Green levy base clipped between the register's threshold and its high value | convenience | Unknown | The nine's incidence, receipts and income scale |
+| N32 | The headline driver fixes the opening reserve, pace x, n, p, the seeds and the two si | judgement (author's choices) | Unknown (default or n/a: no size stated) | Numerics, drivers and draws: no material headline effect identified |
+| N33 | Level 1 draws are centred on the register's central for every id the run reads or dra | convenience | Unknown (default or n/a: no size stated) | Numerics, drivers and draws: no material headline effect identified |
+| N34 | The fund's mean return lowered by its share s of an external asset base: the fall is | judgement (scenario) | Unknown (default or n/a: no size stated) | Fund return, scale and rules; return history |
 
-**A and J rows of the inputs register.** Every judgement `(J)` row (about 130) is listed once, with its low, central and high values, in `model-specs/judgement-decisions.md` (all pending: the author has ruled on none); the assumed (A) rows are in `model-specs/inputs.md` with their source. The gap themes above cover them by group: route split (I-D13) is 440c; growth and wealth (I-D4, I-D5) are the household-growth theme; fund design and waterfall rows (I-D7, I-D8, I-D15) are the fund theme. A row-by-row recommendation for the judgement rows is not made here; it is the 416r audit's job (the register and ledger audit), which cites this crosswalk.
+**Every input-register row** (375: 156 judgement, 219 evidence) is in `project/coverage-crosswalk.md`, one line each, with kind, gap theme, whether the model reads it, the effect (Measured only where the tier 1 tornado gives a swing; otherwise Unknown) and a first-pass recommendation. The judgement rows' decisions are in `model-specs/judgement-decisions.md` (all pending).
 
 **What 436c has measured against what remains (guru, 2026-12-18).** 436c (merged) mapped the fund's size and rules over 1,248 runs: uncapped at x 34 and 70 the fund is at the identity; caps and the gate trade breach against the fund's size; no setting holds the fund within 2 x the identity without breach at x 10. That is a map of conditional viability, not a settled claim. Still to reconcile in 437w: the combined funding condition T_t + p_t F_t >= D_t on run 10's household arm, with T net of refunds, reserves, costs and senior claims; the fund's return against asset-base capacity (413c, z); the scale beyond year 100.
