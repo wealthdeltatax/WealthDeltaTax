@@ -43,7 +43,7 @@ The pattern in the misses: I priced the council's headroom at high pace too low 
 | In a the nine do not complete in 22 to 39% of paths | policy | C, x 20 to 100 | supported; b: no |
 | Lien gross changes nothing before year 100 | institutional rule | L | supported |
 | Asset threshold index, R 5 to 10, coupling, z at 1 and above: no change in breach | institutional rule, assumption | T, R, K, Z | supported at these cells; z 0.2 adds 1 point at x 10 |
-| Two-phase cells reduce the council's speed without lowering breach | institutional rule | P1 | supported; P2 not read |
+| Two-phase cells give no faster six than the single-phase council at the same fast pace, and breach is at most 0.2% in every cell | institutional rule | P1, P2 (40 refined cells, 3 seeds) | supported; no cell at fast pace 100 was refined |
 | A pace above 100, a fund return outside 2.5 to 5.5 | n/a | n/a | not simulated: unknown |
 
 ## Limitations and handoffs
