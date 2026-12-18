@@ -1,6 +1,6 @@
 # 415: Run 10 (provisional): a viability map
 
-- **Status:** review once P2 is read; the coarse map is reported (`results/run10/report.md`, PR 251 draft); rulings of 2026-12-18 in the section below; P2 run 50288302499 still unread
+- **Status:** done; PR 251 merged and retired 2026-12-18
 - **Agent:** 6
 - **Needs:** 408c, 409c, 410c, 411c, 412c, 413c, 414w, 421c, 423c, 424c, 425c, 426c, 431c, 433c
 - **Length:** 3

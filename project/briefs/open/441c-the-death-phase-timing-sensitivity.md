@@ -1,8 +1,8 @@
 # 441: The death-phase timing sensitivity: how many phases does the headline need
 
-- **Status:** hold; assigned to agent 5 (author, 2026-12-18); starts when its Needs clear; waits for run 10 (the calibrated base)
+- **Status:** ready; assigned to agent 5 (author, 2026-12-18); 415c merged (PR 251): start with S1, the inventory, and stop for the guru
 - **Agent:** 5
-- **Needs:** 415c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-18 (coverage ruling 9; OA-20261218-01)

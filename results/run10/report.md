@@ -48,3 +48,5 @@ The pattern in the misses: I priced the council's headroom at high pace too low 
 
 ## Limitations and handoffs
 Arm B was not runnable (above). The household arm's payer share is one number a path. Breach, the six and the nine's completion are measures of the model with its horizon 300 and the 364c threshold; a 1,000-path cell has a sampling error of about 1.6 points at 50% and 0.3 at 1%. Handoffs: 432c (per-path council levels, changes and the retained fractions are in the artifacts' `.npz`), 435c (the unknown regions above), 436c (the fund's rules), and the guru's question whether the brief's "to about 150" should become a model change.
+
+**Guru, 2026-12-18:** pace above 100 is not defined, not unknown: x is a share of the nine retired a year and the model accepts x up to 100% (full retirement at once). Arm B (pace 125 and 150) is dropped and the model is not changed. The breach unit is 0.01% of GDP. The non-monotone breach in growth and the lower breach at lower growth are being traced in 435c S5.

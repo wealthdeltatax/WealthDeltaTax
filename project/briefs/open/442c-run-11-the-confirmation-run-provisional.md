@@ -1,6 +1,6 @@
 # 442: Run 11 (provisional): the confirmation run
 
-- **Status:** hold; assigned to agent 6 (author, 2026-12-18); starts when its Needs clear; provisional (author, 2026-12-18); waits for run 10 and the audits (416r, 417c, 418c)
+- **Status:** hold; assigned to agent 6 (author, 2026-12-18); starts when its Needs clear; provisional (author, 2026-12-18); run 10 merged (PR 251); waits for the audits (416r, 417c, 418c)
 - **Agent:** 6
 - **Needs:** 415c, 416r, 417c, 418c
 - **Length:** 3
