@@ -1,7 +1,7 @@
 # 440: The route split as a range: what the valuation route mix does to the headlines
 
-- **Status:** unassigned; ready to start; suggested agent 3 (it found the issue in 428c); the author assigns
-- **Agent:** none
+- **Status:** ready; assigned to agent 3 (author, 2026-12-18); start with S1 and stop for the guru
+- **Agent:** 3
 - **Needs:** none
 - **Length:** 2
 - **Asks:** none

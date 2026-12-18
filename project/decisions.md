@@ -3,6 +3,7 @@
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
 ## 2026-12-18
+- **440c assigned to agent 3 (author), Manual mode; start now.** 437w stays on hold for agent 3 until its Needs clear.
 - **Coverage rulings (author).** The ten answers to OA-20261217-07 are in 439r's brief; `project/coverage-gaps.md` written; 439r on hold with OpenAI for a second look. **440c** briefed: the route split as a range (the author always wants a range; the register's split is not moved). **Run 11** (after 416r to 418c) takes the refreshed GBR receipts pack and the 268c re-pin; run 10 stands as accurate enough to move on.
 - **436c retired (PR 254). 434c re-staged (author):** Needs 415c; S5 after run 10 measures the chamber questions (time to majority, benefit size, the DR pool, the TP bond grid) on the calibrated schedule; the brief stays open. 439r not retired: the ten rulings and `project/coverage-gaps.md` are still to do.
 - **PR 254 (436c) merged on green `standard-checks` (tip 28027f94), brief not retired (author asked for merge only).** The fund-rules map: at x 34 and 70 uncapped the fund is at the identity; caps shrink the fund by spending it and breach in b; the gate keeps both promises by waiting but the fund grows larger than uncapped; no setting brings the fund within 2 x the identity without breach in all 18 cells. No model change, no default moved. Author's chamber notes (DR, TP bond) logged in brief-suggestions, after run 10.
