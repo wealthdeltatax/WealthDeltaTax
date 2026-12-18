@@ -1,18 +1,20 @@
 # 444: The beneficiary envelope, part 2: the sweep and the report
 
-- **Status:** hold; waits for 443c; agent 3 (author, 2026-12-18)
-- **Agent:** 3
-- **Needs:** 443c, 415c
+- **Status:** ready; agent 4 (author, 2026-12-18; moved from agent 3, who is on 437w and then 417c, 434c); 443c is merged (PR 256, S1 to S3): start with S1, the grid and predictions, and stop for the guru
+- **Agent:** 4
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-18
 - **Depends on:** 443c (the model update and the definition); 415c (run 10's base); 435c (R); 434c; 436c; 433c
-- **Read:** 443c's definition and cost note; `results/run10/report.md`; `project/brief-suggestions.md` ("The beneficiary envelope"); `project/coverage-gaps.md`
+- **Read:** `results/beneficiary-envelope/definition.md` (section 8 is the plan for this brief) and `checks.md` (443c's definition, checks and cost note); the guru's ruling G12 in the 443c brief; `results/run10/report.md`; `project/brief-suggestions.md` ("The beneficiary envelope"); `project/coverage-gaps.md`
 
 ## Goal
 Map the space the author described: how much of the last three taxes the WDT can retire (rho) at what rate, while the funding is feasible, and how large and how durable the beneficiary block is across that space. The output is a map, not a solution: the viable region (breach at or near zero and the refund promise kept), the block's four time measures over it, and where both are good. The block is an outcome; the nine's completion is not a failure.
 
 ## Decisions (author, 2026-12-18)
+**G12 (guru, 2026-12-18; carried from 443c):** the headline block counts refunds (position = relief minus the smoothed bill, negative when refunded); report the refunds-floored block as a labelled variant beside it and say which years and paths differ. The 3.82% (59% in the largest year) with no relief at all is a property of the definition: state it in the report.
+
 The 443c decisions stand: rho a council parameter; the rate level and shape swept; failure = breach against the promised rho and the refund promise; the block time measures labelled, not a pass mark; R a separate costless arm; the individual the unit; a materiality sweep; no legitimacy rule yet. A range wherever the evidence gives no single value.
 
 ## Design
