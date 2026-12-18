@@ -50,7 +50,7 @@ h1 { font-size: 22px; font-weight: 600; margin: 0; letter-spacing: -0.01em; text
 .line-key.soft { border-top: 2px dashed var(--arrow-soft); }
 
 .chart-wrap { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; }
-.chart { position: relative; min-width: calc(120px + var(--slots, 14) * 112px + 14px); padding: 10px 14px 16px 0; --label-w: 120px; --slot: 112px; --row: 64px; }
+.chart { position: relative; min-width: calc(120px + var(--slots, 14) * 56px + 14px); padding: 10px 14px 16px 0; --label-w: 120px; --slot: 56px; --row: 64px; }
 .axis { display: grid; grid-template-columns: var(--label-w) repeat(var(--slots, 14), var(--slot)); height: 28px; align-items: end; }
 .axis div { font-family: var(--font-mono); font-size: 11px; color: var(--muted); padding: 0 0 6px 8px; border-left: 1px solid var(--grid); height: 100%; display: flex; align-items: flex-end; }
 .axis div:first-child { border-left: 0; }
@@ -155,7 +155,7 @@ dialog input:checked + span { color: var(--muted); text-decoration: line-through
 .h-bar:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .h-bar.sel { box-shadow: 0 0 0 3px var(--accent); }
 
-.gantt { position: relative; min-width: calc(270px + var(--slots, 14) * 92px + 14px); padding: 6px 14px 14px 0; --gl: 270px; --gs: 92px; --gr: 36px; }
+.gantt { position: relative; min-width: calc(270px + var(--slots, 14) * 46px + 14px); padding: 6px 14px 14px 0; --gl: 270px; --gs: 46px; --gr: 36px; }
 .g-axis { display: grid; grid-template-columns: var(--gl) repeat(var(--slots, 14), var(--gs)); height: 26px; align-items: end; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
 .g-axis div { padding-left: 6px; border-left: 1px solid var(--grid); }
 .g-axis div:first-child { border-left: 0; }
