@@ -87,6 +87,7 @@ class Ctx:
     gdp_g: float
     cache: dict
     anchor: object = None               # line_anchor.setting(levers) (341c): None (the arm as before) or the anchor, a fraction a year over the index
+    anchor_up: bool = False             # line_anchor.up(levers) (435c): true under `raise`, the anchor also lifts a year in which the arm is below it
     arch: object = None                 # architecture.setting(levers) (431c): None (off) | the ring-fence, the gate, the backstop's recovery rule
     arm: object = 'legacy'              # 'legacy' or 'household' (arm.build: a dict names the scenario): read by core_run
     declare: object = None              # declare.setting(levers) (428c): None (everyone declares true values) or the declaration types
@@ -136,6 +137,7 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
     return Ctx(pack, reg, mp, tuple(tier1), frozenset(manifest_ids), frozenset(once), {i: float(reg[i].central) for i in ids}, rv.taxes(pack, mp['x2']['lines'], mp['parts']), bill, income,
                one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {},
                anchor=la.setting(levers),
+               anchor_up=la.up(levers),
                arch=ar_sw.setting(levers),
                declare=dc.setting(levers),
                eff=ef.setting(levers),

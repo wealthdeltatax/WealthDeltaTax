@@ -21,7 +21,9 @@ The year is then run once with the factors, which the innermost household year (
 
 **Cost.** One extra evaluation of the household year at the scenario rates, so the household year costs about twice under `external`; `arm` costs nothing.
 
-**Rejected.** Anchoring the realised median of each path (it would remove the market risk); scaling only the class returns (the flows are the part 335c found too large for the lowest lines); raising the arm to the anchor where it is below (invents wealth).
+**Rejected.** Anchoring the realised median of each path (it would remove the market risk); scaling only the class returns (the flows are the part 335c found too large for the lowest lines); raising the arm to the anchor where it is below (invents wealth; 435c later adds it as the labelled `raise` mode, below).
+
+**`raise` (435c).** A labelled counterfactual, not evidence, to find the wealth growth the WDT needs (the author, 2026-12-17). The rule is `external`'s, plus a fourth case: if `A > 0` and `A + B < G x N0`, the saving and the accrual are kept (`lam = 1`) and every class gain (255c's yield included) is scaled by `mu = (G N0 - B) / A`, above 1, so the aggregate equals `G`. The fund's safe return and the ledger's class returns are not scaled, as before. It invents wealth growth: no credible cap is claimed, and a result that rests on it says so. `anchor_kinds` counts the groups in `raise`.
 
 **Record.** Under `external` the run's `scenario` block carries `line_anchor` with the setting, the points, the index and the rule text. Under `arm` nothing is added, so existing records do not change.
 

@@ -129,3 +129,28 @@ def test_a_wrapper_of_the_year_that_adds_a_yield_to_the_gains_is_scaled_with_the
     for pts in (0.0, -1.0):
         W, _, _ = walk(c, anchor=pts / 100.0)
         assert np.abs(agg(W) - (cc.gdp_g + pts / 100.0)).max() < 1e-9
+
+
+def test_raise_factors_lift_a_group_below_the_anchor_by_the_returns_and_leave_the_rest_as_external():
+    N0 = np.array([100.0, 100.0, 100.0, 100.0, 100.0])
+    A, B = np.array([1.0, 2.0, 3.5, 0.0, -1.0]), np.array([1.0, 2.0, 2.0, 1.0, 0.0])
+    lam, mu, kind = la.factors(N0, A, B, 0.06, True)                  # target 6.0
+    assert list(kind) == ['raise', 'raise', 'raise', 'below', 'below'] and np.allclose(lam, 1.0)
+    assert np.allclose(mu[:3], [5.0 / 1.0, 4.0 / 2.0, 4.0 / 3.5]) and np.allclose(mu[3:], 1.0)
+    assert np.allclose(mu[:3] * A[:3] + B[:3], 6.0)                   # the aggregate lands on the anchor
+    assert list(la.factors(N0, A, B, 0.03)[2]) == ['below', 'flows', 'returns', 'below', 'below'] and list(la.factors(N0, A, B, 0.03, True)[2]) == ['raise', 'flows', 'returns', 'below', 'below'] and la.up({'line_anchor': 'raise'}) and not la.up({'line_anchor': 'external'}) and not la.up({})
+
+
+def test_raise_hook_lifts_the_year_to_the_anchor_keeps_the_flows_and_the_account_closed_and_is_stated():
+    ctx, base = type('C', (), {'anchor': 0.05, 'gdp_g': 0.0, 'anchor_up': True}), type('B', (), {'adults_k': np.ones(3)})
+    h = la.hook(ctx, base, Year, ab.returns)()
+    q, inc = mk(L3), np.array([10.0, 50.0, 20.0])
+    q1, ac = h._year(q, inc, 0.01, 0.01, {'property': 0.02, 'net_financial': 0.02, 'physical': 0.0, 'pension': 0.0})   # arm 3.8%; anchor 5%
+    assert np.isclose(agg(q, q1), 0.05) and np.allclose(ac['dNW'], q1['net_financial'] - q['net_financial']) and h.anchor_kinds == {'below': 0, 'flows': 0, 'returns': 0, 'raise': 1}
+    assert np.allclose(ac['S'], (0.02 * inc)) and ac['CG'].sum() > 0.02 * L3.sum()                    # the flows kept, the gains raised
+    ext = la.hook(type('C', (), {'anchor': 0.05, 'gdp_g': 0.0}), base, Year, ab.returns)()
+    q2, _ = ext._year(q, inc, 0.01, 0.01, {'property': 0.02, 'net_financial': 0.02, 'physical': 0.0, 'pension': 0.0})
+    plain, _ = Year()._year(q, inc, 0.01, 0.01, {'property': 0.02, 'net_financial': 0.02, 'physical': 0.0, 'pension': 0.0})
+    assert np.isclose(agg(q, q2), agg(q, plain)) and agg(q, q2) < 0.05 and ext.anchor_kinds == {'below': 1, 'flows': 0, 'returns': 0}   # `external` leaves the lower arm alone
+    _, lab = la.scenario(ctx, dict(), dict(scenario={}))
+    assert lab['scenario']['line_anchor']['setting'] == 'raise'

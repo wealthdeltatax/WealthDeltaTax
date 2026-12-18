@@ -1,0 +1,16 @@
+{
+ "cells": 560,
+ "coarse": true,
+ "early_bad": {},
+ "early_ok": true,
+ "early_units": 4,
+ "failed": [],
+ "horizon": 300,
+ "paths": 500,
+ "seeds": [
+  20261118,
+  20261125
+ ],
+ "smoke": false,
+ "wall_s": 3030.1
+}

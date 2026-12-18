@@ -1,0 +1,16 @@
+{
+ "brief": "435c",
+ "name": "line anchor raise, class returns scaled up",
+ "args": [
+  "--lever",
+  "line_anchor=raise",
+  "--lever",
+  "line_anchor_pct=5",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}
