@@ -115,8 +115,13 @@ def records(cid, raw, summ, seed):
         yrs.append(dict(cell=cid, seed=seed, t=t, T=take[i].mean(), D=D[i].mean(), draw=draw[i].mean(), L=L[i].mean(), unmet=un[i].mean(), breach_share=100.0 * float(br[i].mean()), mu_med=mm[0], mu_max=mm[1],
                         dv_sd=float(np.nanstd(dv[i])) if np.isfinite(dv[i]).any() else float('nan'), min_scaled_gain=LOG['mingain'].get(t, float('nan')), **{f'k_{k}': kd.get(k, float('nan')) for k in ('below', 'flows', 'returns', 'raise')}))
     paths = []
+    Ys = int(np.median(fb[fb > 0])) if (fb > 0).any() else min(150, T0)                      # the cell's median first-breach year: the window in which every path's deviation is read, breaching or not
+    ww = slice(max(0, Ys - 4), Ys)
+    late = slice(min(100, T0 - 1), T0)                                                         # the years 101 to the horizon
     for p in range(P):
-        row = dict(cell=cid, seed=seed, path=p, fb=int(fb[p]), unmet_max=float(un[:, p].max()))
+        row = dict(cell=cid, seed=seed, path=p, fb=int(fb[p]), unmet_max=float(un[:, p].max()), n_breach_years=int(br[:, p].sum()), Ystar=Ys,
+                   dv_win_min=float(np.nanmin(dv[ww, p])) if np.isfinite(dv[ww, p]).any() else float('nan'), dvmu_win_min=float(np.nanmin(dv[ww, p] * muy[ww])) if np.isfinite(dv[ww, p]).any() else float('nan'),
+                   T_late_med=float(np.median(take[late, p])), T_lt_D_late=float((take[late, p] < D[late, p]).mean()), T_spike_share=float((take[late, p] > 10.0 * np.maximum(D[late, p], 1e-9)).mean()))
         if fb[p]:
             i = int(fb[p]) - 1
             w = slice(max(0, i - 3), i + 1)
@@ -152,8 +157,8 @@ def neutral():
 def main():
     t0 = time.time()
     SI = range(len(hr.SEEDS))
-    cells = [('A', 'a', 10.0, W, G_FREE, True, kp, i) for W in (1.5, 3.0, 6.0) for kp in (False, True) for i in SI]
-    cells += [('B', 'a', 20.0, W, 2.5, False, kp, i) for W in (1.5, 2.0, 3.0) for kp in (False, True) for i in SI]
+    cells = [('A', 'a', 10.0, W, G_FREE, True, kp, i) for W in (0.5, 1.5, 3.0, 6.0) for kp in (False, True) for i in SI]
+    cells += [('B', 'a', 20.0, W, 2.5, False, kp, i) for W in (0.5, 1.0, 1.1, 1.5, 2.0, 3.0) for kp in (False, True) for i in SI]
     if ARGS.smoke:
         cells = [c for c in cells if c[7] == 0 and c[3] in (3.0, 2.0)][:4]
     if ARGS.one:

@@ -40,6 +40,29 @@ for g in groups:
     dv = lambda c: (f'{nm(float(np.nanmedian([f(a["dv_min3"]) for a, b in cat[c]])), 3)} / {nm(float(np.nanmedian([f(a["dvmu_min3"]) for a, b in cat[c]])), 3)}' if cat[c] else 'n/a')
     L.append(f'| {g} | {nm(100 * len(cat["both"]) / n)} | {nm(100 * len(cat["scaled only"]) / n)} | {nm(100 * len(cat["kept only"]) / n)} | {nm(100 * len(cat["neither"]) / n)} | {fbm("scaled only")} | {fbm("both")} | {dv("scaled only")} | {dv("both")} |')
 L.append('')
+ERAS = ((1, 30), (31, 100), (101, 200), (201, 300))
+L += ['## 2b. When the breach happens: first breach by era (percent of all paths; means over the seeds) and the hazard', '', '| cell | variant | years 1-30 | 31-100 | 101-200 | 201-300 | never |', '|---|---|---|---|---|---|---|']
+for g in groups:
+    for v in ('scaled', 'kept'):
+        rows = [r for r in P if r['cell'] == f'{g}|{v}']
+        if rows:
+            fb = np.array([f(r['fb']) for r in rows])
+            L.append(f'| {g} | {v} | ' + ' | '.join(nm(100 * float(((fb >= a_) & (fb <= b_)).mean())) for a_, b_ in ERAS) + f' | {nm(100 * float((fb == 0).mean()))} |')
+L.append('')
+L += ['## 2c. Is the breach linked to a market fall, and to what? Window = the 4 years up to the cell\'s median first-breach year, read for every path', '', '| cell | variant | breaching: share with a deviation below -10% in the window | non-breaching: same | breaching: median take in years 101+ (% GDP) | non-breaching: same | breaching: share of years 101+ with take below D | non-breaching: same | at the breach: take below D | fund before the year (L) below D |', '|---|---|---|---|---|---|---|---|---|---|']
+for g in groups:
+    for v in ('scaled', 'kept'):
+        rows = [r for r in P if r['cell'] == f'{g}|{v}']
+        if not rows:
+            continue
+        bb, nn = [r for r in rows if int(r['fb']) > 0], [r for r in rows if int(r['fb']) == 0]
+        sh = lambda rr, k, thr: nm(100 * float(np.mean([f(r[k]) < thr for r in rr])), 0) if rr else 'n/a'
+        md = lambda rr, k: nm(float(np.nanmedian([f(r[k]) for r in rr])), 1) if rr else 'n/a'
+        mn = lambda rr, k: nm(100 * float(np.nanmean([f(r[k]) for r in rr])), 0) if rr else 'n/a'
+        t_lt = nm(100 * float(np.mean([f(r['T_fb']) < f(r['D_fb']) for r in bb])), 0) if bb else 'n/a'
+        l_lt = nm(100 * float(np.mean([f(r['L_prev']) < f(r['D_fb']) for r in bb])), 0) if bb else 'n/a'
+        L.append(f'| {g} | {v} | {sh(bb, "dv_win_min", -0.10)}% ({len(bb)}) | {sh(nn, "dv_win_min", -0.10)}% ({len(nn)}) | {md(bb, "T_late_med")} | {md(nn, "T_late_med")} | {mn(bb, "T_lt_D_late")}% | {mn(nn, "T_lt_D_late")}% | {t_lt}% | {l_lt}% |')
+L.append('')
 yy = defaultdict(list)
 for r in Y:
     yy[(r['cell'], int(r['t']))].append(r)
