@@ -1,6 +1,6 @@
 # 415: Run 10 (provisional): a viability map
 
-- **Status:** ready; agent 6 (author, 2026-12-17); 427c merged (PR 249). Conditions from 427c: (1) the grid is approved as `results/pre-run-10/plan.md` counts it (2,730 cell-seeds, about 10 h over four parts, no cuts); (2) S2's `[dry]` must time the household arm and the 431c gate cells at one part's size; (3) rerun `results/pre-run-10/switches.md` if 434c merges first. Provisional: the author expects more to be added.
+- **Status:** review once P2 is read; the coarse map is reported (`results/run10/report.md`, PR 251 draft); rulings of 2026-12-18 in the section below; P2 run 50288302499 still unread
 - **Agent:** 6
 - **Needs:** 408c, 409c, 410c, 411c, 412c, 413c, 414w, 421c, 423c, 424c, 425c, 426c, 431c, 433c
 - **Length:** 3
@@ -29,7 +29,7 @@ The fund's size and the rule that limits it (the GDP-form cap, 431c's gate, 426c
 - **The fund** (431c): the year-100 median is about 4 to 16 times GDP (2.0 to 32 cell by cell) at x 10 to 70, compounding, above the endowment identity (about 1.9 to 3.4 times GDP); the largest backstop claim is 0.19% of GDP; the gate waits instead of failing (at x 34 the six take a median 46 years, the nine are never replaced on 13% of paths). Report the fund as a multiple of GDP and of the asset base in every cell, not only breach.
 - **The lien** (433c): on by default; receipts +32% at x 10, breach down 0 to 2 points; the lien stock reaches 28.7% of GDP (a) and 61.6% (b) by year 100.
 - **Tolerant zone** (428c S2, provisional): understating is self-defeating for the richest; the zone is narrow for them and wide for the deciles; this is a separate population run (428c S3), not a run 10 axis.
-- **The majority block** (430c, 434c): 430c is a legacy-arm cross-section; the block is rebuilt on the household arm in 434c and finally in 432c after run 10, from run 10's schedule and council reactions. Run 10 must therefore **store the final schedule's parameters and the council's reactions per cell** so 432c can read them.
+- **The majority block** (430c, 434c): 430c is a legacy-arm cross-section; the block is rebuilt on the household arm in 434c and finally in 434c S5a after run 10, from run 10's schedule and council reactions. Run 10 must therefore **store the final schedule's parameters and the council's reactions per cell** so 432c can read them.
 - **A reading of base counts:** with the lien on, the neutral counts and the 423c cells are the lien-off numbers (212/2 a, 184/0 b; 15.1%, 0.5%); the lien-on reference is 433c S4 (`results/pension-lien-default/base-tables.md`); 427c reproduces both.
 
 ## Report contract (OpenAI OA-20261217-01, -04; author 2026-12-17)
@@ -66,3 +66,9 @@ None open on axes (ruled 2026-12-15); the threshold indexation switch needs a le
 Progress and change reports: `project/progress/415c.md` (the agent's file, 407c).
 
 - **Workflow (guru, 2026-12-17):** write run 10's caller from the updated `project/github/study-caller.yml.template` (branch pattern `code/NNN*`; the tag is in the concurrency group, so the commit that records a run id cannot replace a queued study run).
+
+## Guru and author rulings after the coarse report (2026-12-18)
+- **Pace above 100 is not defined, not unknown.** x is a share of the nine retired a year and the model accepts x up to 100%; 100 is full retirement at once. No model change. Drop arm B (pace 125 and 150) from the grid and the claims; the pace axis is 5 to 100. Say so in the report in place of "unknown".
+- **The unexplained breach results are handed to 435c** (S5 there): the non-monotone dip at growth 2.0 (a, x 20, R 2.5) and the lower breach at lower growth, which contradicted prediction. Do not trace them here; list them as open with that handoff.
+- **P2** (the two-phase refinement) is read before the report is final; then PR 251 to ready, a push only if a check fails.
+- The report's claim that breach alone overstates viability (the nine fail to complete in 22 to 39% of a paths with breach at most 1%) is kept as a headline for 437w.

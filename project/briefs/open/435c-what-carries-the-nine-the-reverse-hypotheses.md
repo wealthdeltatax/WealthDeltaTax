@@ -1,6 +1,6 @@
 # 435: What carries the nine: the two reverse hypotheses
 
-- **Status:** ready; assigned to agent 2 (author, 2026-12-17); 427c merged (PR 249), start now
+- **Status:** review; S1 to S4 done (PR 252 draft, `results/carries-the-nine/report.md`); S5 (trace the breach that rises with growth) approved by the author and guru 2026-12-18; Mode: Automated
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2
@@ -61,3 +61,10 @@ None.
 
 ## Implementation notes
 Progress and change reports: `project/progress/435c.md`.
+
+## S5: trace the breach that does not fall with growth (author and guru, 2026-12-18)
+Two results contradict the predictions and have no traced mechanism: in 435c the model's breach share **rises** with W under `line_anchor: raise` (a 1.5% at W 0.5 to 15.4% at W 6; b 0.7 to 16.1%; cells 11 to 42% at W 6, fund small or absent); in run 10 (415c) breach is **non-monotone in growth** at the default anchor (a, x 20, fund return 2.5%: 1.6, 9.5, 11.3, 13.4, 8.1, 13.7% for W 0.5 to 3.0; seed range 0.2 to 1 point) and a lower growth **lowers** breach. Do not quote the growth axis above about 4 points until this is traced. Scope: model behaviour only.
+1. **Inventory and hypotheses (read only), then stop for the guru.** What breach measures (unmet replacement above 1% of GDP in some year); the terms that move with growth (the take T, the replacement D, the fund's draw); how `raise` scales the realised class gain (the untested suspect: shocks scaled with the mean, so a fall is amplified by mu); the cells and paths to trace (435c W 6 fund-free x 10 a; 415c a x 20 R 2.5 W 2.0 against 1.5 and 3.0).
+2. **The trace** (small, paired, 3 seeds): for the chosen cells, per year, the take, D, the fund draw, the realised class gain and mu, the year and path of each breach; the first breach year against the return path. Decompose the breach: how many paths breach because a negative return year is amplified, how many because the take is below D in the transition. A paired variant that scales **the mean only** (a labelled switch, off by default, for diagnosis only; a model change needs the guru's approval before it is kept) to confirm or reject the suspect.
+3. **The report:** the mechanism, in one paragraph each for the two results; whether the 435c growth axis is trusted above 4 or labelled; whether run 10's dip is noise, a mechanism or a defect; a statement the papers can carry. If a defect is found, say where in the code and stop for the guru.
+No default moves. The brief stays open until S5 reports.

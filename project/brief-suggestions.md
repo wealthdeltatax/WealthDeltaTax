@@ -475,7 +475,7 @@ Entry format, newest at the bottom:
 - Where: `data/country-packs/GBR/receipts.csv` (rows fuel_duty, total_hmrc, total_current, paye, self_assessment, basis forecast); register rows I-T3b, I-T3c, I-T3g, I-T3o, I-T3p
 - Problem: the real series (`results/current-system-comparator/inputs-real.csv`) has no fuel duty or total, and its PAYE 280.5 plus self assessment 54.1 exceeds income tax 329.4 by the -5.2 bn other adjustments, so the pack's parts-of-parent rule fails on it. The pack therefore mixes outturn and forecast lines in 2025-26.
 - Suggested lane: r
-- Status: open
+- Status: scheduled for run 11, after the audits 416r to 418c (author, 2026-12-18: run 10 is accurate enough to move on; run 11 is a tweak and source-check run)
 - Status: done for the headline run, printer, page generator and dashboard (370c S2, 388c; 2026-12-12); the older study printers are the first entry above
 
 ## 2026-12-13 (code, 397c S2): the household account closure tolerance fails on a flat 0.1 rate
@@ -498,7 +498,7 @@ Entry format, newest at the bottom:
 - Where: the base cell of `results/effects-stage-one/run.py` `checks` (political 236 / 193, fund 2 / 0 stored)
 - Problem: main now gives political 212 and fund 2 in a, 184 and 0 in b (1,000 paths, horizon 100, own cost, constant levy), identical on `main` and on the 410c branch, so changes between 321c and 407c moved the base. A study that gates on `same_as_268c` stops unless run with `--no-expect-reproduction`.
 - Suggested lane: c (re-pin on the author's word)
-- Status: open
+- Status: scheduled for run 11, as a re-pin (author, 2026-12-18)
 
 ### `replacement.check()` does not range-check `n_one`
 - Found by: OpenAI note OA-20261214-12, checked by the guru 2026-12-14
@@ -535,6 +535,8 @@ Entry format, newest at the bottom:
 - Where: register I-D13a to d (50/25/8/17, judgements), `core/base.py`
 - Problem: the split puts 58% of wealth on fungible routes (A and C). UK composition of non-pension wealth gives 22% (ONS WAS 2020-22) to 33% (Wealth Tax Commission paper 1, with business wealth). The rough sweep (`results/declaration-thorough/sweep.md`) shows the mix moves tax in years 1-30 more than misdeclaration does. Needs a ruling: keep the split, re-base it, or show it as a range.
 - Suggested lane: g
+- Status: briefed as 440c, a range (author, 2026-12-18)
+
 
 ### Valuation paper: the incentive result and the launch-scrutiny argument (author, 2026-12-16)
 - Found by: the 428c S2 report (`results/declaration-thorough/measure.md` on `code/428c-declaration-thorough`) and the author's reading of it
@@ -542,4 +544,18 @@ Entry format, newest at the bottom:
 - The author's point: at launch, valuation declarations will be closely scrutinised in public, given the novelty of the system, so extreme declarations are not expected to get through. The model's figures are therefore the case with no scrutiny, a worst case for that part. Say it in that form: the incentive alone keeps extremes small; scrutiny at launch only tightens it.
 - Keep separate in the paper: the incentive result (the model's) and the launch-scrutiny argument (political and practical implementation, outside the model). "No enforcement needed" is a conclusion from the incentive, not a simulated outcome, and holds for understating only.
 - Suggested lane: w (the valuation paper, after 428c S3 and S4)
+- Status: open
+
+
+### Governing Council chambers: what the model should measure for DR and TP (author, 2026-12-18)
+- Found by: the author's reading of 434c (`results/ldw-household/report.md`) and discussion
+- Note, not a brief; brainstorming only, nothing fixed. **After run 10**, because the fund returns and the schedule must be calibrated first (no redistributive schedules). Building fresh: the old papers are not updated.
+- **What the block is for.** Not a political 50% target. It measures who materially benefits from the WDT: households whose bill is below their share of the retired taxes, who would feel abolition at once (tax bill up or services down). It keeps a diffuse constituency focused and matters for the DR chamber. The dividend is the tax replacement, not a separate payment, so the block already counts it. "Below the threshold" matters little.
+- **DR arithmetic is not tied to the population.** DR's vote share is fixed (50%, or the council's choice) and the nay threshold equals it. The block cannot enter that arithmetic; it can only inform how motivated drawn members are.
+- **Measures worth producing (on the household arm, from run 10's schedule):** time to majority and its duration, not a level (the block is 10 to 47% in years 1 to 30 and 68 to 97% by years 71 to 100 in 434c); benefit size beside the sign (£7,800 to £72,800 a household a year against £150,000 to £2bn for the top payers); a materiality cut, whose level should come from acceptance of drawn service (citizens' assembly and jury evidence: a possible OpenAI research brief), not an invented number; per individual (split a household's net position over its adults).
+- **DR** is a random draw of adults who are neither TP nor FS; being in the draw is mandatory, serving once drawn is not. Real membership therefore selects on motivation; model acceptance as a function of the stake.
+- **TP as a bond (idea).** Membership is a bond whose size (a council parameter) separates those who can afford it from those who cannot. Uninterested wealthy members withdraw; poorer motivated people can raise the bond. Each member holds an equal share of the chamber's vote. Candidate rules, undecided: the bond refundable, held if illegal or inappropriate action by a TP member is proven (a behaviour bond, not an income stream); a fixed sum or a percentage of stated net worth (a flat sum punishes poor members more; net worths are already public); a third party may fund a bond, and a TP member who submits a proposal has their last annual statement (or the last x years) released publicly, with all transactions and material benefit, including a bond paid by a third party. The aim is to make who holds a stake and what they stand to gain legible and recorded, not to stop malice.
+- **Measures a bond rule would need:** TP size and its share of WDT revenue by bond size; TP's mean net bill; the share of TP who are net beneficiaries; the net-beneficiary share of the DR pool (non-TP, non-FS); join incentive (the present value of the loss they would defend against, against the bond's cost).
+- **TP bond: rulings in discussion (author, 2026-12-18).** Shape: bond = max(floor, b x stated net worth); the floor and b are council parameters. Not a tax: refunded at par plus the safe return on exit, at any time, in a fixed window; held in an index-linked government-backed instrument (the state's borrowing, not an income stream); the member's real cost is the carry (what the wealth would earn less the safe rate). **Cash, not a pledge**: those with assets can borrow or raise liquidity in the ordinary way; the aim is to discourage poorer people from joining TP, not to ease entry. **Cooling-off**: voting and proposing rights start after at least a year of holding (a council parameter); exit stays free at any time. **Forfeiture** is not a mechanism of the WDT's own kind. It is a conventional enforcement lever: the existing watchdogs and enforcement agencies decide, not the chambers (TP and FS cannot forfeit a rival's bond). It is not there to make members declare correctly or vote a certain way; it is for harassment, intimidation, bribery, corruption and espionage, one more lever for a criminal investigation, capped at the bond. Flooding deterrents: the floor against the median adult's wealth; equal weights, so each entrant dilutes every member; the cooling-off; the proposing-time release of statements (including a third-party-paid bond); one seat a person, and TP excludes DR eligibility. Model outputs later (after run 10): a grid over floor and percentage; TP size, its share of WDT revenue, its share of net beneficiaries; carry against each wealth line's net position; net-beneficiary share of the DR pool; a flood test (for whom is the bond cheap against their stake?).
+- Suggested lane: c (after run 10), with a research brief (acceptance rates) and a GOV rewrite in the fresh papers
 - Status: open

@@ -1,6 +1,6 @@
 # 439: The coverage gaps: what the model does not yet measure
 
-- **Status:** author; OpenAI delivered the inventory as OA-20261217-07 (2026-12-17); waiting on the author's ten rulings, then the guru writes project/coverage-gaps.md
+- **Status:** review; OpenAI reviewed twice (OA-20261218-01, -03); the guru made every correction 2026-12-18 including `project/coverage-crosswalk.md` (all 375 register rows) and the N1 to N34 labels; the author retires it when satisfied
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 1
@@ -14,6 +14,19 @@ The author wants a fully comprehensive model. This is the first step for the cov
 
 ## Decisions (author, 2026-12-17)
 Comprehensive means both reference and coverage. The author's standing rulings stay: spouse transfers and defined-benefit schemes are out of scope; implementation is out of scope.
+
+## The author's rulings on the ten questions (2026-12-18)
+1. **Fund and asset-base coverage is the top gap**, shown as ranges, not a single return: yes.
+2. **Combined funding** (time-varying household-arm net take plus the actually distributable fund contribution against the replacement flow, not the legacy take): yes (437w).
+3. **Joint income-wealth distribution**: a labelled copula or quintile range is enough for the first model of record; not a pre-paper requirement.
+4. **Behavioural and macro effects**: zero-centred scenario ranges for now, no positive central benefit; a later stage.
+5. **Reactive council**: run 10's council rules are enough for the first model of record.
+6. **Return tails**: a labelled historical bootstrap plus an explicit tail stress is enough; alternative return models later.
+7. **Valuation scrutiny**: the no-scrutiny declaration model is a stress case; launch scrutiny is described as an assumption unless modelled.
+8. **Implementation boundary**: law, administration, international coordination, migration and political implementation stay outside the fiscal model.
+9. **Timing and pensions**: spouse transfers and defined-benefit schemes stay excluded; a death-phase timing sensitivity is wanted before the papers.
+10. **Coverage standard**: an unknown effect size is acceptable only if the affected headline, the substitute assumption and the reason it is unknown are stated.
+The author wants a range wherever the evidence gives no single value.
 
 ## Design
 1. **The list**: every "not measured" and "approximation" item in `limitations.md`, the ledger's assumed (A) and judged (J) rows, the parked levers, the open brief suggestions and the unfinished OpenAI follow-ups; one row each: the item, what is assumed instead, the size of its likely effect on a headline (measured, estimated, or unknown), what covering it would take (a lever, a study, new data, a brief) and its length, and which paper or claim needs it.

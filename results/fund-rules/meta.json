@@ -1,0 +1,179 @@
+{
+ "brief": "436c",
+ "stage": "S3",
+ "runs": 1248,
+ "paths": 1000,
+ "years": 300,
+ "paces": [
+  10,
+  34,
+  70
+ ],
+ "returns": [
+  3.5,
+  4.74,
+  5.5
+ ],
+ "seeds": [
+  20261118,
+  20261125,
+  20261201
+ ],
+ "windows": [
+  [
+   91,
+   100
+  ],
+  [
+   191,
+   200
+  ],
+  [
+   291,
+   300
+  ]
+ ],
+ "asset_base": 40.0,
+ "settings": {
+  "uncapped": {},
+  "cap3": {
+   "fund_cap_gdp": 3,
+   "cap_release": "replace"
+  },
+  "cap5": {
+   "fund_cap_gdp": 5,
+   "cap_release": "replace"
+  },
+  "cap10": {
+   "fund_cap_gdp": 10,
+   "cap_release": "replace"
+  },
+  "cap5safe": {
+   "fund_cap_gdp": 5,
+   "cap_release": "replace_safe"
+  },
+  "gate_t100_m0_step": {
+   "sustain_gate": "on",
+   "gate_tolerance": 1.0,
+   "gate_retention": 0.0,
+   "gate_commitment": "step"
+  },
+  "gate_t100_m0_comp": {
+   "sustain_gate": "on",
+   "gate_tolerance": 1.0,
+   "gate_retention": 0.0,
+   "gate_commitment": "completion"
+  },
+  "gate_t100_m25_step": {
+   "sustain_gate": "on",
+   "gate_tolerance": 1.0,
+   "gate_retention": 0.25,
+   "gate_commitment": "step"
+  },
+  "gate_t100_m25_comp": {
+   "sustain_gate": "on",
+   "gate_tolerance": 1.0,
+   "gate_retention": 0.25,
+   "gate_commitment": "completion"
+  },
+  "gate_t100_m50_step": {
+   "sustain_gate": "on",
+   "gate_tolerance": 1.0,
+   "gate_retention": 0.5,
+   "gate_commitment": "step"
+  },
+  "gate_t100_m50_comp": {
+   "sustain_gate": "on",
+   "gate_tolerance": 1.0,
+   "gate_retention": 0.5,
+   "gate_commitment": "completion"
+  },
+  "gate_t90_m0_step": {
+   "sustain_gate": "on",
+   "gate_tolerance": 0.9,
+   "gate_retention": 0.0,
+   "gate_commitment": "step"
+  },
+  "gate_t90_m0_comp": {
+   "sustain_gate": "on",
+   "gate_tolerance": 0.9,
+   "gate_retention": 0.0,
+   "gate_commitment": "completion"
+  },
+  "gate_t90_m25_step": {
+   "sustain_gate": "on",
+   "gate_tolerance": 0.9,
+   "gate_retention": 0.25,
+   "gate_commitment": "step"
+  },
+  "gate_t90_m25_comp": {
+   "sustain_gate": "on",
+   "gate_tolerance": 0.9,
+   "gate_retention": 0.25,
+   "gate_commitment": "completion"
+  },
+  "gate_t90_m50_step": {
+   "sustain_gate": "on",
+   "gate_tolerance": 0.9,
+   "gate_retention": 0.5,
+   "gate_commitment": "step"
+  },
+  "gate_t90_m50_comp": {
+   "sustain_gate": "on",
+   "gate_tolerance": 0.9,
+   "gate_retention": 0.5,
+   "gate_commitment": "completion"
+  },
+  "gate_t75_m0_step": {
+   "sustain_gate": "on",
+   "gate_tolerance": 0.75,
+   "gate_retention": 0.0,
+   "gate_commitment": "step"
+  },
+  "gate_t75_m0_comp": {
+   "sustain_gate": "on",
+   "gate_tolerance": 0.75,
+   "gate_retention": 0.0,
+   "gate_commitment": "completion"
+  },
+  "gate_t75_m25_step": {
+   "sustain_gate": "on",
+   "gate_tolerance": 0.75,
+   "gate_retention": 0.25,
+   "gate_commitment": "step"
+  },
+  "gate_t75_m25_comp": {
+   "sustain_gate": "on",
+   "gate_tolerance": 0.75,
+   "gate_retention": 0.25,
+   "gate_commitment": "completion"
+  },
+  "gate_t75_m50_step": {
+   "sustain_gate": "on",
+   "gate_tolerance": 0.75,
+   "gate_retention": 0.5,
+   "gate_commitment": "step"
+  },
+  "gate_t75_m50_comp": {
+   "sustain_gate": "on",
+   "gate_tolerance": 0.75,
+   "gate_retention": 0.5,
+   "gate_commitment": "completion"
+  },
+  "rule426": {
+   "fund_size_rule": "on",
+   "fund_size_confidence": 20,
+   "fund_size_horizon": 1,
+   "commit_share": 0.5,
+   "commit_basis": "as_built"
+  },
+  "cap10_gate": {
+   "fund_cap_gdp": 10,
+   "cap_release": "replace",
+   "sustain_gate": "on",
+   "gate_tolerance": 1.0,
+   "gate_retention": 0.25,
+   "gate_commitment": "step"
+  }
+ }
+}

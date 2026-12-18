@@ -1,12 +1,12 @@
 # 437: The feasibility statement: run 10 and the studies brought together
 
-- **Status:** hold; assigned to agent 3 (author, 2026-12-17); waits for 415c, 435c, 436c, 428c and 432c
+- **Status:** hold; assigned to agent 3 (author, 2026-12-17); waits for 415c, 435c and 434c (S5a)
 - **Agent:** 3
-- **Needs:** 415c, 435c, 436c, 432c
+- **Needs:** 415c, 435c, 434c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-17
-- **Depends on:** 415c; 435c; 436c; 428c; 432c; 434c; 414w
+- **Depends on:** 415c; 435c; 436c; 428c; 434c; 414w
 - **Read:** `project/inbox/from-openai/OA-20261217-01` to `-06`; the reports of those briefs; `results/findings-digest.md` (414w); `project/decisions.md`; `model-specs/limitations.md`; `model-specs/assumptions-ledger.md`
 
 ## Goal
@@ -16,7 +16,7 @@ Bring the results together as one statement the papers and the audits can rest o
 The last brief of the run 10 set; it also refreshes the findings digest (the second refresh the author deferred, 414w).
 
 ## Design
-1. **The feasibility statement** (one page): the viable region (run 10's map, 415c); what bounds it (time to six and nine); the conditions on growth and return (415c, 435c); which of the nine the WDT carries and which the fund carries (435c); the fund's size under each rule (436c); the tolerant zone and the incentive result (428c); the majority block (432c, 434c).
+1. **The feasibility statement** (one page): the viable region (run 10's map, 415c); what bounds it (time to six and nine); the conditions on growth and return (415c, 435c); which of the nine the WDT carries and which the fund carries (435c); the fund's size under each rule (436c); the tolerant zone and the incentive result (428c); the majority block (434c S5a, 434c).
 2. **A claims ledger**: one line per claim: the claim, its number, the study and run id, the base it was on (pack vintage, lien default, seeds), a confidence (measured, derived, assumed), and the file. The audits (416r, 417c, 418c) take it as their start.
 3. **A consistency pass**: put the headline numbers side by side on their bases; list every pair that disagrees and say why (a different pack, lien setting, seed count); where two should agree and do not, stop and report to the guru.
 4. **The scale paragraph**: the fund against observed sovereign funds and against the horizon identity (OA-20261217-05 and -06; flag each external figure for 416r), and the return evidence for the fund-return axis (regulated infrastructure 3 to 6% real, unlisted 4 to 8%; envelopes, not forecasts).
