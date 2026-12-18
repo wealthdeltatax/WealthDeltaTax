@@ -1,6 +1,6 @@
 # 436: The fund's size and the rule that limits it
 
-- **Status:** ready; assigned to agent 5 (author, 2026-12-17); 427c merged (PR 249), start now
+- **Status:** done; PR 254 merged and retired 2026-12-18
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 3

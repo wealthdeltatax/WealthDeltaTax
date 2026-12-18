@@ -3,6 +3,7 @@
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
 ## 2026-12-18
+- **436c retired (PR 254). 434c re-staged (author):** Needs 415c; S5 after run 10 measures the chamber questions (time to majority, benefit size, the DR pool, the TP bond grid) on the calibrated schedule; the brief stays open. 439r not retired: the ten rulings and `project/coverage-gaps.md` are still to do.
 - **PR 254 (436c) merged on green `standard-checks` (tip 28027f94), brief not retired (author asked for merge only).** The fund-rules map: at x 34 and 70 uncapped the fund is at the identity; caps shrink the fund by spending it and breach in b; the gate keeps both promises by waiting but the fund grows larger than uncapped; no setting brings the fund within 2 x the identity without breach in all 18 cells. No model change, no default moved. Author's chamber notes (DR, TP bond) logged in brief-suggestions, after run 10.
 - **PR 253 (434c) merged on green `standard-checks` (tip 5b98350e), brief not retired (author).** The household-arm block machinery and the provisional report are on main; the brief stays open on hold until 432c reruns the block on the calibrated mix. Model and headline untouched.
 - **434c parked, not retired (author).** The household-arm block results are provisional until the receipts and fund-return mix is calibrated (run 10, then 432c's rerun). The PR lands the machinery and report; the brief stays open on hold. 432c now Needs only 415c.

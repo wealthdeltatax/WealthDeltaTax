@@ -1,8 +1,8 @@
 # 434: The majority block rebuilt on the household arm, with the rate cap lifted
 
-- **Status:** hold; PR 253 merged 2026-12-18, brief parked, not retired (author). S1 to S4 done: the block on the household arm, report `results/ldw-household/report.md`; the PR lands the machinery and the report. The numbers are provisional: the receipts and fund-return mix is not calibrated, so the answers will be more realistic after run 10; 432c reruns the block on the calibrated fund and the final schedule
+- **Status:** hold; agent 4 (author, 2026-12-18); S1 to S4 done (PR 253 merged 2026-12-18, report `results/ldw-household/report.md`, provisional); S5 waits for run 10 (415c), then the chamber measures below; the brief stays open
 - **Agent:** 4
-- **Needs:** none
+- **Needs:** 415c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-17
@@ -36,6 +36,14 @@
 2. **S2: the driver.** Cells: shapes proportional, low_logistic and council_logistic; **cap** 0.9 (as 430c), 1.0, 2, 5 (the lifted rates are a labelled counterfactual); **targets** for the WDT's receipts 15.4 (the old ceiling), 20, 25, 31.13 (the nine's whole receipts) and the 430c grid below it (12, 8, 5, 3, 1.5); **tau_0** 0.02, 0.04, 0.1, 0.3 and **k** 0.5, 1, 3 on the logistic shapes; three seeds; situations a and b; x 10 and 34; the council settings as they stand (unreactive; the pension lien at its default). Early check: the household arm's headline cell unchanged (results/headline) with the new driver off; and 430c's council-shape cell at 7.68% of GDP rerun on this arm with the difference to 430c stated (not expected to equal it).
 3. **S3: the run** (Actions; `[dry]` then `[run]`): predictions written first (the 392c pattern).
 4. **S4: the report**, for every cell: the block share (households and adults) and its spread over paths; members' saving and the complement's extra tax by wealth line and income decile (£ a household a year); the implied rate on the year's gain by line (% of gain), **flagging every line above 100%**; the WDT's tax as a share of wealth each year (the honest rate when it exceeds the gain); the gains base achieved (the ceiling) on this arm against the legacy arm's 17 to 20% of GDP; **the target at which the block is 50%**, if one exists, or the floor the block approaches and why; the tau_0 and k sweep as one table; the correlation arm; and a table against 430c's cells at the same targets. State the limits.
+
+## S5: the chamber measures, after run 10 (author, 2026-12-18; from the note "Governing Council chambers" in `project/brief-suggestions.md`)
+Run on run 10's final schedule and council reactions, on the household arm, so the fund returns and the schedule are calibrated. Not a political 50% target: the block is the measure of who materially benefits (bill below their share of the retired taxes; abolition would raise their bill or cut services at once). The dividend is the tax replacement itself. DR's vote share and nay threshold are fixed and do not depend on the block; the block informs only how motivated drawn members are. Produce, per individual (a household's net position split equally over its adults; say so):
+1. **Time to majority and its duration**, not a level: the first year the beneficiary share passes half, and how long and how deeply it holds, by path (434c's report: 10 to 47% in years 1 to 30, 68 to 97% by years 71 to 100).
+2. **Benefit size beside the sign**: the saving by wealth line and income decile against the top payers' extra tax; a materiality cut as a labelled sweep (the level to come from acceptance of drawn service: the evidence is a research brief to OpenAI, not an invented number).
+3. **The DR pool** (adults who are neither TP nor FS): its net-beneficiary share, with acceptance modelled as a function of the stake (a labelled switch, no default).
+4. **TP as a bond** (an idea; every parameter a council parameter, no default): bond = max(floor, b x stated net worth), refundable at par plus the safe return, held in cash. For a grid over floor and b: TP size, its share of WDT revenue, its mean net bill, the share of TP who are net beneficiaries, the carry (the wealth's return less the safe rate) against each wealth line's net position, and a flood test (for whom is the bond cheap against their stake). Forfeiture is not modelled: it is an enforcement matter outside the model.
+Stage S5 starts with a definition and inventory (read only) for the guru's approval, as S1 did. Old papers are not updated.
 
 ## Touches
 `results/ldw-household/` (new: driver, report, tables, workflow `434c ldw household`); no model change; the cap lift is a driver setting only (the main model's schedule is not touched).
