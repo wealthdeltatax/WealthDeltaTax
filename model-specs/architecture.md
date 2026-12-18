@@ -222,14 +222,14 @@ runner/arm.py                  350    330
 runner/flow_switches.py        200    150
 runner/fund_switches.py         110     78
 runner/groups.py                40     60
-runner/line_anchor.py           95    135
+runner/line_anchor.py          105    160
 runner/line_growth.py           70     80
 runner/out_burden.py           150     80
 runner/out_revenue.py          150     80
 runner/out_support.py          150     80
 runner/out_sweeps.py           150     80
 runner/pool.py                  50    135
-runner/runner.py               595    160
+runner/runner.py               597    160
 runner/sweeps.py               280    100
 runner/switches.py             225     60
 tests/model/model_v3/accept.sh         0     30
