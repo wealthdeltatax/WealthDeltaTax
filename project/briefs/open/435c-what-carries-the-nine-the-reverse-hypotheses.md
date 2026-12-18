@@ -1,6 +1,6 @@
 # 435: What carries the nine: the two reverse hypotheses
 
-- **Status:** review; S1 to S4 done (PR 252 draft, `results/carries-the-nine/report.md`); S5 (trace the breach that rises with growth) approved by the author and guru 2026-12-18; Mode: Automated
+- **Status:** review; S1 to S5 done (PR 252 draft; S5 report `results/carries-the-nine/s5-report.md`); S5 accepted by the guru 2026-12-18; the agent marks PR 252 ready and fixes the two items below; the author asks for the merge; Mode: Automated
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2
@@ -75,3 +75,10 @@ No default moves. The brief stays open until S5 reports.
 2. **The diagnostic switch:** the driver wrapper of `arm._year`, no model change; nothing is kept in the model. If the trace shows a defect, stop and tell the guru before proposing a fix.
 3. **The breach unit is 0.01% of GDP** (corrected above; my S5 text said 1%).
 Step 2, then step 3 (the report). The brief stays open until S5 reports.
+
+### Guru's rulings on S5 (2026-12-18)
+`results/carries-the-nine/s5-report.md` is accepted. What it establishes: **the breach that rises with growth is a late-horizon event** (first breach in years 101 to 300; at most 1.2% by year 100 in every cell), not the scaling of shocks (H1 rejected: a mean-only variant breaches as often or more); with more growth the replacement D grows to 19 to 23% of GDP by year 300 and the lumpy take must meet it; 415c's lower breach at lower growth follows the same item. **Two results stay unexplained and are not claimed:** the sign of scaled against kept at W 6 and at W 1.0 to 1.5 (paired difference about 1.3 standard errors), and why the fund's buffer is larger at W 2.0 (the 415c dip). Limits stand (200 paths, 3 seeds).
+- **H5 (class gain below -100%):** not a defect of any default or `external` cell: it needs `raise` at mu above about 3.3 (W above about 4), a labelled counterfactual. **Ruling: no fix.** Record it as a limit: ledger N35 now says W above about 4 is outside the supported range, shown for the record only. Add one sentence to `report.md` and `s5-report.md` saying so.
+- **The growth axis:** trusted only to W 3 with the label "wealth over GDP of the order of 10^3 at year 300"; above that, only the year-100 reading and nothing about the sign of growth's effect on the breach. The statement for the papers in `s5-report.md` is approved as written.
+- **Headline consequence:** the any-year breach share is a long-horizon number; report the year-100 reading (V2, V3) and the any-year breach side by side wherever breach is quoted (run 11, 437w).
+- **To do before PR 252 goes ready:** (1) mark it ready for review; (2) the one sentence on H5 above; push once only if a check fails. Tell the guru the tip SHA. The brief stays open until the author asks to merge and retire.
