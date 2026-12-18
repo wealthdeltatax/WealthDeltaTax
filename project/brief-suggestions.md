@@ -548,6 +548,7 @@ Entry format, newest at the bottom:
 
 
 ### Governing Council chambers: what the model should measure for DR and TP (author, 2026-12-18)
+- Status: briefed as 445c (agent 6; split out of 444c S4; no dependency on 443c or 444c), 2026-12-18
 - Found by: the author's reading of 434c (`results/ldw-household/report.md`) and discussion
 - Note, not a brief; brainstorming only, nothing fixed. **After run 10**, because the fund returns and the schedule must be calibrated first (no redistributive schedules). Building fresh: the old papers are not updated.
 - **What the block is for.** Not a political 50% target. It measures who materially benefits from the WDT: households whose bill is below their share of the retired taxes, who would feel abolition at once (tax bill up or services down). It keeps a diffuse constituency focused and matters for the DR chamber. The dividend is the tax replacement, not a separate payment, so the block already counts it. "Below the threshold" matters little.

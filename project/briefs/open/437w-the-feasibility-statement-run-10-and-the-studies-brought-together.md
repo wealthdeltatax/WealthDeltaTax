@@ -1,8 +1,8 @@
 # 437: The feasibility statement: run 10 and the studies brought together
 
-- **Status:** hold; assigned to agent 3 (author, 2026-12-17); waits for 415c, 435c and 434c (which closes when 444c, the envelope, merges)
+- **Status:** ready; assigned to agent 3 (author, 2026-12-17); 415c and 435c merged; no longer waits for 434c or the envelope (author, 2026-12-18)
 - **Agent:** 3
-- **Needs:** 434c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-17
@@ -16,6 +16,7 @@ Bring the results together as one statement the papers and the audits can rest o
 The last brief of the run 10 set; it also refreshes the findings digest (the second refresh the author deferred, 414w).
 
 ## Design
+0. **Scope note (author, 2026-12-18):** the statement does not wait for the beneficiary envelope (443c, 444c). It uses 434c's merged household-arm report (PR 253, provisional) as it stands and says in one line that the block is being redefined as an outcome of the envelope; the envelope is added to the statement when 444c merges.
 1. **The feasibility statement** (one page): the viable region (run 10's map, 415c); what bounds it (time to six and nine); the conditions on growth and return (415c, 435c); which of the nine the WDT carries and which the fund carries (435c); the fund's size under each rule (436c); the tolerant zone and the incentive result (428c); the majority block (434c S5a, 434c).
 2. **A claims ledger**: one line per claim: the claim, its number, the study and run id, the base it was on (pack vintage, lien default, seeds), a confidence (measured, derived, assumed), and the file. The audits (416r, 417c, 418c) take it as their start.
 3. **A consistency pass**: put the headline numbers side by side on their bases; list every pair that disagrees and say why (a different pack, lien setting, seed count); where two should agree and do not, stop and report to the guru.
