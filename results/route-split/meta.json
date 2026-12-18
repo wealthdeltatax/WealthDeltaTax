@@ -1,0 +1,148 @@
+{
+ "brief": "440c",
+ "paths_honest": 1000,
+ "paths_block": 200,
+ "seeds": [
+  20261118,
+  20261125,
+  20261201
+ ],
+ "xs": [
+  10,
+  34
+ ],
+ "alphas": [
+  0.5,
+  0.9,
+  1.25,
+  2.0
+ ],
+ "mixes": {
+  "register": {
+   "f": 0.58,
+   "sC": 0.13793103448275862,
+   "sD": 0.40476190476190477,
+   "shares": {
+    "A": 0.49999999999999994,
+    "B": 0.25,
+    "C": 0.07999999999999999,
+    "D": 0.17
+   }
+  },
+  "ons": {
+   "f": 0.22,
+   "sC": 0.13793103448275862,
+   "sD": 0.40476190476190477,
+   "shares": {
+    "A": 0.1896551724137931,
+    "B": 0.4642857142857143,
+    "C": 0.030344827586206897,
+    "D": 0.3157142857142857
+   }
+  },
+  "business": {
+   "f": 0.33,
+   "sC": 0.13793103448275862,
+   "sD": 0.40476190476190477,
+   "shares": {
+    "A": 0.28448275862068967,
+    "B": 0.3988095238095238,
+    "C": 0.04551724137931035,
+    "D": 0.27119047619047615
+   }
+  },
+  "business_little": {
+   "f": 0.33,
+   "sC": 0.1,
+   "sD": 0.1,
+   "shares": {
+    "A": 0.29700000000000004,
+    "B": 0.603,
+    "C": 0.033,
+    "D": 0.06699999999999999
+   }
+  },
+  "business_all": {
+   "f": 0.33,
+   "sC": 1.0,
+   "sD": 1.0,
+   "shares": {
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.33,
+    "D": 0.6699999999999999
+   }
+  },
+  "biz_s000": {
+   "f": 0.33,
+   "sC": 0.0,
+   "sD": 0.0,
+   "shares": {
+    "A": 0.33,
+    "B": 0.6699999999999999,
+    "C": 0.0,
+    "D": 0.0
+   }
+  },
+  "biz_s025": {
+   "f": 0.33,
+   "sC": 0.25,
+   "sD": 0.25,
+   "shares": {
+    "A": 0.2475,
+    "B": 0.5025,
+    "C": 0.0825,
+    "D": 0.16749999999999998
+   }
+  },
+  "biz_s050": {
+   "f": 0.33,
+   "sC": 0.5,
+   "sD": 0.5,
+   "shares": {
+    "A": 0.165,
+    "B": 0.33499999999999996,
+    "C": 0.165,
+    "D": 0.33499999999999996
+   }
+  },
+  "biz_s075": {
+   "f": 0.33,
+   "sC": 0.75,
+   "sD": 0.75,
+   "shares": {
+    "A": 0.0825,
+    "B": 0.16749999999999998,
+    "C": 0.2475,
+    "D": 0.5025
+   }
+  },
+  "ons_s050": {
+   "f": 0.22,
+   "sC": 0.5,
+   "sD": 0.5,
+   "shares": {
+    "A": 0.11,
+    "B": 0.39,
+    "C": 0.11,
+    "D": 0.39
+   }
+  }
+ },
+ "labels": {
+  "register": "Register (model today)",
+  "ons": "UK household survey",
+  "business": "UK with business wealth",
+  "business_little": "UK, little self-declaring (bracket)",
+  "business_all": "UK, all self-declared (bracket)",
+  "ons_s050": "UK household survey, half self-declared",
+  "biz_s000": "UK with business wealth, 000% self-declared",
+  "biz_s025": "UK with business wealth, 025% self-declared",
+  "biz_s050": "UK with business wealth, 050% self-declared",
+  "biz_s075": "UK with business wealth, 075% self-declared"
+ },
+ "x70": true,
+ "rows_honest": 180,
+ "rows_zone": 300,
+ "rows_block": 10
+}
