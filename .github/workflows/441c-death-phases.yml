@@ -1,0 +1,58 @@
+# 441c S3: the death phases side by side (results/death-phases/). A study run, not a check: [dry] in the head commit message of a push to the branch runs the smoke size only; [run] runs it and then, if it passes, the four parts and the merge. Or dispatch.
+name: 441c death phases
+run-name: 441c ${{ inputs.by || 'code' }} death phases ${{ (inputs.smoke || contains(github.event.head_commit.message, '[dry]')) && 'dry' || 'run' }}
+on:
+  push:
+    branches: ['code/441*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      smoke: {description: 'Smoke size only (the dry run)', type: boolean, default: false}
+concurrency:
+  group: study-441c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') || contains(github.event.head_commit.message, '[dry]') }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  dry:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[dry]') || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 441c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/death-phases/run.py --dry --workers 1 --out out
+      out_dir: out
+      artifact: death-phases-dry
+      timeout: 60
+      print: runs.csv
+  part:
+    needs: dry
+    if: (github.event_name == 'workflow_dispatch' && !inputs.smoke) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[run]'))
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: p30, args: '--part 0 --workers 1', timeout: 120}
+          - {name: p1, args: '--part 1 --workers {nproc}', timeout: 120}
+          - {name: p15, args: '--part 2 --workers 2', timeout: 120}
+          - {name: block, args: '--block --workers 1', timeout: 120}
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 441c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/death-phases/run.py ${{ matrix.args }} --out out
+      out_dir: out
+      artifact: death-phases-${{ matrix.name }}
+      timeout: ${{ matrix.timeout }}
+  merge:
+    needs: part
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 441c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/death-phases/run.py --merge fetched --out out
+      tables: results/death-phases/tables.py out
+      out_dir: out
+      artifact: death-phases-results
+      fetch_pattern: death-phases-[pb]*
+      timeout: 30
+      print: meta.json runs.csv block.csv tables.md ranges.csv series.csv
+      print_max_kb: 6000
