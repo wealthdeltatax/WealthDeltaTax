@@ -1,8 +1,8 @@
 # 434: The majority block rebuilt on the household arm, with the rate cap lifted
 
-- **Status:** hold; agent 4 (author, 2026-12-18); S1 to S4 done (PR 253 merged 2026-12-18, report `results/ldw-household/report.md`, provisional); S5a and S5b wait for run 10 (415c); the brief stays open; absorbs 432c (retired)
+- **Status:** hold; agent 4 (author, 2026-12-18); S1 to S4 done (PR 253 merged, report `results/ldw-household/report.md`, provisional); the author reframed the block as an outcome of the beneficiary envelope: S5 is moved to 443c (the definition and the model update) and 444c (the sweep and report); this brief is the block's report of record and closes when 444c merges
 - **Agent:** 4
-- **Needs:** 415c
+- **Needs:** 444c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-17
@@ -37,21 +37,8 @@
 3. **S3: the run** (Actions; `[dry]` then `[run]`): predictions written first (the 392c pattern).
 4. **S4: the report**, for every cell: the block share (households and adults) and its spread over paths; members' saving and the complement's extra tax by wealth line and income decile (£ a household a year); the implied rate on the year's gain by line (% of gain), **flagging every line above 100%**; the WDT's tax as a share of wealth each year (the honest rate when it exceeds the gain); the gains base achieved (the ceiling) on this arm against the legacy arm's 17 to 20% of GDP; **the target at which the block is 50%**, if one exists, or the floor the block approaches and why; the tau_0 and k sweep as one table; the correlation arm; and a table against 430c's cells at the same targets. State the limits.
 
-## S5a: the block on the final schedule and the calibrated fund (absorbs 432c, author 2026-12-18)
-Run 10 gives the final most appropriate schedule shape, the council's reactions and the calibrated fund (426c, 431c, 436c). Rerun the household-arm block once on them, with this brief's driver (`results/ldw-household/run.py`; not the legacy `results/ldw-majority/run.py`, which 430c built and which is not comparable). Read the shape's parameters from run 10 and the fund size from the architecture and rule the author chooses; say which arm and why.
-- Reproduce first: the council-shape cell at 7.68% of GDP (a 93.4 and b 95.3 here; 430c's legacy 94.5) before any change.
-- Report the block share (households, then adults), the members' saving, the complement's extra tax, and the **sensitivity to the fund return (3.5, 4.74, 5.5%) and to the fund size across the calibrated range**; name the tree and run ids. Use the paper-facing inputs (factor 0.9381, the nine 31.13% of GDP), never 0.927.
-- State what in the 430c numbers is no longer comparable (the legacy arm: no household hook, no pension lien, no death settlement; wealth and income independent).
-- A paper-facing headline only when the author chooses one (the author wants the space first).
-- Out of scope: a by-age split; the expected-bill variants; spouse transfers and defined-benefit schemes; implementation.
-
-## S5b: the chamber measures, after run 10 (author, 2026-12-18; from the note "Governing Council chambers" in `project/brief-suggestions.md`)
-Run on run 10's final schedule and council reactions, on the household arm, so the fund returns and the schedule are calibrated. Not a political 50% target: the block is the measure of who materially benefits (bill below their share of the retired taxes; abolition would raise their bill or cut services at once). The dividend is the tax replacement itself. DR's vote share and nay threshold are fixed and do not depend on the block; the block informs only how motivated drawn members are. Produce, per individual (a household's net position split equally over its adults; say so):
-1. **Time to majority and its duration**, not a level: the first year the beneficiary share passes half, and how long and how deeply it holds, by path (434c's report: 10 to 47% in years 1 to 30, 68 to 97% by years 71 to 100).
-2. **Benefit size beside the sign**: the saving by wealth line and income decile against the top payers' extra tax; a materiality cut as a labelled sweep (the level to come from acceptance of drawn service: the evidence is a research brief to OpenAI, not an invented number).
-3. **The DR pool** (adults who are neither TP nor FS): its net-beneficiary share, with acceptance modelled as a function of the stake (a labelled switch, no default).
-4. **TP as a bond** (an idea; every parameter a council parameter, no default): bond = max(floor, b x stated net worth), refundable at par plus the safe return, held in cash. For a grid over floor and b: TP size, its share of WDT revenue, its mean net bill, the share of TP who are net beneficiaries, the carry (the wealth's return less the safe rate) against each wealth line's net position, and a flood test (for whom is the bond cheap against their stake). Forfeiture is not modelled: it is an enforcement matter outside the model.
-Stage S5 (both parts) starts with a definition and inventory (read only) for the guru's approval, as S1 did. Old papers are not updated.
+## S5: moved (author, 2026-12-18)
+The block is now an outcome of the beneficiary envelope (the nine's completion is no longer a failure; the council's rho is free; the rate is swept; the time measures are labelled): **443c** writes the definition and the model update; **444c** runs the sweep and the report, and takes over what S5a and S5b held (the fund-return and fund-size sensitivities, the list of what is no longer comparable in 430c, no paper headline until the author chooses one, the DR pool and the TP bond measures). Nothing is run here. This brief closes when 444c merges. 432c is retired into it.
 
 ## Touches
 `results/ldw-household/` (new: driver, report, tables, workflow `434c ldw household`); no model change; the cap lift is a driver setting only (the main model's schedule is not touched).
