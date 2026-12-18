@@ -1,6 +1,6 @@
 # 437: The feasibility statement: run 10 and the studies brought together
 
-- **Status:** hold; assigned to agent 3 (author, 2026-12-17); waits for 415c, 435c and 434c (S5a)
+- **Status:** hold; assigned to agent 3 (author, 2026-12-17); waits for 415c, 435c and 434c (which closes when 444c, the envelope, merges)
 - **Agent:** 3
 - **Needs:** 415c, 435c, 434c
 - **Length:** 2

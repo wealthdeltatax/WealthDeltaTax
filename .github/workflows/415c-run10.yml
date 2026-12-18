@@ -1,0 +1,55 @@
+# 415c: run 10, the viability map (results/run10/). Written from project/github/study-caller.yml.template. A study run, not a check: a push starts it only with a tag in the head commit message: [dry] (one cell-seed of every arm kind, timed, and the checks), [run] (the four parts), [p2] (the refinement cells of results/run10/p2_cells.json, after the coarse sweep is read). Reading the finished run needs no workflow of yours: dispatch .github/workflows/read.yml (291c).
+name: 415c run 10 viability map
+run-name: ${{ inputs.by || 'code' }} 415c run 10 viability map ${{ inputs.mode || (contains(github.event.head_commit.message, '[dry]') && 'dry') || (contains(github.event.head_commit.message, '[p2]') && 'p2') || (contains(github.event.head_commit.message, '[run]') && 'run') || '' }}
+on:
+  push:
+    branches: ['code/415*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      mode: {description: 'dry, run or p2', default: 'dry', type: choice, options: [dry, run, p2]}
+concurrency:
+  # the tag is in the group name: an untagged push (the commit that records a run id) falls in another group and cannot replace a queued study run
+  group: study-415c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && inputs.mode || contains(github.event.head_commit.message, '[dry]') && 'dry' || contains(github.event.head_commit.message, '[p2]') && 'p2' || contains(github.event.head_commit.message, '[run]') && 'run' || 'none' }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  dry:
+    if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'dry') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[dry]'))
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 415c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/run10/run.py --dry --workers {nproc} --out out
+      out_dir: out
+      artifact: run10-dry
+      timeout: 120
+      print: meta.json rows.csv
+      print_max_kb: 3000
+  part:
+    if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'run') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[run]'))
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 415c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/run10/run.py --confirm-full 415c --parts 4 --part ${{ matrix.part }} --workers {nproc} --out out
+      out_dir: out
+      artifact: ${{ format('run10-part-{0}-{1}', matrix.part, github.run_id) }}
+      timeout: 350
+      print: meta.json rows.csv
+      print_max_kb: 6000
+  p2:
+    if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'p2') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[p2]'))
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 415c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/run10/run.py --confirm-full 415c --p2 --parts 1 --part 0 --workers {nproc} --out out
+      out_dir: out
+      artifact: ${{ format('run10-p2-{0}', github.run_id) }}
+      timeout: 200
+      print: meta.json rows.csv
+      print_max_kb: 6000
