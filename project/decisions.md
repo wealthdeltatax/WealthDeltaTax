@@ -3,6 +3,7 @@
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
 ## 2026-12-18
+- **432c retired into 434c (author agreed).** 432c's rerun of the block on run 10's final schedule and the calibrated fund is now 434c S5a, on the household-arm driver (432c's text pointed at the legacy driver); S5b is the chamber measures; agent 4 owns both. 437w Needs 415c, 435c, 434c.
 - **OpenAI reviewed the coverage document (OA-20261218-01); four corrections made.** Joint distribution row set to the author's labelled-range ruling; the death-phase sensitivity promoted to before-papers and briefed as **441c** (Needs 415c, unassigned); a crosswalk of ledger N1 to N34 to the gap themes added (the J rows point to `judgement-decisions.md`; the row-by-row recommendation is 416r's); N34 added to `limitations.md`; the 427c row marked done. The second note, OA-20261218-02 (428c significance: misdeclaration second order within the model; opening values are the separate vulnerability), indexed under discussion. 439r is now in review; retire when the author is satisfied.
 - **440c S1 approved (rulings G1 to G5 in the brief):** base = proactive council lag 1, lien on (the tolerant zone keeps 428c's unreactive council); x 10 and 34; the block at the 8% target only; the zone on all five named mixes; fund and breach beside the four headlines; plan under about 3 hours or tell the guru.
 - **440c assigned to agent 3 (author), Manual mode; start now.** 437w stays on hold for agent 3 until its Needs clear.

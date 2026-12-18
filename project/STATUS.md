@@ -12,7 +12,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 435c (What carries the nine) |  |
 | Agent 3 | 440c (The route split as a range) | 437w |
-| Agent 4 | 432c (The majority block on the calibrated fund…) | 434c |
+| Agent 4 | 434c (The majority block rebuilt on the househol…) |  |
 | Agent 5 | free |  |
 | Agent 6 | 415c (Run 10) | 438c |
 | OpenAI agent (notes only) | 439r (The coverage gaps) |  |
@@ -25,6 +25,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 432c (2026-12-18): retired without a run, absorbed into 434c S5a.
 - 436c (PR 254, 2026-12-18; brief open): the fund's size and the rules that limit it: a map of conditional viability over 1,248 runs; no default chosen.
 - 434c (PR 253, 2026-12-18, parked not retired): the LDW block on the household arm: receipts peak 11 to 13% (a), 14 to 16% (b) of GDP; block 79 to 99% everywhere; no 50% block; provisional until the mix is calibrated.
 - 427c (PR 249, 2026-12-17): base and pins verified for run 10; grid approved (2,730 cell-seeds, about 10 h); CGT basis identity test passes.

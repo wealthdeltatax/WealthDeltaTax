@@ -1,6 +1,6 @@
 # 434: The majority block rebuilt on the household arm, with the rate cap lifted
 
-- **Status:** hold; agent 4 (author, 2026-12-18); S1 to S4 done (PR 253 merged 2026-12-18, report `results/ldw-household/report.md`, provisional); S5 waits for run 10 (415c), then the chamber measures below; the brief stays open
+- **Status:** hold; agent 4 (author, 2026-12-18); S1 to S4 done (PR 253 merged 2026-12-18, report `results/ldw-household/report.md`, provisional); S5a and S5b wait for run 10 (415c); the brief stays open; absorbs 432c (retired)
 - **Agent:** 4
 - **Needs:** 415c
 - **Length:** 3
@@ -10,10 +10,10 @@
 - **Read:** `results/ldw-majority/report.md`, `definition.md`, `run.py` (430c: the block's definition, the target grid, the shapes, the cap); `results/headline/run.py` and `model-specs/household-arm-paths.md` (the household arm); `results/declaration-thorough/measure.py` and `measure.md` on branch `code/428c-declaration-thorough` (read only: its current-system comparator, death phases, route mix); `model-specs/limitations.md`; `project/progress/done/430c.md`
 
 ## Goal
-430c's block (85 to 100% of households pay less than now) is a cross-section on the legacy arm: no household hook, no pension lien, no death settlement, wealth and income independent. It is not comparable with any main-model result, including 428c's household-arm wealth ratios and run 10. The author's question (2026-12-17): **what do a WDT that raises the nine's 31.13% of GDP and a 50% majority block look like, and how much would people pay?** On the legacy arm the WDT could not raise more than 13.8 to 15.4% of GDP at the 0.9 rate cap (90% of all gains above the threshold: the gains base is about 17 to 20% of GDP). Rebuild the block on the household arm, lift the cap above 100% of the year's gain (labelled), sweep the schedule's shape, and report the space. Exploratory: **no paper-facing headline**; the final version is 432c, after run 10.
+430c's block (85 to 100% of households pay less than now) is a cross-section on the legacy arm: no household hook, no pension lien, no death settlement, wealth and income independent. It is not comparable with any main-model result, including 428c's household-arm wealth ratios and run 10. The author's question (2026-12-17): **what do a WDT that raises the nine's 31.13% of GDP and a 50% majority block look like, and how much would people pay?** On the legacy arm the WDT could not raise more than 13.8 to 15.4% of GDP at the 0.9 rate cap (90% of all gains above the threshold: the gains base is about 17 to 20% of GDP). Rebuild the block on the household arm, lift the cap above 100% of the year's gain (labelled), sweep the schedule's shape, and report the space. Exploratory: **no paper-facing headline**; the final version is S5a (formerly 432c), after run 10.
 
 ## Decisions (author, 2026-12-17)
-- The LDW is built from the household arm and, at the end, from the rate schedule and council reactions run 10 gives; this brief runs on the council settings as they stand and is rerun in 432c.
+- The LDW is built from the household arm and, at the end, from the rate schedule and council reactions run 10 gives; this brief runs on the council settings as they stand and is rerun in S5a below.
 - Run above 100% of the year's gain, labelled (a rate above 100% takes capital, not only the gain); report and flag that region.
 - Sweep tau_0 and k (the author: yes); the threshold is every adult (430c); unit: the household, then the adult.
 - Model focus only; spouse transfers and defined-benefit schemes stay out of scope; old papers are not updated.
@@ -37,13 +37,21 @@
 3. **S3: the run** (Actions; `[dry]` then `[run]`): predictions written first (the 392c pattern).
 4. **S4: the report**, for every cell: the block share (households and adults) and its spread over paths; members' saving and the complement's extra tax by wealth line and income decile (£ a household a year); the implied rate on the year's gain by line (% of gain), **flagging every line above 100%**; the WDT's tax as a share of wealth each year (the honest rate when it exceeds the gain); the gains base achieved (the ceiling) on this arm against the legacy arm's 17 to 20% of GDP; **the target at which the block is 50%**, if one exists, or the floor the block approaches and why; the tau_0 and k sweep as one table; the correlation arm; and a table against 430c's cells at the same targets. State the limits.
 
-## S5: the chamber measures, after run 10 (author, 2026-12-18; from the note "Governing Council chambers" in `project/brief-suggestions.md`)
+## S5a: the block on the final schedule and the calibrated fund (absorbs 432c, author 2026-12-18)
+Run 10 gives the final most appropriate schedule shape, the council's reactions and the calibrated fund (426c, 431c, 436c). Rerun the household-arm block once on them, with this brief's driver (`results/ldw-household/run.py`; not the legacy `results/ldw-majority/run.py`, which 430c built and which is not comparable). Read the shape's parameters from run 10 and the fund size from the architecture and rule the author chooses; say which arm and why.
+- Reproduce first: the council-shape cell at 7.68% of GDP (a 93.4 and b 95.3 here; 430c's legacy 94.5) before any change.
+- Report the block share (households, then adults), the members' saving, the complement's extra tax, and the **sensitivity to the fund return (3.5, 4.74, 5.5%) and to the fund size across the calibrated range**; name the tree and run ids. Use the paper-facing inputs (factor 0.9381, the nine 31.13% of GDP), never 0.927.
+- State what in the 430c numbers is no longer comparable (the legacy arm: no household hook, no pension lien, no death settlement; wealth and income independent).
+- A paper-facing headline only when the author chooses one (the author wants the space first).
+- Out of scope: a by-age split; the expected-bill variants; spouse transfers and defined-benefit schemes; implementation.
+
+## S5b: the chamber measures, after run 10 (author, 2026-12-18; from the note "Governing Council chambers" in `project/brief-suggestions.md`)
 Run on run 10's final schedule and council reactions, on the household arm, so the fund returns and the schedule are calibrated. Not a political 50% target: the block is the measure of who materially benefits (bill below their share of the retired taxes; abolition would raise their bill or cut services at once). The dividend is the tax replacement itself. DR's vote share and nay threshold are fixed and do not depend on the block; the block informs only how motivated drawn members are. Produce, per individual (a household's net position split equally over its adults; say so):
 1. **Time to majority and its duration**, not a level: the first year the beneficiary share passes half, and how long and how deeply it holds, by path (434c's report: 10 to 47% in years 1 to 30, 68 to 97% by years 71 to 100).
 2. **Benefit size beside the sign**: the saving by wealth line and income decile against the top payers' extra tax; a materiality cut as a labelled sweep (the level to come from acceptance of drawn service: the evidence is a research brief to OpenAI, not an invented number).
 3. **The DR pool** (adults who are neither TP nor FS): its net-beneficiary share, with acceptance modelled as a function of the stake (a labelled switch, no default).
 4. **TP as a bond** (an idea; every parameter a council parameter, no default): bond = max(floor, b x stated net worth), refundable at par plus the safe return, held in cash. For a grid over floor and b: TP size, its share of WDT revenue, its mean net bill, the share of TP who are net beneficiaries, the carry (the wealth's return less the safe rate) against each wealth line's net position, and a flood test (for whom is the bond cheap against their stake). Forfeiture is not modelled: it is an enforcement matter outside the model.
-Stage S5 starts with a definition and inventory (read only) for the guru's approval, as S1 did. Old papers are not updated.
+Stage S5 (both parts) starts with a definition and inventory (read only) for the guru's approval, as S1 did. Old papers are not updated.
 
 ## Touches
 `results/ldw-household/` (new: driver, report, tables, workflow `434c ldw household`); no model change; the cap lift is a driver setting only (the main model's schedule is not touched).
@@ -65,7 +73,7 @@ The block, the saving, the complement and the rates are reported on the househol
 The driver's test, `check_agent_docs.py`, `build_lane_plan.py --check`, `test_budget.py` on the pull request; the run on Actions.
 
 ## Out of scope
-A paper-facing headline; spouse transfers; defined-benefit schemes; changing the main model's schedule or cap; by-age splits; political and practical implementation; the final schedule and fund size (432c, after run 10).
+A paper-facing headline; spouse transfers; defined-benefit schemes; changing the main model's schedule or cap; by-age splits; political and practical implementation; the final schedule and fund size (S5a (formerly 432c), after run 10).
 
 ## Open questions
 None.

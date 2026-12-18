@@ -20,7 +20,7 @@ The author wants a range wherever the evidence gives no single value.
 |---|---|
 | Fund scale, return and asset base | 436c (merged), 435c; run 10 |
 | Combined funding of the nine | 435c, 436c, then 437w |
-| WDT take against the nine; majority block | 434c (merged, provisional); 434c S5 and 432c after run 10 |
+| WDT take against the nine; majority block | 434c (merged, provisional); 434c S5a and S5b after run 10 (432c retired into it) |
 | Chamber measures (DR, TP bond) | the note "Governing Council chambers" in `project/brief-suggestions.md`; 434c S5 |
 | Route split not anchored on UK composition | 440c, a range |
 | Current-system receipts vintage (fuel duty, total, PAYE, self-assessment) | run 11, after the audits 416r to 418c (author: run 10 is accurate enough to move on) |
