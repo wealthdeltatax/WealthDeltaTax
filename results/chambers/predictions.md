@@ -24,3 +24,7 @@ Guesses to be scored, not results. Basis: 434c's tables (the council shape, cap 
 
 ## What would change my mind
 Predictions 8 and 9 rest on the cash switch and on the cash held, which the arm does not have; if TP at floor £1m is above 5% of adults the strict reading of cash is wrong. 10 rests on weights I have not read: S2 reads them.
+
+
+## Note after the rulings (before any run)
+Predictions 11 and 12 (net beneficiaries in TP) are **superseded** by G3: under the net-payers-only rule the share is zero by construction and is not scored. Prediction 8 to 10 are scored under the same rule (members are payers only, so TP sizes read lower than under the both-sign rule).

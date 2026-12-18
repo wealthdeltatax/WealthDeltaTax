@@ -1,0 +1,39 @@
+# 445c: the DR pool and the TP bond on the household arm (results/chambers/). Written from project/github/study-caller.yml.template. A study run, not a check: a push starts it only with a tag in the head commit message: [dry] (one walk a situation, the whole post-processing, timed, and the checks), [run] (every level, three seeds). Reading the finished run needs no workflow of yours: dispatch .github/workflows/read.yml (291c).
+name: 445c chambers
+run-name: ${{ inputs.by || 'code' }} 445c chambers ${{ inputs.mode || (contains(github.event.head_commit.message, '[dry]') && 'dry') || (contains(github.event.head_commit.message, '[run]') && 'run') || '' }}
+on:
+  push:
+    branches: ['code/445*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      mode: {description: 'dry or run', default: 'dry', type: choice, options: [dry, run]}
+concurrency:
+  # the tag is in the group name: an untagged push (the commit that records a run id) falls in another group and cannot replace a queued study run
+  group: study-445c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && inputs.mode || contains(github.event.head_commit.message, '[dry]') && 'dry' || contains(github.event.head_commit.message, '[run]') && 'run' || 'none' }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  dry:
+    if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'dry') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[dry]'))
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 445c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/chambers/run.py --dry --workers {nproc} --out out
+      out_dir: out
+      artifact: chambers-dry
+      timeout: 120
+      print: results.json
+      print_max_kb: 200
+  run:
+    if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'run') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[run]'))
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 445c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/chambers/run.py --workers {nproc} --out out
+      out_dir: out
+      artifact: ${{ format('chambers-{0}', github.run_id) }}
+      timeout: 350
+      print: results.json tables.md
+      print_max_kb: 400
