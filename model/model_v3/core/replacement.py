@@ -30,7 +30,7 @@ import numpy as np
 
 from model_v3.core import council as cn
 
-DEFAULT = dict(m=None, x=0.05, p=0.75, theta=1.0, extra='E1', phase='sequential', n_one=6, n=0.0, order='parallel', pace='pounds', carry=False, spend=0.0, elast=1.0, elast_ramp=20, cover=0.0, ahead=1, council=None)
+DEFAULT = dict(m=None, x=0.05, p=0.75, theta=1.0, extra='E1', phase='sequential', n_one=6, n=0.0, order='parallel', pace='pounds', carry=False, spend=0.0, elast=1.0, elast_ramp=20, cover=0.0, ahead=1, council=None, retired_share=None)
 CASES = ('E0', 'E1', 'E2', 'E3')
 ORDERS, PACES = ('parallel', 'ascending'), ('pounds', 'share')
 TOL = 1e-9
@@ -78,10 +78,21 @@ def check(spec, names):
         raise ValueError(f"spend (311c, the share of the replaced revenue government spending falls by; below 0 it rises, 333c) lies in [-0.5, 1), not {s['spend']!r}")
     if not 0.0 < s['elast'] <= 2.0 or int(s['elast_ramp']) != s['elast_ramp'] or s['elast_ramp'] < 1:
         raise ValueError(f"elast (321c, the elasticity of the replaced revenue to GDP) lies in (0, 2] and elast_ramp is a whole number of years from 1, not {s['elast']!r}, {s['elast_ramp']!r}")
+    s['retired_share'] = retired(s['retired_share'], names, s['n_one'])
     s['council'] = cn.check(s['council'])
     if s['council'] is not None and not s['council']['watch']:
         s['extra'] = 'E0'                                                                    # 364c: the control is the pace: no extra cut adds speed over x (the fund cap is refused in `cap_cut`)
     return s
+
+
+def retired(r, names, n1):
+    """443c: the cap on phi, (K, Tc) with Tc 1 now (a time series (K, T) may replace it: the council's choice of rho): 1 for the n1 phase-one taxes (they stay fully retired) and rho in [0, 1] for the rest. `r` None is ones, bit for bit; a number is rho for all of them; a dict {tax: rho} names some (the others 1)."""
+    if r is None:
+        return np.ones((len(names), 1))
+    r = {k: r for k in names[n1:]} if isinstance(r, (int, float)) and not isinstance(r, bool) else dict(r) if isinstance(r, dict) else {None: r}
+    if set(r) - set(names[n1:]) or any(isinstance(v, bool) or not 0.0 <= v <= 1.0 for v in r.values()):
+        raise ValueError(f'retired_share (443c): a number in [0, 1], or {{tax: number}} for the taxes after the first {n1} only, not {r!r}')
+    return np.array([[float(r.get(k, 1.0))] for k in names])
 
 
 def factor(gdp, e, ramp):
@@ -110,6 +121,8 @@ class Replacement:
         self.pct = np.array([float(v) for v in b.values()]) * (1.0 - self.spec['spend'])                          # 311c S1: lower spending scales the receipts to be replaced (1 - spend); spend 0 multiplies by exactly 1
         self.gdp = np.asarray(gdp, float)
         self.F = factor(self.gdp, self.spec['elast'], self.spec['elast_ramp'])                         # 321c: b_k grows e times GDP (None at e 1: today)
+        self.retired_cap = self.spec['retired_share']                                              # 443c: (K, Tc), the share of each tax's original receipts that may be retired; `top` is the column of the year (`demand` sets it)
+        self.top = self.retired_cap[:, :1]
         self.queue = np.argsort(self.pct[:self.spec['n_one']], kind='stable')                       # ascending: the phase-one taxes, smallest base receipts first
         T, P = self.gdp.shape
         K = len(self.names)
@@ -131,7 +144,7 @@ class Replacement:
         n1, P = self.spec['n_one'], phi.shape[1]
         phi6 = rsum(phi[:n1] * self.pct[:n1, None]) / self.pct[:n1].sum()
         op = np.ones(P, bool) if self.spec['phase'] == 'simultaneous' else phi6 >= self.spec['theta'] - TOL
-        el = (phi < 1.0 - TOL) & np.vstack([np.ones((n1, P), bool), np.tile(op, (len(self.names) - n1, 1))])
+        el = (phi < self.top - TOL) & np.vstack([np.ones((n1, P), bool), np.tile(op, (len(self.names) - n1, 1))])
         if self._ordered('share'):
             taken = np.zeros(P, bool)
             for i in self.queue:
@@ -140,7 +153,7 @@ class Replacement:
 
     def full_demand(self, t):
         """426c: (P,) the revenue replaced once the whole planned schedule is done: every tax at its original size."""
-        return rsum(self._base(t))
+        return rsum(self.top * self._base(t))
 
     def _ordered(self, pace):
         return self.spec['order'] == 'ascending' and self.spec['pace'] == pace
@@ -193,12 +206,13 @@ class Replacement:
     def demand(self, t):
         """(D_t, Delta_t): the revenue already replaced, and the cost of the next planned step if it were made (213c's L* target reads it)."""
         base = self._base(t)
+        self.top = self.retired_cap[:, min(t, self.retired_cap.shape[1] - 1):][:, :1]                  # 443c: the year's column (one column now)
         if self.ctl is not None or self.gate:
             self._reinstate(t, base)
         m, x, n1, el = self.spec['m'][:, None], self.spec['x'], self.spec['n_one'], self._open(self.phi)
         if self.ctl is not None:                                                         # 364c: the planned step at the level's share of the cap (a reversing or holding year plans no cut)
             x = x * np.maximum(self.ctl.f, 0.0)
-        step = np.minimum(1.0 - self.phi, m * x) * el
+        step = np.minimum(self.top - self.phi, m * x) * el
         if self._ordered('pounds'):
             step[:n1] = self._hand_over(x * rsum(m[:n1] * base[:n1]) * el[:n1].any(axis=0), base, el)
         step = self._carried(step, base, el, x)
@@ -209,7 +223,7 @@ class Replacement:
     def judge(self, t):
         """431c, called by the waterfall after `demand` (a study hook may replace `demand`): `shut`, no step may open; `over`, years in a row D has been above the envelope."""
         E, s = self.gate
-        self.shut = (rsum(self.seen[0]) if s['completion'] else self.d + self.delta) > s['tol'] * E + TOL
+        self.shut = (rsum(self.top * self.seen[0]) if s['completion'] else self.d + self.delta) > s['tol'] * E + TOL
         self.over = np.where(self.d > E + TOL, self.over + 1, 0)
 
     def _fill(self, rem, base):
@@ -222,7 +236,7 @@ class Replacement:
                 w1 = rsum(base[:n1]) * el[:n1].any(axis=0)
                 w = w1 + rsum(base[n1:] * el[n1:])
             dphi = np.where(w > TOL, rem / np.where(w > TOL, w, 1.0), 0.0)
-            inc = np.minimum(1.0 - self.phi, dphi[None, :]) * el
+            inc = np.minimum(self.top - self.phi, dphi[None, :]) * el
             if self._ordered('pounds'):
                 inc[:n1] = self._hand_over(dphi * w1, base, el)
             used = rsum(inc * base)
@@ -272,7 +286,7 @@ class Replacement:
             res = S + L + residual - full - (np.maximum(surplus - full, 0.0) if self.cap else 0.0)
             blocked = go & (full > TOL) & (res < s['cover'] * self.liab[t] - TOL)
             go, paused = go & ~blocked, paused | blocked
-        self.phi = np.minimum(self.phi + step * go[None, :], 1.0)
+        self.phi = np.minimum(self.phi + step * go[None, :], self.top)
         planned = rsum(step * base) * go
         L_after = L - np.maximum(planned - residual, 0.0)
         room = np.maximum(surplus - planned, 0.0)
@@ -295,7 +309,7 @@ class Replacement:
 
     def years(self):
         """(P, K): first year phi_k = 1, 0 never (P5, the retirement year)."""
-        full = self.PHI >= 1.0 - TOL
+        full = self.PHI >= self.retired_cap[None, :, -1:] - TOL                                   # 443c: retired up to its cap (1 for all but the capped taxes)
         return np.where(full.any(axis=0), full.argmax(axis=0) + 1, 0).T
 
     def phi_group(self, group=None):
@@ -311,7 +325,8 @@ class Replacement:
 
     def time(self, q, group=None):
         """T_G(q) (P,): first year Phi_G >= q, 0 never within the horizon (the stated marker)."""
-        hit = self.phi_group(group) >= q - TOL
+        idx = [i for i, k in enumerate(self.names) if group is None or k in group]
+        hit = self.phi_group(group) >= q * (rsum(self.retired_cap[idx, -1] * self.pct[idx]) / self.pct[idx].sum()) - TOL      # 443c: q of what the caps allow (1.0 is exactly 1 with no cap)
         return np.where(hit.any(axis=0), hit.argmax(axis=0) + 1, 0)
 
     def pauses(self):

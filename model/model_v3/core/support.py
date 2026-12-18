@@ -307,6 +307,103 @@ def first_pass(x, thr=0.5):
 
 
 # ─────────────────────────────────────────────────────────────
+# 443c: the beneficiary envelope's yearly block, its time measures, benefit size and materiality cut
+# ─────────────────────────────────────────────────────────────
+
+def phase_window(n_phase, G=30):
+    """443c (guru ruling G2): the smoothing window of the yearly cash bill in years, the DEATH-PHASE SPACING: phase i dies in year ceil((i + 1) G / n_phase) (`burden.line_flows`), so the spacing is G / n_phase, at least 1 (10 phases: 3; 6: 5; 15: 2; 30: 1).
+    It is derived from the phase count, never a constant: a run that varies the phase count (441c) gets the window that matches."""
+    return max(1, int(round(G / n_phase)))
+
+
+def smooth(x, w):
+    """443c: the centred moving mean of x (T, ...) over w years (axis 0), the window clipped at both ends (the end years average what exists); w = 1 returns x exactly (x / 1.0)."""
+    x = np.asarray(x, float)
+    lo, hi, T = (w - 1) // 2, w // 2, x.shape[0]
+    tot, n = np.zeros_like(x), np.zeros((T,) + (1,) * (x.ndim - 1))
+    for d in range(-lo, hi + 1):
+        a, b = max(0, -d), min(T, T - d)
+        tot[a:b], n[a:b] = tot[a:b] + x[a + d:b + d], n[a:b] + 1.0
+    return tot / n
+
+
+def bill_series(cash, n_phase=10, G=30):
+    """443c (G2): the yearly bill of a line, `cash` (T + 1, L, P) the state's cash from the line phase-averaged, in any unit: the LAST year is dropped (the horizon settles every lien in it) and the rest is smoothed over the death-phase spacing (`phase_window`). (T, L, P)."""
+    return smooth(np.asarray(cash, float)[:-1], phase_window(n_phase, G))
+
+
+def _wq(g, w, qs):
+    """Weighted quantiles of g (T, C, P) with weights w (T, C, P) along axis 1 (nan where the weights are all 0): (len(qs), T, P)."""
+    o = np.argsort(g, axis=1)
+    gs, cw = np.take_along_axis(g, o, 1), np.cumsum(np.take_along_axis(w, o, 1), axis=1)
+    tot = cw[:, -1:]
+    out = [np.take_along_axis(gs, np.minimum((cw < q * tot).sum(axis=1, keepdims=True), g.shape[1] - 1), 1)[:, 0] for q in qs]
+    return np.where(tot[:, 0] > 0, np.stack(out), np.nan)
+
+
+def relief(phi, inc, curves=None):
+    """443c: the relief of each income decile in each year and path, (T, 10, P) pounds a household a year: sum over taxes of phi x inc (the scalar way: every household of a decile keeps the same share of its tax retired). `curves` {tax index: table} (`burden.threshold_curve`)
+    replaces the scalar for those taxes by the threshold raise that retires the same total: decile d gets s_d(phi) x inc[k, d], s_d read off the table at the year's phi. A phi above the table's end is refused (the raise that retires more than the tax, or than a fixed edge allows, does not exist)."""
+    phi, inc = np.asarray(phi, float), np.asarray(inc, float)
+    sav = np.einsum('tkp,kd->tdp', phi, inc)
+    for k, c in (curves or {}).items():
+        if not np.array_equal(c['inc'], inc[k]):
+            raise ValueError(f'relief: the curve of tax {k} was built on other pounds than inc[{k}]')
+        if (phi[:, k] > c['phi'][-1] + 1e-12).any():
+            raise ValueError(f"relief: tax {k} is retired to {phi[:, k].max():.4f} but a threshold raise reaches {c['phi'][-1]:.4f} at most")
+        s = np.stack([np.interp(phi[:, k], c['phi'], c['s'][:, d]) for d in range(inc.shape[1])], axis=1)     # (T, 10, P)
+        sav = sav + (s - phi[:, k][:, None, :]) * inc[k][None, :, None]
+    return sav
+
+
+def year_block(sav, bill, aph, J, m=(0.0,), chunk=50):
+    """443c: the yearly block of the individual, per year and path. sav (T, 10, P) the relief of each income decile (`relief`: phi, the share of each tax's original receipts retired, the six along the council's path and the last three capped at rho, times `burden.incidence`
+    rescaled as 434c), bill (T, L, P) the line's WDT in pounds an adult a year (`bill_series`, or the in-life bill), aph (L,) adults a household, J (10, L) the joint household weights of income decile and wealth line, m the materiality cuts in pounds an adult a year.
+    A household's position is its decile's relief less aph x the line's bill; it is split equally over its adults, so an adult is in the block exactly when the household is (position above zero; exactly zero is not) and the individual's weight is the adults of the cell.
+    Returns (T, P): share (adults, the primary), share_hh, gain_mean (mean position an adult in the block, nan if none), gain_q (3: p10, p50, p90 of it); and mat (len(m), T, P): the share of adults with a gain above each m (m 0 is the block)."""
+    sav, bill, aph, J = (np.asarray(x, float) for x in (sav, bill, aph, J))
+    w = J / J.sum()
+    a = J * aph[None, :]
+    a = a / a.sum()
+    out = {k: [] for k in ('share', 'share_hh', 'gain_mean', 'gain_q', 'mat')}
+    for c in range(0, sav.shape[2], chunk):
+        pos = sav[:, :, c:c + chunk][:, :, None, :] - (bill[:, :, c:c + chunk] * aph[None, :, None])[:, None]                 # (T, 10, L, p)
+        g, inb = pos / aph[None, None, :, None], pos > 0
+        out['share'].append(np.einsum('dl,tdlp->tp', a, inb))
+        out['share_hh'].append(np.einsum('dl,tdlp->tp', w, inb))
+        wb = a[None, :, :, None] * inb
+        den = wb.sum(axis=(1, 2))
+        out['gain_mean'].append(np.where(den > 0, (wb * g).sum(axis=(1, 2)) / np.where(den > 0, den, 1.0), np.nan))
+        T, p = g.shape[0], g.shape[3]
+        out['gain_q'].append(_wq(g.reshape(T, -1, p), wb.reshape(T, -1, p), (0.1, 0.5, 0.9)))
+        out['mat'].append(np.stack([np.einsum('dl,tdlp->tp', a, g > x) for x in m]))
+    return {k: np.concatenate(v, axis=-1) for k, v in out.items()}
+
+
+def time_measures(b, lines=(0.5,), tol=1e-12):
+    """443c: the four time measures of a block series b (T, P) (the individual block share, years 1 to T), for each line (a year is HIGH if b >= line, the lines 0.3, 0.4 and 0.5 are swept, none is a pass mark). Per line, arrays over the paths:
+    first (the first high year; 0 never, the model's marker), stay (the first year from which every year to T is high; 0 if the last year is not), f_below (the share of the T years below the line), f_after (the share of the years after `first` below
+    it; nan if never reached or none are left), s_max (the longest run of years below the line after `first`; 0 if none; nan, not 0, if never reached) and reached (bool). A run is censored at T."""
+    b = np.asarray(b, float)
+    T, P = b.shape
+    out = {}
+    for line in lines:
+        ok = b >= line - tol
+        reached = ok.any(axis=0)
+        first = np.where(reached, ok.argmax(axis=0) + 1, 0)
+        tail = np.flip(np.logical_and.accumulate(np.flip(ok, 0), 0), 0)
+        after = np.arange(1, T + 1)[:, None] > first[None, :]
+        run, longest = np.zeros(P, int), np.zeros(P, int)
+        for t in range(T):
+            run = np.where(~ok[t] & after[t] & reached, run + 1, 0)
+            longest = np.maximum(longest, run)
+        left = (after & reached).sum(axis=0)
+        out[line] = dict(first=first, stay=np.where(tail.any(axis=0), tail.argmax(axis=0) + 1, 0), f_below=(~ok).mean(axis=0),
+                         f_after=np.where(left > 0, (~ok & after).sum(axis=0) / np.where(left > 0, left, 1), np.nan), s_max=np.where(reached, longest, np.nan), reached=reached)
+    return out
+
+
+# ─────────────────────────────────────────────────────────────
 # M17 (300c): the transition burden
 # ─────────────────────────────────────────────────────────────
 
