@@ -1,6 +1,6 @@
 # 434: The majority block rebuilt on the household arm, with the rate cap lifted
 
-- **Status:** hold; parked, not retired (author, 2026-12-18). S1 to S4 done: the block on the household arm, report `results/ldw-household/report.md`; the PR lands the machinery and the report. The numbers are provisional: the receipts and fund-return mix is not calibrated, so the answers will be more realistic after run 10; 432c reruns the block on the calibrated fund and the final schedule
+- **Status:** hold; PR 253 merged 2026-12-18, brief parked, not retired (author). S1 to S4 done: the block on the household arm, report `results/ldw-household/report.md`; the PR lands the machinery and the report. The numbers are provisional: the receipts and fund-return mix is not calibrated, so the answers will be more realistic after run 10; 432c reruns the block on the calibrated fund and the final schedule
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3

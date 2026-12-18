@@ -3,6 +3,7 @@
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
 ## 2026-12-18
+- **PR 253 (434c) merged on green `standard-checks` (tip 5b98350e), brief not retired (author).** The household-arm block machinery and the provisional report are on main; the brief stays open on hold until 432c reruns the block on the calibrated mix. Model and headline untouched.
 - **434c parked, not retired (author).** The household-arm block results are provisional until the receipts and fund-return mix is calibrated (run 10, then 432c's rerun). The PR lands the machinery and report; the brief stays open on hold. 432c now Needs only 415c.
 
 ## 2026-12-17
