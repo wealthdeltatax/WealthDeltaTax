@@ -112,8 +112,10 @@ def canaries():
     """Twenty planted errors, as mutations of real ledger rows (or fabricated ones), for the scratch copy.
     Each row: canary id, the planted kind, the base ledger id, the mutated field and value, the expected status."""
     led = [r for r in csv.DictReader(open(OUT / "ledger.csv"))]
-    local = [r for r in led if r["type"] == "register-source" and r["method"] == "local-file" and r["value"]]
-    local.sort(key=lambda r: hashlib.sha1(r["id"].encode()).hexdigest())  # fixed pseudo-random order
+    ok = lambda r: r["status"] not in ("mismatch", "source-not-found")   # a canary base must not already fail
+    key = lambda r: hashlib.sha1(r["id"].encode()).hexdigest()           # fixed pseudo-random order
+    local = [r for r in led if r["type"] == "register-source" and r["method"] == "local-file" and r["value"] and ok(r)]
+    local.sort(key=lambda r: (r["status"] != "verified-number", key(r)))  # verified rows first
     bib = sorted([r for r in led if r["type"] == "bib-entry" and r["source"].startswith("doi:")],
                  key=lambda r: hashlib.sha1(r["id"].encode()).hexdigest())
     out, n = [], 0
