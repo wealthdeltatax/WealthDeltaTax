@@ -163,4 +163,4 @@ At 7.68% of GDP, against 430c's council cell (block 94.5% of households, others 
 
 **Cost:** one walk (200 paths, 31 years) takes 1.25 s on this 2-core machine. I estimate the full run at about 160 core-minutes, most of it the path reading (not measured as a whole). No cell needs dropping.
 
-**Status: S3 started: Actions run 50137441615 (commit `ae10d1ff`), not read. Run 50135602933 failed on import (no scipy on the runner) and produced no numbers.**
+**Status: S4 done: run 50137441615 read; see `report.md`.**
