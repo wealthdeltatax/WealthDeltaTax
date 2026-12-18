@@ -22,7 +22,7 @@ The author wants a range wherever the evidence gives no single value.
 | Combined funding of the nine | 435c, 436c, then 437w |
 | WDT take against the nine; majority block | 434c (merged, provisional); 434c S5a and S5b after run 10 (432c retired into it) |
 | Chamber measures (DR, TP bond) | the note "Governing Council chambers" in `project/brief-suggestions.md`; 434c S5 |
-| Route split not anchored on UK composition | 440c, a range |
+| Route split not anchored on UK composition | 440c (merged): a range on every headline |
 | Current-system receipts vintage (fuel duty, total, PAYE, self-assessment) | run 11, after the audits 416r to 418c (author: run 10 is accurate enough to move on) |
 | 268c stored counts do not reproduce | run 11, as a re-pin |
 | CGT basis identity after partial realisation | 427c (merged): no place fails |

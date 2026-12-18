@@ -11,7 +11,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 435c (What carries the nine) |  |
-| Agent 3 | 440c (The route split as a range) | 437w |
+| Agent 3 | 437w (The feasibility statement) |  |
 | Agent 4 | 434c (The majority block rebuilt on the househol…) |  |
 | Agent 5 | free |  |
 | Agent 6 | 415c (Run 10) | 438c |
@@ -25,6 +25,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 440c (PR 255, 2026-12-18): the route split as a range: headlines move modestly across UK-anchored mixes (tax years 1 to 30 4.1 to 5.1% a; the nine's year 22 years at x 34; fund about 15%); breach under 0.1%; block 93 to 94%; register split unchanged.
 - 432c (2026-12-18): retired without a run, absorbed into 434c S5a.
 - 436c (PR 254, 2026-12-18; brief open): the fund's size and the rules that limit it: a map of conditional viability over 1,248 runs; no default chosen.
 - 434c (PR 253, 2026-12-18, parked not retired): the LDW block on the household arm: receipts peak 11 to 13% (a), 14 to 16% (b) of GDP; block 79 to 99% everywhere; no 50% block; provisional until the mix is calibrated.

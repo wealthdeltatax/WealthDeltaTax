@@ -1,6 +1,6 @@
 # 440: The route split as a range: what the valuation route mix does to the headlines
 
-- **Status:** review; S1 to S4 done (PR 255, `results/route-split/report.md`); the author ruled 2026-12-18: the five statements approved, the register split stays (ranges carry the statements); merge on a green check
+- **Status:** done; PR 255 merged and retired 2026-12-18
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2
