@@ -1,6 +1,6 @@
 # 440: The route split as a range: what the valuation route mix does to the headlines
 
-- **Status:** ready; assigned to agent 3 (author, 2026-12-18); S1 approved by the guru 2026-12-18 (rulings G1 to G5 below); S2 may start
+- **Status:** review; S1 to S4 done (PR 255, `results/route-split/report.md`); the author ruled 2026-12-18: the five statements approved, the register split stays (ranges carry the statements); merge on a green check
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2
@@ -26,6 +26,10 @@ The register puts 58% of wealth on the fungible routes (A and C) and a framing s
 - **G5, fund and breach:** report both beside the four headlines (the nine's completion year, the tax by period, the zone, the block), and the nine's completion year with its seed range. The 428c sweep is rough; do not carry its numbers into the report.
 - **The sweep** (sC = sD at 0, 0.1, 0.25, 0.5, 0.75, 1.0 with f 0.33, one run at f 0.22, plus the register's take-up) is approved. Label the low-self-declaring and all-self-declared mixes as brackets, not estimates (no UK data say what people would choose); keep the ONS caution (accredited status suspended).
 - **Cost:** `--plan` must give the measured figure; if the whole plan exceeds about 3 hours of wall time, tell me before S3 and name what you would thin.
+
+## Author's rulings on the report (2026-12-18)
+- The five paper statements (tax in years 1 to 30, the nine, the fund, breach and unpaid, the block) are approved as drafted in the report, as ranges. The register's central split (50/25/8/17) stays; no register row moves. The all-self-declared mix remains a bracket, not an estimate.
+- The brief stays open until the PR merges; then retire.
 
 ## Design
 1. **S1: the inventory (read only).** The route mix as the code uses it (`core/base.py`, the household arm routes non-pension wealth only); which outputs the mix touches (the tax in years 1 to 30 and later, the nine's completion year, the fund, the breach, the block); the mixes to run, with each source cited and the fungible share each gives; the cost. Stop for the guru's approval.

@@ -1,6 +1,6 @@
 # 415: Run 10 (provisional): a viability map
 
-- **Status:** ready; agent 6 (author, 2026-12-17); 427c merged (PR 249). Conditions from 427c: (1) the grid is approved as `results/pre-run-10/plan.md` counts it (2,730 cell-seeds, about 10 h over four parts, no cuts); (2) S2's `[dry]` must time the household arm and the 431c gate cells at one part's size; (3) rerun `results/pre-run-10/switches.md` if 434c merges first. Provisional: the author expects more to be added.
+- **Status:** review once P2 is read; the coarse map is reported (`results/run10/report.md`, PR 251 draft); rulings of 2026-12-18 in the section below; P2 run 50288302499 still unread
 - **Agent:** 6
 - **Needs:** 408c, 409c, 410c, 411c, 412c, 413c, 414w, 421c, 423c, 424c, 425c, 426c, 431c, 433c
 - **Length:** 3
@@ -66,3 +66,9 @@ None open on axes (ruled 2026-12-15); the threshold indexation switch needs a le
 Progress and change reports: `project/progress/415c.md` (the agent's file, 407c).
 
 - **Workflow (guru, 2026-12-17):** write run 10's caller from the updated `project/github/study-caller.yml.template` (branch pattern `code/NNN*`; the tag is in the concurrency group, so the commit that records a run id cannot replace a queued study run).
+
+## Guru and author rulings after the coarse report (2026-12-18)
+- **Pace above 100 is not defined, not unknown.** x is a share of the nine retired a year and the model accepts x up to 100%; 100 is full retirement at once. No model change. Drop arm B (pace 125 and 150) from the grid and the claims; the pace axis is 5 to 100. Say so in the report in place of "unknown".
+- **The unexplained breach results are handed to 435c** (S5 there): the non-monotone dip at growth 2.0 (a, x 20, R 2.5) and the lower breach at lower growth, which contradicted prediction. Do not trace them here; list them as open with that handoff.
+- **P2** (the two-phase refinement) is read before the report is final; then PR 251 to ready, a push only if a check fails.
+- The report's claim that breach alone overstates viability (the nine fail to complete in 22 to 39% of a paths with breach at most 1%) is kept as a headline for 437w.
