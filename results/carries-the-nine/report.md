@@ -13,7 +13,7 @@ Model focus only. Two labelled counterfactuals, run on the household arm with th
 **1. With a fund, the fund (not wealth growth) is what carries the nine, and its return decides whether it can.**
 - At r 4.74 and 5.5% the breach test V1 holds on the whole grid, in both situations and at all three paces, from W 0.5.
 - V2 at year 100 holds from W 0.5 only at x 10 (a, both returns; b, both). At x 34 and 70 it fails at year 100 at the lowest W because D arrives before the fund has grown: about half of the paths meet it at R 0 (`tables.md` section 3), and the boundary is W 4 to 6 or none. V2 at year 300 holds from W 1 (a) or W 0.5 (b) at every pace.
-- At r 3.5%, V2 at year 300 holds from W 1 (a, b); at year 100 it fails on the grid except b x 10 (W 3). At 2.5% V1 never holds on the grid, and V2 holds at year 300 from W 1 (a) or W 0.5 to 1 (b).
+- At r 3.5%, V2 at year 300 holds from W 1 (a, b); at year 100 it holds only at x 10 (a from W 6, b from W 3) and fails at x 34 and 70. At 2.5% V1 never holds on the grid, and V2 holds at year 300 from W 1 (a) or W 0.5 to 1 (b).
 - The identity's direction shows in the table: L at year 100 rises with r and W (a, x 10: 223 to 3,669% of GDP fund-free, 1,014 to 9,030% at r 3.5, W 0.5 to 6), and the years to nine fall with W from 301 (censored) to about 190 (a x 10, W 4 to 6).
 
 **2. Without a fund (r = g), the WDT alone carries the nine only late, and the model's breach test never passes on the grid.**
