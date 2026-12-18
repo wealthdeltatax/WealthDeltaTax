@@ -1,7 +1,7 @@
 # 417: The spirit of the WDT in the author's plain English, compared with the code
 
-- **Status:** unassigned; Staged (author, 2026-12-14): to be run late, right before the author is ready to start writing papers. Not before the model briefs 408c to 415c are done. Designed and ready; no agent named until the author says so.
-- **Agent:** none
+- **Status:** hold; assigned to agent 3 (author, 2026-12-18); starts when its Needs clear. Staged (author, 2026-12-14): to be run late, right before the author is ready to start writing papers. Not before the model briefs 408c to 415c are done.
+- **Agent:** 3
 - **Needs:** 416r
 - **Length:** 3
 - **Asks:** none

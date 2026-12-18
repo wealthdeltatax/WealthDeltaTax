@@ -1,7 +1,7 @@
 # 442: Run 11 (provisional): the confirmation run
 
-- **Status:** hold; provisional (author, 2026-12-18); waits for run 10 and the audits (416r, 417c, 418c); unassigned; the author assigns (suggested: agent 6, who writes run 10's driver)
-- **Agent:** none
+- **Status:** hold; assigned to agent 6 (author, 2026-12-18); starts when its Needs clear; provisional (author, 2026-12-18); waits for run 10 and the audits (416r, 417c, 418c)
+- **Agent:** 6
 - **Needs:** 415c, 416r, 417c, 418c
 - **Length:** 3
 - **Asks:** none

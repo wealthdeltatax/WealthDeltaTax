@@ -1,7 +1,7 @@
 # 441: The death-phase timing sensitivity: how many phases does the headline need
 
-- **Status:** hold; waits for run 10 (the calibrated base); unassigned; the author assigns
-- **Agent:** none
+- **Status:** hold; assigned to agent 5 (author, 2026-12-18); starts when its Needs clear; waits for run 10 (the calibrated base)
+- **Agent:** 5
 - **Needs:** 415c
 - **Length:** 2
 - **Asks:** none
