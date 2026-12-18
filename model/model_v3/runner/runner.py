@@ -136,7 +136,8 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
     gdp_g = float(np.mean(rv.gdp_growth(pack, rt.real_series(pack)[0])))
     return Ctx(pack, reg, mp, tuple(tier1), frozenset(manifest_ids), frozenset(once), {i: float(reg[i].central) for i in ids}, rv.taxes(pack, mp['x2']['lines'], mp['parts']), bill, income,
                one('wealth_distribution', variable='gdp', band='all')['value'], one('public_expenditure', function='total')['pct_gdp'], gdp_g, {},
-               anchor=la.setting(levers), anchor_up=la.up(levers),
+               anchor=la.setting(levers),
+               anchor_up=la.up(levers),
                arch=ar_sw.setting(levers),
                declare=dc.setting(levers),
                eff=ef.setting(levers),
