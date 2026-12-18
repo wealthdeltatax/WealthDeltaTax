@@ -271,7 +271,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "6", name: "Agent 6", note: "415c (Run 10), then 438c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "439r (The coverage gaps)" },
     { id: "E", name: "You · decisions", note: "decisions for 439r" },
-    { id: "G", name: "Held", note: "416r (Source confirmation), then 417c, 418c, 441c" }
+    { id: "G", name: "Held", note: "416r (Source confirmation), then 417c, 418c, 441c, 442c" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
@@ -284,10 +284,11 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "434c", lane: "4", at: 0, len: 4, st: "hold", t: "The majority block rebuilt on the household arm, with the rate cap lifted", needs: [{ id: "415c" }], why: "430c's block (85 to 100% of households pay less than now) is a cross-section on the legacy arm: no household hook, no pension lien, no death settlement, wealth and income independent.", files: "results/ldw-household/ (new: driver, report, tables, workflo…" },
     { id: "435c", lane: "2", at: 0, len: 4, st: "ready", t: "What carries the nine: the two reverse hypotheses", needs: [], why: "Two questions the author asked on 2026-12-17, each the reverse of a feasibility claim:", files: "results/carries-the-nine/ (new: driver, report, tables, work…" },
     { id: "437w", lane: "3", at: 0, len: 2, st: "hold", t: "The feasibility statement: run 10 and the studies brought together", needs: [{ id: "415c" }, { id: "435c" }, { id: "434c" }], why: "Bring the results together as one statement the papers and the audits can rest on.", files: "results/feasibility/ (new: statement.md, claims-ledger.csv,…" },
-    { id: "438c", lane: "6", at: 0, len: 4, st: "hold", t: "The model of record: reference, freeze and extension guide", needs: [{ id: "437w" }, { id: "416r" }, { id: "417c" }, { id: "418c" }], why: "The author wants a fully comprehensive model so future work can be built on it.", files: "model-specs/model-book.md (new); project/tools/ and a workfl…" },
+    { id: "438c", lane: "6", at: 0, len: 4, st: "hold", t: "The model of record: reference, freeze and extension guide", needs: [{ id: "437w" }, { id: "416r" }, { id: "417c" }, { id: "418c" }, { id: "442c" }], why: "The author wants a fully comprehensive model so future work can be built on it.", files: "model-specs/model-book.md (new); project/tools/ and a workfl…" },
     { id: "439r", lane: "O", at: 0, len: 1, st: "review", t: "The coverage gaps: what the model does not yet measure", needs: [], why: "The author wants a fully comprehensive model.", files: "project/coverage-gaps.md (new); no code." },
     { id: "440c", lane: "3", at: 0, len: 4, st: "ready", t: "The route split as a range: what the valuation route mix does to the headlines", needs: [], why: "The register puts 58% of wealth on the fungible routes (A and C) and a framing split of A 50, B 25, C 8, D 17 (a judgement, not an estimate).", files: "results/route-split/ (new: driver, report, tables, workflow…" },
-    { id: "441c", lane: "G", at: 0, len: 3, st: "hold", t: "The death-phase timing sensitivity: how many phases does the headline need", needs: [{ id: "415c" }], why: "Deaths are lumped into six 30-year phases.", files: "results/death-phases/ (new: driver, report, tables, workflow…" }
+    { id: "441c", lane: "G", at: 0, len: 3, st: "hold", t: "The death-phase timing sensitivity: how many phases does the headline need", needs: [{ id: "415c" }], why: "Deaths are lumped into six 30-year phases.", files: "results/death-phases/ (new: driver, report, tables, workflow…" },
+    { id: "442c", lane: "G", at: 0, len: 4, st: "hold", t: "Run 11 (provisional): the confirmation run", needs: [{ id: "415c" }, { id: "416r" }, { id: "417c" }, { id: "418c" }], why: "Run 10 maps conditional viability on the inputs as they stand.", files: "results/run11/ (new: driver, report, tables, workflow 442c r…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
