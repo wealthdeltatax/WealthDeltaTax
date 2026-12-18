@@ -1,6 +1,6 @@
 # 443: The beneficiary envelope, part 1: the definition and the model update
 
-- **Status:** ready; assigned to agent 4 (author, 2026-12-18); start with S1 (read only) and stop for the guru
+- **Status:** underway; S1 approved by the guru 2026-12-18 (rulings G1 to G11 below); S2 may start; agent 4
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3
@@ -47,3 +47,14 @@ The definition and the four time measures written and approved; every model chan
 
 ## Out of scope
 The sweep and report (444c); the council's legitimacy rule; the chamber measures (444c); spouse transfers and defined-benefit schemes; political and practical implementation.
+
+## Guru's rulings on S1 (G1 to G11, 2026-12-18; S2 may start)
+`results/beneficiary-envelope/definition.md` is approved as proposed, with these additions.
+- **G1 (unit), G4 (the six along the path), G5 (pairing), G6 (the four measures), G8 (the R arm), G11 (materiality):** approved as written. On G5 report **both** pairings (independent primary, the raked ONS 15140 table beside): the author wants a range, not a point. On G6 sweep the line at 0.3, 0.4 and 0.5 as a column.
+- **G2 (the bill):** approved: the three-year centred mean, the horizon year dropped, the in-life bill beside. **The three-year window is the death-phase spacing**, so it must follow the phase convention: when 441c varies the phase count (6, 10, 15, 30), the window must change with it. Make the window an argument derived from the phase spacing, not a constant, and say so in the code.
+- **G3 (rho as a cap):** approved. Keep the cap array `(K, 1)` now but write it so that it can become a time series `(K, T)` later: the council will choose rho (and may flex it) in the legitimacy rule designed after 444c. Name it `retired_cap` (the class has a property `cap`). "The nine complete" becomes "the retired part completes (reaches rho)".
+- **G7 (threshold):** income tax (the allowance) and NICs (the employee's primary threshold) only; VAT stays a scalar; the six's thresholds are out. Use **option 3**, a labelled within-decile lognormal, with the **dispersion an explicit argument and swept** (a range; no default value presented as an estimate), tested on a hand-solved case; replace by option 1 (the HMRC table) if the author attaches it. The model refuses a raise that retires more than the tax. Open question 1 answered: the NICs primary threshold is **£12,570 a year** (£242 a week), the employee's main rate 8% to the upper earnings limit of £50,270 and 2% above, the employer's secondary threshold £5,000 at 15% (gov.uk, "Rates and thresholds for employers 2026 to 2027", read 2026-12-18); the personal allowance is also £12,570 (frozen to April 2028). A raise acts on the employee's part only; say so. Add the primary threshold to the register as a row with that source (the guru writes the row).
+- **G9 (rho = 0):** show both cases, as proposed.
+- **G10 (budgets):** the guru has raised `core/replacement.py` to 400 and `core/burden.py` to 470 in `architecture.md` (main). Do the work in those files; no new module.
+- **Open questions 2 and 3 (the author's):** 2, the HMRC table: proceed on option 3 now; if the author attaches the table, swap it in. 3, the horizon: **H = 100 for the block** as the brief's runs; run the time measures at H = 300 for three cells to show what censoring hides; 444c decides the sweep's horizon from the cost note.
+- **Note:** `results/run10/` is on `main` now (PR 251 merged); `results/carries-the-nine/` is not (435c, PR 252 draft).

@@ -1,7 +1,7 @@
 # 416: Source confirmation: every cited fact checked against its source, and failures made obvious
 
-- **Status:** unassigned; Staged (author, 2026-12-14): to be run late, right before the author is ready to start writing papers. Not before the model briefs 408c to 415c are done. Designed and ready; no agent named until the author says so.
-- **Agent:** none
+- **Status:** hold; assigned to agent 5 (author, 2026-12-18); starts when its Needs clear. Staged (author, 2026-12-14): to be run late, right before the author is ready to start writing papers. Not before the model briefs 408c to 415c are done.
+- **Agent:** 5
 - **Needs:** 437w
 - **Length:** 4
 - **Asks:** none

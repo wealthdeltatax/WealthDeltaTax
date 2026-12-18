@@ -190,7 +190,7 @@ file                          code  tests
 core/architecture.py           110     100
 core/asset_base.py              55     60
 core/base.py                   380    220
-core/burden.py                 430    250
+core/burden.py                 470    250
 core/cells.py                  80     60
 core/council.py                145    230
 core/declare.py                 60     80
@@ -203,7 +203,7 @@ core/kernel.py                 660    450
 core/levy.py                    160    160
 core/pack.py                   360    300
 core/pension_lien.py            80     95
-core/replacement.py            370    250
+core/replacement.py            400    250
 core/returns.py                260    220
 core/revenue.py                580    350
 core/schedule.py               170    120
