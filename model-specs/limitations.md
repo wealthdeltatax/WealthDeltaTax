@@ -55,6 +55,7 @@ Classes (one per row): **reported evidence** (a sourced number from a dataset or
 | N31 | Green levy base clipped between the register's threshold and its high value | convenience | n/a | ledger N31; `ledger-sizes/report.md` | not measured: no switch; the green schedule is used only in the static M5 comparison | not measured: cannot be switched off |
 | N32 | The headline driver fixes the opening reserve, pace, n, p, the seeds and the two situations | judgement (the author's choices) | see `results/headline/run.py` | ledger N32 | not measured | not measured |
 | N33 | Level 1 draws are centred on the register's central for every id the run reads | convenience | n/a | ledger N33 | not measured | not measured |
+| N34 | The fund's mean return lowered by its share s of an external asset base: the fall is (r0 - g) x (1 - (1 - min(s, 1))^(1/z)); one base, one elasticity for all assets, the spread of the draw unchanged, the gain on earlier purchases not counted; a share above 1 i | judgement | see ledger N34 | ledger N34 | not measured as a headline pair | not measured |
 
 ### 2.2 Assumptions the ledger does not carry as a row
 
@@ -72,7 +73,7 @@ Classes (one per row): **reported evidence** (a sourced number from a dataset or
 
 **Cannot be switched off (no off position, so no size by a paired run):** N12, N15 (static check only), N17, N19, N31. A counter would measure N12 and N17; N17 needs a model change (`ledger-sizes/report.md`).
 
-**Not measured, with a switch or a lever that could be run:** N1, N3, N7, N9, N13, N14, N16, N18, N20, N21, N23, N25, N26, N27, N28, N29, N30, N32, N33, the return sample's alternatives, the six-phase timing, the joint income-by-wealth approximation, the unreactive council. These are listed together so a reader can see that most rows carry no measured size. Sizes measured so far cover N10, N22, N24 and N4, N5 in earlier reports; they are all that exists.
+**Not measured, with a switch or a lever that could be run:** N34 (the size-dependent fund return: 413c varies z), N1, N3, N7, N9, N13, N14, N16, N18, N20, N21, N23, N25, N26, N27, N28, N29, N30, N32, N33, the return sample's alternatives, the six-phase timing, the joint income-by-wealth approximation, the unreactive council. These are listed together so a reader can see that most rows carry no measured size. Sizes measured so far cover N10, N22, N24 and N4, N5 in earlier reports; they are all that exists.
 
 **Measured only at one point and one seed.** The 366c sizes are at x 10, N1, one seed of 1,000 paths; the study states a sampling increment of about 0.1 point on a share. They say nothing about other x or N.
 

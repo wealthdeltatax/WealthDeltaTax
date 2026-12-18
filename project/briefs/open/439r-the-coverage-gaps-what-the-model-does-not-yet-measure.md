@@ -1,6 +1,6 @@
 # 439: The coverage gaps: what the model does not yet measure
 
-- **Status:** hold; OpenAI delivered the inventory (OA-20261217-07); the guru wrote `project/coverage-gaps.md` and the author's ten rulings are below (2026-12-18); the author will have OpenAI look at it again; then retire
+- **Status:** review; OpenAI reviewed the coverage document (OA-20261218-01); the guru made its four corrections 2026-12-18 (joint-distribution row, death-phase sensitivity briefed as 441c, N1 to N34 crosswalk and N34 in `limitations.md`, 427c row marked done); the author retires it when satisfied
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 1
