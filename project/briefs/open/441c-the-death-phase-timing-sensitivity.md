@@ -1,6 +1,6 @@
 # 441: The death-phase timing sensitivity: how many phases does the headline need
 
-- **Status:** ready; assigned to agent 5 (author, 2026-12-18); 415c merged (PR 251): start with S1, the inventory, and stop for the guru
+- **Status:** underway; S1 approved by the guru 2026-12-18 (rulings below); S2 may start; agent 5
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2
@@ -31,3 +31,11 @@ The six-phase cell reproduces run 10's base to the digit; a range on every headl
 
 ## Out of scope
 Spouse transfers; defined-benefit schemes; changing the death convention.
+
+## Guru's rulings on S1 (2026-12-18; S2 may start)
+`results/death-phases/inventory.md` is approved. The agent was right: the household arm runs **10** death phases (`switches.N_PHASE`; the legacy arm keeps 6), so the six in the brief's wording and in `limitations.md` was a documentation error (the guru has corrected the limitations row and the coverage table). The brief's "six-phase convention" reads "the household arm's 10 phases".
+1. **Baseline:** accepted. The headline is 10 phases; compare 6, 15 and 30; the acceptance line is "the 10-phase cell reproduces run 10's base cell to the digit".
+2. **Paces:** x 10 and **x 30** (run 10 has a cell there, so the reproduction is to the digit); 433c and 431c's x 34 is not used here.
+3. **The count** is a driver patch (default untouched), not a lever. Say in the report that `N_PHASE` is the setting.
+4. **The block:** confirmed: the 8% target, council shape (cap 1.0) and proportional, a and b, 200 paths as 434c. For 443c's smoothing window, report the phase spacing for each count (30/n years) so 443c can follow it.
+5. **The verdict rule:** accepted: "stands" when each headline's range across counts is within 1.5 times the seed range of the 10-phase cell (points for breach and never shares, years for the six and nine, a ratio for the fund); otherwise state the range as the effect. A range either way (the author's rule).

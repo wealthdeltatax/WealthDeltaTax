@@ -35,3 +35,6 @@ The viable region and the block's time measures over it, with seeds and ranges; 
 
 ## Out of scope
 The council's legitimacy rule; a paper headline; spouse transfers and defined-benefit schemes; political and practical implementation.
+
+## R is a behavioural-feedback hypothesis (author clarification, 2026-12-18; OA-20261218-06)
+R is not an exogenous spending cut and not a free saving. The hypothesis: lower-income households face a lower tax burden under the WDT; their disposable income rises; their need for state support falls; support spending therefore falls as a consequence of the tax relief. "Costless" describes the accounting (no separate cost is imposed on top of the tax change), not an empirical claim. Keep the R arm separate from the core results and labelled as this hypothesis. The driver wrapper (an exogenous ramp of size R) stays as the first, simple form; the report states that the real mapping from relief to reduced support (which support responds, the lag, which households, and whether it reaches expenditure) is untested and is the next question, and the R size is swept as a range, never one value.
