@@ -50,3 +50,6 @@ Whether to store snapshots in the repo or by hash only for licensed data (the gu
 
 ## Implementation notes
 Progress and change reports: `project/progress/416r.md` (the agent's file, 407c).
+
+## Run 11 items (author, 2026-12-18)
+The audits feed run 11, a tweak and source-check run after 416r to 418c: the refreshed GBR receipts pack (fuel duty, total receipts, PAYE and self-assessment still at the March 2023 forecast; `data/country-packs/GBR/receipts.csv`), the re-pin of the 268c stored counts, and any ledger or register corrections the audits find. Run 10 is accurate enough to move on; run 11 repeats it on the corrected inputs.

@@ -475,7 +475,7 @@ Entry format, newest at the bottom:
 - Where: `data/country-packs/GBR/receipts.csv` (rows fuel_duty, total_hmrc, total_current, paye, self_assessment, basis forecast); register rows I-T3b, I-T3c, I-T3g, I-T3o, I-T3p
 - Problem: the real series (`results/current-system-comparator/inputs-real.csv`) has no fuel duty or total, and its PAYE 280.5 plus self assessment 54.1 exceeds income tax 329.4 by the -5.2 bn other adjustments, so the pack's parts-of-parent rule fails on it. The pack therefore mixes outturn and forecast lines in 2025-26.
 - Suggested lane: r
-- Status: open
+- Status: scheduled for run 11, after the audits 416r to 418c (author, 2026-12-18: run 10 is accurate enough to move on; run 11 is a tweak and source-check run)
 - Status: done for the headline run, printer, page generator and dashboard (370c S2, 388c; 2026-12-12); the older study printers are the first entry above
 
 ## 2026-12-13 (code, 397c S2): the household account closure tolerance fails on a flat 0.1 rate
@@ -498,7 +498,7 @@ Entry format, newest at the bottom:
 - Where: the base cell of `results/effects-stage-one/run.py` `checks` (political 236 / 193, fund 2 / 0 stored)
 - Problem: main now gives political 212 and fund 2 in a, 184 and 0 in b (1,000 paths, horizon 100, own cost, constant levy), identical on `main` and on the 410c branch, so changes between 321c and 407c moved the base. A study that gates on `same_as_268c` stops unless run with `--no-expect-reproduction`.
 - Suggested lane: c (re-pin on the author's word)
-- Status: open
+- Status: scheduled for run 11, as a re-pin (author, 2026-12-18)
 
 ### `replacement.check()` does not range-check `n_one`
 - Found by: OpenAI note OA-20261214-12, checked by the guru 2026-12-14
@@ -535,6 +535,8 @@ Entry format, newest at the bottom:
 - Where: register I-D13a to d (50/25/8/17, judgements), `core/base.py`
 - Problem: the split puts 58% of wealth on fungible routes (A and C). UK composition of non-pension wealth gives 22% (ONS WAS 2020-22) to 33% (Wealth Tax Commission paper 1, with business wealth). The rough sweep (`results/declaration-thorough/sweep.md`) shows the mix moves tax in years 1-30 more than misdeclaration does. Needs a ruling: keep the split, re-base it, or show it as a range.
 - Suggested lane: g
+- Status: briefed as 440c, a range (author, 2026-12-18)
+
 
 ### Valuation paper: the incentive result and the launch-scrutiny argument (author, 2026-12-16)
 - Found by: the 428c S2 report (`results/declaration-thorough/measure.md` on `code/428c-declaration-thorough`) and the author's reading of it
