@@ -1,6 +1,6 @@
 # 435: What carries the nine: the two reverse hypotheses
 
-- **Status:** review; S1 to S5 done (PR 252 draft; S5 report `results/carries-the-nine/s5-report.md`); S5 accepted by the guru 2026-12-18; the agent marks PR 252 ready and fixes the two items below; the author asks for the merge; Mode: Automated
+- **Status:** done; PR 252 merged and retired 2026-12-18
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2

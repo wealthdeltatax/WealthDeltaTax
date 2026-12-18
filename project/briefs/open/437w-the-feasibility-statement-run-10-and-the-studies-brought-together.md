@@ -2,7 +2,7 @@
 
 - **Status:** hold; assigned to agent 3 (author, 2026-12-17); waits for 415c, 435c and 434c (which closes when 444c, the envelope, merges)
 - **Agent:** 3
-- **Needs:** 415c, 435c, 434c
+- **Needs:** 434c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-17
