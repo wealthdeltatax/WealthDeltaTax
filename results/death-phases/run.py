@@ -3,7 +3,7 @@ The count is `switches.N_PHASE`, read by `phase_kw` on every run; the driver set
 Cells: situations a, b x pace x 10, 30 (run 10's grid) x seeds 20261118, 20261125, 20261201 x phases 6, 10, 15, 30: 48 runs of run 10's arm C (proactive council lag 1, lien on, net), 1,000 paths, 300 years, through run 10's own `run_job`.
 Added per run: the year's receipts and refunds as the run holds them (M1a, M1b, refunds, heir tax, the death settlement, % GDP: medians and means over paths; years 1 to 100 in series.csv) and their year-to-year swing (the 149c measure).
 Block: the majority block at the 8% receipts target on 434c's driver (`results/ldw-household/run.py`), with its PHASES set to the count: shapes council_logistic (cap 1.0) and proportional, a and b, 200 paths, three seeds.
-  --part 0: the 30-phase runs (7.5 GB a run: one worker); --part 1: 6, 10, 15 phases; --block: the block; --merge DIR; --list; --smoke (50 paths, 60 years)
+  --part 0: the 30-phase runs (7.5 GB a run: one worker); --part 1: 6 and 10 phases; --part 2: 15 phases (two workers); --block: the block; --merge DIR; --list; --smoke (50 paths, 60 years)
   NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/death-phases/run.py --part 1 --workers 4 --out out    (from the repo root)"""
 import sys, os, csv, json, glob, time, argparse, resource, importlib.util, multiprocessing as mp
 from pathlib import Path
@@ -29,7 +29,7 @@ def jobs():
 
 
 def part_jobs(k):
-    return [j for j in jobs() if (j[0] == 30) == (k == 0)]
+    return [j for j in jobs() if (0 if j[0] == 30 else 2 if j[0] == 15 else 1) == k]           # 30 phases: 7.5 GB a run, one worker; 15: 6 GB, two workers; 6 and 10: four workers
 
 
 R10 = None
@@ -151,7 +151,7 @@ def block_run(n):
 
 def main():
     if A_.list:
-        print(json.dumps(dict(runs=len(jobs()), part0=len(part_jobs(0)), part1=len(part_jobs(1)), phases=PHASES, paces=XS, seeds=SEEDS)))
+        print(json.dumps(dict(runs=len(jobs()), part0=len(part_jobs(0)), part1=len(part_jobs(1)), part2=len(part_jobs(2)), phases=PHASES, paces=XS, seeds=SEEDS)))
         return
     out = Path(A_.out)
     out.mkdir(parents=True, exist_ok=True)

@@ -32,6 +32,7 @@ jobs:
         include:
           - {name: p30, args: '--part 0 --workers 1', timeout: 120}
           - {name: p1, args: '--part 1 --workers {nproc}', timeout: 120}
+          - {name: p15, args: '--part 2 --workers 2', timeout: 120}
           - {name: block, args: '--block --workers 1', timeout: 120}
     uses: ./.github/workflows/study-reusable.yml
     with:

@@ -7,7 +7,7 @@ D = os.path.join(ROOT, 'results/death-phases')
 
 def test_grid_counts():
     j = json.loads(subprocess.run([sys.executable, '-I', os.path.join(D, 'run.py'), '--list'], check=True, capture_output=True, text=True, cwd=ROOT).stdout)
-    assert j['runs'] == 48 and j['part0'] == 12 and j['part1'] == 36 and j['phases'] == [6, 10, 15, 30]
+    assert j['runs'] == 48 and j['part0'] == 12 and j['part1'] == 24 and j['part2'] == 12 and j['phases'] == [6, 10, 15, 30]
 
 
 def test_tables_read_runs(tmp_path):
