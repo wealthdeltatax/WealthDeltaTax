@@ -1,5 +1,5 @@
 """435c S2: tables from `out/` (cells.csv, meta.json written by run.py). Usage: python -I results/carries-the-nine/tables.py out   -> out/tables.md.
-Viability is stated two ways and never merged: V1, the model's own breach (the share of paths with unmet over 1% of GDP in some year, `fail_pct`) at or below 5%; V2, the combined-funding condition T + (r - g) L >= D in at least 95% of paths at the
+Viability is stated two ways and never merged: V1, the model's own breach (the share of paths with unmet replacement above 0.01% of GDP in some year (`BREACH` = 0.01 in `results/proactive-council/run.py`, percent of GDP), `fail_pct`) at or below 5%; V2, the combined-funding condition T + (r - g) L >= D in at least 95% of paths at the
 year Y (100, 200, 300), and V3 the fund-free condition T >= D likewise. A boundary is the smallest value on the grid that meets it and holds on every larger grid value; 'none' when it is not met on the grid, 'all' when it is met at the first value.
 Means over the seeds; the range of the seeds is in brackets where the table says so."""
 import sys, csv, json
