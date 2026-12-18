@@ -30,7 +30,7 @@ Model focus only. Two labelled counterfactuals, run on the household arm with th
 - So the spending the nine fund must grow slower than GDP: the reverse hypothesis is not met in a at year 300 even at R 75 (88 to 90%); in b it is met at R 0.
 
 **4. Interactions and uncertainty.**
-- **Breach does not fall with W.** The model's breach share rises with W where the fund is small or absent: averaged over the fund returns and paces, a 1.5% (W 0.5), 4.7, 6.2, 4.8, 7.2, 5.8, 8.4, 15.4% (W 6); b 0.7 to 16.1%. At W 6 the cells reach 11 to 42%. I have not traced why. A likely cause, not tested: `raise` scales every realised class gain by mu above 1, shocks as well as the mean, so a market fall is amplified by mu and cuts the WDT base in the early years. Treat results at W above about 4 as resting on this scenario.
+- **Breach does not fall with W (traced in S5: `s5-report.md`).** The rise is a late-horizon event: first breaches fall in years 101 to 300 (at most 1.2% by year 100 in every cell), when the nine's replacement must be met from a lumpy take and the fund's buffer. It is not the scaling of market shocks (a mean-only variant breaches as often or more). Above about 4 points the growth axis is labelled an arithmetic limit; a candidate defect at W 6 (a scaled class gain below -100%) is with the guru.
 - **Pace and R interact with the fund:** the faster paces (x 34, 70) fail V2 at year 100 unless W is high or R is at least 50.
 - **Seeds:** boundaries are from the mean over three seeds; where a boundary moved between the coarse and full pass (a x 10, 3.5%: V2 y100 from none to 6) the share is within a few points of the 95% line.
 
