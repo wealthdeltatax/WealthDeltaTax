@@ -25,6 +25,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 436c (PR 254, 2026-12-18; brief open): the fund's size and the rules that limit it: a map of conditional viability over 1,248 runs; no default chosen.
 - 434c (PR 253, 2026-12-18, parked not retired): the LDW block on the household arm: receipts peak 11 to 13% (a), 14 to 16% (b) of GDP; block 79 to 99% everywhere; no 50% block; provisional until the mix is calibrated.
 - 427c (PR 249, 2026-12-17): base and pins verified for run 10; grid approved (2,730 cell-seeds, about 10 h); CGT basis identity test passes.
 - 428c (PR 250, 2026-12-17): declaration study final report: understating self-defeating, revenue near honest, overstating comes mainly from the grandfathered opening value; claim (v) holds for understating only.
