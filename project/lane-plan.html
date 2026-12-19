@@ -266,7 +266,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "446c (Assessment windows), then 418c" },
     { id: "3", name: "Agent 3", note: "417c (The spirit of the WDT in the author's plai…)" },
-    { id: "4", name: "Agent 4", note: "449c (The lien-netting invariant failure at flat…)" },
+    { id: "4", name: "Agent 4", note: "" },
     { id: "5", name: "Agent 5", note: "416r (Source confirmation)" },
     { id: "6", name: "Agent 6", note: "448c (The nine taxes one by one), then 442c, 438c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "447r (Source confirmation, the reading batches)" },
@@ -284,8 +284,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "442c", lane: "6", at: 0, len: 4, st: "hold", t: "Run 11 (provisional): the confirmation run", needs: [{ id: "416r" }, { id: "417c" }, { id: "418c" }], why: "Run 10 maps conditional viability on the inputs as they stand.", files: "results/run11/ (new: driver, report, tables, workflow 442c r…" },
     { id: "446c", lane: "2", at: 0, len: 4, st: "under", t: "Assessment windows: the refund-liquidity and reserve study", needs: [], why: "Find out whether taxpayer-elected assessment windows (1, 2, 3, 5 or 7 years) lower the refund liquidity the fund must hold and the breach of the refund promise, or only move the same cash to a later date.", files: "model/model_v3/ (the lever, S2; budgets in model-specs/archi…" },
     { id: "447r", lane: "O", at: 0, len: 3, st: "review", t: "Source confirmation, the reading batches: 166 register rows and 177 bibliography entries read by the OpenAI agent", needs: [], why: "416r cannot verify the web-only rows from a shell that gets 403 on ONS and similar hosts.", files: "project/inbox/to-openai/source-read-batches/ (the batches, m…" },
-    { id: "448c", lane: "6", at: 0, len: 3, st: "ready", t: "The nine taxes one by one: the beneficiary block by tax, and the corporation-tax incidence range", needs: [], why: "The beneficiary block is a bundle: the six retired taxes plus the share rho of the last three.", files: "results/nine-taxes/ (driver, report, tables; workflow 448c n…" },
-    { id: "449c", lane: "4", at: 0, len: 1, st: "ready", t: "The lien-netting invariant failure at flat rates (model bug)", needs: [], why: "Find and fix why invariant I1 fails under a flat rate of about 0.3 or more with `pension_gain_lien` on: a line holding only a pension whose tax exceeds the pension.", files: "" }
+    { id: "448c", lane: "6", at: 0, len: 3, st: "ready", t: "The nine taxes one by one: the beneficiary block by tax, and the corporation-tax incidence range", needs: [], why: "The beneficiary block is a bundle: the six retired taxes plus the share rho of the last three.", files: "results/nine-taxes/ (driver, report, tables; workflow 448c n…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });

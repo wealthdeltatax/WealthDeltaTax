@@ -1,6 +1,6 @@
 # 449: The lien-netting invariant failure at flat rates (model bug)
 
-- **Status:** ready; assigned to agent 4 (the guru's choice 2026-12-19, the author may swap)
+- **Status:** done; PR 262 merged and retired 2026-12-19
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 1
