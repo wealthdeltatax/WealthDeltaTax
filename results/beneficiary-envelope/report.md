@@ -1,4 +1,4 @@
-**Provisional:** the funding side is viable in every cell at year 100 and the block is above 0.5 at year 100 in 265 of 288 cells, but the block is a transition measure that varies far more with the pace, the schedule's shape and the growth situation than with rho; the R arm and the stage 2 sensitivities (ONS pairing, threshold sigma, H = 300 cells) have not run, and the fund return and the asset base (40 x GDP) are held where run 10 and 436c put them. No number here is a paper headline; the author chooses one.
+**Provisional:** the funding side is viable in every cell at year 100 and the block is above 0.5 at year 100 in 265 of 288 cells, but the block is a transition measure that varies far more with the pace, the schedule's shape and the growth situation than with rho; the R arm is a hypothesis (OA-20261218-06) and is shown as a range; the stage 2 sensitivities (ONS pairing, threshold sigma, H = 300 block) have not run, and the fund return and the asset base (40 x GDP) are held where run 10 and 436c put them. No number here is a paper headline; the author chooses one.
 
 # 444c: the beneficiary envelope, the sweep and the report
 
@@ -73,15 +73,32 @@ What the map shows: (1) rho never lowers the block and never moves it before abo
 | 9 | b lowers the block by 0 to 4 points; brings T_first forward | b lowers it by 19.9 points at year 100 (range -49.8 to +0.8), 4.0 at year 30; T_first is later in b (39 against 22) | Wrong |
 | 10 | Cuts 100, 250: under 1 point; 1,000: 2 to 4; 2,500: 10 to 20 | 1.7, 4.2, 13.6, 31.7 points (maximum 20.6, 40.5, 58.6, 78.3) | Wrong in size, direction held |
 | 11 | Floored differs from headline under 1 point in every year once relief is above 0 | At year 100: 0.011 mean (max 0.5): held. Early years: 3.2 points, 19 years differ, T_first 4 years later | Partly |
-| 12 | R: block unchanged, breach falls, viable region widens at 3.5 | **Not scored: R arm dispatched (arm rfund), not read** | Pending |
+| 12 | R: block unchanged, breach falls (more at 3.5), viable region widens at 3.5 and not at 4.74 | Block unchanged by construction, not measured here (R lowers D; the relief never reads it, 443c's test; this grid does not recompute the block). Breach at year 300 at 3.5: 0.46, 0.28, 0.11, 0.00% at R 0, 25, 50, 75 (max 3.1 to 0.1); at 4.74 0.01 to 0.00. Viable at year 300 at 3.5 from R 50 on (R 0: some cells over 1%); at 4.74 already viable at R 0 | Held |
 | 13 | ONS pairing raises the block by 3 to 8 points at 8% | **Not run:** stage 2 refinement (ONS, threshold sigma, H = 300 cells) is not implemented in `sweep.py` | Not run |
 | 14 | rho = 1 reproduces 443c (79.93%) and 436c's stored base | Check job green at 4.74, 3.5 and 5.5 (162 fields, 0 differ) | Yes |
 
-Held: 1, 5, 7, 14. Partly: 3, 4, 6, 8, 11. Wrong: 2 (size), 9, 10. Pending or not run: 12, 13. The wrong ones are findings (the brief). The common cause of 9 and part of 3 and 6 is that the predictions were anchored on a and on 434c's 30-year mean block; situation b at year 100 is a different object, and the 6-path probe of 443c at rho 0.5 was one cell.
+Held: 1, 5, 7, 12, 14. Partly: 3, 4, 6, 8, 11. Wrong: 2 (size), 9, 10. Not run: 13. The wrong ones are findings (the brief). The common cause of 9 and part of 3 and 6 is that the predictions were anchored on a and on 434c's 30-year mean block; situation b at year 100 is a different object, and the 6-path probe of 443c at rho 0.5 was one cell.
 
-## 8. What is not covered, and what to look at
+## 8. The R arm (a hypothesis, shown as a range)
 
-- **Not run:** the R arm is running (96 cells x 3 seeds, labelled the behavioural-feedback hypothesis OA-20261218-06); to be scored in the next push. The stage 2 sensitivities (ONS pairing, the threshold raise at sigma 0.4, 0.6, 0.8, H = 300 on the block) have no code in `sweep.py`: the 443c functions exist (`bloc`, `threshold_curve`), a driver step is needed. H = 300 is not run for the block; the funding side has year 300.
+**Labelled: the behavioural-feedback hypothesis (OA-20261218-06).** R is the percentage by which the required taxes' ramp (410c's wrapper on `replacement.factor`) lowers the demand D; "costless" is accounting (the relief `PHI x inc` never reads R), not an empirical claim that relief reduces support spending. The real mapping from relief to lower support is untested; R is a range, never one value. Run 50472509785 (`arm=rfund`, commit `24048391`): 288 cell-seeds (rho 0.4, 0.8, 1.0; levels 8 and 12%; council shape; x 34; a and b; returns 3.5 and 4.74; R 0, 25, 50, 75), no failures; `rfund.csv` sha256 `8fae2d69...`. Mean over the 36 cell-seeds of each row:
+
+| return | R | D % GDP y100 | breach y300 % (max) | covered y100 / y300 % | nine never % | fund y100 p50 |
+|---|---|---|---|---|---|---|
+| 3.5 | 0 | 17.5 | 0.46 (3.1) | 49 / 72 | 25.6 | 608 |
+| 3.5 | 25 | 16.5 | 0.28 (2.2) | 53 / 71 | 16.0 | 820 |
+| 3.5 | 50 | 12.1 | 0.11 (0.8) | 60 / 70 | 7.0 | 1,135 |
+| 3.5 | 75 | 6.1 | 0.00 (0.1) | 69 / 70 | 1.2 | 1,490 |
+| 4.74 | 0 | 24.0 | 0.01 (0.3) | 67 / 78 | 8.4 | 2,399 |
+| 4.74 | 25 | 18.3 | 0.01 (0.1) | 72 / 79 | 3.9 | 2,900 |
+| 4.74 | 50 | 12.2 | 0.00 (0.0) | 77 / 80 | 1.0 | 3,402 |
+| 4.74 | 75 | 6.1 | 0.00 (0.0) | 81 / 81 | 0.1 | 3,927 |
+
+Breach at year 100 is 0.0 in every row. R falls D roughly in proportion, finishes the nine on nearly every path at R 75 (1.2 and 0.1% never), and lifts the fund and the covered share; it widens the viable region only at 3.5 and year 300. The block is not recomputed in this arm and is unchanged by construction; the test that the relief does not read the factor is 443c's (`test_beneficiary_block.py`); this driver has no separate R-on and R-off block run, so Q8's test is covered there and not repeated here. D at R 0 is the highest here because these are the high-rho cells (0.4, 0.8, 1.0) at the 8 and 12% levels; do not compare these rows with section 3.
+
+## 9. What is not covered, and what to look at
+
+- **Not run:** the stage 2 sensitivities (ONS pairing, the threshold raise at sigma 0.4, 0.6, 0.8, H = 300 on the block) have no code in `sweep.py`: the 443c functions exist (`bloc`, `threshold_curve`), a driver step is needed. H = 300 is not run for the block; the funding side has year 300.
 - **The 54 failed cell-seeds** (section 1) are one invariant (`I1`) failing under the proportional shape in situation a at the three higher scales, one seed per cell. A code question: the patched rate function with a large scale in a produces a book the model's own invariant refuses; whether the model or the patch is at fault is not known. Seed 1 ran in all of them, and the failure is the same at all three returns.
 - **Situation b:** the large and unexpected gap (b below a by 20 points at year 100) is a finding to look at before any use of the block in b. Not explained here: the scales are solved in a and held in b, so b sits lower on its own receipts curve (grid Q2), and the bill is smoothed over the same phases; why the individual block then stays lower at year 100 is not tested.
 - **Pace limit:** rho changes what the pace means for the last three (the nine finish later the larger rho is); the paces map to the six's median years 108, 46, 32 (a, level 8%, council) and the block follows the six.
