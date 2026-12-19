@@ -5,7 +5,7 @@ approximation: the deferral does not feed back into the household's balance shee
 unpaid balance b: b <- b (1 + rd) + pt each year (the deferral charge, symmetric: a deferred refund grows by the same rate), settled at the window's end, plus the flexibility levy phi1 x (n - 1) on a positive settlement.
 `window_base`: `overlay` settles the balance (the timing of the yearly payments, the equivalence claim); `delta` settles instead the window's net delta at the rate read once, at the window's end (the paper's reading): the balance plus rate_end x (sum of the
 window's deltas) less the sum of its yearly assessed L, floored at minus the window's gross flows (a window cannot refund more than moved through it). A line with n = 1 settles every year and is untouched (bit for bit).
-A death closes the line's window in its own year and the heir's window starts the year after. Route D is not windowed: the kernel settles D at realisation (death_D), not in `pt`."""
+A death closes the line's window in its own year and the heir's window starts the year after (the first one ends after the whole length if synchronised, after the line's own stagger phase if staggered, so a death does not re-align the stagger). Route D is not windowed: the kernel settles D at realisation (death_D), not in `pt`."""
 import numpy as np
 
 LENGTHS = (1, 2, 3, 5, 7)
@@ -46,6 +46,7 @@ class Window:
         n, off = deal(L, spec['shares'], spec['stagger'])
         self.vol = spec['select'] == 'volatile'
         self.nl, self.off = (np.ones(N, int), np.zeros(N, int)) if self.vol else (n[self.k], off[self.k])
+        self.k0 = (off[self.k] + 1 if spec['stagger'] == 'stagger' else self.nl)                     # an heir's first window ends k0 years after the death: the whole length (sync) or the line's own stagger phase
         self.b, self.dacc, self.dsum, self.lsum, self.agr, self.s1, self.s2 = (np.zeros(N) for _ in range(7))
 
     def _elect(self, t):
@@ -55,9 +56,8 @@ class Window:
         u = (rank + 0.5) / self.L
         pick = np.minimum(np.searchsorted(np.cumsum(self.s['shares'][::-1]), u, side='right'), len(LENGTHS) - 1)
         self.nl = np.array(LENGTHS[::-1])[pick].reshape(-1)
-        self.off = (self.nl - t % self.nl) % self.nl
-        if self.s['stagger'] == 'stagger':
-            self.off = (self.off + np.floor(((0.5 + self.k * PSI) % 1.0) * self.nl).astype(int)) % self.nl
+        self.k0 = np.floor(((0.5 + self.k * PSI) % 1.0) * self.nl).astype(int) + 1 if self.s['stagger'] == 'stagger' else self.nl
+        self.off = (self.nl - (t + self.k0) % self.nl) % self.nl
 
     def year(self, t, pt, dl, rl, ll, w0, flush=False):
         """Year t (from 1): pt the line's payment, dl its assessed delta, rl the rate read, ll its assessed L (all (N,)), w0 its opening wealth, `flush` a bool or (N,) mask of the lines whose holder dies this year.
@@ -79,7 +79,7 @@ class Window:
         for a in ('b', 'dacc', 'dsum', 'lsum', 'agr'):
             setattr(self, a, np.where(cl, 0.0, getattr(self, a)))
         due, owed = np.where(self.b > 0, self.b, 0.0), np.where(self.b < 0, -self.b, 0.0)
-        self.off = np.where(flush, (self.nl - t % self.nl) % self.nl, self.off)
+        self.off = np.where(flush, (self.nl - (t + self.k0) % self.nl) % self.nl, self.off)
         if self.vol and t == OBS:
             self._elect(t)
         return cash, dict(prem=prem, due=due, owed=owed)

@@ -103,3 +103,11 @@ def test_the_parser_needs_the_arms_and_the_premium():
     for k, v in (('window_base', 'off'), ('window_stagger', 'off'), ('window_deferral', 'off'), ('window_levy', -1), ('assessment_window', 'n4'), ('window_select', 'x')):
         with pytest.raises(ValueError):
             wn.setting({**ok, k: v})
+
+
+def test_a_death_does_not_wash_out_the_stagger(env):
+    """After the first deaths a staggered mix still closes windows in every year (the cash is smooth), while the synchronised one closes in lumps: the late cash's spread over years differs."""
+    late = lambda r: (r['tax'] + r['refund'])[60:100].mean(axis=1)
+    sync, stag = walk(env, spec('n7', 'sync')), walk(env, spec('n7', 'stagger'))
+    assert late(sync).std() / late(sync).mean() > 1.5 * late(stag).std() / late(stag).mean()
+    assert not np.allclose(sync['win_owed'][99], stag['win_owed'][99])
