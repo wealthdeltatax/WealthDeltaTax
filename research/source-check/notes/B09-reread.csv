@@ -1,0 +1,3 @@
+row,kind,outcome,detail,date
+BIB-AviYonahMazzoni2019,sample,agrees,"WebSearch on the exact title and authors: no matching record among the results",2026-12-20
+BIB-OECD2025,sample,agrees,"No record for the held title or URL; a record for a different title exists: OECD Taxation Working Paper 'Taxing capital gains: Country experiences and challenges', doi 10.1787/9e33bd2b-en (page shows Sarah Perret as author and 2025/02/25; the B08 reader gives Hourani and Perret, 26 Feb 2025)",2026-12-20

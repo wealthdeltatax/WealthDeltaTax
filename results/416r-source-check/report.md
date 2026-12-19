@@ -141,3 +141,35 @@ Branch `research/453-ledger-work`. Tool: `project/tools/source_check_453.py` (`r
 | open (not-checked) | 73 |
 
 Open: 45 paper citations (step 8, papers listed only); 21 register-source web rows (14 from R10 above, plus D11d-S41, D11d-S42, T5b-ST6, T6k-ST8, T7e-ST3, T7f-ST7, H3g-SH4, each awaiting a reader or the author); 7 web-only oa-claims (ONS household and total net worth, MSCI real estate, Chen 2004, crowding, C44, C49). None is a held-file row. Mismatches go to 454r. Mismatch ranking: `mismatch-ranking-453r.csv`. Items for 454r: 31 operand-not-held recipes, unrecomputed D4b, D4c, D9a, D9i, D6 allocations, M6b, M6c, H4a, and W5d (needs the Table 3 image).
+
+## 10. 455r part 2: R11, B09, the corrections table and the group E table (2026-12-20)
+
+Branch `research/455-second-round`. Notes: OA-20261220-01 (R11), -02 (B09), -03 (corrects the R11 opening count only; no row changes), -04 (O'Sullivan 1998 to unreachable). `project/tools/source_check_unify.py` now builds `reader-results/R11.csv` (35 rows) and `B09.csv` (4 rows); `tests/project/test_source_check_unify_455.py`. Nothing in the register, `references.bib` or a paper was edited.
+
+**The note checker rejects all four notes, so the ledger is unchanged.** `header_problem` accepts an `in-reply-to` of 447, 452 or an existing `to-openai` file. -01 and -02 say `455r`; -03 and -04 name the earlier note. I did not loosen the rule (as for R06 in section 8): all 39 rows stay as they were, and `reader-results/` holds the unified tables. The message file the notes should have named is `project/inbox/to-openai/20261219-08-r11-b09.md`. The fix is either the reader's four headers or a one-line change to `header_problem` (the guru's ruling). Friction-log entry made.
+
+**Provisional result, the header bypassed in a scratch run, nothing written to the ledger** (`r11-b09-check-455r.csv`, one row per R11 and B09 row): R11 1 verified-by-reader (W4e-SW1, on the non-entrepreneur figure 7.4 only), 1 judgement (W9b-SW8: the reader's 0.6 and 2.0 are the register's low and high), 11 source-not-found, 4 source-unreachable, 17 open (5 not opened, 2 ambiguous, 3 where the figures' digits are not in the quote: T1a-ST2, T5a-ST6, T1b-ST1; 7 group E rows where the register has no single value) and 1 flagged below. B09: 2 unreachable, 2 not found. D4g-S12 would read as a mismatch (reader £10.8tn, register 3.6): a unit artefact, because the register value is a ratio to GDP and the bulletin prints none; I hold it as open.
+
+**Counts the reader gave (-03):** R11 13 found, 11 not-found, 9 not-opened or unreachable (5 + 4), 2 ambiguous; 35. Agrees with the table. B09 after -04: 2 unreachable (HM Treasury 2023, O'Sullivan 1998), 2 no record (OECD 2025, Avi-Yonah and Mazzoni 2019); none resolves.
+
+**Re-reads (seeded, 2 or more a group, summaries not stored): `notes/R11-reread.csv`, `notes/B09-reread.csv`.** R11: A W4e, M6g; B T5a, W9b; C D4g, T1d-ST2; D H7b, H7d; E T5b, D11d-S42; plus H3f, H3g and T1b read to complete the group E table. All 13 agree with the reader. For D the ONS dataset page opens and links the XLSX, but the XLSX fetch failed for me too, so no cell was read. B09: Avi-Yonah and Mazzoni agrees (no record); OECD 2025 agrees for the held title, and a record for a different title exists (below).
+
+**Three things the reader did that the checker cannot see.** (1) T1b-ST1, T7e-ST3 and T7f-ST7: the reader read a different page from the one the register cites (see `group-e-455r.md`). (2) W4e-SW1: the 7.4 is one of two subgroups; the other is 20.8. (3) The reader's group F reads (ONS, MSCI, C44) are prose claims, not register rows, and nothing is promoted.
+
+**Group F, for 454r (quantities only).** ONS household net worth £10.8tn preliminary and £10.9tn revised; total economy £13.3tn and £13.5tn: which vintage the register uses is the author's. MSCI US$13.5tn (2025) equals the claim. C44: GPFG NOK 21,268bn; Norway GDP NOK 5,511.3bn (total, OECD survey); 21,268 / 5,511.3 = 3.86, against 3.81 with 5,584.9. Chen 2004: direction only. Crowding (6 and 29 bp): the cited Review of Finance paper does not report them in the abstract; the attribution may be wrong. C49: not found.
+
+**Deliverables.** `bib-corrections-455r.md` (nine entries: held, proposed, evidence, fit; one doubtful fit, Hasen; one that does not fit, Shaviro; Gangl2015b is the held Gangl2015a), `group-e-455r.md` (nine rows), `r11-b09-check-455r.csv`.
+
+**Final count (990 rows).**
+| line | as the checker stands (ledger unchanged) | if the header is accepted |
+|---|---|---|
+| hashed (verified-quote + verified-number) | 323 | 323 |
+| reader (verified-by-reader, apart) | 204 | 205 |
+| derived-verified (apart) | 98 | 98 |
+| judgement (apart) | 77 | 78 |
+| mismatch | 197 | 197 |
+| source-unreachable | 6 | 6 |
+| source-not-found | 12 | 14 |
+| open (not-checked) | 73 | 69 |
+
+**Still open for 454r.** Everything in 454r's lists, plus: (1) the provenance header (the reader or the guru); (2) the nine corrections and their fit, in particular Hasen2017 (is a wealth-tax proposal in the cited work?), Shaviro2021 (replace or drop), Gangl2015b (merge into 2015a), the OECD 2025 candidate (author list and date differ between two reads); (3) group E: T1b, T7e, T7f need the cited pages (Deloitte, GOV.UK CGT rates, CAGE 40); H3f mixes two bases; D11d-S41 has no source; T6k's low (34,575) unread; (4) not opened by the reader and still open: Onward (M8e), CAGE 40 (T5c, T5d), Deloitte PDF (T1a-ST1, T1e-ST1, T1d-ST1, H4b), the ONS workbook (H7a to H7d, an attached file would settle it), the Ofgem workbook; (5) the HMRC IHT bands (M6e, M6g) are separate bands that the register's single range does not match.
