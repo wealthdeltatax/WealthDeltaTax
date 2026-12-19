@@ -1,6 +1,6 @@
 # 454: Source confirmation, the remainder (3 of 3): the author's rulings and files
 
-- **Status:** hold; the author, last (2026-12-19: waits till 452r and 453r are done, in case anything else becomes the author's)
+- **Status:** author; 452r and 453r are done (2026-12-20) and the results are below; the author takes it last, after anything else that becomes theirs (2026-12-19)
 - **Agent:** author
 - **Needs:** none
 - **Length:** 2
