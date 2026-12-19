@@ -45,18 +45,23 @@ def quote_words(q):
 
 
 def header_problem(head, exists=lambda p: (ROOT / p).exists()):
-    """Why a note header fails the provenance rule, or "" (453r ruling 2). Accepted: a brief-deliverable, correction or source-check note
-    whose in-reply-to is 447, 452 or a to-openai message file that exists and whose supersedes (if the in-reply-to is a message file)
-    names the earlier note. The quote, locator, URL and date tests are elsewhere and unchanged."""
+    """Why a note header fails the provenance rule, or "" (453r ruling 2, widened by 455r ruling 1). Accepted: a brief-deliverable, correction or
+    source-check note whose in-reply-to is a reading brief (447, 452 or 455, with or without the r), an existing to-openai message file, or the
+    id of the note that its supersedes names. A message file or a note id needs a supersedes naming the earlier note. The quote, locator, URL and
+    date tests are elsewhere and unchanged."""
     f = {m.group(1): m.group(2).strip() for m in re.finditer(r"^([\w-]+):[ \t]*(.*)$", head, re.M)}
     if f.get("type") not in ("brief-deliverable", "correction", "source-check"):
         return "note header: type is not brief-deliverable, correction or source-check"
     irt, sup = f.get("in-reply-to", ""), f.get("supersedes", "")
-    if irt not in ("447", "452"):
-        if not (irt.startswith("project/inbox/to-openai/") and irt.endswith(".md") and exists(irt)):
-            return "note header: in-reply-to is not 447, 452 or an existing to-openai message file"
-        if not re.match(r"OA-\d{8}-\d+", sup):
-            return "note header: in-reply-to is a message file, so supersedes must name the earlier note"
+    sup_id = re.match(r"OA-\d{8}-\d+", sup)
+    if not re.fullmatch(r"(447|452|455)r?", irt):
+        if irt.startswith("project/inbox/to-openai/"):
+            if not (irt.endswith(".md") and exists(irt)):
+                return "note header: in-reply-to is not a reading brief, an existing to-openai message file or the note its supersedes names"
+        elif not (re.fullmatch(r"OA-\d{8}-\d+", irt) and sup_id and sup_id.group(0) == irt):
+            return "note header: in-reply-to is not a reading brief, an existing to-openai message file or the note its supersedes names"
+        if not sup_id:
+            return "note header: in-reply-to is a message or a note, so supersedes must name the earlier note"
     if f.get("verified") != "unverified":
         return "note header: verified is not unverified"
     if not f.get("confidence"):
@@ -190,12 +195,33 @@ def check_bib(rows):
     return led, res
 
 
+# 455r ruling 2: three cautions on R11 rows. Each replaces what the generic checks would say; the reader's cells are untouched.
+CAUTIONS = {
+    # (a) the reader read a page other than the one the register cites: the row stays not-checked with that reason, never verified
+    "REG-I-T1b-ST1": ("not-checked", "other-page: the reader read the HMRC Budget 2026 annex A (employee Class 1 rates), not the cited Deloitte PDF (ST1), which it did not open; the figure is not confirmed at the cited source"),
+    "REG-I-T7e-ST3": ("not-checked", "other-page: the reader read gov.uk Private Residence Relief guidance, not the cited gov.uk CGT rates and allowances page (ST3); a rule, no figure; not confirmed at the cited source"),
+    "REG-I-T7f-ST7": ("not-checked", "other-page: the reader read gov.uk HS282 (death), not the cited CAGE Policy Briefing 40 (ST7); a rule, no figure; not confirmed at the cited source"),
+    # (b) a ratio against a figure in pounds trillion: a unit difference, not a mismatch; left open for 454r
+    "REG-I-D4g-S12": ("not-checked", "unit-differs: the register holds a ratio (3.6, household net worth over GDP); the reader found the numerator, GBP 10.8 trillion (ONS preliminary 2025), which is in a different unit; not a mismatch; the ratio needs the GDP denominator; left open for 454r"),
+    # (c) the reader's quote gives two subgroup figures: only the non-entrepreneur one (7.4) matches the register
+    "REG-I-W4e-SW1": ("verified-by-reader", "subgroup-only: the reader's quote 'Moving to top 10% in 2015 20.8% 7.4%' (Fagereng et al., online appendix Table OA.5) gives 20.8% for entrepreneurs and 7.4% for non-entrepreneurs; the register's 7 matches the subgroup figure 7.4 only, not the population figure, which the reader did not give"),
+}
+
+
+def apply_cautions(rid, st, ev, r):
+    if r.get("batch") == "R11" and rid in CAUTIONS:
+        cst, cev = CAUTIONS[rid]
+        return cst, f"{cev} | reader {r['read']} in {r['note_id']} ({r['date_read']}): {r['where']}; {r['quote'][:240]}; {r['url']}"
+    return st, ev
+
+
 if __name__ == "__main__":
     path = Path(sys.argv[1])
     rows = list(csv.DictReader(open(path)))
     led, res = (check_bib if "identifier_found" in rows[0] else check)(rows)
     import collections
     group = collections.Counter()
+    res = [(rid, *apply_cautions(rid, st, ev, r)[:2], r) for rid, st, ev, r in res]
     for i, (rid, st, ev, r) in enumerate(res):
         old = led[rid]["status"]
         if old in ("verified-quote", "verified-number") and st in ("verified-by-reader", "not-checked", "source-not-found", "source-unreachable"):

@@ -129,15 +129,16 @@ Branch `research/453-ledger-work`. Tool: `project/tools/source_check_453.py` (`r
 **Traps.** None were seeded in R10 or B08 (they exist only in R03), so there is nothing to score.
 **Re-read sample** (seeded, 2+ per batch, `notes/R10-reread.csv`, `notes/B08-reread.csv`): R10 T1a-ST1 and T1a-ST2 agree; B08 Dahl1985 and IVSC2022 agree; NorwayRevBudget2020 could not be fetched (robots_disallowed) and was replaced by the next draw. 4 of 4 readable rows agree; re-reads are WebFetch summaries, not stored.
 
-**Final count (990 rows).**
-| line | rows |
-|---|---|
-| hashed (verified-quote + verified-number) | 323 |
-| reader (verified-by-reader, apart) | 204 |
-| derived-verified (apart) | 98 |
-| judgement (apart) | 77 |
-| mismatch | 197 |
-| source-unreachable / not-found | 6 / 12 |
-| open (not-checked) | 73 |
+**Final count (990 rows), now the ledger's.** The right-hand column of the earlier table is replaced by what the ledger holds after the 455r run (the scratch run had source-not-found 14 and open 69; ruling 2(b) moves D4g-S12 back to open, and the ledger has source-not-found 13).
+| line | before 455r (section 9) | ledger now |
+|---|---|---|
+| hashed (verified-quote + verified-number) | 323 | 323 |
+| reader (verified-by-reader, apart) | 204 | 205 |
+| derived-verified (apart) | 98 | 98 |
+| judgement (apart) | 77 | 78 |
+| mismatch | 197 | 197 |
+| source-unreachable | 6 | 6 |
+| source-not-found | 12 | 13 |
+| open (not-checked) | 73 | 70 |
 
-Open: 45 paper citations (step 8, papers listed only); 21 register-source web rows (14 from R10 above, plus D11d-S41, D11d-S42, T5b-ST6, T6k-ST8, T7e-ST3, T7f-ST7, H3g-SH4, each awaiting a reader or the author); 7 web-only oa-claims (ONS household and total net worth, MSCI real estate, Chen 2004, crowding, C44, C49). None is a held-file row. Mismatches go to 454r. Mismatch ranking: `mismatch-ranking-453r.csv`. Items for 454r: 31 operand-not-held recipes, unrecomputed D4b, D4c, D9a, D9i, D6 allocations, M6b, M6c, H4a, and W5d (needs the Table 3 image).
+**Still open for 454r.** Everything in 454r's lists, plus: (1) the reader's -03 header says `verified: read-only` (no row depends on it); (2) the nine corrections and their fit, in particular Hasen2017 (is a wealth-tax proposal in the cited work?), Shaviro2021 (replace or drop), Gangl2015b (merge into 2015a), the OECD 2025 candidate (author list and date differ between two reads); (3) group E: T1b, T7e, T7f need the cited pages (Deloitte, GOV.UK CGT rates, CAGE 40); H3f mixes two bases; D11d-S41 has no source; T6k's low (34,575) unread; (4) not opened by the reader and still open: Onward (M8e), CAGE 40 (T5c, T5d), Deloitte PDF (T1a-ST1, T1e-ST1, T1d-ST1, H4b), the ONS workbook (H7a to H7d, an attached file would settle it), the Ofgem workbook; (5) the HMRC IHT bands (M6e, M6g) are separate bands that the register's single range does not match.

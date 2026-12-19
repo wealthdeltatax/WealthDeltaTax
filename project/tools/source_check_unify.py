@@ -76,8 +76,62 @@ def b08():
     return rows
 
 
+def table_cells(text, first, n, quote_at):
+    """Rows whose first cell starts with `first`, split on every pipe so that empty cells survive; a row with extra pipes keeps them in the cell at `quote_at`."""
+    out = []
+    for ln in text.splitlines():
+        if ln.startswith("| " + first):
+            c = [x.strip() for x in ln.strip()[1:-1].split("|")]
+            if len(c) > n:
+                k = len(c) - n
+                c = c[:quote_at] + [" | ".join(c[quote_at:quote_at + k + 1])] + c[quote_at + k + 1:]
+            out.append(c)
+    return out
+
+
+def note_oa(nid):
+    """A note of 2026-12-20 (455r), by its full id, e.g. OA-20261220-01."""
+    f = next(FROM.glob(f"{nid}-*.md"))
+    blob = subprocess.run(["git", "hash-object", str(f)], capture_output=True, text=True, cwd=ROOT).stdout.strip()[:10]
+    return f, f.read_text(), nid, blob
+
+
+def r11():
+    """455r: R11 from OA-20261220-01 (35 register rows, groups A to E; group F is claims, not register rows, and is not unified).
+    OA-20261220-03 corrects only the opening count and names no row cell, so no row changes and every row keeps -01 as its note."""
+    _, t1, id1, b1 = note_oa("OA-20261220-01")
+    rows = []
+    for c in table_cells(t1, "REG-", 10, 7):
+        rid = c[0]
+        m = re.match(r"REG-(I-[A-Z]\d+[a-z0-9]*)-(S\w+)$", rid)
+        rec = dict(batch="R11", row=rid, source_id=m.group(2), input_id=m.group(1), read=c[1], quantity_label=c[2], number_stated=c[3], unit=c[4], period=c[5],
+                   where=c[6], quote=c[7], url=c[8], date_read=c[9], note_id=id1, note_blob=b1, supersedes="")
+        rec["register_row_is_judgement"] = "yes" if REG[rec["input_id"]]["judgement"] else "no"
+        rec["chart_label_read"] = "yes" if re.fullmatch(r"[“\"]?[\d.,%£$ ]+[”\"]?", rec["quote"]) else "no"
+        rec["flags"] = "judgement" if rec["register_row_is_judgement"] == "yes" else ""
+        rows.append(rec)
+    return rows
+
+
+def b09():
+    """455r: B09 from OA-20261220-02; OA-20261220-04 reclassifies BIB-OSullivan1998 to unreachable (the DOI and publisher record did not open;
+    the project's own listing is not an external record). Only the cells -04 names are replaced: read, differs; the title, authors, year and venue
+    cells stay as -02 gave them and are flagged as read from the project's own listing."""
+    _, t2, id2, b2 = note_oa("OA-20261220-02")
+    _, t4, id4, b4 = note_oa("OA-20261220-04")
+    rows = []
+    for c in table_cells(t2, "BIB-", 10, 7):
+        rec = dict(batch="B09", row=c[0], read=c[1], identifier_found=c[2], title=c[3], authors=c[4], year=c[5], venue=c[6], differs=c[7], url=c[8], date_read=c[9],
+                   note_id=id2, note_blob=b2, supersedes="", flags="")
+        if c[0] == "BIB-OSullivan1998":
+            rec.update(read="unreachable", note_id=id4, note_blob=b4, supersedes=id2, flags="record-cells-from-project-listing",
+                       differs="Reclassified in OA-20261220-04: the DOI resolver returned an internal error in the web reader and the publisher record did not open; the WDT public reference listing (https://wealthdeltatax.org/lr-b.html) is not an independent record.")
+        rows.append(rec)
+    return rows
+
+
 if __name__ == "__main__":
-    for name, rows, cols in (("R10", r10(), RCOLS), ("B08", b08(), BCOLS)):
+    for name, rows, cols in (("R10", r10(), RCOLS), ("B08", b08(), BCOLS), ("R11", r11(), RCOLS), ("B09", b09(), BCOLS)):
         with open(OUT / f"{name}.csv", "w", newline="") as fh:
             w = csv.DictWriter(fh, cols); w.writeheader(); w.writerows(rows)
         import collections
