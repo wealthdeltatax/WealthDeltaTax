@@ -1,8 +1,8 @@
 # 416: Source confirmation: every cited fact checked against its source, and failures made obvious
 
-- **Status:** hold; assigned to agent 5 (author, 2026-12-18); starts when its Needs clear. Staged (author, 2026-12-14): to be run late, right before the author is ready to start writing papers. Not before the model briefs 408c to 415c are done.
+- **Status:** underway; agent 5; S1 and S2 pushed on `research/416-source-check` (started at the author's word before 437w merged; 437w merged 2026-12-19, so the Needs line is clear); S3 on the 486 web-only rows waits for the web evidence (see the guru's note 2026-12-19 in `project/progress/416r.md`'s branch plan, or the OpenAI batch brief)
 - **Agent:** 5
-- **Needs:** 437w
+- **Needs:** none
 - **Length:** 4
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-14
