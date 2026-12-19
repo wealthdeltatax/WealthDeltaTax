@@ -45,6 +45,13 @@ def pdf_pages(path):
 
 @lru_cache(None)
 def xlsx_sheets(path):
+    if str(path).endswith(".csv"):
+        def conv(c):
+            try:
+                return float(c)
+            except ValueError:
+                return c
+        return {"csv": [[conv(c) for c in row] for row in csv.reader(open(path))]}
     import openpyxl
     wb = openpyxl.load_workbook(path, data_only=True, read_only=True)
     out = {}
@@ -148,9 +155,9 @@ def check_xlsx(row, path):
     v = float(raw)
     dec = len(raw.split(".")[1]) if "." in raw else 0
     tol = 0.5 * 10 ** -dec
-    tabs = re.findall(r"Tables?\s+([\d\.]+(?:[,\s]+(?:and\s+)?[\d\.]+)*)", row["locator"] or row["source"])
-    want = set(re.findall(r"\d+\.\d+|\d+[a-z]?", tabs[0])) if tabs else set()
-    sel = {n: r for n, r in sheets.items() if not want or n.split()[-1] in want}
+    tabs = re.findall(r"Tables?\s+((?:[\d\.]+[a-z]?(?:[,\s]+(?:and\s+)?)?)+)", row["locator"] or row["source"])
+    want = set(re.findall(r"\d+\.\d+[a-z]?|\d+[a-z]?", tabs[0])) if tabs else set()
+    sel = {n: r for n, r in sheets.items() if not want or n.split()[-1] in want} or sheets
     kws = keywords(row["claim"])
     hits = []
     for n, rows in sel.items():
@@ -191,7 +198,7 @@ def run(rows):
                 st, ev = "source-not-found", f"held file {r['held_file']} not in the repo"
             elif p.suffix == ".pdf":
                 st, ev = check_pdf(r, p)
-            elif p.suffix == ".xlsx":
+            elif p.suffix in (".xlsx", ".csv"):
                 st, ev = check_xlsx(r, p)
             else:
                 st, ev = "not-checked", f"no reader for {p.suffix}"
@@ -206,6 +213,9 @@ def manifest(rows):
     out, seen = [], set()
     for r in rows:
         p = held_path(r["held_file"]) if r["held_file"] else None
+        if p is None and r["type"] == "paper-citation":
+            m = re.match(r"(\d+a?b?_[^:]+\.md):", r["evidence"])
+            p = ROOT / "papers/legacy" / m.group(1) if m else None
         if p and p not in seen:
             seen.add(p)
             h = hashlib.sha256(p.read_bytes()).hexdigest()
@@ -245,6 +255,8 @@ if __name__ == "__main__":
     if cmd == "check":
         rows = run(led); save(OUT / "ledger.csv", rows); manifest(rows)
         import collections; print(collections.Counter(r["status"] for r in rows))
+    if cmd == "manifest":
+        manifest(led); print("manifest written")
     if cmd == "canaries":
         base = {r["id"]: r for r in run([dict(r) for r in led])}   # the unmutated rows, for comparison
         can = load(OUT / "canaries.csv")

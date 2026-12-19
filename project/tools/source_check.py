@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "research" / "source-check"
-STATUSES = ["verified-quote", "verified-number", "mismatch", "source-unreachable",
+STATUSES = ["verified-quote", "verified-number", "verified-by-reader", "mismatch", "source-unreachable",
             "source-paywalled", "source-not-found", "not-checked"]
 COLS = ["id", "type", "where", "claim", "value", "unit", "source_id", "source", "locator",
         "held_file", "method", "made_by", "date_read", "dep_rank", "status", "evidence", "checked_by", "checked_on"]
@@ -29,6 +29,33 @@ def source_map():
     return out
 
 
+ALIAS = {"SW3": "S5", "SW4": "S4", "SW5": "S6"}   # the inputs.md source tables that restate a register S-source
+
+
+def extra_sources():
+    """SH, ST, SW, SN ids from the source tables in model-specs/inputs.md -> (text, held file)."""
+    out = {}
+    sm = source_map()
+    lines = (ROOT / "model-specs/inputs.md").read_text().splitlines() + (ROOT / "model-specs/parameter-provenance.md").read_text().splitlines()
+    for ln in lines:
+        m = re.match(r"\| (S[HTWN]\d+) \| (.*?) \| (.*?) \| (.*?) \|$", ln)
+        if not m:
+            continue
+        sid, text = m.group(1), m.group(2)
+        held = ""
+        paths = re.findall(r"`((?:data|literature|results|model_v2|model-specs)/[^`]+?\.(?:xlsx|csv|pdf|json|md))`", text)
+        if sid in ALIAS:
+            held = sm[ALIAS[sid]][1]
+        elif paths:
+            held = paths[0]
+        if sid == "SH11":
+            held = "data/uk-source-workbooks/etbreferencetablesfye202324final.xlsx"
+        if sid == "SN3":
+            held = "internal"
+        out[sid] = (text, held, "")
+    return out
+
+
 def source_texts(row):
     """The provenance csv joins the source texts with ' | ' as 'S1: ... | S3: ...'."""
     parts = re.split(r" \| (?=S\d+: )", row["source_text"])
@@ -36,9 +63,11 @@ def source_texts(row):
 
 
 def method_for(held):
+    if held == "internal":
+        return "internal"
     if not held or held.startswith("not held") or held == "not held":
         return "web-only"
-    if held.endswith((".xlsx", ".csv", ".json")) or ".xlsx" in held:
+    if held.split(" (")[0].endswith((".xlsx", ".csv", ".json")) or ".xlsx" in held:
         return "data-file"
     return "local-file"
 
@@ -58,7 +87,7 @@ def bib_entries():
 
 
 def extract():
-    sm, rk = source_map(), ranks()
+    sm, rk = {**source_map(), **extra_sources()}, ranks()
     rows = []
     prov = list(csv.DictReader(open(ROOT / "model-specs/parameter-provenance.csv")))
     for r in prov:
@@ -154,6 +183,14 @@ if __name__ == "__main__":
         rows = extract(); print(len(rows), "rows")
     if cmd == "canaries":
         print(len(canaries()), "canaries")
+    if cmd == "report":
+        import collections
+        led = list(csv.DictReader(open(OUT / "ledger.csv")))
+        n = collections.Counter(r["status"] for r in led)
+        hashed = n["verified-quote"] + n["verified-number"]
+        print(f"rows {len(led)}\nhashed-verified (verified-quote + verified-number): {hashed}\nverified-by-reader (reported apart, never added to the line above): {n['verified-by-reader']}")
+        for s in ("mismatch", "source-unreachable", "source-paywalled", "source-not-found", "not-checked"):
+            print(f"{s}: {n[s]}")
     if cmd == "counts":
         import collections
         led = list(csv.DictReader(open(OUT / "ledger.csv")))
