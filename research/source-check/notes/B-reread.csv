@@ -1,0 +1,37 @@
+row,kind,outcome,detail,date
+BIB-BollEtAl2026,differ,agrees,"NBER w35218 page: authors Jasper Boll, Emmanuel Saez, Gabriel Zucman; entry has Jonas Boll",2026-12-19
+BIB-GarbintiEtAl2026,differ,agrees,"NBER w31333: issue date June 2023, revision May 2026; entry says 2026",2026-12-19
+BIB-IacononoSmedsvik2024,differ,agrees,SSRN 4991833: Roberto Iacono and Bård Smedsvik; entry 'Bjørnar'. title 'Behavioral Responses to Wealth Taxation: Evidence from a Norwegian Reform',2026-12-19
+BIB-JakobsenEtAl2020,differ,agrees,"Crossref 10.1093/qje/qjz040 = Chandra, Identifying Sources of Inefficiency in Healthcare, QJE 135(2)",2026-12-19
+BIB-JordaEtAl2019,differ,not-rechecked,"Crossref fetch failed; reader's finding stands (Rogerson and Wallenius, Household Time Use among Older Couples)",2026-12-19
+BIB-KlevenEtAl2024,differ,agrees,"Crossref 10.1257/jep.38.2.3 = CBO staff, How Economists Could Help Inform Economic and Budget Analysis, JEP 38(2)",2026-12-19
+BIB-LondonoVelezAvilaMahecha2025,differ,agrees,"Crossref 10.1093/restud/rdae093 = Chapman, Looming Large or Seeming Small?, REStud",2026-12-19
+BIB-Shakow1986,differ,agrees,"Crossref 10.2307/3311978 = Stone, Corporate Vices and Corporate Virtues, U Penn L Rev 130(6) 1982",2026-12-19
+BIB-WeylZhang2022,differ,agrees,"Crossref 10.1257/pol.20200426: title 'Depreciating Licenses', AEJ Policy 14(3)",2026-12-19
+BIB-Ross2004,differ,agrees,"Crossref 10.1017/S0007123404000109 = Lewis, Adverse Consequences of the Politics of Agency Design, BJPS 34(3)",2026-12-19
+BIB-SaezZucman2022,differ,agrees,"Crossref 10.1257/pandp.20221065 = Andrews, Inference for Losers, AEA P&P 112",2026-12-19
+BIB-LusardiEtAl2011,differ,agrees,"Crossref 10.1353/eca.2011.0006 = Swanson, Let's Twist Again, BPEA 2011(1)",2026-12-19
+BIB-DiasEtAl2025,differ,agrees,"arXiv 2501.07514 text is about ranking representation / sequential search, not consumption tax (title and authors not in the excerpt)",2026-12-19
+BIB-Vickrey1939,differ,partly,"JSTOR blocked; search finds the paper at doi 10.1086/255390 (JPE 1939), so the stable/1829364 URL is not the record",2026-12-19
+BIB-AviYonahMazzoni2019,no-record,agrees,search: no matching record for the title and authors,2026-12-19
+BIB-Gangl2015b,no-record,differs,"search: Gangl, Hofmann, Kirchler 2015 exists under a different title ('Tax authorities' interaction with taxpayers: a conception of compliance in social dilemmas by power and trust'); entry title not found",2026-12-19
+BIB-Harberger1965,no-record,differs,"search: econbiz holds 'Issues for tax reform for Latin America' (Harberger); reader's no-record is a miss, entry says 'of'",2026-12-19
+BIB-OSullivan1998,unreachable,found-differs,"search: econpapers taf/servic v18 i4 p145-161 = 'Ownership and Governance in the Insurance Industry: A Review of the Theory and Evidence' (O'Sullivan, Service Industries Journal 1998); entry title and venue differ; DOI not matched",2026-12-19
+BIB-OECD2025,unreachable,found-differs,"search: the OECD page for this title has id 9e33bd2b, not 5f4b6a8d as in the entry URL",2026-12-19
+BIB-IMF2021Norway,unreachable,found-differs,"search: IMF page is .../2021/06/08/...-50199, entry URL has 06/09",2026-12-19
+BIB-NorwayRevBudget2020,unreachable,found-differs,"search: regjeringen revised budget 2020 pages exist (id2701787, id2715690); entry URL id differs",2026-12-19
+BIB-Zelenak2021,unreachable,found,search: Tax Notes and Duke scholars records exist for the title,2026-12-19
+BIB-HMTreasury2023,unreachable,not-found,search: no gov.uk statistics page of that name found; PSF tables sit under ONS,2026-12-19
+BIB-ICMIF2020,unreachable,not-found,search: ICMIF has 'Regulatory guide to mutual insurance' and a 2020 mutual-insurance guide; the exact title was not found,2026-12-19
+BIB-IAIS2017,unreachable,found-differs,"search: ICPs exist (adopted Nov 2018 version, later 2024); the 2017 landing URL not confirmed",2026-12-19
+BIB-Pierson2000,sample,agrees,Crossref: APSR 94(2),2026-12-19
+BIB-StraubWerning2020,sample,agrees,"Crossref: AER 2020, Chamley-Judd Revisited",2026-12-19
+BIB-SaezZucman2016,sample,agrees,Crossref: QJE 131(2) 519-578,2026-12-19
+BIB-Dahl1985,differ,disagrees,"search: Kirkus release date April 1 1985 and an Open Library 1985 edition; reader says publisher/library records give 1986 - sources conflict, unresolved (paperback may be 1986)",2026-12-19
+BIB-Hasen2017,differ,inconclusive,"search: Yale UP and library records seen but no year in the snippets; Perspectives on Politics review exists; year (2016 hardback vs 2017 paperback) unresolved",2026-12-19
+BIB-TaxWatch2025,differ,agrees,"search: 'State of Tax Administration 2024' published 10 Oct 2024; a separate 'State of Tax Administration 2025' report exists, so the entry may mean the 2025 report with the 2024 title",2026-12-19
+BIB-Weisbach2000,differ,inconclusive,"search: no record found with the entry's title 'A Partial Mark-to-Market Tax'; reader's title 'System' not confirmed by me",2026-12-19
+BIB-Wilson1980,differ,agrees,"search: Cambridge, Kirkus and Berkeley records list 'The Politics of Regulation, edited by James Q. Wilson' (Basic Books 1980)",2026-12-19
+BIB-FungWright2003,differ,agrees,"search: Verso/Harvard Ash/Wisconsin records list Fung and Wright as editors of Deepening Democracy",2026-12-19
+BIB-ResolutionFoundation2020,differ,partly,"search: RF PDF uploaded under /2020/12/ but the page dates 3 Jan 2021; LSE and Warwick records carry a 2021 working paper; year 2020 vs 2021 depends on the version",2026-12-19
+BIB-Shaviro2021,differ,inconclusive,"search: no Columbia Journal of Tax Law record titled 'Taxing Gains at Death' by Shaviro found",2026-12-19

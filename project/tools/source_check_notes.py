@@ -193,8 +193,9 @@ if __name__ == "__main__":
         led[rid].update(status=st, evidence=ev[:1500], checked_by=BY, checked_on=TODAY, made_by=led[rid]["made_by"])
         g = "judgement (J)" if ev.startswith("judgement") else "chart-label pending" if ev.startswith("chart-label") else st
         group[g] += 1
-    rr = OUT / "notes" / f"{path.stem}-reread.csv"
-    if rr.exists():                                   # agent 5's own re-reads (sample and chart-label rows)
+    rrs = [OUT / "notes" / f"{path.stem}-reread.csv"] + ([OUT / "notes" / "B-reread.csv"] if path.stem.startswith("B") else [])
+    for rr in rrs:
+      if rr.exists():                                 # agent 5's own re-reads (sample and chart-label rows)
         for x in csv.DictReader(open(rr)):
             for rid, st, ev, r in res:
                 if rid == x["row"]:
