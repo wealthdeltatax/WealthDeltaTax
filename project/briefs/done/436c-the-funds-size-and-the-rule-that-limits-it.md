@@ -37,7 +37,7 @@ The report is a map of conditional viability, not a search for a preferred setti
 7. **Horizons:** the fund, the nine and the six reported at years **100, 200 and 300**, so a reader sees the cut-offs.
 8. **A claim table** for the findings: claim, metric, conditions and range, result range, counterexamples and failure region, source report and table, limits; every tested scenario kept, the unattractive ones too.
 
-**Scale context (OA-20261217-05, -06):** report the fund also against the observed sovereign funds (Norway's GPFG about 3.8 times GDP at the end of 2025, Kuwait about 6.4; the 2012 WTO snapshot 0.75 to 2.09; cite and check the sources) and against the identity that a fund of 1,000 times GDP over 300 years needs only about 0.77 points of net return above growth (the size comes from the horizon and a small margin, not an extreme return). Context only; it does not show a fund of any size is feasible.
+**Scale context (OA-20261217-05, -06):** report the fund also against the observed sovereign funds (Norway's GPFG about 3.8 times GDP at the end of 2025, Kuwait about 6.4; the 2012 WTO snapshot 0.75 to 2.09; cite and check the sources) and against the identity that a fund of 1,000 times GDP over 300 years needs only about 0.77 points of net return above growth [CORRECTED 2026-12-19 by 416r: 1000^(1/300)-1 is 2.33% a year, so about 2.3 points, not 0.77; the note's arithmetic was wrong] (the size comes from the horizon and a small margin, not an extreme return). Context only; it does not show a fund of any size is feasible.
 
 ## Touches
 `results/fund-rules/` (new: driver, report, tables, workflow `436c fund rules`); no model change.

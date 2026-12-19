@@ -1,6 +1,6 @@
 # 447: Source confirmation, the reading batches: 166 register rows and 177 bibliography entries read by the OpenAI agent
 
-- **Status:** underway; agent openai; R01 to R09 read (166 register rows) and unified in `project/inbox/reader-results/R01.csv` to `R09.csv`; B01 to B07 (bibliography) next; agent 5 checks the notes, builds the check batch C01 (Design 5) and continues 416r from the hand-over below
+- **Status:** underway; agent openai; R01 to R09 read (166 register rows) and unified in `project/inbox/reader-results/R01.csv` to `R09.csv`; C01 published 2026-12-19 (the check batch, built by agent 5, key on `research/416-c01-key`) and goes next, then B01 to B07; notes R02 to R09 count only once C01 passes; agent 5 checks the notes and continues 416r
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 2
