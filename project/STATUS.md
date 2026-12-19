@@ -14,7 +14,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 3 | 417c (The spirit of the WDT in the author's plai…) | 434c |
 | Agent 4 | 444c (The beneficiary envelope, part 2) |  |
 | Agent 5 | 416r (Source confirmation) |  |
-| Agent 6 | 445c (Governing Council chambers) | 442c, then 438c |
+| Agent 6 | 442c (Run 11) | 438c |
 | OpenAI agent (notes only) | 439r (The coverage gaps) |  |
 <!-- agents:end -->
 
@@ -26,6 +26,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 445c (PR 257, 2026-12-19): the DR pool and the TP bond on the household arm, idealised (net payers only): the pool's beneficiary share follows the receipts level and the wealth-income joint, not TP or acceptance; TP is 0.001 to 6% of adults; a Rich-List-only TP is cheap to control at 10%.
 - 443c (PR 256, 2026-12-19): the beneficiary-envelope model update: `retired_share`, the individual block and its four time measures, the threshold raise; refunds counted (G12). Register row and ledger N36 to N39 written.
 - 437w (PR 258, 2026-12-19): the feasibility statement and a 54-claim ledger: forgiving about failure, bounded by time; conditions on return and growth; breach by year 100 at most 2.6% in any cell.
 - 441c (PR 259, 2026-12-18): the death-phase count on the headline (run 50377739171, 6, 10, 15, 30 phases): the 10-phase cell reproduces run 10 to the digit; levels are stable at 10, 15 and 30 (6 is the outlier on breach: 1.3 against 0.7%); the year-by-year M1a swing in years 5 to 30 is a phase-count artefact (sd 6.5 points of GDP at 10 phases, 0.16 at 30), so quote means or windows; mean M1a falls 0.14 to 0.21 points from 10 to 30. No model change.
