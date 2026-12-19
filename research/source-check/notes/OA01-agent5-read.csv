@@ -11,7 +11,7 @@ OA-WEB-gpfg-cost,verified-by-reader,"'In the period from 2013 to 2025, annual ma
 OA-WEB-gpfg-listed-share,verified-by-reader,'On average the fund owns 1.5 percent of all listed companies.' values as at 30 June 2026,https://www.nbim.no/en/investments/investment-areas/
 OA-WEB-gpif-size,verified-by-reader,"p. 19 'As of the end of fiscal 2024 ¥249,782.1 billion'",https://www.gpif.go.jp/en/performance/annual_report_fiscal_year_2024.pdf
 OA-WEB-gpif-rate,verified-by-reader,p. 19 '4.20% [annual rate]' since fiscal 2001 (nominal; real +3.99% on p. 20),https://www.gpif.go.jp/en/performance/annual_report_fiscal_year_2024.pdf
-OA-WEB-calpers-size,source-unreachable,fetch failed (client error); search lists the document but the text was not read,https://www.calpers.ca.gov/documents/calpers-trust-level-review-as-of-december-31-2025/download
+OA-WEB-calpers-size,source-unreachable,fetch failed twice (client error), 2026-12-19; search lists the document but the text was not read,https://www.calpers.ca.gov/documents/calpers-trust-level-review-as-of-december-31-2025/download
 OA-WEB-calpers-10y,source-unreachable,fetch failed (client error),https://www.calpers.ca.gov/documents/calpers-trust-level-review-as-of-december-31-2025/download
 OA-WEB-temasek-size,verified-by-reader,'Temasek reported a Net Portfolio Value (NPV) of S$434 billion for the financial year ended 31 March 2025',https://www.temasek.com.sg/en/news-and-resources/news-room/news/2025/temasek-net-portfolio-value-grows-to-record-high-of-434-billion
 OA-WEB-futurefund-size,verified-by-reader,"'$289.7bn', label 'value at 30 June 2026' (currency implied, not printed)",https://yearinreviewfy26.futurefund.gov.au/annual-performance.html

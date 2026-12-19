@@ -187,9 +187,21 @@ def check_pack(row):
     return "mismatch", f"manifest says {row['value']} rows; the file has {n}"
 
 
+def check_internal(row):
+    """SN3: the register rows I-D4b (W_min = 150,000) and I-D4c (1.61 x W_min) that a decile row restates."""
+    import json
+    reg = {x["id"]: x for x in json.load(open(ROOT / "data/input-register/inputs.json"))["inputs"]}
+    b, c = reg["I-D4b"]["central"], reg["I-D4c"]["central"]
+    return ("mismatch", f"stale source description: SN3 says adult share 54.9% and household threshold 1.61 x W_min (I-D4b, I-D4c); the register now holds I-D4b = {b}% of adults and I-D4c = {c}% of wealth, and inputs.md line 395 says the factor is 1.78 since the 2026-11-21 refit (1.61 before). W_min = \u00a3150,000 itself matches. The SN3 text needs updating.")
+
+
 def run(rows):
     for r in rows:
-        if r["method"] == "local-file" or r["method"] == "data-file":
+        if r["method"] == "internal":
+            r["held_file"] = "data/input-register/inputs.json"
+            r["status"], r["evidence"] = check_internal(r)
+            r["checked_by"], r["checked_on"] = "source_check_run.py (agent 5)", TODAY
+        elif r["method"] == "local-file" or r["method"] == "data-file":
             want = (".xlsx",) if re.search(r"Table", r["locator"] or "") and "xlsx" in r["held_file"] else None
             p = held_path(r["held_file"], want)
             if r["type"] == "pack-file":
