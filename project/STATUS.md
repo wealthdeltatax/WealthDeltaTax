@@ -15,7 +15,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 4 | 444c (The beneficiary envelope, part 2) |  |
 | Agent 5 | 416r (Source confirmation) |  |
 | Agent 6 | 442c (Run 11) | 438c |
-| OpenAI agent (notes only) | 439r (The coverage gaps) |  |
+| OpenAI agent (notes only) | 439r (The coverage gaps) | 447r |
 <!-- agents:end -->
 
 Six agents only. Agents change skill with the brief. Modes: Manual (default) or Automated, named in the session prompt (`AGENTS.md`).
