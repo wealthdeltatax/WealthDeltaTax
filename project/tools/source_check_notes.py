@@ -44,18 +44,31 @@ def quote_words(q):
     return sum(len(s.split()) for s in segs) if segs else len(q.split())
 
 
+def header_problem(head, exists=lambda p: (ROOT / p).exists()):
+    """Why a note header fails the provenance rule, or "" (453r ruling 2). Accepted: a brief-deliverable, correction or source-check note
+    whose in-reply-to is 447, 452 or a to-openai message file that exists and whose supersedes (if the in-reply-to is a message file)
+    names the earlier note. The quote, locator, URL and date tests are elsewhere and unchanged."""
+    f = {m.group(1): m.group(2).strip() for m in re.finditer(r"^([\w-]+):[ \t]*(.*)$", head, re.M)}
+    if f.get("type") not in ("brief-deliverable", "correction", "source-check"):
+        return "note header: type is not brief-deliverable, correction or source-check"
+    irt, sup = f.get("in-reply-to", ""), f.get("supersedes", "")
+    if irt not in ("447", "452"):
+        if not (irt.startswith("project/inbox/to-openai/") and irt.endswith(".md") and exists(irt)):
+            return "note header: in-reply-to is not 447, 452 or an existing to-openai message file"
+        if not re.match(r"OA-\d{8}-\d+", sup):
+            return "note header: in-reply-to is a message file, so supersedes must name the earlier note"
+    if f.get("verified") != "unverified":
+        return "note header: verified is not unverified"
+    if not f.get("confidence"):
+        return "note header: no confidence"
+    return ""
+
+
 def note_header(note_id):
     fs = list((ROOT / "project/inbox/from-openai").glob(f"{note_id}-*.md"))
     if not fs:
         return f"note {note_id} not found in project/inbox/from-openai"
-    head = fs[0].read_text().split("---")[1]
-    need = {"type": "brief-deliverable", "in-reply-to": "447", "verified": "unverified"}
-    for k, v in need.items():
-        if not re.search(rf"^{k}:\s*{v}\s*$", head, re.M):
-            return f"note header: {k} is not {v}"
-    if not re.search(r"^confidence:", head, re.M):
-        return "note header: no confidence"
-    return ""
+    return header_problem(fs[0].read_text().split("---")[1])
 
 
 def batch_rows(batch):
@@ -123,7 +136,7 @@ def check(rows):
             lo, hi = reg["low"], reg["high"]
             inside = lo is not None and hi is not None and any(lo - 1e-9 <= v <= hi + 1e-9 for v in vals)
             if reg["judgement"] or r["register_row_is_judgement"] == "yes":
-                st = "not-checked"
+                st = "judgement"
                 ev = f"judgement (J): the register value derives from other figures. Reader found {r['number_stated']} ({r['unit']}), {'inside' if inside else 'outside'} the register range {lo} to {hi} (central {reg['central']}); {loc}"
             elif r["chart_label_read"] == "yes":
                 st = "not-checked"
@@ -135,7 +148,7 @@ def check(rows):
         else:
             st = MAP[rd]
             if reg["judgement"] or r["register_row_is_judgement"] == "yes":
-                st, ev = "not-checked", f"judgement (J): reader said {rd}, the expected answer for a derived value; {r['where']}"
+                st, ev = "judgement", f"judgement (J): reader said {rd}, the expected answer for a derived value; {r['where']}"
             else:
                 ev = f"reader {rd} in {r['note_id']} ({r['date_read']}): {r['where']}; {r['quote'][:160]}"
                 if rd == "not-found":

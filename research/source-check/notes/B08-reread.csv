@@ -1,0 +1,4 @@
+row,kind,outcome,detail,date
+BIB-Dahl1985,sample,agrees,"Google Books: A Preface to Economic Democracy, Robert A. Dahl, University of California Press, 1985",2026-12-19
+BIB-IVSC2022,sample,agrees,"ivsc.org lists IVS effective 31 January 2022 as its own edition, separate from 2020 and 2025 (replacement draw)",2026-12-19
+BIB-NorwayRevBudget2020,sample,not-readable,WebFetch refused (robots_disallowed); replaced by the next seeded draw,2026-12-19

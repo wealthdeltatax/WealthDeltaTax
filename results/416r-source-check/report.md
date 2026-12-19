@@ -114,3 +114,30 @@ Branch `research/453-ledger-work`. Tool: `project/tools/source_check_453.py` (`r
 **Not done.** Step 7 (the OpenAI reader on R10 and B08, 452r). Remaining not-checked: 84, all web-only reader or note-check results, 45 paper citations, 5 oa-claims; none is a held-file row.
 
 **Rebuild order.** `source_check.py extract` rebuilds the ledger from nothing and would drop this work; after an extract run `source_check_453.py apply`, then `close`, then the 416r note checks.
+
+## 9. 453r step 7: R10, B08 and the corrections
+
+**Rule added.** The note checker accepts a correction or batch note whose `in-reply-to` is 447, 452 or an existing `to-openai` message file, and whose `supersedes` names the earlier note (ruling 2). Type, `verified: unverified`, confidence and the quote, locator, URL and date tests are unchanged. One test per shape in `tests/project/test_source_check_note_header.py`.
+
+**Unified CSVs.** `project/inbox/reader-results/R10.csv` (24 rows) and `B08.csv` (20 rows) are built by `project/tools/source_check_unify.py` from OA-32 and OA-33, with the OA-35 quote corrections (4 R10 rows) and the OA-34 URL corrections (4 B08 rows) applied as superseding notes. Corrections replace only the fields they name.
+
+**R10 (24 rows).** verified-by-reader 3 (M5q-S29, T7d-ST3, H5b-SH9); judgement 1 (M6k-S34); not-checked 14; source-not-found 2; source-unreachable 4. Not-checked reasons: ambiguous reader result (M6e-S21, M6g-S21, M8e-S39, W4e-SW1, T5c-ST7, T5d-ST7); the figure's digits do not occur in the quote (W9b-SW8, T1a-ST1, T1e-ST1, T1a-ST2, T1e-ST2, T5a-ST6); null register central (T1b-ST1, H3f-SH2).
+**R06.** `REG-I-M5q-S29` (OA-31): verified-by-reader, the reader's "£260 billion over five years" equals register 260.
+**B08 (20 rows).** verified-by-reader 7; mismatch 9 (record differs); source-not-found 2; source-unreachable 2.
+**oa-claims (OA-36, prose note, nothing promoted).** CalPERS size: mismatch (reader finds $650.5bn at 30 Jun 2026 and $637.1bn preliminary; the ledger's 600.2 is a 31 Dec 2025 figure not found). CalPERS 10-year: mismatch (8.6% fund return; 8.3% is the policy benchmark). C46: stays verified-by-reader, independently agreed (Norway 122.2%, UAE 209.3%, Singapore 146.4%, Kuwait 161.5%). C48: judgement (no source prints the 3 to 6% and 4 to 8% real ranges). C49: stays not-checked (only a secondary page, Ofgem XLSX unreachable).
+
+**Traps.** None were seeded in R10 or B08 (they exist only in R03), so there is nothing to score.
+**Re-read sample** (seeded, 2+ per batch, `notes/R10-reread.csv`, `notes/B08-reread.csv`): R10 T1a-ST1 and T1a-ST2 agree; B08 Dahl1985 and IVSC2022 agree; NorwayRevBudget2020 could not be fetched (robots_disallowed) and was replaced by the next draw. 4 of 4 readable rows agree; re-reads are WebFetch summaries, not stored.
+
+**Final count (990 rows).**
+| line | rows |
+|---|---|
+| hashed (verified-quote + verified-number) | 323 |
+| reader (verified-by-reader, apart) | 204 |
+| derived-verified (apart) | 98 |
+| judgement (apart) | 77 |
+| mismatch | 197 |
+| source-unreachable / not-found | 6 / 12 |
+| open (not-checked) | 73 |
+
+Open: 45 paper citations (step 8, papers listed only); 21 register-source web rows (14 from R10 above, plus D11d-S41, D11d-S42, T5b-ST6, T6k-ST8, T7e-ST3, T7f-ST7, H3g-SH4, each awaiting a reader or the author); 7 web-only oa-claims (ONS household and total net worth, MSCI real estate, Chen 2004, crowding, C44, C49). None is a held-file row. Mismatches go to 454r. Mismatch ranking: `mismatch-ranking-453r.csv`. Items for 454r: 31 operand-not-held recipes, unrecomputed D4b, D4c, D9a, D9i, D6 allocations, M6b, M6c, H4a, and W5d (needs the Table 3 image).
