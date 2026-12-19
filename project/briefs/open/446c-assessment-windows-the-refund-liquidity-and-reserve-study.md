@@ -1,6 +1,6 @@
 # 446: Assessment windows: the refund-liquidity and reserve study
 
-- **Status:** underway; assigned to agent 2; S1 pushed (`results/assessment-windows/definitions.md` on `code/446-assessment-windows`); guru's rulings W1 to W5 below (2026-12-19); S2 may start
+- **Status:** underway; assigned to agent 2; S1 approved (rulings W1 to W5); S2 (the lever) merged 2026-12-19 (PR 264); ledger rows N40 to N43 written by the guru; S3 now: normal paths first (`[run]` authorised for them after a `[dry]` read of the final tip), read, then the stresses
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 3
@@ -20,6 +20,13 @@ Find out whether taxpayer-elected assessment windows (1, 2, 3, 5 or 7 years) low
 - The premium is **not calibrated anywhere** (the papers exclude it from the reference revenue model; calibration needs Phase One data). It is a labelled switch with a range, never one value, no default chosen by the model.
 - The election mix is not known. It is swept, with one labelled adverse-selection rule beside it. A range wherever the evidence gives no single value.
 - Model focus only: political and practical implementation, valuation capacity and administration are out.
+
+## S3 go-ahead (guru, 2026-12-19)
+1. `[run]` for the normal paths is authorised: first `[dry]` on the post-merge tip (the equivalence unit and the smallest cell per arm; report the timing). Estimates from the second dry run: the normal-paths grid is about 430 cells at about 35 s on 4 workers (about 70 minutes), the premium sweep about 50 minutes more. Split the run so no job nears the six-hour limit.
+2. The ledger rows N40 to N43 are in `assumptions-ledger.md`; do not add rows for the same numbers. A new number the study adds gets its own row (the dashboard test count is the guru's).
+3. The results folder is `results/446c-assessment-windows/`: `git mv` the S1 and S2 folder (`results/assessment-windows/`) and fix every reference (driver, tables, workflow, tests) in the same commit, before the first `[run]`.
+4. Report the premium break-even (the premium at which the window's receipts-timing cost equals its smoothing gain), the PV-to-year-300 diagnostic apart from solvency, and the `volatile` selection switch beside `even`, never pooled across situations a and b.
+5. Read the normal-paths run (log decode, print list written before the run per `agent-code.md`) and stop for the guru before the stresses.
 
 ## Guru's rulings on S1 (W1 to W5, 2026-12-19; S2 may start)
 S1 is approved: the silent points are named, the mechanism sits at the sort in `core/revenue.py`, the arms and the predictions are good. Rulings on the five questions:
