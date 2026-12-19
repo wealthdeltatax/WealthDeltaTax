@@ -43,3 +43,21 @@ def test_verified_rows_have_a_hashed_snapshot_and_reader_status_is_valid():
                 m = re.match(r"(\d+a?b?_[^:]+\.md):", r["evidence"]); p = ROOT / "papers/legacy" / m.group(1)
             assert p is not None and str(p.relative_to(ROOT)) in man, r["id"]
         assert r["status"] != "verified-by-reader" or ("http" in r["evidence"] and r["checked_on"])
+
+
+def test_derived_verified_rows_have_a_recipe_and_a_hashed_held_file():
+    """453r: a derived-verified row carries its recipe, the file it read is in the manifest, and a judgement row names the register's note."""
+    man = {r["path"] for r in csv.DictReader(open(sc.OUT / "snapshots/manifest.csv"))}
+    for r in csv.DictReader(open(sc.OUT / "ledger.csv")):
+        if r["status"] == "derived-verified":
+            assert r["recipe"].strip(), r["id"]
+            assert r["held_file"].split(" (")[0].strip() in man, (r["id"], r["held_file"])
+        if r["status"] == "judgement":
+            assert r["evidence"].strip(), r["id"]
+
+
+def test_recipes_reproduce_the_derived_rows():
+    """453r: the recompute tool still reproduces every row it closed (reads the held files; no model, no network)."""
+    r = subprocess.run([sys.executable, "-I", "project/tools/source_check_453.py", "recipes"], cwd=sc.ROOT, capture_output=True, text=True, timeout=300)
+    assert r.returncode == 0, r.stderr[-500:]
+    assert len(r.stdout.splitlines()) > 100
