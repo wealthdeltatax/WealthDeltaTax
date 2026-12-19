@@ -36,6 +36,7 @@ ap.add_argument('--smoke', action='store_true')
 ap.add_argument('--solve', action='store_true')
 ap.add_argument('--plan', action='store_true')
 ap.add_argument('--check', action='store_true')
+ap.add_argument('--check1', action='store_true')
 ap.add_argument('--time', action='store_true')
 ap.add_argument('--merge', default='')
 ap.add_argument('--out', default='out')
@@ -344,20 +345,20 @@ def check():
     import numpy as np
     ok = True
     B_ = block_mod()
-    res, out = B_.checks(20)
-    c1 = any('79.93%' in line for line in out) and res
-    print('check 1: 443c checks pass and the headline cell block is 79.93%:', bool(c1))
-    ok &= bool(c1)
-    fr = fund_mod()
+    fr = fund_mod()          # check 2 runs first: 443c's `checks` leaves the model's state changed (its funding numbers differ after it)
     row = fr.cell(('uncapped', 'a', 34, BASE_RET, SEEDS[0]))
     ref = next(r for r in csv.DictReader(open(ROOT / 'results/fund-rules/runs.csv', newline='')) if (r['setting'], r['situation'], int(r['x']), float(r['R']), int(r['seed'])) == ('uncapped', 'a', 34, BASE_RET, SEEDS[0]))
     skip = {'wall_s', 'rss_mb', 'paths', 'setting', 'situation', 'x', 'R', 'seed'}
-    same = lambda a, b: (float(a) == float(b)) if all(_f(v) for v in (a, b)) else str(a) == str(b)
+    same = lambda a, b: ((float(a) == float(b)) or (float(a) != float(a) and float(b) != float(b))) if all(_f(v) for v in (a, b)) else str(a) == str(b)
     bad = [k for k in ref if k not in skip and k in row and not same(row[k], ref[k])]
     n = sum(1 for k in ref if k not in skip and k in row)
     print(f'check 2: 436c base {n} fields compared, {len(bad)} differ {bad[:5]}')
     if not ARGS.smoke:
         ok &= (not bad and n >= 100)
+    import subprocess
+    r1 = subprocess.run([sys.executable, '-I', str(Path(__file__).resolve()), '--check1'] + (['--smoke'] if ARGS.smoke else []), capture_output=True, text=True)      # its own process: it and check 2 change each other's model state
+    print(r1.stdout.strip().splitlines()[-1] if r1.stdout.strip() else r1.stderr[-300:])
+    ok &= r1.returncode == 0
     # check 3: the walk's retired path is the full model's, council off, at one cell and rho 0.5
     rc = cell_rate('council_logistic', 'L8', 'a')
     S, HH, inc = capture('a', SEEDS[0], PATHS_BLOCK)
@@ -432,6 +433,11 @@ def main():
     if ARGS.solve:
         solve()
         return
+    if ARGS.check1:
+        res, out = block_mod().checks(20)
+        c1 = any('79.93%' in line for line in out) and res
+        print('check 1: 443c checks pass and the headline cell block is 79.93%:', bool(c1))
+        sys.exit(0 if c1 else 1)
     if ARGS.check:
         check()
         return
