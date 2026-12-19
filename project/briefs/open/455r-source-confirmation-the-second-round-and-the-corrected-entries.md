@@ -1,6 +1,6 @@
 # 455: Source confirmation, the second round: the reader's re-reads and the corrected entries
 
-- **Status:** review; the reader pushed R11, B09 and two corrections on 2026-12-20 (OA-20261220-01 to -04, on main); agent 5 is next (part 2) (the checks and the table of proposed corrections); the author's rulings stay in 454r
+- **Status:** underway; part 2 pushed on `research/455-second-round` (no PR yet); the guru's rulings below (2026-12-20); agent 5 applies them, writes the ledger, opens the PR
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 2
@@ -20,6 +20,13 @@ Batches `R11` (35 register rows in five groups, plus seven web claims) and `B09`
 2. **The proposed corrections table for the author** (from B08 and B09): for each of the nine entries whose record differs (ICMIF2020, Zelenak2021, Gangl2015b, Harberger1965, Hasen2017, ResolutionFoundation2020, Weisbach2000, EuropeanCommission2026, Shaviro2021) and any B09 entry that resolves: the entry as held, the proposed entry (authors, year, title, venue, identifier), the evidence (URL, quote), and whether the claim it supports in the papers still fits the real work. It proposes; the author decides in 454r; `references.bib` is not edited.
 3. For the null-central rows (group E), tabulate what each source states beside the register's range, so the author sees whether the range is inside the source's.
 4. Write the new final count into `results/416r-source-check/report.md` (a new section) and list what is still open for 454r.
+
+## Guru's rulings on part 2 (2026-12-20)
+1. **The header.** Widen `header_problem` (a provenance rule, the quote, locator, URL and date tests are unchanged): `in-reply-to` may be a reading brief (447, 452 or 455, with or without the `r`), an existing `to-openai` message file, or the id of the note the correction names in `supersedes`. Tests for each shape. The reader's four notes stay as they are (they follow the message they were sent; it said "in reply to 455r").
+2. **Then run `source_check_notes.py` on R11.csv and B09.csv and write the ledger**, with the three cautions you found: (a) T1b-ST1, T7e-ST3, T7f-ST7: the reader read a page other than the cited one: the rows stay not-checked with that reason, not verified; (b) D4g-S12: a ratio read against a figure in pounds trillion is a unit difference, not a mismatch: mark it `unit-differs` in the evidence (no new status) and leave it open for 454r; (c) W4e-SW1 verified-by-reader only for the subgroup figure 7.4, saying so in the evidence.
+3. Update the final count (the right-hand column of section 10 becomes the ledger's) and say so in the report.
+4. The corrections table and the group E table are accepted as the author's input for 454r; `references.bib` is not edited. Gangl2015b merges into Gangl2015a if the author agrees (454r).
+5. Open the PR after the ledger is written and the checks pass.
 
 ## Done when
 Every row in R11 and B09 has a reader answer the checker accepts or an explicit "not reachable" with what was tried; the corrections table and the group E table exist; the final count is updated.
