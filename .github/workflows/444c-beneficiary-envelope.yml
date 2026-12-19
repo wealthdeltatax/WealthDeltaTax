@@ -8,7 +8,7 @@ on:
     inputs:
       by: {description: 'Role tag shown in the run name', default: 'code'}
       smoke: {description: 'The dry run only', type: boolean, default: false}
-      arm: {description: 'core (the funding and block grids) or rfund (the R arm on its own 96-cell grid, 444c Q8; labelled the behavioural-feedback hypothesis OA-20261218-06)', default: 'core'}
+      arm: {description: 'core (the funding and block grids), s2 (S4: ONS pairing, threshold sigma, H = 300 on the stage 2 cells), ownb (S4: situation b solved on its own receipts) or rfund (the R arm on its own 96-cell grid, 444c Q8; labelled the behavioural-feedback hypothesis OA-20261218-06)', default: 'core'}
       rets: {description: 'Fund return(s) for the funding parts, comma separated (stage 1 was 4.74; stage 2 is 3.5 and 5.5, one run each). The block parts run only at 4.74: its walks are shared across the returns.', default: '4.74'}
 concurrency:
   group: study-444c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') || contains(github.event.head_commit.message, '[dry]') }}-${{ inputs.rets }}-${{ inputs.arm }}
@@ -112,9 +112,35 @@ jobs:
       out_dir: out
       artifact: beneficiary-envelope-rfund-${{ matrix.part }}
       timeout: 300
+  part_s2:
+    needs: check
+    if: ${{ inputs.arm == 's2' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 444c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/beneficiary-envelope/sweep.py --s2 --part ${{ matrix.part }} --parts 4 --out out
+      out_dir: out
+      artifact: beneficiary-envelope-s2-${{ matrix.part }}
+      timeout: 300
+  ownb:
+    needs: check
+    if: ${{ inputs.arm == 'ownb' }}
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 444c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/beneficiary-envelope/sweep.py --ownb --out out
+      out_dir: out
+      artifact: beneficiary-envelope-ownb
+      timeout: 120
   merge:
-    needs: [part, part_block, part_r]
-    if: ${{ !cancelled() && !contains(needs.*.result, 'failure') && ((github.event_name == 'workflow_dispatch' && !inputs.smoke) || contains(github.event.head_commit.message, '[run]')) }}
+    needs: [part, part_block, part_r, part_s2]
+    if: ${{ !cancelled() && !contains(needs.*.result, 'failure') && inputs.arm != 'ownb' && ((github.event_name == 'workflow_dispatch' && !inputs.smoke) || contains(github.event.head_commit.message, '[run]')) }}
     uses: ./.github/workflows/study-reusable.yml
     with:
       brief: 444c

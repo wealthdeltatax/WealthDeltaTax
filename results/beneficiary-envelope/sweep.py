@@ -39,6 +39,8 @@ ap.add_argument('--check', action='store_true')
 ap.add_argument('--check1', action='store_true')
 ap.add_argument('--time', action='store_true')
 ap.add_argument('--merge', default='')
+ap.add_argument('--s2', action='store_true', help='stage 2 sensitivities on s2_cells.json: ONS pairing, threshold sigma, H = 300 (444c S4)')
+ap.add_argument('--ownb', action='store_true', help="situation b's own rate scales (solved in b) against the a-solved ones, the block only (444c S4)")
 ap.add_argument('--out', default='out')
 ARGS = ap.parse_known_args()[0]                                    # known only: the test file imports this module under pytest
 
@@ -82,6 +84,8 @@ def cell_rate(shape, level, sit):
     """The rate cell 443c's `council_walk` takes: the shape's function times the level's scale, capped. The scale is situation a's (the levels name rates, Q2), the same in b."""
     sc = scales()[shape]
     s = BEYOND * sc[12.0] if level == 'Lb' else sc[float(level[1:])]
+    if sit == 'b' and OWN:
+        s = OWN[shape][level]                                          # --ownb: the scale solved on situation b's own receipts
     return dict(sit=sit, shape=shape, tau_0=0.04, k=1.0, scale=float(s), cap=CAPS[level])
 
 
@@ -190,6 +194,7 @@ class rate_patched:
 # ───────────────────────── solve ─────────────────────────
 
 CAP = {}
+OWN = {}
 
 
 def capture(sit, seed, paths):
@@ -338,6 +343,101 @@ def block_cell(job):
     return row, pp, series
 
 
+
+# ───────────────────────── S4: b's own scales and the stage 2 sensitivities ─────────────────────────
+
+def solve_b():
+    """`solve` on situation b (rho = 1, first seed, cap 1.0): the scales that give the same receipts targets on b's own receipts."""
+    W = block_mod().W
+    S, HH, _ = capture('b', SEEDS[0], PATHS_BLOCK)
+    out = {}
+    for shape in SHAPES:
+        f = W.shape_f(shape, 0.0, 0.04, 1.0)
+        res, seen = W.solve(lambda s: W.receipts(S, W.walk(S, W.rate_of(f, s, 1.0))), TARGETS, W.grid_of(shape, 1.0))
+        out[shape] = {str(t): dict(scale=float(r['scale']), got=float(r['got']), reached=bool(r['reached'])) for t, r in res.items()}
+        out[shape]['peak'] = dict(scale=float(max(seen, key=seen.get)), got=float(max(seen.values())))
+        print('b', shape, json.dumps(out[shape]), flush=True)
+    return out
+
+
+def ownb():
+    out = Path(ARGS.out)
+    out.mkdir(parents=True, exist_ok=True)
+    sb = solve_b()
+    json.dump(sb, open(out / 'solve_b.json', 'w'), indent=1)
+    for shape in SHAPES:
+        OWN[shape] = {f'L{int(float(t))}': sb[shape][t]['scale'] for t in sb[shape] if t != 'peak'}
+    jobs = [(r, lv, sh, x, 'b') for r in (0.0, 1.0) for lv in ('L5', 'L8', 'L12') for sh in SHAPES for x in (10, 34)]
+    if ARGS.smoke:
+        jobs = jobs[:1]
+    res = [block_cell(j) for j in jobs]
+    write([r[0] for r in res], out / 'ownb.csv')
+
+
+def s2_measures(bs, base, variant, seed):
+    import numpy as np
+    sh = bs['series']['share']
+    T = sh.shape[0]
+    m = sh.mean(axis=1)
+    row = dict(base, seed=seed, variant=variant, years=T)
+    for y in (1, 10, 30, 50, 100, 200, 300):
+        row[f'block_y{y}'] = float(m[min(y, T) - 1]) if y <= T or y == 300 else ''          # y300 is the last year the walk keeps (299: the horizon year is dropped, G2)
+    for l in LINES:
+        t = bs['times'][l]
+        r, st, k = np.asarray(t['reached'], bool), np.asarray(t['stay']) > 0, int(100 * l)
+        row.update({f'l{k}_reached_pct': 100 * float(r.mean()), f'l{k}_never_stays_pct': 100 * float((~st).mean()), f'l{k}_first_p50': _q(np.asarray(t['first'], float)[r], 50),
+                    f'l{k}_stay_p50': _q(np.asarray(t['stay'], float)[st], 50), f'l{k}_f_below_mean': float(np.asarray(t['f_below']).mean())})
+    return row
+
+
+def s2_cell(job):
+    """One stage 2 cell: per seed, the H = 100 walk read under the independent weights (the reference), the ONS table, and the threshold raise at three sigma; and the H = 300 walk under the independent weights."""
+    import numpy as np
+    B_ = block_mod()
+    from model_v3.core import burden as bd
+    W = B_.W
+    rho, lv, sh, x, sit = job
+    rc = cell_rate(sh, lv, sit)
+    base = dict(rho=rho, level=lv, shape=sh, x=x, situation=sit, scale=rc['scale'])
+    rows = []
+    sched = dict(income_tax=([12570.0, 50270.0, 125140.0], [0.2, 0.4, 0.45], [1, 1, 1]), nics=([12570.0, 50270.0], [0.08, 0.02], [1, 0]))      # the UK schedule as DATA of this study (the model names no tax)
+    for sd in (SEEDS[:1] if ARGS.smoke else SEEDS):
+        S, HH, inc = capture(sit, sd, PATHS_BLOCK)
+        bill, phi, _, _ = B_.council_walk(S, HH, rc, sd, PATHS_BLOCK, float(x), rho=None if rho >= 1.0 else float(rho))
+        J = HH.J['independent']
+        rows.append(s2_measures(B_.block_series(bill, phi, inc, HH, J), base, 'independent_h100', sd))
+        rows.append(s2_measures(B_.block_series(bill, phi, inc, HH, HH.J['ons']), base, 'ons_h100', sd))
+        kt = [list(S.raw.order).index(n) for n in ('income_tax', 'nics')]
+        mean = HH.inc_d / HH.aph.mean()
+        for sg in (0.4, 0.6, 0.8):
+            curves = {k: bd.threshold_curve(inc[k], mean, sg, *sched[n]) for k, n in zip(kt, ('income_tax', 'nics'))}
+            rows.append(s2_measures(B_.block_series(bill, phi, inc, HH, J, curves), base, f'threshold_sigma{sg}_h100', sd))
+        old, W.PATH_YEARS = W.PATH_YEARS, 301
+        try:
+            bill3, phi3, _, _ = B_.council_walk(S, HH, rc, sd, PATHS_BLOCK, float(x), rho=None if rho >= 1.0 else float(rho))
+        finally:
+            W.PATH_YEARS = old
+        rows.append(s2_measures(B_.block_series(bill3, phi3, inc, HH, J), base, 'independent_h300', sd))
+        print('done s2', job, sd, flush=True)
+    return rows
+
+
+def s2():
+    out = Path(ARGS.out)
+    out.mkdir(parents=True, exist_ok=True)
+    cl = json.load(open(ROOT / 'results' / 'beneficiary-envelope' / 's2_cells.json'))
+    jobs = [tuple(c) for c in cl['h300'] + cl['under_half']]
+    jobs = [(float(r), lv, sh, int(x), st) for r, lv, sh, x, st in jobs]
+    mine = jobs[:1] if ARGS.smoke else jobs[ARGS.part::ARGS.parts]
+    rows = []
+    for j in mine:
+        try:
+            rows += s2_cell(j)
+        except Exception as e:
+            rows.append(dict(rho=j[0], level=j[1], shape=j[2], x=j[3], situation=j[4], variant='failed', why=repr(e)[:200]))
+    write(rows, out / 's2.csv')
+
+
 # ───────────────────────── checks ─────────────────────────
 
 def check():
@@ -449,6 +549,12 @@ def main():
     if ARGS.merge:
         merge(Path(ARGS.merge), out)
         return
+    if ARGS.ownb:
+        ownb()
+        return
+    if ARGS.s2:
+        s2()
+        return
     if ARGS.kind in ('fund', 'rfund'):
         todo = fund_jobs(kind=ARGS.kind)
         mine = todo[ARGS.part::ARGS.parts][:2] if ARGS.smoke else todo[ARGS.part::ARGS.parts]
@@ -481,12 +587,12 @@ def expected_rows(kind):
 
 def merge(src, out):
     meta = dict(brief='444c', paths_fund=1000, paths_block=200, seeds=SEEDS, xs=XS, rhos=RHOS, levels=LEVELS, shapes=SHAPES, rets=list(rets()), scales=scales(), beyond=BEYOND, caps=CAPS, rs=RS)
-    for kind in ('fund', 'rfund', 'block'):
+    for kind in ('fund', 'rfund', 'block', 's2'):
         files = sorted(glob.glob(f'{src}/*/{kind}.csv'))
         if not files:
             continue
         rows = [r for f in files for r in csv.DictReader(open(f, newline=''))]
-        if kind != 'rfund' or ARGS.rets != '4.74':
+        if kind in ('fund', 'block') or (kind == 'rfund' and ARGS.rets != '4.74'):
             want = expected_rows(kind)
             if len(rows) != want:
                 sys.exit(f'merge {kind}: {len(rows)} rows, {want} expected')
