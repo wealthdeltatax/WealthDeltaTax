@@ -19,7 +19,7 @@ Finish the ledger and the checks that need no author judgement, with agent 5's m
 4. **Derived values (124 mismatch rows plus the 63 not-checked with the same remark):** for each, find the source cells and the operation that give the register value and record the recipe in the ledger; recompute it. A recipe that reproduces the value closes the row as `derived-verified`; one that does not stays open and goes to 454r.
 5. **Extend 394c's ranking** (`model-specs/parameter-provenance-ranking.csv`) to the 138 mismatched register inputs, by how much the results depend on each (the count of runs and lever tests that read it), so the author rules on the most-used first.
 6. **The R06 correction:** the row `REG-I-M5q-S29` (OA-20261219-31, found, £260bn, equal to the register) is in `reader-results/R06.csv` on main; run the note checker on it and update its ledger row.
-7. **After 452r reports:** run the note checker on R10 and B08, score the traps, re-read a seeded 10%, update the ledger, and write the final count (hashed, reader, derived-verified, judgement, mismatch, open).
+7. **452r has reported (OA-20261219-32 to -36, on main):** run the note checker on R10 and B08, score the traps, re-read a seeded 10%, update the ledger, and write the final count (hashed, reader, derived-verified, judgement, mismatch, open).
 8. Papers (72 mismatch, 45 not checked) stay listed only.
 
 ## Done when

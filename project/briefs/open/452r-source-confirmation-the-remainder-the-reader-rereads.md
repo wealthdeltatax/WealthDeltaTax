@@ -1,6 +1,6 @@
 # 452: Source confirmation, the remainder (1 of 3): what the OpenAI reader re-reads
 
-- **Status:** ready; 416r merged 2026-12-19; batch files written (R10 24 rows, B08 20 entries) with the message `to-openai/20261219-07-r10-b08-and-the-files.md`
+- **Status:** review; the reader pushed R10, B08 (URLs corrected in -34), the R10 cell corrections (-35) and the file checks (-36: CalPERS, WTO C46, C48 sources found; the Ofgem workbook could not be downloaded) on 2026-12-19; agent 5 checks the notes (453r step 7), then 452r retires
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 1
