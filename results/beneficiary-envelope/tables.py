@@ -79,7 +79,7 @@ for ret, f in F.items():
     rows.append([ret, len(f), len(f) - len(bad), len(bad), sorted(set(r['seed'] for r in bad)), sorted(set((r['shape'], r['situation']) for r in bad)), sorted(set(r['why'][:70] for r in bad))])
 table(['return', 'cell-seeds', 'ran', 'failed', 'seeds failed', 'shape, situation', 'reason'], rows)
 n_less = sum(1 for v in cellmeans(F[4.74], ['gap_paths_pct_100']).values() if v['n'] < 3)
-say(f'The failed cell-seeds are the same at the three returns: {all(failed_key(F[k]) == failed_key(F[4.74]) for k in F)}. Cells with no seed left: {288 - len(cellmeans(F[4.74], ["gap_paths_pct_100"]))}. Cells run on fewer than three seeds: {n_less} of 288 (the failed ones are the proportional shape, situation a, levels 8, 12 and 20%, seeds 2 and 3: those cells rest on seed 1, or on seeds 1 and 2).')
+say(f'The failed cell-seeds are the same at the three returns: {all(failed_key(F[k]) == failed_key(F[4.74]) for k in F)}. Cells with no seed left: {288 - len(cellmeans(F[4.74], ["gap_paths_pct_100"]))}. Cells run on fewer than three seeds: {n_less} of 288 (the failed ones are the proportional shape, situation a, levels 8, 12 and 20%: each of those cells lost one seed, so rests on two).')
 say()
 
 FK = ['gap_paths_pct_100', 'gap_paths_pct_300', 'ref_unpaid_paths_pct_100', 'ref_unpaid_paths_pct_300', 'six_never_pct', 'nine_never_pct', 'six_median_year', 'nine_median_year', 'fund_gdp_p50_y100', 'fund_gdp_p50_y300', 'w100_covered_rg_pct', 'w200_covered_rg_pct',
@@ -97,6 +97,8 @@ for ret in (3.5, 4.74, 5.5):
     v3 = sum(1 for v in d.values() if v['gap_paths_pct_300'] <= 1 and v['ref_unpaid_paths_pct_300'] == 0)
     rows.append([ret, n, f'{100 * v1 / n:.1f}%', f'{100 * v5 / n:.1f}%', f'{100 * v3 / n:.1f}%', f1(max(v['gap_paths_pct_100'] for v in d.values()), 2), f1(max(v['gap_paths_pct_300'] for v in d.values()), 2), f1(max(v['ref_unpaid_paths_pct_300'] for v in d.values()), 2)])
 table(['return %', 'cells', 'viable y100', 'breach <= 5 y100', 'viable y300', 'max breach y100 %', 'max breach y300 %', 'max unpaid y300 %'], rows)
+n5 = sum(1 for v in C[3.5].values() if v['gap_paths_pct_300'] > 5)
+say(f'Cells above 5% breach at year 300, return 3.5: {n5} of {len(C[3.5])}; at 4.74: {sum(1 for v in C[4.74].values() if v["gap_paths_pct_300"] > 5)}.')
 worst = sorted(((v['gap_paths_pct_300'], c) for c, v in C[3.5].items()), reverse=True)[:5]
 say('Highest breach at year 300, return 3.5: ' + '; '.join(f'{b:.2f}% at rho {c[0]}, {c[1]}, {c[2]}, x {c[3]}, {c[4]}' for b, c in worst))
 say()
@@ -106,8 +108,8 @@ rows = []
 for sit in ('a', 'b'):
     for r in RHOS:
         s = sel(C[4.74], rho=r, situation=sit)
-        rows.append([sit, r, f1(mean([v['six_never_pct'] for v in s])), f1(mean([v['six_median_year'] for v in s]), 0), f1(mean([v['nine_never_pct'] for v in s])), f1(mean([v['phi3_end_mean'] for v in s]), 3), f1(mean([v['D_gdp_p50_100'] for v in s]), 2), f1(mean([v['receipts_gdp_p50_100'] for v in s]), 2)])
-table(['sit', 'rho', 'six never %', 'six median yr', 'nine never %', 'phi of the three at the end', 'D % GDP y100 p50', 'receipts % GDP y100 p50'], rows)
+        rows.append([sit, r, f1(mean([v['six_never_pct'] for v in s])), f1(mean([v['six_median_year'] for v in s]), 0), f1(mean([v['nine_never_pct'] for v in s])), f1(mean([v['nine_median_year'] for v in s]), 0), f1(mean([v['phi3_end_mean'] for v in s]), 3), f1(mean([v['D_gdp_p50_100'] for v in s]), 2), f1(mean([v['receipts_gdp_p50_100'] for v in s]), 2)])
+table(['sit', 'rho', 'six never %', 'six median yr', 'nine never %', 'nine median yr (of those done)', 'phi of the three at the end', 'D % GDP y100 p50', 'receipts % GDP y100 p50'], rows)
 say('By pace (all rho, level 8%, council shape):')
 rows = []
 for sit in ('a', 'b'):
@@ -179,6 +181,8 @@ table(['rho', 'floored y1', 'headline y1', 'floored y10', 'headline y10', 'large
 say('## 8. The open-loop map: where the block is below 0.5, and which direction moves it up')
 low = sorted([(c, v) for c, v in BC.items() if v['block_y30'] < 0.5 or v['l50_reached_pct'] < 100], key=lambda cv: cv[1]['block_y30'])
 say(f'Cells with the block under 0.5 at year 30, or line 0.5 not reached on every path: {len(low)} of {len(BC)}. Under 0.5 at year 100: {sum(1 for v in BC.values() if v["block_y100"] < 0.5)}. Line 0.5 never reached on any path: {sum(1 for v in BC.values() if v["l50_reached_pct"] == 0)}. Under 0.5 at year 1: {sum(1 for v in BC.values() if v["block_y1"] < 0.5)} (the first year has no relief yet).')
+say()
+say('Cells (any rho) under 0.5 at year 100, by (level, shape, x, situation): ' + '; '.join(sorted(f'{LNAME[k[0]]} {k[1]} x {k[2]} {k[3]}: {len(v)} rho values, block {P(min(w["block_y100"] for w in v))} to {P(max(w["block_y100"] for w in v))}' for k, v in {kk: [BC[c] for c in BC if c[1:] == kk and BC[c]["block_y100"] < 0.5] for kk in {c[1:] for c in BC if BC[c]["block_y100"] < 0.5}}.items())))
 say()
 table(['rho', 'level', 'shape', 'x', 'sit', 'block y10', 'y30', 'y100', 'reached 0.5 %', 'first p50'], [[c[0], LNAME[c[1]], c[2], c[3], c[4], P(v['block_y10']), P(v['block_y30']), P(v['block_y100']), f1(v['l50_reached_pct'], 0), f1(v['l50_first_p50'], 0)] for c, v in low[:25]])
 

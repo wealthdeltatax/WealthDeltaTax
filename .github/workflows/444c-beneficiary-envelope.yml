@@ -114,7 +114,7 @@ jobs:
       timeout: 300
   merge:
     needs: [part, part_block, part_r]
-    if: ${{ !cancelled() && !contains(needs.*.result, 'failure') }}
+    if: ${{ !cancelled() && !contains(needs.*.result, 'failure') && ((github.event_name == 'workflow_dispatch' && !inputs.smoke) || contains(github.event.head_commit.message, '[run]')) }}
     uses: ./.github/workflows/study-reusable.yml
     with:
       brief: 444c
