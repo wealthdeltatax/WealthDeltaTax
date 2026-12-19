@@ -35,6 +35,14 @@ The viable region and the block's time measures over it, with seeds and ranges; 
 ## Checks to run
 `check_agent_docs.py`; `build_lane_plan.py --check`; the driver's tests.
 
+## Reporting requirements (OA-20261218-05 and -07, guru 2026-12-19)
+- **Three layers, shown separately, then overlapped:** financial feasibility (refund promise, breach against the chosen rho); distributional incidence (share of individuals and of households who are net beneficiaries, the size of gains, the materiality sweep); durability (the four time measures at reference lines 30, 40 and 50%, none called a validated tipping point). The envelope is where the layers overlap; it is not a selected optimum.
+- **Name:** a financial-beneficiary block, not a voting bloc and not a measure of consent.
+- **Household beside individual:** keep the household result visible beside the individual one; if they differ, say why.
+- **Path aggregation and censoring:** say how paths are aggregated (mean across paths, median path, pooled person-years are different questions); mark never-reached and never-sustained paths explicitly, never drop them; H = 300 on the planned cells; refunds counted and floored (443c G12) side by side.
+- **Counterfactual:** state it: each person's WDT bill against the relief from the retired share, on the same incidence basis; retained shares of the last three taxes cancel in the increment unless the model changes them; say how death settlement, refunds and the heir's bill enter.
+- **R:** report separately from the core block. Name the four response types the hypothesis can be (lower take-up or eligibility as disposable income rises; lower need through earnings or savings; support that does not respond; offsetting take-up elsewhere). The EITC and in-work-benefit literature (OA-20261218-07) is the starting precedent and does not validate the size; the Finnish experiment shows a small response is possible.
+
 ## Out of scope
 The council's legitimacy rule; a paper headline; spouse transfers and defined-benefit schemes; political and practical implementation.
 
