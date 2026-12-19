@@ -8,9 +8,10 @@ on:
     inputs:
       by: {description: 'Role tag shown in the run name', default: 'code'}
       smoke: {description: 'The dry run only', type: boolean, default: false}
+      arm: {description: 'core (the funding and block grids) or rfund (the R arm on its own 96-cell grid, 444c Q8; labelled the behavioural-feedback hypothesis OA-20261218-06)', default: 'core'}
       rets: {description: 'Fund return(s) for the funding parts, comma separated (stage 1 was 4.74; stage 2 is 3.5 and 5.5, one run each). The block parts run only at 4.74: its walks are shared across the returns.', default: '4.74'}
 concurrency:
-  group: study-444c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') || contains(github.event.head_commit.message, '[dry]') }}-${{ inputs.rets }}
+  group: study-444c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') || contains(github.event.head_commit.message, '[dry]') }}-${{ inputs.rets }}-${{ inputs.arm }}
   cancel-in-progress: false          # a cancel would lose the run
 jobs:
   solve:
@@ -56,6 +57,7 @@ jobs:
       timeout: 30
   part:
     needs: check
+    if: ${{ (inputs.arm || 'core') == 'core' }}
     strategy:
       fail-fast: false
       matrix:
@@ -82,7 +84,7 @@ jobs:
       timeout: 300
   part_block:
     needs: check
-    if: ${{ (inputs.rets || '4.74') == '4.74' }}
+    if: ${{ (inputs.arm || 'core') == 'core' && (inputs.rets || '4.74') == '4.74' }}
     strategy:
       fail-fast: false
       matrix:
@@ -95,9 +97,24 @@ jobs:
       out_dir: out
       artifact: beneficiary-envelope-block-${{ matrix.part }}
       timeout: 300
+  part_r:
+    needs: check
+    if: ${{ inputs.arm == 'rfund' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 444c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/beneficiary-envelope/sweep.py --kind rfund --part ${{ matrix.part }} --parts 6 --rets 4.74 --workers {nproc} --out out
+      out_dir: out
+      artifact: beneficiary-envelope-rfund-${{ matrix.part }}
+      timeout: 300
   merge:
-    needs: [part, part_block]
-    if: ${{ !cancelled() && needs.part.result == 'success' && contains(fromJSON('["success","skipped"]'), needs.part_block.result) }}
+    needs: [part, part_block, part_r]
+    if: ${{ !cancelled() && !contains(needs.*.result, 'failure') }}
     uses: ./.github/workflows/study-reusable.yml
     with:
       brief: 444c
