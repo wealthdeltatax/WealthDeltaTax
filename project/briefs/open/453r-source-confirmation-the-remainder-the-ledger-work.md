@@ -1,8 +1,8 @@
 # 453: Source confirmation, the remainder (2 of 3): the ledger work an agent can finish
 
-- **Status:** hold; assigned to agent 5 (the guru's choice 2026-12-19, the author may swap); starts when 416r merges
+- **Status:** ready; assigned to agent 5 (the guru's choice 2026-12-19, the author may swap); 416r merged 2026-12-19; steps 1 to 5 now, step 6 after 452r
 - **Agent:** 5
-- **Needs:** 416r
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-19
@@ -18,8 +18,9 @@ Finish the ledger and the checks that need no author judgement, with agent 5's m
 3. **Judgement rows (about 59 web rows where the register says "judgement (J)" and the reader found nothing or the value is derived from other figures):** close each as `judgement` with the register's own note (if the ledger has no such status, add one with the rule: a judgement row is not an error and is never counted verified). List them for the author in one table.
 4. **Derived values (124 mismatch rows plus the 63 not-checked with the same remark):** for each, find the source cells and the operation that give the register value and record the recipe in the ledger; recompute it. A recipe that reproduces the value closes the row as `derived-verified`; one that does not stays open and goes to 454r.
 5. **Extend 394c's ranking** (`model-specs/parameter-provenance-ranking.csv`) to the 138 mismatched register inputs, by how much the results depend on each (the count of runs and lever tests that read it), so the author rules on the most-used first.
-6. **After 452r reports:** run the note checker on R10 and B08, score the traps, re-read a seeded 10%, update the ledger, and write the final count (hashed, reader, derived-verified, judgement, mismatch, open).
-7. Papers (72 mismatch, 45 not checked) stay listed only.
+6. **The R06 correction:** the row `REG-I-M5q-S29` (OA-20261219-31, found, £260bn, equal to the register) is in `reader-results/R06.csv` on main; run the note checker on it and update its ledger row.
+7. **After 452r reports:** run the note checker on R10 and B08, score the traps, re-read a seeded 10%, update the ledger, and write the final count (hashed, reader, derived-verified, judgement, mismatch, open).
+8. Papers (72 mismatch, 45 not checked) stay listed only.
 
 ## Done when
 The ledger has no row not-checked that an agent could have checked; each remaining open row has a reason; the final count is in `results/416r-source-check/` (updated report); the ranking covers the mismatches.

@@ -13,8 +13,8 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 2 | 446c (Assessment windows) | 418c |
 | Agent 3 | 417c (The spirit of the WDT in the author's plai…) |  |
 | Agent 4 | 450c (The fund cap that follows the residual rep…) |  |
-| Agent 5 | 416r (Source confirmation) | 453r |
-| Agent 6 | 448c (The nine taxes one by one) | 442c, then 438c |
+| Agent 5 | 453r (Source confirmation, the remainder) |  |
+| Agent 6 | 442c (Run 11) | 438c |
 | OpenAI agent (notes only) | 447r (Source confirmation, the reading batches) | 452r |
 <!-- agents:end -->
 
@@ -26,6 +26,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-19: 416r (PR 263) and 448c (PR 261) merged and retired; the remainder of 416r is 452r, 453r, 454r (held); 442c now needs 450c only.
 - 2026-12-19: the remainder of 416r is three held briefs: 452r (OpenAI re-reads about 25 register rows, 21 bibliography entries, and tries the CalPERS and Ofgem sources), 453r (agent 5: the held-file rows, judgement closure, derived-value recipes, the ranking), 454r (the author's rulings on 32 mismatches and the bibliography fixes, last). 450c S2 starts (agent 4).
 - 2026-12-19: 417c and 418c moved after run 11 (separate validation); 450c briefed (the fund cap that follows the residual gap, agent 4; run 11 waits for its verdict); 451c written (rename the results folders to start with the brief number); the rule is in force for new folders.
 - 2026-12-19: 449c merged (PR 262) and retired: the I1 check tolerance now allows for the rounding of huge units; the 54 failed cell-seeds re-run clean. OpenAI notes -23 to -30 indexed; 442c gained the evidence-integration register and reporting items R1 and R2.

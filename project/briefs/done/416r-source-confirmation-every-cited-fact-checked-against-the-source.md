@@ -1,6 +1,6 @@
 # 416: Source confirmation: every cited fact checked against its source, and failures made obvious
 
-- **Status:** underway; agent 5; S1 and S2 pushed on `research/416-source-check` (started at the author's word before 437w merged; 437w merged 2026-12-19, so the Needs line is clear); S3 waits on the web evidence: 166 web register rows and 177 bibliography entries are read by the OpenAI agent under 447r (new status `verified-by-reader`, below); the 131 held-file rows are agent 5's mechanical check
+- **Status:** done; PR 263 merged and retired 2026-12-19
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 4
