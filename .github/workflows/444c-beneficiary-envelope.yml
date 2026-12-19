@@ -8,8 +8,9 @@ on:
     inputs:
       by: {description: 'Role tag shown in the run name', default: 'code'}
       smoke: {description: 'The dry run only', type: boolean, default: false}
+      rets: {description: 'Fund return(s) for the funding parts, comma separated (stage 1 was 4.74; stage 2 is 3.5 and 5.5, one run each). The block parts run only at 4.74: its walks are shared across the returns.', default: '4.74'}
 concurrency:
-  group: study-444c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') || contains(github.event.head_commit.message, '[dry]') }}
+  group: study-444c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') || contains(github.event.head_commit.message, '[dry]') }}-${{ inputs.rets }}
   cancel-in-progress: false          # a cancel would lose the run
 jobs:
   solve:
@@ -71,25 +72,37 @@ jobs:
           - {kind: fund, part: 9, parts: 12}
           - {kind: fund, part: 10, parts: 12}
           - {kind: fund, part: 11, parts: 12}
-          - {kind: block, part: 0, parts: 4}
-          - {kind: block, part: 1, parts: 4}
-          - {kind: block, part: 2, parts: 4}
-          - {kind: block, part: 3, parts: 4}
     uses: ./.github/workflows/study-reusable.yml
     with:
       brief: 444c
       role: ${{ inputs.by || 'code' }}
-      driver: results/beneficiary-envelope/sweep.py --kind ${{ matrix.kind }} --part ${{ matrix.part }} --parts ${{ matrix.parts }} --rets 4.74 --workers {nproc} --out out
+      driver: results/beneficiary-envelope/sweep.py --kind ${{ matrix.kind }} --part ${{ matrix.part }} --parts ${{ matrix.parts }} --rets ${{ inputs.rets || '4.74' }} --workers {nproc} --out out
       out_dir: out
       artifact: beneficiary-envelope-${{ matrix.kind }}-${{ matrix.part }}
       timeout: 300
-  merge:
-    needs: part
+  part_block:
+    needs: check
+    if: ${{ (inputs.rets || '4.74') == '4.74' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
     uses: ./.github/workflows/study-reusable.yml
     with:
       brief: 444c
       role: ${{ inputs.by || 'code' }}
-      driver: results/beneficiary-envelope/sweep.py --merge fetched --rets 4.74 --out out
+      driver: results/beneficiary-envelope/sweep.py --kind block --part ${{ matrix.part }} --parts 4 --rets 4.74 --workers {nproc} --out out
+      out_dir: out
+      artifact: beneficiary-envelope-block-${{ matrix.part }}
+      timeout: 300
+  merge:
+    needs: [part, part_block]
+    if: ${{ !cancelled() && needs.part.result == 'success' && contains(fromJSON('["success","skipped"]'), needs.part_block.result) }}
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 444c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/beneficiary-envelope/sweep.py --merge fetched --rets ${{ inputs.rets || '4.74' }} --out out
       out_dir: out
       artifact: beneficiary-envelope-results
       fetch_pattern: beneficiary-envelope-*-*
