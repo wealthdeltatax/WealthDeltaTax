@@ -1,6 +1,6 @@
 # 455: Source confirmation, the second round: the reader's re-reads and the corrected entries
 
-- **Status:** ready; OpenAI first (R11, B09), then agent 5 (the checks and the table of proposed corrections); the author's rulings stay in 454r
+- **Status:** review; the reader pushed R11, B09 and two corrections on 2026-12-20 (OA-20261220-01 to -04, on main); agent 5 is next (part 2) (the checks and the table of proposed corrections); the author's rulings stay in 454r
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 2
