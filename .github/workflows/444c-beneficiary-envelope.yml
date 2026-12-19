@@ -1,0 +1,154 @@
+# 444c S2: the beneficiary envelope sweep (results/beneficiary-envelope/). A study run, not a check: [dry] in the head commit message of a push to the branch runs the solve, the timing and the smoke checks only; [run] runs the checks and then, if they pass, the parts and the merge. Or dispatch.
+name: 444c beneficiary envelope
+run-name: 444c ${{ inputs.by || 'code' }} beneficiary envelope ${{ (inputs.smoke || contains(github.event.head_commit.message, '[dry]')) && 'dry' || 'run' }}
+on:
+  push:
+    branches: ['code/444*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      smoke: {description: 'The dry run only', type: boolean, default: false}
+      arm: {description: 'core (the funding and block grids), s2 (S4: ONS pairing, threshold sigma, H = 300 on the stage 2 cells), ownb (S4: situation b solved on its own receipts) or rfund (the R arm on its own 96-cell grid, 444c Q8; labelled the behavioural-feedback hypothesis OA-20261218-06)', default: 'core'}
+      rets: {description: 'Fund return(s) for the funding parts, comma separated (stage 1 was 4.74; stage 2 is 3.5 and 5.5, one run each). The block parts run only at 4.74: its walks are shared across the returns.', default: '4.74'}
+concurrency:
+  group: study-444c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') || contains(github.event.head_commit.message, '[dry]') }}-${{ inputs.rets }}-${{ inputs.arm }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  solve:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[dry]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 444c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/beneficiary-envelope/sweep.py --solve --out out
+      out_dir: out
+      artifact: beneficiary-envelope-solve
+      timeout: 60
+      print: solve.json
+  time:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[dry]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 444c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/beneficiary-envelope/sweep.py --time --out out
+      out_dir: out
+      artifact: beneficiary-envelope-time
+      timeout: 60
+  smoke:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[dry]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 444c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/beneficiary-envelope/sweep.py --check --smoke --out out
+      out_dir: out
+      artifact: beneficiary-envelope-smoke
+      timeout: 30
+  check:
+    if: (github.event_name == 'workflow_dispatch' && !inputs.smoke) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[run]'))
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 444c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/beneficiary-envelope/sweep.py --check --out out
+      out_dir: out
+      artifact: beneficiary-envelope-check
+      timeout: 30
+  part:
+    needs: check
+    if: ${{ (inputs.arm || 'core') == 'core' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {kind: fund, part: 0, parts: 12}
+          - {kind: fund, part: 1, parts: 12}
+          - {kind: fund, part: 2, parts: 12}
+          - {kind: fund, part: 3, parts: 12}
+          - {kind: fund, part: 4, parts: 12}
+          - {kind: fund, part: 5, parts: 12}
+          - {kind: fund, part: 6, parts: 12}
+          - {kind: fund, part: 7, parts: 12}
+          - {kind: fund, part: 8, parts: 12}
+          - {kind: fund, part: 9, parts: 12}
+          - {kind: fund, part: 10, parts: 12}
+          - {kind: fund, part: 11, parts: 12}
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 444c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/beneficiary-envelope/sweep.py --kind ${{ matrix.kind }} --part ${{ matrix.part }} --parts ${{ matrix.parts }} --rets ${{ inputs.rets || '4.74' }} --workers {nproc} --out out
+      out_dir: out
+      artifact: beneficiary-envelope-${{ matrix.kind }}-${{ matrix.part }}
+      timeout: 300
+  part_block:
+    needs: check
+    if: ${{ (inputs.arm || 'core') == 'core' && (inputs.rets || '4.74') == '4.74' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 444c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/beneficiary-envelope/sweep.py --kind block --part ${{ matrix.part }} --parts 4 --rets 4.74 --workers {nproc} --out out
+      out_dir: out
+      artifact: beneficiary-envelope-block-${{ matrix.part }}
+      timeout: 300
+  part_r:
+    needs: check
+    if: ${{ inputs.arm == 'rfund' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 444c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/beneficiary-envelope/sweep.py --kind rfund --part ${{ matrix.part }} --parts 6 --rets 4.74 --workers {nproc} --out out
+      out_dir: out
+      artifact: beneficiary-envelope-rfund-${{ matrix.part }}
+      timeout: 300
+  part_s2:
+    needs: check
+    if: ${{ inputs.arm == 's2' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 444c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/beneficiary-envelope/sweep.py --s2 --part ${{ matrix.part }} --parts 4 --out out
+      out_dir: out
+      artifact: beneficiary-envelope-s2-${{ matrix.part }}
+      timeout: 300
+  ownb:
+    needs: check
+    if: ${{ inputs.arm == 'ownb' }}
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 444c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/beneficiary-envelope/sweep.py --ownb --out out
+      out_dir: out
+      artifact: beneficiary-envelope-ownb
+      timeout: 120
+  merge:
+    needs: [part, part_block, part_r, part_s2]
+    if: ${{ !cancelled() && !contains(needs.*.result, 'failure') && inputs.arm != 'ownb' && ((github.event_name == 'workflow_dispatch' && !inputs.smoke) || contains(github.event.head_commit.message, '[run]')) }}
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 444c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/beneficiary-envelope/sweep.py --merge fetched --rets ${{ inputs.rets || '4.74' }} --out out
+      out_dir: out
+      artifact: beneficiary-envelope-results
+      fetch_pattern: beneficiary-envelope-*-*
+      timeout: 30
+      print: meta.json
+      print_max_kb: 4000
