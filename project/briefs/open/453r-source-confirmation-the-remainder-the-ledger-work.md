@@ -1,0 +1,28 @@
+# 453: Source confirmation, the remainder (2 of 3): the ledger work an agent can finish
+
+- **Status:** hold; assigned to agent 5 (the guru's choice 2026-12-19, the author may swap); starts when 416r merges
+- **Agent:** 5
+- **Needs:** 416r
+- **Length:** 3
+- **Asks:** none
+- **Author/date:** K. Ogata with the guru, 2026-12-19
+- **Depends on:** 416r; 452r (for the last step)
+- **Read:** `results/416r-source-check/report.md` and its CSVs; `research/source-check/ledger.csv`; `research/source-check/bib-differences.md`; `project/inbox/reader-results/`; `project/agents/agent-research.md`
+
+## Goal
+Finish the ledger and the checks that need no author judgement, with agent 5's method (stored files, hashes, never a reader's quote promoted).
+
+## Steps
+1. **Held-file rows not checked (63):** 26 data-file, 23 local-file, 11 pack-file (one source, the manifest). Check each mechanically; those with no number to find (null central value, not a plain number: about 10) are closed with that reason.
+2. **Not-found in a held file** (I-T1d ST1, ST2, ST4; I-T6l ST6; I-W3b SW2; I-H4b ST1): decide whether the figure is absent from the held file or the checker missed it; report each with the page or cell searched.
+3. **Judgement rows (about 59 web rows where the register says "judgement (J)" and the reader found nothing or the value is derived from other figures):** close each as `judgement` with the register's own note (if the ledger has no such status, add one with the rule: a judgement row is not an error and is never counted verified). List them for the author in one table.
+4. **Derived values (124 mismatch rows plus the 63 not-checked with the same remark):** for each, find the source cells and the operation that give the register value and record the recipe in the ledger; recompute it. A recipe that reproduces the value closes the row as `derived-verified`; one that does not stays open and goes to 454r.
+5. **Extend 394c's ranking** (`model-specs/parameter-provenance-ranking.csv`) to the 138 mismatched register inputs, by how much the results depend on each (the count of runs and lever tests that read it), so the author rules on the most-used first.
+6. **After 452r reports:** run the note checker on R10 and B08, score the traps, re-read a seeded 10%, update the ledger, and write the final count (hashed, reader, derived-verified, judgement, mismatch, open).
+7. Papers (72 mismatch, 45 not checked) stay listed only.
+
+## Done when
+The ledger has no row not-checked that an agent could have checked; each remaining open row has a reason; the final count is in `results/416r-source-check/` (updated report); the ranking covers the mismatches.
+
+## Out of scope
+Ruling on a mismatch, editing the register, the bibliography or a paper (454r); opening web pages (452r).

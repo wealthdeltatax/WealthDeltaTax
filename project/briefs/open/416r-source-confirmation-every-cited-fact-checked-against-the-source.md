@@ -9,7 +9,7 @@
 - **Depends on:** 395r; 394c; 402r
 - **Read:** `model-specs/parameter-provenance.md` and the curated and sourceless csv; `model-specs/source-map.md`; `literature/` (the bib and internal.json) and `project/agents/agent-research.md`; `project/inbox/index.md`; the guru's `reference/guru/` notes on checking numbers
 
-> **Remainder (author, 2026-12-19):** what 416r leaves (unreachable, missing and not-checked rows, the judged mismatches, the bibliography fixes, the rules) is brief 452r, held; 416r retires when PR 263 merges.
+> **Remainder (author, 2026-12-19):** what 416r leaves (unreachable, missing and not-checked rows, the judged mismatches, the bibliography fixes, the rules) is three held briefs: 452r (the OpenAI reader's re-reads), 453r (agent 5's ledger work) and 454r (the author's rulings, last); 416r retires when PR 263 merges.
 
 ## Goal
 AI agents hallucinate facts and sometimes cite sources they did not read. Before the papers are written, check that every fact the project rests on is really in the source it cites, and make any failure, and any check that could not be done, clear and obvious. Also leave rules and tools that make the same failures hard to repeat.
