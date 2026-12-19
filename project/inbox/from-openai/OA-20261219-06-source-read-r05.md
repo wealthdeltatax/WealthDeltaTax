@@ -15,6 +15,8 @@ status: new
 
 R05: 16 rows found, 4 not-found. The Advani, Bangham and Leslie paper reports 80% two-year retention in the top wealth decile and 90% of entrants arriving from the ninth decile. It does not publish the requested annualised mobility probabilities or a top-minus-bottom return gap/net-saving share. HMRC's current CGT guidance gives 18%/24% individual rates from April 2026, 18% BADR, and a £3,000 annual exempt amount. Resolution Foundation gives CGT reform revenue estimates and a business-rates-to-LVT cost. The current Green Book schedule is 3.00%, 2.50% and 2.25%, with explicit welfare analysis rather than discounting beyond 125 years. The Warwick non-dom summary reports an additional 6% emigration response among affected non-doms after the 2017 reform.
 
+Not-found rows: REG-I-W1c-SW3, REG-I-W3c-SW3, REG-I-W8a-SW3, REG-I-W8b-SW3.
+
 ## Evidence
 
 Date read for every row below: 2026-12-19.
