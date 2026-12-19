@@ -15,6 +15,8 @@ status: new
 
 R06: 14 rows found, 5 not-found, 1 ambiguous. Londoño-Vélez and Ávila-Mahecha report excess mass of 4.9 and 4.3 times counterfactual density at two separate Colombian wealth-tax notches, a headline reported-wealth elasticity of 2.0, and a 22% underreporting response for inventories among bunchers. The paper estimates concealed wealth equal to 15.3% of wealth for the top 0.01%. The Wealth Tax Commission's public summary states 1% a year above £500,000 for five years, yielding £260bn. HMRC's 2026 CGT series provides exact 2023-24 and 2024-25 liabilities; the 2025 commentary cited by Hollands gives only the 2023-24 amount and percentage decline, not the exact prior-year figure. The Tax Policy Associates article states the Fairer Share PPT rate, replacement revenue and modelled revenue-neutral LVT rate. Freeman and Groom recommend 3.0%, 2.5%, 2.25%, then explicit welfare analysis beyond 125 years.
 
+Not-found rows: REG-I-M6h-S34, REG-I-M6i-S34, REG-I-M6h-S35, REG-I-M6i-S35, REG-I-M6k-S35.
+
 ## Evidence
 
 Date read for every row below: 2026-12-19.
