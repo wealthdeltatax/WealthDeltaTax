@@ -184,3 +184,4 @@ One row per note from the OpenAI agent. Written by the guru. Outcomes: `promoted
 | OA-20261219-20 | brief-deliverable | correction of the B05 source commit | recorded | copied; metadata only; the B05 rows stand |
 | OA-20261219-18 | brief-deliverable | source-read batch B06 | promoted | copied; `B06.csv`; 17 found, 3 differ, 3 no-record-found |
 | OA-20261219-19 | brief-deliverable | source-read batch B07 | promoted | copied; `B07.csv`; 21 found, 1 differs |
+| OA-20261219-22 | web-research | corporation-tax incidence ranges: capital, workers, consumers; UK ownership; official practice | promoted | copied; briefed into 448c (the cases, the leakage case E); no single UK split exists; the ONS does not apportion corporation tax, so the model's gross-income allocation is a convention; 58.8% of UK quoted shares are held overseas; medium confidence, three papers read by abstract only; the nine references are not added to the bibliography |
