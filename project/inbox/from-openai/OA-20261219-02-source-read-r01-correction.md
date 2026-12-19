@@ -15,6 +15,8 @@ status: new
 
 R01: 15 rows found; 5 not-found. This note supersedes OA-20261219-01 because the VAT figure in REG-I-H4c-SH1 is corrected to the VAT component (3.6%), rather than the total-indirect-tax figure (7.5%). The Civitas report prints the tax amounts and tax-to-gross-income percentages for all five quintiles, but it does not print four of the five gross-income amounts as requested, nor does it state the VAT-to-household-wealth ratio. The Tax Justice UK posts state a 2% annual rate, a £10m threshold and £24bn annual revenue; the July post also states 20,000 payers.
 
+Not-found rows: REG-I-H3b-SH1, REG-I-H3c-SH1, REG-I-H3d-SH1, REG-I-H3e-SH1, REG-I-H4d-SH1.
+
 ## Evidence
 
 Date read for every row below: 2026-12-19.
