@@ -1,6 +1,6 @@
 # 443: The beneficiary envelope, part 1: the definition and the model update
 
-- **Status:** underway; S1 approved by the guru 2026-12-18 (rulings G1 to G11 below); S2 may start; agent 4
+- **Status:** done; PR 256 merged and retired 2026-12-19
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3

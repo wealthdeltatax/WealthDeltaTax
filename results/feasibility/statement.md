@@ -45,6 +45,5 @@ A fund of about 2.2 to 4.1 times GDP at year 100 (x 34 and 70, uncapped) has dir
 
 Behavioural responses are held at zero; return is a fixed bootstrap (JST 1870 to 2019, mean 4.74%) and does not fall with fund size (the size-dependent return is a stress, 413c) [C50]; the council's reaction is a fixed rule; valuation disputes, emigration, legal and international feasibility are outside; years past about 100 are extrapolation; the legacy-arm parts and the household arm differ; the block is provisional. Source: `model-specs/limitations.md`, `model-specs/assumptions-ledger.md`. **Council decisions remaining:** pace x, levy tranche, fund cap or gate and its tolerance, threshold indexation, lien netting (net default), and the acceptable zone of declaration error (the governing council's, per the author's 428c ruling).
 
-## 10. One disagreement open
-
-435c's report gives fund-free breach by year 100 as up to 2.6%; its S5 note says at most 1.2% in every cell. The cells give 1.10% with a fund and 2.63% fund-free. This statement uses 2.6%. Guru to say which sentence the papers carry (`consistency.md`).
+## 10. One disagreement, resolved (guru, 2026-12-19)
+435c's report gives fund-free breach by year 100 as up to 2.6%; its S5 note says at most 1.2%. The cells give 1.10% with a fund and 2.63% fund-free, and the S5 report already says the 1.2% is the largest mean over the three paces and 2.6% the largest single cell. **The papers and every later report carry: breach by year 100 at most 2.6% in any cell (at most 1.2% as the largest mean over paces; 1.1% with a fund).** Both readings are well under 5% and neither changes the claim that the rise with growth is a late-horizon event.

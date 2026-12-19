@@ -31,7 +31,4 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Cost: one failed run and a restart. Suggest: run the smallest case in a venv with the workflow's pins before a `[run]` commit.
 (Triaged 2026-12-17: both entries fixed in the template and moved to the archive; new entries go below.)
 
-### 2026-12-18 · 443c · code
-- Instruction: the brief's `Read:` line (443c)
-- Happened: it names the run 10 report and the 435c definitions file, which exist only on the unmerged branches `code/415c-run10-design` and `code/435-nine-reverse`, not on `main`.
-- Cost: a search of `results/` and `git ls-files`, then reading both through `git show`. Suggest: a `Read:` line says "on branch X" for a file that is not on `main`.
+(Triaged 2026-12-19: the 443c entry is fixed and moved to the archive; new entries go below.)

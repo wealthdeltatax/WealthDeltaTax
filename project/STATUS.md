@@ -11,8 +11,8 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 418c (What each brief instructed and reported do…) |  |
-| Agent 3 | 437w (The feasibility statement) | 434c, then 417c |
-| Agent 4 | 443c (The beneficiary envelope, part 1) | 444c |
+| Agent 3 | 417c (The spirit of the WDT in the author's plai…) | 434c |
+| Agent 4 | 444c (The beneficiary envelope, part 2) |  |
 | Agent 5 | 416r (Source confirmation) |  |
 | Agent 6 | 445c (Governing Council chambers) | 442c, then 438c |
 | OpenAI agent (notes only) | 439r (The coverage gaps) |  |
@@ -26,8 +26,10 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 443c (PR 256, 2026-12-19): the beneficiary-envelope model update: `retired_share`, the individual block and its four time measures, the threshold raise; refunds counted (G12). Register row and ledger N36 to N39 written.
+- 437w (PR 258, 2026-12-19): the feasibility statement and a 54-claim ledger: forgiving about failure, bounded by time; conditions on return and growth; breach by year 100 at most 2.6% in any cell.
 - 441c (PR 259, 2026-12-18): the death-phase count on the headline (run 50377739171, 6, 10, 15, 30 phases): the 10-phase cell reproduces run 10 to the digit; levels are stable at 10, 15 and 30 (6 is the outlier on breach: 1.3 against 0.7%); the year-by-year M1a swing in years 5 to 30 is a phase-count artefact (sd 6.5 points of GDP at 10 phases, 0.16 at 30), so quote means or windows; mean M1a falls 0.14 to 0.21 points from 10 to 30. No model change.
-- 435c (PR 252, 2026-12-18): what carries the nine: the fund carries it and its return decides; fund-free the WDT alone needs growth about 1 to 1.5 points over GDP by year 300; the breach that rises with growth is a late-horizon event (years 101 to 300), at most 1.2% by year 100.
+- 435c (PR 252, 2026-12-18): what carries the nine: the fund carries it and its return decides; fund-free the WDT alone needs growth about 1 to 1.5 points over GDP by year 300; the breach that rises with growth is a late-horizon event (years 101 to 300), at most 2.6% in any cell by year 100 (1.2% as the largest mean over paces).
 - 415c (PR 251, 2026-12-18): run 10, a provisional viability map: breach at most 1% under the proactive council at the default; the nine fail to complete in 22 to 39% of a paths without breach; pace above 100 not defined; two-phase council gives no faster six.
 - 440c (PR 255, 2026-12-18): the route split as a range: headlines move modestly across UK-anchored mixes (tax years 1 to 30 4.1 to 5.1% a; the nine's year 22 years at x 34; fund about 15%); breach under 0.1%; block 93 to 94%; register split unchanged.
 - 432c (2026-12-18): retired without a run, absorbed into 434c S5a.

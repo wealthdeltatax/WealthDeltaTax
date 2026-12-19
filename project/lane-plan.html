@@ -265,29 +265,28 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "418c (What each brief instructed and reported do…)" },
-    { id: "3", name: "Agent 3", note: "437w (The feasibility statement), then 434c, 417c" },
-    { id: "4", name: "Agent 4", note: "443c (The beneficiary envelope, part 1), then 444c" },
+    { id: "3", name: "Agent 3", note: "417c (The spirit of the WDT in the author's plai…), then 434c" },
+    { id: "4", name: "Agent 4", note: "444c (The beneficiary envelope, part 2)" },
     { id: "5", name: "Agent 5", note: "416r (Source confirmation)" },
     { id: "6", name: "Agent 6", note: "445c (Governing Council chambers), then 442c, 438c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "439r (The coverage gaps)" },
-    { id: "E", name: "You · decisions", note: "decisions for 439r" },
-    { id: "G", name: "Held", note: "" }
+    { id: "E", name: "You · decisions", note: "decisions for 439r, 446c" },
+    { id: "G", name: "Held", note: "446c (Assessment windows)" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-    { id: "416r", lane: "5", at: 0, len: 4, st: "hold", t: "Source confirmation: every cited fact checked against its source, and failures made obvious", needs: [{ id: "437w" }], why: "AI agents hallucinate facts and sometimes cite sources they did not read.", files: "research/source-check/ (new: ledger, scripts, snapshots, rep…" },
+    { id: "416r", lane: "5", at: 0, len: 4, st: "hold", t: "Source confirmation: every cited fact checked against its source, and failures made obvious", needs: [], why: "AI agents hallucinate facts and sometimes cite sources they did not read.", files: "research/source-check/ (new: ledger, scripts, snapshots, rep…" },
     { id: "417c", lane: "3", at: 0, len: 4, st: "hold", t: "The spirit of the WDT in the author's plain English, compared with the code", needs: [{ id: "416r" }], why: "Find where the code does not do what the author means.", files: "project/audit/spirit/ (new: statement, claims, comparison, f…" },
     { id: "418c", lane: "2", at: 0, len: 3, st: "hold", t: "What each brief instructed and reported done, against the code as it stands", needs: [{ id: "416r" }], why: "Over 390 briefs have changed the model, each written by one agent and built by another.", files: "project/audit/briefs/ (new: chain, one findings file per par…" },
     { id: "434c", lane: "3", at: 0, len: 4, st: "hold", t: "The majority block rebuilt on the household arm, with the rate cap lifted", needs: [{ id: "444c" }], why: "430c's block (85 to 100% of households pay less than now) is a cross-section on the legacy arm: no household hook, no pension lien, no death settlement, wealth and income independent.", files: "results/ldw-household/ (new: driver, report, tables, workflo…" },
-    { id: "437w", lane: "3", at: 0, len: 2, st: "ready", t: "The feasibility statement: run 10 and the studies brought together", needs: [], why: "Bring the results together as one statement the papers and the audits can rest on.", files: "results/feasibility/ (new: statement.md, claims-ledger.csv,…" },
-    { id: "438c", lane: "6", at: 0, len: 4, st: "hold", t: "The model of record: reference, freeze and extension guide", needs: [{ id: "437w" }, { id: "416r" }, { id: "417c" }, { id: "418c" }, { id: "442c" }], why: "The author wants a fully comprehensive model so future work can be built on it.", files: "model-specs/model-book.md (new); project/tools/ and a workfl…" },
+    { id: "438c", lane: "6", at: 0, len: 4, st: "hold", t: "The model of record: reference, freeze and extension guide", needs: [{ id: "416r" }, { id: "417c" }, { id: "418c" }, { id: "442c" }], why: "The author wants a fully comprehensive model so future work can be built on it.", files: "model-specs/model-book.md (new); project/tools/ and a workfl…" },
     { id: "439r", lane: "O", at: 0, len: 1, st: "review", t: "The coverage gaps: what the model does not yet measure", needs: [], why: "The author wants a fully comprehensive model.", files: "project/coverage-gaps.md (new); no code." },
     { id: "442c", lane: "6", at: 0, len: 4, st: "hold", t: "Run 11 (provisional): the confirmation run", needs: [{ id: "416r" }, { id: "417c" }, { id: "418c" }], why: "Run 10 maps conditional viability on the inputs as they stand.", files: "results/run11/ (new: driver, report, tables, workflow 442c r…" },
-    { id: "443c", lane: "4", at: 0, len: 3, st: "under", t: "The beneficiary envelope, part 1: the definition and the model update", needs: [], why: "Run 10 and 435c show a funding envelope almost everywhere: the WDT, the fund and a spending reduction can fund a retired share of the nine across paces, growth and fund returns.", files: "model/model_v3 (the household arm, the block output), result…" },
     { id: "444c", lane: "4", at: 0, len: 3, st: "under", t: "The beneficiary envelope, part 2: the sweep and the report", needs: [], why: "Map the space the author described: how much of the last three taxes the WDT can retire (rho) at what rate, while the funding is feasible, and how large and how durable the beneficiary block is across that space.", files: "results/beneficiary-envelope/ (driver, report, tables; workf…" },
-    { id: "445c", lane: "6", at: 0, len: 3, st: "under", t: "Governing Council chambers: the DR pool and the TP bond", needs: [], why: "Measure what the model can say about two Governing Council chambers from the household arm: who sits in the DR pool and how much of it benefits, and who the TP bond lets in and what it costs them.", files: "results/chambers/ (driver, report, tables; workflow 445c cha…" }
+    { id: "445c", lane: "6", at: 0, len: 3, st: "under", t: "Governing Council chambers: the DR pool and the TP bond", needs: [], why: "Measure what the model can say about two Governing Council chambers from the household arm: who sits in the DR pool and how much of it benefits, and who the TP bond lets in and what it costs them.", files: "results/chambers/ (driver, report, tables; workflow 445c cha…" },
+    { id: "446c", lane: "G", at: 0, len: 4, st: "unassigned", t: "Assessment windows: the refund-liquidity and reserve study", needs: [], why: "Find out whether taxpayer-elected assessment windows (1, 2, 3, 5 or 7 years) lower the refund liquidity the fund must hold and the breach of the refund promise, or only move the same cash to a later date.", files: "model/model_v3/ (the lever, S2; budgets in model-specs/archi…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -417,7 +416,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "skills", "t": "Re-upload the five role skills to your claude.ai account", "tag": "now", "when": "Before the next agent session that loads a role skill", "why": "The account copies of the role skills name guide paths that no longer exist (seen with `wdt-code` and `wdt-guru`). The repo copies are correct.", "steps": ["Upload the five `project/skills/*.skill` files (rebuilt 2026-12-05, brief 275c: stubs now 7 lines) to your claude.ai account, replacing the old copies"], "qs": []},
     {"id": "branches", "t": "Delete the old remote branches", "tag": "now", "when": "Housekeeping; the guru never deletes remote branches", "why": "Merged and abandoned `brief/*` branches clutter the repository. Only you delete remote branches.", "steps": ["`git fetch --prune origin`", "`git branch -r --merged origin/main` lists the merged ones", "Delete those on GitHub (Branches page) or `git push origin --delete <name>`; keep `inbox/openai` and any branch of a brief that is not yet merged"], "qs": []},
     {"id": "tag", "t": "Tag the legacy models", "tag": "later", "when": "Any time", "why": "Mark the last commit with the legacy models before the clean-up as `legacy-models-2026-11`.", "steps": ["`git tag legacy-models-2026-11 <commit>` then `git push origin legacy-models-2026-11`"], "qs": []},
-    {"id": "439r", "t": "439r: The coverage gaps", "tag": "decision", "when": "Needed for 439r", "why": "The author wants a fully comprehensive model.", "steps": [], "qs": ["the author's rulings on the list (one answer per item)"], "bar": "439r"}
+    {"id": "439r", "t": "439r: The coverage gaps", "tag": "decision", "when": "Needed for 439r", "why": "The author wants a fully comprehensive model.", "steps": [], "qs": ["the author's rulings on the list (one answer per item)"], "bar": "439r"},
+    {"id": "446c", "t": "446c: Assessment windows", "tag": "decision", "when": "Needed for 446c", "why": "Find out whether taxpayer-elected assessment windows (1, 2, 3, 5 or 7 years) lower the refund liquidity the fund must hold and the breach of the refund promise, or only move the same cash to a later date.", "steps": [], "qs": ["the author: wanted at all, and which agent"], "bar": "446c"}
   // todo:end
   ];
   var TODO_BY_ID = {}, TODO_BY_BAR = {};

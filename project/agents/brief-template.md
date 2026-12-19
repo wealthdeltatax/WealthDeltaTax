@@ -16,7 +16,7 @@ The header lines are read by `project/tools/build_lane_plan.py`, which generates
 - **Asks:** <optional: decisions needed from the author, separated by semicolons; "none" or empty shows no card; delete when answered>
 - **Author/date:** <author> with the guru, <YYYY-MM-DD>
 - **Depends on:** <brief numbers, or none>
-- **Read:** <exact files and overview sections; nothing else need be opened>
+- **Read:** <exact files and overview sections; nothing else need be opened; a file that is not on `main` is named with its branch, for example `x.md` on `code/NNN-name`>
 
 ## Goal
 What the user gets, and why. One or two sentences.
