@@ -1,6 +1,6 @@
 # 444: The beneficiary envelope, part 2: the sweep and the report
 
-- **Status:** underway; agent 4; S1, S2 and S3 done (report `results/beneficiary-envelope/report.md` on `code/444c-beneficiary-envelope`, read by the guru 2026-12-19); S4 rulings below: stage 2 sensitivities, the b-own-scale test, the 54 `I1` failures; then the PR
+- **Status:** done; PR 260 merged and retired 2026-12-19
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3
