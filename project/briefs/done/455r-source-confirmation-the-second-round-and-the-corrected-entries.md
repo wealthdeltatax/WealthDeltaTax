@@ -1,6 +1,6 @@
 # 455: Source confirmation, the second round: the reader's re-reads and the corrected entries
 
-- **Status:** underway; part 2 pushed on `research/455-second-round` (no PR yet); the guru's rulings below (2026-12-20); agent 5 applies them, writes the ledger, opens the PR
+- **Status:** done; PR 266 merged and retired 2026-12-20
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 2

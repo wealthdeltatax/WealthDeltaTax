@@ -39,6 +39,9 @@ Final ledger count (990 rows): hashed 323; reader 204 (apart); derived-verified 
 - **B09:** HM Treasury 2023 still unreachable; OECD 2025 and Avi-Yonah and Mazzoni 2019 not found; O'Sullivan 1998 unreachable (its DOI is repeated only in the project's own listing).
 - **R11 register rows:** 13 found, 11 not-found, 9 unreachable or not opened, 2 ambiguous; HMRC's inheritance tax source splits both requested ranges into separate bands (not combined). Details after agent 5's check.
 
+## Where 455r left it (merged 2026-12-20, PR 266)
+Final ledger count (990 rows): hashed 323; reader 205; derived-verified 98; judgement 78; mismatch 197; unreachable 6; not found 13; open 70. The corrections table (`bib-corrections-455r.md`, nine entries: Hasen2017 a doubtful fit, Shaviro2021 does not fit, Gangl2015b is the held Gangl2015a) and the group E table (`group-e-455r.md`) are in `results/416r-source-check/`. What the author must rule or supply beyond the lists above: the OECD 2025 candidate (two reads differ on authors and date); group E rows T1b, T7e, T7f (the cited pages: Deloitte, GOV.UK CGT rates, CAGE 40), H3f (two bases mixed), D11d-S41 (no source), T6k's low (34,575 unread); the rows the reader could not open (Onward M8e, CAGE 40 T5c and T5d, the Deloitte PDF T1a-ST1, T1e-ST1, T1d-ST1, H4b, the ONS workbook H7a to H7d, the Ofgem workbook: an attached file settles each); the HMRC inheritance tax bands (M6e, M6g: separate bands that the register's single range does not match); D4g-S12 (a unit difference). No further reader round is planned; if you attach files or want one more pass, say so.
+
 ## What the guru does (not the author)
 The ten rules into `project/agents/agent-research.md` (the 416r report, section 7) and the SN3 source text regenerated from the register; recorded in `decisions.md`.
 
