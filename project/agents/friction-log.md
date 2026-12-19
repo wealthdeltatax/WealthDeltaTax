@@ -31,4 +31,8 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Cost: one failed run and a restart. Suggest: run the smallest case in a venv with the workflow's pins before a `[run]` commit.
 (Triaged 2026-12-17: both entries fixed in the template and moved to the archive; new entries go below.)
 
+### 2026-12-19 · 445c · code
+- Instruction: `agent-code.md`, reading a finished run (decode_read.py on the job log)
+- Happened: the run's artifact (rows.csv.gz, records.npz, 15 MB) cannot be downloaded from the agent shell (the artifact host is not on the allowlist), so only what `print:` puts in the log can be read; the first full run printed too few tables and a second run was needed.
+- Cost: one extra 2-minute run. Suggest: say in the guide that every table the report needs must be in `print:` (size limit 400 KB), since the artifact is not readable from the shell.
 (Triaged 2026-12-19: the 443c entry is fixed and moved to the archive; new entries go below.)
