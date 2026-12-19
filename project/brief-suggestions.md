@@ -572,3 +572,15 @@ Entry format, newest at the bottom:
 - **Mechanism.** A scalar on each tax's incidence first; then a threshold raise (for example the income tax allowance) for the lines where distribution data are held: it gives a flat gain, removes the lowest earners and is more progressive. This needs a **model update**: a retired-fraction input on the household arm, a within-band income distribution (the model has band means; the joint income-wealth data is quintile only), threshold mechanics, a materiality cut and benefit size (a tiny rho gives a huge block of trivial benefit).
 - Suggested lane: c, two briefs (the model update, then the sweep and report), after run 10 and the 435c trace; agent 4 owns 434c S5 and could take the sweep.
 - Status: briefed as 443c (definition and model update) and 444c (sweep and report), 2026-12-18
+
+
+### Assessment windows as a shock absorber for refund liquidity (OpenAI, 2026-12-18; OA-20261218-10)
+- Found by: OpenAI note, read from the old papers (VAL section 3.1 to 3.2 and 4.4, the glossary)
+- Note, not a brief. **Model status:** the model has no assessment-window mechanism; every run is annual. The question: do the elected windows (1, 2, 3, 5, 7 years) cut refund-liquidity stress and the reserve the fund needs? Netting inside a window removes offsetting gains and losses; a mix of windows staggers settlement. Against it: longer windows also delay receipts; adverse selection into windows; correlated falls are not removed, only delayed; Route D is excluded from ordinary windows.
+- What a study would report (from the note): cash refunds due by year; total accrued but unpaid refund liability (a real solvency measure, not fewer refunds paid); delayed receipts; reserve minimum and peak need; breaches and their duration; premium income; the mix of elections. Needs the premium equations (VAL.A section E: the old papers are read for the equations only, not updated).
+- Fit: the 443c block and the window mechanics share the "three-year smoothed bill" idea; a window study would come after the envelope map. Author decides whether it is wanted.
+- Suggested lane: c (after 444c); Status: briefed as 446c (unassigned), 2026-12-19
+
+### A systematic novelty review (OpenAI, 2026-12-18; OA-20261218-07)
+- Note, not a brief. The preliminary scan says: do not claim the mechanisms are new; the integrated, long-horizon framework with an explicit beneficiary measure may be distinctive; priority is not established. A systematic review (dynamic tax-reform coalitions, political-support microsimulation, beneficiary incidence over time, self-financing tax cuts, transfer offsets, sovereign wealth fund political sustainability) would be a research brief for the OpenAI agent. Status: open; not commissioned.
+

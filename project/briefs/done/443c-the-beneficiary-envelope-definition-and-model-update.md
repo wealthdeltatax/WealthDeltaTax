@@ -1,6 +1,6 @@
 # 443: The beneficiary envelope, part 1: the definition and the model update
 
-- **Status:** underway; S1 approved by the guru 2026-12-18 (rulings G1 to G11 below); S2 may start; agent 4
+- **Status:** done; PR 256 merged and retired 2026-12-19
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3
@@ -58,6 +58,10 @@ The sweep and report (444c); the council's legitimacy rule; the chamber measures
 - **G10 (budgets):** the guru has raised `core/replacement.py` to 400 and `core/burden.py` to 470 in `architecture.md` (main). Do the work in those files; no new module.
 - **Open questions 2 and 3 (the author's):** 2, the HMRC table: proceed on option 3 now; if the author attaches the table, swap it in. 3, the horizon: **H = 100 for the block** as the brief's runs; run the time measures at H = 300 for three cells to show what censoring hides; 444c decides the sweep's horizon from the cost note.
 - **Note:** `results/run10/` is on `main` now (PR 251 merged); `results/carries-the-nine/` is not (435c, PR 252 draft).
+
+## Guru's ruling on S3 (G12, 2026-12-18)
+- **G12 (refunds in the bill).** A refund is a real receipt: the WDT's loss offset and the lien turned back are part of the promise, and a household that is paid is better off than under abolition. So the **headline block counts refunds** (position = relief minus the smoothed bill, the bill negative when refunded), as the code does. Also report the **refunds-floored block as a labelled variant** beside it (the bill is what a household pays, never what it receives), and say which years and paths differ. The 3.82% (59% in the largest year) with no relief at all is a property of the definition and is stated in the report as such. 444c reports both versions. This is a modelling choice for the author to overrule; no default is claimed beyond "counted".
+- Register row for `retired_share` and the ledger rows (retired_cap/rho, threshold dispersion, NICs primary threshold £12,570, the threshold raise's individual-income reuse for NICs and no allowance taper above £100,000) are the guru's, written after the merge.
 
 ## R is a behavioural-feedback hypothesis (author clarification, 2026-12-18; OA-20261218-06)
 R is not an exogenous spending cut and not a free saving. The hypothesis: lower-income households face a lower tax burden under the WDT; their disposable income rises; their need for state support falls; support spending therefore falls as a consequence of the tax relief. "Costless" describes the accounting (no separate cost is imposed on top of the tax change), not an empirical claim. Keep the R arm separate from the core results and labelled as this hypothesis. The driver wrapper (an exogenous ramp of size R) stays as the first, simple form; the report states that the real mapping from relief to reduced support (which support responds, the lag, which households, and whether it reaches expenditure) is untested and is the next question, and the R size is swept as a range, never one value.

@@ -1,6 +1,13 @@
 # Findings digest: what the model says so far
 
-Brief 406w, 2026-12-13; updated by brief 414w, 2026-12-16. This page holds the present state of the findings; the papers are not being updated. It is not a forecast, and no policy setting is chosen. Every number is copied from the file named with it. All of run 8's numbers are provisional. Studies sit on different pack vintages, seeds and levy settings, so compare numbers within a table, not across tables.
+Brief 406w, 2026-12-13; updated by brief 414w, 2026-12-16 and brief 437w, 2026-12-18 (block 10 and the changes list; blocks 1 to 9 are as of 414w and are marked where run 10 or a later study supersedes them). This page holds the present state of the findings; the papers are not being updated. It is not a forecast, and no policy setting is chosen. Every number is copied from the file named with it. All of run 8's numbers are provisional. Studies sit on different pack vintages, seeds and levy settings, so compare numbers within a table, not across tables.
+
+## Changes since 2026-12-16 (brief 437w)
+
+1. **Run 10 is read** (415c, block 10): the proactive council keeps breach at or under 1.0% of paths at every pace 5 to 100; the nine remain the open problem in (a).
+2. **The pension-gain lien is on by default** (433c, merged 2026-12-17). Block 2's "off by default" and every lien-off figure in blocks 1 to 7 are stale: read them as lien off.
+3. **The fund's size, what carries the nine, the declaration study, the route split and the household block are read** (436c, 435c, 428c, 440c, 434c; block 10).
+4. **The statement and ledger** are in `results/feasibility/`: `statement.md`, `claims-ledger.csv`, `consistency.md`.
 
 ## Changes since 2026-12-13
 
@@ -226,3 +233,33 @@ The ONS Round 8 wealth workbook held is the version before the 3 December 2026 c
 - **The fund's allocation.** The model has no equity allocation of L. Source: `results/fund-size/report.md`.
 - **The ONS correction.** The held Round 8 workbook predates the 3 December 2026 correction; each 1% change in the wealth total would move the base by about 0.057 x GDP. Source: `results/wealth-reconcile/report.md`.
 - **The majority block (430c) is a legacy-arm cross-section.** 85 to 100% of households pay less with the nine retired, the share set by the fund; it has no household hook, pension lien or death settlement and assumes wealth and income independent, so it is not comparable with household-arm results (428c, run 10). The WDT alone cannot raise the nine: at the 0.9 cap it raises 13.8 to 15.4% of GDP (90% of the gains base, about 17 to 20% of GDP). 434c rebuilds it on the household arm with the cap lifted (labelled); 432c reruns it after run 10. Source: `results/ldw-majority/report.md`.
+
+## 10. Run 10 and the studies after it (437w)
+
+Every row is in `results/feasibility/claims-ledger.csv` with its run id and base. Common base unless stated: proactive council at lag 1, pension-gain lien on (net), three seeds, 1,000 paths, 300 years. Compare within a bullet, not across.
+
+**The map.** Source: `results/run10/report.md` (415c; runs 50245027398 and 50288302499).
+- Breach is at most 1.0% of paths in every cell from x 5 to 100 under the council; unreactive 0.4 to 98.8% (a), 0.0 to 97.5% (b).
+- The six: median year 177 / 96 / 54 / 21 at x 5 / 10 / 20 / 100 (a); 148 / 79 / 45 / 19 (b); the council does not change them.
+- The nine: never complete in 14% of paths at x 10 and 22 to 39% at x 15 to 100 in (a), peak 38.7% at x 30; at most 0.2% in (b) from x 10.
+- Fund at year 100, median % of GDP: (a) 2,016 at x 5, 222 at x 50, 260 at x 100; (b) 3,519, 383, 412.
+- Breach exceeds 5% only where the fund's return is low (x 20: at or under 3.5%). Not run: return under 2.5 or over 5.5%, growth over 3.0.
+
+**What carries the nine.** Source: `results/carries-the-nine/report.md`, `s5-report.md` (435c; runs 50254581038, 50299212614).
+- With a fund at return 4.74% or more, breach holds on the whole growth grid; the fund, not wealth growth, carries the nine and its return decides whether it can.
+- Without a fund, the WDT carries the nine at year 300 from growth of about 1 to 1.5 points over GDP in (a) and all of (b); never by year 100. Breach fund-free is 0.0 to 2.6% by year 100 and up to 41.9% in any year, a late-horizon event. Growth is trusted only to W 3.
+
+**Fund size and rules.** Source: `results/fund-rules/report.md` (436c; run 50243709275).
+- Uncapped, (a) x 34: fund 225% of GDP at year 100, the nine's median year 224; (a) x 10: 1,698%.
+- A cap shortens the nine and breaches (cap 5, (a) x 34: 0.9%; (b) x 34: 24%; x 10: 72% and 65%). The gate has no breach and a larger fund (527 against 225).
+- No setting brings the fund within twice its identity without breach in all 18 cells.
+
+**Declaration and route mix.** Source: `results/declaration-thorough/report.md` (428c), `results/route-split/report.md` (440c; run 50272352774).
+- Understating is self-defeating; overstating comes mainly through the grandfathered opening value; revenue within 0.950 to 1.012 of honest over 300 years. "No enforcement" is a logical conclusion, not simulated.
+- Across UK-anchored route mixes: tax in years 1 to 30 is 4.1 to 5.1% of GDP (a), 5.9 to 7.1% (b); the nine's year at x 34 is 212 to 234 (a), 104 to 114 (b); fund at year 100 207 to 236 (a); Rich List against the current system 0.15 to 0.36.
+
+**The majority block (provisional).** Source: `results/ldw-household/report.md` (434c; run 50137441615; 200 paths). Household arm: block 79 to 99%, no 50% block; receipts peak 11.3 to 13.4% (a), 14.2 to 15.8% (b) of GDP. Being redefined as an outcome of the beneficiary envelope (443c, 444c).
+
+**Scale.** Source: `project/inbox/from-openai/OA-20261217-05-sovereign-fund-gdp-comparisons.md`, `-06-infrastructure-and-resource-returns.md`. Norway's fund about 3.81 times GDP (end-2025), Kuwait 6.40; return envelopes 3 to 6% real (regulated infrastructure), 4 to 8% (unlisted). External, not yet checked (416r).
+
+**One open disagreement.** 435c's report says fund-free breach by year 100 reaches 2.6%; its S5 note says at most 1.2% in every cell (true with a fund, 1.10%). Source: `results/feasibility/consistency.md`.

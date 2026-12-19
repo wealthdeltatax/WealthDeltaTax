@@ -1,9 +1,9 @@
 # Status board
 
-Maintained by the guru. Last updated 2026-12-13 (current work is in Recently done and the lane plan). Plan view: `project/lane-plan.html`. Results dashboard: `results/dashboard/index.html`.
+Maintained by the guru. Last updated 2026-12-19 (current work is in Recently done and the lane plan). Plan view: `project/lane-plan.html`. Results dashboard: `results/dashboard/index.html`.
 
 ## Where the project is
-Model v3 is a range model (government revenue, taxpayer burden and non-payer savings, reported across labelled scenario axes, never a central forecast; the household arm is built). The work since late November has been the **council study**: the replaced taxes are about 31% of GDP; the fund's return, not the take, carries the replacement after about year 20 in situation a; the unreactive council breaches in most paths at fast paces, the proactive council almost never at x 30 or below (364c, 391c, 397c, 398c, 401c); a flow ceiling does not help (396c); caps on fund size below 5 x GDP break the council; the pack is rebased to the real income-tax series and October 2026 outturn (378c, 389c, 404c). **Run 9** (392c: the full suite with the new levers, paces to x 70, arms for the cap release, the schedule curves and the rate multiplier) is planned and approved, part 0 not yet dispatched; the guru's predictions are in `results/headline/run9-predictions.md`. In flight: the council-parameter search (400c), the explorer design (374c), the 399c study, the ONS Round 8 correction and the sourceless provenance rows (402r), merge-conflict reduction (407c). The old papers are not being updated (393w cancelled); the current state of findings is `results/findings-digest.md`. Brief files are named `NNNx-slug.md`; the letter is the skill to open (g guru, w writing, c code, r research, s site).
+Model v3 is a range model (government revenue, taxpayer burden and non-payer savings, reported across labelled scenario axes, never a central forecast; the household arm is built). The council study is done to a provisional map: **run 10** (415c) shows breach at most 1% under the proactive council at the default, with the fund's return deciding it (435c: 4.74% and above holds); the nine fail to complete in 22 to 39% of paths in a without breach; the declaration study (428c), the route split (440c), the fund-rule map (436c) and the household block (434c) are merged, all provisional until the receipts and fund-return mix is calibrated. The author has reframed success as a **beneficiary envelope**: the council keeps part of the last three taxes (rho), and the block of net financial beneficiaries is a measured outcome with four time measures (443c the model update, 444c the sweep and report). Next: the chamber measures (445c), the feasibility statement (437w), the source audits (416r, 417c, 418c), run 11 (442c, provisional confirmation) and the model-of-record freeze (438c). Old papers are not updated; the papers are being rebuilt.
 
 ## Agents
 <!-- agents:start -->
@@ -11,9 +11,9 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 418c (What each brief instructed and reported do…) |  |
-| Agent 3 | 437w (The feasibility statement) | 444c, then 417c, 434c |
-| Agent 4 | 443c (The beneficiary envelope, part 1) |  |
-| Agent 5 | 441c (The death-phase timing sensitivity) | 416r |
+| Agent 3 | 417c (The spirit of the WDT in the author's plai…) | 434c |
+| Agent 4 | 444c (The beneficiary envelope, part 2) |  |
+| Agent 5 | 416r (Source confirmation) |  |
 | Agent 6 | 445c (Governing Council chambers) | 442c, then 438c |
 | OpenAI agent (notes only) | 439r (The coverage gaps) |  |
 <!-- agents:end -->
@@ -21,11 +21,15 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 Six agents only. Agents change skill with the brief. Modes: Manual (default) or Automated, named in the session prompt (`AGENTS.md`).
 
 ## Runs started (not waited for; author reads them)
+- 2026-12-18: 445c S2 full run 50392023404 (dispatched on `code/445c-chambers`, tip ab339b6d, PR 257), started, not read. Its dry, run 50378726860, read: 78,212 rows, the four checks at 0 or 1e-15 in all four rows, 4 s. The push-triggered dry (50378456153) failed on a GitHub checkout 503 and a missing numpy, not on the driver.
 - 2026-12-13: none dispatched and unread by the guru. Next: 392c part 0 (agent 4, after PR 205 merges and the arms are smoked), 400c identity and screen (agent 3, after PR 204), 404c S2 check part (agent 5, PR 206).
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
-- 435c (PR 252, 2026-12-18): what carries the nine: the fund carries it and its return decides; fund-free the WDT alone needs growth about 1 to 1.5 points over GDP by year 300; the breach that rises with growth is a late-horizon event (years 101 to 300), at most 1.2% by year 100.
+- 443c (PR 256, 2026-12-19): the beneficiary-envelope model update: `retired_share`, the individual block and its four time measures, the threshold raise; refunds counted (G12). Register row and ledger N36 to N39 written.
+- 437w (PR 258, 2026-12-19): the feasibility statement and a 54-claim ledger: forgiving about failure, bounded by time; conditions on return and growth; breach by year 100 at most 2.6% in any cell.
+- 441c (PR 259, 2026-12-18): the death-phase count on the headline (run 50377739171, 6, 10, 15, 30 phases): the 10-phase cell reproduces run 10 to the digit; levels are stable at 10, 15 and 30 (6 is the outlier on breach: 1.3 against 0.7%); the year-by-year M1a swing in years 5 to 30 is a phase-count artefact (sd 6.5 points of GDP at 10 phases, 0.16 at 30), so quote means or windows; mean M1a falls 0.14 to 0.21 points from 10 to 30. No model change.
+- 435c (PR 252, 2026-12-18): what carries the nine: the fund carries it and its return decides; fund-free the WDT alone needs growth about 1 to 1.5 points over GDP by year 300; the breach that rises with growth is a late-horizon event (years 101 to 300), at most 2.6% in any cell by year 100 (1.2% as the largest mean over paces).
 - 415c (PR 251, 2026-12-18): run 10, a provisional viability map: breach at most 1% under the proactive council at the default; the nine fail to complete in 22 to 39% of a paths without breach; pace above 100 not defined; two-phase council gives no faster six.
 - 440c (PR 255, 2026-12-18): the route split as a range: headlines move modestly across UK-anchored mixes (tax years 1 to 30 4.1 to 5.1% a; the nine's year 22 years at x 34; fund about 15%); breach under 0.1%; block 93 to 94%; register split unchanged.
 - 432c (2026-12-18): retired without a run, absorbed into 434c S5a.
