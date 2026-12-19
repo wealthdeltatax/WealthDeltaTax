@@ -42,3 +42,33 @@ Add a compact section to 442c S4 / `results/run11/report.md` with:
 5. **Success filter:** name the precise run 11 success criterion and report the number/share of paths retained. Keep all-path results beside success-filtered results to expose selection effects.
 
 If the needed per-path wealth and payment series are not already stored, add only the minimum reporting extraction required, subject to the 442c no-significant-model-change rule. If that would require changing the model or materially expanding the run, flag it for the author rather than silently expanding the confirmation run. The headline should be current run 11 evidence, with 286c explicitly labelled obsolete context.
+
+## Addition: show an income-tax equivalent alongside the wealth rate
+
+The headline should report two denominators side by side for the same annual net WDT payment:
+
+| Measure | Calculation | What it tells us |
+|---|---|---|
+| WDT as % of wealth | Annual net cash WDT paid / start-of-year total wealth | The annual cash burden relative to the wealth stock |
+| Income-tax equivalent | Annual net cash WDT paid / annual gross household income | The effective income-tax rate that would raise the same cash amount from that household's income |
+
+This second figure is the requested income-tax equivalent. It is an **average/effective burden equivalent**, not a statutory or marginal income-tax rate, and not a claim that WDT is legally levied on income. Label it clearly, for example: “income-tax-equivalent burden: X% of gross annual income”.
+
+Use the same household/person unit and the same annual net payment numerator in both columns. The income denominator should be the model's best available measure of gross annual income before personal income tax, with its components and treatment of transfers, investment income and losses stated explicitly. Do not quietly substitute taxable income after allowances, disposable income or household consumption. If the run's income variable is not comparable to a UK income-tax base, report the model-defined gross-income ratio and flag the limitation rather than presenting it as a precise UK tax-rate comparison.
+
+For each wealth decile and situation (a/b), report the distribution of both measures using matching percentiles. Also show the median and relevant tails across all paying households. Include:
+- Households with zero or negative annual gross income separately: the income-tax equivalent is undefined or economically misleading for them, so do not drop them silently or force a percentage.
+- Households with very low positive income separately or with a clearly stated denominator floor/sensitivity, because the ratio can become extremely large without indicating a high statutory rate.
+- Both annual figures and a multi-year average, using the same payment and income aggregation window. The ratio of multi-year totals is preferable to averaging annual percentage ratios.
+- Net cash paid as the primary burden measure; if gross assessed WDT is also shown, calculate and label its income equivalent separately.
+
+A useful headline table is therefore:
+
+| Household group | Net WDT / wealth | Net WDT / gross annual income (income-tax equivalent) |
+|---|---:|---:|
+| P10, P25, P50, P75, P90, P99 | report | report |
+| Wealth deciles D1-D10 | report | report |
+
+The income-tax equivalent makes the result more intuitive to people accustomed to income taxation. It may show a much larger percentage than the wealth-stock measure because annual income is much smaller than total wealth. That is not a contradiction: the two percentages have different denominators.
+
+Keep this as a derived reporting measure within 442c's confirmation-run remit. First verify that run 11 stores a compatible annual gross-income series alongside net WDT payments. If not, record the missing data and request the minimum additional extraction; do not silently change the model or the approved run design.
