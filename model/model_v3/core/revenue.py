@@ -572,6 +572,7 @@ def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horiz
         out['M1e'], out['P3'], out['repl'] = rpl.m1e(), (100 * f['unmet'] / gdp).sum(axis=0), rpl.result(f)
     out.update({} if 'gross' not in lv else dict(levy_gross=lv['gross'], levy_credit=lv['credit']))    # 284c memo lines (percent of GDP): the companies' cost and the credit; M1b is the net
     out.update({} if 'couple' not in lv else dict(levy_scale=lv['scale']))           # 411c: the share of corporation tax and business rates retired
+    out.update({} if 'win_due' not in run else {**{k: run[k] for k in ('win_prem_in', 'win_prem_out', 'win_due', 'win_owed')}, 'win_tax': run['tax'], 'win_refund': -run['refund']})   # 446c memo lines (billions a year): the cash the fund sees
     out.update({} if 'topup' not in lv else dict(levy_topup=cpl['extra'], levy_topup_level=lv['topup'].LEVEL))   # 412c: the top-up's receipt (percent of GDP, inside M1b) and level
     return out
 
