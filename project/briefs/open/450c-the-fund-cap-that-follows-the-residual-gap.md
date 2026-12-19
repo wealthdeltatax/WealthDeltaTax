@@ -1,6 +1,6 @@
 # 450: The fund cap that follows the residual replacement gap
 
-- **Status:** ready; assigned to agent 4 (the guru's choice 2026-12-19, the author may swap); S1 first, stops for the guru; the verdict decides whether run 11 (442c) takes it in the base, as a labelled arm, or not
+- **Status:** underway; assigned to agent 4 (the guru's choice 2026-12-19, the author may swap); S1 done and accepted with rulings 1 to 7 below (2026-12-19), S2 may start; the verdict decides whether run 11 (442c) takes it in the base, as a labelled arm, or not
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3
@@ -18,6 +18,15 @@
 3. The forward target: the council (proactive, lag 1) sees F*_t and the fund's gap to it as one more runway signal only if S1 shows it is needed; the first version is the cap alone.
 4. Both situations (a and b), the council scenario, pace x 34 first and 10 and 70 beside; return 4.74 with 3.5 and 5.5 beside.
 5. Compare with: uncapped, cap 5 `replace_safe`, `fund_cap_gdp` at the cap its study found, the gate, and the 426c rule at the reference cell. A range where the evidence gives no single margin.
+
+## Rulings on S1 (guru, 2026-12-19; the design is accepted)
+1. **D from `y.D`** (what the fund actually backs). S3 prints F* from `y.D` and from M1d on the reference cell; the gap is reported.
+2. **A council reversal year skips the release**, as the other forms.
+3. **A causal p** (year t, window k), not 436c's year t+1 peek; S2 reports the F* difference on the reference cell.
+4. **The early drain is real and predicted, so measure it and give the cap two labelled switches, both off in the first version of the table and swept in S3:** `fund_cap_gap_from` (the cap is off before year m; m 0, 10, 20) and `fund_cap_gap_ahead` (D is the retired share plus the council's already-planned steps h years ahead; h 0, 5, 10; only where the walk holds the plan; if it does not, S2 says so and the switch is dropped). A cap built on D already retired cannot be the whole answer if the fund must be in place before the taxes go; the study says whether it is. Prediction 2 (the cap hurts early) is tested, not assumed.
+5. **Floor Lt and S**: accepted.
+6. The verdict for 442c stays as brief: base, labelled arm, or not. Prediction 6 (not in the base) is the likely outcome; the author decides.
+7. The results folder is `results/450c-fund-gap-cap/` (already so).
 
 ## Stages
 - **S1 (read and design, no code).** A file `results/450c-fund-gap-cap/design.md`: the definition and the accounting (what T and D are in the code, which array, which year; the timing of the release inside the year walk); how it differs from `fund_cap_gdp` (a fixed multiple of GDP) and 426c (a provisions-based target); where it enters the walk; the interactions with the council's reversal year (`cap_skipped`) and with the gate; the checks (the cap equals the identity when margin 0 and p as 436c; no effect when off); the predictions with the numbers they should land near (from `results/fund-rules/tables.md`: the identity is 289% GDP at year 100 in the a x 34 reference cell, uncapped fund 225%). Stop for the guru.
