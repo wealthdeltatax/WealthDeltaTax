@@ -15,7 +15,7 @@ LEVERS = json.loads((ROOT / 'model' / 'model_v3' / 'levers.json').read_text())
 REGISTER = (ROOT / 'model-specs' / 'lever-register.md').read_text(encoding='utf-8')
 DOC = {'schema', 'note', 'pack_mappings'}
 ALIASES = {'horizon_years': 'horizon', 'corporate_levy': 'corporate levy', 'threshold_path': 'threshold path', 'fund_cost': 'fund cost'}
-KNOWN_GAPS = {'retired_share': '443c: the register row is the guru\'s (S1 ruling G10 and the brief); delete this entry when it is written'}                  # key: reason. `incidence_scope` was the one gap when this test was written (354c); the guru's row for it is on main, so the set is empty
+KNOWN_GAPS = {}                  # key: reason. `incidence_scope` was the one gap when this test was written (354c); the guru's row for it is on main, so the set is empty
 
 
 def named(key):

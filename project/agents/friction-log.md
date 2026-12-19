@@ -37,3 +37,4 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Cost: a search of `results/` and `git ls-files`, then reading both through `git show`. Suggest: a `Read:` line says "on branch X" for a file that is not on `main`.
 
 - 2026-12-19 (444c): 443c's `checks()` and the 436c fund module change each other's model state when run in one process: the 436c base cell then differs in 106 of 162 fields (first run of `[run]` 50455202324 failed on it), and 443c's check after the fund cell fails. The 444c driver runs check 1 in its own process. A shared helper that restores the model state, or a note in 443c's `checks` docstring, would stop the next driver finding it the same way.
+(Triaged 2026-12-19: the 445c entry is fixed and moved to the archive; new entries go below.)

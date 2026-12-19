@@ -1,6 +1,6 @@
 # 439: The coverage gaps: what the model does not yet measure
 
-- **Status:** review; OpenAI reviewed twice (OA-20261218-01, -03); the guru made every correction 2026-12-18 including `project/coverage-crosswalk.md` (all 375 register rows) and the N1 to N34 labels; the author retires it when satisfied
+- **Status:** done; reviewed twice by OpenAI (OA-20261218-01, -03), the guru's corrections made, the author's rulings on the ten questions recorded in `project/coverage-gaps.md`; retired 2026-12-19
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 1

@@ -1,8 +1,8 @@
 # 434: The majority block rebuilt on the household arm, with the rate cap lifted
 
-- **Status:** hold; agent 3 (author, 2026-12-18); S1 to S4 done (PR 253 merged, report `results/ldw-household/report.md`, provisional); the author reframed the block as an outcome of the beneficiary envelope: S5 is moved to 443c (the definition and the model update) and 444c (the sweep and report); this brief is the block's report of record and closes when 444c merges
+- **Status:** done; PR 253 merged and retired 2026-12-19 (S5 superseded: 443c merged, 444c holds the block's report of record and the sweep; 434c is closed without waiting for 444c at the author's word)
 - **Agent:** 3
-- **Needs:** 444c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-17

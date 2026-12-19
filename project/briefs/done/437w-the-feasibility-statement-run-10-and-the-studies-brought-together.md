@@ -1,6 +1,6 @@
 # 437: The feasibility statement: run 10 and the studies brought together
 
-- **Status:** ready; assigned to agent 3 (author, 2026-12-17); 415c and 435c merged; no longer waits for 434c or the envelope (author, 2026-12-18)
+- **Status:** done; PR 258 merged and retired 2026-12-19
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2

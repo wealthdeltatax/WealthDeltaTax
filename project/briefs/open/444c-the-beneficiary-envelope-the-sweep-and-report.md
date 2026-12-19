@@ -1,6 +1,6 @@
 # 444: The beneficiary envelope, part 2: the sweep and the report
 
-- **Status:** underway; agent 4 (author, 2026-12-18); S1 pushed (`results/beneficiary-envelope/grid.md`, on `code/444c-beneficiary-envelope`); guru's rulings Q1 to Q10 below (2026-12-19); S2 may start
+- **Status:** underway; agent 4; S1, S2 and S3 done (report `results/beneficiary-envelope/report.md` on `code/444c-beneficiary-envelope`, read by the guru 2026-12-19); S4 rulings below: stage 2 sensitivities, the b-own-scale test, the 54 `I1` failures; then the PR
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3
@@ -48,6 +48,15 @@ The viable region and the block's time measures over it, with seeds and ranges; 
 10. **Q10: approved.** Scalar in stage 1; the threshold raise (labelled lognormal, sigma 0.6; sigma swept 0.4, 0.6, 0.8 on the stage-2 cells) as a sensitivity. The HMRC table stays optional and replaces the lognormal if the author attaches it.
 - **Cost and dispatch:** 864 funding cells x 3 seeds is about 38 core-hours over about 30 jobs: approved. S2 first times one cell-seed on Actions (`[dry]`) and reports the figure before `[run]`. **Stage by return:** dispatch return 4.74 across every other axis first (288 cells); read it; then 3.5 and 5.5. If the first stage shows a problem, the rest are not spent on it. The block's 288 walks are shared across the three returns. The reproduction checks in section 3 of the grid (79.93% and 436c's stored base) must pass before any `[run]`.
 - The 14 predictions stand as written, with prediction 2 changed as in Q2; each is scored in S3, wrong ones as findings, not fixes.
+
+## Guru's rulings after reading the S3 report (S4, 2026-12-19)
+The report is good and stays provisional. Four things before the PR is marked ready:
+1. **Stage 2 sensitivities: implement and run** (ONS pairing, the threshold sigma 0.4, 0.6, 0.8, H = 300 for the block) on the stage-2 cells only (the three H = 300 cells of 443c's ruling plus the cells where the block is under 0.5 at year 100, 23 in b), as the brief set out. Prediction 13 is scored then.
+2. **The situation-b gap (20 points at year 100; predictions 9, 3, 6 wrong).** Test the obvious cause before any claim: re-solve the rate scales in b (b's own receipts at the same levels) for the 12 cells at x 34 and x 10, council and proportional, and compare the block at years 30 and 100 with the a-solved scales. Report both: "level as a rate" (a-solved) and "level as receipts" (b-solved). If the gap closes, say it is the anchor; if not, say it is not explained and what was ruled out.
+3. **The 54 failed cell-seeds (`I1`).** Diagnose before anything else: run one failing cell-seed with the invariant's detail printed and say whether the driver's patch (scale above the model's rate range) or the model is at fault. If the driver: fix it and rerun the 54 cells at one return; if the model: do not fix the model in this PR; write the cause and the failing input as a bug entry in `project/agents/friction-log.md` and label the 54 cells "two seeds" in every table.
+4. **Headline pointer.** The rate-level finding (a higher rate lowers the block at year 30 in 69% of cells and raises it at year 100 in 65%) goes in the report's first section as a result in its own right, labelled provisional; no rule is derived from the map (the legitimacy rule is not designed yet).
+- OA-20261219-11 (tax-by-tax decomposition, the corporation-tax incidence range) is **not** added here: it is brief 448c, after this one.
+- The PR is marked ready after S4; the guru merges when the author asks.
 
 ## Reporting requirements (OA-20261218-05 and -07, guru 2026-12-19)
 - **Three layers, shown separately, then overlapped:** financial feasibility (refund promise, breach against the chosen rho); distributional incidence (share of individuals and of households who are net beneficiaries, the size of gains, the materiality sweep); durability (the four time measures at reference lines 30, 40 and 50%, none called a validated tipping point). The envelope is where the layers overlap; it is not a selected optimum.
