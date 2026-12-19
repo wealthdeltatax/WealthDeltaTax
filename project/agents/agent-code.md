@@ -37,6 +37,8 @@ A study is a driver plus tables and a workflow copied from `project/github/study
 
 **A session cannot use `gh run download` (friction 423c, 2026-12-15).** The agent proxy refuses the artifact host (403); read a finished run from its log as above. A driver therefore prints every file it needs (`print:`), each up to `print_max_kb` (400 KB): write the list of tables the report will quote before the full run, and check in the `[dry]` that each is in the log (friction 445c, 2026-12-19: a second full run was needed because the first printed too few tables).
 
+**List the output folder before writing (friction 448c, 2026-12-19):** a folder named by a brief may already hold an earlier study's driver; do not overwrite a file you did not create. Put a new study in its own `results/<NNNc>-<name>/`.
+
 **Results folders start with the brief number (author, 2026-12-19).** A study's folder is `results/<NNNc>-<name>/` (for example a folder for brief 450c), so `results/` sorts by brief; the report inside is `report.md`. The workflow `name:` already starts with the number. A folder from before this rule keeps its name until brief 451c renames them.
 
 **Where a run's outputs live (friction 408c, 2026-12-15).** A final run's stored files (`arms.csv`, `flows.csv`, `paths.csv`, `headline.json`, ...) are on its results branch `results/<brief>-<run id>-chunk-<n>`, not on main (`results/<study>/` holds the report, predictions and scripts). Fetch the branch shallowly and `git archive` the folder. A brief that reads such outputs names the branch and folder in `Read:`.
