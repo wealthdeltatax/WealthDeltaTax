@@ -65,7 +65,7 @@ def test_every_number_in_the_data_is_a_cell_of_its_file(built):
 def test_every_ledger_row_is_on_the_page(built):
     d = data_of(built)
     ledger = re.findall(r"^\| (N\d+) \|", (ROOT / db.FILES["assume"]).read_text(encoding="utf-8"), re.M)
-    assert [q["id"] for q in d["assume"]] == sorted(ledger, key=lambda i: int(i[1:])) and len(ledger) == 39
+    assert [q["id"] for q in d["assume"]] == sorted(ledger, key=lambda i: int(i[1:])) and len(ledger) == 43
 
 
 def test_no_old_view_or_study_tab_remains(built):

@@ -1,0 +1,22 @@
+{
+ "brief": "446c",
+ "name": "assessment window, even mix staggered, net delta, deferral 1 and levy 0.25",
+ "args": [
+  "--lever",
+  "assessment_window=even",
+  "--lever",
+  "window_base=delta",
+  "--lever",
+  "window_stagger=stagger",
+  "--lever",
+  "window_deferral=1",
+  "--lever",
+  "window_levy=0.25",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

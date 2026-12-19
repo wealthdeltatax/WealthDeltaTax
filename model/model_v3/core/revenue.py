@@ -41,6 +41,7 @@ from model_v3.core import replacement as rp
 from model_v3.core import waterfall as wf
 from model_v3.core import pack as pk
 from model_v3.core import threshold as TH
+from model_v3.core import window as WN
 from model_v3.core import declare as dc
 
 
@@ -132,7 +133,15 @@ def _block(book, hook, s, N, fn):
     return r
 
 
-def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, tap, has_cv, death_verify, book_kw, out, A, w, ph, claim_phi=0.0, mm=None, asset=False, bl=None, snap=(), once=False):
+def _win_memo(out, tt, agg, wm):
+    """446c: the memo lines of the window (billions of pounds): the premium paid (a receipt, and the refund adjustment), and the unpaid balances after the year (receipts delayed, refunds owed)."""
+    out['win_prem_in'][tt] += agg(np.maximum(wm['prem'], 0.0))
+    out['win_prem_out'][tt] += agg(np.minimum(wm['prem'], 0.0))
+    out['win_due'][tt] += agg(wm['due'])
+    out['win_owed'][tt] += agg(wm['owed'])
+
+
+def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, tap, has_cv, death_verify, book_kw, out, A, w, ph, claim_phi=0.0, mm=None, asset=False, bl=None, snap=(), once=False, win=None):
     """200c: the V phases as one book of V * P * L lines. Per year the step runs once on every line; a death, and the horizon's settlement, run on the dying phase's block alone (`_block`), so no
     other phase sees them. The year's sums are taken per phase (the same row sums) and added in phase order, so every output is bit for bit that of the phase loop."""
     T, P = g.shape
@@ -153,7 +162,7 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
     prev = np.ones(N, bool) & (np.tile(np.tile(base.wealth, P), V) >= wmin * TH.row(ph, 0, L, V))
     a1 = {}
     phs = [int(np.ceil((i % np_ + 1) * G / np_)) for i in range(V)]
-    paid = np.zeros(N)
+    paid, win = np.zeros(N), WN.Window(win, L, N) if win else None
     for t in range(1, T + 1):
         il = np.tile(np.repeat(idx[t - 1], L), V)
         W0 = book.family_true() + book.pen
@@ -168,7 +177,7 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
             if tap: tap.add(kind, fl)
             if kind == 'tax':
                 pt += _value(fl, N)
-                ass = np.where(fl.L > 0, fl.L, 0.0)
+                ass, dl, rl, ll = np.where(fl.L > 0, fl.L, 0.0), fl.delta, fl.rate, fl.L
         for i, p0 in enumerate(phs):
             s = slice(i * n, (i + 1) * n)
             if t < T and t >= p0 and (t - p0) % G == 0:
@@ -211,6 +220,9 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
         if tap: tap.year(None, t, W0, pt)
         pt = np.where(np.abs(pt) < 1e-12, 0.0, pt)
         tt = t - 1
+        if win:
+            pt, wm = win.year(t, pt, dl, rl, ll, W0, np.repeat([t < T and t >= p0 and (t - p0) % G == 0 for p0 in phs], n))
+            _win_memo(out, tt, agg, wm)
         out['assessed'][tt] += agg(ass)
         out['tax'][tt] += agg(np.where(pt > 0, pt, 0.0))
         out['refund'][tt] += agg(np.where(pt < 0, pt, 0.0))
@@ -248,7 +260,7 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
         hook.__dict__.update(last.__dict__)
 
 
-def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6, index='gdp_pc', routes=None, death_verify=False, hook=None, tap=None, batch=None, threshold_path=None, claim_phi=0.0, declare=None, **book_kw):
+def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6, index='gdp_pc', routes=None, death_verify=False, hook=None, tap=None, batch=None, threshold_path=None, claim_phi=0.0, declare=None, window=None, **book_kw):
     """The kernel over every path and phase (`batch`, 200c: the phases walk as one book, a phase axis in the line axis, bit for bit the same; None: WDT_PHASE_BATCH=1 or 0, else on up to BATCH_PATHS paths); `tap` (152c, burden.Tap) is fed each flow and each year so the burden's line flows come from this walk. g and gdp_g are (T, P) real returns and GDP-per-head growth; c is the consumption share of
     wealth (read when `hook` is None; otherwise the hook of runner/arm.py carries the year, kernel.step_year); routes overrides the base's V0 by route (a dict of arrays). Returns billions-of-pounds flows (T, P): tax and refund (the year's
     assessments, split by sign per line; assessed is the tax assessed on gains before the routes settle it), death_tax (the assessments a death triggers: Route C verified, Route D auctioned), heir, death_B (a deferred balance
@@ -275,7 +287,7 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
         raise ValueError('declaration with several types cannot use the asset threshold index: each block would read its own index')
     snap = () if bl is None else tuple(y for y in declare['years'] if y <= T)
     once = bool(declare) and declare['persist'] == 'first'                            # 428c: honest from the year after a block's first death
-    keys = ('assessed', 'tax', 'refund', 'death_tax', 'heir', 'death_B', 'death_D', 'payers', 'entries', 'exits', 'fall_through', 'wbase', 'wtau') + (('wgain',) if hook is not None else ()) + (tuple('rc_' + k for k in _CLASSES) + tuple('pl_' + k for k in _REC) if hh else ())
+    keys = ('assessed', 'tax', 'refund', 'death_tax', 'heir', 'death_B', 'death_D', 'payers', 'entries', 'exits', 'fall_through', 'wbase', 'wtau') + (('wgain',) if hook is not None else ()) + (tuple('rc_' + k for k in _CLASSES) + tuple('pl_' + k for k in _REC) if hh else ()) + (('win_prem_in', 'win_prem_out', 'win_due', 'win_owed') if window else ())
     mm = TH.mult(threshold_path)                                                        # 399c: the rate multiplier (T, P) or None
     ph_t = TH.phase(T, threshold_path)                                                  # 298c: W_min(t) = w_end x idx x phase(t); None or 'fixed': ones
     out = {k: np.zeros((T, P)) for k in keys + (('tax_entrants',) if (threshold_path and threshold_path.get('path', 'fixed') != 'fixed') else ())}
@@ -294,7 +306,7 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
         if bl:
             agg = lambda x, ww=w * bl[2][i]: (ww[None, :] * x.reshape(P, L)).sum(axis=1) * A
             cnt = lambda m, pp=base.adults_k * bl[2][i]: (pp[None, :] * m.reshape(P, L)).sum(axis=1) / n_phase
-        book, paid = K.Book(n, V0, alpha0={'C': a0, 'D': a0}, has_cv=has_cv, **book_kw), np.zeros(n)
+        book, paid, win = K.Book(n, V0, alpha0={'C': a0, 'D': a0}, has_cv=has_cv, **book_kw), np.zeros(n), WN.Window(window, L, n) if window else None
         book.ledger = {k: np.zeros(n) for k in _CLASSES} if hh else None                 # per line, the state's stake by class: state_true and the refund cap read it
         prev = np.ones(n, bool) & (np.tile(base.wealth, P) >= wmin * TH.row(ph_t, 0, L))
         a1 = {}
@@ -311,7 +323,7 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
                 if tap: tap.add(kind, fl)
                 if kind == 'tax':
                     pt += _value(fl, n)
-                    ass = np.where(fl.L > 0, fl.L, 0.0)                                   # assessed, before routes: Route D accrues, C pays in kind
+                    ass, dl, rl, ll = np.where(fl.L > 0, fl.L, 0.0), fl.delta, fl.rate, fl.L   # assessed, before routes: Route D accrues, C pays in kind
             if t < T and t >= ph and (t - ph) % G == 0:
                 for kind, fl in K.step_death(book, rf, il, death_verify, th):
                     if tap: tap.add(kind, fl)
@@ -350,6 +362,9 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
             if tap: tap.year(i, t, W0, pt)
             pt = np.where(np.abs(pt) < 1e-12, 0.0, pt)
             tt = t - 1
+            if win:                                                                         # 446c: the cash of the year is the window's settlement, not the year's payment
+                pt, wm = win.year(t, pt, dl, rl, ll, W0, t < T and t >= ph and (t - ph) % G == 0)
+                _win_memo(out, tt, agg, wm)
             out['assessed'][tt] += agg(ass)
             out['tax'][tt] += agg(np.where(pt > 0, pt, 0.0))
             out['refund'][tt] += agg(np.where(pt < 0, pt, 0.0))
@@ -375,7 +390,7 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
                     out['pl_' + k][tt] += agg(np.zeros(n) + v)
             prev = pay
     if batch:
-        _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, tap, has_cv, death_verify, book_kw, out, A, w, ph_t, claim_phi, mm, asset, bl, snap, once)
+        _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, tap, has_cv, death_verify, book_kw, out, A, w, ph_t, claim_phi, mm, asset, bl, snap, once, window)
     led = dict(rc={k: out.pop('rc_' + k) for k in _CLASSES}, rec={k: out.pop('pl_' + k) for k in _REC}, rk=hook.class_paths(T, P)) if hh else None
     return {**out, 'gdp_index': yy, 'adults_k': A, **({'ledger': led} if hh else {})}
 
@@ -557,6 +572,7 @@ def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horiz
         out['M1e'], out['P3'], out['repl'] = rpl.m1e(), (100 * f['unmet'] / gdp).sum(axis=0), rpl.result(f)
     out.update({} if 'gross' not in lv else dict(levy_gross=lv['gross'], levy_credit=lv['credit']))    # 284c memo lines (percent of GDP): the companies' cost and the credit; M1b is the net
     out.update({} if 'couple' not in lv else dict(levy_scale=lv['scale']))           # 411c: the share of corporation tax and business rates retired
+    out.update({} if 'win_due' not in run else {**{k: run[k] for k in ('win_prem_in', 'win_prem_out', 'win_due', 'win_owed')}, 'win_tax': run['tax'], 'win_refund': -run['refund']})   # 446c memo lines (billions a year): the cash the fund sees
     out.update({} if 'topup' not in lv else dict(levy_topup=cpl['extra'], levy_topup_level=lv['topup'].LEVEL))   # 412c: the top-up's receipt (percent of GDP, inside M1b) and level
     return out
 
