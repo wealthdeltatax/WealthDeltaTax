@@ -1,6 +1,6 @@
 # 447: Source confirmation, the reading batches: 166 register rows and 177 bibliography entries read by the OpenAI agent
 
-- **Status:** review; the reader finished everything asked: R01 to R09 (166 register rows), C01, B01 to B07 (177 bibliography rows), all unified in `project/inbox/reader-results/`; agent 5 scores C01, checks the notes and re-reads a sample (416r); next for the reader: the corporation-tax incidence note for 448c (commissioned 2026-12-19)
+- **Status:** review; the reader finished everything asked (R01 to R09, C01, B01 to B07, all unified in `project/inbox/reader-results/`); C01 scored PASS and the note checker run on all batches by agent 5 (416r, 2026-12-19); one correction outstanding: R06 row `REG-I-M5q-S29` (asked 2026-12-19, `to-openai/20261219-06-r06-correction.md`); then 447r retires
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 2
