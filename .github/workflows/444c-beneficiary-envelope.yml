@@ -1,0 +1,98 @@
+# 444c S2: the beneficiary envelope sweep (results/beneficiary-envelope/). A study run, not a check: [dry] in the head commit message of a push to the branch runs the solve, the timing and the smoke checks only; [run] runs the checks and then, if they pass, the parts and the merge. Or dispatch.
+name: 444c beneficiary envelope
+run-name: 444c ${{ inputs.by || 'code' }} beneficiary envelope ${{ (inputs.smoke || contains(github.event.head_commit.message, '[dry]')) && 'dry' || 'run' }}
+on:
+  push:
+    branches: ['code/444*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      smoke: {description: 'The dry run only', type: boolean, default: false}
+concurrency:
+  group: study-444c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') || contains(github.event.head_commit.message, '[dry]') }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  solve:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[dry]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 444c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/beneficiary-envelope/sweep.py --solve --out out
+      out_dir: out
+      artifact: beneficiary-envelope-solve
+      timeout: 60
+      print: solve.json
+  time:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[dry]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 444c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/beneficiary-envelope/sweep.py --time --out out
+      out_dir: out
+      artifact: beneficiary-envelope-time
+      timeout: 60
+  smoke:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[dry]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 444c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/beneficiary-envelope/sweep.py --check --smoke --out out
+      out_dir: out
+      artifact: beneficiary-envelope-smoke
+      timeout: 30
+  check:
+    if: (github.event_name == 'workflow_dispatch' && !inputs.smoke) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[run]'))
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 444c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/beneficiary-envelope/sweep.py --check --out out
+      out_dir: out
+      artifact: beneficiary-envelope-check
+      timeout: 30
+  part:
+    needs: check
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {kind: fund, part: 0, parts: 12}
+          - {kind: fund, part: 1, parts: 12}
+          - {kind: fund, part: 2, parts: 12}
+          - {kind: fund, part: 3, parts: 12}
+          - {kind: fund, part: 4, parts: 12}
+          - {kind: fund, part: 5, parts: 12}
+          - {kind: fund, part: 6, parts: 12}
+          - {kind: fund, part: 7, parts: 12}
+          - {kind: fund, part: 8, parts: 12}
+          - {kind: fund, part: 9, parts: 12}
+          - {kind: fund, part: 10, parts: 12}
+          - {kind: fund, part: 11, parts: 12}
+          - {kind: block, part: 0, parts: 4}
+          - {kind: block, part: 1, parts: 4}
+          - {kind: block, part: 2, parts: 4}
+          - {kind: block, part: 3, parts: 4}
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 444c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/beneficiary-envelope/sweep.py --kind ${{ matrix.kind }} --part ${{ matrix.part }} --parts ${{ matrix.parts }} --rets 4.74 --workers {nproc} --out out
+      out_dir: out
+      artifact: beneficiary-envelope-${{ matrix.kind }}-${{ matrix.part }}
+      timeout: 300
+  merge:
+    needs: part
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 444c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/beneficiary-envelope/sweep.py --merge fetched --rets 4.74 --out out
+      out_dir: out
+      artifact: beneficiary-envelope-results
+      fetch_pattern: beneficiary-envelope-*-*
+      timeout: 30
+      print: meta.json
+      print_max_kb: 4000
