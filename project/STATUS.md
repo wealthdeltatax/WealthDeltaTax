@@ -12,7 +12,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 446c (Assessment windows) | 418c |
 | Agent 3 | 417c (The spirit of the WDT in the author's plai…) |  |
-| Agent 4 | free |  |
+| Agent 4 | 450c (The fund cap that follows the residual rep…) |  |
 | Agent 5 | 416r (Source confirmation) |  |
 | Agent 6 | 448c (The nine taxes one by one) | 442c, then 438c |
 | OpenAI agent (notes only) | 447r (Source confirmation, the reading batches) |  |
@@ -26,6 +26,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-19: 417c and 418c moved after run 11 (separate validation); 450c briefed (the fund cap that follows the residual gap, agent 4; run 11 waits for its verdict); 451c written (rename the results folders to start with the brief number); the rule is in force for new folders.
 - 2026-12-19: 449c merged (PR 262) and retired: the I1 check tolerance now allows for the rounding of huge units; the 54 failed cell-seeds re-run clean. OpenAI notes -23 to -30 indexed; 442c gained the evidence-integration register and reporting items R1 and R2.
 - 2026-12-19: 444c merged (PR 260) and retired: the beneficiary envelope sweep and report (`results/beneficiary-envelope/report.md`). Funding viable everywhere; the block follows pace, shape, situation. A model bug (I1 at flat rates) found, briefed as 449c; 448c is ready.
 - 434c and 439r retired (2026-12-19). 434c: the household-arm block, report of record now 444c. 439r: the coverage-gaps list, reviewed twice, the author's rulings recorded.

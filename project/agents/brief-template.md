@@ -63,3 +63,5 @@ The progress block:
 **A new lever** comes with a neutrality test (off equals today, byte for byte) and its own smoke file `model/model_v3/lever_smoke/<brief>-<slug>.json` (407c); name both in Acceptance.
 
 **Touches checklist (friction 341c, 333c).** A brief that adds a lever with a new module also touches `runner.py` (the context field), the layer table in `conftest.py`, the budget rows in `architecture.md`, `lever-register.md` and a workflow caller (407c: a lever does not touch the tripwire baseline). A brief that widens a lever's range greps for the same bound downstream (`replacement.py` refused S1 below 0) and lists the files, tests included (a test file can sit at its budget). A brief that scales a household-year quantity says to do it inside `arm.py`'s own `_year` (a driver patch cannot be scaled from above; `line-anchor.md`).
+
+A brief's results folder is `results/<NNNc>-<name>/` (the brief number first, so `results/` sorts by brief; author, 2026-12-19). A `Touches` line names it so.

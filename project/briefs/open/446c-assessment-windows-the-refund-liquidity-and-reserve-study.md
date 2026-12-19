@@ -9,6 +9,9 @@
 - **Depends on:** 415c (run 10's base); 436c (the fund's reserve and the identity); 443c (the smoothed-bill code); OA-20261218-10; the old papers read for the equations only (`papers/legacy/5_Valuing_Wealth.md` sections 3.1, 3.2, 4.4 and 8; VAL.A section E, `papers/legacy/5a_*` and `5b_*`)
 - **Read:** `project/inbox/from-openai/OA-20261218-10-assessment-windows-as-shock-absorber.md`; `model-specs/limitations.md`; `model-specs/assumptions-ledger.md`; `results/run10/report.md`; `results/fund-rules/report.md`; `results/route-split/report.md` (the routes); the model's yearly settlement (`model/model_v3/core/burden.py`, `runner/`): find where a year's delta is taxed or refunded
 
+## Folder name (guru, 2026-12-19)
+The results folder starts with the brief number: `results/446c-assessment-windows/` (rename the S1 folder with `git mv`, fix its references). New rule in `agent-code.md`.
+
 ## Goal
 Find out whether taxpayer-elected assessment windows (1, 2, 3, 5 or 7 years) lower the refund liquidity the fund must hold and the breach of the refund promise, or only move the same cash to a later date. The model is annual today: every taxpayer is assessed and settled each year. The question has two halves that must stay apart: a **liquidity** effect (the date a refund is due) and a **solvency** effect (the accrued liability the fund must meet). A window that lowers the first and not the second is a timing effect. A window that nets offsetting gains and losses before they settle may lower both; the study measures which, and by how much.
 

@@ -9,6 +9,9 @@
 - **Depends on:** 443c, 444c; 354c (the incidence of the nine); OA-20261219-11
 - **Read:** `project/inbox/from-openai/OA-20261219-22-web-research-corporation-tax-incidence.md` (the ranges and the sources); `project/inbox/from-openai/OA-20261219-11-nine-tax-incidence-decomposition.md` (copy on main after this brief); `results/beneficiary-envelope/definition.md` (incidence paragraph); `model/model_v3/core/burden.py` (`incidence`, `incidence_status`); `data/country-packs/GBR/household_incidence.csv`; `results/incidence-nine/report.md`; `results/beneficiary-envelope/report.md`
 
+## Folder name (guru, 2026-12-19)
+The results folder starts with the brief number: `results/448c-<name>/` (the branch's folder is renamed with `git mv` and its references fixed). New rule in `agent-code.md`.
+
 ## Goal
 The beneficiary block is a bundle: the six retired taxes plus the share rho of the last three. Corporation tax is the largest of the six in pounds (about 2,600 pounds a household a year before the common rescale) and **its incidence on households is an assumption, not data**: the pack has no corporation-tax decile shares, so both incidence methods fall back on gross income. Show what each tax contributes to the block, and how much the answer moves when the corporation-tax incidence is changed over a labelled range. A range wherever the evidence gives no single value.
 
