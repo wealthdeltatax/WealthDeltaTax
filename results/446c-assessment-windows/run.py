@@ -16,6 +16,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--workers', type=int, default=1)
 ap.add_argument('--out', default='out')
 ap.add_argument('--dry', action='store_true', help='the smallest cell per arm, the equivalence unit, and two full-size timing cells')
+ap.add_argument('--stage', choices=('arms', 'premium'), default='arms', help='arms: the arms of the normal paths (a, b; 10, 34, 70; the volatile election; the fund at 3.5 beside 4.74); premium: the deferral and levy sweep at pace 34')
 ap.add_argument('--limit', type=int, default=0, help='a driver check by hand: only the first N cells')
 ARGS = ap.parse_args()
 if ARGS.workers < 0:
@@ -36,7 +37,7 @@ DRY, HFULL = ARGS.dry, hr.H
 OUT = Path(ARGS.out)
 OUT.mkdir(parents=True, exist_ok=True)
 G_GDP, MEAN = 0.015704, 4.74
-SITS, XS, SAFE, YEARS = ('a', 'b'), (10.0, 34.0, 70.0), (0.0, 1.0, 2.0), (100, 300)
+SITS, XS, SAFE, YEARS = ('a', 'b'), (10.0, 34.0, 70.0), (0.0, 1.0, 2.0, 3.5, 4.74), (100, 300)       # SAFE: the discount rates of the diagnostic: the safe return 0, 1, 2 and the fund's return 3.5, 4.74
 ARM_ROWS = [('n1', 'sync', 'overlay'), *[(m, 'sync', b) for m in ('n2', 'n3', 'n5', 'n7') for b in wn.BASES], *[(m, s, b) for m in ('even', 'short', 'long') for s in wn.STAGGERS for b in wn.BASES]]
 SHIFT, WIN, CTLS = [0.0], [None], dict(pc.BASE_CTL, lag=1)
 _fund = wf.waterfall_fund
@@ -74,6 +75,7 @@ def horizon(raw, ret, row):
             row[f'open_y{y}'] = float((due[y - 1] - owed[y - 1]).mean())
             for s in SAFE:
                 row[f'pv{y}_s{s:g}'] = float((((tax - ref) / (1.0 + s / 100.0) ** t)[:y]).sum(axis=0).mean())
+                row[f'pvo{y}_s{s:g}'] = row[f'pv{y}_s{s:g}'] + row[f'open_y{y}'] / (1.0 + s / 100.0) ** y          # with the open balance at the year, discounted
 
 
 def one(sit, x, si, n, win, ret=MEAN, council=True):
@@ -92,16 +94,16 @@ def one(sit, x, si, n, win, ret=MEAN, council=True):
 
 
 def job(item):
-    name, sit, x, si, n, spec, council = item
+    name, sit, x, si, n, spec, council, ret = item
     t0 = time.time()
     try:
-        row = one(sit, x, si, n, None if spec is None else arm(*spec[:3], *spec[3:]), council=council)
+        row = one(sit, x, si, n, None if spec is None else arm(*spec), ret=ret, council=council)
     except Exception as e:
         import traceback
         print('FAILED', item[:5], repr(e)[:300], flush=True)
         traceback.print_exc()
         return item, None, repr(e)[:300]
-    row.update(arm=name, sit=sit, x=x, seed=hr.SEEDS[si], paths=n, years=hr.H, council='pro' if council else 'none', seconds=round(time.time() - t0, 1))
+    row.update(arm=name, sit=sit, x=x, seed=hr.SEEDS[si], paths=n, years=hr.H, council='pro' if council else 'none', ret=ret, seconds=round(time.time() - t0, 1))
     print('done', item[:5], f'{time.time() - t0:.0f} s', flush=True)
     return item, row, None
 
@@ -111,15 +113,25 @@ def label(m, s, b, d=0.0, f=0.0, sel='even'):
 
 
 def jobs():
+    """The cells of the stage (an item: label, situation, pace, seed index, paths, arm spec, council, fund return). A0 is `n1-sync-overlay` (a window of one is the run without the lever, tested)."""
     N = 20 if DRY else 1_000
     S = range(1 if DRY else len(hr.SEEDS))
-    arms = [(m, s, b, 0.0, 0.0, 'even') for m, s, b in ARM_ROWS]
-    arms += [('even', 'stagger', 'overlay', 0.0, 0.0, 'volatile'), ('n5', 'sync', 'overlay', 1.0, 0.0, 'even'), ('even', 'stagger', 'delta', 1.0, 0.25, 'even')]
-    cells = [(label(*a), s, x, i, N, a, True) for s in (('a',) if DRY else SITS) for x in ((34.0,) if DRY else XS) for i in S for a in arms]
+    plain = lambda m, st, b: (m, st, b, 0.0, 0.0, 'even')
+    arms = [plain(*a) for a in ARM_ROWS] + [(m, st, b, 0.0, 0.0, 'volatile') for m in ('even',) for st in wn.STAGGERS for b in wn.BASES]
+    cut = [plain(m, st, 'overlay') for m, st in (('n1', 'sync'), ('n2', 'sync'), ('n3', 'sync'), ('n5', 'sync'), ('n7', 'sync'), ('even', 'sync'), ('even', 'stagger'))]   # the fund at 3.5 beside 4.74
+    sweep = [(m, st, 'overlay', d, f, 'even') for m, st in (('n3', 'sync'), ('n5', 'sync'), ('n7', 'sync'), ('even', 'stagger')) for d in (1.0, 2.0, 3.5, MEAN) for f in (0.0, 0.5)]
+    sweep += [(m, st, 'overlay', 0.0, f, 'even') for m, st in (('n3', 'sync'), ('n5', 'sync'), ('n7', 'sync'), ('even', 'stagger')) for f in (0.25, 0.5)]
     if DRY:
-        cells += [(label(*a) + '@equiv', 'a', 34.0, 0, N, a, False) for a in (arms[0], ('n5', 'sync', 'overlay', 0.0, 0.0, 'even'), ('even', 'stagger', 'overlay', 0.0, 0.0, 'even'))]
-        cells += [(label(*a) + '@full', 'a', 34.0, 0, 1_000, a, True) for a in (arms[0], ('even', 'stagger', 'delta', 1.0, 0.25, 'even'))]
-    return cells
+        a0 = plain('n1', 'sync', 'overlay')
+        small = arms + [('n5', 'sync', 'overlay', 1.0, 0.0, 'even'), ('even', 'stagger', 'delta', 1.0, 0.25, 'even'), ('n5', 'sync', 'overlay', MEAN, 0.0, 'even')]
+        cells = [(label(*a), 'a', 34.0, 0, N, a, True, MEAN) for a in small]
+        cells += [(label(*a) + '@equiv', 'a', 34.0, 0, N, a, False, MEAN) for a in (a0, plain('n5', 'sync', 'overlay'), plain('even', 'stagger', 'overlay'), plain('n3', 'sync', 'overlay'))]
+        cells += [(label(*a) + '@full', 'a', 34.0, 0, 1_000, a, True, MEAN) for a in (a0, ('even', 'stagger', 'delta', 1.0, 0.25, 'even'))]
+        return cells
+    if ARGS.stage == 'premium':
+        return [(label(*a), sit, 34.0, i, N, a, True, MEAN) for sit in SITS for i in S for a in sweep]
+    cells = [(label(*a), sit, x, i, N, a, True, MEAN) for sit in SITS for x in XS for i in S for a in arms]
+    return cells + [(label(*a) + '@r3.5', sit, 34.0, i, N, a, True, 3.5) for sit in SITS for i in S for a in cut]
 
 
 def fmt(v):
@@ -136,7 +148,7 @@ def main():
     res = list(mp.get_context('fork').Pool(ARGS.workers, maxtasksperchild=1).imap_unordered(job, js, chunksize=1)) if ARGS.workers > 1 else [job(j) for j in js]
     ok = [r for _, r, e in res if r is not None]
     failed = [dict(job=list(map(str, i[:5])), why=e) for i, r, e in res if r is None]
-    head = ['arm', 'sit', 'x', 'seed', 'paths', 'years', 'council']
+    head = ['arm', 'sit', 'x', 'seed', 'paths', 'years', 'council', 'ret']
     ok.sort(key=lambda r: tuple(str(r[k]) for k in head))
     cols = head + sorted({k for r in ok for k in r} - set(head))
     with open(OUT / 'cells.csv', 'w', newline='\n') as fh:
@@ -154,7 +166,7 @@ def main():
                     if a is not None and abs(a - b) > 1e-9 * max(1.0, abs(a)):
                         bad[f'{k} y{y}'] = (a, b)
     full = {r['arm']: r['seconds'] for r in ok if r['arm'].endswith('@full')}
-    meta = dict(dry=DRY, cells=len(js), failed=failed, equivalence_bad=bad, equivalence_ok=None if not DRY else not bad and not failed, full_size_seconds=full, wall_s=round(time.time() - t0, 1), horizon=HFULL)
+    meta = dict(stage=ARGS.stage, dry=DRY, cells=len(js), failed=failed, equivalence_bad=bad, equivalence_ok=None if not DRY else not bad and not failed, full_size_seconds=full, wall_s=round(time.time() - t0, 1), horizon=HFULL)
     (OUT / 'meta.json').write_text(json.dumps(meta, indent=1, sort_keys=True), encoding='utf-8')
     print(json.dumps(meta, indent=1, sort_keys=True), flush=True)
     if failed:

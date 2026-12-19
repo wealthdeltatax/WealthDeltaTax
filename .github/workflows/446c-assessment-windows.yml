@@ -1,4 +1,4 @@
-# 446c S3: assessment windows, the refund-liquidity and reserve study (results/446c-assessment-windows/run.py). A study run, not a check: it starts on a push to the brief's branch only when the head commit message has [dry] or [run].
+# 446c S3: assessment windows, the refund-liquidity and reserve study (results/446c-assessment-windows/run.py). A study run, not a check: it starts on a push to the brief's branch only when the head commit message has [dry] (the smallest cell per arm and the equivalence unit), [run] (the arms of the normal paths) or [run2] (the premium sweep): two jobs, so neither nears the six-hour limit.
 # Read a finished run with .github/workflows/read.yml (291c) or the log (decode_read.py).
 name: 446c assessment windows
 run-name: 446c ${{ inputs.by || 'code' }} assessment windows
@@ -12,16 +12,29 @@ concurrency:
   group: study-446c-${{ github.ref }}
   cancel-in-progress: false          # a cancel would lose the run
 jobs:
-  study:
+  arms:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') || contains(github.event.head_commit.message, '[dry]')
     uses: ./.github/workflows/study-reusable.yml
     with:
       brief: 446c
       role: ${{ inputs.by || 'code' }}
-      driver: results/446c-assessment-windows/run.py --workers {nproc} --out out ${{ contains(github.event.head_commit.message, '[dry]') && '--dry' || '' }}
+      driver: results/446c-assessment-windows/run.py --workers {nproc} --out out --stage arms ${{ contains(github.event.head_commit.message, '[dry]') && '--dry' || '' }}
       tables: results/446c-assessment-windows/tables.py out
       out_dir: out
-      artifact: assessment-windows-results
+      artifact: assessment-windows-arms
+      timeout: 350
+      print: tables.md meta.json cells.csv
+      print_max_kb: 600
+  premium:
+    if: contains(github.event.head_commit.message, '[run2]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 446c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/446c-assessment-windows/run.py --workers {nproc} --out out --stage premium
+      tables: results/446c-assessment-windows/tables.py out
+      out_dir: out
+      artifact: assessment-windows-premium
       timeout: 350
       print: tables.md meta.json cells.csv
       print_max_kb: 600
