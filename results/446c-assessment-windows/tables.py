@@ -7,7 +7,7 @@ Situations a and b, paces and the fund's return are never pooled: one block per 
 3. THE ELECTION: `volatile` beside `even` (same mix, stagger, base), every measure of section 1 as a difference.
 4. THE PREMIUM BREAK-EVEN (the premium stage): for each arm and levy, the deferral charge d at which the PV gap to year 300 at the fund's return 4.74 (the open balance added) is zero, by a straight line through the swept points
    (d = 0 is the arm of the arms stage), and the gap at the largest charge swept; "beyond" says the line crosses zero above the sweep."""
-import csv, json, sys
+import csv, json, re, sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -103,7 +103,8 @@ def interp(pts):
     return (sy - b * sx) / n, b                                              # intercept, slope
 
 
-sweep = [r for r in rows if '-d' in r['arm'] or '-f' in r['arm']]
+DV, FV = re.compile(r'-d(\d[\d.]*)(?=-|$|@)'), re.compile(r'-f(\d[\d.]*)(?=-|$|@)')       # the deferral and the levy in an arm label (`-delta` is the base, not a charge)
+sweep = [r for r in rows if DV.search(r['arm']) or FV.search(r['arm'])]
 if sweep:
     md += ['### 4. The premium break-even (pace 34, fund return 4.74): the deferral charge d (percent a year) at which the PV gap to year 300 at 4.74, open balance added, is zero', '']
     out = []
@@ -111,14 +112,14 @@ if sweep:
         fam = defaultdict(list)
         for r in rows:
             if r['sit'] == sit and r['x'] == '34' and r['ret'] == '4.74' and r['council'] == 'pro' and r['paths'] == '1000':
-                a = r['arm'].split('-d')[0].split('-f')[0]
-                fam[(a, r['arm'].split('-f')[1].split('-')[0] if '-f' in r['arm'] else '0')].append(r)
+                fv = FV.search(r['arm'])
+                fam[(FV.sub('', DV.sub('', r['arm'])), fv.group(1) if fv else '0')].append(r)
         a0 = [r for r in rows if r['sit'] == sit and r['x'] == '34' and r['ret'] == '4.74' and r['arm'] == A0 and r['paths'] == '1000']
         b = mean(a0, 'pvo300_s4.74')
         for (a, lev) in sorted(fam):
             pts = defaultdict(list)
             for r in fam[(a, lev)]:
-                d = float(r['arm'].split('-d')[1].split('-')[0]) if '-d' in r['arm'] else 0.0
+                d = float(DV.search(r['arm']).group(1)) if DV.search(r['arm']) else 0.0
                 if num(r.get('pvo300_s4.74')) is not None:
                     pts[d].append(num(r['pvo300_s4.74']))
             if len(pts) < 3 or lev == '0' and 0.0 not in pts:
