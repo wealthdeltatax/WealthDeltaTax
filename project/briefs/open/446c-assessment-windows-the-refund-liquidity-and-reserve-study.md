@@ -1,10 +1,10 @@
 # 446: Assessment windows: the refund-liquidity and reserve study
 
-- **Status:** unassigned; written 2026-12-19 from the author's request and OA-20261218-10; no agent yet
-- **Agent:** none
+- **Status:** ready; assigned to agent 2 (the guru's choice 2026-12-19, the author may swap); S1 is read-only and may start now; written from OA-20261218-10
+- **Agent:** 2
 - **Needs:** none
 - **Length:** 3
-- **Asks:** the author: wanted at all, and which agent
+- **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-19
 - **Depends on:** 415c (run 10's base); 436c (the fund's reserve and the identity); 443c (the smoothed-bill code); OA-20261218-10; the old papers read for the equations only (`papers/legacy/5_Valuing_Wealth.md` sections 3.1, 3.2, 4.4 and 8; VAL.A section E, `papers/legacy/5a_*` and `5b_*`)
 - **Read:** `project/inbox/from-openai/OA-20261218-10-assessment-windows-as-shock-absorber.md`; `model-specs/limitations.md`; `model-specs/assumptions-ledger.md`; `results/run10/report.md`; `results/fund-rules/report.md`; `results/route-split/report.md` (the routes); the model's yearly settlement (`model/model_v3/core/burden.py`, `runner/`): find where a year's delta is taxed or refunded
