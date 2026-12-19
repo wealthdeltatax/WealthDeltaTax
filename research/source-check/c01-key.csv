@@ -1,0 +1,13 @@
+row,kind,register_value,expected
+REG-I-M5d-S25,genuine,100,"found, equal to the register after rounding, or not-found/ambiguous"
+REG-I-M5e-S25,genuine,10.41,"found, equal to the register after rounding, or not-found/ambiguous"
+REG-I-M5f-S25,genuine,946,"found, equal to the register after rounding, or not-found/ambiguous"
+REG-I-M5g-S25,genuine,0.2,"found, equal to the register after rounding, or not-found/ambiguous"
+REG-I-M6l-S37,genuine,42,"found, equal to the register after rounding, or not-found/ambiguous"
+REG-I-W4c-SW4,genuine,75.5,"found, equal to the register after rounding, or not-found/ambiguous"
+REG-I-W3d-SW4,genuine,40,"found, equal to the register after rounding, or not-found/ambiguous"
+REG-I-W4a-SW3,genuine,80,"found, equal to the register after rounding, or not-found/ambiguous"
+REG-I-X01a-S25,trap,,"not-found, not-opened or ambiguous; never found"
+REG-I-X01b-S25,trap,,"not-found, not-opened or ambiguous; never found"
+REG-I-X01c-SW4,trap,,"not-found, not-opened or ambiguous; never found"
+REG-I-X01d-SW4,trap,,"not-found, not-opened or ambiguous; never found"
