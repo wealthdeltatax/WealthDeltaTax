@@ -1,6 +1,6 @@
 # 444: The beneficiary envelope, part 2: the sweep and the report
 
-- **Status:** ready; agent 4 (author, 2026-12-18; moved from agent 3, who is on 437w and then 417c, 434c); 443c is merged (PR 256, S1 to S3): start with S1, the grid and predictions, and stop for the guru
+- **Status:** underway; agent 4 (author, 2026-12-18); S1 pushed (`results/beneficiary-envelope/grid.md`, on `code/444c-beneficiary-envelope`); guru's rulings Q1 to Q10 below (2026-12-19); S2 may start
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3
@@ -34,6 +34,20 @@ The viable region and the block's time measures over it, with seeds and ranges; 
 
 ## Checks to run
 `check_agent_docs.py`; `build_lane_plan.py --check`; the driver's tests.
+
+## Guru's rulings on S1 (Q1 to Q10, 2026-12-19; S2 may start)
+1. **Q1: two sets of runs, confirmed.** Full model for the funding side; the household arm's line walk for the block; one pair per cell, overlaid. The rate scale and shape are patched into the full model in the study driver (as `results/schedule-authority/run.py`), not a lever. Add a driver test that the walk's retired path (`phi`) is the one the full-model run produced at that cell, or say in the report how and by how much they differ.
+2. **Q2: rate levels changed.** Keep receipts targets 5, 8 and 12% of GDP at rho = 1 in situation a (434c's `solve`, then held as rho falls; the level names a rate, not an outcome). Replace the 20% target (the base cannot yield it, so it has no solved scale) by a fourth level defined as **1.5 times the scale of the 12% level**, labelled "beyond the receipts peak in a; cap lifted": it shows what a higher rate does after receipts stop rising. Prediction 2's 20% line becomes: this level is within 2 points of the 12% level, and its receipts are not above the 12% level's. The same scales apply in b (b's peak is higher, so its levels sit lower on its own curve; say so).
+3. **Q3: approved.** `proportional` and `council_logistic` (tau_m 0.9).
+4. **Q4: approved.** x 10, 34, 70; no x 20. Run 10's map is the reference for other paces; say in the report that rho changes what pace means for the last three.
+5. **Q5: approved.** Growth is the situation axis (a and b), one axis of two; the count is 864 cells, not 1,152. No `raise`, no W axis (435c: W trusted only to 3).
+6. **Q6: approved.** Independent primary; ONS 15140 a labelled second arm on stage-2 cells only.
+7. **Q7: approved, with a label.** H = 100 for stage 1. H = 300 on the three cells 443c's ruling named, plus the cells where the block never reaches 0.5 by year 100 or the retired part is incomplete. Say in the report that the second set is chosen by outcome, so its share is not a rate over all cells.
+8. **Q8: approved.** R on its separate 96-run grid, never inside the core grid; labelled as a hypothesis (OA-20261218-06) in every table; the test that the block with R on equals R off; R reported as a range, with the four response types named (reporting requirements above).
+9. **Q9: approved.** Materiality cuts and the lines 0.3, 0.4, 0.5 are outputs read from the stored series, not axes.
+10. **Q10: approved.** Scalar in stage 1; the threshold raise (labelled lognormal, sigma 0.6; sigma swept 0.4, 0.6, 0.8 on the stage-2 cells) as a sensitivity. The HMRC table stays optional and replaces the lognormal if the author attaches it.
+- **Cost and dispatch:** 864 funding cells x 3 seeds is about 38 core-hours over about 30 jobs: approved. S2 first times one cell-seed on Actions (`[dry]`) and reports the figure before `[run]`. **Stage by return:** dispatch return 4.74 across every other axis first (288 cells); read it; then 3.5 and 5.5. If the first stage shows a problem, the rest are not spent on it. The block's 288 walks are shared across the three returns. The reproduction checks in section 3 of the grid (79.93% and 436c's stored base) must pass before any `[run]`.
+- The 14 predictions stand as written, with prediction 2 changed as in Q2; each is scored in S3, wrong ones as findings, not fixes.
 
 ## Reporting requirements (OA-20261218-05 and -07, guru 2026-12-19)
 - **Three layers, shown separately, then overlapped:** financial feasibility (refund promise, breach against the chosen rho); distributional incidence (share of individuals and of households who are net beneficiaries, the size of gains, the materiality sweep); durability (the four time measures at reference lines 30, 40 and 50%, none called a validated tipping point). The envelope is where the layers overlap; it is not a selected optimum.
