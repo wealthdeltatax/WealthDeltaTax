@@ -21,7 +21,7 @@ TODAY = datetime.date.today().isoformat()
 BY = "source_check_notes.py (agent 5)"
 REG = {x["id"]: x for x in json.load(open(ROOT / "data/input-register/inputs.json"))["inputs"]}
 MAP = {"not-found": "source-not-found", "unreachable": "source-unreachable", "paywalled": "source-paywalled",
-       "ambiguous": "not-checked", "not-opened": "not-checked"}
+       "ambiguous": "not-checked", "not-opened": "not-checked", "not-answered": "not-checked"}
 
 
 def nums(s):
@@ -60,7 +60,7 @@ def note_header(note_id):
 
 def batch_rows(batch):
     t = (ROOT / f"project/inbox/to-openai/source-read-batches/{batch}.md").read_text()
-    return re.findall(r"^\| (REG-[\w.\-]+) \|", t, re.M)
+    return re.findall(r"^\| ((?:REG|BIB)-[\w.\-]+) \|", t, re.M)
 
 
 def recompute(rid):
@@ -113,12 +113,18 @@ def check(rows):
         if why:
             st, ev = "not-checked", f"note check failed: {why}"
         elif rd == "found":
-            vals = nums(r["number_stated"]); cen = float(reg["central"]); d = decimals(cen)
+            vals = nums(r["number_stated"])
+            if reg["central"] is None:
+                st = "not-checked"
+                ev = f"register has no single central value (null), nothing to compare: reader found {r['number_stated']} ({r['unit']}, {r['period']}); {loc}"
+                res.append((rid, st, ev, r)); continue
+            cen = float(reg["central"]); d = decimals(cen)
             hit = any(round(v, d) == round(cen, d) for v in vals)
-            inside = any(reg["low"] - 1e-9 <= v <= reg["high"] + 1e-9 for v in vals)
+            lo, hi = reg["low"], reg["high"]
+            inside = lo is not None and hi is not None and any(lo - 1e-9 <= v <= hi + 1e-9 for v in vals)
             if reg["judgement"] or r["register_row_is_judgement"] == "yes":
                 st = "not-checked"
-                ev = f"judgement (J): the register value derives from other figures. Reader found {r['number_stated']} ({r['unit']}), {'inside' if inside else 'outside'} the register range {reg['low']:.6g} to {reg['high']:.6g} (central {reg['central']}); {loc}"
+                ev = f"judgement (J): the register value derives from other figures. Reader found {r['number_stated']} ({r['unit']}), {'inside' if inside else 'outside'} the register range {lo} to {hi} (central {reg['central']}); {loc}"
             elif r["chart_label_read"] == "yes":
                 st = "not-checked"
                 ev = f"chart-label read, not promoted on the reader's word: needs agent 5's own read. Reader: {r['number_stated']}, {'equals' if hit else 'differs from'} the register {reg['central']}; {loc}"
@@ -142,13 +148,48 @@ def check(rows):
     return led, res
 
 
+def check_bib(rows):
+    """B batches: the reader compares the record with the entry. record-found with nothing to report = verified-by-reader;
+    any difference named = mismatch; no record = source-not-found; unreachable = source-unreachable."""
+    led = {r["id"]: r for r in csv.DictReader(open(OUT / "ledger.csv"))}
+    hdr = {n: note_header(n) for n in {r["note_id"] for r in rows}}
+    for batch in {r["batch"] for r in rows}:
+        want, got = batch_rows(batch), [r["row"] for r in rows if r["batch"] == batch]
+        bad = [w for w in want if got.count(w) != 1] + sorted(set(got) - set(want))
+        if bad:
+            raise SystemExit(f"{batch}: row ids not matching the batch file: {bad[:5]}")
+    res = []
+    for r in rows:
+        src = f"identifier: {r['identifier_found'] or 'none'}; record: {r['title'][:120]} ({r['authors'][:80]}, {r['year']}, {r['venue'][:80]}); url: {r['url']}; read {r['date_read']} in {r['note_id']}"
+        if hdr[r["note_id"]]:
+            st, ev = "not-checked", f"note check failed: {hdr[r['note_id']]}"
+        elif r["read"] == "record-found" and not r["differs"].strip():
+            st, ev = "verified-by-reader", f"record found and matches the entry; {src}"
+        elif r["read"] in ("record-found", "record-differs"):
+            st, ev = "mismatch", f"reader names a difference: {r['differs']} | {src}"
+        elif r["read"] == "no-record-found":
+            st, ev = "source-not-found", f"no record found (evidence, not proof): {r['differs']} | {src}"
+        elif r["read"] == "unreachable":
+            st, ev = "source-unreachable", f"unreachable: {r['differs']} | {src}"
+        else:
+            st, ev = "not-checked", f"reader said {r['read']}; {r['differs']}"
+        res.append((r["row"], st, ev, r))
+    return led, res
+
+
 if __name__ == "__main__":
     path = Path(sys.argv[1])
     rows = list(csv.DictReader(open(path)))
-    led, res = check(rows)
+    led, res = (check_bib if "identifier_found" in rows[0] else check)(rows)
     import collections
     group = collections.Counter()
-    for rid, st, ev, r in res:
+    for i, (rid, st, ev, r) in enumerate(res):
+        old = led[rid]["status"]
+        if old in ("verified-quote", "verified-number") and st in ("verified-by-reader", "not-checked", "source-not-found", "source-unreachable"):
+            led[rid]["evidence"] += f" | reader ({st}): {ev[:400]}"   # never downgrade a hashed verification
+            continue
+        if old in ("verified-quote", "verified-number") and st == "mismatch":
+            ev = f"CONFLICT: local check said {old} ({led[rid]['evidence'][:200]}); reader says: {ev}"
         led[rid].update(status=st, evidence=ev[:1500], checked_by=BY, checked_on=TODAY, made_by=led[rid]["made_by"])
         g = "judgement (J)" if ev.startswith("judgement") else "chart-label pending" if ev.startswith("chart-label") else st
         group[g] += 1
