@@ -1,6 +1,6 @@
 # 445: Governing Council chambers: the DR pool and the TP bond
 
-- **Status:** underway; assigned to agent 6 (author, 2026-12-18); split out of 444c S4; S1 pushed (`results/chambers/design.md`, `predictions.md`); guru's rulings G1 to G6 below (2026-12-18); S2 may start
+- **Status:** done; PR 257 merged and retired 2026-12-19
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 2
