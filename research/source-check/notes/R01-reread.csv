@@ -4,3 +4,6 @@ REG-I-M5i-S27,sample,agrees,"WebFetch of the Tax Justice UK post: bullet 'A 2% w
 REG-I-H1h-SH1,chart-label,not-confirmed,"30.1 appears only among Figure 3.3 chart labels (p. 8) in the extracted text; the text does not say which bar it belongs to; no table or sentence gives it",2026-12-19
 REG-I-H1i-SH1,chart-label,not-confirmed,"31.8 appears only among Figure 3.3 chart labels (p. 8); attribution to the 4th-quintile bar not confirmed; no table or sentence gives it",2026-12-19
 REG-I-H4c-SH1,chart-label,not-confirmed,"3.6% appears only among Figure 3.2 chart labels (p. 7); Table 4.1 gives top-quintile VAT in pounds (5,145), not as a percentage; attribution not confirmed",2026-12-19
+REG-I-H1h-SH1,chart,agrees,"WebFetch of the Civitas PDF: Figure 3.3 'All taxes' 3rd quintile 30.1% is a printed data label; label-to-bar matched by order and checked against body text (37.9% bottom, 37.1% top)",2026-12-19
+REG-I-H1i-SH1,chart,agrees,"WebFetch of the Civitas PDF: Figure 3.3 'All taxes' 4th quintile 31.8% is a printed data label (same caveat on label order)",2026-12-19
+REG-I-H4c-SH1,chart,agrees,"WebFetch of the Civitas PDF: Figure 3.2 VAT top quintile 3.6% is a printed data label; other indirect 3.9%, total indirect 7.5% matches body text",2026-12-19

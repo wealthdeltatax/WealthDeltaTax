@@ -27,11 +27,33 @@ BIB-IAIS2017,unreachable,found-differs,"search: ICPs exist (adopted Nov 2018 ver
 BIB-Pierson2000,sample,agrees,Crossref: APSR 94(2),2026-12-19
 BIB-StraubWerning2020,sample,agrees,"Crossref: AER 2020, Chamley-Judd Revisited",2026-12-19
 BIB-SaezZucman2016,sample,agrees,Crossref: QJE 131(2) 519-578,2026-12-19
-BIB-Dahl1985,differ,disagrees,"search: Kirkus release date April 1 1985 and an Open Library 1985 edition; reader says publisher/library records give 1986 - sources conflict, unresolved (paperback may be 1986)",2026-12-19
-BIB-Hasen2017,differ,inconclusive,"search: Yale UP and library records seen but no year in the snippets; Perspectives on Politics review exists; year (2016 hardback vs 2017 paperback) unresolved",2026-12-19
+BIB-Dahl1985,differ,unresolved,"UNRESOLVED year conflict (reader and my read disagree or neither settles it; not picked). search: Kirkus release date April 1 1985 and an Open Library 1985 edition; reader says publisher/library records give 1986 - sources conflict, unresolved (paperback may be 1986)",2026-12-19
+BIB-Hasen2017,differ,unresolved,UNRESOLVED year conflict (reader and my read disagree or neither settles it; not picked). search: Yale UP and library records seen but no year in the snippets; Perspectives on Politics review exists; year (2016 hardback vs 2017 paperback) unresolved,2026-12-19
 BIB-TaxWatch2025,differ,agrees,"search: 'State of Tax Administration 2024' published 10 Oct 2024; a separate 'State of Tax Administration 2025' report exists, so the entry may mean the 2025 report with the 2024 title",2026-12-19
-BIB-Weisbach2000,differ,inconclusive,"search: no record found with the entry's title 'A Partial Mark-to-Market Tax'; reader's title 'System' not confirmed by me",2026-12-19
+BIB-Weisbach2000,differ,inconclusive,search: no record found with the entry's title 'A Partial Mark-to-Market Tax'; reader's title 'System' not confirmed by me,2026-12-19
 BIB-Wilson1980,differ,agrees,"search: Cambridge, Kirkus and Berkeley records list 'The Politics of Regulation, edited by James Q. Wilson' (Basic Books 1980)",2026-12-19
-BIB-FungWright2003,differ,agrees,"search: Verso/Harvard Ash/Wisconsin records list Fung and Wright as editors of Deepening Democracy",2026-12-19
-BIB-ResolutionFoundation2020,differ,partly,"search: RF PDF uploaded under /2020/12/ but the page dates 3 Jan 2021; LSE and Warwick records carry a 2021 working paper; year 2020 vs 2021 depends on the version",2026-12-19
-BIB-Shaviro2021,differ,inconclusive,"search: no Columbia Journal of Tax Law record titled 'Taxing Gains at Death' by Shaviro found",2026-12-19
+BIB-FungWright2003,differ,agrees,search: Verso/Harvard Ash/Wisconsin records list Fung and Wright as editors of Deepening Democracy,2026-12-19
+BIB-ResolutionFoundation2020,differ,unresolved,UNRESOLVED year conflict (reader and my read disagree or neither settles it; not picked). search: RF PDF uploaded under /2020/12/ but the page dates 3 Jan 2021; LSE and Warwick records carry a 2021 working paper; year 2020 vs 2021 depends on the version,2026-12-19
+BIB-Shaviro2021,differ,inconclusive,search: no Columbia Journal of Tax Law record titled 'Taxing Gains at Death' by Shaviro found,2026-12-19
+BIB-Auerbach1991,differ,agrees,"WebFetch NBER w2792: working paper 1988; page cites AER 81(1) 167-178, March 1991 (citation credited to an unnamed source). Entry cites the 1991 AER version, so the entry is consistent; only the URL is the 1988 WP",2026-12-19
+BIB-EuropeanCommission2026,differ,inconclusive,my fetch of the op.europa.eu page failed; search finds the study at WIFO (wifo.ac.at publication pages) but the snippets do not list authors; 17 authors not confirmed,2026-12-19
+BIB-HMRC2025a,differ,agrees,WebFetch gov.uk: page is 'HMRC annual report and accounts: 2024 to 2025' (17 July 2025); the Executive summary is a separate linked HTML document,2026-12-19
+BIB-IVSC2022,differ,inconclusive,WebFetch ivsc.org/standards: page offers 'the latest edition' by registration form and does not name the edition or date; it does not mention the 2022 edition. Reader's 2024 claim not confirmed,2026-12-19
+BIB-ResolutionFoundation2026,differ,agrees,"WebFetch RF page: 'The OBR: 15 years on', authors Ruth Curtice, James Smith, Imogen Stone, 19 February 2026",2026-12-19
+BIB-McKinseyGWW2026,differ,agrees,"WebFetch: URL is 'Household wealth watch' (6 Aug 2026), which links to 'The global balance sheet 2026: Imbalance and divergence' dated 23 July 2026",2026-12-19
+BIB-UBS2025,differ,agrees,WebFetch: the page presents the UBS Global Wealth Report 2026 and does not mention a 2025 edition,2026-12-19
+BIB-VDem2026,differ,agrees,"WebFetch: v16, March 2026; citation lists about 50 individual authors led by Coppedge, Gerring, Knutsen, Lindberg; DOI 10.23696/vdemds26",2026-12-19
+BIB-Fishkin2009,differ,agrees,search: library and Perspectives on Politics records for the 2009 OUP print edition exist; online date not checked,2026-12-19
+BIB-Levi1988,differ,inconclusive,"search: UC Press, Stanford and TAMU records exist; the year is not in the snippets",2026-12-19
+BIB-Simons1938,differ,agrees,search: library records give 'Personal income taxation ; the definition of income as a problem of fiscal policy',2026-12-19
+BIB-Tsebelis2002,differ,inconclusive,search: Princeton UP and Project MUSE records exist; Russell Sage co-publisher not visible in the snippets,2026-12-19
+BIB-VOA2024,sample,agrees,WebFetch gov.uk: published 28 November 2024,2026-12-19
+BIB-OBR2023,sample,agrees,"WebFetch obr.uk: 'Economic and fiscal outlook - March 2023', 15 March 2023",2026-12-19
+BIB-ONS2025ASHE,sample,agrees,"WebFetch ons.gov.uk: 'Employee earnings in the UK: 2025', 23 October 2025",2026-12-19
+BIB-JakobsenEtAl2024,sample,agrees,WebFetch NBER w32153: title and five authors match; page also cites AER 116(10) 2026,2026-12-19
+BIB-PereiraGray2021,sample,agrees,search: RICS records for the Independent Review of Real Estate Investment Valuations exist,2026-12-19
+BIB-SakuraiBraithwaite2003,sample,agrees,search: ANU records with the same title,2026-12-19
+BIB-Wittgenstein1953,sample,agrees,"search: Cambridge review of the German text with English translation by Anscombe, Basil Blackwell, Oxford 1953",2026-12-19
+BIB-Piketty2014,sample,agrees,"search: Harvard University Press 2014, trans. Goldhammer, many reviews",2026-12-19
+BIB-North1990,sample,agrees,"search: Cambridge University Press records, ISBN 9780521397346",2026-12-19
+BIB-TetlockGardner2015,sample,agrees,search: Crown/Penguin Random House and WorldCat records,2026-12-19

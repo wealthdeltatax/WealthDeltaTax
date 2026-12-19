@@ -199,6 +199,9 @@ if __name__ == "__main__":
         for x in csv.DictReader(open(rr)):
             for rid, st, ev, r in res:
                 if rid == x["row"]:
+                    if x["kind"] == "chart" and x["outcome"] == "agrees" and led[rid]["evidence"].startswith("chart-label"):
+                        led[rid]["status"] = "verified-by-reader"     # label read by agent 5 too; both reads are summaries, never hashed
+                        led[rid]["evidence"] = led[rid]["evidence"] + f" | url {r.get('url','')}; both reads are text summaries"
                     led[rid]["evidence"] += f" | agent 5 re-read {x['date']} ({x['kind']}, WebFetch summary, not stored or hashed): {x['outcome']}: {x['detail']}"
     print(path.name, dict(group))
     if "--dry" not in sys.argv:
