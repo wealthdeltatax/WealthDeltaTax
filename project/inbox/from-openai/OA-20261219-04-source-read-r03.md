@@ -15,6 +15,8 @@ status: new
 
 R03: 10 rows found, 7 not-found, 3 ambiguous. Fagereng et al. report a substantial 18-percentage-point gap in average returns between the 10th and 90th net-worth percentiles, persistent individual return heterogeneity, and intergenerational persistence. The ONS FYE 2024 household-income bulletin does not publish the requested wealth-decile income cross-tabulation or tax-receipt incidence allocations. Groom and Maddison report a pooled elasticity estimate of 1.501, alongside method-specific estimates; some rows have multiple candidate estimates and are retained as ambiguous.
 
+Not-found rows: REG-I-D9a-S9, REG-I-D6b-S9, REG-I-D6c-S9, REG-I-D6d-S9, REG-I-D6i-S9, REG-I-D6j-S9, REG-I-D6k-S9.
+
 ## Evidence
 
 Date read for every row below: 2026-12-19.
