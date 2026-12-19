@@ -12,13 +12,14 @@ def names(**kw):
 
 
 def test_the_hooks_run_in_the_stated_order():
-    assert names() == list(wf.ORDER)
+    assert names() == [n for n in wf.ORDER if n != 'fund_gap']                      # the size rule and the gap rule are two forms of one cap: one of them is on
     assert [h.at for h in wf.year_hooks(**ON, **ARR, T=3, P=4)] == ['open', 'open', 'open', 'release', 'release']
 
 
 def test_a_lever_that_is_off_registers_no_hook_and_the_order_of_the_rest_stays():
     assert names(cpl=None, rsz=None, pdn=None, fcap=None) == []
     assert names(cpl=None, rsz=None, pdn=None, fcap=dict(multiple=2.0, use='replace')) == ['fund_cap']
+    assert names(fcap=dict(multiple=1.0, use='replace', gap=dict(margin=0.0, p='r_minus_g', k=3, start=0, ahead=0)), cpl=None, rsz=None, pdn=None) == ['fund_gap', 'fund_cap']
     assert names(rsz=None) == ['couple', 'paydown', 'fund_size', 'fund_cap']
     assert names(cpl=None, fcap=None) == ['return_size', 'paydown']
 

@@ -1,0 +1,18 @@
+{
+ "brief": "450c",
+ "name": "fund cap gap margin 0.5, k 3",
+ "args": [
+  "--lever",
+  "fund_cap_gap=on",
+  "--lever",
+  "fund_cap_margin=0.5",
+  "--lever",
+  "fund_cap_k=3",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

@@ -390,6 +390,8 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None):
         raise RunnerError('reserve_unit_gdp, l_bound, return_size_effect and debt_paydown_share need --fund waterfall')
     if ctx.fcap and ('waterfall' not in kw or ctx.fcap['use'] != 'rebate' and 'repl' not in kw):
         raise RunnerError('fund_cap needs --fund waterfall, and cap_release replace and replace_safe need the replacement too')
+    if ctx.fcap and ctx.fcap.get('gap') and 'repl' not in kw:
+        raise RunnerError('fund_cap_gap reads the council\'s replaced revenue D: it needs --fund waterfall with the replacement')
     if ctx.fflow and ('waterfall' not in kw or 'repl' not in kw):
         raise RunnerError('flow_cap needs --fund waterfall with the replacement')
     if ctx.arch and ('waterfall' not in kw or ('gate' in ctx.arch and 'repl' not in kw)):
