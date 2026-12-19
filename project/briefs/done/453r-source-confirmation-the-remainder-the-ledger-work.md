@@ -1,6 +1,6 @@
 # 453: Source confirmation, the remainder (2 of 3): the ledger work an agent can finish
 
-- **Status:** ready; assigned to agent 5 (the guru's choice 2026-12-19, the author may swap); 416r merged 2026-12-19; steps 1 to 5 now, step 6 after 452r
+- **Status:** done; PR 265 merged and retired 2026-12-20
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 3

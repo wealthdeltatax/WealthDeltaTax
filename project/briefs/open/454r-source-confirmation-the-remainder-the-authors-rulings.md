@@ -2,7 +2,7 @@
 
 - **Status:** hold; the author, last (2026-12-19: waits till 452r and 453r are done, in case anything else becomes the author's)
 - **Agent:** author
-- **Needs:** 416r, 452r, 453r
+- **Needs:** none
 - **Length:** 2
 - **Asks:** the author's ruling on each mismatch; any file the reader could not reach
 - **Author/date:** K. Ogata with the guru, 2026-12-19
@@ -19,7 +19,7 @@ What only the author can decide or supply.
 4. **The derived rows whose recipe did not reproduce the value** (from 453r): the author says which figure is right.
 5. **Paper citations (72 mismatch, 45 not checked):** parked until the papers are rewritten.
 
-## Results from 453r and 452r that land here (guru, 2026-12-19; files are in `results/416r-source-check/` once PR 265 merges)
+## Results from 453r and 452r that land here (guru, 2026-12-19; files are in `results/416r-source-check/` (PR 265 merged 2026-12-20))
 Final ledger count (990 rows): hashed 323; reader 204 (apart); derived-verified 98 (apart); judgement 77 (apart); mismatch 197; unreachable 6; not found 12; open 73.
 1. **Judgement rows (77), `judgement-rows.md`:** confirm each is a judgement (no source to find) or say what its source is.
 2. **Mismatch ranking, `mismatch-ranking-453r.csv` (72 register inputs, ranked by dependence):** rule on them in that order; this is item 1 of the list above, now ranked.
