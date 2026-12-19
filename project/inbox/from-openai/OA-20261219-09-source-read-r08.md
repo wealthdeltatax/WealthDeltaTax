@@ -15,6 +15,8 @@ status: new
 
 R08: 8 rows found, 9 not-found, 3 ambiguous. The 2020 OTS submission gives a static estimate of up to £12bn for taxing taxable gains at income-tax rates, but does not cost the full combination with ending uplift at death. HMRC says 45% of 2024-25 CGT came from gains of £5m or more. Onward's 2024 property-tax proposal uses separate local and national rates, and its report gives council-tax and stamp-duty revenue components from different years rather than one combined figure. The Sunday Times Rich List 2026 summary gives £784bn for the richest 350 entries. Skills for Care reports £12.60 median hourly care-worker pay in December 2025. Fagereng et al. state net saving is flat at 6-8% of disposable income from around the 20th wealth percentile upward. Advani et al. show multiple top-1% wealth-share estimates depending on measurement choices; the top-10% share is close to 52.4%. HMRC cash corporation-tax receipts for 2025-26 are £101.5bn.
 
+Not-found rows: REG-I-M8c-S32, REG-I-M6i-S36, REG-I-H3j-SH5, REG-I-H3i-SH6, REG-I-H3j-SH6, REG-I-W3b-SW2, REG-I-D4a-S3, REG-I-M8b-S33, REG-I-D4b-S8.
+
 ## Evidence
 
 Date read for every row below: 2026-12-19.
