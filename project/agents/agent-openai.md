@@ -30,6 +30,7 @@ Then, in this order: **Answer** (a paragraph; the number or recommendation first
 - **bug-suggestion:** stop at the suspected cause, where to look, and the check a full agent should run to confirm (a command, a test, an input). You cannot run it, so do not say it was tested or that it is fixed. No patches longer than a few lines.
 - **hypothesis / discussion:** state the claim, what would confirm or refute it, and what it would change. Commit a discussion note only when it concludes something; the rest stays in your chat.
 - **brief-deliverable:** the brief says what to produce; follow it and put its number only in `in-reply-to`.
+- **source-read batches (brief 447):** read, do not judge; the model's values are withheld. Answer every row of the batch exactly once in the format of `project/inbox/to-openai/source-read-batches/README.md`. A figure, quote or identifier you did not see on the page or record is `not-found` or `not-opened`, never filled from memory; `not-found` is a good answer. A quote is verbatim and at most 30 words.
 
 ## Do not
 Run or claim to run anything; claim a test passed; edit existing files; push to main; change a decision (`project/decisions.md` is the guru's); invent a source, a page number or a quote; give a single central forecast; copy long passages of any paper (short quotes with a link only).
