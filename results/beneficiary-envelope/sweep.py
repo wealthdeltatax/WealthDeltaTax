@@ -71,7 +71,7 @@ def scales():
     """{shape: {target: scale}} from solve.json (the solved scales); a smoke run without the file uses placeholders."""
     if SOLVE.exists():
         d = json.load(open(SOLVE))
-        return {s: {float(t): v['scale'] for t, v in d[s].items()} for s in d if s in SHAPES}
+        return {s: {float(t): v['scale'] for t, v in d[s].items() if t != 'peak'} for s in d if s in SHAPES}
     if ARGS.smoke or ARGS.time or 'pytest' in sys.modules:
         return SMOKE_SCALES
     sys.exit('solve.json is missing: run --solve first')
@@ -415,6 +415,16 @@ def timing():
     return t
 
 
+def safe_fund(job):
+    """A cell the model cannot run is written with its reason, never dropped (a failed cell is a finding, and one job's csv is not lost)."""
+    try:
+        return fund_cell(job)
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        return dict(rho=job[0], level=job[1], shape=job[2], x=job[3], situation=job[4], ret=job[5], seed=job[6], R=job[7] if len(job) > 7 else 0, status='failed', why=repr(e)[:300])
+
+
 def main():
     if ARGS.plan:
         plan()
@@ -441,15 +451,15 @@ def main():
             mine = [m[:7] if ARGS.kind == 'fund' else m for m in mine]
         if ARGS.workers > 1:
             with mp.get_context('fork').Pool(ARGS.workers, maxtasksperchild=8) as pool:
-                rows = pool.map(fund_cell, mine, chunksize=1)
+                rows = pool.map(safe_fund, mine, chunksize=1)
         else:
-            rows = [fund_cell(j) for j in mine]
+            rows = [safe_fund(j) for j in mine]
         write(rows, out / f'{ARGS.kind}.csv')
         return
     todo = block_jobs()
     mine = [(0.6, 'L8', 'council_logistic', 34, 'a'), (1.0, 'L5', 'proportional', 10, 'b')] if ARGS.smoke else todo[ARGS.part::ARGS.parts]
     mine = sorted(mine, key=lambda j: (j[4], j[3]))          # a process keeps one situation's captures at a time
-    res = [block_cell(j) for j in mine]
+    res = [block_cell(j) for j in mine]          # a block failure stops the job: it is a code error, not a model finding
     write([r[0] for r in res], out / 'block.csv')
     paths = [p for r in res for p in r[1]]
     with gzip.open(out / 'paths.csv.gz', 'wt', newline='') as fh:
