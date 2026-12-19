@@ -15,6 +15,8 @@ status: new
 
 R09: 3 rows found, 2 not-found, 1 ambiguous. ONS FYE 2024 reports mean equivalised original income of £9,600 for the poorest fifth and £116,600 for the richest fifth, and final income of £25,700 and £85,100 respectively; the batch row does not specify which income stage, so it is ambiguous. ONS FYE 2025 reports median household disposable income of £39,200. HMRC says additional-rate taxpayers paid £103bn of Income Tax in 2023-24, but its Personal Incomes Statistics do not supply a wealth denominator. The standard VAT rate is 20%. Gregg and Kanabar report a 0.3 wealth rank-rank slope. The Switzerland paper's abstract gives the 43% reported-wealth response and the 24% mobility and 21% housing components, but does not state the requested residual share; the body was not read.
 
+Not-found rows: REG-I-H4a-SH7, REG-I-W9e-SW9.
+
 ## Evidence
 
 Date read for every row below: 2026-12-19.
