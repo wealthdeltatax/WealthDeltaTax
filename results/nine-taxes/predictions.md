@@ -24,3 +24,6 @@ Guesses to be scored, not results. Basis: 444c's report (council shape, level 8%
 
 ## What would change my mind
 3, 4 and 11 rest on the equity proxy for wealth lines (design.md Q3); a proxy that puts more equity in D6 to D8 would move 11 toward 0. 10 rests on the marginal lines being D6 to D10a, which is read from 434c's by-line table at 8%, not from this arm at year 30.
+
+## Disclosure
+After this file was written a 20-path, one-seed smoke of the driver was run to test the code and its tables were looked at once (case A at rho 1, situation a: stamp duties led the year-30 Shapley values). No prediction was changed. The smoke is not a result.

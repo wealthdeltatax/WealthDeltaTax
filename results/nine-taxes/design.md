@@ -67,3 +67,6 @@ The corporation-tax relief of a household in year t is PHI_corp(t) x (the tax's 
 
 ## 5. Not done and limits
 No incidence is chosen for corporation tax; no behavioural response by tax; no change to `burden.py`; the within-decile distribution is not held (no per-household p10 to p90); the capital leg's equity proxy is a stand-in for direct shares, pooled funds and pensions on one basis (the note says no source gives this); the labour and consumer legs have no UK decile incidence in the sources read (the proxies are the pack's NICs and VAT shares); situation b uses a's scales as 444c's main grid does.
+
+## 6. The guru's answers to Q1 to Q8 (2026-12-19) and what S2 built
+Q1 to Q8 approved as proposed; the author asks for **a note of every assumption to be checked later**: `assumptions.md` (A1 to A24), carried into the report. S2: `run.py` (reuses 444c's `council_walk` and `inc_by_tax`; the steady state ss from 434c's walk; the cases of section 3 as `CASES`; the exact 2^7 coalitions for A, B, C and C', and none, all, corporation tax alone and all but corporation tax for the others), `tables.py`, `tests/project/test_nine_taxes.py` (7), workflow `448c nine taxes`. One walk per (situation, seed, rho): the cases are post-processing. Under the independent arm the capital leg is the same in every income decile (assumptions A14).

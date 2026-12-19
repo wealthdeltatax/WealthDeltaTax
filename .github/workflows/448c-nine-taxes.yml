@@ -1,0 +1,39 @@
+# 448c: the nine taxes one by one and the corporation-tax incidence range (results/nine-taxes/). Written from project/github/study-caller.yml.template. A study run, not a check: a push starts it only with a tag in the head commit message: [dry] (one seed, 20 paths, all post-processing, checks), [run] (every cell, three seeds). Reading the finished run needs no workflow of yours: dispatch .github/workflows/read.yml (291c).
+name: 448c nine taxes
+run-name: ${{ inputs.by || 'code' }} 448c nine taxes ${{ inputs.mode || (contains(github.event.head_commit.message, '[dry]') && 'dry') || (contains(github.event.head_commit.message, '[run]') && 'run') || '' }}
+on:
+  push:
+    branches: ['code/448*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      mode: {description: 'dry or run', default: 'dry', type: choice, options: [dry, run]}
+concurrency:
+  # the tag is in the group name: an untagged push (the commit that records a run id) falls in another group and cannot replace a queued study run
+  group: study-448c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && inputs.mode || contains(github.event.head_commit.message, '[dry]') && 'dry' || contains(github.event.head_commit.message, '[run]') && 'run' || 'none' }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  dry:
+    if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'dry') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[dry]'))
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 448c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/nine-taxes/run.py --dry --workers {nproc} --out out
+      out_dir: out
+      artifact: nine-taxes-dry
+      timeout: 30
+      print: results.json
+      print_max_kb: 200
+  run:
+    if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'run') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[run]'))
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 448c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/nine-taxes/run.py --workers {nproc} --out out
+      out_dir: out
+      artifact: ${{ format('nine-taxes-{0}', github.run_id) }}
+      timeout: 90
+      print: results.json tables.md
+      print_max_kb: 600
