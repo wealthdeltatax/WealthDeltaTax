@@ -15,6 +15,8 @@ status: new
 
 R07: 11 rows found, 6 not-found, 3 ambiguous. The ONS 2026 ASHE release gives median gross annual full-time earnings of £40,911. GOV.UK publishes 2026-27 income-tax and dividend rates, but neither source publishes the combined income-tax-plus-NIC effective rate at that median wage. Advani, Lonsdale and Summers report 52.2% of 2020 gains going to the top 5,000 taxpayers and state that half of 2020 CGT payers had paid CGT on at least one earlier occasion in the prior decade; the source does not directly state the complementary no-prior-gain share or the requested £125,140 income threshold. HMRC's ISA release reports £103,315 average ISA market value for holders with income of £150,000 or more. Resolution Foundation gives active wealth accumulation of 40% for the pandemic period and four-year wealth rank correlations of 74% and 77% by income group. The King's College proposal uses a £100m household threshold and estimates £10.4bn in 2026. The Wealth Tax Commission states 7-17% of the initial base could be lost to avoidance at a 1% annual rate; that is only the nearest evidence for the broader behavioural-loss row.
 
+Not-found rows: REG-I-T1d-ST2, REG-I-T1d-ST4, REG-I-T2d-ST8, REG-I-T6m-ST8, REG-I-D6d-S20, REG-I-D6k-S20.
+
 ## Evidence
 
 Date read for every row below: 2026-12-19.
