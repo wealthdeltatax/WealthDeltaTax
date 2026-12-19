@@ -1,4 +1,4 @@
-# 446c S3: assessment windows, the refund-liquidity and reserve study (results/assessment-windows/run.py). A study run, not a check: it starts on a push to the brief's branch only when the head commit message has [dry] or [run].
+# 446c S3: assessment windows, the refund-liquidity and reserve study (results/446c-assessment-windows/run.py). A study run, not a check: it starts on a push to the brief's branch only when the head commit message has [dry] or [run].
 # Read a finished run with .github/workflows/read.yml (291c) or the log (decode_read.py).
 name: 446c assessment windows
 run-name: 446c ${{ inputs.by || 'code' }} assessment windows
@@ -18,8 +18,8 @@ jobs:
     with:
       brief: 446c
       role: ${{ inputs.by || 'code' }}
-      driver: results/assessment-windows/run.py --workers {nproc} --out out ${{ contains(github.event.head_commit.message, '[dry]') && '--dry' || '' }}
-      tables: results/assessment-windows/tables.py out
+      driver: results/446c-assessment-windows/run.py --workers {nproc} --out out ${{ contains(github.event.head_commit.message, '[dry]') && '--dry' || '' }}
+      tables: results/446c-assessment-windows/tables.py out
       out_dir: out
       artifact: assessment-windows-results
       timeout: 350

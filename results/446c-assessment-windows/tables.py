@@ -1,4 +1,4 @@
-"""446c: tables from `out/` (cells.csv, meta.json written by run.py). Usage: python -I results/assessment-windows/tables.py out
+"""446c: tables from `out/` (cells.csv, meta.json written by run.py). Usage: python -I results/446c-assessment-windows/tables.py out
 One table per group of cells (situation, pace, paths, years, council), the arms in rows, the mean over seeds; the columns are the brief's measures and the separating diagnostic, each against A0 (the arm `n1-sync-overlay` of the group):
 the refund cash (years 1 to 30, % of GDP, and its change against A0), the peak of the 95th percentile of the yearly refund, the receipts (years 1 to 30, and the change), the accrued unpaid refund liability and the receipts delayed (% of GDP,
 year 10 and 100), the open balance at year 100 (billions), the premium paid (percent-of-GDP years to year 100), the breach (`fail_pct`, any year of the horizon), and the PV gap: the PV (s = 0, 1, 2 %, billions, to year 100 and 300) of cash

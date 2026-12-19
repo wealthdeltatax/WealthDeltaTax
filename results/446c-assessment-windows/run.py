@@ -6,7 +6,7 @@ Per cell: `summarize` of the proactive-council driver, D, T and L at the years 1
 the accrued unpaid refund liability and the receipts delayed (the memo lines, % of GDP at years 10, 30, 100), the premium paid, the reserve S and L, and THE SEPARATING DIAGNOSTIC: the present value, at the safe rate 0, 1, 2 %, of the
 cash receipts less refunds to the years 100 and 300 (billions of pounds, mean over paths) and the open balance at the year (receipts delayed less refunds owed), so the table reads the PV against A0's.
 EQUIVALENCE UNIT (the unreactive rule, so the fund cannot feed back into the schedule): an overlay arm with no premium has PV (s = 0) plus the open balance equal to A0's, to 1e-9. The run writes its outputs first, then exits non-zero if it fails.
-Actions only (--dry: the smallest cell per arm at 20 paths and 130 years, the equivalence unit, and A0 and the slowest arm at full size for the timing): NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/assessment-windows/run.py --workers N --out out [--dry]
+Actions only (--dry: the smallest cell per arm at 20 paths and 130 years, the equivalence unit, and A0 and the slowest arm at full size for the timing): NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/446c-assessment-windows/run.py --workers N --out out [--dry]
 (by hand: PYTHONPATH=model, no -I)."""
 import sys, os, json, time, argparse, importlib.util, multiprocessing as mp
 from dataclasses import replace
