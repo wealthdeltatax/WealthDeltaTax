@@ -26,6 +26,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-19: 452r written and held: the remainder of 416r (21 unreachable or not-found rows, 203 not-checked, 32 register mismatches to judge, 45 bibliography rows, the files to attach, the ten rules); the author takes it by hand. 450c S2 starts (agent 4).
 - 2026-12-19: 417c and 418c moved after run 11 (separate validation); 450c briefed (the fund cap that follows the residual gap, agent 4; run 11 waits for its verdict); 451c written (rename the results folders to start with the brief number); the rule is in force for new folders.
 - 2026-12-19: 449c merged (PR 262) and retired: the I1 check tolerance now allows for the rounding of huge units; the 54 failed cell-seeds re-run clean. OpenAI notes -23 to -30 indexed; 442c gained the evidence-integration register and reporting items R1 and R2.
 - 2026-12-19: 444c merged (PR 260) and retired: the beneficiary envelope sweep and report (`results/beneficiary-envelope/report.md`). Funding viable everywhere; the block follows pace, shape, situation. A model bug (I1 at flat rates) found, briefed as 449c; 448c is ready.

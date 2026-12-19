@@ -270,8 +270,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "5", name: "Agent 5", note: "416r (Source confirmation)" },
     { id: "6", name: "Agent 6", note: "448c (The nine taxes one by one), then 442c, 438c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "447r (Source confirmation, the reading batches)" },
-    { id: "E", name: "You · decisions", note: "decisions for 448c" },
-    { id: "G", name: "Held", note: "451c (Rename the results folders so each starts…)" }
+    { id: "E", name: "You · decisions", note: "decisions for 448c, 452r" },
+    { id: "G", name: "Held", note: "451c (Rename the results folders so each starts…), then 452r" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
@@ -286,7 +286,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "447r", lane: "O", at: 0, len: 3, st: "review", t: "Source confirmation, the reading batches: 166 register rows and 177 bibliography entries read by the OpenAI agent", needs: [], why: "416r cannot verify the web-only rows from a shell that gets 403 on ONS and similar hosts.", files: "project/inbox/to-openai/source-read-batches/ (the batches, m…" },
     { id: "448c", lane: "6", at: 0, len: 3, st: "ready", t: "The nine taxes one by one: the beneficiary block by tax, and the corporation-tax incidence range", needs: [], why: "The beneficiary block is a bundle: the six retired taxes plus the share rho of the last three.", files: "results/nine-taxes/ (driver, report, tables; workflow 448c n…" },
     { id: "450c", lane: "4", at: 0, len: 4, st: "under", t: "The fund cap that follows the residual replacement gap", needs: [], why: "436c reports the fund the combined-funding condition T + pF >= D needs: F* = max(D - T, 0) / p, where T is the net WDT flow available for replacement, D the receipts of the taxes already retired and p the sustainable distribution rate.", files: "model/model_v3/ (the cap in the fund step; the lever key and…" },
-    { id: "451c", lane: "G", at: 0, len: 2, st: "unassigned", t: "Rename the results folders so each starts with its brief number", needs: [{ id: "446c" }, { id: "448c" }, { id: "450c" }], why: "The author navigates `results/` by brief number.", files: "" }
+    { id: "451c", lane: "G", at: 0, len: 2, st: "unassigned", t: "Rename the results folders so each starts with its brief number", needs: [{ id: "446c" }, { id: "448c" }, { id: "450c" }], why: "The author navigates `results/` by brief number.", files: "" },
+    { id: "452r", lane: "G", at: 0, len: 3, st: "hold", t: "Source confirmation: the remainder (unreachable, missing and judged rows)", needs: [{ id: "416r" }], why: "416r checked most of the cited facts: 308 rows against a stored hash, 194 by the reader, with 264 mismatches, 10 unreachable, 11 not found and 203 not checked.", files: "" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -416,7 +417,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "skills", "t": "Re-upload the five role skills to your claude.ai account", "tag": "now", "when": "Before the next agent session that loads a role skill", "why": "The account copies of the role skills name guide paths that no longer exist (seen with `wdt-code` and `wdt-guru`). The repo copies are correct.", "steps": ["Upload the five `project/skills/*.skill` files (rebuilt 2026-12-05, brief 275c: stubs now 7 lines) to your claude.ai account, replacing the old copies"], "qs": []},
     {"id": "branches", "t": "Delete the old remote branches", "tag": "now", "when": "Housekeeping; the guru never deletes remote branches", "why": "Merged and abandoned `brief/*` branches clutter the repository. Only you delete remote branches.", "steps": ["`git fetch --prune origin`", "`git branch -r --merged origin/main` lists the merged ones", "Delete those on GitHub (Branches page) or `git push origin --delete <name>`; keep `inbox/openai` and any branch of a brief that is not yet merged"], "qs": []},
     {"id": "tag", "t": "Tag the legacy models", "tag": "later", "when": "Any time", "why": "Mark the last commit with the legacy models before the clean-up as `legacy-models-2026-11`.", "steps": ["`git tag legacy-models-2026-11 <commit>` then `git push origin legacy-models-2026-11`"], "qs": []},
-    {"id": "448c", "t": "448c: The nine taxes one by one", "tag": "decision", "when": "Needed for 448c", "why": "The beneficiary block is a bundle: the six retired taxes plus the share rho of the last three.", "steps": [], "qs": ["none (the OpenAI note on the ranges arrived: OA-20261219-22, copied to main)"], "bar": "448c"}
+    {"id": "448c", "t": "448c: The nine taxes one by one", "tag": "decision", "when": "Needed for 448c", "why": "The beneficiary block is a bundle: the six retired taxes plus the share rho of the last three.", "steps": [], "qs": ["none (the OpenAI note on the ranges arrived: OA-20261219-22, copied to main)"], "bar": "448c"},
+    {"id": "452r", "t": "452r: Source confirmation", "tag": "decision", "when": "Needed for 452r", "why": "416r checked most of the cited facts: 308 rows against a stored hash, 194 by the reader, with 264 mismatches, 10 unreachable, 11 not found and 203 not checked.", "steps": [], "qs": ["the author's judgement on each mismatch", "files to attach (CalPERS PDF, Ofgem allowed-return workbook, C48 and the other unreached C44 to C49 sources)"], "bar": "452r"}
   // todo:end
   ];
   var TODO_BY_ID = {}, TODO_BY_BAR = {};
