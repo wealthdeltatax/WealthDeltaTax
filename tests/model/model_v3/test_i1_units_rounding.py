@@ -1,0 +1,43 @@
+"""449c: invariant I1 allows the rounding of a wiped line's huge units and nothing more. The 444c sweep's failing line: a pension-only line (0.0378 million pounds), flat rate 0.381, lien on, units of 1e8 to 1e13 left by a rescale near zero."""
+import numpy as np
+import pytest
+
+from model_v3.runner.arm import CLASSES, HouseholdHook
+
+
+class Book:
+    def __init__(self, f, V, pen):
+        self.R = {'A': {'f': np.array([f]), 'V': np.array([V])}, 'Cv': {'f': np.array([-f]), 'V': np.array([V])}}
+        self.pen = np.array([pen])
+        self._fam = None
+
+    def family_true(self):
+        return np.array([self._fam]) if self._fam is not None else sum(x['f'] * x['V'] for x in self.R.values())
+
+
+def hook(pl, pen):
+    h = object.__new__(HouseholdHook)
+    h.c, h.PL, h.PK, h.PG = None, np.array([pl]), np.array([0.0]), np.array([0.0])
+    h.q = {k: np.array([0.0]) for k in CLASSES}
+    h.q['pension'] = np.array([pen])
+    return h
+
+
+def test_the_failing_line_passes_with_its_rounding():
+    b = Book(5.4e8, 0.5, 0.0377538)
+    b._fam = -0.0018124580383300781                       # the book's value; the lien is 0.0017838700620223826: a gap of 2.86e-5 (29 pounds)
+    hook(0.0017838700620223826, 0.0377538)._check(b)      # units of 5e8: allowed
+
+
+def test_the_same_gap_on_a_line_of_ordinary_units_still_fails():
+    b = Book(0.01, 0.5, 0.0377538)
+    b._fam = -0.0018124580383300781
+    with pytest.raises(ValueError, match='I1 fails'):
+        hook(0.0017838700620223826, 0.0377538)._check(b)
+
+
+def test_a_gap_beyond_the_units_rounding_fails_even_on_huge_units():
+    b = Book(5.4e8, 0.5, 0.0377538)
+    b._fam = -0.0018124580383300781 - 0.01                 # 10,000 pounds: not rounding
+    with pytest.raises(ValueError, match='I1 fails'):
+        hook(0.0017838700620223826, 0.0377538)._check(b)

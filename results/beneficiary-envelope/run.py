@@ -87,6 +87,7 @@ def block_series(bill, phi, inc, HH, J, curves=None, cuts=CUTS, floor=False):
 
 
 def checks(paths):
+    """443c's checks. WARNING (449c): run it in a process of its own. It leaves the model's state changed, so the 436c fund module's base cell, built after it in the same process, differs in 106 of 162 fields; and the fund cell built before it makes its own headline check fail. `sweep.py --check` runs it as `--check1` in a subprocess."""
     from model_v3.core import support as su, burden as bd
     out, ok = [], True
 

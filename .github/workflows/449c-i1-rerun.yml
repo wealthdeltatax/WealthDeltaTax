@@ -1,0 +1,27 @@
+# 449c: re-run the 54 cell-seeds of the 444c sweep that failed invariant I1 (results/beneficiary-envelope/i1-failed.json), at each of the three returns, with the fixed check. Not the sweep: 162 cell-seeds.
+name: 449c i1 rerun
+run-name: 449c ${{ inputs.by || 'code' }} i1 rerun
+on:
+  push:
+    branches: ['code/449*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-449c-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  rerun:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    strategy:
+      fail-fast: false
+      matrix:
+        ret: ['3.5', '4.74', '5.5']
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 449c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/beneficiary-envelope/sweep.py --kind fund --jobs-file results/beneficiary-envelope/i1-failed.json --rets ${{ matrix.ret }} --workers {nproc} --out out
+      out_dir: out
+      artifact: i1-rerun-${{ matrix.ret }}
+      timeout: 120
