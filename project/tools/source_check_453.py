@@ -432,6 +432,118 @@ def apply():
     return res
 
 
+# ---- steps 1 to 3: close the remaining held-file rows, the web judgement rows, the not-found rows ----------------
+def reg_note(rid):
+    for ln in open(ROOT / "model-specs/inputs.md"):
+        m = re.match(r"\| (I-[A-Z]\d+[a-z0-9]*) \|", ln)
+        if m and m.group(1) == rid:
+            return [x.strip() for x in ln.split("|")][7]
+    return ""
+
+
+def pdf_has(row, pat, page):
+    """True when regex pat occurs on PDF page `page` of the row's held file (the closure must rest on text that is there)."""
+    pg = run.pdf_pages(run.held_path(row["held_file"]))
+    return bool(re.search(pat, pg[page - 1]))
+
+
+def close_rows():
+    import csv, datetime, hashlib
+    today = datetime.date.today().isoformat()
+    led = list(csv.DictReader(open(run.OUT / "ledger.csv")))
+    for r in led:
+        r.setdefault("recipe", "")
+    by = {r["id"]: r for r in led}
+    BY = "source_check_453.py (agent 5)"
+    log = []
+
+    def setr(rid, st, ev, recipe="", held=None):
+        r = by[rid]
+        r["evidence"] = ev + " | earlier: " + r["evidence"]
+        r["status"], r["checked_by"], r["checked_on"] = st, BY, today
+        if recipe:
+            r["recipe"] = recipe
+        if held:
+            r["held_file"] = held
+        log.append((rid, st))
+
+    # verified-number: the figure is on the cited page of a held file
+    checks = [
+        ("REG-I-D4d-S5", r"1 per cent share rises from 18 per cent to 23 per cent", 29, "S5 PDF p. 29 (printed 424): the top 1 per cent share 'rises from 18 per cent to 23 per cent' once the missing top wealth is added; 18 is the WAS as published"),
+        ("REG-I-D4e-S5", r"total wealth is 5 per cent higher than survey estimates", 4, "S5 PDF p. 4: 'our central estimate of total wealth is 5 per cent higher than survey estimates'"),
+        ("REG-I-M5b-S24", r"more than \$1 billion in wealth would be required to pay a minimum amount of tax annually", 2, "S24 PDF p. 2: individuals with more than $1 billion in wealth would pay a minimum annual tax (the base-case threshold)"),
+        ("REG-I-W5c-SW5", r"between 14\.4% and 16\.5% . in 2016", 3, "S6 PDF p. 3 (cited pp. 3-4): the top 1% wealth share is between 14.4% and 16.5% in 2016-18; 16.5 is the national-accounts aggregate end (also pp. 2 and 13)"),
+    ]
+    for rid, pat, pg, text in checks:
+        assert pdf_has(by[rid], pat, pg), (rid, pat)
+        setr(rid, "verified-number", f"453r mechanical check, read in the held file: {text}")
+    # Table 16 cell
+    sh = sheets(ETB)["Table 16"]
+    assert abs(num(sh[50][1]) - 53.3) < 1e-9
+    setr("REG-I-H2b-SH11", "verified-number", f"453r: ETB reference tables FYE 2023-24, Table 16 row 51 (2023/24), column 'All individuals (%)' = {sh[50][1]}: the share of individuals in households receiving more in benefits than they pay in taxes")
+    # derived-verified with held operands
+    assert pdf_has(by["REG-I-D10c-S17"], r"around \$900.{0,40}about \$1500", 2)
+    setr("REG-I-D10c-S17", "derived-verified", "453r recipe: 100 x (1 - 900/1500) = 40; S17 PDF p. 2 prints the average post-tax sale-price fall of about 900 out of an average tax cut of about 1500 (the currency sign is read as $ by the text layer; the register says GBP); the 40% to sellers is the remainder of the 60% to buyers", recipe="100 x (1 - 900 / 1500) = 40 (S17 p. 2)")
+    assert pdf_has(by["REG-I-D5a-S13"], r"7.17 per cent", 1)
+    setr("REG-I-D5a-S13", "derived-verified", "453r recipe: midpoint of the published 7-17 interval = 12 (S13 PDF pp. 1-2 print 'shrink by 7-17 per cent'); the register calls the midpoint a judgement (J) but every operand is a printed figure", recipe="(7 + 17) / 2 = 12 (S13 pp. 1-2)")
+    # judgement: the register itself marks the value a judgement or a derivation; the note is the register's own words
+    J = ["REG-I-D5b-S13", "REG-I-D5c-S13", "REG-I-D5d-S13", "REG-I-D6b-S22", "REG-I-D6c-S22", "REG-I-D6i-S22", "REG-I-D6j-S22", "REG-I-D6g-S1",
+         "REG-I-D6g-S23", "REG-I-D10c-S18", "REG-I-M8c-S30", "REG-I-W1c-SW3", "REG-I-W3c-SW3", "REG-I-W8a-SW3", "REG-I-W8b-SW3", "REG-I-W6f2-SW7"]
+    for rid in J:
+        inp = by[rid]["where"].split("#")[1]
+        extra = ""
+        if rid == "REG-I-W8a-SW3":
+            extra = " Recomputed: 1 - sqrt(0.80) = 10.6 per cent a year (operand 'about 80% still in the top decile after two years' is the register's I-W4a, a figure from the same paper, not found by the reader)."
+        if rid == "REG-I-D5d-S13":
+            extra = " S13 PDF p. 14 prints the 22 per cent cut in reported inventories (Colombia); the low 0 is the register's judgement, so the midpoint 11 is not closed as derived."
+        if rid == "REG-I-M8c-S30":
+            extra = " Recomputed: I-M8a 10 + I-M8b 2.3 = 12.3 (register rows, not held cells)."
+        if rid == "REG-I-W6f2-SW7":
+            extra = " Recipe in derived-recipes.csv reproduces 9.0 from Table 2.2 plus the register's Pareto parameters (alpha 2.11, add-on 5%)."
+        setr(rid, "judgement", f"453r: the register marks {inp} a judgement (J) or a derivation; no figure to find in the held file. Register note: {reg_note(inp)[:260]}{extra}")
+    # mismatch findings
+    setr("REG-I-D4d-S6", "mismatch", "453r: S6 supports the register's LOW (14.4, top 1% share, PDF pp. 2-3: 'between 14.4% and 16.5%' in 2016-18) and not the central 18.0, which the register cites to S5 p. 29 (verified-number on REG-I-D4d-S5). The ledger compares the central; the row is a source-attribution gap, not a wrong figure")
+    setr("REG-I-M8b-S30", "mismatch", "453r: 2.3 is in the held IFS Green Budget 2025 on PDF pp. 126, 142 and 157 (p. 142: ending forgiveness of capital gains at death 'would raise around 2.3 billion a year by 2029-30 (before behavioural response)'), not on the cited pp. 5, 19, 20, 25, 29: fix the locator, the figure stands")
+    setr("REG-I-M8e-S30", "mismatch", "453r: 56.7 is not printed in S30; the register derives it as council tax 45.2 + residential SDLT 11.5 = 56.7 (operands from Neidle, not held), and cites S30 only for the 24.5 SDLT forecast. 45.2 + 11.5 = 56.7 reproduces", recipe="45.2 + 11.5 = 56.7 (register note; operands not held)")
+    setr("REG-I-W5d-SW5", "mismatch", "453r: S6 PDF p. 16 prints 'a top 10% share close to 52.4% under both measures'; 52.5 occurs nowhere in the file (the register low 52.4 is printed). Table 3 (cited p. 28) did not extract with the 52.5 figure; read the table image before changing the register")
+    # pack rows: row counts against the manifest, checked by check_pack at extraction; closed for the claim made (rows), not for the ONS content
+    for r in led:
+        if r["type"] == "pack-file" and r["status"] == "not-checked":
+            if "jst_r6" in r["id"]:
+                setr(r["id"], "mismatch", "453r: pack GBR manifest.json lists ten files and none is source/jst_r6.json; the file is in the pack folder (finding confirmed against the manifest)")
+            else:
+                setr(r["id"], "verified-number", "453r: the file's row count equals the manifest's rows, and its sha256 equals the manifest's (check_pack); scope: the pack's own consistency, not its content against the cited ONS table, which is not compared here")
+    # step 2: not-found rows, recomputed where the value derives from figures the reader quoted
+    for rid in ("REG-I-T1d-ST1", "REG-I-T1d-ST2", "REG-I-T1d-ST4"):
+        r = by[rid]
+        v = 100 * 0.28 * (40911 - 12570) / 40911
+        r["recipe"] = "(20% income tax + 8% employee NIC) x (median full-time gross 40,911 - 12,570) / 40,911 x 100"
+        r["evidence"] = f"453r: no held copy of this source (searched literature/, literature/readable/, data/); the reader's not-found stands. Recomputed: {v:.1f} from the ASHE median 40,911 the reader quoted (OA-20261219-08) and the 2026-27 basic rates and 12,570 threshold: register 19.4 {'reproduces' if round(v, 1) == 19.4 else 'does not reproduce'} | earlier: " + r["evidence"]
+    for rid in ("REG-I-T6l-ST6", "REG-I-W3b-SW2", "REG-I-H4b-ST1", "REG-I-D4g-S12", "REG-I-M8b-S33"):
+        by[rid]["evidence"] = "453r: no held copy of this source (searched literature/, literature/readable/, data/ by author, title and number); the reader's not-found stands, nothing further to check mechanically | earlier: " + by[rid]["evidence"]
+    # step 3: the web rows already marked judgement (J) by the note checker become status judgement
+    for r in led:
+        if r["status"] == "not-checked" and r["evidence"].startswith("judgement (J)"):
+            r["status"], r["checked_by"], r["checked_on"] = "judgement", BY, today
+            log.append((r["id"], "judgement"))
+    # manifest for new held files
+    man = list(csv.DictReader(open(run.OUT / "snapshots/manifest.csv")))
+    have = {m["path"] for m in man}
+    for f in (ETB,):
+        if f not in have:
+            man.append(dict(path=f, sha256=hashlib.sha256((ROOT / f).read_bytes()).hexdigest(), bytes=(ROOT / f).stat().st_size, date=today))
+    with open(run.OUT / "snapshots/manifest.csv", "w", newline="") as fh:
+        w = csv.DictWriter(fh, ["path", "sha256", "bytes", "date"]); w.writeheader(); w.writerows(man)
+    run.save(run.OUT / "ledger.csv", led)
+    return log
+
+
+if __name__ == "__main__" and sys.argv[1:2] == ["close"]:
+    import collections
+    log = close_rows()
+    print(len(log), collections.Counter(b for _, b in log))
+
+
 if __name__ == "__main__" and sys.argv[1:2] == ["apply"]:
     import csv, collections
     res = apply()
