@@ -15,6 +15,8 @@ status: new
 
 R04: 7 rows found, 9 not-found, 4 not-opened. The ONS household-spending article confirms that just under 40% of Great Britain households spent more than their income, but the article's linked data workbook was not accessible for the requested spending-to-wealth ratios. Deloitte publishes 2026-27 income-tax, employee-NIC and investment-income rates. HMRC reports £71.8bn in taxable dividends and £18.3bn in savings interest for 2023-24, and says dividends were 76.2% of specified investment/property income for taxpayers with income above £1m. The ONS preliminary 2026 balance-sheet release gives household net worth, but does not publish the requested household-net-worth/GDP ratio or the council-tax capitalisation counterfactual.
 
+Not-found rows: REG-I-H4d-SH8, REG-I-T1d-ST1, REG-I-T2e-ST1, REG-I-H4b-ST1, REG-I-T2c-ST9, REG-I-T2d-ST9, REG-I-T2e-ST9, REG-I-D4g-S12, REG-I-D10b-S12.
+
 ## Evidence
 
 Date read for every row below: 2026-12-19.
