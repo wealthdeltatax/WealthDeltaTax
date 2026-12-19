@@ -12,7 +12,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 446c (Assessment windows) | 418c |
 | Agent 3 | 417c (The spirit of the WDT in the author's plai…) |  |
-| Agent 4 | 444c (The beneficiary envelope, part 2) |  |
+| Agent 4 | 449c (The lien-netting invariant failure at flat…) |  |
 | Agent 5 | 416r (Source confirmation) |  |
 | Agent 6 | 448c (The nine taxes one by one) | 442c, then 438c |
 | OpenAI agent (notes only) | 447r (Source confirmation, the reading batches) |  |
@@ -26,6 +26,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-19: 444c merged (PR 260) and retired: the beneficiary envelope sweep and report (`results/beneficiary-envelope/report.md`). Funding viable everywhere; the block follows pace, shape, situation. A model bug (I1 at flat rates) found, briefed as 449c; 448c is ready.
 - 434c and 439r retired (2026-12-19). 434c: the household-arm block, report of record now 444c. 439r: the coverage-gaps list, reviewed twice, the author's rulings recorded.
 - 445c (PR 257, 2026-12-19): the DR pool and the TP bond on the household arm, idealised (net payers only): the pool's beneficiary share follows the receipts level and the wealth-income joint, not TP or acceptance; TP is 0.001 to 6% of adults; a Rich-List-only TP is cheap to control at 10%.
 - 443c (PR 256, 2026-12-19): the beneficiary-envelope model update: `retired_share`, the individual block and its four time measures, the threshold raise; refunds counted (G12). Register row and ledger N36 to N39 written.

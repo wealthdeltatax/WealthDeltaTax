@@ -1,8 +1,8 @@
 # 448: The nine taxes one by one: the beneficiary block by tax, and the corporation-tax incidence range
 
-- **Status:** hold; assigned to agent 6 (the guru's choice 2026-12-19, the author may swap); starts when 444c merges; written from OA-20261219-11
+- **Status:** ready; assigned to agent 6 (the guru's choice 2026-12-19, the author may swap); 444c merged 2026-12-19; written from OA-20261219-11
 - **Agent:** 6
-- **Needs:** 444c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none (the OpenAI note on the ranges arrived: OA-20261219-22, copied to main)
 - **Author/date:** K. Ogata with the guru, 2026-12-19
