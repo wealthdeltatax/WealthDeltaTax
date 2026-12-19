@@ -13,7 +13,7 @@ status: new
 
 ## Answer
 
-R02: 10 rows found, 7 not-found, 3 ambiguous. The HMRC IHT commentary does not provide the requested income-decile allocation of receipts or the requested wealth-decile calculations. It does report estate-size average effective rates, but two requested bands do not align with the bands printed by HMRC. The CGT commentary reports £127.316bn of gains for 2024-25 and provides holding-period results for 2023-24. The Green Party's 2024 budget paper states a 1% starting rate above £10m, a 2% rate above £1bn and an estimated £16bn annual yield by the end of the Parliament.
+R02: 7 rows found, 10 not-found, 3 ambiguous. The HMRC IHT commentary does not provide the requested income-decile allocation of receipts or the requested wealth-decile calculations. It does report estate-size average effective rates, but two requested bands do not align with the bands printed by HMRC. The CGT commentary reports £127.316bn of gains for 2024-25 and provides holding-period results for 2023-24. The Green Party's 2024 budget paper states a 1% starting rate above £10m, a 2% rate above £1bn and an estimated £16bn annual yield by the end of the Parliament.
 
 Not-found rows: REG-I-D6e-S21, REG-I-D6l-S21, REG-I-M6a-S21, REG-I-M6b-S21, REG-I-M6c-S21, REG-I-M6d-S21, REG-I-T4e-ST6, REG-I-T5e-ST6, REG-I-T5f-ST6, REG-I-T6l-ST6.
 
