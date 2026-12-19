@@ -26,7 +26,8 @@ Find out whether taxpayer-elected assessment windows (1, 2, 3, 5 or 7 years) low
 2. The ledger rows N40 to N43 are in `assumptions-ledger.md`; do not add rows for the same numbers. A new number the study adds gets its own row (the dashboard test count is the guru's).
 3. The results folder is `results/446c-assessment-windows/`: `git mv` the S1 and S2 folder (`results/assessment-windows/`) and fix every reference (driver, tables, workflow, tests) in the same commit, before the first `[run]`.
 4. Report the premium break-even (the premium at which the window's receipts-timing cost equals its smoothing gain), the PV-to-year-300 diagnostic apart from solvency, and the `volatile` selection switch beside `even`, never pooled across situations a and b.
-5. Read the normal-paths run (log decode, print list written before the run per `agent-code.md`) and stop for the guru before the stresses.
+5. Under the proactive council (lag 1) the windows delay the receipts the council reads: report the council's reversal year and its runway reading with and without windows, per arm, so the premium's cost to the council is visible (the same interaction 450c measures for the cap).
+6. Read the normal-paths run (log decode, print list written before the run per `agent-code.md`) and stop for the guru before the stresses.
 
 ## Guru's rulings on S1 (W1 to W5, 2026-12-19; S2 may start)
 S1 is approved: the silent points are named, the mechanism sits at the sort in `core/revenue.py`, the arms and the predictions are good. Rulings on the five questions:
