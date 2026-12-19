@@ -19,7 +19,7 @@ jobs:
     with:
       brief: 448c
       role: ${{ inputs.by || 'code' }}
-      driver: results/nine-taxes/run.py --dry --workers {nproc} --out out
+      driver: results/nine-taxes/run_448c.py --dry --workers {nproc} --out out
       out_dir: out
       artifact: nine-taxes-dry
       timeout: 30
@@ -31,9 +31,9 @@ jobs:
     with:
       brief: 448c
       role: ${{ inputs.by || 'code' }}
-      driver: results/nine-taxes/run.py --workers {nproc} --out out
+      driver: results/nine-taxes/run_448c.py --workers {nproc} --out out
       out_dir: out
       artifact: ${{ format('nine-taxes-{0}', github.run_id) }}
       timeout: 90
-      print: results.json tables.md
+      print: results.json tables_448c.md
       print_max_kb: 600

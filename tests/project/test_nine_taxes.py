@@ -1,4 +1,4 @@
-"""448c: the arithmetic of results/nine-taxes/run.py on synthetic inputs (no walk)."""
+"""448c: the arithmetic of results/nine-taxes/run_448c.py on synthetic inputs (no walk)."""
 import importlib.util
 import pathlib
 import sys
@@ -8,7 +8,7 @@ import pytest
 
 ROOT = pathlib.Path(__file__).parents[2]
 sys.path.insert(0, str(ROOT / 'model'))
-SPEC = importlib.util.spec_from_file_location('nine_run', ROOT / 'results' / 'nine-taxes' / 'run.py')
+SPEC = importlib.util.spec_from_file_location('nine_run', ROOT / 'results' / 'nine-taxes' / 'run_448c.py')
 M = importlib.util.module_from_spec(SPEC)
 sys.modules['nine_run'] = M
 SPEC.loader.exec_module(M)
