@@ -231,7 +231,8 @@ class HouseholdHook:
 
     def _check(self, book):
         N = self._n(self.q) - (0.0 if self.c is not None else self.PL - self.PK)                  # the family value is net of the lien's unit part
-        if np.any(np.abs(book.family_true() - N) > np.maximum(1e-7, 1e-9 * np.maximum(np.abs(N), sum(np.abs(v) for v in self.q.values())))) or (self.c is None and np.any(np.abs(book.pen - (self.q['pension'] - (self.PK - self.PG))) > np.maximum(1e-12, 1e-9 * np.abs(self.q['pension'])))):   # 295c: relative at a large balance (a rounding of 1.8e-12 on 7,814 stopped year 199)
+        mag = sum(np.abs(x['f']) * np.abs(x['V']) for x in book.R.values())                         # 449c: the book's value is a sum of units times prices; a line wiped near zero can hold units of 1e8 to 1e13 that cancel to its pounds, and the sum then carries their rounding (about 1e-14 of the units' value: 29 pounds on a line of 500 at a flat rate of 0.38 with the lien). The check allows that, nothing more; a line with units of the size of its value (every line at the base) keeps 1e-7
+        if np.any(np.abs(book.family_true() - N) > np.maximum(np.maximum(1e-7, 1e-12 * mag), 1e-9 * np.maximum(np.abs(N), sum(np.abs(v) for v in self.q.values())))) or (self.c is None and np.any(np.abs(book.pen - (self.q['pension'] - (self.PK - self.PG))) > np.maximum(1e-12, 1e-9 * np.abs(self.q['pension'])))):   # 295c: relative at a large balance (a rounding of 1.8e-12 on 7,814 stopped year 199)
             raise ValueError("I1 fails: the book's family value is not the class total, or its pension is not the pension balance")
 
     def reconcile(self, book):

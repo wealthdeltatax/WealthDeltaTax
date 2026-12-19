@@ -37,6 +37,7 @@ ap.add_argument('--solve', action='store_true')
 ap.add_argument('--plan', action='store_true')
 ap.add_argument('--check', action='store_true')
 ap.add_argument('--check1', action='store_true')
+ap.add_argument('--jobs-file', default='', help='fund: run only these cells (a json list of [rho, level, shape, x, situation, seed]) at --rets; 449c re-runs the I1 failures with it')
 ap.add_argument('--time', action='store_true')
 ap.add_argument('--merge', default='')
 ap.add_argument('--s2', action='store_true', help='stage 2 sensitivities on s2_cells.json: ONS pairing, threshold sigma, H = 300 (444c S4)')
@@ -557,6 +558,8 @@ def main():
         return
     if ARGS.kind in ('fund', 'rfund'):
         todo = fund_jobs(kind=ARGS.kind)
+        if ARGS.jobs_file:
+            todo = [(a, b, c, d, e, rt, sd) for (a, b, c, d, e, sd) in json.load(open(ARGS.jobs_file)) for rt in rets()]
         mine = todo[ARGS.part::ARGS.parts][:2] if ARGS.smoke else todo[ARGS.part::ARGS.parts]
         if ARGS.smoke:
             mine = [(0.6, 'L8', 'council_logistic', 34, 'a', BASE_RET, SEEDS[0], 25 if ARGS.kind == 'rfund' else 0), (1.0, 'L5', 'proportional', 10, 'b', BASE_RET, SEEDS[0], 0)][:2]
