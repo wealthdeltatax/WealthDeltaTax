@@ -86,6 +86,27 @@ for b, name, tn in ((40, "listed equity", 157.8), (81, "listed equity and bonds"
     rows.append(row(f"B0-{b}", "model-specs/returns-method.md#12.1", f"413c B0 = {b} UK GDPs is {name}: US${tn}tn / world GDP US${GDPW}tn (2025) / UK share of world GDP {100 * UKSH:.2f}% (4.26 / 128.0, 2026)", str(b), "UK GDPs",
                     "model-specs/returns-method.md 12.1 (SIFMA 2026; McKinsey Global Institute 2026; IMF WEO Oct 2026; UK GDP from a secondary page)", "", "model-specs/returns-method.md", "local-file",
                     "verified-number" if ok else "mismatch", f"{tn} / {GDPW} / {UKSH:.4f} = {calc:.1f}, rounds to {round(calc)}; the inputs themselves are not checked (web-only rows), and the asset values are 2025 while the UK share is 2026"))
+# 5. C44 to C49 of results/feasibility/claims-ledger.csv (OpenAI's own notes: read by agent 5)
+import math
+c47 = (1000 ** (1 / 300) - 1) * 100
+for cid, claim, val, st, ev in (
+        ("C44", "Norway GPFG end-2025 = 3.81 x GDP (NOK 21,268bn over 5,584.944bn)", "3.81", "not-checked", "numerator 21,268bn read (OA-WEB-gpfg-size); GDP denominator 5,584.944bn not read; 21,268 / 5,584.944 = 3.808, so the ratio follows from the stated inputs"),
+        ("C45", "Kuwait KIA end-2025: 6.40 x GDP (US$1,002bn; 640.3%)", "6.40", "not-checked", "not confirmed: one article read (Semafor, 1 Dec 2025) says US$1.2tn across Kuwait's sovereign wealth funds, central bank and public pension funds, about 7.6 x GDP; a different scope, not a match; the US$1,002bn source was not opened"),
+        ("C46", "2012 sovereign funds (WTO table D.7): UAE 2.09x, Singapore 1.46x, Kuwait 1.62x, Norway 1.22x", "2.09", "not-checked", "not reached (rate limit): WTO table D.7 not opened"),
+        ("C47", "1,000 x GDP in 300 years needs net return over growth by about 0.77 points a year (derived: 1,000^(1/300)-1)", "0.77", "mismatch", f"arithmetic: 1,000^(1/300) - 1 = {c47:.2f}% a year (ln 1,000 / 300 = 2.30), not 0.77. The note's own formula gives 2.33 points. Cited in results/feasibility/statement.md line 42"),
+        ("C48", "Return envelope: mature regulated infrastructure equity 3 to 6% real; broad unlisted portfolio 4 to 8% real", "3-6; 4-8", "not-checked", "not reached (rate limit); the note labels them envelopes, not forecasts"),
+        ("C49", "Ofgem allowed equity returns 2024-25: 5.20% real transmission; 5.59% distribution", "5.20; 5.59", "not-checked", "not reached: search lists the Ofgem RIIO-2 regulatory performance data pages; the page was not read (rate limit)")):
+    rows.append(row(f"OA-{cid}", "results/feasibility/claims-ledger.csv", claim, val, "", "results/feasibility/claims-ledger.csv (from OA-20261217-05, -06)", "", "", "web-only" if st == "not-checked" and cid != "C47" else "local-file", st, ev))
+# agent 5's own reads of OA-20261215-01's web figures (WebFetch, model-extracted quotes, not stored or hashed)
+rd = OUT / "notes" / "OA01-agent5-read.csv"
+if rd.exists():
+    got = {x["id"]: x for x in csv.DictReader(open(rd))}
+    for r in rows:
+        x = got.get(r["id"])
+        if x:
+            r["status"] = x["status"]
+            r["evidence"] = f"agent 5 read {TODAY} via WebFetch (model-extracted quote, not stored or hashed; the reader is not the note's author): {x['evidence']}; url: {x['url']}"
+            r["checked_by"] = BY; r["checked_on"] = TODAY
 led = [r for r in csv.DictReader(open(OUT / "ledger.csv")) if not r["id"].startswith(("OA-", "B0-"))]
 with open(OUT / "ledger.csv", "w", newline="") as fh:
     w = csv.DictWriter(fh, sc.COLS); w.writeheader(); w.writerows(led + rows)

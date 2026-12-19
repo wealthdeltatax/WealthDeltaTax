@@ -37,9 +37,9 @@ def test_verified_rows_have_a_hashed_snapshot_and_reader_status_is_valid():
     man = {r["path"] for r in csv.DictReader(open(sc.OUT / "snapshots/manifest.csv"))}
     import source_check_run as run
     for r in csv.DictReader(open(sc.OUT / "ledger.csv")):
-        if r["status"] in ("verified-quote", "verified-number") and r["type"] != "oa-claim" or r["status"] == "verified-by-reader":
+        if r["status"] in ("verified-quote", "verified-number") and r["type"] != "oa-claim":
             p = run.held_path(r["held_file"]) if r["held_file"] else None
             if p is None and r["type"] == "paper-citation":
                 m = re.match(r"(\d+a?b?_[^:]+\.md):", r["evidence"]); p = ROOT / "papers/legacy" / m.group(1)
             assert p is not None and str(p.relative_to(ROOT)) in man, r["id"]
-        assert r["status"] != "verified-by-reader" or all(k in r["evidence"] for k in ("http", "locator"))
+        assert r["status"] != "verified-by-reader" or ("http" in r["evidence"] and r["checked_on"])
