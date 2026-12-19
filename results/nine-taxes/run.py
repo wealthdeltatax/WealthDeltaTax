@@ -1,246 +1,333 @@
-"""260c: how long until all nine taxes are replaced, and how high must the schedule be to go faster. ANALYSIS ONLY: nothing under `model/` changes.
-Reuses the 251c/255c harness (`results/headline-cases/run.py` imported: the 247c override and its household setup; `results/headline-corrected/corr.py`: the 254c corrected reinvestment) and the 246c wiring of the replacement rule
-(`R.core_run(replace(ctx, fund=fs.setting('waterfall', sw.TAXES, rows)), th, spec, gr, gd, full=True)` with rows I-D8o x, I-D8p m). The schedule (`spec`: tau_0, tau_m, k_ln, ratio) is a free argument of `core_run`, so the sweep needs no model change.
-Household arm, `median_mid`, n 3, p 0.75, o 20 bp, E0, tau_m 0.9, k_ln 1. Growth cases (g): 0 none; 1 and 2 net financial and pension at 1.1% and 2.1% (the corrected total share s of 254c and 255c); 3 and 4 all four classes at 1.1% and 2.1% (237c/252c);
-the parameters are read from `results/headline-corrected/solve.json` (solved at the 217c schedule: the realised growth of every point is recorded, a stronger schedule lowers it a little).
-Stages (--stage, default all):
-  A  the 217c schedule (tau_0 0.04, ratio 0.5), x of 2, 3, 5, 10 by m of 0.1, 0.2, 0.5, 1.0, five growth cases, --paths (1,000), three seeds. T(six), T(nine) at 0.5, 0.9, 1.0, the never-share, the mean over the paths that reach, realised M2 and M2b by decade.
-  B  the relaxed-schedule sweep: tau_0 in 0.04, 0.06, 0.08, 0.10 by ratio in 0.15, 0.25, 0.5, 1.0 (0.1 is not buildable, see --ratios), the same x, m and growth cases, --sweep-paths (200), seed 1: the same measures and M2, M2b and the median payer's burden at the short window.
-  C  the inverse problem, confirmed at --paths and three seeds: for each target (six in 20 years; nine in 50, 75, 100) and growth case, the lowest-M2 point of B that meets it at 75% success (`winners`), and the next point down in M2 that does not.
-  D  the feasibility map (OF1: `sweeps.feasibility`, fixed gains, 2 paths repeated) over the lever grid and the sweep's schedules, and the named schedules under the M2 cap at 2, 3, 4, 5, 6, 8 (`sweeps.choose`).
-Writes under --out: `nine_points.json`, `nine_paths.npz` (stages A and C per-path T and failure flags, float32), `feasibility.json`.
-Run from the repo root:  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/nine-taxes/run.py [--paths 1000] [--sweep-paths 200] [--workers 4] [--out DIR] [--stage all|A|B|C|D] [--seeds 0,1,2]"""
-import sys, json, time, argparse, subprocess, os, types, importlib.util, multiprocessing as mp
-sys.path.insert(0, 'model')
-ap = argparse.ArgumentParser()
-ap.add_argument('--paths', type=int, default=1000)
-ap.add_argument('--sweep-paths', type=int, default=200)
-ap.add_argument('--workers', type=int, default=2)
-ap.add_argument('--out', default='results/nine-taxes')
-ap.add_argument('--stage', default='all')
-ap.add_argument('--seeds', default='0,1,2')
-ap.add_argument('--xs', default='2,3,5,10')
-ap.add_argument('--ms', default='0.1,0.2,0.5,1.0')
-ap.add_argument('--growth', default='0,1,2,3,4')
-ap.add_argument('--tau0', default='0.04,0.06,0.08,0.10')
-ap.add_argument('--ratios', default='0.15,0.25,0.5,1.0')   # 0.1 cannot be built: W_min 0.03 m is below decile D3 (0.038 m), which has no income or liquid-asset source (study run 47292378877, stage B, BaseError)
-A = ap.parse_args()
-_argv, sys.argv = sys.argv, ['x']
+"""448c: the nine taxes one by one and the corporation-tax incidence range (design.md). ANALYSIS ONLY: nothing under model/ changes.
+
+The incidence enters only the relief, and the relief is not read by the funding side (443c), so every case is a post-processing of the same council walks of 444c: per (situation, seed, rho) one walk (the bill by line, PHI by tax, per path); the cases
+change tax k's pounds by household type (income decile x wealth line); the coalitions of retired taxes (2^7: IHT and CGT have no household incidence) give leave-one-out and the exact Shapley value of the adults' block share.
+Reuses 444c's `results/beneficiary-envelope/run.py` (`council_walk`, `inc_by_tax`) and `support` (`bill_series`).
+
+  NPY_DISABLE_CPU_FEATURES=X86_V4 PYTHONPATH=model python -I results/nine-taxes/run.py --workers N --out DIR      (the run)
+  ... --dry     one seed, 20 paths, the whole post-processing, timed, and the checks
+  ... --smoke   alias of --dry with one situation
+Run from the repo root. Every assumption is listed in assumptions.md (A1 to A24): none is a result.
+"""
+import argparse
+import csv
+import gzip
+import importlib.util
+import itertools
+import json
+import math
+import multiprocessing as mp
+import os
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / 'model'))
+os.chdir(ROOT)
 
 
 def _load(name, path):
-    s = importlib.util.spec_from_file_location(name, path)
-    m = importlib.util.module_from_spec(s)
+    spec = importlib.util.spec_from_file_location(name, path)
+    m = importlib.util.module_from_spec(spec)
     sys.modules[name] = m
-    s.loader.exec_module(m)
+    spec.loader.exec_module(m)
     return m
 
 
-H = _load('hc', 'results/headline-cases/run.py')
-C = _load('corr', 'results/headline-corrected/corr.py')
-sys.argv = _argv
-import numpy as np
-from model_v3.core import base as bs
-from model_v3.core import burden as bd
-from model_v3 import run as RUN
-from model_v3.core import returns as rt
-from model_v3.runner import sweeps as S
+BE = _load('be_run', ROOT / 'results' / 'beneficiary-envelope' / 'run.py')            # 444c's driver module (its own import of the 434c driver is `BE.W`)
+W = BE.W
+SEEDS = (20261118, 20261125, 20261201)
+SITS = ('a', 'b')
+RHOS = (0.4, 1.0)
+XF = 34.0
+YEARS = (10, 30, 60, 100)                                         # the years read; 30 and 100 are the brief's
+CUTS = (0.0, 1000.0, 2500.0)                                      # materiality, pounds an adult a year (the brief's)
+YLAB = tuple(str(y) for y in YEARS) + ('ss',)                     # 'ss': the retired-part steady state (Q7)
+ORDER = ('iht', 'stamp_duties', 'cgt', 'business_rates', 'council_tax', 'corporation_tax', 'income_tax', 'nics', 'vat')
+IX = {n: i for i, n in enumerate(ORDER)}
+TAXES = tuple(IX[n] for n in ('stamp_duties', 'business_rates', 'council_tax', 'corporation_tax', 'income_tax', 'nics', 'vat'))      # the seven with a household incidence
+SIX = tuple(IX[n] for n in ('iht', 'stamp_duties', 'cgt', 'business_rates', 'council_tax', 'corporation_tax'))
+THREE = tuple(IX[n] for n in ('income_tax', 'nics', 'vat'))
+CORP = IX['corporation_tax']
+N7 = len(TAXES)
+FULL = (1 << N7) - 1
+CORP_BIT = TAXES.index(CORP)
 
-RV, SW = H.RV, H.SW
-R, fs, replace = RV.R, RV.fs, RV.replace
-SEEDS = H.SEEDS
-CLS4 = ('property', 'net_financial', 'physical', 'pension')
-LABEL = {0: 'no extra gain', 1: 'net financial and pension, 1.1%', 2: 'net financial and pension, 2.1%', 3: 'all four classes, 1.1%', 4: 'all four classes, 2.1%'}
-SOLVE = {int(k): v for k, v in json.load(open('results/headline-corrected/solve.json')).items()}
-TARGETS = (('six', 20), ('all', 50), ('all', 75), ('all', 100))       # T(group, 1.0) at most this many years
-SPEC0 = dict(tau_0=0.04, tau_m=0.9, k_ln=1.0, ratio=0.5)
-TAU0 = [float(v) for v in A.tau0.split(',')]
-RATIOS = [float(v) for v in A.ratios.split(',')]
-XS = [float(v) if '.' in v else int(v) for v in A.xs.split(',')]
-MS = [float(v) for v in A.ms.split(',')]
-GS = [int(v) for v in A.growth.split(',')]
-
-
-def set_growth(g):
-    RV.DELTA.clear()
-    C.set_s(0.0, RV.CTX[0])
-    if g in (1, 2):
-        C.set_s(SOLVE[g]['param'], RV.CTX[0])
-    elif g in (3, 4):
-        RV.DELTA.update({k: SOLVE[g]['param'] for k in CLS4})
-
-
-def wmedian(v, w, m):
-    """(P,) weighted median over the first axis of v (N, P), weights w (N, P), mask m (N, P); nan where nothing is in the mask."""
-    v = np.where(m, v, np.inf)
-    o = np.argsort(v, axis=0)
-    vs, ws = np.take_along_axis(v, o, 0), np.take_along_axis(np.where(m, w, 0.0), o, 0)
-    cw = np.cumsum(ws, axis=0)
-    tot = cw[-1]
-    i = (cw >= 0.5 * tot[None, :]).argmax(axis=0)
-    out = vs[i, np.arange(v.shape[1])]
-    return np.where(tot > 0, out, np.nan)
+# the corporation-tax cases: shares of the pool by leg (L workers, K capital, C consumers, summing to one) and f, the UK-household share of the capital leg. `kind` fallback = the model's gross-income allocation (case A).
+CASES = {'A': dict(kind='fallback', label='fallback: gross income (model convention)'),
+         'B': dict(L=0.0, K=1.0, C=0.0, f=1.0, label='capital-heavy: all to owners of capital, wealth lines (proxy)'),
+         'B_f0.7': dict(L=0.0, K=1.0, C=0.0, f=0.7, label='capital-heavy, UK-household share of the capital leg 0.7 (E)'),
+         'B_f0.4': dict(L=0.0, K=1.0, C=0.0, f=0.4, label='capital-heavy, UK-household share of the capital leg 0.4 (E)'),
+         'C': dict(L=1.0, K=0.0, C=0.0, f=1.0, label='labour-heavy: all to workers, employee-NICs shape (proxy)'),
+         "C'": dict(L=0.0, K=0.0, C=1.0, f=1.0, label='consumer-heavy: all to consumers, VAT shape (proxy)')}
+for _l in (0.3, 0.5, 0.7):
+    for _n, _kc in (('allK', (1.0, 0.0)), ('half', (0.5, 0.5)), ('allC', (0.0, 1.0))):
+        CASES[f'D_L{_l:g}_{_n}'] = dict(L=_l, K=round((1 - _l) * _kc[0], 6), C=round((1 - _l) * _kc[1], 6), f=1.0, label=f'mixed: workers {_l:g}, remainder {_n} (judgement)')
+CASES['D_ADMshort'] = dict(L=0.637, K=0.1815, C=0.1815, f=1.0, label='mixed: workers 0.637 (direct channel, short run, nine-country panel), remainder half and half (judgement)')
+CASES['D_ADMlong'] = dict(L=0.493, K=0.2535, C=0.2535, f=1.0, label='mixed: workers 0.493 (direct channel, long run, nine-country panel), remainder half and half (judgement)')
+for _f in (0.7, 0.4):
+    CASES[f'D_L0.5_half_f{_f:g}'] = dict(L=0.5, K=0.25, C=0.25, f=_f, label=f'mixed L 0.5 K 0.25 C 0.25, UK share of the capital leg {_f:g} (E)')
+FULL_CASES = ('A', 'B', 'C', "C'")                                # the cases with every coalition (leave-one-out and Shapley)
+MASKS_PLAIN = (0, FULL, 1 << CORP_BIT, FULL ^ (1 << CORP_BIT))    # none, all, corporation tax alone, all but corporation tax
 
 
-def q4(a):
-    a = np.asarray(a, float)
-    a = a[np.isfinite(a)]
-    return None if not len(a) else dict(mean=float(a.mean()), p10=float(np.percentile(a, 10)), p50=float(np.percentile(a, 50)), p90=float(np.percentile(a, 90)), n=int(len(a)))
+# ───────────────────────── pure functions (tested without a walk) ─────────────────────────
+
+def line_constants(labels, wealth_gbp, aph, J, comp_csv):
+    """The capital leg's weights: e_l the equity-like wealth of a household of line l (a proxy: non-pension net financial wealth plus pension wealth, each floored at 0, times the line's wealth and its adults a household; D10a, D10b and the Rich List
+    take the D10 mix), and q_l the households' share of the line. Returns (e (L,), q (L,))."""
+    comp = {}
+    for r in csv.DictReader(open(comp_csv)):
+        if r['class'] in ('net_financial', 'pension'):
+            comp[(r['decile'], r['class'])] = max(0.0, float(r['value'])) / 100.0
+    share = np.array([comp[(l if (l, 'pension') in comp else 'D10', 'net_financial')] + comp[(l if (l, 'pension') in comp else 'D10', 'pension')] for l in labels])
+    e = np.asarray(aph, float) * np.asarray(wealth_gbp, float) * share
+    J = np.asarray(J, float)
+    return e, J.sum(axis=0) / J.sum()
 
 
-def burden(raw, median_payer=True):
-    fl, P = raw.fl, raw.fl['net'].shape[2]
-    out = dict(M2_dec=[], M2b_dec=[])
-    for d in range(10):
-        lo, hi = np.full(P, 10 * d + 1), np.full(P, 10 * d + 10)
-        out['M2_dec'].append(q4(bd.m2(fl, lo, hi)['overall']))
-        out['M2b_dec'].append(q4(bd.m2b(fl, lo, hi)['overall']['mean']))
-    gate = lambda v: np.where(raw.ok, v, np.nan)
-    out['M2_short'] = q4(gate(bd.m2(fl, raw.lo['short'], raw.hi['short'])['overall']))
-    out['M2b_short'] = q4(gate(bd.m2b(fl, raw.lo['short'], raw.hi['short'])['overall']['mean']))
-    if median_payer:
-        net = bd._net(fl, True)
-        T, n, _ = net.shape
-        m = bd._window(T, raw.lo['short'], raw.hi['short'], P)[:, None, :] & (net > 0) & (fl['w0'] > 0)
-        r = np.where(fl['w0'] > 0, net / np.where(fl['w0'] > 0, fl['w0'], 1.0), 0.0)
-        w = np.broadcast_to(fl['wt'][None, :, None], net.shape)
-        out['median_payer_short'] = q4(gate(100.0 * wmedian(r.reshape(T * n, P), w.reshape(T * n, P), m.reshape(T * n, P))))   # percent of wealth a year, in life
+def corp_incidence(inc, J, e, q, spec):
+    """The corporation tax's pounds a household by type (income decile d, wealth line l): (10, L). Case A returns the model's own decile pounds on every line. Otherwise the pool (the household mean of the model's pounds, held) is split by legs:
+    workers by the employee-NICs decile shares, consumers by the VAT decile shares, capital by the wealth lines' equity-like wealth, the capital leg times f (the part 1 - f leaks to non-UK owners and reaches no UK household)."""
+    inc = np.asarray(inc, float)
+    J = np.asarray(J, float)
+    w = J / J.sum()
+    m = w.sum(axis=1)                                             # the households' share of each decile
+    if spec.get('kind') == 'fallback':
+        return np.repeat(inc[CORP][:, None], J.shape[1], axis=1)
+    pool = float((m * inc[CORP]).sum())
+    nic, vat = inc[IX['nics']], inc[IX['vat']]
+    dec = pool * (spec['L'] * nic / (m * nic).sum() + spec['C'] * vat / (m * vat).sum())              # (10,): sum_d m_d dec_d = pool (L + C)
+    cap = pool * spec['K'] * spec['f'] * np.asarray(e, float) / float((np.asarray(q, float) * e).sum())   # (L,): sum_l q_l cap_l = pool K f
+    return dec[:, None] + cap[None, :]
+
+
+def tax_incidence(inc, J, e, q, spec):
+    """(9, 10, L): the nine taxes' pounds a household by type under a corporation-tax case; the other eight as the model's decile pounds."""
+    inc = np.asarray(inc, float)
+    out = np.repeat(inc[:, :, None], np.asarray(J).shape[1], axis=2).copy()
+    out[CORP] = corp_incidence(inc, J, e, q, spec)
     return out
 
 
-def one(task):
-    seed, g, tau0, ratio, x, m, keep = task
-    set_growth(g)
-    ctx, th, gr, gd = RV.CTX
-    spec = dict(SPEC0, tau_0=tau0, ratio=ratio)
-    rows = {'I-D8o': x / 100.0, 'I-D8l': 3.0, 'I-D8s': 0, 'I-D8q': 0.75, 'I-D8m': 20.0, 'I-D8p': m}
+def shares(rel, bill, aph, a, cuts=CUTS):
+    """The adults' block share at each cut: rel (Y, 10, L, P) relief by type (pounds a household a year), bill (Y, L, P) the line's WDT pounds an adult a year; a (10, L) adults' weights. A household is in at a cut if the gain an adult
+    (relief less aph x bill, over aph) is above the cut (cut 0: the position above zero: exactly zero is not in). (Y, len(cuts), P)."""
+    pos = rel - bill[:, None] * aph[None, None, :, None]
+    g = pos / aph[None, None, :, None]
+    return np.stack([np.einsum('dl,ydlp->yp', a, g > c) for c in cuts], axis=1)
+
+
+def values(inc9, phi, bill, aph, a, masks, cuts=CUTS):
+    """v(S) for the coalitions `masks` (bit i set: tax TAXES[i] retired): phi (Y, 9, P), bill (Y, L, P). (len(masks), Y, len(cuts), P)."""
+    out = []
+    for mk in masks:
+        on = np.zeros(9)
+        for i, k in enumerate(TAXES):
+            if mk >> i & 1:
+                on[k] = 1.0
+        rel = np.einsum('ykp,kdl->ydlp', phi * on[None, :, None], inc9)
+        out.append(shares(rel, bill, aph, a, cuts))
+    return np.stack(out)
+
+
+def leave_one_out_and_shapley(v):
+    """v: (2^7, ...) the value of every coalition (index = bitmask). Returns loo (7, ...) = v(all) - v(all but k), shapley (7, ...) exact, and the residual v(all) - v(none) - sum(loo)."""
+    n = N7
+    full = (1 << n) - 1
+    loo = np.stack([v[full] - v[full ^ (1 << k)] for k in range(n)])
+    sh = np.zeros_like(loo)
+    fact = [math.factorial(i) for i in range(n + 1)]
+    for k in range(n):
+        for mk in range(1 << n):
+            if mk >> k & 1:
+                continue
+            wgt = fact[bin(mk).count('1')] * fact[n - bin(mk).count('1') - 1] / fact[n]
+            sh[k] += wgt * (v[mk | (1 << k)] - v[mk])
+    return loo, sh, v[full] - v[0] - loo.sum(axis=0)
+
+
+# ───────────────────────── the walks ─────────────────────────
+
+def reduce_ss(S, w):
+    """The 30-year mean bill of each line (L, P), pounds an adult a year over the index, as 434c (the steady state's bill)."""
+    c = 1e6 * (w['cash'] / w['idx'][:, None, :]).reshape(W.YEARS, W.PHASES, S.L, S.P)
+    return c.mean(axis=(0, 1))
+
+
+def solved_scale():
+    d = json.load(open(ROOT / 'results' / 'beneficiary-envelope' / 'solve.json'))
+    return float(d['council_logistic']['8.0']['scale'])
+
+
+def job(a):
+    """One (situation, seed): the capture, the council walk at each rho, the steady-state bill; every case on the reference years. Returns plain arrays."""
+    sit, seed, paths = a
     t0 = time.time()
-    raw = R.core_run(replace(ctx, fund=fs.setting('waterfall', SW.TAXES, rows)), th, spec, gr, gd, full=True)
-    rec = SW.per_path(raw.r)
-    meas = SW.agg(rec)
-    T = {f'{g_}_{q:g}': np.asarray(rec[f'T_{g_}_{q:g}'], float) for g_ in SW.GROUPS for q in SW.QS}
-    meas['T_mean_reach'] = {k: (float(t[t > 0].mean()) if (t > 0).any() else None) for k, t in T.items()}
-    meas['T_within'] = {f'{g_}_{n}': float(((T[f'{g_}_1']) > 0).__and__(T[f'{g_}_1'] <= n).mean()) for g_, n in TARGETS}      # share of paths with the group fully replaced within n years
-    meas['burden'] = burden(raw, median_payer=True)
-    meas['growth'] = C.growth(raw)
-    fp, fa = RV.wealth_series(raw)                                            # payer and all-line wealth over GDP, median over paths of each decade's mean
-    meas['wealth'] = dict(payer=[float(np.median(fp[10 * d:10 * d + 10].mean(axis=0))) for d in range(10)], all=[float(np.median(fa[10 * d:10 * d + 10].mean(axis=0))) for d in range(10)])
-    pol, ff = np.asarray(rec['political_n']) > 0, np.asarray(rec['fund_fail']) > 0
-    paths = dict(political_fail=pol.astype(np.float32), fund_fail=ff.astype(np.float32), **{f'T_{k}': v.astype(np.float32) for k, v in T.items()}) if keep else None
-    return dict(seed=seed, g=g, tau0=tau0, ratio=ratio, x=x, m=m, meas=meas, paths=paths, seconds=round(time.time() - t0, 2))
-
-
-def key(r):
-    return f"{r['g']}/s{r['seed']}/t{r['tau0']:g}_r{r['ratio']:g}/x{r['x']:g}_m{r['m']:g}"
-
-
-def success(meas):
-    return 1.0 - meas['political_failure_share']
-
-
-def winners(B):
-    """The inverse problem on the sweep (stage B, seed 1): for each growth case and target, the point with the lowest mean M2 (short window) among those at 75% political success and at least half of the paths within the target
-    years; and the point with the highest M2 among those that fail it, as the next one down. Returns {(g, group, n): (key of the winner or None)}."""
-    out = {}
-    for g in GS:
-        for grp, n in TARGETS:
-            ok = [(v['burden']['M2_short']['mean'] if v['burden']['M2_short'] else 1e9, k) for k, v in B.items() if v['g'] == g and success(v) >= 0.75 and v['T_within'][f'{grp}_{n}'] >= 0.5]
-            out[(g, grp, n)] = min(ok)[1] if ok else None
+    S = W.capture(sit, seed, paths)
+    HH = W.household(S)
+    inc = BE.inc_by_tax(S)
+    J = np.asarray(HH.J['independent'], float)
+    aph = np.asarray(HH.aph, float)
+    ad = J * aph[None, :]
+    ad = ad / ad.sum()
+    e, q = line_constants(HH.labels, 1e6 * np.asarray(HH.wealth, float), aph, J, ROOT / 'data' / 'country-packs' / 'GBR' / 'decile_composition.csv')
+    cell = dict(sit=sit, shape='council_logistic', tau_0=0.04, k=1.0, scale=solved_scale(), cap=1.0)
+    from model_v3.core import support as su
+    inc9 = {c: tax_incidence(inc, J, e, q, spec) for c, spec in CASES.items()}
+    out = dict(sit=sit, seed=seed, labels=list(HH.labels), inc=inc.tolist(), e=e.tolist(), q=q.tolist(), aph=aph.tolist(), values={}, secs={})
+    rate = W.rate_of(W.shape_f('council_logistic', float(HH.wealth.min()), 0.04, 1.0), cell['scale'], 1.0)
+    bss = reduce_ss(S, W.walk(S, rate))
+    for rho in RHOS:
+        bill, phi, _, secs = BE.council_walk(S, HH, cell, seed, paths, XF, rho=None if rho >= 1 else rho)
+        b = su.bill_series(bill, n_phase=W.PHASES)
+        T = b.shape[0]
+        ix = [min(y, T) - 1 for y in YEARS]
+        phi_y, bill_y = np.asarray(phi, float)[ix, :9], b[ix]
+        top = np.array([1.0 if k in SIX else rho for k in range(9)])                              # the retired part: the six at 1, the three at rho
+        phi_ss = np.repeat(top[None, :, None], S.P, axis=2)
+        for c in CASES:
+            masks = range(1 << N7) if c in FULL_CASES else MASKS_PLAIN
+            v = values(inc9[c], phi_y, bill_y, aph, ad, masks)
+            vs = values(inc9[c], phi_ss, bss[None], aph, ad, masks)
+            out['values'][(rho, c)] = dict(masks=list(masks), v=np.concatenate([v, vs], axis=1).mean(axis=-1))        # (masks, 5 years, cuts): the mean over paths
+        out['secs'][rho] = secs
+        if rho == 1.0:
+            out['check_A'] = check_case_a(su, bill, phi, inc, HH, J, ad, aph, inc9['A'], b)
+    out['pool'] = {c: pool_tables(inc9[c], J) for c in CASES}
+    out['secs']['total'] = time.time() - t0
     return out
 
 
-def feas():
-    a = types.SimpleNamespace(size='rough', arm='household', point=[SW.POINT], paths=A.sweep_paths, o1e_draws=0, fund='off', replacement='')
-    g = RUN.setup(a)
-    c0 = RUN.arm_ctx(g, g.pts[0], paths=False)
-    eps = rt.streams(SEEDS[0])['tornado_crn'].standard_normal((R.T, g.n2p))
-    specs = list(S.grid(g.lv))
-    for t0 in TAU0:
-        for r in RATIOS:
-            sp = dict(tau_0=t0, tau_m=0.9, k_ln=1.0, ratio=r)
-            if not any(all(abs(float(s[k]) - float(sp[k])) < 1e-12 for k in sp) for s in specs):
-                specs.append(sp)
-    pts, _ = S.feasibility(S.map_ev(R.make_ev(c0, eps[:, :2], only=('sweeps',)), R.make_ev(c0, eps, only=('sweeps',)), g.n2p), specs, workers=A.workers)
-    rule = dict(g.man['feasibility'])
-    rows = [dict(spec=p['spec'], schedule_grid=p['schedule_grid'], w_min=p['w_min'], F1=p['F1'], M2=p['M2'], M4a=p['M4a']) for p in pts]
-    caps = {}
-    for cap in (2, 3, 4, 5, 6, 8):
-        r2 = dict(rule, m2_cap_pct_per_year=float(cap))
-        q = S.under(pts, 0.0, 0.0)
-        ok = [p for p in q if p['M2']['short'] <= cap and p['M4a']['short'] >= r2['m4a_floor_pct']]
-        feasible = [p for p in ok if p['F1']['short'] >= r2['closure_share_pct']]
-        named = S.choose(q, r2)
-        caps[cap] = dict(inside_cap_and_floor=len(ok), feasible_n=len(feasible), feasible=[p['spec'] for p in feasible], named=named)
-    return dict(rule=rule, n_specs=len(specs), points=rows, caps=caps)
+def check_case_a(su, bill, phi, inc, HH, J, ad, aph, inc9A, b):
+    """Case A reproduces 444c: the yearly block of `su.year_block` (444c's function) against this driver's, all years of the walk, every cut."""
+    T = b.shape[0]
+    ref = su.year_block(su.relief(np.asarray(phi, float)[:T, :9], inc), b, aph, J, CUTS)
+    on = np.ones(9)
+    rel = np.einsum('ykp,kdl->ydlp', np.asarray(phi, float)[:T, :9] * on[None, :, None], inc9A)
+    mine = shares(rel, b, aph, ad)
+    return float(max(np.abs(mine[:, 0] - ref['share']).max(), np.abs(mine - np.moveaxis(ref['mat'], 0, 1)).max()))
 
 
-def run_tasks(tasks, label):
+def pool_tables(inc9c, J):
+    """The corporation tax's pounds a household by income decile (mean over the wealth lines, household weights) and by wealth line (mean over deciles) under a case."""
+    w = np.asarray(J, float) / np.asarray(J, float).sum()
+    x = inc9c[CORP]
+    return dict(by_decile=((w * x).sum(axis=1) / w.sum(axis=1)).tolist(), by_line=((w * x).sum(axis=0) / w.sum(axis=0)).tolist(), total=float((w * x).sum()))
+
+
+# ───────────────────────── rows ─────────────────────────
+
+def agg(per_seed):
+    x = np.asarray(per_seed, float)
+    d = dict(mean=float(x.mean()), min=float(x.min()), max=float(x.max()))
+    d.update({f's{i + 1}': float(v) for i, v in enumerate(x)})
+    return d
+
+
+def make_rows(jobs_out):
+    rows = []
+    for sit in SITS:
+        js = sorted([j for j in jobs_out if j['sit'] == sit], key=lambda j: j['seed'])
+        if not js:
+            continue
+        for rho in RHOS:
+            for c in CASES:
+                ms = js[0]['values'][(rho, c)]['masks']
+                V = np.stack([j['values'][(rho, c)]['v'] for j in js])                              # (seeds, masks, 5, cuts)
+                pos = {m: i for i, m in enumerate(ms)}
+                for yi, yl in enumerate(YLAB):
+                    for ci, cut in enumerate(CUTS):
+                        key = dict(sit=sit, rho=rho, case=c, year=yl, cut=cut)
+                        va, v0 = V[:, pos[FULL], yi, ci], V[:, pos[0], yi, ci]
+                        vc, vnc = V[:, pos[1 << CORP_BIT], yi, ci], V[:, pos[FULL ^ (1 << CORP_BIT)], yi, ci]
+                        for name, x in (('v_all', va), ('v_none', v0), ('v_corp_alone', vc), ('v_all_but_corp', vnc), ('corp_alone_gain', vc - v0), ('corp_loo', va - vnc)):
+                            rows.append(dict(table='block', tax='', measure=name, **key, **agg(100 * x)))
+                        if c in FULL_CASES:
+                            loo, sh, res = (np.stack(z) for z in zip(*[leave_one_out_and_shapley(V[s, :, yi, ci]) for s in range(len(js))]))
+                            for k, tx in enumerate(TAXES):
+                                rows.append(dict(table='decomp', tax=ORDER[tx], measure='loo', **key, **agg(100 * loo[:, k])))
+                                rows.append(dict(table='decomp', tax=ORDER[tx], measure='shapley', **key, **agg(100 * sh[:, k])))
+                                rows.append(dict(table='decomp', tax=ORDER[tx], measure='shapley_share', **key, **agg(np.where(np.abs(va - v0) > 1e-12, sh[:, k] / (va - v0 + 1e-300), np.nan))))
+                            rows.append(dict(table='decomp', tax='', measure='total', **key, **agg(100 * (va - v0))))
+                            rows.append(dict(table='decomp', tax='', measure='loo_sum', **key, **agg(100 * loo.sum(axis=1))))
+                            rows.append(dict(table='decomp', tax='', measure='interaction_residual', **key, **agg(100 * res)))
+                if c != 'A':
+                    A = np.stack([j['values'][(rho, 'A')]['v'] for j in js])
+                    for yi, yl in enumerate(YLAB):
+                        for ci, cut in enumerate(CUTS):
+                            rows.append(dict(table='block', tax='', measure='all_vs_A', sit=sit, rho=rho, case=c, year=yl, cut=cut,
+                                             **agg(100 * (V[:, pos[FULL], yi, ci] - A[:, list(js[0]['values'][(rho, 'A')]['masks']).index(FULL), yi, ci]))))
+        for c in CASES:
+            pt = js[0]['pool'][c]
+            for d, v in enumerate(pt['by_decile']):
+                rows.append(dict(table='pool', sit=sit, case=c, tax='corporation_tax', measure='gbp_by_decile', year=f'D{d + 1}', cut='', rho='', **agg([v])))
+            for l, v in enumerate(pt['by_line']):
+                rows.append(dict(table='pool', sit=sit, case=c, tax='corporation_tax', measure='gbp_by_line', year=js[0]['labels'][l], cut='', rho='', **agg([v])))
+            rows.append(dict(table='pool', sit=sit, case=c, tax='corporation_tax', measure='gbp_total_per_household', year='', cut='', rho='', **agg([pt['total']])))
+        inc = np.mean([j['inc'] for j in js], axis=0)
+        for k, n in enumerate(ORDER):
+            for d in range(10):
+                rows.append(dict(table='tax_pounds', sit=sit, case='', tax=n, measure='gbp_by_decile', year=f'D{d + 1}', cut='', rho='', **agg([inc[k][d]])))
+    return rows
+
+
+# ───────────────────────── main ─────────────────────────
+
+def write(out, rows, jobs_out, meta):
+    out.mkdir(parents=True, exist_ok=True)
+    cols = []
+    for r in rows:
+        for k in r:
+            if k not in cols:
+                cols.append(k)
+    with gzip.open(out / 'rows.csv.gz', 'wt', newline='') as fh:
+        wr = csv.DictWriter(fh, fieldnames=cols)
+        wr.writeheader()
+        for r in rows:
+            wr.writerow({k: ('' if v is None else v) for k, v in r.items()})
+    j0 = jobs_out[0]
+    json.dump(dict(meta=meta, labels=j0['labels'], e=j0['e'], q=j0['q'], cases={c: {k: v for k, v in s.items()} for c, s in CASES.items()}), open(out / 'results.json', 'w'), indent=1)
+
+
+def main(args):
     t0 = time.time()
-    if A.workers > 1:
-        with mp.get_context('fork').Pool(A.workers) as pool:
-            res = pool.map(one, tasks, chunksize=1)
-    else:
-        res = [one(t) for t in tasks]
-    print(f'{label}: {len(res)} points, {time.time() - t0:.0f} s', flush=True)
-    return res
-
-
-def main():
-    T0 = time.time()
-    st = A.stage.split(',') if A.stage != 'all' else ['A', 'B', 'C', 'D']
-    seeds = [SEEDS[int(i)] for i in A.seeds.split(',')]
-    commit = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True).stdout.strip()
-    os.makedirs(A.out, exist_ok=True)
-    RV.ARGS.out, RV.ARGS.fund_moves = A.out, False
-    RV.ARGS.paths = 2
-    _c = SW.setup('household', 2)[0]
-    for r in RATIOS:   # fail at once, not after stage A
-        bs.build_base(_c.pack, _c.reg, r)
-    pts, paths, win = {'A': {}, 'B': {}, 'C': {}}, {}, {}
-    if 'A' in st:
-        for sd in seeds:
-            RV.sw.SEED = SW.SEED = sd
-            RV.ARGS.paths = A.paths
-            RV.CTX = SW.setup('household', A.paths)
-            res = run_tasks([(sd, g, SPEC0['tau_0'], SPEC0['ratio'], x, m, True) for g in GS for x in XS for m in MS], f'A seed {sd}')
-            for r in res:
-                pts['A'][key(r)] = dict(seed=r['seed'], g=r['g'], tau0=r['tau0'], ratio=r['ratio'], x=r['x'], m=r['m'], seconds=r['seconds'], **r['meas'])
-                paths |= {f"A/{key(r)}/{n}": v for n, v in r['paths'].items()}
-    if 'B' in st or 'C' in st:
-        sd = seeds[0]
-        RV.sw.SEED = SW.SEED = sd
-        RV.ARGS.paths = A.sweep_paths
-        RV.CTX = SW.setup('household', A.sweep_paths)
-        if 'B' in st:
-            res = run_tasks([(sd, g, t0, r, x, m, False) for g in GS for t0 in TAU0 for r in RATIOS for x in XS for m in MS], 'B sweep')
-            for r in res:
-                pts['B'][key(r)] = dict(seed=r['seed'], g=r['g'], tau0=r['tau0'], ratio=r['ratio'], x=r['x'], m=r['m'], seconds=r['seconds'], **r['meas'])
-    if 'C' in st and pts['B']:
-        win = winners(pts['B'])
-        need = {}
-        for kk, k in win.items():
-            if k:
-                v = pts['B'][k]
-                need[(v['g'], v['tau0'], v['ratio'], v['x'], v['m'])] = k
-        print(f'C: {len(need)} distinct winners', flush=True)
-        for sd in seeds:
-            RV.sw.SEED = SW.SEED = sd
-            RV.ARGS.paths = A.paths
-            RV.CTX = SW.setup('household', A.paths)
-            res = run_tasks([(sd, g, t0, r, x, m, True) for (g, t0, r, x, m) in need], f'C seed {sd}')
-            for r in res:
-                pts['C'][key(r)] = dict(seed=r['seed'], g=r['g'], tau0=r['tau0'], ratio=r['ratio'], x=r['x'], m=r['m'], seconds=r['seconds'], **r['meas'])
-                paths |= {f"C/{key(r)}/{n}": v for n, v in r['paths'].items()}
-    fe = feas() if 'D' in st else None
-    meta = dict(commit=commit, stage=st, paths=A.paths, sweep_paths=A.sweep_paths, seeds=seeds, xs=XS, ms=MS, growth=GS, tau0=TAU0, ratios=RATIOS, spec0=SPEC0, targets=TARGETS, workers=A.workers, seconds_total=round(time.time() - T0, 1),
-                numpy=np.__version__, npy_disable_cpu_features=os.environ.get('NPY_DISABLE_CPU_FEATURES'), growth_cases={g: dict(label=LABEL[g], param=SOLVE.get(g, {}).get('param')) for g in GS}, share_of_saving_that_is_yield=C.MODE['share'])
-    json.dump(dict(meta=meta, points=pts, winners={f'{g}/{grp}/{n}': k for (g, grp, n), k in win.items()}), open(f'{A.out}/nine_points.json', 'w'), indent=1, default=float)
-    if paths:
-        np.savez_compressed(f'{A.out}/nine_paths.npz', **paths)
-    if fe:
-        json.dump(fe, open(f'{A.out}/feasibility.json', 'w'), indent=1, default=float)
-    print(f'nine-taxes: {sum(len(v) for v in pts.values())} points, {time.time() - T0:.0f} s', flush=True)
+    H = W.load()
+    paths = 20 if (args.dry or args.smoke) else 200
+    seeds = SEEDS[:1] if (args.dry or args.smoke) else SEEDS
+    sits = SITS[:1] if args.smoke else SITS
+    todo = [(s, sd, paths) for s in sits for sd in seeds]
+    with mp.get_context('fork').Pool(max(1, min(args.workers, len(todo)))) as pool:
+        jobs_out = pool.map(job, todo, chunksize=1)
+    t1 = time.time()
+    rows = make_rows(jobs_out)
+    ck = max(j['check_A'] for j in jobs_out)
+    tp = []
+    for j in jobs_out:
+        for c, p in j['pool'].items():
+            tp.append((c, p['total']))
+    leaks = {c: v for c, v in tp if c.startswith('B_f')}
+    meta = dict(paths=paths, seeds=list(seeds), sits=list(sits), rhos=list(RHOS), years=list(YLAB), cuts=list(CUTS), case_a_max_diff_vs_444c=ck, secs={f"{j['sit']}|{j['seed']}": j['secs'] for j in jobs_out},
+                post_secs=time.time() - t1, dry=args.dry, smoke=args.smoke, rows=len(rows))
+    ok = ck < 1e-12
+    meta['checks_ok'] = bool(ok)
+    write(Path(args.out), rows, jobs_out, meta)
+    if not (args.dry or args.smoke):
+        sys.path.insert(0, str(HERE))
+        import tables
+        (Path(args.out) / 'tables.md').write_text(tables.render(Path(args.out)))
+    print(f'{len(rows)} rows, case A vs 444c max diff {ck:.2e}, checks {"ok" if ok else "FAILED"}, walks {sum(j["secs"][1.0] + j["secs"][0.4] for j in jobs_out):.0f}s, post {meta["post_secs"]:.0f}s, done in {time.time() - t0:.0f}s', flush=True)
+    sys.exit(0 if ok else 1)
 
 
 if __name__ == '__main__':
-    main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--out', default='out')
+    ap.add_argument('--workers', type=int, default=1)
+    ap.add_argument('--dry', action='store_true')
+    ap.add_argument('--smoke', action='store_true')
+    main(ap.parse_args())
