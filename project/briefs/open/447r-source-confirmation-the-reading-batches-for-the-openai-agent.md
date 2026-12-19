@@ -1,6 +1,6 @@
 # 447: Source confirmation, the reading batches: 166 register rows and 177 bibliography entries read by the OpenAI agent
 
-- **Status:** underway; agent openai; R01 to R09 read (166 register rows) and unified in `project/inbox/reader-results/R01.csv` to `R09.csv`; C01 published 2026-12-19 (the check batch, built by agent 5, key on `research/416-c01-key`) and goes next, then B01 to B07; notes R02 to R09 count only once C01 passes; agent 5 checks the notes and continues 416r
+- **Status:** review; the reader finished everything asked: R01 to R09 (166 register rows), C01, B01 to B07 (177 bibliography rows), all unified in `project/inbox/reader-results/`; agent 5 scores C01, checks the notes and re-reads a sample (416r); next for the reader: the corporation-tax incidence note for 448c (commissioned 2026-12-19)
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 2
