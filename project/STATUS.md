@@ -15,7 +15,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 4 | 450c (The fund cap that follows the residual rep…) |  |
 | Agent 5 | 453r (Source confirmation, the remainder) |  |
 | Agent 6 | 442c (Run 11) | 438c |
-| OpenAI agent (notes only) | 447r (Source confirmation, the reading batches) | 452r |
+| OpenAI agent (notes only) | 452r (Source confirmation, the remainder) |  |
 <!-- agents:end -->
 
 Six agents only. Agents change skill with the brief. Modes: Manual (default) or Automated, named in the session prompt (`AGENTS.md`).
@@ -26,6 +26,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-19: 447r retired (the reader's source-reading batches).
 - 2026-12-19: 446c S2 merged (PR 264): the assessment-window lever, off byte for byte; ledger rows N40 to N43 (ledger count 43); agent 2 goes on to the S3 normal-paths run.
 - 2026-12-19: 416r (PR 263) and 448c (PR 261) merged and retired; the remainder of 416r is 452r, 453r, 454r (held); 442c now needs 450c only.
 - 2026-12-19: the remainder of 416r is three held briefs: 452r (OpenAI re-reads about 25 register rows, 21 bibliography entries, and tries the CalPERS and Ofgem sources), 453r (agent 5: the held-file rows, judgement closure, derived-value recipes, the ranking), 454r (the author's rulings on 32 mismatches and the bibliography fixes, last). 450c S2 starts (agent 4).
