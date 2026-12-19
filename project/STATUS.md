@@ -15,7 +15,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 4 | 450c (The fund cap that follows the residual rep…) |  |
 | Agent 5 | free |  |
 | Agent 6 | 442c (Run 11) | 438c |
-| OpenAI agent (notes only) | free |  |
+| OpenAI agent (notes only) | 455r (Source confirmation, the second round) |  |
 <!-- agents:end -->
 
 Six agents only. Agents change skill with the brief. Modes: Manual (default) or Automated, named in the session prompt (`AGENTS.md`).

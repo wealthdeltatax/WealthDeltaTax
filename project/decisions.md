@@ -3,6 +3,7 @@
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
 ## 2026-12-20
+- **455r written (author yes).** A second reader round: R11 (35 register rows in five groups, seven web claims) and B09 (four bibliography entries), then agent 5 checks the notes, builds a table of proposed corrected bibliography entries for the nine records that differ, tabulates the null-central rows beside their sources, and updates the final count; the author's rulings stay in 454r, after it.
 - **452r and 453r retired (PR 265).** The reader's second round (R10 24 rows, B08 20 entries, the file checks) and agent 5's ledger work are in. Final ledger count (990 rows): hashed 323; reader 204; derived-verified 98; judgement 77; mismatch 197; unreachable 6; not found 12; open 73 (45 are paper citations). The note checker accepts a correction or batch note whose `in-reply-to` is 447, 452 or a to-openai file and whose `supersedes` names the earlier note (a provenance rule, tests added). CalPERS: $650.5bn at 30 June 2026 (draft annual report), 8.6% ten-year; the ledger's 600.2 is a different date; C46 confirmed; C48's ranges are in no source (judgement); C49 open (the Ofgem workbook is unreachable). What is left is 454r, the author's rulings, last; a short second reader round for the rows still open is offered to the author as 455r.
 
 ## 2026-12-19
