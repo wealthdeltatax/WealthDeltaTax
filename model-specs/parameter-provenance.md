@@ -12,7 +12,7 @@ The sibling `parameter-provenance.csv` has the same rows with the full source te
 
 Parameter files covered (the brief named `WDT_Params.toml`, which no longer exists; these are what the model reads now):
 1. `data/input-register/inputs.json`: the input register, one row per input (375).
-2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (100); the `*_note` fields and `pack_mappings` are text and mappings, not values.
+2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (103); the `*_note` fields and `pack_mappings` are text and mappings, not values.
 3. `data/country-packs/GBR/`: the country pack's data files, one row per file, with the manifest's source, date and licence (11 files). The numbers inside the CSVs are published data; they are not listed one by one.
 **Not covered:** numbers fixed in code (tolerances, phase counts, the `N_PHASE` 10, solver bounds) are in `model-specs/assumptions-ledger.md` where they scale or normalise something, and are otherwise not inventoried; `results/headline/` holds a driver, no parameter file; `model-specs/hand-picked-point-draft.md` is a draft of a point, not an input file.
 
@@ -32,15 +32,15 @@ Because "assumption" takes every (J) row, a (J) row that rests on a dataset (for
 | Kind | Rows | data | literature | assumption | not evidenced |
 |---|---|---|---|---|---|
 | register inputs | 375 | 132 | 75 | 156 | 12 |
-| levers | 100 | 0 | 0 | 35 | 65 |
+| levers | 103 | 0 | 0 | 35 | 68 |
 | pack files | 11 | 10 | 0 | 0 | 1 |
-| all | 486 | 142 | 75 | 191 | 78 |
+| all | 489 | 142 | 75 | 191 | 81 |
 
 Of the 375 register inputs, 78 cite no source: 66 are marked (J) (judgement, "assumption") and 12 are "not evidenced". 21 register rows have no single central value (text or list rows); their value cell is empty.
 
 ## The rows with no source (394c)
 
-136 rows cite no source. Each has a tag from the register's own text: **J** (judgement, with the register's stated reason), **refers to** (the row cites another row's sources), **computed in the register**, **repo document or note only** (no source id), a **lever with no register row**, or a **pack file the manifest does not name**. A row that rests on a repo note and could take a source id has a one-line research question.
+139 rows cite no source. Each has a tag from the register's own text: **J** (judgement, with the register's stated reason), **refers to** (the row cites another row's sources), **computed in the register**, **repo document or note only** (no source id), a **lever with no register row**, or a **pack file the manifest does not name**. A row that rests on a repo note and could take a source id has a one-line research question.
 
 | Row | Kind | Status | Tag | Research question |
 |---|---|---|---|---|
@@ -157,7 +157,10 @@ Of the 375 register inputs, 78 cite no source: 66 are marked (J) (judgement, "as
 | levers.fund_size_confidence | lever | not evidenced | lever with no register row |  |
 | levers.fund_size_horizon | lever | not evidenced | lever with no register row |  |
 | levers.fund_size_rule | lever | not evidenced | lever with no register row |  |
+| levers.gate_basis | lever | not evidenced | lever with no register row |  |
 | levers.gate_commitment | lever | not evidenced | lever with no register row |  |
+| levers.gate_cover | lever | not evidenced | lever with no register row |  |
+| levers.gate_k | lever | not evidenced | lever with no register row |  |
 | levers.gate_retention | lever | not evidenced | lever with no register row |  |
 | levers.gate_return_pct | lever | not evidenced | lever with no register row |  |
 | levers.gate_tolerance | lever | not evidenced | lever with no register row |  |
@@ -185,7 +188,7 @@ Of the 375 register inputs, 78 cite no source: 66 are marked (J) (judgement, "as
 
 Ranked by how far the failure axes move across the row's own range, **from the reads that already exist**; no run was made for this section. A ranking within one read is an order, not a value: the reads sit on different bases (311c on the pre-389c pack at the old pace, run 8 on the 31.46% pack, 385c on 3,000 paths), and the rerun of run 8 on the rebased pack (389c) moves its numbers by about a point. Effect levers have no range of their own (assumed, default 0), so their move is read at the largest size 311c ran. The summary counts above are regenerated with the table; OA-20261212-14 found the old hand-kept counts stale.
 
-78 not-evidenced rows: 26 ranked from an existing read, 8 read as not moving the axes, 44 unranked with the cheapest run that would rank them.
+81 not-evidenced rows: 26 ranked from an existing read, 8 read as not moving the axes, 47 unranked with the cheapest run that would rank them.
 
 ### Ranked (largest move of political failure first; moves not in percentage points come after the ones that are)
 
@@ -257,7 +260,10 @@ Ranked by how far the failure axes move across the row's own range, **from the r
 | levers.fund_size_confidence | 426c: a scenario value for the fund-size rule, off by default; to be swept in 426c S3 | model-specs/fund-size-rule.md |
 | levers.fund_size_horizon | 426c: a scenario value for the fund-size rule, off by default; to be swept in 426c S3 | model-specs/fund-size-rule.md |
 | levers.fund_size_rule | 426c: a scenario value for the fund-size rule, off by default; to be swept in 426c S3 | model-specs/fund-size-rule.md |
+| levers.gate_basis | 456c: a labelled switch, off by default; to be run in 456c S3 | model-specs/refund-architecture.md |
 | levers.gate_commitment | 431c: a labelled architecture switch, off by default; to be run in 431c S3 | model-specs/refund-architecture.md |
+| levers.gate_cover | 456c: a labelled switch, off by default; to be run in 456c S3 | model-specs/refund-architecture.md |
+| levers.gate_k | 456c: a labelled switch, off by default; to be run in 456c S3 | model-specs/refund-architecture.md |
 | levers.gate_retention | 431c: a labelled architecture switch, off by default; to be run in 431c S3 | model-specs/refund-architecture.md |
 | levers.gate_return_pct | 431c: a labelled architecture switch, off by default; to be run in 431c S3 | model-specs/refund-architecture.md |
 | levers.gate_tolerance | 431c: a labelled architecture switch, off by default; to be run in 431c S3 | model-specs/refund-architecture.md |
@@ -820,7 +826,10 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.fund_size_confidence |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.fund_size_horizon |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.fund_size_rule |  | off |  |  |  |  |  | not evidenced |  |  |
+| levers.gate_basis |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.gate_commitment |  | off |  |  |  |  |  | not evidenced |  |  |
+| levers.gate_cover |  | off |  |  |  |  |  | not evidenced |  |  |
+| levers.gate_k |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.gate_retention |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.gate_return_pct |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.gate_tolerance |  | off |  |  |  |  |  | not evidenced |  |  |
