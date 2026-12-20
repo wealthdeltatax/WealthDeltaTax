@@ -1,7 +1,7 @@
 # 446: Assessment windows: the refund-liquidity and reserve study
 
-- **Status:** underway; assigned to agent 2; S3 normal paths read by the guru 2026-12-20 (rulings below); next: diagnose n3 sync in b, then the stresses at the reduced grid; one PR at the end
-- **Agent:** 2
+- **Status:** underway; assigned to agent 5 (author, 2026-12-20: agent 2 out of tokens); S3 normal paths and the n3 trace read by the guru; rulings 3 to 5 below (heir clock switch, then the stresses at the reduced grid); one PR at the end
+- **Agent:** 5
 - **Needs:** none
 - **Length:** 3
 - **Asks:** none
@@ -68,3 +68,11 @@ The off state reproduces main byte for byte; the equivalence tests pass; the dia
 
 ## Out of scope
 Valuation and administrative capacity, Route D's window, political and practical implementation, updating the old papers, calibrating the premium from outside data, a council rule for the premium.
+
+## Guru rulings on the n3 trace and the stress scope (2026-12-20, agent 5; revised the same day after the author's point)
+**The author's point (11:08):** the three-year death spacing is the model's discretisation (`switches.N_PHASE` = 10 phases over a 30-year generation), and in real life people die randomly, in every year. So the n3 result and the "synchronised arms stay synchronised" behaviour are properties of the discretisation, not evidence about the design. The guru's first wording ("a real mechanism of the design") is withdrawn: it is a real mechanism **of the model's calendar**, and the data from this study can say whether it matters.
+3. **The n3 sync situation b result is classed as a discretisation artefact until a finer death calendar says otherwise.** Do not quote it as a finding of the design. It stays in the report as measured, labelled "death-calendar artefact (10 phases)".
+4. **The test (the next stage, before any stress): rerun the sync arms with a finer death calendar.** `N_PHASE` is already a switch (441c ran it at 6, 10, 15 and 30; the driver `results/death-phases/run.py` shows how to set it and restore it, and the memory: 15 phases about 6 GB a run, 30 phases about 7.5 GB, so one or two workers; budget the job time from those). Cells: n3 sync, n3 stagger, n5 sync, n1 annual (the A0-like control), A0, at N_PHASE 10 (the reference, to the digit), 15 and 30; situations a and b; pace x34; fund 4.74 and 3.5; one seed set (the normal-paths seeds). Read: does the n3 sync breach in b (0.90%, 7.8%) fall to the other arms' level at 15 and 30 phases? Does the sync against stagger contrast hold past year 30 when deaths are scattered? Do the refund-cash and PV results of the normal-paths report move? If the artefact vanishes at 30 phases, say so; the windows' headline (cash refunds cut 40 to 97%, PV cost) is then confirmed on the realistic calendar or restated from it.
+5. **No `window_heir` switch** (the previous ruling 4 is cancelled): with deaths in every year the heirs' windows are scattered by themselves, so the heir clock only mattered because of the three-year calendar. Do not build it unless the test in 4 shows the heir clock still matters at 30 phases (then stop and tell me).
+6. **The stresses: A1 to A4 only** (the 256c scenarios: growth 0 in years 30 to 49; a 30% fall in year 40; growth 0.5% in years 20 to 59; a 20% fall in years 30 and 60); the stalls ng5, ng10, ng20 are out. Run at the death calendar the test in 4 supports: 30 phases if the 10 phase artefact is real (and 10 beside only on n3 sync and n5 sync), otherwise 10 as the reference with 30 beside on the headline arms. The crash-phase shift (0, 1, 2 years) is dropped for the 30-phase runs (no calendar to align with); keep it only for any 10-phase stress cell. Arms: A0, n3 sync, n5 sync, even stagger, even sync, long stagger; premium none and one labelled (d=2, phi1=0.5); reduced grid (pace x34, fund 4.74 with 3.5 beside, situations a and b apart); cut seeds before arms if the cells do not fit three jobs under 4 h each, and say what was cut.
+7. **Stop point:** after the test in 4 (a short note in the progress file) only if it overturns the normal-paths conclusions; otherwise carry on to the stresses. One PR at the end; the report gains the death-calendar table and the stress sections.

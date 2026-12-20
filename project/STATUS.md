@@ -10,12 +10,12 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 446c (Assessment windows) | 418c |
+| Agent 2 | 418c (What each brief instructed and reported do…) |  |
 | Agent 3 | 417c (The spirit of the WDT in the author's plai…) |  |
-| Agent 4 | 450c (The fund cap that follows the residual rep…) |  |
-| Agent 5 | free |  |
+| Agent 4 | 450c (The fund cap that follows the residual rep…) | 456c |
+| Agent 5 | 446c (Assessment windows) | 458r, then 460r |
 | Agent 6 | 442c (Run 11) | 438c |
-| OpenAI agent (notes only) | free |  |
+| OpenAI agent (notes only) | 459r (Source confirmation, the remainder) |  |
 <!-- agents:end -->
 
 Six agents only. Agents change skill with the brief. Modes: Manual (default) or Automated, named in the session prompt (`AGENTS.md`).
@@ -26,6 +26,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-20: 454r split into 454r (author, authority), 457r (author, files), 458r (agent 5), 459r (OpenAI), 460r (agent 5 and guru), all held. Run 11 no longer waits for the source work (442c needs 450c only); run 12 (461c, held) is the conformed-sources run. 446c to agent 5.
 - 2026-12-20: 455r (PR 266) retired: R11 and B09 in the ledger, header rule widened, nine proposed bibliography corrections and the group E table for the author (454r). All agent-checkable source work is done.
 - 2026-12-20: 453r (PR 265) and 452r retired; ledger: hashed 323, reader 204, derived-verified 98, judgement 77, mismatch 197, open 73; 454r (the author's rulings, last) carries the results.
 - 2026-12-19: 447r retired (the reader's source-reading batches).

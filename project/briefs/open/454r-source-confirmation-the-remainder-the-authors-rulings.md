@@ -1,13 +1,15 @@
 # 454: Source confirmation, the remainder (3 of 3): the author's rulings and files
 
-- **Status:** author; 452r and 453r are done (2026-12-20) and the results are below; the author takes it last, after anything else that becomes theirs (2026-12-19)
+- **Status:** hold; the author, last (2026-12-20: split into five briefs by type of work, all held; the author's part is only definition, vintage and substantive choices)
 - **Agent:** author
-- **Needs:** none
+- **Needs:** 458r, 459r
 - **Length:** 2
 - **Asks:** the author's ruling on each mismatch; any file the reader could not reach
 - **Author/date:** K. Ogata with the guru, 2026-12-19
 - **Depends on:** 416r; 452r; 453r
 - **Read:** `results/416r-source-check/report.md` and its CSVs; `research/source-check/ledger.csv`; `research/source-check/bib-differences.md`; `project/inbox/reader-results/`; the outputs of 452r and 453r
+
+> **Split (2026-12-20, OA-20261220-05, the author agrees):** this brief is now only the author's *authority* decisions. Agent 5's classification of each open row, with the rows it proposes to apply without you, is **458r**; the reader's third pass for rows another retrieval route can settle is **459r**; the files only you can supply are **457r**; applying your rulings (register, ledger, `references.bib`, the rules) is **460r** (agent 5 and the guru). Rule here only on what 458r leaves to you.
 
 ## Goal
 What only the author can decide or supply.

@@ -205,3 +205,4 @@ One row per note from the OpenAI agent. Written by the guru. Outcomes: `promoted
 | OA-20261220-02 | brief-deliverable | source-read batch B09 (four bibliography entries) | promoted | copied; superseded for O'Sullivan by -04 |
 | OA-20261220-03 | correction | R11 opening count | promoted | copied; counts only; supersedes -01's opening paragraph |
 | OA-20261220-04 | correction | B09 O'Sullivan1998 is unreachable, not record-found (the only match is the project's own listing) | promoted | copied; supersedes -02 for that row |
+| OA-20261220-05 | discussion | why 454r was needed; access, evidence and authority limits; which remaining tasks need the author | promoted | copied; the author agrees; 454r split into 454r (authority), 457r (files), 458r (agent 5 classification), 459r (reader third pass), 460r (applying rulings); the three limits and the retrieval-failure vocabulary go into `agent-research.md` (460r) |
