@@ -1,4 +1,4 @@
-# 446c S3: assessment windows, the refund-liquidity and reserve study (results/446c-assessment-windows/run.py). A study run, not a check: it starts on a push to the brief's branch only when the head commit message has [dry] (the smallest cell per arm and the equivalence unit), [run] (the arms of the normal paths) or [run2] (the premium sweep): two jobs, so neither nears the six-hour limit.
+# 446c S3: assessment windows, the refund-liquidity and reserve study (results/446c-assessment-windows/run.py). A study run, not a check: it starts on a push to the brief's branch only when the head commit message has [dry] (the smallest cell per arm and the equivalence unit), [run] (the arms of the normal paths) or [run2] (the premium sweep), [run3] (the n3 trace of the guru's ruling 1) or [run4] (the stresses, reduced grid): separate jobs, so none nears the six-hour limit.
 # Read a finished run with .github/workflows/read.yml (291c) or the log (decode_read.py).
 name: 446c assessment windows
 run-name: 446c ${{ inputs.by || 'code' }} assessment windows
@@ -37,4 +37,16 @@ jobs:
       artifact: assessment-windows-premium
       timeout: 350
       print: tables.md meta.json cells.csv
+      print_max_kb: 600
+  diag:
+    if: contains(github.event.head_commit.message, '[run3]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 446c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/446c-assessment-windows/run.py --workers {nproc} --out out --stage diag
+      out_dir: out
+      artifact: assessment-windows-diag
+      timeout: 120
+      print: diag.md meta.json cells.csv
       print_max_kb: 600

@@ -16,7 +16,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--workers', type=int, default=1)
 ap.add_argument('--out', default='out')
 ap.add_argument('--dry', action='store_true', help='the smallest cell per arm, the equivalence unit, and two full-size timing cells')
-ap.add_argument('--stage', choices=('arms', 'premium'), default='arms', help='arms: the arms of the normal paths (a, b; 10, 34, 70; the volatile election; the fund at 3.5 beside 4.74); premium: the deferral and levy sweep at pace 34')
+ap.add_argument('--stage', choices=('arms', 'premium', 'diag'), default='arms', help='diag: the n3 trace of the guru\'s ruling 1 (one seed, situation b and a, the breach years, the lumps, the closing lines, the heirs, the phase shifted; a diagnostic, no lever); arms: the arms of the normal paths (a, b; 10, 34, 70; the volatile election; the fund at 3.5 beside 4.74); premium: the deferral and levy sweep at pace 34')
 ap.add_argument('--limit', type=int, default=0, help='a driver check by hand: only the first N cells')
 ARGS = ap.parse_args()
 if ARGS.workers < 0:
@@ -44,6 +44,55 @@ _fund = wf.waterfall_fund
 wf.waterfall_fund = lambda rec, ref, r, *a, **k: _fund(rec, ref, r + SHIFT[0], *a, **k)                   # the fund's mean only; 0 changes nothing
 _context = hr.cs.context
 hr.cs.context = lambda *a, **k: (lambda r: (replace(r[0], window=WIN[0]),) + tuple(r[1:]))(_context(*a, **k))   # the lever reaches the context here and nowhere else
+
+
+TRACE, PHASE, TR, NAME = [False], [0], {}, ['']                                                                  # --stage diag only: a trace of the window's year and a phase shift of the first windows (a diagnostic here, not a lever)
+_year, _init = wn.Window.year, wn.Window.__init__
+
+
+def _traced(self, t, pt, dl, rl, ll, w0, flush=False):
+    """The lines closing a window in year t, split into the original holders and the heirs, and the deaths (sums over the walk's lines; the fractions are the ratios)."""
+    if TRACE[0]:
+        fl = np.broadcast_to(np.asarray(flush, bool), self.nl.shape)
+        cl, heir = (((t + self.off) % self.nl) == 0) | fl, getattr(self, 'heir', np.zeros(self.N, bool))
+        TR.setdefault(t, np.zeros(4)).__iadd__([self.N, (cl & ~heir).sum(), (cl & heir).sum(), fl.sum()])
+        self.heir = heir | fl
+    return _year(self, t, pt, dl, rl, ll, w0, flush)
+
+
+def _shifted(self, spec, L, N):
+    _init(self, spec, L, N)
+    if PHASE[0]:
+        self.off = (self.off + PHASE[0]) % self.nl                              # the first windows of every original line end PHASE years earlier; heirs are untouched (their clock starts at the death)
+
+
+wn.Window.year, wn.Window.__init__ = _traced, _shifted
+
+
+def trace_text(raw, name):
+    """One cell's trace as markdown: the breaches (paths, first year and size, the fund and the lumps in that year, the residue of the year mod 3), then years 1 to 60 (the closing lines, deaths, refund and receipt lumps, the fund L, the breach path-years)."""
+    f, gdp = raw.r['fund'], np.asarray(raw.r['gdp'], float)
+    T, P = gdp.shape
+    pc_ = lambda X: 100.0 * np.asarray(X, float) / gdp
+    un, Lp, ref, tax = pc_(f['unmet']), pc_(f['L']), pc_(raw.r['win_refund']), pc_(raw.r['win_tax'])
+    br = un > pc.BREACH
+    fb = np.where(br.any(axis=0), br.argmax(axis=0) + 1, 0)
+    ids = np.nonzero(fb)[0]
+    yy = np.nonzero(br)[0] + 1
+    o = [f'### {name}', '', f'breach: {len(ids)} of {P} paths in some year, {int(br.sum())} path-years; path-years by year mod 3 (0, 1, 2): {[int((yy % 3 == k).sum()) for k in range(3)]}; by years 1-30, 31-60, 61-100, 101-300: '
+         + str([int(((yy >= a) & (yy <= b)).sum()) for a, b in ((1, 30), (31, 60), (61, 100), (101, 300))]), '']
+    if len(ids):
+        o += ['first breach per path (the 30 earliest): year, unmet (% GDP), fund L (% GDP) that year, the path\'s refund and receipts (% GDP) that year, year mod 3', '', '| path | year | unmet | L | refund | receipts | mod 3 |', '|---|---|---|---|---|---|---|']
+        for i in ids[np.argsort(fb[ids], kind='stable')][:30]:
+            y = fb[i]
+            o.append(f'| {i} | {y} | {un[y - 1, i]:.3f} | {Lp[y - 1, i]:.1f} | {ref[y - 1, i]:.3f} | {tax[y - 1, i]:.3f} | {y % 3} |')
+        o.append('')
+    o += ['| year | orig close | heir close | deaths | refund mean | refund p95 | receipts mean | receipts p95 | L mean | breach paths |', '|---|---|---|---|---|---|---|---|---|---|']
+    for t in range(1, min(60, T) + 1):
+        c = TR.get(t)
+        cf = ('', '', '') if c is None else tuple(f'{x / c[0]:.3f}' for x in c[1:])
+        o.append(f'| {t} | {cf[0]} | {cf[1]} | {cf[2]} | {ref[t - 1].mean():.4f} | {np.percentile(ref[t - 1], 95):.3f} | {tax[t - 1].mean():.4f} | {np.percentile(tax[t - 1], 95):.3f} | {Lp[t - 1].mean():.1f} | {int(br[t - 1].sum())} |')
+    return '\n'.join(o) + '\n'
 
 
 def arm(mix, stagger, base, d=0.0, f=0.0, select='even'):
@@ -88,14 +137,18 @@ def one(sit, x, si, n, win, ret=MEAN, council=True):
         if council and type(hk).__name__ != 'ProCouncil':
             raise RuntimeError(f'the run built {type(hk).__mro__[:4]}, not the study hook with the control')
         horizon(raw, ret, row)
+        if TRACE[0]:
+            row['_diag'] = trace_text(raw, NAME[0])
         return row
     finally:
         WIN[0], SHIFT[0], pc.CTL[0] = None, 0.0, None
 
 
 def job(item):
-    name, sit, x, si, n, spec, council, ret = item
+    name, sit, x, si, n, spec, council, ret, *ph = item
     t0 = time.time()
+    TRACE[0], PHASE[0], NAME[0] = ARGS.stage == 'diag', (ph[0] if ph else 0), f'{name} (situation {sit}, fund return {ret}, pace x {x:g})'
+    TR.clear()
     try:
         row = one(sit, x, si, n, None if spec is None else arm(*spec), ret=ret, council=council)
     except Exception as e:
@@ -121,6 +174,10 @@ def jobs():
     cut = [plain(m, st, 'overlay') for m, st in (('n1', 'sync'), ('n2', 'sync'), ('n3', 'sync'), ('n5', 'sync'), ('n7', 'sync'), ('even', 'sync'), ('even', 'stagger'))]   # the fund at 3.5 beside 4.74
     sweep = [(m, st, 'overlay', d, f, 'even') for m, st in (('n3', 'sync'), ('n5', 'sync'), ('n7', 'sync'), ('even', 'stagger')) for d in (1.0, 2.0, 3.5, MEAN) for f in (0.0, 0.5)]
     sweep += [(m, st, 'overlay', 0.0, f, 'even') for m, st in (('n3', 'sync'), ('n5', 'sync'), ('n7', 'sync'), ('even', 'stagger')) for f in (0.25, 0.5)]
+    if ARGS.stage == 'diag':                                                    # the guru's ruling 1 on n3 sync in situation b: one seed, pace x 34, both fund returns; the phase of the originals' first windows shifted 0, 1, 2 (heirs untouched)
+        n3 = plain('n3', 'sync', 'overlay')
+        tr = [('b', n3, k, r) for r in (MEAN, 3.5) for k in (0, 1, 2)] + [('b', plain(*a, 'overlay'), 0, r) for r in (MEAN, 3.5) for a in (('n3', 'stagger'), ('n2', 'sync'), ('n5', 'sync'), ('n1', 'sync'))] + [('a', n3, k, MEAN) for k in (0, 1, 2)] + [('a', n3, 0, 3.5)]
+        return [(label(*a) + (f'#ph{k}' if k else ''), sit, 34.0, 0, N, a, True, r, k) for sit, a, k, r in tr]
     if DRY:
         a0 = plain('n1', 'sync', 'overlay')
         small = arms + [('n5', 'sync', 'overlay', 1.0, 0.0, 'even'), ('even', 'stagger', 'delta', 1.0, 0.25, 'even'), ('n5', 'sync', 'overlay', MEAN, 0.0, 'even')]
@@ -149,7 +206,10 @@ def main():
     ok = [r for _, r, e in res if r is not None]
     failed = [dict(job=list(map(str, i[:5])), why=e) for i, r, e in res if r is None]
     head = ['arm', 'sit', 'x', 'seed', 'paths', 'years', 'council', 'ret']
+    dg = sorted((r['sit'], r['ret'], r['arm'], r.pop('_diag')) for r in ok if '_diag' in r)
     ok.sort(key=lambda r: tuple(str(r[k]) for k in head))
+    if dg:
+        (OUT / 'diag.md').write_text('# 446c ruling 1: the n3 trace (one seed, 1,000 paths, pace x 34, proactive council)\n\nphase: `#phK` shifts the first windows of the original lines by K years (the heirs keep their clock); a diagnostic in this driver, no lever. orig close and heir close are the shares of the walk\'s lines closing a window that year; deaths the share flushed.\n\n' + '\n'.join(t for *_, t in dg), encoding='utf-8')
     cols = head + sorted({k for r in ok for k in r} - set(head))
     with open(OUT / 'cells.csv', 'w', newline='\n') as fh:
         fh.write(','.join(cols) + '\n')
