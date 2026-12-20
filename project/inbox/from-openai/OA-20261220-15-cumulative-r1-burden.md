@@ -1,5 +1,5 @@
 ---
-id: OA-20261220-01
+id: OA-20261220-15
 type: repo-question
 question: Can cumulative net WDT over average wealth be added to Run 11 R1 without changing the economic model?
 in-reply-to: none
