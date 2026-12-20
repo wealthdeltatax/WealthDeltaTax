@@ -264,14 +264,14 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "418c (What each brief instructed and reported do…)" },
+    { id: "2", name: "Agent 2", note: "418c (What each brief instructed and reported do…), then 451c" },
     { id: "3", name: "Agent 3", note: "417c (The spirit of the WDT in the author's plai…)" },
     { id: "4", name: "Agent 4", note: "" },
     { id: "5", name: "Agent 5", note: "460r (Source confirmation, the remainder)" },
     { id: "6", name: "Agent 6", note: "442c (Run 11), then 438c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "465r (Source confirmation, the remainder)" },
     { id: "E", name: "You · decisions", note: "decisions for 457r" },
-    { id: "G", name: "Held", note: "466c (Run 11, the chart series and the cumulativ…), then 451c, 461c, 463c, 464c" }
+    { id: "G", name: "Held", note: "466c (Run 11, the chart series and the cumulativ…), then 461c, 463c, 464c" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
@@ -279,9 +279,9 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var B = [
     { id: "417c", lane: "3", at: 0, len: 4, st: "hold", t: "The spirit of the WDT in the author's plain English, compared with the code", needs: [{ id: "442c" }], why: "Find where the code does not do what the author means.", files: "project/audit/spirit/ (new: statement, claims, comparison, f…" },
     { id: "418c", lane: "2", at: 0, len: 3, st: "hold", t: "What each brief instructed and reported done, against the code as it stands", needs: [{ id: "442c" }], why: "Over 390 briefs have changed the model, each written by one agent and built by another.", files: "project/audit/briefs/ (new: chain, one findings file per par…" },
-    { id: "438c", lane: "6", at: 0, len: 4, st: "hold", t: "The model of record: reference, freeze and extension guide", needs: [{ id: "417c" }, { id: "418c" }, { id: "442c" }], why: "The author wants a fully comprehensive model so future work can be built on it.", files: "model-specs/model-book.md (new); project/tools/ and a workfl…" },
+    { id: "438c", lane: "6", at: 0, len: 4, st: "hold", t: "The model of record: reference, freeze and extension guide", needs: [{ id: "417c" }, { id: "418c" }, { id: "442c" }, { id: "451c" }, { id: "460r" }], why: "The author wants a fully comprehensive model so future work can be built on it.", files: "model-specs/model-book.md (new); project/tools/ and a workfl…" },
     { id: "442c", lane: "6", at: 0, len: 4, st: "ready", t: "Run 11 (provisional): the confirmation run", needs: [], why: "Run 10 maps conditional viability on the inputs as they stand.", files: "results/442c-run11/ (new: driver, report, tables, workflow 4…" },
-    { id: "451c", lane: "G", at: 0, len: 2, st: "unassigned", t: "Rename the results folders so each starts with its brief number", needs: [], why: "The author navigates `results/` by brief number.", files: "" },
+    { id: "451c", lane: "2", at: 0, len: 2, st: "hold", t: "Rename the results folders so each starts with its brief number", needs: [{ id: "466c" }], why: "The author navigates `results/` by brief number.", files: "" },
     { id: "457r", lane: "E", at: 0, len: 1, st: "ready", t: "Source confirmation, the remainder: the files only the author can supply", needs: [], why: "", files: "" },
     { id: "460r", lane: "5", at: 0, len: 2, st: "ready", t: "Source confirmation, the remainder: applying the rulings", needs: [], why: "Make every change the rulings call for, through the project workflow, and report the exact result for review.", files: "" },
     { id: "461c", lane: "G", at: 0, len: 2, st: "hold", t: "Run 12: the conformed-sources run", needs: [{ id: "442c" }, { id: "460r" }], why: "Repeat run 11 with every input the author's rulings changed (vintages, definitions, corrected figures, a source swapped) applied, and print run 11 against run 12 with an attribution per input.", files: "" },

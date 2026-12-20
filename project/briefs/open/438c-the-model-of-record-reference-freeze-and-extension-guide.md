@@ -2,11 +2,11 @@
 
 - **Status:** hold; assigned to agent 6 (author, 2026-12-17); waits for the audits (416r, 417c, 418c) after 437w and for run 11 (442c, the confirmation run)
 - **Agent:** 6
-- **Needs:** 417c, 418c, 442c
+- **Needs:** 417c, 418c, 442c, 451c, 460r
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-17
-- **Depends on:** 437w; 416r; 417c; 418c; 442c; 427c
+- **Depends on:** 437w; 416r; 417c; 418c; 442c; 451c; 460r; 427c
 - **Read:** `model-specs/architecture.md`, `lever-register.md`, `limitations.md`, `assumptions-ledger.md`, `parameter-provenance.md`; `results/pre-run-10/report.md` (427c, its switch table); `project/agents/agent-code.md`; the audits' reports
 
 ## Goal
@@ -52,3 +52,10 @@ Progress and change reports: `project/progress/438c.md`.
 
 ## Added after 454r (guru, 2026-12-20)
 The author's source rulings (`results/416r-source-check/rulings-454r.md`) change one input the model reads (`I-T1d`, the reported OH1b2 cell), the register's reference rows, eight bibliography entries and one sentence of the feasibility statement (the Norway fund, C44: the range 3.81 to 3.86). The freeze reads the statement and the register after 460r has applied them, so S1 must start from the 460r report, not from the ruling file; `I-H3f` is held pending the author (open point 3 in the rulings).
+
+## Dependencies checked (guru, 2026-12-20 22:45)
+- **Added 451c:** the book says where each result lives; the folders are renamed first, so the paths are written once.
+- **Added 460r:** S1 starts from the statement and register after the rulings are applied (above), so 460r must be merged, not just the ruling file.
+- **Not needed: 466c, 463c, 464c** (chart series and tools; the book may name them).
+- **For the author:** run 12 (461c, conformed sources) may change inputs the reference runs pin. The freeze can precede it (tag `1`, run 12 then a later tag) or wait for it; today it does not wait. Say which.
+- Agent 6 is named in the header from 2026-12-17; all agents are free, so the author may reassign when the lanes are arranged.

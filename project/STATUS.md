@@ -10,7 +10,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 418c (What each brief instructed and reported do…) |  |
+| Agent 2 | 418c (What each brief instructed and reported do…) | 451c |
 | Agent 3 | 417c (The spirit of the WDT in the author's plai…) |  |
 | Agent 4 | free |  |
 | Agent 5 | 460r (Source confirmation, the remainder) |  |
