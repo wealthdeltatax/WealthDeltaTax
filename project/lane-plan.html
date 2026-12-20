@@ -264,7 +264,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "466c (Run 11, the chart series and the cumulativ…), then 451c" },
+    { id: "2", name: "Agent 2", note: "466c (Run 11, the chart series and the cumulativ…), then 451c, 472c" },
     { id: "3", name: "Agent 3", note: "417c (The spirit of the WDT in the author's plai…)" },
     { id: "4", name: "Agent 4", note: "463c (The chart generator), then 464c" },
     { id: "5", name: "Agent 5", note: "460r (Source confirmation, the remainder), then 461c" },
@@ -291,7 +291,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "468c", lane: "G", at: 0, len: 2, st: "hold", t: "The brief audit, part B: briefs 100-199 against the code", needs: [], why: "Part B of the 418c brief audit: for each of the 91 briefs numbered 100-199 compare what was instructed, what was reported done, and what the code at main contains, and write one row per instruction.", files: "" },
     { id: "469c", lane: "G", at: 0, len: 2, st: "hold", t: "The brief audit, part C: briefs 200-299 against the code", needs: [], why: "Part C of the 418c brief audit: for each of the 98 briefs numbered 200-299 compare what was instructed, what was reported done, and what the code at main contains, and write one row per instruction.", files: "" },
     { id: "470c", lane: "G", at: 0, len: 2, st: "hold", t: "The brief audit, part D: briefs 300-399 against the code", needs: [], why: "Part D of the 418c brief audit: for each of the 100 briefs numbered 300-399 compare what was instructed, what was reported done, and what the code at main contains, and write one row per instruction.", files: "" },
-    { id: "471c", lane: "G", at: 0, len: 2, st: "hold", t: "The brief audit, part E: briefs 400-466 against the code", needs: [], why: "Part E of the 418c brief audit: for each of the 67 briefs numbered 400-466 compare what was instructed, what was reported done, and what the code at main contains, and write one row per instruction.", files: "" }
+    { id: "471c", lane: "G", at: 0, len: 2, st: "hold", t: "The brief audit, part E: briefs 400-466 against the code", needs: [], why: "Part E of the 418c brief audit: for each of the 67 briefs numbered 400-466 compare what was instructed, what was reported done, and what the code at main contains, and write one row per instruction.", files: "" },
+    { id: "472c", lane: "2", at: 0, len: 2, st: "hold", t: "Run 11, the cumulative burden statistic (R1 extension)", needs: [{ id: "451c" }], why: "Add to run 11's R1 (the burden by household line) the cumulative statistic: per line and path, `100 * sum(net[t]) / mean(w0[t])` over years 1 to 30 and over 31 to 100, net including refunds (negative), zero-wealth years kept in the mean, a window with zero average wealth reported missing, weighted and pooled across the 14 lines as the existing R1.", files: "" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });

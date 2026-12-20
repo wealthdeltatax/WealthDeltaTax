@@ -19,3 +19,6 @@
 
 ## Out of scope
 Any model change; the chart generator (463c).
+
+## Author's decisions (2026-12-20 23:52)
+Item 3 (cumulative burden): yes, moved to its own brief 472c (it needs a long re-extraction and must follow the 451c rename; keeping it here would block 451c). Series location: the author commits `series.csv.gz` himself; the manifest's location line is updated then. Block digit check against run 10: skipped. 466c retires with items 1 and 2.
