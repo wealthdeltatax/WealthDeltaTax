@@ -148,7 +148,7 @@ def one(sit, x, si, n, win, ret=MEAN, council=True, nph=None):
             raise RuntimeError(f'the run built {type(hk).__mro__[:4]}, not the study hook with the control')
         horizon(raw, ret, row)
         if win is not None:
-            if ARGS.stage == 'phases' and SEEN[-1][0] != SEEN[-1][1] * sw.N_PHASE * n:
+            if ARGS.stage == 'phases' and SEEN[-1][0] != SEEN[-1][1] * min(sw.N_PHASE * n, 1000):      # the walk's block holds 1,000 lines a type: 20 paths are phases x 20, 1,000 paths are walked in chunks
                 raise RuntimeError(f'the death phases did not reach the window: {SEEN[-1]} lines for {sw.N_PHASE} phases and {n} paths')
         if TRACE[0]:
             row['_diag'] = trace_text(raw, NAME[0])
