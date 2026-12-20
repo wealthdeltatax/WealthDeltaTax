@@ -350,3 +350,103 @@ Listed, not audited (they audit the audit).
 | A verdict by a stated rule (range across counts within 1.5 times the seed range at the 10-phase cell) | "stands except the M1a swing" | `report.md` "Verdict by the rule" and item 9 "wrong in detail" | matches |
 | Phase count already a setting, else a labelled switch | stated | `core/support.py` and `core/burden.py` read a phase count (`n_phase`); no new lever | matches |
 | Later used: 443c's "DEATH-PHASE SPACING" smoothing window | n/a | `support.py` line 314 (443c, guru ruling G2) | in code, not instructed (a 443c ruling, not 441c) |
+
+## S2 part 2: briefs 442-456
+
+### 442c Run 11, the confirmation run
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| S1 change list with source and size for every input change | PR 271 merged | `results/442c-run11/change-list.md`, `design.md` | matches |
+| Run 11 reproduces run 10 with the changes off | "base and p2 identical to run 10 in all 2,164 pairs" | `report.md` line 11: 2,164 pairs, 0 unpaired; line 20 "60 digit cells, then 2,044 base and 120 p2 cell-seeds: zero difference in every column"; `tests/project/test_run11.py` | matches |
+| Each headline has run 10 against run 11 with an attribution | stated | `report.md`, `tables.md`, `measures.py` | matches |
+| The chart series (R5): a tidy `series.csv.gz` of P10, P50 and P90 per year, schema-versioned manifest | added 2026-12-17 to 442c; "could not be built here (artifact host blocked)" | `results/442c-run11/export/manifest.json` exists; no `series.csv.gz` in the folder; moved to 466c (open) | superseded (466c) |
+| No significant model change; bug fixes with a test each | stated | the folder holds a driver and exporters; no model file in the brief's PR | matches |
+| Pace above 100 not defined | author ruling | design says paces 10, 30, 100 for R1 | matches |
+
+### 443c The beneficiary envelope, part 1
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| rho (the retired share of the last three taxes) as a council parameter; the six stay retired | PR 256 merged | `levers.json` `retired_share` off (a number rho in [0,1] or a dict per tax); `core/replacement.py` (`retired`, `retired_cap`), `runner/fund_switches.py` | matches |
+| Every model change a labelled switch with the default unchanged (the equalities exact) | stated | `lever_smoke/443c-retired-share-0-5.json`; `tests/model/model_v3/test_retired_share.py`, `test_retired_tax_switch.py`, `test_beneficiary_block.py` | matches |
+| The four time measures of the block, labelled, not a pass mark | stated | `results/beneficiary-envelope/definition.md`; `tests/project/test_beneficiary_envelope.py` | matches |
+| rho = 1 reproduces 434c | stated | `test_retired_share.py` (not read for the 434c equality) | cannot tell |
+| Cost plan for 444c | stated | `results/beneficiary-envelope/` cost note and grid | matches |
+
+### 444c The beneficiary envelope, part 2
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| Viable region and the block's time measures with seeds and ranges | PR 260 merged | `results/beneficiary-envelope/{grid,report,checks,sweep.py,run.py}` | matches |
+| G12: headline block counts refunds; the refunds-floored block as a labelled variant; state the 3.82% with no relief | stated | `report.md` and `definition.md` (not read for the 3.82% sentence) | cannot tell |
+| rho = 1 at base reproduces 443c's check; predictions scored | stated | `checks.md` | matches |
+| 54 cell-seeds fail I1 and are labelled "two seeds" | stated | repaired by 449c; `.github/workflows/449c-i1-rerun.yml` reruns them | superseded (449c) |
+| No model change | stated | none | matches |
+
+### 445c Governing Council chambers
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| DR pool and TP bond measures with seeds and ranges; bond size, floor and b swept, no default | PR 257 merged | `results/chambers/{design,predictions,report}.md`; `tests/project/test_chambers.py`; workflow `445c-chambers.yml` | matches |
+| No model change | stated | none | matches |
+| Predictions scored; unknowns named | stated | `report.md` (not re-read) | cannot tell |
+
+### 446c Assessment windows
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| A lever for taxpayer-elected windows (1, 2, 3, 5, 7 years); off reproduces main byte for byte | PR 270 merged | `levers.json` `assessment_window` off; `core/window.py` (85 lines); smoke `446c-assessment-window-even-stagger-delta.json` and `-n5-sync-overlay-volatile.json`; `tests/model/model_v3/test_assessment_window.py` | matches |
+| Premium (deferral charge, flexibility levy) and election mix are labelled switches with no default | stated | `window_deferral` off, `window_levy` off, `window_base` off, `window_stagger` off; `window_select` default `even` | differs (`window_select` has a non-off default `even`; it acts only when `assessment_window` is on, but the brief says the mix has no default) |
+| Study folder `results/assessment-windows/` | stated | the folder is `results/446c-assessment-windows/` (renamed to start with the brief number) | superseded (the number-first naming rule of 2026-12-19) |
+| Budget rows raised where a file passes its max, reported | stated | `window.py` row not found by name in `architecture.md` search | cannot tell |
+| Liquidity and solvency kept apart; diagnostic in every table | stated | `report.md`, `definitions.md` | cannot tell |
+
+### 447r Source confirmation, the reading batches
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| 16 batches of 166 register rows and 177 bibliography entries | retired 2026-12-19, no PR; the reader's notes on `inbox/openai` | `project/inbox/to-openai/source-read-batches/` holds B01 to B09, C01, R01 to R13, `index.csv`, `README.md` (R11 to R13 were added by later briefs) | differs (the folder holds more than 16 batch files because later rounds added R11 to R13; the batch count of the brief is the original) |
+| New status `verified-by-reader`, never added into the hashed counts | stated | `research/source-check/ledger.csv` has 208 rows with it; `416r` report shows the groups apart | matches |
+| Notes on `inbox/openai`, ingested through `project/inbox/index.md` | stated | `project/inbox/` has 55 files naming source-read | matches |
+
+### 448c The nine taxes one by one
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| Per-tax table; leave-one-tax-out and order-averaged (Shapley) decomposition; case A reproduces 444c | PR 261 merged | `results/nine-taxes/{report,tables,design,predictions,assumptions}.md`, `run.py`, `tables.py`, `report_448c.md`; `tests/project/test_nine_taxes.py`; workflow `448c-nine-taxes.yml` | matches |
+| No central incidence chosen; fallback labelled "fallback" | stated | `assumptions.md` | matches |
+| Do not say a tax is the largest household burden | stated | `report.md` (not searched for the phrase) | cannot tell |
+| No model change | stated | none | matches |
+| Folder holds 448c files beside 217c files (`burden_217c.csv`, `t_217c.csv`) | n/a | the 217c files are an older study's | in code, not instructed (an earlier study's data shares the folder; friction 448c in `agent-code.md` says never overwrite) |
+
+### 449c The lien-netting invariant failure at flat rates
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| Find and fix why I1 fails at a flat rate of about 0.3 or more with the lien on | PR 262 merged | `core/` unchanged in the file list; `runner/arm.py` and `tests/model/model_v3/test_i1_units_rounding.py` state "I1 allows the rounding of a wiped line's huge units and nothing more" (units of 1e8 to 1e13 left by a rescale near zero) | differs (the fix is a rounding allowance on I1 for a wiped line, not a change to the lien; the brief asked for a root cause and a fix of the failure) |
+| The 54 failing cell-seeds rerun | stated | `.github/workflows/449c-i1-rerun.yml` | matches (the run's outcome was not read) |
+
+### 450c The fund cap that follows the residual replacement gap
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| Lever `fund_cap_gap` with `fund_cap_margin` 0 to 1.0, `fund_cap_p` (`r_minus_g` or `r`), `fund_cap_k` 1, 3, 5 | PR 267 merged | `levers.json` `fund_cap_gap` off; `fund_cap_margin`, `fund_cap_p`, `fund_cap_k` off; `core/fund_gap.py`; smoke `450c-fund-cap-gap-margin-0.5-k-3.json` | matches |
+| Off reproduces main to the digit (162 fields, 0 differ); margin 0 holds the fund at F* on the toy path | stated | `tests/model/model_v3/test_fund_gap.py` (header: refuses bad values, off changes nothing, margin 0 holds); the 162-field check lives in the study | matches |
+| `fund_cap_gap_from`, `fund_cap_gap_ahead` | not in the brief | both exist (off); 456c added them | in code, not instructed (456c) |
+| Verdict: the gap cap fails the promise on 99.8 to 100% of paths; not in the base and not a run 11 arm | stated | `results/450c-fund-gap-cap/report.md` line 7: all four margins 100.0% (99.9 to 100.0) breach by 300 | matches |
+
+### 451c Rename the results folders (open, hold)
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| Every `results/` folder starts with its brief number; `git grep` for an old name finds nothing | none (hold, waits for 472c) | `results/` still holds about 100 topic-named folders (`architecture`, `chambers`, `feasibility`, ...) beside `442c-run11`, `446c-assessment-windows`, `450c-fund-gap-cap`, `456c-gate-break-even`, `416r-source-check` | not in code (expected: the brief has not started) |
+
+### 452r, 453r, 454r, 455r Source confirmation, the remainder (1 to 3) and the second round
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| 452r: the reader's re-reads (R10, B08, file checks) scored by agent 5 before they count | applied by 453r (PR 265) | `project/tools/source_check_notes.py`; `tests/project/test_source_check_note_header.py` | matches |
+| 453r: finish the ledger work needing no author judgement; never promote a reader's quote | PR 265 merged | `project/tools/source_check_453.py`, `source_check_unify.py`; `tests/project/test_source_check.py`; ledger `derived-verified` 98 | matches |
+| 454r: the author's rulings and files | "23 rulings and two answers (W1a, W1b)" | `results/416r-source-check/rulings-454r.md` | matches |
+| 455r: reader's re-reads and proposed corrected bibliography entries | PR 266 merged | `results/416r-source-check/bib-corrections-455r.md`; `source_check_458.py`; `tests/project/test_source_check_unify_455.py` | matches |
+| Header rule widened (a reading-brief number, a to-openai file or a `supersedes` id) | stated | `test_source_check_note_header.py` | matches |
+| Counts of rulings applied | 454r 23 rulings | not counted against the ledger | cannot tell |
+
+### 456c The gate steered by the break-even fund, and a late cap
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| `gate_basis` break_even with `gate_cover` c and window `gate_k`; off by default | PR 268 merged | `levers.json` `gate_basis`, `gate_cover`, `gate_k` all off; `core/architecture.py`, `core/fund_gap.py`; smoke `456c-gate-break-even-cover-1.33.json`; `tests/model/model_v3/test_gate_break_even.py` | matches |
+| The late cap (G2): `fund_cap_gap_from` and `fund_cap_gap_ahead` | stated | both exist in `levers.json` (off) and in `fund_gap.py` | matches |
+| Verdict for run 11: no arm beats the plain gate; G1 dropped; G2 fails by year 300 and in situation b by year 100 | stated | `results/456c-gate-break-even/verdict.md`; reference cell breach 0.6 to 0.8% by year 100, 35.4 to 37.4% by year 300 | matches |
+| Guru additions (a) floor plus margin after the nine and (b) later reinstatement | stated | `verdict.md` bullets: F* positive on 40.3% of finished paths in a at x 34; 98.0% of releasing paths have a council reversal after the cap starts | matches |
+| G1 and G2 levers remain in the code though G1 was dropped | n/a | `gate_basis` and `fund_cap_gap_from` stay in `levers.json` | in code, not instructed (the dropped arm's lever is kept; `parked-levers.md` was not checked for a row) |
