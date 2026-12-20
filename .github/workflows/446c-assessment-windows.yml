@@ -50,3 +50,68 @@ jobs:
       timeout: 120
       print: diag.md meta.json cells.csv
       print_max_kb: 600
+  phases-dry:
+    if: contains(github.event.head_commit.message, '[dry4]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 446c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/446c-assessment-windows/run.py --workers 1 --out out --stage phases --phases 30 --dry
+      tables: results/446c-assessment-windows/tables.py out
+      out_dir: out
+      artifact: assessment-windows-phases-dry
+      timeout: 120
+      print: tables.md meta.json cells.csv
+      print_max_kb: 600
+  phases-10:
+    if: contains(github.event.head_commit.message, '[run4]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 446c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/446c-assessment-windows/run.py --workers {nproc} --out out --stage phases --phases 10
+      tables: results/446c-assessment-windows/tables.py out
+      out_dir: out
+      artifact: assessment-windows-phases-10
+      timeout: 350
+      print: tables.md meta.json cells.csv
+      print_max_kb: 600
+  phases-15:
+    if: contains(github.event.head_commit.message, '[run4]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 446c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/446c-assessment-windows/run.py --workers 2 --out out --stage phases --phases 15
+      tables: results/446c-assessment-windows/tables.py out
+      out_dir: out
+      artifact: assessment-windows-phases-15
+      timeout: 350
+      print: tables.md meta.json cells.csv
+      print_max_kb: 600
+  phases-30a:
+    if: contains(github.event.head_commit.message, '[run4]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 446c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/446c-assessment-windows/run.py --workers 1 --out out --stage phases --phases 30 --sit a
+      tables: results/446c-assessment-windows/tables.py out
+      out_dir: out
+      artifact: assessment-windows-phases-30a
+      timeout: 350
+      print: tables.md meta.json cells.csv
+      print_max_kb: 600
+  phases-30b:
+    if: contains(github.event.head_commit.message, '[run4]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 446c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/446c-assessment-windows/run.py --workers 1 --out out --stage phases --phases 30 --sit b
+      tables: results/446c-assessment-windows/tables.py out
+      out_dir: out
+      artifact: assessment-windows-phases-30b
+      timeout: 350
+      print: tables.md meta.json cells.csv
+      print_max_kb: 600

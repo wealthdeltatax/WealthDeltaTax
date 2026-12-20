@@ -15,7 +15,7 @@ OUT = Path(sys.argv[1] if len(sys.argv) > 1 else 'out')
 rows = [r for d in sys.argv[1:] or ['out'] for r in csv.DictReader(open(Path(d) / 'cells.csv'))]        # more than one out dir: the break-even joins the premium stage to the arms stage (its d = 0 cells); the tables are written to the first
 meta = json.loads((OUT / 'meta.json').read_text())
 num = lambda v: float(v) if v not in ('', None) else None
-KEY = ('sit', 'x', 'paths', 'years', 'council', 'ret')
+KEY = ('sit', 'x', 'paths', 'years', 'council', 'ret') + (('phases',) if rows and rows[0].get('phases') else ())       # the death-calendar stage (446c ruling 4) adds the count of death phases
 grp = defaultdict(lambda: defaultdict(list))
 for r in rows:
     grp[tuple(r[k] for k in KEY)][r['arm'].split('@r')[0] if '@r' in r['arm'] else r['arm']].append(r)
@@ -89,7 +89,7 @@ def sec3(arms):
 md = ['# 446c assessment windows: tables', '', f"stage {meta.get('stage')}, cells {meta['cells']}, dry {meta['dry']}, wall {meta['wall_s']} s, failed {len(meta['failed'])}, equivalence unit {meta['equivalence_ok']}, full-size seconds {meta['full_size_seconds']}", '']
 for key in sorted(grp):
     arms = grp[key]
-    md += ['## Situation %s, pace x %s, %s paths, %s years, council %s, fund return %s' % key, '', '### 1. The arms against A0', ''] + sec1(arms) + ['', '### 2. The separating diagnostic: PV of cash receipts less refunds against A0 (PV: cash only; PV+open: with the open balance, discounted)', ''] + sec2(arms) + ['']
+    md += ['## Situation %s, pace x %s, %s paths, %s years, council %s, fund return %s' % key[:6] + (f', {key[6]} death phases' if len(key) > 6 else ''), '', '### 1. The arms against A0', ''] + sec1(arms) + ['', '### 2. The separating diagnostic: PV of cash receipts less refunds against A0 (PV: cash only; PV+open: with the open balance, discounted)', ''] + sec2(arms) + ['']
     s3 = sec3(arms)
     md += (['### 3. The election: volatile minus even', ''] + s3 + ['']) if s3 else []
 # the premium break-even: the premium stage joined to the arms stage's d = 0 cells of the same group
@@ -135,5 +135,17 @@ if sweep:
             out.append([sit, a, 'phi1 ' + lev, f'{xy[0][1]:+.1f}% at d {xy[0][0]:g}', f'{xy[-1][1]:+.1f}% at d {xy[-1][0]:g}', star])
     md += (block(['situation', 'arm', 'levy phi1 (%)', 'gap at the lowest d swept', 'gap at the highest d swept', 'break-even d (%)'], out) if out else ['(needs the arms stage: run tables.py on both out dirs)']) + ['']
 md += ['The PV gap is the PV of cash receipts less refunds against A0, as a share of A0. `+open` adds the balance still open at the year (receipts delayed less refunds owed), discounted. A synchronised mix has no settlement before its first window ends.', '']
+if len(KEY) > 6:
+    md += ['### 5. The death calendar (446c ruling 4): the same arms at 10, 15 and 30 death phases; the mean over seeds, breach any year in percent of paths', '']
+    ph = sorted({r['phases'] for r in rows}, key=int)
+    out = []
+    for sit in sorted({r['sit'] for r in rows}):
+        for ret in sorted({r['ret'] for r in rows}):
+            for a in sorted({r['arm'] for r in rows}):
+                cells = [[r for r in rows if r['sit'] == sit and r['ret'] == ret and r['arm'] == a and r['phases'] == p] for p in ph]
+                a0 = [[r for r in rows if r['sit'] == sit and r['ret'] == ret and r['arm'] == A0 and r['phases'] == p] for p in ph]
+                if all(cells):
+                    out.append([sit, ret, a] + [f"{f(mean(c, 'fail_pct'))} / {f(mean(c, 'fail100_pct'))} / {f(mean(c, 'ref_pct_y31_100'))} / {pct(mean(c, 'pvo300_s0'), mean(z, 'pvo300_s0'))}" for c, z in zip(cells, a0)])
+    md += (block(['sit', 'fund return', 'arm'] + [f'{p} phases: breach any yr / by yr 100 / ref y31-100 % GDP / PV300 vs n1' for p in ph], out) if out else ['(a job holds one phase count: the table needs the three jobs read together)']) + ['']
 (OUT / 'tables.md').write_text('\n'.join(md), encoding='utf-8')
 print(f'wrote {OUT / "tables.md"}: {len(grp)} groups')

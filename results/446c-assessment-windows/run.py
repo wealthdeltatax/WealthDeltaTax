@@ -8,7 +8,7 @@ cash receipts less refunds to the years 100 and 300 (billions of pounds, mean ov
 EQUIVALENCE UNIT (the unreactive rule, so the fund cannot feed back into the schedule): an overlay arm with no premium has PV (s = 0) plus the open balance equal to A0's, to 1e-9. The run writes its outputs first, then exits non-zero if it fails.
 Actions only (--dry: the smallest cell per arm at 20 paths and 130 years, the equivalence unit, and A0 and the slowest arm at full size for the timing): NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/446c-assessment-windows/run.py --workers N --out out [--dry]
 (by hand: PYTHONPATH=model, no -I)."""
-import sys, os, json, time, argparse, importlib.util, multiprocessing as mp
+import sys, os, json, time, resource, argparse, importlib.util, multiprocessing as mp
 from dataclasses import replace
 from pathlib import Path
 
@@ -16,7 +16,9 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--workers', type=int, default=1)
 ap.add_argument('--out', default='out')
 ap.add_argument('--dry', action='store_true', help='the smallest cell per arm, the equivalence unit, and two full-size timing cells')
-ap.add_argument('--stage', choices=('arms', 'premium', 'diag'), default='arms', help='diag: the n3 trace of the guru\'s ruling 1 (one seed, situation b and a, the breach years, the lumps, the closing lines, the heirs, the phase shifted; a diagnostic, no lever); arms: the arms of the normal paths (a, b; 10, 34, 70; the volatile election; the fund at 3.5 beside 4.74); premium: the deferral and levy sweep at pace 34')
+ap.add_argument('--stage', choices=('arms', 'premium', 'diag', 'phases'), default='arms', help='phases: the death-calendar test of the guru\'s ruling 4 (A0, n1, n3 sync, n3 stagger, n5 sync at `--phases` 10, 15 or 30 death phases, both situations, fund 4.74 and 3.5, pace x 34, three seeds; `--sit` a or b splits a job; a diagnostic of the model\'s calendar, no lever); diag: the n3 trace of the guru\'s ruling 1 (one seed, situation b and a, the breach years, the lumps, the closing lines, the heirs, the phase shifted; a diagnostic, no lever); arms: the arms of the normal paths (a, b; 10, 34, 70; the volatile election; the fund at 3.5 beside 4.74); premium: the deferral and levy sweep at pace 34')
+ap.add_argument('--phases', type=int, default=10, help='the death phases of the walk (`switches.N_PHASE`; 10 is the model, 15 and 30 use 6 and 7.5 GB a run: 2 and 1 workers); stage phases only')
+ap.add_argument('--sit', choices=('a', 'b', 'ab'), default='ab', help='stage phases only: one situation per job')
 ap.add_argument('--limit', type=int, default=0, help='a driver check by hand: only the first N cells')
 ARGS = ap.parse_args()
 if ARGS.workers < 0:
@@ -31,6 +33,9 @@ _s.loader.exec_module(pc)
 sys.argv = _argv
 import numpy as np
 from model_v3.core import waterfall as wf, window as wn
+from model_v3.runner import switches as sw
+
+BASE_PHASES = sw.N_PHASE
 
 hr = pc.hr
 DRY, HFULL = ARGS.dry, hr.H
@@ -60,8 +65,12 @@ def _traced(self, t, pt, dl, rl, ll, w0, flush=False):
     return _year(self, t, pt, dl, rl, ll, w0, flush)
 
 
+SEEN = []                                                                                   # (N, L) of every Window built: the check that the death phases reached the walk
+
+
 def _shifted(self, spec, L, N):
     _init(self, spec, L, N)
+    SEEN.append((N, L))
     if PHASE[0]:
         self.off = (self.off + PHASE[0]) % self.nl                              # the first windows of every original line end PHASE years earlier; heirs are untouched (their clock starts at the death)
 
@@ -127,7 +136,8 @@ def horizon(raw, ret, row):
                 row[f'pvo{y}_s{s:g}'] = row[f'pv{y}_s{s:g}'] + row[f'open_y{y}'] / (1.0 + s / 100.0) ** y          # with the open balance at the year, discounted
 
 
-def one(sit, x, si, n, win, ret=MEAN, council=True):
+def one(sit, x, si, n, win, ret=MEAN, council=True, nph=None):
+    sw.N_PHASE = nph or BASE_PHASES                                                      # the walk reads it on every run; restored below
     WIN[0], SHIFT[0], hr.H = win, (ret - MEAN) / 100.0, (130 if DRY and n <= 20 else HFULL)      # the dry run's small cells run 130 years, its full-size cells and the study 300
     pc.CTL[0] = dict(CTLS) if council else None
     hr.cs.CTX.clear()
@@ -137,26 +147,31 @@ def one(sit, x, si, n, win, ret=MEAN, council=True):
         if council and type(hk).__name__ != 'ProCouncil':
             raise RuntimeError(f'the run built {type(hk).__mro__[:4]}, not the study hook with the control')
         horizon(raw, ret, row)
+        if win is not None:
+            if ARGS.stage == 'phases' and SEEN[-1][0] != SEEN[-1][1] * sw.N_PHASE * n:
+                raise RuntimeError(f'the death phases did not reach the window: {SEEN[-1]} lines for {sw.N_PHASE} phases and {n} paths')
         if TRACE[0]:
             row['_diag'] = trace_text(raw, NAME[0])
         return row
     finally:
-        WIN[0], SHIFT[0], pc.CTL[0] = None, 0.0, None
+        WIN[0], SHIFT[0], pc.CTL[0], sw.N_PHASE = None, 0.0, None, BASE_PHASES
 
 
 def job(item):
     name, sit, x, si, n, spec, council, ret, *ph = item
+    nph = ph[1] if len(ph) > 1 else None                 # ph: [window phase shift (diag), death phases (stage phases)]
     t0 = time.time()
     TRACE[0], PHASE[0], NAME[0] = ARGS.stage == 'diag', (ph[0] if ph else 0), f'{name} (situation {sit}, fund return {ret}, pace x {x:g})'
     TR.clear()
+    SEEN.clear()
     try:
-        row = one(sit, x, si, n, None if spec is None else arm(*spec), ret=ret, council=council)
+        row = one(sit, x, si, n, None if spec is None else arm(*spec), ret=ret, council=council, nph=nph)
     except Exception as e:
         import traceback
         print('FAILED', item[:5], repr(e)[:300], flush=True)
         traceback.print_exc()
         return item, None, repr(e)[:300]
-    row.update(arm=name, sit=sit, x=x, seed=hr.SEEDS[si], paths=n, years=hr.H, council='pro' if council else 'none', ret=ret, seconds=round(time.time() - t0, 1))
+    row.update(rss_mb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024, phases=nph or BASE_PHASES, arm=name, sit=sit, x=x, seed=hr.SEEDS[si], paths=n, years=hr.H, council='pro' if council else 'none', ret=ret, seconds=round(time.time() - t0, 1))
     print('done', item[:5], f'{time.time() - t0:.0f} s', flush=True)
     return item, row, None
 
@@ -178,6 +193,13 @@ def jobs():
         n3 = plain('n3', 'sync', 'overlay')
         tr = [('b', n3, k, r) for r in (MEAN, 3.5) for k in (0, 1, 2)] + [('b', plain(*a, 'overlay'), 0, r) for r in (MEAN, 3.5) for a in (('n3', 'stagger'), ('n2', 'sync'), ('n5', 'sync'), ('n1', 'sync'))] + [('a', n3, k, MEAN) for k in (0, 1, 2)] + [('a', n3, 0, 3.5)]
         return [(label(*a) + (f'#ph{k}' if k else ''), sit, 34.0, 0, N, a, True, r, k) for sit, a, k, r in tr]
+    if ARGS.stage == 'phases':                                                  # ruling 4 of 2026-12-20: is the n3 sync result the three-year death calendar? the arms at 10 (the model, to the digit), 15 and 30 phases
+        arms5 = [('A0', None), *[(label(*a), a) for a in (plain('n1', 'sync', 'overlay'), plain('n3', 'sync', 'overlay'), plain('n3', 'stagger', 'overlay'), plain('n5', 'sync', 'overlay'))]]
+        if DRY:                                                                 # the smallest cell per arm at the job's phases, and one full-size cell at 10, 15 and 30 (the timing and the memory)
+            cells = [(f'{nm}@p{ARGS.phases}', 'a', 34.0, 0, 20, a, True, MEAN, 0, ARGS.phases) for nm, a in arms5]
+            return cells + [(f'n3-sync-overlay@full-p{k}', 'a', 34.0, 0, 1_000, plain('n3', 'sync', 'overlay'), True, MEAN, 0, k) for k in (10, 15, 30)]
+        sits = SITS if ARGS.sit == 'ab' else (ARGS.sit,)
+        return [(nm, sit, 34.0, i, 1_000, a, True, r, 0, ARGS.phases) for sit in sits for i in range(len(hr.SEEDS)) for r in (MEAN, 3.5) for nm, a in arms5]
     if DRY:
         a0 = plain('n1', 'sync', 'overlay')
         small = arms + [('n5', 'sync', 'overlay', 1.0, 0.0, 'even'), ('even', 'stagger', 'delta', 1.0, 0.25, 'even'), ('n5', 'sync', 'overlay', MEAN, 0.0, 'even')]
@@ -225,7 +247,7 @@ def main():
                     a, b = ref.get(f'pv{y}_s0'), r.get(f'pv{y}_s0', 0.0) + r.get(f'open_y{y}', 0.0)
                     if a is not None and abs(a - b) > 1e-9 * max(1.0, abs(a)):
                         bad[f'{k} y{y}'] = (a, b)
-    full = {r['arm']: r['seconds'] for r in ok if r['arm'].endswith('@full')}
+    full = {r['arm']: [r['seconds'], r['rss_mb']] for r in ok if '@full' in r['arm']}
     meta = dict(stage=ARGS.stage, dry=DRY, cells=len(js), failed=failed, equivalence_bad=bad, equivalence_ok=None if not DRY else not bad and not failed, full_size_seconds=full, wall_s=round(time.time() - t0, 1), horizon=HFULL)
     (OUT / 'meta.json').write_text(json.dumps(meta, indent=1, sort_keys=True), encoding='utf-8')
     print(json.dumps(meta, indent=1, sort_keys=True), flush=True)
