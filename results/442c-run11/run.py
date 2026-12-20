@@ -339,7 +339,10 @@ def main():
     if kind == 'run10':
         meta.update(horizon=RUN['R'].H, mean_return=MEAN, seconds_by_arm={a: round(sum(r['seconds'] for r in rows if r['arm'] == a) / max(1, sum(1 for r in rows if r['arm'] == a)), 1) for a in sorted({r['arm'] for r in rows})})
         if st in ('digit', 'base', 'p2') and not A_.dry and not SMOKE:
-            dg = M.digit_compare(rows, read_rows(OLD[st]), TOL)
+            old_rows = read_rows(OLD[st])
+            if st == 'digit':                                                              # the digit stage covers arm C at the ten paces only: the rest of run 10's rows are not its to pair
+                old_rows = [r for r in old_rows if r['arm'] == 'C' and float(r['x']) <= 100.0]
+            dg = M.digit_compare(rows, old_rows, TOL)
             meta['digit'] = dg
             json.dump(dg, open(OUT / 'digit.json', 'w'), indent=1)
         if A_.dry:

@@ -188,3 +188,10 @@ def test_job_lists_build_with_the_fund_return_keyword():
     R = types.SimpleNamespace(BASE_CTL=dict(lag=1), job=lambda arm, sit, x, seed, **kw: dict(arm=arm, sit=sit, x=float(x), seed=seed, n=1000, **kw))
     a, b = ns['lists_ph15'](R), ns['lists_ph10'](R)
     assert len(a) == 240 and len(b) == 120 and {j['nph'] for j in a} == {15} and {j['nph'] for j in b} == {10} and {j['R'] for j in b} == {3.5, 5.5}
+
+
+def test_pair_key_keeps_every_seed_apart():
+    """The first digit run paired seed 20261118 with 20261201's row: `:g` formatting gave both the key 2.02612e+07."""
+    ks = {M.pair_key(dict(arm='C', sit='a', x='5.0', seed=s, n='1000')) for s in ('20261118', '20261125', '20261201')}
+    assert len(ks) == 3
+    assert M.pair_key(dict(arm='C', x='5', seed='20261118')) == M.pair_key(dict(arm='C', x='5.0', seed='20261118.0'))

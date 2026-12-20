@@ -128,7 +128,7 @@ def norm(v):
     if isinstance(v, str) and v in ('True', 'False'):
         return v
     try:
-        return f'{float(v):g}'
+        return repr(float(v))                      # exact: `:g` kept six figures, so seeds 20261118 and 20261201 both became 2.02612e+07 and the digit check paired a seed with another seed's row (found at the first digit run)
     except (TypeError, ValueError):
         return str(v)
 
