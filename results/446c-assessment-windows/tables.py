@@ -87,6 +87,37 @@ def sec3(arms):
 
 
 md = ['# 446c assessment windows: tables', '', f"stage {meta.get('stage')}, cells {meta['cells']}, dry {meta['dry']}, wall {meta['wall_s']} s, failed {len(meta['failed'])}, equivalence unit {meta['equivalence_ok']}, full-size seconds {meta['full_size_seconds']}", '']
+if rows and rows[0].get('adv'):                                                  # the stress stages (446c rulings 6, 8, 9): arms against the crash, per situation, fund return and crash shift
+    SC = {'none': 'no crash', 'A1': 'A1 growth 0, years 30-49', 'A2': 'A2 30% fall, year 40', 'A3': 'A3 growth 0.5%, years 20-59', 'A4': 'A4 20% fall, years 30 and 60'}
+    md += ['Every crash moves the fund\'s return with the wealth: A1 and A3 set the fund\'s asset return to 0 and 0.5% in the crash years, A2 and A4 cut it by 30% and 20% in the crash year (`mix_return` in `council_two.py` and `stall.py`), as they cut every class\'s gain. Refunds up, receipts down and the reserve down therefore come together in these runs: the joint downside is **tested in the four shapes**, not for other joint shapes (a longer or deeper fall of the return alone is untested; ruling 8, `project/negative-impact-register.md` row 2). The crash year is shifted by the crash shift in the group title; "none" is the cell without a crash.', '']
+    MEASURES = [('breach any yr %', 'fail_pct'), ('breach by yr 100 %', 'fail100_pct'), ('ref peak p95 (% GDP)', 'ref_peak_p95'), ('owed y100 (% GDP)', 'owed_pct_y100'), ('fund L y100 (% GDP)', 'L_y100'), ('PV300 (s 0) vs n1, same crash', 'pvo300_s0')]
+    advs = [a for a in SC if any(r['adv'] == a for r in rows)]
+    for ph in sorted({r['phases'] for r in rows}, key=int):
+        for ks in sorted({r['crash_shift'] for r in rows}):
+            for sit in sorted({r['sit'] for r in rows}):
+                for ret in sorted({r['ret'] for r in rows}, reverse=True):
+                    sub = [r for r in rows if r['phases'] == ph and r['crash_shift'] == ks and r['sit'] == sit and r['ret'] == ret]
+                    if not sub:
+                        continue
+                    n3 = ' (10 phases carry the calendar lump in n3 sync; labelled comparison)' if ph == '10' else ''
+                    md += [f"## Situation {sit}, fund return {ret}, {ph} death phases{n3}, " + ('crash as in the scenario code' if ks == '' else f'crash shifted {ks} years') + f", seeds {len({r['seed'] for r in sub})}, paths {sorted({r['paths'] for r in sub})}", '']
+                    for title, col in MEASURES:
+                        out = []
+                        for a in sorted({r['arm'].split('#')[0] for r in sub}, key=lambda a: (a != A0, a)):
+                            line = [a]
+                            for adv in advs:
+                                c = [r for r in sub if r['arm'].split('#')[0] == a and r['adv'] == adv]
+                                if col == 'pvo300_s0':
+                                    z = [r for r in sub if r['arm'].split('#')[0] == A0 and r['adv'] == adv]
+                                    line.append(pct(mean(c, col), mean(z, col)) if c and z else '')
+                                else:
+                                    v = mean(c, col)
+                                    line.append(f(v) if v is not None else '')
+                            out.append(line)
+                        md += ['**' + title + '**', ''] + block(['arm'] + [SC[a] for a in advs], out) + ['']
+    (OUT / 'tables.md').write_text('\n'.join(md), encoding='utf-8')
+    print(f'wrote {OUT / "tables.md"}: stress tables')
+    sys.exit(0)
 for key in sorted(grp):
     arms = grp[key]
     md += ['## Situation %s, pace x %s, %s paths, %s years, council %s, fund return %s' % key[:6] + (f', {key[6]} death phases' if len(key) > 6 else ''), '', '### 1. The arms against A0', ''] + sec1(arms) + ['', '### 2. The separating diagnostic: PV of cash receipts less refunds against A0 (PV: cash only; PV+open: with the open balance, discounted)', ''] + sec2(arms) + ['']

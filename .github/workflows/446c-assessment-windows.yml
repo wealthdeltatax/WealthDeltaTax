@@ -115,3 +115,55 @@ jobs:
       timeout: 350
       print: tables.md meta.json cells.csv
       print_max_kb: 600
+  stress-dry:
+    if: contains(github.event.head_commit.message, '[dry5]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 446c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/446c-assessment-windows/run.py --workers 4 --out out --stage stress --phases 15 --dry
+      tables: results/446c-assessment-windows/tables.py out
+      out_dir: out
+      artifact: assessment-windows-stress-dry
+      timeout: 120
+      print: tables.md meta.json cells.csv
+      print_max_kb: 900
+  stress-a:
+    if: contains(github.event.head_commit.message, '[run5]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 446c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/446c-assessment-windows/run.py --workers 3 --out out --stage stress --phases 15 --seeds 1 --sit a
+      tables: results/446c-assessment-windows/tables.py out
+      out_dir: out
+      artifact: assessment-windows-stress-a
+      timeout: 350
+      print: tables.md meta.json cells.csv
+      print_max_kb: 900
+  stress-b:
+    if: contains(github.event.head_commit.message, '[run5]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 446c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/446c-assessment-windows/run.py --workers 3 --out out --stage stress --phases 15 --seeds 1 --sit b
+      tables: results/446c-assessment-windows/tables.py out
+      out_dir: out
+      artifact: assessment-windows-stress-b
+      timeout: 350
+      print: tables.md meta.json cells.csv
+      print_max_kb: 900
+  stress-10:
+    if: contains(github.event.head_commit.message, '[run5]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 446c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/446c-assessment-windows/run.py --workers {nproc} --out out --stage stress10 --phases 10 --seeds 1
+      tables: results/446c-assessment-windows/tables.py out
+      out_dir: out
+      artifact: assessment-windows-stress-10
+      timeout: 350
+      print: tables.md meta.json cells.csv
+      print_max_kb: 900

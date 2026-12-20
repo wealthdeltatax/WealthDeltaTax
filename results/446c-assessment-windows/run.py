@@ -16,9 +16,10 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--workers', type=int, default=1)
 ap.add_argument('--out', default='out')
 ap.add_argument('--dry', action='store_true', help='the smallest cell per arm, the equivalence unit, and two full-size timing cells')
-ap.add_argument('--stage', choices=('arms', 'premium', 'diag', 'phases'), default='arms', help='phases: the death-calendar test of the guru\'s ruling 4 (A0, n1, n3 sync, n3 stagger, n5 sync at `--phases` 10, 15 or 30 death phases, both situations, fund 4.74 and 3.5, pace x 34, three seeds; `--sit` a or b splits a job; a diagnostic of the model\'s calendar, no lever); diag: the n3 trace of the guru\'s ruling 1 (one seed, situation b and a, the breach years, the lumps, the closing lines, the heirs, the phase shifted; a diagnostic, no lever); arms: the arms of the normal paths (a, b; 10, 34, 70; the volatile election; the fund at 3.5 beside 4.74); premium: the deferral and levy sweep at pace 34')
+ap.add_argument('--stage', choices=('arms', 'premium', 'diag', 'phases', 'stress', 'stress10'), default='arms', help='stress: ruling 6 and 9, the crashes A1 to A4 (and none) on A0, n3 sync, n5 sync, even stagger, even sync, long stagger, plain and with the labelled premium (d 2, phi1 0.5), at `--phases` 15, pace x 34, fund 4.74 and 3.5, a and b; stress10: the 10-phase comparison, A0, n3 sync and n3 stagger with the crash shifted 0, 1, 2 years; `--seeds` the seeds to run (the first one first); phases: the death-calendar test of the guru\'s ruling 4 (A0, n1, n3 sync, n3 stagger, n5 sync at `--phases` 10, 15 or 30 death phases, both situations, fund 4.74 and 3.5, pace x 34, three seeds; `--sit` a or b splits a job; a diagnostic of the model\'s calendar, no lever); diag: the n3 trace of the guru\'s ruling 1 (one seed, situation b and a, the breach years, the lumps, the closing lines, the heirs, the phase shifted; a diagnostic, no lever); arms: the arms of the normal paths (a, b; 10, 34, 70; the volatile election; the fund at 3.5 beside 4.74); premium: the deferral and levy sweep at pace 34')
 ap.add_argument('--phases', type=int, default=10, help='the death phases of the walk (`switches.N_PHASE`; 10 is the model, 15 and 30 use 6 and 7.5 GB a run: 2 and 1 workers); stage phases only')
 ap.add_argument('--sit', choices=('a', 'b', 'ab'), default='ab', help='stage phases only: one situation per job')
+ap.add_argument('--seeds', type=int, default=0, help='stages stress and stress10: how many of the seeds (0: all three)')
 ap.add_argument('--limit', type=int, default=0, help='a driver check by hand: only the first N cells')
 ARGS = ap.parse_args()
 if ARGS.workers < 0:
@@ -45,6 +46,62 @@ G_GDP, MEAN = 0.015704, 4.74
 SITS, XS, SAFE, YEARS = ('a', 'b'), (10.0, 34.0, 70.0), (0.0, 1.0, 2.0, 3.5, 4.74), (100, 300)       # SAFE: the discount rates of the diagnostic: the safe return 0, 1, 2 and the fund's return 3.5, 4.74
 ARM_ROWS = [('n1', 'sync', 'overlay'), *[(m, 'sync', b) for m in ('n2', 'n3', 'n5', 'n7') for b in wn.BASES], *[(m, s, b) for m in ('even', 'short', 'long') for s in wn.STAGGERS for b in wn.BASES]]
 SHIFT, WIN, CTLS = [0.0], [None], dict(pc.BASE_CTL, lag=1)
+ct, CRASH_K = hr.cs.ct, [None]                                                              # the crash shifted k years later: None leaves the scenario code as it is (the shift 0 test compares the two)
+GN = {'A1': [(30, 49, 0.0)], 'A2': [(40, 40, -0.30)], 'A3': [(20, 59, 0.005)], 'A4': [(30, 30, -0.20), (60, 60, -0.20)]}                          # the scenarios of 253c and 256c: every class's gain in the years (council_two.py `_gn`, stall.py `_gn`)
+FUND = {'A1': [(30, 49, 'set', 0.0)], 'A2': [(40, 40, 'scale', 0.7)], 'A3': [(20, 59, 'set', 0.005)], 'A4': [(30, 30, 'scale', 0.8), (60, 60, 'scale', 0.8)]}   # and the fund's asset return in the same years (`mix`): the crash moves the fund's return in all four
+SKIP = {'A3': [(20, 59)], 'A4': [(30, 30), (60, 60)]}                                       # the years in which stall.py `year` takes away the reinvestment credit
+
+
+def _layered(base):
+    class Layer(base):
+        def __enter__(self):
+            super().__enter__()
+            self._saved = None
+            if CRASH_K[0] is None:
+                return self
+            k, H = CRASH_K[0], ct.ARM.HouseholdHook
+            gn0, mix0, yr0 = H._gn, ct.fd.mix_return, H._year
+            self._saved = (gn0, mix0, yr0)
+
+            def quiet(fn, *a, **kw):                                                          # the base scenario switched off: the year as the model has it
+                adv = ct.ADV[0]
+                ct.ADV[0] = None
+                try:
+                    return fn(*a, **kw)
+                finally:
+                    ct.ADV[0] = adv
+
+            def _gn(hk, g):
+                gn, a, y = quiet(gn0, hk, g), ct.ADV[0], ct.YEAR[0]
+                for lo, hi, v in GN.get(a, ()):
+                    if lo + k <= y <= hi + k:
+                        return {key: np.full_like(np.asarray(val, float), v) for key, val in gn.items()}
+                return gn
+
+            def mix(r, safe=None, safe_share=0.0):
+                b = np.array(quiet(mix0, r, safe, safe_share), float)
+                for lo, hi, op, v in FUND.get(ct.ADV[0], ()):
+                    for y in range(lo + k, hi + k + 1):
+                        if y - 1 < len(b):
+                            b[y - 1] = v if op == 'set' else (1.0 + b[y - 1]) * v - 1.0
+                return b
+
+            def year(self_, q, inc, sav, acc, gn):
+                a, y = ct.ADV[0], ct.YEAR[0]
+                if any(lo + k <= y <= hi + k for lo, hi in SKIP.get(a, ())):
+                    return hr.cs.st.C._orig(self_, q, inc, sav, acc, gn)
+                return quiet(yr0, self_, q, inc, sav, acc, gn)
+            H._gn, ct.fd.mix_return, H._year = _gn, mix, year
+            return self
+
+        def __exit__(self, *a):
+            if self._saved:
+                ct.ARM.HouseholdHook._gn, ct.fd.mix_return, ct.ARM.HouseholdHook._year = self._saved
+            return super().__exit__(*a)
+    return Layer
+
+
+ct.patched = _layered(ct.patched)
 _fund = wf.waterfall_fund
 wf.waterfall_fund = lambda rec, ref, r, *a, **k: _fund(rec, ref, r + SHIFT[0], *a, **k)                   # the fund's mean only; 0 changes nothing
 _context = hr.cs.context
@@ -136,13 +193,14 @@ def horizon(raw, ret, row):
                 row[f'pvo{y}_s{s:g}'] = row[f'pv{y}_s{s:g}'] + row[f'open_y{y}'] / (1.0 + s / 100.0) ** y          # with the open balance at the year, discounted
 
 
-def one(sit, x, si, n, win, ret=MEAN, council=True, nph=None):
+def one(sit, x, si, n, win, ret=MEAN, council=True, nph=None, adv='none', crash_k=None):
+    CRASH_K[0] = crash_k
     sw.N_PHASE = nph or BASE_PHASES                                                      # the walk reads it on every run; restored below
     WIN[0], SHIFT[0], hr.H = win, (ret - MEAN) / 100.0, (130 if DRY and n <= 20 else HFULL)      # the dry run's small cells run 130 years, its full-size cells and the study 300
     pc.CTL[0] = dict(CTLS) if council else None
     hr.cs.CTX.clear()
     try:
-        raw, hk, *_ = hr.run_cell(hr.cell(sit, x=x, levy='N1'), hr.SEEDS[si], 0, n)
+        raw, hk, *_ = hr.run_cell(hr.cell(sit, x=x, levy='N1', adv=adv), hr.SEEDS[si], 0, n)
         row = pc.summarize(raw, hk, hr.H) if council else {}
         if council and type(hk).__name__ != 'ProCouncil':
             raise RuntimeError(f'the run built {type(hk).__mro__[:4]}, not the study hook with the control')
@@ -154,24 +212,25 @@ def one(sit, x, si, n, win, ret=MEAN, council=True, nph=None):
             row['_diag'] = trace_text(raw, NAME[0])
         return row
     finally:
-        WIN[0], SHIFT[0], pc.CTL[0], sw.N_PHASE = None, 0.0, None, BASE_PHASES
+        WIN[0], SHIFT[0], pc.CTL[0], sw.N_PHASE, CRASH_K[0] = None, 0.0, None, BASE_PHASES, None
 
 
 def job(item):
     name, sit, x, si, n, spec, council, ret, *ph = item
-    nph = ph[1] if len(ph) > 1 else None                 # ph: [window phase shift (diag), death phases (stage phases)]
+    nph = ph[1] if len(ph) > 1 else None                 # ph: [window phase shift (diag), death phases, crash scenario, crash shift in years (None: the scenario code as it is)]
+    adv, crash_k = (ph[2], ph[3]) if len(ph) > 3 else ('none', None)
     t0 = time.time()
     TRACE[0], PHASE[0], NAME[0] = ARGS.stage == 'diag', (ph[0] if ph else 0), f'{name} (situation {sit}, fund return {ret}, pace x {x:g})'
     TR.clear()
     SEEN.clear()
     try:
-        row = one(sit, x, si, n, None if spec is None else arm(*spec), ret=ret, council=council, nph=nph)
+        row = one(sit, x, si, n, None if spec is None else arm(*spec), ret=ret, council=council, nph=nph, adv=adv, crash_k=crash_k)
     except Exception as e:
         import traceback
         print('FAILED', item[:5], repr(e)[:300], flush=True)
         traceback.print_exc()
         return item, None, repr(e)[:300]
-    row.update(rss_mb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024, phases=nph or BASE_PHASES, arm=name, sit=sit, x=x, seed=hr.SEEDS[si], paths=n, years=hr.H, council='pro' if council else 'none', ret=ret, seconds=round(time.time() - t0, 1))
+    row.update(adv=adv, crash_shift='' if crash_k is None else crash_k, rss_mb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024, phases=nph or BASE_PHASES, arm=name, sit=sit, x=x, seed=hr.SEEDS[si], paths=n, years=hr.H, council='pro' if council else 'none', ret=ret, seconds=round(time.time() - t0, 1))
     print('done', item[:5], f'{time.time() - t0:.0f} s', flush=True)
     return item, row, None
 
@@ -193,6 +252,21 @@ def jobs():
         n3 = plain('n3', 'sync', 'overlay')
         tr = [('b', n3, k, r) for r in (MEAN, 3.5) for k in (0, 1, 2)] + [('b', plain(*a, 'overlay'), 0, r) for r in (MEAN, 3.5) for a in (('n3', 'stagger'), ('n2', 'sync'), ('n5', 'sync'), ('n1', 'sync'))] + [('a', n3, k, MEAN) for k in (0, 1, 2)] + [('a', n3, 0, 3.5)]
         return [(label(*a) + (f'#ph{k}' if k else ''), sit, 34.0, 0, N, a, True, r, k) for sit, a, k, r in tr]
+    if ARGS.stage in ('stress', 'stress10'):                                    # rulings 6 and 9 of 2026-12-20: the crashes on the calendar the test supports (15 phases); the 10-phase comparison shifts the crash 0, 1, 2 years
+        nS = ARGS.seeds or len(hr.SEEDS)
+        ten = ARGS.stage == 'stress10'
+        base = [plain('n1', 'sync', 'overlay'), plain('n3', 'sync', 'overlay'), plain('n3', 'stagger', 'overlay')] if ten else [plain('n1', 'sync', 'overlay'), plain('n3', 'sync', 'overlay'), plain('n5', 'sync', 'overlay'), plain('even', 'stagger', 'overlay'), plain('even', 'sync', 'overlay'), plain('long', 'stagger', 'overlay')]
+        variants = base + ([] if ten else [(m, s, b, 2.0, 0.5, 'even') for m, s, b, *_ in base[1:]])     # the labelled premium d 2, phi1 0.5 on the window arms
+        advs = ('A1', 'A2', 'A3', 'A4') if ten else ('none', 'A1', 'A2', 'A3', 'A4')
+        ks = (0, 1, 2) if ten else (None,)
+        if DRY:                                                                 # the smallest cell per arm, a stress each, the shift-0 pairs, and one full-size cell per calendar
+            cells = [(label(*a) + f'@{adv}', 'a', 34.0, 0, 20, a, True, MEAN, 0, ARGS.phases, adv, None) for a, adv in zip(variants, ('A1', 'A2', 'A3', 'A4') * 4)]
+            for adv in ('A1', 'A2', 'A3', 'A4'):                                # shift 0 against the scenario code as it is, at 20 paths, 130 years, window and no window
+                for a in (base[0], base[1]):
+                    cells += [(label(*a) + f'@{adv}@k0', 'a', 34.0, 0, 20, a, True, MEAN, 0, ARGS.phases, adv, 0), (label(*a) + f'@{adv}@kN', 'a', 34.0, 0, 20, a, True, MEAN, 0, ARGS.phases, adv, None)]
+            return cells + [(label(*base[1]) + '@full-A4', 'a', 34.0, 0, 1_000, base[1], True, MEAN, 0, ARGS.phases, 'A4', None)]
+        sits = SITS if ARGS.sit == 'ab' else (ARGS.sit,)
+        return [(label(*a) + ('' if k is None else f'#k{k}'), sit, 34.0, i, 1_000, a, True, r, 0, ARGS.phases, adv, k) for sit in sits for i in range(nS) for r in (MEAN, 3.5) for adv in advs for k in ks for a in variants]
     if ARGS.stage == 'phases':                                                  # ruling 4 of 2026-12-20: is the n3 sync result the three-year death calendar? the arms at 10 (the model, to the digit), 15 and 30 phases
         arms5 = [('A0', None), *[(label(*a), a) for a in (plain('n1', 'sync', 'overlay'), plain('n3', 'sync', 'overlay'), plain('n3', 'stagger', 'overlay'), plain('n5', 'sync', 'overlay'))]]
         if DRY:                                                                 # the smallest cell per arm at the job's phases, and one full-size cell at 10, 15 and 30 (the timing and the memory)
@@ -247,6 +321,14 @@ def main():
                     a, b = ref.get(f'pv{y}_s0'), r.get(f'pv{y}_s0', 0.0) + r.get(f'open_y{y}', 0.0)
                     if a is not None and abs(a - b) > 1e-9 * max(1.0, abs(a)):
                         bad[f'{k} y{y}'] = (a, b)
+    if DRY and ARGS.stage in ('stress', 'stress10'):                          # shift 0 equals the scenario code as it is, to the digit, in every number the cell holds
+        for k0, r in by.items():
+            if k0.endswith('@k0') and k0[:-3] + '@kN' in by:
+                q = by[k0[:-3] + '@kN']
+                for c in sorted((set(r) | set(q)) - {'seconds', 'rss_mb', 'arm', 'crash_shift'}):
+                    u, v = r.get(c), q.get(c)
+                    if u != v and not (u != u and v != v):
+                        bad[f'shift0 {k0} {c}'] = (r.get(c), q.get(c))
     full = {r['arm']: [r['seconds'], r['rss_mb']] for r in ok if '@full' in r['arm']}
     meta = dict(stage=ARGS.stage, dry=DRY, cells=len(js), failed=failed, equivalence_bad=bad, equivalence_ok=None if not DRY else not bad and not failed, full_size_seconds=full, wall_s=round(time.time() - t0, 1), horizon=HFULL)
     (OUT / 'meta.json').write_text(json.dumps(meta, indent=1, sort_keys=True), encoding='utf-8')
@@ -254,7 +336,7 @@ def main():
     if failed:
         sys.exit(1)
     if bad:
-        sys.exit(f'EQUIVALENCE UNIT FAILED (an overlay arm with no premium must carry the annual PV, s = 0): {bad}')
+        sys.exit(f'EQUIVALENCE UNIT FAILED (an overlay arm with no premium must carry the annual PV, s = 0; shift 0 must equal the unshifted crash): {bad}')
 
 
 if __name__ == '__main__':
