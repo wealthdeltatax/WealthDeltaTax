@@ -12,7 +12,7 @@ The sibling `parameter-provenance.csv` has the same rows with the full source te
 
 Parameter files covered (the brief named `WDT_Params.toml`, which no longer exists; these are what the model reads now):
 1. `data/input-register/inputs.json`: the input register, one row per input (375).
-2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (94); the `*_note` fields and `pack_mappings` are text and mappings, not values.
+2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (100); the `*_note` fields and `pack_mappings` are text and mappings, not values.
 3. `data/country-packs/GBR/`: the country pack's data files, one row per file, with the manifest's source, date and licence (11 files). The numbers inside the CSVs are published data; they are not listed one by one.
 **Not covered:** numbers fixed in code (tolerances, phase counts, the `N_PHASE` 10, solver bounds) are in `model-specs/assumptions-ledger.md` where they scale or normalise something, and are otherwise not inventoried; `results/headline/` holds a driver, no parameter file; `model-specs/hand-picked-point-draft.md` is a draft of a point, not an input file.
 
@@ -32,15 +32,15 @@ Because "assumption" takes every (J) row, a (J) row that rests on a dataset (for
 | Kind | Rows | data | literature | assumption | not evidenced |
 |---|---|---|---|---|---|
 | register inputs | 375 | 132 | 75 | 156 | 12 |
-| levers | 94 | 0 | 0 | 35 | 59 |
+| levers | 100 | 0 | 0 | 35 | 65 |
 | pack files | 11 | 10 | 0 | 0 | 1 |
-| all | 480 | 142 | 75 | 191 | 72 |
+| all | 486 | 142 | 75 | 191 | 78 |
 
 Of the 375 register inputs, 78 cite no source: 66 are marked (J) (judgement, "assumption") and 12 are "not evidenced". 21 register rows have no single central value (text or list rows); their value cell is empty.
 
 ## The rows with no source (394c)
 
-130 rows cite no source. Each has a tag from the register's own text: **J** (judgement, with the register's stated reason), **refers to** (the row cites another row's sources), **computed in the register**, **repo document or note only** (no source id), a **lever with no register row**, or a **pack file the manifest does not name**. A row that rests on a repo note and could take a source id has a one-line research question.
+136 rows cite no source. Each has a tag from the register's own text: **J** (judgement, with the register's stated reason), **refers to** (the row cites another row's sources), **computed in the register**, **repo document or note only** (no source id), a **lever with no register row**, or a **pack file the manifest does not name**. A row that rests on a repo note and could take a source id has a one-line research question.
 
 | Row | Kind | Status | Tag | Research question |
 |---|---|---|---|---|
@@ -147,7 +147,13 @@ Of the 375 register inputs, 78 cite no source: 66 are marked (J) (judgement, "as
 | levers.fund_base_elasticity | lever | not evidenced | lever with no register row |  |
 | levers.fund_base_gdp | lever | not evidenced | lever with no register row |  |
 | levers.fund_base_growth | lever | not evidenced | lever with no register row |  |
+| levers.fund_cap_gap | lever | not evidenced | lever with no register row |  |
+| levers.fund_cap_gap_ahead | lever | not evidenced | lever with no register row |  |
+| levers.fund_cap_gap_from | lever | not evidenced | lever with no register row |  |
 | levers.fund_cap_gdp | lever | not evidenced | lever with no register row |  |
+| levers.fund_cap_k | lever | not evidenced | lever with no register row |  |
+| levers.fund_cap_margin | lever | not evidenced | lever with no register row |  |
+| levers.fund_cap_p | lever | not evidenced | lever with no register row |  |
 | levers.fund_size_confidence | lever | not evidenced | lever with no register row |  |
 | levers.fund_size_horizon | lever | not evidenced | lever with no register row |  |
 | levers.fund_size_rule | lever | not evidenced | lever with no register row |  |
@@ -179,12 +185,13 @@ Of the 375 register inputs, 78 cite no source: 66 are marked (J) (judgement, "as
 
 Ranked by how far the failure axes move across the row's own range, **from the reads that already exist**; no run was made for this section. A ranking within one read is an order, not a value: the reads sit on different bases (311c on the pre-389c pack at the old pace, run 8 on the 31.46% pack, 385c on 3,000 paths), and the rerun of run 8 on the rebased pack (389c) moves its numbers by about a point. Effect levers have no range of their own (assumed, default 0), so their move is read at the largest size 311c ran. The summary counts above are regenerated with the table; OA-20261212-14 found the old hand-kept counts stale.
 
-72 not-evidenced rows: 20 ranked from an existing read, 8 read as not moving the axes, 44 unranked with the cheapest run that would rank them.
+78 not-evidenced rows: 26 ranked from an existing read, 8 read as not moving the axes, 44 unranked with the cheapest run that would rank them.
 
 ### Ranked (largest move of political failure first; moves not in percentage points come after the ones that are)
 
 | Row | Move (points) | What the read shows | Read |
 |---|---|---|---|
+| levers.fund_cap_gap | 100.0 | 450c: political failure, a x 34, 4.74: 100.0% with the cap on (margin 0 to 1.0, k 3) against 0.0% off (cap 5: 0.9%); 100% in all 18 cells (lowest 99.8% by year 100) | results/450c-fund-gap-cap/report.md (run 50543448779, Tables 1 and 4) |
 | levers.effect_spend_elast | -39.1 | S1 0.5 (spending response): political failure a 50.3 to 11.2%, nine never 19.5 to 1.2%, six median unchanged; b 25.7 to 0.0%. 311c basis (x 23.7 a, 49.4 b; pre-389c pack): a base political failure 50.3%; the row has no range of its own (assumed, default 0), so the move is at the largest size 311c ran | results/effects-stage-one/report.md (per-lever table) |
 | levers.effect_base_pts | -24.0 | B1 2.0: political failure a 50.3 to 26.3%, six median 40 to 34, nine never 19.5 to 0.0%. 311c basis (x 23.7 a, 49.4 b; pre-389c pack): a base political failure 50.3%; the row has no range of its own (assumed, default 0), so the move is at the largest size 311c ran | results/effects-stage-one/report.md |
 | levers.horizon_years | 23.0 | 100 against 300 years, a: political failure 25.5 to 48.5%, fund failure 0 to 11%; six unchanged (295c, 268c council, constant levy) | results/horizon/report.md |
@@ -200,7 +207,12 @@ Ranked by how far the failure axes move across the row's own range, **from the r
 | I-D7j | not in pp | native share of the listed market capitalisation sets the tranche levy net K; pace and boundary by K (293c); no one-line size is given here | results/corporate-levy-tranche/report.md |
 | levers.axes.threshold_ratio | not in pp | end threshold £75,000 to £600,000 (ratios 0.25 to 1.0), a: nine never 7.3 to 33.2%, six median 102 to 90; 385c reads breach share by end threshold | run 8 tables.md section 4; results/threshold-grid/report.md |
 | levers.corporate_levy | not in pp | tranche N1 against constant 2.82%, a: nine never 14.7 to 3.9% (N2 7.6, N3 4.6); six median 96 to 95 (run 8 on the 31.46% pack; 389c reruns it) | run 8 tables.md section 4; results/corporate-levy-tranche/report.md |
+| levers.fund_cap_gap_ahead | 0.0 | 450c: no move at h 5 and 10 (margins 0, 0.5, 1.0, a x 34, 4.74): political failure 100.0% in all six; never-nine falls to 12.0 to 19.1% (no cap 39.4) | results/450c-fund-gap-cap/report.md (run 50543448779, Tables 1 and 4) |
+| levers.fund_cap_gap_from | 0.0 | 450c: no move at start year 10 and 20 (margins 0, 0.5, 1.0, a x 34, 4.74): political failure 100.0% in all six; from 20 releases the fund into the nine at year 20 (nine median 20.0) | results/450c-fund-gap-cap/report.md (run 50543448779, Tables 1 and 4) |
 | levers.fund_cap_gdp | large | political failure, a: 100% with the cap on (any multiple from 1) against 16.5% at the reference with it off; the six done in 2 years (349c, 361c; different bases, so no single pp is quoted) | results/fund-cap/report.md; run 8 levers.csv "Fund cap" |
+| levers.fund_cap_k | 0.0 | 450c: no move over k 1, 3, 5 (margin 0.5, a x 34, 4.74): political failure 100.0% at each; F* at year 100 is 65, 16, 4 | results/450c-fund-gap-cap/report.md (run 50543448779, Tables 1 and 4) |
+| levers.fund_cap_margin | 0.0 | 450c: no move over the sweep 0, 0.25, 0.5, 1.0: political failure 100.0% at every margin (a x 34, 4.74); the 18-cell range is 99.8 to 100% | results/450c-fund-gap-cap/report.md (run 50543448779, Tables 1 and 4) |
+| levers.fund_cap_p | 0.0 | 450c: no move, r_minus_g against r (margin 0.5, a x 34, 4.74): political failure 100.0% in both; F* at year 100 is 16 and 11 | results/450c-fund-gap-cap/report.md (run 50543448779, Tables 1 and 4) |
 | levers.gov_cost_floor | not in pp | moves the late claim, not the six or the nine: only a floor of 1 removes it, lower floors leave it nearly as it was (316c) | results/grant-floor/report.md |
 | levers.incidence | not in pp | proportional is the fallback for income tax, NICs and VAT; decile incidence changes 13 of 1,600 household verdicts (315c); the failure axes were not read | results/decile-incidence/report.md |
 | levers.incidence_scope | not in pp | nine against six: the nine retired by year 100 on 55% of paths (a) and 96% (b); incidence moved 13 of 1,600 household verdicts (315c, 354c) | results/incidence-nine/report.md; results/decile-incidence/report.md |
@@ -798,7 +810,13 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.fund_base_elasticity |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.fund_base_gdp |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.fund_base_growth |  | off |  |  |  |  |  | not evidenced |  |  |
+| levers.fund_cap_gap |  | off |  |  |  |  |  | not evidenced |  |  |
+| levers.fund_cap_gap_ahead |  | off |  |  |  |  |  | not evidenced |  |  |
+| levers.fund_cap_gap_from |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.fund_cap_gdp |  | off |  |  |  |  |  | not evidenced |  |  |
+| levers.fund_cap_k |  | off |  |  |  |  |  | not evidenced |  |  |
+| levers.fund_cap_margin |  | off |  |  |  |  |  | not evidenced |  |  |
+| levers.fund_cap_p |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.fund_size_confidence |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.fund_size_horizon |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.fund_size_rule |  | off |  |  |  |  |  | not evidenced |  |  |
