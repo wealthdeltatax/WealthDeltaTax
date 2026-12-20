@@ -1,6 +1,6 @@
 # 471c: The brief audit, part E: briefs 400-466 against the code
 
-- **Status:** hold; unassigned (the author assigns as agents free up); starts when PR 273 (418c S1, the chain) is merged
+- **Status:** hold; unassigned (the author assigns as agents free up); PR 273 (418c S1, the chain) merged 2026-12-21; may start
 - **Agent:** none
 - **Needs:** none
 - **Length:** 3
