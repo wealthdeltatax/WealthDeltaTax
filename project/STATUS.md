@@ -26,7 +26,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
-- 2026-12-20: 446c merged (PR 270) and retired: windows cut the peak refund against annual settlement and add no reserve breach at 15 death phases under the four crashes tested (one seed); the windows' PV cost is the return times the mean delay; n3 sync at 10 phases is a calendar artefact. Windows stay out of the run 11 base.
+- 2026-12-20: 446c merged (PR 270) and retired: windows cut the peak refund against annual settlement and add no reserve breach at 15 death phases under the four crashes tested (one seed); the windows' PV cost is the return times the mean delay; n3 sync at 10 phases is a calendar artefact. Windows stay out of the run 11 base and run as a labelled arm (author, 2026-12-20); no three-seed rerun.
 - 2026-12-20: 454r done: the author's 23 source rulings recorded (`results/416r-source-check/rulings-454r.md`); 460r applies them after 462r.
 - 2026-12-20: 459r done (reader round R12); 462r (agent 4) writes it into the ledger and refreshes the routes.
 - 2026-12-20: 456c merged (PR 268) and retired: the plain gate stays; the break-even-steered gate is no faster; the late cap fails by year 300 (and year 100 in situation b); a labelled run 11 arm only if the author accepts a year-100 criterion.
