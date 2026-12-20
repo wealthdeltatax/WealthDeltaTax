@@ -1,12 +1,12 @@
 # 472c: Run 11, the cumulative burden statistic (R1 extension)
 
-- **Status:** hold; agent 2 after 451c (author, 2026-12-20: yes to the statistic)
+- **Status:** ready; agent 2 (author, 2026-12-20 23:55); starts after PR 274 (466c) merges; 451c is on hold behind it
 - **Agent:** 2
-- **Needs:** 451c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-20
-- **Depends on:** 442c (retired); 466c (retired); 451c (the rename, so the driver paths are final)
+- **Depends on:** 442c (retired); 466c (retired)
 - **Read:** `project/inbox/from-openai/OA-20261220-15-cumulative-r1-burden.md`; `results/442c-run11/measures.py` (`burden_stats`, `r1_rows`), `run.py` (the R1 wrapper), `design.md`, `report.md` prediction 5
 
 ## Goal
@@ -23,3 +23,6 @@ Digit check passed on the old columns; the new columns in the export; the report
 
 ## Out of scope
 Any model change; other arms; the chart series.
+
+## Order (author, 2026-12-20 23:55)
+451c is on hold and now waits for this brief (451c Needs 472c), so the driver paths are unchanged while this runs.
