@@ -12,7 +12,7 @@ from collections import defaultdict
 from pathlib import Path
 
 OUT = Path(sys.argv[1] if len(sys.argv) > 1 else 'out')
-rows = list(csv.DictReader(open(OUT / 'cells.csv')))
+rows = [r for d in sys.argv[1:] or ['out'] for r in csv.DictReader(open(Path(d) / 'cells.csv'))]        # more than one out dir: the break-even joins the premium stage to the arms stage (its d = 0 cells); the tables are written to the first
 meta = json.loads((OUT / 'meta.json').read_text())
 num = lambda v: float(v) if v not in ('', None) else None
 KEY = ('sit', 'x', 'paths', 'years', 'council', 'ret')
@@ -116,6 +116,8 @@ if sweep:
                 fam[(FV.sub('', DV.sub('', r['arm'])), fv.group(1) if fv else '0')].append(r)
         a0 = [r for r in rows if r['sit'] == sit and r['x'] == '34' and r['ret'] == '4.74' and r['arm'] == A0 and r['paths'] == '1000']
         b = mean(a0, 'pvo300_s4.74')
+        if not b:
+            continue                                                         # the premium job alone has no A0: the joined run (several out dirs) writes this table
         for (a, lev) in sorted(fam):
             pts = defaultdict(list)
             for r in fam[(a, lev)]:
@@ -131,7 +133,7 @@ if sweep:
             c, sl = fit
             star = 'no crossing' if sl == 0 else (f'{-c / sl:.3g}' if 0 <= -c / sl <= 4.74 else ('beyond 4.74' if -c / sl > 4.74 else 'below 0'))
             out.append([sit, a, 'phi1 ' + lev, f'{xy[0][1]:+.1f}% at d {xy[0][0]:g}', f'{xy[-1][1]:+.1f}% at d {xy[-1][0]:g}', star])
-    md += block(['situation', 'arm', 'levy phi1 (%)', 'gap at the lowest d swept', 'gap at the highest d swept', 'break-even d (%)'], out) + ['']
+    md += (block(['situation', 'arm', 'levy phi1 (%)', 'gap at the lowest d swept', 'gap at the highest d swept', 'break-even d (%)'], out) if out else ['(needs the arms stage: run tables.py on both out dirs)']) + ['']
 md += ['The PV gap is the PV of cash receipts less refunds against A0, as a share of A0. `+open` adds the balance still open at the year (receipts delayed less refunds owed), discounted. A synchronised mix has no settlement before its first window ends.', '']
 (OUT / 'tables.md').write_text('\n'.join(md), encoding='utf-8')
 print(f'wrote {OUT / "tables.md"}: {len(grp)} groups')
