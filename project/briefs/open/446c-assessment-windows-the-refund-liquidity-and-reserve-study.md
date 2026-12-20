@@ -1,7 +1,7 @@
 # 446: Assessment windows: the refund-liquidity and reserve study
 
-- **Status:** underway; assigned to agent 2; S3 normal paths read by the guru 2026-12-20 (rulings below); next: diagnose n3 sync in b, then the stresses at the reduced grid; one PR at the end
-- **Agent:** 2
+- **Status:** underway; assigned to agent 5 (author, 2026-12-20: agent 2 out of tokens); S3 normal paths and the n3 trace read by the guru; rulings 3 to 5 below (heir clock switch, then the stresses at the reduced grid); one PR at the end
+- **Agent:** 5
 - **Needs:** none
 - **Length:** 3
 - **Asks:** none
@@ -68,3 +68,9 @@ The off state reproduces main byte for byte; the equivalence tests pass; the dia
 
 ## Out of scope
 Valuation and administrative capacity, Route D's window, political and practical implementation, updating the old papers, calibrating the premium from outside data, a council rule for the premium.
+
+## Guru rulings on the n3 trace and the stress scope (2026-12-20, agent 5)
+3. **The n3 finding is accepted** (a real mechanism of the design: deaths fall on years divisible by 3, an heir restarts the year after, so n3 sync stays one pulse and n2, n5, n7 sync turn staggered after about 30 years). It is reported as a result, not a fault. The earlier hypothesis (windows that divide 30) stays withdrawn.
+4. **The heir's clock is a labelled switch, not a ruling on the design.** Add `window_heir` with values `restart` (spec line 16, the default, so main and every earlier number are unchanged) and `keep_clock` (the heir inherits the line's own window clock). Test off equals main byte for byte and `restart` equals the current code. Budget rows as needed; ledger row is mine (say what you added). Run `keep_clock` beside `restart` on the sync arms only: n3 sync and n5 sync, situations a and b, pace 34, fund 4.74 with 3.5 beside, one seed set as the normal paths, to show whether the heir clock decides the n3 result. Report the two side by side; do not rerun the other arms of the normal-paths report unless `keep_clock` changes n5 sync materially (then say so and stop for me).
+5. **The stresses: A1 to A4 only** (the 256c scenarios: growth 0 in years 30 to 49; a 30% fall in year 40; growth 0.5% in years 20 to 59; a 20% fall in years 30 and 60). The stalls ng5, ng10, ng20 are out (a different harness). Your proposal for the worst phase is accepted: shift the crash by 0, 1, 2 years through a wrapper on the scenario year, pick the shift with the largest peak p95 refund at a window end for n3 sync on a one-seed scout, and run that beside the crash as written. Arms: A0, n3 sync, n5 sync, even stagger, even sync, long stagger (as ruled before), premium none and one labelled (d=2, phi1=0.5). Reduced grid as before (pace x34, fund 4.74 with 3.5 beside, situations a and b apart). About 570 cells is accepted if it fits three jobs under 4 h each; if not, cut seeds before arms and say what was cut.
+6. **Stop points:** after the `window_heir` result (one short note to me in the progress file) only if `keep_clock` moves n5 sync; otherwise carry on to the stresses without stopping. One PR at the end; the report gains the heir-clock table and the stress sections.

@@ -1,8 +1,8 @@
 # 442: Run 11 (provisional): the confirmation run
 
-- **Status:** hold; assigned to agent 6 (author, 2026-12-18); starts when its Needs clear; provisional (author, 2026-12-18); run 10 merged (PR 251); waits for 416r and 450c (the audits 417c and 418c moved after this run, author 2026-12-19; they validate it)
+- **Status:** hold; assigned to agent 6 (author, 2026-12-18); starts when 450c is merged (author, 2026-12-20: run 11 does not wait for the source work; conformed sources are run 12, brief 461c); provisional; run 10 merged (PR 251); the audits 417c and 418c follow it as a separate validation
 - **Agent:** 6
-- **Needs:** 415c, 416r, 450c, 456c
+- **Needs:** 450c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-18
@@ -25,7 +25,7 @@ Run 10 maps conditional viability on the inputs as they stand. Run 11 is the **c
 4. **The source audit's corrections** (416r; 417c and 418c follow run 11): ledger and register rows, lever keys and defaults, run ids, judgement rows, the O7 unit, anything they find.
 5. **Bug fixes**: the welfare scripts' `ext.uplift` fault, `burden.m12` (427c), the household closure tolerance (397c), `replacement.check()`-type range checks, the scipy pin on the runner (434c friction), and any defect a run 10 report lists.
 6. **The route split as a range** (440c) and **the death-phase sensitivity** (441c), if their verdicts say the base should move; otherwise they stand as sensitivities.
-7. **The fund target (450c, 456c)** (450c's verdict, 2026-12-20: the cap that follows the retired gap fails the promise on 99.8 to 100% of paths; not in the base, at most a labelled negative control; 456c tests the gate steered by the break-even fund and a late cap, and run 11 takes an arm only if 456c's S4 says it beats the plain gate):, from OA-20261219-24: the cap that follows the residual replacement gap, run in the proactive-council reference arm (lag 1) and, if 450c builds it, with the council reading the fund's gap to F* as a signal (a labelled variant); in the base or as a labelled arm as 450c's S4 verdict says (a new lever is never silently in the base).
+7. **The fund target (450c, 456c)** (450c's verdict, 2026-12-20: the cap that follows the retired gap fails the promise on 99.8 to 100% of paths; not in the base, at most a labelled negative control; 456c tests the gate steered by the break-even fund and a late cap; it does not hold run 11 up: if 456c's S4 has reported and says it beats the plain gate before S2 closes, run 11 takes it as a labelled arm, otherwise it goes to run 12):, from OA-20261219-24: the cap that follows the residual replacement gap, run in the proactive-council reference arm (lag 1) and, if 450c builds it, with the council reading the fund's gap to F* as a signal (a labelled variant); in the base or as a labelled arm as 450c's S4 verdict says (a new lever is never silently in the base).
 8. **The beneficiary block as a headline** (443c, 444c): the retained share rho (443c, off by default; a labelled council parameter, never a default chosen by the model), the rate-level finding (a higher rate level lowers the block at year 30 and raises it at year 100), the ONS pairing and the threshold raise, the I1 tolerance fix (449c, merged, no number moves). Reported per pace, shape and situation, never pooled; rho and the rate level as arms beside the base, not in it, unless the author rules otherwise. Funding does not discriminate (444c); the block does, and run 11 carries it beside the nine.
 9. **The chambers** (445c: the Fiscal Sovereign Chamber at 25% of the vote, tied to office and superseding TP membership; TP idealised as net payers only, labelled): the bound checks f = 0 and 0.1% and the idealised TP as labelled measures beside the base.
 10. **Assessment windows** (446c): the lever is on main, off equals main byte for byte; run 11 carries the windows only as a labelled arm after 446c's S3 and S4 verdicts (the premium is uncalibrated and never recommended); if 446c has not finished, run 11 goes without and the statement says so.
@@ -59,3 +59,6 @@ Every input change has a source and a stated effect; run 11 reproduces run 10 wi
 
 ## Out of scope
 New levers; a new schedule; the chamber measures (434c S5b); political and practical implementation; spouse transfers and defined-benefit schemes.
+
+## Start rule (author, 2026-12-20)
+Run 11 uses the inputs as they stand with the source ledger's current counts, printed in the report (item 12). It does **not** wait for the 454r to 460r rulings or any further source checking. The run that uses conformed sources is **run 12** (461c, held). Anything a ruling later changes is carried to run 12, not into run 11.
