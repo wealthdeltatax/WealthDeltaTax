@@ -130,8 +130,103 @@ def b09():
     return rows
 
 
+def pipe_cells(text, first, n):
+    """462r: rows of a note table whose first cell starts with `first`, with `n` cells; a quote that holds literal pipes (the cell before the last)
+    is rejoined, and an empty cell survives."""
+    out = []
+    for ln in text.splitlines():
+        if ln.startswith("| " + first):
+            c = [x.strip() for x in ln.strip()[1:-1].split("|")]
+            if len(c) > n:
+                c = c[:n - 2] + [" | ".join(c[n - 2:len(c) - 1])] + c[-1:]
+            out.append(c)
+    return out
+
+
+# 462r: OA-20261220-08 (R12-A) gives the number, unit, period and locator in ONE cell, and a quote and a URL. The unified table needs them apart, so
+# the cells below are split from the reader's own words (nothing added): (number_stated, unit, period). `where` is the reader's whole cell for every
+# row. Where the reader gave no period, `period` stays blank (the README: a blank is never filled), the row is flagged `blank:period` and the
+# checker fails it, as for every earlier batch; a rule row has unit "rule" (the reader's own word) and flag `rule-row`. Only the figure the
+# quote shows is `number_stated`, so the digit test can run.
+R12_SPLIT = {
+    "REG-I-D4g-S12": ("10.8", "£ trillion, household net worth", "2025"),
+    "REG-I-M5e-S26": ("10", "£bn per year", "every year"),
+    "REG-I-M6g-S21": ("23%; 18%", "% by estate band (£7.5m–£10m; above £10m)", "2023–24"),
+    "REG-I-W4f-SW10": ("0.308", "coefficient (rank-rank, summary)", ""),
+    "REG-I-T1a-ST1": ("12,570", "£ (personal allowance)", "2026/27"),
+    "REG-I-T1a-ST2": ("20%; £12,571 to £50,270", "% and £ (basic-rate band)", "2026–27"),
+    "REG-I-T1e-ST1": ("39.35%", "% (dividend income rate)", ""),
+    "REG-I-T5d-ST7": ("50–55%", "% of total gains (top 5,000)", "1997–2020"),
+    "REG-I-T1b-ST1": ("8%", "% employee Class 1 primary NIC, weekly earnings £242.01–£967", "2026/27"),
+    "REG-I-T7f-ST7": ("Rule: accrued gains forgiven on death", "rule", ""),
+}
+# a URL cell that says "same ... / ... above" is resolved to the URL the same note gives for that source (flag `url-resolved-from-note`)
+R12_URL_FROM = {"same HMRC IHT commentary": "REG-I-M6e-S21", "Deloitte PDF above": "REG-I-T1a-ST1", "CAGE PDF above": "REG-I-T5c-ST7"}
+
+
+def r12():
+    """462r: R12-A from OA-20261220-08 (43 register rows). OA-20261220-11 corrects the count and two rows (REG-I-T1b-ST1: not-opened to found;
+    REG-I-T7f-ST7: the quote now from CAGE 40 p.5); it names every cell of those two rows, so they take its note id and `supersedes` -08."""
+    _, t8, id8, b8 = note_oa("OA-20261220-08")
+    _, t11, id11, b11 = note_oa("OA-20261220-11")
+    fixes = {c[0]: c for c in pipe_cells(t11, "REG-", 6)}      # row | corrected read | number / unit / period | where | quote | URL
+    cells = {c[0]: c for c in pipe_cells(t8, "REG-", 5)}       # row | read | quantity / locator | quote | URL
+    rows = []
+    for rid, c in cells.items():
+        m = re.match(r"REG-(I-[A-Z]\d+[a-z0-9]*)-(S\w+)$", rid)
+        read, qty, quote, url = c[1], c[2], c[3], c[4]
+        rec = dict(batch="R12", row=rid, source_id=m.group(2), input_id=m.group(1), read=read, quantity_label=qty, number_stated="", unit="", period="",
+                   where=qty, quote=quote, url=url, date_read="2026-12-20", note_id=id8, note_blob=b8, supersedes="")
+        flags = []
+        if rid in fixes:
+            f = fixes[rid]
+            rec.update(read=f[1], quantity_label=f[2], where=f[3], quote=f[4], url=f[5], note_id=id11, note_blob=b11, supersedes=id8)
+        if rec["read"] == "found":
+            rec["number_stated"], rec["unit"], rec["period"] = R12_SPLIT[rid]
+            flags.append("cells-split-by-unify")
+            if not rec["period"]:
+                flags.append("blank:period")                       # the reader gave no period; never filled (README), the checker fails the row
+            if rec["unit"] == "rule":
+                flags.append("rule-row")
+        rec["register_row_is_judgement"] = "yes" if REG[rec["input_id"]]["judgement"] else "no"
+        rec["chart_label_read"] = "yes" if re.fullmatch(r"[“\"]?[\d.,%£$ ]+[”\"]?", rec["quote"]) else "no"
+        if rec["register_row_is_judgement"] == "yes":
+            flags.append("judgement")
+        rec["flags"] = ";".join(flags)
+        rows.append(rec)
+    for rec in rows:                                              # resolve "above" URLs once every row is read
+        if rec["url"] in R12_URL_FROM:
+            rec["url"] = next(r["url"] for r in rows if r["row"] == R12_URL_FROM[rec["url"]])
+            rec["flags"] = ";".join(x for x in (rec["flags"], "url-resolved-from-note") if x)
+    return rows
+
+
+def b12():
+    """462r: R12-B from OA-20261220-09 (18 bibliography entries). The note's cell "title; authors; year; venue" is split on its semicolons when it
+    has four parts; for a row with no record the cell and the note's difference cell are both kept in `differs`. A record-found row whose
+    difference cell only says it matches keeps `differs` empty (HMRC2025a; the remark goes to `flags`)."""
+    _, t9, id9, b9 = note_oa("OA-20261220-09")
+    rows = []
+    for c in pipe_cells(t9, "BIB-", 6):                          # row | read | identifier found | title / authors / year / venue | difference | record URL
+        rid, read, ident, rec_cell, diff, url = c
+        parts = [x.strip() for x in rec_cell.split(";")]
+        t, a, y, v = parts if len(parts) == 4 else ("", "", "", "")
+        flags = []
+        if read in ("record-found", "record-differs"):
+            if len(parts) != 4:
+                t = rec_cell
+        else:
+            diff = " ".join(x for x in (rec_cell, diff) if x)
+        if read == "record-found" and re.match(r"matches", diff, re.I):
+            flags.append("reader-remark: " + diff)
+            diff = ""
+        rows.append(dict(batch="R12", row=rid, read=read, identifier_found=ident, title=t, authors=a, year=y, venue=v, differs=diff, url=url,
+                         date_read="2026-12-20", note_id=id9, note_blob=b9, supersedes="", flags=";".join(flags)))
+    return rows
+
+
 if __name__ == "__main__":
-    for name, rows, cols in (("R10", r10(), RCOLS), ("B08", b08(), BCOLS), ("R11", r11(), RCOLS), ("B09", b09(), BCOLS)):
+    for name, rows, cols in (("R10", r10(), RCOLS), ("B08", b08(), BCOLS), ("R11", r11(), RCOLS), ("B09", b09(), BCOLS), ("R12", r12(), RCOLS), ("B12", b12(), BCOLS)):
         with open(OUT / f"{name}.csv", "w", newline="") as fh:
             w = csv.DictWriter(fh, cols); w.writeheader(); w.writerows(rows)
         import collections

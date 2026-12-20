@@ -43,7 +43,10 @@ def test_the_three_455r_cautions_are_applied():
 def test_ledger_rows_carry_the_cautions():
     import csv
     L = {x["id"]: x for x in csv.DictReader(open("research/source-check/ledger.csv"))}
-    for k in ("REG-I-T1b-ST1", "REG-I-T7e-ST3", "REG-I-T7f-ST7"):
-        assert L[k]["status"] == "not-checked" and "other-page" in L[k]["evidence"]
+    # R12 (462r) superseded the R11 other-page cautions: T1b-ST1 and T7f-ST7 were re-read on the right page (note -11),
+    # T7e-ST3 is now not-found on the right page.
+    assert L["REG-I-T1b-ST1"]["status"] == "not-checked" and "OA-20261220-11" in L["REG-I-T1b-ST1"]["evidence"]
+    assert L["REG-I-T7f-ST7"]["status"] == "not-checked" and "lacks ['period']" in L["REG-I-T7f-ST7"]["evidence"]
+    assert L["REG-I-T7e-ST3"]["status"] == "source-not-found" and "OA-20261220-08" in L["REG-I-T7e-ST3"]["evidence"]
     assert L["REG-I-D4g-S12"]["status"] == "not-checked" and "unit-differs" in L["REG-I-D4g-S12"]["evidence"]
     assert L["REG-I-W4e-SW1"]["status"] == "verified-by-reader" and "subgroup-only" in L["REG-I-W4e-SW1"]["evidence"]

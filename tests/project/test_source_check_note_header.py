@@ -53,3 +53,36 @@ def test_the_455r_notes_that_supply_rows_pass():
         assert n.note_header(f"OA-20261220-{k}") == ""
     # -03 is a count correction (no row); it says "verified: read-only", which the unchanged verified test still rejects
     assert "verified" in n.note_header("OA-20261220-03")
+
+
+def test_459_reading_brief_passes_with_or_without_the_r():
+    assert n.header_problem(head(i="459")) == ""
+    assert n.header_problem(head(i="459r")) == ""
+    assert "in-reply-to" in n.header_problem(head(i="460r"))
+
+
+def test_462r_reply_to_a_note_file_name_with_a_supersedes_that_begins_with_its_id_passes():
+    # OA-20261220-11: in-reply-to is the file name of -08, supersedes begins with the id of -08 and names the rows it corrects
+    irt = "OA-20261220-08-source-read-r12-a.md"
+    sup = "OA-20261220-08 for the count and rows REG-I-T1b-ST1 and REG-I-T7f-ST7 only"
+    assert n.header_problem(head("correction", irt, sup)) == ""
+    assert n.header_problem(head("correction", "OA-20261220-08", sup)) == ""                    # the bare id still passes (455r)
+    assert n.note_header("OA-20261220-11") == ""                                                # the real note
+
+
+def test_462r_note_reply_rejects_what_the_rule_does_not_name():
+    irt = "OA-20261220-08-source-read-r12-a.md"
+    assert "supersedes" in n.header_problem(head("correction", irt, "none"))                    # no supersedes
+    assert "in-reply-to" in n.header_problem(head("correction", irt, "OA-20261220-09"))         # supersedes names another note
+    assert "existing note" in n.header_problem(head("correction", "OA-20261220-99-nope.md", "OA-20261220-99"))   # an id with no note file
+    assert "in-reply-to" in n.header_problem(head("correction", "notes/OA-20261220-08-x.md", "OA-20261220-08"))  # not an id or a to-openai path
+
+
+def test_462r_supersedes_must_begin_with_an_existing_note_id():
+    assert "existing note" in n.header_problem(head("correction", "OA-20261220-99", "OA-20261220-99 for rows"))
+    assert "supersedes" in n.header_problem(head("correction", "OA-20261220-08-source-read-r12-a.md", "for the count, see OA-20261220-08"))
+
+
+def test_462r_real_r12_notes_pass_their_header_test():
+    for k in ("08", "09", "10"):
+        assert n.note_header(f"OA-20261220-{k}") == ""
