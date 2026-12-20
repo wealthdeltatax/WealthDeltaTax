@@ -103,3 +103,88 @@ def test_export_has_flags_not_one_success_field_and_the_manifest_says_unknown_is
     m = EXP.manifest(out, cols, [], None)
     assert 'unknown, not failed' in m['statement'] and m['axes'] and 'r3_fund' in m['npz_keys']
     json.dumps(m, default=str)
+
+
+# ---------------------------------------------------------------- R5: the chart series
+class _Hk:
+    names = [f'tax{i}' for i in range(10)]
+
+    def __init__(self, T, P):
+        self.PHI = np.zeros((T, 10, P))
+        self.PHI[:, :, :] = np.linspace(0, 1, T)[:, None, None]
+
+    def phi_group(self, group=None):
+        return self.PHI[:, :9, :].mean(axis=1)
+
+
+def _toy(T=300, P=200, seed=1):
+    rng = np.random.default_rng(seed)
+    gdp = np.ones((T, P))
+    f = dict(stock=rng.random((T, P)), S_short=rng.random((T, P)) * 0.3, L=rng.random((T, P)) * 0.7, due=rng.random((T, P)) * 0.01, paidS=rng.random((T, P)) * 0.001, paidL=rng.random((T, P)) * 0.001, unmet=rng.random((T, P)) * 0.0002)
+    r = dict(M1a=np.full((T, P), 2.0), M1b=np.full((T, P), 1.0), M1d=np.full((T, P), 3.0), gdp=gdp)
+    return r, f, _Hk(T, P), np.full((T, P), 50.0), gdp
+
+
+def test_series_arrays_name_each_source_and_one_seed_pools_exactly():
+    r, f, hk, idn, gdp = _toy()
+    arrs, first = M.ser_arrays(r, f, hk, idn, gdp, bloc=np.full(gdp.shape, 0.25))
+    assert np.allclose(arrs['fund'], 100.0 * f['stock']) and np.allclose(arrs['refund_reserve_S'], 100.0 * f['S_short']) and np.allclose(arrs['replacement_commitment_L'], 100.0 * f['L'])
+    assert np.allclose(arrs['receipts'], 3.0) and np.allclose(arrs['breakeven_fund_Fstar'], 50.0) and np.allclose(arrs['block_share'], 25.0)
+    assert np.allclose(arrs['refunds_paid_cumulative'][-1], arrs['refunds_paid'].sum(axis=0)) and np.allclose(arrs['treasury_draw'], 0.0)   # no gov_draw in this toy
+    assert sum(k.startswith(M.TAX_QUANTITY) for k in arrs) == 9
+    assert (first > 0).all() and first.max() <= 300                                                       # unmet up to 0.02 % of GDP: above the 0.01 tier in most years
+    sk = M.sketch(arrs['fund'])
+    assert sk.shape == (len(M.SER_YEARS), len(M.SER_LEVELS))
+    exact = np.percentile(arrs['fund'][np.array(M.SER_YEARS) - 1], [10, 50, 90], axis=1).T
+    assert np.allclose(M.pool_sketches([sk]), exact, atol=1e-4)                                             # one seed: exact (float32 rounding only)
+    assert M.breach_curve(first)[-1] == 100.0 and (np.diff(M.breach_curve(first)) >= 0).all()
+
+
+def test_pooling_three_seeds_stays_near_the_exact_pooled_percentile():
+    sk, raw = [], []
+    for s in (1, 2, 3):
+        a = np.random.default_rng(s).normal(loc=s * 0.3, size=(300, 400))
+        raw.append(a[np.array(M.SER_YEARS[:5]) - 1])
+        sk.append(M.sketch(a, years=M.SER_YEARS[:5]))
+    pooled = M.pool_sketches(sk)
+    exact = np.percentile(np.concatenate(raw, axis=1), [10, 50, 90], axis=1).T
+    assert np.abs(pooled - exact).max() < 0.10                                                              # seeds whose means differ by 0.3 sd (a stress): 0.1 sd is two standard errors of a P90 on 1,200 paths (0.05), so it is inside the sampling noise of the exact value
+
+
+def test_build_series_pools_a_cells_seeds_and_skips_windows_cells(tmp_path):
+    for s_i, seed in enumerate((20261118, 20261125)):
+        d = tmp_path / f'part{s_i}'
+        (d / 'frag').mkdir(parents=True)
+        r, f, hk, idn, gdp = _toy(P=100, seed=seed % 7)
+        arrs, first = M.ser_arrays(r, f, hk, idn, gdp)
+        z = {f'ser_q_{k}': M.sketch(v) for k, v in arrs.items()}
+        z.update(ser_breach=M.breach_curve(first), ser_years=np.array(M.SER_YEARS, np.int16), ser_n=np.array(100))
+        np.savez_compressed(d / 'frag' / 'job00000.npz', **z)
+        with open(d / 'rows.csv', 'w', newline='') as fh:
+            w = csv.DictWriter(fh, fieldnames=['job', 'stage', 'arm', 'sit', 'x', 'levy', 'seed', 'a', 'n', 'nph'])
+            w.writeheader()
+            w.writerow(dict(job=0, stage='base', arm='C', sit='a', x=30.0, levy='N1', seed=seed, a=0, n=1000, nph=0))
+    rows, summ = EXP.build_series([tmp_path / 'part0' / 'rows.csv', tmp_path / 'part1' / 'rows.csv'])
+    assert summ['cells'] == 1 and {r_['n_paths'] for r_ in rows} == {200}
+    assert {r_['quantity'] for r_ in rows} >= {'fund', 'breach_cumulative', 'replaced_share_tax0'} and 'block_share' not in {r_['quantity'] for r_ in rows}
+    assert all(r_['p10'] <= r_['p50'] + 1e-9 <= r_['p90'] + 2e-9 for r_ in rows if r_['quantity'] == 'fund')
+    summ2 = EXP.write_series(tmp_path, [tmp_path / 'part0' / 'rows.csv'])
+    mf = EXP.series_manifest(summ2, 'run-x')
+    assert mf['schema_version'] == 1 and mf['source_status'] == 'provisional' and mf['sha256'] and 'breach_cumulative' in mf['quantities'] and list(mf['columns']) == EXP.SERIES_COLS
+    assert len(list(csv.DictReader(gzip.open(tmp_path / 'series.csv.gz', 'rt')))) == summ2['rows']
+
+
+def test_job_lists_build_with_the_fund_return_keyword():
+    """The ph15 and ph10 lists pass the fund return as `R=` beside run 10's module: a clash of names once made both lists raise (found at the 442c re-dry; the dry builds its own jobs and never called them)."""
+    import types
+    src = (HERE / 'run.py').read_text().split("if A_.plan:")[0]
+    ns = {'__name__': 'r11', '__file__': str(HERE / 'run.py')}
+    old = sys.argv
+    sys.argv = ['x', '--stage', 'ph15', '--plan']
+    try:
+        exec(compile(src, 'run.py', 'exec'), ns)
+    finally:
+        sys.argv = old
+    R = types.SimpleNamespace(BASE_CTL=dict(lag=1), job=lambda arm, sit, x, seed, **kw: dict(arm=arm, sit=sit, x=float(x), seed=seed, n=1000, **kw))
+    a, b = ns['lists_ph15'](R), ns['lists_ph10'](R)
+    assert len(a) == 240 and len(b) == 120 and {j['nph'] for j in a} == {15} and {j['nph'] for j in b} == {10} and {j['R'] for j in b} == {3.5, 5.5}

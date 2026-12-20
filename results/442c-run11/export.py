@@ -68,6 +68,71 @@ def build(rows_files, failed=()):
     return out, cols
 
 
+CELL_KEYS = tuple(k for k in M.KEYS if k not in ('seed', 'a', 'n'))
+
+
+def cell_id(row, nph=0):
+    """R5: a cell is the pair key without the seed and the path slice (a, n): the same cell over its seeds, which the series pools. The death phases join it (run 10's own cells carry none)."""
+    return '|'.join(f'{k}={M.norm(row.get(k, ""))}' for k in CELL_KEYS if M.norm(row.get(k, '')) != '') + f'|nph={int(float(row.get("nph") or 0))}|stage={row.get("stage", "")}'
+
+
+def build_series(rows_files):
+    """R5: pool each cell's seeds from the `ser_*` keys of the job fragments next to each rows.csv (DIR/frag/jobNNNNN.npz). Returns (rows, summary): rows are dicts cell_id, arm, year, quantity, p10, p50, p90, n_paths."""
+    import numpy as np
+    cells = {}
+    for rf in rows_files:
+        d = Path(rf).parent
+        for r in csv.DictReader(open(rf)):
+            fp = d / 'frag' / f'job{int(float(r["job"])):05d}.npz'
+            if r.get('stage') == 'windows' or not fp.exists():
+                continue
+            z = np.load(fp)
+            if 'ser_years' not in z.files:
+                continue
+            cells.setdefault(cell_id(r), dict(arm=r['arm'], parts=[]))['parts'].append({k: z[k] for k in z.files if k.startswith('ser_')})
+    out, nq = [], {}
+    for cid, c in sorted(cells.items()):
+        parts = c['parts']
+        years = parts[0]['ser_years']
+        n_all = int(sum(p['ser_n'] for p in parts))
+        for q in sorted({k[6:] for p in parts for k in p if k.startswith('ser_q_')}):
+            have = [p for p in parts if f'ser_q_{q}' in p]
+            pooled = M.pool_sketches([p[f'ser_q_{q}'] for p in have])
+            n = int(sum(p['ser_n'] for p in have))
+            for yi, y in enumerate(years):
+                out.append(dict(cell_id=cid, arm=c['arm'], year=int(y), quantity=q, p10=float(pooled[yi, 0]), p50=float(pooled[yi, 1]), p90=float(pooled[yi, 2]), n_paths=n))
+            nq[q] = nq.get(q, 0) + 1
+        bc = np.mean([p['ser_breach'] for p in parts], axis=0)
+        for yi, y in enumerate(years):
+            out.append(dict(cell_id=cid, arm=c['arm'], year=int(y), quantity='breach_cumulative', p10='', p50=float(bc[yi]), p90='', n_paths=n_all))
+    return out, dict(cells=len(cells), rows=len(out), cells_by_quantity=nq)
+
+
+def write_series(out_dir, rows_files, run_id='', status='provisional'):
+    """Write series.csv.gz and return the size report; the manifest block is `series_manifest`."""
+    import hashlib
+    rows, summ = build_series(rows_files)
+    p = Path(out_dir) / 'series.csv.gz'
+    with gzip.open(p, 'wt', newline='') as fh:
+        w = csv.DictWriter(fh, fieldnames=SERIES_COLS)
+        w.writeheader()
+        w.writerows(rows)
+    b = p.read_bytes()
+    summ.update(gz_bytes=len(b), sha256=hashlib.sha256(b).hexdigest(), fits_25MB=len(b) < 25 * 1024 * 1024)
+    return summ
+
+
+SERIES_COLS = ['cell_id', 'arm', 'year', 'quantity', 'p10', 'p50', 'p90', 'n_paths']
+
+
+def series_manifest(summ, run_id='', status='provisional'):
+    return dict(schema_version=1, run_id=run_id, source_status=status, file='series.csv.gz', rows=summ['rows'], cells=summ['cells'], gz_bytes=summ['gz_bytes'], sha256=summ['sha256'], location=('committed' if summ['fits_25MB'] else 'workflow artifact (over 25 MB)'),
+                columns=dict(cell_id='string', arm='string', year='int: the model year (year y is array row y - 1; the model has no year 0)', quantity='string, one of `quantities`', p10='float', p50='float', p90='float', n_paths='int: paths pooled over the cell\'s seeds'),
+                years=list(M.SER_YEARS), quantities={**{k: dict(unit=u, source=src, kind=('share of paths: value in p50, p10 and p90 empty' if kind == 'b' else 'percentiles over paths')) for k, (u, src, kind) in M.QUANTITIES.items()},
+                                                     M.TAX_QUANTITY + '<tax name>': dict(unit="% of the tax's base revenue replaced", source='hk.PHI[:, i, :] x 100, the nine taxes of hk.names[:9]', kind='percentiles over paths')},
+                pooling=f'P10, P50, P90 of the equal-weight mixture of the cell\'s seeds, read from each seed\'s percentile levels {M.SER_LEVELS[0]}-{M.SER_LEVELS[-1]} (11 around each reported percentile): an approximation (exact with one seed); `block_share` exists only for the cells run 10 extracts; windows-arm cells carry no series')
+
+
 def manifest(out, cols, failed, seeds):
     arms = {}
     for r in out:
@@ -91,6 +156,8 @@ def main():
     ap.add_argument('--rows', nargs='+', required=True)
     ap.add_argument('--out', required=True)
     ap.add_argument('--failed', default='')
+    ap.add_argument('--series', action='store_true', help='R5: also write series.csv.gz from the fragments next to each rows.csv')
+    ap.add_argument('--run-id', default='')
     a = ap.parse_args()
     out, cols = build(a.rows)
     failed = json.load(open(a.failed)) if a.failed else []
@@ -100,7 +167,12 @@ def main():
         w = csv.DictWriter(fh, fieldnames=cols)
         w.writeheader()
         w.writerows(out)
-    json.dump(manifest(out, cols, failed, None), open(o / 'manifest.json', 'w'), indent=1, default=str)
+    mf = manifest(out, cols, failed, None)
+    if a.series:
+        summ = write_series(o, a.rows, a.run_id)
+        mf['series'] = series_manifest(summ, a.run_id)
+        print(f"series: {summ['rows']} rows, {summ['cells']} cells, {summ['gz_bytes']} gz bytes, fits 25 MB: {summ['fits_25MB']}")
+    json.dump(mf, open(o / 'manifest.json', 'w'), indent=1, default=str)
     print(f'{len(out)} rows, {len(cols)} columns -> {o}')
 
 

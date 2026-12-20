@@ -31,6 +31,7 @@ ap.add_argument('--part', type=int, default=0)
 ap.add_argument('--workers', type=int, default=1)
 ap.add_argument('--paths', type=int, default=0, help='override the paths of a job (smoke only)')
 ap.add_argument('--horizon', type=int, default=0, help='override the horizon (smoke only)')
+ap.add_argument('--series', type=int, default=1, help='R5: write the chart-series sketches into each job fragment (1, the default; 0 off)')
 ap.add_argument('--out', default='out')
 A_ = ap.parse_args()
 SMOKE = bool(A_.paths or A_.horizon)
@@ -63,8 +64,8 @@ def load(name, path, argv):
 
 
 # ---------------------------------------------------------------- the job lists (pure: they need run 10's job() for the dict only)
-def j10(R, arm, sit, x, seed, **kw):
-    d = R.job(arm, sit, x, seed, **kw)
+def j10(mod, arm, sit, x, seed, **kw):                  # `mod` is run 10's module: the job keyword R (the fund return) must not collide with it
+    d = mod.job(arm, sit, x, seed, **kw)
     d.setdefault('nph', 0)
     d['stage'] = A_.stage
     return d
@@ -126,7 +127,7 @@ def lists_windows():
 
 def plan():
     out = {}
-    for name, n in (('digit', 60), ('base', 1884), ('p2', 120), ('ph15', 240), ('ph10', 120), ('windows', len(lists_windows()))):
+    for name, n in (('digit', 60), ('base', 2044), ('p2', 120), ('ph15', 240), ('ph10', 120), ('windows', len(lists_windows()))):
         out[name] = n
     return out
 
@@ -155,7 +156,7 @@ def setup_run10():
         lam, shock, rg = fz.stress(np.asarray(f['rr'], float), np.zeros_like(gdp_), gdp_, 20, 1)
         idn = M.identity(r['M1d'], r['M1a'], r['M1b'], rg)
         row, arr = M.fund_record(stock, gdp_, idn)
-        EX['r3'], EX['r3_arrays'] = row, arr
+        EX['r3'], EX['r3_arrays'], EX['idn'] = row, arr, idn
         ok = np.ones(gdp_.shape[1], bool)                                           # the combined-funding condition (p1) in every window that fits: recomputed from the same series as `combined`, and checked against it below
         g = lambda k: np.asarray(f[k], float)
         T0 = (np.asarray(r['M1a'], float) + np.asarray(r['M1b'], float)) / 100.0 * gdp_
@@ -182,6 +183,7 @@ def setup_run10():
         if full and 'cf_ok' in EX:
             nine = R.AR.summary_functions()['times'](hk.time(1.0, None), R.H)
             kept = np.isfinite(nine) & (np.asarray(nine, float) > 0) & EX['cf_ok'] & ~EX['unpaid']
+            EX['bloc'] = res['series']['bloc']                                          # R5: the block share, only where run 10 extracts
             EX['kept'], EX['nine_done'] = kept, np.isfinite(nine) & (np.asarray(nine, float) > 0)
             fl = raw.fl
             st = M.burden_stats(fl['net'], fl['death'], fl['w0'], fl['income'], fl['idx'])
@@ -191,8 +193,28 @@ def setup_run10():
                 EX['r1'] = M.r1_rows(st, fl['wt'], np.asarray(fl['band']), kept, meta, line=np.array([labels[i % len(labels)] for i in range(len(fl['band']))]))
         return res
 
-    R.combined, R.hl.extract = combined2, extract2
+    _rc = R.hl.run_cell
+
+    def run_cell2(*a, **k):
+        out = _rc(*a, **k)
+        EX['raw'], EX['hk'] = out[0], out[1]                                              # R5 reads the walk's own arrays after the job; nothing is changed
+        return out
+
+    R.combined, R.hl.extract, R.hl.run_cell = combined2, extract2, run_cell2
     return R, np
+
+
+def series_fragment(raw, hk, idn, bloc):
+    """R5: each quantity's per-year percentile sketch (Y, L) and the breach curve (Y,), as `ser_*` keys of the job's fragment (export.py pools the seeds of a cell)."""
+    import numpy as np
+    r, f = raw.r, raw.r['fund']
+    arrs, first = M.ser_arrays(r, f, hk, idn, np.asarray(r['gdp'], float), bloc)
+    Y = [y for y in M.SER_YEARS if y <= np.asarray(r['gdp']).shape[0]]
+    out = {f'ser_q_{k}': M.sketch(v) for k, v in arrs.items()}
+    out['ser_breach'] = M.breach_curve(first)
+    out['ser_years'] = np.array(Y, np.int16)
+    out['ser_n'] = np.array(np.asarray(r['gdp']).shape[1], np.int32)
+    return out
 
 
 def work(item):
@@ -213,6 +235,8 @@ def work(item):
             arrays['flag_cf_ok'], arrays['flag_no_shortfall'] = EX['cf_ok'], ~EX['unpaid']
             if 'nine_done' in EX:
                 arrays['flag_nine_done'] = EX['nine_done']
+        if A_.series and 'raw' in EX and 'idn' in EX:
+            arrays.update(series_fragment(EX['raw'], EX['hk'], EX['idn'], EX.get('bloc')))
         np.savez_compressed(OUT / 'frag' / f'job{i:05d}.npz', **arrays)
         return i, row, EX.get('r1', []), None
     except Exception as e:
@@ -320,6 +344,11 @@ def main():
             json.dump(dg, open(OUT / 'digit.json', 'w'), indent=1)
         if A_.dry:
             meta['checks'] = dry_checks(rows)
+            if A_.series:                                                                   # R5's size estimate: the dry cells' series, written and measured, then scaled to the cells of the full run (520: 396 base + 4 p2 + 80 ph15 + 40 ph10)
+                import export as EXP
+                sm = EXP.write_series(OUT, [OUT / 'rows.csv'])
+                meta['series'] = dict(sm, gz_bytes_per_cell=round(sm['gz_bytes'] / max(1, sm['cells'])), cells_full_run=520, est_full_gz_mb=round(sm['gz_bytes'] / max(1, sm['cells']) * 520 / 1e6, 1),
+                                      est_full_rows=round(sm['rows'] / max(1, sm['cells']) * 520))
     json.dump(meta, open(OUT / 'meta.json', 'w'), indent=1, default=str)
     print(json.dumps({k: v for k, v in meta.items() if k != 'digit'}, indent=1, default=str), flush=True)
     if 'digit' in meta:
