@@ -267,11 +267,11 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "2", name: "Agent 2", note: "466c (Run 11, the chart series and the cumulativ…), then 451c" },
     { id: "3", name: "Agent 3", note: "417c (The spirit of the WDT in the author's plai…)" },
     { id: "4", name: "Agent 4", note: "463c (The chart generator), then 464c" },
-    { id: "5", name: "Agent 5", note: "460r (Source confirmation, the remainder)" },
+    { id: "5", name: "Agent 5", note: "460r (Source confirmation, the remainder), then 461c" },
     { id: "6", name: "Agent 6", note: "418c (What each brief instructed and reported do…), then 438c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "465r (Source confirmation, the remainder)" },
     { id: "E", name: "You · decisions", note: "decisions for 457r" },
-    { id: "G", name: "Held", note: "461c (Run 12)" }
+    { id: "G", name: "Held", note: "" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
@@ -279,12 +279,12 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var B = [
     { id: "417c", lane: "3", at: 0, len: 4, st: "ready", t: "The spirit of the WDT in the author's plain English, compared with the code", needs: [], why: "Find where the code does not do what the author means.", files: "project/audit/spirit/ (new: statement, claims, comparison, f…" },
     { id: "418c", lane: "6", at: 0, len: 3, st: "ready", t: "What each brief instructed and reported done, against the code as it stands", needs: [], why: "Over 390 briefs have changed the model, each written by one agent and built by another.", files: "project/audit/briefs/ (new: chain, one findings file per par…" },
-    { id: "438c", lane: "6", at: 0, len: 4, st: "hold", t: "The model of record: reference, freeze and extension guide", needs: [{ id: "417c" }, { id: "418c" }, { id: "451c" }, { id: "460r" }], why: "The author wants a fully comprehensive model so future work can be built on it.", files: "model-specs/model-book.md (new); project/tools/ and a workfl…" },
+    { id: "438c", lane: "6", at: 0, len: 4, st: "hold", t: "The model of record: reference, freeze and extension guide", needs: [{ id: "417c" }, { id: "418c" }, { id: "451c" }, { id: "460r" }, { id: "461c" }], why: "The author wants a fully comprehensive model so future work can be built on it.", files: "model-specs/model-book.md (new); project/tools/ and a workfl…" },
     { id: "451c", lane: "2", at: 0, len: 2, st: "hold", t: "Rename the results folders so each starts with its brief number", needs: [{ id: "466c" }], why: "The author navigates `results/` by brief number.", files: "" },
     { id: "457r", lane: "E", at: 0, len: 1, st: "ready", t: "Source confirmation, the remainder: the files only the author can supply", needs: [], why: "", files: "" },
     { id: "460r", lane: "5", at: 0, len: 2, st: "ready", t: "Source confirmation, the remainder: applying the rulings", needs: [], why: "Make every change the rulings call for, through the project workflow, and report the exact result for review.", files: "" },
-    { id: "461c", lane: "G", at: 0, len: 2, st: "hold", t: "Run 12: the conformed-sources run", needs: [{ id: "460r" }], why: "Repeat run 11 with every input the author's rulings changed (vintages, definitions, corrected figures, a source swapped) applied, and print run 11 against run 12 with an attribution per input.", files: "" },
-    { id: "463c", lane: "4", at: 0, len: 3, st: "hold", t: "The chart generator: 2D figures from a spec", needs: [{ id: "466c" }], why: "Every figure the papers need is produced by a command from a short **chart spec** and a data table, never drawn by hand.", files: "" },
+    { id: "461c", lane: "5", at: 0, len: 2, st: "hold", t: "Run 12: the conformed-sources run", needs: [{ id: "451c" }, { id: "460r" }], why: "Repeat run 11 with every input the author's rulings changed (vintages, definitions, corrected figures, a source swapped) applied, and print run 11 against run 12 with an attribution per input.", files: "" },
+    { id: "463c", lane: "4", at: 0, len: 3, st: "hold", t: "The chart generator: 2D figures from a spec", needs: [{ id: "451c" }, { id: "466c" }], why: "Every figure the papers need is produced by a command from a short **chart spec** and a data table, never drawn by hand.", files: "" },
     { id: "464c", lane: "4", at: 0, len: 3, st: "hold", t: "The 3D explorer: the extent of the WDT", needs: [{ id: "463c" }], why: "An interactive 3D chart of the space the WDT works in: where the promise holds, where it fails, how far the design reaches.", files: "" },
     { id: "465r", lane: "O", at: 0, len: 1, st: "hold", t: "Source confirmation, the remainder: the fourth reader pass (seven public pages)", needs: [], why: "Seven rows name a public page the readers did not open or opened beside the right one: the GOV.UK income tax rates and CGT rates pages, the HMRC CGT statistics commentary (three rows), the Groom and Maddison working paper, and the OECD 2025 record.", files: "" },
     { id: "466c", lane: "2", at: 0, len: 1, st: "ready", t: "Run 11, the chart series and the cumulative burden statistic", needs: [], why: "1.", files: "" }

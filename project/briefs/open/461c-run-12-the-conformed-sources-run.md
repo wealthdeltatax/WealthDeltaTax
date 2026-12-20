@@ -1,8 +1,8 @@
 # 461c: Run 12: the conformed-sources run
 
-- **Status:** hold; unassigned; briefed when 460r applies the rulings
-- **Agent:** none
-- **Needs:** 460r
+- **Status:** hold; agent 5 after 460r and 451c (author, 2026-12-20); Manual mode
+- **Agent:** 5
+- **Needs:** 451c, 460r
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-20

@@ -2,11 +2,11 @@
 
 - **Status:** hold; assigned to agent 6 (author, 2026-12-17); waits for the audits (416r, 417c, 418c) after 437w and for run 11 (442c, the confirmation run)
 - **Agent:** 6
-- **Needs:** 417c, 418c, 451c, 460r
+- **Needs:** 417c, 418c, 451c, 460r, 461c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-17
-- **Depends on:** 437w; 416r; 417c; 418c; 442c; 451c; 460r; 427c
+- **Depends on:** 437w; 416r; 417c; 418c; 442c; 451c; 460r; 461c; 427c
 - **Read:** `model-specs/architecture.md`, `lever-register.md`, `limitations.md`, `assumptions-ledger.md`, `parameter-provenance.md`; `results/pre-run-10/report.md` (427c, its switch table); `project/agents/agent-code.md`; the audits' reports
 
 ## Goal
@@ -59,3 +59,6 @@ The author's source rulings (`results/416r-source-check/rulings-454r.md`) change
 - **Not needed: 466c, 463c, 464c** (chart series and tools; the book may name them).
 - **For the author:** run 12 (461c, conformed sources) may change inputs the reference runs pin. The freeze can precede it (tag `1`, run 12 then a later tag) or wait for it; today it does not wait. Say which.
 - Agent 6 is named in the header from 2026-12-17; all agents are free, so the author may reassign when the lanes are arranged.
+
+## Run 12 (author, 2026-12-20 22:45)
+The freeze waits for run 12 (461c): the reference runs pin the conformed-sources inputs, so there is one tag, not two.
