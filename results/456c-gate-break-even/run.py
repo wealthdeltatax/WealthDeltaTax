@@ -18,6 +18,7 @@ ap.add_argument('--merge', default='')
 ap.add_argument('--smoke', action='store_true', help='50 paths, 120 years, every arm at a x 34 and return 4.74, three more cells, one seed: a check of the driver')
 ap.add_argument('--list', action='store_true')
 ap.add_argument('--stage', default='ref', choices=('ref', 'cells'))
+ap.add_argument('--arms-file', default='', help='a file holding the arms (one line, comma separated) when --arms is empty: a push cannot pass inputs')
 ap.add_argument('--arms', default='', help='the arms the cells stage runs besides uncapped and g0, comma separated')
 A_ = ap.parse_args()
 PATHS, H = (50, 120) if A_.smoke else (1000, 300)
@@ -43,7 +44,8 @@ def jobs():
     names = [n for n, _ in settings()]
     if A_.stage == 'ref':
         return [(n, 'a', 34, MEAN, d) for n in names for d in SEEDS]
-    arms = ['uncapped', 'g0'] + [a for a in A_.arms.split(',') if a and a not in ('uncapped', 'g0')]
+    given = A_.arms or (open(A_.arms_file).read().strip() if A_.arms_file else '')
+    arms = ['uncapped', 'g0'] + [a.strip() for a in given.split(',') if a.strip() and a.strip() not in ('uncapped', 'g0')]
     bad = [a for a in arms if a not in names]
     if bad or len(arms) < 3:
         sys.exit(f'--arms names at least one arm of {names}: {bad!r}')
