@@ -266,10 +266,10 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "418c (What each brief instructed and reported do…)" },
     { id: "3", name: "Agent 3", note: "417c (The spirit of the WDT in the author's plai…)" },
-    { id: "4", name: "Agent 4", note: "" },
+    { id: "4", name: "Agent 4", note: "462r (Ingest the third reader round)" },
     { id: "5", name: "Agent 5", note: "446c (Assessment windows), then 460r" },
     { id: "6", name: "Agent 6", note: "442c (Run 11), then 438c" },
-    { id: "O", name: "OpenAI agent (notes only)", note: "459r (Source confirmation, the remainder)" },
+    { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "decisions for 454r, 457r" },
     { id: "G", name: "Held", note: "451c (Rename the results folders so each starts…), then 461c" }
   ];
@@ -284,10 +284,10 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "446c", lane: "5", at: 0, len: 4, st: "under", t: "Assessment windows: the refund-liquidity and reserve study", needs: [], why: "Find out whether taxpayer-elected assessment windows (1, 2, 3, 5 or 7 years) lower the refund liquidity the fund must hold and the breach of the refund promise, or only move the same cash to a later date.", files: "model/model_v3/ (the lever, S2; budgets in model-specs/archi…" },
     { id: "451c", lane: "G", at: 0, len: 2, st: "unassigned", t: "Rename the results folders so each starts with its brief number", needs: [{ id: "446c" }], why: "The author navigates `results/` by brief number.", files: "" },
     { id: "454r", lane: "E", at: 0, len: 2, st: "ready", t: "Source confirmation, the remainder (3 of 3): the author's rulings and files", needs: [], why: "What only the author can decide or supply.", files: "" },
-    { id: "457r", lane: "E", at: 0, len: 1, st: "hold", t: "Source confirmation, the remainder: the files only the author can supply", needs: [{ id: "459r" }], why: "", files: "" },
-    { id: "459r", lane: "O", at: 0, len: 1, st: "ready", t: "Source confirmation, the remainder: the third reader pass (retrieval another route can settle)", needs: [], why: "", files: "" },
-    { id: "460r", lane: "5", at: 0, len: 2, st: "hold", t: "Source confirmation, the remainder: applying the rulings", needs: [{ id: "454r" }, { id: "459r" }], why: "Make every change the rulings call for, through the project workflow, and report the exact result for review.", files: "" },
-    { id: "461c", lane: "G", at: 0, len: 2, st: "hold", t: "Run 12: the conformed-sources run", needs: [{ id: "442c" }, { id: "460r" }], why: "Repeat run 11 with every input the author's rulings changed (vintages, definitions, corrected figures, a source swapped) applied, and print run 11 against run 12 with an attribution per input.", files: "" }
+    { id: "457r", lane: "E", at: 0, len: 1, st: "hold", t: "Source confirmation, the remainder: the files only the author can supply", needs: [{ id: "462r" }], why: "", files: "" },
+    { id: "460r", lane: "5", at: 0, len: 2, st: "hold", t: "Source confirmation, the remainder: applying the rulings", needs: [{ id: "454r" }, { id: "462r" }], why: "Make every change the rulings call for, through the project workflow, and report the exact result for review.", files: "" },
+    { id: "461c", lane: "G", at: 0, len: 2, st: "hold", t: "Run 12: the conformed-sources run", needs: [{ id: "442c" }, { id: "460r" }], why: "Repeat run 11 with every input the author's rulings changed (vintages, definitions, corrected figures, a source swapped) applied, and print run 11 against run 12 with an attribution per input.", files: "" },
+    { id: "462r", lane: "4", at: 0, len: 2, st: "ready", t: "Ingest the third reader round (R12) into the ledger", needs: [], why: "Write what OpenAI's R12 answered into the source-confirmation ledger the way R11 was, and refresh the routes, so that what is left for the author is a short, exact list.", files: "" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });

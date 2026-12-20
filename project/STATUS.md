@@ -12,10 +12,10 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 418c (What each brief instructed and reported do…) |  |
 | Agent 3 | 417c (The spirit of the WDT in the author's plai…) |  |
-| Agent 4 | free |  |
+| Agent 4 | 462r (Ingest the third reader round) |  |
 | Agent 5 | 446c (Assessment windows) | 460r |
 | Agent 6 | 442c (Run 11) | 438c |
-| OpenAI agent (notes only) | 459r (Source confirmation, the remainder) |  |
+| OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
 Six agents only. Agents change skill with the brief. Modes: Manual (default) or Automated, named in the session prompt (`AGENTS.md`).
@@ -26,6 +26,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-20: 459r done (reader round R12); 462r (agent 4) writes it into the ledger and refreshes the routes.
 - 2026-12-20: 456c merged (PR 268) and retired: the plain gate stays; the break-even-steered gate is no faster; the late cap fails by year 300 (and year 100 in situation b); a labelled run 11 arm only if the author accepts a year-100 criterion.
 - 2026-12-20: 458r merged (PR 269) and retired: 364 open source rows classified and routed; 454r (23 author choices) ready, 459r (reader batch R12, 67 rows) ready for OpenAI.
 - 2026-12-20: 450c merged (PR 267) and retired: the cap following the retired gap fails the promise (99.8 to 100% of paths); not in the base, not a run 11 arm. 442c's only Need is cleared.

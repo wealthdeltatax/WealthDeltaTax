@@ -1,6 +1,6 @@
 # 459: Source confirmation, the remainder: the third reader pass (retrieval another route can settle)
 
-- **Status:** ready; OpenAI; the batch is `project/inbox/to-openai/source-read-batches/R12.md` (67 rows: 43 register rows, 18 bibliography entries, 6 quantities), written by the guru from 458r's route 459r; the author runs it with OpenAI when ready
+- **Status:** done 2026-12-20; the reader's notes OA-20261220-08 to -11 (R12-A, -B, -C and the R12-A correction) are in `project/inbox/from-openai/`; ingested by 462r
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 1
