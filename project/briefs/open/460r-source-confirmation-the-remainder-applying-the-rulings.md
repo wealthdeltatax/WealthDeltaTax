@@ -1,8 +1,8 @@
 # 460: Source confirmation, the remainder: applying the rulings
 
-- **Status:** hold; agent 5 for the edits, the guru for the rules; after 454r and 459r
+- **Status:** hold; agent 5 for the edits, the guru for the rules; after 462r (the author's rulings 454r are done)
 - **Agent:** 5
-- **Needs:** 454r, 462r
+- **Needs:** 462r
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-20
@@ -31,3 +31,6 @@ Rulings; editing the old papers; re-running any model study (briefed separately)
 - **Agent-held rows (71):** recipes for derived values, the checker mapping fix for the 82 `checker-limit` rows, and re-tests: agent 5 does these here, on held files only, with no web page opened.
 - **Rows with route none (106):** accepted judgements and annotations; nothing to apply.
 - **The 45 paper rows** stay parked until the papers are rebuilt; the list of paper uses per changed citation key is produced for then.
+
+## The author's rulings (2026-12-20 14:23)
+`results/416r-source-check/rulings-454r.md` is the instruction list: 14 register and statement rows and 8 bibliography entries, all decided; open points W1a (the measure behind 11) and W1b (the derivation of 4.5) are the author's to supply and do not block. Apply them with the apply-without-author table; the C47 statement was already corrected by 416r, so only the ledger value changes there.
