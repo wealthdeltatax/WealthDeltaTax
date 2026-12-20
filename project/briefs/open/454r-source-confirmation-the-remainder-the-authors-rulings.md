@@ -1,8 +1,8 @@
 # 454: Source confirmation, the remainder (3 of 3): the author's rulings and files
 
-- **Status:** hold; the author, last (2026-12-20: split into five briefs by type of work, all held; the author's part is only definition, vintage and substantive choices)
+- **Status:** ready; the author, when convenient (2026-12-20: 458r done; the list below is 23 rows, report section 10 of `results/416r-source-check/report.md`; 459r may add a vintage or a source but cannot remove a choice)
 - **Agent:** author
-- **Needs:** 458r, 459r
+- **Needs:** none
 - **Length:** 2
 - **Asks:** the author's ruling on each mismatch; any file the reader could not reach
 - **Author/date:** K. Ogata with the guru, 2026-12-19
@@ -49,3 +49,6 @@ The ten rules into `project/agents/agent-research.md` (the 416r report, section 
 
 ## Done when
 Every row in items 1 to 4 has a ruling or an author note saying why it stays open; the ledger count in the final report is updated.
+
+## The author's list after 458r (2026-12-20)
+23 rows, all definition, vintage or substantive choices; each with the evidence in `classification-458r.csv` and, for the bibliography, `bib-identity-fit-458r.csv`. Register and web rows: M5m-S28 (15 or 16 and which edition), M8a-S31 (figure and scenario), M8a-S32 (static maximum or the 10), M8b-S31 (two estimates), M8g-S31 (horizon), D7d-S43 (vintage), W1a-SW1 (which measure the central 11 is), W1b-SW1 (the derivation), W5c-SW4 (definition of top wealth), T1d-ST4 (earnings vintage), H3f-SH2 (basis), OA-WEB-calpers-size (date), OA-WEB-calpers-10y (horizon and measure), OA-C44 (GDP vintage), OA-C47 (correct the number). Bibliography: Gangl2015b, GarbintiEtAl2026, Hasen2017 (the held work is David Hasen's *Accretion-Based Progressive Wealth Taxation*, Florida Tax Review 20, 2017, which the papers' sentences describe, not Richard Hasen's book), ICMIF2020, ResolutionFoundation2020, Shaviro2021 (no such article; the title is Zelenak 1993), TaxWatch2025, UBS2025. The 22 locator, rounding and field corrections in `apply-without-author-458r.csv` are not yours: the guru approves that table and agent 5 applies it in 460r. Rows not in the list: the 67 retrieval rows go to the reader (459r); the 45 paper rows are parked (the papers are being rebuilt).

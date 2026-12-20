@@ -13,7 +13,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 2 | 418c (What each brief instructed and reported do…) |  |
 | Agent 3 | 417c (The spirit of the WDT in the author's plai…) |  |
 | Agent 4 | 456c (The gate steered by the break-even fund, a…) |  |
-| Agent 5 | 446c (Assessment windows) | 458r, then 460r |
+| Agent 5 | 446c (Assessment windows) | 460r |
 | Agent 6 | 442c (Run 11) | 438c |
 | OpenAI agent (notes only) | 459r (Source confirmation, the remainder) |  |
 <!-- agents:end -->
@@ -26,6 +26,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-20: 458r merged (PR 269) and retired: 364 open source rows classified and routed; 454r (23 author choices) ready, 459r (reader batch R12, 67 rows) ready for OpenAI.
 - 2026-12-20: 450c merged (PR 267) and retired: the cap following the retired gap fails the promise (99.8 to 100% of paths); not in the base, not a run 11 arm. 442c's only Need is cleared.
 - 2026-12-20: 454r split into 454r (author, authority), 457r (author, files), 458r (agent 5), 459r (OpenAI), 460r (agent 5 and guru), all held. Run 11 no longer waits for the source work (442c needs 450c only); run 12 (461c, held) is the conformed-sources run. 446c to agent 5.
 - 2026-12-20: 455r (PR 266) retired: R11 and B09 in the ledger, header rule widened, nine proposed bibliography corrections and the group E table for the author (454r). All agent-checkable source work is done.

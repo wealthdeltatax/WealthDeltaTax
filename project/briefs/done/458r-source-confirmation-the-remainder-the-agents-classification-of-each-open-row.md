@@ -1,6 +1,6 @@
 # 458: Source confirmation, the remainder: the agent's classification of each open row
 
-- **Status:** hold; agent 5 (the guru's choice 2026-12-20; the author may swap); first of the five
+- **Status:** done; PR 269 merged and retired 2026-12-20; all 364 open rows classified (`results/416r-source-check/classification-458r.csv`); report section 10
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2
