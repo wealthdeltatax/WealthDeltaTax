@@ -283,3 +283,70 @@ Listed, not audited (they audit the audit).
 | Only the moved pins recaptured, none other | stated | not re-checked | cannot tell |
 | `lien_netting` net default, gross as a labelled arm | council decision | `levers.json` `lien_netting` net | matches |
 | 425c's `lever-register` row still says off | n/a | line 48 says on | matches |
+
+## S2 part 1: briefs 434-441
+
+### 434c The majority block rebuilt on the household arm
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| S1 definition on the household arm; run above 100% of the year's gain, labelled; sweep tau_0 and k | PR 253 merged | `results/ldw-household/{definition,report,tables}.md`, `run.py`; `report.md` line 32 labels D10b and the Rich List at 195 to 287% of the year's gain | matches |
+| Cap lift is a driver setting only; no model change | stated | `data/uk-wealth-tables/434c/README.md` and `core/support.py` name 434c (support.py header: 443c G2); no lever added by 434c | matches |
+| Target grid to 31.13% of GDP; the 50% block found or its floor explained | stated | `report.md` (not re-read cell by cell) | cannot tell |
+| S5 and S5a (rerun on run 10's final shape and the calibrated fund) | S5 superseded: 443c merged, 444c holds the block's report of record | 432c also absorbed into 434c S5a, then 434c S5 is itself superseded by 443c and 444c | superseded (443c, 444c); the chain 432c to 434c to 444c is correct but the brief text of 432c still points at 434c S5a |
+| Tests | n/a | `tests/project/test_ldw_household.py`, `tests/project/test_chambers.py` | in code, not instructed (test_chambers belongs to 445c) |
+
+### 435c What carries the nine: the two reverse hypotheses
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| Wealth-growth axis extended to about 6%; a fund-free cell with r equal to GDP growth; R to 0, 5, 10, 25, 50, 75% | PR 252 merged; "fund-free, the WDT alone covers the nine only by year 300" | `results/carries-the-nine/report.md` lines 13 to 25: W 0.5 to 6, fund-free L 223 to 3,669% of GDP | matches |
+| No model change unless S1 finds R needs one (then stop and ask) | author 2026-12-17 ruled the `raise` case | `levers.json` `line_anchor` has the value `raise`; `runner/line_anchor.py`; smoke `435c-line-anchor-raise.json`; `model-specs/line-anchor.md` section "`raise` (435c)" | differs (a model change was made under a Touches line that said none; the spec cites the author's word, the brief text does not) |
+| Required growth from the identity reported beside every cell | stated | `cells.csv`, `coarse-cells.csv`; `tests/project/test_carries_the_nine.py` | matches |
+| Replace the guru's rough figures (2.3, 4.2, 9.3, 17% growth) by the model's own | stated | report quotes the model's own | cannot tell (not compared figure by figure) |
+| S5: trace the two unexplained cells | decisions line 65 | `435c-trace.yml`; `results/carries-the-nine/s5-report.md` | matches |
+
+### 436c The fund's size and the rule that limits it
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| Every rule on the same paths, fund as a multiple of GDP, the asset base and the identity | PR 254 merged; "1,248 runs finished" | `results/fund-rules/{inventory,report,tables}.md`, `runs.csv`; `tests/project/test_fund_rules.py`; workflow `436c-fund-rules.yml` | matches |
+| Premise: the year-100 median is 4 to 16 times GDP at x 10 to 70 | stated in the brief | `report.md` line 9: at x 34 and 70 uncapped the fund is already at the identity, 2.2 to 4.1 x GDP; the report says the brief's "4 to 16 x" does not hold there | contradicts (the brief's premise and the report disagree; the report gives its reason; neither is superseded) |
+| Levers `fund_cap_gdp`, `commit_basis`, `fund_size_rule`, release modes `replace`, `replace_safe`, `rebate` | stated | `levers.json` has `fund_cap_gdp`, `cap_release` (replace default), `commit_basis` off | matches |
+| No model change, no default chosen | stated | none; `core/fund_gap.py` and `fund_cap_gap*` belong to 450c | matches |
+
+### 437w The feasibility statement
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| `results/feasibility/{statement,claims-ledger,consistency}.md/csv` | PR 258 merged | the four files exist; the ledger has 54 rows; `check_ledger.py` | matches |
+| Answers the forgiving-region question with conditions | "supported, with three conditions and one place where it does not hold" | `statement.md` line 7 | matches |
+| Every claim in the ledger with a source and a base | stated | ledger columns include study, run id, pack, lien, seeds, confidence, file | matches (the ledger holds 54 claims; whether the statement has more claims was not counted) |
+| No number is new | stated | not compared | cannot tell |
+| Digest refreshed (the second refresh deferred at 414w) | stated | `results/findings-digest.md` "updated by 437w, 2026-12-18" | matches |
+
+### 438c The model of record (open, hold)
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| `model-specs/model-book.md`; a reference check in one command; a tag | none (hold, waits for 417c, 418c audits and run 11) | `model-specs/model-book.md` does not exist; no reference-check tool | not in code (expected: the brief has not started) |
+| Status says it waits for run 11 | run 11 merged 2026-12-20 | the 418c brief says "ready (run 11 merged)" | cannot tell (whether 438c's Needs line has cleared is the guru's) |
+
+### 439r The coverage gaps
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| `project/coverage-gaps.md`, one row per unmeasured item, with recommendation and effect size | reviewed twice by OpenAI (OA-20261218-01, -03); the author's rulings on the ten questions recorded | the file exists with the sections "The author's rulings on the ten questions (2026-12-18)", "Where each gap is now handled", "The gaps by headline", "Recommended sequence" | matches |
+| Every item in `limitations.md` and every A or J ledger row appears once | stated | not counted | cannot tell |
+| No code | stated | none | matches |
+
+### 440c The route split as a range
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| A range on each of the four headlines across the register mix and four UK mixes | PR 255 merged; five statements approved, the register split stays | `results/route-split/report.md` "The headlines as ranges"; `tests/project/test_route_split.py`; workflow `440c-route-split.yml` | matches |
+| The register mix cell reproduces the base | stated | `report.md` line 3: run 50272352774, rerun of 50267378004 whose merge step refused a row count, "the parts' numbers are the same" | matches |
+| No model change; the register not edited | stated | none | matches |
+| Self-declaration shares swept | stated | `honest.csv` and the zone files | matches |
+
+### 441c The death-phase timing sensitivity
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| Six phases against 10, 15 and 30, on situations a and b, x 10 and 34, lien on | PR 259 merged | `results/death-phases/` (block.csv, death-phases.md, checks, f1_phases_15) | matches |
+| The six-phase cell reproduces run 10's base to the digit | stated | `death-phases-checks.md` (not read for the digit) | cannot tell |
+| A verdict by a stated rule (range across counts within 1.5 times the seed range at the 10-phase cell) | "stands except the M1a swing" | `report.md` "Verdict by the rule" and item 9 "wrong in detail" | matches |
+| Phase count already a setting, else a labelled switch | stated | `core/support.py` and `core/burden.py` read a phase count (`n_phase`); no new lever | matches |
+| Later used: 443c's "DEATH-PHASE SPACING" smoothing window | n/a | `support.py` line 314 (443c, guru ruling G2) | in code, not instructed (a 443c ruling, not 441c) |
