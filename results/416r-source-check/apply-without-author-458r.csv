@@ -1,23 +1,31 @@
-id,cls,basis,proposed_ruling
-REG-I-D4d-S6,locator-error,S6 supports the low 14.4 (PDF pp.2-3); the central 18.0 is S5 p.29 (verified there),attribute the central to S5 p.29 and keep S6 for the low
-REG-I-M5p-S29,locator-error,"the reader's answers are offset one row: 'GBP 500,000 per individual' belongs to M5p (register 500 GBP k)",re-attach the reader's quote to M5p; it supports 500
-REG-I-M8b-S30,locator-error,"2.3 is printed in the held IFS Green Budget 2025, PDF pp.126, 142, 157, not the cited pages 5, 19, 20, 25, 29",correct the locator to PDF p.142
-REG-I-H2a1-SN3,locator-error,SN3 text is stale: inputs.md line 395 gives 52.4% / 91.5% / 1.78,update the SN3 source description to the figures in inputs.md line 395
-REG-I-H2a2-SN3,locator-error,SN3 text is stale: inputs.md line 395 gives 52.4% / 91.5% / 1.78,update the SN3 source description to the figures in inputs.md line 395
-REG-I-H2a3-SN3,locator-error,SN3 text is stale: inputs.md line 395 gives 52.4% / 91.5% / 1.78,update the SN3 source description to the figures in inputs.md line 395
-REG-I-H2a4-SN3,locator-error,SN3 text is stale: inputs.md line 395 gives 52.4% / 91.5% / 1.78,update the SN3 source description to the figures in inputs.md line 395
-REG-I-H2a5-SN3,locator-error,SN3 text is stale: inputs.md line 395 gives 52.4% / 91.5% / 1.78,update the SN3 source description to the figures in inputs.md line 395
-REG-I-H2a6-SN3,locator-error,SN3 text is stale: inputs.md line 395 gives 52.4% / 91.5% / 1.78,update the SN3 source description to the figures in inputs.md line 395
-REG-I-H2a7-SN3,locator-error,SN3 text is stale: inputs.md line 395 gives 52.4% / 91.5% / 1.78,update the SN3 source description to the figures in inputs.md line 395
-REG-I-H2a8-SN3,locator-error,SN3 text is stale: inputs.md line 395 gives 52.4% / 91.5% / 1.78,update the SN3 source description to the figures in inputs.md line 395
-REG-I-H2a9-SN3,locator-error,SN3 text is stale: inputs.md line 395 gives 52.4% / 91.5% / 1.78,update the SN3 source description to the figures in inputs.md line 395
-REG-I-H2a10-SN3,locator-error,SN3 text is stale: inputs.md line 395 gives 52.4% / 91.5% / 1.78,update the SN3 source description to the figures in inputs.md line 395
-BIB-BollEtAl2026,locator-error,"NBER w35218: first author Jasper, not Jonas",apply the correction
-BIB-FungWright2003,locator-error,Fung and Wright are editors; Verso is the publisher,apply the correction
-BIB-IacononoSmedsvik2024,locator-error,SSRN 4991833: co-author is Bård Smedsvik,apply the correction
-BIB-ResolutionFoundation2026,locator-error,"'The OBR: 15 years on', authors Curtice, Smith and Stone, 19 Feb 2026",apply the correction
-BIB-Simons1938,locator-error,subtitle 'the definition of income as a problem of fiscal policy' omitted,apply the correction
-BIB-WeylZhang2022,locator-error,"AEJ Policy 14(3), title 'Depreciating Licenses' (no 'and Market Power')",apply the correction
-BIB-Wilson1980,locator-error,Wilson is the editor of The Politics of Regulation (Basic Books 1980),apply the correction
-BIB-McKinseyGWW2026,locator-error,the URL is 'Household wealth watch' which links the report; the report has its own page,apply the correction
-BIB-VDem2026,locator-error,"v16, March 2026, DOI 10.23696/vdemds26; authors are the dataset's individual authors",apply the correction
+part,id,cls,basis,proposed_ruling
+458r,REG-I-D4d-S6,locator-error,S6 supports the low 14.4 (PDF pp.2-3); the central 18.0 is S5 p.29 (verified there),attribute the central to S5 p.29 and keep S6 for the low
+458r,REG-I-M5p-S29,locator-error,"the reader's answers are offset one row: 'GBP 500,000 per individual' belongs to M5p (register 500 GBP k)",re-attach the reader's quote to M5p; it supports 500
+458r,REG-I-M8b-S30,locator-error,"2.3 is printed in the held IFS Green Budget 2025, PDF pp.126, 142, 157, not the cited pages 5, 19, 20, 25, 29",correct the locator to PDF p.142
+458r,REG-I-H2a1-SN3,locator-error,SN3 text is stale: inputs.md line 395 gives 52.4% / 91.5% / 1.78,update the SN3 source description to the figures in inputs.md line 395
+458r,REG-I-H2a2-SN3,locator-error,SN3 text is stale: inputs.md line 395 gives 52.4% / 91.5% / 1.78,update the SN3 source description to the figures in inputs.md line 395
+458r,REG-I-H2a3-SN3,locator-error,SN3 text is stale: inputs.md line 395 gives 52.4% / 91.5% / 1.78,update the SN3 source description to the figures in inputs.md line 395
+458r,REG-I-H2a4-SN3,locator-error,SN3 text is stale: inputs.md line 395 gives 52.4% / 91.5% / 1.78,update the SN3 source description to the figures in inputs.md line 395
+458r,REG-I-H2a5-SN3,locator-error,SN3 text is stale: inputs.md line 395 gives 52.4% / 91.5% / 1.78,update the SN3 source description to the figures in inputs.md line 395
+458r,REG-I-H2a6-SN3,locator-error,SN3 text is stale: inputs.md line 395 gives 52.4% / 91.5% / 1.78,update the SN3 source description to the figures in inputs.md line 395
+458r,REG-I-H2a7-SN3,locator-error,SN3 text is stale: inputs.md line 395 gives 52.4% / 91.5% / 1.78,update the SN3 source description to the figures in inputs.md line 395
+458r,REG-I-H2a8-SN3,locator-error,SN3 text is stale: inputs.md line 395 gives 52.4% / 91.5% / 1.78,update the SN3 source description to the figures in inputs.md line 395
+458r,REG-I-H2a9-SN3,locator-error,SN3 text is stale: inputs.md line 395 gives 52.4% / 91.5% / 1.78,update the SN3 source description to the figures in inputs.md line 395
+458r,REG-I-H2a10-SN3,locator-error,SN3 text is stale: inputs.md line 395 gives 52.4% / 91.5% / 1.78,update the SN3 source description to the figures in inputs.md line 395
+458r,BIB-BollEtAl2026,locator-error,"NBER w35218: first author Jasper, not Jonas",apply the correction
+458r,BIB-FungWright2003,locator-error,Fung and Wright are editors; Verso is the publisher,apply the correction
+458r,BIB-IacononoSmedsvik2024,locator-error,SSRN 4991833: co-author is Bård Smedsvik,apply the correction
+458r,BIB-ResolutionFoundation2026,locator-error,"'The OBR: 15 years on', authors Curtice, Smith and Stone, 19 Feb 2026",apply the correction
+458r,BIB-Simons1938,locator-error,subtitle 'the definition of income as a problem of fiscal policy' omitted,apply the correction
+458r,BIB-WeylZhang2022,locator-error,"AEJ Policy 14(3), title 'Depreciating Licenses' (no 'and Market Power')",apply the correction
+458r,BIB-Wilson1980,locator-error,Wilson is the editor of The Politics of Regulation (Basic Books 1980),apply the correction
+458r,BIB-McKinseyGWW2026,locator-error,the URL is 'Household wealth watch' which links the report; the report has its own page,apply the correction
+458r,BIB-VDem2026,locator-error,"v16, March 2026, DOI 10.23696/vdemds26; authors are the dataset's individual authors",apply the correction
+462r,BIB-JakobsenEtAl2020,locator-error,"DOI 10.1093/qje/qjz040 (QJE 135(1) 329-388, 2020) -> DOI 10.1093/qje/qjz032",apply the identifier correction (bib-corrections-462r.md)
+462r,BIB-JordaEtAl2019,locator-error,"DOI 10.1093/qje/qjy032 (QJE 134(3) 1225-1298, 2019) -> DOI 10.1093/qje/qjz012",apply the identifier correction (bib-corrections-462r.md)
+462r,BIB-KlevenEtAl2024,locator-error,"year 2024, JEP 38, pages 3-30, DOI 10.1257/jep.38.2.3 -> year 2020, JEP 34(2), pages 119-142, DOI 10.1257/jep.34.2.119",apply the identifier correction (bib-corrections-462r.md)
+462r,BIB-Shakow1986,locator-error,"DOI 10.2307/3311978 (U Penn L Rev 134, 1111-1205, 1986) -> DOI 10.2307/3312007",apply the identifier correction (bib-corrections-462r.md)
+462r,BIB-Vickrey1939,locator-error,"URL JSTOR stable 1829364 (JPE 47, 379-397, 1939) -> DOI 10.1086/255390; JSTOR stable 1825655",apply the identifier correction (bib-corrections-462r.md)
+462r,BIB-Ross2004,locator-error,"DOI 10.1017/S0007123404000109 (BJPS 34, 229-249, 2004) -> DOI 10.1017/S0007123404000031",apply the identifier correction (bib-corrections-462r.md)
+462r,BIB-SaezZucman2022,locator-error,"DOI 10.1257/pandp.20221065 (AEA P&P 112, 58-62, 2022) -> DOI 10.1257/pandp.20221055",apply the identifier correction (bib-corrections-462r.md)
+462r,BIB-LusardiEtAl2011,locator-error,"DOI 10.1353/eca.2011.0006, BPEA 42, pages 83-150, 2011 -> NBER WP DOI 10.3386/w17072; BPEA Spring 2011, pages 83-134",apply the identifier correction (bib-corrections-462r.md)
