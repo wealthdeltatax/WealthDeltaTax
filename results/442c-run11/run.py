@@ -353,7 +353,7 @@ def main():
             dg = M.digit_compare(rows, old_rows, TOL)
             meta['digit'] = dg
             json.dump(dg, open(OUT / 'digit.json', 'w'), indent=1)
-        if A_.dry:
+        if A_.dry and st != 'r1':                                                         # the r1 dry has its own check (R1 against the stored export), not the general dry's 15-phase twins
             meta['checks'] = dry_checks(rows)
             if A_.series:                                                                   # R5's size estimate: the dry cells' series, written and measured, then scaled to the cells of the full run (520: 396 base + 4 p2 + 80 ph15 + 40 ph10)
                 import export as EXP
