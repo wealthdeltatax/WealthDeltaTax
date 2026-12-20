@@ -1,8 +1,8 @@
 # 442: Run 11 (provisional): the confirmation run
 
-- **Status:** hold; assigned to agent 6 (author, 2026-12-18); starts when 450c is merged (author, 2026-12-20: run 11 does not wait for the source work; conformed sources are run 12, brief 461c); provisional; run 10 merged (PR 251); the audits 417c and 418c follow it as a separate validation
+- **Status:** ready; assigned to agent 6 (author, 2026-12-18); starts now, 450c merged (author, 2026-12-20: run 11 does not wait for the source work; conformed sources are run 12, brief 461c); provisional; run 10 merged (PR 251); the audits 417c and 418c follow it as a separate validation
 - **Agent:** 6
-- **Needs:** 450c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-18

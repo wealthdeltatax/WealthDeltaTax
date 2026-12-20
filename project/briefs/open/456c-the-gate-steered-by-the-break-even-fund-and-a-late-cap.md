@@ -1,8 +1,8 @@
 # 456: The gate steered by the break-even fund, and a late cap (follow-up to 450c)
 
-- **Status:** hold; assigned to agent 4 (the guru's choice 2026-12-20, the author may swap); starts when 450c merges (PR 267)
+- **Status:** underway; assigned to agent 4 (the guru's choice 2026-12-20, the author may swap); 450c merged (PR 267); S1 design PR 268 in review
 - **Agent:** 4
-- **Needs:** 450c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-20

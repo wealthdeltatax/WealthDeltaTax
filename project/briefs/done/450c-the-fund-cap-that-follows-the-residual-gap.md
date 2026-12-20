@@ -1,6 +1,6 @@
 # 450: The fund cap that follows the residual replacement gap
 
-- **Status:** underway; assigned to agent 4 (the guru's choice 2026-12-19, the author may swap); S1 done and accepted with rulings 1 to 7 below (2026-12-19), S2 may start; the verdict decides whether run 11 (442c) takes it in the base, as a labelled arm, or not
+- **Status:** done; PR 267 merged and retired 2026-12-20; verdict: the gap cap fails the promise on 99.8 to 100% of paths, not in the base and not a run 11 arm; the narrower idea continues as 456c
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3
