@@ -1,0 +1,71 @@
+# 456c S3: the gate steered by the break-even fund and a late cap (results/456c-gate-break-even/). A study run, not a check: [dry] in the head commit message of a push to the branch runs the smoke size only; [run] runs it and then, if it passes, the reference cell (11 arms, one job).
+# The 18-cell stage is dispatched by hand once the reference cell has been read: stage cells, arms (comma separated, besides uncapped and g0).
+name: 456c gate break even
+run-name: 456c ${{ inputs.by || 'code' }} gate break even ${{ (inputs.smoke || contains(github.event.head_commit.message, '[dry]')) && 'dry' || inputs.stage == 'cells' && 'cells' || 'ref' }}
+on:
+  push:
+    branches: ['code/456*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      smoke: {description: 'Smoke size only (the dry run)', type: boolean, default: false}
+      stage: {description: 'ref (the reference cell) or cells (the 18 cells)', default: 'ref'}
+      arms: {description: 'Stage cells: the arms besides uncapped and g0, comma separated (g1_c100, g2_m50, ...)', default: ''}
+concurrency:
+  group: study-456c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') || contains(github.event.head_commit.message, '[dry]') }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  dry:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[dry]') || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 456c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/456c-gate-break-even/run.py --smoke --workers {nproc} --out out
+      tables: results/456c-gate-break-even/tables.py out
+      out_dir: out
+      artifact: gate-break-even-dry
+      timeout: 60
+      print: runs.csv cells.csv meta.json
+  ref:
+    needs: dry
+    if: (github.event_name == 'workflow_dispatch' && !inputs.smoke && inputs.stage != 'cells') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[run]'))
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 456c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/456c-gate-break-even/run.py --stage ref --workers {nproc} --out out
+      tables: results/456c-gate-break-even/tables.py out
+      out_dir: out
+      artifact: gate-break-even-ref
+      timeout: 240
+      print: meta.json cells.csv runs.csv
+      print_max_kb: 4000
+  part:
+    needs: dry
+    if: github.event_name == 'workflow_dispatch' && !inputs.smoke && inputs.stage == 'cells'
+    strategy:
+      fail-fast: false
+      matrix: {part: [0, 1, 2, 3]}
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 456c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/456c-gate-break-even/run.py --stage cells --arms ${{ inputs.arms }} --parts 4 --part ${{ matrix.part }} --workers {nproc} --out out
+      out_dir: out
+      artifact: gate-break-even-part-${{ matrix.part }}
+      timeout: 300
+  merge:
+    needs: part
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 456c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/456c-gate-break-even/run.py --stage cells --arms ${{ inputs.arms }} --merge fetched --out out
+      tables: results/456c-gate-break-even/tables.py out
+      out_dir: out
+      artifact: gate-break-even-results
+      fetch_pattern: gate-break-even-part-*
+      timeout: 30
+      print: meta.json runs.csv cells.csv
+      print_max_kb: 4000
