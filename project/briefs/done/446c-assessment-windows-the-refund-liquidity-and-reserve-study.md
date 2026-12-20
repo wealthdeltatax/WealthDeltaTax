@@ -1,6 +1,6 @@
 # 446: Assessment windows: the refund-liquidity and reserve study
 
-- **Status:** underway; assigned to agent 5 (author, 2026-12-20: agent 2 out of tokens); S3 normal paths and the n3 trace read by the guru; rulings 3 to 5 below (heir clock switch, then the stresses at the reduced grid); one PR at the end
+- **Status:** done; PR 270 merged and retired (squash c95ddfcd, 2026-12-20); the study report is `results/446c-assessment-windows/report.md`
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 3
