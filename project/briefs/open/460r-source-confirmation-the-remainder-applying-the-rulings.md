@@ -1,8 +1,8 @@
 # 460: Source confirmation, the remainder: applying the rulings
 
-- **Status:** hold; agent 5 for the edits, the guru for the rules (the guru's choice 2026-12-20); after the author's rulings
+- **Status:** hold; agent 5 for the edits, the guru for the rules; after 454r and 459r
 - **Agent:** 5
-- **Needs:** 454r, 457r
+- **Needs:** 454r, 459r
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-20
@@ -25,3 +25,9 @@ No ruling is unapplied; the final count and the list of model briefs to re-run a
 
 ## Out of scope
 Rulings; editing the old papers; re-running any model study (briefed separately).
+
+## Added after 458r (guru, 2026-12-20)
+- **Apply-without-author table:** `results/416r-source-check/apply-without-author-458r.csv` (22 rows: 10 SN3 source descriptions, a locator correction on D4d, M5p and M8b, and 9 bibliography field corrections). The guru approves it as a table first; agent 5 then applies it with the author's rulings.
+- **Agent-held rows (71):** recipes for derived values, the checker mapping fix for the 82 `checker-limit` rows, and re-tests: agent 5 does these here, on held files only, with no web page opened.
+- **Rows with route none (106):** accepted judgements and annotations; nothing to apply.
+- **The 45 paper rows** stay parked until the papers are rebuilt; the list of paper uses per changed citation key is produced for then.
