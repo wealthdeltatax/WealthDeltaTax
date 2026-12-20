@@ -1,0 +1,510 @@
+{
+ "brief": "442c",
+ "rows": 2884,
+ "columns": [
+  "stage",
+  "arm",
+  "context",
+  "sit",
+  "pace_x",
+  "fund_return",
+  "levy",
+  "death_phases",
+  "seed",
+  "paths",
+  "horizon",
+  "window_arm",
+  "breach_any_year_pct",
+  "breach_by_year_100_pct",
+  "never_six_pct",
+  "never_nine_pct",
+  "unpaid_refund_paths_pct",
+  "backstop_paths_pct",
+  "kept_by_success_filter_pct",
+  "combined_funding_met_pct_w1_20",
+  "combined_funding_met_pct_w21_50",
+  "combined_funding_met_pct_w51_100",
+  "combined_funding_met_pct_w101_200",
+  "combined_funding_met_pct_w201_300",
+  "fund_pct_base_p10_y100",
+  "fund_pct_base_p10_y200",
+  "fund_pct_base_p10_y300",
+  "fund_pct_base_p50_y100",
+  "fund_pct_base_p50_y200",
+  "fund_pct_base_p50_y300",
+  "fund_pct_base_p90_y100",
+  "fund_pct_base_p90_y200",
+  "fund_pct_base_p90_y300",
+  "fund_pct_gdp_p10_y100",
+  "fund_pct_gdp_p10_y200",
+  "fund_pct_gdp_p10_y300",
+  "fund_pct_gdp_p50_y100",
+  "fund_pct_gdp_p50_y200",
+  "fund_pct_gdp_p50_y300",
+  "fund_pct_gdp_p90_y100",
+  "fund_pct_gdp_p90_y200",
+  "fund_pct_gdp_p90_y300",
+  "nine_kept_pct_y100",
+  "nine_kept_pct_y200",
+  "nine_kept_pct_y300",
+  "nine_never_pct",
+  "nine_p10",
+  "nine_p50",
+  "nine_p90",
+  "nine_replaced_pct_y100",
+  "nine_replaced_pct_y200",
+  "nine_replaced_pct_y300",
+  "r3_fstar_gdp_p50_peak",
+  "r3_fstar_gdp_p50_y100",
+  "r3_fstar_gdp_p50_y200",
+  "r3_fstar_gdp_p50_y30",
+  "r3_fstar_gdp_p50_y300",
+  "r3_fstar_gdp_p50_y50",
+  "r3_fstar_gdp_p5_peak",
+  "r3_fstar_gdp_p5_y100",
+  "r3_fstar_gdp_p5_y200",
+  "r3_fstar_gdp_p5_y30",
+  "r3_fstar_gdp_p5_y300",
+  "r3_fstar_gdp_p5_y50",
+  "r3_fstar_gdp_p95_peak",
+  "r3_fstar_gdp_p95_y100",
+  "r3_fstar_gdp_p95_y200",
+  "r3_fstar_gdp_p95_y30",
+  "r3_fstar_gdp_p95_y300",
+  "r3_fstar_gdp_p95_y50",
+  "r3_fstar_zero_pct_peak",
+  "r3_fstar_zero_pct_y100",
+  "r3_fstar_zero_pct_y200",
+  "r3_fstar_zero_pct_y30",
+  "r3_fstar_zero_pct_y300",
+  "r3_fstar_zero_pct_y50",
+  "r3_fund_gdp_p50_peak",
+  "r3_fund_gdp_p50_y100",
+  "r3_fund_gdp_p50_y200",
+  "r3_fund_gdp_p50_y30",
+  "r3_fund_gdp_p50_y300",
+  "r3_fund_gdp_p50_y50",
+  "r3_fund_gdp_p5_peak",
+  "r3_fund_gdp_p5_y100",
+  "r3_fund_gdp_p5_y200",
+  "r3_fund_gdp_p5_y30",
+  "r3_fund_gdp_p5_y300",
+  "r3_fund_gdp_p5_y50",
+  "r3_fund_gdp_p95_peak",
+  "r3_fund_gdp_p95_y100",
+  "r3_fund_gdp_p95_y200",
+  "r3_fund_gdp_p95_y30",
+  "r3_fund_gdp_p95_y300",
+  "r3_fund_gdp_p95_y50",
+  "r3_gt_1.5xFstar_pct_peak",
+  "r3_gt_1.5xFstar_pct_y100",
+  "r3_gt_1.5xFstar_pct_y200",
+  "r3_gt_1.5xFstar_pct_y30",
+  "r3_gt_1.5xFstar_pct_y300",
+  "r3_gt_1.5xFstar_pct_y50",
+  "r3_gt_100pctgdp_pct_peak",
+  "r3_gt_100pctgdp_pct_y100",
+  "r3_gt_100pctgdp_pct_y200",
+  "r3_gt_100pctgdp_pct_y30",
+  "r3_gt_100pctgdp_pct_y300",
+  "r3_gt_100pctgdp_pct_y50",
+  "r3_gt_1xFstar_pct_peak",
+  "r3_gt_1xFstar_pct_y100",
+  "r3_gt_1xFstar_pct_y200",
+  "r3_gt_1xFstar_pct_y30",
+  "r3_gt_1xFstar_pct_y300",
+  "r3_gt_1xFstar_pct_y50",
+  "r3_gt_200pctgdp_pct_peak",
+  "r3_gt_200pctgdp_pct_y100",
+  "r3_gt_200pctgdp_pct_y200",
+  "r3_gt_200pctgdp_pct_y30",
+  "r3_gt_200pctgdp_pct_y300",
+  "r3_gt_200pctgdp_pct_y50",
+  "r3_gt_2xFstar_pct_peak",
+  "r3_gt_2xFstar_pct_y100",
+  "r3_gt_2xFstar_pct_y200",
+  "r3_gt_2xFstar_pct_y30",
+  "r3_gt_2xFstar_pct_y300",
+  "r3_gt_2xFstar_pct_y50",
+  "r3_gt_300pctgdp_pct_peak",
+  "r3_gt_300pctgdp_pct_y100",
+  "r3_gt_300pctgdp_pct_y200",
+  "r3_gt_300pctgdp_pct_y30",
+  "r3_gt_300pctgdp_pct_y300",
+  "r3_gt_300pctgdp_pct_y50",
+  "r3_gt_3xFstar_pct_peak",
+  "r3_gt_3xFstar_pct_y100",
+  "r3_gt_3xFstar_pct_y200",
+  "r3_gt_3xFstar_pct_y30",
+  "r3_gt_3xFstar_pct_y300",
+  "r3_gt_3xFstar_pct_y50",
+  "r3_gt_500pctgdp_pct_peak",
+  "r3_gt_500pctgdp_pct_y100",
+  "r3_gt_500pctgdp_pct_y200",
+  "r3_gt_500pctgdp_pct_y30",
+  "r3_gt_500pctgdp_pct_y300",
+  "r3_gt_500pctgdp_pct_y50",
+  "r3_mult_p50_peak",
+  "r3_mult_p50_y100",
+  "r3_mult_p50_y200",
+  "r3_mult_p50_y30",
+  "r3_mult_p50_y300",
+  "r3_mult_p50_y50",
+  "r3_mult_p5_peak",
+  "r3_mult_p5_y100",
+  "r3_mult_p5_y200",
+  "r3_mult_p5_y30",
+  "r3_mult_p5_y300",
+  "r3_mult_p5_y50",
+  "r3_mult_p95_peak",
+  "r3_mult_p95_y100",
+  "r3_mult_p95_y200",
+  "r3_mult_p95_y30",
+  "r3_mult_p95_y300",
+  "r3_mult_p95_y50",
+  "r3_peak_year_p50",
+  "six_from_start_p50",
+  "six_kept_pct_y100",
+  "six_kept_pct_y200",
+  "six_kept_pct_y300",
+  "six_never_pct",
+  "six_p10",
+  "six_p50",
+  "six_p90",
+  "six_replaced_pct_y100",
+  "six_replaced_pct_y200",
+  "six_replaced_pct_y300",
+  "paired_run10",
+  "run10_fail_pct",
+  "change_fail_pct",
+  "run10_fail100_pct",
+  "change_fail100_pct",
+  "run10_six_never_pct",
+  "change_six_never_pct",
+  "run10_nine_never_pct",
+  "change_nine_never_pct",
+  "run10_unpaid_refund_paths_pct",
+  "change_unpaid_refund_paths_pct",
+  "run10_fund_pct_gdp_p50_y100",
+  "change_fund_pct_gdp_p50_y100",
+  "run10_fund_pct_gdp_p50_y300",
+  "change_fund_pct_gdp_p50_y300",
+  "run10_six_p50",
+  "change_six_p50",
+  "run10_nine_p50",
+  "change_nine_p50",
+  "run10_L100_p50",
+  "change_L100_p50",
+  "D_y100",
+  "D_y200",
+  "D_y300",
+  "L_y100",
+  "L_y200",
+  "L_y300",
+  "S_y100",
+  "S_y30",
+  "T_y100",
+  "T_y200",
+  "T_y300",
+  "open_y100",
+  "open_y300",
+  "owed_pct_y10",
+  "owed_pct_y100",
+  "owed_pct_y30",
+  "prem_in_100",
+  "prem_out_100",
+  "pv100_s0",
+  "pv100_s1",
+  "pv100_s2",
+  "pv100_s3.5",
+  "pv100_s4.74",
+  "pv300_s0",
+  "pv300_s1",
+  "pv300_s2",
+  "pv300_s3.5",
+  "pv300_s4.74",
+  "pvo100_s0",
+  "pvo100_s1",
+  "pvo100_s2",
+  "pvo100_s3.5",
+  "pvo100_s4.74",
+  "pvo300_s0",
+  "pvo300_s1",
+  "pvo300_s2",
+  "pvo300_s3.5",
+  "pvo300_s4.74",
+  "ref_pct_y1_30",
+  "ref_pct_y31_100",
+  "ref_peak_p95",
+  "tax_pct_y1_30",
+  "tax_pct_y31_100"
+ ],
+ "axes": [
+  {
+   "name": "stage",
+   "label": "stage of run 11",
+   "unit": "",
+   "kind": "category"
+  },
+  {
+   "name": "arm",
+   "label": "arm",
+   "unit": "",
+   "kind": "category"
+  },
+  {
+   "name": "sit",
+   "label": "situation (a, b: never pooled)",
+   "unit": "",
+   "kind": "category"
+  },
+  {
+   "name": "pace_x",
+   "label": "pace x: share of the nine retired a year",
+   "unit": "% a year",
+   "kind": "ordered"
+  },
+  {
+   "name": "fund_return",
+   "label": "the fund's mean real return",
+   "unit": "% a year",
+   "kind": "ordered"
+  },
+  {
+   "name": "levy",
+   "label": "tranche levy",
+   "unit": "",
+   "kind": "category"
+  },
+  {
+   "name": "death_phases",
+   "label": "death phases of the household arm (10 is the base)",
+   "unit": "count",
+   "kind": "ordered"
+  },
+  {
+   "name": "seed",
+   "label": "seed of the path draw",
+   "unit": "",
+   "kind": "id"
+  },
+  {
+   "name": "window_arm",
+   "label": "assessment-window arm (446c), empty = none",
+   "unit": "",
+   "kind": "category"
+  }
+ ],
+ "outcome_columns": [
+  "fail_pct",
+  "fail100_pct",
+  "six_never_pct",
+  "nine_never_pct",
+  "unpaid_refund_paths_pct",
+  "fund_pct_gdp_p50_y100",
+  "fund_pct_gdp_p50_y300",
+  "six_p50",
+  "nine_p50",
+  "L100_p50"
+ ],
+ "flags": {
+  "breach_any_year_pct": {
+   "source": "fail_pct",
+   "definition": "a percentage of the cell-seed's paths; one column per condition, never one success field"
+  },
+  "breach_by_year_100_pct": {
+   "source": "fail100_pct",
+   "definition": "a percentage of the cell-seed's paths; one column per condition, never one success field"
+  },
+  "never_six_pct": {
+   "source": "six_never_pct",
+   "definition": "a percentage of the cell-seed's paths; one column per condition, never one success field"
+  },
+  "never_nine_pct": {
+   "source": "nine_never_pct",
+   "definition": "a percentage of the cell-seed's paths; one column per condition, never one success field"
+  },
+  "unpaid_refund_paths_pct": {
+   "source": "unpaid_refund_paths_pct",
+   "definition": "a percentage of the cell-seed's paths; one column per condition, never one success field"
+  },
+  "backstop_paths_pct": {
+   "source": "backstop_paths_pct",
+   "definition": "a percentage of the cell-seed's paths; one column per condition, never one success field"
+  },
+  "kept_by_success_filter_pct": {
+   "source": "kept_pct",
+   "definition": "a percentage of the cell-seed's paths; one column per condition, never one success field"
+  },
+  "combined_funding_met_pct_w1_20": {
+   "source": "cf_p1_ok_pct_w1_20",
+   "definition": "a percentage of the cell-seed's paths; one column per condition, never one success field"
+  },
+  "combined_funding_met_pct_w21_50": {
+   "source": "cf_p1_ok_pct_w21_50",
+   "definition": "a percentage of the cell-seed's paths; one column per condition, never one success field"
+  },
+  "combined_funding_met_pct_w51_100": {
+   "source": "cf_p1_ok_pct_w51_100",
+   "definition": "a percentage of the cell-seed's paths; one column per condition, never one success field"
+  },
+  "combined_funding_met_pct_w101_200": {
+   "source": "cf_p1_ok_pct_w101_200",
+   "definition": "a percentage of the cell-seed's paths; one column per condition, never one success field"
+  },
+  "combined_funding_met_pct_w201_300": {
+   "source": "cf_p1_ok_pct_w201_300",
+   "definition": "a percentage of the cell-seed's paths; one column per condition, never one success field"
+  }
+ },
+ "success_filter_of_R1": "nine complete (finite time) and combined funding met in every 20-to-100-year window that fits (p1) and no unpaid refund on the path; the share of paths kept is `kept_by_success_filter_pct`",
+ "fund_size_R3": "r3_*: the fund (% of GDP) and F* (% of GDP, 436c identity max(D - (M1a + M1b), 0) / max(rg - 0.002, RG_MIN)) at years 30, 50, 100, 200, 300 and the peak: p5, p50, p95; the multiple fund / F*; the share of paths above 1, 1.5, 2, 3 times F* and above 100, 200, 300, 500% of GDP; no threshold is part of any flag",
+ "paired": "run10_* and change_* come from results/run10/rows_coarse.csv.gz and rows_p2.csv by the key (arm, sit, x, levy, seed, a, n, W, R, z, gross, req, rows, coupled, thr, p2_f, p2_year, ctl_lag); windows and phase arms have no run 10 pair (labelled arms)",
+ "horizons": {
+  "years": 300,
+  "fund_years": [
+   30,
+   50,
+   100,
+   200,
+   300,
+   "peak"
+  ],
+  "breach_by_year_100_beside_any_year": true
+ },
+ "seeds_per_arm": {
+  "G": [
+   20261118
+  ],
+  "U": [
+   20261118,
+   20261125,
+   20261201
+  ],
+  "W": [
+   20261118,
+   20261125,
+   20261201
+  ],
+  "L": [
+   20261118,
+   20261125,
+   20261201
+  ],
+  "T": [
+   20261118,
+   20261125,
+   20261201
+  ],
+  "R": [
+   20261118,
+   20261125,
+   20261201
+  ],
+  "K": [
+   20261118,
+   20261125,
+   20261201
+  ],
+  "Z": [
+   20261118,
+   20261125,
+   20261201
+  ],
+  "P1": [
+   20261118,
+   20261125
+  ],
+  "C": [
+   20261118,
+   20261125,
+   20261201
+  ],
+  "P2": [
+   20261118,
+   20261125,
+   20261201
+  ],
+  "n1-sync-overlay": [
+   20261118,
+   20261125,
+   20261201
+  ],
+  "n2-sync-overlay": [
+   20261118,
+   20261125,
+   20261201
+  ],
+  "n3-sync-overlay": [
+   20261118,
+   20261125,
+   20261201
+  ],
+  "n7-sync-overlay": [
+   20261118,
+   20261125,
+   20261201
+  ],
+  "even-stagger-overlay": [
+   20261118,
+   20261125,
+   20261201
+  ],
+  "short-stagger-overlay": [
+   20261118,
+   20261125,
+   20261201
+  ],
+  "n3-sync-overlay-d2-f0.5": [
+   20261118,
+   20261125,
+   20261201
+  ],
+  "n5-sync-overlay-d2-f0.5": [
+   20261118,
+   20261125,
+   20261201
+  ],
+  "even-stagger-overlay-d2-f0.5": [
+   20261118,
+   20261125,
+   20261201
+  ],
+  "n5-sync-overlay": [
+   20261118,
+   20261125,
+   20261201
+  ],
+  "long-stagger-overlay": [
+   20261118,
+   20261125,
+   20261201
+  ],
+  "long-stagger-overlay-d2-f0.5": [
+   20261118,
+   20261125,
+   20261201
+  ]
+ },
+ "npz_keys": {
+  "six": "time to six complete (float32, P)",
+  "nine": "time to nine complete (P)",
+  "fund_pct_gdp": "fund % GDP at years 100, 200, 300 (3, P)",
+  "phi_six": "phi of the six at 100, 200, 300",
+  "phi_nine": "phi of the nine at 100, 200, 300",
+  "unmet_max": "largest unmet refund % GDP (P)",
+  "start_year": "start year (P)",
+  "phi_taxes": "each tax phi at 100, 200, 300",
+  "level": "council level at years 50, 100, 200, 300",
+  "changes": "council changes (P)",
+  "years_at": "years at each level",
+  "r3_fund": "fund % GDP at 30, 50, 100, 200, 300 and peak (6, P)",
+  "r3_fstar": "F* % GDP at the same (6, P)",
+  "r3_labels": "labels of the six",
+  "flag_cf_ok": "combined funding met on every window (P, bool)",
+  "flag_no_shortfall": "no unpaid refund (P, bool)",
+  "flag_nine_done": "the nine completes (P, bool)"
+ },
+ "failed_cells": [],
+ "statement": "Regions outside the grid are unknown, not failed. The grid is the cells listed here; a cell absent from the export was not run."
+}
