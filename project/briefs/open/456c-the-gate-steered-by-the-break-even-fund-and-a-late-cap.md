@@ -1,8 +1,8 @@
 # 456: The gate steered by the break-even fund, and a late cap (follow-up to 450c)
 
-- **Status:** hold; assigned to agent 4 (the guru's choice 2026-12-20, the author may swap); starts when 450c merges (PR 267)
+- **Status:** underway; assigned to agent 4 (the guru's choice 2026-12-20, the author may swap); 450c merged (PR 267); S1 design PR 268 in review
 - **Agent:** 4
-- **Needs:** 450c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-20
@@ -32,3 +32,12 @@ A cap that follows the retired gap (450c: dropped); a calibrated p from the join
 
 ## Done when
 S1 says whether G1 is new; if it is, the study and the verdict are written, with the failure rate that remains stated; the verdict says whether to carry an arm in run 11.
+
+## Added 2026-12-20 (OA-20261220-06, the gate note)
+S4 also reports, for every late-cap arm: (a) after the nine are done the fund may still carry a positive break-even requirement (recurring net receipts can stay below the retired-tax commitment), so the cap keeps the floor plus its margin; (b) whether the cap causes a later gate reinstatement or a renewed shortfall (a breach or Treasury draw after the cap started). Never describe completion of the nine as proof that the rest of the fund is surplus.
+
+## Guru rulings on the reference-cell report (2026-12-20)
+1. **No S + L variant of G1 (no `gate_fund` value).** G1 with S + L is 1.05 to 1.10 times the gate's own envelope, so it is the gate again with a different cover; the cover 1.33 arm already shows it converging on g0 (1.0 year behind). The probe's explanation (the L-only envelope is below the gate's at years 5 to 20 because S, the refund reserve, is 24 to 131% of GDP there and L is 0 to 105) goes into the report as the cause, labelled "not tested as an arm". The reading of G1 is: break-even steering does not beat the plain gate; the gate stays.
+2. **The late cap is not dismissed on the year-300 breach alone.** The author may use a year-100 criterion and drop an unrealistic fund size at 100 or 300 as a failure condition (442c R3), and g2 breaches 0.6 to 0.9% by year 100 against 34 to 37% by year 300. So the report must show every arm at **both horizons**: breach by year 100 and by 300; fund as a share of GDP and as a multiple of F* at years 30, 50, 100, 200, 300 (median, 5th, 95th percentile, and the share of paths above 1, 2, 3 times F*); years of release and the amount released by year 100; the reversal year. Do not describe the year-300 failure as the verdict until the year-100 table is beside it.
+3. **Run the late cap in the 18 cells, not only the reference cell,** at margins 0.5 and 1.0 on g0 (G2) only (G3 on g1 is dominated: slower on the nine for the same cap). A second `[cells]` dispatch after run 50614039738 is read: arms uncapped, g0, g1_c133 (already running), then g2 at 0.5 and 1.0. If the reference-cell pattern holds in all 18 cells (year-100 breach at most 1%, year-300 breach about a third), the verdict says so in those words and the author decides the horizon. No guarded or smoothed cap variant now: a release rule that spends a share of the excess per year (the endowment-smoothing form in OA-20261220-07) and a stop on breach is named in the verdict as the next study if the author wants a year-300 answer, not built here.
+4. **Everything else as planned:** one PR at the end; the timing-check at the end of S4; the S4 verdict also carries the 456c additions above (floor plus margin after the nine; later reinstatements or shortfall).

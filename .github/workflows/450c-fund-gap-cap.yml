@@ -1,0 +1,54 @@
+# 450c S3: the fund cap that follows the residual gap (results/450c-fund-gap-cap/). A study run, not a check: [dry] in the head commit message of a push to the branch runs the smoke size only; [run] runs it and then, if it passes, the four parts and the merge. Or dispatch.
+name: 450c fund gap cap
+run-name: 450c ${{ inputs.by || 'code' }} fund gap cap ${{ (inputs.smoke || contains(github.event.head_commit.message, '[dry]')) && 'dry' || 'run' }}
+on:
+  push:
+    branches: ['code/450*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      smoke: {description: 'Smoke size only (the dry run)', type: boolean, default: false}
+concurrency:
+  group: study-450c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') || contains(github.event.head_commit.message, '[dry]') }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  dry:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[dry]') || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 450c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/450c-fund-gap-cap/run.py --smoke --workers {nproc} --out out
+      tables: results/450c-fund-gap-cap/tables.py out
+      out_dir: out
+      artifact: fund-gap-cap-dry
+      timeout: 60
+      print: runs.csv
+  part:
+    needs: dry
+    if: (github.event_name == 'workflow_dispatch' && !inputs.smoke) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[run]'))
+    strategy:
+      fail-fast: false
+      matrix: {part: [0, 1, 2, 3]}
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 450c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/450c-fund-gap-cap/run.py --parts 4 --part ${{ matrix.part }} --workers {nproc} --out out
+      out_dir: out
+      artifact: fund-gap-cap-part-${{ matrix.part }}
+      timeout: 300
+  merge:
+    needs: part
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 450c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/450c-fund-gap-cap/run.py --merge fetched --out out
+      tables: results/450c-fund-gap-cap/tables.py out
+      out_dir: out
+      artifact: fund-gap-cap-results
+      fetch_pattern: fund-gap-cap-part-*
+      timeout: 30
+      print: meta.json runs.csv cells.csv
+      print_max_kb: 4000

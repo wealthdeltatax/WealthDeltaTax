@@ -25,12 +25,12 @@ from types import SimpleNamespace
 
 from model_v3.core.asset_base import return_size_setting   # 420c: the settings moved with their hooks; re-exported for the callers
 from model_v3.core.effects import paydown_setting
-from model_v3.core import architecture as ar, asset_base as ab, effects as eff, flow_rule as fr, fund_design as fd, fund_size as fz, levy as lv, replacement as rp
+from model_v3.core import architecture as ar, asset_base as ab, effects as eff, flow_rule as fr, fund_design as fd, fund_gap as fg, fund_size as fz, levy as lv, replacement as rp
 
 EXTRA = dict(n=0.0, o=0.0, cap=True)      # n: years of (D + Delta) in L*; n = 0 is the plain 3 A comparator. o: running cost, basis points of fund assets a year (219c). cap: the cap binds.
 TOL = 1e-9
 USES = ('replace', 'rebate', 'replace_safe')   # 336c: the lever `cap_release`; 361c: replace_safe
-ORDER = ('couple', 'return_size', 'paydown', 'fund_size', 'fund_cap')   # 420c: the hooks' order, the model's: the first three open the year (levy, return, paydown), the last two release L above the cap (426c: the size rule sets the cap, then the cap releases); a new lever adds its line in `year_hooks` and here
+ORDER = ('couple', 'return_size', 'paydown', 'fund_size', 'fund_gap', 'fund_cap')   # 420c: the hooks' order, the model's: the first three open the year (levy, return, paydown), the last two release L above the cap (426c, 450c: the size rule or the gap rule sets the cap, then the cap releases); a new lever adds its line in `year_hooks` and here
 EVENTS = ('s_zero_after_refunds', 'l_backstop', 'l_tops_s', 's_below', 'l_below', 'refund_unpaid', 'cost_unpaid', 'political', 'gov_claim')
 
 
@@ -70,9 +70,10 @@ def cap_setting(levers):
     if g != 'off' and c != 'off':
         raise ValueError('fund_cap and fund_cap_gdp are two forms of one cap: set one of them')
     z = fz.setting(levers)                                                            # 426c: fund_size_rule, a third form of the cap: the ceiling is the target T less S (core/fund_size.py)
-    if z and (g != 'off' or c != 'off'):
-        raise ValueError('fund_size_rule, fund_cap and fund_cap_gdp are forms of one cap: set one of them')
-    return dict(multiple=1.0, use=u, size=z) if z else dict(multiple=float(g), use=u, gdp=True) if g != 'off' else None if c == 'off' else dict(multiple=float(c), use=u)
+    q = fg.setting(levers)                                                            # 450c: fund_cap_gap, a fourth form: the ceiling is (1 + margin) F* less S (core/fund_gap.py)
+    if (z or q) and (g != 'off' or c != 'off' or (z and q)):
+        raise ValueError('fund_cap_gap, fund_size_rule, fund_cap and fund_cap_gdp are forms of one cap: set one of them')
+    return dict(multiple=1.0, use=u, gap=q) if q else dict(multiple=1.0, use=u, size=z) if z else dict(multiple=float(g), use=u, gdp=True) if g != 'off' else None if c == 'off' else dict(multiple=float(c), use=u)
 
 
 def unit_setting(levers):
@@ -134,7 +135,7 @@ def attach(kw, rg):
 
 def year_hooks(cpl, own_A, d, lb, rsz, pdn, fcap, r, ref, gdp, T, P):
     """420c: the lever hooks in ORDER, each `(t, y) -> dict` of what it changes in the year's state `y` (none for a lever that is off); `.at` is 'open' or 'release'."""
-    return [h for h in (lv.couple_hook(cpl, own_A, d, lb, fd.reserve_unit, P), ab.hook(rsz, r, gdp, T, P), eff.paydown_hook(pdn, gdp, T, P), fz.hook(fcap, r, ref, gdp, T, P), rp.cap_hook(fcap, T, P)) if h]
+    return [h for h in (lv.couple_hook(cpl, own_A, d, lb, fd.reserve_unit, P), ab.hook(rsz, r, gdp, T, P), eff.paydown_hook(pdn, gdp, T, P), fz.hook(fcap, r, ref, gdp, T, P), fg.hook(fcap, r, gdp, T, P), rp.cap_hook(fcap, T, P)) if h]
 
 
 def run_hooks(hooks, at, t, y):
@@ -199,7 +200,7 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         raise ValueError('fund_cap_gdp needs gdp')
     Uc, fl = 0.0, ({k: z() for k in ('flow_unmet', 'flow_carry', 'flow_room')} if flow else None)   # 396c: the refused part carried to next year's target; the year's records
     ax = ar.Waterfall(cfg['arch'], r, ref, gdp, o) if (cfg or {}).get('arch') else None   # 431c: None (off): ring-fence, gate, recovery rule
-    y = SimpleNamespace(rec=rec, ref=ref, A=A, st=st, lA=lA, rc=rc, rs=rs, gdp=gdp, council=hook)                  # 420c: the year's state the hooks read and change
+    y = SimpleNamespace(rec=rec, ref=ref, A=A, st=st, lA=lA, rc=rc, rs=rs, gdp=gdp, council=hook, o=o)                  # 420c: the year's state the hooks read and change
     hooks = year_hooks(cpl, own_A, d, lb, rsz, pdn, fcap, r, ref, gdp, T, P)
     for t in range(T):
         y.S, y.L, y.earned, y.saved = S, L, r[t], 0.0

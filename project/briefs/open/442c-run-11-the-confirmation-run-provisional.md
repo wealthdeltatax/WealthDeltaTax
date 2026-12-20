@@ -1,8 +1,8 @@
 # 442: Run 11 (provisional): the confirmation run
 
-- **Status:** hold; assigned to agent 6 (author, 2026-12-18); starts when 450c is merged (author, 2026-12-20: run 11 does not wait for the source work; conformed sources are run 12, brief 461c); provisional; run 10 merged (PR 251); the audits 417c and 418c follow it as a separate validation
+- **Status:** ready; assigned to agent 6 (author, 2026-12-18); starts now, 450c merged (author, 2026-12-20: run 11 does not wait for the source work; conformed sources are run 12, brief 461c); provisional; run 10 merged (PR 251); the audits 417c and 418c follow it as a separate validation
 - **Agent:** 6
-- **Needs:** 450c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-18
@@ -62,3 +62,12 @@ New levers; a new schedule; the chamber measures (434c S5b); political and pract
 
 ## Start rule (author, 2026-12-20)
 Run 11 uses the inputs as they stand with the source ledger's current counts, printed in the report (item 12). It does **not** wait for the 454r to 460r rulings or any further source checking. The run that uses conformed sources is **run 12** (461c, held). Anything a ruling later changes is carried to run 12, not into run 11.
+
+## Fund size as a possible failure condition (author, 2026-12-20)
+The author may drop an unrealistic fund size at year 100 or 300 as a failure condition, depending on 456c. Run 11 does not wait for that; it makes the decision possible afterwards:
+- **R3, per-path fund size recorded.** The R2 export carries, for every cell-seed (path-level where the arrays allow it, else the 5th, 50th, 95th percentile and the share of paths above each threshold), the fund as a share of GDP and as a multiple of the break-even fund F* at years 30, 50, 100, 200 and 300, and the peak. A fund-size flag is **not** part of the success definition: the exact flags stay as they are, and the report adds a table of the share of paths above 1, 1.5, 2 and 3 times F* and above 100%, 200%, 300%, 500% of GDP at years 100 and 300 (a range, no threshold chosen by the model). Any failure threshold is then applied to the export without a rerun.
+- **What 442c does not include because of 446c and 456c:** the windows (446c) stay out of the base; a labelled arm only if 446c has merged before S2 closes and the author says so. 456c's gate and late cap are arms only if 456c's S4 has reported before S2 closes; otherwise they go to run 12 (461c).
+- **A rerun is needed only if** 456c's rule becomes the base rule (the gate or cap changes the dynamics of every cell); that is run 12, not a rerun of 11.
+
+## R4: the death calendar as a labelled arm (guru, 2026-12-20, from 446c report 5b)
+In real life people die at random, and the model's ten death phases put every death in a year divisible by 3. 441c found the headline's breach stable at 10, 15 and 30 phases, but 446c's cell (pace x34, proactive council, fund return 3.5) shows A0's own breach at 3.5 falling from 2.33% (situation b) and 1.73% (a) at 10 phases to 0.17% and 0.07% at 15 phases. The breach levels at the lower fund return, and so the claim that 4.74 and above holds, may be calendar-sensitive. So run 11 carries a **labelled arm at 15 phases** (`switches.N_PHASE` 15: 15 and 30 agree to seed noise and 15 costs half; 6 GB a run, two workers) on the headline arms across the fund returns 3.5, 4.74 and 5.5 and both situations, beside the base at 10 phases, which stays run 10's (comparability). The report gives breach, the never-nine share and the fund-size table (R3) at 10 and at 15 side by side, and says whether the 4.74 threshold moves. Whether the model of record moves to 15 or 30 phases is the author's call after this arm (and the model-of-record freeze, 438c, records it). Cost: about 1.5 times the grid for the arms it covers; S1 prices it and says if it must be cut to a subset.
