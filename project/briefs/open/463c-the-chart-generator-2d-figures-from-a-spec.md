@@ -2,7 +2,7 @@
 
 - **Status:** hold; agent 4 (author, 2026-12-20); waits for its Needs
 - **Agent:** 4
-- **Needs:** 451c, 466c
+- **Needs:** 451c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-20

@@ -264,7 +264,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "466c (Run 11, the chart series and the cumulativ…), then 472c" },
+    { id: "2", name: "Agent 2", note: "472c (Run 11, the cumulative burden statistic)" },
     { id: "3", name: "Agent 3", note: "417c (The spirit of the WDT in the author's plai…)" },
     { id: "4", name: "Agent 4", note: "463c (The chart generator), then 464c" },
     { id: "5", name: "Agent 5", note: "460r (Source confirmation, the remainder), then 461c" },
@@ -284,9 +284,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "457r", lane: "E", at: 0, len: 1, st: "ready", t: "Source confirmation, the remainder: the files only the author can supply", needs: [], why: "", files: "" },
     { id: "460r", lane: "5", at: 0, len: 2, st: "ready", t: "Source confirmation, the remainder: applying the rulings", needs: [], why: "Make every change the rulings call for, through the project workflow, and report the exact result for review.", files: "" },
     { id: "461c", lane: "5", at: 0, len: 2, st: "hold", t: "Run 12: the conformed-sources run", needs: [{ id: "451c" }, { id: "460r" }], why: "Repeat run 11 with every input the author's rulings changed (vintages, definitions, corrected figures, a source swapped) applied, and print run 11 against run 12 with an attribution per input.", files: "" },
-    { id: "463c", lane: "4", at: 0, len: 3, st: "hold", t: "The chart generator: 2D figures from a spec", needs: [{ id: "451c" }, { id: "466c" }], why: "Every figure the papers need is produced by a command from a short **chart spec** and a data table, never drawn by hand.", files: "" },
+    { id: "463c", lane: "4", at: 0, len: 3, st: "hold", t: "The chart generator: 2D figures from a spec", needs: [{ id: "451c" }], why: "Every figure the papers need is produced by a command from a short **chart spec** and a data table, never drawn by hand.", files: "" },
     { id: "464c", lane: "4", at: 0, len: 3, st: "hold", t: "The 3D explorer: the extent of the WDT", needs: [{ id: "463c" }], why: "An interactive 3D chart of the space the WDT works in: where the promise holds, where it fails, how far the design reaches.", files: "" },
-    { id: "466c", lane: "2", at: 0, len: 1, st: "ready", t: "Run 11, the chart series and the cumulative burden statistic", needs: [], why: "1.", files: "" },
     { id: "467c", lane: "G", at: 0, len: 2, st: "hold", t: "The brief audit, part A: briefs 001-099 against the code", needs: [], why: "Part A of the 418c brief audit: for each of the 98 briefs numbered 001-099 compare what was instructed, what was reported done, and what the code at main contains, and write one row per instruction.", files: "" },
     { id: "468c", lane: "G", at: 0, len: 2, st: "hold", t: "The brief audit, part B: briefs 100-199 against the code", needs: [], why: "Part B of the 418c brief audit: for each of the 91 briefs numbered 100-199 compare what was instructed, what was reported done, and what the code at main contains, and write one row per instruction.", files: "" },
     { id: "469c", lane: "G", at: 0, len: 2, st: "hold", t: "The brief audit, part C: briefs 200-299 against the code", needs: [], why: "Part C of the 418c brief audit: for each of the 98 briefs numbered 200-299 compare what was instructed, what was reported done, and what the code at main contains, and write one row per instruction.", files: "" },

@@ -1,6 +1,6 @@
 # 466c: Run 11, the chart series and the cumulative burden statistic
 
-- **Status:** ready; agent 2 (author, 2026-12-20), Manual mode
+- **Status:** done; PR 274 merged and retired 2026-12-21; the series (38.6 MB, sha256 fc3219b2...05af) committed at results/442c-run11/export/series.csv.gz; item 3 moved to 472c
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1
