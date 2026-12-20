@@ -51,6 +51,7 @@ from model_v3.core import schedule as sc
 from model_v3.core import support as U
 from model_v3.core import threshold as ths
 from model_v3.core import waterfall as wf
+from model_v3.core import window as wn
 from model_v3.runner import arm as ab
 from model_v3.runner import flow_switches as fsw
 from model_v3.runner import fund_switches as fs
@@ -111,6 +112,7 @@ class Ctx:
     runit: object = None                # waterfall.unit_setting(levers) (320c): None, A from the receipts | the percent of GDP A is tied to
     scope: str = 'six'                  # incidence_scope(levers) (354c): the lever `incidence_scope`, 'six' (default, as before) or 'nine' (the three phase-two taxes join the non-payer saving, rescaled to the household bill: needs the replacement rule)
     thr: object = None                  # threshold.setting (298c): None, a fixed threshold
+    window: object = None               # window.setting(levers) (446c): None (off) | dict(mix, shares, stagger, base, rd, phi1, select): each line's cash is its window's settlement
     years: int = 100                    # horizon(levers) (295c): the years level 1 and level 2 draw, 100 to 300
 
 
@@ -159,6 +161,7 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
                runit=wf.unit_setting(levers),
                scope=incidence_scope(levers),
                thr=ths.setting(levers),
+               window=wn.setting(levers),
                years=horizon(levers),
                )
 
@@ -374,8 +377,10 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None):
     fl = None if tap else bd.line_flows(b, rate, gh, gdp_g, c, hook=ar.make(), **lam)
     if ctx.declare and not tap:
         raise RunnerError('declaration needs the household arm')
+    if ctx.window and tap is None:
+        raise RunnerError('assessment_window needs the household arm: the legacy arm takes its receipts from line_flows')
     if tap or full or ctx.promise:
-        run, fl = rv.run_lines(b, rate, gh, gdp_g, c, hook=ar.make(), tap=tap, declare=ctx.declare, **lam, **({'claim_phi': ctx.promise['fall']} if ctx.promise else {})), (tap.flows() if tap else fl)    # (the right side reads the tap after the walk)
+        run, fl = rv.run_lines(b, rate, gh, gdp_g, c, hook=ar.make(), tap=tap, declare=ctx.declare, window=ctx.window, **lam, **({'claim_phi': ctx.promise['fall']} if ctx.promise else {})), (tap.flows() if tap else fl)    # (the right side reads the tap after the walk)
     else:
         net, z = np.einsum('tnp,n->tp', fl['net'], fl['wt']) * fl['adults_k'], np.zeros((T, P))
         run = dict(tax=net, refund=z, death_tax=z, heir=z, death_B=z, death_D=z, payers=z, entries=z, exits=z, fall_through=z, gdp_index=np.cumprod(1.0 + gdp_g, axis=0), adults_k=fl['adults_k'])

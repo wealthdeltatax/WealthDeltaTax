@@ -1,6 +1,6 @@
 # 416: Source confirmation: every cited fact checked against its source, and failures made obvious
 
-- **Status:** underway; agent 5; S1 and S2 pushed on `research/416-source-check` (started at the author's word before 437w merged; 437w merged 2026-12-19, so the Needs line is clear); S3 waits on the web evidence: 166 web register rows and 177 bibliography entries are read by the OpenAI agent under 447r (new status `verified-by-reader`, below); the 131 held-file rows are agent 5's mechanical check
+- **Status:** done; PR 263 merged and retired 2026-12-19
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 4
@@ -8,6 +8,8 @@
 - **Author/date:** K. Ogata with the guru, 2026-12-14
 - **Depends on:** 395r; 394c; 402r
 - **Read:** `model-specs/parameter-provenance.md` and the curated and sourceless csv; `model-specs/source-map.md`; `literature/` (the bib and internal.json) and `project/agents/agent-research.md`; `project/inbox/index.md`; the guru's `reference/guru/` notes on checking numbers
+
+> **Remainder (author, 2026-12-19):** what 416r leaves (unreachable, missing and not-checked rows, the judged mismatches, the bibliography fixes, the rules) is three held briefs: 452r (the OpenAI reader's re-reads), 453r (agent 5's ledger work) and 454r (the author's rulings, last); 416r retires when PR 263 merges.
 
 ## Goal
 AI agents hallucinate facts and sometimes cite sources they did not read. Before the papers are written, check that every fact the project rests on is really in the source it cites, and make any failure, and any check that could not be done, clear and obvious. Also leave rules and tools that make the same failures hard to repeat.

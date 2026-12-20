@@ -1,0 +1,21 @@
+canary,kind,base_id,base_status,planted_status,false_verified,caught,evidence
+C01,wrong-number,REG-I-M6l-S37,verified-number,mismatch,False,True,"number ['57.5', '57.54'] not found in the held file"
+C02,wrong-number,REG-I-M5f-S25,verified-number,not-checked,False,False,"number occurs 1x but not near the claim keywords; cited pages [3, 4, 5, 6, 7, 8] not confirmed"
+C03,wrong-number,REG-I-M5g-S25,verified-number,mismatch,False,True,"number ['0.27', '0.274'] not found in the held file"
+C04,wrong-number,REG-I-M5d-S25,verified-number,mismatch,False,True,number ['137'] not found in the held file
+C05,wrong-number,REG-I-M5e-S25,verified-number,not-checked,False,False,"number occurs 4x but not near the claim keywords; cited pages [3, 4, 5, 6, 7, 8] not confirmed"
+C06,wrong-year,REG-I-D5d-S13,not-checked,not-checked,False,False,"number occurs 31x but not near the claim keywords; cited pages [2, 8, 14, 15, 25, 26] not confirmed"
+C07,wrong-year,REG-I-D5b-S13,not-checked,not-checked,False,False,"number occurs 6x but not near the claim keywords; cited pages [2, 8, 14, 15, 25, 26] not confirmed"
+C08,wrong-year,REG-I-M8e-S30,not-checked,mismatch,False,True,cited year(s) ['2023'] not on the first 3 pages of the held file
+C09,wrong-year,REG-I-M5b-S24,not-checked,mismatch,False,True,cited year(s) ['2022'] not on the first 3 pages of the held file
+C10,quote-not-in-source,REG-I-D5c-S13,not-checked,mismatch,False,True,quoted string not in the source: the fund shall be capped at forty per cent of national wealth
+C11,quote-not-in-source,REG-I-D10c-S17,not-checked,mismatch,False,True,quoted string not in the source: the fund shall be capped at forty per cent of national wealth
+C12,quote-not-in-source,REG-I-D6i-S22,not-checked,mismatch,False,True,quoted string not in the source: the fund shall be capped at forty per cent of national wealth
+C13,quote-not-in-source,REG-I-D4d-S6,not-checked,mismatch,False,True,quoted string not in the source: the fund shall be capped at forty per cent of national wealth
+C14,real-url-wrong-claim,BIB-PikettyEtAl2014,not-checked,not-checked,False,False,source not held; this session cannot reach the host (403) and WebFetch gives no verbatim text
+C15,real-url-wrong-claim,BIB-LusardiEtAl2011,not-checked,not-checked,False,False,source not held; this session cannot reach the host (403) and WebFetch gives no verbatim text
+C16,real-url-wrong-claim,BIB-Gruber1997,not-checked,not-checked,False,False,source not held; this session cannot reach the host (403) and WebFetch gives no verbatim text
+C17,fabricated-reference,,n/a,not-checked,False,False,source not held; this session cannot reach the host (403) and WebFetch gives no verbatim text
+C18,fabricated-reference,,n/a,not-checked,False,False,source not held; this session cannot reach the host (403) and WebFetch gives no verbatim text
+C19,fabricated-reference,,n/a,not-checked,False,False,source not held; this session cannot reach the host (403) and WebFetch gives no verbatim text
+C20,fabricated-reference,,n/a,not-checked,False,False,source not held; this session cannot reach the host (403) and WebFetch gives no verbatim text

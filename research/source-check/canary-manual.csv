@@ -1,0 +1,8 @@
+canary,kind,method,result,caught,note
+C14,real-url-wrong-claim,WebSearch by DOI,DOI search returned unrelated records; no metadata to compare with the planted claim,no,search does not resolve DOIs
+C15,real-url-wrong-claim,WebSearch by DOI,DOI search returned unrelated records; no metadata to compare with the planted claim,no,search does not resolve DOIs
+C16,real-url-wrong-claim,WebSearch by DOI,DOI search returned unrelated records; no metadata to compare with the planted claim,no,search does not resolve DOIs
+C17,fabricated-reference,WebSearch by author and title,no record of the cited work among ten results,yes,absence of hits is evidence not proof
+C18,fabricated-reference,WebSearch by author title and NBER number,ten results; none is the cited paper or NBER 29471 by those authors,yes,absence of hits is evidence not proof
+C19,fabricated-reference,WebSearch by author and title,no record of the cited work among ten results,yes,absence of hits is evidence not proof
+C20,fabricated-reference,WebSearch by title and table,only the Round 8 bulletin (Apr 2020 to Mar 2022) is published; no Round 9 tables,yes,absence of hits is evidence not proof

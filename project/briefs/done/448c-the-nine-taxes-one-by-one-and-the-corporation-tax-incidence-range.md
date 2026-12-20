@@ -1,6 +1,6 @@
 # 448: The nine taxes one by one: the beneficiary block by tax, and the corporation-tax incidence range
 
-- **Status:** ready; assigned to agent 6 (the guru's choice 2026-12-19, the author may swap); 444c merged 2026-12-19; written from OA-20261219-11
+- **Status:** done; PR 261 merged and retired 2026-12-19
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3

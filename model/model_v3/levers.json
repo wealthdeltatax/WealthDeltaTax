@@ -1,6 +1,8 @@
 {
   "schema": "wdt-levers/1",
   "note": "Levers, not inputs (metrics.md range design). The named schedules S_low, S_central and S_high are computed from this grid by the choice rule, never typed here.",
+  "assessment_window": "off",
+  "assessment_window_note": "Brief 446c, model-specs/assessment-windows.md, core/window.py. off (default: annual assessment, every number as before) or the mix of windows (VAL 3.2): n1, n2, n3, n5, n7 (one length for all), even (a fifth each of 1, 2, 3, 5, 7), short (60% annual), long (60% seven years). A line's cash is its window's settlement; the kernel keeps its annual year. Household arm only. With on, `window_base`, `window_stagger`, `window_deferral` and `window_levy` are needed (no default).",
   "axes": {
     "tau_m": [0.5, 0.7, 0.9],
     "k_ln": [0.5, 1, 2],
@@ -143,6 +145,16 @@
     "note": "Brief 298c, core/threshold.py. fixed (default): W_min(t) is the end threshold times the index, as before. descending: W_min(t) = end threshold x index x phase(t), phase falling from w_start (a multiple of the end threshold) in year 1 to 1 after `years` years, by `shape` (log_linear, slow_early, slow_late). A line enters in the first year its wealth is at or above the threshold, taxed on that year's change at the schedule's rate (no retroactive tax); the schedule's anchor is W_min(t). Set with path, w_start, years, shape. triggered (317c, model-specs/phased-threshold-plan.md): a ladder of `steps` (default 14) from w_start to 1 by `shape`; level k steps to k + 1 only when the share of the six replaced is at least milestone x k / steps, the fund is at least `floor` times its liabilities and `dwell` years have passed; solved as a fixed point (at most `max_passes`, default 40); needs --fund waterfall and a replacement rule. milestone 0 and floor 0 is the staircase calendar. controlled (386c, results/proactive-council-threshold/design.md): the council's second instrument, a two-way control on a ladder of `steps` (default 6) multiples of the end threshold from `w_start` (4) down to `w_low` (0.5), level 0 the highest threshold; `start` (1) the multiple at launch. The level reads only the runway of 364c observed through the year before (the walk comes before the waterfall), `lag` years late, smoothed over `ewma` years: at or under `r_low` (20 years) the threshold falls one step, at or over `r_high` (40) it rises one (`up` false: never), between them it holds; `dwell` years held after a direction change. Solved as a fixed point (at most `max_passes`, default 60). Needs --fund waterfall with the replacement; without council_control the pace is the unreactive rule, with it the pace control reads the same runway. Index (424c, a labelled switch, neither chosen): `index` gdp_pc (default: W_min moves with GDP per head, every default run as before), asset (W_min moves with the lines' mean wealth per adult at the start of the year, over its year-1 value, read before the year's tax; a productivity gain that lifts GDP more than assets does not lift the threshold; the income allowance keeps GDP per head) or none (W_min and the allowance held in pounds). Works under every path above; household arm only. The council, not the model, decides which.",
     "index": "gdp_pc"
   },
+  "window_base": "off",
+  "window_base_note": "overlay: the window settles the sum of the line's yearly payments (timing only, the equivalence claim); delta: the window's net delta at the rate read once, at the window's end (the paper's reading). Needed with assessment_window on.",
+  "window_deferral": "off",
+  "window_deferral_note": "The deferral charge, percent a year real on the line's unpaid net balance, symmetric (a deferred refund grows by it). A number at or above 0, needed with assessment_window on; the premium is not calibrated, the study sweeps 0, 1, 2 (the safe return).",
+  "window_levy": "off",
+  "window_levy_note": "The flexibility levy phi1, percent of a positive settlement per year of window beyond the first (phi(n) = phi1 x (n - 1), phi(1) = 0). A number at or above 0, needed with assessment_window on; the study sweeps 0, 0.25, 0.5.",
+  "window_select": "even",
+  "window_select_note": "even (default): lengths dealt over the lines by the mix. volatile: the lines are annual for 5 years, then the most volatile (the std of delta over wealth) take the longest windows of the mix (adverse selection, a labelled switch).",
+  "window_stagger": "off",
+  "window_stagger_note": "sync: every window starts in year 1 and the windows of one length end together; stagger: the lines of one length are spread evenly over its phases. Needed with assessment_window on.",
   "pack_mappings": {
     "note": "Mappings that core/pack.py leaves to the caller (047c, 048c). x1_pointers and x1_skipped are written by pack/build_gbr.py; parts, groups and x2 are typed here.",
     "x1_pointers": {

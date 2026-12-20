@@ -1,0 +1,14 @@
+row,kind,outcome,detail,date
+REG-I-W4e-SW1,sample,agrees,"WebFetch of the Stanford PDF (first 100,000 of 243,363 characters): main-text footnote 6 gives about 7% (non-entrepreneurs) and about 21% (private business owners) over 2004-2015; Table OA.5 was not in the fetched part",2026-12-20
+REG-I-M6g-S21,sample,agrees,"WebFetch of HMRC IHT commentary: 'at 23% and 18% respectively for estates valued at between £7.5 million and £10 million, and above £10 million'; no single band above £7.5m is printed",2026-12-20
+REG-I-T5a-ST6,sample,agrees,"WebFetch of HMRC CGT commentary: median holding period listed shares 1-2 years, unlisted 2-3, residential 10-15, agricultural/commercial/industrial 15-20 (the reader's quote holds only the first two)",2026-12-20
+REG-I-W9b-SW8,sample,agrees,"WebFetch of the Saez-hosted PDF: 'These elasticities are 0.6 using the bunching-hole method and 2.0 using the convergence method', section 4.1.4, page 17",2026-12-20
+REG-I-D4g-S12,sample,agrees,"WebFetch of the ONS preliminary bulletin: household net worth GBP 10.8 trillion in 2025 (up from 10.7 in 2024); the bulletin prints no ratio to GDP, so the register ratio cannot be compared",2026-12-20
+REG-I-T1d-ST2,sample,agrees,"WebFetch of gov.uk/income-tax-rates: bands, rates and the Personal Allowance only; no combined income tax plus NIC burden for a median full-time worker",2026-12-20
+REG-I-H7b-SH8,sample,agrees,"WebFetch of the ONS dataset page: it links an XLSX for April 2016 to March 2018 (release 22 Oct 2020); the XLSX fetch failed (client error), so no cell was read",2026-12-20
+REG-I-H7d-SH8,sample,agrees,"Same ONS dataset page and the same failed XLSX fetch as H7b",2026-12-20
+REG-I-T5b-ST6,sample,agrees,"WebFetch of HMRC CGT commentary: 77% listed, 61% unlisted, 14% residential, 20% agricultural/commercial/industrial sold within 5 years; unknown holding periods excluded",2026-12-20
+REG-I-D11d-S42,sample,agrees,"WebFetch of the Green Book review PDF, Table 1 p. 3: forward rates 3.0/2.5/2.25 (standard) and 1.5/1.0/0.75 (social insurance) for 0-30/31-75/76-125 years; beyond 126 years 'Explicit welfare analysis'",2026-12-20
+REG-I-H3f-SH2,table,agrees,"WebFetch of the ONS bulletin: original income richest 116,600 and poorest 9,600; disposable richest 85,600 and poorest 15,200 (all three register values printed); final income 85,100 and 25,700",2026-12-20
+REG-I-H3g-SH4,table,agrees,"WebFetch of the ONS bulletin Main points: poorest fifth median 18,300; richest fifth 77,000; all 39,200",2026-12-20
+REG-I-T1b-ST1,table,agrees,"WebFetch of HMRC Budget 2026 Annex A: LEL to PT 0%, PT to UEL 8%, above UEL 2%; thresholds printed weekly (PT 242, UEL 967)",2026-12-20

@@ -1,0 +1,24 @@
+{
+ "brief": "446c",
+ "name": "assessment window, five years synchronised, overlay, volatile election, no premium",
+ "args": [
+  "--lever",
+  "assessment_window=n5",
+  "--lever",
+  "window_base=overlay",
+  "--lever",
+  "window_stagger=sync",
+  "--lever",
+  "window_select=volatile",
+  "--lever",
+  "window_deferral=0",
+  "--lever",
+  "window_levy=0",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}
