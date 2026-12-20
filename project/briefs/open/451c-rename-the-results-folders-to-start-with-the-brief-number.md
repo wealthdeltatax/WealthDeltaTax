@@ -2,7 +2,7 @@
 
 - **Status:** unassigned; mechanical; start only when no study PR that writes under `results/` is open (446c, 448c, 450c), so no branch conflicts; the author may assign any free agent
 - **Agent:** none
-- **Needs:** 446c, 448c, 450c
+- **Needs:** 446c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-19
