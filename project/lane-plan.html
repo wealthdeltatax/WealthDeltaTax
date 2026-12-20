@@ -267,10 +267,10 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "2", name: "Agent 2", note: "446c (Assessment windows), then 418c" },
     { id: "3", name: "Agent 3", note: "417c (The spirit of the WDT in the author's plai…)" },
     { id: "4", name: "Agent 4", note: "450c (The fund cap that follows the residual rep…), then 456c" },
-    { id: "5", name: "Agent 5", note: "" },
+    { id: "5", name: "Agent 5", note: "458r (Source confirmation, the remainder), then 460r" },
     { id: "6", name: "Agent 6", note: "442c (Run 11), then 438c" },
-    { id: "O", name: "OpenAI agent (notes only)", note: "" },
-    { id: "E", name: "You · decisions", note: "decisions for 454r" },
+    { id: "O", name: "OpenAI agent (notes only)", note: "459r (Source confirmation, the remainder)" },
+    { id: "E", name: "You · decisions", note: "decisions for 454r, 457r" },
     { id: "G", name: "Held", note: "451c (Rename the results folders so each starts…)" }
   ];
   // lanes:end
@@ -284,8 +284,12 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "446c", lane: "2", at: 0, len: 4, st: "under", t: "Assessment windows: the refund-liquidity and reserve study", needs: [], why: "Find out whether taxpayer-elected assessment windows (1, 2, 3, 5 or 7 years) lower the refund liquidity the fund must hold and the breach of the refund promise, or only move the same cash to a later date.", files: "model/model_v3/ (the lever, S2; budgets in model-specs/archi…" },
     { id: "450c", lane: "4", at: 0, len: 4, st: "under", t: "The fund cap that follows the residual replacement gap", needs: [], why: "436c reports the fund the combined-funding condition T + pF >= D needs: F* = max(D - T, 0) / p, where T is the net WDT flow available for replacement, D the receipts of the taxes already retired and p the sustainable distribution rate.", files: "model/model_v3/ (the cap in the fund step; the lever key and…" },
     { id: "451c", lane: "G", at: 0, len: 2, st: "unassigned", t: "Rename the results folders so each starts with its brief number", needs: [{ id: "446c" }, { id: "450c" }], why: "The author navigates `results/` by brief number.", files: "" },
-    { id: "454r", lane: "E", at: 0, len: 2, st: "author", t: "Source confirmation, the remainder (3 of 3): the author's rulings and files", needs: [], why: "What only the author can decide or supply.", files: "" },
-    { id: "456c", lane: "4", at: 0, len: 4, st: "hold", t: "The gate steered by the break-even fund, and a late cap (follow-up to 450c)", needs: [{ id: "450c" }], why: "", files: "" }
+    { id: "454r", lane: "E", at: 0, len: 2, st: "hold", t: "Source confirmation, the remainder (3 of 3): the author's rulings and files", needs: [{ id: "458r" }, { id: "459r" }], why: "What only the author can decide or supply.", files: "" },
+    { id: "456c", lane: "4", at: 0, len: 4, st: "hold", t: "The gate steered by the break-even fund, and a late cap (follow-up to 450c)", needs: [{ id: "450c" }], why: "", files: "" },
+    { id: "457r", lane: "E", at: 0, len: 1, st: "hold", t: "Source confirmation, the remainder: the files only the author can supply", needs: [], why: "", files: "" },
+    { id: "458r", lane: "5", at: 0, len: 2, st: "hold", t: "Source confirmation, the remainder: the agent's classification of each open row", needs: [], why: "", files: "" },
+    { id: "459r", lane: "O", at: 0, len: 1, st: "hold", t: "Source confirmation, the remainder: the third reader pass (retrieval another route can settle)", needs: [{ id: "458r" }], why: "", files: "" },
+    { id: "460r", lane: "5", at: 0, len: 2, st: "hold", t: "Source confirmation, the remainder: applying the rulings", needs: [{ id: "454r" }, { id: "457r" }], why: "Make every change the rulings call for, through the project workflow, and report the exact result for review.", files: "" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -415,7 +419,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "skills", "t": "Re-upload the five role skills to your claude.ai account", "tag": "now", "when": "Before the next agent session that loads a role skill", "why": "The account copies of the role skills name guide paths that no longer exist (seen with `wdt-code` and `wdt-guru`). The repo copies are correct.", "steps": ["Upload the five `project/skills/*.skill` files (rebuilt 2026-12-05, brief 275c: stubs now 7 lines) to your claude.ai account, replacing the old copies"], "qs": []},
     {"id": "branches", "t": "Delete the old remote branches", "tag": "now", "when": "Housekeeping; the guru never deletes remote branches", "why": "Merged and abandoned `brief/*` branches clutter the repository. Only you delete remote branches.", "steps": ["`git fetch --prune origin`", "`git branch -r --merged origin/main` lists the merged ones", "Delete those on GitHub (Branches page) or `git push origin --delete <name>`; keep `inbox/openai` and any branch of a brief that is not yet merged"], "qs": []},
     {"id": "tag", "t": "Tag the legacy models", "tag": "later", "when": "Any time", "why": "Mark the last commit with the legacy models before the clean-up as `legacy-models-2026-11`.", "steps": ["`git tag legacy-models-2026-11 <commit>` then `git push origin legacy-models-2026-11`"], "qs": []},
-    {"id": "454r", "t": "454r: Source confirmation, the remainder", "tag": "decision", "when": "Needed for 454r", "why": "What only the author can decide or supply.", "steps": [], "qs": ["the author's ruling on each mismatch", "any file the reader could not reach"], "bar": "454r"}
+    {"id": "454r", "t": "454r: Source confirmation, the remainder", "tag": "decision", "when": "Needed for 454r", "why": "What only the author can decide or supply.", "steps": [], "qs": ["the author's ruling on each mismatch", "any file the reader could not reach"], "bar": "454r"},
+    {"id": "457r", "t": "457r: Source confirmation, the remainder", "tag": "decision", "when": "Needed for 457r", "why": "", "steps": [], "qs": ["the files below"], "bar": "457r"}
   // todo:end
   ];
   var TODO_BY_ID = {}, TODO_BY_BAR = {};
