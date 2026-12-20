@@ -1,0 +1,26 @@
+{
+ "brief": "456c",
+ "name": "gate on the break-even fund, cover 1.33, late cap from the nine",
+ "args": [
+  "--lever",
+  "council_control={\"levels\": 5, \"lag\": 1}",
+  "--lever",
+  "sustain_gate=on",
+  "--lever",
+  "gate_basis=break_even",
+  "--lever",
+  "gate_cover=1.33",
+  "--lever",
+  "fund_cap_gap=on",
+  "--lever",
+  "fund_cap_margin=0.5",
+  "--lever",
+  "fund_cap_gap_from=nine",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}
