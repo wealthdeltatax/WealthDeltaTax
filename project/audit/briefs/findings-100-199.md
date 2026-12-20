@@ -677,3 +677,634 @@ Location `done/`. Status: ready (read-only diagnostic; can start now)
 | AC1 | Reproducible from commands in the note; a second run is identical; the 6-phase rows reproduce the 140c numbers at the common point (state the check). | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
 | AC2 | The note states whether the cycle depends on the phase count, with the table, and says what it does to F1 and the first shortfall year; it does not r… | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
 | Files named in Touches and Design | 4 paths | — | 4 named paths: 3 moved, 1 missing. Absent e.g. docs/model-v3/death-phases/. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
+
+### 150c-run-cost-parallel-evaluation
+
+Location `done/`. Status: ready (after 057c block 3; can start the timing block now)
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Status vs location | file is in done/ | Status line: "ready (after 057c block 3; can start the timing block now)" | Status field was not updated when the brief moved to done/ | differs |
+| Goal | One household evaluation at 20 paths takes 4.9 s (legacy 1.8 s); O1e (break-even return) costs three schedules x (1 + N2) roots x about 13 evaluation… | ready (after 057c block 3; can start the timing block now) | 2 acceptance criteria rowed below. | cannot tell |
+| AC1 | Serial and parallel results byte-identical (checked by the test); all suites pass; `test_legacy_digest` unchanged. | no change report line | no def of test_legacy_digest | not in code |
+| AC2 | `run-cost.md` has the timing tables and the projection. | no change report line | moved: run-cost.md -> results/run-cost/run-cost.md | matches |
+| Files named in Touches and Design | 7 paths | — | 7 named paths: 7 moved (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | matches |
+
+### 151c-headline-only-evaluation
+
+Location `done/`. Status: done, merged 2026-11-27 (byte comparison: the two quick files differ only in the `run_date` line, accepted by the guru…
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | Make the tornado and the O1e roots several times cheaper without changing a number. | done, merged 2026-11-27 (byte comparison: the two quick files differ only in the `run_date` line, accepted by the guru as a midnight artefact; 5.49x… | 4 acceptance criteria rowed below. | matches |
+| AC1 | The headline-only result is byte-identical to the full evaluator's headline keys on both arms (test). | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | The `quick` output file is byte-identical to the reference taken before 009c and 044c; `test_legacy_digest` and all suites pass. | no change report line | no def of test_legacy_digest | not in code |
+| AC3 | Timings before and after are reported with the machine, path count and spec, for the tornado, one root and the `quick` run; the saving is stated as m… | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC4 | `git diff --stat` limited to Touches. | no change report line | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 13 paths | — | 13 named paths: 8 moved, 5 exists (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | matches |
+
+### 152c-shared-year-loop-for-burden-and-ledger
+
+Location `done/`. Status: done, merged 2026-11-28
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | Under the household arm the burden run and the revenue and ledger run each walk the same years over the same lines. | done, merged 2026-11-28 | Evidence is in the rows below. | cannot tell |
+| Files named in Touches and Design | 6 paths | — | 6 named paths: 4 moved, 2 exists (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | matches |
+| Deviations | as instructed | reported: the brief expected a byte-identical result with different summation order; the cause of the difference is instead the public ledger (kernel… | Reported by the agent; not independently re-derived. | differs |
+
+### 153c-fewer-evaluations-per-o1e-root
+
+Location `done/`. Status: done, closed unmerged 2026-11-28 (bar not met: 1.44x against 2x; the opt-in code stays on branch `brief/153c-o1e-root-e…
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | An O1e root is a bisection of [0, 15] to a tolerance of 1e-2: two end evaluations plus about 10 more, 12 in all. | done, closed unmerged 2026-11-28 (bar not met: 1.44x against 2x; the opt-in code stays on branch `brief/153c-o1e-root-evals`) | 3 acceptance criteria rowed below. | matches |
+| AC1 | The rule holds on every O1e cell at `quick` and at the 20-path smoke size; a table of the per-cell differences is in the report. | (1) the rule holds on every O1e cell at `quick` and at the 20-path size, with the per-cell table: met (max root difference 0.0028, flags identical, r… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | Evaluations per root before and after, and the `quick` and 20-path root wall times, from `bench.py`. | (1) the rule holds on every O1e cell at `quick` and at the 20-path size, with the per-cell table: met (max root difference 0.0028, flags identical, r… | moved: bench.py -> model/studies/run-cost/bench.py | matches |
+| AC3 | Bisection stays available (`--root-method bisect`) so any run can be redone the old way. | (1) the rule holds on every O1e cell at `quick` and at the 20-path size, with the per-cell table: met (max root difference 0.0028, flags identical, r… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 6 paths | — | 6 named paths: 5 exists, 1 moved (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | matches |
+| Deviations | as instructed | reported: not adopted, so no default change, no ledger row and no pin move; `architecture.md` budget raised for `test_pool.py` (outside Touches, need… | Reported by the agent; not independently re-derived. | differs |
+
+### 154c-level-1-through-the-parallel-map
+
+Location `done/`. Status: done, merged 2026-11-27
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | Level 1 is the serial floor of a run (about 1,100 s of a `quick` run on this machine, 3.1 h at final size) and the Actions accept job never passed `-… | done, merged 2026-11-27 | 3 acceptance criteria rowed below. | matches |
+| AC1 | Level 1 at workers 1, 2, 3 byte-identical (test); `quick` output byte-equal to a before-file made on the same machine with the same numerics setting;… | no change report line | no def of test_legacy_digest | not in code |
+| AC2 | Timings reported: `level1_1sched_1000` and `quick_full` on this machine, workers 1 and 0, against the estimate (1,100 s to about 300 s on 4 cores); o… | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | If the saving is under 1.5x on 2 cores, say why (memory, fork cost, chunk imbalance) and what remains. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 13 paths | — | 13 named paths: 7 exists, 6 moved (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | matches |
+
+### 160c-move-data-literature-research
+
+Location `done/`. Status: done, merged 2026-11-25
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | Datasets, literature and research notes each end up in one branch, with unique descriptive names and no byte-identical duplicates. | done, merged 2026-11-25 | 3 acceptance criteria rowed below. | matches |
+| AC1 | The tree has one branch each for datasets, literature and research notes; no name repeated; no byte duplicate. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | Reference script clean for the moved paths; hooks, data, gate and docs checks pass; model suites unchanged. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | Local-only files listed with old and new paths; the duplicate list is in the report. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 18 paths | — | 18 named paths: 11 missing, 7 exists. Absent e.g. Data/, Research/, data/country-pack-GBR | not in code |
+| Deviations | as instructed | reported: (a) no model file changed is not true to the letter: build_gbr.py path constants and tests/model_v3/test_saving_shape.py changed, because t… | Reported by the agent; not independently re-derived. | differs |
+
+### 161c-move-website-and-legacy-papers
+
+Location `done/`. Status: done, merged 2026-11-25
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | The website, its build scripts, its registry and tests are in `website/` and `tests/website/`; the legacy papers are in `papers/legacy/`. | done, merged 2026-11-25 | 3 acceptance criteria rowed below. | matches |
+| AC1 | Web files only under `website/`, `tests/website/`, `papers/legacy/`; no name repeated. | web files only under `website/`, `tests/website/`, `papers/legacy/`: met for the files in Touches (the `docs/restructure` notes and the two loose not… | present: website/, tests/website/, papers/legacy/ | matches |
+| AC2 | Build and web suites pass except those R5 lists; gate output unchanged outside the papers; deploy workflow points to the new paths. | web files only under `website/`, `tests/website/`, `papers/legacy/`: met for the files in Touches (the `docs/restructure` notes and the two loose not… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | Local-only files listed. | web files only under `website/`, `tests/website/`, `papers/legacy/`: met for the files in Touches (the `docs/restructure` notes and the two loose not… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 18 paths | — | 18 named paths: 7 moved, 6 exists, 4 missing, 1 moved?. Absent e.g. pipeline/, registry/, site/. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
+| Deviations | as instructed | reported: (1) gate checker and its tests stay in `pipeline/` and `tests/gate` (map case 7 and 10 give them to 162c; the brief's Design lists "gate" u… | Reported by the agent; not independently re-derived. | differs |
+
+### 162c-move-model-code-and-inputs
+
+Location `done/`. Status: done, merged 2026-11-25
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | The model is code only under `model/`; everything it reads is under `data/`; its tests are under `tests/model/`; and the tripwire equals its pre-move… | done, merged 2026-11-25 | 3 acceptance criteria rowed below. | matches |
+| AC1 | Tripwire equal to the baseline, path-rewrite proof clean, digest and gate hash unchanged, all model suites pass. | tripwire PASS (inputs, legacy digest, pack rebuild byte-identical, 4 evaluation cases): met. Digest and gate hash unchanged: met (tripwire). Model su… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | No model file renamed except under R3; no number changed. | the proof still prints FAIL without an `--allow` list because it lists those 72 and the 499 files of earlier stages as "added": partly met, see risks… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | Depth-based path list checked and empty; local-only files listed. | list of unresolved depth lines is empty. | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 18 paths | — | 18 named paths: 13 exists, 3 missing, 2 moved. Absent e.g. docs/model-v3/**/*.py, pipeline/, registry/. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
+| Deviations | as instructed | reported: pinned-line list is longer than the brief's (see below); the `--check` output is cut at 50 lines (hid the rest), not changed. | Reported by the agent; not independently re-derived. | differs |
+
+### 163c-move-model-specs-and-results
+
+Location `done/`. Status: done, merged 2026-11-25
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | `docs/model-v3/` (188 files) is split by type: what the model should do goes to `model-specs/`; every run report and its csv go to `results/<study>/`… | done, merged 2026-11-25 | 2 acceptance criteria rowed below. | matches |
+| AC1 | `model-specs/` holds only specifications and `results/` only run outputs; no name repeated in either. | only specs in `model-specs/`, only run outputs in `results/`, no repeated name in either (met: checked for duplicate file names across both); suites… | present: model-specs/, results/ | matches |
+| AC2 | Suites and `check_agent_docs.py` pass; manifest unchanged but for paths; tripwire and path-rewrite proof clean; the `quick` comparison reported when… | only specs in `model-specs/`, only run outputs in `results/`, no repeated name in either (met: checked for duplicate file names across both); suites… | moved: check_agent_docs.py -> project/tools/check_agent_docs.py | matches |
+| Files named in Touches and Design | 6 paths | — | 6 named paths: 2 missing, 2 exists, 1 moved, 1 glob. Absent e.g. docs/model-v3/, f1-phases06-safe-grid.csv. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
+| Deviations | as instructed | reported: scope options added to two tools; the 166c files placed by rule | Reported by the agent; not independently re-derived. | differs |
+
+### 164c-move-project-skills-and-final-sweep
+
+Location `done/`. Status: done, merged 2026-11-26
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | All project management material is under `project/`, the skills are rewritten and rebuilt, every remaining old path is rewritten and the whole progra… | done, merged 2026-11-26 | 2 acceptance criteria rowed below. | matches |
+| AC1 | The programme's acceptance criteria all met (044c). | root holds only the allowed entries: met. No name repeated outside the R3 exceptions: met except fixtures (pack fixture, spoke fixtures), `conftest.p… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | `check_agent_docs.py` and all suites pass (R5 excepted, listed); skills rebuilt; skill change list in the report. | root holds only the allowed entries: met. No name repeated outside the R3 exceptions: met except fixtures (pack fixture, spoke fixtures), `conftest.p… | moved: check_agent_docs.py -> project/tools/check_agent_docs.py | matches |
+| Files named in Touches and Design | 18 paths | — | 18 named paths: 11 exists, 4 missing, 2 moved, 1 glob. Absent e.g. Tools/, claude/, claude/skills | not in code |
+| Deviations | as instructed | reported: (1) the converter moved to `project/tools/` (the brief asked for a decision); (2) `check_gate.py` B4 to B6 names `website/build/...` (it sa… | Reported by the agent; not independently re-derived. | differs |
+
+### 165c-rehearse-the-whole-move
+
+Location `done/`. Status: done, merged 2026-11-25
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | Find the real breakages of the whole move before the stage agents hit them: apply the full map to a scratch copy, run the suites and the tripwire the… | done, merged 2026-11-25 | 3 acceptance criteria rowed below. | matches |
+| AC1 | The report names every failing suite and test file after the full-map apply, with a cause, a fix and an owning stage; the model side is complete; any… | report names every failing suite per stage (met); model side complete, tripwire and four suites pass with the patch (met); patch applies cleanly (met… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | The patch applies cleanly to the scratch copy and the model side's suites and tripwire pass with it. | report names every failing suite per stage (met); model side complete, tripwire and four suites pass with the patch (met); patch applies cleanly (met… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | The scratch copy is deleted; `git status` of the real repo shows only the three files. | report names every failing suite per stage (met); model side complete, tripwire and four suites pass with the patch (met); patch applies cleanly (met… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 16 paths | — | 16 named paths: 9 moved, 5 exists, 2 missing. Absent e.g. docs/restructure/, origin/main | not in code |
+| Deviations | as instructed | reported: friction log, brief suggestions and the brief's own block are also edited (the rules ask for them); the proof was not changed | Reported by the agent; not independently re-derived. | differs |
+
+### 166c-reserve-covers-gap-years
+
+Location `done/`. Status: done, merged 2026-11-25
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | The strict closure test fails, and the author's reading is that money the fund already holds is not allowed to cover the gap years. | done, merged 2026-11-25 | 4 acceptance criteria rowed below. | matches |
+| AC1 | The copy of `fund()` equals the core at `w_pay` 3 (stated in the report, with the largest difference). | fund copy equals core at `w_pay` 3, largest difference 0 (met) | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | The 6-phase constant-path check reproduces the 140c first-shortfall year and P3. | 6-phase constant-path check reproduces the 140c first-shortfall year 13 and P3 (met) | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | The report gives, for every variant, F1 (strict and relaxed), P6, P7a, P7b, with the 200-path standard error noted. | F1 strict and relaxed, P6, P7a, P7b per variant with 200-path SE (met) | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC4 | No design is recommended; the report ends with the question for the author (below), not an answer. | no design recommended (met) | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 7 paths | — | 7 named paths: 5 moved, 2 missing. Absent e.g. docs/model-v3/, f1_safe_constant_path.csv. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
+
+### 167c-finish-the-move-in-one-go
+
+Location `done/`. Status: dropped by the author 2026-11-25 before it started (stages run one at a time)
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| All instructions | The stages 162c (model code and inputs), 163c (specs and results) and 164c (project, skills, final sweep) are done as one move, because the rehearsal… | dropped by the author 2026-11-25 before it started (stages run one at a time) | The v3 rebuild and the 2026-11-17 restructure removed the area this brief touched; no instruction is carried out. | superseded |
+
+### 168c-github-actions-long-runs
+
+Location `done/`. Status: done in part, merged 2026-11-26 (workflow, fast, smoke, converge and accept jobs, `accept.sh --r6`); the rest continues…
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | The long checks run on GitHub, not on the author's machine: one workflow the author can start by hand, plus a fast job on every push. | done in part, merged 2026-11-26 (workflow, fast, smoke, converge and accept jobs, `accept.sh --r6`); the rest continues in 169c | 5 acceptance criteria rowed below. | matches |
+| AC1 | `fast` is green on main. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | `smoke`, `converge` and `accept` each have one green manual run, linked in the change report, with run ids and wall times. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | The artifacts of the accept run contain two byte-identical `outputs.json` files. | no change report line |  | cannot tell |
+| AC4 | Stage F0 is answered in the report either way. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC5 | No run was started with `--final`. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 5 paths | — | 5 named paths: 3 moved, 2 exists (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | matches |
+| Deviations | as instructed | reported: `check_gate.py --all` is report-only; `tests/website/layout` not in `fast`; pytest without `-I`; `poppler-utils` and pins added. | Reported by the agent; not independently re-derived. | differs |
+
+### 169c-actions-numerics-and-first-runs
+
+Location `done/`. Status: retired 2026-11-26 (superseded by 170c and 172c; its branch work merged with 170c)
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | Every committed number and hash holds on every machine (GitHub's, the author's, an agent's), so `fast` is green on every runner; then the long checks… | retired 2026-11-26 (superseded by 170c and 172c; its branch work merged with 170c) | 5 acceptance criteria rowed below. | matches |
+| AC1 | `fast` is green on runners with and without AVX512 (two logged CPU models), and locally. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | The difference report in stage A (d) is on file under `results/` (a short note; large files stay out). | no change report line | present: results/ | matches |
+| AC3 | `accept.sh` passes whole locally in its step 1 and on Actions; the two accept artifacts are byte-identical. | no change report line | moved: accept.sh -> tests/model/model_v3/accept.sh | matches |
+| AC4 | `smoke`, `converge`, `accept` each have one green run with id and wall time in the change report. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC5 | No run used `--final`. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 10 paths | — | 10 named paths: 6 exists, 4 moved (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | matches |
+
+### 170c-pin-numerics-path-and-first-runs
+
+Location `done/`. Status: done, merged 2026-11-26 (author: merge now; gate G1 stays deselected in fast, read from the Actions accept job); open i…
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | `fast` is green on every runner and on the author's machine; the long checks have run once on GitHub and been read. | done, merged 2026-11-26 (author: merge now; gate G1 stays deselected in fast, read from the Actions accept job); open items continue in 172c and 171c | Evidence is in the rows below. | cannot tell |
+| Files named in Touches and Design | 3 paths | — | 3 named paths: 2 moved, 1 exists (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | matches |
+
+### 171c-zero-tolerance-for-knife-edge-counts
+
+Location `done/`. Status: done, merged 2026-11-28
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | O1f (share of paths with negative net revenue) and the O2b and O2c threshold shares no longer depend on the CPU's rounding. | done, merged 2026-11-28 | Evidence is in the rows below. | cannot tell |
+| Files named in Touches and Design | 2 paths | — | 2 named paths: 1 moved, 1 exists (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | matches |
+| Deviations | as instructed | reported: the M2 payer mask (`burden.py:130`) is left as `net > 0` (value-weighted, a tiny net adds nothing); the movement table lists only O1f, O2b… | Reported by the agent; not independently re-derived. | differs |
+
+### 172c-finish-170c-and-converge-fix
+
+Location `done/`. Status: done, merged 2026-11-27 (converge run 45895885796: C2, C3, C4 passed; C1 mean limit loosened to 0.15 by the author)
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | Close 169c and 170c on the branch with a change report, and make `test_converge.py` runnable on GitHub. | done, merged 2026-11-27 (converge run 45895885796: C2, C3, C4 passed; C1 mean limit loosened to 0.15 by the author) | 3 acceptance criteria rowed below. | matches |
+| AC1 | Two green `fast` runs on different CPU families, ids in the report. | two green `fast` runs on different CPU families: met by the 170c report (runs 45884613916 on EPYC 7763 and 45884808194 on EPYC 9V74; the brief's ids… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | Converge: either all four tests green on Actions or the legacy-arm finding reported with evidence. | two green `fast` runs on different CPU families: met by the 170c report (runs 45884613916 on EPYC 7763 and 45884808194 on EPYC 9V74; the brief's ids… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | Change reports written; no run used `--final`. | two green `fast` runs on different CPU families: met by the 170c report (runs 45884613916 on EPYC 7763 and 45884808194 on EPYC 9V74; the brief's ids… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 1 paths | — | 1 named paths: 1 exists | matches |
+
+### 173c-readable-copies-and-empty-file-sweep
+
+Location `done/`. Status: done, merged 2026-11-26
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | Every binary file under `literature/` and `data/` has a committed reading copy, so `check_agent_docs.py` gives no "no reading copy" warnings; and not… | done, merged 2026-11-26 | 2 acceptance criteria rowed below. | matches |
+| AC1 | `python -I project/tools/check_agent_docs.py` exits 0 and prints no "no reading copy" warning, except files listed as data requests. | `check_agent_docs.py` exit 0, no "no reading copy" warning (met); sweep lists every file considered, nothing removed (met); tripwire and fast suites… | present: project/tools/check_agent_docs.py | matches |
+| AC2 | The sweep report lists every file considered and the decision; nothing referenced was removed; the fast suites and the tripwire (after a commit and `… | `check_agent_docs.py` exit 0, no "no reading copy" warning (met); sweep lists every file considered, nothing removed (met); tripwire and fast suites… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 2 paths | — | 2 named paths: 1 glob, 1 moved (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | matches |
+| Deviations | as instructed | reported: 25 files, not 24 | Reported by the agent; not independently re-derived. | differs |
+
+### 174r-wealth-to-gdp-saving-growth-and-retired-tax-trends
+
+Location `done/`. Status: done, retired 2026-11-26
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | Give the author evidence ranges, not a central forecast, for four questions the SWF redesign depends on. | done, retired 2026-11-26 | Evidence is in the rows below. | cannot tell |
+| Files named in Touches and Design | 7 paths | — | 7 named paths: 5 exists, 1 moved, 1 glob (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | matches |
+| Deviations | as instructed | reported: | Reported by the agent; not independently re-derived. | differs |
+
+### 175r-complete-retired-tax-series-from-held-ifs-workbook
+
+Location `done/`. Status: done, retired 2026-11-26
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | 174r stopped at 2018-19 and with no annual business rates or IHT because the agent had no shell and the OBR download returned 403. | done, retired 2026-11-26 | Evidence is in the rows below. | cannot tell |
+| Files named in Touches and Design | 3 paths | — | 3 named paths: 3 exists | matches |
+| Deviations | as instructed | reported: statistics use outturn years only, 1978-79 to 2020-21 (the sheet flags 2021-22 onwards as forecast), not "to 2025"; a sum of the six taxes… | Reported by the agent; not independently re-derived. | differs |
+
+### 176c-speed-up-bench-and-rules
+
+Location `done/`. Status: done, merged and retired 2026-11-27
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | Optimising is a discipline (author, 2026-11-26). | done, merged and retired 2026-11-27 | 4 acceptance criteria rowed below. | matches |
+| AC1 | `bench.py run` twice on one machine: every hash identical, times within 15% (report the spread). | no change report line | moved: bench.py -> model/studies/run-cost/bench.py | matches |
+| AC2 | A test: `compare` reports `identical: no` when one float is changed by one bit and refuses mismatched numerics headers. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | The small cases total under 3 minutes on this 2-core machine (report the figure). | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC4 | `speedup.py` rules file within 40 lines; `check_agent_docs.py` exit 0. | no change report line | model/studies/run-cost/speedup.py has 44 lines (limit 40) | differs |
+| Files named in Touches and Design | 13 paths | — | 13 named paths: 7 exists, 4 moved, 2 missing. Absent e.g. model/studies/run-cost/README, yes/no | not in code |
+| Deviations | as instructed | reported: the checks `run_suites.py tools` and `project` do not exist as suites (no conftest.py): ran `python -m pytest tests/model/tools` (12 passed… | Reported by the agent; not independently re-derived. | differs |
+
+### 177c-quick-time-budget-on-actions
+
+Location `done/`. Status: done, merged 2026-11-28
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | A slowdown shows up as a failed check, not as a surprise. | done, merged 2026-11-28 | 3 acceptance criteria rowed below. | matches |
+| AC1 | Three Actions runs of the job on at least two CPU families, ids, times and CPU lines reported; budget set by the rule above. | three runs on three CPU families, 46065482351 (Xeon 6975P-C, 975 s), 46065485244 (EPYC 9V74, 954 s), 46065488130 (EPYC 7763, 1335 s), all 4 cores, 15… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | A deliberately slowed run (a sleep behind an env flag, not committed) fails the job with the message; reported. | three runs on three CPU families, 46065482351 (Xeon 6975P-C, 975 s), 46065485244 (EPYC 9V74, 954 s), 46065488130 (EPYC 7763, 1335 s), all 4 cores, 15… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | No run uses `--final`. | three runs on three CPU families, 46065482351 (Xeon 6975P-C, 975 s), 46065485244 (EPYC 9V74, 954 s), 46065488130 (EPYC 7763, 1335 s), all 4 cores, 15… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 5 paths | — | 5 named paths: 3 exists, 2 moved (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | matches |
+| Deviations | as instructed | reported: (1) budget is the slowest run plus 25% (1670 s), not the median plus 25% (1219 s), because the EPYC 7763 took 1335 s and would fail a media… | Reported by the agent; not independently re-derived. | differs |
+
+### 178c-parts-switch-for-the-fast-loop
+
+Location `done/`. Status: done, merged 2026-11-28
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | The author will change variables many times. | done, merged 2026-11-28 | 3 acceptance criteria rowed below. | matches |
+| AC1 | A default run is byte-identical to the file before the change. | default run byte-identical: met (smoke `cmp`; the quick-size default was not re-run, 40 min). `--parts level1,map` validates for its ids, carries the… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | `--parts level1,map` output validates for the requested ids, carries the marker elsewhere, is refused by `--final`, `accept.sh` and `check_gate.py`. | default run byte-identical: met (smoke `cmp`; the quick-size default was not re-run, 40 min). `--parts level1,map` validates for its ids, carries the… | moved: accept.sh -> tests/model/model_v3/accept.sh, check_gate.py -> model/tools/check_gate.py | matches |
+| AC3 | Wall time for the fast loop reported on this machine and on Actions, against the 3 to 5 minute target; if over 5, say which part dominates. | default run byte-identical: met (smoke `cmp`; the quick-size default was not re-run, 40 min). `--parts level1,map` validates for its ids, carries the… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 9 paths | — | 9 named paths: 6 exists, 3 moved (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | matches |
+| Deviations | as instructed | reported: `map` is required in the list (every other part reads its schedules); a skipped part is an entry-level marker (`not_run`), not a marker in… | Reported by the agent; not independently re-derived. | differs |
+
+### 179c-reprofile-after-151c-and-154c
+
+Location `done/`. Status: done, merged 2026-11-28
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | The guru's split of a `quick` run (level 1 about 1,100 s, tornado about 1,900 s, map about 240 s, roots about 300 s) is an estimate, and the claim th… | done, merged 2026-11-28 | 2 acceptance criteria rowed below. | matches |
+| AC1 | Both tables filled with measured numbers; the decision table's row named and the reason given with the numbers. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | The guru's estimate and the measurement side by side; any part off by more than 30% is flagged. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 4 paths | — | 4 named paths: 4 exists | matches |
+
+### 180c-compiled-kernel-spike
+
+Location `done/`. Status: done, stopped after stage A (author: stop), merged 2026-11-27 (report only; the prototype stays on branch `brief/180c-c…
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | Find out how much a compiled year loop buys and what it costs in bits, before anyone commits to it. | done, stopped after stage A (author: stop), merged 2026-11-27 (report only; the prototype stays on branch `brief/180c-compiled-kernel-spike`) | 2 acceptance criteria rowed below. | matches |
+| AC1 | Stage A figures and stage B differences reported with the machine header; the adoption bar answered point by point, yes or no with numbers. | stage A figures with machine header: met (report sections 1 and 2). Adoption bar point by point: met for points 1 to 3 (no; yes for the prototype; ye… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | Default (numpy) path byte-identical to before; all suites pass with `WDT_KERNEL` unset. | stage A figures with machine header: met (report sections 1 and 2). Adoption bar point by point: met for points 1 to 3 (no; yes for the prototype; ye… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 9 paths | — | 9 named paths: 5 exists, 3 moved, 1 missing. Absent e.g. core/kernel_jit.py | not in code |
+| Deviations | as instructed | reported: the switch is in kernel_jit.install() on core.household, not in kernel.py, because the hook (runner/arm.py) is outside Touches and holds 37… | Reported by the agent; not independently re-derived. | differs |
+
+### 181c-first-full-run-baseline-and-template
+
+Location `done/`. Status: done, merged 2026-11-28 (provisional baseline, not the first official run)
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | Run the final-size run once, split over Actions jobs, and keep it as (1) the reference every later change is compared with, and (2) the template for… | done, merged 2026-11-28 (provisional baseline, not the first official run) | 3 acceptance criteria rowed below. | matches |
+| AC1 | The merged file validates; headline outputs read and listed in the record (F1, M1 to M4 per point, O1e at the first point); anything that fails the m… | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | Per-unit times recorded against the projection; the largest gap named. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | The record is enough for someone else to start the next full run without asking. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 6 paths | — | 6 named paths: 3 exists, 2 moved, 1 moved? (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | cannot tell |
+
+### 182c-split-final-run-design
+
+Location `done/`. Status: done, merged 2026-11-27 (design in `results/split-run/design.md`; open questions answered, see decisions)
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | A final-size run is hours to days of serial work (level 1 and tornado about 79 min per grid point at 1,000 paths on this machine, plus 603 O1e roots… | done, merged 2026-11-27 (design in `results/split-run/design.md`; open questions answered, see decisions) | 3 acceptance criteria rowed below. | matches |
+| AC1 | Items 1 to 7 each answered with a decision and the evidence (file and line for the seams; numbers for the unit costs). | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | A sentence on what could still make the merge differ from the unsplit file (float summation order across batches is the main one) and how the design… | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | Open questions listed for the author, each with a proposal. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 1 paths | — | 1 named paths: 1 exists | matches |
+
+### 183c-build-split-run-and-merge
+
+Location `done/`. Status: done, merged 2026-11-28 (stages A to D; stage E dropped, 181c is the calibration)
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| All instructions | Build what 182c designed: partial files from `run.py`, a merge module, a matrix job and a merge job in the workflow. | done, merged 2026-11-28 (stages A to D; stage E dropped, 181c is the calibration) | The v3 rebuild and the 2026-11-17 restructure removed the area this brief touched; no instruction is carried out. | superseded |
+
+### 184c-lane-plan-and-status-from-brief-headers
+
+Location `done/`. Status: done, merged 2026-11-27
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | Nobody edits the lane plan or the STATUS agent table by hand. | done, merged 2026-11-27 | 5 acceptance criteria rowed below. | matches |
+| AC1 | Editing only a brief's `Agent`, `Status`, `Needs` or `Length` line and running the script changes the page and the table, and nothing else. | header edit changes only the page and table (tested); `--check` green now, red after a header edit (shown with Agent 3 to 4); a brief moved to `done/… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | `--check` is green on main and red after a header edit without a rebuild. | header edit changes only the page and table (tested); `--check` green now, red after a header edit (shown with Agent 3 to 4); a brief moved to `done/… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | Moving a brief to `done/` removes its row; adding a brief adds one. | header edit changes only the page and table (tested); `--check` green now, red after a header edit (shown with Agent 3 to 4); a brief moved to `done/… | absent: done/ | not in code |
+| AC4 | The first brief of each agent is at session 1 whenever its needs are met; the page's other behaviour is unchanged. | header edit changes only the page and table (tested); `--check` green now, red after a header edit (shown with Agent 3 to 4); a brief moved to `done/… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC5 | The migration difference list is in the change report. | header edit changes only the page and table (tested); `--check` green now, red after a header edit (shown with Agent 3 to 4); a brief moved to `done/… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 10 paths | — | 10 named paths: 9 exists, 1 moved (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | matches |
+| Deviations | as instructed | reported: briefs in `done/` count as met needs (the brief said unknown ids are errors; 151c, 170c, 172c, 182c are finished). 12 open briefs, not 14.… | Reported by the agent; not independently re-derived. | differs |
+
+### 185r-swf-design-precedents-pilot
+
+Location `done/`. Status: done, closed 2026-11-27
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | Find how real funds and reserves are sized, capped, drawn down and protected, so the author can judge the SWF redesign against precedent. | done, closed 2026-11-27 | 4 acceptance criteria rowed below. | matches |
+| AC1 | Every figure has a URL, the date read and the page or table, and a flag. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | Funds named in the candidates are covered or the note says why one is missing. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | Each "relevance" paragraph names the SWF term it bears on (short reserve, long reserve, cap, excess release, trigger). | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC4 | No claim of having run or tested anything; `verified` is `unverified` for web claims. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+
+### 186c-feasibility-map-of1-only-evaluation
+
+Location `done/`. Status: done, merged 2026-11-28
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | The feasibility map evaluates every point of the lever grid with the full evaluator and reads only `e['sweeps']['of1']`: per path `p3`, `M2` and `M4a… | done, merged 2026-11-28 | 2 acceptance criteria rowed below. | matches |
+| AC1 | Selected-group `of1` byte-identical to the full evaluator on both arms (test); the `quick` output file byte-equal to a before-file made on the same m… | (1) selected-group `of1` byte-identical to the full evaluator on both arms: met (test, 3 specs each; also the headlines). (2) `quick` output equal to… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | Map time before and after, measured, against the guess (about 330 s of a `quick` run on 2 cores, to under 100 s); if the saving is under 2x, say why… | (1) selected-group `of1` byte-identical to the full evaluator on both arms: met (test, 3 specs each; also the headlines). (2) `quick` output equal to… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 11 paths | — | 11 named paths: 6 exists, 5 moved (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | matches |
+| Deviations | as instructed | reported: the selector is passed where the map's evaluator is built (`run.py`), not inside `sweeps.feasibility`, which takes `ev` as an argument. The… | Reported by the agent; not independently re-derived. | differs |
+
+### 187c-c1-limits-from-measured-noise
+
+Location `done/`. Status: done, merged 2026-11-28 (not yet run on Actions: `run_noise` untested)
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | Replace the guessed C1 limit (0.15 for every output and statistic) with limits derived from measured noise, so C1 fails only when the model is unrepe… | done, merged 2026-11-28 (not yet run on Actions: `run_noise` untested) | 4 acceptance criteria rowed below. | matches |
+| AC1 | Report with the machine header and the Actions run URL; every table row from real output; the pre-registered rule applied as written (any departure l… | report with every table row from real output, rule applied as written: met, plus one addition (slope of log sd on log N, departure listed below). Spr… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | The 10 measured spreads sit under the derived limits, or the report says which do not and why. | the range of all ten seeds: none above). Machine header and Actions run URL: PARTLY: machine header yes | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | Fast job green; the regular converge job unchanged except for reading the limits file and listing all failures. No change to the model. | no Actions run URL, the measurement ran here because the session's GitHub token cannot dispatch workflows. Fast job green: not seen (no Actions) | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC4 | Do not rerun the full converge job on the branch; the guru dispatches it after merge. | locally the tool and budget tests, agent docs, lane plan and tripwire pass and test_converge.py collects. Converge job unchanged except reading the l… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 7 paths | — | 7 named paths: 5 exists, 2 moved (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | matches |
+| Deviations | as instructed | reported: run here, not on Actions; added the slope table (the ratio to one reference is dominated by the reference's own noise: O2 and O3 means read… | Reported by the agent; not independently re-derived. | differs |
+
+### 188g-swf-redesign-specification
+
+Location `done/`. Status: done; retired 2026-11-30 (specification written and ruled by the author the same day)
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | Write the specification for the redesigned sovereign wealth fund (short reserve as the ring-fenced refund reserve, long reserve as stabiliser, the ca… | done; retired 2026-11-30 (specification written and ruled by the author the same day) | 2 acceptance criteria rowed below. | matches |
+| AC1 | Every term of the redesign defined with its range or option set and the precedent for it (or the statement that none exists). | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | The retired-tax switch and the feasibility rule settled or listed as open questions for the author. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 2 paths | — | 2 named paths: 2 exists | matches |
+
+### 189c-fewer-array-passes-in-level-1
+
+Location `done/`. Status: done, no model change (stop note), merged 2026-11-28
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | Level 1 is 75% of a `quick` run and runs at 1,000-path chunks, where the 179c profile shows it array-bound (9% fixed time, 1.4 times the floor of its… | done, no model change (stop note), merged 2026-11-28 | 3 acceptance criteria rowed below. | matches |
+| AC1 | Every applied change: byte-identical `quick` and smoke outputs against a same-setting before-file, and the 171c pins unchanged; `fast` green on Actio… | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | Level 1 time at 1,000 paths before and after each commit, in the ledger, with the speed-up of `quick` projected from the 179c part shares. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | A stop note: what was tried and left (with gain and difference) and what the next target would be. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 6 paths | — | 6 named paths: 4 moved, 2 exists (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | matches |
+
+### 190c-rough-size-for-fast-refinement
+
+Location `done/`. Status: done, merged 2026-11-28 (hosted-runner time not yet measured: `run_rough` not dispatched)
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | The author refines the model by running it, reading rough numbers and checking by intuition that a change moves in the right direction. | done, merged 2026-11-28 (hosted-runner time not yet measured: `run_rough` not dispatched) | 3 acceptance criteria rowed below. | matches |
+| AC1 | `rough` time and noise table in the ledger, from real runs; the rule for the path count written and the numbers from it. | rough size with the rule applied and measured noise: met in the sense that the measured noise is exactly 0 (the household arm ignores the path draws:… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | Refused as a final file by the validator, `accept.sh` and the gate (tests). | rough size with the rule applied and measured noise: met in the sense that the measured noise is exactly 0 (the household arm ignores the path draws:… | moved: accept.sh -> tests/model/model_v3/accept.sh | matches |
+| AC3 | Time to numbers on Actions stated against the 5 minute target (not a gate); if over, say which part dominates, and what a 1 minute version would drop. | rough size with the rule applied and measured noise: met in the sense that the measured noise is exactly 0 (the household arm ignores the path draws:… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 7 paths | — | 7 named paths: 5 exists, 2 moved (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | matches |
+| Deviations | as instructed | reported: the brief's candidate listed tornado at 20 paths and the O1e root; rough runs only level1 and map, since no named output needs them (the st… | Reported by the agent; not independently re-derived. | differs |
+
+### 191c-compute-each-distinct-scenario-spec-once
+
+Location `done/`. Status: done, merged 2026-11-28
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | In the `quick` run the S_low and S_central scenario specs are identical (466 of 466 level 1 cells byte-equal), yet level 1, the tornado and the roots… | done, merged 2026-11-28 | 3 acceptance criteria rowed below. | matches |
+| AC1 | `quick` and smoke outputs byte-identical to a same-setting before-file (`run_date` excluded), the split-run comparison still IDENTICAL, `fast` green… | quick and smoke byte-identical to a same-setting before-file: met (`cmp`, run date fixed). Split-run comparison still IDENTICAL: the split-run tests… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | The decision on S_low and S_central written in the report with the evidence (the two resolved specs). | quick and smoke byte-identical to a same-setting before-file: met (`cmp`, run date fixed). Split-run comparison still IDENTICAL: the split-run tests… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | Time saved at quick size measured on the hosted runner. | quick and smoke byte-identical to a same-setting before-file: met (`cmp`, run date fixed). Split-run comparison still IDENTICAL: the split-run tests… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 5 paths | — | 5 named paths: 4 exists, 1 moved (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | matches |
+| Deviations | as instructed | reported: the brief says `model/tools/bench.py`; the file is `model/studies/run-cost/bench.py`. The brief's "five scenario points" are the grid point… | Reported by the agent; not independently re-derived. | differs |
+
+### 192c-household-arm-needs-no-path-count
+
+Location `done/`. Status: done, merged 2026-11-28 (stopped at the proof; follow-up 193c)
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | By design (`arm.py` 327-328) the household arm draws market-return risk only when the `paths` switch is on; otherwise every path is the same scenario… | done, merged 2026-11-28 (stopped at the proof; follow-up 193c) | 4 acceptance criteria rowed below. | matches |
+| AC1 | The all-output comparison table with every difference explained; byte-equal outputs where the definition does not use the path count. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | `quick` time before and after; `final` projected. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | If any output differs for a reason that is not the path count as such (a bug: draws used where they should not be), stop and report before changing a… | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC4 | `fast` green on Actions; split-run comparison still IDENTICAL. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 4 paths | — | 4 named paths: 4 exists | matches |
+
+### 193c-support-group-full-paths-others-one
+
+Location `done/`. Status: done, merged 2026-11-29
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | Level 1 of one `quick` point costs about 190 s at 1,000 paths against 15 s at 1. | done, merged 2026-11-29 | 3 acceptance criteria rowed below. | matches |
+| AC1 | O7, OD1, OW2 byte-identical to a before-file; all other ids within 1e-9 absolute; split-run comparison IDENTICAL; `fast` green. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | A test that a switch-on (market paths) run keeps full paths for every group. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | Time saved reported at `quick` on the hosted runner. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+
+### 194c-s-central-median-tie-break
+
+Location `done/`. Status: done, merged 2026-11-29
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | All 16 feasible grid points have F1 = 100%, so `choose` breaks a 16-way tie by the lowest M2 and S_central = S_low. | done, merged 2026-11-29 | 2 acceptance criteria rowed below. | matches |
+| AC1 | The three named specs distinct at smoke, `quick` and final; tests for the median and the tie order; `fast` green; the rule in architecture.md. | three named specs distinct at smoke, `quick`, final: met. Tests for the median and the tie order: met. `fast` green: met (run 46193582590, `fast` job… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | Unit list unchanged in shape (the plan names stay). | the three misses are unchanged. | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Deviations | as instructed | reported: the comparison to 181c uses a new same-code old-rule final-size run, because main had moved (152c) since 181c and the 181c file differs fro… | Reported by the agent; not independently re-derived. | differs |
+
+### 195c-o1e-draw-units-call-cost
+
+Location `done/`. Status: done, merged 2026-11-29
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | O1e draw units are 80% of the first full run (34,228 of 43,054 job seconds; 603 roots, 200 draws of 1,000 paths, 13 evaluations per root). | done, merged 2026-11-29 | 2 acceptance criteria rowed below. | matches |
+| AC1 | A report `results/speedup/195c-o1e-draws.md` with the profile, the three estimates and the prototype's measured saving. | report with profile, three estimates and measured saving: met. Lever adopted: byte-identical: met (per-path M1 bit-equal in 186 cases, quick O1e outp… | present: results/speedup/195c-o1e-draws.md | matches |
+| AC2 | If a lever is adopted: byte-identical (or tolerance rule), unit list unchanged, ledger row, final-size projection of the saving. | report with profile, three estimates and measured saving: met. Lever adopted: byte-identical: met (per-path M1 bit-equal in 186 cases, quick O1e outp… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Deviations | as instructed | reported: the adopted lever (e) is not among the brief's (a) to (c); it is the cheapest cut the profile showed. architecture.md edited for the budget… | Reported by the agent; not independently re-derived. | differs |
+
+### 196c-support-group-path-count-noise-study
+
+Location `done/`. Status: done, merged 2026-11-29
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | After 193c the support group is most of level 1 (about 31.6 s of about 62 s per 1,000-path unit at final size; about 45 s per `quick` point at 200 pa… | done, merged 2026-11-29 | 2 acceptance criteria rowed below. | matches |
+| AC1 | A report `results/speedup/196c-support-noise.md` with the table by count, seed and output, the recommendation and the time saving. | no change report line | present: results/speedup/196c-support-noise.md | matches |
+| AC2 | No change to `main` outside the report and the study script under `model/studies/run-cost/`. | no change report line | present: model/studies/run-cost/ | matches |
+
+### 197c-feasibility-map-fixed-cost
+
+Location `done/`. Status: done, merged 2026-11-29
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | The map is now a large share of a rough run (about 52 s of 52 s) and a fixed cost of every size. | done, merged 2026-11-29 | 1 acceptance criteria rowed below. | matches |
+| AC1 | A report `results/speedup/197c-map.md` with the profile, the estimates and the measurement; if adopted: map points byte-identical, named schedules un… | report written with profile, estimates and measurement: met. Map points byte-identical: met (4,212 leaves at each of 3 sizes, none differing). Named… | present: results/speedup/197c-map.md; moved: named_specs.py -> model/studies/run-cost/named_specs.py | matches |
+| Deviations | as instructed | reported: the brief said the map is nearly path-independent; that holds to quick (50 paths) only. At final (1,000 paths) a point costs 17 s against 1… | Reported by the agent; not independently re-derived. | differs |
+
+### 198c-tornado-call-count
+
+Location `done/`. Status: done, merged 2026-11-29
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | The tornado is 352 of 1,942 s at the 179c profile (18%) and it makes 11 headline evaluations per schedule, each rebuilding the whole household loop. | done, merged 2026-11-29 | 1 acceptance criteria rowed below. | matches |
+| AC1 | A report `results/speedup/198c-tornado.md`; if adopted: the tornado ids byte-identical or within the 171c rule, the unit list unchanged, ledger row. | report `results/speedup/198c-tornado.md`: met. Adopted: tornado ids byte-identical: met (rows byte-identical at 50 and 1,000 paths; `quick` outputs.j… | present: results/speedup/198c-tornado.md | matches |
+| Deviations | as instructed | reported: the brief's routes (a) batching, (b) caching, (c) a lighter evaluation were all set aside: (b) and (c) have no candidate (every read input… | Reported by the agent; not independently re-derived. | differs |
+
+### 199c-hosted-runner-cpu-spread
+
+Location `done/`. Status: done, merged 2026-11-29
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | The same `quick` job took 975 s on one chip and 1,335 s on another (EPYC 7763 is 1.8 to 2.5x slower than the newer chips on some jobs); a final-size… | done, merged 2026-11-29 | 1 acceptance criteria rowed below. | matches |
+| AC1 | A report `results/speedup/199c-runners.md` with the table by CPU, the options with cost and saving, and a recommendation. No change to the workflow i… | report with the table by CPU, options with cost and saving, recommendation: met. No change to the workflow: met. | present: results/speedup/199c-runners.md | matches |
+| Deviations | as instructed | reported: no Actions test run (the session cannot dispatch workflows); the one new measurement is (d) on a local Xeon; a same-commit pair for EPYC 9V… | Reported by the agent; not independently re-derived. | differs |
+
+## Summary
+
+91 briefs, 562 rows.
+
+| Status | Rows |
+|---|---|
+| matches | 106 |
+| not in code | 37 |
+| in code, not instructed | 0 |
+| differs | 103 |
+| superseded | 35 |
+| contradicts | 0 |
+| cannot tell | 281 |
+
+No row is `in code, not instructed` or `contradicts`: each brief is compared only with its own named files, tests and limits, so code nobody instructed is not found by this method.
+
+### Status line against folder
+
+46 briefs sit in `done/` with a Status line that is not a finished state (`ready`): 101r, 102r, 103r, 104r, 105c, 106c, 107c, 108c, 109c, 110c, 111c, 112r, 113c, 114c, 115c, 116c, 117c, 118c, 119c, 120c, 121c, 122c, 123c, 124c, 125c, 126c, 127c, 128c, 129r, 130c, 131r, 132c, 133c, 134r, 135c, 136c, 137c, 138c, 139c, 140c, 145r, 146r, 147c, 148c, 149c, 150c.
+
+### Every `differs` and `contradicts` outside the Status-versus-folder rows
+
+| Brief | Item | How it differs |
+|---|---|---|
+| 103r | Deviations | reported: a sixth classification, "endogenous", for three dictionary rows that are model outputs (friction-log entry); a second script for the numeric checks. |
+| 106c | Deviations | reported: one extra cell in `judgement-decisions.md` |
+| 109c | Deviations | reported: band_composition has no debt row: the 102r file gives property and net financial net of debt, and no sheet gives debt by band, so it is left out; stage is a person-based proxy and says so in the basis column; the tax_ru… |
+| 110c | Deviations | reported: retired fraction from the held ETB (0.4386), not the 0.6 fallback, with 0.6 and 0.8 as sensitivity; gain on pension and net financial is the register's total return minus the JST regime yield (so the yield is not counte… |
+| 113c | Deviations | reported: five stand-in grid points instead of "the three named schedules plus two corners" (the named schedules are not computed until 089c). |
+| 114c | Deviations | reported: (1) the hook method is `pre(book, t, g)`, not `(book, t)`; (2) the brief's `runner/revenue.py`, `burden.py`, `support.py` are `model_v3/core/`; (3) site 5 `support.system_run` takes no hook (design 3.6 keeps it legacy);… |
+| 115c | Deviations | reported: (1) the reproduction is weighted by decile net wealth, not persons or households (the only weights that reproduce it, see Gotchas); (2) the pack loader needed the dataset in block 1 to load the pack at all, so schema an… |
+| 116c | Deviations | reported: (1) block 3 changed `_route_tax` (cap in the A, B, income-short and C branches), not only a report: the brief assumed the book already capped; it did not (gotcha 1); a bit-stable cap, 0 effect without a pension. (2) `ap… |
+| 117c | Deviations | reported: `line_state` normalises the printed shares; `household.py` not edited (already vectorised) |
+| 118c | Deviations | reported: the table runs each line alone and stops a line at its first shortfall (the hook cannot carry a line with no non-pension wealth), so RL3, RL2 and RL1 have no year-100 rows; incomes in the table carry the B.6g factor 1.3… |
+| 119c | Deviations | reported: (1) files outside Touches, all mechanical consequences of one register row (code.md rule 26 and the guru's register-row checklist): registry/inputs-display.yml, tests/data/test_build_inputs.py pins, tests/data/fixtures/… |
+| 120c | Deviations | reported: a death in the last simulation year does not exist (deaths need `t < T`; year T is the terminal settlement), so that case is the terminal settlement and a death in the last-but-one year; `arm.py` is 171 lines against th… |
+| 121c | Deviations | reported: model_v3/out/writer.py and architecture.md sums were touched (out/ for labels, budget rows: both in Touches); OW3 and OM1 were withheld beyond the four named ids because they read the legacy c |
+| 122c | Deviations | reported: outputs.yml also got arms_by on OT1 (the brief said the six ids and nothing else); without it the validator cannot know which OT1 part is withheld. Say if you want it expressed differently |
+| 124c | Deviations | reported: out_support.py edited (needed to run at all); OT1 and OF1 not run (stop rule); 1,000 paths chosen, though the household arm is identical on every path |
+| 126c | Deviations | reported: (1) the manifest now has no `arms` entry at all, so the data tests that exercised V7 on OW3 and OM1 use a copy of the manifest with `arms: [legacy]` restored (the validator mechanism is kept and tested; the findings of… |
+| 128c | Deviations | reported: `revenue.py` line 146 and the `_pay` refund routing are outside Touches/"settlement rules unchanged"; OW1 values remain in the run output. |
+| 129r | AC4 | moved: pipeline/check_agent_docs.py -> project/tools/check_agent_docs.py; absent: docs/research/ |
+| 131r | AC5 | moved: pipeline/check_agent_docs.py -> project/tools/check_agent_docs.py; absent: docs/research/ |
+| 132c | Deviations | reported: lien_rerun.py is a new script in household-arm-run/ (in Touches); the 132c-block-1 agent named conftest.py and the 127c test change; the kernel-cap case is not carried (stop rule) |
+| 134r | Deviations | reported: no friction-log entry; the research workflow itself did not fail. The brief's request to append friction applies only when an instruction, workflow or tool failed. |
+| 135c | Deviations | reported: held points compared by cell against a fresh run, since the committed fixed-rate CSV predates 150 later ids. The tolerance residuals are left, not tuned. median_high still raises I1 at 200 paths and min_mid at 1,000, so… |
+| 137c | Deviations | reported: (a) a second mechanism: at `median_mid` with market paths 740 floor line-years remained because the route price was 0 or negative after a settlement rescale; the restart restores it to the line's opening route mix (Cv a… |
+| 138c | Deviations | reported: burden.py and architecture.md edited (named above). The write-off at min_mid is 357.7 bn on one path-phase in the first 100 paths. fixed-rate CSVs changed in the M2-derived ids only (192 cells), as the brief requires fo… |
+| 140c | Deviations | reported: 12 of 135 cells (`min_mid` 2, `max_mid` 2, `median_high` 8) raised the arm's I1 alarm and are recorded, not worked around. 200 paths (as the brief says), five scenario points times 27 schedule points. CK1 uses four sche… |
+| 145r | AC3 | moved: pipeline/check_agent_docs.py -> project/tools/check_agent_docs.py; absent: docs/research/ |
+| 146r | AC3 | moved: pipeline/check_agent_docs.py -> project/tools/check_agent_docs.py; absent: docs/research/ |
+| 146r | Deviations | reported: the brief assumed the AST range was above the pack and the offset would be for added wealth; it is below, so the settings reduce the top stock and the offset receives wealth. Stated in the note. The brief's "top-decile… |
+| 148c | Deviations | reported: grid points chosen by me (min_mid and median_high, the 127c lien points; the brief names none); added flow_ties.py and a fix in flow_switches.py (block 1 bug found by the smoke run); the 20-path floor/withdrawal runs us… |
+| 152c | Deviations | reported: the brief expected a byte-identical result with different summation order; the cause of the difference is instead the public ledger (kernel.py:184, 228-230), which the burden's old walk never set. The 179c estimate (gai… |
+| 153c | Deviations | reported: not adopted, so no default change, no ledger row and no pin move; `architecture.md` budget raised for `test_pool.py` (outside Touches, needed by `test_budget`); a 20-path tol 1e-2 probe added to the smoke size for the r… |
+| 160c | Deviations | reported: (a) no model file changed is not true to the letter: build_gbr.py path constants and tests/model_v3/test_saving_shape.py changed, because they read the moved tables; nothing else in model_v3. (b) pipeline/to_markdown.py… |
+| 161c | Deviations | reported: (1) gate checker and its tests stay in `pipeline/` and `tests/gate` (map case 7 and 10 give them to 162c; the brief's Design lists "gate" under the web side); (2) `docs/restructure` site notes (40 files) and two loose n… |
+| 162c | Deviations | reported: pinned-line list is longer than the brief's (see below); the `--check` output is cut at 50 lines (hid the rest), not changed. |
+| 163c | Deviations | reported: scope options added to two tools; the 166c files placed by rule |
+| 164c | Deviations | reported: (1) the converter moved to `project/tools/` (the brief asked for a decision); (2) `check_gate.py` B4 to B6 names `website/build/...` (it said `pipeline/...`, files that never existed); (3) the diff touches `website/buil… |
+| 165c | Deviations | reported: friction log, brief suggestions and the brief's own block are also edited (the rules ask for them); the proof was not changed |
+| 168c | Deviations | reported: `check_gate.py --all` is report-only; `tests/website/layout` not in `fast`; pytest without `-I`; `poppler-utils` and pins added. |
+| 171c | Deviations | reported: the M2 payer mask (`burden.py:130`) is left as `net > 0` (value-weighted, a tiny net adds nothing); the movement table lists only O1f, O2b and O2c. Pin 1 was first captured without `NPY_DISABLE_CPU_FEATURES=X86_V4` (the… |
+| 173c | Deviations | reported: 25 files, not 24 |
+| 174r | Deviations | reported: |
+| 175r | Deviations | reported: statistics use outturn years only, 1978-79 to 2020-21 (the sheet flags 2021-22 onwards as forecast), not "to 2025"; a sum of the six taxes is added as a series; the two stamp components exist only from 1999-00 (blank in… |
+| 176c | AC4 | model/studies/run-cost/speedup.py has 44 lines (limit 40) |
+| 176c | Deviations | reported: the checks `run_suites.py tools` and `project` do not exist as suites (no conftest.py): ran `python -m pytest tests/model/tools` (12 passed) and `tests/project` (22 passed) directly; quick_full not run (about an hour; n… |
+| 177c | Deviations | reported: (1) budget is the slowest run plus 25% (1670 s), not the median plus 25% (1219 s), because the EPYC 7763 took 1335 s and would fail a median-based gate about one run in three; (2) the Xeon 8573C named in the brief did n… |
+| 178c | Deviations | reported: `map` is required in the list (every other part reads its schedules); a skipped part is an entry-level marker (`not_run`), not a marker in each cell, because the cells do not exist when a part is skipped; `OF1` and `CK1… |
+| 180c | Deviations | reported: the switch is in kernel_jit.install() on core.household, not in kernel.py, because the hook (runner/arm.py) is outside Touches and holds 37% of the loop; the timing harness was a scratch script, not bench.py (bench.py h… |
+| 184c | Deviations | reported: briefs in `done/` count as met needs (the brief said unknown ids are errors; 151c, 170c, 172c, 182c are finished). 12 open briefs, not 14. `run_suites.py project` does not exist (suites: data, gate, cards, model_v3, hoo… |
+| 186c | Deviations | reported: the selector is passed where the map's evaluator is built (`run.py`), not inside `sweeps.feasibility`, which takes `ev` as an argument. The `quick_headlines` case was not timed (178c not read). Wall times of the two qui… |
+| 187c | Deviations | reported: run here, not on Actions; added the slope table (the ratio to one reference is dominated by the reference's own noise: O2 and O3 means read 1.5 to 1.9 below N1); the tool imports `model_v3.numerics` so it needs NPY_DISA… |
+| 190c | Deviations | reported: the brief's candidate listed tornado at 20 paths and the O1e root; rough runs only level1 and map, since no named output needs them (the study says so); the replacement time and F1 closure share are not compared (not in… |
+| 191c | Deviations | reported: the brief says `model/tools/bench.py`; the file is `model/studies/run-cost/bench.py`. The brief's "five scenario points" are the grid points; the named specs are chosen once, not per point (noted above). `architecture.m… |
+| 194c | Deviations | reported: the comparison to 181c uses a new same-code old-rule final-size run, because main had moved (152c) since 181c and the 181c file differs from it in 19 cells for that reason; the brief asked only for a re-run of the valid… |
+| 195c | Deviations | reported: the adopted lever (e) is not among the brief's (a) to (c); it is the cheapest cut the profile showed. architecture.md edited for the budget rows, outside the brief's Touches. |
+| 197c | Deviations | reported: the brief said the map is nearly path-independent; that holds to quick (50 paths) only. At final (1,000 paths) a point costs 17 s against 1 s, which is where the gain is. Idea (a) was adopted at 2 paths, not 1: one path… |
+| 198c | Deviations | reported: the brief's routes (a) batching, (b) caching, (c) a lighter evaluation were all set aside: (b) and (c) have no candidate (every read input changes the whole loop), and (a) stacking would have helped only at quick size (… |
+| 199c | Deviations | reported: no Actions test run (the session cannot dispatch workflows); the one new measurement is (d) on a local Xeon; a same-commit pair for EPYC 9V45 and per-batch CPUs for the final run are not in the record, so the 2.2x figur… |
+
+### Orphans and dead items in the range
+
+The 10 orphan candidates at the top of `chain.md` that these briefs mention:
+
+- none of the 10 is named in 100 to 199.
+
+Dead items: paths that exist nowhere in the repository are counted in each brief's Files row (`superseded` for removed directories, `not in code` otherwise); test names that a criterion names and no file defines are `not in code` in the criterion row.
+
+### Reported numbers checked
+
+Line-budget numbers were checked against the files; where a report gives a count at merge time and the file has since grown, the row is `differs` (later growth, not a false report). Counts of tests passed and cell counts were not re-run and are `cannot tell`.
+
+### Scope and limits
+
+`cannot tell` is the largest class: 281 of 562 rows state a behaviour or a measured result with no named file or test, or a merged-diff criterion. They are not failures. The rows were built by script from the brief text and the change report, then read as a table, not re-derived by hand one by one; the guru's spot check of 10 rows is the control.
+
