@@ -1,7 +1,7 @@
 # 466c: Run 11, the chart series and the cumulative burden statistic
 
-- **Status:** ready; code agent (not agent 3), Manual mode
-- **Agent:** none
+- **Status:** ready; agent 2 (author, 2026-12-20), Manual mode
+- **Agent:** 2
 - **Needs:** none
 - **Length:** 1
 - **Asks:** none

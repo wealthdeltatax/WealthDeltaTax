@@ -10,11 +10,11 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 451c (Rename the results folders so each starts…) |  |
+| Agent 2 | 466c (Run 11, the chart series and the cumulativ…) | 451c |
 | Agent 3 | 417c (The spirit of the WDT in the author's plai…) |  |
 | Agent 4 | 463c (The chart generator) | 464c |
 | Agent 5 | 460r (Source confirmation, the remainder) |  |
-| Agent 6 | 442c (Run 11) | 418c, then 438c |
+| Agent 6 | 418c (What each brief instructed and reported do…) | 438c |
 | OpenAI agent (notes only) | 465r (Source confirmation, the remainder) |  |
 <!-- agents:end -->
 
@@ -26,6 +26,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-20: 442c (run 11, confirmation) merged (PR 271) and retired: base and p2 identical to run 10 in 2,164 pairs, 15-phase arm moves the 3.5 breach, n2 sync raises the peak refund; chart series moved to 466c (agent 2, then 451c); 463c and 464c to agent 4, 418c to agent 6.
 - 2026-12-20: 462r merged (PR 272) and retired: R12 in the ledger, 67 rows routed; 460r ready (agent 5), 457r ready (the author's files, 74 rows), 465r held (seven public pages for the reader).
 - 2026-12-20: visualisation plan: 442c R5 (per-year series for charts), 463c (chart generator, held), 464c (3D explorer, held).
 - 2026-12-20: 442c S1 approved (change list; Q1 to Q8 answered); agent 6 proceeds to S2 (driver, predictions first). `coverage-gaps.md` and the OpenAI index brought up to date.

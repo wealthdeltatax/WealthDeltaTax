@@ -1,6 +1,6 @@
 # 442: Run 11 (provisional): the confirmation run
 
-- **Status:** ready; assigned to agent 6 (author, 2026-12-18); starts now (author, 2026-12-20: run 11 does not wait for the source work; conformed sources are run 12, brief 461c); provisional; run 10 merged (PR 251); 450c, 456c and 446c are merged and retired (guru, 2026-12-20: see items 7 and 10, R4); author, 2026-12-20: the assessment windows are a labelled run 11 arm, the late cap is not, and 446c gets no three-seed rerun; the audits 417c and 418c follow it as a separate validation
+- **Status:** done; PR 271 merged and retired 2026-12-20; the chart series (R5) moved to 466c
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3

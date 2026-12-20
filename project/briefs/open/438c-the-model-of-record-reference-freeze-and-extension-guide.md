@@ -2,7 +2,7 @@
 
 - **Status:** hold; assigned to agent 6 (author, 2026-12-17); waits for the audits (416r, 417c, 418c) after 437w and for run 11 (442c, the confirmation run)
 - **Agent:** 6
-- **Needs:** 417c, 418c, 442c, 451c, 460r
+- **Needs:** 417c, 418c, 451c, 460r
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-17

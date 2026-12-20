@@ -2,7 +2,7 @@
 
 - **Status:** hold; unassigned; briefed when 460r applies the rulings
 - **Agent:** none
-- **Needs:** 442c, 460r
+- **Needs:** 460r
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-20
