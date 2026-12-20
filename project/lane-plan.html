@@ -271,7 +271,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "6", name: "Agent 6", note: "442c (Run 11), then 438c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "465r (Source confirmation, the remainder)" },
     { id: "E", name: "You · decisions", note: "decisions for 457r" },
-    { id: "G", name: "Held", note: "451c (Rename the results folders so each starts…), then 461c, 463c, 464c" }
+    { id: "G", name: "Held", note: "466c (Run 11, the chart series and the cumulativ…), then 451c, 461c, 463c, 464c" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
@@ -285,9 +285,10 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "457r", lane: "E", at: 0, len: 1, st: "ready", t: "Source confirmation, the remainder: the files only the author can supply", needs: [], why: "", files: "" },
     { id: "460r", lane: "5", at: 0, len: 2, st: "ready", t: "Source confirmation, the remainder: applying the rulings", needs: [], why: "Make every change the rulings call for, through the project workflow, and report the exact result for review.", files: "" },
     { id: "461c", lane: "G", at: 0, len: 2, st: "hold", t: "Run 12: the conformed-sources run", needs: [{ id: "442c" }, { id: "460r" }], why: "Repeat run 11 with every input the author's rulings changed (vintages, definitions, corrected figures, a source swapped) applied, and print run 11 against run 12 with an attribution per input.", files: "" },
-    { id: "463c", lane: "G", at: 0, len: 3, st: "hold", t: "The chart generator: 2D figures from a spec", needs: [{ id: "442c" }], why: "Every figure the papers need is produced by a command from a short **chart spec** and a data table, never drawn by hand.", files: "" },
+    { id: "463c", lane: "G", at: 0, len: 3, st: "hold", t: "The chart generator: 2D figures from a spec", needs: [{ id: "466c" }], why: "Every figure the papers need is produced by a command from a short **chart spec** and a data table, never drawn by hand.", files: "" },
     { id: "464c", lane: "G", at: 0, len: 3, st: "hold", t: "The 3D explorer: the extent of the WDT", needs: [{ id: "463c" }], why: "An interactive 3D chart of the space the WDT works in: where the promise holds, where it fails, how far the design reaches.", files: "" },
-    { id: "465r", lane: "O", at: 0, len: 1, st: "hold", t: "Source confirmation, the remainder: the fourth reader pass (seven public pages)", needs: [], why: "Seven rows name a public page the readers did not open or opened beside the right one: the GOV.UK income tax rates and CGT rates pages, the HMRC CGT statistics commentary (three rows), the Groom and Maddison working paper, and the OECD 2025 record.", files: "" }
+    { id: "465r", lane: "O", at: 0, len: 1, st: "hold", t: "Source confirmation, the remainder: the fourth reader pass (seven public pages)", needs: [], why: "Seven rows name a public page the readers did not open or opened beside the right one: the GOV.UK income tax rates and CGT rates pages, the HMRC CGT statistics commentary (three rows), the Groom and Maddison working paper, and the OECD 2025 record.", files: "" },
+    { id: "466c", lane: "G", at: 0, len: 1, st: "ready", t: "Run 11, the chart series and the cumulative burden statistic", needs: [], why: "1.", files: "" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
