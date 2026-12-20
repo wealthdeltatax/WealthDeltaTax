@@ -1,0 +1,124 @@
+# 442c: run 11, the confirmation run (results/442c-run11/). Written from project/github/study-caller.yml.template. A study run, not a check: a push starts it only with a tag in the head commit message: [dry] (one cell-seed of every arm kind of run 10's driver, and of the windows arm, timed, and the checks),
+# [digit] (the early check: arm C at ten paces, 60 cell-seeds, against run 10's stored rows). Every other stage is dispatched (workflow_dispatch, mode): base (four parts), p2, ph15 (two parts), ph10, windows (four parts). Reading a finished run: dispatch .github/workflows/read.yml (291c).
+name: 442c run 11 confirmation
+run-name: ${{ inputs.by || 'code' }} 442c run 11 confirmation ${{ inputs.mode || (contains(github.event.head_commit.message, '[dry]') && 'dry') || (contains(github.event.head_commit.message, '[digit]') && 'digit') || '' }}
+on:
+  push:
+    branches: ['code/442*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      mode: {description: 'dry, digit, base, p2, ph15, ph10 or windows', default: 'dry', type: choice, options: [dry, digit, base, p2, ph15, ph10, windows]}
+concurrency:
+  # the tag is in the group name: an untagged push (the commit that records a run id) falls in another group and cannot replace a queued study run
+  group: study-442c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && inputs.mode || contains(github.event.head_commit.message, '[dry]') && 'dry' || contains(github.event.head_commit.message, '[digit]') && 'digit' || 'none' }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  dry-base:
+    if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'dry') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[dry]'))
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 442c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/442c-run11/run.py --stage base --dry --workers 2 --out out
+      out_dir: out
+      artifact: ${{ format('442c-base-{0}', github.run_id) }}
+      timeout: 120
+      print: meta.json rows.csv
+      print_max_kb: 6000
+  dry-windows:
+    if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'dry') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[dry]'))
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 442c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/442c-run11/run.py --stage windows --dry --workers 2 --out out
+      out_dir: out
+      artifact: ${{ format('442c-windows-{0}', github.run_id) }}
+      timeout: 120
+      print: meta.json rows.csv
+      print_max_kb: 6000
+  digit:
+    if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'digit') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[digit]'))
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 442c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/442c-run11/run.py --confirm-full 442c --stage digit --workers {nproc} --out out
+      out_dir: out
+      artifact: ${{ format('442c-digit-{0}', github.run_id) }}
+      timeout: 120
+      print: meta.json digit.json rows.csv r1.csv
+      print_max_kb: 8000
+  base:
+    if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'base') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[run]'))
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 442c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/442c-run11/run.py --confirm-full 442c --stage base --workers {nproc} --out out --parts 4 --part ${{ matrix.part }}
+      out_dir: out
+      artifact: ${{ format('442c-base-{0}-{1}', matrix.part, github.run_id) }}
+      timeout: 350
+      print: meta.json digit.json rows.csv r1.csv
+      print_max_kb: 9000
+  p2:
+    if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'p2') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[p2]'))
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 442c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/442c-run11/run.py --confirm-full 442c --stage p2 --workers {nproc} --out out
+      out_dir: out
+      artifact: ${{ format('442c-p2-{0}', github.run_id) }}
+      timeout: 200
+      print: meta.json digit.json rows.csv
+      print_max_kb: 6000
+  ph15:
+    if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'ph15') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ph15]'))
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 442c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/442c-run11/run.py --confirm-full 442c --stage ph15 --workers 2 --out out --parts 2 --part ${{ matrix.part }}
+      out_dir: out
+      artifact: ${{ format('442c-ph15-{0}-{1}', matrix.part, github.run_id) }}
+      timeout: 350
+      print: meta.json rows.csv
+      print_max_kb: 6000
+  ph10:
+    if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'ph10') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[ph10]'))
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 442c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/442c-run11/run.py --confirm-full 442c --stage ph10 --workers {nproc} --out out
+      out_dir: out
+      artifact: ${{ format('442c-ph10-{0}', github.run_id) }}
+      timeout: 350
+      print: meta.json rows.csv
+      print_max_kb: 6000
+  windows:
+    if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'windows') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[windows]'))
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 442c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/442c-run11/run.py --confirm-full 442c --stage windows --workers 2 --out out --parts 4 --part ${{ matrix.part }}
+      out_dir: out
+      artifact: ${{ format('442c-windows-{0}-{1}', matrix.part, github.run_id) }}
+      timeout: 350
+      print: meta.json rows.csv
+      print_max_kb: 6000
