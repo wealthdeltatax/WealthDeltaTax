@@ -11,8 +11,8 @@ Made on the decision sheet (an artifact; the 23 answers were read back from its 
 | REG-I-M8b-S31 | range £2bn to £2.3bn | register low 2 (Resolution Foundation), high 2.3 (IFS) |
 | REG-I-M8g-S31 | show both horizons | −4 at five years, −10 in the long run, each labelled |
 | REG-I-D7d-S43 | use £101.5bn (latest HMRC) | register 101.5, vintage named; ledger row to the HMRC bulletin |
-| REG-I-W1a-SW1 | range 11 to 18, labelled | 18 is the Norwegian 10th-to-90th percentile gap (Fagereng et al.); **the author has not said which measure the 11 is: see open points** |
-| REG-I-W1b-SW1 | keep 4.5, derivation in the note | the note was left empty: **the derivation is still needed** |
+| REG-I-W1a-SW1 | range 11 to 18, labelled | 18 is the Norwegian 10th-to-90th percentile gap (Fagereng et al.); the 11 is the before-tax gap controlling for risk and demographics (Fagereng et al., p.156, Table 9); 10 is after tax (p.141); 18 is unconditional (p.139, Figure 5). Range 11 to 18 as ruled |
+| REG-I-W1b-SW1 | keep 4.5, derivation in the note | derivation: $1 in 2004 became $2.4 for the top 0.1% and $1.5 at the 75th percentile by 2015 (Figure 12 text, p.164); annualised over 11 years, 8.3% and 3.8%, a gap of 4.5 points; one pair, low confidence, not the top 1% against the median; labelled derived, the source prints no annual gap |
 | REG-I-W5c-SW4 | range 16.5% to 18%, with 23% as a stress case | 23 is the share if estimated missing top wealth is captured (Resolution Foundation, Before the fall) |
 | REG-I-T1d-ST4 | use about 19.7% (April 2026 median) | agent 5 recomputes from the ASHE median weekly £811.20 and the 2026-27 rates and writes the exact figure and the recipe |
 | REG-I-H3f-SH2 | disposable income, £9,600 and £116,600 | basis named: ONS Effects of taxes and benefits, FYE 2024, disposable income |
@@ -35,9 +35,5 @@ Made on the decision sheet (an artifact; the 23 answers were read back from its 
 
 Citation keys stay as held until the papers are rebuilt (460r writes the key-to-new-record map and the list of paper uses for each; Shaviro2021 and Hasen2017 will want new keys then).
 
-## Open points (only the author can supply; neither blocks 460r)
-1. **W1a:** which measure the central 11 is (the register range is 10, 11, 18).
-2. **W1b:** the derivation of 4.5 (the note box was empty; the source prints cumulative dollars, $1.5 and $2.4).
-Until supplied, 460r labels both rows "derivation not stated" and the ledger keeps them as judgement.
-
-3. **H3f (guru-added, 2026-12-20, found when the dependent briefs were checked):** the ruling reads "disposable income, £9,600 and £116,600", but those two figures are ONS *original* income (FYE 2024). The disposable pair is £15,200 (poorest fifth) and £85,600 (richest fifth); final income is £25,700 and £85,100. Which basis did the author mean: disposable (15,200 and 85,600) or original (9,600 and 116,600)? 460r does not apply this row until the author answers.
+## Open points: none (2026-12-20, 17:40)
+The two open points were answered from the register and confirmed by the author: W1a's 11 is the before-tax, risk-and-demographics-adjusted gap; W1b's 4.5 is the annualised difference of the two cumulative figures. Also ruled the same day: **the late cap (456c G2) is not adopted**: no help at year 100 (the plain gate's fund is already within precedent, about 2.2 to 4.1 times GDP at x 34 and 70) and it fails by year 300; fund size beyond year 100 is reported as a labelled range (442c R3) and is not a failure condition. The late cap is not a run 11 arm.

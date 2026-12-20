@@ -1,6 +1,6 @@
 # 454: Source confirmation, the remainder (3 of 3): the author's rulings and files
 
-- **Status:** done 2026-12-20 14:23; the author's 23 rulings are in `results/416r-source-check/rulings-454r.md` (two items still to supply: the measure behind W1a's 11 and the derivation of W1b's 4.5)
+- **Status:** done 2026-12-20 17:40; the author's 23 rulings and the two answers (W1a, W1b) are in `results/416r-source-check/rulings-454r.md`; no open points
 - **Agent:** author
 - **Needs:** none
 - **Length:** 2
