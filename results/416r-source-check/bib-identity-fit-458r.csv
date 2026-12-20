@@ -1,0 +1,46 @@
+key,section,in_the_nine,identity_verdict,identity_detail,claim_fit_verdict,claim_fit_detail,route,apply_without_author
+Auerbach1991,B,,same-work,AER 81(1) 167-178 (1991); the URL is the 1988 NBER WP,unchecked,subject fits; sentence not read,460r,no
+AviYonahMazzoni2019,C,,unresolved-no-record,no record in two searches (not proof),unchecked,not read,459r,no
+BollEtAl2026,B,,same-work,"NBER w35218: first author Jasper, not Jonas",unchecked,subject fits; sentence not read,460r,yes
+Dahl1985,B,,same-work,year 1985 or 1986 unresolved (paperback may be 1986),unchecked,sentence not read,454r,no
+DiasEtAl2025,A,,wrong-identifier,the held DOI or URL resolves to another work; the intended work exists by title,unchecked,title and subject fit the citing topic; the work was not read,459r,no
+EuropeanCommission2026,B,yes,same-work-other-volume,"the record is Volume 2 (case studies), 7 corporate and 21 named authors, ISBN 978-92-68-38939-3",fits-in-kind,wealth-taxation topic fits; the H4 comparison not checked,459r,no
+Fishkin2009,B,,same-work,print edition 2009 (the OUP online date 2011 is not the edition),unchecked,sentence not read,none,no
+FungWright2003,B,,same-work,Fung and Wright are editors; Verso is the publisher,unchecked,sentence not read,460r,yes
+Gangl2015b,C,yes,duplicate-of-Gangl2015a,"the matching real work is Gangl et al. 2015, New Ideas in Psychology 37, 13-23 (already Gangl2015a)",not-confirmed,'corporate taxpayers' is not in the title; the real paper is about taxpayers in general,454r,no
+GarbintiEtAl2026,B,,same-work,"NBER w31333: issue date June 2023, revision May 2026",unchecked,sentence not read,454r,no
+HMRC2025a,B,,same-work,"the URL opens the annual-report landing page, not the executive summary",unchecked,sentence not read,459r,no
+HMTreasury2023,D,,unresolved,page did not open; no gov.uk page of that name found,unchecked,not read,459r,no
+Harberger1965,C,yes,same-work-details-open,chapter exists; container and page range 110-144 unverified,fits,origin of the self-assessment mechanism,459r,no
+Hasen2017,B,yes,wrong-publication-and-author,"the held literature PDF is David Hasen, 'Accretion-Based Progressive Wealth Taxation', Florida Tax Review 20 (2017); the entry is Richard Hasen's Plutocrats United (Yale UP)",fits,"the papers' sentences (progressive accretion wealth tax, Part III.A.1, the Shaviro-Bankman-Weisbach counter-argument) describe David Hasen's article; this supersedes 455r 'doubtful'",454r,no
+IAIS2017,D,,unresolved,"landing page not opened; ICP versions differ by year (2017 single principle, 2018, 2024)",unchecked,not read,459r,no
+ICMIF2020,D,yes,same-publisher-other-title,"the PDF is 'A practical guide to understanding mutual insurance' (Edition 1), no printed date",fits-in-kind,a Governance chapter exists; 'standard practice globally' not checked,454r,no
+IMF2021Norway,D,,same-work-other-url,IMF record 50199 (2021/06/08) holds the title; the held URL id differs,unchecked,not read,459r,no
+IVSC2022,B,,same-publication-other-edition,the current page shows the 2024 edition; the entry names 2022,unchecked,sentence not read,454r,no
+IacononoSmedsvik2024,B,,same-work,SSRN 4991833: co-author is Bård Smedsvik,unchecked,sentence not read,460r,yes
+JakobsenEtAl2020,A,,wrong-identifier,the held DOI or URL resolves to another work; the intended work exists by title,unchecked,title and subject fit the citing topic; the work was not read,459r,no
+JordaEtAl2019,A,,wrong-identifier,the held DOI or URL resolves to another work; the intended work exists by title,unchecked,title and subject fit the citing topic; the work was not read,459r,no
+KlevenEtAl2024,A,,wrong-identifier,the held DOI or URL resolves to another work; the intended work exists by title,unchecked,title and subject fit the citing topic; the work was not read,459r,no
+Levi1988,B,,same-work,first edition 1988 (the UC Press page shows the 1989 printing),unchecked,sentence not read,none,no
+LondonoVelezAvilaMahecha2025,A,,wrong-identifier,the held DOI or URL resolves to another work; the intended work exists by title,unchecked,title and subject fit the citing topic; the work was not read,459r,no
+LusardiEtAl2011,A,,wrong-identifier,the held DOI or URL resolves to another work; the intended work exists by title,unchecked,title and subject fit the citing topic; the work was not read,459r,no
+McKinseyGWW2026,B,,same-work,the URL is 'Household wealth watch' which links the report; the report has its own page,unchecked,sentence not read,460r,yes
+NorwayRevBudget2020,D,,same-work-other-url,the ministry pages exist under other ids,unchecked,not read,459r,no
+OECD2025,D,,same-work-other-title,"OECD Taxation Working Paper No. 72, doi 10.1787/9e33bd2b-en; author and date differ between reads",unchecked,the 14-of-38 exit-tax count not checked,459r,no
+OSullivan1998,D,,unresolved-probable,Service Industries Journal 18(4) 145-161 carries 'Ownership and Governance in the Insurance Industry'; title and DOI differ from the entry,unchecked,not read,459r,no
+ResolutionFoundation2020,B,yes,same-work,"authors Advani, Bangham and Leslie; page dated 3 Jan 2021 (PDF under /2020/12/)",not-assessable,no in-text citation in papers/legacy,454r,no
+ResolutionFoundation2026,B,,same-work,"'The OBR: 15 years on', authors Curtice, Smith and Stone, 19 Feb 2026",unchecked,sentence not read,460r,yes
+Ross2004,A,,wrong-identifier,the held DOI or URL resolves to another work; the intended work exists by title,unchecked,title and subject fit the citing topic; the work was not read,459r,no
+SaezZucman2022,A,,wrong-identifier,the held DOI or URL resolves to another work; the intended work exists by title,unchecked,title and subject fit the citing topic; the work was not read,459r,no
+Shakow1986,A,,wrong-identifier,the held DOI or URL resolves to another work; the intended work exists by title,unchecked,title and subject fit the citing topic; the work was not read,459r,no
+Shaviro2021,B,yes,no-record,no Shaviro article with this title; 'Taxing Gains at Death' is Zelenak (1993),does-not-fit,the title belongs to another author and year,454r,no
+Simons1938,B,,same-work,subtitle 'the definition of income as a problem of fiscal policy' omitted,unchecked,sentence not read,460r,yes
+TaxWatch2025,B,,same-work-other-edition,'State of Tax Administration 2024' dated 10 Oct 2024; a 2025 report also exists,unchecked,sentence not read,454r,no
+Tsebelis2002,B,,same-work,Princeton UP; Russell Sage Foundation co-publisher not confirmed,unchecked,sentence not read,460r,no
+UBS2025,B,,same-work-other-edition,the URL shows the 2026 report; no 2025 edition on the page,unchecked,sentence not read,454r,no
+VDem2026,B,,same-work,"v16, March 2026, DOI 10.23696/vdemds26; authors are the dataset's individual authors",unchecked,sentence not read,460r,yes
+Vickrey1939,A,,wrong-identifier,the held DOI or URL resolves to another work; the intended work exists by title,unchecked,title and subject fit the citing topic; the work was not read,459r,no
+Weisbach2000,B,yes,same-work,"'A Partial Mark-to-Market Tax System', 53 Tax L. Rev. 95 (1999); key becomes Weisbach1999",fits,title fits the citing sentence,460r,no
+WeylZhang2022,B,,same-work,"AEJ Policy 14(3), title 'Depreciating Licenses' (no 'and Market Power')",unchecked,sentence not read,460r,yes
+Wilson1980,B,,same-work,Wilson is the editor of The Politics of Regulation (Basic Books 1980),unchecked,sentence not read,460r,yes
+Zelenak2021,D,yes,same-work,"'The Deductibility of Capital Losses in a Mark-to-Market Regime', 172 Tax Notes 1965-1972 (Duke CV)",fits-in-kind,"the recommendation against refunds, on political grounds, is paywalled and unchecked",459r,no
