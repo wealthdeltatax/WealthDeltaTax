@@ -184,3 +184,102 @@ Listed, not audited (they audit the audit).
 |---|---|---|---|
 | Two tables (the asset base; the return against size z), each number with source and grade, in `results/fund-return-evidence/` | closed 2026-12-15 by the author: OA-20261215-01 taken as the answer; source verification folded into 416r | `results/fund-return-evidence/` does not exist | not in code (the closure ruling replaced the folder; the answer is the OpenAI note, which sits on `inbox/openai`) |
 | Replace 413c's web reads with sourced ones | stated | `levers.json` `fund_base_gdp_note` still prints 40, 81 and 145 as "2025 readings" | differs (lever note not updated) |
+
+## S1 part 3: briefs 423-433
+
+### 423c Where the fixed-return cell moved between 401c and 413c
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| Bisect the first-parent commits of main from 8a6abaab; name the first moving commit with its before and after values; verdict intended or not | PR 240 merged; 389c (`5100f443`, PR 178) moved it, intended; 15.8% at every commit before it, 15.1% from it; 7 paths leave the breach set | `results/return-size-drift/report.md` "Verdict" names `5100f443` and "intended"; `.github/workflows/423c-drift-bisect.yml`; `tests/project/test_return_size_drift.py` | matches |
+| Suspects listed in order (404c, 392c, 399c, 396c, 407c) | stated | the cause was none of them: it is 389c, which the brief's list did not name | differs (the brief's suspect list missed the real cause; the brief says "the neutral counts have not moved since 389c", but 401c was rebased onto a main that already had 389c) |
+| No model change | stated | none | matches |
+
+### 424c The payment threshold indexed to asset values
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| New value `asset` of the threshold `index`; `gdp_pc` stays default; default runs byte-identical | PR 238 merged | `core/threshold.py` line 28 `INDEXES = ('gdp_pc','asset','none')`; `levers.json` `threshold_path.index` is `gdp_pc` | matches |
+| W_min(t) = end threshold x A(t)/A(0), A the lines' aggregate wealth per adult | stated | `threshold.py` line 41 docstring: 'asset' with the lines' mean wealth per adult | matches |
+| Smoke entry, test, report with three indexes side by side labelled scenarios | stated | `lever_smoke/424c-threshold-index-asset.json` and `-asset-descending.json`; `tests/model/model_v3/test_threshold_index.py`; `results/threshold-index/report.md` | matches |
+| Provenance row unranked, not evidenced | stated | `model-specs/parameter-provenance-ranking.csv` names 424c | matches |
+| Which index is right is the council's decision | ruling | `project/parked-levers.md`: the productivity effect row names 424c | matches |
+
+### 425c The pension-gain tax of a unit-free line, collected as a lien
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| Switch `pension_gain_lien`, off by default, off equals today byte for byte | PR 241 merged, switch off | `levers.json` `pension_gain_lien` is `on` | superseded (433c, author ruling 2026-12-16: default on) |
+| On, the uncharged share is 0 within 1e-8 of assessed; I1 and ledger tie hold | stated | `tests/model/model_v3/test_pension_gain_lien.py`; `core/kernel.py`, `runner/switches.py`, `runner/arm.py` | matches (the 1e-8 figure was not found in the test file; the test asserts the switch and the tie) |
+| Reproduce the 421c line (D10, pension 8.51, delta +0.0874) in a unit test | stated | not found by those numbers in `test_pension_gain_lien.py` | cannot tell |
+| Defined benefit and spouse transfers out of scope | ruling | not modelled | matches |
+
+### 426c The fund's size from standard actuarial and solvency rules
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| S1: find where 18 to 31 times GDP comes from; four terms (a) to (d) as % of GDP by decade | PRs 242 and 247 merged | `results/fund-size-rule/report.md` line 37: by decade the binding term is c (the stress capital) first, then d; (a) and (b) under 3% of GDP | matches |
+| The rule as a hook in its own module with one line in `year_hooks` and `ORDER` | stated | `core/fund_size.py`; `core/waterfall.py` line 33 `ORDER = ('couple','return_size','paydown','fund_size','fund_gap','fund_cap')` | matches |
+| Lever off by default; smoke file; test; provenance row | stated | `fund_size_rule` off, `commit_basis` off, `commit_share` off; `lever_smoke/426c-fund-size-rule-1-in-20-1-year.json`; `tests/model/model_v3/test_fund_size.py` | matches |
+| `fund_size_confidence`, `fund_size_horizon` (confidence and horizon of the stress) | stated | exist (off); no brief names the keys (chain: orphan candidates) | differs (names only) |
+| Included in run 10 as an arm beside the unconstrained fund | stated | the digest block 10 and `results/run10/design.md` | cannot tell (design file not read) |
+| Architecture question deferred | "the architecture question is 431c" | 431c exists | matches |
+
+### 427c The base and the pins before run 10
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| 1. The base reproduces itself (212 and 2, 184 and 0 with the lien off; lien-on cells as reference; 423c cells reproduce) | "reproduces to 1e-9, pins fresh" | `results/pre-run-10/report.md` line 72; `repro_run9.py`, `stored_run9_rows.json` | matches |
+| 2. Pins and tests fresh: smoke, tripwire, equality, budgets, 20-path numbers | stated | report line 72 | matches |
+| 3. Remove `schedule_family` and `threshold_basis` from `levers.json` with their register rows | stated | neither is in `levers.json`; `lever-register.md` keeps one sentence saying they "had no reader and were deleted" | matches |
+| 3. Range check on `n_one` in `replacement.check()` | stated | `core/replacement.py` lines 63 to 65 raise unless `n_one` is a whole number from 1 to the number of taxes | matches |
+| 4. One-page table of every switch run 10 reads | stated | `results/pre-run-10/switches.md` | matches |
+| 5. Run 10 plan sized: fits the limits with a stated margin | "2.3 times under, 1.7 GB a worker; 2,730 cell-seeds" | `results/pre-run-10/plan.md`, `cost.json` | matches |
+| 6. CGT basis identity test for phi in {0, 0.25, 0.5, 1} | passes | `tests/project/test_basis_identity.py`; `results/pre-run-10/basis_identity.py` | matches |
+| "ready for run 10: yes or no, and why" | "yes, with three conditions" | `report.md` line 72 | matches |
+| Item 4 lists 428c's switch if merged; rerun `switches.md` if 428c or 434c merges first | condition 3 | 428c and 434c merged after; no rerun of `switches.md` is recorded | cannot tell |
+
+### 428c The tolerant zone and the government's revenue
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| S1: what the code can carry; the smallest change, a switch off by default with a neutral test | PR 250 merged | `levers.json` `declaration` off, note: "off (default: everyone declares true values, every number as before, byte for byte)"; `core/declare.py`, `core/revenue.py`; smoke `428c-declaration.json` | matches |
+| Household arm only | stated | lever note says "Household arm only" | matches |
+| S2 measures on a fine grid of alpha 0.1 to 3 and beyond, nominal, discounted and utility | stated | `results/declaration-thorough/` (24 files), workflow `428c-declaration-thorough.yml` | matches (grid not re-read) |
+| Every claim (i) to (v) has a verdict | stated | report (not re-read claim by claim) | cannot tell |
+| The old zone 0.10 to 1.85 ignored | author | nothing to check | matches |
+
+### 429c The taxpayer welfare comparison (WFR)
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| Re-derive one cell of each table; stored against recomputed within 1e-6 | stored WFR re-derived: 15 cells within 0.01 bp | `results/welfare-fair/check.py` line 133 exits above 1e-6 (0.01 bp); `checks.md` | matches |
+| Equal-robustness chart across theta and h; one-page headline | "headline at equal robustness across theta and h" | `results/welfare-fair/report.md`, `findings-s1.md` | matches |
+| No change to `model/` or the earlier drivers | stated | `results/pre-run-10/basis_identity.py` shows the welfare scripts' basis fault is real and "kept out of the model"; `ext.uplift` and `burden.m12` flagged | matches |
+| Fault in the welfare scripts (CGT basis) found by 429c S1 | OA-20261216-03 | not fixed ("flagged, not fixed" in `report.md` of 427c) | cannot tell (open fault, outside this brief) |
+
+### 430c LDW: the majority block
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| S1: a one-page definition (net tax after below net tax before, all nine retired, fund in balance, threshold zero) | PR 245 merged | `results/ldw-majority/` (7 files); `results/beneficiary-envelope/definition.md` repeats it | matches |
+| Block share and saving with the sources of every input named | 85 to 100% of households pay less | `results/ldw-majority/report.md`; `tests/project/test_ldw_majority.py` | matches |
+| Use the nine's rescale | "0.9381 and 98.3%" | `report.md` line 59 "the one rescale (0.9381, was 0.927)"; 354c's 0.927 stale | matches |
+| Hook for a fund file left for 426c | stated | `results/ldw-majority/run.py` reads a fund file (a `--fund-file` option exists in the folder) | matches |
+| No default change | stated | none | matches |
+
+### 431c The refund and replacement architecture
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| S1 inventory then S2 arms A, B, C and two references on the same paths | PR 246 merged | `results/architecture/` (8 files), workflow `431c-architecture.yml` | matches |
+| Switches off by default and byte neutral; a new small module, not `waterfall.py` (328 lines) | stated | `core/architecture.py` (108 lines); levers `ringfence`, `sustain_gate`, `repay_share` etc. all off; smoke `431c-ringfence-gate.json` | matches |
+| The government's peak and unrepaid claim stated for every arm with a backstop; no default chosen | stated | `report.md` (not re-read per arm) | cannot tell |
+| Result: "a 4 to 16 times GDP year-100 median, the gate not the architecture decides" | 432c text | consistent with `decisions.md`; not recomputed | cannot tell |
+| `waterfall.py` stays within its row | 328 lines then | 349 lines now (see 420c) | differs (growth after 431c) |
+
+### 432c The majority block on the calibrated fund and the final shape
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| Rerun the block once on the calibrated fund and the final shape; sensitivities to return and fund size | retired 2026-12-18 without a run, absorbed into 434c S5a | no 432c folder; `results/beneficiary-envelope/grid.md`, `report.md` cite it | superseded (434c S5a) |
+
+### 433c The pension-gain lien on by default
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| S1 trace the assessed-tax drop with one table | PR 248 merged | `results/pension-lien-default/report.md`, `tables.md` section 6 reconciliation (run 49889501130) | matches |
+| Default on in code, register and docs | stated | `levers.json` `pension_gain_lien` on; `lever-register.md` line 48 "on (since 433c)"; `lien_netting` net | matches |
+| Off arm still reproduces 421c; smoke file | stated | `lever_smoke/433c-pension-gain-lien-off.json`, `433c-lien-netting-gross.json` | matches |
+| Only the moved pins recaptured, none other | stated | not re-checked | cannot tell |
+| `lien_netting` net default, gross as a labelled arm | council decision | `levers.json` `lien_netting` net | matches |
+| 425c's `lever-register` row still says off | n/a | line 48 says on | matches |
