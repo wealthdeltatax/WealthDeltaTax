@@ -1,4 +1,4 @@
-# 456c S3: the gate steered by the break-even fund and a late cap (results/456c-gate-break-even/). A study run, not a check: [dry] in the head commit message of a push to the branch runs the smoke size only; [run] runs it and then, if it passes, the reference cell (11 arms, one job); [cells] runs it and then the 18 cells for uncapped, g0 and the arms in results/456c-gate-break-even/cells-arms.txt (a push cannot pass inputs; a dispatch can: stage cells, arms).
+# 456c S3: the gate steered by the break-even fund and a late cap (results/456c-gate-break-even/). A study run, not a check: [dry] in the head commit message of a push to the branch runs the smoke size only; [run] runs it and then, if it passes, the reference cell (11 arms, one job); [cells] runs it and then the 18 cells for uncapped, g0 and the arms in results/456c-gate-break-even/cells-arms.txt (a push cannot pass inputs; the arms are never an input).
 name: 456c gate break even
 run-name: 456c ${{ inputs.by || 'code' }} gate break even ${{ (inputs.smoke || contains(github.event.head_commit.message, '[dry]')) && 'dry' || (inputs.stage == 'cells' || contains(github.event.head_commit.message, '[cells]')) && 'cells' || 'ref' }}
 on:
@@ -9,7 +9,6 @@ on:
       by: {description: 'Role tag shown in the run name', default: 'code'}
       smoke: {description: 'Smoke size only (the dry run)', type: boolean, default: false}
       stage: {description: 'ref (the reference cell) or cells (the 18 cells)', default: 'ref'}
-      arms: {description: 'Stage cells: the arms besides uncapped and g0, comma separated (g1_c100, g2_m50, ...)', default: ''}
 concurrency:
   group: study-456c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') || contains(github.event.head_commit.message, '[cells]') || contains(github.event.head_commit.message, '[dry]') }}
   cancel-in-progress: false          # a cancel would lose the run
@@ -50,7 +49,7 @@ jobs:
     with:
       brief: 456c
       role: ${{ inputs.by || 'code' }}
-      driver: results/456c-gate-break-even/run.py --stage cells --arms '${{ inputs.arms }}' --arms-file results/456c-gate-break-even/cells-arms.txt --parts 4 --part ${{ matrix.part }} --workers {nproc} --out out
+      driver: results/456c-gate-break-even/run.py --stage cells --arms-file results/456c-gate-break-even/cells-arms.txt --parts 4 --part ${{ matrix.part }} --workers {nproc} --out out
       out_dir: out
       artifact: gate-break-even-part-${{ matrix.part }}
       timeout: 300
@@ -60,7 +59,7 @@ jobs:
     with:
       brief: 456c
       role: ${{ inputs.by || 'code' }}
-      driver: results/456c-gate-break-even/run.py --stage cells --arms '${{ inputs.arms }}' --arms-file results/456c-gate-break-even/cells-arms.txt --merge fetched --out out
+      driver: results/456c-gate-break-even/run.py --stage cells --arms-file results/456c-gate-break-even/cells-arms.txt --merge fetched --out out
       tables: results/456c-gate-break-even/tables.py out
       out_dir: out
       artifact: gate-break-even-results

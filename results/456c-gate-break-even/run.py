@@ -111,7 +111,7 @@ def extra(raw, hk, R, seed_pct):
     kk = 3
     Tc, Dc = np.cumsum(np.vstack([np.zeros((1, P)), m1a + m1b]), axis=0), np.cumsum(np.vstack([np.zeros((1, P)), Dg]), axis=0)
     rgc = AR.fz.stress(rr, np.zeros_like(gdp), gdp, 20, 1)[2]
-    for y in YEARS:
+    for y in (30,) + YEARS:
         if y > T:
             continue
         lo = max(0, y - kk)
@@ -119,7 +119,8 @@ def extra(raw, hk, R, seed_pct):
         Fd = np.maximum(Dm - Tm, 0.0) / max(float(np.median(rgc[lo:y])) - 0.002, AR.fz.RG_MIN)
         sy = 100.0 * stock[y - 1] / gdp[y - 1]
         out.update({f'idyD_gdp_p50_y{y}': pc(Fd, 50), f'D_y_vs_M1d_p50_y{y}': pc(Dg[y - 1] - D[y - 1], 50), f'over1_pct_y{y}': 100.0 * float((sy > Fd).mean()), f'over2_pct_y{y}': 100.0 * float((sy > 2.0 * Fd).mean()),
-                    f'fund_over_idyD_p50_y{y}': pc(np.where(Fd > 1e-6, sy / np.maximum(Fd, 1e-6), np.inf), 50)})
+                    f'fund_over_idyD_p50_y{y}': pc(np.where(Fd > 1e-6, sy / np.maximum(Fd, 1e-6), np.inf), 50), f'over3_pct_y{y}': 100.0 * float((sy > 3.0 * Fd).mean()),
+                    f'fs_p05_y{y}': pc(sy, 5), f'fs_p50_y{y}': pc(sy, 50), f'fs_p95_y{y}': pc(sy, 95), f'fm_p05_y{y}': pc(sy / np.maximum(Fd, 1.0), 5), f'fm_p50_y{y}': pc(sy / np.maximum(Fd, 1.0), 50), f'fm_p95_y{y}': pc(sy / np.maximum(Fd, 1.0), 95)})   # fm: the fund over F* with F* floored at 1% of GDP
     for y in (5, 10, 20):
         if y <= T:
             out.update({f'fund_gdp_p10_y{y}': pc(100.0 * stock[y - 1] / gdp[y - 1], 10), f'fund_gdp_p50_y{y}': pc(100.0 * stock[y - 1] / gdp[y - 1], 50)})
@@ -146,6 +147,22 @@ def extra(raw, hk, R, seed_pct):
     for y in (20, 100, 300):
         if y <= T:
             out[f'rel_by{y}_p95'] = pc(rel[:y].sum(axis=0), 95)
+    rb = rel > 1e-9
+    cs = np.where(rb.any(axis=0), rb.argmax(axis=0), -1)                                              # the year the cap first released, per path (-1 never)
+    after = np.arange(T)[:, None] > cs[None, :]
+    reinst = np.asarray(hk.REINST) > 1e-12
+    out.update(rel_years_mean=float(rb.sum(axis=0).mean()), rel_years_p50_of_releasing=pc(rb.sum(axis=0)[cs >= 0], 50) if (cs >= 0).any() else '', rel_by100_mean=float(rel[:min(100, T)].sum(axis=0).mean()), rel_by100_p50=pc(rel[:min(100, T)].sum(axis=0), 50), rel_start_year_p50=pc(cs[cs >= 0] + 1, 50) if (cs >= 0).any() else '',
+               reinst_first_year_p50=pc(reinst.argmax(axis=0)[reinst.any(axis=0)] + 1, 50) if reinst.any() else '', reinst_paths_pct=100.0 * float(reinst.any(axis=0).mean()))
+    if (cs >= 0).any():
+        sel = cs >= 0
+        un = 100.0 * np.asarray(f['unmet'], float) / gdp
+        dr = np.asarray(f['gov_draw'], float) if 'gov_draw' in f else np.zeros((T, P))
+        out.update(after_cap_reinst_pct=100.0 * float((reinst & after)[:, sel].any(axis=0).mean()), after_cap_breach_pct=100.0 * float(((un > 1.0) & after)[:, sel].any(axis=0).mean()), after_cap_draw_pct=100.0 * float(((dr > 1e-9) & after)[:, sel].any(axis=0).mean()),
+                   before_cap_breach_pct=100.0 * float(((un > 1.0) & ~after)[:, sel].any(axis=0).mean()))
+    if 'gap_F' in f:                                                                                  # the break-even requirement after the nine (the floor the cap keeps beside its margin)
+        nd = np.asarray(hk.nine_done)
+        GF = 100.0 * g('gap_F') / gdp
+        out.update(nine_done_paths_pct=100.0 * float(nd.mean()), fstar_at_nine_y300_p50=pc(GF[T - 1][nd], 50) if nd.any() else '', fstar_at_nine_pos_pct=100.0 * float((GF[T - 1][nd] > 0.01).mean()) if nd.any() else '', fstar_at_nine_y100_p50=pc(GF[min(99, T - 1)][nd], 50) if nd.any() else '')
     out.update(reinst_years_mean=float((np.asarray(hk.REINST) > 1e-12).sum(axis=0).mean()), gate_shut_years_mean=float(np.asarray(f['gate_shut']).sum(axis=0).mean()) if 'gate_shut' in f else '')
     if 'gate_envelope_sl' in f:
         for y in (20, 100):
