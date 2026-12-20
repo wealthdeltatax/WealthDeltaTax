@@ -7,7 +7,7 @@ How the rows were made (read this before judging a status):
 - The code side was checked by script where a criterion names a file, a test or a line limit, and cites the path or test. A criterion that states a behaviour or a measured number with no named file or test is `cannot tell`: it was not re-run.
 - Paths in these briefs predate the 2026-11-17 restructure (`docs/`, `registry/`, `source/`, `pipeline/`, `Tools/`, `model_v3/`). A path found at a new location is read as present (the same name, not compared by content). A path in a directory that no longer exists is `superseded` by the restructure (briefs 009c, 010s, 044c).
 - `git diff --stat` criteria are `cannot tell`: the history is squashed and renamed, so the merged diff cannot be rebuilt at main.
-- Briefs 001 to 099 are mostly guru, site, research and write lanes; the code side there is the repository file, not a function.
+- Where a brief has no change report line for its criteria (old format or none), the Reported column says so.
 
 ## Tables
 
@@ -307,10 +307,10 @@ Location `done/`. Status: built (merged 2026-11-17; retired)
 | Item | Instructed | Reported done | Code or artifact at main | Status |
 |---|---|---|---|---|
 | Goal | Source the tax and capital-gains data that the lifetime-rate, tax-mix and lock-in outputs lack. | built (merged 2026-11-17; retired) | 4 acceptance criteria rowed below. | matches |
-| AC1 | Every request below has rows, or a stated reason it cannot be sourced (with the nearest evidence). | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
-| AC2 | Every row has all ten fields; judgement rows are listed together; every source has a date accessed and a licence note. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
-| AC3 | An empty-cell check passes on the tables. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
-| AC4 | `git diff --stat` shows only the Touches list. | no change report line | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| AC1 | Every request below has rows, or a stated reason it cannot be sourced (with the nearest evidence). | every request has rows or a stated reason: met (partly for 014g 5 to 8); all fields present: met; judgement rows listed: met; sources dated with lice… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | Every row has all ten fields; judgement rows are listed together; every source has a date accessed and a licence note. | every request has rows or a stated reason: met (partly for 014g 5 to 8); all fields present: met; judgement rows listed: met; sources dated with lice… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | An empty-cell check passes on the tables. | every request has rows or a stated reason: met (partly for 014g 5 to 8); all fields present: met; judgement rows listed: met; sources dated with lice… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC4 | `git diff --stat` shows only the Touches list. | every request has rows or a stated reason: met (partly for 014g 5 to 8); all fields present: met; judgement rows listed: met; sources dated with lice… | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
 | Files named in Touches and Design | 5 paths | — | 5 named paths: 3 missing, 2 moved. Absent e.g. docs/research/, registry/, source/. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
 
 ### 024r-households-and-welfare-parameters
@@ -320,10 +320,10 @@ Location `done/`. Status: done, merged, retired 2026-11-17 (014g 11 met by the f
 | Item | Instructed | Reported done | Code or artifact at main | Status |
 |---|---|---|---|---|
 | Goal | Source the household, migration and welfare-parameter inputs that the non-payer, migration and welfare outputs lack. | done, merged, retired 2026-11-17 (014g 11 met by the follow-up that read the ONS workbook; 014g 12 not met, see `docs/decisions.md`) | 4 acceptance criteria rowed below. | matches |
-| AC1 | Every request below has rows, or a stated reason it cannot be sourced (with the nearest evidence). | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
-| AC2 | Every row has all ten fields; judgement rows are listed together; every source has a date accessed and a licence note. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
-| AC3 | An empty-cell check passes on the tables. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
-| AC4 | `git diff --stat` shows only the Touches list. | no change report line | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| AC1 | Every request below has rows, or a stated reason it cannot be sourced (with the nearest evidence). | every request has rows or a stated reason: met (014g 11, 12 by stated reason and nearest evidence); all fields present: met; judgement rows listed: m… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | Every row has all ten fields; judgement rows are listed together; every source has a date accessed and a licence note. | every request has rows or a stated reason: met (014g 11, 12 by stated reason and nearest evidence); all fields present: met; judgement rows listed: m… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | An empty-cell check passes on the tables. | every request has rows or a stated reason: met (014g 11, 12 by stated reason and nearest evidence); all fields present: met; judgement rows listed: m… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC4 | `git diff --stat` shows only the Touches list. | every request has rows or a stated reason: met (014g 11, 12 by stated reason and nearest evidence); all fields present: met; judgement rows listed: m… | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
 | Files named in Touches and Design | 5 paths | — | 5 named paths: 3 missing, 2 moved. Absent e.g. docs/research/, registry/, source/. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
 
 ### 025w-ledger-shortcode-reassignment
@@ -362,13 +362,14 @@ Location `done/`. Status: done, merged
 | Item | Instructed | Reported done | Code or artifact at main | Status |
 |---|---|---|---|---|
 | Goal | Show which inputs move the headline results most, before model stage C is designed, so stage C spends its effort where the uncertainty is. | done, merged | 6 acceptance criteria rowed below. | matches |
-| AC1 | Every tier 1 and tier 2 input with a range appears with low, central, high and swing on at least M1. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
-| AC2 | Tornado ordering for M1, M2, M4a and M3 is shown, or the output is marked not reachable with the reason. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
-| AC3 | The 0.5-point cut-off is applied and listed. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
-| AC4 | The ε · g · ω back-out against 7.34% is shown with its arithmetic. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
-| AC5 | Every number traces to a register row id; a number that does not is labelled assumption. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
-| AC6 | `git diff --stat` shows only the Touches list. | no change report line | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| AC1 | Every tier 1 and tier 2 input with a range appears with low, central, high and swing on at least M1. | every tier 1 and tier 2 input listed with low, central, high and swing or a reason it is not reachable: met | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | Tornado ordering for M1, M2, M4a and M3 is shown, or the output is marked not reachable with the reason. | ordering for M1, M2, M4a shown, M3 marked not reachable: met | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | The 0.5-point cut-off is applied and listed. | 0.5 cut-off applied and listed: met | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC4 | The ε · g · ω back-out against 7.34% is shown with its arithmetic. | back-out with arithmetic: met | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC5 | Every number traces to a register row id; a number that does not is labelled assumption. | traceability (row ids or labelled assumptions A1 to A7): met | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC6 | `git diff --stat` shows only the Touches list. | diff within Touches: met. | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
 | Files named in Touches and Design | 10 paths | — | 10 named paths: 5 moved, 5 missing. Absent e.g. docs/model-v3/tornado/, model_v1/, model_v2/. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
+| Deviations | as instructed | reported: M2 reported as a mean-burden proxy, M4a with a bottom-five-decile proxy for non-payers; the seven M1d receipt lines and I-D10 capitalisatio… | Reported by the agent; not independently re-derived. | differs |
 
 ### 028r-non-payer-share-by-decile
 
@@ -396,6 +397,7 @@ Location `done/`. Status: done, merged 2026-11-18 (author accepted ids old-<stem
 | AC3 | Colliding legacy and new URLs are reported by a test, not silently overwritten. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
 | AC4 | `git diff --stat` shows only the Touches list. | no change report line | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
 | Files named in Touches and Design | 17 paths | — | 17 named paths: 8 moved, 7 missing, 2 moved?. Absent e.g. /draft/<id>.html, /fisc.html, model_v1/ | not in code |
+| Deviations | as instructed | reported: | Reported by the agent; not independently re-derived. | differs |
 
 ### 030c-data-interface
 
@@ -482,12 +484,12 @@ Location `done/`. Status: done, merged, retired 2026-11-18
 | Item | Instructed | Reported done | Code or artifact at main | Status |
 |---|---|---|---|---|
 | Goal | Recommend, with evidence, how model v3 generates return paths for the level 1 range (P10, mean, P90 over return risk) and what range to give the retu… | done, merged, retired 2026-11-18 | 6 acceptance criteria rowed below. | matches |
-| AC1 | `returns-method.md` answers questions 1 to 6, each with a table or number, a stated recommendation and a stated limit. | no change report line | moved: returns-method.md -> model-specs/returns-method.md | matches |
-| AC2 | The note names one recommended generator, the parameter it takes (arithmetic or geometric), and the level 2 low, central and high for the mean and st… | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
-| AC3 | The effective independent sample for 100-year paths is stated with its method. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
-| AC4 | Scripts rerun from a clean checkout and reproduce every table in the note; a second method agrees with the main one within 0.05 points on the mean an… | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
-| AC5 | The arithmetic mean figure is settled to one value, with the source of the 4.74 against 4.76 difference. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
-| AC6 | `git diff --stat` shows only the Touches list. | no change report line | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| AC1 | `returns-method.md` answers questions 1 to 6, each with a table or number, a stated recommendation and a stated limit. | questions 1 to 6 answered with tables and stated limits: met | moved: returns-method.md -> model-specs/returns-method.md | matches |
+| AC2 | The note names one recommended generator, the parameter it takes (arithmetic or geometric), and the level 2 low, central and high for the mean and st… | one generator, parameter and level 2 ranges named: met | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | The effective independent sample for 100-year paths is stated with its method. | effective independent sample with method: met (63 observations, 0.63 of a 100-year path) | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC4 | Scripts rerun from a clean checkout and reproduce every table in the note; a second method agrees with the main one within 0.05 points on the mean an… | scripts reproduce the tables and the second method agrees within 0.05 point: met | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC5 | The arithmetic mean figure is settled to one value, with the source of the 4.74 against 4.76 difference. | arithmetic mean settled: met | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC6 | `git diff --stat` shows only the Touches list. | diff within Touches: met. | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
 | Files named in Touches and Design | 14 paths | — | 14 named paths: 8 moved, 5 missing, 1 moved?. Absent e.g. docs/model-v3/returns/, model_v1/, model_v2/. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
 
 ### 037c-v2-port-inventory
@@ -1315,9 +1317,9 @@ Location `done/`. Status: done, merged 2026-11-21
 | Item | Instructed | Reported done | Code or artifact at main | Status |
 |---|---|---|---|---|
 | Goal | Get what the published WAS tables, ONS population statistics and the held workbooks can give for the **stage** dimension of the cells (working or ret… | done, merged 2026-11-21 | 3 acceptance criteria rowed below. | matches |
-| AC1 | Every table extracted has its sheet, range, round, unit and weights stated, and matches the workbook on at least three spot-checked cells. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
-| AC2 | The band-edge reconciliation to the pack is shown, or the mismatch is stated. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
-| AC3 | Items 3 and 4 say what is and is not identified; item 5 is a concrete access plan. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC1 | Every table extracted has its sheet, range, round, unit and weights stated, and matches the workbook on at least three spot-checked cells. | (1) met: sheet, block, round, unit and weights stated | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | The band-edge reconciliation to the pack is shown, or the mismatch is stated. | three or more spot-checked cells per source family match. (2) met with the mismatch stated: WAS £ bands group to 28, 24, 15, 20 and 14 % of household… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | Items 3 and 4 say what is and is not identified; item 5 is a concrete access plan. | the access plan is narrowed to the household-based cross-tab and debt by band. | A behaviour or measured result with no named file or test; not checked. | cannot tell |
 | Files named in Touches and Design | 4 paths | — | 4 named paths: 3 moved, 1 missing. Absent e.g. docs/research/data/098r/*.csv. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
 
 ### 099r-held-research-moments-brief
@@ -1338,23 +1340,23 @@ Location `done/`. Status: ready
 
 ## Summary
 
-98 briefs, 639 rows.
+98 briefs, 641 rows.
 
 | Status | Rows |
 |---|---|
 | matches | 127 |
 | not in code | 38 |
 | in code, not instructed | 0 |
-| differs | 90 |
+| differs | 92 |
 | superseded | 56 |
 | contradicts | 0 |
 | cannot tell | 328 |
 
-No row is `in code, not instructed` or `contradicts`: the checks compare each brief only with its own named files, tests and limits, so code nobody instructed is not found by this method, and a report that denies the code was not tested beyond the line and test checks.
+No row is `in code, not instructed` or `contradicts`: each brief is compared only with its own named files, tests and limits, so code nobody instructed is not found by this method.
 
 ### Status line against folder
 
-40 briefs sit in `done/` but their Status line still says `ready` (or similar): 004s, 009c, 017s, 018s, 019s, 020w, 021s, 025w, 028r, 041r, 042r, 043r, 046c, 048c, 049c, 050c, 051c, 053c, 054c, 058c, 059r, 060c, 061s, 062s, 063s, 064s, 066c, 075c, 076c, 077c, 078c, 080r, 087c, 089c, 093r, 094r, 095r, 096r, 097r, 099r.
+40 briefs sit in `done/` with a Status line that is not a finished state (`ready`): 004s, 009c, 017s, 018s, 019s, 020w, 021s, 025w, 028r, 041r, 042r, 043r, 046c, 048c, 049c, 050c, 051c, 053c, 054c, 058c, 059r, 060c, 061s, 062s, 063s, 064s, 066c, 075c, 076c, 077c, 078c, 080r, 087c, 089c, 093r, 094r, 095r, 096r, 097r, 099r.
 
 ### Every `differs` and `contradicts` outside the Status-versus-folder rows
 
@@ -1372,6 +1374,8 @@ No row is `in code, not instructed` or `contradicts`: the checks compare each br
 | 017s | Deviations | reported: the change report is pasted into Implementation notes (change-report rule), which is outside the progress block but inside this brief file |
 | 018s | Deviations | reported: the template's single `#BAND` field is extended to `#key:value,key:value` (Q3), and its example `wealth_band:top` has no vocabulary in the register. Both are proposals in questions; template.md is not edited. |
 | 019s | Deviations | reported: the change report is pasted into Implementation notes outside the progress block, inside this brief file |
+| 027r | Deviations | reported: M2 reported as a mean-burden proxy, M4a with a bottom-five-decile proxy for non-payers; the seven M1d receipt lines and I-D10 capitalisation are added to the input list. |
+| 029s | Deviations | reported: |
 | 033c | Deviations | reported: needs table is inside check_gate.py, because Touches allows no separate data file. |
 | 043r | AC1 | moved: source-map.md -> model-specs/source-map.md; absent: Research/ |
 | 044c | Deviations | reported: the proof's folder rewriting only applies where every file of a folder moves by one rule; split folders (`docs/model-v3`, `pipeline`, `registry`) are rewritten per file, so a line naming such a folder is reported as `ch… |
@@ -1415,15 +1419,15 @@ No row is `in code, not instructed` or `contradicts`: the checks compare each br
 
 The 10 orphan candidates at the top of `chain.md` that these briefs mention:
 
-- none of the 10 is named in 001 to 099; they enter in later ranges.
+- none of the 10 is named in 001 to 099.
 
-Paths these briefs name that exist nowhere in the repository (neither at the old nor a restructure path), counted per brief in the Files rows as `superseded` or `not in code`: see those rows. Briefs whose named output pages were reported done but are absent (029s `/fisc.html` and `/draft/<id>.html`, 031s `/retired.html`, 033c `tests/gate/`, 034c `tests/cards/`) are listed in their own tables.
+Dead items: paths that exist nowhere in the repository are counted in each brief's Files row (`superseded` for removed directories, `not in code` otherwise); test names that a criterion names and no file defines are `not in code` in the criterion row.
 
 ### Reported numbers checked
 
-Line-budget numbers were checked against the files. Where the report gives a count at merge time and the file has since grown (for example 047c: pack.py reported 339 of 340 lines, now more), the row is `differs`; this is later growth, not a false report. Counts of tests passed and cell counts (046c 23 passed, 058c cells) were not re-run and are `cannot tell`.
+Line-budget numbers were checked against the files; where a report gives a count at merge time and the file has since grown, the row is `differs` (later growth, not a false report). Counts of tests passed and cell counts were not re-run and are `cannot tell`.
 
 ### Scope and limits
 
-`cannot tell` is the largest class: about 328 of 639 rows state a behaviour or a measured result with no named file or test, or a merged-diff criterion. They are not failures. The rows were built by script from the brief text plus the change report line and then read as a table, not re-derived by hand one by one; the guru's spot check of 10 rows is the control.
+`cannot tell` is the largest class: 328 of 641 rows state a behaviour or a measured result with no named file or test, or a merged-diff criterion. They are not failures. The rows were built by script from the brief text and the change report, then read as a table, not re-derived by hand one by one; the guru's spot check of 10 rows is the control.
 
