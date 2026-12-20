@@ -1,7 +1,7 @@
 # 464: The 3D explorer: the extent of the WDT
 
-- **Status:** hold; unassigned (the author, 2026-12-20: axes still to explore, so S1 is a design with the author)
-- **Agent:** none
+- **Status:** hold; agent 4 (author, 2026-12-20); waits for its Needs
+- **Agent:** 4
 - **Needs:** 463c
 - **Length:** 3
 - **Asks:** none

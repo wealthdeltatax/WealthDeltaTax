@@ -1,7 +1,7 @@
 # 463: The chart generator: 2D figures from a spec
 
-- **Status:** hold; unassigned (the author, 2026-12-20: discuss first)
-- **Agent:** none
+- **Status:** hold; agent 4 (author, 2026-12-20); waits for its Needs
+- **Agent:** 4
 - **Needs:** 466c
 - **Length:** 3
 - **Asks:** none
