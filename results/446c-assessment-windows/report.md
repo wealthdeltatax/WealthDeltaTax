@@ -91,7 +91,7 @@ Same cash order of magnitude as `even`, more delayed on the volatile lines, no b
 
 ## 5a. Ruling 1: the n3 trace (run 50587309401 on ca1230a4, `[run3]`, one seed, 1,000 paths, pace x 34, proactive council; `diag.md` sha256 07de96f657cd96b85b402d35594eeca53b515f2e191465f12c6e1e14cb0a784b)
 
-**Verdict: a real mechanism of the design, not a phase artefact and not a code fault.** Section 5 above is superseded on one point: the earlier hypothesis (windows that divide the 30-year generation lock the heirs) is wrong, because n2 and n5 also divide 30 and show nothing. The mechanism is the death calendar.
+**Verdict (read 2026-12-20, then ruled by the guru the same day: a death-calendar artefact; section 5b is the test): the mechanism below is real inside the model, it is not a phase artefact and not a code fault, and it comes from the model's three-year death spacing.** Section 5 above is superseded on one point: the earlier hypothesis (windows that divide the 30-year generation lock the heirs) is wrong, because n2 and n5 also divide 30 and show nothing. The mechanism is the death calendar.
 
 1. **The model's deaths fall only in years divisible by 3.** The walk has 10 death phases over a 30-year generation, so one tenth of the lines dies in each of years 3, 6, ..., 30 and again each generation; in all 18 traced cells the death years mod 3 are {0} and nowhere else (`deaths` column).
 2. **An heir's window starts the year after the death** (spec line 16, `window.py`; the code matches the spec). A synchronised heir therefore closes at death year + n. For n = 3 that is a year divisible by 3 again, for every death phase, so after the first generation every line still closes in the same year, every third year. In years 34 to 60 n3 sync closes 100% of the lines in 9 of 27 years and nothing in the other 18. For n = 2 and n = 5 (traced) and n = 7 (not traced, same argument: it shares no factor with 3) the heirs of the ten death phases close in different years: n5 sync closes at most 20% of the lines in any year, n2 sync at most 50%. So **n2, n5 and n7 "sync" are synchronised only for the first generation (about 30 years) and are staggered after it; n3 sync is the one arm that stays fully synchronised.** n3 stagger closes at most 57% in a year (the death restart partly realigns it).
@@ -101,7 +101,28 @@ Same cash order of magnitude as `even`, more delayed on the volatile lines, no b
 
 **What this changes in the study.** (i) The sync against stagger contrast is clean only for n3; for n2, n5, n7 (n7 by the same argument) and the sync part of `even` it holds for about the first 30 years, after which the sync arms behave as staggered ones. Read the 30-year figures as the sync effect, and say so beside every sync result that reaches past year 30. (ii) The n3 result is a property of the model's three-year death spacing as much as of the window: I expect it to weaken with a finer death calendar (more phases) and to be absent for a window length sharing no factor with 3 (n2, n5 here agree); I did not test the first (no lever; a death-phase count change is a model change) (no lever; a death-phase count change is a model change). (iii) No default moved, no ledger row.
 
-**For the guru (not a stop):** is the death restart the intended clock for heirs (spec line 16 says so), or should an heir keep the line's own clock? Under "keep the clock" n2, n5, n7 sync stay synchronised for 300 years and the sync arms would harden. The code does what the spec says; I changed nothing.
+**Ruled (guru, 2026-12-20):** the n3 result is a calendar artefact until a finer calendar says otherwise; no heir-clock switch; the test is section 5b.
+
+## 5b. The death-calendar test (run 50607815315 on 0a5a6eb, `[run4]`; `tables-phases.md`)
+
+The same arms with `switches.N_PHASE` at 10 (the model), 15 and 30, pace x 34, proactive council, both situations, fund return 4.74 and 3.5, three seeds, 1,000 paths, 180 cells, none failed (four jobs on three CPU types, the numerics flag pinned as before). The 10-phase cells reproduce section 1's n3 sync figures in b (7.8% and 0.90% breach any year, A0 2.33% at 3.5). The window and A0 were checked to get the phase count (the walk holds 1,000 lines a type, so the check is phases x paths up to that cap). A0 equals n1 in every cell.
+
+| situation b, mean of 3 seeds | 10 phases | 15 phases | 30 phases |
+|---|---|---|---|
+| breach any year %, fund 3.5: n3 sync | **7.8** | 0.17 | 0.03 |
+| n3 stagger / n5 sync / A0 | 2.3 / 2.5 / 2.33 | 0.27 / 0.23 / 0.17 | 0.10 / 0.07 / 0.17 |
+| breach any year %, fund 4.74: n3 sync | 0.90 | 0 | 0 |
+| peak refund p95 (% GDP): n3 sync / n3 stagger | **6.14** / 4.01 | 2.55 / 2.69 | 2.51 / 2.54 |
+| situation a, fund 4.74: n3 sync / n3 stagger | **7.83** / 4.68 | 4.09 / 2.99 | 4.05 / 2.80 |
+| unpaid refund balance at year 100 (% GDP, a): sync / stagger | 0.68 / 0.31 | 0.53 / 0.48 | 0.53 / 0.50 |
+
+**What it says.**
+1. **The n3 sync breach is the calendar.** In b at 3.5 it falls from 7.8% to 0.17% at 15 phases and 0.03% at 30, level with the other arms; at 4.74 it is 0. The excess peak refund goes with it (6.14 to 2.5 in b; 7.83 to 4.05 in a). The mechanism of 5a is real at 10 phases and does not survive a finer calendar.
+2. **Cash and PV do not move.** Refund y1 to 30 (% GDP) is the same to three digits at 10, 15 and 30 phases (n3 sync a 0.215, 0.211, 0.209) and the PV of receipts less refunds against n1 moves by 0.1 point or less (n3 sync a, fund 4.74: -4.56%, -4.47%, -4.47%; n5 sync -8.7% at all three). Every PV and cash result of the normal-paths report stands.
+3. **Sync against stagger past year 30 at the finer calendar.** n3 sync's peak refund is 1.4 times n3 stagger's in a (4.05 against 2.80 at 30 phases) and equal in b (2.51 against 2.54); the owed balance at year 100 differs by 0.03 (a). So the sync contrast that remains is a modest peak-refund lump in a, not a liquidity or solvency effect. n5 sync is the same at all three counts (peak 3.3 in a, 0.76 in b), as 5a predicted.
+4. **A side finding, not 446c's.** A0 itself breaches far less at the finer calendar in this setting: b at 3.5 2.33% at 10 phases, 0.17% at 15 and 30; a at 3.5 1.73%, 0.07%, 0. At 4.74 it is about 0 throughout. 441c found the headline's breach stable across 10, 15 and 30 phases; this is a different cell (x 34, the proactive council, fund return 3.5). The absolute breach levels at 3.5 in the normal-paths report are therefore calendar-sensitive in all arms; the ranking of arms and every gap in cash and PV are not. I did not extend this to other studies.
+
+**Consequence for the stresses.** Run them at 10 phases (the model) and at 15, with the n3 sync and n3 stagger arms read at both; at 10 phases they carry the calendar lump, at 15 they do not. Say which is which beside every stress result. No default moved, no ledger row.
 
 ## 6. Open points for the guru
 
