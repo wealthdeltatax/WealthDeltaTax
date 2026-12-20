@@ -1,0 +1,81 @@
+# 466c: run 11's R5 chart series. The sandbox cannot reach the artifact store, so this job downloads the stage artifacts of 442c run 11 (the per-job fragments with the ser_* sketches), runs results/442c-run11/export.py --series, and puts the export on an orphan results branch (files only) and in a workflow artifact. A study run, not a check: a push starts it only with [series] in the head commit message (or workflow_dispatch).
+name: 466c run 11 series
+run-name: ${{ inputs.by || 'code' }} 466c run 11 series
+on:
+  push:
+    branches: ['code/466*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: series-466c-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  series:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[series]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy
+      - name: Download the stage artifacts of 442c run 11
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p art
+          while read -r run name; do
+            [ -z "$run" ] && continue
+            gh run download "$run" --repo "$GITHUB_REPOSITORY" -n "$name" -D "art/$name" || { echo "MISSING $name (run $run): expired or absent"; exit 1; }
+          done <<'LIST'
+          50654244055 442c-base-0-50654244055
+          50654244055 442c-base-1-50654244055
+          50654244055 442c-base-2-50654244055
+          50654244055 442c-base-3-50654244055
+          50657045651 442c-p2-50657045651
+          50657053841 442c-ph15-0-50657053841
+          50657053841 442c-ph15-1-50657053841
+          50657062119 442c-ph10-50657062119
+          50657070670 442c-windows-0-50657070670
+          50657070670 442c-windows-1-50657070670
+          50657070670 442c-windows-2-50657070670
+          50657070670 442c-windows-3-50657070670
+          LIST
+          du -sh art/*; find art -name 'job*.npz' | wc -l
+      - name: Export with the series
+        run: |
+          python -I results/442c-run11/export.py --rows art/*/rows.csv --out out --series --run-id 50654244055+50657045651+50657053841+50657062119+50657070670
+          ls -l out; sha256sum out/*
+          python - <<'PY'
+          import json
+          m = json.load(open('out/manifest.json'))
+          print(json.dumps(m.get('series'), indent=1)[:3000])
+          PY
+      - name: Compare the cells export with the committed one
+        run: |
+          python - <<'PY'
+          import gzip, hashlib
+          a = gzip.open('out/cells.csv.gz').read()
+          b = gzip.open('results/442c-run11/export/cells.csv.gz').read()
+          print('cells.csv same as committed (all five stages, the digit stage excluded as before):', a == b, len(a), len(b))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 466c-series-${{ github.run_id }}
+          path: out
+      - name: Put the export on a results branch (files only)
+        run: |
+          BRANCH="results/466c-series-${{ github.run_id }}"
+          git config user.name 'github-actions'
+          git config user.email 'github-actions@users.noreply.github.com'
+          git checkout -q --orphan "$BRANCH"
+          git rm -rq --cached . || true
+          mkdir -p results-out && cp out/series.csv.gz out/manifest.json out/cells.csv.gz results-out/
+          git add -f results-out
+          git commit -q -m "466c series export of run ${{ github.run_id }} (commit ${{ github.sha }}); files only"
+          git push -q origin "HEAD:refs/heads/$BRANCH"
+          echo "results branch: $BRANCH" >> "$GITHUB_STEP_SUMMARY"
