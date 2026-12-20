@@ -62,3 +62,9 @@ New levers; a new schedule; the chamber measures (434c S5b); political and pract
 
 ## Start rule (author, 2026-12-20)
 Run 11 uses the inputs as they stand with the source ledger's current counts, printed in the report (item 12). It does **not** wait for the 454r to 460r rulings or any further source checking. The run that uses conformed sources is **run 12** (461c, held). Anything a ruling later changes is carried to run 12, not into run 11.
+
+## Fund size as a possible failure condition (author, 2026-12-20)
+The author may drop an unrealistic fund size at year 100 or 300 as a failure condition, depending on 456c. Run 11 does not wait for that; it makes the decision possible afterwards:
+- **R3, per-path fund size recorded.** The R2 export carries, for every cell-seed (path-level where the arrays allow it, else the 5th, 50th, 95th percentile and the share of paths above each threshold), the fund as a share of GDP and as a multiple of the break-even fund F* at years 30, 50, 100, 200 and 300, and the peak. A fund-size flag is **not** part of the success definition: the exact flags stay as they are, and the report adds a table of the share of paths above 1, 1.5, 2 and 3 times F* and above 100%, 200%, 300%, 500% of GDP at years 100 and 300 (a range, no threshold chosen by the model). Any failure threshold is then applied to the export without a rerun.
+- **What 442c does not include because of 446c and 456c:** the windows (446c) stay out of the base; a labelled arm only if 446c has merged before S2 closes and the author says so. 456c's gate and late cap are arms only if 456c's S4 has reported before S2 closes; otherwise they go to run 12 (461c).
+- **A rerun is needed only if** 456c's rule becomes the base rule (the gate or cap changes the dynamics of every cell); that is run 12, not a rerun of 11.
