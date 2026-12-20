@@ -14,3 +14,5 @@ Check method per row: `local-file` (a PDF with a readable copy in `literature/re
 
 ## Ledger correction (guru, 2026-12-19)
 The register's source ids are not only S1 to S43: the tables in `model-specs/inputs.md` and `parameter-provenance.md` add SH, ST, SW and SN ids. `source_check.py` now reads them: 178 register rows are on held data files, 40 on held PDFs, 10 internal (SN3), 155 genuinely web. SW3, SW4 and SW5 restate S5, S4 and S6, so they use those held PDFs (11 rows the guru counted as web).
+
+R12 (462r): `python3 -I project/tools/source_check_462.py claims|build|apply` writes the R12-C claim rows, the 462r classification (`results/416r-source-check/classification-462r.csv`, no row on route 459r), the two-part apply table and report section 11; the ledger totals there are recomputed from the ledger by the script.

@@ -1,8 +1,8 @@
 # 457: Source confirmation, the remainder: the files only the author can supply
 
-- **Status:** hold; the author, when convenient (2026-12-20: after 458r the file list is short: D11d-S41, the source or retire the row, and whatever 459r's reader pass cannot open; the 45 paper rows are parked because the papers are being rebuilt)
+- **Status:** ready; the author, when convenient (2026-12-20 18:10: after 462r the list is the 74 rows of report section 11, summed as the table 'files only the author can give': 28 R12-era rows and the earlier rows, plus the 45 paper rows parked and D11d-S41)
 - **Agent:** author
-- **Needs:** 462r
+- **Needs:** none
 - **Length:** 1
 - **Asks:** the files below
 - **Author/date:** K. Ogata with the guru, 2026-12-20
@@ -25,3 +25,6 @@ Each file is either supplied and read, or the author says it is not available an
 
 ## Out of scope
 Rulings (454r).
+
+## The list after 462r (2026-12-20)
+Report section 11 of `results/416r-source-check/report.md` is the list: 74 rows route 457r, each with the exact file or table and why. Groups: ONS (household wealth workbook for H7a to H7d; the national balance sheet and GDP vintage for D4g and the all-sector total), OBR October 2026 Tables A.3 and A.5 (T3g, T3o, T3p), CAGE Briefing 40 (T5c, T5d), Onward and the IFS Green Budget (M8e's 56.7), HMRC IHT and savings statistics tables (M6e, M6g, T6k), Ofgem RIIO-2 workbook (C49), the Table 3 image (W5d), the NBER WP 26588 PDF (W3b), the Wealth Tax Commission design table (M5o), the Tax Notes article (Zelenak), Chen et al. (2004) and the crowding paper, and the bibliography entries with no record (Avi-Yonah and Mazzoni, Harberger, HM Treasury, O'Sullivan). The seven public pages are not yours: 465r (reader). The papers' current text (the 45 paper rows) stays parked until the papers are rebuilt.

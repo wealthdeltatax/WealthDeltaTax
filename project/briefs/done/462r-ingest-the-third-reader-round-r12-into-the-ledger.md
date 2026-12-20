@@ -1,6 +1,6 @@
 # 462r: Ingest the third reader round (R12) into the ledger
 
-- **Status:** ready; agent 4 (free; the guru's choice 2026-12-20, the author may swap); research work on held files, no web page opened
+- **Status:** done; PR 272 merged and retired 2026-12-20 (the ledger and the apply table had LF line endings; the guru restored CRLF on the branch before merging); R12 ingested, 67 rows of route 459r settled or routed; report section 11
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 2

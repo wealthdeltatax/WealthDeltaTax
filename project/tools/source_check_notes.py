@@ -44,24 +44,36 @@ def quote_words(q):
     return sum(len(s.split()) for s in segs) if segs else len(q.split())
 
 
-def header_problem(head, exists=lambda p: (ROOT / p).exists()):
-    """Why a note header fails the provenance rule, or "" (453r ruling 2, widened by 455r ruling 1). Accepted: a brief-deliverable, correction or
-    source-check note whose in-reply-to is a reading brief (447, 452 or 455, with or without the r), an existing to-openai message file, or the
-    id of the note that its supersedes names. A message file or a note id needs a supersedes naming the earlier note. The quote, locator, URL and
-    date tests are elsewhere and unchanged."""
+def note_exists(nid):
+    """An existing note of the OpenAI reader, by its id (OA-YYYYMMDD-NN), in project/inbox/from-openai."""
+    return bool(list((ROOT / "project/inbox/from-openai").glob(f"{nid}-*.md")))
+
+
+def header_problem(head, exists=lambda p: (ROOT / p).exists(), note_exists=note_exists):
+    """Why a note header fails the provenance rule, or "" (453r ruling 2, widened by 455r ruling 1 and by 462r). Accepted: a brief-deliverable,
+    correction or source-check note whose in-reply-to is a reading brief (447, 452, 455 or 459, with or without the r), an existing to-openai
+    message file, or the note that its supersedes names, given as the id (OA-YYYYMMDD-NN) or as that note's file name (462r: -11 replies to
+    `OA-20261220-08-source-read-r12-a.md` and supersedes `OA-20261220-08 for the count and rows ...`). A message file or a note needs a
+    supersedes that begins with an existing note id; a note reply must name that same note. The quote, locator, URL and date tests are
+    elsewhere and unchanged."""
     f = {m.group(1): m.group(2).strip() for m in re.finditer(r"^([\w-]+):[ \t]*(.*)$", head, re.M)}
     if f.get("type") not in ("brief-deliverable", "correction", "source-check"):
         return "note header: type is not brief-deliverable, correction or source-check"
     irt, sup = f.get("in-reply-to", ""), f.get("supersedes", "")
     sup_id = re.match(r"OA-\d{8}-\d+", sup)
-    if not re.fullmatch(r"(447|452|455)r?", irt):
+    if not re.fullmatch(r"(447|452|455|459)r?", irt):
+        bad_irt = "note header: in-reply-to is not a reading brief, an existing to-openai message file or the note its supersedes names"
         if irt.startswith("project/inbox/to-openai/"):
             if not (irt.endswith(".md") and exists(irt)):
-                return "note header: in-reply-to is not a reading brief, an existing to-openai message file or the note its supersedes names"
-        elif not (re.fullmatch(r"OA-\d{8}-\d+", irt) and sup_id and sup_id.group(0) == irt):
-            return "note header: in-reply-to is not a reading brief, an existing to-openai message file or the note its supersedes names"
+                return bad_irt
+        else:
+            irt_id = re.match(r"(OA-\d{8}-\d+)(?:-[\w.\-]+\.md)?$", irt)      # the note's id, or its file name
+            if not (irt_id and sup_id and sup_id.group(0) == irt_id.group(1)):
+                return bad_irt
         if not sup_id:
             return "note header: in-reply-to is a message or a note, so supersedes must name the earlier note"
+        if not note_exists(sup_id.group(0)):
+            return "note header: supersedes does not begin with an existing note id"
     if f.get("verified") != "unverified":
         return "note header: verified is not unverified"
     if not f.get("confidence"):
@@ -76,9 +88,10 @@ def note_header(note_id):
     return header_problem(fs[0].read_text().split("---")[1])
 
 
-def batch_rows(batch):
+def batch_rows(batch, prefix=None):
+    """The row ids of a batch file; `prefix` (REG or BIB) keeps one kind, for a batch file that holds both (R12, 462r)."""
     t = (ROOT / f"project/inbox/to-openai/source-read-batches/{batch}.md").read_text()
-    return re.findall(r"^\| ((?:REG|BIB)-[\w.\-]+) \|", t, re.M)
+    return [r for r in re.findall(r"^\| ((?:REG|BIB)-[\w.\-]+) \|", t, re.M) if prefix is None or r.startswith(prefix + "-")]
 
 
 def recompute(rid):
@@ -102,7 +115,7 @@ def check(rows):
     res = []
     hdr = {n: note_header(n) for n in {r["note_id"] for r in rows}}
     for batch in {r["batch"] for r in rows}:
-        want = batch_rows(batch)
+        want = batch_rows(batch, "REG")
         got = [r["row"] for r in rows if r["batch"] == batch]
         for w in want:
             if got.count(w) != 1:
@@ -172,7 +185,7 @@ def check_bib(rows):
     led = {r["id"]: r for r in csv.DictReader(open(OUT / "ledger.csv"))}
     hdr = {n: note_header(n) for n in {r["note_id"] for r in rows}}
     for batch in {r["batch"] for r in rows}:
-        want, got = batch_rows(batch), [r["row"] for r in rows if r["batch"] == batch]
+        want, got = batch_rows(batch, "BIB"), [r["row"] for r in rows if r["batch"] == batch]
         bad = [w for w in want if got.count(w) != 1] + sorted(set(got) - set(want))
         if bad:
             raise SystemExit(f"{batch}: row ids not matching the batch file: {bad[:5]}")
@@ -208,9 +221,17 @@ CAUTIONS = {
 }
 
 
+CAUTIONS_R12 = {
+    # 462r: the same ruling as (b) for the same quantity, read again in R12 (OA-20261220-08): the numerator, not the ratio; left open for the classification
+    "REG-I-D4g-S12": ("not-checked", "unit-differs: the register holds a ratio (3.6, household net worth over GDP); the reader found the numerator, GBP 10.8 trillion (ONS preliminary 2025, second read), which is in a different unit; not a mismatch; the ratio needs the GDP denominator and its vintage (462r classification)"),
+}
+BATCH_CAUTIONS = {"R11": CAUTIONS, "R12": CAUTIONS_R12}
+
+
 def apply_cautions(rid, st, ev, r):
-    if r.get("batch") == "R11" and rid in CAUTIONS:
-        cst, cev = CAUTIONS[rid]
+    table = BATCH_CAUTIONS.get(r.get("batch"), {})
+    if rid in table:
+        cst, cev = table[rid]
         return cst, f"{cev} | reader {r['read']} in {r['note_id']} ({r['date_read']}): {r['where']}; {r['quote'][:240]}; {r['url']}"
     return st, ev
 

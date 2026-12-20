@@ -271,3 +271,94 @@ Row ids: D4b-S1, D4c-S1, D4g-S12, M5e-S26, M5o-S29, M6e-S21, M6g-S21, M6m-S1, M8
 | H3g-SH4 | checker-limit | none | annotation only |
 
 The tables hold the classes as proposals. A guru ruling on a row is the ruling; nothing here is applied.
+
+## 11. 462r: R12 ingested; routes refreshed
+
+R12 is the third reader round (notes OA-20261220-08 to -11; -11 corrects -08 for T1b-ST1 and T7f-ST7). It is unified in `project/inbox/reader-results/R12.csv` (43 register rows) and `B12.csv` (18 bibliography entries), run through the note checker (header rule widened in S1, tests in `tests/project/test_source_check_note_header.py`), and written to the ledger; the six R12-C claim rows are written by `source_check_462.py claims` (a prose note, nothing promoted). No web page was opened. Nothing in the register, `references.bib` or the papers was edited (460r).
+
+**Ledger after R12 (990 rows, recomputed by `source_check.py report` and by `source_check_462.py build`).**
+
+| line | rows |
+|---|---|
+| hashed (verified-quote + verified-number) | 323 |
+| reader (verified-by-reader, apart) | 208 |
+| derived-verified (apart) | 98 |
+| judgement (apart) | 85 |
+| mismatch | 180 |
+| source-unreachable / source-not-found | 2 / 20 |
+| not-checked | 74 |
+
+Before R12 (section 9, 453r): hashed 323, reader 204, derived-verified 98, judgement 77, mismatch 197, unreachable 6, not-found 12, not-checked 73.
+
+**What R12 did to its rows.** Register rows (R12-A, 43): judgement 7, mismatch 2, not-checked 20, source-not-found 13, source-unreachable 1. Bibliography entries (R12-B, 18): mismatch 11, not-checked 3, source-not-found 2, source-unreachable 1, verified-by-reader 1. R12-C (6 claim rows): verified-by-reader 2 (ONS household net worth 10.8tn in 2025; MSCI market size 13.5tn, which the row claims, though the batch asked for a return series), source-not-found 3 (ONS all-sector total, Chen coefficient, crowding pair), not-checked 1 (Ofgem, not opened).
+
+**The 67 rows of route 459r.** None is left on 459r. Outcome of each:
+
+| outcome | rows |
+|---|---|
+| confirmed (identifier correction, 460r applies) | 8 |
+| confirmed (no further action; evidence recorded) | 21 |
+| settled (status left the open set) | 3 |
+| still open, a public page (no author file) | 7 |
+| still open, route 457r (a file only the author has) | 28 |
+
+**Open rows after R12 (361).** Classes: checker-limit 76, definition-or-vintage 18, derived-value 85, judgement 62, locator-error 44, paper-version 45, retrieval 23, rounding 3, substantive 5. Routes: 457r 74, 460r 60, agent-held 71, none 156.
+The 23 rows the author ruled in `rulings-454r.md` are marked `ruled-454r` and their route is `none`; R12 touched none of them (T1d-ST1 and T1d-ST2 share the input of the ruled T1d-ST4 and agree with its recompute: the pages print rates, not a combined burden). So no new evidence on a ruled row, and no new question for the author.
+
+### 454r
+
+Nothing. All 23 author choices are ruled; R12 raises none.
+
+### 457r: files only the author can give
+
+28 rows from R12 (register, bibliography and claim rows), plus the 45 paper rows (the current paper text) and D11d-S41 (the register records no source).
+
+| row | exact file (the cited source) | why |
+|---|---|---|
+| D4g-S12 | ONS, National balance sheet and capital stock, preliminary estimates, 2026 (household net worth £10.8tn, 2025) <https:// | the reader confirmed the numerator (10.8tn, R12-C verified); the ratio needs the ONS GDP denominator and its vintage, which no held file has |
+| M5o-S29 | Advani, Chamberlain, Summers, LSE Business Review post reporting the Wealth Tax Commission Final Report (Dec 2020); prop | the LSE summary prints the totals (£260bn over five years, £80bn at £2m) but not the 5% rate; the design table behind S29 is not in what the reader could open |
+| M6e-S21 | HMRC, Inheritance Tax liabilities statistics commentary, 2023-24 (estates by size band) <https://www.gov.uk/government/s | the source prints separate estate bands (19% for £1.5m to £2m; 23% and 18% above £7.5m); the register's single figure needs the estate counts by band, a statistics table no reader has opened |
+| M6g-S21 | HMRC, Inheritance Tax liabilities statistics commentary, 2023-24 (estates by size band) <https://www.gov.uk/government/s | the source prints separate estate bands (19% for £1.5m to £2m; 23% and 18% above £7.5m); the register's single figure needs the estate counts by band, a statistics table no reader has opened |
+| M6m-S1 | ONS, Household total wealth in Great Britain, Round 8 tables (Tables 2.1, 2.2, 2.5, 2.6, 2.9), published 24 Jan 2025 <ht | the ONS landing page prints no receipts-to-wealth ratio; the ratio is derived from tables not opened (operand not in a held file) |
+| M8e-S39 | Onward, Leunig (2024), proposal for a proportional property tax with Fairer Share (17 Aug 2024, modified 11 June 2025);  | neither the Onward report nor the IFS Green Budget prints the combined receipts total 56.7; it is derived from receipts tables not held |
+| M8e-S30 | Institute for Fiscal Studies, Options for tax increases, Green Budget 2025 (Oct 2025), pp. 5, 19-20, 25, 29 (first 100,0 | neither the Onward report nor the IFS Green Budget prints the combined receipts total 56.7; it is derived from receipts tables not held |
+| W3b-SW2 | Fagereng, Holm, Moll, Natvik (2019), Saving behavior across the wealth distribution: the importance of capital gains, NB | the NBER WP 26588 PDF returned an internal error to the R12 reader; R11 read the abstract only |
+| W5d-SW5 | Advani, Summers, Tarrant (2025), Measuring top wealth shares in the UK, https://arunadvani.com/papers/AdvaniSummersTarra | S6 p.16 prints 52.4 (income-yielding wealth); 52.5 for total wealth is in the Table 3 image no reader can read |
+| T3g-ST12 | OBR, Economic and fiscal outlook October 2026, Tables A.3 (GDP) and A.5 (receipts), read through `results/current-system | OBR October 2026 supplementary Tables A.3 and A.5 (workbook) not opened by the reader; the recipe's operand is not in a held file |
+| T3o-ST12 | OBR, Economic and fiscal outlook October 2026, Tables A.3 (GDP) and A.5 (receipts), read through `results/current-system | OBR October 2026 supplementary Tables A.3 and A.5 (workbook) not opened by the reader; the recipe's operand is not in a held file |
+| T3p-ST12 | OBR, Economic and fiscal outlook October 2026, Tables A.3 (GDP) and A.5 (receipts), read through `results/current-system | OBR October 2026 supplementary Tables A.3 and A.5 (workbook) not opened by the reader; the recipe's operand is not in a held file |
+| T5c-ST7 | Advani, Lonsdale, Summers (2024), CAGE Policy Briefing 40, Warwick, https://warwick.ac.uk/fac/soc/economics/research/cen | CAGE Policy Briefing 40 pp.5 and 10 to 13 opened; the no-gain-in-ten-years measure is not on them; the briefing's table or PDF is needed |
+| T5d-ST7 | Advani, Lonsdale, Summers (2024), CAGE Policy Briefing 40, Warwick, https://warwick.ac.uk/fac/soc/economics/research/cen | CAGE Policy Briefing 40 pp.5 and 10 to 13 opened; the no-gain-in-ten-years measure is not on them; the briefing's table or PDF is needed |
+| T6k-ST8 | HMRC, Annual savings statistics commentary, September 2026 | HMRC Annual Savings Statistics, September 2026: the tables were not opened; the low 34,575 is unread |
+| H7a-SH8 | ONS (22 Oct 2020), Household income, spending and wealth, Great Britain: April 2016 to March 2018 | the ONS cross-tabulation is in an XLSX workbook; R11 and R12 readers opened only the landing and article pages |
+| H7b-SH8 | ONS (22 Oct 2020), Household income, spending and wealth, Great Britain: April 2016 to March 2018 | the ONS cross-tabulation is in an XLSX workbook; R11 and R12 readers opened only the landing and article pages |
+| H7c-SH8 | ONS (22 Oct 2020), Household income, spending and wealth, Great Britain: April 2016 to March 2018 | the ONS cross-tabulation is in an XLSX workbook; R11 and R12 readers opened only the landing and article pages |
+| H7d-SH8 | ONS (22 Oct 2020), Household income, spending and wealth, Great Britain: April 2016 to March 2018 | the ONS cross-tabulation is in an XLSX workbook; R11 and R12 readers opened only the landing and article pages |
+| BIB-AviYonahMazzoni2019 | no doi or url | no record in R11 or R12; the held entry's author supplies the article or its record |
+| BIB-Harberger1965 | no doi or url | no catalogue record in R11 or R12 for the chapter; the container and the pages 110 to 144 need the author's copy of the book |
+| BIB-HMTreasury2023 | https://www.gov.uk/government/statistics/public-sector-finances-supplementary-tables-2022-to-2023 | the GOV.UK statistics page did not open in R11 or R12; the supplementary tables file is needed |
+| BIB-OSullivan1998 | doi:10.1080/13571519884476 | R12 did not open the DOI or the record; the record found elsewhere carries another title; the author's copy settles it |
+| BIB-Zelenak2021 | https://www.taxnotes.com/featured-analysis/deductibility-capital-losses-mark-market-regime/2021/09/17/78332 | Tax Notes, paywalled; the recommendation against refunds needs the author's copy |
+| OA-WEB-ons-total-net-worth | ONS national balance sheet 2025 <https://www.ons.gov.uk/economy/nationalaccounts/uksectoraccounts/bulletins/nationalbala | the ONS first-estimate and latest-revised all-sector tables were not retrieved (workbooks) |
+| OA-WEB-chen-2004 | Chen et al. (2004) Does Fund Size Erode Mutual Fund Performance? AER <https://pubs.aeaweb.org/doi/abs/10.1257/0002828043 | the full AER article (regression table) was not retrieved; the author's copy is needed |
+| OA-WEB-crowding | International mutual fund crowding study, Review of Finance 24(3) 677 <https://academic.oup.com/rof/article/24/3/677/554 | the Review of Finance article (or a 2024 JBF paper) with the 6 and 29 bp was not located; the author names the paper or supplies it |
+| OA-C49 | results/feasibility/claims-ledger.csv (from OA-20261217-05, -06) | the Ofgem RIIO-2 regulatory performance workbook (XLSX) was not opened by R11, R12 or this agent |
+
+### A public page, no author file
+
+7 rows name a public page the readers did not open or opened beside the right one. They need a reader, or nothing; that is for the guru and the author to decide from this list (a fourth round is not started here).
+
+| row | page | why |
+|---|---|---|
+| T1e-ST2 | gov.uk, Income Tax rates and Personal Allowances, https://www.gov.uk/income-tax-rates | the reader opened a neighbouring GOV.UK page; the rate or rule is on another GOV.UK page, which is public |
+| T5a-ST6 | HMRC, Capital Gains Tax statistics commentary, 2024 to 2025 (holding periods 2023-24) | the reader did not open the HMRC CGT statistics commentary (a public HTML page) |
+| T5d-ST6 | HMRC, Capital Gains Tax statistics commentary, 2024 to 2025 (holding periods 2023-24) | the reader did not open the HMRC CGT statistics commentary (a public HTML page) |
+| T6l-ST6 | HMRC, Capital Gains Tax statistics commentary, 2024 to 2025 (holding periods 2023-24) | the reader did not open the HMRC CGT statistics commentary (a public HTML page) |
+| T7e-ST3 | gov.uk, Capital Gains Tax rates and allowances, https://www.gov.uk/capital-gains-tax/rates | the reader opened a neighbouring GOV.UK page; the rate or rule is on another GOV.UK page, which is public |
+| H5e-SH9 | Groom and Maddison, Non-identical quadruplets: four new estimates of the elasticity of marginal utility for the UK, Gran | the reader did not open the Groom and Maddison working paper (public PDF) |
+| BIB-OECD2025 | https://www.oecd.org/en/publications/taxing-capital-gains_5f4b6a8d-en.html | the reader did not open the OECD record; OECD Taxation Working Paper No. 72 (doi 10.1787/9e33bd2b-en) exists under another title |
+
+### 460r: apply without the author
+
+`apply-without-author-458r.csv` is now a two-part table (column `part`): 22 rows from 458r and 8 from 462r, the identifier corrections in `bib-corrections-462r.md` (Jakobsen, Jorda, Kleven, Shakow, Vickrey, Ross, Saez and Zucman, Lusardi). Dias, European Commission 2026 (two volumes) and the other confirmed bibliography rows go to 460r without the apply flag.
+
