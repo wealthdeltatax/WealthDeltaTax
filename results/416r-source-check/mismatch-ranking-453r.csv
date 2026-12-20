@@ -1,0 +1,73 @@
+input,lever,rows,sources,runs,lever_smoke,tests,dependence,derived_recipe_open,description
+I-D9a,Income and liquid assets by wealth band,1,S1,179,3,177,359,1,"Mean gross household income, wealth D4 to 5 (M2b, M2c)"
+I-D9e,Income and liquid assets by wealth band,1,S2,179,3,177,359,1,"Net financial wealth as share of total wealth, wealth D4 to 5 (M2c, M4b; upper-side proxy "
+I-D9i,Income and liquid assets by wealth band,1,S1,179,3,177,359,1,"Mean gross household income, wealth D1 (lowest decile, below about £17,100)"
+I-D4b,"Threshold ratio;Wealth stock, distribution",1,S1,149,2,69,220,1,"Share of adults at or above W_min = £150,000 (half of £300,000 median house price; M2b, ω)"
+I-D4a,"Wealth stock, distribution",1,S4,100,0,35,135,0,"Household wealth to GDP, total wealth incl. private pensions (ω numerator; M1a, M2)"
+I-D4c,"Wealth stock, distribution",1,S1,99,0,30,129,1,"Share of total wealth held by those adults (ω; M1a, M2)"
+I-D4d,"Wealth stock, distribution",1,S6,99,0,30,129,0,"Top 1% wealth share, 2016-18 (tail check; M2)"
+I-D10a,,1,S16,11,0,1,12,0,Fall in house price per £1 of annual council tax (retiring council tax raises price by the
+I-D10b,,1,S16,11,0,1,12,0,"Rise in dwelling and land value if council tax is retired, full capitalisation (metric S1;"
+I-D6b,,1,S1,10,0,1,11,1,"Share of business rates receipts borne by the top income decile (D6; M1d, M4)"
+I-D6c,,1,S1,10,0,1,11,1,"Share of corporation tax receipts borne by the top income decile (D6; M1d, M4)"
+I-D6d,,1,S1,10,0,1,11,1,"Share of capital gains tax receipts borne by the top income decile (D6; M1d, M4)"
+I-D6e,,1,S1,10,0,1,11,1,"Share of inheritance tax receipts borne by the top income decile (D6; M1d, M4)"
+I-D6f,,2,S1;S23,10,0,1,11,1,"Share of stamp duties on property receipts borne by the top income decile (D6; M1d, M4)"
+I-D6i,,1,S1,10,0,1,11,1,"Share of business rates receipts borne by the bottom five income deciles (D6; M1d, M4)"
+I-D6j,,1,S1,10,0,1,11,1,"Share of corporation tax receipts borne by the bottom five income deciles (D6; M1d, M4)"
+I-D6k,,1,S1,10,0,1,11,1,"Share of capital gains tax receipts borne by the bottom five income deciles (D6; M1d, M4)"
+I-D6l,,1,S1,10,0,1,11,1,"Share of inheritance tax receipts borne by the bottom five income deciles (D6; M1d, M4)"
+I-D6m,,1,S23,10,0,1,11,0,Share of stamp duties on property receipts borne by the bottom five income deciles (D6; M1
+I-D6n,,2,S1;S23,10,0,1,11,1,"Share of stamp taxes on shares receipts borne by the bottom five income deciles (D6; M1d, "
+I-T2c,,1,ST10,4,0,0,4,1,"Taxable dividends plus interest over aggregate net financial wealth, 2023-24 income over 2"
+I-H4a,,1,ST10,2,0,1,3,1,"Income tax paid by additional-rate taxpayers per £ of wealth, D10 and wider (016g M-4)"
+I-M6b,,1,S1,1,0,2,3,1,IHT liability over wealth decile D10 (M6)
+I-M6i,,1,S1,1,0,2,3,1,CGT liability over wealth decile D10 (M6)
+I-T4e,,1,ST10,3,0,0,3,1,Accrued (unrealised) gain as a share of the market value of gain-bearing assets (014g 6)
+I-T5f,,1,ST10,2,0,1,3,1,Annual realised gains over D10 gain-bearing wealth (014g 7)
+I-T6m,,1,ST10,2,0,1,3,1,Adult ISA holdings as % of total household wealth (014g 8: ISA exempt class)
+I-W6a2,,1,SW7,2,0,1,3,1,"Share of total wealth held by households with at least £150,000, Round 8 (016g M-1; OB1)"
+I-W6e2,,1,SW7,2,0,1,3,1,"Share of total wealth held by households with at least £2,000,000, Round 8 (016g M-1; OB1)"
+I-D7d,,1,S43,2,0,0,2,0,"Corporation tax receipts, 2025-26 (cross-check on I-D7b)"
+I-H2a1,,2,SN1;SN3,2,0,0,2,1,"Share of households in income decile 1 (lowest) with total wealth below W_min = £150,000, "
+I-M5a,,1,S24,1,0,1,2,0,"Zucman global minimum tax, rate (M5; the base case for `zucman_floor`)"
+I-M5o,,1,S29,1,0,1,2,0,"Wealth Tax Commission one-off tax, rate (M5)"
+I-M5p,,1,S29,1,0,1,2,0,"Same, threshold (M5)"
+I-M6h,,1,S1,1,0,1,2,1,CGT liability over the wealth of adults at or above W_min (M6)
+I-T2d,,1,ST10,2,0,0,2,1,Share of taxable investment income received by wealth decile 10 (014g 5)
+I-T2e,,1,ST10,2,0,0,2,1,Income tax on investment income in wealth decile 10 as % of its net financial wealth (014g
+I-T3g,,1,ST12,1,0,1,2,1,"Receipts, Fuel duties, 2025-26 outturn (404c; 0.95 the March 2023 cash forecast before)"
+I-T3o,,1,ST12,2,0,0,2,1,"Receipts, Total HMRC receipts in the pack's own terms: income tax, NICs, VAT, corporation "
+I-T3p,,1,ST12,1,0,1,2,1,"Receipts, Total current receipts in the pack's own terms: total HMRC plus business rates a"
+I-W5c,,1,SW4,2,0,0,2,0,"Top 1% share of adult net personal wealth, the nearest published per-adult figure, 2016-18"
+I-W5d,,1,SW5,2,0,0,2,0,"Top 10% share of adult net personal wealth, 2016-18 (014g 3)"
+I-W6b2,,1,SW7,2,0,0,2,1,"Share of total wealth held by households with at least £250,000, Round 8 (016g M-1; OB1)"
+I-W6c2,,1,SW7,2,0,0,2,1,"Share of total wealth held by households with at least £500,000, Round 8 (016g M-1; OB1)"
+I-W6d2,,1,SW7,2,0,0,2,1,"Share of total wealth held by households with at least £1,000,000, Round 8 (016g M-1; OB1)"
+I-W6e1,,1,SW7,2,0,0,2,1,"Share of households with wealth of at least £2,000,000, Round 8 (016g M-1; OB1)"
+I-W6f1,,1,SW7,2,0,0,2,1,"Share of households with wealth of at least £5,000,000, Round 8 (016g M-1; OB1)"
+I-W6g1,,1,SW7,2,0,0,2,1,"Share of households with wealth of at least £10,000,000, Round 8 (016g M-1; OB1)"
+I-W6g2,,1,SW7,2,0,0,2,1,"Share of total wealth held by households with at least £10,000,000, Round 8 (016g M-1; OB1"
+I-H2a10,,2,SN1;SN3,1,0,0,1,1,"Share of households in income decile 10 (highest) with total wealth below W_min = £150,000"
+I-H2a2,,2,SN1;SN3,1,0,0,1,1,"Share of households in income decile 2 with total wealth below W_min = £150,000, the non-p"
+I-H2a3,,2,SN1;SN3,1,0,0,1,1,"Share of households in income decile 3 with total wealth below W_min = £150,000, the non-p"
+I-H2a4,,2,SN1;SN3,1,0,0,1,1,"Share of households in income decile 4 with total wealth below W_min = £150,000, the non-p"
+I-H2a5,,2,SN1;SN3,1,0,0,1,1,"Share of households in income decile 5 with total wealth below W_min = £150,000, the non-p"
+I-H2a6,,2,SN1;SN3,1,0,0,1,1,"Share of households in income decile 6 with total wealth below W_min = £150,000, the non-p"
+I-H2a7,,2,SN1;SN3,1,0,0,1,1,"Share of households in income decile 7 with total wealth below W_min = £150,000, the non-p"
+I-H2a8,,2,SN1;SN3,1,0,0,1,1,"Share of households in income decile 8 with total wealth below W_min = £150,000, the non-p"
+I-H2a9,,2,SN1;SN3,1,0,0,1,1,"Share of households in income decile 9 with total wealth below W_min = £150,000, the non-p"
+I-M5c,,1,S24,1,0,0,1,0,"Zucman global minimum tax, revenue at the US$1bn threshold (M5)"
+I-M5e,,1,S26,1,0,0,1,0,"UK 2% minimum tax, revenue in 2026 net of avoidance (M5)"
+I-M5m,,1,S28,1,0,0,1,0,"Green Party proposal, claimed revenue (M5)"
+I-M5n,,1,S30,1,0,0,1,0,"Independent yield of a 1% annual wealth tax, before behavioural response (cross-check on I"
+I-M6a,,1,S1,1,0,0,1,1,IHT liability over the wealth of adults at or above W_min (M6)
+I-M6c,,1,S1,1,0,0,1,1,IHT liability over wealth deciles D8 to 9 (M6)
+I-M6m,,1,S1,1,0,0,1,1,"Income tax receipts over total household wealth, all GB households (M6; context)"
+I-M8a,,2,S31;S32,1,0,0,1,0,"CGT aligned with income tax, static revenue (M8)"
+I-M8b,,2,S30;S31,1,0,0,1,0,"Ending the CGT uplift at death, static revenue (M8)"
+I-M8d,,1,S38,1,0,0,1,0,"Proportional property tax, rate on property value, replacing council tax and stamp duty (M"
+I-M8e,,1,S30,1,0,0,1,0,Revenue the property tax and LVT reforms replace: residential council tax plus stamp duty 
+I-M8g,,1,S31,1,0,0,1,0,"Land value tax replacing business rates, static revenue change (M8)"
+I-W1a,,1,SW1,1,0,0,1,0,Gap in the average return to net worth between the 90th and 10th percentile of net worth (
+I-W4f,,1,SW10,1,0,0,1,0,UK: intergenerational wealth rank-rank slope (016g M-2; 014g 2)

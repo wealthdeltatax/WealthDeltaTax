@@ -1,6 +1,6 @@
 # 446: Assessment windows: the refund-liquidity and reserve study
 
-- **Status:** underway; assigned to agent 2; S1 approved (rulings W1 to W5); S2 (the lever) merged 2026-12-19 (PR 264); ledger rows N40 to N43 written by the guru; S3 now: normal paths first (`[run]` authorised for them after a `[dry]` read of the final tip), read, then the stresses
+- **Status:** underway; assigned to agent 2; S3 normal paths read by the guru 2026-12-20 (rulings below); next: diagnose n3 sync in b, then the stresses at the reduced grid; one PR at the end
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 3
@@ -26,7 +26,15 @@ Find out whether taxpayer-elected assessment windows (1, 2, 3, 5 or 7 years) low
 2. The ledger rows N40 to N43 are in `assumptions-ledger.md`; do not add rows for the same numbers. A new number the study adds gets its own row (the dashboard test count is the guru's).
 3. The results folder is `results/446c-assessment-windows/`: `git mv` the S1 and S2 folder (`results/assessment-windows/`) and fix every reference (driver, tables, workflow, tests) in the same commit, before the first `[run]`.
 4. Report the premium break-even (the premium at which the window's receipts-timing cost equals its smoothing gain), the PV-to-year-300 diagnostic apart from solvency, and the `volatile` selection switch beside `even`, never pooled across situations a and b.
-5. Read the normal-paths run (log decode, print list written before the run per `agent-code.md`) and stop for the guru before the stresses.
+5. Under the proactive council (lag 1) the windows delay the receipts the council reads: report the council's reversal year and its runway reading with and without windows, per arm, so the premium's cost to the council is visible (the same interaction 450c measures for the cap).
+6. Read the normal-paths run (log decode, print list written before the run per `agent-code.md`) and stop for the guru before the stresses.
+
+## Rulings on the S3 normal-paths report (guru, 2026-12-20)
+The report is accepted: windows cut the first-30-year cash refunds 40 to 97% and cost the fund the return times the mean delay (PV to year 300: -2.3% for n2 to -12.3% for n7, a and b alike); a deferral charge equal to the fund's return makes the gap 0.00% (the equivalence holds on the full paths); the no-levy break-even is d = the fund's return, with a levy of 0.5 about 3.6; `volatile` adds delayed cash (b more) and no breach signal. Quote multi-year means, never a single year (accepted).
+1. **Diagnose n3 sync in situation b first** (breach any year 0.90% at pace x 34 and 4.74, 7.8% at 3.5, every seed; n2 and n5 do not show it; a does not). Cheap cells, not a new study: at one seed, 4.74, pace x 34, print the year and size of each breach, the refund and receipt lumps by year for the first 60 years, the number of lines closing a window each year (does it pulse every third year?) and the heirs' window starts; the same for n3 stagger and n3 sync with a shifted phase (`window_phase`, if the lever has one; else name the nearest switch). Then say which of three it is: a real mechanism of the design (every-third-year cash lumps meeting a thin fund), a phase artefact (single worst-phase), or a model fault (death phases; the heirs' clock). A model fault stops the study and goes to the guru; the other two are reported as findings.
+2. **The stresses, reduced grid.** Run the stresses of 440c (the crash shapes it used; name them and their source in the report) at pace x 34 only, fund return 4.74 with 3.5 beside, a and b apart, three seeds, on these arms: A0, n3 sync, n5 sync, even stagger, even sync, long stagger (not n2, n7, short); the premium at none and one labelled premium (d = 2, phi1 = 0.5), not the grid. Each stress at its own phase and at the worst phase for the synchronised arms (W4; say how the worst phase is found). `[dry]` of the smallest cell per arm first and report the timing; the loaded pool was 2.3 times slower than the dry, so size each job to finish in under 4 hours and split further if not.
+3. **Report in S4** as the brief says (liquidity, solvency or timing; where windows hurt; the unknowns), with the stresses in their own section and the n3 finding stated plainly. Do not pool a and b.
+4. One PR at the end (S3, S4 together); `[dry]` and `[run]` are authorised for the above, nothing wider. The ledger count is the guru's.
 
 ## Guru's rulings on S1 (W1 to W5, 2026-12-19; S2 may start)
 S1 is approved: the silent points are named, the mechanism sits at the sort in `core/revenue.py`, the arms and the predictions are good. Rulings on the five questions:

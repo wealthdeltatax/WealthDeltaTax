@@ -1,6 +1,6 @@
 # 453: Source confirmation, the remainder (2 of 3): the ledger work an agent can finish
 
-- **Status:** ready; assigned to agent 5 (the guru's choice 2026-12-19, the author may swap); 416r merged 2026-12-19; steps 1 to 5 now, step 6 after 452r
+- **Status:** done; PR 265 merged and retired 2026-12-20
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 3
@@ -21,6 +21,13 @@ Finish the ledger and the checks that need no author judgement, with agent 5's m
 6. **The R06 correction:** the row `REG-I-M5q-S29` (OA-20261219-31, found, £260bn, equal to the register) is in `reader-results/R06.csv` on main; run the note checker on it and update its ledger row.
 7. **452r has reported (OA-20261219-32 to -36, on main):** run the note checker on R10 and B08, score the traps, re-read a seeded 10%, update the ledger, and write the final count (hashed, reader, derived-verified, judgement, mismatch, open).
 8. Papers (72 mismatch, 45 not checked) stay listed only.
+
+## Guru's rulings on the S1 report (2026-12-19)
+1. **Step 7 starts now.** The reader has finished R10, B08 and the corrections (OA-20261219-32 to -36, on main); the PR stays open for step 7.
+2. **The note checker accepts a correction or batch note whose `in-reply-to` is 447, 452 or a `to-openai` message file, and whose `supersedes` names the earlier note** (OA-20261219-31, -34, -35 and -32, -33 are such notes). A correction supersedes only the rows or fields it names; the checker applies it to those and leaves the rest of the earlier note as it was. This is a provenance rule, not a loosened check: the quote, locator, URL and date tests are unchanged. Add a test for each shape and clear the friction-log entry.
+3. **The ranking stays in `results/416r-source-check/`** (not `parameter-provenance-ranking.csv`; the builder would fail): accepted; the extension of the builder is a later brief if the author wants one.
+4. **The 31 recipes that reproduce only with a register-note operand, the unrecomputed rows and the H4a failure go to 454r** as a table; W5d needs the Table 3 image (the author attaches it, or the reader reads it in a later batch).
+5. Deviations accepted (60 held-file rows, 72 mismatched inputs).
 
 ## Done when
 The ledger has no row not-checked that an agent could have checked; each remaining open row has a reason; the final count is in `results/416r-source-check/` (updated report); the ranking covers the mismatches.

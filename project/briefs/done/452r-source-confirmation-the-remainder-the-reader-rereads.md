@@ -1,6 +1,6 @@
 # 452: Source confirmation, the remainder (1 of 3): what the OpenAI reader re-reads
 
-- **Status:** review; the reader pushed R10, B08 (URLs corrected in -34), the R10 cell corrections (-35) and the file checks (-36: CalPERS, WTO C46, C48 sources found; the Ofgem workbook could not be downloaded) on 2026-12-19; agent 5 checks the notes (453r step 7), then 452r retires
+- **Status:** done; the reader's R10, B08 and file checks (OA-20261219-32 to -36) applied by 453r (PR 265); retired 2026-12-20
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 1

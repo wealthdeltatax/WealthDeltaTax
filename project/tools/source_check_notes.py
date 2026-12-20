@@ -44,18 +44,36 @@ def quote_words(q):
     return sum(len(s.split()) for s in segs) if segs else len(q.split())
 
 
+def header_problem(head, exists=lambda p: (ROOT / p).exists()):
+    """Why a note header fails the provenance rule, or "" (453r ruling 2, widened by 455r ruling 1). Accepted: a brief-deliverable, correction or
+    source-check note whose in-reply-to is a reading brief (447, 452 or 455, with or without the r), an existing to-openai message file, or the
+    id of the note that its supersedes names. A message file or a note id needs a supersedes naming the earlier note. The quote, locator, URL and
+    date tests are elsewhere and unchanged."""
+    f = {m.group(1): m.group(2).strip() for m in re.finditer(r"^([\w-]+):[ \t]*(.*)$", head, re.M)}
+    if f.get("type") not in ("brief-deliverable", "correction", "source-check"):
+        return "note header: type is not brief-deliverable, correction or source-check"
+    irt, sup = f.get("in-reply-to", ""), f.get("supersedes", "")
+    sup_id = re.match(r"OA-\d{8}-\d+", sup)
+    if not re.fullmatch(r"(447|452|455)r?", irt):
+        if irt.startswith("project/inbox/to-openai/"):
+            if not (irt.endswith(".md") and exists(irt)):
+                return "note header: in-reply-to is not a reading brief, an existing to-openai message file or the note its supersedes names"
+        elif not (re.fullmatch(r"OA-\d{8}-\d+", irt) and sup_id and sup_id.group(0) == irt):
+            return "note header: in-reply-to is not a reading brief, an existing to-openai message file or the note its supersedes names"
+        if not sup_id:
+            return "note header: in-reply-to is a message or a note, so supersedes must name the earlier note"
+    if f.get("verified") != "unverified":
+        return "note header: verified is not unverified"
+    if not f.get("confidence"):
+        return "note header: no confidence"
+    return ""
+
+
 def note_header(note_id):
     fs = list((ROOT / "project/inbox/from-openai").glob(f"{note_id}-*.md"))
     if not fs:
         return f"note {note_id} not found in project/inbox/from-openai"
-    head = fs[0].read_text().split("---")[1]
-    need = {"type": "brief-deliverable", "in-reply-to": "447", "verified": "unverified"}
-    for k, v in need.items():
-        if not re.search(rf"^{k}:\s*{v}\s*$", head, re.M):
-            return f"note header: {k} is not {v}"
-    if not re.search(r"^confidence:", head, re.M):
-        return "note header: no confidence"
-    return ""
+    return header_problem(fs[0].read_text().split("---")[1])
 
 
 def batch_rows(batch):
@@ -123,7 +141,7 @@ def check(rows):
             lo, hi = reg["low"], reg["high"]
             inside = lo is not None and hi is not None and any(lo - 1e-9 <= v <= hi + 1e-9 for v in vals)
             if reg["judgement"] or r["register_row_is_judgement"] == "yes":
-                st = "not-checked"
+                st = "judgement"
                 ev = f"judgement (J): the register value derives from other figures. Reader found {r['number_stated']} ({r['unit']}), {'inside' if inside else 'outside'} the register range {lo} to {hi} (central {reg['central']}); {loc}"
             elif r["chart_label_read"] == "yes":
                 st = "not-checked"
@@ -135,7 +153,7 @@ def check(rows):
         else:
             st = MAP[rd]
             if reg["judgement"] or r["register_row_is_judgement"] == "yes":
-                st, ev = "not-checked", f"judgement (J): reader said {rd}, the expected answer for a derived value; {r['where']}"
+                st, ev = "judgement", f"judgement (J): reader said {rd}, the expected answer for a derived value; {r['where']}"
             else:
                 ev = f"reader {rd} in {r['note_id']} ({r['date_read']}): {r['where']}; {r['quote'][:160]}"
                 if rd == "not-found":
@@ -177,12 +195,33 @@ def check_bib(rows):
     return led, res
 
 
+# 455r ruling 2: three cautions on R11 rows. Each replaces what the generic checks would say; the reader's cells are untouched.
+CAUTIONS = {
+    # (a) the reader read a page other than the one the register cites: the row stays not-checked with that reason, never verified
+    "REG-I-T1b-ST1": ("not-checked", "other-page: the reader read the HMRC Budget 2026 annex A (employee Class 1 rates), not the cited Deloitte PDF (ST1), which it did not open; the figure is not confirmed at the cited source"),
+    "REG-I-T7e-ST3": ("not-checked", "other-page: the reader read gov.uk Private Residence Relief guidance, not the cited gov.uk CGT rates and allowances page (ST3); a rule, no figure; not confirmed at the cited source"),
+    "REG-I-T7f-ST7": ("not-checked", "other-page: the reader read gov.uk HS282 (death), not the cited CAGE Policy Briefing 40 (ST7); a rule, no figure; not confirmed at the cited source"),
+    # (b) a ratio against a figure in pounds trillion: a unit difference, not a mismatch; left open for 454r
+    "REG-I-D4g-S12": ("not-checked", "unit-differs: the register holds a ratio (3.6, household net worth over GDP); the reader found the numerator, GBP 10.8 trillion (ONS preliminary 2025), which is in a different unit; not a mismatch; the ratio needs the GDP denominator; left open for 454r"),
+    # (c) the reader's quote gives two subgroup figures: only the non-entrepreneur one (7.4) matches the register
+    "REG-I-W4e-SW1": ("verified-by-reader", "subgroup-only: the reader's quote 'Moving to top 10% in 2015 20.8% 7.4%' (Fagereng et al., online appendix Table OA.5) gives 20.8% for entrepreneurs and 7.4% for non-entrepreneurs; the register's 7 matches the subgroup figure 7.4 only, not the population figure, which the reader did not give"),
+}
+
+
+def apply_cautions(rid, st, ev, r):
+    if r.get("batch") == "R11" and rid in CAUTIONS:
+        cst, cev = CAUTIONS[rid]
+        return cst, f"{cev} | reader {r['read']} in {r['note_id']} ({r['date_read']}): {r['where']}; {r['quote'][:240]}; {r['url']}"
+    return st, ev
+
+
 if __name__ == "__main__":
     path = Path(sys.argv[1])
     rows = list(csv.DictReader(open(path)))
     led, res = (check_bib if "identifier_found" in rows[0] else check)(rows)
     import collections
     group = collections.Counter()
+    res = [(rid, *apply_cautions(rid, st, ev, r)[:2], r) for rid, st, ev, r in res]
     for i, (rid, st, ev, r) in enumerate(res):
         old = led[rid]["status"]
         if old in ("verified-quote", "verified-number") and st in ("verified-by-reader", "not-checked", "source-not-found", "source-unreachable"):

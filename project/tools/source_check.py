@@ -12,10 +12,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "research" / "source-check"
-STATUSES = ["verified-quote", "verified-number", "verified-by-reader", "mismatch", "source-unreachable",
-            "source-paywalled", "source-not-found", "not-checked"]
+STATUSES = ["verified-quote", "verified-number", "verified-by-reader", "derived-verified", "judgement", "mismatch",
+            "source-unreachable", "source-paywalled", "source-not-found", "not-checked"]
+# 453r: `derived-verified` = a recipe over cells of held files reproduces the register value (all operands held; the recipe column
+# holds it). `judgement` = the register itself marks the value a judgement (J) or a derivation with no source figure to find:
+# not an error, never counted verified, never counted a mismatch.
 COLS = ["id", "type", "where", "claim", "value", "unit", "source_id", "source", "locator",
-        "held_file", "method", "made_by", "date_read", "dep_rank", "status", "evidence", "checked_by", "checked_on"]
+        "held_file", "method", "made_by", "date_read", "dep_rank", "status", "evidence", "checked_by", "checked_on", "recipe"]
 
 
 def source_map():
@@ -189,6 +192,8 @@ if __name__ == "__main__":
         n = collections.Counter(r["status"] for r in led)
         hashed = n["verified-quote"] + n["verified-number"]
         print(f"rows {len(led)}\nhashed-verified (verified-quote + verified-number): {hashed}\nverified-by-reader (reported apart, never added to the line above): {n['verified-by-reader']}")
+        print(f"derived-verified (recipe over held cells; reported apart, never added to the hashed line): {n['derived-verified']}")
+        print(f"judgement (register marks the value a judgement; not an error, never counted verified): {n['judgement']}")
         for s in ("mismatch", "source-unreachable", "source-paywalled", "source-not-found", "not-checked"):
             print(f"{s}: {n[s]}")
     if cmd == "counts":

@@ -1,8 +1,8 @@
 # 454: Source confirmation, the remainder (3 of 3): the author's rulings and files
 
-- **Status:** hold; the author, last (2026-12-19: waits till 452r and 453r are done, in case anything else becomes the author's)
+- **Status:** author; 452r and 453r are done (2026-12-20) and the results are below; the author takes it last, after anything else that becomes theirs (2026-12-19)
 - **Agent:** author
-- **Needs:** 416r, 452r, 453r
+- **Needs:** none
 - **Length:** 2
 - **Asks:** the author's ruling on each mismatch; any file the reader could not reach
 - **Author/date:** K. Ogata with the guru, 2026-12-19
@@ -18,6 +18,29 @@ What only the author can decide or supply.
 3. **Files the reader could not reach** (CalPERS, Ofgem workbook, the C46, C48, C49 sources): attach them; agent 5 hashes them.
 4. **The derived rows whose recipe did not reproduce the value** (from 453r): the author says which figure is right.
 5. **Paper citations (72 mismatch, 45 not checked):** parked until the papers are rewritten.
+
+## Results from 453r and 452r that land here (guru, 2026-12-19; files are in `results/416r-source-check/` (PR 265 merged 2026-12-20))
+Final ledger count (990 rows): hashed 323; reader 204 (apart); derived-verified 98 (apart); judgement 77 (apart); mismatch 197; unreachable 6; not found 12; open 73.
+1. **Judgement rows (77), `judgement-rows.md`:** confirm each is a judgement (no source to find) or say what its source is.
+2. **Mismatch ranking, `mismatch-ranking-453r.csv` (72 register inputs, ranked by dependence):** rule on them in that order; this is item 1 of the list above, now ranked.
+3. **Derived values:** the 31 recipes that reproduce only with an operand held in a register note (confirm the operand), the rows not recomputed (D4b, D4c, D9a, D9i, the D6 allocations, M6b, M6c), the one that does not reproduce (H4a), and W5d (attach the Table 3 image).
+4. **CalPERS:** the ledger's size 600.2 is a 31 December 2025 figure the reader could not find; the reader finds $650.5bn at 30 June 2026 (a draft annual report) and $637.1bn preliminary. The ten-year return is 8.6% for the fund (8.3% is the policy benchmark). Rule which date and figure the register uses; CalPERS is a scale comparator, not a sovereign fund.
+5. **C48 (infrastructure return ranges, 3 to 6% and 4 to 8% real):** no source prints them; the sources mix allowed returns, realised returns, project IRRs and hurdle rates. Keep as a labelled judgement, or give the source, or drop. **C49** stays open (only a secondary page; the Ofgem workbook could not be downloaded: attach it). C46 is confirmed.
+6. **R10 rows still open (22):** not-checked 14 (ambiguous reader result: M6e-S21, M6g-S21, M8e-S39, W4e-SW1, T5c-ST7, T5d-ST7; figure not in the quote: W9b-SW8, T1a-ST1, T1e-ST1, T1a-ST2, T1e-ST2, T5a-ST6; null register central: T1b-ST1, H3f-SH2), source-not-found 2, unreachable 4. Also open: D11d-S41, D11d-S42, T5b-ST6, T6k-ST8, T7e-ST3, T7f-ST7, H3g-SH4 and seven oa-claims (ONS household and total net worth, MSCI real estate, Chen 2004, crowding, C44, C49). Many of these are for the reader again, not the author: that second reader round is brief 455r (ready, 2026-12-20); rule on these rows after it, with its proposed-corrections table.
+7. **Bibliography (B08):** 9 entries whose record differs (fix or keep), 2 not found, 2 unreachable (with the 45 flagged rows already listed).
+
+## Reader findings from 455r that land here (OA-20261220-01 to -04; the checker has not yet run)
+- **ONS net worth:** the preliminary bulletin gives household £10.8tn and total £13.3tn for 2025 (the register's figures); the December revised bulletin gives £10.9tn and £13.5tn. Rule which vintage the register and the receipts pack use.
+- **MSCI:** US$13.5tn for 2025, equal to the claim (it is commercial property managed by institutions).
+- **C44 (Norway):** the fund is NOK 21,268bn; the GDP the reader finds is NOK 5,511.3bn (total, current prices, from the OECD survey), not the 5,584.9bn used: the ratio is 3.86, not 3.81. Rule which GDP (and whether mainland) the ratio uses.
+- **Chen 2004:** only the direction is in the abstract (returns decline with lagged fund size); the coefficient needs the full article (table).
+- **Crowding (6 bp and 29 bp):** the cited Review of Finance 24(3) paper (Dyakov, Jiang, Verbeek) does not report those figures in its abstract; a separate 2024 paper (Journal of Banking and Finance 164) is on crowding of international mutual funds. The attribution may be wrong: the author or an agent finds where the 6 and 29 basis points come from before the claim is used.
+- **C49 (Ofgem 5.20% and 5.59% allowed real returns, 2024-25):** not found; the data page describes actual returns, an older methodology table gives 4.31%. Still open; attach the workbook or drop the claim.
+- **B09:** HM Treasury 2023 still unreachable; OECD 2025 and Avi-Yonah and Mazzoni 2019 not found; O'Sullivan 1998 unreachable (its DOI is repeated only in the project's own listing).
+- **R11 register rows:** 13 found, 11 not-found, 9 unreachable or not opened, 2 ambiguous; HMRC's inheritance tax source splits both requested ranges into separate bands (not combined). Details after agent 5's check.
+
+## Where 455r left it (merged 2026-12-20, PR 266)
+Final ledger count (990 rows): hashed 323; reader 205; derived-verified 98; judgement 78; mismatch 197; unreachable 6; not found 13; open 70. The corrections table (`bib-corrections-455r.md`, nine entries: Hasen2017 a doubtful fit, Shaviro2021 does not fit, Gangl2015b is the held Gangl2015a) and the group E table (`group-e-455r.md`) are in `results/416r-source-check/`. What the author must rule or supply beyond the lists above: the OECD 2025 candidate (two reads differ on authors and date); group E rows T1b, T7e, T7f (the cited pages: Deloitte, GOV.UK CGT rates, CAGE 40), H3f (two bases mixed), D11d-S41 (no source), T6k's low (34,575 unread); the rows the reader could not open (Onward M8e, CAGE 40 T5c and T5d, the Deloitte PDF T1a-ST1, T1e-ST1, T1d-ST1, H4b, the ONS workbook H7a to H7d, the Ofgem workbook: an attached file settles each); the HMRC inheritance tax bands (M6e, M6g: separate bands that the register's single range does not match); D4g-S12 (a unit difference). No further reader round is planned; if you attach files or want one more pass, say so.
 
 ## What the guru does (not the author)
 The ten rules into `project/agents/agent-research.md` (the 416r report, section 7) and the SN3 source text regenerated from the register; recorded in `decisions.md`.

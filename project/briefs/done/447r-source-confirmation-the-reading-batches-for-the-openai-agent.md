@@ -1,6 +1,6 @@
 # 447: Source confirmation, the reading batches: 166 register rows and 177 bibliography entries read by the OpenAI agent
 
-- **Status:** review; the reader finished everything asked (R01 to R09, C01, B01 to B07, all unified in `project/inbox/reader-results/`); C01 scored PASS and the note checker run on all batches by agent 5 (416r, 2026-12-19); one correction outstanding: R06 row `REG-I-M5q-S29` (asked 2026-12-19, `to-openai/20261219-06-r06-correction.md`); then 447r retires
+- **Status:** done; retired 2026-12-19 (no PR: the reader's notes; R06 correction OA-20261219-31 ingested)
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 2

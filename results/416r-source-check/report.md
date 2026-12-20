@@ -80,3 +80,65 @@ Mismatches that matter most (most-named inputs; all are derived or assumption ro
 - Mechanical checks find a number near claim keywords; they cannot tell a wrong claim from the right number.
 - Chart-label rows depend on printed labels being matched to bars by order.
 - 394c's ranking does not cover the mismatched rows; the order is a mention count.
+
+## 8. 453r update (2026-12-19, steps 1 to 6; step 7 waits for 452r)
+
+Branch `research/453-ledger-work`. Tool: `project/tools/source_check_453.py` (`recipes`, `apply`, `close`). Nothing in the register, the bibliography or any paper was edited. Two statuses are new: `derived-verified` (a recipe over cells of held files reproduces the register value; the recipe is in the new `recipe` column; reported apart, never added to the hashed line) and `judgement` (the register marks the value J or a derivation; not an error, never counted verified).
+
+| Status | After 416r + the 448c/450r reads | After 453r |
+|---|---|---|
+| hashed-verified | 308 | 323 |
+| verified-by-reader | 194 | 194 |
+| derived-verified | 0 | 98 |
+| judgement | 0 | 75 |
+| mismatch | 264 | 195 |
+| source-unreachable / not-found / paywalled | 10 / 11 / 0 | 10 / 11 / 0 |
+| not-checked | 203 | 84 |
+
+(The 308 and 264 are the figures printed in section 1; 323 and 195 are from the ledger at this commit. Part of the fall in mismatch is the 74 derived rows below.)
+
+**Counts that differ from the brief.** The ledger has 60 held-file rows not checked (49 register rows, 11 pack rows), not 63. The 63 matches the number of rows the note checker marked "judgement (J)" (59 web, 4 local: W1c, W3c, W8a, W8b on SW3), so I read the 63 as those. The register has 72 inputs with a mismatch row now (86 rows), not 138, because the recipes closed 74 rows.
+
+**Step 1, 60 held-file rows.** 15 verified-number (D4d-S5 PDF p. 29, D4e-S5 p. 4, M5b-S24 p. 2, W5c-SW5 p. 3, H2b-SH11 Table 16 row 51, and the 10 pack files: row count and sha256 equal the manifest, checked here; scope is the pack's own consistency, not its content against ONS). 2 derived-verified (D10c-S17: 100 x (1 - 900/1500) = 40; D5a-S13: (7 + 17)/2). 12 judgement. 5 mismatch, each a finding, not a wrong figure by default: D4d-S6 (S6 supports the low 14.4, not the central 18), M8b-S30 (2.3 is on PDF pp. 126, 142, 157; cited pp. 5, 19, 20, 25, 29), M8e-S30 (56.7 = 45.2 + 11.5 from Neidle; S30 gives only the 24.5), W5d-SW5 (S6 prints 52.4 on p. 16; 52.5 is nowhere in the text layer; read the Table 3 image before changing the register), and `source/jst_r6.json`, which is in the pack folder and not in `manifest.json`.
+
+**Step 2, rows "not found in held files".** ST1, ST2, ST4, ST6, SW2 (and H4b-ST1, D4g-S12, M8b-S33) are not held: no copy in `literature/`, `literature/readable/` or `data/`. The reader's not-found stands and there is nothing to search mechanically. T1d reproduces from the reader's own quote: 28% x (40,911 - 12,570) / 40,911 = 19.4 (ASHE median 40,911 in OA-20261219-08; rates and threshold not held), recorded on ST1, ST2, ST4.
+
+**Step 3, judgement.** 75 rows, table for the author in `judgement-rows.md` and `.csv` (outside-range rows first: one). 49 are a reader not-found on a derived value, 10 a reader figure inside the register range, 1 outside.
+
+**Step 4, derived values.** `derived-recipes.csv` has 128 rows. 96 recipes reproduce the register value to its own decimals with every operand a cell of a held file: ETB decile shares and tax per household (45 rows incl. NI with employers' NI allocated by wages and salaries), council tax and business-rates shares, WAS Round 8 Table 2.2 shares, D4a, D4h, T4a to d, JST statistics (mean 4.74, SD 8.22, geometric 4.42, lag-1 0.30, loss years 28.2, 30-year windows 2.18/3.73/7.47, H6a to i), SW7 household shares, T3 pack shares. 31 reproduce but one operand is in no held file (HMRC or OBR figure, or a register judgement parameter such as the Pareto alpha 2.11, the 5% add-on, or the 267,412 threshold): they stay open. 1 does not reproduce: H4a 103.0 / 5,523 = 1.865 against the register 1.87 (the HMRC figure is probably unrounded). Two rules are the agent's inference and are marked so: H2a9 and H2a10 (threshold below the 25th percentile) reproduce with a lognormal through the 25th and 50th, which the note does not state. Not recomputed (no cell-level recipe in the note, or a model fit): D4b, D4c, D9a, D9i, D6b/c/d/e/f/i/j/k/l/n/g, M6b, M6c; they stay open for 454r.
+
+**Step 5, ranking.** `model-specs/parameter-provenance-ranking.csv` could not take the register rows: `build_parameter_provenance.py` fails when the csv has a row that is not a "not evidenced" lever row. The ranking is `mismatch-ranking-453r.csv` (72 inputs; dependence = results folders + lever smoke files + test files that mention the input id or its `lever_row`; a text count, an upper bound). Top: I-D9a, I-D9e, I-D9i (359, mostly a generic lever match), I-D4b (220), I-D4a (135), I-D4c and I-D4d (129). Merging it into the model-specs csv needs a builder change (code); proposed in `project/brief-suggestions.md`.
+
+**Step 6, R06.** The note checker rejects REG-I-M5q-S29: OA-20261219-31 has `in-reply-to` a to-openai correction file, not 447. The reader found "for five years would raise £260 billion" (LSE Business Review, 9 Dec 2020), equal to the register 260, but the row stays not-checked. I did not loosen the rule (friction-log). `note_blob` is blank on the row; the note's git blob is `c442e0a72b`.
+
+**Not done.** Step 7 (the OpenAI reader on R10 and B08, 452r). Remaining not-checked: 84, all web-only reader or note-check results, 45 paper citations, 5 oa-claims; none is a held-file row.
+
+**Rebuild order.** `source_check.py extract` rebuilds the ledger from nothing and would drop this work; after an extract run `source_check_453.py apply`, then `close`, then the 416r note checks.
+
+## 9. 453r step 7: R10, B08 and the corrections
+
+**Rule added.** The note checker accepts a correction or batch note whose `in-reply-to` is 447, 452 or an existing `to-openai` message file, and whose `supersedes` names the earlier note (ruling 2). Type, `verified: unverified`, confidence and the quote, locator, URL and date tests are unchanged. One test per shape in `tests/project/test_source_check_note_header.py`.
+
+**Unified CSVs.** `project/inbox/reader-results/R10.csv` (24 rows) and `B08.csv` (20 rows) are built by `project/tools/source_check_unify.py` from OA-32 and OA-33, with the OA-35 quote corrections (4 R10 rows) and the OA-34 URL corrections (4 B08 rows) applied as superseding notes. Corrections replace only the fields they name.
+
+**R10 (24 rows).** verified-by-reader 3 (M5q-S29, T7d-ST3, H5b-SH9); judgement 1 (M6k-S34); not-checked 14; source-not-found 2; source-unreachable 4. Not-checked reasons: ambiguous reader result (M6e-S21, M6g-S21, M8e-S39, W4e-SW1, T5c-ST7, T5d-ST7); the figure's digits do not occur in the quote (W9b-SW8, T1a-ST1, T1e-ST1, T1a-ST2, T1e-ST2, T5a-ST6); null register central (T1b-ST1, H3f-SH2).
+**R06.** `REG-I-M5q-S29` (OA-31): verified-by-reader, the reader's "£260 billion over five years" equals register 260.
+**B08 (20 rows).** verified-by-reader 7; mismatch 9 (record differs); source-not-found 2; source-unreachable 2.
+**oa-claims (OA-36, prose note, nothing promoted).** CalPERS size: mismatch (reader finds $650.5bn at 30 Jun 2026 and $637.1bn preliminary; the ledger's 600.2 is a 31 Dec 2025 figure not found). CalPERS 10-year: mismatch (8.6% fund return; 8.3% is the policy benchmark). C46: stays verified-by-reader, independently agreed (Norway 122.2%, UAE 209.3%, Singapore 146.4%, Kuwait 161.5%). C48: judgement (no source prints the 3 to 6% and 4 to 8% real ranges). C49: stays not-checked (only a secondary page, Ofgem XLSX unreachable).
+
+**Traps.** None were seeded in R10 or B08 (they exist only in R03), so there is nothing to score.
+**Re-read sample** (seeded, 2+ per batch, `notes/R10-reread.csv`, `notes/B08-reread.csv`): R10 T1a-ST1 and T1a-ST2 agree; B08 Dahl1985 and IVSC2022 agree; NorwayRevBudget2020 could not be fetched (robots_disallowed) and was replaced by the next draw. 4 of 4 readable rows agree; re-reads are WebFetch summaries, not stored.
+
+**Final count (990 rows), now the ledger's.** The right-hand column of the earlier table is replaced by what the ledger holds after the 455r run (the scratch run had source-not-found 14 and open 69; ruling 2(b) moves D4g-S12 back to open, and the ledger has source-not-found 13).
+| line | before 455r (section 9) | ledger now |
+|---|---|---|
+| hashed (verified-quote + verified-number) | 323 | 323 |
+| reader (verified-by-reader, apart) | 204 | 205 |
+| derived-verified (apart) | 98 | 98 |
+| judgement (apart) | 77 | 78 |
+| mismatch | 197 | 197 |
+| source-unreachable | 6 | 6 |
+| source-not-found | 12 | 13 |
+| open (not-checked) | 73 | 70 |
+
+**Still open for 454r.** Everything in 454r's lists, plus: (1) the reader's -03 header says `verified: read-only` (no row depends on it); (2) the nine corrections and their fit, in particular Hasen2017 (is a wealth-tax proposal in the cited work?), Shaviro2021 (replace or drop), Gangl2015b (merge into 2015a), the OECD 2025 candidate (author list and date differ between two reads); (3) group E: T1b, T7e, T7f need the cited pages (Deloitte, GOV.UK CGT rates, CAGE 40); H3f mixes two bases; D11d-S41 has no source; T6k's low (34,575) unread; (4) not opened by the reader and still open: Onward (M8e), CAGE 40 (T5c, T5d), Deloitte PDF (T1a-ST1, T1e-ST1, T1d-ST1, H4b), the ONS workbook (H7a to H7d, an attached file would settle it), the Ofgem workbook; (5) the HMRC IHT bands (M6e, M6g) are separate bands that the register's single range does not match.
