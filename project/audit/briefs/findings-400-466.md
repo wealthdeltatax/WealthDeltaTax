@@ -106,3 +106,81 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 | Burden table for native shares 41.2 and 46.3% and 100% native as a limit case | stated | `results/corporate-burden/report.md`, `tables.py`; text names 41.2, 46.3 and a 100 native share | matches |
 | Effects layer on companies whose bill falls | productivity effect did not help the failure axes; the cause was not traced | `effect_productivity_pct` lever exists | matches (and 419c was written for the untraced cause) |
 | `with_retirement` with `effect_debt_pct` | not in the brief | `levy.py` line 36 raises | in code, not instructed |
+
+## S1 part 2: briefs 412-422 (417c and 418c listed, not audited)
+
+### 412c A temporary levy top-up as a council instrument
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| New instrument: after a shortfall year above a trigger raise `tau_h` (and `tau_f`) by a step up to the `tau_m` ceiling, return it after a dwell | merged (PR 232, rebuilt from PR 230) | `levers.json` `levy_top_up` off, note lists trigger, step 0.1, ceiling 0.9, dwell; `core/levy.py`, `core/revenue.py`, `core/waterfall.py`; `tests/model/model_v3/test_levy_top_up.py` | matches |
+| Off by default, every number as before; smoke file | stated | `lever_smoke/412c-levy-top-up.json` | matches |
+| Report the receipt in shortfall years against the loan alternative | stated | `results/levy-top-up/report.md` (4 files in the folder; mentions the loan alternative twice) | matches |
+| Brief names the instrument as part of the 399c menu | n/a | a separate lever `levy_top_up`, not a key of `rate_control` (399c) | differs (shape: its own lever, not a menu entry) |
+| Parked afterwards | `project/parked-levers.md` row: none in any setting helped | parked row exists | matches |
+
+### 413c The fund return and the asset base
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| Write first how large a fund is against the asset base, then a lever on top of 401c with the fund's share of an external base, off by default | S1 to S3 merged (PR 228) | `model-specs/returns-method.md` section 12; `levers.json` `return_size_effect` share form with `fund_base_gdp` (off), note says "2025 readings: listed equity 40, equity and bonds 81, household wealth 145"; `core/asset_base.py`; smoke `413c-fund-share-of-an-asset-base-of-2-x-gdp.json` | matches |
+| Parameters `fund_base_growth`, `fund_base_elasticity` | stated | both exist (off); no brief names them by key (chain: orphan candidates; 413c names the concepts) | differs (names only) |
+| Sweep the fund-return axis 2.5 to 5.5% and the wealth-growth axis 0.5 to 3% | stated | `results/fund-return-asset-base/{report,map,run}` | matches |
+| Map of break points against the return and the base with the share at each | break below about 4% | `map.md`; `report.md` line 24 | matches |
+| The base sizes (40 and 81 UK GDPs) | 413c's own figures | 422r and `decisions.md` (2026-12-15) say these look like global equity and equity plus bonds, not UK; the UK household total is about 3.7 GDPs | contradicts (413c's "asset base" and the later reading of the same numbers disagree; 422r closed on the OpenAI note, the lever note still prints the 40 and 81 readings) |
+
+### 414w The findings digest refreshed
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| Same form as 406w, add 399c, 400c and 408c results, mark what changed | PR 243 merged and retired | `results/findings-digest.md` header: "updated by 414w, 2026-12-16 and 437w, 2026-12-18"; "Changes since 2026-12-13" section | matches |
+| Every figure traces to a stored file | not claimed | not checked | cannot tell |
+| The digest after 433c | 437w note | the digest says block 2's "off by default" lien figures are stale | superseded (433c, 437w) |
+
+### 415c Run 10, a provisional viability map
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| Pace to 100 with a few cells to about 150; wealth-growth 0.5 to 3% and return 2.5 to 5.5%; proactive council lag 1; rate only rises | PR 251 merged | `results/run10/{design,predictions,report,tables}.md`, `run.py`, `.github/workflows/415c-run10.yml` | matches (the design file was not compared cell by cell) |
+| Every arm has its prediction scored | "Predictions scored (24)" | `results/run10/report.md` line 33 | matches |
+| Pension lien in every arm, on by default since 2026-12-17; `lien_netting` net default, gross as an arm | stated | `levers.json` `pension_gain_lien` on, `lien_netting` net; `lever_smoke/433c-lien-netting-gross.json` | matches |
+| 412c top-up, cover switch, productivity effect parked | stated | `project/parked-levers.md` rows for 412c, 409c `phase2_cover`, productivity | matches |
+| Folder `results/run10/` | stated | exists, 11 files | matches |
+
+### 416r Source confirmation: every cited fact checked against its source
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| Claim ledger `research/source-check/ledger.csv`, no blank check column | PR 263 merged | 990 rows, none blank in `status`; two rows have an empty `checked_by` | matches |
+| Statuses: verified-quote, verified-number, verified-by-reader, mismatch, source-unreachable, source-paywalled, source-not-found, not-checked | stated | ledger uses also `derived-verified` (98) and `judgement` (85); `source-paywalled` has 0 rows | superseded (453r and 454r add derived and judgement; the brief body was not amended) |
+| Canary catch rate stated | stated | `results/416r-source-check/report.md` line 21: 13 of 20 caught, none marked verified | matches |
+| `verified-by-reader` never added into one "verified" total | stated | `report.md` and STATUS show hashed 323, reader 208 apart (323 = 251 quote + 72 number) | matches |
+| Ledger counts: 990 rows, hashed 323, reader 208, derived 98, judgement 85, mismatch 180, unreachable 2, not found 20, not checked 74 | decisions entry for 462r | counts from `ledger.csv` equal those figures exactly | matches |
+| The register rows with a source id (375) and the provenance table (446) in scope | stated | total 990 rows over more sources (papers, notes, OA notes); the 375 and 446 were not separately counted | cannot tell |
+
+### 417c and 418c
+Listed, not audited (they audit the audit).
+
+### 419c Why an assumed productivity gain lowers the fund
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| Trace one 411c cell (a, levy coupled, productivity none against 10%), one seed, 1,000 paths | PR 236 merged | `results/productivity-trace/{run.py,report.md}`, `.github/workflows/419c-productivity-trace.yml` | matches |
+| Components sum to totals within 1e-8 | the first run stopped on a too-strict gate (4.6e-8 % of GDP float rounding); gate changed to year 100 and relative | `run.py` line 122 to 123: the gate is 1e-8 on `resid_rel_max` and on year-100 residual in % of GDP | differs (the gate was redefined during the run; the report says so) |
+| Name one mechanism; say if the sign is a fault | stated | `report.md` section "The mechanism" | matches |
+| No model change unless a fault | stated | `tests/model/model_v3/test_productivity_trace.py` exists; no lever added | matches |
+
+### 420c Split the waterfall loop into per-module hooks
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| Per-lever hooks `(t, state)`, registered in an ordered list, order written in one place | PR 235 merged | `tests/model/model_v3/test_hook_order.py`: "hooks run in the stated order (waterfall.ORDER)"; `waterfall.year_hooks` | matches |
+| Every lever-smoke `outputs.json` byte-identical; tripwire without a re-pin | stated | not re-run here | cannot tell |
+| `core/waterfall.py` at least 40 lines under its old row (old row 375, so 335 or less); lower the row in `architecture.md` | stated | `core/waterfall.py` is 349 lines; `architecture.md` line 212 row reads 350 | differs (349 is 14 lines above 335; later lever briefs 426c to 456c added lines; none names raising it; the row 350 is not exceeded) |
+| Lever defaults unchanged | stated | defaults match each brief's note | matches |
+
+### 421c Why the receipts barely follow the asset index
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| Decompose the p10 over none receipts ratio into base growth, payer share and rate per payer | PR 239 merged | `results/receipts-trace/{run,report}`, `421c-receipts-trace.yml`, `tests/model/model_v3/test_receipts_trace.py` | matches |
+| Name one mechanism with the carrying factor; fault or property | stated | `report.md` has the section "Fault or property" and states "A fault candidate, reported and not fixed" about the pension lien | matches |
+| The lien is the carrying factor | the report | 425c then built the lien; 433c made it default | superseded (425c, 433c) |
+
+### 422r Evidence for how a very large fund's return falls with its size
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| Two tables (the asset base; the return against size z), each number with source and grade, in `results/fund-return-evidence/` | closed 2026-12-15 by the author: OA-20261215-01 taken as the answer; source verification folded into 416r | `results/fund-return-evidence/` does not exist | not in code (the closure ruling replaced the folder; the answer is the OpenAI note, which sits on `inbox/openai`) |
+| Replace 413c's web reads with sourced ones | stated | `levers.json` `fund_base_gdp_note` still prints 40, 81 and 145 as "2025 readings" | differs (lever note not updated) |
