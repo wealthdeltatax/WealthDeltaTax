@@ -12,7 +12,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 446c (Assessment windows) | 418c |
 | Agent 3 | 417c (The spirit of the WDT in the author's plai…) |  |
-| Agent 4 | 450c (The fund cap that follows the residual rep…) |  |
+| Agent 4 | 450c (The fund cap that follows the residual rep…) | 456c |
 | Agent 5 | free |  |
 | Agent 6 | 442c (Run 11) | 438c |
 | OpenAI agent (notes only) | free |  |
