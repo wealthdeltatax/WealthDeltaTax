@@ -9,7 +9,7 @@ How the rows were made (read this before judging a status):
 - `git diff --stat` criteria are `cannot tell`: the history is squashed and renamed, so the merged diff cannot be rebuilt at main.
 - Briefs 001 to 099 are mostly guru, site, research and write lanes; the code side there is the repository file, not a function.
 
-## Tables, briefs 001 to 049
+## Tables
 
 ### 001c-model-audit
 
@@ -667,3 +667,763 @@ Location `done/`. Status: ready
 | AC3 | `schedule.py` at most 170 lines and `kernel.py` at most 620; neither imports a project module. | no change report line | model/model_v3/core/schedule.py has 93 lines (limit 170) | matches |
 | AC4 | `git diff --stat` is limited to the Touches list. | no change report line | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
 | Files named in Touches and Design | 13 paths | — | 13 named paths: 11 moved, 1 exists, 1 missing. Absent e.g. wdt-outputs/1. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
+
+### 050c-v3-5-return-generator
+
+Location `done/`. Status: ready
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Status vs location | file is in done/ | Status line: "ready" | Status field was not updated when the brief moved to done/ | differs |
+| Goal | The level 1 return generator and the level 2 parameter draw, reproducible from a seed. | ready | 5 acceptance criteria rowed below. | cannot tell |
+| AC1 | R1 to R7 pass; sample statistics pinned to 0.001 as in the acceptance V3-5 row (the pin is re-derived if the 2019 end changes n, and the change is wr… | R1 to R7 pass (met) | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | 100,000-path mean, SD and lag-1 within 0.05, 0.05 and 0.02 of the inputs; the level 2 band reproduces its register range within 0.02. | 100,000-path statistics and level 2 band within tolerance (met) | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | `returns.py` at most 260 lines; it imports numpy and `core/pack.py` types only. | returns.py 121 of 260 lines, numpy only (met) | model/model_v3/core/returns.py has 121 lines (limit 260) | matches |
+| AC4 | The pinned sample statistics are re-derived on the 2019 sample and reported; a difference from the register's 4.742 and 8.219 stops the build for the… | pinned statistics re-derived on the 2019 sample and equal to the register (met, n unchanged at 117) | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC5 | `git diff --stat` is limited to the Touches list. | git diff --stat limited to Touches (met) | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 9 paths | — | 9 named paths: 8 moved, 1 missing. Absent e.g. wdt-outputs/1. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
+
+### 051c-v3-6-wealth-and-payer-base
+
+Location `done/`. Status: ready
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Status vs location | file is in done/ | Status line: "ready" | Status field was not updated when the brief moved to done/ | differs |
+| Goal | The payer lines the kernel runs, calibrated to the pack, with income and liquid assets by band. | ready | 3 acceptance criteria rowed below. | cannot tell |
+| AC1 | B1 to B5 pass: band shares partition and equal the pack totals; W_min equals the lever ratio times the pack median; income and liquid assets are non-… | B1 to B5 pass (met) | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | `base.py` at most 380 lines; it imports numpy and `core/pack.py` only. | base.py 122 of 380 lines, imports numpy and core/pack.py only (met) | model/model_v3/core/pack.py has 360 lines (limit 380) | matches |
+| AC3 | `git diff --stat` is limited to the Touches list. | git diff --stat limited to Touches (met) | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 9 paths | — | 9 named paths: 8 moved, 1 missing. Absent e.g. wdt-outputs/1. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
+
+### 052c-v3-7-revenue-fund-identity
+
+Location `done/`. Status: done
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | Per-path revenue lines, the fund and the horizon windows, with the identity check against v2's recorded number. | done | 4 acceptance criteria rowed below. | matches |
+| AC1 | M1 to M7 pass; M1 equals its parts to 1e-12; a negative-M1 path passes unclipped. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | I1: post-fill 10-year WDT take 7.34 within 0.02 points of GDP. I2: between 6.34 and 7.36 with the model's refund; the measured difference is in the c… | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | `revenue.py` at most 520 lines. | no change report line | model/model_v3/core/revenue.py has 590 lines (limit 520) | differs |
+| AC4 | `git diff --stat` is limited to the Touches list. | no change report line | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 9 paths | — | 9 named paths: 8 moved, 1 missing. Absent e.g. wdt-outputs/1. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
+| Deviations | as instructed | reported: v2's 0.51 top-10% share is imposed in the test by rescaling the pack deciles (the model's base takes it from the pack, 0.407); the old bran… | Reported by the agent; not independently re-derived. | differs |
+
+### 053c-v3-8-burden-and-savings
+
+Location `done/`. Status: ready
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Status vs location | file is in done/ | Status line: "ready" | Status field was not updated when the brief moved to done/ | differs |
+| Goal | Burden, non-payer savings and the comparators as per-path arrays. | ready | 4 acceptance criteria rowed below. | cannot tell |
+| AC1 | D1 to D6 pass; hand cases exact to 1e-12. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | DH1c equals the pack decile table. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | `burden.py` at most 430 lines. | no change report line | model/model_v3/core/burden.py has 427 lines (limit 430) | matches |
+| AC4 | `git diff --stat` is limited to the Touches list. | no change report line | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 9 paths | — | 9 named paths: 8 moved, 1 missing. Absent e.g. wdt-outputs/1. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
+
+### 054c-v3-9-supporting-metrics
+
+Location `done/`. Status: ready
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Status vs location | file is in done/ | Status line: "ready" | Status field was not updated when the brief moved to done/ | differs |
+| Goal | Declaration, welfare, lock-in, envelope, migration and capitalisation metrics. | ready | 4 acceptance criteria rowed below. | cannot tell |
+| AC1 | U1 to U6 pass; hand cases exact. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | S1 off equals S1 absent. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | `support.py` at most 520 lines; no import of `burden`. | no change report line | model/model_v3/core/support.py has 436 lines (limit 520) | matches |
+| AC4 | `git diff --stat` is limited to the Touches list. | no change report line | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 9 paths | — | 9 named paths: 8 moved, 1 missing. Absent e.g. wdt-outputs/1. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
+
+### 055c-v3-10-range-runner
+
+Location `done/`. Status: retired 2026-11-20 (merged `e4993a4`; the empty feasible region is carried by 083c and 089c)
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | The two-level run, the schedule sweep, the tornado and the stress test, producing Samples. | retired 2026-11-20 (merged `e4993a4`; the empty feasible region is carried by 083c and 089c) | 5 acceptance criteria rowed below. | matches |
+| AC1 | N1 to N7 pass; the same seed gives byte-identical `Samples`. | N1 to N7 (met) | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | The R3 set-equality and R10 grid tests pass. | R3 drawn ids equal the tier 1 list (met) | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | N7: the time of one 10,000-path schedule is measured and written to the change report; `pool.py` exists only if its trigger fired. | R10 all 27 grid cells progressive (met) | moved: pool.py -> model/model_v3/runner/pool.py | matches |
+| AC4 | `runner.py` at most 360 lines and `sweeps.py` at most 300. | budgets met | model/model_v3/runner/runner.py has 600 lines (limit 360) | differs |
+| AC5 | `git diff --stat` is limited to the Touches list. | Touches kept (met). Result: the feasible region is empty (F1 4 to 11 percent against 75). | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 14 paths | — | 14 named paths: 13 moved, 1 missing. Absent e.g. wdt-outputs/1. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
+| Deviations | as instructed | reported: outputs beyond O1 to O4a, O1f, OF1, OT1, O1e, CK1 not assembled (see gotcha 4); pool.py not built (estimate under 60 min) | Reported by the agent; not independently re-derived. | differs |
+
+### 056c-v3-11-output-layer
+
+Location `done/`. Status: done (retired 2026-11-18)
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | The only writer of `outputs.json`, built and tested against synthetic Samples before any model module exists. | done (retired 2026-11-18) | 4 acceptance criteria rowed below. | matches |
+| AC1 | W1 to W7 pass; each of V1 to V12 has a failing input the validator rejects. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | W7: the module-to-id table covers `outputs.yml` exactly (39 outputs and one check). | no change report line | moved: outputs.yml -> model-specs/outputs.yml | matches |
+| AC3 | `assemble.py` at most 480 lines and `writer.py` at most 220; `out/` is smaller than core plus runner (checked when all exist). | no change report line | model/model_v3/out/assemble.py has 197 lines (limit 480) | matches |
+| AC4 | `git diff --stat` is limited to the Touches list. | no change report line | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 11 paths | — | 11 named paths: 10 moved, 1 missing. Absent e.g. wdt-outputs/1. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
+
+### 057c-v3-12-run-script-and-acceptance
+
+Location `done/`. Status: done, merged 2026-11-26 (author: merge now; long runs `test_converge.py`, `accept.sh`, `check_gate.py --all` and `--fin…
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | One command, `bash tests/model/model_v3/accept.sh`, that exits 0 only when the model is accepted. | done, merged 2026-11-26 (author: merge now; long runs `test_converge.py`, `accept.sh`, `check_gate.py --all` and `--final` move to GitHub Actions) | 5 acceptance criteria rowed below. | matches |
+| AC1 | `bash tests/model/model_v3/accept.sh` exits 0 on the whole tree. | smoke and `quick` runs validate: MET; fast suites: tests/data 102, tests/hooks 88, tests/model_v3 369 passed; smoke tests 6 passed (17 min 45 s). NOT… | present: tests/model/model_v3/accept.sh | matches |
+| AC2 | It exits non-zero under each of five seeded breakages (a failing unit test, a changed seed, a missing manifest id, a `null` cell, a non-identical rer… | smoke and `quick` runs validate: MET; fast suites: tests/data 102, tests/hooks 88, tests/model_v3 369 passed; smoke tests 6 passed (17 min 45 s). NOT… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | The convergence test passes, or the size in `run.py` is raised and the change entered in `docs/decisions.md`; a failure that doubling does not fix go… | smoke and `quick` runs validate: MET; fast suites: tests/data 102, tests/hooks 88, tests/model_v3 369 passed; smoke tests 6 passed (17 min 45 s). NOT… | moved: run.py -> model/model_v3/run.py, docs/decisions.md -> project/decisions.md | matches |
+| AC4 | `run.py` at most 120 lines; the new test files within the budget lines of `architecture.md` 6.1. | smoke and `quick` runs validate: MET; fast suites: tests/data 102, tests/hooks 88, tests/model_v3 369 passed; smoke tests 6 passed (17 min 45 s). NOT… | model/model_v3/run.py has 240 lines (limit 120) | differs |
+| AC5 | `git diff --stat` is limited to the Touches list. | smoke and `quick` runs validate: MET; fast suites: tests/data 102, tests/hooks 88, tests/model_v3 369 passed; smoke tests 6 passed (17 min 45 s). NOT… | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 16 paths | — | 16 named paths: 8 exists, 7 moved, 1 missing. Absent e.g. wdt-outputs/1. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
+
+### 058c-validator-line-horizons
+
+Location `done/`. Status: ready
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Status vs location | file is in done/ | Status line: "ready" | Status field was not updated when the brief moved to done/ | differs |
+| Goal | A complete `--final` model file passes the validator: coverage (V7) counts a line only at its own horizons, and the run fields `pack_sha256`, `pack_c… | ready | 5 acceptance criteria rowed below. | cannot tell |
+| AC1 | `python pipeline/validate_outputs.py tests/data/fixtures/outputs.fixture.json --fixture` exits 0. | no change report line | moved: pipeline/validate_outputs.py -> model/tools/validate_outputs.py, tests/data/fixtures/outputs.fixture.json -> tests/model/data/fixtures/outputs.fixture.json | matches |
+| AC2 | A test builds a file from the fixture with a transition-only M15b line complete and `run.status` final: V7 passes; the same file with one M15b cell f… | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | A final file lacking any of the three run fields fails V8; a provisional one warns. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC4 | `pytest tests/data -q`, `pytest tests/gate -q` and `pytest tests/model_v3 -q` pass (separate commands); the 75 existing data tests keep passing excep… | no change report line | moved: tests/model_v3 -> tests/model/model_v3; absent: tests/data, tests/gate | differs |
+| AC5 | `git diff --stat` limited to the Touches list. | no change report line | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 6 paths | — | 6 named paths: 6 moved (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | matches |
+| Deviations | as instructed | reported: cell counts in the brief (60 lost, 30 kept) differ from the fixture (30 lost, 15 kept) | Reported by the agent; not independently re-derived. | differs |
+
+### 059r-register-corrections
+
+Location `done/`. Status: ready
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Status vs location | file is in done/ | Status line: "ready" | Status field was not updated when the brief moved to done/ | differs |
+| Goal | The register agrees with the held sources: the wrong figures are corrected, the page notes are exact, and every correction is visible in one list, wi… | ready | 5 acceptance criteria rowed below. | cannot tell |
+| AC1 | The register still has 274 rows and the same (J) count except where a change is reported; `python pipeline/build_inputs.py` exits 0 and `registry/inp… | no change report line | moved: pipeline/build_inputs.py -> model/tools/build_inputs.py, registry/inputs.json -> data/input-register/inputs.json | matches |
+| AC2 | I-D6c, I-D6j: the arithmetic of the 51% split is shown in the note and re-derives the stated low, central and high. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | I-M6l's figures each match the held article's text by page (script pattern check as in 043r). | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC4 | `pytest tests/data -q` and `pytest tests/gate -q` pass (separate commands); `python -I` load of `lit-figures.yml` returns all entries. | no change report line | moved: lit-figures.yml -> website/registry/lit-figures.yml; absent: tests/data, tests/gate | differs |
+| AC5 | Every edit appears in section 6 of `source-map.md`; `git diff --stat` is limited to the Touches list. | no change report line | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 10 paths | — | 10 named paths: 7 moved, 3 missing. Absent e.g. docs/model-v3/, docs/restructure/, registry/. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
+
+### 060c-hook-resolver
+
+Location `done/`. Status: ready
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Status vs location | file is in done/ | Status line: "ready" | Status field was not updated when the brief moved to done/ | differs |
+| Goal | A resolver that expands `{{o:}}`, `{{i:}}`, `{{ref:}}` and `{{lit:}}` hooks in a spoke's text into formatted numbers, or into placeholders in a draft… | ready | 5 acceptance criteria rowed below. | cannot tell |
+| AC1 | Every code of `hooks.md` 4.7 is implemented and has a named test; the test count is stated in the change report. | no change report line | moved: hooks.md -> website/notes/site/hooks.md | matches |
+| AC2 | `python pipeline/hooks.py resolve` on the two fixture spokes under `WDT_MODE=draft` gives placeholders for hooks to a missing cell and the formatted… | no change report line | moved: pipeline/hooks.py -> website/build/hooks.py | matches |
+| AC3 | `python pipeline/hooks.py report` writes `hooks-report.json` byte-identical on two runs. | no change report line | moved: pipeline/hooks.py -> website/build/hooks.py; absent: hooks-report.json | differs |
+| AC4 | `pytest tests/hooks -q`, `pytest tests/data -q`, `pytest tests/gate -q` and `pytest tests/model_v3 -q` pass (run as separate commands: the `conftest.… | no change report line | moved: tests/model_v3 -> tests/model/model_v3, conftest.py -> tests/model/model_v3/conftest.py; absent: tests/hooks, tests/data, tests/gate | differs |
+| AC5 | `git diff --stat` shows only the Touches list. Line budgets: `hooks.py` at most 330, `hook_format.py` at most 150, tests at most 520; over by more th… | no change report line | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 23 paths | — | 23 named paths: 11 moved, 9 missing, 2 moved?, 1 exists. Absent e.g. <spoke.md, _build/hooks-report.json, docs/model-v3/ | not in code |
+| Deviations | as instructed | reported: display spec read from inputs-display.yml because inputs.json has none; id check by membership (see Decisions) | Reported by the agent; not independently re-derived. | differs |
+
+### 061s-navigation-and-routing
+
+Location `done/`. Status: ready
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Status vs location | file is in done/ | Status line: "ready" | Status field was not updated when the brief moved to done/ | differs |
+| Goal | Build, as data and code with tests, everything the new navigation needs: the reader routing file and its checks, the navbar, breadcrumbs, Read next a… | ready | 6 acceptance criteria rowed below. | cannot tell |
+| AC1 | `registry/routing.yml` has six routes, every `start` id exists in `pages.yml`, every one of the 15 menu spokes is in at least one route, no prompt ex… | no change report line | moved: registry/routing.yml -> website/registry/routing.yml | cannot tell |
+| AC2 | Each check of nav.md 4.2 has a test that fails on a deliberately broken routing file and passes on the real one. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | The generated navbar has exactly five items; `Questions` lists the 15 menu spokes in `order` with the registry `label`; no appendix, pending or data… | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC4 | The reachability check passes on the real registry with every page at most 2 clicks from the hub, and fails on a fixture with a page 3 clicks away. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC5 | The local site build passes and the list of output pages and URLs is identical to the build before the change (diff the lists); `/model/` and every e… | no change report line | absent: /model/ | not in code |
+| AC6 | `pytest tests/nav -q`, `pytest tests/pages -q` pass; `git diff --stat` shows only the Touches list. | no change report line | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 22 paths | — | 22 named paths: 14 moved, 6 missing, 2 moved?. Absent e.g. _build/navbar.generated.yml, pipeline/pages/, site/includes/ | not in code |
+
+### 062s-page-types-and-styles
+
+Location `done/`. Status: ready
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Status vs location | file is in done/ | Status line: "ready" | Status field was not updated when the brief moved to done/ | differs |
+| Goal | Every page type of the restructured site has its layout, styles and banners as plain includes and CSS, proved on fixture pages, so the integration br… | ready | 9 acceptance criteria rowed below. | cannot tell |
+| AC1 | Each page type fixture renders with Quarto and, in the rendered HTML, carries the elements of `nav.md` 2 for its type: spoke and parent-reached and s… | (a) met, per-type tests; (b) met; (c) met, 375px on all fixtures, empty and filled; 360x640 fold met with a 76-word Short answer; (d) met; (e) met; (… | moved: nav.md -> website/notes/site/nav.md | matches |
+| AC2 | The draft spoke fixture contains the draft banner text and `<meta name="robots" content="noindex">`; the release spoke fixture contains neither (test… | (a) met, per-type tests; (b) met; (c) met, 375px on all fixtures, empty and filled; 360x640 fold met with a 76-word Short answer; (d) met; (e) met; (… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | A Playwright test at 375 px width loads every fixture page and asserts `document.documentElement.scrollWidth <= 375` (no horizontal page scroll); a s… | (a) met, per-type tests; (b) met; (c) met, 375px on all fixtures, empty and filled; 360x640 fold met with a 76-word Short answer; (d) met; (e) met; (… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC4 | A Playwright test with print media emulated asserts: navbar, jump bar, Read next slot and footer menu are not displayed; every `details` content is v… | (a) met, per-type tests; (b) met; (c) met, 375px on all fixtures, empty and filled; 360x640 fold met with a 76-word Short answer; (d) met; (e) met; (… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC5 | Tap targets: jump bar links and routing slot links have a computed height of at least 44 px at 375 px (test). | (a) met, per-type tests; (b) met; (c) met, 375px on all fixtures, empty and filled; 360x640 fold met with a 76-word Short answer; (d) met; (e) met; (… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC6 | The hub fixture build writes `wp.html` as a redirect to `index.html`. | (a) met, per-type tests; (b) met; (c) met, 375px on all fixtures, empty and filled; 360x640 fold met with a 76-word Short answer; (d) met; (e) met; (… | moved: index.html -> results/dashboard/index.html; absent: wp.html | differs |
+| AC7 | The `404.qmd` build output has a link to the hub and the routing-block slot. | (a) met, per-type tests; (b) met; (c) met, 375px on all fixtures, empty and filled; 360x640 fold met with a 76-word Short answer; (d) met; (e) met; (… | moved: 404.qmd -> website/site/pages/404.qmd | matches |
+| AC8 | The existing site build (command in `docs/agents/web.md`) passes unchanged and its list of output pages and URLs is identical to the build before the… | (a) met, per-type tests; (b) met; (c) met, 375px on all fixtures, empty and filled; 360x640 fold met with a 76-word Short answer; (d) met; (e) met; (… | absent: docs/agents/web.md; path left by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
+| AC9 | `git diff --stat` shows only the Touches list. | (a) met, per-type tests; (b) met; (c) met, 375px on all fixtures, empty and filled; 360x640 fold met with a 76-word Short answer; (d) met; (e) met; (… | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 33 paths | — | 33 named paths: 22 moved, 9 missing, 1 moved?, 1 glob. Absent e.g. format.html.css, pipeline/, registry/ | not in code |
+| Deviations | as instructed | reported: authored blocks are fenced-div wrappers, not includes; SCOPE banner interpreted as an addition to the standard text. | Reported by the agent; not independently re-derived. | differs |
+
+### 063s-retired-papers-page
+
+Location `done/`. Status: ready
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Status vs location | file is in done/ | Status line: "ready" | Status field was not updated when the brief moved to done/ | differs |
+| Goal | `registry/retired.yml` records, once and frozen, where each section of the 30 retired numbered papers went, and `pipeline/pages/retired.py` writes th… | ready | 5 acceptance criteria rowed below. | cannot tell |
+| AC1 | `registry/retired.yml` has 30 papers and every ledger row of those papers (disposition other than SA) once; its header states the mapping of targets… | no change report line | moved: registry/retired.yml -> website/registry/retired.yml | matches |
+| AC2 | Every test above passes: `pytest tests/retired -q`. | no change report line | absent: tests/retired | not in code |
+| AC3 | `python pipeline/pages/retired.py --out <file>` exits 0 and the page lists the 30 papers. | no change report line | moved: pipeline/pages/retired.py -> website/build/pages/retired.py | matches |
+| AC4 | The local site build (command in `docs/agents/web.md`) passes unchanged (the generated page is not wired in), and `git diff --stat` shows only the To… | no change report line | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| AC5 | The change report lists every ledger target the mapping could not resolve to a page id (expected: the data-layer targets) and the count of `page: nul… | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 21 paths | — | 21 named paths: 13 moved, 6 missing, 2 moved?. Absent e.g. glossary.md, site/, site/pages/retired.md | not in code |
+
+### 064s-glossary
+
+Location `done/`. Status: ready
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Status vs location | file is in done/ | Status line: "ready" | Status field was not updated when the brief moved to done/ | differs |
+| Goal | Replace the paper-only glossary build with a hand-kept `registry/glossary.yml` (one row per term: definition, owning page, aliases), a generator that… | ready | 5 acceptance criteria rowed below. | cannot tell |
+| AC1 | `registry/glossary.yml` validates in registry mode with exit code 0; every seeded row has a `source` that exists and an owner that exists in `pages.y… | registry validates, exit 0, sources and owners exist: met. Legacy output identical (cmp on source + registry/contents.yml): met. Lookup test (order,… | moved: registry/glossary.yml -> website/registry/glossary.yml | cannot tell |
+| AC2 | Legacy mode output is identical to the output of the unchanged script on the same inputs (diff, using `source`, `registry/contents.yml`, to a tempora… | registry validates, exit 0, sources and owners exist: met. Legacy output identical (cmp on source + registry/contents.yml): met. Lookup test (order,… | moved: registry/contents.yml -> website/registry/contents.yml | matches |
+| AC3 | `--lookup` writes the JSON of design 5; a test loads it and checks the sorted order, the slugs and that every alias is present. | registry validates, exit 0, sources and owners exist: met. Legacy output identical (cmp on source + registry/contents.yml): met. Lookup test (order,… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC4 | Tests under `tests/glossary/` cover: schema (missing and unknown fields, bad `status`), duplicate terms, an alias colliding with a term or another al… | registry validates, exit 0, sources and owners exist: met. Legacy output identical (cmp on source + registry/contents.yml): met. Lookup test (order,… | absent: tests/glossary/, tests/glossary/fixtures/ | not in code |
+| AC5 | `git diff --stat` shows only the Touches list. | registry validates, exit 0, sources and owners exist: met. Legacy output identical (cmp on source + registry/contents.yml): met. Lookup test (order,… | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 23 paths | — | 23 named paths: 14 moved, 7 missing, 2 moved?. Absent e.g. model_v1/, model_v2/, site/ | not in code |
+
+### 065g-ck1-lines
+
+Location `done/`. Status: done, merged 2026-11-19
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | Every manifest output can be reached by a hook. | done, merged 2026-11-19 | 4 acceptance criteria rowed below. | matches |
+| AC1 | `python pipeline/validate_outputs.py tests/data/fixtures/outputs.fixture.json --fixture` exits 0. | no change report line | moved: pipeline/validate_outputs.py -> model/tools/validate_outputs.py, tests/data/fixtures/outputs.fixture.json -> tests/model/data/fixtures/outputs.fixture.json | matches |
+| AC2 | The three CK1 hooks resolve to the fixture's values with the right units. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | `pytest tests/data`, `tests/gate`, `tests/hooks`, `tests/cards`, `tests/model_v3` pass (separate commands). | no change report line | moved: tests/model_v3 -> tests/model/model_v3; absent: tests/data, tests/gate, tests/hooks | differs |
+| AC4 | `git diff --stat` limited to the Touches list; the CK1 line differs only in the added `lines`. | no change report line | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 13 paths | — | 13 named paths: 10 moved, 3 missing. Absent e.g. docs/restructure/pages/, tests/hooks/, tests/hooks/fixtures/ | not in code |
+
+### 066c-pack-manifest-rulings
+
+Location `done/`. Status: ready
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Status vs location | file is in done/ | Status line: "ready" | Status field was not updated when the brief moved to done/ | differs |
+| Goal | The UK pack's manifest says what the 048c rulings said: the price base is 2025-26 and each file's `retrieved` date is the date the source file entere… | ready | 3 acceptance criteria rowed below. | cannot tell |
+| AC1 | `manifest.json` has `base_year: "2025-26"` and a real `retrieved` date for every file; no 2026-11-16 left unless that is the true date. | manifest has base_year and real retrieved dates, 2026-11-16 gone (met) |  | cannot tell |
+| AC2 | `pytest tests/model_v3 -q` passes (116); a second builder run is byte-identical. | pytest tests/model_v3 116 passed, second builder run byte-identical incl. levers.json (met) | moved: tests/model_v3 -> tests/model/model_v3 | matches |
+| AC3 | `git diff --stat` is limited to the Touches list and the CSV files are unchanged. | diff limited to Touches, CSV files unchanged (met) | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 8 paths | — | 8 named paths: 4 moved?, 4 moved (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | cannot tell |
+| Deviations | as instructed | reported: --follow added; build_gbr.py is 159 lines, 6% over its 150 budget; two files carry the build date | Reported by the agent; not independently re-derived. | differs |
+
+### 067c-pack-base-fields
+
+Location `done/`. Status: done, merged and retired 2026-11-19
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | `pack/GBR/wealth_distribution.csv` carries every number from outside the register that `core/base.py` needs, so the base can be built from the pack a… | done, merged and retired 2026-11-19 | 3 acceptance criteria rowed below. | matches |
+| AC1 | The new variables are in the pack; every value traces to a held file and table; `pytest tests/model_v3 -q` passes; a second builder run is byte-ident… | new variables in the pack, each traced to a held file and cell (met, NOTICE); pytest tests/model_v3 118 passed; second builder run byte-identical (me… | moved: tests/model_v3 -> tests/model/model_v3 | matches |
+| AC2 | The ZZZ fixture pack still loads (the enum only grows). | new variables in the pack, each traced to a held file and cell (met, NOTICE); pytest tests/model_v3 118 passed; second builder run byte-identical (me… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | `git diff --stat` is limited to Touches; other CSVs unchanged. | new variables in the pack, each traced to a held file and cell (met, NOTICE); pytest tests/model_v3 118 passed; second builder run byte-identical (me… | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 13 paths | — | 13 named paths: 7 moved, 4 moved?, 2 missing. Absent e.g. model_v3/pack/GBR/, registry/ | not in code |
+| Deviations | as instructed | reported: adults not supplied (no held table, author's ruling); new test file; manifest licence for wealth_distribution is now cite-only | Reported by the agent; not independently re-derived. | differs |
+
+### 068g-route-mix-rows
+
+Location `done/`. Status: done, merged 2026-11-19
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | The register holds the route mix the kernel runs on, so `base.py` reads it from the register rather than inventing it (the architecture said "registe… | done, merged 2026-11-19 | 3 acceptance criteria rowed below. | matches |
+| AC1 | Five new rows (four shares, one mode) with low, central, high satisfying the ordering rule except the mode; the four shares at central sum to 100 and… | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | `python pipeline/build_inputs.py` exit 0; `pytest tests/data`, `tests/gate`, `tests/cards`, `tests/model_v3` pass (separate commands). | no change report line | moved: pipeline/build_inputs.py -> model/tools/build_inputs.py, tests/model_v3 -> tests/model/model_v3; absent: tests/data, tests/gate, tests/cards | differs |
+| AC3 | `git diff --stat` limited to the Touches list. | no change report line | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 11 paths | — | 11 named paths: 9 moved, 2 missing. Absent e.g. docs/restructure/pages/, tests/data/ | not in code |
+
+### 069r-adults-per-household-row
+
+Location `done/`. Status: done, merged and retired 2026-11-19
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | `core/base.py` needs adults per household to turn household wealth bands into adult counts. | done, merged and retired 2026-11-19 | 3 acceptance criteria rowed below. | matches |
+| AC1 | One new row with low <= central <= high, a cited source and cell, and a Coverage cell. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | `python pipeline/build_inputs.py` exit 0; `pytest tests/data`, `tests/gate`, `tests/cards`, `tests/model_v3` pass (separate commands). | no change report line | moved: pipeline/build_inputs.py -> model/tools/build_inputs.py, tests/model_v3 -> tests/model/model_v3; absent: tests/data, tests/gate, tests/cards | differs |
+| AC3 | `git diff --stat` limited to the Touches list. | no change report line | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 12 paths | — | 12 named paths: 10 moved, 2 missing. Absent e.g. docs/restructure/pages/, tests/data/ | not in code |
+
+### 070c-pack-macro-fields
+
+Location `done/`. Status: done
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | The pack holds the two macro inputs 052c needs that no file in it carries: real GDP per head (to grow wealth and index W_min in real terms) and the r… | done | 3 acceptance criteria rowed below. | matches |
+| AC1 | `gdp_pc` over the JST UK span in `returns.csv`; `public_expenditure.csv` holds the `total` row; both trace to named cells. | no change report line |  | cannot tell |
+| AC2 | `pytest tests/model_v3 -q` passes; second builder run byte-identical; `pack_sha256` updated. | no change report line | moved: tests/model_v3 -> tests/model/model_v3 | matches |
+| AC3 | `git diff --stat` limited to Touches; other CSVs unchanged. | no change report line | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 13 paths | — | 13 named paths: 8 moved, 4 moved?, 1 missing. Absent e.g. model_v3/pack/GBR/ | not in code |
+
+### 071g-run-settings-rows
+
+Location `done/`. Status: done, merged 2026-11-19
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | The register holds every setting the revenue and fund stage (052c) reads that is not in the pack, so `core/revenue.py` reads them from `registry/inpu… | done, merged 2026-11-19 | 3 acceptance criteria rowed below. | matches |
+| AC1 | Seven new rows: `lambda_C`, `lambda_D`, `c`, `a_window`, `horizon`, `safe_share`, `exp_ref_year`; the I-D7a Coverage note; register header counts cor… | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | `python pipeline/build_inputs.py` exit 0; `pytest tests/data`, `tests/gate`, `tests/cards`, `tests/model_v3` pass (separate commands). | no change report line | moved: pipeline/build_inputs.py -> model/tools/build_inputs.py, tests/model_v3 -> tests/model/model_v3; absent: tests/data, tests/gate, tests/cards | differs |
+| AC3 | `git diff --stat` limited to Touches. | no change report line | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 13 paths | — | 13 named paths: 11 moved, 2 missing. Absent e.g. docs/restructure/pages/, tests/data/ | not in code |
+
+### 072g-tail-rows
+
+Location `done/`. Status: done, merged 2026-11-19
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | The register holds every setting the base's top tail needs that it does not already hold, so `core/base.py` builds the tail from register rows and in… | done, merged 2026-11-19 | 3 acceptance criteria rowed below. | matches |
+| AC1 | The new rows exist with their sources stated; counts in the register header correct. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | `python pipeline/build_inputs.py` exit 0; `pytest tests/data`, `tests/gate`, `tests/cards`, `tests/model_v3` pass (separate commands). | no change report line | moved: pipeline/build_inputs.py -> model/tools/build_inputs.py, tests/model_v3 -> tests/model/model_v3; absent: tests/data, tests/gate, tests/cards | differs |
+| AC3 | `git diff --stat` limited to the Touches list. | no change report line | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 10 paths | — | 10 named paths: 8 moved, 2 missing. Absent e.g. docs/restructure/pages/, tests/data/ | not in code |
+
+### 073c-base-tail
+
+Location `done/`. Status: done (072g merged 2026-11-19)
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | `build_base` carries the top of the wealth distribution as lines fine enough for the schedule to reach billionaires: the top 1% is replaced by the pa… | done (072g merged 2026-11-19) | 3 acceptance criteria rowed below. | matches |
+| AC1 | `pytest tests/model_v3 -q` passes (all existing tests with the new line count); B6 added. | no change report line | moved: tests/model_v3 -> tests/model/model_v3 | matches |
+| AC2 | No default constant from v2 in `base.py` (grep for 0.18, 0.51, 700, 1000 in the file). | no change report line |  | cannot tell |
+| AC3 | `git diff --stat` limited to Touches. | no change report line | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 5 paths | — | 5 named paths: 5 moved (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | matches |
+
+### 074c-i1-gap-diagnosis
+
+Location `done/`. Status: done, awaiting the author
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | A table that says, for each difference between the v3 test environment and v2's `logistic_ln_ref` run, how many points of GDP it moves the I1 number,… | done, awaiting the author | 3 acceptance criteria rowed below. | matches |
+| AC1 | `i1-gap.md` has one row per candidate with a number or "not recoverable without running v2" and the reason. | no change report line | moved: i1-gap.md -> model-specs/i1-gap.md | matches |
+| AC2 | The sum of the recovered effects is compared with the 2.3-point gap and the remainder stated. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | `git diff --stat` limited to the Touches list; `pytest tests/model_v3 -q` unchanged (153 passed, 2 xfailed). | no change report line | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 4 paths | — | 4 named paths: 3 moved, 1 moved? (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | cannot tell |
+
+### 075c-agent-docs-link-checker
+
+Location `done/`. Status: ready
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Status vs location | file is in done/ | Status line: "ready" | Status field was not updated when the brief moved to done/ | differs |
+| Goal | A script that fails on a broken link or named path in the agent guides, so stale pointers (a missing brief, a moved folder) are caught before merge. | ready | 3 acceptance criteria rowed below. | cannot tell |
+| AC1 | Runs clean on current main, or each finding is fixed in the docs it names (docs edits allowed only to fix a genuine broken pointer; list them). | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | A test per rule: a temp tree with a broken link, a missing backticked path, and a skill pointing at a missing guide each fail; a root-relative rewrit… | no change report line | absent: reference/ | not in code |
+| AC3 | Under 150 lines. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 14 paths | — | 14 named paths: 9 missing, 3 moved, 2 exists. Absent e.g. _build/, _site/, claude/skills/*/SKILL.md | not in code |
+
+### 076c-skill-archive-build
+
+Location `done/`. Status: ready
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Status vs location | file is in done/ | Status line: "ready" | Status field was not updated when the brief moved to done/ | differs |
+| Goal | Generate `Tools/wdt-<role>.skill` from `.claude/skills/<role>/SKILL.md` by script and check they match, so the manual rebuild and diff in `docs/agent… | ready | 4 acceptance criteria rowed below. | cannot tell |
+| AC1 | Build twice: byte-identical zips. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | `--check` passes on the result and fails after a one-character change to a stub (test). | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | Unzipped content equals each stub. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC4 | Under 80 lines. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 7 paths | — | 7 named paths: 3 moved, 2 missing, 1 moved?, 1 glob. Absent e.g. Tools/wdt-*.skill, claude/skills/<role>/SKILL.md | not in code |
+
+### 077c-test-orchestrator
+
+Location `done/`. Status: ready
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Status vs location | file is in done/ | Status line: "ready" | Status field was not updated when the brief moved to done/ | differs |
+| Goal | One command that runs the repo's test suites each in its own process, so nobody runs them by hand or in one pytest session (the conftests clash). | ready | 3 acceptance criteria rowed below. | cannot tell |
+| AC1 | Default run reports all five existing suites with the same pass counts as running each by hand (data 84, gate 17, cards 8, model_v3 134, hooks 67 at… | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | A deliberately failing temp suite is reported and does not stop the others. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | Under 100 lines. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 10 paths | — | 10 named paths: 5 missing, 4 moved, 1 glob. Absent e.g. docs/agents/code.md, tests/cards, tests/data | not in code |
+
+### 078c-v2-reference-run
+
+Location `done/`. Status: ready
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Status vs location | file is in done/ | Status line: "ready" | Status field was not updated when the brief moved to done/ | differs |
+| Goal | One run of v2 at the `logistic_ln_ref` scenario, with its per-window output and the distribution table it used written to a data file, so identity te… | ready | 3 acceptance criteria rowed below. | cannot tell |
+| AC1 | The recorded headline reproduces 7.34 (to the two places) or the report says it does not and stops. | headline reproduces 7.34 (met: mean 7.3416) | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | Fixture holds every field in Design 2; the new test passes; `pytest tests/model_v3 -q` otherwise unchanged. | fixture holds every Design 2 field and the new test passes, suite 145 passed (met) | moved: tests/model_v3 -> tests/model/model_v3 | matches |
+| AC3 | `git diff --stat` limited to Touches; `git status` shows nothing changed under `model_v2/`. | diff limited to Touches, model_v2 untouched (met) | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 4 paths | — | 4 named paths: 3 moved, 1 missing. Absent e.g. model_v2/. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
+| Deviations | as instructed | reported: one line added to the scratch copy's toml to keep window rows (not the repo) | Reported by the agent; not independently re-derived. | differs |
+
+### 079g-m2-with-death-output
+
+Location `done/`. Status: done, merged 2026-11-20
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | M2, the taxpayer burden as a share of wealth, is reported twice (author, 2026-11-20): O2 as the headline **in life** (comparable with the annual comp… | done, merged 2026-11-20 | 3 acceptance criteria rowed below. | matches |
+| AC1 | O2d exists in the manifest; the validator exits 0. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | `pytest tests/data`, `tests/gate`, `tests/cards`, `tests/hooks`, `tests/model_v3` pass (separate commands or `python pipeline/run_suites.py`). | no change report line | moved: tests/model_v3 -> tests/model/model_v3, pipeline/run_suites.py -> model/tools/run_suites.py; absent: tests/data, tests/gate, tests/cards | differs |
+| AC3 | `git diff --stat` limited to Touches. | no change report line | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 10 paths | — | 10 named paths: 7 moved, 3 missing. Absent e.g. docs/restructure/pages/, tests/data/, tests/hooks/ | not in code |
+
+### 080r-declared-alpha-evidence-brief
+
+Location `done/`. Status: ready
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Status vs location | file is in done/ | Status line: "ready" | Status field was not updated when the brief moved to done/ | differs |
+| Goal | Evidence for the **distribution of declared value against true value among payers** (alpha = declared over true): its centre, spread and shape, and a… | ready | 3 acceptance criteria rowed below. | cannot tell |
+| AC1 | The note lists at least the sources found with the quantity, number, sample and year, or says plainly that none was found. | sources listed with quantity, number, sample, year: met (14 sources, 4 not usable). Proposed-rows table with (J) marked: met (P1 to P5). git diff --s… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | The proposed-rows table is present, with (J) marked for judgement. | sources listed with quantity, number, sample, year: met (14 sources, 4 not usable). Proposed-rows table with (J) marked: met (P1 to P5). git diff --s… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | `git diff --stat` limited to Touches. | sources listed with quantity, number, sample, year: met (14 sources, 4 not usable). Proposed-rows table with (J) marked: met (P1 to P5). git diff --s… | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 3 paths | — | 3 named paths: 2 missing, 1 moved. Absent e.g. docs/model-v3/inputs-added/, docs/research/. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
+
+### 081g-drop-m7e
+
+Location `done/`. Status: done, merged 2026-11-20
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | M7e is not produced. | done, merged 2026-11-20 | 3 acceptance criteria rowed below. | matches |
+| AC1 | `grep -rn M7e docs/model-v3/outputs.yml` returns nothing; `metrics.md` names M7e only as dropped. | grep of M7e in outputs.yml returns nothing (met); metrics.md names M7e only as dropped (met, line 98); `validate_outputs.py --fixture` PASS 0 errors,… | moved: docs/model-v3/outputs.yml -> model-specs/outputs.yml, metrics.md -> model-specs/metrics.md | matches |
+| AC2 | `python pipeline/validate_outputs.py` exit 0; `python pipeline/run_suites.py` passes. | grep of M7e in outputs.yml returns nothing (met); metrics.md names M7e only as dropped (met, line 98); `validate_outputs.py --fixture` PASS 0 errors,… | moved: pipeline/validate_outputs.py -> model/tools/validate_outputs.py, pipeline/run_suites.py -> model/tools/run_suites.py | matches |
+| AC3 | `git diff --stat` limited to Touches. | grep of M7e in outputs.yml returns nothing (met); metrics.md names M7e only as dropped (met, line 98); `validate_outputs.py --fixture` PASS 0 errors,… | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 16 paths | — | 16 named paths: 11 moved, 5 missing. Absent e.g. docs/restructure/pages/, tests/data, tests/data/ | not in code |
+| Deviations | as instructed | reported: `registry/metrics.json` is regenerated by `build_metrics.py` and was not in Touches; added. | Reported by the agent; not independently re-derived. | differs |
+
+### 083c-f1-closure-diagnostic
+
+Location `done/`. Status: retired 2026-11-20 (report `docs/model-v3/f1-diagnostic/report.md`)
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | Say where the closure share F1 comes from and which single change would move it, with numbers, so the author can rule on the feasibility rule. | retired 2026-11-20 (report `docs/model-v3/f1-diagnostic/report.md`) | 4 acceptance criteria rowed below. | matches |
+| AC1 | The report holds the six items above with numbers; every number reruns from the script with the seed in the report (a second run prints identical fig… | report holds the six items with numbers (met); a second run prints identical text (met, cmp on two runs); item 1 at (tol 0, m 0) gives F1 4.3 to 11.5… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | Item 1 at (tol 0, m 0) reproduces 055c's F1 of 4.0 to 11.2% over the 27 points, or the report says by how much it differs and why. | report holds the six items with numbers (met); a second run prints identical text (met, cmp on two runs); item 1 at (tol 0, m 0) gives F1 4.3 to 11.5… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | `python -I -m pytest tests/model_v3 -q` still passes (no file under `model_v3/` or `tests/` changed). | report holds the six items with numbers (met); a second run prints identical text (met, cmp on two runs); item 1 at (tol 0, m 0) gives F1 4.3 to 11.5… | present: tests/; moved: tests/model_v3 -> tests/model/model_v3, model_v3/ -> model/model_v3 | matches |
+| AC4 | `git diff --stat` is limited to Touches. | report holds the six items with numbers (met); a second run prints identical text (met, cmp on two runs); item 1 at (tol 0, m 0) gives F1 4.3 to 11.5… | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 7 paths | — | 7 named paths: 5 moved, 1 exists, 1 moved? (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | cannot tell |
+| Deviations | as instructed | reported: margins 50% and 100% added in a separate, labelled table (the brief's grid does not reach 75%); CK1 also shown for mu 4.74 and for the 055c… | Reported by the agent; not independently re-derived. | differs |
+
+### 084c-v3-runner-groups
+
+Location `done/`. Status: retired 2026-11-20 (merged `b821489`)
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | `runner.evaluate` keeps its numbers but exposes the raw core results to four output groups, so briefs 085c to 088c can each fill one file without tou… | retired 2026-11-20 (merged `b821489`) | 3 acceptance criteria rowed below. | matches |
+| AC1 | Every existing runner test passes unchanged except those that passed `payer_taxes`; `samples` for the 055c ids is byte-identical to before for the sa… | existing runner tests unchanged except the payer_taxes argument (met); samples for the 055c ids byte-identical for seed 7 (met, pinned digest); runne… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | `runner.py` at most 360 lines; `levers.json` still passes the `levers` rule tests; `pytest tests/model_v3 -q` and `python pipeline/run_suites.py` pas… | existing runner tests unchanged except the payer_taxes argument (met); samples for the 055c ids byte-identical for seed 7 (met, pinned digest); runne… | model/model_v3/runner/runner.py has 600 lines (limit 360) | differs |
+| AC3 | `git diff --stat` limited to Touches. | existing runner tests unchanged except the payer_taxes argument (met); samples for the 055c ids byte-identical for seed 7 (met, pinned digest); runne… | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 16 paths | — | 16 named paths: 16 moved (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | matches |
+| Deviations | as instructed | reported: conftest.py LAYER rows; manifest_ids as a context argument; test budget for groups.py 60 not 0 | Reported by the agent; not independently re-derived. | differs |
+
+### 085c-v3-revenue-outputs
+
+Location `done/`. Status: retired 2026-11-20 (merged `4cc6a64`)
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | The eight revenue-side outputs exist in Samples for each named schedule: O1d (M1e by retired tax), OP1, OP3, OP4, OP5, OP6 (by year 10, 25, 50, 100),… | retired 2026-11-20 (merged `4cc6a64`) | 4 acceptance criteria rowed below. | matches |
+| AC1 | Each of the eight ids returns one cell per schedule, horizon and `by` value the manifest lists; none is NaN on the 1,000-path central run except wher… | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | OP3 equals `headlines` P3 as above; O1d sums to M1e. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | `out_revenue.py` at most 150 lines and its tests at most 80; `pytest tests/model_v3 -q` passes. | no change report line | model/model_v3/runner/out_revenue.py has 113 lines (limit 150) | matches |
+| AC4 | `git diff --stat` limited to Touches. | no change report line | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 13 paths | — | 13 named paths: 12 moved, 1 missing. Absent e.g. wdt-outputs/1. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
+| Deviations | as instructed | reported: tax names from `env.ctx.rec` rather than the manifest list (Decision 1); accepted by the guru (rulings 2). | Reported by the agent; not independently re-derived. | differs |
+
+### 086c-v3-burden-outputs
+
+Location `done/`. Status: retired 2026-11-20 (merged `0c025e4`)
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | The twelve burden-side outputs exist in Samples: O2d (M2 including settlement at death), O2b and O2c (M2 below W_min cutoffs), O4b, O5, O6, O8, OL1 (… | retired 2026-11-20 (merged `0c025e4`) | 4 acceptance criteria rowed below. | matches |
+| AC1 | Each built id returns one cell per schedule, horizon and `by` value in the manifest; every id not built is listed with the reason (a stated limit of… | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | The early check numbers are in the report. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | `out_burden.py` at most 150 lines and its tests at most 80; `pytest tests/model_v3 -q` passes. | no change report line | model/model_v3/runner/out_burden.py has 108 lines (limit 150) | matches |
+| AC4 | `git diff --stat` limited to Touches. | no change report line | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 15 paths | — | 15 named paths: 14 moved, 1 missing. Absent e.g. wdt-outputs/1. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
+
+### 087c-v3-support-outputs
+
+Location `done/`. Status: ready
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Status vs location | file is in done/ | Status line: "ready" | Status field was not updated when the brief moved to done/ | differs |
+| Goal | The seven supporting outputs exist in Samples: O7 (M7 tolerant zone), OD1 (M7c and M7d by alpha grid), OW1 (M13), OW2 (M14), OW3 (M15a with M15b on t… | ready | 4 acceptance criteria rowed below. | cannot tell |
+| AC1 | Each of the seven ids returns one cell per schedule, horizon and `by` value in the manifest (OW3: M15b on `transition` only, as `line_horizons` says). | one cell per vocabulary value for seven ids, met; O7 zone contains 1.0, met; line budgets (131 <= 150, 69 <= 80, runner 360 <= 360), met; `pytest tes… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | The early check bounds are in the report. | one cell per vocabulary value for seven ids, met; O7 zone contains 1.0, met; line budgets (131 <= 150, 69 <= 80, runner 360 <= 360), met; `pytest tes… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | `out_support.py` at most 150 lines and its tests at most 80; `pytest tests/model_v3 -q` passes. | one cell per vocabulary value for seven ids, met; O7 zone contains 1.0, met; line budgets (131 <= 150, 69 <= 80, runner 360 <= 360), met; `pytest tes… | model/model_v3/runner/out_support.py has 138 lines (limit 150) | matches |
+| AC4 | `git diff --stat` limited to Touches. | one cell per vocabulary value for seven ids, met; O7 zone contains 1.0, met; line budgets (131 <= 150, 69 <= 80, runner 360 <= 360), met; `pytest tes… | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 15 paths | — | 15 named paths: 13 moved, 1 moved?, 1 missing. Absent e.g. wdt-outputs/1. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
+| Deviations | as instructed | reported: tweak also scales V0 (see Gotchas 1) | Reported by the agent; not independently re-derived. | differs |
+
+### 088c-v3-sweep-and-pack-outputs
+
+Location `done/`. Status: retired 2026-11-20 (merged `13747b0`)
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | The four outputs that come from the sweeps and the pack exist in Samples or Level2: O1e (break-even return, point and range), OT1 (the tornado, level… | retired 2026-11-20 (merged `13747b0`) | 4 acceptance criteria rowed below. | matches |
+| AC1 | O1e has the manifest's `single` horizon cell per schedule with its range from the draws; OT1 has a low and a high row for each tier 1 input in the ma… | O1e single cell per schedule with range from the draws: met (test, 27 schedules). OT1 low and high for the 40 inputs, unread ones kept as zero: met (… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | DH1a and DH1b match the pack's values (a test reads the pack file). | O1e single cell per schedule with range from the draws: met (test, 27 schedules). OT1 low and high for the 40 inputs, unread ones kept as zero: met (… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | `out_sweeps.py` at most 150 lines and its tests at most 80; `pytest tests/model_v3 -q` passes. | O1e single cell per schedule with range from the draws: met (test, 27 schedules). OT1 low and high for the 40 inputs, unread ones kept as zero: met (… | model/model_v3/runner/out_sweeps.py has 87 lines (limit 150) | matches |
+| AC4 | `git diff --stat` limited to Touches. | O1e single cell per schedule with range from the draws: met (test, 27 schedules). OT1 low and high for the 40 inputs, unread ones kept as zero: met (… | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 10 paths | — | 10 named paths: 9 moved, 1 missing. Absent e.g. wdt-outputs/1. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
+| Deviations | as instructed | reported: (1) the ruled signatures `o1e(ev, specs, draws)` and `ot1(ev, specs, rows, read)` became `o1e(roots)` and `ot1(rows)`: R4 forbids a group i… | Reported by the agent; not independently re-derived. | differs |
+
+### 089c-v3-feasibility-outputs
+
+Location `done/`. Status: ready (139c and 150c merged; design set 2026-11-23, below; block 1 done on the branch)
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Status vs location | file is in done/ | Status line: "ready (139c and 150c merged; design set 2026-11-23, below; block 1 done on the branch)" | Status field was not updated when the brief moved to done/ | differs |
+| Goal | OF1 (F1, M2 and M4a over the 27 schedule-grid points, transition and short) and the CK1 stress check are shaped for the file, under whatever rule the… | ready (139c and 150c merged; design set 2026-11-23, below; block 1 done on the branch) | Evidence is in the rows below. | cannot tell |
+| Files named in Touches and Design | 8 paths | — | 8 named paths: 7 moved, 1 missing. Absent e.g. f1_*_grid.csv. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
+
+### 090c-wealth-ratio-diagnostic
+
+Location `done/`. Status: retired 2026-11-20 (merged `4958609`)
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | Say, with numbers, why post-fill relief falls relative to GDP in the 083c runs, by running tests A to F of the hypothesis. | retired 2026-11-20 (merged `4958609`) | 4 acceptance criteria rowed below. | matches |
+| AC1 | The report holds items 1 to 6 with numbers and the three opening sentences; the script reruns to identical text with the seed in the report. | report holds items 1 to 6 and the three opening sentences, script reruns identical (met); 083c first year below M1d reproduced: year 13 at tau_m 0.5… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | On the central, consumption-3.5% schedule the script reproduces 083c's first year of relief below M1d (year 13 at tau_m 0.5 and 0.7, year 11 at 0.9)… | report holds items 1 to 6 and the three opening sentences, script reruns identical (met); 083c first year below M1d reproduced: year 13 at tau_m 0.5… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | `python -I -m pytest tests/model_v3 -q` passes with no file under `model_v3/` or `tests/` changed. | report holds items 1 to 6 and the three opening sentences, script reruns identical (met); 083c first year below M1d reproduced: year 13 at tau_m 0.5… | present: tests/; moved: tests/model_v3 -> tests/model/model_v3, model_v3/ -> model/model_v3 | matches |
+| AC4 | `git diff --stat` limited to Touches. | report holds items 1 to 6 and the three opening sentences, script reruns identical (met); 083c first year below M1d reproduced: year 13 at tau_m 0.5… | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 6 paths | — | 6 named paths: 4 moved, 2 moved? (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | cannot tell |
+| Deviations | as instructed | reported: attribution measured from the block ending year 20 because relief does not fall from year 10 (3.02 to 3.14); shares are removal counterfact… | Reported by the agent; not independently re-derived. | differs |
+
+### 091g-group-rulings
+
+Location `done/`. Status: done, merged 2026-11-20
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | (no Goal section) | done, merged 2026-11-20 | Evidence is in the rows below. | cannot tell |
+
+### 092c-v3-group-interface
+
+Location `done/`. Status: done; reviewed and retired 2026-11-20
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | Four group briefs stopped for the same reason: `per_path(raw, again)` gives a group none of `ctx`, `theta`, the pack, a seeded rng, or the payer reco… | done; reviewed and retired 2026-11-20 | 4 acceptance criteria rowed below. | matches |
+| AC1 | `per_path(raw, env, again)` everywhere; `Env` has the five members above. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | Every existing digest and pin is byte-identical; `pytest tests/model_v3` passes (208 at the time of writing, plus the new tests). | no change report line | moved: tests/model_v3 -> tests/model/model_v3 | matches |
+| AC3 | Budgets met; `python pipeline/run_suites.py` passes all suites. | no change report line | moved: pipeline/run_suites.py -> model/tools/run_suites.py | matches |
+| AC4 | The four new tests in Design 4 pass and each fails when its rule is removed. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 12 paths | — | 12 named paths: 9 moved, 2 missing, 1 glob. Absent e.g. docs/model-v3/, registry/. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
+
+### 093r-consumption-depletion-evidence-brief
+
+Location `done/`. Status: ready
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Status vs location | file is in done/ | Status line: "ready" | Status field was not updated when the brief moved to done/ | differs |
+| Goal | Say what the 3.5% in I-D14c is and what the evidence supports, so the author can rule on the row. | ready | 4 acceptance criteria rowed below. | cannot tell |
+| AC1 | The audit (item 1) names the origin of I-D14c, or says none was found; each source in item 2 has quantity, number, sample, year and definitions. | audit names the origin (D16, 1 Oct), each source has quantity, number, sample, year and definitions: met. Item 4 table present with (J) marked and th… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | The table in item 4 is present, with (J) marked and the gap to 3.5% stated; item 5's reading is stated with its confidence. | audit names the origin (D16, 1 Oct), each source has quantity, number, sample, year and definitions: met. Item 4 table present with (J) marked and th… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | Saving, revaluation and transfers are kept apart in every figure used, or the note says which a figure mixes. | audit names the origin (D16, 1 Oct), each source has quantity, number, sample, year and definitions: met. Item 4 table present with (J) marked and th… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC4 | `git diff --stat` limited to Touches. | audit names the origin (D16, 1 Oct), each source has quantity, number, sample, year and definitions: met. Item 4 table present with (J) marked and th… | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 4 paths | — | 4 named paths: 2 missing, 2 moved. Absent e.g. docs/, docs/model-v3/inputs-added/. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
+
+### 094r-kernel-map-and-household-accounts-brief
+
+Location `done/`. Status: ready
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Status vs location | file is in done/ | Status line: "ready" | Status field was not updated when the brief moved to done/ | differs |
+| Goal | Two pieces of design work before any model change. | ready | 5 acceptance criteria rowed below. | cannot tell |
+| AC1 | Every claim in part A cites a file and line or a committed result; each item 1 to 6 is answered or marked "not represented". | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | The dependence table lists every output and prior result that moves with c, with the mechanism. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | The variable dictionary covers every term of the identity with the columns in B2, and the worked demonstration covers each case in B3 with the arithm… | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC4 | 3.5% is described as legacy comparator only; no scalar is proposed for any band or overall. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC5 | `git diff --stat` limited to Touches. | no change report line | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 2 paths | — | 2 named paths: 2 moved (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | matches |
+
+### 095r-uk-household-flow-evidence-map-brief
+
+Location `done/`. Status: ready
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Status vs location | file is in done/ | Status line: "ready" | Status field was not updated when the brief moved to done/ | differs |
+| Goal | Map what UK data can and cannot identify for each flow of a household net-worth account: net saving from current income, retained property income, ca… | ready | 5 acceptance criteria rowed below. | cannot tell |
+| AC1 | Each flow in item 2 has an entry with quantity, number, population, years, definitions and identification status, or is marked as a gap with a stated… | per-flow entries met; bridge table met; per-flow table met; data-request list with routes met; sources with links met; diff limited to Touches met. P… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | The bridge table (item 3) and the per-flow table (item 5) are present. | per-flow entries met; bridge table met; per-flow table met; data-request list with routes met; sources with links met; diff limited to Touches met. P… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | No figure is used across definitions without the bridge; mixed quantities are labelled. | per-flow entries met; bridge table met; per-flow table met; data-request list with routes met; sources with links met; diff limited to Touches met. P… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC4 | The data-request list (item 4) names the access route for each. | per-flow entries met; bridge table met; per-flow table met; data-request list with routes met; sources with links met; diff limited to Touches met. P… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC5 | Sources list with links; `git diff --stat` limited to Touches. | per-flow entries met; bridge table met; per-flow table met; data-request list with routes met; sources with links met; diff limited to Touches met. P… | Diff of the merged branch is not reproducible at main (history is squashed and renamed). | cannot tell |
+| Files named in Touches and Design | 2 paths | — | 2 named paths: 2 moved (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | matches |
+
+### 096r-cohort-cell-design-brief
+
+Location `done/`. Status: ready
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Status vs location | file is in done/ | Status line: "ready" | Status field was not updated when the brief moved to done/ | differs |
+| Goal | Specify, on paper, the smallest cell structure that applies the 094r household identity and can be calibrated from what 095r found identifiable. | ready | 4 acceptance criteria rowed below. | cannot tell |
+| AC1 | Four test cells specified with the same identity and every parameter labelled by status. | four test cells with one identity and every parameter labelled: met (many labelled unset) | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | Each segmentation choice justified against 095r's identification table; flows with no supportable range stay unset. | segmentation justified against 095r: met | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | The v3 interface gap list, the validation plan and the comparison plan are present. | interface gap list, validation plan, comparison plan present: met | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC4 | No scalar depletion rate appears as a proposal; no result is described as favourable or unfavourable to WDT. | no scalar depletion rate proposed and no favourable/unfavourable description: met | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 2 paths | — | 2 named paths: 2 moved (paths moved by the 2026-11-17 restructure (044c, 009c, 010s); same-name file found, content not compared) | matches |
+
+### 097r-open-series-collection-brief
+
+Location `done/`. Status: ready
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Status vs location | file is in done/ | Status line: "ready" | Status field was not updated when the brief moved to done/ | differs |
+| Goal | Collect, or confirm unreachable, the open numeric series the household-flow model needs, so that phase 2 has data in hand. | ready | 3 acceptance criteria rowed below. | cannot tell |
+| AC1 | Each of items 1 to 4 has a status per series or file; each extracted CSV has the columns above and values that match the source on at least three spo… | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | Unreachable items list the exact link and file name. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | No figure is described as a saving, depletion or consumption rate for a wealth band. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 4 paths | — | 4 named paths: 2 moved, 2 missing. Absent e.g. docs/research/data/097r/, docs/research/data/097r/*.csv. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
+
+### 098r-was-tables-and-population-brief
+
+Location `done/`. Status: done, merged 2026-11-21
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Goal | Get what the published WAS tables, ONS population statistics and the held workbooks can give for the **stage** dimension of the cells (working or ret… | done, merged 2026-11-21 | 3 acceptance criteria rowed below. | matches |
+| AC1 | Every table extracted has its sheet, range, round, unit and weights stated, and matches the workbook on at least three spot-checked cells. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | The band-edge reconciliation to the pack is shown, or the mismatch is stated. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | Items 3 and 4 say what is and is not identified; item 5 is a concrete access plan. | no change report line | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 4 paths | — | 4 named paths: 3 moved, 1 missing. Absent e.g. docs/research/data/098r/*.csv. Missing paths belong to dirs removed by the 2026-11-17 restructure (044c, 009c, 010s) | superseded |
+
+### 099r-held-research-moments-brief
+
+Location `done/`. Status: ready
+
+| Item | Instructed | Reported done | Code or artifact at main | Status |
+|---|---|---|---|---|
+| Status vs location | file is in done/ | Status line: "ready" | Status field was not updated when the brief moved to done/ | differs |
+| Goal | Read the PDFs in `Research/` that bear on household wealth flows, and extract each usable **moment** with its page, so phase 2 can set cell parameter… | ready | 5 acceptance criteria rowed below. | cannot tell |
+| AC1 | Every number in the moments table carries a page checked against the PDF; none from a search summary. | every number carries a PDF page, met (PDF text checked; chart labels from page images); each moment classed, met (7 validation moments, 1 validation… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC2 | Each moment is classed (parameter range, validation moment, context); none is turned into a saving or depletion rate it does not measure. | every number carries a PDF page, met (PDF text checked; chart labels from page images); each moment classed, met (7 validation moments, 1 validation… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC3 | Skipped files are listed with the reason. | every number carries a PDF page, met (PDF text checked; chart labels from page images); each moment classed, met (7 validation moments, 1 validation… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC4 | Each moment says its band scheme, its stage definition and whether it includes pension accrual, or says the source does not state it. | every number carries a PDF page, met (PDF text checked; chart labels from page images); each moment classed, met (7 validation moments, 1 validation… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| AC5 | Where a moment duplicates a series held in 097r or 098r, the held CSV is cited and any difference is stated. | every number carries a PDF page, met (PDF text checked; chart labels from page images); each moment classed, met (7 validation moments, 1 validation… | A behaviour or measured result with no named file or test; not checked. | cannot tell |
+| Files named in Touches and Design | 4 paths | — | 4 named paths: 2 missing, 2 moved. Absent e.g. Research/, docs/research/data/099r/*.csv | not in code |
+| Deviations | as instructed | reported: skipped files were scanned, not read in full, because none bears on household wealth flows | Reported by the agent; not independently re-derived. | differs |
+
+## Summary
+
+98 briefs, 639 rows.
+
+| Status | Rows |
+|---|---|
+| matches | 127 |
+| not in code | 38 |
+| in code, not instructed | 0 |
+| differs | 90 |
+| superseded | 56 |
+| contradicts | 0 |
+| cannot tell | 328 |
+
+No row is `in code, not instructed` or `contradicts`: the checks compare each brief only with its own named files, tests and limits, so code nobody instructed is not found by this method, and a report that denies the code was not tested beyond the line and test checks.
+
+### Status line against folder
+
+40 briefs sit in `done/` but their Status line still says `ready` (or similar): 004s, 009c, 017s, 018s, 019s, 020w, 021s, 025w, 028r, 041r, 042r, 043r, 046c, 048c, 049c, 050c, 051c, 053c, 054c, 058c, 059r, 060c, 061s, 062s, 063s, 064s, 066c, 075c, 076c, 077c, 078c, 080r, 087c, 089c, 093r, 094r, 095r, 096r, 097r, 099r.
+
+### Every `differs` and `contradicts` outside the Status-versus-folder rows
+
+| Brief | Item | How it differs |
+|---|---|---|
+| 004s | Deviations | reported: not split by topic. The doc is 32 KB (target about 15 KB). Splitting would add files outside `Touches`, and `docs/agents/web.md` names this single file. Correct-only was chosen (the brief's open question, author said me… |
+| 005g | Deviations | reported: top-level deletions were already done (author's move); only `Tools/SS/` remained. |
+| 006c | AC1 | present: model/; absent: model_new_2/ |
+| 006c | AC3 | present: model/; absent: model_new_2/ |
+| 006c | Deviations | reported: import check run with sys.path.insert(0, '.') because the literal command cannot work under -I; the author approved the wording fix and the merge |
+| 008g | AC2 | moved: OVERVIEW.md -> project/OVERVIEW.md; absent: docs/ |
+| 008g | Deviations | reported: the first criterion asked for no spaces in any tracked name except two; many more exist in kept input data and `SS` folders, so I narrowed it as written above. |
+| 010s | Deviations | reported: `OVERVIEW.md` and `STATUS.md` not edited (guru owns them); `docs/lane-plan.html`, audit docs, briefs and `decisions.md` left as written. |
+| 012r | Deviations | reported: brief-suggestions.md edited (the AGENTS.md route for a problem outside the brief). RATES read from the repo copy, not the site. |
+| 017s | Deviations | reported: the change report is pasted into Implementation notes (change-report rule), which is outside the progress block but inside this brief file |
+| 018s | Deviations | reported: the template's single `#BAND` field is extended to `#key:value,key:value` (Q3), and its example `wealth_band:top` has no vocabulary in the register. Both are proposals in questions; template.md is not edited. |
+| 019s | Deviations | reported: the change report is pasted into Implementation notes outside the progress block, inside this brief file |
+| 033c | Deviations | reported: needs table is inside check_gate.py, because Touches allows no separate data file. |
+| 043r | AC1 | moved: source-map.md -> model-specs/source-map.md; absent: Research/ |
+| 044c | Deviations | reported: the proof's folder rewriting only applies where every file of a folder moves by one rule; split folders (`docs/model-v3`, `pipeline`, `registry`) are rewritten per file, so a line naming such a folder is reported as `ch… |
+| 045g | AC3 | moved: pipeline/build_metrics.py -> model/tools/build_metrics.py, pipeline/validate_outputs.py -> model/tools/validate_outputs.py; absent: tests/data |
+| 047c | AC3 | model/model_v3/core/pack.py has 360 lines (limit 340) |
+| 047c | Deviations | reported: tests load the fixture from a copy named ZZZ, because 038c requires folder name equals country. |
+| 048c | Deviations | reported: core/pack.py edited, with the author's answer (JST 1940-46 gap) |
+| 052c | AC3 | model/model_v3/core/revenue.py has 590 lines (limit 520) |
+| 052c | Deviations | reported: v2's 0.51 top-10% share is imposed in the test by rescaling the pack deciles (the model's base takes it from the pack, 0.407); the old branch brief/052-revenue was not rewritten (new branch, two commits cherry-picked) |
+| 055c | AC4 | model/model_v3/runner/runner.py has 600 lines (limit 360) |
+| 055c | Deviations | reported: outputs beyond O1 to O4a, O1f, OF1, OT1, O1e, CK1 not assembled (see gotcha 4); pool.py not built (estimate under 60 min) |
+| 057c | AC4 | model/model_v3/run.py has 240 lines (limit 120) |
+| 058c | AC4 | moved: tests/model_v3 -> tests/model/model_v3; absent: tests/data, tests/gate |
+| 058c | Deviations | reported: cell counts in the brief (60 lost, 30 kept) differ from the fixture (30 lost, 15 kept) |
+| 059r | AC4 | moved: lit-figures.yml -> website/registry/lit-figures.yml; absent: tests/data, tests/gate |
+| 060c | AC3 | moved: pipeline/hooks.py -> website/build/hooks.py; absent: hooks-report.json |
+| 060c | AC4 | moved: tests/model_v3 -> tests/model/model_v3, conftest.py -> tests/model/model_v3/conftest.py; absent: tests/hooks, tests/data, tests/gate |
+| 060c | Deviations | reported: display spec read from inputs-display.yml because inputs.json has none; id check by membership (see Decisions) |
+| 062s | AC6 | moved: index.html -> results/dashboard/index.html; absent: wp.html |
+| 062s | Deviations | reported: authored blocks are fenced-div wrappers, not includes; SCOPE banner interpreted as an addition to the standard text. |
+| 065g | AC3 | moved: tests/model_v3 -> tests/model/model_v3; absent: tests/data, tests/gate, tests/hooks |
+| 066c | Deviations | reported: --follow added; build_gbr.py is 159 lines, 6% over its 150 budget; two files carry the build date |
+| 067c | Deviations | reported: adults not supplied (no held table, author's ruling); new test file; manifest licence for wealth_distribution is now cite-only |
+| 068g | AC2 | moved: pipeline/build_inputs.py -> model/tools/build_inputs.py, tests/model_v3 -> tests/model/model_v3; absent: tests/data, tests/gate, tests/cards |
+| 069r | AC2 | moved: pipeline/build_inputs.py -> model/tools/build_inputs.py, tests/model_v3 -> tests/model/model_v3; absent: tests/data, tests/gate, tests/cards |
+| 071g | AC2 | moved: pipeline/build_inputs.py -> model/tools/build_inputs.py, tests/model_v3 -> tests/model/model_v3; absent: tests/data, tests/gate, tests/cards |
+| 072g | AC2 | moved: pipeline/build_inputs.py -> model/tools/build_inputs.py, tests/model_v3 -> tests/model/model_v3; absent: tests/data, tests/gate, tests/cards |
+| 078c | Deviations | reported: one line added to the scratch copy's toml to keep window rows (not the repo) |
+| 079g | AC2 | moved: tests/model_v3 -> tests/model/model_v3, pipeline/run_suites.py -> model/tools/run_suites.py; absent: tests/data, tests/gate, tests/cards |
+| 081g | Deviations | reported: `registry/metrics.json` is regenerated by `build_metrics.py` and was not in Touches; added. |
+| 083c | Deviations | reported: margins 50% and 100% added in a separate, labelled table (the brief's grid does not reach 75%); CK1 also shown for mu 4.74 and for the 055c schedule. |
+| 084c | AC2 | model/model_v3/runner/runner.py has 600 lines (limit 360) |
+| 084c | Deviations | reported: conftest.py LAYER rows; manifest_ids as a context argument; test budget for groups.py 60 not 0 |
+| 085c | Deviations | reported: tax names from `env.ctx.rec` rather than the manifest list (Decision 1); accepted by the guru (rulings 2). |
+| 087c | Deviations | reported: tweak also scales V0 (see Gotchas 1) |
+| 088c | Deviations | reported: (1) the ruled signatures `o1e(ev, specs, draws)` and `ot1(ev, specs, rows, read)` became `o1e(roots)` and `ot1(rows)`: R4 forbids a group importing `runner/sweeps`, and a lazy import would still be an edge; the run scri… |
+| 090c | Deviations | reported: attribution measured from the block ending year 20 because relief does not fall from year 10 (3.02 to 3.14); shares are removal counterfactuals, consumption's is above 100% (it reverses the fall) so no remainder is repo… |
+| 099r | Deviations | reported: skipped files were scanned, not read in full, because none bears on household wealth flows |
+
+### Orphans and dead items in the range
+
+The 10 orphan candidates at the top of `chain.md` that these briefs mention:
+
+- none of the 10 is named in 001 to 099; they enter in later ranges.
+
+Paths these briefs name that exist nowhere in the repository (neither at the old nor a restructure path), counted per brief in the Files rows as `superseded` or `not in code`: see those rows. Briefs whose named output pages were reported done but are absent (029s `/fisc.html` and `/draft/<id>.html`, 031s `/retired.html`, 033c `tests/gate/`, 034c `tests/cards/`) are listed in their own tables.
+
+### Reported numbers checked
+
+Line-budget numbers were checked against the files. Where the report gives a count at merge time and the file has since grown (for example 047c: pack.py reported 339 of 340 lines, now more), the row is `differs`; this is later growth, not a false report. Counts of tests passed and cell counts (046c 23 passed, 058c cells) were not re-run and are `cannot tell`.
+
+### Scope and limits
+
+`cannot tell` is the largest class: about 328 of 639 rows state a behaviour or a measured result with no named file or test, or a merged-diff criterion. They are not failures. The rows were built by script from the brief text plus the change report line and then read as a table, not re-derived by hand one by one; the guru's spot check of 10 rows is the control.
+
