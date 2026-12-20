@@ -142,3 +142,132 @@ Branch `research/453-ledger-work`. Tool: `project/tools/source_check_453.py` (`r
 | open (not-checked) | 73 | 70 |
 
 **Still open for 454r.** Everything in 454r's lists, plus: (1) the reader's -03 header says `verified: read-only` (no row depends on it); (2) the nine corrections and their fit, in particular Hasen2017 (is a wealth-tax proposal in the cited work?), Shaviro2021 (replace or drop), Gangl2015b (merge into 2015a), the OECD 2025 candidate (author list and date differ between two reads); (3) group E: T1b, T7e, T7f need the cited pages (Deloitte, GOV.UK CGT rates, CAGE 40); H3f mixes two bases; D11d-S41 has no source; T6k's low (34,575) unread; (4) not opened by the reader and still open: Onward (M8e), CAGE 40 (T5c, T5d), Deloitte PDF (T1a-ST1, T1e-ST1, T1d-ST1, H4b), the ONS workbook (H7a to H7d, an attached file would settle it), the Ofgem workbook; (5) the HMRC IHT bands (M6e, M6g) are separate bands that the register's single range does not match.
+
+## 10. 458r: classification of every open row
+
+Source: `results/416r-source-check/classification-458r.csv` (364 rows: 197 mismatch, 78 judgement, 70 not-checked, 13 source-not-found, 6 source-unreachable), built by `project/tools/source_check_458.py` from the ledger and the held files only. No web page was opened (459r). Nothing in the register, `references.bib` or a paper was edited (460r).
+
+**Retrieval labels** (evidence vocabulary; the status is unchanged; the label is the first word of the ledger evidence): derived 2, extraction-failed 52, found-not-supportive 3, item-absent 5, judgement 5, retrieval-failed 19, source-absent 3. Rows with no label are mismatch or judgement rows.
+
+**Class counts.**
+
+| class | rows |
+|---|---|
+| locator-error | 49 |
+| rounding | 4 |
+| definition-or-vintage | 19 |
+| derived-value | 85 |
+| judgement | 53 |
+| substantive | 5 |
+| checker-limit | 82 |
+| paper-version | 45 |
+| retrieval | 22 |
+
+Six classes come from the brief. Three are added because the rows do not fit it: `checker-limit` (the checker missed what the source prints, or has no mapping), `paper-version` (the current paper text is not in the repo, only `papers/legacy`), and `retrieval` (the row is not yet read). Confidence is high, medium or low, and is on every row.
+
+**Routes.**
+
+| route | rows |
+|---|---|
+| 454r | 23 |
+| 457r | 46 |
+| 459r | 67 |
+| 460r | 51 |
+| agent-held | 71 |
+| none | 106 |
+
+Route `agent-held` is work for this agent on held files (recipes, mapping fix, re-test). Route `none` is an accepted judgement or an annotation that needs no decision.
+
+### 454r: the author's list (definition, vintage and substantive choices only)
+
+23 rows. Classes: definition-or-vintage 18, substantive 5.
+
+| row | class | choice |
+|---|---|---|
+| M5m-S28 | definition-or-vintage | author chooses 15 or 16 and the edition of the paper |
+| M8a-S31 | definition-or-vintage | author chooses the figure and its scenario |
+| M8a-S32 | definition-or-vintage | author chooses static maximum or the 10 |
+| M8b-S31 | definition-or-vintage | two sources, two estimates; author chooses |
+| M8g-S31 | definition-or-vintage | author chooses horizon; sign convention fits the five-year figure |
+| D7d-S43 | definition-or-vintage | author chooses the vintage |
+| W1a-SW1 | definition-or-vintage | author states which measure the central 11 is |
+| W1b-SW1 | substantive | author states the derivation |
+| W5c-SW4 | definition-or-vintage | author chooses the definition of top wealth |
+| T1d-ST4 | definition-or-vintage | author chooses the earnings vintage |
+| H3f-SH2 | definition-or-vintage | author states the basis |
+| BIB-Gangl2015b | substantive | see bib-identity-fit-458r.csv |
+| BIB-GarbintiEtAl2026 | definition-or-vintage | see bib-identity-fit-458r.csv |
+| BIB-Hasen2017 | substantive | see bib-identity-fit-458r.csv |
+| BIB-ICMIF2020 | definition-or-vintage | see bib-identity-fit-458r.csv |
+| BIB-ResolutionFoundation2020 | definition-or-vintage | see bib-identity-fit-458r.csv |
+| BIB-Shaviro2021 | substantive | see bib-identity-fit-458r.csv |
+| BIB-TaxWatch2025 | definition-or-vintage | see bib-identity-fit-458r.csv |
+| BIB-UBS2025 | definition-or-vintage | see bib-identity-fit-458r.csv |
+| OA-WEB-calpers-size | definition-or-vintage | author chooses the date |
+| OA-WEB-calpers-10y | definition-or-vintage | author chooses the horizon and measure |
+| OA-C44 | definition-or-vintage | author chooses the GDP vintage |
+| OA-C47 | substantive | correct the number; the author owns the statement |
+
+### 457r: files only the author can give
+
+46 rows: 45 paper rows (the current paper text, `paper-version`) and the rows below.
+
+- D11d-S41: author supplies the source or retires the row
+
+### 459r: retrieval another route can settle
+
+67 rows; each needs a page, PDF, workbook or operand that was not read. Classes: derived-value 14, rounding 3, locator-error 20, retrieval 21, checker-limit 8, definition-or-vintage 1.
+
+Row ids: D4b-S1, D4c-S1, D4g-S12, M5e-S26, M5o-S29, M6e-S21, M6g-S21, M6m-S1, M8b-S33, M8e-S39, M8e-S30, W3b-SW2, W4f-SW10, W5d-SW5, T1a-ST1, T1a-ST2, T1b-ST1, T1d-ST1, T1d-ST2, T1e-ST1, T1e-ST2, T2c-ST10, T2e-ST10, T3g-ST12, T3o-ST12, T3p-ST12, T5a-ST6, T5c-ST7, T5d-ST7, T5d-ST6, T5f-ST10, T6m-ST10, T6k-ST8, T6l-ST6, T7e-ST3, T7f-ST7, H4a-ST10, H4b-ST1, H5e-SH9, H7a-SH8, H7b-SH8, H7c-SH8, H7d-SH8, BIB-AviYonahMazzoni2019, BIB-DiasEtAl2025, BIB-EuropeanCommission2026, BIB-Harberger1965, BIB-HMRC2025a, BIB-HMTreasury2023, BIB-JakobsenEtAl2020, BIB-JordaEtAl2019, BIB-KlevenEtAl2024, BIB-LondonoVelezAvilaMahecha2025, BIB-OECD2025, BIB-OSullivan1998, BIB-Shakow1986, BIB-Vickrey1939, BIB-Zelenak2021, BIB-Ross2004, BIB-SaezZucman2022, BIB-LusardiEtAl2011, OA-WEB-ons-hh-net-worth, OA-WEB-ons-total-net-worth, OA-WEB-msci-re, OA-WEB-chen-2004, OA-WEB-crowding, OA-C49.
+
+### 460r: apply without the author
+
+`apply-without-author-458r.csv` (22 rows). Only locator and rounding rows at high confidence, and reader-and-agent-confirmed bibliographic field corrections (a name, a title, an editor, a URL). No definition, vintage or substantive row is in it.
+
+| row | class | ruling |
+|---|---|---|
+| D4d-S6 | locator-error | attribute the central to S5 p.29 and keep S6 for the low |
+| M5p-S29 | locator-error | re-attach the reader's quote to M5p; it supports 500 |
+| M8b-S30 | locator-error | correct the locator to PDF p.142 |
+| H2a1-SN3 | locator-error | update the SN3 source description to the figures in inputs.md line 395 |
+| H2a2-SN3 | locator-error | update the SN3 source description to the figures in inputs.md line 395 |
+| H2a3-SN3 | locator-error | update the SN3 source description to the figures in inputs.md line 395 |
+| H2a4-SN3 | locator-error | update the SN3 source description to the figures in inputs.md line 395 |
+| H2a5-SN3 | locator-error | update the SN3 source description to the figures in inputs.md line 395 |
+| H2a6-SN3 | locator-error | update the SN3 source description to the figures in inputs.md line 395 |
+| H2a7-SN3 | locator-error | update the SN3 source description to the figures in inputs.md line 395 |
+| H2a8-SN3 | locator-error | update the SN3 source description to the figures in inputs.md line 395 |
+| H2a9-SN3 | locator-error | update the SN3 source description to the figures in inputs.md line 395 |
+| H2a10-SN3 | locator-error | update the SN3 source description to the figures in inputs.md line 395 |
+| BIB-BollEtAl2026 | locator-error | apply the correction |
+| BIB-FungWright2003 | locator-error | apply the correction |
+| BIB-IacononoSmedsvik2024 | locator-error | apply the correction |
+| BIB-ResolutionFoundation2026 | locator-error | apply the correction |
+| BIB-Simons1938 | locator-error | apply the correction |
+| BIB-WeylZhang2022 | locator-error | apply the correction |
+| BIB-Wilson1980 | locator-error | apply the correction |
+| BIB-McKinseyGWW2026 | locator-error | apply the correction |
+| BIB-VDem2026 | locator-error | apply the correction |
+
+### Bibliographic identity apart from claim fit
+
+`bib-identity-fit-458r.csv` has 45 keys (the nine corrected entries are among them) with two verdicts: which publication the record identifies, then whether that publication supports the citing sentence. Claim fit is `unchecked` where the work or the sentence was not read; this table never calls an unread work a fit.
+
+- **Hasen2017**: identity is wrong (the entry is Richard Hasen's *Plutocrats United*); the held PDF is David Hasen's *Accretion-Based Progressive Wealth Taxation*, Florida Tax Review 20 (2017), and the papers' sentences describe it, so claim fit is yes for that article. This replaces the 455r verdict 'doubtful'.
+- **Shaviro2021**: no such Shaviro article; the title is Zelenak (1993). Identity fails and the sentence does not fit.
+- **Weisbach2000**: same work as 'A Partial Mark-to-Market Tax System', 53 Tax L. Rev. 95 (1999); the title fits.
+- **Zelenak2021**: the same article, volume 172, pp.1965-1972; fit in kind, the recommendation unchecked (paywall).
+
+### Group E (T1b, T7e, T7f, H3f, D11d-S41, T6k, H3g)
+
+| row | class | route | what settles it |
+|---|---|---|---|
+| T1b-ST1 | retrieval | 459r | read the cited page |
+| T7e-ST3 | retrieval | 459r | read the cited page |
+| T7f-ST7 | retrieval | 459r | read the cited page |
+| H3f-SH2 | definition-or-vintage | 454r | author states the basis |
+| D11d-S41 | retrieval | 457r | author supplies the source or retires the row |
+| T6k-ST8 | checker-limit | 459r | read the low |
+| H3g-SH4 | checker-limit | none | annotation only |
+
+The tables hold the classes as proposals. A guru ruling on a row is the ruling; nothing here is applied.

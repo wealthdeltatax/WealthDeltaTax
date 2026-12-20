@@ -1,0 +1,23 @@
+id,cls,basis,proposed_ruling
+REG-I-D4d-S6,locator-error,S6 supports the low 14.4 (PDF pp.2-3); the central 18.0 is S5 p.29 (verified there),attribute the central to S5 p.29 and keep S6 for the low
+REG-I-M5p-S29,locator-error,"the reader's answers are offset one row: 'GBP 500,000 per individual' belongs to M5p (register 500 GBP k)",re-attach the reader's quote to M5p; it supports 500
+REG-I-M8b-S30,locator-error,"2.3 is printed in the held IFS Green Budget 2025, PDF pp.126, 142, 157, not the cited pages 5, 19, 20, 25, 29",correct the locator to PDF p.142
+REG-I-H2a1-SN3,locator-error,SN3 text is stale: inputs.md line 395 gives 52.4% / 91.5% / 1.78,update the SN3 source description to the figures in inputs.md line 395
+REG-I-H2a2-SN3,locator-error,SN3 text is stale: inputs.md line 395 gives 52.4% / 91.5% / 1.78,update the SN3 source description to the figures in inputs.md line 395
+REG-I-H2a3-SN3,locator-error,SN3 text is stale: inputs.md line 395 gives 52.4% / 91.5% / 1.78,update the SN3 source description to the figures in inputs.md line 395
+REG-I-H2a4-SN3,locator-error,SN3 text is stale: inputs.md line 395 gives 52.4% / 91.5% / 1.78,update the SN3 source description to the figures in inputs.md line 395
+REG-I-H2a5-SN3,locator-error,SN3 text is stale: inputs.md line 395 gives 52.4% / 91.5% / 1.78,update the SN3 source description to the figures in inputs.md line 395
+REG-I-H2a6-SN3,locator-error,SN3 text is stale: inputs.md line 395 gives 52.4% / 91.5% / 1.78,update the SN3 source description to the figures in inputs.md line 395
+REG-I-H2a7-SN3,locator-error,SN3 text is stale: inputs.md line 395 gives 52.4% / 91.5% / 1.78,update the SN3 source description to the figures in inputs.md line 395
+REG-I-H2a8-SN3,locator-error,SN3 text is stale: inputs.md line 395 gives 52.4% / 91.5% / 1.78,update the SN3 source description to the figures in inputs.md line 395
+REG-I-H2a9-SN3,locator-error,SN3 text is stale: inputs.md line 395 gives 52.4% / 91.5% / 1.78,update the SN3 source description to the figures in inputs.md line 395
+REG-I-H2a10-SN3,locator-error,SN3 text is stale: inputs.md line 395 gives 52.4% / 91.5% / 1.78,update the SN3 source description to the figures in inputs.md line 395
+BIB-BollEtAl2026,locator-error,"NBER w35218: first author Jasper, not Jonas",apply the correction
+BIB-FungWright2003,locator-error,Fung and Wright are editors; Verso is the publisher,apply the correction
+BIB-IacononoSmedsvik2024,locator-error,SSRN 4991833: co-author is Bård Smedsvik,apply the correction
+BIB-ResolutionFoundation2026,locator-error,"'The OBR: 15 years on', authors Curtice, Smith and Stone, 19 Feb 2026",apply the correction
+BIB-Simons1938,locator-error,subtitle 'the definition of income as a problem of fiscal policy' omitted,apply the correction
+BIB-WeylZhang2022,locator-error,"AEJ Policy 14(3), title 'Depreciating Licenses' (no 'and Market Power')",apply the correction
+BIB-Wilson1980,locator-error,Wilson is the editor of The Politics of Regulation (Basic Books 1980),apply the correction
+BIB-McKinseyGWW2026,locator-error,the URL is 'Household wealth watch' which links the report; the report has its own page,apply the correction
+BIB-VDem2026,locator-error,"v16, March 2026, DOI 10.23696/vdemds26; authors are the dataset's individual authors",apply the correction
