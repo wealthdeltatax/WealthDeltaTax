@@ -516,7 +516,7 @@
   "cells": 708,
   "gz_bytes": 38596172,
   "sha256": "fc3219b2fdd22e6114e412aff1ffe11424c15a509f22380b8da45f23964a05af",
-  "location": "workflow artifact 466c-series-50677947080 (workflow run 50677947080 on code/466-series; over 25 MB, so not committed) and, files only, the orphan branch results/466c-series-50677947080 (results-out/series.csv.gz, same sha256). The artifact expires; the branch does not.",
+  "location": "committed at results/442c-run11/export/series.csv.gz (the author chose to commit it despite the 25 MB guide; 38,596,172 bytes, sha256 as above)",
   "columns": {
    "cell_id": "string",
    "arm": "string",
@@ -746,6 +746,7 @@
     "kind": "percentiles over paths"
    }
   },
-  "pooling": "P10, P50, P90 of the equal-weight mixture of the cell's seeds, read from each seed's percentile levels 5-95 (11 around each reported percentile): an approximation (exact with one seed); `block_share` exists only for the cells run 10 extracts; windows-arm cells carry no series"
+  "pooling": "P10, P50, P90 of the equal-weight mixture of the cell's seeds, read from each seed's percentile levels 5-95 (11 around each reported percentile): an approximation (exact with one seed); `block_share` exists only for the cells run 10 extracts; windows-arm cells carry no series",
+  "produced_by": "workflow run 50677947080 (code/466-series); also kept as the workflow artifact 466c-series-50677947080 (expires) and the orphan branch results/466c-series-50677947080 (results-out/series.csv.gz, same sha256)"
  }
 }
