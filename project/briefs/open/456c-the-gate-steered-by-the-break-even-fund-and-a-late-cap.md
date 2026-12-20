@@ -32,3 +32,6 @@ A cap that follows the retired gap (450c: dropped); a calibrated p from the join
 
 ## Done when
 S1 says whether G1 is new; if it is, the study and the verdict are written, with the failure rate that remains stated; the verdict says whether to carry an arm in run 11.
+
+## Added 2026-12-20 (OA-20261220-06, the gate note)
+S4 also reports, for every late-cap arm: (a) after the nine are done the fund may still carry a positive break-even requirement (recurring net receipts can stay below the retired-tax commitment), so the cap keeps the floor plus its margin; (b) whether the cap causes a later gate reinstatement or a renewed shortfall (a breach or Treasury draw after the cap started). Never describe completion of the nine as proof that the rest of the fund is surplus.
