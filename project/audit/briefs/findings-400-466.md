@@ -6,6 +6,8 @@ Written by code (agent), 2026-12-21, from `project/briefs/{done,open}/`, `projec
 
 Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `superseded`, `contradicts`, `cannot tell`. Briefs 417c, 418c and 471c are listed, not audited.
 
+## Rows by brief
+
 ## S1 part 1: briefs 400-411
 
 ### 400c Searching the council rule parameters
@@ -450,3 +452,148 @@ Listed, not audited (they audit the audit).
 | Verdict for run 11: no arm beats the plain gate; G1 dropped; G2 fails by year 300 and in situation b by year 100 | stated | `results/456c-gate-break-even/verdict.md`; reference cell breach 0.6 to 0.8% by year 100, 35.4 to 37.4% by year 300 | matches |
 | Guru additions (a) floor plus margin after the nine and (b) later reinstatement | stated | `verdict.md` bullets: F* positive on 40.3% of finished paths in a at x 34; 98.0% of releasing paths have a council reversal after the cap starts | matches |
 | G1 and G2 levers remain in the code though G1 was dropped | n/a | `gate_basis` and `fund_cap_gap_from` stay in `levers.json` | in code, not instructed (the dropped arm's lever is kept; `parked-levers.md` was not checked for a row) |
+
+## S2 part 3: briefs 457-466
+
+### 457r Source confirmation, the remainder: the files only the author can supply (open, ready)
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| The list is the 74 rows of the report's section 11 | "ready; the author, when convenient" | `ledger.csv` has 74 rows `not-checked`; `results/416r-source-check/report.md` section 11 "462r: R12 ingested; routes refreshed" | matches |
+| The author supplies files; nothing built yet | none | `classification-458r.csv` routes 46 rows to 457r (before 462r moved some) | cannot tell (the 46 rows of 458r and the 74 of 462r are different counts of the same route; the brief states 74) |
+
+### 458r The agent's classification of each open row
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| Classify all 364 open rows; label retrieval failures; split bibliography identity from claim fit | PR 269 merged | `results/416r-source-check/classification-458r.csv` has 364 rows, columns include `retrieval_label`; `bib-identity-fit-458r.csv`; report section 10; `tests/project/test_source_check_458.py` | matches |
+| Routes: 459r 67, 460r 51, 457r 46, 454r 23, agent-held 71, none 106 | stated | counted from the csv: the same six routes with those counts | matches |
+
+### 459r The third reader pass
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| Reader notes R12-A, -B, -C and the R12-A correction | OA-20261220-08 to -11, ingested by 462r | `project/inbox/from-openai/OA-20261220-08-...-r12-a.md`, `-09-`, `-10-`, `-11-` exist on main | matches |
+
+### 460r Applying the rulings (open, ready)
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| Make every change the rulings call for through the project workflow; report the exact result | none yet (ready, agent 5) | the apply table `apply-without-author-458r.csv` has 30 rows (22 from 458r plus 8 identifier corrections from 462r); `bib-corrections-462r.csv` and `.md`; `source_check_462.py` | not in code (the apply has not been made; the inputs are prepared) |
+| The second pass reads R13 | stated in the brief | `OA-20261220-16-source-read-r13.md` is on main; the ledger still shows reader 208 (R13 not ingested) | not in code (expected: R13 ingest waits for 460r) |
+
+### 461c Run 12, the conformed-sources run (open, hold)
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| Repeat run 11 with every ruling's input applied; run 11 against run 12 with attribution per input | none (hold, agent 5 after 460r and 451c) | no `results/461c-*`, no workflow | not in code (expected: not started) |
+
+### 462r Ingest the third reader round (R12)
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| Write R12 into the ledger as R11 was; refresh routes | PR 272 merged; ledger counts hashed 323, reader 208, derived 98, judgement 85, mismatch 180, unreachable 2, not found 20, not checked 74 | `ledger.csv` counts equal those figures exactly; `classification-462r.csv` has 361 rows | matches |
+| The ledger and the apply table keep CRLF endings | the guru restored CRLF on the branch | `ledger.csv` has 991 carriage returns on 991 lines; the apply table 31 on 31 | matches |
+| Of the 67 rows of route 459r: 8 identifier corrections, 21 confirmed, 3 settled, 7 public pages (465r), 28 need an author file (457r) | stated | not recounted | cannot tell |
+
+### 463c The chart generator (open, hold)
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| A chart spec per figure, vector SVG and PDF plus interactive HTML from one spec, house style | none (hold, Needs 451c and 466c) | no generator, no spec folder, no workflow | not in code (expected) |
+
+### 464c The 3D explorer (open, hold)
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| Interactive 3D chart with interchangeable axes; S1 is a design with the author | none (hold, agent 4) | no code | not in code (expected) |
+
+### 465r The fourth reader pass (seven public pages)
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| One reader note settles the seven public-page rows or reports the error | note OA-20261220-16 delivered: 2 found, 2 not found, 1 ambiguous, 1 found without the wanted value, 1 record | `project/inbox/from-openai/OA-20261220-16-source-read-r13.md` is on main | matches |
+| The result goes into the ledger the way R12 did | stated in the brief | the ledger has not changed since 462r; `460r` says R13 is read in its second pass | not in code (deferred to 460r by the brief's own words) |
+
+### 466c Run 11, the chart series and the cumulative burden statistic (open, ready)
+| Instruction | Reported | Code side | Status |
+|---|---|---|---|
+| R5: an Actions job downloads the six artifacts and runs `export.py --series`; commit `series.csv.gz` if under 25 MB | none (ready, agent 2, Manual) | `results/442c-run11/export.py` line 159 has the `--series` option; the export folder holds `cells.csv.gz`, `manifest.json`, `r1.csv.gz` and no `series.csv.gz`; no `466c` workflow | not in code (expected: not started; the option it needs already exists) |
+| Block headline and the optional cumulative burden statistic | none | none | not in code (expected) |
+
+### 417c, 418c
+Listed, not audited. 471c is this brief.
+
+## Summary (S2)
+
+241 rows over the 67 briefs of the range 400 to 466 (65 audited; 417c and 418c listed, not audited; 471c is not in the range). Counts by status:
+
+| Status | Rows |
+|---|---|
+| matches | 158 |
+| not in code | 11 |
+| in code, not instructed | 7 |
+| differs | 18 |
+| superseded | 11 |
+| contradicts | 2 |
+| cannot tell | 34 |
+| total | 241 |
+
+### Every `contradicts` row
+
+- **413c**: The base sizes (40 and 81 UK GDPs). 413c's "asset base" and the later reading of the same numbers disagree; 422r closed on the OpenAI note, the lever note still prints the 40 and 81 readings
+- **436c**: Premise: the year-100 median is 4 to 16 times GDP at x 10 to 70. the brief's premise and the report disagree; the report gives its reason; neither is superseded
+
+### Every `differs` row
+
+- **401c**: r_eff = r_floor + (r - r_floor)/(1 + (L/M)^q); M, r_floor and q are the parameters (brief names M, r_floor, q). names only; the formula's parameters exist under other names
+- **401c**: Report reads each cell against the fixed return; no M chosen. reported number is not reproducible at main; explained by 423c, so covered by the chain only as a note, listed for the author
+- **403c**: Re-label P10 and P11 as a diagnostic, not a verdict; add the three axes as the failure measures. P10 not re-labelled in `metrics.md`; the brief asked for both
+- **403c**: Touches `model-specs/metrics.json`. path only
+- **404c**: Neutral check: failure axes against 389c S2. stored older counts disagree with main's base; known, decisions line 136
+- **406w**: Read line names `project/agents/agent-write.md`. brief path wrong; no effect
+- **412c**: Brief names the instrument as part of the 399c menu. shape: its own lever, not a menu entry
+- **413c**: Parameters `fund_base_growth`, `fund_base_elasticity`. names only
+- **419c**: Components sum to totals within 1e-8. the gate was redefined during the run; the report says so
+- **420c**: `core/waterfall.py` at least 40 lines under its old row (old row 375, so 335 or less); lower the row in `architecture.md`. 349 is 14 lines above 335; later lever briefs 426c to 456c added lines; none names raising it; the row 350 is not exceeded
+- **422r**: Replace 413c's web reads with sourced ones. lever note not updated
+- **423c**: Suspects listed in order (404c, 392c, 399c, 396c, 407c). the brief's suspect list missed the real cause; the brief says "the neutral counts have not moved since 389c", but 401c was rebased onto a main that already had 389c
+- **426c**: `fund_size_confidence`, `fund_size_horizon` (confidence and horizon of the stress). names only
+- **431c**: `waterfall.py` stays within its row. growth after 431c
+- **435c**: No model change unless S1 finds R needs one (then stop and ask). a model change was made under a Touches line that said none; the spec cites the author's word, the brief text does not
+- **446c**: Premium (deferral charge, flexibility levy) and election mix are labelled switches with no default. `window_select` has a non-off default `even`; it acts only when `assessment_window` is on, but the brief says the mix has no default
+- **447r**: 16 batches of 166 register rows and 177 bibliography entries. the folder holds more than 16 batch files because later rounds added R11 to R13; the batch count of the brief is the original
+- **449c**: Find and fix why I1 fails at a flat rate of about 0.3 or more with the lien on. the fix is a rounding allowance on I1 for a wiped line, not a change to the lien; the brief asked for a root cause and a fix of the failure
+
+### Every `in code, not instructed` row
+
+- **410c**: No free scalar beyond the paydown share. two sourced inputs of the one mechanism; the note cites JST R6
+- **411c**: `with_retirement` with `effect_debt_pct`.
+- **434c**: Tests. test_chambers belongs to 445c
+- **441c**: Later used: 443c's "DEATH-PHASE SPACING" smoothing window. a 443c ruling, not 441c
+- **448c**: Folder holds 448c files beside 217c files (`burden_217c.csv`, `t_217c.csv`). an earlier study's data shares the folder; friction 448c in `agent-code.md` says never overwrite
+- **450c**: `fund_cap_gap_from`, `fund_cap_gap_ahead`. 456c
+- **456c**: G1 and G2 levers remain in the code though G1 was dropped. the dropped arm's lever is kept; `parked-levers.md` was not checked for a row
+
+### Every `not in code` row (all are open or held briefs that have not started, except 422r)
+
+- **422r**: Two tables (the asset base; the return against size z), each number with source and grade, in `results/fund-return-evidence/`. the closure ruling replaced the folder; the answer is the OpenAI note, which sits on `inbox/openai`
+- **438c**: `model-specs/model-book.md`; a reference check in one command; a tag. expected: the brief has not started
+- **451c**: Every `results/` folder starts with its brief number; `git grep` for an old name finds nothing. expected: the brief has not started
+- **460r**: Make every change the rulings call for through the project workflow; report the exact result. the apply has not been made; the inputs are prepared
+- **460r**: The second pass reads R13. expected: R13 ingest waits for 460r
+- **461c**: Repeat run 11 with every ruling's input applied; run 11 against run 12 with attribution per input. expected: not started
+- **463c**: A chart spec per figure, vector SVG and PDF plus interactive HTML from one spec, house style. expected
+- **464c**: Interactive 3D chart with interchangeable axes; S1 is a design with the author. expected
+- **465r**: The result goes into the ledger the way R12 did. deferred to 460r by the brief's own words
+- **466c**: R5: an Actions job downloads the six artifacts and runs `export.py --series`; commit `series.csv.gz` if under 25 MB. expected: not started; the option it needs already exists
+- **466c**: Block headline and the optional cumulative burden statistic. expected
+
+### Dead and orphan items in the range
+
+- Ten levers that no brief names by their own key (from the chain): `debt_real_rate_pct`, `debt_stock_gdp_pct` (410c), `fund_base_elasticity`, `fund_base_growth` (413c), `fund_size_confidence`, `fund_size_horizon` (426c), `return_size_base`, `return_size_floor`, `return_size_q` (401c, 413c) and `pack_mappings.parts_tol`. All are read by code and tests; the first nine belong to a lever family whose brief describes the concept under another name (`M`, `r_floor`, `q`, the paydown rate and stock). `parts_tol` has no family brief in this range.
+- Dead keys: none found in the range. `schedule_family` and `threshold_basis` were removed by 427c (confirmed absent from `levers.json`).
+- Levers kept after the arm they served was dropped: `gate_basis` with `gate_cover` and `gate_k` (456c G1, dropped), `fund_cap_gap_from` and `fund_cap_gap_ahead` (456c G2). Neither the brief nor `project/parked-levers.md` says whether they stay (not checked for a row).
+- Briefs whose changes no code reads: 406w, 414w, 437w, 439r (documents), the study-only briefs 400c, 403c (printers), 405c, 408c, 419c, 421c, 423c, 429c, 430c, 434c, 435c (one lever value), 436c, 440c, 441c, 444c, 445c, 448c: by design, they hold results and drivers, not model code. No brief was found whose model change is unread by the code in the rows above; the check was by lever and named file, not by every changed line.
+
+### What the numbers do not show
+
+- 34 rows are `cannot tell`: mostly a reported number or a claim inside a stored report that was not recomputed (the depth note at the top). These are not findings; they are the rows the guru spot check should weigh first.
+- The reported side for a retired brief is `decisions.md` and the stored report, because the progress files of retired briefs are gone. A claim made only in a deleted progress file was not seen.
+- 417c and 418c audit the audit; 471c is this brief.
+- The `differs` rows that are path or name only (401c, 403c path, 406w, 413c names, 426c names, 446c folder) are low weight; the ones to read first are the two `contradicts` rows (413c and 436c, both about the size of the fund against the asset base) and 420c, 449c, 435c, 446c.
+
+### For the guru
+
+Spot-check 10 rows against the code: suggested rows are the 420c waterfall length, the 403c P10 label, the 413c base sizes, the 435c `raise` value, the 446c `window_select` default, the 449c fix, the 436c premise, the 462r line endings, the 416r ledger counts and the 427c removal of `schedule_family`.
