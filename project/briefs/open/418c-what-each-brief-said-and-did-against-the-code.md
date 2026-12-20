@@ -1,8 +1,8 @@
 # 418: What each brief instructed and reported done, against the code as it stands
 
-- **Status:** ready (run 11 merged 2026-12-20); moved after run 11 (442c) as a separate validation of it (author, 2026-12-19: run 11 will change to absorb the new findings, so the audit reads the code and briefs that produced it; corrections it finds go to a validation run, briefed when it reports); assigned to agent 2 (author, 2026-12-18); starts when its Needs clear. Staged (author, 2026-12-14): to be run late, right before the author is ready to start writing papers. Not before the model briefs 408c to 415c are done.
+- **Status:** hold; S1 done (PR 273); S2 is the five part briefs 467c to 471c, assigned by the author as agents free up; this brief is S3, the summary, and the guru's spot checks (agent 6 wrote S1; the author names who writes S3)
 - **Agent:** 6
-- **Needs:** none
+- **Needs:** 467c, 468c, 469c, 470c, 471c
 - **Length:** 5
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-14
@@ -47,3 +47,6 @@ Whether to include the papers' statements of the model (the guru recommends not,
 
 ## Implementation notes
 Progress and change reports: `project/progress/418c.md` (the agent's file, 407c).
+
+## Split into parts (guru, 2026-12-20 23:50)
+S2 is briefs 467c (001-099), 468c (100-199), 469c (200-299), 470c (300-399), 471c (400-466). Each writes `project/audit/briefs/findings-<range>.md`. This brief now waits for them and then does S3.
