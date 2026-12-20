@@ -70,10 +70,8 @@ def cap_setting(levers):
     if g != 'off' and c != 'off':
         raise ValueError('fund_cap and fund_cap_gdp are two forms of one cap: set one of them')
     z = fz.setting(levers)                                                            # 426c: fund_size_rule, a third form of the cap: the ceiling is the target T less S (core/fund_size.py)
-    if z and (g != 'off' or c != 'off'):
-        raise ValueError('fund_size_rule, fund_cap and fund_cap_gdp are forms of one cap: set one of them')
     q = fg.setting(levers)                                                            # 450c: fund_cap_gap, a fourth form: the ceiling is (1 + margin) F* less S (core/fund_gap.py)
-    if q and (z or g != 'off' or c != 'off'):
+    if (z or q) and (g != 'off' or c != 'off' or (z and q)):
         raise ValueError('fund_cap_gap, fund_size_rule, fund_cap and fund_cap_gdp are forms of one cap: set one of them')
     return dict(multiple=1.0, use=u, gap=q) if q else dict(multiple=1.0, use=u, size=z) if z else dict(multiple=float(g), use=u, gdp=True) if g != 'off' else None if c == 'off' else dict(multiple=float(c), use=u)
 

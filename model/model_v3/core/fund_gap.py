@@ -6,7 +6,7 @@
 The ceiling never falls below L* (`y.Lt`), and S is never cut. Switches: `from` (no cap before that year), `ahead` (D plus h planned steps, linear, to the full schedule; needs the council)."""
 import numpy as np
 
-from model_v3.core.fund_size import RG_MIN
+RG_MIN = 0.01                                                                                # the floor of fund_size.RG_MIN (core modules do not import each other): tests/model/model_v3/test_fund_gap.py checks they agree
 
 PS = ('r_minus_g', 'r')
 

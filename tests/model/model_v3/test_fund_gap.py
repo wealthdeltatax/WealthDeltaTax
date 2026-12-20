@@ -112,3 +112,8 @@ def test_a_council_reversal_year_skips_the_release():
 def test_the_gap_form_needs_gdp():
     with pytest.raises(ValueError, match='needs gdp'):
         wf.waterfall_fund(np.full((3, 1), 15.0), np.full((3, 1), 5.0), np.full((3, 1), R), cfg=dict(cap=False, fund_cap=dict(multiple=1.0, use='rebate', gap=gap())), A=np.full((3, 1), 40.0))
+
+
+def test_the_rate_floor_is_the_size_rule_floor():
+    from model_v3.core import fund_size
+    assert fg.RG_MIN == fund_size.RG_MIN
