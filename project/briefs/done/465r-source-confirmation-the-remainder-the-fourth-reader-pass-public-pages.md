@@ -1,6 +1,6 @@
 # 465r: Source confirmation, the remainder: the fourth reader pass (seven public pages)
 
-- **Status:** hold; OpenAI (the author runs it with the reader when convenient; 2026-12-20: held)
+- **Status:** done; retired 2026-12-20 (the author ran batch R13; note OA-20261220-16 delivered: 2 found, 2 not found, 1 ambiguous, 1 found without the wanted value, 1 record mismatch); ingest is the second pass of 460r
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 1

@@ -46,3 +46,6 @@ Rulings; editing the old papers; re-running any model study (briefed separately)
 - **Also for this brief (no apply flag):** DiasEtAl2025 (the held arXiv id resolves to another work; the intended one is arXiv:2511.01823, authors to be compared), EuropeanCommission2026 (two volumes: name the volume or cite both), LondonoVelezAvilaMahecha2025 (year 2025 stands), HMRC2025a (record found).
 - **After this pass:** open rows are 361 (route 457r 74, 460r 60, agent-held 71, none 156); classification table `classification-462r.csv` (the 458r table plus R12 outcomes).
 - **Second pass:** when the author releases files (457r) or the reader returns R13 (465r), the same tools read, hash and update; no new brief needed unless the batch is large.
+
+## Second pass: R13 (2026-12-20 23:50)
+The reader note `OA-20261220-16` settles the seven public-page rows: T5a and T7e found; T5d and T6l not on the HMRC commentary (route to a source hunt for the real publication); H5e only the pooled 1.5, not a Frisch value (keep the row not-supportive); T1e ambiguous; BIB-OECD2025 record differs (a bibliography correction: Hourani and Perret, *Taxing capital gains: Country experiences and challenges*, OECD Taxation Working Papers No. 72, 2025, DOI 10.1787/9e33bd2b-en). Ingest after the main pass; hash what can be hashed; the guru approves the bib correction.
