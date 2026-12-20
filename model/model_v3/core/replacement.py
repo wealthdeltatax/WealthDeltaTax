@@ -132,6 +132,7 @@ class Replacement:
         self.seen = None
         self.ctl = None if self.spec['council'] is None else cn.Control(self.spec['council'], T, P)                           # 364c: the proactive council's control (None: off)
         self.REINST = np.zeros((T, P))
+        self.nine_done = np.zeros(P, bool)                                                    # 456c: sticky, set in the year the whole schedule is at its cap (the event `time(1.0)` finds after the fact)
         self.gate, self.shut, self.over = None, np.zeros(P, bool), np.zeros(P, int)          # 431c: the waterfall sets `gate` (envelope, setting) each year
 
     @property
@@ -296,6 +297,7 @@ class Replacement:
             extra = np.minimum(self.SURPLUS[max(0, t - 4):t + 1].mean(axis=0), room)
         spent = self._fill(extra * go, base)
         self.PHI[t], self.PAUSED[t], self.STARTED[t], self.PLANNED[t], self.EXTRA[t] = self.phi, paused, self.started, planned, spent
+        self.nine_done = self.nine_done | (rsum(self.phi * self.pct[:, None]) / self.pct.sum() >= rsum(self.retired_cap[:, -1] * self.pct) / self.pct.sum() - TOL)   # 456c
         return planned, spent
 
     def m1d(self):

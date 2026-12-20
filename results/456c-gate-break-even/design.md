@@ -74,3 +74,9 @@ Likely S4 answer: G2 "nothing to release, drop" in the base cells, possibly a la
 3. tau (`gate_slack`): 0 only in S3 (proposed), or a small grid.
 4. G2 starts the year after the nine are done, flag sticky (proposed), not the same year and not reset by a reinstatement.
 5. An isolation arm (proposed: no): G1 with the gate's own retention only, to separate which of the five departures buys the speed. Cheap (one more setting at the reference cell) if the guru wants to know which difference matters.
+
+## Rulings (guru, 2026-12-20) and what S2 builds
+
+1. Go on. 2. **L alone**, not S + L: the test is `L >= c F*`, i.e. `D' <= T_k + p L / c`; the S + L version is recorded beside it (`gate_envelope_sl`) so S3 can show what the choice cost. 3. **A cover multiplier c, not slack**: `gate_cover` (a number above 0, default 1; S3 runs 1, 1.15, 1.33; 1.33 puts back the gate's 25% haircut on the fund term, 1 / (1 - 0.25)). The slack `gate_slack` of the table above is dropped (a slack only loosens). 4. G2 starts the year after the nine are done, sticky. 5. The haircut arm is conditional: S3 runs it only if G1's breach is above 1% or its speed-up is a surprise; c = 1.33 is that arm.
+
+Levers added (all `off` = today): `gate_basis` (`runway` is today, `break_even`), `gate_cover` (c, from above 0; 1), `gate_k` (the window of T_k and p, a whole number from 1; 3), and the value `nine` of `fund_cap_gap_from`.

@@ -9,10 +9,10 @@
 The stress of K is read from the paths' own draws (foresight), as in 426c. A backstop covers refunds only: replaced revenue the fund cannot pay stays unmet in every arm."""
 import numpy as np
 
-from model_v3.core import fund_size as fz
+from model_v3.core import fund_gap as fg, fund_size as fz
 
 WINDOW, TOL = 5, 1e-9
-NAMES = ('ringfence', 'ringfence_confidence', 'ringfence_horizon', 'repay_share', 'repay_rate_pct', 'sustain_gate', 'gate_tolerance', 'gate_retention', 'gate_years', 'gate_commitment', 'gate_return_pct')
+NAMES = ('ringfence', 'ringfence_confidence', 'ringfence_horizon', 'repay_share', 'repay_rate_pct', 'sustain_gate', 'gate_tolerance', 'gate_retention', 'gate_years', 'gate_commitment', 'gate_return_pct', 'gate_basis', 'gate_cover', 'gate_k')
 
 
 def setting(levers):
@@ -43,6 +43,8 @@ def setting(levers):
         if not (num(tol) and tol > 0 and num(m) and 0 <= m <= 1 and whole(years) and what in ('step', 'completion') and num(ret)):
             raise ValueError(f'gate_tolerance above 0, gate_retention in [0, 1], gate_years a whole number from 1, gate_commitment step or completion: {tol!r}, {m!r}, {years!r}, {what!r}, {ret!r}')
         out['gate'] = dict(tol=float(tol), keep=float(m), years=int(years), completion=what == 'completion', ret=float(ret) / 100.0)
+        be = fg.gate_setting(got)                                                         # 456c: the break-even envelope (core/fund_gap.py); off adds no key
+        out['gate'].update(be=be) if be else None
     return out or None
 
 
@@ -64,6 +66,7 @@ class Waterfall:
             g = float(np.median(self.gdp[1:] / self.gdp[:-1]) - 1.0) if T > 1 else 0.0
             self.spread = max(self.gate['ret'] - o / 10000.0 - g, 0.0)
             self.rec.update(gate_envelope=z(), gate_shut=np.zeros((T, P), bool), gate_over=np.zeros((T, P), int))
+            self.be = fg.BreakEven(self.gate['be'], r, self.gdp, o, self.rec, z) if self.gate.get('be') else None                  # 456c
         if self.rate:
             self.rec['gov_interest'] = z()
 
@@ -86,12 +89,12 @@ class Waterfall:
         if self.fence:
             self.rec['ringfence_held'][t] += x
 
-    def open_gate(self, t, hook, net, assets):
-        """Year t's envelope, handed to the hook before it reads its demand; `net` (P,) receipts less refund claims and operating cost, `assets` S + L."""
+    def open_gate(self, t, hook, net, assets, gross=None, L=None):
+        """Year t's envelope, handed to the hook before it reads its demand; `net` (P,) receipts less refund claims and operating cost, `assets` S + L; 456c break_even: `gross` (P,) rec - ref and `L` (P,), `core/fund_gap.BreakEven`."""
         if not self.gate:
             return
         self.take = (self.take + [net])[-WINDOW:]
-        E = np.maximum(sum(self.take) / len(self.take) + (1.0 - self.gate['keep']) * self.spread * assets, 0.0)
+        E = self.be.envelope(t, gross, L, assets) if self.be else np.maximum(sum(self.take) / len(self.take) + (1.0 - self.gate['keep']) * self.spread * assets, 0.0)
         self.rec['gate_envelope'][t], hook.gate = E, (E, self.gate)
 
     def judge(self, t, hook):
