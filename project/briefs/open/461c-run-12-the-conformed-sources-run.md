@@ -20,3 +20,6 @@ Repeat run 11 with every input the author's rulings changed (vintages, definitio
 
 ## Out of scope
 New model features; new studies.
+
+## Added after 454r (guru, 2026-12-20)
+The change list from 454r alone is one code-read input: `I-T1d` (19.4 to about 19.7), a reported cell (OH1b2) that is constant per schedule; no dynamics move (see 460r, "Added after 454r"). So run 12 is a full run only if something else moves a code-read input: 460r's report (the 22 apply-without-author rows and the 71 agent-held rows, by the intersection rule in 460r), or a finding of 417c or 418c. S1 decides: if the 460r report lists nothing besides `I-T1d`, 461c does not run the grid; it regenerates OH1b2 for the run 11 export and prints the old and new value, and the statement and the freeze are refreshed from run 11 with that one cell changed.

@@ -2,7 +2,7 @@
 
 - **Status:** hold; moved after run 11 (442c) as a separate validation of it (author, 2026-12-19: run 11 will change to absorb the new findings, so the audit reads the code and briefs that produced it; corrections it finds go to a validation run, briefed when it reports); assigned to agent 2 (author, 2026-12-18); starts when its Needs clear. Staged (author, 2026-12-14): to be run late, right before the author is ready to start writing papers. Not before the model briefs 408c to 415c are done.
 - **Agent:** 2
-- **Needs:** 416r, 442c
+- **Needs:** 442c
 - **Length:** 5
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-14

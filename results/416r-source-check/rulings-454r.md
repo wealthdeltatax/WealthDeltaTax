@@ -39,3 +39,5 @@ Citation keys stay as held until the papers are rebuilt (460r writes the key-to-
 1. **W1a:** which measure the central 11 is (the register range is 10, 11, 18).
 2. **W1b:** the derivation of 4.5 (the note box was empty; the source prints cumulative dollars, $1.5 and $2.4).
 Until supplied, 460r labels both rows "derivation not stated" and the ledger keeps them as judgement.
+
+3. **H3f (guru-added, 2026-12-20, found when the dependent briefs were checked):** the ruling reads "disposable income, £9,600 and £116,600", but those two figures are ONS *original* income (FYE 2024). The disposable pair is £15,200 (poorest fifth) and £85,600 (richest fifth); final income is £25,700 and £85,100. Which basis did the author mean: disposable (15,200 and 85,600) or original (9,600 and 116,600)? 460r does not apply this row until the author answers.

@@ -2,7 +2,7 @@
 
 - **Status:** hold; assigned to agent 6 (author, 2026-12-17); waits for the audits (416r, 417c, 418c) after 437w and for run 11 (442c, the confirmation run)
 - **Agent:** 6
-- **Needs:** 437w, 416r, 417c, 418c, 442c
+- **Needs:** 417c, 418c, 442c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-17
@@ -49,3 +49,6 @@ The name of the tag (the author).
 
 ## Implementation notes
 Progress and change reports: `project/progress/438c.md`.
+
+## Added after 454r (guru, 2026-12-20)
+The author's source rulings (`results/416r-source-check/rulings-454r.md`) change one input the model reads (`I-T1d`, the reported OH1b2 cell), the register's reference rows, eight bibliography entries and one sentence of the feasibility statement (the Norway fund, C44: the range 3.81 to 3.86). The freeze reads the statement and the register after 460r has applied them, so S1 must start from the 460r report, not from the ruling file; `I-H3f` is held pending the author (open point 3 in the rulings).
