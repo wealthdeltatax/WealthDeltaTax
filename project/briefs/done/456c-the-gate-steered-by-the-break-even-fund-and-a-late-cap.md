@@ -1,6 +1,6 @@
 # 456: The gate steered by the break-even fund, and a late cap (follow-up to 450c)
 
-- **Status:** underway; assigned to agent 4 (the guru's choice 2026-12-20, the author may swap); 450c merged (PR 267); S1 design PR 268 in review
+- **Status:** done; PR 268 merged and retired 2026-12-20; verdict: no arm beats the plain gate; G1 dropped, the gate stays; the late cap (G2) fails by year 300 and, in situation b, by year 100; a labelled arm only if the author accepts a year-100 criterion
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3
