@@ -8,10 +8,10 @@ on:
   workflow_dispatch:
     inputs:
       by: {description: 'Role tag shown in the run name', default: 'code'}
-      mode: {description: 'dry, digit, base, p2, ph15, ph10 or windows', default: 'dry', type: choice, options: [dry, digit, base, p2, ph15, ph10, windows]}
+      mode: {description: 'dry, digit, base, p2, ph15, ph10, windows, r1dry or r1', default: 'dry', type: choice, options: [dry, digit, base, p2, ph15, ph10, windows, r1dry, r1]}
 concurrency:
   # the tag is in the group name: an untagged push (the commit that records a run id) falls in another group and cannot replace a queued study run
-  group: study-442c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && inputs.mode || contains(github.event.head_commit.message, '[dry]') && 'dry' || contains(github.event.head_commit.message, '[digit]') && 'digit' || 'none' }}
+  group: study-442c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && inputs.mode || contains(github.event.head_commit.message, '[dry]') && 'dry' || contains(github.event.head_commit.message, '[digit]') && 'digit' || contains(github.event.head_commit.message, '[r1dry]') && 'r1dry' || contains(github.event.head_commit.message, '[r1]') && 'r1' || 'none' }}
   cancel-in-progress: false          # a cancel would lose the run
 jobs:
   dry-base:
@@ -122,3 +122,27 @@ jobs:
       timeout: 350
       print: meta.json rows.csv
       print_max_kb: 6000
+  r1dry:
+    if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'r1dry') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[r1dry]'))
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 472c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/442c-run11/run.py --stage r1 --dry --workers {nproc} --out out
+      out_dir: out
+      artifact: ${{ format('472c-r1dry-{0}', github.run_id) }}
+      timeout: 120
+      print: meta.json r1check.json r1.csv
+      print_max_kb: 3000
+  r1:
+    if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'r1') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[r1]'))
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 472c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/442c-run11/run.py --confirm-full 442c --stage r1 --workers {nproc} --out out
+      out_dir: out
+      artifact: ${{ format('472c-r1-{0}', github.run_id) }}
+      timeout: 350
+      print: meta.json r1check.json r1.csv
+      print_max_kb: 9000

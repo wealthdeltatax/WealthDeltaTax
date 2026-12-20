@@ -22,7 +22,7 @@ sys.path.insert(0, str(HERE))
 import measures as M
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--stage', choices=('digit', 'base', 'p2', 'ph15', 'ph10', 'windows'), default='digit')
+ap.add_argument('--stage', choices=('digit', 'base', 'p2', 'ph15', 'ph10', 'windows', 'r1'), default='digit')
 ap.add_argument('--confirm-full', default='')
 ap.add_argument('--plan', action='store_true')
 ap.add_argument('--dry', action='store_true')
@@ -76,6 +76,12 @@ def lists_base(R):
     return [dict(j, nph=0, stage='base') for j in R.jobs_all() if j['x'] <= 100.0]
 
 
+def lists_r1(R):
+    """472c: the base jobs where run 10 extracts R1 (arms U, C, CHK_pay at the payer paces, levy N1, no return or calendar arm): re-extracted for the cumulative statistic. With --dry, the first seed of arms C and U at x 30, both situations (full size, the early check against export/r1.csv.gz)."""
+    js = [j for j in lists_base(R) if j['arm'] in ('U', 'C', 'CHK_pay') and j['x'] in R.PAYER_X and j.get('levy') == 'N1' and j.get('R') is None]
+    return [j for j in js if j['arm'] in ('C', 'U') and j['x'] == 30.0 and j['seed'] == SEEDS[0]] if A_.dry else js
+
+
 def lists_digit(R):
     """The early check: arm C at 10 paces, both situations, three seeds (60 cell-seeds), exactly run 10's cells."""
     return [dict(j, stage='digit') for j in lists_base(R) if j['arm'] == 'C']
@@ -127,7 +133,7 @@ def lists_windows():
 
 def plan():
     out = {}
-    for name, n in (('digit', 60), ('base', 2044), ('p2', 120), ('ph15', 240), ('ph10', 120), ('windows', len(lists_windows()))):
+    for name, n in (('digit', 60), ('base', 2044), ('p2', 120), ('ph15', 240), ('ph10', 120), ('windows', len(lists_windows())), ('r1', 54)):
         out[name] = n
     return out
 
@@ -296,8 +302,10 @@ def main():
     else:
         R, np_ = setup_run10()
         RUN.update(R=R, np=np_)
-        js = dict(digit=lists_digit, base=lists_base, p2=lists_p2, ph15=lists_ph15, ph10=lists_ph10)[st](R)
-        if A_.dry:
+        js = dict(digit=lists_digit, base=lists_base, p2=lists_p2, ph15=lists_ph15, ph10=lists_ph10, r1=lists_r1)[st](R)
+        if A_.dry and st == 'r1':
+            items = list(enumerate(js))
+        elif A_.dry:
             pick = {}
             for j in R.jobs_dry():
                 pick[(j['arm'], j.get('levy', ''))] = dict(j, nph=0, stage='dry')
@@ -352,13 +360,22 @@ def main():
                 sm = EXP.write_series(OUT, [OUT / 'rows.csv'])
                 meta['series'] = dict(sm, gz_bytes_per_cell=round(sm['gz_bytes'] / max(1, sm['cells'])), cells_full_run=520, est_full_gz_mb=round(sm['gz_bytes'] / max(1, sm['cells']) * 520 / 1e6, 1),
                                       est_full_rows=round(sm['rows'] / max(1, sm['cells']) * 520))
+    if st == 'r1' and r1:                                                            # 472c's early check: the re-extracted old R1 statistics against the stored export, to the digit
+        import gzip
+        meta['r1check'] = M.r1_compare(r1, list(csv.DictReader(gzip.open(HERE / 'export' / 'r1.csv.gz', 'rt'))), TOL)
+        json.dump(meta['r1check'], open(OUT / 'r1check.json', 'w'), indent=1)
     json.dump(meta, open(OUT / 'meta.json', 'w'), indent=1, default=str)
     print(json.dumps({k: v for k, v in meta.items() if k != 'digit'}, indent=1, default=str), flush=True)
     if 'digit' in meta:
         d = meta['digit']
         print(f"digit check: {d['pairs']} pairs, unpaired new {d['new_unpaired']} old {d['old_unpaired']}, max relative difference {d['max_rel']:.3e}, columns over {TOL:g}: {len(d['differing_columns'])}", flush=True)
+    if 'r1check' in meta:
+        c = meta['r1check']
+        print(f"R1 check: {c['pairs']} pairs, unpaired new {c['new_unpaired']} old {c['old_unpaired']}, max relative difference {c['max_rel']:.3e}, columns over {TOL:g}: {len(c['differing_columns'])}", flush=True)
     if bad:
         sys.exit(1)
+    if 'r1check' in meta and (meta['r1check']['max_rel'] > TOL or meta['r1check']['new_unpaired'] or meta['r1check']['old_unpaired'] or not meta['r1check']['pairs']):
+        sys.exit('the R1 check failed: ' + json.dumps(meta['r1check'], default=str))
     if st == 'digit' and not SMOKE and not A_.dry and (meta['digit']['max_rel'] > TOL or meta['digit']['old_unpaired'] > 0 and A_.parts == 1):
         sys.exit('the digit check failed: ' + json.dumps({k: meta['digit'][k] for k in ('max_rel', 'worst', 'old_unpaired')}, default=str))
     if A_.dry and not meta.get('checks', dict(ok=True))['ok']:

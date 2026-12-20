@@ -85,7 +85,38 @@ def burden_stats(net, death, w0, income, idx, years=(10, 30, 100)):
             s = slice(lo - 1, hi)
             for name, a in (('net_wealth', nw), ('gross_wealth', gw), ('refund_wealth', fw), ('life_wealth', lw), ('net_income', ni)):
                 out[f'{name}_m{lo}_{hi}'] = _nanmean0(a[s])
+            # 472c: the cumulative-period ratio (not an annual rate): 100 x the sum of the window's net (refunds negative, the death part in) over the window's mean start-of-year wealth (zero-wealth years stay in the mean); missing where the mean is 0
+            mw = w0[s].mean(axis=0)
+            out[f'net_cumulative_wealth_m{lo}_{hi}'] = np.where(mw > 0, 100.0 * net[s].sum(axis=0) / np.where(mw > 0, mw, 1.0), np.nan)
     return out
+
+
+CUMULATIVE = ('net_cumulative_wealth_m1_30', 'net_cumulative_wealth_m31_100')
+
+
+def r1_compare(new_rows, old_rows, tol=1e-9):
+    """472c's early check: pair the re-extracted R1 rows with the stored ones (arm, sit, x, seed, return, group, filter, stat) and compare every numeric column; the CUMULATIVE stats are new and left out of the pairing. Returns pairs, new_unpaired (re-extracted old-stat rows with no stored twin), old_unpaired (stored rows of the same cells with no re-extracted twin), max_rel, differing_columns and the worst row."""
+    num = ('lines', 'paths', 'kept_share_pct', 'p10', 'p25', 'p50', 'p75', 'p90', 'p99')
+    key = lambda r: (str(r['arm']), str(r['sit']), float(r['x']), int(float(r['seed'])), float(r['ret']), str(r['group']), str(r['filter']), str(r['stat']))
+    old = {key(r): r for r in old_rows}
+    new = {key(r): r for r in new_rows if r['stat'] not in CUMULATIVE}
+    cells = {k[:5] for k in new}
+    old_cells = {k: r for k, r in old.items() if k[:5] in cells}
+    worst, bad, mx = None, {}, 0.0
+    for k, r in new.items():
+        o = old.get(k)
+        if o is None:
+            continue
+        for c in num:
+            a, b = float(r[c]), float(o[c])
+            if a != a and b != b:
+                continue
+            rel = float('inf') if (a != a) != (b != b) else abs(a - b) / max(abs(b), 1e-12) if abs(a - b) > 0 else 0.0
+            if rel > tol:
+                bad[c] = bad.get(c, 0) + 1
+            if rel > mx:
+                mx, worst = rel, dict(key=list(k), column=c, new=a, old=b)
+    return dict(pairs=sum(1 for k in new if k in old), new_unpaired=sum(1 for k in new if k not in old), old_unpaired=sum(1 for k in old_cells if k not in new), max_rel=mx, differing_columns=bad, worst=worst)
 
 
 def _nanmean0(a):

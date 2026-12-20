@@ -195,3 +195,38 @@ def test_pair_key_keeps_every_seed_apart():
     ks = {M.pair_key(dict(arm='C', sit='a', x='5.0', seed=s, n='1000')) for s in ('20261118', '20261125', '20261201')}
     assert len(ks) == 3
     assert M.pair_key(dict(arm='C', x='5', seed='20261118')) == M.pair_key(dict(arm='C', x='5.0', seed='20261118.0'))
+
+
+def test_cumulative_burden_is_a_ratio_of_the_window_sums_and_keeps_refunds_and_zero_years():
+    """472c: 100 x the window's sum of net (refunds negative, the death part in) over the window's mean start-of-year wealth; zero-wealth years stay in the mean; a zero-mean window is missing; every old statistic is unchanged."""
+    rng = np.random.default_rng(7)
+    T, N, P = 100, 3, 4
+    net = rng.normal(0.5, 1.0, (T, N, P))
+    death = np.where(rng.random((T, N, P)) < 0.05, 2.0, 0.0)
+    w0 = rng.uniform(50, 100, (T, N, P))
+    w0[:10, 0, :] = 0.0                                    # a line with no wealth in years 1 to 10: those years stay in the mean
+    w0[:, 1, 0] = 0.0                                      # one line and path with no wealth at all: missing
+    st = M.burden_stats(net, death, w0, np.ones(N) * 10, np.ones((T, P)))
+    for lo, hi in ((1, 30), (31, 100)):
+        got = st[f'net_cumulative_wealth_m{lo}_{hi}']
+        s = slice(lo - 1, hi)
+        with np.errstate(divide='ignore', invalid='ignore'):
+            want = 100.0 * net[s].sum(axis=0) / w0[s].mean(axis=0)
+        ok = w0[s].mean(axis=0) > 0
+        assert np.allclose(got[ok], want[ok], rtol=1e-12) and np.isnan(got[~ok]).all() and (~ok).sum() == 1
+        assert np.isnan(got[1, 0]) and np.isfinite(got[2, 0])
+    assert np.isfinite(st['net_cumulative_wealth_m1_30'][0]).all()          # years 1 to 10 at zero wealth, the other 20 positive: finite, not missing
+    assert M.CUMULATIVE == ('net_cumulative_wealth_m1_30', 'net_cumulative_wealth_m31_100')
+    old = M.burden_stats(net, death, w0, np.ones(N) * 10, np.ones((T, P)))
+    assert [k for k in st if k not in M.CUMULATIVE] == [k for k in old if k not in M.CUMULATIVE] and 'net_wealth_m1_30' in st
+
+
+def test_r1_compare_pairs_old_stats_only_and_sees_a_perturbation():
+    base = dict(arm='C', sit='a', x='30.0', seed='20261118', ret='4.74', group='all', filter='all_paths', lines='140', paths='1000', kept_share_pct='80.0', p10='0.1', p25='0.2', p50='0.3', p75='0.4', p90='0.5', p99='0.9')
+    old = [dict(base, stat='net_wealth_m1_30'), dict(base, stat='net_wealth_y10', p50='nan', p10='nan', p25='nan', p75='nan', p90='nan', p99='nan')]
+    new = [dict(r) for r in old] + [dict(base, stat='net_cumulative_wealth_m1_30', p50='4.0')]
+    ok = M.r1_compare(new, old)
+    assert ok['pairs'] == 2 and ok['new_unpaired'] == 0 and ok['old_unpaired'] == 0 and ok['max_rel'] == 0 and not ok['differing_columns']
+    bad = M.r1_compare([dict(new[0], p50='0.3000001')] + new[1:], old)
+    assert bad['max_rel'] > 1e-9 and bad['differing_columns'] == {'p50': 1}
+    assert M.r1_compare(new[1:], old)['old_unpaired'] == 1
