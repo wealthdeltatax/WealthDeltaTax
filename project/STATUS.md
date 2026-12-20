@@ -12,10 +12,10 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 418c (What each brief instructed and reported do…) |  |
 | Agent 3 | 417c (The spirit of the WDT in the author's plai…) |  |
-| Agent 4 | 462r (Ingest the third reader round) |  |
+| Agent 4 | free |  |
 | Agent 5 | 460r (Source confirmation, the remainder) |  |
 | Agent 6 | 442c (Run 11) | 438c |
-| OpenAI agent (notes only) | free |  |
+| OpenAI agent (notes only) | 465r (Source confirmation, the remainder) |  |
 <!-- agents:end -->
 
 Six agents only. Agents change skill with the brief. Modes: Manual (default) or Automated, named in the session prompt (`AGENTS.md`).
@@ -26,6 +26,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-20: 462r merged (PR 272) and retired: R12 in the ledger, 67 rows routed; 460r ready (agent 5), 457r ready (the author's files, 74 rows), 465r held (seven public pages for the reader).
 - 2026-12-20: visualisation plan: 442c R5 (per-year series for charts), 463c (chart generator, held), 464c (3D explorer, held).
 - 2026-12-20: 442c S1 approved (change list; Q1 to Q8 answered); agent 6 proceeds to S2 (driver, predictions first). `coverage-gaps.md` and the OpenAI index brought up to date.
 - 2026-12-20: 446c merged (PR 270) and retired: windows cut the peak refund against annual settlement and add no reserve breach at 15 death phases under the four crashes tested (one seed); the windows' PV cost is the return times the mean delay; n3 sync at 10 phases is a calendar artefact. Windows stay out of the run 11 base and run as a labelled arm (author, 2026-12-20); no three-seed rerun.

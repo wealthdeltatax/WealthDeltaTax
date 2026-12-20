@@ -1,8 +1,8 @@
 # 460: Source confirmation, the remainder: applying the rulings
 
-- **Status:** hold; agent 5 for the edits, the guru for the rules; after 462r (the author's rulings 454r are done)
+- **Status:** ready; agent 5 for the edits, the guru for the rules; 462r is merged, so nothing blocks it (the author may still release 457r files and 465r later; they are applied in a second pass)
 - **Agent:** 5
-- **Needs:** 462r
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-20
@@ -40,3 +40,9 @@ Rulings; editing the old papers; re-running any model study (briefed separately)
 - **Rule for the rest of this brief:** before any row from `apply-without-author-458r.csv` (22 rows) or the 71 agent-held rows is applied, intersect its register id with the ids named in code: `grep -rhoE "I-[A-Z][0-9]+[a-z]?" model/model_v3 --include=*.py --include=*.json` plus the pack's dynamic ids (`I-H1k` to `I-H1t`, `I-H3k` to `I-H3t`, `I-H9` to `I-H11` a to j). A change to an id in that set is listed in the report as "re-run needed" with the output it moves; every other change is "reference row only". The report's list of model briefs to re-run is this intersection, not a judgement.
 - **H3f is held:** do not apply it as written. The ruling's £9,600 and £116,600 are original income, not disposable (open point 3 in `rulings-454r.md`). Apply it when the author answers.
 - **The statement:** `results/feasibility/statement.md` (section 8, the sovereign-fund sentence) quotes Norway's GPFG as "about 3.81 times GDP [C44]"; the ruling says the statement quotes the range 3.81 to 3.86 with the two GDP vintages named. Edit that sentence, and the same row in `results/feasibility/consistency.md`, in this brief (C47 is already corrected). The CalPERS figures are not in the statement.
+
+## After 462r (2026-12-20 18:10)
+- **The apply table is two-part**: `apply-without-author-458r.csv` column `part`: 22 rows from 458r and 8 identifier corrections from 462r (`bib-corrections-462r.md`: Jakobsen, Jorda, Kleven, Shakow, Vickrey, Ross, Saez and Zucman, Lusardi). The guru approves the 30 rows as one table first.
+- **Also for this brief (no apply flag):** DiasEtAl2025 (the held arXiv id resolves to another work; the intended one is arXiv:2511.01823, authors to be compared), EuropeanCommission2026 (two volumes: name the volume or cite both), LondonoVelezAvilaMahecha2025 (year 2025 stands), HMRC2025a (record found).
+- **After this pass:** open rows are 361 (route 457r 74, 460r 60, agent-held 71, none 156); classification table `classification-462r.csv` (the 458r table plus R12 outcomes).
+- **Second pass:** when the author releases files (457r) or the reader returns R13 (465r), the same tools read, hash and update; no new brief needed unless the batch is large.
