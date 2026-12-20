@@ -119,3 +119,11 @@ One line per row N1 to N34 of `model-specs/assumptions-ledger.md` (N34 is in the
 **Every input-register row** (375: 156 judgement, 219 evidence) is in `project/coverage-crosswalk.md`, one line each, with kind, gap theme, whether the model reads it, the effect (Measured only where the tier 1 tornado gives a swing; otherwise Unknown) and a first-pass recommendation. The judgement rows' decisions are in `model-specs/judgement-decisions.md` (all pending).
 
 **What 436c has measured against what remains (guru, 2026-12-18).** 436c (merged) mapped the fund's size and rules over 1,248 runs: uncapped at x 34 and 70 the fund is at the identity; caps and the gate trade breach against the fund's size; no setting holds the fund within 2 x the identity without breach at x 10. That is a map of conditional viability, not a settled claim. Still to reconcile in 437w: the combined funding condition T_t + p_t F_t >= D_t on run 10's household arm, with T net of refunds, reserves, costs and senior claims; the fund's return against asset-base capacity (413c, z); the scale beyond year 100.
+
+## Handled since (guru, 2026-12-20; from the 442c S1 list and the negative-impact register)
+- **443c** the yearly individual block (refunds counted, floored beside); **444c** funding never discriminates the block; **448c** incidence cases are an arm, not data; **449c** the I1 check tolerance; **445c** chamber measures; **446c** windows: the premium is uncalibrated, the n3 result was a death-calendar artefact (see `limitations.md`), stresses are one-seed and labelled.
+- **450c and 456c** fund cap and gate: the plain gate stays; a cap following the retired gap fails; the late cap fails by year 300 and the horizon decision is the author's. Fund size is recorded per path in run 11 (R3) so a fund-size failure condition can be applied afterwards.
+- **Joint downside shock, liquidity and valuation, transition incidence:** `project/negative-impact-register.md`.
+- **The death calendar** (10 phases) is a labelled run 11 arm (R4, 15 phases).
+- **Source remainder:** 457r, 460r, 461c (run 12, conformed sources), 462r.
+
