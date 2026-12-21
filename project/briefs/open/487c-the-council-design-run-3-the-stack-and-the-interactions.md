@@ -1,7 +1,7 @@
 # 487c: The council design, Run 3: add one, leave one out
 
-- **Status:** hold; written 2026-12-21 from 479c (author: build and run alongside run 12, merged design); the author assigns an agent
-- **Agent:** none
+- **Status:** hold; agent 6 (author, 2026-12-21); waits for its Needs; Manual mode
+- **Agent:** 6
 - **Needs:** 486c
 - **Length:** 3
 - **Asks:** none

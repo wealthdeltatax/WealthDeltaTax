@@ -1,6 +1,6 @@
 # 438: The model of record: reference, freeze and extension guide
 
-- **Status:** hold; assigned to agent 6 (author, 2026-12-17); suspended 2026-12-21 (author): no freeze until the whole design and its outputs are settled (479c merged; the confirmation run is 488c); then reworked
+- **Status:** hold; assigned to agent 6 (author, 2026-12-17); suspended 2026-12-21 (author): no freeze until the whole design and its outputs are settled (488c, the confirmation run); then reworked
 - **Agent:** 6
 - **Needs:** 488c, 461c
 - **Length:** 3

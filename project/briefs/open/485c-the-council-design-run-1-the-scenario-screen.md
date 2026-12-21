@@ -1,7 +1,7 @@
 # 485c: The council design, Run 1: the baseline council across all scenarios
 
-- **Status:** hold; written 2026-12-21 from 479c (author: build and run alongside run 12, merged design); the author assigns an agent
-- **Agent:** none
+- **Status:** hold; agent 5 (author, 2026-12-21); waits for its Needs; Manual mode
+- **Agent:** 5
 - **Needs:** 484c
 - **Length:** 3
 - **Asks:** none

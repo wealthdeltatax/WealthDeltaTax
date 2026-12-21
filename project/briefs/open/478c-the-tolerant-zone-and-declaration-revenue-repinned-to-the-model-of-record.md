@@ -1,6 +1,6 @@
 # 478c: The tolerant zone and the declaration revenue distortion, repinned to the model of record
 
-- **Status:** author; agent 6 (2026-12-21): S1 and S2 merged (PRs 287, 289), S2 stopped for the author's three answers; S3 waits for run 12 (461c); Manual mode
+- **Status:** hold (author, 2026-12-21); agent 6: S1 and S2 merged (PRs 287, 289); the three answers (burden pair, pace x 30, three seeds) and the verification-rate arm when the author releases it; S3 waits for run 12 (461c); Manual mode
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3

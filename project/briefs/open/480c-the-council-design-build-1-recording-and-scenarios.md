@@ -1,7 +1,7 @@
 # 480c: The council design, Build 1: record the failures and the action paths; resampled history and the fund return as a lever
 
-- **Status:** hold; written 2026-12-21 from 479c (author: build and run alongside run 12, merged design); the author assigns an agent
-- **Agent:** none
+- **Status:** ready; agent 3 (author, 2026-12-21); Manual mode
+- **Agent:** 3
 - **Needs:** none
 - **Length:** 2
 - **Asks:** none
@@ -18,6 +18,9 @@ B1 and B2 of design.md section 6.1 (gaps G1, G8, G11).
 
 ## Rules
 Each new lever is **off by default**, with a neutrality test (the run 11 base and arm C cells reproduce to the digit with it off) and a smoke file. Model code only; no study run except the smoke. Do not import from `results/run10/` or `results/442c-run11/` (451c, held, may rename them): put what a driver needs in the model as a lever. Mode: Manual.
+
+## Concurrent builds
+480c, 481c, 482c and 483c can run at the same time: they edit different modules. `levers.json` and the lever register table must stay sorted by lever name; the guru resolves mechanical conflicts there. Each stops with a green PR; the pilot (484c) needs all four.
 
 ## Done when
 The run 11 base and arm C cells at 30 phases reproduce with all of it off; a test pins one tier-1 case by hand. Every claim about code cites a file and line; `check_agent_docs.py` and `build_lane_plan.py --check` pass; the full suites pass on Actions.

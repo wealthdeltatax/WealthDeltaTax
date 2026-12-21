@@ -1,7 +1,7 @@
 # 484c: The council design, Run 0: the pilot, about 12 cells timed once
 
-- **Status:** hold; written 2026-12-21 from 479c (author: build and run alongside run 12, merged design); the author assigns an agent
-- **Agent:** none
+- **Status:** hold; agent 3 (author, 2026-12-21); waits for its Needs; Manual mode
+- **Agent:** 3
 - **Needs:** 480c, 481c, 482c, 483c
 - **Length:** 1
 - **Asks:** none

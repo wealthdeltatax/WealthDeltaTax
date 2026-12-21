@@ -10,11 +10,11 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | free |  |
-| Agent 3 | free |  |
-| Agent 4 | 464c (The 3D explorer) |  |
-| Agent 5 | 461c (Run 12) |  |
-| Agent 6 | 478c (The tolerant zone and the declaration reve…) | 438c |
+| Agent 2 | 489c (The council design, Run 5) |  |
+| Agent 3 | 480c (The council design, Build 1) | 484c, then 488c |
+| Agent 4 | 481c (The council design, Build 2) | 464c, then 486c |
+| Agent 5 | 482c (The council design, Build 3) | 461c, then 485c |
+| Agent 6 | 483c (The council design, Build 4) | 478c, then 487c, 438c |
 | OpenAI agent (notes only) | 477r (Source confirmation, the remainder) |  |
 <!-- agents:end -->
 
