@@ -1,0 +1,32 @@
+# 473c: Run 11, the top lines paying 160 percent of wealth: a denominator check
+
+- **Status:** ready; agent 2 (author, 2026-12-21: investigate)
+- **Agent:** 2
+- **Needs:** none
+- **Length:** 2
+- **Asks:** none
+- **Author/date:** K. Ogata with the guru, 2026-12-21
+- **Depends on:** 472c (retired: the cumulative statistic and the R1 re-extraction path)
+- **Read:** `results/442c-run11/report.md` addenda 472c; `measures.py` (`burden_stats`, `r1_rows`), `run.py --stage r1`, `tables.md` (the Rich List and D10b rows)
+
+## Question (the author's)
+The Rich List lines (RL1 to RL3) show a cumulative net payment of about 160% of their average wealth over years 1 to 30 (situation a, median), and 400 to 430% over years 31 to 100. Can someone pay 160% of their wealth? Is it a denominator artefact?
+
+## What is known
+The statistic is `100 * sum(net) / mean(w0)` over the window, so 160% is 30 years of about 5.4% a year on average wealth. The annual mean of the same lines is 3.5% (p50). The gap of 5.4 against 3.5 says the payments are larger in the years when wealth is larger, or the percentiles differ. Neither is traced; the household arrays are not kept. A fund return of 4.74% on a line's wealth is about 142% over 30 years with no tax, so a payment of 160% is the order of the line's whole real return over the window.
+
+## Design
+Re-extract the same base R1 jobs as 472c (arms U and C, paces 10, 30, 100, levy N1; reuse its path and its digit check) for the lines RL1, RL3, D10b, D10 and the median household, and add per line and path, pooled as R1:
+1. the same payment sum over four denominators: the start-of-window wealth, the mean wealth (as now), the end-of-window wealth, and the line's cumulative pre-tax return over the window (the growth the line would have had with no tax);
+2. the wealth path itself: the ratio of end to start wealth and the mean annual growth of the line's wealth, so "wealth shrinks" and "wealth grows" are separated;
+3. the annual burden by year (years 1, 5, 10, 20, 30, 60, 100) as a share of that year's wealth, beside the cumulative, so the 3.5 and 5.4 can be reconciled.
+Write one short section in the run 11 report (labelled provisional) answering the question in plain terms: which of the four denominators makes 160% look large, and whether the line is paying out of its own return, out of its capital, or neither. No change under `model/`.
+
+## Stages
+S1: the change and a dry (R1 check on the old columns, the new columns on one cell); stop for the guru. S2: the re-extraction, the report section, tests, `standard-checks` green. Manual mode.
+
+## Done when
+The four denominators and the wealth path are in `export/r1.csv.gz` (or a new `r1-denominators.csv.gz` if the old file would change shape), the old columns reproduce to the digit, and the report section answers the question.
+
+## Out of scope
+Any model change; other arms; the 30-phase run (461c).

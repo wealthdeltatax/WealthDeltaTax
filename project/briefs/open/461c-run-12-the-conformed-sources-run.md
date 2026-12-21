@@ -28,3 +28,6 @@ The change list from 454r alone is one code-read input: `I-T1d` (19.4 to about 1
 - Every cell id carries explicit `R` (fund return) and `nph` (death-calendar phases), base cells included (run 11's base cells carry neither).
 - The series carries `six_complete_cum` and `nine_complete_cum` (share of paths complete by year, stored as `breach_cumulative` is).
 - `block_share` on every arm and pace the charts need, not only U, C, CHK_pay at paces 10, 30, 100, if the cost is small (the 442c cost was about two thirds extra per cell; decide against the budget).
+
+## 30 death-calendar phases (author, 2026-12-21)
+The author adopted 30 phases: run 12's base cells run at `N_PHASE = 30` (deaths in every year, no calendar lock). Set it in the run configuration of this brief; the code default (10) changes only at the 438c freeze, by a labelled switch, not silently. Keep beside the base, at the reference cells only (arm C, 4.74, paces 10, 30, 100, both situations): the same cells at 10 and 15 phases, as labelled sensitivity, so the move from run 11's base is shown cell by cell. Cost about 7.5 GB a run (two workers on a 15 GB runner); read the first stage's time before dispatching the rest. Report the 3.5 breach and the n2 synchronised window arm at 30 phases against run 11's 15-phase figures (the question of the 2-year lock).
