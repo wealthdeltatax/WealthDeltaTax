@@ -272,3 +272,17 @@ def test_denominator_stats_hand_numbers_the_split_the_lifetime_and_the_structura
     assert np.allclose(d['life1_own_death_wealth_m31_100'][L], 100.0 * own_life / w0[59, 0, 0])   # block 1: deaths 30 and 60, years 31 to 60
     assert np.isnan(d['life1_own_death_wealth_m1_30']).all()                                      # fewer than one complete lifetime in years 1 to 30: missing, for every line
     assert np.isnan(M._cr(np.array([1.0]), np.array([0.0]))[0]) and M.is_denominator_stat('cum_own_end_m1_30') and not M.is_denominator_stat('net_wealth_y30') and not M.is_denominator_stat('net_cumulative_wealth_m1_30')
+
+
+def test_the_denominators_export_matches_its_manifest_and_adds_no_r1_statistic():
+    """473c: the file is the one the manifest names (rows, bytes, sha256), its statistics are the manifest's, none is one of r1.csv.gz's, and the death part's final-period assessment is zero in every printed row of the named lines."""
+    import hashlib
+    man = json.load(open(HERE / 'export' / 'manifest.json'))['r1_denominators']
+    raw = (HERE / 'export' / 'r1-denominators.csv.gz').read_bytes()
+    assert len(raw) == man['bytes'] and hashlib.sha256(raw).hexdigest() == man['sha256']
+    rows = list(csv.DictReader(gzip.open(HERE / 'export' / 'r1-denominators.csv.gz', 'rt')))
+    r1 = {r['stat'] for r in csv.DictReader(gzip.open(HERE / 'export' / 'r1.csv.gz', 'rt'))}
+    assert len(rows) == man['rows'] == 73440 and sorted({r['stat'] for r in rows}) == man['statistics'] and not ({r['stat'] for r in rows} & r1)
+    assert all(M.is_denominator_stat(r['stat']) for r in rows)
+    assert all(float(r['p50']) == 0.0 and float(r['p90']) == 0.0 for r in rows if r['stat'].startswith('cum_assess_mean') and r['filter'] == 'all_paths' and r['group'].startswith('line RL'))
+    assert all(r['p50'] in ('nan', '') for r in rows if r['stat'].startswith('life1_') and r['stat'].endswith('_m1_30'))
