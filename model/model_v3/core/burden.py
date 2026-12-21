@@ -43,6 +43,7 @@ SCOPES = ('six', 'nine')               # 354c: the lever `incidence_scope`
 CUT_INCOME, CUT_LIQUID = (5, 10, 20), (25, 50, 100)
 REF_DECILE = {'p25': 'D3', 'p50': 'D5', 'p75': 'D8', 'p90': 'D9'}          # a reference worker at that income percentile sits in that decile
 DEATH = ('tax_death_C', 'tax_death', 'tax_heir', 'death_B', 'death_D')
+ASSESS = ('tax_death_C', 'tax_death')          # 473c: the part of `death` that is a fresh assessment at the death price; `tax_heir` is the heir's; the rest (death_B, death_D, terminal) is settlement
 IDS = {'disc': ('I-D11a', 'I-D11b', 'I-D11c'), 'worker': 'I-T1d', 'wrap': 'I-T6m',
        'today': {'D10': ('I-M6i', 'I-M6b'), 'D8_9': ('I-M6h', 'I-M6c'), 'D6_7': ('I-M6h', 'I-M6d'), 'D4_5': ('I-M6h', 'I-M6d')},
        'real': {'overall': ('I-M6h', 'I-M6a'), 'D10': ('I-M6i', 'I-M6b'), 'D8_9': ('I-M6h', 'I-M6c'), 'D6_7': ('I-M6h', 'I-M6d'), 'D4_5': ('I-M6h', 'I-M6d')},
@@ -99,7 +100,7 @@ def line_flows(base, rate_fn, g, gdp_g, c, G=G, n_phase=6, index='gdp_pc', route
     ix = yy if index == 'gdp_pc' else np.ones_like(yy)
     V0 = {r: np.tile(v, P) for r, v in (routes or base.V0).items()}
     has_cv = (lam_C > 0.0 or death_verify) and 'C' in V0 and np.any(V0['C'] > 0.0)
-    net, w0, dl, dth = (np.zeros((T, L * n_phase, P)) for _ in range(4))
+    net, w0, dl, dth, dhe, das = (np.zeros((T, L * n_phase, P)) for _ in range(6))
     tl = lambda x: x.reshape(P, L).T
     for i in range(n_phase):
         ph, sl = int(np.ceil((i + 1) * G / n_phase)), slice(i * L, (i + 1) * L)
@@ -107,23 +108,26 @@ def line_flows(base, rate_fn, g, gdp_g, c, G=G, n_phase=6, index='gdp_pc', route
         for t in range(1, T + 1):
             il, gt = np.repeat(ix[t - 1], L), np.repeat(g[t - 1], L)
             w0[t - 1, sl] = tl(book.family_true() if hook is None or not hook.household else hook.total(book))      # M2's base is total wealth in both arms (138c)
-            tax, dd, dx = np.zeros(n), np.zeros(n), np.zeros(n)
+            tax, dd, dx, hx, ax = np.zeros(n), np.zeros(n), np.zeros(n), np.zeros(n), np.zeros(n)
             for kind, fl in K.step_year(book, rate_fn, il, gt, c, 1.0, 1.0, lam_C, lam_D, False, hook, t):
                 if kind == 'tax':
                     tax, dd = tax + _val(fl, n), dd + fl.delta
             if t < T and t >= ph and (t - ph) % G == 0:
                 for kind, fl in K.step_death(book, rate_fn, il, death_verify):
                     dx = dx + _val(fl, n) if kind in DEATH else dx
+                    hx = hx + _val(fl, n) if kind == 'tax_heir' else hx
+                    ax = ax + _val(fl, n) if kind in ASSESS else ax
             if t == T and hook is not None and hook.household:      # the household arm settles Route D and B at the horizon in its last year, as revenue.run_lines does (123c); a death-like flow
                 for _, fl in K.settle_terminal(book):
                     dx = dx + _val(fl, n)
                 hook.reconcile(book)
-            net[t - 1, sl], dl[t - 1, sl], dth[t - 1, sl] = tl(tax + dx), tl(dd), tl(dx)
-    return _flows(base, ix, n_phase, net, w0, dl, dth)
+            net[t - 1, sl], dl[t - 1, sl], dth[t - 1, sl], dhe[t - 1, sl], das[t - 1, sl] = tl(tax + dx), tl(dd), tl(dx), tl(hx), tl(ax)
+    return _flows(base, ix, n_phase, net, w0, dl, dth, dhe, das)
 
 
-def _flows(base, ix, n_phase, net, w0, dl, dth):
-    return {'net': net, 'w0': w0, 'delta': dl, 'death': dth, 'wt': np.tile(base.weights / n_phase, n_phase), 'band': base.band * n_phase,
+def _flows(base, ix, n_phase, net, w0, dl, dth, dhe=None, das=None):
+    """`heir` and `assess` (473c) split `death`: the heir's assessment of the receipt and the fresh assessment at the death price; `death` less both is the settlement of the deferred balances (and the terminal one). Present when the walk kept them."""
+    return {**({} if dhe is None else {'heir': dhe, 'assess': das}), 'net': net, 'w0': w0, 'delta': dl, 'death': dth, 'wt': np.tile(base.weights / n_phase, n_phase), 'band': base.band * n_phase,
             'payer0': np.tile(base.wealth >= base.w_min, n_phase), 'idx': ix, 'adults_k': base.adults_k.sum(), 'w_min': base.w_min,
             'income': np.tile(base.income, n_phase), 'liq_share': np.tile(base.liquid / base.wealth, n_phase)}
 
@@ -133,28 +137,32 @@ class Tap:
     def __init__(self, base, gdp_g, L, P, n_phase=6, index='gdp_pc', weights=None):
         yy = np.cumprod(1.0 + np.asarray(gdp_g, float), axis=0)
         self.base, self.ix, self.L, self.P, self.k, self.n = base, yy if index == 'gdp_pc' else np.ones_like(yy), L, P, n_phase, P * L
-        self.net, self.w0, self.dl, self.dth = (np.zeros((len(yy), L * n_phase, P)) for _ in range(4))
+        self.net, self.w0, self.dl, self.dth, self.dhe, self.das = (np.zeros((len(yy), L * n_phase, P)) for _ in range(6))
         self.wt = weights                                                                   # 428c: (blocks, L) when declaration types are blocks too (n_phase then counts blocks)
-        self.dd, self.dx = np.zeros(self.n), np.zeros(self.n)
+        self.dd, self.dx, self.hx, self.ax = np.zeros(self.n), np.zeros(self.n), np.zeros(self.n), np.zeros(self.n)
 
     def batched(self):
         """200c: the walk carries every phase at once; the per-line records are n_phase * P * L long and `year(None, ...)` files them all."""
         self.n, self.bt = self.n * self.k, True
-        self.dd, self.dx = np.zeros(self.n), np.zeros(self.n)
+        self.dd, self.dx, self.hx, self.ax = np.zeros(self.n), np.zeros(self.n), np.zeros(self.n), np.zeros(self.n)
 
     def add(self, kind, fl, s=None):
-        if s is not None:
-            if kind in DEATH or kind.startswith('terminal'): self.dx[s] = self.dx[s] + _val(fl, s.stop - s.start)
-        elif kind == 'tax': self.dd = self.dd + fl.delta
-        elif kind in DEATH or kind.startswith('terminal'): self.dx = self.dx + _val(fl, self.n)
+        if kind == 'tax' and s is None: self.dd = self.dd + fl.delta
+        elif kind in DEATH or kind.startswith('terminal'):
+            sl = slice(None) if s is None else s
+            v = _val(fl, self.n if s is None else s.stop - s.start)
+            self.dx[sl] = self.dx[sl] + v
+            if kind == 'tax_heir': self.hx[sl] = self.hx[sl] + v
+            elif kind in ASSESS: self.ax[sl] = self.ax[sl] + v
 
     def year(self, i, t, w0, tax):
         sl, tl = (slice(None), (lambda x: x.reshape(self.k, self.P, self.L).transpose(0, 2, 1).reshape(self.k * self.L, self.P))) if i is None else (slice(i * self.L, (i + 1) * self.L), (lambda x: x.reshape(self.P, self.L).T))
         self.w0[t - 1, sl], self.net[t - 1, sl], self.dl[t - 1, sl], self.dth[t - 1, sl] = tl(w0), tl(tax + self.dx), tl(self.dd), tl(self.dx)
-        self.dd, self.dx = np.zeros(self.n), np.zeros(self.n)
+        self.dhe[t - 1, sl], self.das[t - 1, sl] = tl(self.hx), tl(self.ax)
+        self.dd, self.dx, self.hx, self.ax = np.zeros(self.n), np.zeros(self.n), np.zeros(self.n), np.zeros(self.n)
 
     def flows(self):
-        f = _flows(self.base, self.ix, self.k, self.net, self.w0, self.dl, self.dth)
+        f = _flows(self.base, self.ix, self.k, self.net, self.w0, self.dl, self.dth, self.dhe, self.das)
         return f if self.wt is None else {**f, 'wt': self.wt.ravel()}
 
 

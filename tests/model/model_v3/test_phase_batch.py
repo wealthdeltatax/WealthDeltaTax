@@ -59,3 +59,25 @@ def test_the_switch_default_follows_the_path_count(monkeypatch):
         except StopIteration:
             pass
         assert bool(called) is want, (env, P)
+
+
+def test_the_death_part_is_split_into_the_heirs_tax_the_assessment_at_death_and_the_settlement():
+    """473c: `heir` and `assess` are kept apart from `death` (which is unchanged): they fall only in death years, the heir's tax is paid, and what is left of `death` (the settlement of the deferred balances) is not nothing."""
+    years, G, n_phase, P = 40, 12, 5, 3
+    _, f, _ = walk(False, years, G, n_phase, P, 0.0474)
+    L = 14
+    assert f['heir'].shape == f['assess'].shape == f['death'].shape
+    for b in range(n_phase):
+        ph = int(np.ceil((b + 1) * G / n_phase))
+        dy = [y for y in range(ph, years, G)]
+        off = np.ones(years, bool)
+        off[[y - 1 for y in dy]] = False
+        blk = slice(b * L, (b + 1) * L)
+        for k in ('heir', 'assess', 'death'):
+            m = off.copy()
+            if k == 'death':
+                m[-1] = False                                                                    # the horizon's terminal settlement is in `death`, not in the heir's tax or the assessment
+            assert np.all(f[k][m][:, blk] == 0.0), (k, b)
+    assert np.abs(f['death'][-1]).sum() > 0.0 and f['heir'][-1].sum() == 0.0 and f['assess'][-1].sum() == 0.0
+    assert f['heir'].sum() > 0.0
+    assert np.abs(f['death'] - f['heir'] - f['assess']).sum() > 0.0

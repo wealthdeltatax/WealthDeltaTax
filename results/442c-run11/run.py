@@ -196,6 +196,10 @@ def setup_run10():
             meta = dict(arm=EX['job']['arm'], sit=EX['job']['sit'], x=EX['job']['x'], seed=EX['job']['seed'], ret=EX['job'].get('R') or MEAN)
             if EX['job'].get('R') is None and not EX['job'].get('nph'):                 # R1 on the base cells only (not the return and calendar arms)
                 labels = list(raw.base.labels)
+                if 'heir' in fl:                                                         # 473c: the denominators and the split of the death part (the walk keeps the heir's tax and the assessment at death apart)
+                    nb = len(fl['band']) // len(labels)
+                    st.update(M.denominator_stats(fl['net'], fl['death'], fl['heir'], fl['assess'], fl['w0'], nb))
+                    EX['death_year_breaks'] = M.death_years_ok(fl['death'], nb)
                 EX['r1'] = M.r1_rows(st, fl['wt'], np.asarray(fl['band']), kept, meta, line=np.array([labels[i % len(labels)] for i in range(len(fl['band']))]))
         return res
 
@@ -235,6 +239,8 @@ def work(item):
         row, arrays = R.run_job(j)
         row['job'] = i
         row.update(EX.get('r3', {}))
+        if 'death_year_breaks' in EX:
+            row['death_year_breaks'] = EX['death_year_breaks']
         arrays.update(EX.get('r3_arrays', {}))
         if 'cf_ok' in EX:
             row['kept_pct'] = 100.0 * float(EX.get('kept', np.zeros(1, bool)).mean()) if 'kept' in EX else ''
@@ -337,13 +343,15 @@ def main():
         w = csv.DictWriter(fh, fieldnames=cols)
         w.writeheader()
         w.writerows(rows)
-    if r1:
-        rc = list(r1[0].keys())
-        with open(OUT / 'r1.csv', 'w', newline='') as fh:
-            w = csv.DictWriter(fh, fieldnames=rc)
-            w.writeheader()
-            w.writerows(r1)
-    meta = dict(brief='442c', stage=st, part=A_.part, parts=A_.parts, jobs=len(items), failed=len(bad), smoke=SMOKE, dry=A_.dry, wall_s=round(time.time() - t0), r1_rows=len(r1))
+    r1d = [r for r in r1 if M.is_denominator_stat(r['stat'])]                        # 473c: the denominator statistics go to their own file; r1.csv keeps R1's and 472c's
+    r1 = [r for r in r1 if not M.is_denominator_stat(r['stat'])]
+    for fname, rs in (('r1.csv', r1), ('r1-denominators.csv', r1d)):
+        if rs:
+            with open(OUT / fname, 'w', newline='') as fh:
+                w = csv.DictWriter(fh, fieldnames=list(rs[0].keys()))
+                w.writeheader()
+                w.writerows(rs)
+    meta = dict(brief='442c', stage=st, part=A_.part, parts=A_.parts, jobs=len(items), failed=len(bad), smoke=SMOKE, dry=A_.dry, wall_s=round(time.time() - t0), r1_rows=len(r1), r1d_rows=len(r1d), death_year_breaks=sum(int(r.get('death_year_breaks') or 0) for r in rows))
     if kind == 'run10':
         meta.update(horizon=RUN['R'].H, mean_return=MEAN, seconds_by_arm={a: round(sum(r['seconds'] for r in rows if r['arm'] == a) / max(1, sum(1 for r in rows if r['arm'] == a)), 1) for a in sorted({r['arm'] for r in rows})})
         if st in ('digit', 'base', 'p2') and not A_.dry and not SMOKE:
