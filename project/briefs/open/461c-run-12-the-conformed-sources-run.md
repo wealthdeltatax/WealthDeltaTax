@@ -2,11 +2,11 @@
 
 - **Status:** hold; agent 5 after 460r and 451c (author, 2026-12-20); Manual mode
 - **Agent:** 5
-- **Needs:** 451c
+- **Needs:** 451c, 473c, 476r
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-20
-- **Depends on:** 442c (run 11: the design and driver this repeats); 454r to 460r (the source rulings); 417c and 418c (audit findings, if they are done)
+- **Depends on:** 442c (run 11: the design and driver this repeats); 454r to 460r (the source rulings); 417c and 418c (audit findings, if they are done); 473c (the burden pair and denominators it reuses); 476r (the H3f split: the register run 12 pins); 478c S3 and 475c read this run
 - **Read:** `results/442c-run11/` (run 11's report and export); the 460r report (which inputs changed); `research/source-check/ledger.csv`
 
 ## Goal
@@ -46,3 +46,15 @@ Common rules: every figure computed per path first, then pooled (P10, P50, P90 a
 - **R10, dependence on assumptions:** (a) realised over legislated receipts (the base erosion in one number; `kept_pct` is a start, say what it is); (b) the council action count: the number of rate changes per path and their mean size; (c) a sensitivity ranking of the headline outcomes by lever over the reference cells (variance share per lever), to feed `project/parked-levers.md`. (c) is analysis on the cells already run, not a new extraction.
 - **R11, standing checks:** an identity residual (M1a + M1b + M1c - M1d = M1, the stock-flow of S and L) on every cell, a zero-denominator flag on every ratio, and a one-line unit label (share of annual receipts, of total funding, of D, of GDP) on every column.
 These R7 to R11 and R6 are also the unreactive baselines that run 13 (475c) differences its responses against; the agent keeps the file layout stable (one tidy table per group, keyed by cell id).
+
+## Dependencies rechecked against the new work (guru, 2026-12-21 14:10)
+- **451c (hold, the author's):** run 11's driver imports `results/run10/run.py`, a path 451c renames, so run 12 must not start while the rename is pending or in flight. Either 451c goes first (mechanical, one PR) or run 12 goes first and 451c follows; never both open. Recommendation: release 451c to the first free agent now. Needs kept.
+- **473c:** the pair and denominators extraction (R1) is reused by R7 to R11; merge it first. Needs added.
+- **476r:** the H3f split changes `inputs.json`; run 12 pins the register as merged at its start, so 476r merges first. Needs added. 457r (the author's files) and 477r (T5d) do not block: run 12 is conformed to the register at its start and says which rows stay open.
+- **463c (merged):** the charts need no change; run 12's export fills `R`, `nph`, `six_complete_cum` and `nine_complete_cum`. **464c:** see R12a below.
+- **Not a Need:** 417c (hold), 478c (S1 can run now; its S3 reads this run), 475c (reads this run).
+
+## R12: more for run 12 (author, 2026-12-21)
+- **R12a, typed columns:** `export.py` carries every key of the cell id as a typed column in the cells table and the manifest (`W`, `z`, `req`, `coupled`, `rows`, `p2_f`, `p2_year`, the lever G varies, `R`, `nph`, the council lag), so a point is one row for every arm (464c finding 1). The manifest types each outcome column (kind and unit).
+- **R12b, the declaration haircut arm (for the tolerant zone, 478c):** the receipts haircut factor of 428c ruling 8 (0, 5, 10, 15, 20% of the WDT's receipts), fed through the same revenue path 428c used, on arm C at 4.74, 30 phases, both situations, all 10 paces, 3 seeds (240 cell-seeds), with 3.5 and 5.5 beside if the plan allows (720). It reports the nine's completion, the breach (any year and by year 100) and the fund against the 0% haircut, per cell, so the viable area can be drawn with the distortion inside it. The tolerant zone itself (the alpha curves) is 478c S2, not a cell arm.
+- **R12c, plan first:** before any dispatch run `--plan` and report the cell-seeds, the runner-hours and the memory of the 30-phase base, the 10 and 15 phase sensitivity, R6 to R11 and R12b, against run 11's 45 runner-hours; the guru and the author decide what to trim. Expect well over run 11's cost.
