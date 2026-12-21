@@ -23,7 +23,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('scenario'); ap.add_argument('--out', required=True); ap.add_argument('--paths', type=int, default=0); ap.add_argument('--horizon', type=int, default=0)
     a = ap.parse_args(); sc = tomllib.loads(Path(a.scenario).read_text()); jb = sc['job']
     out = Path(a.out); (out / 'frag').mkdir(parents=True, exist_ok=True)
-    argv = ['--stage', 'ph10', '--out', str(out), '--series', '1'] + (['--paths', str(a.paths)] if a.paths else []) + (['--horizon', str(a.horizon)] if a.horizon else [])
+    argv = ['--stage', 'ph10', '--confirm-full', '442c', '--out', str(out), '--series', '1'] + (['--paths', str(a.paths)] if a.paths else []) + (['--horizon', str(a.horizon)] if a.horizon else [])
     sys.path.insert(0, str(RUN11)); saved = sys.argv; sys.argv = ['x'] + argv
     try:
         spec = importlib.util.spec_from_file_location('run11', RUN11 / 'run.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
