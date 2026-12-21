@@ -24,3 +24,20 @@ Two readings that apply throughout:
 | 14 | Retiring taxes creates a beneficiary block that would face reinstated taxes on dismantling; goal and arithmetic | M16 and M16b in `core/support.py:264-291`: per income decile, saving from retired taxes less WDT paid; `test_beneficiary_block.py`; `bloc`, `half`, `maj50` are fan metrics (`out/final_run.py:22`). Dismantling is not an event; a negative council step could reinstate pro rata. Not read in my rough run. | partly |
 
 Checks run for S2: default rough run (ran, 13 s, `status: provisional`); kernel calls for claims 2, 3, 4, 8 as quoted. Not run: any household-arm check of claims 4, 5, 14; the full suites (they run on Actions).
+
+## S3: what the code does that no claim covers
+
+Effects are from the same default rough run (20 paths, seed 20261118, `S_central`, horizon `transition` unless named) or from a one-line kernel call; "not measured" means I did not run it.
+
+| # | Behaviour (default) | Where | Effect on a headline number |
+|---|---|---|---|
+| U1 | **A constant corporate levy goes into the fund every year**, 2.82% of GDP (I-D7a). The lever `corporate_levy` has no off value (`constant`, `credited`, `tranche`). The statement has only the WDT feeding the fund. | `core/levy.py:6,32`; `levers.json:15` | O1b = 2.82% of GDP in every cell. O1a, the individual WDT net of refunds: 2.82 (`S_central`) and 2.25 (`S_low`). The levy is half or more of the gross fund income. |
+| U2 | **No tax and no refund below a threshold** W_min (0.5 x median house price per adult, axes 0.25/0.5/1.0), and the rate jumps from 0 to 4% at it. A household below the line pays nothing and is never refunded. | `core/schedule.py:38-51`; `levers.json` `axes` | tau(0.10) = 0.0000, tau(0.15) = 0.0400 (£m). OB1 / B1a, payers, `S_low` transition: 62.1, 50.0 and 26.7 at the 0.25, 0.5 and 1.0 thresholds. |
+| U3 | **Yearly verification of Route C (5%) and corrective auction of Route D (5%)**, central values of two judgement rows with no UK data (I-D14a, I-D14b). | `runner/runner.py:274`; `inputs.json` I-D14a/b | Decides whether understating loses (S2 claim 8): final wealth 14.03 honest vs 10.57 at alpha 0.1 with 5%; 14.23 vs 32.30 with none. |
+| U4 | **Route mix fixed at 50/25/8/17% (A/B/C/D)**, a judgement row (I-D13a to d, "no UK data"). | `inputs.md` I-D13 | Sets how much of the base can ever be misdeclared (C and D only, 25%). Not measured. |
+| U5 | **Death every 30 years: the heir is taxed on the receipt as a change from zero; the refund envelope resets; Route D is auctioned at death; Route C is not verified at death in a run.** The statement is silent on death. | `kernel.py:545-574`; `design.md:20,90-102` | O2 (burden in life) = 1.01% of wealth a year, O2d (including settlement at death) = 19.36, overall band, `S_central` transition. I did not decompose the gap. |
+| U6 | **Reserves before any cut:** S at 3 x annual refunds and L at its target must both be full before any tax is retired; a running cost is charged (`fund_cost: own`). | `replacement.py:9`; `waterfall.py:217-225`; `levers.json` | OP1 reserve fill years, mean 6.7 (`S_low`), 6.8 (`S_central`), 7.3 (`S_high`), p90 8. Corporation tax retires at mean year 22.6 (p10 0, p90 58.4), the other five at about 8 to 10 (OP5, `S_low`). |
+| U7 | **Pension is inside the base, with a lien on gains** (`pension_gain_lien: on`). | `levers.json:111` | Switched off in a second rough run: O1a 2.824 and O2 1.014, identical to the default to three places. No effect at this size; I do not know whether the lever binds on these 20 paths. |
+| U8 | **Wealth thresholds and rate are indexed to GDP per head** (`index='gdp_pc'`). | `revenue.py:263` | Not measured. |
+| U9 | **Incidence of retired taxes is proportional across income deciles, and wealth and income are independent** (M16: every income decile holds the same share of payers). This sets who counts in the beneficiary bloc. | `metrics.md` M16; `core/support.py:264-291` | Not measured. |
+| U10 | **Windows add a deferral charge and a levy** (off). See S2 claim 5. | `core/window.py` | Not run (off). |
