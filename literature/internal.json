@@ -686,7 +686,7 @@
       "outbound_ext_citation_ids": [
         "BastaniWaldenstrom2020__POL",
         "DomarMusgrave1944__POL",
-        "Gangl2015b__POL",
+        "Gangl2015a__POL",
         "Kirchler2007__POL",
         "KlevenEtAl2024__POL",
         "North1990__POL",
@@ -1909,8 +1909,8 @@
       "notes": null
     },
     {
-      "id": "Gangl2015b__POL",
-      "ref_id": "Gangl2015b",
+      "id": "Gangl2015a__POL",
+      "ref_id": "Gangl2015a",
       "paper_id": "POL",
       "relationship": "in_text",
       "sections": [
@@ -4957,20 +4957,19 @@
     {
       "id": "flag_10",
       "number": 10,
-      "status": "open_author_decision",
+      "status": "resolved",
       "affects_papers": [
         "BEHAV",
         "PHASE1",
         "POL"
       ],
       "affects_refs": [
-        "Gangl2015a",
-        "Gangl2015b"
+        "Gangl2015a"
       ],
       "type": "disambiguation",
       "description": "Two papers by Gangl, Hofmann & Kirchler (2015) are in the database: 2015a (New Ideas in Psychology, cited in BEHAV/PHASE1/LR.A/LR.B) and 2015b (Journal of Business Ethics, cited in POL). Both use \"Gangl et al., 2015\" in prose without disambiguating suffix. Author cannot confirm which paper is intended in which context without access to the original source material for 2015b (JoBS metadata unverified). Deferred until 2015b can be confirmed via Springer/CrossRef.",
-      "action_required": "Verify Gangl2015b via Springer JoBS or CrossRef. Once confirmed: (a) check prose citations in BEHAV/PHASE1/POL body to assign correct 2015a or 2015b key; (b) update @-cite keys in those papers.",
-      "resolved_date": null
+      "resolution": "Author ruling 454r, applied 460r: Gangl2015b is merged into Gangl2015a (the sentence says taxpayers, not corporations).", "action_required": "Verify Gangl2015b via Springer JoBS or CrossRef. Once confirmed: (a) check prose citations in BEHAV/PHASE1/POL body to assign correct 2015a or 2015b key; (b) update @-cite keys in those papers.",
+      "resolved_date": "261220"
     },
     {
       "id": "flag_23",

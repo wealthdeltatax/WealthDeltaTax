@@ -37,10 +37,15 @@ for p in I["internal_papers"]:                      # papers whose title is not 
         for fn in files:
             if k.lower() in fn.lower() or (k == "FAL" and "Falsification" in fn):
                 tmap.setdefault(k, []).append(fn)
+# 460r mapping fix: FAL and GOVA are not in internal_papers, but their legacy texts exist (the 48 checker-limit rows of 462r)
+for k, fn in (("FAL", "22_Falsification_Hypotheses.md"), ("GOVA", "7a_WDT_Constitutional_Governance_Intellectual_Appendix.md")):
+    if fn in files:
+        tmap.setdefault(k, [fn])
+ONLY = set(sys.argv[1:])                            # optional ledger ids: check only these rows (460r)
 rows = list(csv.DictReader(open(OUT / "ledger.csv")))
 res = collections.Counter()
 for r in rows:
-    if r["type"] != "paper-citation":
+    if r["type"] != "paper-citation" or (ONLY and r["id"] not in ONLY):
         continue
     paper = r["claim"].split()[1].replace(".", "")
     ref = r["source_id"]

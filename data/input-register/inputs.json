@@ -1197,7 +1197,7 @@
   {
    "central": 15,
    "coverage": "UK, annual",
-   "high": 15,
+   "high": 16,
    "id": "I-M5m",
    "input": "Green Party proposal, claimed revenue (M5)",
    "judgement": false,
@@ -1481,8 +1481,7 @@
    "nulls": {},
    "sources": [
     "S31",
-    "S30",
-    "S33"
+    "S30"
    ],
    "unit": "£bn per year, 2029-30"
   },
@@ -1601,9 +1600,9 @@
    "unit": "ratio"
   },
   {
-   "central": 100.4,
+   "central": 101.5,
    "coverage": "UK, one year",
-   "high": 101.1,
+   "high": 101.5,
    "id": "I-D7d",
    "input": "Corporation tax receipts, 2025-26 (cross-check on I-D7b)",
    "judgement": false,
@@ -2343,7 +2342,7 @@
    "id": "I-W1a",
    "input": "Gap in the average return to net worth between the 90th and 10th percentile of net worth (014g 1; OH1a gradient)",
    "judgement": false,
-   "low": 10,
+   "low": 11,
    "nulls": {},
    "sources": [
     "SW1"
@@ -2605,11 +2604,11 @@
   {
    "central": 16.5,
    "coverage": "UK adults 20+, 2016-18, including DC and funded DB pensions; unfunded DB excluded (including it lowers the top 1% by about 1 point)",
-   "high": 23.0,
+   "high": 18.0,
    "id": "I-W5c",
    "input": "Top 1% share of adult net personal wealth, the nearest published per-adult figure, 2016-18 (014g 3)",
    "judgement": false,
-   "low": 14.4,
+   "low": 16.5,
    "nulls": {},
    "sources": [
     "SW5",
@@ -3037,7 +3036,7 @@
    "unit": "£ a year"
   },
   {
-   "central": 19.4,
+   "central": 19.66,
    "coverage": "UK single employee, no other income",
    "high": 19.7,
    "id": "I-T1d",

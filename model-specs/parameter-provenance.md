@@ -322,7 +322,6 @@ Codes used by the rows below. Citation, date and licence as the register records
 | S30 | Institute for Fiscal Studies, Options for tax increases, Green Budget 2025 (Oct 2025), pp. 5, 19-20, 25, 29 (first 100,000 characters read) <https://ifs.org.uk/sites/default/files/2025-10/Options_for_tax_increases_IFS_Green_Biudget_2025_0.pdf> | - | Cite only; licence not seen |
 | S31 | Resolution Foundation, Revenue and Reform: what tax changes could raise money (Sept 2024), pp. 5, 19-25 <https://www.resolutionfoundation.org/app/uploads/2024/09/Revenue-and-Reform.pdf> | - | Licence not checked; cite only |
 | S32 | Advani, Hughson, Summers, submission to the OTS Capital Gains Tax Review, 10 Aug 2020, Recommendations 39 and 41, paras 12-36 <https://arunadvani.com/papers/AdvaniHughsonSummers2020_CapitalGainsTaxReviewSubmission.pdf> | - | Cite only |
-| S33 | IFS, Capital gains tax reform, slides, Oct 2024 (no page numbers; no per-option revenue) <https://ifs.org.uk/sites/default/files/2024-10/Capital-gains-tax-reform.pdf> | - | Cite only |
 | S34 | Evelyn Partners press release, "Capital gains tax liabilities soar by 89% ... in 2024/25", citing HMRC (27 Aug 2026 release): liabilities £24.2bn, gains £127.3bn, 584,000 payers; corroborated by Professional Adviser, 27 Aug 2026. HMRC page not on the fetch al… <https://www.evelyn.com/press-centre/all-press-releases/capital-gains-tax-liabilities-soar-by-89-to-record-amount-in-202425/> | - | Press summaries; cite only. HMRC data is OGL v3 |
 | S35 | Hollands (Evelyn Partners), Professional Paraplanner, 29 July 2025, citing HMRC 2023-24: liabilities £12.1bn, 378,000 payers, gains £65.9bn <https://professionalparaplanner.co.uk/technicalzone/what-the-latest-cgt-revenue-data-reveals/> | - | Press summary; cite only |
 | S36 | Spear's, "Wealthy investors drive record £24.2bn capital gains tax bill", 27 Aug 2026 <https://spearswms.com/wealth/wealthy-investors-drive-record-24-2bn-capital-gains-tax-bill/> | - | Press summary; cite only |
@@ -332,7 +331,7 @@ Codes used by the rows below. Citation, date and licence as the register records
 | S40 | Neidle, Tax Policy Associates, "What would a land value tax actually do?", 12 July 2026 (modified 20 Sept 2026); first 100,000 of 233,787 characters read. A mirror at progress.org was also read <https://taxpolicy.org.uk/2026/07/12/what-would-a-land-value-tax-actually-do/> | - | Site terms not checked; cite only |
 | S41 | HM Treasury, Green Book Discount Rate Review 2026: HM Treasury response, Box 1.A p. 7, para 2.36 p. 15, para 2.46 p. 17, para 1.5 p. 6 (new Green Book version due October 2026). The Green Book text itself was not on the fetch allowlist <https://assets.publishing.service.gov.uk/media/6ae0b3a97cf9b2248904678e/Green_Book_Discount_Rate_Review_2026_-_HM_Treasury_response.pdf> | - | Crown copyright, OGL v3 |
 | S42 | Green Book Discount Rate Review, Findings and Recommendations, Table 1, paras 7, 8, 55, 60 (the independent review's recommended schedule) <https://assets.publishing.service.gov.uk/media/6a43915e7ac6fd9c6a94abbe/Findings_and_Recommendations_-_Green_Book_Discount_Rate_Review.pdf> | - | Crown copyright, OGL v3 |
-| S43 | BDO press release, "Corporate tax receipts rise 4% to top £100bn in 2025-26", 24 Sept 2026, citing HMRC Corporation Tax Statistics 2026: £100.4bn including £95.1bn mainstream corporation tax. HMRC page not read <https://www.bdo.co.uk/en-gb/news/2026/corporate-tax-receipts-rise-four-percent-to-top-%C2%A3100bn-in-2025-26> | - | Press summary; cite only. HMRC data is OGL v3 at source |
+| S43 | HMRC, Tax receipts and National Insurance contributions for the UK, Business Taxes, Figure 4 commentary: "receipts in 2025 to 2026 are £101.5 billion" (latest bulletin; read through a reader note, 19 Dec 2026). Earlier vintage: BDO press release, 24 Sept 2026… <https://www.gov.uk/government/statistics/hmrc-tax-and-nics-receipts-for-the-uk/hmrc-tax-receipts-and-national-insurance-contributions-for-the-uk-new-annual-bulletin> | - | HMRC data is OGL v3 |
 | SH1 | Civitas (Feb 2025), Balancing taxes and benefits: the net recipience puzzle, Table 4.1, Figures 3.1 to 3.3 (ONS ETB FYE 2023 data), https://www.civitas.org.uk/content/files/Balancing-taxes-and-benefits.pdf | 2026-11-17 | Free to read; cite only |
 | SH2 | ONS, The effects of taxes and benefits on household income, FYE 2024 (released 25 Sep 2025), bulletin and dataset page (correction notices) | 2026-11-17 | Open Government Licence v3.0 |
 | SH4 | ONS, Average household income, UK: FYE 2025 | 2026-11-17 | Open Government Licence v3.0 |
@@ -344,7 +343,7 @@ Codes used by the rows below. Citation, date and licence as the register records
 | SH10 | Jorda, Schularick, Taylor, Macrohistory database Release 6 (held `data/rates/JSTdatasetR6.xlsx`) | - | Free for research with citation |
 | SH11 | ONS, The Effects of Taxes and Benefits on Household Income, UK, 2023/24: reference tables (`etbreferencetablesfye202324final.xlsx`, Tables 2b, 2c, 13 and 16), attached by the author and held in `data/uk-source-workbooks/` | 2026-11-17 | Open Government Licence v3.0 |
 | SN1 | ONS, Household total wealth in Great Britain: April 2020 to March 2022, Table 2.6 (published 24 Jan 2025), held as `data/rates/totalwealthtables.xlsx` | 2026-11-17 | Open Government Licence v3.0 |
-| SN3 | `model-specs/inputs.md` rows I-D4b (W_min £150,000; adult share 54.9%) and I-D4c (household threshold 1.61 times W_min) | 2026-11-17 | repository |
+| SN3 | `model-specs/inputs.md` rows I-D4b (W_min £150,000; adult share 52.4%) and I-D4c (household threshold 1.78 times W_min, 91.5% of wealth; refitted 2026-11-21, brief 107c) | 2026-11-17 | repository |
 | ST1 | Deloitte, UK tax rates and allowances 2026-27, https://taxscape.deloitte.com/taxtables/deloitte-uk-tax-rates-2026-27.pdf | 2026-11-17 | Free to read; cite only |
 | ST2 | gov.uk, Income Tax rates and Personal Allowances, https://www.gov.uk/income-tax-rates | 2026-11-17 | Open Government Licence v3.0 |
 | ST3 | gov.uk, Capital Gains Tax rates and allowances, https://www.gov.uk/capital-gains-tax/rates | 2026-11-17 | Open Government Licence v3.0 |
@@ -454,7 +453,7 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | I-M5j | Same, revenue and payers (M5) | 24 | £bn per year | 24 | 24 | S27 |  | literature |  |  |
 | I-M5k | Green Party proposal, marginal rate (M5) | 1 | % per year | 1 | 2 | S28 |  | literature |  |  |
 | I-M5l | Green Party proposal, thresholds (M5) | 10 | £m of assets | 10 | 1000 | S28 |  | literature |  |  |
-| I-M5m | Green Party proposal, claimed revenue (M5) | 15 | £bn per year | 15 | 15 | S28 |  | literature |  |  |
+| I-M5m | Green Party proposal, claimed revenue (M5) | 15 | £bn per year | 15 | 16 | S28 |  | literature |  |  |
 | I-M5n | Independent yield of a 1% annual wealth tax, before behavioural response (cross-check on… | 10 | £bn per year | 10 | 33 | S30 |  | assumption |  |  |
 | I-M5o | Wealth Tax Commission one-off tax, rate (M5) | 5 | % of wealth, total over five years | 5 | 5 | S29 |  | literature |  |  |
 | I-M5p | Same, threshold (M5) | 500 | £k of net wealth | 500 | 2000 | S29 |  | literature |  |  |
@@ -473,7 +472,7 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | I-M6l | Income tax and NICs, mean effective average tax rate on taxpayers with £3m or more of tax… | 42 | % of taxable income | 37 | 47 | S37 |  | data |  |  |
 | I-M6m | Income tax receipts over total household wealth, all GB households (M6; context) | 2.16 | % of total wealth per year | 2.08 | 2.26 | S1 |  | data |  |  |
 | I-M8a | CGT aligned with income tax, static revenue (M8) | 10 | £bn per year, about 2029-30 | 8 | 12 | S31, S32 |  | literature |  |  |
-| I-M8b | Ending the CGT uplift at death, static revenue (M8) | 2.3 | £bn per year, 2029-30 | 2 | 2.3 | S31, S30, S33 |  | literature |  |  |
+| I-M8b | Ending the CGT uplift at death, static revenue (M8) | 2.3 | £bn per year, 2029-30 | 2 | 2.3 | S31, S30 |  | literature |  |  |
 | I-M8c | CGT reform in full: aligned rates plus no uplift (M8 specification) | 12.3 | £bn per year | 10 | 14.3 | S30, S31, S32 |  | assumption |  |  |
 | I-M8d | Proportional property tax, rate on property value, replacing council tax and stamp duty (… | 0.71 | % of value per year | 0.44 | 0.81 | S39, S38, S40 |  | assumption |  |  |
 | I-M8e | Revenue the property tax and LVT reforms replace: residential council tax plus stamp duty… | 56.7 | £bn per year, about 2025-26 | 45.2 | 56.7 | S40, S39, S30 |  | literature |  |  |
@@ -482,7 +481,7 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | I-D7a | Corporate levy yield, v2 (M1b) | 2.82 | % of GDP | 2.77 | 2.88 |  |  | assumption |  |  |
 | I-D7b | Corporation tax receipts retired by WDT, 2025-26 outturn (M1e) | 3.202 | % of GDP | 3.202 | 3.202 | ST12 | 2026-12-12 | data |  |  |
 | I-D7c | Levy yield as a share of corporation tax retired (M1b against M1e) | 0.881 | ratio | 0.865 | 0.899 |  |  | not evidenced |  |  |
-| I-D7d | Corporation tax receipts, 2025-26 (cross-check on I-D7b) | 100.4 | £bn | 96.6 | 101.1 | S43 |  | literature |  |  |
+| I-D7d | Corporation tax receipts, 2025-26 (cross-check on I-D7b) | 101.5 | £bn | 96.6 | 101.5 | S43 |  | literature |  |  |
 | I-D7e | Market capitalisation of UK-incorporated LSE-listed companies over GDP, start of path (co… | 84.1 | % of GDP | 63.6 | 175.3 |  |  | not evidenced | N14 | Corporate levy |
 | I-D7f | Share of the listed companies' market-cap gain that is held inside the UK household base,… | 30 | share of listed equity | 11.6 | 41.2 |  |  | assumption |  | Corporate levy |
 | I-D7g | Rate on the foreign holders whose beneficial owner is attributed, a final charge on the m… | 15 | % of the market-cap gain | 4 | 70 |  |  | assumption |  | Corporate levy |
@@ -540,7 +539,7 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | I-C1g | Response window `L` of the GDP elasticities: years over which GDP growth is compared with… | 5 | years | 3 | 10 |  |  | assumption |  | prose in 4. Judgement constants |
 | I-C2a | Ageing drift of public spending in the comparator (C2; swept, never a forecast) | 1.5 | pp of GDP per decade | 0 | 3 |  |  | assumption |  | ageing drift (I-C2a);prose in 4. Judgement constants |
 | I-C2b | Fall of the labour share, eroding income tax and National Insurance receipts in the compa… | 2.5 | percent per decade | 0 | 5 |  |  | assumption |  | labour-share drift (I-C2b);prose in 4. Judgement constants |
-| I-W1a | Gap in the average return to net worth between the 90th and 10th percentile of net worth… | 11 | percentage points per year | 10 | 18 | SW1 | 2026-11-17 | literature |  |  |
+| I-W1a | Gap in the average return to net worth between the 90th and 10th percentile of net worth… | 11 | percentage points per year | 11 | 18 | SW1 | 2026-11-17 | literature |  |  |
 | I-W1b | Return to net worth, top 0.1% against the 75th percentile, 2004 to 2015 (014g 1) | 4.5 | percentage points per year | 4.5 | 4.5 | SW1 | 2026-11-17 | assumption |  |  |
 | I-W1c | UK portfolio-implied financial return, top wealth decile minus the bottom deciles (014g 1) | 1.9 | percentage points per year | 1.8 | 2 | SW3 | 2026-11-17 | assumption |  |  |
 | I-W1d | Standard deviation of the persistent individual component of the return to net worth (015… | 5.5 | percentage points | 5 | 6 | SW1 | 2026-11-17 | assumption |  |  |
@@ -559,7 +558,7 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | I-W4f | UK: intergenerational wealth rank-rank slope (016g M-2; 014g 2) | 0.31 | coefficient | 0.27 | 0.37 | SW10 | 2026-11-17 | data |  |  |
 | I-W5a | Top 10% share of household total wealth, Round 8, households basis (014g 3; OH1a start) | 40.7 | % of total wealth | 40.1 | 43.9 | SW7 | 2026-11-17 | assumption |  |  |
 | I-W5b | Top 1% share of total wealth, Round 8, Pareto-implied on a household basis (014g 3; OH1a… | 13 | % of total wealth | 10.5 | 13.3 | SW7 | 2026-11-17 | assumption |  |  |
-| I-W5c | Top 1% share of adult net personal wealth, the nearest published per-adult figure, 2016-1… | 16.5 | % of adult wealth | 14.4 | 23 | SW5, SW4 | 2026-11-17 | literature |  |  |
+| I-W5c | Top 1% share of adult net personal wealth, the nearest published per-adult figure, 2016-1… | 16.5 | % of adult wealth | 16.5 | 18 | SW5, SW4 | 2026-11-17 | literature |  |  |
 | I-W5d | Top 10% share of adult net personal wealth, 2016-18 (014g 3) | 52.5 | % of adult wealth | 52.4 | 52.5 | SW5 | 2026-11-17 | literature |  |  |
 | I-W5e | Private pension wealth as a share of total household wealth, Round 8, and the basis note… | 35.4 | % of total wealth | 35.4 | 35.4 | SW7 | 2026-11-17 | data |  |  |
 | I-W6a1 | Share of households with wealth of at least £150,000, Round 8 (016g M-1; OB1) | 63.7 | % of households | 62.9 | 63.7 | SW7 | 2026-11-17 | assumption |  |  |
@@ -588,7 +587,7 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | I-T1a | Income tax bands, rates and personal allowance for a worker, 2026-27 (014g 4) |  | £ and % |  |  | ST1, ST2 | 2026-11-17 | literature |  |  |
 | I-T1b | Employee NICs, Class 1 primary, 2026-27 (014g 4) |  | % |  |  | ST1 | 2026-11-17 | data |  |  |
 | I-T1c | Median gross annual earnings, full-time employees, April 2026 (014g 4, 016g M-5) | 40911 | £ a year | 40580 | 42182 | ST4 | 2026-11-17 | literature |  |  |
-| I-T1d | Income tax plus employee NICs at the median full-time wage, as % of gross pay (014g 4, M-… | 19.4 | % of gross earnings | 19.3 | 19.7 | ST1, ST2, ST4 | 2026-11-17 | literature |  |  |
+| I-T1d | Income tax plus employee NICs at the median full-time wage, as % of gross pay (014g 4, M-… | 19.66 | % of gross earnings | 19.3 | 19.7 | ST1, ST2, ST4 | 2026-11-17 | literature |  |  |
 | I-T1e | Tax rates on investment income for a taxpayer, 2026-27 (014g 5) |  | % |  |  | ST1, ST2 | 2026-11-17 | literature |  |  |
 | I-T2a | Dividend income of UK taxpayers, tax year 2023-24 (014g 5) | 71.8 | £ bn | 71.8 | 71.8 | ST9 | 2026-11-17 | literature |  |  |
 | I-T2b | Savings (bank and building society interest) income of UK taxpayers, 2023-24 (014g 5) | 18.3 | £ bn | 18.3 | 18.3 | ST9 | 2026-11-17 | literature |  |  |
