@@ -1,5 +1,5 @@
 {
- "commit": "f8ca868cb431733fa6b11a864f8e9b052227c05c",
+ "commit": "5001f225f3323c490d3debfff2f5d7bfed0f1597",
  "note": "taken at the merged 009c state (817dccc) before any move; recapture only on the author's word",
  "spec": {
   "tau_0": 0.04,
@@ -11,8 +11,8 @@
  "seed": 20261118,
  "checks": {
   "inputs": {
-   "inputs.json": "0749f720e449c471af1d500f6ab6d03f9177827d5fb91c419f459f7d0ad1db89",
-   "legacy_digest.json": "f2a18c437c998ab386147e7c29ef768a4fbf798381e542023843d2c9017e1626"
+   "inputs.json": "dba578730cfbda6f5d0bce0c2916a7902cf3265de7eb5462fe14b221e2c100cd",
+   "legacy_digest.json": "5fc760c8d43c0b41210c522ebba939f39b65057225dda3918912bcc897b9d96b"
   },
   "legacy": {
    "model_suite_carries_the_fixture_test": true

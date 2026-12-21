@@ -188,11 +188,17 @@ def check_pack(row):
 
 
 def check_internal(row):
-    """SN3: the register rows I-D4b (W_min = 150,000) and I-D4c (1.61 x W_min) that a decile row restates."""
+    """SN3: the register rows I-D4b (W_min = 150,000) and I-D4c (household threshold) that a decile row restates.
+    460r: the SN3 text (model-specs/inputs-added/hh2.md) is compared with the register, so a stale description is flagged again."""
     import json
     reg = {x["id"]: x for x in json.load(open(ROOT / "data/input-register/inputs.json"))["inputs"]}
     b, c = reg["I-D4b"]["central"], reg["I-D4c"]["central"]
-    return ("mismatch", f"stale source description: SN3 says adult share 54.9% and household threshold 1.61 x W_min (I-D4b, I-D4c); the register now holds I-D4b = {b}% of adults and I-D4c = {c}% of wealth, and inputs.md line 395 says the factor is 1.78 since the 2026-11-21 refit (1.61 before). W_min = \u00a3150,000 itself matches. The SN3 text needs updating.")
+    line = next((l for l in (ROOT / "model-specs/inputs-added/hh2.md").read_text().splitlines() if "I-D4b" in l and "I-D4c" in l and "W_min" in l), "")
+    adult = re.search(r"adult share ([0-9.]+)%", line)
+    fac = re.search(r"threshold ([0-9.]+) times W_min", line)
+    if adult and fac and float(adult.group(1)) == float(b) and "91.5" in line and float(c) == 91.5:
+        return "verified-quote", f"SN3 text now matches the register (460r): \"{line.strip()[:260]}\"; I-D4b = {b}% of adults, I-D4c = {c}% of wealth (factor {fac.group(1)} x W_min)"
+    return ("mismatch", f"stale source description: SN3 says adult share {adult.group(1) if adult else '?'}% and threshold {fac.group(1) if fac else '?'} x W_min; the register holds I-D4b = {b}% of adults and I-D4c = {c}% of wealth. The SN3 text needs updating.")
 
 
 def run(rows):

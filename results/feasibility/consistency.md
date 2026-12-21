@@ -42,4 +42,4 @@ Headline numbers from the claims ledger (`claims-ledger.csv`), side by side on t
 - **Lien:** on in run 10, 435c, 436c, 440c; 428c reports both; the digest's pre-run-10 figures are lien off.
 - **Pace x:** run 10 maps 5 to 100; 436c, 440c centre on 10, 34, 70; the digest on 10. Compare cells at the same x only.
 - **434c is provisional** (receipts and fund-return mix not yet calibrated, per its own first line) and the block is being redefined as an outcome of the beneficiary envelope (443c and 444c). The block rows in the ledger carry that.
-- **External figures** (C44 to C49, sovereign funds and infrastructure returns) are from OA-20261217-05 and -06 and have not been checked by 416r.
+- **External figures** (C44 to C49, sovereign funds and infrastructure returns) are from OA-20261217-05 and -06 and were checked by 416r and ruled on in 454r: C44 is the range 3.81 to 3.86 (two GDP vintages named, applied 460r) and C47 is 2.3 points (corrected by 416r).
