@@ -4,12 +4,15 @@
 - **Agent:** author
 - **Needs:** none
 - **Length:** 1
-- **Asks:** the files below
+- **Asks:** the files in research/drop (list: WANTED.csv)
 - **Author/date:** K. Ogata with the guru, 2026-12-20
 - **Depends on:** 455r (retired); 458r and 459r say which of these are still needed after the agents have tried
 - **Read:** `results/416r-source-check/report.md` (sections 1 to 10); `results/416r-source-check/group-e-455r.md`; `results/416r-source-check/bib-corrections-455r.md`; `research/source-check/ledger.csv`; `project/inbox/from-openai/OA-20261220-05-source-audit-human-agent-boundary.md` (why the split)
 
-## What is needed (attach to the chat or the repository; agent 5 then reads and hashes them)
+## How to answer
+Drop every file you can get in **`research/drop/`** and follow `research/drop/README.md`. `research/drop/WANTED.csv` is the list: 21 files (D01 to D21; priority 1 first) plus 34 optional parked papers (P01 to P34), each with its expected name, where to get it and the rows it settles. `python3 project/tools/drop_status.py` shows what is present. Missing files need no reply.
+
+## What is needed (the same list in prose; agent 5 then reads and hashes what is dropped)
 - **Ofgem RIIO-2 regulatory performance data workbook** (C49: the allowed real returns 5.20% and 5.59%, 2024-25): it would not download.
 - **ONS workbook** for the net-worth tables (H7a to H7d): if 459r's other routes fail.
 - **Table 3 image** (W5d).
