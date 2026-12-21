@@ -4,7 +4,7 @@
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 1
-- **Asks:** none (both rulings given)
+- **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-21
 - **Depends on:** 474r (retired); `results/416r-source-check/report.md` section 13
 - **Read:** report section 13 (H3f, the source hunt); `project/agents/agent-research.md` (the source-confirmation rules); `model-specs/inputs.md` row I-H3f

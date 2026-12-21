@@ -1,7 +1,7 @@
 # 478c: The tolerant zone and the declaration revenue distortion, repinned to the model of record
 
-- **Status:** hold; unassigned (the author assigns); S1 (the assumptions diff) can start at once, S2 on the author's reading of it
-- **Agent:** none
+- **Status:** ready; agent 6 (author, 2026-12-21); S1 (the assumptions diff) now; S3 waits for run 12 (461c); Manual mode
+- **Agent:** 6
 - **Needs:** none
 - **Length:** 3
 - **Asks:** the author after S1 (which assumptions change the zone enough to rerun)
