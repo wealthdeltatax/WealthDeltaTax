@@ -221,15 +221,16 @@ def test_cumulative_burden_is_a_ratio_of_the_window_sums_and_keeps_refunds_and_z
     assert [k for k in st if k not in M.CUMULATIVE] == [k for k in old if k not in M.CUMULATIVE] and 'net_wealth_m1_30' in st
 
 
-def test_r1_compare_pairs_old_stats_only_and_sees_a_perturbation():
+def test_r1_compare_pairs_every_stored_stat_and_sees_a_perturbation():
     base = dict(arm='C', sit='a', x='30.0', seed='20261118', ret='4.74', group='all', filter='all_paths', lines='140', paths='1000', kept_share_pct='80.0', p10='0.1', p25='0.2', p50='0.3', p75='0.4', p90='0.5', p99='0.9')
-    old = [dict(base, stat='net_wealth_m1_30'), dict(base, stat='net_wealth_y10', p50='nan', p10='nan', p25='nan', p75='nan', p90='nan', p99='nan')]
-    new = [dict(r) for r in old] + [dict(base, stat='net_cumulative_wealth_m1_30', p50='4.0')]
+    old = [dict(base, stat='net_wealth_m1_30'), dict(base, stat='net_wealth_y10', p50='nan', p10='nan', p25='nan', p75='nan', p90='nan', p99='nan'), dict(base, stat='net_cumulative_wealth_m1_30', p50='4.0')]
+    new = [dict(r) for r in old]
     ok = M.r1_compare(new, old)
-    assert ok['pairs'] == 2 and ok['new_unpaired'] == 0 and ok['old_unpaired'] == 0 and ok['max_rel'] == 0 and not ok['differing_columns']
+    assert ok['pairs'] == 3 and ok['new_unpaired'] == 0 and ok['old_unpaired'] == 0 and ok['max_rel'] == 0 and not ok['differing_columns']
     bad = M.r1_compare([dict(new[0], p50='0.3000001')] + new[1:], old)
     assert bad['max_rel'] > 1e-9 and bad['differing_columns'] == {'p50': 1}
     assert M.r1_compare(new[1:], old)['old_unpaired'] == 1
+    assert M.r1_compare(new + [dict(base, stat='cum_own_end_m1_30')], old)['new_unpaired'] == 1                                  # a statistic not stored is reported, not skipped
 
 
 def test_denominator_stats_hand_numbers_the_split_the_lifetime_and_the_structural_check():

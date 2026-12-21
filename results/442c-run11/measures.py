@@ -179,11 +179,11 @@ def denominator_stats(net, death, heir, assess, w0, n_blocks, G=30):
 
 
 def r1_compare(new_rows, old_rows, tol=1e-9):
-    """472c's early check: pair the re-extracted R1 rows with the stored ones (arm, sit, x, seed, return, group, filter, stat) and compare every numeric column; the CUMULATIVE stats are new and left out of the pairing. Returns pairs, new_unpaired (re-extracted old-stat rows with no stored twin), old_unpaired (stored rows of the same cells with no re-extracted twin), max_rel, differing_columns and the worst row."""
+    """472c's early check: pair the re-extracted R1 rows with the stored ones (arm, sit, x, seed, return, group, filter, stat) and compare every numeric column; 473c: the CUMULATIVE stats are stored now (472c) and pair like the rest. Returns pairs, new_unpaired (re-extracted old-stat rows with no stored twin), old_unpaired (stored rows of the same cells with no re-extracted twin), max_rel, differing_columns and the worst row."""
     num = ('lines', 'paths', 'kept_share_pct', 'p10', 'p25', 'p50', 'p75', 'p90', 'p99')
     key = lambda r: (str(r['arm']), str(r['sit']), float(r['x']), int(float(r['seed'])), float(r['ret']), str(r['group']), str(r['filter']), str(r['stat']))
     old = {key(r): r for r in old_rows}
-    new = {key(r): r for r in new_rows if r['stat'] not in CUMULATIVE}
+    new = {key(r): r for r in new_rows}
     cells = {k[:5] for k in new}
     old_cells = {k: r for k, r in old.items() if k[:5] in cells}
     worst, bad, mx = None, {}, 0.0
