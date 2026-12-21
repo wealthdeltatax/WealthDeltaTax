@@ -1,6 +1,6 @@
 # 472c: Run 11, the cumulative burden statistic (R1 extension)
 
-- **Status:** ready; agent 2 (author, 2026-12-20 23:55); starts after PR 274 (466c) merges; 451c is on hold behind it
+- **Status:** done; PR 278 merged and retired 2026-12-21; two cumulative columns in export/r1.csv.gz (old columns reproduce to the digit, 18,720 pairs)
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2

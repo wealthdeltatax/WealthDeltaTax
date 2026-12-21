@@ -2,7 +2,7 @@
 
 - **Status:** hold (author, 2026-12-20 23:55); waits for 472c; mechanical; start only when no study PR that writes under `results/` is open (446c, 448c and 450c have merged; check for any other open study PR first), so no branch conflicts; the author may assign any free agent
 - **Agent:** none
-- **Needs:** 472c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-19
