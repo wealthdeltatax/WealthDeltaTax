@@ -18,30 +18,4 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 
 ## Entries
 
-(Triaged 2026-12-16: the four open entries are fixed or moved; new entries go below.)
-
-### 2026-12-16 · 429c · code
-- Instruction: `project/github/study-caller.yml.template` (branches `code/NNN-*`) and `AGENTS.md` Names
-- Happened: branch named `code/429c-welfare-fair`; the pattern `code/429-*` did not match it, so the `[run]` push started nothing, with no message.
-- Cost: about 8 minutes and a second marked commit. Suggest: template says `code/NNN*`.
-
-### 2026-12-17 · 434c · code
-- Instruction: `AGENTS.md`, Runs (checks before push); the default `pins` of the reusable study workflow
-- Happened: the driver imported scipy, present in the session's environment but not in the runner's pins; run 50135602933 failed on import.
-- Cost: one failed run and a restart. Suggest: run the smallest case in a venv with the workflow's pins before a `[run]` commit.
-(Triaged 2026-12-17: both entries fixed in the template and moved to the archive; new entries go below.)
-
-### 2026-12-18 · 443c · code
-- Instruction: the brief's `Read:` line (443c)
-- Happened: it names the run 10 report and the 435c definitions file, which exist only on the unmerged branches `code/415c-run10-design` and `code/435-nine-reverse`, not on `main`.
-- Cost: a search of `results/` and `git ls-files`, then reading both through `git show`. Suggest: a `Read:` line says "on branch X" for a file that is not on `main`.
-
-- 2026-12-19 (444c): 443c's `checks()` and the 436c fund module change each other's model state when run in one process: the 436c base cell then differs in 106 of 162 fields (first run of `[run]` 50455202324 failed on it), and 443c's check after the fund cell fails. The 444c driver runs check 1 in its own process. A shared helper that restores the model state, or a note in 443c's `checks` docstring, would stop the next driver finding it the same way.
-(Triaged 2026-12-19: the 445c entry is fixed and moved to the archive; the two 444c entries are fixed by 449c (the bug is a tolerance; the shared-state note is a docstring); new entries go below.)
-
-- 2026-12-19 (444c) **model bug, not fixed here (S4 ruling 3):** `HouseholdHook._check` (`model/model_v3/runner/arm.py` line 232) raises `I1 fails` under a flat rate of about 0.3 or more. Reproduce (24 s, one cell-seed): the 444c driver's `fund_cell((1.0, 'L8', 'proportional', 34, 'a', 4.74, 20261125))` (flat rate 0.381, `pension_gain_lien` on, 1,000 paths). The check fails on 1 of 14,000 line-paths: a line holding only a pension (0.0378 million pounds, every other class 0); its family value is -0.0018125 and the class total is -0.0017839, a gap of about 29 pounds against a tolerance of 1e-7. At the same seed a flat 0.30 fails the same way (pension-only line of 1.2 million pounds, gap about 843 pounds); 0.25 passes; the 5% level (0.21) never fails. The 54 failed cell-seeds (proportional, situation a, levels 8, 12 and 20%, seed 2 or 3 in each cell, the same at the three returns) are this. The council schedules never ask a 4% wealth to pay such a rate, so only the flat shape reaches it. Cause not found: the lien netting of a pension-only line whose tax exceeds the pension is the first place to look (`carry`, `book.pen - ex`). In every 444c table the 54 cells are labelled "two seeds".
-
-### 2026-12-20 · 455r · research
-- Instruction: the note checker's provenance rule (`header_problem`, 453r ruling 2) and the 455r brief ("the 452r provenance rule applies")
-- Happened: the rule accepts an `in-reply-to` of 447, 452 or a `to-openai` message file. The reader's notes OA-20261220-01 and -02 say `455r`; -03 and -04 name the earlier note. All 39 R11 and B09 rows fail the header, so the ledger could not be updated, although the brief asks for it. The batch message is `project/inbox/to-openai/20261219-08-r11-b09.md`.
-- Cost: the final count is unchanged; a provisional run with the header bypassed (scratch, not written) gives the counts in report section 10. Suggest: the batch message tells the reader the exact `in-reply-to` line, or the guru widens the rule to a brief number.
+(Triaged 2026-12-21: every earlier entry is fixed and in the archive; new entries go below.)

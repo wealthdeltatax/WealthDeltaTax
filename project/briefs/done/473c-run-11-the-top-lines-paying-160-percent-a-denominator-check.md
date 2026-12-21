@@ -1,6 +1,6 @@
 # 473c: Run 11, the top lines paying 160 percent of wealth: a denominator check
 
-- **Status:** ready; agent 2 (author, 2026-12-21: investigate)
+- **Status:** done; PR 284 merged and retired 2026-12-21 (the author merged; guru retired)
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2

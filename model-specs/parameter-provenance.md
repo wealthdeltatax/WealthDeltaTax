@@ -11,7 +11,7 @@ The sibling `parameter-provenance.csv` has the same rows with the full source te
 - **Range** is the register's own Low and High (the spread across studies where they disagree; no study is preferred, and the swept range is that spread). Levers carry their grid or default instead.
 
 Parameter files covered (the brief named `WDT_Params.toml`, which no longer exists; these are what the model reads now):
-1. `data/input-register/inputs.json`: the input register, one row per input (375).
+1. `data/input-register/inputs.json`: the input register, one row per input (376).
 2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (103); the `*_note` fields and `pack_mappings` are text and mappings, not values.
 3. `data/country-packs/GBR/`: the country pack's data files, one row per file, with the manifest's source, date and licence (11 files). The numbers inside the CSVs are published data; they are not listed one by one.
 **Not covered:** numbers fixed in code (tolerances, phase counts, the `N_PHASE` 10, solver bounds) are in `model-specs/assumptions-ledger.md` where they scale or normalise something, and are otherwise not inventoried; `results/headline/` holds a driver, no parameter file; `model-specs/hand-picked-point-draft.md` is a draft of a point, not an input file.
@@ -31,12 +31,12 @@ Because "assumption" takes every (J) row, a (J) row that rests on a dataset (for
 
 | Kind | Rows | data | literature | assumption | not evidenced |
 |---|---|---|---|---|---|
-| register inputs | 375 | 132 | 75 | 156 | 12 |
+| register inputs | 376 | 133 | 75 | 156 | 12 |
 | levers | 103 | 0 | 0 | 35 | 68 |
 | pack files | 11 | 10 | 0 | 0 | 1 |
-| all | 489 | 142 | 75 | 191 | 81 |
+| all | 490 | 143 | 75 | 191 | 81 |
 
-Of the 375 register inputs, 78 cite no source: 66 are marked (J) (judgement, "assumption") and 12 are "not evidenced". 21 register rows have no single central value (text or list rows); their value cell is empty.
+Of the 376 register inputs, 78 cite no source: 66 are marked (J) (judgement, "assumption") and 12 are "not evidenced". 20 register rows have no single central value (text or list rows); their value cell is empty.
 
 ## The rows with no source (394c)
 
@@ -669,7 +669,8 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | I-H3c | Average gross income, equivalised disposable income quintile 3rd, FYE 2023 (016g M-5) | 53193 | £ per household a year | 52927 | 53459 | SH1 | 2026-11-17 | assumption |  |  |
 | I-H3d | Average gross income, equivalised disposable income quintile 4th, FYE 2023 (016g M-5) | 73698 | £ per household a year | 73330 | 74067 | SH1 | 2026-11-17 | assumption |  |  |
 | I-H3e | Average gross income, equivalised disposable income quintile top, FYE 2023 (016g M-5) | 141350 | £ per household a year | 140644 | 142057 | SH1 | 2026-11-17 | assumption |  |  |
-| I-H3f | Equivalised income at the two ends, FYE 2024 (016g M-5) |  | £ a year |  |  | SH2 | 2026-11-17 | data |  |  |
+| I-H3f1 | Equivalised household income, poorest fifth, FYE 2024: original, disposable and final (01… | 15200 | £ a year | 9600 | 25700 | SH2 | 2026-11-17 | data |  |  |
+| I-H3f2 | Equivalised household income, richest fifth, FYE 2024: original, disposable and final (01… | 85600 | £ a year | 85100 | 116600 | SH2 | 2026-11-17 | data |  |  |
 | I-H3g | Median household disposable income, FYE 2025 (016g M-5) |  | £ a year |  |  | SH4 | 2026-11-17 | literature |  |  |
 | I-H3h | Median earnings, full-time employee, UK, April 2026 (016g M-5) | 40911 | £ a year | 40580 | 42182 | ST4 | 2026-11-17 | literature |  |  |
 | I-H3i | Median hourly pay, care workers, England independent sector, Dec 2025 (016g M-5) | 12.71 | £ per hour | 12.6 | 16.11 | SH5, SH6 | 2026-11-17 | assumption |  |  |

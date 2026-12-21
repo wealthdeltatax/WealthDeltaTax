@@ -1,4 +1,4 @@
-"""442c S4: the report's tables from the tidy export (results/442c-run11/export/cells.csv.gz and r1.csv.gz). Standard library only; reads, runs no model.
+"""442c S4: the report's tables from the tidy export (results/442c-run11/export/cells.csv.gz, r1.csv.gz and r1-denominators.csv.gz). Standard library only; reads, runs no model.
   python -I results/442c-run11/tables.py [OUT.md]      (default: results/442c-run11/tables.md)"""
 import csv
 import gzip
@@ -9,6 +9,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 CELLS = list(csv.DictReader(gzip.open(HERE / 'export' / 'cells.csv.gz', 'rt')))
 R1 = list(csv.DictReader(gzip.open(HERE / 'export' / 'r1.csv.gz', 'rt')))
+RD = list(csv.DictReader(gzip.open(HERE / 'export' / 'r1-denominators.csv.gz', 'rt')))                    # 473c
 PACES = ('5.0', '10.0', '15.0', '20.0', '25.0', '30.0', '40.0', '50.0', '70.0', '100.0')
 fl = lambda x, k: float(x[k]) if x.get(k) not in (None, '', 'nan') else float('nan')
 mean = lambda rs, k: sum(fl(x, k) for x in rs) / len(rs)
@@ -119,5 +120,45 @@ for sit in 'ab':
         body.append(cells)
     out.append(f'situation {sit}\n')
     table(['group', 'annual mean y1-30', 'CUMULATIVE y1-30', 'CUMULATIVE y31-100'], body)
+
+# ---- 473c: the denominators (own file; arm C, x 30, 4.74, three seeds averaged as in section 6; all paths; p50 / p90) ----
+DG = defaultdict(list)
+for x in RD:
+    DG[(x['arm'], x['sit'], x['x'], x['ret'], x['group'], x['filter'], x['stat'])].append(x)
+GR = (('all', 'all lines'), ('D10', 'D10'), ('line D10b', 'D10b'), ('line RL1', 'RL1'), ('line RL3', 'RL3'))
+WIN = (('m1_30', 'y1-30'), ('m31_100', 'y31-100'))
+
+
+def dv(sit, g, st):
+    rs = DG[('C', sit, '30.0', '4.74', g, 'all_paths', st)] or [x for x in R1 if (x['arm'], x['sit'], x['x'], x['ret'], x['group'], x['filter'], x['stat']) == ('C', sit, '30.0', '4.74', g, 'all_paths', st)]
+    return ' / '.join(pc(mean(rs, q)) for q in ('p50', 'p90')) if rs else ''
+
+
+def block(title, note, cols, wins=WIN):
+    sec(title, note)
+    for sit in 'ab':
+        out.append(f'situation {sit}\n')
+        body = [[lab, wl] + [dv(sit, g, st.format(w=w)) for _, st in cols] for g, lab in GR for w, wl in wins]
+        table(['line', 'window'] + [h for h, _ in cols], body)
+
+
+sec('7. 473c: the cumulative burden over other denominators (arm C, 4.74, x 30; % ; p50 / p90 over paths; lines weighted by adults; R1 is identical across paces and arms, not traced)', 'Every figure is a payment over a denominator, never an annual rate. **Wealth-tax equivalent** = payments over wealth; **income-tax equivalent** = payments over the change in net worth before this tax (the model\'s own flow, return plus saving less consumption; missing where it is not positive), not R1\'s fixed income. The payments: **all** = net cash as R1 has it (the death part and the heir\'s tax in); **own** = all less the heir\'s tax, which is the heir\'s, not the line\'s, and is shown apart. One line is one dynasty (the book carries on through a death): about one death in years 1 to 30 and two or three in years 31 to 100. Provisional (run 11 is provisional).')
+block('7.1 which denominator makes the figure large: the line\'s own payments', 'The first column is R1\'s cumulative figure (472c, all payments over mean wealth) for the starting point.',
+      [('ALL over mean wealth (472c)', 'net_cumulative_wealth_{w}'), ('OWN over mean wealth', 'cum_own_mean_{w}'), ('OWN over start wealth', 'cum_own_start_{w}'), ('OWN over end wealth', 'cum_own_end_{w}'), ('OWN over peak wealth', 'cum_own_peak_{w}'), ('OWN over change in net worth (income-tax equivalent)', 'cum_own_chg_{w}')])
+block('7.2 the same with the heir\'s tax in (all payments)', '', [('ALL over start wealth', 'cum_all_start_{w}'), ('ALL over end wealth', 'cum_all_end_{w}'), ('ALL over peak wealth', 'cum_all_peak_{w}'), ('ALL over change in net worth', 'cum_all_chg_{w}')])
+block('7.3 the death part in three, over mean wealth', 'In life = all less the death part. Settlement = the deferred balances (death_B, death_D, and the horizon\'s terminal settlement). Final-period assessment = tax_death, tax_death_C: the change in declared wealth since the last assessment at the death price, not a deemed disposal. Heir = tax_heir, the heir\'s.',
+      [('in life', 'cum_life_mean_{w}'), ('settlement of liens', 'cum_settle_mean_{w}'), ('final-period assessment', 'cum_assess_mean_{w}'), ('heir\'s tax (the heir\'s)', 'cum_heir_mean_{w}')])
+block('7.4 the wealth path and whether the line pays out of its return or its capital', 'Own payments over the change in net worth above 100% means the line pays more than it gained in the window (out of capital).',
+      [('wealth end / start', 'wealth_end_start_{w}'), ('mean annual growth of wealth', 'wealth_growth_pa_{w}'), ('OWN over change in net worth', 'cum_own_chg_{w}')])
+sec('7.5 the annual burden by year, beside the cumulative', 'Net cash of that year over that year\'s start wealth (wealth-tax equivalent) and over that year\'s change in net worth (income-tax equivalent). Years 10, 30 and 100 are R1\'s own.')
+for sit in 'ab':
+    out.append(f'situation {sit}\n')
+    ys = (1, 5, 10, 20, 30, 60, 100)
+    table(['line', 'basis'] + [f'y{y}' for y in ys], [[lab, b] + [dv(sit, g, (f'net_wealth_y{y}' if b == 'over wealth' else f'net_chg_y{y}')) for y in ys] for g, lab in GR for b in ('over wealth', 'over change in net worth')])
+sec('7.6 the first complete lifetime inside years 31 to 100', 'A lifetime is the span between two deaths of one line and must fall wholly inside the window; none does in years 1 to 30, so it is missing there. Own payments over the wealth at death (the start of the death year), the lifetime\'s peak wealth and its change in net worth; the heir\'s tax at the first death over the wealth at the start of that year (the heir\'s, apart); wealth at death over the wealth at the heir\'s start.')
+for sit in 'ab':
+    out.append(f'situation {sit}\n')
+    table(['line', 'OWN over wealth at death', 'OWN over peak wealth', 'OWN over change in net worth', 'heir\'s tax over start wealth', 'wealth at death / at heir\'s start'],
+          [[lab] + [dv(sit, g, f'life1_{k}_m31_100') for k in ('own_death_wealth', 'own_peak_wealth', 'own_chg', 'heir_start', 'wealth_end_start')] for g, lab in GR])
 Path(sys.argv[1] if len(sys.argv) > 1 else HERE / 'tables.md').write_text('\n'.join(out) + '\n', encoding='utf-8')
 print('tables written')

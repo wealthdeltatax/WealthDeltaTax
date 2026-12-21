@@ -132,8 +132,8 @@ jobs:
       out_dir: out
       artifact: ${{ format('472c-r1dry-{0}', github.run_id) }}
       timeout: 120
-      print: meta.json r1check.json r1.csv
-      print_max_kb: 3000
+      print: meta.json r1check.json r1.csv r1-denominators.csv
+      print_max_kb: 9000
   r1:
     if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'r1') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[r1]'))
     uses: ./.github/workflows/study-reusable.yml
@@ -144,5 +144,5 @@ jobs:
       out_dir: out
       artifact: ${{ format('472c-r1-{0}', github.run_id) }}
       timeout: 350
-      print: meta.json r1check.json r1.csv
-      print_max_kb: 9000
+      print: meta.json r1check.json r1.csv r1-denominators.csv
+      print_max_kb: 16000

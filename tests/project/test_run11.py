@@ -221,12 +221,68 @@ def test_cumulative_burden_is_a_ratio_of_the_window_sums_and_keeps_refunds_and_z
     assert [k for k in st if k not in M.CUMULATIVE] == [k for k in old if k not in M.CUMULATIVE] and 'net_wealth_m1_30' in st
 
 
-def test_r1_compare_pairs_old_stats_only_and_sees_a_perturbation():
+def test_r1_compare_pairs_every_stored_stat_and_sees_a_perturbation():
     base = dict(arm='C', sit='a', x='30.0', seed='20261118', ret='4.74', group='all', filter='all_paths', lines='140', paths='1000', kept_share_pct='80.0', p10='0.1', p25='0.2', p50='0.3', p75='0.4', p90='0.5', p99='0.9')
-    old = [dict(base, stat='net_wealth_m1_30'), dict(base, stat='net_wealth_y10', p50='nan', p10='nan', p25='nan', p75='nan', p90='nan', p99='nan')]
-    new = [dict(r) for r in old] + [dict(base, stat='net_cumulative_wealth_m1_30', p50='4.0')]
+    old = [dict(base, stat='net_wealth_m1_30'), dict(base, stat='net_wealth_y10', p50='nan', p10='nan', p25='nan', p75='nan', p90='nan', p99='nan'), dict(base, stat='net_cumulative_wealth_m1_30', p50='4.0')]
+    new = [dict(r) for r in old]
     ok = M.r1_compare(new, old)
-    assert ok['pairs'] == 2 and ok['new_unpaired'] == 0 and ok['old_unpaired'] == 0 and ok['max_rel'] == 0 and not ok['differing_columns']
+    assert ok['pairs'] == 3 and ok['new_unpaired'] == 0 and ok['old_unpaired'] == 0 and ok['max_rel'] == 0 and not ok['differing_columns']
     bad = M.r1_compare([dict(new[0], p50='0.3000001')] + new[1:], old)
     assert bad['max_rel'] > 1e-9 and bad['differing_columns'] == {'p50': 1}
     assert M.r1_compare(new[1:], old)['old_unpaired'] == 1
+    assert M.r1_compare(new + [dict(base, stat='cum_own_end_m1_30')], old)['new_unpaired'] == 1                                  # a statistic not stored is reported, not skipped
+
+
+def test_denominator_stats_hand_numbers_the_split_the_lifetime_and_the_structural_check():
+    """473c: two death blocks of two lines, 130 years. Block 0 dies in years 15, 45, 75, 105; block 1 in 30, 60, 90, 120. A death year pays 6: heir 3, assessment 2, settlement 1; every year pays 1 in life."""
+    T, nb, L, P = 130, 2, 2, 2
+    N = nb * L
+    w0 = np.broadcast_to((100.0 * 1.02 ** np.arange(T))[:, None, None], (T, N, P)).copy()
+    death, heir, assess = (np.zeros((T, N, P)) for _ in range(3))
+    for b, ys in M.death_years(nb, T).items():
+        for y in ys:
+            death[y - 1, b * L:(b + 1) * L], heir[y - 1, b * L:(b + 1) * L], assess[y - 1, b * L:(b + 1) * L] = 6.0, 3.0, 2.0
+    net = 1.0 + death
+    assert M.death_years(nb, T)[0][:4] == [15, 45, 75, 105] and M.death_years(nb, T)[1][:4] == [30, 60, 90, 120]
+    assert M.death_years_ok(death, nb) == 0
+    bad = death.copy()
+    bad[0, 0, 0] = 1.0
+    assert M.death_years_ok(bad, nb) == 1
+    d = M.denominator_stats(net, death, heir, assess, w0, nb)
+    mean30 = w0[:30, 0, 0].mean()
+    assert np.allclose(d['cum_all_start_m1_30'][0], 100.0 * 36.0 / 100.0)                       # block 0: 30 in life and one death year (6) over the start wealth 100
+    assert np.allclose(d['cum_own_start_m1_30'][0], 33.0)                                        # the heir's 3 taken out
+    assert np.allclose(d['cum_heir_mean_m1_30'][0], 100.0 * 3.0 / mean30)
+    assert np.allclose(d['cum_life_mean_m1_30'][0], 100.0 * 30.0 / mean30)
+    assert np.allclose(d['cum_settle_mean_m1_30'][0], 100.0 * 1.0 / mean30) and np.allclose(d['cum_assess_mean_m1_30'][0], 100.0 * 2.0 / mean30)
+    assert np.allclose(d['cum_all_end_m1_30'][0], 100.0 * 36.0 / w0[30, 0, 0])
+    assert np.allclose(d['cum_all_peak_m1_30'][0], 100.0 * 36.0 / w0[29, 0, 0])
+    chg = w0[31, 0, 0] - w0[0, 0, 0] + 0.0                                                       # (checked below through the sum of the yearly change)
+    cg = sum(w0[t + 1, 0, 0] - w0[t, 0, 0] + net[t, 0, 0] for t in range(30))
+    assert np.allclose(d['cum_own_chg_m1_30'][0], 100.0 * 33.0 / cg)
+    assert np.allclose(d['wealth_growth_pa_m1_30'][0], 2.0)
+    assert np.allclose(d['wealth_end_start_m1_30'][0], 100.0 * 1.02 ** 30)
+    assert np.allclose(d['net_wealth_y1'][0], 100.0 * net[0, 0, 0] / w0[0, 0, 0]) and 'net_wealth_y10' not in d
+    assert np.allclose(d['net_chg_y5'][0], 100.0 * net[4, 0, 0] / (w0[5, 0, 0] - w0[4, 0, 0] + net[4, 0, 0]))
+    own_life = 30.0 + 3.0                                                                         # a complete lifetime inside years 31 to 100: 30 years in life and the death year's settlement and assessment (the heir's 3 left out)
+    assert np.allclose(d['life1_own_death_wealth_m31_100'][0], 100.0 * own_life / w0[74, 0, 0])   # block 0: deaths 45 and 75, years 46 to 75
+    assert np.allclose(d['life1_own_peak_wealth_m31_100'][0], 100.0 * own_life / w0[74, 0, 0])    # wealth only rises, so the peak is the wealth at death
+    assert np.allclose(d['life1_heir_start_m31_100'][0], 100.0 * 3.0 / w0[44, 0, 0])
+    assert np.allclose(d['life1_wealth_end_start_m31_100'][0], 100.0 * w0[74, 0, 0] / w0[45, 0, 0])
+    assert np.allclose(d['life1_own_death_wealth_m31_100'][L], 100.0 * own_life / w0[59, 0, 0])   # block 1: deaths 30 and 60, years 31 to 60
+    assert np.isnan(d['life1_own_death_wealth_m1_30']).all()                                      # fewer than one complete lifetime in years 1 to 30: missing, for every line
+    assert np.isnan(M._cr(np.array([1.0]), np.array([0.0]))[0]) and M.is_denominator_stat('cum_own_end_m1_30') and not M.is_denominator_stat('net_wealth_y30') and not M.is_denominator_stat('net_cumulative_wealth_m1_30')
+
+
+def test_the_denominators_export_matches_its_manifest_and_adds_no_r1_statistic():
+    """473c: the file is the one the manifest names (rows, bytes, sha256), its statistics are the manifest's, none is one of r1.csv.gz's, and the death part's final-period assessment is zero in every printed row of the named lines."""
+    import hashlib
+    man = json.load(open(HERE / 'export' / 'manifest.json'))['r1_denominators']
+    raw = (HERE / 'export' / 'r1-denominators.csv.gz').read_bytes()
+    assert len(raw) == man['bytes'] and hashlib.sha256(raw).hexdigest() == man['sha256']
+    rows = list(csv.DictReader(gzip.open(HERE / 'export' / 'r1-denominators.csv.gz', 'rt')))
+    r1 = {r['stat'] for r in csv.DictReader(gzip.open(HERE / 'export' / 'r1.csv.gz', 'rt'))}
+    assert len(rows) == man['rows'] == 73440 and sorted({r['stat'] for r in rows}) == man['statistics'] and not ({r['stat'] for r in rows} & r1)
+    assert all(M.is_denominator_stat(r['stat']) for r in rows)
+    assert all(float(r['p50']) == 0.0 and float(r['p90']) == 0.0 for r in rows if r['stat'].startswith('cum_assess_mean') and r['filter'] == 'all_paths' and r['group'].startswith('line RL'))
+    assert all(r['p50'] in ('nan', '') for r in rows if r['stat'].startswith('life1_') and r['stat'].endswith('_m1_30'))

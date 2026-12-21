@@ -1,6 +1,6 @@
 # 476r: Source confirmation, the remainder: the H3f split and the T6l gap
 
-- **Status:** ready; agent 5 (author's yes, 2026-12-21)
+- **Status:** done; PR 286 merged and retired 2026-12-21; I-H3f split into I-H3f1 and I-H3f2, T6l marked a gap, tripwire re-baselined (inputs hash), output fixture recaptured; retired on the author's word (the guru out of token)
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 1

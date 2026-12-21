@@ -37,15 +37,15 @@ MAX_BYTES = 64 * 1024 * 1024                              # decompressed size li
 
 def job_of(raw: bytes) -> str:
     """The job name in the first tab column of a `gh run view --log` line ('' when the line has none)."""
-    line = raw.rstrip(b"\r")
+    line = raw.rstrip(b"\r").lstrip(BOM)
     return line.split(b"\t", 1)[0].decode("utf-8", "replace") if PREFIX.match(line) and b"\t" in line.split(b"Z", 1)[0] else ""
 
 
 def content(raw: bytes) -> bytes:
-    line = raw.rstrip(b"\r")
+    line = raw.rstrip(b"\r").lstrip(BOM)                  # a byte-order mark before the timestamp (473c friction)
     m = PREFIX.match(line)
     line = line[m.end():] if m else line
-    return line[len(BOM):] if line.startswith(BOM) else line
+    return line.replace(BOM, b"")                         # and one after it, or inside a log chunk
 
 
 def parse(log: bytes):

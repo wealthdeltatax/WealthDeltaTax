@@ -10,10 +10,10 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | 473c (Run 11, the top lines paying 160 percent o…) |  |
+| Agent 2 | free |  |
 | Agent 3 | free |  |
 | Agent 4 | 464c (The 3D explorer) |  |
-| Agent 5 | 476r (Source confirmation, the remainder) | 461c |
+| Agent 5 | 461c (Run 12) |  |
 | Agent 6 | 478c (The tolerant zone and the declaration reve…) | 438c |
 | OpenAI agent (notes only) | 477r (Source confirmation, the remainder) |  |
 <!-- agents:end -->
@@ -26,7 +26,10 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-21: 473c retired (PR 284): the 160% is a denominator effect, tables 7.1 to 7.6 in run 11; 478c S1 and S2 merged (PRs 287, 289), S2 awaits the author; friction log triaged (all fixed, archived).
+- 2026-12-21: 457r set up for the author: one drop folder `research/drop/` (README, WANTED.csv, `drop_status.py`); drop any of the 55 listed files, no reply needed for missing ones.
 - 2026-12-21: 463c (chart generator) merged (PR 285) and retired; 464c (3D explorer) released to agent 4; 474r retired, 476r ready (agent 5); 477r (reader, T5d) held.
+- 2026-12-21: 476r (H3f split, T6l gap) merged (PR 286) and retired by agent 5 on the author's word (the guru out of token); 461c no longer Needs it.
 - 2026-12-21: 460r (rulings applied) and 418c (audit summary) merged (PRs 280, 282) and retired; the source-confirmation rules are in agent-research.md; 474r (R13 ingest, H3f) ready for agent 5.
 - 2026-12-21: 472c merged (PR 278) and retired: cumulative burden statistic in run 11 R1; 451c unblocked (on hold by the author).
 - 2026-12-21: brief audit parts C and D (469c, 470c) merged (PRs 279, 281) and retired; all five findings files on main; 418c S3 ready; 463c to agent 3, no wait on 451c.

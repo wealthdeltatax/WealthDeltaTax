@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FROM = ROOT / "project/inbox/from-openai"
 OUT = ROOT / "project/inbox/reader-results"
 REG = {x["id"]: x for x in json.load(open(ROOT / "data/input-register/inputs.json"))["inputs"]}
+REGID = {"I-H3f": "I-H3f1"}   # 476r: I-H3f was split; the reader rows of R09 to R11 name the old id
 RCOLS = ["batch", "row", "source_id", "input_id", "read", "quantity_label", "number_stated", "unit", "period", "where", "quote", "url", "date_read",
          "note_id", "note_blob", "supersedes", "register_row_is_judgement", "chart_label_read", "flags"]
 BCOLS = ["batch", "row", "read", "identifier_found", "title", "authors", "year", "venue", "differs", "url", "date_read", "note_id", "note_blob", "supersedes", "flags"]
@@ -51,7 +52,7 @@ def r10():
                    where=c[6], quote=c[7], url=c[8], date_read=c[9], note_id=id32, note_blob=b32, supersedes="")
         if rid in fixes:
             rec.update(quote=fixes[rid][1], note_id=id35, note_blob=b35, supersedes=id32)
-        rec["register_row_is_judgement"] = "yes" if REG[rec["input_id"]]["judgement"] else "no"
+        rec["register_row_is_judgement"] = "yes" if REG[REGID.get(rec["input_id"], rec["input_id"])]["judgement"] else "no"
         rec["chart_label_read"] = "yes" if re.fullmatch(r"[“\"]?[\d.,%£$ ]+[”\"]?", rec["quote"]) else "no"
         rec["flags"] = "judgement" if rec["register_row_is_judgement"] == "yes" else ""
         rows.append(rec)
@@ -106,7 +107,7 @@ def r11():
         m = re.match(r"REG-(I-[A-Z]\d+[a-z0-9]*)-(S\w+)$", rid)
         rec = dict(batch="R11", row=rid, source_id=m.group(2), input_id=m.group(1), read=c[1], quantity_label=c[2], number_stated=c[3], unit=c[4], period=c[5],
                    where=c[6], quote=c[7], url=c[8], date_read=c[9], note_id=id1, note_blob=b1, supersedes="")
-        rec["register_row_is_judgement"] = "yes" if REG[rec["input_id"]]["judgement"] else "no"
+        rec["register_row_is_judgement"] = "yes" if REG[REGID.get(rec["input_id"], rec["input_id"])]["judgement"] else "no"
         rec["chart_label_read"] = "yes" if re.fullmatch(r"[“\"]?[\d.,%£$ ]+[”\"]?", rec["quote"]) else "no"
         rec["flags"] = "judgement" if rec["register_row_is_judgement"] == "yes" else ""
         rows.append(rec)
@@ -188,7 +189,7 @@ def r12():
                 flags.append("blank:period")                       # the reader gave no period; never filled (README), the checker fails the row
             if rec["unit"] == "rule":
                 flags.append("rule-row")
-        rec["register_row_is_judgement"] = "yes" if REG[rec["input_id"]]["judgement"] else "no"
+        rec["register_row_is_judgement"] = "yes" if REG[REGID.get(rec["input_id"], rec["input_id"])]["judgement"] else "no"
         rec["chart_label_read"] = "yes" if re.fullmatch(r"[“\"]?[\d.,%£$ ]+[”\"]?", rec["quote"]) else "no"
         if rec["register_row_is_judgement"] == "yes":
             flags.append("judgement")
