@@ -1,6 +1,6 @@
 # 463: The chart generator: 2D figures from a spec
 
-- **Status:** ready; agent 3 (author, 2026-12-21); no longer waits for 451c
+- **Status:** done; PR 285 merged and retired 2026-12-21; 12 specs, scenario job, Charts tab; the x 34 job against the export's x 30 not yet checked (moved to 464c)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3

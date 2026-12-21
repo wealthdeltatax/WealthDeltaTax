@@ -265,7 +265,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "473c (Run 11, the top lines paying 160 percent o…)" },
-    { id: "3", name: "Agent 3", note: "463c (The chart generator), then 417c" },
+    { id: "3", name: "Agent 3", note: "417c (The spirit of the WDT in the author's plai…)" },
     { id: "4", name: "Agent 4", note: "464c (The 3D explorer)" },
     { id: "5", name: "Agent 5", note: "476r (Source confirmation, the remainder), then 461c" },
     { id: "6", name: "Agent 6", note: "438c (The model of record)" },
@@ -282,8 +282,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "451c", lane: "G", at: 0, len: 2, st: "hold", t: "Rename the results folders so each starts with its brief number", needs: [], why: "The author navigates `results/` by brief number.", files: "" },
     { id: "457r", lane: "E", at: 0, len: 1, st: "ready", t: "Source confirmation, the remainder: the files only the author can supply", needs: [], why: "", files: "" },
     { id: "461c", lane: "5", at: 0, len: 2, st: "hold", t: "Run 12: the conformed-sources run", needs: [{ id: "451c" }], why: "Repeat run 11 with every input the author's rulings changed (vintages, definitions, corrected figures, a source swapped) applied, and print run 11 against run 12 with an attribution per input.", files: "" },
-    { id: "463c", lane: "3", at: 0, len: 3, st: "ready", t: "The chart generator: 2D figures from a spec", needs: [], why: "Every figure the papers need is produced by a command from a short **chart spec** and a data table, never drawn by hand.", files: "" },
-    { id: "464c", lane: "4", at: 0, len: 3, st: "hold", t: "The 3D explorer: the extent of the WDT", needs: [{ id: "463c" }], why: "An interactive 3D chart of the space the WDT works in: where the promise holds, where it fails, how far the design reaches.", files: "" },
+    { id: "464c", lane: "4", at: 0, len: 3, st: "ready", t: "The 3D explorer: the extent of the WDT", needs: [], why: "An interactive 3D chart of the space the WDT works in: where the promise holds, where it fails, how far the design reaches.", files: "" },
     { id: "473c", lane: "2", at: 0, len: 2, st: "ready", t: "Run 11, the top lines paying 160 percent of wealth: a denominator check", needs: [], why: "", files: "" },
     { id: "475c", lane: "G", at: 0, len: 1, st: "hold", t: "Run 13, behavioural responses and growth feedback: the design", needs: [{ id: "461c" }], why: "Run 11 and run 12 are unreactive: the economy does not respond to the WDT (the \"controlled zero-effects\" baseline).", files: "" },
     { id: "476r", lane: "5", at: 0, len: 1, st: "ready", t: "Source confirmation, the remainder: the H3f split and the T6l gap", needs: [], why: "1.", files: "" },
