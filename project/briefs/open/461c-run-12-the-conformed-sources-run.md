@@ -9,6 +9,9 @@
 - **Depends on:** (479c, the council design, is read by the stacked-arm run that follows; run 12 does not wait for it);  442c (run 11: the design and driver this repeats); 454r to 460r (the source rulings); 417c and 418c (audit findings, if they are done); 473c (the burden pair and denominators it reuses); 476r (the H3f split: the register run 12 pins); 478c S3 and 475c read this run
 - **Read:** `results/442c-run11/` (run 11's report and export); the 460r report (which inputs changed); `research/source-check/ledger.csv`
 
+## Author note, 2026-12-21
+The author may retire run 12: much has changed, especially how and what is measured, run 11 gave the confidence in the model, and the source validation may take time or external help and must not hold the work back. If run 12 is retired, its measures (R5 to R11, the pair rule, the typed columns R12a, the declaration haircut arm R12b, the chart requirements) move into the council-design runs (480c, 488c); 478c S3, 438c and 475c are then re-pointed. Not decided: the brief stays as written until the author says.
+
 ## Goal
 Repeat run 11 with every input the author's rulings changed (vintages, definitions, corrected figures, a source swapped) applied, and print run 11 against run 12 with an attribution per input. This is the run whose inputs are conformed to confirmed sources; run 11 is the run that did not wait for them. The statement (437w) and the freeze (438c) are refreshed from it.
 

@@ -264,21 +264,21 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "479c (The council as a policy)" },
+    { id: "2", name: "Agent 2", note: "" },
     { id: "3", name: "Agent 3", note: "" },
     { id: "4", name: "Agent 4", note: "464c (The 3D explorer)" },
     { id: "5", name: "Agent 5", note: "461c (Run 12)" },
     { id: "6", name: "Agent 6", note: "478c (The tolerant zone and the declaration reve…), then 438c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "477r (Source confirmation, the remainder)" },
-    { id: "E", name: "You · decisions", note: "decisions for 457r, 475c, 478c, 479c" },
-    { id: "G", name: "Held", note: "417c (The spirit of the WDT in the author's plai…), then 451c, 475c" }
+    { id: "E", name: "You · decisions", note: "decisions for 457r, 475c, 478c" },
+    { id: "G", name: "Held", note: "417c (The spirit of the WDT in the author's plai…), then 451c, 480c, 475c, 481c, 482c, 483c, 484c, 485c, 486c, 487c, 488c, 489c" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
     { id: "417c", lane: "G", at: 0, len: 4, st: "hold", t: "The spirit of the WDT in the author's plain English, compared with the code", needs: [], why: "Find where the code does not do what the author means.", files: "project/audit/spirit/ (new: statement, claims, comparison, f…" },
-    { id: "438c", lane: "6", at: 0, len: 4, st: "hold", t: "The model of record: reference, freeze and extension guide", needs: [{ id: "479c" }, { id: "461c" }], why: "The author wants a fully comprehensive model so future work can be built on it.", files: "model-specs/model-book.md (new); project/tools/ and a workfl…" },
+    { id: "438c", lane: "6", at: 0, len: 4, st: "hold", t: "The model of record: reference, freeze and extension guide", needs: [{ id: "488c" }, { id: "461c" }], why: "The author wants a fully comprehensive model so future work can be built on it.", files: "model-specs/model-book.md (new); project/tools/ and a workfl…" },
     { id: "451c", lane: "G", at: 0, len: 2, st: "hold", t: "Rename the results folders so each starts with its brief number", needs: [], why: "The author navigates `results/` by brief number.", files: "" },
     { id: "457r", lane: "E", at: 0, len: 1, st: "ready", t: "Source confirmation, the remainder: the files only the author can supply", needs: [], why: "", files: "" },
     { id: "461c", lane: "5", at: 0, len: 2, st: "hold", t: "Run 12: the conformed-sources run", needs: [], why: "Repeat run 11 with every input the author's rulings changed (vintages, definitions, corrected figures, a source swapped) applied, and print run 11 against run 12 with an attribution per input.", files: "" },
@@ -286,7 +286,16 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "475c", lane: "G", at: 0, len: 1, st: "hold", t: "Run 13, behavioural responses and growth feedback: the design", needs: [{ id: "461c" }], why: "Run 11 and run 12 are unreactive: the economy does not respond to the WDT (the \"controlled zero-effects\" baseline).", files: "" },
     { id: "477r", lane: "O", at: 0, len: 1, st: "hold", t: "Source confirmation, the remainder: the fifth reader pass (T5d)", needs: [], why: "One row, I-T5d: the share of gains of the 5,000 largest gainers in 2020 and of taxpayers over £125,140.", files: "" },
     { id: "478c", lane: "6", at: 0, len: 3, st: "author", t: "The tolerant zone and the declaration revenue distortion, repinned to the model of record", needs: [], why: "", files: "" },
-    { id: "479c", lane: "2", at: 0, len: 2, st: "ready", t: "The council as a policy: the wiring, and the design of the whole WDT (theory, no runs)", needs: [], why: "", files: "" }
+    { id: "480c", lane: "G", at: 0, len: 2, st: "hold", t: "The council design, Build 1: record the failures and the action paths; resampled history and the fund return as a lever", needs: [], why: "", files: "" },
+    { id: "481c", lane: "G", at: 0, len: 2, st: "hold", t: "The council design, Build 2: the funding level, the target forms and the council's priority rule", needs: [{ id: "480c" }], why: "", files: "" },
+    { id: "482c", lane: "G", at: 0, len: 2, st: "hold", t: "The council design, Build 3: the threshold calendar plus the council's adjustment", needs: [{ id: "480c" }], why: "", files: "" },
+    { id: "483c", lane: "G", at: 0, len: 2, st: "hold", t: "The council design, Build 4: the assessment-window mix as a full share vector", needs: [{ id: "480c" }], why: "", files: "" },
+    { id: "484c", lane: "G", at: 0, len: 1, st: "hold", t: "The council design, Run 0: the pilot, about 12 cells timed once", needs: [{ id: "480c" }, { id: "481c" }, { id: "482c" }, { id: "483c" }], why: "", files: "" },
+    { id: "485c", lane: "G", at: 0, len: 3, st: "hold", t: "The council design, Run 1: the baseline council across all scenarios", needs: [{ id: "484c" }], why: "", files: "" },
+    { id: "486c", lane: "G", at: 0, len: 3, st: "hold", t: "The council design, Run 2: nine policies across eight scenarios", needs: [{ id: "485c" }], why: "", files: "" },
+    { id: "487c", lane: "G", at: 0, len: 3, st: "hold", t: "The council design, Run 3: add one, leave one out", needs: [{ id: "486c" }], why: "", files: "" },
+    { id: "488c", lane: "G", at: 0, len: 3, st: "hold", t: "The council design, Run 4: the chosen policies across 36 scenarios", needs: [{ id: "486c" }, { id: "487c" }], why: "", files: "" },
+    { id: "489c", lane: "G", at: 0, len: 3, st: "hold", t: "The council design, Run 5: 10,000 paths on the worst scenarios", needs: [{ id: "488c" }], why: "", files: "" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -418,8 +427,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "tag", "t": "Tag the legacy models", "tag": "later", "when": "Any time", "why": "Mark the last commit with the legacy models before the clean-up as `legacy-models-2026-11`.", "steps": ["`git tag legacy-models-2026-11 <commit>` then `git push origin legacy-models-2026-11`"], "qs": []},
     {"id": "457r", "t": "457r: Source confirmation, the remainder", "tag": "decision", "when": "Needed for 457r", "why": "", "steps": [], "qs": ["the files in research/drop (list: WANTED.csv)"], "bar": "457r"},
     {"id": "475c", "t": "475c: Run 13, behavioural responses and growth f…", "tag": "decision", "when": "Needed for 475c", "why": "Run 11 and run 12 are unreactive: the economy does not respond to the WDT (the \"controlled zero-effects\" baseline).", "steps": [], "qs": ["the author, for which responses to explore and the ranges"], "bar": "475c"},
-    {"id": "478c", "t": "478c: The tolerant zone and the declaration reve…", "tag": "decision", "when": "Needed for 478c", "why": "", "steps": [], "qs": ["the author after S2 (add the burden pair as a follow-up stage", "run a pace where the council acts, x 30", "three seeds of 1,000 paths)"], "bar": "478c"},
-    {"id": "479c", "t": "479c: The council as a policy", "tag": "decision", "when": "Needed for 479c", "why": "", "steps": [], "qs": ["the author after S1 (the council's action set: which levers the model lets the council move, and which stay set per scenario)"], "bar": "479c"}
+    {"id": "478c", "t": "478c: The tolerant zone and the declaration reve…", "tag": "decision", "when": "Needed for 478c", "why": "", "steps": [], "qs": ["the author after S2 (add the burden pair as a follow-up stage", "run a pace where the council acts, x 30", "three seeds of 1,000 paths)"], "bar": "478c"}
   // todo:end
   ];
   var TODO_BY_ID = {}, TODO_BY_BAR = {};

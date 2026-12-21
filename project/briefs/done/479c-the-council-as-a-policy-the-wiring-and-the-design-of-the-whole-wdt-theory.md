@@ -1,6 +1,6 @@
 # 479c: The council as a policy: the wiring, and the design of the whole WDT (theory, no runs)
 
-- **Status:** ready; agent 2 (author, 2026-12-21); a design brief: read code, write documents, run nothing; stops for the author after S1; Manual mode
+- **Status:** done; PR 292 merged and retired 2026-12-21
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2

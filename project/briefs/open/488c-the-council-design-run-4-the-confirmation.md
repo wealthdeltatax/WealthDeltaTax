@@ -1,0 +1,25 @@
+# 488c: The council design, Run 4: the chosen policies across 36 scenarios
+
+- **Status:** hold; written 2026-12-21 from 479c (author: build and run alongside run 12, merged design); the author assigns an agent
+- **Agent:** none
+- **Needs:** 486c, 487c
+- **Length:** 3
+- **Asks:** none
+- **Author/date:** K. Ogata with the guru, 2026-12-21
+- **Depends on:** 479c (retired: the design); 442c (run 11: the model and the cells it reproduces)
+- **Read:** `results/479c-council-design/{wiring,gaps,design}.md`; `project/decisions.md` (2026-12-21); `project/agents/agent-code.md`
+
+## What
+R4 of design.md section 6.2.
+
+## The work
+Three policies on 36 scenarios, 3 seeds. Also the burden pair (wealth-tax and income-tax equivalent, income = change in net worth, decisions 2026-12-21), the beneficiary block, the funding mix (M1a+M1b+M1c-M1d = M1), the stability, payability and equity measures of 461c R5 to R11, the tolerant zone and the declaration haircut arm (478c) for the recommended policies only, and the tier and curve outputs of 480c.
+
+## Rules
+The run is split into **separate workflow jobs**: a matrix of cell groups, each job writes its own cells and prints its own sha256, a failed job is rerun alone, and the merge step only concatenates. Workflow named with the brief number first; results in `results/<NNN>c-<name>/`. Run `--plan` first and report the runner-hours against the design's estimate before the full run (author, 2026-12-21: a long run is fine, split it into more jobs). Mode: Manual.
+
+## Done when
+The confirmed frontier and the full measure set for each recommended policy. Every claim about code cites a file and line; `check_agent_docs.py` and `build_lane_plan.py --check` pass; the full suites pass on Actions.
+
+## Out of scope
+Any change to the default model; the papers; behavioural responses (475c); a forecast in the council (the council sees only the past).
