@@ -6,6 +6,8 @@ A change on the waterfall side (pace, levy, cap, targets) reads only the past by
 
 ## The question for the author: which levers does the council move?
 
+**Answered 2026-12-21; `design.md` section 0 holds the ruling.** Below is the split as proposed before the answer: the author also moved the target, approach speed, x, rates both ways and s, n, p to the council.
+
 Proposed split (the guru's and author's to change):
 
 | group | levers | reason |
@@ -54,7 +56,7 @@ Three decisions are needed:
 | G6 | causal versions of the size rule and ring-fence, or their exclusion | replace whole-run stress with trailing windows | M, or zero if excluded |
 | G7 | levy rule in both directions | tau_h and tau_f on the runway, with a floor at the base | M |
 | G8 | fund return as a lever | the sweep is a driver patch (`results/run10/run.py:139`, `r + shift`). The return shares its draws with household wealth | S for a lever; L for an independent return process |
-| G9 | window mix as three axes | `assessment_window` takes named mixes only (`core/window.py:264,273-284`); a share vector and a synchronised share are needed | M |
+| G9 | window mix as three axes | `assessment_window` takes named mixes only (`core/window.py:12,18-32`); a share vector and a synchronised share are needed | M |
 | G10 | windows with the legacy arm and an annual kernel | windows settle cash only (household arm); the wealth path does not feel the deferral | L; state as a limit instead |
 | G11 | the action count | level changes are kept for pace (`council.result`) and the ladders (`raw.thr`); top-up, gate and release counts need summing in the driver | S |
 
