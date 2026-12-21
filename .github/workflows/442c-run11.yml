@@ -144,5 +144,5 @@ jobs:
       out_dir: out
       artifact: ${{ format('472c-r1-{0}', github.run_id) }}
       timeout: 350
-      print: meta.json r1check.json r1.csv
-      print_max_kb: 9000
+      print: meta.json r1check.json r1.csv r1-denominators.csv
+      print_max_kb: 16000
