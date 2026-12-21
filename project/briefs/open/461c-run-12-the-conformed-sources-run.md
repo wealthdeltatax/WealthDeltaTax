@@ -2,7 +2,7 @@
 
 - **Status:** hold; agent 5 after 460r and 451c (author, 2026-12-20); Manual mode
 - **Agent:** 5
-- **Needs:** 451c, 460r
+- **Needs:** 451c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-20

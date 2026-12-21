@@ -265,7 +265,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "473c (Run 11, the top lines paying 160 percent o…)" },
-    { id: "3", name: "Agent 3", note: "417c (The spirit of the WDT in the author's plai…), then 463c" },
+    { id: "3", name: "Agent 3", note: "463c (The chart generator), then 417c" },
     { id: "4", name: "Agent 4", note: "464c (The 3D explorer)" },
     { id: "5", name: "Agent 5", note: "474r (Source confirmation, the remainder), then 461c" },
     { id: "6", name: "Agent 6", note: "438c (The model of record)" },
@@ -277,7 +277,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
   // plan:start
   var B = [
-    { id: "417c", lane: "3", at: 0, len: 4, st: "ready", t: "The spirit of the WDT in the author's plain English, compared with the code", needs: [], why: "Find where the code does not do what the author means.", files: "project/audit/spirit/ (new: statement, claims, comparison, f…" },
+    { id: "417c", lane: "3", at: 0, len: 4, st: "hold", t: "The spirit of the WDT in the author's plain English, compared with the code", needs: [], why: "Find where the code does not do what the author means.", files: "project/audit/spirit/ (new: statement, claims, comparison, f…" },
     { id: "438c", lane: "6", at: 0, len: 4, st: "hold", t: "The model of record: reference, freeze and extension guide", needs: [{ id: "417c" }, { id: "451c" }, { id: "461c" }], why: "The author wants a fully comprehensive model so future work can be built on it.", files: "model-specs/model-book.md (new); project/tools/ and a workfl…" },
     { id: "451c", lane: "G", at: 0, len: 2, st: "hold", t: "Rename the results folders so each starts with its brief number", needs: [], why: "The author navigates `results/` by brief number.", files: "" },
     { id: "457r", lane: "E", at: 0, len: 1, st: "ready", t: "Source confirmation, the remainder: the files only the author can supply", needs: [], why: "", files: "" },

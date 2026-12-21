@@ -1,6 +1,6 @@
 # 417: The spirit of the WDT in the author's plain English, compared with the code
 
-- **Status:** ready (run 11 merged 2026-12-20); moved after run 11 (442c) as a separate validation of it (author, 2026-12-19: run 11 will change to absorb the new findings, so the audit reads the code and briefs that produced it; corrections it finds go to a validation run, briefed when it reports); assigned to agent 3 (author, 2026-12-18); starts when its Needs clear. Staged (author, 2026-12-14): to be run late, right before the author is ready to start writing papers. Not before the model briefs 408c to 415c are done.
+- **Status:** hold (author, 2026-12-21); agent 3 keeps the lane and must read no code or briefs before S1 (the independence rule); starts when the author releases it
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3
