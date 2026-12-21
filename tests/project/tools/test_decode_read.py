@@ -142,3 +142,20 @@ def test_the_headline_driver_prints_a_peak_memory_line():
     line = ns["peak_mem"]()
     assert line.startswith("peak ") and line.endswith(" MB") and int(line.split()[1]) > 0
     assert "peak_mem()" in src.split("def job(item):")[1].split("def ", 1)[0]
+
+
+def test_a_byte_order_mark_anywhere_in_a_line_is_dropped(tmp_path):
+    """473c friction: three chunk lines carried a mark that the decoder rejected as not base64."""
+    lines = FIXTURE.read_bytes().split(b"\n")
+    bom = b"\xef\xbb\xbf"
+    out = []
+    for i, ln in enumerate(lines):
+        if ln.strip() and i % 7 == 3:
+            m = dr.PREFIX.match(ln)
+            k = m.end() if m else 0
+            ln = bom + ln if i % 2 else ln[:k] + bom + ln[k:k + 4] + bom + ln[k + 4:]
+        out.append(ln)
+    log = tmp_path / "bom.log"
+    log.write_bytes(b"\n".join(out))
+    assert decode(log, tmp_path / "out") == 0
+    assert (tmp_path / "out" / "small.csv").read_bytes() == CSV
