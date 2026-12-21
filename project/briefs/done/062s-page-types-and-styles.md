@@ -1,6 +1,6 @@
 # 062: Site: page types and styles (site.md B8)
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-18
 - **Depends on:** B1 (029s, merged)
 - **Read:** `docs/restructure/site/nav.md` sections 2 (2.1 to 2.6), 7, 8 and 10 (decisions 1, 2, 5, 6, 8, 11, 12); `docs/restructure/site.md` section 8 (B8 row, 8.1, 8.2); `docs/restructure/site/hooks.md` section 6 (draft banner, `WDT_MODE`); `docs/restructure/site/figures.md` only where it sets print or layout limits (figure width, reference table `details`); `registry/pages.yml` (page types, the `old-wp` row and its alias); `site/_quarto.yml` (the `format.html.css` list and `include-in-header`); `site/style/` (existing CSS, to avoid class clashes); `site/pages/404.qmd`; `docs/agents/web.md` (the local build).

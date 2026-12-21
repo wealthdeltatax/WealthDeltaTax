@@ -1,6 +1,6 @@
 # 046: Model v3 V3-1: scaffold, interface and rules tests
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-18
 - **Depends on:** none (architecture approved)
 - **Read:** `docs/model-v3/architecture.md` sections 1, 2.9, 5, 6.1 and 6.2; `docs/model-v3/acceptance.md` sections 2, 3 (V3-1 row) and 4; `docs/model-v3/country-pack.md` (the 038c scan, classes N, T and A); `docs/agents/code.md`.

@@ -1,6 +1,6 @@
 # 117 (W5a): The household hook, untaxed
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-22
 - **Depends on:** 116c, 115c, 114c, 113c (merged)
 - **Read (block 0: the first two only):** (1) `docs/model-v3/kernel-wiring-design.md` sections 2.3, 2.4, 3.2, 3.6 and the W5 row of section 4; (2) `docs/agents/code.md`. Later, by block: `model_v3/runner/arm.py` (`LegacyHook`); `model_v3/core/household.py` and `cells.py` (`run_cell`, `scaled`) with their tests; `model_v3/core/kernel.py` (`step_year`, `grow_and_consume`, `Book`); `model_v3/core/revenue.py:83,241` (sites 2 and 3); `docs/model-v3/cell-baseline.md` ("Rerun" section only); the pack `decile_composition.csv`, `cell_weights.csv` and register rows I-D1h to I-D1k, I-D9a to I-D9d.

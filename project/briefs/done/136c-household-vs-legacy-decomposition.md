@@ -1,6 +1,6 @@
 # 136: Why the household arm differs from legacy: flow and revenue decomposition
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-22
 - **Depends on:** 124c (merged); independent of 133c (runs at the three grid points that complete)
 - **Read (block 0: the first two only):** (1) `docs/model-v3/household-arm-run.md` (the checks, the household and legacy tables, "Odd"); (2) `docs/agents/code.md`. Later, by block: `model_v3/runner/arm.py` (`LegacyHook`, `HouseholdHook.account`); `docs/model-v3/household-arm-account/account_table.py` and `ledger_table.py` (how the account is read); `model_v3/core/burden.py` (M2, M2d definitions); `docs/model-v3/outputs.yml` (M1a, M2, M4a, P6 titles and units, read only).

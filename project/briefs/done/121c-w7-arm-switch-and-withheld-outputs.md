@@ -1,6 +1,6 @@
 # 121 (W7): The arm switch, labels and withheld outputs
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-22
 - **Depends on:** 120c (merged)
 - **Read (block 0: the first two only):** (1) `docs/model-v3/kernel-wiring-design.md` sections 3.6, 3.7 and the W7 row of section 4; (2) `docs/agents/code.md`. Later, by block: `model_v3/runner/runner.py` (`core_run`, `env_of`, `RUN`, `headlines`); `model_v3/runner/arm.py` (`HouseholdHook`, `line_state`, `returns`, `d10_pension`); `docs/model-v3/household-arm-account/account_table.py` (`setup`, `SPEC`: how the hook is built today, to be reused, not copied); `model_v3/runner/out_burden.py`, `out_support.py` (the sites that pass `c`); `docs/model-v3/outputs.yml` (read only).

@@ -1,6 +1,6 @@
 # 025: Reassign the ledger to shortcodes
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-17
 - **Depends on:** 013g stages B and C (merged); `docs/restructure/shortcodes.md` and `docs/restructure/ids-map.md` (merged). Runs in parallel with 019s, 021s and 024r.
 - **Read:** `docs/restructure/shortcodes.md`, `docs/restructure/ids-map.md`, `docs/restructure/ledger.md`, `docs/restructure/ledger-sections.md`, `docs/restructure/map.md`, `docs/restructure/template.md` section 3, `docs/model-v3/outputs.yml` (elements). Open an old paper in `source/` only where a section's subject is unclear.

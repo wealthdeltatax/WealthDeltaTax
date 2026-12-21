@@ -1,6 +1,6 @@
 # 099: Extract the moments from the research already held
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-21
 - **Depends on:** none
 - **Read:** `docs/model-v3/household-flow-plan.md`; `docs/research/095r-bozio-2013-reading.md` (done by the guru; do not redo); `docs/research/096r-cohort-cell-design.md` section 5 (the validation moments); `docs/research/095r-uk-household-flow-evidence-map.md`; and, so that nothing is redone or contradicted, `docs/research/097r-open-series-collection.md` (sections 9 and 10) and `docs/research/098r-was-tables-and-population.md` (section 9), which already hold, as checked CSVs in `docs/research/data/097r/` and `098r/`: ONS household flows, saving and the pension split, the national balance sheet, NMG variables, HMRC tables, WAS tables 2.5, 2.11 and 2.13, ONS population and qx, and ETB tables 3b and 4b.

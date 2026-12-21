@@ -1,6 +1,6 @@
 # 018: Hook resolution, data interface and the Data block
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-17
 - **Depends on:** 013g stage C (merged); part of 013g stage D. Runs in parallel with 2 (with 017s, 019s, 020w, 021s).
 - **Read:** `docs/restructure/template.md` (sections 4, 6 and 6a), `docs/model-v3/outputs.yml`, `docs/model-v3/metrics.md` (summary forms and reading rules), `docs/model-v3/inputs.md` (row format), and `pipeline/` file names. Nothing else need be opened.

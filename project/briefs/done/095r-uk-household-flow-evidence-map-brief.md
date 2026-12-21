@@ -1,6 +1,6 @@
 # 095: UK evidence and calibration map for household wealth flows (test C)
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-20
 - **Depends on:** 093r (merged); runs in parallel with 094r
 - **Read:** `docs/research/093r-consumption-depletion-evidence.md` (all; its section 7 lists the next evidence to fetch); `docs/hypotheses/household-consumption-and-wealth-replenishment.md` (sections 11 to 14); `docs/model-v3/inputs.md` (I-W3a to I-W3d, I-D4 rows, S5 on top-tail coverage); `docs/agents/reference/research/reference-workflow.md`; archived `docs/archive/briefs/080r-declared-alpha-evidence.md`.

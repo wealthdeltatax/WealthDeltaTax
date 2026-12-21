@@ -1,6 +1,6 @@
 # 120 (W6): The public ledger by class, with death and terminal payments reconciled in the year
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-22
 - **Depends on:** 119c (merged)
 - **Read (block 0: the first two only):** (1) `docs/model-v3/kernel-wiring-design.md` sections 3.5 and the W6 row of section 4; (2) `docs/agents/code.md`. Later, by block: `model_v3/runner/arm.py` (`HouseholdHook.pre`, `post`, `reconcile`, `account`); `model_v3/core/revenue.py` (`run_lines`, `fund`, `revenue`, `identity`); `model_v3/core/kernel.py` (`state_true`, the refund cap); `tests/model_v3/test_household_tax.py`.

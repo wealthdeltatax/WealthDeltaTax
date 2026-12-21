@@ -1,6 +1,6 @@
 # 078: Run v2 once at logistic_ln_ref and record its output as a fixture
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-19
 - **Depends on:** none (074c's table is on branch `brief/052c-rework`: `git show origin/brief/052c-rework:docs/model-v3/i1-gap.md`)
 - **Read:** `docs/model-v3/i1-gap.md` (above, "Not recovered" and "Recommended fix"); `docs/model-v3/architecture.md` lines 228 to 233 (I1, I2); `docs/model-v3/tornado.md` section 4; `model_v2/README.md`, `model_v2/WDT_Code_Reference.md`, `model_v2/WDT_Params.toml` (the `logistic_ln_ref` scenario at its line about 915); `synthesis.md` section 10 (the recorded 7.34); `docs/agents/code.md`.

@@ -1,6 +1,6 @@
 # 087: Supporting outputs into Samples
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-20
 - **Depends on:** 084c
 - **Read:** `docs/archive/briefs/055c-v3-10-range-runner.md` (gotcha 4); `docs/archive/briefs/054c-v3-9-supporting-metrics.md` (progress block, gotchas); `model_v3/runner/out_support.py` (the stub); `model_v3/core/support.py`; `docs/model-v3/outputs.yml` entries O7, OD1, OW1, OW2, OW3, OM1, OS1; `docs/model-v3/metrics.md` rows M7, M7c, M7d (M7e is dropped), M9, M13, M14, M15a, M15b, S1.

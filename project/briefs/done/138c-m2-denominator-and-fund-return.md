@@ -1,6 +1,6 @@
 # 138: M2 on total wealth, and the fund's return as a labelled scenario axis
 
-- **Status:** ready (after 137c and 135c: all three touch `arm.py`)
+- **Status:** done (retired, in `done/`); the Status line was left at `ready (after 137c and 135c: all three touch 'arm.py')` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-23
 - **Depends on:** 136c (merged), 137c, 135c
 - **Read (block 0: the first two only):** (1) `docs/model-v3/household-vs-legacy.md` (Defects list 1; the P6 and M1c sections); (2) `docs/agents/code.md`. Later: `model_v3/core/revenue.py` (`line_flows`, `w0`, the fund's return); `model_v3/runner/arm.py` (the fund's safe stand-in); `docs/model-v3/household-arm-run/run_grid.py`.

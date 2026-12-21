@@ -1,6 +1,6 @@
 # 285: Corporate levy sensitivity: the levy rate, the listed base and the credited share at their ranges, and what the levy costs companies
 
-- **Status:** review (PR open)
+- **Status:** done (retired, in `done/`); the Status line was left at `review (PR open)` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 2

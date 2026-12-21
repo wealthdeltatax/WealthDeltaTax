@@ -1,6 +1,6 @@
 # 112: Design: wiring the household step into the kernel's payer lines
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-22
 - **Depends on:** 108c, 110c, 111c (merged)
 - **Read (block 0: the first two only):** (1) `docs/research/104r-parameter-map-design.md` sections 3, 4 and 5 (conventions, public side, interface gaps); (2) `docs/model-v3/architecture.md` sections 2 and 5.1 (modules, layers, the payer-line book). Later, by block: `model_v3/core/kernel.py` (`grow_and_consume`, the book, routes, lien, `_move`); `model_v3/core/household.py`, `cells.py`; `model_v3/runner/runner.py` and `revenue.py`, `burden.py`, `support.py` (the five sites of `(1+g)(1-c)`); `docs/model-v3/cell-baseline.md` (the "Rerun" section only); `docs/decisions.md` (settlement, convention, public ledger rulings).

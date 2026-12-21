@@ -1,6 +1,6 @@
 # 291: Read a finished run without writing a workflow
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1

@@ -1,6 +1,6 @@
 # 295: Extend the horizon past 100 years
 
-- **Status:** review (PR open)
+- **Status:** done (retired, in `done/`); the Status line was left at `review (PR open)` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 1

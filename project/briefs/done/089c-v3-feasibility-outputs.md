@@ -1,6 +1,6 @@
 # 089: Feasibility map and stress test outputs into Samples (OF1, CK1)
 
-- **Status:** ready (139c and 150c merged; design set 2026-11-23, below; block 1 done on the branch)
+- **Status:** done (retired, in `done/`); the Status line was left at `ready (139c and 150c merged; design set 2026-11-23, below; block 1 done on the branch)` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-20
 - **Depends on:** 084c, 088c, 083c, 140c (the household-arm diagnostic, 2026-11-23) and the author's ruling on the feasibility rule after it
 - **Read:** `docs/model-v3/f1-diagnostic/report.md` (from 083c); `model_v3/runner/sweeps.py` (`feasibility`, `choose`, `stress`, `CLOSED`); `model_v3/runner/out_sweeps.py`; `docs/model-v3/outputs.yml` entries OF1 and the CK1 check; `docs/model-v3/metrics.md` rows F1 and CK1.

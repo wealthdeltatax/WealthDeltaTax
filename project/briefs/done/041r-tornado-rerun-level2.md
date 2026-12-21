@@ -1,6 +1,6 @@
 # 041: Research: rerun the tier 1 tornado with the level 2 return band
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-18
 - **Depends on:** 036r merged (done); 035g items 1 and 4 decided
 - **Read:** `docs/model-v3/tornado.md` and `docs/model-v3/tornado/` (scripts and CSV); `docs/model-v3/returns-method.md` sections 1, 4 and 5; `docs/model-v3/stage-c-decisions.md` items 1 and 4; `docs/model-v3/inputs.md` rows I-D1a to I-D1g (now 274 rows); `docs/agents/research.md`.

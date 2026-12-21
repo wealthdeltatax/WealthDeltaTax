@@ -1,6 +1,6 @@
 # 094: Map the v3 kernel and specify accounting-consistent household accounts (tests A and B)
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-20
 - **Depends on:** 093r (merged)
 - **Read:** `docs/research/093r-consumption-depletion-evidence.md` (sections 1, 3, 4); `docs/hypotheses/household-consumption-and-wealth-replenishment.md` (sections 10 to 14); `model_v3/core/kernel.py` (`grow_and_consume`, the return paths, the WDT and fund steps); `model_v3/core/`, `model_v3/runner/`, `model_v3/pack/GBR/` as needed; `docs/model-v3/inputs.md` (I-D14c, I-D1a, I-D10b, I-W3a to I-W3d); `docs/model-v3/outputs.yml`; archived `docs/archive/briefs/080r-declared-alpha-evidence.md` (research-note form).

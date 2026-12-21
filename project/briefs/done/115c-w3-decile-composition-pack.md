@@ -1,6 +1,6 @@
 # 115 (W3): Decile class composition in the pack
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-22
 - **Depends on:** 114c (merged), 109c (pack v2)
 - **Read (block 0: the first two only):** (1) `docs/model-v3/kernel-wiring-design.md` section 2.2 and the W3 row of section 4; (2) `docs/agents/code.md`. Later, by block: `docs/model-v3/kernel-wiring/decile_composition.py` and `.csv` (the derivation and its output); `model_v3/pack/build_gbr.py` (the `cells()` function from 109c is the model to follow); `model_v3/core/pack.py` (loader and cross-checks); `tests/model_v3/test_pack.py` and `tests/model_v3/fixtures/pack_ZZZ/`; `model_v3/pack/GBR/band_composition.csv`.

@@ -1,6 +1,6 @@
 # 058: The validator and fixture read `line_horizons` and the added run fields
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-18
 - **Depends on:** none (045g and 056c are merged)
 - **Read:** `docs/brief-suggestions.md` (entry "Validator and fixture ignore `line_horizons`"); `docs/model-v3/outputs.yml` (header `run_fields_added`, OW3 `line_horizons`); `pipeline/validate_outputs.py` (`load_entries`, V7, V8, V12); `tests/data/make_fixture.py`; `docs/restructure/site/hooks.md` 3.4 and 4.6 (read only).

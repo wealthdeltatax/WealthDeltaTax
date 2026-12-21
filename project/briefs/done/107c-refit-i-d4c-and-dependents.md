@@ -1,6 +1,6 @@
 # 107: Refit I-D4c and the rows that quote its threshold
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-21
 - **Depends on:** 106c (merged)
 - **Read:** the 106c addendum in `docs/research/012r-b1-derivations.md` (method, scaling factor 1.0934, I-D4c result 91.5%, threshold 1.78 times W_min = £267,412); rows I-D4b, I-D4c, I-H2a1 to I-H2a10, I-M6a, I-M6h and the I-W6 coverage notes in `docs/model-v3/inputs.md`; `docs/model-v3/judgement-decisions.md`; `docs/research/data/102r/existing_row_audit.csv`; `model_v3/core/base.py` (what reads I-D4c).

@@ -1,6 +1,6 @@
 # 122: Manifest `arms`, the validator, and the tornado head under the household arm
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-22
 - **Depends on:** 121c (merged)
 - **Read (block 0: the first two only):** (1) `docs/model-v3/household-arm-outputs.md` (the proposed manifest amendment and the OT1 row); (2) `docs/agents/code.md`. Later: `docs/model-v3/outputs.yml`; `pipeline/validate_outputs.py` (`ENTRY_FIELDS`, V7, V12); `docs/restructure/site/hooks.md` section 3.4 (V1 to V12); `model_v3/runner/sweeps.py` (the M3 head, line ~81); `tests/data/test_validate_outputs.py`.

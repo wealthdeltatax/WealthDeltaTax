@@ -1,6 +1,6 @@
 # 289: How the six retired taxes' receipts move with asset prices and downturns (evidence note)
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Agent:** openai
 - **Needs:** ~283r
 - **Length:** 1

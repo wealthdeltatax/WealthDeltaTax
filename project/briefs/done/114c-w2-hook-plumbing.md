@@ -1,6 +1,6 @@
 # 114 (W2): Hook plumbing with the legacy hook only
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-22
 - **Depends on:** 113c (merged: `tests/model_v3/fixtures/legacy_digest.json`)
 - **Read (block 0: the first two only):** (1) `docs/model-v3/kernel-wiring-design.md` sections 3.2, 3.6, 3.7 and the W2 row of section 4; (2) `docs/agents/code.md` ("Adding or filling a model module", "Layer check", "Long builds"). Later, by block: `model_v3/core/kernel.py` (`step_year`, `grow_and_consume`, `run_lines`); `model_v3/runner/revenue.py:83,241`, `burden.py:175`, `support.py:132,154`; `model_v3/runner/runner.py` (`core_run`, where `c` is read); `docs/model-v3/architecture.md` 5.1 and 6.1.

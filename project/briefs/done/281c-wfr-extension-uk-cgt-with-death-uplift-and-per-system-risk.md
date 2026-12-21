@@ -1,6 +1,6 @@
 # 281: WFR extension: UK-style CGT with the death uplift, and risk priced per system (259c, 271c follow-up)
 
-- **Status:** underway; handover from agent 4 (out of tokens), see the note at the end
+- **Status:** done (retired, in `done/`); the Status line was left at `underway; handover from agent 4 (out of tokens), see the note at the end` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 2

@@ -1,6 +1,6 @@
 # 017: Site IDs, URLs and the fate of the old registry
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-17
 - **Depends on:** 013g stage C (merged); part of 013g stage D. Runs in parallel with 2 (with 018s, 019s, 020w, 021s).
 - **Read:** `registry/papers.yml`, `registry/contents.yml`, the pipeline file list (names only), `docs/restructure/map.md`, `docs/restructure/ledger.md` sections 1 and 7, and brief `007w-crosslink-repair.md`. Nothing else need be opened.

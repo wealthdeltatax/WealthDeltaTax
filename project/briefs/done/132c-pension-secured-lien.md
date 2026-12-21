@@ -1,6 +1,6 @@
 # 132: Pension-secured lien for the tax a line cannot pay from non-pension wealth
 
-- **Status:** ready (coordinate with 128c: both touch `arm.py` and the ledger; whichever merges second rebases)
+- **Status:** done (retired, in `done/`); the Status line was left at `ready (coordinate with 128c: both touch 'arm.py' and the ledger; whichever merges second rebases)` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-22
 - **Depends on:** 127c (merged), 120c (ledger)
 - **Read (block 0: the first two only):** (1) `docs/model-v3/household-arm-i1-floor.md` (the fix and the two cases); (2) `docs/agents/code.md`. Later, by block: `model_v3/runner/arm.py` (`HouseholdHook.pre`, `post`, `_pay`, `reconcile`, `account`, the 127c floor); `model_v3/core/household.py` (`apply_payment`, `lien`); `model_v3/core/revenue.py` (the ledger recursion, `receipts`); `model_v3/core/kernel.py` (the Route B lien: `LB`, `r_def`, `settle_B`: read only, to reuse its rate and settlement points).

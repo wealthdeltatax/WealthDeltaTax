@@ -1,6 +1,6 @@
 # 146: Evidence and mapping for two scenario axes: per-path GDP growth, and the top tail
 
-- **Status:** ready (research only; can start now; feeds 147c and 148c)
+- **Status:** done (retired, in `done/`); the Status line was left at `ready (research only; can start now; feeds 147c and 148c)` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-23
 - **Depends on:** 128c (merged), 129r (merged)
 - **Read (block 0: the first two only):** (1) `docs/model-v3/household-arm-paths.md` (what varies per path; GDP growth is fixed) and `docs/research/129r-was-access-audit.md` (the P5 top-tail row: Advani, Summers and Tarrant 2025, top-1% share 14.4% to 16.5% across sources); (2) `docs/agents/research.md`. Later: `model_v3/core/revenue.py` (`gdp_growth`; read only) and the return generator rows in `docs/model-v3/inputs.md` (I-D1a to I-D1g); the held JST series in the pack (read only); `docs/model-v3/household-arm-validation.md` (BF-13); the tail lines (D10a, D10b, RL3 to RL1) and I-D1l in `docs/model-v3/inputs.md` and `household-arm-account.md`; the AST PDF in `docs/research/data/129r/` through `pipeline/to_markdown.py`, only the pages you cite.

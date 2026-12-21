@@ -1,6 +1,6 @@
 # 113 (W1): Capture the legacy reference digest before any wiring
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-22
 - **Depends on:** 112r (merged)
 - **Read:** (1) `docs/model-v3/kernel-wiring-design.md` section 3.7 (the legacy switch and the digest) and the W1 row of 4.0; (2) `model_v3/runner/runner.py` (`digest`, `Samples`, `core_run`) and the existing determinism tests in `tests/model_v3/`; `docs/agents/code.md`.

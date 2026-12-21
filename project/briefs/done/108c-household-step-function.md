@@ -1,6 +1,6 @@
 # 108: The household step function (pure function, not wired in)
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-21
 - **Depends on:** 104r (merged), 106c (merged)
 - **Read:** `docs/research/104r-parameter-map-design.md` sections 3 and 5.1 (conventions, worked cases, the proposed signature); `docs/research/data/104r/conventions_worked.py` and its CSVs (the worked household whose dNW is 54 on both sides; reproduce it as a test); `docs/model-v3/household-flow-plan.md`; `docs/model-v3/architecture.md` 5.1 (layers) and the budgets block; `docs/agents/code.md` ("Adding or filling a model module", "Layer check"); `model_v3/core/kernel.py` `grow_and_consume` (line ~324) and `model_v3/runner/runner.py` where I-D14c is read.

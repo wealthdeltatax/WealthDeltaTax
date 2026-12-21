@@ -1,6 +1,6 @@
 # 306: What sets the pace of replacement, and which levers shorten it
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3

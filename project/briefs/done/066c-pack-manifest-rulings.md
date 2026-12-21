@@ -1,6 +1,6 @@
 # 066: Apply two manifest rulings that 048c missed
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-19
 - **Depends on:** none (048c is merged)
 - **Read:** the archived `docs/archive/briefs/048c-v3-3-uk-pack.md` (Guru rulings 2026-11-19); `model_v3/pack/build_gbr.py`; `model_v3/pack/GBR/manifest.json`, `NOTICE.md`; `docs/model-v3/country-pack.md` (manifest fields); `tests/model_v3/test_pack.py` (the pinned `pack_sha256`).

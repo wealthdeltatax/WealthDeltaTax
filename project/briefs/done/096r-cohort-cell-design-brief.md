@@ -1,6 +1,6 @@
 # 096: Design the simplest viable household cohort model (test D)
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-20
 - **Depends on:** 094r and 095r (both reported and reviewed)
 - **Read:** the 094r and 095r notes in `docs/research/`; `docs/hypotheses/household-consumption-and-wealth-replenishment.md` (sections 11 to 14); `model_v3/core/kernel.py`; `docs/model-v3/architecture.md`.

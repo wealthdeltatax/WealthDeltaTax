@@ -1,6 +1,6 @@
 # 043: Map the uploaded research to the register's sources and add held figures
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-18
 - **Depends on:** none (032r merged; all literature PDFs are now in `Research/`)
 - **Read:** `docs/model-v3/inputs.md` (the source table S1 to S43 and every row that cites one); `registry/lit-figures.yml` (header and entries; it is the model to follow); `registry/inputs-display.yml`; `Research/` (file list); `docs/restructure/site/hooks.md` Q9 and the 032r rulings (lit-figures format).

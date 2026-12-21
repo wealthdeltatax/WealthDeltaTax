@@ -1,6 +1,6 @@
 # 307: The jump in the pace rule between x 16.6 and 16.94, and two 298c anomalies
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2

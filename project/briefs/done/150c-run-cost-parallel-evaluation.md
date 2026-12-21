@@ -1,6 +1,6 @@
 # 150: Run cost: time the household run and parallelise the evaluations
 
-- **Status:** ready (after 057c block 3; can start the timing block now)
+- **Status:** done (retired, in `done/`); the Status line was left at `ready (after 057c block 3; can start the timing block now)` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-23
 - **Depends on:** 057c (blocks 1 to 2 on its branch), 124c, 128c (merged)
 - **Read (block 0: the first two only):** (1) the 057c entry "A full household run is hours to days" in `docs/brief-suggestions.md` (on the 057c branch until it merges) and `docs/briefs/057c-v3-12-run-script-and-acceptance.md`; (2) `docs/agents/code.md`. Later: `model_v3/runner/sweeps.py` (`breakeven_return`, O1e); `model_v3/runner/runner.py`; `model_v3/run.py` (on the 057c branch); any pool or N7 timing code under `model_v3/` (search `pool`).

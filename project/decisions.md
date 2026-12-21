@@ -3,6 +3,7 @@
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
 ## 2026-12-21
+- **117 stale Status lines corrected** in `project/briefs/done/` (briefs in `done/` still saying `ready`, `review` or `underway`, found by 418c parts A and B). Each now reads `done (retired, in done/)` and keeps the old text for the record. Status only; no brief content changed. The audit's `Status line against folder` rows for those briefs are resolved.
 - **Audit parts A, B, E merged and retired (PRs 275, 277, 276):** 467c (001-099: 128 matches, 93 differs, 329 cannot tell), 468c (100-199: 107 matches, 104 differs, 282 cannot tell), 471c (400-466: 151 matches, 18 differs, 11 not in code, 2 contradicts). Parts A and B found about 46 briefs in `done/` with Status still `ready`. 469c (part C) is in progress (71 of 98 briefs); 470c (part D) not started; 418c S3 waits for both. Spot check: structure and cited files of sampled rows; two paths in the findings are relative to `model/model_v3/` and one file (the restructure order) has moved, not errors in the rows.
 - **466c merged (PR 274) and retired:** run 11's chart series committed (2,187,360 rows, 708 cells, 38.6 MB, sha256 fc3219b2...05af; the author chose to commit it over the 25 MB guide), the block headline written (the block does not depend on the death calendar; no run 10 block column to difference, digit check skipped by the author). 472c (cumulative burden statistic, agent 2) holds item 3; 451c is on hold behind it; 463c and 461c still wait for 451c.
 

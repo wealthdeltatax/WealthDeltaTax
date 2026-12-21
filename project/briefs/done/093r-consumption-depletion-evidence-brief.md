@@ -1,6 +1,6 @@
 # 093: Evidence for the consumption setting I-D14c (tests A and C of the household-consumption hypothesis)
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-20
 - **Depends on:** none (090c merged)
 - **Read:** `docs/hypotheses/household-consumption-and-wealth-replenishment.md` (sections 3, 6 and 7; tests A and C only); `docs/model-v3/wealth-ratio-diagnostic/report.md` (the sensitivity: wealth to GDP at year 100 is 0.47 at 3.5%, 1.16 at 2.5%, 2.77 at 1.5%; break-even about 2.65%); register row **I-D14c** in `docs/model-v3/inputs.md` (low 0.5, central 3.5, high 5, marked (J)); `model_v3/core/kernel.py` `grow_and_consume`; v2's `WDT_Params.toml` and `valgen` D16 (`c_mode` fixed, the stationary mode) wherever the repository holds them; `docs/model-v3/source-map.md`; archived `docs/archive/briefs/080r-declared-alpha-evidence.md` and `069r-*.md` (how a research brief reports and how rows are proposed).

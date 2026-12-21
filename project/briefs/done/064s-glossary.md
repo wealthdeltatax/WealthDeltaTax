@@ -1,6 +1,6 @@
 # 064: Site: glossary registry and generator (site.md B14)
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-18
 - **Depends on:** none (B1, `registry/pages.yml`, is merged)
 - **Read:** `docs/restructure/site.md` (Q7 and the author's answers, section 8.1 and 8.2); `docs/restructure/site/ids.md` section 5 (the `glossary.yml` and `build_glossary.py` rows) and Q11; `docs/restructure/site/nav.md` section 2.6 (utility pages); `docs/restructure/order.md` section 3 rule of 2026-11-17 (glossary seeding by copying is allowed); `registry/pages.yml` (header comment and the `GLOSS` and spoke rows); `pipeline/build_glossary.py` (legacy, read whole: 404 lines); `site/pages/glossary.md` (the legacy output, shape only); `docs/model-v3/metrics.md` and `docs/model-v3/stage-c-decisions.md` (where the seed terms are fixed); `docs/agents/web.md`.

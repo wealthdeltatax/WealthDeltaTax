@@ -1,6 +1,6 @@
 # 105: Correct three stock rows to the numbers the held files support
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-21
 - **Depends on:** 102r (merged)
 - **Read:** `docs/research/102r-parameter-map-stocks-and-cells.md` section 4; `docs/research/data/102r/existing_row_audit.csv`; the rows I-D4a, I-D4b, I-D4h in `docs/model-v3/inputs.md`; `pipeline/build_inputs.py`; `pipeline/check_gate.py`.

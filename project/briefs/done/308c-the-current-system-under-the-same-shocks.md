@@ -1,6 +1,6 @@
 # 308: The current tax system under the same shocks: a comparator for the WDT's failure marks
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3

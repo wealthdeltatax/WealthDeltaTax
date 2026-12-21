@@ -1,6 +1,6 @@
 # 111: Base the pension accrual on income and rerun the untaxed baseline
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-22
 - **Depends on:** 110c (merged)
 - **Read (first block: the first two only):** (1) `docs/model-v3/cell-baseline.md` ("What came out", "Inputs, as used", "Limits"); (2) `docs/research/data/101r/` derivations of D.8 (`derived_ons_flows.csv` columns `D8_over_B6g` and `D8_over_open_NW`, or their names there) and register row F-10 in `docs/research/data/103r/parameter_register.csv`. Later, by block: row I-D1k in `docs/model-v3/inputs.md`; `model_v3/core/cells.py`, `tests/model_v3/test_cells.py`; `docs/model-v3/cell-baseline/cell_baseline.py`; `pipeline/build_inputs.py`; `docs/agents/code.md`.

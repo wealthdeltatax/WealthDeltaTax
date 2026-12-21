@@ -1,6 +1,6 @@
 # 116 (W4): Pension in the book, and the payment half of the household step
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-22
 - **Depends on:** 115c, 114c, 113c (merged)
 - **Read (block 0: the first two only):** (1) `docs/model-v3/kernel-wiring-design.md` sections 2.5, 3.3, 3.4 and the W4 row of section 4; (2) `docs/agents/code.md`. Later, by block: `model_v3/core/kernel.py` (`Book`, `assess` at line 275, `_route_tax`, `_move`, `_div`, `unpaid_B` at 159, `check()`); `model_v3/core/household.py` (lines 55 to 75: the payment code) and `tests/model_v3/test_household.py`.

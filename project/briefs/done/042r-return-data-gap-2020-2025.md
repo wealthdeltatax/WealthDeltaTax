@@ -1,6 +1,6 @@
 # 042: Research: bridge the return data from 2019 to 2025
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-18
 - **Depends on:** 036r merged (done)
 - **Read:** `docs/model-v3/returns-method.md` section 7 (options table and the six missing years); `docs/model-v3/inputs.md` row I-D1e; `docs/agents/research.md` and `docs/agents/reference/research/`.

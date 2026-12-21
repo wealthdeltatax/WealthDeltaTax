@@ -1,6 +1,6 @@
 # 020: Spoke checker specification
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-17
 - **Depends on:** 013g stage C (merged); part of 013g stage D. Runs in parallel with 2 (with 017s, 018s, 019s, 021s).
 - **Read:** `docs/restructure/template.md` (all sections), `docs/agents/reference/writing/` (style guide and prose rules), `docs/agents/writing.md`, `docs/model-v3/outputs.yml`, and `pipeline/check_wdt_format.py` (read to see what carries over). Nothing else need be opened.

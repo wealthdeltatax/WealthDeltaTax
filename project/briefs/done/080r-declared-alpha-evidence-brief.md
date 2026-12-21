@@ -1,6 +1,6 @@
 # 080: Find evidence on how payers declare value against true value (M-3)
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-20
 - **Depends on:** none
 - **Read:** `docs/model-v3/added/supporting.md` (M7, M7c to M7e, and data-gap row M-3); `docs/model-v3/metrics.md` rows M7, M7c to M7e; register rows I-D5a, I-D5b, I-D5d and their sources in `docs/model-v3/inputs.md`; `model_v3/core/support.py` (`declaration_curve`, `modal_alpha`, `tolerant_zone`); archived `docs/archive/briefs/069r-adults-per-household-row.md` and `043r-*.md` (how a research brief reports and how rows are proposed); `docs/model-v3/source-map.md`.

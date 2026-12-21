@@ -1,6 +1,6 @@
 # 149: Death-phase count: does the five-year cycle in M1a cause the F1 failure? Diagnostic only
 
-- **Status:** ready (read-only diagnostic; can start now)
+- **Status:** done (retired, in `done/`); the Status line was left at `ready (read-only diagnostic; can start now)` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-23
 - **Depends on:** 140c (the `safe` case merged: `docs/model-v3/f1-household/f1_household.py`), 083c (archived)
 - **Read (block 0: the first two only):** (1) `docs/model-v3/f1-household.md` (the section "Is the failure structural?" and its year table); (2) `docs/agents/code.md`. Later: `model_v3/core/revenue.py` (`run_lines`, the module docstring on `n_phase`) and `model_v3/core/burden.py` (`line_flows`, the `n_phase` argument and `ceil(i G / n_phase)`); `docs/model-v3/f1-household/f1_household.py`; `docs/model-v3/f1-diagnostic/report.md` (the legacy 083c).

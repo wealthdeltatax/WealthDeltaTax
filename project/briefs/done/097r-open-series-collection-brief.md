@@ -1,6 +1,6 @@
 # 097: Collect the open UK series (national accounts, Bank of England, HMRC)
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-21
 - **Depends on:** none
 - **Read:** `docs/model-v3/household-flow-plan.md`; `docs/research/095r-source-acquisition-and-verification.md` (sections 2, 3, 5 and 9, which give the links); `docs/research/095r-uk-household-flow-evidence-map.md` (the per-flow table); `docs/agents/reference/research/reference-workflow.md`.

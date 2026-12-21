@@ -1,6 +1,6 @@
 # 140: Feasibility (F1) and the stress check (CK1) under the household arm: diagnostic only
 
-- **Status:** ready (can start now on the current arm; rerun the fund `market` case after 138c)
+- **Status:** done (retired, in `done/`); the Status line was left at `ready (can start now on the current arm; rerun the fund 'market' case after 138c)` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-23
 - **Depends on:** 083c (archived), 126c (merged); the `market` fund case needs 138c
 - **Read (block 0: the first two only):** (1) `docs/model-v3/f1-diagnostic/report.md` (the legacy diagnostic; the summary and "Which single change"); (2) `docs/agents/code.md`. Later: `docs/model-v3/f1-diagnostic/f1_gap.py` (the method to copy); `model_v3/runner/sweeps.py` (`feasibility`, `choose`, `stress`, `CLOSED`); `docs/model-v3/household-arm-outputs.md` (OF1 "not run here"); `docs/model-v3/household-vs-legacy.md` (the fund's return).

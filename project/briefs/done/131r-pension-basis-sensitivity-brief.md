@@ -1,6 +1,6 @@
 # 131r: The pension valuation basis as a labelled scenario on the starting stock (IFS against ONS SCAPE)
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-22
 - **Depends on:** 129r (recorded); 125c (merged)
 - **Read (block 0: the first two only):** (1) `docs/research/129r-was-access-audit.md` (the pension valuation and IFS package sections); (2) `docs/agents/research.md` (convert PDFs with `pipeline/to_markdown.py`, do not Read the binary). Later: the IFS report in `docs/research/data/129r` (Figure 4, Appendix A, the by-age composition figure); `docs/model-v3/household-arm-validation.md` (BF-11, BF-13 rows); `docs/model-v3/household-arm-validation/comparison.csv`; `docs/model-v3/cell-baseline.md` (how the pack bands and pension shares are built).

@@ -1,6 +1,6 @@
 # 059: Apply the register corrections found by the source check (043r)
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-18
 - **Depends on:** none (043r is merged)
 - **Read:** `docs/model-v3/source-map.md` section 3 (the 12 discrepancies) and section 2; `docs/model-v3/inputs.md` rows I-D6c, I-D6j, I-M6l, I-D4d, I-D4e, I-D5a to I-D5d, I-D10a, I-D10b, I-M5a to I-M5c, I-M8b, I-D6a and the rows citing S23 and S38; `registry/inputs-display.yml` and `registry/lit-figures.yml` for the same ids; `pipeline/build_inputs.py` (how `registry/inputs.json` is made); `docs/model-v3/drivers.md` D6.

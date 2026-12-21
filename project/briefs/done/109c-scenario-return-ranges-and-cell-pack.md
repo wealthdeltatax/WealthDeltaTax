@@ -1,6 +1,6 @@
 # 109: Scenario return ranges, pension accrual range and cell inputs in the register and pack
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-21
 - **Depends on:** 108c (merged), 107c (merged)
 - **Read:** `docs/research/104r-parameter-map-design.md` sections 3 and 5.2 (pack inputs that do not exist) and 6 (question 4: new register rows); `docs/research/data/103r/parameter_register.csv` rows F-10, F-12, F-17 to F-20, S03, S04, S05, S09; `docs/research/data/100r/returns_decomposition.csv`; `docs/research/data/101r/` (jst_split_stats.csv, ons flow derivations); `docs/research/data/102r/` (band_composition_by_pack_band.csv, stage_weights_by_pack_band.csv); `docs/research/data/104r/cell_weights.csv`; `model_v3/pack/build_gbr.py` and `model_v3/pack/GBR/manifest.json`; `docs/model-v3/inputs.md` (row format, the judgement flag, the register-total text); `pipeline/build_inputs.py`; `tests/model_v3/test_pack.py`; `docs/agents/code.md`.

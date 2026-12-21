@@ -1,6 +1,6 @@
 # 128: Per-path market returns in the household arm (scenario-labelled)
 
-- **Status:** ready (start after 132c is merged: both touch `arm.py` and the ledger)
+- **Status:** done (retired, in `done/`); the Status line was left at `ready (start after 132c is merged: both touch 'arm.py' and the ledger)` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-22
 - **Depends on:** 127c (merged), 132c (merged)
 - **Read (block 0: the first two only):** (1) `docs/model-v3/household-arm-run.md` (Odd item 1 and Next); (2) `docs/agents/code.md`. Later, by block: `model_v3/runner/arm.py` (`household_inputs`, `returns`, `HouseholdHook`, `build`); `model_v3/runner/runner.py` (`paths`, `core_run`, where `g` and the constant `gdp_g` are made); `model_v3/core/returns.py` (`ar1_paths`, the regime means); `docs/model-v3/household-arm-run/run_grid.py`.

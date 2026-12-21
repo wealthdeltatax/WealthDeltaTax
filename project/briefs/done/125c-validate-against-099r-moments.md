@@ -1,6 +1,6 @@
 # 125: The household arm against the held 099r moments
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-22
 - **Depends on:** 123c (merged); independent of 124c
 - **Read (block 0: the first two only):** (1) `docs/research/099r-held-research-moments.md`; (2) `docs/agents/code.md`. Later, by block: `docs/research/data/099r/moments.csv` (the rows with `validation_moment_096r` set and `held_as_data` yes); `docs/model-v3/household-arm-account/account_table.py` and `model_v3/runner/arm.py` (`household_inputs`, `HouseholdHook.account`); `model_v3/core/cells.py` (`run_cell`, the untaxed cell baseline); `docs/model-v3/cell-baseline.md`.

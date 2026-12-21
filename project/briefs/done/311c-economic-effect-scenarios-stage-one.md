@@ -1,6 +1,6 @@
 # 311: Economic effect scenarios, stage one: the author's predicted effects as levers, and how large each must be
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3

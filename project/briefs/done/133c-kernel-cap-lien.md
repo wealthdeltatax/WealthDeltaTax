@@ -1,6 +1,6 @@
 # 133: Carry the tax the kernel cannot collect as a lien (the median_high case)
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-22
 - **Depends on:** 132c (merged)
 - **Read (block 0: the first two only):** (1) `docs/model-v3/household-arm-lien.md` ("Not carried"); (2) `docs/agents/code.md`. Later: `model_v3/core/kernel.py` (`_cap` line 225, the route payments 250 to 280, `settle_B` 454, `step_year`); `model_v3/core/pension_lien.py`; `model_v3/runner/arm.py` (`pre`, `_pay`, `settle`); `docs/model-v3/household-arm-i1-floor.md`.

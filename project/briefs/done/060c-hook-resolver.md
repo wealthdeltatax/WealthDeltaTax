@@ -1,6 +1,6 @@
 # 060: Code: hook resolver (site.md B3)
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-18
 - **Depends on:** none (B1 029s and B2 030c are merged; 032r and 043r supply the sidecars)
 - **Read:** `docs/restructure/site/hooks.md` sections 1, 2, 4, 6 and the two "Guru rulings, 2026-11-18" blocks at its end; `docs/restructure/template.md` section 4 (hook grammar and the front matter `defaults`); `docs/model-v3/outputs.yml` (header, `unit_tags`, `line_horizons`, `by`); `pipeline/validate_outputs.py` (`load_entries`, `Entry`, `sha256_file`, V8); `pipeline/build_inputs.py` (how `registry/inputs-display.yml` is merged into `registry/inputs.json`); `registry/lit-figures.yml` (header and three entries); `docs/agents/code.md`.

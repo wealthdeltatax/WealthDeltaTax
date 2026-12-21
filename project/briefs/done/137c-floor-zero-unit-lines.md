@@ -1,6 +1,6 @@
 # 137: The class floor (127c alarm): a line whose units are all zero cannot take the year's saving
 
-- **Status:** ready (after 133c merged)
+- **Status:** done (retired, in `done/`); the Status line was left at `ready (after 133c merged)` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-23
 - **Depends on:** 127c, 132c, 133c (merged)
 - **Read (block 0: the first two only):** (1) `docs/model-v3/household-arm-lien.md` ("Still failing" paragraph and `cap_lien/lien_alarms.csv`); (2) `docs/agents/code.md`. Later: `model_v3/runner/arm.py` (`pre`: the `dead` floor, `self.fl`); `model_v3/core/kernel.py` (units, `family_true`); `docs/model-v3/household-arm-i1-floor.md`.

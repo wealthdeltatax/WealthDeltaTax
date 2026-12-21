@@ -1,6 +1,6 @@
 # 145: Evidence for two scenario axes: pension withdrawal by age, and saving by wealth
 
-- **Status:** ready (research only; can start now; feeds 147c and 148c)
+- **Status:** done (retired, in `done/`); the Status line was left at `ready (research only; can start now; feeds 147c and 148c)` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-23
 - **Depends on:** 129r (merged), 131r (merged)
 - **Read (block 0: the first two only):** (1) `docs/research/129r-was-access-audit.md` and `docs/research/data/129r/feasibility_map.csv` (the drawdown and saving rows); (2) `docs/agents/research.md`. Later: the specific PDFs in `docs/research/data/129r/` the audit names (IFS/ELSA drawdown; Resolution Foundation "Before the Fall"; ONS tables), opened through `pipeline/to_markdown.py`, only the pages you cite; `docs/model-v3/household-arm-validation.md` (BF-13, the concentration gap); `docs/model-v3/inputs.md` (I-D1j, the saving inputs).

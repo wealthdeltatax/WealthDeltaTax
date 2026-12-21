@@ -1,6 +1,6 @@
 # 028: Research: non-payer share by income decile
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-17
 - **Depends on:** 024r (merged). Runs in parallel with 027r.
 - **Read:** `docs/agents/research.md` and the files in `docs/agents/reference/research/`; `docs/model-v3/inputs.md` rows I-H2a, I-H2b, I-D9a to I-D9d and the 014g 12 line; `docs/model-v3/metrics.md` M4a and M4b; `docs/model-v3/inputs-added/hh.md` (row format).

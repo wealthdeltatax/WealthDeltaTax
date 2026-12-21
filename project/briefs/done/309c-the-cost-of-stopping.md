@@ -1,6 +1,6 @@
 # 309: The cost of stopping: the largest promise outstanding and the taxes to restore, by year
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 2

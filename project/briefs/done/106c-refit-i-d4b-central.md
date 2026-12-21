@@ -1,6 +1,6 @@
 # 106: Refit the I-D4b central with the I-D4h adults per household
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-21
 - **Depends on:** 105c (merged)
 - **Read:** `docs/research/012r-b1-derivations.md` (the I-D4b method: type-weighted lognormal fit per household type from Table 2.9 quartiles, adult counts assumed per type); row I-D4b and I-D4h in `docs/model-v3/inputs.md`; `docs/research/102r-parameter-map-stocks-and-cells.md` section 4; `docs/research/data/102r/existing_row_audit.csv` (I-D4b rows); `docs/model-v3/` any file that quotes 54.9 (grep).

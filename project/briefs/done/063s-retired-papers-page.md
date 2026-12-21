@@ -1,6 +1,6 @@
 # 063: Site: the retired papers page and its data (site.md B10)
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-18
 - **Depends on:** none (029s merged, so `registry/pages.yml` exists)
 - **Read:** `docs/restructure/site.md` (section 8 row B10, 8.1, 8.2); `docs/restructure/site/nav.md` (section 2.6 utility pages, decision 5 on old URLs); `docs/restructure/site/ids.md` (rows RET and `registry/retired.yml`, rule 7, the target rule at line 81); `docs/restructure/ledger-sections.md` (header and column key; read the tables, not the notes); `docs/restructure/ledger.md` section 1 (dispositions); `registry/pages.yml`; `pipeline/config.py` (`load_pages`, names only); `pipeline/pages/references.py` (the shape of a generator in `pipeline/pages/`); `docs/agents/web.md`.

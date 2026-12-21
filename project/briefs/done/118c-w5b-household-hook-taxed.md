@@ -1,6 +1,6 @@
 # 118 (W5b): The household hook, taxed, and the per-line account table
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-22
 - **Depends on:** 117c, 116c (merged)
 - **Read (block 0: the first two only):** (1) `docs/model-v3/kernel-wiring-design.md` sections 3.2 (steps 3 to 6), 3.4, 3.8 and the W5 row of section 4; (2) `docs/agents/code.md`. Later, by block: `model_v3/runner/arm.py` (`HouseholdHook`, its `post` and the `post` raise on value moving to the state); `model_v3/core/household.py` (`apply_payment`); `model_v3/core/kernel.py` (`step_year`, `_move`, `settle_B`, `settle_D`, `shortfall_lines`); `model_v3/core/revenue.py` (`run_lines`, `identity`); `tests/model_v3/test_household_hook.py`; `tests/model_v3/test_legacy_digest.py` (to pick the schedule).

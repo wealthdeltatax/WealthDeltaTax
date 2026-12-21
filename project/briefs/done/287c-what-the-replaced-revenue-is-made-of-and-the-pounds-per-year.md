@@ -1,6 +1,6 @@
 # 287: What the replaced revenue is made of, and the pounds per year (derived headline numbers)
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1

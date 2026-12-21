@@ -1,6 +1,6 @@
 # 127: I1 at the class floor: reconcile the class book with the kernel's family value
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-22
 - **Depends on:** 124c (merged)
 - **Read (block 0: the first two only):** (1) `docs/model-v3/household-arm-run.md` (the Checks section and Odd item 7); (2) `docs/agents/code.md`. Later: `docs/model-v3/household-arm-run/run_grid.py` and `checks.csv`; `model_v3/runner/arm.py` (`HouseholdHook.pre`, `post`, `reconcile`, the I1 check and the 0%-real debt floor); `model_v3/core/household.py` (`household_step`, `apply_payment`); `model_v3/core/kernel.py` (where the family value is floored at 0).

@@ -1,6 +1,6 @@
 # 135: Close the per-path loose ends: OW1 under per-path returns, the two I1 alarms, the ledger tie gap
 
-- **Status:** ready (after 133c merges: both touch the hook and the kernel cap)
+- **Status:** done (retired, in `done/`); the Status line was left at `ready (after 133c merges: both touch the hook and the kernel cap)` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-22
 - **Depends on:** 128c (merged), 133c (merged)
 - **Read (block 0: the first two only):** (1) `docs/model-v3/household-arm-paths.md` ("Odd" items 1 to 4 and the I1 alarms); (2) `docs/agents/code.md`. Later: `docs/model-v3/household-arm-run/run_grid.py`; `model_v3/runner/arm.py` (`withheld`, `_pay`, the I1 check); `model_v3/core/revenue.py` (the ledger tie).

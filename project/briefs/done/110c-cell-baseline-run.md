@@ -1,6 +1,6 @@
 # 110: Untaxed cell baseline run (standalone, not wired into the kernel)
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-21
 - **Depends on:** 108c, 109c (merged)
 - **Read (first block only the first two; read the rest when the block needs it):** (1) `model_v3/core/household.py` and `tests/model_v3/test_household.py`; (2) `docs/research/104r-parameter-map-design.md` section 3 only. Later, by block: pack `model_v3/pack/GBR/` (`cell_weights.csv`, `band_composition.csv`); register rows I-D1a, I-D1h to I-D1k, I-D9a to I-D9d, I-D4h and the growth and GDP rows `runner.py` reads for the legacy run; `docs/research/data/101r/` (JST split by class; the ONS non-pension saving ratio series).

@@ -1,6 +1,6 @@
 # 004: Refresh the stale site-architecture doc
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-15
 - **Depends on:** 002 (merged); 003 only if both edit `deploy.yml` descriptions. Order: with 003, 006, 008 (parallel).
 - **Read:** `docs/wdt-site-architecture.md`, `pipeline/`, `site/_quarto.yml`, `.github/workflows/deploy.yml`, `docs/agents/web.md`

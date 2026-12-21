@@ -1,6 +1,6 @@
 # 124: The first household-arm run, as ranges over scenario grid points
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-22
 - **Depends on:** 123c (merged)
 - **Read (block 0: the first two only):** (1) `docs/model-v3/household-arm-outputs.md`; (2) `docs/agents/code.md`. Later, by block: `model_v3/runner/arm.py` (`build`, `household_inputs`); `model_v3/runner/runner.py` (`Ctx`, `core_run`, how `tests/model_v3/test_arm_switch.py` builds a household context); `docs/model-v3/household-arm-account/ledger_table.py` (grid point and setup); `docs/model-v3/outputs.yml` (read only).

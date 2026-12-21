@@ -1,6 +1,6 @@
 # 009: Retire the legacy models (step R0 of the reorganisation)
 
-- **Status:** ready now (057c is paused and 148c has merged; 009c touches none of their files); Agent 3; runs before 044c L1 (rewritten 2026-11-24)
+- **Status:** done (retired, in `done/`); the Status line was left at `ready now (057c is paused and 148c has merged; 009c touches none of their files); Agent 3; runs before 044c L1 (rewritten 2026-11-24)` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-24
 - **Depends on:** nothing open (148c merged; 057c paused and independent); the author's ruling of 2026-11-24 (remove from the tree, keep in git history; one parallel pair later)
 - **Read:** `docs/briefs/044c-file-layout-move.md` (rules R4, R5); `model_v3/pack/build_gbr.py` (it reads `model_v2/jst_r6.json` and `model_v2/wid_out/wid_long.csv`); `pipeline/config.py` and `pipeline/preprocess.py` (they read `model_v1`).

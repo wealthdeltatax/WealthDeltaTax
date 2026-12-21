@@ -1,6 +1,6 @@
 # 148: Three household-arm scenario switches on the flows: pension withdrawal, the heir floor, per-path GDP growth
 
-- **Status:** ready (code; after 147c and the evidence in 145r and 146r; touches `arm.py`, `pension_lien.py`)
+- **Status:** done (retired, in `done/`); the Status line was left at `ready (code; after 147c and the evidence in 145r and 146r; touches 'arm.py', 'pension_lien.py')` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-23
 - **Depends on:** 132c, 133c, 128c (merged), 139c, 147c, 145r (merged, accepted), 146r (GDP process)
 - **Read (block 0: the first two only):** (1) `docs/research/145r-pension-withdrawal-range.md` and `docs/research/146r-gdp-growth-process.md`; (2) `docs/agents/code.md`. Later: `docs/model-v3/household-arm-lien.md`; `docs/model-v3/household-arm-paths.md`; `model_v3/core/pension_lien.py`; `model_v3/runner/arm.py`; `model_v3/core/revenue.py` (`gdp_growth`).

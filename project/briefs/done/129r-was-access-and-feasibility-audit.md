@@ -1,6 +1,6 @@
 # 129r: Longitudinal household wealth data: what is reachable without a licence (access and feasibility audit)
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-22
 - **Depends on:** 125c (merged)
 - **Read (block 0: the first two only):** (1) `docs/hypotheses/longitudinal-identification-of-household-wealth-flows.md` (sections 2.3, 3, 6 and 9); (2) `docs/agents/research.md`. Later: `docs/model-v3/household-arm-validation.md` and `docs/research/data/099r/moments.csv` (what is already held; do not redo it).

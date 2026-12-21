@@ -1,6 +1,6 @@
 # 126: The comparators on the account: M3, M12, M13, M15, M9 return under the household arm
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-22
 - **Depends on:** 123c (merged); 122c (merged)
 - **Read (block 0: the first two only):** (1) `docs/model-v3/kernel-wiring-design.md` section 3.6 (sites 4 and 5 and the consequence paragraph); (2) `docs/agents/code.md`. Later, by block: `model_v3/core/burden.py` (`free_path`, `m3`, `m3_today`, `m12`); `model_v3/core/support.py` (`system_run`, `_record`, the comparators); `model_v3/runner/arm.py` (`WITHHELD`, `WITHHELD_BY`, `HouseholdHook.account`, the untaxed path); `model_v3/runner/out_burden.py` and `out_support.py` (the withheld sites); `docs/model-v3/household-arm-outputs.md`.

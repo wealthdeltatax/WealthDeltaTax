@@ -1,6 +1,6 @@
 # 061: Site: navigation and routing data (site.md B7)
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-18
 - **Depends on:** none open (029s, the page registry, is merged)
 - **Read:** `docs/restructure/site/nav.md` (whole; sections 3, 4, 5, 6, 9 and 10 carry the rules); `docs/restructure/site.md` section 7 (Q2, Q4, R7) and section 8 (B7 row, 8.1, 8.2); `docs/restructure/site/ids.md` (data-layer page ids, rule 7); `registry/pages.yml` (header comment and the menu spoke, appendix, pending, calculator and site rows); `pipeline/config.py` (`PAGES_YML`, `load_pages`, `validate_pages`); `pipeline/pages/` (existing modules, names only); `site/_quarto.yml` (current navbar, read only for structure); `tests/pages/conftest.py` (the fixture pattern); `docs/agents/web.md`.

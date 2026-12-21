@@ -1,6 +1,6 @@
 # 050: Model v3 V3-5: return generator
 
-- **Status:** ready
+- **Status:** done (retired, in `done/`); the Status line was left at `ready` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Author/date:** K. Ogata with the guru, 2026-11-18
 - **Depends on:** 048
 - **Read:** `docs/model-v3/architecture.md` 2.2, 3.1 and 6.2 (R1 to R7); `docs/model-v3/returns-method.md`; `docs/model-v3/returns-gap.md`; `docs/model-v3/stage-c-decisions.md` item 4; `docs/model-v3/acceptance.md` V3-5 row.

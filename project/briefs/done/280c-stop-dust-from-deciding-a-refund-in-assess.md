@@ -1,6 +1,6 @@
 # 280: Stop rounding dust from deciding a refund in `assess` (278c, Fix 2)
 
-- **Status:** review; pull request 72: relative 1e-12 in `assess` (the author ruled option a, 2026-12-06); bar restated as a share of paths; merge, then retire
+- **Status:** done (retired, in `done/`); the Status line was left at `review; pull request 72: relative 1e-12 in 'assess' (the author ruled option a, 2026-12-06); bar restated as a share of paths; merge, then retire` and corrected 2026-12-21 by the guru on the audit findings (418c parts A and B)
 - **Agent:** author
 - **Needs:** none
 - **Length:** 1
