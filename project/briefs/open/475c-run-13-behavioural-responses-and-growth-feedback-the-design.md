@@ -6,7 +6,7 @@
 - **Length:** 1
 - **Asks:** the author, for which responses to explore and the ranges
 - **Author/date:** K. Ogata with the guru, 2026-12-21
-- **Depends on:** 461c (run 12, the conformed-sources base at 30 phases); `project/negative-impact-register.md`; OA-20261212-02 (376r)
+- **Depends on:** 479c (the council design: where the responses plug in); 461c (run 12, the conformed-sources base at 30 phases); `project/negative-impact-register.md`; OA-20261212-02 (376r)
 - **Read:** `project/negative-impact-register.md`; `project/decisions.md` (376r entry); the run 11 report; `model-specs/limitations.md`
 
 ## Goal

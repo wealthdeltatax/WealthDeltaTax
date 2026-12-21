@@ -6,7 +6,7 @@
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-20
-- **Depends on:** 442c (run 11: the design and driver this repeats); 454r to 460r (the source rulings); 417c and 418c (audit findings, if they are done); 473c (the burden pair and denominators it reuses); 476r (the H3f split: the register run 12 pins); 478c S3 and 475c read this run
+- **Depends on:** (479c, the council design, is read by the stacked-arm run that follows; run 12 does not wait for it);  442c (run 11: the design and driver this repeats); 454r to 460r (the source rulings); 417c and 418c (audit findings, if they are done); 473c (the burden pair and denominators it reuses); 476r (the H3f split: the register run 12 pins); 478c S3 and 475c read this run
 - **Read:** `results/442c-run11/` (run 11's report and export); the 460r report (which inputs changed); `research/source-check/ledger.csv`
 
 ## Goal

@@ -10,7 +10,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | free |  |
+| Agent 2 | 479c (The council as a policy) |  |
 | Agent 3 | free |  |
 | Agent 4 | 464c (The 3D explorer) |  |
 | Agent 5 | 461c (Run 12) |  |
@@ -26,6 +26,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-21: 479c written for agent 2 (the council as a policy, theory only); 438c suspended until it settles the design.
 - 2026-12-21: 464c S1 and S2 merged (PR 291, the explorer page; walk-through next); 417c audit PR 290 green and held for the author's judgement of 19 findings; F1/F2 and F6 ruled.
 - 2026-12-21: 473c retired (PR 284): the 160% is a denominator effect, tables 7.1 to 7.6 in run 11; 478c S1 and S2 merged (PRs 287, 289), S2 awaits the author; friction log triaged (all fixed, archived).
 - 2026-12-21: 457r set up for the author: one drop folder `research/drop/` (README, WANTED.csv, `drop_status.py`); drop any of the 55 listed files, no reply needed for missing ones.

@@ -1,12 +1,12 @@
 # 438: The model of record: reference, freeze and extension guide
 
-- **Status:** hold; assigned to agent 6 (author, 2026-12-17); waits for run 12 (461c) only (2026-12-21)
+- **Status:** hold; assigned to agent 6 (author, 2026-12-17); suspended 2026-12-21 (author): no freeze until the whole design and its outputs are settled (479c); then reworked
 - **Agent:** 6
-- **Needs:** 461c
+- **Needs:** 479c, 461c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-17
-- **Depends on:** 437w; 416r; 417c; 418c; 442c; 451c; 460r; 461c; 427c
+- **Depends on:** 479c (the council design and the outputs the model of record would freeze); 437w; 416r; 417c; 418c; 442c; 451c; 460r; 461c; 427c
 - **Read:** `model-specs/architecture.md`, `lever-register.md`, `limitations.md`, `assumptions-ledger.md`, `parameter-provenance.md`; `results/pre-run-10/report.md` (427c, its switch table); `project/agents/agent-code.md`; the audits' reports
 
 ## Goal
