@@ -1,0 +1,24 @@
+# 478c: The tolerant zone and the declaration revenue distortion, repinned to the model of record
+
+- **Status:** hold; unassigned (the author assigns); S1 (the assumptions diff) can start at once, S2 on the author's reading of it
+- **Agent:** none
+- **Needs:** none
+- **Length:** 3
+- **Asks:** the author after S1 (which assumptions change the zone enough to rerun)
+- **Author/date:** K. Ogata with the guru, 2026-12-21
+- **Depends on:** 428c and 440c (retired: the zone and the route split as first computed); 460r (retired: the conformed register); 461c (run 12, for the base the zone is pinned to; S2 reads it when it lands)
+- **Read:** `results/declaration-thorough/` (428c: `report.md`, `design.md`, `measure.md`, `sensitivity_*`, `population.md`) and `results/tolerant-zone/`; `model/model_v3/core/support.py` (`declaration_runs`, `declaration_curve`, `tolerant_zone`); `project/briefs/done/428c-*.md` (the Amendment: rulings 1 to 9) and `440c-*.md`; the run 11 report; `project/decisions.md` 2026-12-16 and 2026-12-21
+
+## What the author asked
+Neither run 11 nor run 12 shows the tolerant zone: the run 11 cells carry no declaration column (the report's headline label "the tolerant zone" in its first table means only that the cells that feed the zone are unchanged). The zone and the government's revenue across it were computed in 428c and 440c, on run 10's situations and the assumptions of that date. The author wants the zone as a range, shown across the viable area, **including the revenue distortion from declarations**, and **repinned to the assumptions the model of record actually makes now** (30 death-calendar phases, the conformed register, the proactive council, the lien, the fund return and schedule of the base).
+
+## Stages
+- **S1, the assumptions diff (read-only, report, stop).** List every assumption 428c and 440c pinned (schedule and its rates, lien on or off, council and lag, route mix and the self-declared share, fund return, death calendar and phases, consumption, `lam_C`, `v0_share_C`, horizon, discount rates, the haircut grid, the seeds and the paths) against the model of record's now (the register after 460r; run 12's config). One table: assumption, 428c/440c value, model-of-record value, moved or not, and the expected direction of its effect on the zone. Say which ones plausibly move the zone or the revenue enough to rerun.
+- **S2, the rerun on the repinned assumptions (after the author's reading of S1).** The zone from the taxpayer's side as 428c defines it (the range of alpha where final wealth stays within epsilon of honest, epsilon 1, 2 and 5%, curves not a single number) and the government's revenue across and beyond it (the present value ratio to honest, at the three labelled rates, and undiscounted % of GDP). Persistent and one-shot bookends. Under the author's pairing rule, show the burden both per unit of wealth and of income (income = change in net worth).
+- **S3, the viable area.** The zone and the revenue distortion over the same axes as the run 12 viability map (pace x, fund return, the haircut factor 0 to 20%): where the nine still completes and the breach stays inside the tolerance at each haircut, so the viable area is drawn with the declaration distortion inside it. Reuse 428c's haircut feed into the revenue model (ruling 8) and the run 12 cells; do not invent a second revenue path. A range wherever the evidence gives no single value (the self-declared share 10%, register take-up, 100%).
+
+## Done when
+S1 table approved; S2 curves on the repinned assumptions with the old (428c) curves beside, labelled; S3 viable-area figures through the 463c generator (specs and the scenario file, no new chart code); report; tests and `standard-checks` green.
+
+## Out of scope
+Any enforcement, penalty or detection; new behaviour (run 13, 475c); the old papers.
