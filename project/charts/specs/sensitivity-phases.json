@@ -1,0 +1,51 @@
+{
+ "id": "sensitivity-phases",
+ "title": "Death calendar: 15 phases against the base of 10",
+ "y_modes": [
+  "symlog",
+  "clip"
+ ],
+ "source": {
+  "kind": "series"
+ },
+ "x": {
+  "label": "Year"
+ },
+ "rows": [
+  {
+   "y": {
+    "label": "Fund, share of GDP",
+    "unit": "%",
+    "unbounded": true,
+    "linthresh": 100,
+    "clip": 1000
+   },
+   "lines": [
+    {
+     "quantity": "fund",
+     "label": "F",
+     "band": true
+    }
+   ]
+  },
+  {
+   "y": {
+    "label": "Paths breached by the year",
+    "unit": "% of paths",
+    "range": [
+     0,
+     100
+    ]
+   },
+   "lines": [
+    {
+     "quantity": "breach_cumulative",
+     "label": "breach share",
+     "band": false,
+     "color": 1
+    }
+   ]
+  }
+ ],
+ "caption": "Run 11 export, cell {cell_text}; run {run_id}; scenario {scenario_id}; paths pooled over seeds, n = {n_paths}; bands P10 to P90 across paths (not a confidence interval); situations never pooled. Source status: {status}."
+}

@@ -1,0 +1,44 @@
+{
+ "id": "gap-breach",
+ "title": "The gap and the cumulative breach share",
+ "source": {
+  "kind": "series"
+ },
+ "x": {
+  "label": "Year"
+ },
+ "cases": "base",
+ "rows": [
+  {
+   "y": {
+    "label": "Unmet replacement, share of GDP",
+    "unit": "%"
+   },
+   "lines": [
+    {
+     "quantity": "gap_unmet",
+     "label": "gap",
+     "band": true
+    }
+   ]
+  },
+  {
+   "y": {
+    "label": "Paths that have breached by the year",
+    "unit": "% of paths",
+    "range": [
+     0,
+     100
+    ]
+   },
+   "lines": [
+    {
+     "quantity": "breach_cumulative",
+     "label": "cumulative breach share",
+     "band": false
+    }
+   ]
+  }
+ ],
+ "caption": "Run 11 export, cell {cell_text}; run {run_id}; scenario {scenario_id}; paths pooled over seeds, n = {n_paths}; bands P10 to P90 across paths (not a confidence interval); situations never pooled. Source status: {status}."
+}

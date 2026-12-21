@@ -1,0 +1,17 @@
+{
+ "id": "sensitivity-windows",
+ "title": "Assessment windows against none",
+ "source": {
+  "kind": "windows",
+  "pace_x": 10.0,
+  "fund_return": "4.74",
+  "outcome": "breach_any_year_pct"
+ },
+ "x": {
+  "label": "window arm"
+ },
+ "y": {
+  "label": "Paths that ever breach (%)"
+ },
+ "caption": "Run 11 export (cells.csv.gz), the windows arm of 446c at 15 death phases, pace x 10 (the windows arm ran at paces 10, 34 and 70; 10 and 70 have a no-window cell at 15 phases to compare with), arm C, fund return 4.74; one dot per seed and the windows arms on the axis; the arm with no window is the base cell. Run {run_id}. Source status: {status}."
+}

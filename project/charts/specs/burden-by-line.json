@@ -1,0 +1,32 @@
+{
+ "id": "burden-by-line",
+ "title": "Net burden by wealth line (lines, not individual payers)",
+ "source": {
+  "kind": "r1",
+  "filter": "all_paths",
+  "groups": [
+   "D1-3",
+   "D4-5",
+   "D6-7",
+   "D8-9",
+   "D10"
+  ],
+  "stats": [
+   {
+    "stat": "net_wealth_m1_30",
+    "label": "Net burden, mean of years 1 to 30, % of wealth"
+   },
+   {
+    "stat": "net_income_m1_30",
+    "label": "Net burden, mean of years 1 to 30, % of income"
+   }
+  ]
+ },
+ "x": {
+  "label": "Wealth decile group (lines of each group)"
+ },
+ "y": {
+  "label": ""
+ },
+ "caption": "Run 11 export (r1.csv.gz), arm C, pace x {cell_x}; run {run_id}. Dot P50, bar P10 to P90 across a line's paths; one mark per seed, not pooled; all paths, not only those kept by the success filter. A label says lines, not individual payers. Source status: {status}."
+}

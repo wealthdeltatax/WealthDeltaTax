@@ -1,0 +1,27 @@
+{
+ "id": "fund-fan-342c",
+ "title": "The fund as a share of GDP, the 342c fan",
+ "y_modes": [
+  "symlog",
+  "clip"
+ ],
+ "source": {
+  "kind": "fan",
+  "filters": {
+   "metric": "fund_pct_gdp"
+  }
+ },
+ "x": {
+  "label": "Year"
+ },
+ "y": {
+  "label": "Fund, share of GDP",
+  "unbounded": true,
+  "linthresh": 100,
+  "clip": 1000
+ },
+ "bands": {
+  "label": "P10 to P90 across paths"
+ },
+ "caption": "342c fan, run {run_id}, commit {src_commit}, x 10, levy N1; bands are across the paths of one case, not a confidence interval. Situations a and b are never pooled. Source status: {status}."
+}
