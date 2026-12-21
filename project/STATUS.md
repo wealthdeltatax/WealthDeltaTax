@@ -11,8 +11,8 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | 472c (Run 11, the cumulative burden statistic) |  |
-| Agent 3 | 417c (The spirit of the WDT in the author's plai…) |  |
-| Agent 4 | 463c (The chart generator) | 464c |
+| Agent 3 | 417c (The spirit of the WDT in the author's plai…) | 463c |
+| Agent 4 | 464c (The 3D explorer) |  |
 | Agent 5 | 460r (Source confirmation, the remainder) | 461c |
 | Agent 6 | 418c (What each brief instructed and reported do…) | 438c |
 | OpenAI agent (notes only) | free |  |
@@ -26,6 +26,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-21: brief audit parts C and D (469c, 470c) merged (PRs 279, 281) and retired; all five findings files on main; 418c S3 ready; 463c to agent 3, no wait on 451c.
 - 2026-12-21: brief audit parts A, B, E (467c, 468c, 471c) merged (PRs 275, 277, 276) and retired; C (469c) in progress, D (470c) not started; 472c cleared for the `[r1]` re-extraction.
 - 2026-12-21: 466c merged (PR 274) and retired: run 11 chart series committed (38.6 MB) and the block addendum; 472c (cumulative burden) next for agent 2; 451c on hold behind it.
 - 2026-12-20: 442c (run 11, confirmation) merged (PR 271) and retired: base and p2 identical to run 10 in 2,164 pairs, 15-phase arm moves the 3.5 breach, n2 sync raises the peak refund; chart series moved to 466c (agent 2, then 451c); 463c and 464c to agent 4, 418c to agent 6.

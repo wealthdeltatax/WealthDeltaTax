@@ -1,8 +1,8 @@
 # 463: The chart generator: 2D figures from a spec
 
-- **Status:** hold; agent 4 (author, 2026-12-20); waits for its Needs
-- **Agent:** 4
-- **Needs:** 451c
+- **Status:** ready; agent 3 (author, 2026-12-21); no longer waits for 451c
+- **Agent:** 3
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-20

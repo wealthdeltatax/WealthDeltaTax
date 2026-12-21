@@ -1,8 +1,8 @@
 # 418: What each brief instructed and reported done, against the code as it stands
 
-- **Status:** hold; S1 done and merged (PR 273, 2026-12-21); S2 is the five part briefs 467c to 471c, assigned by the author as agents free up; this brief is S3, the summary, and the guru's spot checks (agent 6 wrote S1; the author names who writes S3)
+- **Status:** ready; S3 only (the summary across the five findings files, the orphan list, the guru's spot checks); all parts merged 2026-12-21; agent 6 wrote S1, the author names who writes S3
 - **Agent:** 6
-- **Needs:** 469c, 470c
+- **Needs:** none
 - **Length:** 5
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-14
