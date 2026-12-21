@@ -102,17 +102,22 @@ body = []
 for sit in 'ab':
     for p in ('10.0', '30.0', '100.0'):
         cells = [sit, p.rstrip('0').rstrip('.')]
-        for st in ('net_wealth_y10', 'net_wealth_y30', 'net_wealth_m1_30', 'net_wealth_m31_100', 'gross_wealth_m1_30'):
+        for st in ('net_wealth_y10', 'net_wealth_y30', 'net_wealth_m1_30', 'net_wealth_m31_100', 'gross_wealth_m1_30', 'net_cumulative_wealth_m1_30', 'net_cumulative_wealth_m31_100'):
             rs = RG[('C', sit, p, '4.74', 'all', 'all_paths', st)]
             cells.append(f"{pc(mean(rs, 'p50'))} / {pc(mean(rs, 'p99'))}")
         cells.append(pc(mean(RG[('C', sit, p, '4.74', 'all', 'kept_paths', 'net_wealth_m1_30')], 'kept_share_pct')))
         body.append(cells)
-table(['sit', 'x', 'net y10 p50 / p99', 'net y30 p50 / p99', 'net mean y1-30', 'net mean y31-100', 'gross mean y1-30', 'kept paths %'], body)
-out.append('**By group (arm C, situation a, x 30, mean over years 1 to 30, p50, p99, all paths)**\n')
-body = []
-for g in ('all', 'D1-3', 'D4-5', 'D6-7', 'D8-9', 'D10', 'line D10a', 'line D10b', 'line RL1', 'line RL2', 'line RL3'):
-    rs = RG[('C', 'a', '30.0', '4.74', g, 'all_paths', 'net_wealth_m1_30')]
-    body.append([g, pc(mean(rs, 'p50')), pc(mean(rs, 'p99'))])
-table(['group', 'p50', 'p99'], body)
+table(['sit', 'x', 'net y10 p50 / p99', 'net y30 p50 / p99', 'net mean y1-30', 'net mean y31-100', 'gross mean y1-30', 'CUMULATIVE y1-30 (% of avg wealth)', 'CUMULATIVE y31-100', 'kept paths %'], body)
+out.append('**By group (arm C, 4.74, x 30, all paths; annual mean over years 1 to 30 against the CUMULATIVE ratio over years 1 to 30 and 31 to 100; p50, p90, p99)**\n')
+for sit in 'ab':
+    body = []
+    for g in ('all', 'D1-3', 'D4-5', 'D6-7', 'D8-9', 'D10', 'line D10a', 'line D10b', 'line RL1', 'line RL2', 'line RL3'):
+        cells = [g]
+        for st in ('net_wealth_m1_30', 'net_cumulative_wealth_m1_30', 'net_cumulative_wealth_m31_100'):
+            rs = RG[('C', sit, '30.0', '4.74', g, 'all_paths', st)]
+            cells.append(' / '.join(pc(mean(rs, q)) for q in ('p50', 'p90', 'p99')))
+        body.append(cells)
+    out.append(f'situation {sit}\n')
+    table(['group', 'annual mean y1-30', 'CUMULATIVE y1-30', 'CUMULATIVE y31-100'], body)
 Path(sys.argv[1] if len(sys.argv) > 1 else HERE / 'tables.md').write_text('\n'.join(out) + '\n', encoding='utf-8')
 print('tables written')

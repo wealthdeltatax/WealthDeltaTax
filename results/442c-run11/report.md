@@ -61,3 +61,16 @@ Eleven arms against A0 (n1 sync), 15 phases, paces 10, 34, 70, returns 3.5, 4.74
 | U b 10, 30, 100 | 0 | 41.0, 70.9, 96.1 | 75.3, 92.6, 89.6 | 100 |
 
 **Verdict against run 10: stable, with one limit.** Run 10 stored no block column and its report states no block value, so there is no stored run 10 series to difference. What can be said: the base cells reproduce every column run 10 stored to the digit, with the same seeds and the same extract; the situation b block sits 10 to 23 points below a at year 100 (x 10: 75.3 against 98.0; x 30: 86.0 against 98.3; x 100: 85.4 against 95.5), consistent with 444c's "about 20 points lower" (decisions.md); the unreactive arm U matches C at x 10 and is 1 to 7 points higher at x 30 and 100 in b. The 15-phase calendar moves the block p50 by at most +2.0 points (year 30) and ±1.8 (year 100), and none at year 300, at all three returns: **the block does not depend on the death calendar** (the opposite of the 3.5 breach). The block digit-identity with run 10 itself is not shown; the author's call is whether a re-extract of one run 10 cell is worth it.
+
+## Addendum (472c): the cumulative burden statistic
+
+`net_cumulative_wealth_m1_30` and `net_cumulative_wealth_m31_100` (R1, `export/r1.csv.gz`; table 6 and the by-group tables of `tables.md`): 100 times the window's sum of net cash (refunds negative, the death part included) over the window's mean start-of-year wealth, per line and path, weighted and pooled like the other R1 statistics. **A cumulative-period ratio, not an annual rate.** Re-extracted by run 50744562517 (36 cell-seeds, arms U and C, 1,000 paths, 300 years); the 18,720 old statistics reproduce the stored export to the digit (0 unpaired, maximum relative difference 0); nothing under `model/` changed. Arms U and C and paces 10, 30, 100 give the same figures (the household arm does not see the pace or the council; not traced), so the table is by situation.
+
+All lines pooled, all paths, p50 / p90 / p99, % of average wealth over the window:
+
+| situation | years 1 to 30 | years 31 to 100 |
+|---|---|---|
+| a | 4.2 / 16.8 / 49.2 | 12.2 / 40.2 / 73.2 |
+| b | 7.4 / 23.1 / 65.7 | 36.8 / 70.2 / 103.3 |
+
+Beside the annual mean over years 1 to 30 (a 0.14 / 0.55 / 1.44, b 0.24 / 0.72 / 1.89) it is about 30 times larger, as a sum over 30 years must be: over the first 30 years the median household in a pays 4% of its average wealth, the 99th percentile 49%. By group (situation a, years 1 to 30, p50 / p99): D6-7 6.3 / 18.3, D8-9 11.9 / 32.7, D10 17.6 / 89.4, line D10b 68.3 / 115.0, Rich List lines (RL1 to RL3) 161 / 251 to 253. Over years 31 to 100 the Rich List lines reach 400 to 430% of their average wealth at the median (p99 about 970 to 1,130%) and D10b 89% (a) and 130% (b): **the ratio is large where the line's wealth shrinks over the window, so read it as the share of the line's average wealth transferred, not as a rate on a held balance.** The D1-3 lines pay nothing at the median in either window. Situation b is higher than a in every group above D1-3 and in both windows (D10 years 31 to 100: 64.7 against 37.5 at the median).
