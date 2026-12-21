@@ -17,10 +17,10 @@ def test_every_open_row_classified():
     assert len(cl) == len(ids)
     for r in led:                                          # nothing new is open that 462r did not classify, except a row 460r renamed
         if r["id"] in op - ids:
-            assert r["evidence"].startswith(("[460r]", "[474r]")), r["id"]
+            assert r["evidence"].startswith(("[460r]", "[474r]", "[476r]")), r["id"]
     for r in led:                                          # 460r resolved some of the classified rows; each carries its tag
         if r["id"] in ids - op:
-            assert r["evidence"].startswith(("[460r]", "[474r]")) or r["type"] == "paper-citation", r["id"]   # paper rows: 460r's FAL/GOVA mapping fix
+            assert r["evidence"].startswith(("[460r]", "[474r]", "[476r]")) or r["type"] == "paper-citation", r["id"]   # paper rows: 460r's FAL/GOVA mapping fix
     for c in cl:
         assert c["cls"] and c["route"] and c["proposed_ruling"] and c["confidence"] in ("high", "medium", "low")
 
@@ -32,14 +32,14 @@ def test_labels_in_vocabulary_and_on_ledger():
     for c in rows(OUT / "classification-462r.csv"):
         if c["status_now"] in ("not-checked", "source-not-found", "source-unreachable"):
             assert c["retrieval_label"] in vocab
-            if led[c["id"]]["evidence"].startswith(("[460r]", "[474r]")) or led[c["id"]]["status"] not in ("not-checked", "source-not-found", "source-unreachable"):   # re-read or re-mapped in 460r: the label no longer applies
+            if c["id"] not in led or led[c["id"]]["evidence"].startswith(("[460r]", "[474r]", "[476r]")) or led[c["id"]]["status"] not in ("not-checked", "source-not-found", "source-unreachable"):   # re-read or re-mapped in 460r: the label no longer applies
                 continue
             m = re.match(r"\[([a-z-]+)\] tried: ", led[c["id"]]["evidence"])
             assert m and m.group(1) == c["retrieval_label"]
             n += 1
         else:
             assert c["retrieval_label"] == ""
-    assert n == sum(1 for r in led.values() if r["status"] in ("not-checked", "source-not-found", "source-unreachable") and not r["evidence"].startswith(("[460r]", "[474r]")))
+    assert n == sum(1 for r in led.values() if r["status"] in ("not-checked", "source-not-found", "source-unreachable") and not r["evidence"].startswith(("[460r]", "[474r]", "[476r]")))
 
 
 def test_apply_table_is_strict_and_author_list_is_clean():

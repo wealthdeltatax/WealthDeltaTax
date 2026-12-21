@@ -1,5 +1,5 @@
 {
- "count": 375,
+ "count": 376,
  "inputs": [
   {
    "central": 6.14,
@@ -4293,27 +4293,28 @@
    "unit": "£ per household a year"
   },
   {
-   "central": null,
-   "coverage": "UK, FYE 2024, released 25 Sep 2025; quintile ends only",
-   "high": null,
-   "id": "I-H3f",
-   "input": "Equivalised income at the two ends, FYE 2024 (016g M-5)",
+   "central": 15200,
+   "coverage": "UK, FYE 2024, released 25 Sep 2025; poorest fifth only",
+   "high": 25700,
+   "id": "I-H3f1",
+   "input": "Equivalised household income, poorest fifth, FYE 2024: original, disposable and final (016g M-5)",
    "judgement": false,
-   "low": null,
-   "nulls": {
-    "central": {
-     "raw": "richest fifth disposable 85,600",
-     "reason": "text"
-    },
-    "high": {
-     "raw": "richest fifth original 116,600",
-     "reason": "text"
-    },
-    "low": {
-     "raw": "poorest fifth disposable 15,200",
-     "reason": "text"
-    }
-   },
+   "low": 9600,
+   "nulls": {},
+   "sources": [
+    "SH2"
+   ],
+   "unit": "£ a year"
+  },
+  {
+   "central": 85600,
+   "coverage": "UK, FYE 2024, released 25 Sep 2025; richest fifth only",
+   "high": 116600,
+   "id": "I-H3f2",
+   "input": "Equivalised household income, richest fifth, FYE 2024: original, disposable and final (016g M-5)",
+   "judgement": false,
+   "low": 85100,
+   "nulls": {},
    "sources": [
     "SH2"
    ],
