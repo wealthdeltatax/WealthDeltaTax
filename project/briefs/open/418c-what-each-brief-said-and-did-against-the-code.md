@@ -1,6 +1,6 @@
 # 418: What each brief instructed and reported done, against the code as it stands
 
-- **Status:** hold; S1 done (PR 273); S2 is the five part briefs 467c to 471c, assigned by the author as agents free up; this brief is S3, the summary, and the guru's spot checks (agent 6 wrote S1; the author names who writes S3)
+- **Status:** hold; S1 done and merged (PR 273, 2026-12-21); S2 is the five part briefs 467c to 471c, assigned by the author as agents free up; this brief is S3, the summary, and the guru's spot checks (agent 6 wrote S1; the author names who writes S3)
 - **Agent:** 6
 - **Needs:** 467c, 468c, 469c, 470c, 471c
 - **Length:** 5

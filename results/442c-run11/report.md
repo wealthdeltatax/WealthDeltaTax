@@ -42,3 +42,22 @@ Eleven arms against A0 (n1 sync), 15 phases, paces 10, 34, 70, returns 3.5, 4.74
 - R1 is extracted at paces 10, 30 and 100 only; its rows are identical across those three paces to every printed digit (the household arm does not see the pace); not traced.
 - The windows PV columns stop at 4.74; there is no 5.5 column, so "larger at 5.5" is read from 3.5 against 4.74.
 - Prediction 2's year-100 wording and 3's x 70 clause were my wording and are scored as failed; the finding stands as stated above.
+
+## Addendum (466c): the chart series and the block
+
+**The series.** `series.csv.gz` is 2,187,360 rows, 708 cells, 38,596,172 bytes gz (sha256 `fc3219b2fdd22e6114e412aff1ffe11424c15a509f22380b8da45f23964a05af`): over the 25 MB limit (the dry's estimate, 22.1 MB, rested on 520 cells and 30 dry cells), so the dry's guide would have kept it out, **but the author chose to commit it despite the 25 MB guide (a guide, not a repo limit): it is `results/442c-run11/export/series.csv.gz`**. It was also kept as the workflow artifact `466c-series-50677947080` and, files only, the orphan branch `results/466c-series-50677947080`; `export/manifest.json` carries the hash, the location and the quantity list (schema_version 1). It pools each cell's three seeds; P10, P50, P90 are read from each seed's percentile sketch (approximate with several seeds). Windows cells carry no series; `block_share` exists only for arms U and C at paces 10, 30, 100 (48 cells at year 100: 36 C, 12 U).
+
+**The block (beneficiary block share, % of households, p50 with p10 to p90 in brackets; 10 phases, fund return 4.74, 3 seeds pooled).**
+
+| arm, sit, x | year 10 | year 30 | year 100 | year 300 |
+|---|---|---|---|---|
+| C a 10 | 0 (0-50) | 46.0 (0-100) | 98.0 (67.7-100) | 100 (89.4-100) |
+| C a 30 | 0 (0-50) | 73.9 (41.6-100) | 98.3 (70.2-100) | 100 (78.3-100) |
+| C a 100 | 0 (0-50) | 77.8 (0-100) | 95.5 (34.0-100) | 100 (71.1-100) |
+| C b 10 | 0 (0-50) | 41.0 (31.0-99.9) | 75.3 (49.5-100) | 100 (86.0-100) |
+| C b 30 | 0 (0-50) | 70.9 (50.0-99.9) | 86.0 (61.7-100) | 100 (84.4-100) |
+| C b 100 | 0 (0-50) | 79.2 (13.5-99.9) | 85.4 (49.7-100) | 100 (84.2-100) |
+| U a 10, 30, 100 | 0 | 46.0, 74.1, 98.5 | 98.0, 99.6, 99.5 | 100 |
+| U b 10, 30, 100 | 0 | 41.0, 70.9, 96.1 | 75.3, 92.6, 89.6 | 100 |
+
+**Verdict against run 10: stable, with one limit.** Run 10 stored no block column and its report states no block value, so there is no stored run 10 series to difference. What can be said: the base cells reproduce every column run 10 stored to the digit, with the same seeds and the same extract; the situation b block sits 10 to 23 points below a at year 100 (x 10: 75.3 against 98.0; x 30: 86.0 against 98.3; x 100: 85.4 against 95.5), consistent with 444c's "about 20 points lower" (decisions.md); the unreactive arm U matches C at x 10 and is 1 to 7 points higher at x 30 and 100 in b. The 15-phase calendar moves the block p50 by at most +2.0 points (year 30) and ±1.8 (year 100), and none at year 300, at all three returns: **the block does not depend on the death calendar** (the opposite of the 3.5 breach). The block digit-identity with run 10 itself is not shown; the author's call is whether a re-extract of one run 10 cell is worth it.

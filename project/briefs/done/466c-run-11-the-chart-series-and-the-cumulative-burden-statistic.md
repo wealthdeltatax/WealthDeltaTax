@@ -1,6 +1,6 @@
 # 466c: Run 11, the chart series and the cumulative burden statistic
 
-- **Status:** ready; agent 2 (author, 2026-12-20), Manual mode
+- **Status:** done; PR 274 merged and retired 2026-12-21; the series (38.6 MB, sha256 fc3219b2...05af) committed at results/442c-run11/export/series.csv.gz; item 3 moved to 472c
 - **Agent:** 2
 - **Needs:** none
 - **Length:** 1
@@ -19,3 +19,6 @@
 
 ## Out of scope
 Any model change; the chart generator (463c).
+
+## Author's decisions (2026-12-20 23:52)
+Item 3 (cumulative burden): yes, moved to its own brief 472c (it needs a long re-extraction and must follow the 451c rename; keeping it here would block 451c). Series location: the author commits `series.csv.gz` himself; the manifest's location line is updated then. Block digit check against run 10: skipped. 466c retires with items 1 and 2.
