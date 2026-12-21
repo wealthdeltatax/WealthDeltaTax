@@ -1,6 +1,6 @@
 # The chart generator (463c)
 
-Status: S2 done (guru rulings of 2026-12-21 applied); S3 is the interactive page and the tests. Renderer `project/tools/chart_build.py`; scenario job `project/tools/chart_scenario_job.py`; specs and scenarios here in `project/charts/`; outputs in `results/463c-charts/out/` (SVG and PDF; the HTML is S3), the x 34 scenario job files in `results/463c-charts/job-x34/` (the per-job fragments are not kept) and the figures drawn from them in `results/463c-charts/out-x34/`.
+Status: done (S1 to S3; guru rulings of 2026-12-21 applied). Renderer `project/tools/chart_build.py`; scenario job `project/tools/chart_scenario_job.py`; specs and scenarios here in `project/charts/`; outputs in `results/463c-charts/out/` (SVG, PDF and a standalone HTML per figure; `results/463c-charts/charts.html` lists them and is the page the dashboard's Charts tab embeds), the x 34 scenario job files in `results/463c-charts/job-x34/` (the per-job fragments are not kept) and the figures drawn from them in `results/463c-charts/out-x34/`.
 
     NPY_DISABLE_CPU_FEATURES=X86_V4 python3 -I project/tools/chart_build.py project/charts/specs/fund-stocks.json [--scenario FILE] [--out DIR] [--commit SHA] [--y-mode symlog|clip]
     python3 -I project/tools/chart_build.py --all [--scenario FILE]      # every spec; the fund figures in both axis modes
@@ -50,4 +50,5 @@ G1 default scenario x 30 from the export, other paces by the scenario job. G2 `[
 ## Open for the author or guru
 - `breakeven_fund_Fstar` is as noisy in the figure as in the table; the note says so.
 - Size: `series.csv.gz` is 38.6 MB and streamed (about 5 seconds a figure; `--all` about a minute).
-- Not in this version: the interactive HTML page and the tests (S3).
+- The HTML page is the figure's own SVG with a tab per axis mode, a checkbox per drawn series and the plotted numbers in a table; no library, no network. The dashboard's new Charts tab is an iframe of `../463c-charts/charts.html`: it works where `results/` is published beside `results/dashboard/` (opened from the repository, or a site that serves both). The dashboard's data block and `build.py` are untouched.
+- Tests: `tests/project/tools/test_chart_build.py` (about 60 seconds: it renders all twelve specs). `matplotlib==3.11.2` is in `PIP_PINS` of `model-checks.yml`.

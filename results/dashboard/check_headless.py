@@ -62,7 +62,7 @@ def index_page():
               pg.goto('file://' + os.path.abspath(PAGE))
               names = pg.eval_on_selector_all('#nav button', 'bs=>bs.map(b=>b.textContent)')
               glos = set(pg.evaluate('Object.keys(DATA.glossary)'))
-              check(len(names) == 9, f'{dev} {scheme}: nine views ({names})')
+              check(len(names) == 10, f'{dev} {scheme}: ten views ({names})')
               for sit in ('a', 'b'):
                   for i, v in enumerate(names):
                       pg.evaluate(f'st.sit="{sit}";st.view={i};render()')

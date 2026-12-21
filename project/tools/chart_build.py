@@ -30,6 +30,9 @@ def _mpl():
     return plt
 
 
+LAST = {}
+
+
 class Stop(SystemExit):
     pass
 
@@ -202,9 +205,37 @@ def render(spec_path, scenario_path, out_dir, commit, mode_arg=None):
     nl = len(textwrap.wrap(cap, 105)); fig.text(0.01, 0.01, '\n'.join(textwrap.wrap(cap, 105)), ha='left', va='bottom', fontsize=SIZES['caption'], color='#444444')
     fig.tight_layout(rect=(0, 0.045 + 0.028 * nl, 1, 0.95)); out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
     meta = {'svg': {'Date': None}, 'pdf': {'CreationDate': None, 'ModDate': None, 'Producer': 'matplotlib', 'Creator': 'chart_build'}}
+    plotted = []
+    for pi, ax in enumerate(fig.axes):
+        for li, ln in enumerate(ax.lines):
+            lab = ln.get_label(); gid = f'p{pi}l{li}'; ln.set_gid(gid)
+            plotted.append(dict(panel=pi, gid=gid, label='' if lab.startswith('_') else lab, x=[float(v) for v in ln.get_xdata()], y=[float(v) for v in ln.get_ydata()]))
     stem = spec['id'] + ('-clip' if mode == 'clip' else '')
     for e in ('svg', 'pdf'): fig.savefig(out / f'{stem}.{e}', metadata=meta[e])
-    plt.close(fig); return [out / f'{stem}.{e}' for e in ('svg', 'pdf')]
+    plt.close(fig); LAST['plotted'] = plotted; LAST['caption'] = cap; LAST['title'] = spec['title']; return [out / f'{stem}.{e}' for e in ('svg', 'pdf')]
+
+
+def write_html(out, stem, title, modes):
+    """One standalone page per spec: the figure's own SVG inline (a tab per axis mode), a checkbox per drawn series, and the plotted numbers in a table. No network, no library."""
+    import html as H, re
+    tabs, body = [], []
+    for i, (mode, svg, plotted, cap) in enumerate(modes):
+        svg = re.sub(r'<\?xml.*?\?>|<!DOCTYPE.*?>', '', svg, flags=re.S)
+        labs = sorted({(p['label']) for p in plotted if p['label']}); tg = {l: [p['gid'] for p in plotted if p['label'] == l] for l in labs}
+        ctl = ''.join(f'<label><input type=checkbox checked data-gids="{" ".join(g)}" data-m="{i}"> {H.escape(l)}</label> ' for l, g in tg.items())
+        rows = ''.join(f'<tr><td>{p["panel"]}</td><td>{H.escape(p["label"])}</td><td>{x:g}</td><td>{y:g}</td></tr>' for p in plotted if p['label'] for x, y in zip(p['x'], p['y']))
+        tabs.append(f'<button data-t="{i}" aria-pressed="{str(i == 0).lower()}">{mode or "default"}</button>')
+        body.append(f'<section data-s="{i}" {"" if i == 0 else "hidden"}><div class=ctl>{ctl}</div><div class=fig>{svg}</div><p class=cap>{H.escape(cap)}</p><details><summary>The plotted numbers</summary><table><tr><th>panel</th><th>series</th><th>x</th><th>y</th></tr>{rows}</table></details></section>')
+    js = "document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-s]').forEach(s=>s.hidden=s.dataset.s!==b.dataset.t);document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b))});document.querySelectorAll('input[data-gids]').forEach(c=>c.onchange=()=>{const sec=document.querySelector('[data-s=\"'+c.dataset.m+'\"]');c.dataset.gids.split(' ').forEach(g=>{const e=sec.querySelector('[id=\"'+g+'\"]');if(e)e.style.display=c.checked?'':'none'})})"
+    page = f'<!doctype html><meta charset=utf-8><title>{H.escape(title)}</title><style>body{{font:14px sans-serif;margin:12px;color:#111;background:#fff}}.fig svg{{max-width:100%;height:auto}}.cap{{color:#444;font-size:12px}}button{{margin-right:6px}}button[aria-pressed=true]{{font-weight:bold}}table{{border-collapse:collapse;font-size:12px}}td,th{{border:1px solid #ccc;padding:2px 6px}}.ctl label{{margin-right:10px}}details{{max-height:260px;overflow:auto}}</style><h3>{H.escape(title)}</h3><div>{"".join(tabs) if len(modes) > 1 else ""}</div>{"".join(body)}<script>{js}</script>'
+    Path(out, f'{stem}.html').write_text(page, encoding='utf-8')
+
+
+def render_all(spec_path, scenario, out, commit, y_mode=''):
+    spec = json.loads(Path(spec_path).read_text()); modes = [y_mode] if y_mode else (spec.get('y_modes') or [None]); outs, pages = [], []
+    for m in modes:
+        outs += render(spec_path, scenario, out, commit, m); svg = outs[-2].read_text(encoding='utf-8'); pages.append((m, svg, LAST['plotted'], LAST['caption']))
+    write_html(out, spec['id'], LAST['title'], pages); return outs + [Path(out) / (spec['id'] + '.html')]
 
 
 if __name__ == '__main__':
@@ -212,7 +243,14 @@ if __name__ == '__main__':
     ap.add_argument('--out', default=str(OUTDIR)); ap.add_argument('--commit', default=''); ap.add_argument('--y-mode', default='')
     a = ap.parse_args(); c = commit_of(a.commit)
     specs = sorted(SPECS.glob('*.json')) if a.all else [Path(a.spec)]
+    done = []
     for s in specs:
-        modes = [a.y_mode] if a.y_mode else (json.loads(s.read_text()).get('y_modes') or [None])
-        for m in modes:
-            for p in render(s, a.scenario, a.out, c, m): print(p)
+        done.append(json.loads(s.read_text())['id'])
+        for p in render_all(s, a.scenario, a.out, c, a.y_mode): print(p)
+    if a.all:
+        import html as H
+        outp = Path(a.out); titles = {i: json.loads((SPECS / f'{i}.json').read_text())['title'] for i in done}
+        page = ('<!doctype html><meta charset=utf-8><title>Charts</title><style>body{font:14px sans-serif;margin:8px}nav button{margin:2px}nav button[aria-pressed=true]{font-weight:bold}iframe{width:100%;height:88vh;border:1px solid #ccc}</style>'
+                '<nav>' + ''.join(f'<button data-f="{i}">{H.escape(t)}</button>' for i, t in titles.items()) + '</nav><iframe id=f title=chart></iframe>'
+                f'<script>const o="{outp.name}/";const f=document.getElementById("f");document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{{f.src=o+b.dataset.f+".html";document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b))}});document.querySelector("[data-f]").click()</script>')
+        (outp.parent / 'charts.html').write_text(page, encoding='utf-8'); print(outp.parent / 'charts.html')

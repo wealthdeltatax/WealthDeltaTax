@@ -78,9 +78,9 @@ def test_no_old_view_or_study_tab_remains(built):
     assert not (DASH / "screenshots").exists() or not list((DASH / "screenshots").glob("258c-*"))
 
 
-def test_nine_views_and_the_banner(built):
+def test_ten_views_and_the_banner(built):
     text = built.read_text(encoding="utf-8")
-    for v in ("Map", "Completion", "Shortfall", "Fund and borrowing", "Cap and levers", "Comparator", "Threshold", "Failure axes", "Assumptions"):
+    for v in ("Map", "Completion", "Shortfall", "Fund and borrowing", "Cap and levers", "Comparator", "Threshold", "Failure axes", "Charts", "Assumptions"):
         assert f"['{v}'," in text
     assert "not a forecast" in text and "No pace x or net levy N is chosen" in text
 
