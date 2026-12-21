@@ -20,13 +20,20 @@ then the flexibility levy `phi1 x (n - 1)` on a positive settlement (phi(1) = 0)
 | Key | Values |
 |---|---|
 | `assessment_window` | `off`, `n1`, `n2`, `n3`, `n5`, `n7` (one length), `even` (a fifth each), `short` (60% annual), `long` (60% seven years) |
+| `window_shares` | `off`, or with `assessment_window: shares` a map over `sync2`, `stagger2`, ... `sync7`, `stagger7` (483c, below) |
 | `window_base` * | `overlay`, `delta` |
-| `window_stagger` * | `sync` (every window starts in year 1 and ends with its length's multiples), `stagger` (the lines of a length spread evenly over its phases) |
+| `window_stagger` * (off with `shares`) | `sync` (every window starts in year 1 and ends with its length's multiples), `stagger` (the lines of a length spread evenly over its phases) |
 | `window_deferral` * | percent a year real, at or above 0 (the study sweeps 0, 1, 2 = the safe return) |
 | `window_levy` * | phi1, percent of a positive settlement per year beyond the first, at or above 0 (0, 0.25, 0.5) |
 | `window_select` | `even` (default: lengths dealt over the lines by a golden-ratio sequence, uncorrelated with wealth) or `volatile` (annual for 5 years, then the most volatile lines, by the std of delta over wealth within each block, take the longest windows of the mix: adverse selection, a labelled switch) |
 
 The premium is not calibrated (VAL §8: a Governing Council parameter once election data exist) and the model recommends none.
+
+## The share vector (483c)
+
+`assessment_window: shares` takes the mix from `window_shares`: the share of lines with each length 2, 3, 5, 7, synchronised or staggered; annual lines are the remainder. A vector equal to a named mix with its stagger reproduces it to the digit (a test). The sweep axes are read off the vector (`window.axes`): mean length over all lines, synchronised share, staggered share. Three axes do not fix eight shares: a study states the vector it ran. The six points of 479c's design (section 3.1) are named mixes: W0 `n1`, W1 `short` stagger, W2 `even` stagger, W3 `long` stagger, W4 `long` sync, W5 `n2` sync.
+
+**Limits.** Windows settle cash only: the wealth path does not feel the deferral (gap G10, ruling W2). Shares are dealt over the household lines (types are by line, the same in every phase and path), so a share is met in whole lines of 14 and not weighted by adults or wealth. Under `window_select: volatile` the vector's order puts the more volatile of two lines of one length on the staggered one.
 
 ## Memo lines (billions of pounds a year, in the `run_lines` output when the lever is on)
 

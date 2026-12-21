@@ -589,3 +589,10 @@ Entry format, newest at the bottom:
 - **Reversible, state-contingent retirement.** Compare irreversible retirement, pause only, pause plus partial reversal of the last tranche, and a retained share that grows in stress; measure how often reversal fires, the amount restored and the household cost. A hypothesis; the legal and political side is out of scope. After run 11, as a labelled arm. Windows (446c) and the retained share (443c, 444c) are already studied.
 
 - research (453r, 2026-12-19): `model-specs/parameter-provenance-ranking.csv` cannot hold register rows, because `build_parameter_provenance.py::ranking_md` fails on any row that is not a "not evidenced" lever row. The 453r ranking of the 72 mismatched register inputs is in `results/416r-source-check/mismatch-ranking-453r.csv`. Code could let the builder take a `kind` column and print the register rows in their own table.
+
+### 479c design table: mean window length of three points
+- Found by: code / 483c, 2026-12-21
+- Where: `results/479c-council-design/design.md` section 3.1
+- Problem: the named mixes give a mean length of 2.3 (W1 `short`; table 2.2) and 5.3 (W3 `long` stagger, W4 `long` sync; table 5.2). Dealt over the 14 household lines they give 2.36 and 5.14, with shares met in whole lines (W1 stagger 0.357 for 0.4).
+- Suggested lane: g
+- Status: open
