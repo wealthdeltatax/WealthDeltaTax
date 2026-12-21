@@ -1,6 +1,6 @@
 # 417c S1: the author's statement (verbatim)
 
-Spoken by K. Ogata, 2026-12-21, in the author's own words, typos kept. Recorded by the code agent, who had read no code, paper or brief other than the brief itself. Not yet frozen: the claim list is still to be confirmed (then frozen; later corrections go in a dated addendum below).
+Spoken by K. Ogata, 2026-12-21, in the author's own words, typos kept. Recorded by the code agent, who had read no code, paper or brief other than the brief itself. FROZEN 2026-12-21 (the author confirmed claims 1 to 14, claim 5 as reworded, at 14:35 Kyiv). No edits; later corrections go in a dated addendum below.
 
 ---
 

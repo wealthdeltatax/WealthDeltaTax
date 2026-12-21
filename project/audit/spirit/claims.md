@@ -1,4 +1,4 @@
-# 417c S1: numbered claims of intent (DRAFT v2, claim 5 reworded 2026-12-21 after the author's answer; awaiting the author's confirmation)
+# 417c S1: numbered claims of intent (CONFIRMED by the author 2026-12-21; claim 5 reworded after the author's answer)
 
 One sentence each, drawn only from `statement.md`. Not read against any code yet.
 
