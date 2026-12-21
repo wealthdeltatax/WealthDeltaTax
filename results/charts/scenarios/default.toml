@@ -1,0 +1,39 @@
+# The default scenario of the chart generator (463c S1). A placeholder so the machinery can be seen working;
+# the author picks the defended scenario later (a new file, not new code).
+id = "default-ref-C"
+label = "Run 11 reference arm C, fund return 4.74, pace x 30"
+source_status = "provisional"      # until run 12; the tag comes from the manifest when it carries one
+
+[export]
+dir = "results/442c-run11/export"  # series.csv.gz, cells.csv.gz, manifest.json (442c R2, R5)
+
+[cell]                              # the keys of the export's cell_id every spec filter may name
+arm = "C"
+x = "30.0"                          # NOTE: the grid has no x = 34 (5 10 15 20 25 30 40 50 70 100); see README, gap G1
+levy = "N1"
+situations = ["a", "b"]             # never pooled: one panel each
+
+[[cases]]                           # run 10's base: 10 death phases; its cell id carries no R key (the run's own 4.74), see README gap G2
+label = "10 phases (base)"
+match = { nph = "0" }
+style = "base"
+
+[[cases]]                           # the labelled sensitivity
+label = "15 phases (sensitivity)"
+match = { nph = "15", R = "4.74" }
+style = "sensitivity"
+
+[schedule]                          # the exact function (core/schedule.py `tau`); no run
+form = "logistic_ln"
+tau_0 = 0.04
+tau_m = 0.9
+k_ln = 1.0
+w_min_gbp = 150000                  # end threshold, pounds (hand-picked-point-draft.md); alternatives shown below
+alternatives = [
+  { label = "gentler, k 0.5", k_ln = 0.5 },
+  { label = "steeper, k 2",   k_ln = 2.0 },
+  { label = "ceiling 0.7",    tau_m = 0.7 },
+]
+
+[fan]                               # the 342c fan used in S1 to show the house style on existing data
+file = "results/final-run/2026-12-12-selected-bracket/selected_up/fan.csv"

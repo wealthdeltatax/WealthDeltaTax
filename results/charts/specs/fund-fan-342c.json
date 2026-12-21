@@ -1,0 +1,9 @@
+{
+  "id": "fund-fan-342c",
+  "title": "The fund as a share of GDP, existing 342c fan",
+  "source": {"kind": "fan", "file": "scenario.fan.file", "filters": {"metric": "fund_pct_gdp"}, "panel_by": "situation"},
+  "x": {"label": "Year", "range": [0, 300]},
+  "y": {"label": "Fund, share of GDP, symmetric log axis", "unit": "%", "scale": "symlog", "linthresh": 100, "ticks": [0, 50, 100, 1000, 10000, 100000, 1000000]},
+  "bands": {"low": "p10", "mid": "p50", "high": "p90", "label": "P10 to P90 across paths"},
+  "caption": "342c fan, run {run_id}, commit {src_commit}, x 10, levy N1; bands are across the paths of one case, not a confidence interval. Situations a and b are never pooled. Source status: {status}."
+}

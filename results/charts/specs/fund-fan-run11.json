@@ -1,0 +1,9 @@
+{
+  "id": "fund-fan-run11",
+  "title": "The fund F and the break-even fund F*, as a share of GDP",
+  "source": {"kind": "series", "file": "scenario.export.series", "cell": "scenario", "quantities": ["fund", "breakeven_fund_Fstar"], "panel_by": "sit"},
+  "x": {"label": "Year", "range": [0, 300]},
+  "y": {"label": "Share of GDP, symmetric log axis", "unit": "%", "scale": "symlog", "linthresh": 100, "ticks": [0, 50, 100, 1000, 10000, 100000, 1000000]},
+  "bands": {"low": "p10", "mid": "p50", "high": "p90", "label": "P10 to P90 across paths", "for": ["fund"]},
+  "caption": "Run 11 export (series.csv.gz), cell {cell_text}; run {run_id}; scenario {scenario_id}; paths pooled over seeds, n = {n_paths}. Source status: {status}."
+}

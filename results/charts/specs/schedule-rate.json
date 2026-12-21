@@ -1,0 +1,10 @@
+{
+  "id": "schedule-rate",
+  "title": "Marginal rate on declared wealth",
+  "source": {"kind": "schedule", "grid": {"from_multiple": 1.0, "to_multiple": 300.0, "points": 600}},
+  "x": {"label": "Declared wealth, multiple of the end threshold", "scale": "log", "ticks": [1, 2, 5, 10, 20, 50, 100, 300]},
+  "y": {"label": "Marginal rate on the change in wealth", "unit": "%", "scale": 100, "range": [0, 100]},
+  "series": [{"curve": "scenario", "label": "scenario schedule"}, {"curve": "alternatives"}],
+  "annotations": [{"kind": "hline", "at": 100, "label": "100% of the gain (249c cap)"}],
+  "caption": "Exact schedule function (core/schedule.py), no run. Scenario {scenario_id}; {schedule_text}. Source status: {status}."
+}
