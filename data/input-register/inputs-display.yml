@@ -306,7 +306,8 @@ inputs:
   I-H3c: {unit: gbp, decimals: 0, display_unit: "£ per household a year", scale: 1}
   I-H3d: {unit: gbp, decimals: 0, display_unit: "£ per household a year", scale: 1}
   I-H3e: {unit: gbp, decimals: 0, display_unit: "£ per household a year", scale: 1}
-  I-H3f: {unit: gbp, decimals: 0, display_unit: "£ a year", scale: 1, note: "no numeric low/central/high in the register; display spec unused until a value exists"}
+  I-H3f1: {unit: gbp, decimals: 0, display_unit: "£ a year", scale: 1}
+  I-H3f2: {unit: gbp, decimals: 0, display_unit: "£ a year", scale: 1}
   I-H3g: {unit: gbp, decimals: 0, display_unit: "£ a year", scale: 1, note: "no numeric low/central/high in the register; display spec unused until a value exists"}
   I-H3h: {unit: gbp, decimals: 0, display_unit: "£ a year", scale: 1}
   I-H3i: {unit: gbp, decimals: 2, display_unit: "£ per hour", scale: 1}

@@ -18,9 +18,11 @@ def test_ruled_rows_in_register_provenance_and_ledger():
         assert any(r["id"].startswith(f"REG-{i}-") and r["evidence"].startswith("[460r]") for r in led), i
 
 
-def test_h3f_is_held():
-    led = {r["id"]: r for r in csv.DictReader(open(R / "research/source-check/ledger.csv", newline="", encoding="utf-8"))}
-    assert led["REG-I-H3f-SH2"]["evidence"].startswith(("[460r] HELD", "[474r] HELD"))
+def test_h3f_is_split():
+    reg = {x["id"]: x for x in json.load(open(R / "data/input-register/inputs.json"))["inputs"]}
+    assert "I-H3f" not in reg                                         # split in 476r
+    assert (reg["I-H3f1"]["low"], reg["I-H3f1"]["central"], reg["I-H3f1"]["high"]) == (9600, 15200, 25700)
+    assert (reg["I-H3f2"]["low"], reg["I-H3f2"]["central"], reg["I-H3f2"]["high"]) == (85100, 85600, 116600)
 
 
 def test_statement_quotes_the_c44_range_and_c47():
