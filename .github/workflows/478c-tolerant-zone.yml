@@ -1,0 +1,35 @@
+# 478c S2: the tolerant zone and the revenue distortion on the model of record (results/478c-tolerant-zone-repinned/). A study run, not a check: a push starts it only with [run] in the head commit message.
+# Arms: base (proactive council lag 1, lien on, 30 phases), unreactive (428c's council), lien0 (lien off). Reading the finished run: .github/workflows/read.yml (291c).
+name: 478c tolerant zone repinned
+run-name: ${{ inputs.by || 'code' }} 478c tolerant zone repinned
+on:
+  push:
+    branches: ['code/478*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-478c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') }}
+  cancel-in-progress: false
+jobs:
+  study:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [base, unreactive, lien0]
+        part: [0, 1, 2, 3]
+        include:
+          - {arm: base, flags: '--only grid,persist,haircut'}
+          - {arm: unreactive, flags: '--council unreactive --only grid'}
+          - {arm: lien0, flags: '--lien 0 --only grid'}
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 478c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/478c-tolerant-zone-repinned/measure.py --paths 200 --workers {nproc} --parts 4 --part ${{ matrix.part }} ${{ matrix.flags }} --out out/measure.csv
+      out_dir: out
+      artifact: ${{ format('478c-{0}-{1}-{2}', matrix.arm, matrix.part, github.run_id) }}
+      timeout: 180
+      print: measure.csv
+      print_max_kb: 3000
