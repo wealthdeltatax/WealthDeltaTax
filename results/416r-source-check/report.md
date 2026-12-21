@@ -383,7 +383,7 @@ Hashed 374 (verified-quote 299, verified-number 75); verified-by-reader 244; der
 
 ### Model briefs to re-run
 
-None. Intersecting the changed ids with the ids named in code: only **I-T1d** is read (`burden.m11` into OH1b2, a constant per schedule, now 19.66 not 19.4); the tests compare m11 with the register central and pass. I-D4d, I-D7d, I-W5c and I-M5p appear in code only as provenance strings or with unchanged values. I-M5m, I-M8a, I-M8b, I-M8g, I-W1a, I-W1b, I-D4b, I-D4c, I-H2a* and I-H3f are reference rows only.
+None to re-run, but one legacy digest to recapture. Intersecting the changed ids with the ids named in code: only **I-T1d** is read (`burden.m11` into OH1b2, a constant per schedule, now 19.66 not 19.4); the tests compare m11 with the register central and pass. The legacy digest (113c) moves in the `burden` group only, because OH1b2 reads I-T1d; recaptured on the author's word, 2026-12-21. I-D4d, I-D7d, I-W5c and I-M5p appear in code only as provenance strings or with unchanged values. I-M5m, I-M8a, I-M8b, I-M8g, I-W1a, I-W1b, I-D4b, I-D4c, I-H2a* and I-H3f are reference rows only.
 
 ### Notes for the guru
 
