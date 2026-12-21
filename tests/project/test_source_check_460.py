@@ -20,7 +20,7 @@ def test_ruled_rows_in_register_provenance_and_ledger():
 
 def test_h3f_is_held():
     led = {r["id"]: r for r in csv.DictReader(open(R / "research/source-check/ledger.csv", newline="", encoding="utf-8"))}
-    assert led["REG-I-H3f-SH2"]["evidence"].startswith("[460r] HELD")
+    assert led["REG-I-H3f-SH2"]["evidence"].startswith(("[460r] HELD", "[474r] HELD"))
 
 
 def test_statement_quotes_the_c44_range_and_c47():

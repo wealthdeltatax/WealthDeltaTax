@@ -400,3 +400,24 @@ Ten rules from section 7 stand as proposed, and four are added from OA-20261220-
 12. Bibliographic identity is established (the record is the work the entry names) before claim fit is judged.
 13. A failed retrieval carries one label: `source-absent`, `retrieval-failed`, `extraction-failed`, `item-absent`, `found-not-supportive`, `judgement` or `derived`.
 14. SN3 and any source description that quotes a register value are regenerated from the register (rule 10, now with a check: `check_internal` compares the text with the register).
+
+## 13. 474r: R13 ingested; H3f
+
+Tool `project/tools/source_check_474.py` (idempotent, tag `[474r]`, CRLF kept); reader note OA-20261220-16; no web page opened for the ledger rows. Seven rows updated:
+
+| row | result |
+|---|---|
+| T5a-ST6 | verified-by-reader: the four bands match the register's; 2.5 and 12.5 to 17.5 are the register's own midpoints |
+| T7e-ST3 | verified-by-reader; locator error: the rule is on gov.uk/tax-sell-home, not the CGT rates page |
+| T5d-ST6, T6l-ST6 | source-not-found on the HMRC commentary, labelled item-absent; routed to `source-hunt-474r.md` (T6l may be a real gap, as the register says) |
+| H5e-SH9 | mismatch, labelled found-not-supportive: only the pooled 1.5 on the page, no Frisch coefficient; 1.553 neither confirmed nor contradicted |
+| T1e-ST2 | judgement, labelled definition-or-vintage: the row means both schedules (dividends 10.75, 35.75, 39.35; savings and other 40, 45); every number is on the page; one row carries two schedules and omits savings at 20% |
+| BIB-OECD2025 | verified-by-reader; `references.bib` corrected: Hourani and Perret, Taxing capital gains: Country experiences and challenges, OECD Taxation Working Papers No. 72, 2025, DOI 10.1787/9e33bd2b-en (key kept; the guru approves; the two paper rows CIT-OECD2025__LRB and __WFR cite the old title) |
+
+Count (989 rows): hashed 374; verified-by-reader 247; derived-verified 99; judgement 92; mismatch 133; source-not-found 19; source-unreachable 2; not-checked 23. Open rows 269 (from 272).
+
+### H3f: what is wrong and the best fix
+
+I re-read the ONS Main points page (WebFetch summary, not hashed). All six figures are published, each for one measure: mean equivalised original income £9,600 (poorest fifth) and £116,600 (richest); disposable £15,200 and £85,600; final £25,700 and £85,100. The register row already holds the disposable pair and the original 116,600, so the author does not need to supply new figures, and 460r was right not to write 9,600 and 116,600 as the disposable pair. The fault is the row: its three cells mix measures (low poorest disposable, central richest disposable, high richest original), so nothing compares to a reader's quote.
+
+Recommended fix (needs the author's yes, because it adds an id): replace I-H3f by two rows, I-H3f1 poorest fifth (low 9,600 original, central 15,200 disposable, high 25,700 final) and I-H3f2 richest fifth (low 85,100 final, central 85,600 disposable, high 116,600 original), each cell labelled by measure, central always disposable. It uses only published numbers, no model brief reads the row, and each cell then matches one quote. The cheaper alternative is to keep one row with the disposable pair only (low 15,200, high 85,600, central empty) and drop the original and final figures; it loses information. Not applied.
