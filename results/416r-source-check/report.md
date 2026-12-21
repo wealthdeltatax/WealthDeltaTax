@@ -362,3 +362,41 @@ Nothing. All 23 author choices are ruled; R12 raises none.
 
 `apply-without-author-458r.csv` is now a two-part table (column `part`): 22 rows from 458r and 8 from 462r, the identifier corrections in `bib-corrections-462r.md` (Jakobsen, Jorda, Kleven, Shakow, Vickrey, Ross, Saez and Zucman, Lusardi). Dias, European Commission 2026 (two volumes) and the other confirmed bibliography rows go to 460r without the apply flag.
 
+
+## 12. 460r: the rulings applied (2026-12-21)
+
+Branch `research/460-remainder`. Tool `project/tools/source_check_460.py` (idempotent, tags every ledger row it touches with `[460r]`); test `tests/project/test_source_check_460.py`. The 30-row apply table was applied on the go-ahead "do brief 460r".
+
+### What was applied
+
+| Step | Result |
+|---|---|
+| 1. Apply table (30 rows) | D4d-S6 attributes only the low 14.4 (S5 p. 29 carries the 18.0); M5p-S29 re-attached to the reader's quote; M8b-S30 locator PDF p. 142 (hashed); H2a1 to H2a10-SN3: the SN3 description (`inputs-added/hh2.md`, rows I-D4b, I-D4c and the cross-check line) now reads 52.4%, 1.78 x W_min, 91.5%, 46.4% mean; the 10 rows check against the register (`check_internal` now compares the text, so a stale SN3 is flagged again); 9 bib field corrections; 8 identifier corrections |
+| 2. Rulings, 13 of 14 register rows | M5m 15/15/16; M8a 8/10/12 labelled, 10 a midpoint marker; M8b 2.0/2.3/2.3, S33 no longer cited; M8g both horizons labelled; D7d 96.6/101.5/101.5 (S43 rewritten to the HMRC bulletin, BDO 100.4 named as the earlier vintage); W1a 11/11/18 labelled; W1b 4.5 labelled derived, low confidence; W5c 16.5/16.5/18.0, 23 as stress case; T1d central 19.66 (recipe in the row: 811.20 x 52 = 42,182.40; tax 5,922.48; NICs 2,368.99; total 8,291.47). **H3f held**, not applied (ruling's figures are original income). Statement and claims ledger: C44 range 3.81 to 3.86 naming 5,584.944bn and 5,511.3bn; C47 2.33; CalPERS 650.5 and both ten-year figures labelled |
+| 3. Bibliography | Gangl2015b merged into Gangl2015a (internal.json repointed, flag 10 closed); Weisbach2000, GarbintiEtAl2026 (2023), Hasen2017 and Shaviro2021 (replaced by the real works, old keys kept), ICMIF2020, ResolutionFoundation2020 (2021), TaxWatch2025 (2024 edition), UBS2025 (2026 report); DiasEtAl2025 arXiv 2511.01823 (authors still to compare); EuropeanCommission2026 names Volume 2; Londono 2025 stands; HMRC2025a found. Key-to-record map and paper uses: `bib-460r-map.md` |
+| 4. Agent-held rows | Checker mapping fix: FAL and GOVA were missing from the paper map; 45 citation rows re-checked (38 found, 7 not: 2 where the bib year now follows the ruling and the old paper carries the old year, 5 organisation or name-form citations, kept as checker limit). Re-tests on held files: M5a-S24 hashed (p. 2); M5c-S24 derived-verified (200 to 250, midpoint 225); D6f/D6m/D6n-S23 labelled derived allocation (J) from S1, S23 is bulletin context only; D9e-S2 labelled (S2 prints the 1,915bn and 2,061bn aggregates, not the share); D10a-S16 (nearest cell -30.45) and D10b-S16 and M8d-S38 re-tested on the full text, figure absent; rounding row OA-REPO-share-b-B145-z0.2: the stored cell is 15.4, the note's 15.5 is the error. Rows whose recipe reproduces but whose operand is a register-note figure stay as 453r left them. No web page opened |
+| 5. Consistency | Each ruled row is in the register, the provenance csv and the ledger (tested); `inputs.json` and the display file are regenerated; the output fixture was regenerated because `inputs.json` changed |
+
+### Final count (ledger, 989 rows)
+
+Hashed 374 (verified-quote 299, verified-number 75); verified-by-reader 244; derived-verified 99; judgement 91; mismatch 132; source-not-found 19; source-unreachable 2; not-checked 28. Three rows differ from 990: BIB-Gangl2015b merged (removed), and CIT-Gangl2015b__POL renamed. Open rows (mismatch, judgement, not-checked, not-found, unreachable) are 272, from 361 before; the 457r parked rows and the route-none rows are untouched.
+
+### Model briefs to re-run
+
+None. Intersecting the changed ids with the ids named in code: only **I-T1d** is read (`burden.m11` into OH1b2, a constant per schedule, now 19.66 not 19.4); the tests compare m11 with the register central and pass. I-D4d, I-D7d, I-W5c and I-M5p appear in code only as provenance strings or with unchanged values. I-M5m, I-M8a, I-M8b, I-M8g, I-W1a, I-W1b, I-D4b, I-D4c, I-H2a* and I-H3f are reference rows only.
+
+### Notes for the guru
+
+- `model-specs/inputs-added/tax.md` and `wealth.md` still hold the old staged rows (first occurrence of a code wins in the provenance build; `inputs.md` is first). Not edited.
+- The keys KlevenEtAl2024 (now 2020), Weisbach2000 (1999), GarbintiEtAl2026 (2023), Shaviro2021 and Hasen2017 no longer match their record; rename when the papers are rebuilt.
+- The paper-citation rows of changed keys were not re-run except the 45 FAL/GOVA rows; a full run will show the old papers against the new years.
+- Open point 3 (H3f) still needs the author.
+
+### Step 6: text for `project/agents/agent-research.md` (the guru writes the file)
+
+Ten rules from section 7 stand as proposed, and four are added from OA-20261220-05:
+
+11. Three limits are reported apart: access (the agent could not retrieve the source), evidence (the agent could not establish that the source supports the claim), authority (the agent cannot decide what WDT should assert). "Could not access" is a statement about one retrieval attempt, not about the source or the claim.
+12. Bibliographic identity is established (the record is the work the entry names) before claim fit is judged.
+13. A failed retrieval carries one label: `source-absent`, `retrieval-failed`, `extraction-failed`, `item-absent`, `found-not-supportive`, `judgement` or `derived`.
+14. SN3 and any source description that quotes a register value are regenerated from the register (rule 10, now with a check: `check_internal` compares the text with the register).
