@@ -19,3 +19,8 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 ## Entries
 
 (Triaged 2026-12-21: every earlier entry is fixed and in the archive; new entries go below.)
+
+### 2026-12-21 · 482c · code
+- Instruction: `AGENTS.md`, Tests rule 1 (the rough run)
+- Happened: run.py from the repo root stops with "ModuleNotFoundError: No module named 'model_v3'"; it needs PYTHONPATH=model, which the guide does not say.
+- Cost: two failed calls. Suggest: write the full command in the rule.

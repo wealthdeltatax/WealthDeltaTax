@@ -339,7 +339,7 @@ def _controlled(ctx, theta, spec, g, gdp_g, full, tweak, s):
         out, moved = {}, np.zeros(rp['started'].shape[1], bool)
         if ct:
             k2, pend = ths.control_levels(rp['runway'], rp['started'], ct)
-            used = np.full_like(k2, ths.start_level(ct)) if k is None else k
+            used = np.broadcast_to(ths.pass0_levels(k2.shape[0], ct), k2.shape) if k is None else k
             mv = (k2 != used).any(axis=0)
             out.update(k=used, next=k2, pending=pend, passes=n, unsettled=mv, started=rp['started'])
             moved, k = moved | mv, k2
