@@ -102,7 +102,7 @@ def render(spec_path, scenario_path, out_dir, commit, mode_arg=None):
     rows = spec.get('rows') or [dict(y=spec.get('y', {}), lines=[])]
     ex = sc.get('export', {}).get('dir', ''); man = {}
     if ex and (ROOT / ex / 'manifest.json').exists(): man = json.loads((ROOT / ex / 'manifest.json').read_text())
-    ctx['run_id'] = (man.get('series') or man).get('run_id', '')
+    ctx['run_id'] = (man.get('series') or {}).get('run_id') or man.get('run_id', '')
     ctx['cell_text'] = f"arm {sc['cell']['arm']}, pace x {sc['cell']['x']}, fund return 4.74, levy {sc['cell']['levy']}" if 'cell' in sc else ''
     ncols = {'schedule': 1}.get(kind, len(sits)) if kind not in ('cells_grid', 'r1', 'windows') else None
     notes = []
@@ -119,7 +119,7 @@ def render(spec_path, scenario_path, out_dir, commit, mode_arg=None):
         qs = sorted({ln['quantity'] for r in rows for ln in r['lines']})
         data = read_series(ex + '/series.csv.gz', qs, sc) if ex else {}
         missing = [q for q in qs if not any(k[1] == q for k in data)]
-        if missing and kind == 'series': stop(f"the scenario cell has no series for {missing}: the export carries them only on part of the grid (block_share: arms U, C at pace 10, 30, 100); use a scenario made by the scenario job or a cell that has them")
+        if missing and kind == 'series': stop(f"the scenario cell has no series for {missing}: the export carries them only on part of the grid (block_share: arms U, C at pace 10, 30, 100); use a grid cell that has them (the scenario job does not extract the block)")
         nr, nc = len(rows), len(sits); ctx['n_paths'] = str(max((v[0][4] for v in data.values()), default=''))
     elif kind == 'cells_grid':
         cells = read_csv(ex + '/cells.csv.gz', lambda r: r['arm'] == sc['cell']['arm'] and r['death_phases'] == str(spec['source'].get('death_phases', 10)) and r['window_arm'] == '' and r['levy'] == sc['cell']['levy'])

@@ -2618,7 +2618,7 @@ z
     <use xlink:href="#DejaVuSans-4b" transform="translate(4813.78125 0)"/>
     <use xlink:href="#DejaVuSans-48" transform="translate(4877.15625 0)"/>
    </g>
-   <!-- completion time read from cells.csv.gz: three points, not a curve. Commit 3566afec. -->
+   <!-- completion time read from cells.csv.gz: three points, not a curve. Commit 39a19280. -->
    <g style="fill: #444444" transform="translate(4.896 239.79951) scale(0.075 -0.075)">
     <defs>
      <path id="DejaVuSans-4a" d="M 2906 1791 
@@ -2744,14 +2744,14 @@ z
     <use xlink:href="#DejaVuSans-57" transform="translate(3649.53125 0)"/>
     <use xlink:href="#DejaVuSans-3" transform="translate(3688.734375 0)"/>
     <use xlink:href="#DejaVuSans-16" transform="translate(3720.515625 0)"/>
-    <use xlink:href="#DejaVuSans-18" transform="translate(3784.140625 0)"/>
-    <use xlink:href="#DejaVuSans-19" transform="translate(3847.765625 0)"/>
-    <use xlink:href="#DejaVuSans-19" transform="translate(3911.390625 0)"/>
-    <use xlink:href="#DejaVuSans-44" transform="translate(3975.015625 0)"/>
-    <use xlink:href="#DejaVuSans-49" transform="translate(4036.296875 0)"/>
-    <use xlink:href="#DejaVuSans-48" transform="translate(4071.5 0)"/>
-    <use xlink:href="#DejaVuSans-46" transform="translate(4133.03125 0)"/>
-    <use xlink:href="#DejaVuSans-11" transform="translate(4188.015625 0)"/>
+    <use xlink:href="#DejaVuSans-1c" transform="translate(3784.140625 0)"/>
+    <use xlink:href="#DejaVuSans-44" transform="translate(3847.765625 0)"/>
+    <use xlink:href="#DejaVuSans-14" transform="translate(3909.046875 0)"/>
+    <use xlink:href="#DejaVuSans-1c" transform="translate(3972.671875 0)"/>
+    <use xlink:href="#DejaVuSans-15" transform="translate(4036.296875 0)"/>
+    <use xlink:href="#DejaVuSans-1b" transform="translate(4099.921875 0)"/>
+    <use xlink:href="#DejaVuSans-13" transform="translate(4163.546875 0)"/>
+    <use xlink:href="#DejaVuSans-11" transform="translate(4227.171875 0)"/>
    </g>
   </g>
  </g>
