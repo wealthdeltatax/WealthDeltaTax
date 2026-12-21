@@ -13,9 +13,9 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 2 | 473c (Run 11, the top lines paying 160 percent o…) |  |
 | Agent 3 | 463c (The chart generator) | 417c |
 | Agent 4 | 464c (The 3D explorer) |  |
-| Agent 5 | 474r (Source confirmation, the remainder) | 461c |
+| Agent 5 | 476r (Source confirmation, the remainder) | 461c |
 | Agent 6 | 438c (The model of record) |  |
-| OpenAI agent (notes only) | free |  |
+| OpenAI agent (notes only) | 477r (Source confirmation, the remainder) |  |
 <!-- agents:end -->
 
 Six agents only. Agents change skill with the brief. Modes: Manual (default) or Automated, named in the session prompt (`AGENTS.md`).

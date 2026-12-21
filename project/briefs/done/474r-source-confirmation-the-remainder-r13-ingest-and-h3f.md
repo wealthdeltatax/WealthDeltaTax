@@ -1,6 +1,6 @@
 # 474r: Source confirmation, the remainder: the R13 ingest and H3f
 
-- **Status:** ready; agent 5 (the R13 ingest); H3f waits for the author
+- **Status:** done; PR 283 merged and retired 2026-12-21; R13 ingested (seven rows), OECD2025 corrected, H3f diagnosed; the split and the T5d hunt moved to 476r and 477r
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 1
