@@ -748,5 +748,50 @@
   },
   "pooling": "P10, P50, P90 of the equal-weight mixture of the cell's seeds, read from each seed's percentile levels 5-95 (11 around each reported percentile): an approximation (exact with one seed); `block_share` exists only for the cells run 10 extracts; windows-arm cells carry no series",
   "produced_by": "workflow run 50677947080 (code/466-series); also kept as the workflow artifact 466c-series-50677947080 (expires) and the orphan branch results/466c-series-50677947080 (results-out/series.csv.gz, same sha256)"
+ },
+ "r1": {
+  "file": "r1.csv.gz",
+  "rows": 21600,
+  "sha256": "4b7faf1806e06e993a8aa753d4f25312241b3dd4aa06c7206ddec3431d0d09de",
+  "columns": [
+   "arm",
+   "sit",
+   "x",
+   "seed",
+   "ret",
+   "group",
+   "filter",
+   "stat",
+   "lines",
+   "paths",
+   "kept_share_pct",
+   "p10",
+   "p25",
+   "p50",
+   "p75",
+   "p90",
+   "p99"
+  ],
+  "statistics": [
+   "gross_wealth_m1_30",
+   "gross_wealth_m31_100",
+   "life_wealth_m1_30",
+   "life_wealth_m31_100",
+   "net_cumulative_wealth_m1_30",
+   "net_cumulative_wealth_m31_100",
+   "net_income_m1_30",
+   "net_income_m31_100",
+   "net_wealth_m1_30",
+   "net_wealth_m31_100",
+   "net_wealth_y10",
+   "net_wealth_y100",
+   "net_wealth_y30",
+   "refund_wealth_m1_30",
+   "refund_wealth_m31_100"
+  ],
+  "cells": "arms U and C (CHK_pay has no R1 rows), situations a and b, paces 10, 30, 100, seeds 20261118, 20261125, 20261201, fund return 4.74, 10 phases; 36 cell-seeds, 1,000 paths, 300 years",
+  "groups": "the 14 wealth lines weighted by adults and pooled over paths; deciles and lines as in run 10; the within-line spread is not modelled (guru Q7)",
+  "net_cumulative_wealth": "added by 472c: net_cumulative_wealth_m1_30 and net_cumulative_wealth_m31_100 = 100 x the window's sum of net cash (refunds negative, the death part included) over the window's mean start-of-year wealth (zero-wealth years stay in the mean; a zero-mean window is missing), per line and path, weighted and pooled as every other R1 statistic. A cumulative-period ratio, not an annual rate.",
+  "rerun": "472c re-extracted all 36 cell-seeds (run 50744562517): every old statistic reproduced the stored export to the digit (18,720 pairs, 0 unpaired, max relative difference 0)."
  }
 }
