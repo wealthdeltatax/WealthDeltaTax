@@ -1,0 +1,27 @@
+# 464c: the scenario job against the export, x 30 reference cell (results/464c-3d-explorer/check_x30.py). A check run, not a study of the model: six cell-seeds
+# of 1,000 paths in one process (about ten minutes). Starts by dispatch or on a push whose head commit message contains [run].
+# Read a finished run with the log (project/tools/decode_read.py) or .github/workflows/read.yml (291c).
+name: 464c scenario check
+run-name: ${{ inputs.by || 'code' }} 464c scenario check
+on:
+  push:
+    branches: ['code/464*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  # the tag is in the group name: an untagged push (the commit that records a run id) falls in another group and cannot replace a queued run
+  group: study-464c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') }}
+  cancel-in-progress: false
+jobs:
+  study:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 464c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/464c-3d-explorer/check_x30.py --workers {nproc} --out out
+      out_dir: out
+      artifact: 464c-scenario-check
+      timeout: 120
+      print: compare.json
