@@ -33,5 +33,12 @@ Answers:
 
 ---
 
+## Answers to the agent's two checks on the draft claims (verbatim, 2026-12-21)
+
+1) yes  (claim 6: the fifth type counts as route A, the same treatment)
+2) its the same mechanicsm - you only pay when you are assesed, and longer assement period smooths volatily spikes  (claim 5: one mechanism, not two)
+
+---
+
 ## Addenda
 (none)

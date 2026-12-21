@@ -1,4 +1,4 @@
-# 417c S1: numbered claims of intent (DRAFT, awaiting the author's confirmation)
+# 417c S1: numbered claims of intent (DRAFT v2, claim 5 reworded 2026-12-21 after the author's answer; awaiting the author's confirmation)
 
 One sentence each, drawn only from `statement.md`. Not read against any code yet.
 
@@ -6,7 +6,7 @@ One sentence each, drawn only from `statement.md`. Not read against any code yet
 2. The tax is a percentage of that change that rises with the household's total net worth (progressive); the actual schedule is for the governing council to set.
 3. A fall in net worth gives a mirrored refund, whatever the cause of the fall; nobody checks the cause apart from criminal fraud or similar.
 4. A household's refunds are capped by the total tax it has paid so far.
-5. Assessment windows smooth both the measurement of net worth and the payments, and a household pays only once every x years.
+5. A household is assessed and pays only once per assessment window of x years, and a longer window smooths volatility spikes in both the measurement and the payments (one mechanism).
 6. There are five asset types: four from two choices (fungible or not; self-declared or third-party valued), and a fifth for automatically priced assets (cash, listed shares) that counts as fungible and professionally valued (route A).
 7. The categories are personal: a household may self-declare anything and move assets between categories each assessment cycle.
 8. Declaring low is not stopped and is legal, but because of the refund mechanism it loses the household net wealth compared with an identical household that declares honestly.
