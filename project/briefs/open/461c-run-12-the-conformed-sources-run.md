@@ -1,8 +1,8 @@
 # 461c: Run 12: the conformed-sources run
 
-- **Status:** hold; agent 5 after 473c and 476r (author, 2026-12-21); Manual mode
+- **Status:** hold; agent 5 after 473c (476r merged and retired 2026-12-21; author, 2026-12-21); Manual mode
 - **Agent:** 5
-- **Needs:** 473c, 476r
+- **Needs:** 473c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-20
