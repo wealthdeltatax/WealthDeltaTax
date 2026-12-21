@@ -2,7 +2,7 @@
 
 - **Status:** hold; agent 5 after 460r and 451c (author, 2026-12-20); Manual mode
 - **Agent:** 5
-- **Needs:** 451c, 460r
+- **Needs:** 451c
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-20
@@ -34,3 +34,15 @@ The author adopted 30 phases: run 12's base cells run at `N_PHASE = 30` (deaths 
 
 ## Standing rule: the pair (author, 2026-12-21)
 R1 and every burden table in the run 12 report carry the wealth-tax and the income-tax equivalent, income = change in net worth (see `decisions.md` 2026-12-21). 473c builds the extraction; reuse it.
+
+## R6: the funding mix (OA-20261221-01, guru 2026-12-21)
+Report, per window (1 to 10, 11 to 30, 31 to 50, 51 to 100, 101 to 200, 201 to 300) and at years 10, 30, 50, 100, 200, 300, for every cell: the funding sources as shares of retired-tax demand D and of total funding available (the take M1a, the levy M1b, the fund's net income M1c, any other modelled inflow), the fund's net income as a share of total inflows, and the gross return against the net (the retained part, the costs or deductions the model takes, what reaches the waterfall; say where the model does not distinguish one of these). Compute the ratio on each path first, then the ratio of sums over the window and the P10, P50, P90 of the path-level shares; never divide two medians. Keep failed and successful paths apart (breach and non-breach), handle a zero or negative denominator explicitly (missing, never clipped), reconcile each cell to the identity M1a + M1b + M1c - M1d = M1 with its residual, and do not count transfers between S and L as revenue. A share of D above 100% is not an error: say what the surplus does. Extraction only; the 398c figures (M1c over D, 97% in years 91 to 100 in a and 39% in b) are the comparison. Write it as a table in the cells export (`funding_mix.csv.gz`), not the series.
+
+## R7 to R11: further metrics (author, 2026-12-21; the guru's list of 13:30)
+Common rules: every figure computed per path first, then pooled (P10, P50, P90 and the ratio of sums); situations a and b never pooled; breach and non-breach paths kept apart; a zero or negative denominator is missing, never clipped; the wealth-tax and income-tax pair where a burden is shown (income = change in net worth). Extraction and reporting only; nothing under `model/` changes. The agent reports the dry cost of each group before the real dispatch and drops a group only on the guru's word.
+- **R7, stability (mostly derivable from the series):** (a) receipts volatility: year-on-year change in receipts as a share of GDP, P10 to P90, and its co-movement with the market return; (b) fund drawdown: the largest fall from the running peak (share of the peak and of GDP) and the number of years with negative fund income; (c) breach depth and duration: the area under the unmet-replacement gap (% of GDP, summed over years) and the longest run of consecutive breach years, beside the existing any-year breach.
+- **R8, payability (per-path extraction):** (a) liquidity strain: the share of years and of paths in which the payment cap binds (`unpaid_B`), and the share of payers whose payment exceeds their liquid wealth or their cash income; (b) breadth: the number (share) of households paying by year, and the share paying nothing in year 1.
+- **R9, equity and effect (per-path extraction):** (a) the effective rate by wealth percentile against the legislated schedule; (b) wealth concentration: top 1% and top 10% share of wealth at years 10, 30, 50, 100, 200, 300, against the untaxed baseline (110c's untaxed cell, same seeds); (c) beneficiary size: the refund per beneficiary as a share of income (change in net worth, and the existing income index beside it, labelled).
+- **R10, dependence on assumptions:** (a) realised over legislated receipts (the base erosion in one number; `kept_pct` is a start, say what it is); (b) the council action count: the number of rate changes per path and their mean size; (c) a sensitivity ranking of the headline outcomes by lever over the reference cells (variance share per lever), to feed `project/parked-levers.md`. (c) is analysis on the cells already run, not a new extraction.
+- **R11, standing checks:** an identity residual (M1a + M1b + M1c - M1d = M1, the stock-flow of S and L) on every cell, a zero-denominator flag on every ratio, and a one-line unit label (share of annual receipts, of total funding, of D, of GDP) on every column.
+These R7 to R11 and R6 are also the unreactive baselines that run 13 (475c) differences its responses against; the agent keeps the file layout stable (one tidy table per group, keyed by cell id).

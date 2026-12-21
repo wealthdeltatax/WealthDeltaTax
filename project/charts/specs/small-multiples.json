@@ -1,0 +1,19 @@
+{
+ "id": "small-multiples",
+ "title": "Two levers: pace x and the fund's return",
+ "source": {
+  "kind": "cells_grid",
+  "death_phases": 10,
+  "outcomes": [
+   {
+    "column": "breach_any_year_pct",
+    "label": "Paths that ever breach"
+   },
+   {
+    "column": "never_nine_pct",
+    "label": "Paths that never complete the nine"
+   }
+  ]
+ },
+ "caption": "Run 11 export (cells.csv.gz), arm C, 10 death phases, levy N1; one dot per cell-seed (three seeds), nothing averaged. Situations a and b are never pooled. Run {run_id}. Source status: {status}."
+}

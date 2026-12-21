@@ -1,0 +1,45 @@
+{
+ "schema_version": 1,
+ "scenario": "x34-ref-C",
+ "source_status": "provisional",
+ "run_id": "scenario-job@39a19280",
+ "job": {
+  "x": 34.0,
+  "R": 4.74,
+  "situations": [
+   "a",
+   "b"
+  ],
+  "nph": [
+   10,
+   15
+  ],
+  "seeds": [
+   20261118,
+   20261125,
+   20261201
+  ]
+ },
+ "smoke": null,
+ "series": {
+  "file": "series.csv.gz",
+  "rows": 13440,
+  "sha256": "c66f0d52870a682a6868fed2a174b80c507b84cbe34127c759107cc59b0efed8",
+  "extra_quantities": [
+   "six_complete_cum",
+   "nine_complete_cum"
+  ]
+ },
+ "paths": {
+  "file": "paths.csv.gz",
+  "rows": 11200,
+  "sha256": "fbedccda7849bdbfaa4c79fddb875961074a92a8a404fbd8e19052bba0f1579a",
+  "sample_percentiles": [
+   10,
+   30,
+   50,
+   70,
+   90
+  ]
+ }
+}

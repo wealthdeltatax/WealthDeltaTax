@@ -1,0 +1,41 @@
+# A scenario the export cannot carry (pace x 34), produced by the scenario job (project/tools/chart_scenario_job.py).
+id = "x34-ref-C"
+label = "Arm C, fund return 4.74, pace x 34, base calendar beside 15 phases (scenario job)"
+source_status = "provisional"
+
+[job]
+x = 34.0
+R = 4.74
+situations = ["a", "b"]
+nph = [10, 15]
+seeds = [20261118, 20261125, 20261201]
+
+[export]
+dir = "results/463c-charts/job-x34"   # written by the job; the same tidy format as results/442c-run11/export
+
+[cell]
+arm = "C"
+x = "34.0"
+levy = "N1"
+situations = ["a", "b"]
+
+[[cases]]
+label = "10 phases (base)"
+match = { nph = "10", R = "4.74" }
+style = "base"
+
+[[cases]]
+label = "15 phases (sensitivity)"
+match = { nph = "15", R = "4.74" }
+style = "sensitivity"
+
+[schedule]
+form = "logistic_ln"
+tau_0 = 0.04
+tau_m = 0.9
+k_ln = 1.0
+w_min_gbp = 150000
+alternatives = []
+
+[fan]
+file = "results/final-run/2026-12-12-selected-bracket/selected_up/fan.csv"

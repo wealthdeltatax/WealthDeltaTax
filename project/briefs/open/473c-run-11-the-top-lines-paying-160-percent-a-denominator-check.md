@@ -37,3 +37,6 @@ The four denominators and the wealth path are in `export/r1.csv.gz` (or a new `r
 
 ## Out of scope
 Any model change; other arms; the 30-phase run (461c).
+
+## Guru reply to S1 (2026-12-21)
+Option 1 (split the death part in the walk) stands. Two additions. (1) Confirm from `kernel.py` what `tax_death` and `tax_death_C` assess: the author's rule is that death is not a taxable event, so these must be the final stub period's tax on the change in net worth up to the death date (priced at the death price), never a deemed disposal of the capital. If they are anything else, stop and report. Report the three parts apart in every table: the settlement of the liens (`death_B`, `death_D`), the final-period assessment (`tax_death`, `tax_death_C`), and the heir's tax (`tax_heir`, the heir's, reported apart). (2) One line is one dynasty with about one death in years 1 to 30 and two or three in years 31 to 100, so a lifetime is the span between deaths; where fewer than one complete lifetime falls in the window, report the lifetime ratio missing. Go on with the `r1dry` dispatch; stop for the guru after it, as planned.

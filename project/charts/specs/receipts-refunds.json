@@ -1,0 +1,37 @@
+{
+ "id": "receipts-refunds",
+ "title": "Receipts and refunds as a share of GDP",
+ "source": {
+  "kind": "series"
+ },
+ "x": {
+  "label": "Year"
+ },
+ "cases": "base",
+ "rows": [
+  {
+   "y": {
+    "label": "Share of GDP",
+    "unit": "%"
+   },
+   "lines": [
+    {
+     "quantity": "receipts",
+     "label": "receipts, net of refunds as the model reports them",
+     "band": true
+    },
+    {
+     "quantity": "refunds_paid",
+     "label": "refunds paid by the fund",
+     "band": true
+    },
+    {
+     "quantity": "refunds_due",
+     "label": "refunds due",
+     "band": false
+    }
+   ]
+  }
+ ],
+ "caption": "Run 11 export, cell {cell_text}; run {run_id}; scenario {scenario_id}; paths pooled over seeds, n = {n_paths}; bands P10 to P90 across paths (not a confidence interval); situations never pooled. Source status: {status}."
+}
