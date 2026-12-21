@@ -29,3 +29,14 @@ S1 (stop for the guru): the spec grammar, the house style on one figure from exi
 
 ## Out of scope
 The 3D chart (464c); new model outputs beyond R5 (ask the guru); choosing the defended scenario (the author).
+
+## Guru rulings on the S1 report (2026-12-21)
+- **G1 (pace x 34 absent):** the default scenario is arm C at pace x 30, read from the run 11 export, so the default works with no run. Any other pace (x 34 included) comes from the scenario job (S2), which writes the same tidy format. The author picks the scenario later.
+- **G2 (base cells carry no fund-return key):** do not touch 442c (retired). Keep the `[[cases]]` encoding (base cell = 4.74, 10 phases; sensitivity `nph=15, R=4.74`). Run 12 (461c) adds an explicit `R` and `nph` to every cell id (added to 461c).
+- **G3 (no completion curve):** figure 5 is drawn from the scenario job, which has per-path completion times; until then the spec exists but renders from the three cell points only if labelled "three points, not a curve". Run 12 adds `six_complete_cum` and `nine_complete_cum` (added to 461c).
+- **G4 (block on three arms and paces):** fine for the default scenario; the renderer stops with a clear message for any other cell.
+- **F\* noise:** draw it as the table has it (P10 to P90 and the median); never smooth. Put a one-line note in the figure: "F* jumps where r minus g is small (the 436c identity floors the divisor at 0.01); read the band, not single years." The identity is 436c's and is not changed here.
+- **Axis:** both. A spec key `y.mode` is `symlog` (the default, marked in the axis label) or `clip` (linear, clipped at a stated value, the band drawn running off the top with an arrow and the clipped value in the label). Render the fund figures in both modes; the author chooses later. Same for any future axis (the axis choice is a spec key, not code).
+- **matplotlib:** add `matplotlib==3.11.2` (the pin of `council-search.yml`) to the pip pins of `standard-checks` in the same pull request, so the S3 tests run; no import skip. Report the added run time.
+- **Where things live:** the tool stays `project/tools/chart_build.py`. Specs and scenarios go to `project/charts/` (inputs, not results); outputs to `results/463c-charts/out/` (the results folder starts with the brief number). Move what S1 wrote there; no `results/charts/`. A README stays beside the specs.
+- **Continue to S2** (the renderer for all ten specs, the scenario job, the `cells` source for figures 8 and 10).
