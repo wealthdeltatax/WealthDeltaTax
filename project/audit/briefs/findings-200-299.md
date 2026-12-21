@@ -492,3 +492,254 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 | 1 | Confirm the treatment of the levy, read-only | reported | `results/corporate-levy/report.md` | matches |
 | 2 | Sweep the yield, including the `levy_off` ablation | boundary 2.29 to 5.69 (1.1 percent) and 3.82 to 7.38 (2.1 percent) | `results/corporate-levy/report.md:6` ("the largest single lever in the model after growth"); `results/corporate-levy/treatment.md:7` names `levy_off` as the other value tried (0 word hits in the model, tests and tools: it is a driver setting, not a code lever) | matches |
 | 3 | Timing sweep (phased with corporation tax) | reported | `corporate-levy-tranche`, `corporate-levy-credited` folders exist | matches |
+
+## Briefs 271 to 275
+
+### 271c
+| # | Instruction | Reported | Code or file | Status |
+|---|---|---|---|---|
+| 1 | Price the state's risk in the welfare comparison with `wfr.py`; falsify if the ranking is unchanged | PR 60; WDT not cheapest at supported prices | `results/welfare-risk/` and `welfare-risk-swap/` exist; contents not re-read | cannot tell |
+| 2 | Later ruling on the welfare headline | `decisions.md` 2026-12-16 | entry exists | superseded (2026-12-16 entry) |
+
+### 272c
+| # | Instruction | Reported | Code or file | Status |
+|---|---|---|---|---|
+| 1 | Detectors D1 onward, falsify at under 20 percent false alarm and under 0.5 percent fund failure | PR 55; best D5_n10_m8, 13 percent false alarm | `results/stall-detector/detect.py`, `detectors.csv`, `tradeoff.csv`, `report.md`; `results/council-scenario/report.md:156` reproduces "the 272c D5_n10_m8 rows" | matches |
+
+### 273c
+| # | Instruction | Reported | Code or file | Status |
+|---|---|---|---|---|
+| 1 | Build a non-payer cohort outside the model | PR 56 | `results/non-payers/` exists | matches |
+| 2 | Crossings add 3.6 to 6.3 percent to the wealth base by year 30 | reported | `results/non-payers/report.md:47` ("3.6 to 6.3% of the wealth base by year 30") | matches |
+
+### 274c
+| # | Instruction | Reported | Code or file | Status |
+|---|---|---|---|---|
+| 1 | `declaration_runs(rate_fn, g, V0, alphas, consumption=0.0, lam_C=0.0, v0_share_C=1.0, **book_kw)` in `core/support.py` | status "done" | `model/model_v3/core/support.py:38` has exactly this signature | matches |
+| 2 | Wire `out_support` to pass the run's settings | status "done" | `model/model_v3/runner/out_support.py:108` calls `U.declaration_runs(..., **run)` | matches |
+| 3 | Tests | brief names them | `tests/model/model_v3/test_declaration.py` exists; the asserts on consumption and the hazard were not read | cannot tell |
+| 4 | The status line carries no result or date | none | none | cannot tell (no reported number) |
+
+### 275c
+| # | Instruction | Reported | Code or file | Status |
+|---|---|---|---|---|
+| 1 | Role-first run names on all workflows | "role-first names on branches, commits and all 32 run names" | `AGENTS.md:23` now says `<brief> <role> <what>`, the brief number first (2026-12-14); workflow `reentry-valve.yml:5` reads `269c ${{ inputs.by || 'code' }} ...` | superseded (the 2026-12-14 rule in `AGENTS.md:23`) |
+| 2 | Run name rule applies to every workflow | `AGENTS.md:23` says "on every workflow" | `model-checks.yml:2` `run-name` begins with `${{ inputs.by \|\| 'code' }}`, not a brief number (it belongs to no brief) | differs (AGENTS.md:24 excepts workflows with no brief for `name:`; line 23 does not say so for `run-name`) |
+| 3 | Reusable study and read workflows | reported | `.github/workflows/study-reusable.yml`, `read-reusable.yml`, `read.yml` | matches |
+| 4 | `[run]` gate on the 15 study workflows | reported | 118 workflow files contain the text `[run]` | cannot tell (count is of files, not of the study workflows) |
+| 5 | What is dropped is archived | reported | `archive/project/docs/AGENTS-2026-12-05.md`, `README-2026-12-05.md`, `START_HERE-2026-12-05.md`, `agent-code-2026-12-05.md` | matches |
+| 6 | Guides under size | reported | `project/agents/friction-log-archive.md` is 62,898 bytes (an archive, not a guide) | cannot tell |
+| 7 | The brief names the placeholder `archive/project/docs/<file>-<date>.md` | placeholder | files exist in that form | matches |
+
+## Briefs 276 to 280
+
+### 276c
+| # | Instruction | Reported | Code or file | Status |
+|---|---|---|---|---|
+| 1 | Make `retirement_order` a real option in `core/replacement.py`, default `parallel`, default output identical | status "done" | `core/replacement.py:16` documents ORDER; `DEFAULT ... order='parallel'` at `:33`; `runner/fund_switches.py:38` reads `levers['retirement_order']`; `levers.json:133` `"retirement_order": "parallel"` | matches |
+| 2 | Logic taken from `results/retirement-order/ro.py` | stated | `ro.py` exists | matches |
+| 3 | Lever `retirement_pace` | brief and 277c keep `pounds` | `levers.json` names `retirement_pace`; value not read | cannot tell |
+
+### 277c
+| # | Instruction | Reported | Code or file | Status |
+|---|---|---|---|---|
+| 1 | Report both phase-two paces under one-at-a-time retirement; neither made the rule; `retirement_pace` stays `pounds` | status "done"; decisions 2026-12-05 | `results/council-scenario/` and `results/pace-carry/` exist; no result folder is named for 277c | cannot tell |
+| 2 | The 268c council with 1,000 paths in situations (a) and (b) | status "done" | `results/final-run/2026-12-05-run6` and `run7` | cannot tell |
+
+### 278c
+| # | Instruction | Reported | Code or file | Status |
+|---|---|---|---|---|
+| 1 | Diagnosis only, nothing under `model/` | PR 67 | `results/batch-dependence/report.md`; the decisions entry names `HouseholdHook.settle` as the seed | matches |
+
+### 279c
+| # | Instruction | Reported | Code or file | Status |
+|---|---|---|---|---|
+| 1 | Lien gate in `HouseholdHook.settle` is per path | retired, PR 69; 200 = 2 x 100 | `runner/arm.py:247-251` (`settle`; `own` is a per-line mask; "no lien, nothing moves") | matches |
+| 2 | Status line | brief file in `done/` says `ready` | the status line was not updated at retirement; `decisions.md:1451` says retired | differs (stale status line in a retired brief) |
+| 3 | Fits in `arm.py`'s 330 lines | stated | `arm.py` is 350 lines | differs (the budget moved; later briefs set 350) |
+
+### 280c
+| # | Instruction | Reported | Code or file | Status |
+|---|---|---|---|---|
+| 1 | Relative 1e-12 tolerance for route dust in `assess` | PR 72 merged 1cd9728 | `core/kernel.py:58` `DUST_REL = 1e-12`, applied at `:348` | matches |
+| 2 | Test K11 | reported | `tests/model/model_v3/test_kernel.py:271` | matches |
+| 3 | Kernel at 619 of 620 lines | decisions 2026-12-06 | `kernel.py` is 635 lines | differs (the budget moved after 280c) |
+| 4 | Status line | brief in `done/` says `review; pull request 72 ... merge, then retire` | decisions 2026-12-06 says merged | differs (stale status line in a retired brief) |
+| 5 | Bar restated as a share of paths | author ruling 2026-12-06 | decisions entry | matches |
+
+## Briefs 281 to 286
+
+### 281c
+| # | Instruction | Reported | Code or file | Status |
+|---|---|---|---|---|
+| 1 | Driver `results/welfare-extension/ext.py` importing `wfr.py` and `risk.py`; UK CGT with death uplift; per-system risk | brief status `underway; handover from agent 4` (file is in `done/`) | `results/welfare-extension/` has `ext.py`, `betas.csv`, `flips.csv`, `report.md`, `results.json` | matches |
+| 2 | Per-system risk results | author ruling 2026-12-16 (`decisions.md:109`): 429c withdraws 281c's per-system results | files still in the folder | superseded (429c) |
+| 3 | Status line | `underway` in a brief that sits in `done/` | decisions 2026-12-05 hand it to agent 2; no retirement entry found in the lines grepped | differs (status line never updated; retirement not found) |
+
+### 282c
+| # | Instruction | Reported | Code or file | Status |
+|---|---|---|---|---|
+| 1 | Dashboard refresh for the studies after 258c | decisions 2026-12-06 (reported earlier in this audit): retired, PR 75, glossary 159 entries | brief status says `ready`; `results/dashboard/studies.py` does not exist; `glossary.json` has 23 entries | superseded (373c rebuilt the dashboard) |
+| 2 | Status line | `ready` in `done/` | | differs (stale) |
+
+### 283r
+| # | Instruction | Reported | Code or file | Status |
+|---|---|---|---|---|
+| 1 | Evidence note, about 12 figures, OA form | decisions 2026-12-05: retired, note OA-20261205-07 promoted to `research/notes/` | `research/notes/OA-20261205-07-corporate-levy-evidence.md` | matches |
+| 2 | Status line | `ready` in `done/` | | differs (stale) |
+
+### 284c
+| # | Instruction | Reported | Code or file | Status |
+|---|---|---|---|---|
+| 1 | Lever `corporate_levy`, `constant` default, `credited` option | status `review (PR open)`; later decisions treat it as built | `levers.json:15-16` (`constant` default, note names 284c and `model-specs/corporate-levy.md`); `core/revenue.py:514` (levy dict: net and credit) | matches |
+| 2 | Outputs `levy_gross`, `levy_credit` | reported | `tests/model/model_v3/test_levy.py:64`, `test_levy_retirement.py:70` | matches |
+| 3 | Default leaves every output identical | brief requires 0 differences | not re-run here | cannot tell |
+| 4 | Status line | `review (PR open)` | decisions 2026-12-06 and 285c depend on it | differs (stale) |
+| 5 | Phase-in of the levy | later brief 301c (`levy_phase_note`) | `levers.json:97` | superseded (301c, for the timing question) |
+
+### 285c
+| # | Instruction | Reported | Code or file | Status |
+|---|---|---|---|---|
+| 1 | Driver `results/corporate-levy-credited/run.py`, nothing under `model/` | PR 78, run 47648161003, neutral check 0 differences | `results/corporate-levy-credited/report.md:3` names the run; folder exists | matches |
+| 2 | Boundary pace falls from 23.3 and 48.9 to 16.7 and 36.4 | decisions 2026-12-06 | number not re-read in the report | cannot tell |
+| 3 | Status line | `review (PR open)` | | differs (stale) |
+
+### 286c
+| # | Instruction | Reported | Code or file | Status |
+|---|---|---|---|---|
+| 1 | Higher net effective rate sweep; only M2 1.0 and 1.5 percent can be built | PR 79, runs 47648930696 and 47653560751 | `results/effective-rate-frontier/` (`curve.py`, `run.py`, `report.md`, `stage1-run47648930696`) | matches |
+| 2 | Status line | `ready` | | differs (stale) |
+
+## Briefs 287 to 292
+
+### 287c
+| # | Instruction | Reported | Code or file | Status |
+|---|---|---|---|---|
+| 1 | Analysis only, nothing under `model/`; read `council.json` of run6 and run7 or rerun | brief status `ready`; `decisions.md` records the work | `results/replaced-revenue/` (`run.py`, `lines.csv`, `person.csv`, `report.md`, `meta.json`); `report.md:3` names study run 47547597082, brief 287c | matches |
+| 2 | Status line | `ready` in `done/` | | differs (stale) |
+
+### 288c
+| # | Instruction | Reported | Code or file | Status |
+|---|---|---|---|---|
+| 1 | The headline baseline run and headline table | `done (PRs 116, 140, 141, 145, 147, 153); the numbers are provisional` | `results/final-run/2026-12-11-run8/` has `headline.json`, `cube.csv`, `run-record.md`, `tables.md`, `runner-losses.md` | matches |
+| 2 | Goal and Design as written | the brief says the author's 2026-12-06 decisions supersede its own Goal and Design | the 75 percent line "has outlived its usefulness"; the run 8 table uses shortfall, not the 75 percent line | superseded (the brief's own Decisions block; 373c, 442c) |
+| 3 | 103 decisions lines cite the brief | a large later chain | the chain lists the follow-on briefs | superseded (see the chain) |
+| 4 | Numbers provisional | stated | run 8 is the latest in `results/final-run/`; the folder `results/442c-run11` is later | superseded (run 11, 442c) |
+
+### 289r
+| # | Instruction | Reported | Code or file | Status |
+|---|---|---|---|---|
+| 1 | Evidence note | decisions 2026-12-05: note OA-20261205-08 promoted to `research/notes/` | `research/notes/OA-20261205-08-retired-tax-market-sensitivity.md` | matches |
+| 2 | Status line | `ready` in `done/` | | differs (stale) |
+
+### 290c
+| # | Instruction | Reported | Code or file | Status |
+|---|---|---|---|---|
+| 1 | Driver `results/welfare-risk-swap/swap.py`, on Actions only | brief status `ready`; no retirement entry found by name | `results/welfare-risk-swap/` has `swap.py`, `swap.csv`, `swap.json`, `report.md`; workflow `welfare-risk-swap-read.yml` | matches |
+| 2 | Status line | `ready` in `done/` | | differs (stale) |
+
+### 291c
+| # | Instruction | Reported | Code or file | Status |
+|---|---|---|---|---|
+| 1 | One dispatch-only read workflow and a decoder on the agent's side | decisions 2026-12-06: retired, PR 73 | `.github/workflows/read.yml`, `read-reusable.yml`; `project/tools/decode_read.py` | matches |
+| 2 | Agents write no read workflow; 13 hand-copied ones exist | brief | 19 `<slug>-read.yml` files exist (all last changed 2026-12-14); `dust-trace-read.yml`, `headline-cases-read.yml` and `welfare-risk-swap-read.yml` are among them | differs (the count is higher than 13; whether the instruction asked to delete them is not stated) |
+| 3 | Status line | `ready` | | differs (stale) |
+
+### 292c
+| # | Instruction | Reported | Code or file | Status |
+|---|---|---|---|---|
+| 1 | Prove the 10,000-path council is chunk independent; build the table | decisions 2026-12-06: PR 77; byte identical, 1,260 arrays each | decisions entry only; the proof files were not opened | cannot tell |
+| 2 | `run_accept` defaults to false | brief text | `tests/project/tools/test_docs_only.py:209` tests both `run_acceptance` and `run_accept`; `model-checks.yml:27` input is `run_acceptance` | differs (the input is named `run_acceptance` after 245c; the brief uses the old name) |
+| 3 | Path with no payer is left out and counted | brief cites 234c | `out/assemble.py:92` `n_left_out` | matches |
+| 4 | Brief names `project/briefs/open/288c-*.md` | placeholder | the file is in `done/` | differs (path stale) |
+| 5 | Status line | `ready` | | differs (stale) |
+
+## Briefs 293 to 299 (no 297c in the range)
+
+### 293c
+| # | Instruction | Reported | Code or file | Status |
+|---|---|---|---|---|
+| 1 | Corporate levy by holder tranche: recalibrate `credited`, sweep | decisions 2026-12-06: retired, PR 81 | `runner/arm.py` has tranche code; `lever_smoke/293c-corporate-levy-tranche.json`; `results/corporate-levy-tranche/` | matches |
+| 2 | 284c's one-rate rule replaced by the tranche structure | brief | the lever `corporate_levy` still lists `constant` as default and `credited` | differs (the brief says replace; both rules remain selectable; the default is unchanged) |
+| 3 | Status line | `ready` in `done/` | | differs (stale) |
+
+### 294c
+| # | Instruction | Reported | Code or file | Status |
+|---|---|---|---|---|
+| 1 | Relax the 2 percent cap; `tau_m` above 100 percent of the gain | decisions 2026-12-07: retired, PR 87 | `decisions.md:505` (all 36 probe cells run to `tau_m` 1.5 on main); `results/corporate-burden`, `results/transition-burden` exist | matches |
+| 2 | `levers.json` sweep `tau_m` | brief | `levers.json:7` lists `tau_m: [0.5, 0.7, 0.9]` | cannot tell (that line is a sweep list; the cap itself was not found) |
+| 3 | Status line | `ready` | | differs (stale) |
+
+### 295c
+| # | Instruction | Reported | Code or file | Status |
+|---|---|---|---|---|
+| 1 | Lever for 100 to 300 years | decisions 2026-12-07: retired, PR 83 | `levers.json:88` `horizon_years: 100`; `runner/runner.py:116,187-190` (whole number from 100 to 300) | matches |
+| 2 | Results folder | brief | `results/horizon/` | matches |
+| 3 | Status line | `review (PR open)` in `done/` | | differs (stale) |
+
+### 296c
+| # | Instruction | Reported | Code or file | Status |
+|---|---|---|---|---|
+| 1 | Output: share of households better off by year, the first year past 50 percent | decisions 2026-12-06: retired, PR 80 | `out/final_run.py:22` `FAN_METRICS` includes `bloc`, `half`, `maj50`; `results/beneficiary-bloc/` | matches |
+| 2 | A `bloc` entry in the output list | not named | no `bloc` file in `results/final-run/2026-12-11-run8` | cannot tell |
+| 3 | Status line | `ready` | | differs (stale) |
+
+### 298c
+| # | Instruction | Reported | Code or file | Status |
+|---|---|---|---|---|
+| 1 | Threshold that descends over time, default unchanged | decisions 2026-12-07: retired, PR 82 | `core/threshold.py`; `levers.json:149` `threshold_path.path: fixed` default, `descending` option | matches |
+| 2 | Legacy arm | not instructed | `core/burden.py:93-94` raises `NotImplementedError` for a descending path in the legacy arm | in code, not instructed |
+| 3 | Status line | `ready` | | differs (stale) |
+
+### 299c
+| # | Instruction | Reported | Code or file | Status |
+|---|---|---|---|---|
+| 1 | Phased design: reserve fill, refund guarantee, payers as the threshold falls | decisions 2026-12-07: retired, PR 89 | `results/phased-design/` (`run.py`, `report.md`, `tables.md`, `run-47791186489`) | matches |
+| 2 | Stage 3 uses 294c schedules and 301c phase-in if merged | brief | `levers.json:97` (301c phase-in) exists | matches |
+| 3 | Status line | `ready` | | differs (stale) |
+
+## Summary
+
+98 briefs (200c to 299c; 264, 297 and the other gaps have no file), 272 rows. The author judges every difference; this file does not say which side is right.
+
+| Status | Rows |
+|---|---|
+| matches | 143 |
+| cannot tell | 68 |
+| differs | 31 |
+| superseded | 24 |
+| in code, not instructed | 6 |
+| not in code | 0 |
+| contradicts | 0 |
+
+`cannot tell` rows name what was not re-opened (a report cell, a count, a run record). No brief in the range was found to contradict the code, and no instructed item was found missing, apart from the retired dashboard tabs and files that a later brief (373c) deleted on purpose (these are `superseded`).
+
+### Every `differs`
+
+Stale status lines (19 briefs in `done/` that still say `ready`, `review` or `underway`): 279c, 280c, 281c, 282c, 283r, 284c, 285c, 286c, 287c, 289r, 290c, 291c, 292c, 293c, 294c, 295c, 296c, 298c, 299c (and 281c has no retirement entry in `decisions.md` that I found). All of these were retired in `decisions.md` or by their PRs.
+
+Other `differs`:
+- 212c row 1: `results/final-run/README.md` line 3 still names `2026-11-29-run2` as the baseline for "current main".
+- 218r row 1: the note went to main, not only the inbox branch.
+- 225c row 2: `AGENTS.md` rule 4 does not name the timing job.
+- 242c row 3: the glossary has 23 entries; 282c reported 159 and 258c reported 21 (the dashboard was rebuilt by 373c).
+- 250c row 2: `.git` is 343 MB now; the brief's 357 MB was a snapshot.
+- 275c row 2: `model-checks.yml` `run-name` does not start with a brief number; `AGENTS.md:23` says "every workflow".
+- 279c row 3 and 280c row 3: line budgets moved (`arm.py` 330 then 350; `kernel.py` 620 then 635 lines).
+- 291c row 2: 19 hand-copied `<slug>-read.yml` workflows exist, against 13 named in the brief.
+- 292c rows 2 and 4: the brief uses the input name `run_accept` (now `run_acceptance`) and a path in `open/` that is now in `done/`.
+- 293c row 2: the brief says replace 284c's one-rate rule; both stay selectable and `constant` is the default.
+
+### `contradicts`
+None found.
+
+### Orphans and dead items
+- `results/dashboard/screenshots/all-outputs-*.png` (242c) and `results/dashboard/studies.py` (282c) do not exist; the tabs were deleted by 373c (`tests/project/tools/test_dashboard_build.py:17`).
+- `results/wealth-growth/` holds eight cases the brief 237c did not ask for (`g0.3`, `g0.7`, `g1.6`, `match10`, `match25`, `yield10`, `yield25`, `high_fundmoves`).
+- `results/welfare-extension/` still holds the per-system results that 429c withdrew.
+- `results/double-count/` has no `report.md` in the listing I read; the 34 to 39 percent figure was found in a report that I did not locate by name (254c row 4).
+- `levy_off` (270c) is a driver setting in `results/corporate-levy/treatment.md`, with no lever or code hit.
+- Rows not covered by the chain: the `superseded` rows cite the later brief or ruling where I found one; 249c row 3 and 275c row 1 name the ruling but the chain was not checked row by row.
+
+### Checks not done here
+No run, test or generated file was re-run. Numbers were compared with the report, table or code line they were reported from; the `cannot tell` rows are where that was not done. The chain was read from PR 273's branch (not merged when this file was written) and is not copied into the repo.
