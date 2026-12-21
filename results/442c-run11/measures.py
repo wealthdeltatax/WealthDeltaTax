@@ -94,6 +94,90 @@ def burden_stats(net, death, w0, income, idx, years=(10, 30, 100)):
 CUMULATIVE = ('net_cumulative_wealth_m1_30', 'net_cumulative_wealth_m31_100')
 
 
+LIFE_YEARS = (1, 5, 10, 20, 30, 60, 100)
+
+
+def is_denominator_stat(name):
+    """473c: the statistics that belong to the denominator study (their own export file), apart from R1's and 472c's."""
+    return name.startswith(('cum_', 'wealth_', 'life1_', 'net_chg_')) or name in ('net_wealth_y1', 'net_wealth_y5', 'net_wealth_y20', 'net_wealth_y60')
+
+
+def death_years(n_blocks, T, G=30):
+    """The death year of each phase block and the later ones below T: block i dies in year ceil((i + 1) G / n_blocks), then every G years (the walk's rule, core/burden.py). Returns {block: [years]}."""
+    return {i: [int(np.ceil((i + 1) * G / n_blocks)) + G * k for k in range(T) if int(np.ceil((i + 1) * G / n_blocks)) + G * k < T] for i in range(n_blocks)}
+
+
+def death_years_ok(death, n_blocks, G=30):
+    """473c's structural check: every line's death part is zero outside the block's death years and the last year (the terminal settlement). Returns the count of (year, line, path) cells that break it."""
+    d = np.asarray(death, float)
+    T, N = d.shape[0], d.shape[1]
+    L = N // n_blocks
+    bad = 0
+    for b, ys in death_years(n_blocks, T, G).items():
+        m = np.ones(T, bool)
+        m[[y - 1 for y in ys]] = False
+        m[-1] = False                                                                   # the horizon's terminal settlement is in the death part too
+        bad += int((np.abs(d[m][:, b * L:(b + 1) * L]) > 1e-12).sum())
+    return bad
+
+
+def _cr(num, den):
+    """Percent, missing where the denominator is not positive."""
+    with np.errstate(divide='ignore', invalid='ignore'):
+        return np.where(den > 0, 100.0 * num / np.where(den > 0, den, 1.0), np.nan)
+
+
+def denominator_stats(net, death, heir, assess, w0, n_blocks, G=30):
+    """473c: the same payments over other denominators, per line and path (N, P), percent. net, death, heir, assess, w0 are (T, N, P); lines are block-major (N = n_blocks x lines), block i the death phase i.
+    The payment kinds: `all` is net as R1 has it (death part and the heir's tax in); `own` is net less the heir's tax (the line's own: in life, the settlement of the deferred balances and the fresh assessment at death); the heir's tax is only ever shown on its own (`heir`). `settle` is death less heir and assess.
+    Denominators over a window (lo, hi): `start` the wealth at the start of year lo, `mean` the mean start-of-year wealth, `end` the wealth at the start of year hi + 1, `peak` the highest start-of-year wealth in the window, `chg` the cumulative change in net worth before this tax
+    (income-tax equivalent): w0[t + 1] - w0[t] + net[t], the model's own flow, so return plus saving less consumption; missing where the window total is not positive. The wealth path: `wealth_end_start` (end over start, percent) and `wealth_growth_pa` (mean annual growth, percent).
+    By year: net over that year's wealth (years 1, 5, 20, 60 added to R1's 10, 30, 100) and over that year's change in net worth (missing where it is not positive). `life1_*`: the first complete lifetime, the heir's years d1 + 1 to d2 = d1 + G,
+    the own payments over the wealth at death (the start of year d2), over the lifetime's peak wealth and over its change in net worth; `life1_heir_start` the heir's tax at d1 over the wealth at the start of that year; `life1_wealth_end_start` the wealth at death over the wealth at the heir's start."""
+    net, death, heir, assess, w0 = (np.asarray(x, float) for x in (net, death, heir, assess, w0))
+    T = net.shape[0]
+    own, settle, life = net - heir, death - heir - assess, net - death
+    chg = w0[1:] - w0[:-1] + net[:-1]
+    out = {}
+    for lo, hi in ((1, 30), (31, 100)):
+        if hi >= T:
+            continue
+        sl, k = slice(lo - 1, hi), f'm{lo}_{hi}'
+        st, mean, end, peak = w0[lo - 1], w0[sl].mean(axis=0), w0[hi], w0[sl].max(axis=0)
+        cg = chg[sl].sum(axis=0)
+        den = dict(start=st, mean=mean, end=end, peak=peak, chg=cg)
+        for d, v in den.items():
+            if d != 'mean':
+                out[f'cum_all_{d}_{k}'] = _cr(net[sl].sum(axis=0), v)
+            out[f'cum_own_{d}_{k}'] = _cr(own[sl].sum(axis=0), v)
+        for name, a in (('life', life), ('settle', settle), ('assess', assess), ('heir', heir)):
+            out[f'cum_{name}_mean_{k}'] = _cr(a[sl].sum(axis=0), mean)
+        out[f'wealth_end_start_{k}'] = _cr(end, st)
+        with np.errstate(divide='ignore', invalid='ignore'):
+            out[f'wealth_growth_pa_{k}'] = np.where((st > 0) & (end > 0), 100.0 * ((end / np.where(st > 0, st, 1.0)) ** (1.0 / (hi - lo + 1)) - 1.0), np.nan)
+    for y in LIFE_YEARS:
+        if y <= T:
+            if y not in (10, 30, 100):
+                out[f'net_wealth_y{y}'] = _cr(net[y - 1], w0[y - 1])
+            if y <= T - 1:
+                out[f'net_chg_y{y}'] = _cr(net[y - 1], chg[y - 1])
+    L = net.shape[1] // n_blocks
+    keys = ('life1_own_death_wealth', 'life1_own_peak_wealth', 'life1_own_chg', 'life1_heir_start', 'life1_wealth_end_start')
+    res = {q: np.full(net.shape[1:], np.nan) for q in keys}
+    for b, ys in death_years(n_blocks, T, G).items():
+        if len(ys) < 2 or ys[1] > T - 1:
+            continue
+        d1, d2, bs = ys[0], ys[1], slice(b * L, (b + 1) * L)
+        osum, wd, pk, cc = own[d1:d2, bs].sum(axis=0), w0[d2 - 1, bs], w0[d1:d2, bs].max(axis=0), chg[d1:d2, bs].sum(axis=0)
+        res['life1_own_death_wealth'][bs] = _cr(osum, wd)
+        res['life1_own_peak_wealth'][bs] = _cr(osum, pk)
+        res['life1_own_chg'][bs] = _cr(osum, cc)
+        res['life1_heir_start'][bs] = _cr(heir[d1 - 1, bs], w0[d1 - 1, bs])
+        res['life1_wealth_end_start'][bs] = _cr(wd, w0[d1, bs])
+    out.update(res)
+    return out
+
+
 def r1_compare(new_rows, old_rows, tol=1e-9):
     """472c's early check: pair the re-extracted R1 rows with the stored ones (arm, sit, x, seed, return, group, filter, stat) and compare every numeric column; the CUMULATIVE stats are new and left out of the pairing. Returns pairs, new_unpaired (re-extracted old-stat rows with no stored twin), old_unpaired (stored rows of the same cells with no re-extracted twin), max_rel, differing_columns and the worst row."""
     num = ('lines', 'paths', 'kept_share_pct', 'p10', 'p25', 'p50', 'p75', 'p90', 'p99')

@@ -230,3 +230,42 @@ def test_r1_compare_pairs_old_stats_only_and_sees_a_perturbation():
     bad = M.r1_compare([dict(new[0], p50='0.3000001')] + new[1:], old)
     assert bad['max_rel'] > 1e-9 and bad['differing_columns'] == {'p50': 1}
     assert M.r1_compare(new[1:], old)['old_unpaired'] == 1
+
+
+def test_denominator_stats_hand_numbers_the_split_the_lifetime_and_the_structural_check():
+    """473c: two death blocks of two lines, 130 years. Block 0 dies in years 15, 45, 75, 105; block 1 in 30, 60, 90, 120. A death year pays 6: heir 3, assessment 2, settlement 1; every year pays 1 in life."""
+    T, nb, L, P = 130, 2, 2, 2
+    N = nb * L
+    w0 = np.broadcast_to((100.0 * 1.02 ** np.arange(T))[:, None, None], (T, N, P)).copy()
+    death, heir, assess = (np.zeros((T, N, P)) for _ in range(3))
+    for b, ys in M.death_years(nb, T).items():
+        for y in ys:
+            death[y - 1, b * L:(b + 1) * L], heir[y - 1, b * L:(b + 1) * L], assess[y - 1, b * L:(b + 1) * L] = 6.0, 3.0, 2.0
+    net = 1.0 + death
+    assert M.death_years(nb, T)[0][:4] == [15, 45, 75, 105] and M.death_years(nb, T)[1][:4] == [30, 60, 90, 120]
+    assert M.death_years_ok(death, nb) == 0
+    bad = death.copy()
+    bad[0, 0, 0] = 1.0
+    assert M.death_years_ok(bad, nb) == 1
+    d = M.denominator_stats(net, death, heir, assess, w0, nb)
+    mean30 = w0[:30, 0, 0].mean()
+    assert np.allclose(d['cum_all_start_m1_30'][0], 100.0 * 36.0 / 100.0)                       # block 0: 30 in life and one death year (6) over the start wealth 100
+    assert np.allclose(d['cum_own_start_m1_30'][0], 33.0)                                        # the heir's 3 taken out
+    assert np.allclose(d['cum_heir_mean_m1_30'][0], 100.0 * 3.0 / mean30)
+    assert np.allclose(d['cum_life_mean_m1_30'][0], 100.0 * 30.0 / mean30)
+    assert np.allclose(d['cum_settle_mean_m1_30'][0], 100.0 * 1.0 / mean30) and np.allclose(d['cum_assess_mean_m1_30'][0], 100.0 * 2.0 / mean30)
+    assert np.allclose(d['cum_all_end_m1_30'][0], 100.0 * 36.0 / w0[30, 0, 0])
+    assert np.allclose(d['cum_all_peak_m1_30'][0], 100.0 * 36.0 / w0[29, 0, 0])
+    chg = w0[31, 0, 0] - w0[0, 0, 0] + 0.0                                                       # (checked below through the sum of the yearly change)
+    cg = sum(w0[t + 1, 0, 0] - w0[t, 0, 0] + net[t, 0, 0] for t in range(30))
+    assert np.allclose(d['cum_own_chg_m1_30'][0], 100.0 * 33.0 / cg)
+    assert np.allclose(d['wealth_growth_pa_m1_30'][0], 2.0)
+    assert np.allclose(d['wealth_end_start_m1_30'][0], 100.0 * 1.02 ** 30)
+    assert np.allclose(d['net_wealth_y1'][0], 100.0 * net[0, 0, 0] / w0[0, 0, 0]) and 'net_wealth_y10' not in d
+    assert np.allclose(d['net_chg_y5'][0], 100.0 * net[4, 0, 0] / (w0[5, 0, 0] - w0[4, 0, 0] + net[4, 0, 0]))
+    own_life = 30.0 + 3.0                                                                         # years 16 to 45: 30 in life and the death year 45's settlement and assessment (the heir's 3 left out)
+    assert np.allclose(d['life1_own_death_wealth'][0], 100.0 * own_life / w0[44, 0, 0])
+    assert np.allclose(d['life1_own_peak_wealth'][0], 100.0 * own_life / w0[44, 0, 0])           # wealth only rises, so the peak is the wealth at death
+    assert np.allclose(d['life1_heir_start'][0], 100.0 * 3.0 / w0[14, 0, 0])
+    assert np.allclose(d['life1_wealth_end_start'][0], 100.0 * w0[44, 0, 0] / w0[15, 0, 0])
+    assert np.isnan(M._cr(np.array([1.0]), np.array([0.0]))[0]) and M.is_denominator_stat('cum_own_end_m1_30') and not M.is_denominator_stat('net_wealth_y30') and not M.is_denominator_stat('net_cumulative_wealth_m1_30')
