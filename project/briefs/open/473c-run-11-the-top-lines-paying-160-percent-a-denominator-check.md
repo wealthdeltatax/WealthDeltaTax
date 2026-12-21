@@ -15,8 +15,12 @@ The Rich List lines (RL1 to RL3) show a cumulative net payment of about 160% of 
 ## What is known
 The statistic is `100 * sum(net) / mean(w0)` over the window, so 160% is 30 years of about 5.4% a year on average wealth. The annual mean of the same lines is 3.5% (p50). The gap of 5.4 against 3.5 says the payments are larger in the years when wealth is larger, or the percentiles differ. Neither is traced; the household arrays are not kept. A fund return of 4.74% on a line's wealth is about 142% over 30 years with no tax, so a payment of 160% is the order of the line's whole real return over the window.
 
+## The author's hypothesis (2026-12-21 12:31)
+The mean wealth over the window is well below the final wealth, so most of the tax falls after the mean is struck, and the sum exceeds 100% of it. The fix is a lifetime comparison: total tax over a lifetime against the wealth at death (not the mean over a window). The brief tests exactly this and says what the line does at a death (the extract's `death` part is in the numerator, so the guru reads a line as one household over the window; whether it restarts after a death is for the agent to establish from `hl.extract`, first thing, and report).
+
 ## Design
 Re-extract the same base R1 jobs as 472c (arms U and C, paces 10, 30, 100, levy N1; reuse its path and its digit check) for the lines RL1, RL3, D10b, D10 and the median household, and add per line and path, pooled as R1:
+0. **the lifetime form:** the payment sum (death part included) over the line's wealth at the death of the household (or the last year of the window if no death falls in it), and over its peak wealth; where deaths restart a line, one lifetime is the span between deaths and the ratio is per lifetime;
 1. the same payment sum over four denominators: the start-of-window wealth, the mean wealth (as now), the end-of-window wealth, and the line's cumulative pre-tax return over the window (the growth the line would have had with no tax);
 2. the wealth path itself: the ratio of end to start wealth and the mean annual growth of the line's wealth, so "wealth shrinks" and "wealth grows" are separated;
 3. the annual burden by year (years 1, 5, 10, 20, 30, 60, 100) as a share of that year's wealth, beside the cumulative, so the 3.5 and 5.4 can be reconciled.
