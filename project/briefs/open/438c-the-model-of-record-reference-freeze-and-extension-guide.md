@@ -2,7 +2,7 @@
 
 - **Status:** hold; assigned to agent 6 (author, 2026-12-17); waits for the audits (416r, 417c, 418c) after 437w and for run 11 (442c, the confirmation run)
 - **Agent:** 6
-- **Needs:** 417c, 418c, 451c, 460r, 461c
+- **Needs:** 461c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-17
@@ -62,3 +62,6 @@ The author's source rulings (`results/416r-source-check/rulings-454r.md`) change
 
 ## Run 12 (author, 2026-12-20 22:45)
 The freeze waits for run 12 (461c): the reference runs pin the conformed-sources inputs, so there is one tag, not two.
+
+## Needs trimmed (author, 2026-12-21)
+417c and 451c are held and run in the author's own time; they are not Needs of this brief. 418c, 460r and 442c are retired. The audit findings (417c, 418c) and the rename (451c) are read if present; the freeze waits for 461c only.

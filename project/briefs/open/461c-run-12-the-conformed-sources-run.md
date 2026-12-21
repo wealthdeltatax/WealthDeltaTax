@@ -1,8 +1,8 @@
 # 461c: Run 12: the conformed-sources run
 
-- **Status:** hold; agent 5 after 460r and 451c (author, 2026-12-20); Manual mode
+- **Status:** hold; agent 5 after 473c and 476r (author, 2026-12-21); Manual mode
 - **Agent:** 5
-- **Needs:** 451c, 473c, 476r
+- **Needs:** 473c, 476r
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-20
@@ -48,7 +48,7 @@ Common rules: every figure computed per path first, then pooled (P10, P50, P90 a
 These R7 to R11 and R6 are also the unreactive baselines that run 13 (475c) differences its responses against; the agent keeps the file layout stable (one tidy table per group, keyed by cell id).
 
 ## Dependencies rechecked against the new work (guru, 2026-12-21 14:10)
-- **451c (hold, the author's):** run 11's driver imports `results/run10/run.py`, a path 451c renames, so run 12 must not start while the rename is pending or in flight. Either 451c goes first (mechanical, one PR) or run 12 goes first and 451c follows; never both open. Recommendation: release 451c to the first free agent now. Needs kept.
+- **451c (hold, the author's):** run 11's driver imports `results/run10/run.py`, a path 451c renames, so run 12 must not start while the rename is pending or in flight. Either 451c goes first (mechanical, one PR) or run 12 goes first and 451c follows; never both open. Recommendation: release 451c to the first free agent now. Not a Need (author, 2026-12-21: 451c is run in the author's own time). **Coordination, not a dependency:** the author does not open 451c and 461c together; tell the guru which goes first.
 - **473c:** the pair and denominators extraction (R1) is reused by R7 to R11; merge it first. Needs added.
 - **476r:** the H3f split changes `inputs.json`; run 12 pins the register as merged at its start, so 476r merges first. Needs added. 457r (the author's files) and 477r (T5d) do not block: run 12 is conformed to the register at its start and says which rows stay open.
 - **463c (merged):** the charts need no change; run 12's export fills `R`, `nph`, `six_complete_cum` and `nine_complete_cum`. **464c:** see R12a below.

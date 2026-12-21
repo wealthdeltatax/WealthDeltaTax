@@ -1,6 +1,6 @@
 # 451: Rename the results folders so each starts with its brief number
 
-- **Status:** hold (author, 2026-12-20 23:55); waits for 472c; mechanical; start only when no study PR that writes under `results/` is open (446c, 448c and 450c have merged; check for any other open study PR first), so no branch conflicts; the author may assign any free agent
+- **Status:** hold (author, 2026-12-21): run in the author's own time; nothing waits for it and it waits for nothing; do not open it with 461c
 - **Agent:** none
 - **Needs:** none
 - **Length:** 2

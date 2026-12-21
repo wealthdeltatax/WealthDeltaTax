@@ -1,6 +1,6 @@
 # 417: The spirit of the WDT in the author's plain English, compared with the code
 
-- **Status:** hold (author, 2026-12-21); agent 3 keeps the lane and must read no code or briefs before S1 (the independence rule); starts when the author releases it
+- **Status:** hold (author, 2026-12-21): run in the author's own time; nothing waits for it and it waits for nothing; agent 3 keeps the lane and reads no code or briefs before S1 (independence rule)
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3
