@@ -1,6 +1,6 @@
 # 460: Source confirmation, the remainder: applying the rulings
 
-- **Status:** ready; agent 5 for the edits, the guru for the rules; 462r is merged, so nothing blocks it (the author may still release 457r files and 465r later; they are applied in a second pass)
+- **Status:** done; PR 280 merged and retired 2026-12-21; rulings applied (13 of 14; H3f held for the author); the R13 ingest and H3f moved to 474r
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2

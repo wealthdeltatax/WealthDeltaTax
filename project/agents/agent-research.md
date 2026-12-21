@@ -22,6 +22,22 @@ Maintains the project's reference database and the literature coverage behind th
 - **Audits state the comparison.** An audit verdict names the numbers it compares ("supports: 5.94 against 5.94"), so the verdict can be checked against them.
 - `literature/references.json` is generated from the `.bib` and `internal.json` by `website/build/bib_to_json.py`; regenerate it, do not hand-edit.
 
+## Source confirmation (rules from 416r to 460r, adopted 2026-12-21)
+1. A claim in a note or brief carries a quote and a locator (page, table, cell) before it carries a conclusion.
+2. A number with no stored source is labelled `recalled`; "could not check" is stated in the same place as the claim.
+3. A register row whose source id has no ledger row fails the build (`tests/project/test_source_check.py`).
+4. A derived register value records its recipe (the cells and the operation) so the checker can recompute it; a derived value without one is flagged.
+5. A row whose cited source is not the source that supports it (number found, cited pages wrong) is fixed by changing the locator, not the claim.
+6. Readers (OpenAI or WebFetch) supply a quote, locator, URL and date; the result is `verified-by-reader` and is never added to hashed-verified. A reader batch carries traps and the note is scored before it is used.
+7. A DOI or URL is checked by resolving it and comparing the title to the entry.
+8. A shell cannot reach most sites; a source that needs a browser or a reader is flagged when the register row is written, not afterwards.
+9. A register row records who made the value (agent and date) so a failure can be traced.
+10. A source description (SN3) that quotes a register value is generated from the register, not typed; `check_internal` compares the text with the register.
+11. Three limits are reported apart: access (the agent could not retrieve the source), evidence (the agent could not establish that the source supports the claim), authority (the agent cannot decide what WDT should assert). "Could not access" is a statement about one retrieval attempt, not about the source or the claim.
+12. Bibliographic identity is established (the record is the work the entry names) before claim fit is judged.
+13. A failed retrieval carries one label: `source-absent`, `retrieval-failed`, `extraction-failed`, `item-absent`, `found-not-supportive`, `judgement` or `derived`.
+14. The ledger and the apply tables are CRLF files; edit them in binary mode and check the line ending count before pushing (462r saved them as LF and made a 1,982-line diff).
+
 ## Long data briefs and binary files
 Stay inside the session (skeleton first, one block one push, three blocks then stop) and read a PDF, Office file, ODS or RTF through its committed reading copy in `literature/readable/` or `python -I project/tools/to_markdown.py file`: `reference/research/long-data-and-binaries.md`.
 

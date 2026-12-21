@@ -13,8 +13,8 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 2 | 473c (Run 11, the top lines paying 160 percent o…) |  |
 | Agent 3 | 417c (The spirit of the WDT in the author's plai…) | 463c |
 | Agent 4 | 464c (The 3D explorer) |  |
-| Agent 5 | 460r (Source confirmation, the remainder) | 461c |
-| Agent 6 | 418c (What each brief instructed and reported do…) | 438c |
+| Agent 5 | 474r (Source confirmation, the remainder) | 461c |
+| Agent 6 | 438c (The model of record) |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
@@ -26,6 +26,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-21: 460r (rulings applied) and 418c (audit summary) merged (PRs 280, 282) and retired; the source-confirmation rules are in agent-research.md; 474r (R13 ingest, H3f) ready for agent 5.
 - 2026-12-21: 472c merged (PR 278) and retired: cumulative burden statistic in run 11 R1; 451c unblocked (on hold by the author).
 - 2026-12-21: brief audit parts C and D (469c, 470c) merged (PRs 279, 281) and retired; all five findings files on main; 418c S3 ready; 463c to agent 3, no wait on 451c.
 - 2026-12-21: brief audit parts A, B, E (467c, 468c, 471c) merged (PRs 275, 277, 276) and retired; C (469c) in progress, D (470c) not started; 472c cleared for the `[r1]` re-extraction.

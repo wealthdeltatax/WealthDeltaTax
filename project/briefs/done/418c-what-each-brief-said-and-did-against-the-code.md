@@ -1,6 +1,6 @@
 # 418: What each brief instructed and reported done, against the code as it stands
 
-- **Status:** ready; S3 only (the summary across the five findings files, the orphan list, the guru's spot checks); all parts merged 2026-12-21; agent 6 wrote S1, the author names who writes S3
+- **Status:** done; PR 282 merged and retired 2026-12-21; the audit summary written (summary.md, summary-low-weight.md, cannot-tell.md); the author judges the rows
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 5
