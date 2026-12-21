@@ -1,0 +1,93 @@
+{
+ "id": "nine-taxes",
+ "title": "The nine taxes replaced",
+ "source": {
+  "kind": "series"
+ },
+ "x": {
+  "label": "Year"
+ },
+ "cases": "base",
+ "rows": [
+  {
+   "y": {
+    "label": "Share of each tax replaced, median",
+    "unit": "%"
+   },
+   "lines": [
+    {
+     "quantity": "replaced_share_income_tax",
+     "label": "income tax",
+     "band": false
+    },
+    {
+     "quantity": "replaced_share_nics",
+     "label": "nics",
+     "band": false
+    },
+    {
+     "quantity": "replaced_share_vat",
+     "label": "vat",
+     "band": false
+    },
+    {
+     "quantity": "replaced_share_council_tax",
+     "label": "council tax",
+     "band": false
+    },
+    {
+     "quantity": "replaced_share_business_rates",
+     "label": "business rates",
+     "band": false
+    },
+    {
+     "quantity": "replaced_share_stamp_duties",
+     "label": "stamp duties",
+     "band": false
+    },
+    {
+     "quantity": "replaced_share_cgt",
+     "label": "cgt",
+     "band": false
+    },
+    {
+     "quantity": "replaced_share_iht",
+     "label": "iht",
+     "band": false
+    },
+    {
+     "quantity": "replaced_share_corporation_tax",
+     "label": "corporation tax",
+     "band": false
+    }
+   ]
+  },
+  {
+   "y": {
+    "label": "The nine together, share of their revenue",
+    "unit": "%"
+   },
+   "lines": [
+    {
+     "quantity": "nine_replaced_share_of_revenue",
+     "label": "nine together",
+     "band": true
+    }
+   ]
+  },
+  {
+   "y": {
+    "label": "The nine together, share of GDP",
+    "unit": "%"
+   },
+   "lines": [
+    {
+     "quantity": "nine_replaced_gdp",
+     "label": "nine together",
+     "band": true
+    }
+   ]
+  }
+ ],
+ "caption": "Run 11 export, cell {cell_text}; run {run_id}; scenario {scenario_id}; paths pooled over seeds, n = {n_paths}; bands P10 to P90 across paths (not a confidence interval); situations never pooled. Source status: {status}."
+}

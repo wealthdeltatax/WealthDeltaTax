@@ -1,0 +1,50 @@
+{
+ "id": "fund-stocks",
+ "title": "The fund F, reserve S, commitment L and break-even fund F*",
+ "y_modes": [
+  "symlog",
+  "clip"
+ ],
+ "source": {
+  "kind": "series"
+ },
+ "x": {
+  "label": "Year"
+ },
+ "cases": "base",
+ "rows": [
+  {
+   "y": {
+    "label": "Share of GDP",
+    "unit": "%",
+    "unbounded": true,
+    "linthresh": 100,
+    "clip": 1000
+   },
+   "note": "fstar",
+   "lines": [
+    {
+     "quantity": "fund",
+     "label": "F (S + L)",
+     "band": true
+    },
+    {
+     "quantity": "refund_reserve_S",
+     "label": "S",
+     "band": false
+    },
+    {
+     "quantity": "replacement_commitment_L",
+     "label": "L",
+     "band": false
+    },
+    {
+     "quantity": "breakeven_fund_Fstar",
+     "label": "F*",
+     "band": true
+    }
+   ]
+  }
+ ],
+ "caption": "Run 11 export, cell {cell_text}; run {run_id}; scenario {scenario_id}; paths pooled over seeds, n = {n_paths}; bands P10 to P90 across paths (not a confidence interval); situations never pooled. Source status: {status}."
+}
