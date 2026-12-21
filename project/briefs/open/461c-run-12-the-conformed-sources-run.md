@@ -31,3 +31,6 @@ The change list from 454r alone is one code-read input: `I-T1d` (19.4 to about 1
 
 ## 30 death-calendar phases (author, 2026-12-21)
 The author adopted 30 phases: run 12's base cells run at `N_PHASE = 30` (deaths in every year, no calendar lock). Set it in the run configuration of this brief; the code default (10) changes only at the 438c freeze, by a labelled switch, not silently. Keep beside the base, at the reference cells only (arm C, 4.74, paces 10, 30, 100, both situations): the same cells at 10 and 15 phases, as labelled sensitivity, so the move from run 11's base is shown cell by cell. Cost about 7.5 GB a run (two workers on a 15 GB runner); read the first stage's time before dispatching the rest. Report the 3.5 breach and the n2 synchronised window arm at 30 phases against run 11's 15-phase figures (the question of the 2-year lock).
+
+## Standing rule: the pair (author, 2026-12-21)
+R1 and every burden table in the run 12 report carry the wealth-tax and the income-tax equivalent, income = change in net worth (see `decisions.md` 2026-12-21). 473c builds the extraction; reuse it.

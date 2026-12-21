@@ -40,3 +40,6 @@ The 3D chart (464c); new model outputs beyond R5 (ask the guru); choosing the de
 - **matplotlib:** add `matplotlib==3.11.2` (the pin of `council-search.yml`) to the pip pins of `standard-checks` in the same pull request, so the S3 tests run; no import skip. Report the added run time.
 - **Where things live:** the tool stays `project/tools/chart_build.py`. Specs and scenarios go to `project/charts/` (inputs, not results); outputs to `results/463c-charts/out/` (the results folder starts with the brief number). Move what S1 wrote there; no `results/charts/`. A README stays beside the specs.
 - **Continue to S2** (the renderer for all ten specs, the scenario job, the `cells` source for figures 8 and 10).
+
+## Standing rule: the pair (author, 2026-12-21)
+A burden or revenue figure that can be read per unit of wealth or of income is drawn as a pair of panels or a switch (`y.basis`: `wealth` or `income`), income being the change in net worth, not earned income. Death is not a taxable event; label any lien settlement as such and heirs' tax apart.
