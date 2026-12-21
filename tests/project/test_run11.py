@@ -264,9 +264,11 @@ def test_denominator_stats_hand_numbers_the_split_the_lifetime_and_the_structura
     assert np.allclose(d['wealth_end_start_m1_30'][0], 100.0 * 1.02 ** 30)
     assert np.allclose(d['net_wealth_y1'][0], 100.0 * net[0, 0, 0] / w0[0, 0, 0]) and 'net_wealth_y10' not in d
     assert np.allclose(d['net_chg_y5'][0], 100.0 * net[4, 0, 0] / (w0[5, 0, 0] - w0[4, 0, 0] + net[4, 0, 0]))
-    own_life = 30.0 + 3.0                                                                         # years 16 to 45: 30 in life and the death year 45's settlement and assessment (the heir's 3 left out)
-    assert np.allclose(d['life1_own_death_wealth'][0], 100.0 * own_life / w0[44, 0, 0])
-    assert np.allclose(d['life1_own_peak_wealth'][0], 100.0 * own_life / w0[44, 0, 0])           # wealth only rises, so the peak is the wealth at death
-    assert np.allclose(d['life1_heir_start'][0], 100.0 * 3.0 / w0[14, 0, 0])
-    assert np.allclose(d['life1_wealth_end_start'][0], 100.0 * w0[44, 0, 0] / w0[15, 0, 0])
+    own_life = 30.0 + 3.0                                                                         # a complete lifetime inside years 31 to 100: 30 years in life and the death year's settlement and assessment (the heir's 3 left out)
+    assert np.allclose(d['life1_own_death_wealth_m31_100'][0], 100.0 * own_life / w0[74, 0, 0])   # block 0: deaths 45 and 75, years 46 to 75
+    assert np.allclose(d['life1_own_peak_wealth_m31_100'][0], 100.0 * own_life / w0[74, 0, 0])    # wealth only rises, so the peak is the wealth at death
+    assert np.allclose(d['life1_heir_start_m31_100'][0], 100.0 * 3.0 / w0[44, 0, 0])
+    assert np.allclose(d['life1_wealth_end_start_m31_100'][0], 100.0 * w0[74, 0, 0] / w0[45, 0, 0])
+    assert np.allclose(d['life1_own_death_wealth_m31_100'][L], 100.0 * own_life / w0[59, 0, 0])   # block 1: deaths 30 and 60, years 31 to 60
+    assert np.isnan(d['life1_own_death_wealth_m1_30']).all()                                      # fewer than one complete lifetime in years 1 to 30: missing, for every line
     assert np.isnan(M._cr(np.array([1.0]), np.array([0.0]))[0]) and M.is_denominator_stat('cum_own_end_m1_30') and not M.is_denominator_stat('net_wealth_y30') and not M.is_denominator_stat('net_cumulative_wealth_m1_30')

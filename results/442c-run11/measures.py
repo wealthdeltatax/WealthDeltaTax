@@ -132,7 +132,7 @@ def denominator_stats(net, death, heir, assess, w0, n_blocks, G=30):
     The payment kinds: `all` is net as R1 has it (death part and the heir's tax in); `own` is net less the heir's tax (the line's own: in life, the settlement of the deferred balances and the fresh assessment at death); the heir's tax is only ever shown on its own (`heir`). `settle` is death less heir and assess.
     Denominators over a window (lo, hi): `start` the wealth at the start of year lo, `mean` the mean start-of-year wealth, `end` the wealth at the start of year hi + 1, `peak` the highest start-of-year wealth in the window, `chg` the cumulative change in net worth before this tax
     (income-tax equivalent): w0[t + 1] - w0[t] + net[t], the model's own flow, so return plus saving less consumption; missing where the window total is not positive. The wealth path: `wealth_end_start` (end over start, percent) and `wealth_growth_pa` (mean annual growth, percent).
-    By year: net over that year's wealth (years 1, 5, 20, 60 added to R1's 10, 30, 100) and over that year's change in net worth (missing where it is not positive). `life1_*`: the first complete lifetime, the heir's years d1 + 1 to d2 = d1 + G,
+    By year: net over that year's wealth (years 1, 5, 20, 60 added to R1's 10, 30, 100) and over that year's change in net worth (missing where it is not positive). `life1_*_m{lo}_{hi}`: the first complete lifetime inside the window (the heir's years d1 + 1 to d2, both deaths d1 - 1 or later and d2 within the window; missing where none falls in it, as the whole of years 1 to 30),
     the own payments over the wealth at death (the start of year d2), over the lifetime's peak wealth and over its change in net worth; `life1_heir_start` the heir's tax at d1 over the wealth at the start of that year; `life1_wealth_end_start` the wealth at death over the wealth at the heir's start."""
     net, death, heir, assess, w0 = (np.asarray(x, float) for x in (net, death, heir, assess, w0))
     T = net.shape[0]
@@ -163,18 +163,20 @@ def denominator_stats(net, death, heir, assess, w0, n_blocks, G=30):
                 out[f'net_chg_y{y}'] = _cr(net[y - 1], chg[y - 1])
     L = net.shape[1] // n_blocks
     keys = ('life1_own_death_wealth', 'life1_own_peak_wealth', 'life1_own_chg', 'life1_heir_start', 'life1_wealth_end_start')
-    res = {q: np.full(net.shape[1:], np.nan) for q in keys}
-    for b, ys in death_years(n_blocks, T, G).items():
-        if len(ys) < 2 or ys[1] > T - 1:
+    for lo, hi in ((1, 30), (31, 100)):
+        if hi >= T:
             continue
-        d1, d2, bs = ys[0], ys[1], slice(b * L, (b + 1) * L)
-        osum, wd, pk, cc = own[d1:d2, bs].sum(axis=0), w0[d2 - 1, bs], w0[d1:d2, bs].max(axis=0), chg[d1:d2, bs].sum(axis=0)
-        res['life1_own_death_wealth'][bs] = _cr(osum, wd)
-        res['life1_own_peak_wealth'][bs] = _cr(osum, pk)
-        res['life1_own_chg'][bs] = _cr(osum, cc)
-        res['life1_heir_start'][bs] = _cr(heir[d1 - 1, bs], w0[d1 - 1, bs])
-        res['life1_wealth_end_start'][bs] = _cr(wd, w0[d1, bs])
-    out.update(res)
+        res = {f'{q}_m{lo}_{hi}': np.full(net.shape[1:], np.nan) for q in keys}                # missing where no complete lifetime falls in the window
+        for b, ys in death_years(n_blocks, T, G).items():
+            ok = [j for j in range(len(ys) - 1) if ys[j] >= lo - 1 and ys[j + 1] <= hi and ys[j + 1] <= T - 1]
+            if not ok:
+                continue
+            d1, d2, bs = ys[ok[0]], ys[ok[0] + 1], slice(b * L, (b + 1) * L)
+            osum, wd, pk, cc = own[d1:d2, bs].sum(axis=0), w0[d2 - 1, bs], w0[d1:d2, bs].max(axis=0), chg[d1:d2, bs].sum(axis=0)
+            for q, v in (('life1_own_death_wealth', _cr(osum, wd)), ('life1_own_peak_wealth', _cr(osum, pk)), ('life1_own_chg', _cr(osum, cc)),
+                         ('life1_heir_start', _cr(heir[d1 - 1, bs], w0[d1 - 1, bs])), ('life1_wealth_end_start', _cr(wd, w0[d1, bs]))):
+                res[f'{q}_m{lo}_{hi}'][bs] = v
+        out.update(res)
     return out
 
 
