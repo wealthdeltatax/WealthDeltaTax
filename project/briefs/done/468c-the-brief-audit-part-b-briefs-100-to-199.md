@@ -1,6 +1,6 @@
 # 468c: The brief audit, part B: briefs 100-199 against the code
 
-- **Status:** hold; unassigned (the author assigns as agents free up); PR 273 (418c S1, the chain) merged 2026-12-21; may start
+- **Status:** done; PR 277 merged and retired 2026-12-21; findings in project/audit/briefs/findings-100-199.md
 - **Agent:** none
 - **Needs:** none
 - **Length:** 3
