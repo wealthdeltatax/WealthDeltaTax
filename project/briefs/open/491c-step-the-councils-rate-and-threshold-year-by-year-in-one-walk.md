@@ -1,6 +1,6 @@
 # 491: Step the council's rate and threshold year by year in one walk
 
-- **Status:** ready; agent 3 (author, 2026-12-22); S1 ruled by the guru 2026-12-22, S2 next; mode as the session prompt names it
+- **Status:** underway; agent 3 (author, 2026-12-22); S3 run 51160549639 started, not read; mode as the session prompt names it
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3
@@ -29,6 +29,8 @@ The peak-memory criterion below is judged on walk-side cells.
 
 ## Author approval (2026-12-22)
 The author approves the speed-up if it is safe. Guru's reading: once S3's equality tests pass on a runner and peak memory is not above today's, `council_stepping` may become the default and 488c uses it. A difference or a higher peak goes back to the author. This is the author's word that Stages S3 asks for.
+
+Added later the same day (author): future code runs are to use the speed-up. If both conditions hold, S3 turns the default on in the same pull request, so 487c, 488c and 489c get it.
 
 ## Acceptance criteria
 - Off: byte-identical to today.

@@ -4,6 +4,8 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 
 ## 2026-12-22
 
+- **Long council runs wait for the speed-up (author).** 487c and 488c prepare now and dispatch after 491c is on main; if equality and peak memory pass, 491c turns stepping on by default. 490g moves to agent 4. 477r is split into two questions, one per measure and year.
+
 - **491c stepping approved if safe (author).** It may become the default, and 488c uses it, once equality passes on a runner and peak memory is not above today's. 490g goes to agent 5, still waiting for 486c.
 
 - **488c moves to agent 2 (author),** from agent 3; it still waits for 486c and 487c.

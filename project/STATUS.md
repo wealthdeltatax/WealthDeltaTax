@@ -3,7 +3,7 @@
 Maintained by the guru. Last updated 2026-12-22 (current work is in Recently done and the lane plan). Plan view: `project/lane-plan.html`. Results dashboard: `results/dashboard/index.html`.
 
 ## Where the project is
-Model v3 is a range model (government revenue, taxpayer burden and non-payer savings, reported across labelled scenario axes, never a central forecast; the household arm is built). The council study is done to a provisional map: **run 10** (415c) shows breach at most 1% under the proactive council at the default, with the fund's return deciding it (435c: 4.74% and above holds); the nine fail to complete in 22 to 39% of paths in a without breach; the declaration study (428c), the route split (440c), the fund-rule map (436c) and the household block (434c) are merged, all provisional until the receipts and fund-return mix is calibrated. Success is a **beneficiary envelope** (443c, 444c). Current work is the **council design** (479c): pilot and scenario screen run (484c, 485c, PR 297), policies running (486c), then add one, leave one out (487c), confirmation (488c) and tails (489c), with year stepping (491c) to cut their cost. The model-of-record freeze (438c) waits for 488c. Old papers are not updated; the papers are being rebuilt.
+Model v3 is a range model (government revenue, taxpayer burden and non-payer savings, reported across labelled scenario axes, never a central forecast; the household arm is built). The council study is done to a provisional map: **run 10** (415c) shows breach at most 1% under the proactive council at the default, with the fund's return deciding it (435c: 4.74% and above holds); the nine fail to complete in 22 to 39% of paths in a without breach; the declaration study (428c), the route split (440c), the fund-rule map (436c) and the household block (434c) are merged, all provisional until the receipts and fund-return mix is calibrated. Success is a **beneficiary envelope** (443c, 444c). Current work is the **council design** (479c): pilot and scenario screen run (484c, 485c, PR 297), policies measured (486c, PR 300; the author's choice pending), then add one, leave one out (487c), confirmation (488c) and tails (489c), with year stepping (491c) to cut their cost. The model-of-record freeze (438c) waits for 488c. Old papers are not updated; the papers are being rebuilt.
 
 ## Agents
 <!-- agents:start -->
@@ -21,9 +21,11 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 Six agents only. Agents change skill with the brief. Modes: Manual (default) or Automated, named in the session prompt (`AGENTS.md`).
 
 ## Runs started (not waited for; author reads them)
+- 2026-12-22: 491c equality and timing study 51160549639 (branch `code/491-year-stepping`), started, not read.
 - 2026-12-22: 486c policy run 51052707731 (PR 297 branch, 48 jobs, about 114 runner-hours), started, not read.
 
 ## Recently done
+- 2026-12-22: 486c read (PR 300): Fast and Light-75, each with the T2 target, recommended. 487c and 488c now wait for 491c.
 - 2026-12-22: 484c and 485c (PR 297) merged and retired; 487c released to agent 6. 486c's run 51052707731 is still to be read.
 - 2026-12-22: 478c S2b read and accepted (PR 299, waits for checks): the zone holds at three seeds; S3 waits for 488c.
 - 2026-12-22: 485c's screen read (PR 297, open): 140 scenarios, eight picked. 486c's run started. 491c S1 ruled, S2 released. 487c waits only for PR 297.
@@ -39,8 +41,9 @@ Older entries are in `project/status-archive.md`.
 See `project/OVERVIEW.md` section 6. Priority list carried over from `project/todo.md`: citation button, CLOSE updates, PDF title page, WFR refactor, WP Appendix B forward links, internal bibliography to Zenodo v2.
 
 ## Waiting on the author
+- **486c:** choose the policies for 488c (recommended: Fast with T2, Light-75 with T2), and whether Fast runs with the 40 to 80 runway band (`results/486c-policies/report.md`).
 - **464c S3:** the walk through the explorer page (low priority, 2026-12-22); the boundary surface follows.
-- **417c:** judge the 19 findings (PR 290, green; low priority).
+- **417c:** judge the 19 findings (merged, PR 290; low priority).
 - **457r:** drop files in `research/drop/` when you have them (low priority).
 - **ONS Round 8 corrected workbook:** unpublished at last check; `compare.py` (405c) runs on it when it appears.
 - **Parked:** the stock-wealth floor hypothesis (`model-specs/stock-floor-hypothesis.md` section 13).

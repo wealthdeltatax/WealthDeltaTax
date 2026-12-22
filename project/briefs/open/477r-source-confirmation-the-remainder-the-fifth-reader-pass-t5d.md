@@ -1,16 +1,25 @@
 # 477r: Source confirmation, the remainder: the fifth reader pass (T5d)
 
-- **Status:** hold; OpenAI (the author runs it with the reader when convenient)
+- **Status:** ready; OpenAI (the author runs it with the reader when convenient)
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 1
 - **Asks:** none
-- **Author/date:** K. Ogata with the guru, 2026-12-21
-- **Depends on:** 474r (retired: the HMRC commentary does not carry the figure)
-- **Read:** `project/inbox/to-openai/source-read-batches/R14.md`
+- **Author/date:** K. Ogata with the guru, 2026-12-21; questions split 2026-12-22
+- **Depends on:** 474r (retired: the HMRC commentary does not carry the figure asked for then)
+- **Read:** `project/inbox/to-openai/source-read-batches/README.md` and `R14.md`
 
 ## Goal
-One row, I-T5d: the share of gains of the 5,000 largest gainers in 2020 and of taxpayers over £125,140. The reader opens the CAGE briefing and the Resolution Foundation page the 474r hunt named. The ingest is a small agent task afterwards (a few ledger rows).
+Confirm the two figures behind register input I-T5d. Earlier passes asked one source for two measures from different years, and £125,140 was not a threshold in 2020. They are now two separate questions.
+
+## Questions
+The two questions and their pages are in `R14.md`. Answer each on its own; never carry a figure or a year from one to the other.
+
+## Output
+One note, `source-read-r14`, on branch `inbox/openai`, in the register table format of the batch README, one table row per figure found. Header: `type: brief-deliverable`, `in-reply-to: 477`, `verified: unverified`.
+
+## Acceptance
+Each question is answered `found` (verbatim quote, page or table, URL, date read, the year the figure covers) or `not-found`, `unreachable` or `ambiguous` with what was tried.
 
 ## Done when
-The note `source-read-r14` is in the inbox with an answer; the guru indexes it.
+The note is in the inbox; the guru indexes it and a research agent ingests it.
