@@ -106,7 +106,8 @@ jobs:
       actions: read    # 222c: the change detection reads the run history
     concurrency:
       group: model-checks-standard-${{ github.ref }}
-      cancel-in-progress: true
+      # a run on main is never cancelled (a later merge or docs push waits for it); a branch or pull request still cancels its outdated run
+      cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
     steps:
       - name: 'Checkout (full history; a pull request checks out its head commit, 222c)'
         # The tripwire and the pack builder read the history. A pull request tests its head commit, not a merge with the base, so a pass proves head_sha and the fast-forward onto main needs no second run.
