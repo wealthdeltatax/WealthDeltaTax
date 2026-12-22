@@ -12,7 +12,7 @@ The sibling `parameter-provenance.csv` has the same rows with the full source te
 
 Parameter files covered (the brief named `WDT_Params.toml`, which no longer exists; these are what the model reads now):
 1. `data/input-register/inputs.json`: the input register, one row per input (376).
-2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (107); the `*_note` fields and `pack_mappings` are text and mappings, not values.
+2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (110); the `*_note` fields and `pack_mappings` are text and mappings, not values.
 3. `data/country-packs/GBR/`: the country pack's data files, one row per file, with the manifest's source, date and licence (11 files). The numbers inside the CSVs are published data; they are not listed one by one.
 **Not covered:** numbers fixed in code (tolerances, phase counts, the `N_PHASE` 10, solver bounds) are in `model-specs/assumptions-ledger.md` where they scale or normalise something, and are otherwise not inventoried; `results/headline/` holds a driver, no parameter file; `model-specs/hand-picked-point-draft.md` is a draft of a point, not an input file.
 
@@ -32,9 +32,9 @@ Because "assumption" takes every (J) row, a (J) row that rests on a dataset (for
 | Kind | Rows | data | literature | assumption | not evidenced |
 |---|---|---|---|---|---|
 | register inputs | 376 | 133 | 75 | 156 | 12 |
-| levers | 107 | 0 | 0 | 39 | 68 |
+| levers | 110 | 0 | 0 | 42 | 68 |
 | pack files | 11 | 10 | 0 | 0 | 1 |
-| all | 494 | 143 | 75 | 195 | 81 |
+| all | 497 | 143 | 75 | 198 | 81 |
 
 Of the 376 register inputs, 78 cite no source: 66 are marked (J) (judgement, "assumption") and 12 are "not evidenced". 20 register rows have no single central value (text or list rows); their value cell is empty.
 
@@ -778,6 +778,7 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.fund_cap | Fund cap `fund_cap`, `cap_release` | off |  |  |  | model-specs/lever-register.md |  | assumption | N24 | Fund cap `fund_cap`, `cap_release` |
 | levers.fund_cost |  | own |  |  |  |  |  | not evidenced |  |  |
 | levers.fund_release | Share of the excess above the target released a year | 0 |  |  |  | model-specs/lever-register.md |  | assumption |  | Proactive council fund release `fund_release` |
+| levers.fund_return_shift | Fund return shift `fund_return_shift` | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund return shift `fund_return_shift` |
 | levers.gov_cooperates | prose in 4. Judgement constants | True |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
 | levers.gov_cost_floor | prose in 4. Judgement constants | 0 |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
 | levers.gov_cost_share | prose in 4. Judgement constants | 1 |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
@@ -792,6 +793,7 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.line_anchor_pct | Line anchor `line_anchor`, `line_anchor_pct` | 1.1 |  |  |  | model-specs/lever-register.md |  | assumption |  | Line anchor `line_anchor`, `line_anchor_pct` |
 | levers.line_growth | Line growth `line_growth` | persons |  |  |  | model-specs/lever-register.md |  | assumption |  | Line growth `line_growth` |
 | levers.pace_carry | Retirement order `retirement_order` (and `retirement_pace`), scope, horizon | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Retirement order `retirement_order` (and `retirement_pace`)… |
+| levers.path_resampling | Resampled history `path_resampling` | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Resampled history `path_resampling` |
 | levers.promise_cap_form | Promise regime `promise_regime` (with `promise_ceiling`, `promise_q`, `promise_cap_form`,… | levy |  |  |  | model-specs/lever-register.md |  | assumption |  | Promise regime `promise_regime` (with `promise_ceiling`, `p… |
 | levers.promise_ceiling | Promise regime `promise_regime` (with `promise_ceiling`, `promise_q`, `promise_cap_form`,… | unlimited |  |  |  | model-specs/lever-register.md |  | assumption |  | Promise regime `promise_regime` (with `promise_ceiling`, `p… |
 | levers.promise_cover | Refund promise floor `promise_cover` (with `promise_fall`, `promise_k`) | 0 |  |  |  | model-specs/lever-register.md |  | assumption |  | Refund promise floor `promise_cover` (with `promise_fall`,… |
@@ -803,6 +805,7 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.reserve_unit_gdp | Fund reserves | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund reserves |
 | levers.retirement_order | Retirement order `retirement_order` (and `retirement_pace`), scope, horizon | parallel |  |  |  | model-specs/lever-register.md |  | assumption |  | Retirement order `retirement_order` (and `retirement_pace`)… |
 | levers.retirement_pace | Retirement order `retirement_order` (and `retirement_pace`), scope, horizon | pounds |  |  |  | model-specs/lever-register.md |  | assumption |  | Retirement order `retirement_order` (and `retirement_pace`)… |
+| levers.stress_scenario | Stress scenario `stress_scenario` | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Stress scenario `stress_scenario` |
 | levers.threshold_path.path |  | fixed |  |  |  |  |  | not evidenced |  |  |
 | levers.window_base | Assessment window `assessment_window`, `window_base`, `window_stagger`, `window_deferral`… | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Assessment window `assessment_window`, `window_base`, `wind… |
 | levers.window_deferral | Assessment window `assessment_window`, `window_base`, `window_stagger`, `window_deferral`… | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Assessment window `assessment_window`, `window_base`, `wind… |
