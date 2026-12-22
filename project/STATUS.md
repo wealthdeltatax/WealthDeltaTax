@@ -26,6 +26,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-22: agent 2 is guru for now (agent 1 out of tokens); agent 5 takes the chain 484c, 485c, 486c; agent 6 478c S2b.
 - 2026-12-22: 480c (PR 296) and 481c (PR 295) merged and retired, their readings confirmed; 484c released to agent 3; 490g (fund stock against flow) written, held behind 486c.
 - 2026-12-22: 461c (run 12) retired unrun; its work moved to 480c, 488c and 478c; 478c released to agent 6; 487c runs in parallel with 486c.
 - 2026-12-22: 482c retired (PR 294, the threshold calendar plus the council); 483c retired (PR 293, the window share vector); friction rules fixed (budget row for lever briefs, rough-run command).

@@ -1,7 +1,7 @@
 # 484c: The council design, Run 0: the pilot, about 12 cells timed once
 
-- **Status:** ready; agent 3 (author, 2026-12-21); Manual mode
-- **Agent:** 3
+- **Status:** ready; agent 5 (author, 2026-12-22); first of the chain 484c, 485c, 486c; mode as the session prompt names it
+- **Agent:** 5
 - **Needs:** none
 - **Length:** 1
 - **Asks:** none
@@ -24,8 +24,11 @@ The threshold calendar's council settings (482c: `r_low` 20, `r_high` 40, `slow`
 3. **Time the priority rule.** 481c's smoke cell with rate, threshold and levy on took 20 passes and settled only at the cap, against 5 for Fast without them. Report passes and unsettled paths.
 4. **Resampled history:** run one cell with `path_resampling` 3 and one with 10, and say which quantities move (fund, receipts, households). The household arm reads the market paths only under some switches.
 
+## Agent 5's chain (author, 2026-12-22): 484c, 485c, 486c
+One agent, one branch (`code/484-council-runs`), so no run waits for a merge. Open one pull request after 485c. If it is merged while you are on 486c, carry on from `main`; if not, push 486c to the same branch. Never a second pull request on top. Each brief keeps its own progress file and change report. B7 (year-by-year stepping) is **not** built in this chain: write its recommendation and go on; a long run is split into more jobs (author, 2026-12-21).
+
 ## Rules
-The run is split into **separate workflow jobs**: a matrix of cell groups, each job writes its own cells and prints its own sha256, a failed job is rerun alone, and the merge step only concatenates. Workflow named with the brief number first; results in `results/<NNN>c-<name>/`. Run `--plan` first and report the runner-hours against the design's estimate before the full run (author, 2026-12-21: a long run is fine, split it into more jobs). Mode: Manual.
+The run is split into **separate workflow jobs**: a matrix of cell groups, each job writes its own cells and prints its own sha256, a failed job is rerun alone, and the merge step only concatenates. Workflow named with the brief number first; results in `results/<NNN>c-<name>/`. Run `--plan` first and report the runner-hours against the design's estimate before the full run (author, 2026-12-21: a long run is fine, split it into more jobs). Mode: as the session prompt names it.
 
 ## Done when
 A table of seconds per cell by kind, the unsettled-path count, the revised total, the B7 recommendation. Every claim about code cites a file and line; `check_agent_docs.py` and `build_lane_plan.py --check` pass; the full suites pass on Actions.

@@ -9,6 +9,9 @@
 - **Depends on:** 479c (the council design: where the responses plug in); 488c (the council-design confirmation run, at 30 phases; run 12, 461c, was retired unrun on 2026-12-22); `project/negative-impact-register.md`; OA-20261212-02 (376r)
 - **Read:** `project/negative-impact-register.md`; `project/decisions.md` (376r entry); the run 11 report; `model-specs/limitations.md`
 
+## Author's order of responses (2026-12-22)
+First tax avoidance and migration, then saving, then asset prices. The ranges are still to be given.
+
 ## Goal
 Run 11 and run 12 are unreactive: the economy does not respond to the WDT (the "controlled zero-effects" baseline). Run 13 explores hypothetical responses and behaviours as labelled switches, never a default and never a forecast, each with a range where the evidence gives no single value. This brief designs it; no code.
 

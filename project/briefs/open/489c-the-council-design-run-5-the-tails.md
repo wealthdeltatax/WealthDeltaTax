@@ -1,7 +1,7 @@
 # 489c: The council design, Run 5: 10,000 paths on the worst scenarios
 
-- **Status:** hold; agent 2 (author, 2026-12-21): the last brief and nothing depends on it, so the agent with the fewest tokens takes it; waits for 488c; Manual mode
-- **Agent:** 2
+- **Status:** hold; agent 4 (author, 2026-12-22); the last brief; waits for 488c
+- **Agent:** 4
 - **Needs:** 488c
 - **Length:** 3
 - **Asks:** none
