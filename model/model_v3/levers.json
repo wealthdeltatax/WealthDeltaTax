@@ -2,7 +2,7 @@
   "schema": "wdt-levers/1",
   "note": "Levers, not inputs (metrics.md range design). The named schedules S_low, S_central and S_high are computed from this grid by the choice rule, never typed here.",
   "assessment_window": "off",
-  "assessment_window_note": "Brief 446c, model-specs/assessment-windows.md, core/window.py. off (default: annual assessment, every number as before) or the mix of windows (VAL 3.2): n1, n2, n3, n5, n7 (one length for all), even (a fifth each of 1, 2, 3, 5, 7), short (60% annual), long (60% seven years). A line's cash is its window's settlement; the kernel keeps its annual year. Household arm only. With on, `window_base`, `window_stagger`, `window_deferral` and `window_levy` are needed (no default).",
+  "assessment_window_note": "Brief 446c, model-specs/assessment-windows.md, core/window.py. off (default: annual assessment, every number as before) or the mix of windows (VAL 3.2): n1, n2, n3, n5, n7 (one length for all), even (a fifth each of 1, 2, 3, 5, 7), short (60% annual), long (60% seven years), or shares (483c: the mix is window_shares). A line's cash is its window's settlement; the kernel keeps its annual year. Household arm only. With on, `window_base`, `window_stagger`, `window_deferral` and `window_levy` are needed (no default).",
   "axes": {
     "tau_m": [0.5, 0.7, 0.9],
     "k_ln": [0.5, 1, 2],
@@ -165,6 +165,8 @@
   "window_levy_note": "The flexibility levy phi1, percent of a positive settlement per year of window beyond the first (phi(n) = phi1 x (n - 1), phi(1) = 0). A number at or above 0, needed with assessment_window on; the study sweeps 0, 0.25, 0.5.",
   "window_select": "even",
   "window_select_note": "even (default): lengths dealt over the lines by the mix. volatile: the lines are annual for 5 years, then the most volatile (the std of delta over wealth) take the longest windows of the mix (adverse selection, a labelled switch).",
+  "window_shares": "off",
+  "window_shares_note": "Brief 483c. off (default) or, with assessment_window shares, a map from sync2, stagger2, sync3, stagger3, sync5, stagger5, sync7, stagger7 to the share of lines with that window; the rest are annual ({} is all annual). window_stagger stays off. Shares are dealt over the model's household lines, so they are met in whole lines.",
   "window_stagger": "off",
   "window_stagger_note": "sync: every window starts in year 1 and the windows of one length end together; stagger: the lines of one length are spread evenly over its phases. Needed with assessment_window on.",
   "pack_mappings": {
