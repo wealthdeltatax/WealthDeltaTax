@@ -1,7 +1,7 @@
 # 490g: The fund's stock and the combined-funding condition: a decision brief
 
-- **Status:** hold; written 2026-12-22, waits for the council-design policies (486c) to show whether the fund still compounds far past any size needed
-- **Agent:** none
+- **Status:** hold; agent 5 (author, 2026-12-22); written 2026-12-22, waits for the council-design policies (486c) to show whether the fund still compounds far past any size needed
+- **Agent:** 5
 - **Needs:** 486c
 - **Length:** 1
 - **Asks:** none

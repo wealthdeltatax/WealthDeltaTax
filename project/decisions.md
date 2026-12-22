@@ -4,6 +4,8 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 
 ## 2026-12-22
 
+- **491c stepping approved if safe (author).** It may become the default, and 488c uses it, once equality passes on a runner and peak memory is not above today's. 490g goes to agent 5, still waiting for 486c.
+
 - **488c moves to agent 2 (author),** from agent 3; it still waits for 486c and 487c.
 
 - **484c and 485c (PR 297) accepted and retired.** The pilot's off setting equals run 11 at 1,000 paths. The screen ranked 140 scenarios and picked eight for 486c; the ranking turns on 1 to 5 tier-2 paths, so read it as a screen, not a result. 487c is released to agent 6.
