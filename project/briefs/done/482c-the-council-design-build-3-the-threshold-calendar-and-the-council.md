@@ -1,6 +1,6 @@
 # 482c: The council design, Build 3: the threshold calendar plus the council's adjustment
 
-- **Status:** ready; agent 5 (author, 2026-12-21); Manual mode
+- **Status:** done; PR 294 merged and retired 2026-12-22
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2
