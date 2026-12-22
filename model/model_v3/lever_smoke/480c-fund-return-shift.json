@@ -1,0 +1,14 @@
+{
+ "brief": "480c",
+ "name": "fund return shifted to 3.5%",
+ "args": [
+  "--lever",
+  "fund_return_shift=-1.24",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

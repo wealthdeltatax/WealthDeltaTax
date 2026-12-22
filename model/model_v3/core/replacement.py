@@ -353,6 +353,7 @@ class Replacement:
                'T': {(g, q): self.time(q, grp) for g, grp in (('six', six), ('all', None)) for q in (0.5, 0.9, 1.0)} | {(k, q): self.time(q, [k]) for k in self.names for q in (0.5, 0.9, 1.0)}}
         if self.ctl is not None:                                                             # 386c: the runway the control observed (unlagged, unsmoothed), for the threshold control's next pass
             out['runway'] = self.ctl.raw
+            out['pace'], out['reinstated'] = self.ctl.LEVEL / self.ctl.h, self.REINST      # 480c: the pace share by year and the pounds brought back (core/record.py)
         if f is not None:
             out.update(political_size=f['unmet'], political_years=f['political_n'], political_year=f['political_year'], fill_both=f['fill'])
         return out

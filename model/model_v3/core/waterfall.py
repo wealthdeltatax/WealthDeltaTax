@@ -102,6 +102,7 @@ def check(cfg):
     cfg.pop('flow_cap', None)                                                         # 396c: flow_rule.setting's dict, read by waterfall_fund
     cfg.pop('l_bound', None)                                                          # 349c: bound_setting's value, read by waterfall_fund
     cfg.pop('return_size', None)                                                      # 401c: return_size_setting's dict, read by waterfall_fund
+    cfg.pop('return_shift', None)                                                    # 480c: scenarios.shift_setting's fraction, read by waterfall_fund
     cfg.pop('reserve_gdp', None)                                                      # 320c: unit_setting's share, read by waterfall_fund
     cfg.pop('couple', None)                                                          # 411c: the coupled levy's arrays, read by waterfall_fund
     cfg.pop('regime', None)                                                           # 339c: the promise regime (`regime`) is read by waterfall_fund
@@ -160,7 +161,8 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         raise ValueError('gross receipts and gross refunds must have one shape (T, P)')
     T, P = rec.shape
     ref = np.maximum(ref, 0.0)
-    r = fd.mix_return(r, safe, safe_share)
+    shift = (cfg or {}).get('return_shift')                                           # 480c: None (off) or a fraction added to the risky return, the fund's only
+    r = fd.mix_return(r if shift is None else np.asarray(r, float) + shift, safe, safe_share)
     ug = (cfg or {}).get('reserve_gdp')                                               # 320c: None (A from the receipts) or the percent of GDP A is tied to
     if ug is not None and (A is not None or gdp is None):
         raise ValueError('reserve_unit_gdp needs gdp and no given A')

@@ -1,0 +1,16 @@
+{
+ "brief": "480c",
+ "name": "stress X5: long sync windows, low return, lag 3",
+ "args": [
+  "--lever",
+  "stress_scenario=X5-y5",
+  "--lever",
+  "council_control={\"levels\": 5}",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}
