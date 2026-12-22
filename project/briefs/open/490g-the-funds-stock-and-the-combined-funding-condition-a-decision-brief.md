@@ -2,7 +2,7 @@
 
 - **Status:** ready; agent 4 (author, 2026-12-22); start once PR 300 (486c) is on main; no runs
 - **Agent:** 4
-- **Needs:** 486c
+- **Needs:** none
 - **Length:** 1
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-22
