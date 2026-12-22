@@ -26,3 +26,8 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Cost: about 10 minutes and two killed commands.
 - Suggest: say `run.py --size rough <args>` (the workflow adds its own size).
 - Status: fixed 2026-12-22 (AGENTS.md Tests rule 1 gives the command)
+
+### 2026-12-22 · 486c · code
+- Instruction: brief 486c, "Added 2026-12-22": sweep the calendar's `r_low`, `r_high`, `slow`, `fast` as policy parameters.
+- Happened: under `council_policy` the calendar's `r_low` and `r_high` are never read (`runner.py`, `_controlled`); 484c's combined cells set them to no effect too.
+- Cost: a probe and a reading the author has not ruled on. Suggest: the brief names the council's runway band for them.
