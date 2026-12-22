@@ -12,7 +12,7 @@ The sibling `parameter-provenance.csv` has the same rows with the full source te
 
 Parameter files covered (the brief named `WDT_Params.toml`, which no longer exists; these are what the model reads now):
 1. `data/input-register/inputs.json`: the input register, one row per input (376).
-2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (103); the `*_note` fields and `pack_mappings` are text and mappings, not values.
+2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (104); the `*_note` fields and `pack_mappings` are text and mappings, not values.
 3. `data/country-packs/GBR/`: the country pack's data files, one row per file, with the manifest's source, date and licence (11 files). The numbers inside the CSVs are published data; they are not listed one by one.
 **Not covered:** numbers fixed in code (tolerances, phase counts, the `N_PHASE` 10, solver bounds) are in `model-specs/assumptions-ledger.md` where they scale or normalise something, and are otherwise not inventoried; `results/headline/` holds a driver, no parameter file; `model-specs/hand-picked-point-draft.md` is a draft of a point, not an input file.
 
@@ -32,9 +32,9 @@ Because "assumption" takes every (J) row, a (J) row that rests on a dataset (for
 | Kind | Rows | data | literature | assumption | not evidenced |
 |---|---|---|---|---|---|
 | register inputs | 376 | 133 | 75 | 156 | 12 |
-| levers | 103 | 0 | 0 | 35 | 68 |
+| levers | 104 | 0 | 0 | 36 | 68 |
 | pack files | 11 | 10 | 0 | 0 | 1 |
-| all | 490 | 143 | 75 | 191 | 81 |
+| all | 491 | 143 | 75 | 192 | 81 |
 
 Of the 376 register inputs, 78 cite no source: 66 are marked (J) (judgement, "assumption") and 12 are "not evidenced". 20 register rows have no single central value (text or list rows); their value cell is empty.
 
@@ -805,6 +805,7 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.window_deferral | Assessment window `assessment_window`, `window_base`, `window_stagger`, `window_deferral`… | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Assessment window `assessment_window`, `window_base`, `wind… |
 | levers.window_levy | Assessment window `assessment_window`, `window_base`, `window_stagger`, `window_deferral`… | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Assessment window `assessment_window`, `window_base`, `wind… |
 | levers.window_select | Assessment window `assessment_window`, `window_base`, `window_stagger`, `window_deferral`… | even |  |  |  | model-specs/lever-register.md |  | assumption |  | Assessment window `assessment_window`, `window_base`, `wind… |
+| levers.window_shares | Assessment window shares `window_shares` | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Assessment window shares `window_shares` |
 | levers.window_stagger | Assessment window `assessment_window`, `window_base`, `window_stagger`, `window_deferral`… | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Assessment window `assessment_window`, `window_base`, `wind… |
 | levers.commit_basis |  | off |  |  |  |  |  | not evidenced |  |  |
 | levers.commit_share |  | off |  |  |  |  |  | not evidenced |  |  |

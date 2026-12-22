@@ -111,3 +111,49 @@ def test_a_death_does_not_wash_out_the_stagger(env):
     sync, stag = walk(env, spec('n7', 'sync')), walk(env, spec('n7', 'stagger'))
     assert late(sync).std() / late(sync).mean() > 1.5 * late(stag).std() / late(stag).mean()
     assert not np.allclose(sync['win_owed'][99], stag['win_owed'][99])
+
+
+def vector(shares, **k):
+    return wn.setting({**dict(assessment_window='shares', window_shares=shares, window_base='overlay', window_deferral=0, window_levy=0), **k})
+
+
+def named(mix, stagger):
+    """483c: the share vector of a named mix."""
+    return {f'{stagger}{n}': x for n, x in zip(wn.LENGTHS[1:], wn.MIXES[mix][1:]) if x}
+
+
+@pytest.mark.parametrize('stagger', wn.STAGGERS)
+@pytest.mark.parametrize('mix', list(wn.MIXES))
+def test_a_vector_equal_to_a_named_mix_deals_the_same_lines(mix, stagger):
+    one, two = spec(mix, stagger), vector(named(mix, stagger))
+    assert one['axes'] == pytest.approx(two['axes'])
+    for L in (14, 140, 10000):
+        assert all(np.array_equal(a, b) for a, b in zip(wn.deal(L, one['shares']), wn.deal(L, two['shares'])))
+
+
+@pytest.mark.parametrize('mix,stagger,select', [('n2', 'sync', 'even'), ('short', 'stagger', 'even'), ('even', 'stagger', 'even'), ('long', 'sync', 'even'), ('long', 'stagger', 'even'), ('even', 'stagger', 'volatile')])
+def test_a_vector_equal_to_a_named_mix_reproduces_its_cash(env, mix, stagger, select):
+    one = walk(env, spec(mix, stagger, base='delta', d=2.0, f=0.5, select=select))
+    two = walk(env, vector(named(mix, stagger), window_base='delta', window_deferral=2.0, window_levy=0.5, window_select=select))
+    assert all(np.array_equal(one[k], two[k]) for k in (*KEYS, 'win_prem_in', 'win_prem_out', 'win_due', 'win_owed'))
+
+
+def test_no_shares_is_annual(env, annual):
+    run = walk(env, vector({}))
+    assert all(np.array_equal(annual[k], run[k]) for k in KEYS) and not run['win_due'].any() and not run['win_owed'].any()
+
+
+def test_the_axes_and_a_split_of_sync_and_stagger():
+    s = vector(dict(sync5=0.3, stagger5=0.3, stagger7=0.2))
+    assert s['axes'] == pytest.approx(dict(mean=0.2 + 3.0 + 1.4, sync=0.3, stagger=0.5))
+    n, stg, off = wn.deal(14, s['shares'])
+    assert np.array_equal(n, wn.deal(14, vector(dict(sync5=0.6, sync7=0.2))['shares'])[0]) and stg.any() and not off[~stg].any() and (off < n).all()
+
+
+def test_the_vector_parser():
+    ok = dict(assessment_window='shares', window_shares=dict(sync2=0.5), window_base='overlay', window_deferral=0, window_levy=0)
+    assert wn.setting(ok)['shares'][0] == 0.5
+    for bad in (dict(window_stagger='sync'), dict(window_shares='off'), dict(window_shares=dict(sync4=0.1)), dict(window_shares=dict(sync2=-0.1)), dict(window_shares=dict(sync2=0.6, stagger7=0.6)), dict(assessment_window='n5', window_stagger='sync'),
+                dict(assessment_window='off')):
+        with pytest.raises(ValueError):
+            wn.setting({**ok, **bad})

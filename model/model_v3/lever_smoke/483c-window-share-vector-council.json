@@ -1,0 +1,24 @@
+{
+ "brief": "483c",
+ "name": "window share vector with the proactive council, staggered and synchronised, annual remainder",
+ "args": [
+  "--lever",
+  "assessment_window=shares",
+  "--lever",
+  "window_shares={\"stagger2\": 0.2, \"stagger5\": 0.2, \"sync5\": 0.2, \"sync7\": 0.1}",
+  "--lever",
+  "window_base=overlay",
+  "--lever",
+  "window_deferral=0",
+  "--lever",
+  "window_levy=0",
+  "--lever",
+  "council_control={\"levels\": 5, \"lag\": 1, \"dead\": 0.2, \"step\": 1, \"dwell\": 2, \"ewma\": 3}",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

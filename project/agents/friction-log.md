@@ -24,3 +24,8 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Instruction: `AGENTS.md`, Tests rule 1 (the rough run)
 - Happened: run.py from the repo root stops with "ModuleNotFoundError: No module named 'model_v3'"; it needs PYTHONPATH=model, which the guide does not say.
 - Cost: two failed calls. Suggest: write the full command in the rule.
+### 2026-12-21 · 483c · code
+- Instruction: project/agents/reference/code/conventions.md section 3 (line budgets) and project/agents/agent-code.md (rough run)
+- Happened: the brief adds a lever and says nothing on budgets, so "raise only if the brief allows it" gives no answer (`core/window.py: 106 lines, budget 90`; raised to 106). `python model/model_v3/run.py --size rough` as written fails with `ModuleNotFoundError: No module named 'model_v3'` without `PYTHONPATH=model`.
+- Cost: minutes; a budget row raised on the agent's reading.
+- Suggest: say whether a lever brief may raise its own budget row; give the rough-run command with `PYTHONPATH=model`.
