@@ -1723,3 +1723,7 @@ PR 131 merged on green; tripwire and budget hold on main. I-D4a central 6.14 (J)
 PRs 132 and 133 merged on green (132 needed a STATUS union with main, resolved on its branch). STATUS trimmed to 67 lines, older entries in `project/status-archive.md`; decisions index by topic added. 358c: the assumptions ledger, 33 rows; the unlabelled ones are a to-do for the guru (suggestion filed); no model change.
 
 2026-12-10: agent 3 took 353c (PR 134; author's mistake, accepted): 353c stays with agent 3; 350c moves to agent 2 (its S2 still waits for 356c).
+
+## 2026-12-22 Guru: one runway band under a council policy; 488c's scenarios
+The author asked the guru to decide: under a policy the threshold calendar's `r_low` and `r_high` stay unread. The policy has one runway band for every instrument (479c design 2.3); 482c's two settings apply to the calendar council without a policy. 486c sweeps the policy's band; no model change, no rerun.
+Author: 488c's scenarios include resampled history and a worst case in situation b.

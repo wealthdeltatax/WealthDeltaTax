@@ -1,6 +1,6 @@
 # 487c: The council design, Run 3: add one, leave one out
 
-- **Status:** hold; agent 6 (author, 2026-12-22); waits for 485c on main; runs beside 486c; mode as the session prompt names it
+- **Status:** hold; agent 6 (author, 2026-12-22); ready when PR 297 (485c) is on main; runs beside 486c; mode as the session prompt names it
 - **Agent:** 6
 - **Needs:** 485c, ~491c
 - **Length:** 3
@@ -17,6 +17,12 @@ The six instruments (pace, rates both ways, threshold, levy, release, the target
 
 ## Added 2026-12-22 (guru)
 If 491c (year-by-year stepping) has merged, run with it on; do not wait for it.
+
+## Added 2026-12-22 (guru): from 484c, 485c and the 486c driver
+- Reuse `results/484c-pilot/engine.py` and, for the eight scenarios and the centre settings, `results/486c-policies/run.py` (`SCEN`, `policy_cell`). The eight: W0-a-r4.74-l1, W0-b-r4.74-l1, W2, W5, W3 and W1 at a-r3.5-l3, X5-y30-a, X3-a.
+- Under a policy the calendar's `r_low` and `r_high` are not read. For the threshold instrument, what hurries or holds it is the council's runway band (10 to 30).
+- A walk-side cell takes about 690 s and one runner each. Plan about 37 runner-hours (192 cells) and check with `--plan`.
+- Seven of the eight are situation a. Do not read an interaction in b from its one cell as general.
 
 ## Rules
 The run is split into **separate workflow jobs**: a matrix of cell groups, each job writes its own cells and prints its own sha256, a failed job is rerun alone, and the merge step only concatenates. Workflow named with the brief number first; results in `results/<NNN>c-<name>/`. Run `--plan` first and report the runner-hours against the design's estimate before the full run (author, 2026-12-21: a long run is fine, split it into more jobs). Mode: as the session prompt names it.

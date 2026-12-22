@@ -1,7 +1,7 @@
 # 485c: The council design, Run 1: the baseline council across all scenarios
 
-- **Status:** ready; agent 5 (author, 2026-12-22); second of the chain, after 484c in the same session; mode as the session prompt names it
-- **Agent:** 5
+- **Status:** review; PR 297: done but for standard-checks
+- **Agent:** 4
 - **Needs:** 484c
 - **Length:** 3
 - **Asks:** none
