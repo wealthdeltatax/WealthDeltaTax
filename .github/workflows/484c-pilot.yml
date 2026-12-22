@@ -1,0 +1,41 @@
+# 484c: Run 0 of the council design, the pilot (results/484c-pilot/). Written from project/github/study-caller.yml.template. A study run, not a check: a push starts it only with [p484] in the head commit message.
+# Reading a finished run: dispatch .github/workflows/read.yml (291c), or the run's log with project/tools/decode_read.py, one job at a time.
+name: 484c council pilot
+run-name: ${{ inputs.by || 'code' }} 484c council pilot
+on:
+  push:
+    branches: ['code/484*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-484c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[p484]') }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  cells:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[p484]')
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3, 4, 5]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 484c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/484c-pilot/run.py --groups 6 --group ${{ matrix.group }} --workers 3 --out out
+      out_dir: out
+      artifact: ${{ format('484c-cells-{0}-{1}', matrix.group, github.run_id) }}
+      timeout: 200
+      print: meta.json manifest.json rows.csv series.csv
+      print_max_kb: 3000
+  equal:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[p484]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 484c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/484c-pilot/equal.py --out out
+      out_dir: out
+      artifact: ${{ format('484c-equal-{0}', github.run_id) }}
+      timeout: 120
+      print: equal.json
