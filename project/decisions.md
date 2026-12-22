@@ -4,6 +4,8 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 
 ## 2026-12-22
 
+- **Longer agent waits (author).** `.claude/settings.json` raises the shell's time limit to 60 minutes, so each wait in the 1, 5, 15, 30, 60 schedule is one call. The schedule is unchanged; untested in a session so far.
+
 - **486c (PR 300) accepted and retired.** Fast with T2 and Light-75 with T2 recommended; the author has not yet chosen. The 40 to 80 runway band is one seed on four scenarios, so 488c confirms it before use.
 
 - **Long council runs wait for the speed-up (author).** 487c and 488c prepare now and dispatch after 491c is on main; if equality and peak memory pass, 491c turns stepping on by default. 490g moves to agent 4. 477r is split into two questions, one per measure and year.
