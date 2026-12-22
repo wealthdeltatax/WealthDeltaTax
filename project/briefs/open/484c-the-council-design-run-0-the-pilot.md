@@ -15,6 +15,9 @@ R0 of design.md section 6.2.
 ## The work
 About 12 cells, one of each kind (pace only; rates; threshold; windows; blocks; a combined policy), timed, unsettled paths counted. It decides the budget (the design says about 155 runner-hours) and whether **B7**, stepping rates and the threshold year by year in place of passes (L; the design estimates a fall to about 20 hours), is worth building: write it as a brief if so.
 
+## Added 2026-12-22 (author)
+The threshold calendar's council settings (482c: `r_low` 20, `r_high` 40, `slow` 0, `fast` 2, signal the runway) are labelled switches, no default chosen by the model. Time a few settings here (a hold-heavy one, a hurry-heavy one, the agent's), and report the cost and the net threshold path for each. 486c sweeps them.
+
 ## Rules
 The run is split into **separate workflow jobs**: a matrix of cell groups, each job writes its own cells and prints its own sha256, a failed job is rerun alone, and the merge step only concatenates. Workflow named with the brief number first; results in `results/<NNN>c-<name>/`. Run `--plan` first and report the runner-hours against the design's estimate before the full run (author, 2026-12-21: a long run is fine, split it into more jobs). Mode: Manual.
 

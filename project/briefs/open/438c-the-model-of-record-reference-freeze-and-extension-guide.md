@@ -2,7 +2,7 @@
 
 - **Status:** hold; assigned to agent 6 (author, 2026-12-17); suspended 2026-12-21 (author): no freeze until the whole design and its outputs are settled (488c, the confirmation run); then reworked
 - **Agent:** 6
-- **Needs:** 488c, 461c
+- **Needs:** 488c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-17
@@ -61,7 +61,7 @@ The author's source rulings (`results/416r-source-check/rulings-454r.md`) change
 - Agent 6 is named in the header from 2026-12-17; all agents are free, so the author may reassign when the lanes are arranged.
 
 ## Run 12 (author, 2026-12-20 22:45)
-The freeze waits for run 12 (461c): the reference runs pin the conformed-sources inputs, so there is one tag, not two.
+The freeze waits for the council-design confirmation run (488c; run 12, 461c, was retired unrun on 2026-12-22): the reference runs pin its inputs, so there is one tag, not two.
 
 ## Needs trimmed (author, 2026-12-21)
 417c and 451c are held and run in the author's own time; they are not Needs of this brief. 418c, 460r and 442c are retired. The audit findings (417c, 418c) and the rename (451c) are read if present; the freeze waits for 461c only.

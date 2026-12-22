@@ -15,6 +15,9 @@ R2 of design.md section 6.2.
 ## The work
 Fast, Light-75, Light-50, each with T0, T1 and T2 (nine policies) against the baseline, on the 8 scenarios of 485c, 3 seeds. Parameters swept per policy: x_max, the target's m or k, the lag. Reports the frontier of design.md section 5.1: the year all nine are retired (P50, P90, over 300) against tier 1, tier 2 and the shortfall curve, the median beside the worst scenario and the P99 path. It picks 2 or 3 policies.
 
+## Added 2026-12-22 (author)
+Sweep 482c's calendar settings (`r_low`, `r_high`, `slow`, `fast`) as policy parameters beside x_max, the target's m or k and the lag; no default chosen by the model. The settings 484c timed are the starting range.
+
 ## Rules
 The run is split into **separate workflow jobs**: a matrix of cell groups, each job writes its own cells and prints its own sha256, a failed job is rerun alone, and the merge step only concatenates. Workflow named with the brief number first; results in `results/<NNN>c-<name>/`. Run `--plan` first and report the runner-hours against the design's estimate before the full run (author, 2026-12-21: a long run is fine, split it into more jobs). Mode: Manual.
 

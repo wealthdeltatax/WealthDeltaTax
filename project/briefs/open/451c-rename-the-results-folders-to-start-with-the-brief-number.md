@@ -1,6 +1,6 @@
 # 451: Rename the results folders so each starts with its brief number
 
-- **Status:** hold (author, 2026-12-21): run in the author's own time; nothing waits for it and it waits for nothing; do not open it with 461c
+- **Status:** hold (author, 2026-12-21): run in the author's own time; nothing waits for it and it waits for nothing; 461c is retired; do not open it while a run whose driver imports `results/run10/` is open (the council-design runs do not import it)
 - **Agent:** none
 - **Needs:** none
 - **Length:** 2

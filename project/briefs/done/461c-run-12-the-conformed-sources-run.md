@@ -1,6 +1,6 @@
 # 461c: Run 12: the conformed-sources run
 
-- **Status:** hold; agent 5 (473c and 476r merged and retired 2026-12-21; author, 2026-12-21); Manual mode
+- **Status:** done; retired without a run 2026-12-22 (author): much changed in what and how we measure; run 11 gave the confidence in the model; source validation proceeds apart (457r, 477r, external help). Its measures moved to 480c (typed columns, chart requirements) and 488c (R5 to R11, the pair rule), its declaration haircut arm to 478c
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 2
