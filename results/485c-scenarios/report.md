@@ -33,7 +33,7 @@ The eight above are what the rule gives, and 486c uses them. A different set (fo
 - **Lag.** Tier 2 and the shortfall rise from lag 1 to lag 3 (tier-2 paths, a: 0, 2, 8 over the grid). Tier 1 does not move with the lag (36.3% in a at each).
 - **Situation.** Tier 1 is about 36% in a and 1.2% in b. The shortfall share is higher in b.
 - **Window.** It moves tier 1 in a (32 to 41%; W2 highest) and little in b. No window stands out on tier 2 (0 to 3 paths).
-- **Completion.** In a at 3.5%, more than half the paths have not retired all nine by year 300.
+- **Completion.** In a at 3.5%, about half the paths or more (49.5% at the least) have not retired all nine by year 300.
 
 ## The sixteen highest
 
