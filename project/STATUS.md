@@ -1,6 +1,6 @@
 # Status board
 
-Maintained by the guru. Last updated 2026-12-19 (current work is in Recently done and the lane plan). Plan view: `project/lane-plan.html`. Results dashboard: `results/dashboard/index.html`.
+Maintained by the guru. Last updated 2026-12-22 (current work is in Recently done and the lane plan). Plan view: `project/lane-plan.html`. Results dashboard: `results/dashboard/index.html`.
 
 ## Where the project is
 Model v3 is a range model (government revenue, taxpayer burden and non-payer savings, reported across labelled scenario axes, never a central forecast; the household arm is built). The council study is done to a provisional map: **run 10** (415c) shows breach at most 1% under the proactive council at the default, with the fund's return deciding it (435c: 4.74% and above holds); the nine fail to complete in 22 to 39% of paths in a without breach; the declaration study (428c), the route split (440c), the fund-rule map (436c) and the household block (434c) are merged, all provisional until the receipts and fund-return mix is calibrated. The author has reframed success as a **beneficiary envelope**: the council keeps part of the last three taxes (rho), and the block of net financial beneficiaries is a measured outcome with four time measures (443c the model update, 444c the sweep and report). Next: the chamber measures (445c), the feasibility statement (437w), the source audits (416r, 417c, 418c), run 11 (442c, provisional confirmation) and the model-of-record freeze (438c). Old papers are not updated; the papers are being rebuilt.
@@ -126,9 +126,9 @@ Entries dated 2026-12-12 and older are in `project/status-archive.md`.
 See `project/OVERVIEW.md` section 6. Priority list carried over from `project/todo.md`: citation button, CLOSE updates, PDF title page, WFR refactor, WP Appendix B forward links, internal bibliography to Zenodo v2.
 
 ## Waiting on the author
-- **Run 10:** the author expects a run 10 to explore further (pace to x 100); no brief until the open ones are finished.
-- **Run 9:** the plan and predictions are approved; part 0 goes when agent 4 has wired the arms (nothing for you unless you want to change the grid).
-- **ONS Round 8 corrected workbook:** unpublished; `compare.py` (405c) runs on it when it appears; OpenAI watches the page (402r). Optional: attach the November 2026 OBR databank workbook.
-- **Old PRs and branches:** PRs 183, 3 and 4 closed (author, 2026-12-13). Still open: PR 2; old branches `docs/scaffold-audit` and `chore/markitdown-pdf-reader`: close or delete as you wish. `project/housekeeping/` has the scripts.
-- **Register mismatches:** I-D4a wealth to GDP 5.94 against the pack's 6.14; I-D4b implies 1.77 adults per household against I-D4h's 1.93. Both in `project/brief-suggestions.md`.
-- **Parked:** the stock-wealth floor hypothesis waits (`model-specs/stock-floor-hypothesis.md` section 13). Optional: rename the web role and skill to `wdt-site`.
+- **464c S3:** the walk through the explorer page (low priority, 2026-12-22); the boundary surface follows.
+- **417c:** judge the 19 findings (PR 290, green; low priority).
+- **457r:** drop files in `research/drop/` when you have them (low priority).
+- **ONS Round 8 corrected workbook:** unpublished at last check; `compare.py` (405c) runs on it when it appears.
+- **Parked:** the stock-wealth floor hypothesis (`model-specs/stock-floor-hypothesis.md` section 13).
+
