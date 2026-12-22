@@ -1,8 +1,8 @@
 # 487c: The council design, Run 3: add one, leave one out
 
-- **Status:** hold; agent 6 (author, 2026-12-21); waits for its Needs; Manual mode
+- **Status:** hold; agent 6 (author, 2026-12-21); waits for 485c; runs in parallel with 486c (author, 2026-12-22); Manual mode
 - **Agent:** 6
-- **Needs:** 486c
+- **Needs:** 485c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-21

@@ -28,13 +28,13 @@ Estimating outcomes between cells; the papers' figures (463c).
 - **Check the scenario job against the export first.** 463c's scenario job imports run 11's cell function, but its x 30 result was never compared with the export's x 30 cell. Run the job for the x 30 reference cell and confirm every series quantity equals the export's (percentile sketches approximate with several seeds: compare within the stated tolerance, report any difference). If they differ, stop and report: the 3D explorer reads both.
 - **Read the charts README and specs** (`project/charts/`): the grammar, the house style, the `y.mode` axis switch (`symlog`, `clip`), the scenario file. The explorer reuses them, not a second system.
 - **Standing rule: the pair.** A burden or revenue axis is offered per unit of wealth or of income (income = change in net worth), as a switch.
-- **The data:** the series (`results/442c-run11/export/series.csv.gz`, 38.6 MB, committed), the cells and R1 exports, the scenario job output; run 12's export replaces them later with explicit `R` and `nph` in cell ids and the funding, stability, payability and equity tables (461c R6 to R11): keep the axis list data-driven so new columns appear with no code change.
+- **The data:** the series (`results/442c-run11/export/series.csv.gz`, 38.6 MB, committed), the cells and R1 exports, the scenario job output; the council-design runs' export (480c, 485c to 488c) replaces them later with explicit `R` and `nph` in cell ids and the funding, stability, payability and equity tables (461c R6 to R11): keep the axis list data-driven so new columns appear with no code change.
 
 ## Guru rulings on the S1 design note (2026-12-21 14:10; the guru's recommendations where the author has not ruled; the author may overrule any)
 - **Pre-build check: passed.** The scenario job reproduces the export's x 30 cell: 25,200 numbers compared (p10, p50, p90 and n_paths of every quantity and year, both situations), 0 different within 1e-9; the job also carries `six_complete_cum` and `nine_complete_cum`, which the export lacks (run 12 adds them).
 - **Q1:** one point per cell, mean of the seeds, each seed in the readout and the table (the mock's choice).
 - **Q2:** open on axis set A (pace, fund return, breach any year; "where does it fail"). It is a starting view, not a ranking; any set is one click.
-- **Q3 (finding 1):** run 12 carries every lever as a typed column (461c R12a). Until then the explorer draws arm C and the windows arm and states which arms it cannot draw; it does not read the series `cell_id`.
+- **Q3 (finding 1):** 480c carries every lever as a typed column (it took the retired 461c's R12a). Until then the explorer draws arm C and the windows arm and states which arms it cannot draw; it does not read the series `cell_id`.
 - **Q4:** the boundary surface stays off by default, between computed neighbours only, the level a selector with no default; build it after S2 passes.
 - **Q5:** the page opens with no band named primary; the panel title names the outcome.
 - **Q6:** R1 stays out of the explorer for now (the 463c `burden-by-line` figure serves the burden); revisit when 473c's pair lands.

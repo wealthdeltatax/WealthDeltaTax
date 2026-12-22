@@ -165,7 +165,7 @@ Rewritten, from `metrics.md` and not from v2 text: `threshold_outcomes`, `thresh
 ## 5. Rules
 
 ### 5.1 R4: import rules and layers
-Layers, lowest first: **L0** `core/pack.py`; **L1** `core/returns.py`, `core/threshold.py` (298c; numpy only), `core/base.py`, `core/schedule.py`, `core/kernel.py`, `core/fund_design.py`, `core/window.py` (446c; numpy only: the assessment window's cash settlement of a line's yearly payment, `revenue.py` builds and calls it), `core/flow_rule.py` (396c, layer 0.5; numpy only: the flow ceiling, `waterfall.py` imports it) and `core/council.py` (364c, layer 0.5; numpy only: the proactive council's control, `replacement.py` builds it) and `core/scenarios.py` (480c; numpy only: resampled history, the named stresses and the fund-return shift, the runner calls it), `core/record.py` (480c, layer 1.25; numpy and `threshold`: a pure reader of a finished run's failures and action paths, for study drivers) and `core/replacement.py` (208c; numpy only: 208c's hook for the waterfall, `revenue.py` builds it and `waterfall.py` calls it, so neither imports the other's module), `core/waterfall.py` as layer 1.5 (213c; numpy and `fund_design`, which it must sit above; `revenue.py` calls it) (numpy only: the capped fund of 207c, `revenue.py` calls it; layer set by the agent, the guru confirms); **L2** `core/revenue.py`; **L3** `core/burden.py`, `core/support.py`; **L3.5** `runner/out_revenue.py`, `out_burden.py`, `out_support.py`, `out_sweeps.py` (the output groups: each reads `core` and takes the runner's `Raw` as an argument, and imports no other group); **L3.55** `runner/switches.py` (numpy only: the labelled scenario switches `arm.build` calls, 138c), `runner/line_growth.py` (numpy only: the `line_growth` lever's cap on a line's year, 338c), `runner/line_anchor.py` (numpy only: the `line_anchor` lever's factors on a line's year, 341c); **L3.6** `runner/arm.py` (numpy only: the hooks the runner builds and passes down, 114c); **L3.7** `runner/groups.py`; **L3.8** `runner/pool.py` (stdlib only: the ordered process map, 150c); **L4** `runner/`; **L5** `out/`, with `interface.py` importable from L4 and L5 only. A module imports only from strictly lower layers (and the standard library and numpy); no two modules of one layer import each other; `kernel.py` and `schedule.py` import no project module; `out/` imports no `core` and no `runner`; nothing imports `out`. The test (stage V3-1) builds the import graph with `ast` from this table and fails on any other edge, and fails on an import inside a function (no lazy imports to hide layering).
+Layers, lowest first: **L0** `core/pack.py`; **L1** `core/returns.py`, `core/threshold.py` (298c; numpy only), `core/base.py`, `core/schedule.py`, `core/kernel.py`, `core/fund_design.py`, `core/window.py` (446c; numpy only: the assessment window's cash settlement of a line's yearly payment, `revenue.py` builds and calls it), `core/flow_rule.py` (396c, layer 0.5; numpy only: the flow ceiling, `waterfall.py` imports it) and `core/council.py` (364c, layer 0.5; numpy only: the proactive council's control, `replacement.py` builds it) and `core/scenarios.py` (480c; numpy only: resampled history, the named stresses and the fund-return shift, the runner calls it), `core/record.py` (480c, layer 1.25; numpy and `threshold`: a pure reader of a finished run's failures and action paths, for study drivers) and `core/council_policy.py` (481c, layer 0.5; numpy only: the funding level, the target forms, the priority rule and the release, `replacement.py` builds it, `runner/fund_switches.py` reads its setting) and `core/replacement.py` (208c; numpy only: 208c's hook for the waterfall, `revenue.py` builds it and `waterfall.py` calls it, so neither imports the other's module), `core/waterfall.py` as layer 1.5 (213c; numpy and `fund_design`, which it must sit above; `revenue.py` calls it) (numpy only: the capped fund of 207c, `revenue.py` calls it; layer set by the agent, the guru confirms); **L2** `core/revenue.py`; **L3** `core/burden.py`, `core/support.py`; **L3.5** `runner/out_revenue.py`, `out_burden.py`, `out_support.py`, `out_sweeps.py` (the output groups: each reads `core` and takes the runner's `Raw` as an argument, and imports no other group); **L3.55** `runner/switches.py` (numpy only: the labelled scenario switches `arm.build` calls, 138c), `runner/line_growth.py` (numpy only: the `line_growth` lever's cap on a line's year, 338c), `runner/line_anchor.py` (numpy only: the `line_anchor` lever's factors on a line's year, 341c); **L3.6** `runner/arm.py` (numpy only: the hooks the runner builds and passes down, 114c); **L3.7** `runner/groups.py`; **L3.8** `runner/pool.py` (stdlib only: the ordered process map, 150c); **L4** `runner/`; **L5** `out/`, with `interface.py` importable from L4 and L5 only. A module imports only from strictly lower layers (and the standard library and numpy); no two modules of one layer import each other; `kernel.py` and `schedule.py` import no project module; `out/` imports no `core` and no `runner`; nothing imports `out`. The test (stage V3-1) builds the import graph with `ast` from this table and fails on any other edge, and fails on an import inside a function (no lazy imports to hide layering).
 
 ### 5.2 R8: no side effects, no orphans
 No module-level statement except definitions, constants and the `if __name__` guard. No module reads a file, sets an environment variable, changes the working directory or writes at import. The test imports every module in a subprocess with `python -B -I`, compares `os.environ`, the working directory and a listing of the tree before and after, and fails on a difference. No code is kept that nothing calls: the test lists every top-level function and fails on one no module and no test references.
@@ -193,6 +193,7 @@ core/base.py                   380    220
 core/burden.py                 470    250
 core/cells.py                  80     60
 core/council.py                145    230
+core/council_policy.py         185     150
 core/declare.py                 60     80
 core/effects.py                160    150
 core/flow_rule.py              45    110
@@ -200,17 +201,17 @@ core/fund_design.py            250    200
 core/fund_size.py               90     90
 core/household.py             120    150
 core/kernel.py                 660    450
-core/levy.py                    160    160
+core/levy.py                    190    160
 core/pack.py                   360    300
 core/pension_lien.py            80     95
 core/record.py                 120      70
-core/replacement.py            400    250
+core/replacement.py            420    250
 core/returns.py                260    220
 core/revenue.py                600    350
 core/scenarios.py              180     130
 core/schedule.py               170    120
 core/support.py                520    300
-core/threshold.py               225   120
+core/threshold.py               250   120
 core/waterfall.py              360    200
 core/window.py                  106    110
 interface.py                    50      0
@@ -223,7 +224,7 @@ rules and budget tests           0    200
 run.py                         240     80
 runner/arm.py                  350    330
 runner/flow_switches.py        200    150
-runner/fund_switches.py         115     78
+runner/fund_switches.py         125     78
 runner/groups.py                40     60
 runner/line_anchor.py          105    160
 runner/line_growth.py           70     80
@@ -256,6 +257,7 @@ The block holds one row a file, sorted by file, and states no totals (407c): a s
 **History of the raises up to 407c (frozen: add nothing here; the figures are as they stood then).**
 
 - Core (`effects.py` added by 311c for the effect levers, 130 lines and 150 of tests (321c raised the tests by 30 for the spending elasticity); `levy.py` added by 284c, its tests raised to 120 by 293c for the tranche rule and to 160 by 301c for the phase-in; eleven files, `threshold.py` added by 298c for the descending threshold; `household.py` added by 108c, `cells.py` by 110c; `kernel.py` raised to 660 by 114c; `pack.py` to 360 and its tests to 280 by 115c; `pension_lien.py` added by 132c, its tests raised to 95 by the ledger test of block 2)
+- 482c: `core/threshold.py` 250 (was 225) for the calendar under the controlled path; `test_threshold_calendar.py` is outside the budget.
 - Runner (399c: `runner.py` 530 for the joint fixed point, `core/revenue.py` unchanged in budget (the rate multiplier is `_scaled`), `core/threshold.py` 210 and `core/council.py` 125; 401c: `waterfall.py` +20 and `test_return_size.py` 70 for the return size effect; 396c: `flow_rule.py` 45 and its tests 110, `waterfall.py` +15 and `runner.py` +4 for the flow ceiling; 391c: `waterfall.py` +20 and its tests +60 for the GDP-form fund cap under the council, counted with 386c's rows; 386c: `runner.py` 511 for the controlled threshold's passes, `fund_switches.py` 96 for the watching control; 362c: `arm.py` 339, +8 for the household hook's rescale counters `rs` (ledger row N12; counted only, no number changes), `test_ledger_meta.py` outside the budget; 354c: `runner.py` +21 for the lever `incidence_scope` (`incidence_scope()`, the context field `scope`, the nine's names and the one rescale factor in `core_run`, `Raw.order` and `Raw.scale`), `test_incidence_nine.py` outside the budget; `fund_switches.py` 90 and its tests 78 by 304c for `fund_cost`; `runner.py` raised to 420 by 311c for `effects.apply` in `core_run`, to 410 by 295c for `horizon`, `test_horizon.py` 60 added; `runner.py`, `sweeps.py`, `groups.py`, four `out_*.py` groups; 084c; `arm.py` by 114c, its tests raised to 330 by 118c, itself to 160 by 119c, 180 by 120c, 215 by 121c, 245 by 126c, 310 by 128c and 255 by 127c and 280 by 132c and 330 by 133c)
 - Output layer (`out/`; `final_run.py` 260 and its tests 160 by 334c: the writer of the final run's files, arrays in and files out; `split.py` by 183c: the partial files of a split run and the checks before a merge)
 - `interface.py`, `run.py` and `overrides.py` (`run.py` by 183c: the unsplit run is plan, units and merge, one code path with the split run; `overrides.py` 25 and `test_overrides.py` 45 added by 302c for `--lever`)

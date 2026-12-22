@@ -1,0 +1,20 @@
+{
+ "brief": "481c",
+ "name": "council policy fast, T1, release, x_max 10 percent",
+ "args": [
+  "--lever",
+  "council_control={\"levels\": 5, \"lag\": 1}",
+  "--lever",
+  "council_policy={\"policy\": \"fast\", \"x_max\": 0.1}",
+  "--lever",
+  "council_target={\"form\": \"T1\"}",
+  "--lever",
+  "fund_release=0.25",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

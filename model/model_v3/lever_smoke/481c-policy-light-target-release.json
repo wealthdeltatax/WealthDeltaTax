@@ -1,0 +1,28 @@
+{
+ "brief": "481c",
+ "name": "council policy light-50, T2, rate, threshold and levy",
+ "args": [
+  "--lever",
+  "council_control={\"levels\": 5, \"lag\": 1}",
+  "--lever",
+  "council_policy={\"policy\": \"light\", \"rate_floor\": 0.5}",
+  "--lever",
+  "council_target={\"form\": \"T2\"}",
+  "--lever",
+  "fund_release=0.25",
+  "--lever",
+  "rate_control={\"max_passes\": 20}",
+  "--lever",
+  "threshold_path={\"path\": \"controlled\", \"max_passes\": 20}",
+  "--lever",
+  "corporate_levy=tranche",
+  "--lever",
+  "levy_top_up={}",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

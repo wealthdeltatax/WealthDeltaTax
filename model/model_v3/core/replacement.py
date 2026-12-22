@@ -29,8 +29,9 @@ from __future__ import annotations
 import numpy as np
 
 from model_v3.core import council as cn
+from model_v3.core import council_policy as cpo
 
-DEFAULT = dict(m=None, x=0.05, p=0.75, theta=1.0, extra='E1', phase='sequential', n_one=6, n=0.0, order='parallel', pace='pounds', carry=False, spend=0.0, elast=1.0, elast_ramp=20, cover=0.0, ahead=1, council=None, retired_share=None)
+DEFAULT = dict(m=None, x=0.05, p=0.75, theta=1.0, extra='E1', phase='sequential', n_one=6, n=0.0, order='parallel', pace='pounds', carry=False, spend=0.0, elast=1.0, elast_ramp=20, cover=0.0, ahead=1, council=None, retired_share=None, policy=None)
 CASES = ('E0', 'E1', 'E2', 'E3')
 ORDERS, PACES = ('parallel', 'ascending'), ('pounds', 'share')
 TOL = 1e-9
@@ -82,6 +83,10 @@ def check(spec, names):
     s['council'] = cn.check(s['council'])
     if s['council'] is not None and not s['council']['watch']:
         s['extra'] = 'E0'                                                                    # 364c: the control is the pace: no extra cut adds speed over x (the fund cap is refused in `cap_cut`)
+    if s['policy'] is not None:                                                             # 481c: the priority rule over the pace council
+        if s['council'] is None or s['council']['watch']:
+            raise ValueError('council_policy needs the proactive council (council_control)')
+        s['x'] = s['policy']['x_max'] or s['x']
     return s
 
 
@@ -132,6 +137,7 @@ class Replacement:
         self.seen = None
         self.ctl = None if self.spec['council'] is None else cn.Control(self.spec['council'], T, P)                           # 364c: the proactive council's control (None: off)
         self.REINST = np.zeros((T, P))
+        self.policy = None if self.spec['policy'] is None else cpo.Policy(self.spec['policy'], T, P, self.spec['council']['lag'])   # 481c: None: off
         self.nine_done = np.zeros(P, bool)                                                    # 456c: sticky, set in the year the whole schedule is at its cap (the event `time(1.0)` finds after the fact)
         self.gate, self.shut, self.over = None, np.zeros(P, bool), np.zeros(P, int)          # 431c: the waterfall sets `gate` (envelope, setting) each year
 
@@ -189,7 +195,17 @@ class Replacement:
         """364c, called by the waterfall in year t (0-based) after the short reserve is restored and before the replaced revenue is paid: the council's whole information is the cash `c` (P,) the year's receipts leave, the long reserve `L` (P,) and its
         own record D. It sets the level of the year (core/council.py). `S` is not read."""
         if self.ctl is not None:
+            prev = self.ctl.lvl
             self.ctl.observe(t, c, L, rsum(self.phi * self._base(t)), flow)
+            if self.policy:                                                                  # 481c: the priority rule may move the level the runway gave
+                k = self.ctl.c
+                j = self.policy.decide(t, self.ctl.lvl, self.ctl.sm, k['r_low'], k['r_high'], self.ctl.h, prev, self.started, (self.phi >= self.top - TOL).all(axis=0))
+                self.ctl.lvl, self.ctl.LEVEL[t], self.ctl.f = j, j, j / float(self.ctl.h)
+
+    def look(self, t, S, L, A, St, net, r, gdp, o, failed):
+        """481c: the policy's part of the year's observation, before `observe` (the funding level and its target)."""
+        base = self._base(t)
+        self.policy.see(t, S, L, rsum(self.phi * base), getattr(self, 'delta', 0.0), self.full_demand(t), A, St, net, r, gdp, o, failed)
 
     def _reinstate(self, t, base, size=None):
         """364c: at a negative level the retired taxes come back, pro rata to their retired receipts, by |f| (431c: at least 1 where the gate's shortfall has persisted) x pounds of the forward step's size (capped at D); same year, before D_t is paid."""
@@ -354,6 +370,8 @@ class Replacement:
         if self.ctl is not None:                                                             # 386c: the runway the control observed (unlagged, unsmoothed), for the threshold control's next pass
             out['runway'] = self.ctl.raw
             out['pace'], out['reinstated'] = self.ctl.LEVEL / self.ctl.h, self.REINST      # 480c: the pace share by year and the pounds brought back (core/record.py)
+        if self.policy:                                                                      # 481c
+            out['policy'] = self.policy.result()
         if f is not None:
             out.update(political_size=f['unmet'], political_years=f['political_n'], political_year=f['political_year'], fill_both=f['fill'])
         return out

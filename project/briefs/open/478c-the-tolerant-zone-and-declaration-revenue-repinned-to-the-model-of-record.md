@@ -1,12 +1,12 @@
 # 478c: The tolerant zone and the declaration revenue distortion, repinned to the model of record
 
-- **Status:** hold (author, 2026-12-21); agent 6: S1 and S2 merged (PRs 287, 289); the three answers (burden pair, pace x 30, three seeds) and the verification-rate arm when the author releases it; S3 waits for run 12 (461c); Manual mode
+- **Status:** ready; agent 6 (author, 2026-12-22): the follow-up stage S2b (the burden pair, a pace where the council acts, x 30, three seeds of 1,000 paths, and the verification-rate arm) now; S3 waits for 488c (the zone for the recommended policies); Manual mode
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3
 - **Asks:** the author after S2 (add the burden pair as a follow-up stage; run a pace where the council acts, x 30; three seeds of 1,000 paths)
 - **Author/date:** K. Ogata with the guru, 2026-12-21
-- **Depends on:** 428c and 440c (retired: the zone and the route split as first computed); 460r (retired: the conformed register); 461c (run 12, for the base the zone is pinned to; S2 reads it when it lands)
+- **Depends on:** 428c and 440c (retired: the zone and the route split as first computed); 460r (retired: the conformed register); 488c (the confirmation run: S3 reads the zone for the recommended policies; run 12, 461c, was retired unrun on 2026-12-22)
 - **Read:** `results/declaration-thorough/` (428c: `report.md`, `design.md`, `measure.md`, `sensitivity_*`, `population.md`) and `results/tolerant-zone/`; `model/model_v3/core/support.py` (`declaration_runs`, `declaration_curve`, `tolerant_zone`); `project/briefs/done/428c-*.md` (the Amendment: rulings 1 to 9) and `440c-*.md`; the run 11 report; `project/decisions.md` 2026-12-16 and 2026-12-21
 
 ## What the author asked

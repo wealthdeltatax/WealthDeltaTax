@@ -57,7 +57,7 @@ def top_up(levers, levy):
     s = levers.get('levy_top_up', 'off')
     if s == 'off':
         return None
-    if not isinstance(s, dict) or set(s) - set(TOP_UP) or levy != 'tranche':
+    if not isinstance(s, dict) or set(s) - set(TOP_UP) - {'signal'} or s.get('signal', 'shortfall') not in ('shortfall', 'runway') or levy != 'tranche':
         raise ValueError(f"levy_top_up is off or a dict with keys among {sorted(TOP_UP)} and needs corporate_levy 'tranche', not {s!r} with {levy!r}")
     c = {**TOP_UP, **s}
     num = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool)
@@ -80,6 +80,12 @@ class TopUp:
         self.k, self.quiet = np.zeros(unit.shape[1], int), np.zeros(unit.shape[1], int)
         self.LEVEL = np.zeros(unit.shape, int)
 
+    def move(self, t, k):
+        """481c: (P,) the extra net receipt of year t at the levels `k` (0 the base, the floor), set by the council's priority rule or by the runway."""
+        self.k = np.clip(k, 0, self.k_max)
+        self.LEVEL[t] = self.k
+        return self._extra(t)
+
     def year(self, t, short):
         """(P,) the extra net receipt of year t (percent of GDP); `short` (P,) the shortfall of year t - 1 (percent of GDP). One step up in a year after a shortfall above the trigger; back to the base after more than `dwell` quiet years."""
         c = self.c
@@ -87,6 +93,10 @@ class TopUp:
         self.quiet = np.where(trig, 0, self.quiet + 1)
         self.k = np.where(self.quiet > c['dwell'], 0, np.where(trig, np.minimum(self.k + 1, self.k_max), self.k))
         self.LEVEL[t] = self.k
+        return self._extra(t)
+
+    def _extra(self, t):
+        c = self.c
         up = lambda rate: np.maximum(np.minimum(rate + self.k * c['step'], c['ceiling']), rate) - rate
         return self.unit[t] * self.f * (self.a * (up(self.tf) if c['tau_f'] else 0.0) + (1.0 - self.a) * up(self.th))
 
@@ -146,7 +156,18 @@ def couple_hook(cpl, own_A, d, lb, unit, P):
         cpl['levy'][t] = cpl['scale'][t] * cpl['full'][t]
         if cpl.get('topup') is not None:                                              # 412c: on last year's shortfall (not raised, unpaid, or borrowed), percent of GDP
             short = np.zeros(P) if t == 0 else 100.0 * (y.rc['unmet'][t - 1] + y.rc['unpaid'][t - 1] + (y.rs['gov_draw'][t - 1] if y.rs else 0.0)) / gdp[t - 1]
-            cpl['extra'][t] = cpl['scale'][t] * cpl['topup'].year(t, short)
+            top, pol, ctl = cpl['topup'], getattr(y.council, 'policy', None), getattr(y.council, 'ctl', None)
+            if pol:                                                                   # 481c: the priority rule holds the level (set last year)
+                pol.levy_max = top.k_max
+                extra = top.move(t, pol.levy_k)
+            elif top.c.get('signal') == 'runway':                                     # 481c: both ways on the runway the council read last year, floor at the base
+                if ctl is None:
+                    raise ValueError("levy_top_up signal runway reads the council's runway: it needs council_control")
+                seen = ctl.RUN[t - 1] if t else np.full(P, ctl.c['r_high'] - 1.0)
+                extra = top.move(t, top.k + np.where(seen < ctl.c['r_low'], 1, np.where(seen >= ctl.c['r_high'], -1, 0)) * y.council.started)
+            else:
+                extra = top.year(t, short)
+            cpl['extra'][t] = cpl['scale'][t] * extra
             cpl['levy'][t] += cpl['extra'][t] / 100.0 * gdp[t]
         y.rec[t] = y.rec[t] + cpl['levy'][t]
         if own_A and d['a'] != 'A3':

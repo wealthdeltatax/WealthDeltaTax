@@ -2,11 +2,11 @@
 
 - **Status:** hold; author (2026-12-21: expected to need a run 13); a design brief first, no code
 - **Agent:** none
-- **Needs:** 461c
+- **Needs:** 488c
 - **Length:** 1
 - **Asks:** the author, for which responses to explore and the ranges
 - **Author/date:** K. Ogata with the guru, 2026-12-21
-- **Depends on:** 479c (the council design: where the responses plug in); 461c (run 12, the conformed-sources base at 30 phases); `project/negative-impact-register.md`; OA-20261212-02 (376r)
+- **Depends on:** 479c (the council design: where the responses plug in); 488c (the council-design confirmation run, at 30 phases; run 12, 461c, was retired unrun on 2026-12-22); `project/negative-impact-register.md`; OA-20261212-02 (376r)
 - **Read:** `project/negative-impact-register.md`; `project/decisions.md` (376r entry); the run 11 report; `model-specs/limitations.md`
 
 ## Goal
