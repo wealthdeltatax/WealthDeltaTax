@@ -1,0 +1,18 @@
+{
+ "brief": "481c",
+ "name": "levy top-up both ways on the runway",
+ "args": [
+  "--lever",
+  "council_control={\"levels\": 5, \"lag\": 1}",
+  "--lever",
+  "corporate_levy=tranche",
+  "--lever",
+  "levy_top_up={\"signal\": \"runway\"}",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

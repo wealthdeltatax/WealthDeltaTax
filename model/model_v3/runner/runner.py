@@ -327,7 +327,8 @@ def _controlled(ctx, theta, spec, g, gdp_g, full, tweak, s):
     (ths.control_levels: the level of a year reads the years before it) and walks again, until no level of either instrument moves or the largest `max_passes` (raw.thr: k the threshold's levels the last pass walked, next the levels the rule gives, pending, passes, unsettled, started; rate_k, rate_next, rate_pending the rate's)."""
     ct = ths.control(s) if s and s.get('path') == 'controlled' else None
     top = spec['knots'][-1][1] if spec.get('knots') else spec['tau_m']
-    cr = ths.rate_control(ctx.rate, top) if ctx.rate else None
+    pol = (ctx.order or {}).get('policy')                                        # 481c: with the priority rule on, it sets the levels and the rate's floor
+    cr = ths.rate_control({**ctx.rate, **({'m_lo': pol['rate_floor']} if pol else {})}, top) if ctx.rate else None
     lad = ths.rate_ladder(cr) if cr else None
     k = kr = None
     for n in range(1, max(c['max_passes'] for c in (ct, cr) if c) + 1):
@@ -338,13 +339,13 @@ def _controlled(ctx, theta, spec, g, gdp_g, full, tweak, s):
             raise ValueError("threshold_path 'controlled' and rate_control need the waterfall fund and a replacement rule (--fund waterfall --replacement ...)")
         out, moved = {}, np.zeros(rp['started'].shape[1], bool)
         if ct:
-            k2, pend = ths.control_levels(rp['runway'], rp['started'], ct)
+            k2, pend = (rp['policy']['thr_level'], np.zeros_like(rp['policy']['thr_level'])) if pol else ths.control_levels(rp['runway'], rp['started'], ct)
             used = np.full_like(k2, ths.start_level(ct)) if k is None else k
             mv = (k2 != used).any(axis=0)
             out.update(k=used, next=k2, pending=pend, passes=n, unsettled=mv, started=rp['started'])
             moved, k = moved | mv, k2
         if cr:
-            r2, rpend = ths.control_levels(rp['runway'], rp['started'], cr, ths.rate_start(cr))
+            r2, rpend = (rp['policy']['rate_level'], np.zeros_like(rp['policy']['rate_level'])) if pol else ths.control_levels(rp['runway'], rp['started'], cr, ths.rate_start(cr))
             used = np.full_like(r2, ths.rate_start(cr)) if kr is None else kr
             mv = (r2 != used).any(axis=0)
             out.update(rate_k=used, rate_next=r2, rate_pending=rpend, passes=n, rate_unsettled=mv, started=rp['started'])

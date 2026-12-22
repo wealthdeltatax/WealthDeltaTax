@@ -202,6 +202,8 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     ax = ar.Waterfall(cfg['arch'], r, ref, gdp, o) if (cfg or {}).get('arch') else None   # 431c: None (off): ring-fence, gate, recovery rule
     y = SimpleNamespace(rec=rec, ref=ref, A=A, st=st, lA=lA, rc=rc, rs=rs, gdp=gdp, council=hook, o=o)                  # 420c: the year's state the hooks read and change
     hooks = year_hooks(cpl, own_A, d, lb, rsz, pdn, fcap, r, ref, gdp, T, P)
+    pol = getattr(hook, 'policy', None)                                                  # 481c: the council's priority rule (None: off)
+    hooks = hooks + [pol.release_hook()] if pol and pol.share else hooks
     for t in range(T):
         y.S, y.L, y.earned, y.saved = S, L, r[t], 0.0
         run_hooks(hooks, 'open', t, y)                                                    # 411c/412c the levy, 401c/413c the return, 410c the paydown: the opening fund retires debt, the interest saved is cash of the year
@@ -242,6 +244,8 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         tS = np.minimum(L, need - dS)
         S, L = S + tS, L - tS
         Fl = fr.ceiling(flow, t, L, None if gdp is None else gdp[t], rc['L'][:t]) if flow else None                # 396c: the year's flow ceiling, known before the council observes
+        if pol:
+            hook.look(t, S, L, A[t], Snt, rec[t] - ref[t], r, gdp, o, (rc['dL_refund'][t - 1] > TOL) | (rc['unpaid'][t - 1] > TOL) if t else np.zeros(P, bool))
         if hasattr(hook, 'observe'):                                                      # 364c: the proactive council reads the year's cash, L and its own D before the replaced revenue is paid
             hook.observe(t, c, S, L) if Fl is None else hook.observe(t, c, S, L, flow=Fl)
         K = None
