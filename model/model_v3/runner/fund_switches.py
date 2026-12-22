@@ -7,7 +7,9 @@ Modes: `capped` is 207c's fund (rows I-D8d to I-D8j), `waterfall` is 213c's (tho
 I-D8o to I-D8t, needs `waterfall`) is a setting, not a row: no register row says it is on. Every row is read at its central value unless `rows` names a point or a number. The stress target `s_b` (I-D8g) is read only
 when `rows` names it. The household run passes `led=None` to the waterfall (214c ruling, revenue.py): the state's class returns are replaced by the fund's asset return, an approximation, stated in `label`.
 """
+from model_v3.core import council_policy as cpo
 from model_v3.core import pack as pk
+from model_v3.core import threshold as ths
 
 MODES = ('off', 'capped', 'waterfall')
 SWITCHES = ('waterfall', 'replacement', 'wealth_link')
@@ -40,6 +42,12 @@ def order(levers):   # 276c: the lever file's retirement order; None for 'parall
         d['council'] = dict(levers['council_control'])
     elif (levers.get('threshold_path') or {}).get('path') == 'controlled' or levers.get('rate_control', 'off') != 'off':   # 386c: the threshold control reads the runway: a watching control reads it and leaves the pace as it is
         d['council'] = dict(watch=True)
+    pol = cpo.setting(levers)
+    if pol:                                                                      # 481c: the priority rule, with the instruments the run has (the key only when on)
+        rc, th = ths.rate_setting(levers), levers.get('threshold_path') or {}
+        rc = ths.rate_control({**rc, 'm_lo': pol['rate_floor']}) if rc else None
+        th = ths.control(th) if th.get('path') == 'controlled' else None
+        d['policy'] = dict(pol, rate=(rc['steps'], ths.rate_start(rc)) if rc else None, thr=None if not th else (th['steps'], ths.start_level(th), th['up']) if th['years'] is None else (th['years'], 0, th['slow'] < 1, (th['slow'], th['fast'])), levy=levers.get('levy_top_up', 'off') != 'off')
     if levers.get('retired_share', 'off') != 'off':   # 443c: the cap on phi for the taxes after the first six (the key only when set)
         d['retired_share'] = levers['retired_share']
     return d or None

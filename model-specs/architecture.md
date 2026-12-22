@@ -165,7 +165,7 @@ Rewritten, from `metrics.md` and not from v2 text: `threshold_outcomes`, `thresh
 ## 5. Rules
 
 ### 5.1 R4: import rules and layers
-Layers, lowest first: **L0** `core/pack.py`; **L1** `core/returns.py`, `core/threshold.py` (298c; numpy only), `core/base.py`, `core/schedule.py`, `core/kernel.py`, `core/fund_design.py`, `core/window.py` (446c; numpy only: the assessment window's cash settlement of a line's yearly payment, `revenue.py` builds and calls it), `core/flow_rule.py` (396c, layer 0.5; numpy only: the flow ceiling, `waterfall.py` imports it) and `core/council.py` (364c, layer 0.5; numpy only: the proactive council's control, `replacement.py` builds it) and `core/replacement.py` (208c; numpy only: 208c's hook for the waterfall, `revenue.py` builds it and `waterfall.py` calls it, so neither imports the other's module), `core/waterfall.py` as layer 1.5 (213c; numpy and `fund_design`, which it must sit above; `revenue.py` calls it) (numpy only: the capped fund of 207c, `revenue.py` calls it; layer set by the agent, the guru confirms); **L2** `core/revenue.py`; **L3** `core/burden.py`, `core/support.py`; **L3.5** `runner/out_revenue.py`, `out_burden.py`, `out_support.py`, `out_sweeps.py` (the output groups: each reads `core` and takes the runner's `Raw` as an argument, and imports no other group); **L3.55** `runner/switches.py` (numpy only: the labelled scenario switches `arm.build` calls, 138c), `runner/line_growth.py` (numpy only: the `line_growth` lever's cap on a line's year, 338c), `runner/line_anchor.py` (numpy only: the `line_anchor` lever's factors on a line's year, 341c); **L3.6** `runner/arm.py` (numpy only: the hooks the runner builds and passes down, 114c); **L3.7** `runner/groups.py`; **L3.8** `runner/pool.py` (stdlib only: the ordered process map, 150c); **L4** `runner/`; **L5** `out/`, with `interface.py` importable from L4 and L5 only. A module imports only from strictly lower layers (and the standard library and numpy); no two modules of one layer import each other; `kernel.py` and `schedule.py` import no project module; `out/` imports no `core` and no `runner`; nothing imports `out`. The test (stage V3-1) builds the import graph with `ast` from this table and fails on any other edge, and fails on an import inside a function (no lazy imports to hide layering).
+Layers, lowest first: **L0** `core/pack.py`; **L1** `core/returns.py`, `core/threshold.py` (298c; numpy only), `core/base.py`, `core/schedule.py`, `core/kernel.py`, `core/fund_design.py`, `core/window.py` (446c; numpy only: the assessment window's cash settlement of a line's yearly payment, `revenue.py` builds and calls it), `core/flow_rule.py` (396c, layer 0.5; numpy only: the flow ceiling, `waterfall.py` imports it) and `core/council.py` (364c, layer 0.5; numpy only: the proactive council's control, `replacement.py` builds it) and `core/council_policy.py` (481c, layer 0.5; numpy only: the funding level, the target forms, the priority rule and the release, `replacement.py` builds it, `runner/fund_switches.py` reads its setting) and `core/replacement.py` (208c; numpy only: 208c's hook for the waterfall, `revenue.py` builds it and `waterfall.py` calls it, so neither imports the other's module), `core/waterfall.py` as layer 1.5 (213c; numpy and `fund_design`, which it must sit above; `revenue.py` calls it) (numpy only: the capped fund of 207c, `revenue.py` calls it; layer set by the agent, the guru confirms); **L2** `core/revenue.py`; **L3** `core/burden.py`, `core/support.py`; **L3.5** `runner/out_revenue.py`, `out_burden.py`, `out_support.py`, `out_sweeps.py` (the output groups: each reads `core` and takes the runner's `Raw` as an argument, and imports no other group); **L3.55** `runner/switches.py` (numpy only: the labelled scenario switches `arm.build` calls, 138c), `runner/line_growth.py` (numpy only: the `line_growth` lever's cap on a line's year, 338c), `runner/line_anchor.py` (numpy only: the `line_anchor` lever's factors on a line's year, 341c); **L3.6** `runner/arm.py` (numpy only: the hooks the runner builds and passes down, 114c); **L3.7** `runner/groups.py`; **L3.8** `runner/pool.py` (stdlib only: the ordered process map, 150c); **L4** `runner/`; **L5** `out/`, with `interface.py` importable from L4 and L5 only. A module imports only from strictly lower layers (and the standard library and numpy); no two modules of one layer import each other; `kernel.py` and `schedule.py` import no project module; `out/` imports no `core` and no `runner`; nothing imports `out`. The test (stage V3-1) builds the import graph with `ast` from this table and fails on any other edge, and fails on an import inside a function (no lazy imports to hide layering).
 
 ### 5.2 R8: no side effects, no orphans
 No module-level statement except definitions, constants and the `if __name__` guard. No module reads a file, sets an environment variable, changes the working directory or writes at import. The test imports every module in a subprocess with `python -B -I`, compares `os.environ`, the working directory and a listing of the tree before and after, and fails on a difference. No code is kept that nothing calls: the test lists every top-level function and fails on one no module and no test references.
@@ -193,6 +193,7 @@ core/base.py                   380    220
 core/burden.py                 470    250
 core/cells.py                  80     60
 core/council.py                145    230
+core/council_policy.py         185     150
 core/declare.py                 60     80
 core/effects.py                160    150
 core/flow_rule.py              45    110
@@ -200,16 +201,16 @@ core/fund_design.py            250    200
 core/fund_size.py               90     90
 core/household.py             120    150
 core/kernel.py                 660    450
-core/levy.py                    160    160
+core/levy.py                    190    160
 core/pack.py                   360    300
 core/pension_lien.py            80     95
-core/replacement.py            400    250
+core/replacement.py            420    250
 core/returns.py                260    220
 core/revenue.py                600    350
 core/schedule.py               170    120
 core/support.py                520    300
 core/threshold.py               250   120
-core/waterfall.py              350    200
+core/waterfall.py              360    200
 core/window.py                  106    110
 interface.py                    50      0
 out/assemble.py                480    180
@@ -221,7 +222,7 @@ rules and budget tests           0    200
 run.py                         240     80
 runner/arm.py                  350    330
 runner/flow_switches.py        200    150
-runner/fund_switches.py         110     78
+runner/fund_switches.py         125     78
 runner/groups.py                40     60
 runner/line_anchor.py          105    160
 runner/line_growth.py           70     80
@@ -230,7 +231,7 @@ runner/out_revenue.py          150     80
 runner/out_support.py          150     80
 runner/out_sweeps.py           150     80
 runner/pool.py                  50    135
-runner/runner.py               600    160
+runner/runner.py               610    160
 runner/sweeps.py               280    100
 runner/switches.py             225     60
 tests/model/model_v3/accept.sh         0     30
