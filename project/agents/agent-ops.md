@@ -41,6 +41,10 @@ Then: `gh api -X PUT $R/pulls/<n>/merge -f merge_method=merge -f sha=<head sha> 
 
 **PASTE:** the order names the file and the place ("under the heading `## <date>` in `project/decisions.md`"). Insert the text exactly. A new `##` heading in `project/decisions.md` also goes, as the same line, into `tests/project/decisions_headings.txt`. If the place is not found, stop.
 
+**CHECK** alone: run step 1 below, report, commit nothing.
+
+**RUN:** an order line gives a full `gh workflow run ...` command. Run it as written, once; report the run id as started, not read.
+
 **CHECK and PUSH** (after any edit):
 1. `python -I project/tools/check_agent_docs.py` and `python -I project/tools/build_lane_plan.py --check`; if the order says TESTS, also `PYTHONPATH=model python -m pytest -q tests/project`.
 2. All pass: `git add <the files you changed>`, `git commit -m "guru(<brief or fix>): <what>"` with the session's attribution lines, `git pull --rebase`, `git push origin main`.
