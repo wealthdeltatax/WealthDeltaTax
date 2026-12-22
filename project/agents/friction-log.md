@@ -19,9 +19,3 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 ## Entries
 
 (Triaged 2026-12-21: every earlier entry is fixed and in the archive; new entries go below.)
-
-### 2026-12-21 · 483c · code
-- Instruction: project/agents/reference/code/conventions.md section 3 (line budgets) and project/agents/agent-code.md (rough run)
-- Happened: the brief adds a lever and says nothing on budgets, so "raise only if the brief allows it" gives no answer (`core/window.py: 106 lines, budget 90`; raised to 106). `python model/model_v3/run.py --size rough` as written fails with `ModuleNotFoundError: No module named 'model_v3'` without `PYTHONPATH=model`.
-- Cost: minutes; a budget row raised on the agent's reading.
-- Suggest: say whether a lever brief may raise its own budget row; give the rough-run command with `PYTHONPATH=model`.

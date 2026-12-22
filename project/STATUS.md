@@ -14,7 +14,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 3 | 480c (The council design, Build 1) | 484c, then 488c |
 | Agent 4 | 481c (The council design, Build 2) | 464c, then 486c |
 | Agent 5 | 482c (The council design, Build 3) | 461c, then 485c |
-| Agent 6 | 483c (The council design, Build 4) | 478c, then 487c, 438c |
+| Agent 6 | 478c (The tolerant zone and the declaration reve…) | 487c, then 438c |
 | OpenAI agent (notes only) | 477r (Source confirmation, the remainder) |  |
 <!-- agents:end -->
 
@@ -26,6 +26,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - Read: 389c S2 run 49103799839; 396c S3 run 49115515481; the 401c, 397c and 398c reports (merged).
 
 ## Recently done
+- 2026-12-22: 483c retired (PR 293, the window share vector); friction rules fixed (budget row for lever briefs, rough-run command).
 - 2026-12-21: 479c retired (PR 292, the council design); briefs 480c to 489c written and held (four builds, six runs); run 12 may be retired by the author.
 - 2026-12-21: 479c written for agent 2 (the council as a policy, theory only); 438c suspended until it settles the design.
 - 2026-12-21: 464c S1 and S2 merged (PR 291, the explorer page; walk-through next); 417c audit PR 290 green and held for the author's judgement of 19 findings; F1/F2 and F6 ruled.
