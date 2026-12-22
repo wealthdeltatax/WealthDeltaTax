@@ -97,6 +97,7 @@ def bound_setting(levers):
 def check(cfg):
     """(design, n, o, cap) with the defaults filled in; ValueError outside the options."""
     cfg = dict(cfg or {})
+    cfg.pop('feed', None)                                                             # 491c: a stepped walk's year, read by waterfall_fund
     cfg.pop('gov', None)                                                              # 304c: the government's part of the running cost is read by waterfall_fund
     cfg.pop('fund_cap', None)                                                         # 336c: cap_setting's dict (391c: and its GDP form), read by waterfall_fund
     cfg.pop('flow_cap', None)                                                         # 396c: flow_rule.setting's dict, read by waterfall_fund
@@ -169,7 +170,6 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     cpl = (cfg or {}).get('couple')                                                   # 411c, 412c: None, or the levy set year by year: dict(lines, topup, full, levy, scale, extra), the last three filled here
     own_A = cpl is not None and A is None and ug is None
     rec = rec if cpl is None else rec.copy()
-    A = (ug / 100.0 * np.asarray(gdp, float) if ug is not None else fd.reserve_unit(rec - ref, d, ref)) if A is None else np.asarray(A, float)
     lb = (cfg or {}).get('l_bound')                                                   # 349c: None, 'a3' (l A from the mean refund) or g (l A at most g x GDP)
     lb = float(lb) if isinstance(lb, (int, float)) and not isinstance(lb, bool) else lb   # 351c B4: an int set directly in cfg counts as its float
     if isinstance(lb, float) and gdp is None:
@@ -180,9 +180,20 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     pdn = (cfg or {}).get('paydown')                                                  # 410c: None (off) or dict(q, how, rate, stock)
     if pdn and gdp is None:
         raise ValueError('debt_paydown_share needs gdp')
-    lA = d['l'] * (fd.rolling(ref, int(d['w'])) if lb == 'a3' else A)
-    lA = np.minimum(lA, lb * np.asarray(gdp, float)) if isinstance(lb, float) else lA
-    st = d['s'] * A if d['s_b'] is None else fd.stress_target(ref, d['s_b'])
+    feed, A0 = (cfg or {}).get('feed'), A                                              # 491c: None, or the stepped walk's year; rec and ref then fill as the loop goes
+
+    def targets(live):                                                                # A, l A and S*; `live`: from a series still filling, where A3 and s_b see no refund yet
+        if A0 is not None:
+            A = np.asarray(A0, float)
+        elif ug is not None:
+            A = ug / 100.0 * np.asarray(gdp, float)
+        else:
+            A = fd.rolling(np.maximum(ref, 0.0), int(d['w'])) if live and d['a'] == 'A3' else fd.reserve_unit(rec - ref, d, ref)
+        lA = d['l'] * (fd.rolling(ref, int(d['w'])) if lb == 'a3' else A)
+        lA = np.minimum(lA, lb * np.asarray(gdp, float)) if isinstance(lb, float) else lA
+        st = d['s'] * A if d['s_b'] is None else d['s_b'] * fd.rolling(ref, fd.STRESS, 'max') if live else fd.stress_target(ref, d['s_b'])
+        return A, lA, st
+    A, lA, st = targets(False) if feed is None else (np.zeros((T, P)) for _ in range(3))
     hook = NoHook(P) if hook is None else hook
     z = lambda: np.zeros((T, P))
     rc = {k: z() for k in ('S', 'L', 'Lt', 'cap', 'due', 'paidS', 'paidL', 'unpaid', 'dL_refund', 'dL_S', 'dL_repl', 'dL_plan', 'dC_plan', 'carried_paid', 'cost_paid', 'cost_unpaid', 'cost_due', 'gov_grant', 'gov_claim', 'D', 'repl_paid', 'unmet', 'surplus', 'release', 'extra_used', 'L_above')}
@@ -207,6 +218,9 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     pol = getattr(hook, 'policy', None)                                                  # 481c: the council's priority rule (None: off)
     hooks = hooks + [pol.release_hook()] if pol and pol.share else hooks
     for t in range(T):
+        if feed:
+            feed(t, rec, ref)
+            A[t], lA[t], st[t] = (x[t] for x in targets(True))
         y.S, y.L, y.earned, y.saved = S, L, r[t], 0.0
         run_hooks(hooks, 'open', t, y)                                                    # 411c/412c the levy, 401c/413c the return, 410c the paydown: the opening fund retires debt, the interest saved is cash of the year
         earned, saved = y.earned, y.saved
@@ -335,6 +349,8 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
             rc[k][t] = v
         for k, v in (dict(gov_draw=gd, gov_debt=GD, gov_repaid=rep, claim_admitted=refc, deferred=Dq, claim_lost=lost).items() if rg else ()):
             rs[k][t] = v
+    if feed:
+        targets(False)                                                                # the whole series' refusal (A3 or s_b with no refund in it)
     out = {**rc, 'stock': rc['S'] + rc['L'], 'A': A, 'S_target': st, 'L_target': rc['Lt'], 'rr': r, 's_fill': s_fill, 'l_fill': l_fill, 'fill': both, 'unfilled': (both == 0) | (both > unfilled_after),
            'cap_violations': viol, 'design': d, 'n': n, 'o': o, 'cap_on': cap_on, **rs}
     for h in hooks:

@@ -30,6 +30,7 @@ LAYER = {   # architecture.md 5.1; one module a line, sorted (407c)
     'core/revenue': 2,
     'core/scenarios': 1,
     'core/schedule': 1,
+    'core/stepping': 1.25,
     'core/support': 3,
     'core/threshold': 1,
     'core/waterfall': 1.5,

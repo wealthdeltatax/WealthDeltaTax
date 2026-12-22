@@ -48,6 +48,7 @@ from model_v3.core import pack as pk
 from model_v3.core import returns as rt
 from model_v3.core import revenue as rv
 from model_v3.core import scenarios as scn
+from model_v3.core import stepping as stp
 from model_v3.core import schedule as sc
 from model_v3.core import support as U
 from model_v3.core import threshold as ths
@@ -113,6 +114,7 @@ class Ctx:
     runit: object = None                # waterfall.unit_setting(levers) (320c): None, A from the receipts | the percent of GDP A is tied to
     scen: object = None                 # scenarios.setting(levers) (480c): None (off) | dict(block, stress), the resampled history and the named stress
     scope: str = 'six'                  # incidence_scope(levers) (354c): the lever `incidence_scope`, 'six' (default, as before) or 'nine' (the three phase-two taxes join the non-payer saving, rescaled to the household bill: needs the replacement rule)
+    step: object = None                 # stepping.setting(levers) (491c): None (off, the walk-side levels by passes) | True: set year by year in one walk
     shift: object = None                # scenarios.shift_setting(levers) (480c): None (off) | the fraction added to the fund's return path
     thr: object = None                  # threshold.setting (298c): None, a fixed threshold
     window: object = None               # window.setting(levers) (446c): None (off) | dict(mix, shares, stagger, base, rd, phi1, select): each line's cash is its window's settlement
@@ -165,6 +167,7 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
                runit=wf.unit_setting(levers),
                scen=scn.setting(levers),
                scope=incidence_scope(levers),
+               step=stp.setting(levers),
                shift=scn.shift_setting(levers),
                thr=ths.setting(levers),
                window=wn.setting(levers),
@@ -336,16 +339,20 @@ def core_run(ctx, theta, spec, g, gdp_g, full=False, tweak=None):
 
 def _controlled(ctx, theta, spec, g, gdp_g, full, tweak, s):
     """386c, 399c: the council's walk-side instruments, the threshold (`s`, path controlled) and the rate multiplier (ctx.rate), are a fixed point like 317c's: pass 0 holds the start levels, each next pass sets every path's levels from the last pass's observed runway
-    (ths.control_levels: the level of a year reads the years before it) and walks again, until no level of either instrument moves or the largest `max_passes` (raw.thr: k the threshold's levels the last pass walked, next the levels the rule gives, pending, passes, unsettled, started; rate_k, rate_next, rate_pending the rate's)."""
+    (ths.control_levels: the level of a year reads the years before it) and walks again, until no level of either instrument moves or the largest `max_passes`. 491c: with `ctx.step` one walk sets the levels year by year (core/stepping.py; raw.thr['stepping'] says which) (raw.thr: k the threshold's levels the last pass walked, next the levels the rule gives, pending, passes, unsettled, started; rate_k, rate_next, rate_pending the rate's)."""
     ct = ths.control(s) if s and s.get('path') == 'controlled' else None
     top = spec['knots'][-1][1] if spec.get('knots') else spec['tau_m']
     pol = (ctx.order or {}).get('policy')                                        # 481c: with the priority rule on, it sets the levels and the rate's floor
     cr = ths.rate_control({**ctx.rate, **({'m_lo': pol['rate_floor']} if pol else {})}, top) if ctx.rate else None
     lad = ths.rate_ladder(cr) if cr else None
     k = kr = None
+    why = stp.refusal(ctx, ct) if ctx.step else None
+    step = stp.Stepper(ct, cr, bool(pol), *np.shape(g)) if ctx.step and not why else None
     for n in range(1, max(c['max_passes'] for c in (ct, cr) if c) + 1):
-        thr = {**(ct or {'path': 'fixed'}), **({'k': k} if ct else {}), **({'mu': lad[kr]} if cr and kr is not None else {})}
-        raw = _core_pass(ctx, theta, spec, g, gdp_g, full, tweak, thr)
+        thr = step.path() if step else {**(ct or {'path': 'fixed'}), **({'k': k} if ct else {}), **({'mu': lad[kr]} if cr and kr is not None else {})}
+        raw = _core_pass(ctx, theta, spec, g, gdp_g, full, tweak, thr, step)
+        if step:
+            k, kr = step.k, step.kr                                                  # the levels the walk used: the rule below checks them
         rp = raw.r.get('repl')
         if rp is None or 'runway' not in rp:
             raise ValueError("threshold_path 'controlled' and rate_control need the waterfall fund and a replacement rule (--fund waterfall --replacement ...)")
@@ -363,9 +370,13 @@ def _controlled(ctx, theta, spec, g, gdp_g, full, tweak, s):
             out.update(mu=lad[used], rate_k=used, rate_next=r2, rate_pending=rpend, passes=n, rate_unsettled=mv, started=rp['started'])
             moved, kr = moved | mv, r2
         out['unsettled'] = moved
+        if ctx.step:
+            out['stepping'] = why or stp.STEPPED
         object.__setattr__(raw, 'thr', out)
         if not moved.any():
             return raw
+        if step:
+            raise RunnerError(f'council_stepping: the rule gives other levels than the walk used on {int(moved.sum())} paths')
     return raw
 
 
@@ -376,7 +387,7 @@ def _tap_declare(ctx, base, lam):
     return dict(n_phase=n * len(ctx.declare['alpha']), weights=dc.weights(ctx.declare, base.weights, n))
 
 
-def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None):
+def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None, step=None):
     """One schedule (`spec`) on the paths g (T, P): the core modules run once, kept raw, under the arm `ctx.arm`. `full` takes the receipts from revenue.run_lines (the same numbers, a test); `tweak` maps the base."""
     g, gdp_g = np.asarray(g, float), np.asarray(gdp_g, float)
     if ctx.scen and ctx.scen['block'] and not isinstance(ctx.arm, str) and fsw.gdp_paths(ctx.arm) != 'off':
@@ -391,16 +402,6 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None):
         raise RunnerError('rate_control needs the household arm: the legacy arm walks the years without the council')
     make = scn.hook(ctx.scen, ar.make)
     c, tap = ar.c, (bd.Tap(b, gdp_g, len(b.labels), P, **{**{k: lam[k] for k in ('n_phase', 'index') if k in lam}, **_tap_declare(ctx, b, lam)}) if ar.name != 'legacy' else None)    # 152c: the household arm walks the years once: the ledger's walk (revenue.run_lines) feeds the burden's line flows
-    fl = None if tap else bd.line_flows(b, rate, gh, gdp_g, c, hook=make(), **lam)
-    if ctx.declare and not tap:
-        raise RunnerError('declaration needs the household arm')
-    if ctx.window and tap is None:
-        raise RunnerError('assessment_window needs the household arm: the legacy arm takes its receipts from line_flows')
-    if tap or full or ctx.promise:
-        run, fl = rv.run_lines(b, rate, gh, gdp_g, c, hook=make(), tap=tap, declare=ctx.declare, window=ctx.window, **lam, **({'claim_phi': ctx.promise['fall']} if ctx.promise else {})), (tap.flows() if tap else fl)    # (the right side reads the tap after the walk)
-    else:
-        net, z = np.einsum('tnp,n->tp', fl['net'], fl['wt']) * fl['adults_k'], np.zeros((T, P))
-        run = dict(tax=net, refund=z, death_tax=z, heir=z, death_B=z, death_D=z, payers=z, entries=z, exits=z, fall_through=z, gdp_index=np.cumprod(1.0 + gdp_g, axis=0), adults_k=fl['adults_k'])
     kw = fs.kw(ctx)
     if ctx.promise and 'repl' not in kw:
         raise RunnerError('promise_cover > 0 gates the replacement rule: it needs --fund waterfall with the replacement')
@@ -420,7 +421,23 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None):
         raise RunnerError('ringfence and repay_* need --fund waterfall, sustain_gate the replacement too')
     kw = wf.attach(kw, ctx.regime)
     h, ms = int(theta['I-D14e']), theta['I-D8a']
-    r = rv.revenue(run, ctx.gdp0, ef.levy(ctx.eff, lv.net(ctx.levy, theta, g, gdp_g), T), ctx.rec, g, ctx.exp, c, int(theta['I-D14d']), ms, ms, h, ar.safe(T, P), theta['I-D14f'] / 100, eta=(eta := fsw.tax_eta(ctx)), fl=fl, **ef.fund_kw(ctx.eff, kw))
+    eta = fsw.tax_eta(ctx)
+
+    def money(run, fl, step=None):
+        return rv.revenue(run, ctx.gdp0, ef.levy(ctx.eff, lv.net(ctx.levy, theta, g, gdp_g), T), ctx.rec, g, ctx.exp, c, int(theta['I-D14d']), ms, ms, h, ar.safe(T, P), theta['I-D14f'] / 100, eta=eta, fl=fl, step=step, **ef.fund_kw(ctx.eff, kw))
+    fl = None if tap else bd.line_flows(b, rate, gh, gdp_g, c, hook=make(), **lam)
+    if ctx.declare and not tap:
+        raise RunnerError('declaration needs the household arm')
+    if ctx.window and tap is None:
+        raise RunnerError('assessment_window needs the household arm: the legacy arm takes its receipts from line_flows')
+    got = []                                                                          # 491c: the fund's result when the fund drives the walk
+    if tap or full or ctx.promise:
+        drive = dict(make=make, drive=lambda run, advance: (setattr(step, 'advance', advance), got.append(money(run, None, step)))) if step else {}
+        run, fl = rv.run_lines(b, rate, gh, gdp_g, c, hook=make(), tap=tap, declare=ctx.declare, window=ctx.window, **lam, **({'claim_phi': ctx.promise['fall']} if ctx.promise else {}), **drive), (tap.flows() if tap else fl)    # (the right side reads the tap after the walk)
+    else:
+        net, z = np.einsum('tnp,n->tp', fl['net'], fl['wt']) * fl['adults_k'], np.zeros((T, P))
+        run = dict(tax=net, refund=z, death_tax=z, heir=z, death_B=z, death_D=z, payers=z, entries=z, exits=z, fall_through=z, gdp_index=np.cumprod(1.0 + gdp_g, axis=0), adults_k=fl['adults_k'])
+    r = got[0] if got else money(run, fl)
     names = list(ctx.rec)
     if ctx.scope == 'nine':                                                   # 354c: the nine: the three phase-two taxes' years are in r['P5'] after the six (the replacement rule's order, r['repl']['names'])
         if 'repl' not in r:
