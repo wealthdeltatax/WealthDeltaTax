@@ -4,6 +4,10 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 
 ## 2026-12-22
 
+- **B7 briefed as 491c (author), agent 3.** Year-by-year stepping of the council's rate and threshold, or cheaper passes if that measures better. S1 is a design that stops for the guru; the switch stays off until the author says otherwise. 487c uses it if merged, without waiting.
+
+- **A mechanical role, `ops` (author).** The guru's seat runs two chats: the guru (a mid model: design, reviews, briefs) and ops (Haiku: merges, checks, retiring, pasting). The guru writes ORDER blocks and reads OPS REPORTs; it never merges, tests or polls. Ops stops on anything needing judgement, including any merge whose report flags an unmet or unmeasured item.
+
 - **Author's rulings on the council runs, and new assignments.** Resampled history (blocks of 3 and 10 years) joins 485c. "Worst" scenario: tier 2 share, then tier 1, then peak shortfall above 0.5% of GDP. 486c recommends 2 or 3 policies and stops for the author. 475c order: avoidance and migration, saving, asset prices. Agent 1 is out of tokens and **agent 2 is guru for now**. Agent 5 runs 484c, 485c, 486c as one chain on one branch; agent 6 does 478c S2b, then 487c; agent 3 keeps 488c, agent 4 464c S3 and 489c. Runs may go in Automated mode.
 
 - **480c (PR 296) and 481c (PR 295) merged and retired; 484c released to agent 3.** `standard-checks` green on both heads. Every new lever is off by default; off equals today was measured on rough and 100-path cells, not on run 11's 1,000 paths (484c does that). **481c's six readings confirmed:** with no target and no other instrument the whole rule is inert, tier-1 pause included; `x_max` replaces I-D8o and instrument levels act from the next year; on the threshold calendar the rule hurries or slows it; release needs a target and runs under Fast only; a tier-1 event stops release for the dwell years, not for good; in strain reinstatement also applies when z is low and the runway comfortable. **480c's choices confirmed:** X2 is the 20 consecutive years with the lowest mean return plus growth; X4 and X5 set the window as overlay, synchronised; tier 1 excludes tier 2 years; a stationary block bootstrap that never draws 1940 to 1946 or crosses the gap. Stated limits: X3 leaves the untaxed path unstressed; a sweep of a return row redraws the history.
@@ -1719,3 +1723,7 @@ PR 131 merged on green; tripwire and budget hold on main. I-D4a central 6.14 (J)
 PRs 132 and 133 merged on green (132 needed a STATUS union with main, resolved on its branch). STATUS trimmed to 67 lines, older entries in `project/status-archive.md`; decisions index by topic added. 358c: the assumptions ledger, 33 rows; the unlabelled ones are a to-do for the guru (suggestion filed); no model change.
 
 2026-12-10: agent 3 took 353c (PR 134; author's mistake, accepted): 353c stays with agent 3; 350c moves to agent 2 (its S2 still waits for 356c).
+
+## 2026-12-22 Guru: one runway band under a council policy; 488c's scenarios
+The author asked the guru to decide: under a policy the threshold calendar's `r_low` and `r_high` stay unread. The policy has one runway band for every instrument (479c design 2.3); 482c's two settings apply to the calendar council without a policy. 486c sweeps the policy's band; no model change, no rerun.
+Author: 488c's scenarios include resampled history and a worst case in situation b.

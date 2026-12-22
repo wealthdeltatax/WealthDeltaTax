@@ -4,6 +4,7 @@ Wealth Delta Tax: paper series in `papers/legacy/`, site build in `website/build
 
 ## Read by job (nothing else)
 - Design, positions, consistency, "does X fit": `project/agents/agent-guru.md`
+- Mechanical jobs (merge, checks, retire a brief): `project/agents/agent-ops.md`
 - Build a brief, fix model or pipeline code: `project/agents/agent-code.md`
 - Draft, edit, format or compress a paper: `project/agents/agent-writing.md`
 - References, bibliography, literature: `project/agents/agent-research.md`

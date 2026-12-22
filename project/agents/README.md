@@ -5,6 +5,7 @@ Start with `project/START_HERE.md` at the repo root.
 | Job | Read |
 |---|---|
 | Design, positions, consistency, briefs, status | `agent-guru.md`, then `reference/framework.md` when judging a new idea |
+| Merge, check PRs and runs, retire briefs, paste given text | `agent-ops.md` (a small model; the guru writes the order) |
 | Implement a brief, fix model or pipeline code | `agent-code.md`, then `reference/code/conventions.md` |
 | Draft, edit or format a paper | `agent-writing.md`, then `reference/writing/style-guide.md`; `reference/writing/prose-rules.md` for the prose pass |
 | Compress prose or remove AI tells | `reference/writing/prose-rules.md` |
@@ -19,7 +20,7 @@ Start with `project/START_HERE.md` at the repo root.
 | Guru: write a brief | `brief-template.md` |
 
 ## Skills
-The five role skills are stubs: `.claude/skills/<role>/SKILL.md` (under 10 lines, no rules) is the source and Claude Code loads it from the repo. `project/skills/wdt-<role>.skill` is the same file zipped for the claude.ai account (plus `project/skills/repo-scaffold.skill`). All rules live in this folder, never in a stub. After changing a stub, run `python project/tools/build_skills.py` (a zip with `wdt-<role>/SKILL.md` per role); `python project/tools/build_skills.py --check` verifies they match.
+The role skills are stubs: `.claude/skills/<role>/SKILL.md` (under 10 lines, no rules) is the source and Claude Code loads it from the repo. `project/skills/wdt-<role>.skill` is the same file zipped for the claude.ai account (plus `project/skills/repo-scaffold.skill`). All rules live in this folder, never in a stub. After changing a stub, run `python project/tools/build_skills.py` (a zip with `wdt-<role>/SKILL.md` per role); `python project/tools/build_skills.py --check` verifies they match.
 
 Reference files in `reference/` are long on purpose and are read only when the guide names them.
 
