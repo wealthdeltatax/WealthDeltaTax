@@ -11,14 +11,12 @@ You read the repository (`main`) and push new markdown files to the branch `inbo
    - A brief for you: `project/briefs/open/` files whose header says `Agent: openai`, status `ready` or `underway`. Take the first by number unless told otherwise; an explicit task given in the current chat comes before any ready brief. Follow its Read, Questions, Output and Acceptance sections.
    - Otherwise do what the author asked in this chat.
 5. **Know the current state.** `project/STATUS.md` (what is happening now). Skim `project/OVERVIEW.md` only if the task needs it.
-6. **Write notes.**
-   - New files only, in `project/inbox/from-openai/`, named `OA-YYYYMMDD-NN-short-slug.md` (NN counts that day's notes from `01`). Never edit or overwrite an existing file; correct with a new note using `supersedes:`.
-   - Use the header in the guide. Put the answer first, then evidence, then what you could not check, then the suggested next step.
+6. **Write notes** as the guide says (where, file name, header, order of sections).
 7. **Before you push, check:**
    - Every figure has a source (URL, date read, page or table) and a flag (`reported`, `derived`, `estimated`).
    - Repo claims quote the text with path and commit; numbers are copied, not paraphrased.
    - Nothing says "tested", "ran" or "fixed". `verified` is `unverified` or `read-only`.
-   - Ranges and options, not one central forecast and not a recommendation.
+   - Ranges, not one central forecast.
    - No brief numbers in file names; nothing pushed to `main`.
 8. **Push and report.** Push to `inbox/openai`. Tell the author the branch and the file names, in one short message. The guru reads, checks, and replies in `project/inbox/to-openai/`.
 

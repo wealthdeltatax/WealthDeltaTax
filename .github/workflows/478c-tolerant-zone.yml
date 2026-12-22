@@ -1,5 +1,5 @@
 # 478c S2: the tolerant zone and the revenue distortion on the model of record (results/478c-tolerant-zone-repinned/). A study run, not a check: a push starts it only with [run] in the head commit message.
-# Arms: base (proactive council lag 1, lien on, 30 phases), unreactive (428c's council), lien0 (lien off). Reading the finished run: .github/workflows/read.yml (291c).
+# S2b (s2b.py): three seeds of 1,000 paths, verification rates, pace x 30, the burden pair; 20 parts. S2's arms: git history (run 50804157006). Reading the finished run: .github/workflows/read.yml (291c).
 name: 478c tolerant zone repinned
 run-name: ${{ inputs.by || 'code' }} 478c tolerant zone repinned
 on:
@@ -17,19 +17,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        arm: [base, unreactive, lien0]
-        part: [0, 1, 2, 3]
-        include:
-          - {arm: base, flags: '--only grid,persist,haircut'}
-          - {arm: unreactive, flags: '--council unreactive --only grid'}
-          - {arm: lien0, flags: '--lien 0 --only grid'}
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     uses: ./.github/workflows/study-reusable.yml
     with:
       brief: 478c
       role: ${{ inputs.by || 'code' }}
-      driver: results/478c-tolerant-zone-repinned/measure.py --paths 200 --workers {nproc} --parts 4 --part ${{ matrix.part }} ${{ matrix.flags }} --out out/measure.csv
+      driver: results/478c-tolerant-zone-repinned/s2b.py --workers {nproc} --parts 20 --part ${{ matrix.part }} --out out/measure-s2b.csv
       out_dir: out
-      artifact: ${{ format('478c-{0}-{1}-{2}', matrix.arm, matrix.part, github.run_id) }}
-      timeout: 180
-      print: measure.csv
+      artifact: ${{ format('478c-s2b-{0}-{1}', matrix.part, github.run_id) }}
+      timeout: 350
+      print: measure-s2b.csv
       print_max_kb: 3000

@@ -253,7 +253,7 @@ Explain that testing will now occur to see if the document actually works for re
 
 ### Testing Approach
 
-**If access to sub-agents is available (e.g., in Claude Code):**
+**If access to sub-agents is available and this is not a brief (briefs use no subagents, `AGENTS.md`):**
 
 Perform the testing directly without user involvement.
 
@@ -292,7 +292,7 @@ Loop back to refinement for problematic sections.
 
 ---
 
-**If no access to sub-agents (e.g., claude.ai web interface):**
+**Otherwise (a brief, or no access to sub-agents):**
 
 The user will need to do the testing manually.
 

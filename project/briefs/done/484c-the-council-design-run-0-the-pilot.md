@@ -1,6 +1,6 @@
 # 484c: The council design, Run 0: the pilot, about 12 cells timed once
 
-- **Status:** review; PR 297: done but for standard-checks
+- **Status:** done; PR 297 merged and retired 2026-12-22
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 1

@@ -27,6 +27,9 @@ A walk-side cell (rate, threshold or levy under the council) costs about what a 
 4. First in S2: time a2 at 1,000 paths on a runner (pace cell, time and peak memory). Stop if lockstep costs more than about 40%. Timings run on Actions (`AGENTS.md` Tests rule 1), not in the session.
 The peak-memory criterion below is judged on walk-side cells.
 
+## Author approval (2026-12-22)
+The author approves the speed-up if it is safe. Guru's reading: once S3's equality tests pass on a runner and peak memory is not above today's, `council_stepping` may become the default and 488c uses it. A difference or a higher peak goes back to the author. This is the author's word that Stages S3 asks for.
+
 ## Acceptance criteria
 - Off: byte-identical to today.
 - On: every level series (threshold, rate, levy) equal exactly, and every output row and array equal, on cells with rate alone, threshold alone, calendar, both, the priority rule and Light, on paths today's loop settles. Any difference is reported with its size and cause, never tolerated silently.

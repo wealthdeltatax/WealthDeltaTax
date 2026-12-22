@@ -40,7 +40,7 @@ Each register row, pack field or file the stage reads and where it exists (a mis
 Measurable: a test, a bound, a manual check. For experiments, an adoption bar written before measuring.
 
 ## Checks to run
-Only the checks that prove this brief: name the test files and quick checks; no whole suites (one pass of `standard-checks` runs on the pull request, `AGENTS.md`). A check over about 10 minutes needs its reason. A brief that needs held workbooks or a repo script says the run needs a checkout and a shell.
+Only the checks that prove this brief: name the test files and quick checks; no whole suites (one pass of `standard-checks` runs on the pull request, `AGENTS.md`). Anything over about 2 minutes runs on Actions; over about 10 minutes also needs its reason. A brief that needs held workbooks or a repo script says the run needs a checkout and a shell.
 
 ## Out of scope
 

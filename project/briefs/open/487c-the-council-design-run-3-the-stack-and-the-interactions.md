@@ -1,8 +1,8 @@
 # 487c: The council design, Run 3: add one, leave one out
 
-- **Status:** hold; agent 6 (author, 2026-12-22); ready when PR 297 (485c) is on main; runs beside 486c; mode as the session prompt names it
+- **Status:** ready; agent 6 (author, 2026-12-22); PR 297 is on main; runs beside 486c; mode as the session prompt names it
 - **Agent:** 6
-- **Needs:** 485c, ~491c
+- **Needs:** ~491c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-21

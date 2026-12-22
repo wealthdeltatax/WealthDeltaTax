@@ -83,7 +83,7 @@ A switch is a scenario axis: named in the arm dict, **off by default**, never a 
 3. If it reads the market or growth paths, add it to `runner.one_path_ok` and `flow_switches.reads_paths`,
    and check what `arm.withheld` must hold back.
 4. Prove off is identical: a test in the form of `test_flow_switches.py`, and `outputs.json` compared with
-   `cmp` before and after at `--size smoke` and `quick`.
+   `cmp` before and after at `--size smoke` and `quick`, on Actions.
 5. A faster path is a switch of the same kind. Prove it equals the full path: bit for bit as in
    `test_short_m1.py` (195c), or as in `test_support_paths.py` (193c: byte-equal for the group that keeps all
    paths, 1e-9 absolute for the rest). Include the cases that must fall back. Then follow `speedup.md`.
