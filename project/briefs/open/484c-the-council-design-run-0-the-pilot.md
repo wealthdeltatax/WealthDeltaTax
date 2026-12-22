@@ -1,7 +1,7 @@
 # 484c: The council design, Run 0: the pilot, about 12 cells timed once
 
-- **Status:** ready; agent 5 (author, 2026-12-22); first of the chain 484c, 485c, 486c; mode as the session prompt names it
-- **Agent:** 5
+- **Status:** review; PR 297: done but for standard-checks
+- **Agent:** 4
 - **Needs:** none
 - **Length:** 1
 - **Asks:** none

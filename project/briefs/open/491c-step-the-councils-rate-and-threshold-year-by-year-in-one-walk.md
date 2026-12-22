@@ -1,6 +1,6 @@
 # 491: Step the council's rate and threshold year by year in one walk
 
-- **Status:** ready; agent 3 (author, 2026-12-22); S1 stops for the guru; mode as the session prompt names it
+- **Status:** ready; agent 3 (author, 2026-12-22); S1 ruled by the guru 2026-12-22, S2 next; mode as the session prompt names it
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3
@@ -19,6 +19,13 @@ A walk-side cell (rate, threshold or levy under the council) costs about what a 
 - **S1, design and measure (no model change; report, stop).** Profile one walk-side cell by part. Show where the two loops must meet, with file and line, and every state either carries from year to year. Compare: (a) interleaved year stepping; (b) cheaper passes (restart from the first year whose level changed, or walk only the paths that moved). For each: expected speed-up with how it was measured or estimated, files and budgets touched, risk to equality. Recommend one. `results/491c-year-stepping/design.md`.
 - **S2, build** the recommended one behind a switch, default off (today's passes). Push.
 - **S3, prove and time.** Equality tests and a study run on a runner; report. The switch becomes the default only on the author's word.
+
+## S1 ruling (guru, 2026-12-22; `results/491c-year-stepping/design.md` on `code/491-year-stepping`)
+1. Build a2 (death phases in lockstep). The line budgets of `core/revenue.py`, `core/waterfall.py`, `runner/runner.py` and the new `core/stepping.py` may rise by what is needed, with the report saying why.
+2. Equality leaves out `passes`, time and memory columns. Everything else stays exact.
+3. An unsupported setting falls back to passes and the record says so.
+4. First in S2: time a2 at 1,000 paths on a runner (pace cell, time and peak memory). Stop if lockstep costs more than about 40%. Timings run on Actions (`AGENTS.md` Tests rule 1), not in the session.
+The peak-memory criterion below is judged on walk-side cells.
 
 ## Acceptance criteria
 - Off: byte-identical to today.

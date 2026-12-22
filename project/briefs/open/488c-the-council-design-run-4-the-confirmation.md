@@ -4,7 +4,7 @@
 - **Agent:** 3
 - **Needs:** 486c, 487c
 - **Length:** 3
-- **Asks:** none
+- **Asks:** Should the 36 scenarios include resampled history and a worst case in situation b, since 485c's eight are mostly situation a?
 - **Author/date:** K. Ogata with the guru, 2026-12-21
 - **Depends on:** 479c (retired: the design); 442c (run 11: the model and the cells it reproduces)
 - **Read:** `results/479c-council-design/{wiring,gaps,design}.md`; `project/decisions.md` (2026-12-21); `project/agents/agent-code.md`
