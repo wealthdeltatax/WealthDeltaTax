@@ -13,7 +13,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 2 | 488c (The council design, Run 4) |  |
 | Agent 3 | 491c (Step the council's rate and threshold year…) |  |
 | Agent 4 | 486c (The council design, Run 2) | 464c, then 489c |
-| Agent 5 | free |  |
+| Agent 5 | 490g (The fund's stock and the combined-funding…) |  |
 | Agent 6 | 487c (The council design, Run 3) | 438c, then 478c |
 | OpenAI agent (notes only) | 477r (Source confirmation, the remainder) |  |
 <!-- agents:end -->
