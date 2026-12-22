@@ -47,7 +47,7 @@ def order(levers):   # 276c: the lever file's retirement order; None for 'parall
         rc, th = ths.rate_setting(levers), levers.get('threshold_path') or {}
         rc = ths.rate_control({**rc, 'm_lo': pol['rate_floor']}) if rc else None
         th = ths.control(th) if th.get('path') == 'controlled' else None
-        d['policy'] = dict(pol, rate=(rc['steps'], ths.rate_start(rc)) if rc else None, thr=(th['steps'], ths.start_level(th), th['up']) if th else None, levy=levers.get('levy_top_up', 'off') != 'off')
+        d['policy'] = dict(pol, rate=(rc['steps'], ths.rate_start(rc)) if rc else None, thr=None if not th else (th['steps'], ths.start_level(th), th['up']) if th['years'] is None else (th['years'], 0, th['slow'] < 1, (th['slow'], th['fast'])), levy=levers.get('levy_top_up', 'off') != 'off')
     if levers.get('retired_share', 'off') != 'off':   # 443c: the cap on phi for the taxes after the first six (the key only when set)
         d['retired_share'] = levers['retired_share']
     return d or None

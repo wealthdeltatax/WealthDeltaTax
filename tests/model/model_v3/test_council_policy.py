@@ -55,6 +55,18 @@ def test_strain_takes_one_instrument_a_year_pause_threshold_rate_levy_then_reins
     assert p.RATE[:4, 0].tolist() == [1, 1, 1, 2]                                             # the level of year t is the one set before t
 
 
+def test_on_the_calendar_the_position_runs_each_year_and_the_rule_only_hurries_or_slows_it():
+    p = pol(T=14, thr=(30, 0, True, (0, 2)), target=cpo.TARGET)
+    for t, z in enumerate((1.0, 0.5, 0.5, 1.0)):
+        step(p, t, z=z)
+    assert p.THR[:4, 0].tolist() == [0, 1, 3, 5] and p.thr_k[0] == 6                              # a plain year 1, a hurried year 2
+    step(p, 4, z=2.0, done=True)
+    assert p.thr_k[0] == 6                                                                        # slowed: the calendar holds
+    p.thr_k[:] = 29
+    step(p, 5, z=0.5)
+    assert p.thr_k[0] == 30
+
+
 def test_surplus_fast_steps_up_releases_at_the_top_and_lowers_the_rate_only_when_done():
     p = pol(T=14, rate=(2, 1), thr=(2, 1, True), target=cpo.TARGET, release=0.5)
     assert step(p, 0, j=0, z=2.0, prev=0) == 1 and not p.REL[0, 0] and p.rate_k[0] == 1

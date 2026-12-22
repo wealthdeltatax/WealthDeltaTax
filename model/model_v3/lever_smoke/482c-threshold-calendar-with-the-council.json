@@ -1,0 +1,16 @@
+{
+ "brief": "482c",
+ "name": "threshold calendar with the council's adjustment",
+ "args": [
+  "--lever",
+  "threshold_path={\"path\": \"controlled\", \"w_start\": 67, \"years\": 30, \"shape\": \"slow_late\", \"max_passes\": 60}",
+  "--lever",
+  "council_control={\"lag\": 1}",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}

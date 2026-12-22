@@ -53,7 +53,7 @@ def setting(levers):
 
 
 class Policy:
-    """The rule's state and records. `spec` is `setting`'s dict plus the instruments the run has: `rate` and `thr` as (steps, start level) or None, `levy` true or false."""
+    """The rule's state and records. `spec` is `setting`'s dict plus the instruments the run has: `rate` as (steps, start level) or None, `thr` as (top, start level, may fall back) or, on 482c's calendar, (years, 0, may slow, (slow, fast)) with the level a calendar position, `levy` true or false."""
 
     def __init__(self, spec, T, P, lag):
         self.s, self.lag = spec, lag
@@ -114,6 +114,7 @@ class Policy:
         act = tight & ~t1
         pause = act & (prev > 0)
         act = act & ~pause
+        cal = self.thr[3] if self.thr and len(self.thr) > 3 else None                  # 482c: the calendar's (slow, fast) years a council year moves
         go_thr = act & (self.thr_k < self.thr[0]) if self.thr else np.zeros(j.shape, bool)
         act = act & ~go_thr
         go_rate = act & (self.rate_k < self.rate[0]) if self.rate else np.zeros(j.shape, bool)
@@ -122,14 +123,16 @@ class Policy:
         back = act & ~go_levy
         out = np.where(pause | go_thr | go_rate | go_levy, 0, out)
         out = np.where(back, np.minimum(j, -1), out)
-        self.thr_k, self.rate_k, self.levy_k = self.thr_k + go_thr, self.rate_k + go_rate, self.levy_k + go_levy
+        self.rate_k, self.levy_k = self.rate_k + go_rate, self.levy_k + go_levy
+        if not cal:
+            self.thr_k = self.thr_k + go_thr
         # surplus
         up = np.maximum(j, np.minimum(prev + 1, h))
         act = loose.copy()
         off_levy = act & (self.levy_k > 0)
         act = act & ~off_levy
         rate_ok = self.rate_k > 0 if self.rate else np.zeros(j.shape, bool)
-        thr_ok = self.thr_k > 0 if self.thr and self.thr[2] else np.zeros(j.shape, bool)
+        thr_ok = ((self.thr_k < self.thr[0]) if cal else (self.thr_k > 0)) if self.thr and self.thr[2] else np.zeros(j.shape, bool)
         none = np.zeros(j.shape, bool)
         if c['policy'] == 'fast':
             release = act & ~done & (prev >= h) & (self.share > 0)
@@ -141,8 +144,12 @@ class Policy:
             down_rate = act & rate_ok
             slow = act & ~rate_ok & thr_ok
             out = np.where(off_levy | down_rate | slow, np.minimum(j, 0), np.where(act, up, out))
-        self.levy_k, self.rate_k, self.thr_k = self.levy_k - off_levy, self.rate_k - down_rate, self.thr_k - slow
+        self.levy_k, self.rate_k = self.levy_k - off_levy, self.rate_k - down_rate
+        if not cal:
+            self.thr_k = self.thr_k - slow
         self.REL[t] = release
+        if cal:                                                                            # 482c: the calendar runs every year; the council only slows or hurries it, never back
+            self.thr_k = np.minimum(self.thr_k + np.where(go_thr, cal[1], np.where(slow, cal[0], 1)), self.thr[0])
         d = np.where(tight, 1, np.where(loose, -1, 0))
         flip = (d != 0) & (self.last_dir != 0) & (d != self.last_dir)
         self.turned, self.last_dir = np.where(flip, t, self.turned), np.where(d != 0, d, self.last_dir)
