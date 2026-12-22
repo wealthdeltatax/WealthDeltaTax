@@ -24,6 +24,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - 2026-12-22: 486c policy run 51052707731 (PR 297 branch, 48 jobs, about 114 runner-hours), started, not read.
 
 ## Recently done
+- 2026-12-22: 484c and 485c (PR 297) merged and retired; 487c released to agent 6. 486c's run 51052707731 is still to be read.
 - 2026-12-22: 478c S2b read and accepted (PR 299, waits for checks): the zone holds at three seeds; S3 waits for 488c.
 - 2026-12-22: 485c's screen read (PR 297, open): 140 scenarios, eight picked. 486c's run started. 491c S1 ruled, S2 released. 487c waits only for PR 297.
 - 2026-12-22: agent instructions: long work runs on Actions only (on main); contradictions and repeats removed (PR 298, open).

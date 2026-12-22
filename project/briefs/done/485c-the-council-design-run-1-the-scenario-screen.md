@@ -1,6 +1,6 @@
 # 485c: The council design, Run 1: the baseline council across all scenarios
 
-- **Status:** review; PR 297: done but for standard-checks
+- **Status:** done; PR 297 merged and retired 2026-12-22
 - **Agent:** 4
 - **Needs:** 484c
 - **Length:** 3
