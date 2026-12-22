@@ -202,7 +202,7 @@ def work(item):
         z = float(np.median(np.asarray(pol['z'])[99])) if pol is not None and T >= 100 else 1.0
         cal = c['calendar'] or {}
         tg = c['target'] or {}
-        row = dict(cell=c['cell'], group=c['group'], sit=c['sit'], x=job['x'], seed=c['seed'], paths=P, horizon=T, R=MEAN if ret is None else ret, nph=c['nph'], lag=0 if ctl is None else ctl['lag'], window=c['window'],
+        row = dict(cell=c['cell'], group=c['group'], sit=c['sit'], x=job['x'], seed=c['seed'], paths=P, horizon=T, R=MEAN if ret is None else ret, nph=c['nph'], lag=0 if ctl is None else ctl['lag'], window=c.get('window_label', c['window']),
                    res_block=c['res'] or 0, stress=c['stress'] or 'off', policy=(c['policy'] or {}).get('policy', 'none'), rate_floor=(c['policy'] or {}).get('rate_floor', 0.75 if c['policy'] else 0), target=tg.get('form', 'T0'),
                    target_m=tg.get('m', 10) if tg.get('form') == 'T1' else 0, target_k=tg.get('k', 1.0) if tg.get('form') == 'T2' else 0, rate=bool(c['rate']), levy_topup=c['levy_topup'] is not None, release=c['release'],
                    calendar=bool(cal), r_low=cal.get('r_low', 0), r_high=cal.get('r_high', 0), slow=cal.get('slow', 0), fast=cal.get('fast', 0))

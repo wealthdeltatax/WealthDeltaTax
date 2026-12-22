@@ -22,10 +22,10 @@ jobs:
     with:
       brief: 484c
       role: ${{ inputs.by || 'code' }}
-      driver: results/484c-pilot/run.py --groups 6 --group ${{ matrix.group }} --workers 3 --out out
+      driver: results/484c-pilot/run.py --groups 6 --group ${{ matrix.group }} --workers 1 --out out
       out_dir: out
       artifact: ${{ format('484c-cells-{0}-{1}', matrix.group, github.run_id) }}
-      timeout: 200
+      timeout: 350
       print: meta.json manifest.json rows.csv series.csv
       print_max_kb: 3000
   equal:

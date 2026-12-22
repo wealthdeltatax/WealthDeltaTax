@@ -1,5 +1,5 @@
 """484c S: Run 0 of the council design, the pilot: about one cell of each kind, timed, unsettled paths counted (results/479c-council-design/design.md 6.2, R0). ANALYSIS ONLY.
-  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/484c-pilot/run.py --groups 6 --group K --workers 3 --out out      (--plan: counts; --paths, --horizon, --only: smoke). The off-equals-run-11 check is equal.py."""
+  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/484c-pilot/run.py --groups 6 --group K --workers 1 --out out      (--plan: counts; --paths, --horizon, --only: smoke). The off-equals-run-11 check is equal.py."""
 import sys
 from pathlib import Path
 
