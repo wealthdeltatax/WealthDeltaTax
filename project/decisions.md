@@ -4,6 +4,8 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 
 ## 2026-12-22
 
+- **B7 briefed as 491c (author), agent 3.** Year-by-year stepping of the council's rate and threshold, or cheaper passes if that measures better. S1 is a design that stops for the guru; the switch stays off until the author says otherwise. 487c uses it if merged, without waiting.
+
 - **A mechanical role, `ops` (author).** The guru's seat runs two chats: the guru (a mid model: design, reviews, briefs) and ops (Haiku: merges, checks, retiring, pasting). The guru writes ORDER blocks and reads OPS REPORTs; it never merges, tests or polls. Ops stops on anything needing judgement, including any merge whose report flags an unmet or unmeasured item.
 
 - **Author's rulings on the council runs, and new assignments.** Resampled history (blocks of 3 and 10 years) joins 485c. "Worst" scenario: tier 2 share, then tier 1, then peak shortfall above 0.5% of GDP. 486c recommends 2 or 3 policies and stops for the author. 475c order: avoidance and migration, saving, asset prices. Agent 1 is out of tokens and **agent 2 is guru for now**. Agent 5 runs 484c, 485c, 486c as one chain on one branch; agent 6 does 478c S2b, then 487c; agent 3 keeps 488c, agent 4 464c S3 and 489c. Runs may go in Automated mode.
