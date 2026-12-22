@@ -265,7 +265,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "" },
-    { id: "3", name: "Agent 3", note: "488c (The council design, Run 4)" },
+    { id: "3", name: "Agent 3", note: "491c (Step the council's rate and threshold year…), then 488c" },
     { id: "4", name: "Agent 4", note: "464c (The 3D explorer), then 489c" },
     { id: "5", name: "Agent 5", note: "484c (The council design, Run 0), then 485c, 486c" },
     { id: "6", name: "Agent 6", note: "478c (The tolerant zone and the declaration reve…), then 487c, 438c" },
@@ -288,10 +288,11 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "484c", lane: "5", at: 0, len: 1, st: "ready", t: "The council design, Run 0: the pilot, about 12 cells timed once", needs: [], why: "", files: "" },
     { id: "485c", lane: "5", at: 0, len: 3, st: "ready", t: "The council design, Run 1: the baseline council across all scenarios", needs: [{ id: "484c" }], why: "", files: "" },
     { id: "486c", lane: "5", at: 0, len: 3, st: "ready", t: "The council design, Run 2: nine policies across eight scenarios", needs: [{ id: "485c" }], why: "", files: "" },
-    { id: "487c", lane: "6", at: 0, len: 3, st: "hold", t: "The council design, Run 3: add one, leave one out", needs: [{ id: "485c" }], why: "", files: "" },
+    { id: "487c", lane: "6", at: 0, len: 3, st: "hold", t: "The council design, Run 3: add one, leave one out", needs: [{ id: "485c" }, { id: "491c", soft: true }], why: "", files: "" },
     { id: "488c", lane: "3", at: 0, len: 3, st: "hold", t: "The council design, Run 4: the chosen policies across 36 scenarios", needs: [{ id: "486c" }, { id: "487c" }], why: "", files: "" },
     { id: "489c", lane: "4", at: 0, len: 3, st: "hold", t: "The council design, Run 5: 10,000 paths on the worst scenarios", needs: [{ id: "488c" }], why: "", files: "" },
-    { id: "490g", lane: "G", at: 0, len: 1, st: "hold", t: "The fund's stock and the combined-funding condition: a decision brief", needs: [{ id: "486c" }], why: "The author can rule on two things: what the fund is for once it can fund the replaced taxes (a stock to hold, or a flow to pay with), and whether a size condition belongs in the design.", files: "" }
+    { id: "490g", lane: "G", at: 0, len: 1, st: "hold", t: "The fund's stock and the combined-funding condition: a decision brief", needs: [{ id: "486c" }], why: "The author can rule on two things: what the fund is for once it can fund the replaced taxes (a stock to hold, or a flow to pay with), and whether a size condition belongs in the design.", files: "" },
+    { id: "491c", lane: "3", at: 0, len: 3, st: "ready", t: "Step the council's rate and threshold year by year in one walk", needs: [], why: "A walk-side cell (rate, threshold or levy under the council) costs about what a pace-only cell costs, with the same numbers.", files: "model/model_v3/runner/runner.py, runner/fund_switches.py, th…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
