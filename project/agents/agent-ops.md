@@ -13,6 +13,7 @@ Check pull requests and runs, merge, retire briefs, paste text the order gives, 
 
 ## Start of every task
 `git checkout main && git pull` (no local changes should exist; if `git status --short` shows any, report and stop).
+The repository must be attached with push access (`add_repo`, access `push`), also for a check-only order: a read-only attachment gives git but every `gh api` call returns 403.
 `R=repos/wealthdeltatax/WealthDeltaTax`. `gh pr` commands are blocked: use the ones below.
 
 ## Jobs

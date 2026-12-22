@@ -4,7 +4,7 @@
 - **Agent:** 3
 - **Needs:** 486c, 487c
 - **Length:** 3
-- **Asks:** Should the 36 scenarios include resampled history and a worst case in situation b, since 485c's eight are mostly situation a?
+- **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-21
 - **Depends on:** 479c (retired: the design); 442c (run 11: the model and the cells it reproduces)
 - **Read:** `results/479c-council-design/{wiring,gaps,design}.md`; `project/decisions.md` (2026-12-21); `project/agents/agent-code.md`
@@ -14,6 +14,9 @@ R4 of design.md section 6.2.
 
 ## The work
 Three policies on 36 scenarios, 3 seeds. Also the burden pair (wealth-tax and income-tax equivalent, income = change in net worth, decisions 2026-12-21), the beneficiary block, the funding mix (M1a+M1b+M1c-M1d = M1), the stability, payability and equity measures of 461c R5 to R11, the tolerant zone and the declaration haircut arm (478c) for the recommended policies only, and the tier and curve outputs of 480c.
+
+## Added 2026-12-22 (author): the scenario set
+The 36 include resampled history (blocks of 3 and 10 years) and a worst case in situation b. If design.md's 36 lack either, add them on top and report the added runner-hours.
 
 ## Rules
 The run is split into **separate workflow jobs**: a matrix of cell groups, each job writes its own cells and prints its own sha256, a failed job is rerun alone, and the merge step only concatenates. Workflow named with the brief number first; results in `results/<NNN>c-<name>/`. Run `--plan` first and report the runner-hours against the design's estimate before the full run (author, 2026-12-21: a long run is fine, split it into more jobs). Mode: Manual.

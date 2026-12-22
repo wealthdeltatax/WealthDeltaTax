@@ -22,7 +22,7 @@ Sweep 482c's calendar settings (`r_low`, `r_high`, `slow`, `fast`) as policy par
 The agent does not settle the policies. It recommends 2 or 3, with the frontier and what each rival loses, and **stops for the author**. 488c waits for that choice. This replaces "It picks 2 or 3 policies" above.
 
 ## Found while building the driver (agent 4, 2026-12-22)
-Under a council policy the calendar's `r_low` and `r_high` are never read (`model/model_v3/runner/runner.py`, `_controlled`: the policy sets the levels). This replaces the sweep of those two above: the council's runway band (10 to 30 today) is swept instead, with `slow` and `fast`. The plan is 594 cell-seeds, about 114 runner-hours. The report says this, and what it means for 482c's settings.
+Under a council policy the calendar's `r_low` and `r_high` are never read (`model/model_v3/runner/runner.py`, `_controlled`: the policy sets the levels). This replaces the sweep of those two above: the council's runway band (10 to 30 today) is swept instead, with `slow` and `fast`. The plan is 594 cell-seeds, about 114 runner-hours. **Ruled (guru, on the author's word to decide, 2026-12-22):** this is intended. A policy has one runway band (design.md 2.3); 482c's `r_low` and `r_high` belong to the calendar council with no policy. No model change and no rerun. The report says so, and reads the swept band 20-40 as 482c's numbers applied to the policy's band.
 
 From 485c: seven of the eight scenarios are situation a, so the b frontier is one scenario, and the four worst are near-copies ranked on 1 or 2 tier-2 paths of 3,000. Say so beside the frontiers.
 
