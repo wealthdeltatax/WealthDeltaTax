@@ -1,6 +1,6 @@
 # 480c: The council design, Build 1: record the failures and the action paths; resampled history and the fund return as a lever
 
-- **Status:** ready; agent 3 (author, 2026-12-21); Manual mode
+- **Status:** done; PR 296 merged and retired 2026-12-22
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 2

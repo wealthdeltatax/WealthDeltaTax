@@ -25,3 +25,4 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Happened: an entry's `args` carry no `--size`; `run.py` then defaults to the full size and the command timed out.
 - Cost: about 10 minutes and two killed commands.
 - Suggest: say `run.py --size rough <args>` (the workflow adds its own size).
+- Status: fixed 2026-12-22 (AGENTS.md Tests rule 1 gives the command)

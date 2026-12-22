@@ -1,6 +1,6 @@
 # 481c: The council design, Build 2: the funding level, the target forms and the council's priority rule
 
-- **Status:** ready; agent 4 (author, 2026-12-21); Manual mode
+- **Status:** done; PR 295 merged and retired 2026-12-22
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 2
