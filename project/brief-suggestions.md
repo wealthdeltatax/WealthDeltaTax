@@ -596,3 +596,4 @@ Entry format, newest at the bottom:
 - Problem: the named mixes give a mean length of 2.3 (W1 `short`; table 2.2) and 5.3 (W3 `long` stagger, W4 `long` sync; table 5.2). Dealt over the 14 household lines they give 2.36 and 5.14, with shares met in whole lines (W1 stagger 0.357 for 0.4).
 - Suggested lane: g
 - Status: open
+- (484c, agent 5) B7: step the council's rate and threshold levels year by year inside one walk, equal to today's fixed point. A walk-side cell costs 3 to 17 walks (`runner.py` `_controlled`); see `results/484c-pilot/report.md`.

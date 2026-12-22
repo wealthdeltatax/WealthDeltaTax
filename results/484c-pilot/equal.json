@@ -1,0 +1,22 @@
+{
+ "base": "0010236",
+ "paths": 1000,
+ "horizon": 300,
+ "U-a-x30": {
+  "row_columns": 148,
+  "arrays": 8,
+  "row_columns_differing": [],
+  "arrays_differing": [],
+  "seconds_head": 49.3,
+  "seconds_base": 50.6
+ },
+ "C-a-x15": {
+  "row_columns": 201,
+  "arrays": 11,
+  "row_columns_differing": [],
+  "arrays_differing": [],
+  "seconds_head": 28.4,
+  "seconds_base": 29.1
+ },
+ "equal": true
+}

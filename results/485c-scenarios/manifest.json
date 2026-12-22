@@ -1,0 +1,654 @@
+{
+ "rows": {
+  "cell": [
+   "str",
+   "key",
+   "-",
+   "cell id"
+  ],
+  "group": [
+   "str",
+   "key",
+   "-",
+   "cell kind"
+  ],
+  "sit": [
+   "str",
+   "key",
+   "-",
+   "situation a or b"
+  ],
+  "x": [
+   "float64",
+   "key",
+   "% a tax a year",
+   "pace cap of a retirement step"
+  ],
+  "seed": [
+   "int64",
+   "key",
+   "-",
+   "seed"
+  ],
+  "paths": [
+   "int32",
+   "key",
+   "paths",
+   "paths"
+  ],
+  "horizon": [
+   "int32",
+   "key",
+   "years",
+   "years"
+  ],
+  "R": [
+   "float64",
+   "key",
+   "%",
+   "fund mean return, always written"
+  ],
+  "nph": [
+   "int32",
+   "key",
+   "phases",
+   "death-calendar phases, always written"
+  ],
+  "lag": [
+   "int32",
+   "key",
+   "years",
+   "council lag"
+  ],
+  "window": [
+   "str",
+   "key",
+   "-",
+   "window mix W0 to W5"
+  ],
+  "res_block": [
+   "float64",
+   "key",
+   "years",
+   "resampled history mean block; 0 off"
+  ],
+  "stress": [
+   "str",
+   "key",
+   "-",
+   "named stress or off"
+  ],
+  "policy": [
+   "str",
+   "key",
+   "-",
+   "none (pace only), fast or light"
+  ],
+  "rate_floor": [
+   "float64",
+   "key",
+   "x",
+   "rate floor; 0 no policy"
+  ],
+  "target": [
+   "str",
+   "key",
+   "-",
+   "T0, T1 or T2"
+  ],
+  "target_m": [
+   "float64",
+   "key",
+   "years",
+   "T1 m; 0 else"
+  ],
+  "target_k": [
+   "float64",
+   "key",
+   "x",
+   "T2 k; 0 else"
+  ],
+  "rate": [
+   "bool",
+   "key",
+   "-",
+   "rate control on"
+  ],
+  "levy_topup": [
+   "bool",
+   "key",
+   "-",
+   "levy top-up on"
+  ],
+  "release": [
+   "float64",
+   "key",
+   "share",
+   "release share above target"
+  ],
+  "calendar": [
+   "bool",
+   "key",
+   "-",
+   "threshold calendar on"
+  ],
+  "r_low": [
+   "float64",
+   "key",
+   "years",
+   "calendar: hurry at or under this runway; 0 off"
+  ],
+  "r_high": [
+   "float64",
+   "key",
+   "years",
+   "calendar: hold at or over this runway; 0 off"
+  ],
+  "slow": [
+   "int32",
+   "key",
+   "years",
+   "calendar years moved when holding"
+  ],
+  "fast": [
+   "int32",
+   "key",
+   "years",
+   "calendar years moved when hurrying"
+  ],
+  "seconds": [
+   "float64",
+   "cost",
+   "s",
+   "wall seconds of the cell-seed"
+  ],
+  "block_seconds": [
+   "float64",
+   "cost",
+   "s",
+   "of which the block-share extraction"
+  ],
+  "passes": [
+   "int32",
+   "cost",
+   "-",
+   "walk passes"
+  ],
+  "peak_rss_gb": [
+   "float64",
+   "cost",
+   "GB",
+   "peak resident memory of the job's process"
+  ],
+  "unsettled_paths": [
+   "int32",
+   "cost",
+   "paths",
+   "paths whose council levels still moved at the last pass"
+  ],
+  "retired_year_p10": [
+   "float64",
+   "completion",
+   "year",
+   "P10 of the year all nine are retired; 9999 over the horizon"
+  ],
+  "retired_year_p50": [
+   "float64",
+   "completion",
+   "year",
+   "P50 of the year all nine are retired; 9999 over the horizon"
+  ],
+  "retired_year_p90": [
+   "float64",
+   "completion",
+   "year",
+   "P90 of the year all nine are retired; 9999 over the horizon"
+  ],
+  "retired_year_p99": [
+   "float64",
+   "completion",
+   "year",
+   "P99 of the year all nine are retired; 9999 over the horizon"
+  ],
+  "shortfall_peak_p50": [
+   "float64",
+   "shortfall",
+   "% GDP",
+   "P50 over paths of the peak replacement shortfall"
+  ],
+  "shortfall_peak_p90": [
+   "float64",
+   "shortfall",
+   "% GDP",
+   "P90 over paths of the peak replacement shortfall"
+  ],
+  "shortfall_peak_p99": [
+   "float64",
+   "shortfall",
+   "% GDP",
+   "P99 over paths of the peak replacement shortfall"
+  ],
+  "six_complete_cum_y100": [
+   "float64",
+   "completion",
+   "% of paths",
+   "six taxes complete by year 100"
+  ],
+  "six_complete_cum_y200": [
+   "float64",
+   "completion",
+   "% of paths",
+   "six taxes complete by year 200"
+  ],
+  "six_complete_cum_y300": [
+   "float64",
+   "completion",
+   "% of paths",
+   "six taxes complete by year 300"
+  ],
+  "nine_complete_cum_y100": [
+   "float64",
+   "completion",
+   "% of paths",
+   "nine taxes complete by year 100"
+  ],
+  "nine_complete_cum_y200": [
+   "float64",
+   "completion",
+   "% of paths",
+   "nine taxes complete by year 200"
+  ],
+  "nine_complete_cum_y300": [
+   "float64",
+   "completion",
+   "% of paths",
+   "nine taxes complete by year 300"
+  ],
+  "fund_pct_gdp_p10_y100": [
+   "float64",
+   "fund",
+   "% GDP",
+   "P10 of the fund at year 100"
+  ],
+  "fund_pct_gdp_p10_y300": [
+   "float64",
+   "fund",
+   "% GDP",
+   "P10 of the fund at year 300"
+  ],
+  "fund_pct_gdp_p50_y100": [
+   "float64",
+   "fund",
+   "% GDP",
+   "P50 of the fund at year 100"
+  ],
+  "fund_pct_gdp_p50_y300": [
+   "float64",
+   "fund",
+   "% GDP",
+   "P50 of the fund at year 300"
+  ],
+  "fund_pct_gdp_p90_y100": [
+   "float64",
+   "fund",
+   "% GDP",
+   "P90 of the fund at year 100"
+  ],
+  "fund_pct_gdp_p90_y300": [
+   "float64",
+   "fund",
+   "% GDP",
+   "P90 of the fund at year 300"
+  ],
+  "net_tax_pct_gdp_y91_100": [
+   "float64",
+   "receipts",
+   "% GDP",
+   "mean wealth tax net of refunds, years 91 to 100"
+  ],
+  "levy_pct_gdp_y91_100": [
+   "float64",
+   "receipts",
+   "% GDP",
+   "mean levy receipts, years 91 to 100"
+  ],
+  "thr_end_year_p50": [
+   "float64",
+   "path",
+   "year",
+   "first year the threshold is at its end value, median path; 9999 never"
+  ],
+  "z_p50_y100": [
+   "float64",
+   "signal",
+   "x",
+   "funding level at year 100, median (policy with target; else 1)"
+  ],
+  "tier1_paths_pct": [
+   "float64",
+   "failure",
+   "% of paths",
+   "paths with tier 1"
+  ],
+  "tier2_paths_pct": [
+   "float64",
+   "failure",
+   "% of paths",
+   "paths with tier 2"
+  ],
+  "shortfall_paths_pct_gt_0p01": [
+   "float64",
+   "shortfall",
+   "% of paths",
+   "paths whose peak shortfall exceeded 0.01% of GDP"
+  ],
+  "shortfall_paths_pct_gt_0p1": [
+   "float64",
+   "shortfall",
+   "% of paths",
+   "paths whose peak shortfall exceeded 0.1% of GDP"
+  ],
+  "shortfall_paths_pct_gt_0p5": [
+   "float64",
+   "shortfall",
+   "% of paths",
+   "paths whose peak shortfall exceeded 0.5% of GDP"
+  ],
+  "shortfall_paths_pct_gt_1": [
+   "float64",
+   "shortfall",
+   "% of paths",
+   "paths whose peak shortfall exceeded 1.0% of GDP"
+  ],
+  "shortfall_paths_pct_gt_2": [
+   "float64",
+   "shortfall",
+   "% of paths",
+   "paths whose peak shortfall exceeded 2.0% of GDP"
+  ],
+  "shortfall_mean_years_gt_0p01": [
+   "float64",
+   "shortfall",
+   "years",
+   "years above 0.01% of GDP, mean over all paths"
+  ],
+  "shortfall_mean_years_gt_0p1": [
+   "float64",
+   "shortfall",
+   "years",
+   "years above 0.1% of GDP, mean over all paths"
+  ],
+  "shortfall_mean_years_gt_0p5": [
+   "float64",
+   "shortfall",
+   "years",
+   "years above 0.5% of GDP, mean over all paths"
+  ],
+  "shortfall_mean_years_gt_1": [
+   "float64",
+   "shortfall",
+   "years",
+   "years above 1.0% of GDP, mean over all paths"
+  ],
+  "shortfall_mean_years_gt_2": [
+   "float64",
+   "shortfall",
+   "years",
+   "years above 2.0% of GDP, mean over all paths"
+  ],
+  "unfinished_paths_pct": [
+   "float64",
+   "completion",
+   "% of paths",
+   "paths never retired within the horizon"
+  ],
+  "pace_changes": [
+   "float64",
+   "action",
+   "years",
+   "mean over paths: years the pace setting changed"
+  ],
+  "pace_mean_size": [
+   "float64",
+   "action",
+   "share of the cap x",
+   "mean over paths: mean size of a pace change (0 with none)"
+  ],
+  "pace_reversals": [
+   "float64",
+   "action",
+   "count",
+   "mean over paths: pace changes against the direction of the one before"
+  ],
+  "threshold_changes": [
+   "float64",
+   "action",
+   "years",
+   "mean over paths: years the threshold setting changed"
+  ],
+  "threshold_mean_size": [
+   "float64",
+   "action",
+   "multiple of the end threshold",
+   "mean over paths: mean size of a threshold change (0 with none)"
+  ],
+  "threshold_reversals": [
+   "float64",
+   "action",
+   "count",
+   "mean over paths: threshold changes against the direction of the one before"
+  ],
+  "rate_changes": [
+   "float64",
+   "action",
+   "years",
+   "mean over paths: years the rate setting changed"
+  ],
+  "rate_mean_size": [
+   "float64",
+   "action",
+   "multiple of the schedule rate",
+   "mean over paths: mean size of a rate change (0 with none)"
+  ],
+  "rate_reversals": [
+   "float64",
+   "action",
+   "count",
+   "mean over paths: rate changes against the direction of the one before"
+  ],
+  "levy_changes": [
+   "float64",
+   "action",
+   "years",
+   "mean over paths: years the levy setting changed"
+  ],
+  "levy_mean_size": [
+   "float64",
+   "action",
+   "rate points (share) added to tau_h",
+   "mean over paths: mean size of a levy change (0 with none)"
+  ],
+  "levy_reversals": [
+   "float64",
+   "action",
+   "count",
+   "mean over paths: levy changes against the direction of the one before"
+  ],
+  "reinstate_changes": [
+   "float64",
+   "action",
+   "years",
+   "mean over paths: years the reinstate setting changed"
+  ],
+  "reinstate_mean_size": [
+   "float64",
+   "action",
+   "percent of GDP brought back",
+   "mean over paths: mean size of a reinstate change (0 with none)"
+  ],
+  "reinstate_reversals": [
+   "float64",
+   "action",
+   "count",
+   "mean over paths: reinstate changes against the direction of the one before"
+  ],
+  "release_changes": [
+   "float64",
+   "action",
+   "years",
+   "mean over paths: years the release setting changed"
+  ],
+  "release_mean_size": [
+   "float64",
+   "action",
+   "percent of GDP released",
+   "mean over paths: mean size of a release change (0 with none)"
+  ],
+  "release_reversals": [
+   "float64",
+   "action",
+   "count",
+   "mean over paths: release changes against the direction of the one before"
+  ]
+ },
+ "series": {
+  "six_complete_cum": [
+   "float64",
+   "path",
+   "% of paths",
+   "six complete by year"
+  ],
+  "nine_complete_cum": [
+   "float64",
+   "path",
+   "% of paths",
+   "nine complete by year"
+  ],
+  "block_share_p10": [
+   "float64",
+   "path",
+   "share",
+   "the beneficiary block share"
+  ],
+  "block_share_p50": [
+   "float64",
+   "path",
+   "share",
+   "the beneficiary block share"
+  ],
+  "block_share_p90": [
+   "float64",
+   "path",
+   "share",
+   "the beneficiary block share"
+  ],
+  "shortfall_pct_gdp_p50": [
+   "float64",
+   "shortfall",
+   "% GDP",
+   "replacement shortfall"
+  ],
+  "shortfall_pct_gdp_p90": [
+   "float64",
+   "shortfall",
+   "% GDP",
+   "replacement shortfall"
+  ],
+  "shortfall_pct_gdp_p99": [
+   "float64",
+   "shortfall",
+   "% GDP",
+   "replacement shortfall"
+  ],
+  "fund_pct_gdp_p10": [
+   "float64",
+   "fund",
+   "% GDP",
+   "the fund"
+  ],
+  "fund_pct_gdp_p50": [
+   "float64",
+   "fund",
+   "% GDP",
+   "the fund"
+  ],
+  "fund_pct_gdp_p90": [
+   "float64",
+   "fund",
+   "% GDP",
+   "the fund"
+  ],
+  "rate_multiplier_p10": [
+   "float64",
+   "path",
+   "x",
+   "the multiple on the schedule rate"
+  ],
+  "rate_multiplier_p50": [
+   "float64",
+   "path",
+   "x",
+   "the multiple on the schedule rate"
+  ],
+  "rate_multiplier_p90": [
+   "float64",
+   "path",
+   "x",
+   "the multiple on the schedule rate"
+  ],
+  "threshold_multiple_p10": [
+   "float64",
+   "path",
+   "x",
+   "the threshold as a multiple of its end value"
+  ],
+  "threshold_multiple_p50": [
+   "float64",
+   "path",
+   "x",
+   "the threshold as a multiple of its end value"
+  ],
+  "threshold_multiple_p90": [
+   "float64",
+   "path",
+   "x",
+   "the threshold as a multiple of its end value"
+  ],
+  "levy_pct_gdp_p10": [
+   "float64",
+   "path",
+   "% GDP",
+   "the corporate levy receipts (M1b), top-up included"
+  ],
+  "levy_pct_gdp_p50": [
+   "float64",
+   "path",
+   "% GDP",
+   "the corporate levy receipts (M1b), top-up included"
+  ],
+  "levy_pct_gdp_p90": [
+   "float64",
+   "path",
+   "% GDP",
+   "the corporate levy receipts (M1b), top-up included"
+  ],
+  "levy_topup_points_p10": [
+   "float64",
+   "path",
+   "share",
+   "the top-up added to tau_h"
+  ],
+  "levy_topup_points_p50": [
+   "float64",
+   "path",
+   "share",
+   "the top-up added to tau_h"
+  ],
+  "levy_topup_points_p90": [
+   "float64",
+   "path",
+   "share",
+   "the top-up added to tau_h"
+  ]
+ }
+}
