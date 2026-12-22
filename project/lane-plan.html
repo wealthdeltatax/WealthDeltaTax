@@ -264,8 +264,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   // lanes:start
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
-    { id: "2", name: "Agent 2", note: "" },
-    { id: "3", name: "Agent 3", note: "491c (Step the council's rate and threshold year…), then 488c" },
+    { id: "2", name: "Agent 2", note: "488c (The council design, Run 4)" },
+    { id: "3", name: "Agent 3", note: "491c (Step the council's rate and threshold year…)" },
     { id: "4", name: "Agent 4", note: "486c (The council design, Run 2), then 464c, 489c" },
     { id: "5", name: "Agent 5", note: "" },
     { id: "6", name: "Agent 6", note: "487c (The council design, Run 3), then 438c, 478c" },
@@ -287,7 +287,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "478c", lane: "6", at: 0, len: 3, st: "hold", t: "The tolerant zone and the declaration revenue distortion, repinned to the model of record", needs: [{ id: "488c" }], why: "", files: "" },
     { id: "486c", lane: "4", at: 0, len: 3, st: "under", t: "The council design, Run 2: nine policies across eight scenarios", needs: [], why: "", files: "" },
     { id: "487c", lane: "6", at: 0, len: 3, st: "ready", t: "The council design, Run 3: add one, leave one out", needs: [{ id: "491c", soft: true }], why: "", files: "" },
-    { id: "488c", lane: "3", at: 0, len: 3, st: "hold", t: "The council design, Run 4: the chosen policies across 36 scenarios", needs: [{ id: "486c" }, { id: "487c" }], why: "", files: "" },
+    { id: "488c", lane: "2", at: 0, len: 3, st: "hold", t: "The council design, Run 4: the chosen policies across 36 scenarios", needs: [{ id: "486c" }, { id: "487c" }], why: "", files: "" },
     { id: "489c", lane: "4", at: 0, len: 3, st: "hold", t: "The council design, Run 5: 10,000 paths on the worst scenarios", needs: [{ id: "488c" }], why: "", files: "" },
     { id: "490g", lane: "G", at: 0, len: 1, st: "hold", t: "The fund's stock and the combined-funding condition: a decision brief", needs: [{ id: "486c" }], why: "The author can rule on two things: what the fund is for once it can fund the replaced taxes (a stock to hold, or a flow to pay with), and whether a size condition belongs in the design.", files: "" },
     { id: "491c", lane: "3", at: 0, len: 3, st: "ready", t: "Step the council's rate and threshold year by year in one walk", needs: [], why: "A walk-side cell (rate, threshold or levy under the council) costs about what a pace-only cell costs, with the same numbers.", files: "model/model_v3/runner/runner.py, runner/fund_switches.py, th…" }
