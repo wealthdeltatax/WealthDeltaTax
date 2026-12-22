@@ -18,7 +18,7 @@ jobs:
     with:
       brief: 491c
       role: ${{ inputs.by || 'code' }}
-      driver: results/491c-year-stepping/time.py --workers {nproc} --out out
+      driver: results/491c-year-stepping/equal.py --workers {nproc} --out out
       out_dir: out
-      artifact: 491c-year-stepping-time
-      timeout: 90
+      artifact: 491c-year-stepping-equal
+      timeout: 350
