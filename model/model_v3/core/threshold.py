@@ -25,6 +25,7 @@ import numpy as np
 
 PATHS = ('fixed', 'descending', 'triggered', 'controlled')
 CONTROL = dict(w_start=4.0, w_low=0.5, steps=6, start=1.0, r_low=20.0, r_high=40.0, lag=0, ewma=1, dwell=0, up=True, max_passes=60)   # 386c: the council's threshold control (below)
+CALENDAR = dict(years=None, slow=0, fast=2)                                       # 482c: 'controlled' on a calendar (`years` None: off, the 386c ladder): the calendar years a council year moves when it slows or hurries
 INDEXES = ('gdp_pc', 'asset', 'none')                                             # 424c: what W_min(t) moves with; the income allowance keeps GDP per head under 'asset'
 TOL = 1e-9
 EXPONENT = {'log_linear': 1.0, 'slow_early': 0.5, 'slow_late': 2.0}
@@ -52,7 +53,8 @@ def phase(T, s=None):
     if s['path'] not in PATHS or s.get('shape', 'log_linear') not in EXPONENT:
         raise ValueError(f"threshold_path needs path in {PATHS} and shape in {tuple(EXPONENT)}, got {s!r}")
     if s['path'] == 'controlled':
-        return ladder_phase_c(T, control(s), s.get('k'))
+        c = control(s)
+        return ladder_phase_c(T, c, s.get('k')) if c['years'] is None else calendar_phase(T, c, s.get('k'))
     if not (s['w_start'] >= 1.0 and (s['path'] == 'triggered' or s['years'] >= 1)):
         raise ValueError('threshold_path needs w_start >= 1 and years >= 1')
     if s['path'] == 'triggered':
@@ -64,7 +66,8 @@ def phase(T, s=None):
 def ladder(s):
     """(steps + 1,) the triggered rule's phase at each level: ln w_i = ln(w_start) x (1 - i / steps)^e (317c); level `steps` is 1, the end threshold."""
     if s.get('path') == 'controlled':
-        return ladder_c(control(s))                                            # 386c: the output code reads the multiple of a level through `ladder`, whatever the path
+        c = control(s)                                                         # 386c: the output code reads the multiple of a level through `ladder`, whatever the path
+        return ladder_c(c) if c['years'] is None else calendar(np.arange(c['years'] + 1), c)   # 482c: a level is a calendar position
     n = int(s.get('steps', 14))
     if n < 1 or int(s.get('dwell', 1)) < 1:
         raise ValueError('triggered threshold needs steps >= 1 and dwell >= 1')
@@ -74,12 +77,18 @@ def ladder(s):
 def control(s):
     """386c: the 'controlled' path's settings with the defaults filled in; ValueError outside the options. `w_start` the highest multiple of the end threshold (level 0), `w_low` the lowest (level `steps`), `start` the multiple at launch (snapped to the nearest level),
     `r_low` and `r_high` the runway (years) at or under which the level rises one step (a lower threshold) and at or over which it falls one (up False: never), `lag` and `ewma` the lateness and smoothing of the runway read, `dwell` the years held after a direction change."""
-    if set(s) - set(CONTROL) - {'path', 'shape', 'k', 'raw_runway', 'mu', 'index'}:
-        raise ValueError(f"threshold_path 'controlled' keys are {sorted(CONTROL)}, got {sorted(s)}")
-    c = {**CONTROL, **s}
+    if set(s) - set(CONTROL) - set(CALENDAR) - {'path', 'shape', 'k', 'raw_runway', 'mu', 'index'}:
+        raise ValueError(f"threshold_path 'controlled' keys are {sorted(CONTROL)} and {sorted(CALENDAR)}, got {sorted(s)}")
+    c = {**CONTROL, **CALENDAR, **s}
     whole = lambda v, lo: isinstance(v, int) and not isinstance(v, bool) and v >= lo
     if not (whole(c['steps'], 1) and whole(c['lag'], 0) and whole(c['ewma'], 1) and whole(c['dwell'], 0) and whole(c['max_passes'], 1) and isinstance(c['up'], bool)):
         raise ValueError(f"threshold_path 'controlled': steps, ewma and max_passes at least one, lag and dwell not negative (whole numbers), up true or false: {c!r}")
+    if c['years'] is None:
+        if any(c[x] != CALENDAR[x] for x in ('slow', 'fast')):                     # (the filled dict passes again)
+            raise ValueError(f"threshold_path 'controlled': slow and fast need years: {c!r}")
+    elif not (whole(c['years'], 1) and whole(c['slow'], 0) and c['slow'] <= 1 and whole(c['fast'], 1) and c.get('shape', 'log_linear') in EXPONENT and c['w_start'] >= 1
+              and all(c[x] == CONTROL[x] for x in ('w_low', 'steps', 'start'))):
+        raise ValueError(f"threshold_path 'controlled' with years: years and fast whole numbers of at least one, slow 0 or 1, a known shape, w_start at least 1, and no w_low, steps or start (the ladder's): {c!r}")
     if not (c['w_low'] > 0 and c['w_low'] <= c['start'] <= c['w_start'] and 0 < c['r_low'] < c['r_high']):
         raise ValueError(f"threshold_path 'controlled': 0 < w_low <= start <= w_start and 0 < r_low < r_high: {c!r}")
     return c
@@ -99,10 +108,12 @@ def start_level(c):
 def control_levels(raw, started, c, k0=None):
     """386c: the levels k (T, P) the control gives on the observed runway `raw` (T, P: the pace control's unlagged runway) and `started` (T, P: the cuts have begun). The level of year t reads only the series through year t - 1 (the walk comes before the year's waterfall),
     `lag` years late, smoothed (EWMA of length `ewma`), and only once the cuts have started; before it the level is the start level. A smoothed runway at or under `r_low` lowers the threshold one step (level + 1), at or over `r_high` raises it one (level - 1, if `up`),
-    between them it holds (`k0`: the level at launch, the start level when None); a move in the direction against the last move is a direction change and the level is then held `dwell` years. Returns (k, pending): `pending` (T, P) the move the rule wanted after the ladder's ends (-1, 0, 1), a year with one is not at rest."""
+    between them it holds (`k0`: the level at launch, the start level when None); a move in the direction against the last move is a direction change and the level is then held `dwell` years. Returns (k, pending): `pending` (T, P) the move the rule wanted after the ladder's ends (-1, 0, 1), a year with one is not at rest.
+    482c, `years` set: k is the calendar position (0: w_start; `years`: the end threshold, where it stays). Each year adds 1 (the calendar), `slow` when the runway is at or over `r_high` (`up` false: never) or `fast` when at or under `r_low`; before the cuts start and in a dwell the calendar runs. It never goes back. `pending` is -1 (slow), 0 or 1 (hurry)."""
     T, P = raw.shape
-    n, a = c['steps'], 2.0 / (c['ewma'] + 1.0)
-    cur, sm, have = np.full(P, start_level(c) if k0 is None else k0), np.zeros(P), np.zeros(P, bool)
+    cal = c.get('years') is not None
+    n, a = c['years'] if cal else c['steps'], 2.0 / (c['ewma'] + 1.0)
+    cur, sm, have = np.full(P, 0 if cal else start_level(c) if k0 is None else k0), np.zeros(P), np.zeros(P, bool)
     last_dir, last_change = np.zeros(P, int), np.full(P, -10 ** 6)
     k, pending = np.zeros((T, P), int), np.zeros((T, P), int)
     k[0] = cur
@@ -113,12 +124,12 @@ def control_levels(raw, started, c, k0=None):
         sm = np.where(live & ~have, seen, np.where(live, sm + a * (seen - sm), sm))
         have = have | live
         want = np.where(live, np.where(sm <= c['r_low'], 1, np.where(sm >= c['r_high'], -1 if c['up'] else 0, 0)), 0)
-        want = np.where((cur + want < 0) | (cur + want > n), 0, want)
+        want = np.where(cur >= n if cal else (cur + want < 0) | (cur + want > n), 0, want)
         pending[t] = want
         go = np.where((want != 0) & (t - last_change <= c['dwell']), 0, want)
         flip = (go != 0) & (last_dir != 0) & (go != last_dir)
         last_change, last_dir = np.where(flip, t, last_change), np.where(go != 0, go, last_dir)
-        cur = cur + go
+        cur = np.minimum(cur + np.where(go > 0, c['fast'], np.where(go < 0, c['slow'], 1)), n) if cal else cur + go
         k[t] = cur
     return k, pending
 
@@ -208,6 +219,22 @@ def levels(s, phi, ratio):
         cur, last = cur + go, np.where(go, t, last)
         k[t - 1] = cur
     return k, wait
+
+
+def calendar(pos, c):
+    """482c: the multiple of the end threshold at the calendar positions `pos` (0: w_start; `years` and past it: 1), by `shape`."""
+    u = np.clip(np.asarray(pos) / c['years'], 0.0, 1.0)
+    return np.exp(np.log(c['w_start']) * (1.0 - u) ** EXPONENT[c.get('shape', 'log_linear')])
+
+
+def calendar_phase(T, c, k=None):
+    """482c: (T,) the plain calendar (the 'descending' path: a council that never acts) when the setting holds no positions, else (T, P) the calendar at each path's position."""
+    return calendar(np.arange(T) if k is None else k, c)
+
+
+def pass0_levels(T, c):
+    """The levels pass 0 walks, to compare the first pass with: the ladder's start level, or (482c) the calendar's positions (T, 1)."""
+    return start_level(c) if c['years'] is None else np.minimum(np.arange(T), c['years'])[:, None]
 
 
 def row(ph, i, L, V=1):
