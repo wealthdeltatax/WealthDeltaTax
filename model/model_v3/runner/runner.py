@@ -48,8 +48,8 @@ from model_v3.core import pack as pk
 from model_v3.core import returns as rt
 from model_v3.core import revenue as rv
 from model_v3.core import scenarios as scn
-from model_v3.core import stepping as stp
 from model_v3.core import schedule as sc
+from model_v3.core import stepping as stp
 from model_v3.core import support as U
 from model_v3.core import threshold as ths
 from model_v3.core import waterfall as wf
@@ -114,8 +114,8 @@ class Ctx:
     runit: object = None                # waterfall.unit_setting(levers) (320c): None, A from the receipts | the percent of GDP A is tied to
     scen: object = None                 # scenarios.setting(levers) (480c): None (off) | dict(block, stress), the resampled history and the named stress
     scope: str = 'six'                  # incidence_scope(levers) (354c): the lever `incidence_scope`, 'six' (default, as before) or 'nine' (the three phase-two taxes join the non-payer saving, rescaled to the household bill: needs the replacement rule)
-    step: object = None                 # stepping.setting(levers) (491c): None (off, the walk-side levels by passes) | True: set year by year in one walk
     shift: object = None                # scenarios.shift_setting(levers) (480c): None (off) | the fraction added to the fund's return path
+    step: object = None                 # stepping.setting(levers) (491c): None (off, the walk-side levels by passes) | True: set year by year in one walk
     thr: object = None                  # threshold.setting (298c): None, a fixed threshold
     window: object = None               # window.setting(levers) (446c): None (off) | dict(mix, shares, stagger, base, rd, phi1, select): each line's cash is its window's settlement
     years: int = 100                    # horizon(levers) (295c): the years level 1 and level 2 draw, 100 to 300
@@ -167,8 +167,8 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
                runit=wf.unit_setting(levers),
                scen=scn.setting(levers),
                scope=incidence_scope(levers),
-               step=stp.setting(levers),
                shift=scn.shift_setting(levers),
+               step=stp.setting(levers),
                thr=ths.setting(levers),
                window=wn.setting(levers),
                years=horizon(levers),
