@@ -1,6 +1,6 @@
 # 483c: The council design, Build 4: the assessment-window mix as a full share vector
 
-- **Status:** ready; agent 6 (author, 2026-12-21); Manual mode
+- **Status:** done; PR 293 merged and retired 2026-12-22
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 2

@@ -2,6 +2,10 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-22
+
+- **483c retired (PR 293): the assessment-window mix as a full share vector.** `assessment_window: shares` with `window_shares` takes any split of the lines over lengths 2, 3, 5, 7, synchronised or staggered (eight shares), the rest annual; the named mixes run through the same code and match to the digit; off by default (the run 11 base and arm C cells were argued, not rerun, to be unchanged). Limits: shares are met in whole lines of 14 (W1 asks stagger 0.4, gets 0.357); no mapping from the three axes to a vector is built (a study states its vector); windows settle cash only (G10). The budget of `core/window.py` rose 90 to 106. 479c's mean-length figures for W1, W3, W4 are slightly off (brief suggestions). Friction fixed: lever briefs may raise their own module's budget row; the rough-run command carries `PYTHONPATH=model`.
+
 ## 2026-12-21
 
 - **Lanes reset (author, 2026-12-21):** 464c, 478c and 438c to hold (agents unchanged: 4, 6, 6). Agents 3 to 6 take the four builds in parallel (480c agent 3, 481c agent 4, 482c agent 5, 483c agent 6: ready, Needs none; they edit different modules); the runs are assigned and held behind their Needs (484c agent 3, 485c agent 5, 486c agent 4, 487c agent 6, 488c agent 3). Agent 2 has the fewest tokens: 489c (the tails, last, nothing depends on it). Agent 1 stays the guru.
