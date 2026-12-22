@@ -1,8 +1,8 @@
 # 478c: The tolerant zone and the declaration revenue distortion, repinned to the model of record
 
-- **Status:** ready; agent 6 (author, 2026-12-22): stage S2b now; S3 waits for 488c; mode as the session prompt names it
+- **Status:** hold; agent 6 (author, 2026-12-22): S2b done (PR 299); S3 waits for 488c; mode as the session prompt names it
 - **Agent:** 6
-- **Needs:** none
+- **Needs:** 488c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-21
@@ -21,6 +21,9 @@ The yearly verification of Route C (5%) and the corrective auction of Route D (5
 - **S3, the viable area.** The zone and the revenue distortion over the same axes as the run 12 viability map (pace x, fund return, the haircut factor 0 to 20%): where the nine still completes and the breach stays inside the tolerance at each haircut, so the viable area is drawn with the declaration distortion inside it. Reuse 428c's haircut feed into the revenue model (ruling 8) and the run 12 cells; do not invent a second revenue path. A range wherever the evidence gives no single value (the self-declared share 10%, register take-up, 100%).
 
 **S2b (released 2026-12-22):** the burden pair, a pace where the council acts (x 30), three seeds of 1,000 paths, and the verification-rate arm below. Report and open a pull request; S3 is not started.
+
+## S2b read (guru, 2026-12-22; `results/478c-tolerant-zone-repinned/s2b-zone.md`, PR 299)
+Accepted. For S3: the run 12 map and cells above do not exist (461c retired); use 488c's cells for the recommended policies. Carry the verification rate as a range: it moves the honest-open upper bound, not the grandfathered rich zone. x 30 changes completion years but not the zone or the revenue ratio.
 
 ## Done when
 S1 table approved; S2 curves on the repinned assumptions with the old (428c) curves beside, labelled; S3 viable-area figures through the 463c generator (specs and the scenario file, no new chart code); report; tests and `standard-checks` green.
