@@ -33,6 +33,7 @@ KEYS = {
     'levy_topup': ('bool', 'key', '-', 'levy top-up on'), 'release': ('float64', 'key', 'share', 'release share above target'), 'calendar': ('bool', 'key', '-', 'threshold calendar on'),
     'r_low': ('float64', 'key', 'years', 'calendar: hurry at or under this runway; 0 off'), 'r_high': ('float64', 'key', 'years', 'calendar: hold at or over this runway; 0 off'),
     'slow': ('int32', 'key', 'years', 'calendar years moved when holding'), 'fast': ('int32', 'key', 'years', 'calendar years moved when hurrying'),
+    'council_r_low': ('float64', 'key', 'years', 'council runway band, low end (strain under it)'), 'council_r_high': ('float64', 'key', 'years', 'council runway band, high end'),
 }
 OWN = {
     'seconds': ('float64', 'cost', 's', 'wall seconds of the cell-seed'), 'block_seconds': ('float64', 'cost', 's', 'of which the block-share extraction'), 'passes': ('int32', 'cost', '-', 'walk passes'),
@@ -50,10 +51,10 @@ SERIES_OWN = {'six_complete_cum': ('float64', 'path', '% of paths', 'six complet
               **{f'fund_pct_gdp_p{q}': ('float64', 'fund', '% GDP', 'the fund') for q in (10, 50, 90)}}
 
 
-def cell(name, group='cell', sit='a', x=X_REF, lag=1, ret=None, window='W0', res=None, stress=None, policy=None, target=None, rate=False, levy_topup=None, release=0, calendar=None, arm='S', nph=NPH, seeds=SEEDS[:1], n=1000, block=True):
+def cell(name, group='cell', sit='a', x=X_REF, lag=1, ret=None, window='W0', res=None, stress=None, policy=None, target=None, rate=False, levy_topup=None, release=0, calendar=None, arm='S', nph=NPH, seeds=SEEDS[:1], n=1000, block=True, band=None):
     """One cell. `policy`: dict(policy=, rate_floor=, x_max=) or None; `target`: dict(form=, m=, k=) or None; `calendar`: dict(r_low, r_high, slow, fast[, w_start, years, shape]) or None; `levy_topup`: a dict (signal etc.) or None; arm 'U' is unreactive."""
     return dict(cell=name, group=group, sit=sit, x=float(x), lag=lag, ret=ret, window=window, res=res, stress=stress, policy=policy, target=target, rate=rate, levy_topup=levy_topup, release=release, calendar=calendar, arm=arm, nph=nph,
-                seeds=list(seeds), n=n, block=block)
+                seeds=list(seeds), n=n, block=block, band=band)
 
 
 def design_levers(c):
@@ -156,6 +157,8 @@ def work(item):
         t0 = time.time()
         lv = design_levers(c)
         ctl = None if c['arm'] == 'U' else dict(BASE_CTL, lag=c['lag'])
+        if ctl is not None and c.get('band'):                                      # 486c: the council's own runway band (r_low, r_high)
+            ctl.update(r_low=float(c['band'][0]), r_high=float(c['band'][1]))
         if ctl is not None:
             if c['stress'] and c['stress'].startswith('X5'):
                 ctl['lag'] = 3
@@ -205,7 +208,8 @@ def work(item):
         row = dict(cell=c['cell'], group=c['group'], sit=c['sit'], x=job['x'], seed=c['seed'], paths=P, horizon=T, R=MEAN if ret is None else ret, nph=c['nph'], lag=0 if ctl is None else ctl['lag'], window=c.get('window_label', c['window']),
                    res_block=c['res'] or 0, stress=c['stress'] or 'off', policy=(c['policy'] or {}).get('policy', 'none'), rate_floor=(c['policy'] or {}).get('rate_floor', 0.75 if c['policy'] else 0), target=tg.get('form', 'T0'),
                    target_m=tg.get('m', 10) if tg.get('form') == 'T1' else 0, target_k=tg.get('k', 1.0) if tg.get('form') == 'T2' else 0, rate=bool(c['rate']), levy_topup=c['levy_topup'] is not None, release=c['release'],
-                   calendar=bool(cal), r_low=cal.get('r_low', 0), r_high=cal.get('r_high', 0), slow=cal.get('slow', 0), fast=cal.get('fast', 0))
+                   calendar=bool(cal), r_low=cal.get('r_low', 0), r_high=cal.get('r_high', 0), slow=cal.get('slow', 0), fast=cal.get('fast', 0),
+                   council_r_low=0 if ctl is None else ctl['r_low'], council_r_high=0 if ctl is None else ctl['r_high'])
         row.update(cel)
         for n, v in cols.items():
             if n.split('_')[-1] in ('changes', 'size', 'reversals'):
@@ -257,6 +261,7 @@ def args_parser():
     ap.add_argument('--paths', type=int, default=0, help='override the paths (smoke only)')
     ap.add_argument('--horizon', type=int, default=0, help='override the horizon (smoke only)')
     ap.add_argument('--only', default='', help='comma separated cell ids (smoke only)')
+    ap.add_argument('--fresh', action='store_true', help='a new process for every job, also with one worker (memory)')
     ap.add_argument('--out', default='out')
     return ap
 
@@ -279,7 +284,7 @@ def main(brief, cells, a, sec_per_job=None):
     print(f'{brief}: group {a.group} of {a.groups}: {len(mine)} of {len(jobs)} jobs, workers {a.workers}, horizon {R.H}', flush=True)
     t0 = time.time()
     rows, ser, bad = [], [], []
-    pool = mp.get_context('fork').Pool(a.workers, maxtasksperchild=1) if a.workers > 1 else None
+    pool = mp.get_context('fork').Pool(a.workers, maxtasksperchild=1) if a.workers > 1 or a.fresh else None
     for i, row, s, err in (pool.imap_unordered(work, mine, chunksize=1) if pool else map(work, mine)):
         if err:
             bad.append(err)
