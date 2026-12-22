@@ -47,6 +47,7 @@ from model_v3.core import levy as lv
 from model_v3.core import pack as pk
 from model_v3.core import returns as rt
 from model_v3.core import revenue as rv
+from model_v3.core import scenarios as scn
 from model_v3.core import schedule as sc
 from model_v3.core import support as U
 from model_v3.core import threshold as ths
@@ -110,7 +111,9 @@ class Ctx:
     regime: object = None               # waterfall.regime(levers) (339c): None (rule), or the backstop or the capped promise
     rsize: object = None                # waterfall.return_size_setting(levers) (401c): None | dict(base, floor, q)
     runit: object = None                # waterfall.unit_setting(levers) (320c): None, A from the receipts | the percent of GDP A is tied to
+    scen: object = None                 # scenarios.setting(levers) (480c): None (off) | dict(block, stress), the resampled history and the named stress
     scope: str = 'six'                  # incidence_scope(levers) (354c): the lever `incidence_scope`, 'six' (default, as before) or 'nine' (the three phase-two taxes join the non-payer saving, rescaled to the household bill: needs the replacement rule)
+    shift: object = None                # scenarios.shift_setting(levers) (480c): None (off) | the fraction added to the fund's return path
     thr: object = None                  # threshold.setting (298c): None, a fixed threshold
     window: object = None               # window.setting(levers) (446c): None (off) | dict(mix, shares, stagger, base, rd, phi1, select): each line's cash is its window's settlement
     years: int = 100                    # horizon(levers) (295c): the years level 1 and level 2 draw, 100 to 300
@@ -128,6 +131,7 @@ class RunnerError(ValueError):
 
 
 def context(pack, reg, levers, tier1, manifest_ids, once=()):
+    levers = scn.expand(levers, float(reg[RET['mean']].central))          # 480c: X4 and X5 set the window, the fund's return and the lag
     mp = levers['pack_mappings']
     ids = dict.fromkeys([*tier1, *RET.values(), *SHAPE, *RUN])
     miss = [i for i in ids if i not in reg or reg[i].central is None]
@@ -159,11 +163,19 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
                regime=wf.regime(levers),
                rsize=wf.return_size_setting(levers),
                runit=wf.unit_setting(levers),
+               scen=scn.setting(levers),
                scope=incidence_scope(levers),
+               shift=scn.shift_setting(levers),
                thr=ths.setting(levers),
                window=wn.setting(levers),
                years=horizon(levers),
                )
+
+
+def _history(pack):
+    """480c: (years, real returns, GDP-per-head growth) of the pack's usable years, as fractions."""
+    years, real = rt.real_series(pack)
+    return years, real / 100.0, rv.gdp_growth(pack, years)
 
 
 def incidence_method(levers):
@@ -348,7 +360,7 @@ def _controlled(ctx, theta, spec, g, gdp_g, full, tweak, s):
             r2, rpend = (rp['policy']['rate_level'], np.zeros_like(rp['policy']['rate_level'])) if pol else ths.control_levels(rp['runway'], rp['started'], cr, ths.rate_start(cr))
             used = np.full_like(r2, ths.rate_start(cr)) if kr is None else kr
             mv = (r2 != used).any(axis=0)
-            out.update(rate_k=used, rate_next=r2, rate_pending=rpend, passes=n, rate_unsettled=mv, started=rp['started'])
+            out.update(mu=lad[used], rate_k=used, rate_next=r2, rate_pending=rpend, passes=n, rate_unsettled=mv, started=rp['started'])
             moved, kr = moved | mv, r2
         out['unsettled'] = moved
         object.__setattr__(raw, 'thr', out)
@@ -367,6 +379,9 @@ def _tap_declare(ctx, base, lam):
 def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None):
     """One schedule (`spec`) on the paths g (T, P): the core modules run once, kept raw, under the arm `ctx.arm`. `full` takes the receipts from revenue.run_lines (the same numbers, a test); `tweak` maps the base."""
     g, gdp_g = np.asarray(g, float), np.asarray(gdp_g, float)
+    if ctx.scen and ctx.scen['block'] and not isinstance(ctx.arm, str) and fsw.gdp_paths(ctx.arm) != 'off':
+        raise RunnerError('path_resampling draws the GDP growth with the return: it cannot run beside the arm\'s gdp_paths')
+    g, gdp_g = scn.paths(ctx.scen, lambda: _history(ctx.pack), g, gdp_g)                       # 480c: resampled history and the named stresses (None: nothing)
     g, gdp_g, gh = ef.apply(ctx.eff, g, gdp_g)                      # 311c: effect levers (None: nothing); gh the households' own return, the fund and the state's ledger keep g
     T, P = g.shape                                                            # 295c: the run's years are the rows of g (the module's T is the default horizon)
     b = (tweak or (lambda x: x))(shaped(ctx, theta, spec['ratio']))
@@ -374,14 +389,15 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None):
     lam, ar = {**env_of(ctx, theta).lam, **sw.phase_kw(ctx.arm), **({'threshold_path': thr} if thr else {})}, ab.build(ctx.arm, ctx, theta, b, g, gdp_g)
     if thr and thr.get('mu') is not None and ar.name == 'legacy':
         raise RunnerError('rate_control needs the household arm: the legacy arm walks the years without the council')
+    make = scn.hook(ctx.scen, ar.make)
     c, tap = ar.c, (bd.Tap(b, gdp_g, len(b.labels), P, **{**{k: lam[k] for k in ('n_phase', 'index') if k in lam}, **_tap_declare(ctx, b, lam)}) if ar.name != 'legacy' else None)    # 152c: the household arm walks the years once: the ledger's walk (revenue.run_lines) feeds the burden's line flows
-    fl = None if tap else bd.line_flows(b, rate, gh, gdp_g, c, hook=ar.make(), **lam)
+    fl = None if tap else bd.line_flows(b, rate, gh, gdp_g, c, hook=make(), **lam)
     if ctx.declare and not tap:
         raise RunnerError('declaration needs the household arm')
     if ctx.window and tap is None:
         raise RunnerError('assessment_window needs the household arm: the legacy arm takes its receipts from line_flows')
     if tap or full or ctx.promise:
-        run, fl = rv.run_lines(b, rate, gh, gdp_g, c, hook=ar.make(), tap=tap, declare=ctx.declare, window=ctx.window, **lam, **({'claim_phi': ctx.promise['fall']} if ctx.promise else {})), (tap.flows() if tap else fl)    # (the right side reads the tap after the walk)
+        run, fl = rv.run_lines(b, rate, gh, gdp_g, c, hook=make(), tap=tap, declare=ctx.declare, window=ctx.window, **lam, **({'claim_phi': ctx.promise['fall']} if ctx.promise else {})), (tap.flows() if tap else fl)    # (the right side reads the tap after the walk)
     else:
         net, z = np.einsum('tnp,n->tp', fl['net'], fl['wt']) * fl['adults_k'], np.zeros((T, P))
         run = dict(tax=net, refund=z, death_tax=z, heir=z, death_B=z, death_D=z, payers=z, entries=z, exits=z, fall_through=z, gdp_index=np.cumprod(1.0 + gdp_g, axis=0), adults_k=fl['adults_k'])
@@ -416,6 +432,8 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None):
     hi = {'transition': np.where(ok, fill, T), 'short': fill + h, 'long': T * one}
     inc = bd.incidence(patched(ctx, theta), names, ctx.mp['parts'], ctx.mp['payer_taxes'], ctx.inc)
     lab, scale = fsw.stated(ar.label, eta), 1.0
+    if ctx.scen:
+        lab = {**lab, 'history': dict(path_resampling=ctx.scen['block'] or 'off', stress_scenario=ctx.scen['stress'] or 'off', note='a scenario, not a forecast')}
     if ctx.declare:
         lab = {**lab, 'declaration': dc.label(ctx.declare)}
     if ctx.scope == 'nine':                                                   # 354c (N1): one factor so that the nine's pounds equal the household tax bill; stated in the run record
@@ -560,7 +578,7 @@ def level1(ctx, specs, rng, n=N1, chunk=CHUNK, theta=None, workers=1, cap=None):
         rec = {} if cap is not None else None
         with U.capping(rec):
             g, sp, key = gs[j[0]], specs[j[1]], (j[0],); gd = np.full(g.shape, ctx.gdp_g)
-            if not (one_path_ok(getattr(ctx, 'arm', None)) and not getattr(ctx, 'fund', None)): return evaluate(ctx, th, sp, g, gd, seq=seq, key=key), rec    # a fund switch reads the market paths (216c)ec
+            if not (one_path_ok(getattr(ctx, 'arm', None)) and not getattr(ctx, 'fund', None) and not getattr(ctx, 'scen', None)): return evaluate(ctx, th, sp, g, gd, seq=seq, key=key), rec    # a fund switch reads the market paths (216c)ec
             rest = evaluate(ctx, th, sp, g[:, :1], gd[:, :1], seq=seq, key=key, only=tuple(m.NAME for m in GROUPS if m.NAME != 'support'))   # 193c: a scenario constant on every path, so one path
             return {**tile(rest, g.shape[1]), 'support': evaluate(ctx, th, sp, g, gd, seq=seq, key=key, only=('support',))['support']}, rec   # the return-path outputs (O7, OD1, OW2) keep the n paths
     outs = pmap(unit, jobs, workers)

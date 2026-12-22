@@ -19,3 +19,9 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 ## Entries
 
 (Triaged 2026-12-21: every earlier entry is fixed and in the archive; new entries go below.)
+
+### 2026-12-22 · 480c · code
+- Instruction: AGENTS.md Tests rule 1 ("the smoke entry of any lever you touched"); it gives no command.
+- Happened: an entry's `args` carry no `--size`; `run.py` then defaults to the full size and the command timed out.
+- Cost: about 10 minutes and two killed commands.
+- Suggest: say `run.py --size rough <args>` (the workflow adds its own size).

@@ -1,0 +1,16 @@
+{
+ "brief": "480c",
+ "name": "resampled history, mean block 3, with the X2 stress",
+ "args": [
+  "--lever",
+  "path_resampling=3",
+  "--lever",
+  "stress_scenario=X2-y5",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}
