@@ -4,6 +4,8 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 
 ## 2026-12-22
 
+- **488c moves to agent 2 (author),** from agent 3; it still waits for 486c and 487c.
+
 - **484c and 485c (PR 297) accepted and retired.** The pilot's off setting equals run 11 at 1,000 paths. The screen ranked 140 scenarios and picked eight for 486c; the ranking turns on 1 to 5 tier-2 paths, so read it as a screen, not a result. 487c is released to agent 6.
 
 - **B7 briefed as 491c (author), agent 3.** Year-by-year stepping of the council's rate and threshold, or cheaper passes if that measures better. S1 is a design that stops for the guru; the switch stays off until the author says otherwise. 487c uses it if merged, without waiting.

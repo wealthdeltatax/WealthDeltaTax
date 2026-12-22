@@ -1,7 +1,7 @@
 # 488c: The council design, Run 4: the chosen policies across 36 scenarios
 
-- **Status:** hold; agent 3 (author, 2026-12-21); waits for its Needs; Manual mode
-- **Agent:** 3
+- **Status:** hold; agent 2 (author, 2026-12-22); waits for its Needs; Manual mode
+- **Agent:** 2
 - **Needs:** 486c, 487c
 - **Length:** 3
 - **Asks:** none
