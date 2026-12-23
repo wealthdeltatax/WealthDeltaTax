@@ -612,3 +612,4 @@ Entry format, newest at the bottom:
 - Suggested lane: c
 - Status: open
 - 2026-12-23 (493c, agent 5): `waterfall_view`'s `R` (what leaves the fund for the budget, `model/model_v3/core/waterfall.py`) adds `cap_cut` and `repl_paid` but not `release_cut`, so the council's release may be missing from relief. Check before 488c reads any figure built on `R`.
+- 2026-12-23 (494c, agent 5): coverage may still count refunds twice. A refund paid from the long reserve is deducted from `T_net` (all of `ref`, `model/model_v3/core/waterfall.py`) and has already left L. Example: receipts 10, refunds 3 paid by L, S target 10: `T_net` is -3 while all 10 of the cash goes into S. Guru to rule before 488c reads coverage.

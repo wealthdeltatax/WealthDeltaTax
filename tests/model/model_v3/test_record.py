@@ -94,3 +94,5 @@ def test_the_councils_release_is_counted_where_it_fires():
     assert (f['release_cut'] > 0).any() and (f['D_full'] > 0).all()
     cols, _, _ = rc.read(dict(gdp=gdp, M1b=np.zeros((T, P)), fund=f, repl=hook.result()))
     assert cols['release_changes'].tolist() == (f['release_cut'] > 0).sum(axis=0).tolist() and cols['release_changes'].max() > 0
+    g = wf.waterfall_fund(np.array([[10.0]]), np.array([[3.0]]), np.zeros((1, 1)), cfg=dict(cap=False, s=15.0), A=np.ones((1, 1)), L0=10.0)
+    assert g['dL_S'].item() == pytest.approx(5.0) and g['T_net'].item() == pytest.approx(10.0 - 3.0 - 10.0)        # 494c: L's 5 into S is not taken from T
