@@ -81,3 +81,10 @@ def test_a_refused_run_walks_in_passes_and_says_so():
     ctx = dataclasses.replace(ctx, step=True, promise=dict(cover=0.1, k=3, fall=0.3))
     raw = R.core_run(ctx, ctx.centre, spec, g, gdp)
     assert raw.thr['stepping'].startswith('passes: promise_k') and raw.thr['passes'] > 1
+
+
+def test_a_study_rule_must_say_it_reads_row_by_row():
+    from model_v3.core import replacement as rpm
+    declared = type('Declared', (rpm.Replacement,), {'row_by_row': True})
+    assert stp.hook_refusal(rpm.Replacement) is None and stp.hook_refusal(declared) is None
+    assert 'Silent' in stp.hook_refusal(type('Silent', (declared,), {}))

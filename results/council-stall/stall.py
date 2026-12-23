@@ -64,10 +64,13 @@ def set_code(code, ctx):
 
 # ---- the council with the stall rules --------------------------------------------------------------------------------------------------------------------------------------------------------------
 class Stall(ct.Council):
+    row_by_row = True      # 491c: reads the walk's series a year at a time, so a stepped walk may fill them as the fund loop goes (core/stepping.py)
+
     def __init__(self, b, gdp, spec=None):
         super().__init__(b, gdp, spec)
         loc = sys._getframe(1).f_locals                                             # revenue() holds the household run and the year's receipts when it builds the hook; read for rows <= t only
         run, wdt = loc['run'], loc['wdt']
+        self._wbase, self._wdt = np.asarray(run['wbase'], float), np.asarray(wdt, float)
         self.R = np.asarray(run['wbase'], float) / self.gdp                          # payer wealth over GDP (237c's R)
         self.NET = np.asarray(wdt, float) / self.gdp                                 # receipts over GDP
         Tn, P = self.gdp.shape
@@ -104,6 +107,7 @@ class Stall(ct.Council):
             self.f5 = np.where(self.sig5, self.f5 / 2.0, np.minimum(1.0, self.f5 * 2.0))
 
     def demand(self, t):
+        self.R[t], self.NET[t] = self._wbase[t] / self.gdp[t], self._wdt[t] / self.gdp[t]
         self._detect(t)
         d, delta = super().demand(t)
         c = self.cfg

@@ -346,7 +346,7 @@ def _controlled(ctx, theta, spec, g, gdp_g, full, tweak, s):
     cr = ths.rate_control({**ctx.rate, **({'m_lo': pol['rate_floor']} if pol else {})}, top) if ctx.rate else None
     lad = ths.rate_ladder(cr) if cr else None
     k = kr = None
-    why = stp.refusal(ctx, ct) if ctx.step else None
+    why = stp.refusal(ctx, ct) or stp.hook_refusal(rv.rp.Replacement) if ctx.step else None
     step = stp.Stepper(ct, cr, bool(pol), *np.shape(g)) if ctx.step and not why else None
     for n in range(1, max(c['max_passes'] for c in (ct, cr) if c) + 1):
         thr = step.path() if step else {**(ct or {'path': 'fixed'}), **({'k': k} if ct else {}), **({'mu': lad[kr]} if cr and kr is not None else {})}

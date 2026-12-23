@@ -210,7 +210,7 @@ core/returns.py                260    220
 core/revenue.py                625    350
 core/scenarios.py              180     130
 core/schedule.py               170    120
-core/stepping.py                80    120
+core/stepping.py               100    120
 core/support.py                520    300
 core/threshold.py               250   120
 core/waterfall.py              375    200

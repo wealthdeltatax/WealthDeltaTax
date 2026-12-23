@@ -4,7 +4,6 @@ The engine does not set `ctx.step`, so this driver sets it where the walk-side l
 import argparse
 import dataclasses
 import json
-import os
 import resource
 import subprocess
 import sys
@@ -42,42 +41,6 @@ def flat(x, at, out):
             out[at] = a
 
 
-def probe(np):
-    """Diagnosis: what the fund loop is given and what the replacement rule decides each year; the last call of each year wins (the last pass)."""
-    from model_v3.core import replacement as rpm, waterfall as wf
-    dbg = dict(year={}, once={})
-    demand, fund = rpm.Replacement.demand, wf.waterfall_fund
-
-    def put(k, t, v):
-        dbg['year'].setdefault(k, {})[t] = np.array(v, copy=True)
-
-    def watched(self, t):
-        d, delta = demand(self, t)
-        for k, v in dict(D=d, Delta=delta, phi=self.phi, top=self.top, base=self.seen[0], step=self.seen[1], f=getattr(self.ctl, 'f', 0)).items():
-            put(k, t, v)
-        return d, delta
-
-    def given(rec, ref, r, gdp=None, cfg=None, *a, **k):
-        cfg = dict(cfg or {})
-        dbg['once']['cfg_keys'] = ','.join(sorted(str(x) for x in cfg if x != 'feed'))
-        feed, last = cfg.get('feed'), {}
-        if feed:
-            def watched_feed(t, rec_, ref_):
-                feed(t, rec_, ref_)
-                put('rec', t, rec_[t]), put('ref', t, ref_[t])
-            cfg['feed'] = watched_feed
-        else:
-            for t in range(len(rec)):
-                put('rec', t, rec[t]), put('ref', t, np.maximum(ref[t], 0.0))
-        dbg['once']['r'] = np.array(r, copy=True)
-        out = fund(rec, ref, r, gdp, cfg, *a, **k)
-        dbg['once']['lA'] = np.array(out['L_target'], copy=True)
-        return out
-    rpm.Replacement.demand, wf.waterfall_fund = watched, given
-    wf.TRACE = dbg['trace'] = {}
-    return dbg
-
-
 def one(name, mode, out, arrays, paths):
     sys.path.insert(0, 'results/484c-pilot')
     import engine as E
@@ -108,7 +71,6 @@ def one(name, mode, out, arrays, paths):
             k.update(make=seen['make'], drive=lambda run, advance: [advance(t, None, None) for t in range(len(g))])
             return lines(base, rate, g, *a, **k)
         scenarios.hook, revenue.run_lines = keep, forced
-    dbg = probe(np) if os.environ.get('PROBE') else None
     base, change = CELLS[name]
     job = E.jobs_of([dict(next(c for c in PILOT.cells() if c['cell'] == base), **change)])[0]
     _, row, series, err = E.work((0, job))
@@ -121,10 +83,6 @@ def one(name, mode, out, arrays, paths):
     got = {}
     flat({k: v for k, v in vars(raw).items() if k != 'thr'}, 'raw', got)
     flat(thr, 'thr', got)
-    if dbg is not None:
-        flat({k: np.stack([v[t] for t in sorted(v)]) for k, v in dbg['year'].items()}, 'dbg', got)
-        flat(dbg['once'], 'dbg', got)
-        flat({k: np.stack([v[t] for t in sorted(v)]) for k, v in dbg['trace'].items()}, 'loop', got)
     np.savez(Path(arrays) / f'{name}-{mode}.npz', **got)
     info = dict(cell=name, mode=mode, paths=row['paths'], seconds=row['seconds'], block_seconds=row['block_seconds'], peak_gb=peak, passes=passes, stepping=how,
                 unsettled=int(row['unsettled_paths']), row={k: v for k, v in row.items() if k not in COST}, series=series)
@@ -162,10 +120,9 @@ def diagnose(a):
                     diffs.append((-1, k, f'{x.dtype}{x.shape} against {y.dtype}{y.shape}'))
                 elif not np.array_equal(x, y, equal_nan=x.dtype.kind in 'fc'):
                     year, paths = first_year(x, y, 300)
-                    here = '' if year < 1 else f', paths at that year {first_year(np.take(x, [year - 1], axis=x.shape.index(300)), np.take(y, [year - 1], axis=y.shape.index(300)), 1)[1]}'
-                    diffs.append((year, k, f'first year {year}, paths {paths}{here}, shape {x.shape}'))
+                    diffs.append((year, k, f'first year {year}, paths {paths}, shape {x.shape}'))
             only = sorted(set(base.files) ^ set(other.files))
-            text += [f'passes against {mode}: {len(diffs)} arrays differ; in one run only: {only}; loop arrays compared: {sorted(k for k in base.files if k.startswith(("loop.", "dbg.")))}'] + [f'- {k}: {t}' for _, k, t in sorted((d for d in diffs if d[0] != 0), key=lambda d: (d[0], d[1].startswith('raw'), d[1]))] + ['']
+            text += [f'passes against {mode}: {len(diffs)} arrays differ; in one run only: {only}'] + [f'- {k}: {t}' for _, k, t in sorted(diffs)[:80]] + ['']
     (out / 'tables.md').write_text('\n'.join(text) + '\n')
     print('\n'.join(text), flush=True)
 
@@ -201,15 +158,12 @@ def main():
     ap.add_argument('--arrays', default='')
     ap.add_argument('--only', default='')
     ap.add_argument('--diagnose', default='')
-    ap.add_argument('--probe', action='store_true')
     ap.add_argument('--paths', type=int, default=0)
     ap.add_argument('--workers', type=int, default=1)
     ap.add_argument('--out', default='out')
     a = ap.parse_args()
     if a.cell:
         return one(a.cell, a.mode, a.out, a.arrays, a.paths)
-    if a.probe:
-        os.environ['PROBE'] = '1'
     if a.diagnose:
         return diagnose(a)
     out, bad, done = Path(a.out), [], {}

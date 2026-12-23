@@ -79,6 +79,7 @@ SIDE = {'council': (COUNCIL, 1, LEVY),
 
 class Scenario(st.Stall):
     """The 256c stall council with the 266c order (`ro.Ordered`, one-at-a-time branch) and the 272c D5 detector (`detect.Detect`). No __init__: `Stall.__init__` reads its caller's frame."""
+    row_by_row = True      # 491c, as Stall
 
     def _open(self, phi):
         op = super()._open(phi)
@@ -100,13 +101,12 @@ class Scenario(st.Stall):
         d = self.cfg.get('det')
         if d is None:
             return super()._detect(t)
-        if '_gs' not in self.__dict__:                                  # five-year growth of R (three-year means), every year; each value reads rows up to its year only
-            g = np.full(self.R.shape, np.nan)
-            for u in range(7, self.R.shape[0]):
-                a, b = self.R[u - 2:u + 1].mean(axis=0), self.R[u - 7:u - 4].mean(axis=0)
-                ok = (a > 0) & (b > 0)
-                g[u] = np.where(ok, np.log(np.where(ok, a, 1.0) / np.where(ok, b, 1.0)) / 5, np.nan)
-            self._gs = g
+        if '_gs' not in self.__dict__:                                  # five-year growth of R (three-year means), each year's value set in that year (491c: R fills row by row)
+            self._gs = np.full(self.R.shape, np.nan)
+        if t >= 7:
+            a, b = self.R[t - 2:t + 1].mean(axis=0), self.R[t - 7:t - 4].mean(axis=0)
+            ok = (a > 0) & (b > 0)
+            self._gs[t] = np.where(ok, np.log(np.where(ok, a, 1.0) / np.where(ok, b, 1.0)) / 5, np.nan)
         win = self._gs[max(0, t - d['n'] + 1):t + 1]
         cnt = np.where(np.isnan(win), False, win < d['lo']).sum(axis=0)
         self.stall1 = self.sig5 = (cnt >= d['m']) & (t + 1 >= d['n'])

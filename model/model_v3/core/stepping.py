@@ -25,6 +25,16 @@ def setting(levers):
     return True if v == 'on' else None
 
 
+def hook_refusal(cls):
+    """A study's own replacement rule may read the walk's series before a stepped walk has filled them, and the level check cannot see it: each of its classes must say `row_by_row`."""
+    for c in cls.__mro__:
+        if c.__module__ == 'model_v3.core.replacement':
+            return None
+        if not c.__dict__.get('row_by_row'):
+            return f'passes: the replacement rule class {c.__name__} is not declared row_by_row'
+    return None
+
+
 def refusal(ctx, control):
     """Why the run of `ctx` under the threshold control `control` (or None) walks in passes, or None when it can be stepped: a label for the record."""
     arm = ctx.arm if isinstance(ctx.arm, str) else ctx.arm.get('arm')

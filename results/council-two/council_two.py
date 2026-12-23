@@ -77,6 +77,8 @@ def set_s(spct, ctx):
 
 # ---- the council hook ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 class Council(rp.Replacement):
+    row_by_row = True      # 491c: reads nothing of the walk's series (core/stepping.py)
+
     def __init__(self, b, gdp, spec=None):
         super().__init__(b, gdp, spec)
         Tn, P = self.gdp.shape
