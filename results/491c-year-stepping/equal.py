@@ -59,6 +59,18 @@ def one(name, mode, out, arrays, paths):
             lv['threshold_path']['years'] = None
         return lv
     runner._controlled, E.design_levers = stepped, with_ladder
+    if mode == 'lockstep':                                         # diagnosis: the passes, each walked in lockstep (no level stepped)
+        from model_v3.core import revenue, scenarios
+        seen, hook, lines = {}, scenarios.hook, revenue.run_lines
+
+        def keep(s, make):
+            seen['make'] = hook(s, make)
+            return seen['make']
+
+        def forced(base, rate, g, *a, **k):
+            k.update(make=seen['make'], drive=lambda run, advance: [advance(t, None, None) for t in range(len(g))])
+            return lines(base, rate, g, *a, **k)
+        scenarios.hook, revenue.run_lines = keep, forced
     base, change = CELLS[name]
     job = E.jobs_of([dict(next(c for c in PILOT.cells() if c['cell'] == base), **change)])[0]
     _, row, series, err = E.work((0, job))
@@ -75,6 +87,44 @@ def one(name, mode, out, arrays, paths):
     info = dict(cell=name, mode=mode, paths=row['paths'], seconds=row['seconds'], block_seconds=row['block_seconds'], peak_gb=peak, passes=passes, stepping=how,
                 unsettled=int(row['unsettled_paths']), row={k: v for k, v in row.items() if k not in COST}, series=series)
     (Path(out) / 'got.json').write_text(json.dumps(info, sort_keys=True))
+
+
+def first_year(x, y, T):
+    """(first year, 1-based, that differs on the axis of length T or 0 where none has it; paths that differ)."""
+    import numpy as np
+    d = x != y
+    if x.dtype.kind in 'fc':
+        d &= ~(np.isnan(x) & np.isnan(y))
+    t = next((i for i, n in enumerate(d.shape) if n == T), None)
+    year = 0 if t is None else int(np.argmax(d.any(axis=tuple(i for i in range(d.ndim) if i != t)))) + 1
+    return year, int(d.any(axis=tuple(range(d.ndim - 1))).sum()) if d.ndim else 1
+
+
+def diagnose(a):
+    """One cell three ways: the passes against the lockstep walk under passes, and against the stepped run; each differing array by the first year it differs."""
+    import numpy as np
+    out = Path(a.out)
+    text = []
+    with tempfile.TemporaryDirectory() as arrays:
+        for mode in ('passes', 'lockstep', 'stepped'):
+            d = out / f'{a.diagnose}-{mode}'
+            d.mkdir(parents=True, exist_ok=True)
+            subprocess.run([sys.executable, '-I', __file__, '--cell', a.diagnose, '--mode', mode, '--arrays', arrays, '--paths', str(a.paths), '--out', str(d)], check=True)
+        base = np.load(Path(arrays) / f'{a.diagnose}-passes.npz')
+        for mode in ('lockstep', 'stepped'):
+            other = np.load(Path(arrays) / f'{a.diagnose}-{mode}.npz')
+            diffs = []
+            for k in sorted(set(base.files) & set(other.files)):
+                x, y = base[k], other[k]
+                if x.shape != y.shape or x.dtype != y.dtype:
+                    diffs.append((-1, k, f'{x.dtype}{x.shape} against {y.dtype}{y.shape}'))
+                elif not np.array_equal(x, y, equal_nan=x.dtype.kind in 'fc'):
+                    year, paths = first_year(x, y, 300)
+                    diffs.append((year, k, f'first year {year}, paths {paths}, shape {x.shape}'))
+            only = sorted(set(base.files) ^ set(other.files))
+            text += [f'passes against {mode}: {len(diffs)} arrays differ; in one run only: {only}'] + [f'- {k}: {t}' for _, k, t in sorted(diffs)[:80]] + ['']
+    (out / 'tables.md').write_text('\n'.join(text) + '\n')
+    print('\n'.join(text), flush=True)
 
 
 def compare(name, arrays):
@@ -107,12 +157,15 @@ def main():
     ap.add_argument('--mode', default='')
     ap.add_argument('--arrays', default='')
     ap.add_argument('--only', default='')
+    ap.add_argument('--diagnose', default='')
     ap.add_argument('--paths', type=int, default=0)
     ap.add_argument('--workers', type=int, default=1)
     ap.add_argument('--out', default='out')
     a = ap.parse_args()
     if a.cell:
         return one(a.cell, a.mode, a.out, a.arrays, a.paths)
+    if a.diagnose:
+        return diagnose(a)
     out, bad, done = Path(a.out), [], {}
     head = ['| cell | passes | s passes | s stepped | stepped over pace | peak GB passes | peak GB stepped | unsettled paths | arrays (of them levels) | differences |', '|---|---|---|---|---|---|---|---|---|---|']
     lines, detail = [], []
@@ -141,6 +194,8 @@ def main():
                 keys = sorted(k for k in set(p['row']) | set(s['row']) if json.dumps(p['row'].get(k)) != json.dumps(s['row'].get(k)))
                 diff.append(f'rows or series differ (row keys: {keys})')
             ratio = f'{s["seconds"] / pace["seconds"]:.2f}' if pace else '-'
+            for f in Path(arrays).glob(f'{name}-*.npz'):
+                f.unlink()
             lines.append(f'| {name} | {p["passes"]} | {p["seconds"]} | {s["seconds"]} | {ratio} | {p["peak_gb"]} | {s["peak_gb"]} | {p["unsettled"]} | {n} ({lv}) | {len(diff)} |')
             detail += [f'- {name}: {d}' for d in diff]
             bad += [f'{name}: {len(diff)} differences'] if diff else []
