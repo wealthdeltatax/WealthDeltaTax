@@ -1,7 +1,7 @@
 # 488c: The council design, Run 4: the chosen policies across 36 scenarios
 
-- **Status:** hold; agent 5 (author, 2026-12-23); waits for its Needs; policies chosen (486c, author 2026-12-23); Manual mode
-- **Agent:** 5
+- **Status:** ready; agent 3 (author, 2026-12-23); starts when 495c is merged; policies chosen (486c); Manual mode
+- **Agent:** 3
 - **Needs:** 495c
 - **Length:** 3
 - **Asks:** none
@@ -17,6 +17,10 @@ Three: Fast with T2; Fast with T2 and the council's runway band at 40 to 80; Lig
 
 ## The short reserve (author, 2026-12-23)
 Run with `short_reserve_return` 1.46, flat (495c), unless the author rules otherwise after 495c's comparison.
+
+## Added 2026-12-23 (guru): from 495c, and for 475c
+- `results/484c-pilot/engine.py` does not pass `short_reserve_return` through: wrap it as `results/495c-short-reserve/run.py` does, and check each run's record shows the lever.
+- 475c (run 13, agent 5) differences behaviour against this run's baselines: wealth concentration (top 1 and 10 percent), effective rate by wealth percentile, realised over legislated receipts, the funding mix and the burden pair. Extract them, and take any that 475c adds before dispatch.
 
 ## The work
 Three policies on 36 scenarios, 3 seeds. Also the burden pair (wealth-tax and income-tax equivalent, income = change in net worth, decisions 2026-12-21), the beneficiary block, the funding mix (M1a+M1b+M1c-M1d = M1), the stability, payability and equity measures of 461c R5 to R11, the tolerant zone and the declaration haircut arm (478c) for the recommended policies only, and the tier and curve outputs of 480c.

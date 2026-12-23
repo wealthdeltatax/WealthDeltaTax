@@ -1,8 +1,8 @@
 # 475c: Run 13, behavioural responses and growth feedback: the design
 
-- **Status:** hold; author (2026-12-21: expected to need a run 13); a design brief first, no code
-- **Agent:** none
-- **Needs:** 488c
+- **Status:** ready; agent 5 (author, 2026-12-23); design only; start now, before 488c dispatches; mode as the session prompt names it
+- **Agent:** 5
+- **Needs:** ~488c
 - **Length:** 1
 - **Asks:** the author, for which responses to explore and the ranges
 - **Author/date:** K. Ogata with the guru, 2026-12-21
@@ -11,6 +11,10 @@
 
 ## Author's order of responses (2026-12-22)
 First tax avoidance and migration, then saving, then asset prices. The ranges are still to be given.
+
+## Released 2026-12-23 (author)
+- Run 12 (461c) below now means 488c. Report early which baselines 488c must extract, before it dispatches.
+- The author has given the order of responses but not the ranges: propose a range for each from the register and the notes, with its evidence, for the author to rule on.
 
 ## Goal
 Run 11 and run 12 are unreactive: the economy does not respond to the WDT (the "controlled zero-effects" baseline). Run 13 explores hypothetical responses and behaviours as labelled switches, never a default and never a forecast, each with a range where the evidence gives no single value. This brief designs it; no code.

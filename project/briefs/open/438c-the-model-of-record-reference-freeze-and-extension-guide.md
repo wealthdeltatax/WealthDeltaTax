@@ -65,3 +65,6 @@ The freeze waits for the council-design confirmation run (488c; run 12, 461c, wa
 
 ## Needs trimmed (author, 2026-12-21)
 417c and 451c are held and run in the author's own time; they are not Needs of this brief. 418c, 460r and 442c are retired. The audit findings (417c, 418c) and the rename (451c) are read if present; the freeze waits for 461c only.
+
+## To fold in at the rework (guru, 2026-12-23)
+`council_stepping` on by default (491c); coverage and release records (493c, 494c, 495c); `short_reserve_return` and the author's ruling on its default (495c); the Run 3 findings (487c); the confirmed policies (488c). References to 461c (run 12) mean 488c.
