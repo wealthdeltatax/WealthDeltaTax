@@ -267,10 +267,10 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "2", name: "Agent 2", note: "" },
     { id: "3", name: "Agent 3", note: "488c (The council design, Run 4)" },
     { id: "4", name: "Agent 4", note: "464c (The 3D explorer), then 489c" },
-    { id: "5", name: "Agent 5", note: "475c (Run 13, behavioural responses and growth f…)" },
+    { id: "5", name: "Agent 5", note: "496c (Run 13, behavioural responses)" },
     { id: "6", name: "Agent 6", note: "438c (The model of record), then 478c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
-    { id: "E", name: "You · decisions", note: "decisions for 457r, 475c" },
+    { id: "E", name: "You · decisions", note: "decisions for 457r" },
     { id: "G", name: "Held", note: "417c (The spirit of the WDT in the author's plai…), then 451c" }
   ];
   // lanes:end
@@ -282,10 +282,10 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "451c", lane: "G", at: 0, len: 2, st: "hold", t: "Rename the results folders so each starts with its brief number", needs: [], why: "The author navigates `results/` by brief number.", files: "" },
     { id: "457r", lane: "E", at: 0, len: 1, st: "ready", t: "Source confirmation, the remainder: the files only the author can supply", needs: [], why: "", files: "" },
     { id: "464c", lane: "4", at: 0, len: 3, st: "hold", t: "The 3D explorer: the extent of the WDT", needs: [], why: "An interactive 3D chart of the space the WDT works in: where the promise holds, where it fails, how far the design reaches.", files: "" },
-    { id: "475c", lane: "5", at: 0, len: 1, st: "ready", t: "Run 13, behavioural responses and growth feedback: the design", needs: [{ id: "488c", soft: true }], why: "Run 11 and run 12 are unreactive: the economy does not respond to the WDT (the \"controlled zero-effects\" baseline).", files: "" },
     { id: "478c", lane: "6", at: 0, len: 3, st: "hold", t: "The tolerant zone and the declaration revenue distortion, repinned to the model of record", needs: [{ id: "488c" }], why: "", files: "" },
     { id: "488c", lane: "3", at: 0, len: 3, st: "ready", t: "The council design, Run 4: the chosen policies across 36 scenarios", needs: [], why: "", files: "" },
-    { id: "489c", lane: "4", at: 0, len: 3, st: "hold", t: "The council design, Run 5: 10,000 paths on the worst scenarios", needs: [{ id: "488c" }], why: "", files: "" }
+    { id: "489c", lane: "4", at: 0, len: 3, st: "hold", t: "The council design, Run 5: 10,000 paths on the worst scenarios", needs: [{ id: "488c" }], why: "", files: "" },
+    { id: "496c", lane: "5", at: 0, len: 3, st: "ready", t: "Run 13, behavioural responses: build and run", needs: [{ id: "488c", soft: true }], why: "Show what each behavioural response would be worth to the recommended policies, both ways.", files: "model/model_v3/core/effects.py, the runner and levers.json f…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
@@ -415,8 +415,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     {"id": "skills", "t": "Re-upload the five role skills to your claude.ai account", "tag": "now", "when": "Before the next agent session that loads a role skill", "why": "The account copies of the role skills name guide paths that no longer exist (seen with `wdt-code` and `wdt-guru`). The repo copies are correct.", "steps": ["Upload the five `project/skills/*.skill` files (rebuilt 2026-12-05, brief 275c: stubs now 7 lines) to your claude.ai account, replacing the old copies"], "qs": []},
     {"id": "branches", "t": "Delete the old remote branches", "tag": "now", "when": "Housekeeping; the guru never deletes remote branches", "why": "Merged and abandoned `brief/*` branches clutter the repository. Only you delete remote branches.", "steps": ["`git fetch --prune origin`", "`git branch -r --merged origin/main` lists the merged ones", "Delete those on GitHub (Branches page) or `git push origin --delete <name>`; keep `inbox/openai` and any branch of a brief that is not yet merged"], "qs": []},
     {"id": "tag", "t": "Tag the legacy models", "tag": "later", "when": "Any time", "why": "Mark the last commit with the legacy models before the clean-up as `legacy-models-2026-11`.", "steps": ["`git tag legacy-models-2026-11 <commit>` then `git push origin legacy-models-2026-11`"], "qs": []},
-    {"id": "457r", "t": "457r: Source confirmation, the remainder", "tag": "decision", "when": "Needed for 457r", "why": "", "steps": [], "qs": ["the files in research/drop (list: WANTED.csv)"], "bar": "457r"},
-    {"id": "475c", "t": "475c: Run 13, behavioural responses and growth f…", "tag": "decision", "when": "Needed for 475c", "why": "Run 11 and run 12 are unreactive: the economy does not respond to the WDT (the \"controlled zero-effects\" baseline).", "steps": [], "qs": ["the author, for which responses to explore and the ranges"], "bar": "475c"}
+    {"id": "457r", "t": "457r: Source confirmation, the remainder", "tag": "decision", "when": "Needed for 457r", "why": "", "steps": [], "qs": ["the files in research/drop (list: WANTED.csv)"], "bar": "457r"}
   // todo:end
   ];
   var TODO_BY_ID = {}, TODO_BY_BAR = {};

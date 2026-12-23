@@ -2,6 +2,10 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-24
+
+- **475c ruled (author):** the proposed values stand; losses of base run flat and rate-dependent, both ways (his hypothesis: avoidance falls under the WDT, paying being cheaper); three policies for run 13 (guru's recommendation). 496c.
+
 ## 2026-12-23
 
 - **495c (PR 309) accepted (guru).** A safe 1.46% on S makes retirement 3 to 7 years later and the year-100 fund 4 to 19% smaller, with short paths nearly unchanged. Coverage now counts a refund once. One seed. The model's default is still the author's to rule.
