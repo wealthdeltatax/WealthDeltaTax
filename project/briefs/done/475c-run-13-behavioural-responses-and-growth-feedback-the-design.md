@@ -1,6 +1,6 @@
 # 475c: Run 13, behavioural responses and growth feedback: the design
 
-- **Status:** ready; agent 5 (author, 2026-12-23); design only; start now, before 488c dispatches; mode as the session prompt names it
+- **Status:** done; PR 310 merged and retired 2026-12-24
 - **Agent:** 5
 - **Needs:** ~488c
 - **Length:** 1
