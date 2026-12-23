@@ -1,0 +1,24 @@
+name: 491c year-stepping study (491c)
+run-name: ${{ inputs.by || 'code' }} 491c year-stepping study
+on:
+  push:
+    branches: ['code/491*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  # the tag is in the group name: an untagged push (the commit that records a run id) falls in another group and cannot replace a queued study run
+  group: study-491c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]') }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  study:
+    # A push starts the run only with [run] in the head commit message; a push without it starts nothing.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 491c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/491c-year-stepping/equal.py --workers {nproc} --out out
+      out_dir: out
+      artifact: 491c-year-stepping-equal
+      timeout: 350

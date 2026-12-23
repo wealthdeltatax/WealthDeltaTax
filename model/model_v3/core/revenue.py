@@ -260,13 +260,14 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
         hook.__dict__.update(last.__dict__)
 
 
-def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6, index='gdp_pc', routes=None, death_verify=False, hook=None, tap=None, batch=None, threshold_path=None, claim_phi=0.0, declare=None, window=None, **book_kw):
+def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6, index='gdp_pc', routes=None, death_verify=False, hook=None, tap=None, batch=None, threshold_path=None, claim_phi=0.0, declare=None, window=None, make=None, drive=None, **book_kw):
     """The kernel over every path and phase (`batch`, 200c: the phases walk as one book, a phase axis in the line axis, bit for bit the same; None: WDT_PHASE_BATCH=1 or 0, else on up to BATCH_PATHS paths); `tap` (152c, burden.Tap) is fed each flow and each year so the burden's line flows come from this walk. g and gdp_g are (T, P) real returns and GDP-per-head growth; c is the consumption share of
     wealth (read when `hook` is None; otherwise the hook of runner/arm.py carries the year, kernel.step_year); routes overrides the base's V0 by route (a dict of arrays). Returns billions-of-pounds flows (T, P): tax and refund (the year's
     assessments, split by sign per line; assessed is the tax assessed on gains before the routes settle it), death_tax (the assessments a death triggers: Route C verified, Route D auctioned), heir, death_B (a deferred balance
     settled), death_D, and the payer record: payers, entries, exits
     (thousands of adults), claim (313c, only with `claim_phi` > 0: the refund owed if every line fell by that share at the start of the year, kernel.refund_claim, billions), fall_through (refunds to those who left the base), wbase (start-of-year wealth of the lines taxed this year, those at or
-    above W_min after growth) and wtau (the same weighted by the marginal rate at the new wealth). `gdp_index` is GDP over its base-year value and `adults_k` the thousands of adults."""
+    above W_min after growth) and wtau (the same weighted by the marginal rate at the new wealth). `gdp_index` is GDP over its base-year value and `adults_k` the thousands of adults.
+    `drive` (491c, core/stepping.py): the phases walk in step, each with a hook of `make()`, and `drive(run, advance)` runs the fund, which calls `advance(t, threshold row, rate row)` for year t."""
     g, gdp_g = np.asarray(g, float), np.asarray(gdp_g, float)
     T, P = g.shape
     L = len(base.labels)
@@ -300,7 +301,9 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
     has_cv = (lam_C > 0.0 or death_verify) and 'C' in V0 and np.any(V0['C'] > 0.0)
     if batch is None:
         batch = {'1': True, '0': False}.get(os.environ.get('WDT_PHASE_BATCH'), P <= BATCH_PATHS)
-    for i in range(0 if batch else V):
+    batch = batch and drive is None
+
+    def phase(i, hook, agg=agg, cnt=cnt):                                                 # one death phase, a year a step (491c)
         ph = int(np.ceil((i % n_phase + 1) * G / n_phase))
         a0, al = (1.0, 1.0) if bl is None else (bl[0][i], bl[1][i])
         if bl:
@@ -389,6 +392,25 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
                 for k, v in hook.lien().items():
                     out['pl_' + k][tt] += agg(np.zeros(n) + v)
             prev = pay
+            yield
+
+    if drive is None:
+        for i in range(0 if batch else V):
+            for _ in phase(i, hook):
+                pass
+    else:
+        hooks = [make() for _ in range(V)]
+        gens, hook = [phase(i, h) for i, h in enumerate(hooks)], hooks[-1]               # the last phase's hook ends as the phase loop leaves the one hook
+
+        def advance(t, thr_row, mu_row):
+            if thr_row is not None:
+                ph_t[t] = thr_row
+            if mu_row is not None:
+                mm[t] = mu_row
+            for q in gens:
+                next(q)
+        ledger = {'ledger': dict(rc={k: out['rc_' + k] for k in _CLASSES}, rec={k: out['pl_' + k] for k in _REC}, rk={})} if hh else {}      # the arrays the walk fills
+        drive({**out, 'gdp_index': yy, 'adults_k': A, **ledger}, advance)
     if batch:
         _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, tap, has_cv, death_verify, book_kw, out, A, w, ph_t, claim_phi, mm, asset, bl, snap, once, window)
     led = dict(rc={k: out.pop('rc_' + k) for k in _CLASSES}, rec={k: out.pop('pl_' + k) for k in _REC}, rk=hook.class_paths(T, P)) if hh else None
@@ -501,16 +523,20 @@ def window_mean(x, gdp, lo, hi):
     return np.where(den > 0, (x * gdp * m).sum(axis=0) / np.where(den > 0, den, 1.0), np.nan)
 
 
-def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horizon=10, safe=None, safe_share=0.0, unfilled_after=90, design=None, waterfall=None, repl=None, eta=None, fl=None):
+def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horizon=10, safe=None, safe_share=0.0, unfilled_after=90, design=None, waterfall=None, repl=None, eta=None, fl=None, step=None):
     """All the lines of one run. `run` is run_lines' result, gdp0 the base-year GDP (billions), levy the corporate levy (percent of GDP, constant),
     rec the retired taxes' receipts (taxes()), g the (T, P) real returns, `design` the capped fund of fund_design.py (207c; None, the default, keeps `fund()`), `waterfall` the 213c waterfall fund (None keeps the above; a dict of settings, key `hook` 208c's interface), `repl` the replacement rule of replacement.py (208c; None keeps the M1e trigger; it needs `waterfall`; the keys of `replacement.check` and `bases`, the phase-two taxes' base receipts as {tax: percent of GDP}), E_pct reference expenditure over GDP (percent), c consumption. Percent of GDP unless
     named otherwise: M1a, M1b, M1c, M1d, M1 (= M1a + M1b + M1c - M1d), B1a to B1d, the fund (S, R, fill), P1, P3 to P7b, and the short and long windows."""
     T, P = g.shape
     gdp = run['gdp_index'] * gdp0
-    wdt = run['tax'] + run['refund'] + run['death_tax'] + run['heir'] + run['death_B'] + run['death_D']
     led = run.get('ledger')
-    if led is not None:
-        wdt = wdt - (led['rec']['new'] - led['rec']['xnew']) + led['rec']['settled']      # cash: the lien is not a receipt of the year, its settlement is (132c); the cap's excess (133c) was never in the value paid; all zero without a lien, so nothing moves
+
+    def cash(i):                                                                        # the year(s) i of the walk's receipts net of refunds (491c: a stepped walk fills them a year at a time)
+        x = run['tax'][i] + run['refund'][i] + run['death_tax'][i] + run['heir'][i] + run['death_B'][i] + run['death_D'][i]
+        if led is None:
+            return x
+        return x - (led['rec']['new'][i] - led['rec']['xnew'][i]) + led['rec']['settled'][i]      # cash: the lien is not a receipt of the year, its settlement is (132c); the cap's excess (133c) was never in the value paid; all zero without a lien, so nothing moves
+    wdt = cash(slice(None))
     lv = levy if isinstance(levy, dict) else dict(net=levy)                             # 284c: a number is the constant levy (I-D7a); a dict is core/levy.py's lines (credited), the fund gets the net
     lev = lv['net'] / 100.0 * gdp
     if led is not None:                                                                  # the public ledger (120c): the levy enters as cash, safe_share of it in the safe asset and the rest as net financial
@@ -537,6 +563,8 @@ def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horiz
     if rpl is not None:
         wcfg['hook'] = rpl
         wcfg.setdefault('cap', rpl.cap)                                                  # E0, E2, E3 hold the surplus in L: cap false
+    if step:
+        wcfg['feed'] = step.feed(rpl, wdt, cash, lev, run['refund'])                     # 491c: the fund pulls the walk year by year
     f = wf.waterfall_view(wf.waterfall_fund(wdt + lev - run['refund'], -run['refund'], g, gdp, wcfg, wcfg.pop('hook', None), safe, safe_share, unfilled_after, None)) if waterfall is not None else \
         fund(wdt + lev, E_pct / 100.0 * gdp, g, ms, ml, a_window, safe, safe_share, unfilled_after, led) if design is None else \
         fd.fund_view(fd.capped_fund(wdt + lev, g, design, -run['refund'], safe, safe_share, unfilled_after, led))      # 207c: the capped fund, off by default; the household ledger is refused there

@@ -35,6 +35,8 @@ def install(hr):
 
     def with_control(base):
         class ProCouncil(base):
+            row_by_row = True      # 491c: reads nothing of the walk's series (core/stepping.py)
+
             def demand(self, t):
                 if self.ctl is None:
                     return super().demand(t)
