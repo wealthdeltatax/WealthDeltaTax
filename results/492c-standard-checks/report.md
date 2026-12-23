@@ -1,6 +1,6 @@
 # 492c: making `standard-checks` faster
 
-No model change; `model-checks.yml` is unchanged. Trial 1 (each step alone): run 51292361002. Trial 2 (same-machine pairs and whole job shapes): run 51297256683. Both passed, three runs a setting. **The author chooses before anything changes on `main`.**
+No model change; `model-checks.yml` is unchanged. Trial 1 (each step alone): run 51292361002. Trial 2 (same-machine pairs and whole job shapes): run 51297256683. Both passed, three runs a setting. **Author's choice (2026-12-23): A, B, C and D, in one job; not E.** The change itself is not made in this brief.
 
 ## Recommendation
 

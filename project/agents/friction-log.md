@@ -33,6 +33,6 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Cost: a probe and a reading the author has not ruled on. Suggest: the brief names the council's runway band for them.
 
 ### 2026-12-23 · 492c · code
-- Instruction: AGENTS.md Modes, "How to wait": `.claude/settings.json` allows shell calls up to 60 minutes.
+- Instruction: AGENTS.md Modes, "How to wait": it said the repo settings allow shell calls up to 60 minutes (corrected on main by 239c5976).
 - Happened: a session opened outside the repo got "Command timed out after 10m 0s" on a 15-minute sleep.
 - Cost: one wasted call. Suggest: the guide's fallback (nine-minute chains) applies to such sessions.
