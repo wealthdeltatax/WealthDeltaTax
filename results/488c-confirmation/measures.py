@@ -171,6 +171,53 @@ def burden(fl):
     return row
 
 
+def baselines(r, run, fl, free, base_w, base_wt, gdp0, years):
+    """475c's baselines (results/475c-behaviour-design/design.md section 2). A1: wealth by band and in total, % of GDP, taxed and untaxed: start-of-year wealth over the year before's GDP (year 1: `gdp0`), revenue.follow's convention.
+    A2: per band, net WDT over wealth in life (the death part out), % a year, by year and as each path's mean over the windows. A3: gross payments and gross refunds, % of GDP, and the fund's net purchases, % of GDP:
+    the closing stock less the year before's stock with its return (positive: the fund buys); missing in year 1, which has no closing stock before it."""
+    net, death, w0, wt = fl['net'], fl['death'], fl['w0'], np.asarray(fl['wt'], float)
+    gdp, f = np.asarray(r['gdp'], float), r['fund']
+    T, N, P = net.shape
+    L = len(base_w)
+    band = np.array([str(b) if b else 'none' for b in fl['band']])
+    free_band = np.array([band[i] for i in range(L)])                                  # lines are block-major: the first block carries each line's band
+    grown = np.cumprod(np.concatenate([np.ones((1, L, P)), np.asarray(free, float)[:T - 1]]), axis=0) * np.asarray(base_w, float)[None, :, None]
+    before = np.vstack([np.full((1, P), float(gdp0)), gdp[:-1]])
+    names = sorted(set(band))
+    life = {b: np.zeros((T, P)) for b in names}
+    ser = {y: {} for y in years}
+    for t in range(T):
+        for b in names:
+            m = band == b
+            life[b][t] = 100.0 * div(wt[m] @ (net[t, m] - death[t, m]), wt[m] @ w0[t, m])
+        y = t + 1
+        if y in ser:
+            s = ser[y]
+            for b in names + ['total']:
+                m = np.ones(N, bool) if b == 'total' else band == b
+                mu = np.ones(L, bool) if b == 'total' else free_band == b
+                spread(s, f'wealth_pct_gdp_taxed_{b}', 100.0 * fl['adults_k'] * (wt[m] @ w0[t, m]) / before[t])
+                spread(s, f'wealth_pct_gdp_untaxed_{b}', 100.0 * fl['adults_k'] * (np.asarray(base_wt, float)[mu] @ grown[t, mu]) / before[t])
+            for b in names:
+                spread(s, f'eff_rate_inlife_pct_{b}', life[b][t])
+    row = {}
+    for lo, hi in WINDOWS:
+        if hi <= T:
+            for b in names:
+                v = life[b][lo - 1:hi]
+                ok = np.isfinite(v)
+                spread(row, f'eff_rate_inlife_pct_{b}_mean_y{lo}_{hi}', div(np.where(ok, v, 0.0).sum(axis=0), ok.sum(axis=0)))
+    stock, rr = np.asarray(f['stock'], float), np.asarray(f['rr'], float)
+    bought = np.full((T, P), np.nan)
+    bought[1:] = stock[1:] - stock[:-1] * (1.0 + rr[1:])
+    paid = sum(np.asarray(run[k], float) for k in ('tax', 'death_tax', 'heir', 'death_B', 'death_D') if k in run)
+    flows = dict(gross_payments=paid, gross_refunds=-np.asarray(run['refund'], float), fund_net_purchases=bought)
+    for y in years:
+        for k, v in flows.items():
+            spread(ser[y], f'{k}_pct_gdp', 100.0 * v[y - 1] / gdp[y - 1], (50, 90, 99))
+    return row, ser
+
+
 def assumptions(run, years):
     """R10a: the walk's own yearly totals, billions: tax assessed on gains, cash from assessments, refunds, the death and heir parts, and the lien balance. The ratio of realised to legislated receipts is the cash over the assessed: with no behaviour in the model it differs from 1 only by timing (liens) and settlement."""
     ser = {y: {} for y in years}
@@ -186,10 +233,10 @@ def assumptions(run, years):
     return row, ser
 
 
-def read(r, run, fl, g, free, base_w, base_wt, years):
+def read(r, run, fl, g, free, base_w, base_wt, gdp0, years):
     """All the measures of one walk: (row, {year: entries})."""
     row, ser = {}, {y: {} for y in years}
-    for got in (funding(r, years), stability(r, g, years), payers(fl, years), equity(fl, free, base_w, base_wt, years), assumptions(run, years)):
+    for got in (funding(r, years), stability(r, g, years), payers(fl, years), equity(fl, free, base_w, base_wt, years), baselines(r, run, fl, free, base_w, base_wt, gdp0, years), assumptions(run, years)):
         row.update(got[0])
         for y in years:
             ser[y].update(got[1][y])
@@ -203,6 +250,10 @@ def selftest():
     assert abs(float(top_share(W, [0.1, 0.9], 10)[0]) - 0.5) < 1e-12                  # 0.1 x 90 = 9 of 18
     assert abs(float(top_share(W, [0.1, 0.9], 1)[0]) - 0.05) < 1e-12
     assert longest(np.array([[1], [1], [0], [1]], bool))[0] == 2
+    a = baselines(dict(gdp=np.full((2, 1), 200.0), fund=dict(stock=np.array([[10.0], [13.0]]), rr=np.array([[0.0], [0.1]]))), dict(tax=np.full((2, 1), 4.0), refund=np.full((2, 1), -2.0)),
+                  dict(net=np.full((2, 1, 1), 3.0), death=np.full((2, 1, 1), 1.0), w0=np.full((2, 1, 1), 100.0), wt=np.array([1.0]), band=['D1'], adults_k=1.0), np.ones((2, 1, 1)), [100.0], [1.0], 100.0, [1, 2])[1]
+    assert abs(a[1]['wealth_pct_gdp_taxed_total_p50'] - 100.0) < 1e-9 and abs(a[2]['wealth_pct_gdp_untaxed_D1_p50'] - 50.0) < 1e-9
+    assert abs(a[2]['eff_rate_inlife_pct_D1_p50'] - 2.0) < 1e-9 and abs(a[2]['fund_net_purchases_pct_gdp_p50'] - 1.0) < 1e-9 and abs(a[2]['gross_refunds_pct_gdp_p50'] - 1.0) < 1e-9
     fl = dict(net=np.full((31, 1, 1), 1.0), death=np.zeros((31, 1, 1)), w0=np.arange(100.0, 131.0).reshape(31, 1, 1), wt=np.array([1.0]), labels=['D1'])
     b = burden(fl)
     assert abs(b['burden_wealth_deciles_pct_y1_30_p50'] - 100.0 * 30 / 114.5) < 1e-9

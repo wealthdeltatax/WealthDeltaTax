@@ -1,6 +1,6 @@
-"""488c: Run 4 of the council design, the confirmation (design.md 6.2 R4; brief 488c): three policies on 36 scenarios at three seeds of 1,000 paths, with the short reserve at a flat 1.46% real (495c). ANALYSIS ONLY.
+"""488c: Run 4 of the council design, the confirmation (design.md 6.2 R4; brief 488c): three policies on 37 scenarios at three seeds of 1,000 paths, with the short reserve at a flat 1.46% real (495c). ANALYSIS ONLY.
 Policies (author 2026-12-23): Fast with T2; Fast with T2, council runway band 40 to 80; Light-75 with T2. The cells are 486c's (its `policy_cell`, loaded); the block share is on.
-The 36 scenarios (design.md names the count, not the list: this brief's reading, from the screen results/485c-scenarios/ranked.csv) are `SCENARIOS` below.
+The 37 scenarios (design.md names a count of 36, not the list: this brief's reading, from the screen results/485c-scenarios/ranked.csv) are `SCENARIOS` below.
   NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/488c-confirmation/run.py --groups 48 --group K --workers 1 --fresh --out out      (--plan: counts and hours; --paths, --horizon, --only: smoke)"""
 import importlib.util
 import sys
@@ -39,7 +39,7 @@ def scenarios():
         for sit in 'ab':
             for r in (3.5, 4.74, 5.5):
                 s[f'res{b}-{sit}-r{r:g}'] = scen(sit, ret=None if r == E.MEAN else r, res=b)
-    for sit in 'ab':                                                                # 11 stresses: X2 to X5 in a and b, X1 in a
+    for sit in 'ab':                                                                # stresses: X2 to X5 in a and b, X1 in a
         s[f'X2-y30-{sit}'] = scen(sit, stress='X2-y30')
         s[f'X3-{sit}'] = scen(sit, stress='X3')
         s[f'X4-1929-y30-{sit}'] = scen(sit, stress='X4-1929-y30')
@@ -50,7 +50,7 @@ def scenarios():
 
 
 SCENARIOS = scenarios()
-assert len(SCENARIOS) == 36, len(SCENARIOS)
+assert len(SCENARIOS) == 37, len(SCENARIOS)                                        # one over design.md's 36 (guru, brief 488c, 2026-12-24)
 
 
 def cells():
@@ -93,7 +93,7 @@ def measures(row, ser):
     free = rn.env_of(ctx, got['th2']).arm(base).make().free(raw.g)                  # the untaxed path: the household arm's hook with T = 0 (a stress on class gains, X3, is not on it)
     fl = dict(raw.fl, labels=[str(base.labels[i % len(base.labels)]) for i in range(len(raw.fl['band']))])
     years = [s['year'] for s in ser]
-    got_row, got_ser = M.read(raw.r, raw.run, fl, raw.g, np.asarray(free, float), base.wealth, base.weights, years)
+    got_row, got_ser = M.read(raw.r, raw.run, fl, raw.g, np.asarray(free, float), base.wealth, base.weights, ctx.gdp0, years)
     row.update(got_row)
     for s in ser:
         s.update(got_ser[s['year']])
