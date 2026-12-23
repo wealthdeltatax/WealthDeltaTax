@@ -1,6 +1,6 @@
 # 490g: The fund's stock and the combined-funding condition: a decision brief
 
-- **Status:** review; agent 4; ruled by the author, PR 302 waits for its checks (2026-12-23)
+- **Status:** done; PR 302 merged and retired 2026-12-23
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 1

@@ -4,6 +4,8 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 
 ## 2026-12-23
 
+- **492c (PRs 303, 304) and 490g (PR 302) accepted and retired.** `standard-checks` runs the model tests, smoke entries and other suites four at a time (8 min 22 s on a full run), and a rightly skipped tripwire counts as proof. Three parallel jobs not taken.
+
 - **Agents (author).** 488c moves to agent 5 and 492c to agent 4; agent 2 is on a separate task.
 
 - **490g ruled: the fund (author).** S guarantees refunds; L tops up S if needed, then pays toward replaced taxes, directly and by its returns. Unlimited growth is not the goal, but may be required to meet the goals. Year 100 is the reference (arbitrary); size is a magnitude. No simple buffer rule releases money: what is above today's buffer may be needed later. A release rule, if ever, comes from established asset-liability practice. No size condition in 488c. Coverage and release records: 493c, before 488c.

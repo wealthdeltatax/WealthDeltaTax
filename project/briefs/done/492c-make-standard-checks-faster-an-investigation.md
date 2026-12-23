@@ -1,6 +1,6 @@
 # 492: Make standard-checks faster: an investigation
 
-- **Status:** underway; agent 4 (author, 2026-12-23); no model change; mode as the session prompt names it
+- **Status:** done; PRs 303 and 304 merged and retired 2026-12-23
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 1
