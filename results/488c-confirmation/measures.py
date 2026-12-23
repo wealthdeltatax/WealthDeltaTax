@@ -59,10 +59,16 @@ def longest(pos):
     return best
 
 
-def funding(r, years):
-    """R6 and R11: the funding mix M1a + M1b + M1c - M1d = M1, % of GDP, by year; the identity residual."""
+def funding(r, years, short):
+    """R6 and R11: the funding mix M1a + M1b + M1c - M1d = M1, % of GDP, by year; the identity residual.
+    The model's M1c (core/revenue.py:574) credits the whole fund with the long fund's return, but under 495c S earns `short` (% real, flat; core/waterfall.py:234). `s_gap` is the difference on the year before's S, % of GDP:
+    M1c and M1 less `s_gap` are what was paid out of what the fund did earn (M1c_own, M1_own). Missing in year 1 (no S before it)."""
     parts = {k: np.broadcast_to(np.asarray(r[k], float), np.asarray(r['gdp']).shape) for k in ('M1a', 'M1b', 'M1c', 'M1d', 'M1')}
     row = dict(identity_residual_max=float(np.max(np.abs(parts['M1a'] + parts['M1b'] + parts['M1c'] - parts['M1d'] - parts['M1']))))
+    gdp, f = np.asarray(r['gdp'], float), r['fund']
+    gap = np.full(gdp.shape, np.nan)
+    gap[1:] = 100.0 * np.asarray(f['S_short'], float)[:-1] * (np.asarray(f['rr'], float)[1:] - short / 100.0) / gdp[1:]
+    parts.update(s_gap=gap, M1c_own=parts['M1c'] - gap, M1_own=parts['M1'] - gap)
     ser = {y: {} for y in years}
     for y in years:
         for k, v in parts.items():
@@ -70,7 +76,7 @@ def funding(r, years):
     for lo, hi in WINDOWS:
         if hi <= parts['M1'].shape[0]:
             for k, v in parts.items():
-                spread(row, f'{k}_mean_y{lo}_{hi}', v[lo - 1:hi].mean(axis=0))
+                spread(row, f'{k}_mean_y{lo}_{hi}', v[max(lo, 2) - 1:hi].mean(axis=0))                      # year 2 on: the S gap has no year 1
     return row, ser
 
 
@@ -123,7 +129,7 @@ def payers(fl, years):
 
 
 def equity(fl, free, base_w, base_wt, years):
-    """R9: the effective rate (net WDT over start-of-year wealth, % a year) by wealth band; the top 1% and 10% share of wealth with and without the tax; the refund to those refunded in the year over their change in net worth and over their income."""
+    """R9: the effective rate (net WDT over start-of-year wealth, % a year) by wealth band; the top 1% and 10% share of wealth with and without the tax; the refund to those refunded in the year over the fall in their net worth (a refund follows a fall, so the change itself is negative) and over their income."""
     net, w0, wt = fl['net'], fl['w0'], np.asarray(fl['wt'], float)
     T, N, P = net.shape
     band = np.array([str(b) if b else 'none' for b in fl['band']])
@@ -143,7 +149,7 @@ def equity(fl, free, base_w, base_wt, years):
             back = np.maximum(-net[t], 0.0)
             income = np.asarray(fl['income'], float)[:, None] * fl['idx'][t][None, :]
             w = np.broadcast_to(wt[:, None], back.shape) * (back > 0)
-            for name, den in (('refund_over_net_worth_change_pct', chg), ('refund_over_income_pct', income)):
+            for name, den in (('refund_over_net_worth_fall_pct', -chg), ('refund_over_income_pct', income)):
                 for q, v in zip(QS, wpct(100.0 * div(back, den), w)):
                     s[f'{name}_p{q}'] = v
     return {}, ser
@@ -226,17 +232,23 @@ def assumptions(run, years):
     row = {}
     for k in keys:
         spread(row, f'sum_{k}_bn', tot[k])
-    spread(row, 'cash_over_assessed', div(sum(tot[k] for k in ('tax', 'death_tax', 'heir', 'death_B', 'death_D') if k in tot), tot['assessed']))
+    cash = sum(np.asarray(run[k], float) for k in ('tax', 'death_tax', 'heir', 'death_B', 'death_D') if k in run)
+    ass = np.asarray(run['assessed'], float)
+    spread(row, 'cash_over_assessed', div(cash.sum(axis=0), ass.sum(axis=0)))
+    for lo, hi in WINDOWS:                                                             # the last year holds the terminal settlement, so it is left out; billions grow, so a whole-run ratio is set by the late years
+        if hi <= cash.shape[0]:
+            sl = slice(lo - 1, min(hi, cash.shape[0] - 1))
+            spread(row, f'cash_over_assessed_y{lo}_{hi}', div(cash[sl].sum(axis=0), ass[sl].sum(axis=0)))
     for y in years:
         for k in keys:
             spread(ser[y], f'{k}_bn', np.asarray(run[k], float)[y - 1], (50,))
     return row, ser
 
 
-def read(r, run, fl, g, free, base_w, base_wt, gdp0, years):
+def read(r, run, fl, g, free, base_w, base_wt, gdp0, short, years):
     """All the measures of one walk: (row, {year: entries})."""
     row, ser = {}, {y: {} for y in years}
-    for got in (funding(r, years), stability(r, g, years), payers(fl, years), equity(fl, free, base_w, base_wt, years), baselines(r, run, fl, free, base_w, base_wt, gdp0, years), assumptions(run, years)):
+    for got in (funding(r, years, short), stability(r, g, years), payers(fl, years), equity(fl, free, base_w, base_wt, years), baselines(r, run, fl, free, base_w, base_wt, gdp0, years), assumptions(run, years)):
         row.update(got[0])
         for y in years:
             ser[y].update(got[1][y])
@@ -250,6 +262,9 @@ def selftest():
     assert abs(float(top_share(W, [0.1, 0.9], 10)[0]) - 0.5) < 1e-12                  # 0.1 x 90 = 9 of 18
     assert abs(float(top_share(W, [0.1, 0.9], 1)[0]) - 0.05) < 1e-12
     assert longest(np.array([[1], [1], [0], [1]], bool))[0] == 2
+    z = np.zeros((2, 1))
+    q = funding(dict(gdp=np.full((2, 1), 100.0), M1a=z, M1b=z, M1c=z, M1d=z, M1=z, fund=dict(S_short=np.full((2, 1), 10.0), rr=np.full((2, 1), 0.05))), [2], 1.0)[1]
+    assert abs(q[2]['s_gap_p50'] - 0.4) < 1e-12 and abs(q[2]['M1c_own_p50'] + 0.4) < 1e-12
     a = baselines(dict(gdp=np.full((2, 1), 200.0), fund=dict(stock=np.array([[10.0], [13.0]]), rr=np.array([[0.0], [0.1]]))), dict(tax=np.full((2, 1), 4.0), refund=np.full((2, 1), -2.0)),
                   dict(net=np.full((2, 1, 1), 3.0), death=np.full((2, 1, 1), 1.0), w0=np.full((2, 1, 1), 100.0), wt=np.array([1.0]), band=['D1'], adults_k=1.0), np.ones((2, 1, 1)), [100.0], [1.0], 100.0, [1, 2])[1]
     assert abs(a[1]['wealth_pct_gdp_taxed_total_p50'] - 100.0) < 1e-9 and abs(a[2]['wealth_pct_gdp_untaxed_D1_p50'] - 50.0) < 1e-9

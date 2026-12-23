@@ -93,7 +93,7 @@ def measures(row, ser):
     free = rn.env_of(ctx, got['th2']).arm(base).make().free(raw.g)                  # the untaxed path: the household arm's hook with T = 0 (a stress on class gains, X3, is not on it)
     fl = dict(raw.fl, labels=[str(base.labels[i % len(base.labels)]) for i in range(len(raw.fl['band']))])
     years = [s['year'] for s in ser]
-    got_row, got_ser = M.read(raw.r, raw.run, fl, raw.g, np.asarray(free, float), base.wealth, base.weights, ctx.gdp0, years)
+    got_row, got_ser = M.read(raw.r, raw.run, fl, raw.g, np.asarray(free, float), base.wealth, base.weights, ctx.gdp0, SHORT, years)
     row.update(got_row)
     for s in ser:
         s.update(got_ser[s['year']])
@@ -104,7 +104,7 @@ def meta(name):
     unit = 'bn' if name.endswith('_bn') or '_bn_' in name else '%' if ('pct' in name or 'share' in name or 'eff_rate' in name) else 'years' if 'years' in name else '-'
     if unit == '%' and 'pct_gdp' in name:
         unit = '% GDP'
-    if name.startswith(('M1a', 'M1b', 'M1c', 'M1d', 'M1_')):
+    if name.startswith(('M1a', 'M1b', 'M1c', 'M1d', 'M1_', 's_gap')):
         unit = '% GDP'
     if name.startswith('top'):
         unit = 'share'
