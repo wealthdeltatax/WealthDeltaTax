@@ -74,6 +74,7 @@ def probe(np):
         dbg['once']['lA'] = np.array(out['L_target'], copy=True)
         return out
     rpm.Replacement.demand, wf.waterfall_fund = watched, given
+    wf.TRACE = dbg['trace'] = {}
     return dbg
 
 
@@ -122,7 +123,8 @@ def one(name, mode, out, arrays, paths):
     flat(thr, 'thr', got)
     if dbg is not None:
         flat({k: np.stack([v[t] for t in sorted(v)]) for k, v in dbg['year'].items()}, 'dbg', got)
-        flat({k: v for k, v in dbg['once'].items()}, 'dbg', got)
+        flat(dbg['once'], 'dbg', got)
+        flat({k: np.stack([v[t] for t in sorted(v)]) for k, v in dbg['trace'].items()}, 'loop', got)
     np.savez(Path(arrays) / f'{name}-{mode}.npz', **got)
     info = dict(cell=name, mode=mode, paths=row['paths'], seconds=row['seconds'], block_seconds=row['block_seconds'], peak_gb=peak, passes=passes, stepping=how,
                 unsettled=int(row['unsettled_paths']), row={k: v for k, v in row.items() if k not in COST}, series=series)
@@ -160,9 +162,10 @@ def diagnose(a):
                     diffs.append((-1, k, f'{x.dtype}{x.shape} against {y.dtype}{y.shape}'))
                 elif not np.array_equal(x, y, equal_nan=x.dtype.kind in 'fc'):
                     year, paths = first_year(x, y, 300)
-                    diffs.append((year, k, f'first year {year}, paths {paths}, shape {x.shape}'))
+                    here = '' if year < 1 else f', paths at that year {first_year(np.take(x, [year - 1], axis=x.shape.index(300)), np.take(y, [year - 1], axis=y.shape.index(300)), 1)[1]}'
+                    diffs.append((year, k, f'first year {year}, paths {paths}{here}, shape {x.shape}'))
             only = sorted(set(base.files) ^ set(other.files))
-            text += [f'passes against {mode}: {len(diffs)} arrays differ; in one run only: {only}'] + [f'- {k}: {t}' for _, k, t in sorted(diffs, key=lambda d: (d[0], not d[1].startswith('dbg'), d[1]))[:60]] + ['']
+            text += [f'passes against {mode}: {len(diffs)} arrays differ; in one run only: {only}; loop arrays compared: {sorted(k for k in base.files if k.startswith(("loop.", "dbg.")))}'] + [f'- {k}: {t}' for _, k, t in sorted((d for d in diffs if d[0] != 0), key=lambda d: (d[0], d[1].startswith('raw'), d[1]))] + ['']
     (out / 'tables.md').write_text('\n'.join(text) + '\n')
     print('\n'.join(text), flush=True)
 

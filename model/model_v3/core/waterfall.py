@@ -146,6 +146,9 @@ def run_hooks(hooks, at, t, y):
             vars(y).update(h(t, y))
 
 
+TRACE = None
+
+
 def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_share=0.0, unfilled_after=90, led=None, swap56=False, A=None, S0=0.0, L0=0.0):
     """The waterfall fund, paths across (T, P). `rec` gross receipts into the fund (taxes and levy), `ref` gross refunds (positive), `r` the asset return (mixed with `safe` by `safe_share`),
     `gdp` (T, P) is kept for callers and no longer used (`o` is a share of assets, 219c); `A` a given reserve unit (T, P) in place of the option and `S0`, `L0` opening balances (both for tests and studies). Returns, per path and year: S, L, stock (closing), S_target, L_target, cap, A, refunds due / paid / unpaid, L draws (refunds, S, replacement, planned), costs paid / unpaid,
@@ -272,6 +275,9 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         if ax:
             ax.judge(t, hook)
         Lt = np.maximum(lA[t], n * (D + Delta))
+        if TRACE is not None:                                                             # temporary (491c diagnosis): removed with the fix
+            for k, v in dict(lA=lA[t], A=A[t], st=st[t], D=D, Delta=Delta, n=n, Lt=Lt, l=d['l'], lb=0.0 if lb is None else lb if isinstance(lb, float) else 1.0, ref=ref[t], rec=rec[t], S=S, L=L, c=c).items():
+                TRACE.setdefault(k, {})[t] = np.array(np.broadcast_to(v, (P,)), float)
 
         refused = 0.0
 
