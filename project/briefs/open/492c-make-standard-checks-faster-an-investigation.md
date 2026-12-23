@@ -1,7 +1,7 @@
 # 492: Make standard-checks faster: an investigation
 
-- **Status:** ready; agent 5 (author, 2026-12-23: commissioned); no model change; mode as the session prompt names it
-- **Agent:** 5
+- **Status:** underway; agent 4 (author, 2026-12-23); no model change; mode as the session prompt names it
+- **Agent:** 4
 - **Needs:** none
 - **Length:** 1
 - **Asks:** none
