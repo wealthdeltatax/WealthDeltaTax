@@ -25,6 +25,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 - 2026-12-22: 486c policy run 51052707731 (PR 297 branch, 48 jobs, about 114 runner-hours), started, not read.
 
 ## Recently done
+- 2026-12-23: 477r (T5d source read, OA-20261222-02) read and retired; the ledger ingest is in brief-suggestions.
 - 2026-12-22: 486c (PR 300) merged and retired; 490g released to agent 4.
 - 2026-12-22: 486c read (PR 300): Fast and Light-75, each with the T2 target, recommended. 487c and 488c now wait for 491c.
 - 2026-12-22: 484c and 485c (PR 297) merged and retired; 487c released to agent 6. 486c's run 51052707731 is still to be read.
