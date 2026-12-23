@@ -267,7 +267,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "2", name: "Agent 2", note: "" },
     { id: "3", name: "Agent 3", note: "" },
     { id: "4", name: "Agent 4", note: "464c (The 3D explorer), then 489c" },
-    { id: "5", name: "Agent 5", note: "494c (Coverage), then 488c" },
+    { id: "5", name: "Agent 5", note: "494c (Coverage), then 495c, 488c" },
     { id: "6", name: "Agent 6", note: "438c (The model of record), then 478c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "decisions for 457r, 475c" },
@@ -284,9 +284,10 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "464c", lane: "4", at: 0, len: 3, st: "hold", t: "The 3D explorer: the extent of the WDT", needs: [], why: "An interactive 3D chart of the space the WDT works in: where the promise holds, where it fails, how far the design reaches.", files: "" },
     { id: "475c", lane: "G", at: 0, len: 1, st: "hold", t: "Run 13, behavioural responses and growth feedback: the design", needs: [{ id: "488c" }], why: "Run 11 and run 12 are unreactive: the economy does not respond to the WDT (the \"controlled zero-effects\" baseline).", files: "" },
     { id: "478c", lane: "6", at: 0, len: 3, st: "hold", t: "The tolerant zone and the declaration revenue distortion, repinned to the model of record", needs: [{ id: "488c" }], why: "", files: "" },
-    { id: "488c", lane: "5", at: 0, len: 3, st: "hold", t: "The council design, Run 4: the chosen policies across 36 scenarios", needs: [{ id: "494c" }], why: "", files: "" },
+    { id: "488c", lane: "5", at: 0, len: 3, st: "hold", t: "The council design, Run 4: the chosen policies across 36 scenarios", needs: [{ id: "494c" }, { id: "495c" }], why: "", files: "" },
     { id: "489c", lane: "4", at: 0, len: 3, st: "hold", t: "The council design, Run 5: 10,000 paths on the worst scenarios", needs: [{ id: "488c" }], why: "", files: "" },
-    { id: "494c", lane: "5", at: 0, len: 1, st: "ready", t: "Coverage: the top-up of S from L is not taken from the year's receipts", needs: [], why: "Coverage counts a transfer between the two reserves once.", files: "model/model_v3/core/{waterfall,record}.py, tests/model/model…" }
+    { id: "494c", lane: "5", at: 0, len: 1, st: "ready", t: "Coverage: the top-up of S from L is not taken from the year's receipts", needs: [], why: "Coverage counts a transfer between the two reserves once.", files: "model/model_v3/core/{waterfall,record}.py, tests/model/model…" },
+    { id: "495c", lane: "5", at: 0, len: 2, st: "ready", t: "The short reserve earns the safe rate", needs: [{ id: "494c" }], why: "S pays refunds and must be liquid.", files: "model/model_v3/core/waterfall.py, the lever in levers.json a…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
