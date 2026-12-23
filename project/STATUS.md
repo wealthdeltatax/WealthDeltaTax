@@ -15,7 +15,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 4 | 490g (The fund's stock and the combined-funding…) | 464c, then 489c |
 | Agent 5 | 492c (Make standard-checks faster) |  |
 | Agent 6 | 487c (The council design, Run 3) | 438c, then 478c |
-| OpenAI agent (notes only) | 477r (Source confirmation, the remainder) |  |
+| OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
 Six agents only. Agents change skill with the brief. Modes: Manual (default) or Automated, named in the session prompt (`AGENTS.md`).
