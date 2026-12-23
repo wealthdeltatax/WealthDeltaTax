@@ -33,7 +33,7 @@ One run, so take at least three before quoting a figure.
 Any recommended shape keeps one check named `standard-checks` that passes only if every part passes (ops and `docs_only.py` read it by name, the latter from the run history), keeps the documents-only skip, and keeps runs on `main` uncancelled.
 
 ## Touches
-`results/492s-standard-checks/report.md`; a trial workflow `.github/workflows/492s-timing.yml` (name starting `492s`, run by push to the branch, deleted before the pull request). `model-checks.yml` is not changed in this brief.
+`results/492c-standard-checks/report.md`; a trial workflow `.github/workflows/492c-timing.yml` (name starting `492c`, run by push to the branch, deleted before the pull request). `model-checks.yml` is not changed in this brief.
 
 ## Stages and session budget
 - S1: measure and trial on Actions. Checkpoint: the branch with the trial runs' ids; check: the runs' timings.
@@ -46,4 +46,4 @@ Each option has a measured time (three runs, or say fewer) against today's, with
 Changing what is tested; the model; 491c's speed-up (it barely touches this job); paid runners.
 
 ## Implementation notes
-Progress and change reports: `project/progress/492s.md`.
+Progress and change reports: `project/progress/492c.md`.
