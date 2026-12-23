@@ -20,6 +20,12 @@ S pays refunds and must be liquid. Today it earns the same drawn return as L, ga
 3. With `safe_share` above 0 (the whole fund's safe mix) and the lever on, refuse the run.
 4. Anything else that reads the fund's return to value S (the running cost, the architecture hooks): list it, and say in the report what each does.
 
+## Added (author, 2026-12-23): coverage counts a refund once
+Refunds are paid from S, then L, and receipts refill S (`waterfall.py`, steps 1 and 4), so `T_net = rec - ref - dS - rep` takes a refund replaced in the same year twice. Guru error in the 493c design.
+- New: `T_net = rec - ref - max(dS - pS, 0) - rep`: of the cash put into S, only what exceeds the refunds paid from S that year is taken. Records only.
+- Test by hand: a refund paid from S and refilled in the year is taken once; a refill beyond it (after a loss, or a higher target) is still taken.
+- Do this as its own commit before the lever, so that the two changes can be checked apart. Update the docstrings in `waterfall.py` and `record.py`.
+
 ## Comparison
 The three 488c policies on W0-a, W0-b, W5 and X5, one seed, 1,000 paths: off, flat 1.46, floor 1.46. Report short paths, tier 2, median retirement year, unfinished, fund at year 100 and coverage.
 
@@ -30,7 +36,8 @@ The three 488c policies on W0-a, W0-b, W5 and X5, one seed, 1,000 paths: off, fl
 - S1: the lever and tests, push. S2: the comparison run, report, pull request.
 
 ## Acceptance criteria
-- Off: outputs byte-identical on the rough run.
+- Off: outputs byte-identical on the rough run, apart from the `cover_*` entries, which the refund fix moves.
+- The refund-once test passes, and coverage stays equal stepped and in passes.
 - A hand-computed case where the fund falls shows S unchanged in kind: it grows at the rate, L falls.
 - On equals in passes and with `council_stepping` on.
 - The comparison table, with each cell's record saying `stepped`.
