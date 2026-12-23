@@ -98,7 +98,22 @@ I did not turn the Danish elasticity (about 0.7) into a WDT figure: at marginal 
 
 `effect_debt_pct` (311c): -0.5, -0.25, +0.25, +0.5% of GDP a year into the fund (a saving) or out of it (a cost), phased in over 20 years. It is a scenario size, not tied to the fund's net worth: OA-20261212-02 warns that such a flow is an assumption, not a closure. Its 1.9 to 3.7 basis points per point of GDP of net worth is not UK and not causal for a fund. The mechanical route (`debt_paydown_share`, 410c) is a separate choice.
 
-### 3.6 No arm
+### 3.6 Taxes as a share of GDP
+
+**Ruled (author, 2026-12-23):** sweep how the tax share of GDP changes; the author expects it to fall as the WDT matures.
+
+**Lever that exists:** `effect_spend_elast`, `e` (321c): the replaced revenue the fund must pay grows as GDP to the power `e`, building in over 20 years. `e` = 1 is today (the share is fixed); below 1 the share falls; above 1 it rises.
+
+| `e` | 0.5 | 0.7 | 0.8 | 0.9 | 1 (control) | 1.1 | 1.25 |
+|---|---|---|---|---|---|---|---|
+| total spending at year 100, % of GDP | 18.2 | 24.1 | 27.8 | 32.0 | 36.8 | 42.4 | 52.4 |
+
+- The row is `model-specs/effects.md`'s reading in familiar units (GDP growth 1.57% a year, today 36.82%). The model applies `e` to the receipts of the taxes being replaced, not to all spending.
+- Below 1 is the author's hypothesis. Above 1 has its own case in the same spec (spending drifting up with ageing and automation, 308c).
+- **This is what lets growth help (3.4):** at `e` = 1 the bill grows with the economy; below 1 it grows more slowly.
+- Do not stack it with `effect_spend_share` (a level cut of the same revenue): that counts one saving twice.
+
+### 3.7 No arm
 
 - **Timing:** no evidence for a size. Report the lien balance.
 - **Council reaction:** no new mechanism (3.1).
@@ -110,14 +125,14 @@ Separate levers, each off by default with its own neutrality test and smoke file
 ## 5. Run 13: cells and cost
 
 - **Policies:** 488c's three. **Scenarios, from its 36:** central `W0-a-r4.74-l1` and `W0-b-r4.74-l1`; adverse `W0-a-r3.5-l3` and `X1-1929-y30-a`. 3 seeds, 1,000 paths, 300 years.
-- **Arms (41):** base change 18 (flat 9 with the control; rate-dependent 5; central with +7 and +17 arriving; migration plus and minus); saving 6; asset prices 5; growth 6; borrowing 4; combined 2 (all adverse central, all favourable).
-- **Two stages.** Stage 1: all 41 arms on the two central scenarios (738 cell-seeds). Stage 2: about 10 arms that move a result, on the two adverse scenarios (180 cell-seeds).
-- **Cost:** 918 cell-seeds. **56 runner-hours** at 488c's 220 s a cell, which is a guess not yet measured; **155** at 486c's measured 608 s (run 51052707731, before stepping). Without the Fast T2 band policy, two thirds of that.
+- **Arms (47):** base change 18 (flat 9 with the control; rate-dependent 5; central with +7 and +17 arriving; migration plus and minus); saving 6; asset prices 5; growth 6; borrowing 4; tax share 6 (`e` 0.5, 0.7, 0.8, 0.9, 1.1, 1.25); combined 2 (all adverse central, all favourable).
+- **Two stages.** Stage 1: all 47 arms on the two central scenarios (846 cell-seeds). Stage 2: about 10 arms that move a result, on the two adverse scenarios (180 cell-seeds).
+- **Cost:** 1,026 cell-seeds. **63 runner-hours** at 488c's 220 s a cell, which is a guess not yet measured; **173** at 486c's measured 608 s (run 51052707731, before stepping). Without the Fast T2 band policy, two thirds of that.
 - **Read-outs, paired with the control by seed and path:** receipts against control (realised over legislated), paths short, retired year, fund, wealth over GDP, top shares. For each response, the size at which a recommended policy stops holding, where the arms bracket it.
 
 ## 6. Order
 
-1. Arms on existing levers with a driver only: 29 of the 41.
+1. Arms on existing levers with a driver only: 35 of the 47.
 2. Model code: the rate-dependent losses and the growth start year; then the other 12 arms.
 
 The driver has to set `ctx.eff` and the return-size setting on the context, as 495c did for the short reserve; `results/484c-pilot/engine.py` passes neither. Whether these behave under stepping, and `effect_debt_pct` beside the levy top-up, is not checked.
@@ -127,6 +142,6 @@ The driver has to set `ctx.eff` and the return-size setting on the context, as 4
 **Ruled 2026-12-23:** every response is swept both ways; concealment is swept fully from 0% (3.1).
 
 Still open:
-1. **The values** in 3.1 to 3.5.
+1. **The values** in 3.1 to 3.6.
 2. **Rate-dependent losses** (proposed), or flat levels only (no model code, but no self-limiting loop).
 3. **Three policies, or two** (without the band variant).
