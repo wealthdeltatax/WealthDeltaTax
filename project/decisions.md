@@ -2,6 +2,10 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-23
+
+- **490g ruled: the fund (author).** S guarantees refunds; L tops up S if needed, then pays toward replaced taxes, directly and by its returns. Unlimited growth is not the goal, but may be required to meet the goals. Year 100 is the reference (arbitrary); size is a magnitude. No simple buffer rule releases money: what is above today's buffer may be needed later. A release rule, if ever, comes from established asset-liability practice. No size condition in 488c. Coverage and release records: 493c, before 488c.
+
 ## 2026-12-22
 
 - **Longer agent waits (author).** `.claude/settings.json` raises the shell's time limit to 60 minutes, so each wait in the 1, 5, 15, 30, 60 schedule is one call. The schedule is unchanged; untested in a session so far.

@@ -2,6 +2,15 @@
 
 Decision brief for the author. No runs, no model change. Model results under named scenarios, not forecasts.
 
+## Author's rulings (2026-12-23)
+
+1. **Two funds with different targets.** S guarantees refunds. L first tops up S if it falls short, then helps pay for tax replacement, directly and through its returns. Growing the fund without limit is not the goal, but meeting the goals might require it.
+2. **Year 100** is the reference, as an arbitrary date. The size is read as an order of magnitude (the comparison given: Norway's fund at about 30 years, roughly 500% of GDP).
+3. **Coverage and release are recorded before 488c** (brief 493c).
+4. **No simple buffer rule releases money.** Money above the buffer today, and its compounded returns, may be needed later. Deciding what is truly spare is a technical problem that practitioners have solved elsewhere; take it from established practice.
+
+These replace recommendation 4 and the questions in section 4 below. A large fund is not by itself a failure.
+
 ## Recommendation
 
 1. **Treat the fund as a flow to pay with.** The test of the design is that the combined-funding condition holds, not that the fund is large or small.

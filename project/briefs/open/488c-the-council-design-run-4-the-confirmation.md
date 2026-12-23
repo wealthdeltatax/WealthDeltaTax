@@ -2,7 +2,7 @@
 
 - **Status:** hold; agent 2 (author, 2026-12-22); waits for its Needs and for the author's choice of policies (486c); Manual mode
 - **Agent:** 2
-- **Needs:** 487c, 491c
+- **Needs:** 487c, 491c, 493c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-21
