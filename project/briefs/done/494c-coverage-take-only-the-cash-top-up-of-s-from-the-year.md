@@ -1,6 +1,6 @@
 # 494: Coverage: the top-up of S from L is not taken from the year's receipts
 
-- **Status:** ready; agent 5 (author, 2026-12-23); before 488c dispatches; mode as the session prompt names it
+- **Status:** done; PR 308 merged and retired 2026-12-23
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 1

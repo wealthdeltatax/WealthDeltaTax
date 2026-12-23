@@ -2,7 +2,7 @@
 
 - **Status:** ready; agent 5 (author, 2026-12-23); after 494c (both edit `waterfall.py`); before 488c dispatches; mode as the session prompt names it
 - **Agent:** 5
-- **Needs:** 494c
+- **Needs:** none
 - **Length:** 1
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-23

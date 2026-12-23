@@ -4,6 +4,8 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 
 ## 2026-12-23
 
+- **494c (PR 308) accepted (guru).** The top-up of S from L no longer counts against the year's T. Still open: whether refunds are counted twice in T.
+
 - **487c (PR 307) accepted (guru).** Add one, leave one out: the target does most of the work toward completion; release is what makes Fast fast and most of its shortfall; most of the expected interactions do not show. One seed, one b scenario.
 
 - **S is liquid (author): brief 495c lets it earn a safe rate.** Guru reading: a flat 1.46% real, used by 488c; the lower-of variant is compared only; the model's default is unchanged until the author rules.
