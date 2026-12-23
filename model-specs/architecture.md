@@ -204,7 +204,7 @@ core/kernel.py                 660    450
 core/levy.py                    190    160
 core/pack.py                   360    300
 core/pension_lien.py            80     95
-core/record.py                 120      70
+core/record.py                 150     100
 core/replacement.py            420    250
 core/returns.py                260    220
 core/revenue.py                625    350
@@ -213,7 +213,7 @@ core/schedule.py               170    120
 core/stepping.py               100    120
 core/support.py                520    300
 core/threshold.py               250   120
-core/waterfall.py              375    200
+core/waterfall.py              380    200
 core/window.py                  106    110
 interface.py                    50      0
 out/assemble.py                480    180
