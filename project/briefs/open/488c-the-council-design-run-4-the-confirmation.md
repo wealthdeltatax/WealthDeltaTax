@@ -1,8 +1,8 @@
 # 488c: The council design, Run 4: the chosen policies across 36 scenarios
 
-- **Status:** hold; agent 2 (author, 2026-12-22); waits for its Needs; Manual mode
-- **Agent:** 2
-- **Needs:** 486c, 487c
+- **Status:** hold; agent 5 (author, 2026-12-23); waits for its Needs and for the author's choice of policies (486c); Manual mode
+- **Agent:** 5
+- **Needs:** 487c, 491c, 493c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-21
@@ -20,6 +20,9 @@ The 36 include resampled history (blocks of 3 and 10 years) and a worst case in 
 
 ## Added 2026-12-22 (guru): from 478c S2b
 The tolerant zone and haircut arm carry the verification rate (0 to 20%) as a range: the honest-open upper bound depends on it (past 5 at 0%, about 1.5 at 20%). S2b found the council and x 30 leave the zone unchanged, so it need not be rerun for every policy unless the receipts move.
+
+## Added 2026-12-22 (author): use the speed-up
+Runs with 491c's stepping on; the 484c engine does not set `ctx.step`, so the driver must (`project/progress/491c.md`, Gotchas).
 
 ## Rules
 The run is split into **separate workflow jobs**: a matrix of cell groups, each job writes its own cells and prints its own sha256, a failed job is rerun alone, and the merge step only concatenates. Workflow named with the brief number first; results in `results/<NNN>c-<name>/`. Run `--plan` first and report the runner-hours against the design's estimate before the full run (author, 2026-12-21: a long run is fine, split it into more jobs). Mode: Manual.

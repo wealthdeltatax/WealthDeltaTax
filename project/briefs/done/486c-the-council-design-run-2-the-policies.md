@@ -1,6 +1,6 @@
 # 486c: The council design, Run 2: nine policies across eight scenarios
 
-- **Status:** underway; agent 4 (took over agent 5's chain); run 51052707731 started, not read; stops after its report for the author to choose
+- **Status:** done; PR 300 merged and retired 2026-12-22
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3

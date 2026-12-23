@@ -590,6 +590,13 @@ Entry format, newest at the bottom:
 
 - research (453r, 2026-12-19): `model-specs/parameter-provenance-ranking.csv` cannot hold register rows, because `build_parameter_provenance.py::ranking_md` fails on any row that is not a "not evidenced" lever row. The 453r ranking of the 72 mismatched register inputs is in `results/416r-source-check/mismatch-ranking-453r.csv`. Code could let the builder take a `kind` column and print the register rows in their own table.
 
+### I-T5d: low and high are two different measures
+- Found by: guru, 2026-12-22
+- Where: `data/input-register/inputs.json#I-T5d`
+- Problem: `low` 52.2 is the top 5,000 gainers' share in 2020; `high` 55 is the share of people with taxable income over £125,140 in 2024-25. They are not a range of one quantity. Split the row or drop one bound. 477r's note is in (OA-20261222-02, both figures spot-checked): ingest it into ledger rows REG-I-T5d-ST6 and -ST7 in the same brief.
+- Suggested lane: r
+- Status: open
+
 ### 479c design table: mean window length of three points
 - Found by: code / 483c, 2026-12-21
 - Where: `results/479c-council-design/design.md` section 3.1
@@ -597,3 +604,10 @@ Entry format, newest at the bottom:
 - Suggested lane: g
 - Status: open
 - (484c, agent 5) B7: step the council's rate and threshold levels year by year inside one walk, equal to today's fixed point. A walk-side cell costs 3 to 17 walks (`runner.py` `_controlled`); see `results/484c-pilot/report.md`.
+
+### The council's release is not recorded
+- Found by: guru / 490g, 2026-12-23
+- Where: `model/model_v3/core/record.py:90`
+- Problem: `release` counts `cap_cut` and `rebate` only; the council's release writes `release_cut` (`core/council_policy.py:169`), so `release_changes` reads 0 in every 486c cell. Fix before 488c dispatches, and add a test.
+- Suggested lane: c
+- Status: open

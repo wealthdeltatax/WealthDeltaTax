@@ -1,8 +1,8 @@
 # 487c: The council design, Run 3: add one, leave one out
 
-- **Status:** ready; agent 6 (author, 2026-12-22); PR 297 is on main; runs beside 486c; mode as the session prompt names it
+- **Status:** ready; agent 6 (author, 2026-12-22); write the driver and run --plan now; dispatch nothing long until 491c is on main; mode as the session prompt names it
 - **Agent:** 6
-- **Needs:** ~491c
+- **Needs:** 491c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-21
@@ -16,7 +16,7 @@ R3 of design.md section 6.2 and section 4.
 The six instruments (pace, rates both ways, threshold, levy, release, the target signal) added one at a time to the pace-only baseline and left one at a time out of the full stack, 12 arms, for Fast and Light-75, on the 8 scenarios, 1 seed. Reads the six expected interactions of design.md section 4 and counts actions and reversals. The step gate (431c) runs as one extra comparison arm.
 
 ## Added 2026-12-22 (guru)
-If 491c (year-by-year stepping) has merged, run with it on; do not wait for it.
+Replaced the same day (author): the full run waits for 491c and uses it. The 484c engine does not set `ctx.step`, so a driver built on it must (`project/progress/491c.md`, Gotchas); check that the run's record says it stepped.
 
 ## Added 2026-12-22 (guru): from 484c, 485c and the 486c driver
 - Reuse `results/484c-pilot/engine.py` and, for the eight scenarios and the centre settings, `results/486c-policies/run.py` (`SCEN`, `policy_cell`). The eight: W0-a-r4.74-l1, W0-b-r4.74-l1, W2, W5, W3 and W1 at a-r3.5-l3, X5-y30-a, X3-a.

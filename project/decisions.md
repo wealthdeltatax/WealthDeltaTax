@@ -2,7 +2,21 @@
 
 One entry per finished brief or settled question, at most 8 lines each. Newest first. Maintained by the guru.
 
+## 2026-12-23
+
+- **492c (PRs 303, 304) and 490g (PR 302) accepted and retired.** `standard-checks` runs the model tests, smoke entries and other suites four at a time (8 min 22 s on a full run), and a rightly skipped tripwire counts as proof. Three parallel jobs not taken.
+
+- **Agents (author).** 488c moves to agent 5 and 492c to agent 4; agent 2 is on a separate task.
+
+- **490g ruled: the fund (author).** S guarantees refunds; L tops up S if needed, then pays toward replaced taxes, directly and by its returns. Unlimited growth is not the goal, but may be required to meet the goals. Year 100 is the reference (arbitrary); size is a magnitude. No simple buffer rule releases money: what is above today's buffer may be needed later. A release rule, if ever, comes from established asset-liability practice. No size condition in 488c. Coverage and release records: 493c, before 488c.
+
 ## 2026-12-22
+
+- **Longer agent waits: tried and withdrawn (author).** A `.claude/settings.json` time limit had no effect in the author's sessions (a call was killed at 10 minutes, 2026-12-23), so the file is removed and waits are chains of nine-minute sleeps again.
+
+- **486c (PR 300) accepted and retired.** Fast with T2 and Light-75 with T2 recommended; the author has not yet chosen. The 40 to 80 runway band is one seed on four scenarios, so 488c confirms it before use.
+
+- **Long council runs wait for the speed-up (author).** 487c and 488c prepare now and dispatch after 491c is on main; if equality and peak memory pass, 491c turns stepping on by default. 490g moves to agent 4. 477r is split into two questions, one per measure and year.
 
 - **491c stepping approved if safe (author).** It may become the default, and 488c uses it, once equality passes on a runner and peak memory is not above today's. 490g goes to agent 5, still waiting for 486c.
 
