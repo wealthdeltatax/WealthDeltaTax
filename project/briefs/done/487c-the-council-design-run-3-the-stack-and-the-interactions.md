@@ -1,6 +1,6 @@
 # 487c: The council design, Run 3: add one, leave one out
 
-- **Status:** ready; agent 6 (author, 2026-12-23); 491c is on main: merge `main`, check on a small run that the cells record `stepped`, then dispatch; mode as the session prompt names it
+- **Status:** done; PR 307 merged and retired 2026-12-23
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 3

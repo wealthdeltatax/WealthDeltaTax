@@ -23,6 +23,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 ## Runs started (not waited for; author reads them)
 
 ## Recently done
+- 2026-12-23: 487c (PR 307) merged and retired; 488c waits only for 494c.
 - 2026-12-23: policies for 488c chosen (Fast T2, Fast T2 at the 40 to 80 band, Light-75 T2); 494c briefed (coverage top-up), agent 5.
 - 2026-12-23: 493c (PR 306) merged and retired: coverage and the council's release are recorded; 488c waits for 487c and the 486c choice.
 - 2026-12-23: 491c (PR 305) merged and retired: council levels are set in one walk by default, equal to the passes on seven cells; 487c can dispatch; 493c to agent 5.
