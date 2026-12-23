@@ -36,3 +36,8 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Instruction: AGENTS.md Modes, "How to wait": it said the repo settings allow shell calls up to 60 minutes (corrected on main by 239c5976).
 - Happened: a session opened outside the repo got "Command timed out after 10m 0s" on a 15-minute sleep.
 - Cost: one wasted call. Suggest: the guide's fallback (nine-minute chains) applies to such sessions.
+
+### 2026-12-23 · 487c · code
+- Instruction: none: missing (reading a study run's logs).
+- Happened: `gh run view <run> --log` on a 48-job run failed with "too many API requests" and left an empty file; the manifest step then crashed on it.
+- Cost: one broken read. Suggest: fetch per job (`gh run view --job <id> --log`), listing ids with `gh api .../runs/<id>/jobs?per_page=100`.
