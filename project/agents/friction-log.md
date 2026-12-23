@@ -31,3 +31,8 @@ The guru adds `- Status: open | fixed <commit> | dropped (reason)` when triaging
 - Instruction: brief 486c, "Added 2026-12-22": sweep the calendar's `r_low`, `r_high`, `slow`, `fast` as policy parameters.
 - Happened: under `council_policy` the calendar's `r_low` and `r_high` are never read (`runner.py`, `_controlled`); 484c's combined cells set them to no effect too.
 - Cost: a probe and a reading the author has not ruled on. Suggest: the brief names the council's runway band for them.
+
+### 2026-12-23 · 492c · code
+- Instruction: AGENTS.md Modes, "How to wait": `.claude/settings.json` allows shell calls up to 60 minutes.
+- Happened: a session opened outside the repo got "Command timed out after 10m 0s" on a 15-minute sleep.
+- Cost: one wasted call. Suggest: the guide's fallback (nine-minute chains) applies to such sessions.
