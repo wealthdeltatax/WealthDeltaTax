@@ -1,6 +1,6 @@
 # 493: Record fund coverage and the council's release
 
-- **Status:** ready; agent 5 (author, 2026-12-23); 491c is on main; before 488c dispatches; mode as the session prompt names it
+- **Status:** done; PR 306 merged and retired 2026-12-23
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 1

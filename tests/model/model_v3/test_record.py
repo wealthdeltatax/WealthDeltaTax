@@ -3,7 +3,9 @@ import numpy as np
 import pytest
 
 import conftest  # noqa: F401  (the path and the numerics)
-from model_v3.core import record as rc, waterfall as wf
+from model_v3.core import council_policy as cpo
+from model_v3.core import fund_gap as fg
+from model_v3.core import record as rc, replacement as rp, waterfall as wf
 
 
 def fund():
@@ -51,3 +53,44 @@ def test_changes_counts_sizes_and_reversals_only_in_live_years():
 def test_a_run_without_the_waterfall_is_refused():
     with pytest.raises(ValueError):
         rc.read(dict(gdp=np.ones((2, 1))))
+
+
+def test_coverage_by_hand_on_two_paths():
+    """100 years, GDP flat at 1000, running cost 0. Path 0 returns 5%: p 0.05. Path 1 returns 0: p is the floor 0.01. T 10, L 400, D 20: T + p L = 30 and 14, so path 0 is covered at 1.5 and path 1 is not, at 0.7.
+    The completed-plan D is 40: neither, 0.75 and 0.35. Year 30 of path 1 has D 0: covered, and left out of the ratio."""
+    T = 100
+    both = lambda a, b: np.tile([a, b], (T, 1)).astype(float)
+    D = both(20.0, 20.0)
+    D[29, 1] = 0.0
+    out = rc.coverage(dict(T_net=both(10, 10), rr=both(0.05, 0.0), o=0.0, L=both(400, 400), D=D, D_full=both(40, 40)), both(1000, 1000))
+    assert (out['cover_paths_pct_y100'], out['cover_ratio_p50_y100'], out['cover_d_zero_pct_y100']) == (50.0, pytest.approx(1.1), 0.0)
+    assert (out['cover_paths_pct_y30'], out['cover_ratio_p50_y30'], out['cover_d_zero_pct_y30']) == (100.0, pytest.approx(1.5), 50.0)
+    assert (out['cover_full_paths_pct_y100'], out['cover_full_ratio_p50_y100']) == (0.0, pytest.approx(0.55))
+    assert [out[f'cover_{n}_pct_gdp_p50_y100'] for n in ('t', 'pl')] == pytest.approx([1.0, 1.2]) and out['cover_d_pct_gdp_p50_y100'] == 2.0
+    assert np.isnan(out['cover_paths_pct_y200']) and set(out) == {n for n in rc.CELL if n.startswith('cover_')}
+
+
+def test_the_rate_reads_three_years_up_to_the_year_and_no_later_one():
+    gdp = 1000.0 * np.cumprod([[1.0], [1.02], [1.02], [1.02], [1.02], [1.02]], axis=0)
+    rr = np.array([[0.5], [0.05], [0.08], [0.11], [0.05], [0.9]])
+    p = rc.rate(rr, gdp, 100.0).ravel()                                                        # 100 basis points of cost
+    assert p[0] == rc.RG_MIN == fg.RG_MIN and p[1] == pytest.approx(0.02) and p[3] == pytest.approx((0.03 + 0.06 + 0.09) / 3 - 0.01)
+    assert p[4] == pytest.approx((0.06 + 0.09 + 0.03) / 3 - 0.01)                              # year 6's return is not read
+
+
+def test_t_is_receipts_less_refunds_less_the_top_up_of_s():
+    """S 0 with a target of 6 (s 6 x A 1): of the year's 10 received less the 3 refunded from L, S takes its 6, so T is 1."""
+    f = wf.waterfall_fund(np.array([[10.0]]), np.array([[3.0]]), np.zeros((1, 1)), cfg=dict(cap=False, s=6.0), A=np.ones((1, 1)), L0=10.0)
+    assert f['S'].item() == 6.0 and f['T_net'].item() == pytest.approx(10.0 - 3.0 - 6.0)
+
+
+def test_the_councils_release_is_counted_where_it_fires():
+    T, P = 60, 4
+    gdp = 1000.0 * np.cumprod(np.full((T, P), 1.015), axis=0)
+    g = np.random.default_rng(481)
+    spec = dict(n_one=3, x=0.05, council=dict(levels=5, r_low=10.0, r_high=30.0, lag=1), policy=cpo.setting(dict(council_policy=dict(), council_target=dict(m=1), fund_release=1.0)))
+    hook = rp.Replacement(dict(a=9.0, b=6.0, c=7.0), gdp, spec)
+    f = wf.waterfall_fund(0.08 * gdp * g.uniform(0.8, 1.2, (T, P)), 0.01 * gdp * g.uniform(0, 1, (T, P)), g.normal(0.05, 0.1, (T, P)), gdp, dict(cap=False, n=3), hook)
+    assert (f['release_cut'] > 0).any() and (f['D_full'] > 0).all()
+    cols, _, _ = rc.read(dict(gdp=gdp, M1b=np.zeros((T, P)), fund=f, repl=hook.result()))
+    assert cols['release_changes'].tolist() == (f['release_cut'] > 0).sum(axis=0).tolist() and cols['release_changes'].max() > 0

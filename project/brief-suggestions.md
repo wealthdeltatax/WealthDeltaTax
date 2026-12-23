@@ -611,3 +611,4 @@ Entry format, newest at the bottom:
 - Problem: `release` counts `cap_cut` and `rebate` only; the council's release writes `release_cut` (`core/council_policy.py:169`), so `release_changes` reads 0 in every 486c cell. Fix before 488c dispatches, and add a test.
 - Suggested lane: c
 - Status: open
+- 2026-12-23 (493c, agent 5): `waterfall_view`'s `R` (what leaves the fund for the budget, `model/model_v3/core/waterfall.py`) adds `cap_cut` and `repl_paid` but not `release_cut`, so the council's release may be missing from relief. Check before 488c reads any figure built on `R`.

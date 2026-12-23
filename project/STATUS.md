@@ -13,7 +13,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 2 | free |  |
 | Agent 3 | free |  |
 | Agent 4 | 464c (The 3D explorer) | 489c |
-| Agent 5 | 493c (Record fund coverage and the council's rel…) | 488c |
+| Agent 5 | 488c (The council design, Run 4) |  |
 | Agent 6 | 487c (The council design, Run 3) | 438c, then 478c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
@@ -23,6 +23,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 ## Runs started (not waited for; author reads them)
 
 ## Recently done
+- 2026-12-23: 493c (PR 306) merged and retired: coverage and the council's release are recorded; 488c waits for 487c and the 486c choice.
 - 2026-12-23: 491c (PR 305) merged and retired: council levels are set in one walk by default, equal to the passes on seven cells; 487c can dispatch; 493c to agent 5.
 - 2026-12-23: 490g (PR 302) ruled by the author (decisions.md); 493c (coverage and release records) briefed, 488c waits for it.
 - 2026-12-23: 477r (T5d source read, OA-20261222-02) read and retired; the ledger ingest is in brief-suggestions.
