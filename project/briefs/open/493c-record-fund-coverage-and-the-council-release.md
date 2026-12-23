@@ -1,8 +1,8 @@
 # 493: Record fund coverage and the council's release
 
-- **Status:** unassigned; before 488c dispatches (author, 2026-12-23)
+- **Status:** unassigned; after 491c merges (both edit `waterfall.py`, and the records must hold when stepped); before 488c dispatches (author, 2026-12-23)
 - **Agent:** none
-- **Needs:** ~491c
+- **Needs:** 491c
 - **Length:** 1
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-23
@@ -30,6 +30,7 @@
 ## Acceptance criteria
 - A test where the release fires reads `release_changes` above 0.
 - A hand-computed two-path case matches the coverage outputs.
+- The new records are equal with `council_stepping` on and off (a small council case).
 - Every output that existed before is byte-identical on the rough run.
 
 ## Checks to run
