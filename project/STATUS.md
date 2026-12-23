@@ -13,7 +13,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 2 | free |  |
 | Agent 3 | free |  |
 | Agent 4 | 464c (The 3D explorer) | 489c |
-| Agent 5 | 488c (The council design, Run 4) |  |
+| Agent 5 | 494c (Coverage) | 488c |
 | Agent 6 | 487c (The council design, Run 3) | 438c, then 478c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
