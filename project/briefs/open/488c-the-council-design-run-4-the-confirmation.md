@@ -1,8 +1,8 @@
 # 488c: The council design, Run 4: the chosen policies across 36 scenarios
 
-- **Status:** hold; agent 2 (author, 2026-12-22); waits for its Needs and for the author's choice of policies (486c); Manual mode
-- **Agent:** 2
-- **Needs:** 487c, 491c
+- **Status:** hold; agent 5 (author, 2026-12-23); waits for its Needs and for the author's choice of policies (486c); Manual mode
+- **Agent:** 5
+- **Needs:** 487c, 491c, 493c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-21

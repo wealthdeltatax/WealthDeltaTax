@@ -593,7 +593,7 @@ Entry format, newest at the bottom:
 ### I-T5d: low and high are two different measures
 - Found by: guru, 2026-12-22
 - Where: `data/input-register/inputs.json#I-T5d`
-- Problem: `low` 52.2 is the top 5,000 gainers' share in 2020; `high` 55 is the share of people with taxable income over £125,140 in 2024-25. They are not a range of one quantity. Split the row or drop one bound, after 477r's note.
+- Problem: `low` 52.2 is the top 5,000 gainers' share in 2020; `high` 55 is the share of people with taxable income over £125,140 in 2024-25. They are not a range of one quantity. Split the row or drop one bound. 477r's note is in (OA-20261222-02, both figures spot-checked): ingest it into ledger rows REG-I-T5d-ST6 and -ST7 in the same brief.
 - Suggested lane: r
 - Status: open
 

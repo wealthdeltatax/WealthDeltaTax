@@ -1,6 +1,6 @@
 # 477r: Source confirmation, the remainder: the fifth reader pass (T5d)
 
-- **Status:** ready; OpenAI (the author runs it with the reader when convenient)
+- **Status:** done; note OA-20261222-02 read, indexed and retired 2026-12-23
 - **Agent:** openai
 - **Needs:** none
 - **Length:** 1
