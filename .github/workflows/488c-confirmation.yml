@@ -1,0 +1,52 @@
+# 488c: Run 4 of the council design, the confirmation (results/488c-confirmation/). Written from project/github/study-caller.yml.template. A study run, not a check: a push starts it only with [r488-plan] (counts, hours and one timed cell) or [r488] (the full run) in the head commit message.
+name: 488c council confirmation
+run-name: ${{ inputs.by || 'code' }} 488c council confirmation
+on:
+  push:
+    branches: ['code/488*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+      mode: {description: 'plan (counts and one timed cell) or full', default: 'plan'}
+concurrency:
+  group: study-488c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[r488') }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  plan:
+    if: inputs.mode == 'plan' || contains(github.event.head_commit.message, '[r488-plan]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 488c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/488c-confirmation/run.py --plan --groups 48
+      out_dir: out
+      artifact: ${{ format('488c-plan-{0}', github.run_id) }}
+      timeout: 30
+  timed:
+    if: inputs.mode == 'plan' || contains(github.event.head_commit.message, '[r488-plan]')
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 488c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/488c-confirmation/run.py --groups 3 --group 0 --only fast-T2|res10-b-r3.5 --workers 1 --fresh --out out
+      out_dir: out
+      artifact: ${{ format('488c-timed-{0}', github.run_id) }}
+      timeout: 120
+      print: meta.json rows.csv series.csv
+      print_max_kb: 3000
+  cells:
+    if: inputs.mode == 'full' || contains(github.event.head_commit.message, '[r488]')
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 488c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/488c-confirmation/run.py --groups 48 --group ${{ matrix.group }} --workers 1 --fresh --out out
+      out_dir: out
+      artifact: ${{ format('488c-cells-{0}-{1}', matrix.group, github.run_id) }}
+      timeout: 355
+      print: meta.json manifest.json rows.csv series.csv
+      print_max_kb: 3000
