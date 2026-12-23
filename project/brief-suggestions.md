@@ -604,3 +604,10 @@ Entry format, newest at the bottom:
 - Suggested lane: g
 - Status: open
 - (484c, agent 5) B7: step the council's rate and threshold levels year by year inside one walk, equal to today's fixed point. A walk-side cell costs 3 to 17 walks (`runner.py` `_controlled`); see `results/484c-pilot/report.md`.
+
+### The council's release is not recorded
+- Found by: guru / 490g, 2026-12-23
+- Where: `model/model_v3/core/record.py:90`
+- Problem: `release` counts `cap_cut` and `rebate` only; the council's release writes `release_cut` (`core/council_policy.py:169`), so `release_changes` reads 0 in every 486c cell. Fix before 488c dispatches, and add a test.
+- Suggested lane: c
+- Status: open
