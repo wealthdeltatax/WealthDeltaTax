@@ -56,7 +56,7 @@ def same(a, b, at):
 @pytest.mark.parametrize('name', CELLS)
 def test_stepped_equals_passes(name):
     ctx, spec, g, gdp = built(CELLS[name])
-    assert ctx.step is None
+    assert ctx.step is True
     off, on = (R.core_run(dataclasses.replace(ctx, step=s), ctx.centre, spec, g, gdp) for s in (None, True))
     assert on.thr.pop('stepping') == stp.STEPPED and on.thr.pop('passes') == 1
     assert off.thr.pop('passes') > 1, 'the cell moves no level: it tests nothing'

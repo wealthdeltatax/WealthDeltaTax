@@ -51,7 +51,7 @@ def one(name, mode, out, arrays, paths):
     controlled, levers = runner._controlled, E.design_levers
 
     def stepped(ctx, *a, **k):
-        return controlled(dataclasses.replace(ctx, step=True) if mode == 'stepped' else ctx, *a, **k)
+        return controlled(dataclasses.replace(ctx, step=True if mode == 'stepped' else None), *a, **k)
 
     def with_ladder(c):
         lv = levers(c)
