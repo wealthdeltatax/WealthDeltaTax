@@ -1,8 +1,8 @@
 # 487c: The council design, Run 3: add one, leave one out
 
-- **Status:** ready; agent 6 (author, 2026-12-22); write the driver and run --plan now; dispatch nothing long until 491c is on main; mode as the session prompt names it
+- **Status:** ready; agent 6 (author, 2026-12-23); 491c is on main: merge `main`, check on a small run that the cells record `stepped`, then dispatch; mode as the session prompt names it
 - **Agent:** 6
-- **Needs:** 491c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-21

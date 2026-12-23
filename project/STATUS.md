@@ -21,10 +21,9 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 Six agents only. Agents change skill with the brief. Modes: Manual (default) or Automated, named in the session prompt (`AGENTS.md`).
 
 ## Runs started (not waited for; author reads them)
-- 2026-12-22: 491c equality and timing study 51160549639 (branch `code/491-year-stepping`), started, not read.
-- 2026-12-22: 486c policy run 51052707731 (PR 297 branch, 48 jobs, about 114 runner-hours), started, not read.
 
 ## Recently done
+- 2026-12-23: 491c (PR 305) merged and retired: council levels are set in one walk by default, equal to the passes on seven cells; 487c can dispatch; 493c to agent 5.
 - 2026-12-23: 490g (PR 302) ruled by the author (decisions.md); 493c (coverage and release records) briefed, 488c waits for it.
 - 2026-12-23: 477r (T5d source read, OA-20261222-02) read and retired; the ledger ingest is in brief-suggestions.
 - 2026-12-22: 486c (PR 300) merged and retired; 490g released to agent 4.

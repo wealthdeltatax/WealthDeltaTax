@@ -1,6 +1,6 @@
 # 491: Step the council's rate and threshold year by year in one walk
 
-- **Status:** underway; agent 3 (author, 2026-12-22); S3 run 51160549639 started, not read; mode as the session prompt names it
+- **Status:** done; PR 305 merged and retired 2026-12-23
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3

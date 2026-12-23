@@ -1,8 +1,8 @@
 # 493: Record fund coverage and the council's release
 
-- **Status:** unassigned; after 491c merges (both edit `waterfall.py`, and the records must hold when stepped); before 488c dispatches (author, 2026-12-23)
-- **Agent:** none
-- **Needs:** 491c
+- **Status:** ready; agent 5 (author, 2026-12-23); 491c is on main; before 488c dispatches; mode as the session prompt names it
+- **Agent:** 5
+- **Needs:** none
 - **Length:** 1
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-23
