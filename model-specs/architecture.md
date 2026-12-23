@@ -213,7 +213,7 @@ core/schedule.py               170    120
 core/stepping.py               100    120
 core/support.py                520    300
 core/threshold.py               250   120
-core/waterfall.py              380    200
+core/waterfall.py              385    235
 core/window.py                  106    110
 interface.py                    50      0
 out/assemble.py                480    180
@@ -225,7 +225,7 @@ rules and budget tests           0    200
 run.py                         240     80
 runner/arm.py                  350    330
 runner/flow_switches.py        200    150
-runner/fund_switches.py         125     78
+runner/fund_switches.py         140     78
 runner/groups.py                40     60
 runner/line_anchor.py          105    160
 runner/line_growth.py           70     80

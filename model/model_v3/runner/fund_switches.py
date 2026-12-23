@@ -53,6 +53,17 @@ def order(levers):   # 276c: the lever file's retirement order; None for 'parall
     return d or None
 
 
+def short_return(levers):   # 495c: the lever `short_reserve_return`: None for 'off'; a real rate in percent a year S earns flat, or {"floor": rate}, S earns the lower of the drawn return and the rate
+    v = levers.get('short_reserve_return', 'off')
+    if v == 'off':
+        return None
+    floor = isinstance(v, dict) and set(v) == {'floor'}
+    x = v['floor'] if floor else v
+    if isinstance(x, bool) or not isinstance(x, (int, float)) or not -20.0 <= x <= 20.0:
+        raise ValueError(f'short_reserve_return is off, a percent a year from -20 to 20, or {{"floor": percent}}: {v!r}')
+    return dict(rate=x / 100.0, floor=floor)
+
+
 def cost(levers):   # 304c: the lever file's running-cost rule; None for 'own', the rule's default, so such a run and its record are as before
     if levers.get('fund_cost', 'own') == 'own':
         return None
@@ -77,6 +88,8 @@ def kw(ctx):
     if f['mode'] == 'capped':
         if getattr(ctx, 'shift', None) is not None:
             raise ValueError('fund_return_shift needs the waterfall fund (--fund waterfall)')
+        if getattr(ctx, 'sret', None):
+            raise ValueError('short_reserve_return needs the waterfall fund (--fund waterfall)')
         return dict(design=design(ctx))
     w = {
         **design(ctx),                                                                    # one setting a line, sorted by key (407c): a lever adds its line at its own place
@@ -91,6 +104,7 @@ def kw(ctx):
         **({'reserve_gdp': ctx.runit} if getattr(ctx, 'runit', None) else {}),
         **({'return_shift': ctx.shift} if getattr(ctx, 'shift', None) is not None else {}),
         **({'return_size': {**ctx.rsize, **({'r0': val(ctx, 'I-D1a') / 100.0} if 'z' in ctx.rsize else {})}} if getattr(ctx, 'rsize', None) else {}),
+        **({'s_return': ctx.sret} if getattr(ctx, 'sret', None) else {}),
     }
     return dict(waterfall=w if f['replacement'] else {**w, 'cap': bool(val(ctx, 'I-D8n'))}, **(dict(repl=repl(ctx)) if f['replacement'] else {}))   # with the rule the extra-cut case sets `cap` (revenue.py)
 
@@ -108,6 +122,8 @@ def label(ctx, household):
     if f is None:
         return None
     out = dict(mode=f['mode'], replacement=f['replacement'], rows={k: v for k, v in f['rows'].items()}, central=False, running_cost_bp=val(ctx, 'I-D8m') if f['mode'] == 'waterfall' else None, **({'fund_cap': ctx.fcap} if getattr(ctx, 'fcap', None) else {}), **({'flow_cap': ctx.fflow} if getattr(ctx, 'fflow', None) else {}), **({'reserve_unit_gdp': ctx.runit} if getattr(ctx, 'runit', None) else {}), **({'l_bound': ctx.lbound} if getattr(ctx, 'lbound', None) else {}), **({'return_size': ctx.rsize} if getattr(ctx, 'rsize', None) else {}), **({'fund_return_shift': ctx.shift} if getattr(ctx, 'shift', None) is not None else {}))
+    if getattr(ctx, 'sret', None):
+        out['short_reserve_return'] = dict(ctx.sret)
     if f['mode'] == 'waterfall' and getattr(ctx, 'gov', None):
         out['fund_cost'] = dict(ctx.gov, rule='government')
     if f['replacement'] and ctx.order:

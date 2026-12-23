@@ -198,3 +198,19 @@ def test_government_grant_and_claim_304c():
     assert (at(half, 'gov_grant', 0), at(half, 'gov_claim', 0)) == pytest.approx((50.0, 50.0)) and yr(half, 'gov_claim') == 1             # half granted, the rest L could not meet is claimed
     assert (at(off, 'gov_grant', 0), at(off, 'gov_claim', 0)) == pytest.approx((0.0, 100.0)) and (off['gov_grant'] == 0).all()            # no cooperation: everything unmet is claimed
     assert wf.check(dict(o=1.0, gov=gov()))[2] == 1.0                                                                                       # check ignores the key
+
+
+def test_the_short_reserve_earns_its_own_rate_495c():
+    """S 6, L 10, no flows, S's target set to what S is expected to be, so any other return would move cash between S and L: in a fall of 50% S grows at 1.46% and L falls; under the floor S takes the loss and drops the gain; a shift of the fund's return leaves S alone."""
+    z = np.zeros((1, 1))
+
+    def one(r, s, **kw):
+        f = wf.waterfall_fund(z, z, np.full((1, 1), r), cfg=dict(cap=False, s=s, **kw), A=np.ones((1, 1)), S0=6.0, L0=10.0)
+        return f['S'].item(), f['L'].item()
+    flat, floor = dict(rate=0.0146, floor=False), dict(rate=0.0146, floor=True)
+    assert one(-0.5, 3.0) == pytest.approx((3.0, 5.0))
+    assert one(-0.5, 6.0876, s_return=flat) == pytest.approx((6.0876, 5.0))
+    assert one(-0.5, 3.0, s_return=floor) == pytest.approx((3.0, 5.0)) and one(0.5, 6.0876, s_return=floor) == pytest.approx((6.0876, 15.0))
+    assert one(0.0, 6.0, s_return=floor, return_shift=-0.1) == pytest.approx((6.0, 9.0))
+    with pytest.raises(ValueError, match='safe_share'):
+        wf.waterfall_fund(z, z, z, cfg=dict(s_return=flat), safe=z, safe_share=0.5)

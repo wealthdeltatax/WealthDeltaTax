@@ -103,6 +103,7 @@ def check(cfg):
     cfg.pop('flow_cap', None)                                                         # 396c: flow_rule.setting's dict, read by waterfall_fund
     cfg.pop('l_bound', None)                                                          # 349c: bound_setting's value, read by waterfall_fund
     cfg.pop('return_size', None)                                                      # 401c: return_size_setting's dict, read by waterfall_fund
+    cfg.pop('s_return', None)                                                        # 495c: fund_switches.short_return's dict, read by waterfall_fund
     cfg.pop('return_shift', None)                                                    # 480c: scenarios.shift_setting's fraction, read by waterfall_fund
     cfg.pop('reserve_gdp', None)                                                      # 320c: unit_setting's share, read by waterfall_fund
     cfg.pop('couple', None)                                                          # 411c: the coupled levy's arrays, read by waterfall_fund
@@ -163,6 +164,9 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     T, P = rec.shape
     ref = np.maximum(ref, 0.0)
     shift = (cfg or {}).get('return_shift')                                           # 480c: None (off) or a fraction added to the risky return, the fund's only
+    sret, drawn = (cfg or {}).get('s_return'), np.asarray(r, float)                  # 495c: None (S earns the fund's return) or dict(rate, floor); `drawn`: before the shift
+    if sret and safe_share > 0:
+        raise ValueError('short_reserve_return sets S apart: it cannot run with safe_share above 0 (the whole fund\'s safe mix)')
     r = fd.mix_return(r if shift is None else np.asarray(r, float) + shift, safe, safe_share)
     ug = (cfg or {}).get('reserve_gdp')                                               # 320c: None (A from the receipts) or the percent of GDP A is tied to
     if ug is not None and (A is not None or gdp is None):
@@ -227,7 +231,8 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         y.S, y.L, y.earned, y.saved = S, L, r[t], 0.0
         run_hooks(hooks, 'open', t, y)                                                    # 411c/412c the levy, 401c/413c the return, 410c the paydown: the opening fund retires debt, the interest saved is cash of the year
         earned, saved = y.earned, y.saved
-        S, L = S * (1.0 + earned), L * (1.0 + earned)                                     # the year's return revalues the opening balances: not cash, so a loss cannot make the year's cash negative
+        es = earned if not sret else np.minimum(drawn[t], sret['rate']) if sret['floor'] else sret['rate']   # 495c: S's own return; what moves the fund's does not move it
+        S, L = S * (1.0 + es), L * (1.0 + earned)                                         # the year's return revalues the opening balances: not cash, so a loss cannot make the year's cash negative
         S0t, L0t = S, L                                                                   # the running-cost base: assets at the start of the year, after the revaluation, before refunds
         GD = ax.interest(t, GD) if ax else GD
         refc, lost, gd = ref[t], np.zeros(P), np.zeros(P)                                 # 339c capped: the part of the year's claim (and of the deferred) payable this year

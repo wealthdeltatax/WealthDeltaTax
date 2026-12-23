@@ -23,6 +23,8 @@ CELLS = dict(
     priority=dict(rate_control=RATE, threshold_path=CALENDAR, council_policy=dict(policy='fast'), council_target=dict(form='T1')),
     light=dict(rate_control=RATE, threshold_path=CALENDAR, council_policy=dict(policy='light'), council_target=dict(form='T1')),
     topup=dict(rate_control=RATE, council_policy=dict(policy='fast'), council_target=dict(form='T1'), corporate_levy='tranche', levy_top_up={}),
+    safe=dict(rate_control=RATE, threshold_path=CALENDAR, council_policy=dict(policy='fast'), council_target=dict(form='T1'), short_reserve_return=1.46),
+    floor=dict(rate_control=RATE, threshold_path=CALENDAR, short_reserve_return=dict(floor=1.46)),
 )
 
 
