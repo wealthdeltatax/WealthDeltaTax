@@ -267,7 +267,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "2", name: "Agent 2", note: "488c (The council design, Run 4)" },
     { id: "3", name: "Agent 3", note: "491c (Step the council's rate and threshold year…)" },
     { id: "4", name: "Agent 4", note: "490g (The fund's stock and the combined-funding…), then 464c, 489c" },
-    { id: "5", name: "Agent 5", note: "" },
+    { id: "5", name: "Agent 5", note: "492s (Make standard-checks faster)" },
     { id: "6", name: "Agent 6", note: "487c (The council design, Run 3), then 438c, 478c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "477r (Source confirmation, the remainder)" },
     { id: "E", name: "You · decisions", note: "decisions for 457r, 475c" },
@@ -289,7 +289,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "488c", lane: "2", at: 0, len: 3, st: "hold", t: "The council design, Run 4: the chosen policies across 36 scenarios", needs: [{ id: "487c" }, { id: "491c" }], why: "", files: "" },
     { id: "489c", lane: "4", at: 0, len: 3, st: "hold", t: "The council design, Run 5: 10,000 paths on the worst scenarios", needs: [{ id: "488c" }], why: "", files: "" },
     { id: "490g", lane: "4", at: 0, len: 1, st: "ready", t: "The fund's stock and the combined-funding condition: a decision brief", needs: [], why: "The author can rule on two things: what the fund is for once it can fund the replaced taxes (a stock to hold, or a flow to pay with), and whether a size condition belongs in the design.", files: "" },
-    { id: "491c", lane: "3", at: 0, len: 3, st: "under", t: "Step the council's rate and threshold year by year in one walk", needs: [], why: "A walk-side cell (rate, threshold or levy under the council) costs about what a pace-only cell costs, with the same numbers.", files: "model/model_v3/runner/runner.py, runner/fund_switches.py, th…" }
+    { id: "491c", lane: "3", at: 0, len: 3, st: "under", t: "Step the council's rate and threshold year by year in one walk", needs: [], why: "A walk-side cell (rate, threshold or levy under the council) costs about what a pace-only cell costs, with the same numbers.", files: "model/model_v3/runner/runner.py, runner/fund_switches.py, th…" },
+    { id: "492s", lane: "5", at: 0, len: 2, st: "ready", t: "Make standard-checks faster: an investigation", needs: [], why: "`standard-checks` is the run started most often, so time saved there adds up and agents wait less.", files: "results/492s-standard-checks/report.md; a trial workflow .gi…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
