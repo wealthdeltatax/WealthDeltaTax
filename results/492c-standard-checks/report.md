@@ -1,6 +1,24 @@
-# 492c: making `standard-checks` faster (draft: the second trial is not read)
+# 492c: making `standard-checks` faster
 
-Branch `code/492-standard-checks`. Trial 1: run 51292361002 (commit 'wip stage 1, trial timing workflow'), read. Trial 2: run 51297256683 (same machine pairs and whole job shapes), **started, not read**. The recommendation below is provisional until trial 2 is read.
+No model change; `model-checks.yml` is unchanged. Trial 1 (each step alone): run 51292361002. Trial 2 (same-machine pairs and whole job shapes): run 51297256683. Both passed, three runs a setting. **The author chooses before anything changes on `main`.**
+
+## Recommendation
+
+**A, B, C and D, in one job.** On the same CPU model the whole job fell from 1,401 to 676 s with A, B and C, running everything (one pair). Not E for now.
+
+| option | measured | adds runner minutes | what could go wrong | lines |
+|---|---|---|---|---|
+| A. model suite under `pytest-xdist -n 4` | 2.0 to 2.2x, three same-machine pairs: 584 to 262, 682 to 338, 507 to 228 s | none | a test that shares a file or times itself fails now and then (none in 18 parallel runs); interleaved log | about 2 (pin, flag) |
+| B. smoke 4 at a time | 1.9 to 2.1x, three same-machine pairs: 504 to 263, 506 to 263, 341 to 166 s | none | two entries writing outside their `--out` (outputs identical in every run) | about 10 |
+| C. other suites 4 at a time | saves 39 to 58 s, three same-machine pairs: 194 to 136, 197 to 140, 149 to 110 s | none | interleaved log | about 5 |
+| D. count a tripwire-skipped pass as proof | replay since 12-15: 26 runs, 305 runner-minutes (13 on `main`, 13 on pull requests) | none | rests on induction: the skip means no tripwire path changed since a proven run. A proof with byte-equality tests deselected already counts | about 3, plus a test |
+| E. three parallel jobs and a gate (with A, B, C) | 307, 421, 322 s from job run times; 470, 508, 330 s with the queue waits seen; against 676 to 685 s for one job | about 2 a run (mean 785 against 680 s) | see below | 60 or so (estimate): workflow, `docs_only.py`, its tests |
+
+D changes what gets skipped, so it needs the author's word. It drops no check on changed code. The replay is approximate: it also marks 10 runs that today's rule should already have skipped.
+
+**Why not E now.** It would take a full run from about 11 minutes to about 5 to 8, but every part and then the gate queue for a runner. In trial 2 two of the three smoke parts waited about 3 minutes, and a study matrix can hold all the runners for hours. `docs_only.py` proves a commit from one job's step names (`PASS_STEPS`), so it would have to read three jobs. Worth another look if 11 minutes is still too slow after A to D.
+
+**Same tests and entries.** Every run of every setting gave the same 1,014 model tests (all passed), the same 679 other tests (678 passed, 1 skipped) and the same 75 smoke entries (all passed, identical output hashes). A, B, C and D keep the one check named `standard-checks`, the documents-only skip and uncancelled runs on `main`.
 
 ## Where the time goes
 
@@ -46,20 +64,18 @@ On the same CPU (7763): the model suite fell from about 970 to 517 s with `-n 4`
 
 `test_heads_only` (2 tests, 97 and 77 s), `test_legacy_digest` (87 and 58 s), `test_shared_walk` 50 s, `test_overrides` 39 s, `test_pool` 36 s. These seven are about 45% of the suite. All but `test_overrides` carry the `equality` marker on at least one test, so many runs already deselect some. The two digest tests could share one computation (about 3% of the suite; not trialled).
 
-## Options
+## Trial 2: whole jobs, everything run
 
-| option | saves | adds runner minutes | what could go wrong | lines |
-|---|---|---|---|---|
-| A. model suite under `pytest-xdist -n 4` | about half the model step (some 250 s at the median; estimate) | none | a test that shares a file or times itself fails now and then (none in 9 parallel runs); interleaved log | about 2 (pin, flag) |
-| B. smoke 2 at a time | about half the smoke step (some 130 s; estimate) | none | two entries writing outside their `--out` (outputs identical in the trial) | about 10 |
-| C. other suites 4 at a time | 0 to 70 s | none | interleaved log; small gain | about 5 |
-| D. count a tripwire-skipped pass as proof | in a replay since 12-15: 26 runs, 305 min (13 on `main`, 13 on pull requests) | none | it rests on induction: the skip means no tripwire path changed since a proven run. A proof with byte-equality tests deselected already counts | about 3, plus a test |
-| E. three parallel jobs and a gate | trial 2 | trial 2 | each job queues for a runner, so a running study matrix delays it more; `docs_only.py` reads one job's step names and must change | trial 2 |
+All 75 smoke entries, byte-equality tests and tripwire: the slowest kind of run, so these exceed the medians above.
 
-D changes what gets skipped, so it needs the author's word. It drops no check on changed code. The replay is approximate: it also marks 10 runs that today's rule should already have skipped.
+| shape | job seconds, three runs (CPU) |
+|---|---|
+| today's steps | 1,401 (8573C), 939 (9V45), 1,744 (7763) |
+| one job with A, B, C | 679 (9V74), 676 (8573C), 685 (9V74) |
+| split: model part | 266 (9V45), 410 (8573C), 311 (6975P) |
+| split: smoke part | 296 (7763), 299 (7763), 155 (6973P) |
+| split: other suites, rough run, documents, tripwire | 190 (8573C), 212 (7763), 213 (7763) |
+| split: gate | 4 (one gate for the three repeats) |
 
-## Provisional recommendation
+The E figures add about 11 s for the gate to the longest part of each repeat.
 
-A, B and D, in one job. Leave C unless trial 2 shows it is worth 5 lines. Choose E only if trial 2 shows a much larger gain than one job, because of the queue risk. By arithmetic on the medians, A and B would take the job from about 940 s to about 550 s; trial 2's `onejob` against `today` measures it.
-
-A and B keep the single check named `standard-checks`, the documents-only skip and uncancelled runs on `main`.
