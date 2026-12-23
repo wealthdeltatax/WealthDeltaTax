@@ -6,6 +6,7 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 
 - **487c (PR 307) accepted (guru).** Add one, leave one out: the target does most of the work toward completion; release is what makes Fast fast and most of its shortfall; most of the expected interactions do not show. One seed, one b scenario.
 
+- **S is liquid (author): brief 495c lets it earn a safe rate.** Guru reading: a flat 1.46% real, used by 488c; the lower-of variant is compared only; the model's default is unchanged until the author rules.
 - **486c ruled (author): 488c confirms Fast T2, Fast T2 with the 40 to 80 runway band, and Light-75 T2.**
 - **Coverage (author):** the top-up of S drawn from L does not count against the year's T; 494c, before 488c.
 - **493c (PR 306) merged and retired (author).** Records only. Open: whether the top-up of S drawn from L counts against the year's T (as built, it does, which lowers coverage).
