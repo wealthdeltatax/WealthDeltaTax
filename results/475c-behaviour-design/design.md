@@ -54,34 +54,54 @@ So two separate components, each a share of base at a 1% effective rate. The val
 
 This is where the self-limiting loop appears: erosion lowers receipts, the council raises the rate, `tau` rises, erosion rises. No new council rule is needed.
 
+**Every response below is swept both ways (author, 2026-12-23: positive sweeps for all; the author expects the WDT to bring economic growth, at least in the long term).** The positive arms test that expectation. The repo holds no evidence that sizes any of them, and evidence-led central values stay at zero or negative.
+
 ### 3.2 Second: saving and risk-taking
 
 The tax's own drag on wealth is already in the walk; the lever adds only the change in decisions.
 
-**Lever that exists:** `effect_base_pts` (311c), points a year on households' real return; the fund and GDP do not move. It applies to every line, not only payers.
+**Lever that exists:** `effect_base_pts` (311c), points a year on households' real return; the fund and GDP do not move. It applies to every line, not only payers. Extra saving is a rise in net worth, so the WDT taxes it: that is right here (unlike an arrival, 3.1).
 
-| arm | points a year | evidence |
-|---|---|---|
-| none (control) | 0 | |
-| low | -0.25 | judgement: the Swedish response (0.09 to 0.27) is mostly avoidance, already in 3.1 |
-| central | -0.5 | judgement |
-| stress | -0.9 | upper bound: Denmark's modelled 30% more wealth after 30 years without the tax, all of it read as behaviour (part is mechanical; Jakobsen and others 2020) |
+| points a year | evidence |
+|---|---|
+| -0.9 (stress) | upper bound: Denmark's modelled 30% more wealth after 30 years without the tax, all of it read as behaviour (part is mechanical; Jakobsen and others 2020) |
+| -0.5, -0.25 | judgement: the Swedish response (0.09 to 0.27) is mostly avoidance, already in 3.1 |
+| 0 | control |
+| +0.25, +0.5, +0.9 | mirrors of the loss side; hypothesis (refunds share the downside, so households take more risk or save more) |
 
-No study measures this for a tax on changes in wealth, so the arms are judgement anchored on an upper bound. I did not turn the Danish elasticity (about 0.7) into a WDT figure: at marginal rates of 40 to 90% of a gain that is far outside what it was fitted on.
+I did not turn the Danish elasticity (about 0.7) into a WDT figure: at marginal rates of 40 to 90% of a gain that is far outside what it was fitted on.
 
 ### 3.3 Third: asset prices
 
-- **The fund's purchases:** lever exists (`return_size_effect: share`, 413c). Proposed: base 81 x GDP (equity and bonds), base growth 2.5%, elasticity `z` 5 (mild), 1, 0.2 (strong end, from short-horizon US evidence; `model-specs/returns-method.md` 12). Off in the control. 413c found the answer turns on `z` more than on size.
-- **Payers' sales:** no lever, and no UK coefficient (OA-20261212-02). Proposed: report A3's flows against market value first; build a price response only if they are large. No range is offered.
+| side | arms | lever |
+|---|---|---|
+| the fund's size lowers the return it earns | base 81 x GDP (equity and bonds), base growth 2.5%, elasticity `z` 5 (mild), 1, 0.2 (strong end, short-horizon US evidence; `model-specs/returns-method.md` 12). 413c found the answer turns on `z` more than on size | `return_size_effect: share` (413c) |
+| higher returns for the fund and households | +0.25 and +0.75 points on the cell's return (4.74 to about 5.0 and 5.5) | the fund's mean return plus `effect_base_pts`; a driver only |
 
-### 3.4 Later or not at all
+- The second row is a plain return shift, not a price mechanism. The mechanism behind it would be that the fund's buying raises what holders already own (and the WDT taxes that gain); 413c does not count it and it would need model code.
+- **Payers' sales:** no lever and no UK coefficient (OA-20261212-02). Report A3's flows against market value first. No range is offered.
 
-| response | proposal |
+### 3.4 Growth
+
+**Lever that exists:** `effect_growth_pts` (311c): extra GDP growth, with a share of it (`effect_asset_pass`, default 0.5) showing in asset returns.
+
+| arm | lever |
 |---|---|
-| 4 sovereign yield | later. Central 0; 1.9 to 3.7 basis points per point of GDP of public net worth (OA-20261212-02, not UK, not causal for a fund). `debt_real_rate_pct` and `debt_stock_gdp_pct` are live but read only with `debt_paydown_share` above 0 (`core/effects.py:147-156`) |
-| 5 growth feedback | later, as exogenous paths only: `effect_growth_pts` -0.25 and +0.25. No evidence gives a rule from 2 to 4 to growth |
-| 6 timing | no arm: no evidence for a size. Report the lien balance |
-| 7 council reaction | no new mechanism (3.1) |
+| -0.25, +0.1, +0.25, +0.5 points a year, from year 1 | exists |
+| +0.25 with the pass at 1 | exists |
+| +0.25 starting at year 20 (the long-term reading) | **needs a small change** in `core/effects.py`: the lever has no start year |
+
+- **Growth is not a free gain in this model.** The replaced taxes are a fixed share of GDP, so faster growth raises the bill the fund must replace as fast as it raises the levy. The wealth tax gains only through the asset pass (`model-specs/effects.md`). The pass therefore matters as much as the growth rate.
+- No rule makes growth follow from 3.1 to 3.3: there is no evidence for one. The paths are set, not derived.
+
+### 3.5 Government borrowing cost
+
+`effect_debt_pct` (311c): -0.5, -0.25, +0.25, +0.5% of GDP a year into the fund (a saving) or out of it (a cost), phased in over 20 years. It is a scenario size, not tied to the fund's net worth: OA-20261212-02 warns that such a flow is an assumption, not a closure. Its 1.9 to 3.7 basis points per point of GDP of net worth is not UK and not causal for a fund. The mechanical route (`debt_paydown_share`, 410c) is a separate choice.
+
+### 3.6 No arm
+
+- **Timing:** no evidence for a size. Report the lien balance.
+- **Council reaction:** no new mechanism (3.1).
 
 ## 4. Switches
 
@@ -89,25 +109,24 @@ Separate levers, each off by default with its own neutrality test and smoke file
 
 ## 5. Run 13: cells and cost
 
-- **Cells:** 488c's three policies on four of its scenarios: `W0-a-r4.74-l1`, `W0-b-r4.74-l1`, `W0-a-r3.5-l3`, `X1-1929-y30-a`; 3 seeds; 1,000 paths; 300 years. 36 cell-seeds an arm.
-- **Arms (25):** flat net base change (9, with the control); rate-dependent losses low, central, high, stress, and central with no concealment (5); central with +7 and +17 arriving (2); migration plus and minus (2); saving (3); fund price (3); all central together (1).
-- **Cost:** 900 cell-seeds. **55 runner-hours** at 488c's 220 s a cell, which is a guess not yet measured; **152** at 486c's measured 608 s (run 51052707731, before stepping). Without the Fast T2 band policy: 600 cell-seeds, 37 to 101.
+- **Policies:** 488c's three. **Scenarios, from its 36:** central `W0-a-r4.74-l1` and `W0-b-r4.74-l1`; adverse `W0-a-r3.5-l3` and `X1-1929-y30-a`. 3 seeds, 1,000 paths, 300 years.
+- **Arms (41):** base change 18 (flat 9 with the control; rate-dependent 5; central with +7 and +17 arriving; migration plus and minus); saving 6; asset prices 5; growth 6; borrowing 4; combined 2 (all adverse central, all favourable).
+- **Two stages.** Stage 1: all 41 arms on the two central scenarios (738 cell-seeds). Stage 2: about 10 arms that move a result, on the two adverse scenarios (180 cell-seeds).
+- **Cost:** 918 cell-seeds. **56 runner-hours** at 488c's 220 s a cell, which is a guess not yet measured; **155** at 486c's measured 608 s (run 51052707731, before stepping). Without the Fast T2 band policy, two thirds of that.
 - **Read-outs, paired with the control by seed and path:** receipts against control (realised over legislated), paths short, retired year, fund, wealth over GDP, top shares. For each response, the size at which a recommended policy stops holding, where the arms bracket it.
 
 ## 6. Order
 
-1. Flat base arms and the saving and fund-price arms: existing levers and a driver only: with the control, 15 of the 25 arms.
-2. The rate-dependent erosion lever (model code), then the other 10 arms.
-3. Sovereign yield and growth, if the author wants them.
+1. Arms on existing levers with a driver only: 29 of the 41.
+2. Model code: the rate-dependent losses and the growth start year; then the other 12 arms.
 
-The driver has to set `ctx.eff` and the return-size setting on the context, as 495c did for the short reserve; `results/484c-pilot/engine.py` passes neither. Whether both behave under stepping is not checked.
+The driver has to set `ctx.eff` and the return-size setting on the context, as 495c did for the short reserve; `results/484c-pilot/engine.py` passes neither. Whether these behave under stepping, and `effect_debt_pct` beside the levy top-up, is not checked.
 
 ## 7. For the author
 
-**Ruled 2026-12-23:** positive directions for avoidance and migration; a full concealment sweep from 0% (3.1).
+**Ruled 2026-12-23:** every response is swept both ways; concealment is swept fully from 0% (3.1).
 
 Still open:
-1. **The values** in 3.1, 3.2 and 3.3.
+1. **The values** in 3.1 to 3.5.
 2. **Rate-dependent losses** (proposed), or flat levels only (no model code, but no self-limiting loop).
-3. **Positive directions for saving and asset prices too?** Not proposed: the ruling was read as covering 3.1.
-4. **Three policies, or two** (without the band variant).
+3. **Three policies, or two** (without the band variant).
