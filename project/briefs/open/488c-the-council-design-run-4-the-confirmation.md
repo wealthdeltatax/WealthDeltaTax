@@ -22,6 +22,11 @@ Run with `short_reserve_return` 1.46, flat (495c), unless the author rules other
 - `results/484c-pilot/engine.py` does not pass `short_reserve_return` through: wrap it as `results/495c-short-reserve/run.py` does, and check each run's record shows the lever.
 - 475c (run 13, agent 5) differences behaviour against this run's baselines: wealth concentration (top 1 and 10 percent), effective rate by wealth percentile, realised over legislated receipts, the funding mix and the burden pair. Extract them, and take any that 475c adds before dispatch.
 
+## Added 2026-12-24 (guru): before the full run
+The driver is on `code/488-confirmation` (nothing has run). Merge `main` into it first.
+- **Plan and timed jobs failed** (run 51443786591): `run.py:53` asserts 36 scenarios and builds 37. Run all 37 (more than the design's count is allowed) and correct the assert.
+- **Add 475c's baselines** to `measures.py` (design: `results/475c-behaviour-design/design.md` section 2, pull request 310): A1 wealth by band and in total over GDP, taxed and untaxed, by year; A2 per band, net WDT over wealth in life (death part out), by year and as means over years 1-30, 31-100, 101-300; A3 gross payments and gross refunds, % of GDP (p50, p90, p99), and the fund's net purchases, % of GDP, by year.
+
 ## The work
 Three policies on 36 scenarios, 3 seeds. Also the burden pair (wealth-tax and income-tax equivalent, income = change in net worth, decisions 2026-12-21), the beneficiary block, the funding mix (M1a+M1b+M1c-M1d = M1), the stability, payability and equity measures of 461c R5 to R11, the tolerant zone and the declaration haircut arm (478c) for the recommended policies only, and the tier and curve outputs of 480c.
 
