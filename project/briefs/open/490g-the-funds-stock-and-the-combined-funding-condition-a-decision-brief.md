@@ -1,6 +1,6 @@
 # 490g: The fund's stock and the combined-funding condition: a decision brief
 
-- **Status:** ready; agent 4 (author, 2026-12-22); start once PR 300 (486c) is on main; no runs
+- **Status:** review; agent 4; ruled by the author, PR 302 waits for its checks (2026-12-23)
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 1
