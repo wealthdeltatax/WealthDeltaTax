@@ -43,7 +43,7 @@ Light never releases (`model/model_v3/core/council_policy.py:143`), so C is noth
 
 - **One seed, one *b* scenario.** Seven of the eight are *a*; do not read an interaction in *b* from its one cell as general.
 - **Release cannot be left out or added alone as design.md lists it:** it needs the target (`model/model_v3/core/council_policy.py:51`). C is added on top of G ("P+GC" against "P+G"), and leaving G out drops C too ("full-GC").
-- **`release_changes` reads 0** because it does not count `release_cut` (`model/model_v3/core/council_policy.py:169`); the driver counts `release_years` instead (`run.py:105`). Already in `project/brief-suggestions.md`.
+- **`release_changes` reads 0 in this run**, which predates 493c: the record then did not count `release_cut` (`model/model_v3/core/council_policy.py:169`). The driver counts `release_years` instead (`results/487c-stack/run.py:105`). 493c, merged since, records it.
 
 ## Method and departures
 
