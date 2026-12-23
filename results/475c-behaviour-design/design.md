@@ -28,26 +28,29 @@ All three are sums of arrays `measures.py` already holds. **Do not hold 488c for
 
 ### 3.1 First: avoidance and migration
 
-One base-erosion lever with the exit share inside it, since I-D5a already counts migration (OA-20261208-07: do not count it twice).
+**Ruled (author, 2026-12-23):** sweep positive directions too (hypothesis: the WDT attracts international wealth); sweep concealment fully, including 0% (the WDT has other incentives for attribution).
 
-**Form (proposed).** Per line, path and year: `loss = 1 - exp(-s * tau)`. `tau` is the line's net WDT in life over its wealth, % a year, mean of the last 5 years, floored at 0, read with the council's rate multiplier in it. `s` is set so that the loss at `tau` = 1 is the published figure. Phased in over 5 years (I-D5a is "after 4 to 8 years").
+So two separate components, each a share of base at a 1% effective rate. The values are proposals.
 
-| arm | loss at 1% | s | loss at 2% | evidence |
-|---|---|---|---|---|
-| none | 0 | 0 | 0 | the mechanical reading |
-| low | 7% | 0.073 | 14% | I-D5a low |
-| central | 12% | 0.128 | 23% | I-D5a central (a midpoint, not published) |
-| high | 17% | 0.186 | 31% | I-D5a high |
-| stress | 30% | 0.358 | 51% | Swiss reported wealth, +43% for a 1 point cut (OA-20261212-02); no third-party reporting there, so a stress only |
+| component | sweep | evidence |
+|---|---|---|
+| concealment, `c` | **0**, 3.5, 6, 8.5, 17% | 3.5 / 6 / 8.5 is I-D5b; 17 reads all of I-D5a's high as concealment (stress) |
+| movement, `m` (+ arrives, - leaves) | -30, -17, -6, 0, **+6, +17, +30%** | the loss side is I-D5a less I-D5b; -30 from Swiss reported wealth (+43% for a 1 point cut, OA-20261212-02; no third-party reporting there) |
 
+**The positive side has no UK size.** Italy, Switzerland and Portugal show that favourable regimes attract residents, but not how much of it tax causes; OA-20261208-07 puts central inflow at 0. The positive arms test the author's hypothesis; they do not estimate it.
+
+**In the model, `c` and a loss of `m` are the same money.** Both cut the line's tax and its refunds by the same share; they differ only in who still owns the wealth (concentration, wealth over GDP). So flat arms run on the **net** base change and the `c` by `m` table is read from them: -30, -17, -12 (control, today), -7, 0, +7, +12, +17, +30%. The model cannot tell the two apart fiscally unless a later rule lets an exit take other revenue with it.
+
+**Arriving wealth is not a gain.** An arrival must not be assessed on arrival: only its later gains are taxed and its later losses refunded. The existing `effect_inflow_pct` (M1) does not do this: it adds the inflow to households' return (`core/effects.py:82-89`), so the arriving stock is taxed as a gain and a departure is refunded as a loss. Do not use it for run 13.
+
+**Form (proposed).**
+- Losses (concealment and exit) rise with the rate: `loss = 1 - exp(-s * tau)`, with `s` set so the loss at `tau` = 1 is the swept value. `tau` is the line's net WDT in life over its wealth, % a year, mean of the last 5 years, floored at 0, with the council's rate multiplier in it. Phased in over 5 years (I-D5a is "after 4 to 8 years").
+- Arrivals are a level, not tied to the rate: the hypothesis is about the design as a whole, and no evidence says more rate brings more wealth.
+- Migration sensitivity: plus and minus 2% of top-band taxpayers per point of `tau` (the register's figure from Jakobsen and others on Scandinavian taxes; I did not read the paper).
 - Size of `tau`: run 11's line RL1 (Rich List) pays 1.6% of wealth in year 1, 1.1% in year 10, 0.7% in year 30 (arm C, x 30, situation a; `results/442c-run11/report.md`, 473c). Near the 1% the evidence is measured at. A council that raises the rate takes it further, which is extrapolation.
-- **Concealed share (proposed: half; I-D5b is 3.5 to 8.5 of 7 to 17).** Hidden wealth pays nothing **and claims nothing**: tax and refund both fall. The line still owns it. Claiming refunds on hidden assets while hiding gains is the declaration question (478c) and stays out.
-- **Exit share (the other half).** The wealth leaves the model: no tax, no refund. Retired taxes are not reduced for it, which is generous to the fund.
-- **Migration sensitivity, separate:** 2% of top-band taxpayers per point of `tau` (the register's figure from Jakobsen and others on Scandinavian taxes; I did not read the paper), against 0. At `tau` 1.6 that is about 3%, inside the central loss.
-- Do not reuse `effect_inflow_pct` (M1, -2 to +2% a year): OA-20261208-07 calls it a wide stress, not evidence, and it moves only household returns.
-- Not in: valuation understatement (I-D5d), which belongs with 478c.
+- Not in: claiming refunds on hidden assets while hiding gains (the declaration question, 478c) and valuation understatement (I-D5d).
 
-**Build.** Static arms (0, 7, 12, 17, 30% flat): a driver override of I-D5a, no model change. Rate-dependent arms: model code. The stepped walk (491c) makes last year's rate available; the factor belongs on each line's declared base, not on the summed receipts that `design.md` 6.3 points at (`core/revenue.py:540`), because the rate differs by line. Size: medium, with a neutrality test and a smoke file.
+**Build.** Flat arms: a driver override of I-D5a at launch, positive or negative, no model change (a factor set at launch is not assessed as a gain). Rate-dependent arms: model code. The factor multiplies **each line's tax, refunds and death receipts**, not its declared base: a factor that moves over time on the base would be assessed as a loss and refunded. The stepped walk (491c) makes last year's rate available. Size: medium, with a neutrality test and a smoke file.
 
 This is where the self-limiting loop appears: erosion lowers receipts, the council raises the rate, `tau` rises, erosion rises. No new council rule is needed.
 
@@ -87,21 +90,24 @@ Separate levers, each off by default with its own neutrality test and smoke file
 ## 5. Run 13: cells and cost
 
 - **Cells:** 488c's three policies on four of its scenarios: `W0-a-r4.74-l1`, `W0-b-r4.74-l1`, `W0-a-r3.5-l3`, `X1-1929-y30-a`; 3 seeds; 1,000 paths; 300 years. 36 cell-seeds an arm.
-- **Arms (17):** control; flat none, low, high, stress (4); rate-dependent low, central, high, stress (4); migration on central (1); saving (3); fund price (3); all central together (1).
-- **Cost:** 612 cell-seeds. **37 runner-hours** at 488c's 220 s a cell, which is a guess not yet measured; **104** at 486c's measured 608 s (run 51052707731, before stepping). Without the Fast T2 band policy: 408 cell-seeds, 25 to 69.
+- **Arms (25):** flat net base change (9, with the control); rate-dependent losses low, central, high, stress, and central with no concealment (5); central with +7 and +17 arriving (2); migration plus and minus (2); saving (3); fund price (3); all central together (1).
+- **Cost:** 900 cell-seeds. **55 runner-hours** at 488c's 220 s a cell, which is a guess not yet measured; **152** at 486c's measured 608 s (run 51052707731, before stepping). Without the Fast T2 band policy: 600 cell-seeds, 37 to 101.
 - **Read-outs, paired with the control by seed and path:** receipts against control (realised over legislated), paths short, retired year, fund, wealth over GDP, top shares. For each response, the size at which a recommended policy stops holding, where the arms bracket it.
 
 ## 6. Order
 
-1. Flat erosion arms and the saving and fund-price arms: existing levers and a driver only: with the control, 11 of the 17 arms.
-2. The rate-dependent erosion lever (model code), then its 4 arms, the migration arm and the combined arm.
+1. Flat base arms and the saving and fund-price arms: existing levers and a driver only: with the control, 15 of the 25 arms.
+2. The rate-dependent erosion lever (model code), then the other 10 arms.
 3. Sovereign yield and growth, if the author wants them.
 
 The driver has to set `ctx.eff` and the return-size setting on the context, as 495c did for the short reserve; `results/484c-pilot/engine.py` passes neither. Whether both behave under stepping is not checked.
 
-## 7. For the author to rule
+## 7. For the author
 
-1. **The ranges** in 3.1, 3.2 and 3.3.
-2. **Rate-dependent erosion** (proposed), or flat levels only (no model code, but no self-limiting loop).
-3. **Concealed share a half**, symmetric on refunds.
+**Ruled 2026-12-23:** positive directions for avoidance and migration; a full concealment sweep from 0% (3.1).
+
+Still open:
+1. **The values** in 3.1, 3.2 and 3.3.
+2. **Rate-dependent losses** (proposed), or flat levels only (no model code, but no self-limiting loop).
+3. **Positive directions for saving and asset prices too?** Not proposed: the ruling was read as covering 3.1.
 4. **Three policies, or two** (without the band variant).
