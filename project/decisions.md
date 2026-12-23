@@ -4,6 +4,8 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 
 ## 2026-12-23
 
+- **493c (PR 306) merged and retired (author).** Records only. Open: whether the top-up of S drawn from L counts against the year's T (as built, it does, which lowers coverage).
+
 - **491c (PR 305) accepted, merged and retired (author).** `council_stepping` is on by default: equal to the passes on seven cells at 1,000 paths, 0.98 to 1.08 times a pace-only cell, peak memory lower. Byte-identity with it off was compared before the study-hook change, not after. 493c goes to agent 5, ahead of 488c.
 
 - **492c (PRs 303, 304) and 490g (PR 302) accepted and retired.** `standard-checks` runs the model tests, smoke entries and other suites four at a time (8 min 22 s on a full run), and a rightly skipped tripwire counts as proof. Three parallel jobs not taken.
