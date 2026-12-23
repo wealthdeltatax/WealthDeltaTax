@@ -6,6 +6,7 @@ import types
 import numpy as np
 import pytest
 
+from model_v3.core import record as rc
 from model_v3.core import stepping as stp
 from model_v3.runner import runner as R
 
@@ -62,6 +63,15 @@ def test_stepped_equals_passes(name):
     assert off.thr.pop('passes') > 1, 'the cell moves no level: it tests nothing'
     assert not off.thr['unsettled'].any()
     same(off, on, 'raw')
+
+
+def test_the_coverage_and_release_records_are_equal_stepped_and_in_passes():
+    """493c: a council case with the release on."""
+    ctx, spec, g, gdp = built(dict(CELLS['priority'], council_target=dict(form='T1', m=1), fund_release=1.0))
+    (cols, _, cell), (cols_on, _, cell_on) = (rc.read(R.core_run(dataclasses.replace(ctx, step=s), ctx.centre, spec, g, gdp).r) for s in (None, True))
+    same(cols, cols_on, 'cols')
+    same(cell, cell_on, 'cell')
+    assert np.isfinite(cell['cover_paths_pct_y30']) and np.isfinite(cell['cover_full_ratio_p50_y30'])
 
 
 def test_the_lever():
