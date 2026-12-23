@@ -288,7 +288,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "488c", lane: "5", at: 0, len: 3, st: "hold", t: "The council design, Run 4: the chosen policies across 36 scenarios", needs: [{ id: "487c" }, { id: "491c" }, { id: "493c" }], why: "", files: "" },
     { id: "489c", lane: "4", at: 0, len: 3, st: "hold", t: "The council design, Run 5: 10,000 paths on the worst scenarios", needs: [{ id: "488c" }], why: "", files: "" },
     { id: "491c", lane: "3", at: 0, len: 3, st: "under", t: "Step the council's rate and threshold year by year in one walk", needs: [], why: "A walk-side cell (rate, threshold or levy under the council) costs about what a pace-only cell costs, with the same numbers.", files: "model/model_v3/runner/runner.py, runner/fund_switches.py, th…" },
-    { id: "493c", lane: "G", at: 0, len: 1, st: "unassigned", t: "Record fund coverage and the council's release", needs: [{ id: "491c", soft: true }], why: "488c reports whether spending is covered, and whether the release fired.", files: "model/model_v3/core/{record,waterfall}.py, results/484c-pilo…" }
+    { id: "493c", lane: "G", at: 0, len: 1, st: "unassigned", t: "Record fund coverage and the council's release", needs: [{ id: "491c" }], why: "488c reports whether spending is covered, and whether the release fired.", files: "model/model_v3/core/{record,waterfall}.py, results/484c-pilo…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
