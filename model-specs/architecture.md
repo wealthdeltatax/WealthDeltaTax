@@ -204,7 +204,7 @@ core/kernel.py                 660    450
 core/levy.py                    190    160
 core/pack.py                   360    300
 core/pension_lien.py            80     95
-core/record.py                 150     100
+core/record.py                 150     110
 core/replacement.py            420    250
 core/returns.py                260    220
 core/revenue.py                625    350

@@ -96,3 +96,11 @@ def test_the_councils_release_is_counted_where_it_fires():
     assert cols['release_changes'].tolist() == (f['release_cut'] > 0).sum(axis=0).tolist() and cols['release_changes'].max() > 0
     g = wf.waterfall_fund(np.array([[10.0]]), np.array([[3.0]]), np.zeros((1, 1)), cfg=dict(cap=False, s=15.0), A=np.ones((1, 1)), L0=10.0)
     assert g['dL_S'].item() == pytest.approx(5.0) and g['T_net'].item() == pytest.approx(10.0 - 3.0 - 10.0)        # 494c: L's 5 into S is not taken from T
+
+
+def test_t_counts_a_refund_paid_from_s_once():
+    """495c, S0 6, 10 received. Refund 3 paid from S and refilled: T 7. Target 10: the 4 beyond the refill is taken, T 3. After a 50% loss (S 3), refund 2: 5 go in, 3 beyond the refund, T 5."""
+    one = lambda v: np.full((1, 1), float(v))
+    for r, ref, s, want in ((0.0, 3, 6.0, 7.0), (0.0, 3, 10.0, 3.0), (-0.5, 2, 6.0, 5.0)):
+        f = wf.waterfall_fund(one(10), one(ref), one(r), cfg=dict(cap=False, s=s), A=one(1), S0=6.0, L0=10.0)
+        assert f['paidS'].item() == ref and f['T_net'].item() == pytest.approx(want)

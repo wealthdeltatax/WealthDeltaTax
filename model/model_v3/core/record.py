@@ -5,7 +5,7 @@ Layer L1.25 (architecture.md 5.1): numpy and core/threshold.py. A pure reader of
 
 Failures, kept apart (design.md section 1). Tier 1: L paid a refund and nothing was left unpaid. Tier 2: S and L could not pay: a refund unpaid, or (under the backstop) a draw on government, or (under the capped promise) a claim
 deferred or lost. The replacement shortfall is the replaced revenue not raised, percent of GDP, read at five thresholds. Unfinished: the whole schedule never retired within the horizon.
-Coverage (493c): a year is covered when T + p L >= D. T is receipts less refunds, less the cash from the year's receipts put into S (494c: not the top-up from L, which has left L) and any repayment of the government backstop (`T_net`); L the long reserve at the end of the year (S is for refunds only);
+Coverage (493c): a year is covered when T + p L >= D. T is receipts less refunds, less the cash from the year's receipts put into S beyond the refunds paid from S that year (495c: a refund is counted once; 494c: not the top-up from L, which has left L) and any repayment of the government backstop (`T_net`); L the long reserve at the end of the year (S is for refunds only);
 p that path's mean of the fund return less GDP growth over the last 3 years up to the year, less the running cost, floor RG_MIN; D the replaced revenue of the year (`cover`), or the completed-plan D (`cover_full`). A year with D 0 is covered.
 Actions: per instrument, the years its setting changed once the cuts had started, the mean size of a change, and the reversals (a change in the direction opposite to the change before).
 `COLUMNS`, `SERIES` and `CELL` are the manifest: every exported column with its type, kind, unit and meaning.
