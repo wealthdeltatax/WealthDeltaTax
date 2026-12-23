@@ -2,7 +2,7 @@
 
 - **Status:** ready; agent 3 (author, 2026-12-23); starts when 495c is merged; policies chosen (486c); Manual mode
 - **Agent:** 3
-- **Needs:** 495c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-21

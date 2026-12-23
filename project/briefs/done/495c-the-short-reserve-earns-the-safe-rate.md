@@ -1,6 +1,6 @@
 # 495: The short reserve earns the safe rate
 
-- **Status:** ready; agent 5 (author, 2026-12-23); after 494c (both edit `waterfall.py`); before 488c dispatches; mode as the session prompt names it
+- **Status:** done; PR 309 merged and retired 2026-12-23
 - **Agent:** 5
 - **Needs:** none
 - **Length:** 1

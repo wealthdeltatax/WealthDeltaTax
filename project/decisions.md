@@ -4,6 +4,8 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 
 ## 2026-12-23
 
+- **495c (PR 309) accepted (guru).** A safe 1.46% on S makes retirement 3 to 7 years later and the year-100 fund 4 to 19% smaller, with short paths nearly unchanged. Coverage now counts a refund once. One seed. The model's default is still the author's to rule.
+
 - **494c (PR 308) accepted (guru).** The top-up of S from L no longer counts against the year's T. Still open: whether refunds are counted twice in T.
 
 - **487c (PR 307) accepted (guru).** Add one, leave one out: the target does most of the work toward completion; release is what makes Fast fast and most of its shortfall; most of the expected interactions do not show. One seed, one b scenario.
