@@ -1,0 +1,29 @@
+# 495c: the short reserve's return compared (results/495c-short-reserve/). Written from project/github/study-caller.yml.template. A study run, not a check: a push starts it only with [r495] in the head commit message.
+name: 495c short reserve return
+run-name: ${{ inputs.by || 'code' }} 495c short reserve return
+on:
+  push:
+    branches: ['code/495*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-495c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[r495]') }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  cells:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[r495]')
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 495c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/495c-short-reserve/run.py --groups 36 --group ${{ matrix.group }} --workers 1 --fresh --out out
+      out_dir: out
+      artifact: ${{ format('495c-cells-{0}-{1}', matrix.group, github.run_id) }}
+      timeout: 355
+      print: meta.json manifest.json rows.csv series.csv
+      print_max_kb: 3000

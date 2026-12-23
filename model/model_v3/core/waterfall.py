@@ -103,6 +103,7 @@ def check(cfg):
     cfg.pop('flow_cap', None)                                                         # 396c: flow_rule.setting's dict, read by waterfall_fund
     cfg.pop('l_bound', None)                                                          # 349c: bound_setting's value, read by waterfall_fund
     cfg.pop('return_size', None)                                                      # 401c: return_size_setting's dict, read by waterfall_fund
+    cfg.pop('s_return', None)                                                        # 495c: fund_switches.short_return's dict, read by waterfall_fund
     cfg.pop('return_shift', None)                                                    # 480c: scenarios.shift_setting's fraction, read by waterfall_fund
     cfg.pop('reserve_gdp', None)                                                      # 320c: unit_setting's share, read by waterfall_fund
     cfg.pop('couple', None)                                                          # 411c: the coupled levy's arrays, read by waterfall_fund
@@ -148,7 +149,7 @@ def run_hooks(hooks, at, t, y):
 
 def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_share=0.0, unfilled_after=90, led=None, swap56=False, A=None, S0=0.0, L0=0.0):
     """The waterfall fund, paths across (T, P). `rec` gross receipts into the fund (taxes and levy), `ref` gross refunds (positive), `r` the asset return (mixed with `safe` by `safe_share`),
-    `gdp` (T, P) is kept for callers and no longer used (`o` is a share of assets, 219c); `A` a given reserve unit (T, P) in place of the option and `S0`, `L0` opening balances (both for tests and studies). Returns, per path and year: S, L, stock (closing), S_target, L_target, cap, A, the year's receipts net of the senior claims (`T_net`, 493c; less the cash put into S, not the top-up from L, 494c), the completed-plan D (`D_full`, only with a replacement hook), refunds due / paid / unpaid, L draws (refunds, S, replacement, planned), costs paid / unpaid,
+    `gdp` (T, P) is kept for callers and no longer used (`o` is a share of assets, 219c); `A` a given reserve unit (T, P) in place of the option and `S0`, `L0` opening balances (both for tests and studies). Returns, per path and year: S, L, stock (closing), S_target, L_target, cap, A, the year's receipts net of the senior claims (`T_net`, 493c; less the cash put into S beyond the refunds S paid that year, 495c; not the top-up from L, 494c), the completed-plan D (`D_full`, only with a replacement hook), refunds due / paid / unpaid, L draws (refunds, S, replacement, planned), costs paid / unpaid,
     replacement due / paid / unmet, surplus, release, extra_used, L_above (L over target, `cap` false), and the first year of each event (`*_year`, 0 none), its count of years (`*_n`) and its yearly flags (`*_flag`, (T, P)),
     and the fill years of S (`s_fill`), L (`l_fill`) and both (`fill`; 1-based, 0 never)."""
     if led is not None:
@@ -163,6 +164,9 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     T, P = rec.shape
     ref = np.maximum(ref, 0.0)
     shift = (cfg or {}).get('return_shift')                                           # 480c: None (off) or a fraction added to the risky return, the fund's only
+    sret, drawn = (cfg or {}).get('s_return'), np.asarray(r, float)                  # 495c: None (S earns the fund's return) or dict(rate, floor); `drawn`: before the shift
+    if sret and safe_share > 0:
+        raise ValueError('short_reserve_return sets S apart: it cannot run with safe_share above 0 (the whole fund\'s safe mix)')
     r = fd.mix_return(r if shift is None else np.asarray(r, float) + shift, safe, safe_share)
     ug = (cfg or {}).get('reserve_gdp')                                               # 320c: None (A from the receipts) or the percent of GDP A is tied to
     if ug is not None and (A is not None or gdp is None):
@@ -227,7 +231,8 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         y.S, y.L, y.earned, y.saved = S, L, r[t], 0.0
         run_hooks(hooks, 'open', t, y)                                                    # 411c/412c the levy, 401c/413c the return, 410c the paydown: the opening fund retires debt, the interest saved is cash of the year
         earned, saved = y.earned, y.saved
-        S, L = S * (1.0 + earned), L * (1.0 + earned)                                     # the year's return revalues the opening balances: not cash, so a loss cannot make the year's cash negative
+        es = earned if not sret else np.minimum(drawn[t], sret['rate']) if sret['floor'] else sret['rate']   # 495c: S's own return; what moves the fund's does not move it
+        S, L = S * (1.0 + es), L * (1.0 + earned)                                         # the year's return revalues the opening balances: not cash, so a loss cannot make the year's cash negative
         S0t, L0t = S, L                                                                   # the running-cost base: assets at the start of the year, after the revaluation, before refunds
         GD = ax.interest(t, GD) if ax else GD
         refc, lost, gd = ref[t], np.zeros(P), np.zeros(P)                                 # 339c capped: the part of the year's claim (and of the deferred) payable this year
@@ -352,7 +357,7 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         for k, v in dict(S=S, L=L, Lt=Lt, cap=C, due=due, paidS=pS, paidL=pL, unpaid=U1, carried_paid=pU, dL_refund=pL, dL_S=tS, dL_repl=rL, dL_plan=pl, dC_plan=pp, cost_paid=po + qL, cost_unpaid=Uo, cost_due=cost, gov_grant=grant, gov_claim=claim, D=D, repl_paid=pay + rL, unmet=unmet,
                          surplus=X + held, release=X - (rep if cap_on else 0.0), extra_used=used, L_above=np.maximum(L - Lt, 0.0)).items():
             rc[k][t] = v
-        rc['T_net'][t] = rec[t] - ref[t] - dS - rep                                       # 493c, 494c: receipts less refunds, the cash put into S and the backstop's repayment (S's top-up from L moves stock)
+        rc['T_net'][t] = rec[t] - ref[t] - np.maximum(dS - pS, 0.0) - rep                  # 493c-495c: receipts less refunds, the cash put into S beyond the refunds S paid, the backstop's repayment
         for k, v in (dict(gov_draw=gd, gov_debt=GD, gov_repaid=rep, claim_admitted=refc, deferred=Dq, claim_lost=lost).items() if rg else ()):
             rs[k][t] = v
     if feed:

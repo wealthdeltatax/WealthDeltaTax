@@ -115,6 +115,7 @@ class Ctx:
     scen: object = None                 # scenarios.setting(levers) (480c): None (off) | dict(block, stress), the resampled history and the named stress
     scope: str = 'six'                  # incidence_scope(levers) (354c): the lever `incidence_scope`, 'six' (default, as before) or 'nine' (the three phase-two taxes join the non-payer saving, rescaled to the household bill: needs the replacement rule)
     shift: object = None                # scenarios.shift_setting(levers) (480c): None (off) | the fraction added to the fund's return path
+    sret: object = None                 # fund_switches.short_return(levers) (495c): None (off) | dict(rate, floor), the short reserve's own return
     step: object = None                 # stepping.setting(levers) (491c): None (off, the walk-side levels by passes) | True: set year by year in one walk
     thr: object = None                  # threshold.setting (298c): None, a fixed threshold
     window: object = None               # window.setting(levers) (446c): None (off) | dict(mix, shares, stagger, base, rd, phi1, select): each line's cash is its window's settlement
@@ -168,6 +169,7 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
                scen=scn.setting(levers),
                scope=incidence_scope(levers),
                shift=scn.shift_setting(levers),
+               sret=fs.short_return(levers),
                step=stp.setting(levers),
                thr=ths.setting(levers),
                window=wn.setting(levers),

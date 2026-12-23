@@ -1,0 +1,14 @@
+{
+  "brief": "495c",
+  "name": "short reserve at the safe rate",
+  "args": [
+    "--lever",
+    "short_reserve_return=1.46",
+    "--fund",
+    "waterfall",
+    "--replacement",
+    "income_tax,nics,vat",
+    "--grid-point",
+    "0.04,0.7,1,0.5"
+  ]
+}
