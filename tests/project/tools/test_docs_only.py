@@ -122,11 +122,21 @@ def test_a_run_that_is_not_a_clean_pass_does_not_count(bad):
 
 
 def test_a_docs_only_run_that_skipped_the_heavy_steps_does_not_count():
-    for ran in [(), do.PASS_STEPS[:2], do.PASS_STEPS[1:]]:
+    for ran in [(), do.PASS_STEPS[1:], do.PASS_STEPS[::2]]:                                  # nothing, no suites, no model suite
         assert verdict([run('a' * 40, 7)], {'a' * 40: []}, jobs={7: passed_jobs(ran)}).startswith('all ')
     assert verdict([run('a' * 40, 7)], {'a' * 40: []}, jobs={7: []}).startswith('all ')
     failed = passed_jobs(); failed[0]['conclusion'] = 'failure'
     assert verdict([run('a' * 40, 7)], {'a' * 40: []}, jobs={7: failed}).startswith('all ')
+
+
+def test_a_pass_that_skipped_only_the_tripwire_counts():
+    """492c (author, 2026-12-23): the tripwire is skipped when nothing it covers changed since a proven commit. A failed or missing tripwire step proves nothing."""
+    world, ran = {'a' * 40: []}, do.PASS_STEPS[:2]
+    assert verdict([run('a' * 40, 7)], world, jobs={7: passed_jobs(ran)}).startswith('docs ')
+    failed = passed_jobs(ran); failed[0]['steps'][2]['conclusion'] = 'failure'
+    assert failed[0]['steps'][2]['name'] == 'Tripwire' and verdict([run('a' * 40, 7)], world, jobs={7: failed}).startswith('all ')
+    gone = passed_jobs(ran); del gone[0]['steps'][2]
+    assert verdict([run('a' * 40, 7)], world, jobs={7: gone}).startswith('all ')
 
 
 def test_fault_1_a_docs_push_that_cancelled_a_code_run_still_runs_the_code():
