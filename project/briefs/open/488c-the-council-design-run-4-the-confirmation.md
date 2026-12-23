@@ -22,7 +22,7 @@ The 36 include resampled history (blocks of 3 and 10 years) and a worst case in 
 The tolerant zone and haircut arm carry the verification rate (0 to 20%) as a range: the honest-open upper bound depends on it (past 5 at 0%, about 1.5 at 20%). S2b found the council and x 30 leave the zone unchanged, so it need not be rerun for every policy unless the receipts move.
 
 ## Added 2026-12-22 (author): use the speed-up
-Runs with 491c's stepping on; the 484c engine does not set `ctx.step`, so the driver must (`project/progress/491c.md`, Gotchas).
+Runs with 491c's stepping on. Since PR 305 `council_stepping` is on by default and the runner sets `ctx.step` from the levers (an earlier line here said a driver must set it; that was before the default changed). Check that each run's record says `stepped` (`raw.thr['stepping']`): a study subclass of a replacement rule falls back to passes unless it declares `row_by_row = True`.
 
 ## Rules
 The run is split into **separate workflow jobs**: a matrix of cell groups, each job writes its own cells and prints its own sha256, a failed job is rerun alone, and the merge step only concatenates. Workflow named with the brief number first; results in `results/<NNN>c-<name>/`. Run `--plan` first and report the runner-hours against the design's estimate before the full run (author, 2026-12-21: a long run is fine, split it into more jobs). Mode: Manual.
