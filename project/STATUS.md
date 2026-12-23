@@ -23,6 +23,7 @@ Six agents only. Agents change skill with the brief. Modes: Manual (default) or 
 ## Runs started (not waited for; author reads them)
 
 ## Recently done
+- 2026-12-23: policies for 488c chosen (Fast T2, Fast T2 at the 40 to 80 band, Light-75 T2); 494c briefed (coverage top-up), agent 5.
 - 2026-12-23: 493c (PR 306) merged and retired: coverage and the council's release are recorded; 488c waits for 487c and the 486c choice.
 - 2026-12-23: 491c (PR 305) merged and retired: council levels are set in one walk by default, equal to the passes on seven cells; 487c can dispatch; 493c to agent 5.
 - 2026-12-23: 490g (PR 302) ruled by the author (decisions.md); 493c (coverage and release records) briefed, 488c waits for it.
@@ -44,7 +45,6 @@ Older entries are in `project/status-archive.md`.
 See `project/OVERVIEW.md` section 6. Priority list carried over from `project/todo.md`: citation button, CLOSE updates, PDF title page, WFR refactor, WP Appendix B forward links, internal bibliography to Zenodo v2.
 
 ## Waiting on the author
-- **486c:** choose the policies for 488c (recommended: Fast with T2, Light-75 with T2), and whether Fast runs with the 40 to 80 runway band (`results/486c-policies/report.md`).
 - **464c S3:** the walk through the explorer page (low priority, 2026-12-22); the boundary surface follows.
 - **417c:** judge the 19 findings (merged, PR 290; low priority).
 - **457r:** drop files in `research/drop/` when you have them (low priority).

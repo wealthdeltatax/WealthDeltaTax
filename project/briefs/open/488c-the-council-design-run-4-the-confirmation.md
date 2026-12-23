@@ -1,8 +1,8 @@
 # 488c: The council design, Run 4: the chosen policies across 36 scenarios
 
-- **Status:** hold; agent 5 (author, 2026-12-23); waits for its Needs and for the author's choice of policies (486c); Manual mode
+- **Status:** hold; agent 5 (author, 2026-12-23); waits for its Needs; policies chosen (486c, author 2026-12-23); Manual mode
 - **Agent:** 5
-- **Needs:** 487c
+- **Needs:** 487c, 494c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-21
@@ -11,6 +11,9 @@
 
 ## What
 R4 of design.md section 6.2.
+
+## Policies (author, 2026-12-23)
+Three: Fast with T2; Fast with T2 and the council's runway band at 40 to 80; Light-75 with T2 (`results/486c-policies/report.md`).
 
 ## The work
 Three policies on 36 scenarios, 3 seeds. Also the burden pair (wealth-tax and income-tax equivalent, income = change in net worth, decisions 2026-12-21), the beneficiary block, the funding mix (M1a+M1b+M1c-M1d = M1), the stability, payability and equity measures of 461c R5 to R11, the tolerant zone and the declaration haircut arm (478c) for the recommended policies only, and the tier and curve outputs of 480c.

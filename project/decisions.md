@@ -4,6 +4,8 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 
 ## 2026-12-23
 
+- **486c ruled (author): 488c confirms Fast T2, Fast T2 with the 40 to 80 runway band, and Light-75 T2.**
+- **Coverage (author):** the top-up of S drawn from L does not count against the year's T; 494c, before 488c.
 - **493c (PR 306) merged and retired (author).** Records only. Open: whether the top-up of S drawn from L counts against the year's T (as built, it does, which lowers coverage).
 
 - **491c (PR 305) accepted, merged and retired (author).** `council_stepping` is on by default: equal to the passes on seven cells at 1,000 paths, 0.98 to 1.08 times a pace-only cell, peak memory lower. Byte-identity with it off was compared before the study-hook change, not after. 493c goes to agent 5, ahead of 488c.
