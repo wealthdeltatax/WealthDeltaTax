@@ -195,7 +195,7 @@ core/cells.py                  80     60
 core/council.py                145    230
 core/council_policy.py         185     150
 core/declare.py                 60     80
-core/effects.py                160    150
+core/effects.py                195    150
 core/flow_rule.py              45    110
 core/fund_design.py            250    200
 core/fund_size.py               90     90
@@ -234,7 +234,7 @@ runner/out_revenue.py          150     80
 runner/out_support.py          150     80
 runner/out_sweeps.py           150     80
 runner/pool.py                  50    135
-runner/runner.py               640    160
+runner/runner.py               645    160
 runner/sweeps.py               280    100
 runner/switches.py             225     60
 tests/model/model_v3/accept.sh         0     30

@@ -81,14 +81,16 @@ All effects are swept on both sides of zero (author ruling 2026-12-08). E1 to E4
 | E2 extra growth, points a year | 0.1 to 1 | 311c | none |
 | E3 productivity, % | 1 to 10 | 311c | none |
 | E4 efficiency, % | 1 to 10 | 311c | none |
+| Erosion, % of base at a 1% rate (`effect_erosion_pct`) | -18 to 18 | 496c | none |
 | M1 inbound investment, % a year | 0.5 to 2 (and negative: flight) | 311c | none |
 | S1 spending share | -0.5 to 0.5 | 311c | none |
 | S1d debt-service inflow, % of GDP | -1 to 1 | 311c | none |
 | Spending-growth scalar `e` | 0.5 to 1.5 (1 is today) | built and merged (321c) | none |
 | T1 shock dampening, share | -1 to 1 (0.25 to 1 and the negative side) | 311c | none |
+| Top-band migration, % a point of rate (`effect_migration_pct`) | -2 to 2 | 496c | the register's Scandinavian figure, not read |
 
 ## 4. Judgement constants
-Asset pass-through 0.5, capital share 0.4, ramp 20 years, inflow 10 years (`levers.json`: `effect_asset_pass`, `effect_capital_share`, `effect_ramp_years`, `effect_inflow_years`): no source. Also constants set by a driver: `gov_cost_share`, `gov_cost_years`, `gov_cost_floor`, `gov_cooperates`. `schedule_family` and `threshold_basis` had no reader and were deleted from `levers.json` (344c M14; 427c). The capital share is now sourced (0.40, see Evidence found). The comparator's tax elasticities and ageing and automation drifts (rows I-C1a to I-C2b, 308c): all judgement, swept.
+Asset pass-through 0.5, capital share 0.4, ramp 20 years, inflow 10 years (`levers.json`: `effect_asset_pass`, `effect_capital_share`, `effect_ramp_years`, `effect_inflow_years`): no source. 496c: E2's start year 1 (`effect_growth_start`), and the erosion's phase-in 5 years and rate averaged over 5 years (`effect_erosion_ramp_years`, `effect_erosion_mean_years`): no source. Also constants set by a driver: `gov_cost_share`, `gov_cost_years`, `gov_cost_floor`, `gov_cooperates`. `schedule_family` and `threshold_basis` had no reader and were deleted from `levers.json` (344c M14; 427c). The capital share is now sourced (0.40, see Evidence found). The comparator's tax elasticities and ageing and automation drifts (rows I-C1a to I-C2b, 308c): all judgement, swept.
 
 ## Evidence found (OpenAI notes OA-20261208-01 to -11, briefs 322r to 332r, ingested 2026-12-08)
 | Lever or input | Evidence-backed value | Range | Note | Reading |

@@ -1,0 +1,10 @@
+{
+ "brief": "496c",
+ "name": "extra growth 0.25 point from year 20",
+ "args": [
+  "--lever",
+  "effect_growth_pts=0.25",
+  "--lever",
+  "effect_growth_start=20"
+ ]
+}

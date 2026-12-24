@@ -80,3 +80,8 @@ levers.fund_cap_k,ranked,0.0,"450c: no move over k 1, 3, 5 (margin 0.5, a x 34, 
 levers.fund_cap_p,ranked,0.0,"450c: no move, r_minus_g against r (margin 0.5, a x 34, 4.74): political failure 100.0% in both; F* at year 100 is 16 and 11","results/450c-fund-gap-cap/report.md (run 50543448779, Tables 1 and 4)",
 levers.fund_cap_gap_from,ranked,0.0,"450c: no move at start year 10 and 20 (margins 0, 0.5, 1.0, a x 34, 4.74): political failure 100.0% in all six; from 20 releases the fund into the nine at year 20 (nine median 20.0)","results/450c-fund-gap-cap/report.md (run 50543448779, Tables 1 and 4)",
 levers.fund_cap_gap_ahead,ranked,0.0,"450c: no move at h 5 and 10 (margins 0, 0.5, 1.0, a x 34, 4.74): political failure 100.0% in all six; never-nine falls to 12.0 to 19.1% (no cap 39.4)","results/450c-fund-gap-cap/report.md (run 50543448779, Tables 1 and 4)",
+levers.effect_erosion_mean_years,unranked,,496c: new; run 13 varies or holds it,,run 13 (496c) stage 1
+levers.effect_erosion_pct,unranked,,496c: new; run 13 varies or holds it,,run 13 (496c) stage 1
+levers.effect_erosion_ramp_years,unranked,,496c: new; run 13 varies or holds it,,run 13 (496c) stage 1
+levers.effect_growth_start,unranked,,496c: new; run 13 varies or holds it,,run 13 (496c) stage 1
+levers.effect_migration_pct,unranked,,496c: new; run 13 varies or holds it,,run 13 (496c) stage 1
