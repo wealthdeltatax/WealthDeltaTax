@@ -1,6 +1,6 @@
 # 489c: The council design, Run 5: 10,000 paths on the worst scenarios
 
-- **Status:** ready; agent 4 (author, 2026-12-22); the last brief; starts when 488c is merged; Manual mode
+- **Status:** done; PR 314 merged and retired 2026-12-24
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 3

@@ -1,6 +1,6 @@
 # 497: The safe rate on S becomes the default
 
-- **Status:** ready; agent 6 (guru, 2026-12-24; the author may reassign); mode as the session prompt names it
+- **Status:** done; PR 312 merged and retired 2026-12-24
 - **Agent:** 6
 - **Needs:** none
 - **Length:** 2
