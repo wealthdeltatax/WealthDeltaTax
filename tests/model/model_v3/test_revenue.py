@@ -240,3 +240,15 @@ def test_i3c_the_in_life_approximation_misses_m1a_by_the_death_and_heir_flows(en
     gap = rv.identity(run, g, env['c'])['total']                                  # |M1a - (eps x g x omega + refunds)| / |M1a|
     print('median gap of M1a to eps x g x omega - refunds:', float(np.median(gap)), 'range', float(gap.min()), float(gap.max()))
     assert np.isfinite(gap).all() and np.median(gap) > 0.05                       # finding for the papers: the sentence holds for in-life assessment only
+
+
+def test_m1c_and_m1_credit_s_at_its_own_rate_497c(env):
+    """With S at 1.46% M1c and M1 are 488c's M1c_own and M1_own: the whole-fund figure less S's gap on the year before's S."""
+    g, gg = paths(env, P=4)
+    run, _ = full(env, g, gg)
+    r = rv.revenue(run, env['gdp0'], env['levy'], env['rec'], g, env['exp'], env['c'], waterfall=dict(cap=False, s_return=dict(rate=0.0146, floor=False)))
+    f, gdp = r['fund'], r['gdp']
+    S, Sp = r['fund']['S'], np.vstack([np.zeros((1, 4)), f['S'][:-1]])
+    whole = 100 * (Sp * f['rr'] - (S - Sp)) / gdp
+    gap = 100 * np.vstack([np.zeros((1, 4)), f['S_short'][:-1]]) * (f['rr'] - 0.0146) / gdp
+    assert np.abs(gap).max() > 0 and np.allclose(r['M1c'], whole - gap) and np.allclose(r['M1'], r['M1a'] + r['M1b'] + whole - gap - r['M1d'])
