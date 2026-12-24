@@ -99,6 +99,7 @@ def kw(ctx, share=0.0):
         **({'fund_cap': ctx.fcap} if getattr(ctx, 'fcap', None) else {}),
         **({'gov': ctx.gov} if getattr(ctx, 'gov', None) else {}),
         **({'l_bound': ctx.lbound} if getattr(ctx, 'lbound', None) else {}),
+        **({'l_less': ctx.lless} if getattr(ctx, 'lless', None) else {}),
         'n': val(ctx, 'I-D8l'),
         'o': val(ctx, 'I-D8m'),
         **({'paydown': ctx.paydown} if getattr(ctx, 'paydown', None) else {}),
@@ -122,7 +123,7 @@ def label(ctx, household):
     f = ctx.fund
     if f is None:
         return None
-    out = dict(mode=f['mode'], replacement=f['replacement'], rows={k: v for k, v in f['rows'].items()}, central=False, running_cost_bp=val(ctx, 'I-D8m') if f['mode'] == 'waterfall' else None, **({'fund_cap': ctx.fcap} if getattr(ctx, 'fcap', None) else {}), **({'flow_cap': ctx.fflow} if getattr(ctx, 'fflow', None) else {}), **({'reserve_unit_gdp': ctx.runit} if getattr(ctx, 'runit', None) else {}), **({'l_bound': ctx.lbound} if getattr(ctx, 'lbound', None) else {}), **({'return_size': ctx.rsize} if getattr(ctx, 'rsize', None) else {}), **({'fund_return_shift': ctx.shift} if getattr(ctx, 'shift', None) is not None else {}))
+    out = dict(mode=f['mode'], replacement=f['replacement'], rows={k: v for k, v in f['rows'].items()}, central=False, running_cost_bp=val(ctx, 'I-D8m') if f['mode'] == 'waterfall' else None, **({'fund_cap': ctx.fcap} if getattr(ctx, 'fcap', None) else {}), **({'flow_cap': ctx.fflow} if getattr(ctx, 'fflow', None) else {}), **({'reserve_unit_gdp': ctx.runit} if getattr(ctx, 'runit', None) else {}), **({'l_bound': ctx.lbound} if getattr(ctx, 'lbound', None) else {}), **({'l_target_less': ctx.lless} if getattr(ctx, 'lless', None) else {}), **({'return_size': ctx.rsize} if getattr(ctx, 'rsize', None) else {}), **({'fund_return_shift': ctx.shift} if getattr(ctx, 'shift', None) is not None else {}))
     if getattr(ctx, 'sret', None):
         why = ctx.sret.get('default') and ('the capped fund' if f['mode'] == 'capped' else 'safe_share above 0' if ctx.centre['I-D14f'] > 0 else None)
         out['short_reserve_return'] = dict(ctx.sret, **({'applied': False, 'why': why} if why else {}))   # 497c: the record says where the default does not apply

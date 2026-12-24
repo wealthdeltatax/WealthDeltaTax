@@ -1,0 +1,14 @@
+{
+ "brief": "498c",
+ "name": "long target less 3 reserve units",
+ "args": [
+  "--lever",
+  "l_target_less=3",
+  "--fund",
+  "waterfall",
+  "--replacement",
+  "income_tax,nics,vat",
+  "--grid-point",
+  "0.04,0.7,1,0.5"
+ ]
+}
