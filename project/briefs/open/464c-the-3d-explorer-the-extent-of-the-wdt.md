@@ -1,7 +1,7 @@
 # 464: The 3D explorer: the extent of the WDT
 
-- **Status:** hold (author, 2026-12-21); agent 4: S1 and S2 merged (PR 291); S3 (the walk-through) and the boundary surface when the author releases it; Manual mode
-- **Agent:** 4
+- **Status:** hold (author, 2026-12-24): the author will get to it later. S1 and S2 merged (PR 291); S3 (the walk-through) and the boundary surface remain; Manual mode
+- **Agent:** none
 - **Needs:** none
 - **Length:** 3
 - **Asks:** none

@@ -15,7 +15,10 @@ Show what each behavioural response would be worth to the recommended policies, 
 ## Rulings (author, 2026-12-24)
 1. The values in design.md sections 3.1 to 3.6 stand, swept both ways.
 2. Losses of base are run **both** flat and rate-dependent. The author's hypothesis: avoidance falls under the WDT, because paying is cheaper than avoiding. So the rate-dependent form also runs in the recovering direction.
-3. Three policies (guru's recommendation; the band variant is looked at again after 488c).
+3. One policy. **The recommended policy (author, 2026-12-24): Fast with T2 and the council's runway band at 40 to 80.** Light-75 and Fast at the old band are dropped. (This replaces the three of the first ruling and of design.md section 5; about a third of the cost.) The control arm is 488c's: `short_reserve_return` 1.46 flat, engine wrapped, stepped.
+
+## Also: the funding figures credit S with L's return (author, 2026-12-24)
+`core/revenue.py` (`m1c`, near line 574) credits the whole fund at `f['rr']`, though S earns `short_reserve_return`. Credit L at the fund's return and S at its own. Own commit in S2, before the behaviour switches. Lever off: byte-identical. Lever on: `M1c` and `M1` equal 488c's `M1c_own` and `M1_own` (`results/488c-confirmation/measures.py`). `M1c` also drives retirement when there is no replacement rule (`retire(relief, ...)`): say so in the report. Touches `core/revenue.py` and its test.
 
 ## Design
 design.md sections 3 to 6, with one addition from ruling 2: a rate-dependent **recovery** beside the loss. Proposed form: the base factor changes by `+/- (1 - exp(-s * tau))`, `s` set so that the change at `tau` 1 is the swept value; relative to today's `1 - I-D5a`; five-year phase-in. The recovering arms mirror the loss arms. The factor multiplies tax, refunds and death receipts, not the declared base. Say in the report that the arms show what the hypothesis would be worth and do not test it. If recovered base would pass the whole of the 12%, label the excess as arrivals.

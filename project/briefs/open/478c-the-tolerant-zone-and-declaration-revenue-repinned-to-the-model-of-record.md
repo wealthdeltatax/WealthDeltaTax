@@ -1,13 +1,13 @@
 # 478c: The tolerant zone and the declaration revenue distortion, repinned to the model of record
 
-- **Status:** hold; agent 6 (author, 2026-12-22): S2b done (PR 299); S3 waits for 488c; mode as the session prompt names it
-- **Agent:** 6
+- **Status:** ready; agent 3 (author, 2026-12-24); S3; starts when 488c is merged; mode as the session prompt names it
+- **Agent:** 3
 - **Needs:** 488c
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-21
 - **Depends on:** 428c and 440c (retired: the zone and the route split as first computed); 460r (retired: the conformed register); 488c (the confirmation run: S3 reads the zone for the recommended policies; run 12, 461c, was retired unrun on 2026-12-22)
-- **Read:** `results/declaration-thorough/` (428c: `report.md`, `design.md`, `measure.md`, `sensitivity_*`, `population.md`) and `results/tolerant-zone/`; `model/model_v3/core/support.py` (`declaration_runs`, `declaration_curve`, `tolerant_zone`); `project/briefs/done/428c-*.md` (the Amendment: rulings 1 to 9) and `440c-*.md`; the run 11 report; `project/decisions.md` 2026-12-16 and 2026-12-21
+- **Read:** `results/declaration-thorough/` (428c: `report.md`, `design.md`, `measure.md`, `sensitivity_*`, `population.md`) and `results/tolerant-zone/`; `model/model_v3/core/support.py` (`declaration_runs`, `declaration_curve`, `tolerant_zone`); `project/briefs/done/428c-*.md` (the Amendment: rulings 1 to 9) and `440c-*.md`; the run 11 report; `project/decisions.md` 2026-12-16 and 2026-12-21; `results/488c-confirmation/{report,tables}.md` and `run.py`
 
 ## What the author asked
 Neither run 11 nor run 12 shows the tolerant zone: the run 11 cells carry no declaration column (the report's headline label "the tolerant zone" in its first table means only that the cells that feed the zone are unchanged). The zone and the government's revenue across it were computed in 428c and 440c, on run 10's situations and the assumptions of that date. The author wants the zone as a range, shown across the viable area, **including the revenue distortion from declarations**, and **repinned to the assumptions the model of record actually makes now** (30 death-calendar phases, the conformed register, the proactive council, the lien, the fund return and schedule of the base).
@@ -34,3 +34,9 @@ Any enforcement, penalty or detection; new behaviour (run 13, 475c); the old pap
 ## From 488c (guru, 2026-12-24)
 488c did not run the tolerant zone or the declaration haircut arm. S3 does both, for the policies the author chooses from `results/488c-confirmation/report.md`, with the verification rate (0 to 20%) as a range. S3 starts when 488c is merged and the choice is made.
 
+
+
+## S3 as it stands (guru, 2026-12-24; read before S3 above)
+- **The recommended policy (author, 2026-12-24): Fast with T2 and the council's runway band at 40 to 80.** Light-75 and Fast at the old band are dropped.
+- "The run 12 map and cells" means 488c's (`results/488c-confirmation/`: 37 scenarios, `short_reserve_return` 1.46 flat, stepped). New runs for the haircut use its driver, so the engine is wrapped for the lever and each record is checked for `stepped`.
+- S2b's zone was computed before 495c. Say whether the safe rate on S moves anything S3 reads; do not rerun S2b without a reason.
