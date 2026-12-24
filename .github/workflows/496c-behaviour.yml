@@ -1,0 +1,29 @@
+# 496c: run 13, behavioural responses, stage 1 (results/496c-behaviour/). Written from project/github/study-caller.yml.template. A study run, not a check: a push starts it only with [r496] in the head commit message.
+name: 496c behavioural responses
+run-name: ${{ inputs.by || 'code' }} 496c behavioural responses
+on:
+  push:
+    branches: ['code/496*']
+  workflow_dispatch:
+    inputs:
+      by: {description: 'Role tag shown in the run name', default: 'code'}
+concurrency:
+  group: study-496c-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[r496]') }}
+  cancel-in-progress: false          # a cancel would lose the run
+jobs:
+  cells:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[r496]')
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+    uses: ./.github/workflows/study-reusable.yml
+    with:
+      brief: 496c
+      role: ${{ inputs.by || 'code' }}
+      driver: results/496c-behaviour/run.py --stage 1 --groups 46 --group ${{ matrix.group }} --workers 1 --fresh --out out
+      out_dir: out
+      artifact: ${{ format('496c-cells-{0}-{1}', matrix.group, github.run_id) }}
+      timeout: 355
+      print: meta.json manifest.json rows.csv series.csv paths.csv
+      print_max_kb: 3000

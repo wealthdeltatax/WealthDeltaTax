@@ -1,0 +1,8 @@
+{
+ "brief": "496c",
+ "name": "top-band migration 2 percent a point of rate",
+ "args": [
+  "--lever",
+  "effect_migration_pct=2"
+ ]
+}

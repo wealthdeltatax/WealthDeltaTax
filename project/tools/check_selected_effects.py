@@ -13,8 +13,8 @@ from pathlib import Path
 GROUPS = {'level': ['effect_level_pct', 'effect_productivity_pct', 'effect_efficiency_pct'], 'growth against level': ['effect_growth_pts', 'effect_level_pct', 'effect_productivity_pct', 'effect_efficiency_pct'],
           'taxable base': ['effect_base_pts', 'effect_inflow_pct'], 'fiscal saving': ['effect_spend_share', 'effect_debt_pct', 'effect_spend_elast']}
 DEFAULTS = {'effect_spend_elast': 1.0}
-SHORT = {'effect_level_pct': 'E1', 'effect_growth_pts': 'E2', 'effect_productivity_pct': 'E3', 'effect_efficiency_pct': 'E4', 'effect_base_pts': 'B1', 'effect_inflow_pct': 'M1', 'effect_shock_absorb': 'T1', 'effect_spend_share': 'S1', 'effect_debt_pct': 'S1d', 'effect_spend_elast': 'e'}
-CONSTANTS = {'effect_asset_pass', 'effect_capital_share', 'effect_ramp_years', 'effect_inflow_years', 'effect_note'}
+SHORT = {'effect_level_pct': 'E1', 'effect_growth_pts': 'E2', 'effect_productivity_pct': 'E3', 'effect_efficiency_pct': 'E4', 'effect_base_pts': 'B1', 'effect_inflow_pct': 'M1', 'effect_shock_absorb': 'T1', 'effect_spend_share': 'S1', 'effect_debt_pct': 'S1d', 'effect_spend_elast': 'e', 'effect_erosion_pct': 'R1', 'effect_migration_pct': 'R2'}
+CONSTANTS = {'effect_asset_pass', 'effect_capital_share', 'effect_ramp_years', 'effect_inflow_years', 'effect_erosion_ramp_years', 'effect_erosion_mean_years', 'effect_growth_start', 'effect_note'}
 
 
 def table(text, header_start):
