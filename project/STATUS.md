@@ -14,7 +14,7 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent 3 | 488c (The council design, Run 4) | 478c |
 | Agent 4 | 489c (The council design, Run 5) |  |
 | Agent 5 | 496c (Run 13, behavioural responses) |  |
-| Agent 6 | 438c (The model of record) |  |
+| Agent 6 | 497c (The safe rate on S becomes the default) | 438c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
