@@ -11,10 +11,10 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
 | Agent 2 | free |  |
-| Agent 3 | 488c (The council design, Run 4) |  |
-| Agent 4 | 464c (The 3D explorer) | 489c |
+| Agent 3 | 488c (The council design, Run 4) | 478c |
+| Agent 4 | 489c (The council design, Run 5) |  |
 | Agent 5 | 496c (Run 13, behavioural responses) |  |
-| Agent 6 | 438c (The model of record) | 478c |
+| Agent 6 | 438c (The model of record) |  |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 

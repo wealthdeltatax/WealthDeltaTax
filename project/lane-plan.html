@@ -265,13 +265,13 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
   var LANES = [
     { id: "1", name: "Agent 1 · Guru prime", note: "writes and hands out the briefs; reviews the pushes as they land" },
     { id: "2", name: "Agent 2", note: "" },
-    { id: "3", name: "Agent 3", note: "488c (The council design, Run 4)" },
-    { id: "4", name: "Agent 4", note: "464c (The 3D explorer), then 489c" },
+    { id: "3", name: "Agent 3", note: "488c (The council design, Run 4), then 478c" },
+    { id: "4", name: "Agent 4", note: "489c (The council design, Run 5)" },
     { id: "5", name: "Agent 5", note: "496c (Run 13, behavioural responses)" },
-    { id: "6", name: "Agent 6", note: "438c (The model of record), then 478c" },
+    { id: "6", name: "Agent 6", note: "438c (The model of record)" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "decisions for 457r" },
-    { id: "G", name: "Held", note: "417c (The spirit of the WDT in the author's plai…), then 451c" }
+    { id: "G", name: "Held", note: "417c (The spirit of the WDT in the author's plai…), then 451c, 464c" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
@@ -281,10 +281,10 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "438c", lane: "6", at: 0, len: 4, st: "hold", t: "The model of record: reference, freeze and extension guide", needs: [{ id: "488c" }], why: "The author wants a fully comprehensive model so future work can be built on it.", files: "model-specs/model-book.md (new); project/tools/ and a workfl…" },
     { id: "451c", lane: "G", at: 0, len: 2, st: "hold", t: "Rename the results folders so each starts with its brief number", needs: [], why: "The author navigates `results/` by brief number.", files: "" },
     { id: "457r", lane: "E", at: 0, len: 1, st: "ready", t: "Source confirmation, the remainder: the files only the author can supply", needs: [], why: "", files: "" },
-    { id: "464c", lane: "4", at: 0, len: 3, st: "hold", t: "The 3D explorer: the extent of the WDT", needs: [], why: "An interactive 3D chart of the space the WDT works in: where the promise holds, where it fails, how far the design reaches.", files: "" },
-    { id: "478c", lane: "6", at: 0, len: 3, st: "hold", t: "The tolerant zone and the declaration revenue distortion, repinned to the model of record", needs: [{ id: "488c" }], why: "", files: "" },
+    { id: "464c", lane: "G", at: 0, len: 3, st: "hold", t: "The 3D explorer: the extent of the WDT", needs: [], why: "An interactive 3D chart of the space the WDT works in: where the promise holds, where it fails, how far the design reaches.", files: "" },
+    { id: "478c", lane: "3", at: 0, len: 3, st: "ready", t: "The tolerant zone and the declaration revenue distortion, repinned to the model of record", needs: [{ id: "488c" }], why: "", files: "" },
     { id: "488c", lane: "3", at: 0, len: 3, st: "ready", t: "The council design, Run 4: the chosen policies across 36 scenarios", needs: [], why: "", files: "" },
-    { id: "489c", lane: "4", at: 0, len: 3, st: "hold", t: "The council design, Run 5: 10,000 paths on the worst scenarios", needs: [{ id: "488c" }], why: "", files: "" },
+    { id: "489c", lane: "4", at: 0, len: 3, st: "ready", t: "The council design, Run 5: 10,000 paths on the worst scenarios", needs: [{ id: "488c" }], why: "", files: "" },
     { id: "496c", lane: "5", at: 0, len: 3, st: "ready", t: "Run 13, behavioural responses: build and run", needs: [{ id: "488c", soft: true }], why: "Show what each behavioural response would be worth to the recommended policies, both ways.", files: "model/model_v3/core/effects.py, the runner and levers.json f…" }
   ];
   // plan:end
