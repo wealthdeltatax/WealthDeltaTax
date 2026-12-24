@@ -30,3 +30,7 @@ S1 table approved; S2 curves on the repinned assumptions with the old (428c) cur
 
 ## Out of scope
 Any enforcement, penalty or detection; new behaviour (run 13, 475c); the old papers.
+
+## From 488c (guru, 2026-12-24)
+488c did not run the tolerant zone or the declaration haircut arm. S3 does both, for the policies the author chooses from `results/488c-confirmation/report.md`, with the verification rate (0 to 20%) as a range. S3 starts when 488c is merged and the choice is made.
+
