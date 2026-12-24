@@ -21,7 +21,10 @@ Tier 1 (L pays a refund, nothing unpaid) happens in 27 to 73% of paths in 488c a
 4. Say what S size brings tier 1 under 10%, 5% and 1%, or that none tried does. No level is chosen: the author chooses.
 
 ## Touches
-`results/498c-reserve-size/`, a workflow named `498c-*`. No model change; if a lever is missing, report and stop.
+`results/498c-reserve-size/`, a workflow named `498c-*`, and for the lever below `model/model_v3/core/waterfall.py`, `levers.json`, the runner, their tests and `model-specs/` rows.
+
+## Ruling (guru, 2026-12-24): add the lever for "moved from L"
+S1 found no setting that holds the total target. Add one: the long target falls by a given number of A units, `L* = max(today's L* - k A, 0)`, default `off` (byte-identical). The grid's "moved" arms set `k = s - 6` (today's S is 6 A). Acceptance: off byte-identical on the rough run; a hand case; equal stepped and in passes. It is a study setting, not a proposal for the default. Say in the report what lowering the plan's target does to the retirement year and to the council's pauses. Then run both ways in one grid (about 10 runner-hours).
 
 ## Stages and session budget
 - S1: the read of existing series, `--plan`. Push. S2: the grid, report, pull request.
@@ -32,7 +35,7 @@ Tier 1 (L pays a refund, nothing unpaid) happens in 27 to 73% of paths in 488c a
 - A table of tier 1 against its cost for both ways of paying.
 
 ## Checks to run
-`standard-checks` on the pull request.
+The changed test files and the rough run; `standard-checks` on the pull request.
 
 ## Out of scope
 Changing a default or the council's rules; the papers.
