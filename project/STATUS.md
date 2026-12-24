@@ -10,11 +10,11 @@ Model v3 is a range model (government revenue, taxpayer burden and non-payer sav
 | Agent | Now | Next |
 |---|---|---|
 | Agent 1 (guru prime) | reading finished briefs, merging on green checks, answering the author | read each brief as its pull request lands; retire it; brief the follow-ups |
-| Agent 2 | free |  |
-| Agent 3 | free |  |
-| Agent 4 | free |  |
-| Agent 5 | free |  |
-| Agent 6 | 438c (The model of record) |  |
+| Agent 2 | 499c (Share-settlement refunds) |  |
+| Agent 3 | 500c (Deferred bills) |  |
+| Agent 4 | 504r (Check the external review's legal and lite…) |  |
+| Agent 5 | 501w (State the settled choices plainly) |  |
+| Agent 6 | 503c (Spending, gifts and family splitting) | 438c |
 | OpenAI agent (notes only) | free |  |
 <!-- agents:end -->
 
