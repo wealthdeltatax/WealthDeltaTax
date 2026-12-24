@@ -94,6 +94,14 @@ def bound_setting(levers):
     return None if b == 'off' else float(b)
 
 
+def less_setting(levers):
+    """498c: the lever `l_target_less` ('off' or k > 0, in reserve units A): L* = max(L* - k A, 0). None when off, so a run and its record are as before."""
+    k = levers.get('l_target_less', 'off')
+    if k != 'off' and (isinstance(k, bool) or not isinstance(k, (int, float)) or not k > 0):
+        raise ValueError(f'l_target_less is off or a number of reserve units above 0: {k!r}')
+    return None if k == 'off' else float(k)
+
+
 def check(cfg):
     """(design, n, o, cap) with the defaults filled in; ValueError outside the options."""
     cfg = dict(cfg or {})
@@ -102,6 +110,7 @@ def check(cfg):
     cfg.pop('fund_cap', None)                                                         # 336c: cap_setting's dict (391c: and its GDP form), read by waterfall_fund
     cfg.pop('flow_cap', None)                                                         # 396c: flow_rule.setting's dict, read by waterfall_fund
     cfg.pop('l_bound', None)                                                          # 349c: bound_setting's value, read by waterfall_fund
+    cfg.pop('l_less', None)                                                           # 498c: less_setting's k, read by waterfall_fund
     cfg.pop('return_size', None)                                                      # 401c: return_size_setting's dict, read by waterfall_fund
     cfg.pop('s_return', None)                                                        # 495c: fund_switches.short_return's dict, read by waterfall_fund
     cfg.pop('return_shift', None)                                                    # 480c: scenarios.shift_setting's fraction, read by waterfall_fund
@@ -178,6 +187,7 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     lb = float(lb) if isinstance(lb, (int, float)) and not isinstance(lb, bool) else lb   # 351c B4: an int set directly in cfg counts as its float
     if isinstance(lb, float) and gdp is None:
         raise ValueError('an l_bound in multiples of GDP needs gdp')
+    lk = (cfg or {}).get('l_less')                                                    # 498c: None (off) or k, the reserve units taken off L*
     rsz = (cfg or {}).get('return_size')                                              # 401c: None (off), dict(base, floor, q) or (413c) dict(base, growth, z, r0)
     if rsz and gdp is None:
         raise ValueError('return_size_effect needs gdp')
@@ -284,6 +294,8 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         if ax:
             ax.judge(t, hook)
         Lt = np.maximum(lA[t], n * (D + Delta))
+        if lk:
+            Lt = np.maximum(Lt - lk * np.maximum(A[t], 0.0), 0.0)                       # 498c: the target moved to S
 
         refused = 0.0
 
