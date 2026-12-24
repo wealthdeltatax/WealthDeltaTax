@@ -1,6 +1,6 @@
 # Run 9: predictions (guru, written before any run 9 part is dispatched)
 
-By the guru, 2026-12-13, from run 8, the 389c S2 grid on the rebased pack (`results/pack-rebase/report.md`), 364c, 385c, 386c, 391c, 397c, 398c and 401c. These are guesses to be scored, not results. Each names its measure, axis and cell; a prediction that misses is reported as a miss, not tuned. Basis: situations a and b are never pooled; the rebased pack (nine taxes 30.958% of GDP, six 7.701%); 10,000 paths for the unreactive grid, three seeds of 1,000 for the arms.
+By the guru, 2026-12-13, from run 8, the 389c S2 grid on the rebased pack (`results/389c-pack-rebase/report.md`), 364c, 385c, 386c, 391c, 397c, 398c and 401c. These are guesses to be scored, not results. Each names its measure, axis and cell; a prediction that misses is reported as a miss, not tuned. Basis: situations a and b are never pooled; the rebased pack (nine taxes 30.958% of GDP, six 7.701%); 10,000 paths for the unreactive grid, three seeds of 1,000 for the arms.
 
 | # | Cell | Measure (axis) | Prediction | Why |
 |---|---|---|---|---|

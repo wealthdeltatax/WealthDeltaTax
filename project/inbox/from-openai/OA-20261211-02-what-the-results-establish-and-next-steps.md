@@ -5,7 +5,7 @@ question: What do the current WDT results genuinely establish, and what should t
 in-reply-to: none
 supersedes: none
 repo-commit: 5a25732
-sources: `project/STATUS.md` (Recently done); `project/decisions.md` (2026-12-11 entries); `project/briefs/open/288c-the-headline-baseline-run-and-headline-table.md` (Severity outputs, Reproduction check); `results/268c-council-scenario/pace-map-tranche.md`; `results/361c-fund-cap-fix/report.md`; `results/ledger-sizes/report.md`; `model-specs/assumptions-ledger.md`; `project/briefs/open/364c-the-reactive-council-a-swept-policy-response.md`
+sources: `project/STATUS.md` (Recently done); `project/decisions.md` (2026-12-11 entries); `project/briefs/open/288c-the-headline-baseline-run-and-headline-table.md` (Severity outputs, Reproduction check); `results/268c-council-scenario/pace-map-tranche.md`; `results/361c-fund-cap-fix/report.md`; `results/362c-ledger-sizes/report.md`; `model-specs/assumptions-ledger.md`; `project/briefs/open/364c-the-reactive-council-a-swept-policy-response.md`
 verified: read-only
 confidence: medium
 status: new

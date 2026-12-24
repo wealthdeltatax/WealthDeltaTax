@@ -27,7 +27,7 @@ if ARGS.workers < 0:
 sys.path.insert(0, 'model')
 _argv = sys.argv
 sys.argv = ['x', '--stage', 'grid', '--out', '/tmp/_pc_unused']
-_s = importlib.util.spec_from_file_location('pc364', 'results/proactive-council/run.py')
+_s = importlib.util.spec_from_file_location('pc364', 'results/364c-proactive-council/run.py')
 pc = importlib.util.module_from_spec(_s)
 sys.modules['pc364'] = pc
 _s.loader.exec_module(pc)

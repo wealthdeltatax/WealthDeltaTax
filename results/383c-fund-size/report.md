@@ -98,7 +98,7 @@ The 100%, 300% and 1,000% rows' L values are above their label because L is read
 
 ## S3: does the response council change the size? (addendum on 364c)
 
-Source: `results/proactive-council/cells_grid.csv` (364c, study run 48984589706, merged; the first 1,000 paths of seed 20261118, the unreactive cell and the reactive cells on the same paths, base control at lag 0, 1 and 3). Copied to `reactive_L.csv` (the median L at year 100 and the median and P90 of the peak, % of GDP, by situation, x, levy and council). Nothing is run here; no figure below is computed beyond reading the file.
+Source: `results/364c-proactive-council/cells_grid.csv` (364c, study run 48984589706, merged; the first 1,000 paths of seed 20261118, the unreactive cell and the reactive cells on the same paths, base control at lag 0, 1 and 3). Copied to `reactive_L.csv` (the median L at year 100 and the median and P90 of the peak, % of GDP, by situation, x, levy and council). Nothing is run here; no figure below is computed beyond reading the file.
 
 **Where nothing failed, the response changes nothing about L.** At x 5 and x 10 (both situations) the reactive cells equal the unreactive ones to the unit: (a), N1 x 10: median L at year 100 1,782% of GDP, median peak 214,170%; (b) x 10: 3,069% and 530,650%. The council acts on the replacement pace (it reverses cuts when the runway is short), and where the runway never is, it never acts, so it neither adds to L nor takes from it. **So the growth of section "Answer" above is not touched by the response**: L's size at slow pace is the return compounding, and the proactive council is silent on it.
 

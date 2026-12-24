@@ -203,9 +203,9 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 227c Does population change the boundary? (done; retired 2026-12-02)
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Block 1: adult counts and age shares from the held ONS workbook | retired; PR 17 full run passed | `results/population/block1.py` | matches |
-| 2 | A driver `results/population/` that varies population through the model's own inputs; no model file changes | retired | `results/population/driver.py`, `report.md`, `results.json`, `tables.md` exist | matches |
-| 3 | The report says whether the 217c boundary moves | retired | `results/population/report.md` (not re-read) | cannot tell |
+| 1 | Block 1: adult counts and age shares from the held ONS workbook | retired; PR 17 full run passed | `results/227c-population/block1.py` | matches |
+| 2 | A driver `results/227c-population/` that varies population through the model's own inputs; no model file changes | retired | `results/227c-population/driver.py`, `report.md`, `results.json`, `tables.md` exist | matches |
+| 3 | The report says whether the 217c boundary moves | retired | `results/227c-population/report.md` (not re-read) | cannot tell |
 
 ### 228c A provisional results dashboard from the 217c stage 1 data (done; retired 2026-12-02)
 | # | Instruction | Reported | Code or file | Status |
@@ -323,24 +323,24 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 245c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Inventory in `results/naming/inventory.md` | reported | file exists | matches |
+| 1 | Inventory in `results/245c-naming/inventory.md` | reported | file exists | matches |
 | 2 | Rename jobs, inputs, size `final` to `full` | PR 36 | `.github/workflows/model-checks.yml` jobs: standard-checks, smoke, convergence-test, timing-check, rough-run, seed-noise-measurement, acceptance-run, split-plan, split-points, split-merge, split-unsplit, split-compare, split-equivalence-test, read-merged-output; input `run_full` at line 2 | matches |
 | 3 | Old inputs kept as aliases | reported | `run_speed` alias at `:68`; `run_final_size` has 0 word hits in the model, tests and tools | cannot tell (the other aliases were not listed) |
 
 ### 246c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Driver in `results/phase-two/`, nothing under `model/` | PR 35 | `results/phase-two/run.py`, `report.md`, `tables.py` | matches |
-| 2 | Cases (a) now, (b) six only, (c) half pace, (d) later phase two | boundary 2.24, 2.51 six only | `results/phase-two/report.md:9,15` gives 2.24 and 2.51 and 2.32 at half pace | matches |
-| 3 | Equality with 217c | one path differs since 241c, accepted | `results/phase-two/equality.json` exists | matches |
+| 1 | Driver in `results/246c-phase-two/`, nothing under `model/` | PR 35 | `results/246c-phase-two/run.py`, `report.md`, `tables.py` | matches |
+| 2 | Cases (a) now, (b) six only, (c) half pace, (d) later phase two | boundary 2.24, 2.51 six only | `results/246c-phase-two/report.md:9,15` gives 2.24 and 2.51 and 2.32 at half pace | matches |
+| 3 | Equality with 217c | one path differs since 241c, accepted | `results/246c-phase-two/equality.json` exists | matches |
 
 ## Briefs 247 to 252
 
 ### 247c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Reinvest sweep, s of 0 to 100 percent, driver in a results folder, nothing under `model/` | merged PR 34 | `results/reinvest/run.py`, `boundary.csv`, `report.md`, `factors_by_decade.csv`, `fundmoves_s100.csv`, `p14.csv` | matches |
-| 2 | Equality with 217c | one path differs since 241c, accepted | `results/reinvest/equality.json` exists | matches |
+| 1 | Reinvest sweep, s of 0 to 100 percent, driver in a results folder, nothing under `model/` | merged PR 34 | `results/247c-reinvest/run.py`, `boundary.csv`, `report.md`, `factors_by_decade.csv`, `fundmoves_s100.csv`, `p14.csv` | matches |
+| 2 | Equality with 217c | one path differs since 241c, accepted | `results/247c-reinvest/equality.json` exists | matches |
 | 3 | Default question left with the author | stated | no code change to a default found in this range | matches |
 
 ### 248c
@@ -428,9 +428,9 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 260c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Analytic table first, then model runs; nine taxes take 110 years at the 217c design | PR 49 | `results/nine-taxes/analytic.csv`, `sweep.csv`, `sweep_caps.csv`, `report.md` (mentions 110) | matches |
+| 1 | Analytic table first, then model runs; nine taxes take 110 years at the 217c design | PR 49 | `results/260c-nine-taxes/analytic.csv`, `sweep.csv`, `sweep_caps.csv`, `report.md` (mentions 110) | matches |
 | 2 | Schedule bounds: M2 cap and M4a floor | M2 cap not binding | `model/model_v3/runner/sweeps.py:14` names `m2_cap_pct_per_year` and `m4a_floor_pct`; word hits 5 each | matches |
-| 3 | Fix a 9 percent sentence in `tables.md` | status line says "to fix" | `results/nine-taxes/tables.md` has a 9% line; whether fixed is not known | cannot tell |
+| 3 | Fix a 9 percent sentence in `tables.md` | status line says "to fix" | `results/260c-nine-taxes/tables.md` has a 9% line; whether fixed is not known | cannot tell |
 | 4 | Later reruns of this study | `report_448c.md`, `run_448c.py` in the same folder | present | superseded (448c) |
 
 ### 261c
@@ -455,7 +455,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 265c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Rules T1 onward; trim only after replacement completes | PR 50; not shown | `results/rate-trim/report.md:102` ("L still grows", 10.9 to 46.1 in all 50 cells) | matches |
+| 1 | Rules T1 onward; trim only after replacement completes | PR 50; not shown | `results/265c-rate-trim/report.md:102` ("L still grows", 10.9 to 46.1 in all 50 cells) | matches |
 | 2 | Falsification test: median L over L* above 10 after year 80 | reported | `report.md:102` | matches |
 
 ## Briefs 266 to 270
@@ -483,8 +483,8 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 269c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Valves V1 to V3 in A1 to A4 and none, on Actions | PR 58 | `results/reentry-valve/`, workflows `reentry-valve.yml`, `reentry-valve-read.yml` | matches |
-| 2 | Falsify if the valve fires in more than 10 percent of none paths | fires in 28 to 32 percent | `results/reentry-valve/report.md:10` (28 to 32 percent in 1,000 paths) | matches |
+| 1 | Valves V1 to V3 in A1 to A4 and none, on Actions | PR 58 | `results/269c-reentry-valve/`, workflows `reentry-valve.yml`, `reentry-valve-read.yml` | matches |
+| 2 | Falsify if the valve fires in more than 10 percent of none paths | fires in 28 to 32 percent | `results/269c-reentry-valve/report.md:10` (28 to 32 percent in 1,000 paths) | matches |
 
 ### 270c
 | # | Instruction | Reported | Code or file | Status |
@@ -509,8 +509,8 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 273c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Build a non-payer cohort outside the model | PR 56 | `results/non-payers/` exists | matches |
-| 2 | Crossings add 3.6 to 6.3 percent to the wealth base by year 30 | reported | `results/non-payers/report.md:47` ("3.6 to 6.3% of the wealth base by year 30") | matches |
+| 1 | Build a non-payer cohort outside the model | PR 56 | `results/273c-non-payers/` exists | matches |
+| 2 | Crossings add 3.6 to 6.3 percent to the wealth base by year 30 | reported | `results/273c-non-payers/report.md:47` ("3.6 to 6.3% of the wealth base by year 30") | matches |
 
 ### 274c
 | # | Instruction | Reported | Code or file | Status |
@@ -543,7 +543,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 277c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Report both phase-two paces under one-at-a-time retirement; neither made the rule; `retirement_pace` stays `pounds` | status "done"; decisions 2026-12-05 | `results/268c-council-scenario/` and `results/pace-carry/` exist; no result folder is named for 277c | cannot tell |
+| 1 | Report both phase-two paces under one-at-a-time retirement; neither made the rule; `retirement_pace` stays `pounds` | status "done"; decisions 2026-12-05 | `results/268c-council-scenario/` and `results/312c-pace-carry/` exist; no result folder is named for 277c | cannot tell |
 | 2 | The 268c council with 1,000 paths in situations (a) and (b) | status "done" | `results/181c-final-run/2026-12-05-run6` and `run7` | cannot tell |
 
 ### 278c
@@ -615,7 +615,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 287c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Analysis only, nothing under `model/`; read `council.json` of run6 and run7 or rerun | brief status `ready`; `decisions.md` records the work | `results/replaced-revenue/` (`run.py`, `lines.csv`, `person.csv`, `report.md`, `meta.json`); `report.md:3` names study run 47547597082, brief 287c | matches |
+| 1 | Analysis only, nothing under `model/`; read `council.json` of run6 and run7 or rerun | brief status `ready`; `decisions.md` records the work | `results/287c-replaced-revenue/` (`run.py`, `lines.csv`, `person.csv`, `report.md`, `meta.json`); `report.md:3` names study run 47547597082, brief 287c | matches |
 | 2 | Status line | `ready` in `done/` | | differs (stale) |
 
 ### 288c
@@ -694,7 +694,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 299c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Phased design: reserve fill, refund guarantee, payers as the threshold falls | decisions 2026-12-07: retired, PR 89 | `results/phased-design/` (`run.py`, `report.md`, `tables.md`, `run-47791186489`) | matches |
+| 1 | Phased design: reserve fill, refund guarantee, payers as the threshold falls | decisions 2026-12-07: retired, PR 89 | `results/299c-phased-design/` (`run.py`, `report.md`, `tables.md`, `run-47791186489`) | matches |
 | 2 | Stage 3 uses 294c schedules and 301c phase-in if merged | brief | `levers.json:97` (301c phase-in) exists | matches |
 | 3 | Status line | `ready` | | differs (stale) |
 

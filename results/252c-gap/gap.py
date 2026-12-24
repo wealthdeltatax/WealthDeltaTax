@@ -34,7 +34,7 @@ def _load(name, path):
 
 
 sw = _load('sw', 'results/screening/sweep.py')
-tr = _load('tr', 'results/rate-trace/trace.py')                      # run_point and table_factors: the 235c factor identity
+tr = _load('tr', 'results/235c-rate-trace/trace.py')                      # run_point and table_factors: the 235c factor identity
 from model_v3.runner import runner as R, fund_switches as fs, arm as AB
 
 XS = tuple(range(1, 11))

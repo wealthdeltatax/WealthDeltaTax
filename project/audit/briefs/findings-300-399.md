@@ -53,12 +53,12 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
 | 1 | The pace identity written in `model-specs/pace.md` | retired | `model-specs/pace.md` exists | matches |
-| 2 | Study of what sets the pace | decisions (7 entries) | `results/pace-of-replacement/` (`run.py`, `report.md`, `tables.md`, `stage1-run47817844343`) | matches |
+| 2 | Study of what sets the pace | decisions (7 entries) | `results/306c-pace-of-replacement/` (`run.py`, `report.md`, `tables.md`, `stage1-run47817844343`) | matches |
 
 ### 307c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Explain the jump between x 16.6 and 16.94 at K 0, situation a, 3,000 paths | retired | `results/pace-rule-anomalies/report.md:9` (intended behaviour, a rounding step of one-at-a-time); `:17` "the step is at x = 100/6, not between 16.6 and 16.94" | differs (the premise "between 16.6 and 16.94" was corrected by the study; the brief text is unchanged) |
+| 1 | Explain the jump between x 16.6 and 16.94 at K 0, situation a, 3,000 paths | retired | `results/307c-pace-rule-anomalies/report.md:9` (intended behaviour, a rounding step of one-at-a-time); `:17` "the step is at x = 100/6, not between 16.6 and 16.94" | differs (the premise "between 16.6 and 16.94" was corrected by the study; the brief text is unchanged) |
 | 2 | Two 298c anomalies (`fixed` reaches 100 percent of adults) | retired | `report.md` rows 2 and 3 not re-read | cannot tell |
 
 ### 308c
@@ -90,13 +90,13 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 312c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Lever `pace_carry: off\|on`, default `off` | retired | `levers.json:109` `pace_carry: off`, note at `:110` (read earlier); `results/pace-carry/` (`cells.csv`, `checks.json`, `meta.json`) | matches |
+| 1 | Lever `pace_carry: off\|on`, default `off` | retired | `levers.json:109` `pace_carry: off`, note at `:110` (read earlier); `results/312c-pace-carry/` (`cells.csv`, `checks.json`, `meta.json`) | matches |
 | 2 | `core/replacement.py` `_carried` | in the note | `levers.json:110` names `core/replacement.py` (`_carried`) | matches |
 
 ### 313c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | A standing coverage floor so the promise holds for the whole life of the system | decisions (17 entries); retired | `levers.json:121-122` `promise_regime: rule` and a note citing 339c (three promise regimes); `results/promise-floor/`, `results/promise-constraint/`, `results/promise-regimes/` | superseded (339c, the promise regimes) |
+| 1 | A standing coverage floor so the promise holds for the whole life of the system | decisions (17 entries); retired | `levers.json:121-122` `promise_regime: rule` and a note citing 339c (three promise regimes); `results/313c-promise-floor/`, `results/310c-promise-constraint/`, `results/339c-promise-regimes/` | superseded (339c, the promise regimes) |
 
 ### 314c
 | # | Instruction | Reported | Code or file | Status |
@@ -195,7 +195,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 338c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Levers `line_anchor` and `line_growth`; lines keep their place in the distribution | retired | `levers.json:104,107` `line_anchor: arm`, `line_growth: persons`; `model-specs/line-anchor.md`, `line-growth.md`; `results/line-anchor/`, `results/line-growth/` | matches |
+| 1 | Levers `line_anchor` and `line_growth`; lines keep their place in the distribution | retired | `levers.json:104,107` `line_anchor: arm`, `line_growth: persons`; `model-specs/line-anchor.md`, `line-growth.md`; `results/341c-line-anchor/`, `results/338c-line-growth/` | matches |
 | 2 | Default leaves every output unchanged | brief | not re-run | cannot tell |
 
 ## Briefs 339 to 344
@@ -204,7 +204,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
 | 1 | Lever `promise_regime` with three labelled regimes, none a recommendation | retired | `levers.json:121-122` `promise_regime: rule` (default), note at `:122` cites 339c and `model-specs/promise-regimes.md` (exists) | matches |
-| 2 | Study | retired | `results/promise-regimes/` | matches |
+| 2 | Study | retired | `results/339c-promise-regimes/` | matches |
 | 3 | A coverage floor `promise_cover` fixes the promise (313c) | 313c found none holds in 54 of 72 cells | `levers.json` note keeps `promise_cover` and `promise_k` under the `rule` regime | superseded (313c by 339c) |
 
 ### 340c
@@ -255,7 +255,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 348c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | `results/papers-check/report.md` (new) | retired | file exists (the only file in the folder) | matches |
+| 1 | `results/348c-papers-check/report.md` (new) | retired | file exists (the only file in the folder) | matches |
 
 ### 349c
 | # | Instruction | Reported | Code or file | Status |
@@ -311,7 +311,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 358c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | `model-specs/assumptions-ledger.md` (new), nothing else | retired | file exists (89 lines); `results/ledger-sizes/` is a different folder | matches |
+| 1 | `model-specs/assumptions-ledger.md` (new), nothing else | retired | file exists (89 lines); `results/362c-ledger-sizes/` is a different folder | matches |
 
 ## Briefs 359 to 365
 
@@ -335,7 +335,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 362c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Ledger meta fields in the run and the measured sizes | retired; decisions: the mismatch was a study bug (a dry-mode import) | `out/final_run.py:6,41` conventions and `_meta` check `missing`; `results/ledger-sizes/` (`report.md`, `run.py`) | matches |
+| 1 | Ledger meta fields in the run and the measured sizes | retired; decisions: the mismatch was a study bug (a dry-mode import) | `out/final_run.py:6,41` conventions and `_meta` check `missing`; `results/362c-ledger-sizes/` (`report.md`, `run.py`) | matches |
 
 ### 363r
 | # | Instruction | Reported | Code or file | Status |
@@ -345,8 +345,8 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 364c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Lever for one signed pace control, off by default | retired | `levers.json:17-18` `council_control: off`, note cites 364c, `model-specs/pace.md` section 3, `results/proactive-council/design.md` | matches |
-| 2 | Results | retired | `results/proactive-council/` (`design.md`, `cells_grid.csv`, `cells_variants.csv`, `meta_grid.json`) and `results/proactive-council-threshold/` | matches |
+| 1 | Lever for one signed pace control, off by default | retired | `levers.json:17-18` `council_control: off`, note cites 364c, `model-specs/pace.md` section 3, `results/364c-proactive-council/design.md` | matches |
+| 2 | Results | retired | `results/364c-proactive-council/` (`design.md`, `cells_grid.csv`, `cells_variants.csv`, `meta_grid.json`) and `results/386c-proactive-council-threshold/` | matches |
 
 ### 365c
 | # | Instruction | Reported | Code or file | Status |
@@ -358,7 +358,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 366c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Fix the dry-mode import horizon in the study; touch `results/ledger-sizes/` and `model-specs/assumptions-ledger.md`, not `results/292c-headline/run.py`, not `model/` | PR 148 merged 2026-12-11 | `results/ledger-sizes/` (`report.md`, `run.py`, `sizes.json`, `tables.md`); the ledger lists sizes (`assumptions-ledger.md:5`) | matches |
+| 1 | Fix the dry-mode import horizon in the study; touch `results/362c-ledger-sizes/` and `model-specs/assumptions-ledger.md`, not `results/292c-headline/run.py`, not `model/` | PR 148 merged 2026-12-11 | `results/362c-ledger-sizes/` (`report.md`, `run.py`, `sizes.json`, `tables.md`); the ledger lists sizes (`assumptions-ledger.md:5`) | matches |
 
 ### 367c
 | # | Instruction | Reported | Code or file | Status |
@@ -478,7 +478,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
 | 1 | The threshold as a second control of the proactive council | status "done" | `core/threshold.py:26,54` path `controlled`; `levers.json` `council_control_note` | matches |
-| 2 | `results/proactive-council-threshold/` | brief | `cells_core.csv`, `cells_variants.csv`, `design.md`, `meta_core.json` | matches |
+| 2 | `results/386c-proactive-council-threshold/` | brief | `cells_core.csv`, `cells_variants.csv`, `design.md`, `meta_core.json` | matches |
 | 3 | `model-specs/pace.md` updated | brief | `pace.md` has no `controlled` hit by grep (it mentions the threshold in its lever list) | cannot tell |
 
 ## Briefs 387 to 394 (no 393c; 393w below)
@@ -554,7 +554,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 399c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Multi-instrument council in `core/council.py`: pace, threshold and a rate multiplier | S1 to S3 merged (PRs 182, 194, 210, 216); retired 2026-12-14 | `core/council.py:121,125` (`ORDERS` of rate, pace, threshold; "399c: the three instruments' settings ... bands"); `levers.json:124` `rate_control_note` cites 399c and `results/multi-instrument-council/design.md`; `tests/model/model_v3/test_multi_instrument.py`, `test_council.py` | matches |
+| 1 | Multi-instrument council in `core/council.py`: pace, threshold and a rate multiplier | S1 to S3 merged (PRs 182, 194, 210, 216); retired 2026-12-14 | `core/council.py:121,125` (`ORDERS` of rate, pace, threshold; "399c: the three instruments' settings ... bands"); `levers.json:124` `rate_control_note` cites 399c and `results/399c-multi-instrument-council/design.md`; `tests/model/model_v3/test_multi_instrument.py`, `test_council.py` | matches |
 
 ## Summary
 

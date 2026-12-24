@@ -25,7 +25,7 @@ ap.add_argument('--paths', type=int, default=200)
 ap.add_argument('--seed', type=int, default=20261118)
 ap.add_argument('--out', default='reproduce-out')
 A = ap.parse_args()
-SIT, X, NET, NET_PER_K = 'a', 10.0, 1.0, 6.09                                      # NET_PER_K as results/phased-design/run.py (the mean unit gain of 293c)
+SIT, X, NET, NET_PER_K = 'a', 10.0, 1.0, 6.09                                      # NET_PER_K as results/299c-phased-design/run.py (the mean unit gain of 293c)
 STORED_PATHS, STORED_SEEDS = 1000, 2                                                # pace-map-tranche.md: the mean of seeds 20261118 and 20261125, 1,000 paths each
 Z = 3.0
 

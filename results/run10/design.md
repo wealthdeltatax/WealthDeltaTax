@@ -1,6 +1,6 @@
 # Run 10 (415c S1): the design, counted
 
-Agent 6, 2026-12-18, from the 415c brief as trimmed on 2026-12-17 (the fund's rules are 436c, the reverse hypotheses 435c), the 427c plan (`results/pre-run-10/plan.md`, measured cost) and the arm settings read out of the 408c to 413c, 424c reports. Nothing here is a choice of the model: every axis is a map axis with a label, and a region outside the grid is unknown, not failed or passed.
+Agent 6, 2026-12-18, from the 415c brief as trimmed on 2026-12-17 (the fund's rules are 436c, the reverse hypotheses 435c), the 427c plan (`results/427c-pre-run-10/plan.md`, measured cost) and the arm settings read out of the 408c to 413c, 424c reports. Nothing here is a choice of the model: every axis is a map axis with a label, and a region outside the grid is unknown, not failed or passed.
 
 ## What is held fixed
 Situations a (1.1% wealth growth, net financial and pension) and b (2.1%, all four classes), never pooled; the rebased pack; levy N1 unless the arm says otherwise; the lien on, `lien_netting` net; the uncapped fund (A2, s 6); promise regime backstop; 300 years; seeds 20261118, 20261125, 20261201; the proactive council is `BASE_CTL` of run 9 (lag 1, rate only rises, the 400c front schedule as 399c and 400c leave it). Three seeds for every arm except the 10,000-path grid cases (one seed, as run 9) and the coarse two-phase sweep (two seeds, 500 paths).

@@ -17,8 +17,8 @@ jobs:
     with:
       brief: 419c
       role: ${{ inputs.by || 'code' }}
-      driver: results/productivity-trace/run.py --workers {nproc} --out out
-      tables: results/productivity-trace/tables.py out
+      driver: results/419c-productivity-trace/run.py --workers {nproc} --out out
+      tables: results/419c-productivity-trace/tables.py out
       out_dir: out
       artifact: 419c-results
       print: cells.csv flips.csv meta.json

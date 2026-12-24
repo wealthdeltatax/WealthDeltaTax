@@ -62,7 +62,7 @@ FS.kw = _kw
 
 
 def with_control(base):
-    """As results/proactive-council/run.py: a negative level reinstates before D is read, a positive level scales the cap x of the planned step."""
+    """As results/364c-proactive-council/run.py: a negative level reinstates before D is read, a positive level scales the cap x of the planned step."""
     class ProCouncil(base):
         def demand(self, t):
             if self.ctl is None:

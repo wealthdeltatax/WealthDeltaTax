@@ -1,6 +1,6 @@
 """251c tables from the saved outputs of run.py (no model run). Run from the repo root:  python -I results/251c-headline-cases/tables.py [DIR]   (DIR holds headline_points.json, headline_paths.npz, headline_series.npz, headline_factors.csv, solve.json)
 Writes under DIR: by_s_x.csv (every case and x: success and fund failure with Wilson 95%, seeds, fill year, P14), boundary.csv (x* per case, pooled with a path bootstrap, per seed, PCHIP check, years to replace), growth.csv, series_by_decade.csv,
-comparison_247c.csv, equality.json, quotable.csv, tables.md. Compares with `results/reinvest/` (247c, 200 paths) and `results/239c-boundary/` (239c, 1,000 paths, s = 0)."""
+comparison_247c.csv, equality.json, quotable.csv, tables.md. Compares with `results/247c-reinvest/` (247c, 200 paths) and `results/239c-boundary/` (239c, 1,000 paths, s = 0)."""
 import sys, json, csv, os
 import numpy as np
 from scipy.interpolate import PchipInterpolator
@@ -170,8 +170,8 @@ json.dump(eq, open(f'{D}/equality.json', 'w'), indent=1)
 # ---- comparison with 247c (200 paths, seed 20261118): success at the integer x, and the boundary; s = 85 interpolated between s 80 and s 90
 cmp_rows = []
 old = {}
-if os.path.exists('results/reinvest/boundary.csv'):
-    for r in csv.DictReader(open('results/reinvest/boundary.csv')):
+if os.path.exists('results/247c-reinvest/boundary.csv'):
+    for r in csv.DictReader(open('results/247c-reinvest/boundary.csv')):
         old[int(r['s_pct'])] = {x: 1 - float(r[f'fail_x{x}']) for x in range(1, 11)}
     old[85] = {x: (old[80][x] + old[90][x]) / 2 for x in range(1, 11)}
     old_is = {0: 'measured', 50: 'measured', 85: 'interpolated (mean of s 80 and 90)'}

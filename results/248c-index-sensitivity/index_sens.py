@@ -13,7 +13,7 @@ sys.path.insert(0, 'model'); _argv = sys.argv; sys.argv = ['x', '--arm', 'househ
 def _load(name, path):
     s = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 sw = _load('sw', 'results/screening/sweep.py'); s2 = _load('s2', 'results/screening/sweep_series2.py'); s3 = _load('s3', 'results/screening/sweep_series3.py'); s4 = _load('s4', 'results/screening/sweep_series4.py')
-tr = _load('tr', 'results/rate-trace/trace.py')
+tr = _load('tr', 'results/235c-rate-trace/trace.py')
 sys.argv = _argv
 from dataclasses import replace
 import numpy as np

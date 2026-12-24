@@ -20,7 +20,7 @@ ap.add_argument('--smoke', action='store_true')
 ARGS = ap.parse_args()
 _argv = sys.argv
 sys.argv = ['x', '--stage', 'payers', '--workers', '1']       # 307c's argument parser runs at import; its stages sit under __main__ and do not run
-_spec = importlib.util.spec_from_file_location('run307', 'results/pace-rule-anomalies/run.py')
+_spec = importlib.util.spec_from_file_location('run307', 'results/307c-pace-rule-anomalies/run.py')
 P7 = importlib.util.module_from_spec(_spec)
 sys.modules['run307'] = P7
 _spec.loader.exec_module(P7)

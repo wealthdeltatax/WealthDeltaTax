@@ -23,7 +23,7 @@ Checks, all six cells in the rerun:
 - **Sources identity:** M1a + M1b + M1c - M1d = M1, residual 0 % of GDP. This holds by construction (M1 is built this way), so it is a bookkeeping check and not a test of the model.
 - **383c stock identity:** the change in L equals the signed terms (return, receipts, refunds, costs, replacement, release and repayment, cap cut and rebate, planned draw). Largest residual 3.5e-08 to 4.7e-08 % of GDP in a and b at x 5 and 10, 6.0e-09 and 1.7e-08 at x 30. Bound 1e-6.
 - **M1c re-derived** from the stock change and the return: residual 0.
-- **Gain reconstruction** (payers' gain rebuilt as `results/rate-trace` does): relative error 5e-16 or less.
+- **Gain reconstruction** (payers' gain rebuilt as `results/235c-rate-trace` does): relative error 5e-16 or less.
 
 ## Test 1: does the take rise, fall or hold with private wealth?
 

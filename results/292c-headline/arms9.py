@@ -1,5 +1,5 @@
 """392c S2: the arm cells of run 9, run by `results/292c-headline/run.py --suite run9` (`job()` kind `arm`). READ-ONLY on the model and on the study drivers: the proactive council's control and its study hook are put on the run's own council classes exactly as
-results/proactive-council/run.py does it (`with_control`, `FS.repl`), the failure summary is 364c's `summarize` (read from its source, not copied), the 391c cap is set as results/391c-fund-cap-council/run.py sets it, the descents as 385c's `thr` spec, and the 397c cells run through 397c's own driver (`run_chunk`).
+results/364c-proactive-council/run.py does it (`with_control`, `FS.repl`), the failure summary is 364c's `summarize` (read from its source, not copied), the 391c cap is set as results/391c-fund-cap-council/run.py sets it, the descents as 385c's `thr` spec, and the 397c cells run through 397c's own driver (`run_chunk`).
 One arm cell = the three seeds of the run, 1,000 paths each, one row a seed (arms.csv); the shares are exact when the three rows are averaged, a median is a median of one seed's 1,000 paths. Nothing here chooses a setting: every cell is a scenario."""
 import ast
 import importlib.util
@@ -8,8 +8,8 @@ from pathlib import Path
 
 import numpy as np
 
-BASE_CTL = dict(levels=5, r_low=10.0, r_high=30.0, k=3, lag=0, ewma=1, dead=0.0, step=None, dwell=0)          # 364c's base control (results/proactive-council/run.py)
-THR_CTL = dict(path='controlled', w_start=4.0, w_low=0.5, steps=6, start=1.0, r_low=20.0, r_high=40.0, lag=0, ewma=1, dwell=0, up=True, max_passes=40)   # 386c's threshold control (results/proactive-council-threshold/run.py)
+BASE_CTL = dict(levels=5, r_low=10.0, r_high=30.0, k=3, lag=0, ewma=1, dead=0.0, step=None, dwell=0)          # 364c's base control (results/364c-proactive-council/run.py)
+THR_CTL = dict(path='controlled', w_start=4.0, w_low=0.5, steps=6, start=1.0, r_low=20.0, r_high=40.0, lag=0, ewma=1, dwell=0, up=True, max_passes=40)   # 386c's threshold control (results/386c-proactive-council-threshold/run.py)
 HI = 10_000_000                                                                                              # 385c's start of a descent (results/threshold-grid/run.py)
 CTL = [None]                                                                                                 # the pace control of the cell being run (None: off)
 _CACHE = {}
@@ -18,11 +18,11 @@ _CACHE = {}
 def summary_functions():
     """364c's `q`, `times`, `summarize` and BREACH, taken from its source so the arm rows are measured as 364c measured."""
     if 'f' not in _CACHE:
-        tree = ast.parse(Path('results/proactive-council/run.py').read_text(encoding='utf-8'))
+        tree = ast.parse(Path('results/364c-proactive-council/run.py').read_text(encoding='utf-8'))
         keep = [n for n in tree.body if (isinstance(n, ast.FunctionDef) and n.name in ('q', 'times', 'summarize')) or (isinstance(n, ast.Assign) and any(getattr(t, 'id', '') == 'BREACH' for t in n.targets))]
-        assert len(keep) == 4, 'results/proactive-council/run.py no longer has q, times, summarize and BREACH'
+        assert len(keep) == 4, 'results/364c-proactive-council/run.py no longer has q, times, summarize and BREACH'
         ns = {'np': np}
-        exec(compile(ast.Module(keep, []), 'results/proactive-council/run.py', 'exec'), ns)
+        exec(compile(ast.Module(keep, []), 'results/364c-proactive-council/run.py', 'exec'), ns)
         _CACHE['f'] = ns
     return _CACHE['f']
 

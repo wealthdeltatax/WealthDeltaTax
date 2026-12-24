@@ -1,4 +1,4 @@
-# 364c: the proactive council beside the unreactive baseline over 288c's grid (results/proactive-council/). A study run: starts by dispatch or a [run] commit.
+# 364c: the proactive council beside the unreactive baseline over 288c's grid (results/364c-proactive-council/). A study run: starts by dispatch or a [run] commit.
 # Stages: grid (24 cells, the unreactive cell and the base control at lag 0, 1, 3) and variants (the reference and x 20, one change at a time from the base control). Files printed in the log: cells.csv, meta.json (read with project/tools/decode_read.py).
 # A head commit with [smoke] (and not [run]) runs both at smoke size (50 paths, 30 years, two cells): a check of the driver, not the study.
 name: 364c proactive council
@@ -25,7 +25,7 @@ jobs:
     with:
       brief: 364c
       role: ${{ inputs.by || 'code' }}
-      driver: results/proactive-council/run.py --stage ${{ matrix.stage }} --workers -1 ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
+      driver: results/364c-proactive-council/run.py --stage ${{ matrix.stage }} --workers -1 ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
       out_dir: out
       artifact: ${{ format('proactive-council-{0}-{1}', matrix.stage, github.run_id) }}
       timeout: 355

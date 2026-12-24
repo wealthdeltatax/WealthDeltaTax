@@ -44,7 +44,7 @@ def _load(name, path):
 
 ES = _load('es311', 'results/311c-effects-stage-one/run.py')                           # 311c's driver: its checks, bloc record, be.py (it loads 306c's)
 sys.argv = ['x', '--workers', '1', '--stage', 'smoke']
-PD = _load('pd299', 'results/phased-design/run.py')                              # 299c's: the tranche levy's pace, spec and the council's context
+PD = _load('pd299', 'results/299c-phased-design/run.py')                              # 299c's: the tranche levy's pace, spec and the council's context
 sys.argv = _argv
 import numpy as np
 from model_v3.core import effects as ef

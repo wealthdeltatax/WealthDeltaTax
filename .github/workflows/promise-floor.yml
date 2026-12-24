@@ -1,4 +1,4 @@
-# 313c: the refund promise for the whole life of the system (results/promise-floor/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
+# 313c: the refund promise for the whole life of the system (results/313c-promise-floor/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
 name: 313c promise-floor study
 run-name: 313c ${{ inputs.by || 'code' }} promise-floor study
 on:
@@ -18,8 +18,8 @@ jobs:
     with:
       brief: 313c
       role: ${{ inputs.by || 'code' }}
-      driver: results/promise-floor/run.py --workers {nproc} --out out
-      tables: results/promise-floor/tables.py out
+      driver: results/313c-promise-floor/run.py --workers {nproc} --out out
+      tables: results/313c-promise-floor/tables.py out
       out_dir: out
       artifact: promise-floor-results
       timeout: 355

@@ -40,7 +40,7 @@ if ARGS.mode == 'full' and ARGS.confirm_full != ('392c' if ARGS.suite == 'run9' 
 DRY = ARGS.mode == 'dry'
 _argv = sys.argv
 sys.argv = ['x', '--workers', '1']                       # 310c's driver parses its own arguments at import; its stages sit under __main__ and do not run
-_s = importlib.util.spec_from_file_location('pc310', 'results/promise-constraint/run.py')
+_s = importlib.util.spec_from_file_location('pc310', 'results/310c-promise-constraint/run.py')
 PC = importlib.util.module_from_spec(_s)
 sys.modules['pc310'] = PC
 _s.loader.exec_module(PC)

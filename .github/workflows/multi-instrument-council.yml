@@ -1,4 +1,4 @@
-# 399c: the multi-instrument proactive council (pace, threshold, rate multiplier) on 385c reference cells (results/multi-instrument-council/). A study run: starts by dispatch or a [run] commit.
+# 399c: the multi-instrument proactive council (pace, threshold, rate multiplier) on 385c reference cells (results/399c-multi-instrument-council/). A study run: starts by dispatch or a [run] commit.
 # Stages: core (the baselines, the rate, pairs, all three and the orderings) and variants (all three one change at a time). A head commit with [smoke] (and not [run]) runs both at smoke size.
 name: 399c multi-instrument council
 run-name: 399c ${{ inputs.by || 'code' }} multi-instrument council ${{ inputs.stage || 'core and variants' }}
@@ -24,7 +24,7 @@ jobs:
     with:
       brief: 399c
       role: ${{ inputs.by || 'code' }}
-      driver: results/multi-instrument-council/run.py --stage ${{ matrix.stage }} --workers -1 ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
+      driver: results/399c-multi-instrument-council/run.py --stage ${{ matrix.stage }} --workers -1 ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
       out_dir: out
       artifact: ${{ format('multi-instrument-council-{0}-{1}', matrix.stage, github.run_id) }}
       timeout: 355

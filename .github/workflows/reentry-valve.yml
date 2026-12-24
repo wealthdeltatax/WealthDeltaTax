@@ -1,4 +1,4 @@
-# 269c: a re-entry valve (results/reentry-valve/valve.py, importing the 256c driver): V1 (last retired tax), V2 (cheapest first), V3 (phase two, VAT first) at r 0.25 and 0.5 on the passive rule, and G1 alone and with V1, at the corrected reinvestment shares (1.1% and 2.1%),
+# 269c: a re-entry valve (results/269c-reentry-valve/valve.py, importing the 256c driver): V1 (last retired tax), V2 (cheapest first), V3 (phase two, VAT first) at r 0.25 and 0.5 on the passive rule, and G1 alone and with V1, at the corrected reinvestment shares (1.1% and 2.1%),
 # scenarios none and A1 to A4; stage 1 at 200 paths (x 3, 4 and 5, 6), stage 2 at 1,000 paths (x 4 and 6). A study run, not a check: it starts on a push to the brief's branch that changes the driver or the tables, or by hand; never on a pull request or on main.
 # About 20 to 60 minutes on a hosted 4-core runner. The outputs are uploaded as one artifact.
 name: 269c reentry-valve study
@@ -7,7 +7,7 @@ run-name: 269c ${{ inputs.by || 'code' }} reentry-valve study
 on:
   push:
     branches: ['brief/269-reentry-valve']
-    paths: ['results/reentry-valve/valve.py', 'results/reentry-valve/tables.py']
+    paths: ['results/269c-reentry-valve/valve.py', 'results/269c-reentry-valve/tables.py']
   workflow_dispatch:
     inputs:
       by:
@@ -54,10 +54,10 @@ jobs:
       - name: The study (each stage prints when it ends)
         run: |
           mkdir -p valve-out
-          python -I results/reentry-valve/valve.py --workers "$(nproc)" --out valve-out 2>&1 | tee valve-out/run.log
+          python -I results/269c-reentry-valve/valve.py --workers "$(nproc)" --out valve-out 2>&1 | tee valve-out/run.log
 
       - name: Tables
-        run: python -I results/reentry-valve/tables.py valve-out 2>&1 | tee valve-out/tables.log | tail -3
+        run: python -I results/269c-reentry-valve/tables.py valve-out 2>&1 | tee valve-out/tables.log | tail -3
 
       - name: Summary
         if: always()

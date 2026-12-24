@@ -14,7 +14,7 @@ ap.add_argument('--smoke', action='store_true')
 ARGS = ap.parse_args()
 _argv = sys.argv
 sys.argv = ['x', '--workers', '1', '--stage', 'smoke']        # 299c's driver parses its own arguments at import; its stages sit under __main__ and do not run
-_s = importlib.util.spec_from_file_location('pd299', 'results/phased-design/run.py')
+_s = importlib.util.spec_from_file_location('pd299', 'results/299c-phased-design/run.py')
 PD = importlib.util.module_from_spec(_s)
 sys.modules['pd299'] = PD
 _s.loader.exec_module(PD)

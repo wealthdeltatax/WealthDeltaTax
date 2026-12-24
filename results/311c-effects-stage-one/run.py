@@ -47,7 +47,7 @@ def _load(name, path):
     return m
 
 
-pc = _load('pc311', 'results/pace-of-replacement/run.py')                          # 306c's driver: its base cell, constants and per-path record (it loads 293c's and 268c's)
+pc = _load('pc311', 'results/306c-pace-of-replacement/run.py')                          # 306c's driver: its base cell, constants and per-path record (it loads 293c's and 268c's)
 be = _load('be311', 'results/311c-effects-stage-one/be.py')
 sys.argv = _argv
 import numpy as np

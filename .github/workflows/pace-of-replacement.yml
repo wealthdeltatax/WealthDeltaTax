@@ -1,4 +1,4 @@
-# 306c: what sets the pace of replacement (results/pace-of-replacement/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
+# 306c: what sets the pace of replacement (results/306c-pace-of-replacement/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
 name: 306c pace-of-replacement study
 run-name: 306c ${{ inputs.by || 'code' }} pace-of-replacement study
 on:
@@ -18,8 +18,8 @@ jobs:
     with:
       brief: 306c
       role: ${{ inputs.by || 'code' }}
-      driver: results/pace-of-replacement/run.py all --workers {nproc} --out out
-      tables: results/pace-of-replacement/tables.py out
+      driver: results/306c-pace-of-replacement/run.py all --workers {nproc} --out out
+      tables: results/306c-pace-of-replacement/tables.py out
       out_dir: out
       artifact: pace-of-replacement-results
       timeout: 330

@@ -7,7 +7,7 @@ import sys, os, csv, json, glob, argparse
 
 ap = argparse.ArgumentParser()
 ap.add_argument('inputs', nargs='+')
-ap.add_argument('--lines', default='results/replaced-revenue/lines.csv')
+ap.add_argument('--lines', default='results/287c-replaced-revenue/lines.csv')
 ap.add_argument('--run', default='47515711843', help='run id of the council run (default: 268c study run that made final-run 6 and 7)')
 ap.add_argument('--lines-run', default='47547597082', help='run id of the lines file (default: 287c study run)')
 ap.add_argument('--out')

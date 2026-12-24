@@ -33,7 +33,7 @@ BASE_CTL = dict(levels=5, r_low=10.0, r_high=30.0, k=3, lag=1, ewma=1, dead=0.0,
 CTL = [None]
 RS = [None]
 _orig_repl = FS.repl
-FS.repl = lambda ctx: {**_orig_repl(ctx), **({'council': dict(CTL[0])} if CTL[0] is not None else {})}      # as results/proactive-council/run.py
+FS.repl = lambda ctx: {**_orig_repl(ctx), **({'council': dict(CTL[0])} if CTL[0] is not None else {})}      # as results/364c-proactive-council/run.py
 
 
 def with_control(base):

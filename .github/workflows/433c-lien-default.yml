@@ -1,4 +1,4 @@
-# 433c: why the assessed gain tax falls with the pension-gain lien on (S1), the restated base (S4) (results/pension-lien-default/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
+# 433c: why the assessed gain tax falls with the pension-gain lien on (S1), the restated base (S4) (results/433c-pension-lien-default/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
 # A head commit message with [smoke] as well runs the driver on 20 paths and 150 years (a check that it runs; not the study). Read a finished run with .github/workflows/read.yml (291c) or the log (decode_read.py).
 name: 433c lien default study
 run-name: 433c ${{ inputs.by || 'code' }} lien default study
@@ -19,8 +19,8 @@ jobs:
     with:
       brief: 433c
       role: ${{ inputs.by || 'code' }}
-      driver: results/pension-lien-default/run.py --workers {nproc} --out out ${{ contains(github.event.head_commit.message, '[smoke]') && '--smoke' || '' }}
-      tables: results/pension-lien-default/tables.py out
+      driver: results/433c-pension-lien-default/run.py --workers {nproc} --out out ${{ contains(github.event.head_commit.message, '[smoke]') && '--smoke' || '' }}
+      tables: results/433c-pension-lien-default/tables.py out
       out_dir: out
       artifact: lien-default-results
       timeout: 120

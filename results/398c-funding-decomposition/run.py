@@ -40,7 +40,7 @@ def decades(T):
 
 
 def series(raw, seed_pct):
-    """The (T, P) records the tables read. Nothing is a model input; each is read from the run's record, the take factors rebuilt as `results/rate-trace/trace.py` does (and checked against the run's own wgain)."""
+    """The (T, P) records the tables read. Nothing is a model input; each is read from the run's record, the take factors rebuilt as `results/235c-rate-trace/trace.py` does (and checked against the run's own wgain)."""
     r, f, fl, run = raw.r, raw.r['fund'], raw.fl, raw.run
     g = lambda k: np.asarray(f[k], float)
     gdp = np.asarray(r['gdp'], float)

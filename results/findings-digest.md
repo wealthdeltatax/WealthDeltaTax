@@ -18,7 +18,7 @@ Brief 406w, 2026-12-13; updated by brief 414w, 2026-12-16 and brief 437w, 2026-1
 5. **Part of the assessed gain tax was charged to nothing** (42% in the traced cell). A switch that collects it as a lien is built, off by default (block 2).
 6. **New lever studies:** two-phase council, falling required taxes, coupled corporate levy, levy top-up, threshold indexation (blocks 4 and 7).
 
-**Terms.** Source: `model-specs/limitations.md`, `results/proactive-council/report.md`, `results/382c-failure-archetypes/report.md`, `results/383c-fund-size/report.md`.
+**Terms.** Source: `model-specs/limitations.md`, `results/364c-proactive-council/report.md`, `results/382c-failure-archetypes/report.md`, `results/383c-fund-size/report.md`.
 - Situations (a) and (b): wealth growth of 1.1 and 2.1 points over GDP. They are never pooled.
 - x: the pace, the share of a retired tax's original receipts removed each year, in %. N1, N2, N3: corporate levy tranches of rising size.
 - D: the replaced revenue. L: the fund's long reserve. Runway: years that L covers the gap between D and the cash paid.
@@ -68,9 +68,9 @@ In (a) the take falls although payers' wealth over GDP rises from 5.05 to 16.98 
 
 **The return carries the fund, in the mean only.** In (a), run 9 unreactive, the fund's return exceeds the take in every decade from year 21 at x 5 to 50 and is 97% of gross additions in years 91 to 100 at x 5 and 10. This is carried by the paths that compound: at x 30 the median fund is 30% of GDP at year 100 against a mean of 959%. Source: `results/408c-headline-second-reading/report.md`.
 
-**Early years.** Under the proactive council nothing is replaced in years 1 to 10; the pace x, not the runway, limits the next four decades. Source: `results/limits-of-the-nine/report.md`.
+**Early years.** Under the proactive council nothing is replaced in years 1 to 10; the pace x, not the runway, limits the next four decades. Source: `results/409c-limits-of-the-nine/report.md`.
 
-**An allocation gap in the take.** Basis: situation (a), corporate levy coupled to retirement, x 10, 1,000 paths, one seed, years 91 to 100. Lines holding a pension and no units on any route were assessed for gain tax that was neither paid, carried as a lien nor written off: £294bn of £699bn a year (£810.5bn of £1,278.2bn, 63%, with the threshold held in pounds). With the switch `pension_gain_lien` on, receipts rise 1.42 times (2.86 to 4.05% of GDP), the fund at year 100 rises 1.1% and the breach share moves from 22.7 to 22.6%. The lien stock is 34.5% of GDP at year 100 and still rising. **Every other figure on this page is with the switch off**; whether it becomes the default is the author's call. Source: `results/receipts-trace/report.md`, `results/pension-lien/report.md`.
+**An allocation gap in the take.** Basis: situation (a), corporate levy coupled to retirement, x 10, 1,000 paths, one seed, years 91 to 100. Lines holding a pension and no units on any route were assessed for gain tax that was neither paid, carried as a lien nor written off: £294bn of £699bn a year (£810.5bn of £1,278.2bn, 63%, with the threshold held in pounds). With the switch `pension_gain_lien` on, receipts rise 1.42 times (2.86 to 4.05% of GDP), the fund at year 100 rises 1.1% and the breach share moves from 22.7 to 22.6%. The lien stock is 34.5% of GDP at year 100 and still rising. **Every other figure on this page is with the switch off**; whether it becomes the default is the author's call. Source: `results/421c-receipts-trace/report.md`, `results/425c-pension-lien/report.md`.
 
 **Not yet read:** other seeds and levies.
 
@@ -98,7 +98,7 @@ In (a) the take falls although payers' wealth over GDP rises from 5.05 to 16.98 
 
 In (a), a larger levy lowers the breach share: at x 10, 8.1 at N2 and 5.0 at N3; at x 20, 51.3 and 41.3.
 
-**On the rebased pack.** Political failure falls in 27 of the 32 grid cases and rises in none (mean 0.9 points); the fixed-return cell moves from 15.8 to 15.1% in (a) and 0.6 to 0.5% in (b). Source: `results/pack-rebase/report.md`, `results/return-size-drift/report.md`.
+**On the rebased pack.** Political failure falls in 27 of the 32 grid cases and rises in none (mean 0.9 points); the fixed-return cell moves from 15.8 to 15.1% in (a) and 0.6 to 0.5% in (b). Source: `results/389c-pack-rebase/report.md`, `results/return-size-drift/report.md`.
 
 **Run 9, unreactive and council.** Basis: N1, three seeds, rebased pack; share of paths that breach, %. Source: `results/408c-headline-second-reading/report.md`.
 
@@ -113,7 +113,7 @@ In (a), a larger levy lowers the breach share: at x 10, 8.1 at N2 and 5.0 at N3;
 
 ## 4. The councils
 
-**The pace is the instrument that matters.** Basis: one seed, 1,000 paths, N1, end threshold £150,000, pre-ruling rate range unless said; breach, %. Source: `results/multi-instrument-council/report.md`.
+**The pace is the instrument that matters.** Basis: one seed, 1,000 paths, N1, end threshold £150,000, pre-ruling rate range unless said; breach, %. Source: `results/399c-multi-instrument-council/report.md`.
 
 - With the pace control on, adding a rate multiplier or a threshold control does not move breach beyond noise (about a point).
 - The rate alone does not protect: (a) x 10, 19.6 against 15.1 unreactive. Its lowering side gives revenue away, so the rate now only rises (ruled 2026-12-14).
@@ -126,12 +126,12 @@ In (a), a larger levy lowers the breach share: at x 10, 8.1 at N2 and 5.0 at N3;
 - **They do not keep it.** Taxes return: at year 100 only 31 to 37% of the six's revenue is still replaced, and the runway falls under 5 years on 72 to 97% of paths. That the cap is too thin to hold the retirements is a reading, not tested.
 - No rule that replaces the six within 20 years, with breach at or under 5%, keeps more than 48% at year 100. No rule is chosen.
 
-**Two-phase council.** Basis: x as stated, two held-out seeds, 500 paths each; median year of the nine. Source: `results/limits-of-the-nine/report.md`.
+**Two-phase council.** Basis: x as stated, two held-out seeds, 500 paths each; median year of the nine. Source: `results/409c-limits-of-the-nine/report.md`.
 
 - At x 34 a second phase (`p2_f` 0.5) shortens (a) from 296.5 to 158.5 years; in (b) it lengthens, 121.5 against 113.5. A path that never gets there counts as 301. Breach is 0.2% or less.
 - It does not beat a plain x 70 council (190.8 in (a), 94.2 in (b)), so the faster pace is what helps. A deep cap slows the six to 83 to 105 years.
 
-**Levy top-up after a shortfall.** Breach and severity do not move in any setting. Borrowing falls 20 to 43% in (a), from 0.01 to 0.03% of GDP summed over 300 years. Source: `results/levy-top-up/report.md`.
+**Levy top-up after a shortfall.** Breach and severity do not move in any setting. Borrowing falls 20 to 43% in (a), from 0.01 to 0.03% of GDP summed over 300 years. Source: `results/412c-levy-top-up/report.md`.
 
 ## 5. Fund size and caps
 
@@ -212,7 +212,7 @@ In (a) the threshold and the size of the take decide failure; in (b) every as-bu
 | breach with an assumed 10% productivity gain | 25.7 | 19.2 | 12.4 |
 | payers at year 100, millions | 29.6 | 29.1 | 41.9 |
 
-The same gain lowers the fund's share of GDP (11% under the default) because GDP grows more than the fund does in pounds. Source: `results/productivity-trace/report.md`.
+The same gain lowers the fund's share of GDP (11% under the default) because GDP grows more than the fund does in pounds. Source: `results/419c-productivity-trace/report.md`.
 
 **Required taxes that fall as a share of GDP** (assumed sizes, none estimated; constant levy, x 23.7 in (a) and 49.4 in (b), 600 paths a cell). The six do not move. In (a), unreactive, a 10% cut on each of three channels (together about 28% of required taxes) takes breach from 48.8 to 26.3% and never-nine from 17.7 to 6.5%; in (b) breach falls from 23.0 to 1.8%. The proactive council already has no breach there. Paying down debt helps or harms according to how it affects the fund, which the model does not decide. Source: `results/required-tax-sweep/report.md`.
 
@@ -220,7 +220,7 @@ The same gain lowers the fund's share of GDP (11% under the default) because GDP
 
 ## 8. The pack and its vintage
 
-The pack is on the OBR October 2026 outturn (National Accounts): nine taxes 30.958% of GDP, six 7.701%. Source: `results/pack-rebase/report.md`. Five further lines moved to the same vintage later; the failure axes of the two reference cases are identical byte for byte, and some bloc and decile measures move by under half a point. Source: `results/pack-rebase/report-404c.md`.
+The pack is on the OBR October 2026 outturn (National Accounts): nine taxes 30.958% of GDP, six 7.701%. Source: `results/389c-pack-rebase/report.md`. Five further lines moved to the same vintage later; the failure axes of the two reference cases are identical byte for byte, and some bloc and decile measures move by under half a point. Source: `results/389c-pack-rebase/report-404c.md`.
 
 The ONS Round 8 wealth workbook held is the version before the 3 December 2026 correction notice. The cells to re-read are mapped; the corrected workbook was not yet published when the map was written. Source: `results/round8-correction/map.md`.
 

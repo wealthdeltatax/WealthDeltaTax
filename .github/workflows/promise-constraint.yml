@@ -1,4 +1,4 @@
-# 310c: the refund promise as a constraint (results/promise-constraint/). A study run: starts by dispatch or a [run] commit.
+# 310c: the refund promise as a constraint (results/310c-promise-constraint/). A study run: starts by dispatch or a [run] commit.
 name: 310c promise-constraint study
 run-name: 310c ${{ inputs.by || 'code' }} promise-constraint study
 on:
@@ -19,8 +19,8 @@ jobs:
     with:
       brief: 310c
       role: ${{ inputs.by || 'code' }}
-      driver: results/promise-constraint/run.py --workers {nproc} --paths ${{ inputs.paths || '1000' }} --out out
-      tables: results/promise-constraint/tables.py out
+      driver: results/310c-promise-constraint/run.py --workers {nproc} --paths ${{ inputs.paths || '1000' }} --out out
+      tables: results/310c-promise-constraint/tables.py out
       out_dir: out
       artifact: promise-constraint-results
       timeout: 350

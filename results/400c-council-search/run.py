@@ -108,7 +108,7 @@ SCEN = [('none', 'none', {}), ('A1', 'A1', {}), ('A2', 'A2', {}), ('A3', 'A3', {
 SCEN_BY = {s[0]: s for s in SCEN}
 CELLS = [(sit, s[0]) for sit in hr.SITS for s in SCEN]
 
-# ---- the study hook: 364c's control on the class the run builds (as results/proactive-council/run.py) -------------------------------------------------------------------------------------------------------------------------
+# ---- the study hook: 364c's control on the class the run builds (as results/364c-proactive-council/run.py) -------------------------------------------------------------------------------------------------------------------------
 CTL = [None]
 _orig_repl = FS.repl
 FS.repl = lambda ctx: {**_orig_repl(ctx), **({'council': dict(CTL[0])} if CTL[0] is not None else {})}
@@ -362,7 +362,7 @@ def identity():
         del a, b, built
     # committed numbers beside, not a pass or fail: both runs are older than 389c's pack rebase, so a difference is expected there and only there
     if not SMOKE:
-        p = committed('results/proactive-council/cells_grid.csv', sit='a', x='10', levy='N1', setting='base_lag1')
+        p = committed('results/364c-proactive-council/cells_grid.csv', sit='a', x='10', levy='N1', setting='base_lag1')
         f = committed('results/391c-fund-cap-council/data/cells_a_x10.csv', control='proactive', cap_x_gdp='5')
         beside['committed_364c'] = dict(breach_pct=p['fail_pct'], L100_pct_gdp_median=p['L100_p50'], six_median=p['six_p50'])
         beside['committed_391c_cap5'] = dict(breach_pct=f['ever_breach_pct'], L100_pct_gdp_median=f['L_y100_p50'])

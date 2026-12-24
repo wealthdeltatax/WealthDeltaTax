@@ -6,7 +6,7 @@ Two labelled counterfactuals, tested as the author decided (2026-12-17):
           growth (the headline's: 1.1 a, 2.1 b) and the fund's mean 4.74 %.
 Per cell: `summarize` of the proactive-council driver, and at the years 100, 200 and 300 the mean over paths of the nine's required receipts D, the net individual WDT T and the fund stock L (% of GDP), and the share of paths in which the
 combined-funding condition T + (r - g) L >= D holds (r the cell's fund return, g = 1.5704 %; the model's own `unmet` breach is `fail_pct`). The legacy 13.8 to 15.4 % of 430c is not used as T.
-EARLY CHECK (always 1,000 paths, seed 20261118, x 10): the base cell (no raise, R 0) equals 433c S4's stored row (results/pension-lien-default/base-cells.csv, lien net, base_lag1) in fail_pct, L100_p50, nine_p50 and wdt_bn, and the
+EARLY CHECK (always 1,000 paths, seed 20261118, x 10): the base cell (no raise, R 0) equals 433c S4's stored row (results/433c-pension-lien-default/base-cells.csv, lien net, base_lag1) in fail_pct, L100_p50, nine_p50 and wdt_bn, and the
 `raise` mode at the situation's own anchor equals the base cell. The run writes its outputs first, then exits non-zero if either fails.
 Actions only (but --smoke: 20 paths, 30 years, a check that the driver runs): NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/435c-carries-the-nine/run.py --workers N --out out [--coarse] [--smoke]   (by hand: PYTHONPATH=model, no -I)
 --coarse: two seeds, 500 paths (the first pass)."""
@@ -26,7 +26,7 @@ if ARGS.workers < 0:
 sys.path.insert(0, 'model')
 _argv = sys.argv
 sys.argv = ['x', '--stage', 'grid', '--out', '/tmp/_pc_unused'] + (['--smoke'] if ARGS.smoke else [])
-_s = importlib.util.spec_from_file_location('pc364', 'results/proactive-council/run.py')
+_s = importlib.util.spec_from_file_location('pc364', 'results/364c-proactive-council/run.py')
 pc = importlib.util.module_from_spec(_s)
 sys.modules['pc364'] = pc
 _s.loader.exec_module(pc)
@@ -174,7 +174,7 @@ def main():
         fh.write(','.join(cols) + '\n')
         for r in ok:
             fh.write(','.join(fmt(r.get(c)) for c in cols) + '\n')
-    stored = {(r['sit']): r for r in csv.DictReader(open('results/pension-lien-default/base-cells.csv')) if r['kind'] == 'cell' and r['lien'] == 'net' and r['council'] == 'base_lag1' and float(r['x']) == 10.0 and int(r['seed']) == hr.SEEDS[0]}
+    stored = {(r['sit']): r for r in csv.DictReader(open('results/433c-pension-lien-default/base-cells.csv')) if r['kind'] == 'cell' and r['lien'] == 'net' and r['council'] == 'base_lag1' and float(r['x']) == 10.0 and int(r['seed']) == hr.SEEDS[0]}
     keys = ('fail_pct', 'L100_p50', 'nine_p50', 'wdt_bn')
     close = lambda a, b: abs(float(a) - float(b)) <= 1e-5 * max(1.0, abs(float(b)))
     bad = {}

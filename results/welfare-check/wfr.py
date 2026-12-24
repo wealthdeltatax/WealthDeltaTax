@@ -219,7 +219,7 @@ SIGMA = 0.0822                                      # register I-D1b
 
 def m2_proxy():
     """The model's realised net WDT as a share of payer wealth, by decade (217c, x 5%, s 0, 200 paths): the median over paths of the decade mean of M1a / payer wealth over GDP (a ratio of path series, not the revenue-weighted M2)."""
-    z = np.load('results/reinvest/s0_series.npz')
+    z = np.load('results/247c-reinvest/s0_series.npz')
     a = z['full/x5_n3_E0_p0.75_o20/M1a']                                  # (100, 200), % of GDP
     w = z['full/x5_n3_E0_p0.75_o20/payer_wealth_over_gdp']               # (100, 200), ratio to GDP
     r = a / w                                                            # % of payer wealth a year

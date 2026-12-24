@@ -1,4 +1,4 @@
-"""Brief 364c: the proactive council's control (core/council.py, core/replacement.py `observe`, `_reinstate`; results/proactive-council/design.md): the band map, the runway, the lag, the symmetric pro rata reversal at once, the three
+"""Brief 364c: the proactive council's control (core/council.py, core/replacement.py `observe`, `_reinstate`; results/364c-proactive-council/design.md): the band map, the runway, the lag, the symmetric pro rata reversal at once, the three
 anti-oscillation parts, the stable definition by hand, that the control reads only what the year gives it, and that a control held at the top is the unreactive rule bit for bit. Numpy only."""
 import inspect
 

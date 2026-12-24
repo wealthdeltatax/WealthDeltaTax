@@ -33,8 +33,8 @@ Situation b: breach 0.6% to 0.5% (path 495 leaves, none enters); fund median at 
 
 ## Does 389c's own record account for it? Yes
 - The brief (S2, point 3) says to rerun the unreactive 288c cell on the new pack and report how far each failure axis moves against run 8: "expect small". The change is the nine starting receipts from 31.46% to 30.958% of GDP (OBR October 2026 outturn) and the six of phase 1.
-- `results/pack-rebase/report.md` reports the same direction and size on the reference cell at 10,000 paths: political failure 16.5% to 15.8% in a and 1.2% to 1.0% in b, falling in 27 of 32 cases and rising in none. The fixed-return cell here falls by 0.7 points in a as well. **The two 15.8% figures are a coincidence of rounding:** 389c's is the rebased pack at 10,000 paths, 401c's is the old pack at 1,000 paths.
-- 389c's merge commit message says only what the pack change is, not the effect; its change report and `results/pack-rebase/report.md` carry the effect.
+- `results/389c-pack-rebase/report.md` reports the same direction and size on the reference cell at 10,000 paths: political failure 16.5% to 15.8% in a and 1.2% to 1.0% in b, falling in 27 of 32 cases and rising in none. The fixed-return cell here falls by 0.7 points in a as well. **The two 15.8% figures are a coincidence of rounding:** 389c's is the rebased pack at 10,000 paths, 401c's is the old pack at 1,000 paths.
+- 389c's merge commit message says only what the pack change is, not the effect; its change report and `results/389c-pack-rebase/report.md` carry the effect.
 
 ## What the check found about the drivers
 413c's `off` cell equals 401c's `off` cell at every one of the 26 distinct commits scanned (same breach set; the anchor round trip `100 x / 100` is exact for both anchors and the zero shift on the fund's return changes nothing). So the 15.8 to 15.1 move is not a driver difference.

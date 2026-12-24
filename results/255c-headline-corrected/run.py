@@ -30,7 +30,7 @@ def _load(name, path):
     return m
 
 
-H = _load('hc', 'results/251c-headline-cases/run.py')                       # imports results/reinvest/run.py as `rv`
+H = _load('hc', 'results/251c-headline-cases/run.py')                       # imports results/247c-reinvest/run.py as `rv`
 sys.argv = _argv
 import numpy as np
 C = _load('corr', 'results/255c-headline-corrected/corr.py')

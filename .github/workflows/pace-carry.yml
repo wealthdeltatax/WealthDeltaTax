@@ -1,4 +1,4 @@
-# 312c: a smooth pace rule, the remainder carried (results/pace-carry/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
+# 312c: a smooth pace rule, the remainder carried (results/312c-pace-carry/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
 name: 312c pace-carry study
 run-name: 312c ${{ inputs.by || 'code' }} pace-carry study
 on:
@@ -18,8 +18,8 @@ jobs:
     with:
       brief: 312c
       role: ${{ inputs.by || 'code' }}
-      driver: results/pace-carry/run.py --workers {nproc} --out out
-      tables: results/pace-carry/tables.py out
+      driver: results/312c-pace-carry/run.py --workers {nproc} --out out
+      tables: results/312c-pace-carry/tables.py out
       out_dir: out
       artifact: pace-carry-results
       timeout: 330

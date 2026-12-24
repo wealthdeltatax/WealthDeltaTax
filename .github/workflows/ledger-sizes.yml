@@ -1,4 +1,4 @@
-# 362c S2: the measured sizes of ledger rows N10, N12, N15, N17, N19, N22, N31 (results/ledger-sizes/). A study run: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
+# 362c S2: the measured sizes of ledger rows N10, N12, N15, N17, N19, N22, N31 (results/362c-ledger-sizes/). A study run: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
 # [smoke] as well runs 50 paths over 30 years (a check that the driver runs; not the study).
 name: 362c ledger sizes study
 run-name: 362c ${{ inputs.by || 'code' }} ledger sizes study
@@ -18,8 +18,8 @@ jobs:
     with:
       brief: 362c
       role: ${{ inputs.by || 'code' }}
-      driver: results/ledger-sizes/run.py --workers {nproc} --out out ${{ contains(github.event.head_commit.message, '[smoke]') && '--smoke' || '' }}
-      tables: results/ledger-sizes/tables.py out
+      driver: results/362c-ledger-sizes/run.py --workers {nproc} --out out ${{ contains(github.event.head_commit.message, '[smoke]') && '--smoke' || '' }}
+      tables: results/362c-ledger-sizes/tables.py out
       out_dir: out
       artifact: ledger-sizes-results
       timeout: 180

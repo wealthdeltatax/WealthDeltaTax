@@ -1,7 +1,7 @@
 """309c: the cost of stopping: at each year N, what the WDT still owes and what has to be put back. ANALYSIS ONLY: nothing under `model/` changes. Definitions: `model-specs/cost-of-stopping.md`.
 Run from the repo root (Actions only):  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/309c-cost-of-stopping/run.py --workers 4 --stage smoke --paths 40 --out out
 
-Cells: the 299c base cell (`cell()` of `results/phased-design/run.py`: the 268c council, scenario none, tranche levy net 1% of GDP, x solved for the fixed end state, end threshold GBP 150,000), both situations, for `fixed` and the descending
+Cells: the 299c base cell (`cell()` of `results/299c-phased-design/run.py`: the 268c council, scenario none, tranche levy net 1% of GDP, x solved for the fixed end state, end threshold GBP 150,000), both situations, for `fixed` and the descending
 paths w10m_n100, w1m_n20 and w2m_n100 (log-linear). One council run a cell; every quantity is read from that run's arrays at year N in NS (spec: (a) refund liability, (b) coverage, (c) D_N, (d) households that have paid, (e) carry).
 Stages: smoke (the fixed and w10m_n100 cells, use --paths 40) and core (all cells, 200 paths)."""
 import sys, os, json, time, argparse, importlib.util, subprocess, multiprocessing as mp
@@ -16,7 +16,7 @@ ARGS = ap.parse_args()
 
 _argv = sys.argv
 sys.argv = ['x', '--stage', 'smoke']                                             # 299c's parser runs at import (and 293c's and 268c's under it); none of their stages run
-_s = importlib.util.spec_from_file_location('pd', 'results/phased-design/run.py')
+_s = importlib.util.spec_from_file_location('pd', 'results/299c-phased-design/run.py')
 pd = importlib.util.module_from_spec(_s)
 sys.modules['pd'] = pd
 _s.loader.exec_module(pd)

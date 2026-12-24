@@ -33,8 +33,8 @@ def test_the_75_percent_share_is_a_screening_share(name):
 
 
 def test_ledger_sizes_runs_on_its_committed_data_with_no_old_flag_as_a_verdict(tmp_path):
-    (tmp_path / "sizes.json").write_text((ROOT / "results" / "ledger-sizes" / "sizes.json").read_text(encoding="utf-8"), encoding="utf-8")
-    r = subprocess.run([sys.executable, "-I", str(ROOT / "results" / "ledger-sizes" / "tables.py"), str(tmp_path)], capture_output=True, text=True, cwd=ROOT)
+    (tmp_path / "sizes.json").write_text((ROOT / "results" / "362c-ledger-sizes" / "sizes.json").read_text(encoding="utf-8"), encoding="utf-8")
+    r = subprocess.run([sys.executable, "-I", str(ROOT / "results" / "362c-ledger-sizes" / "tables.py"), str(tmp_path)], capture_output=True, text=True, cwd=ROOT)
     assert r.returncode == 0, r.stderr[-500:]
     t = (tmp_path / "tables.md").read_text(encoding="utf-8")
     assert "no axes in this study" in t and "political failure (diagnostic)" in t and "| political failure |" not in t

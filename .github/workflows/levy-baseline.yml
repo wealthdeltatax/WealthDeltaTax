@@ -1,4 +1,4 @@
-# 301c: the corporate levy in the baseline (results/levy-baseline/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run] (S1) or [run2] (S3, the map), or by dispatch.
+# 301c: the corporate levy in the baseline (results/301c-levy-baseline/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run] (S1) or [run2] (S3, the map), or by dispatch.
 # Read a finished run with .github/workflows/read.yml (291c); no read workflow is written for this brief.
 name: 301c levy-baseline study
 run-name: 301c ${{ inputs.by || 'code' }} levy-baseline study
@@ -20,8 +20,8 @@ jobs:
     with:
       brief: 301c
       role: ${{ inputs.by || 'code' }}
-      driver: results/levy-baseline/run.py --workers {nproc} --out out
-      tables: results/levy-baseline/tables.py out
+      driver: results/301c-levy-baseline/run.py --workers {nproc} --out out
+      tables: results/301c-levy-baseline/tables.py out
       out_dir: out
       artifact: levy-baseline-results
       timeout: 330
@@ -34,8 +34,8 @@ jobs:
     with:
       brief: 301c
       role: ${{ inputs.by || 'code' }}
-      driver: results/levy-baseline/map.py --workers {nproc} --out out
-      tables: results/levy-baseline/map_tables.py out
+      driver: results/301c-levy-baseline/map.py --workers {nproc} --out out
+      tables: results/301c-levy-baseline/map_tables.py out
       out_dir: out
       artifact: levy-map-results
       timeout: 355

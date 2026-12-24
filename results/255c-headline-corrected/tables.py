@@ -1,7 +1,7 @@
 """255c tables from the saved outputs of results/255c-headline-corrected/run.py (251c tables.py with the case codes: 0 reference, 1 and 2 net financial and pension at 1.1% and 2.1% (corrected share), 3 and 4 all four classes). Header of the 251c file:
 251c tables from the saved outputs of run.py (no model run). Run from the repo root:  python -I results/251c-headline-cases/tables.py [DIR]   (DIR holds headline_points.json, headline_paths.npz, headline_series.npz, headline_factors.csv, solve.json)
 Writes under DIR: by_s_x.csv (every case and x: success and fund failure with Wilson 95%, seeds, fill year, P14), boundary.csv (x* per case, pooled with a path bootstrap, per seed, PCHIP check, years to replace), growth.csv, series_by_decade.csv,
-comparison_247c.csv, equality.json, quotable.csv, tables.md. Compares with `results/reinvest/` (247c, 200 paths) and `results/239c-boundary/` (239c, 1,000 paths, s = 0)."""
+comparison_247c.csv, equality.json, quotable.csv, tables.md. Compares with `results/247c-reinvest/` (247c, 200 paths) and `results/239c-boundary/` (239c, 1,000 paths, s = 0)."""
 import sys, json, csv, os
 import numpy as np
 from scipy.interpolate import PchipInterpolator

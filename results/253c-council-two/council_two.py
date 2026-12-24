@@ -4,7 +4,7 @@ DIRECTIONAL ONLY: one seed, 200 paths, stylised rules.
 
 How the study reaches into the model without editing it (everything is put back after each run):
   * the reinvested share s (247c): `arm.household_inputs` adds s x y (y = 4.26115%, the 'mid' regime yield) to the real gain of net financial and pension, and `arm.build` keeps the fund's safe return at its
-    217c value (receipts side only). Copied from results/reinvest/run.py.
+    217c value (receipts side only). Copied from results/247c-reinvest/run.py.
   * the council is a subclass of `core.replacement.Replacement` put in the model's place for the run (the 249c pattern). The hook sees, in `after(t, residual, S, L, surplus, St, Lt)`, the year's L (after step 6),
     the residual cash and the targets. All its rules decide the year's step from that information only (no future value is read). The step actually taken is the schedule's step times g (0 to 1), so a rule
     only slows or stops; it is never faster than x. L* (Lt) keeps the passive target (n x (D + the full next step)) so that L over L* means the same in every case; G3 changes n and p on purpose.
@@ -46,7 +46,7 @@ DELTA = {}                                         # class -> extra real gain (f
 _hi, _build = ARM.household_inputs, ARM.build
 
 
-# ---- the 247c override (copied from results/reinvest/run.py) ---------------------------------------------------------------------------------------------------------------------------------------
+# ---- the 247c override (copied from results/247c-reinvest/run.py) ---------------------------------------------------------------------------------------------------------------------------------------
 def _household_inputs(ctx, base, inp, sav, regime='mid'):
     st, gain, growth = _hi(ctx, base, inp, sav, regime)
     return st, {k: v + DELTA.get(k, 0.0) for k, v in gain.items()}, growth
@@ -370,7 +370,7 @@ def checks(ctx, th, gr, gd):
     out = {}
     eq = lambda a, b: int(not np.array_equal(a, b, equal_nan=True))
     set_s(50, ctx)
-    old, pts = np.load('results/reinvest/s50_paths.npz'), json.load(open('results/reinvest/s50_points.json'))['points']
+    old, pts = np.load('results/247c-reinvest/s50_paths.npz'), json.load(open('results/247c-reinvest/s50_points.json'))['points']
     d50, paths_bad, agg_bad, cmp = {}, {}, {}, 0
     for x in XS:
         kk = sw.key(dict(x=x, n=3, case=0, p=0.75, o=20.0))

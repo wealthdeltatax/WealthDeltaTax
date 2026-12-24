@@ -1,6 +1,6 @@
 # 442c S1: the change list for run 11 (read only)
 
-Agent 6, 2026-12-20, branch `code/442c-run11`, main at efbd0ec2. Manual mode. Nothing here is run; no model change; no register or ledger row. Sources read: the brief, `results/run10/{design,report}.md`, `results/416r-source-check/report.md`, `results/pre-run-10/report.md` (427c), `project/decisions.md` (retirement lines of 434c to 456c), `project/coverage-gaps.md`, the friction log, the drivers named in the context column, and `git log 6e4012cb..main` for every path under `model/`, `data/` and the ledger.
+Agent 6, 2026-12-20, branch `code/442c-run11`, main at efbd0ec2. Manual mode. Nothing here is run; no model change; no register or ledger row. Sources read: the brief, `results/run10/{design,report}.md`, `results/416r-source-check/report.md`, `results/427c-pre-run-10/report.md` (427c), `project/decisions.md` (retirement lines of 434c to 456c), `project/coverage-gaps.md`, the friction log, the drivers named in the context column, and `git log 6e4012cb..main` for every path under `model/`, `data/` and the ledger.
 
 ## 0. What the read found (for the guru before anything else)
 

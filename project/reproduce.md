@@ -58,13 +58,13 @@ The headline page on `main` is a dry run of `results/292c-headline/tables.py` on
 | claim | stored files read | run (brief, commit) |
 |---|---|---|
 | 1 Replaced: share of the six and nine replaced at years 30, 50, 100; the never-shares | `results/181c-final-run/2026-12-05-run6/council.json` (a), `results/181c-final-run/2026-12-05-run7/council.json` (b); page `results/292c-headline/dry-run/page_a.md`, `page_b.md` | 47515711843 (268c, `e7954f31`), read by 47516754226 |
-| 2 Net effective rate; WDT receipts and M1d against income tax | the same `council.json`; `results/replaced-revenue/lines.csv` | 47515711843 (268c); 47547597082 (287c, `512f3dc1`), read by 47550110043 |
+| 2 Net effective rate; WDT receipts and M1d against income tax | the same `council.json`; `results/287c-replaced-revenue/lines.csv` | 47515711843 (268c); 47547597082 (287c, `512f3dc1`), read by 47550110043 |
 | 3 Completion times of the six and the nine (P10, median, mean, P90, never-share) | the same `council.json`; at the reference pace x 10 and N1: `results/268c-council-scenario/pace_map_tranche.csv` | 47515711843 (268c); 359c: the per-seed rows are the `pace-map-tranche-tables` artifact of run 48660088697 (not kept in the repository) |
-| 4 Derived: pound series (M1a, R, M1d) at years 30, 50, 100; the non-payer saving | `results/replaced-revenue/lines.csv`; the same `council.json` | 47547597082 (287c); 47515711843 (268c) |
+| 4 Derived: pound series (M1a, R, M1d) at years 30, 50, 100; the non-payer saving | `results/287c-replaced-revenue/lines.csv`; the same `council.json` | 47547597082 (287c); 47515711843 (268c) |
 | 5 Scenarios: political success, fund failure and the nine's completion in none and A1 to A4 | `results/181c-final-run/2026-12-05-run6/council.json`, `run7`; `results/268c-council-scenario/report.md` | 47515711843 (268c) |
 | the pace map (the x at which political failure crosses 50%) | `results/268c-council-scenario/pace_map.csv` | 356c; the run id is not stated in `pace-map.md` |
 | the fund check under the tranche levy | `results/268c-council-scenario/fund_check_tranche.csv` | 359c, run 48660088684 |
-| sizes of ledger rows N10, N12, N15, N17, N19, N22, N31 | `results/ledger-sizes/sizes.json`, `report.md` | 48777409346 (366c, `e217bd6a`) |
+| sizes of ledger rows N10, N12, N15, N17, N19, N22, N31 | `results/362c-ledger-sizes/sizes.json`, `report.md` | 48777409346 (366c, `e217bd6a`) |
 
 ## What was missing
 

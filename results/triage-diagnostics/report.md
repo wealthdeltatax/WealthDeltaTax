@@ -36,14 +36,14 @@ Direct evaluation on the household arm (median_mid, market fund, `S_central` of 
 The household arm reads `RET['mean']` (the generator mean feeds the GDP paths and the market returns); 201c already brackets O1e roots at 0 and 15. M1 is **not** constant. One thing to note: it is not monotone either (two sign changes in these four points), so a bisection from 0 to 15 returns one of two possible roots. **Status:** drop the entry; the non-monotone shape is a note for whoever reads the O1e range.
 
 ## 4. Neutrality to added zero-wealth adults in decile 1
-Command: `python -I results/population/driver.py --paths 200` (the 227c driver, unchanged), compared with the stored `results/population/results.json`.
+Command: `python -I results/227c-population/driver.py --paths 200` (the 227c driver, unchanged), compared with the stored `results/227c-population/results.json`.
 - **Legacy arm:** neutral to about 1e-15 in every case, as stored.
 - **Household arm:** the mean L backstop draw rises with the adults added: +1.3%, +2.9%, +5.6% (25-year inflows low, principal, high), +2.6%, +5.7%, **+13.5%** (50-year), and +6.8% for the +25% adults-only control. The stored 227c figures were -2.0% to +14.4%. The 25-year cases differ from the stored ones (+1.3% against -2.0%, +2.9% against -0.5%, +5.6% against +2.3%): the arm has moved since 227c, so the worst case (+13.5%, stored +14.4%) holds and the small cases now rise with the inflow.
 - **Not traced.** The route is still unknown (saving and pension accrual on the added adults, `arm.py`, is the 227c guess). Nothing in this run separates it.
 - **Status:** keep, conditional on population work (group E). When a population setting is built, one small c brief traces the route; until then no brief.
 
 ## 5. The 0.16 pp gap in decade 1
-Command: `python -I results/rate-trace/trace.py --paths 200` (235c, unchanged).
+Command: `python -I results/235c-rate-trace/trace.py --paths 200` (235c, unchanged).
 - Decade 1 at each of x = 1, 5, 10: realised all-line wealth growth 1.573%, GDP growth 1.570%, the wealth tax's drag 0.693% of wealth: the rows I read match the stored `growth_by_decade.csv` to the digit. The file as a whole is not byte-identical to the stored one; I did not find which later rows differ.
 - So the arithmetic is as in 235c: the decomposition gives 1.41% against 1.573% realised, a gap of 0.16 pp. Not separated: the 235c candidates (deferred tax not yet drawn, mean of path growth against growth of the mean).
 - **Status:** drop. Realised growth is within 0.003 pp of GDP growth, which is the finding 235c used; the 0.16 pp is a bookkeeping difference between two ways of summing, with no model consequence.

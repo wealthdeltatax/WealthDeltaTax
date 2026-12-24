@@ -218,20 +218,20 @@ Entry format, newest at the bottom:
 
 ### A screen of the pause level p needs a measure that can see it
 - Found by: code / 229c, 2026-12-02
-- Where: `results/p-trace/report.md` section 6; `model-specs/swf-redesign.md` section 9 (political failure share)
+- Where: `results/229c-p-trace/report.md` section 6; `model-specs/swf-redesign.md` section 9 (political failure share)
 - Problem: the political failure share is a binary over 100 years; p 0.5 against 1.0 changes it in 0 to 0.5% of paths while changing the paused years in 22 to 77%. Candidates that do see p: paused years, unmet size (6 to 9% lower at p 1.0, E0), planned cut drawn (E1). A later screen of p or n should name one of them in advance. The pause also began after the six taxes were complete at x = 2% and 5%, so p needs a schedule where phase one is still running when L falls (a smaller or later phase-one step) to be a live lever.
 - Suggested lane: g
 - Status: folded (320c is done: no pause ever binds; 345c triage)
 ### Rich List total and count do not scale with the economy
 - Found by: code / 227c, 2026-12-02
 - Where: `model/model_v3/core/base.py` `build_base` (register I-D4f, I-D4j read as fixed GBP bn and count)
-- Problem: scaling households, wealth and GDP by f (uniform population growth) changes the 217c measures by up to 3.6% (political failure +0.5 to +1.0 pp at x 2%, f = 2) because the named list stays at GBP 784 bn and 350 members; scaling the two register rows too restores invariance to 1e-6. Any future population or GDP-level setting must scale them or say they are held. `results/population/report.md`
+- Problem: scaling households, wealth and GDP by f (uniform population growth) changes the 217c measures by up to 3.6% (political failure +0.5 to +1.0 pp at x 2%, f = 2) because the named list stays at GBP 784 bn and 350 members; scaling the two register rows too restores invariance to 1e-6. Any future population or GDP-level setting must scale them or say they are held. `results/227c-population/report.md`
 - Suggested lane: c (with any population setting, if the author builds one)
 - Status: open
 
 ### Household arm is not exactly neutral to added zero-wealth adults in decile 1
 - Found by: code / 227c, 2026-12-02
-- Where: `model/model_v3/runner/arm.py` (household hook: per-adult saving and pension accrual by line), `results/population/driver.py`
+- Where: `model/model_v3/runner/arm.py` (household hook: per-adult saving and pension accrual by line), `results/227c-population/driver.py`
 - Problem: adding adults to decile 1 with no wealth and no GDP leaves the legacy arm unchanged to 1e-13 but moves the household arm's mean L backstop draw by up to 14% (9.13 to 10.45 GBP bn at +41% adults) and some path-level event years; T, fill year and failure shares do not move. The route (saving and accrual on the added adults) is likely but not traced.
 - Suggested lane: c
 - Status: kept, conditional on population work (353c: reproduces, +1.3% to +13.5% backstop draw; route untraced)
@@ -389,7 +389,7 @@ Entry format, newest at the bottom:
 ### 2026-12-09 · 343c code review: four bugs in the fund and levy code (code)
 - B1: `live = A > 0` decides the S and L target checks (`waterfall.py:233`, `fund_design.py:92`), but with `s_b` the target does not depend on A: events and fill years are missed in a year of non-positive net receipts. B2: `NoHook` has no `cap_cut`, so `fund_cap` with `replace` and no hook is an AttributeError (`waterfall.py:231`). B3: `levy.setting` reads `axes` before it checks the levy name, so a typo is a KeyError (`levy.py:40`). B4: an int `l_bound` in a direct `cfg` is silently ignored (`waterfall.py:130`).
 - Also: 336c's "the target grows with the refund bills" is not what the code does (C1), and `claim_paid` in 339c's study is the admitted claim, not the paid one (C3). All in `results/343c-code-review/fund-and-promise.md`, with lines and one-line fixes. Not fixed (read-only brief).
-- **341c, re-solve x under `line_anchor: external` (code, from 341c S3).** The study used the pace solved for the arm as it is; under `external` the base is smaller and political failure rises (a 52% to 57 to 60%, b 30% to 83 to 87%) partly because x is too high. Re-solve x for each situation under `external` with `cohort` (the headline point) before 288c; 350c S2 runs once under the external anchor, so the re-solve belongs just before it. Evidence: `results/line-anchor/report.md`.
+- **341c, re-solve x under `line_anchor: external` (code, from 341c S3).** The study used the pace solved for the arm as it is; under `external` the base is smaller and political failure rises (a 52% to 57 to 60%, b 30% to 83 to 87%) partly because x is too high. Re-solve x for each situation under `external` with `cohort` (the headline point) before 288c; 350c S2 runs once under the external anchor, so the re-solve belongs just before it. Evidence: `results/341c-line-anchor/report.md`.
 - **341c, a bounded wealth to GDP ratio (guru).** At the exact evidence rate situation b still reaches 148 to 297 times GDP at year 300 (a: 21 to 36). A mean reversion of wealth to GDP is out of 341c's scope; the author may want it designed before the headline is quoted at 300 years.
 
 
@@ -444,7 +444,7 @@ Entry format, newest at the bottom:
 - Status: open
 ### 370c follow-up: the 1e-9 label and "not by year N" in the other printers and in the metric definitions
 - Found by: code / 370c, 2026-12-12
-- Where: `data/input-register/metrics.json` rows P10 and P11 (the source of `model-specs/metrics.md`, which `model/tools/build_metrics.py` generates and `tests/model/data` compares, so a hand edit of the .md fails); the other table printers that print "never": `results/pace-of-replacement/tables.py` (25 lines), `results/311c-effects-stage-one/tables.py` (15), `results/transition-burden/tables.py` (9), `results/threshold-map/tables.py`, `results/threshold-growth/tables.py`, `results/349c-fund-calibration/tables.py`, `results/promise-floor/tables.py`, `results/promise-regimes/tables.py`, `results/line-anchor/tables.py`, `results/207c-fund-cap/tables.py`, `results/321c-effects-spending/tables.py`, `results/ledger-sizes/tables.py`, `results/293c-corporate-levy-tranche/tables.py`, `results/268c-council-scenario/pace_map_tables.py`
+- Where: `data/input-register/metrics.json` rows P10 and P11 (the source of `model-specs/metrics.md`, which `model/tools/build_metrics.py` generates and `tests/model/data` compares, so a hand edit of the .md fails); the other table printers that print "never": `results/306c-pace-of-replacement/tables.py` (25 lines), `results/311c-effects-stage-one/tables.py` (15), `results/transition-burden/tables.py` (9), `results/threshold-map/tables.py`, `results/threshold-growth/tables.py`, `results/349c-fund-calibration/tables.py`, `results/313c-promise-floor/tables.py`, `results/339c-promise-regimes/tables.py`, `results/341c-line-anchor/tables.py`, `results/207c-fund-cap/tables.py`, `results/321c-effects-spending/tables.py`, `results/362c-ledger-sizes/tables.py`, `results/293c-corporate-levy-tranche/tables.py`, `results/268c-council-scenario/pace_map_tables.py`
 - Problem: 370c relabelled only the headline printer (`results/292c-headline/dry_tables.py`: the 1e-9 flags "numerical, not material", "never %" now "not by year N, %"). The metric definitions (P10, P11) and about 14 older printers still print the 1e-9 flags unlabelled and "never" where the cutoff is the horizon (100 years in the older studies, 300 in the newer); `never_share` is also a data key read by other scripts, so only the printed text should change
 - Suggested lane: c
 - Status: partly answered by 388c (2026-12-12): the headline printer, the headline page generator (`results/292c-headline/tables.py`) and the dashboard now label the flags numerical diagnostics and say "not by the horizon"; the 14 older study printers and the P10 and P11 rows were outside 388c's Touches; 403c (2026-12-13) labels the failure columns "(diagnostic)" and prints a "no axes" line in each of 16 printers, and rewrites P10 and P11 in `model-specs/metrics.md` (the source of `metrics.json`) as diagnostics with P15 to P17 as the axes. The word "never" stays in the cell text of those printers; the note says it means not by the horizon. The drivers' own log lines are not changed

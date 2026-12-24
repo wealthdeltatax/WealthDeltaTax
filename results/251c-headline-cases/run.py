@@ -1,5 +1,5 @@
 """251c: the two headline cases (50% and 85% of the yield reinvested) run directly at 1,000 paths and three seeds, with s = 0 as the reference. ANALYSIS ONLY: nothing under `model/` changes.
-Reuses the 247c override (`results/reinvest/run.py`, imported: its `household_inputs` and `build` hooks add s x y to the real gain of net financial and pension and hold the fund's safe return at the 217c value;
+Reuses the 247c override (`results/247c-reinvest/run.py`, imported: its `household_inputs` and `build` hooks add s x y to the real gain of net financial and pension and hold the fund's safe return at the 217c value;
 its `growth`, `p14`, `wealth_series`, `factor_rows`) and the 239c method (`results/239c-boundary/boundary.py`: 1,000 paths, seeds 20261118, 20261125, 20261202, points run in a fork pool, one `core_run` per point).
 Household arm, `median_mid`, the 217c schedule, n 3, p 0.75, o 20 bp, E0. x in XS (13 values). Per (seed, s, x): `core_run`, the per-path record, the 217c/231c/233c series quantiles, the 247c series (payer wealth over GDP,
 L over L*), P14 per path, and (x 5% only) the per-path growth of payer wealth over GDP. Per (seed, s): the rate trace (factors F1 to F4 by decade at x 1, 5, 10; seed 1 only).
@@ -22,7 +22,7 @@ ap.add_argument('--add-solved', default='auto', choices=('auto', 'always', 'neve
 ap.add_argument('--no-solve', action='store_true')
 A = ap.parse_args()
 _argv, sys.argv = sys.argv, ['x']                                       # reinvest/run.py and the screening modules parse sys.argv at import
-spec = importlib.util.spec_from_file_location('rv', 'results/reinvest/run.py')
+spec = importlib.util.spec_from_file_location('rv', 'results/247c-reinvest/run.py')
 RV = importlib.util.module_from_spec(spec)
 sys.modules['rv'] = RV
 spec.loader.exec_module(RV)

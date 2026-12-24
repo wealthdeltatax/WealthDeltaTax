@@ -36,7 +36,7 @@ def _load(name, path):
     return m
 
 
-H = _load('hc', 'results/251c-headline-cases/run.py')                       # imports results/reinvest/run.py as `rv`
+H = _load('hc', 'results/251c-headline-cases/run.py')                       # imports results/247c-reinvest/run.py as `rv`
 sys.argv = _argv
 import numpy as np
 from model_v3.runner import arm as AB

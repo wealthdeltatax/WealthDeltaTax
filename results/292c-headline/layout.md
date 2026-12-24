@@ -1,6 +1,6 @@
 # Headline table: the layout (292c)
 
-`tables.py` writes one page per situation (a: 1.1% growth, net financial and pension; b: 2.1% growth, all four classes) from a council run's merged output and `results/replaced-revenue/lines.csv`. The layout is fixed here; the numbers come only from stored runs, and no lever is chosen.
+`tables.py` writes one page per situation (a: 1.1% growth, net financial and pension; b: 2.1% growth, all four classes) from a council run's merged output and `results/287c-replaced-revenue/lines.csv`. The layout is fixed here; the numbers come only from stored runs, and no lever is chosen.
 
 ## Rows (288c Design 2)
 1. **Replaced:** share of the six and of the nine replaced at years 30, 50, 100 (the run's decade-end values); the share not complete by the horizon; share of paths complete by years 25, 50, 75, 100 (stub: needs the per-path arrays of the run).

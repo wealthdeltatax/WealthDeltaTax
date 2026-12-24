@@ -5,7 +5,7 @@ question: Which dashboard outputs are most useful, what do the displayed studies
 in-reply-to: none
 supersedes: none
 repo-commit: 0972aa9
-sources: results/230c-dashboard/index.html (dashboard structure and embedded data); results/230c-dashboard/report.md (sections 1, 232c, 242c, 258c); results/230c-dashboard/studies.py (TABLES); results/230c-dashboard/studies.js (study views); results/255c-headline-corrected/report.md; results/255c-council-corrected/report.md; results/phase-two/report.md; results/244c-l-diagnostics/report.md; results/252c-gap/report.md; results/181c-final-run/README.md; project/STATUS.md. All repository sources read on 2026-12-04.
+sources: results/230c-dashboard/index.html (dashboard structure and embedded data); results/230c-dashboard/report.md (sections 1, 232c, 242c, 258c); results/230c-dashboard/studies.py (TABLES); results/230c-dashboard/studies.js (study views); results/255c-headline-corrected/report.md; results/255c-council-corrected/report.md; results/246c-phase-two/report.md; results/244c-l-diagnostics/report.md; results/252c-gap/report.md; results/181c-final-run/README.md; project/STATUS.md. All repository sources read on 2026-12-04.
 verified: read-only
 confidence: high
 status: new
@@ -76,7 +76,7 @@ The report's answer is that committed replacement is the dominant draw, and asse
 
 ### 5. Phase two: useful falsification of a tempting explanation
 
-The **Phase two** tab tests whether the second-stage replacement of income tax, NICs and VAT is the main reason L drains. It is not. At x=5%, political failure falls from 75% to 51% when phase two is removed. That is a meaningful improvement, but roughly two-thirds of the failure remains without phase two. The six first-stage taxes alone still produce a long-reserve problem: at x=5%, median L is 16% of GDP in year 100 and 42.5% of paths have L at zero by then. Source: `results/phase-two/report.md`, “Answer”.
+The **Phase two** tab tests whether the second-stage replacement of income tax, NICs and VAT is the main reason L drains. It is not. At x=5%, political failure falls from 75% to 51% when phase two is removed. That is a meaningful improvement, but roughly two-thirds of the failure remains without phase two. The six first-stage taxes alone still produce a long-reserve problem: at x=5%, median L is 16% of GDP in year 100 and 42.5% of paths have L at zero by then. Source: `results/246c-phase-two/report.md`, “Answer”.
 
 This makes Phase two a secondary pressure, not the root cause. It is a useful tab because it shows the effect of turning off a whole commitment block, rather than merely correlating L with another series.
 

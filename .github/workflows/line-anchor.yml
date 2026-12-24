@@ -1,4 +1,4 @@
-# 341c: wealth growth anchored to the evidence rate (results/line-anchor/). A study run: starts by dispatch or a [run] commit.
+# 341c: wealth growth anchored to the evidence rate (results/341c-line-anchor/). A study run: starts by dispatch or a [run] commit.
 # Stages: decompose (S1, read-only: where the arm's aggregate growth comes from), anchored (the same walk under external), study (S3: arm against external, persons against cohort, 300 years). A head commit with [smoke] (and not [run]) runs it at smoke size (40 paths): a check of the driver, not the study.
 name: 341c line-anchor study
 run-name: 341c ${{ inputs.by || 'code' }} line-anchor ${{ inputs.stage || 'anchored+study' }}
@@ -24,8 +24,8 @@ jobs:
     with:
       brief: 341c
       role: ${{ inputs.by || 'code' }}
-      driver: results/line-anchor/run.py --workers {nproc} --stage ${{ matrix.stage }} ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
-      tables: results/line-anchor/tables.py out
+      driver: results/341c-line-anchor/run.py --workers {nproc} --stage ${{ matrix.stage }} ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
+      tables: results/341c-line-anchor/tables.py out
       out_dir: out
       artifact: ${{ format('line-anchor-{0}-{1}', matrix.stage, github.run_id) }}
       print: tables.md meta.json

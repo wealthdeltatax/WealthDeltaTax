@@ -1,10 +1,10 @@
-"""419c: the stock identity of results/productivity-trace/decompose.py closes on a hand-built fund, and a wrong term is caught."""
+"""419c: the stock identity of results/419c-productivity-trace/decompose.py closes on a hand-built fund, and a wrong term is caught."""
 import sys
 from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'results' / 'productivity-trace'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'results' / '419c-productivity-trace'))
 import decompose as dc
 
 

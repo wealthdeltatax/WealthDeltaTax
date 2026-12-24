@@ -5,7 +5,7 @@ question: What does the existing model evidence show for annual net WDT payments
 in-reply-to: none
 supersedes: none
 repo-commit: f205860
-sources: results/286c-effective-rate-frontier/report.md (sections “The curve” and “Where it flattens”, read 2026-12-19); results/rate-trace/report.md (sections 1 and 2, read 2026-12-19); results/124c-household-arm-run/household-arm-run.md (“Burden in life, M2 by wealth band”, read 2026-12-19)
+sources: results/286c-effective-rate-frontier/report.md (sections “The curve” and “Where it flattens”, read 2026-12-19); results/235c-rate-trace/report.md (sections 1 and 2, read 2026-12-19); results/124c-household-arm-run/household-arm-run.md (“Burden in life, M2 by wealth band”, read 2026-12-19)
 verified: read-only
 confidence: high
 status: new
@@ -27,7 +27,7 @@ results/286c-effective-rate-frontier/report.md, “The curve”, reports eight s
 
 The same report says D8-D9 bear M2 0.4% to 0.7%, and the D10 rate is roughly six times the median payer's net rate. It does not publish P10/P50/P90 of net payment divided by wealth for all taxpayers in the successful paths.
 
-For context, results/rate-trace/report.md, “The rate”, reports the marginal rate on the year's real gain, not the tax as a share of total wealth: median payer-line marginal rate 7.3% to 7.8% in years 1 to 100, headcount-mean 8.4% to 9.3%, and q99 22.2% to 49.6%. Its “The identity” section explains that total-wealth tax drag is much lower because the gain is only a small fraction of wealth and the final settlement nets refunds, deferrals and death routes. This is an older 200-path household-arm trace, not success-filtered.
+For context, results/235c-rate-trace/report.md, “The rate”, reports the marginal rate on the year's real gain, not the tax as a share of total wealth: median payer-line marginal rate 7.3% to 7.8% in years 1 to 100, headcount-mean 8.4% to 9.3%, and q99 22.2% to 49.6%. Its “The identity” section explains that total-wealth tax drag is much lower because the gain is only a small fraction of wealth and the final settlement nets refunds, deferrals and death routes. This is an older 200-path household-arm trace, not success-filtered.
 
 The earlier household-arm report (results/124c-household-arm-run/household-arm-run.md, “Burden in life, M2 by wealth band”) gives overall long-horizon M2 0.15% to 0.38%, with D4-5 0.27% to 0.30%, D6-7 0.11% to 0.37%, D8-9 0.12% to 0.43%, and D10 0.20% to 0.46%. This is a different, earlier grid and should not be combined with the 286c selected passing cells.
 

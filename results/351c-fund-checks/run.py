@@ -11,7 +11,7 @@ ap.add_argument('--smoke', action='store_true')
 ARGS = ap.parse_args()
 _argv = sys.argv
 sys.argv = ['x', '--workers', '1'] + (['--smoke'] if ARGS.smoke else [])      # 339c's driver parses its own arguments at import; its stages sit under __main__
-_s = importlib.util.spec_from_file_location('pr339', 'results/promise-regimes/run.py')
+_s = importlib.util.spec_from_file_location('pr339', 'results/339c-promise-regimes/run.py')
 PR = importlib.util.module_from_spec(_s)
 sys.modules['pr339'] = PR
 _s.loader.exec_module(PR)

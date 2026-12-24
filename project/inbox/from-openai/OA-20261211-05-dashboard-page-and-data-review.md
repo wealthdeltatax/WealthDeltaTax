@@ -5,7 +5,7 @@ question: Does the current “Where the mechanism fails” dashboard present the
 in-reply-to: none
 supersedes: none
 repo-commit: e9576c3
-sources: results/230c-dashboard/index.html and results/230c-dashboard/report.md (main, e9576c3); results/230c-dashboard/build.py (main, e9576c3); results/268c-council-scenario/pace-map-tranche.md (359c); results/361c-fund-cap-fix/report.md (361c); results/ledger-sizes/report.md (366c); results/292c-headline/predictions.md (main, e9576c3); project/STATUS.md and project/decisions.md (main, e9576c3)
+sources: results/230c-dashboard/index.html and results/230c-dashboard/report.md (main, e9576c3); results/230c-dashboard/build.py (main, e9576c3); results/268c-council-scenario/pace-map-tranche.md (359c); results/361c-fund-cap-fix/report.md (361c); results/362c-ledger-sizes/report.md (366c); results/292c-headline/predictions.md (main, e9576c3); project/STATUS.md and project/decisions.md (main, e9576c3)
 verified: read-only
 confidence: high
 status: new

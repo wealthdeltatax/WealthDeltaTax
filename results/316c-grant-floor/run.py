@@ -1,7 +1,7 @@
 """316c: the late claim and a floor on the government grant. ANALYSIS ONLY: nothing under `model/` changes; the lever is 304c's `gov_cost_floor` (core/waterfall.py step 3).
-Reuses 313c's driver (results/promise-floor/run.py: `run_one` of 310c at the case's opening reserve, 300 years) with the cost rule replaced. The promise floor is OFF (`promise_cover` 0):
+Reuses 313c's driver (results/313c-promise-floor/run.py: `run_one` of 310c at the case's opening reserve, 300 years) with the cost rule replaced. The promise floor is OFF (`promise_cover` 0):
 313c found no c in {0.5, 1, 1.5, 2} that holds in any cell where today's rule fails, so there is no holding c to switch on. The opening reserve is 310c's pooled one for the case at the
-rule `g100` (government pays the cost), read from results/promise-constraint/tables.md by 313c's `opening()`.
+rule `g100` (government pays the cost), read from results/310c-promise-constraint/tables.md by 313c's `opening()`.
 Cells: situations a and b x levy N1, N2, N3 and the constant 2.82% (310c's, calm fixed path, council x of 301c) x rules: `ref` (gov_cooperates false: grant 0, the fund claims all it cannot meet) and
 g 1 with Y in {10, 20} years and floor in {0, 0.1, 0.25, 0.5, 1} of the cost; 200 paths of each seed 20261118, 20261125, 20261201; 300 years.
 Per cell and seed: paths with a claim, paths with a claim after year 30, the first claim year, the years of claim, the peak claim as a share of that year's net WDT take, and by decade the support
@@ -17,7 +17,7 @@ ap.add_argument('--smoke', action='store_true')
 ARGS = ap.parse_args()
 _argv = sys.argv
 sys.argv = ['x', '--workers', '1']                      # 313c's driver parses its own arguments at import; its stages sit under __main__ and do not run
-_s = importlib.util.spec_from_file_location('pf313', 'results/promise-floor/run.py')
+_s = importlib.util.spec_from_file_location('pf313', 'results/313c-promise-floor/run.py')
 PF = importlib.util.module_from_spec(_s)
 sys.modules['pf313'] = PF
 _s.loader.exec_module(PF)

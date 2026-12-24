@@ -1,4 +1,4 @@
-"""359c part 1: the pace map under the tranche levy. One job = one row: a situation, a seed, an x and a net levy N (the tranche levy, % of GDP; K = N / 6.09 as results/phased-design/run.py `NET_PER_K`).
+"""359c part 1: the pace map under the tranche levy. One job = one row: a situation, a seed, an x and a net levy N (the tranche levy, % of GDP; K = N / 6.09 as results/299c-phased-design/run.py `NET_PER_K`).
 It is 356c's `map_row` (results/268c-council-scenario/run.py) with the levy set to the tranche: the headline setting (`line_anchor` external, `line_growth` cohort, `promise_regime` backstop unlimited), horizon 300, 1,000 paths, scenario none, the council rule, and the pace carry (`pace_carry`) ON,
 as the 350c study had it (356c's map did not state it and ran with the council default, carry off: the constant-levy rows are 356c's, not rerun). `--net 0` is the neutral check: the constant levy, carry off, i.e. 356c's own row, compared with the stored pace_map.csv.
 Nothing under `model/` changes; with no `TRANCHE` set `results/268c-council-scenario/run.py` is what it was.
@@ -16,7 +16,7 @@ ap.add_argument('--net', type=float, required=True, help='net tranche levy N, % 
 ap.add_argument('--out', default='out')
 ap.add_argument('--smoke', action='store_true')
 A = ap.parse_args()
-NET_PER_K = 6.09                                                                  # as results/phased-design/run.py: the mean unit gain of 293c (K x U = net levy)
+NET_PER_K = 6.09                                                                  # as results/299c-phased-design/run.py: the mean unit gain of 293c (K x U = net levy)
 _argv = sys.argv
 sys.argv = ['x', '--stage', 'checks']                                             # the drivers parse their own arguments at import; their stages sit under __main__
 _s = importlib.util.spec_from_file_location('lt', 'results/293c-corporate-levy-tranche/run.py')

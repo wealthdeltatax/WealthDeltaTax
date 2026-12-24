@@ -3,7 +3,7 @@ Writes results/254c-double-count/mapping.csv (per overlap case and s: growth, bo
 import json, csv
 import numpy as np
 
-D, R = 'results/254c-double-count', 'results/reinvest'
+D, R = 'results/254c-double-count', 'results/247c-reinvest'
 K = lambda x: f'x{x}_n3_E0_p0.75_o20'
 LINE = 0.25
 

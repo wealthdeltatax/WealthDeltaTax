@@ -17,8 +17,8 @@ jobs:
     with:
       brief: 412c
       role: ${{ inputs.by || 'code' }}
-      driver: results/levy-top-up/run.py --workers {nproc} --out out
-      tables: results/levy-top-up/tables.py out
+      driver: results/412c-levy-top-up/run.py --workers {nproc} --out out
+      tables: results/412c-levy-top-up/tables.py out
       out_dir: out
       artifact: 412c-results
       print: cells.csv meta.json

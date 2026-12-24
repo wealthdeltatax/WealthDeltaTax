@@ -1,4 +1,4 @@
-# 425c pension lien: the 419c cells with the switch off and on (results/pension-lien/). A study run, not a check: [dry] in the head commit message of a push to the branch runs the smoke size, [run] the study, or dispatch.
+# 425c pension lien: the 419c cells with the switch off and on (results/425c-pension-lien/). A study run, not a check: [dry] in the head commit message of a push to the branch runs the smoke size, [run] the study, or dispatch.
 name: 425c pension lien
 run-name: 425c ${{ inputs.by || 'code' }} pension lien ${{ (inputs.smoke || contains(github.event.head_commit.message, '[dry]')) && 'dry' || 'study' }}
 on:
@@ -18,8 +18,8 @@ jobs:
     with:
       brief: 425c
       role: ${{ inputs.by || 'code' }}
-      driver: results/pension-lien/run.py --smoke --workers {nproc} --out out
-      tables: results/pension-lien/tables.py out
+      driver: results/425c-pension-lien/run.py --smoke --workers {nproc} --out out
+      tables: results/425c-pension-lien/tables.py out
       out_dir: out
       artifact: 425c-dry
       timeout: 60
@@ -30,8 +30,8 @@ jobs:
     with:
       brief: 425c
       role: ${{ inputs.by || 'code' }}
-      driver: results/pension-lien/run.py --workers 3 --out out
-      tables: results/pension-lien/tables.py out
+      driver: results/425c-pension-lien/run.py --workers 3 --out out
+      tables: results/425c-pension-lien/tables.py out
       out_dir: out
       artifact: 425c-results
       timeout: 355

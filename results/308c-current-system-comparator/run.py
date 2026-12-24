@@ -18,7 +18,7 @@ ap.add_argument('--ranges', choices=('judgement', 'real'), default='judgement') 
 ARGS = ap.parse_args()
 _argv = sys.argv
 sys.argv = ['x', '--workers', '1', '--stage', 'smoke', '--paths', '40']        # 299c's parser runs at import; nothing of its stages runs
-_s = importlib.util.spec_from_file_location('pd', 'results/phased-design/run.py')
+_s = importlib.util.spec_from_file_location('pd', 'results/299c-phased-design/run.py')
 pd = importlib.util.module_from_spec(_s)
 sys.modules['pd'] = pd
 _s.loader.exec_module(pd)

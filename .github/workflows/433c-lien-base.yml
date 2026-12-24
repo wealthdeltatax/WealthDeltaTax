@@ -1,4 +1,4 @@
-# 433c S4: the base restated with the pension-gain lien on by default and the netting arm (results/pension-lien-default/base.py). A study run, not a check: it starts on a push to the brief's branch only when the head commit message has [dry] (20 paths, 130 years: the size and the timing; not the study) or [run] (the study: 72 cells and 6 neutral units at 1,000 paths, 300 years), or by hand.
+# 433c S4: the base restated with the pension-gain lien on by default and the netting arm (results/433c-pension-lien-default/base.py). A study run, not a check: it starts on a push to the brief's branch only when the head commit message has [dry] (20 paths, 130 years: the size and the timing; not the study) or [run] (the study: 72 cells and 6 neutral units at 1,000 paths, 300 years), or by hand.
 # Read a finished run with .github/workflows/read.yml (291c) or the log (decode_read.py).
 name: 433c lien base study
 run-name: 433c ${{ inputs.by || 'code' }} lien base study
@@ -18,8 +18,8 @@ jobs:
     with:
       brief: 433c
       role: ${{ inputs.by || 'code' }}
-      driver: results/pension-lien-default/base.py --workers {nproc} --out out ${{ contains(github.event.head_commit.message, '[dry]') && '--smoke --smoke-years 130' || '' }}
-      tables: results/pension-lien-default/tables_base.py out
+      driver: results/433c-pension-lien-default/base.py --workers {nproc} --out out ${{ contains(github.event.head_commit.message, '[dry]') && '--smoke --smoke-years 130' || '' }}
+      tables: results/433c-pension-lien-default/tables_base.py out
       out_dir: out
       artifact: lien-base-results
       timeout: 350

@@ -21,11 +21,11 @@ ap.add_argument('--net', type=float, default=3.0, help='359c: the tranche levy N
 ap.add_argument('--cells', choices=('all', 'rank'), default='all', help='359c: rank = only the three comparison cells base, A2 s 6 alone, A2 s 6 with the cap flag on')
 ARGS = ap.parse_args()
 SIT = ARGS.stage
-TARGET = {'a': 0.011, 'b': 0.021}                 # 341c line_anchor external: the GDP index plus the situation's growth, as results/line-anchor/run.py
+TARGET = {'a': 0.011, 'b': 0.021}                 # 341c line_anchor external: the GDP index plus the situation's growth, as results/341c-line-anchor/run.py
 ANCHOR = None if ARGS.x is None else TARGET[SIT]      # S1's dry run (no --x) ran under the arm's own anchor; every S2 run (with --x) is under `external`
 _argv = sys.argv
 sys.argv = ['x', '--workers', '1', '--stage', 'smoke', '--paths', '40']
-_s = importlib.util.spec_from_file_location('pd', 'results/phased-design/run.py')
+_s = importlib.util.spec_from_file_location('pd', 'results/299c-phased-design/run.py')
 pd = importlib.util.module_from_spec(_s)
 sys.modules['pd'] = pd
 _s.loader.exec_module(pd)

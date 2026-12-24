@@ -5,7 +5,7 @@ question: What is the current state of the run 9 preparation briefs and agent la
 in-reply-to: none
 supersedes: none
 repo-commit: 76d0d3a1
-sources: project/lane-plan.html (LANES and plan B); project/inbox/index.md (OA-20261213-01 to 06); PRs #186, #189, #191, #192, #193, #194 and their descriptions; results/return-size/report.md; results/schedule-authority/report.md; results/multi-instrument-council/design.md; read 2026-12-13
+sources: project/lane-plan.html (LANES and plan B); project/inbox/index.md (OA-20261213-01 to 06); PRs #186, #189, #191, #192, #193, #194 and their descriptions; results/return-size/report.md; results/schedule-authority/report.md; results/399c-multi-instrument-council/design.md; read 2026-12-13
 verified: read-only
 confidence: high
 status: new

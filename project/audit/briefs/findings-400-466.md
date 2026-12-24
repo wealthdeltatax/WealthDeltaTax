@@ -85,7 +85,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 409c What limits the nine and a two-phase council
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| S1 names the binding constraint by decade | the pace x, not the runway | `results/limits-of-the-nine/report.md`, `data/s1-tables.md` | matches |
+| S1 names the binding constraint by decade | the pace x, not the runway | `results/409c-limits-of-the-nine/report.md`, `data/s1-tables.md` | matches |
 | Two-phase council as a swept lever, year or fund-to-GDP switch, off by default | `phase2_f` with `phase2_year` or `phase2_cover` in `council_control` | `core/council.py` lines 11 to 37: `phase2_f=None` is off; `phase2_year` or `phase2_cover` without `phase2_f` raises | matches |
 | S3 says whether it shortens the nine with breach at most 5% | breach at most 0.2% at x 34; not against a plain x 70 council | `data/s3-tables.md`; `tests/model/model_v3/test_council_phases.py`; smoke `409c-two-phase-council-cover-3-then-half-pace.json` | matches |
 | One lever or key, not a new top-level lever | stated | levers.json has no `phase2_*` top-level key (inside the dict) | matches |
@@ -116,7 +116,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 |---|---|---|---|
 | New instrument: after a shortfall year above a trigger raise `tau_h` (and `tau_f`) by a step up to the `tau_m` ceiling, return it after a dwell | merged (PR 232, rebuilt from PR 230) | `levers.json` `levy_top_up` off, note lists trigger, step 0.1, ceiling 0.9, dwell; `core/levy.py`, `core/revenue.py`, `core/waterfall.py`; `tests/model/model_v3/test_levy_top_up.py` | matches |
 | Off by default, every number as before; smoke file | stated | `lever_smoke/412c-levy-top-up.json` | matches |
-| Report the receipt in shortfall years against the loan alternative | stated | `results/levy-top-up/report.md` (4 files in the folder; mentions the loan alternative twice) | matches |
+| Report the receipt in shortfall years against the loan alternative | stated | `results/412c-levy-top-up/report.md` (4 files in the folder; mentions the loan alternative twice) | matches |
 | Brief names the instrument as part of the 399c menu | n/a | a separate lever `levy_top_up`, not a key of `rate_control` (399c) | differs (shape: its own lever, not a menu entry) |
 | Parked afterwards | `project/parked-levers.md` row: none in any setting helped | parked row exists | matches |
 
@@ -161,7 +161,7 @@ Listed, not audited (they audit the audit).
 ### 419c Why an assumed productivity gain lowers the fund
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| Trace one 411c cell (a, levy coupled, productivity none against 10%), one seed, 1,000 paths | PR 236 merged | `results/productivity-trace/{run.py,report.md}`, `.github/workflows/419c-productivity-trace.yml` | matches |
+| Trace one 411c cell (a, levy coupled, productivity none against 10%), one seed, 1,000 paths | PR 236 merged | `results/419c-productivity-trace/{run.py,report.md}`, `.github/workflows/419c-productivity-trace.yml` | matches |
 | Components sum to totals within 1e-8 | the first run stopped on a too-strict gate (4.6e-8 % of GDP float rounding); gate changed to year 100 and relative | `run.py` line 122 to 123: the gate is 1e-8 on `resid_rel_max` and on year-100 residual in % of GDP | differs (the gate was redefined during the run; the report says so) |
 | Name one mechanism; say if the sign is a fault | stated | `report.md` section "The mechanism" | matches |
 | No model change unless a fault | stated | `tests/model/model_v3/test_productivity_trace.py` exists; no lever added | matches |
@@ -177,7 +177,7 @@ Listed, not audited (they audit the audit).
 ### 421c Why the receipts barely follow the asset index
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| Decompose the p10 over none receipts ratio into base growth, payer share and rate per payer | PR 239 merged | `results/receipts-trace/{run,report}`, `421c-receipts-trace.yml`, `tests/model/model_v3/test_receipts_trace.py` | matches |
+| Decompose the p10 over none receipts ratio into base growth, payer share and rate per payer | PR 239 merged | `results/421c-receipts-trace/{run,report}`, `421c-receipts-trace.yml`, `tests/model/model_v3/test_receipts_trace.py` | matches |
 | Name one mechanism with the carrying factor; fault or property | stated | `report.md` has the section "Fault or property" and states "A fault candidate, reported and not fixed" about the pension lien | matches |
 | The lien is the carrying factor | the report | 425c then built the lien; 433c made it default | superseded (425c, 433c) |
 
@@ -226,13 +226,13 @@ Listed, not audited (they audit the audit).
 ### 427c The base and the pins before run 10
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| 1. The base reproduces itself (212 and 2, 184 and 0 with the lien off; lien-on cells as reference; 423c cells reproduce) | "reproduces to 1e-9, pins fresh" | `results/pre-run-10/report.md` line 72; `repro_run9.py`, `stored_run9_rows.json` | matches |
+| 1. The base reproduces itself (212 and 2, 184 and 0 with the lien off; lien-on cells as reference; 423c cells reproduce) | "reproduces to 1e-9, pins fresh" | `results/427c-pre-run-10/report.md` line 72; `repro_run9.py`, `stored_run9_rows.json` | matches |
 | 2. Pins and tests fresh: smoke, tripwire, equality, budgets, 20-path numbers | stated | report line 72 | matches |
 | 3. Remove `schedule_family` and `threshold_basis` from `levers.json` with their register rows | stated | neither is in `levers.json`; `lever-register.md` keeps one sentence saying they "had no reader and were deleted" | matches |
 | 3. Range check on `n_one` in `replacement.check()` | stated | `core/replacement.py` lines 63 to 65 raise unless `n_one` is a whole number from 1 to the number of taxes | matches |
-| 4. One-page table of every switch run 10 reads | stated | `results/pre-run-10/switches.md` | matches |
-| 5. Run 10 plan sized: fits the limits with a stated margin | "2.3 times under, 1.7 GB a worker; 2,730 cell-seeds" | `results/pre-run-10/plan.md`, `cost.json` | matches |
-| 6. CGT basis identity test for phi in {0, 0.25, 0.5, 1} | passes | `tests/project/test_basis_identity.py`; `results/pre-run-10/basis_identity.py` | matches |
+| 4. One-page table of every switch run 10 reads | stated | `results/427c-pre-run-10/switches.md` | matches |
+| 5. Run 10 plan sized: fits the limits with a stated margin | "2.3 times under, 1.7 GB a worker; 2,730 cell-seeds" | `results/427c-pre-run-10/plan.md`, `cost.json` | matches |
+| 6. CGT basis identity test for phi in {0, 0.25, 0.5, 1} | passes | `tests/project/test_basis_identity.py`; `results/427c-pre-run-10/basis_identity.py` | matches |
 | "ready for run 10: yes or no, and why" | "yes, with three conditions" | `report.md` line 72 | matches |
 | Item 4 lists 428c's switch if merged; rerun `switches.md` if 428c or 434c merges first | condition 3 | 428c and 434c merged after; no rerun of `switches.md` is recorded | cannot tell |
 
@@ -250,7 +250,7 @@ Listed, not audited (they audit the audit).
 |---|---|---|---|
 | Re-derive one cell of each table; stored against recomputed within 1e-6 | stored WFR re-derived: 15 cells within 0.01 bp | `results/welfare-fair/check.py` line 133 exits above 1e-6 (0.01 bp); `checks.md` | matches |
 | Equal-robustness chart across theta and h; one-page headline | "headline at equal robustness across theta and h" | `results/welfare-fair/report.md`, `findings-s1.md` | matches |
-| No change to `model/` or the earlier drivers | stated | `results/pre-run-10/basis_identity.py` shows the welfare scripts' basis fault is real and "kept out of the model"; `ext.uplift` and `burden.m12` flagged | matches |
+| No change to `model/` or the earlier drivers | stated | `results/427c-pre-run-10/basis_identity.py` shows the welfare scripts' basis fault is real and "kept out of the model"; `ext.uplift` and `burden.m12` flagged | matches |
 | Fault in the welfare scripts (CGT basis) found by 429c S1 | OA-20261216-03 | not fixed ("flagged, not fixed" in `report.md` of 427c) | cannot tell (open fault, outside this brief) |
 
 ### 430c LDW: the majority block
@@ -279,7 +279,7 @@ Listed, not audited (they audit the audit).
 ### 433c The pension-gain lien on by default
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| S1 trace the assessed-tax drop with one table | PR 248 merged | `results/pension-lien-default/report.md`, `tables.md` section 6 reconciliation (run 49889501130) | matches |
+| S1 trace the assessed-tax drop with one table | PR 248 merged | `results/433c-pension-lien-default/report.md`, `tables.md` section 6 reconciliation (run 49889501130) | matches |
 | Default on in code, register and docs | stated | `levers.json` `pension_gain_lien` on; `lever-register.md` line 48 "on (since 433c)"; `lien_netting` net | matches |
 | Off arm still reproduces 421c; smoke file | stated | `lever_smoke/433c-pension-gain-lien-off.json`, `433c-lien-netting-gross.json` | matches |
 | Only the moved pins recaptured, none other | stated | not re-checked | cannot tell |
@@ -409,7 +409,7 @@ Listed, not audited (they audit the audit).
 ### 448c The nine taxes one by one
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| Per-tax table; leave-one-tax-out and order-averaged (Shapley) decomposition; case A reproduces 444c | PR 261 merged | `results/nine-taxes/{report,tables,design,predictions,assumptions}.md`, `run.py`, `tables.py`, `report_448c.md`; `tests/project/test_nine_taxes.py`; workflow `448c-nine-taxes.yml` | matches |
+| Per-tax table; leave-one-tax-out and order-averaged (Shapley) decomposition; case A reproduces 444c | PR 261 merged | `results/260c-nine-taxes/{report,tables,design,predictions,assumptions}.md`, `run.py`, `tables.py`, `report_448c.md`; `tests/project/test_nine_taxes.py`; workflow `448c-nine-taxes.yml` | matches |
 | No central incidence chosen; fallback labelled "fallback" | stated | `assumptions.md` | matches |
 | Do not say a tax is the largest household burden | stated | `report.md` (not searched for the phrase) | cannot tell |
 | No model change | stated | none | matches |

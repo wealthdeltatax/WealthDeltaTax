@@ -232,7 +232,7 @@ Ranked by how far the failure axes move across the row's own range, **from the r
 | levers.gov_cooperates | 0 | as levers.fund_cost (cooperation on in both grant rows) | run 8 tables.md section 4 |
 | levers.gov_cost_share | 0 | as levers.fund_cost: no movement on the six median or the nine never share; only a floor of 1 removes the late claim (316c) | run 8 tables.md section 4; results/316c-grant-floor/report.md |
 | levers.gov_cost_years | 0 | as levers.fund_cost (10 and 20 years read) | run 8 tables.md section 4 |
-| levers.levy_top_up | 0 | default step 0.22 ceiling 0.9 against off, a: breach 22.7% both, severity at 20% or more 6.1 both, borrowing -20.6% from 0.03% of GDP summed (412c run 49480785313) | results/levy-top-up/report.md |
+| levers.levy_top_up | 0 | default step 0.22 ceiling 0.9 against off, a: breach 22.7% both, severity at 20% or more 6.1 both, borrowing -20.6% from 0.03% of GDP summed (412c run 49480785313) | results/412c-levy-top-up/report.md |
 
 ### Unranked
 
@@ -274,9 +274,9 @@ Ranked by how far the failure axes move across the row's own range, **from the r
 | levers.gate_tolerance | 431c: a labelled architecture switch, off by default; to be run in 431c S3 | model-specs/refund-architecture.md |
 | levers.gate_years | 431c: a labelled architecture switch, off by default; to be run in 431c S3 | model-specs/refund-architecture.md |
 | levers.levy_phase_lines | 411c held it at corporation tax and business rates; no read varies it | 411c cells with the lines set to corporation tax alone and to business rates alone, a and b: 4 cells of 1000 paths, about 4 weight |
-| levers.lien_netting | 433c: a labelled arm, net by default (a council decision, author 2026-12-16); gross collects the lien but the assessment reads the gross pension (an upper bound on receipts); reported for both settings in results/pension-lien-default/; not evidenced | 433c: results/pension-lien-default/ |
-| levers.pension_gain_lien | 425c, 433c: a labelled switch, on by default since 433c (author ruling 2026-12-16; off is 421c's world); the lien is netted from the pension, so the assessed tax of a unit-free line falls (results/pension-lien-default/); not evidenced | 425c S3 cells: results/pension-lien/; 433c: results/pension-lien-default/ |
-| levers.rate_control | 399c built it; its study (results/multi-instrument-council) reads the council with the rate multiplier as a scenario, not a move of one lever; no single pp quoted | results/multi-instrument-council/report.md |
+| levers.lien_netting | 433c: a labelled arm, net by default (a council decision, author 2026-12-16); gross collects the lien but the assessment reads the gross pension (an upper bound on receipts); reported for both settings in results/433c-pension-lien-default/; not evidenced | 433c: results/433c-pension-lien-default/ |
+| levers.pension_gain_lien | 425c, 433c: a labelled switch, on by default since 433c (author ruling 2026-12-16; off is 421c's world); the lien is netted from the pension, so the assessed tax of a unit-free line falls (results/433c-pension-lien-default/); not evidenced | 425c S3 cells: results/425c-pension-lien/; 433c: results/433c-pension-lien-default/ |
+| levers.rate_control | 399c built it; its study (results/399c-multi-instrument-council) reads the council with the rate multiplier as a scenario, not a move of one lever; no single pp quoted | results/399c-multi-instrument-council/report.md |
 | levers.repay_rate_pct | 431c: a labelled architecture switch, off by default; to be run in 431c S3 | model-specs/refund-architecture.md |
 | levers.repay_share | 431c: a labelled architecture switch, off by default; to be run in 431c S3 | model-specs/refund-architecture.md |
 | levers.retired_share | 443c: a labelled scenario lever, the cap rho on the retired share of the last three taxes (off = 1, today); rho is the council's own parameter, not an estimate; not evidenced | 443c: results/443c-beneficiary-envelope/ |

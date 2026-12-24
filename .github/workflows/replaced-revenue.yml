@@ -1,4 +1,4 @@
-# 287c: the lines of the replaced revenue (results/replaced-revenue/). A study run: starts by dispatch or a [run] commit.
+# 287c: the lines of the replaced revenue (results/287c-replaced-revenue/). A study run: starts by dispatch or a [run] commit.
 name: 287c replaced-revenue study
 run-name: 287c ${{ inputs.by || 'code' }} replaced-revenue study
 on:
@@ -18,7 +18,7 @@ jobs:
     with:
       brief: 287c
       role: ${{ inputs.by || 'code' }}
-      driver: results/replaced-revenue/run.py --workers {nproc} --out out
-      tables: results/replaced-revenue/tables.py out
+      driver: results/287c-replaced-revenue/run.py --workers {nproc} --out out
+      tables: results/287c-replaced-revenue/tables.py out
       out_dir: out
       artifact: replaced-revenue-results

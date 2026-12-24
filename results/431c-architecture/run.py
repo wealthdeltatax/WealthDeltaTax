@@ -62,7 +62,7 @@ def load():
     from model_v3.core import architecture as ar, fund_size as fz, waterfall as wf
     CS.hr.H = H
     replace = CS.hr.replace
-    CS.hr.replace = lambda ctx, **kw: replace(ctx, **kw, **EXTRA)          # the switches reach run_cell's context (fields of Ctx), as results/pension-lien/run.py does
+    CS.hr.replace = lambda ctx, **kw: replace(ctx, **kw, **EXTRA)          # the switches reach run_cell's context (fields of Ctx), as results/425c-pension-lien/run.py does
 
 
 def pc(v, q):

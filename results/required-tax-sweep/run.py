@@ -28,7 +28,7 @@ def _load(name, path):
 
 ES = _load('es311', 'results/311c-effects-stage-one/run.py')
 sys.argv = ['x', '--workers', '1', '--stage', 'smoke']
-PD = _load('pd299', 'results/phased-design/run.py')
+PD = _load('pd299', 'results/299c-phased-design/run.py')
 sys.argv = _argv
 import numpy as np
 from model_v3.core import effects as ef, replacement as rpm, waterfall as wf
@@ -68,7 +68,7 @@ rpm.factor = _factor
 
 
 def with_control(base):
-    class ProCouncil(base):                                              # 364c's hook (results/proactive-council/run.py): the level scales the cap and reinstates
+    class ProCouncil(base):                                              # 364c's hook (results/364c-proactive-council/run.py): the level scales the cap and reinstates
         def demand(self, t):
             if self.ctl is None:
                 return super().demand(t)

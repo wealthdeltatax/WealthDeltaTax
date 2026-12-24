@@ -115,8 +115,8 @@ def compare(case, stored_path):
     return dict(case=case, stored=stored_path, compared=n, differ=len(diff), differences=diff[:20])
 
 
-rep = {'flat0_vs_237c_flat': compare('flat0', 'results/wealth-growth/flat_points.json'), 'flat0_vs_247c_s0': compare('flat0', 'results/reinvest/s0_points.json'),
-       'central237_vs_237c_central': compare('central237', 'results/wealth-growth/central_points.json'), 's50_vs_247c_s50': compare('s50', 'results/reinvest/s50_points.json')}
+rep = {'flat0_vs_237c_flat': compare('flat0', 'results/wealth-growth/flat_points.json'), 'flat0_vs_247c_s0': compare('flat0', 'results/247c-reinvest/s0_points.json'),
+       'central237_vs_237c_central': compare('central237', 'results/wealth-growth/central_points.json'), 's50_vs_247c_s50': compare('s50', 'results/247c-reinvest/s50_points.json')}
 json.dump(rep, open(f'{D}/reproduction.json', 'w'), indent=1, default=float)
 json.dump(dict(summary=rows, gap=gap_rows, failed=FAIL, reproduction={k: (None if v is None else {a: b for a, b in v.items() if a != 'differences'}) for k, v in rep.items()}), open(f'{D}/tables.json', 'w'), indent=1, default=float)
 for r in rows:

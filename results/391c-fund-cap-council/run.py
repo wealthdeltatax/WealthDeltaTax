@@ -1,5 +1,5 @@
 """391c S2: a fund-size cap as a council rule. READ-ONLY on the model files: 288c's own cell code (results/292c-headline/run.py, imported, not changed) runs each cell once per setting on the same 1,000 paths of seed 20261118 (so every pair is exact). The only changes are the levers
-`fund_cap_gdp` (the cap, a multiple of GDP; release `replace` only, author ruling 2026-12-12) and, for the proactive council, `council_control` (364c's base control at lag 1, put in the replacement spec as in results/proactive-council/run.py).
+`fund_cap_gdp` (the cap, a multiple of GDP; release `replace` only, author ruling 2026-12-12) and, for the proactive council, `council_control` (364c's base control at lag 1, put in the replacement spec as in results/364c-proactive-council/run.py).
 Settings per cell: control in {off (the unreactive council), base_lag1 (the proactive council)} x cap in {none, 0.5, 1, 2, 3, 5} x GDP: 12. Cells: situations a and b, x 10 and 20, levy N1 (the 364c variants cells).
 Read: the three failure axes of 382c (severity, persistence, lowest runway from year 50: results/292c-headline/run.py `axes`), the retired share of the six and the nine at years 100, 200 and 300, L's year-100 and year-200 medians, how often the cap binds and how often a council reversal skipped it.
 Run on Actions only: NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/391c-fund-cap-council/run.py --sit a --x 10 --workers N --out out [--smoke]"""
@@ -42,7 +42,7 @@ FS.repl = lambda ctx: {**_orig_repl(ctx), **({'council': dict(CTL[0])} if CTL[0]
 
 
 def with_control(base):
-    """As results/proactive-council/run.py: a negative level reinstates before D is read, a positive level scales the cap x of the planned step."""
+    """As results/364c-proactive-council/run.py: a negative level reinstates before D is read, a positive level scales the cap x of the planned step."""
     class ProCouncil(base):
         def demand(self, t):
             if self.ctl is None:

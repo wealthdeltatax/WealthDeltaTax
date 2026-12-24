@@ -69,7 +69,7 @@ Summary statistics move much less (council x 15, the same 1,000 paths, largest c
 
 Stored results in this class:
 
-- `results/268c-council-scenario/` (268c), with its run records `results/181c-final-run/2026-12-05-run6/` and `run7/`; `results/phase-two-pace/` (277c); `results/tolerant-zone/` (274c).
+- `results/268c-council-scenario/` (268c), with its run records `results/181c-final-run/2026-12-05-run6/` and `run7/`; `results/277c-phase-two-pace/` (277c); `results/tolerant-zone/` (274c).
 - By their drivers, household-arm studies with per-path returns: `boundary`, `commitment-brake`, `corporate-levy`, `council-corrected`, `council-rule`, `council-stall`, `council-two`, `double-count` (the corrected runs), `funding-ratio`, `gap`, `headline-cases`, `headline-corrected`, `household-faults`, `household-headline`, `index-sensitivity`, `l-diagnostics`, `nine-taxes`, `p-trace` (household arm), `phase-two`, `population`, `rate-trace`, `rate-trim`, `reentry-valve`, `reinvest`, `retired-tax-switch` (the market-path rows), `retirement-order`, `robustness`, `screening`, `settlement`, `stall-detector`, `wealth-growth`, and the `dashboard` built from them.
 - The model's own household runs on market paths: `results/181c-final-run/2026-12-02-run4/` and `2026-12-03-run5/` (neither is a baseline), and the market-path checks under `household-arm-lien` and `f1-household`.
 - Probably in the class, setting not checked: `057c-evidence`, `fund-cap` (household option), `household-refunds`.

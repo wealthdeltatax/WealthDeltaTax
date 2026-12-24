@@ -19,7 +19,7 @@ Proposed split (the guru's and author's to change):
 Three decisions are needed:
 
 1. **Is the split above right?** In particular: threshold and rate in A, although 386c and 399c found they add nothing beside the pace and cost payers or revenue when they loosen; and verification in C, although the author may see it as a council action.
-2. **What counts as a breach?** The author's two tiers are about refunds. The studies' "breach" is something else: replaced revenue not raised, above 0.01% of GDP in run 10, run 11 and 364c (`results/proactive-council/run.py:37`) and above 1% in 450c and 456c. Proposal: record three things and never merge them: tier 1 (L pays a refund), tier 2 (S and L cannot), and the replacement shortfall at both thresholds. Is the replacement shortfall also a promise that must hold strictly, or an outcome to trade against speed?
+2. **What counts as a breach?** The author's two tiers are about refunds. The studies' "breach" is something else: replaced revenue not raised, above 0.01% of GDP in run 10, run 11 and 364c (`results/364c-proactive-council/run.py:37`) and above 1% in 450c and 456c. Proposal: record three things and never merge them: tier 1 (L pays a refund), tier 2 (S and L cannot), and the replacement shortfall at both thresholds. Is the replacement shortfall also a promise that must hold strictly, or an outcome to trade against speed?
 3. **Is tier 1 "L pays a refund"?** S pays every refund first, so "S is drawn on" happens in any refund year. The reading here: tier 1 is L paying because S ran out, with nothing left unpaid.
 
 ## The action set

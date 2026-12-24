@@ -2,7 +2,7 @@
 One static page from committed files; no model, no network, the same input gives the same bytes. Every number on the page is a cell of one of these files, copied as the file holds it:
 the pace map under the tranche levy (results/268c-council-scenario/pace_map_tranche.csv, 359c), the fund check (fund_check_tranche.csv, 359c) and the fund cap rows (results/361c-fund-cap-fix/fund_cap_fix.csv, 361c),
 and, from run 8 (288c): the severity of each of the 32 cases (headline.json, `severity.shortfall`, copied), the share of paths completed by year, the shortfall fan and the one-at-a-time lever ribbons (slim copies of its csv in results/230c-dashboard/data/, made by slim.py), and the predictions table (run-record.md); and, from the 378c run, the current-system comparator (cells.csv rows of the nine taxes with no shock, and reach.csv);
-and the assumptions (the rows of model-specs/assumptions-ledger.md, with the measured differences and the completion shares at the reference point of results/ledger-sizes/sizes.json, 366c). The builder fails if a term the page uses has no glossary entry."""
+and the assumptions (the rows of model-specs/assumptions-ledger.md, with the measured differences and the completion shares at the reference point of results/362c-ledger-sizes/sizes.json, 366c). The builder fails if a term the page uses has no glossary entry."""
 import argparse, csv, json, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -11,7 +11,7 @@ FILES = dict(map='results/268c-council-scenario/pace_map_tranche.csv', fund='res
              comp='results/230c-dashboard/data/completion.csv', fan='results/230c-dashboard/data/shortfall_fan.csv', rib='results/230c-dashboard/data/ribbons.csv',
              sev='results/181c-final-run/2026-12-11-run8/headline.json', rec='results/181c-final-run/2026-12-11-run8/run-record.md',
              cmpc='results/308c-current-system-comparator/run-49003525254/cells.csv', cmpr='results/308c-current-system-comparator/run-49003525254/reach.csv',
-             thr='results/threshold-grid/cells.csv', assume='model-specs/assumptions-ledger.md', sizes='results/ledger-sizes/sizes.json', sizes_report='results/ledger-sizes/report.md')
+             thr='results/threshold-grid/cells.csv', assume='model-specs/assumptions-ledger.md', sizes='results/362c-ledger-sizes/sizes.json', sizes_report='results/362c-ledger-sizes/report.md')
 START, END = '/*DATA:START*/', '/*DATA:END*/'
 SIT = {'a': '1.1% growth, net financial and pension', 'b': '2.1% growth, all four classes'}
 REF = dict(x=10, n=1)                                                       # the reference point of 359c and 288c's point

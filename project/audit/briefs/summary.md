@@ -96,7 +96,7 @@ Excludes the four patterns above. Part A, B and C rows are as those parts worded
 | 296c | Status line |  | `findings-200-299.md:685` |
 | 298c | Status line |  | `findings-200-299.md:692` |
 | 299c | Status line |  | `findings-200-299.md:699` |
-| 307c | Explain the jump between x 16.6 and 16.94 at K 0, situation a, 3,000 paths | `results/pace-rule-anomalies/report.md:9` (intended behaviour, a rounding step of one-at-a-time); `:17` "the step is at x = 100/6, not between 16.6 and 16.94" | `findings-300-399.md:61` |
+| 307c | Explain the jump between x 16.6 and 16.94 at K 0, situation a, 3,000 paths | `results/307c-pace-rule-anomalies/report.md:9` (intended behaviour, a rounding step of one-at-a-time); `:17` "the step is at x = 100/6, not between 16.6 and 16.94" | `findings-300-399.md:61` |
 | 311c | Default of every effect lever is 0 | `effect_asset_pass` 0.5, `effect_capital_share` 0.4, `effect_ramp_years` 20 | `findings-300-399.md:86` |
 | 351c | The folder `results/351c-fund-checks/` has a report | the folder holds only `run.py` (the report is in `results/343c-code-review/`) | `findings-300-399.md:274` |
 | 370c | `acceptance.md` | `tests/model/model_v3/acceptance.md` does not exist; `model-specs/acceptance.md` does (`accept.sh:2` refers to "acceptance.md section 1") | `findings-300-399.md:385` |
@@ -277,14 +277,14 @@ Ten rows per part, chosen by script at even steps through the part, mixed across
 | 258c | superseded | Nine study tabs by growth; full-run slot; 21 glossary entries | `test_dashboard_build.py:17` `DELETED` list names the old study tabs ("Boundary", "Failure shares", "Tax mix" and others); `glossary.json` has 23 entries | `findings-200-299.md:418` |
 | 238c | in code, not instructed | Extra cap multiple 0.5 | `results/238c-commitment-brake/report.md:11` ("Cap at 0.5 l A, an extra beyond the brief") | `findings-200-299.md:279` |
 | 237c | cannot tell | Boundary figure in the status line | `boundary.csv` exists; values not re-read | `findings-200-299.md:271` |
-| 245c | matches | Inventory in `results/naming/inventory.md` | file exists | `findings-200-299.md:326` |
+| 245c | matches | Inventory in `results/245c-naming/inventory.md` | file exists | `findings-200-299.md:326` |
 
 ### Part 300-399
 
 | Brief | Status | Row | Code side | Source |
 |---|---|---|---|---|
 | 319c | matches | Threshold map: `fixed` reference and a grid of descents against the visible-majority benchmark | `results/threshold-map/`, `results/threshold-grid/` | `findings-300-399.md:135` |
-| 339c | matches | Study | `results/promise-regimes/` | `findings-300-399.md:207` |
+| 339c | matches | Study | `results/339c-promise-regimes/` | `findings-300-399.md:207` |
 | 361c | matches | New `cap_release` value `replace_safe`; `replace` and `rebate` unchanged; default `replace` | `levers.json:12` `cap_release: replace`; `core/replacement.py:252` `replace_safe`: the largest release X with L - X >= n (D' + Delta + X); `core/waterfall.py` and `safe_… | `findings-300-399.md:331` |
 | 377r | matches | Research note on real data for the income-tax comparison | `project/inbox/from-openai/OA-20261212-03-income-tax-comparator-real-data.md` | `findings-300-399.md:428` |
 | 370c | differs | `acceptance.md` | `tests/model/model_v3/acceptance.md` does not exist; `model-specs/acceptance.md` does (`accept.sh:2` refers to "acceptance.md section 1") | `findings-300-399.md:385` |

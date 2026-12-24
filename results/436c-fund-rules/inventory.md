@@ -3,7 +3,7 @@
 No model change, no default moved. Rules are shown side by side; none is chosen.
 
 ## Early check (done, 1,000 paths, seed 20261118, proactive lag 1, lien at its default)
-The uncapped cell reproduces 433c S4's lien-on base exactly (`results/pension-lien-default/base-cells.csv`):
+The uncapped cell reproduces 433c S4's lien-on base exactly (`results/433c-pension-lien-default/base-cells.csv`):
 
 | cell | L at y100 % GDP | breach % | six | nine | never-nine % |
 |---|---|---|---|---|---|

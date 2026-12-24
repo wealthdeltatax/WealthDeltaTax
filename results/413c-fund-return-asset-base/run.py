@@ -36,7 +36,7 @@ LIMITS = (0.1, 0.3, 1.0)
 BASE_CTL = dict(levels=5, r_low=10.0, r_high=30.0, k=3, lag=1, ewma=1, dead=0.0, step=None, dwell=0)         # 364c's base_lag1
 CTL, RS, SHIFT, MEAN_SEEN = [None], [None], [0.0], [None]
 _orig_repl = FS.repl
-FS.repl = lambda ctx: {**_orig_repl(ctx), **({'council': dict(CTL[0])} if CTL[0] is not None else {})}      # as results/proactive-council/run.py
+FS.repl = lambda ctx: {**_orig_repl(ctx), **({'council': dict(CTL[0])} if CTL[0] is not None else {})}      # as results/364c-proactive-council/run.py
 _fund = wf.waterfall_fund
 wf.waterfall_fund = lambda rec, ref, r, *a, **k: _fund(rec, ref, r + SHIFT[0], *a, **k)                     # the fund's mean only; 0 changes nothing
 

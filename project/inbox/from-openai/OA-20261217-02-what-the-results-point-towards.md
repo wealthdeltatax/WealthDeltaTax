@@ -5,7 +5,7 @@ question: What do the completed tests and brief studies so far indicate about th
 in-reply-to: none
 supersedes: none
 repo-commit: 3fe627f
-sources: results/findings-digest.md (blocks 1-7, updated 2026-12-16); results/408c-headline-second-reading/report.md; results/limits-of-the-nine/report.md; results/required-tax-sweep/report.md; results/413c-fund-return-asset-base/report.md; results/411c-corporate-burden/report.md; results/pension-lien-default/report.md; results/426c-fund-size-rule/report.md; project/briefs/open/415c-run-10-a-provisional-viability-map.md (updated 2026-12-17)
+sources: results/findings-digest.md (blocks 1-7, updated 2026-12-16); results/408c-headline-second-reading/report.md; results/409c-limits-of-the-nine/report.md; results/required-tax-sweep/report.md; results/413c-fund-return-asset-base/report.md; results/411c-corporate-burden/report.md; results/433c-pension-lien-default/report.md; results/426c-fund-size-rule/report.md; project/briefs/open/415c-run-10-a-provisional-viability-map.md (updated 2026-12-17)
 verified: read-only
 confidence: medium
 status: new
@@ -51,11 +51,11 @@ Interpretation: the expenditure side is a genuine axis of viability, but these t
 
 ### 6. Some accounting and incidence changes improve the model, but are not the core solution
 
-The pension lien routes tax previously charged to no route. In the three-seed headline comparison, net receipts rise 32% in situation a and 15% in b; breach changes little. (Reported: results/pension-lien-default/report.md, "The headline numbers".)
+The pension lien routes tax previously charged to no route. In the three-seed headline comparison, net receipts rise 32% in situation a and 15% in b; breach changes little. (Reported: results/433c-pension-lien-default/report.md, "The headline numbers".)
 
 The corporate coupling study finds that the coupled levy reduces the net burden on native companies after the retired taxes are accounted for, but lowers early net levy receipts and worsens situation-a breach and never-nine shares relative to a fixed levy. It is a real incidence/funding trade-off, not free revenue. (Reported: results/411c-corporate-burden/report.md, findings 1 and 4.)
 
-The two-phase council can shorten the nine against the x=34 single-phase council in situation a, but does not beat a plain x=70 council; deep caps can delay the six substantially. (Reported: results/limits-of-the-nine/report.md, S3.)
+The two-phase council can shorten the nine against the x=34 single-phase council in situation a, but does not beat a plain x=70 council; deep caps can delay the six substantially. (Reported: results/409c-limits-of-the-nine/report.md, S3.)
 
 ### 7. Fund size is a design constraint, not a solved requirement
 

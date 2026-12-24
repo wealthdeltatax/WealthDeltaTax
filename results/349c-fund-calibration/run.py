@@ -19,7 +19,7 @@ ARGS = ap.parse_args()
 SIT = ARGS.stage
 _argv = sys.argv
 sys.argv = ['x', '--workers', '1', '--stage', 'smoke', '--paths', '40']
-_s = importlib.util.spec_from_file_location('pd', 'results/phased-design/run.py')
+_s = importlib.util.spec_from_file_location('pd', 'results/299c-phased-design/run.py')
 pd = importlib.util.module_from_spec(_s)
 sys.modules['pd'] = pd
 _s.loader.exec_module(pd)
