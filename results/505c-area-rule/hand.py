@@ -1,5 +1,5 @@
-"""505c S1: hand cases under both assessment rules, run through the kernel (model/model_v3/core). One line, GBP m, threshold index held at 1, no growth but the stated jumps, the central lever-grid schedule
-(tau_0 0.04, tau_m 0.7, k_ln 1, ratio 0.5, logistic_ln), lifetime caps as in the kernel. Run from the repo root: PYTHONPATH=model python results/505c-area-rule/hand.py  (writes hand.md)."""
+"""505c S1: hand cases under both assessment rules, run through the kernel (model/model_v3/core). One line, GBP m, threshold index held at 1, no growth but the stated jumps, the study's schedule
+(tau_0 0.04, tau_m 0.9, k_ln 1, ratio 0.5, logistic_ln), lifetime caps as in the kernel. Run from the repo root: PYTHONPATH=model python results/505c-area-rule/hand.py  (writes hand.md)."""
 from pathlib import Path
 
 import numpy as np
@@ -8,9 +8,9 @@ from model_v3.core import base, kernel as K, pack as pk, schedule as sc
 
 ROOT = Path(__file__).parents[2]
 W_MIN = base.w_min(pk.load_pack(ROOT / 'data' / 'country-packs' / 'GBR'), 0.5)
-ARGS = (1.0, 0.04, 0.7, W_MIN, 'logistic_ln')
+ARGS = (1.0, 0.04, 0.9, W_MIN, 'logistic_ln')
 END = sc.rate_function(*ARGS)
-RATES = {'end-point': END, 'area': sc.with_area(END, sc.area_function(*ARGS), 0.7)}
+RATES = {'end-point': END, 'area': sc.with_area(END, sc.area_function(*ARGS), 0.9)}
 ROWS = []
 
 
@@ -40,7 +40,7 @@ def g(x):
 
 
 def main():
-    out = ['# 505c hand cases', '', f'Kernel runs (`hand.py`), one line, GBP m. W_min {W_MIN:.4f}; tau_0 0.04, tau_m 0.7, k_ln 1; threshold index 1. A tax is +, a refund -. `assessed` is what the rule computes; a refund is paid only up to the kernel caps (in shares, only the units handed over come back), so read the settled result in the last two columns. End holding is net of any unpaid lien; paid from outside is the net cash of the income mode.', '']
+    out = ['# 505c hand cases', '', f'Kernel runs (`hand.py`), one line, GBP m. W_min {W_MIN:.4f}; tau_0 0.04, tau_m 0.9, k_ln 1; threshold index 1. A tax is +, a refund -. `assessed` is what the rule computes; a refund is paid only up to the kernel caps (in shares, only the units handed over come back), so read the settled result in the last two columns. End holding is net of any unpaid lien; paid from outside is the net cash of the income mode.', '']
     for title, values in (('Rise 5 to 8', [5.0, 8.0]), ('Round trip 10, 100, 10', [10.0, 100.0, 10.0])):
         rows = []
         for pay in ('cash', 'shares', 'deferred'):
