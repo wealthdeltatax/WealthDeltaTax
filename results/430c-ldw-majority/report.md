@@ -1,6 +1,6 @@
 # 430c: who pays less tax under the WDT (the majority block), steady state, threshold all adults
 
-Brief 430c, branch `code/430-ldw-majority`. Study run **49779497671** (`430c ldw majority study`, 200 paths by 3 seeds, push with `[run]` at commit 3daf191; artifact `tables.md` sha256 `7b3f3bb0ba8e301d66e3e35f5913d3710c3edae6aaf0985d1efb991a3d3213d6`, `results.json` sha256 `342c7c57347da112eed83a9371919a0522076ed279650a1ab554cbcc2de7dffa`). The tables below are `tables.md` regenerated from that run's `results.json` by the same script after a cosmetic fix (duplicate rows of the capped cell in its section 4 removed; no number changed). Early check: run **49754896719** (354c's study on main, 9a589b0). The definition is in `definition.md` (S1).
+Brief 430c, branch `code/430-ldw-majority`. Study run **49779497671** (`430c ldw majority study`, 200 paths by 3 seeds, push with `[run]` at commit 3daf191; artifact `tables.md` sha256 `7b3f3bb0ba8e301d66e3e35f5913d3710c3edae6aaf0985d1efb991a3d3213d6`, `results.json` sha256 `49beb372ae7c684baf10b671bb35f154d9d8e17663a3fbb4fc59b8a7704bdb24`). The tables below are `tables.md` regenerated from that run's `results.json` by the same script after a cosmetic fix (duplicate rows of the capped cell in its section 4 removed; no number changed). Early check: run **49754896719** (354c's study on main, 9a589b0). The definition is in `definition.md` (S1).
 
 ## 1. The answer in one paragraph
 

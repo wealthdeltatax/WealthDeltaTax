@@ -1,5 +1,5 @@
 {
- "source": "the fund size at the year the nine are retired, read from the stored 319c walk (results/threshold-map/tables.md, cell d_2m_n50_log_linear_eall, run commit aeca8ad0, 200 paths by 3 seeds, mean over paths, council schedule), linearly interpolated between the printed years; NOT a steady-state fund and not credible as a size: wealth over GDP is unbounded in that walk (341c). Replace with 426c's figures (--fund-file, same keys) when it merges.",
+ "source": "the fund size at the year the nine are retired, read from the stored 319c walk (results/319c-threshold-map/tables.md, cell d_2m_n50_log_linear_eall, run commit aeca8ad0, 200 paths by 3 seeds, mean over paths, council schedule), linearly interpolated between the printed years; NOT a steady-state fund and not credible as a size: wealth over GDP is unbounded in that walk (341c). Replace with 426c's figures (--fund-file, same keys) when it merges.",
  "fund_pct_gdp": {
   "a": {"value": 1443.5, "year": 93, "from": "year 90: 1407.6, year 100: 1527.3 (nine replaced: median year 93)"},
   "b": {"value": 944.3, "year": 45, "from": "year 40: 785.8, year 50: 1102.7 (nine replaced: median year 45)"}

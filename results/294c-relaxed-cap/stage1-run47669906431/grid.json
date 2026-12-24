@@ -47,6 +47,6 @@
   "a",
   "b"
  ],
- "early_check_against": "results/effective-rate-frontier/stage1-run47648930696 (286c stage 1, run 47648930696, commit 320b221)",
+ "early_check_against": "results/286c-effective-rate-frontier/stage1-run47648930696 (286c stage 1, run 47648930696, commit 320b221)",
  "wall_s": 379
 }

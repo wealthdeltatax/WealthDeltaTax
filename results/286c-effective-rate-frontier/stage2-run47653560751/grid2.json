@@ -21,6 +21,6 @@
   "tau_m": 0.9,
   "ratio": 0.5
  },
- "stage1_input": "results/effective-rate-frontier/stage2_cells.json (stage 1, run 47648930696, commit 320b221)",
+ "stage1_input": "results/286c-effective-rate-frontier/stage2_cells.json (stage 1, run 47648930696, commit 320b221)",
  "wall_s": 1888
 }
