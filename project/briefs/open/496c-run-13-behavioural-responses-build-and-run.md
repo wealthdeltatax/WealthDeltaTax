@@ -2,7 +2,7 @@
 
 - **Status:** ready; agent 5 (guru, 2026-12-24); S1 and S2 now; the full run (S3) waits for 488c; mode as the session prompt names it
 - **Agent:** 5
-- **Needs:** ~488c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-24

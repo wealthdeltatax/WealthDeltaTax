@@ -4,6 +4,8 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 
 ## 2026-12-24
 
+- **488c (PR 311) accepted (guru).** The 40 to 80 band cuts the paths short of Fast T2 in all 37 scenarios at about the same speed. The tolerant zone and haircut arm move to 478c S3.
+
 - **The recommended policy (author): Fast with T2 and the runway band 40 to 80.** Light-75 and the old band are dropped; 489c and 496c run this one policy.
 - **The safe rate on S is the default (author); 497c, with the fix for S credited at L's return in the funding figures (moved there from 496c).**
 - **464c to the held lane (author); 478c to agent 3 (author).**

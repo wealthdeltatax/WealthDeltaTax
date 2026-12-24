@@ -2,7 +2,7 @@
 
 - **Status:** ready; agent 3 (author, 2026-12-24); S3; starts when 488c is merged; mode as the session prompt names it
 - **Agent:** 3
-- **Needs:** 488c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-21

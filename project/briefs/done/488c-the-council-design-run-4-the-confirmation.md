@@ -1,6 +1,6 @@
 # 488c: The council design, Run 4: the chosen policies across 36 scenarios
 
-- **Status:** ready; agent 3 (author, 2026-12-23); starts when 495c is merged; policies chosen (486c); Manual mode
+- **Status:** done; PR 311 merged and retired 2026-12-24
 - **Agent:** 3
 - **Needs:** none
 - **Length:** 3

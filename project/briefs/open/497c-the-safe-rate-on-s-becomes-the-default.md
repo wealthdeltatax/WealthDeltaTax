@@ -2,7 +2,7 @@
 
 - **Status:** ready; agent 6 (guru, 2026-12-24; the author may reassign); mode as the session prompt names it
 - **Agent:** 6
-- **Needs:** ~488c
+- **Needs:** none
 - **Length:** 2
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-24

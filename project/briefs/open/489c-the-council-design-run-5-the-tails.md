@@ -2,7 +2,7 @@
 
 - **Status:** ready; agent 4 (author, 2026-12-22); the last brief; starts when 488c is merged; Manual mode
 - **Agent:** 4
-- **Needs:** 488c
+- **Needs:** none
 - **Length:** 3
 - **Asks:** none
 - **Author/date:** K. Ogata with the guru, 2026-12-21
