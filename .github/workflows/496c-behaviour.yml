@@ -1,4 +1,4 @@
-# 496c: run 13, behavioural responses, stage 1 (results/496c-behaviour/). Written from project/github/study-caller.yml.template. A study run, not a check: a push starts it only with [r496] in the head commit message.
+# 496c: run 13, behavioural responses, stage 2 (results/496c-behaviour/). Written from project/github/study-caller.yml.template. A study run, not a check: a push starts it only with [r496] in the head commit message.
 name: 496c behavioural responses
 run-name: ${{ inputs.by || 'code' }} 496c behavioural responses
 on:
@@ -16,12 +16,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+        group: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
     uses: ./.github/workflows/study-reusable.yml
     with:
       brief: 496c
       role: ${{ inputs.by || 'code' }}
-      driver: results/496c-behaviour/run.py --stage 1 --groups 46 --group ${{ matrix.group }} --workers 1 --fresh --out out
+      driver: results/496c-behaviour/run.py --stage 2 --arms all-adverse,all-favourable,base-flat-30,base-flat+30,base-rate-18,saving-0.9,return+0.75,price-z0.2,growth+0.5,taxshare-e1.25 --groups 22 --group ${{ matrix.group }} --workers 1 --fresh --out out
       out_dir: out
       artifact: ${{ format('496c-cells-{0}-{1}', matrix.group, github.run_id) }}
       timeout: 355
