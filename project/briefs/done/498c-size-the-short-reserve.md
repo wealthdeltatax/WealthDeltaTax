@@ -1,6 +1,6 @@
 # 498: Size the short reserve so that refunds rarely reach the long one
 
-- **Status:** ready; agent 4 (guru, 2026-12-24; the author may reassign); mode as the session prompt names it
+- **Status:** done; PR 317 merged and retired 2026-12-24
 - **Agent:** 4
 - **Needs:** none
 - **Length:** 2
