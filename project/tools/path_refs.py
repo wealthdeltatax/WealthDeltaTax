@@ -28,9 +28,9 @@ RESEARCH_SLUGS = {'099r': 'held-research-moments', '100r': 'jst-cash-yield-and-g
 SPEC_FILES = {'acceptance.md', 'architecture.md', 'computational-architecture-hypothesis.md', 'country-pack.md', 'drivers.md', 'household-arm-comparators.md', 'household-arm-i1-floor.md',
               'household-arm-outputs.md', 'household-arm-paths.md', 'household-flow-plan.md', 'i1-gap.md', 'inputs.md', 'judgement-decisions.md', 'kernel-wiring-design.md', 'metrics.md',
               'outputs.yml', 'port-inventory.md', 'public-ledger.md', 'returns-gap.md', 'returns-method.md', 'source-map.md', 'stage-c-decisions.md', 'stock-floor-hypothesis.md', 'what-we-know.md'}
-RESULT_REPORTS = {'cell-baseline.md': 'cell-baseline', 'death-phases.md': 'death-phases', 'f1-household.md': 'f1-household', 'feasibility-map.md': 'feasibility-map',
-                  'household-arm-account.md': 'household-arm-account', 'household-arm-lien.md': 'household-arm-lien', 'household-arm-run.md': 'household-arm-run',
-                  'household-arm-validation.md': 'household-arm-validation', 'household-vs-legacy.md': 'household-vs-legacy', 'run-cost.md': 'run-cost', 'tornado.md': 'tornado'}
+RESULT_REPORTS = {'cell-baseline.md': 'cell-baseline', 'death-phases.md': '140c-death-phases', 'f1-household.md': '124c-f1-household', 'feasibility-map.md': '089c-feasibility-map',
+                  'household-arm-account.md': '118c-household-arm-account', 'household-arm-lien.md': '132c-household-arm-lien', 'household-arm-run.md': '124c-household-arm-run',
+                  'household-arm-validation.md': '125c-household-arm-validation', 'household-vs-legacy.md': '136c-household-vs-legacy', 'run-cost.md': '150c-run-cost', 'tornado.md': '055c-tornado'}
 SPEC_DIRS = ('added', 'inputs-added')
 WEB_PIPELINE = ('bib_to_json.py', 'build.bat', 'build_and_render.bat', 'build_anchors.py', 'build_glossary.py', 'check_wdt_format.py', 'config.py', 'diagrams.py', 'hook_format.py', 'hooks.py',
                 'link_map.py', 'page_cards.py', 'pdf.py', 'preprocess.py', 'scrape_contents.py', 'tools.py', 'to_markdown.py', 'transforms.py', 'wdt_crosslinks.py', 'zenodo_upload.py')

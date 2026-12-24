@@ -24,9 +24,9 @@ import urllib.request
 DOC_PREFIXES = ('project/briefs/', 'project/progress/', 'project/inbox/', 'project/agents/', 'research/notes/')
 DOC_FILES = ('project/STATUS.md', 'project/decisions.md', 'project/lane-plan.html', 'project/lane-plan-lanes.json', 'project/brief-suggestions.md')
 # 407c S4: a change under results/ is as light as a document unless it is in a folder that the model, the model tests or the workflow load, directly or through another script (a test derives the set and compares)
-RESULTS_READ = ('beneficiary-bloc', 'cell-baseline', 'corporate-levy-credited', 'corporate-levy-tranche', 'council-scenario', 'council-stall', 'council-two', 'current-system-comparator', 'productivity-trace',
-                'fund-cap-council', 'headline', 'headline-corrected', 'household-vs-legacy', 'kernel-wiring', 'ldw-household', 'phased-design', 'proactive-council', 'proactive-council-threshold',
-                'promise-constraint', 'rate-trace', 'receipts-trace', 'reinvest', 'retirement-order', 'schedule-authority', 'screening', 'speedup', 'threshold-grid', 'tolerant-zone')
+RESULTS_READ = ('296c-beneficiary-bloc', 'cell-baseline', '285c-corporate-levy-credited', '293c-corporate-levy-tranche', '268c-council-scenario', '256c-council-stall', '253c-council-two', '308c-current-system-comparator', '419c-productivity-trace',
+                '391c-fund-cap-council', '292c-headline', '255c-headline-corrected', '136c-household-vs-legacy', 'kernel-wiring', '434c-ldw-household', '299c-phased-design', '364c-proactive-council', '386c-proactive-council-threshold',
+                '310c-promise-constraint', '235c-rate-trace', '421c-receipts-trace', '247c-reinvest', '266c-retirement-order', '397c-schedule-authority', '217c-screening', '192c-speedup', '385c-threshold-grid', '267c-tolerant-zone')
 # 407c S4 (b), (c): what brings the tripwire, and the byte-equality tests (marker `equality`), back into a run
 TRIPWIRE_PATHS = ('model/', 'data/', 'model-specs/', 'tests/model/', 'project/restructure/', '.github/workflows/model-checks.yml')
 EQUALITY_PATHS = ('model/model_v3/runner/', 'model/model_v3/core/', 'model/model_v3/numerics.py', 'tests/model/model_v3/', '.github/workflows/model-checks.yml')

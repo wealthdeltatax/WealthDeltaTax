@@ -1,5 +1,5 @@
 """257c: the robustness set for the corrected headline cases and the council. A study driver; NOTHING under `model/` changes. One item per run (`--item N`), so the long ones run as parallel jobs on GitHub Actions.
-  1  the high overlap reading (254c: the saving rule retains the whole of the yield on net financial, share 1.0 against the 0.1333 run): s recalibrated to 1.1% and 2.1% growth, then the headline boundary at 1,000 paths and three seeds (`headline-corrected/run.py` with the share changed)
+  1  the high overlap reading (254c: the saving rule retains the whole of the yield on net financial, share 1.0 against the 0.1333 run): s recalibrated to 1.1% and 2.1% growth, then the headline boundary at 1,000 paths and three seeds (`255c-headline-corrected/run.py` with the share changed)
   2  council seeds: P0 and G1 at the x and scenarios of 255c stage 2 for the two further seeds 20261125 and 20261202 (s as 255c, solved at seed 1)
   3  G2 (k 3) and G3 at 1,000 paths at x 3 (1.1%) and x 5 (2.1%), none, A1, A2, three seeds
   4  the four-field difference at s = 0 against the stored 217c run: the P0 s = 0 run, 200 paths, seed 20261118, x 5%, per-path fields against `results/217c-screening/household_paths.npz`; run it on main and in a checkout of the commit before 241c
@@ -65,7 +65,7 @@ def item4():
     print('item 4:', out['commit'], 'fields differing', out['n_fields_differing'], {k: (v['n_values'], v['index'][:3]) for k, v in out['differing'].items()}, flush=True)
 
 
-# ---------------------------------------------------------------------------------------------------------------------------------------------------------------- items 1, 5, 6: headline-corrected/run.py with a changed setting
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------- items 1, 5, 6: 255c-headline-corrected/run.py with a changed setting
 def headline(cases, xs, seeds, share=None, out=None, paths=None, workers=None):
     xs = ARGS.xs or xs
     seeds = seeds[:ARGS.nseeds] if ARGS.nseeds else seeds

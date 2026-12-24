@@ -1,6 +1,6 @@
 # Run cost of model_v3 (brief 150c)
 
-Timings: `model/studies/run-cost/timing.py` (wall seconds, best of 2, spec tau_m 0.5, k_ln 0.5, ratio 1.0, grid point median_mid, 2 cores, 7 GB, one process). Raw JSON: `run-cost/timing.json`. Block 1 only measures; nothing in the model changed.
+Timings: `model/studies/run-cost/timing.py` (wall seconds, best of 2, spec tau_m 0.5, k_ln 0.5, ratio 1.0, grid point median_mid, 2 cores, 7 GB, one process). Raw JSON: `150c-run-cost/timing.json`. Block 1 only measures; nothing in the model changed.
 
 ## One evaluation
 

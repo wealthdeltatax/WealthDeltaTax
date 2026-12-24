@@ -14,7 +14,7 @@ Checks: with the council neutral the rules equal P0 at x 5 (0 differences for G1
 | 1.1% (stage 1) | 3.17 | 3.80 | 3.26 | 3.17 |
 | 2.1% (stage 1) | 4.94 | 6.50 | 5.19 | 5.00 |
 
-Stage-1 boundaries rest on 200 paths and are rough (the 1,000-path points below give a different picture for P0 at 2.1%). From the 1,000-path points, by linear interpolation of success: P0 at 1.1% crosses 75% at about 3.4 (x 3: 79.8%, x 4: 67.7%); P0 at 2.1% at about 5.5 (x 5: 78.9%, x 6: 71.4%). G1 is not bracketed: at 1.1% x 4 is still 76.2% (73.5 to 78.7), at 2.1% x 6 is still 81.1% (78.6 to 83.4); so G1's boundary is above 4 and above 6. The 3-seed headline boundaries without council (`headline-corrected/report.md`) are 3.27 (3.17 to 3.38) and 5.34 (5.13 to 5.56). G2 moves the stage-1 boundary by +0.09 (1.1%) and +0.25 (2.1%), G3 by 0 and +0.06; neither was run at 1,000 paths.
+Stage-1 boundaries rest on 200 paths and are rough (the 1,000-path points below give a different picture for P0 at 2.1%). From the 1,000-path points, by linear interpolation of success: P0 at 1.1% crosses 75% at about 3.4 (x 3: 79.8%, x 4: 67.7%); P0 at 2.1% at about 5.5 (x 5: 78.9%, x 6: 71.4%). G1 is not bracketed: at 1.1% x 4 is still 76.2% (73.5 to 78.7), at 2.1% x 6 is still 81.1% (78.6 to 83.4); so G1's boundary is above 4 and above 6. The 3-seed headline boundaries without council (`255c-headline-corrected/report.md`) are 3.27 (3.17 to 3.38) and 5.34 (5.13 to 5.56). G2 moves the stage-1 boundary by +0.09 (1.1%) and +0.25 (2.1%), G3 by 0 and +0.06; neither was run at 1,000 paths.
 
 ## Stage 2: success (Wilson 95%) and fund failure, 1,000 paths
 

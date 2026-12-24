@@ -18,7 +18,7 @@ A_ = ap.parse_args()
 PATHS, H, XS, SEEDS = (50, 120, (34,), (20261118,)) if A_.smoke else (500, 300, (10, 34, 70), (20261118, 20261125, 20261201))
 TOLS = (1.0, 0.9, 0.75)
 SCENS, SITS = ('none', 'A1', 'A2', 'A3', 'A4', 'up', 'adverse'), ('a', 'b')
-SHOCK_YEAR = dict(A1=30, A2=40, A3=20, A4=30)                        # the first year of each crash (council-stall/stall.py)
+SHOCK_YEAR = dict(A1=30, A2=40, A3=20, A4=30)                        # the first year of each crash (256c-council-stall/stall.py)
 ARMS = dict(A=dict(ringfence='on', sustain_gate='on'),
             B=dict(ringfence='on', sustain_gate='on', promise_regime='backstop', repay_share=0.5, repay_rate_pct=1.75),
             B0=dict(ringfence='on', sustain_gate='on', promise_regime='backstop', repay_share=0.0),

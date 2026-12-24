@@ -461,7 +461,7 @@ Entry format, newest at the bottom:
 - Where: `results/268c-council-scenario/run.py:55`, `:252`; `corporate-levy*/run.py` (`LINE = 0.75`) (gates inventory G32)
 - Problem: the older studies that the first paper's figures still lean on report the share of paths clearing a 75% success line, with a Wilson interval but no size of how badly the failing paths fall short; run 8's severity tables pair the share with the gap, these do not
 - Suggested lane: c
-- Status: partly done by 403c (2026-12-13): the corporate-levy tables and the other printers label the 75% success as a screening share, not a verdict, and print "no axes" (those studies kept the success count, not the size of the shortfall); the drivers (`council-scenario/run.py`, `corporate-levy*/run.py`) still print `success` in their logs and solve x on the 75% line. Pairing the share with the median and P90 gap needs a rerun that keeps per-path gaps
+- Status: partly done by 403c (2026-12-13): the corporate-levy tables and the other printers label the 75% success as a screening share, not a verdict, and print "no axes" (those studies kept the success count, not the size of the shortfall); the drivers (`268c-council-scenario/run.py`, `corporate-levy*/run.py`) still print `success` in their logs and solve x on the 75% line. Pairing the share with the median and P90 gap needs a rerun that keeps per-path gaps
 
 ### The headline run does not write the three failure axes the author ruled on
 - Found by: code / 370c, 2026-12-12

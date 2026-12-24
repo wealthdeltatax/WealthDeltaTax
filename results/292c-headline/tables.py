@@ -1,6 +1,6 @@
 """292c: the headline table builder (layout fixed here, numbers from stored runs only; the layout is in layout.md).
 Run from the repo root: python -I results/292c-headline/tables.py INPUT... [--lines CSV] [--run ID] [--lines-run ID] [--out DIR] [--status CSV]
-INPUT is a council run's merged output: a DIR holding council_a.json / council_b.json (what council-scenario/merge.py writes) or a council.json file (a stored final-run 6 or 7).
+INPUT is a council run's merged output: a DIR holding council_a.json / council_b.json (what 268c-council-scenario/merge.py writes) or a council.json file (a stored final-run 6 or 7).
 Writes into --out: page_<sit>.md (one page per situation) and rows_<sit>.csv (the same rows, one per line, with run id, brief, commit and status). Nothing is chosen here: a row needing a lever or a result that is not stored is a stub naming its dependency.
 Status is `provisional` for a number and `open` for a stub until --status (a CSV of key,status) sets it. Dry run on the stored 268c output: see layout.md."""
 import sys, os, csv, json, glob, argparse

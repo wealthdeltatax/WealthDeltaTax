@@ -42,7 +42,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 SMOKE, COARSE = ARGS.smoke, ARGS.coarse
 N = 20 if SMOKE else (500 if COARSE else 1_000)
 SEEDS = hr.SEEDS[:2] if COARSE else hr.SEEDS
-G_GDP = 0.015704                                                                   # real GDP growth a year (headline-second-reading/q2_schedule.py)
+G_GDP = 0.015704                                                                   # real GDP growth a year (408c-headline-second-reading/q2_schedule.py)
 MEAN = 4.74                                                                        # I-D1a, the register mean (413c driver)
 SITS = ('a', 'b')
 XS = (10.0, 34.0, 70.0)

@@ -21,7 +21,7 @@ ap.add_argument('--equal', action='store_true', help='s = 0 at the 239c x values
 ap.add_argument('--add-solved', default='auto', choices=('auto', 'always', 'never'))
 ap.add_argument('--no-solve', action='store_true')
 A = ap.parse_args()
-_argv, sys.argv = sys.argv, ['x']                                       # reinvest/run.py and the screening modules parse sys.argv at import
+_argv, sys.argv = sys.argv, ['x']                                       # 247c-reinvest/run.py and the screening modules parse sys.argv at import
 spec = importlib.util.spec_from_file_location('rv', 'results/247c-reinvest/run.py')
 RV = importlib.util.module_from_spec(spec)
 sys.modules['rv'] = RV

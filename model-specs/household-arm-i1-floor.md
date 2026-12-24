@@ -30,7 +30,7 @@ No household behaviour, asset return, pension rule or settlement rule changed. T
 
 ## Results (block 3, 20 paths; the arm has no spread)
 
-Files: `household-arm-run/i1_floor_checks.csv`, `i1_floor_alarms.csv` (labelled by point; the 124c files are not rewritten).
+Files: `124c-household-arm-run/i1_floor_checks.csv`, `i1_floor_alarms.csv` (labelled by point; the 124c files are not rewritten).
 
 | Point | I1 | Raise | Account residual (max) | `unpaid` (max) | `unpaid_B` (max) | Ledger tie (max) | Shortfall lines counted |
 |---|---|---|---|---|---|---|---|
@@ -47,7 +47,7 @@ Not done here: pension withdrawal, a running pension cap, any change to the sett
 
 ## 137c block 1: every floor line-year at the five grid points (20 paths)
 
-Method: a logging subclass of `HouseholdHook` (as `lien_rerun.py`) records each (phase, path, line, year) where `pre` sets the floor entry `fl` to a non-zero value, at the five points of `run_grid.py` at 20 paths. Per line and year the rows are collapsed over the phases and paths in `household-arm-run/floor_line_years_137.csv` (227 rows; the paths do not differ, so each row is the same value in every path-phase it counts). Saving here is the year's non-pension flow on the zero-unit line (the closing non-pension total, `N1 = -fl`), millions of pounds per adult; units are the kernel's family value of the line before the year. **No headline number.**
+Method: a logging subclass of `HouseholdHook` (as `lien_rerun.py`) records each (phase, path, line, year) where `pre` sets the floor entry `fl` to a non-zero value, at the five points of `run_grid.py` at 20 paths. Per line and year the rows are collapsed over the phases and paths in `124c-household-arm-run/floor_line_years_137.csv` (227 rows; the paths do not differ, so each row is the same value in every path-phase it counts). Saving here is the year's non-pension flow on the zero-unit line (the closing non-pension total, `N1 = -fl`), millions of pounds per adult; units are the kernel's family value of the line before the year. **No headline number.**
 
 | Point | Floor line-years | Lines | Units | Saving sign | Case |
 |---|---|---|---|---|---|
@@ -81,7 +81,7 @@ So the table gives the stop rule's second case: the 1,740 `min_mid` line-years a
 | `max_mid` (market paths) | 200 | not counted | 46 to 0 | 26 to 0 | 0.715 to 0 |
 | `median_low` (market paths) | 200 | not counted | 0 to 0 | 0 to 0 | 0 to 0 |
 
-I1 holds at all five points (no raise); the account identity (max residual 1.9e-11 at 20 paths, 2.6e-11 at 200) and the ledger ties (max 2.3e-12 at 20 paths, 2.5e-11 at 200) hold; `unpaid` is 0 everywhere. Files: `household-arm-run/floor_restart/` (`lien_checks.csv`, `lien_alarms.csv`, `lien_lines.csv` from `lien_rerun.py --paths 20`; `checks_paths.csv` from `run_grid.py --market-paths --paths 200 --no-legacy`); the diagnostic is `household-arm-run/floor_diag.py`.
+I1 holds at all five points (no raise); the account identity (max residual 1.9e-11 at 20 paths, 2.6e-11 at 200) and the ledger ties (max 2.3e-12 at 20 paths, 2.5e-11 at 200) hold; `unpaid` is 0 everywhere. Files: `124c-household-arm-run/floor_restart/` (`lien_checks.csv`, `lien_alarms.csv`, `lien_lines.csv` from `lien_rerun.py --paths 20`; `checks_paths.csv` from `run_grid.py --market-paths --paths 200 --no-legacy`); the diagnostic is `household-arm-run/floor_diag.py`.
 
 **Unchanged.** The three held points and the legacy context at 1,000 paths: `grid_results.csv` and `checks.csv` byte-identical (md5 `90f00c8a...` and `3e29a789...`) to a run of the same script on `origin/main`. The 14-line account and ledger CSVs regenerated with an empty `git diff`. `test_legacy_digest` unchanged and passing; all ten suites pass (`model_v3` 350).
 

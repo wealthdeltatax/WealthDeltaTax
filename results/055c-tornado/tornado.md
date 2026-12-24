@@ -232,7 +232,7 @@ Other return rows (I-D1b to I-D1g, I-D1a2, I-D1a0, I-D1f):
 | 8 | Corporation tax receipts (M1d line) | I-T3f | 0.31 | 0.31 | 0.31 |
 | 9 | Council tax capitalisation | I-D10a, I-D10b | 0.17 | 0.19 | 0.17 |
 | - | everything else | | below 0.15 | below 0.15 | below 0.15 |
-M2 proxy, I-D1a swing (% of payer wealth a year): 1.48 first run; 0.75 held; 0.70 recalibrated (central 1.33 held, 1.24 recalibrated). M4a is unchanged (no return row enters it). Full tables: `tornado/tornado_v2_tables_held.md`, `tornado_v2_tables_recal.md`; CSVs alongside.
+M2 proxy, I-D1a swing (% of payer wealth a year): 1.48 first run; 0.75 held; 0.70 recalibrated (central 1.33 held, 1.24 recalibrated). M4a is unchanged (no return row enters it). Full tables: `055c-tornado/tornado_v2_tables_held.md`, `tornado_v2_tables_recal.md`; CSVs alongside.
 
 ### 10.4 Changes from the first run
 | Item | First run | Rerun | Why |

@@ -3,7 +3,7 @@
 Nothing under `model/` changed. The guru approves before step 2. Two local read-only probes (20 paths, 60 years) were run for the size of `mu`; their numbers are in section 2.
 
 ## 1. What the breach measures
-- `unmet` (core/waterfall.py `replace()`): the year's replacement target `D + Uc` minus the cash paid (`c`, the WDT receipts left after the earlier steps) minus what the fund's L pays (`rL`, limited by the flow ceiling where set). A breach is `unmet > BREACH` in some year, `BREACH = 0.01` in percent of GDP (`results/364c-proactive-council/run.py`; 288c's materiality tier; `headline/run.py` states 0.01%). **The brief and my report said "1% of GDP": that is wrong by a factor 100 and is corrected in the report; the data are unaffected.**
+- `unmet` (core/waterfall.py `replace()`): the year's replacement target `D + Uc` minus the cash paid (`c`, the WDT receipts left after the earlier steps) minus what the fund's L pays (`rL`, limited by the flow ceiling where set). A breach is `unmet > BREACH` in some year, `BREACH = 0.01` in percent of GDP (`results/364c-proactive-council/run.py`; 288c's materiality tier; `292c-headline/run.py` states 0.01%). **The brief and my report said "1% of GDP": that is wrong by a factor 100 and is corrected in the report; the data are unaffected.**
 - `fail_pct` is the share of paths with any breach year; `first_breach_med` the median first year. It is a path-level, any-year event: one year in which cash plus the fund's draw falls 0.01% of GDP short.
 - Terms that move with growth: the take T (cash from the WDT; grows with wealth), D (the nine's replacement, set by the council's pace and R), the fund's draw (limited by L, itself filled from the residual after replacement).
 

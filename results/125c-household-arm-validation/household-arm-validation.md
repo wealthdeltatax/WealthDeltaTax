@@ -4,7 +4,7 @@ Status: first comparison. A comparison, not a calibration: no parameter, registe
 
 ## What the held data allow
 
-Of the 33 moments in `moments.csv` (`household-arm-validation/moments_map.csv` has one row each), 5 are held as data, 4 partly, 24 not. Ten are validation moments of 096r. **Only one validation moment is also held (BF-14, partly, and only qualitatively).** The transition matrix, the share with falling wealth, and the passive and active shares (BF-01 to BF-07, AB-01, AB-02) all need linked WAS microdata or a source not held, so they are `not held`; `moments_map.csv` states what each would need. The comparison below therefore uses the moments that are held and have a model analogue, and says plainly that these are mostly consistency checks, not tests.
+Of the 33 moments in `moments.csv` (`125c-household-arm-validation/moments_map.csv` has one row each), 5 are held as data, 4 partly, 24 not. Ten are validation moments of 096r. **Only one validation moment is also held (BF-14, partly, and only qualitatively).** The transition matrix, the share with falling wealth, and the passive and active shares (BF-01 to BF-07, AB-01, AB-02) all need linked WAS microdata or a source not held, so they are `not held`; `moments_map.csv` states what each would need. The comparison below therefore uses the moments that are held and have a model analogue, and says plainly that these are mostly consistency checks, not tests.
 
 | Status | Count | Moments |
 |---|---:|---|

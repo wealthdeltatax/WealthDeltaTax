@@ -1,6 +1,6 @@
 # The taxed household arm: the account of each line (briefs 118c and 119c, W5b)
 
-For the author's review. One row per line and saving value for years 1 and 30; years 10 and 100 are in `household-arm-account/account_table.csv` (14 lines, three saving values, years 1, 10, 30 and 100). **No revenue, fund or burden number appears here or in the CSV.**
+For the author's review. One row per line and saving value for years 1 and 30; years 10 and 100 are in `118c-household-arm-account/account_table.csv` (14 lines, three saving values, years 1, 10, 30 and 100). **No revenue, fund or burden number appears here or in the CSV.**
 
 ## What was run
 

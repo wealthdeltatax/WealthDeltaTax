@@ -206,7 +206,7 @@ def load():
 
 
 def year_mode():
-    """The one global the walk reads per situation: the reinvestment wrapper's yield share `s` and non-pension share `y` (headline-corrected/corr.py, set by the council's set_sit)."""
+    """The one global the walk reads per situation: the reinvestment wrapper's yield share `s` and non-pension share `y` (255c-headline-corrected/corr.py, set by the council's set_sit)."""
     return load().cs.C.MODE
 
 
