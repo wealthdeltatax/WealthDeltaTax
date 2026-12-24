@@ -35,6 +35,7 @@ import os
 
 import numpy as np
 
+from model_v3.core import effects as ef
 from model_v3.core import fund_design as fd
 from model_v3.core import kernel as K
 from model_v3.core import replacement as rp
@@ -260,7 +261,7 @@ def _walk_batched(base, rate_fn, g, idx, c, lam_C, lam_D, G, V, V0, hh, hook, ta
         hook.__dict__.update(last.__dict__)
 
 
-def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6, index='gdp_pc', routes=None, death_verify=False, hook=None, tap=None, batch=None, threshold_path=None, claim_phi=0.0, declare=None, window=None, make=None, drive=None, **book_kw):
+def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6, index='gdp_pc', routes=None, death_verify=False, hook=None, tap=None, batch=None, threshold_path=None, claim_phi=0.0, declare=None, window=None, make=None, drive=None, erosion=None, **book_kw):
     """The kernel over every path and phase (`batch`, 200c: the phases walk as one book, a phase axis in the line axis, bit for bit the same; None: WDT_PHASE_BATCH=1 or 0, else on up to BATCH_PATHS paths); `tap` (152c, burden.Tap) is fed each flow and each year so the burden's line flows come from this walk. g and gdp_g are (T, P) real returns and GDP-per-head growth; c is the consumption share of
     wealth (read when `hook` is None; otherwise the hook of runner/arm.py carries the year, kernel.step_year); routes overrides the base's V0 by route (a dict of arrays). Returns billions-of-pounds flows (T, P): tax and refund (the year's
     assessments, split by sign per line; assessed is the tax assessed on gains before the routes settle it), death_tax (the assessments a death triggers: Route C verified, Route D auctioned), heir, death_B (a deferred balance
@@ -301,7 +302,7 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
     has_cv = (lam_C > 0.0 or death_verify) and 'C' in V0 and np.any(V0['C'] > 0.0)
     if batch is None:
         batch = {'1': True, '0': False}.get(os.environ.get('WDT_PHASE_BATCH'), P <= BATCH_PATHS)
-    batch = batch and drive is None
+    batch = batch and drive is None and not erosion                                    # 496c: the factor is per block, so the blocks walk one at a time
 
     def phase(i, hook, agg=agg, cnt=cnt):                                                 # one death phase, a year a step (491c)
         ph = int(np.ceil((i % n_phase + 1) * G / n_phase))
@@ -313,14 +314,16 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
         book.ledger = {k: np.zeros(n) for k in _CLASSES} if hh else None                 # per line, the state's stake by class: state_true and the refund cap read it
         prev = np.ones(n, bool) & (np.tile(base.wealth, P) >= wmin * TH.row(ph_t, 0, L))
         a1 = {}
+        ero = ef.Erosion(erosion, n, np.tile([str(x).startswith('RL') for x in base.labels], P)) if erosion else None
         for t in range(1, T + 1):
+            f = ero.factor(t) if ero else None                                             # 496c
             il = np.repeat(idx[t - 1], L)
             W0 = book.family_true() + book.pen                                          # the assessed base: units plus the pension balance (zero in the legacy arm)
             th = _threshold(il, W0, w, 1, P, L, a1, asset) * TH.row(ph_t, t - 1, L)
             rf = _scaled(rate_fn, None if mm is None else TH.row(mm, t - 1, L))
             pay = W0 >= wmin * th
             gr = np.repeat(g[t - 1], L)
-            if claim_phi > 0: out['claim'][t - 1] += agg(K.refund_claim(book, rf, th, W0, claim_phi))
+            if claim_phi > 0: out['claim'][t - 1] += agg((1.0 if f is None else f) * K.refund_claim(book, rf, th, W0, claim_phi))
             pt, xv, hv, lv, dv, ass = (np.zeros(n) for _ in range(6))
             for kind, fl in K.step_year(book, rf, il, gr, c, al, al, lam_C, lam_D, False, hook, t, th):
                 if tap: tap.add(kind, fl)
@@ -368,6 +371,9 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
             if win:                                                                         # 446c: the cash of the year is the window's settlement, not the year's payment
                 pt, wm = win.year(t, pt, dl, rl, ll, W0, t < T and t >= ph and (t - ph) % G == 0)
                 _win_memo(out, tt, agg, wm)
+            if ero:                                                                         # 496c: receipts only; wealth, the assessed tax and the household's book stay as legislated
+                ero.record(t, pt, W0)
+                pt, xv, hv, lv, dv = (f * v for v in (pt, xv, hv, lv, dv))
             out['assessed'][tt] += agg(ass)
             out['tax'][tt] += agg(np.where(pt > 0, pt, 0.0))
             out['refund'][tt] += agg(np.where(pt < 0, pt, 0.0))
@@ -388,9 +394,9 @@ def run_lines(base, rate_fn, g, gdp_g, c, lam_C=0.0, lam_D=0.0, G=30, n_phase=6,
                 rc, rk = hook.receipts(), hook.class_returns()
                 for k in _CLASSES:
                     book.ledger[k] = book.ledger[k] * (1.0 + rk[k]) + rc[k]
-                    out['rc_' + k][tt] += agg(rc[k])
+                    out['rc_' + k][tt] += agg(rc[k] if ero is None else f * rc[k])
                 for k, v in hook.lien().items():
-                    out['pl_' + k][tt] += agg(np.zeros(n) + v)
+                    out['pl_' + k][tt] += agg(np.zeros(n) + v if ero is None else f * v)
             prev = pay
             yield
 
@@ -571,7 +577,10 @@ def revenue(run, gdp0, levy, rec, g, E_pct, c, a_window=5, ms=3.0, ml=3.0, horiz
     if cpl:                                                                              # 411c, 412c: the levy lines as collected
         lv = {**lv, **{k: lv[k] * cpl['scale'] + (cpl['extra'] if k != 'credit' else 0.0) for k in ('net', 'gross', 'credit') if k in lv}, 'scale': cpl['scale']}
     S, Sp = f['S'], np.vstack([np.zeros((1, P)), f['S'][:-1]])
-    m1a, m1b, m1c = 100 * wdt / gdp, np.broadcast_to(np.asarray(lv['net'], float), (T, P)).copy(), 100 * (Sp * f['rr'] - (S - Sp) - f.get('rebate', 0.0)) / gdp      # 336c: a rebate goes back to the payers, so it is not relief
+    inc = Sp * f['rr']                                                                  # the fund's income on its opening stock
+    if 'S_rate' in f:                                                                    # 497c: S earned its own rate, L the fund's return
+        inc = inc - np.vstack([np.zeros((1, P)), f['S_short'][:-1]]) * (f['rr'] - f['S_rate'])
+    m1a, m1b, m1c = 100 * wdt / gdp, np.broadcast_to(np.asarray(lv['net'], float), (T, P)).copy(), 100 * (inc - (S - Sp) - f.get('rebate', 0.0)) / gdp      # 336c: a rebate goes back to the payers, so it is not relief
     relief = m1a + m1b + m1c
     if eta:                                                                              # 209c: some retired taxes follow household wealth, read from the walk's line flows `fl`
         rec = follow(rec, eta, fl, gdp0, gdp)

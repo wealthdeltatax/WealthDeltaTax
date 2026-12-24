@@ -13,6 +13,7 @@ from model_v3.core import threshold as ths
 
 MODES = ('off', 'capped', 'waterfall')
 SWITCHES = ('waterfall', 'replacement', 'wealth_link')
+SHORT_DEFAULT = 1.46   # 497c: the lever file's `short_reserve_return`; at this value, not set for the run, it is the default, which steps aside where it cannot apply
 
 
 def setting(mode='off', replacement=(), rows=None):
@@ -53,7 +54,7 @@ def order(levers):   # 276c: the lever file's retirement order; None for 'parall
     return d or None
 
 
-def short_return(levers):   # 495c: the lever `short_reserve_return`: None for 'off'; a real rate in percent a year S earns flat, or {"floor": rate}, S earns the lower of the drawn return and the rate
+def short_return(levers, user=False):   # 495c: the lever `short_reserve_return`: None for 'off'; a real rate in percent a year S earns flat, or {"floor": rate}, S earns the lower of the drawn return and the rate
     v = levers.get('short_reserve_return', 'off')
     if v == 'off':
         return None
@@ -61,7 +62,7 @@ def short_return(levers):   # 495c: the lever `short_reserve_return`: None for '
     x = v['floor'] if floor else v
     if isinstance(x, bool) or not isinstance(x, (int, float)) or not -20.0 <= x <= 20.0:
         raise ValueError(f'short_reserve_return is off, a percent a year from -20 to 20, or {{"floor": percent}}: {v!r}')
-    return dict(rate=x / 100.0, floor=floor)
+    return dict(rate=x / 100.0, floor=floor, **({'default': True} if v == SHORT_DEFAULT and not user else {}))   # 497c
 
 
 def cost(levers):   # 304c: the lever file's running-cost rule; None for 'own', the rule's default, so such a run and its record are as before
@@ -80,7 +81,7 @@ def repl(ctx):
                 m={k: val(ctx, 'I-D8p') for k in ctx.fund['replacement']}, bases=bases, **(ctx.order or {}))
 
 
-def kw(ctx):
+def kw(ctx, share=0.0):
     """The keyword arguments `revenue.revenue` takes for this run: empty when off."""
     f = ctx.fund
     if f is None or f['mode'] == 'off':
@@ -88,7 +89,7 @@ def kw(ctx):
     if f['mode'] == 'capped':
         if getattr(ctx, 'shift', None) is not None:
             raise ValueError('fund_return_shift needs the waterfall fund (--fund waterfall)')
-        if getattr(ctx, 'sret', None):
+        if getattr(ctx, 'sret', None) and not ctx.sret.get('default'):
             raise ValueError('short_reserve_return needs the waterfall fund (--fund waterfall)')
         return dict(design=design(ctx))
     w = {
@@ -104,7 +105,7 @@ def kw(ctx):
         **({'reserve_gdp': ctx.runit} if getattr(ctx, 'runit', None) else {}),
         **({'return_shift': ctx.shift} if getattr(ctx, 'shift', None) is not None else {}),
         **({'return_size': {**ctx.rsize, **({'r0': val(ctx, 'I-D1a') / 100.0} if 'z' in ctx.rsize else {})}} if getattr(ctx, 'rsize', None) else {}),
-        **({'s_return': ctx.sret} if getattr(ctx, 'sret', None) else {}),
+        **({'s_return': ctx.sret} if getattr(ctx, 'sret', None) and not (share > 0 and ctx.sret.get('default')) else {}),   # 497c: no default beside a safe mix
     }
     return dict(waterfall=w if f['replacement'] else {**w, 'cap': bool(val(ctx, 'I-D8n'))}, **(dict(repl=repl(ctx)) if f['replacement'] else {}))   # with the rule the extra-cut case sets `cap` (revenue.py)
 
@@ -123,7 +124,8 @@ def label(ctx, household):
         return None
     out = dict(mode=f['mode'], replacement=f['replacement'], rows={k: v for k, v in f['rows'].items()}, central=False, running_cost_bp=val(ctx, 'I-D8m') if f['mode'] == 'waterfall' else None, **({'fund_cap': ctx.fcap} if getattr(ctx, 'fcap', None) else {}), **({'flow_cap': ctx.fflow} if getattr(ctx, 'fflow', None) else {}), **({'reserve_unit_gdp': ctx.runit} if getattr(ctx, 'runit', None) else {}), **({'l_bound': ctx.lbound} if getattr(ctx, 'lbound', None) else {}), **({'return_size': ctx.rsize} if getattr(ctx, 'rsize', None) else {}), **({'fund_return_shift': ctx.shift} if getattr(ctx, 'shift', None) is not None else {}))
     if getattr(ctx, 'sret', None):
-        out['short_reserve_return'] = dict(ctx.sret)
+        why = ctx.sret.get('default') and ('the capped fund' if f['mode'] == 'capped' else 'safe_share above 0' if ctx.centre['I-D14f'] > 0 else None)
+        out['short_reserve_return'] = dict(ctx.sret, **({'applied': False, 'why': why} if why else {}))   # 497c: the record says where the default does not apply
     if f['mode'] == 'waterfall' and getattr(ctx, 'gov', None):
         out['fund_cost'] = dict(ctx.gov, rule='government')
     if f['replacement'] and ctx.order:

@@ -95,6 +95,7 @@ class Ctx:
     arm: object = 'legacy'              # 'legacy' or 'household' (arm.build: a dict names the scenario): read by core_run
     declare: object = None              # declare.setting(levers) (428c): None (everyone declares true values) or the declaration types
     eff: object = None                  # effects.setting(levers) (311c): None, every effect lever 0
+    eros: object = None                 # effects.erosion(levers) (496c): None (off) | the rate-dependent base change
     fcap: object = None                 # waterfall.cap_setting(levers) (336c): None, no fund cap | {'multiple', 'use'}
     fflow: object = None                # flow_rule.setting(levers) (396c): None, no flow ceiling | {'form', 'level', 'k'}
     fund: object = None                 # fund_switches.setting (216c): None, every fund switch off
@@ -150,6 +151,7 @@ def context(pack, reg, levers, tier1, manifest_ids, once=()):
                arch=ar_sw.setting(levers),
                declare=dc.setting(levers),
                eff=ef.setting(levers),
+               eros=ef.erosion(levers),
                fcap=wf.cap_setting(levers),
                fflow=fr.setting(levers),
                gov=fs.cost(levers),
@@ -404,7 +406,7 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None, ste
         raise RunnerError('rate_control needs the household arm: the legacy arm walks the years without the council')
     make = scn.hook(ctx.scen, ar.make)
     c, tap = ar.c, (bd.Tap(b, gdp_g, len(b.labels), P, **{**{k: lam[k] for k in ('n_phase', 'index') if k in lam}, **_tap_declare(ctx, b, lam)}) if ar.name != 'legacy' else None)    # 152c: the household arm walks the years once: the ledger's walk (revenue.run_lines) feeds the burden's line flows
-    kw = fs.kw(ctx)
+    kw = fs.kw(ctx, theta['I-D14f'])                                           # 497c
     if ctx.promise and 'repl' not in kw:
         raise RunnerError('promise_cover > 0 gates the replacement rule: it needs --fund waterfall with the replacement')
     if ctx.promise:
@@ -433,9 +435,11 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None, ste
     if ctx.window and tap is None:
         raise RunnerError('assessment_window needs the household arm: the legacy arm takes its receipts from line_flows')
     got = []                                                                          # 491c: the fund's result when the fund drives the walk
+    if ctx.eros and not (tap or full or ctx.promise):
+        raise RunnerError('effect_erosion_pct and effect_migration_pct need the household arm')
     if tap or full or ctx.promise:
         drive = dict(make=make, drive=lambda run, advance: (setattr(step, 'advance', advance), got.append(money(run, None, step)))) if step else {}
-        run, fl = rv.run_lines(b, rate, gh, gdp_g, c, hook=make(), tap=tap, declare=ctx.declare, window=ctx.window, **lam, **({'claim_phi': ctx.promise['fall']} if ctx.promise else {}), **drive), (tap.flows() if tap else fl)    # (the right side reads the tap after the walk)
+        run, fl = rv.run_lines(b, rate, gh, gdp_g, c, hook=make(), tap=tap, declare=ctx.declare, window=ctx.window, erosion={**ctx.eros, 'd': theta['I-D5a'] / 100.0} if ctx.eros else None, **lam, **({'claim_phi': ctx.promise['fall']} if ctx.promise else {}), **drive), (tap.flows() if tap else fl)    # (the right side reads the tap after the walk)
     else:
         net, z = np.einsum('tnp,n->tp', fl['net'], fl['wt']) * fl['adults_k'], np.zeros((T, P))
         run = dict(tax=net, refund=z, death_tax=z, heir=z, death_B=z, death_D=z, payers=z, entries=z, exits=z, fall_through=z, gdp_index=np.cumprod(1.0 + gdp_g, axis=0), adults_k=fl['adults_k'])

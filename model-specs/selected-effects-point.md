@@ -17,6 +17,8 @@ How to use it: fill the **selected value** column (a number in the lever's own u
 | S1 spending share | effect_spend_share | the replaced revenue the fund must pay | -0.5 to 0.5 | 0 | | | | e (spending-growth scalar), S1d |
 | S1d debt-service inflow, % of GDP | effect_debt_pct | an extra inflow into the fund, phased in over 20 years | -1 to 1 | 0 | | | | S1 (both count a fiscal saving from a smaller burden) |
 | spending-growth scalar e | effect_spend_elast | the growth of the replaced spending against GDP | 0.5 to 1.5 | 1 | | | | S1 |
+| R1 erosion, % of base at a 1% rate | effect_erosion_pct | tax, refunds and death receipts, rising with the rate (496c) | -50 to 50 | 0 | | | | B1 (both change what is taxed) |
+| R2 top-band migration, % a point of rate | effect_migration_pct | the same receipts, top band only (496c) | -5 to 5 | 0 | | | | R1 |
 
 Constants (`model/model_v3/levers.json`, judgement; they act only when an effect is non-zero): `effect_asset_pass` 0.5, `effect_capital_share` 0.4, `effect_ramp_years` 20, `effect_inflow_years` 10. Changing one is a separate decision, not part of this sheet.
 

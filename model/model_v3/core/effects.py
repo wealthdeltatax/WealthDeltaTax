@@ -6,7 +6,8 @@ is 0, and `runner.core_run` then calls nothing here, so a run is byte for byte w
 A rise in output is not revenue one for one: only the share `effect_asset_pass` of an output gain shows in asset values (E3: times `effect_capital_share`). Level gains: E1 `effect_level_pct` once in year 1; E2 `effect_growth_pts` a
 year, compounding; E3 `effect_productivity_pct` and E4 `effect_efficiency_pct` phased in linearly over `effect_ramp_years`. Households only: B1 `effect_base_pts` a year, M1 `effect_inflow_pct` for `effect_inflow_years` (either sign),
 T1 `effect_shock_absorb` (a share of a household's negative real return absorbed; below 0 the loss is amplified, 333c). Fund: S1 `effect_spend_share` (the replaced revenue the fund pays is smaller by this share; larger below 0) and `effect_debt_pct` (an inflow, percent of GDP, a borrowing cost below 0,
-phased in over `effect_ramp_years`, added to the levy line, so to M1b); 321c: `effect_spend_elast` (default 1) the growth of the replaced revenue as e times GDP's, the exponent
+phased in over `effect_ramp_years`, added to the levy line, so to M1b);
+496c: `effect_growth_start` (default 1) the year E2 starts. 496c, rate-dependent (`erosion` below, applied inside the walk by core/revenue.py): `effect_erosion_pct` and `effect_migration_pct`. 321c: `effect_spend_elast` (default 1) the growth of the replaced revenue as e times GDP's, the exponent
 building in over the ramp (replacement.factor). Years are 1-based; `L(0) = 0`.
 """
 
@@ -32,7 +33,44 @@ def setting(levers):
     c = dict(asset_pass=levers.get('effect_asset_pass', 0.5), capital_share=levers.get('effect_capital_share', 0.4), ramp=levers.get('effect_ramp_years', 20), inflow=levers.get('effect_inflow_years', 10))
     if not all(NUM(c[k]) and 0 <= c[k] <= 1 for k in ('asset_pass', 'capital_share')) or not all(NUM(c[k]) and c[k] == int(c[k]) and c[k] >= 1 for k in ('ramp', 'inflow')):
         raise ValueError(f'effect constants: asset_pass and capital_share in [0, 1], ramp and inflow years whole numbers from 1: {c}')
-    return {**e, **c, 'ramp': int(c['ramp']), 'inflow': int(c['inflow'])}
+    start = levers.get('effect_growth_start', 1)
+    if not (NUM(start) and start == int(start) and start >= 1):
+        raise ValueError(f'effect_growth_start is a whole year from 1: {start!r}')
+    return {**e, **c, 'ramp': int(c['ramp']), 'inflow': int(c['inflow']), 'growth_start': int(start)}
+
+
+def erosion(levers):
+    """496c: None when both are 0 (the run is then today's), else the walk's settings. `effect_erosion_pct` v (-50 to 50): the change of the taxable base, percent of the launch base, at an effective rate of 1% a year, below 0 a loss
+    (avoidance, exit), above 0 a recovery. `effect_migration_pct` (-5 to 5): percent of top-band (RL) lines' base a point of the effective rate, + arriving. Constants: the phase-in and the years the rate is a mean of."""
+    v, m = levers.get('effect_erosion_pct', 0), levers.get('effect_migration_pct', 0)
+    if not (NUM(v) and -50 <= v <= 50 and NUM(m) and -5 <= m <= 5):
+        raise ValueError(f'effect_erosion_pct lies in [-50, 50], effect_migration_pct in [-5, 5]: {v!r} {m!r}')
+    if v == 0 and m == 0:
+        return None
+    ramp, years = levers.get('effect_erosion_ramp_years', 5), levers.get('effect_erosion_mean_years', 5)
+    if not all(NUM(c) and c == int(c) and c >= 1 for c in (ramp, years)):
+        raise ValueError(f'effect_erosion_ramp_years and effect_erosion_mean_years are whole numbers from 1: {ramp!r} {years!r}')
+    return dict(pct=float(v), migration=float(m), ramp=int(ramp), years=int(years))
+
+
+class Erosion:
+    """One block's factor on the tax, the refunds and the death receipts of each line and path (n,), never on the declared base. The rate tau of year t is the mean over the years before t (at most `years`) of the legislated
+    net tax in life over start-of-year wealth, percent, floored at 0; year 1 has none. The change is sign(v) (1 - (1 - |v| / 100) ^ tau), plus the top band's migration, phased in linearly; `d` is the launch loss (I-D5a), so the
+    factor 1 + change / (1 - d) moves the base relative to today's 1 - d. Floored at 0."""
+
+    def __init__(self, s, n, top):
+        self.s, self.top, self.hist = s, top, np.zeros((s['years'], n))
+
+    def factor(self, t):
+        """The factor (n,) of year t, 1-based."""
+        s = self.s
+        tau = np.maximum(self.hist.sum(axis=0) / max(min(t - 1, s['years']), 1), 0.0)
+        x = np.sign(s['pct']) * (1.0 - (1.0 - abs(s['pct']) / 100.0) ** tau) + s['migration'] / 100.0 * tau * self.top
+        return np.maximum(1.0 + min(t / s['ramp'], 1.0) * x / (1.0 - s['d']), 0.0)
+
+    def record(self, t, net, W0):
+        """Year t's legislated net tax in life (n,) over its start-of-year wealth (n,), percent."""
+        self.hist[(t - 1) % self.s['years']] = 100.0 * np.divide(net, W0, out=np.zeros_like(W0, dtype=float), where=W0 > 0)
 
 
 def _col(a, x):
@@ -47,7 +85,7 @@ def _levels(e, T):
     if e['effect_level_pct']:
         out.append((np.where(t >= 1, e['effect_level_pct'] / 100.0, 0.0), ap))
     if e['effect_growth_pts']:
-        out.append(((1.0 + e['effect_growth_pts'] / 100.0) ** t - 1.0, ap))
+        out.append(((1.0 + e['effect_growth_pts'] / 100.0) ** np.maximum(t - e.get('growth_start', 1) + 1, 0) - 1.0, ap))
     if e['effect_productivity_pct']:
         out.append((e['effect_productivity_pct'] / 100.0 * ramp, ap * e['capital_share']))
     if e['effect_efficiency_pct']:

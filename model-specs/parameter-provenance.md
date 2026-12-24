@@ -12,7 +12,7 @@ The sibling `parameter-provenance.csv` has the same rows with the full source te
 
 Parameter files covered (the brief named `WDT_Params.toml`, which no longer exists; these are what the model reads now):
 1. `data/input-register/inputs.json`: the input register, one row per input (376).
-2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (112); the `*_note` fields and `pack_mappings` are text and mappings, not values.
+2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (117); the `*_note` fields and `pack_mappings` are text and mappings, not values.
 3. `data/country-packs/GBR/`: the country pack's data files, one row per file, with the manifest's source, date and licence (11 files). The numbers inside the CSVs are published data; they are not listed one by one.
 **Not covered:** numbers fixed in code (tolerances, phase counts, the `N_PHASE` 10, solver bounds) are in `model-specs/assumptions-ledger.md` where they scale or normalise something, and are otherwise not inventoried; `results/headline/` holds a driver, no parameter file; `model-specs/hand-picked-point-draft.md` is a draft of a point, not an input file.
 
@@ -32,9 +32,9 @@ Because "assumption" takes every (J) row, a (J) row that rests on a dataset (for
 | Kind | Rows | data | literature | assumption | not evidenced |
 |---|---|---|---|---|---|
 | register inputs | 376 | 133 | 75 | 156 | 12 |
-| levers | 112 | 0 | 0 | 44 | 68 |
+| levers | 117 | 0 | 0 | 44 | 73 |
 | pack files | 11 | 10 | 0 | 0 | 1 |
-| all | 499 | 143 | 75 | 200 | 81 |
+| all | 504 | 143 | 75 | 200 | 86 |
 
 Of the 376 register inputs, 78 cite no source: 66 are marked (J) (judgement, "assumption") and 12 are "not evidenced". 20 register rows have no single central value (text or list rows); their value cell is empty.
 
@@ -188,7 +188,7 @@ Of the 376 register inputs, 78 cite no source: 66 are marked (J) (judgement, "as
 
 Ranked by how far the failure axes move across the row's own range, **from the reads that already exist**; no run was made for this section. A ranking within one read is an order, not a value: the reads sit on different bases (311c on the pre-389c pack at the old pace, run 8 on the 31.46% pack, 385c on 3,000 paths), and the rerun of run 8 on the rebased pack (389c) moves its numbers by about a point. Effect levers have no range of their own (assumed, default 0), so their move is read at the largest size 311c ran. The summary counts above are regenerated with the table; OA-20261212-14 found the old hand-kept counts stale.
 
-81 not-evidenced rows: 26 ranked from an existing read, 8 read as not moving the axes, 47 unranked with the cheapest run that would rank them.
+86 not-evidenced rows: 26 ranked from an existing read, 8 read as not moving the axes, 52 unranked with the cheapest run that would rank them.
 
 ### Ranked (largest move of political failure first; moves not in percentage points come after the ones that are)
 
@@ -252,7 +252,12 @@ Ranked by how far the failure axes move across the row's own range, **from the r
 | levers.declaration | 428c: a labelled behaviour arm, off by default (every adult declares true value); run in 428c as fixed strategies, not ranked on the two political axes; not evidenced | 428c: results/declaration-thorough/; a run 10 stress arm would rank it (the author decides) |
 | levers.effect_asset_pass | 311c held it at 0.5; no read varies it | 311c cells E1 10 and B1 2 at 0.25 and 0.75, a and b: 8 cells of 600 paths, about 8 weight |
 | levers.effect_capital_share | 311c held it at 0.4; no read varies it | the same cells at 0.2 and 0.6: about 8 weight |
+| levers.effect_erosion_mean_years | 496c: new; run 13 varies or holds it | run 13 (496c) stage 1 |
+| levers.effect_erosion_pct | 496c: new; run 13 varies or holds it | run 13 (496c) stage 1 |
+| levers.effect_erosion_ramp_years | 496c: new; run 13 varies or holds it | run 13 (496c) stage 1 |
+| levers.effect_growth_start | 496c: new; run 13 varies or holds it | run 13 (496c) stage 1 |
 | levers.effect_inflow_years | 311c held it at 10 years; no read varies it | M1 2 in a and b at 5 and 20 years: 4 cells, about 4 weight |
+| levers.effect_migration_pct | 496c: new; run 13 varies or holds it | run 13 (496c) stage 1 |
 | levers.effect_ramp_years | 311c held it at 20 years; no read varies it | the same cells at 10 and 40 years: about 8 weight |
 | levers.fund_base_elasticity | 413c: a scenario value for the fund's share of an external asset base, off by default; to be swept in 413c S3 | model-specs/returns-method.md |
 | levers.fund_base_gdp | 413c: a scenario value for the fund's share of an external asset base, off by default; to be swept in 413c S3 | model-specs/returns-method.md |
@@ -764,10 +769,15 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.effect_capital_share | prose in 4. Judgement constants | 0.4 |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
 | levers.effect_debt_pct | `effect_debt_pct` (S1d) | 0 |  |  |  | model-specs/lever-register.md |  | assumption |  | `effect_debt_pct` (S1d) |
 | levers.effect_efficiency_pct |  | 0 |  |  |  |  |  | not evidenced |  |  |
+| levers.effect_erosion_mean_years | prose in 4. Judgement constants | 5 |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
+| levers.effect_erosion_pct | prose in 4. Judgement constants | 0 |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
+| levers.effect_erosion_ramp_years | prose in 4. Judgement constants | 5 |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
 | levers.effect_growth_pts |  | 0 |  |  |  |  |  | not evidenced |  |  |
+| levers.effect_growth_start | prose in 4. Judgement constants | 1 |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
 | levers.effect_inflow_pct |  | 0 |  |  |  |  |  | not evidenced |  |  |
 | levers.effect_inflow_years | prose in 4. Judgement constants | 10 |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
 | levers.effect_level_pct |  | 0 |  |  |  |  |  | not evidenced |  |  |
+| levers.effect_migration_pct | prose in 4. Judgement constants | 0 |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
 | levers.effect_productivity_pct |  | 0 |  |  |  |  |  | not evidenced |  |  |
 | levers.effect_ramp_years | prose in 4. Judgement constants | 20 |  |  |  | model-specs/lever-register.md |  | not evidenced |  | prose in 4. Judgement constants |
 | levers.effect_shock_absorb |  | 0 |  |  |  |  |  | not evidenced |  |  |
@@ -806,7 +816,7 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.reserve_unit_gdp | Fund reserves | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund reserves |
 | levers.retirement_order | Retirement order `retirement_order` (and `retirement_pace`), scope, horizon | parallel |  |  |  | model-specs/lever-register.md |  | assumption |  | Retirement order `retirement_order` (and `retirement_pace`)… |
 | levers.retirement_pace | Retirement order `retirement_order` (and `retirement_pace`), scope, horizon | pounds |  |  |  | model-specs/lever-register.md |  | assumption |  | Retirement order `retirement_order` (and `retirement_pace`)… |
-| levers.short_reserve_return | Short reserve return `short_reserve_return` | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Short reserve return `short_reserve_return` |
+| levers.short_reserve_return | Short reserve return `short_reserve_return` | 1.46 |  |  |  | model-specs/inputs.md |  | assumption |  | Short reserve return `short_reserve_return` |
 | levers.stress_scenario | Stress scenario `stress_scenario` | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Stress scenario `stress_scenario` |
 | levers.threshold_path.path |  | fixed |  |  |  |  |  | not evidenced |  |  |
 | levers.window_base | Assessment window `assessment_window`, `window_base`, `window_stagger`, `window_deferral`… | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Assessment window `assessment_window`, `window_base`, `wind… |

@@ -204,6 +204,7 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
     plan = getattr(hook, 'full_demand', None)                                          # 493c: a hook with a planned schedule; the completed-plan D is recorded beside D
     if plan:
         rc['D_full'] = z()
+    Sr = z() if sret else None                                                        # 497c: the rate S earned each year, for revenue.py's M1c
     S, L, U, Uo = np.zeros(P) + S0, np.zeros(P) + L0, np.zeros(P), np.zeros(P)
     rg = (cfg or {}).get('regime')                                                    # 339c: None (rule), or dict(mode backstop | capped, ...) with the year's levy receipts `levy` (T, P) added by revenue.revenue
     bk, cp = bool(rg) and rg['mode'] == 'backstop', bool(rg) and rg['mode'] == 'capped'
@@ -232,6 +233,7 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         run_hooks(hooks, 'open', t, y)                                                    # 411c/412c the levy, 401c/413c the return, 410c the paydown: the opening fund retires debt, the interest saved is cash of the year
         earned, saved = y.earned, y.saved
         es = earned if not sret else np.minimum(drawn[t], sret['rate']) if sret['floor'] else sret['rate']   # 495c: S's own return; what moves the fund's does not move it
+        if sret: Sr[t] = es
         S, L = S * (1.0 + es), L * (1.0 + earned)                                         # the year's return revalues the opening balances: not cash, so a loss cannot make the year's cash negative
         S0t, L0t = S, L                                                                   # the running-cost base: assets at the start of the year, after the revaluation, before refunds
         GD = ax.interest(t, GD) if ax else GD
@@ -364,6 +366,7 @@ def waterfall_fund(rec, ref, r, gdp=None, cfg=None, hook=None, safe=None, safe_s
         targets(False)                                                                # the whole series' refusal (A3 or s_b with no refund in it)
     out = {**rc, 'stock': rc['S'] + rc['L'], 'A': A, 'S_target': st, 'L_target': rc['Lt'], 'rr': r, 's_fill': s_fill, 'l_fill': l_fill, 'fill': both, 'unfilled': (both == 0) | (both > unfilled_after),
            'cap_violations': viol, 'design': d, 'n': n, 'o': o, 'cap_on': cap_on, **rs}
+    out.update({'S_rate': Sr} if sret else {})                                       # 497c
     for h in hooks:
         out.update(h.out())
     if ax:

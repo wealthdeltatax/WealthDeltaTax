@@ -20,7 +20,7 @@ Written by the guru 2026-12-08 at the author's request: every lever the model ha
 | Resampled history `path_resampling` | off (the AR(1) paths and constant GDP growth) | off or a mean block of at least 1 year (design: 3 and 10) | 480c | stationary block bootstrap of the pack's own return and GDP-per-head years, the same year for both; 1940 to 1946 never drawn; no shock worse than the record's years |
 | Route shares, lien rate | Route B 25% by sale, Route D 17% by auction (I-D13a to e); `r_def` (I-D1m) | scenario ranges | built | I-D13; I-D1m scenario range |
 | Scope of the incidence (which retired taxes carry the non-payer saving) | the six, or the nine with the non-payer saving rescaled to the household bill (one factor 0.9381 since 404c; 0.927 at 354c) | `incidence_scope: six` (default) or `nine` | built and merged (354c) | sourced for the nine's receipts (OA-20261210-04); the rescale is a ruling (author, 2026-12-10), ledger row N1 | 354c |
-| Short reserve return `short_reserve_return` | off | off (S earns the fund's return), a real rate in percent a year (study value 1.46), or `{"floor": rate}` (the lower of the drawn return and the rate) | 495c | scenario; only S changes; needs the waterfall; refused with `safe_share` above 0 |
+| Short reserve return `short_reserve_return` | 1.46 | off (S earns the fund's return), a real rate in percent a year (default 1.46, JST bills and safe assets), or `{"floor": rate}` (the lower of the drawn return and the rate) | 495c, 497c | scenario value; only S changes; needs the waterfall; under `safe_share` above 0 or the capped fund the default does not apply (recorded) and a set value is refused |
 | Situation | (a) wealth growth 1.1% a year, net financial and pension wealth reinvested (s 68.64%); (b) 2.1%, all four classes reinvested | the two cases are the band (author: (b) closer to current UK reinvestment) | 255c, 268c | UK wealth over GDP cases 0, 1.1 and 2.1% a year (note OA-20261202-03 / 236r); the choice between them is the author's reading of the data |
 | Stress scenario `stress_scenario` | off | off or `X1-1929-yN`, `X1-2007-yN`, `X2-yN`, `X3`, `X4-1929-yN`, `X4-2007-yN`, `X5-yN` | 480c | named scenarios, not evidence; unseen by the council; `results/479c-council-design/design.md` 3.3 |
 | Tax shares of GDP and incidence by decile | retired taxes' receipts, decile shares (I-D6, I-H1) | `incidence: proportional` (default) or `etb` | built and merged (315c); `etb` moves little | sourced; proportional is a fallback for income tax, NICs and VAT |
@@ -81,14 +81,16 @@ All effects are swept on both sides of zero (author ruling 2026-12-08). E1 to E4
 | E2 extra growth, points a year | 0.1 to 1 | 311c | none |
 | E3 productivity, % | 1 to 10 | 311c | none |
 | E4 efficiency, % | 1 to 10 | 311c | none |
+| Erosion, % of base at a 1% rate (`effect_erosion_pct`) | -18 to 18 | 496c | none |
 | M1 inbound investment, % a year | 0.5 to 2 (and negative: flight) | 311c | none |
 | S1 spending share | -0.5 to 0.5 | 311c | none |
 | S1d debt-service inflow, % of GDP | -1 to 1 | 311c | none |
 | Spending-growth scalar `e` | 0.5 to 1.5 (1 is today) | built and merged (321c) | none |
 | T1 shock dampening, share | -1 to 1 (0.25 to 1 and the negative side) | 311c | none |
+| Top-band migration, % a point of rate (`effect_migration_pct`) | -2 to 2 | 496c | the register's Scandinavian figure, not read |
 
 ## 4. Judgement constants
-Asset pass-through 0.5, capital share 0.4, ramp 20 years, inflow 10 years (`levers.json`: `effect_asset_pass`, `effect_capital_share`, `effect_ramp_years`, `effect_inflow_years`): no source. Also constants set by a driver: `gov_cost_share`, `gov_cost_years`, `gov_cost_floor`, `gov_cooperates`. `schedule_family` and `threshold_basis` had no reader and were deleted from `levers.json` (344c M14; 427c). The capital share is now sourced (0.40, see Evidence found). The comparator's tax elasticities and ageing and automation drifts (rows I-C1a to I-C2b, 308c): all judgement, swept.
+Asset pass-through 0.5, capital share 0.4, ramp 20 years, inflow 10 years (`levers.json`: `effect_asset_pass`, `effect_capital_share`, `effect_ramp_years`, `effect_inflow_years`): no source. 496c: E2's start year 1 (`effect_growth_start`), and the erosion's phase-in 5 years and rate averaged over 5 years (`effect_erosion_ramp_years`, `effect_erosion_mean_years`): no source. Also constants set by a driver: `gov_cost_share`, `gov_cost_years`, `gov_cost_floor`, `gov_cooperates`. `schedule_family` and `threshold_basis` had no reader and were deleted from `levers.json` (344c M14; 427c). The capital share is now sourced (0.40, see Evidence found). The comparator's tax elasticities and ageing and automation drifts (rows I-C1a to I-C2b, 308c): all judgement, swept.
 
 ## Evidence found (OpenAI notes OA-20261208-01 to -11, briefs 322r to 332r, ingested 2026-12-08)
 | Lever or input | Evidence-backed value | Range | Note | Reading |
