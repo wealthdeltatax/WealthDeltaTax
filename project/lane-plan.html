@@ -271,7 +271,7 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "6", name: "Agent 6", note: "503c (Spending, gifts and family splitting), then 438c" },
     { id: "O", name: "OpenAI agent (notes only)", note: "" },
     { id: "E", name: "You · decisions", note: "decisions for 457r" },
-    { id: "G", name: "Held", note: "499c (Share-route refunds in cash or units), then 502c, 417c, 451c, 464c" }
+    { id: "G", name: "Held", note: "499c (Share-route refunds in cash or units), then 502c, 506c, 417c, 451c, 464c" }
   ];
   // lanes:end
   // id, lane, (start session: ignored, computed from status and needs), length, status, title, needs [{id, soft}], text, files, tags
@@ -288,7 +288,8 @@ git remote prune origin<button type="button" class="cp">Copy</button></pre>
     { id: "502c", lane: "G", at: 0, len: 2, st: "unassigned", t: "Self-declaration: check rates and smoothing", needs: [{ id: "499c" }], why: "How much the chance of a check, and the freedom to smooth a jump, favour self-declared assets over priced ones.", files: "results/502c-checks-smoothing/, a workflow named 502c-*; a s…" },
     { id: "503c", lane: "6", at: 0, len: 2, st: "ready", t: "Spending, gifts and family splitting: what revenue is left", needs: [{ id: "505c", soft: true }], why: "How much revenue, refunds and fund remain when rich households spend their returns, spend capital, or split wealth among others.", files: "results/503c-spending-gifts/, a workflow named 503c-*; for a…" },
     { id: "504r", lane: "4", at: 0, len: 1, st: "ready", t: "Check the external review's legal and literature claims", needs: [], why: "Know which of the report's outside claims can be quoted.", files: "research/notes/504r-external-review-claims.md; literature/ o…" },
-    { id: "505c", lane: "2", at: 0, len: 2, st: "ready", t: "The area rule beside the end-point rule", needs: [], why: "The author is likely to switch the tax to the area under the marginal-rate curve across the change in wealth (\"integrated marginal rate\").", files: "results/505c-area-rule/, a workflow named 505c-*; model/mode…" }
+    { id: "505c", lane: "2", at: 0, len: 2, st: "ready", t: "The area rule beside the end-point rule", needs: [], why: "The author is likely to switch the tax to the area under the marginal-rate curve across the change in wealth (\"integrated marginal rate\").", files: "results/505c-area-rule/, a workflow named 505c-*; model/mode…" },
+    { id: "506c", lane: "G", at: 0, len: 2, st: "unassigned", t: "What widens the tolerant zone for the wealthiest", needs: [{ id: "505c" }, { id: "499c", soft: true }, { id: "500c", soft: true }], why: "For the rich lines with existing wealth grandfathered, a declared value within about 0.98 to 1.02 of the true one changes lifetime wealth by at most 1% (478c).", files: "results/506c-tolerant-zone-width/, a workflow named 506c-*;…" }
   ];
   // plan:end
   var byId = {}; B.forEach(function (b) { byId[b.id] = b; b.h = hueOf(b.id); });
