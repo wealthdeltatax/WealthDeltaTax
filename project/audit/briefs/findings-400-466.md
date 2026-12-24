@@ -78,7 +78,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 408c A second reading of run 9
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| Five questions each answered or given a reason | PR 234 merged | `results/headline-second-reading/report.md`: sections 1 to 5, "What it implies for run 10's axes", "Not answered, and why" | matches |
+| Five questions each answered or given a reason | PR 234 merged | `results/408c-headline-second-reading/report.md`: sections 1 to 5, "What it implies for run 10's axes", "Not answered, and why" | matches |
 | No model run, no model code, no new levers | stated | folder holds scripts and `INPUTS.sha256`; no model file | matches |
 | Read stored run data | stated | `results-out/headline-results-1000/arms.csv` (named in the brief) is not tracked in the repo | cannot tell (inputs are pinned by `INPUTS.sha256`; the data is not on main) |
 
@@ -125,7 +125,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 |---|---|---|---|
 | Write first how large a fund is against the asset base, then a lever on top of 401c with the fund's share of an external base, off by default | S1 to S3 merged (PR 228) | `model-specs/returns-method.md` section 12; `levers.json` `return_size_effect` share form with `fund_base_gdp` (off), note says "2025 readings: listed equity 40, equity and bonds 81, household wealth 145"; `core/asset_base.py`; smoke `413c-fund-share-of-an-asset-base-of-2-x-gdp.json` | matches |
 | Parameters `fund_base_growth`, `fund_base_elasticity` | stated | both exist (off); no brief names them by key (chain: orphan candidates; 413c names the concepts) | differs (names only) |
-| Sweep the fund-return axis 2.5 to 5.5% and the wealth-growth axis 0.5 to 3% | stated | `results/fund-return-asset-base/{report,map,run}` | matches |
+| Sweep the fund-return axis 2.5 to 5.5% and the wealth-growth axis 0.5 to 3% | stated | `results/413c-fund-return-asset-base/{report,map,run}` | matches |
 | Map of break points against the return and the base with the share at each | break below about 4% | `map.md`; `report.md` line 24 | matches |
 | The base sizes (40 and 81 UK GDPs) | 413c's own figures | 422r and `decisions.md` (2026-12-15) say these look like global equity and equity plus bonds, not UK; the UK household total is about 3.7 GDPs | contradicts (413c's "asset base" and the later reading of the same numbers disagree; 422r closed on the OpenAI note, the lever note still prints the 40 and 81 readings) |
 
@@ -216,7 +216,7 @@ Listed, not audited (they audit the audit).
 ### 426c The fund's size from standard actuarial and solvency rules
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| S1: find where 18 to 31 times GDP comes from; four terms (a) to (d) as % of GDP by decade | PRs 242 and 247 merged | `results/fund-size-rule/report.md` line 37: by decade the binding term is c (the stress capital) first, then d; (a) and (b) under 3% of GDP | matches |
+| S1: find where 18 to 31 times GDP comes from; four terms (a) to (d) as % of GDP by decade | PRs 242 and 247 merged | `results/426c-fund-size-rule/report.md` line 37: by decade the binding term is c (the stress capital) first, then d; (a) and (b) under 3% of GDP | matches |
 | The rule as a hook in its own module with one line in `year_hooks` and `ORDER` | stated | `core/fund_size.py`; `core/waterfall.py` line 33 `ORDER = ('couple','return_size','paydown','fund_size','fund_gap','fund_cap')` | matches |
 | Lever off by default; smoke file; test; provenance row | stated | `fund_size_rule` off, `commit_basis` off, `commit_share` off; `lever_smoke/426c-fund-size-rule-1-in-20-1-year.json`; `tests/model/model_v3/test_fund_size.py` | matches |
 | `fund_size_confidence`, `fund_size_horizon` (confidence and horizon of the stress) | stated | exist (off); no brief names the keys (chain: orphan candidates) | differs (names only) |
@@ -256,10 +256,10 @@ Listed, not audited (they audit the audit).
 ### 430c LDW: the majority block
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| S1: a one-page definition (net tax after below net tax before, all nine retired, fund in balance, threshold zero) | PR 245 merged | `results/ldw-majority/` (7 files); `results/443c-beneficiary-envelope/definition.md` repeats it | matches |
-| Block share and saving with the sources of every input named | 85 to 100% of households pay less | `results/ldw-majority/report.md`; `tests/project/test_ldw_majority.py` | matches |
+| S1: a one-page definition (net tax after below net tax before, all nine retired, fund in balance, threshold zero) | PR 245 merged | `results/430c-ldw-majority/` (7 files); `results/443c-beneficiary-envelope/definition.md` repeats it | matches |
+| Block share and saving with the sources of every input named | 85 to 100% of households pay less | `results/430c-ldw-majority/report.md`; `tests/project/test_ldw_majority.py` | matches |
 | Use the nine's rescale | "0.9381 and 98.3%" | `report.md` line 59 "the one rescale (0.9381, was 0.927)"; 354c's 0.927 stale | matches |
-| Hook for a fund file left for 426c | stated | `results/ldw-majority/run.py` reads a fund file (a `--fund-file` option exists in the folder) | matches |
+| Hook for a fund file left for 426c | stated | `results/430c-ldw-majority/run.py` reads a fund file (a `--fund-file` option exists in the folder) | matches |
 | No default change | stated | none | matches |
 
 ### 431c The refund and replacement architecture
@@ -291,7 +291,7 @@ Listed, not audited (they audit the audit).
 ### 434c The majority block rebuilt on the household arm
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| S1 definition on the household arm; run above 100% of the year's gain, labelled; sweep tau_0 and k | PR 253 merged | `results/ldw-household/{definition,report,tables}.md`, `run.py`; `report.md` line 32 labels D10b and the Rich List at 195 to 287% of the year's gain | matches |
+| S1 definition on the household arm; run above 100% of the year's gain, labelled; sweep tau_0 and k | PR 253 merged | `results/434c-ldw-household/{definition,report,tables}.md`, `run.py`; `report.md` line 32 labels D10b and the Rich List at 195 to 287% of the year's gain | matches |
 | Cap lift is a driver setting only; no model change | stated | `data/uk-wealth-tables/434c/README.md` and `core/support.py` name 434c (support.py header: 443c G2); no lever added by 434c | matches |
 | Target grid to 31.13% of GDP; the 50% block found or its floor explained | stated | `report.md` (not re-read cell by cell) | cannot tell |
 | S5 and S5a (rerun on run 10's final shape and the calibrated fund) | S5 superseded: 443c merged, 444c holds the block's report of record | 432c also absorbed into 434c S5a, then 434c S5 is itself superseded by 443c and 444c | superseded (443c, 444c); the chain 432c to 434c to 444c is correct but the brief text of 432c still points at 434c S5a |
@@ -309,7 +309,7 @@ Listed, not audited (they audit the audit).
 ### 436c The fund's size and the rule that limits it
 | Instruction | Reported | Code side | Status |
 |---|---|---|---|
-| Every rule on the same paths, fund as a multiple of GDP, the asset base and the identity | PR 254 merged; "1,248 runs finished" | `results/fund-rules/{inventory,report,tables}.md`, `runs.csv`; `tests/project/test_fund_rules.py`; workflow `436c-fund-rules.yml` | matches |
+| Every rule on the same paths, fund as a multiple of GDP, the asset base and the identity | PR 254 merged; "1,248 runs finished" | `results/436c-fund-rules/{inventory,report,tables}.md`, `runs.csv`; `tests/project/test_fund_rules.py`; workflow `436c-fund-rules.yml` | matches |
 | Premise: the year-100 median is 4 to 16 times GDP at x 10 to 70 | stated in the brief | `report.md` line 9: at x 34 and 70 uncapped the fund is already at the identity, 2.2 to 4.1 x GDP; the report says the brief's "4 to 16 x" does not hold there | contradicts (the brief's premise and the report disagree; the report gives its reason; neither is superseded) |
 | Levers `fund_cap_gdp`, `commit_basis`, `fund_size_rule`, release modes `replace`, `replace_safe`, `rebate` | stated | `levers.json` has `fund_cap_gdp`, `cap_release` (replace default), `commit_basis` off | matches |
 | No model change, no default chosen | stated | none; `core/fund_gap.py` and `fund_cap_gap*` belong to 450c | matches |

@@ -14,7 +14,7 @@ Parameter files covered (the brief named `WDT_Params.toml`, which no longer exis
 1. `data/input-register/inputs.json`: the input register, one row per input (376).
 2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (118); the `*_note` fields and `pack_mappings` are text and mappings, not values.
 3. `data/country-packs/GBR/`: the country pack's data files, one row per file, with the manifest's source, date and licence (11 files). The numbers inside the CSVs are published data; they are not listed one by one.
-**Not covered:** numbers fixed in code (tolerances, phase counts, the `N_PHASE` 10, solver bounds) are in `model-specs/assumptions-ledger.md` where they scale or normalise something, and are otherwise not inventoried; `results/headline/` holds a driver, no parameter file; `model-specs/hand-picked-point-draft.md` is a draft of a point, not an input file.
+**Not covered:** numbers fixed in code (tolerances, phase counts, the `N_PHASE` 10, solver bounds) are in `model-specs/assumptions-ledger.md` where they scale or normalise something, and are otherwise not inventoried; `results/292c-headline/` holds a driver, no parameter file; `model-specs/hand-picked-point-draft.md` is a draft of a point, not an input file.
 
 ## Status rules
 
@@ -197,7 +197,7 @@ Ranked by how far the failure axes move across the row's own range, **from the r
 | levers.fund_cap_gap | 100.0 | 450c: political failure, a x 34, 4.74: 100.0% with the cap on (margin 0 to 1.0, k 3) against 0.0% off (cap 5: 0.9%); 100% in all 18 cells (lowest 99.8% by year 100) | results/450c-fund-gap-cap/report.md (run 50543448779, Tables 1 and 4) |
 | levers.effect_spend_elast | -39.1 | S1 0.5 (spending response): political failure a 50.3 to 11.2%, nine never 19.5 to 1.2%, six median unchanged; b 25.7 to 0.0%. 311c basis (x 23.7 a, 49.4 b; pre-389c pack): a base political failure 50.3%; the row has no range of its own (assumed, default 0), so the move is at the largest size 311c ran | results/311c-effects-stage-one/report.md (per-lever table) |
 | levers.effect_base_pts | -24.0 | B1 2.0: political failure a 50.3 to 26.3%, six median 40 to 34, nine never 19.5 to 0.0%. 311c basis (x 23.7 a, 49.4 b; pre-389c pack): a base political failure 50.3%; the row has no range of its own (assumed, default 0), so the move is at the largest size 311c ran | results/311c-effects-stage-one/report.md |
-| levers.horizon_years | 23.0 | 100 against 300 years, a: political failure 25.5 to 48.5%, fund failure 0 to 11%; six unchanged (295c, 268c council, constant levy) | results/horizon/report.md |
+| levers.horizon_years | 23.0 | 100 against 300 years, a: political failure 25.5 to 48.5%, fund failure 0 to 11%; six unchanged (295c, 268c council, constant levy) | results/295c-horizon/report.md |
 | levers.effect_shock_absorb | -19.8 | T1 1.0: political failure a 50.3 to 30.5%, six median 40 to 34, fund failure 8.8 to 0.0%. 311c basis (x 23.7 a, 49.4 b; pre-389c pack): a base political failure 50.3%; the row has no range of its own (assumed, default 0), so the move is at the largest size 311c ran | results/311c-effects-stage-one/report.md |
 | levers.effect_growth_pts | 15.7 | E2 1.0: political failure a 50.3 to 66.0% (worse), six median 40 to 45, b 25.7 to 74.0%. 311c basis (x 23.7 a, 49.4 b; pre-389c pack): a base political failure 50.3%; the row has no range of its own (assumed, default 0), so the move is at the largest size 311c ran | results/311c-effects-stage-one/report.md |
 | levers.debt_paydown_share | -11.0 | 410c, held reading, share 0.5: political failure a 48.8 to 37.8%, nine never 17.7 to 12.8%; the moved reading raises it to 67.2% (the sign depends on the fund's return); b 23.0 to 16.2% held, 33.7% moved; six unchanged; assumed, default 0 | results/required-tax-sweep/report.md |
@@ -212,25 +212,25 @@ Ranked by how far the failure axes move across the row's own range, **from the r
 | levers.corporate_levy | not in pp | tranche N1 against constant 2.82%, a: nine never 14.7 to 3.9% (N2 7.6, N3 4.6); six median 96 to 95 (run 8 on the 31.46% pack; 389c reruns it) | run 8 tables.md section 4; results/293c-corporate-levy-tranche/report.md |
 | levers.fund_cap_gap_ahead | 0.0 | 450c: no move at h 5 and 10 (margins 0, 0.5, 1.0, a x 34, 4.74): political failure 100.0% in all six; never-nine falls to 12.0 to 19.1% (no cap 39.4) | results/450c-fund-gap-cap/report.md (run 50543448779, Tables 1 and 4) |
 | levers.fund_cap_gap_from | 0.0 | 450c: no move at start year 10 and 20 (margins 0, 0.5, 1.0, a x 34, 4.74): political failure 100.0% in all six; from 20 releases the fund into the nine at year 20 (nine median 20.0) | results/450c-fund-gap-cap/report.md (run 50543448779, Tables 1 and 4) |
-| levers.fund_cap_gdp | large | political failure, a: 100% with the cap on (any multiple from 1) against 16.5% at the reference with it off; the six done in 2 years (349c, 361c; different bases, so no single pp is quoted) | results/fund-cap/report.md; run 8 levers.csv "Fund cap" |
+| levers.fund_cap_gdp | large | political failure, a: 100% with the cap on (any multiple from 1) against 16.5% at the reference with it off; the six done in 2 years (349c, 361c; different bases, so no single pp is quoted) | results/207c-fund-cap/report.md; run 8 levers.csv "Fund cap" |
 | levers.fund_cap_k | 0.0 | 450c: no move over k 1, 3, 5 (margin 0.5, a x 34, 4.74): political failure 100.0% at each; F* at year 100 is 65, 16, 4 | results/450c-fund-gap-cap/report.md (run 50543448779, Tables 1 and 4) |
 | levers.fund_cap_margin | 0.0 | 450c: no move over the sweep 0, 0.25, 0.5, 1.0: political failure 100.0% at every margin (a x 34, 4.74); the 18-cell range is 99.8 to 100% | results/450c-fund-gap-cap/report.md (run 50543448779, Tables 1 and 4) |
 | levers.fund_cap_p | 0.0 | 450c: no move, r_minus_g against r (margin 0.5, a x 34, 4.74): political failure 100.0% in both; F* at year 100 is 16 and 11 | results/450c-fund-gap-cap/report.md (run 50543448779, Tables 1 and 4) |
-| levers.gov_cost_floor | not in pp | moves the late claim, not the six or the nine: only a floor of 1 removes it, lower floors leave it nearly as it was (316c) | results/grant-floor/report.md |
+| levers.gov_cost_floor | not in pp | moves the late claim, not the six or the nine: only a floor of 1 removes it, lower floors leave it nearly as it was (316c) | results/316c-grant-floor/report.md |
 | levers.incidence | not in pp | proportional is the fallback for income tax, NICs and VAT; decile incidence changes 13 of 1,600 household verdicts (315c); the failure axes were not read | results/315c-decile-incidence/report.md |
-| levers.incidence_scope | not in pp | nine against six: the nine retired by year 100 on 55% of paths (a) and 96% (b); incidence moved 13 of 1,600 household verdicts (315c, 354c) | results/incidence-nine/report.md; results/315c-decile-incidence/report.md |
+| levers.incidence_scope | not in pp | nine against six: the nine retired by year 100 on 55% of paths (a) and 96% (b); incidence moved 13 of 1,600 household verdicts (315c, 354c) | results/354c-incidence-nine/report.md; results/315c-decile-incidence/report.md |
 | levers.threshold_path.path | 11 to 26 | descents against fixed at (a, N1, x 10, end £150,000): breach share 15.4% fixed against 26.7, 41.5, 40.5, 32.9% for 20, 50, 100, 200 years (385c, 3,000 paths); run 8 nine never 14.7% fixed to 30.8 to 38.0% | results/threshold-grid/report.md; run 8 tables.md section 4 |
 
 ### No movement
 
 | Row | Move (points) | What the read shows | Read |
 |---|---|---|---|
-| I-D8a | 0 | no setting of n, p, s or A moves the pace (320c); opening short reserve 0 to 2% of GDP leaves the six median at 96 and the nine never at 14.7 to 14.8% (run 8); unpaid refunds do move (22 to 8%, 349c) | run 8 tables.md section 4; results/fund-calibration/report.md |
+| I-D8a | 0 | no setting of n, p, s or A moves the pace (320c); opening short reserve 0 to 2% of GDP leaves the six median at 96 and the nine never at 14.7 to 14.8% (run 8); unpaid refunds do move (22 to 8%, 349c) | run 8 tables.md section 4; results/349c-fund-calibration/report.md |
 | I-D8b | 0 | as I-D8a (fill time of the long reserve); not read on its own | as I-D8a |
 | I-D8c | 0 | as I-D8a (fill time of the short reserve); not read on its own | as I-D8a |
-| levers.fund_cost | 0 | own against government grant g50 for 20 years and g100 for 10 years, a: six median 96, nine never 14.7% in every row (run 8 section 4) | run 8 tables.md section 4; results/fund-cost-government/report.md |
+| levers.fund_cost | 0 | own against government grant g50 for 20 years and g100 for 10 years, a: six median 96, nine never 14.7% in every row (run 8 section 4) | run 8 tables.md section 4; results/304c-fund-cost-government/report.md |
 | levers.gov_cooperates | 0 | as levers.fund_cost (cooperation on in both grant rows) | run 8 tables.md section 4 |
-| levers.gov_cost_share | 0 | as levers.fund_cost: no movement on the six median or the nine never share; only a floor of 1 removes the late claim (316c) | run 8 tables.md section 4; results/grant-floor/report.md |
+| levers.gov_cost_share | 0 | as levers.fund_cost: no movement on the six median or the nine never share; only a floor of 1 removes the late claim (316c) | run 8 tables.md section 4; results/316c-grant-floor/report.md |
 | levers.gov_cost_years | 0 | as levers.fund_cost (10 and 20 years read) | run 8 tables.md section 4 |
 | levers.levy_top_up | 0 | default step 0.22 ceiling 0.9 against off, a: breach 22.7% both, severity at 20% or more 6.1 both, borrowing -20.6% from 0.03% of GDP summed (412c run 49480785313) | results/levy-top-up/report.md |
 

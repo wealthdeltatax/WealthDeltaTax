@@ -15,7 +15,7 @@ def pq(v, p):
 
 
 def identity(D, m1a, m1b, rg):
-    """F* (% of GDP) by year and path: max(D - (M1a + M1b), 0) / max(rg - 0.002, RG_MIN), as 436c (`results/fund-rules/run.py`, `extra`). D, m1a, m1b are (T, P) in % of GDP, rg is (T,) the year's median return less growth, already floored by the caller's RG_MIN."""
+    """F* (% of GDP) by year and path: max(D - (M1a + M1b), 0) / max(rg - 0.002, RG_MIN), as 436c (`results/436c-fund-rules/run.py`, `extra`). D, m1a, m1b are (T, P) in % of GDP, rg is (T,) the year's median return less growth, already floored by the caller's RG_MIN."""
     D, m1a, m1b, rg = (np.asarray(x, float) for x in (D, m1a, m1b, rg))
     return np.maximum(D - (m1a + m1b), 0.0) / np.maximum(rg - 0.002, 0.01)[:, None]
 

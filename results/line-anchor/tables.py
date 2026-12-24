@@ -98,7 +98,7 @@ if os.path.exists(f'{DIR}/runs.jsonl'):
 else:
     name = 'decompose_anchored.json' if os.path.exists(f'{DIR}/decompose_anchored.json') else 'decompose.json'
     out = decomp(json.load(open(f'{DIR}/{name}')))
-NO_AXES = "**Failure axes: no axes in this study.** It kept the per-path flags of failure (a political-failure or fund-failure year at 1e-9 of GDP), not each path's maximum gap, years in breach or lowest runway, so the three axes of 382c (severity, persistence, lowest runway from year 50) cannot be printed from its data; the headline run's pages carry them (`results/headline/`). The failure columns below are numerical diagnostics, not material verdicts, and are never a fallback for the axes; \"never\" means not by the horizon."
+NO_AXES = "**Failure axes: no axes in this study.** It kept the per-path flags of failure (a political-failure or fund-failure year at 1e-9 of GDP), not each path's maximum gap, years in breach or lowest runway, so the three axes of 382c (severity, persistence, lowest runway from year 50) cannot be printed from its data; the headline run's pages carry them (`results/292c-headline/`). The failure columns below are numerical diagnostics, not material verdicts, and are never a fallback for the axes; \"never\" means not by the horizon."
 out.insert(1, '')
 out.insert(2, NO_AXES)
 open(f'{DIR}/tables.md', 'w').write('\n'.join(out))

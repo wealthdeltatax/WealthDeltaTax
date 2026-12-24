@@ -1,6 +1,6 @@
 """380c: the flow means of the headline run do not depend on how the paths were chunked.
 
-`results/headline/run.py` is a script (it parses its arguments on import), so the two functions under test are taken from its source and executed on their own.
+`results/292c-headline/run.py` is a script (it parses its arguments on import), so the two functions under test are taken from its source and executed on their own.
 """
 import ast
 import math
@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-SRC = Path(__file__).resolve().parents[3] / 'results' / 'headline' / 'run.py'
+SRC = Path(__file__).resolve().parents[3] / 'results' / '292c-headline' / 'run.py'
 
 
 def _load():

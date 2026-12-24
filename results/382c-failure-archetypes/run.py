@@ -1,4 +1,4 @@
-"""382c S1: what a failure looks like, from the per-path records of the headline point. READ-ONLY on the model: it re-runs 288c's own cells with 288c's own code (results/headline/run.py, imported, not changed)
+"""382c S1: what a failure looks like, from the per-path records of the headline point. READ-ONLY on the model: it re-runs 288c's own cells with 288c's own code (results/292c-headline/run.py, imported, not changed)
 and writes one row of features per path, from the path's year-by-year fund series, so that the archetypes, the leading indicators and the proposed definitions are read from the paths (analyse.py), not from fans.
 Run 8 kept quantile fans across paths, not per-path records, so the point is re-run here (10,000 paths a situation, seed 20261118, chunks of 1,000: the same paths and, by 288c's chunking invariance, the same numbers).
 
@@ -22,7 +22,7 @@ if ARGS.workers < 0:
 sys.path.insert(0, 'model')
 _argv = sys.argv
 sys.argv = ['x', '--mode', 'full', '--confirm-full', '288c', '--workers', '1', '--chunk', '1000', '--out', '/tmp/_hr_unused']           # 288c's driver parses its own arguments at import; its main() sits under __main__ and does not run
-_s = importlib.util.spec_from_file_location('hr', 'results/headline/run.py')
+_s = importlib.util.spec_from_file_location('hr', 'results/292c-headline/run.py')
 hr = importlib.util.module_from_spec(_s)
 sys.modules['hr'] = hr
 _s.loader.exec_module(hr)

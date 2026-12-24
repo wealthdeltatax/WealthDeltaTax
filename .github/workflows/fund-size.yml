@@ -1,4 +1,4 @@
-# 383c S1: why the fund stock L grows (results/fund-size/). A study run: starts by dispatch or a [run] commit; [smoke] (and not [run]) runs one job at smoke size (50 paths, 30 years, N1).
+# 383c S1: why the fund stock L grows (results/383c-fund-size/). A study run: starts by dispatch or a [run] commit; [smoke] (and not [run]) runs one job at smoke size (50 paths, 30 years, N1).
 # A push runs situations a and b x pace x 5, 10, 20, 30 (8 jobs; levies N1 to N3 in each, 1,000 paths, 300 years); a dispatch takes one of each.
 name: 383c fund-size study
 run-name: 383c ${{ inputs.by || 'code' }} fund-size ${{ inputs.stage || 'a and b' }} x ${{ inputs.x || '5, 10, 20, 30' }}
@@ -25,8 +25,8 @@ jobs:
     with:
       brief: 383c
       role: ${{ inputs.by || 'code' }}
-      driver: results/fund-size/run.py --workers {nproc} --sit ${{ matrix.stage }} --x ${{ matrix.x }} ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
-      tables: results/fund-size/tables.py out
+      driver: results/383c-fund-size/run.py --workers {nproc} --sit ${{ matrix.stage }} --x ${{ matrix.x }} ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
+      tables: results/383c-fund-size/tables.py out
       out_dir: out
       artifact: ${{ format('fund-size-{0}-x{1}-{2}', matrix.stage, matrix.x, github.run_id) }}
       print: tables.md bases_${{ matrix.stage }}_x${{ matrix.x }}.csv crossings_${{ matrix.stage }}_x${{ matrix.x }}.csv info_${{ matrix.stage }}_x${{ matrix.x }}.json

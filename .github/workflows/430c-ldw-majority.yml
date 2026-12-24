@@ -1,4 +1,4 @@
-# 430c: the majority block in the steady state, threshold all adults (results/ldw-majority/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
+# 430c: the majority block in the steady state, threshold all adults (results/430c-ldw-majority/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
 # A head commit message with [smoke] as well runs the driver on 20 paths and four targets (a check that it runs; not the study). Read a finished run with .github/workflows/read.yml (291c) or the log (decode_read.py).
 name: 430c ldw majority study
 run-name: 430c ${{ inputs.by || 'code' }} ldw majority study
@@ -19,8 +19,8 @@ jobs:
     with:
       brief: 430c
       role: ${{ inputs.by || 'code' }}
-      driver: results/ldw-majority/run.py --workers {nproc} --out out ${{ contains(github.event.head_commit.message, '[smoke]') && '--smoke' || '' }}
-      tables: results/ldw-majority/tables.py out
+      driver: results/430c-ldw-majority/run.py --workers {nproc} --out out ${{ contains(github.event.head_commit.message, '[smoke]') && '--smoke' || '' }}
+      tables: results/430c-ldw-majority/tables.py out
       out_dir: out
       artifact: ldw-majority-results
       timeout: 120

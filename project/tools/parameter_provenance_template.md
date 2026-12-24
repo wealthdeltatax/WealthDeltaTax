@@ -14,7 +14,7 @@ Parameter files covered (the brief named `WDT_Params.toml`, which no longer exis
 1. `data/input-register/inputs.json`: the input register, one row per input ({{N_REG}}).
 2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each ({{N_LEV}}); the `*_note` fields and `pack_mappings` are text and mappings, not values.
 3. `data/country-packs/GBR/`: the country pack's data files, one row per file, with the manifest's source, date and licence ({{N_PACK}} files). The numbers inside the CSVs are published data; they are not listed one by one.
-**Not covered:** numbers fixed in code (tolerances, phase counts, the `N_PHASE` 10, solver bounds) are in `model-specs/assumptions-ledger.md` where they scale or normalise something, and are otherwise not inventoried; `results/headline/` holds a driver, no parameter file; `model-specs/hand-picked-point-draft.md` is a draft of a point, not an input file.
+**Not covered:** numbers fixed in code (tolerances, phase counts, the `N_PHASE` 10, solver bounds) are in `model-specs/assumptions-ledger.md` where they scale or normalise something, and are otherwise not inventoried; `results/292c-headline/` holds a driver, no parameter file; `model-specs/hand-picked-point-draft.md` is a draft of a point, not an input file.
 
 ## Status rules
 

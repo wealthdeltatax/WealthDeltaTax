@@ -13,7 +13,7 @@ With the cap off and an extra cut, `stock = prev (1 + r) + receipts - (paid from
 
 `s_empty` is S zero after the refunds with a refund due, which is the L backstop at work, not S short. Renamed `s_zero_after_refunds` (the event, its `_year`, `_n` and `_flag` keys). The 349c sentence "S empty in every path" for A3 and `s_b` should read "S zero after the refunds in every path". The P10 output line id `s_empty` is kept: it is a name in `outputs.yml` and in the output fixtures, and renaming it changes a default run's output. The author decides that rename.
 
-Table (`results/fund-checks/run.py`, run 48483186851):
+Table (`results/351c-fund-checks/run.py`, run 48483186851):
 
 | cell | point | refund-fail paths | share admitted (median / p90 / max) | share net of fund failure | worst year admitted | worst year net | paths partly unpaid |
 |---|---|---:|---|---|---|---|---:|

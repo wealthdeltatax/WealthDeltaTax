@@ -1,4 +1,4 @@
-# 314c: GDP draws in the council cells (results/gdp-draws/). A study run: starts by dispatch or a [run] commit.
+# 314c: GDP draws in the council cells (results/314c-gdp-draws/). A study run: starts by dispatch or a [run] commit.
 # A push runs the four stages in parallel; a dispatch takes one stage.
 name: 314c gdp-draws study
 run-name: 314c ${{ inputs.by || 'code' }} gdp-draws ${{ inputs.stage || 'check base cmp_constant cmp_history' }}
@@ -24,8 +24,8 @@ jobs:
     with:
       brief: 314c
       role: ${{ inputs.by || 'code' }}
-      driver: results/gdp-draws/run.py --workers {nproc} --stage ${{ matrix.stage }} --out out
-      tables: results/gdp-draws/tables.py out
+      driver: results/314c-gdp-draws/run.py --workers {nproc} --stage ${{ matrix.stage }} --out out
+      tables: results/314c-gdp-draws/tables.py out
       out_dir: out
       artifact: ${{ format('gdp-draws-{0}-{1}', matrix.stage, github.run_id) }}
       print: tables_314c.md check.json meta_base.json meta_cmp.json marks.jsonl checks.jsonl cells.csv

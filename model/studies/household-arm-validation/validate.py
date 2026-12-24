@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
-DATA = ROOT / 'results' / 'household-arm-validation'   # outputs and stored tables stay here until 163c
+DATA = ROOT / 'results' / '125c-household-arm-validation'   # outputs and stored tables stay here until 163c
 sys.path.insert(0, str(ROOT / 'model'))
 
 from model_v3.core import cells as ce, pack as pk  # noqa: E402

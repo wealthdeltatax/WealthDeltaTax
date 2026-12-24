@@ -1,6 +1,6 @@
 # 404c S2: the check run on the pack with the five lines on the outturn
 
-By `code`, 2026-12-13. Branch `code/404-s2` (commit `ac87510f` = main after 404c S1, PR 200). Same study as 389c S2: run 8's headline run (`results/headline/run.py`, workflow `headline.yml`), **part 0 only** (`parts 4`, `only_part 0`; no merge). It holds both reference cases (x 10, N1, situations a and b).
+By `code`, 2026-12-13. Branch `code/404-s2` (commit `ac87510f` = main after 404c S1, PR 200). Same study as 389c S2: run 8's headline run (`results/292c-headline/run.py`, workflow `headline.yml`), **part 0 only** (`parts 4`, `only_part 0`; no merge). It holds both reference cases (x 10, N1, situations a and b).
 
 ## Run
 - **49166583600: green, read 2026-12-14** (plan, part 0 and the results-branch publish green; merge and identity skipped, as asked). Files read from `results/288c-49166583600-chunk-1000` against `results/288c-49089376567-chunk-1000` (389c part 0), commit column masked.

@@ -246,14 +246,14 @@
 | 252c | done | 237c, 247c (both retired), 235c (the F1 to F4 factors) | done; retired 2026-12-03 (the 237c and 247c gap is a class effect: all |
 | 253c | done | 249c (retired; `results/249c-council-rule/council.py` and its two workflows), 247c (the reinvest override), 238c (brakes) | done; retired 2026-12-03 (council 2 by 2 at 247c s 50 and 85: only the |
 | 254c | done | 247c, 235c, 236r | done; retired 2026-12-03 (247c double counts: the saving rule already  |
-| 255c | done | 251c (`results/headline-cases/`), 253c (`results/253c-council-two/`), 254c (`results/254c-double-count/corrected.py` and `mapping. | done; retired 2026-12-04 (corrected shares: growth 1.1 percent boundar |
-| 256c | done | 255c (retired; `results/255c-council-corrected/`, `results/headline-corrected/`), 253c (rules G1 to G5), 254c (the corrected  | done; retired 2026-12-04 (PR 46; stall rules S1 to S5 reach 0.00% fund |
+| 255c | done | 251c (`results/251c-headline-cases/`), 253c (`results/253c-council-two/`), 254c (`results/254c-double-count/corrected.py` and `mapping. | done; retired 2026-12-04 (corrected shares: growth 1.1 percent boundar |
+| 256c | done | 255c (retired; `results/255c-council-corrected/`, `results/255c-headline-corrected/`), 253c (rules G1 to G5), 254c (the corrected  | done; retired 2026-12-04 (PR 46; stall rules S1 to S5 reach 0.00% fund |
 | 257c | done | 255c, 254c, 252c, 241c | done; retired 2026-12-04 (PR 45; high-overlap boundary 3.19 and 4.88;  |
 | 258c | done | 230c, 232c, 242c (the dashboard), 246c to 255c (data), 235c, 244c | done; retired 2026-12-04 (merged by agent 6 earlier; nine study tabs b |
 | 259c | done | none (analysis; reads the legacy papers and the model) | done; retired 2026-12-04 (PR 48; WFR rebuilt from first principles: ra |
 | 260c | done | 246c (phase two), 255c, 252c, 237c | done; retired 2026-12-04 (PR 49; nine taxes take 110 years at the 217c |
 | 261c | done | none (research and arithmetic; no model run) | done; retired 2026-12-04 (PR 51; literature table, four of nine taxes  |
-| 262c | done | 252c (retired; `results/gap/`), 255c, 254c | done; retired 2026-12-04 (PR 54; hypothesis false: boundary unchanged  |
+| 262c | done | 252c (retired; `results/252c-gap/`), 255c, 254c | done; retired 2026-12-04 (PR 54; hypothesis false: boundary unchanged  |
 | 263c | done | 255c (retired; `results/255c-council-corrected/`), 253c (G1 to G5); read 256c (a council tuned to a stall) when it lands and  | done; retired 2026-12-04 (PR 52; FR3 and FR4 give zero fund failure in |
 | 265c | done | 249c and 253c (the rate rules that failed), 255c | done; retired 2026-12-04 (PR 50; hypothesis not shown: L stays above 1 |
 | 266c | done | 246c, 255c; read 261c (the efficiency table) if it exists | done; retired 2026-12-05 (PR 59; at equal pound pace the order does no |
@@ -352,7 +352,7 @@
 | 360c | done | 350c (done), 336c | done (PR 139 merged 2026-12-11) |
 | 361c | done | 360c (done), 336c | done (PR 142 merged 2026-12-11) |
 | 362c | done | 358c (done), 354c (done) | done (PR 144 merged 2026-12-11; sizes provisional, see decisions) |
-| 363r | done | `model-specs/assumptions-ledger.md`; `results/268c-council-scenario/pace-map-tranche.md`; `results/fund-cap-fix/report.md`; ` | done (answered by OA-20261211-01) |
+| 363r | done | `model-specs/assumptions-ledger.md`; `results/268c-council-scenario/pace-map-tranche.md`; `results/361c-fund-cap-fix/report.md`; ` | done (answered by OA-20261211-01) |
 | 364c | done | 288c (done), 361c (done), 359c (done); 382c and 383c (read at S1: where failures start, how L grows); `model-specs/pace. | done |
 | 365c | done | 345c (done), 358c (done), OA-20261211-01 | done (PR 146 merged 2026-12-11) |
 | 366c | done | 362c (done), 316c, 359c (done) | done (PR 148 merged 2026-12-11) |

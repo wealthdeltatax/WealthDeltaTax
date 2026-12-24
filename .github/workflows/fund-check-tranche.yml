@@ -1,5 +1,5 @@
 # 359c part 2: the 350c comparison cells (base A2 s 3, A2 s 6 alone, A2 s 6 with the cap flag on) at the tranche levy N 1 and 2 (350c ran N 3), x 5, 10, 20, 30, both situations; the driver is 350c's (--net, --cells rank). Header of 350c follows:
-# 350c: the middle path: fund cap, L bounded, S on A2 at s 6, refund promise as a government backstop (results/fund-middle-path/). A study run: starts by dispatch or a [run] commit. S2 (341c merged): `line_anchor: external`, pace x swept at 5, 10, 20, 30.
+# 350c: the middle path: fund cap, L bounded, S on A2 at s 6, refund promise as a government backstop (results/350c-fund-middle-path/). A study run: starts by dispatch or a [run] commit. S2 (341c merged): `line_anchor: external`, pace x swept at 5, 10, 20, 30.
 # A push runs the two situations at each x in parallel (8 jobs); a dispatch takes one situation (stage) and/or one x. A head commit with [smoke] (and not [run]) runs them at smoke size (50 paths, one seed, 30 years, four cells) at x 10 only: a check of the driver, not the study.
 name: 359c fund-check-tranche study
 run-name: 359c ${{ inputs.by || 'code' }} fund-check-tranche N ${{ inputs.net || '1 and 2' }} ${{ inputs.stage || 'a and b' }} x ${{ inputs.x || 'sweep' }}
@@ -28,8 +28,8 @@ jobs:
     with:
       brief: 359c
       role: ${{ inputs.by || 'code' }}
-      driver: results/fund-middle-path/run.py --workers {nproc} --stage ${{ matrix.stage }} --x ${{ matrix.x }} --net ${{ matrix.net }} --cells rank ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
-      tables: results/fund-middle-path/tables.py out
+      driver: results/350c-fund-middle-path/run.py --workers {nproc} --stage ${{ matrix.stage }} --x ${{ matrix.x }} --net ${{ matrix.net }} --cells rank ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
+      tables: results/350c-fund-middle-path/tables.py out
       out_dir: out
       artifact: ${{ format('fund-check-tranche-{0}-x{1}-N{2}-{3}', matrix.stage, matrix.x, matrix.net, github.run_id) }}
       print: ${{ format('tables_{0}_x{1}_N{2}.md meta.json', matrix.stage, matrix.x, matrix.net) }}

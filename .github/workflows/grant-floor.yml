@@ -1,4 +1,4 @@
-# 316c: the late claim and a floor on the government grant (results/grant-floor/). A study run: starts by dispatch or a [run] commit on code/316-*; a plain push starts nothing.
+# 316c: the late claim and a floor on the government grant (results/316c-grant-floor/). A study run: starts by dispatch or a [run] commit on code/316-*; a plain push starts nothing.
 name: 316c grant-floor study
 run-name: 316c ${{ inputs.by || 'code' }} grant-floor study
 on:
@@ -17,8 +17,8 @@ jobs:
     with:
       brief: 316c
       role: ${{ inputs.by || 'code' }}
-      driver: results/grant-floor/run.py --workers {nproc} --out out
-      tables: results/grant-floor/tables.py out
+      driver: results/316c-grant-floor/run.py --workers {nproc} --out out
+      tables: results/316c-grant-floor/tables.py out
       out_dir: out
       artifact: grant-floor-results
       timeout: 180

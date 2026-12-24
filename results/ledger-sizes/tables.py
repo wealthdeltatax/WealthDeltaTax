@@ -32,7 +32,7 @@ for s in SIT:
     n = C[f'{s}|default']['ledger']['N12']
     L.append(f"| {NAME[s]} | {100 * n['share_of_line_years']:.3f}% | {n['mean_abs_rescale']:.3g} | {100 * n['opening_share_of_line_years']:.3f}% | {n['opening_mean_abs_rescale']:.3g} |")
 L += ['', '## The meta fields of the default run (point.json `meta.ledger`)', '', '```', json.dumps({s: C[f'{s}|default']['ledger'] for s in SIT}, indent=1), '```', '', '## N15 and N19 from the pack', '', '```', json.dumps(S['static'], indent=1), '```']
-NO_AXES = "**Failure axes: no axes in this study.** It kept the per-path flags of failure (a political-failure or fund-failure year at 1e-9 of GDP), not each path's maximum gap, years in breach or lowest runway, so the three axes of 382c (severity, persistence, lowest runway from year 50) cannot be printed from its data; the headline run's pages carry them (`results/headline/`). The failure columns below are numerical diagnostics, not material verdicts, and are never a fallback for the axes; \"never\" means not by the horizon."
+NO_AXES = "**Failure axes: no axes in this study.** It kept the per-path flags of failure (a political-failure or fund-failure year at 1e-9 of GDP), not each path's maximum gap, years in breach or lowest runway, so the three axes of 382c (severity, persistence, lowest runway from year 50) cannot be printed from its data; the headline run's pages carry them (`results/292c-headline/`). The failure columns below are numerical diagnostics, not material verdicts, and are never a fallback for the axes; \"never\" means not by the horizon."
 L.insert(1, '')
 L.insert(2, NO_AXES)
 open(f'{OUT}/tables.md', 'w').write('\n'.join(L) + '\n')

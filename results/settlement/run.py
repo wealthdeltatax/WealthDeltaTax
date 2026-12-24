@@ -1,10 +1,10 @@
 """262c: settle the pension-secured lien in cash each year (the F4 fix): measure the lien, then the counterfactual, then (only if the boundary moves) the middle designs. ANALYSIS ONLY: nothing under `model/` changes.
-The settlement is a driver-level override of `HouseholdHook.post` (as `results/headline-corrected/corr.py` overrides `_year`): after the year's payment, a share f of the year's new lien (the tax the classes could not pay and the kernel's cap carried, `hook.new`) is
+The settlement is a driver-level override of `HouseholdHook.post` (as `results/255c-headline-corrected/corr.py` overrides `_year`): after the year's payment, a share f of the year's new lien (the tax the classes could not pay and the kernel's cap carried, `hook.new`) is
 drawn from the pension at once and paid to the state, instead of being carried to the death or the horizon. The partial settlement is `HouseholdHook.settle`'s own arithmetic on a part of the balance (the draw d off PL, off PK first, the pension, the route units
 rescaled when the unit part of the lien is paid, book.pen = book.penp = pension - PK, the receipt by class in the mix of `pl.settle`), so the family value and the I1 check hold. `SET['mode'] == 'off'` (and f = 0) calls the unmodified `post`: no difference by construction,
 and stage B reproduces the 255c by_s_x.csv at f = 0 as an independent check.
 Modes: share (f of the new lien), accrual (f = 1 but at most the year's own accrual of the pension: its closing balance before tax less its opening balance), cap (f = 1 but at most `cap` of the pension balance a year).
-Cases (the 255c codes, the s of `results/headline-corrected/solve.json` held fixed): 0 no extra gain, 1 net financial and pension 1.1%, 2 the same 2.1%.
+Cases (the 255c codes, the s of `results/255c-headline-corrected/solve.json` held fixed): 0 no extra gain, 1 net financial and pension 1.1%, 2 the same 2.1%.
 Stages (--stage, default all):
   A  the lien measured: cases 1 and 2 at x 3 and 5, 200 paths, seed 1, baseline and the counterfactual f = 1: the ledger by year (cash, assessed, new, accrual, settled, balance, written off, receipts by class), and the draw statistics by line and decade.
   B  the boundary: cases 0 (f = 0 only), 1 and 2, f of 0 and 1, the 251c x grid, 1,000 paths, three seeds. Decides the gate: the hypothesis holds if the f = 1 boundary is above the f = 0 interval at a case.
@@ -36,15 +36,15 @@ def _load(name, path):
     return m
 
 
-H = _load('hc', 'results/headline-cases/run.py')                       # imports results/reinvest/run.py as `rv`
+H = _load('hc', 'results/251c-headline-cases/run.py')                       # imports results/reinvest/run.py as `rv`
 sys.argv = _argv
 import numpy as np
 from model_v3.runner import arm as AB
-C = _load('corr', 'results/headline-corrected/corr.py')               # the 254c corrected reinvestment wraps HouseholdHook._year
+C = _load('corr', 'results/255c-headline-corrected/corr.py')               # the 254c corrected reinvestment wraps HouseholdHook._year
 RV, SW = H.RV, H.SW
 SEEDS = H.SEEDS
 CLS4 = ('property', 'net_financial', 'physical', 'pension')
-SOLVE = json.load(open('results/headline-corrected/solve.json'))
+SOLVE = json.load(open('results/255c-headline-corrected/solve.json'))
 LABEL = {0: 'no extra gain', 1: 'net financial and pension, 1.1%', 2: 'net financial and pension, 2.1%'}
 PARAM = {0: 0.0, 1: SOLVE['1']['param'], 2: SOLVE['2']['param']}       # s in percent of the yield (255c, held fixed)
 

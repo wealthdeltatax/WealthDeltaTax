@@ -117,11 +117,11 @@ if A_.plan:
 sys.path.insert(0, 'model')
 _argv = sys.argv
 sys.argv = ['x', '--mode', 'full', '--confirm-full', '288c', '--workers', '1']
-_s = importlib.util.spec_from_file_location('hl288', 'results/headline/run.py')
+_s = importlib.util.spec_from_file_location('hl288', 'results/292c-headline/run.py')
 hl = importlib.util.module_from_spec(_s)
 sys.modules['hl288'] = hl
 _s.loader.exec_module(hl)
-_a = importlib.util.spec_from_file_location('arms9', 'results/headline/arms9.py')
+_a = importlib.util.spec_from_file_location('arms9', 'results/292c-headline/arms9.py')
 AR = importlib.util.module_from_spec(_a)
 sys.modules['arms9'] = AR
 _a.loader.exec_module(AR)

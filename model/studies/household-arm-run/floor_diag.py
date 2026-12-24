@@ -12,7 +12,7 @@ import numpy as np
 import yaml
 
 ROOT = Path.cwd()                                                              # the repository root
-HERE = ROOT / 'results' / 'household-arm-run'
+HERE = ROOT / 'results' / '124c-household-arm-run'
 sys.path[:0] = [str(ROOT / 'model'), str(ROOT / 'model' / 'studies' / 'household-arm-run')]
 
 import run_grid as G                                                           # noqa: E402

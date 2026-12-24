@@ -13,7 +13,7 @@ Settling the whole lien in the year it arises (f = 1, drawn from the pension) do
 
 The 1.1% boundary is the same to three decimals; the 2.1% boundary moves by +0.018 with an interval of about 0.4. At x 3, 4, 5, 6 the success shares at f = 1 equal those at f = 0 in every cell at 1.1% (for example 78.7, 66.1, 56.5, 46.6%), and differ by at most 0.2 points at 2.1% (77.4% against 77.4% at x 5; 70.2% against 70.0% at x 6). The realised growth at x 5 is 1.076% against 1.076% (1.1% case) and 2.069% against 2.074% (2.1% case). The driver's gate (the f = 1 interval wholly above the f = 0 interval at a case) stayed closed, so stage C (the share curve, the accrual and the capped designs) did not run, as the brief says. Nothing was changed in the headline.
 
-**Off equals today:** f = 0 against `results/headline-corrected/by_s_x.csv`: 12 cells (success and fund failure at x 3, 4, 5, 6, cases 0, 1, 2), 0 differences. At 20 paths the override at f = 0 also equalled the unmodified run (0 differences).
+**Off equals today:** f = 0 against `results/255c-headline-corrected/by_s_x.csv`: 12 cells (success and fund failure at x 3, 4, 5, 6, cases 0, 1, 2), 0 differences. At 20 paths the override at f = 0 also equalled the unmodified run (0 differences).
 
 ## The lien measured (stage A, % of GDP, mean over paths)
 
@@ -36,7 +36,7 @@ The lien is late and small until the last decades, then it is large as a stock (
 
 Cash receipts rise in decades 5 to 9 by 0.05 to 0.7 points of GDP at 1.1% and by 0.3 to 2.9 points at 2.1% (for example decade 9: 7.55 to 8.27 and 11.45 to 14.34), and the last decade falls (12.47 to 10.62; 29.59 to 20.91), because the year-100 spike is gone and the accrual (2.2% and 5.6% of the cash WDT) is not earned.
 
-**Why the boundary does not move (observed, not the full cause).** The first year in which committed replacement goes unmet is a median 54 to 68 years at the 1.1% boundary and 54 at the 2.1% one (`results/headline-corrected/by_s_x.csv`, P14d), before the lien has reached a size that matters. A local diagnostic (not committed; seed 1, 200 paths, 2.1%, x 5) found the fund's receipts R differ between f = 0 and f = 1 by up to 376 billion pounds in a year and the political flag differs in some path-years, but the first unmet year is the same in all 200 paths. I did not test the cause further.
+**Why the boundary does not move (observed, not the full cause).** The first year in which committed replacement goes unmet is a median 54 to 68 years at the 1.1% boundary and 54 at the 2.1% one (`results/255c-headline-corrected/by_s_x.csv`, P14d), before the lien has reached a size that matters. A local diagnostic (not committed; seed 1, 200 paths, 2.1%, x 5) found the fund's receipts R differ between f = 0 and f = 1 by up to 376 billion pounds in a year and the political flag differs in some path-years, but the first unmet year is the same in all 200 paths. I did not test the cause further.
 
 ## Liquidity stress at f = 1 (stage B, mean of the three seeds, x 5)
 

@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
-HVL = ROOT / 'results' / 'household-vs-legacy'
+HVL = ROOT / 'results' / '136c-household-vs-legacy'
 
 
 def rows():

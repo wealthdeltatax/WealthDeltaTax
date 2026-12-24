@@ -1,4 +1,4 @@
-# 398c S1: what funds the replaced taxes, by decade (results/funding-decomposition/). A study run: starts by dispatch or a [run] commit; [smoke] (and not [run]) runs one job at smoke size (50 paths, 30 years).
+# 398c S1: what funds the replaced taxes, by decade (results/398c-funding-decomposition/). A study run: starts by dispatch or a [run] commit; [smoke] (and not [run]) runs one job at smoke size (50 paths, 30 years).
 # A push runs situations a and b x pace x 5, 10, 30 (6 jobs; levy N1, 1,000 paths, 300 years); a dispatch takes one of each.
 name: 398c funding decomposition
 run-name: 398c ${{ inputs.by || 'code' }} funding decomposition ${{ inputs.stage || 'a and b' }} x ${{ inputs.x || '5, 10, 30' }}
@@ -25,8 +25,8 @@ jobs:
     with:
       brief: 398c
       role: ${{ inputs.by || 'code' }}
-      driver: results/funding-decomposition/run.py --workers {nproc} --sit ${{ matrix.stage }} --x ${{ matrix.x }} ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
-      tables: results/funding-decomposition/tables.py out
+      driver: results/398c-funding-decomposition/run.py --workers {nproc} --sit ${{ matrix.stage }} --x ${{ matrix.x }} ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
+      tables: results/398c-funding-decomposition/tables.py out
       out_dir: out
       artifact: ${{ format('funding-decomposition-{0}-x{1}-{2}', matrix.stage, matrix.x, github.run_id) }}
       print: tables.md summary_${{ matrix.stage }}_x${{ matrix.x }}.json decade_median_${{ matrix.stage }}_x${{ matrix.x }}.csv decade_paths_${{ matrix.stage }}_x${{ matrix.x }}.csv

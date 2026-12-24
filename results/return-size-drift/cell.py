@@ -1,8 +1,8 @@
 """423c: one fixed-return cell, run inside a checked-out tree of one commit (the parent, run.py, sets the working directory).
 Two variants of the same cell, both the unreactive council, the headline cell of 288c (x 10, tranche levy N1, 300 years, seed 20261118, 1,000 paths):
   401  as results/return-size/run.py (401c) runs its `off (fixed return)` cell: the study patches of that driver, nothing else.
-  413  as results/fund-return-asset-base/run.py (413c) runs its `off (fixed return)` cell: the anchor set through the 100 x / 100 round trip and the fund's return passed through a shift of 0.
-This script is the only code of the drift study; the model, the data and results/headline/run.py are the tree's own, which is the point. A patch whose target does not exist in the tree is skipped and named in `patches_skipped`.
+  413  as results/413c-fund-return-asset-base/run.py (413c) runs its `off (fixed return)` cell: the anchor set through the 100 x / 100 round trip and the fund's return passed through a shift of 0.
+This script is the only code of the drift study; the model, the data and results/292c-headline/run.py are the tree's own, which is the point. A patch whose target does not exist in the tree is skipped and named in `patches_skipped`.
 Run on Actions only (through run.py):  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I /abs/path/cell.py --variant 401 --sit a --out /abs/path/cell.json     (cwd: the tree)"""
 import sys, os, json, time, argparse, subprocess, importlib.util
 from dataclasses import replace
@@ -15,7 +15,7 @@ ap.add_argument('--out', required=True)
 A_ = ap.parse_args()
 sys.argv = ['x', '--mode', 'full', '--confirm-full', '288c', '--workers', '1']
 sys.path.insert(0, 'model')
-_s = importlib.util.spec_from_file_location('hl288', 'results/headline/run.py')
+_s = importlib.util.spec_from_file_location('hl288', 'results/292c-headline/run.py')
 hl = importlib.util.module_from_spec(_s)
 sys.modules['hl288'] = hl
 _s.loader.exec_module(hl)

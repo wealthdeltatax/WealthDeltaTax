@@ -1,7 +1,7 @@
 """Brief 443c S3: the beneficiary envelope's early checks and the cost of one cell-seed (the sweep itself is 444c's).
 
   python results/443c-beneficiary-envelope/run.py --checks [--paths N]    the checks of S3 and the timings, printed and written to checks.md
-Reads the 434c driver (results/ldw-household/run.py) for the capture, the household constants and the joint weights; adds the retired-share cap, the yearly individual block with its smoothing window,
+Reads the 434c driver (results/434c-ldw-household/run.py) for the capture, the household constants and the joint weights; adds the retired-share cap, the yearly individual block with its smoothing window,
 the four time measures and the materiality cut (model/model_v3/core/support.py). A council walk of PATH_YEARS = 101 years: the last year is the horizon settlement and is dropped (`bill_series`), so H = 100.
 Run `export NPY_DISABLE_CPU_FEATURES=X86_V4` first (the fixtures hold only on the AVX512 path)."""
 import argparse
@@ -16,7 +16,7 @@ import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'model'))
 os.chdir(ROOT)
-_spec = importlib.util.spec_from_file_location('ldw_household_run', ROOT / 'results' / 'ldw-household' / 'run.py')
+_spec = importlib.util.spec_from_file_location('ldw_household_run', ROOT / 'results' / '434c-ldw-household' / 'run.py')
 W = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(W)
 

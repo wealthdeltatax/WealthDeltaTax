@@ -14,7 +14,7 @@ ARGS = ap.parse_args()
 sys.path.insert(0, 'model')
 _argv = sys.argv
 sys.argv = ['x', '--mode', 'full', '--confirm-full', '288c', '--workers', '1', '--out', '/tmp/_hr_unused']          # 288c's driver parses its own arguments at import; its main() does not run
-_s = importlib.util.spec_from_file_location('hr', 'results/headline/run.py')
+_s = importlib.util.spec_from_file_location('hr', 'results/292c-headline/run.py')
 hr = importlib.util.module_from_spec(_s)
 sys.modules['hr'] = hr
 _s.loader.exec_module(hr)

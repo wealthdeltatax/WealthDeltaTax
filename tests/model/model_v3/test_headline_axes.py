@@ -4,7 +4,7 @@ from pathlib import Path
 
 import numpy as np
 
-SRC = Path(__file__).resolve().parents[3] / 'results' / 'headline' / 'run.py'
+SRC = Path(__file__).resolve().parents[3] / 'results' / '292c-headline' / 'run.py'
 
 
 def _load():

@@ -1,7 +1,7 @@
 """409c S1: what limits the nine under the proactive council, years 1 to 50 by decade. Analysis only: no model file, default or register row changes.
 The cells are run 9's council cells (392c): the proactive council (364c base control, lag 1) on the 288c headline cell, tranche levy N1, 1,000 paths, seed 20261118, the two situations (a, b) at the paces x 5, 10, 20, 30, 40, 50, 70 (14 cells, never pooled). The control is put on the run's council
-classes as `results/headline/arms9.py` `install` does it. The horizon is 50 years (the run is causal: years 1 to 50 equal those of a 300-year run, so the shorter run is the same numbers for them).
-The decade is read with 398c's own functions (`results/funding-decomposition/run.py` `series`, `measures`, loaded here, not copied): what funds the replaced revenue D (M1d), as shares of D from the take (M1a), the corporate levy (M1b), the fund's net income (M1c, and its return) and the gap.
+classes as `results/292c-headline/arms9.py` `install` does it. The horizon is 50 years (the run is causal: years 1 to 50 equal those of a 300-year run, so the shorter run is the same numbers for them).
+The decade is read with 398c's own functions (`results/398c-funding-decomposition/run.py` `series`, `measures`, loaded here, not copied): what funds the replaced revenue D (M1d), as shares of D from the take (M1a), the corporate levy (M1b), the fund's net income (M1c, and its return) and the gap.
 Beside it, from the control's own record: the pace (the mean level f = j / h of the cap, the share of years at the top level, throttled below it, reversing), the share of the nine replaced at the decade's close (phi), and the fund over GDP.
 THE BINDING CONSTRAINT of a decade (a label, thresholds below, read on the median path): `pace` when the control sits at the top level in at least TOP_PACE of the decade's years (the planned step at the cap x binds: only a faster x shortens the nine),
 `runway` when it sits at the top in under TOP_RUN of them (the fund's runway throttles the pace: a bigger or faster-growing fund would), `mixed` between, `done` when the nine are replaced at the close of the previous decade, `n/a` before the cuts start.
@@ -34,8 +34,8 @@ def load(name, path, argv):
 
 
 sys.path.insert(0, 'model')
-sys.path.insert(0, 'results/headline')
-fd = load('fd398', 'results/funding-decomposition/run.py', ['x', '--smoke'] if A_.smoke else ['x'])
+sys.path.insert(0, 'results/292c-headline')
+fd = load('fd398', 'results/398c-funding-decomposition/run.py', ['x', '--smoke'] if A_.smoke else ['x'])
 hl = fd.hl
 import numpy as np
 import arms9

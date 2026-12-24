@@ -1,8 +1,8 @@
 """401c S2: how much of the failure pattern, and of L's growth, is the fixed return. Analysis only: the model change is the lever `return_size_effect` (S1); this driver sets it per cell and changes nothing else.
-The cell is the headline run's own (288c: `results/headline/run.py` `cell`, `run_cell`: the reference point x 10, tranche levy N1, cohort lines, the external anchor, backstop unlimited, the fund A2 s 6 with the cap flag off, 300 years, seed 20261118, one seed, 1,000 paths here; the headline point has 10,000),
+The cell is the headline run's own (288c: `results/292c-headline/run.py` `cell`, `run_cell`: the reference point x 10, tranche levy N1, cohort lines, the external anchor, backstop unlimited, the fund A2 s 6 with the cap flag off, 300 years, seed 20261118, one seed, 1,000 paths here; the headline point has 10,000),
 once with the council unreactive and once with 364c's proactive control (`base_lag1`: levels 5, bands 10 and 30, k 3, lag 1, a labelled choice, the 364c grid's base setting), in situations a and b.
 The fixed-return cell (`off`) is the baseline of each job. The lever cells: M (a multiple of GDP, never chosen: 0.84 the UK listed market, 1.68 twice it, 5.65 household wealth at the run's start (390c), 11.3 twice it), r_floor (1.46% the real return on bills and safe assets, S10 in model-specs/inputs.md, and 3.10% midway to the 4.74% mean I-D1a), q 1 and 2.
-Per cell: the three failure axes of 382c (`results/headline/run.py` `axes`, the same bands: breach is unmet replaced revenue above 0.01% of GDP in a year, censored at the horizon), the fund (S + L) over GDP at years 50, 100, 200 and 300 (P10, P50, P90), the return the fund earned (median over paths, years 10, 100, 300) and the share of paths with a breach.
+Per cell: the three failure axes of 382c (`results/292c-headline/run.py` `axes`, the same bands: breach is unmet replaced revenue above 0.01% of GDP in a year, censored at the horizon), the fund (S + L) over GDP at years 50, 100, 200 and 300 (P10, P50, P90), the return the fund earned (median over paths, years 10, 100, 300) and the share of paths with a breach.
 Run on Actions only:  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/return-size/run.py --sit a --council unreactive --paths 1000 --out out     (--smoke: 50 paths, 30 years, three cells)"""
 import sys, os, json, time, argparse, importlib.util
 from dataclasses import replace
@@ -16,7 +16,7 @@ ap.add_argument('--out', default='out')
 A_ = ap.parse_args()
 sys.argv = ['x', '--mode', 'full', '--confirm-full', '288c', '--workers', '1']
 sys.path.insert(0, 'model')
-_s = importlib.util.spec_from_file_location('hl288', 'results/headline/run.py')
+_s = importlib.util.spec_from_file_location('hl288', 'results/292c-headline/run.py')
 hl = importlib.util.module_from_spec(_s)
 sys.modules['hl288'] = hl
 _s.loader.exec_module(hl)
@@ -72,7 +72,7 @@ def one(label, rs, sit, P):
         raise RuntimeError('the run did not build the study hook with the control')
     r, f = raw.r, raw.r['fund']
     gdp = np.asarray(r['gdp'], float)
-    Lf, Df = np.asarray(f['L'], float), np.asarray(f['D'], float)                                         # 382c's runway, as results/headline/run.py: L at the start of the year over the structural gap, lowest from year 50
+    Lf, Df = np.asarray(f['L'], float), np.asarray(f['D'], float)                                         # 382c's runway, as results/292c-headline/run.py: L at the start of the year over the structural gap, lowest from year 50
     gap = Df - (np.asarray(f['repl_paid'], float) - np.asarray(f['dL_repl'], float))
     with np.errstate(divide='ignore', invalid='ignore'):
         rw = np.minimum(np.where(100.0 * gap / gdp > 1e-9, np.vstack([np.zeros((1, Lf.shape[1])), Lf[:-1]]) / np.maximum(gap, 1e-300), 999.0), 999.0)

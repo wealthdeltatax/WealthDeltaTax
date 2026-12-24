@@ -1,8 +1,8 @@
 """260c: how long until all nine taxes are replaced, and how high must the schedule be to go faster. ANALYSIS ONLY: nothing under `model/` changes.
-Reuses the 251c/255c harness (`results/headline-cases/run.py` imported: the 247c override and its household setup; `results/headline-corrected/corr.py`: the 254c corrected reinvestment) and the 246c wiring of the replacement rule
+Reuses the 251c/255c harness (`results/251c-headline-cases/run.py` imported: the 247c override and its household setup; `results/255c-headline-corrected/corr.py`: the 254c corrected reinvestment) and the 246c wiring of the replacement rule
 (`R.core_run(replace(ctx, fund=fs.setting('waterfall', sw.TAXES, rows)), th, spec, gr, gd, full=True)` with rows I-D8o x, I-D8p m). The schedule (`spec`: tau_0, tau_m, k_ln, ratio) is a free argument of `core_run`, so the sweep needs no model change.
 Household arm, `median_mid`, n 3, p 0.75, o 20 bp, E0, tau_m 0.9, k_ln 1. Growth cases (g): 0 none; 1 and 2 net financial and pension at 1.1% and 2.1% (the corrected total share s of 254c and 255c); 3 and 4 all four classes at 1.1% and 2.1% (237c/252c);
-the parameters are read from `results/headline-corrected/solve.json` (solved at the 217c schedule: the realised growth of every point is recorded, a stronger schedule lowers it a little).
+the parameters are read from `results/255c-headline-corrected/solve.json` (solved at the 217c schedule: the realised growth of every point is recorded, a stronger schedule lowers it a little).
 Stages (--stage, default all):
   A  the 217c schedule (tau_0 0.04, ratio 0.5), x of 2, 3, 5, 10 by m of 0.1, 0.2, 0.5, 1.0, five growth cases, --paths (1,000), three seeds. T(six), T(nine) at 0.5, 0.9, 1.0, the never-share, the mean over the paths that reach, realised M2 and M2b by decade.
   B  the relaxed-schedule sweep: tau_0 in 0.04, 0.06, 0.08, 0.10 by ratio in 0.15, 0.25, 0.5, 1.0 (0.1 is not buildable, see --ratios), the same x, m and growth cases, --sweep-paths (200), seed 1: the same measures and M2, M2b and the median payer's burden at the short window.
@@ -36,8 +36,8 @@ def _load(name, path):
     return m
 
 
-H = _load('hc', 'results/headline-cases/run.py')
-C = _load('corr', 'results/headline-corrected/corr.py')
+H = _load('hc', 'results/251c-headline-cases/run.py')
+C = _load('corr', 'results/255c-headline-corrected/corr.py')
 sys.argv = _argv
 import numpy as np
 from model_v3.core import base as bs
@@ -51,7 +51,7 @@ R, fs, replace = RV.R, RV.fs, RV.replace
 SEEDS = H.SEEDS
 CLS4 = ('property', 'net_financial', 'physical', 'pension')
 LABEL = {0: 'no extra gain', 1: 'net financial and pension, 1.1%', 2: 'net financial and pension, 2.1%', 3: 'all four classes, 1.1%', 4: 'all four classes, 2.1%'}
-SOLVE = {int(k): v for k, v in json.load(open('results/headline-corrected/solve.json')).items()}
+SOLVE = {int(k): v for k, v in json.load(open('results/255c-headline-corrected/solve.json')).items()}
 TARGETS = (('six', 20), ('all', 50), ('all', 75), ('all', 100))       # T(group, 1.0) at most this many years
 SPEC0 = dict(tau_0=0.04, tau_m=0.9, k_ln=1.0, ratio=0.5)
 TAU0 = [float(v) for v in A.tau0.split(',')]

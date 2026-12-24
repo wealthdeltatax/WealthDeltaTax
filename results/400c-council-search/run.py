@@ -1,4 +1,4 @@
-"""400c: search of the council rule parameters (results/400c-council-search/). READ-ONLY on the model: every cell is 288c's own `cell()` and `run_cell()` (results/headline/run.py) with 385c's `path_features` as the reader, the schedule
+"""400c: search of the council rule parameters (results/400c-council-search/). READ-ONLY on the model: every cell is 288c's own `cell()` and `run_cell()` (results/292c-headline/run.py) with 385c's `path_features` as the reader, the schedule
 levers set the way 397c sets them (results/schedule-authority/run.py, imported), the proactive council put on the study hook the way 364c does, and the fund cap release of 391c. Design, cost and guard: results/400c-council-search/design.md.
 No rule is chosen: every row is a scenario.
 
@@ -363,7 +363,7 @@ def identity():
     # committed numbers beside, not a pass or fail: both runs are older than 389c's pack rebase, so a difference is expected there and only there
     if not SMOKE:
         p = committed('results/proactive-council/cells_grid.csv', sit='a', x='10', levy='N1', setting='base_lag1')
-        f = committed('results/fund-cap-council/data/cells_a_x10.csv', control='proactive', cap_x_gdp='5')
+        f = committed('results/391c-fund-cap-council/data/cells_a_x10.csv', control='proactive', cap_x_gdp='5')
         beside['committed_364c'] = dict(breach_pct=p['fail_pct'], L100_pct_gdp_median=p['L100_p50'], six_median=p['six_p50'])
         beside['committed_391c_cap5'] = dict(breach_pct=f['ever_breach_pct'], L100_pct_gdp_median=f['L_y100_p50'])
         print('committed', json.dumps({k: v for k, v in beside.items() if k.startswith('committed')}, sort_keys=True), flush=True)

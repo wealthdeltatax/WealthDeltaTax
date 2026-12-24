@@ -15,7 +15,7 @@ Commands: `python -I model/studies/f1-household/f1_household.py f1 --points medi
 - **F1, constant path (4.74%).** With 10 phases the relief first falls below M1d at year 63, 63 and 61 on the three schedules shown (`tm50_k1_r050`, `tm70_k1_r050`, `tm90_k1_r050`), outside the short window; 140c, with 6 phases, had year 13 in every row. P3 to the end of the short window is **0.00** (140c: 0.29 to 6.90 over its rows, 2.0 at the median point), so F1 at tolerance 0 passes on the constant path.
 - **CK1 (fixed sinusoidal path).** At amplitude 0 the short-window P3 is 0.00 on both schedules read; 140c had 2.03 (`tm50`) and 1.84 (`tm70`). The largest amplitude with P3 zero on every smaller one is now 5 on `tm50_k1_r050` (140c: 6) and 6 on `tm70_k1_r050` (140c: none, it failed at amplitude 0). So the constant-path failure is gone and the schedule that failed at zero amplitude now holds to 6.
 - **What remains.** M1a still spikes in single years of the constant-path trace (7.32 at year 30 and 6.14 at year 100 on `tm90_k1_r050`, about 1.0 in years 10, 20 and 50): a cycle exists, but not the 5-year one and it no longer breaks F1. I did not trace it.
-- **The reproduction check** (`f1_household.py check`) could not run: it reads `results/household-arm-run/grid_results.csv`, which is not in the repo. The 12-digit reproduction of 124c therefore stays unchecked.
+- **The reproduction check** (`f1_household.py check`) could not run: it reads `results/124c-household-arm-run/grid_results.csv`, which is not in the repo. The 12-digit reproduction of 124c therefore stays unchecked.
 - **Status:** drop the entry as written; the spikes are a note, not a brief.
 
 ## 2. Account residual and I1 under `gdp_paths` with market paths

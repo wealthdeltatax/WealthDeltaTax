@@ -2,7 +2,7 @@
 The count is `switches.N_PHASE`, read by `phase_kw` on every run; the driver sets it for a cell and restores it (the 10 of the household arm is run 10's base: the 10-phase cell is run 10's C-arm row to the digit).
 Cells: situations a, b x pace x 10, 30 (run 10's grid) x seeds 20261118, 20261125, 20261201 x phases 6, 10, 15, 30: 48 runs of run 10's arm C (proactive council lag 1, lien on, net), 1,000 paths, 300 years, through run 10's own `run_job`.
 Added per run: the year's receipts and refunds as the run holds them (M1a, M1b, refunds, heir tax, the death settlement, % GDP: medians and means over paths; years 1 to 100 in series.csv) and their year-to-year swing (the 149c measure).
-Block: the majority block at the 8% receipts target on 434c's driver (`results/ldw-household/run.py`), with its PHASES set to the count: shapes council_logistic (cap 1.0) and proportional, a and b, 200 paths, three seeds.
+Block: the majority block at the 8% receipts target on 434c's driver (`results/434c-ldw-household/run.py`), with its PHASES set to the count: shapes council_logistic (cap 1.0) and proportional, a and b, 200 paths, three seeds.
   --part 0: the 30-phase runs (7.5 GB a run: one worker); --part 1: 6 and 10 phases; --part 2: 15 phases (two workers); --block: the block; --merge DIR; --list; --smoke (50 paths, 60 years)
   NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/140c-death-phases/run.py --part 1 --workers 4 --out out    (from the repo root)"""
 import sys, os, csv, json, glob, time, argparse, resource, importlib.util, multiprocessing as mp
@@ -123,7 +123,7 @@ def block_run(n):
     sys.path.insert(0, 'model')
     load()
     sw.N_PHASE = n
-    s = importlib.util.spec_from_file_location(f'ldw{n}', 'results/ldw-household/run.py')
+    s = importlib.util.spec_from_file_location(f'ldw{n}', 'results/434c-ldw-household/run.py')
     L = importlib.util.module_from_spec(s)
     old, sys.argv = sys.argv, ['x']
     try:

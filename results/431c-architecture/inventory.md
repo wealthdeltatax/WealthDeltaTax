@@ -3,7 +3,7 @@
 Code agent, 2026-12-16, main `38fcf6d`. No model file changed. Stage S2 waits for approval.
 
 ## Early check: passed
-426c S1's unreactive council, x 10, levy N1, seed 20261118, 1,000 paths, 105 years, run locally with `results/fund-size-rule/run.py`'s `cell`, no fund cap, every new lever off.
+426c S1's unreactive council, x 10, levy N1, seed 20261118, 1,000 paths, 105 years, run locally with `results/426c-fund-size-rule/run.py`'s `cell`, no fund cap, every new lever off.
 
 | year 100, % of GDP | P50 | mean | P90 | 426c S1 P50 |
 |---|---|---|---|---|
@@ -14,7 +14,7 @@ Code agent, 2026-12-16, main `38fcf6d`. No model file changed. Stage S2 waits fo
 | Piece | Where | What it does today |
 |---|---|---|
 | Refund order | `core/waterfall.py`, step 1 | Refunds are paid gross and first: S, then L. Unpaid is carried, a fund failure. |
-| Treasury backstop | lever `promise_regime: backstop`, `promise_ceiling` (339c) | Government pays what S and L cannot. **On, unlimited, in the headline cell** (`results/headline/run.py` `BACKSTOP`), so in run 9 and 426c too. |
+| Treasury backstop | lever `promise_regime: backstop`, `promise_ceiling` (339c) | Government pays what S and L cannot. **On, unlimited, in the headline cell** (`results/292c-headline/run.py` `BACKSTOP`), so in run 9 and 426c too. |
 | Its repayment | same, after step 6 | 100% of surplus above S* + L*, without interest. |
 | Government's claim | fund records `gov_draw`, `gov_debt`, `gov_repaid` | Refunds only. Peak = max of `gov_debt`; unrepaid = `gov_debt` at the horizon. |
 | A second government flow | `fund_cost: government`: `gov_grant`, `gov_claim` | Running cost; a transfer, never repaid. |
@@ -44,7 +44,7 @@ The gate is new in every arm. No existing test compares a commitment with receip
 - **Fund scale:** stock, return, costs, `repl_paid` recorded. "Why it grew" uses the 383c flow identity. Fund against asset base: a driver ratio to 413c's bases (web reads, not register rows).
 
 ## Before S2: the gate may decide the result
-Arithmetic, not a model result. A fund that stays flat against GDP pays out at most (r - g) x assets. With r 4.74% (register mean), g 1.57%, and year 1 to 10 take of 4.2% of GDP in (a) (`results/funding-decomposition/report.md`):
+Arithmetic, not a model result. A fund that stays flat against GDP pays out at most (r - g) x assets. With r 4.74% (register mean), g 1.57%, and year 1 to 10 take of 4.2% of GDP in (a) (`results/398c-funding-decomposition/report.md`):
 
 - the six (7.7% of GDP) need a fund of about 1.1 x GDP;
 - the nine (30.96%) need about 8.4 x GDP, and about 11 x at r 4%.

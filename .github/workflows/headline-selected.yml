@@ -1,5 +1,5 @@
 # 342c S2: the second point of the headline run, with the author's selected effects (the mirror-image bracket, rulings of 2026-12-12): the 4 point cells (situations a and b, 10,000 paths, 300 years, chunks of 1,000) of each sheet, with the sheet's effects, beside the grounded zero-effects point of run 8. Dispatch only; a push starts nothing.
-# Each run reads results/headline/selected_<sheet>.json (made by project/tools/check_selected_effects.py --emit from model-specs/selected-effects-<sheet>.md) and writes <tree>/point.json, selected_head.json and selected_vs_grounded.csv. It never replaces the zero-effects reference.
+# Each run reads results/292c-headline/selected_<sheet>.json (made by project/tools/check_selected_effects.py --emit from model-specs/selected-effects-<sheet>.md) and writes <tree>/point.json, selected_head.json and selected_vs_grounded.csv. It never replaces the zero-effects reference.
 name: 342c selected-effects points
 run-name: 342c ${{ inputs.by || 'code' }} selected points (${{ inputs.sheets || 'up,adverse' }})
 on:
@@ -31,7 +31,7 @@ jobs:
     with:
       brief: 342c
       role: ${{ inputs.by || 'code' }}
-      driver: results/headline/run.py --mode full --confirm-full 288c --chunk 1000 --workers -1 --selected results/headline/selected_${{ matrix.sheet }}.json --tree selected_${{ matrix.sheet }} --grounded results/181c-final-run/2026-12-11-run8/headline.json --grounded-axes results/382c-failure-archetypes/tables --out out
+      driver: results/292c-headline/run.py --mode full --confirm-full 288c --chunk 1000 --workers -1 --selected results/292c-headline/selected_${{ matrix.sheet }}.json --tree selected_${{ matrix.sheet }} --grounded results/181c-final-run/2026-12-11-run8/headline.json --grounded-axes results/382c-failure-archetypes/tables --out out
       out_dir: out
       artifact: headline-selected-${{ matrix.sheet }}
       timeout: 200

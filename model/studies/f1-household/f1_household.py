@@ -136,7 +136,7 @@ def run_check(a):
     ok = True
 
     def stored(fname, oid, hz, line):
-        for r in csv.DictReader(open(ROOT / 'results' / 'household-arm-run' / fname)):
+        for r in csv.DictReader(open(ROOT / 'results' / '124c-household-arm-run' / fname)):
             if r['grid'] == 'median_mid' and r['id'] == oid and r['horizon'] == hz and r['line'] == line:
                 return float(r['a'])
         raise KeyError((fname, oid, hz, line))

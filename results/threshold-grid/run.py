@@ -1,4 +1,4 @@
-"""385c S2: the joint grid of coverage pace (the threshold path) and replacement pace (x) on 288c's settings. READ-ONLY on the model: every cell is 288c's own `cell()` and `run_cell()` (results/headline/run.py, imported, not changed) with
+"""385c S2: the joint grid of coverage pace (the threshold path) and replacement pace (x) on 288c's settings. READ-ONLY on the model: every cell is 288c's own `cell()` and `run_cell()` (results/292c-headline/run.py, imported, not changed) with
 the end threshold, the threshold path and (block D) the levy moved; the guru's approval of the grid is in project/briefs/open/385c-*.md ("Guru approval of the grid", 2026-12-12) and the grid is results/threshold-grid/grid.md.
 
 Blocks (a unit = one cell, run in one process; a grid cell pools SEEDS paths of 1,000 on three seeds, a point case 10,000 paths of 1,000 on seed 20261118):
@@ -26,7 +26,7 @@ if ARGS.workers < 0:
 sys.path.insert(0, 'model')
 _argv = sys.argv
 sys.argv = ['x', '--mode', 'full', '--confirm-full', '288c', '--workers', '1', '--chunk', '1000', '--out', '/tmp/_hr_unused']          # 288c's driver parses its own arguments at import; its main() sits under __main__ and does not run
-_s = importlib.util.spec_from_file_location('hr', 'results/headline/run.py')
+_s = importlib.util.spec_from_file_location('hr', 'results/292c-headline/run.py')
 hr = importlib.util.module_from_spec(_s)
 sys.modules['hr'] = hr
 _s.loader.exec_module(hr)

@@ -1,4 +1,4 @@
-# 340c: how the fund's targets are sized and why L* grows (results/fund-targets/). A study run: starts by dispatch or a [run] commit.
+# 340c: how the fund's targets are sized and why L* grows (results/340c-fund-targets/). A study run: starts by dispatch or a [run] commit.
 # A push runs the two situations in parallel; a dispatch takes one. A head commit with [smoke] (and not [run]) runs them at smoke size (20 paths, one seed, 100 years): a check of the driver, not the study.
 name: 340c fund-targets study
 run-name: 340c ${{ inputs.by || 'code' }} fund-targets ${{ inputs.stage || 'a and b' }}
@@ -23,8 +23,8 @@ jobs:
     with:
       brief: 340c
       role: ${{ inputs.by || 'code' }}
-      driver: results/fund-targets/run.py --workers {nproc} --stage ${{ matrix.stage }} ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
-      tables: results/fund-targets/tables.py out
+      driver: results/340c-fund-targets/run.py --workers {nproc} --stage ${{ matrix.stage }} ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
+      tables: results/340c-fund-targets/tables.py out
       out_dir: out
       artifact: ${{ format('fund-targets-{0}-{1}', matrix.stage, github.run_id) }}
       print: ${{ format('tables_{0}.md meta.json', matrix.stage) }}

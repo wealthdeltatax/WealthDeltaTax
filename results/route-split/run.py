@@ -7,7 +7,7 @@ The mix is patched into the base here (V0 by route = wealth x share; in the hous
   block    434c's household-arm block at ONE target (G3): receipts 8% of GDP, council-logistic shape, cap 1.0, wealth and income independent; the peak receipts beside it. 200 paths a seed as 434c, unreactive council.
 Mixes: (f, sC, sD) = (fungible share of non-pension wealth, share of it self-declared, share of the rest self-declared); A = f(1-sC), B = (1-f)(1-sD), C = f sC, D = (1-f) sD.
   python -I results/route-split/run.py --plan [--x70]                                  print the cells and the estimated wall time; run nothing
-  python -I results/route-split/run.py --check [--smoke]                              the register-mix honest cell against the stored base (results/fund-rules/runs.csv, setting `uncapped`)
+  python -I results/route-split/run.py --check [--smoke]                              the register-mix honest cell against the stored base (results/436c-fund-rules/runs.csv, setting `uncapped`)
   python -I results/route-split/run.py --kind honest|zone|block --part 0 --parts 4 --workers N --out DIR [--smoke] [--x70]
   python -I results/route-split/run.py --merge FOLDER --out DIR                       (FOLDER holds the part folders; writes honest.csv zone.csv block.csv meta.json)"""
 import argparse
@@ -131,7 +131,7 @@ def honest_load():
     """436c's driver (the base cell), its argparse run on defaults; the paths and years of this run set before its `load`."""
     global FR
     if FR is None:
-        FR = load_module('fr436', 'results/fund-rules/run.py')
+        FR = load_module('fr436', 'results/436c-fund-rules/run.py')
         FR.PATHS, FR.H = (50, 120) if ARGS.smoke else (1000, 300)
         FR.load()
         run_built = FR.CS.run_built
@@ -211,7 +211,7 @@ BL = {}
 
 def block_load():
     if not BL:
-        m = load_module('ldw434', 'results/ldw-household/run.py')
+        m = load_module('ldw434', 'results/434c-ldw-household/run.py')
         m.PATHS = 20 if ARGS.smoke else 200
         m.load()
         patch_mix()
@@ -255,7 +255,7 @@ def check():
     """The register-mix honest cell against the stored base, to the digit (every measured field both rows hold)."""
     sit, x, seed = 'a', 34, SEEDS[0]
     row = honest_cell(('register', sit, x, seed))
-    ref = next(r for r in csv.DictReader(open('results/fund-rules/runs.csv', newline='')) if (r['setting'], r['situation'], int(r['x']), float(r['R']), int(r['seed'])) == ('uncapped', sit, x, BASE_RET, seed))
+    ref = next(r for r in csv.DictReader(open('results/436c-fund-rules/runs.csv', newline='')) if (r['setting'], r['situation'], int(r['x']), float(r['R']), int(r['seed'])) == ('uncapped', sit, x, BASE_RET, seed))
     skip = {'wall_s', 'rss_mb', 'paths', 'mix', 'setting', 'situation', 'x', 'R', 'seed', 'wdt_1_30', 'wdt_31_100', 'wdt_101_300'}
     bad = [(k, row[k], ref[k]) for k in ref if k not in skip and k in row and str(row[k]) != ref[k] and not _same(row[k], ref[k])]
     n = sum(1 for k in ref if k not in skip and k in row)

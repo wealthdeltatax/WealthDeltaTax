@@ -79,7 +79,7 @@ for sit in ('a', 'b'):
             es = rs[0]['cell']
             tag = ' (at max)' if es.get('at_max') else ''
             L.append(f"| {sit} | {lv} | {es.get('e_star', e):g}{tag} | {pkg}: {part} " + '| ' + ' | '.join(stats(rs)) + ' |')
-NO_AXES = "**Failure axes: no axes in this study.** It kept the per-path flags of failure (a political-failure or fund-failure year at 1e-9 of GDP), not each path's maximum gap, years in breach or lowest runway, so the three axes of 382c (severity, persistence, lowest runway from year 50) cannot be printed from its data; the headline run's pages carry them (`results/headline/`). The failure columns below are numerical diagnostics, not material verdicts, and are never a fallback for the axes; \"never\" means not by the horizon."
+NO_AXES = "**Failure axes: no axes in this study.** It kept the per-path flags of failure (a political-failure or fund-failure year at 1e-9 of GDP), not each path's maximum gap, years in breach or lowest runway, so the three axes of 382c (severity, persistence, lowest runway from year 50) cannot be printed from its data; the headline run's pages carry them (`results/292c-headline/`). The failure columns below are numerical diagnostics, not material verdicts, and are never a fallback for the axes; \"never\" means not by the horizon."
 L.insert(1, '')
 L.insert(2, NO_AXES)
 open(f'{d}/tables.md', 'w').write('\n'.join(L) + '\n')

@@ -28,7 +28,7 @@ The parts sum to both totals: R to F is -0.4875 against the observed -0.49 (left
 - **Not checked by a run.** The 5.65 is the stored fund-targets and fund-size figure. I did not re-measure it; a probe (W[0], gdp[0], the lines' wealth before and after the loss) would confirm the chain in seconds on Actions. It is not needed unless the author doubts the chain.
 
 ## Proposed, not made
-1. Say "the base after the launch loss" wherever the run's 5.65 is called household wealth (`results/fund-size/report.md`, `results/fund-targets/report.md`, any page that divides L by it).
+1. Say "the base after the launch loss" wherever the run's 5.65 is called household wealth (`results/383c-fund-size/report.md`, `results/340c-fund-targets/report.md`, any page that divides L by it).
 2. The author decides whether the launch loss belongs in the denominator of "L against household wealth".
 
 Run `python -I results/wealth-reconcile/reconcile.py` from the repo root to reproduce both csv files.

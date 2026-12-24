@@ -62,7 +62,7 @@ The bloc and the payer share are read at year 30 (median over paths). The consta
 
 # Part 2: the fund check under the tranche levy (350c cells, N 1 and 2)
 
-Cells: "base (A2 s 3)", "A2 s 6 alone" (cap flag off), "A2 s 6 cap flag on", the three cells of `results/fund-middle-path/run.py --cells rank`, tranche N 1 and N 2, x 5, 10, 20, 30, both situations, `pace_carry` on, 200 paths x seeds 20261118 to 20261120 pooled, 300 years, `promise_regime` backstop unlimited (run 48660088684). N 3 is 350c's (`results/fund-middle-path/report.md`). Columns are 350c's (S short, L over GDP at years 25, 100 and the last, borrowing, political failure); `fund_check_tranche.csv` holds all 48 rows.
+Cells: "base (A2 s 3)", "A2 s 6 alone" (cap flag off), "A2 s 6 cap flag on", the three cells of `results/350c-fund-middle-path/run.py --cells rank`, tranche N 1 and N 2, x 5, 10, 20, 30, both situations, `pace_carry` on, 200 paths x seeds 20261118 to 20261120 pooled, 300 years, `promise_regime` backstop unlimited (run 48660088684). N 3 is 350c's (`results/350c-fund-middle-path/report.md`). Columns are 350c's (S short, L over GDP at years 25, 100 and the last, borrowing, political failure); `fund_check_tranche.csv` holds all 48 rows.
 
 | situation | N | x | cell | S short % py | borrowing % paths | peak % GDP med / worst | L % GDP y25 / y100 / last | six | nine | political % paths |
 |---|---|---|---|---|---:|---|---|---|---|---:|

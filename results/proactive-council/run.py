@@ -1,4 +1,4 @@
-"""364c S3: the proactive council beside the unreactive baseline, over 288c's grid. READ-ONLY on the model: 288c's own cell code (results/headline/run.py, imported, not changed) runs each cell once with the control off (the unreactive cell,
+"""364c S3: the proactive council beside the unreactive baseline, over 288c's grid. READ-ONLY on the model: 288c's own cell code (results/292c-headline/run.py, imported, not changed) runs each cell once with the control off (the unreactive cell,
 the same paths) and with the control on; the only change is the lever `council_control`, put in the replacement spec through `fund_switches.repl` and a subclass of the study council hook (`ProCouncil`) that makes the level scale the cap and
 reinstate retired taxes (core/replacement.py `_reinstate`; the model's own `Replacement.demand` is not the headline hook's). Design: results/proactive-council/design.md.
 
@@ -20,7 +20,7 @@ if ARGS.workers < 0:
 sys.path.insert(0, 'model')
 _argv = sys.argv
 sys.argv = ['x', '--mode', 'full', '--confirm-full', '288c', '--workers', '1', '--chunk', '1000', '--out', '/tmp/_hr_unused']
-_s = importlib.util.spec_from_file_location('hr', 'results/headline/run.py')
+_s = importlib.util.spec_from_file_location('hr', 'results/292c-headline/run.py')
 hr = importlib.util.module_from_spec(_s)
 sys.modules['hr'] = hr
 _s.loader.exec_module(hr)

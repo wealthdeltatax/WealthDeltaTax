@@ -6,7 +6,7 @@ run-name: 266c ${{ inputs.by || 'code' }} retirement-order study
 on:
   push:
     branches: ['brief/266-retirement-order']
-    paths: ['results/retirement-order/ro.py', 'results/retirement-order/tables.py', 'results/headline-corrected/corr.py', 'results/256c-council-stall/stall.py', 'results/253c-council-two/council_two.py']     # only a change of the driver, the shared module or the tables starts a run; the report, the brief and this file do not
+    paths: ['results/retirement-order/ro.py', 'results/retirement-order/tables.py', 'results/255c-headline-corrected/corr.py', 'results/256c-council-stall/stall.py', 'results/253c-council-two/council_two.py']     # only a change of the driver, the shared module or the tables starts a run; the report, the brief and this file do not
   workflow_dispatch:
     inputs:
       by:

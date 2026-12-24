@@ -22,7 +22,7 @@ All **provisional** (the guru decides which become settled; the chunking reprodu
 9. Payers: 53.5% (a) and 61.0% (b) of households at year 30.
 A statement that fails is not in this list; the failures are below.
 
-## The predictions (`results/headline/predictions.md`, written before the run was read): held or failed
+## The predictions (`results/292c-headline/predictions.md`, written before the run was read): held or failed
 | # | Verdict | Number |
 |---|---|---|
 | P1 | held | (a) 16.51% (band 14.5 to 18.5); (b) 1.22% (inside 0.3 to 1.3, **outside the stated interval 0.5 to 0.9**: a near miss) |

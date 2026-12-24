@@ -1,5 +1,5 @@
 """412c: what the council's temporary top-up of tau_h (and tau_f) after a shortfall does (model-specs/corporate-levy.md, Top-up).
-READ-ONLY on the model: every cell is 288c's `cell()` and `run_cell()` (results/headline/run.py: household arm, 268c council, x 10, end threshold GBP 150,000, situations a and b), imported as 411c does, with the levy's holder rows,
+READ-ONLY on the model: every cell is 288c's `cell()` and `run_cell()` (results/292c-headline/run.py: household arm, 268c council, x 10, end threshold GBP 150,000, situations a and b), imported as 411c does, with the levy's holder rows,
 `levy_phase` and the `levy_top_up` dict set per cell. NO setting is chosen. One-at-a-time sweeps round the default (step 0.22, ceiling 0.9, trigger 0, dwell 1, tau_f false) on holder settings central and attr0, phase with_retirement (and fixed at the default).
 Per cell: breach and severity as 411c, borrowing (gov_draw, % of GDP, summed over the horizon), the top-up's receipt, the share of years topped up, and `arr_<id>.npz` (shortfall and receipt, years x paths) for the paired reading in tables.py.
 Actions only (but --smoke: 4 cells, 20 paths, 150 years): NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/levy-top-up/run.py --workers N --out out [--smoke]"""
@@ -14,7 +14,7 @@ ARGS = ap.parse_args()
 sys.path.insert(0, 'model')
 _argv = sys.argv
 sys.argv = ['x', '--mode', 'full', '--confirm-full', '288c', '--workers', '1', '--out', '/tmp/_hr_unused']          # 288c's driver parses its own arguments at import; its main() does not run
-_s = importlib.util.spec_from_file_location('hr', 'results/headline/run.py')
+_s = importlib.util.spec_from_file_location('hr', 'results/292c-headline/run.py')
 hr = importlib.util.module_from_spec(_s)
 sys.modules['hr'] = hr
 _s.loader.exec_module(hr)

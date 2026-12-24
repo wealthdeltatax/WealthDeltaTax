@@ -24,7 +24,7 @@ Nothing in this file was run. Every number is from `results/428c-declaration-tho
 | Nine's completion year | Barely | a 228 to 230, b 192 to 195 (200 paths, one seed: not settled) |
 | Fund at year 100 | Not read yet | in the sweep's columns, not tabulated |
 | Breach (borrowing), unpaid | Not read yet | in the sweep's columns, not tabulated |
-| Block (434c, the LDW block) | Unknown | 434c says its results are provisional until the mix is calibrated; the household-arm driver `results/ldw-household/run.py` reads the base |
+| Block (434c, the LDW block) | Unknown | 434c says its results are provisional until the mix is calibrated; the household-arm driver `results/434c-ldw-household/run.py` reads the base |
 | Tolerant zone (428c) | Yes: it needs the declaration lever on each mix | 428c's zone is for the UK "business" mix only |
 
 ## 3. Mixes to run
@@ -53,7 +53,7 @@ f = fungible share (A + C) of non-pension wealth; sC, sD = share of the fungible
 
 1. **Council setting.** The brief says "council at its current setting". 428c's sweep and the 428c study used the **unreactive** council, and 434c's block is computed there. The proactive council (lag 1) ends the breach (run 9). Which is the base: unreactive, or lag 1? I plan on the base 427c verified for run 10, unless told otherwise.
 2. **x 34.** The headline points elsewhere are x 10 and x 40 (428c S4). I take x 34 as the brief says, and I need to know it is on the base grid and not a typo for 30 or 40.
-3. **The block.** Is "the block" 434c's household-arm LDW block (`results/ldw-household`), which is parked? If so, S2 must call its driver, and its definition then sets the work.
+3. **The block.** Is "the block" 434c's household-arm LDW block (`results/434c-ldw-household`), which is parked? If so, S2 must call its driver, and its definition then sets the work.
 4. **Tolerant zone on each mix.** Add the declaration lever to the four UK mixes and the register (about 300 more cell-seeds), or give the zone for the UK business mix only as 428c did? The brief lists the zone as a headline, so I plan the first.
 5. **Fund size and breach.** Both are headlines or inputs? The brief names "the fund" and "the breach" in S1; I will report both beside the four headlines unless told otherwise.
 

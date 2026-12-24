@@ -1,6 +1,6 @@
 # 389c S2: the grid on the rebased pack, against run 8
 
-By `code`, 2026-12-13. Branch `code/389-s2`. The study is run 8's headline run (`results/headline/run.py`, brief 288c, workflow `headline.yml`) on the pack rebased in S1 (PR 178). **Run 8's records are untouched** (`results/181c-final-run/2026-12-11-run8/`); the new run's files are in `run/` here; `compare.py` made the table below from the two `headline.json` files.
+By `code`, 2026-12-13. Branch `code/389-s2`. The study is run 8's headline run (`results/292c-headline/run.py`, brief 288c, workflow `headline.yml`) on the pack rebased in S1 (PR 178). **Run 8's records are untouched** (`results/181c-final-run/2026-12-11-run8/`); the new run's files are in `run/` here; `compare.py` made the table below from the two `headline.json` files.
 
 ## Runs
 - Part 0 as a checkpoint: run 49089376567 (green, 7,113 s). It holds both reference cases (x 10, N1, situations a and b) and read as below before the rest was started.

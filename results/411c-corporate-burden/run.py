@@ -1,5 +1,5 @@
 """411c S2 and S3: what the corporate levy costs a company once corporation tax and business rates are retired, and an assumed productivity effect on top (model-specs/corporate-levy.md, Coupled to retirement).
-READ-ONLY on the model: every cell is 288c's `cell()` and `run_cell()` (results/headline/run.py: household arm, 268c council, x 10, end threshold GBP 150,000, situations a and b), imported as 385c does, with the levy's
+READ-ONLY on the model: every cell is 288c's `cell()` and `run_cell()` (results/292c-headline/run.py: household arm, 268c council, x 10, end threshold GBP 150,000, situations a and b), imported as 385c does, with the levy's
 holder rows, `levy_phase` with_retirement and the 311c effect levers set per cell. NO setting is chosen; every effect size is ASSUMED.
 Cells: `burden` holder settings x phase {with_retirement, fixed}; `effects` productivity size x capital share (and one with asset pass 1); `nocorp` the counterfactual in which the fund never has to raise corporation
 tax and business rates (their receipts set to 1e-9 % of GDP; the levy's scale then reaches 1 as soon as replacement starts, so only native100, where the net levy is nil, is free of that).
@@ -16,7 +16,7 @@ ARGS = ap.parse_args()
 sys.path.insert(0, 'model')
 _argv = sys.argv
 sys.argv = ['x', '--mode', 'full', '--confirm-full', '288c', '--workers', '1', '--out', '/tmp/_hr_unused']          # 288c's driver parses its own arguments at import; its main() does not run
-_s = importlib.util.spec_from_file_location('hr', 'results/headline/run.py')
+_s = importlib.util.spec_from_file_location('hr', 'results/292c-headline/run.py')
 hr = importlib.util.module_from_spec(_s)
 sys.modules['hr'] = hr
 _s.loader.exec_module(hr)

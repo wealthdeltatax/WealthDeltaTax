@@ -1,4 +1,4 @@
-"""428c S2: final wealth and government receipts against the declaration ratio alpha, on the headline point cell (results/headline/run.py: household arm, unreactive council, x 10, N1, 300 years). ANALYSIS ONLY.
+"""428c S2: final wealth and government receipts against the declaration ratio alpha, on the headline point cell (results/292c-headline/run.py: household arm, unreactive council, x 10, N1, 300 years). ANALYSIS ONLY.
   python -I results/428c-declaration-thorough/measure.py [--paths 200] [--workers 2] [--only grid,mix,persist,haircut]      (from the repo root; NPY_DISABLE_CPU_FEATURES=X86_V4)
 Writes measure.csv: one row per (set, situation, mix, alpha, opening, persist, haircut). report.py turns it into measure.md.
 FINAL WEALTH is each line's wealth at its first death after the model's settlement (two dies at years 3 to 30, ten phases), per adult; the CURRENT SYSTEM is the same account and paths with a zero WDT rate, then inheritance
@@ -22,7 +22,7 @@ ap.add_argument('--only', default='grid,mix,persist,haircut')
 ARGS = ap.parse_args()
 sys.path.insert(0, 'model')
 sys.argv = ['x', '--workers', '1', '--mode', 'full', '--confirm-full', '392c', '--suite', 'run9']      # the headline driver reads its settings at import; nothing runs (its stages are under __main__)
-_s = importlib.util.spec_from_file_location('headline', 'results/headline/run.py')
+_s = importlib.util.spec_from_file_location('headline', 'results/292c-headline/run.py')
 H = importlib.util.module_from_spec(_s)
 sys.modules['headline'] = H
 _s.loader.exec_module(H)

@@ -1,6 +1,6 @@
 # 428c rough sweep: route mix (A, B, C, D) against declaration
 
-ROUGH. 200 paths, one seed (20261118), 300 years, the headline point cell of `results/headline/run.py` (household arm, **unreactive** council, x 10, N1). Driver `sweep.py`; every number in `sweep_a.csv` and `sweep_b.csv`. Not a result for a paper.
+ROUGH. 200 paths, one seed (20261118), 300 years, the headline point cell of `results/292c-headline/run.py` (household arm, **unreactive** council, x 10, N1). Driver `sweep.py`; every number in `sweep_a.csv` and `sweep_b.csv`. Not a result for a paper.
 
 ## What is anchored and what is not
 

@@ -6,7 +6,7 @@ run-name: 255c ${{ inputs.by || 'code' }} council-corrected study
 on:
   push:
     branches: ['brief/255-corrected-headline-council']
-    paths: ['results/255c-council-corrected/council.py', 'results/255c-council-corrected/tables.py', 'results/headline-corrected/corr.py']     # only a change of the driver, the shared module or the tables starts a run; the report, the brief and this file do not
+    paths: ['results/255c-council-corrected/council.py', 'results/255c-council-corrected/tables.py', 'results/255c-headline-corrected/corr.py']     # only a change of the driver, the shared module or the tables starts a run; the report, the brief and this file do not
   workflow_dispatch:
     inputs:
       by:

@@ -1,4 +1,4 @@
-"""399c S3: the multi-instrument proactive council (pace, threshold, rate multiplier) beside the unreactive, pace-only (364c) and threshold (386c) cells, on 385c's reference cells. READ-ONLY on the model: 288c's cell code (results/headline/run.py) and 385c's feature and row code
+"""399c S3: the multi-instrument proactive council (pace, threshold, rate multiplier) beside the unreactive, pace-only (364c) and threshold (386c) cells, on 385c's reference cells. READ-ONLY on the model: 288c's cell code (results/292c-headline/run.py) and 385c's feature and row code
 (results/threshold-grid/run.py) are imported, not changed; the levers are `threshold_path` path `controlled` (core/threshold.py) and `council_control` (364c) through the study hook with the pace control (the same `with_control` as results/proactive-council/run.py).
 Design: results/multi-instrument-council/design.md. NO setting is chosen: every cell is a scenario. The rate multiplier's range is a parameter: the default is the 249c cap (m_hi 'cap', m_lo 0.75, six steps); the variants run the ranges 397c's report bounds.
 
@@ -84,10 +84,10 @@ RULED = dict(RATE, m_lo=1.0)                                    # the guru's rul
 
 
 def scenarios():
-    """The ruled stage's labelled sensitivities, on the reference cells: the 256c stall scenarios A1 to A4 (`adv`) and the 342c selected-effects bracket (results/headline/selected_up.json and selected_adverse.json)."""
+    """The ruled stage's labelled sensitivities, on the reference cells: the 256c stall scenarios A1 to A4 (`adv`) and the 342c selected-effects bracket (results/292c-headline/selected_up.json and selected_adverse.json)."""
     out = [('none', {})] + [(a, dict(adv=a)) for a in ('A1', 'A2', 'A3', 'A4')]
     for k in ('up', 'adverse'):
-        out.append((f'selected_{k}', dict(eff=dict(json.load(open(f'results/headline/selected_{k}.json', encoding='utf-8'))['effects']))))
+        out.append((f'selected_{k}', dict(eff=dict(json.load(open(f'results/292c-headline/selected_{k}.json', encoding='utf-8'))['effects']))))
     return out
 
 

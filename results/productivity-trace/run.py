@@ -1,4 +1,4 @@
-"""419c: why an assumed productivity gain lowers the fund (brief 419c; model-specs/effects.md). READ-ONLY on the model: 288c's `cell()` and `run_cell()` (results/headline/run.py), imported as 411c does, in situation a with the
+"""419c: why an assumed productivity gain lowers the fund (brief 419c; model-specs/effects.md). READ-ONLY on the model: 288c's `cell()` and `run_cell()` (results/292c-headline/run.py), imported as 411c does, in situation a with the
 levy coupled to retirement (411c, holder settings central), productivity none against 10% (E3, capital share 0.4, asset pass 0.5, the 411c cells), and 10% with capital share 1 and asset pass 1 (the output gain shows fully in asset values); and the same none and 10% with the payment threshold held in pounds (`none_flat`, `p10_flat`: revenue.run_lines scales the threshold by the GDP index, a design property this pair tests, not a setting).
 Early check: the breach shares of the first two cells must be 22.7 and 25.7 (411c's), else the run stops. Per cell: the year-100 fund and its terms (decompose.py, exact), the ratios of each line, the stock-flow ratio, the breach flips.
 Actions only (but --smoke: 20 paths, 150 years): NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/productivity-trace/run.py --workers N --out out [--smoke]"""
@@ -12,7 +12,7 @@ ARGS = ap.parse_args()
 sys.path.insert(0, 'model')
 _argv = sys.argv
 sys.argv = ['x', '--mode', 'full', '--confirm-full', '288c', '--workers', '1', '--out', '/tmp/_hr_unused']          # 288c's driver parses its own arguments at import; its main() does not run
-_s = importlib.util.spec_from_file_location('hr', 'results/headline/run.py')
+_s = importlib.util.spec_from_file_location('hr', 'results/292c-headline/run.py')
 hr = importlib.util.module_from_spec(_s)
 sys.modules['hr'] = hr
 _s.loader.exec_module(hr)

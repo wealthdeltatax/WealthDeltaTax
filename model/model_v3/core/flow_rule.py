@@ -1,5 +1,5 @@
 """
-flow_rule.py -- the flow-limited fund rule (brief 396c, `results/flow-limited-fund/design.md`)
+flow_rule.py -- the flow-limited fund rule (brief 396c, `results/396c-flow-limited-fund/design.md`)
 ==============================================================================================
 Layer L1 (numpy only). A ceiling F_t on what the fund pays out of L toward the replaced taxes in a year: the replacement draw and the planned cut's draw (waterfall steps 5 and 7), never refunds,
 the short reserve's top-up, the running cost, or the stock cap's release (the author's ruling: the release is not charged to the flow room). Off by default: `flow_cap` 'off' gives None.

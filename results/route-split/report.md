@@ -1,6 +1,6 @@
 # 440c: the route split as a range. Final report
 
-Study run 50272352774 (brief 440c, driver commit 83966c86, rerun of 50267378004, whose merge step refused a row count; the parts' numbers are the same). Tables: `tables.md`; data `honest.csv`, `zone.csv`, `block.csv`. The register-mix cell reproduces the stored base (`results/fund-rules/runs.csv`, `uncapped`, a, x 34, seed 20261118): 162 fields compared, 0 differ (`check` job of the run). No default and no register row moved.
+Study run 50272352774 (brief 440c, driver commit 83966c86, rerun of 50267378004, whose merge step refused a row count; the parts' numbers are the same). Tables: `tables.md`; data `honest.csv`, `zone.csv`, `block.csv`. The register-mix cell reproduces the stored base (`results/436c-fund-rules/runs.csv`, `uncapped`, a, x 34, seed 20261118): 162 fields compared, 0 differ (`check` job of the run). No default and no register row moved.
 
 **Bases (G1).** Honest cells, fund, breach, the nine and tax by period: the proactive council at lag 1, pension-gain lien on, tranche levy N1, 1,000 paths a seed, three seeds. Tolerant zone: 428c's unreactive council, lien on, 999 paths. Block: 434c's household block, unreactive council, 200 paths, three seeds (as 434c).
 

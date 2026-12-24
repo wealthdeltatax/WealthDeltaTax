@@ -1,4 +1,4 @@
-# 434c: the majority block on the household arm (results/ldw-household/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run] or [dry], or by dispatch.
+# 434c: the majority block on the household arm (results/434c-ldw-household/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run] or [dry], or by dispatch.
 # [dry]: the driver's smallest case only (20 paths, one seed, a few cells). [run] (and dispatch): the dry case first, then the study if it passes. Read a finished run with .github/workflows/read.yml (291c) or the log.
 name: 434c ldw household
 run-name: 434c ${{ inputs.by || 'code' }} ldw household
@@ -18,7 +18,7 @@ jobs:
     with:
       brief: 434c
       role: ${{ inputs.by || 'code' }}
-      driver: results/ldw-household/run.py --workers {nproc} --out out --smoke
+      driver: results/434c-ldw-household/run.py --workers {nproc} --out out --smoke
       out_dir: out
       artifact: ldw-household-dry
       timeout: 30
@@ -29,7 +29,7 @@ jobs:
     with:
       brief: 434c
       role: ${{ inputs.by || 'code' }}
-      driver: results/ldw-household/run.py --workers {nproc} --out out
+      driver: results/434c-ldw-household/run.py --workers {nproc} --out out
       out_dir: out
       artifact: ldw-household-results
       timeout: 300

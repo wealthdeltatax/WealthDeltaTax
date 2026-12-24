@@ -1,5 +1,5 @@
 """266c: does the order of retirement matter for growth and for the boundary? ANALYSIS ONLY: nothing under `model/` changes.
-Imports the 256c driver (`results/256c-council-stall/stall.py`) and, through it, the 253c driver (the council hook, `core`, `measures`, `extra`) and the 254c wrapper (`results/headline-corrected/corr.py`). Corrected reinvestment (255c: s 68.64% for 1.1% a year, 98.17% for 2.1%),
+Imports the 256c driver (`results/256c-council-stall/stall.py`) and, through it, the 253c driver (the council hook, `core`, `measures`, `extra`) and the 254c wrapper (`results/255c-headline-corrected/corr.py`). Corrected reinvestment (255c: s 68.64% for 1.1% a year, 98.17% for 2.1%),
 household arm, `median_mid`, 217c schedule, n 3, p 0.75, o 20 bp, E0, seed 20261118, scenario none, 200 paths (1,000 for the extreme orders at the x nearest each boundary).
 What the model does today (read from `core/replacement.py`, not from the lever label): each eligible tax steps by m_k x of its own original receipts every year, all at once, the six first (m 1) and phase two (m 0.1 each) once the six are done. `levers.json` `retirement_order: ascending_by_receipts` is not read
 by any code: the 'smallest first, one tax at a time' rule is the M1e comparator and is not built in the replacement rule. So the variants here are:

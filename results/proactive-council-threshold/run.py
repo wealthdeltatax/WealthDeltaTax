@@ -1,4 +1,4 @@
-"""386c S3: the threshold as a second control for the proactive council, beside the unreactive and the pace-only cell, on 385c's reference cells. READ-ONLY on the model: 288c's cell code (results/headline/run.py) and 385c's feature and row code
+"""386c S3: the threshold as a second control for the proactive council, beside the unreactive and the pace-only cell, on 385c's reference cells. READ-ONLY on the model: 288c's cell code (results/292c-headline/run.py) and 385c's feature and row code
 (results/threshold-grid/run.py) are imported, not changed; the levers are `threshold_path` path `controlled` (core/threshold.py) and `council_control` (364c) through the study hook with the pace control (the same `with_control` as results/proactive-council/run.py).
 Design: results/proactive-council-threshold/design.md. NO setting is chosen: every cell is a scenario.
 

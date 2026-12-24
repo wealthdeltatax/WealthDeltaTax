@@ -1,5 +1,5 @@
 """362c S2, rerun by 366c: the measured sizes of ledger rows N10, N12, N15, N17, N19, N22, N31 (model-specs/assumptions-ledger.md). ANALYSIS ONLY: nothing under `model/` changes; a row is switched off from this driver where the model has an input for it.
-The setting is the headline's (results/headline/run.py, imported in its dry mode with the horizon and the numeric mode reset: 300 years; 366c: the council's own horizon `HM.cs.ARGS.horizon` is reset too and its context cache cleared, 362c reset only `HM.H`, so every cell ran 30-year paths; the grounded case: tranche levy N1, reference pace x 10, household arm, cohort lines, external anchor,
+The setting is the headline's (results/292c-headline/run.py, imported in its dry mode with the horizon and the numeric mode reset: 300 years; 366c: the council's own horizon `HM.cs.ARGS.horizon` is reset too and its context cache cleared, 362c reset only `HM.H`, so every cell ran 30-year paths; the grounded case: tranche levy N1, reference pace x 10, household arm, cohort lines, external anchor,
 fund A2 s 6, backstop promise, `incidence_scope: nine`, scenario none), both situations, 1,000 paths of seed 20261118. Variants per situation: default; N10 wealth scale off (I-D4a at its centre: factor 1); N10 payer loss off (I-D5a 0);
 N22 tail pension ceiling off (the cap argument of `arm.line_state` None). Measured as differences against the default: completion year of the six and the nine (median, never share), political failure share, borrowing (paths with a draw),
 payer share at year 30. N12 is not switchable (bookkeeping the identity needs): the default run's counters are its size. N15, N19 and N31 have no input and no counter: the closest bound is computed from the pack or the schedule, or the reason
@@ -27,7 +27,7 @@ if __name__ == '__main__':                                                      
     print('370c: reproduction of stored numbers is', 'EXPECTED (a difference stops the run)' if ARGS.expect_reproduction else 'NOT EXPECTED (--no-expect-reproduction: a difference is printed and the run goes on)', flush=True)
 _argv = sys.argv
 sys.argv = ['x', '--mode', 'dry', '--out', ARGS.out]
-_s = importlib.util.spec_from_file_location('hm', 'results/headline/run.py')
+_s = importlib.util.spec_from_file_location('hm', 'results/292c-headline/run.py')
 HM = importlib.util.module_from_spec(_s)
 sys.modules['hm'] = HM
 _s.loader.exec_module(HM)

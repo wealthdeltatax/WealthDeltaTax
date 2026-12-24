@@ -1,12 +1,12 @@
 """381c: the failure-share columns of ribbons.csv equal the same numbers computed from the path records.
 
-`results/headline/run.py` is a script, so `cell_shares` and its constants are taken from its source and run on their own."""
+`results/292c-headline/run.py` is a script, so `cell_shares` and its constants are taken from its source and run on their own."""
 import ast
 from pathlib import Path
 
 import numpy as np
 
-SRC = Path(__file__).resolve().parents[3] / 'results' / 'headline' / 'run.py'
+SRC = Path(__file__).resolve().parents[3] / 'results' / '292c-headline' / 'run.py'
 
 
 def _load():

@@ -5,7 +5,7 @@ question: Does the v2 synthesis's 6–10 year P10–P90 describe the long reserv
 in-reply-to: 402r
 supersedes: none
 repo-commit: dbde9b7
-sources: `model-specs/parameter-provenance.md` (I-D8b/I-D8c tags and ranking, main dbde9b7); `model-specs/inputs.md` (I-D8 reserve inputs, main dbde9b7); `results/fund-calibration/report.md` (349c); `results/horizon/report.md` (295c)
+sources: `model-specs/parameter-provenance.md` (I-D8b/I-D8c tags and ranking, main dbde9b7); `model-specs/inputs.md` (I-D8 reserve inputs, main dbde9b7); `results/349c-fund-calibration/report.md` (349c); `results/295c-horizon/report.md` (295c)
 verified: read-only
 confidence: low
 status: new

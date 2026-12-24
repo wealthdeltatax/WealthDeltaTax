@@ -3,7 +3,7 @@
 Nothing under `model/` changed and no run was started. Branch `code/435-nine-reverse`. The guru approves before S2.
 
 ## (a) The identity in the model's terms
-- The fund that carries the nine in steady state is `l* = (D - take) / (r - g)` (`results/headline-second-reading/q2_schedule.py`, read at year 100; `results/431c-architecture/report.md` section 4).
+- The fund that carries the nine in steady state is `l* = (D - take) / (r - g)` (`results/408c-headline-second-reading/q2_schedule.py`, read at year 100; `results/431c-architecture/report.md` section 4).
 - **D**: the nine's required receipts, `nine_share p50 x NINE`, a percent of GDP. `NINE` in that script is 30.958, the pack before 404c. The pack now gives 31.13, so that constant is stale. S2 reads D from the cell (`fund['D']`), not from the constant.
 - **take**: the net individual WDT, `net_wdt_pct_gdp` (M1a), a percent of GDP, time-varying on the household arm. The legacy 13.8 to 15.4% of 430c is a cap upper bound and is not used as T.
 - **r**: the fund's realised return. **g**: real GDP growth, 0.015704 a year. The fund-free cell is r = g, so r - g = 0 and `l*` is undefined there: viability must then be read as take >= D, not through `l*`.
@@ -25,7 +25,7 @@ Nothing under `model/` changed and no run was started. Branch `code/435-nine-rev
 - Recommended: 1, then S2 as written. Without it the wealth-growth boundary of part 1 cannot be found, only bounded below.
 
 ## (d) Cells and cost
-- Fund return: the 413c shift (`results/fund-return-asset-base/run.py`, `SHIFT = (R - 4.74)/100` on the fund's mean, spread kept, households untouched). It takes any R, so 1.5704% (r = g) needs no change. 2.5, 3.5, 4.74 and 5.5 are on the same path.
+- Fund return: the 413c shift (`results/413c-fund-return-asset-base/run.py`, `SHIFT = (R - 4.74)/100` on the fund's mean, spread kept, households untouched). It takes any R, so 1.5704% (r = g) needs no change. 2.5, 3.5, 4.74 and 5.5 are on the same path.
 - Wealth growth x fund return: 8 growth values x 5 returns (four plus the fund-free cell) = 40; x 3 paces (x 10, 34, 70) = 120; x 3 seeds = 360 cell runs per situation.
 - R: 6 values (0, 5, 10, 25, 50, 75) x 3 paces x 3 seeds = 54 per situation.
 - Both situations a and b: about 830 cell runs. The brief names no situation; both are assumed, so this is a question too.

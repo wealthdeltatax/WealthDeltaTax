@@ -16,7 +16,7 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-DATA = ROOT / 'results' / 'household-arm-run'   # outputs and stored tables stay here until 163c
+DATA = ROOT / 'results' / '124c-household-arm-run'   # outputs and stored tables stay here until 163c
 sys.path[:0] = [str(ROOT / 'model'), str(HERE)]
 
 import run_grid as G                                                           # noqa: E402  (the same builder, points and checks)

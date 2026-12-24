@@ -1,11 +1,11 @@
 """433c S4: the base restated with the pension-gain lien on by default, and the netting arm. A study run, not a check; the model is read-only (nothing under `model/` changes).
-The cells (author, 2026-12-17): the headline cell of 288c (results/headline/run.py, imported, not changed; household arm, cohort lines, external anchor, backstop promise, A2 fund, levy N1, 300 years, 1,000 paths) in the situations a and b, the paces x 10 and x 34,
+The cells (author, 2026-12-17): the headline cell of 288c (results/292c-headline/run.py, imported, not changed; household arm, cohort lines, external anchor, backstop promise, A2 fund, levy N1, 300 years, 1,000 paths) in the situations a and b, the paces x 10 and x 34,
 the three seeds of the headline (20261118, 20261125, 20261201), the council unreactive (`off`) and proactive (the base control of 364c at lag 1, `base_lag1`: results/proactive-council/run.py is loaded for its study hook and `summarize`), at three lien settings:
   off    `pension_gain_lien` off: 421c's world (the gain tax of a unit-free line is charged to nothing);
   net    on, `lien_netting` net: the default since 433c (the lien is netted from the pension, so the assessment reads the net pension);
   gross  on, `lien_netting` gross: the lien is collected, accrued and settled as under net but the assessment reads the gross pension (an upper bound on receipts).
 Per cell, beside `summarize`'s breach, fund and years to six and nine: the WDT receipts, the gain tax assessed, collected (positive payments) and refunded, and the lien ledger (stock at year 100, new, accrued, settled, written off), billions, mean over paths and years 91 to 100.
-Two reproduction units at each setting: the 423c cell is the unreactive x 10 cell of seed 20261118 (15.1% in a and 0.5% in b at lien off); the horizon study's neutral unit (results/horizon/run.py `unit`: 1,000 paths, horizon 100, scenario none, the 268c pace) gives 212 political and 2 fund failures (a), 184 and 0 (b) at lien off.
+Two reproduction units at each setting: the 423c cell is the unreactive x 10 cell of seed 20261118 (15.1% in a and 0.5% in b at lien off); the horizon study's neutral unit (results/295c-horizon/run.py `unit`: 1,000 paths, horizon 100, scenario none, the 268c pace) gives 212 political and 2 fund failures (a), 184 and 0 (b) at lien off.
 EARLY CHECK: lien off must reproduce 15.1 / 0.5 and 212 / 2, 184 / 0 (the run writes its outputs first, then exits non-zero if not). The setting reaches every context through `switches.pension_gain_lien` and `switches.lien_netting`, patched here per job (a forked process each).
 Actions only (but --smoke: 20 paths, 30 years, a check that the driver runs): NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/pension-lien-default/base.py --workers N --out out [--smoke]   (by hand: PYTHONPATH=model, no -I)"""
 import sys, os, json, time, argparse, importlib.util, multiprocessing as mp
@@ -101,14 +101,14 @@ def job(item):
 
 
 def neutral(item):
-    """The horizon study's neutral unit (results/horizon/run.py `unit`) at one lien setting: 1,000 paths, horizon 100, scenario none, the 268c pace."""
+    """The horizon study's neutral unit (results/295c-horizon/run.py `unit`) at one lien setting: 1,000 paths, horizon 100, scenario none, the 268c pace."""
     sit, lien = item
     t0 = time.time()
     try:
         CUR[0] = lien
         sys.argv = ['x', '--out', str(OUT / 'neutral'), '--no-expect-reproduction']
         (OUT / 'neutral').mkdir(parents=True, exist_ok=True)
-        s = importlib.util.spec_from_file_location('hz295', 'results/horizon/run.py')
+        s = importlib.util.spec_from_file_location('hz295', 'results/295c-horizon/run.py')
         hz = importlib.util.module_from_spec(s)
         sys.modules['hz295'] = hz
         s.loader.exec_module(hz)

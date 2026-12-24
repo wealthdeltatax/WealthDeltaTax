@@ -1,5 +1,5 @@
 """427c S1 item 1: one stored run 9 arm cell reproduced on main, the pension-gain lien OFF (run 9 predates the lien; 433c made it the default).
-Reads the stored rows (run 49184342133, brief 392c, branch results/288c-49184342133-chunk-1000, `arm_rows.json` of part 0), runs the same cells with results/headline/run.py's arm code (read-only on the model and the drivers)
+Reads the stored rows (run 49184342133, brief 392c, branch results/288c-49184342133-chunk-1000, `arm_rows.json` of part 0), runs the same cells with results/292c-headline/run.py's arm code (read-only on the model and the drivers)
 and compares every field. Exit 1 on any difference. Actions only (1,000 paths, 300 years):
   NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/pre-run-10/repro_run9.py --stored stored/arm_rows.json --out out [--smoke]"""
 import sys, json, argparse, importlib.util, math, time
@@ -15,7 +15,7 @@ SEED = 20261118
 sys.path.insert(0, 'model')
 _argv = sys.argv
 sys.argv = ['x', '--mode', 'full', '--confirm-full', '392c', '--suite', 'run9', '--chunk', '1000', '--workers', '1']
-s = importlib.util.spec_from_file_location('hr9', 'results/headline/run.py')
+s = importlib.util.spec_from_file_location('hr9', 'results/292c-headline/run.py')
 hr = importlib.util.module_from_spec(s)
 sys.modules['hr9'] = hr
 s.loader.exec_module(hr)

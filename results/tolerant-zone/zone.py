@@ -7,7 +7,7 @@ own run settings passed in (`runs`, below: the same book and the same sale year,
   lam    verification hazard I-D14a, 5% a year (Route C units move to the true-price tranche Cv at the hazard, expected value)
   both   c and lam together (the runner's own settings for the wealth lines)
   v2     c 3.5%, c_cap 'units_and_value', verify_down 'reset', lam 0: the rule set of the v1/v2 zone (specs/i1-gap.md)
-Growth cases: g0 no extra growth; g1 and g2 add d to every year's growth of the line, d the 255c all-class extra gain that gives 1.1% and 2.1% a year of payer wealth over GDP (results/headline-corrected/solve.json, cases 3 and 4).
+Growth cases: g0 no extra growth; g1 and g2 add d to every year's growth of the line, d the 255c all-class extra gain that gives 1.1% and 2.1% a year of payer wealth over GDP (results/255c-headline-corrected/solve.json, cases 3 and 4).
 The corrected reading (net financial and pension only) puts the reinvestment on two classes the Route C line does not hold, so on it the line is g0; g1 and g2 are what the curve does if the extra growth reached the line.
 Bands: V0 of 20 (I-D14h, the O7 reference) and 5 (v2's other value) pounds m, and 1 added: w_min is 0.15 pounds m per adult at ratio 0.5, so 20 and 5 sit 133 and 33 times the threshold, on the schedule's plateau, and 1 is 6.7 times; the rate is the schedule's at that wealth (w_min of the ratio). Schedules: 217c (k_ln 1, tau_m 0.9), weaker (k_ln 0.5, tau_m 0.5), stronger (k_ln 2, tau_m 0.9); tau_0 0.04, ratio 0.5.
 Third-party share: the line holds Route C for a share q and Route A (declared at the true price, no declaration) for the rest; q 1 is the O7 convention.
@@ -115,7 +115,7 @@ def one(ctx, th, gr, key, sched, V0, d, var, q, al, gfix=None):
 def main():
     t0 = time.time()
     ctx, th, gr, gd = sw.setup('household', A.paths)
-    sol = json.load(open('results/headline-corrected/solve.json'))
+    sol = json.load(open('results/255c-headline-corrected/solve.json'))
     D = {'g0': 0.0, 'g1': float(sol['3']['param']), 'g2': float(sol['4']['param'])}
     al = np.array(ALPHAS)
     print('setup', f'{time.time() - t0:.0f} s', 'paths', gr.shape, 'grid', len(al), flush=True)

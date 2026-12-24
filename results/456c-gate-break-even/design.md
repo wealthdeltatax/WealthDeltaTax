@@ -1,6 +1,6 @@
 # 456c S1: the gate steered by the break-even fund, and a late cap (design)
 
-Status: S1, no code, nothing run. Stops for the guru. Sources read: `core/architecture.py` (`setting`, `Waterfall.open_gate`), `core/replacement.py` (`demand`, `judge`, `_reinstate`, `after`, `time`, `full_demand`), `core/waterfall.py` (the year's order), `core/fund_gap.py`, `results/450c-fund-gap-cap/{design,report,verdict}.md`, `results/fund-rules/run.py` (F*), `model-specs/refund-architecture.md`. The 450c `tables.md` is a run artifact, not in the repo: the numbers below are those `report.md` quotes (run 50543448779).
+Status: S1, no code, nothing run. Stops for the guru. Sources read: `core/architecture.py` (`setting`, `Waterfall.open_gate`), `core/replacement.py` (`demand`, `judge`, `_reinstate`, `after`, `time`, `full_demand`), `core/waterfall.py` (the year's order), `core/fund_gap.py`, `results/450c-fund-gap-cap/{design,report,verdict}.md`, `results/436c-fund-rules/run.py` (F*), `model-specs/refund-architecture.md`. The 450c `tables.md` is a run artifact, not in the repo: the numbers below are those `report.md` quotes (run 50543448779).
 
 ## (a) Is G1 the gate written another way? Same form, not the same inequality: S2 is needed
 

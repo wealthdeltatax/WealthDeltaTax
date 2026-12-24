@@ -17,7 +17,7 @@ jobs:
     with:
       brief: 392c
       role: ${{ inputs.by || 'code' }}
-      driver: results/headline/run.py --mode dry --suite run9 --workers {nproc} --out out
+      driver: results/292c-headline/run.py --mode dry --suite run9 --workers {nproc} --out out
       out_dir: out
       artifact: headline-dry-run9-results
       timeout: 90

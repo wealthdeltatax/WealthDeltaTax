@@ -1,4 +1,4 @@
-# 251c: the two headline cases (50% and 85% of the yield reinvested, s = 0 as the reference) at 1,000 paths and three seeds (results/headline-cases/run.py). A study run, not a check: it starts on a push to the brief's branch
+# 251c: the two headline cases (50% and 85% of the yield reinvested, s = 0 as the reference) at 1,000 paths and three seeds (results/251c-headline-cases/run.py). A study run, not a check: it starts on a push to the brief's branch
 # that changes the driver or the tables, or by hand; never on a pull request or on main. About 117 points of about 8 s on one core (about 15 to 25 minutes on a hosted 4-core runner), plus the growth solve and the rate trace.
 # The outputs are uploaded as one artifact (the per-path files are large and are not committed).
 name: 251c headline-cases study
@@ -7,7 +7,7 @@ run-name: 251c ${{ inputs.by || 'code' }} headline-cases study
 on:
   push:
     branches: ['brief/251-headline-cases']
-    paths: ['results/headline-cases/run.py', 'results/headline-cases/tables.py']
+    paths: ['results/251c-headline-cases/run.py', 'results/251c-headline-cases/tables.py']
   workflow_dispatch:
     inputs:
       by:
@@ -54,10 +54,10 @@ jobs:
       - name: The study (each seed prints when it ends)
         run: |
           mkdir -p headline-out
-          python -I results/headline-cases/run.py --paths 1000 --workers "$(nproc)" --out headline-out 2>&1 | tee headline-out/run.log
+          python -I results/251c-headline-cases/run.py --paths 1000 --workers "$(nproc)" --out headline-out 2>&1 | tee headline-out/run.log
 
       - name: Tables
-        run: python -I results/headline-cases/tables.py headline-out 2>&1 | tee headline-out/tables.log | tail -5
+        run: python -I results/251c-headline-cases/tables.py headline-out 2>&1 | tee headline-out/tables.log | tail -5
 
       - name: Summary
         if: always()

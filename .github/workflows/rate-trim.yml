@@ -6,7 +6,7 @@ run-name: 265c ${{ inputs.by || 'code' }} rate-trim study
 on:
   push:
     branches: ['brief/265-trim-rates-after-replacement']
-    paths: ['results/rate-trim/trim.py', 'results/rate-trim/tables.py', 'results/headline-corrected/corr.py', 'results/256c-council-stall/stall.py']     # only a change of the driver, the shared module or the tables starts a run; the report, the brief and this file do not
+    paths: ['results/rate-trim/trim.py', 'results/rate-trim/tables.py', 'results/255c-headline-corrected/corr.py', 'results/256c-council-stall/stall.py']     # only a change of the driver, the shared module or the tables starts a run; the report, the brief and this file do not
   workflow_dispatch:
     inputs:
       by:

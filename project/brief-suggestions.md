@@ -183,28 +183,28 @@ Entry format, newest at the bottom:
 ### The waterfall cannot run on the household arm, and three messages blame the wrong thing
 - Found by: code / 214c, 2026-12-01
 - Where: `model/model_v3/core/waterfall.py` (the `led is not None` refusal), `model/model_v3/core/fund_design.py` (the A3 and `s_b` messages), brief 216c Touches
-- Problem: the waterfall refuses every household run because of the public ledger; all three messages say refunds are booked inside the tax line, which they are not (`results/household-refunds/report.md`). Under fixed class gains the arm has no refunds at all.
+- Problem: the waterfall refuses every household run because of the public ledger; all three messages say refunds are booked inside the tax line, which they are not (`results/214c-household-refunds/report.md`). Under fixed class gains the arm has no refunds at all.
 - Suggested lane: c
 - Status: briefed 216
 
 ### The refund step can charge the family
 - Found by: code / 221c part A, 2026-12-01
 - Where: `model/model_v3/core/kernel.py` `_refund_cash` (the `stake` term under the public ledger)
-- Problem: `min(rest, E_cash, stake)` has no floor at 0, so a negative stake moves value from the family to the state, booked as tax; every identity passes. Fixed gains (today's run): 9 of 135 walks at 20 paths, total tax up to 13.1% higher than with the refund held at 0; 42 of 1,431 cells of a two-point rough run differ. `paths` on: all 135 walks, largest charge £79.4m per adult. `results/household-headline/part-a.md` section 5
+- Problem: `min(rest, E_cash, stake)` has no floor at 0, so a negative stake moves value from the family to the state, booked as tax; every identity passes. Fixed gains (today's run): 9 of 135 walks at 20 paths, total tax up to 13.1% higher than with the refund held at 0; 42 of 1,431 cells of a two-point rough run differ. `paths` on: all 135 walks, largest charge £79.4m per adult. `results/234c-household-headline/part-a.md` section 5
 - Suggested lane: c
-- Status: fixed for the household arm by 223c (ledger stake held at 0 or above); the legacy arm keeps its stake, its digest is pinned: open for the guru (see results/household-faults/report.md section 3)
+- Status: fixed for the household arm by 223c (ledger stake held at 0 or above); the legacy arm keeps its stake, its digest is pinned: open for the guru (see results/223c-household-faults/report.md section 3)
 
 ### Account residual omits the written-off lien
 - Found by: code / 221c part A, 2026-12-01
 - Where: `model/model_v3/runner/arm.py` `account()`
-- Problem: the residual has no `wo` term, so a dead line that restarts shows residual = `wo` (3.5e-4 in the 148c run at `99170cf4`; up to 1.5e-9 in today's grid at 200 paths). This is the account half of the 148c entry "Account residual and I1 under `gdp_paths`". `results/household-headline/part-a.md` section 6
+- Problem: the residual has no `wo` term, so a dead line that restarts shows residual = `wo` (3.5e-4 in the 148c run at `99170cf4`; up to 1.5e-9 in today's grid at 200 paths). This is the account half of the 148c entry "Account residual and I1 under `gdp_paths`". `results/234c-household-headline/part-a.md` section 6
 - Suggested lane: c
 - Status: 223c: not changed. 6 of 7 line-years with a write-off already have residual 0, so `wo` is not a pure omission; open (report section 5)
 
 ### `pre` applies a year's flow as a ratio of two rounding remainders
 - Found by: code / 221c part A, 2026-12-01
 - Where: `model/model_v3/runner/arm.py` `pre` (dead-line floor), `reconcile` (threshold)
-- Problem: a line with opening total -2.02e-12 and family value -1.95e-12 is treated as alive, and its family value ends 6.2e-5 from the class total (I1, tolerance 1e-7). Reproduced at `99170cf4` with AVX-512 on (the I1 half of the 148c entry); that command no longer stops today, but the code is unchanged. Same family as the 209c stop. `results/household-headline/part-a.md` section 6
+- Problem: a line with opening total -2.02e-12 and family value -1.95e-12 is treated as alive, and its family value ends 6.2e-5 from the class total (I1, tolerance 1e-7). Reproduced at `99170cf4` with AVX-512 on (the I1 half of the 148c entry); that command no longer stops today, but the code is unchanged. Same family as the 209c stop. `results/234c-household-headline/part-a.md` section 6
 - Suggested lane: c
 - Status: 223c: not changed, a different floor (remainders just outside 1e-12; 17 walks at 200 paths have a line alive in that band); open (report section 4)
 
@@ -239,7 +239,7 @@ Entry format, newest at the bottom:
 ### A path with no payer in the window makes a transition cell empty; a final run would refuse
 - Found by: code / 221c part B, 2026-12-02
 - Where: `model/model_v3/core/burden.py` `m2` (nan where no one paid); `model/model_v3/out/assemble.py` `_stats` (a non-finite draw: null cell, or `AssembleError` in a final run)
-- Problem: with market paths on, one path in 1,000 can have no paying line in the transition window (a crash in year 1: path 712, median_mid, tau_m 0.7, k_ln 1, ratio 1). `quick` has 12 empty cells (O2 overall and O5 diff, transition, S_low and S_central). Fixed gains never had a nan path. Rule needed: leave such a path out and count it (as out_sweeps does), or report it as zero. `results/household-headline/part-b.md`
+- Problem: with market paths on, one path in 1,000 can have no paying line in the transition window (a crash in year 1: path 712, median_mid, tau_m 0.7, k_ln 1, ratio 1). `quick` has 12 empty cells (O2 overall and O5 diff, transition, S_low and S_central). Fixed gains never had a nan path. Rule needed: leave such a path out and count it (as out_sweeps does), or report it as zero. `results/234c-household-headline/part-b.md`
 - Suggested lane: c
 - Status: dropped (fixed by 234c: a path with no payer is left out and counted; the 12 empty quick cells are filled)
 
@@ -253,7 +253,7 @@ Entry format, newest at the bottom:
 ### Range runs save no median, and M2b has no plain share of income
 - Found by: code / 232c, 2026-12-02
 - Where: `model/model_v3/out/` (the cell summary behind `outputs.json`); `model-specs/outputs.yml` O2b, O2, O1, OW3
-- Problem: in the headline run (`results/household-headline/quick/outputs.json`) 683 of the 1245 p10/mean/p90 cells have `mean: no_central` (and 174 are `no_payer_at_launch`), and no cell holds a median, so the 232c tab shows p10 and p90 only, though the author asked for p10, median and p90. M2b (O2b) holds only the share of payers above a cutoff of 5, 10 or 20 per cent of income, not the burden as a share of income; M15b (OW3) is one value per wealth band for the transition horizon, not a series by year. The tab states each gap and computes nothing.
+- Problem: in the headline run (`results/234c-household-headline/quick/outputs.json`) 683 of the 1245 p10/mean/p90 cells have `mean: no_central` (and 174 are `no_payer_at_launch`), and no cell holds a median, so the 232c tab shows p10 and p90 only, though the author asked for p10, median and p90. M2b (O2b) holds only the share of payers above a cutoff of 5, 10 or 20 per cent of income, not the burden as a share of income; M15b (OW3) is one value per wealth band for the transition horizon, not a series by year. The tab states each gap and computes nothing.
 - Suggested lane: g
 - Status: dropped (superseded by the final-run files, 334c; 345c triage)
 
@@ -296,7 +296,7 @@ Entry format, newest at the bottom:
 
 ### Run the corrected reinvestment cases (s about 71 and 100) at 1,000 paths, three seeds
 - Found by: code / 251c, 2026-12-03
-- Where: `results/254c-double-count/corrected.py` (254c), `results/headline-cases/run.py` (251c driver)
+- Where: `results/254c-double-count/corrected.py` (254c), `results/251c-headline-cases/run.py` (251c driver)
 - Problem: 251c ran the 247c route (which 254c shows double counts) at 1,000 paths; the corrected s of about 71 (1.1%) and about 100 (2.1%) exist only as 254c's 200-path, one-seed reruns (boundary 3.11 to 3.21 and 4.69 to 5.06). The headline cases can only be quoted from those, without an interval. The 251c driver can wrap the corrected hook (about 15 minutes on Actions for two cases, three seeds).
 - Suggested lane: c
 - Status: dropped (moot after 341c; 345c triage)
@@ -308,7 +308,7 @@ Entry format, newest at the bottom:
 - Paper-side corrections the author may want briefed: 1.74 and 13.31 bp not 17.4 and 133.1; the input series label (nominal capital total return, not equity capital gains); stock-tax concentration equal to no tax.
 
 ### 2026-12-04 · from 263c
-- A smoother funding-ratio rule: the binary hold gives 2 to 3 reversals a path, holds the pace at year 100 in 12 to 37% of paths and leaves 6 to 7% of paths never finishing the six in the none scenario (results/funding-ratio/report.md). Candidates: a ramp (step times a factor that rises with FR), a release test that resumes when FR passes margin plus a band, and the margin as a function of the stall detector (S1 of 256c). Compare against FR3 and FR4 at x 3.
+- A smoother funding-ratio rule: the binary hold gives 2 to 3 reversals a path, holds the pace at year 100 in 12 to 37% of paths and leaves 6 to 7% of paths never finishing the six in the none scenario (results/263c-funding-ratio/report.md). Candidates: a ramp (step times a factor that rises with FR), a release test that resumes when FR passes margin plus a band, and the margin as a function of the stall detector (S1 of 256c). Compare against FR3 and FR4 at x 3.
 - Fund-failure resolution: 200 paths cannot see failure below about 1% (P0 at x 3 in A1 reads 0.00 at 200 and 0.60 at 1,000); a stall study that ranks rules at 200 paths should rank at 1,000 on the failure measure.
 
 ### 2026-12-05 · from 266c
@@ -411,7 +411,7 @@ Entry format, newest at the bottom:
 ### `fund_cap` `replace`: price the release with the L* it creates
 - Found by: code / 360c, 2026-12-11
 - Where: `core/waterfall.py:233-236`, `core/replacement.py:158,170,182-186`, `model-specs/fund-cap.md` ("L never falls below L* by a release")
-- Problem: the release X buys a cut whose annual cost is X; the next year L* = n (D + Delta) rises by n X (n 3) while L has fallen by X, so L falls below p L* and is run to 0 by D (a, x 20, c 3, 50 paths: L 74 to 0 in 5 years, political failure 82%). The spec's claim holds only against the pre-cut L*. Not a coding slip; a rule defect. `results/fund-cap-trace/report.md` has the trace and the fix (`X <= (L - c n (D + Delta)) / (1 + c n)`).
+- Problem: the release X buys a cut whose annual cost is X; the next year L* = n (D + Delta) rises by n X (n 3) while L has fallen by X, so L falls below p L* and is run to 0 by D (a, x 20, c 3, 50 paths: L 74 to 0 in 5 years, political failure 82%). The spec's claim holds only against the pre-cut L*. Not a coding slip; a rule defect. `results/360c-fund-cap-trace/report.md` has the trace and the fix (`X <= (L - c n (D + Delta)) / (1 + c n)`).
 - Suggested lane: g (the rule), then c
 - Status: open
 
@@ -444,10 +444,10 @@ Entry format, newest at the bottom:
 - Status: open
 ### 370c follow-up: the 1e-9 label and "not by year N" in the other printers and in the metric definitions
 - Found by: code / 370c, 2026-12-12
-- Where: `data/input-register/metrics.json` rows P10 and P11 (the source of `model-specs/metrics.md`, which `model/tools/build_metrics.py` generates and `tests/model/data` compares, so a hand edit of the .md fails); the other table printers that print "never": `results/pace-of-replacement/tables.py` (25 lines), `results/311c-effects-stage-one/tables.py` (15), `results/transition-burden/tables.py` (9), `results/threshold-map/tables.py`, `results/threshold-growth/tables.py`, `results/fund-calibration/tables.py`, `results/promise-floor/tables.py`, `results/promise-regimes/tables.py`, `results/line-anchor/tables.py`, `results/fund-cap/tables.py`, `results/321c-effects-spending/tables.py`, `results/ledger-sizes/tables.py`, `results/293c-corporate-levy-tranche/tables.py`, `results/268c-council-scenario/pace_map_tables.py`
-- Problem: 370c relabelled only the headline printer (`results/headline/dry_tables.py`: the 1e-9 flags "numerical, not material", "never %" now "not by year N, %"). The metric definitions (P10, P11) and about 14 older printers still print the 1e-9 flags unlabelled and "never" where the cutoff is the horizon (100 years in the older studies, 300 in the newer); `never_share` is also a data key read by other scripts, so only the printed text should change
+- Where: `data/input-register/metrics.json` rows P10 and P11 (the source of `model-specs/metrics.md`, which `model/tools/build_metrics.py` generates and `tests/model/data` compares, so a hand edit of the .md fails); the other table printers that print "never": `results/pace-of-replacement/tables.py` (25 lines), `results/311c-effects-stage-one/tables.py` (15), `results/transition-burden/tables.py` (9), `results/threshold-map/tables.py`, `results/threshold-growth/tables.py`, `results/349c-fund-calibration/tables.py`, `results/promise-floor/tables.py`, `results/promise-regimes/tables.py`, `results/line-anchor/tables.py`, `results/207c-fund-cap/tables.py`, `results/321c-effects-spending/tables.py`, `results/ledger-sizes/tables.py`, `results/293c-corporate-levy-tranche/tables.py`, `results/268c-council-scenario/pace_map_tables.py`
+- Problem: 370c relabelled only the headline printer (`results/292c-headline/dry_tables.py`: the 1e-9 flags "numerical, not material", "never %" now "not by year N, %"). The metric definitions (P10, P11) and about 14 older printers still print the 1e-9 flags unlabelled and "never" where the cutoff is the horizon (100 years in the older studies, 300 in the newer); `never_share` is also a data key read by other scripts, so only the printed text should change
 - Suggested lane: c
-- Status: partly answered by 388c (2026-12-12): the headline printer, the headline page generator (`results/headline/tables.py`) and the dashboard now label the flags numerical diagnostics and say "not by the horizon"; the 14 older study printers and the P10 and P11 rows were outside 388c's Touches; 403c (2026-12-13) labels the failure columns "(diagnostic)" and prints a "no axes" line in each of 16 printers, and rewrites P10 and P11 in `model-specs/metrics.md` (the source of `metrics.json`) as diagnostics with P15 to P17 as the axes. The word "never" stays in the cell text of those printers; the note says it means not by the horizon. The drivers' own log lines are not changed
+- Status: partly answered by 388c (2026-12-12): the headline printer, the headline page generator (`results/292c-headline/tables.py`) and the dashboard now label the flags numerical diagnostics and say "not by the horizon"; the 14 older study printers and the P10 and P11 rows were outside 388c's Touches; 403c (2026-12-13) labels the failure columns "(diagnostic)" and prints a "no axes" line in each of 16 printers, and rewrites P10 and P11 in `model-specs/metrics.md` (the source of `metrics.json`) as diagnostics with P15 to P17 as the axes. The word "never" stays in the cell text of those printers; the note says it means not by the horizon. The drivers' own log lines are not changed
 
 ### The bloc and `maj50` shares of the headline carry no duration
 - Found by: code / 370c, 2026-12-12
@@ -465,7 +465,7 @@ Entry format, newest at the bottom:
 
 ### The headline run does not write the three failure axes the author ruled on
 - Found by: code / 370c, 2026-12-12
-- Where: `results/headline/run.py` (the per-path features), `results/headline/dry_tables.py`; the features exist in `results/382c-failure-archetypes/run.py` (run 48949806128)
+- Where: `results/292c-headline/run.py` (the per-path features), `results/292c-headline/dry_tables.py`; the features exist in `results/382c-failure-archetypes/run.py` (run 48949806128)
 - Problem: the ruling of 2026-12-12 retires the old flags from reports and headline pages in favour of severity (maximum gap), persistence (years in breach) and lowest runway from year 50, each as a share of paths in a tier. The headline run writes only the maximum gap tiers above 1e-9, 0.01% and 0.1% of GDP; it does not write each path's years in breach or lowest runway, so its pages cannot print two of the three axes and the gap tiers are not the ruled ones (5, 10, 20% of GDP)
 - Suggested lane: c
 - Status: partly done by 370c S2 (2026-12-12): the headline run writes `paths.csv` at the reference point and the printer prints the three axes; what remains is the other printers and the severity tiers beside the old 1e-9 and 0.1% tiers
@@ -550,7 +550,7 @@ Entry format, newest at the bottom:
 ### Governing Council chambers: what the model should measure for DR and TP (author, 2026-12-18)
 - Status: briefed as 445c (agent 6; split out of 444c S4; no dependency on 443c or 444c), 2026-12-18
 - Modelling note (author, 2026-12-18): 445c idealises TP as a chamber only net payers join. The real world is messier: beneficiaries may take or fund seats to defend the WDT, third parties fund bonds, motives are not a cost test. FS is the Fiscal Sovereign Chamber (25% of the vote at baseline, tied to constitutional office, supersedes TP; GOV.B A.2), so it is not drawn from the household arm.
-- Found by: the author's reading of 434c (`results/ldw-household/report.md`) and discussion
+- Found by: the author's reading of 434c (`results/434c-ldw-household/report.md`) and discussion
 - Note, not a brief; brainstorming only, nothing fixed. **After run 10**, because the fund returns and the schedule must be calibrated first (no redistributive schedules). Building fresh: the old papers are not updated.
 - **What the block is for.** Not a political 50% target. It measures who materially benefits from the WDT: households whose bill is below their share of the retired taxes, who would feel abolition at once (tax bill up or services down). It keeps a diffuse constituency focused and matters for the DR chamber. The dividend is the tax replacement, not a separate payment, so the block already counts it. "Below the threshold" matters little.
 - **DR arithmetic is not tied to the population.** DR's vote share is fixed (50%, or the council's choice) and the nay threshold equals it. The block cannot enter that arithmetic; it can only inform how motivated drawn members are.

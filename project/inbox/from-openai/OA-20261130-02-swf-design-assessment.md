@@ -5,7 +5,7 @@ question: Are the SWF problems identified in 188g understood, and are the author
 in-reply-to: none
 supersedes: none
 repo-commit: b40474e
-sources: model-specs/swf-redesign.md (sections 2-5, 11, read 2026-11-30); project/briefs/done/188g-swf-redesign-specification.md; project/briefs/open/207c-fund-cap-and-excess-release.md; results/fund-cap/report.md; model/model_v3/core/fund_design.py; model/model_v3/core/revenue.py
+sources: model-specs/swf-redesign.md (sections 2-5, 11, read 2026-11-30); project/briefs/done/188g-swf-redesign-specification.md; project/briefs/open/207c-fund-cap-and-excess-release.md; results/207c-fund-cap/report.md; model/model_v3/core/fund_design.py; model/model_v3/core/revenue.py
 verified: read-only
 confidence: high
 status: new
@@ -25,13 +25,13 @@ This is a coherent separation of roles. It prevents a model from hiding a reserv
 
 ### 2. A2 is a sensible default, but it does not solve reserve adequacy
 
-fund() in model/model_v3/core/revenue.py uses a trailing mean of the positive part of net receipts (a_window, default 5), so it is A2, not A3. results/fund-cap/report.md, section 2, records this code/text discrepancy: metrics P1 says refunds, while the implementation uses positive net receipts.
+fund() in model/model_v3/core/revenue.py uses a trailing mean of the positive part of net receipts (a_window, default 5), so it is A2, not A3. results/207c-fund-cap/report.md, section 2, records this code/text discrepancy: metrics P1 says refunds, while the implementation uses positive net receipts.
 
 A2 is preferable to A1 as a default because a current-year fall does not immediately collapse the reserve target. But it is a smoothing convention, not a risk-based reserve-sizing method. It also lags sustained deterioration. Five years is a defensible starting value, not an empirically established optimum.
 
 ### 3. The short-reserve failure is a real structural trade-off
 
-results/fund-cap/report.md, sections 3 and 7, reports one breach in 200 legacy paths at s=3, with the breach accepted by the author as a recorded rare failure. The report attributes it to three consecutive years of net receipts near minus £500bn while L remained full; the rule forbids using L to pay refunds.
+results/207c-fund-cap/report.md, sections 3 and 7, reports one breach in 200 legacy paths at s=3, with the breach accepted by the author as a recorded rare failure. The report attributes it to three consecutive years of net receipts near minus £500bn while L remained full; the rule forbids using L to pay refunds.
 
 This is not evidence of a coding defect. It follows from the strict separation between S and L. But one event in 200 paths is not a reliable estimate of the tail probability. A rough binomial 95% interval for 1/200 is wide (approximately 0.01% to 2.8%); this is a derived interval, not a model result. Larger Monte Carlo samples and deterministic multi-year stress sequences are needed before describing the failure as reliably rare.
 
@@ -39,7 +39,7 @@ I agree with accepting the event as a visible failure state rather than silently
 
 ### 4. The alternative reserve candidates should be downgraded
 
-results/fund-cap/report.md, section 3, reports the following legacy-arm breach counts out of 200:
+results/207c-fund-cap/report.md, section 3, reports the following legacy-arm breach counts out of 200:
 
 - A2, s=3: 1.
 - A2, s=1: 69.
@@ -66,7 +66,7 @@ A useful labelled comparison is immediate release versus release spread over thr
 
 ### 7. Implementation caveats visible in the current tree
 
-- results/fund-cap/report.md says the runner does not pass design, so the switch is not yet exercised by an ordinary run; the guru was to write a wiring brief.
+- results/207c-fund-cap/report.md says the runner does not pass design, so the switch is not yet exercised by an ordinary run; the guru was to write a wiring brief.
 - The household early check drops the public ledger and is explicitly approximate. The household arm's normal ledger is refused by capped_fund; a complete design needs a deliberate ledger treatment, not a silent fallback.
 - A3 is refused on the household arm because refunds are booked inside the tax line and the separate refund series is absent.
 - The switch-off comparison was rough-size only, with inputs_sha256 changing because new register rows were added; quick-size comparison and the full model_v3 suite were not run.

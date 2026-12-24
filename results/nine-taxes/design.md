@@ -2,7 +2,7 @@
 
 Stage S1 (read only). Nothing under `model/` changed and no result was run. One probe, no walk: the per-tax decile table of section 1, read from `burden.incidence` on the headline pack (situation a, seed 1, 20 paths of capture only). Base: `main` at `f205860d`. Branch `code/448c-nine-taxes` (agent 6, 2026-12-19, manual mode: nothing is dispatched).
 
-Read: the brief; the two OpenAI notes (OA-20261219-11 and -22); `results/443c-beneficiary-envelope/{definition.md, report.md, run.py, sweep.py, solve.json}`; `model/model_v3/core/{burden.py (incidence, incidence_status, pack_deciles), support.py (bill_series, relief, year_block, time_measures)}`; `data/country-packs/GBR/household_incidence.csv`; `results/incidence-nine/report.md`. Not read: the 444c `block.csv` (an artifact, not in the repo); `model-specs/` rows for the nine's receipts.
+Read: the brief; the two OpenAI notes (OA-20261219-11 and -22); `results/443c-beneficiary-envelope/{definition.md, report.md, run.py, sweep.py, solve.json}`; `model/model_v3/core/{burden.py (incidence, incidence_status, pack_deciles), support.py (bill_series, relief, year_block, time_measures)}`; `data/country-packs/GBR/household_incidence.csv`; `results/354c-incidence-nine/report.md`. Not read: the 444c `block.csv` (an artifact, not in the repo); `model-specs/` rows for the nine's receipts.
 
 ## 0. What the guru is asked to approve
 

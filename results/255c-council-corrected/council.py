@@ -1,7 +1,7 @@
-"""255c: the 253c council study at the corrected reinvestment shares (net financial and pension, the 254c route in `results/headline-corrected/corr.py`), with graceful-slowdown measures. ANALYSIS ONLY: nothing under `model/` changes.
+"""255c: the 253c council study at the corrected reinvestment shares (net financial and pension, the 254c route in `results/255c-headline-corrected/corr.py`), with graceful-slowdown measures. ANALYSIS ONLY: nothing under `model/` changes.
 Imports `results/253c-council-two/council_two.py` (the council hook, the adverse scenarios A1 and A2, `core`, `measures`, `extra`): cases P0 (passive), G1 (pace governor on the forecast), G2 (slope rule, k 3), G3 (n and p raised when L is projected short); G4 is out (it breaks the
 fund at every 253c case), G5 is not run. Cases by reinvestment: code 0 no extra gain (P0 and G1 only, the reference), code 1 the total share s that gives 1.1% a year of payer wealth over GDP, code 2 the share that gives 2.1% (the 237c measure; secant at seed 1,
-x 5%, 1,000 paths, tolerance 0.05 points, as `results/headline-corrected/run.py`, so the two studies use the same s).
+x 5%, 1,000 paths, tolerance 0.05 points, as `results/255c-headline-corrected/run.py`, so the two studies use the same s).
 Stage 1: 200 paths, seed 20261118, x of 2, 3, 4, 5, 6, 8, scenarios none, A1 (zero growth in years 30 to 49), A2 (a 30% valuation fall in year 40). Stage 2: 1,000 paths for P0 and G1 at the three x nearest the P0 boundary of each case (the 75% line, stage 1).
 Graceful slowdown, per job: fund failure (refunds or running costs unpaid), the share of paths with a deferred or paused commitment, reversals per path, P14a to P14d, delivered replacement of the six taxes at years 30, 50, 100 and the years to complete (253c `extra`),
 and L over L* from year 30: the lowest point (p10, median, p90 over paths), the share of paths below 1 at the lowest point, with L at zero from year 30, and the recovery (the share of the paths below 1 at their lowest that are back at 1 by year 100, and the median years from the lowest point to it).
@@ -31,7 +31,7 @@ def _load(name, path):
 ct = _load('ct', 'results/253c-council-two/council_two.py')
 sys.argv = _argv
 import numpy as np
-C = _load('corr', 'results/headline-corrected/corr.py')
+C = _load('corr', 'results/255c-headline-corrected/corr.py')
 sw = ct.sw
 TOL, T = ct.TOL, ct.T
 TARGET = {1: 0.011, 2: 0.021}

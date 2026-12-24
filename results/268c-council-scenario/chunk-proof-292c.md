@@ -1,6 +1,6 @@
 # Chunk proof (292c): the 10,000-path council gives the same bytes at chunk 1,000 and chunk 5,000
 
-Brief 292c. Setting: the 268c council `full` stage, both situations (a: 1.1% growth, x 23.7; b: 2.1% growth, x 49.4, the committed solves), 10,000 paths, seed 20261118, each situation in the scenarios none and A1 to A4 and every case of the stage. Code: `main` after 279c and 280c; the wrapper is `results/headline/chunking.py` (`run.py` unchanged; it fixes `CHUNK = 1_000`, so the wrapper sets it). numpy 2.5.3, `NPY_DISABLE_CPU_FEATURES=X86_V4`.
+Brief 292c. Setting: the 268c council `full` stage, both situations (a: 1.1% growth, x 23.7; b: 2.1% growth, x 49.4, the committed solves), 10,000 paths, seed 20261118, each situation in the scenarios none and A1 to A4 and every case of the stage. Code: `main` after 279c and 280c; the wrapper is `results/292c-headline/chunking.py` (`run.py` unchanged; it fixes `CHUNK = 1_000`, so the wrapper sets it). numpy 2.5.3, `NPY_DISABLE_CPU_FEATURES=X86_V4`.
 
 ## Result
 Every array of both situations, joined over chunks as `merge.py` joins them, is equal byte for byte at chunk 1,000 (ten chunks) and chunk 5,000 (two chunks): situation a 1,260 arrays, situation b 1,260 arrays, none differing (`chunk_proof.json`, job `byte comparison`).

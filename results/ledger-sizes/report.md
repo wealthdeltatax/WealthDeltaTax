@@ -39,7 +39,7 @@ Direction of each as a measured effect on the headline, not a judgement: removin
 
 ## Meta fields (default run, `meta.ledger`)
 
-N10 wealth scale 1 / 1 / 1 (mean, min, max); payer factor 0.88 on every path; N12 as above; N13 `income_scale` 1.3732686993201337. The passthrough into the headline's `point.json` still waits for 288c PR 141 (`results/headline/run.py`); this study builds the fields through `final_run.ledger_meta`.
+N10 wealth scale 1 / 1 / 1 (mean, min, max); payer factor 0.88 on every path; N12 as above; N13 `income_scale` 1.3732686993201337. The passthrough into the headline's `point.json` still waits for 288c PR 141 (`results/292c-headline/run.py`); this study builds the fields through `final_run.ledger_meta`.
 
 ## The 362c mismatch (kept for the record)
 

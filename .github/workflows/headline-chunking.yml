@@ -22,7 +22,7 @@ jobs:
     with:
       brief: 292c
       role: ${{ inputs.by || 'code' }}
-      driver: results/headline/chunking.py run --size 1000 --workers {nproc} --out out
+      driver: results/292c-headline/chunking.py run --size 1000 --workers {nproc} --out out
       out_dir: out
       artifact: headline-chunk-1000
   chunk5000a:
@@ -31,7 +31,7 @@ jobs:
     with:
       brief: 292c
       role: ${{ inputs.by || 'code' }}
-      driver: results/headline/chunking.py run --size 5000 --sits a --workers 1 --out out
+      driver: results/292c-headline/chunking.py run --size 5000 --sits a --workers 1 --out out
       out_dir: out
       artifact: headline-chunk-5000-a
   chunk5000b:
@@ -40,7 +40,7 @@ jobs:
     with:
       brief: 292c
       role: ${{ inputs.by || 'code' }}
-      driver: results/headline/chunking.py run --size 5000 --sits b --workers 1 --out out
+      driver: results/292c-headline/chunking.py run --size 5000 --sits b --workers 1 --out out
       out_dir: out
       artifact: headline-chunk-5000-b
   compare:
@@ -69,7 +69,7 @@ jobs:
         shell: bash
         env: {NPY_DISABLE_CPU_FEATURES: X86_V4}
         run: |
-          python -I results/headline/chunking.py compare c1000 c5000a c5000b --out proof | tee proof.log
+          python -I results/292c-headline/chunking.py compare c1000 c5000a c5000b --out proof | tee proof.log
           { echo '### 292c chunk proof'; echo '```'; tail -3 proof.log | cut -c1-400; echo '```'; echo "commit: $(git rev-parse --short HEAD)"; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()

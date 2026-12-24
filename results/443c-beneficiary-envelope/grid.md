@@ -1,6 +1,6 @@
 # 444c S1: the grid, the cost and the predictions (read only)
 
-Stage S1. Nothing under `model/` changed and nothing was run for a result. Base: `main` after PR 256 (443c merged: `retired_share` lever, `results/443c-beneficiary-envelope/definition.md`, `checks.md`, `run.py`). Read: the 444c brief; 443c's `definition.md` (section 8 is the plan), `checks.md`, `run.py` (`council_walk`, `block_series`, `checks`, `cost`) and the `retired_share` row of `levers.json`; `results/run10/report.md`; `results/435c-carries-the-nine/report.md` (R and the V1 to V3 tests); `results/ldw-household/report.md` (the rate scales, shapes and the block against receipts); `results/route-split/report.md` (the pace cells 10, 34, 70); `project/brief-suggestions.md` ("The beneficiary envelope"). The stop is the brief's: the guru reads this and rules before S2.
+Stage S1. Nothing under `model/` changed and nothing was run for a result. Base: `main` after PR 256 (443c merged: `retired_share` lever, `results/443c-beneficiary-envelope/definition.md`, `checks.md`, `run.py`). Read: the 444c brief; 443c's `definition.md` (section 8 is the plan), `checks.md`, `run.py` (`council_walk`, `block_series`, `checks`, `cost`) and the `retired_share` row of `levers.json`; `results/run10/report.md`; `results/435c-carries-the-nine/report.md` (R and the V1 to V3 tests); `results/434c-ldw-household/report.md` (the rate scales, shapes and the block against receipts); `results/route-split/report.md` (the pace cells 10, 34, 70); `project/brief-suggestions.md` ("The beneficiary envelope"). The stop is the brief's: the guru reads this and rules before S2.
 
 ## 0. What the guru is asked to rule on
 
@@ -46,7 +46,7 @@ Stage 2 (refinement): the 40 to 60 cells nearest each of the block's lines (0.3,
 
 R: a separate grid of 6 cells x R 0, 25, 50, 75 = rho 0.4, 0.8, 1.0 at levels 8 and 12 (council shape), x 34, situation a and b, return 3.5 and 4.74: 3 x 2 x 2 x 2 x 4 = 96 funding runs. R lowers D and not the measured position (443c section 4; a test in S2 that the block with R on equals R off). Labelled throughout: the R **hypothesis** that lower-income households' disposable income rises and support spending falls as a consequence of the relief; "costless" is accounting, not an empirical claim; the real mapping from relief to reduced support is untested and is the next question. R is a range, never one value.
 
-Reproduction check (S2, a test in the driver): rho = 1 at the base reproduces 443c's check (headline cell, independent arm: adults 79.93%, households 79.93%) and the stored funding base of 436c (`results/fund-rules/runs.csv`, `uncapped`, a, x 34, seed 20261118, return 4.74: fields compared, 0 differ).
+Reproduction check (S2, a test in the driver): rho = 1 at the base reproduces 443c's check (headline cell, independent arm: adults 79.93%, households 79.93%) and the stored funding base of 436c (`results/436c-fund-rules/runs.csv`, `uncapped`, a, x 34, seed 20261118, return 4.74: fields compared, 0 differ).
 
 ## 4. Cost (extrapolated from 443c's `--cost`; the first S2 step times one cell-seed on Actions)
 

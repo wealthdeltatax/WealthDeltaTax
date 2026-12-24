@@ -1,4 +1,4 @@
-# 336c: a cap on the fund above its target (results/fund-cap/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
+# 336c: a cap on the fund above its target (results/207c-fund-cap/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
 name: 336c fund-cap study
 run-name: 336c ${{ inputs.by || 'code' }} fund-cap study
 on:
@@ -18,8 +18,8 @@ jobs:
     with:
       brief: 336c
       role: ${{ inputs.by || 'code' }}
-      driver: results/fund-cap/run.py --workers {nproc} --out out
-      tables: results/fund-cap/tables.py out
+      driver: results/207c-fund-cap/run.py --workers {nproc} --out out
+      tables: results/207c-fund-cap/tables.py out
       out_dir: out
       artifact: fund-cap-results
       timeout: 355

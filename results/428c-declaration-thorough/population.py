@@ -1,4 +1,4 @@
-"""428c S3: the population. A share of adults misdeclaring at one alpha, a spread of alpha, and one wealth band misdeclaring, against all-honest, on the headline point cell (results/headline/run.py) at x 10, 20, 40, 70,
+"""428c S3: the population. A share of adults misdeclaring at one alpha, a spread of alpha, and one wealth band misdeclaring, against all-honest, on the headline point cell (results/292c-headline/run.py) at x 10, 20, 40, 70,
 situations a and b, three seeds. ANALYSIS ONLY. Actions (workflow `428c declaration thorough`), or locally the smallest case:
   python -I results/428c-declaration-thorough/population.py --part 0 --smoke --workers 2 --out DIR          (one part: one situation and one x)
   python -I results/428c-declaration-thorough/population.py --merge FOLDER --out DIR                        (FOLDER holds the part folders; writes population.csv and tables.md)

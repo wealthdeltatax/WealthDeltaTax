@@ -81,7 +81,7 @@ Entering honestly and misdeclaring from year 1 (asis / both): family terminal we
 
 ## 7. Assumption audit: the S1 line against the current base
 
-"Current base" is the headline driver `results/headline/run.py` (run 9; run 10 starts from it).
+"Current base" is the headline driver `results/292c-headline/run.py` (run 9; run 10 starts from it).
 
 | Assumption | 267c and the probe | Current base |
 |---|---|---|

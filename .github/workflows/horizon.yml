@@ -1,4 +1,4 @@
-# 295c: the 268c council over 100 and 300 years and what a 300-year run costs (results/horizon/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
+# 295c: the 268c council over 100 and 300 years and what a 300-year run costs (results/295c-horizon/). A study run, not a check: it starts on a push to the brief's branch whose head commit message contains [run], or by dispatch.
 # Read a finished run with .github/workflows/read.yml (291c).
 name: 295c horizon study
 run-name: 295c ${{ inputs.by || 'code' }} horizon study
@@ -19,8 +19,8 @@ jobs:
     with:
       brief: 295c
       role: ${{ inputs.by || 'code' }}
-      driver: results/horizon/run.py --workers {nproc} --out out
-      tables: results/horizon/tables.py out
+      driver: results/295c-horizon/run.py --workers {nproc} --out out
+      tables: results/295c-horizon/tables.py out
       out_dir: out
       artifact: horizon-results
       timeout: 355

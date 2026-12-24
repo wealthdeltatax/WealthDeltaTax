@@ -1,5 +1,5 @@
 """427c S3 item 5: the cost and memory of a run 10 cell by kind, and the size of the per-path council record (408c). A calibration, not a study: one seed, 1,000 paths, 300 years a cell, the lien ON (the default since 433c),
-run in a pool of `--workers` processes one cell a process (as results/headline/run.py does), so the wall and the peak memory are those of a part's job. Read-only on the model and the drivers.
+run in a pool of `--workers` processes one cell a process (as results/292c-headline/run.py does), so the wall and the peak memory are those of a part's job. Read-only on the model and the drivers.
 Actions only: NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/pre-run-10/cost.py --workers {nproc} --out out [--smoke]"""
 import sys, os, io, json, time, argparse, resource, importlib.util, multiprocessing as mp
 from pathlib import Path
@@ -13,7 +13,7 @@ SEED, N = 20261118, (20 if A.smoke else 1000)
 sys.path.insert(0, 'model')
 _argv = sys.argv
 sys.argv = ['x', '--mode', 'full', '--confirm-full', '392c', '--suite', 'run9', '--chunk', '1000', '--workers', '1']
-s = importlib.util.spec_from_file_location('hr9', 'results/headline/run.py')
+s = importlib.util.spec_from_file_location('hr9', 'results/292c-headline/run.py')
 hr = importlib.util.module_from_spec(s)
 sys.modules['hr9'] = hr
 s.loader.exec_module(hr)

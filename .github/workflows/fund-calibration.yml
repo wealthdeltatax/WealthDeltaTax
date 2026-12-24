@@ -1,4 +1,4 @@
-# 349c: the fund calibration: S on the refunds, L bounded, the cap on (results/fund-calibration/). A study run: starts by dispatch or a [run] commit.
+# 349c: the fund calibration: S on the refunds, L bounded, the cap on (results/349c-fund-calibration/). A study run: starts by dispatch or a [run] commit.
 # A push runs the two situations in parallel; a dispatch takes one. A head commit with [smoke] (and not [run]) runs them at smoke size (20 paths, one seed, 100 years): a check of the driver, not the study.
 name: 349c fund-calibration study
 run-name: 349c ${{ inputs.by || 'code' }} fund-calibration ${{ inputs.stage || 'a and b' }}
@@ -23,8 +23,8 @@ jobs:
     with:
       brief: 349c
       role: ${{ inputs.by || 'code' }}
-      driver: results/fund-calibration/run.py --workers {nproc} --stage ${{ matrix.stage }} ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
-      tables: results/fund-calibration/tables.py out
+      driver: results/349c-fund-calibration/run.py --workers {nproc} --stage ${{ matrix.stage }} ${{ (contains(github.event.head_commit.message, '[smoke]') && !contains(github.event.head_commit.message, '[run]')) && '--smoke' || '' }} --out out
+      tables: results/349c-fund-calibration/tables.py out
       out_dir: out
       artifact: ${{ format('fund-calibration-{0}-{1}', matrix.stage, github.run_id) }}
       print: ${{ format('tables_{0}.md meta.json', matrix.stage) }}

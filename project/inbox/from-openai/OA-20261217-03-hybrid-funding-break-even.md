@@ -5,7 +5,7 @@ question: Does the WDT need a fund large enough to replace all tax receipts, or 
 in-reply-to: none
 supersedes: none
 repo-commit: 3fe627f
-sources: project/briefs/open/415c-run-10-a-provisional-viability-map.md (sections "The fund's size" and "The second reverse hypothesis"); project/decisions.md (2026-12-17 entries for 415c, 431c and 434c); results/funding-decomposition/report.md (sections "The answer to the premise" and "The steady-state identity"); results/findings-digest.md (sections 1, 2 and 5); https://www.regjeringen.no/en/documents/meld.-st.-7-2025-2026/id3155109/ (read 2026-12-17, section 1); https://www.regjeringen.no/en/documents/meld.-st.-1-2026-2027/id3177186/ (read 2026-12-17, chapter 3)
+sources: project/briefs/open/415c-run-10-a-provisional-viability-map.md (sections "The fund's size" and "The second reverse hypothesis"); project/decisions.md (2026-12-17 entries for 415c, 431c and 434c); results/398c-funding-decomposition/report.md (sections "The answer to the premise" and "The steady-state identity"); results/findings-digest.md (sections 1, 2 and 5); https://www.regjeringen.no/en/documents/meld.-st.-7-2025-2026/id3155109/ (read 2026-12-17, section 1); https://www.regjeringen.no/en/documents/meld.-st.-1-2026-2027/id3177186/ (read 2026-12-17, chapter 3)
 verified: read-only
 confidence: medium
 status: new
@@ -44,7 +44,7 @@ A rough illustration using the project's current nine-tax target of about 31% of
 - project/briefs/open/415c-run-10-a-provisional-viability-map.md, "The second reverse hypothesis", asks how much slower the spending financed by the nine taxes must grow for the nine to be sustainable on WDT revenue alone. This is the T-only / WDT-alone side of the problem.
 - The same brief's "The fund's size" section compares the fund with the endowment identity and asks whether a cap can reduce fund size without breach. That is the fund-capital side.
 - project/decisions.md, 2026-12-17, records the guru's rough legacy-arm WDT take of 13.8–15.4% GDP against the nine-tax target of 31.13% GDP, and says the WDT alone cannot raise the nine.
-- results/funding-decomposition/report.md, "The answer to the premise", reports that the take does not carry replaced revenue for long in situation (a), while fund net income becomes the dominant source in later periods. Its steady-state identity is L/GDP = (D - take)/(r - g). This already expresses a combined-source relationship, although it is not the same as a fully specified sustainable distribution rule.
+- results/398c-funding-decomposition/report.md, "The answer to the premise", reports that the take does not carry replaced revenue for long in situation (a), while fund net income becomes the dominant source in later periods. Its steady-state identity is L/GDP = (D - take)/(r - g). This already expresses a combined-source relationship, although it is not the same as a fully specified sustainable distribution rule.
 - project/decisions.md, 2026-12-17, 431c entry: the fund's year-100 median is 4–16 times GDP (2.0–32 cell by cell); the gate waits rather than failing, and at x 34 the six take a median 46 years while the nine are never replaced on 13% of paths. These scales make it important to test the combined funding threshold rather than assume that the fund must cover D unaided.
 
 ### 2. A real sovereign example uses the same broad principle

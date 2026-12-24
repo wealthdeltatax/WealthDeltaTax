@@ -1,6 +1,6 @@
 """390c: why the run starts at household wealth 5.65 x GDP against the register's I-D4a 6.14. Run from the repo root: python -I results/wealth-reconcile/reconcile.py [--out DIR]
 Plain arithmetic on the committed pack, register and lever files (no model code is imported and no model runs): it rebuilds the opening wealth line by line as `core/base.py` (the tail, the lines) and
-`runner/runner.py` `shaped` (the wealth scale and the launch loss I-D5a on the payer lines) do, and sets each step against the register's 6.14 and the run's 5.65 (results/fund-targets/report.md section 3; results/fund-size/report.md).
+`runner/runner.py` `shaped` (the wealth scale and the launch loss I-D5a on the payer lines) do, and sets each step against the register's 6.14 and the run's 5.65 (results/340c-fund-targets/report.md section 3; results/383c-fund-size/report.md).
 Writes reconcile.csv (the steps) and lines.csv (the 14 lines). Every constant is read from a file; the two that are not in a file are named below (WAVE_GDP_BN from research/notes/102r, RUN_Y1 from fund-targets)."""
 import csv, json, os, sys
 
@@ -43,8 +43,8 @@ steps = [('R', 'the register I-D4a (on the pack GDP 2,211.48bn, rounded)', R('I-
          ('A', 'the pack total: the ten deciles summed (WAS Round 8, GB households 2020-22) over the pack GDP', total, total / gdp, 'data/country-packs/GBR/wealth_distribution.csv'),
          ('D', f'+ the missing wealth at the top (I-D4e {100 * extra:g}% of the survey total): the base the model builds (`wealth_to_gdp`)', base_total, base_total / gdp, 'core/base.py `tail`'),
          ('E', f'x one minus the launch loss I-D5a ({100 * loss:g}%) on the payer lines (wealth per adult at or above W_min {1e6 * w_min_m:,.0f} pounds)', shaped_total, shaped_total / gdp, 'runner/runner.py `shaped`'),
-         ('F', f'over the year-1 GDP, gdp0 x (1 + {100 * GDP_G:g}%): the run\'s own divisor', shaped_total, y1, 'core/revenue.py `gdp_index`; results/fund-targets/report.md'),
-         ('G', 'the run, year 1 (median over paths), both situations (observed)', RUN_Y1 * gdp * (1 + GDP_G), RUN_Y1, 'results/fund-targets/report.md section 3; results/fund-size/report.md')]
+         ('F', f'over the year-1 GDP, gdp0 x (1 + {100 * GDP_G:g}%): the run\'s own divisor', shaped_total, y1, 'core/revenue.py `gdp_index`; results/340c-fund-targets/report.md'),
+         ('G', 'the run, year 1 (median over paths), both situations (observed)', RUN_Y1 * gdp * (1 + GDP_G), RUN_Y1, 'results/340c-fund-targets/report.md section 3; results/383c-fund-size/report.md')]
 side = ('C', 'side note, not in the chain: the same pack total on the wave-midpoint GDP 2,284bn (102r: the register\'s 5.94, a GDP not in the pack)', total, total / WAVE_GDP_BN, 'research/notes/102r')
 os.makedirs(OUT, exist_ok=True)
 with open(os.path.join(OUT, 'reconcile.csv'), 'w', newline='', encoding='utf-8') as f:

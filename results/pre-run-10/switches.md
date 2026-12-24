@@ -1,6 +1,6 @@
 # 427c item 4: the switches run 10 reads
 
-Tree: `origin/main` at c2eafec7 plus this branch (no default changed). Defaults are the readers' (`runner/switches.py`, `core/*.py`) and `model/model_v3/levers.json`. "Run 9 BASE" is what `results/headline/run.py` `BASE` and `arms9` set for a cell (run 9, 392c); the run 10 setting of each is 415c's choice, so that column stays open until the grid is approved. 428c and 434c have not merged: add their rows when they do (rerun this table before the S3 report).
+Tree: `origin/main` at c2eafec7 plus this branch (no default changed). Defaults are the readers' (`runner/switches.py`, `core/*.py`) and `model/model_v3/levers.json`. "Run 9 BASE" is what `results/292c-headline/run.py` `BASE` and `arms9` set for a cell (run 9, 392c); the run 10 setting of each is 415c's choice, so that column stays open until the grid is approved. 428c and 434c have not merged: add their rows when they do (rerun this table before the S3 report).
 
 | switch (lever key) | default | what run 9's BASE sets | added by | what a run 10 cell means |
 |---|---|---|---|---|

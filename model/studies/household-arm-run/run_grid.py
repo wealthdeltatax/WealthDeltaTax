@@ -19,7 +19,7 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-DATA = ROOT / 'results' / 'household-arm-run'   # outputs and stored tables stay here until 163c
+DATA = ROOT / 'results' / '124c-household-arm-run'   # outputs and stored tables stay here until 163c
 sys.path[:0] = [str(ROOT / 'model'), str(ROOT / 'model' / 'studies' / 'household-arm-account')]
 
 import account_table as A                                                      # noqa: E402  (setup and SPEC: the same builder and grid point)

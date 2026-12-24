@@ -1,6 +1,6 @@
 """445c: the DR pool and the TP bond on the household arm (design.md). ANALYSIS ONLY: nothing under model/ changes.
 
-Reuses 434c's machinery (results/ldw-household/run.py): the headline capture, `walk`, the scale solver, the household constants. Per (situation, shape) job: the scales of 434c's receipts levels are
+Reuses 434c's machinery (results/434c-ldw-household/run.py): the headline capture, `walk`, the scale solver, the household constants. Per (situation, shape) job: the scales of 434c's receipts levels are
 re-solved on seed 1 (434c's solved scales are not in the repo), every level is walked on the three seeds, and the per-line records are kept (artifact). Everything else is post-processing of those
 records: no walk per setting. Idealised, as the guru ruled (G1 to G6): TP = net payers only; FS only as a bound check; the death phase is the only age proxy; no default on any switch.
 
@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-SPEC = importlib.util.spec_from_file_location('ldw_household_run', HERE.parent / 'ldw-household' / 'run.py')
+SPEC = importlib.util.spec_from_file_location('ldw_household_run', HERE.parent / '434c-ldw-household' / 'run.py')
 LH = importlib.util.module_from_spec(SPEC)
 sys.modules['ldw_household_run'] = LH
 SPEC.loader.exec_module(LH)

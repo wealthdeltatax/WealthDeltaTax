@@ -1,6 +1,6 @@
 """256c: a council tuned to a long wealth stall (rules S1 to S5, alone and with G1) at the corrected reinvestment shares of 255c, in the scenarios none, A1 to A4. ANALYSIS ONLY: nothing under `model/` changes.
-Imports the 253c driver (`results/253c-council-two/council_two.py`: the council hook, A1, A2, `core`, `measures`, `extra`) and the 254c wrapper (`results/headline-corrected/corr.py`). Net financial and pension reading, s = 68.64% (1.1% a year)
-and 98.17% (2.1%), the values solved in 255c (`results/headline-corrected/solve.json`, secant at seed 1, x 5%, 1,000 paths); household arm, `median_mid`, 217c schedule, n 3, p 0.75, o 20 bp, E0, seed 20261118.
+Imports the 253c driver (`results/253c-council-two/council_two.py`: the council hook, A1, A2, `core`, `measures`, `extra`) and the 254c wrapper (`results/255c-headline-corrected/corr.py`). Net financial and pension reading, s = 68.64% (1.1% a year)
+and 98.17% (2.1%), the values solved in 255c (`results/255c-headline-corrected/solve.json`, secant at seed 1, x 5%, 1,000 paths); household arm, `median_mid`, 217c schedule, n 3, p 0.75, o 20 bp, E0, seed 20261118.
 Rules (each decides year t from information up to year t: payer wealth over GDP and receipts of rows <= t, the fund's L and its targets; no later value is read):
   S1  stall detector: g5 = ln(Rm(t) / Rm(t-5)) / 5 below 0.5% holds every new step and raises the target n from 3 to 4 (one more year of D + Delta); resumes after g5 above 1% for 3 years running. R is payer wealth over GDP
       (the 237c measure's R); Rm(t) is its mean over years t-2 to t (a three-year end, to keep one market year from firing the detector; the brief names the trailing 5 years, this is the smoothing, see the report).
@@ -39,7 +39,7 @@ sys.argv = _argv
 import numpy as np
 from model_v3.core import revenue as rv, schedule as sched, fund_design as fd
 from model_v3.runner import arm as ARM
-C = _load('corr', 'results/headline-corrected/corr.py')
+C = _load('corr', 'results/255c-headline-corrected/corr.py')
 sw = ct.sw
 TOL, T = ct.TOL, ct.T
 PARAM = {0: 0.0, 1: 68.63866446927624, 2: 98.16538590827543}                       # percent of the yield reinvested (255c solve.json)

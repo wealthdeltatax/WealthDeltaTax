@@ -101,7 +101,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 314c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | GDP and wage draws jointly with the asset returns, in a driver | decisions: no model lever for GDP noise (guru note, 2026-12-07) | `results/gdp-draws/` (`report.md`, `run-47998385202`); `levers.json` has no GDP-shock lever | matches |
+| 1 | GDP and wage draws jointly with the asset returns, in a driver | decisions: no model lever for GDP noise (guru note, 2026-12-07) | `results/314c-gdp-draws/` (`report.md`, `run-47998385202`); `levers.json` has no GDP-shock lever | matches |
 
 ### 315c
 | # | Instruction | Reported | Code or file | Status |
@@ -173,7 +173,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
 | 1 | Writer for `point.json`, `fan.csv`, `ribbons.csv`, `cube.csv`, `levers.csv` | retired | `out/final_run.py:4,26,28` names the files and column sets | matches |
-| 2 | Small dry run | retired | `results/final-run-dry/` (`point.json`, `fan.csv`, `ribbons.csv`, `cube.csv`, `levers.csv`, `equality.json`, `run.py`) | matches |
+| 2 | Small dry run | retired | `results/334c-final-run-dry/` (`point.json`, `fan.csv`, `ribbons.csv`, `cube.csv`, `levers.csv`, `equality.json`, `run.py`) | matches |
 
 ### 335c
 | # | Instruction | Reported | Code or file | Status |
@@ -210,7 +210,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 340c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Read-only study of how S and L are sized and why L grows | retired | `results/fund-targets/` (`report.md`, `run.py`, `tables_a.md`) | matches |
+| 1 | Read-only study of how S and L are sized and why L grows | retired | `results/340c-fund-targets/` (`report.md`, `run.py`, `tables_a.md`) | matches |
 
 ### 341c
 | # | Instruction | Reported | Code or file | Status |
@@ -260,18 +260,18 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 349c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | S on the refunds, L bounded, cap on: a sweep of S rules at s 3 and 6 | retired | `results/fund-calibration/` (`report.md`, `run.py`, `tables_a.md`, `tables_b.md`); `report.md:5` lists A2 and A3 at s 3 and 6 | matches |
+| 1 | S on the refunds, L bounded, cap on: a sweep of S rules at s 3 and 6 | retired | `results/349c-fund-calibration/` (`report.md`, `run.py`, `tables_a.md`, `tables_b.md`); `report.md:5` lists A2 and A3 at s 3 and 6 | matches |
 
 ### 350c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Fund cap with L bounded, S on A2 at s 6 | retired | `results/fund-cap/` (`report.md`, `run.py`, `early_check.py`, `runs.jsonl.gz`) and `fund-cap-council`, `fund-cap-fix`, `fund-cap-trace` exist; none is named 350c in the folder list | cannot tell (which folder holds 350c) |
+| 1 | Fund cap with L bounded, S on A2 at s 6 | retired | `results/207c-fund-cap/` (`report.md`, `run.py`, `early_check.py`, `runs.jsonl.gz`) and `fund-cap-council`, `fund-cap-fix`, `fund-cap-trace` exist; none is named 350c in the folder list | cannot tell (which folder holds 350c) |
 
 ### 351c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Four fund checks before the headline run | retired | `results/fund-checks/run.py` and `results/343c-code-review/fund-checks.md` | matches |
-| 2 | The folder `results/fund-checks/` has a report | brief | the folder holds only `run.py` (the report is in `results/343c-code-review/`) | differs (no report in the results folder; it is under `code-review`) |
+| 1 | Four fund checks before the headline run | retired | `results/351c-fund-checks/run.py` and `results/343c-code-review/fund-checks.md` | matches |
+| 2 | The folder `results/351c-fund-checks/` has a report | brief | the folder holds only `run.py` (the report is in `results/343c-code-review/`) | differs (no report in the results folder; it is under `code-review`) |
 
 ## Briefs 352 to 358
 
@@ -288,7 +288,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 354c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Non-payer saving (M4a to M4c) covers the nine taxes, not only the six; lever | retired | `levers.json` `incidence_scope`; `core/burden.py:42` `SCOPES = ('six', 'nine')` with the comment "354c: the lever `incidence_scope`"; `results/incidence-nine/` | matches |
+| 1 | Non-payer saving (M4a to M4c) covers the nine taxes, not only the six; lever | retired | `levers.json` `incidence_scope`; `core/burden.py:42` `SCOPES = ('six', 'nine')` with the comment "354c: the lever `incidence_scope`"; `results/354c-incidence-nine/` | matches |
 | 2 | Brief names `lever_smoke.json` | brief text | the list is the folder `lever_smoke/` | superseded (407c) |
 
 ### 355c
@@ -323,7 +323,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 360c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Trace the `fund_cap` `replace` cells in `results/fund-cap-trace/`; no `model/` file | retired | `results/fund-cap-trace/` exists | matches |
+| 1 | Trace the `fund_cap` `replace` cells in `results/360c-fund-cap-trace/`; no `model/` file | retired | `results/360c-fund-cap-trace/` exists | matches |
 
 ### 361c
 | # | Instruction | Reported | Code or file | Status |
@@ -358,7 +358,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 366c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Fix the dry-mode import horizon in the study; touch `results/ledger-sizes/` and `model-specs/assumptions-ledger.md`, not `results/headline/run.py`, not `model/` | PR 148 merged 2026-12-11 | `results/ledger-sizes/` (`report.md`, `run.py`, `sizes.json`, `tables.md`); the ledger lists sizes (`assumptions-ledger.md:5`) | matches |
+| 1 | Fix the dry-mode import horizon in the study; touch `results/ledger-sizes/` and `model-specs/assumptions-ledger.md`, not `results/292c-headline/run.py`, not `model/` | PR 148 merged 2026-12-11 | `results/ledger-sizes/` (`report.md`, `run.py`, `sizes.json`, `tables.md`); the ledger lists sizes (`assumptions-ledger.md:5`) | matches |
 
 ### 367c
 | # | Instruction | Reported | Code or file | Status |
@@ -443,14 +443,14 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 380c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Make the flow means order-independent with `fsum` | PR 155 | `results/headline/run.py:198` computes totals as exact Python integers (units of 2^-80); `:784` uses them; no `fsum` in `results/headline/`, `out/` or `runner/` | differs (exact integers instead of `fsum`; the stated goal, the same mean under any chunking, is what the test checks) |
+| 1 | Make the flow means order-independent with `fsum` | PR 155 | `results/292c-headline/run.py:198` computes totals as exact Python integers (units of 2^-80); `:784` uses them; no `fsum` in `results/292c-headline/`, `out/` or `runner/` | differs (exact integers instead of `fsum`; the stated goal, the same mean under any chunking, is what the test checks) |
 | 2 | A test | PR 155 | `tests/model/model_v3/test_headline_flow_totals.py:35` `test_two_chunkings_give_the_same_bytes`, `:45`, `:53` | matches |
 | 3 | `headline-dry.yml` only if needed | brief | `headline-dry.yml` and `headline-dry-run9.yml` exist | cannot tell |
 
 ### 381c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | A failure-share column for each ribbon row | PR 156 | `results/headline/run.py:452,460` (`SHARE_COLUMNS` appended after x and levy, 381c); `out/final_run.py:28` `ribbons.csv` columns list the quantiles and `label` only | differs (the share columns are added by the study driver, not by the writer's column list in `final_run.py`, which the brief names) |
+| 1 | A failure-share column for each ribbon row | PR 156 | `results/292c-headline/run.py:452,460` (`SHARE_COLUMNS` appended after x and levy, 381c); `out/final_run.py:28` `ribbons.csv` columns list the quantiles and `label` only | differs (the share columns are added by the study driver, not by the writer's column list in `final_run.py`, which the brief names) |
 | 2 | A test | brief | not found by name | cannot tell |
 
 ### 382c
@@ -461,7 +461,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 383c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Why L reaches 1,000 percent of GDP, in `results/fund-size/` | status "done" | `results/fund-size/` (`report.md`, `run.py`, `median_L.csv`, `reactive_L.csv`, `crossings.csv`, `bases.csv`) | matches |
+| 1 | Why L reaches 1,000 percent of GDP, in `results/383c-fund-size/` | status "done" | `results/383c-fund-size/` (`report.md`, `run.py`, `median_L.csv`, `reactive_L.csv`, `crossings.csv`, `bases.csv`) | matches |
 
 ### 384r
 | # | Instruction | Reported | Code or file | Status |
@@ -492,7 +492,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 388c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Headline printers and pages on the three failure axes; no model change | status "done" | `results/headline/dry_tables.py`; `tests/model/model_v3/test_headline_path_axes.py` | matches |
+| 1 | Headline printers and pages on the three failure axes; no model change | status "done" | `results/292c-headline/dry_tables.py`; `tests/model/model_v3/test_headline_path_axes.py` | matches |
 
 ### 389c
 | # | Instruction | Reported | Code or file | Status |
@@ -512,8 +512,8 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 392c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Run 9: the full suite; records under `results/181c-final-run/` (new) | S1 PR 189, S2 PRs 199, 205, 213 merged 2026-12-14 | `results/181c-final-run/` holds runs 2 to 8 and `2026-12-12-selected-bracket`; no run 9 folder; the study files are `results/headline/run9-report.md`, `run9-grid-proposal.md`, `run9-predictions.md`, `run9-s2-plan.md`, `arms9.py`; workflow `headline-dry-run9.yml` | differs (the brief names `results/181c-final-run/` for run 9 and the folder is absent; the run 9 report is in `results/headline/`) |
-| 2 | `results/headline/predictions.md` | brief | `results/headline/predictions.md` and `run9-predictions.md` exist | matches |
+| 1 | Run 9: the full suite; records under `results/181c-final-run/` (new) | S1 PR 189, S2 PRs 199, 205, 213 merged 2026-12-14 | `results/181c-final-run/` holds runs 2 to 8 and `2026-12-12-selected-bracket`; no run 9 folder; the study files are `results/292c-headline/run9-report.md`, `run9-grid-proposal.md`, `run9-predictions.md`, `run9-s2-plan.md`, `arms9.py`; workflow `headline-dry-run9.yml` | differs (the brief names `results/181c-final-run/` for run 9 and the folder is absent; the run 9 report is in `results/292c-headline/`) |
+| 2 | `results/292c-headline/predictions.md` | brief | `results/292c-headline/predictions.md` and `run9-predictions.md` exist | matches |
 
 ### 393w
 | # | Instruction | Reported | Code or file | Status |
@@ -538,7 +538,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 396c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Flow-limited fund rule: a spending-rule module, hook in the waterfall, lever `flow_cap`, default off | S1 PR 185, S2 PR 190, S3 PR 202 | `core/flow_rule.py`; `levers.json:41-42` `flow_cap: off`, note cites `results/flow-limited-fund/design.md`; `tests/model/model_v3/test_flow_rule.py`; `results/flow-limited-fund/` | matches |
+| 1 | Flow-limited fund rule: a spending-rule module, hook in the waterfall, lever `flow_cap`, default off | S1 PR 185, S2 PR 190, S3 PR 202 | `core/flow_rule.py`; `levers.json:41-42` `flow_cap: off`, note cites `results/396c-flow-limited-fund/design.md`; `tests/model/model_v3/test_flow_rule.py`; `results/396c-flow-limited-fund/` | matches |
 
 ### 397c
 | # | Instruction | Reported | Code or file | Status |
@@ -549,7 +549,7 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### 398c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | What funds the replaced taxes by decade, in `results/funding-decomposition/`; no model file | status "done" | `results/funding-decomposition/` (`report.md`, `run.py`, `tables.py`) | matches |
+| 1 | What funds the replaced taxes by decade, in `results/398c-funding-decomposition/`; no model file | status "done" | `results/398c-funding-decomposition/` (`report.md`, `run.py`, `tables.py`) | matches |
 
 ### 399c
 | # | Instruction | Reported | Code or file | Status |
@@ -573,12 +573,12 @@ Status lines of retired briefs were corrected by the guru on 2026-12-21 (commit 
 ### Every `differs`
 - 307c row 1: the study found the step at x = 100/6, not "between 16.6 and 16.94" as the brief says.
 - 311c row 3: `effect_asset_pass` (0.5), `effect_capital_share` (0.4) and `effect_ramp_years` (20) are not 0 by default; the brief says every effect lever defaults to 0.
-- 351c row 2: `results/fund-checks/` holds only `run.py`; the report is `results/343c-code-review/fund-checks.md`.
+- 351c row 2: `results/351c-fund-checks/` holds only `run.py`; the report is `results/343c-code-review/fund-checks.md`.
 - 370c row 2: the brief names `tests/model/model_v3/acceptance.md`; the file is `model-specs/acceptance.md`.
 - 373c row 2: the brief names dashboard screenshots; `results/230c-dashboard/screenshots/` does not exist.
-- 380c row 1: the brief says `fsum`; the code uses exact integers (units of 2^-80) at `results/headline/run.py:198`.
-- 381c row 1: the brief names `out/final_run.py` for the failure-share columns; they are added in `results/headline/run.py:452,460`.
-- 392c row 1: the brief puts run 9 under `results/181c-final-run/`; that folder has no run 9 (the report is `results/headline/run9-report.md`).
+- 380c row 1: the brief says `fsum`; the code uses exact integers (units of 2^-80) at `results/292c-headline/run.py:198`.
+- 381c row 1: the brief names `out/final_run.py` for the failure-share columns; they are added in `results/292c-headline/run.py:452,460`.
+- 392c row 1: the brief puts run 9 under `results/181c-final-run/`; that folder has no run 9 (the report is `results/292c-headline/run9-report.md`).
 - 394c row 3: the brief names tests under `tests/project/`; the test found is `tests/model/data/test_parameter_provenance.py`.
 - 395r row 2: the brief says the notes stay on the `inbox/openai` branch; they are on main in `project/inbox/from-openai/`.
 
@@ -595,9 +595,9 @@ None found.
 317c row 3 (the `controlled` threshold path, 364c); 336c row 2 (`cap_release`, `fund_cap_gap` 450c); 356c row 2 (the tranche pace map).
 
 ### Orphans and dead items
-- `results/181c-final-run/` has no run 9 folder although 392c says run 9 is recorded there; run 9 exists as study files in `results/headline/` and as artifacts.
+- `results/181c-final-run/` has no run 9 folder although 392c says run 9 is recorded there; run 9 exists as study files in `results/292c-headline/` and as artifacts.
 - `results/230c-dashboard/screenshots/` is missing (373c); the explorer (374c) files exist.
-- Not found by name: the 350c results folder (`results/fund-cap`, `fund-cap-council`, `fund-cap-fix`, `fund-cap-trace` exist; `results/INDEX.md` names 207c for `fund-cap`).
+- Not found by name: the 350c results folder (`results/207c-fund-cap`, `fund-cap-council`, `fund-cap-fix`, `fund-cap-trace` exist; `results/INDEX.md` names 207c for `fund-cap`).
 - The 322r to 332r notes were matched by file name only; their contents were not read.
 
 ### Checks not done here

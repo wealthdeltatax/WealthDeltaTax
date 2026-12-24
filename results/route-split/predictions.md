@@ -4,7 +4,7 @@ Basis: 428c's rough sweep (200 paths, one seed, unreactive council) and the stor
 
 | # | Prediction | What would make it wrong |
 |---|---|---|
-| 1 | **The register-mix honest cell reproduces the stored base** (`results/fund-rules/runs.csv`, `uncapped`, a x 34, seed 20261118): all 110 fields equal | any field differs |
+| 1 | **The register-mix honest cell reproduces the stored base** (`results/436c-fund-rules/runs.csv`, `uncapped`, a x 34, seed 20261118): all 110 fields equal | any field differs |
 | 2 | **Tax in years 1 to 30 moves most** across mixes, in the order of the fungible and self-declared shares: "UK, little self-declaring" highest, "UK, all self-declared" lowest, the register between; the spread across the five named mixes is at least 25% of the register's value in each of a and b at x 10 | a spread under 25%, or another order |
 | 3 | **Tax in years 31 to 100 moves the other way**, by less in points than years 1 to 30 | the same direction, or a larger move |
 | 4 | **The nine's completion year** differs across the five named mixes by at most 10 years in each cell, and by less than the range over the three seeds in at least half the cells | a mix range over 10 years, or seeds much tighter than mixes in most cells |

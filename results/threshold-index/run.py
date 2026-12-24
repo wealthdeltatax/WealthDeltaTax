@@ -1,5 +1,5 @@
 """424c: the payment threshold indexed to GDP per head (`gdp_pc`, the default), to the lines' asset values (`asset`) or held in pounds (`none`), side by side (brief 424c; model-specs/phased-threshold-plan.md, Index of the threshold).
-READ-ONLY on the model: 288c's `cell()` and `run_cell()` (results/headline/run.py), imported as 411c and 419c do: situation a, levy coupled to retirement (411c), holder settings central, x 10, end threshold GBP 150k, productivity none and
+READ-ONLY on the model: 288c's `cell()` and `run_cell()` (results/292c-headline/run.py), imported as 411c and 419c do: situation a, levy coupled to retirement (411c), holder settings central, x 10, end threshold GBP 150k, productivity none and
 10% (419c's p10: capital share 0.4, asset pass 0.5), the index set through the lever `threshold_path` `index`. Six cells; each a scenario, not a recommendation, NO setting is chosen.
 Early check: with `gdp_pc` the breach shares must be 22.7 (none) and 25.7 (p10), the 419c cells, else the run stops. Read, not a stop: `asset` with productivity none should be near 22.7.
 Actions only (but --smoke: 20 paths, 150 years): NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/threshold-index/run.py --workers N --out out [--smoke]"""
@@ -12,7 +12,7 @@ ARGS = ap.parse_args()
 sys.path.insert(0, 'model')
 _argv = sys.argv
 sys.argv = ['x', '--mode', 'full', '--confirm-full', '288c', '--workers', '1', '--out', '/tmp/_hr_unused']          # 288c's driver parses its own arguments at import; its main() does not run
-_s = importlib.util.spec_from_file_location('hr', 'results/headline/run.py')
+_s = importlib.util.spec_from_file_location('hr', 'results/292c-headline/run.py')
 hr = importlib.util.module_from_spec(_s)
 sys.modules['hr'] = hr
 _s.loader.exec_module(hr)

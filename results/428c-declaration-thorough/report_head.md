@@ -1,6 +1,6 @@
 # 428c S2: final wealth and government receipts against the declaration ratio
 
-Tree: branch `code/428c-declaration-thorough`. Local run, **no Actions run**. 200 paths, one seed (20261118), 300 years, the headline point cell of `results/headline/run.py` (household arm, unreactive council, x 10, N1). `measure.py` writes `measure.csv` (324 rows); `report.py` writes this file. Not the population run (S3) and not a result for a paper.
+Tree: branch `code/428c-declaration-thorough`. Local run, **no Actions run**. 200 paths, one seed (20261118), 300 years, the headline point cell of `results/292c-headline/run.py` (household arm, unreactive council, x 10, N1). `measure.py` writes `measure.csv` (324 rows); `report.py` writes this file. Not the population run (S3) and not a result for a paper.
 
 ## What is measured
 

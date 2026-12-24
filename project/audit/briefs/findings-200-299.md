@@ -346,8 +346,8 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 248c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Index cases for `il`, driver, no `model/` change | merged | `results/index-sensitivity/index_sens.py`, `boundary.csv`, `index_path.csv` | matches |
-| 2 | Result: only fixed real pounds keeps the rate up | reported | `results/index-sensitivity/report.md:7` ("Only no indexation (d) holds the rate near its year-1 level") | matches |
+| 1 | Index cases for `il`, driver, no `model/` change | merged | `results/248c-index-sensitivity/index_sens.py`, `boundary.csv`, `index_path.csv` | matches |
+| 2 | Result: only fixed real pounds keeps the rate up | reported | `results/248c-index-sensitivity/report.md:7` ("Only no indexation (d) holds the rate near its year-1 level") | matches |
 
 ### 249c
 | # | Instruction | Reported | Code or file | Status |
@@ -365,14 +365,14 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 251c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Two headline cases at 1,000 paths and three seeds on the 247c route | boundary 3.28 and 5.59 | `results/headline-cases/report.md:11-12` (3.28, 5.59) | matches |
-| 2 | Two-row table of quotable numbers | reported | `results/headline-cases/quotable.csv` | matches |
+| 1 | Two headline cases at 1,000 paths and three seeds on the 247c route | boundary 3.28 and 5.59 | `results/251c-headline-cases/report.md:11-12` (3.28, 5.59) | matches |
+| 2 | Two-row table of quotable numbers | reported | `results/251c-headline-cases/quotable.csv` | matches |
 | 3 | The 50 and 85 percent stand for 1.1 and 2.1 percent growth | "corrected" after 254c | `report.md:16` gives 3.2 on net financial and pension, 5.0 if all classes | superseded (252c, 254c) |
 
 ### 252c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Analysis driver in `results/gap/`, class split | gap is a class effect (all classes 5.04, net financial and pension 3.21) | `results/gap/report.md:6-7`; `all_back.json`, `all_body.json`, `all_flat.json` | matches |
+| 1 | Analysis driver in `results/252c-gap/`, class split | gap is a class effect (all classes 5.04, net financial and pension 3.21) | `results/252c-gap/report.md:6-7`; `all_back.json`, `all_body.json`, `all_flat.json` | matches |
 | 2 | Property raises the boundary, pension lowers it | reported | `report.md:7` | matches |
 
 ## Briefs 253 to 258
@@ -394,7 +394,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 255c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Headline boundary at corrected shares, 1,000 paths, three seeds | boundary 3.27 (net financial and pension) and 5.34 at 2.1 percent | `results/headline-corrected/report.md:33-34` (3.27, 5.34) | matches |
+| 1 | Headline boundary at corrected shares, 1,000 paths, three seeds | boundary 3.27 (net financial and pension) and 5.34 at 2.1 percent | `results/255c-headline-corrected/report.md:33-34` (3.27, 5.34) | matches |
 | 2 | Council study at the corrected shares | G1 beats passive in 18 of 18 pairs | `results/255c-council-corrected/` (`council.py`, `boundary.csv`, `report.md`) | matches |
 | 3 | Pair count, graceful-slowdown measures | reported | report not re-read | cannot tell |
 | 4 | "5.31 on all classes" | status line | `headline-corrected` all-classes row not read | cannot tell |
@@ -448,7 +448,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 ### 263c
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
-| 1 | Driver on the 256c council hook, no `model/` change | PR 52 | `results/funding-ratio/` (`fr.py`, `tables.py`, `report.md`) | matches |
+| 1 | Driver on the 256c council hook, no `model/` change | PR 52 | `results/263c-funding-ratio/` (`fr.py`, `tables.py`, `report.md`) | matches |
 | 2 | FR1 to FR4 definitions | reported | `report.md:13-17` defines FR1 to FR4 (FR4 uses a volatility haircut, FR1 to FR3 do not) | matches |
 | 3 | FR3 and FR4 give zero fund failure in A1, A2 at x 3 | reported | `report.md:27` FR3 row shows 0.00 in one column; FR4 row not read | cannot tell |
 
@@ -674,7 +674,7 @@ Statuses: `matches`, `not in code`, `in code, not instructed`, `differs`, `super
 | # | Instruction | Reported | Code or file | Status |
 |---|---|---|---|---|
 | 1 | Lever for 100 to 300 years | decisions 2026-12-07: retired, PR 83 | `levers.json:88` `horizon_years: 100`; `runner/runner.py:116,187-190` (whole number from 100 to 300) | matches |
-| 2 | Results folder | brief | `results/horizon/` | matches |
+| 2 | Results folder | brief | `results/295c-horizon/` | matches |
 | 3 | Status line | `review (PR open)` in `done/` | | differs (stale) |
 
 ### 296c

@@ -1,6 +1,6 @@
 """257c tables from the saved outputs of rob.py and rob_council.py (no model run). Run from the repo root:  python -I results/robustness/tables.py DIR [--out OUT]
 DIR holds one folder per item as the Actions artifacts unpack: item1/ item5/ item6a/ item6b/ (the headline-corrected files: headline_points.json, headline_paths.npz, headline_series.npz, headline_factors.csv, solve.json) and item2/ item3/ (council_item2.json, council_item3.json).
-The committed 255c files are the comparison: `results/headline-corrected/` (boundary.csv, solve.json) and `results/255c-council-corrected/results.json` (seed 20261118 at 1,000 paths for P0 and G1). The committed item 4 files are `results/robustness/item4_*.json`.
+The committed 255c files are the comparison: `results/255c-headline-corrected/` (boundary.csv, solve.json) and `results/255c-council-corrected/results.json` (seed 20261118 at 1,000 paths for P0 and G1). The committed item 4 files are `results/robustness/item4_*.json`.
 Writes under OUT (default DIR): tables.md and the csv files named in it."""
 import sys, os, json, csv, glob, argparse
 import numpy as np
@@ -96,8 +96,8 @@ def rows_by_x(tag, h):
     return rows
 
 
-low_b = {int(r['s']): r for r in csv.DictReader(open('results/headline-corrected/boundary.csv'))}
-low_solve = json.load(open('results/headline-corrected/solve.json'))
+low_b = {int(r['s']): r for r in csv.DictReader(open('results/255c-headline-corrected/boundary.csv'))}
+low_solve = json.load(open('results/255c-headline-corrected/solve.json'))
 prev = json.load(open('results/255c-council-corrected/results.json'))
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------- item 1: the high reading next to the low one

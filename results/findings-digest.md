@@ -18,7 +18,7 @@ Brief 406w, 2026-12-13; updated by brief 414w, 2026-12-16 and brief 437w, 2026-1
 5. **Part of the assessed gain tax was charged to nothing** (42% in the traced cell). A switch that collects it as a lien is built, off by default (block 2).
 6. **New lever studies:** two-phase council, falling required taxes, coupled corporate levy, levy top-up, threshold indexation (blocks 4 and 7).
 
-**Terms.** Source: `model-specs/limitations.md`, `results/proactive-council/report.md`, `results/382c-failure-archetypes/report.md`, `results/fund-size/report.md`.
+**Terms.** Source: `model-specs/limitations.md`, `results/proactive-council/report.md`, `results/382c-failure-archetypes/report.md`, `results/383c-fund-size/report.md`.
 - Situations (a) and (b): wealth growth of 1.1 and 2.1 points over GDP. They are never pooled.
 - x: the pace, the share of a retired tax's original receipts removed each year, in %. N1, N2, N3: corporate levy tranches of rising size.
 - D: the replaced revenue. L: the fund's long reserve. Runway: years that L covers the gap between D and the cash paid.
@@ -36,7 +36,7 @@ Brief 406w, 2026-12-13; updated by brief 414w, 2026-12-16 and brief 437w, 2026-1
 | (a) | 95 (78 to 120) | 222 (196 to 255) |
 | (b) | 78 (72 to 89) | 195 (180 to 217) |
 
-**Run 9, rebased pack.** Basis: x 5 to 70, N1, proactive council lag 1 beside unreactive, three seeds of 1,000 paths, 300 years; median years from launch. ">300" means not by year 300. Source: `results/headline-second-reading/report.md`.
+**Run 9, rebased pack.** Basis: x 5 to 70, N1, proactive council lag 1 beside unreactive, three seeds of 1,000 paths, 300 years; median years from launch. ">300" means not by year 300. Source: `results/408c-headline-second-reading/report.md`.
 
 | x | 10 | 20 | 30 | 70 |
 |---|---|---|---|---|
@@ -51,7 +51,7 @@ The council does not speed or slow the six (within 0.5 years of unreactive). The
 
 ## 2. Where the money comes from over time
 
-Basis: x 10, N1, unreactive, 1,000 paths, seed 20261118, 300 years, fixed 4.74% fund return. Source: `results/funding-decomposition/report.md`.
+Basis: x 10, N1, unreactive, 1,000 paths, seed 20261118, 300 years, fixed 4.74% fund return. Source: `results/398c-funding-decomposition/report.md`.
 
 The wealth-tax take does not carry the replaced revenue for long; the fund's net income does.
 
@@ -66,7 +66,7 @@ The wealth-tax take does not carry the replaced revenue for long; the fund's net
 
 In (a) the take falls although payers' wealth over GDP rises from 5.05 to 16.98 x. In (b) it rises until about year 200 and then falls. The net settlement, the net take over the gross rate times gain, falls in both; its cause inside the model has not been traced. In (a) fund net income turns positive at about year 61-70 and carries 97% of D in years 91-100 and 213% in years 191-200 (the excess builds L). In (b) it turns positive at about year 81-90. So the result rests on the fund's return at a very large L (block 6).
 
-**The return carries the fund, in the mean only.** In (a), run 9 unreactive, the fund's return exceeds the take in every decade from year 21 at x 5 to 50 and is 97% of gross additions in years 91 to 100 at x 5 and 10. This is carried by the paths that compound: at x 30 the median fund is 30% of GDP at year 100 against a mean of 959%. Source: `results/headline-second-reading/report.md`.
+**The return carries the fund, in the mean only.** In (a), run 9 unreactive, the fund's return exceeds the take in every decade from year 21 at x 5 to 50 and is 97% of gross additions in years 91 to 100 at x 5 and 10. This is carried by the paths that compound: at x 30 the median fund is 30% of GDP at year 100 against a mean of 959%. Source: `results/408c-headline-second-reading/report.md`.
 
 **Early years.** Under the proactive council nothing is replaced in years 1 to 10; the pace x, not the runway, limits the next four decades. Source: `results/limits-of-the-nine/report.md`.
 
@@ -100,7 +100,7 @@ In (a), a larger levy lowers the breach share: at x 10, 8.1 at N2 and 5.0 at N3;
 
 **On the rebased pack.** Political failure falls in 27 of the 32 grid cases and rises in none (mean 0.9 points); the fixed-return cell moves from 15.8 to 15.1% in (a) and 0.6 to 0.5% in (b). Source: `results/pack-rebase/report.md`, `results/return-size-drift/report.md`.
 
-**Run 9, unreactive and council.** Basis: N1, three seeds, rebased pack; share of paths that breach, %. Source: `results/headline-second-reading/report.md`.
+**Run 9, unreactive and council.** Basis: N1, three seeds, rebased pack; share of paths that breach, %. Source: `results/408c-headline-second-reading/report.md`.
 
 | x | 5 | 10 | 20 | 30 | 70 |
 |---|---|---|---|---|---|
@@ -135,11 +135,11 @@ In (a), a larger levy lowers the breach share: at x 10, 8.1 at N2 and 5.0 at N3;
 
 ## 5. Fund size and caps
 
-**Uncapped size.** Basis: x 10 unless stated, N1, unreactive, 1,000 paths, seed 20261118. Source: `results/fund-size/report.md`.
+**Uncapped size.** Basis: x 10 unless stated, N1, unreactive, 1,000 paths, seed 20261118. Source: `results/383c-fund-size/report.md`.
 
 L grows because its return compounds: a median 4.77% a year against GDP growth of 1.57%. In (a) the median path's L reaches 100% of GDP at year 16 and 1,000% at year 76. Median L at year 100 in (a) is 2,159, 1,810, 616 and 30% of GDP at x 5, 10, 20 and 30. At x 10 in (a), L is 80% of household wealth at year 50 and 268% at year 100. No size threshold is set.
 
-**Caps.** Basis: N1, 1,000 paths, seed 20261118, 300 years; the excess over the cap is released as faster replacement; proactive council at its base control, lag 1. Source: `results/fund-cap-council/report.md`.
+**Caps.** Basis: N1, 1,000 paths, seed 20261118, 300 years; the excess over the cap is released as faster replacement; proactive council at its base control, lag 1. Source: `results/391c-fund-cap-council/report.md`.
 
 Under the unreactive council every cap from 0.5 to 5 x GDP breaks: 99.7 to 100% of paths breach and the fund is spent. Under the proactive council, share of paths that ever breach, %:
 
@@ -152,9 +152,9 @@ Under the unreactive council every cap from 0.5 to 5 x GDP breaks: 99.7 to 100% 
 
 A cap of 5 x GDP stays near the uncapped rate only at x 20, and at a price: in (a), x 20, the six are retired by year 100 in 53.6% on average against 82.3% uncapped, and median L at year 100 is 157% of GDP against 600%. No cap is chosen.
 
-The cap table above is on the old pack. On run 9 (rebased pack, council lag 1, x 20 and 30) a 5 x GDP cap breaches on 2.8 and 0.07% of paths in (a) and 7.0 and 0.67% in (b), against under 1% uncapped. A 2 x cap breaks the council at x 10 and 20 (48 to 99% breach). Source: `results/headline/run9-report.md`.
+The cap table above is on the old pack. On run 9 (rebased pack, council lag 1, x 20 and 30) a 5 x GDP cap breaches on 2.8 and 0.07% of paths in (a) and 7.0 and 0.67% in (b), against under 1% uncapped. A 2 x cap breaks the council at x 10 and 20 (48 to 99% breach). Source: `results/292c-headline/run9-report.md`.
 
-**A ceiling on the fund's draw** does not turn a failing council into a sound one in any cell, and adds breach years to the proactive council in every ceiling tested (by construction: an unpaid part counts as a breach). No ceiling is chosen. Source: `results/flow-limited-fund/report.md`.
+**A ceiling on the fund's draw** does not turn a failing council into a sound one in any cell, and adds breach years to the proactive council in every ceiling tested (by construction: an unpaid part counts as a breach). No ceiling is chosen. Source: `results/396c-flow-limited-fund/report.md`.
 
 **Not yet read:** a fund size rule from actuarial practice (426c, open), other levies and paces.
 
@@ -162,7 +162,7 @@ The cap table above is on the old pack. On run 9 (rebased pack, council lag 1, x
 
 **The central value.** The mean real total return on wealth is 4.74% a year (arithmetic, UK 1896-2019), with a range of 3.41 to 6.07. Source: `model-specs/inputs.md`.
 
-**A lower mean return.** Basis: rebased pack, x 10, N1, one seed, 1,000 paths; unreactive / proactive, %. Only the fund's return moves. Source: `results/fund-return-asset-base/report.md`.
+**A lower mean return.** Basis: rebased pack, x 10, N1, one seed, 1,000 paths; unreactive / proactive, %. Only the fund's return moves. Source: `results/413c-fund-return-asset-base/report.md`.
 
 | mean return | 3% | 3.5% | 4% | 4.74% | 5.5% |
 |---|---|---|---|---|---|
@@ -172,7 +172,7 @@ The cap table above is on the old pack. On run 9 (rebased pack, council lag 1, x
 
 The proactive council holds breach down but not the share that never completes the nine.
 
-**The fund against an external asset base.** The fund's return falls as its share of the base rises, at an elasticity z. The results stay within 2 points of the fixed-return case up to a year-100 share of about 20% (a) and 35% (b) at z 5, and 10% and 17% at z 1; at z 0.2 they move even below 3% and 5%. In the worst cell (a) breaches on 94% of paths unreactive, 16% proactive. The base sizes are web reads and z has no evidence at this horizon. Source: `results/fund-return-asset-base/report.md`, `map.md`.
+**The fund against an external asset base.** The fund's return falls as its share of the base rises, at an elasticity z. The results stay within 2 points of the fixed-return case up to a year-100 share of about 20% (a) and 35% (b) at z 5, and 10% and 17% at z 1; at z 0.2 they move even below 3% and 5%. In the worst cell (a) breaches on 94% of paths unreactive, 16% proactive. The base sizes are web reads and z has no evidence at this horizon. Source: `results/413c-fund-return-asset-base/report.md`, `map.md`.
 
 **A return that falls with fund size** is a stress, not a forecast. The table below is on the pack before 389c (its fixed column would now read about 15.1 and 0.5 unreactive). Basis: x 10, N1, 1,000 paths, seed 20261118, 300 years. The return falls toward a floor of 1.46% or 3.10% as the fund passes M x GDP; q sets how sharply (1 / 2 in each cell). Share of paths in breach. Source: `results/return-size/report.md`.
 
@@ -202,7 +202,7 @@ Of 128 descent cells, 6 lower the breach share by more than 2 points against the
 
 In (a) the threshold and the size of the take decide failure; in (b) every as-built cell breaches in under 2%. Shape matters at an equal take: scaled to the same wealth-tax equivalent of 1.0% a year, the (a) breach share runs from 8.2% to 34.8%, and at 1.5% from 2.5% to 23.7%. Flatter curves and lower thresholds fail less. No threshold, rate or curve is chosen.
 
-**Why the schedule moves breach so much.** Breach turns on where the median fund sits against the level that carries the replaced revenue on its own return. Near that level a schedule change moves breach by tens of points (spread over nine shapes at x 20: 59.9 in (a), 55.9 in (b)); far above it, little (2.6 in (b) at x 10). A lever's authority therefore depends on the pace. This is a relation of medians, not of paths. Source: `results/headline-second-reading/report.md`.
+**Why the schedule moves breach so much.** Breach turns on where the median fund sits against the level that carries the replaced revenue on its own return. Near that level a schedule change moves breach by tens of points (spread over nine shapes at x 20: 59.9 in (a), 55.9 in (b)); far above it, little (2.6 in (b) at x 10). A lever's authority therefore depends on the pace. This is a relation of medians, not of paths. Source: `results/408c-headline-second-reading/report.md`.
 
 **Threshold indexation.** Basis: (a), coupled levy, x 10, one seed, 1,000 paths. It is a council decision; each is a scenario. Source: `results/threshold-index/report.md`.
 
@@ -227,12 +227,12 @@ The ONS Round 8 wealth workbook held is the version before the 3 December 2026 c
 ## 9. What is not known
 
 - **Where the inputs come from.** Of 457 provenance rows, 142 are data, 75 literature, 185 assumption and 55 not evidenced. Of the 55, 20 are ranked by what they move, 8 do not move the failure axes and 27 are unranked. Source: `model-specs/parameter-provenance.md`.
-- **Seeds.** Run 8's point has one seed; so do the decomposition, cap and return studies. Source: `results/181c-final-run/2026-12-11-run8/run-record.md`, `results/funding-decomposition/report.md`, `results/return-size/report.md`, `results/fund-cap-council/report.md`.
-- **Per-path council results.** Run 9 does not store them, so which paths fail to complete the nine, and why, cannot be read. Source: `results/headline-second-reading/report.md`.
+- **Seeds.** Run 8's point has one seed; so do the decomposition, cap and return studies. Source: `results/181c-final-run/2026-12-11-run8/run-record.md`, `results/398c-funding-decomposition/report.md`, `results/return-size/report.md`, `results/391c-fund-cap-council/report.md`.
+- **Per-path council results.** Run 9 does not store them, so which paths fail to complete the nine, and why, cannot be read. Source: `results/408c-headline-second-reading/report.md`.
 - **The long horizon.** Late breaches are censored at 300 years, and the year-300 wealth ratio in (b) is a mechanical extrapolation. Source: `results/382c-failure-archetypes/report.md`, `results/181c-final-run/2026-12-11-run8/headline.json`.
-- **The fund's allocation.** The model has no equity allocation of L. Source: `results/fund-size/report.md`.
+- **The fund's allocation.** The model has no equity allocation of L. Source: `results/383c-fund-size/report.md`.
 - **The ONS correction.** The held Round 8 workbook predates the 3 December 2026 correction; each 1% change in the wealth total would move the base by about 0.057 x GDP. Source: `results/wealth-reconcile/report.md`.
-- **The majority block (430c) is a legacy-arm cross-section.** 85 to 100% of households pay less with the nine retired, the share set by the fund; it has no household hook, pension lien or death settlement and assumes wealth and income independent, so it is not comparable with household-arm results (428c, run 10). The WDT alone cannot raise the nine: at the 0.9 cap it raises 13.8 to 15.4% of GDP (90% of the gains base, about 17 to 20% of GDP). 434c rebuilds it on the household arm with the cap lifted (labelled); 432c reruns it after run 10. Source: `results/ldw-majority/report.md`.
+- **The majority block (430c) is a legacy-arm cross-section.** 85 to 100% of households pay less with the nine retired, the share set by the fund; it has no household hook, pension lien or death settlement and assumes wealth and income independent, so it is not comparable with household-arm results (428c, run 10). The WDT alone cannot raise the nine: at the 0.9 cap it raises 13.8 to 15.4% of GDP (90% of the gains base, about 17 to 20% of GDP). 434c rebuilds it on the household arm with the cap lifted (labelled); 432c reruns it after run 10. Source: `results/430c-ldw-majority/report.md`.
 
 ## 10. Run 10 and the studies after it (437w)
 
@@ -249,7 +249,7 @@ Every row is in `results/437w-feasibility/claims-ledger.csv` with its run id and
 - With a fund at return 4.74% or more, breach holds on the whole growth grid; the fund, not wealth growth, carries the nine and its return decides whether it can.
 - Without a fund, the WDT carries the nine at year 300 from growth of about 1 to 1.5 points over GDP in (a) and all of (b); never by year 100. Breach fund-free is 0.0 to 2.6% by year 100 and up to 41.9% in any year, a late-horizon event. Growth is trusted only to W 3.
 
-**Fund size and rules.** Source: `results/fund-rules/report.md` (436c; run 50243709275).
+**Fund size and rules.** Source: `results/436c-fund-rules/report.md` (436c; run 50243709275).
 - Uncapped, (a) x 34: fund 225% of GDP at year 100, the nine's median year 224; (a) x 10: 1,698%.
 - A cap shortens the nine and breaches (cap 5, (a) x 34: 0.9%; (b) x 34: 24%; x 10: 72% and 65%). The gate has no breach and a larger fund (527 against 225).
 - No setting brings the fund within twice its identity without breach in all 18 cells.
@@ -258,7 +258,7 @@ Every row is in `results/437w-feasibility/claims-ledger.csv` with its run id and
 - Understating is self-defeating; overstating comes mainly through the grandfathered opening value; revenue within 0.950 to 1.012 of honest over 300 years. "No enforcement" is a logical conclusion, not simulated.
 - Across UK-anchored route mixes: tax in years 1 to 30 is 4.1 to 5.1% of GDP (a), 5.9 to 7.1% (b); the nine's year at x 34 is 212 to 234 (a), 104 to 114 (b); fund at year 100 207 to 236 (a); Rich List against the current system 0.15 to 0.36.
 
-**The majority block (provisional).** Source: `results/ldw-household/report.md` (434c; run 50137441615; 200 paths). Household arm: block 79 to 99%, no 50% block; receipts peak 11.3 to 13.4% (a), 14.2 to 15.8% (b) of GDP. Being redefined as an outcome of the beneficiary envelope (443c, 444c).
+**The majority block (provisional).** Source: `results/434c-ldw-household/report.md` (434c; run 50137441615; 200 paths). Household arm: block 79 to 99%, no 50% block; receipts peak 11.3 to 13.4% (a), 14.2 to 15.8% (b) of GDP. Being redefined as an outcome of the beneficiary envelope (443c, 444c).
 
 **Scale.** Source: `project/inbox/from-openai/OA-20261217-05-sovereign-fund-gdp-comparisons.md`, `-06-infrastructure-and-resource-returns.md`. Norway's fund about 3.81 times GDP (end-2025), Kuwait 6.40; return envelopes 3 to 6% real (regulated infrastructure), 4 to 8% (unlisted). External, not yet checked (416r).
 

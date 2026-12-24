@@ -5,7 +5,7 @@ question: Which dashboard outputs are most useful, what do the displayed studies
 in-reply-to: none
 supersedes: none
 repo-commit: 0972aa9
-sources: results/230c-dashboard/index.html (dashboard structure and embedded data); results/230c-dashboard/report.md (sections 1, 232c, 242c, 258c); results/230c-dashboard/studies.py (TABLES); results/230c-dashboard/studies.js (study views); results/headline-corrected/report.md; results/255c-council-corrected/report.md; results/phase-two/report.md; results/l-diagnostics/report.md; results/gap/report.md; results/181c-final-run/README.md; project/STATUS.md. All repository sources read on 2026-12-04.
+sources: results/230c-dashboard/index.html (dashboard structure and embedded data); results/230c-dashboard/report.md (sections 1, 232c, 242c, 258c); results/230c-dashboard/studies.py (TABLES); results/230c-dashboard/studies.js (study views); results/255c-headline-corrected/report.md; results/255c-council-corrected/report.md; results/phase-two/report.md; results/244c-l-diagnostics/report.md; results/252c-gap/report.md; results/181c-final-run/README.md; project/STATUS.md. All repository sources read on 2026-12-04.
 verified: read-only
 confidence: high
 status: new
@@ -38,7 +38,7 @@ The page has 12 core views: Boundary, Replacement time, Failure shares, Fill yea
 
 ### 2. Growth and the boundary: the most informative pair of views
 
-The **Growth map** is essential because reinvestment share s is not the same thing as realised payer-wealth growth. The 247c override double-counted part of what household saving already retains; after overlap removal, s=50 and s=85 represent roughly 0.4–0.5% and 1.5–1.6% annual growth, not the 1.07% and 2.1% previously implied. The corrected 255c run then solves the net-financial-and-pension cases at s=68.64% for 1.1% growth and s=98.17% for 2.1% (reported in `results/headline-corrected/report.md`, “Growth match”).
+The **Growth map** is essential because reinvestment share s is not the same thing as realised payer-wealth growth. The 247c override double-counted part of what household saving already retains; after overlap removal, s=50 and s=85 represent roughly 0.4–0.5% and 1.5–1.6% annual growth, not the 1.07% and 2.1% previously implied. The corrected 255c run then solves the net-financial-and-pension cases at s=68.64% for 1.1% growth and s=98.17% for 2.1% (reported in `results/255c-headline-corrected/report.md`, “Growth match”).
 
 Go directly from Growth map to **Boundary by growth**:
 
@@ -64,7 +64,7 @@ The council improves the ordinary scenario and reduces fund failure in adverse s
 
 ### 4. Reserve drain: inspect the mechanism, not just the zero line
 
-The **Reserve drain** tab is a good visual summary, but the report's bridge is the more revealing evidence. At x=5% in 244c, L reaches zero in 148 of 200 paths. From peak to zero, committed replacement draws 130.8 percentage points of GDP from L, against only 16.0 points of fund return; GDP denominator growth accounts for a further 28.7-point fall in L/GDP. This is real depletion, not merely a denominator illusion. Refunds and running costs are not the principal drain. Source: `results/l-diagnostics/report.md`, sections 1–2.
+The **Reserve drain** tab is a good visual summary, but the report's bridge is the more revealing evidence. At x=5% in 244c, L reaches zero in 148 of 200 paths. From peak to zero, committed replacement draws 130.8 percentage points of GDP from L, against only 16.0 points of fund return; GDP denominator growth accounts for a further 28.7-point fall in L/GDP. This is real depletion, not merely a denominator illusion. Refunds and running costs are not the principal drain. Source: `results/244c-l-diagnostics/report.md`, sections 1–2.
 
 Use the tab's case table and bridge together:
 - Is L actually being spent, or merely shrinking relative to GDP?
@@ -82,13 +82,13 @@ This makes Phase two a secondary pressure, not the root cause. It is a useful ta
 
 ### 6. Class gap: why the same growth rate produces different boundaries
 
-The **Class gap** tab is unusually valuable because it explains why 237c and 247c disagree at matched realised growth of 1.07%. The boundary is 5.04% when the extra gain reaches all four classes and 3.21% when it reaches net financial wealth and pensions only. The decomposition attributes +2.97 x to property, +0.42 to physical wealth, −0.71 to net financial wealth and −0.96 to pensions, with +0.11 interaction. Property is the main favourable carrier; pension is the largest adverse contributor. Source: `results/gap/report.md`, “The gap placed, in x”.
+The **Class gap** tab is unusually valuable because it explains why 237c and 247c disagree at matched realised growth of 1.07%. The boundary is 5.04% when the extra gain reaches all four classes and 3.21% when it reaches net financial wealth and pensions only. The decomposition attributes +2.97 x to property, +0.42 to physical wealth, −0.71 to net financial wealth and −0.96 to pensions, with +0.11 interaction. Property is the main favourable carrier; pension is the largest adverse contributor. Source: `results/252c-gap/report.md`, “The gap placed, in x”.
 
 This is a reminder that “wealth grows 1.1% faster than GDP” is not a complete scenario description. The class receiving the growth matters. Use this view to challenge any headline that treats aggregate wealth growth as interchangeable across assets.
 
 ### 7. Index and receipts: a potentially important design lever
 
-The **Index and receipts** tab puts political success, M1a receipts, the wealth-weighted rate and L on one screen for alternative threshold indexes. The study's result is that fixed real pounds is the only tested index that holds receipts against GDP; GDP-per-head and wealth-linked indexes do not restore the rate. Source: `results/index-sensitivity/` tables, surfaced by `studies.py` as `idx_boundary`, `idx_success`, `idx_fund` and `idx_rate`; see also the 248c report if a detailed interpretation is needed.
+The **Index and receipts** tab puts political success, M1a receipts, the wealth-weighted rate and L on one screen for alternative threshold indexes. The study's result is that fixed real pounds is the only tested index that holds receipts against GDP; GDP-per-head and wealth-linked indexes do not restore the rate. Source: `results/248c-index-sensitivity/` tables, surfaced by `studies.py` as `idx_boundary`, `idx_success`, `idx_fund` and `idx_rate`; see also the 248c report if a detailed interpretation is needed.
 
 This is worth revisiting because it links a seemingly technical indexation choice to the long-run revenue path. It is not yet a recommendation: the tested cases and their distributional consequences need to be read together.
 

@@ -31,7 +31,7 @@ def test_the_list_equals_agents_md_tests_rule_1():
     (['.github/workflows/model-checks.yml'], 'all'),
     (['website/notes/pages/FUND.md'], 'all'),
     (['results/INDEX.md', 'results/230c-dashboard/build.py', 'project/STATUS.md'], 'docs'),        # 407c: results nothing heavy loads
-    (['results/headline/run.py'], 'all'),
+    (['results/292c-headline/run.py'], 'all'),
     (['results/cell-baseline/inputs_used.json'], 'all'),
     (['results/../model/x.py'], 'all'),
     (['project/tools/docs_only.py'], 'all'),                                                 # project/tools is code, not a document

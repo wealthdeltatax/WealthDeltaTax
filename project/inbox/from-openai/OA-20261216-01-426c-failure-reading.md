@@ -5,7 +5,7 @@ question: Does 426c show that an actuarially sized fund is impossible, or does i
 in-reply-to: none
 supersedes: none
 repo-commit: 9a589b0
-sources: repo: code/426c-fund-size-rule at d073af2f (project/progress/426c.md; results/fund-size-rule/report.md; results/fund-size-rule/report_s3.md; results/fund-size-rule/tables_sweep.md; model-specs/fund-size-rule.md; model-specs/swf-redesign.md; results/headline/run.py); https://www.iais.org/uploads/2022/01/13__Guidance_paper_No__2_1_1_on_the_structure_of_regulatory_capital_requirements.pdf (read 2026-12-16, paras 9-16); https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32009L0138 (read 2026-12-16, Arts 100-102)
+sources: repo: code/426c-fund-size-rule at d073af2f (project/progress/426c.md; results/426c-fund-size-rule/report.md; results/426c-fund-size-rule/report_s3.md; results/426c-fund-size-rule/tables_sweep.md; model-specs/fund-size-rule.md; model-specs/swf-redesign.md; results/292c-headline/run.py); https://www.iais.org/uploads/2022/01/13__Guidance_paper_No__2_1_1_on_the_structure_of_regulatory_capital_requirements.pdf (read 2026-12-16, paras 9-16); https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32009L0138 (read 2026-12-16, Arts 100-102)
 verified: read-only
 confidence: high
 status: new
@@ -23,16 +23,16 @@ The most accurate conclusion is: **the 426c rule, as specified, is unsafe for th
 
 ### What “breach” actually measures
 
-- `results/headline/run.py` constructs `shortfall_pct_gdp` from `f['unmet']`, and `political_failure` from the cumulative unmet amount.
+- `results/292c-headline/run.py` constructs `shortfall_pct_gdp` from `f['unmet']`, and `political_failure` from the cumulative unmet amount.
 - Its `axes()` function defines a breach as annual `shortfall_pct_gdp > 0.01`; `paths_with_breach` is the share of paths with at least one such year during the horizon. Thus 99.8-100% is an **ever-breached path share over 300 years**, not the share of years in failure or the share of funds that cannot pay refunds.
 - `model-specs/swf-redesign.md`, section 3, defines two distinct events: fund failure is an unpaid refund or operating cost after S and L; political failure is committed replacement not met after L is exhausted.
-- `results/fund-size-rule/report_s3.md` reports 99.8-100% paths with the replacement shortfall, while 56-100% have a maximum gap of at least 20% GDP. This is not merely the 0.01% trigger producing trivial false alarms. However, the report does not give the separate unpaid-refund/fund-failure series for S3.
+- `results/426c-fund-size-rule/report_s3.md` reports 99.8-100% paths with the replacement shortfall, while 56-100% have a maximum gap of at least 20% GDP. This is not merely the 0.01% trigger producing trivial false alarms. However, the report does not give the separate unpaid-refund/fund-failure series for S3.
 
 ### What the sizing rule did
 
 - `model-specs/fund-size-rule.md` defines d as `max(D - take, 0) / max(r - g, 0.01)`: the current year's replaced revenue not carried by net receipts, capitalised as a perpetuity.
 - `model/model_v3/core/fund_size.py` applies that value to the current year, then sets the release ceiling to T less S, never below L*. There is no prospective term for the full future replacement schedule.
-- `results/fund-size-rule/report_s3.md` says d is zero before replacement begins; the release then takes the fund down to S* + L*. The commitment rises later, but the rule cannot rebuild the released capital. It identifies this as a design property of the chosen d definition, not a hook bug.
+- `results/426c-fund-size-rule/report_s3.md` says d is zero before replacement begins; the release then takes the fund down to S* + L*. The commitment rises later, but the rule cannot rebuild the released capital. It identifies this as a design property of the chosen d definition, not a hook bug.
 - S1's large unconstrained fund is 1.8-8 times the four-term target in the relevant proactive cells. This is not a valid contradiction: S1 measures T while the unconstrained fund is allowed to compound; S3 switches on a rule that releases that accumulated surplus early. The two are different paths, not a controlled comparison of two steady-state fund sizes.
 - S3 reports the nine are completed earlier on paper, but with replacement shortfalls on the way. Faster completion is therefore not a successful outcome under the project's own two-part promise.
 

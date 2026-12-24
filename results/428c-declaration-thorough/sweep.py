@@ -1,4 +1,4 @@
-"""428c: a ROUGH sweep of the route mix (A, B, C, D) against a fixed declaration ratio, on the headline point cell (results/headline/run.py: household arm, unreactive council, x 10, N1, 300 years). Analysis only; nothing under model/ changes.
+"""428c: a ROUGH sweep of the route mix (A, B, C, D) against a fixed declaration ratio, on the headline point cell (results/292c-headline/run.py: household arm, unreactive council, x 10, N1, 300 years). Analysis only; nothing under model/ changes.
   python -I results/428c-declaration-thorough/sweep.py --sit a [--paths 200] [--check]      (from the repo root; NPY_DISABLE_CPU_FEATURES=X86_V4)
 The route mix is patched into the base here (V0 by route = wealth x share); in the household arm it applies to NON-PENSION wealth. MIXES: the fungible share f (Routes A and C) is anchored on UK composition, the self-declared
 shares of each class (sC, sD) are not: no UK data say what people would self-declare. --check: two honest types at half each must equal the run without the lever, then stop."""
@@ -16,7 +16,7 @@ ap.add_argument('--check', action='store_true')
 A = ap.parse_args()
 sys.path.insert(0, 'model')
 sys.argv = ['x', '--workers', '1', '--mode', 'full', '--confirm-full', '392c', '--suite', 'run9']      # the headline driver reads its settings at import; nothing runs (its stages are under __main__)
-_s = importlib.util.spec_from_file_location('headline', 'results/headline/run.py')
+_s = importlib.util.spec_from_file_location('headline', 'results/292c-headline/run.py')
 H = importlib.util.module_from_spec(_s)
 sys.modules['headline'] = H
 _s.loader.exec_module(H)

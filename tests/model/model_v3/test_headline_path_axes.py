@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
-SRC = Path(__file__).resolve().parents[3] / 'results' / 'headline' / 'run.py'
+SRC = Path(__file__).resolve().parents[3] / 'results' / '292c-headline' / 'run.py'
 WANT_F = ('_spell', 'axes', 'path_axes', 'path_rows', 'axes_from_rows')
 WANT_A = ('AX_SEV', 'AX_PER', 'AX_RUN', 'PATH_HDR', 'PATH_LABEL')
 
@@ -68,8 +68,8 @@ def test_no_breach_is_zero_not_never():
 
 
 def _printer():
-    """388c: the printer's own reader of paths.csv (`axes_from_paths` of results/headline/dry_tables.py), loaded the same way."""
-    src = Path(__file__).resolve().parents[3] / 'results' / 'headline' / 'dry_tables.py'
+    """388c: the printer's own reader of paths.csv (`axes_from_paths` of results/292c-headline/dry_tables.py), loaded the same way."""
+    src = Path(__file__).resolve().parents[3] / 'results' / '292c-headline' / 'dry_tables.py'
     tree = ast.parse(src.read_text(encoding='utf-8'))
     keep = [n for n in tree.body if (isinstance(n, ast.FunctionDef) and n.name == 'axes_from_paths') or (isinstance(n, ast.Assign) and any(getattr(t, 'id', '') in ('AXN', 'BANDS') for t in n.targets))]
     ns = {'H': {'horizon': 300}}
@@ -90,6 +90,6 @@ def test_the_printer_reads_paths_csv_to_the_same_shares_as_the_run():
 
 
 def test_the_printer_prints_no_axes_and_does_not_fall_back_to_the_old_flag():
-    src = Path(__file__).resolve().parents[3] / 'results' / 'headline' / 'dry_tables.py'
+    src = Path(__file__).resolve().parents[3] / 'results' / '292c-headline' / 'dry_tables.py'
     text = src.read_text(encoding='utf-8')
     assert "h.get('axes')" in text and "g.get('axes')" in text and 'no axes in this run' in text and 'h[\'axes\']' not in text

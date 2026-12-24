@@ -123,7 +123,7 @@ Share of the population (weighted lines, all paths and phases pooled) with a new
 | net financial and pension, 2.1% | f = 0 (today: lien carried to death or horizon) | 5.338 (5.13 to 5.551) | 5.538 / 5.176 / 5.297 | 1 to 10 (13 points) |
 | net financial and pension, 2.1% | share f = 1 | 5.356 (5.133 to 5.571) | 5.554 / 5.197 / 5.303 | 1 to 10 (13 points) |
 
-255c reference at f = 0: case 1 3.272 (3.166 to 3.383), case 2 5.338 (5.128 to 5.555) (`results/headline-corrected/boundary.csv`).
+255c reference at f = 0: case 1 3.272 (3.166 to 3.383), case 2 5.338 (5.128 to 5.555) (`results/255c-headline-corrected/boundary.csv`).
 
 **The gate** (the hypothesis holds if the f = 1 interval lies wholly above the f = 0 interval at a case):
 
@@ -132,6 +132,6 @@ Share of the population (weighted lines, all paths and phases pooled) with a new
 
 Gate open (stage C run): **False**.
 
-**Off equals today:** f = 0 against `results/headline-corrected/by_s_x.csv` (success and fund failure at x 3, 4, 5, 6, cases 1 and 2 and the reference): 12 cells compared, 0 differences.
+**Off equals today:** f = 0 against `results/255c-headline-corrected/by_s_x.csv` (success and fund failure at x 3, 4, 5, 6, cases 1 and 2 and the reference): 12 cells compared, 0 differences.
 
 Files: `lien_decade.csv`, `boundary.csv`, `designs.csv`, `stress.csv`, `equality.json`, `gate.json`.

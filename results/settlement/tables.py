@@ -141,7 +141,7 @@ if GATE:
     for r in brow:
         if r['stage'] == 'B':
             L.append(f'| {r["label"]} | {r["design"]} | {r["reading"]} ({r["ci_lo"]} to {r["ci_hi"]}) | {r["seed1"]} / {r["seed2"]} / {r["seed3"]} | {r["x_grid"]} |')
-    L += ['', f'255c reference at f = 0: case 1 {3.272} (3.166 to 3.383), case 2 {5.338} (5.128 to 5.555) (`results/headline-corrected/boundary.csv`).', '', '**The gate** (the hypothesis holds if the f = 1 interval lies wholly above the f = 0 interval at a case):', '']
+    L += ['', f'255c reference at f = 0: case 1 {3.272} (3.166 to 3.383), case 2 {5.338} (5.128 to 5.555) (`results/255c-headline-corrected/boundary.csv`).', '', '**The gate** (the hypothesis holds if the f = 1 interval lies wholly above the f = 0 interval at a case):', '']
     for c in ('1', '2'):
         g = GATE.get(c)
         if g:
@@ -150,7 +150,7 @@ if GATE:
 
 # ---- switch off equals the current run: f = 0 against the 255c by_s_x.csv
 eq = dict(compared=0, differences=0, detail=[])
-ref = 'results/headline-corrected/by_s_x.csv'
+ref = 'results/255c-headline-corrected/by_s_x.csv'
 if os.path.exists(ref):
     R = {(int(r['s']), float(r['x'])): r for r in csv.DictReader(open(ref))}
     for r in drow:
@@ -166,7 +166,7 @@ if os.path.exists(ref):
     for k, kk in POINTS.items():
         pass
 json.dump(eq, open(f'{D}/equality.json', 'w'), indent=1)
-L += [f'**Off equals today:** f = 0 against `results/headline-corrected/by_s_x.csv` (success and fund failure at x 3, 4, 5, 6, cases 1 and 2 and the reference): {eq["compared"]} cells compared, {eq["differences"]} differences.', '']
+L += [f'**Off equals today:** f = 0 against `results/255c-headline-corrected/by_s_x.csv` (success and fund failure at x 3, 4, 5, 6, cases 1 and 2 and the reference): {eq["compared"]} cells compared, {eq["differences"]} differences.', '']
 
 # ---- designs
 if any(r['stage'] == 'C' for r in brow):

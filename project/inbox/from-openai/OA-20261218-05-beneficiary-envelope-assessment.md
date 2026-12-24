@@ -5,7 +5,7 @@ question: Does the beneficiary envelope make conceptual and analytical sense?
 in-reply-to: none
 supersedes: none
 repo-commit: 1b51e9a
-sources: project/briefs/open/443c-the-beneficiary-envelope-definition-and-model-update.md; project/briefs/open/444c-the-beneficiary-envelope-the-sweep-and-report.md; results/ldw-household/report.md; project/STATUS.md
+sources: project/briefs/open/443c-the-beneficiary-envelope-definition-and-model-update.md; project/briefs/open/444c-the-beneficiary-envelope-the-sweep-and-report.md; results/434c-ldw-household/report.md; project/STATUS.md
 verified: read-only
 confidence: high
 status: new
@@ -25,7 +25,7 @@ The proposed structure in 443c/444c is therefore sound, subject to the qualifica
 
 2. **The envelope is more informative than a single headline.** The relevant object is the region where the refund promise holds, breach against the promised retirement share is acceptably low, and the financial-beneficiary block is sufficiently large and durable. The report should show the intersection of these conditions rather than collapsing them into one score.
 
-3. **The temporal measures are appropriate.** Time to first reach the threshold, time to sustained attainment, share of years below it, and longest subsequent spell below it reveal transition risk that a steady-state or horizon-average measure would hide. 434c already demonstrates why: its steady-state block is much higher than the early transition block (results/ldw-household/report.md, sections 1 and 6).
+3. **The temporal measures are appropriate.** Time to first reach the threshold, time to sustained attainment, share of years below it, and longest subsequent spell below it reveal transition risk that a steady-state or horizon-average measure would hide. 434c already demonstrates why: its steady-state block is much higher than the early transition block (results/434c-ldw-household/report.md, sections 1 and 6).
 
 4. **Thresholds should be swept.** 30%, 40% and 50% are useful reference thresholds. 50% is a strong majority benchmark, not a universal minimum for democratic survival. Report the full measures and do not call any one threshold a validated political tipping point.
 

@@ -1,6 +1,6 @@
 """423c: where the fixed-return cell moved between 401c (breach 15.8% in a) and 413c (15.1%). Analysis only: no model change.
-For each commit of a list, check the commit out as a detached worktree and run the cell of cell.py in it (the tree's own model, data and results/headline/run.py; only cell.py is this branch's), once per `variant:situation` of --cells.
-The list: --refs (comma-separated), or by default the base (401c's merge, 8a6abaab), every first-parent commit after it that touches model/, data/, results/headline/ or results/return-size/ (the brief names model/ and data/; the headline driver is added because the cell runs through it), and the head. Oldest first.
+For each commit of a list, check the commit out as a detached worktree and run the cell of cell.py in it (the tree's own model, data and results/292c-headline/run.py; only cell.py is this branch's), once per `variant:situation` of --cells.
+The list: --refs (comma-separated), or by default the base (401c's merge, 8a6abaab), every first-parent commit after it that touches model/, data/, results/292c-headline/ or results/return-size/ (the brief names model/ and data/; the headline driver is added because the cell runs through it), and the head. Oldest first.
 Run on Actions only (through .github/workflows/423c-drift-bisect.yml):  NPY_DISABLE_CPU_FEATURES=X86_V4 python -I results/return-size-drift/run.py --out out     (--smoke: 50 paths, 30 years, the base and the head only)"""
 import sys, os, re, json, time, argparse, subprocess, tempfile, shutil
 ap = argparse.ArgumentParser()
@@ -15,7 +15,7 @@ A_ = ap.parse_args()
 OK = re.compile(r'^[0-9A-Za-z][0-9A-Za-z._/-]*$')
 HERE = os.path.dirname(os.path.abspath(__file__))
 CELL = os.path.join(HERE, 'cell.py')
-FILTER = ('model', 'data', 'results/headline', 'results/return-size')
+FILTER = ('model', 'data', 'results/292c-headline', 'results/return-size')
 
 
 def git(*a, cwd=None):

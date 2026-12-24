@@ -143,7 +143,7 @@ def fund_mod():
     """436c's driver with the base cell's machinery; its paths and years set before its `load`."""
     if FR[0] is None:
         sys.path.insert(0, str(ROOT / 'model'))
-        FR[0] = load_module('fr436', 'results/fund-rules/run.py')
+        FR[0] = load_module('fr436', 'results/436c-fund-rules/run.py')
         FR[0].PATHS, FR[0].H = PATHS_FUND, H_FUND
         FR[0].load()
         patch_r()
@@ -448,7 +448,7 @@ def check():
     B_ = block_mod()
     fr = fund_mod()          # check 2 runs first: 443c's `checks` leaves the model's state changed (its funding numbers differ after it)
     row = fr.cell(('uncapped', 'a', 34, BASE_RET, SEEDS[0]))
-    ref = next(r for r in csv.DictReader(open(ROOT / 'results/fund-rules/runs.csv', newline='')) if (r['setting'], r['situation'], int(r['x']), float(r['R']), int(r['seed'])) == ('uncapped', 'a', 34, BASE_RET, SEEDS[0]))
+    ref = next(r for r in csv.DictReader(open(ROOT / 'results/436c-fund-rules/runs.csv', newline='')) if (r['setting'], r['situation'], int(r['x']), float(r['R']), int(r['seed'])) == ('uncapped', 'a', 34, BASE_RET, SEEDS[0]))
     skip = {'wall_s', 'rss_mb', 'paths', 'setting', 'situation', 'x', 'R', 'seed'}
     same = lambda a, b: ((float(a) == float(b)) or (float(a) != float(a) and float(b) != float(b))) if all(_f(v) for v in (a, b)) else str(a) == str(b)
     bad = [k for k in ref if k not in skip and k in row and not same(row[k], ref[k])]

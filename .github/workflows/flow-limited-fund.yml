@@ -1,4 +1,4 @@
-# 396c S3: a flow ceiling on the long reserve's draw toward the replaced taxes (results/flow-limited-fund/; design.md with the author's rulings). A study run: starts by dispatch, or a [smoke] commit (one job at smoke size: 50 paths, 30 years; no [run] token starts the full study here).
+# 396c S3: a flow ceiling on the long reserve's draw toward the replaced taxes (results/396c-flow-limited-fund/; design.md with the author's rulings). A study run: starts by dispatch, or a [smoke] commit (one job at smoke size: 50 paths, 30 years; no [run] token starts the full study here).
 # A job is one situation and one pace x: up to 64 settings (control x stock cap x flow rule), levy N1, 1,000 paths, 300 years. `probe` runs the two uncapped controls only (the draw as a share of GDP, which sets the gdp levels); `gdp_levels` (three percents) is needed outside probe.
 name: 396c flow-limited-fund study
 run-name: 396c ${{ inputs.by || 'code' }} flow-limited-fund ${{ inputs.probe == 'true' && 'probe' || '' }} ${{ inputs.stage || 'a and b' }} x ${{ inputs.x || '10, 20, 30' }}
@@ -27,8 +27,8 @@ jobs:
     with:
       brief: 396c
       role: ${{ inputs.by || 'code' }}
-      driver: results/flow-limited-fund/run.py --workers 3 --sit ${{ matrix.stage }} --x ${{ matrix.x }} ${{ github.event_name == 'push' && '--smoke --gdp-levels 1,2,4' || (inputs.probe == 'true' && '--probe' || format('--gdp-levels {0}', inputs.gdp_levels)) }} --out out
-      tables: results/flow-limited-fund/tables.py out
+      driver: results/396c-flow-limited-fund/run.py --workers 3 --sit ${{ matrix.stage }} --x ${{ matrix.x }} ${{ github.event_name == 'push' && '--smoke --gdp-levels 1,2,4' || (inputs.probe == 'true' && '--probe' || format('--gdp-levels {0}', inputs.gdp_levels)) }} --out out
+      tables: results/396c-flow-limited-fund/tables.py out
       out_dir: out
       artifact: ${{ format('flow-limited-fund-{0}-x{1}-{2}', matrix.stage, matrix.x, github.run_id) }}
       timeout: 120

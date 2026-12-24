@@ -66,7 +66,7 @@ Evidence status is the study's own (verified = reproduced from stored data on ma
 | 450c | a cap that follows the retired gap fails the promise on 99.8 to 100% of paths | verified | none | fund | not in the base (negative control) | proactive council lag 1, lien, 3.5/4.74/5.5, a and b, x 10, 34, 70 | guru |
 | 456c | plain gate stays; gate on the break-even fund is safe but no faster (dropped); late cap passes year 100 in a only | verified | none | fund | late cap only if the author says so | as 450c | author |
 
-Read of the context column: arm C's context is held by 435c, 436c, 440c, 441c, 446c, 450c, 456c. **Not** in it: 434c, 443c, 444c, 445c, 448c (the block studies). 445c's and 448c's reports do not state their context; their drivers inherit 434c's (`results/ldw-household/run.py`: "headline point cell of results/headline/run.py (all adults, unreactive council)"). The block studies solve a receipts scale per council shape instead of running the fund, so "fund return 4.74" does not apply to them.
+Read of the context column: arm C's context is held by 435c, 436c, 440c, 441c, 446c, 450c, 456c. **Not** in it: 434c, 443c, 444c, 445c, 448c (the block studies). 445c's and 448c's reports do not state their context; their drivers inherit 434c's (`results/434c-ldw-household/run.py`: "headline point cell of results/292c-headline/run.py (all adults, unreactive council)"). The block studies solve a receipts scale per council shape instead of running the fund, so "fund return 4.74" does not apply to them.
 
 ## 4. R1 to R4: what each needs
 

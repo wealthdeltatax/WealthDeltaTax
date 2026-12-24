@@ -71,7 +71,7 @@ def headline(cases, xs, seeds, share=None, out=None, paths=None, workers=None):
     seeds = seeds[:ARGS.nseeds] if ARGS.nseeds else seeds
     paths = paths or ARGS.paths
     argv = ['x', '--cases', cases, '--xs', xs, '--out', out or ARGS.out, '--workers', str(workers or ARGS.workers), '--paths', str(paths), '--seeds', ','.join(str(i) for i in range(len(seeds)))]
-    H = _load('hcor', 'results/headline-corrected/run.py', argv)
+    H = _load('hcor', 'results/255c-headline-corrected/run.py', argv)
     H.SEEDS = tuple(seeds)
     if share is not None:
         H.C.MODE['share'] = share

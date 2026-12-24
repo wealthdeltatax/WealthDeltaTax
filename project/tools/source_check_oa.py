@@ -52,31 +52,31 @@ for k, c, v, u, s, url in WEB:
                     "source not held; this session cannot read the host verbatim (shell 403, WebFetch gives a model summary)"))
 
 # 2. repo evidence the note cites: checked against the files
-rep = (ROOT / "results/fund-return-asset-base/report.md").read_text()
-run = (ROOT / "results/fund-return-asset-base/run.py").read_text()
+rep = (ROOT / "results/413c-fund-return-asset-base/report.md").read_text()
+run = (ROOT / "results/413c-fund-return-asset-base/run.py").read_text()
 quote = "The fund's share s = fund / base lowers the mean return by (r0 - g) x (1 - (1 - s)^(1/z))."
 ok = quote in rep.replace("`", "")
-rows.append(row("OA-REPO-formula-quote", NOTE, f'413c report quotes: "{quote}"', "", "", "results/fund-return-asset-base/report.md", "Against the asset base",
-                "results/fund-return-asset-base/report.md", "local-file", "verified-quote" if ok else "mismatch", "string found in report.md line 27" if ok else "string not found"))
+rows.append(row("OA-REPO-formula-quote", NOTE, f'413c report quotes: "{quote}"', "", "", "results/413c-fund-return-asset-base/report.md", "Against the asset base",
+                "results/413c-fund-return-asset-base/report.md", "local-file", "verified-quote" if ok else "mismatch", "string found in report.md line 27" if ok else "string not found"))
 for lab, s in (("one-seed", "One seed."), ("not-crossed", "The asset-base block was not crossed with the return or wealth axes.")):
     ok = s in rep
-    rows.append(row(f"OA-REPO-{lab}", NOTE, f'413c report says: "{s}"', "", "", "results/fund-return-asset-base/report.md", "Read with care",
-                    "results/fund-return-asset-base/report.md", "local-file", "verified-quote" if ok else "mismatch", "string found" if ok else "string not found"))
+    rows.append(row(f"OA-REPO-{lab}", NOTE, f'413c report says: "{s}"', "", "", "results/413c-fund-return-asset-base/report.md", "Read with care",
+                    "results/413c-fund-return-asset-base/report.md", "local-file", "verified-quote" if ok else "mismatch", "string found" if ok else "string not found"))
 for name, pat, want in (("bases", r"BASES = \(([^)]*)\)", "40.0, 81.0, 145.0"), ("growth", r"GROWTH = \(([^)]*)\)", "0.0157, 0.025, 0.030"), ("elast", r"ELAST = \(([^)]*)\)", "0.2, 1.0, 5.0")):
     got = re.search(pat, run).group(1)
-    rows.append(row(f"OA-REPO-grid-{name}", NOTE, f"run.py {name} grid is ({want})", want, "", "results/fund-return-asset-base/run.py", "", "results/fund-return-asset-base/run.py",
+    rows.append(row(f"OA-REPO-grid-{name}", NOTE, f"run.py {name} grid is ({want})", want, "", "results/413c-fund-return-asset-base/run.py", "", "results/413c-fund-return-asset-base/run.py",
                     "local-file", "verified-number" if got == want else "mismatch", f"run.py has ({got})"))
 # 3. the 18 + 18 table cells: median fund share at years 50/100/300 (percent) from the stored summaries
 TAB = {"a": {40: ["6.1 / 10.3 / 4.4", "6.6 / 15.0 / 40.1", "6.8 / 16.9 / 78.3"], 81: ["3.2 / 6.3 / 8.8", "3.3 / 8.0 / 35.8", "3.4 / 8.5 / 67.4"], 145: ["1.8 / 4.0 / 9.8", "1.9 / 4.6 / 30.6", "1.9 / 4.8 / 53.7"]},
        "b": {40: ["8.9 / 15.4 / 15.0", "10.0 / 24.4 / 56.5", "10.3 / 29.1 / 96.8"], 81: ["4.7 / 9.7 / 15.8", "5.0 / 13.5 / 51.5", "5.1 / 14.8 / 91.0"], 145: ["2.7 / 6.4 / 15.5", "2.8 / 7.9 / 45.2", "2.9 / 8.4 / 79.2"]}}
 for sit, tb in TAB.items():
-    S = json.load(open(ROOT / f"results/fund-return-asset-base/summary_{sit}_unreactive_base.json"))
+    S = json.load(open(ROOT / f"results/413c-fund-return-asset-base/summary_{sit}_unreactive_base.json"))
     for b, cells in tb.items():
         for z, claimed in zip((0.2, 1.0, 5.0), cells):
             m = [c for c in S["cells"] if c.get("B0") == b and c.get("z") == z and abs(c.get("g", 0) - 0.025) < 1e-9]
             got = " / ".join(f"{100 * m[0]['share']['median'][y]:.1f}" for y in ("50", "100", "300")) if m else "no cell"
             rows.append(row(f"OA-REPO-share-{sit}-B{b}-z{z:g}", NOTE, f"situation {sit}, B0 {b}, z {z:g}, g 2.5%: median fund share % at years 50/100/300 = {claimed}", claimed, "% of base",
-                            f"results/fund-return-asset-base/summary_{sit}_unreactive_base.json", "cells", f"results/fund-return-asset-base/summary_{sit}_unreactive_base.json", "data-file",
+                            f"results/413c-fund-return-asset-base/summary_{sit}_unreactive_base.json", "cells", f"results/413c-fund-return-asset-base/summary_{sit}_unreactive_base.json", "data-file",
                             "verified-number" if got == claimed else "mismatch", f"stored cell gives {got}"))
 # 4. B0: 40, 81, 145 recovered from model-specs/returns-method.md 12.1 (inputs: SIFMA 2025, McKinsey, IMF WEO Oct 2026)
 GDPW, UKSH = 118.5, 4.26 / 128.0
