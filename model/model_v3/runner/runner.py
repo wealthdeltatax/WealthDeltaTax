@@ -404,7 +404,7 @@ def _core_pass(ctx, theta, spec, g, gdp_g, full=False, tweak=None, thr=None, ste
         raise RunnerError('rate_control needs the household arm: the legacy arm walks the years without the council')
     make = scn.hook(ctx.scen, ar.make)
     c, tap = ar.c, (bd.Tap(b, gdp_g, len(b.labels), P, **{**{k: lam[k] for k in ('n_phase', 'index') if k in lam}, **_tap_declare(ctx, b, lam)}) if ar.name != 'legacy' else None)    # 152c: the household arm walks the years once: the ledger's walk (revenue.run_lines) feeds the burden's line flows
-    kw = fs.kw(ctx)
+    kw = fs.kw(ctx, theta['I-D14f'])                                           # 497c
     if ctx.promise and 'repl' not in kw:
         raise RunnerError('promise_cover > 0 gates the replacement rule: it needs --fund waterfall with the replacement')
     if ctx.promise:

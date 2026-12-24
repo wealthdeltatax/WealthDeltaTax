@@ -90,7 +90,7 @@ def setup(a):
     tier1 = next(o for o in man['outputs'] if o['id'] == 'OT1')['by']['input']
     once = [e['id'] for e in asm.entries(man).values() if e.get('once_not_per_schedule')]
     ctx = R.context(pk.load_pack(next(d for d in sorted(PACKS.iterdir()) if (d / 'manifest.json').is_file())), pk.load_register(INPUTS), lv, tier1, list(asm.entries(man)), once)
-    ctx = replace(ctx, fund=fs.setting(getattr(a, 'fund', 'off'), tuple(x for x in getattr(a, 'replacement', '').split(',') if x)))   # 216c: off unless --fund or --replacement says otherwise
+    ctx = replace(ctx, fund=fs.setting(getattr(a, 'fund', 'off'), tuple(x for x in getattr(a, 'replacement', '').split(',') if x)), **({'sret': fs.short_return(lv, user=True)} if 'short_reserve_return' in over else {}))   # 216c: off unless --fund or --replacement says otherwise; 497c: a short return set for the run is refused where it cannot apply, not dropped
     pts = [None] if a.arm == 'legacy' else (a.point or list(POINTS)[:npts])   # the range merge has its own test
     return types.SimpleNamespace(man=man, lv=lv, ctx=ctx, inp=json.loads(HH_INPUTS.read_text(encoding='utf-8')), pts=pts, n1=a.paths or n1, n2p=n2p, n2=n2 if a.o1e_draws is None else a.o1e_draws, tol=tol, paths=not getattr(a, 'fixed_gains', False), over=over)
 
