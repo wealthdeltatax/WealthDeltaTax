@@ -1,4 +1,4 @@
-"""489c: merge and tables. `--merge DIR` concatenates the 50 jobs' rows, series and manifests (the files each job printed, decoded by project/tools/decode_read.py into DIR/<job>/); it computes nothing. Then tables.md is written from rows.csv.
+"""489c: merge and tables. `--merge DIR` concatenates the 60 jobs' rows, series and manifests (the files each job printed, decoded by project/tools/decode_read.py into DIR/<job>/); it computes nothing. Then tables.md is written from rows.csv.
 A breach count is paths, summed over the ten seeds. The bound is the exact one-sided 95% binomial upper limit (at k = 0 it is at most 3/N, design.md 3.4). ANALYSIS ONLY.
   python -I results/489c-tails/tables.py [--merge DIR]"""
 import csv
@@ -59,10 +59,10 @@ def main():
     by = {}
     for r in rows:
         by.setdefault(r['cell'].split('|')[1], []).append(r)
-    assert len(by) == 5 and all(len({r['seed'] for r in v}) == 10 == len(v) for v in by.values()), {s: len(v) for s, v in by.items()}
+    assert len(by) == 6 and all(len({r['seed'] for r in v}) == 10 == len(v) for v in by.values()), {s: len(v) for s, v in by.items()}
     assert all(r['short_return'] == '1.46' and r['stepped'] not in ('', 'None') and r['unsettled_paths'] == '0' for r in rows), 'lever, stepping or unsettled check'
     n, bad = reproduces(rows)
-    out = ['# 489c tables', '', 'Recommended policy (Fast with T2, runway band 40 to 80), five worst scenarios of 488c, 10 seeds of 1,000 paths, short reserve 1.46% flat, stepped. "k of N (at most p%)": exact one-sided 95% upper limit. About this model\'s paths, not the world.', '']
+    out = ['# 489c tables', '', 'Recommended policy (Fast with T2, runway band 40 to 80), five worst scenarios of 488c and X1-1929-y5-a, 10 seeds of 1,000 paths, short reserve 1.46% flat, stepped. "k of N (at most p%)": exact one-sided 95% upper limit. About this model\'s paths, not the world.', '']
     for title, pick in (('All ten seeds (10,000 paths)', lambda r: True), ('The seven new seeds only (7,000 paths; the three of 488c chose the scenarios)', lambda r: int(r['seed']) not in (20261118, 20261125, 20261201))):
         out += [f'## {title}', ''] + T.table(['scenario'] + [c[0] for c in COUNTS], [[s] + [phrase(*count([r for r in v if pick(r)], col)) for _, col in COUNTS] for s, v in by.items()])
     out += ['## Size of the shortfall and retirement, median over seeds (worst seed)', ''] + T.table(['scenario', 'peak short P99, % GDP', 'retired P50', 'retired P90'],

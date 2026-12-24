@@ -18,7 +18,7 @@ jobs:
     with:
       brief: 489c
       role: ${{ inputs.by || 'code' }}
-      driver: results/489c-tails/run.py --plan --groups 50
+      driver: results/489c-tails/run.py --plan --groups 60
       out_dir: out
       artifact: ${{ format('489c-plan-{0}', github.run_id) }}
       timeout: 30
@@ -27,12 +27,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49]
+        group: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59]
     uses: ./.github/workflows/study-reusable.yml
     with:
       brief: 489c
       role: ${{ inputs.by || 'code' }}
-      driver: results/489c-tails/run.py --groups 50 --group ${{ matrix.group }} --workers 1 --fresh --out out
+      driver: results/489c-tails/run.py --groups 60 --group ${{ matrix.group }} --workers 1 --fresh --out out
       out_dir: out
       artifact: ${{ format('489c-cells-{0}-{1}', matrix.group, github.run_id) }}
       timeout: 120
