@@ -12,7 +12,7 @@ The sibling `parameter-provenance.csv` has the same rows with the full source te
 
 Parameter files covered (the brief named `WDT_Params.toml`, which no longer exists; these are what the model reads now):
 1. `data/input-register/inputs.json`: the input register, one row per input (376).
-2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (117); the `*_note` fields and `pack_mappings` are text and mappings, not values.
+2. `model/model_v3/levers.json`: the levers' defaults and grids, one row per numeric or choice lever, the `axes` grids and `threshold_path` entries one row each (118); the `*_note` fields and `pack_mappings` are text and mappings, not values.
 3. `data/country-packs/GBR/`: the country pack's data files, one row per file, with the manifest's source, date and licence (11 files). The numbers inside the CSVs are published data; they are not listed one by one.
 **Not covered:** numbers fixed in code (tolerances, phase counts, the `N_PHASE` 10, solver bounds) are in `model-specs/assumptions-ledger.md` where they scale or normalise something, and are otherwise not inventoried; `results/headline/` holds a driver, no parameter file; `model-specs/hand-picked-point-draft.md` is a draft of a point, not an input file.
 
@@ -32,9 +32,9 @@ Because "assumption" takes every (J) row, a (J) row that rests on a dataset (for
 | Kind | Rows | data | literature | assumption | not evidenced |
 |---|---|---|---|---|---|
 | register inputs | 376 | 133 | 75 | 156 | 12 |
-| levers | 117 | 0 | 0 | 44 | 73 |
+| levers | 118 | 0 | 0 | 45 | 73 |
 | pack files | 11 | 10 | 0 | 0 | 1 |
-| all | 504 | 143 | 75 | 200 | 86 |
+| all | 505 | 143 | 75 | 201 | 86 |
 
 Of the 376 register inputs, 78 cite no source: 66 are marked (J) (judgement, "assumption") and 12 are "not evidenced". 20 register rows have no single central value (text or list rows); their value cell is empty.
 
@@ -798,6 +798,7 @@ Columns: **Parameter** (register id, `levers.<name>` or `pack.GBR.<file>`); **Va
 | levers.incidence |  | proportional |  |  |  |  |  | not evidenced | N1 |  |
 | levers.incidence_scope |  | six |  |  |  |  |  | not evidenced |  |  |
 | levers.l_bound | Fund reserves | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund reserves |
+| levers.l_target_less | Fund reserves | off |  |  |  | model-specs/lever-register.md |  | assumption |  | Fund reserves |
 | levers.levy_phase | Corporate levy phase `levy_phase`, `levy_phase_years` | fixed |  |  |  | model-specs/lever-register.md |  | assumption |  | Corporate levy phase `levy_phase`, `levy_phase_years` |
 | levers.levy_phase_years | Corporate levy phase `levy_phase`, `levy_phase_years` | 0 |  |  |  | model-specs/lever-register.md |  | assumption |  | Corporate levy phase `levy_phase`, `levy_phase_years` |
 | levers.line_anchor | Line anchor `line_anchor`, `line_anchor_pct` | arm |  |  |  | model-specs/lever-register.md |  | assumption | N4 | Line anchor `line_anchor`, `line_anchor_pct` |
