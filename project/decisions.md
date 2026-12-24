@@ -4,6 +4,9 @@ One entry per finished brief or settled question, at most 8 lines each. Newest f
 
 ## 2026-12-24
 
+- **496c stage 2 approved (author).**
+- **497c's fund-cap result accepted (author):** quote nothing from it without a study.
+- **Tier 1 (author):** not a critical failure, the money is there but assigned to the wrong reserve; a calibration issue, S probably mis-sized; stays flagged. 498c sizes S.
 - **488c (PR 311) accepted (guru).** The 40 to 80 band cuts the paths short of Fast T2 in all 37 scenarios at about the same speed. The tolerant zone and haircut arm move to 478c S3.
 
 - **The recommended policy (author): Fast with T2 and the runway band 40 to 80.** Light-75 and the old band are dropped; 489c and 496c run this one policy.
